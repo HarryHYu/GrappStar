@@ -1,5 +1,64 @@
 # fw-base report (firmware/base)
 
+## D51 MVP, base-2.0.0 (8 Dec 2026, branch dart-v1)
+
+One wiper motor. FORWARD cocks to the cock stop, fires through the release and resets. BACKWARD winds the spincast reel
+while the backstop holds the cock. Gone: the N20 selector drum, aim, wrap, capstan, rail-low contact, AS5600, HX711 and
+decock (D50 is in git history and on branch archive/d50-final). Every spec number comes from `params_gen.h` (params D51).
+Nothing here has run on hardware: the claims below are from the PC tests, fuzz and the arduino-cli compile.
+
+Verified: params generator 19/19; test_base 277/277 (also with 40 ms coast); fuzz 300 + 200 seeds and a wide run of
+700 + 400 seeds (about 157 h simulated), no invariant broken by the firmware; arduino-cli 1.1.1, esp32 3.3.12,
+`esp32s3:CDCOnBoot=cdc`: 361,201 bytes (27 %), globals 31,632 bytes (9 %), no warnings. Jetson fast 447, slow 18;
+systest 19/19 scenarios.
+
+Pins: RPWM 4, LPWM 5, R_EN 6, L_EN 7, IS 1 (ADC1_CH0), VBAT 2 (ADC1_CH1, 100k / 22k), SW_HOME 21, SW_SEATED 41,
+SW_INDEX 40.
+
+Commands: ping, status, stop, estop, clear, cock, arm, fire {token}, reel {duty, max_n <= 50, until stop|tension|seated,
+max_s}, tow {max_n, duty}, retrieve {duty, max_n, max_s}, jog {dir, ms <= 1500}, cal current|free|factory|rest|seated,
+set / get (new keys takeup_m, require_taut).
+
+### Decisions (base-2.0.0)
+1. SW_INDEX on GPIO40, not 35 (octal PSRAM on N8R8 / N16R8 modules uses GPIO35 to 37).
+2. The take-up stops by wound length (takeup_m 0.26 m from the end of the cock, counted with the index cam and the spool
+   radius); 3 N only stops it early; a stopped take-up carries on where it left off.
+3. require_taut is off by default and stays as a bench option.
+4. Seated latch: SW_SEATED read at the start of the cock counts while drawn. If it opens more than 4 deg before SW_HOME
+   in a cock or forward-jog draw, the latch is cleared. After a restart while drawn, the operator confirms with
+   `cal seated`.
+5. NEAR_RELEASE: no backward run while drawn close to the release, so the pickup pin is in at the shot.
+6. The retrieve approach current trip follows the D34 rule: 1 A above what max_n needs, at least 3 A.
+7. The tow stops if the carriage is pushed off its stop; tow cap at the dart 50 N.
+8. Reverse gap 300 ms. An edge seen with the motor off counts in the last driven direction.
+9. SW_HOME window 80 deg. A chattering SW_HOME faults the cock.
+10. A missing cam edge is judged against the motor model's predicted travel, with a separate current-based stall check.
+11. A backward jog stops itself at 10 N.
+12. Fuzz: a violation in a seed with a lying contact or a miscalibration is filed as a hazard; a pin catch, a fire
+    without a token and a motor running in a resting state are never excused.
+13. New flash namespace gsbase51 and records (GSB2, GST2 v2).
+14. While drawn with the seated latch, the tension estimate uses the full spool radius.
+
+### Open questions (bench)
+1. The 3 N take-up early stop sits close to current noise; the length stop does the real work. Check on the bench that
+   the line is straight at the shot (CALIBRATION (e)).
+2. The angle count can err ahead by up to about 36 deg, so the cock may stop short and leave 20 to 45 mm of the draw
+   loose at the shot (26 mm in the sim). Physics to confirm that slack does not snatch.
+3. If the index cam breaks in the last 40 deg of a fire run, the launcher can stop about 13 deg short of the release;
+   fire again.
+4. At 40 to 50 N the tow can push the carriage off its stop within about 1 to 2 m of the base (D51 sideways reel; the
+   in-line reel rework changes this line geometry, recheck).
+5. n0_rpm and the stall current are unmeasured; both affect the estimate between cam edges.
+6. A SW_SEATED contact that lies closed cannot be caught by the firmware (dry fire possible): the operator checks by eye.
+7. Coast after a stop must stay well under the 300 ms reverse gap (BENCH_TEST step 5).
+8. The dart's stopped-worm holding force is unmeasured (dart BENCH_TEST 3b).
+9. The Jetson ballistics table is still D50; the mission uses the physics range (4.24 m) and the fixed 34 deg rail.
+
+Bench measurements: CALIBRATION (a) to (g), plus n0_rpm and the stall current.
+
+## D50 report (base-1.3.1, 3 Nov 2026, kept for reference)
+
+
 Worker `fw-base`, 3 Nov 2026, branch `w/fw-base`. Firmware string `base-1.3.1`, params `1.3.8` (params_gen.h regenerated from
 spec 1.3.8 at 3a32af7). Nothing here has run on hardware: every claim below is from the PC simulation and the arduino-cli
 compile (the base-1.3.1 changes were checked with the PC tests only: no arduino-cli in the final cross-check session).

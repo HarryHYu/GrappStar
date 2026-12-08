@@ -1,0 +1,538 @@
+{
+ "checks": {
+  "dart_lowest_above_ground_mm": {
+   "min": -2.58,
+   "at_t": 13.113
+  },
+  "dart_lowest_on_ground_phases": [
+   {
+    "phase": "righting",
+    "lowest_mm_min": -1.43,
+    "lowest_mm_max": 1.81
+   },
+   {
+    "phase": "anchor",
+    "lowest_mm_min": -0.21,
+    "lowest_mm_max": -0.16
+   },
+   {
+    "phase": "release",
+    "lowest_mm_min": -0.36,
+    "lowest_mm_max": -0.0
+   },
+   {
+    "phase": "reel_in",
+    "lowest_mm_min": 0.0,
+    "lowest_mm_max": 0.0
+   }
+  ],
+  "seat": {
+   "belly_w_mm": 63.6,
+   "cradle_belly_w_mm": 64.0,
+   "tail_u_mm": 78.6,
+   "pusher_face_u_mm": 78.6,
+   "axis_w_mm": 84.6
+  },
+  "line_load": {
+   "eye": [
+    -215.88999938964844,
+    136.5,
+    -46.470001220703125
+   ],
+   "pusher": [
+    12.5600004196167,
+    136.5,
+    107.62999725341797
+   ],
+   "knot": [
+    17.37,
+    136.5,
+    110.87
+   ],
+   "off_axis_mm": 0.0,
+   "knot_rail": [
+    76.4,
+    -3.5,
+    82.2
+   ],
+   "eye_rail": [
+    -204.97,
+    -3.5,
+    82.2
+   ]
+  },
+  "base_knot_rail_mm": [
+   76.4,
+   -3.5,
+   82.2
+  ],
+  "v35_knot_dart_mm": [
+   154.2,
+   3.5,
+   -2.4
+  ],
+  "impact": {
+   "t": 12.409,
+   "nose_x_m": 4.655,
+   "knot_x_m": 4.596
+  },
+  "rest": {
+   "nose_x_m": 5.469,
+   "nose_y_mm": 184.1,
+   "knot_x_m": 5.315,
+   "off_line_axis_mm": 47.6
+  },
+  "flight_blend": {
+   "offset_mm": 10.93,
+   "angle_deg": 0.929,
+   "dp_mm": [
+    -10.5,
+    0.0,
+    -3.03
+   ]
+  },
+  "d51_range_m": 4.31,
+  "d51_t_flight_s": 0.86,
+  "motion_launch": {
+   "rail_deg": 33.258335,
+   "v0": 6.824,
+   "q0": 0.739,
+   "dth": -4.38,
+   "r0": 0.597,
+   "dpsi": 0.03,
+   "wind_y": 0.525,
+   "slope_deg": 0.0,
+   "rail_deg_commanded": 33.259
+  },
+  "d51_muzzle_mps": 7.558,
+  "d51_apex_m": 1.241,
+  "line_out_m": {
+   "after_flight": 4.628,
+   "at_tow_start": 5.423,
+   "at_tow_end": 1.931,
+   "max": 5.424
+  },
+  "timeline_line_out_m": {
+   "load": 0.0,
+   "flight": 4.6,
+   "tow": 1.6,
+   "reel_in": 0.4,
+   "approach": 0.0
+  },
+  "rover_travel_m": 3.437,
+  "tow_angle": {
+   "roller_m": 0.422,
+   "start_deg": 4.6,
+   "cap_deg": 14.2,
+   "sim_deg": 2.9
+  },
+  "events": {
+   "cock0": 2.0,
+   "cocked": 4.086,
+   "takeup0": 4.386,
+   "takeup1": 10.652,
+   "fire0": 11.252,
+   "release": 11.483,
+   "fire_end": 11.962,
+   "home": 11.543,
+   "sep": 11.57,
+   "hand": 12.405,
+   "impact": 12.409,
+   "righting0": 14.026,
+   "righted": 18.435,
+   "deploy0": 18.786,
+   "drills0": 20.617,
+   "anchored": 30.336,
+   "tow0": 31.136,
+   "taut": 31.888,
+   "tension40": 32.14,
+   "rover0": 32.14,
+   "rover1": 68.947,
+   "tow1": 70.947,
+   "release0": 70.947,
+   "release1": 83.194,
+   "reel0": 83.694,
+   "reel1": 94.164,
+   "approach0": 94.464,
+   "seated": 125.354,
+   "recock0": 126.354,
+   "recocked": 128.44,
+   "end": 129.44
+  },
+  "takeup_wiper_deg": 492.0,
+  "timeline_takeup_wiper_deg": 300.0,
+  "approach": {
+   "v_mps": 0.0339,
+   "reel_mps": 0.1174
+  },
+  "timeline_durations_s": {
+   "load": 2.0,
+   "cock": 4.0,
+   "take_up": 3.0,
+   "fire": 0.6,
+   "flight": 1.5,
+   "anchor": 4.0,
+   "tow": 6.0,
+   "release": 2.0,
+   "reel_in": 3.0,
+   "approach": 4.0,
+   "re_cock": 4.0
+  },
+  "system_durations_s": {
+   "load": 2.0,
+   "cock": 2.09,
+   "take_up": 6.27,
+   "fire": 0.32,
+   "flight": 0.84,
+   "landing": 1.62,
+   "righting": 4.76,
+   "anchor": 11.55,
+   "tow": 39.81,
+   "release": 12.25,
+   "reel_in": 10.47,
+   "approach": 30.89,
+   "re_cock": 3.09
+  },
+  "sim": {
+   "contact_s": 0.004,
+   "t40_s": 33.072,
+   "tow0_s": 17.931,
+   "pitch_at_40n_deg": 11.16
+  },
+  "collide": [
+   {
+    "state": "load",
+    "t": 1.0,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "cocked",
+    "t": 4.2,
+    "dart_inside": {},
+    "line_inside": {
+     "frame_ebay": 1.23,
+     "frame_ebay_lid": 1.85,
+     "launch_rail_rear": 5.25,
+     "launch_carriage_yoke": 2.98,
+     "spincast_frame": 3.61
+    }
+   },
+   {
+    "state": "take-up end",
+    "t": 10.652,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "release",
+    "t": 11.483,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "stroke half",
+    "t": 11.513,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "leaves the cradle",
+    "t": 11.565,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.00",
+    "t": 94.464,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.05",
+    "t": 96.0,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.10",
+    "t": 97.55,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.15",
+    "t": 99.1,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.20",
+    "t": 100.65,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.25",
+    "t": 102.2,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.30",
+    "t": 103.75,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.35",
+    "t": 105.3,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.40",
+    "t": 106.8,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.45",
+    "t": 108.35,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.50",
+    "t": 109.9,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.55",
+    "t": 111.45,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.60",
+    "t": 113.0,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.65",
+    "t": 114.55,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.70",
+    "t": 116.1,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.75",
+    "t": 117.65,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.80",
+    "t": 119.2,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.85",
+    "t": 120.7,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.90",
+    "t": 122.25,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 0.95",
+    "t": 123.8,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "approach 1.00",
+    "t": 125.354,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "seated",
+    "t": 125.55,
+    "dart_inside": {},
+    "line_inside": {}
+   },
+   {
+    "state": "re-cocked",
+    "t": 128.44,
+    "dart_inside": {},
+    "line_inside": {
+     "frame_ebay": 1.24,
+     "frame_ebay_lid": 1.84,
+     "launch_rail_rear": 5.21,
+     "launch_carriage_yoke": 2.94,
+     "spincast_frame": 3.68
+    }
+   }
+  ],
+  "flight_crosscheck": {
+   "v51": 7.558,
+   "rows": [
+    {
+     "v0": 6.824,
+     "peel_n": 0.25,
+     "rail_deg": 33.258335,
+     "tip_off": true,
+     "impact_nose_m": 4.658,
+     "t_s": 0.84,
+     "apex_cg_m": 1.119,
+     "impact_pitch_deg": -68.5
+    },
+    {
+     "v0": 6.824,
+     "peel_n": 0.25,
+     "rail_deg": 34.0,
+     "tip_off": true,
+     "impact_nose_m": 4.678,
+     "t_s": 0.853,
+     "apex_cg_m": 1.148,
+     "impact_pitch_deg": -69.2
+    },
+    {
+     "v0": 7.558,
+     "peel_n": 0.8,
+     "rail_deg": 34.0,
+     "tip_off": true,
+     "impact_nose_m": 4.654,
+     "t_s": 0.904,
+     "apex_cg_m": 1.235,
+     "impact_pitch_deg": -59.5
+    },
+    {
+     "v0": 7.558,
+     "peel_n": 0.8,
+     "rail_deg": 34.0,
+     "tip_off": false,
+     "impact_nose_m": 4.662,
+     "t_s": 0.904,
+     "apex_cg_m": 1.234,
+     "impact_pitch_deg": -54.4
+    },
+    {
+     "v0": 7.558,
+     "peel_n": 0.25,
+     "rail_deg": 34.0,
+     "tip_off": false,
+     "impact_nose_m": 5.586,
+     "t_s": 0.927,
+     "apex_cg_m": 1.306,
+     "impact_pitch_deg": -55.4
+    }
+   ]
+  },
+  "source": {
+   "head": "a813bdb",
+   "dirty": [
+    "base/cad/parts/drum.py",
+    "base/cad/parts/frame.py",
+    "base/cad/parts/launch.py",
+    "base/cad/parts/launch_stop.py",
+    "base/cad/parts/spincast.py",
+    "base/spec/params.py"
+   ],
+   "built": "2026-12-08 21:55"
+  }
+ },
+ "phases": [
+  {
+   "name": "load",
+   "t0": 0.0,
+   "t1": 2.0,
+   "text": "Dart seated on the carriage (SW_SEATED), carriage home (SW_HOME), rail fixed at 34 deg, line taut."
+  },
+  {
+   "name": "cock",
+   "t0": 2.0,
+   "t1": 4.386,
+   "text": "Wiper FORWARD: sprag #1 drives the big gear, the carriage is drawn back; the spincast rotor turns backward and its pickup pin goes in. Stops short of the release (COCKED). Cock stop at 395 wiper deg: the carriage is drawn 224 mm, so 224 mm of line is slack between the eye and the pusher. It is drawn hanging free; in the 52 mm between them it really has to fall over the rail rear, the yoke and the reel frame (open point, NOTES.md)."
+  },
+  {
+   "name": "take_up",
+   "t0": 4.386,
+   "t1": 11.252,
+   "text": "Wiper BACKWARD: the backstop holds the big gear, sprag #1 freewheels; the rotor pin comes out and winds the slack the cock made, until the line is straight. 224 mm of line = 492 wiper deg (rotor 1.25 x, pack r 20.9 mm); the TIMELINE has 300."
+  },
+  {
+   "name": "fire",
+   "t0": 11.252,
+   "t1": 11.5704,
+   "text": "Wiper FORWARD: the pin goes in, the relieved tooth lets go: the carriage throws the dart; the big gear runs on to rest. Release 0.23 s after the wiper restarts, carriage home 60 ms later (the shot trace), the dart leaves the cradle."
+  },
+  {
+   "name": "flight",
+   "t0": 11.5704,
+   "t1": 12.4094,
+   "text": "Free flight from the rail with the tip-off (render/motion: kedge/flight34 strip aero in 3D, cross-wind); the line peels off the stationary spool through the eye at the 0.8 N peel and runs over the lip roller once the dart is below the axis."
+  },
+  {
+   "name": "landing",
+   "t0": 12.4094,
+   "t1": 14.0264,
+   "text": "Impact, bounce and roll (v35 sim, loam): the dart comes to rest inverted. The spool does not turn, so no line overruns; it only peels while the dart pulls it."
+  },
+  {
+   "name": "righting",
+   "t0": 14.0264,
+   "t1": 18.7864,
+   "text": "The righting leg swings over the nose and flips the dart belly down, then folds back into its groove (v35 sim)."
+  },
+  {
+   "name": "anchor",
+   "t0": 18.7864,
+   "t1": 31.1364,
+   "text": "Pods swing down on the flanks (one deploy worm), the drills spin in counter-rotating (left-hand left, right-hand right) until both anchors are set about 41 and 44 mm deep."
+  },
+  {
+   "name": "tow",
+   "t0": 31.1364,
+   "t1": 70.9467,
+   "text": "Wiper BACKWARD (pin out): the line comes off the ground and goes taut (73 mm of slack, 0.8 s), the tension builds to the 40 N tow limit in 0.25 s (line stretch + the dart pitching nose up about its tail edge: v35 sim), then the rover winches itself toward the anchor at 0.089 m/s until the dart is 1.6 m off the lip roller (tow cap at 40 N), and holds (the worm)."
+  },
+  {
+   "name": "release",
+   "t0": 70.9467,
+   "t1": 83.6938,
+   "text": "The base holds (worm); the dart reverses its drills and folds the pods: the drills screw out while the pods swing back to 13 deg (10.2 s), then the pods fold to their stops (2.1 s); the nose comes down as the anchors let go."
+  },
+  {
+   "name": "reel_in",
+   "t0": 83.6938,
+   "t1": 94.4638,
+   "text": "Wiper BACKWARD, full duty: the dart is dragged home on its belly, tail first (1.22 m at 0.117 m/s), until its tail is 0.40 m from the lip roller (the TIMELINE's 0.4 m)."
+  },
+  {
+   "name": "approach",
+   "t0": 94.4638,
+   "t1": 126.3538,
+   "text": "Wiper BACKWARD at 30 percent (0.034 m/s): the tail lifts off the ground, the dart hangs from the line under the lip roller, its tail goes over the roller, it tips into the cradle and slides tail first down to the pusher until SW_SEATED (1.04 m of line)."
+  },
+  {
+   "name": "re_cock",
+   "t0": 126.3538,
+   "t1": 129.4,
+   "text": "Wiper FORWARD: the next cock (the big gear starts from its rest; the backstop kept it there through the reel)."
+  }
+ ]
+}

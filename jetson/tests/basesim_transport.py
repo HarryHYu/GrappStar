@@ -4,8 +4,8 @@ basesim runs the REAL base firmware logic plus the firmware's physics model and 
 stdin/stdout. SubprocessTransport has the same open/readline/write/close interface as grappstar.comms.base
 SerialTransport and PipeEnd, so BaseClient talks to it like to the USB port:
 
-    proc, base = start_basesim(speed=5, anchor_taut_at=7.5)
-    base.cmd("mode", to="LAUNCH"); base.wait_event("MODE", timeout=10)
+    proc, base = start_basesim(speed=5, anchor_taut_at=2.5)
+    base.cock(); base.wait_event("READY", timeout=20)
     base.transport.sim("free")          # scenario control: a "#sim free" line, never seen by the firmware
     base.close()                        # stops the simulator too
 
@@ -41,17 +41,21 @@ def find_basesim(build: bool = True) -> Optional[str]:
     return DEFAULT_BIN if os.access(DEFAULT_BIN, os.X_OK) else None
 
 
-def scenario_args(speed: float = 1.0, line_out: Optional[float] = None, anchor_taut_at: Optional[float] = None,
-                  seat_at: Optional[float] = None, load_cell: bool = False, pty: bool = False) -> list:
+def scenario_args(speed: float = 1.0, dart_out: Optional[float] = None, no_dart: bool = False,
+                  anchor_taut_at: Optional[float] = None, snag_at: Optional[float] = None,
+                  flight: Optional[float] = None, pty: bool = False) -> list:
+    """basesim options (README.md). Default scenario: a dart in the carriage, a free dart after the shot."""
     a = ["--speed", str(speed)]
-    if line_out is not None:
-        a += ["--line-out", str(line_out)]
+    if no_dart:
+        a.append("--no-dart")
+    elif dart_out is not None:
+        a += ["--dart-out", str(dart_out)]
     if anchor_taut_at is not None:
         a += ["--anchor-taut-at", str(anchor_taut_at)]
-    if seat_at is not None:
-        a += ["--seat-at", str(seat_at)]
-    if load_cell:
-        a.append("--load-cell")
+    if snag_at is not None:
+        a += ["--snag-at", str(snag_at)]
+    if flight is not None:
+        a += ["--flight", str(flight)]
     if pty:
         a.append("--pty")
     return a
@@ -140,14 +144,14 @@ class SubprocessTransport:
         except Exception:
             pass
 
-    # ---- scenario control (README.md): "#sim anchor 6.5", "#sim free", "#sim fault drumJam 1", "#sim set lineOut 7"
+    # ---- scenario control (README.md): "#sim anchor 2.5", "#sim free", "#sim fault camBroken 1", "#sim out 3.5"
     def sim(self, command: str) -> None:
         self.write(b"#sim " + command.strip().encode() + b"\n")
 
 
 def start_basesim(binary: Optional[str] = None, timeout: float = 1.0, wait: float = 10.0,
                   stderr_path: Optional[str] = None, **scenario) -> Tuple[subprocess.Popen, BaseClient]:
-    """Start basesim (scenario: speed, line_out, anchor_taut_at, seat_at, load_cell) and a BaseClient on it.
+    """Start basesim (scenario: speed, dart_out, no_dart, anchor_taut_at, snag_at, flight) and a BaseClient on it.
 
     Returns (proc, client) once the first telemetry arrived. client.transport.sim("...") sends scenario commands;
     client.close() stops the simulator.

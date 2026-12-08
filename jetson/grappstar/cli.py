@@ -146,7 +146,7 @@ def parse_console_line(line: str) -> Optional[dict]:
 
 def tel_line(t: dict) -> str:
     """One short telemetry line for the console (the full JSON is in base monitor)."""
-    keys = ("state", "mode", "drum_pos", "fault", "tension_n", "amps", "line_m", "pitch_deg", "cock", "wraps")
+    keys = ("state", "phase", "fault", "tension_n", "amps", "line_m", "cock_deg")
     sw = "".join(sorted((t.get("sw") or {}).keys()))
     return "TEL " + "  ".join(f"{k}={t.get(k)}" for k in keys if k in t) + f"  sw={sw}"
 
@@ -195,8 +195,7 @@ def cmd_base(a) -> int:
         if a.what == "fire":
             # bench test: one connection, confirm, arm, fire at once with the token, print FIRED and RESET
             t = c.wait_tel(lambda t: True, 3.0)
-            print(f"mode {t.get('mode')}  pitch {t.get('pitch_deg')}  cock {t.get('cock')}  seated "
-                  f"{'yes' if (t.get('sw') or {}).get('S') else 'NO'}")
+            print(f"state {t.get('state')}  phase {t.get('phase')}  (fire needs READY: run  base cock  first)")
             if input("Area clear, line free, nobody in front of the rail? Type FIRE to confirm: ").strip() != "FIRE":
                 print("not fired")
                 return 1
@@ -222,10 +221,10 @@ def cmd_base(a) -> int:
             name = obj.pop("cmd")
             obj.pop("id", None)
             r = c.cmd(name, check=False, timeout=a.timeout, **obj)
-        elif a.what == "mode":
-            r = c.cmd("mode", to=a.args[0].upper(), check=False)
-        elif a.what == "aim":
-            r = c.cmd("aim", deg=float(a.args[0]), check=False)
+        elif a.what in ("cock", "retrieve"):
+            r = c.cmd(a.what, check=False, timeout=a.timeout)
+        elif a.what == "tow":
+            r = c.cmd("tow", max_n=float(a.max_n), check=False, timeout=a.timeout)
         elif a.what == "reel":
             # bench test: reel for a fixed time (default 1 s), always followed by stop
             duty = float(a.args[0]) if a.args else 0.5
@@ -428,17 +427,18 @@ def main(argv=None) -> int:
     s.add_argument("--out", default=os.path.join(JETSON_DIR, "calib", "images"))
 
     s = sub.add_parser("base", help="talk to the base")
-    s.add_argument("what", choices=["status", "ping", "monitor", "console", "cmd", "mode", "aim", "stop", "estop", "clear",
-                                    "wrap", "unwrap", "reel", "fire"],
-                   help="fire: confirm, then arm and fire on one connection (the token lives 3 s)")
+    s.add_argument("what", choices=["status", "ping", "monitor", "console", "cmd", "stop", "estop", "clear", "cock",
+                                    "reel", "tow", "retrieve", "fire"],
+                   help="cock: draw and take up (COCKED, READY); fire: confirm, then arm and fire on one connection "
+                        "(the token lives 3 s); reel: duty and seconds, then stop; tow: until --max-n")
     s.add_argument("args", nargs="*")
     s.add_argument("--port", "--base", dest="port", default="/dev/grappstar-base")
     s.add_argument("--timeout", type=float, default=2.0)
-    s.add_argument("--max-n", default=30.0, help="reel: tension limit, N")
+    s.add_argument("--max-n", default=30.0, help="reel / tow: tension limit at the dart, N (at most 50)")
 
     s = sub.add_parser("dart", help="talk to the dart")
     s.add_argument("what", choices=["status", "key", "stop", "auto", "release", "flightlog", "watch"])
-    s.add_argument("c", nargs="?", help="key: 1 ! 2 @ 3 # 4 $ (quote ! # $ in the shell)")
+    s.add_argument("c", nargs="?", help="key: 1 ! pods down / up, 2 @ leg out / back, 3 # drills in / out (quote ! # in the shell)")
     s.add_argument("--hold", type=float, default=1.0)
     s.add_argument("--host", default="192.168.4.1")
     s.add_argument("--timeout", type=float, default=1.5)

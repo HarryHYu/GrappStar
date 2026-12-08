@@ -1,5 +1,6 @@
-"""Review round 4: tests that show real bugs in grappstar/mission.py. Each test FAILS on the code as reviewed and
-passes once the finding is fixed. A small fake base (no serial, no simulator) keeps each test under a few seconds."""
+"""Review round 4 (carried to D51): tests that show real bugs in grappstar/mission.py. Each test FAILS on the code as
+reviewed and passes once the finding is fixed. A small fake base (no serial, no simulator) keeps each test under a few
+seconds."""
 import threading
 import time
 
@@ -29,9 +30,6 @@ class FakeBase:
             self.sent.append(name)
         if name in self.raise_on:
             raise self.raise_on[name]
-        if name == "mode":
-            if (self.tel.get("wraps") or 0) > 0 and kw.get("to") != "REEL":
-                raise BaseError("mode", "WRAPS_ON")
         if name == "stop":
             with self.cv:
                 self.tel["state"] = "IDLE"
@@ -51,10 +49,8 @@ class FakeBase:
     def status(self, **kw): return self.cmd("status", **kw)
     def stop(self, **kw): return self.cmd("stop", **kw)
     def clear(self, **kw): return self.cmd("clear", **kw)
-    def mode(self, to, **kw): return self.cmd("mode", to=to, **kw)
-    def aim(self, deg, **kw): return self.cmd("aim", deg=deg, **kw)
-    def wrap(self, **kw): return self.cmd("wrap", **kw)
-    def unwrap(self, **kw): return self.cmd("unwrap", **kw)
+    def cock(self, **kw): return self.cmd("cock", **kw)
+    def retrieve(self, **kw): return self.cmd("retrieve", **kw)
     def set(self, key, val, **kw): return self.cmd("set", key=key, val=val, **kw)
     def get(self, key, **kw): return self.cmd("get", key=key, **kw)
 
@@ -122,19 +118,18 @@ def _operator(m, answers, stop):
     return th
 
 
-# ------------------------------------------------------------------ R4-1: a failed "Decock and re-aim" is FAILED
-def test_decock_and_reaim_failure_is_a_prompt_not_failed(tmp_path):
-    """_do calls decock_and_reaim() from inside its except handler, outside any try: a decock that times out (or is
-    refused) escapes _do and the whole mission ends FAILED instead of asking Retry / Abort again."""
-    base = FakeBase({"state": "IDLE", "mode": "LAUNCH", "drum_pos": "LAUNCH", "phase": "UNKNOWN"})
-    base.raise_on["decock"] = BaseTimeout("no reply to decock in 1.0 s")
+# ------------------------------------------------------------------ R4-1: a fault in a drawn step: ask, then the warning
+def test_fault_while_cocking_asks_and_warns_the_launcher_is_drawn(tmp_path):
+    """A fault during COCK leaves the spring part drawn. _do must ask Retry / Abort with the drawn warning (no de-cock
+    in D51), and an Abort ends ABORTED (not FAILED) with the drawn message in the error."""
+    base = FakeBase({"state": "FAULT", "phase": "COCKING", "fault": "STALL", "sw": {}})
     m = _mission(tmp_path, base, host_timeout_s=0)
 
     def cock():
-        raise BaseError("cock", "PHASE_UNKNOWN")
+        raise BaseError("cock", "STALL")
     m._sequence = lambda: m._do("COCK", cock)
     stop = threading.Event()
-    picks = iter(["Decock and re-aim", "Abort"])        # first prompt: try the decock; the re-prompt: Abort
+    texts = []
 
     def run():
         seen = set()
@@ -142,23 +137,31 @@ def test_decock_and_reaim_failure_is_a_prompt_not_failed(tmp_path):
             p = m.prompt
             if p is not None and p.answer is None and p.id not in seen:
                 seen.add(p.id)
-                m.answer(p.id, next(picks, "Abort"))
+                texts.append(p.text)
+                m.answer(p.id, "Abort")
             time.sleep(0.01)
     threading.Thread(target=run, daemon=True).start()
     m.start()
     m.thread.join(10)
     stop.set()
-    assert m.state == "ABORTED", f"{m.state}: {m.error}"    # asked again after the failed decock, not FAILED
+    assert m.state == "ABORTED", f"{m.state}: {m.error}"
+    assert texts and "no de-cock" in texts[0], texts
+    assert "DRAWN" in m.error and "shot into a clear area" in m.error, m.error
+    assert "cock" not in base.sent and "decock" not in base.sent
 
 
-# ------------------------------------------------------------------ R4-2: STOP makes base_mode's wait true, then mode
-def test_stop_during_base_mode_wait_sends_no_motion(tmp_path):
-    """base_mode waits for state IDLE/HOLD/FAULT before sending mode. The page STOP (act_stop: mission.abort, then
-    base stop) itself makes the base IDLE, which ends that wait, and the mission thread then sends "mode": the
-    drum starts moving after STOP (until _safe_stop catches it a moment later)."""
-    base = FakeBase({"state": "MODE", "mode": "NONE", "drum_pos": "BETWEEN"})   # drum still settling
-    m = _mission(tmp_path, base, host_timeout_s=0, mode_timeout_s=5)
-    m._sequence = lambda: m.base_mode("LAUNCH")
+# ------------------------------------------------------------------ R4-2: STOP ends base_idle's wait, then a motion
+def test_stop_during_base_idle_wait_sends_no_motion(tmp_path):
+    """base_idle waits for the base to rest (a RESET still running) before the next motion. The page STOP
+    (act_stop: mission.abort, then base stop) itself makes the base IDLE, which ends that wait: the mission thread
+    must not send the motion after STOP."""
+    base = FakeBase({"state": "FIRE", "phase": "RESETTING", "sw": {}})   # the reset still running
+    m = _mission(tmp_path, base, host_timeout_s=0)
+
+    def seq():
+        m.base_idle(timeout=5)
+        m.go.cock()
+    m._sequence = seq
     m.start()
     assert base.in_wait_tel.wait(3)
     time.sleep(0.05)
@@ -168,17 +171,17 @@ def test_stop_during_base_mode_wait_sends_no_motion(tmp_path):
     i_stop = len(base.sent)
     m.thread.join(5)
     after = base.sent[i_stop:]
-    assert "mode" not in after, f"motion command after STOP: {after}"
+    assert "cock" not in after, f"motion command after STOP: {after}"
 
 
 # ------------------------------------------------------------------ R4-3: host_timeout_s restore keeps a leaked value
 def test_host_timeout_not_left_on_after_a_crashed_mission(tmp_path):
     """The keep-alive restores whatever host_timeout_s it read at start. If an earlier mission never restored it (the
     App crashed or was killed, which is exactly what the watchdog is for), the next mission reads the mission value
-    1.5 and puts 1.5 back: from then on every manual move from the page longer than 1.5 s (mode, aim, decock) is
+    1.5 and puts 1.5 back: from then on every manual move from the page longer than 1.5 s (cock, retrieve, jog) is
     ABORTED "host silent", because nothing pings the base outside a mission. The value is not in NVS, so it lasts
     until the base is power cycled."""
-    base = FakeBase({"state": "IDLE", "mode": "LAUNCH", "drum_pos": "LAUNCH"})
+    base = FakeBase({"state": "IDLE", "phase": "REST", "sw": {"H": 1, "S": 1}})
     crashed = _mission(tmp_path, base, host_timeout_s=1.5)
     crashed._keepalive_start()          # mission 1: the process dies here (no _keepalive_stop)
     crashed._ka_stop.set()
@@ -191,16 +194,16 @@ def test_host_timeout_not_left_on_after_a_crashed_mission(tmp_path):
         f"host watchdog left at {base.vals['host_timeout_s']} s with no keep-alive running"
 
 
-# ------------------------------------------------------------------ R4-4: recover with the dart seated but wrapped
-def test_recover_unwraps_a_seated_dart(tmp_path):
-    """The page offers Recover when the wraps are on even with the dart seated (abort during UNWRAP after the capstan
-    seated it). _recover_sequence skips everything when SW_SEATED is closed and goes straight to LAUNCH_READY:
-    mode LAUNCH is refused WRAPS_ON, and Retry repeats the same refusal forever. The page has no unwrap button."""
-    base = FakeBase({"state": "IDLE", "mode": "NONE", "drum_pos": "WRAPPED", "wraps": 4.0, "sw": {"H": 1, "S": 1}})
+# ------------------------------------------------------------------ R4-4: recover with everything already home
+def test_recover_with_the_dart_seated_at_rest_moves_nothing(tmp_path):
+    """Recover with the dart seated and the launcher at rest: nothing to release, fire or retrieve. It must end DONE
+    without any motion command."""
+    base = FakeBase({"state": "IDLE", "phase": "REST", "sw": {"H": 1, "S": 1}, "line_m": 0})
     m = _mission(tmp_path, base, host_timeout_s=0)
     stop = threading.Event()
     _operator(m, ["Base may move", "Abort"], stop)
     m.start(recover=True)
     m.thread.join(10)
     stop.set()
-    assert "unwrap" in base.sent, f"recover never unwraps: {base.sent} ({m.state}: {m.error})"
+    moves = [c for c in base.sent if c in ("cock", "arm", "fire", "reel", "tow", "retrieve", "jog")]
+    assert m.state == "DONE" and not moves, f"{m.state}: {m.error} / {base.sent}"

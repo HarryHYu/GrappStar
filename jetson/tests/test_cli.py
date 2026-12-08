@@ -19,7 +19,8 @@ def test_base_via_pty(capsys):
     try:
         assert cli.main(["base", "ping", "--port", mb.pty_path]) == 0
         assert '"ok": true' in capsys.readouterr().out
-        assert cli.main(["base", "cmd", '{"cmd": "mode", "to": "LAUNCH"}', "--port", mb.pty_path]) == 0
+        assert cli.main(["base", "cmd", '{"cmd": "get", "key": "fw"}', "--port", mb.pty_path]) == 0
+        assert "base-2.0.0" in capsys.readouterr().out
     finally:
         mb.stop()
 
@@ -59,15 +60,11 @@ def test_base_fire_one_connection(monkeypatch, capsys):
     try:
         port = mb.pty_path
         import time; time.sleep(0.5)                 # past the base's BOOTING window
-        assert cli.main(["base", "mode", "LAUNCH", "--port", port]) == 0
-        import time
+        assert cli.main(["base", "cock", "--port", port]) == 0
         t0 = time.time()
-        while (mb.state != "IDLE" or mb.drum_running) and time.time() - t0 < 20:
+        while not (mb.state == "IDLE" and mb.ready()) and time.time() - t0 < 20:   # draw and take-up: about 10 s base time
             time.sleep(0.05)
-        assert cli.main(["base", "aim", "30", "--port", port]) == 0
-        t0 = time.time()
-        while (mb.state != "IDLE" or mb.drum_running) and time.time() - t0 < 20:   # aim runs about 17 s of base time
-            time.sleep(0.05)
+        assert mb.ready()
         monkeypatch.setattr("builtins.input", lambda prompt="": "nope")
         assert cli.main(["base", "fire", "--port", port]) == 1      # not confirmed: nothing sent
         assert not any(r["cmd"] in ("arm", "fire") for r in mb.received)
@@ -114,12 +111,12 @@ def test_base_console_one_connection_shows_tel_and_sends_commands():
         assert c.wait_connected(3.0)
         time.sleep(0.5)                              # past BOOTING
         out = io.StringIO()
-        inp = io.StringIO('status\nbogus 1\n{"cmd": "get", "key": "fw"}\nmode to=LAUNCH\nquit\nstop\n')
+        inp = io.StringIO('status\nbogus 1\n{"cmd": "get", "key": "fw"}\ncock\nquit\nstop\n')
         assert cli.base_console(c, inp, out, tel_every=0.0) == 0
         time.sleep(1.5)
         text = out.getvalue()
         assert "TEL state=" in text and "REPLY" in text and "ERROR" in text
-        assert '"val": "base-1.3.1"' in text
+        assert '"val": "base-2.0.0"' in text
         assert "EVENT" in text or '"ok": true' in text
         assert text.count("REPLY") == 3                # "stop" after quit is never sent
     finally:

@@ -1,5 +1,5 @@
-"""The whole mission against the REAL base firmware logic (jetson/tools/basesim: base_logic.h + sim.h) and the mock
-dart (API v4). Skipped when basesim cannot be built. Speed 8x real time; about a minute per run.
+"""The whole D51 mission against the REAL base firmware logic (jetson/tools/basesim: base_logic.h + sim.h) and the
+mock dart (API v4). Skipped when basesim cannot be built. Speed 8x real time; about a minute per run.
 """
 import os
 import threading
@@ -30,23 +30,19 @@ class Rover(RoverDrive):
 
 class RealRig:
     def __init__(self, tmp_path, verdict="GO", line_out=3.8, slack=0.3):
-        self.proc, self.base = start_basesim(speed=SPEED)
+        self.proc, self.base = start_basesim(speed=SPEED, flight=line_out)    # the shot puts line_out of line out
         if (self.base.tel or {}).get("fault"):
             self.base.cmd("clear", check=False)
-        # WIP firmware trips during the draw (reported to fw-base); a bench-sane trip keeps the test about the Jetson
-        try:
-            r = self.base.cmd("get", key="trip_a")
-            if r.get("val", 99) < 7:
-                self.base.cmd("set", key="trip_a", val=7)
-        except Exception:
-            pass
+        # a calibrated bench (CALIBRATION.md (f)): the firmware defaults match the simulated motor and reel, and setting
+        # k_n_per_a marks the tension calibrated (tension_cal), which the mission needs before a tow (no load cell)
+        self.base.cmd("set", key="k_n_per_a", val=self.base.cmd("get", key="k_n_per_a")["val"])
         self.md = MockDart(time_scale=SPEED).start()
         self.dart = Dart(self.md.host, timeout=0.5)
         self.line_out, self.slack, self.verdict = line_out, slack, verdict
         self.base.add_evt_callback(self._evt)
         self._stop = threading.Event()
         threading.Thread(target=self._sync, daemon=True).start()
-        cfg = MissionConfig(settle_s=0.1, still_s=0.3, approach_m=1.0, host_timeout_s=0)   # sim runs 8x fast
+        cfg = MissionConfig(settle_s=0.1, still_s=0.3, host_timeout_s=0)   # sim runs 8x fast
         self.log = JLog(str(tmp_path / "mission.jsonl"))
         bal = Ballistics.load()
         probe = bal.solve(1.0)
@@ -60,7 +56,6 @@ class RealRig:
     def _evt(self, e):
         if e.get("evt") == "FIRED":
             self.md.launch()
-            self.base.transport.sim(f"set lineOut {self.line_out}")
             threading.Timer(1.0 / SPEED, self.md.land).start()
 
     def _sync(self):
@@ -104,10 +99,11 @@ def test_full_mission_against_real_base_firmware(tmp_path):
         steps = [h["state"] for h in r.m.history]
         assert not r.m.thread.is_alive(), f"hung at {r.m.step}: {r.answers[-3:]}"
         assert r.m.state == "DONE", (r.m.error, steps, r.answers[-4:])
-        t = r.base.tel
-        assert t["mode"] == "LAUNCH" and (t.get("sw") or {}).get("S") and not t.get("fault")
-        for s in ("COCK", "FIRE", "RAIL_LOW", "BASE_NEUTRAL", "WRAP", "CHECK", "TOW", "RELEASE", "RETRIEVE", "UNWRAP"):
+        t = r.base.wait_tel(lambda t: (t.get("sw") or {}).get("S") and t.get("state") == "IDLE", 3, what="seated")
+        assert t["phase"] == "REST" and not t.get("fault")
+        for s in ("AIM", "COCK", "ARM", "FIRE", "FLIGHT", "ANCHOR", "CHECK", "TOW", "RELEASE", "RETRIEVE"):
             assert s in steps, s
+        assert r.base.status()["phase"] == "REST"
         failed = [a for a in r.answers if "failed" in a[1]]
         assert not failed, failed
     finally:
@@ -142,7 +138,6 @@ def test_full_mission_both_real_firmwares(tmp_path):
     def evt(e):
         if e.get("evt") == "FIRED":
             urllib.request.urlopen(f"http://127.0.0.1:{port}/sim/launch?push_ms=40&flight_ms=900&impact=1", timeout=2)
-            r.base.transport.sim(f"set lineOut {r.line_out}")
     r.base._evt_cbs = [evt]
     r._stop.set()                                  # stop the mock-dart sync; run our own on the real dart
 

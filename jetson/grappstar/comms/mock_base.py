@@ -1,42 +1,23 @@
-"""Simulated base station that speaks contract C1 like the real firmware (firmware/base/grappstar_base/base_logic.h,
-fw "base-1.3.1") and follows the one C1 sequence of base/spec/BASE_SPEC.md section 10.1 (D35).
+"""Simulated D51 base station that speaks contract C1 like the real firmware (firmware/base/grappstar_base/base_logic.h,
+fw "base-2.0.0", base/spec/D51.md): one wiper, FORWARD cocks and fires, BACKWARD winds the spincast reel. Fixed rail,
+no drum, no aim, no load cell.
 
 Run it in-process (connected to BaseClient through a pipe) or on a pseudo terminal so the real client (or a terminal
 program) can open it like the USB port:
 
   python3 -m grappstar mockbase --pty        # prints /dev/pts/N; then: python3 -m grappstar base --port /dev/pts/N status
 
-Commands, refusals (codes and check order), events, telemetry keys, states and phases follow base_logic.h (PROTOCOL.md
-may lag it). jetson/tools/basesim runs the real firmware logic for comparison (tests/test_comms_base.py does). The
-mechanics are simplified:
+Commands, refusals, events, telemetry keys, states and phases follow base_logic.h. jetson/tools/basesim runs the real
+firmware logic for comparison. The mechanics are simplified:
 
-- Selector drum (N20 worm, absolute 3-bit drum code, params.DRUM code_edges as built): zones LAUNCH -4..6, L_TO_N
-  6..34, NEUTRAL 34..50, WRAP_PREP 50..62, WRAP 62..302 (the cup lays 7 wraps, collar NEUTRAL), N_TO_R 302..342, REEL
-  342..352; stop points LAUNCH 0, NEUTRAL 41, WRAPPED park 314 (in N_TO_R: wraps on, collar still NEUTRAL below 318),
-  REEL 347; 8.1 deg/s. "wrap" (from LAUNCH or NEUTRAL) parks at WRAPPED and ends with WRAPPED only; "mode REEL" flies
-  the collar in from the park; "unwrap" goes back to NEUTRAL (take-up winding meanwhile): UNWRAPPED then MODE, also at
-  once when already at NEUTRAL. With the wraps on (WRAP, N_TO_R, REEL) a fault or estop holds the drum (MODE ok false
-  DRUM_HELD), otherwise it goes to NEUTRAL unless it must hold for another reason.
-- Wiper in LAUNCH: BACKWARD aims (the firmware's default aim table, pitch 6..47 deg over a 3600 deg aim cycle, homed on
-  SW_RAIL_LOW, which closes within 97.6 deg of the LOW dead point as cad-sensors builds it: aim_home_deg 3502; a shift
-  into LAUNCH forgets the aim), FORWARD cocks (415 deg), fires (release 432.7) and resets (553.8 = one big gear turn).
-  Fire from REST runs the whole cycle. SW_GAP is closed within 22.9 deg of rest (cad-sensors); the reset re-zeroes on
-  it with gap_close_deg (531), so a value well below the CAD edge runs the train into the first tooth (BAD_STATE).
-  SW_SEATED reads the dart only with the carriage home; a dart seated when the cock started counts while COCKED.
-- Wiper in REEL (collar engaged, wraps on): winds the capstan (about 0.22 m/s at duty 1). In NEUTRAL or at the WRAPPED
-  park only the take-up turns (forward, duty 0.27..0.4, about 0.3 m/s per unit duty, slips at about 5 N): "tidy" (by
-  time, TIDIED), "retrieve" (until SW_SEATED, SEATED; FAULT DART_STUCK after max_s 5..600, default as approachLimit()), "reel"
-  until stop / slip / seated. The line tension comes from the attached World (dart seated, flying, free, anchored).
-  Telemetry tension_n is the load cell (null when load_cell is False).
+- Launch (FORWARD): "cock" draws the carriage to the cock stop (395 wiper deg from rest; SW_HOME opens at 9), then
+  the take-up winds the cock slack in (BACKWARD at 30 percent until takeup_m, 0.26 m, of line is wound since the cock
+  ended, or earlier when the tension reaches takeup_n, 3 N): COCKED {seated}, then READY {taut, by, wound_m}. "fire" runs on to the release (432.7: FIRED, the World's dart flies) and resets to rest (RESET).
+- Reel (BACKWARD, the rotor at 1.25 x the wiper winds at the spool pack radius): "reel" until stop (LIMIT, not
+  holding, at max_n), "tow" / reel until tension (LIMIT holding, state HOLD), "retrieve" / reel until seated (full duty
+  down to 1.5 m of line, then 30 percent until the dart seats in the carriage: SEATED; FAULT DART_STUCK over max_n,
+  default 20 N, or after max_s). The tension comes from the attached World (dart seated, flying, free, anchored).
 - Faults: inject_fault(code) or arm one with fail_next[cmd] = code (raised part way through that command's motion).
-
-Refusals follow base_logic.h: "retrieve" and "reel until seated" only in the NEUTRAL sector (WRAPS_ON elsewhere, the
-WRAPPED park included), "retrieve" takes max_s; "cock" needs SW_SEATED (NOT_SEATED); a drum jog is WRAPS_ON down from
-N_TO_R / REEL and inside WRAP, SHIFTING up from N_TO_R; a wiper jog backward is BACKSTOP outside LAUNCH; "decock" with
-the carriage home and the phase UNKNOWN answers RESET ok true (SW_GAP closed: at rest) or ok false (SW_GAP open);
-"aim" within aim_tol of the table ends is clamped a quarter of aim_tol inside; status carries ev_drops; set accepts
-tow_trip_a and gap_close_deg. seat_ends_any_reel (default False = firmware) makes the seat contact end every reel with
-SEATED.
 
 Times run on a scaled clock (time_scale) so tests can go faster than real life.
 """
@@ -52,148 +33,126 @@ from typing import Any, Callable, Dict, Optional
 
 from .base import MAX_LINE, PipeEnd, pipe_pair
 
-FW = "base-1.3.1"
+FW = "base-2.0.0"
 
 
-def _params_version() -> str:
-    """get params: P_VERSION of firmware/base/grappstar_base/params_gen.h (what the firmware reports), else 1.3.8."""
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "firmware", "base",
-                     "grappstar_base", "params_gen.h")
+_PARAMS_GEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "firmware", "base",
+                           "grappstar_base", "params_gen.h")
+
+
+def _params_gen() -> Dict[str, Any]:
+    """Every scalar #define of firmware/base/grappstar_base/params_gen.h (numbers as float, strings as str): the mock
+    reads the spec numbers the firmware is built with, so a params regenerate moves both together."""
+    out: Dict[str, Any] = {}
     try:
-        with open(p, encoding="utf-8") as f:
+        with open(_PARAMS_GEN, encoding="utf-8") as f:
             for line in f:
-                if line.startswith("#define P_VERSION "):
-                    return line.split('"')[1]
-    except (OSError, IndexError):
+                parts = line.split(None, 2)
+                if len(parts) < 3 or parts[0] != "#define":
+                    continue
+                v = parts[2].strip()
+                if v.startswith('"'):
+                    out[parts[1]] = v.split('"')[1]
+                else:
+                    try:
+                        out[parts[1]] = float(v.rstrip("f"))
+                    except ValueError:
+                        pass
+    except OSError:
         pass
-    return "1.3.8"
+    return out
 
 
-PARAMS_VERSION = _params_version()
+_P = _params_gen()
 
-# ---- drum (params.DRUM, base_logic.h Cfg): zones in travel order (name, lo, hi, closed code contacts)
-# code edges as built (params.DRUM code_edges 6, 34, 50, 62, 302, 342: the firmware edge table)
-ZONES = (("LAUNCH", -4.0, 6.0, "a"), ("L_TO_N", 6.0, 34.0, "ab"), ("NEUTRAL", 34.0, 50.0, "b"),
-         ("WRAP_PREP", 50.0, 62.0, "bc"), ("WRAP", 62.0, 302.0, "c"), ("N_TO_R", 302.0, 342.0, "ac"),
-         ("REEL", 342.0, 352.0, "abc"))
-ZONE_NAMES = tuple(z[0] for z in ZONES)
-ZI = {n: i for i, n in enumerate(ZONE_NAMES)}
-DRUM_DEG = {"LAUNCH": 0.0, "NEUTRAL": 41.0, "REEL": 347.0, "WRAPPED": 314.0}
-TARGET_ZONE = {"LAUNCH": "LAUNCH", "NEUTRAL": "NEUTRAL", "REEL": "REEL", "WRAPPED": "N_TO_R"}
-DRUM_ORDER = ("LAUNCH", "NEUTRAL", "WRAPPED", "REEL")   # physical order of the stop points along the drum travel
-DETENTS = ("LAUNCH", "NEUTRAL", "REEL")                 # the stop points "mode" goes to
-DRUM_POS_OF = {"LAUNCH": "LAUNCH", "NEUTRAL": "NEUTRAL", "REEL": "REEL", "N_TO_R": "WRAPPED"}
-N_WRAPS = MAX_WRAPS = 7
-WRAP_FROM, WRAP_TO = 62.0, 302.0
-WRAP_DEG = (WRAP_TO - WRAP_FROM) / N_WRAPS             # drum travel per capstan wrap
-COLLAR_N_DEG = 318.0      # in N_TO_R the collar stays NEUTRAL below this
-LN_ENGAGE, NR_ENGAGE = 12.0, 336.0                     # SW_DOG_L closed below, SW_DOG_R closed above
-DRUM_DPS = 8.1
-PARK_TOL = 4.0            # atPark()
+
+def _p(name: str, default: float) -> float:
+    v = _P.get(name)
+    return float(v) if isinstance(v, (int, float)) else default
+
+
+PARAMS_VERSION = str(_P.get("P_VERSION", "1.6.0-D51"))
+
+STATES = ("IDLE", "READY", "COCK", "TAKE_UP", "FIRE", "REEL", "TOW", "RETRIEVE", "HOLD", "JOG", "FAULT")
+PHASES = ("REST", "COCKING", "COCKED", "FIRING", "RESETTING")
+FAULTS = ("STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT", "BAD_STATE", "DART_STUCK")
+SW_KEYS = {"H": "SW_HOME", "S": "SW_SEATED", "I": "SW_INDEX"}
 # ---- wiper (45 rpm free = 270 deg/s at full duty)
 N0_DPS = 270.0
-AIM_DIR, COCK_DIR, REEL_DIR = -1, +1, +1
-# ---- aim train (base_logic.h loadAimTable default: pitch every 100 aim deg over one 3600 deg cycle)
-AIM_TABLE = (6.01, 6.24, 6.93, 8.12, 9.83, 12.10, 14.93, 18.32, 22.22, 26.50, 30.98, 35.39, 39.42, 42.76, 45.19,
-             46.62, 47.06, 46.59, 45.37, 43.52, 41.20, 38.54, 35.64, 32.59, 29.49, 26.39, 23.36, 20.46, 17.72, 15.19,
-             12.91, 10.91, 9.21, 7.85, 6.85, 6.23, 6.01)
-AIM_CYCLE_DEG = 3600.0
-PITCH_MIN, PITCH_MAX = 6.0, 47.0
-AIM_TOL_DEG = 0.75
-AIM_HOME_DEG = 3502.0      # firmware default aim_home_deg: where SW_RAIL_LOW closes on the backward run
-LOW_WIN_DEG = 97.6         # cad-sensors: SW_RAIL_LOW closed within +-9.76 crank deg (97.6 aim deg) of the LOW dead point
-AIM_DPS, AIM_SLOW_DPS, AIM_SLOW_DEG = N0_DPS * 200 / 255, N0_DPS * 110 / 255, 60.0
-# ---- shot cycle (wiper deg forward from rest, one big gear turn per shot)
-CYCLE_DEG = 553.8
-HOME_OPEN_DEG, HOME_WIN_DEG = 4.0, 12.0
-COCK_END_DEG, COCK_SLOW_FROM = 415.0, 380.0
-RELEASE_DEG, RELEASE_WIN_DEG = 432.7, 15.0
-GAP_CLOSE_DEG = 531.0      # firmware default gap_close_deg: where SW_GAP closes on the reset run
-GAP_WIN_DEG = 14.9 * 40.0 / 26.0   # cad-sensors: SW_GAP closed within +-14.9 big-gear deg (22.9 wiper deg) of rest
-DECOCK_EXTRA_DEG = 15.0
-COCK_DPS, COCK_SLOW_DPS = N0_DPS, N0_DPS * 140 / 255
-FIRE_DPS, RESET_DPS = N0_DPS, N0_DPS * 200 / 255
-DECOCK_DPS, JOG_DPS = N0_DPS * 120 / 255, N0_DPS * 150 / 255
-FLY_DPS = N0_DPS * 64 / 255                            # fly-in creep / the REEL take-up of the centering jog
-CENTER_DEG, DOG_WINDOW_DEG = 6.0, 16.0                 # params DRUM unload_jog_deg; collar dog window
+# ---- shot cycle (wiper deg forward from rest, one big gear turn per shot; params D51 via params_gen.h)
+CYCLE_DEG = _p("P_D51_SHOT_CYCLE_DEG", 553.8)
+HOME_OPEN_DEG = _p("P_D51_SHOT_HOME_OPEN_DEG", 9.0)
+COCK_STOP_DEG = _p("P_D51_SHOT_COCK_STOP_DEG", 395.0)
+RELEASE_DEG = _p("P_D51_SHOT_RELEASE_DEG", 432.7)
+REST_EARLY_DEG = 25.0           # the reset stops this far before the rest
+COCK_SLOW_DEG = 60.0
+STROKE_M = 0.2409               # carriage travel from the first tooth to the release
 TOKEN_S = 3.0
 JOG_MAX_MS = 1500
-# ---- reel (capstan 41 mm line centre x 50/22) and take-up
-LINE_PER_WIPER_DEG = math.pi * 0.041 * (50.0 / 22.0) / 360.0
-REEL_MPS = N0_DPS * LINE_PER_WIPER_DEG                 # line speed at duty 1, light load (about 0.22 m/s)
-TAKEUP_MPS = 0.3          # take-up line speed per unit duty (0.09 m/s at duty 0.3)
-TAKEUP_SLIP_N = 5.0       # FIRM take-up clutch
-LINE_K = 400.0            # N per metre once the line is taut
-LIMIT_N, LIMIT_MAX_N = 50.0, 55.0   # tow cap at the dart (params 1.3.2, D46; was 60 by D43)
-RESUME_FRAC = 0.6
-TENSION_IGNORE_S = 0.35
-TAPER_FRAC = 0.30
-REEL_DUTY = 220.0 / 255.0
-REEL_MIN_DUTY = 70.0 / 255.0
-TAKEUP_MAX_DUTY = 102.0 / 255.0
-TIDY_MS = 3000
-TIDY_STEADY_S, TIDY_MAX_S = 2.0, 15.0
-APPROACH_S = 30.0         # retrieve with line_m unknown: DART_STUCK after this (config.h approachMaxMs)
-TAKEUP_MPS_PER_DUTY, TAKEUP_MPS_OFF = 0.29, 0.03   # config.h: slowest take-up speed = 0.29 x duty - 0.03 m/s
-
-
-def approach_s(line_m: Optional[float], duty: float) -> float:
-    """base-1.2.1 approachLimit(): 10 + 1.5 x line_m / v, at least 20 s, at most 600 s; 30 s with line_m unknown."""
-    if line_m is None:
-        return APPROACH_S
-    d = min(max(duty, REEL_MIN_DUTY), TAKEUP_MAX_DUTY)
-    v = max(0.02, TAKEUP_MPS_PER_DUTY * d - TAKEUP_MPS_OFF)
-    return min(600.0, max(20.0, 10.0 + 1.5 * line_m / v))
+# ---- reel: rotor turns per wiper turn, line wound at the spool pack radius (params D51: 1.25, 18 mm empty, 25.5 mm
+# full, 20 m)
+ROTOR_RATIO = _p("P_D51_REEL_ROTOR_RATIO", 1.25)
+R_EMPTY = _p("P_D51_REEL_SPOOL_R_EMPTY", 18.0) / 1000.0
+R_FULL = _p("P_D51_REEL_SPOOL_R_FULL", 25.5) / 1000.0
+LINE_TOTAL_M = _p("P_D51_REEL_LINE_M", 20.0)
+TAKEUP_DUTY, TAKEUP_M = 77 / 255.0, 0.26
+APPROACH_DUTY, SEAT_SLOW_M = 77 / 255.0, 1.5
+LINE_K = 400.0                  # N per metre once an anchored line is taut
+SEAT_K = 3000.0                 # N per metre once the dart presses the pusher
+LIMIT_N = _p("P_D51_TENSION_TOW_LIMIT_N", 40.0)
+LIMIT_MAX_N = _p("P_D51_TENSION_TOW_LIMIT_MAX_N", 50.0)
+APPROACH_N = _p("P_D51_TENSION_APPROACH_N", 20.0)
+TAKEUP_N = _p("P_D51_TENSION_TAKEUP_N", 3.0)
+JOG_MAX_N = 10.0
+K_N_PER_A = _p("P_D51_TENSION_K_N_PER_A", 13.2)
+TENSION_OFFSET_N = _p("P_D51_TENSION_OFFSET_N", -1.5)
+TENSION_IGNORE_S = 0.08
+REEL_MIN_DUTY = 70 / 255.0
 REEL_MAX_S = 240.0
-TRIP_A, COCK_TRIP_A, TOW_TRIP_A, TAKEUP_TRIP_A, HARD_TRIP_A = 5.0, 6.5, 6.5, 2.5, 17.0
+MPS_PER_DUTY, MPS_OFF = 0.13, 0.01   # config.h: slowest line speed = 0.13 x duty - 0.01 m/s
+APPROACH_MIN_S, APPROACH_UNKNOWN_S = 20.0, 600.0
 # ---- power, protocol
-VBAT_LOW, VBAT_PRESENT = 9.9, 6.0
+VBAT_PRESENT, VBAT_LOW = 6.0, 9.9
 TEL_SLOW_S, TEL_FAST_S = 0.10, 0.05
-
-STATES = ("IDLE", "MODE", "AIM", "COCK", "FIRE", "WRAP", "UNWRAP", "REEL", "HOLD", "JOG", "DECOCK", "SAFING",
-          "FAULT")
-PHASES = ("REST", "COCKING", "COCKED", "FIRING", "RESETTING", "UNKNOWN")
-FAULTS = ("STALL", "OVERCURRENT", "DRUM_TIMEOUT", "DRUM_SENSOR", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT",
-          "BAD_STATE", "DART_STUCK")
-# telemetry "sw" keys in the firmware's order (config.h SW_TEL): closed contacts only, value 1, absent = open
-SW_KEYS = {"a": "SW_DRUM_A", "b": "SW_DRUM_B", "c": "SW_DRUM_C", "l": "SW_DOG_L", "r": "SW_DOG_R", "n": "SW_N20",
-           "H": "SW_HOME", "G": "SW_GAP", "L": "SW_RAIL_LOW", "S": "SW_SEATED", "W": "SW_ARM", "I": "SW_INDEX"}
-
-# settable keys (base_logic.h keys(), plus tow_trip_a of base-1.2.1): name -> (lo, hi)
-SET_KEYS = {"limit_n": (1, LIMIT_MAX_N), "k_n_per_a": (0.1, 200), "tension_offset_n": (-50, 50), "free_a": (0, 10),
-            "amps_per_volt": (1, 200), "offset_a": (0, 5), "hx_n_per_count": (1e-7, 1), "drum_dps": (5, 720),
-            "aim_tol": (0.1, 5), "aim_offset": (-20, 20), "line_m": (0, 100), "trip_a": (3, 19),
-            "cock_trip_a": (3, 19), "tow_trip_a": (3, 19), "vbat_low": (6, 12), "aim_home_deg": (-7200, 7200),
-            "gap_close_deg": (480, 553), "host_timeout_s": (0, 600)}
-# keys refused (BUSY) while any motor moves or while holding (base_logic.h cmdSet "live")
-LIVE_KEYS = ("k_n_per_a", "tension_offset_n", "free_a", "amps_per_volt", "offset_a", "hx_n_per_count", "trip_a",
-             "cock_trip_a", "tow_trip_a", "gap_close_deg")
-# cal factory: the params defaults of the bench settings
-FACTORY = {"limit_n": LIMIT_N, "k_n_per_a": 13.1, "tension_offset_n": -2.3, "free_a": 1.5, "amps_per_volt": 12.5,
-           "offset_a": 0.0, "hx_n_per_count": 1 / 21000.0, "drum_dps": DRUM_DPS, "aim_tol": AIM_TOL_DEG,
-           "aim_offset": 0.0, "aim_home_deg": AIM_HOME_DEG, "gap_close_deg": GAP_CLOSE_DEG, "trip_a": TRIP_A,
-           "cock_trip_a": COCK_TRIP_A, "tow_trip_a": TOW_TRIP_A, "vbat_low": VBAT_LOW}
-BOOL_KEYS = ("require_seated", "vbat_wired")
-DRUM_FAULTS = ("DRUM_TIMEOUT", "DRUM_SENSOR")
-HOLD_LAUNCH = "launch train not at rest: the wiper worm holds the spring (a shift under load could dry fire)"
+FACTORY = dict(limit_n=LIMIT_N, k_n_per_a=K_N_PER_A, tension_offset_n=TENSION_OFFSET_N,
+               free_a=_p("P_WIPER_FREE_A", 1.5), amps_per_volt=12.5, offset_a=0.0,
+               trip_a=_p("P_D51_TRIPS_A_REEL_IN", 5.0), cock_trip_a=_p("P_D51_TRIPS_A_COCK", 6.5),
+               tow_trip_a=_p("P_D51_TRIPS_A_TOW", 6.5), vbat_low=VBAT_LOW, cock_stop_deg=COCK_STOP_DEG,
+               takeup_n=TAKEUP_N, takeup_m=TAKEUP_M)
+KEY_RANGES = dict(limit_n=(1, LIMIT_MAX_N), k_n_per_a=(0.1, 200), tension_offset_n=(-50, 50), free_a=(0, 10),
+                  amps_per_volt=(1, 200), offset_a=(0, 5), line_m=(0, 100), trip_a=(3, 19), cock_trip_a=(3, 19),
+                  tow_trip_a=(3, 19), vbat_low=(6, 12), cock_stop_deg=(300, RELEASE_DEG - 30), takeup_n=(0.5, 15),
+                  takeup_m=(0.05, 1.0), host_timeout_s=(0, 600))
+LIVE_KEYS = ("k_n_per_a", "tension_offset_n", "free_a", "amps_per_volt", "offset_a", "trip_a", "cock_trip_a",
+             "tow_trip_a", "cock_stop_deg", "takeup_n", "takeup_m")
 
 
-def pitch_at(phase: float, offset: float = 0.0) -> float:
-    """The firmware's default aim table (periodic, linear interpolation) at an aim phase."""
-    x = phase % AIM_CYCLE_DEG
-    step = AIM_CYCLE_DEG / (len(AIM_TABLE) - 1)
-    i = min(int(x // step), len(AIM_TABLE) - 2)
-    f = (x - i * step) / step
-    return AIM_TABLE[i] + (AIM_TABLE[i + 1] - AIM_TABLE[i]) * f + offset
+def r_pack(line_out_m: Optional[float]) -> float:
+    """Spool pack radius (m) with line_out_m off the spool (None: the empty spool, as the firmware assumes)."""
+    on = 0.0 if line_out_m is None else min(max(LINE_TOTAL_M - line_out_m, 0.0), LINE_TOTAL_M)
+    return math.sqrt(R_EMPTY ** 2 + (R_FULL ** 2 - R_EMPTY ** 2) * on / LINE_TOTAL_M)
+
+
+def line_mps(duty: float, line_out_m: Optional[float] = 3.0) -> float:
+    """Line speed winding a light load at a duty."""
+    return duty * N0_DPS * ROTOR_RATIO / 360.0 * 2 * math.pi * r_pack(line_out_m)
+
+
+def approach_s(line_m: Optional[float], duty: float = APPROACH_DUTY) -> float:
+    """retrieve time limit (base_logic.h cmdReel): the longer of 20 s and 10 + 1.5 x (the fast part at full duty plus
+    the last 1.5 m at the approach duty) at the slowest line speed; 600 s with line_m unknown."""
+    if line_m is None:
+        return APPROACH_UNKNOWN_S
+    v_fast = max(0.02, MPS_PER_DUTY * 1.0 - MPS_OFF)
+    v = max(0.02, MPS_PER_DUTY * max(duty, REEL_MIN_DUTY) - MPS_OFF)
+    fast = max(0.0, line_m - SEAT_SLOW_M)
+    return min(600.0, max(APPROACH_MIN_S, 10.0 + 1.5 * fast / v_fast + 1.5 * min(line_m, SEAT_SLOW_M) / v))
 
 
 def _n(v: Optional[float], dec: int):
-    """A number the way JOut.num prints it: dec decimals, trailing zeros trimmed (3.00 -> 3), NaN -> null."""
-    if v is None or (isinstance(v, float) and not math.isfinite(v)):
+    if v is None or not isinstance(v, (int, float)) or not math.isfinite(v):
         return None
     r = round(float(v), dec)
-    if r == 0:
-        return 0
     return int(r) if r == int(r) else r
 
 
@@ -202,9 +161,9 @@ def _dump(obj: dict) -> str:
 
 
 class World:
-    """What the line is attached to. The default is a dart sitting in the cradle.
+    """What the line is attached to. The default is a dart sitting in the carriage.
 
-    dart: "seated" (in the cradle), "flying", "free" (on the ground, not anchored), "anchored".
+    dart: "seated" (in the carriage), "flying", "free" (on the ground, not anchored), "anchored".
     slack_m: line that must come in before the line goes taut (anchored dart).
     """
 
@@ -216,27 +175,26 @@ class World:
         self.drag_free_n = 2.0      # pull needed to drag a free dart home
 
     def default_flight(self, t: float) -> float:
-        """Line out after fire: about 10 m/s then the dart lands at about 8 m after 1 s."""
-        return min(8.0, 10.0 * t * (1.0 - 0.1 * t)) if t < 1.2 else 8.0
+        """Line out after fire: the dart lands at about 4.2 m (34 deg rail) after about 1 s."""
+        return min(4.2, 7.0 * t * (1.0 - 0.25 * t)) if t < 1.0 else 4.2
 
 
 class MockBase:
-    def __init__(self, transport: Any = None, time_scale: float = 1.0, load_cell: bool = True,
+    def __init__(self, transport: Any = None, time_scale: float = 1.0, load_cell: bool = False,
                  world: Optional[World] = None, seed: int = 0, tel_hz: float = 10.0, fresh: bool = False,
-                 seat_ends_any_reel: bool = False, drum_at: str = "NEUTRAL"):
-        """fresh=True: a new build with no NVS record (phase UNKNOWN, aim unknown: run cal cock_rest first).
-        The default is a calibrated base that booted at rest, aim known, drum at drum_at (a stop point name)."""
+                 seat_ends_any_reel: bool = False, drum_at: str = ""):
+        """fresh=True: a new build with no flash record (the rest position in the gap unknown). load_cell, drum_at
+        and seat_ends_any_reel are accepted for older callers and ignored (D51 has no load cell and no drum)."""
         if transport is None:
             transport, self.client_end = pipe_pair()
         else:
             self.client_end = None
         self.tr = transport
         self.scale = float(time_scale)
-        self.load_cell = load_cell
+        self.load_cell = False
         self.world = world or World()
         self.rng = random.Random(seed)
         self.tel_hz = tel_hz
-        self.seat_ends_any_reel = seat_ends_any_reel
         self.lock = threading.RLock()
         self._txlock = threading.Lock()
         # ---- live state (firmware names in comments)
@@ -245,44 +203,43 @@ class MockBase:
         self.fault_why = ""
         self.fault_present = False          # test hook: clear answers STILL_PRESENT while True
         self.booted = False
-        self.drum_deg = DRUM_DEG.get(drum_at, DRUM_DEG["NEUTRAL"])
-        self.drum_running = False
-        self.aim_phase = 1100.0             # truth: aim train phase (deg of wiper travel in the aim direction)
-        self.aim_known = not fresh
-        self.aim_offset = 0.0
-        self.aimed = False
-        self.aim_target: Optional[float] = None
+        self.phase = "REST"
         self.cock_deg = 0.0                 # truth: launch train angle inside the shot cycle
-        self.phase = "UNKNOWN" if fresh else "REST"
-        self.phase_hint = -1.0              # phaseHint: last angle when the phase became UNKNOWN
+        self.cock_known = not fresh
+        self.phase_hint = -1.0              # (kept for older tests)
+        self.taken_up = False
+        self.taut = False
+        self.near_release = False
+        self.seated_at_cock = False         # seatedAtCock: SW_SEATED read as the cock started (counts while drawn)
+        self.slack_cock = 0.0               # line slack made by the cock (m)
+        self.tu_wound_m = 0.0               # line wound since the cock ended (the take-up counts from there)
         self.token: Optional[int] = None
         self.token_t = 0.0
         self.token_expired = False
-        self.t_fire: Optional[float] = None
         self.line_m = 0.0                   # truth: line out (m)
         self.line_est = 0.0                 # firmware estimate (lineM)
         self.line_known = True
-        self.tension = 0.0                  # truth: line tension (N)
+        self.tension = 0.0                  # truth: line tension at the dart (N)
         self.wiper_deg = 0.0
         self.rpm = 0.0
         self.amps = 0.0
         self.peak_a = 0.0
+        self.edges = 0
         self.vbat0 = 12.4
         self.vbat = 12.4
         self.require_seated = True
+        self.require_taut = False           # bench option (the take-up stops by wound length)
         self.vbat_wired = True
-        self.enc_sign = 1
         self.settings: Dict[str, float] = dict(FACTORY, host_timeout_s=0.0)
-        self.seated_at_cock = False         # seatedAtCock: SW_SEATED read as the cock started (counts while COCKED)
-        self.gap_open_deg: Optional[float] = None   # where SW_GAP opened during the last cock (COCKED gap_deg)
-        self.code_bad = False               # test hook: drum code invalid (drum_pos UNKNOWN, POSITION_UNKNOWN)
         self.ev_drops = 0
-        self.tension_cal = False             # base-1.3.0 (F28): true once k_n_per_a or tension_offset_n is set
+        self.tension_cal = False
+        self.hold_tow = False
         self.last_rx_t = 0.0                # sim time of the last line from the host (host watchdog)
         self.commands = self._commands()
         self._defer: Optional[list] = None  # events raised while a command is handled, sent after its reply
         self.op: Dict[str, Any] = {}
         self._seat_prev = self.seat_contact()
+        self.t_fire: Optional[float] = None
         # ---- test hooks
         self.fail_next: Dict[str, str] = {}   # command name -> fault code raised part way through its motion
         self.ignore: set = set()              # command names that get no reply (timeout tests)
@@ -293,169 +250,51 @@ class MockBase:
         self._stop = threading.Event()
         self._threads: list = []
 
-    # ------------------------------------------------ views (modeName, drumPos, wrapsAt, ...)
-    def zone(self) -> Optional[str]:
-        """The drum code sector, None when the code is invalid."""
-        if self.code_bad:
-            return None
-        d = self.drum_deg
-        for name, lo, hi, _ in ZONES:
-            if d < hi:
-                return name
-        return "REEL"
-
-    def zi(self) -> int:
-        z = self.zone()
-        return -1 if z is None else ZI[z]
-
-    def dog_l(self) -> bool:
-        return not self.code_bad and self.drum_deg < LN_ENGAGE
-
-    def dog_r(self) -> bool:
-        return not self.code_bad and self.drum_deg > NR_ENGAGE
-
-    @property
-    def mode(self) -> str:
-        """modeName(): what the collar really does."""
-        z = self.zone()
-        if z == "LAUNCH" and not self.dog_r():
-            return "LAUNCH"
-        if z == "REEL" and not self.dog_l():
-            return "REEL"
-        if (z in ("NEUTRAL", "WRAP_PREP", "WRAP") or (z == "N_TO_R" and self.drum_deg < COLLAR_N_DEG)) \
-                and not self.dog_l() and not self.dog_r():
-            return "NEUTRAL"
-        return "NONE"
-
-    @mode.setter
-    def mode(self, to: str) -> None:       # tests that place the drum by hand
-        if to in DRUM_DEG:
-            self.drum_deg = DRUM_DEG[to]
-
-    @property
-    def drum_known(self) -> bool:
-        return not self.code_bad             # the drum code is absolute
-
-    @property
-    def wraps_known(self) -> bool:
-        return not self.code_bad
-
-    @property
-    def pitch(self) -> Optional[float]:
-        return pitch_at(self.aim_phase, self.aim_offset) if self.aim_known else None
-
-    @property
-    def cock(self) -> Optional[float]:
-        p = self.phase
-        if p == "REST":
-            return 0.0
-        if p in ("COCKED", "FIRING"):
-            return 1.0
-        if p == "COCKING":
-            return min(1.0, max(0.0, self.cock_deg / COCK_END_DEG))
-        if p == "RESETTING":
-            return max(0.0, 1 - (self.cock_deg - RELEASE_DEG) / (CYCLE_DEG - RELEASE_DEG))
-        return None
-
-    def detent(self) -> Optional[str]:
-        """detentClosed(): LAUNCH / NEUTRAL / REEL when the drum is in that sector, else None."""
-        z = self.zone()
-        return z if z in DETENTS else None
-
-    def wraps(self) -> int:
-        z = self.zone()
-        if z in ("N_TO_R", "REEL"):
-            return N_WRAPS
-        if z != "WRAP":
-            return 0
-        f = (self.drum_deg - WRAP_FROM) / (WRAP_TO - WRAP_FROM) * N_WRAPS
-        return max(0, min(N_WRAPS, int(math.floor(f + 0.15))))
-
-    def in_wrap_sectors(self) -> bool:
-        return self.zi() >= ZI["WRAP"]
-
-    def drum_pos(self) -> str:
-        z = self.zone()
-        if z is None:
-            return "UNKNOWN"
-        return DRUM_POS_OF.get(z, "BETWEEN")
-
-    def seated(self) -> bool:
-        """The dart in the cradle (truth)."""
-        return self.world.dart == "seated" and self.line_m <= 0.01
+    # ------------------------------------------------ views
+    def home_closed(self) -> bool:
+        """SW_HOME: the carriage on its front stop (at rest, or released and resetting)."""
+        return self.phase in ("REST", "RESETTING") or self.cock_deg < HOME_OPEN_DEG
 
     def seat_contact(self) -> bool:
-        """SW_SEATED as built: the carriage plunger presses its lever only with the carriage on its front stop."""
-        return self.seated() and self.home_closed()
+        """SW_SEATED: the dart on the pusher, readable only with the carriage home."""
+        return self.world.dart == "seated" and self.home_closed()
 
     def seated_ok(self) -> bool:
-        """seatedOk(): the contact, or while COCKED the reading taken when the cock started."""
-        return self.seat_contact() or (self.phase == "COCKED" and self.seated_at_cock)
+        return self.seat_contact() or (self.phase in ("COCKING", "COCKED") and self.seated_at_cock)
 
-    def home_closed(self) -> bool:
-        """SW_HOME: carriage fully forward (before the first tooth, or after the release until the cycle ends)."""
-        return self.cock_deg < HOME_OPEN_DEG or self.cock_deg >= RELEASE_DEG
+    def ready(self) -> bool:
+        return self.phase == "COCKED" and self.taken_up
 
-    def gap_closed(self) -> bool:
-        """SW_GAP as built: big gear within 22.9 wiper deg of rest (cad-sensors), so also early in the draw."""
-        return self.cock_deg < GAP_WIN_DEG or self.cock_deg >= CYCLE_DEG - GAP_WIN_DEG
-
-    def takeup_zone(self) -> bool:
-        """cmdReel 'neutral': collar NEUTRAL in the NEUTRAL sector or at the WRAPPED park (below 318)."""
-        z = self.zone()
-        return (z == "NEUTRAL" or (z == "N_TO_R" and self.drum_deg < COLLAR_N_DEG)) and not self.dog_l() \
-            and not self.dog_r()
-
-    def launch_centred(self) -> bool:
-        return self.mode == "LAUNCH" and not self.drum_running and abs(self.drum_deg - DRUM_DEG["LAUNCH"]) <= 6
-
-    def loaded_known(self) -> bool:
+    def drawn(self) -> bool:
         return self.phase in ("COCKING", "COCKED", "FIRING")
 
-    def maybe_loaded(self) -> bool:
-        return self.phase != "REST" or self.cock_deg > HOME_OPEN_DEG + 0.5 or not self.home_closed()
-
-    def launch_exit_check(self) -> Optional[str]:
-        if self.maybe_loaded() or not self.gap_closed():
-            return "LAUNCH_BUSY"
-        return None
-
     def sw(self) -> dict:
-        out = {}
-        z = self.zone()
-        if z is not None:
-            for key in ZONES[ZI[z]][3]:
-                out[key] = 1
-        if self.dog_l():
-            out["l"] = 1
-        if self.dog_r():
-            out["r"] = 1
-        out["n"] = 1                          # N20 in mesh (no hand mode in the mock)
+        d = {}
         if self.home_closed():
-            out["H"] = 1
-        if self.gap_closed():
-            out["G"] = 1
-        if self.rail_low():
-            out["L"] = 1                     # rail near its low dead point (aim home)
+            d["H"] = 1
         if self.seat_contact():
-            out["S"] = 1
-        wf = ((self.drum_deg - WRAP_FROM) / WRAP_DEG) % 1.0
-        if z == "WRAP" and 0.014 <= wf <= 0.986:
-            out["W"] = 1                     # cad-reel: SW_ARM closed while the cup is away, opens about +-5 deg at home
-        return {k2: out[k2] for k2 in SW_KEYS if k2 in out}
-
-    def rail_low(self) -> bool:
-        """SW_RAIL_LOW as built: closed within 97.6 aim deg of the LOW dead point (aim phase 0)."""
-        a = self.aim_phase % AIM_CYCLE_DEG
-        return a < LOW_WIN_DEG or a >= AIM_CYCLE_DEG - LOW_WIN_DEG
+            d["S"] = 1
+        if (self.wiper_deg % 60.0) < 24.0:
+            d["I"] = 1
+        return d
 
     def moving(self) -> bool:
-        return self.drum_running or self.state not in ("IDLE", "HOLD", "FAULT")
+        return self.state not in ("IDLE", "HOLD", "FAULT")
 
-    # ------------------------------------------------ run
+    def state_name(self) -> str:
+        return "READY" if self.state == "IDLE" and self.ready() else self.state
+
+    def cock_stop(self) -> float:
+        return min(self.settings["cock_stop_deg"], RELEASE_DEG - 30.0)
+
+    def k_now(self) -> float:
+        if self.line_known:
+            return self.settings["k_n_per_a"] * R_FULL / r_pack(self.line_est)
+        return self.settings["k_n_per_a"] * R_FULL / r_pack(0.0 if self.seat_contact() else None)
+
+    # ------------------------------------------------ threads
     def start(self) -> "MockBase":
-        self._send({"evt": "HELLO", "fw": FW, "reset": "POWERON", "hx711": bool(self.load_cell), "as5600": True,
-                    "pwm": True})
+        self._send({"evt": "HELLO", "fw": FW, "reset": "POWERON", "pwm": True})
         for fn, name in ((self._rx_loop, "mock-base-rx"), (self._sim_loop, "mock-base-sim")):
             th = threading.Thread(target=fn, name=name, daemon=True)
             th.start()
@@ -492,8 +331,7 @@ class MockBase:
             if not line:
                 continue
             with self.lock:
-                # the reply to a command is written before any event that command caused
-                self._defer = []
+                self._defer = []           # the reply to a command is written before any event that command caused
                 try:
                     reply = self.handle_line(line)
                 except Exception as e:  # never crash the mock
@@ -525,16 +363,15 @@ class MockBase:
 
     # ------------------------------------------------ telemetry and events
     def telemetry(self, lean: bool = False) -> dict:
-        """telBuild(): the full form, or the lean form (fewer decimals, null fields left out, lean true)."""
         d1, d2 = (0, 1) if lean else (1, 2)
+        winding = self.state in ("TOW", "HOLD", "REEL", "RETRIEVE", "TAKE_UP") or (
+            self.state == "JOG" and self.op.get("dir") == -1)
         tel: Dict[str, Any] = {
-            "state": self.state, "mode": self.mode,
-            "drum_deg": _n(self.drum_deg, d1) if self.drum_known else None, "drum_pos": self.drum_pos(),
+            "state": self.state_name(), "phase": self.phase,
+            "cock_deg": _n(self.cock_deg, d1) if self.cock_known else None,
             "wiper_deg": _n(self.wiper_deg, d1), "rpm": _n(self.rpm, d1), "amps": _n(self.amps, d1),
-            "pitch_deg": _n(self.pitch, d2), "cock": _n(self.cock, 2),
-            "wraps": self.wraps() if self.wraps_known else None,
             "line_m": _n(self.line_est, d2) if self.line_known else None,
-            "tension_n": _n(self.tension, d1) if self.load_cell else None,
+            "tension_n": _n(self.tension, d1) if winding else None,
             "sw": self.sw(), "fault": self.fault, "vbat": _n(self.vbat, 1) if self.vbat_wired else None}
         if lean:
             tel = {k: v for k, v in tel.items() if v is not None}
@@ -546,8 +383,7 @@ class MockBase:
             s = _dump({"tel": self.telemetry(lean)})
             if len(s) <= MAX_LINE:
                 return s
-        return _dump({"tel": {"state": self.state, "mode": self.mode, "drum_pos": self.drum_pos(),
-                              "fault": self.fault, "trunc": True}})
+        return _dump({"tel": {"state": self.state_name(), "phase": self.phase, "fault": self.fault, "trunc": True}})
 
     def evt(self, name: str, **kw) -> None:
         d = {"evt": name, "t": self.now_ms()}
@@ -559,102 +395,37 @@ class MockBase:
         else:
             self._send_line(s)
 
-    def _ev_mode(self, ok: bool, err: Optional[str] = None, why: Optional[str] = None) -> None:
-        kw: Dict[str, Any] = {"ok": ok, "mode": self.mode, "drum_pos": self.drum_pos()}
-        if err:
-            kw["err"] = err
-        if why:
-            kw["why"] = why
-        self.evt("MODE", **kw)
-
-    def _ev_aimed(self, ok: bool, err: Optional[str] = None) -> None:
-        kw: Dict[str, Any] = {"ok": ok, "pitch_deg": _n(self.pitch, 2), "target_deg": _n(self.aim_target, 2)}
-        if err:
-            kw["err"] = err
-        self.evt("AIMED", **kw)
-
-    # ------------------------------------------------ faults (raise, safeToNeutral, safeTarget, atPark)
-    def _hold_reason(self, code: Optional[str]) -> Optional[str]:
-        """safeToNeutral(): None if the drum may go to its safe park now, else why it must hold."""
-        if code in DRUM_FAULTS:
-            return "drum fault"
-        if self.code_bad:
-            return "drum code invalid"
-        if self.zi() >= ZI["WRAP"]:          # base-1.2.1 safeToNeutral: wraps on -> the drum holds (D27)
-            return "wraps on: the drum holds, the operator unwraps when safe"
-        if self.loaded_known() or (self.zi() <= ZI["L_TO_N"] and self.maybe_loaded()):
-            return HOLD_LAUNCH
-        return None
-
-    def _safe_target(self) -> str:
-        """REEL or N_TO_R: the WRAPPED park (never back through the wrap window), otherwise NEUTRAL."""
-        return "WRAPPED" if self.zone() in ("REEL", "N_TO_R") else "NEUTRAL"
-
-    def _at_park(self, t: str) -> bool:
-        return self.zone() == TARGET_ZONE[t] and abs(self.drum_deg - DRUM_DEG[t]) < PARK_TOL and not self.drum_running
-
-    def _phase_lost(self) -> None:
-        if self.phase != "UNKNOWN" or self.cock_deg > self.phase_hint:
-            self.phase_hint = self.cock_deg
-        self.phase = "UNKNOWN"
+    # ------------------------------------------------ faults
+    def _settle_phase(self) -> None:
+        if self.phase == "FIRING":
+            self.phase, self.near_release = "COCKED", True
+        elif self.phase == "RESETTING":
+            self.phase = "REST"
+        if self.phase == "COCKING" and self.cock_deg >= self.cock_stop() - 1:
+            self.phase = "COCKED"
+        if self.phase == "REST":
+            self.near_release = False
 
     def raise_fault(self, code: str, drum_to_neutral: bool = True, why: Optional[str] = None) -> None:
-        self.rpm = 0.0
-        self.amps = 0.0
-        why = why or {"STALL": "wiper stalled", "OVERCURRENT": "wiper over %.1f A" % self.settings["trip_a"],
-                      "DRUM_TIMEOUT": "drum did not reach the target in time", "DRUM_SENSOR":
-                      "drum code jumped over a sector", "ANGLE_SENSOR": "AS5600 lost while the wiper runs",
-                      "SWITCH_DISAGREE": "SW_DOG_L and SW_DOG_R both closed", "BROWNOUT":
-                      "battery sagged under load", "BAD_STATE": "bad state", "DART_STUCK":
-                      "final approach: no SW_SEATED in time"}.get(code, code)
-        if self.state == "SAFING":           # a second fault stops the safing move
-            self.op = {}
-            self.drum_running = False
-            self.state = "FAULT"
-            self._ev_mode(False, "DRUM_HELD", why[:47])
-            return
         if self.state == "FAULT":
-            return                           # the first fault wins
-        self.fault, self.fault_why = code, why[:47]
-        self.seated_at_cock = False
-        if self.phase in ("COCKING", "FIRING", "RESETTING") or self.state in ("COCK", "FIRE", "DECOCK"):
-            self._phase_lost()               # a fault during launch-train motion: the phase is no longer trusted
+            return
+        self.fault, self.fault_why = code, why or f"injected {code}"
+        self._settle_phase()
         self.token = None
         self.evt("FAULT", code=code, why=self.fault_why)
         if code == "STALL":
             self.evt("STALL")
-        hold = self._hold_reason(code) if drum_to_neutral else "drum fault"
-        st = self._safe_target()
-        if not hold and not self._at_park(st):
-            self._start_drum(st, "safing", self.fail_next.pop("safing", None))
-            self.state = "SAFING"
-            return
-        self.op = {}
-        self.drum_running = False
-        self.state = "FAULT"
-        if hold and not self._at_park(st):
-            self._ev_mode(False, "DRUM_HELD", hold)
-        elif self._at_park(st):
-            self._ev_mode(True)
+        self.state, self.op = "FAULT", {}
+        self.rpm = self.amps = 0.0
 
     def inject_fault(self, code: str, present: bool = False, why: Optional[str] = None) -> None:
         with self.lock:
             self.fault_present = present
             self.raise_fault(code, why=why)
 
-    # ------------------------------------------------ simulation
-    def _start_drum(self, target: str, kind: str, fail: Optional[str] = None) -> None:
-        """startDrumMove(): centering jog when leaving an engaged collar (not when safing), then the run."""
-        z = self.zone()
-        jog = z in ("LAUNCH", "REEL") and z != TARGET_ZONE[target] and kind != "safing"
-        back_s = CENTER_DEG / JOG_DPS
-        fwd_s = DOG_WINDOW_DEG / FLY_DPS if z == "REEL" else 0.0
-        self.op = {"kind": kind, "target": target, "to": DRUM_DEG[target], "from": self.drum_deg, "fail": fail,
-                   "jog_end": self.sim_t + (fwd_s + back_s if jog else 0.0), "jog_back_s": back_s, "jog": z if jog else None,
-                   "takeup": DRUM_DEG[target] < self.drum_deg and self.zi() >= ZI["WRAP_PREP"]}
-
+    # ------------------------------------------------ the plant step
     def step(self, dt: float) -> None:
-        while dt > 1e-9:
+        while dt > 0:
             h = min(dt, 0.01)
             self._substep(h)
             dt -= h
@@ -663,455 +434,207 @@ class MockBase:
         self.sim_t += dt
         if not self.booted and self.sim_t >= 0.06:
             self.booted = True
-            self.evt("BOOT", fw=FW, record=True, was_moving=False, drum_known=self.drum_known,
-                     wraps_known=self.wraps_known, aim_known=self.aim_known, phase=self.phase, angle="AS5600")
+            self.evt("BOOT", fw=FW, record=True, was_moving=False, phase=self.phase, cock_known=self.cock_known,
+                     ready=self.ready(), home=self.home_closed(), seated=self.seat_contact())
         self._world_step(dt)
         if self.token is not None and self.sim_t - self.token_t > TOKEN_S:
             self.token, self.token_expired = None, True
-        self.rpm = 0.0
-        self.amps = 0.0
-        st = self.state
-        ht = self.settings["host_timeout_s"]
-        if ht > 0 and self.moving() and st not in ("FAULT", "SAFING") and self.sim_t - self.last_rx_t > ht:
-            self._cmd_stop(False)            # host watchdog: the stopped state with why stop, then HOST
+        hto = self.settings.get("host_timeout_s", 0.0)
+        if hto > 0 and self.moving() and self.sim_t - self.last_rx_t > hto:
+            self._cmd_stop(False)
             self.evt("ABORTED", what="HOST", why="host silent")
             self.last_rx_t = self.sim_t
-            return
-        if st in ("MODE", "SAFING", "WRAP", "UNWRAP"):
-            self._drum_step(dt)
-        elif st == "AIM":
-            self._aim_step(dt)
-        elif st == "COCK":
+        st = self.state
+        if st == "COCK":
             self._cock_step(dt)
+        elif st == "TAKE_UP":
+            self._takeup_step(dt)
         elif st == "FIRE":
             self._fire_step(dt)
-        elif st == "DECOCK":
-            self._decock_step(dt)
-        elif st == "REEL":
+        elif st in ("REEL", "TOW", "RETRIEVE"):
             self._reel_step(dt)
-        elif st == "HOLD":
-            self._hold_step(dt)
         elif st == "JOG":
             self._jog_step(dt)
-        if self.state in ("IDLE", "FAULT") and self.world.dart not in ("anchored", "flying"):
-            self.tension = 0.0 if self.line_m <= 0 or self.world.dart == "seated" else min(self.tension, 0.5)
-        self.peak_a = max(self.peak_a, self.amps)
+        if self.state in ("IDLE", "HOLD", "FAULT"):
+            self.rpm = self.amps = 0.0
         self.vbat = self.vbat0 - 0.05 * self.amps
-        self._seat_prev = self.seat_contact()
 
     def _world_step(self, dt: float) -> None:
         w = self.world
-        if self.t_fire is not None and w.dart == "flying":
-            t = self.sim_t - self.t_fire
+        if w.dart == "flying" and self.t_fire is not None:
             f = w.flight or w.default_flight
-            self.line_m = max(self.line_m, f(t))
-            self.tension = 0.8
-            if t > 1.5 and w.flight is None:
-                w.dart = "free"
+            self.line_m = max(self.line_m, f(self.sim_t - self.t_fire))
+        seat = self.seat_contact()
+        if seat and not self._seat_prev and self.state == "RETRIEVE":
+            self._end_motion()
+            self.line_est, self.line_known, self.line_m = 0.0, True, 0.0
+            self.evt("SEATED")
+        self._seat_prev = seat
 
-    def _wiper(self, direction: int, dps: float, amps: float) -> float:
-        """Turn the wiper for one step; returns its speed (deg/s)."""
+    def _maybe_fail(self, name: str) -> bool:
+        code = self.fail_next.get(name)
+        if code and self.op.get("t", 0) > 0.2:
+            del self.fail_next[name]
+            self.raise_fault(code, why=f"injected {code} during {name}")
+            return True
+        return False
+
+    def _wiper(self, direction: int, duty: float, dt: float, load_a: float = 0.0) -> float:
+        dps = N0_DPS * duty * (0.7 if load_a > 2.0 else 1.0)
+        self.wiper_deg += direction * dps * dt
         self.rpm = direction * dps / 6.0
-        self.amps = amps
-        return dps
+        self.amps = self.settings["free_a"] + load_a
+        self.peak_a = max(self.peak_a, self.amps)
+        self.op["t"] = self.op.get("t", 0.0) + dt
+        return dps * dt
 
-    def _drum_step(self, dt: float) -> None:
-        op = self.op
-        if "target" not in op:
-            self.state = "FAULT" if self.state == "SAFING" else "IDLE"
-            return
-        if self.sim_t < op["jog_end"]:       # centering jog (LAUNCH: 6 deg backward; REEL: window forward, then 6 back)
-            fwd = op["jog"] == "REEL" and self.sim_t < op["jog_end"] - op.get("jog_back_s", 0.0)
-            d = AIM_DIR if op["jog"] == "LAUNCH" else (REEL_DIR if fwd else -REEL_DIR)
-            self.wiper_deg += d * self._wiper(d, FLY_DPS if fwd else JOG_DPS, 1.5) * dt
-            return
-        target = op["to"]
-        d = target - self.drum_deg
-        stepd = self.settings["drum_dps"] * dt
-        fail = op.get("fail")
-        if fail:
-            span = abs(target - op["from"]) or 1.0
-            if abs(self.drum_deg - op["from"]) >= 0.4 * span:
-                op["fail"] = None
-                self.drum_running = False
-                if op["kind"] == "safing":   # the fault is already latched: report the failed move
-                    self.state = "FAULT"
-                    self.op = {}
-                    self._ev_mode(False, fail, "drum did not reach the target in time")
-                else:                        # mode, wrap, unwrap, a failed estop move: a drum fault
-                    self.raise_fault(fail)
-                return
-        if op["takeup"] and self.zone() in ("WRAP", "WRAP_PREP"):
-            self._takeup(TAKEUP_MAX_DUTY, dt)   # unwrapping: the take-up winds the freed line
-        elif op["target"] == "REEL" and self.drum_deg >= NR_ENGAGE - 18:
-            self.wiper_deg += self._wiper(REEL_DIR, N0_DPS * 51 / 255, 1.8) * dt   # fly-in
-        if abs(d) > stepd:
-            self.drum_running = True
-            self.drum_deg += stepd if d > 0 else -stepd
-            return
-        self.drum_deg = target
-        self.drum_running = False
-        kind = op["kind"]
-        self.op = {}
-        if op["target"] == "LAUNCH":
-            self.aim_known = self.aimed = False   # the dog window is unknown: the next aim re-homes
-        if kind == "safing":
-            self.state = "FAULT"
-            self._ev_mode(True)
-        elif kind == "wrap":
-            self.state = "IDLE"
-            self.evt("WRAPPED", ok=True, wraps=self.wraps())
-        elif kind == "unwrap":
-            self.state = "IDLE"
-            self.evt("UNWRAPPED", ok=True)
-            self._ev_mode(True)
-        else:                                # mode, estop
-            self.state = "IDLE"
-            self._ev_mode(True)
+    def _end_motion(self) -> None:
+        self.state, self.op = "IDLE", {}
+        self.rpm = self.amps = 0.0
 
-    def aim_travel_to(self, target: float) -> float:
-        """Smallest forward aim travel that brings the pitch to target (-1 if never), exact to 1e-6 deg."""
-        f = lambda t: pitch_at(self.aim_phase + t, self.aim_offset) - target
-        prev = f(0.0)
-        if abs(prev) <= self.settings["aim_tol"] * 0.25:
-            return 0.0
-        t, step = 0.0, 1.0
-        while t <= AIM_CYCLE_DEG + step:
-            v = f(t + step)
-            if v == 0 or (v > 0) != (prev > 0):
-                lo, hi = t, t + step
-                for _ in range(40):
-                    mid = 0.5 * (lo + hi)
-                    if (f(mid) > 0) == (prev > 0):
-                        lo = mid
-                    else:
-                        hi = mid
-                return 0.5 * (lo + hi)
-            prev, t = v, t + step
-        return -1.0
-
-    def _aim_step(self, dt: float) -> None:
-        op = self.op
-        if op.get("settle") is not None:
-            if self.sim_t - op["settle"] >= 0.15:
-                self.aimed = True
-                self.state = "IDLE"
-                self.op = {}
-                self._ev_aimed(True)
-            return
-        if op.get("homing"):
-            trav = self._wiper(AIM_DIR, AIM_DPS, 2.0) * dt
-            before = self.rail_low()
-            self.aim_phase = (self.aim_phase + trav) % AIM_CYCLE_DEG
-            self.wiper_deg += AIM_DIR * trav
-            if self.rail_low() and not before:   # SW_RAIL_LOW rose (a homing that starts inside the window goes round)
-                self.aim_known = True
-                op["homing"] = False
-                op["left"] = op["total"] = self.aim_travel_to(self.aim_target)
-                if op["left"] < 0:
-                    self.state = "IDLE"
-                    self.op = {}
-                    self._ev_aimed(False, "OUT_OF_RANGE")
-                elif op["left"] <= 1e-9:
-                    op["settle"] = self.sim_t
-            return
-        left = op["left"]
-        dps = AIM_SLOW_DPS if left < AIM_SLOW_DEG else AIM_DPS
-        trav = min(left, self._wiper(AIM_DIR, dps, 2.5) * dt)
-        self.aim_phase = (self.aim_phase + trav) % AIM_CYCLE_DEG
-        self.wiper_deg += AIM_DIR * trav
-        op["left"] = left - trav
-        f = self.fail_next.pop("_aim_now", None) if op["left"] < op["total"] * 0.5 else None
-        if f:
-            self.raise_fault(f)
-            return
-        if op["left"] <= 1e-9:
-            op["settle"] = self.sim_t
-
+    # ---- launch
     def _cock_step(self, dt: float) -> None:
-        if self.phase == "UNKNOWN":          # recovery creep until SW_HOME opens (the first tooth = reference)
-            trav = self._wiper(COCK_DIR, COCK_SLOW_DPS, 2.0) * dt
-            self.cock_deg += trav
-            if self.cock_deg >= CYCLE_DEG:
-                self.cock_deg -= CYCLE_DEG
-            self.wiper_deg += trav
-            if not self.home_closed():
-                self.phase = "COCKING"
-                self.phase_hint = -1.0
+        if self._maybe_fail("cock"):
             return
-        dps = COCK_SLOW_DPS if self.cock_deg >= COCK_SLOW_FROM else COCK_DPS
-        load = 0.5 if self.cock_deg < HOME_OPEN_DEG else 2.0 + 3.0 * (self.cock_deg - HOME_OPEN_DEG) / (
-            RELEASE_DEG - HOME_OPEN_DEG)
-        trav = min(COCK_END_DEG - self.cock_deg, self._wiper(COCK_DIR, dps, load) * dt)
-        gap_before = self.gap_closed()
-        self.cock_deg += trav
-        self.wiper_deg += trav
-        if gap_before and not self.gap_closed() and self.gap_open_deg is None:
-            self.gap_open_deg = GAP_WIN_DEG      # where SW_GAP opened, from the first tooth like every shot angle
-        if self.cock_deg >= 250.0:
-            f = self.fail_next.pop("_cock_now", None)
-            if f:
-                self.raise_fault(f)
-                return
-        if self.cock_deg >= COCK_END_DEG - 1e-6:
-            self.cock_deg = COCK_END_DEG
+        duty = 140 / 255.0 if self.cock_deg >= self.cock_stop() - COCK_SLOW_DEG else 1.0
+        before = self.cock_deg
+        self.cock_deg += self._wiper(1, duty, dt, load_a=2.0 + 1.2 * max(0.0, self.cock_deg) / RELEASE_DEG)
+        if before < HOME_OPEN_DEG <= self.cock_deg:
+            self.phase, self.cock_known = "COCKING", True
+        if self.world.dart == "seated":
+            self.slack_cock = STROKE_M * max(0.0, self.cock_deg - HOME_OPEN_DEG) / (RELEASE_DEG - HOME_OPEN_DEG)
+        if self.cock_deg >= self.cock_stop() - 1.0:
             self.phase = "COCKED"
-            self.phase_hint = -1.0
-            self.state = "IDLE"
-            self._ev_cocked()
+            self.evt("COCKED", ok=True, cock_deg=_n(self.cock_deg, 1), seated=self.seated_at_cock)
+            self.tu_wound_m = 0.0
+            self._start_takeup()
 
-    def _ev_cocked(self) -> None:
-        kw: Dict[str, Any] = {"ok": True, "cock_deg": _n(self.cock_deg, 1)}
-        if self.gap_open_deg is not None:
-            kw["gap_deg"] = _n(self.gap_open_deg, 1)
-        self.evt("COCKED", **kw)
+    def _start_takeup(self) -> None:
+        self.state, self.op = "TAKE_UP", {"wound": 0.0, "t": 0.0}
+        self.taut = False
+
+    def _takeup_step(self, dt: float) -> None:
+        if self._maybe_fail("cock"):
+            return
+        d = self._wiper(-1, TAKEUP_DUTY, dt)
+        self.op["wound"] += d
+        line = d * ROTOR_RATIO / 360.0 * 2 * math.pi * r_pack(self.line_m)
+        self.tu_wound_m += line
+        if self.world.dart == "seated":
+            self.slack_cock -= line
+            self.tension = max(0.0, -self.slack_cock * SEAT_K)
+        else:
+            self.tension = self.world.drag_free_n if self.world.dart == "free" else 0.0
+        if self.op["t"] > TENSION_IGNORE_S and self.tension >= self.settings["takeup_n"]:
+            self.taut = True
+        if self.taut or self.tu_wound_m >= self.settings["takeup_m"]:
+            self.taken_up = True
+            self._end_motion()
+            self.evt("READY", ok=True, taut=self.taut, tension_n=_n(self.tension, 1),
+                     by="tension" if self.taut else "length", wound_m=_n(self.tu_wound_m, 3))
 
     def _fire_step(self, dt: float) -> None:
         if self.phase == "FIRING":
-            f = self.fail_next.pop("_fire_now", None)
-            if f:
-                self.raise_fault(f)
+            if self._maybe_fail("fire"):
                 return
-            trav = self._wiper(COCK_DIR, FIRE_DPS, 5.0) * dt   # from COCKED, or the whole cycle from REST
             before = self.cock_deg
-            self.cock_deg += trav
-            self.wiper_deg += trav
+            self.cock_deg += self._wiper(1, 1.0, dt, load_a=3.0)
             if before < RELEASE_DEG <= self.cock_deg:
                 self.phase = "RESETTING"
-                self.aimed = False
+                self.evt("FIRED", cock_deg=_n(self.cock_deg, 1) if self.cock_known else None)
+                self.cock_known = True
+                self.taken_up = self.taut = self.seated_at_cock = self.near_release = False
+                self.tu_wound_m = 0.0
                 self.line_known = False
                 self.t_fire = self.sim_t
-                self.world.dart = "flying"
-                self.evt("FIRED", pitch_deg=_n(self.pitch, 2), cock_deg=_n(RELEASE_DEG, 1))
-                if self.world.on_fire:
-                    try:
+                if self.world.dart == "seated":
+                    self.world.dart = "flying"
+                    if self.world.on_fire:
                         self.world.on_fire()
-                    except Exception:
-                        pass
-            return
-        trav = self._wiper(COCK_DIR, RESET_DPS, 1.5) * dt
-        self.cock_deg += trav
-        self.wiper_deg += trav
-        # the firmware re-zeroes on the SW_GAP edge (the CAD edge, read as gap_close_deg) and stops 1 deg short of rest
-        # by its own count: a gap_close_deg below the real edge runs the train into the first tooth
-        stop = CYCLE_DEG - 1.0 + (CYCLE_DEG - GAP_WIN_DEG) - self.settings["gap_close_deg"]
-        if self.cock_deg >= min(stop, CYCLE_DEG - 1.0):
-            if stop - CYCLE_DEG > HOME_OPEN_DEG + 0.7:   # SW_HOME opens about 1 mm into the draw
-                self.cock_deg = stop - CYCLE_DEG
-                self.raise_fault("BAD_STATE", why="reset ended with the carriage off its stop")
-                return
-            if self.cock_deg < stop:
-                return
-            self.cock_deg = 0.0
-            self.phase = "REST"
-            self.state = "IDLE"
-            self.evt("RESET", ok=True)
+        elif self.phase == "RESETTING":
+            self.cock_deg += self._wiper(1, 200 / 255.0, dt, load_a=0.5)
+            if self.cock_deg >= CYCLE_DEG - REST_EARLY_DEG:
+                self.cock_deg -= CYCLE_DEG
+                self.phase = "REST"
+                self._end_motion()
+                self.evt("RESET", ok=True)
 
-    def _decock_step(self, dt: float) -> None:
-        op = self.op
-        trav = self._wiper(AIM_DIR, DECOCK_DPS, 2.0) * dt
-        self.wiper_deg += AIM_DIR * trav
-        self.aim_phase = (self.aim_phase + trav) % AIM_CYCLE_DEG
-        f = self.fail_next.pop("_decock_now", None)
-        if f:
-            self.raise_fault(f)
-            return
-        if op.get("home_at") is None:
-            self.cock_deg = max(HOME_OPEN_DEG - 1.0, self.cock_deg - trav)
-            if self.home_closed():
-                op["home_at"] = self.wiper_deg
-            return
-        if abs(self.wiper_deg - op["home_at"]) >= DECOCK_EXTRA_DEG:
-            self.phase = "REST"
-            self.cock_deg = HOME_OPEN_DEG - 2.0
-            self.phase_hint = -1.0
-            self.state = "IDLE"
-            self.op = {}
-            self.evt("RESET", ok=True, how="decock")
-
-    def _reel_tension(self, speed: float, dt: float) -> float:
-        """The capstan winds at speed (m/s at no load) for one step. Returns the line travel."""
+    # ---- reel
+    def _tension_after(self, wound_m: float) -> float:
         w = self.world
-        if w.dart == "anchored" or (w.dart == "seated" and self.line_m <= 0.01):
-            if w.dart == "anchored" and w.slack_m > 0:
-                take = min(w.slack_m, speed * dt)
-                w.slack_m -= take
-                self.line_m = max(0.0, self.line_m - take)
-                self.tension = 1.0
-                return take
-            # taut: tension rises with the wiper torque, speed falls (worm drive)
-            self.tension = min(self.tension + LINE_K * speed * dt * 0.3, 400.0)
-            take = 0.002 * dt
-            self.line_m = max(0.0, self.line_m - take)
-            return take
-        take = min(self.line_m, speed * dt)
-        self.line_m = max(0.0, self.line_m - take)
-        if self.line_m > 0:
-            self.tension = w.drag_free_n + self.rng.uniform(-0.3, 0.3)
-        else:
-            self.tension = 0.0
-            if w.dart != "seated":
-                w.dart = "seated"
-        return take
-
-    def _takeup(self, duty: float, dt: float) -> None:
-        """The take-up alone (capstan free) winds for one step: pulls slack or a free dart, slips at about 5 N."""
-        w = self.world
-        speed = TAKEUP_MPS * duty
-        self.wiper_deg += self._wiper(REEL_DIR, N0_DPS * duty, self.settings["free_a"] * 0.8) * dt
+        if w.dart == "seated":
+            self.slack_cock -= wound_m
+            return max(0.0, -self.slack_cock * SEAT_K) if self.drawn() else max(0.0, -self.slack_cock * SEAT_K)
         if w.dart == "anchored":
-            take = min(w.slack_m, speed * dt)
-            w.slack_m -= take
-            self.line_m = max(0.0, self.line_m - take)
-            self.tension = 1.0 if w.slack_m > 0 else TAKEUP_SLIP_N
-        elif self.seated():
-            self.tension = 0.0
-        elif w.drag_free_n >= TAKEUP_SLIP_N:
-            self.tension = TAKEUP_SLIP_N     # too heavy for the take-up: it slips
-        else:
-            take = min(self.line_m, speed * dt)
-            self.line_m = max(0.0, self.line_m - take)
-            self.tension = w.drag_free_n if self.line_m > 0 else 0.0
-            if self.line_m <= 0 and w.dart in ("free", "flying"):
-                w.dart = "seated"
-        self.amps += 0.04 * self.tension
-
-    def _enter_limit(self, why: str) -> None:
-        op = self.op
-        holding = op.get("until") == "tension"
-        self.state = "HOLD" if holding else "IDLE"
-        self.rpm = 0.0
-        self.amps = 0.0
-        op["hold_t"] = self.sim_t
-        self.evt("LIMIT", tension_n=_n(self.tension, 1), max_n=_n(op.get("max_n", LIMIT_N), 1), why=why,
-                 holding=holding)
-        if not holding:
-            self.op = {}
-
-    def _end_reel(self, name: str, **kw) -> None:
-        self.state = "IDLE"
-        self.op = {}
-        self.evt(name, **kw)
+            w.slack_m -= wound_m
+            return max(0.0, -w.slack_m * LINE_K)
+        if w.dart == "free":
+            self.line_m = max(0.0, self.line_m - wound_m)
+            if self.line_m <= 0.0:
+                if self.home_closed():
+                    w.dart, self.slack_cock = "seated", 0.0
+                    return 0.0
+                return 60.0                      # jammed at a drawn carriage
+            return w.drag_free_n
+        return 0.0
 
     def _reel_step(self, dt: float) -> None:
-        op = self.op
-        if "until" not in op:
-            self.state = "IDLE"
+        name = {"REEL": "reel", "TOW": "reel", "RETRIEVE": "retrieve"}[self.state]
+        if self._maybe_fail(name) or (self.state == "TOW" and self._maybe_fail("tow")):
             return
-        u = op["until"]
-        seat_rose = self.seat_contact() and not self._seat_prev
-        if seat_rose and (u == "seated" or self.seat_ends_any_reel):
-            self._seated_now()
-            return
-        run_s = self.sim_t - op["t0"]
-        seat0 = self.seat_contact()
-        if run_s > 0.3:
-            f = self.fail_next.pop("_reel_now", None)
-            if f:
-                self.raise_fault(f)
+        o = self.op
+        if self.state == "RETRIEVE":
+            fast = self.line_known and self.line_est > SEAT_SLOW_M
+            duty = 1.0 if fast else o["approach_duty"]
+            if o["t"] > o["max_s"]:
+                self.raise_fault("DART_STUCK", why=f"final approach: no SW_SEATED in {int(o['max_s'])} s")
                 return
-        if op["takeup"]:                     # NEUTRAL or the WRAPPED park: take-up only
-            if u == "seated" and run_s > op["max_s"]:
-                self.raise_fault("DART_STUCK", why="final approach: no SW_SEATED in %g s" % round(op["max_s"]))
-                return
-            if u == "time" and self.sim_t >= op["t_end"]:
-                self._end_reel("TIDIED", ok=True)
-                return
-            self._takeup(op["duty"], dt)
-            if u == "slip":                  # the take-up current is steady once the line is straight
-                if self.world.dart == "anchored" and self.world.slack_m > 0 or run_s < 0.5:
-                    op["slip_t"] = self.sim_t
-                if self.sim_t - op.get("slip_t", op["t0"]) >= TIDY_STEADY_S:
-                    self._end_reel("LIMIT", tension_n=None, max_n=_n(op["max_n"], 1),
-                                   why="tidy done (take-up slipping)", holding=False)
-                    return
-                if run_s > TIDY_MAX_S:
-                    self._end_reel("ABORTED", what="REEL", why="timeout")
-                    return
-        else:                                # REEL: the capstan winds
-            max_n = op["max_n"]
-            frac = self.tension / max_n if max_n > 0 else 0.0
-            if frac >= 1.0 and run_s > TENSION_IGNORE_S:
-                self._enter_limit("tension limit")
-                return
-            duty = op["duty"]
-            if frac > 1 - TAPER_FRAC:
-                duty = max(REEL_MIN_DUTY, duty * (1 - frac) / TAPER_FRAC)
-            speed = REEL_MPS * duty * max(0.1, 1.0 - self.tension / 300.0)
-            take = self._reel_tension(speed, dt)
-            if self.line_known:
-                self.line_est = max(0.0, self.line_est - take)
-            dps = speed / LINE_PER_WIPER_DEG
-            s = self.settings
-            self._wiper(REEL_DIR, dps, s["free_a"] + max(0.0, self.tension - s["tension_offset_n"]) / s["k_n_per_a"])
-            self.wiper_deg += dps * dt
-            if self.amps > op["trip"]:
-                self.raise_fault("OVERCURRENT", why="wiper over %.1f A" % op["trip"])
-                return
-        if self.seat_contact() and not seat0 and (u == "seated" or self.seat_ends_any_reel):
-            self._seated_now()               # SW_SEATED rose during this step
-            return
-        if run_s > REEL_MAX_S:
-            self._end_reel("ABORTED", what="REEL", why="timeout")
-
-    def _seated_now(self) -> None:
-        self.state = "IDLE"
-        self.op = {}
-        self.tension = 0.0
-        self.line_est, self.line_known = 0.0, True
-        self.evt("SEATED")
-
-    def _hold_step(self, dt: float) -> None:
-        w = self.world
-        if w.dart == "anchored":
-            if w.slack_m > 0:
-                self.tension = 1.0
+        elif self.state == "TOW":
+            duty = REEL_MIN_DUTY if self.tension > 0.25 * o["max_n"] else o["duty"]
         else:
-            self.tension = w.drag_free_n if self.line_m > 0 else 0.0
-        op = self.op
-        if (self.load_cell and op.get("until") == "tension" and "max_n" in op
-                and self.tension < RESUME_FRAC * op["max_n"] and self.sim_t - op.get("hold_t", 0.0) > 1.0):
-            op["t0"] = self.sim_t                # the load cell shows the line slackened: wind again
-            self.state = "REEL"
+            duty = o["duty"]
+        d = self._wiper(-1, duty, dt, load_a=self.tension / max(self.k_now(), 0.1))
+        wound = d * ROTOR_RATIO / 360.0 * 2 * math.pi * r_pack(self.line_m)
+        if self.line_known and self.world.dart != "seated":
+            self.line_est = max(0.0, self.line_est - wound)
+        self.tension = self._tension_after(wound)
+        if o["t"] > TENSION_IGNORE_S and self.tension >= o["max_n"]:
+            if self.state == "RETRIEVE":
+                self.raise_fault("DART_STUCK", why=f"final approach: tension over {o['max_n']:.0f} N")
+                return
+            self._enter_limit("tension limit", self.state == "TOW")
+            return
+        if self.state != "RETRIEVE" and o["t"] > REEL_MAX_S:
+            what = self.state
+            self._end_motion()
+            self.evt("ABORTED", what=what, why="timeout")
+
+    def _enter_limit(self, why: str, tow: bool) -> None:
+        self.evt("LIMIT", tension_n=_n(self.tension, 1), max_n=_n(self.op.get("max_n", LIMIT_N), 1), why=why,
+                 holding=tow)
+        self.hold_tow = tow
+        self.state, self.op = ("HOLD", {"max_n": self.op.get("max_n", LIMIT_N)}) if tow else ("IDLE", {})
+        self.rpm = self.amps = 0.0
 
     def _jog_step(self, dt: float) -> None:
-        op = self.op
-        if "motor" not in op:
-            self.state = "IDLE"
-            return
-        if op["motor"] == "wiper":
-            p = self.drum_pos()
-            if op.get("takeup"):
-                self._takeup(TAKEUP_MAX_DUTY, dt)
-            else:
-                trav = self._wiper(op["dir"], JOG_DPS, 1.5) * dt
-                self.wiper_deg += op["dir"] * trav
-                if p == "LAUNCH" and op["dir"] == AIM_DIR:
-                    self.aim_phase = (self.aim_phase + trav) % AIM_CYCLE_DEG
-                elif p == "LAUNCH" and op["dir"] == COCK_DIR:
-                    was_home = self.home_closed()
-                    self.cock_deg += trav
-                    if was_home and not self.home_closed() and self.phase == "REST":
-                        self.phase = "COCKING"
-                    if self.cock_deg >= COCK_END_DEG - RELEASE_WIN_DEG:
-                        self._end_reel("ABORTED", what="JOG", why="would pass the release tooth")
-                        return
-                elif self.mode == "REEL":
-                    take = self._reel_tension(trav * LINE_PER_WIPER_DEG / dt if dt > 0 else 0.0, dt)
-                    if self.line_known:
-                        self.line_est = max(0.0, self.line_est - take)
-        else:
-            self.drum_running = True
-            self.drum_deg += op["dir"] * self.settings["drum_dps"] * dt
-            if ((op["dir"] < 0 and self.zone() == "LAUNCH" and self.drum_deg <= DRUM_DEG["LAUNCH"] - 4)
-                    or (op["dir"] > 0 and self.zone() == "REEL" and self.drum_deg >= DRUM_DEG["REEL"] + 4)):
-                self.drum_running = False
-                self._end_reel("ABORTED", what="JOG", why="drum end stop")
+        o = self.op
+        if o["dir"] == 1:
+            self.cock_deg += self._wiper(1, 150 / 255.0, dt, load_a=2.0)
+            if self.phase == "REST" and self.cock_deg >= HOME_OPEN_DEG:
+                self.phase, self.cock_known = "COCKING", True
+            if self.phase == "COCKING" and self.cock_deg >= self.cock_stop() - 15.0:
+                self._end_motion()
+                self.evt("ABORTED", what="JOG", why="would pass the cock stop")
                 return
-        if self.sim_t >= op["t_end"]:
-            self.drum_running = False
-            self.state = "IDLE"
-            self.op = {}
+        else:
+            d = self._wiper(-1, 150 / 255.0, dt)
+            self.tension = self._tension_after(d * ROTOR_RATIO / 360.0 * 2 * math.pi * r_pack(self.line_m))
+            if o["t"] > TENSION_IGNORE_S and self.tension >= JOG_MAX_N:
+                self._end_motion()
+                self.evt("ABORTED", what="JOG", why="tension limit")
+                return
+        if self.sim_t >= o["until"]:
+            self._end_motion()
 
     # ------------------------------------------------ protocol
     def handle_line(self, raw: bytes) -> Optional[str]:
@@ -1144,7 +667,7 @@ class MockBase:
         err = self.handle(m, extra)
         r: Dict[str, Any] = {"id": i}
         if c == "get" and not err:
-            r.update(extra)                  # get: val (or min, max) before ok
+            r.update(extra)                  # get: val before ok
             extra = {}
         r["ok"] = err is None
         if err:
@@ -1162,8 +685,8 @@ class MockBase:
                 s = '{"id":null,"ok":false,"err":"REPLY_OVERFLOW"}'
         return s
 
-    def _idle_check(self, need_enc: bool = False) -> Optional[str]:
-        if self.state in ("FAULT", "SAFING"):
+    def _idle_check(self) -> Optional[str]:
+        if self.state == "FAULT":
             return "FAULTED"
         if self.state not in ("IDLE", "HOLD"):
             return "BUSY"
@@ -1181,17 +704,14 @@ class MockBase:
         return float(v)
 
     def _commands(self) -> Dict[str, Callable[[dict, dict], Optional[str]]]:
-        """Command name -> handler(msg, reply_extra) returning an error code or None. Add new commands here."""
+        """Command name -> handler(msg, reply_extra) returning an error code or None."""
         return {"ping": self._c_ping, "status": self._c_status,
                 "stop": lambda m, x: self._cmd_stop(False), "estop": lambda m, x: self._cmd_stop(True),
-                "clear": lambda m, x: self._cmd_clear(),
-                "mode": lambda m, x: self._cmd_mode(m["to"]) if isinstance(m.get("to"), str) else "BAD_ARG",
-                "aim": self._c_aim, "cock": lambda m, x: self._cmd_cock(), "arm": self._c_arm, "fire": self._c_fire,
-                "wrap": lambda m, x: self._cmd_wrap(), "unwrap": lambda m, x: self._cmd_unwrap(),
-                "reel": self._c_reel, "tidy": self._c_tidy, "retrieve": self._c_retrieve,
-                "decock": lambda m, x: self._cmd_cal("decock", m), "jog": self._c_jog,
-                "cal": lambda m, x: self._cmd_cal(m["what"], m) if isinstance(m.get("what"), str) else "BAD_ARG",
-                "set": self._c_set, "get": self._c_get}
+                "clear": lambda m, x: self._cmd_clear(), "cock": lambda m, x: self._cmd_cock(),
+                "arm": self._c_arm, "fire": self._c_fire, "reel": self._c_reel,
+                "tow": lambda m, x: self._c_reel(dict(m, until="tension"), x),
+                "retrieve": lambda m, x: self._c_reel(dict(m, until="seated"), x),
+                "jog": self._c_jog, "cal": self._c_cal, "set": self._c_set, "get": self._c_get}
 
     def handle(self, m: dict, extra: Optional[dict] = None) -> Optional[str]:
         """Run one command. Returns an error code or None; reply fields go into extra."""
@@ -1199,588 +719,287 @@ class MockBase:
         fn = self.commands.get(m.get("cmd"))
         return fn(m, extra) if fn else "UNKNOWN_CMD"
 
-    def _c_ping(self, m: dict, extra: dict) -> Optional[str]:
-        extra.update(fw=FW, t=self.now_ms())
+    def _c_ping(self, m: dict, x: dict) -> Optional[str]:
+        x.update(fw=FW, t=self.now_ms())
         return None
 
-    def _c_status(self, m: dict, extra: dict) -> Optional[str]:
-        extra.update(phase=self.phase, aimed=self.aimed, aim_known=self.aim_known, drum_known=self.drum_known,
-                     wraps_known=self.wraps_known, magnet="OK", glitches=0, hx=bool(self.load_cell),
-                     peak_a=_n(self.peak_a, 1), fw=FW, ev_drops=self.ev_drops,
-                     tension_cal=self.tension_cal)
+    def _c_status(self, m: dict, x: dict) -> Optional[str]:
+        x.update(phase=self.phase, ready=self.ready(), cock_known=self.cock_known, taut=self.taut,
+                 near_release=self.near_release, seated=self.seated_ok(), edges=self.edges,
+                 peak_a=_n(self.peak_a, 1), tension_cal=self.tension_cal, fw=FW, ev_drops=self.ev_drops)
         if self.fault:
-            extra["why"] = self.fault_why[:32]
+            x["why"] = self.fault_why[:32]
         return None
 
-    def _c_aim(self, m: dict, extra: dict) -> Optional[str]:
-        deg = self._num(m, "deg")
-        return "BAD_ARG" if deg is None else self._cmd_aim(deg)
-
-    def _c_arm(self, m: dict, extra: dict) -> Optional[str]:
-        e = self._fire_check()
-        if e:
-            return e
-        self.token = self.rng.randrange(100000, 1000000)     # a new arm replaces the old token
-        self.token_t = self.sim_t
-        self.token_expired = False
-        extra.update(token=self.token, valid_ms=int(TOKEN_S * 1000))
-        return None
-
-    def _c_fire(self, m: dict, extra: dict) -> Optional[str]:
-        tok = self._num(m, "token")
-        if tok is None and isinstance(m.get("token"), str):
-            try:
-                tok = float(m["token"])
-            except ValueError:
-                tok = 0.0
-        return "BAD_ARG" if tok is None else self._cmd_fire(tok)
-
-    def _c_reel(self, m: dict, extra: dict) -> Optional[str]:
-        duty = self._num(m, "duty")
-        max_n = self._num(m, "max_n")
-        until = m.get("until") if isinstance(m.get("until"), str) else None
-        return self._cmd_reel(REEL_DUTY if duty is None else duty,
-                              self.settings["limit_n"] if max_n is None else max_n, until)
-
-    def _c_tidy(self, m: dict, extra: dict) -> Optional[str]:
-        """D22 / 10.1 step 11: take-up only, forward by time (collar NEUTRAL). Ends with TIDIED."""
-        ms = self._num(m, "ms")
-        duty = self._num(m, "duty")
-        ms = float(TIDY_MS) if ms is None else ms
-        if not (0 < ms <= 60000):
-            return "BAD_ARG"
-        if not self.takeup_zone():
-            return "POSITION_UNKNOWN" if self.code_bad else "NOT_IN_NEUTRAL"
-        e = self._cmd_reel(0.3 if duty is None else duty, self.settings["limit_n"], "stop", "tidy")
-        if not e:
-            self.op.update(until="time", t_end=self.sim_t + ms / 1000.0)
-        return e
-
-    def _c_retrieve(self, m: dict, extra: dict) -> Optional[str]:
-        """10.1 step 17: take-up until SW_SEATED in NEUTRAL only; DART_STUCK after max_s (approach_s())."""
-        duty = self._num(m, "duty")
-        max_n = self._num(m, "max_n")
-        max_s = self._num(m, "max_s")
-        if max_s is not None and not 5 <= max_s <= 600:
-            return "BAD_ARG"
-        if max_s is None:
-            max_s = approach_s(self.line_est if self.line_known else None, 0.3 if duty is None else duty)
-        return self._cmd_reel(0.3 if duty is None else duty, self.settings["limit_n"] if max_n is None else max_n,
-                              "seated", "retrieve", max_s)
-
-    def _c_jog(self, m: dict, extra: dict) -> Optional[str]:
-        ms = self._num(m, "ms")
-        d = self._num(m, "dir")
-        motor = m.get("motor")
-        if not isinstance(motor, str) or d is None:
-            return "BAD_ARG"
-        return self._cmd_jog(motor, d, 300.0 if ms is None else ms)
-
-    def _c_set(self, m: dict, extra: dict) -> Optional[str]:
-        k = m.get("key")
-        v = m.get("val")
-        if isinstance(v, bool):
-            v = 1.0 if v else 0.0
-        if not isinstance(k, str) or not isinstance(v, (int, float)):
-            return "BAD_ARG"
-        return self._cmd_set(k, float(v))
-
-    def _c_get(self, m: dict, extra: dict) -> Optional[str]:
-        k = m.get("key")
-        if not isinstance(k, str):
-            return "BAD_ARG"
-        return None if self._get_key(k, extra) else "BAD_KEY"
-
-    # ---- commands (base_logic.h cmdXxx, same checks in the same order)
-    def _halt(self) -> None:
-        """Wiper and drum off now (no event)."""
+    def _cmd_stop(self, estop: bool) -> Optional[str]:
         self.token = None
-        if self.state in ("COCK", "FIRE", "DECOCK"):
-            self._phase_lost()
-        self.state = "IDLE"
-        self.op = {}
-        self.drum_running = False
+        if self.state != "FAULT":
+            if self.state != "IDLE":
+                self.evt("ABORTED", what=self.state, why="estop" if estop else "stop")
+            self._settle_phase()
+            self.state, self.op = "IDLE", {}
         self.rpm = self.amps = 0.0
-
-    def _cmd_stop(self, estop: bool) -> None:
-        self.token = None
-        was = self.state
-        self.drum_running = False
-        if was in ("FAULT", "SAFING"):
-            self.state = "FAULT"
-            self.op = {}
-        else:
-            if was != "IDLE":
-                self.evt("ABORTED", what=was, why="estop" if estop else "stop")
-            if was in ("COCK", "FIRE", "DECOCK"):
-                self._phase_lost()           # stopped mid-cycle: re-establish (cock or decock)
-            self.state = "IDLE"
-            self.op = {}
-        if estop and self.state != "FAULT":
-            hold = self._hold_reason(None)
-            st = self._safe_target()
-            if not hold and not self._at_park(st):
-                self._start_drum(st, "estop")
-                self.op["jog_end"] = self.sim_t   # the estop move never turns the wiper
-                self.state = "MODE"
-            elif hold and not self._at_park(st):
-                self._ev_mode(False, "DRUM_HELD", hold)
-            elif self._at_park(st):
-                self._ev_mode(True)
+        return None
 
     def _cmd_clear(self) -> Optional[str]:
         if self.state != "FAULT":
-            return "BUSY" if self.state == "SAFING" else None
+            return None
         if self.fault_present:
             return "STILL_PRESENT"
-        self.fault, self.fault_why = None, ""
-        self.state = "IDLE"
-        return None
-
-    def _cmd_mode(self, to: str) -> Optional[str]:
-        if to not in DETENTS:
-            return "BAD_ARG"
-        e = self._idle_check()
-        if e:
-            return e
-        self.token, self.token_expired = None, False   # mode cancels the arm token, even when nothing moves
-        if self.state == "HOLD":
-            return "HOLDING"
-        if self.code_bad:
-            return "POSITION_UNKNOWN"
-        zi = self.zi()
-        if to == "REEL":                     # REEL engages only with the wraps on: the fly-in from the park
-            if self.zone() == "REEL" and self.mode == "REEL":
-                self._ev_mode(True)
-                return None
-            if zi < ZI["N_TO_R"]:
-                return "NOT_WRAPPED"
-        elif zi >= ZI["WRAP"]:
-            return "WRAPS_ON"                # unwrap first
-        if self.detent() == to and abs(self.drum_deg - DRUM_DEG[to]) < 3 and (to != "LAUNCH" or self.mode == "LAUNCH"):
-            self._ev_mode(True)
-            return None
-        if (zi <= ZI["L_TO_N"] or self.dog_l() or self.loaded_known()) and to != "LAUNCH":
-            e = self.launch_exit_check()
-            if e:
-                return e
-        self._start_drum(to, "mode", self.fail_next.pop("mode", None))
-        self.aimed = False
-        self.token = None
-        self.state = "MODE"
-        return None
-
-    def _cmd_aim(self, deg: float) -> Optional[str]:
-        e = self._idle_check(True)
-        if e:
-            return e
-        if self.state == "HOLD":
-            return "HOLDING"
-        if not self.launch_centred():
-            return "NOT_IN_LAUNCH"
-        if self.phase == "UNKNOWN":
-            return "PHASE_UNKNOWN"
-        if self.phase != "REST":
-            return "NOT_AT_REST"
-        lo = max(PITCH_MIN, min(AIM_TABLE) + self.aim_offset)
-        hi = min(PITCH_MAX, max(AIM_TABLE) + self.aim_offset)
-        tol = self.settings["aim_tol"]
-        if not (lo - tol <= deg <= hi + tol):
-            return "OUT_OF_RANGE"
-        q = tol * 0.25                       # the table ends are turning points: aim a quarter tolerance inside
-        deg = min(max(deg, lo + q), hi - q)
-        self.aim_target = deg
-        self.aimed = False
-        self.token = None
-        if self.aim_known:
-            t = self.aim_travel_to(deg)
-            if t < 0:
-                return "OUT_OF_RANGE"
-            self.op = {"homing": False, "left": t, "total": max(t, 1e-6)}
-            if t <= 1e-9:
-                self.op["settle"] = self.sim_t
-        else:
-            self.op = {"homing": True, "left": 0.0, "total": 1.0}
-        f = self.fail_next.pop("aim", None)
-        if f:
-            self.fail_next["_aim_now"] = f
-        self.state = "AIM"
+        self.fault, self.fault_why, self.state = None, "", "IDLE"
         return None
 
     def _cmd_cock(self) -> Optional[str]:
-        e = self._idle_check(True)
+        e = self._idle_check()
         if e:
             return e
-        self.token, self.token_expired = None, False   # cock cancels the arm token, even when already cocked
+        self.token, self.token_expired = None, False
         if self.state == "HOLD":
             return "HOLDING"
-        if not self.launch_centred():
-            return "NOT_IN_LAUNCH"
-        if self.phase == "COCKED":
+        if self.phase == "REST":
             if not self.home_closed():
-                self._ev_cocked()
-                return None
-            return "SWITCH_DISAGREE"
-        if self.phase == "REST" and not self.home_closed():
-            return "SWITCH_DISAGREE"
-        if self.phase == "UNKNOWN" and not self.home_closed():
-            return "LOADED_UNKNOWN"          # carriage drawn, angle unknown: decock first
-        if self.phase == "UNKNOWN" and not self.gap_closed():
-            return "LOADED_UNKNOWN"          # the creep needs the gear in its gap too
-        if self.require_seated and not self.seat_contact():
-            return "NOT_SEATED"              # lens B I2, read with the carriage home
-        if self.phase == "UNKNOWN" and HOME_OPEN_DEG + HOME_WIN_DEG < self.phase_hint < RELEASE_DEG + RELEASE_WIN_DEG:
-            return "LOADED_UNKNOWN"
-        self.token = None
-        if self.phase != "UNKNOWN":
-            if self.phase == "REST" and not self.gap_closed():
-                return "SWITCH_DISAGREE"     # REST needs the gear in its gap
-            self.phase = "COCKING"
-        self.seated_at_cock = self.seat_contact()   # the only place SW_SEATED can read the dart
-        self.gap_open_deg = None
-        f = self.fail_next.pop("cock", None)
-        if f:
-            self.fail_next["_cock_now"] = f
-        self.op = {}
-        self.state = "COCK"
+                return "SWITCH_DISAGREE"
+            if self.require_seated and not self.seat_contact():
+                return "NOT_SEATED"
+            self.seated_at_cock = self.seat_contact()
+            self.taken_up = self.taut = self.near_release = False
+            self.slack_cock = self.tu_wound_m = 0.0
+            self.state, self.op = "COCK", {"t": 0.0}
+            return None
+        if self.phase == "COCKING" and self.cock_known and self.cock_deg < self.cock_stop() - 1:
+            self.taken_up = self.taut = False
+            self.tu_wound_m = 0.0
+            self.state, self.op = "COCK", {"t": 0.0}
+            return None
+        self.phase = "COCKED"
+        cocked = dict(ok=True, cock_deg=_n(self.cock_deg, 1) if self.cock_known else None, seated=self.seated_at_cock)
+        if self.taken_up:
+            self.evt("COCKED", **cocked)
+            self.evt("READY", ok=True, taut=self.taut, tension_n=_n(self.tension, 1))
+            return None
+        self.evt("COCKED", **cocked)
+        if self.near_release:
+            self.taken_up, self.taut = True, False
+            self.evt("READY", ok=True, taut=False, tension_n=_n(self.tension, 1))
+            return None
+        self._start_takeup()
         return None
 
     def _fire_check(self) -> Optional[str]:
-        e = self._idle_check(True)
+        e = self._idle_check()
         if e:
             return e
         if self.state == "HOLD":
             return "HOLDING"
-        if not self.launch_centred():
-            return "NOT_IN_LAUNCH"
-        if not self.wraps_known or self.wraps() > 0:
-            return "WRAPS_ON"
-        gap_ok = self.gap_closed() if self.phase == "REST" else not self.gap_closed()
-        cocked = self.phase == "COCKED" and not self.home_closed()
-        at_rest = self.phase == "REST" and self.home_closed()     # fire from rest runs the whole cycle
-        if not (cocked or at_rest) or not gap_ok:
+        if self.phase != "COCKED":
             return "NOT_COCKED"
-        p = self.pitch
-        if (not self.aim_known or not self.aimed or self.aim_target is None or p is None
-                or abs(p - self.aim_target) > self.settings["aim_tol"]):
-            return "NOT_AIMED"
-        if self.require_seated and not self.seated_ok():
+        if self.home_closed():
+            return "SWITCH_DISAGREE"
+        if not self.taken_up:
+            return "NOT_READY"
+        if self.require_taut and not self.taut:
+            return "NOT_TAUT"
+        if self.require_seated and not self.seated_at_cock:
             return "NOT_SEATED"
         return None
 
-    def _cmd_fire(self, tok: float) -> Optional[str]:
+    def _c_arm(self, m: dict, x: dict) -> Optional[str]:
+        e = self._fire_check()
+        if e:
+            return e
+        self.token = self.rng.randint(100000, 999999)
+        self.token_t, self.token_expired = self.sim_t, False
+        x.update(token=self.token, valid_ms=int(TOKEN_S * 1000))
+        return None
+
+    def _c_fire(self, m: dict, x: dict) -> Optional[str]:
+        tok = m.get("token")
+        if isinstance(tok, str):
+            try:
+                tok = float(tok)
+            except ValueError:
+                return "BAD_ARG"
+        if isinstance(tok, bool) or not isinstance(tok, (int, float)):
+            return "BAD_ARG"
         if self.token is None:
             return "TOKEN_EXPIRED" if self.token_expired else "NOT_ARMED"
         if self.sim_t - self.token_t > TOKEN_S:
-            self.token = None
-            self.token_expired = False
+            self.token, self.token_expired = None, False
             return "TOKEN_EXPIRED"
         self.token_expired = False
-        if tok != float(self.token):
-            self.token = None                # a wrong token burns the arm
+        if tok != self.token:
+            self.token = None
             return "BAD_TOKEN"
         self.token = None
         e = self._fire_check()
         if e:
             return e
-        self.seated_at_cock = False
-        self.phase = "FIRING"
-        f = self.fail_next.pop("fire", None)
-        if f:
-            self.fail_next["_fire_now"] = f
-        self.op = {}
-        self.state = "FIRE"
+        self.phase, self.state, self.op = "FIRING", "FIRE", {"t": 0.0}
         return None
 
-    def _cmd_wrap(self) -> Optional[str]:
-        """D22: from LAUNCH or NEUTRAL through the WRAP sector to the WRAPPED park (314, collar NEUTRAL)."""
+    def _c_reel(self, m: dict, x: dict) -> Optional[str]:
         e = self._idle_check()
         if e:
             return e
-        if self.state == "HOLD":
-            return "HOLDING"
-        if self.zone() in ("N_TO_R", "REEL"):
-            self.evt("WRAPPED", ok=True, wraps=self.wraps())
-            return None
-        if self.code_bad:
-            return "POSITION_UNKNOWN"
-        if self.zi() <= ZI["L_TO_N"] or self.dog_l() or self.loaded_known():
-            e = self.launch_exit_check()
-            if e:
-                return e
-        if self.loaded_known():
-            return "LAUNCH_BUSY"
-        self._start_drum("WRAPPED", "wrap", self.fail_next.pop("wrap", None))
-        self.aimed = False
-        self.token = None
-        self.state = "WRAP"
-        return None
-
-    def _cmd_unwrap(self) -> Optional[str]:
-        """Back to NEUTRAL (the take-up winds the freed line). UNWRAPPED, then MODE NEUTRAL."""
-        e = self._idle_check()
-        if e:
-            return e
-        if self.state == "HOLD":
-            return "HOLDING"
-        z = self.zone()
-        if z == "NEUTRAL":
-            self.evt("UNWRAPPED", ok=True)   # always UNWRAPPED then MODE (BASE_SPEC 10.1 step 16)
-            self._ev_mode(True)
-            return None
-        if z is None:
-            return "POSITION_UNKNOWN"
-        if self.zi() < ZI["WRAP_PREP"]:
-            return "NOT_WRAPPED"
-        if self.loaded_known():
-            return "LAUNCH_BUSY"
-        self._start_drum("NEUTRAL", "unwrap", self.fail_next.pop("unwrap", None))
-        self.state = "UNWRAP"
-        return None
-
-    def _cmd_reel(self, duty: float, max_n: float, until: Optional[str], kind: str = "reel",
-                  max_s: Optional[float] = None) -> Optional[str]:
-        """REEL: the capstan winds. NEUTRAL / the WRAPPED park: the take-up only (at most 40 percent duty)."""
-        e = self._idle_check(True)
-        if e:
-            return e
-        u = "stop" if until is None else until
-        if u not in ("stop", "seated", "tension", "slip"):
+        until = m.get("until", "stop")
+        if until is None:
+            until = "stop"
+        if until not in ("stop", "tension", "seated"):
             return "BAD_ARG"
+        if self.drawn() and self.near_release:
+            return "NEAR_RELEASE"
+        duty = self._num(m, "duty")
+        if duty is None:
+            duty = APPROACH_DUTY if until == "seated" else 1.0
         if not (0 < duty <= 1):
             return "BAD_ARG"
-        if not (max_n > 0):
+        max_n = self._num(m, "max_n")
+        if max_n is None:
+            max_n = APPROACH_N if until == "seated" else self.settings["limit_n"]
+        if not (max_n > 0) or max_n > LIMIT_MAX_N:
             return "BAD_ARG"
-        neutral = self.takeup_zone()
-        if self.mode != "REEL" and not neutral:
-            return "NOT_WRAPPED"
-        if neutral and u == "tension":
-            return "NOT_WRAPPED"             # no tension without the capstan
-        if not neutral and u == "slip":
+        max_s = self._num(m, "max_s")
+        if "max_s" in m and (max_s is None or not (5 <= max_s <= 600)):
             return "BAD_ARG"
-        if u == "seated" and self.zone() != "NEUTRAL":
-            return "WRAPS_ON"                # D35 / D39: seat only in the NEUTRAL sector, never at the park
-        if max_n > LIMIT_MAX_N:
-            return "BAD_ARG"                 # D39/D43: max_n above the cap is BAD_ARG (it used to be capped)
         duty = max(duty, REEL_MIN_DUTY)
-        if neutral:
-            duty = min(duty, TAKEUP_MAX_DUTY)
-        f = self.fail_next.pop(kind, None)
-        if f:
-            self.fail_next["_reel_now"] = f
-        s = self.settings
-        if neutral:
-            trip = TAKEUP_TRIP_A
-        elif u == "tension":                 # D34 tow trip: above what the limit needs, never below trip_a
-            need = (max_n - s["tension_offset_n"]) / s["k_n_per_a"] + s["free_a"] + 1.0
-            trip = min(HARD_TRIP_A, max(s["trip_a"], need))
-        else:
-            trip = s["trip_a"]
-        self.op = {"until": u, "max_n": max_n, "duty": duty, "t0": self.sim_t, "takeup": neutral, "trip": trip,
-                   "max_s": APPROACH_S if max_s is None else max_s}
-        if u == "seated" and self.seat_contact():
-            self._seated_now()
+        if until == "seated":
+            if self.phase != "REST" or not self.home_closed():
+                return "NOT_AT_REST"
+            if self.seat_contact():
+                if self.state == "HOLD":
+                    self.state = "IDLE"
+                self.line_est, self.line_known, self.line_m = 0.0, True, 0.0
+                self.evt("SEATED")
+                return None
+            ms = max_s if max_s is not None else approach_s(self.line_est if self.line_known else None, duty)
+            self.state, self.op = "RETRIEVE", {"t": 0.0, "max_n": max_n, "approach_duty": duty, "max_s": ms}
             return None
-        self.state = "REEL"
+        if self.state == "HOLD" and until == "tension" and self.hold_tow and self.tension >= 0.95 * max_n:
+            self.op = {"max_n": max_n}
+            self._enter_limit("already at the limit", True)
+            return None
+        self.state = "TOW" if until == "tension" else "REEL"
+        self.op = {"t": 0.0, "max_n": max_n, "duty": duty}
         return None
 
-    def _cmd_jog(self, motor: str, d: float, ms: float) -> Optional[str]:
-        if motor not in ("wiper", "drum"):
+    def _c_jog(self, m: dict, x: dict) -> Optional[str]:
+        d = m.get("dir")
+        if m.get("motor") not in (None, "wiper") or d not in (1, -1) or isinstance(d, bool):
             return "BAD_ARG"
-        if d not in (1, -1):
-            return "BAD_ARG"
+        ms = self._num(m, "ms")
+        ms = 300.0 if ms is None else ms
         if not ms > 0:
             return "BAD_ARG"
         ms = min(ms, JOG_MAX_MS)
-        dd = int(d)
-        op = self.op
-        if self.state == "JOG" and op.get("motor") == motor and op.get("dir") == dd:
-            op["t_end"] = self.sim_t + ms / 1000.0       # deadman refresh
+        if self.state == "JOG" and self.op.get("dir") == d:
+            self.op["until"] = self.sim_t + ms / 1000.0
             return None
-        e = self._idle_check(motor == "wiper")
+        e = self._idle_check()
         if e:
             return e
         if self.state == "HOLD":
             return "HOLDING"
-        z, p = self.zone(), self.drum_pos()
-        takeup = False
-        if motor == "wiper":
-            if z in ("L_TO_N", "N_TO_R", None):
-                return "SHIFTING"            # dogs half engaged or position unknown
-            if (p == "LAUNCH" or self.dog_l()) and not self.launch_centred():
-                return "NOT_IN_LAUNCH"
-            if self.loaded_known() and p != "LAUNCH":
-                return "LAUNCH_BUSY"
-            if p == "LAUNCH" and dd == COCK_DIR and self.phase in ("COCKED", "UNKNOWN", "FIRING", "RESETTING"):
+        self.token = None
+        if d == 1:
+            if self.phase in ("COCKED", "FIRING") or (self.phase == "COCKING" and self.cock_deg >= self.cock_stop() - 15):
                 return "WOULD_FIRE"
-            if p == "LAUNCH" and dd == COCK_DIR and not self.gap_closed():
-                return "SWITCH_DISAGREE"     # gear out of its gap: decock first (gap run)
-            if p == "LAUNCH" and dd == AIM_DIR and self.phase != "REST":
-                return "NOT_AT_REST"
-            if (z == "REEL" or self.dog_r()) and dd != REEL_DIR:
-                return "BACKSTOP"
-            if p != "LAUNCH" and dd != REEL_DIR:
-                return "BACKSTOP"            # BASE_SPEC 10: backward only in LAUNCH (fights the bus one-way)
-            takeup = ZI["NEUTRAL"] <= ZI[z] <= ZI["WRAP"] and dd == REEL_DIR
-            if p == "LAUNCH" and dd == AIM_DIR:
-                self.aimed = False
-        else:
-            if self.code_bad:
-                return "POSITION_UNKNOWN"
-            if (ZI[z] <= ZI["L_TO_N"] or self.loaded_known()) and not (z == "LAUNCH" and dd < 0):
-                e = self.launch_exit_check()
-                if e:
-                    return e
-            if z in ("REEL", "N_TO_R") and dd < 0:
-                return "WRAPS_ON"            # down from N_TO_R / REEL only by unwrap (with the take-up)
-            if z == "N_TO_R" and dd > 0:
-                return "SHIFTING"            # into REEL only by mode REEL (the fly-in)
-            if z == "WRAP":
-                return "WRAPS_ON"            # inside the wrap window only wrap / unwrap move the drum
-            self.aimed = False
-        self.token = None
-        self.op = {"motor": motor, "dir": dd, "t_end": self.sim_t + ms / 1000.0, "takeup": takeup}
-        self.state = "JOG"
-        return None
-
-    def _decock(self, m: dict) -> Optional[str]:
-        """decock / cal decock: run BACKWARD until SW_HOME closes (springs relaxed), RESET how decock."""
-        e = self._idle_check(True)
-        if e:
-            return e
-        self.token = None                    # decock cancels the arm token and the seated latch
-        self.seated_at_cock = False
-        if self.detent() != "LAUNCH":
-            return "NOT_IN_LAUNCH"
-        if self.home_closed():
+            if self.phase == "REST" and self.require_seated and not self.seat_contact():
+                return "NOT_SEATED"
             if self.phase == "REST":
-                self.evt("RESET", ok=True, how="decock")
-                return None
-            drawn = HOME_OPEN_DEG + HOME_WIN_DEG < self.phase_hint < RELEASE_DEG + RELEASE_WIN_DEG
-            if self.phase == "UNKNOWN" and not drawn:
-                if self.gap_closed():        # carriage home and the big gear in its gap: the springs are relaxed
-                    self.phase, self.phase_hint = "REST", -1.0
-                    self.evt("RESET", ok=True, how="decock", why="SW_HOME and SW_GAP closed: at rest")
-                    return None
-                self.evt("RESET", ok=False, how="decock", why="SW_GAP open: check the carriage by eye, then cal cock_rest force")
-                return None
-            if m.get("force") is not True:
-                return "SWITCH_DISAGREE"     # the spring should be drawn but SW_HOME says home: lying switch
-            self.phase, self.cock_deg, self.phase_hint = "REST", 0.0, -1.0   # forced: back by the travel
-            self.aim_known = self.aimed = False
-            self.token = None
-            self.evt("RESET", ok=True, how="decock by travel")
-            return None
-        self.aim_known = self.aimed = False  # backward also turns the aim train: aim again
-        self.token = None
-        f = self.fail_next.pop("decock", None)
-        if f:
-            self.fail_next["_decock_now"] = f
-        self.op = {"home_at": None}
-        self.state = "DECOCK"
+                self.seated_at_cock = self.seat_contact()
+            self.taken_up = self.taut = False
+        elif self.drawn() and self.near_release:
+            return "NEAR_RELEASE"
+        self.state, self.op = "JOG", {"dir": d, "until": self.sim_t + ms / 1000.0, "t": 0.0}
         return None
 
-    def _cmd_cal(self, what: str, m: dict) -> Optional[str]:
-        if what == "factory":                 # bench settings back to the params defaults (base-1.3.1)
+    def _c_cal(self, m: dict, x: dict) -> Optional[str]:
+        w = m.get("what")
+        if not isinstance(w, str):
+            return "BAD_ARG"
+        if not self.booted:
+            return "BOOTING"
+        if w == "current":
+            return "BUSY" if self.moving() else None
+        if w == "free":
+            if not self.moving() or self.state not in ("REEL", "RETRIEVE", "JOG"):
+                return "NOT_RUNNING" if not self.moving() else "BUSY"
+            self.settings["free_a"] = self.amps
+            return None
+        if w == "factory":
             if self.moving() or self.state == "HOLD":
                 return "BUSY"
             self.settings.update(FACTORY)
-            self.aim_offset = 0.0
             self.tension_cal = False
             return None
-        if what == "current":
-            return "BUSY" if self.moving() else None
-        if what == "tare":
-            return None if self.load_cell else "NO_SENSOR"
-        if what == "free":
-            return None if self.state in ("REEL", "JOG") else "NOT_RUNNING"
-        if what == "aim":
-            deg = self._num(m, "deg")
-            if deg is None:
-                return "BAD_ARG"
-            if not self.aim_known:
-                return "AIM_UNKNOWN"
-            self.aim_offset = deg - pitch_at(self.aim_phase)
-            self.settings["aim_offset"] = self.aim_offset
-            self.aimed = False
-            return None
-        if what == "aim_home":
-            if self.moving():
+        if w == "rest":
+            if self.moving() or self.state == "HOLD":
                 return "BUSY"
-            self.aim_phase = self.settings["aim_home_deg"] % AIM_CYCLE_DEG
-            self.aim_known = True
-            self.aimed = False
+            if not self.home_closed() and m.get("force") is not True:
+                return "SWITCH_DISAGREE"
+            self.phase, self.cock_deg, self.cock_known = "REST", 0.0, False
+            self.taken_up = self.taut = self.seated_at_cock = self.near_release = False
             return None
-        if what == "aim_forget":
-            if self.moving():
+        if w == "seated":
+            if self.moving() or self.state == "HOLD":
                 return "BUSY"
-            self.aim_known = False
-            self.aimed = False
-            return None
-        if what == "cock_rest":
-            if self.moving():
-                return "BUSY"
-            if (not self.home_closed() or not self.gap_closed()) and m.get("force") is not True:
-                return "SWITCH_DISAGREE"     # SW_HOME open, or the big gear out of its gap
-            self.phase, self.cock_deg, self.phase_hint = "REST", 0.0, -1.0
-            return None
-        if what == "decock":
-            return self._decock(m)
-        if what == "drum":                   # the drum code is absolute: this only reports
-            if self.code_bad:
-                return "POSITION_UNKNOWN"
-            self._ev_mode(True)
+            if not self.drawn():
+                return "NOT_COCKED"
+            self.seated_at_cock = True
             return None
         return "BAD_ARG"
 
-    def _cmd_set(self, k: str, v: float) -> Optional[str]:
-        if k in BOOL_KEYS:
-            setattr(self, k, v != 0)
+    def _c_set(self, m: dict, x: dict) -> Optional[str]:
+        if not self.booted:
+            return "BOOTING"
+        k, v = m.get("key"), m.get("val")
+        if not isinstance(k, str):
+            return "BAD_ARG"
+        if isinstance(v, bool):
+            v = 1.0 if v else 0.0
+        if not isinstance(v, (int, float)) or not math.isfinite(v):
+            return "BAD_ARG"
+        if k in ("require_seated", "require_taut", "vbat_wired"):
+            setattr(self, k, bool(v))
             return None
-        if k == "enc_sign":
-            if v not in (1, -1):
-                return "BAD_ARG"
-            if self.moving():
-                return "BUSY"
-            self.enc_sign = int(v)
-            return None
-        if k not in SET_KEYS:
+        if k not in KEY_RANGES:
             return "BAD_KEY"
-        lo, hi = SET_KEYS[k]
+        lo, hi = KEY_RANGES[k]
         if not (lo <= v <= hi):
             return "OUT_OF_RANGE"
         if k in LIVE_KEYS and (self.moving() or self.state == "HOLD"):
-            return "BUSY"                    # current / tension constants, trips, gap_close_deg: never mid-motion
+            return "BUSY"
         if k == "line_m":
-            self.line_est, self.line_known = v, True
-        elif k == "aim_offset":
-            self.aim_offset = v
+            self.line_est, self.line_known = float(v), True
+            return None
+        self.settings[k] = float(v)
         if k in ("k_n_per_a", "tension_offset_n"):
             self.tension_cal = True
-        self.settings[k] = v
         return None
 
-    def _get_key(self, k: str, extra: dict) -> bool:
+    def _c_get(self, m: dict, x: dict) -> Optional[str]:
+        k = m.get("key")
+        if not isinstance(k, str):
+            return "BAD_ARG"
         if k == "fw":
-            extra["val"] = FW
+            x["val"] = FW
         elif k == "params":
-            extra["val"] = PARAMS_VERSION
-        elif k in BOOL_KEYS:
-            extra["val"] = bool(getattr(self, k))
-        elif k == "enc_sign":
-            extra["val"] = self.enc_sign
-        elif k == "pitch_range":
-            extra.update(min=_n(max(PITCH_MIN, min(AIM_TABLE) + self.aim_offset), 2),
-                         max=_n(min(PITCH_MAX, max(AIM_TABLE) + self.aim_offset), 2))
-        elif k == "line_m":
-            extra["val"] = _n(self.line_est, 6)
+            x["val"] = PARAMS_VERSION
+        elif k in ("require_seated", "require_taut", "vbat_wired"):
+            x["val"] = bool(getattr(self, k))
         elif k == "tension_cal":
-            extra["val"] = self.tension_cal
-        elif k in SET_KEYS:
-            extra["val"] = _n(self.settings.get(k, 0.0), 6)
+            x["val"] = self.tension_cal
+        elif k == "rail_deg":
+            x["val"] = _n(_p("P_D51_RAIL_DEG", 34.0), 1)
+        elif k == "k_now":
+            x["val"] = _n(self.k_now(), 2)
+        elif k == "line_m":
+            x["val"] = _n(self.line_est, 6)
+        elif k in KEY_RANGES:
+            x["val"] = _n(self.settings.get(k, 0.0), 6)
         else:
-            return False
-        return True
+            return "BAD_KEY"
+        return None
 
 
 # ---------------------------------------------------------------- pty
@@ -1843,5 +1062,5 @@ def serve_pty(time_scale: float = 1.0, **kw) -> MockBase:
     return mb
 
 
-__all__ = ["MockBase", "World", "PtyEnd", "PipeEnd", "connected_pair", "serve_pty", "DRUM_DEG", "WRAP_DEG",
-           "N_WRAPS", "STATES", "PHASES", "FAULTS", "SW_KEYS", "ZONES", "FW"]
+__all__ = ["MockBase", "World", "PtyEnd", "PipeEnd", "connected_pair", "serve_pty", "STATES", "PHASES", "FAULTS",
+           "SW_KEYS", "FW", "PARAMS_VERSION", "approach_s"]

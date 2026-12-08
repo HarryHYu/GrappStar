@@ -39,9 +39,9 @@ def run(verbose: bool = True) -> int:
         try:
             c.ping()
             m = c.event_mark()
-            c.mode("LAUNCH")
-            c.wait_event("MODE", 5, since=m)
-            return "mock base: ping, mode LAUNCH ok"
+            c.cock()
+            c.wait_event("READY", 10, since=m)
+            return "mock base (D51): ping, cock and take-up (READY) ok"
         finally:
             c.close(); mb.stop()
 

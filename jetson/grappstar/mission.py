@@ -1,34 +1,28 @@
-"""GrappStar mission: the whole shot from preflight back to LAUNCH, with operator confirmations and fault handling.
+"""GrappStar mission: the whole shot from preflight back to a seated dart, with operator confirmations and fault
+handling.
 
-Follows firmware/base/PROTOCOL.md (C1 final) and the coordinator's binding sequence (3 Nov):
-  PREFLIGHT       base link, no fault, dart seated, battery, dart reachable, both videos, a target
-  LAUNCH_MODE     base drum to LAUNCH
-  AIM             ballistics pitch for the target range; operator turns the rover (no yaw axis); base aims
-                  (aim only with the carriage home, so always before cocking)
-  COCK            base cocks the spring (COCKED); optional, fire from rest also works
+D51 fire-and-reel MVP (base/spec/D51.md, firmware/base/PROTOCOL.md, fw base-2.0.0): one wiper, the direction picks the
+job; the rail is fixed at 34 deg, there is no drum, no aim, no wrap and no de-cock.
+  PREFLIGHT       base link, no fault, dart seated (or the launcher already READY), battery, dart reachable, videos,
+                  a target
+  AIM             no base motion: the fixed rail lands the dart about 4.2 m out (physics D51); the operator turns and
+                  places the rover so the target is at that distance
+  COCK            base cock: COCKED, then READY once the take-up has wound the cock slack in (0.26 m, or 3 N)
   ARM             arm the dart landing detector (log only: the mission anchors after the verdict), start recording
-  FIRE            double confirmation, then base arm (token) and fire (FIRED)
+  FIRE            double confirmation, then base arm (token) and fire (FIRED; RESET follows)
   FLIGHT          wait for the landing: dart phase LANDED, or the dart video goes still
   LANDING_ZONE    flight analysis, terrain verdict, aerial map; tell the base the line out (set line_m);
                   operator chooses: anchor, or retrieve and reshoot
-  BASE_NEUTRAL    wait for the launcher RESET, then drum to NEUTRAL
-  WRAP            capstan wraps on at once, while the line is still slack (D22; on firmware that needs it,
-                  mode REEL first)
   ANCHOR          dart /auto, wait ANCHORED
-  TIDY            base winds the slack onto the storage reel (only if the firmware has "tidy")
-  CHECK           test pull at a low tension: it must reach the tension and hold it
-  TOW             reel to the tension limit, hold, rover drives (hook or operator), repeat until free
-  RELEASE         base stop (hold), dart /release, wait for seq "released"
-  RETRIEVE        reel in on the capstan until about approach_m of line is left (or until seated on firmware
-                  without "retrieve")
-  UNWRAP          capstan wraps off
-  FINAL_APPROACH  take-up until the dart is seated ("retrieve"; skipped when RETRIEVE already seated it)
-  LAUNCH_READY    drum back to LAUNCH for the next shot
-  DONE
+  CHECK           test pull at a low tension (tow to check_n): it must reach the tension and hold it
+  TOW             tow to the tension limit, hold, rover drives (hook or operator), repeat until free
+  RELEASE         base stop (the worm holds the line), dart /release, wait for seq "released"
+  RETRIEVE        base retrieve: full duty down to 1.5 m of line, then slowly until the dart seats in the carriage
+  DONE            the dart is home; the next mission cocks again
 
-Reshoot path (NO GO or a failed anchor): RELEASE if needed, BASE_NEUTRAL, WRAP, RETRIEVE, UNWRAP, FINAL_APPROACH,
-then back to LAUNCH_MODE. Any error: the base is stopped (the firmware itself goes NEUTRAL on a fault when safe) and the
-operator chooses Retry, Skip (only where safe) or Abort. STOP on the page aborts at once.
+Reshoot path (NO GO or a failed anchor): RELEASE if needed, RETRIEVE, then back to AIM. Any error: the base is
+stopped and the operator chooses Retry, Skip (only where safe) or Abort. STOP on the page aborts at once. A launcher
+left cocked can only be emptied by a shot with the tether on (Recover dart offers it, under double confirmation).
 """
 from __future__ import annotations
 
@@ -44,13 +38,14 @@ from .comms.base import BaseDisconnected, BaseError, BaseTimeout
 from .comms.dart import DartError, DartRefused, remap_flightlog
 from .rover import OperatorRover, RoverDrive
 
-STEPS = ["PREFLIGHT", "LAUNCH_MODE", "AIM", "COCK", "ARM", "FIRE", "FLIGHT", "LANDING_ZONE", "RAIL_LOW", "BASE_NEUTRAL",
-         "WRAP",
-         "ANCHOR", "TIDY", "FLY_IN", "CHECK", "TOW", "RELEASE", "RETRIEVE", "UNWRAP", "FINAL_APPROACH", "LAUNCH_READY", "DONE"]
-RESHOOT_STEPS = ["BASE_NEUTRAL", "WRAP", "RETRIEVE", "UNWRAP", "FINAL_APPROACH"]
-SKIPPABLE = {"CHECK", "LANDING_ZONE", "TIDY", "COCK"}
-DECOCK_STEPS = ("COCK", "FIRE", "AIM", "LAUNCH_MODE", "RAIL_LOW", "BASE_NEUTRAL")
-DEFAULT_DRAG_N = 0.25            # the LIGHT clutch: the one default for the CLI, settings and the App
+STEPS = ["PREFLIGHT", "AIM", "COCK", "ARM", "FIRE", "FLIGHT", "LANDING_ZONE", "ANCHOR", "CHECK", "TOW", "RELEASE",
+         "RETRIEVE", "DONE"]
+RESHOOT_STEPS = ["RELEASE", "RETRIEVE"]
+SKIPPABLE = {"CHECK", "LANDING_ZONE"}
+DRAWN_STEPS = ("COCK", "FIRE")      # a failure here can leave the launcher drawn (D51: no de-cock, only a shot)
+DEFAULT_DRAG_N = 0.25            # ballistics table column for the vision priors (the D51 range comes from the physics)
+RAIL_DEG = 34.0                  # D51: fixed rail angle
+D51_RANGE_M = 4.24               # physics D51 at 34 deg with the 0.8 N spincast peel (base/out/d51/physics)
 LOG_FREEZE_WAIT_S = 6.0          # API v4: the flight log freezes 3 s after the landing; wait at most this long
 # dart fault codes (firmware/dart/API.md, firmware v4.3 for the v34 dart) in plain words for the operator. v34 has no foot
 # and no kick leg: the kick channel drives the righting leg, so KICK_* are about that leg; FOOT_JAM and NO_GROUND are
@@ -85,29 +80,43 @@ def dart_fault_text(err) -> str:
 
 
 def approach_max_s(line_m: Optional[float], duty: float) -> float:
-    """Final approach time limit, BASE_SPEC 10.1 step 17 and the firmware's approachLimit() (base-1.3.1): the longer of
-    20 s and 10 s + 1.5 x line_m / v, at most 600 s, where v is the slowest take-up speed at the duty from the physics
-    (config.h takeupMpsPerDuty 0.29 x duty - takeupMpsOff 0.03, duty clamped to reelMinDuty 70/255 .. takeupMaxDuty
-    102/255, v at least 0.02 m/s; about 0.057 m/s at duty 0.3); 30 s with line_m unknown (None)."""
+    """retrieve time limit as the firmware computes it (base-2.0.0 cmdReel): the longer of 20 s and 10 s + 1.5 x (the
+    line above 1.5 m at full duty plus the last 1.5 m at the approach duty) at the slowest line speed (config.h
+    v = 0.13 x duty - 0.01 m/s, at least 0.02); at most 600 s; 600 s with line_m unknown (None)."""
     if line_m is None:
-        return 30.0
-    d = min(max(float(duty), 70 / 255.0), 102 / 255.0)
-    v = max(0.02, 0.29 * d - 0.03)
-    return round(min(600.0, max(20.0, 10.0 + 1.5 * max(0.0, float(line_m)) / v)), 1)
+        return 600.0
+    d = max(float(duty), 70 / 255.0)
+    v_fast = max(0.02, 0.13 - 0.01)
+    v = max(0.02, 0.13 * d - 0.01)
+    lm = max(0.0, float(line_m))
+    return round(min(600.0, max(20.0, 10.0 + 1.5 * max(0.0, lm - 1.5) / v_fast + 1.5 * min(lm, 1.5) / v)), 1)
 
 
-# Earlier firmware defaults of k_n_per_a (base-1.0 8, physics v1.2 capstan law 17, D43 dart-side law 14.8): a unit
-# flashed with an older build keeps them. The current default is read from base/spec/params.py (REEL
-# tow_tension_model n_per_a), never written here (systest F28: the literal match silently stopped warning).
-LEGACY_K_N_PER_A = (8.0, 17.0, 14.8, 13.1)   # 13.1: params 1.3.2, also when params.py is not on the Jetson
+def d51_range(path: Optional[str] = None) -> float:
+    """Range at the fixed rail from base/out/d51/physics/d51_physics.json (at_34 range_m), else D51_RANGE_M."""
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "base", "out", "d51",
+                                "physics", "d51_physics.json")
+    try:
+        import json
+        with open(path, encoding="utf-8") as f:
+            return float(json.load(f)["at_34"]["range_m"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return D51_RANGE_M
+
+
+# Earlier firmware defaults of k_n_per_a (base-1.0 8, physics v1.2 capstan law 17, D43 dart-side law 14.8, D50 14.4,
+# the first D51 value 14.0): a unit flashed with an older build keeps them. The current default is read from
+# base/spec/params.py (D51 tension k_n_per_a), never written here (systest F28: the literal match silently stopped
+# warning).
+LEGACY_K_N_PER_A = (8.0, 17.0, 14.8, 13.1, 14.4, 14.0, 13.2)   # 13.2: params 1.6.0 D51, also without params.py
 _PARAMS_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "base", "spec", "params.py")
 
 
 def params_default_k(path: str = _PARAMS_PY) -> Optional[float]:
-    """REEL tow_tension_model n_per_a from base/spec/params.py (the repo copy on the Jetson), None if not found."""
+    """D51 tension k_n_per_a from base/spec/params.py (the repo copy on the Jetson), None if not found."""
     try:
         with open(path, encoding="utf-8") as f:
-            m = re.search(r"tow_tension_model\s*=\s*dict\(\s*n_per_a\s*=\s*([0-9.]+)", f.read())
+            m = re.search(r"tension\s*=\s*dict\(\s*k_n_per_a\s*=\s*([0-9.]+)", f.read())
         return float(m.group(1)) if m else None
     except (OSError, ValueError):
         return None
@@ -126,18 +135,17 @@ def k_is_factory(k, tension_cal: Optional[bool] = None, params_k: Optional[float
         return False
 
 
-BASE_FAULTS = ("STALL", "OVERCURRENT", "DRUM_TIMEOUT", "DRUM_SENSOR", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT",
-               "BAD_STATE", "FAULT", "FAULTED", "DART_STUCK")
+BASE_FAULTS = ("STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT", "BAD_STATE", "FAULT", "FAULTED",
+               "DART_STUCK")
 
 
 def sw_closed(tel: dict, key: str) -> Optional[bool]:
-    """Contact state from telemetry sw. PROTOCOL.md: closed contacts only, one-letter keys (S seated, H carriage home,
-    L rail low, W wrap arm home, D dogs tip to tip, a b c drum code). Older long names are accepted too."""
+    """Contact state from telemetry sw. PROTOCOL.md: closed contacts only, one-letter keys (D51: S seated, H carriage
+    home, I index cam). Older long names are accepted too."""
     sw = tel.get("sw")
     if not isinstance(sw, dict):
         return None
-    # base-1.2 (D31): l, r = SW_DOG_L, SW_DOG_R; I = SW_INDEX; S seated; H carriage home; L rail low; W wrap cup away
-    long = {"S": "seated", "H": "home", "L": "rail_low", "W": "cup_away", "l": "dog_l", "r": "dog_r", "I": "index"}
+    long = {"S": "seated", "H": "home", "I": "index"}
     if key in sw:
         return bool(sw[key])
     if long.get(key) in sw:
@@ -160,36 +168,28 @@ class Aborted(Exception):
 
 @dataclass
 class MissionConfig:
-    drag_n: float = DEFAULT_DRAG_N  # payout brake setting (C3 column): LIGHT 0.25 N (D49, D50)
-    tow_limit_n: float = 40.0       # tension at the dart, at most 55 N (D46, spec 1.3.2)       # line tension limit while towing (base firmware caps it too)
+    drag_n: float = DEFAULT_DRAG_N  # ballistics column for the vision range prior
+    rail_deg: float = RAIL_DEG      # D51: the fixed rail angle
+    range_m: float = 0.0            # D51: the expected landing distance; 0 = from the physics (d51_range())
+    range_tol_m: float = 0.6        # AIM: target farther than this from the expected range: move the rover
+    tow_limit_n: float = 40.0       # tension at the dart, at most 50 N (D51; the firmware caps it too)
     check_n: float = 15.0           # anchored check pull
     check_hold_s: float = 2.0       # hold at the check tension this long
     check_keep_frac: float = 0.7    # tension must stay above this fraction of the limit (load cell only)
-    retrieve_limit_n: float = 30.0  # snag limit while retrieving
-    reel_duty: float = 0.8
-    retrieve_duty: float = 0.6
+    retrieve_limit_n: float = 20.0  # retrieve: DART_STUCK over this (D41, D51)
+    reel_duty: float = 1.0
+    approach_duty: float = 0.3      # retrieve: the last 1.5 m into the carriage
     vbat_min: float = 10.8          # 3S: 3.6 V per cell under light load
-    mode_timeout_s: float = 60.0    # drum about 8.1 deg/s: LAUNCH to NEUTRAL about 5.5 s, WRAPPED to REEL about 5 s
-    wrap_timeout_s: float = 90.0    # WRAPPED / UNWRAPPED: about 37 s from NEUTRAL, 42 s from LAUNCH, 41 s from REEL at
-                                    # 8.1 deg/s; BASE_SPEC 10.1 step 9 and PROTOCOL: allow 90 s
-    aim_timeout_s: float = 60.0     # one-way aim through a crank: a full aim can take about 17 s
-    cock_timeout_s: float = 40.0    # COCKED in up to about 20 s
-    fire_timeout_s: float = 30.0    # from rest the fire runs the whole draw first
+    cock_timeout_s: float = 40.0    # COCKED in about 3 s, READY after the take-up (up to about 12 s)
+    fire_timeout_s: float = 30.0
     reset_timeout_s: float = 30.0   # RESET after FIRED
-    cock_first: bool = True         # cock before the confirmations (fire is then instant); False = fire from rest
-    approach_m: float = 1.5         # RETRIEVE on the capstan stops with this much line left, FINAL_APPROACH does the rest
-    final_timeout_s: float = 90.0
-    takeup_duty: float = 0.3        # 10.1 steps 11 and 17: take-up duty
-    tidy_ms: int = 3000
-    rail_low_above_deg: float = 15.0   # D45
-    end_mode: str = "LAUNCH"        # drum position at the end (coordinator: LAUNCH, ready for the next shot)
+    retrieve_timeout_s: float = 0.0  # 0 = approach_max_s() from line_m (the firmware's own limit) plus 10 s
     land_timeout_s: float = 10.0
     still_s: float = 1.0            # line out unchanged this long = landed
     settle_s: float = 2.0           # wait after landing before analysing (dart video settles)
     anchor_timeout_s: float = 260.0  # dart v4.3: righting (about 10 s a move, up to 6) then the milling deploy (loam
                                      # about 90 s, up to 150 s): the dart's own anchor limit is 240 s (dart-fw)
     release_timeout_s: float = 180.0  # dart v4.1: rocking and milling the pods up, up to 180 s (dart-fw)
-    retrieve_speed_mps: float = 0.2  # slowest expected line speed, sets the retrieve timeout
     tow_max_rounds: int = 30
     auto_anchor_on_landing: bool = False   # True: press A so the dart anchors by itself (skips the verdict)
     require_dart_video: bool = False       # True: preflight refuses without a dart video signal
@@ -269,8 +269,7 @@ class Mission:
         return bool(self.thread and self.thread.is_alive())
 
     def abort(self, why: str = "operator STOP", base_stop: bool = True) -> None:
-        """base_stop=False (ESTOP): the mission must not send its own stop afterwards, because a stop would cancel
-        the firmware's estop drum-to-NEUTRAL safing (review r3_M #2)."""
+        """base_stop=False (ESTOP): the page already sent the estop; the mission sends no stop of its own."""
         if not base_stop:
             self._skip_base_stop = True
         if not self.running():
@@ -379,19 +378,12 @@ class Mission:
             except BaseTimeout:
                 continue
 
-    def base_mode(self, to: str) -> None:
-        t = self.tel()
-        if t.get("mode") == to and t.get("drum_pos") == to and t.get("state") in ("IDLE", "HOLD"):
-            return
-        if t.get("state") == "HOLD":
-            self.stop_settle()            # HOLD refuses everything but reel: stop first
-        # after a fault the drum may still be travelling to NEUTRAL: wait for it to settle first
-        self.wait_tel(lambda t: t.get("state") in ("IDLE", "HOLD", "FAULT"), self.cfg.mode_timeout_s, "base idle",
+    def base_idle(self, timeout: float = 30.0) -> None:
+        """Wait until the base rests (a RESET after a shot can still be running), stopping a held tow first."""
+        if self.tel().get("state") == "HOLD":
+            self.stop_settle()
+        self.wait_tel(lambda t: t.get("state") in ("IDLE", "READY", "HOLD", "FAULT"), timeout, "base idle",
                       fail_on_fault=False)
-        m = self.base.event_mark()
-        self.go.mode(to)
-        self.wait_evt("MODE", self.cfg.mode_timeout_s, m, pred=lambda e: e.get("mode", to) == to)
-        self.wait_tel(lambda t: t.get("drum_pos") == to, 3.0, f"drum at {to}")
 
     # ------------------------------------------------ run
     def _set_step(self, name: str) -> None:
@@ -427,11 +419,11 @@ class Mission:
                     phase = self.base.status(timeout=1.0).get("phase")
                 except Exception:
                     pass
-            drawn = phase in ("COCKING", "COCKED", "FIRING", "UNKNOWN") or (
+            drawn = phase in ("COCKING", "COCKED", "FIRING") or (
                 phase is None and self.shot.get("cocked") and not self.shot.get("fire_sent"))
             if self.state in ("ABORTED", "FAILED") and drawn:
-                msg = (f"Launcher spring may be DRAWN (phase {phase or 'cocked'}): press Decock on the page before "
-                       "touching the launcher.")
+                msg = (f"Launcher spring is DRAWN (phase {phase or 'cocked'}). D51 has no de-cock: keep clear of the "
+                       "rail; empty it only by a shot into a clear area with the tether on (Recover dart offers it).")
                 self.error = (self.error + ". " if self.error else "") + msg
                 self.log.warn(msg)
             dc = self.cams.get("dart")
@@ -476,13 +468,8 @@ class Mission:
                 self.log.error(msg)
                 is_fault = isinstance(e, BaseError) and e.err in BASE_FAULTS
                 st = self.tel().get("state")
-                if not isinstance(e, BaseDisconnected) and not is_fault and st not in ("SAFING", "FAULT"):
-                    self.base.safe_stop()      # a fault: the firmware is already safing; a stop would halt its drum
-                if is_fault or st in ("SAFING", "FAULT"):
-                    try:                       # let the safing move finish so the message is true
-                        self.wait_tel(lambda t: t.get("state") != "SAFING", 15.0, "safing done", fail_on_fault=False)
-                    except (BaseTimeout, Aborted):
-                        pass
+                if not isinstance(e, BaseDisconnected) and not is_fault and st != "FAULT":
+                    self.base.safe_stop()      # a fault already stopped the wiper
                 if self.dart_motion_possible():      # whatever failed, never leave dart motors running
                     self.dart.safe_stop()
                 choices = ["Retry", "Abort"]
@@ -493,28 +480,14 @@ class Mission:
                     choices = list(extra) + ["Abort"]
                 if is_fault and name in ("TOW", "CHECK"):
                     choices = ["Release the dart", "Retry", "Abort"]
-                if name in DECOCK_STEPS:
-                    phase = None
-                    try:
-                        phase = self.base.status(timeout=1.0).get("phase")
-                    except Exception:
-                        pass
-                    if phase == "UNKNOWN" or (isinstance(e, BaseError) and e.err in ("LOADED_UNKNOWN",
-                                                                                  "PHASE_UNKNOWN", "NOT_AT_REST",
-                                                                                  "LAUNCH_BUSY")):
-                        # 10.1 recovery: a fault or stop while cocking leaves the phase UNKNOWN (systest F7: no Skip)
-                        choices = ["Decock and re-aim", "Abort"]
                 if is_fault:
-                    held = [ev for ev in self.base.events(max(0, self.base.event_mark() - 10))
-                            if ev.get("evt") == "MODE" and ev.get("err") == "DRUM_HELD"]
-                    pos = self.tel().get("drum_pos")
-                    msg += (". The base is in FAULT. " + (f"The drum HELD where it is ({held[-1].get('why')}). "
-                            if held else f"Drum now at {pos}. ") + "Check it, then Retry clears the fault.")
-                if isinstance(e, BaseError) and e.err == "OVERCURRENT" and name == "AIM":
-                    msg += ". Aim jammed: check the rail and the aim train before Retry (D40: 3 A trip backward)."
-                if isinstance(e, BaseError) and e.err in ("LOADED_UNKNOWN", "PHASE_UNKNOWN", "NOT_AT_REST", "LAUNCH_BUSY"):
-                    msg += (". The launcher spring may be drawn: choose Decock and re-aim (or Abort, then Decock on "
-                            "the page).")
+                    msg += ". The base is in FAULT: check it, then Retry clears the fault."
+                if name in DRAWN_STEPS:
+                    msg += (" The launcher may be drawn: Retry finishes the cock (or fires). There is no de-cock in "
+                            "D51; keep clear of the rail.")
+                if isinstance(e, BaseError) and e.err == "NOT_TAUT":
+                    msg += (" The take-up never felt the line: check the tether is tied to the dart and runs over the "
+                            "pulleys, then Retry (the take-up runs again).")
                 if isinstance(e, BaseError) and e.err == "BASE_RESET":
                     msg += ". The base restarted (power or USB): check it before Retry."
                 c = self.ask(msg, choices, danger=True)
@@ -524,50 +497,7 @@ class Mission:
                 if c == "Retry":
                     self._clear_fault()
                     continue
-                if c == "Decock and re-aim":
-                    self._clear_fault()
-                    try:
-                        self.decock_and_reaim(low=name in ("RAIL_LOW", "BASE_NEUTRAL"))
-                    except (BaseError, BaseTimeout, BaseDisconnected, StepFailed, DartError) as de:
-                        self.error = f"decock and re-aim failed: {de}"
-                        self.log.error(self.error)
-                    continue
                 return c   # a custom choice from StepFailed.choices
-
-    def decock_and_reaim(self, low: bool = False) -> None:
-        """decock (wait RESET; ok false = nothing to undo), then aim again (the decock turns the aim train). low: after
-        the shot (RAIL_LOW, BASE_NEUTRAL) the rail goes to the D45 low pitch, never back up to the shot pitch."""
-        m = self.base.event_mark()
-        try:
-            self.go.cmd("decock")
-        except BaseError as e:
-            if e.err != "UNKNOWN_CMD":
-                raise
-            self.go.cmd("cal", what="decock")
-        try:
-            self.wait_evt("RESET", 90.0, m)
-        except BaseError as e:
-            if not (isinstance(e.reply, dict) and e.reply.get("evt") == "RESET"):
-                raise
-            if str(e.reply.get("why", "")).startswith("SW_GAP open"):
-                # PROTOCOL item 66: the carriage reads home but the big gear is out of its gap (a stopped reset or
-                # gap run). Only the operator's eyes can tell a lying SW_HOME from a slack spring.
-                self.ask("The launcher reads home but the big gear is out of its gap (SW_GAP open after a stopped "
-                         "reset). Look at the launcher: is the carriage fully forward on its stop and are the springs "
-                         "slack? Only then declare it at rest (the next aim closes the gap with a slow forward run "
-                         "that stops if the carriage moves).", ["Carriage at rest", "Abort"], danger=True)
-                self.go.cmd("cal", what="cock_rest", force=True)
-            else:
-                self.log.info(f"decock: nothing to undo ({e.err})")
-        self.shot.pop("cocked", None)
-        p = self.low_pitch() if low else self.shot.get("pitch_deg")
-        if p is not None:
-            if self.tel().get("mode") != "LAUNCH":
-                self.base_mode("LAUNCH")
-            m = self.base.event_mark()
-            self.go.aim(p)
-            self.wait_evt("AIMED", self.cfg.aim_timeout_s, m)
-        self.log.info("decocked and re-aimed")
 
     def _clear_fault(self) -> None:
         try:
@@ -581,50 +511,40 @@ class Mission:
             self.log.warn(f"clear failed: {e}")
 
     def _sequence(self) -> None:
-        """BASE_SPEC 10.1 (D35), the one C1 sequence."""
+        """D51.md section 6, the one sequence."""
         self._do("PREFLIGHT", self.preflight)
         while True:
-            self._do("LAUNCH_MODE", lambda: self.base_mode("LAUNCH"))
             self._do("AIM", self.aim)
-            if self.cfg.cock_first:
-                self._do("COCK", self.cock)
+            self._do("COCK", self.cock)
             self._do("ARM", self.arm)
             self._do("FIRE", self.fire)
             self._do("FLIGHT", self.wait_landing)
             choice = self._do("LANDING_ZONE", self.landing_zone)
-            if choice != "reshoot":
-                self._do("RAIL_LOW", self.rail_low)   # D45: tow with the rail at its minimum
-            self._do("BASE_NEUTRAL", self.base_neutral)
             if choice == "reshoot":
-                self.reshoot()                  # NO_GO before the wrap: retrieve on the take-up
+                self.reshoot()
                 continue
-            self._do("WRAP", self.wrap)          # step 9: park at WRAPPED while the line is still slack
-            r = self._do("ANCHOR", self.anchor)  # step 10
+            r = self._do("ANCHOR", self.anchor)
             if r == "Release and reshoot":
                 self.dart_anchored = True       # it may be partly dug in: always run the release
                 self._do("RELEASE", self.release_dart)
                 self.reshoot()
                 continue
             break
-        self._do("TIDY", self.tidy)              # step 11
-        self._do("FLY_IN", self.fly_in)          # step 12: mode REEL from the WRAPPED park
         r = self._do("CHECK", self.anchored_check)
         if r in ("Release and reshoot", "Release the dart"):
             self._do("RELEASE", self.release_dart)
             self.bring_home()
             self.reshoots += 1
-            self._do("LAUNCH_READY", lambda: self.base_mode(self.cfg.end_mode))
             self.log.info("dart retrieved after a failed anchor check; start a new mission to shoot again")
             return
-        self._do("TOW", self.tow)                # step 13
-        self._do("RELEASE", self.release_dart)   # step 14
-        self.bring_home()                        # steps 15 to 17
-        self._do("LAUNCH_READY", lambda: self.base_mode(self.cfg.end_mode))   # step 18
+        self._do("TOW", self.tow)
+        self._do("RELEASE", self.release_dart)
+        self.bring_home()
 
     def _recover_sequence(self) -> None:
-        """After an abort with the dart out or anchored (review r2_H #4)."""
+        """After an abort with the dart out or anchored, or the launcher left drawn (review r2_H #4)."""
         self._set_step("PREFLIGHT")
-        self.ask("Recover the dart: the base will release, reel in and retrieve it. Area clear and hands off the base?",
+        self.ask("Recover the dart: the base will release and retrieve it. Area clear and hands off the base?",
                  ["Base may move", "Abort"], danger=True)
         self._clear_fault()
         try:
@@ -634,20 +554,32 @@ class Mission:
         if ph in ("ANCHORING", "ANCHORED", "FAULT", "RELEASING"):
             self.dart_anchored = True
             self._do("RELEASE", self.release_dart)
-        t = self.tel()
-        if dart_seated(t) is None:
-            self._do("PREFLIGHT", self._need_rest)   # carriage drawn: SW_SEATED cannot read the dart
-            t = self.tel()
-        if dart_seated(t) and self.wraps_maybe_on(t):
-            self._do("UNWRAP", self.unwrap)          # seated with the wraps on or not known off: unwrap first
-        if not dart_seated(t):
-            if t.get("mode") == "LAUNCH":
-                self._do("BASE_NEUTRAL", self.base_neutral)
-            if (t.get("line_m") or self.shot.get("line_est_m") or 0) > self.cfg.approach_m + 0.5 \
-                    and not self.is_wrapped(t):
-                self._do("WRAP", self.wrap)          # (also from inside the wrap window: on to the WRAPPED park)
-            self.bring_home()                        # unwraps a drum stopped inside the window (wraps_maybe_on)
-        self._do("LAUNCH_READY", lambda: self.base_mode(self.cfg.end_mode))
+        try:
+            phase = self.base.status(timeout=1.0).get("phase")
+        except (BaseError, BaseTimeout, BaseDisconnected):
+            phase = None
+        if phase in ("COCKING", "COCKED", "FIRING"):
+            self._do("FIRE", self.fire_clear)       # D51: a drawn launcher is emptied only by a shot
+        if not dart_seated(self.tel()):
+            self.bring_home()
+
+    def fire_clear(self) -> None:
+        """Empty a drawn launcher (D51 has no de-cock): cock (the take-up) and fire into a clear area, tether on."""
+        self.ask("The launcher is DRAWN. D51 cannot de-cock: the only safe way to empty it is a shot. Point the rover "
+                 "at a clear area at least 6 m long, check the tether is tied to the dart, everyone behind the "
+                 "launcher. Fire it now?", ["Fire into a clear area", "Abort"], danger=True)
+        self.cock()
+        try:
+            st = self.base.status(timeout=1.0)
+        except (BaseError, BaseTimeout, BaseDisconnected):
+            st = {}
+        if st.get("seated") is False:
+            self.ask("The base lost the seated reading (a restart while drawn). Is the dart in the carriage and tied "
+                     "on? Look at it.", ["Dart is in and tied on", "Abort"], danger=True)
+            self.go.cal_seated()
+        self.shot.setdefault("range_m", self.expected_range())
+        self.fire()
+        self.wait_launcher_rest()
 
     # ---- host watchdog (review r2_H #7, coordinator 1): if the Jetson stalls, the base stops by itself
     def _keepalive_start(self) -> None:
@@ -704,34 +636,8 @@ class Mission:
             return self.tel()
 
     def bring_home(self) -> None:
-        """Steps 15 to 17: capstan reel-in to about approach_m (only when wrapped), UNWRAP, then the take-up final
-        approach (retrieve) in NEUTRAL. Never seat on the capstan."""
-        t = self.tel()
-        if self.is_wrapped(t):
-            self._do("RETRIEVE", self.retrieve)
-            self._do("UNWRAP", self.unwrap)
-        elif self.wraps_maybe_on(t):
-            self._do("UNWRAP", self.unwrap)   # stopped inside the wrap window: only unwrap reaches NEUTRAL
-        self._do("FINAL_APPROACH", self.final_approach)
-
-    def _need_rest(self) -> None:
-        """Recover with the carriage drawn (cocked or unknown): SW_SEATED cannot read the dart and the drum cannot
-        leave LAUNCH until a decock."""
-        try:
-            phase = self.base.status(timeout=1.0).get("phase")
-        except (BaseError, BaseTimeout, BaseDisconnected):
-            phase = None
-        if phase in ("COCKING", "COCKED", "FIRING", "RESETTING", "UNKNOWN"):   # (no answer: the drum moves tell)
-            raise StepFailed(f"launcher not at rest (phase {phase}): the seated contact reads the dart only with the "
-                             "carriage home, and the drum cannot leave LAUNCH. Abort, press Decock on the page, then "
-                             "Recover dart again.")
-
-    def fly_in(self) -> None:
-        """mode REEL from the WRAPPED park (the collar engages the capstan)."""
-        t = self.tel()
-        if t.get("mode") == "REEL" and t.get("state") in ("IDLE", "HOLD"):
-            return
-        self.base_mode("REEL")
+        """Reel the dart home and into the carriage (retrieve)."""
+        self._do("RETRIEVE", self.retrieve)
 
     # ------------------------------------------------ steps
     def preflight(self) -> None:
@@ -747,27 +653,18 @@ class Mission:
             raise StepFailed(f"base not answering: {e}")
         if t.get("fault"):
             raise StepFailed(f"base in FAULT {t['fault']}: clear it first")
-        if t.get("magnet") == "NONE":
-            problems.append("AS5600 sees no magnet (status magnet NONE): wiper actions will fail. Check the magnet "
-                            "and the sensor distance")
-        elif t.get("magnet") in ("WEAK", "STRONG"):
-            warnings.append(f"AS5600 magnet {t.get('magnet')}: angle readings may glitch")
-        if t.get("phase") == "UNKNOWN":
-            problems.append("launcher shot phase UNKNOWN (power lost mid-cycle): Abort, press Decock on the page, "
-                            "then start again")
-        elif t.get("phase") in ("COCKING", "COCKED"):
-            problems.append(f"launcher {t.get('phase')} (the seated contact reads the dart only with the carriage "
-                            "home): Abort, press Decock on the page, then start again")
-        if t.get("drum_pos") in ("UNKNOWN", "BETWEEN"):
-            problems.append(f"drum position {t.get('drum_pos')} (inside the wrap window: press Unwrap or Recover dart; "
-                            "between LAUNCH and NEUTRAL: Neutral or jog the drum)")
-        if t.get("wraps") is None and "wraps" in t:
-            problems.append("capstan wraps unknown (after a restart): press Unwrap (Manual section) or Recover dart, "
-                            "then Retry")
-        elif (t.get("wraps") or 0) > 0.05:
-            problems.append("capstan still wrapped (unwrap first)")
-        if dart_seated(t) is False:
-            problems.append("dart not seated on the launcher (seated contact open)")
+        ph = t.get("phase")
+        if ph in ("FIRING", "RESETTING"):
+            problems.append(f"launcher still moving (phase {ph}): wait for RESET, then Retry")
+        elif ph in ("COCKING", "COCKED"):
+            if t.get("seated") is False:
+                problems.append(f"launcher {ph} but the base does not know the dart is seated (a restart while "
+                                "drawn): check the dart is in the carriage and tied on, then Recover dart (it fires "
+                                "into a clear area) or Abort")
+            else:
+                warnings.append(f"launcher already {ph}: the mission takes it from here (D51 has no de-cock)")
+        elif dart_seated(t) is False:
+            problems.append("dart not seated in the carriage (seated contact open): Recover dart first")
         vb = t.get("vbat")
         if vb is not None and vb < self.cfg.vbat_min:
             problems.append(f"battery low {vb:.1f} V")
@@ -816,108 +713,74 @@ class Mission:
             raise StepFailed("; ".join(problems))
         if warnings:
             self.ask("Preflight warnings: " + "; ".join(warnings) + ". Continue?", ["Continue", "Abort"])
-        self.ask("Preflight OK. From now on the base moves by itself between prompts (drum shifts, the wiper turns a "
-                 "few degrees during a mode change, aiming). Area clear and hands off the base?",
-                 ["Base may move", "Abort"], danger=True)
+        self.ask("Preflight OK. From now on the base moves by itself between prompts (cock, take-up, reel). Area "
+                 "clear and hands off the base?", ["Base may move", "Abort"], danger=True)
         self.log.info("preflight ok")
 
+    def expected_range(self) -> float:
+        return float(self.cfg.range_m) if self.cfg.range_m else d51_range()
+
     def aim(self) -> None:
-        t = self.tel()
-        if t.get("drum_pos") != "LAUNCH":
-            self.base_mode("LAUNCH")
+        """D51: the rail is fixed at rail_deg, so the base does not move here. The operator turns the rover to the
+        target bearing and places it so the target is at the expected landing distance."""
         tgt = self.get_target() or {}
         rng = float(tgt.get("range_m") or 0)
-        sol = self.bal.solve(rng, self.cfg.drag_n)
-        self.shot = {"range_m": rng, "bearing_deg": tgt.get("bearing_deg"), "solution": sol.to_dict()}
-        if not sol.reachable:
-            raise StepFailed(f"target {rng:.1f} m not reachable ({sol.note}). Move the rover or pick another target.")
+        exp = self.expected_range()
+        line = round(exp * 1.05 + 0.3, 2)            # straight distance plus a little sag and the rail
+        self.shot = {"range_m": rng, "bearing_deg": tgt.get("bearing_deg"), "pitch_deg": self.cfg.rail_deg,
+                     "expected_range_m": exp,
+                     "solution": {"pitch_deg": self.cfg.rail_deg, "range_m": exp, "line_out_m": line,
+                                  "range_max_m": exp, "reachable": True, "note": "fixed rail (D51)"}}
         b = tgt.get("bearing_deg")
         turn = ""
         if b is not None and abs(b) >= 1.0:
-            turn = f"Turn the rover {abs(b):.0f} degrees {'right' if b > 0 else 'left'} first. "
-        self.ask(f"{turn}Target {rng:.1f} m: pitch {sol.pitch_deg:.1f} deg, flight {sol.t_flight_s:.2f} s, "
-                 f"line out about {sol.line_out_m:.1f} m. Aim now?", ["Aim", "Abort"])
-        m = self.base.event_mark()
-        self.go.aim(sol.pitch_deg)
-        e = self.wait_evt("AIMED", self.cfg.aim_timeout_s, m)
-        self.shot["pitch_deg"] = sol.pitch_deg
-        self.shot["pitch_actual"] = e.get("pitch_deg", e.get("deg", sol.pitch_deg))
-        self.log.info(f"aimed at {self.shot['pitch_actual']} deg (target {sol.pitch_deg})")
+            turn = f"Turn the rover {abs(b):.0f} degrees {'right' if b > 0 else 'left'}. "
+        move = ""
+        if rng and abs(rng - exp) > self.cfg.range_tol_m:
+            move = (f"Drive the rover {abs(rng - exp):.1f} m {'closer to' if rng > exp else 'away from'} the target "
+                    f"(target {rng:.1f} m, the fixed {self.cfg.rail_deg:.0f} deg rail lands about {exp:.1f} m out). ")
+        self.ask(f"{turn}{move}Shot at {self.cfg.rail_deg:.0f} deg lands about {exp:.1f} m out (line out about "
+                 f"{line:.1f} m). Rover in place?", ["Rover in place", "Abort"])
+        self.log.info(f"aim: fixed rail {self.cfg.rail_deg} deg, expected {exp:.2f} m, target {rng:.2f} m")
 
     def cock(self) -> None:
-        """Cock the spring now, so the fire after the confirmations is instant. Aim must already be done (PROTOCOL:
-        aim needs the carriage home)."""
-        self.ask("Cock the launcher now? The spring is drawn and stays drawn until the shot or a Decock. "
+        """D51: cock draws the carriage (COCKED), then the take-up winds the cock slack in (READY: by wound length,
+        0.26 m, or earlier by tension, 3 N; D51.md state 3). Fire only from READY."""
+        try:
+            if self.base.status(timeout=1.0).get("ready"):
+                self.shot["cocked"] = True
+                return
+        except (BaseError, BaseTimeout, BaseDisconnected):
+            pass
+        self.ask("Cock the launcher now? The spring is drawn and stays drawn until the shot (D51 has no de-cock). "
                  "Keep hands and the line clear of the rail.", ["Cock", "Abort"], danger=True)
+        self.base_idle()
         m = self.base.event_mark()
-        self.go.cmd("cock")                 # already cocked: ok and an immediate COCKED event
-        self.wait_evt("COCKED", self.cfg.cock_timeout_s, m)
+        self.go.cock()                       # already READY: COCKED and READY at once
         self.shot["cocked"] = True
-        self.log.info("cocked")
+        e = self.wait_evt("READY", self.cfg.cock_timeout_s, m)
+        c = next((x for x in self.base.events(m) if x.get("evt") == "COCKED"), {})
+        if c.get("seated") is False:
+            self.log.warn("COCKED with seated false: the dart was not seen in the carriage at the cock (arm refuses "
+                          "NOT_SEATED until the operator confirms it with cal seated)")
+        how = f"by {e['by']}, {e.get('wound_m')} m wound" if e.get("by") else "already taken up"
+        self.log.info(f"cocked and taken up ({how}, {e.get('tension_n')} N)")
 
     def wait_launcher_rest(self) -> None:
-        """After the shot: wait for the launcher RESET (mode and aim refuse until it is at rest)."""
+        """After the shot: wait for the launcher RESET (the reel refuses BUSY until then)."""
         m0 = self.shot.pop("fire_mark", None)      # only the first attempt may look back to the shot
         t = self.tel()
-        if t.get("mode") == "LAUNCH" and not (t.get("cock") == 0 and t.get("state") == "IDLE"):
-            if m0 is not None:
-                try:
-                    self.wait_evt("RESET", self.cfg.reset_timeout_s, m0)
-                    return
-                except BaseTimeout:
-                    pass
-            # no shot mark (a later step, or the RESET missed): the telemetry says when the launcher is at rest.
-            # Waiting for a new RESET here would wait out the whole timeout for an event that already came.
-            self.wait_tel(lambda t: t.get("state") == "IDLE" and t.get("cock") in (0, 0.0, None),
-                          self.cfg.reset_timeout_s if m0 is None else 5.0, "launcher at rest")
-
-    def rail_low(self) -> None:
-        """BASE_SPEC 10.1 step 7b (D45): before the wrap, bring the rail to its minimum pitch when it is above
-        15 deg, so the tow over the lip roller does not push the carriage back against the spring preload."""
-        self.wait_launcher_rest()
-        t = self.tel()
-        p = t.get("pitch_deg")
-        if t.get("mode") != "LAUNCH" or p is None or p <= self.cfg.rail_low_above_deg:
+        if t.get("phase") == "REST" and t.get("state") in ("IDLE", "READY", "HOLD"):
             return
-        lo = self.low_pitch()
-        m = self.base.event_mark()
-        self.go.aim(lo)
-        self.wait_evt("AIMED", self.cfg.aim_timeout_s, m)
-        self.log.info(f"rail low for the tow ({lo:.1f} deg)")
-
-    def low_pitch(self) -> float:
-        """D45: the minimum pitch the base accepts (pitch_range min, at least 6.0), plus 0.05."""
-        lo = 6.0
-        try:
-            r = self.base.get("pitch_range")
-            lo = max(lo, float(r.get("min", lo)))
-        except (BaseError, BaseTimeout, BaseDisconnected, TypeError, ValueError):
-            pass
-        return round(lo + 0.05, 2)
-
-    def base_neutral(self) -> None:
-        """Launcher at rest, then the drum to NEUTRAL."""
-        self.wait_launcher_rest()
-        self.base_mode("NEUTRAL")
-
-    def tidy(self) -> None:
-        """10.1 step 11: tidy {ms, duty} -> TIDIED (take-up only, by time). reel until "slip" is the alternative on
-        firmware without tidy."""
-        m = self.base.event_mark()
-        try:
-            self.go.cmd("tidy", ms=int(self.cfg.tidy_ms), duty=self.cfg.takeup_duty)
-            self.wait_evt(("TIDIED",), self.cfg.wrap_timeout_s, m)
-            self.log.info("line tidied")
-            return
-        except BaseError as e:
-            if e.err != "UNKNOWN_CMD":
-                raise
-        m = self.base.event_mark()
-        self.go.reel(self.cfg.takeup_duty, max_n=self.cfg.check_n, until="slip")
-        e = self.wait_evt(("LIMIT",), self.cfg.wrap_timeout_s, m)
-        if self.tel().get("state") == "HOLD":
-            self.stop_settle()
-        self.log.info(f"line tidied ({e.get('why')})")
+        if m0 is not None:
+            try:
+                self.wait_evt("RESET", self.cfg.reset_timeout_s, m0)
+                return
+            except BaseTimeout:
+                pass
+        # HOLD counts as at rest too (a held tow): telemetry right after a LIMIT can still say TOW
+        self.wait_tel(lambda t: t.get("state") in ("IDLE", "READY", "HOLD") and t.get("phase") == "REST",
+                      self.cfg.reset_timeout_s if m0 is None else 5.0, "launcher at rest")
 
     def arm(self) -> None:
         """Arm the dart landing detector right before the shot (/stop disarms it). By default auto=0: the dart only
@@ -970,54 +833,6 @@ class Mission:
                 except Exception as e:
                     self.log.warn(f"{name} recording failed: {e}")
 
-    def ensure_launch(self) -> None:
-        """After a fault the base is in NEUTRAL: put it back in LAUNCH and re-aim before firing again."""
-        t = self.tel()
-        if t.get("drum_pos") != "LAUNCH" or t.get("mode") != "LAUNCH":
-            self.log.info("base not in LAUNCH: switching back")
-            self.base_mode("LAUNCH")
-            t = self.tel()
-        p = self.shot.get("pitch_deg")
-        cur = t.get("pitch_deg")
-        aimed = None
-        try:
-            aimed = self.base.status().get("aimed")
-        except (BaseError, BaseTimeout):
-            pass
-        if p is not None and (aimed is False or cur is None or abs(cur - p) > 1.0):
-            self.log.info(f"re-aiming to {p} deg")
-            m = self.base.event_mark()
-            self.go.aim(p)
-            self.wait_evt("AIMED", self.cfg.aim_timeout_s, m)
-
-    @staticmethod
-    def wraps_maybe_on(t: dict) -> bool:
-        """Wraps on or not known off: outside the LAUNCH and NEUTRAL parks with drum code bit c closed (WRAP_PREP,
-        WRAP, N_TO_R, REEL), or wraps null or above 0. Only unwrap brings such a drum back to NEUTRAL (mode, a drum jog
-        and retrieve are refused WRAPS_ON inside the window)."""
-        if t.get("drum_pos") in ("LAUNCH", "NEUTRAL"):
-            return False
-        w = t.get("wraps")
-        return bool(sw_closed(t, "c")) or w is None or (isinstance(w, (int, float)) and w > 0)
-
-    @staticmethod
-    def is_wrapped(t: dict) -> bool:
-        """Wraps on: parked at WRAPPED (314) or flown in to REEL. Not while the drum is still laying them (WRAP)."""
-        if t.get("state") in ("WRAP", "UNWRAP"):
-            return False
-        w = t.get("wraps")
-        # A2: all 7 wraps and the drum at the park or in REEL; a hold partway through the wrap is NOT wrapped
-        return t.get("drum_pos") in ("WRAPPED", "REEL") and (w is None or (isinstance(w, (int, float)) and w >= 7))
-
-    def ensure_reel(self, wrapped: bool = True) -> None:
-        """Before a reel on the capstan: wraps on and the collar in REEL (fly-in). A fault in REEL holds the drum
-        (base-1.2.1, wraps on); if it is at the WRAPPED park after a clear, this flies in again."""
-        if wrapped and not self.is_wrapped(self.tel()):
-            self.log.info("capstan not wrapped: wrapping")
-            self.wrap()
-        if wrapped and self.tel().get("mode") != "REEL":
-            self.fly_in()
-
     def dart_is_out(self) -> bool:
         """True when telemetry says the dart has left the launcher (line out, or not seated with the carriage home:
         SW_SEATED is open whenever the carriage is drawn, seated or not)."""
@@ -1030,18 +845,25 @@ class Mission:
             self.log.warn("dart already out after the fire command: continuing to FLIGHT")
             self.shot.setdefault("t_fire", self.shot["fire_sent"])
             return
-        self.ensure_launch()
-        if self.cfg.cock_first:
+        try:
+            st = self.base.status()                      # fresh, unlike telemetry right after READY
+        except (BaseError, BaseTimeout):
+            st = {}
+        if st.get("ready") is False:
+            self.log.info("launcher not READY: cocking again")
+            self.cock()
             try:
-                phase = self.base.status().get("phase")      # fresh, unlike telemetry right after COCKED
+                st = self.base.status()
             except (BaseError, BaseTimeout):
-                phase = None
-            if phase is not None and phase != "COCKED":
-                self.log.info(f"launcher phase {phase}, not COCKED: cocking again")
-                self.cock()
-        p = self.shot.get("pitch_deg")
-        self.ask(f"FIRE at pitch {p} deg toward {self.shot.get('range_m', 0):.1f} m? Area clear, line free, "
-                 "everyone behind the launcher?", ["Fire", "Abort"], danger=True)
+                st = {}
+        if st.get("seated") is False and st.get("phase") == "COCKED":
+            # a restart while drawn (or the dart taken out at the cock) loses the seated reading: arm would refuse
+            # NOT_SEATED. Only the operator can see the dart in the drawn carriage.
+            self.ask("The base lost the seated reading (a restart while drawn). Is the dart in the carriage and tied "
+                     "on? Look at it.", ["Dart is in and tied on", "Abort"], danger=True)
+            self.go.cal_seated()
+        self.ask(f"FIRE (fixed {self.cfg.rail_deg:.0f} deg rail, about {self.expected_range():.1f} m)? Area clear, "
+                 "tether on, line free, everyone behind the launcher?", ["Fire", "Abort"], danger=True)
         self.ask("Second confirmation: FIRE NOW?", ["FIRE NOW", "Abort"], danger=True)
         with self.fire_lock:               # STOP takes this lock too, so it can never slip between arm and fire
             self.check_cancel()
@@ -1283,7 +1105,7 @@ class Mission:
         if imu and isinstance(rng, (int, float)) and 0.5 < rng < 30:
             est, src = rng * 1.05 + 0.3, "IMU flight log"     # straight distance plus a little sag and the rail
         elif sol.get("line_out_m"):
-            est, src = sol["line_out_m"], "ballistics"
+            est, src = sol["line_out_m"], "the fixed-rail range"
         if est is None:
             return
         rmax = sol.get("range_max_m")
@@ -1368,57 +1190,28 @@ class Mission:
         self.log.info("dart anchored")
         return None
 
-    def wrap(self) -> None:
-        if self.is_wrapped(self.tel()):
-            return
-        m = self.base.event_mark()
-        try:
-            self.go.wrap()
-        except BaseError as e:
-            if e.err != "NOT_IN_REEL":
-                raise
-            self.base_mode("REEL")           # firmware with REEL before the wrap sectors
-            m = self.base.event_mark()
-            self.go.wrap()
-        self.wait_evt("WRAPPED", self.cfg.wrap_timeout_s, m)
-        self.wait_tel(self.is_wrapped, 5.0, "wraps on")
-
-    def unwrap(self) -> None:
-        if self.tel().get("state") == "HOLD":
-            self.stop_settle()
-        t = self.tel()
-        if not self.is_wrapped(t) and not self.wraps_maybe_on(t):
-            return                          # wraps None (unknown) still unwraps: the firmware knows the sector
-        m = self.base.event_mark()
-        self.go.unwrap()
-        self.wait_evt("UNWRAPPED", self.cfg.wrap_timeout_s, m)
-        try:                                   # 10.1 step 16: UNWRAPPED, then MODE NEUTRAL
-            self.wait_evt("MODE", 15.0, m, pred=lambda e: e.get("mode") == "NEUTRAL")
-        except BaseTimeout:
-            pass
-        self.wait_tel(lambda t: (t.get("wraps") or 0) == 0, 5.0, "wraps off")
-
     def anchored_check(self) -> Optional[str]:
         """Pull to check_n. If the line stops coming in, the dart holds. If it keeps coming in at the check tension,
         the dart is dragging."""
-        self.ensure_reel()
+        self.wait_launcher_rest()
+        self.base_idle()
         line0 = self.tel().get("line_m") or 0.0
         m = self.base.event_mark()
-        self.go.reel(self.cfg.reel_duty * 0.6, max_n=self.cfg.check_n, until="tension")
+        self.go.tow(max_n=self.cfg.check_n, duty=self.cfg.reel_duty * 0.6)
         try:
             e = self.wait_evt(("LIMIT", "SEATED"), 30.0, m)
         except BaseTimeout:
             self.base.safe_stop()
             raise StepFailed("check pull never reached the test tension: the dart may be dragging",
                              choices=["Retry", "Release and reshoot"])
-        if e.get("evt") == "SEATED" or sw_closed(self.tel(), "S"):
+        t1 = self.fresh_after(time.time())        # the telemetry right after LIMIT is often stale (the seated contact)
+        if e.get("evt") == "SEATED" or sw_closed(t1, "S"):
             self.stop_settle()
             raise StepFailed("the dart came all the way home during the check (it did not hold)",
                              choices=["Release and reshoot"])
         # Reaching the check tension is itself the main evidence: a dart dragging over the ground pulls only a few N.
         # The worm self-locks after LIMIT, so line cannot come in during the hold; instead watch the tension
-        # (load cell) for a decay that means the anchor is creeping out.
-        t1 = self.tel()
+        # estimate for a decay that means the anchor is creeping out.
         line1 = t1.get("line_m") or 0.0
         n1 = e.get("tension_n", t1.get("tension_n"))
         self.sleep(self.cfg.check_hold_s)
@@ -1427,7 +1220,7 @@ class Mission:
         decayed = (n1 is not None and n2 is not None and n2 < self.cfg.check_keep_frac * float(n1))
         held = not decayed
         self.shot["check"] = {"line_in_m": round(line0 - line1, 3), "tension_n": n2, "tension_at_limit_n": n1,
-                              "held": held, "load_cell": n2 is not None}
+                              "held": held, "tension_source": "current estimate"}   # D51: no load cell
         if not held:
             raise StepFailed(f"tension fell from {n1} to {n2} N during the hold: the anchor is slipping",
                              choices=["Retry", "Release and reshoot"])
@@ -1451,25 +1244,23 @@ class Mission:
         return k_is_factory(k, params_k=params_default_k())
 
     def tow(self) -> None:
-        if self.tel().get("tension_n") is None:
-            try:
-                k = self.base.get("k_n_per_a").get("val")
-            except (BaseError, BaseTimeout):
-                k = None
-            if self.tension_uncalibrated(k) and not self.cfg.allow_uncalibrated_tow:
-                raise StepFailed(f"TOW refused: no load cell and the tension constants are not calibrated (k_n_per_a {k}), so the tension limit "
-                                 "cannot be trusted (a test reached 61 N against 40 N). Calibrate free_a and k_n_per_a "
-                                 "(firmware/base/CALIBRATION.md (d) and (f)), then Retry; or release the dart.",
-                                 choices=["Retry", "Release the dart"])
+        # D51 has no load cell: tension_n is always the current estimate (also while it is shown in HOLD), so the
+        # calibration is checked every time
         try:
-            lc = bool(self.base.status().get("hx"))      # a load cell fitted: its tension_n is a real reading
-        except (BaseError, BaseTimeout, BaseDisconnected):
-            lc = False                                    # unknown: treat tension_n as the held current estimate
+            k = self.base.get("k_n_per_a").get("val")
+        except (BaseError, BaseTimeout):
+            k = None
+        if self.tension_uncalibrated(k) and not self.cfg.allow_uncalibrated_tow:
+            raise StepFailed(f"TOW refused: no load cell and the tension constants are not calibrated (k_n_per_a {k}), so the tension limit "
+                             "cannot be trusted (a test reached 61 N against 40 N). Calibrate free_a and k_n_per_a "
+                             "(firmware/base/CALIBRATION.md (d) and (f)), then Retry; or release the dart.",
+                             choices=["Retry", "Release the dart"])
+        lc = False                 # D51: no load cell; tension_n is the current estimate (held during HOLD)
         rounds = 0
         while rounds < self.cfg.tow_max_rounds + getattr(self, "_extra_tow_rounds", 0):
             rounds += 1
             self.check_cancel()
-            self.ensure_reel()
+            self.wait_launcher_rest()
             m = self.base.event_mark()
             fresh = self.fresh_after(getattr(self, "_last_limit_t", 0.0))   # F18: the state right after LIMIT is stale
             tn_now = fresh.get("tension_n")
@@ -1482,11 +1273,11 @@ class Mission:
                 if r == "abort":
                     raise Aborted("operator chose Abort")
                 continue
-            if lc and fresh.get("state") == "REEL":
+            if lc and fresh.get("state") == "TOW":
                 # load cell: the firmware already winds again by itself when the held line slackens; just wait
                 self.log.info("base is already winding (slack taken up by itself)")
             else:
-                if fresh.get("state") in ("HOLD", "REEL"):
+                if fresh.get("state") in ("HOLD", "TOW", "REEL"):
                     # F22 (by design): without a load cell the HOLD keeps its held estimate at the limit, so a tow
                     # re-sent from HOLD answers LIMIT "already at the limit" and never takes up the rover's slack.
                     # stop first (wait for ABORTED), then a new reel: the firmware restarts at minimum duty and
@@ -1495,13 +1286,13 @@ class Mission:
                     m = self.base.event_mark()
                 try:
                     self.shot["towed"] = True        # the tow shortens the line by an amount the landing estimate does not know
-                    self.go.reel(self.cfg.reel_duty, max_n=self.cfg.tow_limit_n, until="tension")
+                    self.go.tow(max_n=min(self.cfg.tow_limit_n, 50.0), duty=self.cfg.reel_duty)
                 except BaseError as be:
                     if be.err != "BUSY":
                         raise
                     self.log.info("base busy winding by itself: waiting for its LIMIT")
             e = self._wait_limit_watching_anchor(m, 60.0)
-            if e.get("evt") == "SEATED" or sw_closed(self.tel(), "S"):
+            if e.get("evt") == "SEATED" or sw_closed(self.fresh_after(time.time()), "S"):
                 self.stop_settle()
                 raise StepFailed("the dart came home during the tow: the anchor pulled out",
                                  choices=["Release and bring home"])
@@ -1555,7 +1346,7 @@ class Mission:
             raise StepFailed(f"dart unreachable for release: {e}")
         if s["phase"] in ("IDLE", "LANDED", "ARMED") and not self.dart_anchored:
             return
-        if self.tel().get("state") in ("HOLD", "REEL", "JOG"):
+        if self.tel().get("state") in ("HOLD", "TOW", "REEL", "RETRIEVE", "JOG"):
             self.stop_settle()   # 10.1 step 14: stop FIRST (ABORTED); the worm holds the line while the dart lets go
         try:
             self.dart.release()
@@ -1578,81 +1369,35 @@ class Mission:
         self.log.info("dart released")
 
     def retrieve(self) -> None:
-        """10.1 step 15: reel in on the capstan and stop with about approach_m of line left. The base needs line_m
-        (set after the landing); without any estimate this step is skipped and the take-up does all of it (slow)."""
+        """D51: base retrieve: full duty down to 1.5 m of line, then the approach duty until the dart seats in the
+        carriage (SEATED). DART_STUCK over retrieve_limit_n or after the firmware's time limit."""
         t = self.tel()
-        if sw_closed(t, "S"):
+        if dart_seated(t):
             return
-        line = t.get("line_m")
-        if line is None and not self.shot.get("towed"):
-            line = self.shot.get("line_est_m")   # no tow yet: the landing estimate still holds
-        if line is None or line <= self.cfg.approach_m + 0.3:
-            # after a tow with line_m lost (base reset), the landing estimate is too long: reeling on the capstan
-            # by it would pull the dart into the cradle on the capstan (D16), so the take-up does all of it
-            self.log.info("capstan reel-in skipped (line out unknown, or already short)")
-            return
-        self.ensure_reel()
-        timeout = 30.0 + line / self.cfg.retrieve_speed_mps
-        m = self.base.event_mark()
-        self.go.reel(self.cfg.retrieve_duty, max_n=self.cfg.retrieve_limit_n, until="stop")
-        t_end = time.monotonic() + timeout
-        while True:
-            self.check_cancel()
-            tt = self.tel_fresh(0.5)
-            cur = tt.get("line_m")
-            if sw_closed(tt, "S"):
-                self.stop_settle()
-                self.log.warn("dart reached the cradle on the capstan (line_m estimate too long)")
-                # D16 hazard: unwrapping with the dart pulled into the cradle can snatch it; let the operator slacken
-                self.ask("The dart reached the cradle on the CAPSTAN (the line estimate was too long). Pay out a "
-                         "little line by hand so it is slack at the cradle, then press Unwrap.",
-                         ["Line slack: unwrap", "Abort"], danger=True)
-                self.shot["seated_in_retrieve"] = True
-                return
-            if cur is not None and cur <= self.cfg.approach_m:
-                self.stop_settle()
-                self.log.info(f"capstan reel-in done: {cur:.2f} m left")
-                return
-            ev = [e for e in self.base.events(m) if e.get("evt") in ("LIMIT", "FAULT", "ABORTED")]
-            if ev:
-                e = ev[0]
-                if e["evt"] == "LIMIT":
-                    self.stop_settle()
-                    raise StepFailed(f"snag while reeling in ({e.get('tension_n')} N). Free the line or jog, "
-                                     "then Retry.")
-                raise BaseError("reel", str(e.get("code") or e.get("why") or e["evt"]), e)
-            if time.monotonic() > t_end:
-                self.stop_settle()
-                raise StepFailed("reel-in took too long (line_m not falling?)")
-            self.sleep(0.1)
-
-    def final_approach(self) -> None:
-        """10.1 step 17: retrieve {duty 0.3, max_s} on the take-up in NEUTRAL until SEATED (FAULT DART_STUCK after
-        max_s). The take-up is slow (about 0.057 m/s at duty 0.3): max_s from approach_max_s(), the firmware's own
-        default formula. Never seat on the capstan."""
-        t = self.tel()
-        if sw_closed(t, "S"):
-            return
-        if self.is_wrapped(t) or self.wraps_maybe_on(t):
-            self.unwrap()                       # the take-up only works with the wraps off (and only in NEUTRAL)
+        self.wait_launcher_rest()
+        self.base_idle()
         line = self.tel().get("line_m")
-        if line is None:
+        if line is None and not self.shot.get("towed"):
             line = self.shot.get("line_est_m")
-        max_s = approach_max_s(line, self.cfg.takeup_duty)   # the firmware default (30 s unknown), sent explicitly
+            if line is not None:
+                try:
+                    self.base.set("line_m", line)     # lets the base reel the first part at full duty
+                except (BaseError, BaseTimeout, BaseDisconnected):
+                    pass
+        max_s = approach_max_s(line, self.cfg.approach_duty)
         m = self.base.event_mark()
-        self.go.cmd("retrieve", duty=self.cfg.takeup_duty, max_n=self.cfg.retrieve_limit_n, max_s=max_s)
-        self._wait_seated(m, max_s + 10.0)
+        self.go.retrieve(duty=self.cfg.approach_duty, max_n=self.cfg.retrieve_limit_n, max_s=max_s)
+        self._wait_seated(m, (self.cfg.retrieve_timeout_s or max_s) + 10.0)
 
     def _wait_seated(self, m: int, timeout: Optional[float] = None) -> None:
         try:
-            e = self.wait_evt(("SEATED", "LIMIT"), timeout or self.cfg.final_timeout_s, m)
+            self.wait_evt(("SEATED",), timeout or 600.0, m)
         except BaseError as be:
             if be.err == "DART_STUCK":
-                raise StepFailed("the dart did not seat (DART_STUCK): check the cradle and the line, then Retry")
+                why = (be.reply or {}).get("why", "") if isinstance(be.reply, dict) else ""
+                raise StepFailed(f"the dart did not come home (DART_STUCK {why}): the line may be snagged or the dart "
+                                 "still anchored; check the line and the carriage, then Retry")
             raise
-        if e.get("evt") == "LIMIT":
-            self.stop_settle()
-            raise StepFailed(f"snag on the final approach ({e.get('tension_n')} N): check the cradle")
         self.log.info("dart seated")
 
     def reshoot(self) -> None:
@@ -1665,9 +1410,8 @@ class Mission:
         if ph in ("ANCHORING", "ANCHORED") or self.dart_anchored:
             self.dart_anchored = True
             self._do("RELEASE", self.release_dart)
-        self.bring_home()                     # wrapped: reel in, unwrap, take-up; not wrapped: take-up only
+        self.bring_home()
         if self.reshoots > self.cfg.max_reshoots:
-            self._do("LAUNCH_READY", lambda: self.base_mode(self.cfg.end_mode))
             raise Aborted(f"dart retrieved; reshoot limit ({self.cfg.max_reshoots}) reached")
         self._set_step("AIM")
         self.ask("Dart is home. Check the dart and the line, set the new target if needed, then shoot again.",

@@ -11,7 +11,7 @@ import pytest
 from grappstar.app import App
 from grappstar.comms.base import BaseClient, pipe_pair
 from grappstar.comms.dart import Dart, DartError
-from grappstar.comms.mock_base import MockBase, World, DRUM_DEG, WRAP_DEG, N_WRAPS
+from grappstar.comms.mock_base import MockBase, World
 from grappstar.jlog import JLog
 from grappstar.mission import Mission, MissionConfig, StepFailed
 
@@ -78,6 +78,14 @@ def _mock_pair(scale=8.0):
     return mb, c
 
 
+def _ready(c):
+    """cock the mock base to READY (D51: fire only from READY)."""
+    m = c.event_mark()
+    c.cock()
+    c.wait_event("READY", 10, since=m)
+    c.wait_tel(lambda t: t.get("state") == "READY", 2)
+
+
 # ---------------------------------------------------------------- 1. dart motors left running on anchor timeout
 def test_anchor_timeout_stops_dart_before_prompt(tmp_path):
     """mission.py:274-280 + 583: anchor() turns the wait_phase DartError into StepFailed, so _do never calls
@@ -103,9 +111,8 @@ def test_release_and_reshoot_release_failure_is_retryable(tmp_path):
     dart = FakeDart(phase="FAULT", release_raises=True)
     base = FakeBase()
     m = _mission(base, dart, tmp_path)
-    for n in ("preflight", "aim", "cock", "arm", "fire", "wait_landing", "base_neutral", "bring_home", "wrap"):
+    for n in ("preflight", "aim", "cock", "arm", "fire", "wait_landing", "bring_home"):
         setattr(m, n, lambda: None)
-    m.base_mode = lambda to: None
     m.landing_zone = lambda: "anchor"
 
     def anchor():
@@ -185,14 +192,9 @@ def test_stop_after_arm_prevents_fire(tmp_path):
     passed check_cancel() still sends fire. The base starts cocking after the operator pressed STOP (stopped again
     only later by _safe_stop)."""
     mb, c = _mock_pair()
-    with mb.lock:
-        mb.mode = "LAUNCH"
-        mb.drum_deg = DRUM_DEG["LAUNCH"]
-    c.wait_tel(lambda t: t.get("drum_pos") == "LAUNCH", 2)
+    _ready(c)
     m = _mission(c, FakeDart(phase="IDLE"), tmp_path)
     m.ask = lambda text, choices, **k: choices[0]
-    m.ensure_launch = lambda: None          # the base preconditions are not what this test is about
-    m.cfg.cock_first = False
 
     def arm(**kw):
         # operator presses STOP right now (app.act_stop)
@@ -218,12 +220,9 @@ def test_fire_retry_after_lost_fired_event_recovers(tmp_path):
     FIRE fails and Retry re-runs fire(): arm now fails NOT_SEATED forever (the dart is already out on the line).
     The only exit is Abort, with the dart deployed and no RETRIEVE."""
     mb, c = _mock_pair()
-    with mb.lock:
-        mb.mode = "LAUNCH"
-        mb.drum_deg = DRUM_DEG["LAUNCH"]
+    _ready(c)
     orig_evt = mb.evt
     mb.evt = lambda name, **kw: None if name == "FIRED" else orig_evt(name, **kw)
-    c.wait_tel(lambda t: t.get("drum_pos") == "LAUNCH", 2)
     m = _mission(c, FakeDart(phase="IDLE"), tmp_path, fire_timeout_s=2.0)
     prompts = []
 

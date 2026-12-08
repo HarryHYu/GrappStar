@@ -17,12 +17,12 @@ const DEFAULT_STEPS = [   // used only until the first status arrives (status.mi
   "ANCHOR", "TIDY", "FLY_IN", "CHECK", "TOW", "RELEASE", "RETRIEVE", "UNWRAP", "FINAL_APPROACH", "LAUNCH_READY", "DONE",
 ];
 // [key, label]; "seated" comes from the App (telemetry sw letter S)
-const BASE_FIELDS = [["state", "State"], ["mode", "Mode"], ["drum_pos", "Drum"], ["pitch_deg", "Pitch deg"],
-  ["launcher", "Launcher"], ["phase", "Shot phase"], ["cock", "Cock"], ["wraps", "Wraps"], ["line_m", "Line out m"], ["tension_n", "Tension N"], ["amps", "Current A"],
+const BASE_FIELDS = [["state", "State"], ["launcher", "Launcher"], ["phase", "Shot phase"], ["cock_deg", "Cock deg"],
+  ["line_m", "Line out m"], ["tension_n", "Tension N"], ["amps", "Current A"],
   ["vbat", "Battery V"], ["seated", "Dart seated"], ["fault", "Fault"]];
 const DART_FIELDS = [["phase", "Phase"], ["seq", "Sequence"], ["rail_V", "Battery V"], ["current_mA", "Current mA"],
   ["armed", "Armed"], ["landed", "Landed"], ["event", "Last event"]];
-// dart firmware v4.3 (v34): 2/@ drive the righting leg (the old kick channel); no foot (4/$ are refused by the dart)
+// dart firmware v4.4 (v35): 2/@ drive the righting leg (the old kick channel); no foot (the dart refuses 4/$)
 const DART_KEYS = [["1", "pods down"], ["!", "pods up"], ["2", "leg out"], ["@", "leg back"],
   ["3", "drills in"], ["#", "drills out"]];
 // Choices that never need the "Are you sure" dialog, even in a danger prompt.
@@ -136,20 +136,7 @@ document.querySelectorAll("button[data-action]").forEach((b) => {
     action(b.getAttribute("data-action"), args, b.hasAttribute("data-quiet"));
   });
 });
-$("btn-aim-range").addEventListener("click", () => {
-  const v = parseFloat($("in-range").value);
-  if (!isFinite(v) || v <= 0) return toast("Enter a range in m", true);
-  action("aim", { range_m: v });
-});
-$("btn-aim-deg").addEventListener("click", () => {
-  const v = parseFloat($("in-deg").value);
-  if (!isFinite(v)) return toast("Enter a pitch in degrees", true);
-  action("aim", { deg: v });
-});
-$("btn-aim-target").addEventListener("click", () => {
-  const t = status && status.target;
-  if (!t || typeof t.range_m !== "number") return toast("No target set", true);
-  action("aim", { range_m: t.range_m });
+
 });
 
 // ---------------------------------------------------------------- settings and manual range
@@ -524,11 +511,14 @@ function renderMission(m) {
     li.classList.toggle("done", (S !== cur || m.state === "DONE") && done.has(S));
   });
   const running = m.state === "RUNNING";
-  // the dart is out after an abort or failure: offer the recovery right in the mission panel
+  // the dart is out, or the launcher left drawn (D51: no de-cock, only a shot empties it), after an abort or failure:
+  // offer the recovery right in the mission panel
   const base = (status && status.base) || {};
-  const wraps = pick(base, "wraps");
-  const dartOut = pick(base, "seated") === false || (typeof wraps === "number" && wraps > 0);
-  $("m-recover").classList.toggle("hidden", !((m.state === "ABORTED" || m.state === "FAILED") && dartOut));
+  const line = pick(base, "line_m");
+  const ph = pick(base, "phase");
+  const drawn = ph === "COCKING" || ph === "COCKED" || ph === "FIRING";
+  const dartOut = pick(base, "seated") === false || (typeof line === "number" && line > 0.3);
+  $("m-recover").classList.toggle("hidden", !((m.state === "ABORTED" || m.state === "FAILED") && (dartOut || drawn)));
   document.querySelectorAll('button[data-action="start"], button[data-action="preflight"]').forEach((b) => (b.disabled = running));
   renderPrompt(m.prompt || null);
 }
@@ -645,10 +635,10 @@ function showLauncher(st) {
   const box = $("loaded");
   if (!box) return;
   if (L === "LOADED") {
-    $("loaded-text").textContent = "LAUNCHER LOADED: the spring is drawn. Hands off the rail. Decock before touching it.";
+    $("loaded-text").textContent = "LAUNCHER LOADED: the spring is drawn. Hands off the rail. D51 has no de-cock: empty it only by a shot with the tether on (Recover dart).";
     box.className = "banner danger";
   } else if (L === "NOT_KNOWN_SAFE") {
-    $("loaded-text").textContent = "Launcher state NOT KNOWN SAFE (shot phase unknown). Treat it as loaded; Decock to make it safe.";
+    $("loaded-text").textContent = "Launcher state NOT KNOWN SAFE. Treat it as loaded.";
     box.className = "banner warn";
   } else {
     box.className = "banner hidden";

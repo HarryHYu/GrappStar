@@ -1,4 +1,5 @@
-"""Round 5: BASE_NEUTRAL waited out the reset timeout after RAIL_LOW; final approach max_s from the firmware formula."""
+"""Round 5 (carried to D51): RETRIEVE must not wait out the reset timeout for a RESET that already came; the retrieve
+max_s from the firmware formula; the tow follows the base's tension_cal flag."""
 import pytest
 
 from grappstar.comms import mock_base
@@ -7,33 +8,34 @@ from mission_harness import Rig
 
 
 def test_approach_max_s_mirrors_firmware():
-    # base-1.2.1 approachLimit(): 10 + 1.5 x line / (0.29 x duty - 0.03), 20..600 s
-    assert approach_max_s(3.0, 0.3) == pytest.approx(10 + 4.5 / 0.057, abs=0.06)
-    assert approach_max_s(0.2, 0.3) == 20.0                    # at least 20 s
+    # base-2.0.0 cmdReel: 10 + 1.5 x (line above 1.5 m at full duty + the last 1.5 m at the approach duty) at the
+    # slowest line speed (0.13 x duty - 0.01 m/s, at least 0.02), 20..600 s
+    v = 0.13 * 0.3 - 0.01
+    assert approach_max_s(3.0, 0.3) == pytest.approx(10 + 1.5 * 1.5 / 0.12 + 1.5 * 1.5 / v, abs=0.06)
+    assert approach_max_s(0.0, 0.3) == 20.0                    # at least 20 s
     assert approach_max_s(400.0, 0.3) == 600.0                 # at most 600 s
-    assert approach_max_s(3.0, 0.9) == approach_max_s(3.0, 102 / 255.0)   # duty clamped to the take-up maximum
-    assert approach_max_s(3.0, 0.1) == approach_max_s(3.0, 70 / 255.0)    # and to the reel minimum
+    assert approach_max_s(3.0, 0.1) == approach_max_s(3.0, 70 / 255.0)    # duty clamped to the reel minimum
     for line in (0.0, 1.5, 3.8, 12.0, 30.0):
         assert approach_max_s(line, 0.3) == pytest.approx(mock_base.approach_s(line, 0.3), abs=0.06)
-    assert mock_base.approach_s(None, 0.3) == 30.0             # line_m unknown: approachMaxMs
+    assert mock_base.approach_s(None, 0.3) == 600.0            # line_m unknown: approachUnknownMs
 
 
-def test_base_neutral_does_not_wait_for_a_reset_that_already_came(tmp_path):
-    """RAIL_LOW consumed the shot mark; BASE_NEUTRAL then waited for a NEW RESET event and sat out the whole
-    reset timeout (30 s on hardware) before going to NEUTRAL."""
+def test_retrieve_does_not_wait_for_a_reset_that_already_came(tmp_path):
+    """The first wait for the launcher RESET consumes the shot mark; a later step (TOW, RETRIEVE) must not wait for a
+    NEW RESET event and sit out the whole reset timeout (30 s on hardware)."""
     r = Rig(tmp_path)
     try:
         m = r.run(90)
         assert m.state == "DONE", m.error
         t = {h["state"]: h["t"] for h in m.history}
-        assert t["WRAP"] - t["BASE_NEUTRAL"] < 8.0, t["WRAP"] - t["BASE_NEUTRAL"]
+        assert t["RETRIEVE"] - t["RELEASE"] < 8.0, t["RETRIEVE"] - t["RELEASE"]
     finally:
         r.close()
 
 
 def test_uncalibrated_k_without_the_flag_uses_params_py():
     """systest F28: without the base's tension_cal flag (older firmware), k_n_per_a is compared with the default read
-    from base/spec/params.py (REEL tow_tension_model n_per_a), never a literal, plus the earlier firmware defaults."""
+    from base/spec/params.py (D51 tension k_n_per_a), never a literal, plus the earlier firmware defaults."""
     from grappstar.mission import k_is_factory, params_default_k
     pk = params_default_k()
     assert pk is not None and 5 < pk < 30                      # read from the repo's params.py
@@ -50,10 +52,9 @@ def test_uncalibrated_k_without_the_flag_uses_params_py():
 
 def _tow_rig(tmp_path, set_k=None, flag_supported=True):
     r = Rig(tmp_path)
-    r.mb.load_cell = False                       # tension_n null: the tow limit is the current estimate
-    if set_k is not None:
+    if set_k is not None:                        # D51: no load cell, the tow limit is the current estimate
         with r.mb.lock:
-            r.mb._cmd_set("k_n_per_a", set_k)    # CALIBRATION (f): tension_cal true
+            assert r.mb._c_set({"key": "k_n_per_a", "val": set_k}, {}) is None   # CALIBRATION (f): tension_cal true
     if not flag_supported:
         real_get = r.base.get
         def get(key, *a, **kw):
@@ -98,10 +99,10 @@ def test_tow_allowed_on_older_firmware_with_a_calibrated_k(tmp_path):
         r.close()
 
 
-def test_f22_tow_rounds_stop_before_a_new_reel_without_load_cell(tmp_path):
+def test_f22_tow_rounds_stop_before_a_new_tow(tmp_path):
     """systest F22: without a load cell the HOLD keeps its held estimate at the limit; a tow re-sent from HOLD
     answers LIMIT "already at the limit" and never takes up the rover's slack. Each later round must send stop
-    (and see ABORTED) before its new reel, and must not skip the pull because of the held estimate."""
+    (and see ABORTED) before its new tow, and must not skip the pull because of the held estimate."""
     from mission_harness import ScriptRover
     r = _tow_rig(tmp_path, set_k=11.3)                 # calibrated: the tow is allowed
     r.m.rover = ScriptRover(r, rounds=3)
@@ -120,6 +121,6 @@ def test_f22_tow_rounds_stop_before_a_new_reel_without_load_cell(tmp_path):
         tows = [i for i, x in enumerate(sent) if x == ("reel", "tension")]
         assert len(tows) >= 3, sent                     # every round pulls (none skipped on the held estimate)
         for i in tows[1:]:
-            assert sent[i - 1][0] == "stop", sent       # stop right before each later tow reel
+            assert sent[i - 1][0] == "stop", sent       # stop right before each later tow
     finally:
         r.close()

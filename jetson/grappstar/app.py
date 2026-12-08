@@ -212,16 +212,16 @@ class App:
 
     @staticmethod
     def launcher_state(tel: dict, phase) -> str:
-        """LOADED (spring drawn: Decock before touching), NOT_KNOWN_SAFE (phase unknown, carriage home), REST, or
-        UNKNOWN (no data). r3_M #1: phase UNKNOWN with the carriage contact H open counts as LOADED."""
+        """LOADED (spring drawn: D51 has no de-cock, empty it only by a shot), REST, or UNKNOWN (no data). D51
+        telemetry carries the phase itself; the carriage contact H open counts as LOADED whatever the phase says."""
         if not tel and phase is None:
             return "UNKNOWN"
+        phase = tel.get("phase", phase)
         home = bool((tel.get("sw") or {}).get("H"))
-        cock = tel.get("cock")
-        if phase in ("COCKING", "COCKED", "FIRING", "RESETTING") or (isinstance(cock, (int, float)) and cock > 0.01):
+        if phase in ("COCKING", "COCKED", "FIRING") or (tel and not home and phase != "RESETTING"):
             return "LOADED"
-        if phase == "UNKNOWN" or cock is None:
-            return "NOT_KNOWN_SAFE" if home else "LOADED"
+        if phase is None:
+            return "UNKNOWN"
         return "REST"
 
     def _base_line(self, direction: str, obj: dict) -> None:
@@ -320,8 +320,9 @@ class App:
         return {"ok": True, "msg": "mission started", "run_dir": self.run_dir}
 
     def act_recover(self) -> dict:
-        """Bring the dart home after an aborted mission (review r2_H #4): release if anchored, wrap if needed, reel in,
-        unwrap, take-up retrieve, LAUNCH. Same prompts and fault handling as a mission."""
+        """Bring the dart home after an aborted mission (review r2_H #4): release if anchored, fire a drawn launcher
+        into a clear area (D51 has no de-cock), retrieve into the carriage. Same prompts and fault handling as a
+        mission."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
         self.mission = self._make_mission()
@@ -361,7 +362,7 @@ class App:
             self.mission.abort("operator ESTOP", base_stop=False)   # the mission must not stop after the estop
         try:
             self.base.estop(timeout=0.5)       # base first, never delayed by a slow dart link
-            r = {"ok": True, "msg": "ESTOP: wiper off, drum to NEUTRAL if safe"}
+            r = {"ok": True, "msg": "ESTOP: wiper off"}
         except Exception as e:
             r = {"ok": False, "msg": f"ESTOP not acknowledged: {e}"}
         threading.Thread(target=self.dart.safe_stop, kwargs={"fast": True}, daemon=True).start()
@@ -374,38 +375,28 @@ class App:
         self.base.clear()
         return {"ok": True, "msg": "fault cleared"}
 
-    def act_neutral(self) -> dict:
+    def act_cock(self) -> dict:
+        """Cock and take up (base cock): COCKED, then READY. The spring stays drawn until a shot (no de-cock)."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
-        self.base.mode("NEUTRAL")
-        return {"ok": True, "msg": "drum to NEUTRAL"}
+        self.base.cock()
+        return {"ok": True, "msg": "cocking: COCKED, then READY after the take-up"}
 
-    def act_mode(self, to: str) -> dict:
+    def act_retrieve(self) -> dict:
+        """Reel the dart home into the carriage (base retrieve; needs the launcher at rest)."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
-        self.base.mode(to)
-        return {"ok": True, "msg": f"drum to {to}"}
+        self.base.retrieve(duty=self.cfg.mission.approach_duty, max_n=self.cfg.mission.retrieve_limit_n)
+        return {"ok": True, "msg": "retrieving: full speed to 1.5 m, then slowly into the carriage (SEATED)"}
 
-    def act_unwrap(self) -> dict:
-        """Drum back through the wrap window to NEUTRAL with the take-up running (base unwrap). The way out of a drum
-        stopped inside the window (wraps unknown after a restart): mode and drum jogs are refused WRAPS_ON there."""
+    def act_jog(self, dir: int, ms: int = 300, motor: str = "wiper") -> dict:
+        """Wiper jog (deadman). D51 has only the wiper: 1 draws the carriage (refused when cocked), -1 reels in."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
-        self.base.unwrap()
-        return {"ok": True, "msg": "unwrapping: drum back to NEUTRAL (about 40 s), the take-up winds the line"}
-
-    def act_jog(self, motor: str, dir: int, ms: int = 300) -> dict:
-        if self._busy():
-            return {"ok": False, "msg": "mission running"}
-        self.base.jog(motor, int(dir), min(int(ms), 1500))
+        if motor not in ("wiper", None):
+            return {"ok": False, "msg": "D51 has only the wiper"}
+        self.base.jog(int(dir), min(int(ms), 1500))
         return {"ok": True, "msg": "jog"}
-
-    def act_decock(self) -> dict:
-        """Unwind a cocked or half-cocked spring slowly (base cal decock). The aim becomes unknown."""
-        if self._busy():
-            return {"ok": False, "msg": "mission running"}
-        self.base.cal("decock")
-        return {"ok": True, "msg": "decocking: wait for the RESET event (carriage home)"}
 
     def act_dart_key(self, c: str, ms: int = 350) -> dict:
         if self._busy():
@@ -418,9 +409,11 @@ class App:
         return {"ok": ok, "msg": "dart stop" if ok else "dart not answering"}
 
     def act_set(self, key: str, val: Any) -> dict:
-        """Mission settings from the page only (review r2_H #1): drag_n, tow_limit_n (max 55 N at the dart, D46), check_n,
+        """Mission settings from the page only (review r2_H #1): drag_n, tow_limit_n (max 50 N at the dart, D51), check_n,
         retrieve_limit_n. Base tuning and calibration stay on the CLI (python3 -m grappstar base cmd ...)."""
-        limits = {"tow_limit_n": (1, 55), "check_n": (1, 55), "retrieve_limit_n": (1, 55)}   # dart-side cap 55 N (D46)
+        # D51: the tow cap at the dart is 50 N (the muzzle push on the carriage stays under the spring preload; the
+        # firmware refuses more with BAD_ARG)
+        limits = {"tow_limit_n": (1, 50), "check_n": (1, 50), "retrieve_limit_n": (1, 50)}
         if key not in ("drag_n",) + tuple(limits):
             return {"ok": False, "msg": f"unknown setting {key} (base settings: use the CLI)"}
         if self._busy() and key != "tow_limit_n":
@@ -506,21 +499,8 @@ class App:
         self._update_solution()
         return {"ok": True, "msg": self.target["msg"], "target": self.target}
 
-    def act_aim(self, deg: Optional[float] = None, range_m: Optional[float] = None) -> dict:
-        if self._busy():
-            return {"ok": False, "msg": "mission running"}
-        if deg is None and range_m is not None:
-            s = self.bal.solve(float(range_m), self.cfg.mission.drag_n)
-            if not s.reachable:
-                return {"ok": False, "msg": s.note}
-            deg = s.pitch_deg
-        if deg is None:
-            return {"ok": False, "msg": "give deg or range_m"}
-        self.base.aim(float(deg))
-        return {"ok": True, "msg": f"aiming to {float(deg):.1f} deg"}
-
     def _last_shot_pitch(self):
-        """The rail pitch of the last shot (the rail is lowered after it, so the live pitch is not the shot's)."""
+        """The rail pitch of the last shot (D51: the fixed rail angle)."""
         shot = getattr(self.mission, "shot", None) or {}
         return shot.get("pitch_actual") or shot.get("pitch_deg")
 

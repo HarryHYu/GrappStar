@@ -106,6 +106,7 @@ class SimWorld:
         self.world.on_fire = self._on_fire
         a, b = pipe_pair()
         self.mock_base = MockBase(a, time_scale=time_scale, world=self.world).start()
+        self.mock_base.tension_cal = True   # a bench-calibrated base: D51 has no load cell, the tow needs it
         self.base_end = b
         self.mock_dart = MockDart(time_scale=time_scale).start()
         self.dart_host = self.mock_dart.host
@@ -132,8 +133,8 @@ class SimWorld:
         except Exception:
             return 7.1
 
-    def _prerender(self, pitch: float = 35.0) -> None:
-        """Render the dart flight for a launch pitch (re-run when the base aims somewhere else)."""
+    def _prerender(self, pitch: float = 34.0) -> None:
+        """Render the dart flight for the launch pitch (D51: the fixed 34 deg rail)."""
         from .flight_video import render_flight
         self._rendering = True
         try:
@@ -212,12 +213,9 @@ class SimWorld:
                 elif ph in ("RELEASING", "IDLE", "FAULT") and self.world.dart == "anchored":
                     self.world.dart = "free"
                 self._sync_last = ph
-            # re-render when the base has aimed at a new pitch (cocking takes long enough for the 2 s render)
+            # D51: the rail is fixed, so the rendered pitch only changes if the mock reports another rail angle
             mb = self.mock_base
-            tgt = getattr(mb, "aim_target", None)
-            if tgt is None:
-                tgt = getattr(mb, "pitch", 35.0)
-                tgt = tgt() if callable(tgt) else tgt
+            tgt = getattr(mb, "rail_deg", 34.0)
             if (self._ready.is_set() and not self._rendering and self.t_fire is None and self.rendered_pitch is not None
                     and tgt is not None and abs(tgt - self.rendered_pitch) > 1.0):
                 self._rendering = True

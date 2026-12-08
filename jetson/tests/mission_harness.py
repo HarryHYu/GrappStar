@@ -39,6 +39,7 @@ class Rig:
         self.world = World()
         a, b = pipe_pair()
         self.mb = MockBase(a, time_scale=SCALE, world=self.world).start()
+        self.mb.tension_cal = True    # a bench-calibrated base (D51 has no load cell: the tow needs the calibration)
         self.base = BaseClient(b, reconnect_s=0.05).start()
         self.base.wait_connected(2)
         self.base.wait_tel(lambda t: True, 2)
@@ -55,10 +56,8 @@ class Rig:
         c.settle_s = 0.1
         c.host_timeout_s = 0          # the mock runs 20x fast: a 1.5 s watchdog would be 75 ms of wall time
         c.still_s = 0.3
-        c.mode_timeout_s = 5
         c.anchor_timeout_s = 10
         c.release_timeout_s = 10
-        c.retrieve_speed_mps = 0.5
         self.log = JLog(str(tmp_path / "mission.jsonl"))
         self.target = {"range_m": target[0], "bearing_deg": target[1]} if target else None
         self.m = Mission(self.base, self.dart, cams if cams is not None else {"dart": FakeCam(), "rover": FakeCam()},

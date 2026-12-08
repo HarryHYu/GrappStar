@@ -24,8 +24,7 @@
   </div>
 </header>
 <div id="linklost" class="banner hidden" role="alert">LINK LOST: retrying. Everything below is OLD data.</div>
-<div id="loaded" class="banner hidden" role="alert"><span id="loaded-text">LAUNCHER LOADED</span>
-  <button data-action="decock" data-confirm="Decock: unwind the launcher spring slowly. The aim becomes unknown. Continue?">Decock</button></div>
+<div id="loaded" class="banner hidden" role="alert"><span id="loaded-text">LAUNCHER LOADED</span></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <main>
@@ -38,9 +37,9 @@
     </div>
     <div id="m-error" class="err hidden"></div>
     <div id="m-recover" class="recover hidden" role="alert">
-      <div><b>The dart is still out.</b> Recover it before a new mission: release if needed, wrap, reel in,
-        unwrap, take up the line, back to launch.</div>
-      <button data-action="recover" id="btn-recover-m" class="primary" data-confirm="Recover the dart now? The base releases if needed, wraps, reels the dart in, unwraps, takes up the line and goes back to launch. Keep clear of the line.">Recover dart</button>
+      <div><b>The dart is still out.</b> Recover it before a new mission: release if needed, then the base reels
+        it home into the carriage.</div>
+      <button data-action="recover" id="btn-recover-m" class="primary" data-confirm="Recover the dart now? The dart releases if needed and the base reels it home into the carriage. A drawn launcher is offered a shot into a clear area. Keep clear of the line.">Recover dart</button>
     </div>
     <ol id="m-steps" class="steps"></ol>
     <div class="row">
@@ -60,7 +59,6 @@
       <div id="target" class="target">No target. Tap the rover view, use Auto target or enter a range.</div>
       <div class="row">
         <button data-action="target_auto" data-quiet="1">Auto target</button>
-        <button id="btn-aim-target">Aim to target</button>
       </div>
     </div>
     <div class="video" id="video-dart">
@@ -78,7 +76,7 @@
     </div>
     <div class="hint">Measure a typed range from the ground point under the rail pivot (the launcher's main axis), not from the camera or the rover nose (D29); a tapped target gets the camera offset added by itself. Bearing: + is right of the rover nose, - is left.</div>
     <div class="row">
-      <label>Tow limit N at the dart (1 to 55) <input id="in-tow" type="number" inputmode="decimal" min="1" max="55" step="1" data-key="tow_limit_n"></label>
+      <label>Tow limit N at the dart (1 to 50) <input id="in-tow" type="number" inputmode="decimal" min="1" max="50" step="1" data-key="tow_limit_n"></label>
       <button data-set="tow_limit_n">Set tow limit</button>
     </div>
     <div class="row">
@@ -128,34 +126,23 @@
     <div class="group">
       <h3>Base</h3>
       <div class="row">
-        <button data-action="neutral">Neutral</button>
-        <button data-action="unwrap" data-confirm="Unwrap: the drum turns back to NEUTRAL (about 40 s) and the take-up winds in the freed line. Keep clear of the line.">Unwrap</button>
+        <button data-action="cock" data-confirm="Cock: the launcher draws the spring and winds the slack in. It stays drawn until a shot (D51 has no de-cock). Continue?">Cock</button>
+        <button data-action="retrieve" data-confirm="Retrieve: the base reels the dart home into the carriage (launcher at rest). Keep clear of the line.">Retrieve</button>
         <button data-action="clear">Clear fault</button>
-        <button data-action="decock" data-confirm="Decock: unwind the launcher spring slowly. The aim becomes unknown. Continue?">Decock</button>
-        <button data-action="recover" class="warn" data-confirm="Recover the dart now? The base releases if needed, wraps, reels the dart in, unwraps, takes up the line and goes back to launch. Keep clear of the line.">Recover dart</button>
+        <button data-action="recover" class="warn" data-confirm="Recover the dart now? The dart releases if needed and the base reels it home into the carriage. A drawn launcher is offered a shot into a clear area. Keep clear of the line.">Recover dart</button>
         <button data-action="record" data-args='{"on": true}'>Record on</button>
         <button data-action="record" data-args='{"on": false}'>Record off</button>
-      </div>
-      <div class="row">
-        <label>Range m (from under the rail pivot) <input id="in-range" type="number" inputmode="decimal" min="0" step="0.5" value="4"></label>
-        <button id="btn-aim-range">Aim to range</button>
-      </div>
-      <div class="row">
-        <label>Pitch deg <input id="in-deg" type="number" inputmode="decimal" step="0.5" value="30"></label>
-        <button id="btn-aim-deg">Aim to pitch</button>
       </div>
     </div>
     <div class="group">
       <h3>Jog (hold to run)</h3>
       <div class="row">
-        <button class="hold" data-jog="drum" data-dir="-1">Drum -</button>
-        <button class="hold" data-jog="drum" data-dir="1">Drum +</button>
-        <button class="hold" data-jog="wiper" data-dir="-1">Wiper back (aim)</button>
-        <button class="hold" data-jog="wiper" data-dir="1">Wiper fwd (cock / reel)</button>
+        <button class="hold" data-jog="wiper" data-dir="-1">Wiper back (reel in)</button>
+        <button class="hold" data-jog="wiper" data-dir="1">Wiper fwd (draw)</button>
       </div>
     </div>
     <div class="group">
-      <h3>Dart (hold to run, keys 1 ! 2 @ 3 # 4 $)</h3>
+      <h3>Dart (hold to run, keys 1 ! 2 @ 3 #)</h3>
       <div class="row" id="dart-keys"></div>
       <div class="row"><button data-action="dart_stop" class="warn">Dart stop</button></div>
     </div>

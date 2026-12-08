@@ -6,9 +6,9 @@ from grappstar import jlog
 from grappstar.mission import MissionConfig
 from mission_harness import Rig, FakeCam
 
-HAPPY = ["PREFLIGHT", "LAUNCH_MODE", "AIM", "COCK", "ARM", "FIRE", "FLIGHT", "LANDING_ZONE", "RAIL_LOW", "BASE_NEUTRAL",
-         "WRAP",
-         "ANCHOR", "TIDY", "FLY_IN", "CHECK", "TOW", "RELEASE", "RETRIEVE", "UNWRAP", "FINAL_APPROACH", "LAUNCH_READY", "DONE"]
+# D51.md section 6: the one sequence (fixed rail, no drum)
+HAPPY = ["PREFLIGHT", "AIM", "COCK", "ARM", "FIRE", "FLIGHT", "LANDING_ZONE", "ANCHOR", "CHECK", "TOW", "RELEASE",
+         "RETRIEVE", "DONE"]
 
 
 @pytest.fixture
@@ -22,15 +22,15 @@ def test_happy_path(rig, tmp_path):
     m = rig.run()
     assert m.state == "DONE", (m.error, rig.answers[-3:])
     assert rig.steps() == HAPPY
-    t = rig.base.tel
-    assert t["mode"] == "LAUNCH" and t["drum_pos"] == "LAUNCH" and t["sw"].get("S") and t["wraps"] == 0
+    t = rig.base.wait_tel(lambda t: t["sw"].get("S"), 2, what="seated")
+    assert t["phase"] == "REST" and t["state"] == "IDLE" and not t["fault"]
     assert rig.md.phase == "IDLE"
     assert m.shot["check"]["held"]
     # two FIRE confirmations, both danger
     fire = [a for a in rig.answers if "FIRE" in a[0]]
     assert len(fire) == 2
-    # aim was the ballistic pitch
-    assert abs(m.shot["pitch_deg"] - m.shot["solution"]["pitch_deg"]) < 0.01
+    # the fixed rail (D51): the shot pitch is the rail angle, the range the physics value
+    assert m.shot["pitch_deg"] == 34 and 3.5 < m.shot["expected_range_m"] < 5.0
     assert "dart" in m.shot["landing_sources"]
     # log is valid JSONL with steps, prompts, base traffic
     kinds = {r["kind"] for r in jlog.read(str(tmp_path / "mission.jsonl"))}
@@ -45,11 +45,10 @@ def test_no_go_reshoot_then_go(tmp_path):
         m = r.run(90)
         assert m.state == "DONE", m.error
         s = r.steps()
-        assert s.count("FIRE") == 2 and s.count("FINAL_APPROACH") == 2 and m.reshoots == 1
+        assert s.count("FIRE") == 2 and s.count("RETRIEVE") == 2 and m.reshoots == 1
         i = s.index("LANDING_ZONE")
-        # 10.1: a NO GO comes before the wrap, so the unanchored dart comes home on the take-up only
-        assert s[i + 1:i + 3] == ["BASE_NEUTRAL", "FINAL_APPROACH"]
-        assert "LAUNCH_MODE" in s[i + 3:]
+        # a NO GO brings the unanchored dart home by retrieve, then the next shot starts at AIM
+        assert s[i + 1:i + 3] == ["RETRIEVE", "AIM"]
     finally:
         r.close()
 
@@ -70,7 +69,7 @@ def test_abort_at_fire_confirmation(rig):
     assert m.state == "ABORTED"
     assert not m.shot.get("fire_sent")                                   # never fired
     assert not any(e.get("evt") == "FIRED" for e in rig.base.events(0))
-    assert "COCKED" in m.error                                           # the operator is told to decock
+    assert "DRAWN" in m.error and "no de-cock" in m.error                 # the operator is told it stays drawn
 
 
 def test_stop_during_flight_wait(tmp_path):
@@ -116,24 +115,26 @@ def test_preflight_dart_unreachable_then_retry(tmp_path):
         r.close()
 
 
-def test_unreachable_target(tmp_path):
+def test_far_target_tells_the_rover_to_drive_closer(tmp_path):
+    """D51: the rail is fixed, so a far target is reached by driving the rover, never by aiming."""
     r = Rig(tmp_path, target=(40.0, 0.0))
-    r.policy["not reachable"] = "Abort"
+    r.policy["Rover in place"] = "Abort"
     try:
         m = r.run()
         assert m.state == "ABORTED"
-        assert any("not reachable" in a[0] for a in r.answers)
+        assert any("closer to the target" in a[0] and "Drive the rover 3" in a[0] for a in r.answers), r.answers
     finally:
         r.close()
 
 
-def test_drum_fault_on_mode_retry_clears(tmp_path):
+def test_fault_in_retrieve_retry_clears(tmp_path):
     r = Rig(tmp_path)
-    r.mb.fail_next["mode"] = "DRUM_TIMEOUT"
+    r.mb.fail_next["retrieve"] = "OVERCURRENT"
     try:
-        m = r.run()
+        m = r.run(90)
         assert m.state == "DONE", m.error
-        assert any("DRUM_TIMEOUT" in a[0] and a[1] == "Retry" for a in r.answers)
+        assert any("OVERCURRENT" in a[0] and a[1] == "Retry" for a in r.answers)
+        assert r.steps().count("RETRIEVE") == 2
     finally:
         r.close()
 
@@ -243,13 +244,13 @@ def test_base_disconnect_mid_mission_abort(tmp_path):
     r = Rig(tmp_path)
     def pull(p):
         r.base.transport.broken = True
-        return "Aim"
-    r.policy["Aim now"] = pull
+        return "Rover in place"
+    r.policy["Rover in place"] = pull
     r.policy["failed"] = "Abort"
     try:
         m = r.run()
         assert m.state == "ABORTED"
-        assert any("AIM failed" in a[0] for a in r.answers)
+        assert any("COCK failed" in a[0] for a in r.answers)
     finally:
         r.close()
 
@@ -263,7 +264,7 @@ def test_base_fault_during_tow(tmp_path):
         assert m.state == "ABORTED"
         assert any("OVERCURRENT" in a[0] for a in r.answers)
         import time; time.sleep(0.3)
-        assert r.base.tel["drum_pos"] in ("NEUTRAL", "BETWEEN") or r.base.tel["fault"] == "OVERCURRENT"
+        assert r.base.tel["state"] in ("FAULT", "IDLE", "HOLD")       # nothing left running
     finally:
         r.close()
 
@@ -304,7 +305,7 @@ def test_dart_reboot_at_impact_counts_as_landing(tmp_path):
 
 def test_tow_refused_without_load_cell_and_factory_constants(tmp_path):
     r = Rig(tmp_path)
-    r.mb.load_cell = False                       # tension_n null; k_n_per_a still a factory value
+    r.mb.tension_cal = False                     # D51: no load cell; k_n_per_a still the factory value
     r.policy["TOW refused"] = "Release the dart"
     try:
         m = r.run(120)
@@ -336,10 +337,11 @@ def test_line_out_uses_video_range_only_with_imu(tmp_path):
 
 
 def test_estop_is_not_followed_by_a_mission_stop(tmp_path):
-    """r3_M #2: the ESTOP's drum-to-NEUTRAL safing must not be cancelled by the aborting mission's own stop."""
+    """r3_M #2: an ESTOP from the page must not be followed by the aborting mission's own stop (one stop event, the
+    estop, in the log)."""
     import time
     r = Rig(tmp_path)
-    r.policy["Aim now"] = lambda p: (time.sleep(0.3), "Aim")[1]
+    r.policy["Rover in place"] = lambda p: (time.sleep(0.3), "Rover in place")[1]
     try:
         r.m.start()
         t0 = time.time()

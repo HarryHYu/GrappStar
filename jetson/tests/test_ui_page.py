@@ -47,7 +47,7 @@ def test_page_actions_exist_on_app():
     from grappstar.app import App
     acts = _page_actions()
     for a in ("start", "stop", "estop", "answer", "target_click", "target_auto", "target_range", "set", "jog",
-              "dart_key", "dart_stop", "aim"):
+              "dart_key", "dart_stop", "cock", "retrieve", "recover", "clear"):
         assert a in acts, f"page never calls {a}"
     missing = [a for a in acts if not callable(getattr(App, "act_" + a, None))]
     assert not missing, f"page calls actions the App does not have: {missing}"
@@ -155,11 +155,11 @@ def test_recover_button_and_offer():
     assert re.search(r'<button data-action="recover" id="btn-recover-m"[^>]*data-confirm="[^"]+"', mission)
     assert 'id="m-recover" class="recover hidden"' in mission
     assert 'm.state === "ABORTED" || m.state === "FAILED"' in JS
-    assert re.search(r'pick\(base, "seated"\) === false', JS) and re.search(r'wraps > 0', JS)
+    assert re.search(r'pick\(base, "seated"\) === false', JS) and re.search(r'ph === "COCKED"', JS)   # dart out or drawn
 
 
-def test_tow_limit_max_55():
-    """D46 (spec 1.3.2): the tow limit is the tension at the dart, capped at 55 N."""
+def test_tow_limit_max_50():
+    """D51: the tow limit is the tension at the dart, capped at 50 N (the firmware refuses more)."""
     m = re.search(r'<label>([^<]*)<input[^>]*data-key="tow_limit_n"[^>]*>', HTML)
-    assert m and "55" in m.group(1)
-    assert 'max="55"' in m.group(0)
+    assert m and "50" in m.group(1)
+    assert 'max="50"' in m.group(0)

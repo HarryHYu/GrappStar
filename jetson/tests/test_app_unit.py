@@ -3,17 +3,21 @@ from grappstar.app import App
 
 
 def test_launcher_state_rules():
+    """D51: telemetry carries the phase; SW_HOME (H) open counts as LOADED whatever the phase says (no de-cock: only a
+    shot empties a drawn launcher)."""
     ls = App.launcher_state
-    assert ls({"cock": 0, "sw": {"H": 1}}, "REST") == "REST"
-    assert ls({"cock": 1, "sw": {}}, "COCKED") == "LOADED"
-    assert ls({"cock": 0.4, "sw": {}}, "COCKING") == "LOADED"
-    assert ls({"cock": None, "sw": {}}, "UNKNOWN") == "LOADED"          # r3_M #1: drawn carriage, phase unknown
-    assert ls({"cock": None, "sw": {"H": 1}}, "UNKNOWN") == "NOT_KNOWN_SAFE"
+    assert ls({"phase": "REST", "sw": {"H": 1, "S": 1}}, None) == "REST"
+    assert ls({"phase": "COCKED", "sw": {}}, None) == "LOADED"
+    assert ls({"phase": "COCKING", "sw": {}}, None) == "LOADED"
+    assert ls({"phase": "FIRING", "sw": {}}, None) == "LOADED"
+    assert ls({"phase": "REST", "sw": {}}, None) == "LOADED"            # carriage off its stop: drawn by the contact
+    assert ls({"phase": "RESETTING", "sw": {}}, None) == "REST"         # released: the reset runs on
+    assert ls({"sw": {"H": 1}}, "REST") == "REST"                       # phase from status when telemetry lacks it
     assert ls({}, None) == "UNKNOWN"
 
 
-def test_act_set_caps_tensions_at_55_n():
-    """D46 (spec 1.3.2): tow cap at the dart 55 N."""
+def test_act_set_caps_tensions_at_50_n():
+    """D51: tow cap at the dart 50 N (the firmware refuses more)."""
     class Cfg:
         class mission:
             tow_limit_n = 40.0
@@ -21,7 +25,7 @@ def test_act_set_caps_tensions_at_55_n():
     a.cfg = Cfg()
     a.target = None
     a._busy = lambda: False
-    assert a.act_set("tow_limit_n", 55)["ok"] and a.cfg.mission.tow_limit_n == 55.0
-    r = a.act_set("tow_limit_n", 56)
-    assert not r["ok"] and "1 to 55" in r["msg"]
-    assert not a.act_set("check_n", 60)["ok"]
+    assert a.act_set("tow_limit_n", 50)["ok"] and a.cfg.mission.tow_limit_n == 50.0
+    r = a.act_set("tow_limit_n", 51)
+    assert not r["ok"] and "1 to 50" in r["msg"]
+    assert not a.act_set("check_n", 55)["ok"]

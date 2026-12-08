@@ -1,10 +1,10 @@
 """Base station client: USB serial, JSON lines (contract C1).
 
 The base (ESP32-S3 DevKitC) sends one JSON object per line:
-  replies     {"id": 17, "ok": true, ...} or {"id": 17, "ok": false, "err": "NOT_IN_LAUNCH"}
-  telemetry   {"tel": {...}}             10 Hz, 20 Hz while anything moves
+  replies     {"id": 17, "ok": true, ...} or {"id": 17, "ok": false, "err": "NOT_READY"}
+  telemetry   {"tel": {...}}             10 Hz, 20 Hz while the motor runs
   events      {"evt": "FIRED", ...}
-The Jetson sends {"id": 17, "cmd": "aim", "deg": 32.5}. Every command gets exactly one reply.
+The Jetson sends {"id": 17, "cmd": "cock"}. Every command gets exactly one reply.
 
 BaseClient runs one reader thread. It reconnects by itself when the USB cable is pulled or the board resets,
 matches replies to commands by id, keeps the latest telemetry, and calls your callbacks for telemetry and events.
@@ -12,12 +12,14 @@ All public methods are thread safe.
 
   from grappstar.comms.base import BaseClient
   b = BaseClient("/dev/grappstar-base"); b.start()
-  b.mode("LAUNCH"); b.wait_event("MODE", timeout=10); b.aim(32.5)
+  b.cock(); b.wait_event("READY", timeout=40)
 
-The contract is firmware/base/PROTOCOL.md (fw "base-1.3.1"); Jetson-side notes in jetson/docs/C1_NOTES.md. A shot is:
-mode LAUNCH (MODE), aim (AIMED), cock (COCKED, optional), arm (token), fire (FIRED, then RESET). In wait_event a
-FAULT, an ABORTED, an awaited event with "ok": false, and a HELLO (the base restarted) raise BaseError. A HELLO also
-fails every command still waiting for its reply.
+The contract is firmware/base/PROTOCOL.md (fw "base-2.0.0", the D51 fire-and-reel MVP: one wiper, FORWARD cocks and
+fires, BACKWARD winds the spincast reel; fixed 34 deg rail, no drum, no aim). A shot is: cock (COCKED, then READY
+once the take-up has wound the cock slack in), arm (token), fire (FIRED, then RESET). After the landing: tow (LIMIT,
+holding), stop, the dart releases, retrieve (SEATED). In wait_event a FAULT, an ABORTED, an awaited event with
+"ok": false, and a HELLO (the base restarted) raise BaseError. A HELLO also fails every command still waiting for
+its reply.
 """
 from __future__ import annotations
 
@@ -34,25 +36,21 @@ log = logging.getLogger("grappstar.base")
 MAX_LINE = 256          # C1: at most 256 bytes per line
 DEFAULT_TIMEOUT = 1.0   # seconds to wait for a reply
 
-MODES = ("LAUNCH", "NEUTRAL", "REEL")
-TEL_MODES = MODES + ("NONE",)              # telemetry "mode" is derived from the drum: NONE between detents
-DRUM_POS = ("LAUNCH", "NEUTRAL", "REEL", "WRAPPED", "BETWEEN", "UNKNOWN")
-STATES = ("IDLE", "MODE", "AIM", "COCK", "FIRE", "WRAP", "UNWRAP", "REEL", "HOLD", "JOG", "DECOCK", "SAFING",
-          "FAULT")
-PHASES = ("REST", "COCKING", "COCKED", "FIRING", "RESETTING", "UNKNOWN")
-EVENTS = ("HELLO", "BOOT", "MODE", "AIMED", "COCKED", "FIRED", "RESET", "WRAPPED", "UNWRAPPED", "SEATED", "STALL",
-          "LIMIT", "ABORTED", "FAULT", "OVERFLOW", "TIDIED")
-FAULTS = ("STALL", "OVERCURRENT", "DRUM_TIMEOUT", "DRUM_SENSOR", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT",
-          "BAD_STATE", "DART_STUCK")
-# reply error codes (base_logic.h); events can also carry err (AIMED: OUT_OF_RANGE, AIM_MISS; MODE: DRUM_HELD or a why)
-ERRORS = ("TOO_LONG", "BAD_JSON", "NO_CMD", "UNKNOWN_CMD", "BAD_ARG", "BAD_KEY", "REPLY_OVERFLOW", "FAULTED", "BUSY",
-          "BOOTING", "NO_POWER", "ANGLE_SENSOR", "HOLDING", "POSITION_UNKNOWN", "WRAPS_ON", "SWITCH_DISAGREE",
-          "LAUNCH_BUSY", "NOT_IN_LAUNCH", "PHASE_UNKNOWN", "NOT_AT_REST", "OUT_OF_RANGE", "AIM_UNKNOWN", "NO_SENSOR",
-          "LOADED_UNKNOWN", "NOT_COCKED", "NOT_AIMED", "NOT_SEATED", "NOT_ARMED", "TOKEN_EXPIRED", "BAD_TOKEN",
-          "NOT_IN_REEL", "NOT_WRAPPED", "WOULD_FIRE", "BACKSTOP", "NOT_RUNNING", "STILL_PRESENT")
+# telemetry "state": IDLE shows READY when the launcher is cocked and the cock slack is taken up
+STATES = ("IDLE", "READY", "COCK", "TAKE_UP", "FIRE", "REEL", "TOW", "RETRIEVE", "HOLD", "JOG", "FAULT")
+REST_STATES = ("IDLE", "READY", "HOLD", "FAULT")
+PHASES = ("REST", "COCKING", "COCKED", "FIRING", "RESETTING")
+EVENTS = ("HELLO", "BOOT", "COCKED", "READY", "FIRED", "RESET", "SEATED", "STALL", "LIMIT", "ABORTED", "FAULT",
+          "OVERFLOW")
+FAULTS = ("STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT", "BAD_STATE", "DART_STUCK")
+# reply error codes (base_logic.h)
+ERRORS = ("TOO_LONG", "BAD_JSON", "NO_CMD", "UNKNOWN_CMD", "BAD_ARG", "BAD_KEY", "BAD_ID", "REPLY_OVERFLOW", "FAULTED",
+          "BUSY", "BOOTING", "NO_POWER", "HOLDING", "SWITCH_DISAGREE", "NO_SENSOR", "NOT_SEATED", "NOT_COCKED",
+          "NOT_READY", "NOT_TAUT", "NOT_ARMED", "TOKEN_EXPIRED", "BAD_TOKEN", "NOT_AT_REST", "NEAR_RELEASE",
+          "WOULD_FIRE", "OUT_OF_RANGE", "NOT_RUNNING", "STILL_PRESENT")
+TOW_LIMIT_MAX_N = 50.0  # tow cap at the dart (D51: the muzzle push on the carriage stays under the spring preload)
 # telemetry "sw": closed contacts only (absent = open), one-letter keys (PROTOCOL.md section 3)
-SW_KEYS = {"a": "SW_DRUM_A", "b": "SW_DRUM_B", "c": "SW_DRUM_C", "D": "SW_DOG", "S": "SW_SEATED", "H": "SW_HOME",
-           "L": "SW_RAIL_LOW", "W": "SW_ARM"}
+SW_KEYS = {"H": "SW_HOME", "S": "SW_SEATED", "I": "SW_INDEX"}
 SW_BY_NAME = {v: k for k, v in SW_KEYS.items()}
 
 
@@ -439,25 +437,17 @@ class BaseClient:
     def stop(self, **kw) -> dict: return self.cmd("stop", **kw)
     def estop(self, **kw) -> dict: return self.cmd("estop", **kw)
     def clear(self, **kw) -> dict: return self.cmd("clear", **kw)
-    def wrap(self, **kw) -> dict: return self.cmd("wrap", **kw)
-    def unwrap(self, **kw) -> dict: return self.cmd("unwrap", **kw)
-
-    def mode(self, to: str, **kw) -> dict:
-        if to not in MODES:
-            raise ValueError(f"mode must be one of {MODES}")
-        return self.cmd("mode", to=to, **kw)
-
-    def aim(self, deg: float, **kw) -> dict:
-        return self.cmd("aim", deg=round(float(deg), 2), **kw)
-
     def cock(self, **kw) -> dict:
-        """Optional: draw the launch spring (LAUNCH, after aim). COCKED event; already cocked: COCKED at once.
-        Without it, fire from REST runs the whole cycle (about 2 s slower)."""
+        """Draw the launch spring to the cock stop, then wind the cock slack in (take-up: takeup_m, 0.26 m, of line, or
+        earlier when the tension estimate reaches takeup_n, 3 N). Events COCKED {seated}, then READY {taut, by,
+        wound_m}. Needs the dart seated (SW_SEATED) at rest. Already drawn: only what is missing (the take-up); already
+        READY: COCKED and READY at once. There is no de-cock in D51: a cocked launcher is emptied only by a shot."""
         return self.cmd("cock", **kw)
 
     def arm(self, **kw) -> Any:
-        """Returns the fire token (a six digit int, valid_ms 3000). Needs LAUNCH, phase REST (carriage home) or
-        COCKED, aimed, the dart seated, no wraps."""
+        """Returns the fire token (a six digit int, valid_ms 3000). Needs READY (cocked and taken up) and the dart
+        seated when the cock started (NOT_SEATED); with the bench option require_taut also a take-up that felt
+        takeup_n (NOT_TAUT)."""
         r = self.cmd("arm", **kw)
         if "token" not in r:
             raise BaseError("arm", "NO_TOKEN", r)
@@ -467,50 +457,48 @@ class BaseClient:
         """Fire with the token from arm (single use; a wrong token burns it). FIRED at the release, RESET at rest."""
         return self.cmd("fire", token=token, **kw)
 
-    def decock(self, **kw) -> dict:
-        """cal decock: unwind a drawn spring without a shot (aim must be redone). RESET {how: decock} at rest;
-        the reply alone (no event) when the carriage is already home."""
-        return self.cmd("cal", what="decock", **kw)
+    def cal_rest(self, force: bool = False, **kw) -> dict:
+        """cal rest: declare the launcher empty and at rest (the operator looked; SW_HOME must read home unless
+        force). Only after checking by eye: a wrong one on a drawn spring can FIRE on the next cock."""
+        return self.cmd("cal", what="rest", force=bool(force), **kw)
 
-    def cal_drum(self, **kw) -> dict:
-        """cal drum: the drum code is absolute, so this only reports a MODE event (POSITION_UNKNOWN if invalid)."""
-        return self.cmd("cal", what="drum", **kw)
+    def cal_seated(self, **kw) -> dict:
+        """cal seated: the operator confirms the dart is in the carriage and tied on while the launcher is drawn
+        (after a restart the seated reading taken at the cock is lost)."""
+        return self.cmd("cal", what="seated", **kw)
 
-    def cal_cock_rest(self, **kw) -> dict:
-        """cal cock_rest: declare the launch train at rest (operator checked; SW_HOME must be closed)."""
-        return self.cmd("cal", what="cock_rest", **kw)
-
-    def cal_aim_home(self, **kw) -> dict:
-        """cal aim_home: declare the aim train at its home (pitch minimum)."""
-        return self.cmd("cal", what="aim_home", **kw)
-
-    def cal_aim_forget(self, **kw) -> dict:
-        """cal aim_forget: the next aim re-homes on SW_RAIL_LOW."""
-        return self.cmd("cal", what="aim_forget", **kw)
-
-    def cal_aim(self, deg: float, **kw) -> dict:
-        """cal aim: the rail really is at deg now (sets aim_offset)."""
-        return self.cmd("cal", what="aim", deg=round(float(deg), 2), **kw)
-
-    def tare(self, **kw) -> dict:
-        return self.cmd("cal", what="tare", **kw)
-
-    def reel(self, duty: float, max_n: Optional[float] = None, until: str = "stop", **kw) -> dict:
-        """Wind the capstan (wraps on and the collar in REEL; also accepted in HOLD). duty 0 < d <= 1 (firmware
-        default 0.86, floor 0.27), max_n > 0: the tension at the DART (D43), default limit_n, at most 55 N (BAD_ARG
-        above, D46). until: stop, tension (holds at max_n), slip (take-up tidy), seated (NEUTRAL take-up only, D35).
-        Ends: SEATED, LIMIT (holding true and state HOLD for until tension), ABORTED (stop, timeout, host watchdog)."""
-        if until not in ("seated", "tension", "stop", "slip"):
-            raise ValueError("until must be seated, tension, stop or slip")
+    def reel(self, duty: float = 1.0, max_n: Optional[float] = None, until: str = "stop",
+             max_s: Optional[float] = None, **kw) -> dict:
+        """Wind the reel (wiper BACKWARD). duty 0 < d <= 1 (floor 0.27). max_n: the tension at the DART, at most
+        50 N (BAD_ARG above). until: stop (reel in, LIMIT not holding at max_n), tension (the tow: HOLD at max_n),
+        seated (retrieve: full duty to 1.5 m, then the approach until SEATED; DART_STUCK over max_n, default 20 N, or
+        after max_s 5..600). Ends: SEATED, LIMIT, ABORTED (stop, timeout, host watchdog), FAULT."""
+        if until not in ("seated", "tension", "stop"):
+            raise ValueError("until must be stop, tension or seated")
         duty = round(max(0.0, min(1.0, float(duty))), 3)
         if duty <= 0:
             raise ValueError("reel duty must be above 0")
-        return self.cmd("reel", duty=duty, max_n=max_n, until=until, **kw)
+        args: Dict[str, Any] = dict(duty=duty, until=until)
+        if max_n is not None:
+            args["max_n"] = max_n
+        if max_s is not None:
+            args["max_s"] = max_s
+        return self.cmd("reel", **args, **kw)
 
-    def jog(self, motor: str, direction: int, ms: int = 300, **kw) -> dict:
-        if motor not in ("wiper", "drum") or direction not in (1, -1):
-            raise ValueError("jog: motor wiper|drum, dir 1|-1")
-        return self.cmd("jog", motor=motor, dir=direction, ms=int(ms), **kw)
+    def tow(self, max_n: Optional[float] = None, duty: float = 1.0, **kw) -> dict:
+        """The tow: reel until tension. LIMIT {holding: true} and state HOLD at max_n (the worm holds the line)."""
+        return self.reel(duty, max_n=max_n, until="tension", **kw)
+
+    def retrieve(self, duty: float = 0.3, max_n: Optional[float] = None, max_s: Optional[float] = None, **kw) -> dict:
+        """Reel the dart home and into the carriage (needs the launcher at rest): SEATED, or FAULT DART_STUCK."""
+        return self.reel(duty, max_n=max_n, until="seated", max_s=max_s, **kw)
+
+    def jog(self, direction: int, ms: int = 300, **kw) -> dict:
+        """Deadman jog of the wiper: send it again before it ends to keep it running. 1 = FORWARD (draws the launch
+        carriage, stops short of the cock stop, refused when cocked), -1 = BACKWARD (winds the reel, stops at 10 N)."""
+        if direction not in (1, -1):
+            raise ValueError("jog: dir 1|-1")
+        return self.cmd("jog", dir=direction, ms=int(ms), **kw)
 
     def cal(self, what: str, **kw) -> dict: return self.cmd("cal", what=what, **kw)
     def set(self, key: str, val: Any, **kw) -> dict: return self.cmd("set", key=key, val=val, **kw)

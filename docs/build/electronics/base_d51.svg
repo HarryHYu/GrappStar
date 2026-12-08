@@ -211,7 +211,7 @@
 <polygon fill="none" stroke="black" points="981,-189.17 981,-214.17 1123,-214.17 1123,-189.17 981,-189.17"/>
 <text text-anchor="start" x="1006" y="-197.97" font-family="Liberation Sans" font-size="14.00">GPIO6 (R_EN)</text>
 <polygon fill="none" stroke="black" points="1123,-189.17 1123,-214.17 1271,-214.17 1271,-189.17 1123,-189.17"/>
-<text text-anchor="start" x="1134" y="-197.97" font-family="Liberation Sans" font-size="14.00">GPIO35 SW_INDEX</text>
+<text text-anchor="start" x="1134" y="-197.97" font-family="Liberation Sans" font-size="14.00">GPIO40 SW_INDEX</text>
 <polygon fill="none" stroke="black" points="981,-164.17 981,-189.17 1123,-189.17 1123,-164.17 981,-164.17"/>
 <text text-anchor="start" x="1007" y="-172.97" font-family="Liberation Sans" font-size="14.00">GPIO7 (L_EN)</text>
 <polygon fill="none" stroke="black" points="1123,-164.17 1123,-189.17 1271,-189.17 1271,-164.17 1123,-164.17"/>
@@ -335,7 +335,7 @@
 </g>
 <!-- esp&#45;&#45;swi -->
 <g id="edge23" class="edge">
-<title>esp:g35&#45;&#45;swi</title>
+<title>esp:g40&#45;&#45;swi</title>
 <path fill="none" stroke="#ffffff" stroke-width="2.4" d="M1272,-200.17C1274.74,-200.17 1328.36,-195.92 1379.62,-191.8"/>
 <path fill="none" stroke="#555555" stroke-width="2.4" d="M1272,-202.17C1274.9,-202.17 1328.52,-197.91 1379.78,-193.79"/>
 <path fill="none" stroke="#ffffff" stroke-width="2.4" d="M1272,-204.17C1275.06,-204.16 1328.68,-199.91 1379.94,-195.79"/>

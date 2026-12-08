@@ -635,7 +635,7 @@ version once it lands. What is fixed and what is not:
 
 | Item | Status |
 |---|---|
-| GPIO numbers (D51 section 7) | fixed: they are the D50 `pins.h` numbers carried over (RPWM 4, LPWM 5, R_EN 6, L_EN 7, IS 1, VBAT 2, SW_HOME 21, SW_SEATED 41, SW_INDEX 35). The D51 `pins.h` in progress on 8 Dec matched these exactly |
+| GPIO numbers (D51 section 7) | fixed: they are the D50 `pins.h` numbers carried over (RPWM 4, LPWM 5, R_EN 6, L_EN 7, IS 1, VBAT 2, SW_HOME 21, SW_SEATED 41, SW_INDEX 40). base-2.0.0 moved SW_INDEX from GPIO35 to GPIO40 on 8 Dec so it works on every DevKitC-1 module (GPIO35 to 37 are octal PSRAM on N8R8 / N16R8) |
 | Resistors, IS divider, battery divider, 10 k pull-downs | fixed (unchanged from D50, `firmware/base/WIRING.md` sections 2 and 4) |
 | Removed from the base | fixed: no MP1584 buck, no 2 A fuse, no DRV8833, no N20, no AS5600, no HX711, no SW_GAP, SW_RAIL_LOW, SW_ARM, drum-code or dog contacts |
 | Wire lengths | provisional: the D51 CAD (electronics bay position) is not final. Measure on the built frame |
@@ -661,7 +661,7 @@ version once it lands. What is fixed and what is not:
 
 | Part | Qty | Checks |
 |---|---|---|
-| ESP32-S3 DevKitC-1 | 1 | read the module can: **ESP32-S3-WROOM-1-N8** (or N8R2). An **N8R8 / N16R8** module uses GPIO35 for its octal PSRAM, so SW_INDEX on GPIO35 would not work: tell fw-base before wiring if yours says R8. USB socket type (MEASURE H5) |
+| ESP32-S3 DevKitC-1 | 1 | read the module can: **ESP32-S3-WROOM-1-N8** (or N8R2). Any variant works now (SW_INDEX is on GPIO40, which is free on N8, N8R2, N8R8 and N16R8). USB socket type (MEASURE H5) |
 | BTS7960 module (IBT-2) | 1 | header: RPWM, LPWM, R_EN, L_EN, R_IS, L_IS, VCC, GND; screws B+, B-, M+, M- |
 | 12 V wiper motor, rebuilt to 2 wires | 1 | red and black used; the green park wire is never wired (tape its end) |
 | XT60 lead #2 with 20 A fuse | 1 | built (10 A blew on wiper inrush; keep 20 A) |
@@ -688,7 +688,7 @@ the HX711 (D51 section 2).
 | 2 | `PIN_VBAT` | 100 k from B+ | battery (ADC1_CH1) | 22 k to GND |
 | 21 | `SW_HOME` | contact, other side GND | carriage on its front stop | internal pull-up, closed = LOW |
 | 41 | `SW_SEATED` | contact, other side GND | dart tail on the pusher | |
-| 35 | `SW_INDEX` | contact, other side GND | 6 lands per wiper turn (on the coupler cam, the contact block on the reel bracket) = the angle encoder | free only on N8 / N8R2 boards |
+| 40 | `SW_INDEX` | contact, other side GND | 6 lands per wiper turn (on the coupler cam, the contact block on the reel bracket) = the angle encoder | free on every DevKitC-1 variant (JTAG MTDO pin, used as a plain input) |
 | 3V3 | | BTS7960 VCC | logic | |
 | GND | | BTS7960 GND, perfboard GND bus, contact GND sides | common ground | |
 | USB (native port) | | Jetson USB-A | power and JSON lines | not the UART port |
@@ -719,7 +719,7 @@ provisional (the D51 electronics bay is not final): route along the frame, add 5
 | L6-2 | perfboard GPIO2 node (22 k to GND, optional 100 nF) | ESP32 GPIO2 | pink or red/white | 26 AWG | short | 12.6 V reads 2.27 V |
 | L4-1 | SW_HOME contact | ESP32 GPIO21 and GND | twisted pair | 26 AWG | measure (rail front stop to the bay) | one wire to the pin, one to GND |
 | L4-2 | SW_SEATED contact | ESP32 GPIO41 and GND | twisted pair | 26 AWG | measure | |
-| L4-3 | SW_INDEX contact | ESP32 GPIO35 and GND | twisted pair | 26 AWG | measure (coupler to the bay) | |
+| L4-3 | SW_INDEX contact | ESP32 GPIO40 and GND | twisted pair | 26 AWG | measure (coupler to the bay) | |
 | S1 | ESP32 USB port (native, marked USB) | Jetson USB-A | | USB data cable | | not the UART port |
 
 Gauges: 14 AWG carries the 18 A wiper stall; the signal wires carry milliamps.
@@ -736,7 +736,7 @@ Every step starts POWER OFF: the LiPo unplugged from the Y harness. The wiper mo
 on its shaft and a tape flag on the shaft for the bench steps (the base frame comes later).
 
 **B1. Parts check.** Meter each resistor on ohms and label it (10 k, 10 k, 1 k, 680 R, 100 k, 22 k). Read the ESP32
-module marking (section 5.2: N8 or N8R2 only for GPIO35). BTS7960 on beep: B+ to B- and M+ to M- no steady beep.
+module marking (section 5.2). BTS7960 on beep: B+ to B- and M+ to M- no steady beep.
 - Check: values within 5 percent; module N8 / N8R2.
 
 **B2. Flash the bare ESP32 (USB only).** Section 5.7. Check: the `HELLO` line and telemetry appear.
@@ -766,7 +766,7 @@ B10). Heat shrink the whole resistor, then run the long 26 AWG wire from its oth
 - Check (beep): each jumper end to end; 3V3 does NOT beep to GND (a chirp is fine); 3V3 does NOT beep to B+.
 
 **B8. POWER OFF. Contacts (L4-1 to L4-3).** Twisted pair to each printed contact: one wire to the screw, one to the nut
-(solder, or an M3 ring under the nut). At the ESP32: SW_HOME to GPIO21, SW_SEATED to GPIO41, SW_INDEX to GPIO35, the
+(solder, or an M3 ring under the nut). At the ESP32: SW_HOME to GPIO21, SW_SEATED to GPIO41, SW_INDEX to GPIO40, the
 three GND wires to one GND pin. Contacts not built yet: leave the pairs loose with their ends apart.
 - Check (beep): pin to its contact side; with the contact pressed closed, the GPIO beeps to GND; open, it does not.
 
@@ -843,7 +843,7 @@ Bench tests (commands as JSON lines, line ending Newline; `{"id":9,"cmd":"stop"}
 | Motor twitches while the ESP32 resets or flashes | 10 k pull-downs missing | B3 |
 | `amps` far off | onboard IS resistor not accounted for | B4, then W9 |
 | A contact always reads closed | wire pinched to the frame, or the GND side on the signal pin | beep the pair; check the pin is GPIO, the other is GND |
-| SW_INDEX never changes | N8R8 module (GPIO35 is PSRAM), or the cam lever not closing | read the module marking; adjust the contact |
+| SW_INDEX never changes | wired to the wrong pin (it must be GPIO40), or the cam lever not closing | read the module marking; adjust the contact |
 | Wiper current returns through USB (ESP32 resets on big loads) | B- screw loose | tighten B-, tug test; never run with B- off |
 
 ## 6. Rover side: Jetson, video receiver and networking
@@ -1037,7 +1037,7 @@ progress), `base/spec/D51.md`, the v35 cut list and run sheet. What this guide u
 | 16 | Base: `firmware/base/pins.h` and `WIRING.md` (committed) | still D50: AS5600 (8, 9), drum N20 DRV8833 (15, 16), 12 contacts, HX711 (17, 18), LPWM comment "aim"; D51 drops all of these. The uncommitted D51 `pins.h` in progress (base-2.0.0) matches D51 section 7 exactly | D51 section 7 (provisional until committed) |
 | 17 | `docs/build/SYSTEM_ELECTRICAL.md` and the build guide safety page | D50: MP1584 #2 at 9.0 V, 2 A fuse, DRV8833 #3, drum N20, AS5600, HX711, "never connect the DRV8833 VM to the LiPo, it runs from the 9.0 V buck" | D51: none of these on the base |
 | 18 | The task list for D51 electronics named "buck, AS5600, maybe HX711" | D51 section 2: "No longer needed: N20, DRV8833 #3, MP1584 #2, AS5600, HX711" | D51 |
-| 19 | GPIO35 for SW_INDEX | fine only on N8 / N8R2 modules; octal PSRAM modules (N8R8, N16R8) use GPIO35 to 37. The docs say "N8" without asking to check | check the module marking (5.2) |
+| 19 | GPIO35 for SW_INDEX | RESOLVED 8 Dec: base-2.0.0 moved SW_INDEX to GPIO40, free on every module variant (GPIO35 to 37 are octal PSRAM on N8R8 / N16R8) | none |
 | 20 | `firmware/dart/WIRING.md` vs base decision D9 | the dart wires 3V3 to the DRV8833 SLP; the base (D50) left SLP unwired because the Pololu board pulls it high. Both work; D51 has no DRV8833 on the base | dart as its WIRING.md (SLP meter check first) |
 | 21 | VTX supply | every doc feeds the Zeus nano VTX 5 V from the MP1584; no doc records its rated input | check the label before the first power (4.2) |
 | 22 | Jetson DC input and RC832 input | still open in MEASURE_LIST (D1, D2) | check before the first rover power-on |

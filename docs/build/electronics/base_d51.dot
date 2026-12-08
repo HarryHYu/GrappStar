@@ -43,7 +43,7 @@ graph base {
     <tr><td bgcolor="#eeeeee" colspan="2"><b>ESP32-S3 DevKitC-1-N8</b></td></tr>
     <tr><td port="g4">GPIO4 (RPWM)</td><td port="g21">GPIO21 SW_HOME</td></tr>
     <tr><td port="g5">GPIO5 (LPWM)</td><td port="g41">GPIO41 SW_SEATED</td></tr>
-    <tr><td port="g6">GPIO6 (R_EN)</td><td port="g35">GPIO35 SW_INDEX</td></tr>
+    <tr><td port="g6">GPIO6 (R_EN)</td><td port="g40">GPIO40 SW_INDEX</td></tr>
     <tr><td port="g7">GPIO7 (L_EN)</td><td port="gnd2">GND (contacts)</td></tr>
     <tr><td port="g1">GPIO1 (IS, ADC1)</td><td port="usb">port marked USB</td></tr>
     <tr><td port="g2">GPIO2 (VBAT, ADC1)</td><td> </td></tr>
@@ -85,7 +85,7 @@ graph base {
 
   esp:g21 -- swh [color="#ffffff:#555555:#ffffff", label="L4-1"];
   esp:g41 -- sws [color="#ffffff:#555555:#ffffff", label="L4-2"];
-  esp:g35 -- swi [color="#ffffff:#555555:#ffffff", label="L4-3"];
+  esp:g40 -- swi [color="#ffffff:#555555:#ffffff", label="L4-3"];
   esp:gnd2 -- swh [color="#222222", style=dotted, label="GND side"];
   esp:gnd2 -- sws [color="#222222", style=dotted];
   esp:gnd2 -- swi [color="#222222", style=dotted];

@@ -32,9 +32,9 @@ import threading
 import time
 import traceback
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from .comms.base import BaseDisconnected, BaseError, BaseTimeout
+from .comms.base import BaseDisconnected, BaseError, BaseTimeout, tow_cap_n
 from .comms.dart import DartError, DartRefused, remap_flightlog
 from .rover import OperatorRover, RoverDrive
 
@@ -45,7 +45,7 @@ SKIPPABLE = {"CHECK", "LANDING_ZONE"}
 DRAWN_STEPS = ("COCK", "FIRE")      # a failure here can leave the launcher drawn (D51: no de-cock, only a shot)
 DEFAULT_DRAG_N = 0.25            # ballistics table column for the vision priors (the D51 range comes from the physics)
 RAIL_DEG = 34.0                  # D51: fixed rail angle
-D51_RANGE_M = 4.24               # physics D51 at 34 deg with the 0.8 N spincast peel (base/out/d51/physics)
+D51_RANGE_M = 4.31               # physics D51g at 34 deg (base/out/d51/physics); only when the JSON is missing
 LOG_FREEZE_WAIT_S = 6.0          # API v4: the flight log freezes 3 s after the landing; wait at most this long
 # dart fault codes (firmware/dart/API.md, firmware v4.3 for the v34 dart) in plain words for the operator. v34 has no foot
 # and no kick leg: the kick channel drives the righting leg, so KICK_* are about that leg; FOOT_JAM and NO_GROUND are
@@ -120,6 +120,19 @@ def params_default_k(path: str = _PARAMS_PY) -> Optional[float]:
         return float(m.group(1)) if m else None
     except (OSError, ValueError):
         return None
+
+
+def params_tow_cap_m(path: str = _PARAMS_PY) -> Tuple[float, float]:
+    """D51g tension.tow_cap_m (n40, n50) from base/spec/params.py: the dart distances beyond which a 40 N and a 50 N tow
+    keep the carriage on its stop. Defaults 1.6 / 2.4 when params.py is not there."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            m = re.search(r"tow_cap_m\s*=\s*dict\(\s*n40\s*=\s*([0-9.]+)\s*,\s*n50\s*=\s*([0-9.]+)", f.read())
+        if m:
+            return float(m.group(1)), float(m.group(2))
+    except (OSError, ValueError):
+        pass
+    return 1.6, 2.4
 
 
 def k_is_factory(k, tension_cal: Optional[bool] = None, params_k: Optional[float] = None) -> bool:
@@ -1197,7 +1210,7 @@ class Mission:
         self.base_idle()
         line0 = self.tel().get("line_m") or 0.0
         m = self.base.event_mark()
-        self.go.tow(max_n=self.cfg.check_n, duty=self.cfg.reel_duty * 0.6)
+        self.go.tow(max_n=self.tow_max_n(self.cfg.check_n), duty=self.cfg.reel_duty * 0.6)
         try:
             e = self.wait_evt(("LIMIT", "SEATED"), 30.0, m)
         except BaseTimeout:
@@ -1243,6 +1256,20 @@ class Mission:
                 return True                        # cannot tell: fail closed (review 6 #3)
         return k_is_factory(k, params_k=params_default_k())
 
+    def tow_max_n(self, want: float) -> float:
+        """max_n for a pull: the wanted tension, at most 50 N, and at most the close-tow cap for the line out (D51g:
+        with the dart close the line's turn over the lip roller would push the carriage off its stop; the firmware
+        applies the same cap, this keeps the mission's numbers and log honest)."""
+        line = self.tel().get("line_m")
+        m40, m50 = params_tow_cap_m()
+        cap = tow_cap_n(line, m40, m50, self.cfg.rail_deg)
+        n = round(min(float(want), 50.0, cap), 1)
+        if n < float(want):
+            self.log.info(f"tow capped at {n} N (dart close: line out {line} m; 40 N needs the dart beyond {m40} m, "
+                          f"50 N beyond {m50} m)")
+            self.shot["tow_capped_n"] = n
+        return n
+
     def tow(self) -> None:
         # D51 has no load cell: tension_n is always the current estimate (also while it is shown in HOLD), so the
         # calibration is checked every time
@@ -1286,7 +1313,7 @@ class Mission:
                     m = self.base.event_mark()
                 try:
                     self.shot["towed"] = True        # the tow shortens the line by an amount the landing estimate does not know
-                    self.go.tow(max_n=min(self.cfg.tow_limit_n, 50.0), duty=self.cfg.reel_duty)
+                    self.go.tow(max_n=self.tow_max_n(self.cfg.tow_limit_n), duty=self.cfg.reel_duty)
                 except BaseError as be:
                     if be.err != "BUSY":
                         raise

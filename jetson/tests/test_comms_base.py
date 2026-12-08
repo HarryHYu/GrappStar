@@ -13,9 +13,9 @@ import time
 import pytest
 
 from grappstar.comms.base import BaseClient, BaseDisconnected, BaseError, BaseTimeout, pipe_pair, tel_seated, \
-    tel_carriage_home, TOW_LIMIT_MAX_N
+    tel_carriage_home, TOW_LIMIT_MAX_N, tow_cap_n
 from grappstar.comms.mock_base import MockBase, connected_pair, serve_pty, World, SW_KEYS, FW, COCK_STOP_DEG, \
-    RELEASE_DEG, FACTORY
+    RELEASE_DEG, FACTORY, TOW_CAP_M40, TOW_CAP_M50, RAIL_DEG
 
 SCALE = 20.0
 TEL_KEYS = ("state", "phase", "cock_deg", "wiper_deg", "rpm", "amps", "line_m", "tension_n", "sw", "fault", "vbat")
@@ -269,6 +269,27 @@ def test_reel_until_stop_limit_does_not_hold_and_tow_holds(pair):
     m = c.event_mark()
     c.tow(max_n=20)                                     # re-sent while holding at the limit: stays in HOLD
     assert c.wait_event("LIMIT", W(2), since=m)["why"] == "already at the limit"
+
+
+def test_close_tow_is_capped(pair):
+    """D51g (params tension.tow_cap_m): with the dart close, the line's turn over the lip roller would push the carriage
+    off its stop, so a tow or reel in is capped by the line out (40 N only beyond 1.6 m, 50 N beyond 2.4 m)."""
+    mb, c = pair
+    cap = lambda line: tow_cap_n(line, TOW_CAP_M40, TOW_CAP_M50, RAIL_DEG)
+    assert cap(TOW_CAP_M40 + 0.3) == pytest.approx(40, abs=0.5) and cap(TOW_CAP_M50 + 0.3) == pytest.approx(50, abs=0.5)
+    assert cap(None) < cap(0.8) < cap(1.5) < 40 and cap(6.0) == 50
+    shoot(mb, c)
+    with mb.lock:
+        mb.world.dart, mb.world.slack_m = "anchored", 0.1
+    c.set("line_m", 1.0)
+    assert c.get("tow_cap_n")["val"] == pytest.approx(cap(1.0), abs=0.11)
+    e = run(c, "tow", "LIMIT", 60, max_n=45)
+    # the cap follows line_m down while the slack comes in
+    assert e["capped"] is True and cap(0.8) <= e["max_n"] <= cap(1.0) + 0.1 and e["holding"] is True
+    c.stop()
+    c.set("line_m", 4.0)
+    e = run(c, "tow", "LIMIT", 60, max_n=45)
+    assert "capped" not in e and e["max_n"] == 45
 
 
 def test_retrieve_dart_stuck_over_the_approach_limit(pair):

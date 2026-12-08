@@ -52,6 +52,42 @@ TOW_LIMIT_MAX_N = 50.0  # tow cap at the dart (D51: the muzzle push on the carri
 # telemetry "sw": closed contacts only (absent = open), one-letter keys (PROTOCOL.md section 3)
 SW_KEYS = {"H": "SW_HOME", "S": "SW_SEATED", "I": "SW_INDEX"}
 SW_BY_NAME = {v: k for k, v in SW_KEYS.items()}
+LINE_IN_BASE_M = 0.3    # line inside the base (reel eye, rail, lip roller): dart distance = line_m minus this
+
+
+def tow_cap_n(line_m: Optional[float], m40: float = 1.6, m50: float = 2.4, rail_deg: float = 34.0,
+              max_n: float = TOW_LIMIT_MAX_N, line_in_base_m: float = LINE_IN_BASE_M) -> float:
+    """The close-tow cap at the dart (D51g, params tension.tow_cap_m), as the firmware computes it: the line's turn
+    over the lip roller pushes the carriage back by T (1 - cos(rail + atan(h / d))) for a dart at d metres. h and the
+    push limit F are fitted to the two params points (40 N at m40, 50 N at m50); the cap is F / (1 - cos(...)), at
+    most max_n. line_m unknown (None): the dart counts as at the lip (the lowest cap)."""
+    import math
+
+    def push(d: float, h: float) -> float:
+        return 1.0 - math.cos(math.radians(rail_deg) + math.atan(h / max(d, 0.01)))
+
+    def f(h: float) -> float:
+        return 40.0 * push(m40, h) - 50.0 * push(m50, h)
+    lo, hi = 0.001, None
+    if m40 > 0 and m50 > m40 and f(lo) < 0:
+        h = 0.05
+        while h <= 3.0 + 1e-9:
+            if f(h) >= 0:
+                hi = h
+                break
+            lo = h
+            h += 0.05
+    if hi is None:
+        hd, F = 0.0, 40.0 * push(m40, 0.0)
+    else:
+        for _ in range(60):
+            mid = 0.5 * (lo + hi)
+            lo, hi = (mid, hi) if f(mid) < 0 else (lo, mid)
+        hd = 0.5 * (lo + hi)
+        F = 40.0 * push(m40, hd)
+    d = max(0.0, float(line_m) - line_in_base_m) if line_m is not None else 0.0
+    p = push(d, hd)
+    return min(max_n, F / p) if p > 1e-4 else max_n
 
 
 def tel_contact(tel: Optional[dict], name: str) -> bool:

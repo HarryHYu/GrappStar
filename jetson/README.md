@@ -492,29 +492,33 @@ What is on the page (layout may differ a little from this list):
 
 - **Camera views**: rover camera and dart camera, live. Tap (or click) the rover view to mark a target, or press
   **Auto target**.
-- **Base panel**: link, state, mode, drum position, aim angle, current, battery, fault.
+- **Base panel**: state, launcher (REST or LOADED), shot phase, cock angle, line out, tension (the current estimate
+  while the reel winds or holds), current, battery, dart seated, fault.
 - **Dart panel**: link, phase (IDLE, ARMED, FLIGHT, LANDED, ANCHORING, ANCHORED, RELEASING, FAULT), battery.
 - **Mission panel**: current step, history, **Preflight**, **Start mission**, **Abort**, and the **prompt** box.
-  The mission stops and asks you before each big move. The confirmations, in order: **Base may move**, **Aim**,
-  **Cock**, **Fire** then **FIRE NOW** (two presses), and the landing verdict (**Anchor** or **Retrieve and
-  reshoot**). After "Base may move" the base is LIVE: drum shifts, aiming and small wiper turns happen between
-  prompts.
-- **Recover dart**: if a mission is aborted while the dart is still out, the Mission panel shows "The dart is still
-  out" with a **Recover dart** button. It releases if needed, wraps, reels the dart in, unwraps and goes back to
-  launch. Keep clear of the line.
-- **LAUNCHER LOADED** (red banner at the top): the spring is drawn. Hands off the rail. Press **Decock** in the
-  banner to unwind it before you touch the launcher.
-- **Target**: range and bearing of the clicked or auto found target, and the ballistic solution (pitch, flight time).
-  A typed range is measured from the ground point under the rail pivot (D29), not from the camera or the rover nose;
-  tapped targets get the camera offset added automatically.
+  The mission stops and asks you before each big move. The confirmations, in order: **Base may move**, **Rover in
+  place**, **Cock**, **Fire** then **FIRE NOW** (two presses), and the landing verdict (**Anchor** or **Retrieve and
+  reshoot**). After "Base may move" the base is LIVE: the cock, the take-up and reel turns happen between prompts.
+- **Recover dart**: if a mission is aborted while the dart is still out, or the launcher was left drawn, the Mission
+  panel shows a **Recover dart** button. It releases the dart if needed, offers a shot into a clear area for a drawn
+  launcher (the only way to empty it: there is no de-cock), and reels the dart home into the carriage. Keep clear of
+  the line.
+- **LAUNCHER LOADED** (red banner at the top): the spring is drawn. Hands off the rail. The base cannot de-cock: the
+  only way to empty it is a shot into a clear area at least 6 m long with the tether tied to the dart (Recover dart
+  offers it).
+- **Target**: range and bearing of the clicked or auto found target. The rail is fixed at 34 degrees, so the shot
+  always lands about the physics range (about 4.3 m, `base/out/d51/physics`): the page tells you how far to turn and
+  drive the rover so the target sits there. A typed range is measured from the ground point under the rail pivot
+  (D29), not from the camera or the rover nose; tapped targets get the camera offset added automatically.
 - **Results**: after a flight, the landing zone verdict (GO, NO_GO or UNSURE with reasons), the landing image, the
   aerial map built from the dart video, and the flight analysis.
-- **Manual**: jog the wiper and drum motors, dart keys, record on or off; **Unwrap** brings the drum back through the
-  wrap window to NEUTRAL with the take-up running (the way out when the drum stopped inside the window: there `mode`
-  and drum jogs are refused).
-- **STOP** (wiper off now) and **ESTOP** (wiper off and drum to neutral). Always visible at the top. Keyboard:
-  **Esc** is STOP from anywhere on the page (Space too, when you are not typing). Holding STOP for 1 s is ESTOP.
-  Know where they are before you press anything else.
+- **Manual**: **Cock**, **Retrieve**, **Clear fault**, **Recover dart**, record on or off; hold-to-run wiper jogs
+  (back = reel in, stops itself at 10 N; forward = draw, refused once cocked and stopped short of the cock stop); the
+  dart keys (1 ! pods, 2 @ righting leg, 3 # drills).
+- **Settings**: the tow limit at the dart (1 to 50 N) and the drag column for the vision priors.
+- **STOP** and **ESTOP** (both: the wiper off now). Always visible at the top. Keyboard: **Esc** is STOP from anywhere
+  on the page (Space too, when you are not typing). Holding STOP for 1 s is ESTOP. Know where they are before you
+  press anything else.
 
 Security note: the page needs no setup. The server puts a fresh session token into the page each time it
 starts, and every button press must carry it, so another web site cannot press buttons for you. After a server
@@ -523,49 +527,41 @@ password add `--token SOMEPASSWORD` to `serve` and open `http://<jetson>:8080/?t
 phone or laptop (it remembers it). This is plain HTTP, not encryption. STOP and ESTOP always work from the page,
 with or without a token.
 
-The mission steps, in order (the page highlights the current one):
+The mission steps, in order (the page highlights the current one; `base/spec/D51.md` section 6):
 
 | Step | What happens | You do |
 |---|---|---|
 | PREFLIGHT | links, faults, dart seated, battery, videos, a target set | fix what it lists, then Retry; then confirm "Base may move" |
-| LAUNCH_MODE | drum to LAUNCH (about 4 s per drum step) | |
-| AIM | pitch from the ballistics table; the page says how far to turn the rover | turn the rover, press Aim |
-| COCK | the base draws the spring (up to about 20 s) | confirm Cock |
+| AIM | the rail is fixed at 34 degrees; the page says how far to turn the rover and how far to drive it so the target is at the landing range | turn and place the rover, press Rover in place |
+| COCK | the base draws the spring to the cock stop (about 6 s), then the take-up winds the loose line in (about 6 s more) | confirm Cock |
 | ARM | the dart's landing detector is armed (it only records; you decide on anchoring) | |
 | FIRE | two confirmations, then the shot (FIRED, then the launcher RESET) | Fire, then FIRE NOW |
 | FLIGHT | waits for the dart to say LANDED (or the dart video to go still) | |
 | LANDING_ZONE | landing report, map, verdict; the base is told how much line is out | Anchor, or Retrieve and reshoot |
-| RAIL_LOW | if the rail is above 15 degrees, it is lowered to its minimum pitch before the tow (skipped on a reshoot) | |
-| BASE_NEUTRAL | launcher at rest, drum to NEUTRAL | |
-| WRAP | the capstan wraps go on while the line is still slack; the drum parks at WRAPPED (about 35 to 40 s, drum 8.1 deg/s) | |
 | ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills | if it reports warnings, choose Tow anyway or Release and reshoot; if it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
-| TIDY | slack wound onto the storage reel for a few seconds | |
-| FLY_IN | drum on to REEL: the capstan is now driven | |
-| CHECK | a gentle test pull must reach the check tension and hold it | |
-| TOW | reel to the tension limit and hold | drive the rover gently, then Take up slack or Rover free |
+| CHECK | a gentle test pull (15 N) must reach the check tension and hold it | |
+| TOW | reel to the tension limit and hold; with the dart close the base lowers the limit so the line's turn over the lip roller never lifts the carriage (40 N only beyond 1.6 m, 50 N beyond 2.4 m) | drive the rover gently, then Take up slack or Rover free |
 | RELEASE | base stops (the worm holds the line), then the dart unscrews and folds | |
-| RETRIEVE | capstan reels in until about 1.5 m is left | |
-| UNWRAP | capstan wraps come off, drum back to NEUTRAL | |
-| FINAL_APPROACH | the storage take-up pulls the last metre until the dart is seated (slow, about 0.058 m/s at duty 0.3) | |
-| LAUNCH_READY | drum back to LAUNCH for the next shot | Shoot again, or Abort to finish |
+| RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | |
 | DONE | mission over; the log folder is shown | |
 
-A NO GO verdict comes before the wrap: the dart is not anchored, so it comes home on the take-up alone.
+A NO GO verdict comes before the anchor: the dart is not anchored, so it comes straight home by RETRIEVE, and the
+next shot starts at AIM.
 
-If you abort after COCK and before FIRE, the spring stays drawn and the red **LAUNCHER LOADED** banner shows:
-press **Decock** (in the banner or the Manual section) before you touch the launcher.
+If you abort after COCK and before FIRE, the spring stays drawn and the red **LAUNCHER LOADED** banner shows. There is
+no de-cock: press **Recover dart** and fire into a clear area with the tether on, or Start a new mission.
 
 Dry mission in sim, step by step:
 
-1. Set the target first: tap it on the rover view, or press **Auto target**. Check the range and solution.
+1. Set the target first: tap it on the rover view, or press **Auto target**. Check the range and the advice.
 2. Press **Preflight**. Everything should go green (base link, dart link, cameras, target). If it lists a
    problem, fix it and press Preflight again.
-3. Press **Start mission**. Answer each prompt: Base may move, Aim, Cock, Fire, then FIRE NOW.
+3. Press **Start mission**. Answer each prompt: Base may move, Rover in place, Cock, Fire, then FIRE NOW.
 4. Watch the dart view: the simulated flight, impact and landing.
 5. Read the landing verdict and look at the map. Press Anchor (or Retrieve and reshoot).
-6. Follow the prompts through anchoring, tensioning, release and reeling in.
+6. Follow the prompts through anchoring, the check pull, the tow, release and the retrieve.
 7. Try **STOP** (or press Esc) and **ESTOP** in the middle of a second run and check the mission stops and says
-   why. If the dart is still out, press **Recover dart**. If the banner says LAUNCHER LOADED, press **Decock**.
+   why. If the dart is still out or the launcher is loaded, press **Recover dart**.
 8. Replay the recorded mission's vision:
 
    ```bash
@@ -582,31 +578,31 @@ Before the first real launch:
 - [ ] Steps 3 to 8 all worked. `python3 -m pytest` passes on the Jetson.
 - [ ] Clear area: nobody in front of the launcher or anywhere along the flight path or the line. Check behind the
       target too. Everyone knows the shout for stop.
-- [ ] Line attached at both ends (dart and reel) and laid so it cannot snag on the rover, feet or wires.
-- [ ] Tow limit set, and you know what it is. The rule: the dart's hand-pull holding force (TEST_PLAN stage 8 step 2)
-      minus 10 N, and 40 N for the first field tows until the wrap cup ring has been checked for wear (D46);
-      firmware cap 55 N at the dart. Set it in two places: the base
-      (`python3 -m grappstar base cmd '{"cmd": "set", "key": "limit_n", "val": 40}'`) and the Jetson (`settings.json` key `tow_limit`,
-      or `serve --tow-limit <N>`, or the page's "Tow limit N at the dart" field). The default 40 N is only a start.
+- [ ] Line tied to the dart tail and running from the reel eye through the carriage, laid so it cannot snag on the
+      rover, feet or wires.
+- [ ] Tow limit set, and you know what it is. The rule: the dart's hand-pull holding force (TEST_PLAN) minus 10 N;
+      firmware cap 50 N at the dart, and lower with the dart close (the base caps it by the line out). Set it in two
+      places: the base (`python3 -m grappstar base cmd '{"cmd": "set", "key": "limit_n", "val": 40}'`) and the Jetson
+      (`settings.json` key `tow_limit`, or `serve --tow-limit <N>`, or the page's "Tow limit N at the dart" field).
+      The default 40 N is only a start.
 - [ ] Know the stop rule (the same in every GrappStar document):
       1. ESTOP or the page's STOP button.
-      2. Pull lead #2's XT60 (motors off, the Jetson stays up).
+      2. Pull lead #2's XT60 (motor off, the Jetson stays up).
       3. The main battery.
-      Cutting power FREEZES a drawn spring and a taut line (the worm drives hold them); it does not release them.
-      Treat a cocked launcher and a loaded line as live until Decock and unwrap.
+      Cutting power FREEZES a drawn spring and a taut line (the worm and the backstop hold them); it does not release
+      them. Treat a cocked launcher and a loaded line as live. A drawn launcher is emptied only by a shot.
 - [ ] The base is live from the "Base may move" confirmation until DONE.
 - [ ] Battery charged (3S full is 12.6 V), 20 A fuse fitted. Battery unplugged while you check any wiring.
 - [ ] Antennas on the VTX and RC832 before power. Dart view clean on the page.
 - [ ] Dart status OK (`python3 -m grappstar dart status`), base ping OK, preflight all green.
 - [ ] Recording on, so you can replay it.
-- [ ] HARD PREREQUISITE before any tow: `free_a` and `k_n_per_a` calibrated (firmware/base/CALIBRATION.md steps (d)
-      free running current and (f) tension) and `limit_n` set. Reason: without a load cell the tension limit is estimated from the wiper current;
-      with factory constants a simulated tow reached 61 N against a 40 N limit. The mission refuses the TOW step
-      while `k_n_per_a` is still a firmware default (8, 17, 14.8 or 13.1) and there is no load cell.
-- [ ] Start with a short shot at low pitch.
-- [ ] Know the launcher's reachable range: it comes from `base/out/ballistics.json` (copied in at build time;
-      `python3 -m grappstar solve <range>` answers for one range). The page says "not reachable" for anything
-      outside it: move the rover instead.
+- [ ] HARD PREREQUISITE before any tow: `free_a` and the tension law calibrated with the luggage scale
+      (firmware/base/CALIBRATION.md (d) free running current and (f) tension) and `limit_n` set. Reason: there is
+      no load cell, the tension limit is estimated from the wiper current. The mission refuses the TOW step until the
+      base says the tension is calibrated (`get tension_cal`).
+- [ ] The take-up checked on the bench (CALIBRATION.md (e)): the line straight at the cock stop.
+- [ ] The landing range is fixed by the rail (about 4.3 m): place the rover, do not expect the launcher to reach a
+      far target.
 
 ## 10. Troubleshooting
 

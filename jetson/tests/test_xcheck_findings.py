@@ -137,6 +137,12 @@ def test_mock_refusals_match_basesim():
         res["after bad token"] = ans(c, "fire", token=tok)
         for k in ("fw", "params", "require_taut", "takeup_m", "takeup_n", "k_n_per_a", "limit_n", "cock_stop_deg"):
             res["get " + k] = c.cmd("get", key=k, check=False).get("val")
+        caps = []                                     # the close-tow cap at a few line_m (D51g), compared with a tolerance
+        for line in (0.6, 1.2, 1.9, 2.4, 3.5):
+            c.cmd("stop", check=False)
+            c.cmd("set", key="line_m", val=line, check=False)
+            caps.append(c.cmd("get", key="tow_cap_n", check=False).get("val"))
+        res["_caps"] = caps
         return res
 
     proc, real = start_basesim(binary, speed=speed)
@@ -156,6 +162,9 @@ def test_mock_refusals_match_basesim():
     finally:
         c.close()
         mb.stop()
+    caps_real, caps_mock = r_real.pop("_caps"), r_mock.pop("_caps")
+    assert all(isinstance(a, (int, float)) for a in caps_real)
+    assert caps_mock == pytest.approx(caps_real, abs=0.15), (caps_mock, caps_real)
     assert r_mock == r_real
     assert r_real["no dart cock"] == "NOT_SEATED" and r_real["COCKED jog +1"] == "WOULD_FIRE"
     assert r_real["seated retrieve events"] == ["SEATED"] and r_real["READY cock events"] == ["COCKED", "READY"]

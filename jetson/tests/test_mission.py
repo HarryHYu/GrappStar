@@ -356,3 +356,26 @@ def test_estop_is_not_followed_by_a_mission_stop(tmp_path):
         assert r.m.state == "ABORTED"
     finally:
         r.close()
+
+
+def test_tow_max_n_follows_the_close_tow_cap(tmp_path):
+    """D51g: the mission caps its check pull and tow rounds like the firmware (params tension.tow_cap_m), so its log
+    and numbers say what the base will really pull."""
+    from grappstar.comms.base import tow_cap_n
+    from grappstar.mission import Mission, params_tow_cap_m
+
+    class B:
+        tel = {"line_m": 1.0}
+    infos = []
+    log = type("L", (), {"info": lambda self, m, **k: infos.append(m), "warn": lambda *a, **k: None,
+                         "write": lambda *a, **k: None})()
+    m = Mission(B(), None, {}, None, log, analyse=lambda *a, **k: {})
+    m40, m50 = params_tow_cap_m()
+    assert (m40, m50) == (1.6, 2.4)
+    n = m.tow_max_n(40)
+    assert n == round(tow_cap_n(1.0, m40, m50, m.cfg.rail_deg), 1) < 40 and m.shot["tow_capped_n"] == n
+    assert any("capped" in i for i in infos)
+    B.tel = {"line_m": 4.8}
+    assert m.tow_max_n(40) == 40 and m.tow_max_n(60) == 50
+    B.tel = {"line_m": None}
+    assert m.tow_max_n(15) < 15                     # line unknown: the dart counts as at the lip

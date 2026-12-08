@@ -31,7 +31,7 @@ import threading
 import time
 from typing import Any, Callable, Dict, Optional
 
-from .base import MAX_LINE, PipeEnd, pipe_pair
+from .base import MAX_LINE, PipeEnd, pipe_pair, tow_cap_n
 
 FW = "base-2.0.0"
 
@@ -105,6 +105,9 @@ APPROACH_N = _p("P_D51_TENSION_APPROACH_N", 20.0)
 TAKEUP_N = _p("P_D51_TENSION_TAKEUP_N", 3.0)
 JOG_MAX_N = 10.0
 K_N_PER_A = _p("P_D51_TENSION_K_N_PER_A", 13.2)
+TOW_CAP_M40 = _p("P_D51_TENSION_TOW_CAP_M_N40", 1.6)   # D51g close-tow cap: 40 N only with the dart beyond this
+TOW_CAP_M50 = _p("P_D51_TENSION_TOW_CAP_M_N50", 2.4)   # ... 50 N beyond this
+RAIL_DEG = _p("P_D51_RAIL_DEG", 34.0)
 TENSION_OFFSET_N = _p("P_D51_TENSION_OFFSET_N", -1.5)
 TENSION_IGNORE_S = 0.08
 REEL_MIN_DUTY = 70 / 255.0
@@ -593,6 +596,8 @@ class MockBase:
             duty = REEL_MIN_DUTY if self.tension > 0.25 * o["max_n"] else o["duty"]
         else:
             duty = o["duty"]
+        if self.state != "RETRIEVE" and o["max_n"] > self.tow_cap():
+            o["max_n"], o["capped"] = self.tow_cap(), True       # the dart came closer: the cap follows line_m
         d = self._wiper(-1, duty, dt, load_a=self.tension / max(self.k_now(), 0.1))
         wound = d * ROTOR_RATIO / 360.0 * 2 * math.pi * r_pack(self.line_m)
         if self.line_known and self.world.dart != "seated":
@@ -609,9 +614,14 @@ class MockBase:
             self._end_motion()
             self.evt("ABORTED", what=what, why="timeout")
 
+    def tow_cap(self) -> float:
+        """The close-tow cap at the dart for the present line_m estimate (base_logic.h towCapN)."""
+        return tow_cap_n(self.line_est if self.line_known else None, TOW_CAP_M40, TOW_CAP_M50, RAIL_DEG, LIMIT_MAX_N)
+
     def _enter_limit(self, why: str, tow: bool) -> None:
+        extra = {"capped": True} if self.op.get("capped") else {}
         self.evt("LIMIT", tension_n=_n(self.tension, 1), max_n=_n(self.op.get("max_n", LIMIT_N), 1), why=why,
-                 holding=tow)
+                 **extra, holding=tow)
         self.hold_tow = tow
         self.state, self.op = ("HOLD", {"max_n": self.op.get("max_n", LIMIT_N)}) if tow else ("IDLE", {})
         self.rpm = self.amps = 0.0
@@ -874,12 +884,15 @@ class MockBase:
             ms = max_s if max_s is not None else approach_s(self.line_est if self.line_known else None, duty)
             self.state, self.op = "RETRIEVE", {"t": 0.0, "max_n": max_n, "approach_duty": duty, "max_s": ms}
             return None
+        capped = max_n > self.tow_cap()            # a close tow never lifts the carriage (D51g)
+        if capped:
+            max_n = self.tow_cap()
         if self.state == "HOLD" and until == "tension" and self.hold_tow and self.tension >= 0.95 * max_n:
-            self.op = {"max_n": max_n}
+            self.op = {"max_n": max_n, "capped": capped}
             self._enter_limit("already at the limit", True)
             return None
         self.state = "TOW" if until == "tension" else "REEL"
-        self.op = {"t": 0.0, "max_n": max_n, "duty": duty}
+        self.op = {"t": 0.0, "max_n": max_n, "duty": duty, "capped": capped}
         return None
 
     def _c_jog(self, m: dict, x: dict) -> Optional[str]:
@@ -991,6 +1004,8 @@ class MockBase:
             x["val"] = self.tension_cal
         elif k == "rail_deg":
             x["val"] = _n(_p("P_D51_RAIL_DEG", 34.0), 1)
+        elif k == "tow_cap_n":
+            x["val"] = _n(self.tow_cap(), 1)
         elif k == "k_now":
             x["val"] = _n(self.k_now(), 2)
         elif k == "line_m":

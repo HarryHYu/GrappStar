@@ -1,0 +1,58 @@
+// GrappStar rover side: power, dart video and networking. Run IDs = docs/build/SYSTEM_ELECTRICAL.md section 3 (D51: P4, P5, P6, L2, L3, L5 gone).
+// Render: python3 docs/build/make_electronics.py
+graph rover {
+  graph [rankdir=LR, splines=true, nodesep=0.15, ranksep=0.5, fontname="Liberation Sans", fontsize=20, bgcolor="white",
+         label="Rover side: power (solid), USB (thick grey), radio (dashed).\nBattery unplugged while you wire. Antennas on the RC832 and the dart VTX before power.",
+         labelloc=t, labeljust=l, pad=0.3];
+  node  [shape=plaintext, fontname="Liberation Sans", fontsize=14, fontcolor="black"];
+  edge  [fontname="Liberation Sans", fontsize=14, fontcolor="black", penwidth=2.4];
+
+  lipo [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#eeeeee"><b>Zeee 3S LiPo</b><br/>XT60, 9.9 to 12.6 V</td></tr></table>>];
+  y [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>XT60 Y harness</b></td></tr><tr><td port="o2">out to lead #2</td></tr><tr><td port="o1">out to lead #1</td></tr></table>>];
+  base [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td><b>Base station</b><br/>lead #2 (20 A)<br/>(section 5)</td></tr></table>>];
+  lead1 [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Lead #1</b><br/>10 A fuse, 18 AWG</td></tr><tr><td port="o">fused end</td></tr></table>>];
+  barrel [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td><b>Barrel plug 5.5 x 2.5 mm</b><br/>centre POSITIVE (meter it)</td></tr></table>>];
+  f1 [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td>1 A fuse<br/>at the tap</td></tr></table>>];
+  jet [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Jetson Orin Nano dev kit</b></td></tr>
+    <tr><td port="dc">DC jack</td></tr><tr><td port="usb1">USB-A</td></tr><tr><td port="usb2">USB-A</td></tr><tr><td port="usb3">USB-A</td></tr><tr><td port="usb4">USB-A (WiFi adapter, option B)</td></tr>
+    <tr><td port="wifi">built-in WiFi (wlP1p1s0)</td></tr><tr><td port="eth">Ethernet (option C)</td></tr></table>>];
+  rc [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>RC832</b> 5.8 GHz<br/>antennas on first</td></tr><tr><td port="pwr">power in (label: D1)</td></tr><tr><td port="av">AV out (yellow RCA)</td></tr><tr><td port="ant">antenna</td></tr></table>>];
+  cap [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td><b>DIGITNOW USB capture</b><br/>/dev/grappstar-dartcam</td></tr></table>>];
+  esp [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td><b>Base ESP32-S3 DevKitC-1</b><br/>port marked USB<br/>/dev/grappstar-base</td></tr></table>>];
+  kiyo [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td><b>Razer Kiyo X</b> (rover camera, optional)<br/>/dev/grappstar-rovercam</td></tr></table>>];
+  dart [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>KEDGE dart</b> (own cells)</td></tr>
+    <tr><td port="ap">WiFi AP KEDGE<br/>grappstar, 192.168.4.1</td></tr>
+    <tr><td port="vtx">VTX 5.8 GHz, 25 mW</td></tr></table>>];
+  op [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Operator</b> (port 8080)</td></tr>
+    <tr><td port="a">A: joins KEDGE</td></tr>
+    <tr><td port="b">B: Jetson hotspot</td></tr>
+    <tr><td port="c">C: travel router</td></tr></table>>];
+
+  {rank=same; lead1; base;}
+  {rank=same; barrel; f1;}
+  {rank=same; rc; jet;}
+  {rank=same; cap; esp; kiyo;}
+
+  lipo -- y [color="#d0312d:#222222", label="P1 14 AWG"];
+  y:o2 -- base [color="#d0312d:#222222", label="P2"];
+  y:o1 -- lead1 [color="#d0312d:#222222", label="lead #1"];
+  lead1:o -- barrel [color="#d0312d:#222222", label="P7 18 AWG"];
+  barrel -- jet:dc [color="#d0312d:#222222", label="P7"];
+  lead1:o -- f1 [color="#d0312d:#222222", label="P8 22 AWG"];
+  f1 -- rc:pwr [color="#d0312d:#222222", label="P8"];
+  rc:av -- cap [color="#d4b106", penwidth=3, label="S3 yellow RCA"];
+  cap -- jet:usb1 [color="#888888", penwidth=4, label="S2 USB"];
+  esp -- jet:usb2 [color="#888888", penwidth=4, label="S1 USB data"];
+  kiyo -- jet:usb3 [color="#888888", penwidth=4, label="S4 USB"];
+  dart:vtx -- rc:ant [color="#555555", style=dashed, label="5.8 GHz video"];
+  dart:ap -- jet:wifi [color="#1f5fd0", style=dashed, label="WiFi"];
+  op:a -- dart:ap [color="#1f5fd0", style=dashed, label="option A"];
+  op:b -- jet:usb4 [color="#1f5fd0", style=dashed, label="option B"];
+  op:c -- jet:eth [color="#1f5fd0", style=dashed, label="option C"];
+}

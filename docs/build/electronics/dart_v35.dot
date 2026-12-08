@@ -1,0 +1,164 @@
+// KEDGE v35 dart wiring (firmware v4.3 pin map). Wire numbers = kedge/pack_v35/wire_cut_list.csv.
+// C1 / C2 (capacitor leads) and the bench / charge leads are added by docs/build/ELECTRONICS_BUILD.md.
+// Render: python3 docs/build/make_electronics.py
+graph dart {
+  graph [rankdir=LR, splines=true, nodesep=0.12, ranksep=0.55, fontname="Liberation Sans", fontsize=20, bgcolor="white",
+         label="KEDGE v35 dart. Numbers = cut list wires (kedge/pack_v35/wire_cut_list.csv), line colour = wire colour.\nPower loop plug OUT while you wire. Pins = firmware v4.3 kedge_logic.h PINS.",
+         labelloc=t, labeljust=l, pad=0.3];
+  node  [shape=plaintext, fontname="Liberation Sans", fontsize=14, fontcolor="black"];
+  edge  [fontname="Liberation Sans", fontsize=14, fontcolor="black", penwidth=2.4];
+
+  cells [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>2 x 18350 cells (2S)</b></td></tr>
+    <tr><td port="spr">front spring B-</td></tr>
+    <tr><td port="bm">BM plate</td></tr>
+    <tr><td port="rp">rear plate B+</td></tr></table>>];
+
+  bms [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee" colspan="2"><b>OTOTEC 2S BMS</b></td></tr>
+    <tr><td port="bmi">B-</td><td port="pp">P+</td></tr>
+    <tr><td port="bmid">BM</td><td port="pm">P-</td></tr>
+    <tr><td port="bpl">B+</td><td> </td></tr></table>>];
+
+  chg [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Charge socket</b><br/>JST-XH 3, right flank</td></tr>
+    <tr><td port="p1">pin 1  B-</td></tr><tr><td port="p2">pin 2  BM</td></tr><tr><td port="p3">pin 3  B+</td></tr></table>>];
+
+  loop [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Power loop socket (ON)</b><br/>JST-XH 2-pin, left flank</td></tr>
+    <tr><td port="p1">pin 1</td></tr><tr><td port="p2">pin 2</td></tr></table>>];
+
+  ina [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee" colspan="2"><b>INA219</b> 0x40, R100</td></tr>
+    <tr><td port="vinp">VIN+</td><td port="vcc">VCC</td></tr>
+    <tr><td port="vinm">VIN-</td><td port="gnd">GND</td></tr>
+    <tr><td> </td><td port="sda">SDA</td></tr>
+    <tr><td> </td><td port="scl">SCL</td></tr></table>>];
+
+  mp [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee" colspan="2"><b>MP1584 BUCK 5V</b><br/>5.04 V, set first</td></tr>
+    <tr><td port="inp">IN+</td><td port="outp">OUT+</td></tr>
+    <tr><td port="inm">IN-</td><td port="outm">OUT-</td></tr></table>>];
+
+  diode [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td port="a">Schottky<br/>anode</td><td port="k">stripe<br/>to XIAO</td></tr></table>>];
+
+  cap [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>470 to 1000 uF</b>, 10 V+</td></tr>
+    <tr><td port="p">long leg +</td></tr><tr><td port="m">striped -</td></tr></table>>];
+
+  xiao [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee" colspan="2"><b>XIAO ESP32S3</b></td></tr>
+    <tr><td port="v5">5V</td><td port="d0">D0</td></tr>
+    <tr><td port="gnd">GND</td><td port="d1">D1</td></tr>
+    <tr><td port="v33">3V3</td><td port="d2">D2</td></tr>
+    <tr><td port="d4">D4 SDA</td><td port="d3">D3</td></tr>
+    <tr><td port="d5">D5 SCL</td><td port="d8">D8</td></tr>
+    <tr><td>D6, D7: empty</td><td port="d9">D9</td></tr>
+    <tr><td colspan="2">D10: empty (option)</td></tr></table>>];
+
+  bno [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>BNO085</b> 0x4A</td></tr>
+    <tr><td port="vin">VIN</td></tr><tr><td port="gnd">GND</td></tr><tr><td port="sda">SDA</td></tr><tr><td port="scl">SCL</td></tr></table>>];
+
+  drv1 [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee" colspan="2"><b>DRV#1</b> (left)</td></tr>
+    <tr><td port="vm">VM (VIN)</td><td port="ao1">AOUT1</td></tr>
+    <tr><td port="gnd">GND</td><td port="ao2">AOUT2</td></tr>
+    <tr><td port="slp">SLP</td><td port="bo1">BOUT1</td></tr>
+    <tr><td port="ai1">AIN1</td><td port="bo2">BOUT2</td></tr>
+    <tr><td port="ai2">AIN2</td><td>FLT: empty</td></tr>
+    <tr><td port="bi1">BIN1</td><td> </td></tr>
+    <tr><td port="bi2">BIN2</td><td> </td></tr></table>>];
+
+  drv2 [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee" colspan="2"><b>DRV#2</b> (right)</td></tr>
+    <tr><td port="vm">VM (VIN)</td><td port="ao1">AOUT1</td></tr>
+    <tr><td port="gnd">GND</td><td port="ao2">AOUT2</td></tr>
+    <tr><td port="slp">SLP</td><td>B side: empty</td></tr>
+    <tr><td port="ai1">AIN1</td><td> </td></tr>
+    <tr><td port="ai2">AIN2</td><td> </td></tr></table>>];
+
+  dep [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Deploy N20</b><br/>key 1: ANTICLOCKWISE<br/>seen from the left</td></tr>
+    <tr><td port="p">+ red</td></tr><tr><td port="m">- black</td></tr></table>>];
+  leg [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Leg N20</b><br/>key 2: CLOCKWISE<br/>seen from the left</td></tr>
+    <tr><td port="p">+ red</td></tr><tr><td port="m">- black</td></tr></table>>];
+  drr [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Drill RIGHT</b><br/>normal</td></tr>
+    <tr><td port="p">+ red</td></tr><tr><td port="m">- black</td></tr></table>>];
+  drl [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Drill LEFT</b><br/>SWAPPED</td></tr>
+    <tr><td port="m">- black</td></tr><tr><td port="p">+ red</td></tr></table>>];
+
+  vtx [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Zeus VTX</b><br/>antenna on first</td></tr>
+    <tr><td port="v5">5V in</td></tr><tr><td port="gnd">GND</td></tr><tr><td port="vid">video in</td></tr><tr><td port="ant">u.FL antenna</td></tr></table>>];
+  cam [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Caddx Ant</b></td></tr>
+    <tr><td port="p">+ red</td></tr><tr><td port="m">- black</td></tr><tr><td port="v">video yellow</td></tr></table>>];
+  ant [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td>u.FL antenna</td></tr></table>>];
+
+  {rank=same; cells; chg; loop;}
+  {rank=same; ina; mp;}
+  {rank=same; diode; cap; bno;}
+  {rank=same; drv1; drv2; vtx;}
+  {rank=same; dep; leg; drr; drl; cam; ant;}
+
+  // cells and BMS
+  cells:spr -- bms:bmi  [color="#222222", label="1"];
+  cells:bm  -- bms:bmid [color="#aaaaaa", label="2"];
+  cells:rp  -- bms:bpl  [color="#d0312d", label="3"];
+  bms:bmi  -- chg:p1 [color="#222222", label="4"];
+  bms:bmid -- chg:p2 [color="#aaaaaa", label="5"];
+  bms:bpl  -- chg:p3 [color="#d0312d", label="6"];
+  bms:pp   -- loop:p1 [color="#d0312d", label="7"];
+  // main rail and grounds
+  loop:p2 -- ina:vinp [color="#d0312d", label="8"];
+  ina:vinp:w -- mp:inp:w  [color="#d0312d", label="9"];
+  ina:vinm -- drv1:vm [color="#d0312d", label="10"];
+  drv1:vm  -- drv2:vm [color="#d0312d", label="11"];
+  bms:pm   -- mp:inm  [color="#222222", label="12"];
+  mp:inm   -- drv1:gnd [color="#222222", label="13"];
+  drv1:gnd -- drv2:gnd [color="#222222", label="14"];
+  // 5 V
+  mp:outp -- diode:a [color="#e58a1f", label="15"];
+  diode:k -- xiao:v5 [color="#e58a1f", label="15"];
+  mp:outm -- xiao:gnd [color="#222222", label="16"];
+  mp:outp -- vtx:v5  [color="#e58a1f", label="17"];
+  mp:outm -- vtx:gnd [color="#222222", label="18"];
+  mp:outp:e -- cap:p:w   [color="#e58a1f", label="C1"];
+  mp:outm:e -- cap:m:w   [color="#222222", label="C2"];
+  vtx:v5  -- cam:p   [color="#e58a1f", label="19"];
+  vtx:gnd -- cam:m   [color="#222222", label="20"];
+  cam:v   -- vtx:vid [color="#d4b106", label="21"];
+  vtx:ant -- ant     [color="#555555", style=dashed, label="click on"];
+  // logic power and I2C
+  xiao:v33 -- drv1:slp [color="#e07070", label="22"];
+  drv1:slp -- drv2:slp [color="#e07070", label="23"];
+  xiao:v33 -- ina:vcc  [color="#e07070", label="24"];
+  ina:vcc  -- bno:vin  [color="#e07070", label="25"];
+  xiao:gnd -- ina:gnd  [color="#222222", label="26"];
+  ina:gnd  -- bno:gnd  [color="#222222", label="27"];
+  xiao:d4  -- ina:sda  [color="#1f5fd0", label="28"];
+  ina:sda  -- bno:sda  [color="#1f5fd0", label="29"];
+  xiao:d5  -- ina:scl  [color="#1e9e48", label="30"];
+  ina:scl  -- bno:scl  [color="#1e9e48", label="31"];
+  // driver inputs
+  xiao:d0 -- drv1:ai1 [color="#8a3fd1", label="32"];
+  xiao:d1 -- drv1:ai2 [color="#888888", label="33"];
+  xiao:d2 -- drv1:bi1 [color="#8a3fd1", label="34"];
+  xiao:d3 -- drv1:bi2 [color="#888888", label="35"];
+  xiao:d8 -- drv2:ai1 [color="#8a3fd1", label="36"];
+  xiao:d9 -- drv2:ai2 [color="#888888", label="37"];
+  // motors
+  drv1:ao1 -- dep:p [color="#d0312d", label="38"];
+  drv1:ao2 -- dep:m [color="#222222", label="39"];
+  drv1:bo1 -- leg:p [color="#d0312d", label="40"];
+  drv1:bo2 -- leg:m [color="#222222", label="41"];
+  drv2:ao1 -- drr:p [color="#d0312d", label="42"];
+  drv2:ao2 -- drr:m [color="#222222", label="43"];
+  drv2:ao1 -- drl:m [color="#222222", label="44"];
+  drv2:ao2 -- drl:p [color="#d0312d", label="45"];
+}

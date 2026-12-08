@@ -1,0 +1,93 @@
+// GrappStar base station D51 MVP wiring (PROVISIONAL until firmware/base pins.h and WIRING.md are updated for D51).
+// GPIO numbers from base/spec/D51.md section 7 (the D50 pins.h numbers carried over). Wire IDs = docs/build/ELECTRONICS_BUILD.md section 5.
+// Render: python3 docs/build/make_electronics.py
+graph base {
+  graph [rankdir=LR, splines=true, nodesep=0.15, ranksep=0.55, fontname="Liberation Sans", fontsize=20, bgcolor="white",
+         label="Base D51 MVP (PROVISIONAL: GPIOs from base/spec/D51.md section 7).\nNo buck, DRV8833, N20, AS5600 or HX711 in D51. Battery unplugged while you wire.",
+         labelloc=t, labeljust=l, pad=0.3];
+  node  [shape=plaintext, fontname="Liberation Sans", fontsize=14, fontcolor="black"];
+  edge  [fontname="Liberation Sans", fontsize=14, fontcolor="black", penwidth=2.4];
+
+  lipo [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>3S LiPo</b><br/>9.9 to 12.6 V</td></tr>
+    <tr><td port="x">XT60</td></tr></table>>];
+  y [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Y harness</b><br/>legs under 10 cm</td></tr>
+    <tr><td port="in">male in</td></tr><tr><td port="o2">out: lead #2</td></tr><tr><td port="o1">out: lead #1</td></tr></table>>];
+  lead2 [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Lead #2</b><br/>20 A fuse<br/>(kill switch)</td></tr>
+    <tr><td port="p">+ red</td></tr><tr><td port="m">- black</td></tr></table>>];
+  rover [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td>rover side<br/>(section 6)</td></tr></table>>];
+
+  bts [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee" colspan="2"><b>BTS7960 module</b> (IBT-2)</td></tr>
+    <tr><td port="bp">B+ screw</td><td port="mp">M+ screw</td></tr>
+    <tr><td port="bm">B- screw</td><td port="mm">M- screw</td></tr>
+    <tr><td port="rpwm">RPWM</td><td port="ren">R_EN (10 k to GND)</td></tr>
+    <tr><td port="lpwm">LPWM</td><td port="len">L_EN (10 k to GND)</td></tr>
+    <tr><td port="ris">R_IS</td><td port="lis">L_IS</td></tr>
+    <tr><td port="vcc">VCC</td><td port="gnd">GND</td></tr></table>>];
+
+  wiper [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee"><b>Wiper motor</b><br/>green wire: taped off</td></tr>
+    <tr><td port="r">red</td></tr><tr><td port="b">black</td></tr></table>>];
+
+  pb [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee" colspan="2"><b>Perfboard</b> (by the ESP32)</td></tr>
+    <tr><td port="isin">IS in</td><td port="isout">1 k to the GPIO1 node</td></tr>
+    <tr><td colspan="2">GPIO1 node: 680 R + 1 uF to GND</td></tr>
+    <tr><td port="vbin">from the 100 k</td><td port="vbout">GPIO2 node: 22 k to GND</td></tr>
+    <tr><td port="gnd" colspan="2">GND bus</td></tr></table>>];
+
+  esp [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#eeeeee" colspan="2"><b>ESP32-S3 DevKitC-1-N8</b></td></tr>
+    <tr><td port="g4">GPIO4 (RPWM)</td><td port="g21">GPIO21 SW_HOME</td></tr>
+    <tr><td port="g5">GPIO5 (LPWM)</td><td port="g41">GPIO41 SW_SEATED</td></tr>
+    <tr><td port="g6">GPIO6 (R_EN)</td><td port="g35">GPIO35 SW_INDEX</td></tr>
+    <tr><td port="g7">GPIO7 (L_EN)</td><td port="gnd2">GND (contacts)</td></tr>
+    <tr><td port="g1">GPIO1 (IS, ADC1)</td><td port="usb">port marked USB</td></tr>
+    <tr><td port="g2">GPIO2 (VBAT, ADC1)</td><td> </td></tr>
+    <tr><td port="v33">3V3</td><td port="gnd">GND</td></tr></table>>];
+
+  swh [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td><b>SW_HOME</b></td></tr></table>>];
+  sws [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td><b>SW_SEATED</b></td></tr></table>>];
+  swi [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td><b>SW_INDEX</b> (6-bump cam)</td></tr></table>>];
+  jet [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="4"><tr><td><b>Jetson USB-A</b><br/>power + JSON lines</td></tr></table>>];
+
+  {rank=same; lipo;}
+  {rank=same; y;}
+  {rank=same; lead2; rover;}
+  {rank=same; bts; pb;}
+  {rank=same; esp;}
+  {rank=same; wiper; swh; sws; swi; jet;}
+
+  lipo:x -- y:in [color="#d0312d:#222222", label="P1"];
+  y:o2 -- lead2:p [color="#d0312d", label="P2 +"];
+  y:o2 -- lead2:m [color="#222222", label="P2 -"];
+  y:o1 -- rover [color="#d0312d:#222222", style=dashed, label="P7, P8"];
+  lead2:p -- bts:bp [color="#d0312d", label="P2 14 AWG"];
+  lead2:m -- bts:bm [color="#222222", label="P2 14 AWG"];
+  bts:mp -- wiper:r [color="#d0312d", label="P3 14 AWG"];
+  bts:mm -- wiper:b [color="#222222", label="P3 14 AWG"];
+
+  esp:g4 -- bts:rpwm [color="#8a3fd1", label="L1-1"];
+  esp:g5 -- bts:lpwm [color="#888888", label="L1-2"];
+  esp:g6 -- bts:ren  [color="#1f5fd0", label="L1-3"];
+  esp:g7 -- bts:len  [color="#1e9e48", label="L1-4"];
+  esp:v33 -- bts:vcc [color="#d0312d", label="L1-5 3V3"];
+  esp:gnd -- bts:gnd [color="#222222", label="L1-6 GND"];
+  bts:ris -- pb:isin [color="#d4b106", label="L1-7"];
+  bts:lis -- pb:isin [color="#d4b106", label="L1-7 (tied)"];
+  pb:isout -- esp:g1 [color="#d4b106", label="L1-8"];
+  bts:bp -- pb:vbin [color="#e07070", label="L6-1 (100 k at screw)"];
+  pb:vbout -- esp:g2 [color="#e07070", label="L6-2"];
+  pb:gnd -- esp:gnd [color="#222222", label="L1-9 GND"];
+
+  esp:g21 -- swh [color="#ffffff:#555555:#ffffff", label="L4-1"];
+  esp:g41 -- sws [color="#ffffff:#555555:#ffffff", label="L4-2"];
+  esp:g35 -- swi [color="#ffffff:#555555:#ffffff", label="L4-3"];
+  esp:gnd2 -- swh [color="#222222", style=dotted, label="GND side"];
+  esp:gnd2 -- sws [color="#222222", style=dotted];
+  esp:gnd2 -- swi [color="#222222", style=dotted];
+  esp:usb -- jet [color="#555555", penwidth=3, label="S1 USB"];
+}

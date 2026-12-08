@@ -12,6 +12,20 @@ import sys
 import zipfile
 
 ZIP = "grappstar_d51_print_pack.zip"
+HARDWARE = [
+    ("M3 x 4 x 5 heat-set insert", "36", "deck 16, motor plate 4, puck rim 8, electronics bay 8"),
+    ("M3 x 25 SHCS + washer + nyloc", "23", "deck to the rover plate (drill 3.4 mm)"),
+    ("M3 x 6 SHCS", "4", "SW_HOME, SW_SEATED and SW_INDEX contact screws, end cap on the spigot flat"),
+    ("M3 x 8 SHCS", "5", "drive ring to the sleeve flange 3, ESP32 clamp 2"),
+    ("M3 x 10 SHCS", "33", "motor leg 4, reel bracket 4, end block 4, yoke 2, contact lever roots 2, splice straps 8, pulley axles 3, bay lid 4, perfboard 2"),
+    ("M3 x 12 SHCS", "21", "leg bridge 2, puck rim 8, can stay 2, spool 3, cover 2, stop frame rear feet 4"),
+    ("M3 x 16 SHCS", "7", "stop frame front feet 4, strut lower plate 2, lip roller axle 1"),
+    ("M3 x 20 SHCS", "16", "rail flange pairs 8, stop spring draw screws 4, SW_INDEX block 2, strut pad 2"),
+    ("M3 nut", "11", "rail flanges 8, contacts 3"),
+    ("M3 nyloc", "1", "lip roller axle"),
+    ("M6 bolt and nut (motor bosses)", "3", "wiper on the puck (size per MEASURE A4 / A8)"),
+    ("Cable ties", "4", "can stay, wire strain relief"),
+]
 
 
 def main(argv=None):
@@ -49,6 +63,13 @@ def main(argv=None):
                      f"{t.get('time_h', 0):.1f} h, {t.get('plates', '?')} plates")
         L += ["", "Settings, supports and the part list: PRINT_SHEET.pdf. Build order: the D51 build sheet (guide.pdf)."]
         z.writestr("README.txt", "\n".join(L) + "\n")
+    # D51 hardware from the build steps (the model only carries some screws): appended to OUT/BOM.md once
+    bom = os.path.join(out, "BOM.md")
+    if os.path.exists(bom) and "## D51 hardware" not in open(bom).read():
+        with open(bom, "a") as fh:
+            fh.write("\n## D51 hardware (all in hand; counts from the build steps)\n\n| item | count | where |\n|---|---|---|\n")
+            for row in HARDWARE:
+                fh.write("| " + " | ".join(row) + " |\n")
     print(json.dumps(dict(zip=zf, by_material=by_mat, totals=rep.get("totals")), indent=1))
     return 0
 

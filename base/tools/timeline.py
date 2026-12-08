@@ -101,6 +101,9 @@ def state_at(P, t: float) -> dict:
              fired=False, wraps=0.0, phase=_phases(P)[-1][0])
     wiper = 0.0
     if custom and any(c[3] is not None for c in custom):
+        if _p(P, "BUILD", "") == "D51":                 # D51: no drum, no wraps, no modes (the direction picks the job)
+            for k in ("drum_deg", "mode", "wraps"):
+                S.pop(k, None)
         return _state_custom(S, custom, t)
     for name, dur, _ in _phases(P):
         u = (t - t0) / dur if dur else 1.0

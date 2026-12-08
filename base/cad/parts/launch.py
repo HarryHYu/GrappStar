@@ -1035,6 +1035,10 @@ def parts(P):
     notes = dict(rear="shoe track, walls, tether fork and two pulleys behind the rear end",
                  mid="shoe track, cheeks on the sleeve, big gear pin bosses, lever seats, SW_GAP bracket pilots",
                  front="shoe track end, spring anchor posts with straps, muzzle tie")
+    if _d51(P):
+        notes.update(rear="shoe track, walls, D36 fork with the top and bottom tether pulleys (inner-race bosses, M3 axles)",
+                     mid="shoe track, cheeks on the sleeve, big gear stub bosses (slot right, D hole left), lever seats, "
+                         "strut pilots (the old aim lug holes)")
     for k, sol in pcs.items():
         out.append(Part(f"launch_rail_{k}", sol, "PLA", joint="launch_rail", place=tf.I4,
                         print_tf=best_bed(sol), color=cols[k], notes=f"Rail {k} piece: {notes[k]}"))

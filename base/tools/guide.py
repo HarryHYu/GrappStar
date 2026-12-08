@@ -44,6 +44,27 @@ SAFETY = [
 ]
 
 
+D51_SUMMARY = [
+    "One 12 V wiper motor drives everything; nothing shifts. Its direction picks the job.",
+    "FORWARD (BTS7960 RPWM, GPIO4): sprag #1 in the 26T drive gear locks and turns the big gear. The rack draws the "
+    "carriage back 241 mm against two Century C-243 springs. The firmware stops at 395 wiper deg (COCKED); running on, "
+    "the big gear's cut last tooth lets go at 432.7 deg (the shot) and the gear runs on to rest at 553.8 deg.",
+    "BACKWARD (LPWM, GPIO5): sprag #1 freewheels and sprag #2, a backstop in the big gear hub on a fixed stub, holds "
+    "the big gear, so the carriage stays where it is. The spincast reel (gear 40T on the coupler's 50T gear, rotor "
+    "1.25 x the wiper) winds: its pickup pin comes out and wraps the line on the stationary spool. Every FORWARD run "
+    "pulls the pin back in, so at the shot the line peels off the spool front (about 0.8 N).",
+    "Stopped: the self-locking worm holds the cock and the tow. There is no de-cock: a cocked launcher is emptied by "
+    "firing it with the tether tied on.",
+    "Mission: cock, take-up (backward, winds the slack the cock made), fire, flight, anchor, tow (40 N default, cap 50 N "
+    "at the dart), release, reel in, final approach until SW_SEATED, cock again. The rail is fixed at 34 deg by one "
+    "strut: about 4.2 m with a 0.8 N peel.",
+    "Line: spool, eye, turn pulley, under the rail, round the back of the bottom pulley, over the top pulley, along the "
+    "rail through the pusher to the dart's tail tie. Contacts: SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 "
+    "(6 per wiper turn).",
+    "Full spec: base/spec/D51.md. Decisions D51 to D51f in base/spec/DECISIONS.md.",
+]
+
+
 def step_image(out, n):
     sd = os.path.join(out, "shots")
     for nm in (f"step_{n}.png", f"step_{n:02d}.png", f"assembly_step{n:02d}.png"):
@@ -178,9 +199,15 @@ def run(out, only=None, title=None, pack_dir=None, log=print) -> str:
                   "nobody within 1 m beside the rail while it is cocked, and check both spring hooks every session."
                   for x in SAFETY]
     S += [Pp("- " + s) for s in safety]
-    # first print: the day-one risk coupons (base/pack/coupons/COUPON_TEST.md, written by tools.risk_coupon)
-    S.append(Pp("2. First print: test coupons", "H2"))
-    S += coupon_story(Pp, only)
+    d51 = getattr(P, "BUILD", "") == "D51"
+    if d51:                                        # D51 build sheet: the machine in one page instead of the D50 coupons
+        S.append(Pp("2. The D51 base in one page", "H2"))
+        for t in D51_SUMMARY:
+            S.append(Pp(t))
+    else:
+        # first print: the day-one risk coupons (base/pack/coupons/COUPON_TEST.md, written by tools.risk_coupon)
+        S.append(Pp("2. First print: test coupons", "H2"))
+        S += coupon_story(Pp, only)
     # parts list
     S.append(Pp("3. Parts list", "H2"))
     S.append(Pp("Printed parts", "H3"))
@@ -200,9 +227,13 @@ def run(out, only=None, title=None, pack_dir=None, log=print) -> str:
     S.append(Pp("4. Print list", "H2"))
     if pr:
         S.append(Pp(f"{len(pr['parts'])} printed parts on {len(pr['plates'])} plates. The 3MF plates and STL files are in the print pack."))
-        rows = [["part", "material", "qty", "print size mm", "supports"]]
-        rows += [[r["name"], r["material"], r["qty"], " x ".join(f"{d:.0f}" for d in r["dims"]), r["supports"]] for r in pr["parts"]]
-        S.append(tbl(rows, [45, 20, 10, 32, 75]))
+        if d51:
+            S.append(Pp("; ".join(f"{m}: {t['count']} objects on {t['plates']} plates, about {t['mass_g']:.0f} g, "
+                                  f"{t['time_h']:.1f} h" for m, t in (pr.get("totals") or {}).items()) + "."))
+        else:
+            rows = [["part", "material", "qty", "print size mm", "supports"]]
+            rows += [[r["name"], r["material"], r["qty"], " x ".join(f"{d:.0f}" for d in r["dims"]), r["supports"]] for r in pr["parts"]]
+            S.append(tbl(rows, [45, 20, 10, 32, 75]))
         S.append(Spacer(1, 3))
         for pl in pr["plates"]:
             S.append(Pp(f"{pl['file']}: {', '.join(pl['objects'])}."))

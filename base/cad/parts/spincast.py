@@ -116,13 +116,13 @@ def _ang(psi_deg, r, y):
 # ------------------------------------------------------------------------------------------------ reel solids (reel frame)
 def gear_solid(P):
     """Reel gear m1.5 z40 face 8 (local z 0..8 = world y 40..48), D bore on the 8 mm stub (0.5 mm filed flat at x 3.5),
-    hub collar to y 49 on the 608 inner race, radial M3 set screw onto the flat."""
+    hub collar to y 49 on the 608 inner race. No set screw: the flat drives, and the stub is captive between the gear
+    (its flat ends in a shoulder at y 48.5) and the rotor (shoulder at y 90.5); a drop of CA on each flat stops rattle."""
     from cad.lib import gears
     n = N(P)
     face = n["gy"][1] - n["gy"][0]
     gr = gears.spur_gear(n["m"], n["z_gear"], face) + prim.cyl(6.0, 1.0, z=face - 0.01)
-    gr = gr - (prim.cyl(4.05, face + 4, z=-1) - prim.box(3.5, 10, -10, 10, -2, face + 4))
-    gr = gr - prim.place(prim.cyl(1.25, 30.0), tf.mul(tf.T(3.0, 0, face / 2), tf.Ry(90)))
+    gr = gr - (prim.cyl(4.05, face + 4, z=-1) - prim.box(3.5, 10, -10, 10, -2, face + 0.5))   # D bore, round past y 48.5
     return gr
 
 
@@ -162,7 +162,7 @@ def spool_solid(P):
 
 
 def rotor_solid(P):
-    """Spincast rotor (GS rotor_solid): face, skirt over the spool front flange, hub with the D bore (set screw onto
+    """Spincast rotor (GS rotor_solid): face, skirt over the spool front flange, hub with the D bore (on
     the stub flat), rounded face edge and skirt lip (the line runs over them), radial pin guide at psi 0."""
     from manifold3d import Manifold
     n = N(P)
@@ -178,7 +178,6 @@ def rotor_solid(P):
     r = r - (cylY(R + 2.0, yf - 20.1, yf - 18.75) - lip)
     r = r - (cylX(2.6, R - 4.0, R + 1.0, y=n["pin_y"], z=0.0)
              - box(R - 5.0, R + 2.0, n["pin_y"] - 3.0, n["pin_y"] + 3.0, -3.0, -2.15))  # pin guide with a flat (pin cannot turn)
-    r = r - prim.place(prim.cyl(1.25, 12.0), tf.mul(tf.T(0, yf - 3.0, 0), tf.Ry(90)))   # radial M3 set screw (x)
     return r
 
 
@@ -448,10 +447,10 @@ def parts(P):
     gr = gear_solid(P)
     out.append(Part("spincast_gear", gr, "PPA-CF", joint="spincast_rotor", place=tf.mul(tf.T(0, n["gy"][0], 0), tf.Rx(-90)),
                     print_tf=_bed(gr, tf.I4), color="#d97a00",
-                    notes="Reel gear m1.5 40T face 8 on the stub (D bore, M3 set screw on the filed flat): meshes the coupler's "
+                    notes="Reel gear m1.5 40T face 8 on the stub (D bore on the filed flat, a drop of CA): meshes the coupler's "
                           "50T bus gear, rotor 1.25 x wiper both ways"))
     out.append(Part("spincast_stub", stub_solid(P), "steel", joint="spincast_rotor", color="#8a8f94",
-                    bought_ref="8 mm steel rod, 59 long, two 0.5 mm filed flats (gear end, rotor end)",
+                    bought_ref="8 mm steel rod, 57 long, two 0.5 mm flats filed from the ends (gear end 9.5 long, rotor end 5.5 long)",
                     notes="Reel stub shaft: 608 in the bracket, plain bushing in the stationary spool, gear and rotor on its flats"))
     out.append(Part("spincast_brg", brg608_solid(P), "bought", place=RT, color="#777c84", bought_ref="608ZZ 8x22x7",
                     notes="Reel stub bearing, pressed in the bracket boss"))
@@ -461,8 +460,8 @@ def parts(P):
                           "3 x M3 x 12 from the bracket back; the stub runs in its bore"))
     ro = rotor_solid(P)
     out.append(Part("spincast_rotor", ro, "PPA-CF", joint="spincast_rotor", print_tf=_bed(ro, tf.Rx(-90)), color="#9b88ff",
-                    infill=1.0, notes="Spincast rotor (Harry's GS design): skirt over the spool front, pickup pin guide, D bore "
-                                      "and M3 set screw on the stub flat; prints face down"))
+                    infill=1.0, notes="Spincast rotor (the ground-station design): skirt over the spool front, pickup pin guide, D bore "
+                                      "on the stub flat (a drop of CA), captive between the spool boss and the cover; prints face down"))
     pn = pin_solid(P)
     out.append(Part("spincast_pin", pn, "PPA-CF", joint="spincast_pin", print_tf=_bed(pn), color="#ff4060", infill=1.0,
                     notes="Pickup pin: slides in the rotor skirt; OUT (3 mm proud) when the rotor winds, IN when it unwinds, "
@@ -661,7 +660,7 @@ def steps(P):
                   "orientation from the print sheet; 0.2 mm layers, 4 walls on loaded parts; the stop springs, the rotor and "
                   "the pin at 100 percent infill; the shear pin lies down (D44: print 6, break 3 on a torque arm first). "
                   "Bought, all in hand: wiper motor, 2 x CSK20PP, 2 x Century C-243 springs, 1 x 608ZZ, 4 x 693ZZ, 8 mm "
-                  "steel rod (2 anchor pins, 2 yoke pegs 20 long, reel stub 59 long with two 0.5 mm filed flats), M3 screws, "
+                  "steel rod (2 anchor pins, 2 yoke pegs 20 long, reel stub 57 long with two 0.5 mm flats filed from the ends), M3 screws, "
                   "nuts and heat-set inserts, Dyneema 1 mm.", parts=[]),
         dict(stage=101, title="Heat-set inserts",
              text="Insert tip, about 220 C for PLA, 280 C for the PPA-CF puck. Press every M3 x 4 x 5 insert flush: the "
@@ -693,15 +692,15 @@ def steps(P):
         dict(stage=122, title="Reel gear and stub shaft",
              text="Hold the reel gear behind the bracket, in mesh with the coupler's 50T gear, collar toward the bearing. "
                   "Push the 8 mm stub (flats at both ends) from the front through the 608 into the gear's D bore, flat to "
-                  "flat, until the gear collar touches the bearing's inner race. Tighten the gear's M3 set screw on the "
-                  "flat (a drop of threadlock). Turn the wiper shaft by hand: the reel gear turns without binding.",
+                  "flat, until the gear collar touches the bearing's inner race. A drop of CA on the gear "
+                  "flat first. Turn the wiper shaft by hand: the reel gear turns without binding.",
              parts=["spincast_gear", "spincast_stub"]),
         dict(stage=123, title="Spool, drag disc, pin and rotor",
              text="Slide the spool over the stub until its rear flange sits on the bracket; 3 x M3 x 12 from the bracket "
                   "back into the flange. Push the drag disc onto the spool's front boss (the three printed fingers grip it: "
                   "it must turn by hand with a light drag). Put the pickup pin into the rotor's radial hole, peg toward the "
                   "spool, then slide the rotor onto the stub so the peg drops into the disc's curved slot; rotor flat to "
-                  "the stub flat, M3 set screw (threadlock). Turn the rotor forward (wind sense, as a BACKWARD wiper run "
+                  "the stub flat (a drop of CA). Turn the rotor forward (wind sense, as a BACKWARD wiper run "
                   "turns it): the pin comes out 3 mm; turn it back: the pin goes in flush.",
              parts=["spincast_spool", "spincast_drag", "spincast_pin", "spincast_rotor"]),
         dict(stage=124, title="Cover and turn pulley",

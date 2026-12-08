@@ -2,8 +2,9 @@
 
 A rover fires an anchor dart (KEDGE) on a Dyneema tether. The dart films its flight and landing from a nose camera,
 screws itself into the ground, and the rover winches itself out against it. Then the dart lets go and is reeled home.
-One 12 V wiper motor runs the whole base station (launch, aim and reel); a small N20 selector drum swaps which system
-it drives, in a fixed physical order: LAUNCH, NEUTRAL, WRAP, REEL.
+Current base: D51 MVP (8 Dec 2026). One 12 V wiper motor; its direction picks the job: FORWARD cocks and fires, BACKWARD
+reels with a spincast reel. The rail is fixed at 34 deg. The D50 base (selector drum, aim, capstan reel unit) is
+archived on branch archive/d50-final and stays below for reference.
 
 Online: base station site https://claude.ai/artifact/5DbSKfyVkJ5iwBb2X2DQ4j (mission sim, assembly steps, measure
 list, datasheet). Dart viewer https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f.
@@ -22,6 +23,24 @@ list, datasheet). Dart viewer https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f.
 4. **`docs/build/SYSTEM_ELECTRICAL.md`**: the whole rover electrical system and the first power-on sequence.
 5. **Try the whole mission on any PC first**: `cd jetson && python3 -m grappstar serve --sim`, then open
    http://localhost:8080: the operator page runs every step against the simulated base, dart and cameras.
+
+## D51 MVP (8 Dec 2026): fire and reel, one motor, direction picks the job
+
+| Area | State |
+|---|---|
+| Spec | `base/spec/D51.md` (mechanism, states, switches, trips), DECISIONS D51 to D51f, BASE_SPEC section 15, params `D51` block (build with `GRAPPSTAR_BUILD=D51`) |
+| Mechanism | FORWARD: D50 launch drive kept (sprag #1, two-layer big gear, rack, 2 Century C-243 springs, flexure stops); cock to 395 wiper deg, release 432.7, rest 553.8. BACKWARD: Harry's spincast reel geared 50T/40T to the coupler (rotor 1.25 x wiper, pickup pin in on forward runs, out when winding); sprag #2 is the big gear backstop so reeling never de-cocks (a take-up winds the cock slack before the shot; no de-cock). Rail fixed at 34 deg by one strut |
+| Parts | 55 printed (41 PLA, 14 PPA-CF; D50: 197), two deck tiles. Bought, all in hand: wiper, 2 x CSK20PP, 1 x 608ZZ, 4 x 693ZZ, 2 springs, 8 mm rod, ESP32-S3 DevKitC-1, BTS7960 (no N20, DRV8833, MP1584, AS5600, HX711) |
+| Checks | exact-mesh audit over the whole D51 mission (cock, take-up, fire, flight, tow, reel in, approach, re-cock): CLEAN (106 parts, 18605 states); whole-assembly tether check; launcher_fit: KEDGE v35 FITS (346 states, no overlap) |
+| Physics | 4.24 m at 34 deg with a 0.8 N spincast peel (4.84 m at 0.5 N), v35 249.6 g at 7.54 m/s; cock about 2.9 N m (4.7 A), 40 N tow about 4.5 A; tension law T = 13.2 x (25.5 / r_pack) x (I - I_free) - 1.5 (`base/out/d51/physics`) |
+| Print pack | `base/out/d51/pack`: PLA 7 plates, about 2.26 kg, 62 h; PPA-CF 3 plates, about 0.80 kg, 36 h; `grappstar_d51_print_pack.zip` (STL by material, 3MF plates, print sheet) |
+| Pages | `base/out/d51/sim.html` (mission sim), `base/out/d51/assembly.html` (22 build steps), `base/out/d51/guide.pdf` (build sheet), `base/out/d51/BOM.md` |
+| Firmware | base-2.0.0 (fw-base) follows D51: SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40, RPWM 4 = FORWARD, LPWM 5 = BACKWARD |
+
+Open D51 items: the printed cover eye carries the bent line in tow (first tows 40 N and short, check it for heat and
+wear); the drag disc's printed fingers set the pickup-pin drag (bench check G16); the real peel force decides the
+range (G15); four 693ZZ needed (count left after the dart, C20); no spring guard (D51c: operator rules); a cocked
+launcher can only be emptied by firing; the wiper is still unmeasured (A1 to A8).
 
 ## D50 update (6 Nov 2026): reel unit on the deck behind the launcher
 
@@ -87,6 +106,9 @@ second pair of springs, but the drive train is not rated for them in v1 (decisio
 ## Rebuild
 
 - Tests: `scripts/check_all.sh` (`--full` also runs the base CAD pipeline).
+- D51 base pipeline: `cd base && JOBS=3 AUDIT_ARGS="--global-refine" bash run_all.sh d51` (assembly, audit, renders,
+  sim, steps, pack, BOM, print pack zip, tether check, build sheet, STEP); D51 physics: `cd base/physics &&
+  GRAPPSTAR_BUILD=D51 ../../kedge/.venv/bin/python d51.py`.
 - Base CAD pipeline: `cd base && bash run_all.sh base` (assembly, audit, renders, sim, steps, pack; it stops on a NOT CLEAN audit unless run with `FORCE=1`). The audit lists the CAD open items above, so a rebuild needs `FORCE=1`; then check that `base/out/base/audit.txt` lists nothing new.
 - Physics: `sh base/physics/run_all.sh` (every model, the ballistics table `base/out/ballistics.json` for the Jetson, SUMMARY, tests).
 - Build guide: `kedge/.venv/bin/python docs/build/make_guide.py` (needs reportlab and pypdf: `kedge/requirements.txt`).

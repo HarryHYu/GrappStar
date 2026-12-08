@@ -198,7 +198,7 @@ MECHS_D51 = [
          drive="Reel gear 40T on the coupler's 50T gear: rotor 1.25 x wiper, opposite sense, both directions.",
          when="take-up after the cock, tow, reel in, the final approach.",
          how="A friction drag disc with a spiral slot moves the pin OUT when the rotor winds and IN when it unwinds, so "
-             "every FORWARD run retracts it before the shot (Harry's ground-station reel). The worm holds the tow.",
+             "every FORWARD run retracts it before the shot (the ground-station reel). The worm holds the tow.",
          note="The turn pulley sends the line from the reel axis into the rail plane."),
     dict(key="rail", title="Rail, fixed at 34 deg", phase="flight",
          parts=["launch_rail_*", "launch_end_block", "launch_strut", "launch_pulley_*", "launch_muzzle_*", "launch_line_*",

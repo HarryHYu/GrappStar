@@ -1,0 +1,45 @@
+// GrappStar mission (grappstar/mission.py, Mission._sequence), D50 base. Rendered to PNG by jetson/docs/make_pdf.py
+digraph mission {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=12, nodesep=0.3, ranksep=0.28, newrank=true,
+         label="Mission steps (mission.py, D50 base). Bold = operator confirmation.\nAny failed step asks: Retry, Skip (only CHECK, LANDING_ZONE, TIDY, COCK) or Abort.\n", labelloc=t];
+  node  [shape=box, fontname="Liberation Sans", fontsize=10, color=black, fontcolor=black, width=2.6, height=0.32, margin="0.08,0.03"];
+  edge  [color=black, arrowsize=0.6, fontname="Liberation Sans", fontsize=8, fontcolor=black];
+
+  PREFLIGHT    [style=bold, label="PREFLIGHT\nlinks, faults, seated, batteries, target\n[Base may move]"];
+  LAUNCH_MODE  [label="LAUNCH_MODE\ndrum to LAUNCH"];
+  AIM          [style=bold, label="AIM\npitch from ballistics, turn the rover\n[Aim]"];
+  COCK         [style=bold, label="COCK\nspring drawn  [Cock]"];
+  ARM          [label="ARM\ndart landing detector (log only),\nrecording on"];
+  FIRE         [style=bold, label="FIRE\n[Fire] then [FIRE NOW]: arm token, fire"];
+  FLIGHT       [label="FLIGHT\ndart LANDED, line still or video still"];
+  LZ           [style=bold, label="LANDING_ZONE\nflight log, analysis, verdict, map,\nset line_m  [Anchor / Retrieve and reshoot]"];
+  RAIL_LOW     [label="RAIL_LOW\nrail to minimum pitch if above 15 deg"];
+  BN           [label="BASE_NEUTRAL\nlauncher RESET, drum to NEUTRAL"];
+  WRAP         [label="WRAP\ncapstan wraps on, park at WRAPPED"];
+  ANCHOR       [label="ANCHOR\ndart /auto (rights itself, drills in)"];
+  TIDY         [label="TIDY\nslack onto the storage reel"];
+  FLY_IN       [label="FLY_IN\ndrum to REEL (capstan driven)"];
+  CHECK        [label="CHECK\ntest pull to check_n, hold"];
+  TOW          [style=bold, label="TOW\nreel to tow limit, hold, rover drives\n[Take up slack / Rover free]"];
+  RELEASE      [label="RELEASE\nbase stop, dart /release"];
+  RETRIEVE     [label="RETRIEVE\ncapstan reel-in to about 1.5 m"];
+  UNWRAP       [label="UNWRAP\nwraps off, drum to NEUTRAL"];
+  FINAL        [label="FINAL_APPROACH\ntake-up until SW_SEATED"];
+  READY        [label="LAUNCH_READY\ndrum to LAUNCH"];
+  DONE         [shape=box, style=rounded, label="DONE"];
+
+  subgraph cluster_reshoot { label="reshoot()  (NO GO, failed anchor)"; color=black; fontname="Liberation Sans"; style=dashed;
+    RS [label="RELEASE if anchored\nbring_home(): RETRIEVE and UNWRAP\nif wrapped, then FINAL_APPROACH"];
+    RS2 [style=bold, label="[Shoot again]\n(max 3 reshoots)"];
+  }
+
+  PREFLIGHT -> LAUNCH_MODE -> AIM -> COCK -> ARM -> FIRE -> FLIGHT -> LZ;
+  LZ -> RAIL_LOW [label="Anchor"];
+  RAIL_LOW -> BN -> WRAP -> ANCHOR -> TIDY -> FLY_IN -> CHECK -> TOW -> RELEASE -> RETRIEVE -> UNWRAP -> FINAL -> READY -> DONE;
+  LZ -> BN [label="Retrieve and\nreshoot", style=dashed, constraint=false];
+  BN -> RS [label="reshoot", style=dashed];
+  ANCHOR -> RS [label="Release and reshoot\n(NOT_UPRIGHT, warnings)", style=dashed];
+  RS -> RS2 [style=dashed];
+  RS2 -> LAUNCH_MODE [style=dashed, constraint=false];
+  CHECK -> RELEASE [label="did not hold:\nrelease, bring home,\nLAUNCH_READY, DONE", style=dashed, constraint=false];
+}

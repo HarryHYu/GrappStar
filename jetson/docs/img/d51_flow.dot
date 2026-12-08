@@ -1,0 +1,28 @@
+// D51 MVP base sequence (base/spec/D51.md section 6, firmware states) with the Jetson's part. Rendered to PNG by jetson/docs/make_pdf.py
+digraph d51 {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=12, nodesep=0.35, ranksep=0.28, newrank=true,
+         label="D51 MVP base: firmware states (D51.md v1.1 section 6). One wiper motor: FORWARD cocks and fires, BACKWARD reels.\nThe Jetson mission for D51 is not written yet: this is the sequence it will drive.\n", labelloc=t];
+  node  [shape=box, fontname="Liberation Sans", fontsize=10, color=black, fontcolor=black, width=2.9, height=0.32, margin="0.08,0.03"];
+  edge  [color=black, arrowsize=0.6, fontname="Liberation Sans", fontsize=8, fontcolor=black];
+
+  IDLE    [label="IDLE\ndart seated (SW_SEATED), carriage home (SW_HOME)"];
+  COCK    [label="COCK  (command cock)\nwiper FORWARD to 395 deg, pickup pin in"];
+  TAKE    [label="TAKE_UP  (part of cock)\nwiper BACKWARD about 30 %, to about 3 N:\nthe backstop holds the cock, slack wound in"];
+  READY   [label="READY (cocked)\nworm and backstop hold"];
+  FIRE    [label="FIRE  (arm token, fire)\nwiper FORWARD to 553.8 deg: release at 432.7,\nreset to rest; FIRED"];
+  FLIGHT  [label="FLIGHT\nline peels off the stationary spool (about 0.8 N)"];
+  LZ      [style=bold, label="Jetson: landing analysis and verdict\n(dart video, flight log, terrain)"];
+  ANCHOR  [label="ANCHOR\ndart /auto until ANCHORED"];
+  TOW     [label="TOW  (reel max_n)\nwiper BACKWARD to max_n (default 40 N, cap 50 N),\nstop and hold"];
+  RELEASE [label="RELEASE\nbase stopped (worm holds), dart /release"];
+  REELIN  [label="REEL_IN  (reel until stop)\nwiper BACKWARD, full duty, to about 1.5 m"];
+  APPR    [label="APPROACH  (retrieve)\nwiper BACKWARD about 30 % until SW_SEATED\n(DART_STUCK on timeout or over 20 N)"];
+
+  IDLE -> COCK -> TAKE -> READY -> FIRE -> FLIGHT -> LZ;
+  LZ -> ANCHOR [label="GO: anchor"];
+  ANCHOR -> TOW -> RELEASE -> REELIN -> APPR;
+  LZ -> REELIN [label="NO GO: reel in\n(inferred: D51.md lists\nonly the anchored path)", style=dashed];
+  APPR -> IDLE [label="next shot", style=dashed, constraint=false];
+  note [shape=note, width=3.2, label="No decock exists (the backstop forbids it):\na cocked launcher is emptied only by firing it\nwith the tether attached. A fault during COCK:\nfinish with cock, then fire."];
+  READY -> note [style=dotted, arrowhead=none];
+}

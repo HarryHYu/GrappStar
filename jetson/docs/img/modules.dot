@@ -1,0 +1,68 @@
+// GrappStar Jetson software: module structure. Rendered to PNG by jetson/docs/make_pdf.py
+digraph modules {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=12, nodesep=0.25, ranksep=0.45, newrank=true,
+         label="grappstar package (jetson/grappstar): who calls whom\n", labelloc=t, fontcolor=black];
+  node  [shape=box, fontname="Liberation Sans", fontsize=10, color=black, fontcolor=black, height=0.3, margin="0.08,0.03"];
+  edge  [color=black, arrowsize=0.6, fontname="Liberation Sans", fontsize=8, fontcolor=black];
+
+  browser  [style=rounded, label="operator browser\n(phone or laptop)"];
+  cli      [label="__main__.py, cli.py\npython3 -m grappstar <command>"];
+  server   [label="ui/server.py (port 8080)\nui/static: index.html, app.js, style.css"];
+  tools    [label="offline commands\nreplay.py, learn.py, selftest.py,\nvision/calibrate.py, solve"];
+  app      [style=bold, label="app.py: App\nowns base and dart links, both cameras,\nthe target, the mission, the results"];
+  mission  [style=bold, label="mission.py: Mission\nthe step machine, operator prompts,\nfault handling (Retry, Skip, Abort)"];
+  campose  [label="campose.py\nrover camera pose\n+ vision/target.py"];
+  ballistics [label="ballistics.py\npitch for a range (C3)"];
+  jlog     [label="jlog.py\nJSONL logs"];
+  rover    [label="rover.py\ntow assist hook"];
+  analysis [label="analysis.py\nrun_post_flight"];
+
+  subgraph cluster_comms { label="comms/"; color=black; fontname="Liberation Sans";
+    base  [label="base.py\nBaseClient (C1)"];
+    dart  [label="dart.py\nDart, DartPoller (C2)"];
+  }
+  subgraph cluster_video { label="video/"; color=black; fontname="Liberation Sans";
+    camera  [label="camera.py\nCamera thread, ring buffer,\nhold, recording"];
+    capture [label="capture.py\nV4L2Source, GstSource"];
+    vidhelp [label="quality.py, deinterlace.py,\nrecord.py, replay.py,\ndiscover.py, frame.py"];
+  }
+  subgraph cluster_vision { label="vision/"; color=black; fontname="Liberation Sans";
+    flight  [label="flight.py\nphases, attitude, range"];
+    terrain [label="terrain.py\nlanding verdict"];
+    mosaic  [label="mosaic.py\naerial map"];
+    lens    [label="lens.py\ndart fisheye"];
+  }
+  subgraph cluster_sim { label="sim/ and mocks (serve --sim, tests)"; color=black; fontname="Liberation Sans";
+    world  [label="sim/world.py\nSimWorld"];
+    mocks  [label="comms/mock_base.py\ncomms/mock_dart.py"];
+    fvideo [label="sim/flight_video.py, analog.py,\nterrain_textures.py, checkerboard.py"];
+  }
+
+  hw_base [style=rounded, label="base ESP32-S3\nUSB serial, JSON lines"];
+  hw_dart [style=rounded, label="dart XIAO ESP32S3\nWiFi AP KEDGE, HTTP"];
+  hw_cam  [style=rounded, label="cameras (V4L2)\n/dev/grappstar-dartcam\n/dev/grappstar-rovercam"];
+  files   [shape=note, label="settings.json, calib/*.json,\nbase/out/ballistics.json,\nbase/spec/params.py, runs/"];
+
+  { rank=same; browser; cli; }
+  { rank=same; server; tools; }
+  { rank=same; hw_cam -> hw_base -> hw_dart [style=invis]; }
+
+  browser -> server [label="HTTP"];
+  cli -> server [label="serve"];
+  cli -> tools;
+  cli -> base [label="base ...", style=dashed];
+  cli -> dart [label="dart ...", style=dashed];
+  server -> app [label="status(), action()"];
+  app -> mission; app -> campose; app -> ballistics; app -> jlog;
+  app -> base; app -> dart; app -> camera;
+  app -> world [label="--sim", style=dashed];
+  app -> files [style=dotted, arrowhead=none];
+  mission -> base; mission -> dart; mission -> rover; mission -> jlog; mission -> ballistics;
+  mission -> camera [label="hold, record"];
+  mission -> analysis [label="after the landing"];
+  tools -> analysis [style=dashed];
+  analysis -> flight; analysis -> terrain; analysis -> mosaic; analysis -> lens;
+  camera -> capture; camera -> vidhelp;
+  world -> mocks; world -> fvideo;
+  base -> hw_base; dart -> hw_dart; capture -> hw_cam;
+}

@@ -43,8 +43,12 @@ struct Sim {
   double inertiaMs = 0;            // wiper speed lag and coast time constant (0 = instant)
   double vel = 0;                  // signed wiper speed, deg/s (with inertia)
   double cockMaxNm = 2.65;         // physics D51: 2.9 N m at the wiper at the 395 cock stop (with the 0.25 base and gear drag)
-  double rotorDragNm = 0.103;      // rotor and drag disc while winding: the -1.5 N offset of the tension law
-  double pathGain = 2.10;          // reel-side / dart-side tension while winding (pickup pin wrap, eye, pulleys; physics D51)
+  // rotor and drag disc while winding (N m at the wiper), and the reel-side / dart-side tension ratio while winding
+  // (pickup pin wrap, eye, pulleys). 0 = derived from the firmware config, so the plant is a bench calibrated to the
+  // params tension law (k_n_per_a, tension_offset_n, rotor ratio, full spool radius): a params regenerate keeps the
+  // plant and the firmware in step. With params 1.6.0-D51 (k 13.2, offset -1.5) they come out 0.103 and 2.10
+  double rotorDragNm = 0;
+  double pathGain = 0;
   double mesh = 0.97;              // bus gear to reel gear efficiency
   double preloadN = 19.9;          // spring preload: the tow push on the carriage must stay below it
   double pushFrac = 0.257;         // T (1 - cos 42 deg): the muzzle-roller push on the carriage per N of tension
@@ -64,6 +68,9 @@ struct Sim {
   gb::Saved nvs; bool nvsHas = false; int saves = 0; uint32_t saveSeq = 0, saveT = 0;
   uint32_t t = 0, releaseT = 0;
 
+  double kSim() const { return (stallA - freeA) / stallNm; }                     // A per N m at the wiper
+  double dragNm() const { return rotorDragNm > 0 ? rotorDragNm : fmax(0.0, -c.tensOffsetN / (c.kNperA * kSim())); }
+  double gain() const { return pathGain > 0 ? pathGain : mesh / (kSim() * c.kNperA * c.rotorRatio * c.spoolRFull / 1000.0); }
   double rPack() const {           // spool pack radius (m), same packing as the firmware model
     double on = onSpool < 0 ? 0 : onSpool > c.lineTotalM ? c.lineTotalM : onSpool;
     double re = c.spoolREmpty, rf = c.spoolRFull;
@@ -123,8 +130,8 @@ struct Sim {
     double load = extraLoadNm;
     if (wDir > 0) load += 0.2 + cockLoad() + 0.05;            // forward: the big gear (sprag #1) and the rotor spinning back
     if (wDir < 0) {                                           // backward: the backstop holds the big gear; the rotor winds
-      load += rotorDragNm;
-      if (pin >= 1) load += c.rotorRatio * rPack() * pathGain * tension() / mesh;
+      load += dragNm();
+      if (pin >= 1) load += c.rotorRatio * rPack() * gain() * tension() / mesh;
     }
     double v = vbat();
     double frac = wDuty / 255.0 * v / 12.6;

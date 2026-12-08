@@ -221,7 +221,7 @@ static void testCock() {
   CHECK(R.ok("{\"id\":1,\"cmd\":\"cock\"}"), "cock accepted at rest with the dart seated");
   CHECK(R.until([&] { return R.B.state == gb::S_TAKEUP; }, 10000), "draw, then the take-up");
   CHECK(R.evt("COCKED") && R.lastEvt("COCKED").find("\"cock_deg\":") != std::string::npos, "COCKED with cock_deg");
-  CHECK(S.cockPh > 340 && S.cockPh < S.c.releaseDeg - 30, "plant: stopped short of the release, at least 20 deg (the pin retracts in the fire run)");
+  CHECK(S.cockPh > S.c.cockStopDeg - 55 && S.cockPh < S.c.releaseDeg - 30, "plant: stopped short of the release, at least 30 deg (the pin retracts in the fire run)");
   CHECK(S.shots == 0 && S.slack > 0.15, "no shot; the cock made the slack (about 0.2 m)");
   CHECK(R.waitRest(20000) && R.B.state == gb::S_IDLE, "take-up ends");
   CHECK(R.evt("READY") && R.lastEvt("READY").find("\"taut\":true") != std::string::npos, R.lastEvt("READY").c_str());
@@ -229,7 +229,7 @@ static void testCock() {
   CHECK(fabs(S.slack) < 0.01 && S.tension() < 12, "plant: line straight, a few N on the dart");
   CHECK(S.pin > 0.99, "plant: the pin is out after the take-up (the fire retracts it)");
   double ph = S.cockPh;
-  CHECK(fabs(ph - S.cockPh) < 0.1 && S.cockPh > 340, "the backstop held the cock through the backward take-up");
+  CHECK(fabs(ph - S.cockPh) < 0.1 && S.cockPh > S.c.cockStopDeg - 55, "the backstop held the cock through the backward take-up");
   size_t n = S.out.size();
   CHECK(R.ok("{\"id\":2,\"cmd\":\"cock\"}") && R.evt("READY") && S.out.size() == n + 2, "already READY: COCKED and READY at once");
   CHECK(R.B.state == gb::S_IDLE && S.wDir == 0, "nothing moved");
@@ -287,7 +287,7 @@ static void testFireRefusals() {
   Q.cmd("{\"id\":2,\"cmd\":\"stop\"}");
   CHECK(Q.B.phase == gb::PH_COCKED && !Q.B.takenUp && Q.evt("ABORTED"), "stopped in the take-up: cocked, not ready");
   CHECK(Q.err("{\"id\":3,\"cmd\":\"arm\"}") == "NOT_READY", "NOT_READY");
-  CHECK(Q.cockReady() && S.cockPh > 340 && S.cockPh < S.c.releaseDeg - 30, "cock again runs only the take-up");
+  CHECK(Q.cockReady() && S.cockPh > S.c.cockStopDeg - 55 && S.cockPh < S.c.releaseDeg - 30, "cock again runs only the take-up");
   CHECK(S.slackAtShot < 0 && S.slack > -0.01 && S.slack < 0.01, "the resumed take-up wound only the rest of the slack");
   { Rig N; S.dartIn = false; S.lineOut = 0.0; S.looseEnd = true; N.run(50); N.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"require_seated\",\"val\":false}");
     CHECK(N.cockReady(), "no dart on the line: READY");
@@ -317,7 +317,8 @@ static void testFireRefusals() {
     CHECK(byLen || (S.inertiaMs > 50 && e.find("\"wound_m\":0.2") != std::string::npos), e.c_str());   // (100 ms coast: the end may read 3 N)
     double turns = (ph0 - S.wiperDeg) / 360.0;
     printf("    take-up by length: %.2f wiper turns, slack %.3f m, tension %.2f N\n", turns, S.slack, S.tension());
-    CHECK(turns > 1.15 && turns < 1.45, "about 1.3 wiper turns with a full spool");
+    double turns0 = S.c.takeupM / (S.c.rotorRatio * 2 * M_PI * S.c.spoolRFull / 1000.0);   // 1.30 with params 1.6.0-D51
+    CHECK(turns > 0.88 * turns0 && turns < 1.12 * turns0, "takeup_m of line: about 1.3 wiper turns with a full spool");
     CHECK(S.slack < 0 && S.slack > -0.05, "the slack is wound (0.26 m against 0.241 m, plus the coast), not much more");
     CHECK(E.fire() && S.shots == 1 && S.slackAtShot < 0.045, "fires with the line straight"); }
   { Rig E; S.seatK = 20;
@@ -371,7 +372,7 @@ static void testJog() {
   double l0 = S.onSpool;
   CHECK(R.ok("{\"id\":5,\"cmd\":\"jog\",\"dir\":-1,\"ms\":500}"), "backward jog while cocked (the backstop holds)");
   R.run(800);
-  CHECK(R.B.state == gb::S_IDLE && fabs(S.cockPh - 390) < 30 && S.onSpool >= l0, "ends by itself; the cock held");
+  CHECK(R.B.state == gb::S_IDLE && fabs(S.cockPh - (S.c.cockStopDeg - 5)) < 30 && S.onSpool >= l0, "ends by itself; the cock held");
   CHECK(R.lastEvt("ABORTED").find("tension limit") != std::string::npos && S.peakTension < 40, "against the taut line it stops at the jog tension (10 N), no trip");
   Rig Q; S.dartIn = false; Q.run(50);
   CHECK(Q.err("{\"id\":1,\"cmd\":\"jog\",\"dir\":1}") == "NOT_SEATED", "a forward jog from rest needs the dart");
@@ -466,7 +467,7 @@ static void testTension() {
   R.B.lineKnown = true; R.B.lineM = 0; float kFull = R.B.kNow();
   R.B.lineM = 20; float kEmpty = R.B.kNow();
   float k0 = R.B.c.kNperA;
-  CHECK(fabsf(kFull - k0) < 0.01f && fabsf(kEmpty - k0 * 25.5f / 18.0f) < 0.05f, "k scales with r_full / r_pack");
+  CHECK(fabsf(kFull - k0) < 0.01f && fabsf(kEmpty - k0 * R.B.c.spoolRFull / R.B.c.spoolREmpty) < 0.05f, "k scales with r_full / r_pack");
   R.B.lineKnown = false; CHECK(fabsf(R.B.kNow() - kFull) < 1e-3, "line_m unknown, dart seated: all the line is on the spool (full-spool k)");
   S.dartIn = false; R.run(50); CHECK(fabsf(R.B.kNow() - kEmpty) < 1e-3, "line_m unknown, no dart seated: the empty-spool k (stops early)");
   S.dartIn = true; R.run(50);
@@ -478,7 +479,7 @@ static void testTension() {
   R.run(200);
   CHECK(R.err("{\"id\":6,\"cmd\":\"set\",\"key\":\"k_n_per_a\",\"val\":12}") == "BUSY", "constants never change under a running motor");
   CHECK(R.ok("{\"id\":7,\"cmd\":\"set\",\"key\":\"limit_n\",\"val\":35}"), "limit_n is fine while moving");
-  CHECK(R.err("{\"id\":8,\"cmd\":\"set\",\"key\":\"cock_stop_deg\",\"val\":420}") == "OUT_OF_RANGE" || R.B.state != gb::S_IDLE, "cock stop at most 20 short of the release");
+  CHECK(R.err("{\"id\":8,\"cmd\":\"set\",\"key\":\"cock_stop_deg\",\"val\":" + std::to_string((int)(R.B.c.releaseDeg - 10)) + "}") == "OUT_OF_RANGE" || R.B.state != gb::S_IDLE, "cock stop at least 30 short of the release");
 }
 
 // ------------------------------------------------------------------------------------------------ faults
@@ -516,7 +517,7 @@ static void testStop() {
   R.cmd("{\"id\":2,\"cmd\":\"stop\"}");
   CHECK(R.B.state == gb::S_IDLE && S.wDir == 0 && R.lastEvt("ABORTED").find("\"what\":\"COCK\"") != std::string::npos, "stop mid-cock");
   CHECK(R.B.phase == gb::PH_COCKING && R.B.cockKnown, "COCKING with the count kept");
-  CHECK(R.cockReady() && S.cockPh > 340 && S.cockPh < S.c.releaseDeg - 30, "cock resumes to the stop");
+  CHECK(R.cockReady() && S.cockPh > S.c.cockStopDeg - 55 && S.cockPh < S.c.releaseDeg - 30, "cock resumes to the stop");
   Rig Q; Q.ok("{\"id\":3,\"cmd\":\"cock\"}"); Q.run(400);
   Q.cmd("{\"id\":4,\"cmd\":\"estop\"}");
   CHECK(Q.B.state == gb::S_IDLE && S.wDir == 0 && Q.lastEvt("ABORTED").find("estop") != std::string::npos, "estop = stop");

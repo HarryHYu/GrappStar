@@ -124,9 +124,10 @@ struct Base {
   bool ready() const { return phase == PH_COCKED && takenUp; }
   float cockStop() const { return fminf(c.cockStopDeg, c.releaseDeg - c.minReleaseMarginDeg); }
   // spool pack radius (mm) from the line on the spool; line_m unknown: the empty spool (the highest tension estimate),
-  // except with the dart seated in the carriage (then all the line is on the spool: the take-up before the first shot)
+  // except with the dart in the carriage (seated, or latched seated at the cock while drawn: SW_SEATED cannot read a
+  // drawn carriage): then all the line is on the spool (the take-up before the first shot)
   float rPack() const {
-    float on = lineKnown ? c.lineTotalM - lineM : (closed(SW_SEATED) ? c.lineTotalM : 0); if (on < 0) on = 0; if (on > c.lineTotalM) on = c.lineTotalM;
+    float on = lineKnown ? c.lineTotalM - lineM : (closed(SW_SEATED) || (drawn() && seatedAtCock) ? c.lineTotalM : 0); if (on < 0) on = 0; if (on > c.lineTotalM) on = c.lineTotalM;
     float r2 = c.spoolREmpty * c.spoolREmpty + (c.spoolRFull * c.spoolRFull - c.spoolREmpty * c.spoolREmpty) * on / c.lineTotalM;
     return sqrtf(r2);
   }

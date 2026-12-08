@@ -501,11 +501,11 @@ if BUILD == "D51":
                      role="cock reference (opening edge), shot done (closed after the 0.5 s rebound window), cock interlock"),
         SW_SEATED=dict(owner="cad-launch", closes="dart tail on the pusher (only at HOME)", gpio=41,
                        role="reload stop, cock and fire interlock"),
-        SW_INDEX=dict(owner="cad-drum", closes="each of the 6 bumps of the coupler cam (60 deg)", gpio=35,
+        SW_INDEX=dict(owner="cad-drum", closes="each of the 6 bumps of the coupler cam (60 deg)", gpio=40,
                       role="wiper angle: cock stop, rest, rotor turns for the line count"),
         BTS7960=dict(rpwm=4, lpwm=5, r_en=6, l_en=7, is_adc=1, note="RPWM = FORWARD = cock and fire; LPWM = BACKWARD = take-up, tow, reel, reload"),
         VBAT=dict(adc=2, divider="100 k / 22 k"),
-        freed="GPIO 10..16, 39, 40, 42, 47, 17/18 (HX711); 8/9 (I2C) kept free for a later AS5600 magnet",
+        freed="GPIO 10..16, 35 (octal PSRAM on N8R8 / N16R8: never a contact), 39, 42, 47, 17/18 (HX711); 8/9 (I2C) kept free for a later AS5600 magnet",
     )
     ASSEMBLY_STAGES = dict(
         prepare=(100, 109, "all", "print, inserts, drill the rover, deck"),

@@ -786,7 +786,7 @@ def steps(P):
              text="Battery unplugged before any wire moves. ESP32-S3 DevKitC-1 in its cradle (clamp, 2 x M3 x 8), BTS7960 on "
                   "its standoffs, perfboard with the dividers, fuse. Wire: BTS7960 RPWM GPIO4 (FORWARD: cock and fire), "
                   "LPWM GPIO5 (BACKWARD: reel), R_EN GPIO6, L_EN GPIO7, IS to GPIO1 (1 k / 680 R), VBAT GPIO2 (100 k / 22 k); "
-                  "SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO35 (contacts to GND, internal pull-ups). Wiper red to "
+                  "SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (contacts to GND, internal pull-ups). Wiper red to "
                   "M+, black to M-; never wire the wiper's park switch. Lid on (4 x M3).",
              parts=["frame_ebay", "frame_ebay_lid", "frame_ebay_esp_clamp", "frame_pcb_esp32", "frame_pcb_bts7960",
                     "frame_perfboard", "frame_fuse_20a"]),

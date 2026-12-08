@@ -246,3 +246,31 @@ this file and DECISIONS.md and tells everyone.
   the 100 kg load cell + HX711.
 - Rover: deck size and mounting holes; whether the Jetson should drive it.
 - Dart build: v30 assumed.
+
+## 15. D51 MVP base (binding from params 1.6.0, 8 Dec 2026; D51.md, DECISIONS D51 to D51f)
+
+D51 replaces sections 1 to 11 for the MVP build; the sections above stay as the D50 reference (branch
+archive/d50-final). The D51 pipeline is `bash base/run_all.sh d51` (params overlay with GRAPPSTAR_BUILD=D51; modules
+frame, drum, launch, spincast; outputs in base/out/d51).
+
+- Concept: ONE wiper motor, nothing shifts. FORWARD: sprag #1 in the drive gear drives the D50 launch train (cock to
+  395 wiper deg, release 432.7, rest 553.8). BACKWARD: the spincast reel winds (rotor geared 50T/40T to the coupler,
+  1.25 x wiper, opposite sense); sprag #1 freewheels and sprag #2, a backstop in the big gear hub on a fixed stub,
+  keeps a cocked carriage cocked. Stopped: the self-locking worm holds the cock and the tow.
+- Reel: Harry's ground-station spincast (stationary spool d36 core / d62 flange, rotor d66 with skirt, pickup pin
+  moved by a friction drag disc with a spiral slot: OUT winding, IN unwinding), 1 x 608 in the bracket, 8 mm steel
+  stub. Peel about 0.8 N at the eye.
+- Rail: fixed at 34 deg by the strut from the end block (the end block carries the launch sleeve end, as the aim
+  housing did). Range 4.24 m at 0.8 N peel with KEDGE v35 (physics base/out/d51/physics).
+- Line: spool -> eye (y 99.9) -> turn pulley (y 133.5, into the rail plane y 140) -> under the rail -> D36 bottom
+  pulley -> up -> over the D36 top pulley -> dart axis -> pusher -> v35 tail tie. Reload: tail first into the
+  carriage until SW_SEATED; the lip roller carries the tow.
+- Contacts: SW_HOME (GPIO 21), SW_SEATED (41), SW_INDEX (40, 6 lands of 24 deg on the coupler cam; GPIO 35 is octal PSRAM on some modules); BTS7960 RPWM 4 =
+  FORWARD, LPWM 5 = BACKWARD, R_EN 6, L_EN 7, IS 1; VBAT 2. No AS5600, SW_GAP, SW_RAIL_LOW, drum codes, SW_ARM, HX711.
+- Firmware sequence (D51.md section 6): COCK (forward to 395, SW_HOME opening re-zeroes the count) -> TAKE_UP
+  (backward until about 3 N or 2.5 turns) -> FIRE (forward to 553.8) -> flight -> anchor -> TOW (backward, tension
+  limit 40 N, cap 50 N at the dart) -> release -> REEL_IN -> APPROACH (slow, until SW_SEATED; 20 N stop). No
+  de-cock. Trips: cock and fire 6.5 A, take-up 3 A, tow 6.5 A (200 ms), reel-in 5 A, approach 3 A, 50 ms blanking.
+  Tension: T_dart = 13.2 x (25.5 / r_pack) x (I - I_free) - 1.5.
+- Parts: 55 printed (41 PLA, 14 PPA-CF), all bought parts in hand (2 x CSK20PP, 1 x 608ZZ, 4 x 693ZZ, 2 springs,
+  8 mm rod, wiper, ESP32-S3, BTS7960). No spring guard (D51c).

@@ -156,7 +156,9 @@ def run(out, only=None, title=None, pack_dir=None, log=print) -> str:
     pack_dir = pack_dir or os.path.join(out, "pack")
     pr = load_json(os.path.join(pack_dir, "print_report.json"))
     au = load_json(os.path.join(out, "audit.json"))
-    title = clean(title or ("GrappStar demo build guide" if only == "demo" else "GrappStar base station build guide"))
+    title = clean(title or ("GrappStar demo build guide" if only == "demo" else
+                            "GrappStar D51 MVP base: build sheet" if getattr(P, "BUILD", "") == "D51" else
+                            "GrappStar base station build guide"))
     st, Pp, tbl, note = pdf_kit()
     S = []
     # title page
@@ -168,7 +170,14 @@ def run(out, only=None, title=None, pack_dir=None, log=print) -> str:
     S.append(PageBreak())
     # safety
     S.append(Pp("1. Safety", "H2"))
-    S += [Pp("- " + s) for s in SAFETY]
+    safety = SAFETY
+    if getattr(P, "BUILD", "") == "D51":           # D51: the backstop means a cocked launcher is emptied only by firing it
+        safety = [x if not x.startswith("Release the spring") else
+                  "D51 cannot de-cock: a cocked launcher is emptied only by firing it with the tether tied on. Work on "
+                  "the launcher only with the carriage home (SW_HOME closed) or the springs unhooked. No spring guard: "
+                  "nobody within 1 m beside the rail while it is cocked, and check both spring hooks every session."
+                  for x in SAFETY]
+    S += [Pp("- " + s) for s in safety]
     # first print: the day-one risk coupons (base/pack/coupons/COUPON_TEST.md, written by tools.risk_coupon)
     S.append(Pp("2. First print: test coupons", "H2"))
     S += coupon_story(Pp, only)

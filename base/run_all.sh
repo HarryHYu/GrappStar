@@ -115,6 +115,10 @@ optional sim "$OUT" ${ONLY[@]+"${ONLY[@]}"}
 optional steps "$OUT" ${ONLY[@]+"${ONLY[@]}"} --shots
 step "pack" 0 "$PY" -m tools.pack "$OUT" "$PACK" ${ONLY[@]+"${ONLY[@]}"}
 step "bom" 0 "$PY" -m tools.bom "$OUT" ${ONLY[@]+"${ONLY[@]}"}
+if [ "$MODE" = d51 ]; then
+  step "d51 print pack zip" 0 "$PY" -m tools.d51_pack "$OUT"
+  step "tether check" 0 "$PY" -m tools.tether_check "$OUT"
+fi
 if [ "${SERIAL:-0}" != 1 ]; then echo; echo "=== waiting for the audit"; audit_wait; fi
 step "guide" 0 "$PY" -m tools.guide "$OUT" ${ONLY[@]+"${ONLY[@]}"} --pack "$PACK"
 # STEP export last: the slowest optional output (faceted STEP, about 1 to 2 ms per face). STEP_ARGS adds options,

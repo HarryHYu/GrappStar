@@ -69,6 +69,12 @@ static const char* const SW_TEL[SW_COUNT] = {"H", "S", "I"};   // telemetry keys
 #ifndef P_D51_TENSION_TOW_LIMIT_MAX_N
 #define P_D51_TENSION_TOW_LIMIT_MAX_N 50.0f
 #endif
+#ifndef P_D51_TENSION_TOW_CAP_M_N40
+#define P_D51_TENSION_TOW_CAP_M_N40 1.6f   // D51g: the carriage stays on its stop at 40 N only with the dart beyond this
+#endif
+#ifndef P_D51_TENSION_TOW_CAP_M_N50
+#define P_D51_TENSION_TOW_CAP_M_N50 2.4f   // ... and at 50 N beyond this
+#endif
 #ifndef P_D51_TRIPS_A_COCK
 #define P_D51_TRIPS_A_COCK 6.5f
 #endif
@@ -184,7 +190,15 @@ struct Cfg {
   float kNperA = P_D51_TENSION_K_N_PER_A;
   float tensOffsetN = P_D51_TENSION_OFFSET_N;
   float limitN = P_D51_TENSION_TOW_LIMIT_N;    // default max_n for reel and tow
-  float limitMaxN = P_D51_TENSION_TOW_LIMIT_MAX_N;   // cap at the dart: the muzzle push on the carriage stays under the preload
+  float limitMaxN = P_D51_TENSION_TOW_LIMIT_MAX_N;   // absolute cap at the dart (BAD_ARG above)
+  // the close-tow cap (D51g, params tension.tow_cap_m): with the dart ahead and below, the line turns over the lip
+  // roller and pushes the carriage back by T (1 - cos a), a = rail angle + the line's angle down to the dart. At
+  // 40 N the carriage stays on its stop only with the dart beyond towCapM40, at 50 N beyond towCapM50. The firmware
+  // fits that geometry (an effective drop and the push limit) to the two points and caps max_n of a tow or reel in by
+  // the dart distance, estimated as line_m minus towCapLineM (the line inside the base: eye, rail, lip). line_m
+  // unknown: the dart counts as at the lip (the lowest cap)
+  float towCapM40 = P_D51_TENSION_TOW_CAP_M_N40, towCapM50 = P_D51_TENSION_TOW_CAP_M_N50;
+  float towCapLineM = 0.3f;
   float approachN = P_D51_TENSION_APPROACH_N;  // final approach: over this = DART_STUCK (D41)
   float towSlackFrac = 0.25f;                  // tow: above this fraction of max_n the duty stays at the minimum (taut line)
   int towRampPerTick = 2;                      // tow: duty ramp while the line is slack (min to full in about 0.5 s)

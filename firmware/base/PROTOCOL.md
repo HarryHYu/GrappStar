@@ -12,7 +12,8 @@ Nothing here has run on real hardware. Every reply and event below comes from th
 One 12 V wiper motor (BTS7960 driver) does everything. FORWARD (`dir` 1, RPWM) turns the big gear through one-way
 clutch #1: it draws the launch carriage back to the cock stop (395 wiper deg from rest), and later runs on to the
 release (432.7) and resets to rest (one big gear turn is 553.8 wiper deg). BACKWARD (`dir` -1, LPWM) turns the spincast
-rotor (1.25 times the wiper): its pickup pin comes out and winds line onto the stationary spool, while the backstop
+rotor (geared 1.25 times the wiper through a bevel pair: the spincast reel sits in line behind the rail, D51g): its
+pickup pin comes out and winds line onto the stationary spool, while the backstop
 (one-way clutch #2) holds the big gear, so a cocked launcher stays cocked. The rail is fixed at 34 deg. There is no
 de-cock: a cocked launcher is only emptied by a shot. Three contacts tell the firmware where things are: `SW_HOME`
 (carriage on its front stop), `SW_SEATED` (dart in the carriage, readable only with the carriage home) and `SW_INDEX`
@@ -91,7 +92,7 @@ Checked by every action that moves the motor, in this order, after the argument 
 | `jog` | `dir` (1 or -1), `ms` (default 300, at most 1500), `motor` (only `"wiper"`) | | deadman move. Details below |
 | `cal` | `what`: `current`, `free`, `factory`, `rest` (`force`), `seated` | | bench calibration and operator confirmations (section 7) |
 | `set` | `key`, `val` | | a setting (section 7) |
-| `get` | `key` | `val` | a setting, or `fw`, `params`, `require_seated`, `require_taut`, `vbat_wired`, `tension_cal`, `rail_deg`, `k_now` |
+| `get` | `key` | `val` | a setting, or `fw`, `params`, `require_seated`, `require_taut`, `vbat_wired`, `tension_cal`, `rail_deg`, `k_now`, `tow_cap_n` |
 
 `cock` refusals (after the common ones):
 
@@ -116,8 +117,16 @@ Checked by every action that moves the motor, in this order, after the argument 
 #### `reel` in detail
 
 - `duty` below 0.27 is raised to 0.27 (the current reading needs it).
-- `max_n` is the tension at the DART. Over 50 N is refused `BAD_ARG` (D51.md section 8: the muzzle-roller push on the
-  carriage must stay under the spring preload). `max_n` 0 or below: `BAD_ARG`.
+- `max_n` is the tension at the DART. Over 50 N is refused `BAD_ARG`. `max_n` 0 or below: `BAD_ARG`.
+- The close-tow cap (D51g, params `tension.tow_cap_m`): with the dart ahead and below, the line turns over the lip
+  roller and pushes the carriage back by T (1 - cos a), a = the rail angle plus the line's angle down to the dart. The
+  closer the dart, the bigger the push. At 40 N the carriage stays on its stop only with the dart beyond 1.6 m, at 50 N
+  beyond 2.4 m (params). The firmware fits that geometry to the two points and lowers `max_n` of a `tow` or a reel in
+  to the cap for the dart distance, estimated as `line_m` minus 0.3 m (the line inside the base); the cap follows
+  `line_m` down while the line comes in. `line_m` unknown: the dart counts as at the lip (about 10 N). With the
+  params of `1.6.0-D51`: about 13 N at 0.5 m of line out, 23 N at 1 m, 40 N at 1.9 m, 50 N from 2.7 m. `get tow_cap_n`
+  gives the cap now; a capped pull's `LIMIT` carries `"capped":true` and the capped `max_n`. `retrieve` is not capped
+  (its approach limit is 20 N).
 - The tension estimate (section 7) is averaged over 200 ms. A pull stops at `max_n` when the average reaches it, or the
   raw estimate stays at or over it for 30 ms, or the raw estimate plus its rise rate times 60 ms reaches it (a stiff
   line). The duty tapers over the last 30 percent of `max_n`.
@@ -127,7 +136,7 @@ Checked by every action that moves the motor, in this order, after the argument 
   25 percent of `max_n`). At `max_n`: `LIMIT` `holding:true`, state `HOLD` (the worm holds the line, the motor is off).
   A `tow` sent again while holding at the limit answers at once with `LIMIT` `why:"already at the limit"`. After the
   rover makes slack, send `stop`, then `tow` again (a held estimate stays at the limit otherwise). While the launcher is
-  at rest, `SW_HOME` opening during a tow (the muzzle push beat the spring preload) stops it: `LIMIT`
+  at rest, `SW_HOME` opening during a tow (the lip push beat the spring preload anyway) stops it: `LIMIT`
   `why:"carriage pushed off its stop"`, holding.
 - `until:"seated"` (retrieve): needs the launcher at rest with `SW_HOME` closed (`NOT_AT_REST` otherwise; the dart flies
   tail first back into the carriage only at HOME). Already seated: `SEATED` at once. Full duty while `line_m` is over
@@ -191,7 +200,7 @@ null fields left out, `"lean":true` at the end; an absent field means null); tru
 | `FIRED` | `cock_deg` (where the release was seen; null when the count was unknown) | `SW_HOME` closed during `fire`: the carriage was released. `line_m` becomes null |
 | `RESET` | `ok` | the big gear is back at rest after a shot |
 | `SEATED` | | `SW_SEATED` closed during `retrieve` (`line_m` set to 0), or at once when already seated |
-| `LIMIT` | `tension_n`, `max_n`, `why` (`tension limit`, `already at the limit`, `carriage pushed off its stop`), `holding` | a reel reached `max_n` (holding for a tow) |
+| `LIMIT` | `tension_n`, `max_n`, `why` (`tension limit`, `already at the limit`, `carriage pushed off its stop`), `capped` (only when the close-tow cap lowered `max_n`), `holding` | a reel reached `max_n` (holding for a tow) |
 | `STALL` | | the wiper stalled (right after the `FAULT` with code `STALL`) |
 | `FAULT` | `code`, `why` | a fault latched (section 6) |
 | `ABORTED` | `what` (the state that was running, or `HOST`), `why` (`stop`, `estop`, `timeout`, `would pass the cock stop`, `tension limit`, `host silent`) | an action ended without completing. A `stop` you sent yourself also gives one. The host watchdog sends two: the stopped state with `why:"stop"`, then `what:"HOST"` |
@@ -216,7 +225,7 @@ Wiper deg forward from rest (params D51, the launch train of `base/spec/D51.md`)
 | 553.8 | one big gear turn: the next rest |
 
 The take-up (D51.md state 3): the draw takes the dart back with the carriage, so about 0.241 m of line lies loose
-between the top pulley and the dart tail. After the cock stop the wiper runs BACKWARD at 30 percent: the backstop holds
+between the reel eye and the dart tail. After the cock stop the wiper runs BACKWARD at 30 percent: the backstop holds
 the big gear and the rotor winds the loose line in. The main stop is the wound length: `takeup_m` (0.26 m, about 1.3
 wiper turns with a full spool) of line counted from the end of the cock, from the index count and the spool radius
 (the full spool while the dart is seated). It stops earlier if the tension estimate reaches `takeup_n` (3 N): 3 N is
@@ -245,7 +254,8 @@ launcher then stops early, never late.
 - `SW_HOME` closed for 100 ms while the count says drawn (and no fire runs): `FAULT` `SWITCH_DISAGREE` "SW_HOME closed
   while cocked". The spring cannot let go by itself (worm and backstop), so the contact is lying: trust the count.
 - A chattering `SW_HOME` at the start of a cock faults before its edge can set the count.
-- The tow cap at the dart is 50 N; the tow stops if the carriage is pushed off its stop.
+- The tow cap at the dart is 50 N, lower with the dart close (the close-tow cap, section 2); the tow stops if the
+  carriage is pushed off its stop anyway.
 - Host watchdog: with `host_timeout_s` above 0, no line from the Jetson for that long while the motor runs is `stop`
   plus `ABORTED` `what:"HOST"`.
 
@@ -301,8 +311,8 @@ take-up settings are refused `BUSY` while the motor runs or a tow holds):
 
 | key | default | range | meaning |
 |---|---|---|---|
-| `k_n_per_a` | 13.2 | 0.1 to 200 | tension law slope (N per A at the full spool). Setting it (or the offset) marks the tension calibrated (`tension_cal`) |
-| `tension_offset_n` | -1.5 | -50 to 50 | tension law offset (the rotor and drag disc) |
+| `k_n_per_a` | params `tension.k_n_per_a` (11.7 in `1.6.0-D51`) | 0.1 to 200 | tension law slope (N per A at the full spool). Setting it (or the offset) marks the tension calibrated (`tension_cal`) |
+| `tension_offset_n` | params `tension.offset_n` (-1.5) | -50 to 50 | tension law offset (the rotor and drag disc) |
 | `free_a` | 1.5 | 0 to 10 | free running current |
 | `amps_per_volt` | 12.5 | 1 to 200 | BTS7960 IS scale |
 | `offset_a` | 0 | 0 to 5 | current zero |
@@ -388,6 +398,7 @@ Against the D50 contract (`base-1.3.1`):
   `READY` (the take-up done, with `by` and `wound_m`), `COCKED` `seated`; telemetry `phase`, `cock_deg`, state `READY`
   and `TAKE_UP`; `sw` keys `H`, `S`, `I` only; errors `NOT_READY`, `NOT_TAUT`, `NEAR_RELEASE`, `WOULD_FIRE`.
 - `tension_n` in telemetry is now the current estimate while the reel winds or holds (there is no load cell).
-- The tow cap at the dart is 50 N (was 70).
+- The tow cap at the dart is 50 N (was 70), and lower with the dart close: `LIMIT` `capped`, `get tow_cap_n` (D51g).
 - `estop` is the same as `stop`.
-- The rail is fixed at 34 deg (`get rail_deg`): the rover is placed so the target is at the landing range (about 4.2 m).
+- The rail is fixed at 34 deg (`get rail_deg`): the rover is placed so the target is at the landing range (about
+  4.3 m, physics D51g).

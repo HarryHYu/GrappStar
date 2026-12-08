@@ -51,7 +51,11 @@ struct Sim {
   double pathGain = 0;
   double mesh = 0.97;              // bus gear to reel gear efficiency
   double preloadN = 19.9;          // spring preload: the tow push on the carriage must stay below it
-  double pushFrac = 0.257;         // T (1 - cos 42 deg): the muzzle-roller push on the carriage per N of tension
+  // the lip-roller push on the carriage per N of tension: 1 - cos(rail + atan(lipDropM / d)) for the dart at d m (the
+  // line turns from the rail direction down to the dart; D51g: the in-line reel itself puts no load on the carriage).
+  // A drop of 0.55 m puts the params tow_cap_m points (40 N at 1.6 m, 50 N at 2.4 m) at 0.8 of the preload.
+  // pushFrac >= 0 overrides it with a constant
+  double pushFrac = -1, lipDropM = 0.55, lineInBaseM = 0.3;
   // ---- sensors
   double camOff = 17;              // where bump 0 of the index cam sits on the shaft (deg)
   bool camBroken = false;          // SW_INDEX never closes
@@ -99,7 +103,12 @@ struct Sim {
     if (pushed()) return false;
     return fired || cockPh < c.homeOpenDeg;
   }
-  bool pushed() const { return !dartIn && tension() * pushFrac > preloadN && (fired || cockPh < c.homeOpenDeg); }
+  double pushPerN() const {
+    if (pushFrac >= 0) return pushFrac;
+    double d = fmax(0.01, lineOut - lineInBaseM);
+    return 1 - cos(c.railDeg * M_PI / 180 + atan(lipDropM / d));
+  }
+  bool pushed() const { return !dartIn && tension() * pushPerN() > preloadN && (fired || cockPh < c.homeOpenDeg); }
   bool seated() const { return dartIn && carriageHome(); }
 
   uint16_t contactsRaw() {

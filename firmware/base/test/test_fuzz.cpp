@@ -383,7 +383,8 @@ void healAll() {
   // (the tag stays: a belief a lying contact left behind, such as the seated latch, survives the repair)
   flushAdvance(); logl("inject: heal all");
 }
-void dartSeated() { if (S.fired || S.cockPh < S.c.homeOpenDeg) { S.dartIn = true; S.slack = 0; S.lineOut = 0; S.anchorTautAt = -1; S.snagAt = -1; } }
+// (the spool bookkeeping follows: 20 m of line in all, line out plus line on the spool; a seated dart = a full spool)
+void dartSeated() { if (S.fired || S.cockPh < S.c.homeOpenDeg) { S.dartIn = true; S.slack = 0; S.lineOut = 0; S.onSpool = S.c.lineTotalM; S.anchorTautAt = -1; S.snagAt = -1; } }
 void dartOut(double m) { if (S.dartIn && !(S.fired || S.cockPh < S.c.homeOpenDeg)) return; S.dartIn = false; S.lineOut = m; S.onSpool = S.c.lineTotalM - m; S.slack = 0; S.anchorTautAt = -1; S.snagAt = -1; }
 void injectFault() {
   int k = ri(0, 12); std::string d;

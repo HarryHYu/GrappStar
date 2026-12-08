@@ -68,6 +68,7 @@ struct Base {
   // current operation
   uint32_t opT = 0; float opFrom = 0; int sub = 0;
   int jogDir = 0; uint32_t jogUntil = 0;
+  bool capped = false;                            // the running pull's max_n was lowered by the close-tow cap
   float maxN = 40; int reelDutyCmd = 255, approachDutyCmd = 77, towDuty = 0; uint32_t approachMs = 20000, rawOverT = 0;
   bool holdTow = false; int atLimitPulls = 0; float pullMinN = 1e9f, limitPullN = 0;
   // arm token
@@ -132,6 +133,31 @@ struct Base {
     return sqrtf(r2);
   }
   float kNow() const { return c.kNperA * c.spoolRFull / rPack(); }   // dart-side N per amp at the present spool fill
+  // the close-tow cap (config.h towCapM40 / towCapM50): the lip push is T (1 - cos(rail + atan(h / d))) for a dart at d
+  // metres and an effective drop h; h and the push limit F come from the two params points (40 N at towCapM40,
+  // 50 N at towCapM50), solved once. The cap is F / (1 - cos(...)) at the estimated dart distance, at most limitMaxN
+  float capH = -1, capF = 0;
+  static float lipPush(float d, float h, float railDeg) {             // push per N of tension at dart distance d (m)
+    float a = railDeg * (float)M_PI / 180.f + atanf(h / fmaxf(d, 0.01f));
+    return 1.f - cosf(a);
+  }
+  void solveTowCap() {
+    float m40 = c.towCapM40, m50 = c.towCapM50;
+    auto f = [&](float h) { return 40.f * lipPush(m40, h, c.railDeg) - 50.f * lipPush(m50, h, c.railDeg); };
+    // the smallest drop that fits both points (scan up to 3 m, then bisect); none: no drop, the 40 N point alone
+    float lo = 0.001f, hi = -1;
+    if (m40 > 0 && m50 > m40 && f(lo) < 0) for (float h = 0.05f; h <= 3.0f; h += 0.05f) { if (f(h) >= 0) { hi = h; break; } lo = h; }
+    if (hi < 0) { capH = 0; capF = 40.f * lipPush(m40, 0, c.railDeg); return; }
+    for (int i = 0; i < 60; i++) { float mid = 0.5f * (lo + hi); if (f(mid) < 0) lo = mid; else hi = mid; }
+    capH = 0.5f * (lo + hi); capF = 40.f * lipPush(m40, capH, c.railDeg);
+  }
+  float dartDistM() const { return lineKnown ? fmaxf(0.f, lineM - c.towCapLineM) : 0.f; }
+  float towCapN() {
+    if (capH < 0) solveTowCap();
+    float p = lipPush(dartDistM(), capH, c.railDeg);
+    float cap = p > 1e-4f ? capF / p : c.limitMaxN;
+    return cap < c.limitMaxN ? cap : c.limitMaxN;
+  }
   float lineMps(float duty) const {                                  // slowest line speed at a duty (approach time limit)
     float v = c.mpsPerDuty * duty - c.mpsOff; return v < 0.02f ? 0.02f : v;
   }
@@ -454,6 +480,8 @@ struct Base {
     if (!haveMax) mxn = un == 2 ? c.approachN : c.limitN;
     if (!(mxn > 0)) return "BAD_ARG";
     if (mxn > c.limitMaxN) return "BAD_ARG";                  // tow cap at the dart (D51.md section 8)
+    capped = false;
+    if (un != 2) { float cap = towCapN(); if (mxn > cap) { mxn = cap; capped = true; } }   // a close tow never lifts the carriage
     double ms = 0; bool haveS = o.num("max_s", &ms);
     if (haveS && !(ms >= 5 && ms <= 600)) return "BAD_ARG";
     if (un == 2) {
@@ -492,6 +520,7 @@ struct Base {
     if (tow && strcmp(why, "already at the limit")) {         // a real pull: did the line ever go slack in it?
       if (pullMinN >= 0.9f * maxN) { atLimitPulls++; limitPullN = maxN; } else atLimitPulls = 0; }
     JOut o(evBuf, sizeof evBuf); evBegin(o, "LIMIT"); o.num("tension_n", tensionN, 1); o.num("max_n", maxN, 1); o.str("why", why);
+    if (capped) o.boolean("capped", true);
     o.boolean("holding", tow); evEnd(o);
     holdTow = tow; state = tow ? S_HOLD : S_IDLE; stT = now;
     dirty = true;
@@ -690,6 +719,7 @@ struct Base {
     if (!strcmp(k, "require_taut")) { r.boolean("val", c.requireTaut); return true; }
     if (!strcmp(k, "rail_deg")) { r.num("val", c.railDeg, 1); return true; }
     if (!strcmp(k, "k_now")) { r.num("val", kNow(), 2); return true; }
+    if (!strcmp(k, "tow_cap_n")) { r.num("val", towCapN(), 1); return true; }   // the close-tow cap at the present line_m
     Key ks[16]; int n = keys(ks);
     for (int i = 0; i < n; i++) if (!strcmp(ks[i].k, k)) { char t[24]; snprintf(t, sizeof t, "%.7g", (double)*ks[i].f); r.keyRaw("val"); r.raw(t); return true; }
     return false;
@@ -879,6 +909,7 @@ struct Base {
     }
     // the tow law (D33, systest F21): the 200 ms average, or the raw estimate at the limit for rawHoldMs, or the raw
     // estimate plus its rise rate x the lead time (a stiff line rises faster than the current lags)
+    if (state != S_RETRIEVE) { float cap = towCapN(); if (maxN > cap) { maxN = cap; capped = true; } }   // the dart came closer
     if (tRaw < maxN && tRaw + fmaxf(tRate, 0.f) * c.tensionLeadMs / 1000.f < maxN) rawOverT = now;
     float frac = maxN > 0 ? fmaxf(tensionN, tRaw) / maxN : 0;
     bool over = tensionN >= maxN || now - rawOverT >= c.rawHoldMs;

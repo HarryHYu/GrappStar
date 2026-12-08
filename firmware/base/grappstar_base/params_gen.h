@@ -47,36 +47,46 @@ static const float P_WIPER_BODY_BOX[] = {-38.0f, 84.0f, -40.0f, 40.0f, 56.0f};
 #define P_D51_REEL_SPOOL_R_EMPTY 18.0f
 #define P_D51_REEL_SPOOL_R_FULL 25.5f
 #define P_D51_REEL_LINE_M 20.0f
-#define P_D51_REEL_GEAR_MODULE 1.5f
-#define P_D51_REEL_GEAR_TEETH 40
-#define P_D51_REEL_GEAR_FACE 8.0f
-static const float P_D51_REEL_GEAR_Y[] = {40.0f, 48.0f};
-#define P_D51_REEL_GEAR_Y_N 2
-#define P_D51_REEL_BUS_TEETH 50
-#define P_D51_REEL_CENTRE 67.6f
-#define P_D51_REEL_ANGLE_DEG 250.0f
+#define P_D51_REEL_AXIS_RAIL_Y -3.5f
+#define P_D51_REEL_AXIS_RAIL_W 82.2f
+#define P_D51_REEL_AXIS_EYE_U -204.97f
+#define P_D51_REEL_TRAIN_MODULE 1.5f
+#define P_D51_REEL_TRAIN_BUS 50
+#define P_D51_REEL_TRAIN_CLUSTER 25
+static const float P_D51_REEL_TRAIN_BEVEL[] = {20.0f, 20.0f};
+#define P_D51_REEL_TRAIN_BEVEL_N 2
+#define P_D51_REEL_TRAIN_LANE 20
+#define P_D51_REEL_TRAIN_IDLER 28
+#define P_D51_REEL_TRAIN_ROTOR 32
+#define P_D51_REEL_TRAIN_FACE_BEVEL 8.0f
+#define P_D51_REEL_TRAIN_FACE 7.0f
+#define P_D51_REEL_TRAIN_APEX_Y 72.0f
+static const float P_D51_REEL_TRAIN_LANE_RAIL[] = {-68.0f, 42.0f};
+#define P_D51_REEL_TRAIN_LANE_RAIL_N 2
 #define P_D51_REEL_SPOOL_CORE_D 36.0f
-#define P_D51_REEL_SPOOL_FLANGE_D 58.0f
-#define P_D51_REEL_SPOOL_WIDTH 27.0f
+static const float P_D51_REEL_SPOOL_FLANGE_D[] = {68.0f, 60.0f};
+#define P_D51_REEL_SPOOL_FLANGE_D_N 2
 #define P_D51_REEL_SPOOL_TAPER_DEG 4.0f
-static const float P_D51_REEL_SPOOL_Y[] = {53.5f, 80.5f};
-#define P_D51_REEL_SPOOL_Y_N 2
-#define P_D51_REEL_SPOOL_NOTE "rear flange y 53.5..58.5 (d62), pack 58.5..77.5, front flange 77.5..80.5 (d60)"
+static const float P_D51_REEL_SPOOL_Z[] = {-86.0f, -56.0f};
+#define P_D51_REEL_SPOOL_Z_N 2
 #define P_D51_REEL_ROTOR_OD 66.0f
 #define P_D51_REEL_PIN_OUT 3.0f
-#define P_D51_REEL_ROTOR_FACE_Y 96.5f
-#define P_D51_REEL_EYE_Y 99.9f
+#define P_D51_REEL_ROTOR_FACE_Z -40.0f
+#define P_D51_REEL_COVER_D 80.0f
+#define P_D51_REEL_CONE_DEG 45.0f
 #define P_D51_REEL_PEEL_N 0.8f
 #define P_D51_REEL_PIN_CAM_DWELL_IN_DEG 20.0f
 #define P_D51_REEL_PIN_CAM_SPIRAL_DEG 18.0f
 #define P_D51_REEL_PIN_CAM_DWELL_OUT_DEG 10.0f
 #define P_D51_REEL_PIN_CAM_NOTE "drag disc slot (rotor deg relative to the disc)"
-#define P_D51_TENSION_K_N_PER_A 13.2f
+#define P_D51_TENSION_K_N_PER_A 11.7f
 #define P_D51_TENSION_OFFSET_N -1.5f
 #define P_D51_TENSION_TAKEUP_N 3.0f
 #define P_D51_TENSION_APPROACH_N 20.0f
 #define P_D51_TENSION_TOW_LIMIT_N 40.0f
 #define P_D51_TENSION_TOW_LIMIT_MAX_N 50.0f
+#define P_D51_TENSION_TOW_CAP_M_N40 1.6f
+#define P_D51_TENSION_TOW_CAP_M_N50 2.4f
 #define P_D51_TRIPS_A_COCK 6.5f
 #define P_D51_TRIPS_A_TAKE_UP 3.0f
 #define P_D51_TRIPS_A_TOW 6.5f
@@ -86,13 +96,13 @@ static const float P_D51_REEL_SPOOL_Y[] = {53.5f, 80.5f};
 #define P_D51_TRIPS_A_HOLD_MS 30
 #define P_D51_TRIPS_A_TOW_AVG_MS 200
 #define P_D51_PITCH_DEG 34.0f
-#define P_D51_TURN_PULLEY_Y_C 133.5f
-#define P_D51_TURN_PULLEY_R_GROOVE 6.0f
-#define P_D51_TURN_PULLEY_NOTE "693ZZ: turns the line from the reel axis (+y) into the rail plane y 140"
-static const float P_D51_RAIL_PULLEYS_TOP[] = {-200.9f, 78.1f};
-#define P_D51_RAIL_PULLEYS_TOP_N 2
-static const float P_D51_RAIL_PULLEYS_BOTTOM[] = {-200.9f, 30.0f};
-#define P_D51_RAIL_PULLEYS_BOTTOM_N 2
+static const float P_D51_REEL_MOUNT_BLOCK_U[] = {-190.27f, -178.27f};
+#define P_D51_REEL_MOUNT_BLOCK_U_N 2
+static const float P_D51_REEL_MOUNT_BLOCK_W[] = {24.0f, 58.0f};
+#define P_D51_REEL_MOUNT_BLOCK_W_N 2
+#define P_D51_REEL_MOUNT_HALF_WIDTH 28.0f
+#define P_D51_REEL_MOUNT_SCREWS "4 x M3 x 20 from the block front into the reel frame flange"
+#define P_D51_REEL_MOUNT_NOTE "the reel hangs on the rail's rear end, under the cocked yoke (w <= 58)"
 #define P_D51_BACKSTOP_PART "CSK20PP #2 in the big gear hub on a fixed d20 keyed stub"
 #define P_D51_BACKSTOP_SENSE "big gear turns forward (cock) only"
 #define P_D51_COCK_FRAC 0.9297546394320587f

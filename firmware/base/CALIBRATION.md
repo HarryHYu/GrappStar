@@ -102,7 +102,7 @@ it in: it stops when `takeup_m` (0.26 m) is wound, or earlier when the tension e
 1. Motors on, the rover pointed at a clear area at least 6 m long, the tether tied to a dart (or a dummy dart of the
    same weight), everyone behind the launcher. Launcher at rest, dart seated (`S` in `sw`).
 2. `{"id":1,"cmd":"cock"}`. Wait for `COCKED` (about 6 s, `"seated":true`), then `READY` (about 6 s more).
-3. Read `READY`: `by` (`length` or `tension`) and `wound_m`. Look at the line between the top pulley and the dart
+3. Read `READY`: `by` (`length` or `tension`) and `wound_m`. Look at the line between the reel eye and the dart
    tail: it should be straight, not loose, and the dart should not be pulled against the pusher.
 4. If the line is still loose, raise `takeup_m` by the loose length (for example
    `{"id":2,"cmd":"set","key":"takeup_m","val":0.30}`); if the dart is pulled hard into the carriage, lower it. The
@@ -125,10 +125,12 @@ T_dart = k_n_per_a x (25.5 / r_pack) x (amps - free_a) + tension_offset_n
 
 `r_pack` is the spool pack radius from the line on the spool (18 mm empty, 25.5 mm full with 20 m). So the line out
 must be known (`line_m`) while you calibrate: with `line_m` unknown the firmware assumes the empty spool (it reads high
-on purpose). Defaults: `k_n_per_a` 13.2, `tension_offset_n` -1.5 (physics D51).
+on purpose). Defaults come from params (`tension.k_n_per_a` and `tension.offset_n`, physics D51g): 11.7 and -1.5 in
+`1.6.0-D51`; `{"id":1,"cmd":"get","key":"k_n_per_a"}` shows the value in your build.
 
 You need a luggage scale, a solid post about 3 m in front of the launcher, and (b) and (d) done (do not change
-`free_a` afterwards).
+`free_a` afterwards). Keep the post at least 2.7 m of line away: closer, the close-tow cap (PROTOCOL.md section 2)
+lowers the pulls below the numbers you ask for.
 
 1. Motors-safe state. Launcher at rest. Pull out about 3 m of line by hand from the carriage (the dart out of the
    carriage) and tie the line end to the luggage scale; hook the scale to the post. Measure the line out from the
@@ -150,8 +152,8 @@ You need a luggage scale, a solid post about 3 m in front of the launcher, and (
    - new `tension_offset_n` = a x old `tension_offset_n` + b
 
    Example: E1 10.2 with S1 8.6 N, E2 25.3 with S2 23.9 N: a = 15.3 / 15.1 = 1.013, b = 8.6 - 10.33 = -1.73.
-   k = 1.013 x 13.2 = 13.4, offset = 1.013 x -1.5 - 1.73 = -3.2.
-6. Set them: `{"id":5,"cmd":"set","key":"k_n_per_a","val":13.4}` and
+   With the old k 11.7: k = 1.013 x 11.7 = 11.85, offset = 1.013 x -1.5 - 1.73 = -3.2.
+6. Set them: `{"id":5,"cmd":"set","key":"k_n_per_a","val":11.85}` and
    `{"id":6,"cmd":"set","key":"tension_offset_n","val":-3.2}` (your numbers). `stop` first if a tow holds (`BUSY`).
 7. Check: `{"id":7,"cmd":"stop"}`, unhook the scale from the post by hand, slowly (25 N is about 2.5 kg: hold it
    firmly), hook it again with the line slack, then `{"id":8,"cmd":"tow","max_n":20}`: the scale should read 20 N

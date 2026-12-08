@@ -421,6 +421,45 @@ static void testTowTrips() {
     CHECK(S.shots == 0, "no shot"); }
 }
 
+// D51g: the line's turn over the lip roller pushes the carriage harder the closer (and lower) the dart is
+// (params tension.tow_cap_m: 40 N only beyond 1.6 m, 50 N beyond 2.4 m)
+static void testTowCap() {
+  T("tow: the close-tow cap (params tow_cap_m) keeps the carriage on its stop");
+  { Rig R;
+    auto capAt = [&](double lineM) { R.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":" + std::to_string(lineM) + "}");
+                                    std::string r = R.cmd("{\"id\":2,\"cmd\":\"get\",\"key\":\"tow_cap_n\"}");
+                                    return atof(r.c_str() + r.find("\"val\":") + 6); };
+    double m40 = R.B.c.towCapM40 + R.B.c.towCapLineM, m50 = R.B.c.towCapM50 + R.B.c.towCapLineM;
+    double c05 = capAt(0.5), c40 = capAt(m40), c50 = capAt(m50), c6 = capAt(6);
+    printf("    cap: %.1f N at line 0.5 m, %.1f at the 40 N point, %.1f at the 50 N point, %.1f at 6 m (drop %.2f m, push limit %.1f N)\n",
+           c05, c40, c50, c6, R.B.capH, R.B.capF);
+    CHECK(fabs(capAt(m40) - 40) < 0.6 && fabs(capAt(m50) - 50) < 0.6, "40 N at tow_cap_m n40, 50 N at n50 (plus the line inside the base)");
+    CHECK(capAt(m40 - 0.5) < 40 && capAt(0.6) < capAt(m40 - 0.5) && capAt(6) == R.B.c.limitMaxN, "lower when closer, 50 N far out");
+    R.B.lineKnown = false; R.run(20);
+    std::string r = R.cmd("{\"id\":3,\"cmd\":\"get\",\"key\":\"tow_cap_n\"}");
+    CHECK(atof(r.c_str() + r.find("\"val\":") + 6) < 15, "line_m unknown: the dart counts as at the lip (lowest cap)"); }
+  // a close anchored dart: without the cap a 45 N tow would lift the carriage; with it the tow holds below the push
+  for (double out : {1.0, 1.6, 2.2}) {
+    Rig R; landed(R, out); R.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":" + std::to_string(out) + "}");
+    S.anchorTautAt = out - 0.1; S.anchorK = 300;
+    double liftN = S.preloadN / S.pushPerN();
+    CHECK(R.ok("{\"id\":2,\"cmd\":\"tow\",\"max_n\":45}") && R.waitRest(60000) && R.B.state == gb::S_HOLD, "tow holds");
+    std::string e = R.lastEvt("LIMIT");
+    printf("    line %.1f m: lift at %.1f N, %s, peak %.1f N\n", out, liftN, e.c_str(), S.peakTension);
+    CHECK(e.find("\"capped\":true") != std::string::npos && e.find("pushed off") == std::string::npos, "capped below 45 N, carriage not pushed");
+    CHECK(S.peakTension < liftN && R.B.closed(gb::SW_HOME), "the plant tension stayed under the lift force, SW_HOME closed"); }
+  { Rig R; landed(R, 4.5); R.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":4.5}"); S.anchorTautAt = 4.3; S.anchorK = 300;
+    CHECK(R.ok("{\"id\":2,\"cmd\":\"tow\",\"max_n\":45}") && R.waitRest(60000) && R.lastEvt("LIMIT").find("capped") == std::string::npos,
+          "far out: 45 N is not capped"); }
+  // the dart drags closer during the tow: the cap follows line_m down
+  { Rig R; landed(R, 1.6); R.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":1.6}"); S.dragN = 25;   // a heavy drag
+    CHECK(R.ok("{\"id\":2,\"cmd\":\"tow\",\"max_n\":45}"), "tow a dragging dart");
+    bool sawCap = false, pushedEver = false;
+    for (int i = 0; i < 16000 && !R.rest(); i++) { R.tick(); if (R.B.capped) sawCap = true; if (S.pushed()) pushedEver = true; }
+    printf("    dragging dart: %s, line out %.2f m, capped %d, pushed %d\n", R.lastEvt("LIMIT").c_str(), S.lineOut, (int)sawCap, (int)pushedEver);
+    CHECK(sawCap && !pushedEver, "the cap came down as the dart came in; the carriage never pushed"); }
+}
+
 static void testReel() {
   T("reel until stop: LIMIT not holding, stop, timeout");
   Rig R; landed(R, 6); R.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":6}");
@@ -615,11 +654,11 @@ int main(int argc, char** argv) {
   if (argc > 1) { std::string w = argv[1];
     if (w == "cock") testCock(); else if (w == "fire") testFire(); else if (w == "tow") testTow(); else if (w == "retrieve") testRetrieve();
     else if (w == "power") testPowerLoss(); else if (w == "faults") testFaults(); else if (w == "jog") testJog(); else if (w == "mission") testFullMission();
-    else if (w == "reel") testReel(); else if (w == "trips") testTowTrips(); else if (w == "idx") testIndexAngle(); else if (w == "stop") testStop();
+    else if (w == "reel") testReel(); else if (w == "trips") testTowTrips(); else if (w == "cap") testTowCap(); else if (w == "idx") testIndexAngle(); else if (w == "stop") testStop();
     printf("%d passed, %d failed\n", pass, fail); return fail ? 1 : 0; }
   testJson(); testSwitches(); testIndexAngle(); testWiperDrive(); testPersist();
   testProtocolBasics(); testTelemetryWorstCase(); testBooting(); testCock(); testCockRefusals(); testFire(); testFireRefusals(); testStoppedFire(); testNoRelease();
-  testRebound(); testJog(); testTow(); testTowTrips(); testReel(); testRetrieve(); testTension(); testFaults(); testStop(); testHostTimeout();
+  testRebound(); testJog(); testTow(); testTowTrips(); testTowCap(); testReel(); testRetrieve(); testTension(); testFaults(); testStop(); testHostTimeout();
   testPowerLoss(); testSaveGate(); testFullMission(); testTelemetryRate();
   printf("\n%d checks, %d passed, %d failed: %s\n", pass + fail, pass, fail, fail ? "FAILURES" : "ALL PASS");
   return fail ? 1 : 0;

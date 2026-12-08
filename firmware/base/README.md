@@ -14,9 +14,9 @@ One 12 V wiper motor (BTS7960 driver) does everything, and the direction picks t
 | Wiper direction | What turns | Jobs |
 |---|---|---|
 | FORWARD (`dir` 1, RPWM) | the big gear, through one-way clutch #1 | cock (draw the carriage to the cock stop), fire (run on to the release), reset (back to rest) |
-| BACKWARD (`dir` -1, LPWM) | the spincast rotor (1.25 times the wiper): its pickup pin comes out and winds line onto the stationary spool. The backstop (one-way clutch #2) holds the big gear | take-up after the cock, tow, reel in, retrieve (the dart flies tail first back into the carriage) |
+| BACKWARD (`dir` -1, LPWM) | the spincast rotor (geared 1.25 times the wiper through a bevel pair; the reel sits in line behind the rail, D51g): its pickup pin comes out and winds line onto the stationary spool. The backstop (one-way clutch #2) holds the big gear | take-up after the cock, tow, reel in, retrieve (the dart flies tail first back into the carriage) |
 
-The rail is fixed at 34 deg: the rover is placed so the target is at the landing range (about 4.2 m, physics D51).
+The rail is fixed at 34 deg: the rover is placed so the target is at the landing range (about 4.3 m, physics D51g).
 There is no de-cock: once cocked, only a shot empties the launcher.
 
 A shot: `cock` draws the carriage back (about 6 s, `COCKED`), then the take-up winds the loose line in (about 6 s,
@@ -80,7 +80,7 @@ Coming from the D50 firmware: D51 keeps its records in a new flash namespace (`g
 so every bench value starts at its default. Calibrate again (CALIBRATION.md).
 
 Command line instead of the IDE (same settings): `arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc
-firmware/base/grappstar_base` from the repository folder. It reports about 361 kB of program (27 %) and about 32 kB of
+firmware/base/grappstar_base` from the repository folder. It reports about 366 kB of program (27 %) and about 32 kB of
 global variables (9 %), with no warnings. A compile only shows the code builds; it says nothing about the hardware.
 
 ## First contact
@@ -179,7 +179,9 @@ kept over a power cycle and over a new upload of the same firmware generation.
   (`NEAR_RELEASE`): the pickup pin must be in at the shot.
 - `SW_HOME` closing while the count says drawn is a lying contact: `FAULT` `SWITCH_DISAGREE`, and nothing cocks or
   fires on it.
-- The tow cap at the dart is 50 N (the muzzle push on the carriage stays under the spring preload). The tow also stops
+- The tow cap at the dart is 50 N, and lower with the dart close: the line's turn over the lip roller pushes the
+  carriage back, more the closer the dart (params `tension.tow_cap_m`: 40 N only beyond 1.6 m, 50 N beyond 2.4 m;
+  PROTOCOL.md section 2). The tow also stops
   if the carriage is pushed off its stop.
 - `stop` and `estop`: the motor off now.
 - Soft start: the wiper ramps up over 300 ms. It always stops for 300 ms before it changes direction (the index cam

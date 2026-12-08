@@ -36,8 +36,9 @@ Needs g++ (gnu++17). `make` rebuilds when the firmware headers change.
 
 At start it prints `HELLO` (like the sketch) and the firmware prints `BOOT` 60 ms later. There is no saved record, so
 the base boots as the firmware does on a new board: `SW_HOME` closed means REST, open means COCKED (unknown count).
-The firmware defaults (`k_n_per_a` 13.2, `tension_offset_n` -1.5) match the simulated motor and reel, as on a
-calibrated bench; `line_m` is unknown until the first shot or `cal line`, so the tension estimate reads high (empty
+The firmware defaults (`k_n_per_a` and `tension_offset_n` from params, 11.7 and -1.5 in `1.6.0-D51`) match the
+simulated motor and reel (the plant derives its rotor drag and path gain from them), as on a
+calibrated bench; `line_m` is unknown until `set line_m` or `SEATED`, so the tension estimate reads high (empty
 spool) until then. Everything else is the firmware default.
 
 ## Scenario commands

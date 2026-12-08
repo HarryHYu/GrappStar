@@ -1,39 +1,36 @@
-// What survives a power cycle (ESP32 NVS through Preferences in the sketch). The worm gears on the wiper and on the
-// drum N20 both self-lock, so the mechanism stays where it stopped. The rule from the old ground station:
+// What survives a power cycle (ESP32 NVS through Preferences in the sketch). The wiper worm self-locks and the
+// launch backstop (sprag #2) only lets the big gear turn forward, so the mechanism stays where it stopped. The rule:
 //  - at every motion start the record is written with moving = 1 ("position unknown" until the motion ends);
-//  - when everything has stopped it is written again with the final positions and moving = 0.
-// So after a power cut mid-motion the base comes up knowing only what its sensors can prove (contacts, the AS5600
-// angle inside one turn), never a stale number. Plain C++, tested on a PC.
+//  - when the motor has stopped it is written again with the final positions and moving = 0.
+// D51 has no absolute angle sensor (the index cam only counts), so after a cut mid-motion the base trusts only what
+// SW_HOME and SW_SEATED prove; after an idle cut the saved count is kept. Plain C++, tested on a PC.
 #pragma once
 #include <stdint.h>
 #include <string.h>
 
 namespace gb {
 
-static const uint32_t SAVE_MAGIC = 0x47534231;   // "GSB1"
-static const uint16_t SAVE_VER = 3;
+static const uint32_t SAVE_MAGIC = 0x47534232;   // "GSB2" (D51; a D50 "GSB1" record is ignored)
+static const uint16_t SAVE_VER = 1;
 
 struct Saved {
   uint32_t magic = SAVE_MAGIC;
   uint16_t ver = SAVE_VER;
-  uint8_t moving = 0;           // 1 = a motion was running when this was written: positions below are NOT trusted
-  uint8_t drumKnown = 0;
-  float drumDeg = 0;            // drum angle estimate (deg of drum from the LAUNCH contact)
-  int16_t wraps = 0;            // capstan wraps laid by the wrap arm
-  uint8_t wrapsKnown = 1;
-  uint8_t wiperKnown = 0;
-  float wiperDeg = 0;           // wiper output multi-turn angle (AS5600 count, deg)
-  float aimPhase = 0;           // aim train phase (deg of wiper travel in the aim direction, 0 = home)
-  float cockPhase = 0;          // cock train phase (deg of wiper travel in the cock direction within one shot cycle)
-  uint8_t aimKnown = 0, cockKnown = 0;
-  uint8_t phase = 0;            // shot cycle phase (enum ShotPhase in base.h)
-  uint8_t pad = 0;
-  float lineM = 0;              // line out (estimate)
+  uint8_t moving = 0;           // 1 = the motor was running when this was written: positions below are NOT trusted
+  uint8_t phase = 0;            // shot phase (enum Phase in base_logic.h)
+  uint8_t cockKnown = 0;        // cockPhase is known
+  uint8_t takenUp = 0;          // bit 0: the cock slack was wound in (READY); bit 1: taut; bit 2: near the release
+  uint8_t seated = 0;           // the dart was seated when the cock started (SW_SEATED only reads at HOME)
+  uint8_t lattice = 0;          // the index bump positions are known
+  float wiperDeg = 0;           // wiper angle (index count, deg)
+  float latOff = 0;             // index bump lattice offset (0..60)
+  float cockPhase = 0;          // forward wiper deg from the big gear rest within one shot cycle
+  float lineM = 0;              // line out (estimate), -1 = unknown
   uint32_t seq = 0;             // write counter
   uint32_t crc = 0;
 };
 
-static_assert(sizeof(Saved) == 44, "Saved layout changed: bump SAVE_VER");
+static_assert(sizeof(Saved) == 36, "Saved layout changed: bump SAVE_VER");
 
 static uint32_t crc32(const uint8_t* d, int n) {
   uint32_t c = 0xFFFFFFFFu;
@@ -49,17 +46,16 @@ static bool sameSaved(const Saved& a, const Saved& b) {   // ignoring seq / crc
 }
 
 // Bench settings changed with "set" or learned with "cal" (kept apart from the position record, written rarely)
-static const uint32_t TUN_MAGIC = 0x47535431;   // "GST1"
+static const uint32_t TUN_MAGIC = 0x47535432;   // "GST2" (D51; a D50 "GST1" record is ignored)
+static const uint16_t TUN_VER = 1;
 struct Tun {
-  uint32_t magic = TUN_MAGIC; uint16_t ver = 3; uint8_t encSign = 1; uint8_t requireSeated = 1;
-  float ampsPerVolt = 0, offsetA = 0, freeA = 0, kNperA = 0, hxNPerCount = 0, hxOff = 0, limitN = 0, drumDps = 0;
-  float aimOffset = 0, aimTol = 0, tripA = 0, cockTripA = 0, vbatLow = 0, aimHomeDeg = 0;
-  float tensOffsetN = 0, towTripA = 0, hostTimeoutS = 0;   // ver 2 (base-1.2): a ver 1 record is ignored (defaults)
-  float gapCloseDeg = 0;                                     // ver 3 (base-1.3.1): a ver 2 record is ignored (defaults)
+  uint32_t magic = TUN_MAGIC; uint16_t ver = TUN_VER; uint8_t flags = 0; uint8_t pad = 0;   // flags bit 2: tension calibrated
+  float ampsPerVolt = 0, offsetA = 0, freeA = 0, kNperA = 0, tensOffsetN = 0, limitN = 0;
+  float tripA = 0, cockTripA = 0, towTripA = 0, vbatLow = 0, cockStopDeg = 0, takeupN = 0;
   uint32_t crc = 0;
 };
-static_assert(sizeof(Tun) == 84, "Tun layout changed: bump ver");
-static void sealTun(Tun* t) { t->magic = TUN_MAGIC; t->crc = crc32((const uint8_t*)t, (int)(sizeof(Tun) - 4)); }
-static bool validTun(const Tun* t) { return t->magic == TUN_MAGIC && t->ver == 3 && t->crc == crc32((const uint8_t*)t, (int)(sizeof(Tun) - 4)); }
+static_assert(sizeof(Tun) == 60, "Tun layout changed: bump TUN_VER");
+static void sealTun(Tun* t) { t->magic = TUN_MAGIC; t->ver = TUN_VER; t->crc = crc32((const uint8_t*)t, (int)(sizeof(Tun) - 4)); }
+static bool validTun(const Tun* t) { return t->magic == TUN_MAGIC && t->ver == TUN_VER && t->crc == crc32((const uint8_t*)t, (int)(sizeof(Tun) - 4)); }
 
 }  // namespace gb

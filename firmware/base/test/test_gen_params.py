@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for tools/gen_params.py: value shapes, the derived aim table, and that the output compiles as C++."""
+"""Tests for tools/gen_params.py: value shapes, the D51 block filter, and that the output compiles as C++."""
 import os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
@@ -11,9 +11,9 @@ def check(cond, msg):
     if cond: passed += 1
     else: failed += 1; print("  FAIL", msg)
 
-def gen(name):
+def gen(name, blocks=None):
     out = tempfile.mktemp(suffix=".h")
-    warn, n = gen_params.generate(os.path.join(HERE, "fixtures", name), out)
+    warn, n = gen_params.generate(os.path.join(HERE, "fixtures", name), out, blocks)
     return open(out).read(), warn, out
 
 def compiles(header):
@@ -36,20 +36,20 @@ check("static const float P_STEPS_T[] = {0.0f, 1.5f};" in h and "#define P_STEPS
 check("static const float P_GRID[][2]" in h, "2-D list")
 check(any("P_MIXED" in w for w in warn), "mixed list warned")
 check("HELPER" not in h, "functions skipped")
-check("#define P_AIMTAB_N 181" in h and "#define P_AIMTAB_CYCLE_DEG 10800.0f" in h, "four-bar aim table derived (ratio 30)")
+check("P_AIMTAB" not in h, "no derived aim table (D51 has no aim train)")
 check(compiles(path), "sample header compiles")
-print("gen_params: explicit table and callable")
-h2, w2, p2 = gen("params_table.py")
-check("#define P_AIMTAB_N 3" in h2 and "P_AIMTAB_PITCH[] = {15.0f, 60.0f, 15.0f}" in h2, "explicit table")
-check(compiles(p2), "table header compiles")
-h3, w3, p3 = gen("params_callable.py")
-check("#define P_AIMTAB_N 181" in h3, "callable sampled every 2 deg")
-check(compiles(p3), "callable header compiles")
-print("gen_params: the real params.py")
+print("gen_params: block filter")
+h2, w2, p2 = gen("params_sample.py", ["WIPER"])
+check("#define P_WIPER_STALL_A 18.0f" in h2 and "P_BED" not in h2 and "P_SPRAG" not in h2, "only the listed blocks")
+check(compiles(p2), "filtered header compiles")
+print("gen_params: the real params.py (D51 build, firmware blocks)")
 real = os.path.join(HERE, "..", "..", "..", "base", "spec", "params.py")
 out = tempfile.mktemp(suffix=".h")
-wr, nr = gen_params.generate(real, out)
+wr, nr = gen_params.generate(real, out, gen_params.BLOCKS, gen_params.BUILD)
+hr = open(out).read()
 check(nr > 10 and compiles(out), "real params.py generates a header that compiles")
+check("P_DRUM_" not in hr and "P_AIM_" not in hr and "P_REEL_CAPSTAN" not in hr, "no D50 drum, aim or capstan values in the D51 header")
+check('#define P_VERSION "1.6.0-D51"' in hr or "D51" in hr.split("\n")[1], "params run with the D51 overlay")
 missing = [w for w in wr if w.startswith("firmware expects")]
 check(not missing, "the real params.py defines every name the firmware reads (%s)" % "; ".join(missing))
 print("\n%d checks, %d passed, %d failed: %s" % (passed + failed, passed, failed, "FAILURES" if failed else "ALL PASS"))

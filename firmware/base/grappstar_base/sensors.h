@@ -1,5 +1,6 @@
-// Sensor logic for the base: debounced printed contact switches with chatter detection, and the AS5600 multi-turn
-// angle tracker with magnet health and rate. Plain C++ (no Arduino calls), tested on a PC by test/test_base.cpp.
+// Sensor logic for the D51 base: debounced printed contact switches with chatter detection, and the wiper angle from
+// the 6-bump index cam SW_INDEX (D12, D51.md section 7: there is no AS5600 in D51). Plain C++ (no Arduino calls),
+// tested on a PC by test/test_base.cpp.
 #pragma once
 #include <stdint.h>
 #include <math.h>
@@ -10,8 +11,8 @@ namespace gb {
 // Printed contacts (M3 screw head on an M3 nut) bounce and chatter much more than a microswitch, more so with the
 // wiper running. Each bit: the raw level must hold debounceMs before the debounced level follows. A bit whose raw
 // level changed more than chatterEdges times inside chatterWinMs is marked chattering until it has been quiet for
-// chatterQuietMs; the logic then treats that contact as unreliable (SWITCH_DISAGREE if it matters).
-static const int MAX_SW = 12;
+// chatterQuietMs.
+static const int MAX_SW = 8;
 
 struct Switches {
   uint32_t debounceMs = 15, chatterWinMs = 250, chatterQuietMs = 1000; int chatterEdges = 10;
@@ -22,9 +23,9 @@ struct Switches {
   bool inited = false;
 
   // aux: a position (the wiper angle) recorded at each raw change, so an edge can be placed where it really happened
-  // instead of debounceMs later (4 deg of wiper at 45 rpm)
+  // instead of debounceMs later
   void update(uint16_t r, uint32_t now, float aux = 0) {
-    if (!inited) { stable = prev = cand = raw = r; inited = true; for (int i = 0; i < MAX_SW; i++) candT[i] = now; return; }
+    if (!inited) { stable = prev = cand = raw = r; inited = true; for (int i = 0; i < MAX_SW; i++) { candT[i] = now; candAux[i] = aux; } return; }
     prev = stable;
     uint16_t changed = r ^ raw; raw = r;
     for (int i = 0; i < MAX_SW; i++) {
@@ -47,74 +48,83 @@ struct Switches {
   float edgeAux(int i) const { return i >= 0 && i < MAX_SW ? candAux[i] : 0; }
   uint32_t edgeTime(int i) const { return i >= 0 && i < MAX_SW ? candT[i] : 0; }
   bool chattering(int i) const { return i >= 0 && i < MAX_SW && (chatter >> i) & 1; }
+  // the position estimate jumped by d (an index snap): move the recorded edge positions with it
+  void shiftAux(float d) { for (int i = 0; i < MAX_SW; i++) candAux[i] += d; }
 };
 
 // ---------------------------------------------------------------------------------------------------------------
-// AS5600: 12-bit absolute angle of the wiper output shaft. The tracker unwraps it into a multi-turn count, rejects
-// single-sample glitches (a step bigger than maxStepDeg in one tick is physically impossible for a wiper at about
-// 60 rpm), watches the magnet status (MD detected, ML too weak, MH too strong) and filters the rate.
-enum { AS_MH = 0x08, AS_ML = 0x10, AS_MD = 0x20 };
+// Wiper angle from the index cam: 6 lands per turn (every 60 deg, bumpDeg wide) read by SW_INDEX. Both edges of a land
+// are references: a FORWARD run closes the contact at the land start (lattice + k x 60) and opens it at the land end
+// (bumpDeg on); a BACKWARD run meets them the other way round. So an edge comes every bumpDeg or 60 - bumpDeg degrees.
+// The direction is the one the firmware drives (the cam cannot tell). Between edges the angle is interpolated from a
+// rate the caller supplies (the larger of the measured edge-to-edge rate and the nominal speed at the duty, so the
+// estimate runs ahead and a stop based on it comes early) and never past the next edge it has not seen. Each edge snaps
+// the angle to the lattice, learned from the first edge after a start-up without a trusted saved angle.
+struct IndexAngle {
+  float bumpDeg = 24;           // land width (contact closed), deg
+  float deg = 0;                // wiper angle estimate, multi-turn, FORWARD positive
+  bool lattice = false;         // the land positions are known
+  float latOff = 0;             // land start of land 0 (0..60)
+  float last = 0;               // position of the last edge seen (or the start angle before the first one)
+  float prevLast = 0;           // position of the edge before it
+  bool lastStart = true;        // the last edge was a land start (else a land end)
+  int lastDir = 0;              // the way the shaft crossed it
+  float prevLow = 0;            // the lowest position the shaft could have had just before the last edge
+  float runMin = 0;             // lowest estimate since the start, before any edge (backward estimates lead: a safe bound)
+  float rate = 0; int rateDir = 0;   // last measured edge-to-edge rate (deg/s) and its direction
+  uint32_t rateFromT = 0;       // raw time of the earlier edge of that pair (a rate from an earlier run is not used)
+  uint32_t lastRawT = 0; bool haveEdge = false;
+  uint32_t edges = 0;           // edges counted (status)
+  float lastSnap = 0;           // how far the last snap moved the estimate (deg, signed)
 
-struct AngleTracker {
-  int sign = +1;                // +1 if the raw count rises while the wiper runs dir +1 (CALIBRATION.md step a)
-  float maxStepDeg = 4;         // per tick (5 ms): 4 deg in 5 ms = 133 rpm, about 3 x the wiper free speed
-  int missLimit = 10;           // this many bad reads in a row (50 ms) = sensor lost (the step allowance grows meanwhile)
-  int32_t count = 0;            // multi-turn, 4096 per output turn, sign applied
-  int lastRaw = 0; bool have = false, ok = false; int miss = 0, glitchRun = 0;
-  uint32_t sinceMs = 0;          // time since the last counted sample (missed reads and rejected glitches add up)
-  uint32_t resyncs = 0;          // a persistent jump was taken uncounted: travel may be lost (the logic decides)
-  uint32_t glitches = 0, misses = 0; uint8_t status = 0;
-  float rateDps = 0;            // filtered deg/s
-  int32_t rateRef = 0; uint32_t rateAcc = 0;
-
-  // raw: 0..4095, or -1 when the I2C read failed. st: STATUS register (only meaningful when raw >= 0).
-  void feed(int raw, uint8_t st, uint32_t dtMs) {
-    if (raw >= 0) status = st;
-    bool magnet = raw >= 0 && (st & AS_MD);
-    sinceMs += dtMs;
-    if (!magnet) {
-      misses++;
-      if (++miss >= missLimit) { ok = false; rateDps = 0; }
-      return;
-    }
-    miss = 0;
-    if (!have) count = sign > 0 ? (raw & 4095) : (4096 - (raw & 4095)) % 4096;   // first reading: count lined up with the absolute angle
-    if (!have || !ok) {                                      // first reading or back after a loss
-      if (have) {                                            // back after a loss: keep the count lined up with the raw angle,
-        int dj = (raw & 4095) - lastRaw; if (dj > 2047) dj -= 4096; if (dj < -2048) dj += 4096;   // flag the step as uncounted travel
-        count += dj * sign; if (dj > 8 || dj < -8) resyncs++;   // a few counts of noise are not travel
-      }
-      lastRaw = raw & 4095; have = true; ok = true; glitchRun = 0; rateRef = count; rateAcc = 0; sinceMs = 0; return;
-    }
-    int d = (raw & 4095) - lastRaw;
-    if (d > 2047) d -= 4096;
-    if (d < -2048) d += 4096;
-    float stepDeg = fabsf(d * 360.f / 4096.f);
-    // the step allowed grows with the time since the last counted sample (missed reads, a late tick)
-    float allow = maxStepDeg * (sinceMs > 5 ? sinceMs / 5.f : 1.f); if (allow > 170) allow = 170;
-    if (stepDeg > allow) {                                   // glitch: ignore, unless it persists (then resync, uncounted)
-      glitches++;
-      if (++glitchRun < 3) return;
-      count += d * sign; lastRaw = raw & 4095; glitchRun = 0; sinceMs = 0; resyncs++; return;   // keep the alignment, flag it
-    }
-    glitchRun = 0; sinceMs = 0;
-    lastRaw = raw & 4095;
-    count += d * sign;
-    rateAcc += dtMs;
-    if (rateAcc >= 50) {                                     // rate over 50 ms windows, light smoothing
-      float r = (count - rateRef) * 360.f / 4096.f * 1000.f / rateAcc;
-      rateDps += (r - rateDps) * 0.5f;
-      rateRef = count; rateAcc = 0;
-    }
+  static float wrap60(float a) { a = fmodf(a, 60.f); return a < 0 ? a + 60.f : a; }
+  // distance from the last edge to the next one in direction dir (59 before the lattice is known)
+  float room(int dir) const {
+    if (!lattice || !haveEdge) return 59.f;
+    return lastStart == (dir > 0) ? bumpDeg : 60.f - bumpDeg;
   }
-  float deg() const { return count * 360.f / 4096.f; }
-  float rpm() const { return rateDps / 6.f; }
-  bool magnetWeak() const { return status & AS_ML; }
-  bool magnetStrong() const { return status & AS_MH; }
-  // set the multi-turn count so that deg() == d, keeping the current raw position (used after a restore)
-  void setDeg(float d) { count = (int32_t)lroundf(d * 4096.f / 360.f); rateRef = count; }
-  // absolute angle within one turn (0..360), sign applied; -1 if no reading yet
-  float absDeg() const { if (!have) return -1; float a = (sign > 0 ? lastRaw : (4096 - lastRaw) % 4096) * 360.f / 4096.f; return a; }
+  float roomAhead(int dir) const {                   // from the shaft's side of the last edge to the next edge that way
+    if (haveEdge && lastDir != 0 && (dir > 0) != (lastDir > 0)) return room(-dir);   // back over the same edge first: up to the far one
+    return room(dir);
+  }
+  // the shaft cannot be below this (it would have crossed another edge): at the last edge after a forward crossing,
+  // else down to the next edge below it
+  float lowBound() const { if (!haveEdge) return fminf(last, runMin); return lastDir > 0 ? last : last - room(-1); }   // (before any edge: the start or lower)
+  // a debounced edge of SW_INDEX. dir: the way the shaft turns; rising: the contact closed. rawDeg / rawT: the estimate
+  // and the time when the raw level changed (the debounce delay is added back from the estimate since then)
+  void onEdge(int dir, bool rising, float rawDeg, uint32_t rawT) {
+    if (!dir) return;
+    prevLow = lowBound();
+    bool start = rising == (dir > 0);
+    float off = start ? 0 : bumpDeg;
+    float since = deg - rawDeg;                      // travel estimated since the raw edge
+    float at;
+    if (!lattice) { latOff = wrap60(rawDeg - off); lattice = true; at = rawDeg; lastSnap = 0; }
+    else { float k = roundf((rawDeg - off - latOff) / 60.f); at = latOff + off + k * 60.f; lastSnap = at - rawDeg; }
+    if (haveEdge && rateDir == dir && (int32_t)(rawT - lastRawT) > 0) {
+      float step = fabsf(at - last);
+      if (step > 10 && step < 70) { float r = step * 1000.f / (float)(rawT - lastRawT); if (r > 20 && r < 600) { rate = r; rateFromT = lastRawT; } }
+    }
+    prevLast = last; last = at; lastStart = start; lastDir = dir; lastRawT = rawT; rateDir = dir; haveEdge = true; edges++;
+    deg = at + since;
+  }
+  // between edges: move the estimate dir x rateDps for dtMs, never past the next edge not yet seen
+  // the furthest the estimate may go each way before the next edge: after a forward crossing the shaft is above the
+  // last edge, so going back the next edge is that same edge (and the other way round)
+  float hiLimit() const { return haveEdge && lastDir < 0 ? last - 0.5f : last + room(+1) - 1.f; }
+  float loLimit() const { return haveEdge && lastDir > 0 ? last + 0.5f : last - room(-1) + 1.f; }
+  void advance(int dir, float rateDps, uint32_t dtMs) {
+    if (!dir || rateDps <= 0) return;
+    float nd = deg + dir * rateDps * dtMs / 1000.f;
+    if (dir > 0) { float hi = hiLimit(); if (nd > hi) nd = fmaxf(deg, hi); }
+    else { float lo = loLimit(); if (nd < lo) nd = fminf(deg, lo); }
+    deg = nd;
+    if (deg < runMin) runMin = deg;
+  }
+  bool atLimit(int dir) const { return dir > 0 ? deg >= hiLimit() - 0.5f : dir < 0 ? deg <= loLimit() + 0.5f : false; }
+  // a start-up with a trusted saved angle and lattice (the next edge decides the side)
+  void restore(float d, bool lat, float off) { deg = d; last = d; runMin = d; lattice = lat; latOff = wrap60(off); haveEdge = false; rate = 0; lastDir = 0; }
+  float rpm() const { return rate / 6.f; }
 };
 
 // Battery and wiper-current scaling helpers --------------------------------------------------------------------

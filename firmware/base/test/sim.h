@@ -1,7 +1,10 @@
-// PC simulation of the base station hardware for the firmware tests: wiper motor (DC motor line, self-locking worm),
-// AS5600, BTS7960 IS output, the selector drum N20 with its detent contacts and wrap index, the aim train, the
-// cock / sear / release train, the capstan with a line model (slack retrieve or anchored tow), the battery and an
-// optional HX711. Faults can be injected. One global instance (the firmware Io uses plain function pointers).
+// PC simulation of the D51 base station hardware for the firmware tests (base/spec/D51.md): the wiper motor (DC motor
+// line, self-locking worm), the BTS7960 IS output, the launch train (sprag #1 forward, the backstop holds the big gear
+// on backward turns, the rack draws the carriage, the relieved tooth releases it), the spincast reel (rotor geared
+// 1.25 x to the shaft in both senses, pickup pin in on forward turns and out on backward ones, line wound at the pack
+// radius of the stationary spool), the line (cock slack, the dart in the carriage, flight, a free or anchored dart, a
+// snag), the contacts SW_HOME, SW_SEATED, SW_INDEX (6-bump cam) and the battery. Faults can be injected. One global
+// instance (the firmware Io uses plain function pointers).
 #pragma once
 #include <math.h>
 #include <stdint.h>
@@ -12,111 +15,116 @@
 #include "../grappstar_base/base_logic.h"
 
 struct Sim {
-  gb::Cfg c;                       // copy of the firmware config (geometry)
+  gb::Cfg c;                       // copy of the firmware config (geometry as built)
   // ---- truth
   double wiperDeg = 0;             // wiper output angle
-  double aimPh = 0, cockPh = 0;    // train phases (deg of wiper travel)
-  double drumDeg = 0;              // drum angle
+  double cockPh = 0;               // big gear phase (forward wiper deg from rest)
   bool fired = false; int shots = 0;
-  double lineOut = 0.0;            // m out (0 = dart seated in the launcher)
-  double anchorTautAt = -1;        // tow: line length at which the anchored line goes taut (-1 = slack retrieve)
-  double anchorK = 40;             // N per m of capstan travel after taut
-  double seatAtLine = 0.0;         // retrieve: dart seats when lineOut reaches this
+  double pin = 1;                  // pickup pin: 0 = in, 1 = out (moves over pinTravelDeg of wiper)
+  double pinTravelDeg = 22.4;      // params pin cam (CAD 543b10b): the pin is in after 22.4 wiper deg of a forward run
+  bool dartIn = true;              // the dart sits in the carriage (seated when the carriage is home)
+  double slack = 0;                // loose line between the top pulley and the dart tail while the dart is in the carriage (m)
+  double lineOut = 0.0;            // m out beyond the carriage while the dart is out
+  double onSpool = 20.0;           // line on the stationary spool (m)
+  double anchorTautAt = -1;        // anchored dart: the line goes taut when lineOut reaches this (-1 = free dart)
+  double anchorK = 40;             // N per m of line wound in after taut
+  double snagAt = -1;              // a free dart snags when lineOut drops to this (-1 = never)
+  double dragN = 1.5;              // a free dart dragged over the ground
+  bool looseEnd = false;           // no dart tied on: the line end is loose (no tension, it just winds)
+  double seatK = 4000;             // N per m once the dart presses the pusher (line straight in the carriage)
+  double lineOutAfterShot = 3.5;   // flight
+  double peakTension = 0;          // highest dart-side tension (tests)
+  double slackAtShot = -1; int pinCatches = 0; int dryFires = 0;   // shot checks (a pin out at the shot catches the line)
   // ---- drive inputs
-  int wDir = 0, wDuty = 0, dDir = 0, dDuty = 0; bool drumAwake = false;
-  // ---- motor model
-  double n0rpm = 45, stallNm = 15, stallA = 18, freeA = 1.5, vbat0 = 12.4, rint = 0.05;
+  int wDir = 0, wDuty = 0;
+  // ---- motor model: 0.909 N m per amp above free (physics D51), so the firmware's default tension law is right
+  double n0rpm = 45, stallNm = 15.0, stallA = 18, freeA = 1.5, vbat0 = 12.4, rint = 0.05;
   double amps = 0, wRateDps = 0;
-  double inertiaMs = 0;            // wiper speed lag and coast time constant (0 = instant, the old model)
+  double inertiaMs = 0;            // wiper speed lag and coast time constant (0 = instant)
   double vel = 0;                  // signed wiper speed, deg/s (with inertia)
-  double drumDpsTrue = 7.5;        // a little slower than the firmware 8.1 estimate
-  double aimLoadNm = 0.5, cockMaxNm = 2.5, reelFreeNm = 0.4;
-  double capstanR = 0.0205;        // m (capstan d 40 + line)
+  double cockMaxNm = 2.65;         // physics D51: 2.9 N m at the wiper at the 395 cock stop (with the 0.25 base and gear drag)
+  double rotorDragNm = 0.103;      // rotor and drag disc while winding: the -1.5 N offset of the tension law
+  double pathGain = 2.10;          // reel-side / dart-side tension while winding (pickup pin wrap, eye, pulleys; physics D51)
+  double mesh = 0.97;              // bus gear to reel gear efficiency
+  double preloadN = 19.9;          // spring preload: the tow push on the carriage must stay below it
+  double pushFrac = 0.257;         // T (1 - cos 42 deg): the muzzle-roller push on the carriage per N of tension
   // ---- sensors
-  int encSign = +1; bool encMissing = false; int encGlitchEvery = 0; int encDropEvery = 0, encDropBurst = 3; uint32_t encReads = 0; bool magnetWeak = false;
+  double camOff = 17;              // where bump 0 of the index cam sits on the shaft (deg)
+  bool camBroken = false;          // SW_INDEX never closes
   double isAmpsPerVolt = 12.5;     // must match the firmware's WiperCfg
-  bool hxFitted = false; double hxCountsPerN = 21000; double hxOffset = 1234;
   bool vbatWired = true; double vbatOverride = -1;
+  uint32_t reboundMs = 0;          // SW_HOME bounces open this long after a release (D45: the PLA stop)
   // ---- fault injection
   uint16_t swStuckClosed = 0, swStuckOpen = 0;   // physical bits
   uint16_t swChatter = 0; uint32_t chatterSeed = 1;
-  bool drumJam = false;            // drum N20 does not move
-  double drumJamAbove = 1e9;       // drum cannot pass above this angle (jam)
-  bool toothOnTooth = false; double toothNeedWiper = 10; double toothWiperAcc = 0;   // LAUNCH dog blocked until the wiper turns
-  double aimDragDeg = 0;           // backward aim drags the big gear back up to this far, wiper deg (cad-launch review: up to
-                                   // 127 big-gear deg = 195.4 wiper deg)
   double extraLoadNm = 0;          // stall injection
   bool searBroken = false;         // the relieved tooth never lets go (no release)
-  // ---- contacts as cad-sensors and cad-launch build them, independent of the firmware's own constants (so a firmware
-  // default that does not match the CAD shows up here): SW_GAP is closed while the big gear is within +-14.9 big-gear
-  // deg of rest (+-22.9 wiper deg: mesh check of the bump against the contact pretravel, sensors_NOTES about +-15);
-  // SW_RAIL_LOW within +-9.76 crank deg of the LOW dead point, aim phase 0 (+-97.6 wiper deg, sensors_NOTES about +-9);
-  // SW_SEATED only with the carriage on its front stop (launch.py seat_geom: the plunger presses the rail-lip lever at
-  // HOME) and the dart seated
-  double gapWinDeg = 14.9 * 40.0 / 26.0, lowWinDeg = 97.6;
   // ---- log
   std::vector<std::string> out;
   gb::Saved nvs; bool nvsHas = false; int saves = 0; uint32_t saveSeq = 0, saveT = 0;
-  uint32_t t = 0;
+  uint32_t t = 0, releaseT = 0;
 
-  // collar (lens B table 4.1): engaged in LAUNCH below lnEngageDeg, in REEL above nrEngageDeg; a tip to tip landing
-  // blocks the train until the wiper turned toothNeedWiper. The dogs have a free window (dogWindowDeg).
-  bool inLaunch() const { return drumDeg <= c.lnEngageDeg && !dogTip; }
-  bool inReel() const { return drumDeg >= c.nrEngageDeg && !dogTip; }
-  double win = 30;                 // collar position in its dog window (0 = backward flank)
-  double slack = 0, maxSlack = 0;  // line slack between the reel and the dart side (unwrap without take-up makes it)
-  double wrapsExact() const { if (drumDeg <= c.wrapFromDeg) return 0; if (drumDeg >= c.wrapToDeg) return c.wrapsFull; return c.wrapsFull * (drumDeg - c.wrapFromDeg) / (c.wrapToDeg - c.wrapFromDeg); }
-  int wrapsTrue() const { return (int)floor(wrapsExact() + 0.15); }
-  // each code edge switches a little off its nominal angle (printed bumps): fixed offsets up to +-edgeJitter deg
-  double edgeJitter = 1.5; double edgeOff[8] = {0.9, -1.2, 0.4, -0.7, 1.4, -0.3, 0.6, -1.0};
-  int sectorTrue() const { int k = 0; while (k < gb::SEC_COUNT - 1 && drumDeg >= c.edgeDeg[k] + edgeOff[k] * edgeJitter / 1.5) k++; return k; }
-  int dryFires = 0;               // the collar left the LAUNCH dwell with the spring drawn (must never happen)
-  bool dogTip = false; bool handLatched = false;
-  double cockLoad() const {        // the rack is engaged from homeOpenDeg to the release tooth
-    if (fired || cockPh < c.homeOpenDeg) return 0.5;
+  double rPack() const {           // spool pack radius (m), same packing as the firmware model
+    double on = onSpool < 0 ? 0 : onSpool > c.lineTotalM ? c.lineTotalM : onSpool;
+    double re = c.spoolREmpty, rf = c.spoolRFull;
+    return sqrt(re * re + (rf * rf - re * re) * on / c.lineTotalM) / 1000.0;
+  }
+  double carriageTravel() const {  // m drawn back from the front stop
+    if (fired || cockPh < c.homeOpenDeg) return 0;
     double f = (cockPh - c.homeOpenDeg) / (c.releaseDeg - c.homeOpenDeg); if (f > 1) f = 1;
-    return 0.5 + cockMaxNm * (0.3 + 0.7 * f);
+    return 0.2409 * f;
   }
-  double tension() const {
-    if (anchorTautAt < 0) return lineOut > seatAtLine + 0.02 ? 1.0 : 0;   // slack retrieve: light take-up
-    double reeled = anchorTautAt - lineOut; return reeled > 0 ? reeled * anchorK : 0.5;
+  double cockLoad() const {        // the rack is engaged from the first tooth to the release
+    if (fired || cockPh < c.homeOpenDeg) return 0.3;
+    double f = (cockPh - c.homeOpenDeg) / (c.releaseDeg - c.homeOpenDeg); if (f > 1) f = 1;
+    return 0.3 + cockMaxNm * (0.35 + 0.65 * f);
   }
-  bool seated() const { return anchorTautAt < 0 && lineOut <= seatAtLine + 0.01; }   // the dart itself (truth)
-  bool carriageHome() const { return fired || cockPh < c.homeOpenDeg; }
+  double tension() const {         // dart side, N
+    if (dartIn) return slack < 0 ? -slack * seatK : 0;
+    if (looseEnd) return 0;
+    if (lineOut < 0) return -lineOut * seatK;                 // jammed against a drawn carriage
+    if (anchorTautAt >= 0 && lineOut < anchorTautAt) return (anchorTautAt - lineOut) * anchorK;
+    if (snagAt >= 0 && lineOut < snagAt) return (snagAt - lineOut) * anchorK + dragN;
+    return lineOut > 0 ? dragN : 0;
+  }
+  bool carriageHome() const {
+    if (fired && reboundMs && t - releaseT > 30 && t - releaseT < 30 + reboundMs) return false;   // D45 rebound
+    if (pushed()) return false;
+    return fired || cockPh < c.homeOpenDeg;
+  }
+  bool pushed() const { return !dartIn && tension() * pushFrac > preloadN && (fired || cockPh < c.homeOpenDeg); }
+  bool seated() const { return dartIn && carriageHome(); }
 
   uint16_t contactsRaw() {
     uint16_t b = 0;
     auto setb = [&](int id, bool v) { int bit = c.swBit[id]; if (bit >= 0 && v) b |= (1 << bit); };
-    int code = c.secCode[sectorTrue()];
-    setb(gb::SW_DRUM_A, code & 1); setb(gb::SW_DRUM_B, code & 2); setb(gb::SW_DRUM_C, code & 4);
-    setb(gb::SW_DOG_L, inLaunch()); setb(gb::SW_DOG_R, inReel());
-    double wf = wrapsExact() - floor(wrapsExact());
-    setb(gb::SW_ARM, c.armHomeOpen ? !(wf < 0.014 || wf > 0.986) : (wf < 0.03 || wf > 0.97));   // cad-reel: opens +-5 deg at home
-    { double m = fmod(wiperDeg, 60.0); if (m < 0) m += 60; setb(gb::SW_INDEX, m < 10); }   // 6-bump index cam
-    setb(gb::SW_N20, !handLatched);
-    double g = fmod(cockPh, c.cycleDeg); if (g < 0) g += c.cycleDeg;
-    setb(gb::SW_GAP, !fired ? (g >= c.cycleDeg - gapWinDeg || g < gapWinDeg) : (cockPh >= c.cycleDeg - gapWinDeg));
-    setb(gb::SW_SEATED, seated() && carriageHome());
     setb(gb::SW_HOME, carriageHome());
-    double am = fmod(aimPh, c.aimCycleDeg); if (am < 0) am += c.aimCycleDeg;
-    setb(gb::SW_RAIL_LOW, am < lowWinDeg || am >= c.aimCycleDeg - lowWinDeg);
+    setb(gb::SW_SEATED, seated());
+    { double m = fmod(wiperDeg - camOff, 60.0); if (m < 0) m += 60; setb(gb::SW_INDEX, !camBroken && m < c.bumpDeg); }
     b |= swStuckClosed; b &= ~swStuckOpen;
     if (swChatter) { chatterSeed = chatterSeed * 1103515245u + 12345u; if ((chatterSeed >> 16) & 1) b ^= swChatter; }
     return b;
   }
 
+  // wind (dDeg < 0: backward wiper travel) or nothing (forward: the pin is in, the rotor spins past the line)
+  void reel(double wiperBack) {
+    double wound = wiperBack / 360.0 * c.rotorRatio * 2 * M_PI * rPack();
+    onSpool += wound;
+    if (dartIn) { slack -= wound; return; }                   // straight line: the tension rises fast (seatK)
+    lineOut -= wound;
+    if (lineOut <= 0 && (fired || cockPh < c.homeOpenDeg)) { dartIn = true; slack = lineOut; lineOut = 0; }   // tail first into the carriage
+    // (carriage drawn: the dart jams at the carriage, lineOut goes negative and the tension rises)
+  }
+
   // advance the truth by dt ms
   void step(uint32_t dt) {
     double s = dt / 1000.0;
-    bool engaged = inLaunch() || inReel();
-    // ---- wiper: the load only acts once the collar is against a flank
-    bool atFlank = engaged && ((wDir > 0 && win >= c.dogWindowDeg - 1e-6) || (wDir < 0 && win <= 1e-6));
-    double load = 0.2 + extraLoadNm;
-    if (wDir > 0) load += 0.1;                                       // take-up bus (forward in every mode)
-    if (wDir != 0 && atFlank) {
-      if (inLaunch()) load += (wDir == c.aimDir) ? aimLoadNm : cockLoad();
-      else if (inReel() && wDir != c.reelDir) load += 1000;          // sprag #2 backstop: cannot turn out
-      else if (inReel() && wDir == c.reelDir) load += reelFreeNm + tension() * capstanR * c.capstanPerWiper;
+    // ---- load at the wiper
+    double load = extraLoadNm;
+    if (wDir > 0) load += 0.2 + cockLoad() + 0.05;            // forward: the big gear (sprag #1) and the rotor spinning back
+    if (wDir < 0) {                                           // backward: the backstop holds the big gear; the rotor winds
+      load += rotorDragNm;
+      if (pin >= 1) load += c.rotorRatio * rPack() * pathGain * tension() / mesh;
     }
     double v = vbat();
     double frac = wDuty / 255.0 * v / 12.6;
@@ -128,57 +136,30 @@ struct Sim {
       if (amps > cap || rpm == 0) amps = rpm == 0 ? cap : amps;
     } else amps = 0;
     double tgt = wDir * rpm * 6.0;
-    if (inertiaMs > 0) {                              // first-order lag; a load at the flank stops a coast faster
-      double k = fmin(1.0, dt / inertiaMs); vel += (tgt - vel) * k;
-      if (wDir == 0 && engaged && ((vel > 0 && win >= c.dogWindowDeg - 1e-6) || (vel < 0 && win <= 1e-6)) && (inLaunch() || inReel())) vel *= 0.5;
-      if (inReel() && vel * c.reelDir < 0 && win <= 1e-6) vel = 0;   // sprag #2
-      if (fabs(vel) < 0.5 && wDir == 0) vel = 0;
-    } else vel = tgt;
+    if (inertiaMs > 0) { double k = fmin(1.0, dt / inertiaMs); vel += (tgt - vel) * k; if (fabs(vel) < 0.5 && wDir == 0) vel = 0; }
+    else vel = tgt;
     double dDeg = vel * s;
     wRateDps = vel;
-    int mDir = dDeg > 0 ? 1 : dDeg < 0 ? -1 : 0;     // the way the shaft actually turns (coast included)
     wiperDeg += dDeg;
-    double ad = fabs(dDeg);
-    if (ad > 0) {
-      if (mDir > 0) { double t = ad / 360.0 * 0.39; slack = fmax(0, slack - t); }   // take-up: 2.5 x a 50 mm core per turn   // take-up winds slack in (clutch slips beyond)
-      if (dogTip) { toothWiperAcc += ad; if (toothWiperAcc >= toothNeedWiper) { dogTip = false; toothWiperAcc = 0; } }
-      else if (engaged) {
-        double drive = 0;                                            // travel beyond the window
-        if (mDir > 0) { double room = fmax(0.0, c.dogWindowDeg - win); double u = fmin(room, ad); win += u; drive = ad - u; }
-        else { double room = fmax(0.0, win); double u = fmin(room, ad); win -= u; drive = ad - u; }
-        if (drive > 0 && inLaunch()) {
-          if (mDir == c.aimDir) {
-            aimPh = fmod(aimPh + drive, c.aimCycleDeg);
-            if (!fired && cockPh > c.homeOpenDeg - 1) cockPh = fmax(c.homeOpenDeg - 1, cockPh - drive);   // drawn spring follows back (decock)
-            else if (!fired && aimDragDeg > 0) cockPh = fmax(-aimDragDeg, cockPh - drive);   // cad-launch: the big gear follows the sprag drag back (gap opens)
-          } else {
-            double before = cockPh; cockPh += drive;
-            if (!fired && !searBroken && before < c.releaseDeg && cockPh >= c.releaseDeg) { fired = true; shots++; lineOut = lineOutAfterShot; }
-            if (fired && cockPh >= c.cycleDeg - 5) { cockPh -= c.cycleDeg; fired = false; }
-          }
-        } else if (drive > 0 && inReel() && mDir == c.reelDir) {
-          lineOut -= drive / 360.0 * c.capstanPerWiper * 2 * M_PI * capstanR; if (lineOut < 0) lineOut = 0;
-        }
-      } else if (mDir > 0 && anchorTautAt < 0 && lineOut > seatAtLine) {   // NEUTRAL: take-up pulls a free dart home
-        lineOut = fmax(seatAtLine, lineOut - ad / 360.0 * 0.39);
+    if (dDeg > 0) {                                           // forward: pin in, big gear forward
+      pin = fmax(0.0, pin - dDeg / pinTravelDeg);
+      double before = cockPh, travel0 = carriageTravel(); cockPh += dDeg;
+      if (dartIn) slack += carriageTravel() - travel0;        // the carriage takes the dart back: slack on the line
+      if (!fired && !searBroken && before < c.releaseDeg && cockPh >= c.releaseDeg) {
+        fired = true; shots++; releaseT = t;
+        slackAtShot = slack; if (pin > 0.2) pinCatches++;
+        if (!dartIn) dryFires++;
+        if (dartIn) { dartIn = false; lineOut = lineOutAfterShot; onSpool -= lineOutAfterShot + fmax(0.0, slack); slack = 0; }
       }
+      if (fired && cockPh >= c.cycleDeg - 5) { cockPh -= c.cycleDeg; fired = false; }
+    } else if (dDeg < 0) {                                    // backward: pin out, then the rotor winds
+      double back = -dDeg, toPin = (1 - pin) * pinTravelDeg;
+      if (toPin > 0) { double u = fmin(back, toPin); pin += u / pinTravelDeg; back -= u; if (pin > 1) pin = 1; }
+      if (back > 0) reel(back);
     }
-    // ---- drum
-    if (dDir != 0 && drumAwake && !drumJam) {
-      double nd = drumDeg + dDir * c.drumSign * drumDpsTrue * (dDuty / 255.0) * s;
-      if (nd > drumJamAbove && nd > drumDeg) nd = fmax(drumDeg, fmin(nd, drumJamAbove));   // a jam blocks forward motion only
-      if (nd < c.secLoDeg) nd = c.secLoDeg; if (nd > c.secHiDeg) nd = c.secHiDeg;   // groove ends
-      if (toothOnTooth && ((drumDeg > c.lnEngageDeg && nd <= c.lnEngageDeg) || (drumDeg < c.nrEngageDeg && nd >= c.nrEngageDeg))) { dogTip = true; toothWiperAcc = 0; }
-      if (nd > c.lnEngageDeg && nd < c.nrEngageDeg) dogTip = false;
-      if (drumDeg <= c.lnEngageDeg && nd > c.lnEngageDeg && !fired && cockPh > c.homeOpenDeg && cockPh < c.releaseDeg) { dryFires++; cockPh = 0; }
-      // unwrapping frees one capstan turn of line per wrap: slack unless the take-up winds it in
-      double w0 = wrapsExact(); double d0 = drumDeg; drumDeg = nd; double w1 = wrapsExact(); drumDeg = d0;
-      if (w1 < w0) { slack += (w0 - w1) * M_PI * capstanR * 2; maxSlack = fmax(maxSlack, slack); }
-      drumDeg = nd;
-    }
+    double tn = tension(); if (tn > peakTension) peakTension = tn;
     t += dt;
   }
-  double lineOutAfterShot = 8.0;
   double vbat() const { if (vbatOverride >= 0) return vbatOverride; return vbat0 - rint * amps; }
 };
 
@@ -186,29 +167,17 @@ extern Sim S;
 
 // Io callbacks into the global sim
 inline void simWiper(int dir, int duty) { S.wDir = dir; S.wDuty = duty; }
-inline void simDrum(int dir, int duty) { S.dDir = dir; S.dDuty = duty; }
-inline void simDrumSleep(bool a) { S.drumAwake = a; }
-inline int simAngle(uint8_t* st) {
-  S.encReads++;
-  if (S.encMissing) { *st = 0; return -1; }
-  if (S.encDropEvery && (S.encReads % S.encDropEvery) < (uint32_t)S.encDropBurst) return -1;   // I2C read failed (burst)
-  if (S.encGlitchEvery && S.encReads % S.encGlitchEvery == 0) { *st = gb::AS_MD; return (int)((S.encReads * 977) % 4096); }
-  double a = fmod(S.wiperDeg * S.encSign, 360.0); if (a < 0) a += 360;
-  *st = gb::AS_MD | (S.magnetWeak ? gb::AS_ML : 0);
-  return ((int)lround(a * 4096.0 / 360.0)) & 4095;
-}
 inline float simIs() {
   if (!S.wDir || S.wDuty == 0) return 0.002f;
   return (float)(S.amps / S.isAmpsPerVolt * (S.wDuty / 255.0));   // IS reports only during the on time
 }
 inline float simVbat() { return S.vbatWired ? (float)S.vbat() : NAN; }
 inline uint16_t simSw() { return S.contactsRaw(); }
-inline float simHx() { return S.hxFitted ? (float)(S.hxOffset + S.tension() * S.hxCountsPerN) : NAN; }
 inline void simSave(const gb::Saved& s) { S.nvs = s; S.nvsHas = true; S.saves++; S.saveSeq = s.seq; S.saveT = S.t; }
 inline void simOut(const char* l) { S.out.push_back(l); if (getenv("SIMLOG")) printf("      [%6u] %s\n", (unsigned)S.t, l); }
 inline uint32_t simRand() { static uint32_t x = 12345; x = x * 1664525u + 1013904223u; return x; }
 
 inline gb::Io simIo() {
-  gb::Io io; io.wiper = simWiper; io.drum = simDrum; io.drumSleep = simDrumSleep; io.angle = simAngle; io.wiperIsVolts = simIs;
-  io.vbat = simVbat; io.switches = simSw; io.hxRaw = simHx; io.save = simSave; io.out = simOut; io.rand32 = simRand; return io;
+  gb::Io io; io.wiper = simWiper; io.wiperIsVolts = simIs; io.vbat = simVbat; io.switches = simSw; io.save = simSave; io.out = simOut;
+  io.rand32 = simRand; return io;
 }

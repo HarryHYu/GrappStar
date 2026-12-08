@@ -1,7 +1,7 @@
 // Randomized property test (fuzzer) for the GrappStar base firmware logic, against the simulation in sim.h.
-// For each seed: a fresh rig (sim + gb::Base), then a few hundred random steps mixing valid and invalid command lines,
-// time, fault injection in the sim, power cuts (Base rebuilt from the saved record, sim kept) and complete missions
-// (launch: mode, aim, cock, arm, fire; reel: wrap, reel, unwrap) so the firing and reel paths really run.
+// D51 fire-and-reel MVP. For each seed: a fresh rig (sim + gb::Base), then a few hundred random steps mixing valid and
+// invalid command lines, time, fault injection in the sim, power cuts (Base rebuilt from the saved record, sim kept) and
+// complete missions (shot: cock, arm, fire; reel: tow, release, retrieve) so the firing and reel paths really run.
 // Invariants are checked after every command and every 5 ms tick (see check* below).
 //
 // Build and run:  g++ -std=c++17 -O1 -g -fsanitize=address,undefined -I. -o test_fuzz test_fuzz.cpp && ./test_fuzz [seeds] [first]
@@ -52,6 +52,8 @@ int stepNow = 0;
 // cannot always see through those, the clean ones are firmware bugs
 void violation(const std::string& kind0, const std::string& detail) {
   bool proto = kind0.rfind("BAD_", 0) == 0 || kind0.rfind("ID_", 0) == 0 || kind0.rfind("REPLY_", 0) == 0;
+  // never excused by a hazard: a pin catch, a fire without a token, a motor in a resting state
+  if (kind0 == "PIN_CATCH" || kind0 == "FIRE_WITHOUT_TOKEN" || kind0 == "MOTOR_IN_REST_STATE") proto = true;
   std::string kind = kind0 + (tags.empty() || proto ? "" : " [hazard]");
   Kind& k = viol[kind];
   k.count++;
@@ -59,9 +61,9 @@ void violation(const std::string& kind0, const std::string& detail) {
   if (k.count == 1) {
     flushAdvance();
     std::string tg; for (auto& t : tags) tg += t + " ";
-    printf("\n*** VIOLATION %s (seed %u, step %d, t=%u ms): %s\n    hazards in this seed: %s\n    state %s phase %s fault %s, sim drum %.2f deg cockPh %.1f fired %d dogTip %d wDir %d dDir %d\n    last 30 lines:\n",
+    printf("\n*** VIOLATION %s (seed %u, step %d, t=%u ms): %s\n    hazards in this seed: %s\n    state %s phase %s fault %s, fw cock %.1f known %d, sim cockPh %.1f fired %d pin %.2f dartIn %d wDir %d\n    last 30 lines:\n",
            kind.c_str(), (unsigned)seedNow, stepNow, (unsigned)S.t, detail.c_str(), tg.empty() ? "none" : tg.c_str(),
-           STATE_NAME[B->state], PHASE_NAME[B->phase], B->fault ? FAULT_NAME[B->fault] : "-", S.drumDeg, S.cockPh, (int)S.fired, (int)S.dogTip, S.wDir, S.dDir);
+           STATE_NAME[B->state], PHASE_NAME[B->phase], B->fault ? FAULT_NAME[B->fault] : "-", B->cockPhase, (int)B->cockKnown, S.cockPh, (int)S.fired, S.pin, (int)S.dartIn, S.wDir);
     for (auto& l : logRing) printf("      %s\n", l.c_str());
   }
 }
@@ -89,7 +91,7 @@ double rd(double a, double b);
 bool fireAuth = false;                    // the base is in FIRE because a fire command with a valid token was accepted
 void checkStates(const char* where) {
   int st = B->state;
-  if (st != S_FIRE && !(st == S_AIM && B->firePending)) fireAuth = false;   // a fire queued behind the gap run keeps its authority
+  if (st != S_FIRE) fireAuth = false;
   else if (!fireAuth) violation("FIRE_WITHOUT_TOKEN", std::string("state FIRE without an accepted fire command (") + where + ")");
 }
 void tick() {
@@ -101,29 +103,29 @@ void tick() {
   static uint32_t fireEndT = 0; if (prevState == S_FIRE) fireEndT = S.t;
   if (S.shots > shots0 && prevState != S_FIRE && !(fireEndT && S.t - fireEndT < 400 && S.inertiaMs > 0))
     violation("SHOT_OUTSIDE_FIRE", std::string("sim fired while the base was in ") + STATE_NAME[prevState]);
-  if (S.dryFires) { violation("DRY_FIRE", "the collar left the LAUNCH dwell with the spring drawn"); S.dryFires = 0; }
-  // unwrapping without the take-up leaves loose line between the reel and the capstan
-  if (S.slack > 0.15) { violation("UNWRAP_SLACK", "loose line " + std::to_string(S.slack) + " m (unwrap without take-up)"); S.slack = 0; }
-  // backward with the REEL dogs engaged is only wrong once the collar presses the backward flank (sprag #2 holds the
-  // capstan): the centering jog moves inside the free dog window by design
-  if (S.wDir == -S.c.reelDir && S.wDuty > 0 && S.inReel() && S.win <= 1e-6)
-    violation("BACKWARD_IN_REEL", "wiper driven backward with the REEL dogs engaged (true drum " + std::to_string(S.drumDeg) + ")");
+  if (S.dryFires) { violation("DRY_FIRE", "the carriage was released without the dart in it"); S.dryFires = 0; }
+  if (S.pinCatches) { violation("PIN_CATCH", "released with the pickup pin out (the line would catch)"); S.pinCatches = 0; }
+  // forward drive moves the big gear toward the release: outside FIRE never within 25 deg of it
+  if (S.wDir == 1 && S.wDuty > 0 && prevState != S_FIRE && !S.fired && S.cockPh > S.c.releaseDeg - 25)
+    violation("FORWARD_NEAR_RELEASE", "wiper driven forward " + std::to_string(S.c.releaseDeg - S.cockPh) + " deg before the release in " + STATE_NAME[prevState]);
   static double towStartN = 0; static int lastSt = 0;
-  if (prevState == S_REEL && lastSt != S_REEL) towStartN = S.tension();   // a line already over the limit is not the tow's doing
+  if ((prevState == S_TOW || prevState == S_RETRIEVE) && lastSt != prevState) towStartN = S.tension();   // a line already over the limit is not the pull's doing
   lastSt = prevState;
-  if (getenv("TOWCHK") && (prevState == S_REEL || prevState == S_HOLD) && !B->takeupOnly && S.anchorTautAt >= 0 && S.tension() > fmax(1.3 * B->maxN, towStartN) + 3)
-    { violation("TOW_OVER_LIMIT", "true tension " + std::to_string(S.tension()) + " N, max_n " + std::to_string(B->maxN)); S.anchorTautAt = -1; }
+  if (getenv("TOWCHK") && (prevState == S_TOW || prevState == S_HOLD || prevState == S_RETRIEVE) && !S.dartIn && S.tension() > fmax(1.3 * B->maxN, towStartN) + 3)
+    { violation("PULL_OVER_LIMIT", "true tension " + std::to_string(S.tension()) + " N, max_n " + std::to_string(B->maxN) + " in " + STATE_NAME[prevState]); S.anchorTautAt = -1; S.snagAt = -1; }
   B->tick(S.t);
   if (S.saveSeq != B->saveDoneSeq && (int32_t)(S.t - S.saveT) >= 20) B->saveDoneSeq = S.saveSeq;   // NVS write done
   int st = B->state;
-  if ((st == S_IDLE || st == S_HOLD || st == S_FAULT) && (S.wDir != 0 || S.dDir != 0))
-    violation("MOTOR_IN_REST_STATE", std::string("state ") + STATE_NAME[st] + " wDir " + std::to_string(S.wDir) + " dDir " + std::to_string(S.dDir));
-  if ((st == S_FAULT || st == S_SAFING) && S.wDir != 0)
-    violation("WIPER_AFTER_FAULT", std::string("wiper still driven in ") + STATE_NAME[st]);
+  if ((st == S_IDLE || st == S_HOLD || st == S_FAULT) && S.wDir != 0)
+    violation("MOTOR_IN_REST_STATE", std::string("state ") + STATE_NAME[st] + " wDir " + std::to_string(S.wDir));
   checkStates("tick");
-  if (trace && (S.wDir || S.dDir) && S.t % 50 == 0)
-    printf("    trace t=%u %s %s fw: cock %.1f aim %.1f enc %.1f drum %.1f sec %d | sim: cockPh %.1f aimPh %.1f wiper %.1f drum %.2f sw 0x%02x win %.1f wDir %d\n", (unsigned)S.t,
-           STATE_NAME[B->state], PHASE_NAME[B->phase], B->cockPhase, B->aimPhase, B->enc.deg(), B->drumDeg, B->sec, S.cockPh, S.aimPh, S.wiperDeg, S.drumDeg, S.contactsRaw(), S.win, S.wDir);
+  static uint32_t tw0 = getenv("FUZZ_T0") ? atoi(getenv("FUZZ_T0")) : 0, tw1 = getenv("FUZZ_T1") ? atoi(getenv("FUZZ_T1")) : 0;
+  if (trace && S.t >= tw0 && S.t <= tw1)
+    printf("    tick t=%u %s fw cock %.1f idx %.1f last %.1f start %d dir %d edges %u | sim cockPh %.1f wiper %.1f vel %.0f sw 0x%02x wDir %d\n", (unsigned)S.t,
+           STATE_NAME[B->state], B->cockPhase, B->idx.deg, B->idx.last, (int)B->idx.lastStart, B->idx.lastDir, B->idx.edges, S.cockPh, S.wiperDeg, S.vel, S.contactsRaw(), S.wDir);
+  else if (trace && S.wDir && S.t % 50 == 0)
+    printf("    trace t=%u %s %s fw: cock %.1f idx %.1f line %.2f | sim: cockPh %.1f wiper %.1f pin %.2f lineOut %.2f T %.1f sw 0x%02x wDir %d\n", (unsigned)S.t,
+           STATE_NAME[B->state], PHASE_NAME[B->phase], B->cockPhase, B->idx.deg, B->lineM, S.cockPh, S.wiperDeg, S.pin, S.lineOut, S.tension(), S.contactsRaw(), S.wDir);
   scanEvents();
   if (B->telDue(S.t)) { char tel[300]; B->telemetry(tel, sizeof tel); validLine(tel, "TELEMETRY", false); }
 }
@@ -133,7 +135,7 @@ double midRate = 0; void injectFault();
 bool waitRest(uint32_t maxMs) { for (uint32_t i = 0; i < maxMs; i += 5) { tick(); if (midRate > 0 && rd(0,1) < midRate) injectFault(); if (resting()) return true; } return false; }
 
 // ------------------------------------------------------------------------------------------------ commands
-const std::vector<std::string> calibKeys = {"amps_per_volt", "offset_a", "hx_n_per_count", "drum_dps", "aim_home_deg", "trip_a", "enc_sign", "k_n_per_a", "free_a", "tension_offset_n"};
+const std::vector<std::string> calibKeys = {"amps_per_volt", "offset_a", "trip_a", "k_n_per_a", "free_a", "tension_offset_n", "cock_stop_deg", "takeup_n"};
 std::string lastReply;
 uint32_t lastToken = 0; bool haveToken = false;
 std::string cmd(const std::string& line) {
@@ -181,6 +183,10 @@ std::string cmd(const std::string& line) {
       if (!strcmp(c, "set") && in.str("key", &key))
         for (auto& ck : calibKeys) if (ck == key) tags.insert("miscal:" + ck);   // calibration values changed at random
       if (!strcmp(c, "cal") && in.boolean("force", &force) && force) tags.insert("forced_rest");
+      const char* what = nullptr;
+      if (!strcmp(c, "cal") && in.str("what", &what) && !strcmp(what, "seated")) tags.insert("seated_by_hand");
+      if (!strcmp(c, "cal") && in.str("what", &what) && !strcmp(what, "rest")) tags.insert("rest_by_hand");
+      if (!strcmp(c, "set") && in.str("key", &key) && (!strcmp(key, "require_seated") || !strcmp(key, "require_taut"))) tags.insert("interlock_changed");
     }
   }
   lastReply = r;
@@ -269,14 +275,12 @@ std::string obj(const std::string& c, std::vector<std::pair<std::string, std::st
   return s;
 }
 
-const std::vector<std::string> benignKeys = {"limit_n", "aim_tol", "aim_offset", "line_m", "cock_trip_a",
-                                             "vbat_low", "host_timeout_s", "require_seated", "vbat_wired"};
+const std::vector<std::string> benignKeys = {"limit_n", "line_m", "cock_trip_a", "tow_trip_a", "vbat_low", "host_timeout_s", "require_seated", "require_taut", "vbat_wired"};
 struct Range { double lo, hi; };
 Range keyRange(const std::string& k) {
-  static std::map<std::string, Range> m = {{"limit_n", {1, 150}}, {"k_n_per_a", {0.1, 200}}, {"free_a", {0, 10}}, {"amps_per_volt", {1, 200}},
-      {"offset_a", {0, 5}}, {"hx_n_per_count", {1e-7, 1}}, {"drum_dps", {5, 720}}, {"aim_tol", {0.1, 5}}, {"aim_offset", {-20, 20}},
-      {"line_m", {0, 100}}, {"trip_a", {3, 19}}, {"cock_trip_a", {3, 19}}, {"vbat_low", {6, 12}}, {"aim_home_deg", {-7200, 7200}},
-      {"host_timeout_s", {0, 600}}, {"require_seated", {0, 1}}, {"vbat_wired", {0, 1}}, {"enc_sign", {-1, 1}}};
+  static std::map<std::string, Range> m = {{"limit_n", {1, 60}}, {"k_n_per_a", {0.1, 200}}, {"free_a", {0, 10}}, {"amps_per_volt", {1, 200}},
+      {"offset_a", {0, 5}}, {"line_m", {0, 100}}, {"trip_a", {3, 19}}, {"cock_trip_a", {3, 19}}, {"tow_trip_a", {3, 19}}, {"vbat_low", {6, 12}},
+      {"cock_stop_deg", {280, 420}}, {"takeup_n", {0, 20}}, {"host_timeout_s", {0, 600}}, {"require_seated", {0, 1}}, {"require_taut", {0, 1}}, {"vbat_wired", {0, 1}}};
   auto it = m.find(k); return it == m.end() ? Range{0, 1} : it->second;
 }
 
@@ -288,11 +292,9 @@ std::string randomCommand() {
     case 2: return obj("stop", {});
     case 3: return obj(pr(0.3) ? "estop" : "stop", {});
     case 4: return obj("clear", {});
-    case 5: case 6: return obj("mode", {{"to", pr(0.1) ? std::string() : strJson({"LAUNCH", "NEUTRAL", "REEL", "WRAPPED", "launch", ""})}});
-    case 7: return obj("aim", {{"deg", pr(0.05) ? std::string() : numJson(6, 47.1)}});
-    case 8: return obj("cock", {});
-    case 9: return obj("arm", {});
-    case 10: {
+    case 5: case 6: return obj("cock", {});
+    case 7: return obj("arm", {});
+    case 8: {
       std::string t;
       int m = ri(0, 7);
       if (m < 3 && haveToken) t = std::to_string(lastToken);
@@ -302,36 +304,34 @@ std::string randomCommand() {
       else t = numJson(100000, 999999);
       return obj("fire", {{"token", t}});
     }
-    case 11: if (pr(0.3)) return obj("tidy", {{"ms", pr(0.5) ? std::string() : numJson(-100, 20000)}});
-             if (pr(0.2)) return obj(pr(0.5) ? "retrieve" : "decock", {});
-             return obj("wrap", {});
-    case 12: return obj("unwrap", {});
-    case 13: case 14:
-      return obj("reel", {{"duty", pr(0.3) ? std::string() : numJson(0, 1)}, {"max_n", pr(0.3) ? std::string() : numJson(0, 150)},
-                          {"until", pr(0.3) ? std::string() : strJson({"stop", "seated", "tension"})}});
-    case 15: case 16:
-      return obj("jog", {{"motor", pr(0.05) ? std::string() : strJson({"wiper", "drum"})},
+    case 9: return obj(pick(std::vector<std::string>{"mode", "aim", "wrap", "unwrap", "tidy", "decock"}), {{"to", "\"LAUNCH\""}, {"deg", "30"}});   // gone in D51
+    case 10: case 11:
+      return obj("reel", {{"duty", pr(0.3) ? std::string() : numJson(0, 1)}, {"max_n", pr(0.3) ? std::string() : numJson(0, 60)},
+                          {"until", pr(0.3) ? std::string() : strJson({"stop", "seated", "tension"})}, {"max_s", pr(0.8) ? std::string() : numJson(0, 700)}});
+    case 12: return obj("tow", {{"duty", pr(0.5) ? std::string() : numJson(0, 1)}, {"max_n", pr(0.3) ? std::string() : numJson(0, 60)}});
+    case 13: return obj("retrieve", {{"duty", pr(0.6) ? std::string() : numJson(0, 1)}, {"max_n", pr(0.6) ? std::string() : numJson(0, 60)}, {"max_s", pr(0.7) ? std::string() : numJson(0, 700)}});
+    case 14: case 15:
+      return obj("jog", {{"motor", pr(0.8) ? std::string() : strJson({"wiper", "drum"})},
                          {"dir", pr(0.7) ? std::string(pr(0.5) ? "1" : "-1") : numJson(-1, 1)}, {"ms", pr(0.3) ? std::string() : numJson(0, 1500)}});
-    case 17: {
-      std::string w = strJson({"current", "free", "tare", "aim", "aim_home", "aim_forget", "cock_rest", "decock", "decock", "drum"});
+    case 16: {
+      std::string w = strJson({"current", "free", "factory", "rest", "seated", "tare", "aim", "decock"});
       std::vector<std::pair<std::string, std::string>> kv = {{"what", pr(0.05) ? std::string() : w}};
-      if (w == "\"aim\"" && pr(0.8)) kv.push_back({"deg", numJson(6, 47.1)});
-      if (w == "\"cock_rest\"" && pr(0.05)) { kv.push_back({"force", "true"}); }
+      if (w == "\"rest\"" && pr(0.05)) { kv.push_back({"force", "true"}); }
       return obj("cal", kv);
     }
-    case 18: case 19: {
+    case 17: case 18: {
       std::string key = pr(0.1) ? pick(calibKeys) : pr(0.9) ? pick(benignKeys) : randString(ri(0, 8));
       Range r = keyRange(key);
-      std::string val = (key == "require_seated" || key == "vbat_wired") && pr(0.7) ? (pr(0.5) ? "true" : "false") : numJson(r.lo, r.hi);
+      std::string val = (key == "require_seated" || key == "require_taut" || key == "vbat_wired") && pr(0.7) ? (pr(0.5) ? "true" : "false") : numJson(r.lo, r.hi);
       return obj("set", {{"key", pr(0.05) ? std::string() : "\"" + key + "\""}, {"val", pr(0.05) ? std::string() : val}});
     }
-    case 20: {
+    case 19: {
       std::vector<std::string> ks = benignKeys; ks.insert(ks.end(), calibKeys.begin(), calibKeys.end());
-      ks.push_back("fw"); ks.push_back("params"); ks.push_back("pitch_range"); ks.push_back("nope");
+      ks.push_back("fw"); ks.push_back("params"); ks.push_back("rail_deg"); ks.push_back("k_now"); ks.push_back("tension_cal"); ks.push_back("nope");
       return obj("get", {{"key", pr(0.05) ? std::string() : "\"" + pick(ks) + "\""}});
     }
-    case 21: return obj(pick(std::vector<std::string>{"fly", "PING", "", "fire\\u0000"}), {});
-    case 22: return obj("", {{"what", "1"}});        // no cmd
+    case 20: return obj(pick(std::vector<std::string>{"fly", "PING", "", "fire\\u0000"}), {});
+    case 21: return obj("", {{"what", "1"}});        // no cmd
     default: return obj("status", {});
   }
 }
@@ -352,13 +352,11 @@ std::string garbage() {
 }
 
 // ------------------------------------------------------------------------------------------------ rig
-extern bool indexSeed;
 void buildBase() {
   B.reset(new Base());
-  if (indexSeed) B->c.swBit[SW_INDEX] = 11;   // D12: no magnet, the 6-bump index cam is the angle source
   S.c = B->c;
   Io io = simIo(); io.saveTun = fuzzSaveTun; B->io = io;
-  B->saveAck = true;                       // like the sketch: motors wait for the flash write (acked 20 ms later in tick())
+  B->saveAck = true;                       // like the sketch: the motor waits for the flash write (acked 20 ms later in tick())
   B->w.c.ampsPerVolt = (float)S.isAmpsPerVolt;
   B->restoreTun(tunHas ? &tunStore : nullptr);
   B->begin(S.t);
@@ -367,109 +365,85 @@ void buildBase() {
 }
 void powerCut() {
   flushAdvance(); logl("POWER CUT");
-  S.wDir = 0; S.wDuty = 0; S.dDir = 0; S.dDuty = 0; S.drumAwake = false;   // the bridges lose power first
+  S.wDir = 0; S.wDuty = 0;                 // the bridge loses power first
   S.out.clear(); outSeen = 0;
   buildBase();
   run(100);
 }
-bool indexSeed = false;
 void freshRig() {
-  S = Sim(); S.encMissing = indexSeed; S.inertiaMs = seedNow % 3 == 1 ? 40 : seedNow % 3 == 2 ? 100 : 0; S.aimDragDeg = seedNow % 4 == 3 ? 195.4 : 0; /* wiper inertia and coast in 2 of 3 seeds */ tunHas = false; logRing.clear(); tags.clear(); outSeen = 0; haveToken = false; idCounter = 0; pendingAdvance = 0;
+  S = Sim(); S.inertiaMs = seedNow % 3 == 1 ? 40 : seedNow % 3 == 2 ? 100 : 0; S.camOff = (seedNow * 37) % 60;   // wiper coast in 2 of 3 seeds
+  tunHas = false; logRing.clear(); tags.clear(); outSeen = 0; haveToken = false; idCounter = 0; pendingAdvance = 0;
   buildBase();
   run(100);
-  cmd("{\"id\":0,\"cmd\":\"cal\",\"what\":\"cock_rest\"}");   // a new build starts at rest
 }
 
 // ------------------------------------------------------------------------------------------------ fault injection
 void healAll() {
-  S.drumJam = false; S.drumJamAbove = 1e9; S.swStuckClosed = 0; S.swStuckOpen = 0; S.swChatter = 0; S.encMissing = indexSeed;
-  S.encGlitchEvery = 0; S.magnetWeak = false; S.extraLoadNm = 0; S.vbatOverride = -1; S.toothOnTooth = false; S.searBroken = false; S.handLatched = false;
-  tags.erase("stuck_contact");             // (a belief it left behind may survive, but the sensor tells the truth again)
+  S.swStuckClosed = 0; S.swStuckOpen = 0; S.swChatter = 0; S.extraLoadNm = 0; S.vbatOverride = -1; S.searBroken = false; S.camBroken = false;
+  // (the tag stays: a belief a lying contact left behind, such as the seated latch, survives the repair)
   flushAdvance(); logl("inject: heal all");
 }
+void dartSeated() { if (S.fired || S.cockPh < S.c.homeOpenDeg) { S.dartIn = true; S.slack = 0; S.lineOut = 0; S.anchorTautAt = -1; S.snagAt = -1; } }
+void dartOut(double m) { if (S.dartIn && !(S.fired || S.cockPh < S.c.homeOpenDeg)) return; S.dartIn = false; S.lineOut = m; S.onSpool = S.c.lineTotalM - m; S.slack = 0; S.anchorTautAt = -1; S.snagAt = -1; }
 void injectFault() {
-  int k = ri(0, 14); std::string d;
+  int k = ri(0, 12); std::string d;
   switch (k) {
-    case 0: S.drumJam = !S.drumJam; d = std::string("drumJam=") + (S.drumJam ? "1" : "0"); break;
-    case 1: S.drumJamAbove = pr(0.5) ? 1e9 : rd(0, 340); d = "drumJamAbove=" + fmtShort(S.drumJamAbove); break;
-    case 2: { int b = ri(0, 11); S.swStuckClosed ^= (1 << b); S.swStuckOpen &= ~S.swStuckClosed; d = "swStuckClosed=" + std::to_string(S.swStuckClosed); tags.insert("stuck_contact"); break; }
-    case 3: { int b = ri(0, 11); S.swStuckOpen ^= (1 << b); S.swStuckClosed &= ~S.swStuckOpen; d = "swStuckOpen=" + std::to_string(S.swStuckOpen); tags.insert("stuck_contact"); break; }
-    case 4: { int b = ri(0, 11); S.swChatter ^= (1 << b); d = "swChatter=" + std::to_string(S.swChatter); break; }
-    case 5: if (indexSeed) break; S.encMissing = !S.encMissing; d = std::string("encMissing=") + (S.encMissing ? "1" : "0"); break;
-    case 6: S.encGlitchEvery = pr(0.5) ? 0 : ri(3, 50); S.magnetWeak = pr(0.3); d = "encGlitchEvery=" + std::to_string(S.encGlitchEvery); break;
-    case 7: S.extraLoadNm = pick(std::vector<double>{0, 0, 3, 8, 14.5, 30}); d = "extraLoadNm=" + fmtShort(S.extraLoadNm); break;
-    case 8: S.vbatOverride = pick(std::vector<double>{-1, -1, 12.0, 9.5, 8.0, 5.0, 0.3}); d = "vbatOverride=" + fmtShort(S.vbatOverride); break;
-    case 9: S.toothOnTooth = !S.toothOnTooth; S.toothNeedWiper = pr(0.8) ? rd(2, 30) : 1e9; d = std::string("toothOnTooth=") + (S.toothOnTooth ? "1" : "0") + " need " + fmtShort(S.toothNeedWiper); break;
-    case 10: if (pr(0.5)) { S.lineOut = 0; S.seatAtLine = 0; S.anchorTautAt = -1; d = "dart seated"; } else { S.lineOut = rd(0.5, 15); S.seatAtLine = 0; S.anchorTautAt = -1; d = "dart out " + fmtShort(S.lineOut); } break;
-    case 11: S.anchorTautAt = S.lineOut - rd(0, 1); S.anchorK = rd(20, getenv("KMAX") ? atof(getenv("KMAX")) : 100); d = "tow anchor taut at " + fmtShort(S.anchorTautAt); break;
-    case 12: S.hxFitted = !S.hxFitted; d = std::string("hxFitted=") + (S.hxFitted ? "1" : "0"); break;
-    case 13: S.handLatched = !S.handLatched; d = std::string("handLatched=") + (S.handLatched ? "1" : "0"); break;
-    default: S.searBroken = pr(0.5); d = std::string("searBroken=") + (S.searBroken ? "1" : "0"); break;
+    case 0: { int b = ri(0, 2); S.swStuckClosed ^= (1 << b); S.swStuckOpen &= ~S.swStuckClosed; d = "swStuckClosed=" + std::to_string(S.swStuckClosed); tags.insert("stuck_contact"); break; }
+    case 1: { int b = ri(0, 2); S.swStuckOpen ^= (1 << b); S.swStuckClosed &= ~S.swStuckOpen; d = "swStuckOpen=" + std::to_string(S.swStuckOpen); tags.insert("stuck_contact"); break; }
+    case 2: { int b = ri(0, 2); S.swChatter ^= (1 << b); d = "swChatter=" + std::to_string(S.swChatter); if (b < 2) tags.insert("stuck_contact"); break; }
+    case 3: S.extraLoadNm = pick(std::vector<double>{0, 0, 2, 5, 10, 30}); d = "extraLoadNm=" + fmtShort(S.extraLoadNm); break;
+    case 4: S.vbatOverride = pick(std::vector<double>{-1, -1, 12.0, 9.5, 8.0, 5.0, 0.3}); d = "vbatOverride=" + fmtShort(S.vbatOverride); break;
+    case 5: S.camBroken = !S.camBroken; d = std::string("camBroken=") + (S.camBroken ? "1" : "0"); if (S.camBroken) tags.insert("cam_broken"); break;
+    case 6: S.searBroken = pr(0.5); d = std::string("searBroken=") + (S.searBroken ? "1" : "0"); break;
+    case 7: dartSeated(); d = "dart seated (if the carriage is home)"; break;
+    case 8: dartOut(rd(0.3, 15)); d = "dart out " + fmtShort(S.lineOut); break;
+    case 9: if (!S.dartIn) { S.anchorTautAt = S.lineOut - rd(0, 1); S.anchorK = rd(20, getenv("KMAX") ? atof(getenv("KMAX")) : 600); d = "anchored, taut at " + fmtShort(S.anchorTautAt); } break;
+    case 10: if (!S.dartIn) { S.snagAt = S.lineOut - rd(0, 2); S.anchorK = rd(50, 500); d = "snag at " + fmtShort(S.snagAt); } break;
+    case 11: S.anchorTautAt = -1; S.snagAt = -1; d = "released"; break;
+    default: S.reboundMs = pick(std::vector<uint32_t>{0, 0, 150, 400}); d = "reboundMs=" + std::to_string(S.reboundMs); break;
   }
   flushAdvance(); logl("inject: " + d);
 }
 
 // ------------------------------------------------------------------------------------------------ missions
 std::string idn() { return std::to_string(++idCounter); }
-void missionLaunch() {
-  flushAdvance(); logl("-- mission launch");
+void missionShot() {
+  flushAdvance(); logl("-- mission shot");
   if (B->state == S_FAULT) cmd("{\"id\":" + idn() + ",\"cmd\":\"clear\"}");
   if (!resting()) { cmd("{\"id\":" + idn() + ",\"cmd\":\"stop\"}"); run(250); }
-  cmd("{\"id\":" + idn() + ",\"cmd\":\"mode\",\"to\":\"LAUNCH\"}"); waitRest(25000);
-  if (B->phase == PH_UNKNOWN) {
-    if (B->closed(SW_HOME)) cmd("{\"id\":" + idn() + ",\"cmd\":\"cock\"}");
-    else cmd("{\"id\":" + idn() + ",\"cmd\":\"cal\",\"what\":\"decock\"}");
-    waitRest(40000);
-  }
-  if (B->phase == PH_REST || pr(0.2)) {
-    double deg = rd(7, 46);
-    cmd("{\"id\":" + idn() + ",\"cmd\":\"aim\",\"deg\":" + fmtShort(deg) + "}"); waitRest(60000);
-  }
-  if (pr(0.5)) { cmd("{\"id\":" + idn() + ",\"cmd\":\"cock\"}"); waitRest(30000); }
-  if (pr(0.85)) { S.lineOut = 0; S.seatAtLine = 0; S.anchorTautAt = -1; flushAdvance(); logl("inject: dart seated"); run(50); }
+  if (pr(0.85)) { dartSeated(); flushAdvance(); logl("inject: dart seated"); run(50); }
+  cmd("{\"id\":" + idn() + ",\"cmd\":\"cock\"}");
+  if (pr(0.1)) { run(ri(5, 6000)); cmd("{\"id\":" + idn() + ",\"cmd\":\"" + (pr(0.5) ? "stop" : "estop") + "\"}"); }
+  waitRest(30000);
   cmd("{\"id\":" + idn() + ",\"cmd\":\"arm\"}");
   bool armed = replyOk();
   if (pr(0.1)) run(ri(0, 4000));                  // maybe let it expire
   std::string tok = armed ? std::to_string(lastToken) : std::to_string(ri(100000, 999999));
   if (pr(0.05)) tok = std::to_string(lastToken + 1);
   cmd("{\"id\":" + idn() + ",\"cmd\":\"fire\",\"token\":" + tok + "}");
-  if (pr(0.15)) { run(ri(5, 3000)); cmd("{\"id\":" + idn() + ",\"cmd\":\"" + (pr(0.5) ? "stop" : "estop") + "\"}"); }
+  if (pr(0.1)) { run(ri(5, 3000)); cmd("{\"id\":" + idn() + ",\"cmd\":\"" + (pr(0.5) ? "stop" : "estop") + "\"}"); }
   waitRest(30000);
-  if (pr(0.5)) cmd("{\"id\":" + idn() + ",\"cmd\":\"set\",\"key\":\"line_m\",\"val\":" + fmtShort(rd(0, 20)) + "}");
+  if (pr(0.7)) cmd("{\"id\":" + idn() + ",\"cmd\":\"set\",\"key\":\"line_m\",\"val\":" + fmtShort(S.dartIn ? rd(0, 10) : S.lineOut + rd(-0.3, 0.3)) + "}");
 }
 void missionReel() {
   flushAdvance(); logl("-- mission reel");
   if (B->state == S_FAULT) cmd("{\"id\":" + idn() + ",\"cmd\":\"clear\"}");
   if (!resting()) { cmd("{\"id\":" + idn() + ",\"cmd\":\"stop\"}"); run(250); }
-  if (B->wraps < 1) {
-    if (pr(0.7)) { cmd("{\"id\":" + idn() + ",\"cmd\":\"mode\",\"to\":\"NEUTRAL\"}"); waitRest(30000); }   // D22: or wrap straight from LAUNCH
-    if (pr(0.3)) { cmd("{\"id\":" + idn() + ",\"cmd\":\"reel\",\"duty\":0.2,\"until\":\"slip\"}"); run(ri(500, 6000)); }
-    cmd("{\"id\":" + idn() + ",\"cmd\":\"wrap\"}");
-    if (pr(0.2)) { run(ri(100, 40000)); cmd("{\"id\":" + idn() + ",\"cmd\":\"" + (pr(0.5) ? "stop" : "estop") + "\"}"); } else waitRest(120000);
-  }
-  if (B->drumPos() == DP_WRAPPED || pr(0.1)) {     // D22: tidy in the WRAPPED park, then the fly-in to REEL
-    if (pr(0.6)) { cmd("{\"id\":" + idn() + ",\"cmd\":\"tidy\"" + (pr(0.5) ? ",\"ms\":" + std::to_string(ri(0, 9000)) : std::string()) + "}"); waitRest(20000); }
-    cmd("{\"id\":" + idn() + ",\"cmd\":\"mode\",\"to\":\"REEL\"}");
-    if (pr(0.1)) { run(ri(100, 5000)); cmd("{\"id\":" + idn() + ",\"cmd\":\"estop\"}"); }
-    waitRest(30000);
-  }
-  if (pr(0.4)) { S.lineOut = rd(2, 15); S.anchorTautAt = S.lineOut - rd(0.1, 1); S.anchorK = rd(20, getenv("KMAX") ? atof(getenv("KMAX")) : 100); flushAdvance(); logl("inject: tow anchor"); }
-  else { S.lineOut = rd(0.5, 6); S.seatAtLine = 0; S.anchorTautAt = -1; flushAdvance(); logl("inject: dart out, slack line"); }
-  std::string u = pick(std::vector<std::string>{"stop", "seated", "tension"});
-  cmd("{\"id\":" + idn() + ",\"cmd\":\"reel\",\"duty\":" + fmtShort(rd(0.2, 1)) + ",\"max_n\":" + fmtShort(rd(5, 60)) + ",\"until\":\"" + u + "\"}");
-  run(ri(500, 15000));
-  if (B->state == S_HOLD && pr(0.5)) { S.anchorTautAt = -1; flushAdvance(); logl("inject: dart released"); }
+  if (S.dartIn && (S.fired || S.cockPh < S.c.homeOpenDeg) && pr(0.7)) { dartOut(rd(1, 12)); flushAdvance(); logl("inject: dart out (landed)"); run(50); }
+  if (!S.dartIn && pr(0.7)) cmd("{\"id\":" + idn() + ",\"cmd\":\"set\",\"key\":\"line_m\",\"val\":" + fmtShort(fmax(0, S.lineOut + rd(-0.3, 0.3))) + "}");
+  if (!S.dartIn && pr(0.6)) { S.anchorTautAt = S.lineOut - rd(0.05, 1); S.anchorK = rd(20, getenv("KMAX") ? atof(getenv("KMAX")) : 600); flushAdvance(); logl("inject: anchored"); }
+  if (pr(0.7)) { cmd("{\"id\":" + idn() + ",\"cmd\":\"tow\",\"max_n\":" + fmtShort(rd(5, 50)) + "}"); run(ri(500, 20000)); }
+  if (B->state == S_HOLD && pr(0.5)) cmd("{\"id\":" + idn() + ",\"cmd\":\"tow\",\"max_n\":" + fmtShort(rd(5, 50)) + "}");
   cmd("{\"id\":" + idn() + ",\"cmd\":\"stop\"}");
-  if (pr(0.7)) { cmd("{\"id\":" + idn() + ",\"cmd\":\"unwrap\"}"); waitRest(60000);
-    if (pr(0.6)) { S.lineOut = rd(0, 2); S.anchorTautAt = pr(0.2) ? S.lineOut - 0.2 : -1; cmd("{\"id\":" + idn() + ",\"cmd\":\"reel\",\"duty\":0.3,\"until\":\"seated\"}"); run(ri(500, 25000)); } }
+  if (pr(0.8)) { S.anchorTautAt = -1; flushAdvance(); logl("inject: released"); }
+  if (pr(0.3)) { cmd("{\"id\":" + idn() + ",\"cmd\":\"reel\",\"duty\":" + fmtShort(rd(0.2, 1)) + "}"); run(ri(500, 15000)); cmd("{\"id\":" + idn() + ",\"cmd\":\"stop\"}"); }
+  cmd("{\"id\":" + idn() + ",\"cmd\":\"retrieve\"}"); waitRest(200000);
 }
-
 void missionJog() {
   flushAdvance(); logl("-- mission jog");
   if (B->state == S_FAULT) cmd("{\"id\":" + idn() + ",\"cmd\":\"clear\"}");
-  if (pr(0.5)) { cmd("{\"id\":" + idn() + ",\"cmd\":\"mode\",\"to\":\"" + pick(std::vector<std::string>{"LAUNCH","NEUTRAL","REEL"}) + "\"}"); waitRest(40000); }
-  std::string m = pr(0.8) ? "wiper" : "drum"; int d = pr(0.5) ? 1 : -1; int n = ri(1, 40); int per = ri(50, 400);
-  std::string j = "{\"id\":" + idn() + ",\"cmd\":\"jog\",\"motor\":\"" + m + "\",\"dir\":" + std::to_string(d) + ",\"ms\":" + std::to_string(per + 200) + "}";
+  int d = pr(0.5) ? 1 : -1; int n = ri(1, 40); int per = ri(50, 400);
+  std::string j = "{\"id\":" + idn() + ",\"cmd\":\"jog\",\"dir\":" + std::to_string(d) + ",\"ms\":" + std::to_string(per + 200) + "}";
   int injAt = pr(0.6) ? ri(0, n) : -1;
   for (int i = 0; i < n; i++) { cmd(j); if (i == injAt) injectFault(); run(per); }
   waitRest(3000);
@@ -477,7 +451,6 @@ void missionJog() {
 // ------------------------------------------------------------------------------------------------ one seed
 void runSeed(uint32_t seed, int steps) {
   seedNow = seed; rng.seed(seed * 0x9E3779B97F4A7C15ull + 1);
-  indexSeed = seed % 5 == 0;                // every fifth seed runs without the AS5600 magnet (SW_INDEX mode, D12)
   freshRig();
   midRate = getenv("MID") ? atof(getenv("MID")) : 0; double jogRate = getenv("JOG") ? atof(getenv("JOG")) : 0;
   double faultRate = pick(std::vector<double>{0.0, 0.02, 0.05, 0.12});
@@ -485,15 +458,15 @@ void runSeed(uint32_t seed, int steps) {
     double x = rd(0, 1);
     if ((x -= 0.30) < 0) cmd(randomCommand());
     else if ((x -= 0.06) < 0) cmd(garbage());
-    else if ((x -= 0.38) < 0) {
+    else if ((x -= 0.36) < 0) {
       int m = ri(0, 19); uint32_t ms = m < 10 ? ri(1, 10) * 5 : m < 17 ? ri(10, 100) * 5 : m < 19 ? ri(100, 600) * 5 : ri(600, 3000) * 5;
       pendingAdvance += ms; run(ms);
     }
     else if ((x -= faultRate) < 0) injectFault();
     else if ((x -= 0.03) < 0) healAll();
     else if ((x -= 0.015) < 0) powerCut();
-    else if ((x -= 0.04) < 0) missionLaunch();
-    else if ((x -= 0.015) < 0) missionReel();
+    else if ((x -= 0.05) < 0) missionShot();
+    else if ((x -= 0.03) < 0) missionReel();
     else if ((x -= 0.02) < 0) waitRest(30000);
     else if ((x -= jogRate) < 0) missionJog();
     else { pendingAdvance += 5; run(5); }
@@ -517,10 +490,16 @@ int main(int argc, char** argv) {
   printf("\nfuzz: %d seeds (%u..%u), %d steps each, %.1f h simulated, %ld shots in %ld seeds\n", seeds, (unsigned)first,
          (unsigned)(first + seeds - 1), steps, simMs / 3.6e6, shotsTotal, firedSeeds);
   if (viol.empty()) { printf("fuzz: no invariant violated\n"); return 0; }
+  int clean = 0;
   for (auto& v : viol) {
-    printf("fuzz: VIOLATION %-26s x%d seeds:", v.first.c_str(), v.second.count);
+    bool hz = v.first.find("[hazard]") != std::string::npos; if (!hz) clean++;
+    printf("fuzz: %s %-26s x%d seeds:", hz ? "hazard   " : "VIOLATION", v.first.c_str(), v.second.count);
     for (auto s : v.second.seeds) printf(" %u", (unsigned)s);
     printf("\n");
   }
-  return 1;
+  // [hazard]: a contact was lying (stuck or chattering), an interlock was switched off, or the operator declared the dart
+  // seated or the launcher at rest by hand. D51 has three contacts and no cross-checks for SW_SEATED: these are reported,
+  // not failed (BENCH_TEST checks every contact before the springs go on)
+  if (!clean) printf("fuzz: no invariant violated by the firmware itself (hazard cases above are listed for information)\n");
+  return clean ? 1 : 0;
 }

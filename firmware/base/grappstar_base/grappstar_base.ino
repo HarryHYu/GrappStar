@@ -1,17 +1,16 @@
-// GrappStar base station firmware (ESP32-S3 DevKitC-1-N8). One wiper motor (BTS7960 + AS5600) drives launch, aim and
-// reel; an N20 selector drum (DRV8833) swaps the trains. The Jetson talks to it over the native USB port: JSON lines,
-// contract C1, see PROTOCOL.md. All logic is in base_logic.h (plain C++, tested on a PC: test/run_tests.sh); this file
-// is only the hardware glue.
+// GrappStar base station firmware, D51 fire-and-reel MVP (ESP32-S3 DevKitC-1-N8). ONE wiper motor (BTS7960): FORWARD
+// cocks and fires, BACKWARD winds the spincast reel (take-up, tow, reel in, reload). The wiper angle comes from the
+// index cam contact SW_INDEX. The Jetson talks to it over the native USB port: JSON lines, contract C1, see
+// PROTOCOL.md. All logic is in base_logic.h (plain C++, tested on a PC: test/run_tests.sh); this file is only the
+// hardware glue.
 //
 // Arduino IDE: board "ESP32S3 Dev Module", Tools > USB CDC On Boot: Enabled, USB Mode: Hardware CDC and JTAG.
-// Library: HX711 by Rob Tillaart (only used if a load cell is fitted). See README.md.
+// No extra libraries. See README.md.
 //
-// Safety: the 5 ms tick (sensors, current trip, stall, ramps, drum moves, state machine) runs in its own FreeRTOS task
-// on core 1, so a slow USB host can never stop the motors from being stopped. Flash writes happen in loop(), never in
+// Safety: the 5 ms tick (contacts, index count, current trip, ramps, state machine) runs in its own FreeRTOS task on
+// core 1, so a slow USB host can never stop the motor from being stopped. Flash writes happen in loop(), never in
 // the tick.
-#include <Wire.h>
 #include <Preferences.h>
-#include <HX711.h>
 #include <esp_system.h>
 #include <esp_task_wdt.h>
 #include <esp_idf_version.h>
@@ -25,13 +24,11 @@
 #error "Set Tools > USB CDC On Boot: Enabled (the Jetson talks to the native USB port)"
 #endif
 
-static const int SW_PINS[N_SW_PINS] = {PIN_SW_A, PIN_SW_B, PIN_SW_C, PIN_SW_D, PIN_SW_E, PIN_SW_F, PIN_SW_G, PIN_SW_H, PIN_SW_I, PIN_SW_J, PIN_SW_K, PIN_SW_L};
+static const int SW_PINS[N_SW_PINS] = {PIN_SW_HOME, PIN_SW_SEATED, PIN_SW_INDEX};   // SwId order (config.h)
 
 gb::Base B;
-HX711 hx;
 Preferences prefs;
 SemaphoreHandle_t mtx;
-bool hxOk = false;
 
 // ---- event ring: filled by the tick (under mtx), drained to USB by loop()
 static const int RING = 24;
@@ -52,33 +49,6 @@ void hwWiper(int dir, int duty) {                      // BTS7960: PWM one side,
   pwmWrite(PIN_RPWM, 0, dir > 0 ? duty : 0);
   pwmWrite(PIN_LPWM, 1, dir < 0 ? duty : 0);
 }
-void hwDrum(int dir, int duty) {                       // DRV8833 slow decay: one input high, the other PWM inverted;
-  if (dir > 0) { pwmWrite(PIN_DRUM_IN1, 2, 255); pwmWrite(PIN_DRUM_IN2, 3, 255 - duty); }   // stop = both high = brake
-  else if (dir < 0) { pwmWrite(PIN_DRUM_IN1, 2, 255 - duty); pwmWrite(PIN_DRUM_IN2, 3, 255); }
-  else { pwmWrite(PIN_DRUM_IN1, 2, 255); pwmWrite(PIN_DRUM_IN2, 3, 255); }
-}
-int as5600Read(uint8_t reg, int n) {                   // big-endian register read, -1 on any I2C error
-  Wire.beginTransmission(AS5600_ADDR); Wire.write(reg);
-  if (Wire.endTransmission(false) != 0) return -1;
-  if (Wire.requestFrom((uint8_t)AS5600_ADDR, (uint8_t)n) != n) return -1;
-  int v = 0; for (int i = 0; i < n; i++) v = (v << 8) | Wire.read();
-  return v;
-}
-int hwAngle(uint8_t* st) {
-  static uint32_t lastSt = 0, lastTry = 0; static uint8_t status = 0x20; static int fails = 0;
-  // after repeated failures poll only every 100 ms, so a stuck bus cannot eat the 5 ms tick (logic calls it lost)
-  if (fails >= 4 && millis() - lastTry < 100) { *st = status; return -1; }
-  lastTry = millis();
-  if (millis() - lastSt >= 50) {                       // STATUS: MD 0x20 magnet detected, ML 0x10 too weak, MH 0x08 too strong
-    int s = as5600Read(0x0B, 1);
-    if (s >= 0) { status = (uint8_t)s; lastSt = millis(); }   // a failed read keeps the last status (retried next tick)
-  }
-  *st = status;
-  int r = as5600Read(0x0C, 2);                         // RAW ANGLE (12 bit): not affected by a programmed range
-  if (r < 0) { fails++; return -1; }
-  fails = 0;
-  return r & 0x0FFF;
-}
 // IS is chopped at the 20 kHz PWM (high side only). 16 samples 53.125 us apart step 3.125 us through the 50 us PWM period,
 // so their mean is the true average even without the IS capacitor (back-to-back reads can lock to one PWM phase). 0.85 ms.
 float hwWiperIs() {
@@ -91,7 +61,6 @@ float hwVbat() {
   return mv / 1000.0f * B.c.vbatScale;                 // 0 with the battery unplugged; the logic ignores it if vbat_wired is off
 }
 uint16_t hwSwitches() { uint16_t b = 0; for (int i = 0; i < N_SW_PINS; i++) if (digitalRead(SW_PINS[i]) == LOW) b |= (uint16_t)(1u << i); return b; }
-float hwHx() { return hxOk && hx.is_ready() ? (float)hx.read() : NAN; }
 void hwSave(const gb::Saved& s) { saveBuf = s; saveDue = true; }
 void hwSaveTun(const gb::Tun& t) { tunBuf = t; tunDue = true; }
 void hwOut(const char* line) {
@@ -105,7 +74,7 @@ uint32_t hwRand() { return esp_random(); }
 // ---------------------------------------------------------------- tick task
 volatile uint32_t tickOverruns = 0;
 void tickTask(void*) {
-  esp_task_wdt_add(NULL);                              // a hung tick resets the board; the BTS7960 EN pull-downs and the DRV8833 inputs (pins float low at reset) then stop both motors
+  esp_task_wdt_add(NULL);                              // a hung tick resets the board; the BTS7960 EN pull-downs then stop the motor
   TickType_t last = xTaskGetTickCount();
   for (;;) {
     uint32_t t0 = micros();
@@ -131,10 +100,9 @@ const char* resetName() {
 
 bool pwmOk = true;
 void setup() {
-  // motors safe before anything else: PWM low, enables low (10 k pull-downs hold them low during reset), drum braked
+  // motor safe before anything else: PWM low, enables low (10 k pull-downs hold them low during reset)
   pwmOk &= pwmAttach(PIN_RPWM, 0); pwmOk &= pwmAttach(PIN_LPWM, 1); hwWiper(0, 0);
   pinMode(PIN_REN, OUTPUT); pinMode(PIN_LEN, OUTPUT); digitalWrite(PIN_REN, LOW); digitalWrite(PIN_LEN, LOW);
-  pwmOk &= pwmAttach(PIN_DRUM_IN1, 2); pwmOk &= pwmAttach(PIN_DRUM_IN2, 3); hwDrum(0, 0);
   for (int i = 0; i < N_SW_PINS; i++) pinMode(SW_PINS[i], INPUT_PULLUP);
   analogSetPinAttenuation(PIN_WIPER_IS, ADC_11db);
   analogSetPinAttenuation(PIN_VBAT, ADC_11db);
@@ -147,21 +115,14 @@ void setup() {
 #endif
   uint32_t t0 = millis(); while (!Serial && millis() - t0 < 1500) delay(10);
 
-  Wire.begin(PIN_SDA, PIN_SCL);
-  Wire.setClock(100000);                               // 100 kHz: the AS5600 lead runs next to the wiper leads
-  Wire.setTimeOut(2);                                  // ms: a stuck bus costs at most 2 ms per read
-  hx.begin(PIN_HX_DT, PIN_HX_SCK, true, false);        // no reset (it busy-waits 0.5 s without a chip)
-  hxOk = hx.wait_ready_timeout(600);                   // no data line toggling = no HX711 fitted
-
   mtx = xSemaphoreCreateMutex();
   gb::Io io;
-  io.wiper = hwWiper; io.drum = hwDrum;   // SLP not wired (D9): no sleep control
-  io.angle = hwAngle; io.wiperIsVolts = hwWiperIs;
-  io.vbat = hwVbat; io.switches = hwSwitches; io.hxRaw = hwHx; io.save = hwSave; io.saveTun = hwSaveTun; io.out = hwOut;
+  io.wiper = hwWiper; io.wiperIsVolts = hwWiperIs;
+  io.vbat = hwVbat; io.switches = hwSwitches; io.save = hwSave; io.saveTun = hwSaveTun; io.out = hwOut;
   io.rand32 = hwRand;
   B.io = io;
   B.saveAck = true;                                    // motors start only after the "moving" record is in flash
-  prefs.begin("gsbase", false);
+  prefs.begin("gsbase51", false);                      // D51 records (the D50 namespace "gsbase" is left alone)
   gb::Tun tun; bool haveTun = prefs.getBytes("tun", &tun, sizeof tun) == sizeof tun;
   B.restoreTun(haveTun ? &tun : nullptr);
   B.begin(millis());
@@ -170,8 +131,8 @@ void setup() {
 
   if (pwmOk) { digitalWrite(PIN_REN, HIGH); digitalWrite(PIN_LEN, HIGH); }   // bridge enabled (PWM still 0); never with a failed PWM pin
   char hello[160];
-  snprintf(hello, sizeof hello, "{\"evt\":\"HELLO\",\"fw\":\"%s\",\"reset\":\"%s\",\"hx711\":%s,\"as5600\":%s,\"pwm\":%s}", GB_FW_VERSION, resetName(),
-           hxOk ? "true" : "false", as5600Read(0x0B, 1) >= 0 ? "true" : "false", pwmOk ? "true" : "false");
+  snprintf(hello, sizeof hello, "{\"evt\":\"HELLO\",\"fw\":\"%s\",\"reset\":\"%s\",\"pwm\":%s}", GB_FW_VERSION, resetName(),
+           pwmOk ? "true" : "false");
 #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0)
   esp_task_wdt_config_t wdt = {.timeout_ms = 300, .idle_core_mask = 0, .trigger_panic = true};
   esp_task_wdt_reconfigure(&wdt);

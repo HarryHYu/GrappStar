@@ -294,7 +294,7 @@ T_dart = k_n_per_a x (25.5 / r_pack) x (I - free_a) + tension_offset_n
 
 `r_pack` (mm) is the spool pack radius from the line on the spool: 18 mm empty, 25.5 mm full (20 m). With `line_m`
 unknown the empty spool is assumed (the highest estimate: a tow stops early, never late), except while the dart is
-seated (all the line is on the spool). `get k_now` gives `k_n_per_a x 25.5 / r_pack` at the present fill.
+in the carriage (seated, or seated at the cock while drawn): then all the line is on the spool. `get k_now` gives `k_n_per_a x 25.5 / r_pack` at the present fill.
 
 Settings (`set` / `get`; kept in flash unless noted; the motor and tension constants, the trips, the cock stop and the
 take-up settings are refused `BUSY` while the motor runs or a tow holds):

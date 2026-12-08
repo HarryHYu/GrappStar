@@ -45,9 +45,11 @@ SOURCES = [
     ("base/spec/BASE_SPEC.md", "coordinator"),
     ("base/pack", "cad-infra (print pack)"),
     ("base/out", "cad-infra (assembly pipeline)"),
-    ("base/out/base/guide.pdf", "cad-infra (base assembly guide, final run)"),
-    ("base/out/base/pack/PRINT_SHEET.md", "cad-infra (base print sheet, final run)"),
-    ("base/out/base/BOM.md", "cad-infra (bill of materials)"),
+    ("base/spec/D51.md", "coordinator (D51 MVP spec)"),
+    ("base/out/d51/guide.pdf", "cad (D51 build sheet)"),
+    ("base/out/d51/pack/PRINT_SHEET.md", "cad (D51 print sheet)"),
+    ("base/out/d51/BOM.md", "cad (D51 bill of materials)"),
+    ("base/out/d51/physics/d51_physics.json", "physics (D51)"),
     ("base/pack/fit_coupon/COUPON.md", "cad-infra (base fit coupon)"),
     ("base/pack/coupons/COUPON_TEST.md", "cad-infra (risk coupons)"),
     ("kedge/pack_v30/KEDGE_v30_run_sheet.pdf", "dart v30 pack (done)"),
@@ -166,7 +168,7 @@ def printlist_dart():
 
 
 def printlist_base():
-    pack = next((os.path.join(ROOT, c) for c in ("base/out/base/pack", "base/pack")
+    pack = next((os.path.join(ROOT, c) for c in ("base/out/d51/pack", "base/out/base/pack", "base/pack")
                  if os.path.isdir(os.path.join(ROOT, c)) and any(
                      f for f in os.listdir(os.path.join(ROOT, c)) if f not in ("coupons", "fit_coupon"))),
                 os.path.join(ROOT, "base/pack"))
@@ -240,7 +242,18 @@ def d_exists(args, level):
 
 
 def d_ballistics(args, level):
-    """One line of range numbers from base/out/ballistics.json (contract C3), so the guide never goes stale."""
+    """One line of range numbers: the D51 physics (base/out/d51/physics/d51_physics.json, fixed rail) when present,
+    else base/out/ballistics.json (contract C3), so the guide never goes stale."""
+    p51 = os.path.join(ROOT, "base/out/d51/physics/d51_physics.json")
+    if os.path.exists(p51):
+        d = json.load(open(p51))
+        a = d.get("at_34", {})
+        rb = a.get("range_by_peel", {})
+        return (f"Range today (D51, from `base/out/d51/physics/d51_physics.json`, rail fixed at {d.get('pitch_deg', 34):g} "
+                f"degrees, measured from the ground point under the rail pivot): about {a.get('range_m', 0):.1f} m with the "
+                f"{d.get('peel_n', 0.8):g} N spincast peel, leaving the rail at about {a.get('v_muzzle', 0):.1f} m/s"
+                + (f"; about {rb['0.5']:.1f} m if the peel is 0.5 N" if "0.5" in rb else "")
+                + ". These numbers change after the spring, wiper and peel measurements; rebuild the guide.")
     p = os.path.join(ROOT, "base/out/ballistics.json")
     if not os.path.exists(p):
         return placeholder("base/out/ballistics.json", "physics")
@@ -636,8 +649,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
 
 APPENDICES = [
     # (repo path or glob, bookmark title). Missing files are skipped.
-    ("base/out/base/guide.pdf", "Appendix: base assembly guide (base pipeline)"),
-    ("base/guide/*.pdf", "Appendix: base assembly steps (base pipeline)"),
+    ("base/out/d51/guide.pdf", "Appendix: D51 base build sheet (base pipeline)"),
 ]
 
 
@@ -694,13 +706,12 @@ Jetson or the Mac. Pins from `firmware/base/WIRING.md` (that file wins if this p
 {base_pins or placeholder("firmware/base/WIRING.md", "fw-base")}
 
 Power: 3S LiPo, XT60 lead #2 (20 A fuse), BTS7960 B+ / B- (14 AWG). Wiper on M+ (red) / M- (black), 14 AWG.
-MP1584 #2 from the B+ / B- screws through a 2 A inline fuse, set to 9.0 V BEFORE its output is connected, out to
-DRV8833 VM / GND. DRV8833 #3: only AIN1, AIN2, GND go to the ESP32; SLP is not wired (decision D9).
+D51: no drum motor, no DRV8833, no buck, no AS5600. Contacts SW_HOME, SW_SEATED, SW_INDEX to GND (internal pull-ups).
 
 Resistors: 10 k R_EN to GND, 10 k L_EN to GND, IS: R_IS + L_IS tied, 1 k to GPIO1, 680 R GPIO1 to GND. Battery:
-100 k at the B+ screw to GPIO2, 22 k GPIO2 to GND. Common ground: ESP32 GND, BTS7960 GND, DRV8833 GND, MP1584 OUT-.
+100 k at the B+ screw to GPIO2, 22 k GPIO2 to GND. Common ground: ESP32 GND, BTS7960 GND.
 
-Never: the 3S on the DRV8833 VM (10.8 V max); 3V3 on a pad that beeps to VM; a plug pulled with the battery in.
+Never: the wiper's park switch wired; a plug pulled with the battery in.
 """
     dart_pins = first_table_after("firmware/dart/WIRING.md", r"^Pin map")
     dart_md = f"""# Dart XIAO ESP32S3 wiring cheat sheet
@@ -725,10 +736,10 @@ D2 / D3). One drill wrong only: swap that drill's motor leads. VTX antenna on be
 On the Jetson, in `~/GrappStar/jetson`. One program on the base port at a time. Full lists: `firmware/base/PROTOCOL.md`, `firmware/dart/API.md`,
 `jetson/README.md`. If a command here and those files disagree, those files win.
 
-**Stop:** 1. `estop` (or STOP on the operator page). 2. Pull lead #2's XT60 (motors off). 3. Main battery.
-Cutting power does NOT release a drawn spring or a taut line. **Before walking up:** `estop`, lead #2 out, `cock` 0
-and `H` closed, line slack, dart IDLE or its loop plug out. Never fire without the tether. Stand beside, never in
-line with, a towing line.
+**Stop:** 1. `stop` or `estop` (or STOP on the operator page). 2. Pull lead #2's XT60 (wiper off). 3. Main battery.
+Cutting power does NOT release a drawn spring or a taut line, and D51 cannot de-cock: a cocked launcher is emptied by
+firing it. **Before walking up:** `stop`, lead #2 out, `phase` REST and `H` closed, line slack, dart IDLE or its loop
+plug out. Never fire without the tether. Stand beside, never in line with, a towing line.
 
 ## Jetson
 
@@ -736,32 +747,29 @@ line with, a towing line.
 |---|---|
 | `python3 -m grappstar serve` | operator page at http://<jetson>:8080 (`--sim` for no hardware) |
 | `python3 -m grappstar base ping` / `status` / `monitor` | talk to the base; `monitor` shows live telemetry (Ctrl+C stops) |
-| `python3 -m grappstar base console` | live telemetry and events; type commands (JSON, `mode to=REEL`, `stop`); `quit` |
+| `python3 -m grappstar base console` | live telemetry and events; type commands (JSON, `reel duty=0.3 until=stop`, `stop`); `quit` |
 | `python3 -m grappstar base cmd '<json>'` | send one base command (below) |
-| `python3 -m grappstar base mode LAUNCH` / `base aim 30` / `base fire` | shift, aim, fire (fire asks you to type FIRE) |
+| `python3 -m grappstar base cock` / `base fire` | draw and take up (COCKED, READY); fire asks you to type FIRE, then arms and fires |
+| `python3 -m grappstar base tow --max-n 40` / `base retrieve` | tow to the limit and hold; reel in and seat the dart |
 | `python3 -m grappstar dart status` | one dart status reading |
 | `python3 -m grappstar dart key 2 --hold 1.0` | hold a dart key for 1 s (quote `'!'`, `'#'`, `'$'`) |
 | `python3 -m grappstar dart auto` / `release` / `flightlog` | anchor, release, download the flight log |
 | `python3 -m grappstar cameras` | list the cameras |
 | `sudo shutdown now` | before unplugging the battery |
 
-## Base commands (JSON, for `base cmd`)
+## Base commands (JSON, for `base cmd`; D51, firmware/base/PROTOCOL.md)
 
 | Command | What it does |
 |---|---|
-| `{"cmd":"estop"}` | wiper off, drum to NEUTRAL when safe. Always safe to send |
-| `{"cmd":"stop"}` | wiper off, drum stays |
+| `{"cmd":"stop"}` / `{"cmd":"estop"}` | wiper off at once. Always safe to send |
 | `{"cmd":"clear"}` | clear a fault once its cause is gone |
-| `{"cmd":"mode","to":"LAUNCH"}` | drum to LAUNCH, NEUTRAL or REEL |
-| `{"cmd":"aim","deg":30}` | rail to 30 degrees (only with the carriage home) |
+| `{"cmd":"cock"}` | draw the carriage to the cock stop (COCKED), then the take-up winds the slack (READY) |
 | `python3 -m grappstar base fire` (Jetson CLI) | arm and fire in one go after you type FIRE. Tether on, area clear |
-| `{"cmd":"decock"}` | unload a cocked carriage slowly (`"force":true` if SW_HOME is broken) |
-| `{"cmd":"wrap"}` | lay 7 wraps, right after landing (from LAUNCH or NEUTRAL; parks at WRAPPED) |
-| `{"cmd":"tidy"}` | take up the slack after the dart anchors |
-| `{"cmd":"unwrap"}` | remove the wraps (after reeling in to about 1.5 m) |
-| `{"cmd":"retrieve","duty":0.3}` | final approach on the take-up until the dart seats |
-| `{"cmd":"reel","duty":0.5,"until":"seated"}` | wind in until the dart seats (`until`: stop, seated, tension) |
-| `{"cmd":"jog","motor":"wiper","dir":1,"ms":300}` | short move; `motor` wiper or drum, `dir` 1 or -1, up to 1500 ms |
+| `{"cmd":"tow","max_n":40}` | wind to the tension limit and hold (the worm holds the line) |
+| `{"cmd":"reel","duty":0.5,"until":"stop"}` | wind in (`until`: stop, tension, seated) |
+| `{"cmd":"retrieve","duty":0.3}` | reel in, then the slow approach until the dart seats (SW_SEATED) |
+| `{"cmd":"jog","motor":"wiper","dir":-1,"ms":300}` | short deadman move; `dir` 1 forward (cocks), -1 backward (winds), up to 1500 ms |
+| `{"cmd":"cal","what":"rest"}` | confirm the big gear is at rest and the carriage home (after a restart) |
 | `{"cmd":"set","key":"limit_n","val":40}` | set a stored value (tow limit; 40 N or less for the first field tows) |
 | `{"cmd":"get","key":"limit_n"}` | read a stored value |
 

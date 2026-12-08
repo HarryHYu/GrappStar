@@ -1,6 +1,9 @@
 """Whole-assembly tether check: the line (launch.line_path spans, D51 path from the spincast eye) against every part
 over the mission timeline. A span may touch only the parts it names (pulleys, the rail-rear fork, the reel parts);
 the line model parts are skipped. python -m tools.tether_check OUT [--dt 0.5] -> OUT/tether_check.json, CLEAN / NOT CLEAN
+D51 (in line, D51g) also reports per phase: the line's angle to the reel axis where it leaves the eye, the largest bend
+between the eye and the dart (and where), and every part the line touches (allowed ones included), so the carriage
+loading (only at the lip roller) and the drag at the shot (only the reel eye) are visible.
 """
 from __future__ import annotations
 
@@ -57,11 +60,36 @@ def main(argv=None):
     import launch as LA
     states = TL.timeline(P, a.dt)
     worst = {}
+    d51 = getattr(P, "BUILD", "") == "D51"
+    stats = {}
+    if d51:
+        import spincast as SC
+        axis = SC.N(P)["u_dir"]
     for S in states:
         spans = LA.line_path(P, S)
         W = A.world(S)
         posed = {}
-        for pts, allowed in spans:
+        ph = S.get("phase")
+        if d51:
+            st = stats.setdefault(ph, dict(eye_dev_deg=0.0, bend_deg=0.0, bend_at="", contacts=set(), cone_deg=0.0, at={}))
+            ext = [np.asarray(q, float) for q in spans[1][0]] + [np.asarray(q, float) for q in spans[2][0][1:]]
+            ext = [q for k, q in enumerate(ext) if k == 0 or np.linalg.norm(q - ext[k - 1]) > 1e-6]
+            d0 = (ext[1] - ext[0]) / np.linalg.norm(ext[1] - ext[0])
+            st["eye_dev_deg"] = max(st["eye_dev_deg"], float(np.degrees(np.arccos(np.clip(d0 @ axis, -1, 1)))))
+            inner = np.asarray(spans[0][0], float)
+            di = (inner[-1] - inner[-3]) / np.linalg.norm(inner[-1] - inner[-3])
+            st["cone_deg"] = max(st["cone_deg"], float(np.degrees(np.arccos(np.clip(di @ d0, -1, 1)))))
+            for k in range(1, len(ext) - 1):
+                u1, u2 = ext[k] - ext[k - 1], ext[k + 1] - ext[k]
+                bd = float(np.degrees(np.arccos(np.clip(u1 @ u2 / (np.linalg.norm(u1) * np.linalg.norm(u2)), -1, 1))))
+                if bd < 0.05:
+                    continue
+                where = "pusher hole" if k == 1 else ("lip roller" if "launch_muzzle_roller" in spans[2][1] else "tail")
+                st["at"][where] = max(st["at"].get(where, 0.0), bd)
+                if bd > st["bend_deg"]:
+                    st["bend_deg"] = bd
+                    st["bend_at"] = where
+        for si, (pts, allowed) in enumerate(spans):
             pts = np.asarray(pts, float)
             for i in range(len(pts) - 1):
                 t = seg_tube(pts[i], pts[i + 1])
@@ -80,7 +108,31 @@ def main(argv=None):
                     v = (t ^ sol).volume()
                     if v > 0.01 and v > worst.get(n, (0,))[0]:
                         worst[n] = (round(v, 3), S.get("phase"), round(S.get("t", 0.0), 2))
+                if d51 and si > 0:                                     # contacts outside the reel, allowed ones too
+                    for n in allowed:
+                        if n not in A.parts or any(fnmatchcase(n, s_) for s_ in SKIP):
+                            continue
+                        if n not in posed:
+                            posed[n] = (prim.place(A.parts[n].solid, W[n]),)
+                            posed[n] += tuple(prim.bbox(posed[n][0]))
+                        sol, l2, h2 = posed[n]
+                        if np.any(np.array(lo) > np.array(h2)) or np.any(np.array(l2) > np.array(hi)):
+                            continue
+                        tc = seg_tube(pts[i], pts[i + 1], R_LINE + 0.1)   # resting on a part counts as a touch
+                        if tc is not None and (tc ^ sol).volume() > 0.01:
+                            stats[ph]["contacts"].add(n)
     rep = dict(states=len(states), dt=a.dt, line_r=R_LINE, hits=worst, clean=not worst)
+    if d51:
+        rep["line_by_phase"] = {k: dict(eye_dev_deg=round(v["eye_dev_deg"], 2), max_bend_deg=round(v["bend_deg"], 2),
+                                        bend_at=v["bend_at"] or "none",
+                                        bends_deg={w: round(b, 2) for w, b in sorted(v["at"].items())},
+                                        touches=sorted(v["contacts"]),
+                                        reel_cone_deg=round(v["cone_deg"], 1)) for k, v in stats.items()}
+        rep["line_note"] = ("eye_dev_deg: angle between the line leaving the eye and the reel axis (the line axis, parallel to "
+                            "the dart axis through the tail knot); max_bend_deg: largest bend between the eye and the dart "
+                            "tail; touches: parts the line touches outside the reel (the pusher hole, the cradle and the lip "
+                            "roller are on the carriage); reel_cone_deg: the line's turn at the eye from inside the reel "
+                            "(the spincast nose cone, a fixed property of the reel)")
     json.dump(rep, open(os.path.join(a.out, "tether_check.json"), "w"), indent=1)
     print(json.dumps(rep, indent=1))
     print("CLEAN" if not worst else "NOT CLEAN")

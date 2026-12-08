@@ -65,6 +65,8 @@ def test_every_gpio_in_the_guide_matches_pins_h():
     pins = set(mg.read_pins().values())
     assert pins, "pins.h not found"
     md = mg.build_markdown()
+    # section 6 is the dart (XIAO ESP32S3, its own pin map in firmware/dart/WIRING.md), not the base's pins.h
+    md = re.sub(r"(?ms)^# 6\. .*?(?=^# 7\. )", "", md)
     used = {int(n) for n in re.findall(r"\bGPIO ?(\d+)\b", md)}
     bad = sorted(n for n in used if n not in pins | AVOIDED)
     assert not bad, f"GPIO numbers not in pins.h: {bad}"

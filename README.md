@@ -3,7 +3,8 @@
 A rover fires an anchor dart (KEDGE) on a Dyneema tether. The dart films its flight and landing from a nose camera,
 screws itself into the ground, and the rover winches itself out against it. Then the dart lets go and is reeled home.
 Current base: D51 MVP (8 Dec 2026). One 12 V wiper motor; its direction picks the job: FORWARD cocks and fires, BACKWARD
-reels with a spincast reel. The rail is fixed at 34 deg. The D50 base (selector drum, aim, capstan reel unit) is
+reels with a spincast reel that sits IN LINE behind the rail (the line runs straight from its eye to the dart, no
+pulley; D51g). The rail is fixed at 34 deg. The D50 base (selector drum, aim, capstan reel unit) is
 archived on branch archive/d50-final and stays below for reference.
 
 Online: base station site https://claude.ai/artifact/5DbSKfyVkJ5iwBb2X2DQ4j (mission sim, assembly steps, measure
@@ -28,19 +29,20 @@ list, datasheet). Dart viewer https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f.
 
 | Area | State |
 |---|---|
-| Spec | `base/spec/D51.md` (mechanism, states, switches, trips), DECISIONS D51 to D51f, BASE_SPEC section 15, params `D51` block (build with `GRAPPSTAR_BUILD=D51`) |
-| Mechanism | FORWARD: D50 launch drive kept (sprag #1, two-layer big gear, rack, 2 Century C-243 springs, flexure stops); cock to 395 wiper deg, release 432.7, rest 553.8. BACKWARD: Harry's spincast reel geared 50T/40T to the coupler (rotor 1.25 x wiper, pickup pin in on forward runs, out when winding); sprag #2 is the big gear backstop so reeling never de-cocks (a take-up winds the cock slack before the shot; no de-cock). Rail fixed at 34 deg by one strut |
-| Parts | 55 printed (41 PLA, 14 PPA-CF; D50: 197), two deck tiles. Bought, all in hand: wiper, 2 x CSK20PP, 1 x 608ZZ, 4 x 693ZZ, 2 springs, 8 mm rod, ESP32-S3 DevKitC-1, BTS7960 (no N20, DRV8833, MP1584, AS5600, HX711) |
-| Checks | exact-mesh audit over the whole D51 mission (cock, take-up, fire, flight, tow, reel in, approach, re-cock): CLEAN (106 parts, 18605 states); whole-assembly tether check; launcher_fit: KEDGE v35 FITS (346 states, no overlap) |
-| Physics | 4.24 m at 34 deg with a 0.8 N spincast peel (4.84 m at 0.5 N), v35 249.6 g at 7.54 m/s; cock about 2.9 N m (4.7 A), 40 N tow about 4.5 A; tension law T = 13.2 x (25.5 / r_pack) x (I - I_free) - 1.5 (`base/out/d51/physics`) |
-| Print pack | `base/out/d51/pack`: PLA 7 plates, about 2.26 kg, 62 h; PPA-CF 3 plates, about 0.80 kg, 36 h; `grappstar_d51_print_pack.zip` (STL by material, 3MF plates, print sheet) |
-| Pages | `base/out/d51/sim.html` (mission sim), `base/out/d51/assembly.html` (22 build steps), `base/out/d51/guide.pdf` (build sheet), `base/out/d51/BOM.md` |
-| Firmware | base-2.0.0 (fw-base) follows D51: SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40, RPWM 4 = FORWARD, LPWM 5 = BACKWARD |
+| Spec | `base/spec/D51.md` v2.0 (mechanism, line path, states, switches, trips), DECISIONS D51 to D51g, BASE_SPEC section 15, params `D51` block (build with `GRAPPSTAR_BUILD=D51`) |
+| Mechanism | FORWARD: D50 launch drive kept (sprag #1, two-layer big gear, rack, 2 Century C-243 springs, flexure stops); cock to 395 wiper deg, release 432.7, rest 553.8. BACKWARD: Harry's spincast reel IN LINE behind the rail's rear end (D51g): the spool axis is the line axis, the line runs straight from the eye through the pusher hole to the tail knot, no pulley, no bend. Drive: coupler 50T, cluster 25T, ONE bevel pair 20T/20T, a lane shaft beside the rail, lane gear 20T, idler 28T, rotor gear 32T (rotor 1.25 x wiper, both ways; pickup pin in on forward runs, out when winding). Sprag #2 is the big gear backstop so reeling never de-cocks (a take-up winds the cock slack before the shot; no de-cock). Rail fixed at 34 deg by one strut |
+| Parts | 59 printed (39 PLA, 20 PPA-CF; D50: 197), two deck tiles. Bought, all in hand: wiper, 2 x CSK20PP, 1 x 608ZZ, 2 x 693ZZ, 2 springs, 8 mm rod, ESP32-S3 DevKitC-1, BTS7960 (no N20, DRV8833, MP1584, AS5600, HX711) |
+| Checks | exact-mesh audit over the whole D51 mission (cock, take-up, fire, flight, tow, reel in, approach, re-cock): CLEAN (108 parts, 23393 states, global refine); the three spur meshes and the bevel mesh mesh at every angle with real backlash; line check CLEAN (70 states): the line leaves the eye on its axis in every phase and touches nothing between the eye and the dart at the shot; launcher_fit: KEDGE v35 FITS (346 states, no overlap) |
+| Physics | 4.31 m at 34 deg with a 0.8 N spincast peel (4.89 m at 0.5 N), v35 249.6 g at 7.56 m/s; cock about 2.9 N m (4.7 A); tension law T = 11.7 x (25.5 / r_pack) x (I - I_free) - 1.5 (drive 0.833, path gain 2.03); the carriage stays on its stop in a tow beyond 1.64 m at 40 N, 2.44 m at 50 N; a short cock's slack cannot snatch (stationary spool) (`base/out/d51/physics`) |
+| Print pack | `base/out/d51/pack`: PLA 7 plates, about 2.38 kg, 65 h; PPA-CF 3 plates, about 0.85 kg, 39 h; `grappstar_d51_print_pack.zip` (STL by material, 3MF plates, print sheet) |
+| Pages | `base/out/d51/sim.html` (mission sim), `base/out/d51/assembly.html` (build steps), `base/out/d51/guide.pdf` (build sheet with "how the reel works"), `base/out/d51/BOM.md`, reel close-ups `base/out/d51/shots/inline/` |
+| Firmware | base-2.0.0 (fw-base) follows D51: SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40, RPWM 4 = FORWARD, LPWM 5 = BACKWARD; the in-line reel changes only the tension slope k (13.2 to 11.7) and adds tension.tow_cap_m: regenerate params_gen.h |
 
-Open D51 items: the printed cover eye carries the bent line in tow (first tows 40 N and short, check it for heat and
-wear); the drag disc's printed fingers set the pickup-pin drag (bench check G16); the real peel force decides the
-range (G15); four 693ZZ needed (count left after the dart, C20); no spring guard (D51c: operator rules); a cocked
-launcher can only be emptied by firing; the wiper is still unmeasured (A1 to A8).
+Open D51 items: the cover eye takes the reel's own 39 deg turn (first tows 40 N and short, check it for wear); the
+drag disc's printed fingers set the pickup-pin drag (bench check G16); the real peel force decides the range (G15);
+two 693ZZ needed (count left after the dart, C3); no spring guard (D51c: operator rules); the reel and its gears
+overhang the deck by about 240 mm behind the rail (no guard on the lane or the rear gears); a cocked launcher can only
+be emptied by firing; the wiper is still unmeasured (A1 to A8).
 
 ## D50 update (6 Nov 2026): reel unit on the deck behind the launcher
 

@@ -40,9 +40,9 @@ The springs have initial tension, so use three loads. Every range number scales 
 
 | Item | How | Needed for | If not |
 |---|---|---|---|
-| C1 One 608ZZ | Parts box | Reel stub bearing in the bracket | Buy 608s (the one planned purchase) |
+| C1 One 608ZZ | Parts box | Reel stub bearing in the reel frame plate | Buy 608s (the one planned purchase) |
 | C2 Two CSK20PP one-way bearings | Parts box (they were sprag #1 and #2 in D50) | Sprag #1 in the drive gear (cock and fire), sprag #2 as the big gear backstop | Tell the coordinator: without the backstop the base can still fire and reel, but never reel while cocked, so the cock slack stays in the line at the shot |
-| C3 Four 693ZZ | Parts box (count what is left after the dart) | Lip roller, top and bottom rail-rear pulleys, turn pulley | If only 3: the turn pulley prints in PPA-CF and runs on its M3 screw axle (D43) |
+| C3 Two 693ZZ | Parts box (count what is left after the dart) | Lip roller on the carriage, the reel idler (D51g: no line pulleys) | If only 1: the idler runs on its M3 screw axle in a plain printed bore (PPA-CF), slower wear check |
 | C4 8 mm steel rod, about 160 mm | Parts box | 2 spring anchor pins, 2 yoke pegs (20 long), reel stub (59 long, two 0.5 mm flats filed where the gear and rotor set screws bite) | Printed PPA-CF pins work for the pegs; the stub must be steel |
 | C5 Resistors: 2 x 10 k, 1 x 1 k, 1 x 680 R, 1 x 100 k, 1 x 22 k | Parts box | BTS7960 enable pull-downs, IS divider, battery divider | |
 | C6 M3 screws (6, 8, 10, 12, 16, 20 mm; 25 for the rover), M3 nuts and nylocs, M3 x 4 x 5 heat-set inserts, M6 bolts for the motor | Parts box | Every joint | |
@@ -71,11 +71,11 @@ The springs have initial tension, so use three loads. Every range number scales 
 | G2 Battery voltage reading | Meter on the LiPo vs `vbat` | firmware |
 | G12 Contact gaps | SW_HOME and SW_SEATED: screw head to the nut, back one full turn (0.5 mm). SW_INDEX about 1.5 mm on a low part of the cam: telemetry must show 6 closures per wiper turn | nothing |
 | G14 Shear pin (before the first powered cock, D44) | Break THREE spare pins on a torque arm (hub in a vice, 300 mm bar, luggage scale at 90 degrees): about 1.2 to 2.0 kg (5 N m), within 20 percent of each other | pin diameter if outside 3.5 to 6 N m |
-| G15 Spincast peel force (new, D51) | Spool full, pin IN (last wiper run FORWARD). Pull the line straight out of the eye with the luggage scale or hanging weights: note the steady pull. The range model uses 0.8 N; 0.5 N gives about 4.8 m at 34 deg, 0.3 N about 5.3 m | physics (range note), nothing to print |
+| G15 Spincast peel force (new, D51) | Spool full, pin IN (last wiper run FORWARD). Pull the line straight out of the eye with the luggage scale or hanging weights: note the steady pull. The range model uses 0.8 N (4.3 m at 34 deg); 0.5 N gives about 4.9 m, 0.3 N about 5.3 m | physics (range note), nothing to print |
 | G16 Pickup pin action (new, D51) | By hand: turning the rotor in the wind sense the pin comes out 3 mm within about 30 deg; turning back it goes flush. The drag disc must turn with a light drag (if it slips too easily the pin does not move: print the disc again with the finger bump 0.1 mm bigger) | drag disc reprint |
 | G17 Cock and fire angles (new, D51) | No springs, by hand then powered: SW_HOME must open about 9 wiper deg after the start (1.5 index bumps), the release must come at about 432.7 deg (7.2 bumps), the rest at 553.8. Report the counts | firmware `D51.shot` |
-| G9 Line tension per amp (D51) | Line end tied to a luggage scale on a post, about 2 m out. Reel (BACKWARD) at low duty, stop at about 10, 20 and 30 N, read `amps`; also note the spool fill (line out). Fit `k_n_per_a` and `offset_n` of T = k x (25.5 / r_pack) x (I - I_free) + offset. Start values 13.2 and -1.5 | firmware `D51.tension` |
-| G10 Tow limit | Default 40 N, cap 50 N at the dart (the lip-roller push must stay under the 19.9 N spring preload at 34 deg). Keep the first tows at 40 N and short: the printed eye in the cover carries the bent line (check it for wear and heat after each tow) | firmware |
+| G9 Line tension per amp (D51) | Line end tied to a luggage scale on a post, about 2 m out. Reel (BACKWARD) at low duty, stop at about 10, 20 and 30 N, read `amps`; also note the spool fill (line out). Fit `k_n_per_a` and `offset_n` of T = k x (25.5 / r_pack) x (I - I_free) + offset. Start values 11.7 and -1.5 (in-line reel, D51g) | firmware `D51.tension` |
+| G10 Tow limit | Default 40 N, cap 50 N at the dart. The lip-roller push on the carriage stays under the 19.9 N spring preload (0.8 margin) only beyond 1.6 m at 40 N and 2.4 m at 50 N (params tension.tow_cap_m). Keep the first tows at 40 N and short; check the cover eye for wear after each tow (the line turns 39 deg in it, inside the reel) | firmware |
 | G5 Muzzle speed | Phone slow-motion video side-on, tape measure in the flight line: frames for 0.5 m | physics |
 | G6 Range at 34 deg | Tape from the ground point under the rail pivot to the first touch-down, three shots, tether on | physics refit (`calib.py range`) |
 | G7 Soil holding force | Dart anchored, luggage scale on the tether, pull slowly to 50 N | tow limit |

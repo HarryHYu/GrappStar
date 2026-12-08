@@ -95,7 +95,7 @@ peel force first (MEASURE_LIST G15).
 1. Load the dummy (SW_SEATED closed), `cock` (cock and take-up), fire. Walk out only after the approach checklist
    (build guide section 2).
 2. Film it side-on in slow motion with a tape in view (G5). Measure the range from the ground point under the rail
-   pivot (G6): the physics says about 4.2 m with a 0.8 N peel, 4.8 m with 0.5 N.
+   pivot (G6): the physics says about 4.3 m with a 0.8 N peel, 4.9 m with 0.5 N.
 3. Check the line paid out with no loops and peeled cleanly off the spool front (no tangles at the eye).
 
 Pass: clean exit, nose first, clean payout, range within 30 percent of the physics.
@@ -120,7 +120,7 @@ glasses on. Free current and tension calibrated (MEASURE_LIST G9).
 
 1. First pull: `reel` with `max_n` 30, then the real one with `max_n` 40 (the first-tows limit).
 2. Read the scale when the base holds: 35 to 45 N. Feel the cover eye after the pull: warm is fine, soft or marked
-   is not (decision D51d: the eye carries the bent line).
+   is not (the line turns 39 deg in the eye inside the reel; outside it runs straight, D51g).
 3. Watch the carriage: it must stay on its stop (the line over the lip roller pushes it back by about 12 to 15 N,
    the springs hold it with 19.9 N).
 

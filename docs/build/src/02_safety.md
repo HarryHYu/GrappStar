@@ -23,48 +23,45 @@ Read this before any hands-on step.
   before the loop plug goes in. Look the cells over after a hard landing; a dented cell is scrapped.
 - Setting a buck on the live LiPo (dart step 3, base WIRING Part A): use clip leads or insulate every free lead end
   first, so nothing loose can touch.
-- Never connect the DRV8833 motor supply (VM) to the LiPo directly: 10.8 V maximum. It runs from the 9.0 V buck.
+- The dart's DRV8833 motor supply (VM) never goes to the rover LiPo. The D51 base has no DRV8833 and no buck.
 - The dart VTX must have its antenna on before it is powered.
 
 ## Mechanical
 
-- The wiper motor is strong (about 15 N m) and self-locking. Hands out of the gears, drum and rail while the battery
-  is plugged in.
-- **Stopping (the same everywhere):** 1. send `estop` (the operator page STOP button sends a plain `stop`: wiper off, drum stays). 2. If anything
-  still moves, pull lead #2's XT60: both motors lose power, the Jetson stays up. Keep that plug within arm's reach
-  whenever the base is powered; it is the physical kill switch. 3. Only then the main battery plug.
-- **Cutting power freezes stored energy, it does not release it.** Both worms self-lock, so a drawn spring and a
-  line under tension stay loaded with the power off. The dart has its own battery.
-- **Before you walk up to the base or the dart** (to measure a range, fetch the dart, or touch anything): `estop`;
-  lead #2 out; telemetry shows `cock` 0 and `H` (SW_HOME) closed; the line is slack (no tension); the dart reads
-  IDLE on the operator page, or its loop plug is out. If the carriage is drawn and `decock` fails: (1) `clear` the fault and send `{"cmd":"mode","to":"LAUNCH"}` if the drum
-  is not in LAUNCH, then `decock` again; (2) if it replies `SWITCH_DISAGREE` and you can SEE the carriage is drawn back,
-  `{"cmd":"decock","force":true}` (it runs back by the travel the saved angle needs; it trusts you); (3) if the firmware cannot run the wiper at all, unload by hand:
-  battery out (the worm holds the spring where it is), safety glasses on, spring guard on, stand to the side, and
+- The wiper motor is strong (about 15 N m) and self-locking. Hands out of the gears, the reel drive and the rail
+  while the battery is plugged in. The reel's lane shaft beside the rail and the three gears behind the reel turn
+  whenever the wiper turns: no guard in the MVP, so keep fingers and loose clothing away.
+- **Stopping (the same everywhere):** 1. send `estop` or `stop` (D51: both stop the wiper; there is nothing to park).
+  2. If anything still moves, pull lead #2's XT60: the wiper loses power, the Jetson stays up. Keep that plug within
+  arm's reach whenever the base is powered; it is the physical kill switch. 3. Only then the main battery plug.
+- **Cutting power freezes stored energy, it does not release it.** The wiper worm self-locks and the big gear has a
+  backstop, so a drawn spring and a line under tension stay loaded with the power off. The dart has its own battery.
+- **D51 cannot de-cock.** The backstop stops the big gear turning back, so a cocked carriage is emptied only by
+  firing it, tether tied on, area clear. If the firmware cannot fire (a fault you cannot clear), unload by hand:
+  battery out (the worm and the backstop hold the spring where it is), safety glasses on, stand to the side, and
   unhook ONE spring at a time from its anchor pin with a hook tool (a bent coat-hanger wire or a long screwdriver
-  through the hook), never with fingers in the hook. Then the carriage is slack and safe. Afterwards, with the
-  carriage home: `{"cmd":"cal","what":"cock_rest"}`, then `aim` again before any shot.
-- Never use the hand lever while the carriage is drawn (unless `cock` is 0 AND `SW_HOME` is closed) or while the line is under tension: shifting under load can dry fire the launcher or drop the line. De-cock and slacken the line first.
+  through the hook), never with fingers in the hook. Then the carriage is slack and safe.
+- **Before you walk up to the base or the dart** (to measure a range, fetch the dart, or touch anything): `stop`;
+  lead #2 out; telemetry shows `phase` `REST` and `H` (SW_HOME) closed in `sw`; the line is slack (no tension); the
+  dart reads IDLE on the operator page, or its loop plug is out.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
-  To unload a cocked base without firing, see troubleshooting. The spring hooks have little margin at full draw
-  (about 40 N each at full cock against the 38.4 N rating of the Century C-243, decision D30, until the
-  springs are measured): during shots stand beside the base,
-  not behind or in front of the springs, and fit the printed spring guard if the pack has one. After B2, if the
-  stronger spring's force at full cock is over the rating, use the fallback hole set (MEASURE_LIST B4).
-- **Line under tension:** the capstan never turns back (one-way bearing), so a towing line cannot be let off at the
-  base. During any pull (hand test or tow) stand beside or behind the rover, never in line with the dart, glasses
-  on. To slacken it, release the dart (`release`) or drive the rover toward the dart. Calibrate the current-to-
-  tension number (MEASURE_LIST G9) before any tow: with uncalibrated values a simulated tow reached 61 N
-  against a 40 N limit.
+  No spring guard in the MVP (decision D51c): nobody within 1 m beside the rail while it is cocked, check both spring
+  hooks every session, cock only as part of a shot. The spring hooks have little margin at full draw (about 40 N
+  each against the 38.4 N rating of the Century C-243, decision D30): stand beside the base, not behind or in front
+  of the springs.
+- **Line under tension:** the worm holds the line and nothing at the base lets it off (a forward run would cock the
+  launcher, not pay line out). During any pull (hand test or tow) stand beside or behind the rover, never in line
+  with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart. Calibrate the
+  current-to-tension number (MEASURE_LIST G9) before any tow.
 - Chock or brake the rover during every shot and every tow. Strap the LiPo down under a cover on the rover.
 - **Picking up a landed dart:** send dart STOP, check it reads IDLE (an armed dart can start anchoring when moved),
   then pull its loop plug before you touch it.
-- The dart is 279 g leaving the rail at about 7 m/s: about 7 J, like a hard-thrown cricket ball, with sharp augers.
-  From the first spring test on: safety glasses on, nobody in front of the rail or within 2 m to either side, and
-  the area in front clear for 30 m (four times the longest expected range, for a misfire at a wrong pitch).
+- The dart is about 250 g leaving the rail at about 7.6 m/s: about 7 J, like a hard-thrown cricket ball, with sharp
+  augers. From the first spring test on: safety glasses on, nobody in front of the rail or within 2 m to either side,
+  and the area in front clear for 30 m.
 - Before every shot: look along the rail, call "firing" out loud, keep hands off the rail and carriage.
-- A cocked carriage stays loaded until it fires or is de-cocked (`decock`). Treat the base as LOADED unless
-  telemetry shows `cock` 0 AND `H` (SW_HOME) closed in `sw`. Unknown (`cock` null) counts as loaded.
+- Treat the base as LOADED unless telemetry shows `phase` `REST` AND `H` (SW_HOME) closed in `sw`. Unknown
+  (`cock_deg` null while not at rest) counts as loaded.
 - **Never fire a dart, dummy or real, without the tether tied on.** The tether keeps it nose first; without it the
   dart can tumble or come down tail first.
 - Augers and drills are sharp and turn with force. Hold the dart by the hull, never near a pod or the foot.

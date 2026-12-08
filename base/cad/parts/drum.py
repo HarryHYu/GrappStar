@@ -1084,7 +1084,7 @@ def parts(P):
         add(f"drum_sw_lever_{i}", sw_lever(g, c, i), "PLA", f"drum_sw{i}", color="sw",
             notes=f"Code switch lever {'ABC'[i]}: flexure, round nub, M3 x 6 contact screw")
     add("drum_index_block", index_block(g), "PLA", "drum_base", color="pla",
-        notes=("SW_INDEX block: 2 x M3 x 12 through the D51 reel bracket bosses, tapped into the block, M3 nut contact")
+        notes=("SW_INDEX block: 2 x M3 x 20 through the D51 drive bracket bosses, tapped into the block, M3 nut contact")
         if g.get("d51") else "SW_INDEX block: 2 x M3 x 12 through the idler post 2 strut, M3 nut contact")
     add("drum_index_lever", idx_lever(g), "PLA", "drum_idx", color="sw",
         notes="SW_INDEX lever on the 6-bump coupler cam (D12 fallback encoder)")

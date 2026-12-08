@@ -1,8 +1,8 @@
 # 13. Troubleshooting
 
-First move for any problem: send `estop`; if anything still moves, pull lead #2's XT60 (section 2, Stopping). Then
-read the `fault` field in telemetry. The operator page STOP button sends a plain `stop` (wiper off, drum stays);
-`estop` also moves the drum to NEUTRAL when safe.
+First move for any problem: send `stop` (or `estop`, the same in D51); if anything still moves, pull lead #2's XT60
+(section 2, Stopping). Then read the `fault` field in telemetry and `status` (`why`). Fault codes and refusals:
+`firmware/base/PROTOCOL.md` section 6.
 
 ## Base
 
@@ -13,14 +13,16 @@ read the `fault` field in telemetry. The operator page STOP button sends a plain
 | Wiper does nothing, no fault | R_EN / L_EN not wired, 20 A fuse blown | Battery unplugged, check the fuse and the two enable wires |
 | Wiper turns one way only | RPWM or LPWM loose | Re-seat the Dupont jumper |
 | 20 A fuse blows | Stall into a hard stop, short on the wiper leads | Find the bind by turning by hand; never fit a bigger fuse |
-| Wiper runs but nothing turns, after a jam | The coupler shear pin broke (it is the torque limiter, about 5 N m, decision D26) | Battery unplugged. Find and clear the jam first. Push the pieces of the old pin out of the coupler with a 3 mm rod, push a spare printed pin (d 4, six in the print pack) in until flush, then jog gently. Print more spares from the pack if you use them up. Never replace it with a metal pin: it protects the printed gears |
-| Fault STALL or OVERCURRENT | Something binds, springs stronger than planned | Battery unplugged, turn the train by hand, find the tight spot; redo the spring measurement |
-| Fault DRUM_TIMEOUT | Drum N20 not turning: no 9 V, board asleep, gear slipping | Meter on DRV8833 VM (9.0 V); check AIN1 / AIN2 / GND; check the board make (MEASURE_LIST D3); check the printed pinion is still pressed on the N20's D shaft (no set screw: a loose one needs a reprint) |
-| Fault DRUM_SENSOR or SWITCH_DISAGREE | A drum contact does not close or stays closed | Battery unplugged, ESP32 on USB only (contacts read on USB power): watch `sw` while turning the drum by the hand lever; bend or re-screw the contact |
-| Fault ANGLE_SENSOR | AS5600 cable out, magnet too far | Re-seat the STEMMA cable; check the magnet cap is fully on the shaft end and the board sits on its carrier pegs (the carrier sets the 2 mm gap: never shim it closer, MEASURE_LIST G13) |
-| `pitch_deg` wrong after a restart | Pitch reference lost | Run the pitch part of the calibration again (section 10) |
-| Drum stuck between positions with the power off | Expected: the worm holds it | Loosen the cradle swing screw, swing the N20 out of mesh, use the hand lever on the drum shaft end, battery unplugged. Never use the hand lever while the carriage is drawn (`cock` above 0 or `SW_HOME` open) or while the line is under tension: shifting under load can dry fire the launcher or drop the line. De-cock and slacken the line first. |
-| Base cocked and you need to unload without firing | | Send `{"cmd":"cal","what":"decock"}`: the wiper runs backward slowly and the springs unwind under the worm until `SW_HOME` closes. If it fails: `clear`, `mode` LAUNCH, `decock` again; then, if it says `SWITCH_DISAGREE` and the carriage is visibly drawn, `{"cmd":"decock","force":true}`; last resort the manual unload in section 2 (battery out, one spring at a time with a hook tool). Never hand-release the carriage |
+| Wiper runs but nothing turns, after a jam | The coupler shear pin broke (the torque limiter, about 5 N m, decision D26) | Battery unplugged. Find and clear the jam first. Push the pieces of the old pin out of the coupler with a 3 mm rod, push a spare printed pin in until flush, then jog gently. Never replace it with a metal pin: it protects the printed gears |
+| Fault STALL or OVERCURRENT | Something binds, springs stronger than planned, a bevel set too deep | Battery unplugged, turn the train by hand, find the tight spot (the bevel pair needs a hair of backlash); redo the spring measurement |
+| Fault ANGLE_SENSOR | SW_INDEX does not see the coupler cam (contact gap, loose block) | Battery unplugged, ESP32 on USB only: turn the wiper shaft by hand and watch `I` in `sw` close 6 times per turn; reset the contact gap (MEASURE_LIST G12) |
+| Fault SWITCH_DISAGREE | SW_HOME does not match the count (contact gap, the carriage off its stop) | Look at the carriage. At rest and home: `cal` `rest`. Re-set the SW_HOME gap if it chatters |
+| `cock` refused NOT_SEATED | The dart tail is not on the pusher, or SW_SEATED gap | Seat the dart; check `S` in `sw`; bench only: `set require_seated false` |
+| `fire` refused NOT_READY | The take-up did not finish | Send `cock` again (it only runs what is missing) |
+| `LIMIT` with `why` "carriage pushed off its stop" during a close tow | The line turns over the lip roller and pushes the carriage back (the dart is near and low, decision D51d) | Expected inside about 1.6 m at 40 N: tow with a lower `max_n`, or drive the rover closer first |
+| The line catches or frays at the eye | A rough eye mouth, or a knot at the eye | Smooth the eye mouths with fine paper; no knots between the spool and the dart tail |
+| The pickup pin does not come out when reeling | The drag disc fingers too loose, or the pin binds | Turn the rotor by hand in the wind sense (clockwise seen from the front): the pin must come out 3 mm. A loose disc: reprint it; a stiff pin: ease the guide |
+| Base cocked and it must be emptied | D51 cannot de-cock (the backstop) | Fire it, tether tied on, area clear. If it cannot fire, the manual unload in section 2 (battery out, one spring at a time with a hook tool). Never hand-release the carriage |
 
 ## Rover and video
 

@@ -3,7 +3,7 @@
  "dart_kg": 0.2496,
  "pitch_deg": 34.0,
  "peel_n": 0.8,
- "flight_gain": 1.05,
+ "flight_gain": 1.0,
  "peels_n": [
   0.3,
   0.5,
@@ -14,231 +14,231 @@
   {
    "pitch_deg": 26.0,
    "range_m": [
-    4.947,
-    4.611,
-    4.153,
-    3.873
+    4.971,
+    4.65,
+    4.208,
+    3.938
    ],
-   "v_muzzle": 7.565,
+   "v_muzzle": 7.57,
    "t_flight_s": [
-    0.771,
-    0.753,
-    0.727,
-    0.711
+    0.772,
+    0.755,
+    0.731,
+    0.715
    ],
    "apex_m": [
-    0.994,
-    0.975,
-    0.948,
-    0.931
+    0.996,
+    0.977,
+    0.951,
+    0.935
    ]
   },
   {
    "pitch_deg": 28.0,
    "range_m": [
-    5.063,
-    4.698,
-    4.202,
-    3.902
+    5.09,
+    4.74,
+    4.262,
+    3.971
    ],
-   "v_muzzle": 7.557,
+   "v_muzzle": 7.562,
    "t_flight_s": [
-    0.809,
-    0.789,
-    0.76,
-    0.741
+    0.81,
+    0.791,
+    0.763,
+    0.746
    ],
    "apex_m": [
-    1.073,
-    1.05,
-    1.017,
-    0.997
+    1.075,
+    1.052,
+    1.021,
+    1.002
    ]
   },
   {
    "pitch_deg": 30.0,
    "range_m": [
-    5.159,
-    4.764,
-    4.232,
-    3.912
+    5.188,
+    4.81,
+    4.296,
+    3.986
    ],
-   "v_muzzle": 7.55,
+   "v_muzzle": 7.554,
    "t_flight_s": [
-    0.846,
-    0.823,
-    0.791,
-    0.771
+    0.848,
+    0.826,
+    0.795,
+    0.775
    ],
    "apex_m": [
-    1.154,
-    1.127,
-    1.088,
-    1.065
+    1.156,
+    1.13,
+    1.093,
+    1.07
    ]
   },
   {
    "pitch_deg": 32.0,
    "range_m": [
-    5.234,
-    4.811,
-    4.244,
-    3.906
+    5.266,
+    4.859,
+    4.311,
+    3.984
    ],
-   "v_muzzle": 7.542,
+   "v_muzzle": 7.547,
    "t_flight_s": [
-    0.883,
-    0.858,
-    0.821,
-    0.799
+    0.885,
+    0.861,
+    0.826,
+    0.804
    ],
    "apex_m": [
-    1.238,
-    1.205,
-    1.161,
-    1.133
+    1.24,
+    1.209,
+    1.166,
+    1.14
    ]
   },
   {
    "pitch_deg": 34.0,
    "range_m": [
-    5.288,
-    4.836,
-    4.237,
-    3.883
+    5.321,
+    4.888,
+    4.308,
+    3.964
    ],
-   "v_muzzle": 7.535,
+   "v_muzzle": 7.54,
    "t_flight_s": [
-    0.919,
-    0.891,
-    0.85,
-    0.826
+    0.921,
+    0.894,
+    0.855,
+    0.831
    ],
    "apex_m": [
-    1.323,
-    1.286,
-    1.234,
-    1.203
+    1.326,
+    1.29,
+    1.241,
+    1.21
    ]
   },
   {
    "pitch_deg": 36.0,
    "range_m": [
-    5.319,
-    4.841,
-    4.213,
-    3.844
+    5.355,
+    4.896,
+    4.287,
+    3.928
    ],
-   "v_muzzle": 7.529,
+   "v_muzzle": 7.533,
    "t_flight_s": [
-    0.954,
-    0.923,
-    0.879,
-    0.851
+    0.956,
+    0.926,
+    0.884,
+    0.858
    ],
    "apex_m": [
-    1.41,
-    1.367,
-    1.309,
-    1.273
+    1.413,
+    1.372,
+    1.316,
+    1.281
    ]
   },
   {
    "pitch_deg": 38.0,
    "range_m": [
-    5.328,
-    4.826,
-    4.171,
-    3.789
+    5.366,
+    4.883,
+    4.248,
+    3.876
    ],
-   "v_muzzle": 7.522,
+   "v_muzzle": 7.527,
    "t_flight_s": [
-    0.988,
-    0.954,
-    0.906,
-    0.876
+    0.991,
+    0.958,
+    0.911,
+    0.883
    ],
    "apex_m": [
-    1.498,
-    1.45,
-    1.383,
-    1.343
+    1.502,
+    1.455,
+    1.391,
+    1.352
    ]
   },
   {
    "pitch_deg": 40.0,
    "range_m": [
-    5.315,
-    4.792,
-    4.112,
-    3.72
+    5.355,
+    4.851,
+    4.192,
+    3.809
    ],
-   "v_muzzle": 7.516,
+   "v_muzzle": 7.521,
    "t_flight_s": [
-    1.021,
-    0.983,
-    0.931,
-    0.899
+    1.024,
+    0.988,
+    0.938,
+    0.907
    ],
    "apex_m": [
-    1.587,
-    1.532,
-    1.458,
-    1.413
+    1.591,
+    1.538,
+    1.467,
+    1.423
    ]
   },
   {
    "pitch_deg": 42.0,
    "range_m": [
-    5.281,
-    4.737,
-    4.038,
-    3.636
+    5.322,
+    4.799,
+    4.119,
+    3.728
    ],
-   "v_muzzle": 7.51,
+   "v_muzzle": 7.515,
    "t_flight_s": [
-    1.053,
-    1.012,
-    0.956,
-    0.921
+    1.056,
+    1.017,
+    0.963,
+    0.929
    ],
    "apex_m": [
-    1.676,
-    1.615,
-    1.532,
-    1.482
+    1.681,
+    1.622,
+    1.542,
+    1.494
    ]
   }
  ],
  "best": {
   "0.3": {
-   "range_m": 5.328,
+   "range_m": 5.366,
    "pitch_deg": 38.0
   },
   "0.5": {
-   "range_m": 4.841,
+   "range_m": 4.896,
    "pitch_deg": 36.0
   },
   "0.8": {
-   "range_m": 4.244,
+   "range_m": 4.311,
    "pitch_deg": 32.0
   },
   "1.0": {
-   "range_m": 3.912,
+   "range_m": 3.986,
    "pitch_deg": 30.0
   }
  },
  "at_34": {
-  "v_muzzle": 7.555,
+  "v_muzzle": 7.558,
   "energy_j": 12.06,
-  "range_m": 4.237,
-  "t_flight_s": 0.85,
-  "apex_m": 1.234,
+  "range_m": 4.308,
+  "t_flight_s": 0.855,
+  "apex_m": 1.241,
   "range_by_peel": {
-   "0.3": 5.288,
-   "0.5": 4.836,
-   "0.8": 4.237,
-   "1.0": 3.883
+   "0.3": 5.321,
+   "0.5": 4.888,
+   "0.8": 4.308,
+   "1.0": 3.964
   }
  },
  "cock": {
@@ -259,76 +259,140 @@
   },
   "tow_40n": {
    "full": {
-    "T_spool_n": 84.0,
-    "rotor_nm": 2.14,
-    "wiper_nm": 2.76,
-    "current_a": 4.54
+    "T_spool_n": 81.4,
+    "rotor_nm": 2.07,
+    "wiper_nm": 3.11,
+    "current_a": 4.93
    },
    "empty": {
-    "T_spool_n": 84.0,
-    "rotor_nm": 1.51,
-    "wiper_nm": 1.95,
-    "current_a": 3.64
+    "T_spool_n": 81.4,
+    "rotor_nm": 1.46,
+    "wiper_nm": 2.2,
+    "current_a": 3.92
    }
   },
   "tow_50n": {
    "full": {
-    "T_spool_n": 105.1,
-    "rotor_nm": 2.68,
-    "wiper_nm": 3.45,
-    "current_a": 5.3
+    "T_spool_n": 101.7,
+    "rotor_nm": 2.59,
+    "wiper_nm": 3.89,
+    "current_a": 5.78
    },
    "empty": {
-    "T_spool_n": 105.1,
-    "rotor_nm": 1.89,
-    "wiper_nm": 2.44,
-    "current_a": 4.18
+    "T_spool_n": 101.7,
+    "rotor_nm": 1.83,
+    "wiper_nm": 2.75,
+    "current_a": 4.52
    }
   },
   "approach_20n_full": {
-   "T_spool_n": 42.0,
-   "rotor_nm": 1.07,
-   "wiper_nm": 1.38,
-   "current_a": 3.02
+   "T_spool_n": 40.7,
+   "rotor_nm": 1.04,
+   "wiper_nm": 1.56,
+   "current_a": 3.21
   },
-  "k_n_per_a_full": 13.17,
-  "k_n_per_a_empty": 18.65,
+  "k_n_per_a_full": 11.68,
+  "k_n_per_a_empty": 16.54,
   "offset_n": -1.5,
   "line_at_shear_pin_n": {
-   "full": 72.4,
-   "empty": 102.6
+   "full": 64.2,
+   "empty": 91.0
   },
-  "path_gain_tow": 2.1,
+  "path_gain_tow": 2.03,
+  "path_gain_parts": {
+   "pin": 1.42,
+   "cone": 1.404,
+   "lip_roller": 1.02
+  },
+  "drive_efficiency": 0.833,
   "law": "T_dart = k_n_per_a_full x (r_full / r_pack) x (I - I_free) + offset_n",
-  "note": "wiper 0.909 N m/A (common.Wiper: 15 N m stall at 18 A, 1.5 A free), mesh 0.97, rotor 1.25; spool side to dart side 2.10 (pickup pin wrap 1.42, eye bend 1.37, pulleys and lip roller 1.08). Offset: the drag disc and pin friction are inside I_free; -1.5 N is the start value. Calibrate with the luggage scale (MEASURE G9)"
+  "note": "wiper 0.909 N m/A (common.Wiper: 15 N m stall at 18 A, 1.5 A free), drive 0.833 (four meshes incl. one bevel, two plain bushings), rotor 1.25; spool side to dart side 2.03 (pickup pin wrap 1.42, the nose cone 1.40: 39 deg over the rotor edge and 39 deg in the eye, lip roller 1.02; no pulley). Offset: the drag disc and pin friction are inside I_free; -1.5 N is the start value. Calibrate with the luggage scale (MEASURE G9)"
  },
  "tow_push": {
   "preload_n": 19.9,
   "rows": [
    {
+    "dart_m": 0.5,
+    "bend_deg": 82.5,
+    "push_n_at_50n": 43.5,
+    "push_n_at_40n": 34.8,
+    "t_max_on_stop_n": 22.9,
+    "t_max_with_margin_n": 18.3
+   },
+   {
     "dart_m": 1.0,
     "bend_deg": 63.5,
     "push_n_at_50n": 27.7,
-    "push_n_at_40n": 22.1
+    "push_n_at_40n": 22.1,
+    "t_max_on_stop_n": 36.0,
+    "t_max_with_margin_n": 28.8
+   },
+   {
+    "dart_m": 1.5,
+    "bend_deg": 54.6,
+    "push_n_at_50n": 21.1,
+    "push_n_at_40n": 16.9,
+    "t_max_on_stop_n": 47.2,
+    "t_max_with_margin_n": 37.8
    },
    {
     "dart_m": 2.0,
     "bend_deg": 49.8,
     "push_n_at_50n": 17.7,
-    "push_n_at_40n": 14.2
+    "push_n_at_40n": 14.2,
+    "t_max_on_stop_n": 56.2,
+    "t_max_with_margin_n": 44.9
    },
    {
     "dart_m": 3.0,
     "bend_deg": 44.7,
     "push_n_at_50n": 14.4,
-    "push_n_at_40n": 11.6
+    "push_n_at_40n": 11.6,
+    "t_max_on_stop_n": 68.9,
+    "t_max_with_margin_n": 55.1
    },
    {
     "dart_m": 4.5,
     "bend_deg": 41.2,
     "push_n_at_50n": 12.4,
-    "push_n_at_40n": 9.9
+    "push_n_at_40n": 9.9,
+    "t_max_on_stop_n": 80.5,
+    "t_max_with_margin_n": 64.4
    }
-  ]
+  ],
+  "cap_distance_m": {
+   "40": 1.64,
+   "50": 2.44
+  },
+  "note": "push on the carriage along the rail = T (1 - cos a), a = the line's turn on the carriage front (lip roller): rail pitch + the line's angle below horizontal to the dart; t_max_on_stop_n = the tension that just balances the spring preload; the in-line reel loads nothing else on the carriage (line check)"
+ },
+ "short_cock": {
+  "rows": [
+   {
+    "slack_mm": 20.0,
+    "v_taut_mps": 2.71,
+    "momentum_flux_n": 0.004,
+    "loop_impulse_ns": 3.3e-05,
+    "peel_n": 0.8,
+    "loop_depth_mm": 17.9
+   },
+   {
+    "slack_mm": 36.0,
+    "v_taut_mps": 3.59,
+    "momentum_flux_n": 0.008,
+    "loop_impulse_ns": 7.8e-05,
+    "peel_n": 0.8,
+    "loop_depth_mm": 26.8
+   },
+   {
+    "slack_mm": 45.0,
+    "v_taut_mps": 3.99,
+    "momentum_flux_n": 0.01,
+    "loop_impulse_ns": 0.000108,
+    "peel_n": 0.8,
+    "loop_depth_mm": 31.6
+   }
+  ],
+  "note": "slack left at the shot when the cock stops short; spool stationary: no snatch, the line goes taut at the peel force; loop depth below the line in the 22 mm between the eye and the cocked yoke"
  }
 }

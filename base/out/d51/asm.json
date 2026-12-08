@@ -1,6 +1,6 @@
 {
  "version": 1,
- "created": "2026-12-08 09:02",
+ "created": "2026-12-08 13:03",
  "subsystems": [
   "frame",
   "drum",
@@ -868,7 +868,7 @@
      1.0,
      0.0,
      0.0,
-     68.810281
+     68.75
     ],
     [
      0.0,
@@ -894,11 +894,11 @@
    "bought_ref": "",
    "printed": true,
    "infill": 0.2,
-   "volume_mm3": 421427.51,
-   "mass_g": 288.31,
+   "volume_mm3": 421220.29,
+   "mass_g": 288.17,
    "bbox": [
     [
-     -63.546,
+     -63.425,
      7.075,
      -8.0
     ],
@@ -947,7 +947,7 @@
      1.0,
      0.0,
      0.0,
-     68.810281
+     68.75
     ],
     [
      0.0,
@@ -973,11 +973,11 @@
    "bought_ref": "",
    "printed": true,
    "infill": 0.2,
-   "volume_mm3": 187799.46,
-   "mass_g": 133.33,
+   "volume_mm3": 187705.08,
+   "mass_g": 133.26,
    "bbox": [
     [
-     -63.546,
+     -63.425,
      -82.925,
      -8.0
     ],
@@ -1418,7 +1418,7 @@
     ]
    ],
    "color": "#c8ccd2",
-   "notes": "SW_INDEX block: 2 x M3 x 12 through the D51 reel bracket bosses, tapped into the block, M3 nut contact",
+   "notes": "SW_INDEX block: 2 x M3 x 20 through the D51 drive bracket bosses, tapped into the block, M3 nut contact",
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
@@ -1630,22 +1630,22 @@
    ],
    "print_tf": [
     [
-     0.0,
-     0.0,
      1.0,
-     -54.05
+     0.0,
+     0.0,
+     110.132734
     ],
     [
      0.0,
-     1.0,
-     0.0,
+     -1.0,
+     -0.0,
      0.0
     ],
     [
+     0.0,
+     0.0,
      -1.0,
-     0.0,
-     0.0,
-     -30.0
+     64.125
     ],
     [
      0.0,
@@ -1655,22 +1655,22 @@
     ]
    ],
    "color": "#9aa7b4",
-   "notes": "Rail rear piece: shoe track, walls, D36 fork with the top and bottom tether pulleys (inner-race bosses, M3 axles)",
+   "notes": "Rail rear piece: shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the spincast frame flange; no tether pulley: the line runs straight from the reel eye on the axis)",
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 148317.98,
-   "mass_g": 131.12,
+   "volume_mm3": 149145.23,
+   "mass_g": 124.12,
    "bbox": [
     [
-     -210.865,
+     -190.265,
      -34.0,
-     21.0
+     24.0
     ],
     [
      -30.0,
      34.0,
-     87.1
+     64.125
     ]
    ],
    "step": null
@@ -5055,380 +5055,6 @@
    "step": null
   },
   {
-   "name": "launch_pulley_top",
-   "subsystem": "launch",
-   "material": "PLA",
-   "qty": 1,
-   "joint": "launch_pulley_top",
-   "place": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     -1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     -0.003241
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     2.5
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "color": "#e0c060",
-   "notes": "Rail-rear top tether pulley (D51, D36 position: the line runs over it), groove r 6, 693ZZ inside",
-   "bought_ref": "",
-   "printed": true,
-   "infill": 0.4,
-   "volume_mm3": 423.7,
-   "mass_g": 0.53,
-   "bbox": [
-    [
-     -6.994,
-     -6.998,
-     -2.5
-    ],
-    [
-     7.0,
-     6.998,
-     2.5
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "launch_pulley_top_brg",
-   "subsystem": "launch",
-   "material": "bought",
-   "qty": 1,
-   "joint": "launch_pulley_top",
-   "place": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     -1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": null,
-   "color": "#777c84",
-   "notes": "Pulley bearing",
-   "bought_ref": "693ZZ 3x8x4",
-   "printed": false,
-   "infill": 0.4,
-   "volume_mm3": 172.36,
-   "mass_g": null,
-   "bbox": [
-    [
-     -4.0,
-     -3.989,
-     -2.0
-    ],
-    [
-     4.0,
-     3.989,
-     2.0
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "launch_pulley_top_axle",
-   "subsystem": "launch",
-   "material": "bought",
-   "qty": 1,
-   "joint": "launch_rail",
-   "place": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     -200.865467
-    ],
-    [
-     0.0,
-     0.0,
-     -1.0,
-     2.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     78.1
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": null,
-   "color": "#444444",
-   "notes": "Pulley axle: head on the bearing inner race inside the +y plate hole, tapped into the -y plate boss",
-   "bought_ref": "M3x10 SHCS",
-   "printed": false,
-   "infill": 0.4,
-   "volume_mm3": 140.6,
-   "mass_g": null,
-   "bbox": [
-    [
-     -2.734,
-     -2.746,
-     -3.0
-    ],
-    [
-     2.75,
-     2.746,
-     10.0
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "launch_pulley_bottom",
-   "subsystem": "launch",
-   "material": "PLA",
-   "qty": 1,
-   "joint": "launch_pulley_bottom",
-   "place": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     -1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     -0.003241
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     2.5
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "color": "#e0c060",
-   "notes": "Rail-rear bottom tether pulley (D51, D36 position: the line runs round the back of it), groove r 6, 693ZZ inside",
-   "bought_ref": "",
-   "printed": true,
-   "infill": 0.4,
-   "volume_mm3": 423.7,
-   "mass_g": 0.53,
-   "bbox": [
-    [
-     -6.994,
-     -6.998,
-     -2.5
-    ],
-    [
-     7.0,
-     6.998,
-     2.5
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "launch_pulley_bottom_brg",
-   "subsystem": "launch",
-   "material": "bought",
-   "qty": 1,
-   "joint": "launch_pulley_bottom",
-   "place": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     -1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": null,
-   "color": "#777c84",
-   "notes": "Pulley bearing",
-   "bought_ref": "693ZZ 3x8x4",
-   "printed": false,
-   "infill": 0.4,
-   "volume_mm3": 172.36,
-   "mass_g": null,
-   "bbox": [
-    [
-     -4.0,
-     -3.989,
-     -2.0
-    ],
-    [
-     4.0,
-     3.989,
-     2.0
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "launch_pulley_bottom_axle",
-   "subsystem": "launch",
-   "material": "bought",
-   "qty": 1,
-   "joint": "launch_rail",
-   "place": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     -200.865467
-    ],
-    [
-     0.0,
-     0.0,
-     -1.0,
-     2.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     30.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": null,
-   "color": "#444444",
-   "notes": "Pulley axle: head on the bearing inner race inside the +y plate hole, tapped into the -y plate boss",
-   "bought_ref": "M3x10 SHCS",
-   "printed": false,
-   "infill": 0.4,
-   "volume_mm3": 140.6,
-   "mass_g": null,
-   "bbox": [
-    [
-     -2.734,
-     -2.746,
-     -3.0
-    ],
-    [
-     2.75,
-     2.746,
-     10.0
-    ]
-   ],
-   "step": null
-  },
-  {
    "name": "launch_line_a0",
    "subsystem": "launch",
    "material": "bought",
@@ -5462,22 +5088,22 @@
    ],
    "print_tf": null,
    "color": "#f0f0f0",
-   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "notes": "Tether, reel eye to the pusher on the dart axis (telescoped in the model)",
    "bought_ref": "Dyneema braid 1 mm (LINE)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 22.91,
+   "volume_mm3": 25.99,
    "mass_g": null,
    "bbox": [
     [
-     -200.865,
-     -0.5,
-     84.1
+     -204.965,
+     -4.0,
+     81.7
     ],
     [
      -170.315,
-     0.5,
-     85.1
+     -3.0,
+     82.7
     ]
    ],
    "step": null
@@ -5516,22 +5142,22 @@
    ],
    "print_tf": null,
    "color": "#f0f0f0",
-   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "notes": "Tether, reel eye to the pusher on the dart axis (telescoped in the model)",
    "bought_ref": "Dyneema braid 1 mm (LINE)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 22.91,
+   "volume_mm3": 25.99,
    "mass_g": null,
    "bbox": [
     [
-     -170.751,
-     -0.5,
-     84.1
+     -174.851,
+     -4.0,
+     81.7
     ],
     [
      -140.201,
-     0.5,
-     85.1
+     -3.0,
+     82.7
     ]
    ],
    "step": null
@@ -5570,22 +5196,22 @@
    ],
    "print_tf": null,
    "color": "#f0f0f0",
-   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "notes": "Tether, reel eye to the pusher on the dart axis (telescoped in the model)",
    "bought_ref": "Dyneema braid 1 mm (LINE)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 22.91,
+   "volume_mm3": 25.99,
    "mass_g": null,
    "bbox": [
     [
-     -140.637,
-     -0.5,
-     84.1
+     -144.737,
+     -4.0,
+     81.7
     ],
     [
      -110.087,
-     0.5,
-     85.1
+     -3.0,
+     82.7
     ]
    ],
    "step": null
@@ -5624,22 +5250,22 @@
    ],
    "print_tf": null,
    "color": "#f0f0f0",
-   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "notes": "Tether, reel eye to the pusher on the dart axis (telescoped in the model)",
    "bought_ref": "Dyneema braid 1 mm (LINE)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 22.91,
+   "volume_mm3": 25.99,
    "mass_g": null,
    "bbox": [
     [
-     -110.522,
-     -0.5,
-     84.1
+     -114.622,
+     -4.0,
+     81.7
     ],
     [
      -79.972,
-     0.5,
-     85.1
+     -3.0,
+     82.7
     ]
    ],
    "step": null
@@ -5678,22 +5304,22 @@
    ],
    "print_tf": null,
    "color": "#f0f0f0",
-   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "notes": "Tether, reel eye to the pusher on the dart axis (telescoped in the model)",
    "bought_ref": "Dyneema braid 1 mm (LINE)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 22.91,
+   "volume_mm3": 25.99,
    "mass_g": null,
    "bbox": [
     [
-     -80.408,
-     -0.5,
-     84.1
+     -84.508,
+     -4.0,
+     81.7
     ],
     [
      -49.858,
-     0.5,
-     85.1
+     -3.0,
+     82.7
     ]
    ],
    "step": null
@@ -5732,22 +5358,22 @@
    ],
    "print_tf": null,
    "color": "#f0f0f0",
-   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "notes": "Tether, reel eye to the pusher on the dart axis (telescoped in the model)",
    "bought_ref": "Dyneema braid 1 mm (LINE)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 22.91,
+   "volume_mm3": 25.99,
    "mass_g": null,
    "bbox": [
     [
-     -50.293,
-     -0.5,
-     84.1
+     -54.393,
+     -4.0,
+     81.7
     ],
     [
      -19.743,
-     0.5,
-     85.1
+     -3.0,
+     82.7
     ]
    ],
    "step": null
@@ -5786,22 +5412,22 @@
    ],
    "print_tf": null,
    "color": "#f0f0f0",
-   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "notes": "Tether, reel eye to the pusher on the dart axis (telescoped in the model)",
    "bought_ref": "Dyneema braid 1 mm (LINE)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 22.91,
+   "volume_mm3": 25.99,
    "mass_g": null,
    "bbox": [
     [
-     -20.179,
-     -0.5,
-     84.1
+     -24.279,
+     -4.0,
+     81.7
     ],
     [
      10.371,
-     0.5,
-     85.1
+     -3.0,
+     82.7
     ]
    ],
    "step": null
@@ -5840,22 +5466,22 @@
    ],
    "print_tf": null,
    "color": "#f0f0f0",
-   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "notes": "Tether, reel eye to the pusher on the dart axis (telescoped in the model)",
    "bought_ref": "Dyneema braid 1 mm (LINE)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 22.91,
+   "volume_mm3": 25.99,
    "mass_g": null,
    "bbox": [
     [
-     9.936,
-     -0.5,
-     84.1
+     5.836,
+     -4.0,
+     81.7
     ],
     [
      40.486,
-     0.5,
-     85.1
+     -3.0,
+     82.7
     ]
    ],
    "step": null
@@ -5894,22 +5520,22 @@
    ],
    "print_tf": null,
    "color": "#f0f0f0",
-   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "notes": "Tether, reel eye to the pusher on the dart axis (telescoped in the model)",
    "bought_ref": "Dyneema braid 1 mm (LINE)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 22.91,
+   "volume_mm3": 25.99,
    "mass_g": null,
    "bbox": [
     [
-     40.05,
-     -0.5,
-     84.1
+     35.95,
+     -4.0,
+     81.7
     ],
     [
      70.6,
-     0.5,
-     85.1
+     -3.0,
+     82.7
     ]
    ],
    "step": null
@@ -5948,22 +5574,22 @@
    ],
    "print_tf": null,
    "color": "#f0f0f0",
-   "notes": "Tether from the v34 tail knot (tied through the two tail holes) straight back through the pusher hole",
+   "notes": "Tether from the tail knot (tied through the two tail holes) straight back through the pusher hole",
    "bought_ref": "",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 34.16,
+   "volume_mm3": 33.2,
    "mass_g": null,
    "bbox": [
     [
-     70.295,
+     70.59,
      -5.2,
      80.5
     ],
     [
      78.1,
-     0.427,
-     85.071
+     -1.8,
+     83.9
     ]
    ],
    "step": null
@@ -6023,11 +5649,11 @@
    "step": null
   },
   {
-   "name": "spincast_gear",
+   "name": "spincast_cluster",
    "subsystem": "spincast",
    "material": "PPA-CF",
    "qty": 1,
-   "joint": "spincast_rotor",
+   "joint": "spincast_cluster",
    "place": [
     [
      1.0,
@@ -6046,6 +5672,376 @@
      -1.0,
      0.0,
      0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.051943
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -1e-06
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#d97a00",
+   "notes": "Cluster spur 25T m1.5: meshes the coupler's 50T bus gear between the drive bracket's rear arm and its plate, on the cluster shaft flat (a drop of CA)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 8275.35,
+   "mass_g": 10.34,
+   "bbox": [
+    [
+     -20.146,
+     -20.235,
+     0.0
+    ],
+    [
+     20.25,
+     20.235,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_cluster_shaft",
+   "subsystem": "spincast",
+   "material": "steel",
+   "qty": 1,
+   "joint": "spincast_cluster",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     40.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#8a8f94",
+   "notes": "Cluster shaft: rear bushing in the bracket arm and the plate bushing; spur and bevel on its flats",
+   "bought_ref": "8 mm steel rod, 33 long, two 0.5 mm flats filed (spur 9 long from the rear end + 10, bevel end 6.5)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 1632.76,
+   "mass_g": 12.82,
+   "bbox": [
+    [
+     -4.0,
+     -3.989,
+     -10.5
+    ],
+    [
+     4.0,
+     3.989,
+     22.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_bevel_a",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "spincast_cluster",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     54.631031
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -13.812058
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     54.631031
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -13.812058
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     62.656854
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e08a10",
+   "notes": "Bevel 20T m1.5 on the cluster shaft flat (a drop of CA): turns the drive onto the lane",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 2463.33,
+   "mass_g": 3.08,
+   "bbox": [
+    [
+     -71.898,
+     56.5,
+     -3.455
+    ],
+    [
+     -37.364,
+     62.657,
+     31.079
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_bevel_b",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "spincast_lane",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     158.054749
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e08a10",
+   "notes": "Bevel 20T m1.5 on the lane's front flat: slid along the lane into mesh (towards the apex), a drop of CA",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 2885.99,
+   "mass_g": 3.61,
+   "bbox": [
+    [
+     -17.147,
+     -17.147,
+     148.498
+    ],
+    [
+     17.147,
+     17.147,
+     158.055
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_lane",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "spincast_lane",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     0.0,
+     -0.707107,
+     0.707107,
+     -29.686276
+    ],
+    [
+     0.0,
+     0.707107,
+     0.707107,
+     -29.686276
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0,
+     4.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#c87000",
+   "notes": "Lane shaft d10 along the rail's motor side (rail y -68, w 42): from the reel frame plate bushing to the drive bracket's front bushing beyond the bevel apex; one flat full length (prints on it, diagonal on the bed)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 22223.95,
+   "mass_g": 22.13,
+   "bbox": [
+    [
+     -5.0,
+     -5.0,
+     -102.5
+    ],
+    [
+     4.5,
+     5.0,
+     186.465
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_lane_gear",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "spincast_lane",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -102.0
     ],
     [
      0.0,
@@ -6081,22 +6077,288 @@
     ]
    ],
    "color": "#d97a00",
-   "notes": "Reel gear m1.5 40T face 8 on the stub (D bore on the filed flat, a drop of CA): meshes the coupler's 50T bus gear, rotor 1.25 x wiper both ways",
+   "notes": "Lane gear 20T m1.5 behind the reel frame plate, on the lane flat (CA)",
    "bought_ref": "",
    "printed": true,
-   "infill": 0.4,
-   "volume_mm3": 22042.41,
-   "mass_g": 21.41,
+   "infill": 1.0,
+   "volume_mm3": 4361.18,
+   "mass_g": 5.45,
    "bbox": [
     [
-     -31.5,
-     -31.5,
+     -16.5,
+     -16.5,
      0.0
     ],
     [
-     31.5,
-     31.5,
-     8.99
+     16.5,
+     16.5,
+     7.65
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_idler",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "spincast_idler",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -102.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#d97a00",
+   "notes": "Idler 28T m1.5 on a 693ZZ: lane gear to rotor gear (same sense)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 9219.62,
+   "mass_g": 11.52,
+   "bbox": [
+    [
+     -22.5,
+     -22.5,
+     0.0
+    ],
+    [
+     22.5,
+     22.5,
+     7.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_idler_brg",
+   "subsystem": "spincast",
+   "material": "bought",
+   "qty": 1,
+   "joint": "spincast_idler",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -100.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#777c84",
+   "notes": "Idler bearing (one of the freed rail-rear pulley bearings)",
+   "bought_ref": "693ZZ 3x8x4",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 172.36,
+   "mass_g": null,
+   "bbox": [
+    [
+     -4.0,
+     -3.989,
+     0.0
+    ],
+    [
+     4.0,
+     3.989,
+     4.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_idler_axle",
+   "subsystem": "spincast",
+   "material": "bought",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     -0.559193,
+     0.0,
+     0.829038,
+     -293.281415
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     92.663003
+    ],
+    [
+     0.829038,
+     0.0,
+     0.559193,
+     -111.453767
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#444444",
+   "notes": "Idler axle: head on the inner race, through the boss, tapped into the reel frame plate",
+   "bought_ref": "M3x12 SHCS",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 154.58,
+   "mass_g": null,
+   "bbox": [
+    [
+     -2.734,
+     -2.746,
+     -3.0
+    ],
+    [
+     2.75,
+     2.746,
+     12.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_gear",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "spincast_rotor",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -102.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#d97a00",
+   "notes": "Rotor gear 32T m1.5 on the stub's rear flat (a drop of CA): rotor 1.25 x wiper both ways",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 12237.18,
+   "mass_g": 15.3,
+   "bbox": [
+    [
+     -25.5,
+     -25.5,
+     0.0
+    ],
+    [
+     25.5,
+     25.5,
+     8.5
     ]
    ],
    "step": null
@@ -6135,22 +6397,22 @@
    ],
    "print_tf": null,
    "color": "#8a8f94",
-   "notes": "Reel stub shaft: 608 in the bracket, plain bushing in the stationary spool, gear and rotor on its flats",
-   "bought_ref": "8 mm steel rod, 57 long, two 0.5 mm flats filed from the ends (gear end 9.5 long, rotor end 5.5 long)",
+   "notes": "Reel stub shaft ON THE DART AXIS: 608 in the frame plate, plain bushing in the spool, gear and rotor on its flats",
+   "bought_ref": "8 mm steel rod, 61 long, two 0.5 mm flats filed from the ends (gear end 8.5 long, rotor end 5 long)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 2835.28,
-   "mass_g": 22.26,
+   "volume_mm3": 3043.67,
+   "mass_g": 23.89,
    "bbox": [
     [
      -4.0,
-     39.0,
-     -3.989
+     -3.989,
+     -102.5
     ],
     [
      4.0,
-     96.0,
-     3.989
+     3.989,
+     -41.4
     ]
    ],
    "step": null
@@ -6163,22 +6425,22 @@
    "joint": null,
    "place": [
     [
-     1.0,
+     -0.559193,
      0.0,
-     0.0,
-     -23.120562
+     0.829038,
+     -215.88973
     ],
     [
      0.0,
-     1.0,
+     -1.0,
      0.0,
-     0.0
+     136.5
     ],
     [
+     0.829038,
      0.0,
-     0.0,
-     1.0,
-     -63.523221
+     0.559193,
+     -46.468346
     ],
     [
      0.0,
@@ -6189,7 +6451,7 @@
    ],
    "print_tf": null,
    "color": "#777c84",
-   "notes": "Reel stub bearing, pressed in the bracket boss",
+   "notes": "Reel stub bearing, pressed in the frame plate from the front",
    "bought_ref": "608ZZ 8x22x7",
    "printed": false,
    "infill": 0.4,
@@ -6198,13 +6460,13 @@
    "bbox": [
     [
      -10.996,
-     49.0,
-     -10.999
+     -10.999,
+     -93.5
     ],
     [
      11.0,
-     56.0,
-     10.999
+     10.999,
+     -86.5
     ]
    ],
    "step": null
@@ -6217,22 +6479,22 @@
    "joint": null,
    "place": [
     [
-     1.0,
+     -0.559193,
      0.0,
-     0.0,
-     -23.120562
+     0.829038,
+     -215.88973
     ],
     [
      0.0,
-     1.0,
+     -1.0,
      0.0,
-     0.0
+     136.5
     ],
     [
+     0.829038,
      0.0,
-     0.0,
-     1.0,
-     -63.523221
+     0.559193,
+     -46.468346
     ],
     [
      0.0,
@@ -6250,15 +6512,15 @@
     ],
     [
      0.0,
+     1.0,
      0.0,
-     -1.0,
-     -0.0
+     0.0
     ],
     [
      0.0,
-     1.0,
      0.0,
-     -53.5
+     1.0,
+     86.0
     ],
     [
      0.0,
@@ -6268,22 +6530,76 @@
     ]
    ],
    "color": "#7b68ee",
-   "notes": "Stationary spool: up to 20 m of 1 mm Dyneema (pack y 59..78, core d36 tapered, flanges d62 / d60); 3 x M3 x 12 from the bracket back; the stub runs in its bore",
+   "notes": "Stationary spool on the dart axis: up to 20 m of 1 mm Dyneema (core d36 tapered, flanges d62 / d60); 3 x M3 x 10 from the plate back; the stub runs in its bore",
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 36579.91,
-   "mass_g": 38.73,
+   "volume_mm3": 43038.63,
+   "mass_g": 44.68,
    "bbox": [
     [
-     -31.0,
-     53.5,
-     -31.0
+     -34.0,
+     -34.0,
+     -86.0
     ],
     [
-     31.0,
-     90.0,
-     31.0
+     34.0,
+     34.0,
+     -46.51
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_line_pack",
+   "subsystem": "spincast",
+   "material": "bought",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     -0.559193,
+     0.0,
+     0.829038,
+     -215.88973
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     136.5
+    ],
+    [
+     0.829038,
+     0.0,
+     0.559193,
+     -46.468346
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "The line on the spool (drawn about two thirds full)",
+   "bought_ref": "Dyneema braid 1 mm (LINE)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 13522.37,
+   "mass_g": null,
+   "bbox": [
+    [
+     -23.5,
+     -23.5,
+     -80.95
+    ],
+    [
+     23.5,
+     23.5,
+     -59.05
     ]
    ],
    "step": null
@@ -6329,15 +6645,15 @@
     ],
     [
      0.0,
-     0.0,
-     1.0,
+     -1.0,
+     -0.0,
      -0.0
     ],
     [
      0.0,
-     -1.0,
      0.0,
-     96.5
+     -1.0,
+     -40.0
     ],
     [
      0.0,
@@ -6347,22 +6663,22 @@
     ]
    ],
    "color": "#9b88ff",
-   "notes": "Spincast rotor (the ground-station design): skirt over the spool front, pickup pin guide, D bore on the stub flat (a drop of CA), captive between the spool boss and the cover; prints face down",
+   "notes": "Spincast rotor (the ground-station design) about the dart axis: skirt over the spool front, pickup pin guide, D bore on the stub flat (a drop of CA); prints face down",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 18590.5,
-   "mass_g": 23.24,
+   "volume_mm3": 18640.35,
+   "mass_g": 23.3,
    "bbox": [
     [
      -33.0,
-     76.5,
-     -33.0
+     -33.0,
+     -60.0
     ],
     [
      33.0,
-     96.5,
-     33.0
+     33.0,
+     -40.0
     ]
    ],
    "step": null
@@ -6408,14 +6724,14 @@
     ],
     [
      0.0,
-     1.0,
      0.0,
-     -87.116068
+     -1.0,
+     -49.375
     ],
     [
      0.0,
-     0.0,
      1.0,
+     0.0,
      1.9
     ],
     [
@@ -6430,18 +6746,18 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 164.9,
+   "volume_mm3": 164.88,
    "mass_g": 0.21,
    "bbox": [
     [
      27.05,
-     83.3,
-     -1.9
+     -1.9,
+     -53.2
     ],
     [
      36.0,
-     90.932,
-     2.45
+     2.432,
+     -45.55
     ]
    ],
    "step": null
@@ -6487,15 +6803,15 @@
     ],
     [
      0.0,
+     1.0,
      0.0,
-     -1.0,
-     -0.0
+     0.0
     ],
     [
      0.0,
-     1.0,
      0.0,
-     -83.0
+     1.0,
+     53.5
     ],
     [
      0.0,
@@ -6514,13 +6830,13 @@
    "bbox": [
     [
      -30.0,
-     83.0,
-     -30.0
+     -30.0,
+     -53.5
     ],
     [
      30.0,
-     85.7,
-     30.0
+     30.0,
+     -50.8
     ]
    ],
    "step": null
@@ -6533,22 +6849,22 @@
    "joint": null,
    "place": [
     [
-     1.0,
+     -0.559193,
      0.0,
-     0.0,
-     -23.120562
+     0.829038,
+     -215.88973
     ],
     [
      0.0,
-     1.0,
+     -1.0,
      0.0,
-     0.0
+     136.5
     ],
     [
+     0.829038,
      0.0,
-     0.0,
-     1.0,
-     -63.523221
+     0.559193,
+     -46.468346
     ],
     [
      0.0,
@@ -6562,19 +6878,19 @@
      1.0,
      0.0,
      0.0,
-     0.334058
-    ],
-    [
-     0.0,
-     0.0,
-     -1.0,
-     -0.0
+     -5.0
     ],
     [
      0.0,
      1.0,
      0.0,
-     -72.5
+     -0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     86.0
     ],
     [
      0.0,
@@ -6584,22 +6900,101 @@
     ]
    ],
    "color": "#d0d0e8",
-   "notes": "Front cover with the axial eye (rounded mouths) and the turn pulley fork; 2 legs, M3 x 12 from the bracket back; threading window at the bottom; prints front face down",
+   "notes": "Nose cone with the EYE on the dart axis (rounded mouths): the line leaves straight towards the pusher; 3 rim tabs, M3 x 12 from the front into the frame plate; prints rim down",
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 33458.48,
-   "mass_g": 41.49,
+   "volume_mm3": 48552.34,
+   "mass_g": 60.2,
    "bbox": [
     [
-     -40.668,
-     72.5,
-     -40.0
+     -40.0,
+     -43.902,
+     -86.0
     ],
     [
-     40.0,
-     142.5,
-     40.0
+     50.0,
+     43.902,
+     0.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_frame",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     -0.559193,
+     0.0,
+     0.829038,
+     -215.88973
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     136.5
+    ],
+    [
+     0.829038,
+     0.0,
+     0.559193,
+     -46.468346
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     0.0,
+     0.0,
+     -1.0,
+     -40.927266
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -12.249986
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     58.2
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#9aa4ae",
+   "notes": "Reel frame: rear plate (608, spool, cover, lane bushing, idler axle) and a U keel under the cover to the flange on the rail-rear block (4 x M3 x 20 from the block front); prints on the keel",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 113057.97,
+   "mass_g": 101.46,
+   "bbox": [
+    [
+     -58.2,
+     -50.0,
+     -96.5
+    ],
+    [
+     50.0,
+     74.5,
+     14.645
     ]
    ],
    "step": null
@@ -6641,13 +7036,13 @@
      1.0,
      0.0,
      0.0,
-     5.071559
+     15.632053
     ],
     [
      0.0,
      1.0,
      0.0,
-     -56.5
+     -55.25
     ],
     [
      0.0,
@@ -6662,210 +7057,23 @@
      1.0
     ]
    ],
-   "color": "#9aa4ae",
-   "notes": "Reel bracket on the deck: 608 seat, spool and cover screws, the SW_INDEX block bosses, 4 x M3 x 10 into deck inserts",
+   "color": "#8796a5",
+   "notes": "Drive bracket on the deck: the cluster's two bushings (plate and rear arm), the lane's front bushing beyond the bevel apex, the SW_INDEX block bosses, 4 x M3 x 10 into deck inserts",
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 114750.39,
-   "mass_g": 109.47,
+   "volume_mm3": 125916.95,
+   "mass_g": 116.25,
    "bbox": [
     [
-     -66.799,
-     40.5,
+     -87.92,
+     29.5,
      -165.0
     ],
     [
      56.656,
-     72.5,
-     -22.0
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "spincast_turn_pulley",
-   "subsystem": "spincast",
-   "material": "PLA",
-   "qty": 1,
-   "joint": "spincast_turn",
-   "place": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     -0.003241
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     2.5
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "color": "#e0c060",
-   "notes": "Turn pulley (693ZZ): the line from the reel eye (+y) turns 90 deg into the rail plane y 140",
-   "bought_ref": "",
-   "printed": true,
-   "infill": 0.4,
-   "volume_mm3": 423.7,
-   "mass_g": 0.53,
-   "bbox": [
-    [
-     -6.994,
-     -6.998,
-     -2.5
-    ],
-    [
-     7.0,
-     6.998,
-     2.5
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "spincast_turn_brg",
-   "subsystem": "spincast",
-   "material": "bought",
-   "qty": 1,
-   "joint": "spincast_turn",
-   "place": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": null,
-   "color": "#777c84",
-   "notes": "Turn pulley bearing",
-   "bought_ref": "693ZZ 3x8x4",
-   "printed": false,
-   "infill": 0.4,
-   "volume_mm3": 172.36,
-   "mass_g": null,
-   "bbox": [
-    [
-     -4.0,
-     -3.989,
-     -2.0
-    ],
-    [
-     4.0,
-     3.989,
-     2.0
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "spincast_turn_axle",
-   "subsystem": "spincast",
-   "material": "bought",
-   "qty": 1,
-   "joint": null,
-   "place": [
-    [
-     -0.982299,
-     0.0,
-     -0.187318,
-     -29.130871
-    ],
-    [
-     0.0,
-     -1.0,
-     -0.0,
-     133.5
-    ],
-    [
-     -0.187318,
-     -0.0,
-     0.982299,
-     -66.705387
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": null,
-   "color": "#444444",
-   "notes": "Turn pulley axle: head on the inner race inside the +a plate hole, tapped into the -a plate boss",
-   "bought_ref": "M3x10 SHCS",
-   "printed": false,
-   "infill": 0.4,
-   "volume_mm3": 140.6,
-   "mass_g": null,
-   "bbox": [
-    [
-     -2.734,
-     -2.746,
-     -3.0
-    ],
-    [
-     2.75,
-     2.746,
-     10.0
+     81.0,
+     49.638
     ]
    ],
    "step": null
@@ -7762,42 +7970,6 @@
    ]
   },
   {
-   "name": "launch_pulley_top",
-   "parent": "launch_rail",
-   "kind": "rev",
-   "origin": [
-    -200.86546738526,
-    0.0,
-    78.1
-   ],
-   "axis": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "base": null,
-   "limits": null,
-   "gear": null
-  },
-  {
-   "name": "launch_pulley_bottom",
-   "parent": "launch_rail",
-   "kind": "rev",
-   "origin": [
-    -200.86546738526,
-    0.0,
-    30.0
-   ],
-   "axis": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "base": null,
-   "limits": null,
-   "gear": null
-  },
-  {
    "name": "launch_line_a0",
    "parent": "launch_rail",
    "kind": "slide",
@@ -8038,13 +8210,13 @@
    "gear": null
   },
   {
-   "name": "spincast_rotor",
+   "name": "spincast_cluster",
    "parent": null,
    "kind": "rev",
    "origin": [
-    -23.12056168881519,
+    -54.6310310188663,
     0.0,
-    -63.5232211651274
+    13.812058131055903
    ],
    "axis": [
     0.0,
@@ -8052,6 +8224,135 @@
     0.0
    ],
    "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "spincast_lane",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    -193.4101754844569,
+    72.0,
+    -79.79565677109046
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": [
+    [
+     -0.559193,
+     0.0,
+     0.829038,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.829038,
+     0.0,
+     0.559193,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "spincast_idler",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    -209.96313859320125,
+    92.66300258096095,
+    -55.25487975283473
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": [
+    [
+     -0.559193,
+     0.0,
+     0.829038,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.829038,
+     0.0,
+     0.559193,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "spincast_rotor",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    -215.8897302039809,
+    136.5,
+    -46.4683463543778
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": [
+    [
+     -0.559193,
+     0.0,
+     0.829038,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.829038,
+     0.0,
+     0.559193,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
    "limits": null,
    "gear": null
   },
@@ -8081,27 +8382,9 @@
    "parent": null,
    "kind": "rev",
    "origin": [
-    -23.12056168881519,
-    0.0,
-    -63.5232211651274
-   ],
-   "axis": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "base": null,
-   "limits": null,
-   "gear": null
-  },
-  {
-   "name": "spincast_turn",
-   "parent": null,
-   "kind": "rev",
-   "origin": [
-    -29.505507256401696,
-    133.5,
-    -64.7407884523676
+    -215.8897302039809,
+    136.5,
+    -46.4683463543778
    ],
    "axis": [
     0.0,
@@ -8110,21 +8393,21 @@
    ],
    "base": [
     [
-     -0.982299,
+     -0.559193,
      0.0,
-     0.187318,
+     0.829038,
      0.0
     ],
     [
      0.0,
-     1.0,
+     -1.0,
      0.0,
      0.0
     ],
     [
-     -0.187318,
+     0.829038,
      0.0,
-     -0.982299,
+     0.559193,
      0.0
     ],
     [
@@ -8140,20 +8423,14 @@
  ],
  "steps": [
   {
-   "title": "Print the parts",
-   "text": "PLA unless named; PPA-CF: coupler hub, coupler, main shaft, drive ring, motor puck, big gear, gear stub, drive gear, launch sleeve, SW_SEATED plunger and pushrod, reel gear, rotor, pickup pin. Use each part's orientation from the print sheet; 0.2 mm layers, 4 walls on loaded parts; the stop springs, the rotor and the pin at 100 percent infill; the shear pin lies down (D44: print 6, break 3 on a torque arm first). Bought, all in hand: wiper motor, 2 x CSK20PP, 2 x Century C-243 springs, 1 x 608ZZ, 4 x 693ZZ, 8 mm steel rod (2 anchor pins, 2 yoke pegs 20 long, reel stub 57 long with two 0.5 mm flats filed from the ends), M3 screws, nuts and heat-set inserts, Dyneema 1 mm.",
-   "parts": [],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
    "stage": 100,
-   "band": "prepare",
-   "label": "prepare 100",
-   "seq": 0,
-   "warnings": [],
-   "heading": "Step 1 (prepare 100): Print the parts"
+   "title": "Print the parts",
+   "text": "PLA unless named; PPA-CF: coupler hub, coupler, main shaft, drive ring, motor puck, big gear, gear stub, drive gear, launch sleeve, SW_SEATED plunger and pushrod, cluster, both bevels, lane, lane gear, idler, rotor gear, rotor, pickup pin. Use each part's orientation from the print sheet (the lane lies on its flat, diagonal on the bed); 0.2 mm layers, 4 walls on loaded parts; the stop springs, the gears, the rotor and the pin at 100 percent infill; the shear pin lies down (D44: print 6, break 3 on a torque arm first). Bought, all in hand: wiper motor, 2 x CSK20PP, 2 x Century C-243 springs, 1 x 608ZZ, 2 x 693ZZ (lip roller, idler), 8 mm steel rod (2 anchor pins, 2 yoke pegs 20 long, the reel stub 61 long and the cluster shaft 33 long, each with two 0.5 mm flats filed), M3 screws, nuts and heat-set inserts, Dyneema 1 mm.",
+   "parts": [],
+   "subsystem": "spincast"
   },
   {
+   "stage": 101,
    "title": "Heat-set inserts",
    "text": "Insert tip, about 220 C for PLA, 280 C for the PPA-CF puck. Press every M3 x 4 x 5 insert flush: the two deck tiles, the motor plate (leg bridge, can stay), the puck rear lip, the electronics bay bosses.",
    "parts": [
@@ -8163,179 +8440,67 @@
     "frame_motor_adapter",
     "frame_ebay"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 101,
-   "band": "prepare",
-   "label": "prepare 101",
-   "seq": 1,
-   "warnings": [],
-   "heading": "Step 2 (prepare 101): Heat-set inserts"
+   "subsystem": "spincast"
   },
   {
+   "stage": 102,
    "title": "Deck on the rover",
    "text": "Slide the two tiles together on the dovetails. Lay the deck on the rover plate, launch direction forward, mark the perimeter holes, drill 3.4 mm, then M3 x 25 down through every perimeter hole with a washer and nyloc under the plate. Do this first: some rover bolts sit under the feet that come next.",
-   "parts": [],
-   "handle": [
+   "parts": [
     "frame_deck_1",
     "frame_deck_2"
    ],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 102,
-   "band": "prepare",
-   "label": "prepare 102",
-   "seq": 2,
-   "warnings": [],
-   "heading": "Step 3 (prepare 102): Deck on the rover"
+   "subsystem": "spincast"
   },
   {
+   "stage": 110,
    "title": "Motor leg and motor plate",
    "text": "Stand the leg on the deck (4 x M3 x 10 into the inserts). Hold the motor plate upright with its bridge on the top of the leg: 2 x M3 x 12 along y through the leg into the bridge inserts.",
    "parts": [
-    "frame_motor_leg"
-   ],
-   "handle": [
+    "frame_motor_leg",
     "frame_cheek_r"
    ],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 110,
-   "band": "motor",
-   "label": "motor 110",
-   "seq": 3,
-   "warnings": [],
-   "heading": "Step 4 (motor 110): Motor leg and motor plate"
+   "subsystem": "spincast"
   },
   {
+   "stage": 111,
    "title": "Wiper motor on the puck",
    "text": "Battery unplugged. M6 bolts through the puck slots into the motor bosses, shaft centred in the bore, tighten. Feed the puck into the plate window from behind until the lip sits on the plate's rear face; M3 x 12 from the front into the lip inserts. Can stay: post on the plate's rear face (2 x M3 x 12), cable tie round the can.",
    "parts": [
+    "frame_motor_adapter",
     "frame_wiper_motor",
     "frame_wiper_shaft",
     "frame_can_stay"
    ],
-   "handle": [
-    "frame_motor_adapter"
-   ],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 111,
-   "band": "motor",
-   "label": "motor 111",
-   "seq": 4,
-   "warnings": [],
-   "heading": "Step 5 (motor 111): Wiper motor on the puck"
+   "subsystem": "spincast"
   },
   {
+   "stage": 120,
    "title": "Coupler and shear pin",
-   "text": "Coupler hub onto the wiper shaft flats, M8 nut on the thread inside the hub. Slide the outer coupler over the hub and push one printed shear pin through both (the torque limiter, about 5 N m). The 50T gear on the coupler now drives the reel; its 6-bump cam is the SW_INDEX encoder.",
+   "text": "Coupler hub onto the wiper shaft flats, M8 nut on the thread inside the hub. Slide the outer coupler over the hub and push one printed shear pin through both (the torque limiter, about 5 N m). The 50T gear on the coupler drives the reel; its 6-bump cam is the SW_INDEX encoder.",
    "parts": [
     "drum_coupler_hub",
     "drum_coupler",
     "drum_shear_pin"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 120,
-   "band": "drive",
-   "label": "drive 120",
-   "seq": 5,
-   "warnings": [],
-   "heading": "Step 6 (drive 120): Coupler and shear pin"
+   "subsystem": "spincast"
   },
   {
-   "title": "Reel bracket",
-   "text": "Press the 608 into the bracket boss from the front (spool side) until it sits on the lip. Stand the bracket on the deck behind the coupler, plate across the shaft, and fit 4 x M3 x 10 through the foot into the deck inserts.",
+   "stage": 121,
+   "title": "Drive bracket, cluster and SW_INDEX",
+   "text": "On the bench: hold the cluster spur in the pocket between the drive bracket's rear arm and its plate and push the 8 mm cluster shaft from the front through the plate bushing, the spur's D bore (flat to flat, a drop of CA) and into the rear arm bushing. Slide the first bevel onto the shaft's front flat, hub on the boss, a drop of CA. Set the bracket on the deck in front of the coupler and slide it back along the deck: the plate passes over the coupler's front, the spur slides into mesh with the 50T gear. 4 x M3 x 10 down through the foot into the deck inserts. Turn the wiper shaft by hand: the cluster turns freely. SW_INDEX: index lever on the block's pivot, M3 nut in the block's trap with a stripped wire end under it; block against the two bosses behind the plate, 2 x M3 x 20 from the front of the plate into the block. The lever nub rides the coupler cam: 6 closures per turn.",
    "parts": [
     "spincast_bracket",
-    "spincast_brg"
-   ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 121,
-   "band": "drive",
-   "label": "drive 121",
-   "seq": 6,
-   "warnings": [],
-   "heading": "Step 7 (drive 121): Reel bracket"
-  },
-  {
-   "title": "Reel gear and stub shaft",
-   "text": "Hold the reel gear behind the bracket, in mesh with the coupler's 50T gear, collar toward the bearing. Push the 8 mm stub (flats at both ends) from the front through the 608 into the gear's D bore, flat to flat, until the gear collar touches the bearing's inner race. A drop of CA on the gear flat first. Turn the wiper shaft by hand: the reel gear turns without binding.",
-   "parts": [
-    "spincast_gear",
-    "spincast_stub"
-   ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 122,
-   "band": "drive",
-   "label": "drive 122",
-   "seq": 7,
-   "warnings": [],
-   "heading": "Step 8 (drive 122): Reel gear and stub shaft"
-  },
-  {
-   "title": "Spool, drag disc, pin and rotor",
-   "text": "Slide the spool over the stub until its rear flange sits on the bracket; 3 x M3 x 12 from the bracket back into the flange. Push the drag disc onto the spool's front boss (the three printed fingers grip it: it must turn by hand with a light drag). Put the pickup pin into the rotor's radial hole, peg toward the spool, then slide the rotor onto the stub so the peg drops into the disc's curved slot; rotor flat to the stub flat (a drop of CA). Turn the rotor forward (wind sense, as a BACKWARD wiper run turns it): the pin comes out 3 mm; turn it back: the pin goes in flush.",
-   "parts": [
-    "spincast_spool",
-    "spincast_drag",
-    "spincast_pin",
-    "spincast_rotor"
-   ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 123,
-   "band": "drive",
-   "label": "drive 123",
-   "seq": 8,
-   "warnings": [],
-   "heading": "Step 9 (drive 123): Spool, drag disc, pin and rotor"
-  },
-  {
-   "title": "Cover and turn pulley",
-   "text": "Slide the cover over the rotor, legs to the bracket, and fit 2 x M3 x 12 from the bracket back into the legs. Press a 693ZZ into the turn pulley. Slide the pulley into the fork at the cover front, held toward the plate with the clearance hole, then push it onto the boss on the other plate and fit the M3 x 10 through the hole and the bearing into the boss (the head clamps the inner race; the pulley spins).",
-   "parts": [
-    "spincast_cover",
-    "spincast_turn_pulley",
-    "spincast_turn_brg",
-    "spincast_turn_axle"
-   ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 124,
-   "band": "drive",
-   "label": "drive 124",
-   "seq": 9,
-   "warnings": [],
-   "heading": "Step 10 (drive 124): Cover and turn pulley"
-  },
-  {
-   "title": "SW_INDEX contact",
-   "text": "Index lever on the block's pivot, M3 nut in the block's trap with a stripped wire end under it. Hold the block against the two bosses on the front of the reel bracket and fit 2 x M3 x 20 from the bracket back into the block. The lever nub rides the coupler cam: 6 closures per wiper turn.",
-   "parts": [
+    "spincast_cluster",
+    "spincast_cluster_shaft",
+    "spincast_bevel_a",
     "drum_index_block",
     "drum_index_lever"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 125,
-   "band": "drive",
-   "label": "drive 125",
-   "seq": 10,
-   "warnings": [],
-   "heading": "Step 11 (drive 125): SW_INDEX contact"
+   "subsystem": "spincast"
   },
   {
+   "stage": 130,
    "title": "Rail bench 1: join the rail",
    "text": "Rear, mid and front rail pieces in a line on a flat table: 2 x M3 x 20 with nuts through each flange pair, tighten evenly, file any step in the track. Splice straps on the wall tops across the front joint (4 x M3 x 10 self tap each).",
    "parts": [
@@ -8345,19 +8510,10 @@
     "launch_rail_splice_l",
     "launch_rail_splice_r"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 130,
-   "band": "launcher",
-   "label": "launcher 130",
-   "seq": 11,
-   "warnings": [
-    "launch_rail_front, launch_rail_mid, launch_rail_rear, launch_rail_splice_l, launch_rail_splice_r rest only on parts placed later (by 'Rail bench 2: big gear and the backstop', 'Rail bench 3: drive gear, sprag #1, sleeve, drive ring', 'Rail bench 4: carriage and lip roller', 'Rail bench 5: stops and contacts' and 3 more)"
-   ],
-   "heading": "Step 12 (launcher 130): Rail bench 1: join the rail"
+   "subsystem": "spincast"
   },
   {
+   "stage": 131,
    "title": "Rail bench 2: big gear and the backstop",
    "text": "Press sprag #2 (CSK20PP) into the big gear seat from the sector side, outer keyway on the rib, up to the lip. Check the sense: hold the gear and turn the sprag's inner race; it must turn freely ONE way only. The big gear must be free in the COCK sense (the sector teeth move toward the rack's rear end) and lock the other way; if not, press the sprag out and turn it over. Hold the gear between the cheeks, sector side right, the spacer washer on its left; push the stub in from the RIGHT cheek, rib through the cheek slot and into the sprag's inner keyway, D flat into the left cheek's D hole; C clip in the groove.",
    "parts": [
@@ -8367,17 +8523,10 @@
     "launch_gear_washer",
     "launch_gear_clip"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 131,
-   "band": "launcher",
-   "label": "launcher 131",
-   "seq": 12,
-   "warnings": [],
-   "heading": "Step 13 (launcher 131): Rail bench 2: big gear and the backstop"
+   "subsystem": "spincast"
   },
   {
+   "stage": 132,
    "title": "Rail bench 3: drive gear, sprag #1, sleeve, drive ring",
    "text": "Bolt the drive ring to the sleeve flange: lugs in the ring slots, 3 x M3 x 8 from the flange side into the tapped ring. Slide sprag #1 into the drive gear (outer keyway on the gear's rib). Check: seen from the collar side (the motor side), the inner race turns freely counter-clockwise (BACKWARD) and locks clockwise (FORWARD = cock). Hold the drive gear between the cheeks (collar right, spacer washer left) meshing the big gear's full ring; turn the cheek bores so their slots point down and push the sleeve in from the motor side, ribs through the slots, the long rib into the sprag.",
    "parts": [
@@ -8387,17 +8536,10 @@
     "launch_drive_washer",
     "drum_drive_ring"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 132,
-   "band": "launcher",
-   "label": "launcher 132",
-   "seq": 13,
-   "warnings": [],
-   "heading": "Step 14 (launcher 132): Rail bench 3: drive gear, sprag #1, sleeve, drive ring"
+   "subsystem": "spincast"
   },
   {
+   "stage": 133,
    "title": "Rail bench 4: carriage and lip roller",
    "text": "Turn the big gear so its toothless gap faces the rack (the backstop lets it turn forward only). Slide the carriage body into the track from the FRONT, rack down, to the stop position. Yoke: pushrod into the block from the rear, plunger pin up from below, head cap on top; yoke onto the carriage rear (key plates in the web slots), 1 x M3 x 10 per side. Press a 20 mm steel peg into each inner peg hole from below. Lip roller: 693ZZ in the roller, a printed thrust washer each side, into the carriage front fork, M3 x 16 and nyloc; it must spin.",
    "parts": [
@@ -8414,17 +8556,10 @@
     "launch_muzzle_washer_l",
     "launch_muzzle_washer_r"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 133,
-   "band": "launcher",
-   "label": "launcher 133",
-   "seq": 14,
-   "warnings": [],
-   "heading": "Step 15 (launcher 133): Rail bench 4: carriage and lip roller"
+   "subsystem": "spincast"
   },
   {
+   "stage": 134,
    "title": "Rail bench 5: stops and contacts",
    "text": "Each side, before any spring: stop frame on from the outboard side, 2 x M3 x 12 through the rear foot into the rail wall, 2 x M3 x 16 down through the front foot. Stop spring on its ledges, drawn onto the front wall with 2 x M3 x 20 (6.6 mm preload). SW_HOME (right lip) and SW_SEATED (left lip): nut in the wall slot with a wire under it, M3 x 6 up into the lever boss, lever root M3 x 10 self tap; gap: down to touch, back ONE turn. Carriage on its stop: SW_HOME reads closed; 2 mm back it reads open.",
    "parts": [
@@ -8439,52 +8574,56 @@
     "launch_sw_seated_screw",
     "launch_sw_seated_nut"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 134,
-   "band": "launcher",
-   "label": "launcher 134",
-   "seq": 15,
-   "warnings": [],
-   "heading": "Step 16 (launcher 134): Rail bench 5: stops and contacts"
+   "subsystem": "spincast"
   },
   {
-   "title": "Rail bench 6: rail-rear pulleys",
-   "text": "Press a 693ZZ into each pulley. Top pulley first: slide it into the rear fork from behind, held toward the plate with the clearance holes, then onto the boss of the other plate; M3 x 10 through the hole and the bearing into the boss. Same for the bottom pulley. Both spin freely.",
-   "parts": [
-    "launch_pulley_top",
-    "launch_pulley_top_brg",
-    "launch_pulley_top_axle",
-    "launch_pulley_bottom",
-    "launch_pulley_bottom_brg",
-    "launch_pulley_bottom_axle"
-   ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
    "stage": 135,
-   "band": "launcher",
-   "label": "launcher 135",
-   "seq": 16,
-   "warnings": [],
-   "heading": "Step 17 (launcher 135): Rail bench 6: rail-rear pulleys"
+   "title": "Reel bench 1: frame, spool, idler",
+   "text": "Press the 608 into the frame plate from the front until it sits on the lip. Stand the spool on the plate's front face over the bearing; 3 x M3 x 10 from the plate back into the flange (heads in the counterbores, outside the gears). Press a 693ZZ into the idler from the back; idler on the plate boss, M3 x 12 through the bearing into the boss (the head clamps the inner race): it spins.",
+   "parts": [
+    "spincast_frame",
+    "spincast_brg",
+    "spincast_spool",
+    "spincast_idler",
+    "spincast_idler_brg",
+    "spincast_idler_axle"
+   ],
+   "subsystem": "spincast"
   },
   {
+   "stage": 136,
+   "title": "Reel bench 2: stub, rotor gear, drag disc, pin, rotor, cover",
+   "text": "Hold the rotor gear behind the plate in mesh with the idler, collar towards the bearing, and push the 8 mm stub from the front through the spool bore and the 608 into the gear's D bore, flat to flat, until the collar touches the inner race (a drop of CA on the flat first). Push the drag disc onto the spool's front boss (the three printed fingers grip it: it turns by hand with a light drag). Pickup pin into the rotor's radial hole FROM INSIDE the skirt, peg towards the spool; rotor onto the stub so the peg drops into the disc's curved slot, rotor flat to the stub flat (a drop of CA). Turn the rotor clockwise seen from the front (the wind sense, as a BACKWARD wiper run turns it): the pin comes out 3 mm; anticlockwise: it goes in flush. Tie the Dyneema to the spool core (two turns and a knot), lead the end forward over the rotor and out through the cover EYE from the inside, then the cover over the rotor, 3 x M3 x 12 from the front through the rim tabs into the plate.",
+   "parts": [
+    "spincast_stub",
+    "spincast_gear",
+    "spincast_drag",
+    "spincast_pin",
+    "spincast_rotor",
+    "spincast_line_pack",
+    "spincast_cover"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 137,
+   "title": "Rail bench 6: the reel on the rail's rear end",
+   "text": "Hold the reel frame's flange against the block on the rail's rear end, keel under the rail axis, the cover nose pointing along the track. 4 x M3 x 20 from the block's front face (inside the channel, the long arm of the hex key up out of the channel) into the tapped flange. Sight along the rail from the front: the eye sits on the line through the pusher hole, so the line runs straight back with no pulley. Now, while the rail is on the bench, push the lane (flat full length) from behind the reel frame plate through its bushing, slide the second bevel onto its front flat (hub to the rear, loose) and push the lane on until its front end is about 40 mm behind the main axis: it stays there until the rail is on the base.",
+   "parts": [
+    "spincast_lane",
+    "spincast_bevel_b"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 138,
    "title": "Rail bench 7: time the big gear (fingers clear)",
    "text": "No springs yet. Hold the carriage on its stop and turn the drive gear FORWARD until the first tooth after the gap touches the rearmost rack tooth: that is the shot start. Turning on draws the carriage back; at full draw the cut last tooth lets go (push it home by hand). Turning the drive gear backward does nothing (sprag #1 freewheels, the backstop holds the big gear). Never put a hand in front of the carriage.",
    "parts": [],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 136,
-   "band": "launcher",
-   "label": "launcher 136",
-   "seq": 17,
-   "warnings": [],
-   "heading": "Step 18 (launcher 136): Rail bench 7: time the big gear (fingers clear)"
+   "subsystem": "spincast"
   },
   {
+   "stage": 140,
    "title": "Rail onto the base: shaft, end block, strut",
    "text": "Slide the main shaft's spigot into the launch sleeve bore from the motor side, hex through the drive ring, and push the hex end into the coupler socket. Stand the end block on the deck so the sleeve end enters its bushing; 4 x M3 x 10 down through the foot into the deck inserts. Push the end cap onto the spigot end outside the block, M3 x 6 onto the flat. Swing the rail to its angle and fit the strut: pad on the left rail wall (2 x M3 x 20 into the pilots), lower plate on the end block (2 x M3 x 16). The rail now sits at 34 deg.",
    "parts": [
@@ -8493,19 +8632,21 @@
     "drum_magnet_cap",
     "launch_strut"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 140,
-   "band": "launcher",
-   "label": "launcher 140",
-   "seq": 18,
-   "warnings": [],
-   "heading": "Step 19 (launcher 140): Rail onto the base: shaft, end block, strut"
+   "subsystem": "spincast"
   },
   {
+   "stage": 145,
+   "title": "The lane: the drive turns the corner, never the line",
+   "text": "Slide the lane forward through the reel frame plate bushing (about 40 mm) until its front end passes over the first bevel and enters the drive bracket's front bushing, flush with its front face. Slide the second bevel forward along the lane into mesh with the first (a bevel only enters its mesh moving towards the apex; leave a hair of backlash) and fix it with a drop of CA. Lane gear onto the rear flat behind the plate, collar against the plate, in mesh with the idler, a drop of CA. Turn the wiper shaft by hand both ways: the rotor turns 1.25 times per wiper turn with no tight spot.",
+   "parts": [
+    "spincast_lane_gear"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 150,
    "title": "Thread the line",
-   "text": "Wind up to 20 m of 1 mm Dyneema on the spool by hand through the cover window (or run the wiper BACKWARD slowly with the line held taut). Lead the end over the rotor rim, out through the eye, round the turn pulley, back under the rail, round the BACK of the bottom pulley, up and OVER the top pulley, forward along the rail and through the pusher hole. Thread it through the two holes in the dart's tail face and tie it to itself behind the tail (bowline and stopper). Never fire without the tether (D11).",
+   "text": "The line already leaves the cover eye. Lead it straight forward along the rail axis, through the pusher hole, through the two holes in the dart's tail face and tie it to itself behind the tail (bowline and stopper). Wind the rest of the 20 m on later with a slow BACKWARD wiper run, the line held taut by hand in front of the rail. Never fire without the tether (D11).",
    "parts": [
     "launch_line_p",
     "launch_line_a0",
@@ -8519,20 +8660,14 @@
     "launch_line_a8",
     "launch_dart"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 150,
-   "band": "line",
-   "label": "line 150",
-   "seq": 19,
-   "warnings": [],
-   "heading": "Step 20 (line 150): Thread the line"
+   "subsystem": "spincast"
   },
   {
+   "stage": 160,
    "title": "Electronics bay and wiring",
    "text": "Battery unplugged before any wire moves. ESP32-S3 DevKitC-1 in its cradle (clamp, 2 x M3 x 8), BTS7960 on its standoffs, perfboard with the dividers, fuse. Wire: BTS7960 RPWM GPIO4 (FORWARD: cock and fire), LPWM GPIO5 (BACKWARD: reel), R_EN GPIO6, L_EN GPIO7, IS to GPIO1 (1 k / 680 R), VBAT GPIO2 (100 k / 22 k); SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (contacts to GND, internal pull-ups). Wiper red to M+, black to M-; never wire the wiper's park switch. Lid on (4 x M3).",
    "parts": [
+    "frame_ebay",
     "frame_ebay_lid",
     "frame_ebay_esp_clamp",
     "frame_pcb_esp32",
@@ -8540,19 +8675,10 @@
     "frame_perfboard",
     "frame_fuse_20a"
    ],
-   "handle": [
-    "frame_ebay"
-   ],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 160,
-   "band": "electronics",
-   "label": "electronics 160",
-   "seq": 20,
-   "warnings": [],
-   "heading": "Step 21 (electronics 160): Electronics bay and wiring"
+   "subsystem": "spincast"
   },
   {
+   "stage": 999,
    "title": "Springs (test stage 5)",
    "text": "Only at the test stage, carriage on its stop, nobody in front: hook each spring on its anchor pin (8 mm rod through post and strap) and on the yoke peg. Safety glasses; nobody beside the rail while cocked; check both hooks before each session.",
    "parts": [
@@ -8573,15 +8699,7 @@
     "launch_spring_r_3",
     "launch_spring_r_4"
    ],
-   "handle": [],
-   "subsystem": "spincast",
-   "auto": false,
-   "stage": 999,
-   "band": "test_stage_only",
-   "label": "test_stage_only 999",
-   "seq": 21,
-   "warnings": [],
-   "heading": "Step 22 (test_stage_only 999): Springs (test stage 5)"
+   "subsystem": "spincast"
   }
  ],
  "params": {
@@ -8765,13 +8883,13 @@
     120,
     129,
     "all",
-    "coupler, shear pin, reel bracket, reel, SW_INDEX"
+    "coupler, shear pin, drive bracket, cluster, SW_INDEX"
    ],
    "launcher": [
     130,
     149,
     "all",
-    "rail bench sub-assembly, rail onto the base, end block, strut"
+    "rail bench sub-assembly, the reel on the bench and on the rail rear, rail onto the base, end block, strut, lane"
    ],
    "line": [
     150,
@@ -8859,33 +8977,51 @@
     "spool_r_empty": 18.0,
     "spool_r_full": 25.5,
     "line_m": 20.0,
-    "gear": {
-     "module": 1.5,
-     "teeth": 40,
-     "face": 8.0,
-     "y": [
-      40.0,
-      48.0
-     ]
+    "layout": "IN LINE (D51g): the spool axis is the line axis, parallel to the dart axis through the tail knot",
+    "axis": {
+     "rail_y": -3.5,
+     "rail_w": 82.2,
+     "eye_u": -204.97,
+     "note": "rail frame: the reel axis 4.5 off the dart centre line, where the v35 tail tie holes put the knot, so eye, pusher hole and knot are collinear; eye 26.7 behind the rail rear end (the cocked yoke reaches 24.0)"
     },
-    "bus_teeth": 50,
-    "centre": 67.6,
-    "angle_deg": 250.0,
+    "train": {
+     "module": 1.5,
+     "bus": 50,
+     "cluster": 25,
+     "bevel": [
+      20,
+      20
+     ],
+     "lane": 20,
+     "idler": 28,
+     "rotor": 32,
+     "face_bevel": 8.0,
+     "face": 7.0,
+     "apex_y": 72.0,
+     "lane_rail": [
+      -68.0,
+      42.0
+     ],
+     "note": "coupler 50T -> cluster 25T (drive bracket on the deck) -> bevel 20T / 20T (apex world y 72) -> lane d10 beside the rail (rail y -68, w 42) -> lane gear 20T -> idler 28T (693ZZ) -> rotor gear 32T: rotor = 2 x 20/32 = 1.25 x wiper, same sense as the wiper (positive about the rail's forward axis), both directions"
+    },
     "spool": {
      "core_d": 36.0,
-     "flange_d": 58.0,
-     "width": 27.0,
-     "taper_deg": 4.0,
-     "y": [
-      53.5,
-      80.5
+     "flange_d": [
+      68.0,
+      60.0
      ],
-     "note": "rear flange y 53.5..58.5 (d62), pack 58.5..77.5, front flange 77.5..80.5 (d60)"
+     "taper_deg": 4.0,
+     "z": [
+      -86.0,
+      -56.0
+     ],
+     "note": "reel frame z (0 at the eye, negative behind it): rear flange -86..-81 (d68), pack -81..-59, front flange -59..-56 (d60) inside the rotor skirt"
     },
     "rotor_od": 66.0,
     "pin_out": 3.0,
-    "rotor_face_y": 96.5,
-    "eye_y": 99.9,
+    "rotor_face_z": -40.0,
+    "cover_d": 80.0,
+    "cone_deg": 45.0,
     "peel_n": 0.8,
     "pin_cam": {
      "dwell_in_deg": 20.0,
@@ -8893,17 +9029,22 @@
      "dwell_out_deg": 10.0,
      "note": "drag disc slot (rotor deg relative to the disc)"
     },
-    "bearings": "1 x 608ZZ in the bracket boss; the stub runs in the stationary spool bore (printed bushing, as the GS reel)",
-    "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) on this base: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn (opposite sense)"
+    "bearings": "1 x 608ZZ in the reel frame plate; the stub runs in the stationary spool bore (printed bushing, as the GS reel); the idler on a 693ZZ; cluster shaft and lane in printed bushings",
+    "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) in line behind the rail: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn"
    },
    "tension": {
-    "k_n_per_a": 13.2,
+    "k_n_per_a": 11.7,
     "offset_n": -1.5,
     "takeup_n": 3.0,
     "approach_n": 20.0,
     "tow_limit_n": 40.0,
     "tow_limit_max_n": 50.0,
-    "note": "T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL spool (r 25.5): wiper 0.909 N m/A (common.Wiper), mesh 0.97, rotor 1.25, path gain 2.10 (pickup pin wrap 1.42, eye bend 1.37, pulleys and lip roller 1.08); base/physics/d51.py. Calibrate with the luggage scale (MEASURE G9). Physics: base/out/d51/physics"
+    "tow_cap_m": {
+     "n40": 1.6,
+     "n50": 2.4,
+     "note": "the carriage stays on its front stop (spring preload 19.9 N, 0.8 margin) only above these dart distances at 40 / 50 N: the line's turn over the lip roller pushes it T (1 - cos a); physics d51_physics.json tow_push"
+    },
+    "note": "T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL spool (r 25.5): wiper 0.909 N m/A (common.Wiper), drive 0.833 (four meshes incl. one bevel, two plain bushings), rotor 1.25, path gain 2.03 (pickup pin wrap 1.42, the nose cone 1.40: 39 deg over the rotor edge and 39 deg in the eye, lip roller 1.02; no pulley); base/physics/d51.py. Calibrate with the luggage scale (MEASURE G9). Physics: base/out/d51/physics"
    },
    "trips_a": {
     "cock": 6.5,
@@ -8916,21 +9057,18 @@
     "tow_avg_ms": 200
    },
    "pitch_deg": 34.0,
-   "turn_pulley": {
-    "y_c": 133.5,
-    "r_groove": 6.0,
-    "note": "693ZZ: turns the line from the reel axis (+y) into the rail plane y 140"
-   },
-   "rail_pulleys": {
-    "top": [
-     -200.9,
-     78.1
+   "reel_mount": {
+    "block_u": [
+     -190.27,
+     -178.27
     ],
-    "bottom": [
-     -200.9,
-     30.0
+    "block_w": [
+     24.0,
+     58.0
     ],
-    "note": "D36 positions (rail u, w): the line runs under the rail floor, round the back of the bottom pulley, up, over the top pulley and forward on the dart axis (w 84.6)"
+    "half_width": 28.0,
+    "screws": "4 x M3 x 20 from the block front into the reel frame flange",
+    "note": "the reel hangs on the rail's rear end, under the cocked yoke (w <= 58)"
    },
    "backstop": {
     "part": "CSK20PP #2 in the big gear hub on a fixed d20 keyed stub",
@@ -9205,7 +9343,7 @@
      73.0,
      197.0
     ],
-    "note": "D51: under the rail between the reel bracket and the end block, so the deck is two tiles"
+    "note": "D51: under the rail between the drive bracket and the end block, so the deck is two tiles"
    },
    "camera": {
     "model": "Razer Kiyo X",
@@ -9304,10 +9442,10 @@
     ]
    ],
    "flight": {
-    "range_m": 3.5,
-    "apex_m": 1.13,
+    "range_m": 4.31,
+    "apex_m": 1.24,
     "pitch_deg": 34.0,
-    "t_flight_s": 0.79,
+    "t_flight_s": 0.86,
     "note": "D51: KEDGE v35 249.6 g, 0.8 N spincast peel, 34 deg (base/out/d51/physics)"
    },
    "never_fire_without_tether": true,
@@ -9324,7 +9462,7 @@
      -80.0,
      230.0
     ],
-    "note": "D51: motor, reel bracket, electronics bay and end block on two deck tiles"
+    "note": "D51: motor, drive bracket, electronics bay and end block on two deck tiles; the in-line reel hangs on the rail's rear end behind the deck (to world x -305, z -150)"
    },
    "axes": {
     "main": {
@@ -9380,9 +9518,23 @@
     "reel_stub": {
      "owner": "spincast",
      "origin": [
-      -23.121,
+      -215.89348791190227,
+      136.5,
+      -46.47088096037456
+     ],
+     "axis": [
+      0.8290375725550416,
       0.0,
-      -63.523
+      0.5591929034707469
+     ],
+     "note": "D51 in-line reel axis (the line axis) at the eye; the reel body lies behind it (-102 along the axis): rotor gear, frame plate 608, spool, rotor, nose cone"
+    },
+    "cluster": {
+     "owner": "spincast",
+     "origin": [
+      -54.63103101886631,
+      0.0,
+      13.812058131055906
      ],
      "axis": [
       0,
@@ -9390,10 +9542,28 @@
       0
      ],
      "y": [
-      40.0,
-      99.0
+      29.5,
+      62.5
      ],
-     "note": "D51 spincast reel stub shaft: reel gear 40T (meshes the bus gear), bracket 608, spool, rotor, cover with the eye"
+     "note": "cluster shaft on the bus gear (25T), drive bracket bushings, bevel 20T at y 57..62.7"
+    },
+    "lane": {
+     "owner": "spincast",
+     "origin": [
+      -23.48610194577137,
+      72.0,
+      34.81957804731175
+     ],
+     "axis": [
+      0.8290375725550416,
+      0.0,
+      0.5591929034707469
+     ],
+     "rail": [
+      -68.0,
+      42.0
+     ],
+     "note": "lane d10 parallel to the rail (rail y -68, w 42): bevel 20T at the front, lane gear 20T behind the reel frame plate"
     }
    },
    "stack": [
@@ -9410,8 +9580,16 @@
       40.0,
       48.0
      ],
-     "part": "bus gear m1.5 50T on the coupler: drives the D51 reel gear 40T",
+     "part": "bus gear m1.5 50T on the coupler: drives the D51 cluster spur 25T",
      "owner": "cad-drum"
+    },
+    {
+     "y": [
+      29.5,
+      62.5
+     ],
+     "part": "D51 cluster shaft (rear arm bushing, spur 40..48, plate 48.5..53.5, bevel 57..62.7)",
+     "owner": "spincast"
     },
     {
      "y": [
@@ -9480,7 +9658,7 @@
    },
    "keep_out": {
     "rail": "rail fixed at 34 deg",
-    "line": "D51 line: reel eye, turn pulley, under the rail, bottom and top pulleys, dart axis"
+    "line": "D51 line: straight on the line axis from the reel eye through the pusher hole to the tail knot (no pulley)"
    }
   },
   "LINE": {
@@ -9531,33 +9709,51 @@
     "spool_r_empty": 18.0,
     "spool_r_full": 25.5,
     "line_m": 20.0,
-    "gear": {
-     "module": 1.5,
-     "teeth": 40,
-     "face": 8.0,
-     "y": [
-      40.0,
-      48.0
-     ]
+    "layout": "IN LINE (D51g): the spool axis is the line axis, parallel to the dart axis through the tail knot",
+    "axis": {
+     "rail_y": -3.5,
+     "rail_w": 82.2,
+     "eye_u": -204.97,
+     "note": "rail frame: the reel axis 4.5 off the dart centre line, where the v35 tail tie holes put the knot, so eye, pusher hole and knot are collinear; eye 26.7 behind the rail rear end (the cocked yoke reaches 24.0)"
     },
-    "bus_teeth": 50,
-    "centre": 67.6,
-    "angle_deg": 250.0,
+    "train": {
+     "module": 1.5,
+     "bus": 50,
+     "cluster": 25,
+     "bevel": [
+      20,
+      20
+     ],
+     "lane": 20,
+     "idler": 28,
+     "rotor": 32,
+     "face_bevel": 8.0,
+     "face": 7.0,
+     "apex_y": 72.0,
+     "lane_rail": [
+      -68.0,
+      42.0
+     ],
+     "note": "coupler 50T -> cluster 25T (drive bracket on the deck) -> bevel 20T / 20T (apex world y 72) -> lane d10 beside the rail (rail y -68, w 42) -> lane gear 20T -> idler 28T (693ZZ) -> rotor gear 32T: rotor = 2 x 20/32 = 1.25 x wiper, same sense as the wiper (positive about the rail's forward axis), both directions"
+    },
     "spool": {
      "core_d": 36.0,
-     "flange_d": 58.0,
-     "width": 27.0,
-     "taper_deg": 4.0,
-     "y": [
-      53.5,
-      80.5
+     "flange_d": [
+      68.0,
+      60.0
      ],
-     "note": "rear flange y 53.5..58.5 (d62), pack 58.5..77.5, front flange 77.5..80.5 (d60)"
+     "taper_deg": 4.0,
+     "z": [
+      -86.0,
+      -56.0
+     ],
+     "note": "reel frame z (0 at the eye, negative behind it): rear flange -86..-81 (d68), pack -81..-59, front flange -59..-56 (d60) inside the rotor skirt"
     },
     "rotor_od": 66.0,
     "pin_out": 3.0,
-    "rotor_face_y": 96.5,
-    "eye_y": 99.9,
+    "rotor_face_z": -40.0,
+    "cover_d": 80.0,
+    "cone_deg": 45.0,
     "peel_n": 0.8,
     "pin_cam": {
      "dwell_in_deg": 20.0,
@@ -9565,8 +9761,8 @@
      "dwell_out_deg": 10.0,
      "note": "drag disc slot (rotor deg relative to the disc)"
     },
-    "bearings": "1 x 608ZZ in the bracket boss; the stub runs in the stationary spool bore (printed bushing, as the GS reel)",
-    "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) on this base: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn (opposite sense)"
+    "bearings": "1 x 608ZZ in the reel frame plate; the stub runs in the stationary spool bore (printed bushing, as the GS reel); the idler on a 693ZZ; cluster shaft and lane in printed bushings",
+    "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) in line behind the rail: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn"
    },
    "tow_limit_n": 40.0,
    "tow_limit_max_n": 50.0,
@@ -9956,43 +10152,68 @@
    }
   },
   "WIPER_RPM": 45.0,
+  "_AX": {
+   "rail_y": -3.5,
+   "rail_w": 82.2,
+   "eye_u": -204.97,
+   "note": "rail frame: the reel axis 4.5 off the dart centre line, where the v35 tail tie holes put the knot, so eye, pusher hole and knot are collinear; eye 26.7 behind the rail rear end (the cocked yoke reaches 24.0)"
+  },
   "_CAP_DEG": 255.0,
   "_CAP_R": 72.1,
   "_CAP_X": -18.661,
   "_CAP_Z": -69.643,
+  "_CLU": -37.56757245284822,
   "_CS": 395.0,
   "_R": {
    "rotor_ratio": 1.25,
    "spool_r_empty": 18.0,
    "spool_r_full": 25.5,
    "line_m": 20.0,
-   "gear": {
-    "module": 1.5,
-    "teeth": 40,
-    "face": 8.0,
-    "y": [
-     40.0,
-     48.0
-    ]
+   "layout": "IN LINE (D51g): the spool axis is the line axis, parallel to the dart axis through the tail knot",
+   "axis": {
+    "rail_y": -3.5,
+    "rail_w": 82.2,
+    "eye_u": -204.97,
+    "note": "rail frame: the reel axis 4.5 off the dart centre line, where the v35 tail tie holes put the knot, so eye, pusher hole and knot are collinear; eye 26.7 behind the rail rear end (the cocked yoke reaches 24.0)"
    },
-   "bus_teeth": 50,
-   "centre": 67.6,
-   "angle_deg": 250.0,
+   "train": {
+    "module": 1.5,
+    "bus": 50,
+    "cluster": 25,
+    "bevel": [
+     20,
+     20
+    ],
+    "lane": 20,
+    "idler": 28,
+    "rotor": 32,
+    "face_bevel": 8.0,
+    "face": 7.0,
+    "apex_y": 72.0,
+    "lane_rail": [
+     -68.0,
+     42.0
+    ],
+    "note": "coupler 50T -> cluster 25T (drive bracket on the deck) -> bevel 20T / 20T (apex world y 72) -> lane d10 beside the rail (rail y -68, w 42) -> lane gear 20T -> idler 28T (693ZZ) -> rotor gear 32T: rotor = 2 x 20/32 = 1.25 x wiper, same sense as the wiper (positive about the rail's forward axis), both directions"
+   },
    "spool": {
     "core_d": 36.0,
-    "flange_d": 58.0,
-    "width": 27.0,
-    "taper_deg": 4.0,
-    "y": [
-     53.5,
-     80.5
+    "flange_d": [
+     68.0,
+     60.0
     ],
-    "note": "rear flange y 53.5..58.5 (d62), pack 58.5..77.5, front flange 77.5..80.5 (d60)"
+    "taper_deg": 4.0,
+    "z": [
+     -86.0,
+     -56.0
+    ],
+    "note": "reel frame z (0 at the eye, negative behind it): rear flange -86..-81 (d68), pack -81..-59, front flange -59..-56 (d60) inside the rotor skirt"
    },
    "rotor_od": 66.0,
    "pin_out": 3.0,
-   "rotor_face_y": 96.5,
-   "eye_y": 99.9,
+   "rotor_face_z": -40.0,
+   "cover_d": 80.0,
+   "cone_deg": 45.0,
    "peel_n": 0.8,
    "pin_cam": {
     "dwell_in_deg": 20.0,
@@ -10000,301 +10221,12 @@
     "dwell_out_deg": 10.0,
     "note": "drag disc slot (rotor deg relative to the disc)"
    },
-   "bearings": "1 x 608ZZ in the bracket boss; the stub runs in the stationary spool bore (printed bushing, as the GS reel)",
-   "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) on this base: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn (opposite sense)"
+   "bearings": "1 x 608ZZ in the reel frame plate; the stub runs in the stationary spool bore (printed bushing, as the GS reel); the idler on a 693ZZ; cluster shaft and lane in printed bushings",
+   "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) in line behind the rail: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn"
   },
   "_REL": 432.7,
   "_REST": 553.8,
-  "_RX": -23.121,
-  "_RZ": -63.523,
   "_W0": 0.0
  },
- "errors": [],
- "steps_authored": [
-  {
-   "stage": 100,
-   "title": "Print the parts",
-   "text": "PLA unless named; PPA-CF: coupler hub, coupler, main shaft, drive ring, motor puck, big gear, gear stub, drive gear, launch sleeve, SW_SEATED plunger and pushrod, reel gear, rotor, pickup pin. Use each part's orientation from the print sheet; 0.2 mm layers, 4 walls on loaded parts; the stop springs, the rotor and the pin at 100 percent infill; the shear pin lies down (D44: print 6, break 3 on a torque arm first). Bought, all in hand: wiper motor, 2 x CSK20PP, 2 x Century C-243 springs, 1 x 608ZZ, 4 x 693ZZ, 8 mm steel rod (2 anchor pins, 2 yoke pegs 20 long, reel stub 57 long with two 0.5 mm flats filed from the ends), M3 screws, nuts and heat-set inserts, Dyneema 1 mm.",
-   "parts": [],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 101,
-   "title": "Heat-set inserts",
-   "text": "Insert tip, about 220 C for PLA, 280 C for the PPA-CF puck. Press every M3 x 4 x 5 insert flush: the two deck tiles, the motor plate (leg bridge, can stay), the puck rear lip, the electronics bay bosses.",
-   "parts": [
-    "frame_deck_1",
-    "frame_deck_2",
-    "frame_cheek_r",
-    "frame_motor_adapter",
-    "frame_ebay"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 102,
-   "title": "Deck on the rover",
-   "text": "Slide the two tiles together on the dovetails. Lay the deck on the rover plate, launch direction forward, mark the perimeter holes, drill 3.4 mm, then M3 x 25 down through every perimeter hole with a washer and nyloc under the plate. Do this first: some rover bolts sit under the feet that come next.",
-   "parts": [
-    "frame_deck_1",
-    "frame_deck_2"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 110,
-   "title": "Motor leg and motor plate",
-   "text": "Stand the leg on the deck (4 x M3 x 10 into the inserts). Hold the motor plate upright with its bridge on the top of the leg: 2 x M3 x 12 along y through the leg into the bridge inserts.",
-   "parts": [
-    "frame_motor_leg",
-    "frame_cheek_r"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 111,
-   "title": "Wiper motor on the puck",
-   "text": "Battery unplugged. M6 bolts through the puck slots into the motor bosses, shaft centred in the bore, tighten. Feed the puck into the plate window from behind until the lip sits on the plate's rear face; M3 x 12 from the front into the lip inserts. Can stay: post on the plate's rear face (2 x M3 x 12), cable tie round the can.",
-   "parts": [
-    "frame_motor_adapter",
-    "frame_wiper_motor",
-    "frame_wiper_shaft",
-    "frame_can_stay"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 120,
-   "title": "Coupler and shear pin",
-   "text": "Coupler hub onto the wiper shaft flats, M8 nut on the thread inside the hub. Slide the outer coupler over the hub and push one printed shear pin through both (the torque limiter, about 5 N m). The 50T gear on the coupler now drives the reel; its 6-bump cam is the SW_INDEX encoder.",
-   "parts": [
-    "drum_coupler_hub",
-    "drum_coupler",
-    "drum_shear_pin"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 121,
-   "title": "Reel bracket",
-   "text": "Press the 608 into the bracket boss from the front (spool side) until it sits on the lip. Stand the bracket on the deck behind the coupler, plate across the shaft, and fit 4 x M3 x 10 through the foot into the deck inserts.",
-   "parts": [
-    "spincast_bracket",
-    "spincast_brg"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 122,
-   "title": "Reel gear and stub shaft",
-   "text": "Hold the reel gear behind the bracket, in mesh with the coupler's 50T gear, collar toward the bearing. Push the 8 mm stub (flats at both ends) from the front through the 608 into the gear's D bore, flat to flat, until the gear collar touches the bearing's inner race. A drop of CA on the gear flat first. Turn the wiper shaft by hand: the reel gear turns without binding.",
-   "parts": [
-    "spincast_gear",
-    "spincast_stub"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 123,
-   "title": "Spool, drag disc, pin and rotor",
-   "text": "Slide the spool over the stub until its rear flange sits on the bracket; 3 x M3 x 12 from the bracket back into the flange. Push the drag disc onto the spool's front boss (the three printed fingers grip it: it must turn by hand with a light drag). Put the pickup pin into the rotor's radial hole, peg toward the spool, then slide the rotor onto the stub so the peg drops into the disc's curved slot; rotor flat to the stub flat (a drop of CA). Turn the rotor forward (wind sense, as a BACKWARD wiper run turns it): the pin comes out 3 mm; turn it back: the pin goes in flush.",
-   "parts": [
-    "spincast_spool",
-    "spincast_drag",
-    "spincast_pin",
-    "spincast_rotor"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 124,
-   "title": "Cover and turn pulley",
-   "text": "Slide the cover over the rotor, legs to the bracket, and fit 2 x M3 x 12 from the bracket back into the legs. Press a 693ZZ into the turn pulley. Slide the pulley into the fork at the cover front, held toward the plate with the clearance hole, then push it onto the boss on the other plate and fit the M3 x 10 through the hole and the bearing into the boss (the head clamps the inner race; the pulley spins).",
-   "parts": [
-    "spincast_cover",
-    "spincast_turn_pulley",
-    "spincast_turn_brg",
-    "spincast_turn_axle"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 125,
-   "title": "SW_INDEX contact",
-   "text": "Index lever on the block's pivot, M3 nut in the block's trap with a stripped wire end under it. Hold the block against the two bosses on the front of the reel bracket and fit 2 x M3 x 20 from the bracket back into the block. The lever nub rides the coupler cam: 6 closures per wiper turn.",
-   "parts": [
-    "drum_index_block",
-    "drum_index_lever"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 130,
-   "title": "Rail bench 1: join the rail",
-   "text": "Rear, mid and front rail pieces in a line on a flat table: 2 x M3 x 20 with nuts through each flange pair, tighten evenly, file any step in the track. Splice straps on the wall tops across the front joint (4 x M3 x 10 self tap each).",
-   "parts": [
-    "launch_rail_rear",
-    "launch_rail_mid",
-    "launch_rail_front",
-    "launch_rail_splice_l",
-    "launch_rail_splice_r"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 131,
-   "title": "Rail bench 2: big gear and the backstop",
-   "text": "Press sprag #2 (CSK20PP) into the big gear seat from the sector side, outer keyway on the rib, up to the lip. Check the sense: hold the gear and turn the sprag's inner race; it must turn freely ONE way only. The big gear must be free in the COCK sense (the sector teeth move toward the rack's rear end) and lock the other way; if not, press the sprag out and turn it over. Hold the gear between the cheeks, sector side right, the spacer washer on its left; push the stub in from the RIGHT cheek, rib through the cheek slot and into the sprag's inner keyway, D flat into the left cheek's D hole; C clip in the groove.",
-   "parts": [
-    "launch_big_gear",
-    "launch_backstop",
-    "launch_gear_stub",
-    "launch_gear_washer",
-    "launch_gear_clip"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 132,
-   "title": "Rail bench 3: drive gear, sprag #1, sleeve, drive ring",
-   "text": "Bolt the drive ring to the sleeve flange: lugs in the ring slots, 3 x M3 x 8 from the flange side into the tapped ring. Slide sprag #1 into the drive gear (outer keyway on the gear's rib). Check: seen from the collar side (the motor side), the inner race turns freely counter-clockwise (BACKWARD) and locks clockwise (FORWARD = cock). Hold the drive gear between the cheeks (collar right, spacer washer left) meshing the big gear's full ring; turn the cheek bores so their slots point down and push the sleeve in from the motor side, ribs through the slots, the long rib into the sprag.",
-   "parts": [
-    "launch_drive_gear",
-    "launch_sprag",
-    "launch_sleeve",
-    "launch_drive_washer",
-    "drum_drive_ring"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 133,
-   "title": "Rail bench 4: carriage and lip roller",
-   "text": "Turn the big gear so its toothless gap faces the rack (the backstop lets it turn forward only). Slide the carriage body into the track from the FRONT, rack down, to the stop position. Yoke: pushrod into the block from the rear, plunger pin up from below, head cap on top; yoke onto the carriage rear (key plates in the web slots), 1 x M3 x 10 per side. Press a 20 mm steel peg into each inner peg hole from below. Lip roller: 693ZZ in the roller, a printed thrust washer each side, into the carriage front fork, M3 x 16 and nyloc; it must spin.",
-   "parts": [
-    "launch_carriage",
-    "launch_carriage_yoke",
-    "launch_seat_plunger",
-    "launch_seat_pushrod",
-    "launch_seat_clip",
-    "launch_yoke_peg_l",
-    "launch_yoke_peg_r",
-    "launch_muzzle_roller",
-    "launch_muzzle_roller_brg",
-    "launch_muzzle_roller_axle",
-    "launch_muzzle_washer_l",
-    "launch_muzzle_washer_r"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 134,
-   "title": "Rail bench 5: stops and contacts",
-   "text": "Each side, before any spring: stop frame on from the outboard side, 2 x M3 x 12 through the rear foot into the rail wall, 2 x M3 x 16 down through the front foot. Stop spring on its ledges, drawn onto the front wall with 2 x M3 x 20 (6.6 mm preload). SW_HOME (right lip) and SW_SEATED (left lip): nut in the wall slot with a wire under it, M3 x 6 up into the lever boss, lever root M3 x 10 self tap; gap: down to touch, back ONE turn. Carriage on its stop: SW_HOME reads closed; 2 mm back it reads open.",
-   "parts": [
-    "launch_stop_frame_l",
-    "launch_stop_frame_r",
-    "launch_stop_spring_l",
-    "launch_stop_spring_r",
-    "launch_sw_home",
-    "launch_sw_home_screw",
-    "launch_sw_home_nut",
-    "launch_sw_seated",
-    "launch_sw_seated_screw",
-    "launch_sw_seated_nut"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 135,
-   "title": "Rail bench 6: rail-rear pulleys",
-   "text": "Press a 693ZZ into each pulley. Top pulley first: slide it into the rear fork from behind, held toward the plate with the clearance holes, then onto the boss of the other plate; M3 x 10 through the hole and the bearing into the boss. Same for the bottom pulley. Both spin freely.",
-   "parts": [
-    "launch_pulley_top",
-    "launch_pulley_top_brg",
-    "launch_pulley_top_axle",
-    "launch_pulley_bottom",
-    "launch_pulley_bottom_brg",
-    "launch_pulley_bottom_axle"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 136,
-   "title": "Rail bench 7: time the big gear (fingers clear)",
-   "text": "No springs yet. Hold the carriage on its stop and turn the drive gear FORWARD until the first tooth after the gap touches the rearmost rack tooth: that is the shot start. Turning on draws the carriage back; at full draw the cut last tooth lets go (push it home by hand). Turning the drive gear backward does nothing (sprag #1 freewheels, the backstop holds the big gear). Never put a hand in front of the carriage.",
-   "parts": [],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 140,
-   "title": "Rail onto the base: shaft, end block, strut",
-   "text": "Slide the main shaft's spigot into the launch sleeve bore from the motor side, hex through the drive ring, and push the hex end into the coupler socket. Stand the end block on the deck so the sleeve end enters its bushing; 4 x M3 x 10 down through the foot into the deck inserts. Push the end cap onto the spigot end outside the block, M3 x 6 onto the flat. Swing the rail to its angle and fit the strut: pad on the left rail wall (2 x M3 x 20 into the pilots), lower plate on the end block (2 x M3 x 16). The rail now sits at 34 deg.",
-   "parts": [
-    "drum_shaft",
-    "launch_end_block",
-    "drum_magnet_cap",
-    "launch_strut"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 150,
-   "title": "Thread the line",
-   "text": "Wind up to 20 m of 1 mm Dyneema on the spool by hand through the cover window (or run the wiper BACKWARD slowly with the line held taut). Lead the end over the rotor rim, out through the eye, round the turn pulley, back under the rail, round the BACK of the bottom pulley, up and OVER the top pulley, forward along the rail and through the pusher hole. Thread it through the two holes in the dart's tail face and tie it to itself behind the tail (bowline and stopper). Never fire without the tether (D11).",
-   "parts": [
-    "launch_line_p",
-    "launch_line_a0",
-    "launch_line_a1",
-    "launch_line_a2",
-    "launch_line_a3",
-    "launch_line_a4",
-    "launch_line_a5",
-    "launch_line_a6",
-    "launch_line_a7",
-    "launch_line_a8",
-    "launch_dart"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 160,
-   "title": "Electronics bay and wiring",
-   "text": "Battery unplugged before any wire moves. ESP32-S3 DevKitC-1 in its cradle (clamp, 2 x M3 x 8), BTS7960 on its standoffs, perfboard with the dividers, fuse. Wire: BTS7960 RPWM GPIO4 (FORWARD: cock and fire), LPWM GPIO5 (BACKWARD: reel), R_EN GPIO6, L_EN GPIO7, IS to GPIO1 (1 k / 680 R), VBAT GPIO2 (100 k / 22 k); SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (contacts to GND, internal pull-ups). Wiper red to M+, black to M-; never wire the wiper's park switch. Lid on (4 x M3).",
-   "parts": [
-    "frame_ebay",
-    "frame_ebay_lid",
-    "frame_ebay_esp_clamp",
-    "frame_pcb_esp32",
-    "frame_pcb_bts7960",
-    "frame_perfboard",
-    "frame_fuse_20a"
-   ],
-   "subsystem": "spincast"
-  },
-  {
-   "stage": 999,
-   "title": "Springs (test stage 5)",
-   "text": "Only at the test stage, carriage on its stop, nobody in front: hook each spring on its anchor pin (8 mm rod through post and strap) and on the yoke peg. Safety glasses; nobody beside the rail while cocked; check both hooks before each session.",
-   "parts": [
-    "launch_anchor_pin_l",
-    "launch_anchor_pin_r",
-    "launch_spring_l_hook_a",
-    "launch_spring_r_hook_a",
-    "launch_spring_l_hook_c",
-    "launch_spring_r_hook_c",
-    "launch_spring_l_0",
-    "launch_spring_l_1",
-    "launch_spring_l_2",
-    "launch_spring_l_3",
-    "launch_spring_l_4",
-    "launch_spring_r_0",
-    "launch_spring_r_1",
-    "launch_spring_r_2",
-    "launch_spring_r_3",
-    "launch_spring_r_4"
-   ],
-   "subsystem": "spincast"
-  }
- ]
+ "errors": []
 }

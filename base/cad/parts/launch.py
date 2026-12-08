@@ -1036,7 +1036,8 @@ def parts(P):
                  mid="shoe track, cheeks on the sleeve, big gear pin bosses, lever seats, SW_GAP bracket pilots",
                  front="shoe track end, spring anchor posts with straps, muzzle tie")
     if _d51(P):
-        notes.update(rear="shoe track, walls, D36 fork with the top and bottom tether pulleys (inner-race bosses, M3 axles)",
+        notes.update(rear="shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the spincast frame "
+                          "flange; no tether pulley: the line runs straight from the reel eye on the axis)",
                      mid="shoe track, cheeks on the sleeve, big gear stub bosses (slot right, D hole left), lever seats, "
                          "strut pilots (the old aim lug holes)")
     for k, sol in pcs.items():
@@ -2028,23 +2029,19 @@ def _arc(c, r, a0, a1, step=8.0):
 
 
 def _line_path_d51(P, S):
-    """D51 tether, WORLD frame spans: spincast spool -> eye -> turn pulley (spincast.line_head) -> under the rail ->
-    round the back of the bottom pulley (CW) -> up -> over the top pulley (CW) -> forward on the dart axis -> pusher
-    -> dart tail (over the lip roller when the dart is ahead and below)."""
+    """D51 tether (D51g, in line), WORLD frame spans: inside the spincast reel (spincast.line_head: pack -> rotor ->
+    eye) -> STRAIGHT from the eye along the line axis (parallel to the dart axis through the tail knot) to the pusher
+    hole -> the dart tail (over the lip roller, in its groove at y 0, only when the dart is ahead of the carriage and
+    below the axis: flight landing, tow, reel-in, the start of the approach)."""
     import spincast as SC
     n = L(P)
     v = kin(P, S)
     pitch, travel = v["launch_rail"], v["launch_carriage"]
     g = LN.geom(n)
     W = _rail_to_world(P, pitch)
-    spans, t2 = SC.line_head(P, S)
-    q = tf.apply(tf.inv(W), np.array([t2]))[0]
-    cb, ct = (g["bottom"][0], g["bottom"][2]), (g["top"][0], g["top"][2])
-    a_b = _cw_tangent(cb, LN.R_PATH, (q[0], q[2]))
-    if a_b < 180.0:
-        a_b += 360.0
-    pts = [(q[0], 0.0, q[2])] + _arc(cb, LN.R_PATH, a_b, 180.0) + _arc(ct, LN.R_PATH, 180.0, 90.0)
-    pusher = (n["u_c_home"] - travel, 0.0, g["w_line"])
+    spans, eye_w = SC.line_head(P, S)
+    eye = tuple(tf.apply(tf.inv(W), np.array([eye_w]))[0])
+    pusher = (n["u_c_home"] - travel, g["y_line"], g["w_line"])
     tail_seat = np.array(LN.tie(n)["knot"]) - np.array((travel, 0.0, 0.0))
     du, dw = v.get("launch_dart", 0.0), v.get("launch_dart_w", 0.0)
     tail = tail_seat + np.array((du, 0.0, dw))
@@ -2059,8 +2056,7 @@ def _line_path_d51(P, S):
                     for a in np.linspace(90.0, a_d, 4)]
             allowed_tip.add("launch_muzzle_roller")
     tip.append(tuple(tail))
-    spans += [(tf.apply(W, np.array(pts + [pusher])), {"launch_pulley_top", "launch_pulley_bottom", "launch_rail_rear",
-                                                        "spincast_turn_pulley", "spincast_cover"}),
+    spans += [(tf.apply(W, np.array([eye, pusher])), {"spincast_cover"}),
               (tf.apply(W, np.array(tip)), allowed_tip)]
     return spans
 

@@ -50,18 +50,20 @@ D51_SUMMARY = [
     "carriage back 241 mm against two Century C-243 springs. The firmware stops at 395 wiper deg (COCKED); running on, "
     "the big gear's cut last tooth lets go at 432.7 deg (the shot) and the gear runs on to rest at 553.8 deg.",
     "BACKWARD (LPWM, GPIO5): sprag #1 freewheels and sprag #2, a backstop in the big gear hub on a fixed stub, holds "
-    "the big gear, so the carriage stays where it is. The spincast reel (gear 40T on the coupler's 50T gear, rotor "
-    "1.25 x the wiper) winds: its pickup pin comes out and wraps the line on the stationary spool. Every FORWARD run "
-    "pulls the pin back in, so at the shot the line peels off the spool front (about 0.8 N).",
+    "the big gear, so the carriage stays where it is. The spincast reel sits IN LINE behind the rail's rear end: its "
+    "stationary spool is on the line's own axis (parallel to the dart axis through the tail knot). The coupler's 50T "
+    "gear drives the cluster 25T, ONE bevel pair turns the drive onto a lane shaft beside the rail, and three spur gears "
+    "behind the reel turn the rotor 1.25 x the wiper. Backward, its pickup pin comes out and wraps the line on the "
+    "spool. Every FORWARD run pulls the pin back in, so at the shot the line peels off the spool front (about 0.8 N).",
     "Stopped: the self-locking worm holds the cock and the tow. There is no de-cock: a cocked launcher is emptied by "
     "firing it with the tether tied on.",
     "Mission: cock, take-up (backward, winds the slack the cock made), fire, flight, anchor, tow (40 N default, cap 50 N "
     "at the dart), release, reel in, final approach until SW_SEATED, cock again. The rail is fixed at 34 deg by one "
-    "strut: about 4.2 m with a 0.8 N peel.",
-    "Line: spool, eye, turn pulley, under the rail, round the back of the bottom pulley, over the top pulley, along the "
-    "rail through the pusher to the dart's tail tie. Contacts: SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 "
-    "(6 per wiper turn).",
-    "Full spec: base/spec/D51.md. Decisions D51 to D51f in base/spec/DECISIONS.md.",
+    "strut: about 4.3 m with a 0.8 N peel.",
+    "Line: spool, rotor edge, the eye on the axis, then STRAIGHT along the rail through the pusher hole to the dart's "
+    "tail tie: no pulley and no bend from the eye to the dart; only the lip roller at the carriage front carries the "
+    "line down to a dart on the ground. Contacts: SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (6 per wiper turn).",
+    "Full spec: base/spec/D51.md. Decisions D51 to D51g in base/spec/DECISIONS.md.",
 ]
 
 
@@ -204,6 +206,12 @@ def run(out, only=None, title=None, pack_dir=None, log=print) -> str:
         S.append(Pp("2. The D51 base in one page", "H2"))
         for t in D51_SUMMARY:
             S.append(Pp(t))
+        try:                                       # how the in-line reel works (labelled sections, drawn from the CAD)
+            from tools import reel_figure
+            fig = reel_figure.make(out)
+            S += [PageBreak(), Pp("How the reel works", "H3"), pdf_image(fig, 178, 235)]
+        except Exception as e:                     # noqa: BLE001
+            print(f"WARNING: no reel figure: {type(e).__name__}: {e}")
     else:
         # first print: the day-one risk coupons (base/pack/coupons/COUPON_TEST.md, written by tools.risk_coupon)
         S.append(Pp("2. First print: test coupons", "H2"))

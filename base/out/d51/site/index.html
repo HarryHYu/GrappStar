@@ -2,17 +2,28 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GrappStar D51 MVP base</title>
 <style>body{font-family:Arial,"Liberation Sans",sans-serif;color:#000;background:#fff;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.45}
-h1{font-size:22px}li{margin:4px 0}code{font-size:13px}</style></head><body>
+h1{font-size:22px}h2{font-size:17px;margin-top:22px}li{margin:4px 0}code{font-size:13px}img{max-width:100%;border:1px solid #ccc}</style></head><body>
 <h1>GrappStar D51 MVP base</h1>
-<p>One wiper motor: FORWARD cocks and fires, BACKWARD reels (spincast). Rail fixed at 34 deg. 55 printed parts.</p>
+<p>One wiper motor: FORWARD cocks and fires, BACKWARD reels. The spincast reel sits IN LINE behind the rail (decision
+D51g): the line runs straight from its eye through the pusher hole to the dart, with no pulley and no bend. One bevel
+pair turns the drive round the corner to the reel; the line never turns a corner. Rail fixed at 34 deg. 59 printed parts (39 PLA, 20 PPA-CF).</p>
 <ul>
 <li><a href="../sim.html">Mission sim</a> (cock, take-up, fire, flight, anchor, tow, release, reel in, approach, re-cock)</li>
-<li><a href="../assembly.html">Assembly steps</a> (22 steps)</li>
-<li><a href="../guide.pdf">Build sheet (PDF)</a></li>
+<li><a href="../assembly.html">Assembly steps</a> (21 steps)</li>
+<li><a href="../guide.pdf">Build sheet (PDF)</a>, with a labelled page on how the reel works</li>
 <li><a href="../BOM.md">Bill of materials</a></li>
 <li><a href="../pack/grappstar_d51_print_pack.zip">Print pack</a> (STL by material, 3MF plates for the Bambu X2D, print sheet)</li>
 <li><a href="../physics/RANGE_NOTE.md">Range and motor note</a></li>
+<li><a href="../tether_check.json">Line check</a> (CLEAN; the line's angle at the eye and every bend, per mission phase)</li>
 <li><a href="../audit.txt">Audit (CLEAN)</a>, <a href="../audit_sheet.png">24-angle sheet</a>, <a href="../sections.png">section cuts</a></li>
-<li>Spec: <code>base/spec/D51.md</code>; decisions: <code>base/spec/DECISIONS.md</code> D51 to D51f</li>
+<li>Spec: <code>base/spec/D51.md</code> v2.0; decisions: <code>base/spec/DECISIONS.md</code> D51 to D51g</li>
 </ul>
+<h2>How the reel works</h2>
+<p><img src="../shots/reel_how.png" alt="How the in-line spincast reel works: firing, reeling and the drive"></p>
+<h2>The in-line reel, close up</h2>
+<p><img src="../shots/inline/inline_reel_iso.png" alt="The reel behind the rail's rear end">
+<img src="../shots/inline/inline_reel_open_tow_1.png" alt="Cover off, reeling: the pickup pin carries the line onto the spool">
+<img src="../shots/inline/inline_reel_section_fire.png" alt="Section on the line axis, firing: the line peels off the spool front to the eye">
+<img src="../shots/inline/inline_bevel_front.png" alt="The one bevel pair: cluster to lane">
+<img src="../shots/inline/inline_line_side_load.png" alt="The whole line: straight from the eye along the rail to the dart"></p>
 </body></html>

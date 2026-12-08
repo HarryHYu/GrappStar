@@ -193,20 +193,21 @@ MECHS_D51 = [
          note="No de-cock: a cocked launcher is emptied by firing it, tether attached."),
     dict(key="reel", title="Spincast reel (BACKWARD)", phase="tow",
          parts=["spincast_*"],
-         job="Stationary spool; the rotor's pickup pin wraps the line back on when the motor turns BACKWARD; at the shot "
-             "the line peels off the spool front (about 0.8 N).",
-         drive="Reel gear 40T on the coupler's 50T gear: rotor 1.25 x wiper, opposite sense, both directions.",
+         job="Stationary spool ON THE LINE AXIS behind the rail; the rotor's pickup pin wraps the line back on when the "
+             "motor turns BACKWARD; at the shot the line peels off the spool front and leaves the eye straight along the "
+             "dart axis (about 0.8 N).",
+         drive="Coupler 50T to the cluster 25T, ONE bevel pair 20T / 20T onto the lane beside the rail, lane gear 20T, "
+               "idler 28T, rotor gear 32T: rotor 1.25 x wiper, both directions. The drive turns the corner, never the line.",
          when="take-up after the cock, tow, reel in, the final approach.",
          how="A friction drag disc with a spiral slot moves the pin OUT when the rotor winds and IN when it unwinds, so "
              "every FORWARD run retracts it before the shot (the ground-station reel). The worm holds the tow.",
-         note="The turn pulley sends the line from the reel axis into the rail plane."),
+         note="No pulley anywhere on the line: eye, pusher hole and tail knot are on one straight line."),
     dict(key="rail", title="Rail, fixed at 34 deg", phase="flight",
-         parts=["launch_rail_*", "launch_end_block", "launch_strut", "launch_pulley_*", "launch_muzzle_*", "launch_line_*",
-                "launch_dart"],
+         parts=["launch_rail_*", "launch_end_block", "launch_strut", "launch_muzzle_*", "launch_line_*", "launch_dart"],
          job="Carries the carriage and the dart; the strut holds it at 34 deg (no aim).",
          drive="None (fixed).", when="Always.",
-         how="The rail pivots on the launch sleeve; the end block carries the sleeve end and the strut; the line runs "
-             "under the rail, round the bottom pulley, over the top pulley to the dart tail (D36 path).",
+         how="The rail pivots on the launch sleeve; the end block carries the sleeve end and the strut; the reel hangs on "
+             "the rail's rear end, so the line runs straight from its eye through the pusher hole to the dart tail.",
          note="Range about 4.2 m at 0.8 N peel (physics)."),
     dict(key="sensors", title="Switches", phase="approach",
          parts=["launch_sw_*", "drum_index_*", "launch_seat_*"],

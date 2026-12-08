@@ -247,30 +247,35 @@ this file and DECISIONS.md and tells everyone.
 - Rover: deck size and mounting holes; whether the Jetson should drive it.
 - Dart build: v30 assumed.
 
-## 15. D51 MVP base (binding from params 1.6.0, 8 Dec 2026; D51.md, DECISIONS D51 to D51f)
+## 15. D51 MVP base (binding from params 1.6.0, 8 Dec 2026; D51.md v2.0, DECISIONS D51 to D51g)
 
 D51 replaces sections 1 to 11 for the MVP build; the sections above stay as the D50 reference (branch
 archive/d50-final). The D51 pipeline is `bash base/run_all.sh d51` (params overlay with GRAPPSTAR_BUILD=D51; modules
 frame, drum, launch, spincast; outputs in base/out/d51).
 
 - Concept: ONE wiper motor, nothing shifts. FORWARD: sprag #1 in the drive gear drives the D50 launch train (cock to
-  395 wiper deg, release 432.7, rest 553.8). BACKWARD: the spincast reel winds (rotor geared 50T/40T to the coupler,
-  1.25 x wiper, opposite sense); sprag #1 freewheels and sprag #2, a backstop in the big gear hub on a fixed stub,
-  keeps a cocked carriage cocked. Stopped: the self-locking worm holds the cock and the tow.
-- Reel: Harry's ground-station spincast (stationary spool d36 core / d62 flange, rotor d66 with skirt, pickup pin
-  moved by a friction drag disc with a spiral slot: OUT winding, IN unwinding), 1 x 608 in the bracket, 8 mm steel
-  stub. Peel about 0.8 N at the eye.
+  395 wiper deg, release 432.7, rest 553.8). BACKWARD: the spincast reel winds (rotor 1.25 x wiper, both directions);
+  sprag #1 freewheels and sprag #2, a backstop in the big gear hub on a fixed stub, keeps a cocked carriage cocked.
+  Stopped: the self-locking worm holds the cock and the tow.
+- Reel (D51g, IN LINE): Harry's ground-station spincast (stationary spool d36 core, flanges d68 / d60, rotor d66 with
+  skirt, pickup pin moved by a friction drag disc with a spiral slot: OUT winding, IN unwinding, nose cone d80 with
+  the eye) on the LINE axis: parallel to the dart axis through the v35 tail knot (rail y -3.5, w 82.2), the eye 26.7
+  behind the rail's rear end. The reel frame bolts to a mount block on the rail rear (4 x M3 x 20); 1 x 608 in its
+  plate, 8 mm steel stub. Peel about 0.8 N at the eye.
+- Reel drive ("the drive turns the corner, never the line"): coupler 50T -> cluster 25T (8 mm shaft in two bushings
+  of the drive bracket on the deck) -> ONE bevel pair 20T / 20T m1.5 (apex world y 72) -> lane d10 beside the rail
+  (rail y -68, w 42) -> lane gear 20T -> idler 28T (693ZZ) -> rotor gear 32T.
 - Rail: fixed at 34 deg by the strut from the end block (the end block carries the launch sleeve end, as the aim
-  housing did). Range 4.24 m at 0.8 N peel with KEDGE v35 (physics base/out/d51/physics).
-- Line: spool -> eye (y 99.9) -> turn pulley (y 133.5, into the rail plane y 140) -> under the rail -> D36 bottom
-  pulley -> up -> over the D36 top pulley -> dart axis -> pusher -> v35 tail tie. Reload: tail first into the
-  carriage until SW_SEATED; the lip roller carries the tow.
+  housing did). Range 4.31 m at 0.8 N peel with KEDGE v35 (physics base/out/d51/physics).
+- Line: spool -> rotor rim -> the eye on the line axis -> STRAIGHT through the pusher hole -> v35 tail tie. No pulley,
+  no bend from the eye to the dart; the lip roller on the carriage front takes the line down to a dart on the ground.
+  Reload: tail first into the carriage until SW_SEATED. Line check per phase: base/out/d51/tether_check.json.
 - Contacts: SW_HOME (GPIO 21), SW_SEATED (41), SW_INDEX (40, 6 lands of 24 deg on the coupler cam; GPIO 35 is octal PSRAM on some modules); BTS7960 RPWM 4 =
   FORWARD, LPWM 5 = BACKWARD, R_EN 6, L_EN 7, IS 1; VBAT 2. No AS5600, SW_GAP, SW_RAIL_LOW, drum codes, SW_ARM, HX711.
 - Firmware sequence (D51.md section 6): COCK (forward to 395, SW_HOME opening re-zeroes the count) -> TAKE_UP
-  (backward until about 3 N or 2.5 turns) -> FIRE (forward to 553.8) -> flight -> anchor -> TOW (backward, tension
+  (backward until the wound length, about 0.26 m or 1.3 wiper turns, or 3 N) -> FIRE (forward to 553.8) -> flight -> anchor -> TOW (backward, tension
   limit 40 N, cap 50 N at the dart) -> release -> REEL_IN -> APPROACH (slow, until SW_SEATED; 20 N stop). No
   de-cock. Trips: cock and fire 6.5 A, take-up 3 A, tow 6.5 A (200 ms), reel-in 5 A, approach 3 A, 50 ms blanking.
-  Tension: T_dart = 13.2 x (25.5 / r_pack) x (I - I_free) - 1.5.
-- Parts: 55 printed (41 PLA, 14 PPA-CF), all bought parts in hand (2 x CSK20PP, 1 x 608ZZ, 4 x 693ZZ, 2 springs,
+  Tension: T_dart = 11.7 x (25.5 / r_pack) x (I - I_free) - 1.5 (in line: drive 0.833, path gain 2.03).
+- Parts: 59 printed (39 PLA, 20 PPA-CF), all bought parts in hand (2 x CSK20PP, 1 x 608ZZ, 2 x 693ZZ, 2 springs,
   8 mm rod, wiper, ESP32-S3, BTS7960). No spring guard (D51c).

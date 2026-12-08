@@ -1,5 +1,5 @@
 {
- "created": "2026-12-08 09:00",
+ "created": "2026-12-08 13:01",
  "bed": [
   256.0,
   256.0,
@@ -14,13 +14,13 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    245.47,
+    245.35,
     222.85,
     8.0
    ],
-   "volume_cm3": 421.43,
-   "mass_g": 353.8,
-   "model_mass_g": 288.31,
+   "volume_cm3": 421.22,
+   "mass_g": 353.6,
+   "model_mass_g": 288.17,
    "walls": 4,
    "infill": 0.4,
    "time_h": 8.86,
@@ -83,13 +83,13 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    245.47,
+    245.35,
     97.85,
     8.0
    ],
-   "volume_cm3": 187.8,
-   "mass_g": 161.5,
-   "model_mass_g": 133.33,
+   "volume_cm3": 187.71,
+   "mass_g": 161.4,
+   "model_mass_g": 133.26,
    "walls": 4,
    "infill": 0.4,
    "time_h": 4.07,
@@ -152,20 +152,20 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    66.1,
+    160.27,
     68.0,
-    180.87
+    40.12
    ],
-   "volume_cm3": 148.32,
-   "mass_g": 134.0,
-   "model_mass_g": 131.12,
+   "volume_cm3": 149.15,
+   "mass_g": 126.6,
+   "model_mass_g": 124.12,
    "walls": 4,
    "infill": 0.4,
-   "time_h": 4.59,
-   "overhang_mm2": 1773.4,
-   "supports": "yes, tree supports from the plate (1773 mm2 over 45 deg)",
-   "orientation": "Rotated: the part's -x axis points up.",
-   "notes": "Rail rear piece: shoe track, walls, D36 fork with the top and bottom tether pulleys (inner-race bosses, M3 axles)",
+   "time_h": 3.43,
+   "overhang_mm2": 4241.6,
+   "supports": "yes, tree supports from the plate (4242 mm2 over 45 deg)",
+   "orientation": "Rotated: the part's -z axis points up.",
+   "notes": "Rail rear piece: shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the spincast frame flange; no tether pulley: the line runs straight from the reel eye on the axis)",
    "watertight": true,
    "stl": "stl/launch_rail_rear.stl"
   },
@@ -221,22 +221,45 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    123.45,
-    32.0,
-    143.0
+    144.58,
+    51.5,
+    214.64
    ],
-   "volume_cm3": 114.75,
-   "mass_g": 112.1,
-   "model_mass_g": 109.47,
+   "volume_cm3": 125.92,
+   "mass_g": 118.9,
+   "model_mass_g": 116.25,
    "walls": 4,
    "infill": 0.4,
-   "time_h": 3.78,
-   "overhang_mm2": 1084.5,
-   "supports": "yes, tree supports from the plate (1084 mm2 over 45 deg)",
+   "time_h": 4.45,
+   "overhang_mm2": 1710.3,
+   "supports": "yes, tree supports from the plate (1710 mm2 over 45 deg)",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Reel bracket on the deck: 608 seat, spool and cover screws, the SW_INDEX block bosses, 4 x M3 x 10 into deck inserts",
+   "notes": "Drive bracket on the deck: the cluster's two bushings (plate and rear arm), the lane's front bushing beyond the bevel apex, the SW_INDEX block bosses, 4 x M3 x 10 into deck inserts",
    "watertight": true,
    "stl": "stl/spincast_bracket.stl"
+  },
+  {
+   "name": "spincast_frame",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "dims": [
+    111.15,
+    124.5,
+    108.2
+   ],
+   "volume_cm3": 113.06,
+   "mass_g": 103.7,
+   "model_mass_g": 101.46,
+   "walls": 4,
+   "infill": 0.4,
+   "time_h": 3.33,
+   "overhang_mm2": 1251.3,
+   "supports": "yes, tree supports from the plate (1251 mm2 over 45 deg)",
+   "orientation": "Rotated: the part's +x axis points up.",
+   "notes": "Reel frame: rear plate (608, spool, cover, lane bushing, idler axle) and a U keel under the cover to the flange on the rail-rear block (4 x M3 x 20 from the block front); prints on the keel",
+   "watertight": true,
+   "stl": "stl/spincast_frame.stl"
   },
   {
    "name": "launch_stop_spring_l",
@@ -308,6 +331,29 @@
    "stl": "stl/frame_ebay_lid.stl"
   },
   {
+   "name": "spincast_cover",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "dims": [
+    90.0,
+    87.8,
+    86.0
+   ],
+   "volume_cm3": 48.55,
+   "mass_g": 60.2,
+   "model_mass_g": 60.2,
+   "walls": 4,
+   "infill": 0.4,
+   "time_h": 2.1,
+   "overhang_mm2": 92.0,
+   "supports": "no",
+   "orientation": "As modelled, bottom face on the bed.",
+   "notes": "Nose cone with the EYE on the dart axis (rounded mouths): the line leaves straight towards the pusher; 3 rim tabs, M3 x 12 from the front into the frame plate; prints rim down",
+   "watertight": true,
+   "stl": "stl/spincast_cover.stl"
+  },
+  {
    "name": "launch_carriage",
    "subsystem": "launch",
    "material": "PLA",
@@ -336,45 +382,22 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    62.0,
-    62.0,
-    36.5
+    68.0,
+    68.0,
+    39.49
    ],
-   "volume_cm3": 36.58,
-   "mass_g": 39.8,
-   "model_mass_g": 38.73,
+   "volume_cm3": 43.04,
+   "mass_g": 45.8,
+   "model_mass_g": 44.68,
    "walls": 4,
    "infill": 0.4,
-   "time_h": 1.24,
-   "overhang_mm2": 2369.3,
-   "supports": "yes, tree supports from the plate (2369 mm2 over 45 deg)",
-   "orientation": "Rotated: the part's +y axis points up.",
-   "notes": "Stationary spool: up to 20 m of 1 mm Dyneema (pack y 59..78, core d36 tapered, flanges d62 / d60); 3 x M3 x 12 from the bracket back; the stub runs in its bore",
+   "time_h": 1.42,
+   "overhang_mm2": 2020.0,
+   "supports": "yes, tree supports from the plate (2020 mm2 over 45 deg)",
+   "orientation": "As modelled, bottom face on the bed.",
+   "notes": "Stationary spool on the dart axis: up to 20 m of 1 mm Dyneema (core d36 tapered, flanges d62 / d60); 3 x M3 x 10 from the plate back; the stub runs in its bore",
    "watertight": true,
    "stl": "stl/spincast_spool.stl"
-  },
-  {
-   "name": "spincast_cover",
-   "subsystem": "spincast",
-   "material": "PLA",
-   "qty": 1,
-   "dims": [
-    80.67,
-    80.0,
-    70.0
-   ],
-   "volume_cm3": 33.46,
-   "mass_g": 41.5,
-   "model_mass_g": 41.49,
-   "walls": 4,
-   "infill": 0.4,
-   "time_h": 1.52,
-   "overhang_mm2": 4544.7,
-   "supports": "yes, tree supports from the plate (4545 mm2 over 45 deg)",
-   "orientation": "Rotated: the part's +y axis points up.",
-   "notes": "Front cover with the axial eye (rounded mouths) and the turn pulley fork; 2 legs, M3 x 12 from the bracket back; threading window at the bottom; prints front face down",
-   "watertight": true,
-   "stl": "stl/spincast_cover.stl"
   },
   {
    "name": "frame_can_stay",
@@ -484,8 +507,8 @@
    "walls": 4,
    "infill": 0.4,
    "time_h": 0.78,
-   "overhang_mm2": 1389.4,
-   "supports": "yes, tree supports from the plate (1389 mm2 over 45 deg)",
+   "overhang_mm2": 1406.4,
+   "supports": "yes, tree supports from the plate (1406 mm2 over 45 deg)",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "Bolted yoke: both spring arms (hit the stop, d8.1 holes for the 8 mm steel rod spring pegs, D5 holes at y +-56 empty), cross bar, keys, SW_SEATED block, rigid SW_HOME foot. Prints on the peg boss bottoms and key plates (w 62)",
    "watertight": true,
@@ -510,7 +533,7 @@
    "overhang_mm2": 61.3,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "SW_INDEX block: 2 x M3 x 12 through the D51 reel bracket bosses, tapped into the block, M3 nut contact",
+   "notes": "SW_INDEX block: 2 x M3 x 20 through the D51 drive bracket bosses, tapped into the block, M3 nut contact",
    "watertight": true,
    "stl": "stl/drum_index_block.stl"
   },
@@ -532,7 +555,7 @@
    "time_h": 0.21,
    "overhang_mm2": 0.0,
    "supports": "no",
-   "orientation": "Rotated: the part's +y axis points up.",
+   "orientation": "As modelled, bottom face on the bed.",
    "notes": "Drag disc: 3 printed flexure fingers drag on the spool boss (no O-ring), spiral slot moves the pin",
    "watertight": true,
    "stl": "stl/spincast_drag.stl"
@@ -720,75 +743,6 @@
    "notes": "Lip roller at the carriage front: the tether bends down over it in tow and retrieval (groove r 6 for the 1 mm line), 693ZZ inside",
    "watertight": true,
    "stl": "stl/launch_muzzle_roller.stl"
-  },
-  {
-   "name": "launch_pulley_top",
-   "subsystem": "launch",
-   "material": "PLA",
-   "qty": 1,
-   "dims": [
-    13.99,
-    14.0,
-    5.0
-   ],
-   "volume_cm3": 0.42,
-   "mass_g": 0.5,
-   "model_mass_g": 0.53,
-   "walls": 4,
-   "infill": 0.4,
-   "time_h": 0.05,
-   "overhang_mm2": 64.0,
-   "supports": "no",
-   "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Rail-rear top tether pulley (D51, D36 position: the line runs over it), groove r 6, 693ZZ inside",
-   "watertight": true,
-   "stl": "stl/launch_pulley_top.stl"
-  },
-  {
-   "name": "launch_pulley_bottom",
-   "subsystem": "launch",
-   "material": "PLA",
-   "qty": 1,
-   "dims": [
-    13.99,
-    14.0,
-    5.0
-   ],
-   "volume_cm3": 0.42,
-   "mass_g": 0.5,
-   "model_mass_g": 0.53,
-   "walls": 4,
-   "infill": 0.4,
-   "time_h": 0.05,
-   "overhang_mm2": 64.0,
-   "supports": "no",
-   "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Rail-rear bottom tether pulley (D51, D36 position: the line runs round the back of it), groove r 6, 693ZZ inside",
-   "watertight": true,
-   "stl": "stl/launch_pulley_bottom.stl"
-  },
-  {
-   "name": "spincast_turn_pulley",
-   "subsystem": "spincast",
-   "material": "PLA",
-   "qty": 1,
-   "dims": [
-    13.99,
-    14.0,
-    5.0
-   ],
-   "volume_cm3": 0.42,
-   "mass_g": 0.5,
-   "model_mass_g": 0.53,
-   "walls": 4,
-   "infill": 0.4,
-   "time_h": 0.05,
-   "overhang_mm2": 64.0,
-   "supports": "no",
-   "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Turn pulley (693ZZ): the line from the reel eye (+y) turns 90 deg into the rail plane y 140",
-   "watertight": true,
-   "stl": "stl/spincast_turn_pulley.stl"
   },
   {
    "name": "launch_rail_splice_l",
@@ -1113,27 +1067,27 @@
    "stl": "stl/launch_drive_gear.stl"
   },
   {
-   "name": "spincast_gear",
+   "name": "spincast_lane",
    "subsystem": "spincast",
    "material": "PPA-CF",
    "qty": 1,
    "dims": [
-    63.0,
-    63.0,
-    8.99
+    211.4,
+    211.4,
+    9.5
    ],
-   "volume_cm3": 22.04,
-   "mass_g": 27.4,
-   "model_mass_g": 21.41,
+   "volume_cm3": 22.22,
+   "mass_g": 27.8,
+   "model_mass_g": 22.13,
    "walls": 6,
    "infill": 0.6,
-   "time_h": 1.28,
-   "overhang_mm2": 0.0,
-   "supports": "no",
-   "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Reel gear m1.5 40T face 8 on the stub (D bore on the filed flat, a drop of CA): meshes the coupler's 50T bus gear, rotor 1.25 x wiper both ways",
+   "time_h": 1.3,
+   "overhang_mm2": 697.9,
+   "supports": "yes, tree supports from the plate (698 mm2 over 45 deg)",
+   "orientation": "Rotated: the part's -x axis points up.",
+   "notes": "Lane shaft d10 along the rail's motor side (rail y -68, w 42): from the reel frame plate bushing to the drive bracket's front bushing beyond the bevel apex; one flat full length (prints on it, diagonal on the bed)",
    "watertight": true,
-   "stl": "stl/spincast_gear.stl"
+   "stl": "stl/spincast_lane.stl"
   },
   {
    "name": "spincast_rotor",
@@ -1145,16 +1099,16 @@
     66.0,
     20.0
    ],
-   "volume_cm3": 18.59,
-   "mass_g": 23.2,
-   "model_mass_g": 23.24,
+   "volume_cm3": 18.64,
+   "mass_g": 23.3,
+   "model_mass_g": 23.3,
    "walls": 6,
    "infill": 0.6,
    "time_h": 1.17,
-   "overhang_mm2": 12.4,
+   "overhang_mm2": 10.9,
    "supports": "no",
-   "orientation": "Rotated: the part's -y axis points up.",
-   "notes": "Spincast rotor (the ground-station design): skirt over the spool front, pickup pin guide, D bore on the stub flat (a drop of CA), captive between the spool boss and the cover; prints face down",
+   "orientation": "Rotated: the part's -z axis points up.",
+   "notes": "Spincast rotor (the ground-station design) about the dart axis: skirt over the spool front, pickup pin guide, D bore on the stub flat (a drop of CA); prints face down",
    "watertight": true,
    "stl": "stl/spincast_rotor.stl"
   },
@@ -1182,6 +1136,29 @@
    "stl": "stl/launch_gear_stub.stl"
   },
   {
+   "name": "spincast_gear",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "dims": [
+    51.0,
+    51.0,
+    8.5
+   ],
+   "volume_cm3": 12.24,
+   "mass_g": 15.3,
+   "model_mass_g": 15.3,
+   "walls": 6,
+   "infill": 0.6,
+   "time_h": 0.74,
+   "overhang_mm2": 0.0,
+   "supports": "no",
+   "orientation": "As modelled, bottom face on the bed.",
+   "notes": "Rotor gear 32T m1.5 on the stub's rear flat (a drop of CA): rotor 1.25 x wiper both ways",
+   "watertight": true,
+   "stl": "stl/spincast_gear.stl"
+  },
+  {
    "name": "drum_coupler_hub",
    "subsystem": "drum",
    "material": "PPA-CF",
@@ -1203,6 +1180,121 @@
    "notes": "Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole",
    "watertight": true,
    "stl": "stl/drum_coupler_hub.stl"
+  },
+  {
+   "name": "spincast_idler",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "dims": [
+    45.0,
+    45.0,
+    7.0
+   ],
+   "volume_cm3": 9.22,
+   "mass_g": 11.5,
+   "model_mass_g": 11.52,
+   "walls": 6,
+   "infill": 0.6,
+   "time_h": 0.56,
+   "overhang_mm2": 38.5,
+   "supports": "no",
+   "orientation": "As modelled, bottom face on the bed.",
+   "notes": "Idler 28T m1.5 on a 693ZZ: lane gear to rotor gear (same sense)",
+   "watertight": true,
+   "stl": "stl/spincast_idler.stl"
+  },
+  {
+   "name": "spincast_cluster",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "dims": [
+    40.4,
+    40.47,
+    8.0
+   ],
+   "volume_cm3": 8.28,
+   "mass_g": 10.3,
+   "model_mass_g": 10.34,
+   "walls": 6,
+   "infill": 0.6,
+   "time_h": 0.52,
+   "overhang_mm2": 0.0,
+   "supports": "no",
+   "orientation": "As modelled, bottom face on the bed.",
+   "notes": "Cluster spur 25T m1.5: meshes the coupler's 50T bus gear between the drive bracket's rear arm and its plate, on the cluster shaft flat (a drop of CA)",
+   "watertight": true,
+   "stl": "stl/spincast_cluster.stl"
+  },
+  {
+   "name": "spincast_lane_gear",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "dims": [
+    33.0,
+    33.0,
+    7.65
+   ],
+   "volume_cm3": 4.36,
+   "mass_g": 5.5,
+   "model_mass_g": 5.45,
+   "walls": 6,
+   "infill": 0.6,
+   "time_h": 0.3,
+   "overhang_mm2": 0.0,
+   "supports": "no",
+   "orientation": "As modelled, bottom face on the bed.",
+   "notes": "Lane gear 20T m1.5 behind the reel frame plate, on the lane flat (CA)",
+   "watertight": true,
+   "stl": "stl/spincast_lane_gear.stl"
+  },
+  {
+   "name": "spincast_bevel_b",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "dims": [
+    34.29,
+    34.29,
+    9.56
+   ],
+   "volume_cm3": 2.89,
+   "mass_g": 3.6,
+   "model_mass_g": 3.61,
+   "walls": 6,
+   "infill": 0.6,
+   "time_h": 0.23,
+   "overhang_mm2": 128.4,
+   "supports": "yes, tree supports from the plate (128 mm2 over 45 deg)",
+   "orientation": "Rotated: the part's -z axis points up.",
+   "notes": "Bevel 20T m1.5 on the lane's front flat: slid along the lane into mesh (towards the apex), a drop of CA",
+   "watertight": true,
+   "stl": "stl/spincast_bevel_b.stl"
+  },
+  {
+   "name": "spincast_bevel_a",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "dims": [
+    34.53,
+    34.53,
+    6.16
+   ],
+   "volume_cm3": 2.46,
+   "mass_g": 3.1,
+   "model_mass_g": 3.08,
+   "walls": 6,
+   "infill": 0.6,
+   "time_h": 0.18,
+   "overhang_mm2": 128.4,
+   "supports": "yes, tree supports from the plate (128 mm2 over 45 deg)",
+   "orientation": "Rotated: the part's -y axis points up.",
+   "notes": "Bevel 20T m1.5 on the cluster shaft flat (a drop of CA): turns the drive onto the lane",
+   "watertight": true,
+   "stl": "stl/spincast_bevel_a.stl"
   },
   {
    "name": "launch_seat_plunger",
@@ -1234,8 +1326,8 @@
    "qty": 1,
    "dims": [
     8.95,
-    7.63,
-    4.35
+    7.65,
+    4.33
    ],
    "volume_cm3": 0.16,
    "mass_g": 0.2,
@@ -1245,7 +1337,7 @@
    "time_h": 0.04,
    "overhang_mm2": 5.4,
    "supports": "no",
-   "orientation": "As modelled, bottom face on the bed.",
+   "orientation": "Rotated: the part's +y axis points up.",
    "notes": "Pickup pin: slides in the rotor skirt; OUT (3 mm proud) when the rotor winds, IN when it unwinds, moved by the drag disc slot; its peg rides the slot",
    "watertight": true,
    "stl": "stl/spincast_pin.stl"
@@ -1281,60 +1373,20 @@
    "material": "PLA",
    "items": [
     {
-     "name": "drum_index_block",
-     "copy": 1,
-     "x": 5.265,
-     "y": 234.925,
-     "rot": true
-    },
-    {
-     "name": "drum_index_lever",
-     "copy": 1,
-     "x": 78.265,
-     "y": 234.925,
-     "rot": true
-    },
-    {
      "name": "frame_deck_1",
      "copy": 1,
-     "x": 5.265,
-     "y": 7.075,
-     "rot": false
-    },
-    {
-     "name": "launch_pulley_bottom",
-     "copy": 1,
-     "x": 149.765,
-     "y": 234.925,
-     "rot": false
-    },
-    {
-     "name": "launch_pulley_top",
-     "copy": 1,
-     "x": 130.765,
-     "y": 234.925,
-     "rot": false
-    },
-    {
-     "name": "spincast_turn_pulley",
-     "copy": 1,
-     "x": 168.765,
-     "y": 234.925,
+     "x": 5.325,
+     "y": 16.575,
      "rot": false
     }
    ],
    "objects": [
-    "drum_index_block",
-    "drum_index_lever",
-    "frame_deck_1",
-    "launch_pulley_bottom",
-    "launch_pulley_top",
-    "spincast_turn_pulley"
+    "frame_deck_1"
    ],
-   "build_items": 6,
+   "build_items": 1,
    "solo": false,
-   "mass_g": 364.3,
-   "time_h": 9.12
+   "mass_g": 353.6,
+   "time_h": 8.86
   },
   {
    "file": "plate_2_PLA.3mf",
@@ -1344,26 +1396,26 @@
     {
      "name": "launch_carriage",
      "copy": 1,
-     "x": 8.88,
+     "x": 6.88,
      "y": 7.875,
      "rot": false
     },
     {
-     "name": "launch_gear_washer",
+     "name": "launch_drive_washer",
      "copy": 1,
-     "x": 219.12,
+     "x": 217.12,
      "y": 7.875,
      "rot": false
     }
    ],
    "objects": [
     "launch_carriage",
-    "launch_gear_washer"
+    "launch_drive_washer"
    ],
    "build_items": 2,
    "solo": false,
-   "mass_g": 60.4,
-   "time_h": 1.8
+   "mass_g": 59.8,
+   "time_h": 1.79
   },
   {
    "file": "plate_3_PLA.3mf",
@@ -1400,84 +1452,116 @@
    "material": "PLA",
    "items": [
     {
+     "name": "drum_index_lever",
+     "copy": 1,
+     "x": 138.325,
+     "y": 237.575,
+     "rot": true
+    },
+    {
+     "name": "drum_shear_pin",
+     "copy": 1,
+     "x": 190.825,
+     "y": 237.575,
+     "rot": true
+    },
+    {
+     "name": "drum_shear_pin",
+     "copy": 2,
+     "x": 200.825,
+     "y": 237.575,
+     "rot": true
+    },
+    {
+     "name": "drum_shear_pin",
+     "copy": 3,
+     "x": 210.825,
+     "y": 237.575,
+     "rot": true
+    },
+    {
+     "name": "drum_shear_pin",
+     "copy": 4,
+     "x": 220.825,
+     "y": 237.575,
+     "rot": true
+    },
+    {
+     "name": "drum_shear_pin",
+     "copy": 5,
+     "x": 230.825,
+     "y": 237.575,
+     "rot": true
+    },
+    {
+     "name": "drum_shear_pin",
+     "copy": 6,
+     "x": 240.825,
+     "y": 237.575,
+     "rot": true
+    },
+    {
      "name": "frame_deck_2",
      "copy": 1,
-     "x": 5.06,
+     "x": 5.325,
      "y": 5.225,
-     "rot": false
-    },
-    {
-     "name": "frame_ebay_esp_clamp",
-     "copy": 1,
-     "x": 138.06,
-     "y": 241.565,
-     "rot": false
-    },
-    {
-     "name": "launch_muzzle_roller",
-     "copy": 1,
-     "x": 232.96,
-     "y": 236.525,
      "rot": false
     },
     {
      "name": "launch_muzzle_washer_l",
      "copy": 1,
-     "x": 5.06,
+     "x": 5.325,
      "y": 244.575,
      "rot": false
     },
     {
      "name": "launch_muzzle_washer_r",
      "copy": 1,
-     "x": 16.26,
+     "x": 16.525,
      "y": 244.575,
      "rot": false
     },
     {
      "name": "launch_rail_front",
      "copy": 1,
-     "x": 5.06,
+     "x": 5.325,
      "y": 108.075,
      "rot": true
     },
     {
-     "name": "launch_strut",
+     "name": "launch_seat_clip",
      "copy": 1,
-     "x": 138.06,
-     "y": 108.075,
+     "x": 27.725,
+     "y": 244.575,
      "rot": false
     },
     {
-     "name": "launch_sw_seated",
+     "name": "spincast_frame",
      "copy": 1,
-     "x": 186.46,
-     "y": 241.565,
-     "rot": false
-    },
-    {
-     "name": "spincast_bracket",
-     "copy": 1,
-     "x": 218.94,
+     "x": 138.325,
      "y": 108.075,
-     "rot": true
+     "rot": false
     }
    ],
    "objects": [
+    "drum_index_lever",
+    "drum_shear_pin__c1",
+    "drum_shear_pin__c2",
+    "drum_shear_pin__c3",
+    "drum_shear_pin__c4",
+    "drum_shear_pin__c5",
+    "drum_shear_pin__c6",
     "frame_deck_2",
-    "frame_ebay_esp_clamp",
-    "launch_muzzle_roller",
     "launch_muzzle_washer_l",
     "launch_muzzle_washer_r",
     "launch_rail_front",
-    "launch_strut",
-    "launch_sw_seated",
-    "spincast_bracket"
+    "launch_seat_clip",
+    "spincast_frame"
    ],
-   "build_items": 9,
+   "build_items": 13,
    "solo": false,
-   "mass_g": 438.2,
-   "time_h": 11.9
+   "mass_g": 405.0,
+   "time_h": 10.83
   },
   {
    "file": "plate_5_PLA.3mf",
@@ -1485,84 +1569,68 @@
    "material": "PLA",
    "items": [
     {
-     "name": "drum_shear_pin",
-     "copy": 6,
-     "x": 100.0,
-     "y": 182.65,
-     "rot": false
-    },
-    {
      "name": "frame_ebay",
      "copy": 1,
      "x": 100.0,
-     "y": 5.35,
+     "y": 5.25,
      "rot": false
-    },
-    {
-     "name": "launch_carriage_yoke",
-     "copy": 1,
-     "x": 100.0,
-     "y": 134.35,
-     "rot": true
     },
     {
      "name": "launch_end_block",
      "copy": 1,
      "x": 5.0,
-     "y": 5.35,
-     "rot": false
-    },
-    {
-     "name": "launch_rail_rear",
-     "copy": 1,
-     "x": 184.55,
-     "y": 182.65,
+     "y": 5.25,
      "rot": false
     },
     {
      "name": "launch_rail_splice_l",
      "copy": 1,
      "x": 229.0,
-     "y": 5.35,
+     "y": 5.25,
      "rot": false
     },
     {
      "name": "launch_rail_splice_r",
      "copy": 1,
      "x": 229.0,
-     "y": 15.35,
-     "rot": false
-    },
-    {
-     "name": "launch_seat_clip",
-     "copy": 1,
-     "x": 117.11,
-     "y": 182.65,
+     "y": 15.25,
      "rot": false
     },
     {
      "name": "launch_stop_frame_l",
      "copy": 1,
      "x": 5.0,
-     "y": 193.35,
+     "y": 193.25,
+     "rot": false
+    },
+    {
+     "name": "spincast_bracket",
+     "copy": 1,
+     "x": 100.0,
+     "y": 134.25,
+     "rot": false
+    },
+    {
+     "name": "spincast_drag",
+     "copy": 1,
+     "x": 184.55,
+     "y": 190.75,
      "rot": false
     }
    ],
    "objects": [
-    "drum_shear_pin__c6",
     "frame_ebay",
-    "launch_carriage_yoke",
     "launch_end_block",
-    "launch_rail_rear",
     "launch_rail_splice_l",
     "launch_rail_splice_r",
-    "launch_seat_clip",
-    "launch_stop_frame_l"
+    "launch_stop_frame_l",
+    "spincast_bracket",
+    "spincast_drag"
    ],
-   "build_items": 9,
+   "build_items": 7,
    "solo": false,
-   "mass_g": 505.8,
-   "time_h": 13.85
+   "mass_g": 474.7,
+   "time_h": 13.31
   },
   {
    "file": "plate_6_PLA.3mf",
@@ -1570,100 +1638,84 @@
    "material": "PLA",
    "items": [
     {
-     "name": "drum_shear_pin",
+     "name": "drum_index_block",
      "copy": 1,
-     "x": 165.675,
-     "y": 246.0,
-     "rot": false
-    },
-    {
-     "name": "drum_shear_pin",
-     "copy": 2,
-     "x": 182.785,
-     "y": 246.0,
-     "rot": false
-    },
-    {
-     "name": "drum_shear_pin",
-     "copy": 3,
-     "x": 199.895,
-     "y": 246.0,
-     "rot": false
-    },
-    {
-     "name": "drum_shear_pin",
-     "copy": 4,
-     "x": 217.005,
-     "y": 246.0,
-     "rot": false
-    },
-    {
-     "name": "drum_shear_pin",
-     "copy": 5,
-     "x": 234.115,
-     "y": 246.0,
-     "rot": false
+     "x": 139.025,
+     "y": 236.34,
+     "rot": true
     },
     {
      "name": "frame_ebay_lid",
      "copy": 1,
-     "x": 5.765,
-     "y": 5.0,
+     "x": 7.425,
+     "y": 5.35,
      "rot": false
     },
     {
-     "name": "frame_motor_leg",
+     "name": "launch_carriage_yoke",
      "copy": 1,
-     "x": 165.675,
-     "y": 192.0,
+     "x": 7.425,
+     "y": 207.35,
      "rot": true
     },
     {
-     "name": "launch_stop_frame_r",
+     "name": "launch_gear_clip",
      "copy": 1,
-     "x": 5.765,
-     "y": 134.0,
+     "x": 136.425,
+     "y": 5.35,
+     "rot": true
+    },
+    {
+     "name": "launch_gear_washer",
+     "copy": 1,
+     "x": 136.425,
+     "y": 37.51,
      "rot": false
     },
     {
-     "name": "launch_stop_spring_l",
+     "name": "launch_muzzle_roller",
      "copy": 1,
-     "x": 5.765,
-     "y": 192.0,
+     "x": 212.025,
+     "y": 236.34,
      "rot": false
     },
     {
-     "name": "launch_stop_spring_r",
+     "name": "launch_rail_mid",
      "copy": 1,
-     "x": 185.315,
-     "y": 5.0,
+     "x": 172.695,
+     "y": 138.84,
      "rot": true
     },
     {
-     "name": "launch_sw_home",
+     "name": "launch_rail_rear",
      "copy": 1,
-     "x": 241.815,
-     "y": 5.0,
-     "rot": true
+     "x": 7.425,
+     "y": 134.35,
+     "rot": false
+    },
+    {
+     "name": "launch_strut",
+     "copy": 1,
+     "x": 172.695,
+     "y": 5.35,
+     "rot": false
     }
    ],
    "objects": [
-    "drum_shear_pin__c1",
-    "drum_shear_pin__c2",
-    "drum_shear_pin__c3",
-    "drum_shear_pin__c4",
-    "drum_shear_pin__c5",
+    "drum_index_block",
     "frame_ebay_lid",
-    "frame_motor_leg",
-    "launch_stop_frame_r",
-    "launch_stop_spring_l",
-    "launch_stop_spring_r",
-    "launch_sw_home"
+    "launch_carriage_yoke",
+    "launch_gear_clip",
+    "launch_gear_washer",
+    "launch_muzzle_roller",
+    "launch_rail_mid",
+    "launch_rail_rear",
+    "launch_strut"
    ],
-   "build_items": 11,
+   "build_items": 9,
    "solo": false,
-   "mass_g": 386.4,
-   "time_h": 10.92
+   "mass_g": 433.5,
+   "time_h": 11.97
   },
   {
    "file": "plate_7_PLA.3mf",
@@ -1673,66 +1725,90 @@
     {
      "name": "frame_can_stay",
      "copy": 1,
-     "x": 91.085,
-     "y": 132.42,
+     "x": 172.565,
+     "y": 169.66,
      "rot": false
     },
     {
-     "name": "launch_drive_washer",
+     "name": "frame_ebay_esp_clamp",
      "copy": 1,
-     "x": 151.085,
-     "y": 132.42,
-     "rot": false
-    },
-    {
-     "name": "launch_gear_clip",
-     "copy": 1,
-     "x": 151.085,
-     "y": 169.42,
+     "x": 171.565,
+     "y": 67.75,
      "rot": true
     },
     {
-     "name": "launch_rail_mid",
+     "name": "frame_motor_leg",
      "copy": 1,
-     "x": 91.085,
-     "y": 59.42,
+     "x": 98.565,
+     "y": 197.25,
+     "rot": true
+    },
+    {
+     "name": "launch_stop_frame_r",
+     "copy": 1,
+     "x": 5.765,
+     "y": 9.75,
      "rot": false
+    },
+    {
+     "name": "launch_stop_spring_l",
+     "copy": 1,
+     "x": 185.315,
+     "y": 9.75,
+     "rot": true
+    },
+    {
+     "name": "launch_stop_spring_r",
+     "copy": 1,
+     "x": 5.765,
+     "y": 67.75,
+     "rot": false
+    },
+    {
+     "name": "launch_sw_home",
+     "copy": 1,
+     "x": 241.815,
+     "y": 9.75,
+     "rot": true
+    },
+    {
+     "name": "launch_sw_seated",
+     "copy": 1,
+     "x": 171.565,
+     "y": 116.15,
+     "rot": true
     },
     {
      "name": "spincast_cover",
      "copy": 1,
-     "x": 5.415,
-     "y": 59.42,
-     "rot": false
-    },
-    {
-     "name": "spincast_drag",
-     "copy": 1,
-     "x": 188.585,
-     "y": 126.42,
-     "rot": false
+     "x": 5.765,
+     "y": 124.25,
+     "rot": true
     },
     {
      "name": "spincast_spool",
      "copy": 1,
-     "x": 188.585,
-     "y": 59.42,
+     "x": 98.565,
+     "y": 124.25,
      "rot": false
     }
    ],
    "objects": [
     "frame_can_stay",
-    "launch_drive_washer",
-    "launch_gear_clip",
-    "launch_rail_mid",
+    "frame_ebay_esp_clamp",
+    "frame_motor_leg",
+    "launch_stop_frame_r",
+    "launch_stop_spring_l",
+    "launch_stop_spring_r",
+    "launch_sw_home",
+    "launch_sw_seated",
     "spincast_cover",
-    "spincast_drag",
     "spincast_spool"
    ],
-   "build_items": 7,
+   "build_items": 10,
    "solo": false,
-   "mass_g": 296.3,
-   "time_h": 8.56
+   "mass_g": 450.8,
+   "time_h": 12.52
   },
   {
    "file": "plate_8_PPA-CF.3mf",
@@ -1740,44 +1816,52 @@
    "material": "PPA-CF",
    "items": [
     {
-     "name": "drum_shaft",
+     "name": "drum_coupler_hub",
      "copy": 1,
-     "x": 31.0,
-     "y": 204.3,
+     "x": 221.45,
+     "y": 38.1,
      "rot": false
     },
     {
-     "name": "frame_motor_adapter",
+     "name": "drum_shaft",
      "copy": 1,
-     "x": 31.0,
-     "y": 5.3,
+     "x": 5.05,
+     "y": 223.5,
+     "rot": false
+    },
+    {
+     "name": "launch_gear_stub",
+     "copy": 1,
+     "x": 221.45,
+     "y": 7.1,
      "rot": false
     },
     {
      "name": "launch_seat_plunger",
      "copy": 1,
-     "x": 31.0,
-     "y": 234.7,
+     "x": 221.45,
+     "y": 69.1,
      "rot": false
     },
     {
-     "name": "launch_seat_pushrod",
+     "name": "spincast_lane",
      "copy": 1,
-     "x": 65.5,
-     "y": 234.7,
-     "rot": true
+     "x": 5.05,
+     "y": 7.1,
+     "rot": false
     }
    ],
    "objects": [
+    "drum_coupler_hub",
     "drum_shaft",
-    "frame_motor_adapter",
+    "launch_gear_stub",
     "launch_seat_plunger",
-    "launch_seat_pushrod"
+    "spincast_lane"
    ],
-   "build_items": 4,
+   "build_items": 5,
    "solo": false,
-   "mass_g": 350.3,
-   "time_h": 15.72
+   "mass_g": 108.6,
+   "time_h": 5.19
   },
   {
    "file": "plate_9_PPA-CF.3mf",
@@ -1785,84 +1869,28 @@
    "material": "PPA-CF",
    "items": [
     {
-     "name": "drum_coupler",
+     "name": "frame_motor_adapter",
      "copy": 1,
-     "x": 120.98,
-     "y": 16.2,
+     "x": 6.0,
+     "y": 31.0,
      "rot": false
     },
     {
-     "name": "drum_coupler_hub",
+     "name": "spincast_idler",
      "copy": 1,
-     "x": 219.0,
-     "y": 47.2,
-     "rot": false
-    },
-    {
-     "name": "launch_big_gear",
-     "copy": 1,
-     "x": 11.0,
-     "y": 16.2,
-     "rot": false
-    },
-    {
-     "name": "launch_drive_gear",
-     "copy": 1,
-     "x": 120.98,
-     "y": 99.11,
-     "rot": false
-    },
-    {
-     "name": "launch_gear_stub",
-     "copy": 1,
-     "x": 219.0,
-     "y": 16.2,
-     "rot": false
-    },
-    {
-     "name": "launch_sleeve",
-     "copy": 1,
-     "x": 82.0,
-     "y": 173.8,
-     "rot": false
-    },
-    {
-     "name": "spincast_gear",
-     "copy": 1,
-     "x": 151.0,
-     "y": 173.8,
-     "rot": false
-    },
-    {
-     "name": "spincast_pin",
-     "copy": 1,
-     "x": 203.98,
-     "y": 16.2,
-     "rot": false
-    },
-    {
-     "name": "spincast_rotor",
-     "copy": 1,
-     "x": 11.0,
-     "y": 173.8,
+     "x": 205.0,
+     "y": 31.0,
      "rot": false
     }
    ],
    "objects": [
-    "drum_coupler",
-    "drum_coupler_hub",
-    "launch_big_gear",
-    "launch_drive_gear",
-    "launch_gear_stub",
-    "launch_sleeve",
-    "spincast_gear",
-    "spincast_pin",
-    "spincast_rotor"
+    "frame_motor_adapter",
+    "spincast_idler"
    ],
-   "build_items": 9,
+   "build_items": 2,
    "solo": false,
-   "mass_g": 416.4,
-   "time_h": 19.1
+   "mass_g": 314.2,
+   "time_h": 14.08
   },
   {
    "file": "plate_10_PPA-CF.3mf",
@@ -1870,37 +1898,133 @@
    "material": "PPA-CF",
    "items": [
     {
+     "name": "drum_coupler",
+     "copy": 1,
+     "x": 115.99,
+     "y": 16.2,
+     "rot": false
+    },
+    {
      "name": "drum_drive_ring",
      "copy": 1,
-     "x": 97.0,
-     "y": 97.0,
+     "x": 146.01,
+     "y": 173.8,
+     "rot": false
+    },
+    {
+     "name": "launch_big_gear",
+     "copy": 1,
+     "x": 6.01,
+     "y": 16.2,
+     "rot": false
+    },
+    {
+     "name": "launch_drive_gear",
+     "copy": 1,
+     "x": 115.99,
+     "y": 99.11,
+     "rot": false
+    },
+    {
+     "name": "launch_seat_pushrod",
+     "copy": 1,
+     "x": 190.99,
+     "y": 99.11,
+     "rot": false
+    },
+    {
+     "name": "launch_sleeve",
+     "copy": 1,
+     "x": 77.01,
+     "y": 173.8,
+     "rot": false
+    },
+    {
+     "name": "spincast_bevel_a",
+     "copy": 1,
+     "x": 213.01,
+     "y": 72.2,
+     "rot": false
+    },
+    {
+     "name": "spincast_bevel_b",
+     "copy": 1,
+     "x": 213.01,
+     "y": 111.73,
+     "rot": false
+    },
+    {
+     "name": "spincast_cluster",
+     "copy": 1,
+     "x": 6.01,
+     "y": 126.18,
+     "rot": false
+    },
+    {
+     "name": "spincast_gear",
+     "copy": 1,
+     "x": 198.99,
+     "y": 16.2,
+     "rot": false
+    },
+    {
+     "name": "spincast_lane_gear",
+     "copy": 1,
+     "x": 213.01,
+     "y": 151.02,
+     "rot": false
+    },
+    {
+     "name": "spincast_pin",
+     "copy": 1,
+     "x": 198.99,
+     "y": 72.2,
+     "rot": false
+    },
+    {
+     "name": "spincast_rotor",
+     "copy": 1,
+     "x": 6.01,
+     "y": 173.8,
      "rot": false
     }
    ],
    "objects": [
-    "drum_drive_ring"
+    "drum_coupler",
+    "drum_drive_ring",
+    "launch_big_gear",
+    "launch_drive_gear",
+    "launch_seat_pushrod",
+    "launch_sleeve",
+    "spincast_bevel_a",
+    "spincast_bevel_b",
+    "spincast_cluster",
+    "spincast_gear",
+    "spincast_lane_gear",
+    "spincast_pin",
+    "spincast_rotor"
    ],
-   "build_items": 1,
+   "build_items": 13,
    "solo": false,
-   "mass_g": 30.7,
-   "time_h": 1.44
+   "mass_g": 424.4,
+   "time_h": 19.45
   }
  ],
  "errors": [],
  "warnings": [],
  "totals": {
   "PLA": {
-   "mass_g": 2258.7,
-   "filament_m": 757.31,
-   "time_h": 61.51,
-   "count": 46,
+   "mass_g": 2384.7,
+   "filament_m": 799.55,
+   "time_h": 64.64,
+   "count": 44,
    "plates": 7
   },
   "PPA-CF": {
-   "mass_g": 797.4,
-   "filament_m": 265.22,
-   "time_h": 36.26,
-   "count": 14,
+   "mass_g": 847.2,
+   "filament_m": 281.78,
+   "time_h": 38.72,
+   "count": 20,
    "plates": 3
   }
  },

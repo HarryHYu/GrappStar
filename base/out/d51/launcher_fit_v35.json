@@ -7,10 +7,67 @@
  "overlaps_new": {},
  "overlaps_ref": {},
  "overlaps_rope": {
+  "launch_line_a8": [
+   14.4,
+   "re_cock",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0018437500000000329,
+    "dart_return": 0.0018437500000000329
+   }
+  ],
   "launch_line_p": [
-   26.74,
+   29.72,
    "launch_sweep",
    {}
+  ],
+  "launch_line_a7": [
+   14.395,
+   "launch_shot",
+   {
+    "launch_travel": 240.86546738526
+   }
+  ],
+  "launch_line_a6": [
+   14.391,
+   "launch_sweep",
+   {}
+  ],
+  "launch_line_a5": [
+   14.386,
+   "launch_sweep",
+   {}
+  ],
+  "launch_line_a4": [
+   14.381,
+   "launch_shot",
+   {
+    "launch_travel": 240.86546738526
+   }
+  ],
+  "launch_line_a2": [
+   14.372,
+   "launch_sweep",
+   {}
+  ],
+  "launch_line_a3": [
+   14.377,
+   "launch_sweep",
+   {}
+  ],
+  "launch_line_a0": [
+   14.362,
+   "launch_shot",
+   {
+    "launch_travel": 240.86546738526
+   }
+  ],
+  "launch_line_a1": [
+   14.367,
+   "launch_shot",
+   {
+    "launch_travel": 240.86546738526
+   }
   ]
  },
  "rope_checks": {
@@ -40,11 +97,20 @@
  },
  "fails": {},
  "line_model_overlaps": {
-  "rope | launch_line_p": 26.74
+  "rope | launch_line_a8": 14.4,
+  "rope | launch_line_p": 29.72,
+  "rope | launch_line_a7": 14.395,
+  "rope | launch_line_a6": 14.391,
+  "rope | launch_line_a5": 14.386,
+  "rope | launch_line_a4": 14.381,
+  "rope | launch_line_a2": 14.372,
+  "rope | launch_line_a3": 14.377,
+  "rope | launch_line_a0": 14.362,
+  "rope | launch_line_a1": 14.367
  },
  "rest": {
   "dart_vs_carriage_mm3": 0.0,
   "dart_down_0p5_vs_carriage_mm3": 398.348
  },
- "seconds": 95
+ "seconds": 205
 }

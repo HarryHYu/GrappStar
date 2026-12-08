@@ -36,16 +36,21 @@ def geom(n):
     w_line = n["w_dart"] - 0.4                       # tail hole centre height (dart rests 0.4 low on the cradle)
     u_t = n["u_track0"] - 22.6                        # top / bottom pulley u (behind the cocked SW_SEATED body)
     if n.get("d51"):
-        # D51 (D36 positions): the line comes from the spincast reel under the rail, round the back of the BOTTOM pulley,
-        # up behind the rail end and OVER the TOP pulley onto the dart axis
-        top = (u_t, 0.0, w_line - R_PATH)
-        return dict(w_line=w_line, top=top, bottom=(u_t, 0.0, D51_BOTTOM_W), p_top_front=(u_t, 0.0, w_line))
+        # D51 (D51g, in line): the spincast reel sits ON the dart axis behind the rail's rear end; the line leaves its
+        # eye straight along the axis to the pusher. No rail-rear pulley.
+        # the reel axis is the LINE's own axis: parallel to the dart axis through the tail knot (the v35 tie holes sit
+        # 3.5 left and 2.4 low of the dart centre line), so eye, pusher hole and knot are collinear in every carriage
+        # position
+        k = tie(n)["knot"]
+        eye = (n["u_track0"] - D51_EYE_DU, float(k[1]), float(k[2]))
+        return dict(w_line=float(k[2]), y_line=float(k[1]), w_dart_axis=w_line, eye=eye, p_top_front=eye)
     top = (u_t, 0.0, w_line + R_PATH)                # D50: the line runs under the pulley (hold-down)
-    return dict(w_line=w_line, top=top, p_top_front=(u_t, 0.0, w_line))
+    return dict(w_line=w_line, y_line=0.0, top=top, p_top_front=(u_t, 0.0, w_line))
 
 
-D51_BOTTOM_W = 30.0          # D51 bottom pulley centre w (D36)
-D51_BOSS = (2.05, 3.5, 2.4)  # D51 inner-race boss on the -y fork plate: from |y| 2.05 to the plate face 3.5, r 2.4
+D51_EYE_DU = 26.7            # D51: the spincast eye this far behind the rail rear end (the cocked yoke reaches 24.0)
+D51_BLOCK = (12.0, 28.0, 24.0, 58.0)   # D51 reel mount block behind the rear end: depth u, half width y, w 24..58
+D51_SCREWS = ((-10.0, 40.0), (10.0, 40.0), (-10.0, 54.0), (10.0, 54.0))   # (y, w): 4 x M3 x 20 into the reel frame flange
 
 
 def tie(n):
@@ -62,23 +67,16 @@ def tie(n):
 
 
 def rail_add(n):
-    """Solids to union into the rail (fork behind the rear end, lug under the pivot on the right cheek, y -17..-9)."""
+    """Solids to union into the rail: D50 the pulley fork behind the rear end; D51 the reel mount block."""
     g = geom(n)
-    u_t = g["top"][0]
     u0 = n["u_track0"]
     s = []
     if n.get("d51"):
-        # D51 fork: two plates from under the bottom pulley to over the top pulley; the -y plate carries an inner-race boss
-        # at each axle (screw tapped into it), the +y plate a clearance hole for the screw head (no loose washers)
-        wb, wt = g["bottom"][2], g["top"][2]
-        s.append(prim.box(u_t + R_PUL + 1.5, u0 + 0.01, -n["y_wall1"], n["y_wall1"], n["w_floor0"] - 6.0, n["w_floor0"] + 4.0))
-        for sg in (1, -1):
-            y0, y1 = (PUL_W / 2 + 1.0, PUL_W / 2 + 5.0) if sg > 0 else (-PUL_W / 2 - 5.0, -PUL_W / 2 - 1.0)
-            s.append(prim.box(u_t - 10.0, u0 - 1.0, y0, y1, n["w_floor0"] - 6.0, g["w_line"] - 7.0))
-            s.append(prim.box(u_t - 10.0, u_t + R_PUL + 2.0, y0, y1, wb - 9.0, wt + 9.0))
-        for w in (wb, wt):
-            s.append(prim.cylY(D51_BOSS[2], -D51_BOSS[1] - 0.01, -D51_BOSS[0], x=u_t, z=w))
-        return prim.union(s)
+        # D51 reel mount block behind the rear end (under the cocked yoke, w <= 58): the spincast frame flange bolts to its
+        # rear face, 4 x M3 x 20 from its front face inside the channel
+        du, hy, w0, w1 = D51_BLOCK
+        return prim.box(u0 - du, u0 + 0.5, -hy, hy, w0, w1)
+    u_t = g["top"][0]
     # cross plate behind the rear tie, then the fork plates
     s.append(prim.box(u_t + R_PUL + 1.5, u0 + 0.01, -n["y_wall1"], n["y_wall1"], n["w_floor0"] - 6.0, n["w_floor0"] + 4.0))
     for sg in (1, -1):
@@ -93,9 +91,9 @@ def rail_cut(n):
     g = geom(n)
     c = []
     if n.get("d51"):
-        for w in (g["bottom"][2], g["top"][2]):
-            c.append(prim.cylY(1.25, -PUL_W / 2 - 6.0, -D51_BOSS[0] + 0.01, x=g["top"][0], z=w))     # M3 self tap d2.5
-            c.append(prim.cylY(3.3, PUL_W / 2 + 0.5, PUL_W / 2 + 6.0, x=g["top"][0], z=w))          # head hole
+        u0 = n["u_track0"]
+        for (y, w) in D51_SCREWS:
+            c.append(prim.cylX(1.7, u0 - D51_BLOCK[0] - 1.0, u0 + 1.0, y=y, z=w))
         return prim.union(c)
     p = g["top"]
     c.append(prim.cylY(1.7, -PUL_W / 2 - 6.0, PUL_W / 2 + 6.0, x=p[0], z=p[2]))
@@ -148,7 +146,7 @@ def parts_line(n, bed, d51=False):
     g = geom(n)
     out = []
     Ry = tf.Rx(-90)                                  # part +z -> rail +y
-    if d51:
+    if False:
         for nm in ("top", "bottom"):
             p = g[nm]
             ps = pulley_solid()
@@ -189,21 +187,23 @@ def parts_line(n, bed, d51=False):
     ls = L_home - n["stroke"] - 0.05
     for k in range(N_A):
         a0 = g["p_top_front"][0] + k * (L_home - ls) / (N_A - 1)
-        out.append(Part(f"launch_line_a{k}", seg((a0, 0.0, g["w_line"]), (a0 + ls, 0.0, g["w_line"])), "bought",
+        out.append(Part(f"launch_line_a{k}", seg((a0, g["y_line"], g["w_line"]), (a0 + ls, g["y_line"], g["w_line"])), "bought",
                         joint=f"launch_line_a{k}", color="#f0f0f0",
-                        bought_ref="Dyneema braid 1 mm (LINE)", notes="Tether, pusher to top pulley (telescoped in the model)"))
+                        bought_ref="Dyneema braid 1 mm (LINE)",
+                        notes=("Tether, reel eye to the pusher on the dart axis" if d51 else "Tether, pusher to top pulley")
+                        + " (telescoped in the model)"))
     tk = tie(n)
     k = tk["knot"]
-    lp = seg((n["u_c_home"] - 0.01, 0.0, g["w_line"]), k) + prim.place(prim.cyl(tk["knot_r"] - 0.3, 2 * (tk["knot_r"] - 0.3), z=-(tk["knot_r"] - 0.3), seg=16), tf.T(*k))
+    lp = seg((n["u_c_home"] - 0.01, g["y_line"], g["w_line"]), k) + prim.place(prim.cyl(tk["knot_r"] - 0.3, 2 * (tk["knot_r"] - 0.3), z=-(tk["knot_r"] - 0.3), seg=16), tf.T(*k))
     out.append(Part("launch_line_p", lp, "bought", joint="launch_carriage", color="#f0f0f0",
-                    notes="Tether from the v34 tail knot (tied through the two tail holes) straight back through the pusher hole"))
+                    notes="Tether from the tail knot (tied through the two tail holes) straight back through the pusher hole"))
     return out
 
 
 def joints_line(n, d51=False):
     g = geom(n)
     out = []
-    for nm, p, yc in (("top", g["top"], 0.0),) + ((("bottom", g["bottom"], 0.0),) if d51 else ()):
+    for nm, p, yc in ((("top", g["top"], 0.0),) if not d51 else ()):
         out.append(Joint(f"launch_pulley_{nm}", "launch_rail", "rev", (p[0], yc, p[2]), (0, 1, 0)))
     for k in range(N_A):
         out.append(Joint(f"launch_line_a{k}", "launch_rail", "slide", (0, 0, 0), (-1, 0, 0),

@@ -456,7 +456,7 @@ D51 = dict(
     backstop=dict(part="CSK20PP #2 in the big gear hub on a fixed d20 keyed stub", sense="big gear turns forward (cock) only"),
     cock_frac=223.95 / 240.87,           # carriage travel at the cock stop / stroke (release table)
     spring_guard=False,
-    footprint=dict(x=(-80.0, 160.0), y=(-80.0, 236.0)),
+    footprint=dict(x=(-50.0, 165.0), y=(-80.0, 230.0)),
 )
 D51["angles"] = dict(release=D51["shot"]["release_deg"], rest=D51["shot"]["cycle_deg"], cock_stop=D51["shot"]["cock_stop_deg"])
 
@@ -495,7 +495,7 @@ if BUILD == "D51":
     REEL = dict(owner="spincast", spincast=D51["reel"], tow_limit_n=D51["tension"]["tow_limit_n"],
                 tow_limit_max_n=D51["tension"]["tow_limit_max_n"], current_trips_a=D51["trips_a"],
                 rover_mount=REEL.get("rover_mount", "flat deck"))
-    FRAMEWORK = dict(FRAMEWORK, ebay=dict(x=(110.0, 240.0), y=(-70.0, 60.0), note="D51: as D50"))
+    FRAMEWORK = dict(FRAMEWORK, ebay=dict(x=(52.0, 176.0), y=(73.0, 197.0), note="D51: under the rail between the reel bracket and the end block, so the deck is two tiles"))
     SWITCHES = dict(
         SW_HOME=dict(owner="cad-launch", closes="carriage on its front stop", gpio=21,
                      role="cock reference (opening edge), shot done (closed after the 0.5 s rebound window), cock interlock"),

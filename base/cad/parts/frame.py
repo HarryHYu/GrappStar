@@ -897,7 +897,7 @@ def build(P):
                         p.solid = p.solid - yfeat(U.insert_hole(0, 0, 0.0), hx, hz, C["y_out"][s5], -s5)
 
     # ---- gear guards (v1.x)
-    if C["v1"] and C["main"] in lay:
+    if C["v1"] and C["main"] in lay and getattr(P, "BUILD", "") != "D51":      # D51: no gear guards (MVP)
         gparts, gholes, gpins = guards_v1(P, C, info, lay[C["main"]]["origin"])
         parts += gparts
         info["deck_holes"] += gholes
@@ -908,7 +908,7 @@ def build(P):
         info["guard_pins"] = gpins
 
     # ---- rover-side kit (D18): camera mount, RC832 holder, cable anchors
-    if C["v1"]:
+    if C["v1"] and getattr(P, "BUILD", "") != "D51":                          # D51: no rover kit (MVP)
         from . import _frame_kit as KIT
         kparts, kholes = KIT.build(P, C, info)
         parts += kparts

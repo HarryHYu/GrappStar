@@ -16,7 +16,8 @@ MODE="${1:-demo}"
 case "$MODE" in
   demo) ONLY=(--only demo) ;;
   base) ONLY=() ;;
-  *) echo "usage: bash run_all.sh [demo|base] [OUT]"; exit 2 ;;
+  d51) ONLY=(); export GRAPPSTAR_BUILD=D51 ;;     # D51 MVP (params D51 overlay; modules frame, drum, launch, spincast)
+  *) echo "usage: bash run_all.sh [demo|base|d51] [OUT]"; exit 2 ;;
 esac
 OUT="${2:-out/$MODE}"
 PACK="$OUT/pack"

@@ -41,8 +41,13 @@ except ImportError:                                            # pragma: no cove
     AIM = None
 
 
+def _d51(P):
+    """D51 MVP build (params BUILD == "D51"): fixed rail, no aim train, sprag #1 back, big gear backstop."""
+    return getattr(P, "BUILD", "") == "D51"
+
+
 def _aim(fn, P, *a, default=()):
-    f = getattr(AIM, fn, None) if AIM is not None else None
+    f = getattr(AIM, fn, None) if (AIM is not None and not _d51(P)) else None
     return list(f(P, *a)) if f is not None else list(default)
 
 
@@ -133,6 +138,7 @@ def L(P):
     n["u_stop"] = n["u_c_home"] + n["pusher_t"]               # arm front faces at HOME
     n["pad_y"] = (33.0, 41.0)
     n["pad_w"] = (69.0, 77.5)
+    n["d51"] = _d51(P)
     return n
 
 
@@ -252,7 +258,7 @@ def rail_solid(P):
     # cheeks: pivot boss on the sleeve + big gear pin boss; webs run out to the shelf/wall and up to w 45 (review 1)
     for (ya, yb), y_out in ((n["y_chA"], -n["y_wall0"]), (n["y_chB"], n["y_wall0"])):
         boss_p = cyl_y(21.0, ya, yb, 0.0, 0.0)
-        boss_g = cyl_y(14.0, ya, yb, n["cd"], 0.0)
+        boss_g = cyl_y(17.0 if n["d51"] else 14.0, ya, yb, n["cd"], 0.0)       # D51: d20 stub needs the wider boss
         web = prim.union([B(-21, n["cd"], ya, yb, -8, 8), B(-21, 21, ya, yb, 0, 45.0),
                           B(n["cd"] - 14, n["cd"] + 14, ya, yb, 0, 45.0),
                           B(-21, n["cd"] + 14, ya, yb, 18, 45.0),
@@ -293,7 +299,17 @@ def rail_solid(P):
             for wb in FLANGE_W:
                 solid = solid - cyl_u(1.7, usp - 8.0, usp + 8.0, sg * (n["y_wall1"] + 3.0), wb)
     # bores: sleeve journals (d20 + running clearance) and the big gear pin
-    solid = solid - cyl_y(10.0 + 0.2, -30, 30, 0.0, 0.0) - cyl_y(5.0 + 0.2, -30, 30, n["cd"], 0.0)
+    solid = solid - cyl_y(10.0 + 0.2, -30, 30, 0.0, 0.0)
+    if n["d51"]:
+        # D51 big gear stub: cheek A round d20.4 with a slot for the stub's key rib (+u), cheek B a D hole (flat on -u)
+        ya, yb = n["y_chA"]
+        solid = solid - cyl_y(STUB_R + 0.2, ya - 1.0, yb + 0.5, n["cd"], 0.0)
+        solid = solid - B(n["cd"] + 9.0, n["cd"] + RIB_R + 0.5, ya - 1.0, yb + 0.5, -(RIB_W + 0.6) / 2, (RIB_W + 0.6) / 2)
+        ya, yb = n["y_chB"]
+        solid = solid - (cyl_y(STUB_R + 0.2, ya - 0.5, yb + 1.0, n["cd"], 0.0)
+                         ^ B(n["cd"] - STUB_FLAT - 0.2, n["cd"] + 20.0, ya - 1.0, yb + 2.0, -20.0, 20.0))
+    else:
+        solid = solid - cyl_y(5.0 + 0.2, -30, 30, n["cd"], 0.0)
     # slot in both cheek bores so the sleeve's key ribs pass when the sleeve is pushed in (plain bearing otherwise)
     solid = solid - B(-(RIB_W + 0.6) / 2, (RIB_W + 0.6) / 2, -30, 30, -(RIB_R + 0.5), -8.0)
     # anchor pins: vertical holes through post and strap
@@ -591,7 +607,65 @@ def big_gear_solid(P):
             pts.append((rr * math.cos(a), rr * math.sin(a), hz))
             pts.append((rr * math.cos(a), rr * math.sin(a), 0.01))
     g = g + Manifold.hull_points(pts)                                     # cam with 22 deg ramps both ways
+    if _d51(P):
+        return big_gear_backstop(P, g)
     return g - prim.cyl(5.0 + 0.175, 80, z=-40)
+
+
+# D51 backstop: CSK20PP #2 in the big gear hub (outer race keyed to the gear) on a FIXED d20 stub (inner race keyed to
+# the stub, the stub held in rail cheek B by a D flat): the big gear turns forward (cocking, negative angle) only.
+BS_Y = (-8.5, 5.5)            # sprag #2 (rail y): sector layer side of the hub
+BS_HUB_R = 27.0
+STUB_R = 10.0
+STUB_FLAT = 8.5               # D flat (rail -u side) in cheek B
+STUB_HEAD = (-20.0, 3.0, 13.0)    # head: y0, thickness, radius (on the cheek A outer face, y -17)
+
+
+def big_gear_backstop(P, g):
+    """D51 big gear: hub r 27 with the CSK20PP seat (y -8.5..5.5, integral rib in the outer keyway, a lip at y 5.5..6.5
+    against the outer race), then a plain d20 journal on the stub to the full layer face. Gear local z = rail y + 6."""
+    from cad.lib import bearings as BR
+    n = L(P)
+    z0 = -n["y_sec"][0]                                  # local z of rail y 0
+    sp = dict(od=47.0, w=14.0, key=6.0)
+    hub = prim.cyl(BS_HUB_R, n["hub_y"][1] - n["hub_y"][0], z=n["hub_y"][0] + z0)
+    g = g + hub
+    g = g - prim.cyl(sp["od"] / 2 + 0.05, BS_Y[1] - n["hub_y"][0] + 1.0, z=n["hub_y"][0] + z0 - 1.0)
+    g = g + prim.box(sp["od"] / 2 - (BR.CSK20_OKEY_D - 0.2), sp["od"] / 2 + 0.1, -sp["key"] / 2 + 0.1, sp["key"] / 2 - 0.1,
+                     BS_Y[0] + z0, BS_Y[1] + z0)
+    g = g - prim.cyl(16.5, 1.0 + 0.01, z=BS_Y[1] + z0 - 0.005)          # lip: bears on the outer race only (r 16.5..23.5)
+    g = g - prim.cyl(STUB_R + 0.2, 60.0, z=BS_Y[1] + z0)                 # plain journal on the stub
+    return g
+
+
+def gear_stub_solid(P):
+    """D51 fixed stub for the big gear (rail frame, built along +y at u = w = 0): head on cheek A's outer face, d20
+    through cheek A (round + rib slot), the sprag #2 inner race (integral key rib on +u) and the gear journal, D flat
+    in cheek B (anti-rotation: the backstop torque goes into cheek B), C clip groove beyond cheek B."""
+    from cad.lib import bearings as BR
+    n = L(P)
+    y0, t, rh = STUB_HEAD
+    y1 = n["y_chB"][1]
+    s = cyl_y(STUB_R, y0, y1 + 5.0) + cyl_y(rh, y0, y0 + t)
+    s = s + B(9.0, RIB_R, BS_Y[0] + 0.3, BS_Y[1] - 0.3, -RIB_W / 2, RIB_W / 2)       # key rib into the inner keyway
+    s = s - B(-30.0, -STUB_FLAT, n["y_chB"][0] - 1.0, y1 + 6.0, -30.0, 30.0)
+    s = s - prim.place(prim.tube(STUB_R + 1.0, STUB_R - 1.6, 1.6, z=y1 + 0.4), tf.Rx(-90))
+    return s
+
+
+def stub_clip_solid(P):
+    """D51 printed C clip on the stub groove (core d16.8), beyond cheek B."""
+    n = L(P)
+    c = prim.tube(14.5, 8.4 + 0.1, 1.4, z=0.0)
+    c = c - prim.box(0.0, 30.0, -0.84 * 8.4, 0.84 * 8.4, -1, 3)
+    return prim.place(c.translate((0, 0, n["y_chB"][1] + 0.5)), tf.Rx(-90))
+
+
+def stub_washer_solid(P):
+    """D51 spacer washer on the stub between the gear hub (full-layer face) and cheek B."""
+    n = L(P)
+    y0 = n["hub_y"][1] + 0.1
+    return prim.place(prim.tube(14.0, STUB_R + 0.2, (n["y_chB"][0] - 0.1) - y0, z=y0), tf.Rx(-90))
 
 
 def drive_gear_solid(P):
@@ -749,18 +823,19 @@ def dart_solid(P=None):
     """KEDGE v34 folded, dart frame (nose x = 0, tail face x = 152, belly z = -21; pods out to |y| 40.5, z up to 21.3):
     every closed part mesh of kedge/out34 (launch_dart_v34_solid.npz, built by launch_dartmesh.py) plus the hull and
     nose as solids (R_OUT, NOSE_L, L, NOSE_R0 from launch_dart_v34.json)."""
-    if "s" in _DART:
-        return _DART["s"]
+    ver = "v35" if _d51(P) else "v34"                      # D51: KEDGE v35 (kedge/out35, READY)
+    if ver in _DART:
+        return _DART[ver]
     import json
     from manifold3d import Manifold, Mesh
-    d = np.load(os.path.join(_HERE, "launch_dart_v34_solid.npz"))
-    J = json.load(open(os.path.join(_HERE, "launch_dart_v34.json")))
+    d = np.load(os.path.join(_HERE, f"launch_dart_{ver}_solid.npz"))
+    J = json.load(open(os.path.join(_HERE, f"launch_dart_{ver}.json")))
     U = Manifold(Mesh(vert_properties=np.asarray(d["v"], np.float32), tri_verts=np.asarray(d["f"], np.uint32)))
     U = U.simplify(0.2)                    # audit speed, shape within 0.2 mm
     hull = prim.cylX(J["R_OUT"], J["NOSE_L"], J["L"])
     nose = prim.place(prim.cyl(J["NOSE_R0"], J["NOSE_L"], r2=J["R_OUT"]), tf.Ry(90))
-    _DART["s"] = U + hull + nose
-    return _DART["s"]
+    _DART[ver] = U + hull + nose
+    return _DART[ver]
 
 
 def dart_tie(P=None):
@@ -979,6 +1054,11 @@ def parts(P):
                       sg * n["y_spring"] + 5.0, PEG_ROD_W[0] - 1.0, PEG_ROD_W[1] + 1.0)      # 0.6 print flat (rear face)
         # printed PPA-CF peg lying on its side (layers along the pin): 40 N at 6 mm on d8 is about 5 MPa; 1.3 g each
         # instead of 7.9 g of steel moving with the carriage (8 mm steel rod also fits the hole if a peg ever breaks)
+        if _d51(P):                                       # D51: 8 mm steel rod (in hand), one printed part fewer
+            out.append(Part(f"launch_yoke_peg_{side}", rod, "steel", joint="launch_carriage", place=tf.T(n["u_c_home"], 0, 0),
+                            color="#8a8f94", bought_ref="8 mm steel rod, 20 long, ends deburred",
+                            notes="Spring peg on the yoke arm: 8 mm steel rod 20 long pressed into the blind d8.1 hole"))
+            continue
         out.append(Part(f"launch_yoke_peg_{side}", rod, "PPA-CF", joint="launch_carriage", place=tf.T(n["u_c_home"], 0, 0),
                         print_tf=best_bed(rod), color="#3a3f45",
                         notes="Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): "
@@ -990,15 +1070,34 @@ def parts(P):
                     place=tf.mul(tf.T(0, n["y_sec"][0], 0), tf.Rx(-90)), print_tf=bed(bg, tf.Rx(180)), color="#3d7cc9",
                     notes=f"Big gear m2.5: sector layer {n['n_present']} of 40 teeth (rack, v10 release teeth) + full 40T "
                           f"layer (drive), SW_GAP cam bump, on the rail pin"))
+    if _d51(P):
+        st = gear_stub_solid(P)
+        out.append(Part("launch_gear_stub", st, "PPA-CF", joint="launch_rail", place=tf.T(n["cd"], 0, 0),
+                        print_tf=best_bed(st), color="#3a3f45",
+                        notes="D51 fixed d20 stub for the big gear: head on the right cheek, key rib in sprag #2's inner race, "
+                              "D flat in the left cheek (takes the backstop torque), C clip groove; prints lying on its flat"))
+        sw_ = stub_washer_solid(P)
+        out.append(Part("launch_gear_washer", sw_, "PLA", joint="launch_rail", place=tf.T(n["cd"], 0, 0),
+                        print_tf=best_bed(sw_), color="#5a5f65", notes="Spacer washer on the stub: big gear hub to the left cheek"))
+        sc_ = stub_clip_solid(P)
+        out.append(Part("launch_gear_clip", sc_, "PLA", joint="launch_rail", place=tf.T(n["cd"], 0, 0),
+                        print_tf=best_bed(sc_), color="#5a5f65", notes="C clip on the stub groove beyond the left cheek"))
+        out.append(Part("launch_backstop", sprag_solid(P), "bought", joint="launch_big_gear",
+                        place=tf.mul(tf.T(0, 0.5 * (BS_Y[0] + BS_Y[1]), 0), tf.Rx(-90)),
+                        color="#777c84", bought_ref="CSK20PP 20x47x14 sprag #2 (backstop)",
+                        notes="Sprag #2 (D51 backstop): outer race keyed in the big gear, inner race on the fixed stub rib: "
+                              "the big gear turns forward only, so backward (reel) turns never de-cock"))
     gw = gear_washer_solid(P)
-    out.append(Part("launch_gear_washer", gw, "PLA", joint="launch_rail", place=tf.mul(tf.T(n["cd"], 0, 0), tf.Rx(-90)),
-                    print_tf=bed(gw), color="#5a5f65", notes="Spacer washer: big gear hub to the left cheek"))
+    if not _d51(P):
+        out.append(Part("launch_gear_washer", gw, "PLA", joint="launch_rail", place=tf.mul(tf.T(n["cd"], 0, 0), tf.Rx(-90)),
+                        print_tf=bed(gw), color="#5a5f65", notes="Spacer washer: big gear hub to the left cheek"))
     gp = gear_pin_solid(P)
-    out.append(Part("launch_gear_pin", gp, "PPA-CF", joint="launch_rail", place=tf.mul(tf.T(n["cd"], 0, 0), tf.Rx(-90)),
-                    print_tf=best_bed(gp), color="#3a3f45", notes="Snap pin d10 for the big gear, C clip; prints lying on its flat"))
-    out.append(Part("launch_gear_clip", clip_solid(P), "PLA", joint="launch_rail",
-                    place=tf.mul(tf.T(n["cd"], 0, 0), tf.Rx(-90)), print_tf=bed(clip_solid(P)), color="#5a5f65",
-                    notes="C clip on the big gear pin groove"))
+    if not _d51(P):
+        out.append(Part("launch_gear_pin", gp, "PPA-CF", joint="launch_rail", place=tf.mul(tf.T(n["cd"], 0, 0), tf.Rx(-90)),
+                        print_tf=best_bed(gp), color="#3a3f45", notes="Snap pin d10 for the big gear, C clip; prints lying on its flat"))
+        out.append(Part("launch_gear_clip", clip_solid(P), "PLA", joint="launch_rail",
+                        place=tf.mul(tf.T(n["cd"], 0, 0), tf.Rx(-90)), print_tf=bed(clip_solid(P)), color="#5a5f65",
+                        notes="C clip on the big gear pin groove"))
     ym = n["y_dc"]
     dg = drive_gear_solid(P)
     out.append(Part("launch_drive_gear", dg, "PPA-CF", joint="launch_drive", place=tf.mul(tf.T(0, ym, 0), tf.Rx(-90)),
@@ -1006,11 +1105,15 @@ def parts(P):
     dw = drive_washer_solid(P)
     out.append(Part("launch_drive_washer", dw, "PLA", joint="launch_drive", place=tf.Rx(-90), print_tf=bed(dw),
                     color="#5a5f65", notes="Spacer washer: drive gear hub to the left cheek"))
-    hb = drive_hub_solid(P)
-    out.append(Part("launch_drive_hub", hb, "PPA-CF", joint="launch_drive", place=tf.mul(tf.T(0, ym, 0), tf.Rx(-90)),
-                    print_tf=bed(hb), color="#3a3f45",
-                    notes="Show build: printed fixed hub in place of sprag #1 (20 x 47 x 14), keyed to the sleeve rib "
-                          "and the drive gear rib, so the hand crank cocks in both senses"))
+    if _d51(P):                                           # D51: sprag #1 back (as D50)
+        out.append(Part("launch_sprag", sprag_solid(P), "bought", joint="launch_drive", place=tf.mul(tf.T(0, ym, 0), tf.Rx(-90)),
+                        color="#777c84", bought_ref="CSK20PP 20x47x14 sprag #1", notes="Sprag #1: forward wiper cocks and fires"))
+    else:
+        hb = drive_hub_solid(P)
+        out.append(Part("launch_drive_hub", hb, "PPA-CF", joint="launch_drive", place=tf.mul(tf.T(0, ym, 0), tf.Rx(-90)),
+                        print_tf=bed(hb), color="#3a3f45",
+                        notes="Show build: printed fixed hub in place of sprag #1 (20 x 47 x 14), keyed to the sleeve rib "
+                              "and the drive gear rib, so the hand crank cocks in both senses"))
     sl = sleeve_solid(P)
     out.append(Part("launch_sleeve", sl, "PPA-CF", joint="launch_sleeve",
                     place=tf.mul(tf.T(0, n["y_flange"] - n["Y0"], 0), tf.Rx(-90)), print_tf=bed(sl, tf.Rx(180)), color="#3a3f45",
@@ -1041,7 +1144,7 @@ def parts(P):
         out.append(Part(f"launch_rail_splice_{side}", sp, "PLA", joint="launch_rail", place=tf.I4, print_tf=bed(sp),
                         color="#8796a5", notes="Top splice strap over the front rail joint (4 x M3 x 10 self tap)"))
     out += ST.stop_parts(P, n)
-    out += MZ.muzzle_parts(P, n, bed) + GD.guard_parts(P, n)
+    out += MZ.muzzle_parts(P, n, bed) + ([] if _d51(P) else GD.guard_parts(P, n))
     # generic contact switch: SW_GAP
     for nm, f in switch_frames(P).items():
         bod = SW.body(f["z_s"], f["screw"], f["x0"], width=f["width"], top=f["top"])
@@ -1079,12 +1182,12 @@ def parts(P):
     cl = seat_clip_solid(P)
     out.append(Part("launch_seat_clip", cl, "PLA", joint="launch_carriage", place=tf.T(n["u_c_home"], 0, 0),
                     print_tf=best_bed(cl), color="#5a5f65", notes="Head cap on the plunger pin (rests on the yoke block)"))
-    out += LN.parts_line(n, bed)
+    out += LN.parts_line(n, bed, d51=_d51(P))
     out.append(Part("launch_dart", dart_solid(P), "bought", joint="launch_dart_rot",
                     place=tf.mul(tf.T(-(n["u_tail_home"] + 76.0), 0, -n["w_dart"]),
                                  tf.T(n["u_tail_home"] + 152.0, 0, n["w_dart"] - 0.4), tf.Rz(180)),
-                    color="#e8e8e8", bought_ref="KEDGE v34 dart (reference, built separately)",
-                    notes="The KEDGE v34 dart, folded, belly on the cradle, tail on the pusher, tether tied through the two tail holes"))
+                    color="#e8e8e8", bought_ref=f"KEDGE {'v35' if _d51(P) else 'v34'} dart (reference, built separately)",
+                    notes=f"The KEDGE {'v35' if _d51(P) else 'v34'} dart, folded, belly on the cradle, tail on the pusher, tether tied through the two tail holes"))
     out += _aim("parts_aim", P)
     return out
 
@@ -1116,7 +1219,7 @@ def joints(P):
     for i in range(N_SEG):
         out.append(Joint(f"launch_spring_seg_{i}", "launch_rail", "slide", (0, 0, 0), (-1, 0, 0),
                          gear=("launch_carriage", (N_SEG - i - 0.5) / N_SEG, 0.0)))
-    out += LN.joints_line(n)
+    out += LN.joints_line(n, d51=_d51(P))
     out += sw_lever_joints(P)
     out += _aim("joints_aim", P)
     return out
@@ -1320,7 +1423,64 @@ def _lower_progress(S):
     return (min(1.0, max(0.0, (a0 - a) / max(1e-6, a0 - 6.0))), a0)
 
 
+POST_FIRE_D51 = ("flight", "anchor", "tow", "release", "reel_in", "approach")
+
+
+def _kin_d51(P, S):
+    """D51: rail fixed at D51 pitch_deg, no aim train, the sleeve turns with the wiper (drive ring on the shaft hex).
+    The big gear follows the cock (0..cock_frac), the fire phase (gear on to the release on the tooth plateau, then the
+    carriage flies home with the gear in its gap) and re_cock (one turn later: -360 offset, the backstop held it)."""
+    n = L(P)
+    g = K.gears(P)
+    d51 = getattr(P, "D51", None) or {}
+    pitch = float(d51.get("pitch_deg", 34.0))
+    cf = float(d51.get("cock_frac", 0.93))
+    cock = float(np.clip(_f(S, "cock", 0.0), 0.0, 1.0))
+    phase = S.get("phase", "")
+    travel = cock * n["stroke"]
+    rt = release_table(P)
+    xs, ys = -np.asarray(rt["theta"]), np.asarray(rt["travel"])
+
+    def envelope(gd):
+        k = int(np.clip(np.searchsorted(xs, -gd), 1, len(xs) - 1))
+        return float(max(ys[k - 1], ys[k]))
+
+    if S.get("launch_travel") is not None or S.get("launch_gear_deg") is not None:
+        travel = _f(S, "launch_travel", travel)
+        gdeg = _f(S, "launch_gear_deg", gear_angle_for_travel(P, travel))
+    elif phase == "fire":
+        th_c = gear_angle_for_travel(P, cf * n["stroke"])
+        th_r = rt["theta_release"]
+        if cock >= cf / 2:
+            f = (cf - cock) / (cf / 2)
+            gdeg = th_c + f * (th_r - th_c)
+            travel = envelope(gdeg)
+        else:
+            f = 1.0 - cock / (cf / 2)
+            travel = rt["travel_release"] * (1.0 - f)
+            gdeg = th_r - 12.0 * f
+    elif phase in POST_FIRE_D51:
+        gdeg, travel = -360.0, 0.0
+    elif phase == "re_cock":
+        gdeg = -360.0 + gear_angle_for_travel(P, travel)
+    elif bool(_f(S, "fired", 0.0)):
+        gdeg, travel = (gear_release_angle(P), travel) if travel > 0.0 else (-360.0, 0.0)
+    else:
+        gdeg = gear_angle_for_travel(P, travel)
+    drive_rel = -gdeg * g["ratio"]
+    out = {"launch_rail": pitch, "launch_carriage": travel, "launch_big_gear": gdeg,
+           "launch_drive": drive_rel - pitch + _drive_phase(P)}
+    du, dw, dr = dart_offsets(P, S, pitch, travel)
+    out["launch_dart"], out["launch_dart_w"], out["launch_dart_rot"] = du, dw, dr
+    out.update(sw_lever_kin(P, travel))
+    sl = S.get("sleeve_deg", S.get("wiper_deg"))
+    out["launch_sleeve"] = _f(S, "sleeve_deg", _f(S, "wiper_deg", 0.0)) if sl is not None else drive_rel
+    return out
+
+
 def kin(P, S):
+    if _d51(P):
+        return _kin_d51(P, S)
     n = L(P)
     g = K.gears(P)
     t = K.pitch_table(P)
@@ -1502,8 +1662,15 @@ def dart_offsets(P, S, pitch, travel):
 
 
 def allowed(P):
-    return [
-        Allow("launch_drive_hub", "launch_sleeve", "printed hub on the sleeve key rib (show build: no sprag)"),
+    if _d51(P):
+        extra = [Allow("launch_sprag", "launch_sleeve", "sprag #1 inner race on the keyed sleeve"),
+                 Allow("launch_sprag", "launch_drive_gear", "sprag #1 outer race on the drive gear rib", max_vol=2.0),
+                 Allow("launch_backstop", "launch_gear_stub", "sprag #2 inner race on the stub rib (fixed)"),
+                 Allow("launch_backstop", "launch_big_gear", "sprag #2 outer race in the big gear seat (rib in the keyway)", max_vol=2.0),
+                 Allow("launch_gear_clip", "launch_gear_stub", "C clip in the stub groove", max_vol=6.0)]
+    else:
+        extra = [Allow("launch_drive_hub", "launch_sleeve", "printed hub on the sleeve key rib (show build: no sprag)")]
+    return extra + [
         Allow("launch_spring_*_hook_a", "launch_anchor_pin_*", "hook loop round the anchor pin"),
         Allow("launch_anchor_pin_*", "launch_rail_front", "pin in its hole"),
         Allow("launch_spring_*_hook_c", "launch_yoke_peg_*", "hook loop round the arm peg"),
@@ -1514,7 +1681,7 @@ def allowed(P):
         Allow("launch_seat_clip", "launch_seat_plunger", "head cap pressed on the pin"),
         Allow("launch_sw_home_screw", "launch_sw_home", "screw threaded into the lever"),
         Allow("launch_sw_seated_screw", "launch_sw_seated", "screw threaded into the lever"),
-    ] + LN.allowed_line() + ST.stop_allowed() + MZ.muzzle_allowed() + GD.guard_allowed() + _aim("allowed_aim", P)
+    ] + LN.allowed_line() + ST.stop_allowed() + MZ.muzzle_allowed() + ([] if _d51(P) else GD.guard_allowed()) + _aim("allowed_aim", P)
 
 
 def clearances(P):
@@ -1525,6 +1692,20 @@ def clearances(P):
 def audit_states(P):
     n = L(P)
     S = []
+    if _d51(P):
+        pd = float((getattr(P, "D51", None) or {}).get("pitch_deg", 34.0))
+        for c in np.linspace(0.0, 1.0, 21):
+            S.append(dict(cock=float(c), phase="launch_sweep", wiper_deg=0.0))
+        for f in np.linspace(0, 1, 11):
+            for lag in (0.0, 12.0):
+                S.append(dict(launch_travel=n["stroke"] * (1 - f), cock=0.5, launch_gear_deg=gear_release_angle(P) - lag * f,
+                              phase="launch_shot", wiper_deg=0.0))
+        for a in np.linspace(gear_release_angle(P), -360.0, 9):
+            S.append(dict(launch_travel=0.0, launch_gear_deg=float(a), phase="launch_reset", wiper_deg=0.0))
+        for d in np.arange(0.0, 320.0, 20.0):
+            S.append(dict(launch_travel=0.0, launch_dart_fly=float(d), phase="launch_flight", wiper_deg=0.0))
+        S += [dict(st, aim_deg=pd) for st in ST.stop_audit_states(P)]
+        return S
     for p in (6.02, 25.0, 47.0):
         for c in (0.0, 0.5, 1.0):
             S.append(dict(aim_deg=p, cock=c, phase="launch_sweep"))
@@ -1572,8 +1753,9 @@ def checks(P, asm):
 
 def grounded(P):
     """The aim housing stands on the deck; everything else must connect to it (or to other subsystems' grounded
-    parts) through contacts: rail cheeks on the sleeve, sleeve in the housing bushing, conrod to the crank."""
-    return ["launch_aim_housing"]
+    parts) through contacts: rail cheeks on the sleeve, sleeve in the housing bushing, conrod to the crank.
+    D51: the end block (spincast module) is the ground; the launcher has none of its own."""
+    return [] if _d51(P) else ["launch_aim_housing"]
 
 
 def GD_PART_NAMES(P):
@@ -1811,11 +1993,75 @@ def pulley_bend_deg(P, S=None):
     return 270.0 - _pulley_wrap(P, S or {})[2]
 
 
+def _cw_tangent(c, r, q):
+    """Tangent angle (deg) on circle (c, r) for a line coming from point q and then wrapping CLOCKWISE (rail u right,
+    w up): the travel direction q -> T equals the CW tangent (sin a, -cos a) at T."""
+    dx, dz = q[0] - c[0], q[1] - c[1]
+    d = math.hypot(dx, dz)
+    base = math.degrees(math.atan2(dz, dx))
+    b = math.degrees(math.acos(min(1.0, r / d)))
+    best = None
+    for a in (base + b, base - b):
+        t = math.radians(a)
+        tx, tz = c[0] + r * math.cos(t), c[1] + r * math.sin(t)
+        tr = math.atan2(tz - q[1], tx - q[0])
+        cw = math.atan2(-math.cos(t), math.sin(t))
+        err = abs(math.atan2(math.sin(tr - cw), math.cos(tr - cw)))
+        if best is None or err < best[0]:
+            best = (err, a % 360.0)
+    return best[1]
+
+
+def _arc(c, r, a0, a1, step=8.0):
+    k = max(2, int(abs(a1 - a0) / step) + 2)
+    return [(c[0] + r * math.cos(math.radians(a)), 0.0, c[1] + r * math.sin(math.radians(a))) for a in np.linspace(a0, a1, k)]
+
+
+def _line_path_d51(P, S):
+    """D51 tether, WORLD frame spans: spincast spool -> eye -> turn pulley (spincast.line_head) -> under the rail ->
+    round the back of the bottom pulley (CW) -> up -> over the top pulley (CW) -> forward on the dart axis -> pusher
+    -> dart tail (over the lip roller when the dart is ahead and below)."""
+    import spincast as SC
+    n = L(P)
+    v = kin(P, S)
+    pitch, travel = v["launch_rail"], v["launch_carriage"]
+    g = LN.geom(n)
+    W = _rail_to_world(P, pitch)
+    spans, t2 = SC.line_head(P, S)
+    q = tf.apply(tf.inv(W), np.array([t2]))[0]
+    cb, ct = (g["bottom"][0], g["bottom"][2]), (g["top"][0], g["top"][2])
+    a_b = _cw_tangent(cb, LN.R_PATH, (q[0], q[2]))
+    if a_b < 180.0:
+        a_b += 360.0
+    pts = [(q[0], 0.0, q[2])] + _arc(cb, LN.R_PATH, a_b, 180.0) + _arc(ct, LN.R_PATH, 180.0, 90.0)
+    pusher = (n["u_c_home"] - travel, 0.0, g["w_line"])
+    tail_seat = np.array(LN.tie(n)["knot"]) - np.array((travel, 0.0, 0.0))
+    du, dw = v.get("launch_dart", 0.0), v.get("launch_dart_w", 0.0)
+    tail = tail_seat + np.array((du, 0.0, dw))
+    tip = [pusher]
+    allowed_tip = {"launch_carriage", "launch_dart", "launch_line_p"}
+    ur, wr = MZ.U_R + n["u_c_home"] - travel, MZ.W_R
+    if tail[0] > ur + LN.R_PATH:
+        f = (ur - pusher[0]) / (tail[0] - pusher[0])
+        if pusher[2] + f * (tail[2] - pusher[2]) < wr + LN.R_PATH + 1.5:
+            a_d = min(90.0, _tangent_angle((ur, wr), LN.R_PATH, (tail[0], tail[2]), 1.0))
+            tip += [(ur + LN.R_PATH * math.cos(math.radians(a)), 0.0, wr + LN.R_PATH * math.sin(math.radians(a)))
+                    for a in np.linspace(90.0, a_d, 4)]
+            allowed_tip.add("launch_muzzle_roller")
+    tip.append(tuple(tail))
+    spans += [(tf.apply(W, np.array(pts + [pusher])), {"launch_pulley_top", "launch_pulley_bottom", "launch_rail_rear",
+                                                        "spincast_turn_pulley", "spincast_cover"}),
+              (tf.apply(W, np.array(tip)), allowed_tip)]
+    return spans
+
+
 def line_path(P, S=None):
     """Tether centre polyline on the launcher, WORLD frame, as [(points N x 3, allowed part names)] spans:
     round the rail-rear pulley from line_entry (D50: under it) -> forward along the axis to the pusher -> dart tail
     (on the sled, in flight or coming home). Continues cad-reel's path from line_entry(P, S)."""
     S = S or {}
+    if _d51(P):
+        return _line_path_d51(P, S)
     n = L(P)
     v = kin(P, S)
     pitch, travel = v["launch_rail"], v["launch_carriage"]

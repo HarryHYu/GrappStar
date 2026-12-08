@@ -105,6 +105,9 @@ def _hub_on_wiper(g, P):
 
 def G(P=None):
     g = dict(GEOM)
+    g["d51"] = getattr(P, "BUILD", "") == "D51"
+    if g["d51"]:
+        g["hex_s"] = (GEOM["hex_s"][0], 110.5)      # D51: the hex runs on through the drive ring (y 100.5..111)
     d = getattr(P, "DRUM", None) if P is not None else None
     if isinstance(d, dict):
         if isinstance(d.get("geom"), dict):
@@ -390,7 +393,7 @@ SHOW_SPIG_END = 255.0     # show build: the d12 spigot runs on past the aim hous
 
 def main_shaft(g):
     h0, h1 = g["hex_s"]
-    e = max(g["spig_end"], SHOW_SPIG_END)
+    e = g["spig_end"] if g.get("d51") else max(g["spig_end"], SHOW_SPIG_END)
     sh = prim.union([hexprism(g["hex_af"], h0, h1), cyl(g["spig_d"] / 2, h1 - 0.5, e)])
     sh = sh - cyl(4.8, h0 - 1, h0 + 5.0)                                # room for the wiper shaft thread end (to s 32)
     sh = sh - prim.box(g["spig_d"] / 2 - 1.0, 20, -20, 20, g["cap_s"][0] - 0.5, e + 1)      # flat for the cap screw
@@ -1032,7 +1035,9 @@ def parts(P):
     add("drum_shear_pin", shear_pin(g), "PLA", "drum_main", R=tf.Ry(180), color="sw", qty=6,
         infill=1.0, notes="Torque limiter shear pin d4 (about 5 N m), prints lying; print 6, 5 are spares")
     add("drum_shaft", main_shaft(g), "PPA-CF", "drum_main", R=tf.Rx(90) @ tf.Ry(90), color="ppa",
-        infill=1.0, notes="Main shaft: hex 22 AF, d12 spigot through the launch sleeve and on to the hand crank (show build); prints on a hex flat (support under the spigot)")
+        infill=1.0, notes=("Main shaft: hex 22 AF through the D51 drive ring, d12 spigot through the launch sleeve, end cap; "
+                           "prints on a hex flat (support under the spigot)") if g.get("d51") else
+        "Main shaft: hex 22 AF, d12 spigot through the launch sleeve and on to the hand crank (show build); prints on a hex flat (support under the spigot)")
     add("drum_reel_washer", reel_washer(g), "PPA-CF", "drum_main", color="ppa",
         notes="REEL gear retaining washer on the coupler journal end, 2 x M3 x 6")
     add("drum_gear_reel", reel_gear(g, c), "PPA-CF", "drum_out_reel", color="gear",
@@ -1079,11 +1084,14 @@ def parts(P):
         add(f"drum_sw_lever_{i}", sw_lever(g, c, i), "PLA", f"drum_sw{i}", color="sw",
             notes=f"Code switch lever {'ABC'[i]}: flexure, round nub, M3 x 6 contact screw")
     add("drum_index_block", index_block(g), "PLA", "drum_base", color="pla",
-        notes="SW_INDEX block: 2 x M3 x 12 through the idler post 2 strut, M3 nut contact")
+        notes=("SW_INDEX block: 2 x M3 x 12 through the D51 reel bracket bosses, tapped into the block, M3 nut contact")
+        if g.get("d51") else "SW_INDEX block: 2 x M3 x 12 through the idler post 2 strut, M3 nut contact")
     add("drum_index_lever", idx_lever(g), "PLA", "drum_idx", color="sw",
         notes="SW_INDEX lever on the 6-bump coupler cam (D12 fallback encoder)")
     add("drum_magnet_cap", magnet_holder(g), "PLA", "drum_main", R=tf.Rx(180), color="pla",
-        notes="AS5600 magnet cap on the spigot end (6 x 2.5 diametric or edge-on disc), M3 x 6 onto the flat")
+        notes=("Spigot end cap (the D50 magnet cap, no magnet in D51): holds the main shaft endwise against the sleeve end, "
+               "M3 x 6 onto the flat") if g.get("d51") else
+        "AS5600 magnet cap on the spigot end (6 x 2.5 diametric or edge-on disc), M3 x 6 onto the flat")
     add("drum_hand_lever", lever_hand(g), "PLA", "drum_drum", color="pla",
         notes="Hand lever on the drum hex boss (fallback: swing the N20 out first)")
     return out

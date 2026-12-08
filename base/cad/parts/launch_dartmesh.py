@@ -46,6 +46,7 @@ def posed(out, deg=0.0):
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else SRC
+    ver = os.path.basename(os.path.normpath(out)).replace("out", "v")       # D51: out35 -> v35 (default out34 -> v34)
     J, PP, M = posed(out)
     ms, names = [], []
     for n in PP:
@@ -64,16 +65,16 @@ def main():
         names.append(n)
     U = m3.Manifold.batch_boolean(ms, m3.OpType.Add)
     mm = U.to_mesh()
-    np.savez_compressed(os.path.join(HERE, "launch_dart_v34_solid.npz"), v=mm.vert_properties[:, :3].astype(np.float32),
+    np.savez_compressed(os.path.join(HERE, f"launch_dart_{ver}_solid.npz"), v=mm.vert_properties[:, :3].astype(np.float32),
                         f=mm.tri_verts.astype(np.uint32))
     P = J["P"]
     lo, hi = U.bounding_box()[:3], U.bounding_box()[3:]
-    info = dict(source="kedge/out34 parts.json + per-part npz, folded (every joint 0 deg)",
+    info = dict(source=f"kedge/{os.path.basename(os.path.normpath(out))} parts.json + per-part npz, folded (every joint 0 deg)",
                 frame="nose tip x=0, x to the tail, y left, z up, hull axis y=z=0, belly z=-21, tail face x=152",
                 R_OUT=P["R_OUT"], NOSE_L=P["NOSE_L"], L=P["L"], NOSE_R0=P["NOSE_R0"], TIE=P.get("TIE"),
                 bbox_min=[round(float(x), 2) for x in lo], bbox_max=[round(float(x), 2) for x in hi],
                 components=len(ms), parts=names)
-    json.dump(info, open(os.path.join(HERE, "launch_dart_v34.json"), "w"), indent=1)
+    json.dump(info, open(os.path.join(HERE, f"launch_dart_{ver}.json"), "w"), indent=1)
     print(len(ms), "components, volume", round(U.volume()), "bbox", info["bbox_min"], info["bbox_max"])
 
 

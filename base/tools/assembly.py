@@ -29,7 +29,8 @@ if BASE not in sys.path:
 from cad.lib import Part, Joint, Allow, Clearance, prim  # noqa: E402
 from tools.params import load_params  # noqa: E402
 
-SKIP_DEFAULT = {"demo", "sensors"}     # show build (dart-v1): the sensors subsystem (AS5600, SW_GAP, SW_RAIL_LOW) is out
+SKIP_DEFAULT = {"demo", "sensors", "spincast"}     # show build (dart-v1): the sensors subsystem (AS5600, SW_GAP, SW_RAIL_LOW) is out
+D51_NAMES = ["frame", "drum", "launch", "spincast"]   # D51 MVP (params BUILD == "D51"): spincast.drop() removes the D50 parts
 
 
 def subsystem_names():
@@ -134,6 +135,8 @@ class Assembly:
     @classmethod
     def load(cls, P=None, names=None):
         P = P or load_params()
+        if not names and getattr(P, "BUILD", "") == "D51":
+            names = list(D51_NAMES)
         names = names or [n for n in subsystem_names() if n not in SKIP_DEFAULT]
         mods = {}
         for n in names:

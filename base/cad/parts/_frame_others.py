@@ -31,7 +31,11 @@ def load_others(P):
     try:
         from tools.assembly import Assembly, subsystem_names
         mods = {}
-        for n in subsystem_names():
+        names = subsystem_names()
+        if getattr(P, "BUILD", "") == "D51":
+            from tools.assembly import D51_NAMES
+            names = [n for n in D51_NAMES if n != "frame"]
+        for n in names:
             if n in OTHERS_SKIP or n.startswith("frame"):
                 continue
             try:

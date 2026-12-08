@@ -35,8 +35,17 @@ def geom(n):
     """Pulley centres and line points from the launch.L(P) dict."""
     w_line = n["w_dart"] - 0.4                       # tail hole centre height (dart rests 0.4 low on the cradle)
     u_t = n["u_track0"] - 22.6                        # top / bottom pulley u (behind the cocked SW_SEATED body)
+    if n.get("d51"):
+        # D51 (D36 positions): the line comes from the spincast reel under the rail, round the back of the BOTTOM pulley,
+        # up behind the rail end and OVER the TOP pulley onto the dart axis
+        top = (u_t, 0.0, w_line - R_PATH)
+        return dict(w_line=w_line, top=top, bottom=(u_t, 0.0, D51_BOTTOM_W), p_top_front=(u_t, 0.0, w_line))
     top = (u_t, 0.0, w_line + R_PATH)                # D50: the line runs under the pulley (hold-down)
     return dict(w_line=w_line, top=top, p_top_front=(u_t, 0.0, w_line))
+
+
+D51_BOTTOM_W = 30.0          # D51 bottom pulley centre w (D36)
+D51_BOSS = (2.05, 3.5, 2.4)  # D51 inner-race boss on the -y fork plate: from |y| 2.05 to the plate face 3.5, r 2.4
 
 
 def tie(n):
@@ -58,6 +67,18 @@ def rail_add(n):
     u_t = g["top"][0]
     u0 = n["u_track0"]
     s = []
+    if n.get("d51"):
+        # D51 fork: two plates from under the bottom pulley to over the top pulley; the -y plate carries an inner-race boss
+        # at each axle (screw tapped into it), the +y plate a clearance hole for the screw head (no loose washers)
+        wb, wt = g["bottom"][2], g["top"][2]
+        s.append(prim.box(u_t + R_PUL + 1.5, u0 + 0.01, -n["y_wall1"], n["y_wall1"], n["w_floor0"] - 6.0, n["w_floor0"] + 4.0))
+        for sg in (1, -1):
+            y0, y1 = (PUL_W / 2 + 1.0, PUL_W / 2 + 5.0) if sg > 0 else (-PUL_W / 2 - 5.0, -PUL_W / 2 - 1.0)
+            s.append(prim.box(u_t - 10.0, u0 - 1.0, y0, y1, n["w_floor0"] - 6.0, g["w_line"] - 7.0))
+            s.append(prim.box(u_t - 10.0, u_t + R_PUL + 2.0, y0, y1, wb - 9.0, wt + 9.0))
+        for w in (wb, wt):
+            s.append(prim.cylY(D51_BOSS[2], -D51_BOSS[1] - 0.01, -D51_BOSS[0], x=u_t, z=w))
+        return prim.union(s)
     # cross plate behind the rear tie, then the fork plates
     s.append(prim.box(u_t + R_PUL + 1.5, u0 + 0.01, -n["y_wall1"], n["y_wall1"], n["w_floor0"] - 6.0, n["w_floor0"] + 4.0))
     for sg in (1, -1):
@@ -71,6 +92,11 @@ def rail_add(n):
 def rail_cut(n):
     g = geom(n)
     c = []
+    if n.get("d51"):
+        for w in (g["bottom"][2], g["top"][2]):
+            c.append(prim.cylY(1.25, -PUL_W / 2 - 6.0, -D51_BOSS[0] + 0.01, x=g["top"][0], z=w))     # M3 self tap d2.5
+            c.append(prim.cylY(3.3, PUL_W / 2 + 0.5, PUL_W / 2 + 6.0, x=g["top"][0], z=w))          # head hole
+        return prim.union(c)
     p = g["top"]
     c.append(prim.cylY(1.7, -PUL_W / 2 - 6.0, PUL_W / 2 + 6.0, x=p[0], z=p[2]))
     return prim.union(c)
@@ -118,11 +144,24 @@ def seg(p0, p1, r=LINE_D / 2):
     return prim.place(c, tf.mul(tf.T(*p0), M))
 
 
-def parts_line(n, bed):
+def parts_line(n, bed, d51=False):
     g = geom(n)
     out = []
     Ry = tf.Rx(-90)                                  # part +z -> rail +y
-    for nm, p, yc in (("top", g["top"], 0.0),):
+    if d51:
+        for nm in ("top", "bottom"):
+            p = g[nm]
+            ps = pulley_solid()
+            out.append(Part(f"launch_pulley_{nm}", ps, "PLA", joint=f"launch_pulley_{nm}", place=Ry, print_tf=bed(ps),
+                            color="#e0c060", notes=f"Rail-rear {nm} tether pulley (D51, D36 position: the line runs "
+                                                   f"{'over' if nm == 'top' else 'round the back of'} it), groove r {R_GROOVE:g}, 693ZZ inside"))
+            out.append(Part(f"launch_pulley_{nm}_brg", bearing_solid(), "bought", joint=f"launch_pulley_{nm}", place=Ry,
+                            color="#777c84", bought_ref="693ZZ 3x8x4", notes="Pulley bearing"))
+            ax = tf.mul(tf.T(p[0], PUL_W / 2 - 0.5, p[2]), tf.Rx(90))
+            out.append(Part(f"launch_pulley_{nm}_axle", axle_solid(10.0), "bought", joint="launch_rail", place=ax,
+                            color="#444444", bought_ref="M3x10 SHCS",
+                            notes="Pulley axle: head on the bearing inner race inside the +y plate hole, tapped into the -y plate boss"))
+    for nm, p, yc in ((("top", g["top"], 0.0),) if not d51 else ()):
         Mp = tf.mul(tf.T(p[0], yc, p[2]), Ry)
         ps = pulley_solid()
         out.append(Part(f"launch_pulley_{nm}", ps, "PLA", joint=f"launch_pulley_{nm}", place=Ry, print_tf=bed(ps),
@@ -161,10 +200,10 @@ def parts_line(n, bed):
     return out
 
 
-def joints_line(n):
+def joints_line(n, d51=False):
     g = geom(n)
     out = []
-    for nm, p, yc in (("top", g["top"], 0.0),):
+    for nm, p, yc in (("top", g["top"], 0.0),) + ((("bottom", g["bottom"], 0.0),) if d51 else ()):
         out.append(Joint(f"launch_pulley_{nm}", "launch_rail", "rev", (p[0], yc, p[2]), (0, 1, 0)))
     for k in range(N_A):
         out.append(Joint(f"launch_line_a{k}", "launch_rail", "slide", (0, 0, 0), (-1, 0, 0),

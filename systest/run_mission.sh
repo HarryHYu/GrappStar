@@ -3,8 +3,8 @@
 # simulator, then runs whole missions with the real Jetson code against both, nominal and with faults.
 #
 #   systest/run_mission.sh                 nominal mission only
-#   systest/run_mission.sh all             every scenario (about 1 to 2 min each)
-#   systest/run_mission.sh drum_timeout,power_wrap
+#   systest/run_mission.sh all             every scenario (19, about 1 to 2 min each; batch.sh runs them in parallel)
+#   systest/run_mission.sh stall_cock,power_cock
 #   systest/run_mission.sh --list
 #   SYSTEST_SPEED=1 systest/run_mission.sh  base firmware in real time (default 2x; the dart sim is always real time)
 #

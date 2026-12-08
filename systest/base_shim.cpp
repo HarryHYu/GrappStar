@@ -1,9 +1,10 @@
-// GrappStar system test: the REAL base firmware logic (firmware/base/grappstar_base/base_logic.h, the same header the
-// ESP32 sketch and the host tests compile) running against the firmware tests' plant model (firmware/base/test/sim.h),
-// with the sketch's USB serial replaced by a pseudo-terminal. The Jetson code opens the pty exactly like
-// /dev/ttyACM0, so it speaks contract C1 over a real serial device.
+// GrappStar system test: the REAL D51 base firmware logic (firmware/base/grappstar_base/base_logic.h, the same header
+// the ESP32 sketch and the host tests compile) running against the firmware tests' plant model (firmware/base/test/sim.h:
+// one wiper, the launch train, the spincast reel, the line and the dart), with the sketch's USB serial replaced by a
+// pseudo-terminal. The Jetson code opens the pty exactly like /dev/ttyACM0, so it speaks contract C1 over a real serial
+// device.
 //
-//   base_shim --link PATH --ctl PORT --state DIR [--speed X] [--fresh]
+//   base_shim --link PATH --ctl PORT --state DIR [--speed X] [--fresh] [--hello-delay MS]
 //
 // --link   a symlink to the pty slave is (re)created here; it disappears while the USB is "unplugged"
 // --ctl    TCP port on 127.0.0.1 for the test harness (one command per line, one JSON reply per line):
@@ -49,8 +50,7 @@ static std::deque<std::string> evq;                  // the sketch's event ring
 static uint64_t evDrops = 0, telDrops = 0, linesIn = 0, linesOut = 0;
 static bool nvsPending = false; static gb::Saved nvsBuf; static uint32_t nvsT = 0;
 static uint32_t bootCount = 0;
-static float tabW[200], tabP[200]; static int tabN = 0; static double tabCycle = 3600;
-static int dryTotal = 0; static double peakTension = 0, peakAmps = 0; static bool plantGeomSet = false;
+static int dryTotal = 0, pinTotal = 0; static double peakTension = 0, peakAmps = 0; static bool plantGeomSet = false;
 static FILE* lgf = stdout;
 
 // ------------------------------------------------------------------------------------------------ files
@@ -65,28 +65,29 @@ static void writeFile(const std::string& p, const void* buf, size_t n) {
   fwrite(buf, 1, n, f); fclose(f); rename(tmp.c_str(), p.c_str());
 }
 
-// plant truth that a power cut does not change (the worms self-lock): saved so a killed process can resume
+// plant truth that a power cut does not change (the worm self-locks, the backstop holds the cock): saved so a killed
+// process can resume
 struct Plant {
-  uint32_t magic = 0x504c4e54;
-  double wiperDeg, aimPh, cockPh, drumDeg, lineOut, anchorTautAt, anchorK, seatAtLine, win, slack, toothWiperAcc, lineOutAfterShot;
-  int fired, shots, dogTip;
-  int drumJam, encMissing, searBroken, toothOnTooth, dryFires; double extraLoadNm, vbatOverride, maxSlack, drumJamAbove;
+  uint32_t magic = 0x504c4e35;   // "PLN5" (D51)
+  double wiperDeg, cockPh, pin, slack, lineOut, onSpool, anchorTautAt, anchorK, snagAt, dragN, lineOutAfterShot;
+  double extraLoadNm, vbatOverride, slackAtShot;
+  int fired, shots, dartIn, looseEnd, searBroken, camBroken, dryFires, pinCatches;
 };
 static void savePlant() {
-  Plant p; p.wiperDeg = S.wiperDeg; p.aimPh = S.aimPh; p.cockPh = S.cockPh; p.drumDeg = S.drumDeg; p.lineOut = S.lineOut;
-  p.anchorTautAt = S.anchorTautAt; p.anchorK = S.anchorK; p.seatAtLine = S.seatAtLine; p.win = S.win; p.slack = S.slack;
-  p.toothWiperAcc = S.toothWiperAcc; p.lineOutAfterShot = S.lineOutAfterShot; p.fired = S.fired; p.shots = S.shots; p.dogTip = S.dogTip;
-  p.drumJam = S.drumJam; p.encMissing = S.encMissing; p.searBroken = S.searBroken; p.toothOnTooth = S.toothOnTooth; p.dryFires = dryTotal;
-  p.extraLoadNm = S.extraLoadNm; p.vbatOverride = S.vbatOverride; p.maxSlack = S.maxSlack; p.drumJamAbove = S.drumJamAbove;
+  Plant p; p.wiperDeg = S.wiperDeg; p.cockPh = S.cockPh; p.pin = S.pin; p.slack = S.slack; p.lineOut = S.lineOut;
+  p.onSpool = S.onSpool; p.anchorTautAt = S.anchorTautAt; p.anchorK = S.anchorK; p.snagAt = S.snagAt; p.dragN = S.dragN;
+  p.lineOutAfterShot = S.lineOutAfterShot; p.extraLoadNm = S.extraLoadNm; p.vbatOverride = S.vbatOverride;
+  p.slackAtShot = S.slackAtShot; p.fired = S.fired; p.shots = S.shots; p.dartIn = S.dartIn; p.looseEnd = S.looseEnd;
+  p.searBroken = S.searBroken; p.camBroken = S.camBroken; p.dryFires = dryTotal; p.pinCatches = pinTotal;
   writeFile(sp("plant.bin"), &p, sizeof p);
 }
 static bool loadPlant() {
-  Plant p; if (!readFile(sp("plant.bin"), &p, sizeof p) || p.magic != 0x504c4e54) return false;
-  S.wiperDeg = p.wiperDeg; S.aimPh = p.aimPh; S.cockPh = p.cockPh; S.drumDeg = p.drumDeg; S.lineOut = p.lineOut;
-  S.anchorTautAt = p.anchorTautAt; S.anchorK = p.anchorK; S.seatAtLine = p.seatAtLine; S.win = p.win; S.slack = p.slack;
-  S.toothWiperAcc = p.toothWiperAcc; S.lineOutAfterShot = p.lineOutAfterShot; S.fired = p.fired; S.shots = p.shots; S.dogTip = p.dogTip;
-  S.drumJam = p.drumJam; S.encMissing = p.encMissing; S.searBroken = p.searBroken; S.toothOnTooth = p.toothOnTooth; dryTotal = p.dryFires;
-  S.extraLoadNm = p.extraLoadNm; S.vbatOverride = p.vbatOverride; S.maxSlack = p.maxSlack; S.drumJamAbove = p.drumJamAbove;
+  Plant p; if (!readFile(sp("plant.bin"), &p, sizeof p) || p.magic != 0x504c4e35) return false;
+  S.wiperDeg = p.wiperDeg; S.cockPh = p.cockPh; S.pin = p.pin; S.slack = p.slack; S.lineOut = p.lineOut;
+  S.onSpool = p.onSpool; S.anchorTautAt = p.anchorTautAt; S.anchorK = p.anchorK; S.snagAt = p.snagAt; S.dragN = p.dragN;
+  S.lineOutAfterShot = p.lineOutAfterShot; S.extraLoadNm = p.extraLoadNm; S.vbatOverride = p.vbatOverride;
+  S.slackAtShot = p.slackAtShot; S.fired = p.fired; S.shots = p.shots; S.dartIn = p.dartIn; S.looseEnd = p.looseEnd;
+  S.searBroken = p.searBroken; S.camBroken = p.camBroken; dryTotal = p.dryFires; pinTotal = p.pinCatches;
   return true;
 }
 
@@ -138,10 +139,9 @@ static void drainEvents() {
   while (!evq.empty()) { if (!writeLine(evq.front().c_str(), 20)) break; evq.pop_front(); }
 }
 
-static bool indexCam = false;     // --index-cam: a no-magnet build with SW_INDEX switched on in config.h (D12)
 static bool running = false; static uint32_t setupEnd = 0; static uint32_t helloDelayMs = 2100;
-// power on: the USB port enumerates at once, setup() runs (1.5 s waiting for the host, 0.6 s probing the HX711), then
-// HELLO and the tick task. Lines the host sends meanwhile wait in the CDC buffer (not read until loop() runs).
+// power on: the USB port enumerates at once, setup() runs (about 2 s waiting for the host), then HELLO and the tick
+// task. Lines the host sends meanwhile wait in the CDC buffer (not read until loop() runs).
 static void powerOn() {
   delete B; B = nullptr;
   evq.clear(); nvsPending = false;
@@ -158,22 +158,20 @@ static void finishSetup() {
   B->w.c.ampsPerVolt = (float)S.isAmpsPerVolt;
   gb::Tun tun; bool haveTun = readFile(sp("tun.bin"), &tun, sizeof tun);
   B->restoreTun(haveTun ? &tun : nullptr);
-  if (indexCam) { B->c.swBit[gb::SW_INDEX] = 11; S.c.swBit[gb::SW_INDEX] = 11; }
   if (!plantGeomSet) { S.c = B->c; plantGeomSet = true; }   // the plant's geometry is physical: fixed at the first boot
   B->begin(S.t);
   gb::Saved rec; bool haveRec = readFile(sp("nvs.bin"), &rec, sizeof rec);
   B->restore(haveRec ? &rec : nullptr);
   running = true;
   char hello[200];
-  snprintf(hello, sizeof hello, "{\"evt\":\"HELLO\",\"fw\":\"%s\",\"reset\":\"POWERON\",\"hx711\":%s,\"as5600\":%s,\"pwm\":true}",
-           GB_FW_VERSION, S.hxFitted ? "true" : "false", S.encMissing ? "false" : "true");
+  snprintf(hello, sizeof hello, "{\"evt\":\"HELLO\",\"fw\":\"%s\",\"reset\":\"POWERON\",\"pwm\":true}", GB_FW_VERSION);
   writeLine(hello, 100);
   fprintf(lgf, "[%8u] BOOT #%u (nvs %s, tun %s)\n", (unsigned)S.t, bootCount, haveRec ? "yes" : "no", haveTun ? "yes" : "no");
 }
 static void powerOff() {
   if (!powered) return;
   powered = false; running = false;
-  S.wDir = 0; S.wDuty = 0; S.dDir = 0; S.dDuty = 0; S.drumAwake = false;   // bridges lose their inputs (pull-downs)
+  S.wDir = 0; S.wDuty = 0;                                                 // the bridge loses its inputs (pull-downs)
   nvsPending = false;                                                      // an NVS write in flight is lost
   closePty();
   fprintf(lgf, "[%8u] POWER OFF\n", (unsigned)S.t);
@@ -207,45 +205,18 @@ static void serviceSerial() {
 }
 
 static uint32_t lastPlantSave = 0;
-// Plant additions on top of sim.h (D22): laying a capstan turn draws one capstan circumference of line from the dart
-// side. A free dart gets tugged (line out falls); an anchored dart side only gives what slack it has, then the cup
-// cannot turn (the drum stalls in the wrap sector). A forward wiper with the collar in neither train (tidy) pulls an
-// anchored dart side straight through the free-turning capstan, down to taut.
-// the rail's real pitch: the factory aim table (params) applied to the plant's own aim-train phase. The firmware's
-// aimPhase is defined the same way (aimHomeDeg where SW_RAIL_LOW closes), so a correct firmware reports the same.
-static double pitchTrue() {
-  if (tabN < 2) return NAN;
-  double x = fmod(S.aimPh, tabCycle); if (x < 0) x += tabCycle;
-  if (x <= tabW[0]) return tabP[0];
-  for (int i = 1; i < tabN; i++) if (x <= tabW[i]) { double f = (x - tabW[i - 1]) / (tabW[i] - tabW[i - 1]); return tabP[i - 1] + (tabP[i] - tabP[i - 1]) * f; }
-  return tabP[tabN - 1];
-}
 static double slipN = 0;      // an anchored (or dragging) dart slides toward the base when the line pulls harder than this
-static int wrapBlocks = 0; static double dartTug = 0; static bool wrapDraw = true;
-static void plantExtra(double drumBefore, double wrapsBefore, double wiperBefore) {
-  double dw = S.wrapsExact() - wrapsBefore;
-  if (dw > 1e-9 && wrapDraw) {
-    double need = dw * 2 * M_PI * S.capstanR;
-    if (S.anchorTautAt >= 0) {
-      double avail = S.lineOut - S.anchorTautAt;
-      if (need > avail + 1e-9) { S.drumDeg = drumBefore; wrapBlocks++; }
-      else S.lineOut -= need;
-    } else { S.lineOut = fmax(0.0, S.lineOut - need); dartTug += need; }
-  }
-  if (slipN > 0 && S.anchorTautAt >= 0 && S.tension() > slipN) {
+static void plantExtra() {
+  if (slipN > 0 && !S.dartIn && S.anchorTautAt >= 0 && S.tension() > slipN)
     S.anchorTautAt = fmax(0.0, S.lineOut + slipN / S.anchorK);   // the dart drags or the anchor creeps out
-  }
-  double ad = fabs(S.wiperDeg - wiperBefore);
-  if (S.wDir > 0 && ad > 0 && !S.inLaunch() && !S.inReel() && S.anchorTautAt >= 0 && S.lineOut > S.anchorTautAt)
-    S.lineOut = fmax(S.anchorTautAt, S.lineOut - ad / 360.0 * 0.322);
 }
 
 static void tickOnce() {
-  double drumBefore = S.drumDeg, wrapsBefore = S.wrapsExact(), wiperBefore = S.wiperDeg;
   S.step(5);
-  plantExtra(drumBefore, wrapsBefore, wiperBefore);
+  plantExtra();
   if (powered && !running && (int32_t)(S.t - setupEnd) >= 0) finishSetup();
   if (S.dryFires) { dryTotal += S.dryFires; S.dryFires = 0; }
+  if (S.pinCatches) { pinTotal += S.pinCatches; S.pinCatches = 0; }
   peakTension = fmax(peakTension, S.tension()); peakAmps = fmax(peakAmps, S.amps);
   if (!running) return;
   B->tick(S.t);
@@ -263,45 +234,42 @@ static bool setKnob(const std::string& k, const char* v) {
   else if (k == "lineOutAfterShot") S.lineOutAfterShot = num(v);
   else if (k == "anchorTautAt") S.anchorTautAt = num(v);
   else if (k == "anchorK") S.anchorK = num(v);
-  else if (k == "seatAtLine") S.seatAtLine = num(v);
-  else if (k == "drumJam") S.drumJam = num(v) != 0;
-  else if (k == "drumJamAbove") S.drumJamAbove = num(v);
-  else if (k == "drumDpsTrue") S.drumDpsTrue = num(v);
-  else if (k == "toothOnTooth") S.toothOnTooth = num(v) != 0;
-  else if (k == "toothNeedWiper") S.toothNeedWiper = num(v);
+  else if (k == "snagAt") S.snagAt = num(v);
+  else if (k == "dragN") S.dragN = num(v);
+  else if (k == "looseEnd") S.looseEnd = num(v) != 0;
+  else if (k == "dartIn") S.dartIn = num(v) != 0;
+  else if (k == "slack") S.slack = num(v);
+  else if (k == "onSpool") S.onSpool = num(v);
   else if (k == "extraLoadNm") S.extraLoadNm = num(v);
   else if (k == "cockMaxNm") S.cockMaxNm = num(v);
-  else if (k == "encMissing") S.encMissing = num(v) != 0;
-  else if (k == "encGlitchEvery") S.encGlitchEvery = (int)num(v);
-  else if (k == "magnetWeak") S.magnetWeak = num(v) != 0;
   else if (k == "searBroken") S.searBroken = num(v) != 0;
+  else if (k == "camBroken") S.camBroken = num(v) != 0;
   else if (k == "vbatOverride") S.vbatOverride = num(v);
   else if (k == "swStuckOpen") S.swStuckOpen = (uint16_t)num(v);
   else if (k == "swStuckClosed") S.swStuckClosed = (uint16_t)num(v);
   else if (k == "swChatter") S.swChatter = (uint16_t)num(v);
+  else if (k == "reboundMs") S.reboundMs = (uint32_t)num(v);
+  else if (k == "inertiaMs") S.inertiaMs = num(v);
   else if (k == "slipN") slipN = num(v);
-  else if (k == "drumDeg") S.drumDeg = num(v);              // bench: drum turned by hand (manual lever) before the run
-  else if (k == "wrapDraw") wrapDraw = num(v) != 0;
-  else if (k == "hxFitted") S.hxFitted = num(v) != 0;
   else return false;
   return true;
 }
 static std::string getJson() {
   char b[1400];
-  const char* st = "OFF"; static const char* SN[] = {"IDLE", "MODE", "AIM", "COCK", "FIRE", "WRAP", "UNWRAP", "REEL", "HOLD", "JOG", "DECOCK", "SAFING", "FAULT"};
-  if (running) st = (B->state >= 0 && B->state < 13) ? SN[B->state] : "?";
+  const char* st = "OFF";
+  if (running) st = (B->state >= 0 && B->state < (int)(sizeof gb::STATE_NAME / sizeof gb::STATE_NAME[0])) ? gb::STATE_NAME[B->state] : "?";
   snprintf(b, sizeof b,
-           "{\"t\":%u,\"powered\":%s,\"boots\":%u,\"state\":\"%s\",\"fault\":%d,\"shots\":%d,\"fired\":%s,\"lineOut\":%.3f,"
-           "\"tension\":%.2f,\"seated\":%s,\"drumDeg\":%.2f,\"wiperDeg\":%.1f,\"aimPh\":%.1f,\"cockPh\":%.1f,\"wraps\":%.2f,"
-           "\"inLaunch\":%s,\"inReel\":%s,\"dogTip\":%s,\"anchorTautAt\":%.3f,\"slack\":%.3f,\"maxSlack\":%.3f,\"amps\":%.2f,"
-           "\"wDir\":%d,\"wDuty\":%d,\"dDir\":%d,\"dryFires\":%d,\"evDrops\":%llu,\"linesIn\":%llu,\"linesOut\":%llu,\"evq\":%zu,"
-           "\"pty\":%s,\"saves\":%d,\"kNperA_cal\":%.4f,\"freeA_cal\":%.4f,\"peakTension\":%.2f,\"peakAmps\":%.2f,\"wrapBlocks\":%d,\"dartTug\":%.3f,\"pitchTrue\":%.3f,\"telDrops\":%llu}",
-           (unsigned)S.t, powered ? "true" : "false", bootCount, st, running ? B->fault : -1, S.shots, S.fired ? "true" : "false",
-           S.lineOut, S.tension(), S.seated() ? "true" : "false", S.drumDeg, S.wiperDeg, S.aimPh, S.cockPh, S.wrapsExact(),
-           S.inLaunch() ? "true" : "false", S.inReel() ? "true" : "false", S.dogTip ? "true" : "false", S.anchorTautAt, S.slack,
-           S.maxSlack, S.amps, S.wDir, S.wDuty, S.dDir, dryTotal, (unsigned long long)evDrops, (unsigned long long)linesIn,
-           (unsigned long long)linesOut, evq.size(), masterFd >= 0 ? "true" : "false", S.saves,
-           1.0 / (S.capstanR * S.c.capstanPerWiper) * S.stallNm / (S.stallA - S.freeA), S.freeA + (S.reelFreeNm + 0.3) / S.stallNm * (S.stallA - S.freeA), peakTension, peakAmps, wrapBlocks, dartTug, pitchTrue(), (unsigned long long)telDrops);
+           "{\"t\":%u,\"powered\":%s,\"boots\":%u,\"state\":\"%s\",\"phase\":\"%s\",\"fault\":%d,\"shots\":%d,\"fired\":%s,"
+           "\"lineOut\":%.3f,\"onSpool\":%.3f,\"tension\":%.2f,\"seated\":%s,\"home\":%s,\"dartIn\":%s,\"wiperDeg\":%.1f,"
+           "\"cockPh\":%.1f,\"pin\":%.2f,\"anchorTautAt\":%.3f,\"snagAt\":%.3f,\"slack\":%.3f,\"slackAtShot\":%.3f,"
+           "\"amps\":%.2f,\"wDir\":%d,\"wDuty\":%d,\"dryFires\":%d,\"pinCatches\":%d,\"evDrops\":%llu,\"linesIn\":%llu,"
+           "\"linesOut\":%llu,\"evq\":%zu,\"pty\":%s,\"saves\":%d,\"peakTension\":%.2f,\"peakAmps\":%.2f,\"telDrops\":%llu}",
+           (unsigned)S.t, powered ? "true" : "false", bootCount, st, running ? gb::PHASE_NAME[B->phase] : "OFF",
+           running ? B->fault : -1, S.shots, S.fired ? "true" : "false", S.lineOut, S.onSpool, S.tension(),
+           S.seated() ? "true" : "false", S.carriageHome() ? "true" : "false", S.dartIn ? "true" : "false", S.wiperDeg,
+           S.cockPh, S.pin, S.anchorTautAt, S.snagAt, S.slack, S.slackAtShot, S.amps, S.wDir, S.wDuty, dryTotal, pinTotal,
+           (unsigned long long)evDrops, (unsigned long long)linesIn, (unsigned long long)linesOut, evq.size(),
+           masterFd >= 0 ? "true" : "false", S.saves, peakTension, peakAmps, (unsigned long long)telDrops);
   return b;
 }
 static bool quitReq = false;
@@ -370,18 +338,15 @@ int main(int argc, char** argv) {
     else if (a == "--state" && i + 1 < argc) stateDir = argv[++i];
     else if (a == "--speed" && i + 1 < argc) speed = atof(argv[++i]);
     else if (a == "--fresh") fresh = true;
-    else if (a == "--index-cam") indexCam = true;
     else if (a == "--hello-delay" && i + 1 < argc) helloDelayMs = (uint32_t)atoi(argv[++i]);
-    else { fprintf(stderr, "usage: base_shim --link PATH --ctl PORT --state DIR [--speed X] [--fresh]\n"); return 2; }
+    else { fprintf(stderr, "usage: base_shim --link PATH --ctl PORT --state DIR [--speed X] [--fresh] [--hello-delay MS]\n"); return 2; }
   }
   if (linkPath.empty() || !ctlPort || stateDir.empty()) { fprintf(stderr, "need --link, --ctl, --state\n"); return 2; }
   setvbuf(stdout, nullptr, _IOLBF, 0);
   mkdir(stateDir.c_str(), 0755);
   S = Sim();
-  { gb::Base tmp; tmp.begin(0); S.c = tmp.c; plantGeomSet = true;   // factory geometry (begin loads the aim table)
-    tabN = tmp.aimN < 200 ? tmp.aimN : 200; for (int i = 0; i < tabN; i++) { tabW[i] = tmp.aimW[i]; tabP[i] = tmp.aimP[i]; }
-    tabCycle = tmp.c.aimCycleDeg; }
-  S.lineOut = 0; S.seatAtLine = 0;                     // a new build: dart seated on the launcher
+  { gb::Base tmp; tmp.begin(0); S.c = tmp.c; plantGeomSet = true; }   // factory geometry
+  // a new build: a dart sits in the carriage, the line straight (sim.h defaults)
   if (fresh) { unlink(sp("nvs.bin").c_str()); unlink(sp("tun.bin").c_str()); unlink(sp("plant.bin").c_str()); }
   else if (loadPlant()) fprintf(lgf, "[shim] plant state restored (process restart = power loss)\n");
 

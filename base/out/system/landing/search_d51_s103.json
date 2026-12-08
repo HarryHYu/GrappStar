@@ -1,0 +1,3940 @@
+{
+ "what": "D51 landing search for the system sim: the KEDGE v35 dart launched from the REAL D51 carriage (34 deg fixed, the\nparams muzzle speed, the 0.8 N spincast peel as the flight's payout drag), flown with render/motion's Flight3D\n(kedge/flight34 strip aero in 3D, tip-off, cross-wind), then the kedge/sim_righting v35 job (sim_dump.mjs: landing,\nbounce, righting, pods, drills, tow) started from the flight's end state with the line pulled from the D51 lip roller.",
+ "seed": 103,
+ "n": 96,
+ "v_muzzle": 9.41,
+ "peel_n": 0.8,
+ "rail_deg": 34.0,
+ "wide": 2.0,
+ "need_leg": true,
+ "reel_world": [
+  0.3274,
+  0.0915,
+  0.4208
+ ],
+ "median_final_x": 6.939,
+ "runs": [
+  {
+   "id": 0,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.373,
+    "q0": -1.103,
+    "dth": -6.36,
+    "r0": 1.441,
+    "dpsi": 7.15,
+    "wind_y": -2.379,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0756,
+    "cg": [
+     6.7745,
+     -0.0373,
+     0.088
+    ],
+    "speed": 6.636,
+    "body_pitch_deg": -55.63,
+    "heading_deg": 4.69,
+    "apex_cg_m": 1.653
+   },
+   "righted": true,
+   "rightT": 7.360000000000893,
+   "moves": [
+    "legFlip",
+    "podRoll:L"
+   ],
+   "first_tilt": 173.561624,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.758337,
+    0.036757,
+    0.098924
+   ],
+   "t": 39.141,
+   "qualifies": false
+  },
+  {
+   "id": 1,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.368,
+    "q0": 0.646,
+    "dth": 4.03,
+    "r0": -0.245,
+    "dpsi": -0.37,
+    "wind_y": 1.44,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0784,
+    "cg": [
+     6.7814,
+     0.1662,
+     0.0802
+    ],
+    "speed": 6.642,
+    "body_pitch_deg": -44.09,
+    "heading_deg": 0.95,
+    "apex_cg_m": 1.656
+   },
+   "righted": true,
+   "rightT": 1.339999999999962,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.91356,
+    0.036749,
+    -0.169679
+   ],
+   "t": 30.891,
+   "qualifies": false
+  },
+  {
+   "id": 2,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.398,
+    "q0": 1.839,
+    "dth": -3.81,
+    "r0": -1.553,
+    "dpsi": -4.94,
+    "wind_y": -2.665,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0806,
+    "cg": [
+     6.8057,
+     -0.0799,
+     0.0834
+    ],
+    "speed": 6.652,
+    "body_pitch_deg": -48.73,
+    "heading_deg": -9.4,
+    "apex_cg_m": 1.664
+   },
+   "righted": true,
+   "rightT": 3.9399999999996704,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.395272,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.854949,
+    0.036663,
+    0.061992
+   ],
+   "t": 35.051,
+   "qualifies": false
+  },
+  {
+   "id": 3,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.494,
+    "q0": 0.595,
+    "dth": -6.07,
+    "r0": -1.853,
+    "dpsi": 6.94,
+    "wind_y": -0.774,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.089,
+    "cg": [
+     6.9343,
+     0.0432,
+     0.0864
+    ],
+    "speed": 6.71,
+    "body_pitch_deg": -53.0,
+    "heading_deg": 6.04,
+    "apex_cg_m": 1.687
+   },
+   "righted": true,
+   "rightT": 7.460000000000873,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.401725,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.051976,
+    0.036718,
+    -0.014289
+   ],
+   "t": 38.591,
+   "qualifies": false
+  },
+  {
+   "id": 4,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.352,
+    "q0": -0.374,
+    "dth": -6.74,
+    "r0": -1.714,
+    "dpsi": -9.56,
+    "wind_y": -2.949,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0742,
+    "cg": [
+     6.7424,
+     -0.1033,
+     0.0875
+    ],
+    "speed": 6.623,
+    "body_pitch_deg": -54.9,
+    "heading_deg": -13.28,
+    "apex_cg_m": 1.648
+   },
+   "righted": true,
+   "rightT": 12.08999999999859,
+   "moves": [
+    "legFlip",
+    "podRoll:L"
+   ],
+   "first_tilt": 173.768062,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.860963,
+    0.036703,
+    0.141229
+   ],
+   "t": 44.371,
+   "qualifies": false
+  },
+  {
+   "id": 5,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.434,
+    "q0": -0.68,
+    "dth": -4.87,
+    "r0": -0.163,
+    "dpsi": 2.61,
+    "wind_y": -1.55,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0822,
+    "cg": [
+     6.8598,
+     0.0068,
+     0.087
+    ],
+    "speed": 6.679,
+    "body_pitch_deg": -53.19,
+    "heading_deg": 1.44,
+    "apex_cg_m": 1.669
+   },
+   "righted": true,
+   "rightT": 7.560000000000922,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.380986,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.973742,
+    0.036656,
+    0.016808
+   ],
+   "t": 38.811,
+   "qualifies": false
+  },
+  {
+   "id": 6,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.336,
+    "q0": 0.682,
+    "dth": -4.4,
+    "r0": 1.386,
+    "dpsi": 0.22,
+    "wind_y": 2.896,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0734,
+    "cg": [
+     6.727,
+     0.2768,
+     0.0856
+    ],
+    "speed": 6.617,
+    "body_pitch_deg": -51.54,
+    "heading_deg": 3.84,
+    "apex_cg_m": 1.646
+   },
+   "righted": true,
+   "rightT": 7.140000000000759,
+   "moves": [
+    "podRoll:R",
+    "podRoll:L"
+   ],
+   "first_tilt": 25.050248,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.886621,
+    0.036702,
+    -0.283461
+   ],
+   "t": 35.741,
+   "qualifies": false
+  },
+  {
+   "id": 7,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.346,
+    "q0": -1.496,
+    "dth": -6.83,
+    "r0": 1.907,
+    "dpsi": 3.64,
+    "wind_y": 0.586,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0726,
+    "cg": [
+     6.7433,
+     0.1312,
+     0.0892
+    ],
+    "speed": 6.621,
+    "body_pitch_deg": -56.8,
+    "heading_deg": 1.59,
+    "apex_cg_m": 1.645
+   },
+   "righted": true,
+   "rightT": 12.139999999998539,
+   "moves": [
+    "legFlip",
+    "podRoll:L"
+   ],
+   "first_tilt": 174.175999,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.65947,
+    0.036699,
+    -0.042881
+   ],
+   "t": 44.321,
+   "qualifies": false
+  },
+  {
+   "id": 8,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.378,
+    "q0": -1.396,
+    "dth": -9.61,
+    "r0": 1.207,
+    "dpsi": -0.67,
+    "wind_y": 2.935,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0752,
+    "cg": [
+     6.7761,
+     0.2798,
+     0.0897
+    ],
+    "speed": 6.64,
+    "body_pitch_deg": -58.45,
+    "heading_deg": 2.77,
+    "apex_cg_m": 1.652
+   },
+   "righted": true,
+   "rightT": 8.090000000000767,
+   "moves": [
+    "legFlip",
+    "podRoll:R"
+   ],
+   "first_tilt": 173.76765,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.731164,
+    0.036703,
+    -0.354637
+   ],
+   "t": 42.661,
+   "qualifies": false
+  },
+  {
+   "id": 9,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.313,
+    "q0": 1.417,
+    "dth": -6.71,
+    "r0": 1.949,
+    "dpsi": -6.98,
+    "wind_y": -1.641,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0722,
+    "cg": [
+     6.7036,
+     0.0105,
+     0.0872
+    ],
+    "speed": 6.596,
+    "body_pitch_deg": -53.83,
+    "heading_deg": -8.36,
+    "apex_cg_m": 1.643
+   },
+   "righted": true,
+   "rightT": 3.9799999999997207,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.391525,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.80606,
+    0.036679,
+    -0.035421
+   ],
+   "t": 35.221,
+   "qualifies": false
+  },
+  {
+   "id": 10,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.403,
+    "q0": 0.078,
+    "dth": -6.72,
+    "r0": 0.897,
+    "dpsi": 8.15,
+    "wind_y": -2.528,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0796,
+    "cg": [
+     6.8138,
+     -0.0521,
+     0.0868
+    ],
+    "speed": 6.654,
+    "body_pitch_deg": -53.86,
+    "heading_deg": 6.24,
+    "apex_cg_m": 1.662
+   },
+   "righted": true,
+   "rightT": 3.359999999999718,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.539727,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.906803,
+    0.036643,
+    0.126018
+   ],
+   "t": 35.811,
+   "qualifies": false
+  },
+  {
+   "id": 11,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.345,
+    "q0": 1.069,
+    "dth": -8.8,
+    "r0": 0.716,
+    "dpsi": 4.78,
+    "wind_y": 2.383,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0744,
+    "cg": [
+     6.7422,
+     0.2352,
+     0.0868
+    ],
+    "speed": 6.621,
+    "body_pitch_deg": -53.99,
+    "heading_deg": 7.49,
+    "apex_cg_m": 1.649
+   },
+   "righted": true,
+   "rightT": 3.4599999999997135,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.432109,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.791993,
+    0.036793,
+    -0.199655
+   ],
+   "t": 35.561,
+   "qualifies": false
+  },
+  {
+   "id": 12,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.418,
+    "q0": -0.519,
+    "dth": -8.14,
+    "r0": -0.927,
+    "dpsi": -6.94,
+    "wind_y": 0.09,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0804,
+    "cg": [
+     6.8377,
+     0.0904,
+     0.0884
+    ],
+    "speed": 6.666,
+    "body_pitch_deg": -55.87,
+    "heading_deg": -6.79,
+    "apex_cg_m": 1.665
+   },
+   "righted": true,
+   "rightT": 7.160000000000819,
+   "moves": [
+    "legFlip",
+    "podRoll:R"
+   ],
+   "first_tilt": 173.60444,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.830372,
+    0.036625,
+    -0.091197
+   ],
+   "t": 39.501,
+   "qualifies": false
+  },
+  {
+   "id": 13,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.315,
+    "q0": 1.029,
+    "dth": 9.82,
+    "r0": -1.418,
+    "dpsi": 3.04,
+    "wind_y": 2.367,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0748,
+    "cg": [
+     6.7115,
+     0.2205,
+     0.0768
+    ],
+    "speed": 6.607,
+    "body_pitch_deg": -39.73,
+    "heading_deg": 4.21,
+    "apex_cg_m": 1.644
+   },
+   "righted": true,
+   "rightT": 1.889999999999897,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.85078,
+    0.036728,
+    -0.2219
+   ],
+   "t": 31.511,
+   "qualifies": false
+  },
+  {
+   "id": 14,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.355,
+    "q0": 1.642,
+    "dth": 4.51,
+    "r0": 1.027,
+    "dpsi": -4.9,
+    "wind_y": 1.224,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.078,
+    "cg": [
+     6.7612,
+     0.1587,
+     0.079
+    ],
+    "speed": 6.63,
+    "body_pitch_deg": -42.91,
+    "heading_deg": -3.05,
+    "apex_cg_m": 1.654
+   },
+   "righted": true,
+   "rightT": 1.8099999999999103,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.889979,
+    0.03667,
+    -0.165748
+   ],
+   "t": 31.321,
+   "qualifies": false
+  },
+  {
+   "id": 15,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.469,
+    "q0": 1.587,
+    "dth": 1.3,
+    "r0": -1.606,
+    "dpsi": 2.88,
+    "wind_y": -0.597,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0886,
+    "cg": [
+     6.9064,
+     0.055,
+     0.0813
+    ],
+    "speed": 6.697,
+    "body_pitch_deg": -45.04,
+    "heading_deg": 1.39,
+    "apex_cg_m": 1.683
+   },
+   "righted": true,
+   "rightT": 2.1399999999998744,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.044088,
+    0.036674,
+    -0.051607
+   ],
+   "t": 31.711,
+   "qualifies": false
+  },
+  {
+   "id": 16,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.486,
+    "q0": -0.608,
+    "dth": 2.15,
+    "r0": 0.168,
+    "dpsi": -7.44,
+    "wind_y": 1.389,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0886,
+    "cg": [
+     6.9291,
+     0.1676,
+     0.0828
+    ],
+    "speed": 6.712,
+    "body_pitch_deg": -47.65,
+    "heading_deg": -5.78,
+    "apex_cg_m": 1.684
+   },
+   "righted": true,
+   "rightT": 4.749999999999941,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.339059,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.088846,
+    0.03659,
+    -0.193462
+   ],
+   "t": 33.211,
+   "qualifies": false
+  },
+  {
+   "id": 17,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.401,
+    "q0": 0.117,
+    "dth": -1.41,
+    "r0": -1.884,
+    "dpsi": -7.69,
+    "wind_y": 0.062,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0802,
+    "cg": [
+     6.8179,
+     0.0853,
+     0.0848
+    ],
+    "speed": 6.657,
+    "body_pitch_deg": -50.43,
+    "heading_deg": -6.15,
+    "apex_cg_m": 1.663
+   },
+   "righted": true,
+   "rightT": 7.450000000000849,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.427075,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.920223,
+    0.036693,
+    -0.107664
+   ],
+   "t": 38.691,
+   "qualifies": false
+  },
+  {
+   "id": 18,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.393,
+    "q0": -0.33,
+    "dth": -5.66,
+    "r0": 0.29,
+    "dpsi": -1.17,
+    "wind_y": 0.059,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0784,
+    "cg": [
+     6.8088,
+     0.0949,
+     0.0872
+    ],
+    "speed": 6.654,
+    "body_pitch_deg": -53.41,
+    "heading_deg": -1.43,
+    "apex_cg_m": 1.659
+   },
+   "righted": true,
+   "rightT": 3.9199999999997073,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.346905,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.974545,
+    0.03661,
+    -0.104465
+   ],
+   "t": 32.501,
+   "qualifies": false
+  },
+  {
+   "id": 19,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.433,
+    "q0": 1.909,
+    "dth": 4.34,
+    "r0": 0.48,
+    "dpsi": 3.98,
+    "wind_y": -1.392,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0864,
+    "cg": [
+     6.862,
+     0.02,
+     0.0781
+    ],
+    "speed": 6.676,
+    "body_pitch_deg": -41.32,
+    "heading_deg": 2.49,
+    "apex_cg_m": 1.675
+   },
+   "righted": true,
+   "rightT": 3.9899999999996707,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 34.97234,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.996698,
+    0.036683,
+    -0.013733
+   ],
+   "t": 32.441,
+   "qualifies": false
+  },
+  {
+   "id": 20,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.461,
+    "q0": -0.987,
+    "dth": 3.38,
+    "r0": -1.111,
+    "dpsi": 6.07,
+    "wind_y": -0.904,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.086,
+    "cg": [
+     6.8974,
+     0.04,
+     0.0826
+    ],
+    "speed": 6.697,
+    "body_pitch_deg": -47.59,
+    "heading_deg": 5.62,
+    "apex_cg_m": 1.677
+   },
+   "righted": true,
+   "rightT": 4.369999999999811,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 27.119017,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.055697,
+    0.036625,
+    -0.023002
+   ],
+   "t": 32.961,
+   "qualifies": false
+  },
+  {
+   "id": 21,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.493,
+    "q0": 1.192,
+    "dth": 8.81,
+    "r0": 1.063,
+    "dpsi": -2.73,
+    "wind_y": -1.862,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0924,
+    "cg": [
+     6.9404,
+     -0.0099,
+     0.0762
+    ],
+    "speed": 6.715,
+    "body_pitch_deg": -39.09,
+    "heading_deg": -2.81,
+    "apex_cg_m": 1.69
+   },
+   "righted": true,
+   "rightT": 1.1399999999999797,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.086573,
+    0.036708,
+    0.009133
+   ],
+   "t": 30.771,
+   "qualifies": false
+  },
+  {
+   "id": 22,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.49,
+    "q0": -1.793,
+    "dth": 9.18,
+    "r0": -1.357,
+    "dpsi": 1.86,
+    "wind_y": 0.085,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0888,
+    "cg": [
+     6.9346,
+     0.0908,
+     0.0808
+    ],
+    "speed": 6.716,
+    "body_pitch_deg": -44.74,
+    "heading_deg": 2.54,
+    "apex_cg_m": 1.683
+   },
+   "righted": true,
+   "rightT": 4.859999999999971,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 27.41282,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.074849,
+    0.036697,
+    -0.090548
+   ],
+   "t": 33.321,
+   "qualifies": false
+  },
+  {
+   "id": 23,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.448,
+    "q0": -1.417,
+    "dth": -2.45,
+    "r0": 0.33,
+    "dpsi": 5.97,
+    "wind_y": 0.501,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0834,
+    "cg": [
+     6.8787,
+     0.1192,
+     0.0866
+    ],
+    "speed": 6.688,
+    "body_pitch_deg": -52.63,
+    "heading_deg": 5.9,
+    "apex_cg_m": 1.672
+   },
+   "righted": true,
+   "rightT": 3.319999999999723,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.433488,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.956479,
+    0.036676,
+    -0.076742
+   ],
+   "t": 35.531,
+   "qualifies": false
+  },
+  {
+   "id": 24,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.445,
+    "q0": -0.955,
+    "dth": -1.69,
+    "r0": 0.481,
+    "dpsi": -2.97,
+    "wind_y": 1.77,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0836,
+    "cg": [
+     6.8744,
+     0.1934,
+     0.0855
+    ],
+    "speed": 6.687,
+    "body_pitch_deg": -51.22,
+    "heading_deg": -1.49,
+    "apex_cg_m": 1.672
+   },
+   "righted": true,
+   "rightT": 4.499999999999881,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.318748,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.04089,
+    0.036598,
+    -0.211611
+   ],
+   "t": 33.071,
+   "qualifies": false
+  },
+  {
+   "id": 25,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.48,
+    "q0": -1.945,
+    "dth": -1.32,
+    "r0": -1.094,
+    "dpsi": 2.72,
+    "wind_y": 2.437,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0862,
+    "cg": [
+     6.9172,
+     0.2338,
+     0.0863
+    ],
+    "speed": 6.708,
+    "body_pitch_deg": -52.72,
+    "heading_deg": 4.77,
+    "apex_cg_m": 1.679
+   },
+   "righted": true,
+   "rightT": 3.8699999999996706,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.356426,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.036685,
+    0.03679,
+    -0.23092
+   ],
+   "t": 35.211,
+   "qualifies": false
+  },
+  {
+   "id": 26,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.367,
+    "q0": -0.652,
+    "dth": -1.48,
+    "r0": 0.008,
+    "dpsi": -0.32,
+    "wind_y": -0.038,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0762,
+    "cg": [
+     6.7777,
+     0.0899,
+     0.0851
+    ],
+    "speed": 6.64,
+    "body_pitch_deg": -50.6,
+    "heading_deg": -0.34,
+    "apex_cg_m": 1.652
+   },
+   "righted": true,
+   "rightT": 1.3299999999999532,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.939761,
+    0.036621,
+    -0.088838
+   ],
+   "t": 30.931,
+   "qualifies": false
+  },
+  {
+   "id": 27,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.474,
+    "q0": -0.683,
+    "dth": 0.31,
+    "r0": -1.244,
+    "dpsi": -2.69,
+    "wind_y": -0.227,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.087,
+    "cg": [
+     6.9143,
+     0.0744,
+     0.0841
+    ],
+    "speed": 6.705,
+    "body_pitch_deg": -49.43,
+    "heading_deg": -1.96,
+    "apex_cg_m": 1.68
+   },
+   "righted": true,
+   "rightT": 3.6699999999996993,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.346317,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.073687,
+    0.036584,
+    -0.075285
+   ],
+   "t": 32.101,
+   "qualifies": false
+  },
+  {
+   "id": 28,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.5,
+    "q0": 0.998,
+    "dth": -4.81,
+    "r0": 1.73,
+    "dpsi": 6.09,
+    "wind_y": 2.201,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.09,
+    "cg": [
+     6.9379,
+     0.2354,
+     0.0849
+    ],
+    "speed": 6.714,
+    "body_pitch_deg": -50.13,
+    "heading_deg": 9.94,
+    "apex_cg_m": 1.689
+   },
+   "righted": true,
+   "rightT": 3.999999999999694,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.396772,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.989509,
+    0.03673,
+    -0.213839
+   ],
+   "t": 36.411,
+   "qualifies": false
+  },
+  {
+   "id": 29,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.462,
+    "q0": -1.419,
+    "dth": -3.63,
+    "r0": -1.555,
+    "dpsi": 2.9,
+    "wind_y": 1.648,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0846,
+    "cg": [
+     6.8948,
+     0.1761,
+     0.087
+    ],
+    "speed": 6.695,
+    "body_pitch_deg": -53.82,
+    "heading_deg": 4.72,
+    "apex_cg_m": 1.675
+   },
+   "righted": true,
+   "rightT": 3.1499999999997397,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.567349,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.925969,
+    0.036652,
+    -0.12444
+   ],
+   "t": 35.131,
+   "qualifies": false
+  },
+  {
+   "id": 30,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.36,
+    "q0": 0.185,
+    "dth": -9.06,
+    "r0": -0.245,
+    "dpsi": -9.42,
+    "wind_y": -1.824,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0752,
+    "cg": [
+     6.7622,
+     -0.0132,
+     0.0884
+    ],
+    "speed": 6.63,
+    "body_pitch_deg": -55.53,
+    "heading_deg": -11.29,
+    "apex_cg_m": 1.651
+   },
+   "righted": true,
+   "rightT": 7.260000000000862,
+   "moves": [
+    "legFlip",
+    "podRoll:R"
+   ],
+   "first_tilt": 173.587427,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.761817,
+    0.036748,
+    -0.023191
+   ],
+   "t": 40.011,
+   "qualifies": false
+  },
+  {
+   "id": 31,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.438,
+    "q0": 1.777,
+    "dth": 6.21,
+    "r0": 0.679,
+    "dpsi": -1.85,
+    "wind_y": -2.32,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0872,
+    "cg": [
+     6.869,
+     -0.042,
+     0.0764
+    ],
+    "speed": 6.682,
+    "body_pitch_deg": -39.84,
+    "heading_deg": -3.16,
+    "apex_cg_m": 1.676
+   },
+   "righted": true,
+   "rightT": 1.4699999999999434,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.011875,
+    0.036705,
+    0.049501
+   ],
+   "t": 31.061,
+   "qualifies": false
+  },
+  {
+   "id": 32,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.481,
+    "q0": 0.966,
+    "dth": 3.74,
+    "r0": -1.08,
+    "dpsi": -0.14,
+    "wind_y": -1.179,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0898,
+    "cg": [
+     6.9248,
+     0.0235,
+     0.0791
+    ],
+    "speed": 6.709,
+    "body_pitch_deg": -43.51,
+    "heading_deg": -1.63,
+    "apex_cg_m": 1.685
+   },
+   "righted": true,
+   "rightT": 3.0299999999997764,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.050424,
+    0.036647,
+    -0.01852
+   ],
+   "t": 32.571,
+   "qualifies": false
+  },
+  {
+   "id": 33,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.381,
+    "q0": 0.605,
+    "dth": 3.69,
+    "r0": -0.694,
+    "dpsi": 4.47,
+    "wind_y": -1.742,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0796,
+    "cg": [
+     6.7956,
+     -0.0075,
+     0.08
+    ],
+    "speed": 6.649,
+    "body_pitch_deg": -44.59,
+    "heading_deg": 2.43,
+    "apex_cg_m": 1.659
+   },
+   "righted": true,
+   "rightT": 1.6699999999999258,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.926489,
+    0.036651,
+    0.017807
+   ],
+   "t": 31.221,
+   "qualifies": false
+  },
+  {
+   "id": 34,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.488,
+    "q0": 0.027,
+    "dth": -7.79,
+    "r0": -0.926,
+    "dpsi": -0.29,
+    "wind_y": -1.088,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0878,
+    "cg": [
+     6.9285,
+     0.0299,
+     0.0873
+    ],
+    "speed": 6.709,
+    "body_pitch_deg": -54.07,
+    "heading_deg": -1.28,
+    "apex_cg_m": 1.684
+   },
+   "righted": true,
+   "rightT": 4.289999999999824,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 25.880263,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.088295,
+    0.036694,
+    -0.028139
+   ],
+   "t": 33.051,
+   "qualifies": false
+  },
+  {
+   "id": 35,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.44,
+    "q0": 0.193,
+    "dth": -0.85,
+    "r0": 0.904,
+    "dpsi": -5.36,
+    "wind_y": -1.547,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0844,
+    "cg": [
+     6.8718,
+     0.0102,
+     0.083
+    ],
+    "speed": 6.685,
+    "body_pitch_deg": -48.55,
+    "heading_deg": -6.41,
+    "apex_cg_m": 1.673
+   },
+   "righted": true,
+   "rightT": 3.8499999999996803,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.345573,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.019345,
+    0.036489,
+    -0.010763
+   ],
+   "t": 32.131,
+   "qualifies": false
+  },
+  {
+   "id": 36,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.481,
+    "q0": -0.35,
+    "dth": 8.45,
+    "r0": 1.854,
+    "dpsi": 5.32,
+    "wind_y": -2.718,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0898,
+    "cg": [
+     6.9184,
+     -0.0658,
+     0.0793
+    ],
+    "speed": 6.704,
+    "body_pitch_deg": -43.07,
+    "heading_deg": 3.31,
+    "apex_cg_m": 1.685
+   },
+   "righted": true,
+   "rightT": 5.940000000000322,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 35.87722,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.056292,
+    0.036708,
+    0.087459
+   ],
+   "t": 34.401,
+   "qualifies": false
+  },
+  {
+   "id": 37,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.372,
+    "q0": 1.205,
+    "dth": -6.38,
+    "r0": 1.891,
+    "dpsi": -9.76,
+    "wind_y": 2.235,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0768,
+    "cg": [
+     6.7673,
+     0.2285,
+     0.0869
+    ],
+    "speed": 6.629,
+    "body_pitch_deg": -54.17,
+    "heading_deg": -6.88,
+    "apex_cg_m": 1.656
+   },
+   "righted": true,
+   "rightT": 4.479999999999918,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.401086,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.759174,
+    0.036782,
+    -0.2887
+   ],
+   "t": 37.171,
+   "qualifies": false
+  },
+  {
+   "id": 38,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.372,
+    "q0": -0.018,
+    "dth": 0.19,
+    "r0": -1.771,
+    "dpsi": 2.69,
+    "wind_y": 0.554,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0774,
+    "cg": [
+     6.7835,
+     0.1134,
+     0.0842
+    ],
+    "speed": 6.641,
+    "body_pitch_deg": -49.14,
+    "heading_deg": 4.68,
+    "apex_cg_m": 1.655
+   },
+   "righted": true,
+   "rightT": 1.4599999999999433,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.940033,
+    0.036691,
+    -0.100306
+   ],
+   "t": 31.031,
+   "qualifies": false
+  },
+  {
+   "id": 39,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.491,
+    "q0": -0.579,
+    "dth": 9.55,
+    "r0": -1.807,
+    "dpsi": 9.53,
+    "wind_y": 2.678,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0902,
+    "cg": [
+     6.934,
+     0.2496,
+     0.0784
+    ],
+    "speed": 6.714,
+    "body_pitch_deg": -42.39,
+    "heading_deg": 9.25,
+    "apex_cg_m": 1.686
+   },
+   "righted": true,
+   "rightT": 3.999999999999674,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 27.166146,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.064473,
+    0.03673,
+    -0.252505
+   ],
+   "t": 32.441,
+   "qualifies": false
+  },
+  {
+   "id": 40,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.407,
+    "q0": 1.718,
+    "dth": -4.39,
+    "r0": -0.227,
+    "dpsi": -4.36,
+    "wind_y": 2.602,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.082,
+    "cg": [
+     6.8228,
+     0.2456,
+     0.083
+    ],
+    "speed": 6.659,
+    "body_pitch_deg": -48.66,
+    "heading_deg": -1.57,
+    "apex_cg_m": 1.667
+   },
+   "righted": true,
+   "rightT": 4.359999999999811,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 34.626017,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.973022,
+    0.036648,
+    -0.25897
+   ],
+   "t": 32.861,
+   "qualifies": false
+  },
+  {
+   "id": 41,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.344,
+    "q0": -1.682,
+    "dth": -9.73,
+    "r0": 0.337,
+    "dpsi": 5.15,
+    "wind_y": -0.531,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0718,
+    "cg": [
+     6.7411,
+     0.0692,
+     0.0896
+    ],
+    "speed": 6.621,
+    "body_pitch_deg": -58.77,
+    "heading_deg": 4.69,
+    "apex_cg_m": 1.643
+   },
+   "righted": true,
+   "rightT": 7.270000000000873,
+   "moves": [
+    "legFlip",
+    "podRoll:L"
+   ],
+   "first_tilt": 173.625387,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.808965,
+    0.036649,
+    -0.127118
+   ],
+   "t": 39.871,
+   "qualifies": false
+  },
+  {
+   "id": 42,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.342,
+    "q0": 1.607,
+    "dth": 8.83,
+    "r0": -1.699,
+    "dpsi": -7.86,
+    "wind_y": 0.853,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0778,
+    "cg": [
+     6.7437,
+     0.13,
+     0.0774
+    ],
+    "speed": 6.618,
+    "body_pitch_deg": -40.6,
+    "heading_deg": -6.43,
+    "apex_cg_m": 1.652
+   },
+   "righted": true,
+   "rightT": 3.989999999999684,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.350742,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.880073,
+    0.036555,
+    -0.157487
+   ],
+   "t": 32.351,
+   "qualifies": false
+  },
+  {
+   "id": 43,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.384,
+    "q0": -1.623,
+    "dth": 2.3,
+    "r0": 1.603,
+    "dpsi": -4.26,
+    "wind_y": 0.565,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0778,
+    "cg": [
+     6.7978,
+     0.1265,
+     0.0837
+    ],
+    "speed": 6.65,
+    "body_pitch_deg": -49.45,
+    "heading_deg": -5.72,
+    "apex_cg_m": 1.656
+   },
+   "righted": true,
+   "rightT": 4.119999999999737,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.374616,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.960216,
+    0.036563,
+    -0.147153
+   ],
+   "t": 32.511,
+   "qualifies": false
+  },
+  {
+   "id": 44,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.465,
+    "q0": 0.292,
+    "dth": -1.86,
+    "r0": 0.4,
+    "dpsi": -6.77,
+    "wind_y": 1.905,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0866,
+    "cg": [
+     6.8994,
+     0.202,
+     0.0839
+    ],
+    "speed": 6.697,
+    "body_pitch_deg": -49.13,
+    "heading_deg": -4.58,
+    "apex_cg_m": 1.679
+   },
+   "righted": true,
+   "rightT": 4.039999999999707,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 34.63988,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.059624,
+    0.036603,
+    -0.225246
+   ],
+   "t": 32.421,
+   "qualifies": false
+  },
+  {
+   "id": 45,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.362,
+    "q0": -0.924,
+    "dth": -5.39,
+    "r0": 1.373,
+    "dpsi": 3.65,
+    "wind_y": -1.757,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.075,
+    "cg": [
+     6.7661,
+     0.0031,
+     0.087
+    ],
+    "speed": 6.633,
+    "body_pitch_deg": -54.53,
+    "heading_deg": 1.27,
+    "apex_cg_m": 1.65
+   },
+   "righted": true,
+   "rightT": 3.26999999999972,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.622876,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.799643,
+    0.036706,
+    0.091368
+   ],
+   "t": 36.151,
+   "qualifies": false
+  },
+  {
+   "id": 46,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.498,
+    "q0": 0.294,
+    "dth": -4.12,
+    "r0": -0.369,
+    "dpsi": -2.27,
+    "wind_y": -1.626,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0896,
+    "cg": [
+     6.9441,
+     -0.0021,
+     0.0848
+    ],
+    "speed": 6.719,
+    "body_pitch_deg": -50.31,
+    "heading_deg": -3.71,
+    "apex_cg_m": 1.687
+   },
+   "righted": true,
+   "rightT": 4.709999999999934,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.360309,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.106572,
+    0.036635,
+    0.006974
+   ],
+   "t": 33.241,
+   "qualifies": false
+  },
+  {
+   "id": 47,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.453,
+    "q0": 0.872,
+    "dth": 6.38,
+    "r0": -0.227,
+    "dpsi": 9.67,
+    "wind_y": 0.79,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0874,
+    "cg": [
+     6.8893,
+     0.1326,
+     0.0781
+    ],
+    "speed": 6.692,
+    "body_pitch_deg": -41.66,
+    "heading_deg": 9.08,
+    "apex_cg_m": 1.678
+   },
+   "righted": true,
+   "rightT": 4.649999999999908,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 34.744901,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.045256,
+    0.036734,
+    -0.104121
+   ],
+   "t": 33.181,
+   "qualifies": false
+  },
+  {
+   "id": 48,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.325,
+    "q0": -1.424,
+    "dth": -2.59,
+    "r0": 0.26,
+    "dpsi": -7.23,
+    "wind_y": 0.141,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0714,
+    "cg": [
+     6.7224,
+     0.0975,
+     0.0862
+    ],
+    "speed": 6.614,
+    "body_pitch_deg": -52.73,
+    "heading_deg": -7.3,
+    "apex_cg_m": 1.641
+   },
+   "righted": true,
+   "rightT": 3.689999999999689,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.419926,
+   "anchored": 2,
+   "held": 55,
+   "blowup": false,
+   "final_p": [
+    6.79939,
+    0.020992,
+    -0.131869
+   ],
+   "t": 40.531,
+   "qualifies": false
+  },
+  {
+   "id": 49,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.509,
+    "q0": 0.715,
+    "dth": 3.03,
+    "r0": -0.888,
+    "dpsi": -7.37,
+    "wind_y": 0.399,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0924,
+    "cg": [
+     6.9614,
+     0.1078,
+     0.08
+    ],
+    "speed": 6.726,
+    "body_pitch_deg": -44.43,
+    "heading_deg": -6.7,
+    "apex_cg_m": 1.692
+   },
+   "righted": true,
+   "rightT": 3.7999999999996916,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 35.931359,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.092413,
+    0.036264,
+    -0.124135
+   ],
+   "t": 31.791,
+   "qualifies": false
+  },
+  {
+   "id": 50,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.408,
+    "q0": 0.896,
+    "dth": 9.88,
+    "r0": -0.139,
+    "dpsi": -8.49,
+    "wind_y": 1.49,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.084,
+    "cg": [
+     6.8304,
+     0.1712,
+     0.0758
+    ],
+    "speed": 6.663,
+    "body_pitch_deg": -39.17,
+    "heading_deg": -5.66,
+    "apex_cg_m": 1.668
+   },
+   "righted": true,
+   "rightT": 4.7999999999999545,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 27.12921,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.930613,
+    0.036794,
+    -0.186796
+   ],
+   "t": 33.321,
+   "qualifies": false
+  },
+  {
+   "id": 51,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.318,
+    "q0": -1.21,
+    "dth": 6.64,
+    "r0": 1.891,
+    "dpsi": -6.17,
+    "wind_y": -1.397,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0722,
+    "cg": [
+     6.715,
+     0.0256,
+     0.081
+    ],
+    "speed": 6.611,
+    "body_pitch_deg": -45.29,
+    "heading_deg": -8.92,
+    "apex_cg_m": 1.64
+   },
+   "righted": true,
+   "rightT": 7.7900000000009495,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 33.76623,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.862333,
+    0.036569,
+    -0.035202
+   ],
+   "t": 36.241,
+   "qualifies": false
+  },
+  {
+   "id": 52,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.498,
+    "q0": 0.293,
+    "dth": 7.13,
+    "r0": 1.4,
+    "dpsi": -7.81,
+    "wind_y": 0.837,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0914,
+    "cg": [
+     6.9455,
+     0.1419,
+     0.0789
+    ],
+    "speed": 6.718,
+    "body_pitch_deg": -42.6,
+    "heading_deg": -5.87,
+    "apex_cg_m": 1.689
+   },
+   "righted": true,
+   "rightT": 6.670000000000566,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 16.054801,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.057681,
+    0.036711,
+    -0.153375
+   ],
+   "t": 35.141,
+   "qualifies": false
+  },
+  {
+   "id": 53,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.478,
+    "q0": 0.66,
+    "dth": 2.64,
+    "r0": -0.305,
+    "dpsi": -2.09,
+    "wind_y": 0.847,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0892,
+    "cg": [
+     6.9226,
+     0.1328,
+     0.0801
+    ],
+    "speed": 6.709,
+    "body_pitch_deg": -44.64,
+    "heading_deg": -1.31,
+    "apex_cg_m": 1.684
+   },
+   "righted": true,
+   "rightT": 4.559999999999861,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 33.684047,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.054026,
+    0.036684,
+    -0.133872
+   ],
+   "t": 33.011,
+   "qualifies": false
+  },
+  {
+   "id": 54,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.332,
+    "q0": 1.033,
+    "dth": 0.92,
+    "r0": -1.668,
+    "dpsi": -0.11,
+    "wind_y": -0.564,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0744,
+    "cg": [
+     6.7321,
+     0.0569,
+     0.0826
+    ],
+    "speed": 6.616,
+    "body_pitch_deg": -47.4,
+    "heading_deg": 0.57,
+    "apex_cg_m": 1.647
+   },
+   "righted": true,
+   "rightT": 1.709999999999917,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.877848,
+    0.036751,
+    -0.048769
+   ],
+   "t": 31.321,
+   "qualifies": false
+  },
+  {
+   "id": 55,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.343,
+    "q0": 0.491,
+    "dth": 0.6,
+    "r0": 1.942,
+    "dpsi": -6.69,
+    "wind_y": 0.419,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.075,
+    "cg": [
+     6.7453,
+     0.1198,
+     0.0833
+    ],
+    "speed": 6.622,
+    "body_pitch_deg": -48.73,
+    "heading_deg": -7.89,
+    "apex_cg_m": 1.648
+   },
+   "righted": true,
+   "rightT": 4.139999999999738,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.348364,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.899443,
+    0.03662,
+    -0.144499
+   ],
+   "t": 32.581,
+   "qualifies": false
+  },
+  {
+   "id": 56,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.328,
+    "q0": 1.753,
+    "dth": 4.44,
+    "r0": 1.125,
+    "dpsi": -2.67,
+    "wind_y": 1.944,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0752,
+    "cg": [
+     6.7246,
+     0.2042,
+     0.0791
+    ],
+    "speed": 6.613,
+    "body_pitch_deg": -43.01,
+    "heading_deg": 0.12,
+    "apex_cg_m": 1.647
+   },
+   "righted": true,
+   "rightT": 1.7099999999999214,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.852692,
+    0.036702,
+    -0.209947
+   ],
+   "t": 31.271,
+   "qualifies": false
+  },
+  {
+   "id": 57,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.322,
+    "q0": -1.003,
+    "dth": -7.3,
+    "r0": -0.941,
+    "dpsi": -2.24,
+    "wind_y": -2.472,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0706,
+    "cg": [
+     6.7119,
+     -0.0592,
+     0.0881
+    ],
+    "speed": 6.61,
+    "body_pitch_deg": -55.95,
+    "heading_deg": -4.21,
+    "apex_cg_m": 1.639
+   },
+   "righted": true,
+   "rightT": 10.929999999999248,
+   "moves": [
+    "legFlip",
+    "podRoll:L"
+   ],
+   "first_tilt": 174.574848,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.718989,
+    0.036548,
+    0.136548
+   ],
+   "t": 39.441,
+   "qualifies": true
+  },
+  {
+   "id": 58,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.445,
+    "q0": 1.108,
+    "dth": -2.4,
+    "r0": 0.68,
+    "dpsi": -3.85,
+    "wind_y": 0.288,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0854,
+    "cg": [
+     6.8773,
+     0.107,
+     0.0833
+    ],
+    "speed": 6.685,
+    "body_pitch_deg": -48.16,
+    "heading_deg": -3.59,
+    "apex_cg_m": 1.676
+   },
+   "righted": true,
+   "rightT": 4.619999999999894,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 33.442681,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.024786,
+    0.036725,
+    -0.112642
+   ],
+   "t": 33.131,
+   "qualifies": false
+  },
+  {
+   "id": 59,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.333,
+    "q0": 1.906,
+    "dth": -7.28,
+    "r0": -0.107,
+    "dpsi": -6.9,
+    "wind_y": -2.262,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0744,
+    "cg": [
+     6.7286,
+     -0.0394,
+     0.0853
+    ],
+    "speed": 6.612,
+    "body_pitch_deg": -51.55,
+    "heading_deg": -9.0,
+    "apex_cg_m": 1.648
+   },
+   "righted": true,
+   "rightT": 7.46000000000086,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.431868,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.828807,
+    0.036703,
+    0.015072
+   ],
+   "t": 38.751,
+   "qualifies": false
+  },
+  {
+   "id": 60,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.427,
+    "q0": 1.907,
+    "dth": -4.57,
+    "r0": 1.13,
+    "dpsi": 9.61,
+    "wind_y": 0.201,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0842,
+    "cg": [
+     6.8495,
+     0.1083,
+     0.0838
+    ],
+    "speed": 6.667,
+    "body_pitch_deg": -49.12,
+    "heading_deg": 10.36,
+    "apex_cg_m": 1.673
+   },
+   "righted": true,
+   "rightT": 3.409999999999729,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.452046,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.857274,
+    0.036662,
+    -0.063191
+   ],
+   "t": 35.761,
+   "qualifies": false
+  },
+  {
+   "id": 61,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.318,
+    "q0": -0.493,
+    "dth": -0.31,
+    "r0": -0.517,
+    "dpsi": -2.56,
+    "wind_y": 0.121,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0718,
+    "cg": [
+     6.7165,
+     0.0948,
+     0.0837
+    ],
+    "speed": 6.612,
+    "body_pitch_deg": -49.63,
+    "heading_deg": -1.58,
+    "apex_cg_m": 1.64
+   },
+   "righted": true,
+   "rightT": 5.810000000000298,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.338081,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.869545,
+    0.03672,
+    -0.093865
+   ],
+   "t": 34.311,
+   "qualifies": false
+  },
+  {
+   "id": 62,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.321,
+    "q0": 0.754,
+    "dth": -0.21,
+    "r0": -1.599,
+    "dpsi": -8.52,
+    "wind_y": -1.186,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0728,
+    "cg": [
+     6.7148,
+     0.0197,
+     0.0837
+    ],
+    "speed": 6.608,
+    "body_pitch_deg": -48.74,
+    "heading_deg": -8.06,
+    "apex_cg_m": 1.643
+   },
+   "righted": true,
+   "rightT": 4.209999999999761,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.411091,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.802984,
+    0.036678,
+    -0.034143
+   ],
+   "t": 35.331,
+   "qualifies": false
+  },
+  {
+   "id": 63,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.388,
+    "q0": 1.827,
+    "dth": 5.82,
+    "r0": 0.029,
+    "dpsi": 4.84,
+    "wind_y": 0.239,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.082,
+    "cg": [
+     6.8057,
+     0.1032,
+     0.077
+    ],
+    "speed": 6.651,
+    "body_pitch_deg": -40.77,
+    "heading_deg": 4.43,
+    "apex_cg_m": 1.664
+   },
+   "righted": true,
+   "rightT": 2.129999999999871,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.94976,
+    0.036727,
+    -0.087951
+   ],
+   "t": 31.621,
+   "qualifies": false
+  },
+  {
+   "id": 64,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.39,
+    "q0": -1.266,
+    "dth": 8.33,
+    "r0": -1.103,
+    "dpsi": -9.14,
+    "wind_y": 1.947,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0798,
+    "cg": [
+     6.8039,
+     0.1951,
+     0.0801
+    ],
+    "speed": 6.652,
+    "body_pitch_deg": -44.3,
+    "heading_deg": -5.76,
+    "apex_cg_m": 1.659
+   },
+   "righted": true,
+   "rightT": 4.2499999999997575,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.385886,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.87813,
+    0.036747,
+    -0.223226
+   ],
+   "t": 35.311,
+   "qualifies": false
+  },
+  {
+   "id": 65,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.399,
+    "q0": 0.752,
+    "dth": -8.42,
+    "r0": 1.251,
+    "dpsi": -4.25,
+    "wind_y": -1.168,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0798,
+    "cg": [
+     6.8147,
+     0.0356,
+     0.0873
+    ],
+    "speed": 6.653,
+    "body_pitch_deg": -54.28,
+    "heading_deg": -5.11,
+    "apex_cg_m": 1.663
+   },
+   "righted": true,
+   "rightT": 3.5999999999996914,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.454344,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.901439,
+    0.036563,
+    -0.073925
+   ],
+   "t": 34.711,
+   "qualifies": false
+  },
+  {
+   "id": 66,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.334,
+    "q0": -1.812,
+    "dth": -4.18,
+    "r0": -1.513,
+    "dpsi": -1.47,
+    "wind_y": -0.724,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0716,
+    "cg": [
+     6.7304,
+     0.0482,
+     0.0879
+    ],
+    "speed": 6.617,
+    "body_pitch_deg": -54.73,
+    "heading_deg": 0.42,
+    "apex_cg_m": 1.642
+   },
+   "righted": true,
+   "rightT": 7.620000000000963,
+   "moves": [
+    "legFlip",
+    "podRoll:L"
+   ],
+   "first_tilt": 173.715867,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.660008,
+    0.036686,
+    0.043935
+   ],
+   "t": 40.701,
+   "qualifies": false
+  },
+  {
+   "id": 67,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.387,
+    "q0": -0.027,
+    "dth": 2.79,
+    "r0": -1.607,
+    "dpsi": 6.26,
+    "wind_y": -1.787,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0792,
+    "cg": [
+     6.7982,
+     -0.0163,
+     0.0826
+    ],
+    "speed": 6.649,
+    "body_pitch_deg": -46.94,
+    "heading_deg": 4.64,
+    "apex_cg_m": 1.659
+   },
+   "righted": true,
+   "rightT": 7.070000000000713,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.322903,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.938755,
+    0.036694,
+    0.030449
+   ],
+   "t": 35.561,
+   "qualifies": false
+  },
+  {
+   "id": 68,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.377,
+    "q0": 0.746,
+    "dth": 9.79,
+    "r0": -1.363,
+    "dpsi": 8.23,
+    "wind_y": -1.93,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0804,
+    "cg": [
+     6.7862,
+     -0.0235,
+     0.0768
+    ],
+    "speed": 6.642,
+    "body_pitch_deg": -40.11,
+    "heading_deg": 4.19,
+    "apex_cg_m": 1.659
+   },
+   "righted": true,
+   "rightT": 4.779999999999948,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 34.186014,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.932444,
+    0.036646,
+    0.051258
+   ],
+   "t": 33.281,
+   "qualifies": false
+  },
+  {
+   "id": 69,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.426,
+    "q0": -0.015,
+    "dth": -5.1,
+    "r0": -0.171,
+    "dpsi": -8.8,
+    "wind_y": 0.002,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0822,
+    "cg": [
+     6.8512,
+     0.0887,
+     0.0857
+    ],
+    "speed": 6.673,
+    "body_pitch_deg": -52.5,
+    "heading_deg": -8.93,
+    "apex_cg_m": 1.668
+   },
+   "righted": true,
+   "rightT": 3.5099999999997102,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.412594,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.906602,
+    0.036675,
+    -0.132418
+   ],
+   "t": 35.941,
+   "qualifies": false
+  },
+  {
+   "id": 70,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.422,
+    "q0": 0.094,
+    "dth": -1.8,
+    "r0": -0.674,
+    "dpsi": -7.74,
+    "wind_y": -0.549,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0822,
+    "cg": [
+     6.8469,
+     0.0592,
+     0.0845
+    ],
+    "speed": 6.672,
+    "body_pitch_deg": -49.69,
+    "heading_deg": -7.56,
+    "apex_cg_m": 1.668
+   },
+   "righted": true,
+   "rightT": 7.460000000000849,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.361661,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.950839,
+    0.036669,
+    -0.081794
+   ],
+   "t": 38.571,
+   "qualifies": false
+  },
+  {
+   "id": 71,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.366,
+    "q0": -1.078,
+    "dth": 9.27,
+    "r0": 1.701,
+    "dpsi": -9.14,
+    "wind_y": -1.809,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0774,
+    "cg": [
+     6.7758,
+     -0.0017,
+     0.079
+    ],
+    "speed": 6.64,
+    "body_pitch_deg": -43.02,
+    "heading_deg": -10.45,
+    "apex_cg_m": 1.653
+   },
+   "righted": true,
+   "rightT": 3.7099999999997015,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.324115,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.910331,
+    0.036525,
+    -0.003637
+   ],
+   "t": 32.111,
+   "qualifies": false
+  },
+  {
+   "id": 72,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.504,
+    "q0": -1.994,
+    "dth": -6.75,
+    "r0": 1.893,
+    "dpsi": 7.26,
+    "wind_y": -1.481,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0876,
+    "cg": [
+     6.9416,
+     0.0193,
+     0.0888
+    ],
+    "speed": 6.715,
+    "body_pitch_deg": -57.43,
+    "heading_deg": 6.01,
+    "apex_cg_m": 1.684
+   },
+   "righted": true,
+   "rightT": 12.839999999998145,
+   "moves": [
+    "legFlip",
+    "podRoll:R"
+   ],
+   "first_tilt": 173.841994,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.193604,
+    0.036737,
+    -0.014347
+   ],
+   "t": 45.971,
+   "qualifies": false
+  },
+  {
+   "id": 73,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.424,
+    "q0": -0.238,
+    "dth": -1.19,
+    "r0": -1.891,
+    "dpsi": -1.78,
+    "wind_y": 2.661,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0824,
+    "cg": [
+     6.845,
+     0.2425,
+     0.0843
+    ],
+    "speed": 6.67,
+    "body_pitch_deg": -50.16,
+    "heading_deg": 0.28,
+    "apex_cg_m": 1.668
+   },
+   "righted": true,
+   "rightT": 3.989999999999694,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 34.517431,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.00149,
+    0.036568,
+    -0.25946
+   ],
+   "t": 32.381,
+   "qualifies": false
+  },
+  {
+   "id": 74,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.322,
+    "q0": -1.491,
+    "dth": 9.89,
+    "r0": 1.658,
+    "dpsi": 4.17,
+    "wind_y": 0.554,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0728,
+    "cg": [
+     6.7197,
+     0.1276,
+     0.0797
+    ],
+    "speed": 6.614,
+    "body_pitch_deg": -43.07,
+    "heading_deg": 1.87,
+    "apex_cg_m": 1.641
+   },
+   "righted": true,
+   "rightT": 2.559999999999828,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 15.789674,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.861429,
+    0.036762,
+    -0.116709
+   ],
+   "t": 31.511,
+   "qualifies": false
+  },
+  {
+   "id": 75,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.401,
+    "q0": -0.301,
+    "dth": 9.39,
+    "r0": 1.963,
+    "dpsi": -7.14,
+    "wind_y": 1.59,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0816,
+    "cg": [
+     6.8164,
+     0.1895,
+     0.079
+    ],
+    "speed": 6.657,
+    "body_pitch_deg": -42.25,
+    "heading_deg": -4.93,
+    "apex_cg_m": 1.663
+   },
+   "righted": true,
+   "rightT": 4.549999999999858,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 34.001182,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.950249,
+    0.036725,
+    -0.202178
+   ],
+   "t": 33.031,
+   "qualifies": false
+  },
+  {
+   "id": 76,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.459,
+    "q0": -1.043,
+    "dth": -0.96,
+    "r0": 1.66,
+    "dpsi": -9.97,
+    "wind_y": 1.044,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.085,
+    "cg": [
+     6.8894,
+     0.1548,
+     0.0857
+    ],
+    "speed": 6.691,
+    "body_pitch_deg": -51.68,
+    "heading_deg": -9.9,
+    "apex_cg_m": 1.676
+   },
+   "righted": true,
+   "rightT": 4.059999999999734,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.389374,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.064836,
+    0.036652,
+    -0.205435
+   ],
+   "t": 32.501,
+   "qualifies": false
+  },
+  {
+   "id": 77,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.313,
+    "q0": 1.414,
+    "dth": 2.84,
+    "r0": -1.753,
+    "dpsi": -9.66,
+    "wind_y": -1.74,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0728,
+    "cg": [
+     6.7017,
+     -0.0145,
+     0.0811
+    ],
+    "speed": 6.602,
+    "body_pitch_deg": -45.66,
+    "heading_deg": -10.39,
+    "apex_cg_m": 1.642
+   },
+   "righted": true,
+   "rightT": 3.3099999999997456,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.448887,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.744454,
+    0.03674,
+    -0.008506
+   ],
+   "t": 34.611,
+   "qualifies": false
+  },
+  {
+   "id": 78,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.45,
+    "q0": 1.096,
+    "dth": -6.05,
+    "r0": 0.267,
+    "dpsi": -2.55,
+    "wind_y": 2.543,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0852,
+    "cg": [
+     6.8776,
+     0.2469,
+     0.0847
+    ],
+    "speed": 6.686,
+    "body_pitch_deg": -50.6,
+    "heading_deg": 0.42,
+    "apex_cg_m": 1.676
+   },
+   "righted": true,
+   "rightT": 4.149999999999751,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 33.889525,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.037057,
+    0.036798,
+    -0.260047
+   ],
+   "t": 32.701,
+   "qualifies": false
+  },
+  {
+   "id": 79,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.393,
+    "q0": -1.242,
+    "dth": -1.47,
+    "r0": 1.667,
+    "dpsi": -6.42,
+    "wind_y": 1.388,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0784,
+    "cg": [
+     6.8051,
+     0.1742,
+     0.0855
+    ],
+    "speed": 6.652,
+    "body_pitch_deg": -52.2,
+    "heading_deg": -6.53,
+    "apex_cg_m": 1.658
+   },
+   "righted": true,
+   "rightT": 3.8399999999996703,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.340579,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.973968,
+    0.036405,
+    -0.216846
+   ],
+   "t": 32.031,
+   "qualifies": false
+  },
+  {
+   "id": 80,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.353,
+    "q0": 0.56,
+    "dth": 7.92,
+    "r0": 0.951,
+    "dpsi": -3.84,
+    "wind_y": 2.647,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0774,
+    "cg": [
+     6.7558,
+     0.2551,
+     0.0782
+    ],
+    "speed": 6.631,
+    "body_pitch_deg": -41.38,
+    "heading_deg": 0.24,
+    "apex_cg_m": 1.652
+   },
+   "righted": true,
+   "rightT": 2.559999999999828,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.891351,
+    0.03671,
+    -0.271383
+   ],
+   "t": 32.061,
+   "qualifies": false
+  },
+  {
+   "id": 81,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.486,
+    "q0": 1.267,
+    "dth": 9.15,
+    "r0": -0.094,
+    "dpsi": 9.28,
+    "wind_y": -2.237,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.092,
+    "cg": [
+     6.9263,
+     -0.0413,
+     0.0759
+    ],
+    "speed": 6.707,
+    "body_pitch_deg": -38.62,
+    "heading_deg": 4.52,
+    "apex_cg_m": 1.689
+   },
+   "righted": true,
+   "rightT": 3.0599999999997687,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 15.550991,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.076066,
+    0.036691,
+    0.075838
+   ],
+   "t": 31.651,
+   "qualifies": false
+  },
+  {
+   "id": 82,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.428,
+    "q0": -1.302,
+    "dth": -0.25,
+    "r0": -1.787,
+    "dpsi": 6.16,
+    "wind_y": -1.185,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.082,
+    "cg": [
+     6.8508,
+     0.0197,
+     0.0849
+    ],
+    "speed": 6.674,
+    "body_pitch_deg": -51.38,
+    "heading_deg": 6.4,
+    "apex_cg_m": 1.667
+   },
+   "righted": true,
+   "rightT": 4.169999999999767,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.432262,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.017175,
+    0.036513,
+    0.015999
+   ],
+   "t": 32.431,
+   "qualifies": false
+  },
+  {
+   "id": 83,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.437,
+    "q0": 0.037,
+    "dth": 6.45,
+    "r0": -1.835,
+    "dpsi": 3.7,
+    "wind_y": 1.384,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.085,
+    "cg": [
+     6.8674,
+     0.1591,
+     0.0803
+    ],
+    "speed": 6.681,
+    "body_pitch_deg": -43.86,
+    "heading_deg": 4.67,
+    "apex_cg_m": 1.673
+   },
+   "righted": true,
+   "rightT": 4.1899999999997375,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 35.675904,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.00673,
+    0.036731,
+    -0.158656
+   ],
+   "t": 32.631,
+   "qualifies": false
+  },
+  {
+   "id": 84,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.34,
+    "q0": 0.584,
+    "dth": -3.21,
+    "r0": -0.726,
+    "dpsi": 4.7,
+    "wind_y": -2.801,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.074,
+    "cg": [
+     6.7345,
+     -0.081,
+     0.0851
+    ],
+    "speed": 6.62,
+    "body_pitch_deg": -50.49,
+    "heading_deg": 1.43,
+    "apex_cg_m": 1.647
+   },
+   "righted": true,
+   "rightT": 3.669999999999698,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 35.300545,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.892062,
+    0.036646,
+    0.115128
+   ],
+   "t": 32.061,
+   "qualifies": false
+  },
+  {
+   "id": 85,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.394,
+    "q0": -1.215,
+    "dth": 4.31,
+    "r0": 0.281,
+    "dpsi": -5.63,
+    "wind_y": -2.017,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0794,
+    "cg": [
+     6.8127,
+     -0.0233,
+     0.0816
+    ],
+    "speed": 6.66,
+    "body_pitch_deg": -46.76,
+    "heading_deg": -7.05,
+    "apex_cg_m": 1.659
+   },
+   "righted": true,
+   "rightT": 7.080000000000716,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.327906,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.962004,
+    0.036753,
+    0.026674
+   ],
+   "t": 35.501,
+   "qualifies": false
+  },
+  {
+   "id": 86,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.368,
+    "q0": -0.714,
+    "dth": 7.18,
+    "r0": -1.273,
+    "dpsi": 4.51,
+    "wind_y": -2.973,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0778,
+    "cg": [
+     6.7713,
+     -0.0999,
+     0.0799
+    ],
+    "speed": 6.639,
+    "body_pitch_deg": -43.99,
+    "heading_deg": 0.24,
+    "apex_cg_m": 1.654
+   },
+   "righted": true,
+   "rightT": 1.5699999999999368,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.894589,
+    0.036712,
+    0.11156
+   ],
+   "t": 31.071,
+   "qualifies": false
+  },
+  {
+   "id": 87,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.326,
+    "q0": 1.385,
+    "dth": 5.92,
+    "r0": 0.08,
+    "dpsi": 3.03,
+    "wind_y": 1.285,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0752,
+    "cg": [
+     6.7272,
+     0.1575,
+     0.0784
+    ],
+    "speed": 6.615,
+    "body_pitch_deg": -41.76,
+    "heading_deg": 3.74,
+    "apex_cg_m": 1.647
+   },
+   "righted": true,
+   "rightT": 7.170000000000733,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 35.05956,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.851256,
+    0.036675,
+    -0.161828
+   ],
+   "t": 35.581,
+   "qualifies": false
+  },
+  {
+   "id": 88,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.494,
+    "q0": 0.292,
+    "dth": 0.45,
+    "r0": 0.347,
+    "dpsi": 3.47,
+    "wind_y": -2.498,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.09,
+    "cg": [
+     6.9383,
+     -0.0593,
+     0.0821
+    ],
+    "speed": 6.717,
+    "body_pitch_deg": -46.81,
+    "heading_deg": 0.85,
+    "apex_cg_m": 1.687
+   },
+   "righted": true,
+   "rightT": 3.8899999999996773,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 36.363613,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.076164,
+    0.036641,
+    0.069137
+   ],
+   "t": 32.251,
+   "qualifies": false
+  },
+  {
+   "id": 89,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.421,
+    "q0": -1.661,
+    "dth": 2.87,
+    "r0": -1.365,
+    "dpsi": -6.96,
+    "wind_y": -1.982,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0814,
+    "cg": [
+     6.8408,
+     -0.0329,
+     0.0839
+    ],
+    "speed": 6.672,
+    "body_pitch_deg": -49.05,
+    "heading_deg": -7.59,
+    "apex_cg_m": 1.665
+   },
+   "righted": true,
+   "rightT": 3.9899999999996907,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 35.13224,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.001314,
+    0.036448,
+    0.025714
+   ],
+   "t": 32.121,
+   "qualifies": false
+  },
+  {
+   "id": 90,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.422,
+    "q0": -1.971,
+    "dth": -9.32,
+    "r0": 1.252,
+    "dpsi": 7.4,
+    "wind_y": 1.941,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0794,
+    "cg": [
+     6.8356,
+     0.2118,
+     0.0897
+    ],
+    "speed": 6.666,
+    "body_pitch_deg": -58.97,
+    "heading_deg": 9.27,
+    "apex_cg_m": 1.663
+   },
+   "righted": true,
+   "rightT": 7.7400000000009666,
+   "moves": [
+    "legFlip",
+    "podRoll:R"
+   ],
+   "first_tilt": 173.66399,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.128808,
+    0.036278,
+    -0.057145
+   ],
+   "t": 35.991,
+   "qualifies": true
+  },
+  {
+   "id": 91,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.35,
+    "q0": -1.631,
+    "dth": 4.03,
+    "r0": -0.584,
+    "dpsi": 2.89,
+    "wind_y": -0.615,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0746,
+    "cg": [
+     6.7564,
+     0.0603,
+     0.083
+    ],
+    "speed": 6.632,
+    "body_pitch_deg": -47.6,
+    "heading_deg": 3.06,
+    "apex_cg_m": 1.647
+   },
+   "righted": true,
+   "rightT": 4.469999999999848,
+   "moves": [
+    "podRoll:L"
+   ],
+   "first_tilt": 33.608647,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.912309,
+    0.036658,
+    -0.054195
+   ],
+   "t": 32.971,
+   "qualifies": false
+  },
+  {
+   "id": 92,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.325,
+    "q0": 0.569,
+    "dth": -0.76,
+    "r0": -0.317,
+    "dpsi": -8.07,
+    "wind_y": -0.074,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0732,
+    "cg": [
+     6.7243,
+     0.0851,
+     0.0837
+    ],
+    "speed": 6.613,
+    "body_pitch_deg": -48.7,
+    "heading_deg": -7.54,
+    "apex_cg_m": 1.644
+   },
+   "righted": true,
+   "rightT": 7.65000000000091,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.428139,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.819394,
+    0.036603,
+    -0.10621
+   ],
+   "t": 40.221,
+   "qualifies": false
+  },
+  {
+   "id": 93,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.49,
+    "q0": 1.56,
+    "dth": 2.16,
+    "r0": 0.421,
+    "dpsi": 0.37,
+    "wind_y": -2.272,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.0914,
+    "cg": [
+     6.9359,
+     -0.0418,
+     0.0786
+    ],
+    "speed": 6.714,
+    "body_pitch_deg": -42.79,
+    "heading_deg": -1.61,
+    "apex_cg_m": 1.689
+   },
+   "righted": true,
+   "rightT": 2.879999999999793,
+   "moves": [],
+   "first_tilt": null,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    7.062276,
+    0.036679,
+    0.044956
+   ],
+   "t": 32.391,
+   "qualifies": false
+  },
+  {
+   "id": 94,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.451,
+    "q0": 0.044,
+    "dth": 9.02,
+    "r0": 0.905,
+    "dpsi": -9.73,
+    "wind_y": 0.477,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.087,
+    "cg": [
+     6.8868,
+     0.1189,
+     0.0775
+    ],
+    "speed": 6.692,
+    "body_pitch_deg": -41.42,
+    "heading_deg": -8.23,
+    "apex_cg_m": 1.677
+   },
+   "righted": true,
+   "rightT": 7.480000000000836,
+   "moves": [
+    "podRoll:R"
+   ],
+   "first_tilt": 36.367871,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.958196,
+    0.036625,
+    -0.136823
+   ],
+   "t": 38.571,
+   "qualifies": false
+  },
+  {
+   "id": 95,
+   "inputs": {
+    "rail_deg": 34.0,
+    "v0": 9.337,
+    "q0": -1.54,
+    "dth": -5.29,
+    "r0": -1.732,
+    "dpsi": -1.44,
+    "wind_y": -0.101,
+    "slope_deg": 0.0
+   },
+   "flight": {
+    "t_flight": 1.072,
+    "cg": [
+     6.7346,
+     0.0792,
+     0.088
+    ],
+    "speed": 6.618,
+    "body_pitch_deg": -55.48,
+    "heading_deg": 1.2,
+    "apex_cg_m": 1.643
+   },
+   "righted": true,
+   "rightT": 8.060000000000844,
+   "moves": [
+    "legFlip",
+    "podRoll:L"
+   ],
+   "first_tilt": 173.777071,
+   "anchored": 2,
+   "held": 45,
+   "blowup": false,
+   "final_p": [
+    6.705918,
+    0.036728,
+    -0.0109
+   ],
+   "t": 40.771,
+   "qualifies": false
+  }
+ ],
+ "qualifying": [
+  57,
+  90
+ ],
+ "pick": 90
+}

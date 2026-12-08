@@ -51,7 +51,8 @@ CADV.boot(function () {
   // ------------------------------------------------------------------ soil, ground grid, distance marks
   const GZ = D.ground_z, MK = D.marks || {}, BX = D.box_track;
   const yc = MK.rail_y != null ? MK.rail_y : 140;
-  const x0g = Math.floor(Math.min(-1000, BX[0][0] - 500) / 1000) * 1000, x1g = Math.ceil((BX[1][0] + 800) / 1000) * 1000;
+  const x0g = Math.floor(Math.min(-1000, BX[0][0] - 500) / 1000) * 1000;
+  const x1g = Math.ceil((Math.max(BX[1][0], (MK.range_m || 0) * 1000) + 800) / 1000) * 1000;
   const y0g = yc - 1500, y1g = yc + 1500;
   const soilMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#8f7a5c').convertSRGBToLinear(), roughness: 1, metalness: 0,
     transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
@@ -210,7 +211,8 @@ CADV.boot(function () {
   // ------------------------------------------------------------------ cameras
   let follow = false, followC = null;
   function overviewBox() {
-    const b = new THREE.Box3(new V3(Math.max(BX[0][0], -500), yc - 500, GZ), new V3(BX[1][0] + 100, yc + 500, Math.min(BX[1][2], 1200)));
+    const xr = Math.max(BX[1][0] + 100, (MK.range_m || 0) * 1000 + 300);        // the base's range mark in view too
+    const b = new THREE.Box3(new V3(Math.max(BX[0][0], -500), yc - 500, GZ), new V3(xr, yc + 500, Math.min(BX[1][2], 1200)));
     return b;
   }
   function setCam(name) {
@@ -284,7 +286,7 @@ CADV.boot(function () {
     $('#time').textContent = `${t.toFixed(2)} / ${T_END.toFixed(1)} s`;
   }
   function frame(now) {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const dt = Math.min(0.25, (now - last) / 1000); last = now;
     if (playing && !dragging) {
       t += dt * speed;
       if (t > T_END) { if ($('#loop').checked) t = T0; else { t = T_END; playing = false; $('#play').textContent = 'play'; } }

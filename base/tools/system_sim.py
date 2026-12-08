@@ -211,6 +211,18 @@ class Base:
         self.theta_rel = float(rt["theta_release"])
         self.ur, self.wr, self.rp = MZ.U_R + n["u_c_home"], MZ.W_R, LN.R_PATH
         self.roller_r = 7.0                                     # lip roller outer radius (top 62.3, bottom 48.3)
+        # where the line leaves the carriage toward the eye: the rear face of the yoke's centre spring post (D51i: the line runs
+        # through it on the axis) or the pusher's rear face; the cock slack hangs between the eye and this point
+        self.u_exit_back = n["u_c_home"] - n["pusher_t"]
+        try:
+            yk = [q for q in self.man["parts"] if q["name"] == "launch_carriage_yoke"][0]
+            zv = np.load(os.path.join(cache, "meshes", "launch_carriage_yoke.npz"))["v"]
+            v = (np.asarray(yk["place"], float)[:3, :3] @ np.asarray(zv, float).T).T + np.asarray(yk["place"], float)[:3, 3]
+            near = (np.abs(v[:, 1] - self.g["y_line"]) < 9.0) & (np.abs(v[:, 2] - self.g["w_line"]) < 9.0) & (v[:, 0] < n["u_c_home"])
+            if near.any():
+                self.u_exit_back = float(v[near, 0].min())
+        except Exception:
+            pass
         r = d51["reel"]
         self.r_empty, self.r_full, self.spool_m = r["spool_r_empty"], r["spool_r_full"], r["line_m"]
         self.rotor_ratio = r["rotor_ratio"]
@@ -219,6 +231,10 @@ class Base:
         self.cock_stop, self.release_deg, self.rest_deg = sh["cock_stop_deg"], sh["release_deg"], sh["cycle_deg"]
         self.tow_limit = d51["tension"]["tow_limit_n"]
         self.tow_cap_m = d51["tension"]["tow_cap_m"]["n40"]
+        try:
+            self.cock_torque_cs = json.load(open(os.path.join(BASE, "out", "d51", "physics", "d51_physics.json")))["cock"]["torque_nm_at_cock_stop"]
+        except Exception:
+            self.cock_torque_cs = 2.9
         self.cock_frac = d51["cock_frac"]
         # the D51 TIMELINE (spec/params.py) through tools.timeline: phase names, texts and its line_out targets
         self.tl = TL.phases(P)
@@ -372,8 +388,19 @@ def wiper_speed(duty, torque):
 class Mission:
     def __init__(self, B: Base, D: Dart, say=print):
         self.B, self.D, self.say = B, D, say
-        self.motion = json.load(open(os.path.join(MOTION, "motion.json")))
-        self.sim = DM.SimTrace(os.path.join(MOTION, "sim", "sim_pick_out35.json"))
+        self.motion = json.load(open(os.path.join(MOTION, "motion.json")))      # the D50 stroke shape only
+        lp = os.path.join(BASE, "out", "system", "landing", os.environ.get("SYSTEM_PICK", "pick_d51.json"))
+        if not os.path.exists(lp):
+            raise SystemExit("no D51 landing pick: run python -m tools.system_landing --node-path <rapier dir> first")
+        self.pick = json.load(open(lp))
+        self.search = json.load(open(os.path.join(ROOT, self.pick["search"])))
+        self.sim = DM.SimTrace(os.path.join(ROOT, self.pick["sim"]))
+        fr = np.array(self.pick["rows"], float)
+        self.f_t, self.f_cg, self.f_th, self.f_psi = fr[:, 0], fr[:, 1:4], fr[:, 4], fr[:, 5]
+        self.f_cgd = np.array(self.pick["cg_d"], float)
+        self.t_fl = float(self.pick["t_flight"])
+        self.v0 = float(self.pick["inputs"]["v0"])
+        self.slide_m = float(self.pick["slide_m"])
         self.SMAP = DM.SimMap(0.0, np.zeros(3))
         self.B2W = np.array(self.motion["base_to_world"], float)
         self.events = {}
@@ -393,16 +420,12 @@ class Mission:
     def _prep_motion(self):
         mo = self.motion
         ev = {e["name"]: e["real_time"] for e in mo["events"]}
-        self.m_fire, self.m_sep, self.m_imp = ev["fire"], ev["muzzle_exit"], ev["impact"]
+        self.m_fire = ev["fire"]
         cut = mo["cut"]
 
         def rt(f):
             f = np.asarray(f, float)
             return np.where(f < cut["frame"], f / mo["fps"], cut["real_time_after"] + (f - cut["frame"]) / mo["fps"])
-        o = mo["objects"]["dart:root"]
-        self.m_t = rt(o["frames"])
-        self.m_loc = np.array(o["loc"], float)
-        self.m_q = np.array(o["quat"], float)
         # the carriage stroke of the D50 shot (same springs, carriage, release table): travel vs time from the release
         oc = mo["objects"]["base:launch_carriage"]
         tc = rt(oc["frames"])
@@ -416,18 +439,15 @@ class Mission:
         self.stroke_x[0] = self.B.travel_for_gear(self.B.theta_rel)
         k = int(np.argmax(self.stroke_x <= 0.0))
         x0, x1 = self.stroke_x[k - 1], self.stroke_x[k]
-        self.t_stroke = float(self.stroke_t[k - 1] + (self.stroke_t[k] - self.stroke_t[k - 1]) * x0 / (x0 - x1))
-        # flight -> sim handover: the sim starts where the motion's flight ends (match on the dart root)
-        best = None
-        for th in np.arange(self.m_imp - 0.05, self.m_imp + 0.01, 0.0002):
-            e = 0.0
-            for tt in np.arange(self.m_imp + 1.0, self.m_imp + 10.0, 0.5):
-                p_, q_, *_ = self.sim.at(tt - th)
-                rp, _ = self.SMAP.root(p_, q_, self.sim.cgX)
-                e += float(np.linalg.norm(rp - self.m_root(tt)[0]))
-            if best is None or e < best[0]:
-                best = (e, th)
-        self.m_hand = float(best[1])
+        t50 = float(self.stroke_t[k - 1] + (self.stroke_t[k] - self.stroke_t[k - 1]) * x0 / (x0 - x1))
+        t51 = None
+        try:
+            t51 = json.load(open(os.path.join(BASE, "out", "d51", "physics", "d51_physics.json")))["launch_accel"]["t_stroke_ms"] / 1000.0
+        except Exception:
+            pass
+        self.t_stroke50 = t50
+        self.t_stroke = t51 or t50
+        self.stroke_t = self.stroke_t * (self.t_stroke / t50)     # same travel shape, the D51 springs' stroke time
         sm = self.sim.summary
         self.sim_ph = {p["p"]: p["t"] for p in sm["phases"]}
         self.sim_rightT = sm["rightT"]
@@ -458,14 +478,11 @@ class Mission:
                 break
         self.sim_contact = tcon if tcon is not None else 0.0
 
-    def m_root(self, tm):
-        """motion.json dart:root at motion real time tm: (p world m, R)"""
-        t, L, Q = self.m_t, self.m_loc, self.m_q
-        i = int(np.clip(np.searchsorted(t, tm) - 1, 0, len(t) - 2))
-        u = float(np.clip((tm - t[i]) / max(1e-9, t[i + 1] - t[i]), 0.0, 1.0))
-        p = L[i] + (L[i + 1] - L[i]) * u
-        q = DM.slerp(Q[i], Q[i + 1], u)
-        return p, DM.q2R(q)
+    def flight_pose(self, tf):
+        """the D51 pick's flight at flight time tf (0 = the CG passes the lip roller): (CG world m, R)"""
+        cg = np.array([np.interp(tf, self.f_t, self.f_cg[:, j]) for j in range(3)])
+        th, psi = float(np.interp(tf, self.f_t, self.f_th)), float(np.interp(tf, self.f_t, self.f_psi))
+        return cg, DM.R_flight(th, 0.0, psi)
 
     def sim_pose(self, ts):
         p_, q_, leg, pl, pr, i = self.sim.at(ts)
@@ -499,6 +516,56 @@ class Mission:
         self.rover = list(pts)
         self._rov = (np.array([r[0] for r in pts], float), np.array([r[1] for r in pts], float))
 
+    def cock_cycle(self, t, names):
+        """the interleaved cock and take-up of the D51 TIMELINE (spec/params.py): each FORWARD step draws the carriage at full
+        duty against the springs (sprag #1 drives the big gear, the rotor turns backward and its pin goes in), each BACKWARD
+        step first pushes the pickup pin out (22.4 deg) and then winds the slack that step made (the backstop holds the
+        cock); a step lasts at least its TIMELINE duration (the reversal gaps). A TIMELINE with one cock and one take-up
+        entry gives the plain cock then take-up."""
+        B = self.B
+        tl = list(B.P.TIMELINE)
+        i0 = next(i for i, x in enumerate(tl) if x[0] == names[0])
+        prev_w = float(tl[i0 - 1][3].get("wiper_deg", 0.0)) if i0 > 0 and len(tl[i0 - 1]) > 3 and tl[i0 - 1][3] else 0.0
+        steps = []
+        for x in tl[i0:]:
+            if x[0] not in names:
+                break
+            steps.append(x)
+        st = B.d51.get("cock_steps", {}) or {}
+        duty_w = float(st.get("wind_duty", 0.3))
+        tq_cs = B.cock_torque_cs
+        fwd = 0.0
+        last_fwd_end, n_f, n_b, w_f, w_b = t, 0, 0, 0.0, 0.0
+        for x in steps:
+            name, dur, tg = x[0], float(x[1]), x[3] or {}
+            dw = float(tg.get("wiper_deg", prev_w)) - prev_w
+            prev_w = float(tg.get("wiper_deg", prev_w))
+            t0 = t
+            if dw > 0:
+                f0 = fwd
+                self.add_move(dw, lambda a, f0=f0: wiper_speed(1.0, tq_cs * (0.42 + 0.58 * min(1.0, (f0 + a) / B.cock_stop))), t0=t0)
+                fwd += dw
+                n_f += 1
+                w_f += dw
+            elif dw < 0:
+                self.add_move(dw, lambda a: wiper_speed(duty_w, 0.3), t0=t0)
+                n_b += 1
+                w_b += -dw
+            t = max(self.wt[-1], t0 + dur)
+            self.hold(t)
+            if dw > 0:
+                last_fwd_end = self.wt[-1] if self.wt[-1] < t else t
+        mm = st.get("mm_per_deg", 0.567)
+        if n_f > 1:
+            text = (f"{n_f} interleaved steps (D51 TIMELINE): wiper FORWARD about {w_f / n_f:.0f} deg draws the carriage about "
+                    f"{w_f / n_f * mm:.0f} mm (the rotor turns backward, its pin goes in, that much line goes slack between the eye and "
+                    f"the yoke post), then BACKWARD about {w_b / max(1, n_b):.0f} deg: the first {PIN_TRAVEL} deg push the pickup pin out, "
+                    f"the rest winds the slack (stops at 3 N); the backstop holds the cock. Cock stop at {B.cock_stop:.0f} wiper deg, "
+                    f"{B.cock_frac * B.n['stroke']:.0f} mm drawn.")
+        else:
+            text = " ".join(x[2] for x in steps)
+        return t, dict(n_fwd=n_f, n_back=n_b, fwd_deg=w_f, back_deg=w_b, last_fwd_end=last_fwd_end, text=text, t1=t)
+
     def phase(self, name, t0, t1, text):
         self.phases.append(dict(name=name, t0=round(t0, 4), t1=round(t1, 4), text=text))
 
@@ -509,30 +576,13 @@ class Mission:
         t = 2.0
         self.hold(t)
         self.phase("load", 0.0, t, tl_text.get("load", ""))
-        # cock: full duty against the springs (wiper torque 1.2 -> 2.9 N m at the cock stop), slow over the last 60 deg
         cs = B.cock_stop
-
-        def cock_speed(a):
-            tq = 1.2 + 1.7 * a / cs
-            return wiper_speed(0.5 if a > cs - 60.0 else 1.0, tq)
-        ev["cock0"] = t
-        t = self.add_move(cs, cock_speed)
-        ev["cocked"] = t
-        self.phase("cock", ev["cock0"], t, tl_text.get("cock", "") + f" Cock stop at {cs:.0f} wiper deg: the carriage is drawn "
-                   f"{B.cock_frac * B.n['stroke']:.0f} mm, so {B.cock_frac * B.n['stroke']:.0f} mm of line is slack between the eye and "
-                   f"the pusher. It is drawn hanging free; in the {np.linalg.norm(B.eye() - B.pusher(B.cock_frac * B.n['stroke'])):.0f} mm "
-                   f"between them it really has to fall over the rail rear, the yoke and the reel frame (open point, NOTES.md).")
-        # take-up: the slack the cock made (the pusher moved this far toward the eye), wound at 30 percent duty
-        self.slack_cock = B.cock_frac * B.n["stroke"] / 1000.0
         self.L0 = float(np.linalg.norm(B.pusher(0.0) - B.eye())) / 1000.0 + float(np.linalg.norm(self.D.knot - np.array([152.0, *self.D.knot[1:]]))) / 1000.0
-        w_tu = self.slack_cock / B.line_per_wiper_deg(self.L0)
-        self.w_takeup = w_tu
-        t += 0.3
-        ev["takeup0"] = t
-        t = self.add_move(-w_tu, lambda a: wiper_speed(0.3, 0.3))
-        ev["takeup1"] = t
-        self.phase("take_up", ev["takeup0"], t, tl_text.get("take_up", "") + f" {self.slack_cock * 1000:.0f} mm of line = "
-                   f"{w_tu:.0f} wiper deg (rotor 1.25 x, pack r {B.r_pack(self.L0):.1f} mm); the TIMELINE has 300.")
+        ev["cock0"] = t
+        t, info = self.cock_cycle(t, ("cock", "take_up"))
+        ev["cocked"], ev["takeup1"] = info["last_fwd_end"], t
+        self.cycle1 = info
+        self.phase("cock_take_up", ev["cock0"], t, info["text"])
         t += 0.6
         self.hold(t)
         # fire: full duty; the pin goes in over the first 22.4 deg, the release at 432.7 from rest (37.7 past the cock
@@ -550,8 +600,8 @@ class Mission:
         # then the sim from the handover
         tR = ev["release"]
         ev["home"] = tR + self.t_stroke
-        ev["sep"] = tR + (self.m_sep - self.m_fire)
-        ev["hand"] = tR + (self.m_hand - self.m_fire)
+        ev["sep"] = ev["home"] + self.slide_m / self.v0
+        ev["hand"] = ev["sep"] + self.t_fl
         ev["impact"] = ev["hand"] + self.sim_contact
         ev["righting0"] = ev["hand"] + self.sim_ph["righting"]
         ev["righted"] = ev["hand"] + self.sim_rightT
@@ -560,30 +610,43 @@ class Mission:
         ev["anchored"] = ev["hand"] + self.sim_tow0
         self.phase("fire", ev["fire0"], ev["sep"], tl_text.get("fire", "") + f" Release {ev['release'] - ev['fire0']:.2f} s after the "
                    f"wiper restarts, carriage home {self.t_stroke * 1000:.0f} ms later (the shot trace), the dart leaves the cradle.")
-        self.phase("flight", ev["sep"], ev["impact"], "Free flight from the rail with the tip-off (render/motion: kedge/flight34 strip "
-                   "aero in 3D, cross-wind); the line peels off the stationary spool through the eye at the 0.8 N peel and runs over "
-                   "the lip roller once the dart is below the axis.")
-        self.phase("landing", ev["impact"], ev["righting0"], "Impact, bounce and roll (v35 sim, loam): the dart comes to rest "
-                   "inverted. The spool does not turn, so no line overruns; it only peels while the dart pulls it.")
-        self.phase("righting", ev["righting0"], ev["deploy0"], "The righting leg swings over the nose and flips the dart belly "
-                   "down, then folds back into its groove (v35 sim).")
+        li = self.pick["inputs"]
+        self.phase("flight", ev["sep"], ev["impact"], f"Free flight from the D51 rail at {li['v0']} m/s, 34 deg, with the tip-off "
+                   f"({li['q0']:+.2f} rad/s, {li['dth']:+.1f} deg) and {li['wind_y']:+.2f} m/s cross-wind (render/motion Flight3D: "
+                   "kedge/flight34 strip aero in 3D); the line peels off the stationary spool through the eye at the 0.8 N peel and runs "
+                   "over the lip roller once the dart is below the axis.")
+        self.phase("landing", ev["impact"], ev["righting0"], "Impact nose first, bounce and roll (v35 sim, loam, started from the "
+                   "flight's end state). The spool does not turn, so no line overruns; it only peels while the dart pulls it.")
+        mv = self.sim.summary["moves"]
+        if mv and mv[0]["move"].startswith("leg"):
+            rtxt = "The dart lies inverted; the righting leg swings over the nose and flips it belly down, then folds back (v35 sim)."
+        elif mv:
+            side = {"L": "left", "R": "right"}.get(mv[0]["move"].split(":")[-1], "")
+            rtxt = (f"The dart settles on its flank (tilt {mv[0]['tilt']:.0f} deg); the firmware rolls it upright with the {side} pod "
+                    f"({mv[0]['move']}), the righting leg stays folded (v35 sim). At the D51 launch the dart never landed inverted "
+                    f"in the search batch (NOTES.md), so the leg is not needed here.")
+        else:
+            rtxt = "The dart comes to rest belly down; nothing to right (v35 sim)."
+        self.phase("righting", ev["righting0"], ev["deploy0"], rtxt)
         self.phase("anchor", ev["deploy0"], ev["anchored"], "Pods swing down on the flanks (one deploy worm), the drills spin "
                    "in counter-rotating (left-hand left, right-hand right) until both anchors are set about 41 and 44 mm deep.")
         return t_end
 
     # ---- dart pose (front part: carriage, flight, sim)
-    def dart_front(self, t, Wd_carriage=None):
+    def dart_front(self, t):
         ev = self.events
         if t < ev["home"]:
             return dict(mode="carriage")
+        if t < ev["sep"]:
+            # sliding out of the cradle on the D51 rail at the muzzle speed: no rotation while the tail is in the cradle
+            p = self.p_home + self.u_rail * self.v_slide * (t - ev["home"]) * 1000.0
+            return dict(mode="flight", p=p, R=self.R_home.copy(), leg=0.0, podL=0.0, podR=0.0, augL=0.0, augR=0.0, T=self.B.peel)
         if t < ev["hand"]:
-            tm = self.m_fire + (t - ev["release"])
-            p, R = self.m_root(tm)
-            p = self.w2b(p)
-            s = smooth((t - ev["home"]) / max(1e-6, (ev["impact"] - 0.12) - ev["home"]))
-            dq = DM.slerp(np.array([1.0, 0, 0, 0]), self.blend_q, 1.0 - s)
-            R = DM.q2R(dq) @ R
-            p = p + (1.0 - s) * self.blend_dp
+            tf = t - ev["sep"]
+            cg, R = self.flight_pose(tf)
+            s_rot = smooth(tf / 0.15)                            # the tip-off attitude comes in as the tail leaves the carriage
+            R = DM.q2R(DM.slerp(DM.R2q(self.R_home), DM.R2q(R), s_rot))
+            p = self.w2b(cg - R @ self.f_cgd)
             return dict(mode="flight", p=p, R=R, leg=0.0, podL=0.0, podR=0.0, augL=0.0, augR=0.0, T=self.B.peel)
         ts = t - ev["hand"]
         d = self.sim_pose(min(ts, self.sim_tow0))
@@ -593,16 +656,16 @@ class Mission:
         return d
 
     def set_blend(self, Wd_home):
-        """offset of the D51 seat from the D50 flight at the end of the stroke: removed over the flight"""
+        """the D51 seat at the end of the stroke; the dart slides from it at the muzzle speed to the separation, where
+        the D51 pick's flight starts (same seat: tools.system_landing launches from it)"""
         ev = self.events
-        tm = self.m_fire + (ev["home"] - ev["release"])
-        p50, R50 = self.m_root(tm)
-        p50 = self.w2b(p50)
-        R51, p51 = Wd_home[:3, :3], Wd_home[:3, 3]
-        dR = R51 @ R50.T
-        self.blend_q = DM.R2q(dR)
-        self.blend_dp = p51 - p50
-        self.blend_deg = math.degrees(math.acos(min(1.0, (np.trace(dR) - 1) / 2)))
+        self.p_home, self.R_home = Wd_home[:3, 3].copy(), Wd_home[:3, :3].copy()
+        self.u_rail = self.B.W[:3, 0].copy()
+        self.v_slide = self.v0
+        p51 = self.p_home + self.u_rail * self.v_slide * (ev["sep"] - ev["home"]) * 1000.0
+        cg0, R0 = self.flight_pose(0.0)
+        self.sep_gap_mm = float(np.linalg.norm(self.w2b(cg0 - self.R_home @ self.f_cgd) - p51))
+        self.tipoff_deg = math.degrees(math.acos(min(1.0, (np.trace(self.R_home @ R0.T) - 1) / 2)))
 
 
 # ============================================================================================== main build
@@ -612,7 +675,7 @@ def build(out, rebuild=False, dt=0.05, say=print):
     D = Dart()
     M = Mission(B, D, say)
     ev = M.events
-    say(f"motion: fire {M.m_fire:.3f}, handover {M.m_hand:.4f}, stroke {M.t_stroke * 1000:.1f} ms; sim contact {M.sim_contact:.3f} s, "
+    say(f"stroke {M.t_stroke * 1000:.1f} ms (D50 trace {M.t_stroke50 * 1000:.1f} ms scaled); sim contact {M.sim_contact:.3f} s, "
         f"tow 40 N at sim {M.sim_t40:.2f} s")
     M.build_front()
 
@@ -622,26 +685,37 @@ def build(out, rebuild=False, dt=0.05, say=print):
                     line_out_m=line_out, dart_flight=0.0, dart_return=0.0, aim_deg=B.pitch,
                     launch_travel=travel, launch_gear_deg=gdeg)
 
-    # ---------------- gear and carriage from the wiper (forward only; the backstop holds the gear in backward runs)
+    # ---------------- gear and carriage from the wiper: sprag #1 locks on every forward degree, the backstop holds the gear
+    # in every backward run, so the big gear follows the CUMULATIVE forward wiper angle of the cycle (interleaved steps)
+    def update_cf():
+        w = np.asarray(M.ww, float)
+        dw = np.diff(w, prepend=w[0])
+        fwd = np.maximum(dw, 0.0)
+        tt = np.asarray(M.wt, float)
+        cf = np.cumsum(fwd)
+        r0 = ev.get("recock0")
+        if r0 is not None:
+            k = int(np.searchsorted(tt, r0))
+            cf[k:] -= cf[k - 1] if k > 0 else 0.0
+        M.cf_t, M.cf = tt, cf
+    M.update_cf = update_cf
+    update_cf()
+
+    def cfwd(t):
+        return float(np.interp(t, M.cf_t, M.cf))
+
     def gear_travel(t):
-        w = M.wiper(t)
         if t < ev["cock0"]:
             return 0.0, 0.0
-        if t <= ev["cocked"]:
-            g = -(w - 0.0) / B.ratio
-            return g, B.travel_for_gear(g)
-        if t < ev["fire0"]:
-            g = -B.cock_stop / B.ratio
-            return g, B.travel_for_gear(g)
         if t < ev["release"]:
-            g = -(B.cock_stop + (w - M.w_fire0)) / B.ratio
+            g = -cfwd(t) / B.ratio
             return g, B.travel_for_gear(g)
         if t <= ev["fire_end"]:
-            g = -(B.cock_stop + (w - M.w_fire0)) / B.ratio
+            g = -cfwd(t) / B.ratio
             x = float(np.interp(t - ev["release"], M.stroke_t, M.stroke_x))
             return max(g, -360.0), x
         if ev.get("recock0") is not None and t >= ev["recock0"]:
-            g = -360.0 - (w - M.w_recock0) / B.ratio
+            g = -360.0 - cfwd(t) / B.ratio
             return g, B.travel_for_gear(g + 360.0)
         x = float(np.interp(t - ev["release"], M.stroke_t, M.stroke_x)) if t - ev["release"] < M.stroke_t[-1] else 0.0
         return -360.0, x
@@ -661,7 +735,8 @@ def build(out, rebuild=False, dt=0.05, say=print):
     JW = B.joint_world(S_home)
     Wd_home = JW["launch_dart_rot"] @ B.dart_place
     M.set_blend(Wd_home)
-    say(f"D50 flight vs D51 seat at the end of the stroke: {np.linalg.norm(M.blend_dp):.1f} mm, {M.blend_deg:.2f} deg (blended out by the impact)")
+    say(f"D51 pick: slide {M.slide_m:.3f} m at {M.v0} m/s, flight {M.t_fl:.3f} s; slide end vs flight start {M.sep_gap_mm:.2f} mm, "
+        f"tip-off {M.tipoff_deg:.2f} deg (let in over 0.15 s)")
 
     # ---------------- the line: rope from the end of the stroke, payout by the peel, through the anchor phase
     t_tow0 = ev["anchored"] + LANDED_DELAY
@@ -752,27 +827,50 @@ def build(out, rebuild=False, dt=0.05, say=print):
     t += 1.0
     M.hold(t)
     ev["recock0"] = t
-    M.w_recock0 = M.ww[-1]
-    cs = B.cock_stop
-    t = M.add_move(cs, lambda a: wiper_speed(0.5 if a > cs - 60.0 else 1.0, 1.2 + 1.7 * a / cs))
+    names = ("re_cock", "re_take_up") if any(x[0] == "re_take_up" for x in B.P.TIMELINE) else ("re_cock",)
+    t, info = M.cock_cycle(t, names)
     ev["recocked"] = t
-    tl_text = {p["name"]: p["text"] for p in B.tl}
-    M.phase("re_cock", ev["recock0"], t + 1.0, tl_text.get("re_cock", ""))
+    M.phase("re_cock", ev["recock0"], t + 1.0, "The next cock with the dart seated: " + info["text"])
     t_end = t + 1.0
     M.hold(t_end)
     ev["end"] = t_end
+    update_cf()
     pins = pin_track()
     M.pins = pins
+    # line slack between the eye and the pusher: carriage draw since the cycle start less the line wound with the pin out
+    # (a take-up winds until the line is taut, 3 N, so the slack never goes below 0)
+    tt, ww = np.asarray(M.wt, float), np.asarray(M.ww, float)
+    slack = np.zeros(len(tt))
+    wound, drawn0, cyc = 0.0, 0.0, None
+    lpd = B.line_per_wiper_deg(M.L0) * 1000.0
+    for i in range(1, len(tt)):
+        t_ = tt[i]
+        in1 = ev["cock0"] <= t_ < ev["release"]
+        in2 = t_ >= ev["recock0"]
+        if not (in1 or in2):
+            wound = 0.0
+            continue
+        c_ = 1 if in1 else 2
+        if c_ != cyc:
+            cyc, wound = c_, 0.0
+        drawn = gear_travel(t_)[1]
+        dw = ww[i] - ww[i - 1]
+        if dw < 0 and pins[i - 1] >= 1.0 - 1e-9:
+            wound = min(drawn, wound - dw * lpd)
+        slack[i] = max(0.0, drawn - wound)
+    M.slack_mm = slack
 
     # ---------------- the rest of the line
     line.run_back(t_end)
 
     # ---------------- samples: fine where things move fast
     ts = set(np.round(np.arange(0.0, t_end + 1e-9, dt), 4))
+    for a_, b_ in ((ev["deploy0"] + 0.5, ev["anchored"] - 0.2), (ev["rover0"] + 0.5, ev["rover1"] - 0.2)):
+        ts = set(x for x in ts if not (a_ < x < b_)) | set(np.round(np.arange(a_, b_, 0.1), 4))
     for a, b, h in ((ev["release"] - 0.02, ev["sep"] + 0.06, 0.002), (ev["sep"], ev["impact"], 1 / 120),
                     (ev["impact"] - 0.02, ev["righting0"] + 0.3, 0.004), (ev["righting0"], ev["deploy0"], 1 / 60),
                     (ev["fire0"] - 0.05, ev["fire_end"] + 0.05, 0.01), (ev["taut"] - 0.2, ev["tension40"] + 0.2, 0.01),
-                    (ev["cock0"], ev["takeup1"], 1 / 30), (ev["recock0"], ev["recocked"], 1 / 30)):
+                    (ev["cock0"], ev["takeup1"], 1 / 25), (ev["recock0"], ev["recocked"], 1 / 25)):
         ts |= set(np.round(np.arange(a, b, h), 4))
     for k_, v_ in ev.items():
         ts.add(round(float(v_), 4))
@@ -1171,18 +1269,13 @@ def line_points(M, B, D, line, t, S, travel, dx):
     d = M.dart_state(t)
     kn = d["knot"]
     # eye -> pusher: straight, or the hanging slack loop between the cock and the end of the take-up
-    slack = 0.0
-    if ev["cock0"] <= t <= ev["cocked"]:
-        slack = travel / 1000.0                                  # the pusher has moved this far toward the eye
-    elif ev["cocked"] < t < ev["takeup1"]:
-        wound = (B.cock_stop - M.wiper(t)) * B.line_per_wiper_deg(M.L0)
-        slack = max(0.0, M.slack_cock - wound)
-    elif ev["fire0"] <= t < ev["release"]:
-        slack = max(0.0, travel / 1000.0 - M.slack_cock)          # the last draw to the release (short cock note)
-    elif ev.get("recock0") is not None and t >= ev["recock0"]:
-        slack = travel / 1000.0
-    d_ep = float(np.linalg.norm(pu - eye)) / 1000.0
-    ep = catenary(eye, pu, (d_ep + slack) * 1000.0, K_EP) if slack > 1e-4 else np.array([eye, pu])
+    slack = float(np.interp(t, M.wt, M.slack_mm)) / 1000.0 if t < ev["release"] or t >= ev["recock0"] else 0.0
+    if slack > 1e-4:                           # the slack hangs between the eye and where the line leaves the carriage (yoke post)
+        xb = B.rail(B.u_exit_back - travel, B.g["y_line"], B.g["w_line"]) + off
+        d_ep = float(np.linalg.norm(xb - eye)) / 1000.0
+        ep = list(catenary(eye, xb, (d_ep + slack) * 1000.0, K_EP - 1)) + [pu]
+    else:
+        ep = [eye, pu]
     ep = pad(list(ep), K_EP)
     # pusher -> dart
     attached = d["mode"] == "carriage" or (d["mode"] == "back" and t >= M.dart_back.t_app[0] and
@@ -1419,18 +1512,42 @@ def checks(M, B, D, enc, ts, say=print):
                          knot_x_m=round(float(imp["knot"][0]) / 1000.0, 3))
     out["rest"] = dict(nose_x_m=round(float(rest["p"][0]) / 1000.0, 3), nose_y_mm=round(float(rest["p"][1]), 1),
                        knot_x_m=round(float(rest["knot"][0]) / 1000.0, 3), off_line_axis_mm=round(float(rest["p"][1]) - 140.0 + 3.5, 1))
-    out["flight_blend"] = dict(offset_mm=round(float(np.linalg.norm(M.blend_dp)), 2), angle_deg=round(M.blend_deg, 3),
-                               dp_mm=np.round(M.blend_dp, 2).tolist())
-    out["d51_range_m"] = B.P.LAUNCH["flight"]["range_m"]
-    out["d51_t_flight_s"] = B.P.LAUNCH["flight"]["t_flight_s"]
-    out["motion_launch"] = M.motion["dart"]["launch_inputs"]
-    out["d51_muzzle_mps"] = None
+    out["separation"] = dict(slide_m=round(M.slide_m, 4), v0=M.v0, gap_mm=round(M.sep_gap_mm, 3), tipoff_deg=round(M.tipoff_deg, 2),
+                             t_flight_s=round(M.t_fl, 3), apex_cg_m=round(float(M.f_cg[:, 2].max()), 3))
+    cls = lambda r: (r["moves"][0].split(":")[0] if r["moves"] else "none")
+
+    def stats(srch):
+        sr = srch["runs"]
+        leg_runs = [r for r in sr if any(m.startswith("leg") for m in r["moves"])]
+        return dict(n=len(sr), seed=srch["seed"], wide=srch.get("wide", 1.0),
+                    moves={c: sum(cls(r) == c for r in sr) for c in sorted(set(cls(r) for r in sr))}, leg=len(leg_runs),
+                    leg_ok=sum(1 for r in leg_runs if r["righted"] and r["anchored"] == 2 and r["held"] >= 40),
+                    righted_anchored_held=sum(1 for r in sr if r["righted"] and r["anchored"] == 2 and r["held"] >= 40),
+                    held=sorted(set(r["held"] for r in sr)),
+                    rest_x_m=[round(float(np.percentile([r["final_p"][0] - M.B2W[0, 3] for r in sr], q)), 2) for q in (0, 50, 100)],
+                    impact_pitch_deg=[round(min(r["flight"]["body_pitch_deg"] for r in sr), 1), round(max(r["flight"]["body_pitch_deg"] for r in sr), 1)],
+                    first_tilt_max=round(max((r["first_tilt"] or 0) for r in sr), 1))
+    out["d51_batch"] = dict(stats(M.search), pick=M.pick["search_id"], inputs=M.pick["inputs"], file=M.pick["search"])
+    import glob
+    out["d51_batches"] = [dict(stats(json.load(open(f))), file=os.path.relpath(f, ROOT))
+                          for f in sorted(glob.glob(os.path.join(BASE, "out", "system", "landing", "search_d51_*.json")))]
     try:
-        ph = json.load(open(os.path.join(BASE, "out", "d51", "physics", "d51_physics.json")))
-        out["d51_muzzle_mps"] = ph["at_34"]["v_muzzle"]
-        out["d51_apex_m"] = ph["at_34"]["apex_m"]
+        d50 = json.load(open(os.path.join(MOTION, "search", "search_results_s12.json")))
+        out["d50_batch"] = dict(n=len(d50["runs"]), leg=sum(any(m.startswith("leg") for m in r["moves"]) for r in d50["runs"]))
     except Exception:
         pass
+    lf = B.P.LAUNCH["flight"]
+    out["d51_range_m"] = lf["range_m"]
+    out["d51_t_flight_s"] = lf["t_flight_s"]
+    out["d51_apex_m"] = lf.get("apex_m")
+    out["d51_flight_note"] = lf.get("note", "")
+    out["motion_launch"] = M.motion["dart"]["launch_inputs"]
+    out["d51_muzzle_mps"] = lf.get("v_muzzle")
+    if out["d51_muzzle_mps"] is None:
+        try:
+            out["d51_muzzle_mps"] = json.load(open(os.path.join(BASE, "out", "d51", "physics", "d51_physics.json")))["at_34"]["v_muzzle"]
+        except Exception:
+            pass
     lo = enc["line_out"]
     out["line_out_m"] = dict(after_flight=round(float(np.interp(ev["impact"], ts, lo)), 3),
                              at_tow_start=round(float(np.interp(ev["tow0"], ts, lo)), 3),
@@ -1438,6 +1555,7 @@ def checks(M, B, D, enc, ts, say=print):
                              max=round(float(lo.max()), 3))
     out["timeline_line_out_m"] = {k: v.get("line_out_m") for k, v in B.tl_targets.items() if v and "line_out_m" in v}
     out["rover_travel_m"] = round(max(r[1] for r in M.rover) / 1000.0, 3)
+    out["cap_tow"] = M.pick.get("cap_tow")
     d40 = M.dart_state(ev["tension40"] + 0.01)
     rt_top = B.rail(*B.roller_c(0.0)) + np.array([0, 0, B.rp])
     h_r = (rt_top[2] - GROUND_BASE_Z) / 1000.0
@@ -1450,8 +1568,13 @@ def checks(M, B, D, enc, ts, say=print):
     out["tow_angle"] = dict(roller_m=round(h_r, 3), start_deg=round(math.degrees(math.atan2(h_r - kz, d_start)), 1),
                             cap_deg=round(math.degrees(math.atan2(h_r - kz, B.tow_cap_m)), 1), sim_deg=round(sim_deg, 1))
     out["events"] = {k: round(float(v), 3) for k, v in ev.items()}
-    out["takeup_wiper_deg"] = round(M.w_takeup, 1)
-    out["timeline_takeup_wiper_deg"] = abs(B.tl_targets["cock"]["wiper_deg"] - B.tl_targets["take_up"]["wiper_deg"])
+    c1 = M.cycle1
+    m1 = (np.asarray(M.wt) >= ev["cock0"]) & (np.asarray(M.wt) < ev["fire0"])
+    mr = (np.asarray(M.wt) >= ev["fire0"]) & (np.asarray(M.wt) < ev["release"])
+    out["cock_cycle"] = dict(n_fwd=c1["n_fwd"], n_back=c1["n_back"], fwd_deg=round(c1["fwd_deg"], 1), back_deg=round(c1["back_deg"], 1),
+                             duration_s=round(ev["takeup1"] - ev["cock0"], 2), max_slack_mm=round(float(M.slack_mm[m1].max()), 1),
+                             slack_at_release_mm=round(float(M.slack_mm[mr].max()) if mr.any() else 0.0, 1),
+                             params_max_slack_mm=(B.d51.get("cock_steps") or {}).get("max_slack_mm"))
     out["approach"] = dict(v_mps=round(M.dart_back.v_app, 4), reel_mps=round(M.dart_back.v_reel, 4))
     out["timeline_durations_s"] = {p["name"]: round(p["t1"] - p["t0"], 2) for p in B.tl}
     out["system_durations_s"] = {p["name"]: round(p["t1"] - p["t0"], 2) for p in M.phases}
@@ -1476,12 +1599,19 @@ def collide(M, B, D, enc, ts, say=print):
     joint = {p["name"]: p["joint"] for p in B.parts}
     names = [p["name"] for p in B.parts]
     cloud = D.cloud[::3]
-    picks = [("load", 1.0), ("cocked", ev["cocked"] + 0.1), ("take-up end", ev["takeup1"]), ("release", ev["release"]),
-             ("stroke half", ev["release"] + 0.03), ("leaves the cradle", ev["sep"] - 0.005)]
+    picks = [("load", 1.0)]
+    sl, tw = np.asarray(M.slack_mm), np.asarray(M.wt)
+    for i in range(1, len(sl) - 1):                      # every slack peak of the cock / take-up cycles (end of each forward step)
+        if sl[i] > 1.0 and sl[i] >= sl[i - 1] and sl[i] > sl[i + 1] and (not picks or tw[i] - picks[-1][1] > 0.2):
+            picks.append((f"cock step, slack {sl[i]:.0f} mm", float(tw[i])))
+    picks += [("take-up end", ev["takeup1"]), ("release", ev["release"]), ("stroke half", ev["release"] + 0.02)]
+    for k in range(9):
+        tt = ev["home"] + (ev["sep"] + 0.06 - ev["home"]) * k / 8.0
+        picks.append((f"slide / exit {1000 * (tt - ev['home']):.0f} ms", tt))
     a0, a1 = M.dart_back.t_app
     for k, u in enumerate(np.linspace(0.0, 1.0, 21)):
         picks.append((f"approach {u:.2f}", a0 + (a1 - a0) * u))
-    picks += [("seated", ev["seated"] + 0.2), ("re-cocked", ev["recocked"])]
+    picks += [("seated", ev["seated"] + 0.2), ("re-cocked", ev["recocked"] - 0.01)]
     rows = []
     gear_travel = M.travel_at
     for label, t in picks:
@@ -1524,12 +1654,14 @@ def flight_crosscheck(M, B, D):
     cloud = D.cloud / 1000.0
     FL0 = DM.Flight3D(v0=7.0)
     cg = FL0.cg * 1000.0
-    v51 = None
-    try:
-        v51 = json.load(open(os.path.join(BASE, "out", "d51", "physics", "d51_physics.json")))["at_34"]["v_muzzle"]
-    except Exception:
-        v51 = 7.558
-    li = M.motion["dart"]["launch_inputs"]
+    v51 = B.P.LAUNCH["flight"].get("v_muzzle")
+    if v51 is None:
+        try:
+            v51 = json.load(open(os.path.join(BASE, "out", "d51", "physics", "d51_physics.json")))["at_34"]["v_muzzle"]
+        except Exception:
+            v51 = 7.558
+    li = dict(M.pick["inputs"])
+    lm = M.motion["dart"]["launch_inputs"]
 
     def sep(pitch):
         a = math.radians(pitch)
@@ -1537,8 +1669,9 @@ def flight_crosscheck(M, B, D):
         p = np.array([u * math.cos(a) - w * math.sin(a), B.n["Y0"], u * math.sin(a) + w * math.cos(a)])
         return M.b2w(p)
 
-    def run(v0, T_, pitch, tip=True):
-        kw = dict(q0=li["q0"], r0=li["r0"], dth=li["dth"], dpsi=li["dpsi"], wind_y=li["wind_y"]) if tip else {}
+    def run(v0, T_, pitch, tip=True, L=None):
+        L = L or li
+        kw = dict(q0=L["q0"], r0=L["r0"], dth=L["dth"], dpsi=L["dpsi"], wind_y=L["wind_y"]) if tip else {}
         FL = DM.Flight3D(v0=v0, T=T_, **kw)
 
         def stop(t, x, th, psi):
@@ -1552,8 +1685,8 @@ def flight_crosscheck(M, B, D):
         nose = M.w2b(r[1:4] - R @ FL.cg)
         return dict(v0=v0, peel_n=T_, rail_deg=pitch, tip_off=tip, impact_nose_m=round(float(nose[0]) / 1000.0, 3), t_s=round(float(r[0]), 3),
                     apex_cg_m=round(float(rows[:, 3].max()), 3), impact_pitch_deg=round(math.degrees(r[4]), 1))
-    return dict(v51=v51, rows=[run(li["v0"], 0.25, li["rail_deg"]), run(li["v0"], 0.25, B.pitch), run(v51, B.peel, B.pitch),
-                               run(v51, B.peel, B.pitch, tip=False), run(v51, 0.25, B.pitch, tip=False)])
+    return dict(v51=v51, rows=[run(li["v0"], B.peel, B.pitch), run(v51, B.peel, B.pitch, tip=False), run(v51, 0.25, B.pitch, tip=False),
+                               run(lm["v0"], 0.25, lm["rail_deg"], L=lm)])
 
 
 def source_state():
@@ -1582,8 +1715,9 @@ def write_notes(out, M, B, D, chk, fx, src):
     A("Page: `base/out/system/sim.html`, built by `python -m tools.system_sim --shots` (from `base/`; the D51 build is forced). "
       f"Built {src['built']} from base/cad/parts and spec/params.py at {src['head']}"
       + (f" with uncommitted changes in {', '.join(src['dirty'])} (the base was being made more compact while this ran)" if src["dirty"] else "")
-      + ", kedge/out35, render/motion/motion.json and render/motion/sim/sim_pick_out35.json. Rerun after any base or dart change: "
-      "every number below is recomputed.")
+      + ", kedge/out35 and the D51 landing pick in base/out/system/landing (tools/system_landing.py; render/motion/motion.json only "
+      "for the carriage stroke shape). Rerun `python -m tools.system_landing --node-path <rapier dir>` when the launch or the dart "
+      "changes, then `python -m tools.system_sim --shots`: every number below is recomputed.")
     A("")
     A("## How the page is put together")
     A("")
@@ -1592,66 +1726,104 @@ def write_notes(out, M, B, D, chk, fx, src):
       "wiper; line counted on the spool pack radius). The rover is not modelled: during the tow the whole base slides along x.")
     A("- Dart: kedge/out35 parts and meshes; leg, pods, deploy axle and augers posed with the parts.json joints (world = T(pos) "
       "RotY(sgn deg) local).")
-    A("- Dart motion: the shot on the D51 carriage (the D50 carriage stroke trace from motion.json, same springs and release "
-      f"table: {c['events']['home'] - c['events']['release']:.4f} s), then the motion.json flight blended from the D51 seat into the "
-      "physics path before the impact, then the v35 sim trace (bounce, righting by the leg, pods, drills, the tow pitching the "
-      "nose up). Release, reel-in and the approach into the carriage are kinematic (no sim).")
+    A("- Dart motion: the shot on the D51 carriage (stroke time from base/physics d51, the D50 carriage trace shape), the slide out "
+      "of the cradle, then the D51 flight and the v35 righting / anchoring / tow sim of the representative run from "
+      "tools/system_landing.py (base/out/system/landing: the flight rows and the per-step sim trace, committed so the page "
+      "rebuilds without node). Release, reel-in and the approach into the carriage are kinematic (no sim).")
     A("- Line: spincast.line_head inside the reel, straight along the line axis from the eye to the pusher hole, over the lip "
       "roller when the dart is ahead and below (the launch line rule), and render/motion/rope.py for the free line from the end "
       "of the stroke until it is taut in the tow (0.8 N peel, no overrun: the spool does not turn).")
     A("")
     A("## Where the base and the dart data disagree")
     A("")
-    f0, f1, f2, f3, f4 = fx["rows"]
-    A(f"1. **Range.** Base D51 physics (point mass, 34 deg, {c['d51_muzzle_mps']:.2f} m/s, 0.8 N peel): **{c['d51_range_m']:.2f} m** "
-      f"from the ground point under the rail pivot. The dart physics this page flies (render/motion pick: {li['v0']} m/s, "
-      f"{li['rail_deg']:.2f} deg, 0.25 N payout drag, kedge/flight34 strip aero, tip-off): nose impact **{c['impact']['nose_x_m']:.2f} m**, "
-      f"and after the bounce and roll it rests and anchors at **{c['rest']['nose_x_m']:.2f} m** (tail knot {c['rest']['knot_x_m']:.2f} m). "
-      f"The same dart model fed the D51 launch ({fx['v51']:.2f} m/s, 0.8 N peel, 34 deg) also lands at {f2['impact_nose_m']:.2f} m "
-      f"({f3['impact_nose_m']:.2f} m without tip-off and wind; {f4['impact_nose_m']:.2f} m at 0.25 N): the faster D51 shot and its "
-      "larger peel cancel in the dart model, so the gap to 4.31 m is the two flight models (point mass vs strip aero), about "
-      f"{100 * (f2['impact_nose_m'] / c['d51_range_m'] - 1):.0f} percent, plus a {c['rest']['nose_x_m'] - c['impact']['nose_x_m']:.2f} m roll the base never counts.")
-    A(f"2. **Launch speed.** D51 {c['d51_muzzle_mps']:.2f} m/s (base/physics d51.py, v35 249.6 g, 12.1 J) vs the dart pick "
-      f"{li['v0']} m/s (dart_model.launch_trace: base/physics launcher.py with its 279 g default dart, D50).")
-    A(f"3. **Rail angle and seat.** D51 is fixed at {B.pitch:.0f} deg; the flight data left the D50 rail at {li['rail_deg']:.2f} deg. At the end "
-      f"of the stroke the D51 seat and the D50 flight differ by {c['flight_blend']['offset_mm']:.1f} mm and {c['flight_blend']['angle_deg']:.2f} deg "
-      "(blended out over the flight). The dart on the D51 cradle: tail exactly on the pusher face "
-      f"(u {c['seat']['tail_u_mm']:.1f} vs {c['seat']['pusher_face_u_mm']:.1f}), axis at w {c['seat']['axis_w_mm']:.1f} (the base rests it 0.4 low), "
-      "no overlap with any base part (check below).")
-    A(f"4. **Flight time and apex.** D51 physics {c['d51_t_flight_s']:.2f} s, apex {c.get('d51_apex_m', 0):.2f} m; the flown pick "
-      f"{f0['t_s']:.2f} s, CG apex {f0['apex_cg_m']:.2f} m; the dart model with the D51 launch {f2['t_s']:.2f} s, {f2['apex_cg_m']:.2f} m. "
-      f"Impact attitude {f0['impact_pitch_deg']:.0f} deg nose down (pick) vs {f2['impact_pitch_deg']:.0f} deg (D51 launch): the bounce "
-      "and the rest point would change; the righting sim only exists for the pick.")
-    A(f"5. **Line out.** TIMELINE: {c['timeline_line_out_m'].get('flight')} m after the flight, tow to {c['timeline_line_out_m'].get('tow')} m, "
-      f"reel-in to {c['timeline_line_out_m'].get('reel_in')} m. Here: {c['line_out_m']['after_flight']:.2f} m at the impact (agrees), "
-      f"{c['line_out_m']['at_tow_start']:.2f} m once the dart has rolled to rest, {c['line_out_m']['at_tow_end']:.2f} m at the tow cap "
-      f"(the dart {B.tow_cap_m:.1f} m off the lip roller; line out counts from the load state and includes the "
-      f"{np.linalg.norm(B.rail(*B.roller_c(0.0)) - B.pusher(0.0)) / 1000:.2f} m from the pusher to the roller once the dart is off the carriage). The page reads the TIMELINE's 1.6 m and 0.4 m as distances from the lip roller.")
-    A(f"6. **The tow moves the rover.** The TIMELINE winds 3.0 m in the tow with the base fixed and the dart anchored, which only works "
-      f"if the rover moves: here it winches itself {c['rover_travel_m']:.2f} m toward the anchor at the {B.tow_limit:.0f} N tow limit "
-      f"({sd['tow']:.0f} s in all, the rover at {c['rover_travel_m'] / max(1e-6, ev['rover1'] - ev['rover0']):.3f} m/s). "
-      "That is a stuck rover dragged at the limit; the firmware TOW state stops when the tension reaches max_n, so a free-rolling "
-      f"rover ends the tow by the cap with the tension below the limit. The sim's tow pulled toward a D50 reel point "
-      f"{M.sim.meta['reel']['y']:.2f} m up, about {c['tow_angle']['sim_deg']:.0f} deg down to the tail; the D51 lip roller is "
-      f"{c['tow_angle']['roller_m']:.2f} m up, so the line comes down at {c['tow_angle']['start_deg']:.0f} deg at the start of the tow "
-      f"and {c['tow_angle']['cap_deg']:.0f} deg at the {B.tow_cap_m:.1f} m cap. The steeper pull on the tail is not simulated (the sim "
-      f"pitched the dart {c['sim']['pitch_at_40n_deg']:.1f} deg nose up at 40 N; the page holds that).")
-    A(f"7. **Take-up.** The cock leaves {B.cock_frac * B.n['stroke']:.0f} mm of line slack "
-      f"(the pusher moves {B.cock_frac * B.n['stroke']:.0f} mm toward the eye): {c['takeup_wiper_deg']:.0f} wiper deg with the spool in params now "
-      f"(pack r {r_now:.1f} mm), vs {c['timeline_takeup_wiper_deg']:.0f} in the TIMELINE and '0.26 m = 1.3 wiper turns' in D51.md.")
-    A(f"8. **The cock slack has no room.** Those {B.cock_frac * B.n['stroke']:.0f} mm of line lie in the "
-      f"{np.linalg.norm(B.eye() - B.pusher(B.cock_frac * B.n['stroke'])):.0f} mm between the eye and the cocked pusher. Drawn hanging free "
-      "(as here) it passes through the rail rear, the yoke, the reel frame and the e-bay (check below); D51.md's short-cock note "
-      "only covers 20 to 45 mm. Where the full slack goes (and that it never snags the yoke) is open.")
+    f0, f1, f2, f3 = fx["rows"]
+    db, sp = c["d51_batch"], c["separation"]
+    nomb = max((x for x in c["d51_batches"] if x["wide"] == 1.0), key=lambda x: x["n"], default=db)
+    pin = db["inputs"]
+    A(f"1. **Range.** The page now flies the real D51 launch: {pin['v0']} m/s (params LAUNCH.flight {c['d51_muzzle_mps']:.2f}), 34 deg, "
+      f"{B.peel} N spincast peel as the payout drag, from the D51 seat (tools/system_landing.py: render/motion's Flight3D, then the "
+      f"kedge v35 righting sim from the flight's end state). Nose impact **{c['impact']['nose_x_m']:.2f} m** from the ground point "
+      f"under the rail pivot, rest and anchor at **{c['rest']['nose_x_m']:.2f} m** (tail knot {c['rest']['knot_x_m']:.2f} m); over the "
+      f"nominal batch the rest point spans {nomb['rest_x_m'][0]:.2f} to {nomb['rest_x_m'][2]:.2f} m (median {nomb['rest_x_m'][1]:.2f}). The base's "
+      f"point-mass physics says **{c['d51_range_m']:.2f} m**: the dart model lands {f1['impact_nose_m']:.2f} m without tip-off and wind "
+      f"({100 * (f1['impact_nose_m'] / c['d51_range_m'] - 1):+.0f} percent), {f2['impact_nose_m']:.2f} m at 0.25 N, and the dart then rolls "
+      f"{c['rest']['nose_x_m'] - c['impact']['nose_x_m']:.2f} m on, which the base never counts. The old render/motion pick (D50 rail, "
+      f"{li['v0']} m/s, 0.25 N) landed at {f3['impact_nose_m']:.2f} m: no longer used.")
+    A(f"2. **Launch speed and stroke.** Agree now: the page uses the params muzzle speed and the base physics stroke "
+      f"({c['events']['home'] - c['events']['release']:.4f} s for the three springs; the D50 carriage trace shape is scaled to it). "
+      f"render/motion's pick used {li['v0']} m/s (base/physics launcher.py with its 279 g default dart and the D50 two springs).")
+    A(f"3. **Seat and separation.** The search launched from the D51 seat itself, so the slide out of the cradle ends "
+      f"{sp['gap_mm']:.2f} mm from the flight's start. The dart slides without rotation while its tail is in the cradle (the render "
+      f"model rotated it there, which dipped the pods 0.6 mm into the stop frames) and the {sp['tipoff_deg']:.1f} deg tip-off attitude "
+      "comes in over the first 0.15 s of flight. The dart on the cradle: tail exactly on the pusher face "
+      f"(u {c['seat']['tail_u_mm']:.1f} vs {c['seat']['pusher_face_u_mm']:.1f}), axis at w {c['seat']['axis_w_mm']:.1f} (the base rests it 0.4 low), no "
+      "overlap with any base part, also passing under the D51i centre spring bridge (check below).")
+    A(f"4. **Flight time and apex.** Base physics {c['d51_t_flight_s']:.2f} s, apex {c.get('d51_apex_m') or 0:.2f} m; the dart model "
+      f"{f0['t_s']:.2f} s from the lip roller, CG apex {f0['apex_cg_m']:.2f} m above the ground, impact {f0['impact_pitch_deg']:.0f} deg "
+      f"nose down (nominal batch {nomb['impact_pitch_deg'][0]:.0f} to {nomb['impact_pitch_deg'][1]:.0f}).")
+    nom = max((x for x in c["d51_batches"] if x["wide"] == 1.0), key=lambda x: x["n"], default=None)
+    wid = max((x for x in c["d51_batches"] if x["wide"] > 1.0), key=lambda x: x["n"], default=None)
+    leg_pick = any(m.startswith("leg") for m in [mm["move"] for mm in M.sim.summary["moves"]])
+    txt = "5. **The righting leg is rarely needed at the D51 launch.** "
+    if nom:
+        txt += (f"In {nom['n']} D51 launches with render/motion's disturbances (tip-off up to 1 rad/s and 5 deg, yaw alike, cross-wind "
+                f"1.5 m/s) the dart never lands inverted: {', '.join(f'{k} {v}' for k, v in nom['moves'].items())}, {nom['leg']} used the leg, "
+                f"largest tilt after landing {nom['first_tilt_max']:.0f} deg; {nom['righted_anchored_held']} of {nom['n']} righted, planted both "
+                f"drills and held {', '.join(str(h) for h in nom['held'])} N; rest {nom['rest_x_m'][0]:.2f} to {nom['rest_x_m'][2]:.2f} m. ")
+    if wid:
+        txt += (f"With the disturbances doubled ({wid['n']} runs) {wid['leg']} landed inverted and used the leg, {wid['leg_ok']} of them also "
+                "righted, anchored and held. ")
+    txt += (f"At the D50 launch {c.get('d50_batch', {}).get('leg', '?')} of {c.get('d50_batch', {}).get('n', '?')} needed the leg. The faster, "
+            "flatter D51 shot hits nose down and the dart falls onto a flank, which a pod roll fixes. ")
+    if leg_pick:
+        txt += (f"The page flies one of the leg runs (batch {db['file'].split('/')[-1]} run {db['pick']}: tip-off {pin['q0']:+.2f} rad/s and "
+                f"{pin['dth']:+.1f} deg, yaw {pin['r0']:+.2f} rad/s, cross-wind {pin['wind_y']:+.2f} m/s) so the leg's job is visible; it is not the "
+                "typical D51 landing. `python -m tools.system_sim --pick pick_d51_podroll.json` flies the representative nominal run "
+                "(pod roll, rest at the median).")
+    else:
+        txt += f"The page flies the representative run (commonest righting, rest nearest the median: run {db['pick']})."
+    A(txt)
+    A(f"6. **Line out.** TIMELINE: {c['timeline_line_out_m'].get('flight')} m after the flight, tow to {c['timeline_line_out_m'].get('tow')} m, "
+      f"reel-in to {c['timeline_line_out_m'].get('reel_in')} m. Here: {c['line_out_m']['after_flight']:.2f} m at the impact, "
+      f"{c['line_out_m']['at_tow_start']:.2f} m once the dart is at rest, {c['line_out_m']['at_tow_end']:.2f} m at the tow cap (the dart "
+      f"{B.tow_cap_m:.1f} m off the lip roller; line out counts from the load state and includes the "
+      f"{np.linalg.norm(B.rail(*B.roller_c(0.0)) - B.pusher(0.0)) / 1000:.2f} m from the pusher to the roller once the dart is off the carriage). "
+      f"The spool holds {B.spool_m:.0f} m. The page reads the TIMELINE's tow and reel-in lengths as distances from the lip roller.")
+    tlo = c["timeline_line_out_m"]
+    A(f"7. **The tow moves the rover.** The TIMELINE winds {tlo.get('flight', 0) - tlo.get('tow', 0):.1f} m in the tow with the base fixed and "
+      f"the dart anchored, which only works if the rover moves: here it winches itself {c['rover_travel_m']:.2f} m toward the anchor at "
+      f"the {B.tow_limit:.0f} N tow limit (the rover at {c['rover_travel_m'] / max(1e-6, ev['rover1'] - ev['rover0']):.3f} m/s). That is a "
+      "stuck rover dragged at the limit; the firmware TOW state stops when the tension reaches max_n, so a free-rolling rover ends the "
+      "tow by the cap with the tension below the limit. The tow pitch is simulated with the line from the D51 lip roller top "
+      f"({c['tow_angle']['roller_m']:.2f} m up): at the start of the tow ({c['tow_angle']['start_deg']:.0f} deg down to the tail) the dart pitches "
+      f"{c['sim']['pitch_at_40n_deg']:.1f} deg nose up at 40 N"
+      + (f"; rerun with the roller at the {c['cap_tow']['cap_m']:.1f} m cap (line {c['cap_tow']['roller_at_cap']['line_deg']:.0f} deg) it pitches "
+         f"{c['cap_tow']['roller_at_cap']['pitch_at_40n_deg']:.1f} deg and the anchors let go at {c['cap_tow']['roller_at_cap']['moved_at_n']:.1f} N "
+         f"(at the start {c['cap_tow']['roller_at_base']['moved_at_n']:.1f} N): the steeper line costs about "
+         f"{c['cap_tow']['roller_at_base']['moved_at_n'] - c['cap_tow']['roller_at_cap']['moved_at_n']:.1f} N of holding, still above the 40 N limit "
+         "(sim_pick_d51_cap.json). The page shows the start-of-tow pitch through the whole tow." if c.get("cap_tow") else "; the cap angle is not simulated.")
+      + f" The D51 tow cap is {B.tow_cap_m:.1f} m at 40 N now (three springs hold the carriage on its stop).")
+    cc = c["cock_cycle"]
+    A(f"8. **Cock slack: resolved by the interleaved cock.** The TIMELINE now cocks in {cc['n_fwd']} forward steps with a take-up after each "
+      f"({cc['fwd_deg']:.0f} deg forward, {cc['back_deg']:.0f} deg backward, {cc['duration_s']:.1f} s here): the slack between the eye and the "
+      f"pusher peaks at {cc['max_slack_mm']:.0f} mm (params cock_steps max_slack_mm {cc['params_max_slack_mm']}), counted here from the carriage "
+      f"draw less the line wound once the pin is out. The fire run draws the last {cc['slack_at_release_mm']:.0f} mm after the final "
+      "take-up (D51.md short-cock note). The small loop is drawn hanging free and the check below finds "
+      + ("no base part in its way." if not any(r_["line_inside"] for r_ in c.get("collide", []) if r_["state"].startswith("cock step")) else
+         "it touching base parts at some steps (table).")
+      + " The previous one-shot cock left 224 mm of slack that had nowhere to go.")
     A(f"9. **Durations.** The TIMELINE is schematic; real time here: " + ", ".join(
-        f"{k} {td.get(k, '-')} s -> {sd[k]:.1f} s" for k in ("cock", "take_up", "fire", "anchor", "tow", "release", "reel_in", "approach") if k in sd)
+        f"{k} {td.get(k, '-')} s -> {sd[k]:.1f} s" for k in ("fire", "anchor", "tow", "release", "reel_in", "approach") if k in sd)
+      + f"; the cock and take-up {sd.get('cock_take_up', 0):.1f} s (TIMELINE step durations)"
       + f". The dart's own landing, righting and anchoring take {sd['landing'] + sd['righting'] + sd['anchor']:.1f} s.")
     A("10. **Reel-in end.** D51.md section 6 ends REEL_IN at about 1.5 m of line and runs APPROACH (30 percent) from there; the TIMELINE "
       "reels in at full duty to 0.4 m. The page follows the TIMELINE.")
-    A(f"11. **The dart rests off the line axis** by {c['rest']['off_line_axis_mm']:.0f} mm (the pick's 0.5 m/s cross-wind); the base assumes "
+    A(f"11. **The dart rests off the line axis** by {abs(c['rest']['off_line_axis_mm']):.0f} mm to the "
+      f"{'left' if c['rest']['off_line_axis_mm'] > 0 else 'right'} (cross-wind {pin['wind_y']:+.2f} m/s); the base assumes "
       "the dart on the axis. Harmless for the line over the lip roller groove.")
     A("12. **Agree:** the tail knot (v35 parts.json (154.2, 3.5, -2.4) and the base's tie() both put it at rail (76.4, -3.5, 82.2): "
-      f"eye, pusher hole and knot collinear within {c['line_load']['off_axis_mm']:.1f} mm), dart mass 249.6 g, folded envelope, the tail tie.")
+      f"eye, pusher hole and knot collinear within {c['line_load']['off_axis_mm']:.1f} mm), dart mass 249.6 g, folded envelope, the tail tie, "
+      "the launch speed and stroke (item 2).")
     A("13. **Sim contact.** The sim's soft contact lets the dart dip "
       f"{-c['dart_lowest_above_ground_mm']['min']:.1f} mm into the ground in the bounce and about 0.2 mm at rest (render/motion README).")
     A("")
@@ -1741,8 +1913,7 @@ def shots(out, data, say=print):
 
 SHOT_PLAN = {         # (fraction of the phase, camera); "@t" fractions are absolute event names
     "load": [(0.5, "overview"), (0.5, "rail"), (0.5, "seat")],
-    "cock": [(0.99, "rail"), (0.99, "seat")],
-    "take_up": [(0.5, "seat"), (0.9, "seat")],
+    "cock_take_up": [(0.5, "rail"), ("cocked", "seat"), (0.97, "seat")],
     "fire": [("release", "seat"), ("home", "rail"), ("sep", "muzzle")],
     "flight": [(0.25, "follow"), (0.5, "overview"), (0.85, "follow")],
     "landing": [(0.03, "dart"), (0.3, "dart"), (0.9, "dart")],
@@ -1763,7 +1934,10 @@ def main(argv=None):
     ap.add_argument("--shots", action="store_true", help="screenshots of every phase into OUT/shots")
     ap.add_argument("--dt", type=float, default=0.05)
     ap.add_argument("--page-only", action="store_true", help="rewrite sim.html from the cached data (after page edits)")
+    ap.add_argument("--pick", default="pick_d51.json", help="landing pick in OUT/landing (pick_d51_podroll.json: the nominal "
+                    "representative D51 landing, righted by a pod roll)")
     a = ap.parse_args(argv)
+    os.environ["SYSTEM_PICK"] = a.pick
     os.makedirs(a.out, exist_ok=True)
     t0 = time.time()
     cache = os.path.join(a.out, "base", "page_data.json")

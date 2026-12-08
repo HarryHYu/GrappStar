@@ -250,9 +250,11 @@ def main():
             rope_fail["dart_side_checks"] = rc
         fails.update({"rope | " + k: v for k, v in rope_fail.items()})
     rep = dict(out=OUT, ref=REF or "base/cad/parts/launch_dart_v30_solid.npz", states=len(states),
+               build=getattr(P, "BUILD", "D50"), params_version=getattr(P, "VERSION", ""),
                overlaps_new=worst["new"], overlaps_ref=worst["ref"], overlaps_rope=worst.get("rope"), rope_checks=rc if rope is not None else None,
                fails=fails, line_model_overlaps=line_model, rest=rest, seconds=round(time.time() - t0))
-    json.dump(rep, open(os.path.join(OUT, "launcher_fit.json"), "w"), indent=1, default=str)
+    # D51: LAUNCHER_FIT_JSON (env) writes the report elsewhere (base/out/d51), so the dart's own out folder keeps its file
+    json.dump(rep, open(os.environ.get("LAUNCHER_FIT_JSON") or os.path.join(OUT, "launcher_fit.json"), "w"), indent=1, default=str)
     print(json.dumps(rep, indent=1, default=str))
     print("FITS" if not fails else "DOES NOT FIT")
 

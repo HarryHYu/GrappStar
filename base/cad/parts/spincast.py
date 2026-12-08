@@ -176,7 +176,8 @@ def rotor_solid(P):
     r = r - (cylY(R + 2.0, yf - 1.25, yf + 0.02) - ch)
     lip = Manifold.cylinder(1.36, R - 1.35, R, 96).rotate((-90, 0, 0)).translate((0, yf - 20.1, 0))
     r = r - (cylY(R + 2.0, yf - 20.1, yf - 18.75) - lip)
-    r = r - cylX(2.6, R - 4.0, R + 1.0, y=n["pin_y"], z=0.0)               # pin guide
+    r = r - (cylX(2.6, R - 4.0, R + 1.0, y=n["pin_y"], z=0.0)
+             - box(R - 5.0, R + 2.0, n["pin_y"] - 3.0, n["pin_y"] + 3.0, -3.0, -2.15))  # pin guide with a flat (pin cannot turn)
     r = r - prim.place(prim.cyl(1.25, 12.0), tf.mul(tf.T(0, yf - 3.0, 0), tf.Ry(90)))   # radial M3 set screw (x)
     return r
 
@@ -187,6 +188,7 @@ def pin_solid(P):
     n = N(P)
     R = n["R"]
     p = cylX(2.45, R - 5.7, R + n["pin_out"], y=n["pin_y"], z=0.0)
+    p = p - box(R - 7.0, R + n["pin_out"] + 1.0, n["pin_y"] - 3.0, n["pin_y"] + 3.0, -3.0, -1.9)   # print flat (and it keys in the guide flat)
     peg = cylY(1.15, n["disc_y"][0] + 0.3, n["pin_y"], x=n["peg_r_out"], z=0.0)
     return p + peg
 
@@ -257,11 +259,12 @@ def cover_solid(P):
             Manifold.cylinder(1.2, 2.0, 3.2, 32).translate((0, 0, -0.6))
         c = c - prim.place(tor, tf.mul(tf.T(0, y, 0), tf.Rx(-90)))
     c = c - box(-12.0, 12.0, c0 - 1.0, c1 - 6.0, -R - 10.0, -R - 2.0)  # threading window at the bottom
-    for psi in (160.0, 320.0):
+    for psi in (160.0, 320.0):                                   # rim tabs onto the bracket posts (M3 x 12 from the front)
         x, _, z = _ang(psi, R + 5.5, 0.0)
-        c = c + cylY(4.0, n["br_y"][1], c0 + 2.0, x=x, z=z)
-        c = c + prim.place(box(-4.0, 4.0, c0, c0 + 6.0, 0.0, 3.5), tf.mul(tf.T(x, 0, z), tf.Ry(psi - 90.0)))
-        c = c - cylY(1.25, n["br_y"][1] - 1.0, n["br_y"][1] + 12.0, x=x, z=z)
+        c = c + cylY(4.5, c0, c0 + 5.0, x=x, z=z)
+        c = c + prim.place(box(-4.5, 4.5, c0, c0 + 5.0, 0.0, 3.0), tf.mul(tf.T(x, 0, z), tf.Ry(psi - 90.0)))
+        c = c - cylY(1.7, c0 - 1.0, c0 + 6.0, x=x, z=z)
+        c = c - cylY(3.2, c0 + 2.0, c0 + 6.0, x=x, z=z)
     # fork (built in the turn frame, mapped to the reel frame)
     M = tf.mul(tf.inv(reel_T(n)), turn_frame(n))
     e2_0 = c1 - 1.0 - n["y_turn"]
@@ -301,7 +304,7 @@ def bracket_solid(P):
     shapes.append(Polygon([(xr + 10.0, zr - 25.0), (ix - 8.0, idx[1][1] - 8.0), (ix + 8.0, idx[1][1] - 8.0),
                            (ix + 8.0, idx[0][1] + 8.0), (ix - 8.0, idx[0][1] + 8.0), (xr + 20.0, zr + 10.0)]))
     shapes.append(Polygon([(xr + 25.0, dz), (ix + 8.0, dz), (ix + 8.0, idx[1][1] - 6.0), (xr + 25.0, zr - 20.0)]))
-    poly = unary_union(shapes).difference(Point(0.0, 0.0).buffer(35.0, 128))
+    poly = unary_union(shapes).difference(Point(0.0, 0.0).buffer(35.0, 128)).buffer(0.4, 16).buffer(-0.4, 16)
     cs = prim.shapely_cs(poly)
     pl = prim.place(prim.extrude(cs, b1 - b0, z=0.0), tf.mul(tf.T(0, b0, 0), tf.Rx(90)))
     # extrude along local z then Rx(90): local z -> world -y, so shift: build from b1 down to b0
@@ -310,18 +313,18 @@ def bracket_solid(P):
     for (x, z) in idx:
         s.append(cylY(4.5, g["brI2"][0] + 0.0, b1, x=x, z=z))
     for xx in (xr - 34.0, xr + 34.0):                                       # back ribs (clear of the reel gear r 31.5)
-        s.append(box(xx, xx + 6.0, b0 - 7.0, b0 + 0.01, dz, zr - 33.0))
-    s.append(box(xr - 34.0, ix + 8.0, b0 - 7.0, b1 + 18.0, dz, dz + DECK_T))  # foot
-    s.append(box(xr - 34.0, xr + 30.0, b1 - 0.01, b1 + 18.0, dz, dz + 20.0))  # gusset band at the foot
+        s.append(box(xx + 0.5, xx + 6.0, b0 - 7.0, b0 + 1.0, dz, zr - 33.0))
+    s.append(box(xr - 34.5, ix + 8.5, b0 - 7.0, b1 + 18.0, dz, dz + DECK_T))  # foot
+    s.append(box(xr - 34.5, xr + 30.5, b1 - 0.01, b1 + 18.0, dz, dz + 20.0))  # gusset band at the foot
     b = prim.union(s)
     b = b - cylY(11.0 + fits.HOLE_PRESS / 2, b0 + 0.5, b1 + 3.5, x=xr, z=zr)  # 608 seat
     b = b - cylY(9.0, b0 - 1.0, b0 + 0.6, x=xr, z=zr)                         # lip: the gear collar passes
-    b = b - cylY(15.8, b1, b1 + 4.0, x=xr, z=zr) + (cylY(15.0, b1, b1 + 3.0, x=xr, z=zr) - cylY(11.0, b1, b1 + 4.0, x=xr, z=zr))
     for k in range(3):
         x, _, z = _ang(90.0 + 120.0 * k, 23.0, 0.0)
         b = b - cylY(1.7, b0 - 8.0, b1 + 1.0, x=xr + x, z=zr + z)
-    for lx, _, lz in legs:
-        b = b - cylY(1.7, b0 - 8.0, b1 + 1.0, x=xr + lx, z=zr + lz)
+    for lx, _, lz in legs:                                        # posts up to the cover rim, M3 tapped from the front
+        b = b + cylY(4.5, b1 - 0.01, n["cov_y"][0], x=xr + lx, z=zr + lz)
+        b = b - cylY(1.25, n["cov_y"][0] - 12.0, n["cov_y"][0] + 1.0, x=xr + lx, z=zr + lz)
     for (x, z) in idx:
         b = b - cylY(1.7, g["brI2"][0] - 1.0, b1 + 1.0, x=x, z=z)
     for (x, y) in bracket_deck_holes(P):
@@ -397,11 +400,11 @@ def strut_solid(P):
     v = (a - bpt) / np.linalg.norm(a - bpt)
     nrm = np.array((-v[1], v[0])) * 7.0
     bar = Polygon([tuple(bpt + nrm), tuple(a + nrm), tuple(a - nrm), tuple(bpt - nrm)])
-    poly = unary_union([Polygon(pad_xz), Polygon(low), bar])
+    poly = unary_union([Polygon(pad_xz), Polygon(low), bar]).buffer(0.4, 16).buffer(-0.4, 16)
     cs = prim.shapely_cs(poly)
     st = prim.place(prim.extrude(cs, STRUT_Y[1] - STRUT_Y[0], z=0.0), tf.mul(tf.T(0, STRUT_Y[1], 0), tf.Rx(90)))
-    pad3 = prim.place(prim.extrude(prim.shapely_cs(Polygon(pad_xz)), STRUT_Y[0] - y_w, z=0.0),
-                      tf.mul(tf.T(0, STRUT_Y[0] + 0.01, 0), tf.Rx(90)))
+    pad3 = prim.place(prim.extrude(prim.shapely_cs(Polygon(pad_xz).buffer(-0.3, join_style=2)), STRUT_Y[0] + 1.0 - y_w, z=0.0),
+                      tf.mul(tf.T(0, STRUT_Y[0] + 1.0, 0), tf.Rx(90)))
     st = st + pad3
     for uu in (107.0, 123.0):
         p = tf.apply(W, np.array([[uu, 0.0, 41.0]]))[0]
@@ -472,7 +475,7 @@ def parts(P):
                     notes="Front cover with the axial eye (rounded mouths) and the turn pulley fork; 2 legs, M3 x 12 from the "
                           "bracket back; threading window at the bottom; prints front face down"))
     bk = bracket_solid(P)
-    out.append(Part("spincast_bracket", bk, "PLA", print_tf=_bed(bk, tf.Rx(-90)), color="#9aa4ae",
+    out.append(Part("spincast_bracket", bk, "PLA", print_tf=_bed(bk, tf.I4), color="#9aa4ae",
                     notes="Reel bracket on the deck: 608 seat, spool and cover screws, the SW_INDEX block bosses, 4 x M3 x 10 into "
                           "deck inserts"))
     TF = turn_frame(n)
@@ -546,7 +549,11 @@ def _f(S, k, d):
 
 def kin(P, S):
     n = N(P)
-    w = _f(S, "wiper_deg", 0.0)
+    if S.get("wiper_deg") is not None:
+        w = _f(S, "wiper_deg", 0.0)
+    else:                                                        # other modules' states: the shaft as cad-drum poses it
+        import drum as DR
+        w = float(DR.kin(P, S).get("drum_main", 0.0))
     rot = -n["ratio"] * w + gear_phase(P)
     if S.get("spincast_rotor_deg") is not None:
         rot = _f(S, "spincast_rotor_deg", rot)
@@ -555,7 +562,7 @@ def kin(P, S):
         po = float(np.clip(_f(S, "spincast_pin_out", po), 0.0, 1.0))
     rho = n["rho_in"] + po * (n["rho_out"] - n["rho_in"])
     slide_in = n["peg_r_out"] - _slot_r(n, rho)
-    turn = _f(S, "line_out_m", 0.0) * 1000.0 / R_PATH * 180.0 / math.pi
+    turn = 0.5 * rot                                             # cosmetic (the line speed is not tracked here)
     return {"spincast_rotor": rot, "spincast_pin": slide_in, "spincast_drag": rot - rho, "spincast_turn": turn}
 
 
@@ -577,7 +584,7 @@ def clearances(P):
     return [Clearance("spincast_rotor", "spincast_cover", 0.5, "rotor turns inside the cover"),
             Clearance("spincast_rotor", "spincast_spool", 0.3, "skirt over the stationary spool flange"),
             Clearance("spincast_gear", "spincast_bracket", 0.3, "gear in front of the bracket"),
-            Clearance("drum_coupler", "spincast_bracket", 1.0, "coupler journal over the bracket"),
+            Clearance("drum_coupler", "spincast_bracket", 0.4, "bus gear face 0.5 in front of the bracket plate"),
             Clearance("drum_drive_ring", "spincast_cover", 0.5, "drive ring past the cover front")]
 
 
@@ -595,7 +602,7 @@ def audit_states(P):
         out.append(dict(phase="spincast_mesh", wiper_deg=float(w), pin_out=1.0))
     for po in np.linspace(0.0, 1.0, 11):                           # pin travel through the slot
         out.append(dict(phase="spincast_pin", wiper_deg=0.0, pin_out=float(po)))
-    for w in np.arange(0.0, 360.0, 10.0):                          # index lever round the cam
+    for w in np.arange(0.0, 60.0, 0.5):                            # index lever over one cam period
         out.append(dict(phase="spincast_index", wiper_deg=float(w), pin_out=0.0))
     return out
 
@@ -641,4 +648,152 @@ def line_head(P, S):
 
 
 def steps(P):
-    return []
+    """The whole D51 build order (frame, drive, reel, launcher, line, electronics), plain language, hardware per step.
+    The D50 modules return no steps in D51."""
+    n = N(P)
+    import launch_line as LN
+    deck = ["frame_deck_1", "frame_deck_2"]
+    pull = [f"launch_spring_{sd}_{i}" for sd in "lr" for i in range(5)]
+    return [
+        dict(stage=100, title="Print the parts",
+             text="PLA unless named; PPA-CF: coupler hub, coupler, main shaft, drive ring, motor puck, big gear, gear stub, "
+                  "drive gear, launch sleeve, SW_SEATED plunger and pushrod, reel gear, rotor, pickup pin. Use each part's "
+                  "orientation from the print sheet; 0.2 mm layers, 4 walls on loaded parts; the stop springs, the rotor and "
+                  "the pin at 100 percent infill; the shear pin lies down (D44: print 6, break 3 on a torque arm first). "
+                  "Bought, all in hand: wiper motor, 2 x CSK20PP, 2 x Century C-243 springs, 1 x 608ZZ, 4 x 693ZZ, 8 mm "
+                  "steel rod (2 anchor pins, 2 yoke pegs 20 long, reel stub 59 long with two 0.5 mm filed flats), M3 screws, "
+                  "nuts and heat-set inserts, Dyneema 1 mm.", parts=[]),
+        dict(stage=101, title="Heat-set inserts",
+             text="Insert tip, about 220 C for PLA, 280 C for the PPA-CF puck. Press every M3 x 4 x 5 insert flush: the "
+                  "two deck tiles, the motor plate (leg bridge, can stay), the puck rear lip, the electronics bay bosses.",
+             parts=deck + ["frame_cheek_r", "frame_motor_adapter", "frame_ebay"]),
+        dict(stage=102, title="Deck on the rover",
+             text="Slide the two tiles together on the dovetails. Lay the deck on the rover plate, launch direction forward, "
+                  "mark the perimeter holes, drill 3.4 mm, then M3 x 25 down through every perimeter hole with a washer and "
+                  "nyloc under the plate. Do this first: some rover bolts sit under the feet that come next.", parts=deck),
+        dict(stage=110, title="Motor leg and motor plate",
+             text="Stand the leg on the deck (4 x M3 x 10 into the inserts). Hold the motor plate upright with its bridge on "
+                  "the top of the leg: 2 x M3 x 12 along y through the leg into the bridge inserts.",
+             parts=["frame_motor_leg", "frame_cheek_r"]),
+        dict(stage=111, title="Wiper motor on the puck",
+             text="Battery unplugged. M6 bolts through the puck slots into the motor bosses, shaft centred in the bore, "
+                  "tighten. Feed the puck into the plate window from behind until the lip sits on the plate's rear face; "
+                  "M3 x 12 from the front into the lip inserts. Can stay: post on the plate's rear face (2 x M3 x 12), "
+                  "cable tie round the can.",
+             parts=["frame_motor_adapter", "frame_wiper_motor", "frame_wiper_shaft", "frame_can_stay"]),
+        dict(stage=120, title="Coupler and shear pin",
+             text="Coupler hub onto the wiper shaft flats, M8 nut on the thread inside the hub. Slide the outer coupler "
+                  "over the hub and push one printed shear pin through both (the torque limiter, about 5 N m). The 50T gear "
+                  "on the coupler now drives the reel; its 6-bump cam is the SW_INDEX encoder.",
+             parts=["drum_coupler_hub", "drum_coupler", "drum_shear_pin"]),
+        dict(stage=121, title="Reel bracket",
+             text="Press the 608 into the bracket boss from the front (spool side) until it sits on the lip. Stand the "
+                  "bracket on the deck behind the coupler, plate across the shaft, and fit 4 x M3 x 10 through the foot into "
+                  "the deck inserts.", parts=["spincast_bracket", "spincast_brg"]),
+        dict(stage=122, title="Reel gear and stub shaft",
+             text="Hold the reel gear behind the bracket, in mesh with the coupler's 50T gear, collar toward the bearing. "
+                  "Push the 8 mm stub (flats at both ends) from the front through the 608 into the gear's D bore, flat to "
+                  "flat, until the gear collar touches the bearing's inner race. Tighten the gear's M3 set screw on the "
+                  "flat (a drop of threadlock). Turn the wiper shaft by hand: the reel gear turns without binding.",
+             parts=["spincast_gear", "spincast_stub"]),
+        dict(stage=123, title="Spool, drag disc, pin and rotor",
+             text="Slide the spool over the stub until its rear flange sits on the bracket; 3 x M3 x 12 from the bracket "
+                  "back into the flange. Push the drag disc onto the spool's front boss (the three printed fingers grip it: "
+                  "it must turn by hand with a light drag). Put the pickup pin into the rotor's radial hole, peg toward the "
+                  "spool, then slide the rotor onto the stub so the peg drops into the disc's curved slot; rotor flat to "
+                  "the stub flat, M3 set screw (threadlock). Turn the rotor forward (wind sense, as a BACKWARD wiper run "
+                  "turns it): the pin comes out 3 mm; turn it back: the pin goes in flush.",
+             parts=["spincast_spool", "spincast_drag", "spincast_pin", "spincast_rotor"]),
+        dict(stage=124, title="Cover and turn pulley",
+             text="Slide the cover over the rotor, legs to the bracket, and fit 2 x M3 x 12 from the bracket back into the "
+                  "legs. Press a 693ZZ into the turn pulley. Slide the pulley into the fork at the cover front, held toward "
+                  "the plate with the clearance hole, then push it onto the boss on the other plate and fit the M3 x 10 "
+                  "through the hole and the bearing into the boss (the head clamps the inner race; the pulley spins).",
+             parts=["spincast_cover", "spincast_turn_pulley", "spincast_turn_brg", "spincast_turn_axle"]),
+        dict(stage=125, title="SW_INDEX contact",
+             text="Index lever on the block's pivot, M3 nut in the block's trap with a stripped wire end under it. Hold the "
+                  "block against the two bosses on the front of the reel bracket and fit 2 x M3 x 20 from the bracket back "
+                  "into the block. The lever nub rides the coupler cam: 6 closures per wiper turn.",
+             parts=["drum_index_block", "drum_index_lever"]),
+        dict(stage=130, title="Rail bench 1: join the rail",
+             text="Rear, mid and front rail pieces in a line on a flat table: 2 x M3 x 20 with nuts through each flange "
+                  "pair, tighten evenly, file any step in the track. Splice straps on the wall tops across the front joint "
+                  "(4 x M3 x 10 self tap each).",
+             parts=["launch_rail_rear", "launch_rail_mid", "launch_rail_front", "launch_rail_splice_l", "launch_rail_splice_r"]),
+        dict(stage=131, title="Rail bench 2: big gear and the backstop",
+             text="Press sprag #2 (CSK20PP) into the big gear seat from the sector side, outer keyway on the rib, up to the "
+                  "lip. Check the sense: hold the gear and turn the sprag's inner race; it must turn freely ONE way only. "
+                  "The big gear must be free in the COCK sense (the sector teeth move toward the rack's rear end) and lock "
+                  "the other way; if not, press the sprag out and turn it over. Hold the gear between the cheeks, sector "
+                  "side right, the spacer washer on its left; push the stub in from the RIGHT cheek, rib through the cheek "
+                  "slot and into the sprag's inner keyway, D flat into the left cheek's D hole; C clip in the groove.",
+             parts=["launch_big_gear", "launch_backstop", "launch_gear_stub", "launch_gear_washer", "launch_gear_clip"]),
+        dict(stage=132, title="Rail bench 3: drive gear, sprag #1, sleeve, drive ring",
+             text="Bolt the drive ring to the sleeve flange: lugs in the ring slots, 3 x M3 x 8 from the flange side into "
+                  "the tapped ring. Slide sprag #1 into the drive gear (outer keyway on the gear's rib). Check: seen from "
+                  "the collar side (the motor side), the inner race turns freely counter-clockwise (BACKWARD) and locks "
+                  "clockwise (FORWARD = cock). Hold the drive gear between the cheeks (collar right, spacer washer left) "
+                  "meshing the big gear's full ring; turn the cheek bores so their slots point down and push the sleeve in "
+                  "from the motor side, ribs through the slots, the long rib into the sprag.",
+             parts=["launch_drive_gear", "launch_sprag", "launch_sleeve", "launch_drive_washer", "drum_drive_ring"]),
+        dict(stage=133, title="Rail bench 4: carriage and lip roller",
+             text="Turn the big gear so its toothless gap faces the rack (the backstop lets it turn forward only). Slide the "
+                  "carriage body into the track from the FRONT, rack down, to the stop position. Yoke: pushrod into the "
+                  "block from the rear, plunger pin up from below, head cap on top; yoke onto the carriage rear (key plates "
+                  "in the web slots), 1 x M3 x 10 per side. Press a 20 mm steel peg into each inner peg hole from below. "
+                  "Lip roller: 693ZZ in the roller, a printed thrust washer each side, into the carriage front fork, "
+                  "M3 x 16 and nyloc; it must spin.",
+             parts=["launch_carriage", "launch_carriage_yoke", "launch_seat_plunger", "launch_seat_pushrod", "launch_seat_clip",
+                    "launch_yoke_peg_l", "launch_yoke_peg_r", "launch_muzzle_roller", "launch_muzzle_roller_brg",
+                    "launch_muzzle_roller_axle", "launch_muzzle_washer_l", "launch_muzzle_washer_r"]),
+        dict(stage=134, title="Rail bench 5: stops and contacts",
+             text="Each side, before any spring: stop frame on from the outboard side, 2 x M3 x 12 through the rear foot "
+                  "into the rail wall, 2 x M3 x 16 down through the front foot. Stop spring on its ledges, drawn onto the "
+                  "front wall with 2 x M3 x 20 (6.6 mm preload). SW_HOME (right lip) and SW_SEATED (left lip): nut in the "
+                  "wall slot with a wire under it, M3 x 6 up into the lever boss, lever root M3 x 10 self tap; gap: down "
+                  "to touch, back ONE turn. Carriage on its stop: SW_HOME reads closed; 2 mm back it reads open.",
+             parts=["launch_stop_frame_l", "launch_stop_frame_r", "launch_stop_spring_l", "launch_stop_spring_r",
+                    "launch_sw_home", "launch_sw_home_screw", "launch_sw_home_nut", "launch_sw_seated",
+                    "launch_sw_seated_screw", "launch_sw_seated_nut"]),
+        dict(stage=135, title="Rail bench 6: rail-rear pulleys",
+             text="Press a 693ZZ into each pulley. Top pulley first: slide it into the rear fork from behind, held toward "
+                  "the plate with the clearance holes, then onto the boss of the other plate; M3 x 10 through the hole and "
+                  "the bearing into the boss. Same for the bottom pulley. Both spin freely.",
+             parts=["launch_pulley_top", "launch_pulley_top_brg", "launch_pulley_top_axle", "launch_pulley_bottom",
+                    "launch_pulley_bottom_brg", "launch_pulley_bottom_axle"]),
+        dict(stage=136, title="Rail bench 7: time the big gear (fingers clear)",
+             text="No springs yet. Hold the carriage on its stop and turn the drive gear FORWARD until the first tooth after "
+                  "the gap touches the rearmost rack tooth: that is the shot start. Turning on draws the carriage back; at "
+                  "full draw the cut last tooth lets go (push it home by hand). Turning the drive gear backward does "
+                  "nothing (sprag #1 freewheels, the backstop holds the big gear). Never put a hand in front of the carriage.",
+             parts=[]),
+        dict(stage=140, title="Rail onto the base: shaft, end block, strut",
+             text="Slide the main shaft's spigot into the launch sleeve bore from the motor side, hex through the drive ring, "
+                  "and push the hex end into the coupler socket. Stand the end block on the deck so the sleeve end enters its "
+                  "bushing; 4 x M3 x 10 down through the foot into the deck inserts. Push the end cap onto the spigot end "
+                  "outside the block, M3 x 6 onto the flat. Swing the rail to its angle and fit the strut: pad on the left "
+                  f"rail wall (2 x M3 x 20 into the pilots), lower plate on the end block (2 x M3 x 16). The rail now sits at "
+                  f"{n['pitch']:g} deg.",
+             parts=["drum_shaft", "launch_end_block", "drum_magnet_cap", "launch_strut"]),
+        dict(stage=150, title="Thread the line",
+             text="Wind up to 20 m of 1 mm Dyneema on the spool by hand through the cover window (or run the wiper BACKWARD "
+                  "slowly with the line held taut). Lead the end over the rotor rim, out through the eye, round the turn "
+                  "pulley, back under the rail, round the BACK of the bottom pulley, up and OVER the top pulley, forward "
+                  "along the rail and through the pusher hole. Thread it through the two holes in the dart's tail face and "
+                  "tie it to itself behind the tail (bowline and stopper). Never fire without the tether (D11).",
+             parts=["launch_line_p"] + [f"launch_line_a{k}" for k in range(LN.N_A)] + ["launch_dart"]),
+        dict(stage=160, title="Electronics bay and wiring",
+             text="Battery unplugged before any wire moves. ESP32-S3 DevKitC-1 in its cradle (clamp, 2 x M3 x 8), BTS7960 on "
+                  "its standoffs, perfboard with the dividers, fuse. Wire: BTS7960 RPWM GPIO4 (FORWARD: cock and fire), "
+                  "LPWM GPIO5 (BACKWARD: reel), R_EN GPIO6, L_EN GPIO7, IS to GPIO1 (1 k / 680 R), VBAT GPIO2 (100 k / 22 k); "
+                  "SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO35 (contacts to GND, internal pull-ups). Wiper red to "
+                  "M+, black to M-; never wire the wiper's park switch. Lid on (4 x M3).",
+             parts=["frame_ebay", "frame_ebay_lid", "frame_ebay_esp_clamp", "frame_pcb_esp32", "frame_pcb_bts7960",
+                    "frame_perfboard", "frame_fuse_20a"]),
+        dict(stage=999, title="Springs (test stage 5)",
+             text="Only at the test stage, carriage on its stop, nobody in front: hook each spring on its anchor pin (8 mm "
+                  "rod through post and strap) and on the yoke peg. Safety glasses; nobody beside the rail while cocked; "
+                  "check both hooks before each session.",
+             parts=["launch_anchor_pin_l", "launch_anchor_pin_r", "launch_spring_l_hook_a", "launch_spring_r_hook_a",
+                    "launch_spring_l_hook_c", "launch_spring_r_hook_c"] + pull),
+    ]

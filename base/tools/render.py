@@ -304,6 +304,8 @@ def build_data(asm: Assembly, out: str, states: list[dict], title: str = "") -> 
                           mass_g=None if p.mass_g() is None else round(p.mass_g(), 1), step=p.step,
                           group=gi, place=np.round(np.asarray(place, np.float64), 9).reshape(-1).tolist()))
     box = track_box(meshes, assign, worlds)
+    if not title and getattr(asm.P, "BUILD", "") == "D51":
+        title = "GrappStar D51 MVP base station"
     return dict(title=title or "GrappStar " + " + ".join(asm.modules), subsystems=list(asm.modules), parts=parts,
                 meshes=meshes, tracks=tracks, phase=[S.get("phase", "") for S in states], states=state_columns(states),
                 ground_z=_ground_below(ground_z(asm.P), box), box_track=box)

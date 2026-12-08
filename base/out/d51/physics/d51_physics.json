@@ -1,0 +1,334 @@
+{
+ "params": "base/spec/params.py D51 (GRAPPSTAR_BUILD=D51)",
+ "dart_kg": 0.2496,
+ "pitch_deg": 34.0,
+ "peel_n": 0.8,
+ "flight_gain": 1.05,
+ "peels_n": [
+  0.3,
+  0.5,
+  0.8,
+  1.0
+ ],
+ "table": [
+  {
+   "pitch_deg": 26.0,
+   "range_m": [
+    4.947,
+    4.611,
+    4.153,
+    3.873
+   ],
+   "v_muzzle": 7.565,
+   "t_flight_s": [
+    0.771,
+    0.753,
+    0.727,
+    0.711
+   ],
+   "apex_m": [
+    0.994,
+    0.975,
+    0.948,
+    0.931
+   ]
+  },
+  {
+   "pitch_deg": 28.0,
+   "range_m": [
+    5.063,
+    4.698,
+    4.202,
+    3.902
+   ],
+   "v_muzzle": 7.557,
+   "t_flight_s": [
+    0.809,
+    0.789,
+    0.76,
+    0.741
+   ],
+   "apex_m": [
+    1.073,
+    1.05,
+    1.017,
+    0.997
+   ]
+  },
+  {
+   "pitch_deg": 30.0,
+   "range_m": [
+    5.159,
+    4.764,
+    4.232,
+    3.912
+   ],
+   "v_muzzle": 7.55,
+   "t_flight_s": [
+    0.846,
+    0.823,
+    0.791,
+    0.771
+   ],
+   "apex_m": [
+    1.154,
+    1.127,
+    1.088,
+    1.065
+   ]
+  },
+  {
+   "pitch_deg": 32.0,
+   "range_m": [
+    5.234,
+    4.811,
+    4.244,
+    3.906
+   ],
+   "v_muzzle": 7.542,
+   "t_flight_s": [
+    0.883,
+    0.858,
+    0.821,
+    0.799
+   ],
+   "apex_m": [
+    1.238,
+    1.205,
+    1.161,
+    1.133
+   ]
+  },
+  {
+   "pitch_deg": 34.0,
+   "range_m": [
+    5.288,
+    4.836,
+    4.237,
+    3.883
+   ],
+   "v_muzzle": 7.535,
+   "t_flight_s": [
+    0.919,
+    0.891,
+    0.85,
+    0.826
+   ],
+   "apex_m": [
+    1.323,
+    1.286,
+    1.234,
+    1.203
+   ]
+  },
+  {
+   "pitch_deg": 36.0,
+   "range_m": [
+    5.319,
+    4.841,
+    4.213,
+    3.844
+   ],
+   "v_muzzle": 7.529,
+   "t_flight_s": [
+    0.954,
+    0.923,
+    0.879,
+    0.851
+   ],
+   "apex_m": [
+    1.41,
+    1.367,
+    1.309,
+    1.273
+   ]
+  },
+  {
+   "pitch_deg": 38.0,
+   "range_m": [
+    5.328,
+    4.826,
+    4.171,
+    3.789
+   ],
+   "v_muzzle": 7.522,
+   "t_flight_s": [
+    0.988,
+    0.954,
+    0.906,
+    0.876
+   ],
+   "apex_m": [
+    1.498,
+    1.45,
+    1.383,
+    1.343
+   ]
+  },
+  {
+   "pitch_deg": 40.0,
+   "range_m": [
+    5.315,
+    4.792,
+    4.112,
+    3.72
+   ],
+   "v_muzzle": 7.516,
+   "t_flight_s": [
+    1.021,
+    0.983,
+    0.931,
+    0.899
+   ],
+   "apex_m": [
+    1.587,
+    1.532,
+    1.458,
+    1.413
+   ]
+  },
+  {
+   "pitch_deg": 42.0,
+   "range_m": [
+    5.281,
+    4.737,
+    4.038,
+    3.636
+   ],
+   "v_muzzle": 7.51,
+   "t_flight_s": [
+    1.053,
+    1.012,
+    0.956,
+    0.921
+   ],
+   "apex_m": [
+    1.676,
+    1.615,
+    1.532,
+    1.482
+   ]
+  }
+ ],
+ "best": {
+  "0.3": {
+   "range_m": 5.328,
+   "pitch_deg": 38.0
+  },
+  "0.5": {
+   "range_m": 4.841,
+   "pitch_deg": 36.0
+  },
+  "0.8": {
+   "range_m": 4.244,
+   "pitch_deg": 32.0
+  },
+  "1.0": {
+   "range_m": 3.912,
+   "pitch_deg": 30.0
+  }
+ },
+ "at_34": {
+  "v_muzzle": 7.555,
+  "energy_j": 12.06,
+  "range_m": 4.237,
+  "t_flight_s": 0.85,
+  "apex_m": 1.234,
+  "range_by_peel": {
+   "0.3": 5.288,
+   "0.5": 4.836,
+   "0.8": 4.237,
+   "1.0": 3.883
+  }
+ },
+ "cock": {
+  "torque_nm_at_cock_stop": 2.9,
+  "torque_nm_full": 3.07,
+  "current_a_at_cock_stop": 4.69,
+  "current_a_full": 4.87,
+  "trip_a": 6.5,
+  "wiper_deg": 395.0,
+  "time_s_at_free_speed": 1.46,
+  "note": "spring force on the rack through the big gear (r 50) and 40/26 to the wiper, efficiency 0.85; the peak of the shot cycle is just before the release (432.7 deg)"
+ },
+ "reel": {
+  "rotor_ratio": 1.25,
+  "line_speed_mps_free": {
+   "full": 0.15,
+   "empty": 0.106
+  },
+  "tow_40n": {
+   "full": {
+    "T_spool_n": 84.0,
+    "rotor_nm": 2.14,
+    "wiper_nm": 2.76,
+    "current_a": 4.54
+   },
+   "empty": {
+    "T_spool_n": 84.0,
+    "rotor_nm": 1.51,
+    "wiper_nm": 1.95,
+    "current_a": 3.64
+   }
+  },
+  "tow_50n": {
+   "full": {
+    "T_spool_n": 105.1,
+    "rotor_nm": 2.68,
+    "wiper_nm": 3.45,
+    "current_a": 5.3
+   },
+   "empty": {
+    "T_spool_n": 105.1,
+    "rotor_nm": 1.89,
+    "wiper_nm": 2.44,
+    "current_a": 4.18
+   }
+  },
+  "approach_20n_full": {
+   "T_spool_n": 42.0,
+   "rotor_nm": 1.07,
+   "wiper_nm": 1.38,
+   "current_a": 3.02
+  },
+  "k_n_per_a_full": 13.17,
+  "k_n_per_a_empty": 18.65,
+  "offset_n": -1.5,
+  "line_at_shear_pin_n": {
+   "full": 72.4,
+   "empty": 102.6
+  },
+  "path_gain_tow": 2.1,
+  "law": "T_dart = k_n_per_a_full x (r_full / r_pack) x (I - I_free) + offset_n",
+  "note": "wiper 0.909 N m/A (common.Wiper: 15 N m stall at 18 A, 1.5 A free), mesh 0.97, rotor 1.25; spool side to dart side 2.10 (pickup pin wrap 1.42, eye bend 1.37, pulleys and lip roller 1.08). Offset: the drag disc and pin friction are inside I_free; -1.5 N is the start value. Calibrate with the luggage scale (MEASURE G9)"
+ },
+ "tow_push": {
+  "preload_n": 19.9,
+  "rows": [
+   {
+    "dart_m": 1.0,
+    "bend_deg": 63.5,
+    "push_n_at_50n": 27.7,
+    "push_n_at_40n": 22.1
+   },
+   {
+    "dart_m": 2.0,
+    "bend_deg": 49.8,
+    "push_n_at_50n": 17.7,
+    "push_n_at_40n": 14.2
+   },
+   {
+    "dart_m": 3.0,
+    "bend_deg": 44.7,
+    "push_n_at_50n": 14.4,
+    "push_n_at_40n": 11.6
+   },
+   {
+    "dart_m": 4.5,
+    "bend_deg": 41.2,
+    "push_n_at_50n": 12.4,
+    "push_n_at_40n": 9.9
+   }
+  ]
+ }
+}

@@ -1449,12 +1449,16 @@ def _kin_d51(P, S):
         travel = _f(S, "launch_travel", travel)
         gdeg = _f(S, "launch_gear_deg", gear_angle_for_travel(P, travel))
     elif phase == "fire":
-        th_c = gear_angle_for_travel(P, cf * n["stroke"])
         th_r = rt["theta_release"]
+        th_pk = gear_angle_for_travel(P, n["stroke"])
         if cock >= cf / 2:
             f = (cf - cock) / (cf / 2)
-            gdeg = th_c + f * (th_r - th_c)
-            travel = envelope(gdeg)
+            if f < 0.8:                                    # draw on from the cock stop exactly as cocking does
+                travel = cf * n["stroke"] + f / 0.8 * (n["stroke"] - cf * n["stroke"])
+                gdeg = gear_angle_for_travel(P, travel)
+            else:                                          # D50 plateau: gear on to the release, carriage held up
+                gdeg = th_pk + (f - 0.8) / 0.2 * (th_r - th_pk)
+                travel = envelope(gdeg)
         else:
             f = 1.0 - cock / (cf / 2)
             travel = rt["travel_release"] * (1.0 - f)
@@ -1768,6 +1772,8 @@ def MZ_PART_NAMES(P):
 
 def steps(P):
     """Assembly steps for the launcher and aim train (plain language, hardware per step)."""
+    if _d51(P):
+        return []                                          # D51: the whole build order is in spincast.steps
     n = L(P)
     sw = [f"launch_spring_{sd}_{i}" for sd in "lr" for i in range(N_SEG)]
     out = [

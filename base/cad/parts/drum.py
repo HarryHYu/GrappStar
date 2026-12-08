@@ -1348,6 +1348,8 @@ def grounded(P):
 def steps(P):
     """Assembly steps, in order, plain language, hardware per step."""
     g = G(P)
+    if g.get("d51"):
+        return []                                          # D51: the whole build order is in spincast.steps
     return [
         dict(title="Drum: bracket A, axle, drum A", stage=130,
              text="Bolt bracket A to the deck (2 x M3 x 12). Press the drum axle into it (flat facing forward). Slide "

@@ -169,16 +169,74 @@ FRAME = dict(key="frame", title="Frame and electronics", phase="load", parts=["f
              note="")
 
 
+# D51 MVP (params BUILD == "D51"): one wiper, the direction picks cock or reel
+MECHS_D51 = [
+    dict(key="power", title="Motor and torque limiter", phase="cock",
+         parts=["frame_wiper_motor", "frame_wiper_shaft", "frame_motor_adapter", "frame_motor_leg", "frame_can_stay",
+                "drum_coupler_hub", "drum_coupler", "drum_shear_pin", "drum_shaft", "drum_drive_ring", "drum_magnet_cap",
+                "drum_index_block", "drum_index_lever"],
+         job="The one actuator: a 12 V car wiper motor with a self-locking worm. FORWARD cocks and fires, BACKWARD reels.",
+         drive="BTS7960: RPWM GPIO4 = FORWARD, LPWM GPIO5 = BACKWARD.", when="Every phase that moves something.",
+         how="Coupler hub on the wiper shaft, printed shear pin (about 5 N m), outer coupler with the 50T gear that always "
+             "turns the reel and the 6-bump SW_INDEX cam; the hex main shaft drives the launch sleeve through the drive ring.",
+         note="Nothing shifts: the direction alone picks the job."),
+    dict(key="launch", title="Launch drive: cock and fire (FORWARD)", phase="cock",
+         parts=["launch_sleeve", "launch_sprag", "launch_drive_gear", "launch_drive_washer", "launch_big_gear",
+                "launch_backstop", "launch_gear_stub", "launch_gear_washer", "launch_gear_clip", "launch_carriage*",
+                "launch_yoke_peg_*", "launch_spring_*", "launch_anchor_pin_*", "launch_stop_*", "launch_seat_*"],
+         job="One big gear turn: the rack draws the carriage back 241 mm against two springs, the cut last tooth lets go "
+             "(the shot) and the gear runs on to rest.",
+         drive="Wiper FORWARD through sprag #1 in the drive gear.",
+         when="cock (stops at 395 deg, before the 432.7 deg release), fire (on to 553.8 deg).",
+         how="Sprag #1 locks on FORWARD turns and freewheels BACKWARD. Sprag #2 is a backstop in the big gear hub on a fixed "
+             "stub: the big gear can only turn forward, so the spring never back-drives it when the motor turns backward.",
+         note="No de-cock: a cocked launcher is emptied by firing it, tether attached."),
+    dict(key="reel", title="Spincast reel (BACKWARD)", phase="tow",
+         parts=["spincast_*"],
+         job="Stationary spool; the rotor's pickup pin wraps the line back on when the motor turns BACKWARD; at the shot "
+             "the line peels off the spool front (about 0.8 N).",
+         drive="Reel gear 40T on the coupler's 50T gear: rotor 1.25 x wiper, opposite sense, both directions.",
+         when="take-up after the cock, tow, reel in, the final approach.",
+         how="A friction drag disc with a spiral slot moves the pin OUT when the rotor winds and IN when it unwinds, so "
+             "every FORWARD run retracts it before the shot (Harry's ground-station reel). The worm holds the tow.",
+         note="The turn pulley sends the line from the reel axis into the rail plane."),
+    dict(key="rail", title="Rail, fixed at 34 deg", phase="flight",
+         parts=["launch_rail_*", "launch_end_block", "launch_strut", "launch_pulley_*", "launch_muzzle_*", "launch_line_*",
+                "launch_dart"],
+         job="Carries the carriage and the dart; the strut holds it at 34 deg (no aim).",
+         drive="None (fixed).", when="Always.",
+         how="The rail pivots on the launch sleeve; the end block carries the sleeve end and the strut; the line runs "
+             "under the rail, round the bottom pulley, over the top pulley to the dart tail (D36 path).",
+         note="Range about 4.2 m at 0.8 N peel (physics)."),
+    dict(key="sensors", title="Switches", phase="approach",
+         parts=["launch_sw_*", "drum_index_*", "launch_seat_*"],
+         job="SW_HOME (carriage home), SW_SEATED (dart seated), SW_INDEX (wiper angle, 6 per turn).",
+         drive="Printed contacts (M3 screw head on an M3 nut), ESP32 pull-ups.", when="Every move.",
+         how="SW_HOME opening = cock reference; SW_SEATED stops the reload; SW_INDEX counts the angle.", note=""),
+]
+
+
 def groups(names) -> list:
     """[{key, title, phase, parts, job, drive, when, how, note}] for the given part names; the frame group takes every
     part that no mechanism names (so nothing is left out)."""
     names = list(names)
     out, claimed = [], set()
-    for m in MECHS:
+    mechs = MECHS
+    try:
+        from tools.params import load_params
+        if getattr(load_params(), "BUILD", "") == "D51":
+            mechs = MECHS_D51
+    except Exception:                                   # noqa: BLE001
+        pass
+    for m in mechs:
         ps = [n for n in names if any(fnmatchcase(n, pat) for pat in m["parts"])]
         claimed.update(ps)
         out.append({**m, "parts": ps})
-    out.append({**FRAME, "parts": [n for n in names if n not in claimed]})
+    fr = FRAME
+    if mechs is MECHS_D51:
+        fr = dict(FRAME, how="Two deck tiles bolt to the rover. The motor plate and leg hold the wiper; the electronics bay "
+                             "(under the rail) holds the ESP32-S3 and the BTS7960 driver.")
+    out.append({**fr, "parts": [n for n in names if n not in claimed]})
     return out
 
 

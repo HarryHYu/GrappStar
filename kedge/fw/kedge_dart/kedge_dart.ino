@@ -1,4 +1,4 @@
-// KEDGE dart firmware v4.3 for the v34 dart  (Seeed XIAO ESP32S3)
+// KEDGE dart firmware v4.4 for the v35 dart (also runs v34)  (Seeed XIAO ESP32S3)
 // Control logic lives in kedge_logic.h (unit-tested on a PC: ../test/test_logic.cpp). This file is the hardware glue.
 //
 // v4 (3 Nov 2026): DRV8833 #3 is no longer on the dart. DRV#1 A = deploy, DRV#1 B = kick, DRV#2 A = BOTH drill motors
@@ -10,6 +10,10 @@
 // v4.3 (9 Nov 2026, dart v34): no foot, no kick. DRV#1 B (D2/D3) drives the RIGHTING LEG; DRV#2 B (D6/D7) is not wired.
 // /auto rights the dart first when it is not belly down (belly up: leg flip; on a flank: pods out, drills off), then the
 // pods go down with the drills spinning. Keys 4 / $ are refused ("no foot on v34").
+// v4.4 (8 Dec 2026, dart v35): no behaviour change, only the version and the v35 notes. The v35 pods hinge at the front
+// and fold back; their deploy turns the other way from v34, handled in the WIRING (the deploy N20 leads swapped at
+// DRV#1 AOUT1 / AOUT2, cut list 38 / 39), not in the firmware (PINS[DEPLOY].sign stays +1). The LEFT drill's leads are
+// the swapped pair on v35 (the left pod has the left-hand auger): left auger anticlockwise, right clockwise.
 //
 // Keyboard control, two ways:
 //   1. USB:  Arduino Serial Monitor, 115200 baud, "No line ending". Type a key, press Enter (each press runs 1.5 s).
@@ -177,7 +181,7 @@ void scanI2C() {
   say(String(n) + " device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).");
 }
 void help() {
-  say("KEDGE v4.3 (v34) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out  (no foot on v34)");
+  say("KEDGE v4.4 (v35) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out  (no foot on v34)");
   say("space/s STOP  +/- speed  i current  b attitude  z I2C scan  p status  f flight log  a auto-anchor  r release  A arm");
 }
 
@@ -250,7 +254,7 @@ int resetFault() {
 
 const char PAGE[] PROGMEM = R"HTML(<!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
 <title>KEDGE</title><style>body{font:15px Arial;margin:16px;background:#111;color:#eee}button{font:15px Arial;padding:14px;margin:4px;min-width:120px;touch-action:none;user-select:none;-webkit-user-select:none}
-#s{font:13px monospace;white-space:pre-wrap;background:#222;padding:8px}pre{background:#222;padding:8px;height:30vh;overflow:auto}a{color:#8cf}</style></head><body><h3>KEDGE dart v4.3 (v34)</h3>
+#s{font:13px monospace;white-space:pre-wrap;background:#222;padding:8px}pre{background:#222;padding:8px;height:30vh;overflow:auto}a{color:#8cf}</style></head><body><h3>KEDGE dart v4.4 (v35)</h3>
 <p>Hold a key or button to run, release to stop. 1/! pods  2/@ leg  3/# drills  space STOP  a auto  r release  A arm. <a href=/flightlog download=flightlog.json>flight log</a></p>
 <div id=b></div><div id=s></div><pre id=o></pre><script>
 const o=document.getElementById('o'),S=document.getElementById('s');const held=new Map();

@@ -1,4 +1,26 @@
-# KEDGE dart wiring (firmware v4.3, dart v34)
+# KEDGE dart wiring (firmware v4.4, dart v35)
+
+## v35: read this first
+
+The v35 dart uses the v34 electronics and pin map (the table under "v34" below) with four differences. Its harness is
+`kedge/pack_v35/wire_cut_list.csv`, built with the v35 run sheet `kedge/pack_v35/KEDGE_v35_run_sheet.pdf`.
+
+- **Deploy direction: set in the wiring, not in the firmware.** The v35 pods hinge at the front and fold back, so the
+  deploy turns the other way from v34. The firmware is the same (`PINS[DEPLOY].sign` stays +1 in `kedge_logic.h`); the
+  deploy N20's two leads are swapped at DRV#1 AOUT1 / AOUT2 compared with v34 (cut list wires 38 and 39). On a harness
+  already wired as v34: battery unplugged, swap wires 38 and 39 at DRV#1. Check: seen from the dart's LEFT side (nose
+  to your right), key `1` turns the deploy stub **anticlockwise**, the pods swing down and the drills rake back. If it
+  turns clockwise: battery unplugged, swap 38 and 39 again. Never change the firmware sign as well (that undoes it).
+- **Drills: the LEFT drill's leads are the swapped pair.** The v35 pods are the v34 pods turned round and swapped over:
+  the left pod has the left-hand auger. Cut list 44 / 45: the left drill's black on AOUT1 and its red on AOUT2, the
+  right drill red on AOUT1 and black on AOUT2. Directions: see "Drill direction check" at the end.
+- **Sockets in the flank seats** (there is no tail cap on v34 / v35): the 2-pin power loop socket (the ON plug) in the
+  LEFT flank seat behind the pivot block, the 3-pin charge socket (B-, BM, B+) in the RIGHT flank seat (bench only).
+- **INA219 shunt: check the marking before fitting the board.** The firmware assumes a 0.1 ohm shunt. The large
+  resistor on the INA219 board must read **R100** (0.1 ohm). R010 (0.01 ohm) or R050 (0.05 ohm) would make every
+  current read 10 or 2 times too low, so the stall and safety thresholds would never trip: do not fit such a board
+  (use one marked R100, or ask for a firmware change first).
+
 
 ## v34: read this first
 
@@ -49,7 +71,8 @@ from dart-cad's routed list (`kedge/pack_v32/wire_cut_list.csv` for the v32 buil
 names the wire passages). What the v31 / v32 hull changes for the harness:
 - The **BNO085 sits in the sled** (under the MP1584 shelf, turned 90 deg), so its four wires from the INA219 (26, 28, 30,
   32) are 180 mm and run through the keel channel under the cells. Twist SDA and SCL loosely with the GND wire.
-- The **power loop socket (ON plug) is on top of the tail cap**, the charge socket alone at the bottom.
+- (v31 / v32 only) The **power loop socket (ON plug) is on top of the tail cap**, the charge socket alone at the
+  bottom. v34 and v35 have no tail cap: both sockets sit in the flank seats (see "v35: read this first").
 - The XIAO is turned 90 deg with its USB-C at a hull window on the right flank: you can flash it with the hull closed
   (battery unplugged first, as always).
 
@@ -259,14 +282,17 @@ them: find it, or the switch does nothing (no harm, just always on).
    assembly (the table at the top of BENCH_TEST.md says which).
 
 **Drill direction check** (BENCH_TEST.md step 4): hold "drills in" (key `3`) and look at each **sleeve auger** (the
-outside, not the motor) from its pivot end, looking toward the tip. The left sleeve (right-hand flights) must turn
-**clockwise**, the right sleeve (left-hand flights) **anticlockwise**: then both screw into the ground.
-v32 note: each drill motor drives its sleeve directly through the tip hub, so the sleeve turns the same way as its
-motor (`DRILL_SIGN = +1` in `kedge_logic.h`, the default). The wiring is as listed: the right drill's leads swapped,
-D8 / D9 on AIN1 / AIN2.
-- Both wrong (or the left one wrong): battery unplugged, swap the two thin input wires at DRV#2 AIN1 and AIN2 (D8 and
-  D9). This reverses both drills. Check again.
-- Then if only the right sleeve is wrong: battery unplugged, swap the right drill's own two wires on AOUT1 / AOUT2.
+outside, not the motor) from its pivot end, looking toward the tip.
+- **v35:** the LEFT sleeve (left-hand flights) must turn **anticlockwise**, the RIGHT sleeve (right-hand flights)
+  **clockwise**: then both screw into the ground. The wiring is as listed: the LEFT drill's leads swapped (cut list
+  44 / 45), D8 / D9 on AIN1 / AIN2.
+- v34 (the mirror): left clockwise, right anticlockwise, the right drill's leads swapped.
+Each drill motor drives its sleeve directly through the tip hub, so the sleeve turns the same way as its motor
+(`DRILL_SIGN = +1` in `kedge_logic.h`, the default).
+- Both wrong: battery unplugged, swap the two thin input wires at DRV#2 AIN1 and AIN2 (D8 and D9). This reverses both
+  drills. Check again.
+- Then if only one sleeve is wrong: battery unplugged, swap that drill's own two wires on AOUT1 / AOUT2 (on v35 the
+  left drill's pair is the swapped one).
 - Swapping a motor's two input wires at its driver is the easy way to reverse any motor.
 
 ## Totals (cut from the reel, v32 routes; v34: see kedge/pack_v34/wire_cut_list.csv)

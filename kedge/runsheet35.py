@@ -52,7 +52,7 @@ RP = P.get("ROPE", {}); BG = P.get("BALLAST_G", 0); LG = RP.get("knot_behind_tai
 E += [p("1. What is new in v35 (read once)", H2)] + [p("• " + t, S) for t in [
     "The drill pods hinge at the FRONT (just behind the leg hinge) and fold BACK along the flanks. Deployed they swing down to a printed hard stop and the drills rake BACK toward the tether, like tent pegs: the tips go into the soil near the tail, under the line. The tow pushes each pod onto its stop, so the deploy worm carries nothing in the tow.",
     "The pods are the v34 pods turned round and swapped over: the v34 RIGHT pod (arm, auger, motor, coupler, cap) is now the LEFT pod and the v34 left pod is the right one. So the LEFT pod has the left-hand auger and its drill leads are the swapped pair (cut list 44, 45).",
-    "The deploy motor and the two drivers moved to the front, right behind disc 1; the cells sit further back. The deploy turns the OTHER way from v34: on a motor wired as v34, swap its two leads at DRV#1 AOUT1 / AOUT2 (5.6 checks it).",
+    "The deploy motor and the two drivers moved to the front, right behind disc 1; the cells sit further back. The deploy turns the OTHER way from v34, and the WIRING sets it, not the firmware: the deploy N20's two leads go to DRV#1 AOUT1 / AOUT2 swapped compared with v34 (cut list 38 / 39; on a harness wired as v34, swap them), and the firmware stays as shipped (kedge-dart-v4.4, PINS[DEPLOY].sign +1). 5.6 checks it.",
     "The right pod covers the USB-C window, folded or deployed: flash over USB before the pods are fitted (4 and 6.4), then over WiFi (OTA, port kedge).",
     "Reprint from v34: hull_top, hull_bottom, tray, righting_leg. Everything else (nose, arms, augers, couplers, pod caps, leg couplers, skin plugs) is the same part."]]
 E += [p("Same as v34 (for a fresh build)", H3)] + [p("• " + t, S) for t in [
@@ -130,7 +130,7 @@ E += [p("5.6 Camera, nose putty and harness", H3)] + steps([
     "The camera's three wires go aft through the nose spigot, beside the leg cradle, through disc 1's left window to the VTX.",
     f"Solder the harness from the cut list (section 9), {NW} wires, along the routes named there. Test with the power loop plug: XIAO boots, video on the receiver.",
     "Motor direction check (now, while the drivers are reachable): put a marker dot on each motor stub. Seen from the LEFT side of the dart (nose to your right), key 1 must turn the deploy stub ANTICLOCKWISE "
-    "(v35: that swings the drills DOWN; it is the other way from v34) and key 2 must turn the leg stub CLOCKWISE (that lifts the leg off the tail and over the nose). If one turns the wrong way, swap that motor's two leads at DRV#1."])
+    "(v35: that swings the drills DOWN; it is the other way from v34) and key 2 must turn the leg stub CLOCKWISE (that lifts the leg off the tail and over the nose). If one turns the wrong way, swap that motor's two leads at DRV#1 (deploy: wires 38 / 39). Never change a sign in the firmware instead."])
 E += [PageBreak(), p("6. Close the hull, fit the pods and the leg", H2)]
 E += [p("6.1 Drill pods (off the dart)", H3)] + steps([
     "Push each drill motor into its arm's bushing, flats keying it; leads out of the neck top. A drop of CA on the can.",

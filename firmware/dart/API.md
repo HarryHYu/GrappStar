@@ -1,4 +1,4 @@
-# KEDGE dart HTTP API (contract C2, firmware kedge-dart-v4.3, dart v34)
+# KEDGE dart HTTP API (contract C2, firmware kedge-dart-v4.4, dart v35; the API is unchanged since v4.3)
 
 v4.3 in one paragraph (details in "Changes from v4.2 to v4.3" at the end): the v34 dart has no foot and no kick leg.
 The kick channel drives the righting leg (`motors.kick`, keys `2` / `@`), `motors.foot` is always 0 and keys `4` / `$`
@@ -45,7 +45,7 @@ in `/status`). To line it up with the Jetson clock, read `t_ms` from `/status`.
 JSON, always 200. Example (written by the host test to `test/out/status_anchoring.json`):
 
 ```json
-{"fw":"kedge-dart-v4.3","t_ms":5535,"phase":"ANCHORING","fault":null,"rail_V":7.60,"current_mA":24,"peak_mA":24,
+{"fw":"kedge-dart-v4.4","t_ms":5535,"phase":"ANCHORING","fault":null,"rail_V":7.60,"current_mA":24,"peak_mA":24,
  "speed":255,"motors":{"deploy":1,"kick":0,"drills":0,"foot":0},"seq":"deploy + drills","armed":false,
  "auto_on_landing":true,"landed":true,"roll":1.5,"pitch":-3.2,"accel_g":1.01,"peak_g":8.00,"ina_ok":true,"imu_ok":true,
  "t_launch_ms":3000,"t_land_ms":4010,"log_frozen":false,"reset":"poweron","warnings":[],"video":true,"batt":"ok",
@@ -390,6 +390,11 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
   foul the tether, and the landing detector starts the sequence itself on landing. If detection fails, the 15 s timeout
   ends FLIGHT, and `/stop` ends it at once.
 - Manual keys and `/release` are refused during FLIGHT for the same reason.
+
+## Changes from v4.3 to v4.4 (8 Dec 2026, dart v35, for client authors)
+
+- `fw` is `kedge-dart-v4.4`. Nothing else changes: same endpoints, fields, keys, sequences and faults. The v35 deploy
+  direction and the mirrored drills are set in the wiring (WIRING.md "v35: read this first"), not in the firmware.
 
 ## Changes from v4.2 to v4.3 (9 Nov 2026, dart v34, for client authors)
 

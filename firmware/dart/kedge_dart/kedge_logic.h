@@ -19,7 +19,7 @@
 
 namespace kedge {
 
-static const char* const FW_VERSION = "kedge-dart-v4.3";
+static const char* const FW_VERSION = "kedge-dart-v4.4";
 
 // v34: KICK is the channel of the righting leg (the name stays for the API: /status motors.kick); FOOT is not wired
 enum { DEPLOY = 0, KICK = 1, DRILLS = 2, FOOT = 3, NMOT = 4 };
@@ -35,7 +35,12 @@ static inline const char* motorName(int m) {
 // channel the other way (dir +1 always means out / in / down for the PART, keys and sequences never change).
 // v32 as built (dart-cad): the motor shaft drives each drill sleeve DIRECTLY through its tip hub (no gear stage),
 // so the sleeve turns with the motor: DRILLS sign +1. If a tip planetary is ever added (it reverses the sleeve), set -1.
-// The left / right counter-rotation (right drill leads swapped) is unchanged; BENCH_TEST step 4 confirms.
+// v35 (pods hinged at the front, the v34 pods swapped over): the LEFT pod has the left-hand auger, so the LEFT drill's
+// leads are the swapped pair (cut list 44 / 45) and, seen from the pivot end toward the tip, the left auger turns
+// anticlockwise and the right one clockwise to screw in. BENCH_TEST step 4 confirms.
+// DEPLOY sign stays +1 on v35 although the pods deploy the other way from v34: the v35 harness has the deploy N20's two
+// leads swapped at DRV#1 AOUT1 / AOUT2 (cut list 38 / 39; on a harness wired as v34, swap them). Key 1 must turn the
+// deploy stub anticlockwise seen from the left (BENCH_TEST step 3). One rule, the wiring: never flip this sign as well.
 static constexpr int DRILL_SIGN = +1;
 struct PinMap { int gpioA, gpioB; const char* labelA; const char* labelB; int drv; char ch; int sign; };
 static constexpr PinMap PINS[NMOT] = {

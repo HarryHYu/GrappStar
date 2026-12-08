@@ -1,8 +1,14 @@
-# KEDGE dart firmware v4.3 (dart v34)
+# KEDGE dart firmware v4.4 (dart v35, also runs v34)
 
 Firmware for the KEDGE dart: Seeed XIAO ESP32S3, two DRV8833 drivers, INA219 current sensor, BNO085 IMU. After
 landing it rights the dart if it is not belly down, anchors it, releases it again, records the flight, and takes
 commands over WiFi.
+
+v4.4 (8 Dec 2026) is v4.3 for the v35 dart: no behaviour change, only the version string and the v35 notes. The v35
+pods hinge at the front and fold back, so their deploy turns the other way from v34. That is set in the WIRING, not in
+the firmware: the deploy N20's two leads are swapped at DRV#1 AOUT1 / AOUT2 (cut list wires 38 / 39) and
+`PINS[DEPLOY].sign` stays +1. On v35 the LEFT drill's leads are the swapped pair (the left pod has the left-hand auger).
+WIRING.md "v35: read this first" and BENCH_TEST.md steps 3, 3b and 4 have the checks.
 
 v4.3 (9 Nov 2026) is for the v34 dart: three motor channels. DRV#1 A = pods (deploy), DRV#1 B = the righting leg (the
 old kick channel and N20), DRV#2 A = both drills. No foot and no kick leg: DRV#2 B and D6 / D7 are not wired, keys
@@ -67,7 +73,7 @@ Note for arduino-cli users: on this board the menu value for "USB CDC On Boot: E
 4. Click Upload (arrow). Wait for "Hard resetting via RTS pin" / "Done uploading".
    If the port does not appear or the upload fails: hold the XIAO's **B** (boot) button, tap **R** (reset), release
    B, then upload again. After such an upload, tap R once.
-5. Tools > Serial Monitor, 115200 baud, "No line ending". You should see `KEDGE v4.2 ready` and the key list.
+5. Tools > Serial Monitor, 115200 baud, "No line ending". You should see `KEDGE v4.4 (v35) ready` and the key list.
    Type `z` and press Enter: expect `I2C device at 0x40` (INA219) and `0x4a` (BNO085; some boards answer at `0x4b`, also fine).
 
 ## Upload over WiFi (after the first USB upload)

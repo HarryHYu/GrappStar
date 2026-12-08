@@ -1,17 +1,21 @@
-# KEDGE dart bench test (firmware v4.3, dart v34)
+# KEDGE dart bench test (firmware v4.4, dart v35)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current thresholds are real
 numbers, the dart rights itself from its back and its flanks, and one full anchor + release runs on soil. About 1 hour.
 
-v34 has three motor channels: pods (DRV#1 A), the RIGHTING LEG (DRV#1 B, the old kick channel and kick N20) and the
-drills (DRV#2 A). There is no foot and no kick leg: DRV#2 B is not wired, and keys `4` / `$` answer `no foot on v34`.
+v35 (and v34) have three motor channels: pods (DRV#1 A), the RIGHTING LEG (DRV#1 B, the old kick channel and kick N20)
+and the drills (DRV#2 A). There is no foot and no kick leg: DRV#2 B is not wired, and keys `4` / `$` answer
+`no foot on v34`. v35 differs from v34 in three directions, all set by the wiring (WIRING.md "v35: read this first"):
+the pods hinge at the FRONT and fold BACK along the flanks, the deploy turns the other way (the deploy N20's leads are
+swapped at DRV#1 compared with v34; the firmware sign stays +1), and the drills are the mirror of v34 (the LEFT drill's
+leads are the swapped pair).
 
 When to run each part:
 
 | Steps | When |
 |---|---|
 | 0 to 2, and the direction + free current parts of 3 to 6 | loose motors on the bench (bench harness, before routing into the hull) |
-| stall at the end stops in 3 to 6, then 7 to 10 | assembled: hull closed, legs and pods fitted (run sheet 8e and 8f done) |
+| stall at the end stops in 3 to 6, the holding check 3b, then 7 to 10 | assembled: hull closed, leg and pods fitted (run sheet done) |
 | 11, and 12 step 4 (camera picture) | after the Jetson, RC832 and capture card are set up (rover section) |
 
 You need: charged 18350 cells (XTAR MC2), multimeter, phone or laptop on WiFi `KEDGE`, a stopwatch, a tray or bucket
@@ -21,14 +25,15 @@ Directions used below (firmware convention, +1 in `/status` `motors`):
 
 | Key | Motor | Must do |
 |---|---|---|
-| `1` | pods (deploy) | the pods swing the drills **DOWN** (from lying forward along the flanks to pointing down) |
+| `1` | pods (deploy) | the pods swing the drills **DOWN** (v35: from lying BACK along the flanks to pointing down and back, like tent pegs). Seen from the dart's left side (nose to your right) the deploy stub turns **anticlockwise** (v34 turned the other way) |
 | `2` | righting leg | the leg **lifts off the tail** (its pad leaves the tail top) and swings up **over the nose** |
-| `3` | drills | augers turn to **screw in**: left clockwise, right anticlockwise, seen from the pivot end, looking toward the tip (the motor drives the auger directly, so both turn the same way) |
+| `3` | drills | augers turn to **screw in**, seen from the pivot end, looking toward the tip: v35 **left anticlockwise, right clockwise** (v34 was the mirror). The motor drives the auger directly, so the auger turns the way its motor does |
 | `4` / `$` | (none) | refused: `no foot on v34`, nothing turns |
 
 If a motor turns the wrong way: **battery unplugged**, swap that motor's two leads at its driver (pods: DRV#1 AOUT1 /
-AOUT2, leg: DRV#1 BOUT1 / BOUT2, drills: see WIRING.md "Drill direction check"). Swapping its two thin input wires
-(DRV#1 AIN1 / AIN2 or BIN1 / BIN2) does the same. Then check again.
+AOUT2, the cut list wires 38 / 39; leg: DRV#1 BOUT1 / BOUT2; drills: see WIRING.md "Drill direction check"). Swapping
+its two thin input wires (DRV#1 AIN1 / AIN2 or BIN1 / BIN2) does the same. Then check again. Never fix a direction by
+changing a sign in the firmware: v35 sets every direction in the wiring and the firmware signs stay as shipped.
 
 **Before loading the dart into the launcher, and before every power-on with the battery:** drive the pods with `!`
 until they stall at their fold stop, and the leg with `@` until it stalls in its groove (STOP after each). The firmware
@@ -52,7 +57,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse), as in run sheet step 7.5.
 
 ## Step 0. Set up
 
-1. **Battery unplugged.** Wiring done and meter-checked (WIRING.md, v34 section). Firmware flashed (README.md).
+1. **Battery unplugged.** Wiring done and meter-checked (WIRING.md, v35 and v34 sections). Firmware flashed (README.md).
 2. Loose motors on the bench, or the assembled dart (hull closed, run sheet done) with the leg and the pods free to
    swing, folded. Nothing near the augers. Fingers clear.
 3. The u.FL antenna must be clicked onto the VTX before any power (a VTX without its antenna can burn out). Unplug USB.
@@ -62,6 +67,10 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse), as in run sheet step 7.5.
 
 ## Step 1. Power and current sensor
 
+0. **Shunt marking** (once, before the INA219 board goes in): the large resistor on the board must read **R100**
+   (0.1 ohm, what the firmware assumes). R010 or R050 makes every current read 10 or 2 times too low: replace the board.
+   With the board fitted you can also check it in step 4: the drill pair free current must read about 60 to 70 mA, not
+   about 6 or 30.
 1. Meter the supply: the battery at the power loop socket, or the bench supply at INA219 VIN+ to ground. Compare with
    `rail` on the page: within 0.15 V (the INA219 reads after its shunt, so `rail` can be a few tens of mV lower). Write
    both down.
@@ -97,7 +106,9 @@ the motor supply on that board: do not connect 3V3 to it (WIRING step B6).
 
 ## Step 3. Pods (DRV#1 A)
 
-1. Hold `pods down` (key `1`) for 1 s. The pods swing the drills **down**. Wrong way: fix as above.
+1. Hold `pods down` (key `1`) for 1 s. The pods swing the drills **down** (v35: out of their folded-back position,
+   drills raking back; the deploy stub turns anticlockwise seen from the left). Wrong way: battery unplugged, swap the
+   deploy leads 38 / 39 at DRV#1 AOUT1 / AOUT2 (on a harness wired as v34 this swap is needed), never the firmware.
 2. Hold it until the pods reach the end. They stop by themselves (event `stalled: deploy at ... mA, stopped`).
    Write down that mA: **deploy stall = ____ mA**. While moving freely, `current` reads **deploy free = ____ mA**.
 3. Hold `pods up` (`!`) until they fold and stop by themselves.
@@ -106,10 +117,36 @@ the motor supply on that board: do not connect 3V3 to it (WIRING step B6).
    it to tell a stall in soil (keep milling) from the down stop, so measure it carefully: repeat three times, take the
    middle value. Bring the pods back up with `!`.
 
+## Step 3b. Stopped deploy worm: holding check (assembled, battery unplugged)
+
+Why: in the v35 landing simulation an impact puts up to **2.1 N m** (median 0.88 N m) through the stopped deploy
+worm, while the deploy N20 drives with only about 0.21 N m at stall. How much a stopped worm holds has never been
+measured. Both pods load the same worm through the stiff coupler axle, so loading one pod tests the whole worm.
+
+1. **Battery unplugged** (the worm must hold with no power, as at the landing). Pods folded with `!` before.
+2. Lay the dart on its side on the bench edge, the hull clamped or taped down on a folded towel, so that one pod arm
+   sticks out roughly level beyond the edge. Hang the load from a loop of string round the DRILL MOTOR CAN right at
+   the arm (never on the auger flights, never on the leads), hanging straight down, 5 cm above a towel on the floor.
+3. Measure **R** = the distance from the pod pivot axis (the centre of the coupler) to the string, in metres. The mass
+   for a torque T is m = T / (9.81 x R). For 2.1 N m: R 0.05 m = 4.3 kg, 0.06 m = 3.6 kg, 0.08 m = 2.7 kg,
+   0.10 m = 2.1 kg. Water bottles in a bag are fine; weigh them on a kitchen scale.
+4. Start with the mass for 0.9 N m, then add in steps of 0.5 kg up to the 2.1 N m mass, 10 s at each step. Mark the
+   arm and the hull with a pen line first: the pod must not creep away from the line, and nothing may click or crack.
+5. Do it again in the other direction (turn the dart over so the same load pushes the pod the other way).
+
+Pass figure: **holds 2.1 N m for 10 s in both directions**, the pod back on its pen line within about 2 deg when
+unloaded, no click, no crack: **holding = ____ N m (direction 1), ____ N m (direction 2)**.
+- Slips between 0.9 and 2.1 N m: the median landing is held but the hardest landings can turn the pods. Write the slip
+  torque down and send it to the dart owner (the deploy may need a positive lock or a stiffer coupler) before field
+  shots; bench and soil tests may go on.
+- Slips below 0.9 N m, or the coupler turns on the stub or in the arm: not ready to fly. Check the coupler press fits
+  (CA on the stub and in the arm head) and the worm gearbox, then test again.
+- Afterwards drive the pods with `!` to their fold stop again (a slip moves them away from the firmware's count).
+
 ## Step 4. Drills (DRV#2 A, both motors)
 
-1. Pods down first (step 3). Hold `drills in` (`3`) for 2 s. Check the SLEEVE directions in the table (left clockwise,
-   right anticlockwise, from the pivot end to the tip). Wrong: WIRING.md "Drill direction check".
+1. Pods down first (step 3). Hold `drills in` (`3`) for 2 s. Check the SLEEVE directions in the table (v35: left
+   anticlockwise, right clockwise, from the pivot end to the tip). Wrong: WIRING.md "Drill direction check".
 2. **Drill pair free = ____ mA** (expect 60 to 70). Press a printed stick or a
    pencil end lightly against one auger flight (never a cloth or fingers: cloth winds in and pulls fingers with it):
    current rises.

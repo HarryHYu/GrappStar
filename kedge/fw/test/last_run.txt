@@ -344,7 +344,7 @@ ok:   arming switches the video back on (the flight is filmed)
 ok:   status JSON has video, batt, batt_V, orient, tilt_deg and stays under 1000 bytes
 
 == v4.3 (dart v34): righting first, then pods + drills; no foot, no kick
-ok:   fw version kedge-dart-v4.3
+ok:   fw version kedge-dart-v4.4
 ok:   righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg
 ok:   belly up: /auto starts a leg flip (seq 'righting: leg out')
        1705 ms  righting 1: leg flip (tilt 175 deg)

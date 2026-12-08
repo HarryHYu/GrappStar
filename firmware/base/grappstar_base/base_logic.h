@@ -791,16 +791,20 @@ struct Base {
       if (memcmp(&tn, &lastTun, sizeof tn) != 0) { lastTun = tn; if (io.saveTun) io.saveTun(tn); } }
   }
 
+  // at the SW_HOME edge of a draw (cock or forward jog): the carriage takes the dart back with it, so SW_SEATED opens
+  // together with SW_HOME. Open well before it: the dart was taken out around the command (the start check reads the
+  // debounced contact): not seated, no fire
+  void seatLeadCheck() {
+    if (seatedAtCock && fitted(SW_SEATED) && !closed(SW_SEATED) &&
+        sinceEdge(SW_SEATED, c.cockDir) - sinceEdge(SW_HOME, c.cockDir) > c.seatLeadDeg) { seatedAtCock = false; dirty = true; }
+  }
   void tickCock() {
     if (!homeSeen) {                                  // from rest: until SW_HOME opens (the first tooth takes the rack)
       // the SW_HOME edge sets the count (re-zero): a chattering contact could set it anywhere
       if (chat(SW_HOME)) { raise(F_SWITCH_DISAGREE, "SW_HOME contact chattering"); return; }
       if (fell(SW_HOME)) {
         float at = cockPhase - sinceEdge(SW_HOME, c.cockDir);
-        // the carriage takes the dart back with it, so SW_SEATED opens together with SW_HOME. Open well before it: the
-        // dart was taken out around the cock command (the start check reads the debounced contact): not seated, no fire
-        if (seatedAtCock && fitted(SW_SEATED) && !closed(SW_SEATED) &&
-            sinceEdge(SW_SEATED, c.cockDir) - sinceEdge(SW_HOME, c.cockDir) > c.seatLeadDeg) { seatedAtCock = false; dirty = true; }
+        seatLeadCheck();
         if (cockKnown && fabsf(at - c.homeOpenDeg) > c.homeWinDeg) { raise(F_SWITCH_DISAGREE, "SW_HOME opened at the wrong angle"); return; }
         reZero(c.homeOpenDeg); homeSeen = true; phase = PH_COCKING; dirty = true;
       } else {
@@ -907,6 +911,7 @@ struct Base {
       if (phase == PH_REST && fell(SW_HOME)) {
         float at = cockPhase - sinceEdge(SW_HOME, c.cockDir);
         if (cockKnown && fabsf(at - c.homeOpenDeg) > c.homeWinDeg) { raise(F_SWITCH_DISAGREE, "SW_HOME opened at the wrong angle"); return; }
+        seatLeadCheck();
         phase = PH_COCKING; reZero(c.homeOpenDeg); dirty = true;
       }
       if (phase == PH_REST && closed(SW_HOME)) {

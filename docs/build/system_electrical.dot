@@ -17,19 +17,14 @@ digraph G {
   subgraph cluster_bay {
     label="Base electronics bay"; style=solid;
     bts   [label="BTS7960\nB+ B- | M+ M-\nRPWM LPWM R_EN L_EN IS VCC GND"];
-    buck  [label="MP1584 #2\nset 9.0 V"];
-    drv   [label="DRV8833 #3\nVM 9 V (max 10.8)\nAIN1 AIN2 (SLP not wired)"];
-    esp   [label="ESP32-S3 DevKitC-1-N8\nUSB from Jetson\nGPIO: see firmware/base/WIRING.md", shape=box, style=bold];
+    esp   [label="ESP32-S3 DevKitC-1\nUSB from Jetson\nGPIO: see firmware/base/WIRING.md", shape=box, style=bold];
     div   [label="Battery divider\n100 k / 22 k"];
-    hx    [label="HX711 (optional)\n+ 100 kg load cell", style=dashed];
   }
 
   subgraph cluster_mech {
-    label="Base mechanism"; style=solid;
-    wiper [label="12 V wiper motor\n(2 wires)"];
-    n20   [label="Selector drum N20\n(worm, self-locking)"];
-    as5600[label="AS5600 (STEMMA QT)\nmain shaft end, 0x36"];
-    sw    [label="Printed contacts (M3 screw on M3 nut)\nSW_DRUM_A/B/C, SW_DOG_L/R, SW_N20, SW_INDEX,\nSW_HOME, SW_GAP, SW_RAIL_LOW, SW_SEATED, SW_ARM"];
+    label="Base mechanism (D51: FORWARD cocks and fires, BACKWARD reels)"; style=solid;
+    wiper [label="12 V wiper motor\n(2 wires, worm, self-locking)"];
+    sw    [label="Printed contacts (M3 screw on M3 nut)\nSW_HOME, SW_SEATED,\nSW_INDEX (6-land cam: the angle count)"];
   }
 
   subgraph cluster_jetson {
@@ -44,7 +39,7 @@ digraph G {
     label="KEDGE dart (own power, no wires to the rover)"; style=dashed;
     dbat  [label="2S 18350 pack\nBMS, power loop plug"];
     xiao  [label="XIAO ESP32S3\nWiFi AP 192.168.4.1"];
-    ddrv  [label="DRV8833 #1, #2\ndeploy, kick, drills, foot"];
+    ddrv  [label="DRV8833 #1, #2\ndeploy, righting leg, drills"];
     vtx   [label="Caddx Ant -> Zeus VTX\n5.8 GHz"];
   }
 
@@ -53,9 +48,6 @@ digraph G {
   ysplit-> f10    [label="18 AWG", style=bold, penwidth=1.8];
   f20   -> bts    [label="B+ B-  14 AWG", style=bold, penwidth=2.5];
   bts   -> wiper  [label="M+ M-  14 AWG", style=bold, penwidth=2.5];
-  bts   -> buck   [label="2 A inline fuse\n22 AWG"];
-  buck  -> drv    [label="9.0 V  22 AWG"];
-  drv   -> n20    [label="AOUT1 AOUT2\n26 AWG"];
   f10   -> jet    [label="barrel pigtail\n18 AWG, centre +", style=bold, penwidth=1.8];
   f10   -> rc832  [label="1 A inline fuse\n22 AWG"];
   bts   -> div    [label="B+  26 AWG", style=dashed];
@@ -68,10 +60,7 @@ digraph G {
   esp   -> bts    [label="RPWM {PIN_RPWM}, LPWM {PIN_LPWM}\nR_EN {PIN_REN}, L_EN {PIN_LEN}, 3V3, GND", style=dashed];
   bts   -> esp    [label="IS -> GPIO {PIN_WIPER_IS}\n(1 k / 680 R)", style=dashed];
   div   -> esp    [label="GPIO {PIN_VBAT}", style=dashed];
-  esp   -> drv    [label="AIN1 {PIN_DRUM_IN1}, AIN2 {PIN_DRUM_IN2}, GND", style=dashed];
-  esp   -> as5600 [label="I2C SDA {PIN_SDA}, SCL {PIN_SCL}, 3V3, GND", style=dashed, dir=both];
-  sw    -> esp    [label="GPIOs per WIRING.md\n(pull-up, closed = LOW)", style=dashed];
-  hx    -> esp    [label="DT {PIN_HX_DT}, SCK {PIN_HX_SCK}", style=dashed];
+  sw    -> esp    [label="SW_HOME {PIN_SW_HOME}, SW_SEATED {PIN_SW_SEATED},\nSW_INDEX {PIN_SW_INDEX} (pull-up, closed = LOW)", style=dashed];
 
   dbat  -> xiao   [label="5 V buck"];
   dbat  -> ddrv   [label="2S direct"];

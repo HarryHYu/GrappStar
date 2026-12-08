@@ -106,17 +106,16 @@ bool setField(const char* name, const char* val) {
   return false;
 }
 
+// one line of at most 256 bytes, shaped as an event so BaseClient passes it on (wait_event("SIM"))
 void dump() {
-  char b[460];
+  char b[300];
   snprintf(b, sizeof b,
-           "{\"sim\":{\"t\":%u,\"dart_in\":%s,\"line_out\":%.3f,\"on_spool\":%.3f,\"anchor_taut_at\":%.3f,"
-           "\"snag_at\":%.3f,\"seated\":%s,\"home\":%s,\"tension_n\":%.2f,\"peak_n\":%.2f,\"shots\":%d,"
-           "\"cock_ph\":%.1f,\"wiper_deg\":%.1f,\"pin\":%.2f,\"slack\":%.3f,\"dry_fires\":%d,"
-           "\"pin_catches\":%d,\"dropped\":%lu}}",
-           (unsigned)S.t, S.dartIn ? "true" : "false", S.lineOut, S.onSpool, S.anchorTautAt, S.snagAt,
-           S.seated() ? "true" : "false", S.carriageHome() ? "true" : "false", S.tension(), S.peakTension, S.shots,
-           S.cockPh, S.wiperDeg, S.pin, S.slack, dryFiresTotal, S.pinCatches, dropped);
-  writeLine(b, false);                                // harness truth: not a firmware line, so no 256 byte limit
+           "{\"evt\":\"SIM\",\"sim\":{\"t\":%u,\"dart_in\":%s,\"line_out\":%.3f,\"on_spool\":%.2f,\"seated\":%s,\"tension_n\":%.2f,"
+           "\"peak_n\":%.1f,\"shots\":%d,\"cock_ph\":%.1f,\"wiper_deg\":%.0f,\"pin\":%.2f,\"slack\":%.3f,"
+           "\"dry_fires\":%d,\"pin_catches\":%d}}",
+           (unsigned)S.t, S.dartIn ? "true" : "false", S.lineOut, S.onSpool, S.seated() ? "true" : "false", S.tension(),
+           S.peakTension, S.shots, S.cockPh, S.wiperDeg, S.pin, S.slack, dryFiresTotal, S.pinCatches);
+  writeLine(b, false);
 }
 
 // a dart in the carriage (the operator loads one): line straight from the top pulley to the tail

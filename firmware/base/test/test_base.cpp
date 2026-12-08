@@ -301,6 +301,12 @@ static void testFireRefusals() {
     CHECK(D.ok("{\"id\":1,\"cmd\":\"cock\"}") && D.waitRest(30000) && D.B.phase == gb::PH_COCKED, "cocks");
     CHECK(D.lastEvt("COCKED").find("\"seated\":false") != std::string::npos, D.lastEvt("COCKED").c_str());
     CHECK(D.err("{\"id\":2,\"cmd\":\"arm\"}") == "NOT_SEATED", "SW_SEATED opened before SW_HOME: NOT_SEATED (no dry fire)"); }
+  { Rig D; CHECK(D.ok("{\"id\":1,\"cmd\":\"jog\",\"dir\":1,\"ms\":1500}"), "forward jog from rest with the dart in");
+    S.dartIn = false; S.lineOut = 1.5;                  // ... taken out at the same moment
+    for (int i = 0; i < 12 && D.B.phase != gb::PH_COCKING; i++) { D.ok("{\"id\":2,\"cmd\":\"jog\",\"dir\":1,\"ms\":300}"); D.run(250); }
+    D.waitRest(5000);
+    CHECK(D.B.phase == gb::PH_COCKING && !D.B.seatedAtCock, "a draw by jog: SW_SEATED opened before SW_HOME, not seated");
+    CHECK(D.cockReady() && D.err("{\"id\":3,\"cmd\":\"arm\"}") == "NOT_SEATED", "cock finishes the draw, arm refuses NOT_SEATED"); }
   // D51.md state 3: the main take-up stop is the wound length (3 N is only about 0.2 A above free running)
   { Rig E; S.seatK = 40; double ph0 = 0;                 // a stretchy line: the estimate stays under 3 N past the slack
     CHECK(E.ok("{\"id\":1,\"cmd\":\"cock\"}") && E.until([&] { return E.B.state == gb::S_TAKEUP; }, 10000), "cock, take-up");

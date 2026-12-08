@@ -55,7 +55,7 @@ Lines starting with `#sim ` are handled by the harness and never reach the firmw
 | `#sim out M` | the dart lies out on the line at M m |
 | `#sim set NAME VAL` | set a sim field (below); `true`/`false` accepted for flags |
 | `#sim fault NAME VAL` | the same as `set`, reads better for faults: `#sim fault camBroken 1`, `#sim fault extraLoadNm 20` |
-| `#sim dump` | writes one `{"sim":{...}}` line with the truth (dart in, line out, line on the spool, tension, peak, shots, big gear phase, wiper angle, pickup pin, slack, dry fires, pin catches) |
+| `#sim dump` | writes one `{"evt":"SIM","sim":{...}}` line (under 256 bytes, an event so BaseClient passes it on) with the truth: dart in, line out, line on the spool, seated, tension, peak tension, shots, big gear phase, wiper angle, pickup pin, slack, dry fires, pin catches |
 
 Fields: `dartIn`, `slack`, `lineOut`, `onSpool`, `anchorTautAt`, `anchorK` (N per m once taut), `snagAt`, `dragN`,
 `looseEnd`, `lineOutAfterShot`; faults `extraLoadNm` (stall), `searBroken` (no release), `camBroken` (SW_INDEX never

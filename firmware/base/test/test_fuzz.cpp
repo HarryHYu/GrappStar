@@ -135,7 +135,7 @@ double midRate = 0; void injectFault();
 bool waitRest(uint32_t maxMs) { for (uint32_t i = 0; i < maxMs; i += 5) { tick(); if (midRate > 0 && rd(0,1) < midRate) injectFault(); if (resting()) return true; } return false; }
 
 // ------------------------------------------------------------------------------------------------ commands
-const std::vector<std::string> calibKeys = {"amps_per_volt", "offset_a", "trip_a", "k_n_per_a", "free_a", "tension_offset_n", "cock_stop_deg", "takeup_n"};
+const std::vector<std::string> calibKeys = {"amps_per_volt", "offset_a", "trip_a", "k_n_per_a", "free_a", "tension_offset_n", "cock_stop_deg", "takeup_n", "takeup_m"};
 std::string lastReply;
 uint32_t lastToken = 0; bool haveToken = false;
 std::string cmd(const std::string& line) {
@@ -280,7 +280,7 @@ struct Range { double lo, hi; };
 Range keyRange(const std::string& k) {
   static std::map<std::string, Range> m = {{"limit_n", {1, 60}}, {"k_n_per_a", {0.1, 200}}, {"free_a", {0, 10}}, {"amps_per_volt", {1, 200}},
       {"offset_a", {0, 5}}, {"line_m", {0, 100}}, {"trip_a", {3, 19}}, {"cock_trip_a", {3, 19}}, {"tow_trip_a", {3, 19}}, {"vbat_low", {6, 12}},
-      {"cock_stop_deg", {280, 420}}, {"takeup_n", {0, 20}}, {"host_timeout_s", {0, 600}}, {"require_seated", {0, 1}}, {"require_taut", {0, 1}}, {"vbat_wired", {0, 1}}};
+      {"cock_stop_deg", {280, 420}}, {"takeup_n", {0, 20}}, {"takeup_m", {0, 1.2}}, {"host_timeout_s", {0, 600}}, {"require_seated", {0, 1}}, {"require_taut", {0, 1}}, {"vbat_wired", {0, 1}}};
   auto it = m.find(k); return it == m.end() ? Range{0, 1} : it->second;
 }
 

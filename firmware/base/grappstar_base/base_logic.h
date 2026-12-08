@@ -55,6 +55,7 @@ struct Base {
   // launch train
   int phase = PH_REST; float cockPhase = 0; bool cockKnown = false;
   bool takenUp = false, taut = false;             // READY: the cock slack is wound in (taut: the take-up reached its tension)
+  float tuFrom = 0; bool tuValid = false;         // shaft angle at the end of the cock: the take-up length counts from here
   // the shaft may be within minReleaseMarginDeg of the release (a fire run that stopped short of it): a backward run
   // there would put the pickup pin out with too little forward travel left to pull it in before the shot
   bool nearRelease = false;
@@ -94,17 +95,17 @@ struct Base {
     Tun t; t.flags = (uint8_t)(tensionCal ? 4 : 0);
     t.ampsPerVolt = w.c.ampsPerVolt; t.offsetA = w.c.offsetA; t.freeA = c.freeA; t.kNperA = c.kNperA; t.tensOffsetN = c.tensOffsetN;
     t.limitN = c.limitN; t.tripA = c.tripA; t.cockTripA = c.cockTripA; t.towTripA = c.towTripA; t.vbatLow = c.vbatLow;
-    t.cockStopDeg = c.cockStopDeg; t.takeupN = c.takeupN;
+    t.cockStopDeg = c.cockStopDeg; t.takeupN = c.takeupN; t.takeupM = c.takeupM;
     sealTun(&t); return t;
   }
   // the sketch calls this before begin() with what saveTun() stored (or nullptr). require_seated, require_taut,
-  // vbat_wired and host_timeout_s are never kept across a boot (back to true, true, true, 0)
+  // vbat_wired and host_timeout_s are never kept across a boot (back to true, false, true, 0)
   void restoreTun(const Tun* t) {
     if (!t || !validTun(t)) return;
     lastTun = *t; tensionCal = (t->flags & 4) != 0;
     w.c.ampsPerVolt = t->ampsPerVolt; w.c.offsetA = t->offsetA; c.freeA = t->freeA; c.kNperA = t->kNperA; c.tensOffsetN = t->tensOffsetN;
     c.limitN = t->limitN; c.tripA = t->tripA; c.cockTripA = t->cockTripA; c.towTripA = t->towTripA; c.vbatLow = t->vbatLow;
-    c.cockStopDeg = t->cockStopDeg; c.takeupN = t->takeupN;
+    c.cockStopDeg = t->cockStopDeg; c.takeupN = t->takeupN; c.takeupM = t->takeupM;
   }
   // the sketch calls this before the first tick with what save() stored (or nullptr)
   void restore(const Saved* s) { if (s && validSaved(s)) { boot = *s; bootValid = true; } else bootValid = false; }
@@ -122,9 +123,10 @@ struct Base {
   bool drawn() const { return phase == PH_COCKING || phase == PH_COCKED || phase == PH_FIRING; }
   bool ready() const { return phase == PH_COCKED && takenUp; }
   float cockStop() const { return fminf(c.cockStopDeg, c.releaseDeg - c.minReleaseMarginDeg); }
-  // spool pack radius (mm) from the line on the spool; line_m unknown: the empty spool (the highest tension estimate)
+  // spool pack radius (mm) from the line on the spool; line_m unknown: the empty spool (the highest tension estimate),
+  // except with the dart seated in the carriage (then all the line is on the spool: the take-up before the first shot)
   float rPack() const {
-    float on = lineKnown ? c.lineTotalM - lineM : 0; if (on < 0) on = 0; if (on > c.lineTotalM) on = c.lineTotalM;
+    float on = lineKnown ? c.lineTotalM - lineM : (closed(SW_SEATED) ? c.lineTotalM : 0); if (on < 0) on = 0; if (on > c.lineTotalM) on = c.lineTotalM;
     float r2 = c.spoolREmpty * c.spoolREmpty + (c.spoolRFull * c.spoolRFull - c.spoolREmpty * c.spoolREmpty) * on / c.lineTotalM;
     return sqrtf(r2);
   }
@@ -141,9 +143,14 @@ struct Base {
   void evAborted(const char* what, const char* why) {
     JOut o(evBuf, sizeof evBuf); evBegin(o, "ABORTED"); o.str("what", what); o.str("why", why); evEnd(o);
   }
-  void evCocked() { JOut o(evBuf, sizeof evBuf); evBegin(o, "COCKED"); o.boolean("ok", true); if (cockKnown) o.num("cock_deg", cockPhase, 1); else o.null("cock_deg"); evEnd(o); }
-  void evReady() {
-    JOut o(evBuf, sizeof evBuf); evBegin(o, "READY"); o.boolean("ok", true); o.boolean("taut", taut); o.num("tension_n", tCur, 1); evEnd(o);
+  void evCocked() {
+    JOut o(evBuf, sizeof evBuf); evBegin(o, "COCKED"); o.boolean("ok", true); if (cockKnown) o.num("cock_deg", cockPhase, 1); else o.null("cock_deg");
+    o.boolean("seated", seatedAtCock); evEnd(o);
+  }
+  void evReady(const char* by = nullptr, float woundM = -1) {
+    JOut o(evBuf, sizeof evBuf); evBegin(o, "READY"); o.boolean("ok", true); o.boolean("taut", taut); o.num("tension_n", tCur, 1);
+    if (by) { o.str("by", by); o.num("wound_m", woundM, 3); }
+    evEnd(o);
   }
   // after a stop or a fault: a motion phase falls back to the state the contacts and the count support
   // countLost: the index count can no longer be trusted (the cam stopped giving edges, or the estimate waited at the next
@@ -378,13 +385,13 @@ struct Base {
     if (phase == PH_REST) {
       if (!home) return "SWITCH_DISAGREE";                    // at rest the carriage is home
       if (c.requireSeated && !closed(SW_SEATED)) return fitted(SW_SEATED) ? "NOT_SEATED" : "NO_SENSOR";   // no dry fire
-      seatedAtCock = closed(SW_SEATED); homeSeen = false; takenUp = false; taut = false; nearRelease = false;
+      seatedAtCock = closed(SW_SEATED); homeSeen = false; takenUp = false; taut = false; nearRelease = false; tuValid = false;
       opFrom = idx.deg; startWiper(c.cockDir, c.cockDuty, c.cockTripA); state = S_COCK; stT = opT = now; dirty = true;
       return nullptr;
     }
     if (home) return "SWITCH_DISAGREE";                       // drawn by the count but SW_HOME says home: check by eye
     if (phase == PH_COCKING && cockKnown && cockPhase < cockStop() - c.coastDeg) {
-      homeSeen = true; takenUp = false; taut = false;
+      homeSeen = true; takenUp = false; taut = false; tuValid = false;
       opFrom = idx.deg; startWiper(c.cockDir, c.cockDuty, c.cockTripA); state = S_COCK; stT = opT = now; dirty = true;
       return nullptr;
     }
@@ -396,8 +403,11 @@ struct Base {
     evCocked(); startTakeUp();
     return nullptr;
   }
+  // the take-up winds takeup_m from the end of the cock: a stopped take-up carries on where it was (any backward run
+  // since the cock, such as a jog, counts); after a reboot the whole length is wound again (the tension stop ends it early)
   void startTakeUp() {
-    opFrom = idx.deg; taut = false; startWiper(c.reelDir, c.takeupDuty, c.takeupTripA); state = S_TAKEUP; stT = opT = now; rawOverT = now; dirty = true;
+    if (!tuValid) { tuFrom = idx.deg; tuValid = true; }
+    opFrom = tuFrom; taut = false; startWiper(c.reelDir, c.takeupDuty, c.takeupTripA); state = S_TAKEUP; stT = opT = now; rawOverT = now; dirty = true;
   }
   // everything "fire" needs, except the token
   const char* fireCheck() const {
@@ -529,7 +539,7 @@ struct Base {
     if (!strcmp(what, "factory")) {                           // bench settings back to the params defaults; tension not calibrated
       if (moving() || state == S_HOLD) return "BUSY";
       Cfg d0; c.kNperA = d0.kNperA; c.tensOffsetN = d0.tensOffsetN; c.freeA = d0.freeA; c.limitN = d0.limitN; c.tripA = d0.tripA;
-      c.cockTripA = d0.cockTripA; c.towTripA = d0.towTripA; c.vbatLow = d0.vbatLow; c.cockStopDeg = d0.cockStopDeg; c.takeupN = d0.takeupN;
+      c.cockTripA = d0.cockTripA; c.towTripA = d0.towTripA; c.vbatLow = d0.vbatLow; c.cockStopDeg = d0.cockStopDeg; c.takeupN = d0.takeupN; c.takeupM = d0.takeupM;
       WiperCfg w0; w.c.ampsPerVolt = w0.ampsPerVolt; w.c.offsetA = w0.offsetA; tensionCal = false; return nullptr;
     }
     if (!strcmp(what, "rest")) {                              // the operator saw the launcher empty with the carriage home
@@ -563,6 +573,7 @@ struct Base {
     out[n++] = {"vbat_low", &c.vbatLow, 6, 12};
     out[n++] = {"cock_stop_deg", &c.cockStopDeg, 300, c.releaseDeg - c.minReleaseMarginDeg};
     out[n++] = {"takeup_n", &c.takeupN, 0.5f, 15};
+    out[n++] = {"takeup_m", &c.takeupM, 0.05f, 1.0f};
     out[n++] = {"host_timeout_s", &c.hostTimeoutS, 0, 600};
     return n;
   }
@@ -576,7 +587,7 @@ struct Base {
       if (!(v >= ks[i].lo - 1e-6 * fabs(ks[i].lo) && v <= ks[i].hi + 1e-6 * fabs(ks[i].hi))) return "OUT_OF_RANGE";
       // the current and tension constants, the trips and the cock stop never change under a running motor or a held tow
       static const char* const live[] = {"k_n_per_a", "tension_offset_n", "free_a", "amps_per_volt", "offset_a", "trip_a", "cock_trip_a",
-                                         "tow_trip_a", "cock_stop_deg", "takeup_n"};
+                                         "tow_trip_a", "cock_stop_deg", "takeup_n", "takeup_m"};
       for (const char* l : live) if (!strcmp(k, l) && (moving() || state == S_HOLD)) return "BUSY";
       *ks[i].f = (float)v;
       if (!strcmp(k, "line_m")) { lineKnown = true; dirty = true; }
@@ -782,8 +793,14 @@ struct Base {
 
   void tickCock() {
     if (!homeSeen) {                                  // from rest: until SW_HOME opens (the first tooth takes the rack)
+      // the SW_HOME edge sets the count (re-zero): a chattering contact could set it anywhere
+      if (chat(SW_HOME)) { raise(F_SWITCH_DISAGREE, "SW_HOME contact chattering"); return; }
       if (fell(SW_HOME)) {
         float at = cockPhase - sinceEdge(SW_HOME, c.cockDir);
+        // the carriage takes the dart back with it, so SW_SEATED opens together with SW_HOME. Open well before it: the
+        // dart was taken out around the cock command (the start check reads the debounced contact): not seated, no fire
+        if (seatedAtCock && fitted(SW_SEATED) && !closed(SW_SEATED) &&
+            sinceEdge(SW_SEATED, c.cockDir) - sinceEdge(SW_HOME, c.cockDir) > c.seatLeadDeg) { seatedAtCock = false; dirty = true; }
         if (cockKnown && fabsf(at - c.homeOpenDeg) > c.homeWinDeg) { raise(F_SWITCH_DISAGREE, "SW_HOME opened at the wrong angle"); return; }
         reZero(c.homeOpenDeg); homeSeen = true; phase = PH_COCKING; dirty = true;
       } else {
@@ -799,18 +816,21 @@ struct Base {
     if (homeSeen && cockPhase >= cockStop() - c.coastDeg) {
       w.halt(now, io.wiper);
       if (closed(SW_HOME)) { raise(F_BAD_STATE, "SW_HOME closed at the end of cocking"); return; }
-      phase = PH_COCKED; evCocked(); startTakeUp(); return;
+      phase = PH_COCKED; evCocked(); tuFrom = idx.deg; tuValid = true; startTakeUp(); return;
     }
     w.want(c.cockDir, homeSeen && cockPhase >= cockStop() - c.cockSlowDeg ? c.cockSlowDuty : c.cockDuty);
     if (now - opT > c.cockMaxMs) raise(F_BAD_STATE, "cocking took too long");
   }
+  // D51.md state 3: the main stop is the wound length (the index count and the spool radius: the full spool while the
+  // dart is seated); the tension estimate reaching takeup_n stops it early (taut)
   void tickTakeUp() {
-    float wound = (idx.deg - opFrom) * c.reelDir;
+    float r = seatedAtCock || closed(SW_SEATED) ? c.spoolRFull : rPack();
+    float woundM = (idx.deg - opFrom) * c.reelDir / 360.f * c.rotorRatio * 2.f * (float)M_PI * r / 1000.f;
     bool sampled = now - w.startT > c.tensionIgnoreMs && now - stT > c.tensionIgnoreMs;
     if (tRaw < c.takeupN) rawOverT = now;
     if (sampled && (tCur >= c.takeupN || now - rawOverT >= c.rawHoldMs)) { taut = true; }
-    if (taut || wound >= c.takeupMaxDeg) {
-      w.halt(now, io.wiper); takenUp = true; state = S_IDLE; stT = now; evReady(); dirty = true; return;
+    if (taut || woundM >= c.takeupM) {
+      w.halt(now, io.wiper); takenUp = true; state = S_IDLE; stT = now; evReady(taut ? "tension" : "length", woundM); dirty = true; return;
     }
     w.want(c.reelDir, c.takeupDuty);
     if (now - opT > c.takeupMaxMs) raise(F_BAD_STATE, "take-up took too long");
@@ -819,7 +839,7 @@ struct Base {
     if (phase == PH_FIRING) {
       if (rose(SW_HOME)) {                            // the relieved tooth let the rack go: carriage home = shot
         float at = cockPhase - sinceEdge(SW_HOME, c.cockDir); bool known = cockKnown;
-        releaseT = now; phase = PH_RESETTING; lineKnown = false; takenUp = false; taut = false; seatedAtCock = false; nearRelease = false;
+        releaseT = now; phase = PH_RESETTING; lineKnown = false; takenUp = false; taut = false; seatedAtCock = false; nearRelease = false; tuValid = false;
         reZero(c.releaseDeg);
         JOut o(evBuf, sizeof evBuf); evBegin(o, "FIRED"); if (known) o.num("cock_deg", at, 1); else o.null("cock_deg"); evEnd(o);
         dirty = true;

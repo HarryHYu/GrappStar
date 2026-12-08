@@ -2,38 +2,43 @@
 
 Firmware-in-the-loop simulator of the GrappStar base station. It compiles the REAL base firmware logic
 (`firmware/base/grappstar_base/base_logic.h`) together with the firmware's own physics model (`firmware/base/test/sim.h`:
-wiper, drum, aim, cock, capstan, line, dart, fault injection), ticks both every 5 ms in real time (or faster) and
-speaks the C1 JSON-lines protocol exactly like the USB port: one JSON object per line, replies, telemetry, events.
+the wiper motor, the launch train with its two one-way clutches, the spincast reel, the line and the dart, the three
+contacts, the battery, fault injection), ticks both every 5 ms in real time (or faster) and speaks the C1 JSON-lines
+protocol exactly like the USB port: one JSON object per line, replies, telemetry, events.
+
+It builds against the D51 firmware (base-2.x, `base/spec/D51.md`). The D50 drum firmware and its basesim live in git
+history only (tag `archive/d50-final`).
 
 ## Build
 
 ```
 make                                  # FW defaults to ../../../firmware/base, else /tmp/claude-0/basesim/firmware/base
-make FW=/path/to/firmware/base        # any checkout or `git archive origin/w/fw-base firmware/base` extract
+make FW=/path/to/firmware/base        # any checkout or `git archive` extract of firmware/base
 ```
 
-Needs g++ (gnu++17). `make` rebuilds when the firmware headers change. Both firmware generations build: the D16 drum
-order (fw-base 93bfb1c, LAUNCH / NEUTRAL / WRAP / REEL) and v1 (base-v1, LAUNCH / NEUTRAL / REEL / WRAPPED); the
-harness detects which from sim.h (`#sim dump` reports `drum_order`).
+Needs g++ (gnu++17). `make` rebuilds when the firmware headers change.
 
 ## Run
 
 ```
-./basesim [--speed X] [--pty] [--line-out M] [--anchor-taut-at M] [--seat-at M] [--load-cell]
+./basesim [--speed X] [--pty] [--dart-out M | --no-dart] [--anchor-taut-at M] [--snag-at M] [--flight M]
 ```
 
 | option | default | meaning |
 |---|---|---|
 | `--speed X` | 1 | simulated time runs X times faster than the wall clock (timeouts in the firmware scale too) |
 | `--pty` | off | serve the port on a pseudo terminal; its path is printed as the first line on stderr (pyserial opens it) |
-| `--line-out M` | 0 | line out at start (0 with `--seat-at 0`: the dart sits in the cradle, `SW_SEATED` closed) |
-| `--anchor-taut-at M` | -1 | anchored tow: the line goes taut at M m out; -1 = a free dart |
-| `--seat-at M` | 0 | the dart seats when the line out reaches M |
-| `--load-cell` | off | HX711 fitted (`tension_n` in telemetry, `status.hx` true) |
+| `--dart-out M` | off | the dart lies out on the line at M m (not in the carriage); default: a dart sits in the carriage, `SW_SEATED` closed |
+| `--no-dart` | off | the carriage is empty and no dart is tied on (`SW_SEATED` open) |
+| `--anchor-taut-at M` | -1 | anchored dart: the line goes taut when the line out drops to M m; -1 = a free dart |
+| `--snag-at M` | -1 | a free dart snags when the line out drops to M m |
+| `--flight M` | 3.5 | line out after a shot |
 
-At start it prints `HELLO` (like the sketch), the firmware prints `BOOT` 60 ms later. Like the firmware PC tests the
-new build is declared at rest once (`cal cock_rest`) and the tension estimate constants (`k_n_per_a`, `free_a`) are set
-to match the simulated motor, as a calibrated bench would be. Everything else is the firmware default.
+At start it prints `HELLO` (like the sketch) and the firmware prints `BOOT` 60 ms later. There is no saved record, so
+the base boots as the firmware does on a new board: `SW_HOME` closed means REST, open means COCKED (unknown count).
+The firmware defaults (`k_n_per_a` 13.2, `tension_offset_n` -1.5) match the simulated motor and reel, as on a
+calibrated bench; `line_m` is unknown until the first shot or `cal line`, so the tension estimate reads high (empty
+spool) until then. Everything else is the firmware default.
 
 ## Scenario commands
 
@@ -41,18 +46,24 @@ Lines starting with `#sim ` are handled by the harness and never reach the firmw
 
 | line | does |
 |---|---|
-| `#sim anchor M` | the dart is anchored: the line goes taut at M m out |
-| `#sim free` | the dart lets go (free retrieve, it seats at the seat point) |
-| `#sim seat M` | the dart seats when the line out reaches M |
+| `#sim anchor M` | the dart is anchored: the line goes taut when the line out drops to M m |
+| `#sim free` | the dart lets go (no anchor, no snag): it drags home and seats tail first |
+| `#sim snag M` | a free dart snags when the line out drops to M m |
+| `#sim flight M` | line out after the next shot |
+| `#sim load` | the operator puts a dart in the carriage (line straight, no slack) |
+| `#sim unload` | the carriage is emptied and the line end is loose |
+| `#sim out M` | the dart lies out on the line at M m |
 | `#sim set NAME VAL` | set a sim field (below); `true`/`false` accepted for flags |
-| `#sim fault NAME VAL` | the same as `set`, reads better for faults: `#sim fault drumJam 1`, `#sim fault encMissing 0` |
-| `#sim dump` | writes one `{"sim":{...}}` line with the truth (line out, tension, shots, drum and wiper angles) |
+| `#sim fault NAME VAL` | the same as `set`, reads better for faults: `#sim fault camBroken 1`, `#sim fault extraLoadNm 20` |
+| `#sim dump` | writes one `{"sim":{...}}` line with the truth (dart in, line out, line on the spool, tension, peak, shots, big gear phase, wiper angle, pickup pin, slack, dry fires, pin catches) |
 
-Fields: `lineOut`, `anchorTautAt`, `anchorK` (N per m once taut), `seatAtLine`, `lineOutAfterShot` (8.0), `slack`,
-faults `drumJam`, `drumJamAbove`, `toothOnTooth`, `toothNeedWiper`, `extraLoadNm` (stall), `searBroken` (no release),
-`encMissing` (AS5600 gone), `encGlitchEvery`, `magnetWeak`, `encSign`, `swStuckClosed` / `swStuckOpen` / `swChatter`
-(physical switch bit masks), `vbatOverride` (brownout), `vbat0`, `vbatWired`, `hxFitted`, and the model constants
-`drumDpsTrue`, `aimLoadNm`, `cockMaxNm`, `reelFreeNm`. Unknown commands are reported on stderr.
+Fields: `dartIn`, `slack`, `lineOut`, `onSpool`, `anchorTautAt`, `anchorK` (N per m once taut), `snagAt`, `dragN`,
+`looseEnd`, `lineOutAfterShot`; faults `extraLoadNm` (stall), `searBroken` (no release), `camBroken` (SW_INDEX never
+closes), `swStuckClosed` / `swStuckOpen` / `swChatter` (physical contact bit masks: bit 0 SW_HOME, 1 SW_SEATED,
+2 SW_INDEX), `vbatOverride` (brownout), `vbat0`, `vbatWired`, `reboundMs` (SW_HOME bounce after a release); model
+constants `inertiaMs`, `n0rpm`, `cockMaxNm`, `rotorDragNm`, `preloadN`, `pushFrac`. Unknown commands are reported on
+stderr. At exit it warns on stderr about dry fires (a release with no dart in the carriage) and pin catches (a shot
+with the pickup pin out).
 
 ## Python
 

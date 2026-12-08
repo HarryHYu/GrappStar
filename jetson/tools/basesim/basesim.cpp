@@ -9,6 +9,7 @@
 // command raised, telemetry when B.telDue() says so.
 //
 // Lines starting with "#sim " never reach the firmware; they control the scenario (README.md).
+// Builds against the D51 firmware (base-2.x: one wiper, launch train and spincast reel; base/spec/D51.md).
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
@@ -28,16 +29,6 @@ Sim S;
 
 namespace {
 
-// Two generations of the firmware + sim are supported (the sources differ by branch):
-//   D16 (fw-base from 93bfb1c): drum LAUNCH / NEUTRAL / WRAP / REEL, dog window, take-up; sim.h has Sim::slack
-//   v1  (base-v1 39badb1):      drum LAUNCH / NEUTRAL / REEL / WRAPPED
-// Detected at compile time from sim.h, so one basesim.cpp builds against either.
-template <class T> auto slackOf(T& s, int) -> decltype(&s.slack) { return &s.slack; }
-template <class T> double* slackOf(T&, long) { return nullptr; }
-const bool kD16 = slackOf(S, 0) != nullptr;
-double noSlack = 0;
-double* slackPtr() { double* p = slackOf(S, 0); return p ? p : &noSlack; }
-
 gb::Base B;
 int outFd = 1;
 bool ptyMode = false;
@@ -48,8 +39,8 @@ volatile sig_atomic_t quit = 0;
 void onSignal(int) { quit = 1; }
 
 // write one whole line (or nothing, in pty mode when nobody reads: like the sketch dropping telemetry)
-void writeLine(const std::string& s) {
-  if (s.size() > (size_t)gb::JSON_MAX_LINE) { dropped++; return; }   // the sketch never sends a line over 256 bytes
+void writeLine(const std::string& s, bool limit = true) {
+  if (limit && s.size() > (size_t)gb::JSON_MAX_LINE) { dropped++; return; }   // the sketch never sends a line over 256 bytes
   std::string l = s + "\n";
   size_t off = 0;
   while (off < l.size()) {
@@ -80,18 +71,18 @@ void tick() {
 }
 
 // ------------------------------------------------------------------------------------------------ scenario control
-struct Field { const char* name; char kind; void* p; };   // kind: d double, b bool, i int, u uint8
+struct Field { const char* name; char kind; void* p; };   // kind: d double, b bool, i int, h uint16, U uint32
 std::vector<Field> fields() {
   return {
-      {"lineOut", 'd', &S.lineOut}, {"anchorTautAt", 'd', &S.anchorTautAt}, {"anchorK", 'd', &S.anchorK},
-      {"seatAtLine", 'd', &S.seatAtLine}, {"lineOutAfterShot", 'd', &S.lineOutAfterShot}, {"slack", 'd', slackPtr()},
-      {"drumJam", 'b', &S.drumJam}, {"drumJamAbove", 'd', &S.drumJamAbove}, {"toothOnTooth", 'b', &S.toothOnTooth},
-      {"toothNeedWiper", 'd', &S.toothNeedWiper}, {"extraLoadNm", 'd', &S.extraLoadNm}, {"searBroken", 'b', &S.searBroken},
-      {"encMissing", 'b', &S.encMissing}, {"encGlitchEvery", 'i', &S.encGlitchEvery}, {"magnetWeak", 'b', &S.magnetWeak},
-      {"encSign", 'i', &S.encSign}, {"swStuckClosed", 'u', &S.swStuckClosed}, {"swStuckOpen", 'u', &S.swStuckOpen},
-      {"swChatter", 'u', &S.swChatter}, {"vbatOverride", 'd', &S.vbatOverride}, {"vbat0", 'd', &S.vbat0},
-      {"vbatWired", 'b', &S.vbatWired}, {"hxFitted", 'b', &S.hxFitted}, {"drumDpsTrue", 'd', &S.drumDpsTrue},
-      {"aimLoadNm", 'd', &S.aimLoadNm}, {"cockMaxNm", 'd', &S.cockMaxNm}, {"reelFreeNm", 'd', &S.reelFreeNm},
+      {"dartIn", 'b', &S.dartIn}, {"slack", 'd', &S.slack}, {"lineOut", 'd', &S.lineOut}, {"onSpool", 'd', &S.onSpool},
+      {"anchorTautAt", 'd', &S.anchorTautAt}, {"anchorK", 'd', &S.anchorK}, {"snagAt", 'd', &S.snagAt},
+      {"dragN", 'd', &S.dragN}, {"looseEnd", 'b', &S.looseEnd}, {"lineOutAfterShot", 'd', &S.lineOutAfterShot},
+      {"extraLoadNm", 'd', &S.extraLoadNm}, {"searBroken", 'b', &S.searBroken}, {"camBroken", 'b', &S.camBroken},
+      {"swStuckClosed", 'h', &S.swStuckClosed}, {"swStuckOpen", 'h', &S.swStuckOpen}, {"swChatter", 'h', &S.swChatter},
+      {"vbatOverride", 'd', &S.vbatOverride}, {"vbat0", 'd', &S.vbat0}, {"vbatWired", 'b', &S.vbatWired},
+      {"reboundMs", 'U', &S.reboundMs}, {"inertiaMs", 'd', &S.inertiaMs}, {"n0rpm", 'd', &S.n0rpm},
+      {"cockMaxNm", 'd', &S.cockMaxNm}, {"rotorDragNm", 'd', &S.rotorDragNm}, {"preloadN", 'd', &S.preloadN},
+      {"pushFrac", 'd', &S.pushFrac},
   };
 }
 
@@ -106,7 +97,8 @@ bool setField(const char* name, const char* val) {
       case 'd': *(double*)f.p = v; break;
       case 'b': *(bool*)f.p = v != 0; break;
       case 'i': *(int*)f.p = (int)v; break;
-      case 'u': *(uint8_t*)f.p = (uint8_t)(int)v; break;
+      case 'h': *(uint16_t*)f.p = (uint16_t)(int)v; break;
+      case 'U': *(uint32_t*)f.p = (uint32_t)v; break;
     }
     return true;
   }
@@ -115,23 +107,34 @@ bool setField(const char* name, const char* val) {
 }
 
 void dump() {
-  char b[400];
+  char b[460];
   snprintf(b, sizeof b,
-           "{\"sim\":{\"t\":%u,\"line_out\":%.3f,\"anchor_taut_at\":%.3f,\"seat_at\":%.3f,\"seated\":%s,\"tension_n\":%.2f,"
-           "\"shots\":%d,\"drum_deg\":%.2f,\"wiper_deg\":%.1f,\"aim_ph\":%.1f,\"cock_ph\":%.1f,\"wraps\":%d,"
-           "\"slack\":%.3f,\"dry_fires\":%d,\"dropped\":%lu,\"drum_order\":\"%s\"}}",
-           (unsigned)S.t, S.lineOut, S.anchorTautAt, S.seatAtLine, S.seated() ? "true" : "false", S.tension(), S.shots,
-           S.drumDeg, S.wiperDeg, S.aimPh, S.cockPh, S.wrapsTrue(), *slackPtr(), dryFiresTotal, dropped, kD16 ? "D16" : "v1");
-  writeLine(b);
+           "{\"sim\":{\"t\":%u,\"dart_in\":%s,\"line_out\":%.3f,\"on_spool\":%.3f,\"anchor_taut_at\":%.3f,"
+           "\"snag_at\":%.3f,\"seated\":%s,\"home\":%s,\"tension_n\":%.2f,\"peak_n\":%.2f,\"shots\":%d,"
+           "\"cock_ph\":%.1f,\"wiper_deg\":%.1f,\"pin\":%.2f,\"slack\":%.3f,\"dry_fires\":%d,"
+           "\"pin_catches\":%d,\"dropped\":%lu}}",
+           (unsigned)S.t, S.dartIn ? "true" : "false", S.lineOut, S.onSpool, S.anchorTautAt, S.snagAt,
+           S.seated() ? "true" : "false", S.carriageHome() ? "true" : "false", S.tension(), S.peakTension, S.shots,
+           S.cockPh, S.wiperDeg, S.pin, S.slack, dryFiresTotal, S.pinCatches, dropped);
+  writeLine(b, false);                                // harness truth: not a firmware line, so no 256 byte limit
 }
+
+// a dart in the carriage (the operator loads one): line straight from the top pulley to the tail
+void loadDart() { S.dartIn = true; S.slack = 0; S.lineOut = 0; S.looseEnd = false; }
+// the dart out on the line at m metres (lying free unless anchored)
+void dartOut(double m) { S.onSpool -= m - (S.dartIn ? 0 : S.lineOut); S.dartIn = false; S.lineOut = m; S.slack = 0; }
 
 void simCommand(const char* rest) {
   char a[64] = "", b[64] = "", c[64] = "";
   int n = sscanf(rest, "%63s %63s %63s", a, b, c);
   if (n < 1) return;
   if (!strcmp(a, "anchor") && n >= 2) { setField("anchorTautAt", b); return; }
-  if (!strcmp(a, "free")) { S.anchorTautAt = -1; return; }
-  if (!strcmp(a, "seat") && n >= 2) { setField("seatAtLine", b); return; }
+  if (!strcmp(a, "free")) { S.anchorTautAt = -1; S.snagAt = -1; return; }
+  if (!strcmp(a, "snag") && n >= 2) { setField("snagAt", b); return; }
+  if (!strcmp(a, "flight") && n >= 2) { setField("lineOutAfterShot", b); return; }
+  if (!strcmp(a, "load")) { loadDart(); return; }
+  if (!strcmp(a, "unload")) { S.dartIn = false; S.lineOut = 0; S.slack = 0; S.looseEnd = true; return; }
+  if (!strcmp(a, "out") && n >= 2) { char* e = nullptr; double m = strtod(b, &e); if (e && e != b && !*e && m >= 0) dartOut(m); else simErr("bad value '%s'", b); return; }
   if ((!strcmp(a, "set") || !strcmp(a, "fault")) && n >= 3) { setField(b, c); return; }
   if (!strcmp(a, "dump")) { dump(); return; }
   simErr("unknown #sim command '%s'", rest);
@@ -169,24 +172,25 @@ double wallMs() { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); retur
 
 void usage() {
   fprintf(stderr,
-          "usage: basesim [--speed X] [--pty] [--line-out M] [--anchor-taut-at M] [--seat-at M] [--load-cell]\n"
+          "usage: basesim [--speed X] [--pty] [--dart-out M | --no-dart] [--anchor-taut-at M] [--snag-at M] [--flight M]\n"
           "  C1 JSON lines on stdin/stdout (or on a pty with --pty: its path is printed on stderr).\n"
-          "  Lines starting with '#sim ' control the scenario: anchor M | free | seat M | set NAME VAL |\n"
-          "  fault NAME VAL | dump. See README.md.\n");
+          "  Lines starting with '#sim ' control the scenario: anchor M | free | snag M | flight M | load | unload |\n"
+          "  out M | set NAME VAL | fault NAME VAL | dump. See README.md.\n");
 }
 
 }  // namespace
 
 int main(int argc, char** argv) {
-  double speed = 1.0, lineOut = 0.0, anchor = -1.0, seatAt = 0.0; bool loadCell = false;
+  double speed = 1.0, dartAt = -1.0, anchor = -1.0, snag = -1.0, flight = -1.0; bool noDart = false;
   for (int i = 1; i < argc; i++) {
     std::string a = argv[i];
     auto val = [&](double* d) { if (i + 1 >= argc) { usage(); exit(2); } *d = atof(argv[++i]); };
     if (a == "--speed") val(&speed);
-    else if (a == "--line-out") val(&lineOut);
+    else if (a == "--dart-out") val(&dartAt);
+    else if (a == "--no-dart") noDart = true;
     else if (a == "--anchor-taut-at") val(&anchor);
-    else if (a == "--seat-at") val(&seatAt);
-    else if (a == "--load-cell") loadCell = true;
+    else if (a == "--snag-at") val(&snag);
+    else if (a == "--flight") val(&flight);
     else if (a == "--pty") ptyMode = true;
     else if (a == "-h" || a == "--help") { usage(); return 0; }
     else { usage(); return 2; }
@@ -209,30 +213,27 @@ int main(int argc, char** argv) {
     fprintf(stderr, "%s\n", name); fflush(stderr);
   }
 
-  // ---- the rig (test_base.cpp Rig): fresh sim, firmware config copied into the sim, saveAck, begin, restore
+  // ---- the rig (test_base.cpp Rig): fresh sim, firmware config copied into the sim, saveAck, begin, restore.
+  // The firmware defaults (params D51: k 13.2, offset -1.5) match the simulated motor and reel, as on a calibrated bench.
   S = Sim();
   S.c = B.c;
-  S.lineOut = lineOut; S.anchorTautAt = anchor; S.seatAtLine = seatAt; S.hxFitted = loadCell;
+  if (noDart) { S.dartIn = false; S.lineOut = 0; S.looseEnd = true; }
+  else if (dartAt >= 0) dartOut(dartAt);
+  S.anchorTautAt = anchor; S.snagAt = snag;
+  if (flight > 0) S.lineOutAfterShot = flight;
   B.io = simIo();
   B.saveAck = true;
   B.w.c.ampsPerVolt = (float)S.isAmpsPerVolt;
-  // a calibrated bench (CALIBRATION.md): the tension estimate constants match the simulated motor (as test_base.cpp tow)
-  // (the two sim generations model the capstan ratio and the take-up load differently)
-  double nmPerN = kD16 ? S.capstanR * S.c.capstanPerWiper : S.capstanR / S.c.capstanPerWiper;
-  B.c.kNperA = (float)(1.0 / nmPerN * S.stallNm / (S.stallA - S.freeA));
-  B.c.freeA = 1.5f + (float)((S.reelFreeNm + (kD16 ? 0.3 : 0.2)) / S.stallNm * (S.stallA - S.freeA));
+  B.restoreTun(nullptr);
   B.begin(S.t);
   B.restore(nullptr);
-  B.tensionCal = true;            // F28: the constants above are a done bench calibration (as "set k_n_per_a")
   {
-    char hello[200];
-    snprintf(hello, sizeof hello, "{\"evt\":\"HELLO\",\"fw\":\"%s\",\"reset\":\"POWERON\",\"hx711\":%s,\"as5600\":true,\"pwm\":true}",
-             GB_FW_VERSION, loadCell ? "true" : "false");
+    char hello[160];
+    snprintf(hello, sizeof hello, "{\"evt\":\"HELLO\",\"fw\":\"%s\",\"reset\":\"POWERON\",\"pwm\":true}", GB_FW_VERSION);
     writeLine(hello);
   }
-  // a new build is declared at rest once (test_base.cpp does the same); runs silently before the link is served
+  // the switches settle and the firmware decides what it knows (BOOT); runs silently before the link is served
   for (int i = 0; i < 20; i++) { S.step(5); B.tick(S.t); if (S.saveSeq != B.saveDoneSeq && (int32_t)(S.t - S.saveT) >= 20) B.saveDoneSeq = S.saveSeq; }
-  { char rep[300]; const char* c = "{\"id\":0,\"cmd\":\"cal\",\"what\":\"cock_rest\"}"; B.handleLine(c, (int)strlen(c), rep, sizeof rep); }
   flushEvents();                                      // BOOT
 
   LineIn L, Lstd;                                     // pty lines, stdin lines (stdin is also read in pty mode)
@@ -269,6 +270,7 @@ int main(int argc, char** argv) {
     }
   }
   if (slaveFd >= 0) close(slaveFd);
-  if (dryFiresTotal) fprintf(stderr, "basesim: WARNING the collar left LAUNCH with the spring drawn %d times\n", dryFiresTotal);
+  if (dryFiresTotal) fprintf(stderr, "basesim: WARNING %d dry fire(s): the spring released with no dart in the carriage\n", dryFiresTotal);
+  if (S.pinCatches) fprintf(stderr, "basesim: WARNING %d shot(s) with the pickup pin out (the line would catch)\n", S.pinCatches);
   return 0;
 }

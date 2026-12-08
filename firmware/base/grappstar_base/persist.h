@@ -47,14 +47,14 @@ static bool sameSaved(const Saved& a, const Saved& b) {   // ignoring seq / crc
 
 // Bench settings changed with "set" or learned with "cal" (kept apart from the position record, written rarely)
 static const uint32_t TUN_MAGIC = 0x47535432;   // "GST2" (D51; a D50 "GST1" record is ignored)
-static const uint16_t TUN_VER = 1;
+static const uint16_t TUN_VER = 2;                // 2: takeup_m added
 struct Tun {
   uint32_t magic = TUN_MAGIC; uint16_t ver = TUN_VER; uint8_t flags = 0; uint8_t pad = 0;   // flags bit 2: tension calibrated
   float ampsPerVolt = 0, offsetA = 0, freeA = 0, kNperA = 0, tensOffsetN = 0, limitN = 0;
-  float tripA = 0, cockTripA = 0, towTripA = 0, vbatLow = 0, cockStopDeg = 0, takeupN = 0;
+  float tripA = 0, cockTripA = 0, towTripA = 0, vbatLow = 0, cockStopDeg = 0, takeupN = 0, takeupM = 0;
   uint32_t crc = 0;
 };
-static_assert(sizeof(Tun) == 60, "Tun layout changed: bump TUN_VER");
+static_assert(sizeof(Tun) == 64, "Tun layout changed: bump TUN_VER");
 static void sealTun(Tun* t) { t->magic = TUN_MAGIC; t->ver = TUN_VER; t->crc = crc32((const uint8_t*)t, (int)(sizeof(Tun) - 4)); }
 static bool validTun(const Tun* t) { return t->magic == TUN_MAGIC && t->ver == TUN_VER && t->crc == crc32((const uint8_t*)t, (int)(sizeof(Tun) - 4)); }
 

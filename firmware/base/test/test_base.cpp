@@ -288,10 +288,37 @@ static void testFireRefusals() {
   CHECK(Q.B.phase == gb::PH_COCKED && !Q.B.takenUp && Q.evt("ABORTED"), "stopped in the take-up: cocked, not ready");
   CHECK(Q.err("{\"id\":3,\"cmd\":\"arm\"}") == "NOT_READY", "NOT_READY");
   CHECK(Q.cockReady() && S.cockPh > 340 && S.cockPh < S.c.releaseDeg - 30, "cock again runs only the take-up");
+  CHECK(S.slackAtShot < 0 && S.slack > -0.01 && S.slack < 0.01, "the resumed take-up wound only the rest of the slack");
   { Rig N; S.dartIn = false; S.lineOut = 0.0; S.looseEnd = true; N.run(50); N.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"require_seated\",\"val\":false}");
-    CHECK(N.cockReady() && N.lastEvt("READY").find("\"taut\":false") != std::string::npos, "no dart on the line: READY taut false after 2.5 turns");
-    CHECK(N.err("{\"id\":2,\"cmd\":\"arm\"}") == "NOT_TAUT", "arm refused: NOT_TAUT (never fire without the tether, D11)");
-    CHECK(N.ok("{\"id\":3,\"cmd\":\"set\",\"key\":\"require_taut\",\"val\":false}") && N.cmd("{\"id\":4,\"cmd\":\"arm\"}").find("token") != std::string::npos, "bench: require_taut false"); }
+    CHECK(N.cockReady(), "no dart on the line: READY");
+    std::string e = N.lastEvt("READY");
+    CHECK(e.find("\"taut\":false") != std::string::npos && e.find("\"by\":\"length\"") != std::string::npos, e.c_str());
+    CHECK(N.cmd("{\"id\":2,\"cmd\":\"arm\"}").find("token") != std::string::npos, "require_taut is off by default (the take-up stops by length)");
+    N.ok("{\"id\":3,\"cmd\":\"stop\"}");
+    CHECK(N.ok("{\"id\":4,\"cmd\":\"set\",\"key\":\"require_taut\",\"val\":true}") && N.err("{\"id\":5,\"cmd\":\"arm\"}") == "NOT_TAUT",
+          "bench option require_taut: arm refused NOT_TAUT when the take-up never felt the line"); }
+  { Rig D; S.dartIn = false; S.lineOut = 5; S.looseEnd = true;   // the dart is taken out the moment the cock is sent (debounced SW_SEATED still closed)
+    CHECK(D.ok("{\"id\":1,\"cmd\":\"cock\"}") && D.waitRest(30000) && D.B.phase == gb::PH_COCKED, "cocks");
+    CHECK(D.lastEvt("COCKED").find("\"seated\":false") != std::string::npos, D.lastEvt("COCKED").c_str());
+    CHECK(D.err("{\"id\":2,\"cmd\":\"arm\"}") == "NOT_SEATED", "SW_SEATED opened before SW_HOME: NOT_SEATED (no dry fire)"); }
+  // D51.md state 3: the main take-up stop is the wound length (3 N is only about 0.2 A above free running)
+  { Rig E; S.seatK = 40; double ph0 = 0;                 // a stretchy line: the estimate stays under 3 N past the slack
+    CHECK(E.ok("{\"id\":1,\"cmd\":\"cock\"}") && E.until([&] { return E.B.state == gb::S_TAKEUP; }, 10000), "cock, take-up");
+    ph0 = S.wiperDeg;
+    CHECK(E.waitRest(20000) && E.B.ready(), "READY");
+    std::string e = E.lastEvt("READY");
+    bool byLen = e.find("\"by\":\"length\"") != std::string::npos && e.find("\"taut\":false") != std::string::npos;
+    CHECK(byLen || (S.inertiaMs > 50 && e.find("\"wound_m\":0.2") != std::string::npos), e.c_str());   // (100 ms coast: the end may read 3 N)
+    double turns = (ph0 - S.wiperDeg) / 360.0;
+    printf("    take-up by length: %.2f wiper turns, slack %.3f m, tension %.2f N\n", turns, S.slack, S.tension());
+    CHECK(turns > 1.15 && turns < 1.45, "about 1.3 wiper turns with a full spool");
+    CHECK(S.slack < 0 && S.slack > -0.05, "the slack is wound (0.26 m against 0.241 m, plus the coast), not much more");
+    CHECK(E.fire() && S.shots == 1 && S.slackAtShot < 0.045, "fires with the line straight"); }
+  { Rig E; S.seatK = 20;
+    CHECK(E.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"takeup_m\",\"val\":0.30}") && E.cockReady(), "takeup_m is settable");
+    printf("    takeup_m 0.30: slack %.3f m %s\n", S.slack, E.lastEvt("READY").c_str());
+    CHECK(S.slack < -0.05 && S.slack > -0.10, "0.30 m wound (plus the coast)");
+    CHECK(E.err("{\"id\":2,\"cmd\":\"set\",\"key\":\"takeup_m\",\"val\":2}") == "OUT_OF_RANGE", "range"); }
 }
 
 static void testStoppedFire() {
@@ -434,7 +461,9 @@ static void testTension() {
   R.B.lineM = 20; float kEmpty = R.B.kNow();
   float k0 = R.B.c.kNperA;
   CHECK(fabsf(kFull - k0) < 0.01f && fabsf(kEmpty - k0 * 25.5f / 18.0f) < 0.05f, "k scales with r_full / r_pack");
-  R.B.lineKnown = false; CHECK(fabsf(R.B.kNow() - kEmpty) < 1e-3, "line_m unknown: the empty-spool k (stops early)");
+  R.B.lineKnown = false; CHECK(fabsf(R.B.kNow() - kFull) < 1e-3, "line_m unknown, dart seated: all the line is on the spool (full-spool k)");
+  S.dartIn = false; R.run(50); CHECK(fabsf(R.B.kNow() - kEmpty) < 1e-3, "line_m unknown, no dart seated: the empty-spool k (stops early)");
+  S.dartIn = true; R.run(50);
   CHECK(R.cmd("{\"id\":1,\"cmd\":\"get\",\"key\":\"tension_cal\"}").find("\"val\":false") != std::string::npos, "not calibrated");
   CHECK(R.ok("{\"id\":2,\"cmd\":\"set\",\"key\":\"k_n_per_a\",\"val\":13.5}"), "set k");
   CHECK(R.cmd("{\"id\":3,\"cmd\":\"get\",\"key\":\"tension_cal\"}").find("\"val\":true") != std::string::npos, "calibrated");
@@ -464,6 +493,10 @@ static void testFaults() {
     CHECK(R.B.fault == gb::F_BROWNOUT, "brownout");
     CHECK(R.err("{\"id\":2,\"cmd\":\"clear\"}") == "STILL_PRESENT", "battery still low");
     S.vbatOverride = -1; R.run(100); CHECK(R.ok("{\"id\":3,\"cmd\":\"clear\"}"), "clear once it recovers"); }
+  { Rig R; S.swChatter = 1; R.ok("{\"id\":1,\"cmd\":\"cock\"}"); R.waitRest(3000);
+    std::string f = R.lastEvt("FAULT");
+    CHECK(R.B.state == gb::S_FAULT && (f.find("SW_HOME contact chattering") != std::string::npos || f.find("slipped home") != std::string::npos) && S.cockPh < 60,
+          ("SW_HOME chattering at the cock start: a fault within the first teeth " + f).c_str()); }
   { Rig R; R.ok("{\"id\":1,\"cmd\":\"cock\"}"); R.until([&] { return R.B.state == gb::S_TAKEUP; }, 10000);
     S.swStuckClosed = 1; R.run(300);
     CHECK(R.B.fault == gb::F_SWITCH_DISAGREE && R.lastEvt("FAULT").find("SW_HOME closed while cocked") != std::string::npos, "SW_HOME lying while cocked");

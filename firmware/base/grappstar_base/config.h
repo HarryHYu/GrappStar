@@ -158,6 +158,7 @@ struct Cfg {
   float minReleaseMarginDeg = 30.0f;           // the cock stop stays at least this short of the release (pin retracts in 22.4)
   float restEarlyDeg = 25.0f;                  // the reset stops this far before the rest (coast margin: never into the next draw)
   float notDrawnExtraDeg = 15;                 // "carriage not drawn": debounce travel beyond the SW_HOME window
+  float seatLeadDeg = 4;                       // SW_SEATED opening more than this before SW_HOME in a cock: the dart was taken out
   float noReleaseExtraDeg = 20;                // "no release seen": slam bounce and the debounce at near free speed
   uint32_t reboundIgnoreMs = 500;              // D45: SW_HOME ignored this long after the release (the carriage rebounds)
   uint32_t cockMaxMs = 20000, fireMaxMs = 20000;
@@ -169,7 +170,9 @@ struct Cfg {
 
   // ---- take-up after the cock (D51.md state 3): backward until the line is straight
   float takeupN = P_D51_TENSION_TAKEUP_N;      // tension target
-  float takeupMaxDeg = 900;                    // or at most 2.5 wiper turns (about 0.6 m of line; the slack is about 0.24 m)
+  float takeupM = 0.26f;                       // main stop: this much line wound since the cock ended (D51.md state 3: the
+                                               // 0.241 m cock slack plus a margin, about 1.3 wiper turns with a full spool).
+                                               // 3 N is only about 0.2 A above free running, so takeup_n is the early stop
   uint32_t takeupMaxMs = 20000;
 
   // ---- reel and tension (D51.md section 8): stationary spool, the rotor winds the line at the pack radius
@@ -211,7 +214,8 @@ struct Cfg {
   float hostTimeoutS = 0;                      // 0 = off. Else: no line from the Jetson for this long while the motor runs = stop
   uint32_t telSlowMs = 100, telFastMs = 50;    // 10 Hz idle, 20 Hz while the motor runs
   bool requireSeated = true;                   // cock and fire need the dart seated (no dry fire)
-  bool requireTaut = true;                     // arm and fire need the take-up to have reached its tension (the tether is on, D11)
+  bool requireTaut = false;                    // true: arm and fire also need the take-up to have felt takeup_n (bench option;
+                                               // off by default because the take-up stops by wound length, D51.md state 3)
 };
 
 }  // namespace gb

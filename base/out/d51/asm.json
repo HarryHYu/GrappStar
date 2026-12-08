@@ -1,0 +1,10300 @@
+{
+ "version": 1,
+ "created": "2026-12-08 09:02",
+ "subsystems": [
+  "frame",
+  "drum",
+  "launch",
+  "spincast"
+ ],
+ "parts": [
+  {
+   "name": "frame_motor_leg",
+   "subsystem": "frame",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     41.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     170.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#aab4be",
+   "notes": "motor support leg (prints upright): 4 x M3 x 10 into the deck, 2 x M3 x 12 along y into the bridge behind the motor plate",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 159952.69,
+   "mass_g": 115.5,
+   "bbox": [
+    [
+     62.0,
+     -77.0,
+     0.0
+    ],
+    [
+     111.0,
+     -8.0,
+     187.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_cheek_r",
+   "subsystem": "frame",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     124.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -47.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     -0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#aab4be",
+   "notes": "motor plate (y -10..0, front face = the spec's y 0): window for the puck adapter, 8 rim holes (M3 x 12 from the front into the puck lip), bridge to the motor leg (2 x M3 x 12), can stay and hood inserts; carved round the other subsystems",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 248488.05,
+   "mass_g": 201.49,
+   "bbox": [
+    [
+     -104.0,
+     -30.0,
+     65.0
+    ],
+    [
+     111.0,
+     0.0,
+     285.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_wiper_motor",
+   "subsystem": "frame",
+   "material": "bought",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     -0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -10.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#3c4248",
+   "notes": "wiper motor ENVELOPE (assumed, not measured): edit params.WIPER and reprint the adapter",
+   "bought_ref": "12 V car wiper motor (self-locking worm), 2-wire rebuild",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 805872.78,
+   "mass_g": null,
+   "bbox": [
+    [
+     -38.0,
+     -46.0,
+     -65.0
+    ],
+    [
+     179.0,
+     46.0,
+     4.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_motor_adapter",
+   "subsystem": "frame",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -10.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     128.0
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     128.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#c9b27a",
+   "notes": "puck adapter: slotted M6 holes (+-4 mm) for the motor bosses, rear lip with 8 M3 inserts for the rim screws; reprint when the motor is measured",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 282345.09,
+   "mass_g": 227.82,
+   "bbox": [
+    [
+     -97.0,
+     -97.0,
+     -6.0
+    ],
+    [
+     97.0,
+     97.0,
+     10.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_can_stay",
+   "subsystem": "frame",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     155.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -158.5
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     -10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#aab4be",
+   "notes": "can stay: post on the motor plate (2 x M3 x 12 into plate inserts), cable tie or hose clamp round the can through the cradle slots; reprint with the adapter",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 31042.13,
+   "mass_g": 27.78,
+   "bbox": [
+    [
+     -55.0,
+     -81.0,
+     259.0
+    ],
+    [
+     -0.0,
+     -10.0,
+     314.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_ebay",
+   "subsystem": "frame",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     176.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     73.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     66.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     66.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#9aa4ae",
+   "notes": "electronics bay: ESP32-S3 cradle (USB slot), BTS7960 on standoffs with vents, DRV8833, MP1584, HX711 pockets, fuse cradle, wire exits with tie anchors",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 141336.39,
+   "mass_g": 175.26,
+   "bbox": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     124.0,
+     124.0,
+     58.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_ebay_lid",
+   "subsystem": "frame",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     176.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     73.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     66.0
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     190.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     62.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#c9d1d9",
+   "notes": "bay lid: grille over the BTS7960, 4 x M3 into the corner bosses",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 57600.7,
+   "mass_g": 71.42,
+   "bbox": [
+    [
+     0.0,
+     0.0,
+     55.0
+    ],
+    [
+     124.0,
+     124.0,
+     62.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_ebay_esp_clamp",
+   "subsystem": "frame",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     176.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     73.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     102.3
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     58.13
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -34.7
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#c9d1d9",
+   "notes": "ESP32 hold-down over the module end, 2 x M3 x 8 into the cradle posts",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 1257.21,
+   "mass_g": 1.56,
+   "bbox": [
+    [
+     4.0,
+     65.87,
+     34.7
+    ],
+    [
+     47.4,
+     73.87,
+     38.7
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_pcb_esp32",
+   "subsystem": "frame",
+   "material": "bought",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     176.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     73.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#2b6e3f",
+   "notes": "Espressif ESP32-S3-DevKitC-1-N8",
+   "bought_ref": "Espressif ESP32-S3-DevKitC-1-N8",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 7001.7,
+   "mass_g": null,
+   "bbox": [
+    [
+     13.0,
+     2.4,
+     21.5
+    ],
+    [
+     38.4,
+     72.2,
+     34.7
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_pcb_bts7960",
+   "subsystem": "frame",
+   "material": "bought",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     176.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     73.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#2b6e3f",
+   "notes": "BTS7960 43 A module (IBT-2)",
+   "bought_ref": "BTS7960 43 A module (IBT-2)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 31606.17,
+   "mass_g": null,
+   "bbox": [
+    [
+     60.0,
+     62.0,
+     5.0
+    ],
+    [
+     109.66,
+     111.4,
+     45.6
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_perfboard",
+   "subsystem": "frame",
+   "material": "bought",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     176.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     73.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c03030",
+   "notes": "perfboard 55 x 31 (dividers, pull-downs, 3V3 and GND buses), 2 x M3 x 10 on wall bosses",
+   "bought_ref": "perfboard 55 x 31 (dividers, pull-downs, 3V3 and GND buses), 2 x M3 x 10 on wall bosses",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2702.56,
+   "mass_g": null,
+   "bbox": [
+    [
+     44.0,
+     8.4,
+     24.5
+    ],
+    [
+     99.0,
+     10.0,
+     55.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_fuse_20a",
+   "subsystem": "frame",
+   "material": "bought",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     176.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     73.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c03030",
+   "notes": "inline ATO fuse holder + 20 A fuse",
+   "bought_ref": "inline ATO fuse holder + 20 A fuse",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 22880.0,
+   "mass_g": null,
+   "bbox": [
+    [
+     46.0,
+     6.0,
+     5.0
+    ],
+    [
+     101.0,
+     32.0,
+     21.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_deck_1",
+   "subsystem": "frame",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     68.810281
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     9.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     8.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#80888f",
+   "notes": "deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.2,
+   "volume_mm3": 421427.51,
+   "mass_g": 288.31,
+   "bbox": [
+    [
+     -63.546,
+     7.075,
+     -8.0
+    ],
+    [
+     181.925,
+     229.925,
+     0.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_deck_2",
+   "subsystem": "frame",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     68.810281
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     162.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     8.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#80888f",
+   "notes": "deck: M3 inserts for every frame foot; 11 x M3 rover holes (it is its own drill template)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.2,
+   "volume_mm3": 187799.46,
+   "mass_g": 133.33,
+   "bbox": [
+    [
+     -63.546,
+     -82.925,
+     -8.0
+    ],
+    [
+     181.925,
+     14.925,
+     0.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "frame_wiper_shaft",
+   "subsystem": "frame",
+   "material": "bought",
+   "qty": 1,
+   "joint": "frame_wiper",
+   "place": [
+    [
+     -0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -10.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#8a9096",
+   "notes": "wiper output shaft: 10 mm with flats, M8 end thread",
+   "bought_ref": "(part of the wiper motor)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2680.83,
+   "mass_g": null,
+   "bbox": [
+    [
+     -5.0,
+     -5.0,
+     -8.0
+    ],
+    [
+     5.0,
+     5.0,
+     31.99
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "drum_coupler_hub",
+   "subsystem": "drum",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "drum_main",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     5.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3a3f45",
+   "notes": "Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 11691.72,
+   "mass_g": 11.94,
+   "bbox": [
+    [
+     -13.0,
+     -13.0,
+     -5.0
+    ],
+    [
+     13.0,
+     13.0,
+     27.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "drum_coupler",
+   "subsystem": "drum",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "drum_main",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3a3f45",
+   "notes": "Coupler: 5 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 79638.48,
+   "mass_g": 68.0,
+   "bbox": [
+    [
+     -39.0,
+     -38.953,
+     0.5
+    ],
+    [
+     39.0,
+     38.953,
+     62.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "drum_shear_pin",
+   "subsystem": "drum",
+   "material": "PLA",
+   "qty": 6,
+   "joint": "drum_main",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     15.15
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.0,
+     -1.0,
+     10.6
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e0c040",
+   "notes": "Torque limiter shear pin d4 (about 5 N m), prints lying; print 6, 5 are spares",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 147.55,
+   "mass_g": 0.18,
+   "bbox": [
+    [
+     9.1,
+     -2.5,
+     6.5
+    ],
+    [
+     21.2,
+     2.5,
+     10.6
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "drum_shaft",
+   "subsystem": "drum",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "drum_main",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     -113.15
+    ],
+    [
+     1.0,
+     0.0,
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0,
+     11.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3a3f45",
+   "notes": "Main shaft: hex 22 AF through the D51 drive ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 44115.96,
+   "mass_g": 55.14,
+   "bbox": [
+    [
+     -12.702,
+     -11.0,
+     28.0
+    ],
+    [
+     12.702,
+     11.0,
+     198.3
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "drum_index_block",
+   "subsystem": "drum",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "drum_base",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -46.155556
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -22.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -32.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#c8ccd2",
+   "notes": "SW_INDEX block: 2 x M3 x 12 through the D51 reel bracket bosses, tapped into the block, M3 nut contact",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 7303.7,
+   "mass_g": 7.87,
+   "bbox": [
+    [
+     39.156,
+     -12.0,
+     32.5
+    ],
+    [
+     53.156,
+     56.0,
+     40.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "drum_index_lever",
+   "subsystem": "drum",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "drum_idx",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -3.927778
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     13.75
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -33.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e0c040",
+   "notes": "SW_INDEX lever on the 6-bump coupler cam (D12 fallback encoder)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 739.45,
+   "mass_g": 0.92,
+   "bbox": [
+    [
+     -2.5,
+     -37.5,
+     33.0
+    ],
+    [
+     10.356,
+     10.0,
+     39.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "drum_magnet_cap",
+   "subsystem": "drum",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "drum_main",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.002238
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     201.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#c8ccd2",
+   "notes": "Spigot end cap (the D50 magnet cap, no magnet in D51): holds the main shaft endwise against the sleeve end, M3 x 6 onto the flat",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 1542.92,
+   "mass_g": 1.91,
+   "bbox": [
+    [
+     -9.996,
+     -9.999,
+     195.0
+    ],
+    [
+     10.0,
+     9.999,
+     201.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_rail_rear",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     -54.05
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0,
+     -30.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#9aa7b4",
+   "notes": "Rail rear piece: shoe track, walls, D36 fork with the top and bottom tether pulleys (inner-race bosses, M3 axles)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 148317.98,
+   "mass_g": 131.12,
+   "bbox": [
+    [
+     -210.865,
+     -34.0,
+     21.0
+    ],
+    [
+     -30.0,
+     34.0,
+     87.1
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_rail_mid",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     -25.25
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0,
+     140.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#8796a5",
+   "notes": "Rail mid piece: shoe track, cheeks on the sleeve, big gear stub bosses (slot right, D hole left), lever seats, strut pilots (the old aim lug holes)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 199532.66,
+   "mass_g": 174.27,
+   "bbox": [
+    [
+     -30.0,
+     -34.0,
+     -21.0
+    ],
+    [
+     140.0,
+     34.0,
+     71.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_rail_front",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -205.75
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -24.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#9aa7b4",
+   "notes": "Rail front piece: shoe track end, spring anchor posts with straps, muzzle tie",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 146470.42,
+   "mass_g": 134.56,
+   "bbox": [
+    [
+     140.0,
+     -64.0,
+     24.0
+    ],
+    [
+     271.5,
+     64.0,
+     72.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_carriage",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     70.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     0.707107,
+     -0.0,
+     0.707107,
+     -140.182529
+    ],
+    [
+     0.707107,
+     0.0,
+     -0.707107,
+     -44.466787
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     21.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#d97a00",
+   "notes": "Carriage: rack, shoes, dart cradle, pusher with tether hole, spring arms and pegs, SW feet",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 48043.16,
+   "mass_g": 59.57,
+   "bbox": [
+    [
+     0.0,
+     -21.5,
+     47.6
+    ],
+    [
+     286.0,
+     21.5,
+     107.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_carriage_yoke",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     70.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     10.35
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -62.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#c86f00",
+   "notes": "Bolted yoke: both spring arms (hit the stop, d8.1 holes for the 8 mm steel rod spring pegs, D5 holes at y +-56 empty), cross bar, keys, SW_SEATED block, rigid SW_HOME foot. Prints on the peg boss bottoms and key plates (w 62)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 18916.16,
+   "mass_g": 23.46,
+   "bbox": [
+    [
+     -32.0,
+     -63.3,
+     62.0
+    ],
+    [
+     11.3,
+     63.3,
+     90.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_yoke_peg_l",
+   "subsystem": "launch",
+   "material": "steel",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     70.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#8a8f94",
+   "notes": "Spring peg on the yoke arm: 8 mm steel rod 20 long pressed into the blind d8.1 hole",
+   "bought_ref": "8 mm steel rod, 20 long, ends deburred",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 967.98,
+   "mass_g": 7.6,
+   "bbox": [
+    [
+     0.6,
+     34.011,
+     56.0
+    ],
+    [
+     8.0,
+     41.989,
+     76.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_yoke_peg_r",
+   "subsystem": "launch",
+   "material": "steel",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     70.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#8a8f94",
+   "notes": "Spring peg on the yoke arm: 8 mm steel rod 20 long pressed into the blind d8.1 hole",
+   "bought_ref": "8 mm steel rod, 20 long, ends deburred",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 967.98,
+   "mass_g": 7.6,
+   "bbox": [
+    [
+     0.6,
+     -41.989,
+     56.0
+    ],
+    [
+     8.0,
+     -34.011,
+     76.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_big_gear",
+   "subsystem": "launch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "launch_big_gear",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -6.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     24.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3d7cc9",
+   "notes": "Big gear m2.5: sector layer 27 of 40 teeth (rack, v10 release teeth) + full 40T layer (drive), SW_GAP cam bump, on the rail pin",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 162473.81,
+   "mass_g": 121.12,
+   "bbox": [
+    [
+     -52.492,
+     -52.492,
+     -2.8
+    ],
+    [
+     52.492,
+     52.492,
+     24.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_gear_stub",
+   "subsystem": "launch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     82.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3a3f45",
+   "notes": "D51 fixed d20 stub for the big gear: head on the right cheek, key rib in sprag #2's inner race, D flat in the left cheek (takes the backstop torque), C clip groove; prints lying on its flat",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 17234.52,
+   "mass_g": 14.26,
+   "bbox": [
+    [
+     -13.0,
+     -20.0,
+     -13.0
+    ],
+    [
+     13.0,
+     33.0,
+     13.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_gear_washer",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     82.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.001599
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -18.6
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#5a5f65",
+   "notes": "Spacer washer on the stub: big gear hub to the left cheek",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 664.47,
+   "mass_g": 0.82,
+   "bbox": [
+    [
+     -13.997,
+     18.6,
+     -13.999
+    ],
+    [
+     14.0,
+     20.9,
+     13.999
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_gear_clip",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     82.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.917783
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -28.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#5a5f65",
+   "notes": "C clip on the stub groove beyond the left cheek",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 478.07,
+   "mass_g": 0.59,
+   "bbox": [
+    [
+     -14.5,
+     28.5,
+     -14.5
+    ],
+    [
+     12.664,
+     29.9,
+     14.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_backstop",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_big_gear",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -1.5
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#777c84",
+   "notes": "Sprag #2 (D51 backstop): outer race keyed in the big gear, inner race on the fixed stub rib: the big gear turns forward only, so backward (reel) turns never de-cock",
+   "bought_ref": "CSK20PP 20x47x14 sprag #2 (backstop)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 19768.84,
+   "mass_g": null,
+   "bbox": [
+    [
+     -23.5,
+     -23.5,
+     -7.0
+    ],
+    [
+     23.307,
+     23.5,
+     7.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_drive_gear",
+   "subsystem": "launch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "launch_drive",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     12.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     20.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#2f6db5",
+   "notes": "Drive gear m2.5 26T, sprag #1 inside on an integral key rib",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 23917.55,
+   "mass_g": 29.9,
+   "bbox": [
+    [
+     -35.0,
+     -34.838,
+     -20.8
+    ],
+    [
+     35.0,
+     34.838,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_drive_washer",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_drive",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -20.1
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#5a5f65",
+   "notes": "Spacer washer: drive gear hub to the left cheek",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 168.1,
+   "mass_g": 0.21,
+   "bbox": [
+    [
+     -16.0,
+     -16.0,
+     20.1
+    ],
+    [
+     16.0,
+     16.0,
+     20.8
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_sprag",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_drive",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     12.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#777c84",
+   "notes": "Sprag #1: forward wiper cocks and fires",
+   "bought_ref": "CSK20PP 20x47x14 sprag #1",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 19768.84,
+   "mass_g": null,
+   "bbox": [
+    [
+     -23.5,
+     -23.5,
+     -7.0
+    ],
+    [
+     23.307,
+     23.5,
+     7.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_sleeve",
+   "subsystem": "launch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "launch_sleeve",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -29.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     82.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3a3f45",
+   "notes": "Launch sleeve d20: dog ring flange, integral key ribs (sprag #1, splitter sun), journals",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 39438.79,
+   "mass_g": 39.38,
+   "bbox": [
+    [
+     -32.0,
+     -32.0,
+     -3.0
+    ],
+    [
+     32.0,
+     32.0,
+     82.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_anchor_pin_l",
+   "subsystem": "launch",
+   "material": "steel",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     263.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     29.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#3a3f45",
+   "notes": "Spring anchor pin through post and strap (double shear)",
+   "bought_ref": "8 mm steel rod, cut to length (see note), ends deburred",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2253.52,
+   "mass_g": 17.69,
+   "bbox": [
+    [
+     -4.0,
+     -3.989,
+     0.0
+    ],
+    [
+     4.0,
+     3.989,
+     45.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_l_hook_a",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     263.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#b0b5bb",
+   "notes": "Spring hook on the anchor pin",
+   "bought_ref": "Century C-243 (5/8 x 6-1/2 in x 0.054 in wire) extension spring",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 393.24,
+   "mass_g": null,
+   "bbox": [
+    [
+     -12.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     6.733,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_l_hook_c",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     74.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#b0b5bb",
+   "notes": "Spring hook on the carriage peg",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 393.24,
+   "mass_g": null,
+   "bbox": [
+    [
+     -6.733,
+     -8.0,
+     -8.0
+    ],
+    [
+     12.0,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_l_0",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_0",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     86.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_l_1",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_1",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     119.58
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_l_2",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_2",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     152.56
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_l_3",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_3",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     185.54
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_l_4",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_4",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     218.52
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_anchor_pin_r",
+   "subsystem": "launch",
+   "material": "steel",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     263.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     29.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#3a3f45",
+   "notes": "Spring anchor pin through post and strap (double shear)",
+   "bought_ref": "8 mm steel rod, cut to length (see note), ends deburred",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2253.52,
+   "mass_g": 17.69,
+   "bbox": [
+    [
+     -4.0,
+     -3.989,
+     0.0
+    ],
+    [
+     4.0,
+     3.989,
+     45.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_r_hook_a",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     263.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#b0b5bb",
+   "notes": "Spring hook on the anchor pin",
+   "bought_ref": "Century C-243 (5/8 x 6-1/2 in x 0.054 in wire) extension spring",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 393.24,
+   "mass_g": null,
+   "bbox": [
+    [
+     -12.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     6.733,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_r_hook_c",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     74.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#b0b5bb",
+   "notes": "Spring hook on the carriage peg",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 393.24,
+   "mass_g": null,
+   "bbox": [
+    [
+     -6.733,
+     -8.0,
+     -8.0
+    ],
+    [
+     12.0,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_r_0",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_0",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     86.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_r_1",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_1",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     119.58
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_r_2",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_2",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     152.56
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_r_3",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_3",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     185.54
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_r_4",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_4",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     218.52
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -38.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_rail_splice_l",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -140.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -25.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -64.125
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#8796a5",
+   "notes": "Top splice strap over the front rail joint (4 x M3 x 10 self tap)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 222.29,
+   "mass_g": 0.28,
+   "bbox": [
+    [
+     129.0,
+     23.0,
+     64.125
+    ],
+    [
+     151.0,
+     28.0,
+     67.125
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_rail_splice_r",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -140.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     25.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -64.125
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#8796a5",
+   "notes": "Top splice strap over the front rail joint (4 x M3 x 10 self tap)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 222.29,
+   "mass_g": 0.28,
+   "bbox": [
+    [
+     129.0,
+     -28.0,
+     64.125
+    ],
+    [
+     151.0,
+     -23.0,
+     67.125
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_stop_spring_l",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -156.055
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     50.75
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     83.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e0b040",
+   "notes": "Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 65810.56,
+   "mass_g": 81.61,
+   "bbox": [
+    [
+     78.6,
+     25.0,
+     69.5
+    ],
+    [
+     233.51,
+     76.5,
+     83.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_stop_frame_l",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -160.875
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -57.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     80.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#7a8a99",
+   "notes": "Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 26344.69,
+   "mass_g": 32.51,
+   "bbox": [
+    [
+     73.6,
+     24.9,
+     30.5
+    ],
+    [
+     248.15,
+     80.0,
+     83.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_stop_spring_r",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -156.055
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     -50.75
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     83.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e0b040",
+   "notes": "Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 65810.56,
+   "mass_g": 81.61,
+   "bbox": [
+    [
+     78.6,
+     -76.5,
+     69.5
+    ],
+    [
+     233.51,
+     -25.0,
+     83.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_stop_frame_r",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -160.875
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     57.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     80.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#7a8a99",
+   "notes": "Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 26344.69,
+   "mass_g": 32.51,
+   "bbox": [
+    [
+     73.6,
+     -80.0,
+     30.5
+    ],
+    [
+     248.15,
+     -24.9,
+     83.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_muzzle_roller",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     351.6
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     55.3
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.003241
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     2.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e0c060",
+   "notes": "Lip roller at the carriage front: the tether bends down over it in tow and retrieval (groove r 6 for the 1 mm line), 693ZZ inside",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 423.7,
+   "mass_g": 0.53,
+   "bbox": [
+    [
+     -6.994,
+     -6.998,
+     -2.5
+    ],
+    [
+     7.0,
+     6.998,
+     2.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_muzzle_roller_brg",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     351.6
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     55.3
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#777c84",
+   "notes": "Lip roller bearing",
+   "bought_ref": "693ZZ 3x8x4",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 172.36,
+   "mass_g": null,
+   "bbox": [
+    [
+     -4.0,
+     -3.989,
+     -2.0
+    ],
+    [
+     4.0,
+     3.989,
+     2.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_muzzle_roller_axle",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     351.6
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -5.5
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     55.3
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#444444",
+   "notes": "Lip roller axle through both cheeks",
+   "bought_ref": "M3x16 SHCS; M3 nyloc nut",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 182.53,
+   "mass_g": null,
+   "bbox": [
+    [
+     -2.734,
+     -2.746,
+     -3.0
+    ],
+    [
+     2.75,
+     2.746,
+     16.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_muzzle_washer_l",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     351.6
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     2.05
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     55.3
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.9
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e0c060",
+   "notes": "Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 13.96,
+   "mass_g": 0.02,
+   "bbox": [
+    [
+     -3.1,
+     -3.1,
+     0.0
+    ],
+    [
+     3.1,
+     3.1,
+     0.9
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_muzzle_washer_r",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     351.6
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     -2.05
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     55.3
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.9
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e0c060",
+   "notes": "Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 13.96,
+   "mass_g": 0.02,
+   "bbox": [
+    [
+     -3.1,
+     -3.1,
+     0.0
+    ],
+    [
+     3.1,
+     3.1,
+     0.9
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_sw_seated",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_sw_seated_lever",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -20.011471
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -15.75
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     1.989625
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#5fae5f",
+   "notes": "SW_SEATED printed flex lever on the left rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 660.38,
+   "mass_g": 0.82,
+   "bbox": [
+    [
+     -5.0,
+     -3.0,
+     -2.221
+    ],
+    [
+     36.5,
+     3.0,
+     6.2
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_sw_seated_screw",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_sw_seated_lever",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -20.011471
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#444444",
+   "notes": "Contact screw, head down, 0.50 above the nut at rest (tip flush with the boss top)",
+   "bought_ref": "M3x6 SHCS",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 112.65,
+   "mass_g": null,
+   "bbox": [
+    [
+     22.266,
+     -2.746,
+     -4.0
+    ],
+    [
+     27.75,
+     2.746,
+     5.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_sw_seated_nut",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#444444",
+   "notes": "Contact nut in the wall, wire under it",
+   "bought_ref": "M3 nut",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 46.11,
+   "mass_g": null,
+   "bbox": [
+    [
+     54.274,
+     22.25,
+     59.443
+    ],
+    [
+     60.625,
+     27.75,
+     61.843
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_sw_home",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_sw_home_lever",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -20.011471
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -15.75
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     1.989625
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#5fae5f",
+   "notes": "SW_HOME printed flex lever on the right rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 660.38,
+   "mass_g": 0.82,
+   "bbox": [
+    [
+     -5.0,
+     -3.0,
+     -2.221
+    ],
+    [
+     36.5,
+     3.0,
+     6.2
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_sw_home_screw",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_sw_home_lever",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -20.011471
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#444444",
+   "notes": "Contact screw, head down, 0.50 above the nut at rest (tip flush with the boss top)",
+   "bought_ref": "M3x6 SHCS",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 112.65,
+   "mass_g": null,
+   "bbox": [
+    [
+     22.266,
+     -2.746,
+     -4.0
+    ],
+    [
+     27.75,
+     2.746,
+     5.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_sw_home_nut",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#444444",
+   "notes": "Contact nut in the wall, wire under it",
+   "bought_ref": "M3 nut",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 46.11,
+   "mass_g": null,
+   "bbox": [
+    [
+     54.274,
+     -27.75,
+     59.443
+    ],
+    [
+     60.625,
+     -22.25,
+     61.843
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_seat_plunger",
+   "subsystem": "launch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     70.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     15.25
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -20.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -71.6
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3a3f45",
+   "notes": "SW_SEATED plunger: foot pad + stem with a 45 deg chamfer, clip groove on top",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 829.27,
+   "mass_g": 1.04,
+   "bbox": [
+    [
+     -30.0,
+     13.0,
+     71.6
+    ],
+    [
+     -0.5,
+     28.0,
+     91.2
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_seat_pushrod",
+   "subsystem": "launch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     70.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     15.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     87.2
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3a3f45",
+   "notes": "SW_SEATED pushrod d3.2 with the stem slot",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 121.32,
+   "mass_g": 0.15,
+   "bbox": [
+    [
+     -8.0,
+     12.605,
+     83.6
+    ],
+    [
+     8.0,
+     17.395,
+     87.2
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_seat_clip",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     70.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.991793
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     18.6
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     92.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#5a5f65",
+   "notes": "Head cap on the plunger pin (rests on the yoke block)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 54.92,
+   "mass_g": 0.07,
+   "bbox": [
+    [
+     -8.784,
+     15.804,
+     90.0
+    ],
+    [
+     -3.2,
+     21.396,
+     92.4
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_pulley_top",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_pulley_top",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.003241
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     2.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e0c060",
+   "notes": "Rail-rear top tether pulley (D51, D36 position: the line runs over it), groove r 6, 693ZZ inside",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 423.7,
+   "mass_g": 0.53,
+   "bbox": [
+    [
+     -6.994,
+     -6.998,
+     -2.5
+    ],
+    [
+     7.0,
+     6.998,
+     2.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_pulley_top_brg",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_pulley_top",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#777c84",
+   "notes": "Pulley bearing",
+   "bought_ref": "693ZZ 3x8x4",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 172.36,
+   "mass_g": null,
+   "bbox": [
+    [
+     -4.0,
+     -3.989,
+     -2.0
+    ],
+    [
+     4.0,
+     3.989,
+     2.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_pulley_top_axle",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -200.865467
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     2.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     78.1
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#444444",
+   "notes": "Pulley axle: head on the bearing inner race inside the +y plate hole, tapped into the -y plate boss",
+   "bought_ref": "M3x10 SHCS",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 140.6,
+   "mass_g": null,
+   "bbox": [
+    [
+     -2.734,
+     -2.746,
+     -3.0
+    ],
+    [
+     2.75,
+     2.746,
+     10.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_pulley_bottom",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_pulley_bottom",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.003241
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     2.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e0c060",
+   "notes": "Rail-rear bottom tether pulley (D51, D36 position: the line runs round the back of it), groove r 6, 693ZZ inside",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 423.7,
+   "mass_g": 0.53,
+   "bbox": [
+    [
+     -6.994,
+     -6.998,
+     -2.5
+    ],
+    [
+     7.0,
+     6.998,
+     2.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_pulley_bottom_brg",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_pulley_bottom",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#777c84",
+   "notes": "Pulley bearing",
+   "bought_ref": "693ZZ 3x8x4",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 172.36,
+   "mass_g": null,
+   "bbox": [
+    [
+     -4.0,
+     -3.989,
+     -2.0
+    ],
+    [
+     4.0,
+     3.989,
+     2.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_pulley_bottom_axle",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -200.865467
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     2.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#444444",
+   "notes": "Pulley axle: head on the bearing inner race inside the +y plate hole, tapped into the -y plate boss",
+   "bought_ref": "M3x10 SHCS",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 140.6,
+   "mass_g": null,
+   "bbox": [
+    [
+     -2.734,
+     -2.746,
+     -3.0
+    ],
+    [
+     2.75,
+     2.746,
+     10.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_line_a0",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_line_a0",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "bought_ref": "Dyneema braid 1 mm (LINE)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 22.91,
+   "mass_g": null,
+   "bbox": [
+    [
+     -200.865,
+     -0.5,
+     84.1
+    ],
+    [
+     -170.315,
+     0.5,
+     85.1
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_line_a1",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_line_a1",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "bought_ref": "Dyneema braid 1 mm (LINE)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 22.91,
+   "mass_g": null,
+   "bbox": [
+    [
+     -170.751,
+     -0.5,
+     84.1
+    ],
+    [
+     -140.201,
+     0.5,
+     85.1
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_line_a2",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_line_a2",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "bought_ref": "Dyneema braid 1 mm (LINE)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 22.91,
+   "mass_g": null,
+   "bbox": [
+    [
+     -140.637,
+     -0.5,
+     84.1
+    ],
+    [
+     -110.087,
+     0.5,
+     85.1
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_line_a3",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_line_a3",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "bought_ref": "Dyneema braid 1 mm (LINE)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 22.91,
+   "mass_g": null,
+   "bbox": [
+    [
+     -110.522,
+     -0.5,
+     84.1
+    ],
+    [
+     -79.972,
+     0.5,
+     85.1
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_line_a4",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_line_a4",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "bought_ref": "Dyneema braid 1 mm (LINE)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 22.91,
+   "mass_g": null,
+   "bbox": [
+    [
+     -80.408,
+     -0.5,
+     84.1
+    ],
+    [
+     -49.858,
+     0.5,
+     85.1
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_line_a5",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_line_a5",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "bought_ref": "Dyneema braid 1 mm (LINE)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 22.91,
+   "mass_g": null,
+   "bbox": [
+    [
+     -50.293,
+     -0.5,
+     84.1
+    ],
+    [
+     -19.743,
+     0.5,
+     85.1
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_line_a6",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_line_a6",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "bought_ref": "Dyneema braid 1 mm (LINE)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 22.91,
+   "mass_g": null,
+   "bbox": [
+    [
+     -20.179,
+     -0.5,
+     84.1
+    ],
+    [
+     10.371,
+     0.5,
+     85.1
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_line_a7",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_line_a7",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "bought_ref": "Dyneema braid 1 mm (LINE)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 22.91,
+   "mass_g": null,
+   "bbox": [
+    [
+     9.936,
+     -0.5,
+     84.1
+    ],
+    [
+     40.486,
+     0.5,
+     85.1
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_line_a8",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_line_a8",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "Tether, pusher to top pulley (telescoped in the model)",
+   "bought_ref": "Dyneema braid 1 mm (LINE)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 22.91,
+   "mass_g": null,
+   "bbox": [
+    [
+     40.05,
+     -0.5,
+     84.1
+    ],
+    [
+     70.6,
+     0.5,
+     85.1
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_line_p",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#f0f0f0",
+   "notes": "Tether from the v34 tail knot (tied through the two tail holes) straight back through the pusher hole",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 34.16,
+   "mass_g": null,
+   "bbox": [
+    [
+     70.295,
+     -5.2,
+     80.5
+    ],
+    [
+     78.1,
+     0.427,
+     85.071
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_dart",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_dart_rot",
+   "place": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     76.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#e8e8e8",
+   "notes": "The KEDGE v35 dart, folded, belly on the cradle, tail on the pusher, tether tied through the two tail holes",
+   "bought_ref": "KEDGE v35 dart (reference, built separately)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 228841.97,
+   "mass_g": null,
+   "bbox": [
+    [
+     -0.0,
+     -40.42,
+     -21.0
+    ],
+    [
+     152.0,
+     40.491,
+     21.125
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_gear",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "spincast_rotor",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     40.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#d97a00",
+   "notes": "Reel gear m1.5 40T face 8 on the stub (D bore on the filed flat, a drop of CA): meshes the coupler's 50T bus gear, rotor 1.25 x wiper both ways",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 22042.41,
+   "mass_g": 21.41,
+   "bbox": [
+    [
+     -31.5,
+     -31.5,
+     0.0
+    ],
+    [
+     31.5,
+     31.5,
+     8.99
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_stub",
+   "subsystem": "spincast",
+   "material": "steel",
+   "qty": 1,
+   "joint": "spincast_rotor",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#8a8f94",
+   "notes": "Reel stub shaft: 608 in the bracket, plain bushing in the stationary spool, gear and rotor on its flats",
+   "bought_ref": "8 mm steel rod, 57 long, two 0.5 mm flats filed from the ends (gear end 9.5 long, rotor end 5.5 long)",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2835.28,
+   "mass_g": 22.26,
+   "bbox": [
+    [
+     -4.0,
+     39.0,
+     -3.989
+    ],
+    [
+     4.0,
+     96.0,
+     3.989
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_brg",
+   "subsystem": "spincast",
+   "material": "bought",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -23.120562
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -63.523221
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#777c84",
+   "notes": "Reel stub bearing, pressed in the bracket boss",
+   "bought_ref": "608ZZ 8x22x7",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2309.06,
+   "mass_g": null,
+   "bbox": [
+    [
+     -10.996,
+     49.0,
+     -10.999
+    ],
+    [
+     11.0,
+     56.0,
+     10.999
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_spool",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -23.120562
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -63.523221
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -53.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#7b68ee",
+   "notes": "Stationary spool: up to 20 m of 1 mm Dyneema (pack y 59..78, core d36 tapered, flanges d62 / d60); 3 x M3 x 12 from the bracket back; the stub runs in its bore",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 36579.91,
+   "mass_g": 38.73,
+   "bbox": [
+    [
+     -31.0,
+     53.5,
+     -31.0
+    ],
+    [
+     31.0,
+     90.0,
+     31.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_rotor",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "spincast_rotor",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     96.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#9b88ff",
+   "notes": "Spincast rotor (the ground-station design): skirt over the spool front, pickup pin guide, D bore on the stub flat (a drop of CA), captive between the spool boss and the cover; prints face down",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 18590.5,
+   "mass_g": 23.24,
+   "bbox": [
+    [
+     -33.0,
+     76.5,
+     -33.0
+    ],
+    [
+     33.0,
+     96.5,
+     33.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_pin",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "spincast_pin",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -31.525
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -87.116068
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1.9
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#ff4060",
+   "notes": "Pickup pin: slides in the rotor skirt; OUT (3 mm proud) when the rotor winds, IN when it unwinds, moved by the drag disc slot; its peg rides the slot",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 164.9,
+   "mass_g": 0.21,
+   "bbox": [
+    [
+     27.05,
+     83.3,
+     -1.9
+    ],
+    [
+     36.0,
+     90.932,
+     2.45
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_drag",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "spincast_drag",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -83.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#5a5ad0",
+   "notes": "Drag disc: 3 printed flexure fingers drag on the spool boss (no O-ring), spiral slot moves the pin",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 6321.0,
+   "mass_g": 7.84,
+   "bbox": [
+    [
+     -30.0,
+     83.0,
+     -30.0
+    ],
+    [
+     30.0,
+     85.7,
+     30.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_cover",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -23.120562
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -63.523221
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.334058
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -72.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#d0d0e8",
+   "notes": "Front cover with the axial eye (rounded mouths) and the turn pulley fork; 2 legs, M3 x 12 from the bracket back; threading window at the bottom; prints front face down",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 33458.48,
+   "mass_g": 41.49,
+   "bbox": [
+    [
+     -40.668,
+     72.5,
+     -40.0
+    ],
+    [
+     40.0,
+     142.5,
+     40.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_bracket",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.071559
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -56.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     165.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#9aa4ae",
+   "notes": "Reel bracket on the deck: 608 seat, spool and cover screws, the SW_INDEX block bosses, 4 x M3 x 10 into deck inserts",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 114750.39,
+   "mass_g": 109.47,
+   "bbox": [
+    [
+     -66.799,
+     40.5,
+     -165.0
+    ],
+    [
+     56.656,
+     72.5,
+     -22.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_turn_pulley",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "spincast_turn",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.003241
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     2.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#e0c060",
+   "notes": "Turn pulley (693ZZ): the line from the reel eye (+y) turns 90 deg into the rail plane y 140",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 423.7,
+   "mass_g": 0.53,
+   "bbox": [
+    [
+     -6.994,
+     -6.998,
+     -2.5
+    ],
+    [
+     7.0,
+     6.998,
+     2.5
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_turn_brg",
+   "subsystem": "spincast",
+   "material": "bought",
+   "qty": 1,
+   "joint": "spincast_turn",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#777c84",
+   "notes": "Turn pulley bearing",
+   "bought_ref": "693ZZ 3x8x4",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 172.36,
+   "mass_g": null,
+   "bbox": [
+    [
+     -4.0,
+     -3.989,
+     -2.0
+    ],
+    [
+     4.0,
+     3.989,
+     2.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_turn_axle",
+   "subsystem": "spincast",
+   "material": "bought",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     -0.982299,
+     0.0,
+     -0.187318,
+     -29.130871
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     133.5
+    ],
+    [
+     -0.187318,
+     -0.0,
+     0.982299,
+     -66.705387
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#444444",
+   "notes": "Turn pulley axle: head on the inner race inside the +a plate hole, tapped into the -a plate boss",
+   "bought_ref": "M3x10 SHCS",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 140.6,
+   "mass_g": null,
+   "bbox": [
+    [
+     -2.734,
+     -2.746,
+     -3.0
+    ],
+    [
+     2.75,
+     2.746,
+     10.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_end_block",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -5.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     73.5
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     214.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#9aa4ae",
+   "notes": "End block (replaces the aim housing): launch sleeve end bushing with the thrust lip, strut seat, 4 x M3 x 10 into deck inserts",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 167107.65,
+   "mass_g": 136.73,
+   "bbox": [
+    [
+     -40.0,
+     170.5,
+     -165.0
+    ],
+    [
+     50.0,
+     214.0,
+     18.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_strut",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -51.940037
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     48.244121
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -168.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#8796a5",
+   "notes": "Strut: fixes the rail at 34 deg; pad on the outboard rail wall (2 x M3 x 20 into the old aim lug pilots), lower plate on the end block (2 x M3 x 16)",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 24946.46,
+   "mass_g": 23.43,
+   "bbox": [
+    [
+     14.0,
+     168.0,
+     -16.0
+    ],
+    [
+     89.88,
+     184.0,
+     112.488
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "drum_drive_ring",
+   "subsystem": "spincast",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "drum_out_launch",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     111.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#d97a00",
+   "notes": "Drive ring (the D50 LAUNCH dog ring with a hex bore): slides on the shaft hex, bolted to the launch sleeve flange (3 lugs, 3 x M3 x 8): the shaft drives the sleeve both ways",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 26646.77,
+   "mass_g": 33.31,
+   "bbox": [
+    [
+     -31.0,
+     -31.0,
+     100.5
+    ],
+    [
+     31.0,
+     31.0,
+     111.0
+    ]
+   ],
+   "step": null
+  }
+ ],
+ "joints": [
+  {
+   "name": "frame_wiper",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "drum_base",
+   "parent": null,
+   "kind": "fixed",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "drum_main",
+   "parent": "drum_base",
+   "kind": "rev",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "drum_out_reel",
+   "parent": "drum_base",
+   "kind": "rev",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "drum_out_launch",
+   "parent": "drum_base",
+   "kind": "rev",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_sleeve",
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "drum_collar_slide",
+   "parent": "drum_base",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": null,
+   "limits": [
+    -7.01,
+    7.01
+   ],
+   "gear": null
+  },
+  {
+   "name": "drum_collar",
+   "parent": "drum_collar_slide",
+   "kind": "rev",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "drum_main",
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "drum_fork",
+   "parent": "drum_base",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": null,
+   "limits": [
+    -7.01,
+    7.01
+   ],
+   "gear": null
+  },
+  {
+   "name": "drum_drum",
+   "parent": "drum_base",
+   "kind": "rev",
+   "origin": [
+    60.0,
+    112.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": null,
+   "limits": [
+    -4.0,
+    352.0
+   ],
+   "gear": null
+  },
+  {
+   "name": "drum_idler",
+   "parent": "drum_base",
+   "kind": "rev",
+   "origin": [
+    16.244440835538143,
+    104.88175991116525,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "drum_n20",
+   "parent": "drum_base",
+   "kind": "rev",
+   "origin": [
+    99.91091548649877,
+    78.5107655353313,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "drum_n20_body",
+   "parent": "drum_base",
+   "kind": "fixed",
+   "origin": [
+    99.91091548649877,
+    78.5107655353313,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": [
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "drum_sw0",
+   "parent": "drum_base",
+   "kind": "rev",
+   "origin": [
+    35.2,
+    148.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "base": null,
+   "limits": [
+    -0.5,
+    8.0
+   ],
+   "gear": null
+  },
+  {
+   "name": "drum_sw1",
+   "parent": "drum_base",
+   "kind": "rev",
+   "origin": [
+    35.2,
+    148.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "base": null,
+   "limits": [
+    -0.5,
+    8.0
+   ],
+   "gear": null
+  },
+  {
+   "name": "drum_sw2",
+   "parent": "drum_base",
+   "kind": "rev",
+   "origin": [
+    35.2,
+    148.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "base": null,
+   "limits": [
+    -0.5,
+    8.0
+   ],
+   "gear": null
+  },
+  {
+   "name": "drum_idx",
+   "parent": "drum_base",
+   "kind": "rev",
+   "origin": [
+    28.8,
+    36.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "limits": [
+    -0.5,
+    8.0
+   ],
+   "gear": null
+  },
+  {
+   "name": "launch_rail",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    0.0,
+    140.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": [
+    5.5,
+    47.5
+   ],
+   "gear": null
+  },
+  {
+   "name": "launch_sleeve",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    0.0,
+    140.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "launch_drive",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    0.0,
+    140.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "launch_carriage",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": [
+    -24.3,
+    241.36546738526
+   ],
+   "gear": null
+  },
+  {
+   "name": "launch_big_gear",
+   "parent": "launch_rail",
+   "kind": "rev",
+   "origin": [
+    82.6,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "launch_dart",
+   "parent": "launch_carriage",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "launch_dart_w",
+   "parent": "launch_dart",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "launch_dart_rot",
+   "parent": "launch_dart_w",
+   "kind": "rev",
+   "origin": [
+    154.6,
+    0.0,
+    85.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "launch_spring_seg_0",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.9,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_spring_seg_1",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.7,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_spring_seg_2",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_spring_seg_3",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_spring_seg_4",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_pulley_top",
+   "parent": "launch_rail",
+   "kind": "rev",
+   "origin": [
+    -200.86546738526,
+    0.0,
+    78.1
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "launch_pulley_bottom",
+   "parent": "launch_rail",
+   "kind": "rev",
+   "origin": [
+    -200.86546738526,
+    0.0,
+    30.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "launch_line_a0",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_line_a1",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.125,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_line_a2",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.25,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_line_a3",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.375,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_line_a4",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_line_a5",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.625,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_line_a6",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.75,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_line_a7",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    0.875,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_line_a8",
+   "parent": "launch_rail",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": [
+    "launch_carriage",
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "launch_sw_seated_lever",
+   "parent": "launch_rail",
+   "kind": "rev",
+   "origin": [
+    52.460925988250274,
+    25.0,
+    66.74575000000002
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": [
+    -1e-06,
+    3.769981961961205
+   ],
+   "gear": null
+  },
+  {
+   "name": "launch_sw_home_lever",
+   "parent": "launch_rail",
+   "kind": "rev",
+   "origin": [
+    52.460925988250274,
+    -25.0,
+    66.74575000000002
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": [
+    -1e-06,
+    3.769981961961205
+   ],
+   "gear": null
+  },
+  {
+   "name": "spincast_rotor",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    -23.12056168881519,
+    0.0,
+    -63.5232211651274
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "spincast_pin",
+   "parent": "spincast_rotor",
+   "kind": "slide",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "base": null,
+   "limits": [
+    -0.01,
+    3.01
+   ],
+   "gear": null
+  },
+  {
+   "name": "spincast_drag",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    -23.12056168881519,
+    0.0,
+    -63.5232211651274
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "base": null,
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "spincast_turn",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    -29.505507256401696,
+    133.5,
+    -64.7407884523676
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": [
+    [
+     -0.982299,
+     0.0,
+     0.187318,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -0.187318,
+     0.0,
+     -0.982299,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "limits": null,
+   "gear": null
+  }
+ ],
+ "steps": [
+  {
+   "title": "Print the parts",
+   "text": "PLA unless named; PPA-CF: coupler hub, coupler, main shaft, drive ring, motor puck, big gear, gear stub, drive gear, launch sleeve, SW_SEATED plunger and pushrod, reel gear, rotor, pickup pin. Use each part's orientation from the print sheet; 0.2 mm layers, 4 walls on loaded parts; the stop springs, the rotor and the pin at 100 percent infill; the shear pin lies down (D44: print 6, break 3 on a torque arm first). Bought, all in hand: wiper motor, 2 x CSK20PP, 2 x Century C-243 springs, 1 x 608ZZ, 4 x 693ZZ, 8 mm steel rod (2 anchor pins, 2 yoke pegs 20 long, reel stub 57 long with two 0.5 mm flats filed from the ends), M3 screws, nuts and heat-set inserts, Dyneema 1 mm.",
+   "parts": [],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 100,
+   "band": "prepare",
+   "label": "prepare 100",
+   "seq": 0,
+   "warnings": [],
+   "heading": "Step 1 (prepare 100): Print the parts"
+  },
+  {
+   "title": "Heat-set inserts",
+   "text": "Insert tip, about 220 C for PLA, 280 C for the PPA-CF puck. Press every M3 x 4 x 5 insert flush: the two deck tiles, the motor plate (leg bridge, can stay), the puck rear lip, the electronics bay bosses.",
+   "parts": [
+    "frame_deck_1",
+    "frame_deck_2",
+    "frame_cheek_r",
+    "frame_motor_adapter",
+    "frame_ebay"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 101,
+   "band": "prepare",
+   "label": "prepare 101",
+   "seq": 1,
+   "warnings": [],
+   "heading": "Step 2 (prepare 101): Heat-set inserts"
+  },
+  {
+   "title": "Deck on the rover",
+   "text": "Slide the two tiles together on the dovetails. Lay the deck on the rover plate, launch direction forward, mark the perimeter holes, drill 3.4 mm, then M3 x 25 down through every perimeter hole with a washer and nyloc under the plate. Do this first: some rover bolts sit under the feet that come next.",
+   "parts": [],
+   "handle": [
+    "frame_deck_1",
+    "frame_deck_2"
+   ],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 102,
+   "band": "prepare",
+   "label": "prepare 102",
+   "seq": 2,
+   "warnings": [],
+   "heading": "Step 3 (prepare 102): Deck on the rover"
+  },
+  {
+   "title": "Motor leg and motor plate",
+   "text": "Stand the leg on the deck (4 x M3 x 10 into the inserts). Hold the motor plate upright with its bridge on the top of the leg: 2 x M3 x 12 along y through the leg into the bridge inserts.",
+   "parts": [
+    "frame_motor_leg"
+   ],
+   "handle": [
+    "frame_cheek_r"
+   ],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 110,
+   "band": "motor",
+   "label": "motor 110",
+   "seq": 3,
+   "warnings": [],
+   "heading": "Step 4 (motor 110): Motor leg and motor plate"
+  },
+  {
+   "title": "Wiper motor on the puck",
+   "text": "Battery unplugged. M6 bolts through the puck slots into the motor bosses, shaft centred in the bore, tighten. Feed the puck into the plate window from behind until the lip sits on the plate's rear face; M3 x 12 from the front into the lip inserts. Can stay: post on the plate's rear face (2 x M3 x 12), cable tie round the can.",
+   "parts": [
+    "frame_wiper_motor",
+    "frame_wiper_shaft",
+    "frame_can_stay"
+   ],
+   "handle": [
+    "frame_motor_adapter"
+   ],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 111,
+   "band": "motor",
+   "label": "motor 111",
+   "seq": 4,
+   "warnings": [],
+   "heading": "Step 5 (motor 111): Wiper motor on the puck"
+  },
+  {
+   "title": "Coupler and shear pin",
+   "text": "Coupler hub onto the wiper shaft flats, M8 nut on the thread inside the hub. Slide the outer coupler over the hub and push one printed shear pin through both (the torque limiter, about 5 N m). The 50T gear on the coupler now drives the reel; its 6-bump cam is the SW_INDEX encoder.",
+   "parts": [
+    "drum_coupler_hub",
+    "drum_coupler",
+    "drum_shear_pin"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 120,
+   "band": "drive",
+   "label": "drive 120",
+   "seq": 5,
+   "warnings": [],
+   "heading": "Step 6 (drive 120): Coupler and shear pin"
+  },
+  {
+   "title": "Reel bracket",
+   "text": "Press the 608 into the bracket boss from the front (spool side) until it sits on the lip. Stand the bracket on the deck behind the coupler, plate across the shaft, and fit 4 x M3 x 10 through the foot into the deck inserts.",
+   "parts": [
+    "spincast_bracket",
+    "spincast_brg"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 121,
+   "band": "drive",
+   "label": "drive 121",
+   "seq": 6,
+   "warnings": [],
+   "heading": "Step 7 (drive 121): Reel bracket"
+  },
+  {
+   "title": "Reel gear and stub shaft",
+   "text": "Hold the reel gear behind the bracket, in mesh with the coupler's 50T gear, collar toward the bearing. Push the 8 mm stub (flats at both ends) from the front through the 608 into the gear's D bore, flat to flat, until the gear collar touches the bearing's inner race. A drop of CA on the gear flat first. Turn the wiper shaft by hand: the reel gear turns without binding.",
+   "parts": [
+    "spincast_gear",
+    "spincast_stub"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 122,
+   "band": "drive",
+   "label": "drive 122",
+   "seq": 7,
+   "warnings": [],
+   "heading": "Step 8 (drive 122): Reel gear and stub shaft"
+  },
+  {
+   "title": "Spool, drag disc, pin and rotor",
+   "text": "Slide the spool over the stub until its rear flange sits on the bracket; 3 x M3 x 12 from the bracket back into the flange. Push the drag disc onto the spool's front boss (the three printed fingers grip it: it must turn by hand with a light drag). Put the pickup pin into the rotor's radial hole, peg toward the spool, then slide the rotor onto the stub so the peg drops into the disc's curved slot; rotor flat to the stub flat (a drop of CA). Turn the rotor forward (wind sense, as a BACKWARD wiper run turns it): the pin comes out 3 mm; turn it back: the pin goes in flush.",
+   "parts": [
+    "spincast_spool",
+    "spincast_drag",
+    "spincast_pin",
+    "spincast_rotor"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 123,
+   "band": "drive",
+   "label": "drive 123",
+   "seq": 8,
+   "warnings": [],
+   "heading": "Step 9 (drive 123): Spool, drag disc, pin and rotor"
+  },
+  {
+   "title": "Cover and turn pulley",
+   "text": "Slide the cover over the rotor, legs to the bracket, and fit 2 x M3 x 12 from the bracket back into the legs. Press a 693ZZ into the turn pulley. Slide the pulley into the fork at the cover front, held toward the plate with the clearance hole, then push it onto the boss on the other plate and fit the M3 x 10 through the hole and the bearing into the boss (the head clamps the inner race; the pulley spins).",
+   "parts": [
+    "spincast_cover",
+    "spincast_turn_pulley",
+    "spincast_turn_brg",
+    "spincast_turn_axle"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 124,
+   "band": "drive",
+   "label": "drive 124",
+   "seq": 9,
+   "warnings": [],
+   "heading": "Step 10 (drive 124): Cover and turn pulley"
+  },
+  {
+   "title": "SW_INDEX contact",
+   "text": "Index lever on the block's pivot, M3 nut in the block's trap with a stripped wire end under it. Hold the block against the two bosses on the front of the reel bracket and fit 2 x M3 x 20 from the bracket back into the block. The lever nub rides the coupler cam: 6 closures per wiper turn.",
+   "parts": [
+    "drum_index_block",
+    "drum_index_lever"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 125,
+   "band": "drive",
+   "label": "drive 125",
+   "seq": 10,
+   "warnings": [],
+   "heading": "Step 11 (drive 125): SW_INDEX contact"
+  },
+  {
+   "title": "Rail bench 1: join the rail",
+   "text": "Rear, mid and front rail pieces in a line on a flat table: 2 x M3 x 20 with nuts through each flange pair, tighten evenly, file any step in the track. Splice straps on the wall tops across the front joint (4 x M3 x 10 self tap each).",
+   "parts": [
+    "launch_rail_rear",
+    "launch_rail_mid",
+    "launch_rail_front",
+    "launch_rail_splice_l",
+    "launch_rail_splice_r"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 130,
+   "band": "launcher",
+   "label": "launcher 130",
+   "seq": 11,
+   "warnings": [
+    "launch_rail_front, launch_rail_mid, launch_rail_rear, launch_rail_splice_l, launch_rail_splice_r rest only on parts placed later (by 'Rail bench 2: big gear and the backstop', 'Rail bench 3: drive gear, sprag #1, sleeve, drive ring', 'Rail bench 4: carriage and lip roller', 'Rail bench 5: stops and contacts' and 3 more)"
+   ],
+   "heading": "Step 12 (launcher 130): Rail bench 1: join the rail"
+  },
+  {
+   "title": "Rail bench 2: big gear and the backstop",
+   "text": "Press sprag #2 (CSK20PP) into the big gear seat from the sector side, outer keyway on the rib, up to the lip. Check the sense: hold the gear and turn the sprag's inner race; it must turn freely ONE way only. The big gear must be free in the COCK sense (the sector teeth move toward the rack's rear end) and lock the other way; if not, press the sprag out and turn it over. Hold the gear between the cheeks, sector side right, the spacer washer on its left; push the stub in from the RIGHT cheek, rib through the cheek slot and into the sprag's inner keyway, D flat into the left cheek's D hole; C clip in the groove.",
+   "parts": [
+    "launch_big_gear",
+    "launch_backstop",
+    "launch_gear_stub",
+    "launch_gear_washer",
+    "launch_gear_clip"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 131,
+   "band": "launcher",
+   "label": "launcher 131",
+   "seq": 12,
+   "warnings": [],
+   "heading": "Step 13 (launcher 131): Rail bench 2: big gear and the backstop"
+  },
+  {
+   "title": "Rail bench 3: drive gear, sprag #1, sleeve, drive ring",
+   "text": "Bolt the drive ring to the sleeve flange: lugs in the ring slots, 3 x M3 x 8 from the flange side into the tapped ring. Slide sprag #1 into the drive gear (outer keyway on the gear's rib). Check: seen from the collar side (the motor side), the inner race turns freely counter-clockwise (BACKWARD) and locks clockwise (FORWARD = cock). Hold the drive gear between the cheeks (collar right, spacer washer left) meshing the big gear's full ring; turn the cheek bores so their slots point down and push the sleeve in from the motor side, ribs through the slots, the long rib into the sprag.",
+   "parts": [
+    "launch_drive_gear",
+    "launch_sprag",
+    "launch_sleeve",
+    "launch_drive_washer",
+    "drum_drive_ring"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 132,
+   "band": "launcher",
+   "label": "launcher 132",
+   "seq": 13,
+   "warnings": [],
+   "heading": "Step 14 (launcher 132): Rail bench 3: drive gear, sprag #1, sleeve, drive ring"
+  },
+  {
+   "title": "Rail bench 4: carriage and lip roller",
+   "text": "Turn the big gear so its toothless gap faces the rack (the backstop lets it turn forward only). Slide the carriage body into the track from the FRONT, rack down, to the stop position. Yoke: pushrod into the block from the rear, plunger pin up from below, head cap on top; yoke onto the carriage rear (key plates in the web slots), 1 x M3 x 10 per side. Press a 20 mm steel peg into each inner peg hole from below. Lip roller: 693ZZ in the roller, a printed thrust washer each side, into the carriage front fork, M3 x 16 and nyloc; it must spin.",
+   "parts": [
+    "launch_carriage",
+    "launch_carriage_yoke",
+    "launch_seat_plunger",
+    "launch_seat_pushrod",
+    "launch_seat_clip",
+    "launch_yoke_peg_l",
+    "launch_yoke_peg_r",
+    "launch_muzzle_roller",
+    "launch_muzzle_roller_brg",
+    "launch_muzzle_roller_axle",
+    "launch_muzzle_washer_l",
+    "launch_muzzle_washer_r"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 133,
+   "band": "launcher",
+   "label": "launcher 133",
+   "seq": 14,
+   "warnings": [],
+   "heading": "Step 15 (launcher 133): Rail bench 4: carriage and lip roller"
+  },
+  {
+   "title": "Rail bench 5: stops and contacts",
+   "text": "Each side, before any spring: stop frame on from the outboard side, 2 x M3 x 12 through the rear foot into the rail wall, 2 x M3 x 16 down through the front foot. Stop spring on its ledges, drawn onto the front wall with 2 x M3 x 20 (6.6 mm preload). SW_HOME (right lip) and SW_SEATED (left lip): nut in the wall slot with a wire under it, M3 x 6 up into the lever boss, lever root M3 x 10 self tap; gap: down to touch, back ONE turn. Carriage on its stop: SW_HOME reads closed; 2 mm back it reads open.",
+   "parts": [
+    "launch_stop_frame_l",
+    "launch_stop_frame_r",
+    "launch_stop_spring_l",
+    "launch_stop_spring_r",
+    "launch_sw_home",
+    "launch_sw_home_screw",
+    "launch_sw_home_nut",
+    "launch_sw_seated",
+    "launch_sw_seated_screw",
+    "launch_sw_seated_nut"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 134,
+   "band": "launcher",
+   "label": "launcher 134",
+   "seq": 15,
+   "warnings": [],
+   "heading": "Step 16 (launcher 134): Rail bench 5: stops and contacts"
+  },
+  {
+   "title": "Rail bench 6: rail-rear pulleys",
+   "text": "Press a 693ZZ into each pulley. Top pulley first: slide it into the rear fork from behind, held toward the plate with the clearance holes, then onto the boss of the other plate; M3 x 10 through the hole and the bearing into the boss. Same for the bottom pulley. Both spin freely.",
+   "parts": [
+    "launch_pulley_top",
+    "launch_pulley_top_brg",
+    "launch_pulley_top_axle",
+    "launch_pulley_bottom",
+    "launch_pulley_bottom_brg",
+    "launch_pulley_bottom_axle"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 135,
+   "band": "launcher",
+   "label": "launcher 135",
+   "seq": 16,
+   "warnings": [],
+   "heading": "Step 17 (launcher 135): Rail bench 6: rail-rear pulleys"
+  },
+  {
+   "title": "Rail bench 7: time the big gear (fingers clear)",
+   "text": "No springs yet. Hold the carriage on its stop and turn the drive gear FORWARD until the first tooth after the gap touches the rearmost rack tooth: that is the shot start. Turning on draws the carriage back; at full draw the cut last tooth lets go (push it home by hand). Turning the drive gear backward does nothing (sprag #1 freewheels, the backstop holds the big gear). Never put a hand in front of the carriage.",
+   "parts": [],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 136,
+   "band": "launcher",
+   "label": "launcher 136",
+   "seq": 17,
+   "warnings": [],
+   "heading": "Step 18 (launcher 136): Rail bench 7: time the big gear (fingers clear)"
+  },
+  {
+   "title": "Rail onto the base: shaft, end block, strut",
+   "text": "Slide the main shaft's spigot into the launch sleeve bore from the motor side, hex through the drive ring, and push the hex end into the coupler socket. Stand the end block on the deck so the sleeve end enters its bushing; 4 x M3 x 10 down through the foot into the deck inserts. Push the end cap onto the spigot end outside the block, M3 x 6 onto the flat. Swing the rail to its angle and fit the strut: pad on the left rail wall (2 x M3 x 20 into the pilots), lower plate on the end block (2 x M3 x 16). The rail now sits at 34 deg.",
+   "parts": [
+    "drum_shaft",
+    "launch_end_block",
+    "drum_magnet_cap",
+    "launch_strut"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 140,
+   "band": "launcher",
+   "label": "launcher 140",
+   "seq": 18,
+   "warnings": [],
+   "heading": "Step 19 (launcher 140): Rail onto the base: shaft, end block, strut"
+  },
+  {
+   "title": "Thread the line",
+   "text": "Wind up to 20 m of 1 mm Dyneema on the spool by hand through the cover window (or run the wiper BACKWARD slowly with the line held taut). Lead the end over the rotor rim, out through the eye, round the turn pulley, back under the rail, round the BACK of the bottom pulley, up and OVER the top pulley, forward along the rail and through the pusher hole. Thread it through the two holes in the dart's tail face and tie it to itself behind the tail (bowline and stopper). Never fire without the tether (D11).",
+   "parts": [
+    "launch_line_p",
+    "launch_line_a0",
+    "launch_line_a1",
+    "launch_line_a2",
+    "launch_line_a3",
+    "launch_line_a4",
+    "launch_line_a5",
+    "launch_line_a6",
+    "launch_line_a7",
+    "launch_line_a8",
+    "launch_dart"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 150,
+   "band": "line",
+   "label": "line 150",
+   "seq": 19,
+   "warnings": [],
+   "heading": "Step 20 (line 150): Thread the line"
+  },
+  {
+   "title": "Electronics bay and wiring",
+   "text": "Battery unplugged before any wire moves. ESP32-S3 DevKitC-1 in its cradle (clamp, 2 x M3 x 8), BTS7960 on its standoffs, perfboard with the dividers, fuse. Wire: BTS7960 RPWM GPIO4 (FORWARD: cock and fire), LPWM GPIO5 (BACKWARD: reel), R_EN GPIO6, L_EN GPIO7, IS to GPIO1 (1 k / 680 R), VBAT GPIO2 (100 k / 22 k); SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (contacts to GND, internal pull-ups). Wiper red to M+, black to M-; never wire the wiper's park switch. Lid on (4 x M3).",
+   "parts": [
+    "frame_ebay_lid",
+    "frame_ebay_esp_clamp",
+    "frame_pcb_esp32",
+    "frame_pcb_bts7960",
+    "frame_perfboard",
+    "frame_fuse_20a"
+   ],
+   "handle": [
+    "frame_ebay"
+   ],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 160,
+   "band": "electronics",
+   "label": "electronics 160",
+   "seq": 20,
+   "warnings": [],
+   "heading": "Step 21 (electronics 160): Electronics bay and wiring"
+  },
+  {
+   "title": "Springs (test stage 5)",
+   "text": "Only at the test stage, carriage on its stop, nobody in front: hook each spring on its anchor pin (8 mm rod through post and strap) and on the yoke peg. Safety glasses; nobody beside the rail while cocked; check both hooks before each session.",
+   "parts": [
+    "launch_anchor_pin_l",
+    "launch_anchor_pin_r",
+    "launch_spring_l_hook_a",
+    "launch_spring_r_hook_a",
+    "launch_spring_l_hook_c",
+    "launch_spring_r_hook_c",
+    "launch_spring_l_0",
+    "launch_spring_l_1",
+    "launch_spring_l_2",
+    "launch_spring_l_3",
+    "launch_spring_l_4",
+    "launch_spring_r_0",
+    "launch_spring_r_1",
+    "launch_spring_r_2",
+    "launch_spring_r_3",
+    "launch_spring_r_4"
+   ],
+   "handle": [],
+   "subsystem": "spincast",
+   "auto": false,
+   "stage": 999,
+   "band": "test_stage_only",
+   "label": "test_stage_only 999",
+   "seq": 21,
+   "warnings": [],
+   "heading": "Step 22 (test_stage_only 999): Springs (test stage 5)"
+  }
+ ],
+ "params": {
+  "AIM": {
+   "owner": "cad-launch",
+   "pitch_min": 34.0,
+   "pitch_max": 34.0,
+   "wiper_deg_per_aim_cycle": 3600.0,
+   "rising_wiper_deg": 1600.0,
+   "table": [
+    [
+     0,
+     6.01
+    ],
+    [
+     100,
+     6.24
+    ],
+    [
+     200,
+     6.93
+    ],
+    [
+     300,
+     8.12
+    ],
+    [
+     400,
+     9.83
+    ],
+    [
+     500,
+     12.1
+    ],
+    [
+     600,
+     14.93
+    ],
+    [
+     700,
+     18.32
+    ],
+    [
+     800,
+     22.22
+    ],
+    [
+     900,
+     26.5
+    ],
+    [
+     1000,
+     30.98
+    ],
+    [
+     1100,
+     35.39
+    ],
+    [
+     1200,
+     39.42
+    ],
+    [
+     1300,
+     42.76
+    ],
+    [
+     1400,
+     45.19
+    ],
+    [
+     1500,
+     46.62
+    ],
+    [
+     1600,
+     47.06
+    ],
+    [
+     1700,
+     46.59
+    ],
+    [
+     1800,
+     45.37
+    ],
+    [
+     1900,
+     43.52
+    ],
+    [
+     2000,
+     41.2
+    ],
+    [
+     2100,
+     38.54
+    ],
+    [
+     2200,
+     35.64
+    ],
+    [
+     2300,
+     32.59
+    ],
+    [
+     2400,
+     29.49
+    ],
+    [
+     2500,
+     26.39
+    ],
+    [
+     2600,
+     23.36
+    ],
+    [
+     2700,
+     20.46
+    ],
+    [
+     2800,
+     17.72
+    ],
+    [
+     2900,
+     15.19
+    ],
+    [
+     3000,
+     12.91
+    ],
+    [
+     3100,
+     10.91
+    ],
+    [
+     3200,
+     9.21
+    ],
+    [
+     3300,
+     7.85
+    ],
+    [
+     3400,
+     6.85
+    ],
+    [
+     3500,
+     6.23
+    ],
+    [
+     3600,
+     6.01
+    ]
+   ],
+   "solver": "use the whole table range 6..47; min range about 2.9 m (at 6 deg); prefer the higher pitch when two solutions exist",
+   "holds_by": "printed self-locking worm (single start, lead about 5 deg)",
+   "one_way": "swing-arm splitter (pawl-free), engages on BACKWARD wiper turns",
+   "aim_only_at_home": true,
+   "fixed": true,
+   "note": "D51: no aim train; the rail is fixed at D51 pitch_deg by the end block strut"
+  },
+  "ASSEMBLY_STAGES": {
+   "prepare": [
+    100,
+    109,
+    "all",
+    "print, inserts, drill the rover, deck"
+   ],
+   "motor": [
+    110,
+    119,
+    "all",
+    "motor leg, motor plate, wiper on the puck, can stay"
+   ],
+   "drive": [
+    120,
+    129,
+    "all",
+    "coupler, shear pin, reel bracket, reel, SW_INDEX"
+   ],
+   "launcher": [
+    130,
+    149,
+    "all",
+    "rail bench sub-assembly, rail onto the base, end block, strut"
+   ],
+   "line": [
+    150,
+    159,
+    "all",
+    "thread the tether"
+   ],
+   "electronics": [
+    160,
+    169,
+    "all",
+    "electronics bay and wiring"
+   ],
+   "test_stage_only": [
+    900,
+    999,
+    "all",
+    "springs (test stage)"
+   ]
+  },
+  "ASSEMBLY_STAGE_OVERRIDES": {},
+  "B608": {
+   "bore": 8.0,
+   "od": 22.0,
+   "w": 7.0,
+   "qty_buying": 1
+  },
+  "BATTERY": {
+   "cells": 3,
+   "v_full": 12.6,
+   "v_nom": 11.1,
+   "mah": 5200,
+   "fuse_a": 20
+  },
+  "BED": [
+   256.0,
+   256.0,
+   260.0
+  ],
+  "BOARDS": {
+   "esp32s3_devkitc1": {
+    "note": "ESP32-S3-DevKitC-1-N8"
+   },
+   "bts7960": {
+    "note": "BTS7960 dual half-bridge module"
+   },
+   "as5600": {
+    "note": "Adafruit AS5600 STEMMA QT (ADA6357)"
+   },
+   "drv8833": {
+    "size": [
+     20.31,
+     12.7,
+     7.19
+    ],
+    "note": "Pololu 2130, VM max 10.8 V"
+   },
+   "mp1584": {
+    "size": [
+     22.26,
+     16.96,
+     3.98
+    ],
+    "note": "buck, needed to feed the DRV8833 from the 3S"
+   }
+  },
+  "BUILD": "D51",
+  "D51": {
+   "version": "1.6.0",
+   "rail_deg": 34.0,
+   "shot": {
+    "cycle_deg": 553.8,
+    "home_open_deg": 9.0,
+    "cock_stop_deg": 395.0,
+    "release_deg": 432.7,
+    "note": "forward wiper deg from the big gear REST: first tooth bite at about 3, SW_HOME opens at about 9 (4 mm of carriage travel), cock stop 395 (224.0 of 240.9 mm drawn, 93 percent), release 432.7, rest again at 553.8. The cock stops 37.7 short of the release so the fire run first retracts the pickup pin (dwell out 10 + spiral 18 = 28 rotor deg = 22.4 wiper deg, 15 deg margin)"
+   },
+   "index": {
+    "bumps": 6,
+    "bump_deg": 24.0,
+    "note": "SW_INDEX cam on the coupler: 6 raised lands 24 deg wide (4 deg ramps) every 60 deg"
+   },
+   "reel": {
+    "rotor_ratio": 1.25,
+    "spool_r_empty": 18.0,
+    "spool_r_full": 25.5,
+    "line_m": 20.0,
+    "gear": {
+     "module": 1.5,
+     "teeth": 40,
+     "face": 8.0,
+     "y": [
+      40.0,
+      48.0
+     ]
+    },
+    "bus_teeth": 50,
+    "centre": 67.6,
+    "angle_deg": 250.0,
+    "spool": {
+     "core_d": 36.0,
+     "flange_d": 58.0,
+     "width": 27.0,
+     "taper_deg": 4.0,
+     "y": [
+      53.5,
+      80.5
+     ],
+     "note": "rear flange y 53.5..58.5 (d62), pack 58.5..77.5, front flange 77.5..80.5 (d60)"
+    },
+    "rotor_od": 66.0,
+    "pin_out": 3.0,
+    "rotor_face_y": 96.5,
+    "eye_y": 99.9,
+    "peel_n": 0.8,
+    "pin_cam": {
+     "dwell_in_deg": 20.0,
+     "spiral_deg": 18.0,
+     "dwell_out_deg": 10.0,
+     "note": "drag disc slot (rotor deg relative to the disc)"
+    },
+    "bearings": "1 x 608ZZ in the bracket boss; the stub runs in the stationary spool bore (printed bushing, as the GS reel)",
+    "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) on this base: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn (opposite sense)"
+   },
+   "tension": {
+    "k_n_per_a": 13.2,
+    "offset_n": -1.5,
+    "takeup_n": 3.0,
+    "approach_n": 20.0,
+    "tow_limit_n": 40.0,
+    "tow_limit_max_n": 50.0,
+    "note": "T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL spool (r 25.5): wiper 0.909 N m/A (common.Wiper), mesh 0.97, rotor 1.25, path gain 2.10 (pickup pin wrap 1.42, eye bend 1.37, pulleys and lip roller 1.08); base/physics/d51.py. Calibrate with the luggage scale (MEASURE G9). Physics: base/out/d51/physics"
+   },
+   "trips_a": {
+    "cock": 6.5,
+    "take_up": 3.0,
+    "tow": 6.5,
+    "reel_in": 5.0,
+    "approach": 3.0,
+    "blank_ms": 50,
+    "hold_ms": 30,
+    "tow_avg_ms": 200
+   },
+   "pitch_deg": 34.0,
+   "turn_pulley": {
+    "y_c": 133.5,
+    "r_groove": 6.0,
+    "note": "693ZZ: turns the line from the reel axis (+y) into the rail plane y 140"
+   },
+   "rail_pulleys": {
+    "top": [
+     -200.9,
+     78.1
+    ],
+    "bottom": [
+     -200.9,
+     30.0
+    ],
+    "note": "D36 positions (rail u, w): the line runs under the rail floor, round the back of the bottom pulley, up, over the top pulley and forward on the dart axis (w 84.6)"
+   },
+   "backstop": {
+    "part": "CSK20PP #2 in the big gear hub on a fixed d20 keyed stub",
+    "sense": "big gear turns forward (cock) only"
+   },
+   "cock_frac": 0.9297546394320587,
+   "spring_guard": false,
+   "footprint": {
+    "x": [
+     -50.0,
+     165.0
+    ],
+    "y": [
+     -80.0,
+     230.0
+    ]
+   },
+   "angles": {
+    "release": 432.7,
+    "rest": 553.8,
+    "cock_stop": 395.0
+   }
+  },
+  "DART": {
+   "hull_d": 42.0,
+   "hull_len": 152.0,
+   "folded_bbox": {
+    "x": [
+     0.0,
+     152.0
+    ],
+    "y": [
+     -40.5,
+     40.5
+    ],
+    "z": [
+     -21.0,
+     21.3
+    ]
+   },
+   "belly": "plain cylinder d 42 along x: the launcher cradle surface; legs stow on top and flanks",
+   "mass_kg": 0.2496,
+   "tether": "tail face, two d2.0 holes, tied to itself (v34/v35 tail tie)",
+   "flies": "nose first",
+   "version": "v35"
+  },
+  "DRUM": {
+   "owner": "cad-drum",
+   "order": "LAUNCH / NEUTRAL / WRAP / (park WRAPPED in N_TO_R) / REEL (D16, D22)",
+   "code_edges": [
+    6.0,
+    34.0,
+    50.0,
+    62.0,
+    302.0,
+    342.0
+   ],
+   "zones": [
+    {
+     "name": "LAUNCH",
+     "deg": [
+      -4.0,
+      8.0
+     ],
+     "collar": "LAUNCH",
+     "clutch": "LIGHT",
+     "cup": "locked home"
+    },
+    {
+     "name": "L_TO_N",
+     "deg": [
+      8.0,
+      32.0
+     ],
+     "collar": "ramp",
+     "clutch": "LIGHT (clutch ramps to FIRM over 30..40, after the collar shift)",
+     "cup": "locked"
+    },
+    {
+     "name": "NEUTRAL",
+     "deg": [
+      32.0,
+      50.0
+     ],
+     "collar": "NEUTRAL",
+     "clutch": "FIRM from 40",
+     "cup": "locked"
+    },
+    {
+     "name": "WRAP_PREP",
+     "deg": [
+      50.0,
+      62.0
+     ],
+     "collar": "NEUTRAL",
+     "clutch": "FIRM to LIGHT",
+     "cup": "lock releases at 62 (as built)"
+    },
+    {
+     "name": "WRAP",
+     "deg": [
+      62.0,
+      302.0
+     ],
+     "collar": "NEUTRAL",
+     "clutch": "LIGHT",
+     "cup": "7 turns (4 pinion turns x 42/24), ends at home"
+    },
+    {
+     "name": "N_TO_R",
+     "deg": [
+      302.0,
+      340.0
+     ],
+     "collar": "NEUTRAL until 318, then ramp to REEL",
+     "clutch": "LIGHT to FIRM 302..312",
+     "cup": "locked home"
+    },
+    {
+     "name": "REEL",
+     "deg": [
+      340.0,
+      352.0
+     ],
+     "collar": "REEL",
+     "clutch": "FIRM",
+     "cup": "locked"
+    }
+   ],
+   "targets": {
+    "LAUNCH": 0.0,
+    "NEUTRAL": 41.0,
+    "WRAP_PARK_START": 56.0,
+    "WRAP_WINDOW": [
+     62.0,
+     302.0
+    ],
+    "WRAPPED": 314.0,
+    "REEL": 347.0
+   },
+   "end_stops": [
+    -4.0,
+    352.0
+   ],
+   "code_contacts": [
+    "SW_DRUM_A",
+    "SW_DRUM_B",
+    "SW_DRUM_C"
+   ],
+   "codes": {
+    "LAUNCH": "100",
+    "L_TO_N": "110",
+    "NEUTRAL": "010",
+    "WRAP_PREP": "011",
+    "WRAP": "001",
+    "N_TO_R": "101",
+    "REEL": "111"
+   },
+   "dog_contacts": [
+    "SW_DOG_L",
+    "SW_DOG_R"
+   ],
+   "unload_jog_deg": 6.0,
+   "fault_rules": {
+    "from_REEL_or_N_TO_R": "the drum HOLDS where it is (D27, MODE err DRUM_HELD), never NEUTRAL (that would run back through the wrap window and unwrap under tow); the operator unwraps when safe",
+    "boot_in_WRAP": "stop and report",
+    "REEL_jog": "forward only (sprag #2)"
+   },
+   "wrap_turns": 7,
+   "wrap_train": {
+    "segment_pinion_turns": 4,
+    "idler_out": {
+     "module": 1.5,
+     "teeth": 42,
+     "face": 8.0
+    },
+    "cup_gear": {
+     "module": 1.5,
+     "teeth": 24
+    },
+    "centre_idler_cup": 49.6,
+    "plane_y": [
+     68.5,
+     75.8
+    ],
+    "idler_face_as_built": 7.3,
+    "idler_axis_xz": [
+     16.24,
+     -104.88
+    ]
+   },
+   "n20": {
+    "axis_xz": [
+     99.9,
+     -78.5
+    ],
+    "note": "motor pointing up; cad-drum sizes the ratio with at least 2x margin (FIRM 5 N, D24)",
+    "pinion": {
+     "module": 0.8,
+     "teeth": 10
+    },
+    "drum_gear": {
+     "module": 0.8,
+     "teeth": 120
+    },
+    "ratio": 12.0,
+    "stall_nm_est": 0.22,
+    "stall_nm_design": 0.2,
+    "drum_deg_per_s": 8.1,
+    "supply_v": 9.0,
+    "peak_drum_load_nm": 0.92,
+    "stall_nm_min_needed": 0.171,
+    "note_ratio": "cad-drum as built (drum_NOTES sections 3 and 9); physics and firmware read these"
+   },
+   "magnet_face_y": 201.5,
+   "index_cam_bumps": 6,
+   "sw_index_mount": "on drum idler post 2 (block on the +x side, screwed to a strut); index cam at s 33.5..38.5, base r 26 (cad-drum 13:45)",
+   "torque_limiter_nm": 5.0,
+   "shear_pin_print": "lying down (pin axis flat on the bed) so the shear plane cuts across layers; a layer line on the shear plane slips at 2.5 to 3.3 N m, the same as the cock and tow torques (D44)",
+   "bus": {
+    "module": 1.5,
+    "teeth": 50,
+    "face": 8.0,
+    "plane_y": [
+     40.0,
+     48.0
+    ],
+    "meshes": "cad-reel c1 46T m1.5 at 72.1",
+    "overdrive_total": 2.5,
+    "note": "D15/D25: no drag brake (the swing idler stays engaged under payout)"
+   },
+   "reel_output": {
+    "module": 2.0,
+    "teeth": 50,
+    "face": 12.0,
+    "plane_y": [
+     50.5,
+     62.5
+    ]
+   }
+  },
+  "DRUM_POS": {
+   "LAUNCH": 0.0,
+   "NEUTRAL": 60.0,
+   "REEL": 120.0,
+   "WRAPPED": 300.0
+  },
+  "F693ZZ": {
+   "bore": 3.0,
+   "od": 8.0,
+   "w": 4.0,
+   "flange_d": 9.5,
+   "flange_w": 0.6
+  },
+  "FRAME": {
+   "origin": "main axis at the wiper adapter plate face",
+   "x": "forward (launch azimuth)",
+   "y": "left",
+   "z": "up",
+   "main_axis": "world Y through the origin"
+  },
+  "FRAMEWORK": {
+   "owner": "cad-frame",
+   "deck_z": -165.0,
+   "motor_side": -1,
+   "ebay": {
+    "x": [
+     52.0,
+     176.0
+    ],
+    "y": [
+     73.0,
+     197.0
+    ],
+    "note": "D51: under the rail between the reel bracket and the end block, so the deck is two tiles"
+   },
+   "camera": {
+    "model": "Razer Kiyo X",
+    "pos": [
+     150.0,
+     -50.0,
+     100.0
+    ],
+    "pitch_deg": -10.0,
+    "look": "+X",
+    "note": "D18: bore-sighted to the launch azimuth; cad-frame sets the final pose"
+   },
+   "rc832": {
+    "note": "holder with the antenna up and clear of metal (D18)"
+   },
+   "rover_mount": "flat deck with an M3 hole grid; the deck is its own drill template"
+  },
+  "LAUNCH": {
+   "owner": "cad-launch",
+   "axis_z": 0.0,
+   "sleeve_y0": 111.0,
+   "rail_y": 140.0,
+   "line_guide_u": -200.0,
+   "line_guide_w": 85.0,
+   "carriage_mass_target_g": 70.0,
+   "carriage_mass_g": 80.5,
+   "drive_gear": {
+    "module": 2.5,
+    "teeth": 26,
+    "face": 11.0,
+    "y": [
+     147.5,
+     158.5
+    ],
+    "sprag_centre_y": 152.0,
+    "note": "on sprag #1 (inside, keyed), coaxial on the launch sleeve; face 11 for SF 1.5 at the 5 N m shear pin (physics, cad-launch 14:28)"
+   },
+   "big_gear": {
+    "module": 2.5,
+    "teeth": 40,
+    "present": 27,
+    "centre_from_pivot": 82.6,
+    "as_built": "sector layer 27 teeth (rack) + full 40T layer face 11 (drive gear), cad-launch 14:28",
+    "layers": {
+     "sector": [
+      134.0,
+      146.0
+     ],
+     "full": [
+      147.5,
+      158.5
+     ]
+    },
+    "note": "two layers: a sector layer meshes the rack (last tooth relieved, the one before 30 percent taller), a full 40T layer meshes the drive gear so every cock can start (D23)"
+   },
+   "wiper_turns_per_shot": 1.5384615384615385,
+   "stroke": 240.9,
+   "spring_preload": 23.8,
+   "spring_ext_full": 265.0,
+   "spring_preload_fallback": 15.6,
+   "second_pair_provision": true,
+   "spring_guard": false,
+   "stop": {
+    "travel_min": 19.0,
+    "peak_force_max": 300.0,
+    "note": "D6/D26: about 2.8 to 3.3 J per shot; a linear printed PLA flexure needs about 19 mm; TPU pads only if Harry gets TPU"
+   },
+   "carriage_mass_target_kg": 0.06,
+   "sleeve": {
+    "od_at_sprag": 20.0,
+    "key": "integral rib 6 wide",
+    "wall_min": 3.8,
+    "spigot_bore": 12.35,
+    "y": [
+     111.0,
+     193.0
+    ],
+    "note": "D13, D23"
+   },
+   "rail_walls_y": [
+    112.0,
+    168.0
+   ],
+   "springs_y": [
+    94.0,
+    186.0
+   ],
+   "cheeks_y": [
+    [
+     123.0,
+     131.0
+    ],
+    [
+     159.5,
+     167.5
+    ]
+   ],
+   "flight": {
+    "range_m": 3.5,
+    "apex_m": 1.13,
+    "pitch_deg": 34.0,
+    "t_flight_s": 0.79,
+    "note": "D51: KEDGE v35 249.6 g, 0.8 N spincast peel, 34 deg (base/out/d51/physics)"
+   },
+   "never_fire_without_tether": true,
+   "fixed_pitch": 34.0
+  },
+  "LAYOUT": {
+   "deck_top_z": -165.0,
+   "footprint": {
+    "x": [
+     -50.0,
+     165.0
+    ],
+    "y": [
+     -80.0,
+     230.0
+    ],
+    "note": "D51: motor, reel bracket, electronics bay and end block on two deck tiles"
+   },
+   "axes": {
+    "main": {
+     "owner": "cad-drum",
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "y": [
+      0.5,
+      201.5
+     ],
+     "note": "wiper output = main shaft = rail pivot; the launch sleeve (cad-launch) is coaxial on its d12 spigot"
+    },
+    "drum": {
+     "owner": "cad-drum",
+     "origin": [
+      60.0,
+      0.0,
+      -112.0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "y": [
+      1.0,
+      142.0
+     ],
+     "note": "front-below: clear of the big gear sweep (lowest z about -44) and of the reel gear zone (x <= 8)"
+    },
+    "capstan": {
+     "owner": "cad-reel",
+     "origin": [
+      -18.661,
+      0.0,
+      -69.643
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "note": "D50: the old capstan axis, 72.1 from the main axis at 255 deg, now carries the cup gear (meshing cad-drum's wrap idler), the bus gear c1 and the cup shaft K (cad-reel frame R); the capstan itself is in the reel unit (reel_unit_capstan)"
+    },
+    "reel_stub": {
+     "owner": "spincast",
+     "origin": [
+      -23.121,
+      0.0,
+      -63.523
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "y": [
+      40.0,
+      99.0
+     ],
+     "note": "D51 spincast reel stub shaft: reel gear 40T (meshes the bus gear), bracket 608, spool, rotor, cover with the eye"
+    }
+   },
+   "stack": [
+    {
+     "y": [
+      0.5,
+      46.0
+     ],
+     "part": "drum_coupler: hub on the wiper shaft, printed shear pin (D26), SW_INDEX cam y 33.5..38.5",
+     "owner": "cad-drum"
+    },
+    {
+     "y": [
+      40.0,
+      48.0
+     ],
+     "part": "bus gear m1.5 50T on the coupler: drives the D51 reel gear 40T",
+     "owner": "cad-drum"
+    },
+    {
+     "y": [
+      100.5,
+      111.0
+     ],
+     "part": "D51 drive ring (hex bore on the shaft hex, bolted to the LAUNCH sleeve flange)",
+     "owner": "spincast"
+    },
+    {
+     "y": [
+      111.0,
+      193.0
+     ],
+     "part": "LAUNCH sleeve: flange, rail cheek journals, drive gear 26T m2.5 on sprag #1 (y 142.5..158.5)",
+     "owner": "cad-launch"
+    },
+    {
+     "y": [
+      187.0,
+      193.0
+     ],
+     "part": "sleeve outboard bushing in the D51 end block",
+     "owner": "spincast"
+    },
+    {
+     "y": [
+      106.0,
+      198.5
+     ],
+     "part": "main shaft d12 spigot through the launch sleeve",
+     "owner": "cad-drum"
+    },
+    {
+     "y": [
+      195.0,
+      201.5
+     ],
+     "part": "spigot end cap (the old magnet cap: holds the shaft endwise)",
+     "owner": "cad-drum"
+    }
+   ],
+   "rail_plane_y": 140.0,
+   "reel_frame_R": {
+    "origin": [
+     -18.661,
+     33.5,
+     -69.643
+    ],
+    "x_axis": [
+     1,
+     0,
+     0
+    ],
+    "y_axis": [
+     0,
+     0,
+     1
+    ],
+    "z_axis": [
+     0,
+     -1,
+     0
+    ],
+    "note": "capstan gear plane R Z -29..-17 = world y 50.5..62.5 (meets the REEL gear); cup toward world -y"
+   },
+   "keep_out": {
+    "rail": "rail fixed at 34 deg",
+    "line": "D51 line: reel eye, turn pulley, under the rail, bottom and top pulleys, dart axis"
+   }
+  },
+  "LINE": {
+   "name": "Dyneema braid 150 lb",
+   "d": 1.0,
+   "length_m": 20.0,
+   "break_n": 667.0
+  },
+  "LINE_M": 20.0,
+  "MATERIALS": {
+   "PLA": {
+    "density": 1.24,
+    "note": "default"
+   },
+   "PPA_CF": {
+    "density": 1.25,
+    "note": "loaded gears, keyed shafts"
+   }
+  },
+  "N20_STRAIGHT": {
+   "body": [
+    12.0,
+    10.0
+   ],
+   "gearbox_h": 11.95,
+   "face_to_back": 24.27,
+   "shaft_d": 2.84,
+   "shaft_len": 56.03,
+   "rpm": 100.0
+  },
+  "N20_WORM": {
+   "body": [
+    12.0,
+    10.0
+   ],
+   "box_w": 9.94,
+   "box_h": 11.93,
+   "len_no_shaft": 33.04,
+   "shaft_tip_to_tip": 29.97,
+   "rpm": 27.0,
+   "stall_a_8v": 0.18,
+   "free_a_8v": 0.025
+  },
+  "REEL": {
+   "owner": "spincast",
+   "spincast": {
+    "rotor_ratio": 1.25,
+    "spool_r_empty": 18.0,
+    "spool_r_full": 25.5,
+    "line_m": 20.0,
+    "gear": {
+     "module": 1.5,
+     "teeth": 40,
+     "face": 8.0,
+     "y": [
+      40.0,
+      48.0
+     ]
+    },
+    "bus_teeth": 50,
+    "centre": 67.6,
+    "angle_deg": 250.0,
+    "spool": {
+     "core_d": 36.0,
+     "flange_d": 58.0,
+     "width": 27.0,
+     "taper_deg": 4.0,
+     "y": [
+      53.5,
+      80.5
+     ],
+     "note": "rear flange y 53.5..58.5 (d62), pack 58.5..77.5, front flange 77.5..80.5 (d60)"
+    },
+    "rotor_od": 66.0,
+    "pin_out": 3.0,
+    "rotor_face_y": 96.5,
+    "eye_y": 99.9,
+    "peel_n": 0.8,
+    "pin_cam": {
+     "dwell_in_deg": 20.0,
+     "spiral_deg": 18.0,
+     "dwell_out_deg": 10.0,
+     "note": "drag disc slot (rotor deg relative to the disc)"
+    },
+    "bearings": "1 x 608ZZ in the bracket boss; the stub runs in the stationary spool bore (printed bushing, as the GS reel)",
+    "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) on this base: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn (opposite sense)"
+   },
+   "tow_limit_n": 40.0,
+   "tow_limit_max_n": 50.0,
+   "current_trips_a": {
+    "cock": 6.5,
+    "take_up": 3.0,
+    "tow": 6.5,
+    "reel_in": 5.0,
+    "approach": 3.0,
+    "blank_ms": 50,
+    "hold_ms": 30,
+    "tow_avg_ms": 200
+   },
+   "rover_mount": "flat deck"
+  },
+  "REEL_UNIT": {
+   "owner": "cad-reel (reel unit, lanes, front gears), cad-frame (deck extension tile), cad-launch (rail-rear pulley)",
+   "low_pitch": 6.01,
+   "eyelet_u": -233.0,
+   "line_w": 84.6,
+   "line_y": 140.0,
+   "eyelet": [
+    -240.6,
+    140.0,
+    59.7
+   ],
+   "capstan_axis": [
+    140.0,
+    85.7
+   ],
+   "lanes": {
+    "c": [
+     7.0,
+     7.0
+    ],
+    "k": [
+     5.0,
+     36.0
+    ],
+    "t": [
+     0.0,
+     -55.24
+    ],
+    "note": "world (y, z) of the three shafts along X from the front gears to the reel unit: C (capstan, d12), K (cup, d8), T (take-up, d8)"
+   },
+   "front": {
+    "c_axis": [
+     -150.0,
+     7.0
+    ],
+    "c_idler_teeth": 41,
+    "k2_axis": [
+     -100.0,
+     36.0
+    ],
+    "t2_deg": 160.0,
+    "riser_plane_y": [
+     23.5,
+     28.5
+    ],
+    "riser": {
+     "module": 1.5,
+     "teeth": [
+      30,
+      34,
+      30,
+      30
+     ],
+     "note": "K riser: cup shaft gear 30T, idlers 34T and 30T, K2 30T (1:1)"
+    },
+    "note": "frame R gears in front of / behind the reel wall: C (22T m2 in the REEL plane, bevel m2 20:20 in front), K2 (riser gear and bevel m1.5 18:18), T2 (28T meshing the 28T clutch hub, bevel m1 20:20)"
+   },
+   "rear_trains": {
+    "c": {
+     "module": 2.0,
+     "teeth": [
+      20,
+      58,
+      20
+     ],
+     "face": 8.0
+    },
+    "k": {
+     "module": 1.5,
+     "teeth": [
+      20,
+      76,
+      20
+     ],
+     "face": 5.0
+    },
+    "t": {
+     "bevel": [
+      1.0,
+      20,
+      20
+     ],
+     "spur": [
+      1.5,
+      16,
+      34,
+      16
+     ],
+     "note": "T3 16T, idler 34T, spool shaft 16T: light, the whole take-up chain turns with the spool in payout"
+    },
+    "note": "C plane in front of the K plane; the I_c axle sits in P1, the I_k axle in P2"
+   },
+   "spool": {
+    "axis_xz": [
+     -369.5,
+     18.51
+    ],
+    "pack_y": [
+     130.0,
+     150.0
+    ],
+    "drive_inertia_gmm2": 9000.0,
+    "note": "clutch hub, friction disc, T2, bevels, lane T, T3 and the rear gears turn with the spool in payout (about 9000 g mm2 at spool speed, the spool itself about 19000 full)"
+   },
+   "deck_extension": {
+    "x": [
+     -412.0,
+     -164.0
+    ],
+    "note": "bolt-on deck tile behind the existing deck (dovetails, heat-set inserts, M3 to the rover like the other tiles); the launcher stays where it is"
+   },
+   "bends": {
+    "pulley_deg": {
+     "p6": 0.0,
+     "p20": 92.0,
+     "p34": 114.0,
+     "p47": 125.0
+    },
+    "eyelet_exit_deg": {
+     "p6": 0.0,
+     "p20": 72.0,
+     "p34": 80.0,
+     "p47": 78.0
+    },
+    "note": "D50 as built: the reel unit is close behind the rail, so the rail-rear pulley moves 150 mm up and down with the aim and the floor segment steepens; at the 6 deg tow pitch everything is straight"
+   }
+  },
+  "SPRAG": {
+   "name": "CSK20PP",
+   "bore": 20.0,
+   "od": 47.0,
+   "w": 14.0,
+   "key": 6.0,
+   "torque_nm": 50.0,
+   "rpm_max": 6000,
+   "qty": 2,
+   "roles": {
+    "1": "spring cock and fire (drive gear)",
+    "2": "big gear backstop (D51)"
+   }
+  },
+  "SPRING": {
+   "name": "Century C-243 (5/8 x 6-1/2 in x 0.054 in wire)",
+   "qty": 2,
+   "od": 16.0,
+   "free_len": 165.1,
+   "wire": 1.37,
+   "k_n_per_mm": 0.125,
+   "F0_n": 7.0,
+   "measured": false,
+   "catalogue": {
+    "max_safe_load_n": 38.4,
+    "max_deflection_mm": 302.0,
+    "note": "Century rating, about 100k cycles"
+   },
+   "max_ext": 265.0,
+   "max_ext_fallback": 256.5
+  },
+  "SWITCHES": {
+   "SW_HOME": {
+    "owner": "cad-launch",
+    "closes": "carriage on its front stop",
+    "gpio": 21,
+    "role": "cock reference (opening edge), shot done (closed after the 0.5 s rebound window), cock interlock"
+   },
+   "SW_SEATED": {
+    "owner": "cad-launch",
+    "closes": "dart tail on the pusher (only at HOME)",
+    "gpio": 41,
+    "role": "reload stop, cock and fire interlock"
+   },
+   "SW_INDEX": {
+    "owner": "cad-drum",
+    "closes": "each of the 6 bumps of the coupler cam (60 deg)",
+    "gpio": 40,
+    "role": "wiper angle: cock stop, rest, rotor turns for the line count"
+   },
+   "BTS7960": {
+    "rpwm": 4,
+    "lpwm": 5,
+    "r_en": 6,
+    "l_en": 7,
+    "is_adc": 1,
+    "note": "RPWM = FORWARD = cock and fire; LPWM = BACKWARD = take-up, tow, reel, reload"
+   },
+   "VBAT": {
+    "adc": 2,
+    "divider": "100 k / 22 k"
+   },
+   "freed": "GPIO 10..16, 35 (octal PSRAM on N8R8 / N16R8: never a contact), 39, 42, 47, 17/18 (HX711); 8/9 (I2C) kept free for a later AS5600 magnet"
+  },
+  "TIMELINE": [
+   [
+    "load",
+    2.0,
+    "Dart seated on the carriage (SW_SEATED), carriage home (SW_HOME), rail fixed at 34 deg, line taut.",
+    {
+     "wiper_deg": 0.0,
+     "sleeve_deg": 0.0,
+     "cock": 0.0,
+     "fired": 0,
+     "pin_out": 1.0,
+     "line_out_m": 0.0,
+     "dart_flight": 0.0,
+     "dart_return": 0.0,
+     "anchored": 0,
+     "aim_deg": 34.0,
+     "dir": 1.0
+    }
+   ],
+   [
+    "cock",
+    4.0,
+    "Wiper FORWARD: sprag #1 drives the big gear, the carriage is drawn back; the spincast rotor turns backward and its pickup pin goes in. Stops short of the release (COCKED).",
+    {
+     "wiper_deg": 395.0,
+     "sleeve_deg": 395.0,
+     "cock": 0.9297546394320587,
+     "pin_out": 0.0,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    3.0,
+    "Wiper BACKWARD: the backstop holds the big gear, sprag #1 freewheels; the rotor pin comes out and winds the slack the cock made, until the line is straight.",
+    {
+     "wiper_deg": 95.0,
+     "sleeve_deg": 95.0,
+     "pin_out": 1.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "fire",
+    0.6,
+    "Wiper FORWARD: the pin goes in, the relieved tooth lets go: the carriage throws the dart; the big gear runs on to rest.",
+    {
+     "wiper_deg": 253.79999999999995,
+     "sleeve_deg": 253.79999999999995,
+     "cock": 0.0,
+     "pin_out": 0.0,
+     "dart_flight": 0.05,
+     "dir": 1.0
+    }
+   ],
+   [
+    "flight",
+    1.5,
+    "Dart in flight; the line peels off the front of the stationary spool through the eye (about 0.8 N).",
+    {
+     "dart_flight": 1.0,
+     "line_out_m": 4.6,
+     "fired": 1,
+     "dir": 0.0
+    }
+   ],
+   [
+    "anchor",
+    4.0,
+    "The dart plants its foot and screws its two drills into the ground.",
+    {
+     "anchored": 1
+    }
+   ],
+   [
+    "tow",
+    6.0,
+    "Wiper BACKWARD: the rotor pin comes out and winds the line onto the spool: the rover winches toward the anchored dart; the worm holds the load when stopped.",
+    {
+     "wiper_deg": -1246.2,
+     "sleeve_deg": -1246.2,
+     "pin_out": 1.0,
+     "line_out_m": 1.6,
+     "dir": -1.0
+    }
+   ],
+   [
+    "release",
+    2.0,
+    "The base stops (the worm holds the line), then the dart unscrews its drills and lets go.",
+    {
+     "anchored": 0,
+     "dir": 0.0
+    }
+   ],
+   [
+    "reel_in",
+    3.0,
+    "Wiper BACKWARD: the dart is reeled in until about 0.4 m remain.",
+    {
+     "wiper_deg": -2146.2,
+     "sleeve_deg": -2146.2,
+     "line_out_m": 0.4,
+     "dart_return": 0.6,
+     "dir": -1.0
+    }
+   ],
+   [
+    "approach",
+    4.0,
+    "Wiper BACKWARD, slow: the line pulls the dart over the muzzle roller onto the cradle and tail first into the carriage until SW_SEATED.",
+    {
+     "wiper_deg": -2506.2,
+     "sleeve_deg": -2506.2,
+     "line_out_m": 0.0,
+     "dart_return": 1.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    4.0,
+    "Wiper FORWARD: the next cock (the big gear starts from its rest; the backstop kept it there through the reel).",
+    {
+     "wiper_deg": -2111.2,
+     "sleeve_deg": -2111.2,
+     "cock": 0.9297546394320587,
+     "pin_out": 0.0,
+     "dart_flight": 0.0,
+     "dart_return": 0.0,
+     "dir": 1.0
+    }
+   ]
+  ],
+  "VERSION": "1.6.0-D51",
+  "WIPER": {
+   "measured": false,
+   "n0_rpm": 45.0,
+   "stall_nm": 15.0,
+   "stall_a": 18.0,
+   "free_a": 1.5,
+   "shaft_d": 10.0,
+   "shaft_flat": 8.0,
+   "shaft_thread": "M8",
+   "shaft_len": 20.0,
+   "boss_face_y": -10.0,
+   "mount_holes": [
+    [
+     -24.0,
+     38.0,
+     6.5
+    ],
+    [
+     -24.0,
+     -38.0,
+     6.5
+    ],
+    [
+     72.0,
+     0.0,
+     6.5
+    ]
+   ],
+   "boss_d": 16.0,
+   "boss_h": 8.0,
+   "body_box": [
+    -38.0,
+    84.0,
+    -40.0,
+    40.0,
+    56.0
+   ],
+   "can_d": 58.0,
+   "can_len": 95.0,
+   "can_x0": 84.0,
+   "orient_deg": 90.0,
+   "wires": {
+    "red": "+",
+    "black": "-",
+    "green": "park switch (never wire it: it may switch +12 V)"
+   }
+  },
+  "WIPER_RPM": 45.0,
+  "_CAP_DEG": 255.0,
+  "_CAP_R": 72.1,
+  "_CAP_X": -18.661,
+  "_CAP_Z": -69.643,
+  "_CS": 395.0,
+  "_R": {
+   "rotor_ratio": 1.25,
+   "spool_r_empty": 18.0,
+   "spool_r_full": 25.5,
+   "line_m": 20.0,
+   "gear": {
+    "module": 1.5,
+    "teeth": 40,
+    "face": 8.0,
+    "y": [
+     40.0,
+     48.0
+    ]
+   },
+   "bus_teeth": 50,
+   "centre": 67.6,
+   "angle_deg": 250.0,
+   "spool": {
+    "core_d": 36.0,
+    "flange_d": 58.0,
+    "width": 27.0,
+    "taper_deg": 4.0,
+    "y": [
+     53.5,
+     80.5
+    ],
+    "note": "rear flange y 53.5..58.5 (d62), pack 58.5..77.5, front flange 77.5..80.5 (d60)"
+   },
+   "rotor_od": 66.0,
+   "pin_out": 3.0,
+   "rotor_face_y": 96.5,
+   "eye_y": 99.9,
+   "peel_n": 0.8,
+   "pin_cam": {
+    "dwell_in_deg": 20.0,
+    "spiral_deg": 18.0,
+    "dwell_out_deg": 10.0,
+    "note": "drag disc slot (rotor deg relative to the disc)"
+   },
+   "bearings": "1 x 608ZZ in the bracket boss; the stub runs in the stationary spool bore (printed bushing, as the GS reel)",
+   "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) on this base: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn (opposite sense)"
+  },
+  "_REL": 432.7,
+  "_REST": 553.8,
+  "_RX": -23.121,
+  "_RZ": -63.523,
+  "_W0": 0.0
+ },
+ "errors": [],
+ "steps_authored": [
+  {
+   "stage": 100,
+   "title": "Print the parts",
+   "text": "PLA unless named; PPA-CF: coupler hub, coupler, main shaft, drive ring, motor puck, big gear, gear stub, drive gear, launch sleeve, SW_SEATED plunger and pushrod, reel gear, rotor, pickup pin. Use each part's orientation from the print sheet; 0.2 mm layers, 4 walls on loaded parts; the stop springs, the rotor and the pin at 100 percent infill; the shear pin lies down (D44: print 6, break 3 on a torque arm first). Bought, all in hand: wiper motor, 2 x CSK20PP, 2 x Century C-243 springs, 1 x 608ZZ, 4 x 693ZZ, 8 mm steel rod (2 anchor pins, 2 yoke pegs 20 long, reel stub 57 long with two 0.5 mm flats filed from the ends), M3 screws, nuts and heat-set inserts, Dyneema 1 mm.",
+   "parts": [],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 101,
+   "title": "Heat-set inserts",
+   "text": "Insert tip, about 220 C for PLA, 280 C for the PPA-CF puck. Press every M3 x 4 x 5 insert flush: the two deck tiles, the motor plate (leg bridge, can stay), the puck rear lip, the electronics bay bosses.",
+   "parts": [
+    "frame_deck_1",
+    "frame_deck_2",
+    "frame_cheek_r",
+    "frame_motor_adapter",
+    "frame_ebay"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 102,
+   "title": "Deck on the rover",
+   "text": "Slide the two tiles together on the dovetails. Lay the deck on the rover plate, launch direction forward, mark the perimeter holes, drill 3.4 mm, then M3 x 25 down through every perimeter hole with a washer and nyloc under the plate. Do this first: some rover bolts sit under the feet that come next.",
+   "parts": [
+    "frame_deck_1",
+    "frame_deck_2"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 110,
+   "title": "Motor leg and motor plate",
+   "text": "Stand the leg on the deck (4 x M3 x 10 into the inserts). Hold the motor plate upright with its bridge on the top of the leg: 2 x M3 x 12 along y through the leg into the bridge inserts.",
+   "parts": [
+    "frame_motor_leg",
+    "frame_cheek_r"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 111,
+   "title": "Wiper motor on the puck",
+   "text": "Battery unplugged. M6 bolts through the puck slots into the motor bosses, shaft centred in the bore, tighten. Feed the puck into the plate window from behind until the lip sits on the plate's rear face; M3 x 12 from the front into the lip inserts. Can stay: post on the plate's rear face (2 x M3 x 12), cable tie round the can.",
+   "parts": [
+    "frame_motor_adapter",
+    "frame_wiper_motor",
+    "frame_wiper_shaft",
+    "frame_can_stay"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 120,
+   "title": "Coupler and shear pin",
+   "text": "Coupler hub onto the wiper shaft flats, M8 nut on the thread inside the hub. Slide the outer coupler over the hub and push one printed shear pin through both (the torque limiter, about 5 N m). The 50T gear on the coupler now drives the reel; its 6-bump cam is the SW_INDEX encoder.",
+   "parts": [
+    "drum_coupler_hub",
+    "drum_coupler",
+    "drum_shear_pin"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 121,
+   "title": "Reel bracket",
+   "text": "Press the 608 into the bracket boss from the front (spool side) until it sits on the lip. Stand the bracket on the deck behind the coupler, plate across the shaft, and fit 4 x M3 x 10 through the foot into the deck inserts.",
+   "parts": [
+    "spincast_bracket",
+    "spincast_brg"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 122,
+   "title": "Reel gear and stub shaft",
+   "text": "Hold the reel gear behind the bracket, in mesh with the coupler's 50T gear, collar toward the bearing. Push the 8 mm stub (flats at both ends) from the front through the 608 into the gear's D bore, flat to flat, until the gear collar touches the bearing's inner race. A drop of CA on the gear flat first. Turn the wiper shaft by hand: the reel gear turns without binding.",
+   "parts": [
+    "spincast_gear",
+    "spincast_stub"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 123,
+   "title": "Spool, drag disc, pin and rotor",
+   "text": "Slide the spool over the stub until its rear flange sits on the bracket; 3 x M3 x 12 from the bracket back into the flange. Push the drag disc onto the spool's front boss (the three printed fingers grip it: it must turn by hand with a light drag). Put the pickup pin into the rotor's radial hole, peg toward the spool, then slide the rotor onto the stub so the peg drops into the disc's curved slot; rotor flat to the stub flat (a drop of CA). Turn the rotor forward (wind sense, as a BACKWARD wiper run turns it): the pin comes out 3 mm; turn it back: the pin goes in flush.",
+   "parts": [
+    "spincast_spool",
+    "spincast_drag",
+    "spincast_pin",
+    "spincast_rotor"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 124,
+   "title": "Cover and turn pulley",
+   "text": "Slide the cover over the rotor, legs to the bracket, and fit 2 x M3 x 12 from the bracket back into the legs. Press a 693ZZ into the turn pulley. Slide the pulley into the fork at the cover front, held toward the plate with the clearance hole, then push it onto the boss on the other plate and fit the M3 x 10 through the hole and the bearing into the boss (the head clamps the inner race; the pulley spins).",
+   "parts": [
+    "spincast_cover",
+    "spincast_turn_pulley",
+    "spincast_turn_brg",
+    "spincast_turn_axle"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 125,
+   "title": "SW_INDEX contact",
+   "text": "Index lever on the block's pivot, M3 nut in the block's trap with a stripped wire end under it. Hold the block against the two bosses on the front of the reel bracket and fit 2 x M3 x 20 from the bracket back into the block. The lever nub rides the coupler cam: 6 closures per wiper turn.",
+   "parts": [
+    "drum_index_block",
+    "drum_index_lever"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 130,
+   "title": "Rail bench 1: join the rail",
+   "text": "Rear, mid and front rail pieces in a line on a flat table: 2 x M3 x 20 with nuts through each flange pair, tighten evenly, file any step in the track. Splice straps on the wall tops across the front joint (4 x M3 x 10 self tap each).",
+   "parts": [
+    "launch_rail_rear",
+    "launch_rail_mid",
+    "launch_rail_front",
+    "launch_rail_splice_l",
+    "launch_rail_splice_r"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 131,
+   "title": "Rail bench 2: big gear and the backstop",
+   "text": "Press sprag #2 (CSK20PP) into the big gear seat from the sector side, outer keyway on the rib, up to the lip. Check the sense: hold the gear and turn the sprag's inner race; it must turn freely ONE way only. The big gear must be free in the COCK sense (the sector teeth move toward the rack's rear end) and lock the other way; if not, press the sprag out and turn it over. Hold the gear between the cheeks, sector side right, the spacer washer on its left; push the stub in from the RIGHT cheek, rib through the cheek slot and into the sprag's inner keyway, D flat into the left cheek's D hole; C clip in the groove.",
+   "parts": [
+    "launch_big_gear",
+    "launch_backstop",
+    "launch_gear_stub",
+    "launch_gear_washer",
+    "launch_gear_clip"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 132,
+   "title": "Rail bench 3: drive gear, sprag #1, sleeve, drive ring",
+   "text": "Bolt the drive ring to the sleeve flange: lugs in the ring slots, 3 x M3 x 8 from the flange side into the tapped ring. Slide sprag #1 into the drive gear (outer keyway on the gear's rib). Check: seen from the collar side (the motor side), the inner race turns freely counter-clockwise (BACKWARD) and locks clockwise (FORWARD = cock). Hold the drive gear between the cheeks (collar right, spacer washer left) meshing the big gear's full ring; turn the cheek bores so their slots point down and push the sleeve in from the motor side, ribs through the slots, the long rib into the sprag.",
+   "parts": [
+    "launch_drive_gear",
+    "launch_sprag",
+    "launch_sleeve",
+    "launch_drive_washer",
+    "drum_drive_ring"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 133,
+   "title": "Rail bench 4: carriage and lip roller",
+   "text": "Turn the big gear so its toothless gap faces the rack (the backstop lets it turn forward only). Slide the carriage body into the track from the FRONT, rack down, to the stop position. Yoke: pushrod into the block from the rear, plunger pin up from below, head cap on top; yoke onto the carriage rear (key plates in the web slots), 1 x M3 x 10 per side. Press a 20 mm steel peg into each inner peg hole from below. Lip roller: 693ZZ in the roller, a printed thrust washer each side, into the carriage front fork, M3 x 16 and nyloc; it must spin.",
+   "parts": [
+    "launch_carriage",
+    "launch_carriage_yoke",
+    "launch_seat_plunger",
+    "launch_seat_pushrod",
+    "launch_seat_clip",
+    "launch_yoke_peg_l",
+    "launch_yoke_peg_r",
+    "launch_muzzle_roller",
+    "launch_muzzle_roller_brg",
+    "launch_muzzle_roller_axle",
+    "launch_muzzle_washer_l",
+    "launch_muzzle_washer_r"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 134,
+   "title": "Rail bench 5: stops and contacts",
+   "text": "Each side, before any spring: stop frame on from the outboard side, 2 x M3 x 12 through the rear foot into the rail wall, 2 x M3 x 16 down through the front foot. Stop spring on its ledges, drawn onto the front wall with 2 x M3 x 20 (6.6 mm preload). SW_HOME (right lip) and SW_SEATED (left lip): nut in the wall slot with a wire under it, M3 x 6 up into the lever boss, lever root M3 x 10 self tap; gap: down to touch, back ONE turn. Carriage on its stop: SW_HOME reads closed; 2 mm back it reads open.",
+   "parts": [
+    "launch_stop_frame_l",
+    "launch_stop_frame_r",
+    "launch_stop_spring_l",
+    "launch_stop_spring_r",
+    "launch_sw_home",
+    "launch_sw_home_screw",
+    "launch_sw_home_nut",
+    "launch_sw_seated",
+    "launch_sw_seated_screw",
+    "launch_sw_seated_nut"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 135,
+   "title": "Rail bench 6: rail-rear pulleys",
+   "text": "Press a 693ZZ into each pulley. Top pulley first: slide it into the rear fork from behind, held toward the plate with the clearance holes, then onto the boss of the other plate; M3 x 10 through the hole and the bearing into the boss. Same for the bottom pulley. Both spin freely.",
+   "parts": [
+    "launch_pulley_top",
+    "launch_pulley_top_brg",
+    "launch_pulley_top_axle",
+    "launch_pulley_bottom",
+    "launch_pulley_bottom_brg",
+    "launch_pulley_bottom_axle"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 136,
+   "title": "Rail bench 7: time the big gear (fingers clear)",
+   "text": "No springs yet. Hold the carriage on its stop and turn the drive gear FORWARD until the first tooth after the gap touches the rearmost rack tooth: that is the shot start. Turning on draws the carriage back; at full draw the cut last tooth lets go (push it home by hand). Turning the drive gear backward does nothing (sprag #1 freewheels, the backstop holds the big gear). Never put a hand in front of the carriage.",
+   "parts": [],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 140,
+   "title": "Rail onto the base: shaft, end block, strut",
+   "text": "Slide the main shaft's spigot into the launch sleeve bore from the motor side, hex through the drive ring, and push the hex end into the coupler socket. Stand the end block on the deck so the sleeve end enters its bushing; 4 x M3 x 10 down through the foot into the deck inserts. Push the end cap onto the spigot end outside the block, M3 x 6 onto the flat. Swing the rail to its angle and fit the strut: pad on the left rail wall (2 x M3 x 20 into the pilots), lower plate on the end block (2 x M3 x 16). The rail now sits at 34 deg.",
+   "parts": [
+    "drum_shaft",
+    "launch_end_block",
+    "drum_magnet_cap",
+    "launch_strut"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 150,
+   "title": "Thread the line",
+   "text": "Wind up to 20 m of 1 mm Dyneema on the spool by hand through the cover window (or run the wiper BACKWARD slowly with the line held taut). Lead the end over the rotor rim, out through the eye, round the turn pulley, back under the rail, round the BACK of the bottom pulley, up and OVER the top pulley, forward along the rail and through the pusher hole. Thread it through the two holes in the dart's tail face and tie it to itself behind the tail (bowline and stopper). Never fire without the tether (D11).",
+   "parts": [
+    "launch_line_p",
+    "launch_line_a0",
+    "launch_line_a1",
+    "launch_line_a2",
+    "launch_line_a3",
+    "launch_line_a4",
+    "launch_line_a5",
+    "launch_line_a6",
+    "launch_line_a7",
+    "launch_line_a8",
+    "launch_dart"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 160,
+   "title": "Electronics bay and wiring",
+   "text": "Battery unplugged before any wire moves. ESP32-S3 DevKitC-1 in its cradle (clamp, 2 x M3 x 8), BTS7960 on its standoffs, perfboard with the dividers, fuse. Wire: BTS7960 RPWM GPIO4 (FORWARD: cock and fire), LPWM GPIO5 (BACKWARD: reel), R_EN GPIO6, L_EN GPIO7, IS to GPIO1 (1 k / 680 R), VBAT GPIO2 (100 k / 22 k); SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (contacts to GND, internal pull-ups). Wiper red to M+, black to M-; never wire the wiper's park switch. Lid on (4 x M3).",
+   "parts": [
+    "frame_ebay",
+    "frame_ebay_lid",
+    "frame_ebay_esp_clamp",
+    "frame_pcb_esp32",
+    "frame_pcb_bts7960",
+    "frame_perfboard",
+    "frame_fuse_20a"
+   ],
+   "subsystem": "spincast"
+  },
+  {
+   "stage": 999,
+   "title": "Springs (test stage 5)",
+   "text": "Only at the test stage, carriage on its stop, nobody in front: hook each spring on its anchor pin (8 mm rod through post and strap) and on the yoke peg. Safety glasses; nobody beside the rail while cocked; check both hooks before each session.",
+   "parts": [
+    "launch_anchor_pin_l",
+    "launch_anchor_pin_r",
+    "launch_spring_l_hook_a",
+    "launch_spring_r_hook_a",
+    "launch_spring_l_hook_c",
+    "launch_spring_r_hook_c",
+    "launch_spring_l_0",
+    "launch_spring_l_1",
+    "launch_spring_l_2",
+    "launch_spring_l_3",
+    "launch_spring_l_4",
+    "launch_spring_r_0",
+    "launch_spring_r_1",
+    "launch_spring_r_2",
+    "launch_spring_r_3",
+    "launch_spring_r_4"
+   ],
+   "subsystem": "spincast"
+  }
+ ]
+}

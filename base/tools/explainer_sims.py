@@ -1,0 +1,1208 @@
+"""Interactive explainer sims of the D51 base: one self-contained page per mechanism, one for the whole chain.
+
+    GRAPPSTAR_BUILD=D51 python -m tools.explainer_sims [OUT]        (default OUT: base/out/explainer)
+    python -m tools.explainer_sims OUT --only reel,motor            (some pages; index.html is always rewritten)
+
+Every page shows only its mechanism's parts (meshes from the D51 Assembly, the rest left out or ghosted faint), posed
+by the real kinematics: Assembly.values(S) runs every subsystem kin() (drum, frame, launch, spincast), the cock and
+the shot use the launch release table (the real tooth contact between the big gear and the rack) through the
+launch_gear_deg / launch_travel state keys, and the line comes from spincast.line_head and Assembly.line. Labels
+follow the parts, arrows show which way each moving part turns or slides (taken from the joint tracks), and each page
+has play / pause, speed, MOTOR FORWARD / MOTOR BACKWARD, a slider and a plain-language box that follows the step.
+
+The pages are single offline files: three.js r128 and OrbitControls (tools/web/vendor), tools/web/viewer_core.js,
+the data and the app are inlined; no external scripts. index.html links them. Rerun this on a rebuilt base: the
+part names and S keys it uses are listed in PAGES and the state builders below.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import html
+import json
+import math
+import os
+import sys
+import time
+from fnmatch import fnmatchcase
+
+os.environ.setdefault("GRAPPSTAR_BUILD", "D51")
+
+import numpy as np  # noqa: E402
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE not in sys.path:
+    sys.path.insert(0, BASE)
+
+from tools.assembly import Assembly  # noqa: E402
+from tools.params import load_params  # noqa: E402
+from tools import timeline as TL  # noqa: E402
+from tools.render import encode_mesh, encode_tracks, track_box, ground_z, _ground_below, WEB  # noqa: E402
+
+DEFAULT_OUT = os.path.join(BASE, "out", "explainer")
+
+
+# ================================================================================================ kinematics helpers
+class Kin:
+    """The D51 forward run from the big gear rest, from the launch module's own functions: big gear angle from the
+    wiper angle (drive 26T -> big gear 40T, first tooth bite LAG deg after the rest so the release falls on the spec's
+    release_deg), carriage travel from the release table (upper envelope of the real tooth contact)."""
+
+    def __init__(self, P, asm):
+        self.P, self.asm = P, asm
+        la = asm.modules["launch"]
+        self.la = la
+        self.rt = la.release_table(P)
+        self.stroke = float(la.L(P)["stroke"])
+        self.ratio = float(la.K.gears(P)["ratio"])
+        self.g0 = float(la.gear_angle_for_travel(P, 0.0))
+        shot = P.D51["shot"]
+        self.cock_stop = float(shot["cock_stop_deg"])
+        self.release = float(shot["release_deg"])
+        self.rest = float(shot["cycle_deg"])
+        self.th_rel = float(self.rt["theta_release"])
+        self.tr_rel = float(self.rt["travel_release"])
+        self.lag = self.release - (self.g0 - self.th_rel) * self.ratio
+        self.xs = -np.asarray(self.rt["theta"], float)
+        self.ys = np.asarray(self.rt["travel"], float)
+        self.pitch = float(P.D51["pitch_deg"])
+        self.pin_deg = 22.4            # wiper deg for the drag disc to move the pin fully in or out (D51 shot note)
+        ax = P.LAYOUT["axes"]["reel_stub"]
+        self.reel_eye = np.asarray(ax["origin"], float)
+        self.reel_axis = np.asarray(ax["axis"], float)
+
+    def gear(self, w):
+        return self.g0 - max(0.0, w - self.lag) / self.ratio
+
+    def travel(self, gd):
+        if gd <= self.th_rel:
+            return self.tr_rel
+        k = int(np.clip(np.searchsorted(self.xs, -gd), 1, len(self.xs) - 1))
+        return float(max(self.ys[k - 1], self.ys[k]))
+
+    def state(self, w, gd=None, tr=None, pin_out=1.0, **kw):
+        """S for a wiper angle w (forward deg from the big gear rest, the sleeve turns with it)."""
+        gd = self.gear(w) if gd is None else gd
+        tr = self.travel(gd) if tr is None else tr
+        S = dict(wiper_deg=float(w), sleeve_deg=float(w), launch_gear_deg=float(gd), launch_travel=float(tr),
+                 pin_out=float(pin_out), line_out_m=0.0, dart_flight=0.0, dart_return=0.0, anchored=0, fired=0,
+                 aim_deg=self.pitch, cock=tr / self.stroke, phase="explainer")
+        S.update(kw)
+        return S
+
+
+def ease(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def seg(dur, n, fn, title, text, dir_=0, tags=None):
+    """A piece of a mode: n + 1 states fn(u), u 0..1, over dur seconds of page time, and the step text shown from its
+    first state on (dir_: +1 motor forward, -1 backward, 0 off)."""
+    return dict(dur=float(dur), n=int(n), fn=fn, title=title, text=text, dir=dir_, tags=tags or {})
+
+
+def forward_run(K, pin_from=1.0, with_dart=True, hold_text=None, tags=None):
+    """Cock to the cock stop, hold, run on to the release, the throw (slow motion), the dart leaves while the big gear
+    runs on to its rest."""
+    tags = tags or {}
+    tr_rel = K.tr_rel
+
+    def pin(w):
+        return max(0.0, pin_from - w / K.pin_deg) if pin_from > 0 else 0.0
+
+    w_cs, w_rel, w_rest = K.cock_stop, K.release, K.rest
+    gd_rel = K.gear(w_rel)
+    out = [
+        seg(4.0, 100, lambda u: K.state(w_cs * u, pin_out=pin(w_cs * u)),
+            "Cocking: motor forward, 0 to 395 deg",
+            "The drive gear turns the big gear. The big gear's teeth mesh with a rack (a straight row of teeth) under "
+            "the carriage, so the turning gear drags the carriage back down the rail and the two springs stretch. The "
+            "dart rides on the carriage.", 1, tags.get("cock")),
+        seg(1.6, 8, lambda u: K.state(w_cs, pin_out=0.0),
+            "Cocked and held at 395 deg",
+            hold_text or "The motor stops with the carriage about 22 cm back and each spring pulling about 40 N. The "
+            "backstop and the self-locking worm hold it there with no power. In a real cycle the motor now runs "
+            "backward for a moment to wind in the slack line (take-up); the launcher does not move.", 0, tags.get("hold")),
+        seg(1.4, 40, lambda u: K.state(w_cs + (w_rel - w_cs) * u, pin_out=0.0),
+            "Fire: motor forward again",
+            "The motor runs forward again. The big gear drags the carriage the last 2 cm, right to the end of the "
+            "rack.", 1, tags.get("draw")),
+        seg(0.9, 30, lambda u: K.state(w_rel, gd=gd_rel - 0.2 * u, tr=tr_rel * (1.0 - u * u), pin_out=0.0),
+            "Let go at about 433 deg",
+            "The big gear has two layers. The drive gear turns the full layer; the front layer, which meshes with the "
+            "rack, has teeth on only part of its edge (27 of 40). At about 433 deg its last tooth slides off the end of "
+            "the rack, and nothing holds the carriage any more: the springs throw it up the rail. Slow motion: the "
+            "real throw takes about 0.05 s.", 1, tags.get("throw")),
+    ]
+    if with_dart:
+        out.append(seg(2.2, 50, lambda u: K.state(w_rel + (w_rest - w_rel) * u, gd=min(gd_rel - 0.2, K.gear(w_rel + (w_rest - w_rel) * u)),
+                                                 tr=0.0, pin_out=0.0, dart_flight=0.05 * u, fired=1),
+                       "Carriage stops, dart flies on",
+                       "The carriage's spring arms hit the stops (springy printed buffers) and the carriage stops dead. "
+                       "The dart is not fixed to it, so it flies on up the shot line. The big gear runs on to its rest, "
+                       "ready for the next cock.", 1, tags.get("after")))
+    return out
+
+
+# ================================================================================================ page definitions
+SPRINGS = [f"launch_spring_{s}_{i}" for s in "lr" for i in range(5)]
+SPRING_ALL = SPRINGS + [f"launch_spring_{s}_hook_{h}" for s in "lr" for h in "ac"] + ["launch_anchor_pin_l", "launch_anchor_pin_r"]
+RAIL = ["launch_rail_rear", "launch_rail_mid", "launch_rail_front", "launch_rail_splice_l", "launch_rail_splice_r"]
+STOPS = ["launch_stop_frame_l", "launch_stop_frame_r", "launch_stop_spring_l", "launch_stop_spring_r"]
+
+C_FWD, C_BWD = "#15803d", "#1d4ed8"
+C_ARROW = "#e11d48"
+
+
+def page_motor(K):
+    fwd = [seg(4.0, 90, lambda u: K.state(180.0 * u), "Motor forward",
+               "The wiper motor runs forward. Inside its box a worm (a gear shaped like a screw) turns a big wheel on the "
+               "output shaft. The coupler hub is clamped on that shaft, so it turns too.", 1),
+           seg(4.0, 90, lambda u: K.state(180.0 + 180.0 * u), "The shear pin carries the turn",
+               "The shear pin sits half in the hub and half in the coupler, so the coupler turns with the hub. The "
+               "coupler turns the hex main shaft, and the main shaft turns the launcher. Forward is the launcher's "
+               "direction: it cocks and fires.", 1)]
+    bwd = [seg(4.0, 90, lambda u: K.state(-180.0 * u), "Motor backward",
+               "Same parts, opposite way. Backward is the reel's direction: it winds line in. Nothing shifts or clicks "
+               "over; the direction alone picks the job (the one-way bearings page shows how).", -1),
+           seg(4.0, 90, lambda u: K.state(-180.0 - 180.0 * u), "Stopped means held",
+               "When the motor stops, the worm cannot be turned from the wheel side, so the shaft stays locked without "
+               "power. That is how a cocked spring or a tight line is held. If something jams, the shear pin snaps "
+               "(at about 5 N m) before a gear breaks; spare pins are printed with the parts.", -1)]
+    return dict(
+        name="motor", title="Motor and Coupler", heading="Motor, coupler and shear pin",
+        desc="The one wiper motor, the coupler with its shear pin (the safety fuse) and the main shaft.",
+        lead="One 12 V wiper motor turns everything. The coupler joins it to the main shaft, with a shear pin as a fuse.",
+        parts=["frame_wiper_motor", "frame_motor_adapter", "frame_wiper_shaft", "drum_coupler_hub", "drum_shear_pin",
+               "drum_coupler", "drum_shaft", "drum_drive_ring", "drum_index_lever", "drum_index_block", "drum_magnet_cap",
+               "launch_sleeve"],
+        ghost={"frame_motor_adapter": 0.14, "drum_coupler": 0.2, "drum_coupler_hub": 0.55, "launch_sleeve": 0.12}, glow=["drum_shear_pin"],
+        colors={"drum_coupler_hub": "#f59e0b", "drum_shear_pin": "#e11d48", "drum_coupler": "#3b82f6",
+                "drum_shaft": "#475569", "frame_wiper_shaft": "#9ca3af", "drum_drive_ring": "#d97706"},
+        labels=[
+            dict(t="Wiper motor", sub="12 V, worm gearbox inside", a=dict(part="frame_wiper_motor"), d=[-230, -60]),
+            dict(t="Motor output shaft", a=dict(part="frame_wiper_shaft"), d=[-200, 150]),
+            dict(t="Coupler hub", sub="clamped on the motor shaft", a=dict(part="drum_coupler_hub"), d=[-120, 210]),
+            dict(t="Shear pin", sub="the fuse: snaps at about 5 N m", a=dict(part="drum_shear_pin"), d=[-60, -200], c="red"),
+            dict(t="Coupler", sub="see-through here; 50-tooth gear on its rim", a=dict(part="drum_coupler", off=[0, 10, 30]), d=[40, -230], c="blue"),
+            dict(t="Turn counter", sub="6 bumps press a switch", a=dict(part="drum_index_lever"), d=[-240, 60], m=1),
+            dict(t="Main shaft", sub="hex, to the launcher", a=dict(part="drum_shaft", off=[0, 40, 0]), d=[160, 150]),
+            dict(t="Drive ring", sub="bolted to the launch sleeve", a=dict(part="drum_drive_ring"), d=[190, -110]),
+        ],
+        arrows=[dict(joint="drum_main", r=48, along=24, c=C_ARROW), dict(joint="drum_main", r=20, along=150, c=C_ARROW)],
+        cam=dict(az=42, el=20, fit=["drum_coupler", "drum_coupler_hub", "drum_shaft", "frame_wiper_motor", "drum_drive_ring"], margin=0.6, shift=[0, 0, -30]),
+        modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd)),
+        info="""<h3>The worm gearbox</h3><svg viewBox="0 0 320 150" role="img" aria-label="Worm and wheel: the worm turns the wheel, the wheel cannot turn the worm">
+<circle cx="225" cy="75" r="58" class="sk"/><g class="tt">""" + "".join(
+            f'<line x1="{225 + 58 * math.cos(math.radians(a)):.1f}" y1="{75 + 58 * math.sin(math.radians(a)):.1f}" x2="{225 + 66 * math.cos(math.radians(a)):.1f}" y2="{75 + 66 * math.sin(math.radians(a)):.1f}"/>'
+            for a in range(0, 360, 15)) + """</g>
+<rect x="30" y="2" width="120" height="22" rx="4" class="sk"/>""" + "".join(
+            f'<line x1="{40 + 12 * i}" y1="2" x2="{48 + 12 * i}" y2="24" class="tt"/>' for i in range(9)) + """
+<text x="20" y="48">worm (on the motor)</text><text x="196" y="80">wheel</text><text x="170" y="146">output shaft</text>
+<path d="M60 70 q30 25 0 50" class="ar"/><text x="10" y="140">motor turns the worm</text></svg>
+<p>The worm is a screw-shaped gear on the motor. One turn of the worm moves the wheel by just one tooth, so the
+output is slow and strong. Pushing on the wheel cannot turn the worm back (the thread is too flat), so the gearbox
+is <b>self-locking</b>: it holds its position when the power is off.</p>""",
+    )
+
+
+def page_one_way(K):
+    tg_f = {"b1": "LOCKED", "b2": "FREE"}
+    tg_b = {"b1": "FREE", "b2": "LOCKED"}
+    fwd = [seg(3.0, 70, lambda u: K.state(200.0 * u, pin_out=0.0), "Forward: bearing 1 grips",
+               "The motor turns the launch sleeve forward. One-way bearing 1 sits between the sleeve and the drive "
+               "gear. Turned this way it grips (LOCKED), so the drive gear turns with the sleeve and turns the big gear.",
+               1, tg_f),
+           seg(3.0, 70, lambda u: K.state(200.0 + (K.cock_stop - 200.0) * u, pin_out=0.0), "The backstop lets it pass",
+               "One-way bearing 2, the backstop, sits between the big gear and a fixed stub that never turns. The big "
+               "gear is turning its allowed way, so the backstop spins freely (FREE) and the carriage is pulled back.",
+               1, tg_f)]
+    gd_c, tr_c = K.gear(K.cock_stop), K.travel(K.gear(K.cock_stop))
+    bwd = [seg(3.0, 70, lambda u: K.state(K.cock_stop - 150.0 * u, gd=gd_c, tr=tr_c, pin_out=1.0), "Backward: bearing 1 slips",
+               "Now the motor turns the sleeve backward. Bearing 1 spins freely (FREE), so the drive gear does not move. "
+               "The motor's turn only goes on to the reel.", -1, tg_b),
+           seg(3.0, 70, lambda u: K.state(K.cock_stop - 150.0 - 150.0 * u, gd=gd_c, tr=tr_c, pin_out=1.0),
+               "The backstop holds the springs",
+               "The stretched springs pull the carriage and try to turn the big gear backward. The backstop grips its "
+               "fixed stub (LOCKED), so nothing moves: the launcher stays cocked while the reel winds in line.", -1, tg_b)]
+    return dict(
+        name="one_way_bearings", title="One-Way Bearings", heading="Two one-way bearings",
+        desc="Bearing 1 in the drive gear grips only going forward; bearing 2, the backstop, stops the big gear turning back.",
+        lead="A one-way bearing grips when it is turned one way and spins freely the other way. Two of them let the "
+             "motor's direction choose the job.",
+        parts=["launch_sleeve", "drum_drive_ring", "drum_shaft", "launch_drive_gear", "launch_sprag", "launch_big_gear",
+               "launch_backstop", "launch_gear_stub", "launch_carriage", "launch_carriage_yoke"],
+        ghost={"launch_drive_gear": 0.34, "launch_big_gear": 0.34, "launch_carriage": 0.1, "launch_carriage_yoke": 0.1,
+               "drum_shaft": 0.25},
+        colors={"launch_sprag": "#16a34a", "launch_backstop": "#c026d3", "launch_gear_stub": "#1f2937",
+                "launch_sleeve": "#64748b", "launch_drive_gear": "#2563eb", "launch_big_gear": "#60a5fa"},
+        labels=[
+            dict(t="Launch sleeve", sub="turns with the motor", a=dict(part="launch_sleeve", off=[0, 30, 0]), d=[150, 150]),
+            dict(t="Drive gear", sub="26 teeth", a=dict(part="launch_drive_gear", off=[0, 0, -28]), d=[110, 120]),
+            dict(t="One-way bearing 1", sub="inside the drive gear", a=dict(part="launch_sprag"), d=[200, 20], c="green"),
+            dict(t="Big gear", sub="40 teeth", a=dict(part="launch_big_gear", off=[30, 0, 30]), d=[-150, -120]),
+            dict(t="One-way bearing 2: backstop", sub="inside the big gear", a=dict(part="launch_backstop"), d=[-230, 40], c="purple"),
+            dict(t="Fixed stub", sub="never turns", a=dict(part="launch_gear_stub", off=[0, -20, 0]), d=[-180, 150]),
+            dict(t="Carriage", sub="the springs pull it", a=dict(part="launch_carriage"), d=[-120, -70]),
+        ],
+        tags=[dict(id="b1", a=dict(part="launch_sprag"), d=[200, -24]), dict(id="b2", a=dict(part="launch_backstop"), d=[-230, -6])],
+        arrows=[dict(joint="launch_sleeve", r=26, along=40, c=C_ARROW), dict(joint="launch_drive", r=40, along=2, c=C_ARROW),
+                dict(joint="launch_big_gear", r=58, along=2, c=C_ARROW)],
+        cam=dict(az=118, el=20, fit=["launch_big_gear", "launch_drive_gear", "launch_sleeve"], margin=0.74),
+        modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd)),
+        info="""<h3>Inside a one-way bearing</h3><svg viewBox="0 0 360 150" role="img" aria-label="One-way bearing: rollers in wedge-shaped pockets">
+<circle cx="80" cy="75" r="62" class="sk"/><circle cx="80" cy="75" r="30" class="sk"/>""" + "".join(
+            f'<circle cx="{80 + 46 * math.cos(math.radians(a)):.1f}" cy="{75 + 46 * math.sin(math.radians(a)):.1f}" r="9" class="ro"/>'
+            for a in range(0, 360, 45)) + """
+<text x="160" y="40">One way: the rollers wedge.</text><text x="160" y="58">The rings lock: it GRIPS.</text>
+<text x="160" y="100">Other way: the rollers roll.</text><text x="160" y="118">The rings slip: it is FREE.</text></svg>
+<p>Small rollers sit in wedge-shaped pockets between an inner and an outer ring. Turned one way they jam into the
+narrow end and lock the rings together. Turned the other way they roll into the wide end and the rings slip.</p>""",
+    )
+
+
+def page_cock_fire(K):
+    tags = dict(cock={"b2": "FREE"}, hold={"b2": "LOCKED", "st": "COCKED"}, draw={"b2": "FREE"},
+                throw={"st": "RELEASED"}, after={})
+    fwd = forward_run(K, pin_from=0.0, tags=tags)
+    gd_c, tr_c = K.gear(K.cock_stop), K.travel(K.gear(K.cock_stop))
+    bwd = [seg(4.0, 80, lambda u: K.state(K.cock_stop - 300.0 * u, gd=gd_c, tr=tr_c), "Motor backward while cocked",
+               "Running backward does nothing here. Bearing 1 lets the sleeve slip inside the drive gear, and the "
+               "backstop stops the big gear turning back, so the carriage stays cocked. This is the take-up step: the "
+               "backward turn only drives the reel, which winds in the slack line.", -1, {"b2": "LOCKED", "st": "COCKED"})]
+    parts = (["launch_sleeve", "launch_drive_gear", "launch_big_gear", "launch_backstop", "launch_gear_stub",
+              "launch_carriage", "launch_carriage_yoke", "launch_yoke_peg_l", "launch_yoke_peg_r", "launch_muzzle_roller",
+              "launch_dart"] + SPRING_ALL + RAIL + STOPS)
+    ghost = {n: 0.1 for n in RAIL}
+    ghost.update({"launch_stop_frame_l": 0.12, "launch_stop_frame_r": 0.12, "launch_stop_spring_l": 0.4,
+                  "launch_stop_spring_r": 0.4, "launch_sleeve": 0.2, "launch_dart": 0.55})
+    colors = {n: "#16a34a" for n in SPRINGS}
+    colors.update({"launch_backstop": "#c026d3", "launch_big_gear": "#2563eb", "launch_drive_gear": "#1e40af"})
+    rack = rack_local(K)
+    return dict(
+        name="cock_fire", title="Cock and Fire", heading="Cocking and firing",
+        desc="Motor forward: the big gear drags the carriage back to 395 deg, holds, then lets go at about 433 deg.",
+        lead="Motor forward pulls the carriage back against two springs, holds it, then lets it go. There is no "
+             "trigger: the big gear simply runs out of teeth.",
+        parts=parts, ghost=ghost, colors=colors,
+        labels=[
+            dict(t="Drive gear", sub="26 teeth, turned by the motor", a=dict(part="launch_drive_gear", off=[0, -10, -25]), d=[120, 150]),
+            dict(t="Big gear", sub="2 layers; the rack layer has 27 of 40 teeth", a=dict(part="launch_big_gear", off=[25, -10, -25]), d=[230, 40]),
+            dict(t="Rack", sub="row of teeth under the carriage", a=dict(part="launch_carriage", local=rack), d=[-210, 60]),
+            dict(t="Carriage", sub="carries the dart", a=dict(part="launch_carriage", off=[60, 0, 40]), d=[-150, -140]),
+            dict(t="Spring arms (yoke)", a=dict(part="launch_carriage_yoke"), d=[-210, -40]),
+            dict(t="Springs", sub="two, one each side", a=dict(part="launch_spring_r_2"), d=[60, -170], c="green"),
+            dict(t="Stops", sub="springy end buffers", a=dict(part="launch_stop_spring_r", off=[-40, 0, -20]), d=[230, -40]),
+            dict(t="Rail", sub="fixed at 34 deg", a=dict(part="launch_rail_rear", off=[60, 0, 30]), d=[-150, 120]),
+            dict(t="Dart", a=dict(part="launch_dart"), d=[150, -110]),
+            dict(t="Backstop", sub="bearing 2", a=dict(part="launch_backstop"), d=[120, 190], c="purple"),
+        ],
+        tags=[dict(id="b2", a=dict(part="launch_backstop"), d=[215, 190]), dict(id="st", a=dict(part="launch_carriage"), d=[0, -60])],
+        arrows=[dict(joint="launch_drive", r=40, along=-22, c=C_ARROW), dict(joint="launch_big_gear", r=60, along=-22, c=C_ARROW),
+                dict(joint="launch_sleeve", r=22, along=-60, c="#64748b", modes=["bwd"]),
+                dict(kind="slide", joint="launch_carriage", a=dict(part="launch_carriage_yoke"), len=70, off=[0, -70, 0], c=C_ARROW),
+                dict(kind="slide", joint="launch_dart", a=dict(part="launch_dart"), len=90, off=[0, -60, 0], c=C_ARROW)],
+        cam=dict(az=-80, el=10, fit=["launch_big_gear", "launch_carriage", "launch_stop_frame_r", "launch_rail_rear"], margin=0.64, shift=[30, 0, 30]),
+        modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd)),
+        info="""<h3>Why 395 and 433 deg?</h3><p>Angles are counted in motor degrees from the big gear's rest. The cock
+stops at 395 deg, 38 deg short of the release, on purpose: the first part of the fire run tucks the reel's hook peg
+in before the shot. One whole shot, from rest to rest, is 553.8 motor deg (one turn of the big gear).</p>""",
+    )
+
+
+def rack_local(K):
+    """Carriage-local point on the rack's middle: the big gear / rack mesh point at half stroke."""
+    asm = K.asm
+    S = K.state(0.0, gd=K.gear(0.0), tr=K.stroke / 2)
+    JW = asm.joint_world(S)
+    big = JW["launch_big_gear"]
+    piv = big[:3, 3]
+    rail_w = np.array([-math.sin(math.radians(K.pitch)), 0.0, math.cos(math.radians(K.pitch))])
+    p = np.append(piv + 50.0 * rail_w, 1.0)
+    Wc = asm.world(S)["launch_carriage"]
+    return [round(float(x), 2) for x in (np.linalg.inv(Wc) @ p)[:3]]
+
+
+def page_reel_drive(K):
+    fwd = [seg(5.0, 120, lambda u: K.state(360.0 * u, pin_out=max(0.0, 1.0 - 360.0 * u / K.pin_deg)), "Motor forward",
+               "Every gear turns whenever the motor turns; there is no clutch. Running forward, the reel's cup turns the "
+               "unwind way and its hook peg tucks in, so the line can leave freely when the dart is fired.", 1)]
+    bwd = [seg(5.0, 120, lambda u: K.state(-360.0 * u, pin_out=min(1.0, 360.0 * u / K.pin_deg)), "Motor backward: reel in",
+               "Running backward, the cup turns the wind way: its hook peg pops out and winds line onto the drum. Follow "
+               "the turn: the 50-tooth gear on the coupler, the 25-tooth cluster gear, the bevel pair (20 + 20 teeth) "
+               "that turns the corner, the lane shaft beside the rail, then the lane gear (20), the idler (28) and the "
+               "rotor gear (32) on the reel. The cup turns 1.25 times for each motor turn.", -1)]
+    parts = ["frame_wiper_motor", "frame_wiper_shaft", "drum_coupler_hub", "drum_coupler", "drum_shaft", "spincast_cluster",
+             "spincast_cluster_shaft", "spincast_bevel_a", "spincast_bevel_b", "spincast_lane", "spincast_lane_gear",
+             "spincast_idler", "spincast_idler_brg", "spincast_idler_axle", "spincast_gear", "spincast_stub", "spincast_rotor",
+             "spincast_pin", "spincast_drag", "spincast_spool", "spincast_line_pack", "spincast_cover", "spincast_frame",
+             "spincast_bracket", "launch_rail_rear", "launch_rail_mid"]
+    ghost = {"frame_wiper_motor": 0.16, "spincast_cover": 0.14, "spincast_frame": 0.14, "spincast_bracket": 0.12,
+             "drum_shaft": 0.3, "launch_rail_rear": 0.07, "launch_rail_mid": 0.07, "spincast_spool": 0.45, "spincast_line_pack": 0.45}
+    colors = {"drum_coupler": "#334155", "spincast_cluster": "#16a34a", "spincast_bevel_a": "#65a30d", "spincast_bevel_b": "#0d9488",
+              "spincast_lane": "#0f766e", "spincast_lane_gear": "#0891b2", "spincast_idler": "#2563eb", "spincast_gear": "#7c3aed",
+              "spincast_rotor": "#a78bfa"}
+    return dict(
+        name="reel_drive", title="Reel Drive Gears", heading="The reel drive gear train",
+        desc="Seven gears carry the motor's turn round a 90 deg corner and about 25 cm back to the reel.",
+        lead="Seven gears carry the motor's turn round a 90 degree corner and about 25 cm back to the reel.",
+        parts=parts, ghost=ghost, colors=colors,
+        labels=[
+            dict(t="Motor shaft", sub="points sideways", a=dict(part="frame_wiper_shaft"), d=[150, -150]),
+            dict(t="1. Bus gear, 50 teeth", sub="on the coupler", a=dict(part="drum_coupler", off=[0, 4, 30]), d=[190, -60]),
+            dict(t="2. Cluster gear, 25 teeth", a=dict(part="spincast_cluster", off=[0, 0, 18]), d=[110, -170]),
+            dict(t="3. Bevel gear A, 20 teeth", a=dict(part="spincast_bevel_a"), d=[-40, -200]),
+            dict(t="4. Bevel gear B, 20 teeth", sub="turns the corner 90 deg", a=dict(part="spincast_bevel_b"), d=[-260, -120]),
+            dict(t="Lane shaft", sub="runs beside the rail", a=dict(part="spincast_lane"), d=[-210, -40]),
+            dict(t="5. Lane gear, 20 teeth", a=dict(part="spincast_lane_gear"), d=[-170, 120]),
+            dict(t="6. Idler, 28 teeth", sub="passes the turn on", a=dict(part="spincast_idler"), d=[110, 160]),
+            dict(t="7. Rotor gear, 32 teeth", a=dict(part="spincast_gear"), d=[-250, 30]),
+            dict(t="Reel cup (rotor)", sub="spins along the shot line", a=dict(part="spincast_rotor"), d=[-150, -120]),
+        ],
+        arrows=[dict(joint="drum_main", r=44, along=44, c=C_ARROW), dict(joint="spincast_cluster", r=24, along=36, c=C_ARROW),
+                dict(joint="spincast_lane", r=16, along=150, c=C_ARROW), dict(joint="spincast_lane", r=17, along=-98, c=C_ARROW),
+                dict(joint="spincast_idler", r=26, along=-50, c=C_ARROW), dict(joint="spincast_rotor", r=29, along=-105, c=C_ARROW),
+                dict(joint="spincast_rotor", r=42, along=-50, c=C_ARROW)],
+        cam=dict(az=-140, el=20, fit=["drum_coupler", "spincast_lane", "spincast_rotor", "spincast_cluster", "spincast_idler"], margin=0.84),
+        modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd)),
+        info="""<h3>Why so many gears?</h3><p>The motor shaft points sideways, across the base. The reel has to spin
+around the shot line, which runs along the rail. Those two directions are at 90 deg, so the bevel pair (two cone
+shaped gears) turns the corner. The reel also sits about 25 cm behind the motor, so a long shaft, the lane, carries
+the turn back beside the rail. Three small gears behind the reel bring it onto the reel's own axis; the idler in the
+middle only passes the turn along, so the rotor gear turns the right way.</p>""",
+    )
+
+
+def reel_line(K):
+    sc = K.asm.modules["spincast"]
+
+    def fn(S):
+        spans, eye = sc.line_head(K.P, S)
+        pts = [list(map(float, p)) for p in spans[0][0]]
+        out = np.asarray(eye, float) + K.reel_axis * 230.0
+        return pts + [list(map(float, out))]
+    return fn
+
+
+def page_reel(K):
+    wind = 900.0
+
+    def bwd_state(u):
+        w = -wind * u
+        return K.state(w, pin_out=min(1.0, -w / K.pin_deg), line_out_m=0.3)
+    fwd_pin = [seg(2.5, 60, lambda u: K.state(60.0 * u, pin_out=max(0.0, 1.0 - 60.0 * u / K.pin_deg), line_out_m=0.3),
+                   "Forward: the hook peg tucks in",
+                   "The motor runs forward, so the cup spins the other way. The drag disc pulls the hook peg back into "
+                   "the cup (IN). This happens in the first part of every forward run, before a shot.", 1, {"pin": "IN"}),
+               seg(4.0, 90, lambda u: K.state(60.0 + 300.0 * u, pin_out=0.0, line_out_m=0.3), "Ready to shoot",
+                   "With the peg in, nothing catches the line. The cup can spin, but the line stays where it is: nothing "
+                   "pulls it. Press Shoot to see the line leave.", 1, {"pin": "IN"})]
+    bwd = [seg(2.0, 50, lambda u: bwd_state(u * 60.0 / wind), "Backward: the hook peg pops out",
+               "The motor runs backward, so the cup spins the wind way. The drag disc rubs on the still drum, and its "
+               "spiral slot pushes the hook peg out of the cup's rim (OUT).", -1, {"pin": "OUT"}),
+           seg(7.0, 200, lambda u: bwd_state((60.0 + (wind - 60.0) * u) / wind), "Winding the line on",
+               "The hook peg catches the line coming in through the eye. Each turn of the cup carries the line once round "
+               "the still drum and lays it on. This is how the reel pulls the dart in and tows the rover.", -1, {"pin": "OUT"})]
+    shoot = [seg(4.5, 150, lambda u: K.state(360.0, pin_out=0.0, line_out_m=0.3 + 0.45 * u), "Shoot: the line slides off the front",
+                 "The dart pulls the line. The drum does not turn, so the line simply slides off its front edge in loops, "
+                 "over the cup's rim and out of the eye in the nose. It costs only about 0.8 N of drag, and nothing in "
+                 "the reel has to spin up.", 0, {"pin": "IN"})]
+    parts = ["spincast_spool", "spincast_line_pack", "spincast_rotor", "spincast_pin", "spincast_drag", "spincast_cover",
+             "spincast_frame", "spincast_stub", "spincast_brg", "spincast_gear", "spincast_idler", "spincast_idler_brg",
+             "spincast_idler_axle", "spincast_lane_gear"]
+    eye = K.reel_eye
+    return dict(
+        name="reel", title="Spincast Reel", heading="The spincast reel, cut open",
+        desc="Cut open: the hook peg pops out to wind line on the still drum, and tucks in so the line slides off to shoot.",
+        lead="The drum that holds the line never turns. A spinning cup with a hook peg lays line on; to shoot, the line "
+             "slides off the front of the drum.",
+        parts=parts, ghost={"spincast_frame": 0.12, "spincast_rotor": 0.42, "spincast_drag": 0.6},
+        colors={"spincast_spool": "#94a3b8", "spincast_line_pack": "#fdba74", "spincast_rotor": "#8b5cf6",
+                "spincast_pin": "#e11d48", "spincast_drag": "#f59e0b", "spincast_cover": "#cbd5e1", "spincast_gear": "#7c3aed",
+                "spincast_idler": "#2563eb", "spincast_lane_gear": "#0891b2"},
+        clip=dict(parts=["spincast_cover", "spincast_rotor", "spincast_frame", "spincast_drag"], normal=[0, 1, 0],
+                  point=[float(eye[0]), float(eye[1]) - 0.01, float(eye[2])]),
+        line=dict(color="#f97316", r=0.9, px=2.4),
+        labels=[
+            dict(t="Still drum (spool)", sub="never turns", a=dict(part="spincast_spool", off=[-12, 0, -18]), d=[-170, 170]),
+            dict(t="Line on the drum", a=dict(part="spincast_line_pack", off=[0, -24, 0]), d=[-220, -170]),
+            dict(t="Cup (rotor)", sub="spins with the motor", a=dict(part="spincast_rotor", off=[8, 0, -30]), d=[40, 210]),
+            dict(t="Hook peg", sub="pops out to catch the line", a=dict(part="spincast_pin"), d=[120, -190], c="red"),
+            dict(t="Drag disc", sub="pushes the peg out or in", a=dict(part="spincast_drag", off=[0, 0, -20]), d=[200, 120]),
+            dict(t="Nose cover", a=dict(part="spincast_cover", off=[30, 0, 30]), d=[150, -150]),
+            dict(t="Eye", sub="the line leaves here", a=dict(world=[float(x) for x in eye]), d=[200, -40]),
+            dict(t="Rotor gear, 32 teeth", a=dict(part="spincast_gear", off=[-3.3, -22.2, 4.9]), d=[-200, -20]),
+            dict(t="Idler, 28 teeth", a=dict(part="spincast_idler"), d=[-150, 150]),
+        ],
+        tags=[dict(id="pin", a=dict(part="spincast_pin"), d=[120, -150])],
+        arrows=[dict(joint="spincast_rotor", r=46, along=-50, c=C_ARROW),
+                dict(kind="fixed", w0=[float(x) for x in eye + K.reel_axis * 8.0], w1=[float(x) for x in eye + K.reel_axis * 60.0],
+                     modes=["shoot"], c=C_ARROW)],
+        cam=dict(az=-70, el=15, fit=["spincast_cover", "spincast_rotor", "spincast_spool"], margin=0.62),
+        modes=dict(fwd=dict(label="Motor forward", segs=fwd_pin), bwd=dict(label="Motor backward", segs=bwd),
+                   shoot=dict(label="Shoot", segs=shoot, loop=False)),
+        buttons=[dict(label="Shoot", mode="shoot")],
+        line_fn=reel_line(K),
+    )
+
+
+MECH_GROUPS = [
+    ("power", "Motor, coupler, main shaft", "#64748b",
+     ["frame_wiper_motor", "frame_wiper_shaft", "drum_coupler_hub", "drum_coupler", "drum_shear_pin", "drum_shaft",
+      "drum_magnet_cap", "drum_index_lever", "drum_index_block", "drum_drive_ring"]),
+    ("gears", "Launch gears and one-way bearings", "#2563eb",
+     ["launch_sleeve", "launch_drive_gear", "launch_drive_washer", "launch_sprag", "launch_big_gear", "launch_backstop",
+      "launch_gear_stub", "launch_gear_washer", "launch_gear_clip"]),
+    ("launcher", "Carriage, springs, stops", "#ea580c",
+     ["launch_carriage", "launch_carriage_yoke", "launch_yoke_peg_*", "launch_spring_*", "launch_anchor_pin_*",
+      "launch_stop_*", "launch_muzzle_*", "launch_seat_*", "launch_sw_*"]),
+    ("reeldrive", "Reel drive gears", "#16a34a",
+     ["spincast_cluster", "spincast_cluster_shaft", "spincast_bevel_*", "spincast_lane", "spincast_lane_gear",
+      "spincast_idler*", "spincast_gear", "spincast_stub"]),
+    ("reel", "Spincast reel", "#7c3aed",
+     ["spincast_rotor", "spincast_pin", "spincast_drag", "spincast_spool", "spincast_line_pack", "spincast_cover",
+      "spincast_frame", "spincast_brg"]),
+    ("elec", "Electronics box", "#0891b2", ["frame_ebay*", "frame_pcb_*", "frame_perfboard", "frame_fuse_20a"]),
+    ("frame", "Rail and frame (fixed)", "#c4cbd4",
+     ["launch_rail_*", "launch_end_block", "launch_strut", "frame_*", "spincast_bracket"]),
+]
+
+
+def mech_of(name):
+    for key, _, _, pats in MECH_GROUPS:
+        if any(fnmatchcase(name, p) for p in pats):
+            return key
+    return "frame"
+
+
+def shade(hex_, k):
+    """Alternate the lightness of a group colour so meshing parts of one group stay apart."""
+    c = [int(hex_[i:i + 2], 16) for i in (1, 3, 5)]
+    f = (0.0, 0.18, -0.16, 0.32, -0.26)[k % 5]
+    if f >= 0:
+        c = [round(x + (255 - x) * f) for x in c]
+    else:
+        c = [round(x * (1 + f)) for x in c]
+    return "#%02x%02x%02x" % tuple(max(0, min(255, x)) for x in c)
+
+
+def page_chain(K):
+    P = K.P
+    mission = TL.timeline(P, 0.05)
+    tw = {p["name"]: p for p in TL.phases(P)}
+    texts = dict(
+        load=("Loaded (motor off)", "The dart sits on the carriage with its tail on the pusher; the line runs straight from the reel's eye to the dart's tail.", 0),
+        cock=("Cock (motor forward)", "The big gear drags the carriage back about 22 cm and the springs stretch. The reel cup turns too and tucks its hook peg in.", 1),
+        take_up=("Take-up (motor backward)", "The carriage moved toward the reel, so the line went slack. A short backward run winds that slack in. The backstop keeps the launcher cocked.", -1),
+        fire=("Fire (motor forward)", "Forward again: the last tooth leaves the rack, the springs throw the carriage, it hits the stops and the dart flies. The line slides off the front of the still drum and out of the eye.", 1),
+        flight=("Flight (motor off)", "The dart flies about 4.3 m. The line keeps sliding off the drum at about 0.8 N of drag.", 0),
+        anchor=("Anchor (motor off)", "The dart lands, plants its foot and screws its two drills into the ground.", 0),
+        tow=("Tow (motor backward)", "The reel winds in. The dart is anchored, so the line pulls the rover toward the dart. When the motor stops, the worm holds the line tight.", -1),
+        release=("Release (motor off)", "The dart unscrews its drills and lets go.", 0),
+        reel_in=("Reel in (motor backward)", "The reel winds the loose dart back toward the base.", -1),
+        approach=("Reload (motor backward, slow)", "The line pulls the dart over the lip roller at the front of the carriage, onto the cradle and tail first into the carriage, until the seated switch clicks.", -1),
+        re_cock=("Re-cock (motor forward)", "The next cock starts. The backstop kept the big gear at its rest through all the backward running.", 1),
+    )
+    mission_segs = []
+    for name in [p["name"] for p in TL.phases(P)]:
+        ttl, txt, d = texts.get(name, (name, tw[name]["text"], 0))
+        mission_segs.append(dict(phase=name, title=ttl, text=txt, dir=d))
+    gd_c, tr_c = K.gear(K.cock_stop), K.travel(K.gear(K.cock_stop))
+    fwd = forward_run(K, pin_from=1.0)
+    bwd = [seg(5.0, 120, lambda u: K.state(K.cock_stop - 360.0 * u, gd=gd_c, tr=tr_c, pin_out=min(1.0, 360.0 * u / K.pin_deg)),
+               "Backward: take-up and reel",
+               "The launcher holds still: bearing 1 slips and the backstop holds the big gear, so the carriage stays "
+               "cocked. All seven reel drive gears spin, the hook peg pops out and the cup winds the line onto the drum.", -1)]
+    parts = None            # every part
+    colors, legend = {}, []
+    for key, label, col, _ in MECH_GROUPS:
+        legend.append(dict(key=key, label=label, color=col))
+    return dict(
+        name="chain", title="Whole Base Chain", heading="The whole base, all together",
+        desc="Everything at once, coloured by mechanism, with the motor toggle and the full mission cycle as buttons.",
+        lead="Everything together, coloured by mechanism. One motor: forward cocks and fires, backward reels.",
+        parts=parts, ghost={}, colors=colors, mech=True, legend=legend, ground=True,
+        line=dict(color="#e11d48", r=0.6, px=1.6),
+        labels=[
+            dict(t="Wiper motor", a=dict(part="frame_wiper_motor", off=[0, 0, 40]), d=[160, -60]),
+            dict(t="Coupler", sub="shear pin inside", a=dict(part="drum_coupler", off=[0, -10, 10]), d=[200, 40]),
+            dict(t="Main shaft", a=dict(world=[0.0, 82.0, 0.0]), d=[190, 120], m=1),
+            dict(t="Drive gear + bearing 1", a=dict(part="launch_drive_gear"), d=[150, -150]),
+            dict(t="Big gear + backstop", a=dict(part="launch_big_gear", off=[-45, -10, -15]), d=[-220, -60]),
+            dict(t="Carriage", a=dict(part="launch_carriage_yoke"), d=[-210, -110]),
+            dict(t="Springs", a=dict(part="launch_spring_r_2"), d=[140, -120]),
+            dict(t="Stops", a=dict(part="launch_stop_spring_r"), d=[170, -40], m=1),
+            dict(t="Reel drive gears", a=dict(part="spincast_cluster"), d=[190, 110]),
+            dict(t="Lane shaft", a=dict(part="spincast_lane", off=[60, 0, 40]), d=[150, 130], m=1),
+            dict(t="Spincast reel", a=dict(part="spincast_cover"), d=[-150, 60]),
+            dict(t="Electronics box", a=dict(part="frame_ebay"), d=[200, 150], m=1),
+            dict(t="Dart", a=dict(part="launch_dart"), d=[-120, -120], m=1),
+        ],
+        arrows=[dict(joint="drum_main", r=44, along=44, c=C_ARROW), dict(joint="launch_drive", r=40, along=-22, c=C_ARROW),
+                dict(joint="launch_big_gear", r=60, along=-22, c=C_ARROW), dict(joint="spincast_rotor", r=46, along=-50, c=C_ARROW),
+                dict(joint="spincast_lane", r=16, along=150, c=C_ARROW),
+                dict(kind="slide", joint="launch_carriage", a=dict(part="launch_carriage_yoke"), len=70, off=[0, -70, 0], c=C_ARROW)],
+        cam=dict(az=-150, el=28, fit=None, margin=0.64, shift=[0, 0, -10]),
+        modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd),
+                   mission=dict(label="Whole cycle", mission=mission_segs, states=mission)),
+        buttons=[dict(label="Cock", mode="m:cock"), dict(label="Take-up", mode="m:take_up"), dict(label="Fire", mode="m:fire+flight"),
+                 dict(label="Tow", mode="m:tow"), dict(label="Reel in", mode="m:reel_in"), dict(label="Reload", mode="m:approach"),
+                 dict(label="Whole cycle", mode="mission")],
+        line_fn=lambda S: K.asm.line(S),
+    )
+
+
+PAGE_FUNCS = [page_motor, page_one_way, page_cock_fire, page_reel_drive, page_reel, page_chain]
+
+
+# ================================================================================================ build
+def build_page(K, page, mesh_cache):
+    asm = K.asm
+    names = [n for n in asm.parts if page["parts"] is None or n in page["parts"]]
+    missing = [n for n in (page["parts"] or []) if n not in asm.parts]
+    if missing:
+        print(f"  {page['name']}: parts not in this assembly (left out): {', '.join(missing)}")
+    states, modes, T = [], {}, []
+    for key, m in page["modes"].items():
+        a = len(states)
+        steps = []
+        if "segs" in m:
+            t0 = 0.0
+            for si, sg in enumerate(m["segs"]):
+                start = len(states)
+                for i in range(0 if si == 0 else 1, sg["n"] + 1):
+                    u = i / sg["n"]
+                    S = sg["fn"](u)
+                    S["t"] = t0 + sg["dur"] * u
+                    states.append(S)
+                steps.append(dict(s=start - a, title=sg["title"], text=sg["text"], dir=sg["dir"], tags=sg["tags"]))
+                t0 += sg["dur"]
+            modes[key] = dict(range=[a, len(states) - 1], label=m["label"], loop=m.get("loop", True), steps=steps)
+        else:                                             # the mission timeline (tools.timeline)
+            ph = [p for p in TL.phases(K.P)]
+            for S in m["states"]:
+                states.append(dict(S))
+            b = len(states) - 1
+            tt = [S["t"] for S in m["states"]]
+            idx = {}
+            for p in ph:
+                i0 = a + int(np.searchsorted(tt, p["t0"] - 1e-9))
+                i1 = a + min(len(tt) - 1, int(np.searchsorted(tt, p["t1"] - 1e-9)))
+                idx[p["name"]] = (i0, i1)
+            stp = []
+            for ms in m["mission"]:
+                i0, i1 = idx[ms["phase"]]
+                stp.append(dict(s=i0 - a, title=ms["title"], text=ms["text"], dir=ms["dir"], tags={}, phase=ms["phase"]))
+            modes[key] = dict(range=[a, b], label=m["label"], loop=True, steps=stp)
+            for ms in m["mission"]:
+                i0, i1 = idx[ms["phase"]]
+                modes["m:" + ms["phase"]] = dict(range=[i0, i1], label=ms["title"], loop=True,
+                                                 steps=[dict(s=0, title=ms["title"], text=ms["text"], dir=ms["dir"], tags={})])
+            if "fire" in idx and "flight" in idx:
+                f0, f1 = idx["fire"][0], idx["flight"][1]
+                st = [dict(s=0, **{k: v for k, v in stp_i.items() if k != "s" and k != "phase"}) for stp_i in stp if stp_i["phase"] == "fire"]
+                st += [dict(s=idx["flight"][0] - f0, **{k: v for k, v in stp_i.items() if k not in ("s", "phase")}) for stp_i in stp if stp_i["phase"] == "flight"]
+                modes["m:fire+flight"] = dict(range=[f0, f1], label="Fire", loop=True, steps=st)
+    tracks, assign, worlds = encode_tracks(asm, states)
+    # mode-relative times are in S["t"]; the mission keeps its own clock
+    tracks["t"] = [round(float(S["t"]), 4) for S in states]
+    if page.get("line_fn"):
+        cnt, pts = [], []
+        for S in states:
+            L = np.asarray(page["line_fn"](S) or [], float).reshape(-1, 3)[:65535]
+            cnt.append(len(L))
+            pts.append(L)
+        tracks["line"] = dict(cnt=base64.b64encode(np.asarray(cnt, np.uint16).tobytes()).decode(),
+                              p=base64.b64encode(np.concatenate(pts).astype(np.float32).tobytes()).decode())
+    else:
+        tracks.pop("line", None)
+    meshes, parts = {}, []
+    for n in names:
+        if n not in mesh_cache:
+            from cad.lib import prim
+            v, f = prim.mesh_of(asm.parts[n].solid)
+            mesh_cache[n] = encode_mesh(v, f)
+        meshes[n] = mesh_cache[n]
+        p = asm.parts[n]
+        g, place = assign[n]
+        parts.append(dict(name=n, color=p.color, material=p.material, notes=p.notes, subsystem=p.subsystem, joint=p.joint,
+                          bought_ref=p.bought_ref, printed=bool(p.printed), qty=p.qty, mass_g=None, step=p.step,
+                          group=g, place=np.round(np.asarray(place, float), 9).reshape(-1).tolist()))
+    sub_assign = {n: assign[n] for n in names}
+    box = track_box(meshes, sub_assign, worlds)
+    data = dict(title=page["heading"], subsystems=list(asm.modules), parts=parts, meshes=meshes, tracks=tracks,
+                ground_z=_ground_below(ground_z(asm.P), box), box_track=box)
+    colors = dict(page.get("colors") or {})
+    mech = {}
+    if page.get("mech"):
+        count = {}
+        for n in names:
+            key = mech_of(n)
+            mech[n] = key
+            col = next(c for k, _, c, _ in MECH_GROUPS if k == key)
+            if n == "launch_dart":
+                colors[n] = "#f8fafc"
+                continue
+            if n in ("spincast_line_pack",):
+                colors[n] = "#fde68a"
+                continue
+            colors[n] = shade(col, count.get(key, 0))
+            count[key] = count.get(key, 0) + 1
+    expl = dict(name=page["name"], heading=page["heading"], modes=modes, start="fwd",
+                labels=page.get("labels", []), tags=page.get("tags", []), arrows=page.get("arrows", []),
+                ghost=page.get("ghost", {}), glow=page.get("glow", []), colors=colors, cam=page.get("cam"), clip=page.get("clip"),
+                ground=bool(page.get("ground")), line=page.get("line"), buttons=page.get("buttons", []),
+                legend=page.get("legend", []), mech=mech)
+    return data, expl
+
+
+def page_html(page, data, expl, scripts):
+    t = PAGE_TEMPLATE
+    rep = {
+        "__TITLE__": html.escape(page["title"]),
+        "__HEADING__": html.escape(page["heading"]),
+        "__LEAD__": html.escape(page["lead"]),
+        "__INFO__": page.get("info", ""),
+        "__DESC__": html.escape(page["desc"]),
+    }
+    for k, v in rep.items():
+        t = t.replace(k, v)
+    libs = "".join(_script(s) for s in scripts[:2])
+    libs += _script("window.CAD_DATA=" + json.dumps(data, separators=(",", ":")) + ";\nwindow.EXPL=" +
+                    json.dumps(expl, separators=(",", ":")) + ";")
+    libs += "".join(_script(s) for s in scripts[2:])
+    return t.replace("<!--LIBS-->", libs)
+
+
+def _script(c):
+    return "<script>\n%s\n</script>\n" % c.replace("</script", "<\\/script")
+
+
+def viewer_core_patched():
+    """tools/web/viewer_core.js with the tether radius and colour read from window.LINE_STYLE and a lighter hatch on
+    cut faces (the reel cutaway). Only string replacements: the file itself is unchanged."""
+    s = open(os.path.join(WEB, "viewer_core.js")).read()
+    reps = [
+        ("const rad = Math.max(0.5, 1.3 * pxk * lmid.distanceTo(cam.position));",
+         "const LS = window.LINE_STYLE || {}; const rad = Math.max(LS.r || 0.5, (LS.px || 1.3) * pxk * lmid.distanceTo(cam.position));"),
+        ("color: new THREE.Color('#ff9a1f').convertSRGBToLinear(), roughness: 0.5, metalness: 0,\n        emissive: new THREE.Color('#ff9a1f')",
+         "color: new THREE.Color((window.LINE_STYLE || {}).color || '#ff9a1f').convertSRGBToLinear(), roughness: 0.5, metalness: 0,\n        emissive: new THREE.Color((window.LINE_STYLE || {}).color || '#ff9a1f')"),
+        ("gl_FragColor.rgb = mix(gl_FragColor.rgb * 0.62, vec3(0.08), hz < 1.6 ? 0.55 : 0.0);",
+         "gl_FragColor.rgb = mix(gl_FragColor.rgb * 0.85, vec3(0.08), hz < 1.3 ? 0.25 : 0.0);"),
+    ]
+    for a, b in reps:
+        if a in s:
+            s = s.replace(a, b)
+        else:
+            print("  note: viewer_core.js changed; patch skipped:", a[:60])
+    return s
+
+
+def write_index(out, pages, extras):
+    cards = "".join(
+        f'<a class="card" href="{p["name"]}.html"><span class="num">{i + 1}</span><span class="ct">{html.escape(p["heading"])}</span>'
+        f'<span class="cd">{html.escape(p["desc"])}</span></a>' for i, p in enumerate(pages))
+    pics = "".join(f'<figure><a href="img/{f}"><img src="img/{f}" alt="{html.escape(c)}" loading="lazy"></a><figcaption>{html.escape(c)}</figcaption></figure>'
+                   for f, c in extras if os.path.exists(os.path.join(out, "img", f)))
+    t = INDEX_TEMPLATE.replace("__CARDS__", cards).replace("__PICS__", pics and ('<h2>Still pictures</h2><div class="pics">' + pics + "</div>"))
+    with open(os.path.join(out, "index.html"), "w") as fh:
+        fh.write(t)
+
+
+EXTRA_PICS = [("01_overview.png", "The whole base, main parts named"),
+              ("01_xray.png", "See-through view: the drive line from the motor to the launcher and the reel"),
+              ("02_motor_coupler.png", "Motor, coupler, turn counter and main shaft"),
+              ("02_shear_pin.png", "Cut through the coupler: the shear pin joins the hub to the coupler")]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("out", nargs="?", default=DEFAULT_OUT)
+    ap.add_argument("--only", default="", help="comma separated page names (motor, one_way_bearings, cock_fire, reel_drive, reel, chain)")
+    ap.add_argument("--cache", default="", help="directory for the built page data (JSON), for --reuse")
+    ap.add_argument("--reuse", action="store_true", help="rewrite the pages from --cache only (template and app changes; no CAD)")
+    a = ap.parse_args(argv)
+    t0 = time.time()
+    three = open(os.path.join(WEB, "vendor", "three.min.js")).read()
+    orbit = open(os.path.join(WEB, "vendor", "OrbitControls.js")).read()
+    scripts = [three, orbit, viewer_core_patched(), APP_JS]
+    only = {s for s in a.only.split(",") if s}
+    os.makedirs(a.out, exist_ok=True)
+    if a.reuse:
+        metas = json.load(open(os.path.join(a.cache, "pages.json")))
+        for meta in metas:
+            if only and meta["name"] not in only:
+                continue
+            c = json.load(open(os.path.join(a.cache, meta["name"] + ".json")))
+            with open(os.path.join(a.out, meta["name"] + ".html"), "w") as fh:
+                fh.write(page_html(meta, c["data"], c["expl"], scripts))
+            print("  rewrote", meta["name"] + ".html")
+        write_index(a.out, metas, EXTRA_PICS)
+        return 0
+    P = load_params()
+    if getattr(P, "BUILD", "") != "D51":
+        print("warning: params BUILD is not D51 (set GRAPPSTAR_BUILD=D51)")
+    asm = Assembly.load(P)
+    print(f"assembly: {len(asm.parts)} parts, {len(asm.joints)} joints ({time.time() - t0:.0f} s)")
+    K = Kin(P, asm)
+    print(f"kinematics: lag {K.lag:.2f} deg, release at {K.release} deg (gear {K.th_rel}), travel at the cock stop "
+          f"{K.travel(K.gear(K.cock_stop)):.1f} of {K.stroke:.1f} mm")
+    pages, cache = [], {}
+    asm.line(K.state(0.0))                     # warm the launch line caches
+    for fn in PAGE_FUNCS:
+        page = fn(K)
+        pages.append(page)
+        if only and page["name"] not in only:
+            continue
+        ts = time.time()
+        data, expl = build_page(K, page, cache)
+        dst = os.path.join(a.out, page["name"] + ".html")
+        with open(dst, "w") as fh:
+            fh.write(page_html(page, data, expl, scripts))
+        if a.cache:
+            os.makedirs(a.cache, exist_ok=True)
+            with open(os.path.join(a.cache, page["name"] + ".json"), "w") as fh:
+                json.dump(dict(data=data, expl=expl), fh, separators=(",", ":"))
+        print(f"  {page['name']}.html {os.path.getsize(dst) / 1e6:.2f} MB, {len(data['parts'])} parts, "
+              f"{data['tracks']['n']} states ({time.time() - ts:.0f} s)")
+    write_index(a.out, pages, EXTRA_PICS)
+    if a.cache:
+        keys = ("name", "title", "heading", "lead", "desc", "info")
+        with open(os.path.join(a.cache, "pages.json"), "w") as fh:
+            json.dump([{k: p.get(k, "") for k in keys} for p in pages], fh)
+    print(f"index.html; done in {time.time() - t0:.0f} s")
+    return 0
+
+
+# ================================================================================================ page templates
+PAGE_CSS = r"""
+:root{--bg:#f5f6f8;--panel:#ffffff;--ink:#141a22;--muted:#556170;--line:#d8dde4;--scene:#eef1f4;--accent:#c2410c;
+--fwd:#15803d;--bwd:#1d4ed8;--off:#6b7280;--lab-bg:rgba(255,255,255,.94);--lab-ink:#111827;--lab-line:#334155;
+--lock:#15803d;--free:#6b7280;--out:#c2410c;--btn:#eef1f5;--btn-ink:#1f2937;--sk:#334155;--focus:#2563eb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1318;--panel:#171c23;--ink:#e6eaef;
+--muted:#9aa5b2;--line:#2b323c;--scene:#1a1f26;--accent:#fb923c;--fwd:#22c55e;--bwd:#60a5fa;--off:#9ca3af;
+--lab-bg:rgba(20,25,32,.92);--lab-ink:#f1f5f9;--lab-line:#cbd5e1;--lock:#22c55e;--free:#9ca3af;--out:#fb923c;
+--btn:#232a33;--btn-ink:#e5e7eb;--sk:#cbd5e1;--focus:#60a5fa}}
+:root[data-theme="dark"]{--bg:#0f1318;--panel:#171c23;--ink:#e6eaef;--muted:#9aa5b2;--line:#2b323c;--scene:#1a1f26;
+--accent:#fb923c;--fwd:#22c55e;--bwd:#60a5fa;--off:#9ca3af;--lab-bg:rgba(20,25,32,.92);--lab-ink:#f1f5f9;
+--lab-line:#cbd5e1;--lock:#22c55e;--free:#9ca3af;--out:#fb923c;--btn:#232a33;--btn-ink:#e5e7eb;--sk:#cbd5e1;--focus:#60a5fa}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+a{color:var(--focus)}
+.wrap{max-width:1280px;margin:0 auto;padding:14px 24px 40px}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:10px}
+header.top h1{font-size:24px;margin:0;line-height:1.25}
+header.top .back{font-size:14px;text-decoration:none}
+header.top p{margin:0;color:var(--muted);flex-basis:100%}
+.stage{position:relative;height:min(64vh,680px);min-height:380px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--scene)}
+#view{position:absolute;inset:0}
+#ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;background:var(--lab-bg);color:var(--lab-ink);border:1.5px solid var(--lab-line);border-radius:7px;
+padding:3px 9px 4px;font-size:15px;font-weight:650;line-height:1.2;white-space:nowrap;will-change:transform}
+.lab small{display:block;font-size:12.5px;font-weight:450;opacity:.85}
+.lab.red{border-color:#e11d48}.lab.blue{border-color:#2563eb}.lab.green{border-color:#16a34a}.lab.purple{border-color:#a21caf}
+.tag{position:absolute;left:0;top:0;font-size:13px;font-weight:800;letter-spacing:.06em;color:#fff;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.lock{background:var(--lock)}.tag.free{background:var(--free)}.tag.out{background:var(--out)}.tag.info{background:#7c3aed}
+.chip{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.04em;color:#fff;background:var(--off)}
+.chip.f{background:var(--fwd)}.chip.b{background:var(--bwd)}
+.hint{position:absolute;right:12px;bottom:10px;font-size:12.5px;color:var(--muted);background:var(--lab-bg);padding:2px 8px;border-radius:6px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.dir{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1.5px solid var(--line);background:var(--btn);color:var(--btn-ink);padding:8px 12px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.dir button{font-weight:800;letter-spacing:.03em;padding:12px 10px}
+.dir button.on.f{background:var(--fwd);border-color:var(--fwd);color:#fff}
+.dir button.on.b{background:var(--bwd);border-color:var(--bwd);color:#fff}
+.row{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.row input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+select{font:inherit;border-radius:8px;border:1.5px solid var(--line);background:var(--btn);color:var(--btn-ink);padding:6px 8px}
+.extra button{font-weight:650}
+.extra button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.opts{font-size:14px;color:var(--muted)}
+.what h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.what h3{font-size:19px;margin:0 0 6px}
+.what p{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.legend button{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 10px}
+.legend button.on{border-color:var(--ink)}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.info{margin-top:14px}
+.info h3{margin:0 0 6px;font-size:17px}
+.info svg{width:100%;max-width:420px;height:auto;display:block;margin:6px 0}
+.info svg text{font-size:12px;fill:var(--ink)}
+.info svg .sk{fill:none;stroke:var(--sk);stroke-width:2}
+.info svg .tt line,.info svg line.tt{stroke:var(--sk);stroke-width:2}
+.info svg .ro{fill:var(--accent);opacity:.85}
+.info svg .ar,.info svg .ar2{fill:none;stroke:var(--accent);stroke-width:3;marker-end:url(#none)}
+.info svg .ar2{stroke:var(--muted)}
+footer{margin-top:22px;font-size:13px;color:var(--muted)}
+@media (max-width:820px){.wrap{padding:12px 16px 32px}.panel{grid-template-columns:1fr}.stage{height:58vh;min-height:330px}
+header.top h1{font-size:20px}.lab{font-size:12.5px;padding:2px 6px 3px}.lab small{font-size:11px}.hint{display:none}
+.tag{font-size:11px}.chip{font-size:12px}}
+"""
+
+PAGE_TEMPLATE = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<style>""" + PAGE_CSS + r"""</style></head>
+<body><div class="wrap">
+<header class="top"><h1>__HEADING__</h1><a class="back" href="index.html">All mechanisms</a><p>__LEAD__</p></header>
+<section class="stage" aria-label="3D view">
+<div id="view"></div><svg id="ov" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><div id="labs"></div>
+<div class="chip" id="chip">MOTOR</div><div class="hint">Drag to turn, scroll or pinch to zoom</div>
+</section>
+<div class="panel">
+<section class="box controls">
+<div class="dir"><button id="dirF" class="f" aria-pressed="false">MOTOR FORWARD</button><button id="dirB" class="b" aria-pressed="false">MOTOR BACKWARD</button></div>
+<div class="row"><button id="play">Pause</button><input id="slider" type="range" min="0" max="1000" value="0" aria-label="Position in the motion">
+<select id="speed" aria-label="Speed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select></div>
+<div class="row extra" id="extra"></div>
+<div class="legend" id="legend"></div>
+<div class="row opts"><label><input type="checkbox" id="showLabels" checked> Labels</label><label><input type="checkbox" id="showArrows" checked> Arrows</label><button id="resetView">Reset view</button></div>
+</section>
+<section class="box what" aria-live="polite"><h2>What's happening</h2><h3 id="stepTitle"></h3><p id="stepText"></p>
+<div class="info">__INFO__</div></section>
+</div>
+<footer>GrappStar D51 base. Shapes and motions come from the D51 CAD and its kinematics; colours are chosen for clarity.</footer>
+</div>
+<!--LIBS-->
+</body></html>
+"""
+
+INDEX_TEMPLATE = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the Base Works</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#ffffff;--ink:#141a22;--muted:#556170;--line:#d8dde4;--accent:#c2410c;--focus:#2563eb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1318;--panel:#171c23;--ink:#e6eaef;--muted:#9aa5b2;--line:#2b323c;--accent:#fb923c;--focus:#60a5fa}}
+:root[data-theme="dark"]{--bg:#0f1318;--panel:#171c23;--ink:#e6eaef;--muted:#9aa5b2;--line:#2b323c;--accent:#fb923c;--focus:#60a5fa}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 24px 48px}
+h1{font-size:30px;margin:0 0 6px;line-height:1.2}
+.lead{color:var(--muted);margin:0 0 22px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{display:grid;grid-template-columns:auto 1fr;align-content:start;gap:2px 12px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card:hover,.card:focus-visible{border-color:var(--accent);outline:none}
+.num{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ct{font-weight:750;font-size:18px}
+.cd{color:var(--muted);font-size:15px}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 22px}
+.how p{margin:0 0 6px}.how p:last-child{margin:0}
+h2{font-size:20px;margin:30px 0 10px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{width:100%;height:auto;display:block;background:#f3f4f6}
+figcaption{padding:8px 12px;font-size:14px;color:var(--muted)}
+.next{border-left:5px solid var(--accent);background:var(--panel);border-radius:8px;padding:12px 16px;margin-top:26px}
+.next h2{margin:0 0 6px;font-size:18px}.next ul{margin:0;padding-left:20px}
+@media (max-width:640px){.wrap{padding:20px 16px 36px}h1{font-size:24px}.cards,.pics{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<h1>How the GrappStar base works</h1>
+<p class="lead">Six small interactive models of the D51 base station. Each one shows a single mechanism on its own,
+with labels on every part, arrows for the way each part moves, and a switch for the motor direction. Open them in
+order; the last one puts everything together.</p>
+<div class="how"><p><b>The big idea:</b> there is one motor. Run it <b>forward</b> and it cocks and fires the launcher.
+Run it <b>backward</b> and it winds the reel. Nothing shifts: two one-way bearings make the direction choose the job.</p>
+<p><b>Using a model:</b> drag to turn it, scroll or pinch to zoom, press MOTOR FORWARD or MOTOR BACKWARD, and read the
+"What's happening" box as it plays.</p></div>
+<div class="cards">__CARDS__</div>
+__PICS__
+<div class="next"><h2>Coming next (not in these models yet)</h2><ul>
+<li>A third spring over the dart, for about 6.4 m of range.</li>
+<li>A more compact base.</li>
+<li>A proposal to replace the bevel pair with one printable face gear, so the reel drive has 4 gears instead of 7.</li>
+</ul></div>
+</div></body></html>
+"""
+
+APP_JS = r"""
+CADV.boot(function () {
+  'use strict';
+  const D = window.CAD_DATA, X = window.EXPL, $ = s => document.querySelector(s);
+  const root = document.documentElement, T3 = THREE, V3 = T3.Vector3;
+  const cssv = n => getComputedStyle(root).getPropertyValue(n).trim();
+  const isDark = () => { const a = root.dataset.theme; return a ? a === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  if (X.line) window.LINE_STYLE = X.line;
+  const stage = $('#view');
+  const V = CADV.build(stage, D, { hd: true, bg: cssv('--scene') || '#eef1f4', dark: isDark() });
+  window.V = V;
+  const CAM = V.ctl.object, P = {}, JN = {};
+  V.list.forEach(r => { P[r.p.name] = r; });
+  V.joints.forEach(j => { JN[j.name] = j; });
+  // ---------------------------------------------------------------- colours, ghosts, cut
+  function setCol(r, hex) {
+    r.mat.color.set(hex).convertSRGBToLinear();
+    const c = new T3.Color(hex).convertSRGBToLinear(), h = c.getHSL({}); if (h.l < 0.22) c.setHSL(h.h, h.s, 0.22);
+    r.capMat.color.copy(c);
+  }
+  function setOp(r, op) {
+    const g = op < 0.999;
+    for (const m of [r.mat, r.capMat]) { m.transparent = g; m.opacity = op; m.needsUpdate = true; }
+    r.mat.depthWrite = !g; r.mesh.castShadow = !g;
+  }
+  for (const [n, c] of Object.entries(X.colors || {})) if (P[n]) setCol(P[n], c);
+  const ghostBase = {};
+  V.list.forEach(r => { ghostBase[r.p.name] = 1; });
+  for (const [n, op] of Object.entries(X.ghost || {})) if (P[n]) { ghostBase[n] = op; setOp(P[n], op); }
+  for (const n of (X.glow || [])) if (P[n]) { P[n].mat.emissive.copy(P[n].mat.color); P[n].mat.emissiveIntensity = 0.55; P[n].mat.depthTest = false; P[n].mesh.renderOrder = 5; }
+  if (X.clip) {
+    const nrm = new V3(...X.clip.normal).normalize(), pl = new T3.Plane(nrm, -nrm.dot(new V3(...X.clip.point)));
+    for (const n of X.clip.parts) {
+      const r = P[n]; if (!r) continue;
+      r.mat.clippingPlanes = [pl]; r.capMat.clippingPlanes = [pl]; r.mat.clipShadows = true;
+      r.mat.needsUpdate = true; r.capMat.needsUpdate = true; r.cap.visible = true;
+    }
+  }
+  V.setGround(!!X.ground);
+  if (V.showLine) V.showLine(!!X.line);
+  // ---------------------------------------------------------------- camera
+  function homeView() {
+    const c = X.cam || {};
+    const box = c.fit ? V.bbox(c.fit.filter(n => P[n])) : V.bbox();
+    V.view(c.az == null ? -55 : c.az, c.el == null ? 25 : c.el, c.margin || 0.85, box);
+    if (c.shift) { const g = V.camGet(); V.cam([g.t[0] + c.shift[0], g.t[1] + c.shift[1], g.t[2] + c.shift[2]]); }
+    dirty = true;
+  }
+  // ---------------------------------------------------------------- modes and time
+  const TT = D.tracks.t;
+  let mode = X.start || 'fwd', tm = 0, playing = true, speed = 1, hold = 0, dirty = true, showLab = true, showArr = true;
+  const M = () => X.modes[mode];
+  const t0Of = m => TT[m.range[0]];
+  const spanOf = m => TT[m.range[1]] - TT[m.range[0]];
+  function sOf(m, t) {
+    const a = m.range[0], b = m.range[1], tt = TT[a] + t;
+    if (tt <= TT[a]) return a; if (tt >= TT[b]) return b;
+    let lo = a, hi = b; while (hi - lo > 1) { const k = (lo + hi) >> 1; if (TT[k] <= tt) lo = k; else hi = k; }
+    return lo + (tt - TT[lo]) / Math.max(1e-9, TT[hi] - TT[lo]);
+  }
+  function jv(j, s) {
+    const a = j.vals; if (!a) return j.c;
+    const n = a.length; if (n === 1) return a[0];
+    s = Math.max(0, Math.min(n - 1, s)); const i = Math.min(n - 2, Math.floor(s)), f = s - i;
+    return a[i] + (a[i + 1] - a[i]) * f;
+  }
+  function rateOf(j, s, m) {
+    const s0 = Math.max(m.range[0], s - 0.6), s1 = Math.min(m.range[1], s + 0.6);
+    return s1 - s0 < 1e-6 ? 0 : (jv(j, s1) - jv(j, s0)) / (s1 - s0);
+  }
+  function stepAt(m, s) {
+    const rel = s - m.range[0] + 1e-6; let st = m.steps[0];
+    for (const x of m.steps) if (x.s <= rel) st = x; return st;
+  }
+  // ---------------------------------------------------------------- overlay
+  const svg = $('#ov'), labs = $('#labs'), NS = 'http://www.w3.org/2000/svg';
+  const SW = () => stage.clientWidth, SH = () => stage.clientHeight;
+  const kOff = () => Math.max(0.42, Math.min(1, SW() / 1150));
+  function proj(p) {
+    const v = (p.isVector3 ? p.clone() : new V3(p[0], p[1], p[2])).project(CAM);
+    return [(v.x + 1) / 2 * SW(), (1 - v.y) / 2 * SH(), v.z];
+  }
+  function anchorW(a) {
+    if (!a) return null;
+    if (a.world) return new V3(...a.world);
+    let w;
+    if (a.part) { const r = P[a.part]; if (!r || !r.mesh.visible) return null;
+      w = a.local ? new V3(...a.local).applyMatrix4(r.mesh.matrix) : V.bbox([a.part]).getCenter(new V3()); }
+    else if (a.parts) w = V.bbox(a.parts.filter(n => P[n])).getCenter(new V3());
+    if (w && a.off) w.add(new V3(...a.off));
+    return w;
+  }
+  const labEls = (X.labels || []).map(L => {
+    const d = document.createElement('div'); d.className = 'lab' + (L.c ? ' ' + L.c : '');
+    d.innerHTML = L.t + (L.sub ? '<small>' + L.sub + '</small>' : ''); labs.appendChild(d); return d;
+  });
+  const tagEls = (X.tags || []).map(() => { const d = document.createElement('div'); d.className = 'tag'; d.style.display = 'none'; labs.appendChild(d); return d; });
+  function el(tag, at) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; }
+  function pathD(pts) { return pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(''); }
+  function arrowPath(pts, col, w) {
+    if (pts.length < 2) return;
+    el('path', { d: pathD(pts), fill: 'none', stroke: '#ffffff', 'stroke-width': w + 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.85 });
+    el('path', { d: pathD(pts), fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const a = pts[pts.length - 1]; let b = pts[pts.length - 2];
+    for (let i = pts.length - 2; i >= 0; i--) { b = pts[i]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 6) break; }
+    const dx = a[0] - b[0], dy = a[1] - b[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, hs = 7 + w * 1.6;
+    const p1 = [a[0] - ux * hs + uy * hs * 0.62, a[1] - uy * hs - ux * hs * 0.62], p2 = [a[0] - ux * hs - uy * hs * 0.62, a[1] - uy * hs + ux * hs * 0.62];
+    const tip = [a[0] + ux * 3, a[1] + uy * 3];
+    el('path', { d: 'M' + tip.join(',') + 'L' + p1.join(',') + 'L' + p2.join(',') + 'Z', fill: col, stroke: '#ffffff', 'stroke-width': 1.5 });
+  }
+  function overlay(s) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    CAM.updateMatrixWorld();
+    const m = M(), st = stepAt(m, s), k = kOff(), W = SW(), H = SH();
+    // arrows
+    if (showArr) for (const A of (X.arrows || [])) {
+      if (A.modes && A.modes.indexOf(mode) < 0) continue;
+      const col = A.c || '#e11d48', wdt = A.w || 5;
+      if (A.kind === 'fixed') { arrowPath([proj(A.w0), proj(A.w1)], col, wdt); continue; }
+      const j = JN[A.joint]; if (!j) continue;
+      const rt = rateOf(j, s, m);
+      if (Math.abs(rt) < (A.kind === 'slide' ? 0.05 : 0.02)) continue;
+      const ax = j.axis.clone().transformDirection(j.world);
+      if (A.kind === 'slide') {
+        const c = anchorW(A.a); if (!c) continue;
+        if (A.off) c.add(new V3(...A.off));
+        const d = ax.multiplyScalar(Math.sign(rt) * (A.len || 60));
+        const p0 = proj(c), p1 = proj(c.clone().add(d)); if (p0[2] > 1 || p1[2] > 1) continue;
+        arrowPath([p0, p1], col, wdt); continue;
+      }
+      const piv = new V3().setFromMatrixPosition(j.world).addScaledVector(ax, A.along || 0);
+      let u = new V3(0, 1, 0).applyQuaternion(CAM.quaternion); u.addScaledVector(ax, -u.dot(ax));
+      if (u.lengthSq() < 1e-3) { u = new V3(1, 0, 0).applyQuaternion(CAM.quaternion); u.addScaledVector(ax, -u.dot(ax)); }
+      u.normalize(); const v = new V3().crossVectors(ax, u);
+      const sw = (A.sweep || 120) * Math.PI / 180, c0 = (A.a0 || 0) * Math.PI / 180, pts = [];
+      for (let i = 0; i <= 40; i++) {
+        const th = c0 - sw / 2 + sw * i / 40, p = piv.clone().addScaledVector(u, A.r * Math.cos(th)).addScaledVector(v, A.r * Math.sin(th));
+        const q = proj(p); if (q[2] > 1) { pts.length = 0; break; } pts.push(q);
+      }
+      if (rt < 0) pts.reverse();
+      arrowPath(pts, col, wdt);
+    }
+    // labels and tags: preferred spot = anchor + offset, then pushed apart so no two boxes overlap
+    const items = [], lc = cssv('--lab-line'), lbg = cssv('--lab-bg') || '#fff', narrow = W < 640;
+    (X.labels || []).forEach((L, i) => {
+      const d = labEls[i], w = (showLab && !(narrow && L.m)) ? anchorW(L.a) : null;
+      if (!w) { d.style.display = 'none'; return; }
+      const q = proj(w);
+      if (q[2] > 1 || q[0] < -40 || q[0] > W + 40 || q[1] < -40 || q[1] > H + 40) { d.style.display = 'none'; return; }
+      d.style.display = '';
+      items.push({ d, q, w: d.offsetWidth, h: d.offsetHeight, cx: q[0] + (L.d ? L.d[0] : 0) * k, cy: q[1] + (L.d ? L.d[1] : 0) * k, lab: true });
+    });
+    (X.tags || []).forEach((G, i) => {
+      const d = tagEls[i], txt = st.tags ? st.tags[G.id] : null, w = txt ? anchorW(G.a) : null;
+      if (!w) { d.style.display = 'none'; return; }
+      const q = proj(w); if (q[2] > 1) { d.style.display = 'none'; return; }
+      d.textContent = txt; d.className = 'tag ' + ({ LOCKED: 'lock', FREE: 'free', OUT: 'out', IN: 'free' }[txt] || 'info');
+      d.style.display = '';
+      items.push({ d, q, w: d.offsetWidth, h: d.offsetHeight, cx: q[0] + (G.d ? G.d[0] : 0) * k, cy: q[1] + (G.d ? G.d[1] : 0) * k });
+    });
+    for (const fx of [$('#chip'), $('.hint')]) if (fx && fx.offsetWidth)
+      items.push({ fixed: true, cx: fx.offsetLeft + fx.offsetWidth / 2, cy: fx.offsetTop + fx.offsetHeight / 2, w: fx.offsetWidth, h: fx.offsetHeight });
+    relax(items, W, H);
+    for (const it of items) {
+      if (it.fixed) continue;
+      it.d.style.transform = 'translate(' + (it.cx - it.w / 2).toFixed(1) + 'px,' + (it.cy - it.h / 2).toFixed(1) + 'px)';
+      if (!it.lab) continue;
+      const q = it.q, dx = q[0] - it.cx, dy = q[1] - it.cy;
+      if (Math.abs(dx) > it.w / 2 || Math.abs(dy) > it.h / 2) {
+        const kk = Math.min(dx ? (it.w / 2) / Math.abs(dx) : 1e9, dy ? (it.h / 2) / Math.abs(dy) : 1e9);
+        el('line', { x1: it.cx + dx * kk, y1: it.cy + dy * kk, x2: q[0], y2: q[1], stroke: lbg, 'stroke-width': 4, opacity: 0.7 });
+        el('line', { x1: it.cx + dx * kk, y1: it.cy + dy * kk, x2: q[0], y2: q[1], stroke: lc, 'stroke-width': 1.6 });
+      }
+      el('circle', { cx: q[0], cy: q[1], r: 4.5, fill: lbg, stroke: lc, 'stroke-width': 2 });
+    }
+  }
+  function relax(items, W, H) {
+    const pad = 6;
+    const lo = (it, ax) => ax ? it.h / 2 + 4 : it.w / 2 + 4, hi = (it, ax) => ax ? H - it.h / 2 - 4 : W - it.w / 2 - 4;
+    const key = ax => ax ? 'cy' : 'cx';
+    function shift(it, ax, d) {            // move it by d along ax inside the stage; returns the part of d that was done
+      if (it.fixed || !d) return 0;
+      const k = key(ax), v = Math.max(lo(it, ax), Math.min(hi(it, ax), it[k] + d)), done = v - it[k]; it[k] = v; return done;
+    }
+    function push(a, b, ax, sg, need) {    // a goes -sg, b goes +sg; returns what is still missing
+      let wa = a.fixed ? 0 : b.fixed ? 1 : 0.5;
+      let da = -shift(a, ax, -sg * need * wa) * sg, db = shift(b, ax, sg * (need - da)) * sg;
+      const rest = need - da - db;
+      if (rest > 0.5) da += -shift(a, ax, -sg * rest) * sg;
+      return need - da - db;
+    }
+    items.forEach(it => { if (!it.fixed) { it.cx = Math.max(lo(it, 0), Math.min(hi(it, 0), it.cx)); it.cy = Math.max(lo(it, 1), Math.min(hi(it, 1), it.cy)); } });
+    for (let n = 0; n < 90; n++) {
+      let moved = false;
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j]; if (a.fixed && b.fixed) continue;
+        const ox = (a.w + b.w) / 2 + pad - Math.abs(a.cx - b.cx), oy = (a.h + b.h) / 2 + pad - Math.abs(a.cy - b.cy);
+        if (ox <= 0 || oy <= 0) continue;
+        moved = true;
+        const sy = a.cy <= b.cy ? 1 : -1, sx = a.cx <= b.cx ? 1 : -1;
+        if (oy <= ox * 1.6) { if (push(a, b, 1, sy, oy) > 0.5 && push(a, b, 1, -sy, (a.h + b.h) / 2 + pad - Math.abs(a.cy - b.cy)) > 0.5) push(a, b, 0, sx, ox); }
+        else if (push(a, b, 0, sx, ox) > 0.5) push(a, b, 1, sy, oy);
+      }
+      if (!moved) break;
+    }
+  }
+  // ---------------------------------------------------------------- panel
+  let lastStep = null;
+  function panel(s) {
+    const m = M(), st = stepAt(m, s);
+    if (st !== lastStep) {
+      lastStep = st;
+      $('#stepTitle').textContent = st.title; $('#stepText').textContent = st.text;
+      const chip = $('#chip');
+      chip.textContent = st.dir > 0 ? 'MOTOR FORWARD' : st.dir < 0 ? 'MOTOR BACKWARD' : 'MOTOR OFF';
+      chip.className = 'chip' + (st.dir > 0 ? ' f' : st.dir < 0 ? ' b' : '');
+    }
+    const span = spanOf(m);
+    $('#slider').value = span > 0 ? Math.round(1000 * tm / span) : 0;
+  }
+  function syncButtons() {
+    $('#dirF').classList.toggle('on', mode === 'fwd'); $('#dirB').classList.toggle('on', mode === 'bwd');
+    $('#dirF').setAttribute('aria-pressed', mode === 'fwd'); $('#dirB').setAttribute('aria-pressed', mode === 'bwd');
+    document.querySelectorAll('#extra button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+    $('#play').textContent = playing ? 'Pause' : 'Play';
+  }
+  function setMode(k) { if (!X.modes[k]) return; mode = k; tm = 0; hold = 0; playing = true; lastStep = null; syncButtons(); dirty = true; }
+  $('#dirF').onclick = () => setMode('fwd');
+  $('#dirB').onclick = () => setMode('bwd');
+  $('#play').onclick = () => { if (!playing && tm >= spanOf(M()) - 1e-6) tm = 0; playing = !playing; hold = 0; syncButtons(); };
+  $('#speed').onchange = e => { speed = +e.target.value; };
+  $('#slider').oninput = e => { playing = false; tm = spanOf(M()) * (+e.target.value) / 1000; syncButtons(); dirty = true; };
+  $('#showLabels').onchange = e => { showLab = e.target.checked; dirty = true; };
+  $('#showArrows').onchange = e => { showArr = e.target.checked; dirty = true; };
+  $('#resetView').onclick = homeView;
+  for (const B of (X.buttons || [])) {
+    const b = document.createElement('button'); b.textContent = B.label; b.dataset.mode = B.mode; b.onclick = () => setMode(B.mode); $('#extra').appendChild(b);
+  }
+  if (!(X.buttons || []).length) $('#extra').style.display = 'none';
+  // legend: click a mechanism to show it alone (the rest faint), click again for all
+  let solo = null;
+  if ((X.legend || []).length) {
+    for (const G of X.legend) {
+      const b = document.createElement('button'); b.innerHTML = '<span class="sw" style="background:' + G.color + '"></span>' + G.label;
+      b.onclick = () => { solo = solo === G.key ? null : G.key;
+        document.querySelectorAll('#legend button').forEach(x => x.classList.toggle('on', solo && x === b));
+        V.list.forEach(r => setOp(r, !solo || X.mech[r.p.name] === solo ? ghostBase[r.p.name] : 0.08)); dirty = true; };
+      $('#legend').appendChild(b);
+    }
+  } else $('#legend').style.display = 'none';
+  CAM.addEventListener && V.ctl.addEventListener('change', () => { dirty = true; });
+  window.addEventListener('resize', () => { dirty = true; });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { V.setTheme(isDark(), cssv('--scene')); dirty = true; });
+  // ---------------------------------------------------------------- loop
+  let last = performance.now();
+  function draw() {
+    const m = M(), s = sOf(m, tm);
+    V.sample(s); V.render(); overlay(s); panel(s);
+  }
+  function tick(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (playing) {
+      const span = spanOf(M());
+      if (tm >= span) { hold += dt; if (hold > 1.4) { hold = 0; if (M().loop !== false) tm = 0; else { playing = false; syncButtons(); } } }
+      else tm = Math.min(span, tm + dt * speed);
+      dirty = true;
+    }
+    if (dirty) { dirty = false; draw(); }
+    requestAnimationFrame(tick);
+  }
+  homeView(); syncButtons(); draw();
+  window.EXPLAINER = {
+    mode: k => { setMode(k); playing = false; syncButtons(); draw(); },
+    seek: f => { playing = false; tm = spanOf(M()) * f; syncButtons(); draw(); },
+    play: () => { playing = true; syncButtons(); }, pause: () => { playing = false; syncButtons(); },
+    state: () => ({ mode, tm, span: spanOf(M()) }), redraw: draw,
+  };
+  window.READY = true;
+  requestAnimationFrame(tick);
+});
+"""
+
+
+if __name__ == "__main__":
+    sys.exit(main())

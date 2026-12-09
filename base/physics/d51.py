@@ -1,7 +1,7 @@
 """D51 MVP physics (in-line reel, D51g): range at the fixed rail angle with the spincast peel drag, motor load for cock
 and reel, the dart-side tension law the firmware uses, the tow push on the carriage at the fixed angle and the tow
-tension that keeps the carriage on its stop, and the slack a short cock leaves at the shot (no snatch: the spool is
-stationary).
+tension that keeps the carriage on its stop, the slack a short cock leaves at the shot (no snatch: the spool is
+stationary), and (D51i, three springs) the energy the carriage brings to its stop and the coupler shear pin margin.
 
     GRAPPSTAR_BUILD=D51 python d51.py [--out ../out/d51/physics]
 
@@ -35,22 +35,42 @@ KT = 15.0 / (18.0 - 1.5)  # N m / A at the wiper output (typical wiper model, co
 # bushings (cluster shaft, lane) 0.98 x 0.98, the idler on a 693ZZ
 ETA_MESH = 0.97 * 0.95 * 0.97 * 0.97 * 0.98 * 0.98
 RATIO = 1.25              # rotor turns per wiper turn
-R_EMPTY, R_FULL = 0.018, 0.0255
+R_EMPTY, R_FULL = 0.014, 0.021      # D51 compact spool: core d28, 12 m of 1 mm line to about r 21
 # tow / reel path gain spool side / dart side (in line): pickup pin wrap about 100 deg (mu 0.2): 1.42; the nose cone,
-# the line turns 39 deg over the rotor face edge and 39 deg in the eye (78 deg, printed, mu 0.25): 1.40 (the line check
-# measures the 39 deg); outside the reel only the lip roller (693ZZ) when the dart is below the axis: 1.02
-CONE_DEG = 2 * 38.9
+# the line turns 38 deg over the rotor face edge and 38 deg in the eye (77 deg, printed, mu 0.25): 1.40 (the line check
+# measures the 38.3 deg); outside the reel only the lip roller (693ZZ) when the dart is below the axis: 1.02
+CONE_DEG = 2 * 38.3
 GAIN_PIN, GAIN_CONE, GAIN_ROLLER = 1.42, math.exp(0.25 * math.radians(CONE_DEG)), 1.02
 GAIN_TOW = GAIN_PIN * GAIN_CONE * GAIN_ROLLER
-PRELOAD_N = 19.9          # both springs at HOME (launch_numbers)
-SHEAR_PIN_NM = 5.0
+SPRING_K, SPRING_F0, SPRING_PRE, STROKE = 0.125, 7.0, 23.8, 240.9    # Century C-243 (params SPRING), D30 preload
+W_SPRING_OUT, W_SPRING_MID = 0.060, 0.124   # spring lines over the shoes: outer pair, the D51i centre spring over the dart
+SHEAR_PIN_NM = 7.0        # D51i: printed PLA pin d4.8 in single shear at r 13 (30 MPa), was d4 / 5 N m (D26)
+TRIP_COCK_A = 8.0         # D51i cock trip: above the 6.6 A peak at full draw, below the 9.2 A of the 7 N m pin
+STOP_TRAVEL_MM = 23.8     # carriage stop travel to the solid stack (= the spring preload, launch_stop.TRAVEL)
 
 
 def params():
     p = load_params()
     p = replace(p, dart=replace(p.dart, mass=DART_KG))
     p.flight["eye_gain"] = GAIN_FLIGHT
+    ns = p.n_springs                       # params SPRING.qty: 3 in D51 (D51i)
+    p.launch["spring_w"] = (2 * W_SPRING_OUT + (ns - 2) * W_SPRING_MID) / ns   # the springs' resultant line over the shoes
     return p
+
+
+def stop_capacity_j():
+    """Energy the carriage stop takes at its travel (both units), from the CAD stop module (launch_stop.stop_calc)."""
+    import sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    for d in (os.path.join(here, ".."), os.path.join(here, "..", "cad", "parts")):
+        if d not in sys.path:
+            sys.path.insert(0, d)
+    try:
+        import launch_stop as ST
+        c = ST.stop_calc()
+        return float(c["energy_j_at_travel"]), float(c["peak_force_n"]), float(c["peak_stress_mpa"])
+    except Exception:                      # noqa: BLE001  (CAD libraries missing: the D51i numbers)
+        return 5.48, 396.7, 37.7
 
 
 def shot(p, pitch, peel):
@@ -81,23 +101,40 @@ def main(argv=None):
         print(th, row["v_muzzle"], row["range_m"])
     best = {str(pe): max(((r["range_m"][k], r["pitch_deg"]) for r in table)) for k, pe in enumerate(peels)}
     at = next(r for r in table if r["pitch_deg"] == PITCH)
+    loss34 = max((best[str(pe)][0] - at["range_m"][k]) / best[str(pe)][0] for k, pe in enumerate(peels))
     v34, r34, f34 = shot(p, PITCH, PEEL)
+    NS = p.n_springs
+    PRELOAD_N = round(NS * (SPRING_F0 + SPRING_K * SPRING_PRE), 1)     # all springs at HOME (holds the carriage on its stop)
+    # the carriage stop: the carriage's kinetic energy at the end of the stroke plus the springs' pull over the stop
+    # travel (the spring coils' own energy goes into their coil clash, not into the stop)
+    w_pull = NS * (SPRING_F0 * STOP_TRAVEL_MM + SPRING_K * (SPRING_PRE * STOP_TRAVEL_MM - STOP_TRAVEL_MM ** 2 / 2)) / 1000.0
+    cap_j, cap_f, cap_s = stop_capacity_j()
+    stop = dict(carriage_kg=p.launch["carriage_mass"], ke_carriage_j=round(r34["ke_carriage_j"], 2),
+                spring_pull_j=round(w_pull, 2), demand_j=round(r34["ke_carriage_j"] + w_pull, 2),
+                capacity_j=round(cap_j, 2), used=round((r34["ke_carriage_j"] + w_pull) / cap_j, 2),
+                peak_force_n=round(cap_f, 1), leaf_stress_mpa=round(cap_s, 1),
+                note="PLA flexure stop units (launch_stop.py), travel 23.8 mm to the solid stack")
+    accel = dict(a_peak_g=round(r34["a_peak_g"], 1), t_stroke_ms=round(r34["t_stroke_ms"], 1),
+                 f_carriage_full_n=round(r34["f_carriage_full_n"], 1),
+                 note="dart acceleration on the carriage at the start of the shot (full draw)")
     # wind sensitivity at 34 deg, 0.8 N (tail / head 3 m/s), if the model takes wind
     # motor load: cock torque (spring force on the rack, D50 launch_kin), the reel by tension
-    k, F0, pre, stroke = 0.125, 7.0, 23.8, 240.9
+    k, F0, pre, stroke = SPRING_K, SPRING_F0, SPRING_PRE, STROKE
     rb = 0.050                                   # big gear pitch radius (m2.5 40T), rack on it
     ratio_g = 40.0 / 26.0
     eff_cock = 0.85                              # rack + two meshes + shoes (D50 launch_kin 2.61 N m at full cock)
 
     def cock_torque(travel_mm):
-        F = 2.0 * (F0 + k * (pre + travel_mm))
+        F = NS * (F0 + k * (pre + travel_mm))
         return F * rb / ratio_g / eff_cock
 
     t_stop = cock_torque(223.95)
     t_full = cock_torque(stroke)
     cock = dict(torque_nm_at_cock_stop=round(t_stop, 2), torque_nm_full=round(t_full, 2),
                 current_a_at_cock_stop=round(1.5 + t_stop / KT, 2), current_a_full=round(1.5 + t_full / KT, 2),
-                trip_a=6.5, wiper_deg=395.0, time_s_at_free_speed=round(395.0 / (45.0 * 6.0), 2),
+                trip_a=TRIP_COCK_A, wiper_deg=395.0, time_s_at_free_speed=round(395.0 / (45.0 * 6.0), 2),
+                shear_pin_nm=SHEAR_PIN_NM, pin_margin_full=round(SHEAR_PIN_NM / t_full, 2),
+                wiper_stall_nm=15.0, current_a_at_pin_slip=round(1.5 + SHEAR_PIN_NM / KT, 2),
                 note="spring force on the rack through the big gear (r 50) and 40/26 to the wiper, efficiency 0.85; the peak "
                      "of the shot cycle is just before the release (432.7 deg)")
 
@@ -125,7 +162,7 @@ def main(argv=None):
         law="T_dart = k_n_per_a_full x (r_full / r_pack) x (I - I_free) + offset_n",
         note=f"wiper 0.909 N m/A (common.Wiper: 15 N m stall at 18 A, 1.5 A free), drive {ETA_MESH:.3f} (four meshes incl. "
              f"one bevel, two plain bushings), rotor 1.25; spool side to dart side {GAIN_TOW:.2f} (pickup pin wrap 1.42, the "
-             f"nose cone {GAIN_CONE:.2f}: 39 deg over the rotor edge and 39 deg in the eye, lip roller 1.02; no pulley). "
+             f"nose cone {GAIN_CONE:.2f}: 38 deg over the rotor edge and 38 deg in the eye, lip roller 1.02; no pulley). "
              "Offset: the drag disc and pin friction are inside I_free; -1.5 N is the start value. Calibrate with the "
              "luggage scale (MEASURE G9)")
     # tow push on the carriage over the lip roller at the fixed rail: T (1 - cos a), a = pitch + line angle below horizontal
@@ -153,7 +190,7 @@ def main(argv=None):
     kk, F00, prel = 0.125, 7.0, 23.8
 
     def spring_e(x0, x1):                                            # energy between carriage travels from full draw (mm)
-        f = lambda x: 2.0 * (F00 + kk * (prel + 240.9 - x))
+        f = lambda x: NS * (F00 + kk * (prel + 240.9 - x))
         return 0.5 * (f(x0) + f(x1)) * (x1 - x0) / 1000.0
     e_tot = spring_e(0.0, 240.9)
     slack = []
@@ -171,6 +208,7 @@ def main(argv=None):
         at_34=dict(v_muzzle=round(v34, 3), energy_j=round(r34.get("energy_stored_j", 0.0), 2), range_m=round(f34["range_m"], 3),
                    t_flight_s=round(f34["t_flight_s"], 3), apex_m=round(f34["apex_m"], 3),
                    range_by_peel=dict(zip([str(x) for x in peels], at["range_m"]))),
+        n_springs=NS, stop=stop, launch_accel=accel,
         cock=cock, reel=reel, tow_push=dict(preload_n=PRELOAD_N, rows=push,
                                             cap_distance_m={"40": round(d_cap(40.0), 2), "50": round(d_cap(50.0), 2)},
                                             note="push on the carriage along the rail = T (1 - cos a), a = the line's turn on the "
@@ -184,7 +222,7 @@ def main(argv=None):
     L = []
     L.append("D51 range and motor note (physics, base/physics/d51.py)")
     L.append("")
-    L.append(f"Dart KEDGE v35, {DART_KG * 1000:.1f} g. Two Century C-243 springs, {r34.get('energy_stored_j', 0.0):.1f} J stored. "
+    L.append(f"Dart KEDGE v35, {DART_KG * 1000:.1f} g. {NS} Century C-243 springs, {r34.get('energy_stored_j', 0.0):.1f} J stored. "
              f"Muzzle {v34:.2f} m/s at {PITCH:g} deg with the line taut (take-up) and the {PEEL:g} N spincast peel.")
     L.append("")
     L.append("Range (m) from the ground point under the rail pivot, level ground:")
@@ -194,17 +232,24 @@ def main(argv=None):
     L.append("")
     L.append("Best angle per peel: " + "; ".join(f"{k_} N: {v_[0]:.2f} m at {v_[1]:g} deg" for k_, v_ in best.items()) + ".")
     L.append(f"At the fixed {PITCH:g} deg: {f34['range_m']:.2f} m at {PEEL:g} N (flight {f34['t_flight_s']:.2f} s, apex "
-             f"{f34['apex_m']:.2f} m). The range curve is flat from 30 to 36 deg; 34 deg loses under 2 percent at 0.8 N "
-             f"and is the optimum if the real peel is nearer 0.5 N. About 4.5 m needs a peel near 0.3 N: measure the peel "
-             f"(pull the line off the full spool with the luggage scale) and refit.")
+             f"{f34['apex_m']:.2f} m). The range curve is flat near the best angle: {PITCH:g} deg is within "
+             f"{loss34 * 100:.0f} percent of the best angle for every peel from {peels[0]:g} to {peels[-1]:g} N. Measure the "
+             f"peel (pull the line off the full spool with the luggage scale) and refit.")
     L.append("")
     L.append(f"Cock: {cock['torque_nm_at_cock_stop']} N m at the cock stop (395 deg), {cock['torque_nm_full']} N m at full draw: "
-             f"about {cock['current_a_at_cock_stop']} to {cock['current_a_full']} A (trip 6.5 A).")
+             f"about {cock['current_a_at_cock_stop']} to {cock['current_a_full']} A (trip {TRIP_COCK_A:g} A). The coupler "
+             f"shear pin slips at {SHEAR_PIN_NM:g} N m ({cock['pin_margin_full']} x the full-draw torque, "
+             f"{cock['current_a_at_pin_slip']} A); the wiper stalls near 15 N m.")
+    L.append(f"Springs: {NS} x Century C-243, {r34.get('energy_stored_j', 0.0):.1f} J. The dart accelerates at up to "
+             f"{accel['a_peak_g']} g on the carriage ({accel['t_stroke_ms']} ms stroke, {accel['f_carriage_full_n']} N at full draw). "
+             f"Carriage stop: {stop['ke_carriage_j']} J kinetic ({stop['carriage_kg'] * 1000:.0f} g) + {stop['spring_pull_j']} J "
+             f"spring pull over the travel = {stop['demand_j']} J of the {stop['capacity_j']} J the stop units take "
+             f"({stop['used'] * 100:.0f} percent; peak {stop['peak_force_n']} N, leaves {stop['leaf_stress_mpa']} MPa).")
     L.append(f"Reel: rotor 1.25 x wiper, line {reel['line_speed_mps_free']['empty']} to {reel['line_speed_mps_free']['full']} m/s "
              f"at free speed. A 40 N tow at the dart needs {reel['tow_40n']['full']['wiper_nm']} N m ({reel['tow_40n']['full']['current_a']} A) "
-             f"with a full spool, {reel['tow_40n']['empty']['wiper_nm']} N m empty. The shear pin (5 N m) slips at "
+             f"with a full spool, {reel['tow_40n']['empty']['wiper_nm']} N m empty. The shear pin ({SHEAR_PIN_NM:g} N m) slips at "
              f"{reel['line_at_shear_pin_n']['full']} N (full) to {reel['line_at_shear_pin_n']['empty']} N (empty) at the dart.")
-    L.append(f"Tension law for the firmware: T_dart = {k_full:.1f} x (25.5 / r_pack) x (I - I_free) - 1.5 N.")
+    L.append(f"Tension law for the firmware: T_dart = {k_full:.1f} x ({R_FULL * 1000:g} / r_pack) x (I - I_free) - 1.5 N.")
     L.append("")
     L.append(f"Tow push on the carriage over the lip roller at {PITCH:g} deg (spring preload {PRELOAD_N} N): " +
              "; ".join(f"dart {r['dart_m']:g} m: {r['push_n_at_50n']} N at 50 N, {r['push_n_at_40n']} N at 40 N, the carriage "

@@ -107,7 +107,9 @@ def G(P=None):
     g = dict(GEOM)
     g["d51"] = getattr(P, "BUILD", "") == "D51"
     if g["d51"]:
-        g["hex_s"] = (GEOM["hex_s"][0], 110.5)      # D51: the hex runs on through the drive ring (y 100.5..111)
+        g["hex_s"] = (GEOM["hex_s"][0], 110.5)      # D51: the hex runs on through the sleeve's hex ring (y 100.5..111)
+        g["spig_end"], g["cap_s"] = 188.3, (185.0, 191.5)    # D51 compact: sleeve to y 182, end cap 10 mm further in
+        g["shear_d"] = 4.8                                    # D51i: three springs cock at 4.6 N m: pin d4.8, about 7 N m
     d = getattr(P, "DRUM", None) if P is not None else None
     if isinstance(d, dict):
         if isinstance(d.get("geom"), dict):
@@ -379,7 +381,8 @@ def idx_band_poly(g):
 
 
 def shear_pin(g):
-    """D8 torque limiter: PLA pin d4 in single shear at r 13 (about 5 N m at 30 MPa). Print lying (spares x 5)."""
+    """D8 torque limiter: PLA pin d4 in single shear at r 13 (about 5 N m at 30 MPa; D51i: d4.8, about 7 N m). Print
+    lying (spares x 5)."""
     r = g["hub_od"] / 2
     pin = cyl(g["shear_d"] / 2 - 0.02, r - 3.9, g["cpl_od"] / 2 + 0.01, seg=32)
     head = cyl(g["shear_d"] / 2 + 0.5, g["cpl_od"] / 2, g["cpl_od"] / 2 + 1.2, seg=32)
@@ -1030,12 +1033,13 @@ def parts(P):
 
     add("drum_coupler_hub", coupler_hub(g, P), "PPA-CF", "drum_main", color="ppa",
         notes="Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole")
+    tq = 30.0 * math.pi * (g["shear_d"] / 2) ** 2 * 13.0 / 1000.0          # PLA 30 MPa in single shear at r 13
     add("drum_coupler", coupler(g, P), "PPA-CF", "drum_main", color="ppa",
-        notes="Coupler: 5 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring")
+        notes=f"Coupler: {tq:.0f} N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring")
     add("drum_shear_pin", shear_pin(g), "PLA", "drum_main", R=tf.Ry(180), color="sw", qty=6,
-        infill=1.0, notes="Torque limiter shear pin d4 (about 5 N m), prints lying; print 6, 5 are spares")
+        infill=1.0, notes=f"Torque limiter shear pin d{g['shear_d']:g} (about {tq:.0f} N m), prints lying; print 6, 5 are spares")
     add("drum_shaft", main_shaft(g), "PPA-CF", "drum_main", R=tf.Rx(90) @ tf.Ry(90), color="ppa",
-        infill=1.0, notes=("Main shaft: hex 22 AF through the D51 drive ring, d12 spigot through the launch sleeve, end cap; "
+        infill=1.0, notes=("Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; "
                            "prints on a hex flat (support under the spigot)") if g.get("d51") else
         "Main shaft: hex 22 AF, d12 spigot through the launch sleeve and on to the hand crank (show build); prints on a hex flat (support under the spigot)")
     add("drum_reel_washer", reel_washer(g), "PPA-CF", "drum_main", color="ppa",

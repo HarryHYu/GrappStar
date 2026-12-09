@@ -1,16 +1,10 @@
 # 3. Parts
 
-Everything below is already in hand except one 608 bearing. Section 14 group C lists the items to confirm by looking
-in the box.
+Everything below is already in hand: nothing to buy. Section 14 group C lists the items to confirm by looking in
+the box. The compact reel (decision D51h) runs its stub in plain printed bushings, so the 608 bearing of the first
+D51 reel is not needed any more.
 
-## The only purchase: one 608 bearing
-
-- Search: "608ZZ bearing 8x22x7" (or "608-2RS", sealed). Skateboard bearings are 608s and fine. Buy a few: the
-  coupons borrow one for testing.
-- Specs: 8 mm bore, 22 mm outside, 7 mm wide.
-- Use: the D51 base uses one, on the reel stub in the reel frame plate.
-
-Not a purchase: a second pair of launch springs. The drive train is not rated for four springs (decision D38).
+Three launch springs, all the same Century C-243 (decision D51i). The drive train is not rated for four (D38).
 
 ## Base station and rover
 
@@ -21,10 +15,9 @@ Not a purchase: a second pair of launch springs. The drive train is not rated fo
 | ESP32-S3 DevKitC-1 | 1 | Base brain, USB to the Jetson |
 | CSK20PP one-way bearings (20 x 47 x 14) | 2 | #1 in the drive gear (cock and fire), #2 the big gear backstop |
 | 693ZZ bearings (3 x 8 x 4) | 2 | Lip roller on the carriage, the reel idler (the dart uses 5 F693ZZ; count what is left, section 14 C20) |
-| 608 bearing | 1 | The purchase: the reel stub |
-| Century 16 x 165.1 x 1.4 mm extension springs | 2 | Launch springs (Bunnings 0487961). Measure them (section 14 B) |
-| 8 mm steel rod | about 230 mm | 2 spring anchor pins, 2 yoke pegs (20 long), the reel stub (61 long) and the cluster shaft (33 long), each shaft with two 0.5 mm flats filed |
-| Dyneema braid 150 lb, 1 mm | 20 m | Tether |
+| Century 16 x 165.1 x 1.4 mm extension springs | 3 | Launch springs (Bunnings 0487961): two beside the rail, one on the centreline over the dart. Measure them (section 14 B) |
+| 8 mm steel rod | about 190 mm | 2 spring anchor pins (45 long), the spring bridge pin (14 long), the reel stub (49 long) and the cluster shaft (33 long), each shaft with two 0.5 mm flats filed (the yoke pegs are printed) |
+| Dyneema braid 150 lb, 1 mm | 12 m | Tether (the rover winches about 4 m) |
 | 3S LiPo 5200 mAh (Zeee), iMax B6 charger | 1 | Rover battery |
 | XT60 lead #1 (10 A fuse), lead #2 (20 A fuse), spare XT60s, fuse holder | | Lead #2 feeds the wiper; build the Y harness from spares |
 | Barrel plug lead 5.5 x 2.5 mm | 1 | Jetson from the LiPo |

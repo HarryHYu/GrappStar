@@ -11,7 +11,8 @@ Three parts:
 - **Base station, D51 MVP** (on the rover; `base/spec/D51.md`). ONE 12 V wiper motor drives everything and nothing
   shifts: the motor's direction picks the job.
   - FORWARD: a one-way bearing (sprag #1) in the drive gear turns the big gear, whose rack draws the spring carriage
-    back 241 mm. The firmware stops at the cock stop (COCKED). Running on, the big gear lets go of the rack (the shot)
+    back 241 mm against three launch springs (two beside the rail, the third on the centreline just over the dart,
+    decision D51i). The firmware stops at the cock stop (COCKED). Running on, the big gear lets go of the rack (the shot)
     and turns on to its rest.
   - BACKWARD: sprag #1 freewheels and a second one-way bearing (the backstop in the big gear hub) holds the big gear,
     so a cocked carriage stays cocked. The spincast reel winds the line in.
@@ -21,10 +22,11 @@ Three parts:
     stands out and lays the line on the spool; every forward run pulls it in, so at the shot the line peels off the
     front of the spool with about 0.8 N of drag. One bevel pair and a shaft beside the rail turn the drive round the
     corner to the reel; the line itself never turns a corner.
-  - The rail is fixed at 34 degrees by one strut. Range about 4.3 m (physics, below).
+  - The rail is fixed at 34 degrees by the end block (one plate that also carries the launch sleeve's outer end).
+    Range about 6.4 m (physics, below).
   - Stopped: the self-locking worm of the wiper holds the cock and the tow. There is no de-cock: a cocked launcher
     is emptied only by firing it with the tether tied on.
-  - Protection: current trips in the firmware and a printed torque limiter (about 5 N m) in the wiper coupler.
+  - Protection: current trips in the firmware and a printed torque limiter (about 7 N m) in the wiper coupler.
   - Brain: an ESP32-S3 DevKitC on USB from the Jetson, a BTS7960 for the wiper, and three printed contact switches
     (an M3 screw head touching an M3 nut): SW_HOME (carriage home), SW_SEATED (dart in the carriage) and SW_INDEX (a
     6-bump cam on the coupler: the wiper angle).
@@ -35,8 +37,8 @@ Three parts:
 How they talk: the Jetson talks to the base over USB serial (JSON lines, `firmware/base/PROTOCOL.md`) and to the dart
 over WiFi (HTTP at 192.168.4.1, `firmware/dart/API.md`). Video is analog 5.8 GHz into the USB capture.
 
-A mission (D51): `cock` (the carriage is drawn to the cock stop, then the take-up winds in the slack the draw made,
-READY); `arm` and `fire` on your confirmation (the shot, then the big gear resets); the dart flies, lands and
+A mission (D51): `cock` (the carriage is drawn back in 16 steps of 25 wiper deg, each followed by a short take-up
+that winds in the slack that step made, so the line is never more than 14 mm loose; READY at the cock stop); `arm` and `fire` on your confirmation (the shot, then the big gear resets); the dart flies, lands and
 anchors; `tow` winds the line to the tension limit (40 N default, 50 N cap) and the worm holds it; the dart lets go;
 `retrieve` reels it in and pulls it tail first up the rail into the carriage until SW_SEATED; `cock` again.
 
@@ -52,7 +54,7 @@ The bench peel test (section 14) refits it; the full note is in section 12.
 1. Measure the wiper motor shaft, mount and housing (section 14, group A), the springs (group B), and the parts in
    group H. Put the numbers in `base/spec/params.py` and re-run the D51 base pipeline and the physics (section 14,
    "After you measure"). The base parts that touch the motor depend on them.
-2. Confirm the parts box (section 14, group C). The only purchase is one 608 bearing.
+2. Confirm the parts box (section 14, group C). Nothing to buy: the compact reel (D51h) no longer needs the 608.
 3. Print the base fit coupon and the parts of the risk coupon plates that D51 still uses, and test them (section 4,
    test stage 0). The dart plates (section 4) do not wait for the base coupons or the measurements.
 4. Flash the dart and build it (sections 6 and 8, and the dart run sheet: print it separately).

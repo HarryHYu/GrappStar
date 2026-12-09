@@ -345,8 +345,12 @@ def motor_support_v1(P, C, info, mo):
     lip_back = yr + s * MOT.LIP_T                        # y of the lip's back face (-16)
     bz0, bz1 = mz + sp["bridge_z"][0], mz + sp["bridge_z"][1]
     bridge = prim.box(lx0, lx1, ly1, min(lip_back, yr) - 2.0, bz0, bz1)          # behind the lip, y -30..-18
-    xc0 = mx + MOT.LIP_R + 2.0                                                   # connector beyond the lip radius
-    conn = prim.box(xc0, mx + sp["plate_x"][1], ly1, yr + 0.01, bz0, bz1)
+    neg = sp["leg_x"][1] < 0.0                          # D51: leg on the plate's -x side (the bay is under the rail rear)
+    if neg:
+        conn = prim.box(mx + sp["plate_x"][0], mx - MOT.LIP_R - 2.0, ly1, yr + 0.01, bz0, bz1)
+    else:
+        xc0 = mx + MOT.LIP_R + 2.0                                               # connector beyond the lip radius
+        conn = prim.box(xc0, mx + sp["plate_x"][1], ly1, yr + 0.01, bz0, bz1)
     plate = prim.union([plate, bridge, conn])
     cuts = [prim.cylY(MOT.PUCK_R + 0.25, y0 - 1, y1 + 1, mx, mz)]
     for i in range(MOT.RIM_N):
@@ -358,10 +362,14 @@ def motor_support_v1(P, C, info, mo):
     ztop = bz1
     leg = prim.box(lx0, lx1, ly0, ly1, 0.0, ztop)
     fy0, fy1 = ly0 - 22.0, ly1 + 22.0
-    fx1 = lx1 + sp["foot_dx"][1]
-    fxa, fxb = lx0, lx0 - sp["foot_dx"][0]               # -y half of the foot starts at the column; +y half reaches further
-    leg = leg + prim.box(fxa, fx1, fy0, (ly0 + ly1) / 2, 0.0, 8.0) + prim.box(fxb, fx1, (ly0 + ly1) / 2, fy1, 0.0, 8.0)
-    for xg in (lx0 + 2.0, lx1 - 6.0):
+    if neg:                                              # mirrored: the +y half reaches inwards (+x)
+        fx0, fxb1 = lx0 - sp["foot_dx"][1], lx1 + sp["foot_dx"][0]
+        leg = leg + prim.box(fx0, lx1, fy0, (ly0 + ly1) / 2, 0.0, 8.0) + prim.box(fx0, fxb1, (ly0 + ly1) / 2, fy1, 0.0, 8.0)
+    else:
+        fx1 = lx1 + sp["foot_dx"][1]
+        fxa, fxb = lx0, lx0 - sp["foot_dx"][0]           # -y half of the foot starts at the column; +y half reaches further
+        leg = leg + prim.box(fxa, fx1, fy0, (ly0 + ly1) / 2, 0.0, 8.0) + prim.box(fxb, fx1, (ly0 + ly1) / 2, fy1, 0.0, 8.0)
+    for xg in ((lx0 + 9.0, lx1 - 13.0) if neg else (lx0 + 2.0, lx1 - 6.0)):    # neg: gussets clear of the foot screw heads
         for (ya, yb) in ((fy0, ly0), (ly1, fy1)):
             g_ = prim.extrude(prim.poly_cs([(0, 0), (abs(yb - ya), 0), (0, 40.0)]), 4.0)
             # local x along -y or +y away from the column face, local y up; extrude along world x
@@ -375,7 +383,10 @@ def motor_support_v1(P, C, info, mo):
     for z in jz:
         leg = leg - prim.cylY(U.CLR_D / 2, ly0 - 1, ly1 + 1, xc, z) - prim.cylY(U.HEAD_D / 2, ly0 - 1, ly1 - 8.0, xc, z)
         cuts.append(yfeat(U.insert_hole(0, 0, 0.0), xc, z, ly1, 1))
-    feet = [(fxa + 7.0, fy0 + 7.0), (fx1 - 6.0, fy0 + 7.0), (fxb + 7.0, fy1 - 7.0), (fx1 - 6.0, fy1 - 7.0)]
+    if neg:
+        feet = [(fx0 + 5.0, fy0 + 7.0), (lx1 - 4.0, fy0 + 7.0), (fx0 + 5.0, fy1 - 7.0), (fxb1 - 6.0, fy1 - 7.0)]
+    else:
+        feet = [(fxa + 7.0, fy0 + 7.0), (fx1 - 6.0, fy0 + 7.0), (fxb + 7.0, fy1 - 7.0), (fx1 - 6.0, fy1 - 7.0)]
     for fx, fy in feet:
         leg = leg - U.clear_hole(fx, fy, -1, 9)
     plate = prim.diff(plate, cuts)
@@ -937,6 +948,8 @@ def build(P):
     x_ext = -164.0                       # the main deck's rear edge as built before D50
     if isinstance(ru, dict) and isinstance(ru.get("deck_extension"), dict):
         x_ext = float(ru["deck_extension"]["x"][1])
+    if getattr(P, "BUILD", "") == "D51":   # D51: one deck (the bay sits under the rail rear), no extension tile
+        x_ext = None
     ext_pts = np.zeros((0, 2))
     if x_ext is not None:
         for pg in info["others_foot"]:
@@ -972,7 +985,7 @@ def build(P):
         info["deck_ext_rect"] = (ex0, x_ext, ey0, ey1)
     seams = []
     lx, ly = dx1 - dx0, dy1 - dy0
-    nx, ny = int(math.ceil(lx / 248.0)), int(math.ceil(ly / 248.0))
+    nx, ny = int(math.ceil(lx / 248.0 - 1e-6)), int(math.ceil(ly / 248.0 - 1e-6))   # 248.0 exactly is one tile
     def seam_c(c0, k, lo, hi, n):
         """seam near c0 as far as possible from every deck hole (dovetail tails reach 8 mm), tiles under 248."""
         best, bestd = c0, -1.0

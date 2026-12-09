@@ -350,6 +350,10 @@ def rail_solid(P):
     # aim lug: 2 x M3 self tap pilots through the left wall into the shelf (lug bolting plate at u 100..130)
     for uu in LUG_BOLTS_U:
         solid = solid - cyl_y(1.3, n["y_shoe0"] + 1.0, n["y_wall1"] + 0.5, uu, 41.0)
+    if n["d51"]:                       # spring bridge legs (D51i): 2 x M3 self tap pilots d2.6, 8 deep, per post outer face
+        for sg in (1, -1):
+            for (uu, ww) in bridge_screws(n):
+                solid = solid - cyl_y(1.3, *sorted((sg * (BRIDGE_Y[0] - 8.5), sg * (BRIDGE_Y[0] + 0.5))), uu, ww)
     solid = solid - LN.rail_cut(n)
     solid = solid - GD.guard_rail_cut(n)
     return solid
@@ -570,11 +574,64 @@ def carriage_yoke_solid(P):
     for sg in (1, -1):                       # rod peg holes d8.1, blind from below (y +-38 fitted, +-56 D5 provision)
         for yy in (n["y_spring"], Y_SPRING2):
             y = y - cyl_w(ANCHOR_D / 2 + 0.05, PEG_BOSS_W0 - 1.0, PEG_ROD_W[1] + 0.2, up, sg * yy)
+    if _d51(P):
+        y = y + _centre_post(P)
+        y = y - _fork_cut(U_PEG_M, W_SPRING_C)
+        y = y - cyl_u(3.0, -14.0, 1.0, LN_Y, LN_W)                                            # the line (on axis)
     y = y - B(FOOT_U0 - 0.5, FOOT_U1 + 1.1, 12.5, 28.5, a0 - 2.0, a0 + 1.4)                  # leaf travel recess
     for sg in (1, -1):
         y = y - cyl_w(1.7, ARM_LAP_W - 1.0, a1 + 1.0, ARM_BOLT_U, sg * ARM_BOLT_Y)
         y = y - cyl_w(2.9, a1 - 2.5, a1 + 12.0, ARM_BOLT_U, sg * ARM_BOLT_Y)                  # head counterbore
     return y + home_foot_solid(P)
+
+
+LN_Y, LN_W = -3.5, 82.2      # D51 line axis (rail y, w): eye, pusher hole and the v35 tail knot
+
+
+def _centre_post(P):
+    """D51 yoke post for the centre spring (yoke local frame): a column behind the pusher (u -12..0, |y| <= 9) from the
+    cross bar up past the pusher top (w 107) to the fork round the pin (u -4, w 124, pin along y). The column leans on
+    the pusher's rear face, which takes the spring pull (40 N at full cock, 17 mm over the pusher top: 1.6 MPa)."""
+    n = L(P)
+    wc = W_SPRING_C
+    w0 = n["arm_w1"] - 0.01
+    col = B(-3.0, 0.0, -FORK_Y, FORK_Y, w0, wc + 10.0)                      # front plate on the pusher's rear face
+    for sg in (1, -1):                                                       # side walls: a U column (light: it moves)
+        col = col + B(-12.0, 0.0, *sorted((sg * (FORK_Y - 2.4), sg * FORK_Y)), w0, wc + 10.0)
+    head = B(-12.0, U_PEG_M + 7.0, -FORK_Y, FORK_Y, wc - 8.0, wc + 10.0)
+    return col + head
+
+
+def _fork_cut(u, w):
+    """Slot (|y| <= FORK_SLOT, through in u, open below the pin) and the d8.1 pin hole along y of a centre spring fork."""
+    s = B(u - 20.0, u + 20.0, -FORK_SLOT, FORK_SLOT, w - 7.4, w + 7.4)
+    return s + cyl_y(ANCHOR_D / 2 + 0.05, -FORK_Y - 1.0, FORK_Y + 1.0, u, w)
+
+
+def spring_bridge_solid(P):
+    """D51 spring bridge (rail frame): the centre spring's anchor fork on a cross bar over the dart path (bottom w 116,
+    the dart's top 106.3), on two legs outside the front anchor posts (|y| 64.2..70.2), each with 2 x M3 x 12 along y
+    into the post's outer face. Pin (8 mm rod, along y) at u_anchor - 8: the hook-to-hook length of the outer pair;
+    a second hole ANCHOR_F behind it is the centre spring's fallback hole set F (D30), as on the anchor posts."""
+    n = L(P)
+    uc, wc = n["u_anchor"] - 8.0, W_SPRING_C
+    y0, y1 = BRIDGE_Y
+    s = [B(uc - ANCHOR_F - 8.0, uc + 6.0, -FORK_Y, FORK_Y, wc - 8.0, wc + 10.0),      # fork block (main + fallback F)
+         B(uc - 6.0, uc + 6.0, -y1, y1, wc - 2.0, wc + 10.0)]                          # cross bar 12 x 12 (4.7 MPa)
+    for sg in (1, -1):                 # legs: full depth on the post face, only the cross bar's depth above w 100 (height)
+        s.append(B(uc - 6.0, n["u_anchor"] + 8.0, *sorted((sg * y0, sg * y1)), n["w_floor0"], 100.0))
+        s.append(B(uc - 6.0, uc + 6.0, *sorted((sg * y0, sg * y1)), 99.99, wc + 10.0))
+    b = prim.union(s) - _fork_cut(uc, wc)
+    b = b - cyl_y(ANCHOR_D / 2 + 0.05, -FORK_Y - 1.0, FORK_Y + 1.0, uc - ANCHOR_F, wc)   # fallback hole set F (D30), as the posts
+    for sg in (1, -1):
+        for (uu, ww) in bridge_screws(n):
+            b = b - cyl_y(1.7, *sorted((sg * (y0 - 1.0), sg * (y1 + 1.0))), uu, ww)
+    return b
+
+
+def bridge_screws(n):
+    """Bridge leg screws (rail u, w): M3 x 12 along y into d2.6 pilots in the anchor posts, clear of the D5 holes."""
+    return ((n["u_anchor"] - 5.5, n["w_floor0"] + 6.0), (n["u_anchor"] - 5.5, n["w_floor0"] + 20.0))
 
 
 def big_gear_solid(P):
@@ -747,14 +804,26 @@ def sleeve_solid(P):
     d20 journals, integral key rib (no keyway cut: D13) for sprag #1 and the splitter sun, flange for the drum's
     LAUNCH dog ring (D37: 3 lugs 6 x 3 on the flange face into the ring slots, 3 x M3 at r 28.5 into the tapped ring)."""
     n = L(P)
-    z_end = n["Y0"] + 53.0 - n["y_flange"]
+    d51 = _d51(P)
+    # D51 (compact): the sleeve ends at y 182 in the end block's bushing (D50: y 193), no splitter sun rib, and the old
+    # LAUNCH dog ring is part of it: a hex ring y 100.5..111 on the main shaft hex drives it both ways
+    z_end = n["Y0"] + (42.0 if d51 else 53.0) - n["y_flange"]
     s = prim.cyl(10.0, z_end) + prim.cyl(32.0, 8.0)
     zg = n["Y0"] + n["y_dc"] - n["y_flange"]
     z_sun1 = n["Y0"] + 42.0 - n["y_flange"]
     # two rib lengths: under sprag #1 (between the rail cheeks) and under the sun; never inside a cheek bore
     s = s + prim.box(9.0, RIB_R, -RIB_W / 2, RIB_W / 2, zg - 7.5, zg + 7.5)
-    s = s + prim.box(9.0, RIB_R, -RIB_W / 2, RIB_W / 2, z_sun1 - 12.0, z_sun1)     # full sun face (y 170..182)
-    s = s - prim.cyl(SPIGOT_BORE / 2, z_end + 2, z=-1)
+    if not d51:
+        s = s + prim.box(9.0, RIB_R, -RIB_W / 2, RIB_W / 2, z_sun1 - 12.0, z_sun1)     # full sun face (y 170..182)
+    if d51:
+        z_r0 = 100.5 - n["y_flange"]
+        s = s + prim.cyl(31.0, -z_r0 + 0.01, z=z_r0)
+        from cad.lib import fits
+        s = s - _hex_prism(22.0 + fits.HOLE_SLIDE, z_r0 - 1.0, 0.5)     # cad-drum hex_af 22, slide fit as the old ring
+    z_b0 = -1.0 - (12.0 if d51 else 0.0)                     # D51: the bore runs on through the hex ring
+    s = s - prim.cyl(SPIGOT_BORE / 2, z_end + 1.0 - z_b0, z=z_b0)
+    if d51:
+        return s
     # D37: 3 lugs 6.0 wide x 3.0 tall on the flange face (r 15..21, at 60/180/300 deg) into cad-drum's ring slots,
     # 3 x M3 clearance holes at r 28.5 (0/120/240 deg), screws from this side (counterbored heads) into the tapped ring
     for k in range(3):
@@ -765,6 +834,13 @@ def sleeve_solid(P):
         lug = prim.box(15.0, 21.0, -3.0, 3.0, -3.0, 0.01)
         s = s + prim.place(lug, tf.Rz(60 + 120 * k))
     return s
+
+
+def _hex_prism(af, z0, z1):
+    """Hex prism along z, across flats af, vertices on +-x (as cad-drum's shaft hex)."""
+    r = af / math.sqrt(3.0)
+    pts = [(r * math.cos(math.radians(60 * k)), r * math.sin(math.radians(60 * k))) for k in range(6)]
+    return prim.extrude(prim.poly_cs(pts), z1 - z0, z=z0)
 
 
 def spring_segment_solid(P, length):
@@ -806,6 +882,14 @@ KEY_U = (0.8, 3.2)            # yoke key plates in slots of the body webs (bear 
 FOOT_U0, FOOT_U1 = -30.0, -0.5   # SW feet span (carriage local): covers the lever screw over the stop overshoot
 SPLICE_Y = 25.5      # top splice strap centre line (on the wall top / lip)
 Y_SPRING2 = 56.0      # second spring pair provision (D5): pegs, anchor holes and clear space at y +-56, w 60
+# D51 third spring (D51i): the same Century C-243 on the CENTRELINE, over the dart. Under the rail the big gear (through
+# the floor on y 0) and the main axis leave no room, so it runs 10 mm over the dart's top (w 106.3): pin on a post of the
+# yoke behind the pusher, anchor pin on a bridge across the front anchor posts. Both pins 8 mm behind the outer ones,
+# so the hook-to-hook length (and the extension, the preload, D30) is the outer pair's at every carriage position.
+W_SPRING_C = 124.0    # spring axis (w): coils w 116..132
+U_PEG_M = -4.0        # its carriage pin (yoke local u), pin along y
+FORK_SLOT, FORK_Y = 2.1, 7.0   # fork: slot |y| <= 2.1 for the hook ring (2.74 thick), tines 4.9 thick out to |y| 7
+BRIDGE_Y = (64.2, 70.2)        # bridge legs, outside the anchor posts (|y| 64), 2 x M3 x 12 each into the post faces
 LUG_BOLTS_U = (107.0, 123.0)   # launch_aim lug_solid bolt positions (w 41)
 RACK_BACK = 3.5       # rack body above the tooth roots (carriage mass: stress check in carriage_solid)
 RACK_B = 9.0          # rack face width, centred on the sector layer plane y 0 (sector y -6..6 overhangs 1.5 each side)
@@ -1059,11 +1143,7 @@ def parts(P):
                       sg * n["y_spring"] + 5.0, PEG_ROD_W[0] - 1.0, PEG_ROD_W[1] + 1.0)      # 0.6 print flat (rear face)
         # printed PPA-CF peg lying on its side (layers along the pin): 40 N at 6 mm on d8 is about 5 MPa; 1.3 g each
         # instead of 7.9 g of steel moving with the carriage (8 mm steel rod also fits the hole if a peg ever breaks)
-        if _d51(P):                                       # D51: 8 mm steel rod (in hand), one printed part fewer
-            out.append(Part(f"launch_yoke_peg_{side}", rod, "steel", joint="launch_carriage", place=tf.T(n["u_c_home"], 0, 0),
-                            color="#8a8f94", bought_ref="8 mm steel rod, 20 long, ends deburred",
-                            notes="Spring peg on the yoke arm: 8 mm steel rod 20 long pressed into the blind d8.1 hole"))
-            continue
+        # D51i: printed again (three springs: every gram on the carriage goes into the stop; steel pegs were 12.6 g)
         out.append(Part(f"launch_yoke_peg_{side}", rod, "PPA-CF", joint="launch_carriage", place=tf.T(n["u_c_home"], 0, 0),
                         print_tf=best_bed(rod), color="#3a3f45",
                         notes="Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): "
@@ -1120,9 +1200,13 @@ def parts(P):
                         notes="Show build: printed fixed hub in place of sprag #1 (20 x 47 x 14), keyed to the sleeve rib "
                               "and the drive gear rib, so the hand crank cocks in both senses"))
     sl = sleeve_solid(P)
+    d51s = _d51(P)
     out.append(Part("launch_sleeve", sl, "PPA-CF", joint="launch_sleeve",
-                    place=tf.mul(tf.T(0, n["y_flange"] - n["Y0"], 0), tf.Rx(-90)), print_tf=bed(sl, tf.Rx(180)), color="#3a3f45",
-                    notes="Launch sleeve d20: dog ring flange, integral key ribs (sprag #1, splitter sun), journals"))
+                    place=tf.mul(tf.T(0, n["y_flange"] - n["Y0"], 0), tf.Rx(-90)),
+                    print_tf=bed(sl, tf.I4 if d51s else tf.Rx(180)), color="#3a3f45",
+                    notes=("Launch sleeve d20 with its hex ring (slides on the main shaft hex, drives the sleeve both ways; "
+                           "prints ring down), flange, key rib for sprag #1, journals" if d51s else
+                           "Launch sleeve d20: dog ring flange, integral key ribs (sprag #1, splitter sun), journals")))
     # springs: hooks + coil segments that spread as the carriage moves
     seg_len = (n["L_home"] - 2 * HOOK_L) / N_SEG
     spref = (getattr(P, "SPRING", None) or {}).get("name", "extension spring") + " extension spring"
@@ -1144,6 +1228,35 @@ def parts(P):
             out.append(Part(f"launch_spring_{side}_{i}", spring_segment_solid(P, seg_len), "bought",
                             joint=f"launch_spring_seg_{i}", place=tf.T(u_seg, y, n["w_spring"]), color="#c2c7cc",
                             notes="Spring coils (shown in segments that spread when stretched)"))
+    if _d51(P):                        # D51i: the third spring on the centreline, over the dart
+        wc, um = W_SPRING_C, n["u_c_home"] + U_PEG_M
+        ua_m = n["u_anchor"] - 8.0
+        br = spring_bridge_solid(P)
+        out.append(Part("launch_spring_bridge", br, "PLA", joint="launch_rail", place=tf.I4,
+                        print_tf=bed(br, tf.Rx(180)),       # upside down: the flat top on the bed, the legs straight up
+                        color="#8796a5",
+                        notes="Spring bridge: the centre spring's anchor fork over the dart path (10 mm over the dart), legs "
+                              "outside the front anchor posts, 2 x M3 x 12 per leg into the post faces; prints upside down"))
+        pin = cyl_y(ANCHOR_D / 2, -FORK_Y, FORK_Y, ua_m, wc)
+        out.append(Part("launch_anchor_pin_m", pin, "steel", joint="launch_rail", place=tf.I4, color="#3a3f45",
+                        bought_ref="8 mm steel rod, 14 long, ends deburred",
+                        notes="Centre spring anchor pin across the bridge fork (double shear), pressed in"))
+        peg = cyl_y(ANCHOR_D / 2, -FORK_Y, FORK_Y, U_PEG_M, wc)
+        peg = peg - B(U_PEG_M - 5.0, U_PEG_M - ANCHOR_D / 2 + 0.6, -FORK_Y - 1.0, FORK_Y + 1.0, wc - 5.0, wc + 5.0)  # print flat (rear)
+        out.append(Part("launch_yoke_peg_m", peg, "PPA-CF", joint="launch_carriage", place=tf.T(n["u_c_home"], 0, 0),
+                        print_tf=bed(peg, tf.Ry(-90)), color="#3a3f45",
+                        notes="Centre spring peg across the yoke post fork (printed PPA-CF lying down, layers along the pin: "
+                              "40 N in double shear; 1.4 g moving instead of 7 g of steel), pressed in"))
+        Rh = tf.Rx(90)                 # hook ring about y (the pins run along y)
+        out.append(Part("launch_spring_m_hook_a", prim.place(hook_solid(P, -1), Rh), "bought", joint="launch_rail",
+                        place=tf.T(ua_m, 0.0, wc), color="#b0b5bb", bought_ref=spref,
+                        notes="Centre spring hook on the bridge pin"))
+        out.append(Part("launch_spring_m_hook_c", prim.place(hook_solid(P, 1), Rh), "bought", joint="launch_carriage",
+                        place=tf.T(um, 0.0, wc), color="#b0b5bb", notes="Centre spring hook on the yoke post peg"))
+        for i in range(N_SEG):
+            out.append(Part(f"launch_spring_m_{i}", spring_segment_solid(P, seg_len), "bought",
+                            joint=f"launch_spring_seg_{i}", place=tf.T(um + HOOK_L + i * seg_len, 0.0, wc), color="#c2c7cc",
+                            notes="Centre spring coils (shown in segments that spread when stretched)"))
     for sg, side in ((1, "l"), (-1, "r")):
         sp = splice_solid(P, sg)
         out.append(Part(f"launch_rail_splice_{side}", sp, "PLA", joint="launch_rail", place=tf.I4, print_tf=bed(sp),
@@ -1432,7 +1545,7 @@ POST_FIRE_D51 = ("flight", "anchor", "tow", "release", "reel_in", "approach")
 
 
 def _kin_d51(P, S):
-    """D51: rail fixed at D51 pitch_deg, no aim train, the sleeve turns with the wiper (drive ring on the shaft hex).
+    """D51: rail fixed at D51 pitch_deg, no aim train, the sleeve turns with the wiper (its hex ring on the shaft hex).
     The big gear follows the cock (0..cock_frac), the fire phase (gear on to the release on the tooth plateau, then the
     carriage flies home with the gear in its gap) and re_cock (one turn later: -360 offset, the backstop held it)."""
     n = L(P)
@@ -2056,9 +2169,38 @@ def _line_path_d51(P, S):
                     for a in np.linspace(90.0, a_d, 4)]
             allowed_tip.add("launch_muzzle_roller")
     tip.append(tuple(tail))
-    spans += [(tf.apply(W, np.array([eye, pusher])), {"spincast_cover"}),
-              (tf.apply(W, np.array(tip)), allowed_tip)]
+    slack = float(S.get("slack_mm", 0.0) or 0.0)
+    if slack > 0.05:                   # D51j: the line a cock step leaves slack hangs between the eye and the yoke post
+        post = (n["u_c_home"] - travel + U_PEG_M - 8.0, g["y_line"], g["w_line"])      # the post's rear face (local u -12)
+        ew, pw = tf.apply(W, np.array([eye, post]))
+        spans += [(np.array(sag_points(ew, pw, slack)), {"spincast_cover"}),
+                  (tf.apply(W, np.array([post, pusher])), {"spincast_cover"})]
+    else:
+        spans += [(tf.apply(W, np.array([eye, pusher])), {"spincast_cover"})]
+    spans += [(tf.apply(W, np.array(tip)), allowed_tip)]
     return spans
+
+
+def sag_points(p, q, slack, n=28):
+    """WORLD polyline of a limp line of length |pq| + slack hanging between world points p and q (gravity -z): the
+    catenary in the vertical plane through them (the D51j cock-step slack between the eye and the yoke post)."""
+    p, q = np.asarray(p, float), np.asarray(q, float)
+    d = q - p
+    h, v = math.hypot(d[0], d[1]), float(d[2])
+    L = math.sqrt(h * h + v * v) + slack
+    ex = np.array([d[0], d[1], 0.0]) / h
+    target = math.sqrt(L * L - v * v)
+    lo, hi = 1e-3, 1e7
+    for _ in range(200):               # 2 a sinh(h / 2a) falls from infinity to h as a grows
+        a = math.sqrt(lo * hi)
+        if 2.0 * a * math.sinh(min(h / (2.0 * a), 700.0)) > target:
+            lo = a
+        else:
+            hi = a
+    a = math.sqrt(lo * hi)
+    x0 = h / 2.0 - a * math.atanh(v / L)
+    c = -a * math.cosh(-x0 / a)
+    return [p + ex * x + np.array([0.0, 0.0, a * math.cosh((x - x0) / a) + c]) for x in np.linspace(0.0, h, n)]
 
 
 def line_path(P, S=None):

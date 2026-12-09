@@ -1,6 +1,6 @@
 {
  "version": 1,
- "created": "2026-12-08 13:03",
+ "created": "2026-12-09 00:05",
  "subsystems": [
   "frame",
   "drum",
@@ -45,7 +45,7 @@
      1.0,
      0.0,
      0.0,
-     41.5
+     214.5
     ],
     [
      0.0,
@@ -71,16 +71,16 @@
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 159952.69,
-   "mass_g": 115.5,
+   "volume_mm3": 159969.49,
+   "mass_g": 115.45,
    "bbox": [
     [
-     62.0,
+     -111.0,
      -77.0,
      0.0
     ],
     [
-     111.0,
+     -62.0,
      -8.0,
      187.0
     ]
@@ -124,7 +124,7 @@
      1.0,
      0.0,
      0.0,
-     124.5
+     131.5
     ],
     [
      0.0,
@@ -154,12 +154,12 @@
    "mass_g": 201.49,
    "bbox": [
     [
-     -104.0,
+     -111.0,
      -30.0,
      65.0
     ],
     [
-     111.0,
+     104.0,
      0.0,
      285.0
     ]
@@ -386,16 +386,16 @@
    "joint": null,
    "place": [
     [
-     0.0,
-     -1.0,
-     0.0,
-     176.0
-    ],
-    [
+     -0.0,
      1.0,
      0.0,
+     -181.5
+    ],
+    [
+     -1.0,
+     -0.0,
      0.0,
-     73.0
+     184.0
     ],
     [
      0.0,
@@ -465,16 +465,16 @@
    "joint": null,
    "place": [
     [
-     0.0,
-     -1.0,
-     0.0,
-     176.0
-    ],
-    [
+     -0.0,
      1.0,
      0.0,
+     -181.5
+    ],
+    [
+     -1.0,
+     -0.0,
      0.0,
-     73.0
+     184.0
     ],
     [
      0.0,
@@ -544,16 +544,16 @@
    "joint": null,
    "place": [
     [
-     0.0,
-     -1.0,
-     0.0,
-     176.0
-    ],
-    [
+     -0.0,
      1.0,
      0.0,
+     -181.5
+    ],
+    [
+     -1.0,
+     -0.0,
      0.0,
-     73.0
+     184.0
     ],
     [
      0.0,
@@ -623,16 +623,16 @@
    "joint": null,
    "place": [
     [
-     0.0,
-     -1.0,
-     0.0,
-     176.0
-    ],
-    [
+     -0.0,
      1.0,
      0.0,
+     -181.5
+    ],
+    [
+     -1.0,
+     -0.0,
      0.0,
-     73.0
+     184.0
     ],
     [
      0.0,
@@ -677,16 +677,16 @@
    "joint": null,
    "place": [
     [
-     0.0,
-     -1.0,
-     0.0,
-     176.0
-    ],
-    [
+     -0.0,
      1.0,
      0.0,
+     -181.5
+    ],
+    [
+     -1.0,
+     -0.0,
      0.0,
-     73.0
+     184.0
     ],
     [
      0.0,
@@ -731,16 +731,16 @@
    "joint": null,
    "place": [
     [
-     0.0,
-     -1.0,
-     0.0,
-     176.0
-    ],
-    [
+     -0.0,
      1.0,
      0.0,
+     -181.5
+    ],
+    [
+     -1.0,
+     -0.0,
      0.0,
-     73.0
+     184.0
     ],
     [
      0.0,
@@ -785,16 +785,16 @@
    "joint": null,
    "place": [
     [
-     0.0,
-     -1.0,
-     0.0,
-     176.0
-    ],
-    [
+     -0.0,
      1.0,
      0.0,
+     -181.5
+    ],
+    [
+     -1.0,
+     -0.0,
      0.0,
-     73.0
+     184.0
     ],
     [
      0.0,
@@ -868,13 +868,13 @@
      1.0,
      0.0,
      0.0,
-     68.75
+     191.52
     ],
     [
      0.0,
      1.0,
      0.0,
-     9.5
+     -17.5
     ],
     [
      0.0,
@@ -890,21 +890,21 @@
     ]
    ],
    "color": "#80888f",
-   "notes": "deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template)",
+   "notes": "deck: M3 inserts for every frame foot; 3 x M3 rover holes (it is its own drill template)",
    "bought_ref": "",
    "printed": true,
    "infill": 0.2,
-   "volume_mm3": 421220.29,
-   "mass_g": 288.17,
+   "volume_mm3": 161472.61,
+   "mass_g": 114.64,
    "bbox": [
     [
-     -63.425,
-     7.075,
+     -187.425,
+     101.075,
      -8.0
     ],
     [
-     181.925,
-     229.925,
+     60.385,
+     189.925,
      0.0
     ]
    ],
@@ -947,13 +947,13 @@
      1.0,
      0.0,
      0.0,
-     68.75
+     191.52
     ],
     [
      0.0,
      1.0,
      0.0,
-     162.0
+     115.0
     ],
     [
      0.0,
@@ -969,21 +969,21 @@
     ]
    ],
    "color": "#80888f",
-   "notes": "deck: M3 inserts for every frame foot; 11 x M3 rover holes (it is its own drill template)",
+   "notes": "deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template)",
    "bought_ref": "",
    "printed": true,
    "infill": 0.2,
-   "volume_mm3": 187705.08,
-   "mass_g": 133.26,
+   "volume_mm3": 375393.93,
+   "mass_g": 257.81,
    "bbox": [
     [
-     -63.425,
+     -187.425,
      -82.925,
      -8.0
     ],
     [
-     181.925,
-     14.925,
+     60.385,
+     108.925,
      0.0
     ]
    ],
@@ -1106,7 +1106,7 @@
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 11691.72,
+   "volume_mm3": 11670.27,
    "mass_g": 11.94,
    "bbox": [
     [
@@ -1181,12 +1181,12 @@
     ]
    ],
    "color": "#3a3f45",
-   "notes": "Coupler: 5 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring",
+   "notes": "Coupler: 7 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring",
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 79638.48,
-   "mass_g": 68.0,
+   "volume_mm3": 79599.8,
+   "mass_g": 67.99,
    "bbox": [
     [
      -39.0,
@@ -1250,7 +1250,7 @@
      -0.0,
      0.0,
      -1.0,
-     10.6
+     11.0
     ],
     [
      0.0,
@@ -1260,22 +1260,22 @@
     ]
    ],
    "color": "#e0c040",
-   "notes": "Torque limiter shear pin d4 (about 5 N m), prints lying; print 6, 5 are spares",
+   "notes": "Torque limiter shear pin d4.8 (about 7 N m), prints lying; print 6, 5 are spares",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 147.55,
-   "mass_g": 0.18,
+   "volume_mm3": 214.13,
+   "mass_g": 0.27,
    "bbox": [
     [
      9.1,
-     -2.5,
-     6.5
+     -2.9,
+     6.1
     ],
     [
      21.2,
-     2.5,
-     10.6
+     2.9,
+     11.0
     ]
    ],
    "step": null
@@ -1317,7 +1317,7 @@
      0.0,
      0.0,
      1.0,
-     -113.15
+     -108.15
     ],
     [
      1.0,
@@ -1339,12 +1339,12 @@
     ]
    ],
    "color": "#3a3f45",
-   "notes": "Main shaft: hex 22 AF through the D51 drive ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot)",
+   "notes": "Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot)",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 44115.96,
-   "mass_g": 55.14,
+   "volume_mm3": 42986.86,
+   "mass_g": 53.73,
    "bbox": [
     [
      -12.702,
@@ -1354,7 +1354,7 @@
     [
      12.702,
      11.0,
-     198.3
+     188.3
     ]
    ],
    "step": null
@@ -1566,7 +1566,7 @@
      0.0,
      0.0,
      -1.0,
-     201.5
+     191.5
     ],
     [
      0.0,
@@ -1586,12 +1586,12 @@
     [
      -9.996,
      -9.999,
-     195.0
+     185.0
     ],
     [
      10.0,
      9.999,
-     201.5
+     191.5
     ]
    ],
    "step": null
@@ -1817,8 +1817,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 146470.42,
-   "mass_g": 134.56,
+   "volume_mm3": 146355.94,
+   "mass_g": 134.65,
    "bbox": [
     [
      140.0,
@@ -1975,8 +1975,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 18916.16,
-   "mass_g": 23.46,
+   "volume_mm3": 24167.0,
+   "mass_g": 29.97,
    "bbox": [
     [
      -32.0,
@@ -1986,7 +1986,7 @@
     [
      11.3,
      63.3,
-     90.0
+     134.0
     ]
    ],
    "step": null
@@ -1994,7 +1994,7 @@
   {
    "name": "launch_yoke_peg_l",
    "subsystem": "launch",
-   "material": "steel",
+   "material": "PPA-CF",
    "qty": 1,
    "joint": "launch_carriage",
    "place": [
@@ -2023,14 +2023,39 @@
      1.0
     ]
    ],
-   "print_tf": null,
-   "color": "#8a8f94",
-   "notes": "Spring peg on the yoke arm: 8 mm steel rod 20 long pressed into the blind d8.1 hole",
-   "bought_ref": "8 mm steel rod, 20 long, ends deburred",
-   "printed": false,
+   "print_tf": [
+    [
+     0.0,
+     0.0,
+     -1.0,
+     66.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -38.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.6
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3a3f45",
+   "notes": "Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred",
+   "bought_ref": "",
+   "printed": true,
    "infill": 0.4,
    "volume_mm3": 967.98,
-   "mass_g": 7.6,
+   "mass_g": 1.2,
    "bbox": [
     [
      0.6,
@@ -2048,7 +2073,7 @@
   {
    "name": "launch_yoke_peg_r",
    "subsystem": "launch",
-   "material": "steel",
+   "material": "PPA-CF",
    "qty": 1,
    "joint": "launch_carriage",
    "place": [
@@ -2077,14 +2102,39 @@
      1.0
     ]
    ],
-   "print_tf": null,
-   "color": "#8a8f94",
-   "notes": "Spring peg on the yoke arm: 8 mm steel rod 20 long pressed into the blind d8.1 hole",
-   "bought_ref": "8 mm steel rod, 20 long, ends deburred",
-   "printed": false,
+   "print_tf": [
+    [
+     0.0,
+     0.0,
+     -1.0,
+     66.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     38.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.6
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3a3f45",
+   "notes": "Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred",
+   "bought_ref": "",
+   "printed": true,
    "infill": 0.4,
    "volume_mm3": 967.98,
-   "mass_g": 7.6,
+   "mass_g": 1.2,
    "bbox": [
     [
      0.6,
@@ -2722,15 +2772,15 @@
     ],
     [
      0.0,
-     -1.0,
-     -0.0,
+     1.0,
+     0.0,
      0.0
     ],
     [
      0.0,
      0.0,
-     -1.0,
-     82.0
+     1.0,
+     10.5
     ],
     [
      0.0,
@@ -2740,22 +2790,22 @@
     ]
    ],
    "color": "#3a3f45",
-   "notes": "Launch sleeve d20: dog ring flange, integral key ribs (sprag #1, splitter sun), journals",
+   "notes": "Launch sleeve d20 with its hex ring (slides on the main shaft hex, drives the sleeve both ways; prints ring down), flange, key rib for sprag #1, journals",
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 39438.79,
-   "mass_g": 39.38,
+   "volume_mm3": 64296.74,
+   "mass_g": 53.16,
    "bbox": [
     [
      -32.0,
      -32.0,
-     -3.0
+     -10.5
     ],
     [
      32.0,
      32.0,
-     82.0
+     71.0
     ]
    ],
    "step": null
@@ -3625,6 +3675,596 @@
    "step": null
   },
   {
+   "name": "launch_spring_bridge",
+   "subsystem": "launch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -255.25
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     134.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#8796a5",
+   "notes": "Spring bridge: the centre spring's anchor fork over the dart path (10 mm over the dart), legs outside the front anchor posts, 2 x M3 x 12 per leg into the post faces; prints upside down",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 42804.73,
+   "mass_g": 43.71,
+   "bbox": [
+    [
+     239.0,
+     -70.2,
+     30.0
+    ],
+    [
+     271.5,
+     70.2,
+     134.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_anchor_pin_m",
+   "subsystem": "launch",
+   "material": "steel",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#3a3f45",
+   "notes": "Centre spring anchor pin across the bridge fork (double shear), pressed in",
+   "bought_ref": "8 mm steel rod, 14 long, ends deburred",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 701.09,
+   "mass_g": 5.5,
+   "bbox": [
+    [
+     251.5,
+     -7.0,
+     120.011
+    ],
+    [
+     259.5,
+     7.0,
+     127.989
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_yoke_peg_m",
+   "subsystem": "launch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     70.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     0.0,
+     0.0,
+     -1.0,
+     124.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#3a3f45",
+   "notes": "Centre spring peg across the yoke post fork (printed PPA-CF lying down, layers along the pin: 40 N in double shear; 1.4 g moving instead of 7 g of steel), pressed in",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 677.59,
+   "mass_g": 0.85,
+   "bbox": [
+    [
+     -7.4,
+     -7.0,
+     120.011
+    ],
+    [
+     0.0,
+     7.0,
+     127.989
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_m_hook_a",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_rail",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     255.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     124.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#b0b5bb",
+   "notes": "Centre spring hook on the bridge pin",
+   "bought_ref": "Century C-243 (5/8 x 6-1/2 in x 0.054 in wire) extension spring",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 393.24,
+   "mass_g": null,
+   "bbox": [
+    [
+     -12.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     6.733,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_m_hook_c",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_carriage",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     66.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     124.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#b0b5bb",
+   "notes": "Centre spring hook on the yoke post peg",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 393.24,
+   "mass_g": null,
+   "bbox": [
+    [
+     -6.733,
+     -8.0,
+     -8.0
+    ],
+    [
+     12.0,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_m_0",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_0",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     78.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     124.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Centre spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_m_1",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_1",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     111.58
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     124.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Centre spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_m_2",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_2",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     144.56
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     124.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Centre spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_m_3",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_3",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     177.54
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     124.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Centre spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_spring_m_4",
+   "subsystem": "launch",
+   "material": "bought",
+   "qty": 1,
+   "joint": "launch_spring_seg_4",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     210.52
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     124.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": null,
+   "color": "#c2c7cc",
+   "notes": "Centre spring coils (shown in segments that spread when stretched)",
+   "bought_ref": "",
+   "printed": false,
+   "infill": 0.4,
+   "volume_mm3": 2076.77,
+   "mass_g": null,
+   "bbox": [
+    [
+     0.0,
+     -8.0,
+     -8.0
+    ],
+    [
+     32.98,
+     8.0,
+     8.0
+    ]
+   ],
+   "step": null
+  },
+  {
    "name": "launch_rail_splice_l",
    "subsystem": "launch",
    "material": "PLA",
@@ -3819,7 +4459,7 @@
      1.0,
      0.0,
      0.0,
-     -156.055
+     -157.085
     ],
     [
      0.0,
@@ -3841,12 +4481,12 @@
     ]
    ],
    "color": "#e0b040",
-   "notes": "Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall",
+   "notes": "Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 65810.56,
-   "mass_g": 81.61,
+   "volume_mm3": 68235.85,
+   "mass_g": 84.61,
    "bbox": [
     [
      78.6,
@@ -3854,7 +4494,7 @@
      69.5
     ],
     [
-     233.51,
+     235.57,
      76.5,
      83.5
     ]
@@ -3977,7 +4617,7 @@
      1.0,
      0.0,
      0.0,
-     -156.055
+     -157.085
     ],
     [
      0.0,
@@ -3999,12 +4639,12 @@
     ]
    ],
    "color": "#e0b040",
-   "notes": "Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall",
+   "notes": "Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 65810.56,
-   "mass_g": 81.61,
+   "volume_mm3": 68235.85,
+   "mass_g": 84.61,
    "bbox": [
     [
      78.6,
@@ -4012,7 +4652,7 @@
      69.5
     ],
     [
-     233.51,
+     235.57,
      -25.0,
      83.5
     ]
@@ -5976,13 +6616,13 @@
      0.0,
      -0.707107,
      0.707107,
-     -29.686276
+     -36.757343
     ],
     [
      0.0,
      0.707107,
      0.707107,
-     -29.686276
+     -36.757343
     ],
     [
      -1.0,
@@ -6002,13 +6642,13 @@
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 22223.95,
-   "mass_g": 22.13,
+   "volume_mm3": 20685.78,
+   "mass_g": 20.61,
    "bbox": [
     [
      -5.0,
      -5.0,
-     -102.5
+     -82.5
     ],
     [
      4.5,
@@ -6041,7 +6681,7 @@
      0.0,
      0.0,
      1.0,
-     -102.0
+     -82.0
     ],
     [
      0.0,
@@ -6120,7 +6760,7 @@
      0.0,
      0.0,
      1.0,
-     -102.0
+     -82.0
     ],
     [
      0.0,
@@ -6160,8 +6800,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 9219.62,
-   "mass_g": 11.52,
+   "volume_mm3": 9232.88,
+   "mass_g": 11.54,
    "bbox": [
     [
      -22.5,
@@ -6199,7 +6839,7 @@
      0.0,
      0.0,
      1.0,
-     -100.5
+     -80.5
     ],
     [
      0.0,
@@ -6241,7 +6881,7 @@
      -0.559193,
      0.0,
      0.829038,
-     -293.281415
+     -281.26037
     ],
     [
      0.0,
@@ -6253,7 +6893,7 @@
      0.829038,
      0.0,
      0.559193,
-     -111.453767
+     -103.345469
     ],
     [
      0.0,
@@ -6264,11 +6904,11 @@
    ],
    "print_tf": null,
    "color": "#444444",
-   "notes": "Idler axle: head on the inner race, through the boss, tapped into the reel frame plate",
-   "bought_ref": "M3x12 SHCS",
+   "notes": "Idler axle: through the gear cap, its boss, the bearing and the frame boss, tapped into the frame plate",
+   "bought_ref": "M3x16 SHCS",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 154.58,
+   "volume_mm3": 182.53,
    "mass_g": null,
    "bbox": [
     [
@@ -6279,7 +6919,7 @@
     [
      2.75,
      2.746,
-     12.0
+     16.0
     ]
    ],
    "step": null
@@ -6307,7 +6947,7 @@
      0.0,
      0.0,
      1.0,
-     -102.0
+     -82.0
     ],
     [
      0.0,
@@ -6347,8 +6987,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 12237.18,
-   "mass_g": 15.3,
+   "volume_mm3": 12185.07,
+   "mass_g": 15.23,
    "bbox": [
     [
      -25.5,
@@ -6358,7 +6998,7 @@
     [
      25.5,
      25.5,
-     8.5
+     7.65
     ]
    ],
    "step": null
@@ -6397,76 +7037,22 @@
    ],
    "print_tf": null,
    "color": "#8a8f94",
-   "notes": "Reel stub shaft ON THE DART AXIS: 608 in the frame plate, plain bushing in the spool, gear and rotor on its flats",
-   "bought_ref": "8 mm steel rod, 61 long, two 0.5 mm flats filed from the ends (gear end 8.5 long, rotor end 5 long)",
+   "notes": "Reel stub shaft ON THE LINE AXIS: plain bushings in the frame plate and the spool, gear and rotor on its flats",
+   "bought_ref": "8 mm steel rod, 49 long, two 0.5 mm flats filed from the ends (gear end 8.5 long, rotor end 5 long)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 3043.67,
-   "mass_g": 23.89,
+   "volume_mm3": 2442.73,
+   "mass_g": 19.18,
    "bbox": [
     [
      -4.0,
      -3.989,
-     -102.5
+     -82.5
     ],
     [
      4.0,
      3.989,
-     -41.4
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "spincast_brg",
-   "subsystem": "spincast",
-   "material": "bought",
-   "qty": 1,
-   "joint": null,
-   "place": [
-    [
-     -0.559193,
-     0.0,
-     0.829038,
-     -215.88973
-    ],
-    [
-     0.0,
-     -1.0,
-     0.0,
-     136.5
-    ],
-    [
-     0.829038,
-     0.0,
-     0.559193,
-     -46.468346
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": null,
-   "color": "#777c84",
-   "notes": "Reel stub bearing, pressed in the frame plate from the front",
-   "bought_ref": "608ZZ 8x22x7",
-   "printed": false,
-   "infill": 0.4,
-   "volume_mm3": 2309.06,
-   "mass_g": null,
-   "bbox": [
-    [
-     -10.996,
-     -10.999,
-     -93.5
-    ],
-    [
-     11.0,
-     10.999,
-     -86.5
+     -33.4
     ]
    ],
    "step": null
@@ -6508,7 +7094,7 @@
      1.0,
      0.0,
      0.0,
-     0.0
+     3.05
     ],
     [
      0.0,
@@ -6520,7 +7106,7 @@
      0.0,
      0.0,
      1.0,
-     86.0
+     69.0
     ],
     [
      0.0,
@@ -6530,22 +7116,22 @@
     ]
    ],
    "color": "#7b68ee",
-   "notes": "Stationary spool on the dart axis: up to 20 m of 1 mm Dyneema (core d36 tapered, flanges d62 / d60); 3 x M3 x 10 from the plate back; the stub runs in its bore",
+   "notes": "Stationary spool on the line axis: 12 m of 1 mm Dyneema (core d28 tapered, flanges d48 / d46); 3 x M3 x 8 through its tabs into the frame plate; the stub runs in its bore",
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 43038.63,
-   "mass_g": 44.68,
+   "volume_mm3": 21107.33,
+   "mass_g": 24.13,
    "bbox": [
     [
-     -34.0,
-     -34.0,
-     -86.0
+     -30.1,
+     -26.537,
+     -69.0
     ],
     [
-     34.0,
-     34.0,
-     -46.51
+     24.0,
+     26.537,
+     -38.51
     ]
    ],
    "step": null
@@ -6588,18 +7174,18 @@
    "bought_ref": "Dyneema braid 1 mm (LINE)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 13522.37,
+   "volume_mm3": 7312.01,
    "mass_g": null,
    "bbox": [
     [
-     -23.5,
-     -23.5,
-     -80.95
+     -19.0,
+     -19.0,
+     -64.95
     ],
     [
-     23.5,
-     23.5,
-     -59.05
+     19.0,
+     19.0,
+     -49.05
     ]
    ],
    "step": null
@@ -6653,7 +7239,7 @@
      0.0,
      0.0,
      -1.0,
-     -40.0
+     -32.0
     ],
     [
      0.0,
@@ -6667,18 +7253,18 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 18640.35,
-   "mass_g": 23.3,
+   "volume_mm3": 12172.97,
+   "mass_g": 15.22,
    "bbox": [
     [
-     -33.0,
-     -33.0,
-     -60.0
+     -26.0,
+     -26.0,
+     -50.0
     ],
     [
-     33.0,
-     33.0,
-     -40.0
+     26.0,
+     26.0,
+     -32.0
     ]
    ],
    "step": null
@@ -6720,13 +7306,13 @@
      1.0,
      0.0,
      0.0,
-     -31.525
+     -24.525
     ],
     [
      0.0,
      0.0,
      -1.0,
-     -49.375
+     -39.875
     ],
     [
      0.0,
@@ -6750,14 +7336,14 @@
    "mass_g": 0.21,
    "bbox": [
     [
-     27.05,
+     20.05,
      -1.9,
-     -53.2
+     -43.7
     ],
     [
-     36.0,
+     29.0,
      2.432,
-     -45.55
+     -36.05
     ]
    ],
    "step": null
@@ -6811,7 +7397,7 @@
      0.0,
      0.0,
      1.0,
-     53.5
+     44.0
     ],
     [
      0.0,
@@ -6825,18 +7411,18 @@
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 6321.0,
-   "mass_g": 7.84,
+   "volume_mm3": 3214.48,
+   "mass_g": 3.99,
    "bbox": [
     [
-     -30.0,
-     -30.0,
-     -53.5
+     -23.0,
+     -23.0,
+     -44.0
     ],
     [
-     30.0,
-     30.0,
-     -50.8
+     23.0,
+     23.0,
+     -41.3
     ]
    ],
    "step": null
@@ -6878,7 +7464,7 @@
      1.0,
      0.0,
      0.0,
-     -5.0
+     -4.5
     ],
     [
      0.0,
@@ -6890,7 +7476,7 @@
      0.0,
      0.0,
      1.0,
-     86.0
+     69.0
     ],
     [
      0.0,
@@ -6904,17 +7490,17 @@
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 48552.34,
-   "mass_g": 60.2,
+   "volume_mm3": 32406.52,
+   "mass_g": 40.18,
    "bbox": [
     [
-     -40.0,
-     -43.902,
-     -86.0
+     -33.0,
+     -36.973,
+     -69.0
     ],
     [
-     50.0,
-     43.902,
+     42.0,
+     36.973,
      0.0
     ]
    ],
@@ -6957,19 +7543,19 @@
      0.0,
      0.0,
      -1.0,
-     -40.927266
+     -30.927266
     ],
     [
      0.0,
      1.0,
      0.0,
-     -12.249986
+     -22.999967
     ],
     [
      1.0,
      0.0,
      0.0,
-     58.2
+     60.7
     ],
     [
      0.0,
@@ -6979,22 +7565,180 @@
     ]
    ],
    "color": "#9aa4ae",
-   "notes": "Reel frame: rear plate (608, spool, cover, lane bushing, idler axle) and a U keel under the cover to the flange on the rail-rear block (4 x M3 x 20 from the block front); prints on the keel",
+   "notes": "Reel frame: rear plate (stub bushing, spool, cover, gear cap, lane bushing and guard socket, idler) and a U keel under the cover to the flange on the rail-rear block (4 x M3 x 20 from the block front); prints on the keel",
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 113057.97,
-   "mass_g": 101.46,
+   "volume_mm3": 98850.56,
+   "mass_g": 96.29,
    "bbox": [
     [
-     -58.2,
-     -50.0,
-     -96.5
+     -60.7,
+     -42.0,
+     -76.5
     ],
     [
-     50.0,
-     74.5,
+     42.0,
+     88.0,
      14.645
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_gear_cap",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     -0.559193,
+     0.0,
+     0.829038,
+     -215.88973
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     136.5
+    ],
+    [
+     0.829038,
+     0.0,
+     0.559193,
+     -46.468346
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     14.6
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -27.75
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     86.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#aab4be",
+   "notes": "Gear cap: encloses the lane gear, idler and rotor gear behind the frame plate and holds the idler axle at its outer end; the idler axle and 2 x M3 x 16 into the frame plate",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 27937.87,
+   "mass_g": 34.64,
+   "bbox": [
+    [
+     -60.7,
+     -31.5,
+     -86.0
+    ],
+    [
+     31.5,
+     87.0,
+     -74.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "spincast_lane_guard",
+   "subsystem": "spincast",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     -0.559193,
+     0.0,
+     0.829038,
+     -193.410175
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     72.0
+    ],
+    [
+     0.829038,
+     0.0,
+     0.559193,
+     -79.795657
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     0.0,
+     -0.707107,
+     -0.707107,
+     24.747993
+    ],
+    [
+     0.0,
+     0.707107,
+     -0.707107,
+     24.747993
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#c0c8d0",
+   "notes": "Lane guard tube d16: the lane turns inside it from the reel frame (keyed D socket) to just behind the bevel; prints on its flat",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 0.4,
+   "volume_mm3": 12120.7,
+   "mass_g": 15.03,
+   "bbox": [
+    [
+     -7.0,
+     -8.0,
+     -61.0
+    ],
+    [
+     8.0,
+     8.0,
+     130.998
     ]
    ],
    "step": null
@@ -7036,7 +7780,7 @@
      1.0,
      0.0,
      0.0,
-     15.632053
+     16.729831
     ],
     [
      0.0,
@@ -7062,8 +7806,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 125916.95,
-   "mass_g": 116.25,
+   "volume_mm3": 120881.81,
+   "mass_g": 113.13,
    "bbox": [
     [
      -87.92,
@@ -7071,7 +7815,7 @@
      -165.0
     ],
     [
-     56.656,
+     54.46,
      81.0,
      49.638
     ]
@@ -7112,22 +7856,22 @@
    ],
    "print_tf": [
     [
-     1.0,
-     0.0,
-     0.0,
-     -5.0
+     -0.894934,
+     -0.0,
+     -0.446198,
+     7.645232
     ],
     [
-     0.0,
-     0.0,
-     1.0,
-     73.5
+     0.446198,
+     -0.0,
+     -0.894934,
+     -52.708409
     ],
     [
      0.0,
      -1.0,
      0.0,
-     214.0
+     184.0
     ],
     [
      0.0,
@@ -7137,180 +7881,22 @@
     ]
    ],
    "color": "#9aa4ae",
-   "notes": "End block (replaces the aim housing): launch sleeve end bushing with the thrust lip, strut seat, 4 x M3 x 10 into deck inserts",
+   "notes": "End block and strut in one plate on the rail's outer wall: the launch sleeve end bushing with the thrust lip, the pad that fixes the rail at 34 deg (2 x M3 x 20 into the old aim lug pilots), 4 x M3 x 10 into deck inserts",
    "bought_ref": "",
    "printed": true,
    "infill": 0.4,
-   "volume_mm3": 167107.65,
-   "mass_g": 136.73,
+   "volume_mm3": 174594.36,
+   "mass_g": 147.63,
    "bbox": [
     [
      -40.0,
-     170.5,
+     150.0,
      -165.0
-    ],
-    [
-     50.0,
-     214.0,
-     18.0
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "launch_strut",
-   "subsystem": "spincast",
-   "material": "PLA",
-   "qty": 1,
-   "joint": null,
-   "place": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     -51.940037
-    ],
-    [
-     0.0,
-     0.0,
-     -1.0,
-     48.244121
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     -168.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "color": "#8796a5",
-   "notes": "Strut: fixes the rail at 34 deg; pad on the outboard rail wall (2 x M3 x 20 into the old aim lug pilots), lower plate on the end block (2 x M3 x 16)",
-   "bought_ref": "",
-   "printed": true,
-   "infill": 0.4,
-   "volume_mm3": 24946.46,
-   "mass_g": 23.43,
-   "bbox": [
-    [
-     14.0,
-     168.0,
-     -16.0
     ],
     [
      89.88,
      184.0,
      112.488
-    ]
-   ],
-   "step": null
-  },
-  {
-   "name": "drum_drive_ring",
-   "subsystem": "spincast",
-   "material": "PPA-CF",
-   "qty": 1,
-   "joint": "drum_out_launch",
-   "place": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "print_tf": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     -1.0,
-     -0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     -1.0,
-     111.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "color": "#d97a00",
-   "notes": "Drive ring (the D50 LAUNCH dog ring with a hex bore): slides on the shaft hex, bolted to the launch sleeve flange (3 lugs, 3 x M3 x 8): the shaft drives the sleeve both ways",
-   "bought_ref": "",
-   "printed": true,
-   "infill": 1.0,
-   "volume_mm3": 26646.77,
-   "mass_g": 33.31,
-   "bbox": [
-    [
-     -31.0,
-     -31.0,
-     100.5
-    ],
-    [
-     31.0,
-     31.0,
-     111.0
     ]
    ],
    "step": null
@@ -8425,7 +9011,7 @@
   {
    "stage": 100,
    "title": "Print the parts",
-   "text": "PLA unless named; PPA-CF: coupler hub, coupler, main shaft, drive ring, motor puck, big gear, gear stub, drive gear, launch sleeve, SW_SEATED plunger and pushrod, cluster, both bevels, lane, lane gear, idler, rotor gear, rotor, pickup pin. Use each part's orientation from the print sheet (the lane lies on its flat, diagonal on the bed); 0.2 mm layers, 4 walls on loaded parts; the stop springs, the gears, the rotor and the pin at 100 percent infill; the shear pin lies down (D44: print 6, break 3 on a torque arm first). Bought, all in hand: wiper motor, 2 x CSK20PP, 2 x Century C-243 springs, 1 x 608ZZ, 2 x 693ZZ (lip roller, idler), 8 mm steel rod (2 anchor pins, 2 yoke pegs 20 long, the reel stub 61 long and the cluster shaft 33 long, each with two 0.5 mm flats filed), M3 screws, nuts and heat-set inserts, Dyneema 1 mm.",
+   "text": "PLA unless named; PPA-CF: coupler hub, coupler, main shaft, motor puck, big gear, gear stub, drive gear, launch sleeve, SW_SEATED plunger and pushrod, the three yoke pegs, cluster, both bevels, lane, lane gear, idler, rotor gear, rotor, pickup pin. Use each part's orientation from the print sheet (the lane lies on its flat, diagonal on the bed); 0.2 mm layers, 4 walls on loaded parts; the stop springs, the gears, the rotor and the pin at 100 percent infill; the shear pin (d4.8, about 7 N m) lies down (D44: print 6, break 3 on a torque arm first). Bought, all in hand: wiper motor, 2 x CSK20PP, 3 x Century C-243 springs, 2 x 693ZZ (lip roller, idler), 8 mm steel rod (2 anchor pins, the bridge pin 14 long, the reel stub 49 long and the cluster shaft 33 long, each shaft with two 0.5 mm flats filed), M3 screws, nuts and heat-set inserts, 12 m of Dyneema 1 mm.",
    "parts": [],
    "subsystem": "spincast"
   },
@@ -8477,7 +9063,7 @@
   {
    "stage": 120,
    "title": "Coupler and shear pin",
-   "text": "Coupler hub onto the wiper shaft flats, M8 nut on the thread inside the hub. Slide the outer coupler over the hub and push one printed shear pin through both (the torque limiter, about 5 N m). The 50T gear on the coupler drives the reel; its 6-bump cam is the SW_INDEX encoder.",
+   "text": "Coupler hub onto the wiper shaft flats, M8 nut on the thread inside the hub. Slide the outer coupler over the hub and push one printed shear pin through both (the torque limiter, d4.8, about 7 N m). The 50T gear on the coupler drives the reel; its 6-bump cam is the SW_INDEX encoder.",
    "parts": [
     "drum_coupler_hub",
     "drum_coupler",
@@ -8527,21 +9113,20 @@
   },
   {
    "stage": 132,
-   "title": "Rail bench 3: drive gear, sprag #1, sleeve, drive ring",
-   "text": "Bolt the drive ring to the sleeve flange: lugs in the ring slots, 3 x M3 x 8 from the flange side into the tapped ring. Slide sprag #1 into the drive gear (outer keyway on the gear's rib). Check: seen from the collar side (the motor side), the inner race turns freely counter-clockwise (BACKWARD) and locks clockwise (FORWARD = cock). Hold the drive gear between the cheeks (collar right, spacer washer left) meshing the big gear's full ring; turn the cheek bores so their slots point down and push the sleeve in from the motor side, ribs through the slots, the long rib into the sprag.",
+   "title": "Rail bench 3: drive gear, sprag #1, sleeve",
+   "text": "Slide sprag #1 into the drive gear (outer keyway on the gear's rib). Check: seen from the collar side (the motor side), the inner race turns freely counter-clockwise (BACKWARD) and locks clockwise (FORWARD = cock). Hold the drive gear between the cheeks (collar right, spacer washer left) meshing the big gear's full ring; turn the cheek bores so their slots point down and push the sleeve in from the motor side, ribs through the slots, the long rib into the sprag.",
    "parts": [
     "launch_drive_gear",
     "launch_sprag",
     "launch_sleeve",
-    "launch_drive_washer",
-    "drum_drive_ring"
+    "launch_drive_washer"
    ],
    "subsystem": "spincast"
   },
   {
    "stage": 133,
    "title": "Rail bench 4: carriage and lip roller",
-   "text": "Turn the big gear so its toothless gap faces the rack (the backstop lets it turn forward only). Slide the carriage body into the track from the FRONT, rack down, to the stop position. Yoke: pushrod into the block from the rear, plunger pin up from below, head cap on top; yoke onto the carriage rear (key plates in the web slots), 1 x M3 x 10 per side. Press a 20 mm steel peg into each inner peg hole from below. Lip roller: 693ZZ in the roller, a printed thrust washer each side, into the carriage front fork, M3 x 16 and nyloc; it must spin.",
+   "text": "Turn the big gear so its toothless gap faces the rack (the backstop lets it turn forward only). Slide the carriage body into the track from the FRONT, rack down, to the stop position. Yoke: pushrod into the block from the rear, plunger pin up from below, head cap on top; yoke onto the carriage rear (key plates in the web slots), 1 x M3 x 10 per side. Press a printed peg into each inner peg hole from below (the third peg goes across the fork on top of the yoke's centre post with its spring, test stage 5). Thread the line end through the post's hole and the pusher hole when the line is threaded (step 150). Lip roller: 693ZZ in the roller, a printed thrust washer each side, into the carriage front fork, M3 x 16 and nyloc; it must spin.",
    "parts": [
     "launch_carriage",
     "launch_carriage_yoke",
@@ -8561,12 +9146,13 @@
   {
    "stage": 134,
    "title": "Rail bench 5: stops and contacts",
-   "text": "Each side, before any spring: stop frame on from the outboard side, 2 x M3 x 12 through the rear foot into the rail wall, 2 x M3 x 16 down through the front foot. Stop spring on its ledges, drawn onto the front wall with 2 x M3 x 20 (6.6 mm preload). SW_HOME (right lip) and SW_SEATED (left lip): nut in the wall slot with a wire under it, M3 x 6 up into the lever boss, lever root M3 x 10 self tap; gap: down to touch, back ONE turn. Carriage on its stop: SW_HOME reads closed; 2 mm back it reads open.",
+   "text": "Each side, before any spring: stop frame on from the outboard side, 2 x M3 x 12 through the rear foot into the rail wall, 2 x M3 x 16 down through the front foot. Stop spring on its ledges, drawn onto the front wall with 2 x M3 x 20 (preload as the print sheet says). Spring bridge over the front anchor posts: legs outside the posts, 2 x M3 x 12 per leg into the post faces (its pin goes in with the spring). SW_HOME (right lip) and SW_SEATED (left lip): nut in the wall slot with a wire under it, M3 x 6 up into the lever boss, lever root M3 x 10 self tap; gap: down to touch, back ONE turn. Carriage on its stop: SW_HOME reads closed; 2 mm back it reads open.",
    "parts": [
     "launch_stop_frame_l",
     "launch_stop_frame_r",
     "launch_stop_spring_l",
     "launch_stop_spring_r",
+    "launch_spring_bridge",
     "launch_sw_home",
     "launch_sw_home_screw",
     "launch_sw_home_nut",
@@ -8578,25 +9164,21 @@
   },
   {
    "stage": 135,
-   "title": "Reel bench 1: frame, spool, idler",
-   "text": "Press the 608 into the frame plate from the front until it sits on the lip. Stand the spool on the plate's front face over the bearing; 3 x M3 x 10 from the plate back into the flange (heads in the counterbores, outside the gears). Press a 693ZZ into the idler from the back; idler on the plate boss, M3 x 12 through the bearing into the boss (the head clamps the inner race): it spins.",
+   "title": "Reel bench 1: frame, spool, stub, rotor gear",
+   "text": "Stand the spool on the frame plate's front face, tabs on the plate; 3 x M3 x 8 from the front through the tabs into the plate. Hold the rotor gear behind the plate, collar towards it, and push the 8 mm stub from the front through the spool bore and the plate into the gear's D bore, flat to flat (a drop of CA on the flat). The gear turns freely; the idler and the gear cap go on with the lane, later.",
    "parts": [
     "spincast_frame",
-    "spincast_brg",
     "spincast_spool",
-    "spincast_idler",
-    "spincast_idler_brg",
-    "spincast_idler_axle"
+    "spincast_stub",
+    "spincast_gear"
    ],
    "subsystem": "spincast"
   },
   {
    "stage": 136,
-   "title": "Reel bench 2: stub, rotor gear, drag disc, pin, rotor, cover",
-   "text": "Hold the rotor gear behind the plate in mesh with the idler, collar towards the bearing, and push the 8 mm stub from the front through the spool bore and the 608 into the gear's D bore, flat to flat, until the collar touches the inner race (a drop of CA on the flat first). Push the drag disc onto the spool's front boss (the three printed fingers grip it: it turns by hand with a light drag). Pickup pin into the rotor's radial hole FROM INSIDE the skirt, peg towards the spool; rotor onto the stub so the peg drops into the disc's curved slot, rotor flat to the stub flat (a drop of CA). Turn the rotor clockwise seen from the front (the wind sense, as a BACKWARD wiper run turns it): the pin comes out 3 mm; anticlockwise: it goes in flush. Tie the Dyneema to the spool core (two turns and a knot), lead the end forward over the rotor and out through the cover EYE from the inside, then the cover over the rotor, 3 x M3 x 12 from the front through the rim tabs into the plate.",
+   "title": "Reel bench 2: drag disc, pin, rotor, cover",
+   "text": "Push the drag disc onto the spool's front boss (the three printed fingers grip it: it turns by hand with a light drag). Pickup pin into the rotor's radial hole FROM INSIDE the skirt, peg towards the spool; rotor onto the stub so the peg drops into the disc's curved slot, rotor flat to the stub flat (a drop of CA). Turn the rotor clockwise seen from the front (the wind sense, as a BACKWARD wiper run turns it): the pin comes out 3 mm; anticlockwise: it goes in flush. Tie the Dyneema to the spool core (two turns and a knot), lead the end forward over the rotor and out through the cover EYE from the inside, then the cover over the rotor, 3 x M3 x 12 from the front through the rim tabs into the plate.",
    "parts": [
-    "spincast_stub",
-    "spincast_gear",
     "spincast_drag",
     "spincast_pin",
     "spincast_rotor",
@@ -8607,10 +9189,11 @@
   },
   {
    "stage": 137,
-   "title": "Rail bench 6: the reel on the rail's rear end",
-   "text": "Hold the reel frame's flange against the block on the rail's rear end, keel under the rail axis, the cover nose pointing along the track. 4 x M3 x 20 from the block's front face (inside the channel, the long arm of the hex key up out of the channel) into the tapped flange. Sight along the rail from the front: the eye sits on the line through the pusher hole, so the line runs straight back with no pulley. Now, while the rail is on the bench, push the lane (flat full length) from behind the reel frame plate through its bushing, slide the second bevel onto its front flat (hub to the rear, loose) and push the lane on until its front end is about 40 mm behind the main axis: it stays there until the rail is on the base.",
+   "title": "Rail bench 6: the reel on the rail's rear end, the lane in its guard",
+   "text": "Hold the reel frame's flange against the block on the rail's rear end, keel under the rail axis, the cover nose pointing along the track. 4 x M3 x 20 from the block's front face (inside the channel, the long arm of the hex key up out of the channel) into the tapped flange. Sight along the rail from the front: the eye sits on the line through the pusher hole, so the line runs straight back with no pulley. Now push the lane (flat full length) from behind the frame plate through its bushing, slide the guard tube over its front end and press the tube's D end into the socket in front of the bushing, slide the second bevel onto the lane's front flat (hub to the rear, loose), and leave the lane's front end about 17 mm short of where it ends (it slides forward once the rail is on the base).",
    "parts": [
     "spincast_lane",
+    "spincast_lane_guard",
     "spincast_bevel_b"
    ],
    "subsystem": "spincast"
@@ -8624,29 +9207,32 @@
   },
   {
    "stage": 140,
-   "title": "Rail onto the base: shaft, end block, strut",
-   "text": "Slide the main shaft's spigot into the launch sleeve bore from the motor side, hex through the drive ring, and push the hex end into the coupler socket. Stand the end block on the deck so the sleeve end enters its bushing; 4 x M3 x 10 down through the foot into the deck inserts. Push the end cap onto the spigot end outside the block, M3 x 6 onto the flat. Swing the rail to its angle and fit the strut: pad on the left rail wall (2 x M3 x 20 into the pilots), lower plate on the end block (2 x M3 x 16). The rail now sits at 34 deg.",
+   "title": "Rail onto the base: shaft and end block",
+   "text": "Slide the main shaft's spigot into the launch sleeve bore from the motor side, hex through the sleeve's hex ring, and push the hex end into the coupler socket. Swing the rail to its angle and slide the end block onto the sleeve end from outside: the sleeve end enters its bushing and the pad meets the left rail wall. 2 x M3 x 20 through the pad into the wall pilots, 4 x M3 x 10 down through the foot into the deck inserts. Push the end cap onto the spigot end outside the block, M3 x 6 onto the flat. The rail now sits at 34 deg.",
    "parts": [
     "drum_shaft",
     "launch_end_block",
-    "drum_magnet_cap",
-    "launch_strut"
+    "drum_magnet_cap"
    ],
    "subsystem": "spincast"
   },
   {
    "stage": 145,
    "title": "The lane: the drive turns the corner, never the line",
-   "text": "Slide the lane forward through the reel frame plate bushing (about 40 mm) until its front end passes over the first bevel and enters the drive bracket's front bushing, flush with its front face. Slide the second bevel forward along the lane into mesh with the first (a bevel only enters its mesh moving towards the apex; leave a hair of backlash) and fix it with a drop of CA. Lane gear onto the rear flat behind the plate, collar against the plate, in mesh with the idler, a drop of CA. Turn the wiper shaft by hand both ways: the rotor turns 1.25 times per wiper turn with no tight spot.",
+   "text": "Slide the lane forward (about 17 mm) until its front end passes over the first bevel and enters the drive bracket's front bushing, flush with its front face. Slide the second bevel forward along the lane into mesh with the first (a bevel only enters its mesh moving towards the apex; leave a hair of backlash) and fix it with a drop of CA. Lane gear onto the rear flat behind the frame plate, collar 0.3 mm off the plate, a drop of CA. Press a 693ZZ into the idler and set it on the plate boss, in mesh with the lane gear and the rotor gear. Gear cap over the three gears: the idler axle (M3 x 16) through the cap, the bearing and the plate boss into the plate, and 2 x M3 x 16 through the cap's rim bosses. Turn the wiper shaft by hand both ways: the rotor turns 1.25 times per wiper turn with no tight spot.",
    "parts": [
-    "spincast_lane_gear"
+    "spincast_lane_gear",
+    "spincast_idler",
+    "spincast_idler_brg",
+    "spincast_idler_axle",
+    "spincast_gear_cap"
    ],
    "subsystem": "spincast"
   },
   {
    "stage": 150,
    "title": "Thread the line",
-   "text": "The line already leaves the cover eye. Lead it straight forward along the rail axis, through the pusher hole, through the two holes in the dart's tail face and tie it to itself behind the tail (bowline and stopper). Wind the rest of the 20 m on later with a slow BACKWARD wiper run, the line held taut by hand in front of the rail. Never fire without the tether (D11).",
+   "text": "The line already leaves the cover eye. Lead it straight forward along the rail axis, through the hole in the yoke's centre post and the pusher hole right in front of it, through the two holes in the dart's tail face and tie it to itself behind the tail (bowline and stopper). Wind the rest of the 12 m on later with a slow BACKWARD wiper run, the line held taut by hand in front of the rail. Never fire without the tether (D11).",
    "parts": [
     "launch_line_p",
     "launch_line_a0",
@@ -8665,7 +9251,7 @@
   {
    "stage": 160,
    "title": "Electronics bay and wiring",
-   "text": "Battery unplugged before any wire moves. ESP32-S3 DevKitC-1 in its cradle (clamp, 2 x M3 x 8), BTS7960 on its standoffs, perfboard with the dividers, fuse. Wire: BTS7960 RPWM GPIO4 (FORWARD: cock and fire), LPWM GPIO5 (BACKWARD: reel), R_EN GPIO6, L_EN GPIO7, IS to GPIO1 (1 k / 680 R), VBAT GPIO2 (100 k / 22 k); SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (contacts to GND, internal pull-ups). Wiper red to M+, black to M-; never wire the wiper's park switch. Lid on (4 x M3).",
+   "text": "Battery unplugged before any wire moves. ESP32-S3 DevKitC-1 in its cradle (clamp, 2 x M3 x 8), BTS7960 on its standoffs, perfboard with the dividers, fuse. Wire: BTS7960 RPWM GPIO4 (FORWARD: cock and fire), LPWM GPIO5 (BACKWARD: reel), R_EN GPIO6, L_EN GPIO7, IS to GPIO1 (1 k / 680 R), VBAT GPIO2 (100 k / 22 k); SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (contacts to GND, internal pull-ups). Wiper red to M+, black to M-; never wire the wiper's park switch. The bay sits under the rail's rear half: lid on, tilted in from the front under the rail, 4 x M3 x 6 (the rear right one, under the lane guard, takes the short arm of the 2.5 mm key).",
    "parts": [
     "frame_ebay",
     "frame_ebay_lid",
@@ -8680,7 +9266,7 @@
   {
    "stage": 999,
    "title": "Springs (test stage 5)",
-   "text": "Only at the test stage, carriage on its stop, nobody in front: hook each spring on its anchor pin (8 mm rod through post and strap) and on the yoke peg. Safety glasses; nobody beside the rail while cocked; check both hooks before each session.",
+   "text": "Only at the test stage, carriage on its stop, nobody in front: hook each outer spring on its anchor pin (8 mm rod through post and strap) and on its yoke peg, then the centre spring over the dart: hold each hook in its fork and slide the pin across (bridge: the 8 mm rod 14 long; yoke post: the printed peg). Three springs, 18 J: safety glasses; nobody beside or in front of the rail while cocked; check all six hooks before each session.",
    "parts": [
     "launch_anchor_pin_l",
     "launch_anchor_pin_r",
@@ -8688,6 +9274,10 @@
     "launch_spring_r_hook_a",
     "launch_spring_l_hook_c",
     "launch_spring_r_hook_c",
+    "launch_anchor_pin_m",
+    "launch_yoke_peg_m",
+    "launch_spring_m_hook_a",
+    "launch_spring_m_hook_c",
     "launch_spring_l_0",
     "launch_spring_l_1",
     "launch_spring_l_2",
@@ -8697,7 +9287,12 @@
     "launch_spring_r_1",
     "launch_spring_r_2",
     "launch_spring_r_3",
-    "launch_spring_r_4"
+    "launch_spring_r_4",
+    "launch_spring_m_0",
+    "launch_spring_m_1",
+    "launch_spring_m_2",
+    "launch_spring_m_3",
+    "launch_spring_m_4"
    ],
    "subsystem": "spincast"
   }
@@ -8864,7 +9459,7 @@
    "one_way": "swing-arm splitter (pawl-free), engages on BACKWARD wiper turns",
    "aim_only_at_home": true,
    "fixed": true,
-   "note": "D51: no aim train; the rail is fixed at D51 pitch_deg by the end block strut"
+   "note": "D51: no aim train; the rail is fixed at D51 pitch_deg by the end block (its pad on the rail wall)"
   },
   "ASSEMBLY_STAGES": {
    "prepare": [
@@ -8889,7 +9484,7 @@
     130,
     149,
     "all",
-    "rail bench sub-assembly, the reel on the bench and on the rail rear, rail onto the base, end block, strut, lane"
+    "rail bench sub-assembly, the reel on the bench and on the rail rear, rail onto the base, end block, lane, gear cap"
    ],
    "line": [
     150,
@@ -8915,7 +9510,7 @@
    "bore": 8.0,
    "od": 22.0,
    "w": 7.0,
-   "qty_buying": 1
+   "qty_buying": 0
   },
   "BATTERY": {
    "cells": 3,
@@ -8974,9 +9569,9 @@
    },
    "reel": {
     "rotor_ratio": 1.25,
-    "spool_r_empty": 18.0,
-    "spool_r_full": 25.5,
-    "line_m": 20.0,
+    "spool_r_empty": 14.0,
+    "spool_r_full": 21.0,
+    "line_m": 12.0,
     "layout": "IN LINE (D51g): the spool axis is the line axis, parallel to the dart axis through the tail knot",
     "axis": {
      "rail_y": -3.5,
@@ -9005,22 +9600,22 @@
      "note": "coupler 50T -> cluster 25T (drive bracket on the deck) -> bevel 20T / 20T (apex world y 72) -> lane d10 beside the rail (rail y -68, w 42) -> lane gear 20T -> idler 28T (693ZZ) -> rotor gear 32T: rotor = 2 x 20/32 = 1.25 x wiper, same sense as the wiper (positive about the rail's forward axis), both directions"
     },
     "spool": {
-     "core_d": 36.0,
+     "core_d": 28.0,
      "flange_d": [
-      68.0,
-      60.0
+      48.0,
+      46.0
      ],
      "taper_deg": 4.0,
      "z": [
-      -86.0,
-      -56.0
+      -69.0,
+      -46.0
      ],
-     "note": "reel frame z (0 at the eye, negative behind it): rear flange -86..-81 (d68), pack -81..-59, front flange -59..-56 (d60) inside the rotor skirt"
+     "note": "reel frame z (0 at the eye, negative behind it): rear flange -69..-65 (d48, 3 tabs: M3 x 8 into the frame plate), pack -65..-49 (12 m of 1 mm Dyneema fills it to about r 21), front flange -49..-46 (d46) inside the rotor skirt"
     },
-    "rotor_od": 66.0,
+    "rotor_od": 52.0,
     "pin_out": 3.0,
-    "rotor_face_z": -40.0,
-    "cover_d": 80.0,
+    "rotor_face_z": -32.0,
+    "cover_d": 66.0,
     "cone_deg": 45.0,
     "peel_n": 0.8,
     "pin_cam": {
@@ -9029,25 +9624,25 @@
      "dwell_out_deg": 10.0,
      "note": "drag disc slot (rotor deg relative to the disc)"
     },
-    "bearings": "1 x 608ZZ in the reel frame plate; the stub runs in the stationary spool bore (printed bushing, as the GS reel); the idler on a 693ZZ; cluster shaft and lane in printed bushings",
+    "bearings": "no 608: the stub runs in a plain bushing in the reel frame plate and in the stationary spool bore (as the GS reel); the idler on a 693ZZ held by the frame plate and the gear cap; cluster shaft and lane in printed bushings",
     "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) in line behind the rail: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn"
    },
    "tension": {
-    "k_n_per_a": 11.7,
+    "k_n_per_a": 14.3,
     "offset_n": -1.5,
     "takeup_n": 3.0,
     "approach_n": 20.0,
     "tow_limit_n": 40.0,
     "tow_limit_max_n": 50.0,
     "tow_cap_m": {
-     "n40": 1.6,
-     "n50": 2.4,
-     "note": "the carriage stays on its front stop (spring preload 19.9 N, 0.8 margin) only above these dart distances at 40 / 50 N: the line's turn over the lip roller pushes it T (1 - cos a); physics d51_physics.json tow_push"
+     "n40": 0.9,
+     "n50": 1.2,
+     "note": "the carriage stays on its front stop (3 springs, preload 29.9 N, 0.8 margin) only above these dart distances at 40 / 50 N: the line's turn over the lip roller pushes it T (1 - cos a); physics d51_physics.json tow_push"
     },
-    "note": "T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL spool (r 25.5): wiper 0.909 N m/A (common.Wiper), drive 0.833 (four meshes incl. one bevel, two plain bushings), rotor 1.25, path gain 2.03 (pickup pin wrap 1.42, the nose cone 1.40: 39 deg over the rotor edge and 39 deg in the eye, lip roller 1.02; no pulley); base/physics/d51.py. Calibrate with the luggage scale (MEASURE G9). Physics: base/out/d51/physics"
+    "note": "T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL spool (r 21): wiper 0.909 N m/A (common.Wiper), drive 0.833 (four meshes incl. one bevel, two plain bushings), rotor 1.25, path gain 2.02 (pickup pin wrap 1.42, the nose cone 1.40: 38 deg over the rotor edge and 38 deg in the eye, lip roller 1.02; no pulley); base/physics/d51.py. Calibrate with the luggage scale (MEASURE G9). Physics: base/out/d51/physics"
    },
    "trips_a": {
-    "cock": 6.5,
+    "cock": 8.0,
     "take_up": 3.0,
     "tow": 6.5,
     "reel_in": 5.0,
@@ -9075,15 +9670,27 @@
     "sense": "big gear turns forward (cock) only"
    },
    "cock_frac": 0.9297546394320587,
+   "cock_steps": {
+    "step_deg": 25.0,
+    "mm_per_deg": 0.567,
+    "pin_out_deg": 22.4,
+    "wind_margin_deg": 2.0,
+    "wind_duty": 0.6,
+    "max_slack_mm": 14.2,
+    "n_steps": 16,
+    "t_fwd_s": 0.5,
+    "t_back_s": 0.7,
+    "note": "mm_per_deg: carriage travel per forward wiper deg (rack on the r 50 pitch circle, 26/40: release table, linear to the cock stop); pin_out_deg: the drag disc slot pushes the pin out in 28 rotor deg (dwell 10 + spiral 18); t_fwd_s / t_back_s include the 300 ms reversal gap; 31 reversals, about 19 s for the whole cock (wind 55 deg per step with the full spool); never near the release (the last wind is at 395, 37.7 short of it: NEAR_RELEASE never trips)"
+   },
    "spring_guard": false,
    "footprint": {
     "x": [
-     -50.0,
-     165.0
+     -187.5,
+     60.4
     ],
     "y": [
-     -80.0,
-     230.0
+     -83.0,
+     190.0
     ]
    },
    "angles": {
@@ -9336,14 +9943,15 @@
    "motor_side": -1,
    "ebay": {
     "x": [
-     52.0,
-     176.0
+     -181.5,
+     -57.5
     ],
     "y": [
-     73.0,
-     197.0
+     60.0,
+     184.0
     ],
-    "note": "D51: under the rail between the drive bracket and the end block, so the deck is two tiles"
+    "yaw": 270.0,
+    "note": "D51 compact: under the rail's rear half behind the drive bracket; the wire exits face the motor (+x), the USB faces the deck's rear edge"
    },
    "camera": {
     "model": "Razer Kiyo X",
@@ -9359,7 +9967,33 @@
    "rc832": {
     "note": "holder with the antenna up and clear of metal (D18)"
    },
-   "rover_mount": "flat deck with an M3 hole grid; the deck is its own drill template"
+   "rover_mount": "flat deck with an M3 hole grid; the deck is its own drill template",
+   "motor_support": {
+    "plate_x": [
+     -111.0,
+     104.0
+    ],
+    "plate_z": [
+     -100.0,
+     120.0
+    ],
+    "leg_x": [
+     -108.0,
+     -78.0
+    ],
+    "leg_y": [
+     -55.0,
+     -30.0
+    ],
+    "bridge_z": [
+     -22.0,
+     22.0
+    ],
+    "foot_dx": [
+     16.0,
+     3.0
+    ]
+   }
   },
   "LAUNCH": {
    "owner": "cad-launch",
@@ -9369,7 +10003,7 @@
    "line_guide_u": -200.0,
    "line_guide_w": 85.0,
    "carriage_mass_target_g": 70.0,
-   "carriage_mass_g": 80.5,
+   "carriage_mass_g": 88.0,
    "drive_gear": {
     "module": 2.5,
     "teeth": 26,
@@ -9442,11 +10076,12 @@
     ]
    ],
    "flight": {
-    "range_m": 4.31,
-    "apex_m": 1.24,
+    "range_m": 6.38,
+    "apex_m": 1.66,
     "pitch_deg": 34.0,
-    "t_flight_s": 0.86,
-    "note": "D51: KEDGE v35 249.6 g, 0.8 N spincast peel, 34 deg (base/out/d51/physics)"
+    "t_flight_s": 1.02,
+    "v_muzzle": 9.41,
+    "note": "D51i: three springs (18.1 J), KEDGE v35 249.6 g, 0.8 N spincast peel, 34 deg (base/out/d51/physics)"
    },
    "never_fire_without_tether": true,
    "fixed_pitch": 34.0
@@ -9455,14 +10090,14 @@
    "deck_top_z": -165.0,
    "footprint": {
     "x": [
-     -50.0,
-     165.0
+     -187.5,
+     60.4
     ],
     "y": [
-     -80.0,
-     230.0
+     -83.0,
+     190.0
     ],
-    "note": "D51: motor, drive bracket, electronics bay and end block on two deck tiles; the in-line reel hangs on the rail's rear end behind the deck (to world x -305, z -150)"
+    "note": "D51 compact: motor, drive bracket, electronics bay (under the rail rear) and end block on two deck tiles; the in-line reel hangs on the rail's rear end, just behind the deck"
    },
    "axes": {
     "main": {
@@ -9527,7 +10162,7 @@
       0.0,
       0.5591929034707469
      ],
-     "note": "D51 in-line reel axis (the line axis) at the eye; the reel body lies behind it (-102 along the axis): rotor gear, frame plate 608, spool, rotor, nose cone"
+     "note": "D51 in-line reel axis (the line axis) at the eye; the reel body lies behind it (-86 along the axis): gear cap, rear gears, frame plate, spool, rotor, nose cone"
     },
     "cluster": {
      "owner": "spincast",
@@ -9572,7 +10207,7 @@
       0.5,
       46.0
      ],
-     "part": "drum_coupler: hub on the wiper shaft, printed shear pin (D26), SW_INDEX cam y 33.5..38.5",
+     "part": "drum_coupler: hub on the wiper shaft, printed shear pin d4.8 (about 7 N m, D51i), SW_INDEX cam y 33.5..38.5",
      "owner": "cad-drum"
     },
     {
@@ -9596,37 +10231,37 @@
       100.5,
       111.0
      ],
-     "part": "D51 drive ring (hex bore on the shaft hex, bolted to the LAUNCH sleeve flange)",
-     "owner": "spincast"
+     "part": "D51 launch sleeve hex ring (one part with the sleeve): slides on the shaft hex, drives both ways",
+     "owner": "cad-launch"
     },
     {
      "y": [
       111.0,
-      193.0
+      182.0
      ],
      "part": "LAUNCH sleeve: flange, rail cheek journals, drive gear 26T m2.5 on sprag #1 (y 142.5..158.5)",
      "owner": "cad-launch"
     },
     {
      "y": [
-      187.0,
-      193.0
+      174.5,
+      184.0
      ],
-     "part": "sleeve outboard bushing in the D51 end block",
+     "part": "sleeve outboard bushing (to y 182) and thrust lip in the D51 end block",
      "owner": "spincast"
     },
     {
      "y": [
       106.0,
-      198.5
+      188.3
      ],
      "part": "main shaft d12 spigot through the launch sleeve",
      "owner": "cad-drum"
     },
     {
      "y": [
-      195.0,
-      201.5
+      185.0,
+      191.5
      ],
      "part": "spigot end cap (the old magnet cap: holds the shaft endwise)",
      "owner": "cad-drum"
@@ -9664,7 +10299,7 @@
   "LINE": {
    "name": "Dyneema braid 150 lb",
    "d": 1.0,
-   "length_m": 20.0,
+   "length_m": 12.0,
    "break_n": 667.0
   },
   "LINE_M": 20.0,
@@ -9706,9 +10341,9 @@
    "owner": "spincast",
    "spincast": {
     "rotor_ratio": 1.25,
-    "spool_r_empty": 18.0,
-    "spool_r_full": 25.5,
-    "line_m": 20.0,
+    "spool_r_empty": 14.0,
+    "spool_r_full": 21.0,
+    "line_m": 12.0,
     "layout": "IN LINE (D51g): the spool axis is the line axis, parallel to the dart axis through the tail knot",
     "axis": {
      "rail_y": -3.5,
@@ -9737,22 +10372,22 @@
      "note": "coupler 50T -> cluster 25T (drive bracket on the deck) -> bevel 20T / 20T (apex world y 72) -> lane d10 beside the rail (rail y -68, w 42) -> lane gear 20T -> idler 28T (693ZZ) -> rotor gear 32T: rotor = 2 x 20/32 = 1.25 x wiper, same sense as the wiper (positive about the rail's forward axis), both directions"
     },
     "spool": {
-     "core_d": 36.0,
+     "core_d": 28.0,
      "flange_d": [
-      68.0,
-      60.0
+      48.0,
+      46.0
      ],
      "taper_deg": 4.0,
      "z": [
-      -86.0,
-      -56.0
+      -69.0,
+      -46.0
      ],
-     "note": "reel frame z (0 at the eye, negative behind it): rear flange -86..-81 (d68), pack -81..-59, front flange -59..-56 (d60) inside the rotor skirt"
+     "note": "reel frame z (0 at the eye, negative behind it): rear flange -69..-65 (d48, 3 tabs: M3 x 8 into the frame plate), pack -65..-49 (12 m of 1 mm Dyneema fills it to about r 21), front flange -49..-46 (d46) inside the rotor skirt"
     },
-    "rotor_od": 66.0,
+    "rotor_od": 52.0,
     "pin_out": 3.0,
-    "rotor_face_z": -40.0,
-    "cover_d": 80.0,
+    "rotor_face_z": -32.0,
+    "cover_d": 66.0,
     "cone_deg": 45.0,
     "peel_n": 0.8,
     "pin_cam": {
@@ -9761,13 +10396,13 @@
      "dwell_out_deg": 10.0,
      "note": "drag disc slot (rotor deg relative to the disc)"
     },
-    "bearings": "1 x 608ZZ in the reel frame plate; the stub runs in the stationary spool bore (printed bushing, as the GS reel); the idler on a 693ZZ; cluster shaft and lane in printed bushings",
+    "bearings": "no 608: the stub runs in a plain bushing in the reel frame plate and in the stationary spool bore (as the GS reel); the idler on a 693ZZ held by the frame plate and the gear cap; cluster shaft and lane in printed bushings",
     "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) in line behind the rail: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn"
    },
    "tow_limit_n": 40.0,
    "tow_limit_max_n": 50.0,
    "current_trips_a": {
-    "cock": 6.5,
+    "cock": 8.0,
     "take_up": 3.0,
     "tow": 6.5,
     "reel_in": 5.0,
@@ -9921,7 +10556,7 @@
   },
   "SPRING": {
    "name": "Century C-243 (5/8 x 6-1/2 in x 0.054 in wire)",
-   "qty": 2,
+   "qty": 3,
    "od": 16.0,
    "free_len": 165.1,
    "wire": 1.37,
@@ -9934,7 +10569,8 @@
     "note": "Century rating, about 100k cycles"
    },
    "max_ext": 265.0,
-   "max_ext_fallback": 256.5
+   "max_ext_fallback": 256.5,
+   "note": "D51i: three springs, the third on the centreline over the dart (same extension and preload: 265 mm full, D30)"
   },
   "SWITCHES": {
    "SW_HOME": {
@@ -9985,29 +10621,407 @@
      "dart_return": 0.0,
      "anchored": 0,
      "aim_deg": 34.0,
-     "dir": 1.0
+     "dir": 1.0,
+     "slack_mm": 0.0
     }
    ],
    [
     "cock",
-    4.0,
-    "Wiper FORWARD: sprag #1 drives the big gear, the carriage is drawn back; the spincast rotor turns backward and its pickup pin goes in. Stops short of the release (COCKED).",
+    0.5,
+    "Cock step 1 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
     {
-     "wiper_deg": 395.0,
-     "sleeve_deg": 395.0,
-     "cock": 0.9297546394320587,
+     "wiper_deg": 25.0,
+     "sleeve_deg": 25.0,
+     "cock": 0.05884523034380118,
      "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
      "dir": 1.0
     }
    ],
    [
     "take_up",
-    3.0,
-    "Wiper BACKWARD: the backstop holds the big gear, sprag #1 freewheels; the rotor pin comes out and winds the slack the cock made, until the line is straight.",
+    0.7,
+    "Take-up 1 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
     {
-     "wiper_deg": 95.0,
-     "sleeve_deg": 95.0,
+     "wiper_deg": -30.33972093706445,
+     "sleeve_deg": -30.33972093706445,
      "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 2 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -5.339720937064449,
+     "sleeve_deg": -5.339720937064449,
+     "cock": 0.11769046068760236,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 2 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -60.6794418741289,
+     "sleeve_deg": -60.6794418741289,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 3 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -35.6794418741289,
+     "sleeve_deg": -35.6794418741289,
+     "cock": 0.17653569103140354,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 3 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -91.01916281119335,
+     "sleeve_deg": -91.01916281119335,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 4 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -66.01916281119335,
+     "sleeve_deg": -66.01916281119335,
+     "cock": 0.23538092137520472,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 4 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -121.3588837482578,
+     "sleeve_deg": -121.3588837482578,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 5 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -96.3588837482578,
+     "sleeve_deg": -96.3588837482578,
+     "cock": 0.29422615171900596,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 5 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -151.69860468532224,
+     "sleeve_deg": -151.69860468532224,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 6 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -126.69860468532224,
+     "sleeve_deg": -126.69860468532224,
+     "cock": 0.3530713820628071,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 6 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -182.03832562238668,
+     "sleeve_deg": -182.03832562238668,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 7 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -157.03832562238668,
+     "sleeve_deg": -157.03832562238668,
+     "cock": 0.4119166124066083,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 7 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -212.37804655945112,
+     "sleeve_deg": -212.37804655945112,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 8 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -187.37804655945112,
+     "sleeve_deg": -187.37804655945112,
+     "cock": 0.47076184275040944,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 8 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -242.71776749651556,
+     "sleeve_deg": -242.71776749651556,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 9 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -217.71776749651556,
+     "sleeve_deg": -217.71776749651556,
+     "cock": 0.5296070730942106,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 9 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -273.05748843358003,
+     "sleeve_deg": -273.05748843358003,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 10 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -248.05748843358003,
+     "sleeve_deg": -248.05748843358003,
+     "cock": 0.5884523034380119,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 10 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -303.3972093706445,
+     "sleeve_deg": -303.3972093706445,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 11 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -278.3972093706445,
+     "sleeve_deg": -278.3972093706445,
+     "cock": 0.647297533781813,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 11 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -333.7369303077089,
+     "sleeve_deg": -333.7369303077089,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 12 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -308.7369303077089,
+     "sleeve_deg": -308.7369303077089,
+     "cock": 0.7061427641256142,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 12 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -364.07665124477336,
+     "sleeve_deg": -364.07665124477336,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 13 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -339.07665124477336,
+     "sleeve_deg": -339.07665124477336,
+     "cock": 0.7649879944694153,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 13 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -394.4163721818378,
+     "sleeve_deg": -394.4163721818378,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 14 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -369.4163721818378,
+     "sleeve_deg": -369.4163721818378,
+     "cock": 0.8238332248132166,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 14 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -424.75609311890224,
+     "sleeve_deg": -424.75609311890224,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 15 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -399.75609311890224,
+     "sleeve_deg": -399.75609311890224,
+     "cock": 0.8826784551570178,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 15 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -455.0958140559667,
+     "sleeve_deg": -455.0958140559667,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 16 of 16: wiper FORWARD 20 deg, sprag #1 drives the big gear and the carriage draws 11 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in): the cock stop, short of the release.",
+    {
+     "wiper_deg": -435.0958140559667,
+     "sleeve_deg": -435.0958140559667,
+     "cock": 0.9297546394320587,
+     "pin_out": 0.0,
+     "slack_mm": 11.34,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 16 of 16: wiper BACKWARD 49 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 11 mm back (stops early at 3 N): COCKED, the line straight.",
+    {
+     "wiper_deg": -484.24759080561824,
+     "sleeve_deg": -484.24759080561824,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
      "dir": -1.0
     }
    ],
@@ -10016,8 +11030,8 @@
     0.6,
     "Wiper FORWARD: the pin goes in, the relieved tooth lets go: the carriage throws the dart; the big gear runs on to rest.",
     {
-     "wiper_deg": 253.79999999999995,
-     "sleeve_deg": 253.79999999999995,
+     "wiper_deg": -325.4475908056183,
+     "sleeve_deg": -325.4475908056183,
      "cock": 0.0,
      "pin_out": 0.0,
      "dart_flight": 0.05,
@@ -10048,8 +11062,8 @@
     6.0,
     "Wiper BACKWARD: the rotor pin comes out and winds the line onto the spool: the rover winches toward the anchored dart; the worm holds the load when stopped.",
     {
-     "wiper_deg": -1246.2,
-     "sleeve_deg": -1246.2,
+     "wiper_deg": -1825.4475908056183,
+     "sleeve_deg": -1825.4475908056183,
      "pin_out": 1.0,
      "line_out_m": 1.6,
      "dir": -1.0
@@ -10069,8 +11083,8 @@
     3.0,
     "Wiper BACKWARD: the dart is reeled in until about 0.4 m remain.",
     {
-     "wiper_deg": -2146.2,
-     "sleeve_deg": -2146.2,
+     "wiper_deg": -2725.4475908056183,
+     "sleeve_deg": -2725.4475908056183,
      "line_out_m": 0.4,
      "dart_return": 0.6,
      "dir": -1.0
@@ -10081,8 +11095,8 @@
     4.0,
     "Wiper BACKWARD, slow: the line pulls the dart over the muzzle roller onto the cradle and tail first into the carriage until SW_SEATED.",
     {
-     "wiper_deg": -2506.2,
-     "sleeve_deg": -2506.2,
+     "wiper_deg": -3085.4475908056183,
+     "sleeve_deg": -3085.4475908056183,
      "line_out_m": 0.0,
      "dart_return": 1.0,
      "dir": -1.0
@@ -10090,16 +11104,402 @@
    ],
    [
     "re_cock",
-    4.0,
-    "Wiper FORWARD: the next cock (the big gear starts from its rest; the backstop kept it there through the reel).",
+    0.5,
+    "Cock step 1 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
     {
-     "wiper_deg": -2111.2,
-     "sleeve_deg": -2111.2,
+     "wiper_deg": -3060.4475908056183,
+     "sleeve_deg": -3060.4475908056183,
+     "cock": 0.05884523034380118,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 1 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3115.787311742683,
+     "sleeve_deg": -3115.787311742683,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 2 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3090.787311742683,
+     "sleeve_deg": -3090.787311742683,
+     "cock": 0.11769046068760236,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 2 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3146.1270326797476,
+     "sleeve_deg": -3146.1270326797476,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 3 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3121.1270326797476,
+     "sleeve_deg": -3121.1270326797476,
+     "cock": 0.17653569103140354,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 3 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3176.466753616812,
+     "sleeve_deg": -3176.466753616812,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 4 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3151.466753616812,
+     "sleeve_deg": -3151.466753616812,
+     "cock": 0.23538092137520472,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 4 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3206.806474553877,
+     "sleeve_deg": -3206.806474553877,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 5 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3181.806474553877,
+     "sleeve_deg": -3181.806474553877,
+     "cock": 0.29422615171900596,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 5 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3237.1461954909414,
+     "sleeve_deg": -3237.1461954909414,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 6 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3212.1461954909414,
+     "sleeve_deg": -3212.1461954909414,
+     "cock": 0.3530713820628071,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 6 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3267.485916428006,
+     "sleeve_deg": -3267.485916428006,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 7 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3242.485916428006,
+     "sleeve_deg": -3242.485916428006,
+     "cock": 0.4119166124066083,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 7 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3297.8256373650706,
+     "sleeve_deg": -3297.8256373650706,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 8 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3272.8256373650706,
+     "sleeve_deg": -3272.8256373650706,
+     "cock": 0.47076184275040944,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 8 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3328.1653583021352,
+     "sleeve_deg": -3328.1653583021352,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 9 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3303.1653583021352,
+     "sleeve_deg": -3303.1653583021352,
+     "cock": 0.5296070730942106,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 9 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3358.5050792392,
+     "sleeve_deg": -3358.5050792392,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 10 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3333.5050792392,
+     "sleeve_deg": -3333.5050792392,
+     "cock": 0.5884523034380119,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 10 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3388.8448001762645,
+     "sleeve_deg": -3388.8448001762645,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 11 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3363.8448001762645,
+     "sleeve_deg": -3363.8448001762645,
+     "cock": 0.647297533781813,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 11 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3419.184521113329,
+     "sleeve_deg": -3419.184521113329,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 12 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3394.184521113329,
+     "sleeve_deg": -3394.184521113329,
+     "cock": 0.7061427641256142,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 12 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3449.5242420503937,
+     "sleeve_deg": -3449.5242420503937,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 13 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3424.5242420503937,
+     "sleeve_deg": -3424.5242420503937,
+     "cock": 0.7649879944694153,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 13 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3479.8639629874583,
+     "sleeve_deg": -3479.8639629874583,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 14 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3454.8639629874583,
+     "sleeve_deg": -3454.8639629874583,
+     "cock": 0.8238332248132166,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 14 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3510.203683924523,
+     "sleeve_deg": -3510.203683924523,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 15 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -3485.203683924523,
+     "sleeve_deg": -3485.203683924523,
+     "cock": 0.8826784551570178,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 15 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -3540.5434048615875,
+     "sleeve_deg": -3540.5434048615875,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "re_cock",
+    0.5,
+    "Cock step 16 of 16: wiper FORWARD 20 deg, sprag #1 drives the big gear and the carriage draws 11 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in): the cock stop, short of the release.",
+    {
+     "wiper_deg": -3520.5434048615875,
+     "sleeve_deg": -3520.5434048615875,
      "cock": 0.9297546394320587,
      "pin_out": 0.0,
-     "dart_flight": 0.0,
-     "dart_return": 0.0,
+     "slack_mm": 11.34,
      "dir": 1.0
+    }
+   ],
+   [
+    "re_take_up",
+    0.7,
+    "Take-up 16 of 16: wiper BACKWARD 49 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 11 mm back (stops early at 3 N): COCKED, the line straight.",
+    {
+     "wiper_deg": -3569.695181611239,
+     "sleeve_deg": -3569.695181611239,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
     }
    ]
   ],
@@ -10162,13 +11562,428 @@
   "_CAP_R": 72.1,
   "_CAP_X": -18.661,
   "_CAP_Z": -69.643,
+  "_CK": {
+   "step_deg": 25.0,
+   "mm_per_deg": 0.567,
+   "pin_out_deg": 22.4,
+   "wind_margin_deg": 2.0,
+   "wind_duty": 0.6,
+   "max_slack_mm": 14.2,
+   "n_steps": 16,
+   "t_fwd_s": 0.5,
+   "t_back_s": 0.7,
+   "note": "mm_per_deg: carriage travel per forward wiper deg (rack on the r 50 pitch circle, 26/40: release table, linear to the cock stop); pin_out_deg: the drag disc slot pushes the pin out in 28 rotor deg (dwell 10 + spiral 18); t_fwd_s / t_back_s include the 300 ms reversal gap; 31 reversals, about 19 s for the whole cock (wind 55 deg per step with the full spool); never near the release (the last wind is at 395, 37.7 short of it: NEAR_RELEASE never trips)"
+  },
   "_CLU": -37.56757245284822,
+  "_COCK1": [
+   [
+    "cock",
+    0.5,
+    "Cock step 1 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": 25.0,
+     "sleeve_deg": 25.0,
+     "cock": 0.05884523034380118,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 1 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -30.33972093706445,
+     "sleeve_deg": -30.33972093706445,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 2 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -5.339720937064449,
+     "sleeve_deg": -5.339720937064449,
+     "cock": 0.11769046068760236,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 2 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -60.6794418741289,
+     "sleeve_deg": -60.6794418741289,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 3 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -35.6794418741289,
+     "sleeve_deg": -35.6794418741289,
+     "cock": 0.17653569103140354,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 3 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -91.01916281119335,
+     "sleeve_deg": -91.01916281119335,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 4 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -66.01916281119335,
+     "sleeve_deg": -66.01916281119335,
+     "cock": 0.23538092137520472,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 4 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -121.3588837482578,
+     "sleeve_deg": -121.3588837482578,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 5 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -96.3588837482578,
+     "sleeve_deg": -96.3588837482578,
+     "cock": 0.29422615171900596,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 5 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -151.69860468532224,
+     "sleeve_deg": -151.69860468532224,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 6 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -126.69860468532224,
+     "sleeve_deg": -126.69860468532224,
+     "cock": 0.3530713820628071,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 6 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -182.03832562238668,
+     "sleeve_deg": -182.03832562238668,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 7 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -157.03832562238668,
+     "sleeve_deg": -157.03832562238668,
+     "cock": 0.4119166124066083,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 7 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -212.37804655945112,
+     "sleeve_deg": -212.37804655945112,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 8 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -187.37804655945112,
+     "sleeve_deg": -187.37804655945112,
+     "cock": 0.47076184275040944,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 8 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -242.71776749651556,
+     "sleeve_deg": -242.71776749651556,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 9 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -217.71776749651556,
+     "sleeve_deg": -217.71776749651556,
+     "cock": 0.5296070730942106,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 9 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -273.05748843358003,
+     "sleeve_deg": -273.05748843358003,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 10 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -248.05748843358003,
+     "sleeve_deg": -248.05748843358003,
+     "cock": 0.5884523034380119,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 10 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -303.3972093706445,
+     "sleeve_deg": -303.3972093706445,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 11 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -278.3972093706445,
+     "sleeve_deg": -278.3972093706445,
+     "cock": 0.647297533781813,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 11 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -333.7369303077089,
+     "sleeve_deg": -333.7369303077089,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 12 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -308.7369303077089,
+     "sleeve_deg": -308.7369303077089,
+     "cock": 0.7061427641256142,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 12 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -364.07665124477336,
+     "sleeve_deg": -364.07665124477336,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 13 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -339.07665124477336,
+     "sleeve_deg": -339.07665124477336,
+     "cock": 0.7649879944694153,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 13 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -394.4163721818378,
+     "sleeve_deg": -394.4163721818378,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 14 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -369.4163721818378,
+     "sleeve_deg": -369.4163721818378,
+     "cock": 0.8238332248132166,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 14 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -424.75609311890224,
+     "sleeve_deg": -424.75609311890224,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 15 of 16: wiper FORWARD 25 deg, sprag #1 drives the big gear and the carriage draws 14 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in).",
+    {
+     "wiper_deg": -399.75609311890224,
+     "sleeve_deg": -399.75609311890224,
+     "cock": 0.8826784551570178,
+     "pin_out": 0.0,
+     "slack_mm": 14.174999999999999,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 15 of 16: wiper BACKWARD 55 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 14 mm back (stops early at 3 N).",
+    {
+     "wiper_deg": -455.0958140559667,
+     "sleeve_deg": -455.0958140559667,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ],
+   [
+    "cock",
+    0.5,
+    "Cock step 16 of 16: wiper FORWARD 20 deg, sprag #1 drives the big gear and the carriage draws 11 mm; that much line goes slack between the eye and the yoke post (the rotor turns backward, its pin goes in): the cock stop, short of the release.",
+    {
+     "wiper_deg": -435.0958140559667,
+     "sleeve_deg": -435.0958140559667,
+     "cock": 0.9297546394320587,
+     "pin_out": 0.0,
+     "slack_mm": 11.34,
+     "dir": 1.0
+    }
+   ],
+   [
+    "take_up",
+    0.7,
+    "Take-up 16 of 16: wiper BACKWARD 49 deg, the backstop holds the cock, sprag #1 freewheels; the pin comes out in the first 22.4 deg, then winds the 11 mm back (stops early at 3 N): COCKED, the line straight.",
+    {
+     "wiper_deg": -484.24759080561824,
+     "sleeve_deg": -484.24759080561824,
+     "pin_out": 1.0,
+     "slack_mm": 0.0,
+     "dir": -1.0
+    }
+   ]
+  ],
   "_CS": 395.0,
+  "_LPD": 0.45814892864851153,
   "_R": {
    "rotor_ratio": 1.25,
-   "spool_r_empty": 18.0,
-   "spool_r_full": 25.5,
-   "line_m": 20.0,
+   "spool_r_empty": 14.0,
+   "spool_r_full": 21.0,
+   "line_m": 12.0,
    "layout": "IN LINE (D51g): the spool axis is the line axis, parallel to the dart axis through the tail knot",
    "axis": {
     "rail_y": -3.5,
@@ -10197,22 +12012,22 @@
     "note": "coupler 50T -> cluster 25T (drive bracket on the deck) -> bevel 20T / 20T (apex world y 72) -> lane d10 beside the rail (rail y -68, w 42) -> lane gear 20T -> idler 28T (693ZZ) -> rotor gear 32T: rotor = 2 x 20/32 = 1.25 x wiper, same sense as the wiper (positive about the rail's forward axis), both directions"
    },
    "spool": {
-    "core_d": 36.0,
+    "core_d": 28.0,
     "flange_d": [
-     68.0,
-     60.0
+     48.0,
+     46.0
     ],
     "taper_deg": 4.0,
     "z": [
-     -86.0,
-     -56.0
+     -69.0,
+     -46.0
     ],
-    "note": "reel frame z (0 at the eye, negative behind it): rear flange -86..-81 (d68), pack -81..-59, front flange -59..-56 (d60) inside the rotor skirt"
+    "note": "reel frame z (0 at the eye, negative behind it): rear flange -69..-65 (d48, 3 tabs: M3 x 8 into the frame plate), pack -65..-49 (12 m of 1 mm Dyneema fills it to about r 21), front flange -49..-46 (d46) inside the rotor skirt"
    },
-   "rotor_od": 66.0,
+   "rotor_od": 52.0,
    "pin_out": 3.0,
-   "rotor_face_z": -40.0,
-   "cover_d": 80.0,
+   "rotor_face_z": -32.0,
+   "cover_d": 66.0,
    "cone_deg": 45.0,
    "peel_n": 0.8,
    "pin_cam": {
@@ -10221,12 +12036,14 @@
     "dwell_out_deg": 10.0,
     "note": "drag disc slot (rotor deg relative to the disc)"
    },
-   "bearings": "1 x 608ZZ in the reel frame plate; the stub runs in the stationary spool bore (printed bushing, as the GS reel); the idler on a 693ZZ; cluster shaft and lane in printed bushings",
+   "bearings": "no 608: the stub runs in a plain bushing in the reel frame plate and in the stationary spool bore (as the GS reel); the idler on a 693ZZ held by the frame plate and the gear cap; cluster shaft and lane in printed bushings",
    "note": "Harry's ground-station spincast (kedge/gs/gs_gen.py) in line behind the rail: stationary spool, rotor with a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds (wiper FORWARD). rotor_ratio = rotor turns per wiper turn"
   },
   "_REL": 432.7,
   "_REST": 553.8,
-  "_W0": 0.0
+  "_W0": 0.0,
+  "_W1": -484.24759080561824,
+  "_WF": -325.4475908056183
  },
  "errors": []
 }

@@ -45,7 +45,7 @@ Read this before any hands-on step.
   lead #2 out; telemetry shows `phase` `REST` and `H` (SW_HOME) closed in `sw`; the line is slack (no tension); the
   dart reads IDLE on the operator page, or its loop plug is out.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
-  No spring guard in the MVP (decision D51c): nobody within 1 m beside the rail while it is cocked, check both spring
+  No spring guard in the MVP (decision D51c): nobody within 1 m beside the rail while it is cocked, check all six spring
   hooks every session, cock only as part of a shot. The spring hooks have little margin at full draw (about 40 N
   each against the 38.4 N rating of the Century C-243, decision D30): stand beside the base, not behind or in front
   of the springs.

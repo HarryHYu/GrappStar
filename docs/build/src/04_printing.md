@@ -34,14 +34,14 @@ are in (section 1, order of work).
 ## Day-one risk coupons (print before any big part)
 
 Two plates from the base print pack with small test pieces of the riskiest features. They were made for the D50
-base; D51 still uses these features: printed contact, bearing seats (608, 693ZZ, CSK20PP), heat-set inserts and nut
+base; D51 still uses these features: printed contact, bearing seats (693ZZ, CSK20PP; the 608 seat is no longer used), heat-set inserts and nut
 traps, key rib, gear meshes, shear pin. Skip the swing splitter, dog clutch and slip clutch tests (D51 has none of
 those parts). Do not print the big base parts until the coupons D51 uses pass.
 
 Plates: `base/pack/coupons/risk_plate_1_PLA.3mf` (PLA, 24 pieces) and `risk_plate_2_PPA-CF.3mf` (PPA-CF, 26 pieces). Each
 piece is also there on its own (`base/pack/coupons/rcN_*.stl`) for a reprint. A printable copy of the test sheet is
 `base/pack/coupons/COUPON_TEST.pdf`. The coupons need a few bought parts (MEASURE_LIST C21): M3 screws and a jam
-nut, heat-set inserts, one each of 608ZZ, F693ZZ and 693ZZ, a CSK20PP.
+nut, heat-set inserts, one each of F693ZZ and 693ZZ, a CSK20PP (no 608: skip its seat).
 Take the CSK20PP and bearings back out of the coupons after testing: they go into the base.
 
 If a coupon fails: write down which test and what you saw, and do not change the CAD yourself. The sheet names the
@@ -76,7 +76,7 @@ Before printing the base:
 
 1. The wiper and spring numbers are in params.py, and the D51 base pipeline (`bash run_all.sh d51 out/d51` in
    `base/`) and the physics were re-run (section 14, "After you measure"); the audit reads CLEAN.
-2. Print one test part from the pack in PPA-CF and check a 608 drops into its seat with a firm thumb press, and an
+2. Print one test part from the pack in PPA-CF and check the 693ZZ drops into the reel idler's seat with a firm thumb press, and an
    M3 heat-set insert sets straight. Keep hole compensation at 0 for base parts: base fits are
    tuned in the CAD through the coupons, not in the slicer.
 3. PPA-CF: as in the PPA-CF paragraph and the settings table at the top of this section.

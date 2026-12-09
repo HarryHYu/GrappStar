@@ -432,7 +432,7 @@ D51 = dict(
                    "rest again at 553.8. The cock stops 37.7 short of the release so the fire run first retracts the "
                    "pickup pin (dwell out 10 + spiral 18 = 28 rotor deg = 22.4 wiper deg, 15 deg margin)"),
     index=dict(bumps=6, bump_deg=24.0, note="SW_INDEX cam on the coupler: 6 raised lands 24 deg wide (4 deg ramps) every 60 deg"),
-    reel=dict(rotor_ratio=(50.0 / 25.0) * (20.0 / 32.0), spool_r_empty=18.0, spool_r_full=25.5, line_m=20.0,
+    reel=dict(rotor_ratio=(50.0 / 25.0) * (20.0 / 32.0), spool_r_empty=14.0, spool_r_full=21.0, line_m=12.0,
               layout="IN LINE (D51g): the spool axis is the line axis, parallel to the dart axis through the tail knot",
               axis=dict(rail_y=-3.5, rail_w=82.2, eye_u=-204.97,
                         note="rail frame: the reel axis 4.5 off the dart centre line, where the v35 tail tie holes put the "
@@ -444,34 +444,50 @@ D51 = dict(
                               "lane d10 beside the rail (rail y -68, w 42) -> lane gear 20T -> idler 28T (693ZZ) -> rotor "
                               "gear 32T: rotor = 2 x 20/32 = 1.25 x wiper, same sense as the wiper (positive about the "
                               "rail's forward axis), both directions"),
-              spool=dict(core_d=36.0, flange_d=(68.0, 60.0), taper_deg=4.0, z=(-86.0, -56.0),
-                         note="reel frame z (0 at the eye, negative behind it): rear flange -86..-81 (d68), pack -81..-59, "
-                              "front flange -59..-56 (d60) inside the rotor skirt"),
-              rotor_od=66.0, pin_out=3.0, rotor_face_z=-40.0, cover_d=80.0, cone_deg=45.0,
+              spool=dict(core_d=28.0, flange_d=(48.0, 46.0), taper_deg=4.0, z=(-69.0, -46.0),
+                         note="reel frame z (0 at the eye, negative behind it): rear flange -69..-65 (d48, 3 tabs: M3 x 8 into "
+                              "the frame plate), pack -65..-49 (12 m of 1 mm Dyneema fills it to about r 21), front flange "
+                              "-49..-46 (d46) inside the rotor skirt"),
+              rotor_od=52.0, pin_out=3.0, rotor_face_z=-32.0, cover_d=66.0, cone_deg=45.0,
               peel_n=0.8,                                                    # end-pull peel at the eye (kedge/gs/physics_gs.py)
               pin_cam=dict(dwell_in_deg=20.0, spiral_deg=18.0, dwell_out_deg=10.0, note="drag disc slot (rotor deg relative to the disc)"),
-              bearings="1 x 608ZZ in the reel frame plate; the stub runs in the stationary spool bore (printed bushing, as the "
-                       "GS reel); the idler on a 693ZZ; cluster shaft and lane in printed bushings",
+              bearings="no 608: the stub runs in a plain bushing in the reel frame plate and in the stationary spool bore "
+                       "(as the GS reel); the idler on a 693ZZ held by the frame plate and the gear cap; cluster shaft and "
+                       "lane in printed bushings",
               note="Harry's ground-station spincast (kedge/gs/gs_gen.py) in line behind the rail: stationary spool, rotor with "
                    "a pickup pin moved by a friction drag disc: OUT when the rotor winds (wiper BACKWARD), IN when it unwinds "
                    "(wiper FORWARD). rotor_ratio = rotor turns per wiper turn"),
-    tension=dict(k_n_per_a=11.7, offset_n=-1.5, takeup_n=3.0, approach_n=20.0, tow_limit_n=40.0, tow_limit_max_n=50.0,
-                 tow_cap_m=dict(n40=1.6, n50=2.4, note="the carriage stays on its front stop (spring preload 19.9 N, 0.8 margin) "
+    tension=dict(k_n_per_a=14.3, offset_n=-1.5, takeup_n=3.0, approach_n=20.0, tow_limit_n=40.0, tow_limit_max_n=50.0,
+                 tow_cap_m=dict(n40=0.9, n50=1.2, note="the carriage stays on its front stop (3 springs, preload 29.9 N, 0.8 margin) "
                                                        "only above these dart distances at 40 / 50 N: the line's turn over the lip "
                                                        "roller pushes it T (1 - cos a); physics d51_physics.json tow_push"),
-                 note="T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL spool (r 25.5): "
+                 note="T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL spool (r 21): "
                       "wiper 0.909 N m/A (common.Wiper), drive 0.833 (four meshes incl. one bevel, two plain bushings), rotor "
-                      "1.25, path gain 2.03 (pickup pin wrap 1.42, the nose cone 1.40: 39 deg over the rotor edge and 39 deg "
+                      "1.25, path gain 2.02 (pickup pin wrap 1.42, the nose cone 1.40: 38 deg over the rotor edge and 38 deg "
                       "in the eye, lip roller 1.02; no pulley); base/physics/d51.py. Calibrate with the luggage scale (MEASURE G9). Physics: base/out/d51/physics"),
-    trips_a=dict(cock=6.5, take_up=3.0, tow=6.5, reel_in=5.0, approach=3.0, blank_ms=50, hold_ms=30, tow_avg_ms=200),
+    trips_a=dict(cock=8.0, take_up=3.0, tow=6.5, reel_in=5.0, approach=3.0, blank_ms=50, hold_ms=30, tow_avg_ms=200),
     # ---- CAD keys
     pitch_deg=34.0,
     reel_mount=dict(block_u=(-190.27, -178.27), block_w=(24.0, 58.0), half_width=28.0, screws="4 x M3 x 20 from the block front "
                     "into the reel frame flange", note="the reel hangs on the rail's rear end, under the cocked yoke (w <= 58)"),
     backstop=dict(part="CSK20PP #2 in the big gear hub on a fixed d20 keyed stub", sense="big gear turns forward (cock) only"),
     cock_frac=223.95 / 240.87,           # carriage travel at the cock stop / stroke (release table)
+    # ---- firmware keys (D51j): the INTERLEAVED cock. The in-line line runs from the eye to the pusher, so the cock (the
+    # pusher 224 mm towards the eye) would leave 224 mm of line slack in the 40 to 60 mm between the eye and the cocked
+    # yoke. Instead: forward step_deg (the carriage draws step_deg x mm_per_deg, at most 14.2 mm of slack), then backward
+    # pin_out_deg + wind_margin_deg to push the pin out, then wind that length back (wiper deg = mm / line per wiper deg
+    # at the pack radius, 1.25 x 2 pi r_pack / 360: 0.458 mm per deg with the full spool), each wind stopping early at
+    # tension.takeup_n; repeat to the cock stop (16 steps). The TAKE_UP after the last step tops up to takeup_n.
+    # 25 deg is the largest step whose hanging loop clears every part by 2 mm (30 deg drapes it on the rail-rear block).
+    cock_steps=dict(step_deg=25.0, mm_per_deg=0.567, pin_out_deg=22.4, wind_margin_deg=2.0, wind_duty=0.6,
+                    max_slack_mm=14.2, n_steps=16, t_fwd_s=0.5, t_back_s=0.7,
+                    note="mm_per_deg: carriage travel per forward wiper deg (rack on the r 50 pitch circle, 26/40: "
+                         "release table, linear to the cock stop); pin_out_deg: the drag disc slot pushes the pin out in "
+                         "28 rotor deg (dwell 10 + spiral 18); t_fwd_s / t_back_s include the 300 ms reversal gap; 31 "
+                         "reversals, about 19 s for the whole cock (wind 55 deg per step with the full spool); never "
+                         "near the release (the last wind is at 395, 37.7 short of it: NEAR_RELEASE never trips)"),
     spring_guard=False,
-    footprint=dict(x=(-50.0, 165.0), y=(-80.0, 230.0)),
+    footprint=dict(x=(-187.5, 60.4), y=(-83.0, 190.0)),       # D51 compact deck (one tile long, two wide)
 )
 D51["angles"] = dict(release=D51["shot"]["release_deg"], rest=D51["shot"]["cycle_deg"], cock_stop=D51["shot"]["cock_stop_deg"])
 
@@ -480,8 +496,8 @@ if BUILD == "D51":
     _R = D51["reel"]
     LAYOUT = dict(LAYOUT)
     LAYOUT["footprint"] = dict(x=D51["footprint"]["x"], y=D51["footprint"]["y"],
-                               note="D51: motor, drive bracket, electronics bay and end block on two deck tiles; the in-line "
-                                    "reel hangs on the rail's rear end behind the deck (to world x -305, z -150)")
+                               note="D51 compact: motor, drive bracket, electronics bay (under the rail rear) and end block on "
+                                    "two deck tiles; the in-line reel hangs on the rail's rear end, just behind the deck")
     LAYOUT["axes"] = dict(LAYOUT["axes"])
     LAYOUT["axes"].pop("reel_unit_capstan", None)
     LAYOUT["axes"].pop("aim_crank", None)
@@ -492,7 +508,7 @@ if BUILD == "D51":
                                                _AX["eye_u"] * _sa + _AX["rail_w"] * _ca),
                                        axis=(_ca, 0.0, _sa),
                                        note="D51 in-line reel axis (the line axis) at the eye; the reel body lies behind it "
-                                            "(-102 along the axis): rotor gear, frame plate 608, spool, rotor, nose cone")
+                                            "(-86 along the axis): gear cap, rear gears, frame plate, spool, rotor, nose cone")
     _CLU = -math.sqrt((1.5 * 75.0 / 2.0 + 0.1) ** 2 - 42.0 ** 2)          # cluster on the bus gear circle at rail w 42
     LAYOUT["axes"]["cluster"] = dict(owner="spincast", origin=(_CLU * _ca - 42.0 * _sa, 0.0, _CLU * _sa + 42.0 * _ca),
                                      axis=(0, 1, 0), y=(29.5, 62.5),
@@ -502,29 +518,39 @@ if BUILD == "D51":
                                   note="lane d10 parallel to the rail (rail y -68, w 42): bevel 20T at the front, lane gear 20T "
                                        "behind the reel frame plate")
     LAYOUT["stack"] = [
-        dict(y=(0.5, 46.0), part="drum_coupler: hub on the wiper shaft, printed shear pin (D26), SW_INDEX cam y 33.5..38.5", owner="cad-drum"),
+        dict(y=(0.5, 46.0), part="drum_coupler: hub on the wiper shaft, printed shear pin d4.8 (about 7 N m, D51i), SW_INDEX cam y 33.5..38.5", owner="cad-drum"),
         dict(y=(40.0, 48.0), part="bus gear m1.5 50T on the coupler: drives the D51 cluster spur 25T", owner="cad-drum"),
         dict(y=(29.5, 62.5), part="D51 cluster shaft (rear arm bushing, spur 40..48, plate 48.5..53.5, bevel 57..62.7)", owner="spincast"),
-        dict(y=(100.5, 111.0), part="D51 drive ring (hex bore on the shaft hex, bolted to the LAUNCH sleeve flange)", owner="spincast"),
-        dict(y=(111.0, 193.0), part="LAUNCH sleeve: flange, rail cheek journals, drive gear 26T m2.5 on sprag #1 (y 142.5..158.5)", owner="cad-launch"),
-        dict(y=(187.0, 193.0), part="sleeve outboard bushing in the D51 end block", owner="spincast"),
-        dict(y=(106.0, 198.5), part="main shaft d12 spigot through the launch sleeve", owner="cad-drum"),
-        dict(y=(195.0, 201.5), part="spigot end cap (the old magnet cap: holds the shaft endwise)", owner="cad-drum"),
+        dict(y=(100.5, 111.0), part="D51 launch sleeve hex ring (one part with the sleeve): slides on the shaft hex, drives both ways", owner="cad-launch"),
+        dict(y=(111.0, 182.0), part="LAUNCH sleeve: flange, rail cheek journals, drive gear 26T m2.5 on sprag #1 (y 142.5..158.5)", owner="cad-launch"),
+        dict(y=(174.5, 184.0), part="sleeve outboard bushing (to y 182) and thrust lip in the D51 end block", owner="spincast"),
+        dict(y=(106.0, 188.3), part="main shaft d12 spigot through the launch sleeve", owner="cad-drum"),
+        dict(y=(185.0, 191.5), part="spigot end cap (the old magnet cap: holds the shaft endwise)", owner="cad-drum"),
     ]
     LAYOUT["keep_out"] = dict(rail="rail fixed at 34 deg", line="D51 line: straight on the line axis from the reel eye through the pusher hole to the tail knot (no pulley)")
     SPRAG = dict(SPRAG, roles={1: "spring cock and fire (drive gear)", 2: "big gear backstop (D51)"})
-    B608 = dict(B608, qty_buying=1)
+    SPRING = dict(SPRING, qty=3, note="D51i: three springs, the third on the centreline over the dart (same extension "
+                                      "and preload: 265 mm full, D30)")
+    LINE = dict(LINE, length_m=12.0)      # D51 compact spool: 12 m (the rover winches about 4 m)
+    B608 = dict(B608, qty_buying=0)      # D51 compact: no 608 (the reel stub runs in plain bushings)
     DART = dict(DART, mass_kg=0.2496, version="v35", folded_bbox=dict(x=(0.0, 152.0), y=(-40.5, 40.5), z=(-21.0, 21.3)),
                 tether="tail face, two d2.0 holes, tied to itself (v34/v35 tail tie)")
     AIM = dict(AIM, pitch_min=D51["pitch_deg"], pitch_max=D51["pitch_deg"], fixed=True,
-               note="D51: no aim train; the rail is fixed at D51 pitch_deg by the end block strut")
+               note="D51: no aim train; the rail is fixed at D51 pitch_deg by the end block (its pad on the rail wall)")
     LAUNCH = dict(LAUNCH, spring_guard=False, fixed_pitch=D51["pitch_deg"],
-                  flight=dict(range_m=4.31, apex_m=1.24, pitch_deg=D51["pitch_deg"], t_flight_s=0.86,
-                              note="D51: KEDGE v35 249.6 g, 0.8 N spincast peel, 34 deg (base/out/d51/physics)"))
+                  carriage_mass_g=88.0,   # D51i estimate: as built 80.5 g + the yoke's centre spring post (6 g) + its peg (1 g)
+                  flight=dict(range_m=6.38, apex_m=1.66, pitch_deg=D51["pitch_deg"], t_flight_s=1.02, v_muzzle=9.41,
+                              note="D51i: three springs (18.1 J), KEDGE v35 249.6 g, 0.8 N spincast peel, 34 deg "
+                                   "(base/out/d51/physics)"))
     REEL = dict(owner="spincast", spincast=D51["reel"], tow_limit_n=D51["tension"]["tow_limit_n"],
                 tow_limit_max_n=D51["tension"]["tow_limit_max_n"], current_trips_a=D51["trips_a"],
                 rover_mount=REEL.get("rover_mount", "flat deck"))
-    FRAMEWORK = dict(FRAMEWORK, ebay=dict(x=(52.0, 176.0), y=(73.0, 197.0), note="D51: under the rail between the drive bracket and the end block, so the deck is two tiles"))
+    FRAMEWORK = dict(FRAMEWORK,
+                     ebay=dict(x=(-181.5, -57.5), y=(60.0, 184.0), yaw=270.0,
+                               note="D51 compact: under the rail's rear half behind the drive bracket; the wire exits face the "
+                                    "motor (+x), the USB faces the deck's rear edge"),
+                     motor_support=dict(plate_x=(-111.0, 104.0), plate_z=(-100.0, 120.0), leg_x=(-108.0, -78.0),
+                                        leg_y=(-55.0, -30.0), bridge_z=(-22.0, 22.0), foot_dx=(16.0, 3.0)))
     SWITCHES = dict(
         SW_HOME=dict(owner="cad-launch", closes="carriage on its front stop", gpio=21,
                      role="cock reference (opening edge), shot done (closed after the 0.5 s rebound window), cock interlock"),
@@ -540,7 +566,7 @@ if BUILD == "D51":
         prepare=(100, 109, "all", "print, inserts, drill the rover, deck"),
         motor=(110, 119, "all", "motor leg, motor plate, wiper on the puck, can stay"),
         drive=(120, 129, "all", "coupler, shear pin, drive bracket, cluster, SW_INDEX"),
-        launcher=(130, 149, "all", "rail bench sub-assembly, the reel on the bench and on the rail rear, rail onto the base, end block, strut, lane"),
+        launcher=(130, 149, "all", "rail bench sub-assembly, the reel on the bench and on the rail rear, rail onto the base, end block, lane, gear cap"),
         line=(150, 159, "all", "thread the tether"),
         electronics=(160, 169, "all", "electronics bay and wiring"),
         test_stage_only=(900, 999, "all", "springs (test stage)"),
@@ -548,31 +574,55 @@ if BUILD == "D51":
     ASSEMBLY_STAGE_OVERRIDES = {}
     _W0 = 0.0
     _CS, _REL, _REST = D51["angles"]["cock_stop"], D51["angles"]["release"], D51["angles"]["rest"]
-    # S keys (D51): wiper_deg (main shaft, coupler, bus gear, drive ring, sleeve; rotor = wiper x 1.25), sleeve_deg
-    # (= wiper_deg: the drive ring is bolted to the sleeve), cock (0..1), fired, pin_out (0 in .. 1 out, set by the
-    # last direction), line_out_m, dart_flight, dart_return, anchored, aim_deg (fixed 34), rotor_deg (optional).
+    _CK = D51["cock_steps"]
+    _LPD = D51["reel"]["rotor_ratio"] * 2.0 * math.pi * D51["reel"]["spool_r_full"] / 360.0   # line per backward wiper deg
+
+    def _interleaved_cock(w, pre=""):
+        """D51j: the cock as forward steps of step_deg, each followed by a backward wind of its slack (pin out first)."""
+        out, c, k = [], 0.0, 0
+        n_ = int(math.ceil(_CS / _CK["step_deg"] - 1e-9))
+        while c < _CS - 1e-6:
+            k += 1
+            c1 = min(c + _CK["step_deg"], _CS)
+            dx = (c1 - c) * _CK["mm_per_deg"]
+            w += c1 - c
+            last = c1 >= _CS - 1e-6
+            out.append((pre + "cock", _CK["t_fwd_s"],
+                        f"Cock step {k} of {n_}: wiper FORWARD {c1 - c:.0f} deg, sprag #1 drives the big gear and the carriage "
+                        f"draws {dx:.0f} mm; that much line goes slack between the eye and the yoke post (the rotor turns "
+                        f"backward, its pin goes in)" + (": the cock stop, short of the release." if last else "."),
+                        dict(wiper_deg=w, sleeve_deg=w, cock=D51["cock_frac"] * c1 / _CS, pin_out=0.0, slack_mm=dx, dir=1.0)))
+            wb = _CK["pin_out_deg"] + _CK["wind_margin_deg"] + dx / _LPD
+            w -= wb
+            out.append((pre + "take_up", _CK["t_back_s"],
+                        f"Take-up {k} of {n_}: wiper BACKWARD {wb:.0f} deg, the backstop holds the cock, sprag #1 freewheels; "
+                        f"the pin comes out in the first {_CK['pin_out_deg']:g} deg, then winds the {dx:.0f} mm back (stops "
+                        f"early at {D51['tension']['takeup_n']:g} N)" + (": COCKED, the line straight." if last else "."),
+                        dict(wiper_deg=w, sleeve_deg=w, pin_out=1.0, slack_mm=0.0, dir=-1.0)))
+            c = c1
+        return out, w
+    _COCK1, _W1 = _interleaved_cock(0.0)
+    _WF = _W1 + (_REST - _CS)                    # the shaft after the fire run
+    # S keys (D51): wiper_deg (main shaft, coupler, bus gear, sleeve; rotor = wiper x 1.25), sleeve_deg
+    # (= wiper_deg: the sleeve's hex ring rides the shaft hex), cock (0..1), fired, pin_out (0 in .. 1 out, set by the
+    # last direction), line_out_m, dart_flight, dart_return, anchored, aim_deg (fixed 34), rotor_deg (optional),
+    # slack_mm (D51j: line slack between the eye and the yoke post during a cock step; launch.line_path hangs it).
     TIMELINE = [
         ("load", 2.0, "Dart seated on the carriage (SW_SEATED), carriage home (SW_HOME), rail fixed at 34 deg, line taut.",
          dict(wiper_deg=0.0, sleeve_deg=0.0, cock=0.0, fired=0, pin_out=1.0, line_out_m=0.0, dart_flight=0.0,
-              dart_return=0.0, anchored=0, aim_deg=D51["pitch_deg"], dir=1.0)),
-        ("cock", 4.0, "Wiper FORWARD: sprag #1 drives the big gear, the carriage is drawn back; the spincast rotor turns backward and its pickup pin goes in. Stops short of the release (COCKED).",
-         dict(wiper_deg=_CS, sleeve_deg=_CS, cock=D51["cock_frac"], pin_out=0.0, dir=1.0)),
-        ("take_up", 3.0, "Wiper BACKWARD: the backstop holds the big gear, sprag #1 freewheels; the rotor pin comes out and winds the slack the cock made, until the line is straight.",
-         dict(wiper_deg=_CS - 300.0, sleeve_deg=_CS - 300.0, pin_out=1.0, dir=-1.0)),
+              dart_return=0.0, anchored=0, aim_deg=D51["pitch_deg"], dir=1.0, slack_mm=0.0)),
+    ] + _COCK1 + [
         ("fire", 0.6, "Wiper FORWARD: the pin goes in, the relieved tooth lets go: the carriage throws the dart; the big gear runs on to rest.",
-         dict(wiper_deg=_CS - 300.0 + (_REST - _CS), sleeve_deg=_CS - 300.0 + (_REST - _CS), cock=0.0,
+         dict(wiper_deg=_W1 + (_REST - _CS), sleeve_deg=_W1 + (_REST - _CS), cock=0.0,
               pin_out=0.0, dart_flight=0.05, dir=1.0)),
         ("flight", 1.5, "Dart in flight; the line peels off the front of the stationary spool through the eye (about 0.8 N).",
          dict(dart_flight=1.0, line_out_m=4.6, fired=1, dir=0.0)),
         ("anchor", 4.0, "The dart plants its foot and screws its two drills into the ground.", dict(anchored=1)),
         ("tow", 6.0, "Wiper BACKWARD: the rotor pin comes out and winds the line onto the spool: the rover winches toward the anchored dart; the worm holds the load when stopped.",
-         dict(wiper_deg=_REST - 1800.0, sleeve_deg=_REST - 1800.0, pin_out=1.0, line_out_m=1.6, dir=-1.0)),
+         dict(wiper_deg=_WF - 1500.0, sleeve_deg=_WF - 1500.0, pin_out=1.0, line_out_m=1.6, dir=-1.0)),
         ("release", 2.0, "The base stops (the worm holds the line), then the dart unscrews its drills and lets go.", dict(anchored=0, dir=0.0)),
         ("reel_in", 3.0, "Wiper BACKWARD: the dart is reeled in until about 0.4 m remain.",
-         dict(wiper_deg=_REST - 2700.0, sleeve_deg=_REST - 2700.0, line_out_m=0.4, dart_return=0.6, dir=-1.0)),
+         dict(wiper_deg=_WF - 2400.0, sleeve_deg=_WF - 2400.0, line_out_m=0.4, dart_return=0.6, dir=-1.0)),
         ("approach", 4.0, "Wiper BACKWARD, slow: the line pulls the dart over the muzzle roller onto the cradle and tail first into the carriage until SW_SEATED.",
-         dict(wiper_deg=_REST - 3060.0, sleeve_deg=_REST - 3060.0, line_out_m=0.0, dart_return=1.0, dir=-1.0)),
-        ("re_cock", 4.0, "Wiper FORWARD: the next cock (the big gear starts from its rest; the backstop kept it there through the reel).",
-         dict(wiper_deg=_REST - 3060.0 + _CS, sleeve_deg=_REST - 3060.0 + _CS, cock=D51["cock_frac"], pin_out=0.0,
-              dart_flight=0.0, dart_return=0.0, dir=1.0)),
-    ]
+         dict(wiper_deg=_WF - 2760.0, sleeve_deg=_WF - 2760.0, line_out_m=0.0, dart_return=1.0, dir=-1.0)),
+    ] + _interleaved_cock(_WF - 2760.0, "re_")[0]

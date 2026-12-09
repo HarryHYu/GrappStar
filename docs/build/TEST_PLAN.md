@@ -76,13 +76,13 @@ step "Rail bench 2"): estop, fire to empty it, turn the sprag over.
 
 ## Stage 5. Springs on, no dart
 
-Fit both springs. Rail pointing at a clear area. The firmware's `require_seated false` for this stage only.
+Fit all three springs (the centre one over the dart path last). Rail pointing at a clear area. The firmware's `require_seated false` for this stage only.
 
 1. Cock and fire once. Look at every part of the launch train after the shot.
 2. Five more shots. Check the stop flexures, the carriage, the rack teeth and the big gear's last tooth each time.
-3. Watch `amps` while cocking: the physics expects about 4.7 A at the cock stop (trip 6.5 A).
+3. Watch `amps` while cocking: the physics expects about 6.3 A at the cock stop (trip 8 A).
 
-Pass: nothing cracks or loosens over 6 shots, the cock current peaks under 6.5 A. If it fails: cracks at the stops:
+Pass: nothing cracks or loosens over 6 shots, the cock current peaks under 8 A. If it fails: cracks at the stops:
 stop and report. STALL while cocking: the springs are stronger than planned (MEASURE_LIST B2) or something binds.
 Then set `require_seated` true again (or power-cycle) before stage 6.
 
@@ -95,7 +95,7 @@ peel force first (MEASURE_LIST G15).
 1. Load the dummy (SW_SEATED closed), `cock` (cock and take-up), fire. Walk out only after the approach checklist
    (build guide section 2).
 2. Film it side-on in slow motion with a tape in view (G5). Measure the range from the ground point under the rail
-   pivot (G6): the physics says about 4.3 m with a 0.8 N peel, 4.9 m with 0.5 N.
+   pivot (G6): the physics says about 6.4 m with a 0.8 N peel, 7.2 m with 0.5 N.
 3. Check the line paid out with no loops and peeled cleanly off the spool front (no tangles at the eye).
 
 Pass: clean exit, nose first, clean payout, range within 30 percent of the physics.

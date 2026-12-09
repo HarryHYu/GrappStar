@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-09 00:14 Sydney time from commit `431068e`.
+Built 2026-12-09 11:13 Sydney time from commit `1492fca`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -17,7 +17,7 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 ## First session back: what to do, in order
 
-Everything else waits until these are done. The measuring takes an afternoon; the coupons wait for the 608s to arrive.
+Everything else waits until these are done. The measuring takes an afternoon; nothing has to be bought.
 
 ### 1. Read (15 minutes)
 
@@ -35,11 +35,11 @@ Write each number into `docs/build/MEASURE_RESULTS.md` (a fill-in sheet; print i
    tape (the spring is longer than a caliper), then hang about 1, 2 and 3 kg of water bottles (weigh each load:
    W1, W2, W3 in kg) from ONE spring and measure hook to hook each time (L1, L2, L3 in mm). Both springs.
    `python3 base/physics/calib.py spring L0 W1:L1 W2:L2 W3:L3` gives the rate, the initial tension and the force
-   at full cock, for each spring. Enter the mean of the two springs' rate and initial tension; the STRONGER
+   at full cock, for each spring. Enter the mean of the three springs' rate and initial tension; the STRONGEST
    spring's force at full cock decides the spring anchor holes (MEASURE_LIST B4: over 38.4 N, hole set F).
 3. Small parts (group H): CSK20PP keyway depths, BTS7960 heatsink height and hole spacing.
-4. Count the parts box (group C): 8 mm steel rod (about 230 mm), 693ZZ left after the dart (the D51 base needs 2),
-   one 608, two CSK20PP, resistors (2 x 10 k, 1 k, 680 R, 100 k, 22 k), spare XT60s, and the coupon extras
+4. Count the parts box (group C): 8 mm steel rod (about 190 mm), 693ZZ left after the dart (the D51 base needs 2),
+   three Century C-243 springs, two CSK20PP, resistors (2 x 10 k, 1 k, 680 R, 100 k, 22 k), spare XT60s, and the coupon extras
    (MEASURE_LIST C21).
 5. Update the design with the numbers (build guide section 14, "After you measure"): the easy way is to open
    Claude Code in the repo, give it MEASURE_RESULTS.md and ask it to enter the numbers in params.py and re-run the
@@ -47,15 +47,15 @@ Write each number into `docs/build/MEASURE_RESULTS.md` (a fill-in sheet; print i
 
 ### 3. Buy
 
-- 608 bearings, a few (search "608ZZ bearing 8x22x7"): the D51 base uses one (the reel stub), the coupons borrow one.
+- Nothing. The compact reel (D51h) dropped the 608: its stub runs in plain printed bushings.
 
 ### 4. Print first (test pieces only)
 
 1. The dart fit coupon (`kedge/pack_v30/fit_coupon.stl`, 20 minutes). Check it against run sheet section 4.
-2. The base fit coupon (`base/pack/fit_coupon/coupon_plate_1.3mf`, PLA; checks in its COUPON.md; tile A uses three
-   608s) and the two base risk coupon plates (`base/pack/coupons/risk_plate_1_PLA.3mf` PLA, `risk_plate_2_PPA-CF.3mf` PPA-CF: hardened
+2. The base fit coupon (`base/pack/fit_coupon/coupon_plate_1.3mf`, PLA; checks in its COUPON.md; skip tile A, the 608
+   seats) and the two base risk coupon plates (`base/pack/coupons/risk_plate_1_PLA.3mf` PLA, `risk_plate_2_PPA-CF.3mf` PPA-CF: hardened
    nozzle, dry spool) and the test sheet `COUPON_TEST.pdf` (test stage 0). Every check must pass before the big
-   base parts. The coupons need a few bought parts (C21) and one each of 608, F693ZZ, 693ZZ and a CSK20PP.
+   base parts. The coupons need a few bought parts (C21) and one each of F693ZZ, 693ZZ and a CSK20PP.
 3. The dart plates A and B do not wait for the base coupon or the measurements: start them once the dart fit
    coupon passes.
 
@@ -82,7 +82,8 @@ Three parts:
 - **Base station, D51 MVP** (on the rover; `base/spec/D51.md`). ONE 12 V wiper motor drives everything and nothing
   shifts: the motor's direction picks the job.
   - FORWARD: a one-way bearing (sprag #1) in the drive gear turns the big gear, whose rack draws the spring carriage
-    back 241 mm. The firmware stops at the cock stop (COCKED). Running on, the big gear lets go of the rack (the shot)
+    back 241 mm against three launch springs (two beside the rail, the third on the centreline just over the dart,
+    decision D51i). The firmware stops at the cock stop (COCKED). Running on, the big gear lets go of the rack (the shot)
     and turns on to its rest.
   - BACKWARD: sprag #1 freewheels and a second one-way bearing (the backstop in the big gear hub) holds the big gear,
     so a cocked carriage stays cocked. The spincast reel winds the line in.
@@ -92,10 +93,11 @@ Three parts:
     stands out and lays the line on the spool; every forward run pulls it in, so at the shot the line peels off the
     front of the spool with about 0.8 N of drag. One bevel pair and a shaft beside the rail turn the drive round the
     corner to the reel; the line itself never turns a corner.
-  - The rail is fixed at 34 degrees by one strut. Range about 4.3 m (physics, below).
+  - The rail is fixed at 34 degrees by the end block (one plate that also carries the launch sleeve's outer end).
+    Range about 6.4 m (physics, below).
   - Stopped: the self-locking worm of the wiper holds the cock and the tow. There is no de-cock: a cocked launcher
     is emptied only by firing it with the tether tied on.
-  - Protection: current trips in the firmware and a printed torque limiter (about 5 N m) in the wiper coupler.
+  - Protection: current trips in the firmware and a printed torque limiter (about 7 N m) in the wiper coupler.
   - Brain: an ESP32-S3 DevKitC on USB from the Jetson, a BTS7960 for the wiper, and three printed contact switches
     (an M3 screw head touching an M3 nut): SW_HOME (carriage home), SW_SEATED (dart in the carriage) and SW_INDEX (a
     6-bump cam on the coupler: the wiper angle).
@@ -106,12 +108,12 @@ Three parts:
 How they talk: the Jetson talks to the base over USB serial (JSON lines, `firmware/base/PROTOCOL.md`) and to the dart
 over WiFi (HTTP at 192.168.4.1, `firmware/dart/API.md`). Video is analog 5.8 GHz into the USB capture.
 
-A mission (D51): `cock` (the carriage is drawn to the cock stop, then the take-up winds in the slack the draw made,
-READY); `arm` and `fire` on your confirmation (the shot, then the big gear resets); the dart flies, lands and
+A mission (D51): `cock` (the carriage is drawn back in 16 steps of 25 wiper deg, each followed by a short take-up
+that winds in the slack that step made, so the line is never more than 14 mm loose; READY at the cock stop); `arm` and `fire` on your confirmation (the shot, then the big gear resets); the dart flies, lands and
 anchors; `tow` winds the line to the tension limit (40 N default, 50 N cap) and the worm holds it; the dart lets go;
 `retrieve` reels it in and pulls it tail first up the rail into the carriage until SW_SEATED; `cock` again.
 
-Range today (D51, from `base/out/d51/physics/d51_physics.json`, rail fixed at 34 degrees, measured from the ground point under the rail pivot): about 4.3 m with the 0.8 N spincast peel, leaving the rail at about 7.6 m/s; about 4.9 m if the peel is 0.5 N. These numbers change after the spring, wiper and peel measurements; rebuild the guide.
+Range today (D51, from `base/out/d51/physics/d51_physics.json`, rail fixed at 34 degrees, measured from the ground point under the rail pivot): about 6.4 m with the 0.8 N spincast peel, leaving the rail at about 9.4 m/s; about 7.2 m if the peel is 0.5 N. These numbers change after the spring, wiper and peel measurements; rebuild the guide.
 
 The bench peel test (section 14) refits it; the full note is in section 12.
 
@@ -123,7 +125,7 @@ The bench peel test (section 14) refits it; the full note is in section 12.
 1. Measure the wiper motor shaft, mount and housing (section 14, group A), the springs (group B), and the parts in
    group H. Put the numbers in `base/spec/params.py` and re-run the D51 base pipeline and the physics (section 14,
    "After you measure"). The base parts that touch the motor depend on them.
-2. Confirm the parts box (section 14, group C). The only purchase is one 608 bearing.
+2. Confirm the parts box (section 14, group C). Nothing to buy: the compact reel (D51h) no longer needs the 608.
 3. Print the base fit coupon and the parts of the risk coupon plates that D51 still uses, and test them (section 4,
    test stage 0). The dart plates (section 4) do not wait for the base coupons or the measurements.
 4. Flash the dart and build it (sections 6 and 8, and the dart run sheet: print it separately).
@@ -187,7 +189,7 @@ Read this before any hands-on step.
   lead #2 out; telemetry shows `phase` `REST` and `H` (SW_HOME) closed in `sw`; the line is slack (no tension); the
   dart reads IDLE on the operator page, or its loop plug is out.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
-  No spring guard in the MVP (decision D51c): nobody within 1 m beside the rail while it is cocked, check both spring
+  No spring guard in the MVP (decision D51c): nobody within 1 m beside the rail while it is cocked, check all six spring
   hooks every session, cock only as part of a shot. The spring hooks have little margin at full draw (about 40 N
   each against the 38.4 N rating of the Century C-243, decision D30): stand beside the base, not behind or in front
   of the springs.
@@ -211,17 +213,11 @@ Read this before any hands-on step.
 
 # 3. Parts
 
-Everything below is already in hand except one 608 bearing. Section 14 group C lists the items to confirm by looking
-in the box.
+Everything below is already in hand: nothing to buy. Section 14 group C lists the items to confirm by looking in
+the box. The compact reel (decision D51h) runs its stub in plain printed bushings, so the 608 bearing of the first
+D51 reel is not needed any more.
 
-## The only purchase: one 608 bearing
-
-- Search: "608ZZ bearing 8x22x7" (or "608-2RS", sealed). Skateboard bearings are 608s and fine. Buy a few: the
-  coupons borrow one for testing.
-- Specs: 8 mm bore, 22 mm outside, 7 mm wide.
-- Use: the D51 base uses one, on the reel stub in the reel frame plate.
-
-Not a purchase: a second pair of launch springs. The drive train is not rated for four springs (decision D38).
+Three launch springs, all the same Century C-243 (decision D51i). The drive train is not rated for four (D38).
 
 ## Base station and rover
 
@@ -232,10 +228,9 @@ Not a purchase: a second pair of launch springs. The drive train is not rated fo
 | ESP32-S3 DevKitC-1 | 1 | Base brain, USB to the Jetson |
 | CSK20PP one-way bearings (20 x 47 x 14) | 2 | #1 in the drive gear (cock and fire), #2 the big gear backstop |
 | 693ZZ bearings (3 x 8 x 4) | 2 | Lip roller on the carriage, the reel idler (the dart uses 5 F693ZZ; count what is left, section 14 C20) |
-| 608 bearing | 1 | The purchase: the reel stub |
-| Century 16 x 165.1 x 1.4 mm extension springs | 2 | Launch springs (Bunnings 0487961). Measure them (section 14 B) |
-| 8 mm steel rod | about 230 mm | 2 spring anchor pins, 2 yoke pegs (20 long), the reel stub (61 long) and the cluster shaft (33 long), each shaft with two 0.5 mm flats filed |
-| Dyneema braid 150 lb, 1 mm | 20 m | Tether |
+| Century 16 x 165.1 x 1.4 mm extension springs | 3 | Launch springs (Bunnings 0487961): two beside the rail, one on the centreline over the dart. Measure them (section 14 B) |
+| 8 mm steel rod | about 190 mm | 2 spring anchor pins (45 long), the spring bridge pin (14 long), the reel stub (49 long) and the cluster shaft (33 long), each shaft with two 0.5 mm flats filed (the yoke pegs are printed) |
+| Dyneema braid 150 lb, 1 mm | 12 m | Tether (the rover winches about 4 m) |
 | 3S LiPo 5200 mAh (Zeee), iMax B6 charger | 1 | Rover battery |
 | XT60 lead #1 (10 A fuse), lead #2 (20 A fuse), spare XT60s, fuse holder | | Lead #2 feeds the wiper; build the Y harness from spares |
 | Barrel plug lead 5.5 x 2.5 mm | 1 | Jetson from the LiPo |
@@ -277,69 +272,73 @@ keys, tweezers, kitchen scale, luggage scale, tape measure, safety glasses, thin
 | drum_index_block | drum | PLA | 1 | 8.1 | 8.1 | SW_INDEX block: 2 x M3 x 20 through the D51 drive bracket bosses, tapped into the block, M3 nut contact |
 | drum_index_lever | drum | PLA | 1 | 0.9 | 0.9 | SW_INDEX lever on the 6-bump coupler cam (D12 fallback encoder) |
 | drum_magnet_cap | drum | PLA | 1 | 1.9 | 1.9 | Spigot end cap (the D50 magnet cap, no magnet in D51): holds the main shaft endwise against the sleeve end, M3 x 6 onto the flat |
-| drum_shear_pin | drum | PLA | 6 | 0.2 | 1.1 | Torque limiter shear pin d4 (about 5 N m), prints lying; print 6, 5 are spares |
+| drum_shear_pin | drum | PLA | 6 | 0.3 | 1.6 | Torque limiter shear pin d4.8 (about 7 N m), prints lying; print 6, 5 are spares |
 | frame_can_stay | frame | PLA | 1 | 28.4 | 28.4 | can stay: post on the motor plate (2 x M3 x 12 into plate inserts), cable tie or hose clamp round the can through the cradle slots; reprint with the adapter |
 | frame_cheek_r | frame | PLA | 1 | 205.4 | 205.4 | motor plate (y -10..0, front face = the spec's y 0): window for the puck adapter, 8 rim holes (M3 x 12 from the front into the puck lip), bridge to the motor leg (2 x M3 x 12), can stay and hood inserts; carved round the other subsystems |
-| frame_deck_1 | frame | PLA | 1 | 353.6 | 353.6 | deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template) |
-| frame_deck_2 | frame | PLA | 1 | 161.4 | 161.4 | deck: M3 inserts for every frame foot; 11 x M3 rover holes (it is its own drill template) |
+| frame_deck_1 | frame | PLA | 1 | 138.8 | 138.8 | deck: M3 inserts for every frame foot; 3 x M3 rover holes (it is its own drill template) |
+| frame_deck_2 | frame | PLA | 1 | 315.9 | 315.9 | deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template) |
 | frame_ebay | frame | PLA | 1 | 175.3 | 175.3 | electronics bay: ESP32-S3 cradle (USB slot), BTS7960 on standoffs with vents, DRV8833, MP1584, HX711 pockets, fuse cradle, wire exits with tie anchors |
 | frame_ebay_esp_clamp | frame | PLA | 1 | 1.6 | 1.6 | ESP32 hold-down over the module end, 2 x M3 x 8 into the cradle posts |
 | frame_ebay_lid | frame | PLA | 1 | 71.4 | 71.4 | bay lid: grille over the BTS7960, 4 x M3 into the corner bosses |
 | frame_motor_leg | frame | PLA | 1 | 117.3 | 117.3 | motor support leg (prints upright): 4 x M3 x 10 into the deck, 2 x M3 x 12 along y into the bridge behind the motor plate |
 | launch_carriage | launch | PLA | 1 | 59.6 | 59.6 | Carriage: rack, shoes, dart cradle, pusher with tether hole, spring arms and pegs, SW feet |
-| launch_carriage_yoke | launch | PLA | 1 | 23.5 | 23.5 | Bolted yoke: both spring arms (hit the stop, d8.1 holes for the 8 mm steel rod spring pegs, D5 holes at y +-56 empty), cross bar, keys, SW_SEATED block, rigid SW_HOME foot. Prints on the peg boss bottoms and key plates (w 62) |
+| launch_carriage_yoke | launch | PLA | 1 | 30.0 | 30.0 | Bolted yoke: both spring arms (hit the stop, d8.1 holes for the 8 mm steel rod spring pegs, D5 holes at y +-56 empty), cross bar, keys, SW_SEATED block, rigid SW_HOME foot. Prints on the peg boss bottoms and key plates (w 62) |
 | launch_drive_washer | launch | PLA | 1 | 0.2 | 0.2 | Spacer washer: drive gear hub to the left cheek |
 | launch_gear_clip | launch | PLA | 1 | 0.6 | 0.6 | C clip on the stub groove beyond the left cheek |
 | launch_gear_washer | launch | PLA | 1 | 0.8 | 0.8 | Spacer washer on the stub: big gear hub to the left cheek |
 | launch_muzzle_roller | launch | PLA | 1 | 0.5 | 0.5 | Lip roller at the carriage front: the tether bends down over it in tow and retrieval (groove r 6 for the 1 mm line), 693ZZ inside |
 | launch_muzzle_washer_l | launch | PLA | 1 | 0.0 | 0.0 | Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot |
 | launch_muzzle_washer_r | launch | PLA | 1 | 0.0 | 0.0 | Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot |
-| launch_rail_front | launch | PLA | 1 | 137.7 | 137.7 | Rail front piece: shoe track end, spring anchor posts with straps, muzzle tie |
+| launch_rail_front | launch | PLA | 1 | 137.8 | 137.8 | Rail front piece: shoe track end, spring anchor posts with straps, muzzle tie |
 | launch_rail_mid | launch | PLA | 1 | 178.0 | 178.0 | Rail mid piece: shoe track, cheeks on the sleeve, big gear stub bosses (slot right, D hole left), lever seats, strut pilots (the old aim lug holes) |
 | launch_rail_rear | launch | PLA | 1 | 126.6 | 126.6 | Rail rear piece: shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the spincast frame flange; no tether pulley: the line runs straight from the reel eye on the axis) |
 | launch_rail_splice_l | launch | PLA | 1 | 0.3 | 0.3 | Top splice strap over the front rail joint (4 x M3 x 10 self tap) |
 | launch_rail_splice_r | launch | PLA | 1 | 0.3 | 0.3 | Top splice strap over the front rail joint (4 x M3 x 10 self tap) |
 | launch_seat_clip | launch | PLA | 1 | 0.1 | 0.1 | Head cap on the plunger pin (rests on the yoke block) |
+| launch_spring_bridge | launch | PLA | 1 | 44.8 | 44.8 | Spring bridge: the centre spring's anchor fork over the dart path (10 mm over the dart), legs outside the front anchor posts, 2 x M3 x 12 per leg into the post faces; prints upside down |
 | launch_stop_frame_l | launch | PLA | 1 | 32.7 | 32.7 | Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs |
 | launch_stop_frame_r | launch | PLA | 1 | 32.7 | 32.7 | Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs |
-| launch_stop_spring_l | launch | PLA | 1 | 81.6 | 81.6 | Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall |
-| launch_stop_spring_r | launch | PLA | 1 | 81.6 | 81.6 | Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall |
+| launch_stop_spring_l | launch | PLA | 1 | 84.6 | 84.6 | Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall |
+| launch_stop_spring_r | launch | PLA | 1 | 84.6 | 84.6 | Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall |
 | launch_sw_home | launch | PLA | 1 | 0.8 | 0.8 | SW_HOME printed flex lever on the right rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %) |
 | launch_sw_seated | launch | PLA | 1 | 0.8 | 0.8 | SW_SEATED printed flex lever on the left rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %) |
-| launch_end_block | spincast | PLA | 1 | 139.4 | 139.4 | End block (replaces the aim housing): launch sleeve end bushing with the thrust lip, strut seat, 4 x M3 x 10 into deck inserts |
-| launch_strut | spincast | PLA | 1 | 24.0 | 24.0 | Strut: fixes the rail at 34 deg; pad on the outboard rail wall (2 x M3 x 20 into the old aim lug pilots), lower plate on the end block (2 x M3 x 16) |
-| spincast_bracket | spincast | PLA | 1 | 118.9 | 118.9 | Drive bracket on the deck: the cluster's two bushings (plate and rear arm), the lane's front bushing beyond the bevel apex, the SW_INDEX block bosses, 4 x M3 x 10 into deck inserts |
-| spincast_cover | spincast | PLA | 1 | 60.2 | 60.2 | Nose cone with the EYE on the dart axis (rounded mouths): the line leaves straight towards the pusher; 3 rim tabs, M3 x 12 from the front into the frame plate; prints rim down |
-| spincast_drag | spincast | PLA | 1 | 7.8 | 7.8 | Drag disc: 3 printed flexure fingers drag on the spool boss (no O-ring), spiral slot moves the pin |
-| spincast_frame | spincast | PLA | 1 | 103.7 | 103.7 | Reel frame: rear plate (608, spool, cover, lane bushing, idler axle) and a U keel under the cover to the flange on the rail-rear block (4 x M3 x 20 from the block front); prints on the keel |
-| spincast_spool | spincast | PLA | 1 | 45.8 | 45.8 | Stationary spool on the dart axis: up to 20 m of 1 mm Dyneema (core d36 tapered, flanges d62 / d60); 3 x M3 x 10 from the plate back; the stub runs in its bore |
-| drum_coupler | drum | PPA-CF | 1 | 89.3 | 89.3 | Coupler: 5 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring |
+| launch_end_block | spincast | PLA | 1 | 150.7 | 150.7 | End block and strut in one plate on the rail's outer wall: the launch sleeve end bushing with the thrust lip, the pad that fixes the rail at 34 deg (2 x M3 x 20 into the old aim lug pilots), 4 x M3 x 10 into deck inserts |
+| spincast_bracket | spincast | PLA | 1 | 115.8 | 115.8 | Drive bracket on the deck: the cluster's two bushings (plate and rear arm), the lane's front bushing beyond the bevel apex, the SW_INDEX block bosses, 4 x M3 x 10 into deck inserts |
+| spincast_cover | spincast | PLA | 1 | 40.2 | 40.2 | Nose cone with the EYE on the dart axis (rounded mouths): the line leaves straight towards the pusher; 3 rim tabs, M3 x 12 from the front into the frame plate; prints rim down |
+| spincast_drag | spincast | PLA | 1 | 4.0 | 4.0 | Drag disc: 3 printed flexure fingers drag on the spool boss (no O-ring), spiral slot moves the pin |
+| spincast_frame | spincast | PLA | 1 | 98.7 | 98.7 | Reel frame: rear plate (stub bushing, spool, cover, gear cap, lane bushing and guard socket, idler) and a U keel under the cover to the flange on the rail-rear block (4 x M3 x 20 from the block front); prints on the keel |
+| spincast_gear_cap | spincast | PLA | 1 | 34.6 | 34.6 | Gear cap: encloses the lane gear, idler and rotor gear behind the frame plate and holds the idler axle at its outer end; the idler axle and 2 x M3 x 16 into the frame plate |
+| spincast_lane_guard | spincast | PLA | 1 | 15.0 | 15.0 | Lane guard tube d16: the lane turns inside it from the reel frame (keyed D socket) to just behind the bevel; prints on its flat |
+| spincast_spool | spincast | PLA | 1 | 24.8 | 24.8 | Stationary spool on the line axis: 12 m of 1 mm Dyneema (core d28 tapered, flanges d48 / d46); 3 x M3 x 8 through its tabs into the frame plate; the stub runs in its bore |
+| drum_coupler | drum | PPA-CF | 1 | 89.3 | 89.3 | Coupler: 7 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring |
 | drum_coupler_hub | drum | PPA-CF | 1 | 14.6 | 14.6 | Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole |
-| drum_shaft | drum | PPA-CF | 1 | 46.4 | 46.4 | Main shaft: hex 22 AF through the D51 drive ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot) |
+| drum_shaft | drum | PPA-CF | 1 | 45.1 | 45.1 | Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot) |
 | frame_motor_adapter | frame | PPA-CF | 1 | 302.7 | 302.7 | puck adapter: slotted M6 holes (+-4 mm) for the motor bosses, rear lip with 8 M3 inserts for the rim screws; reprint when the motor is measured |
 | launch_big_gear | launch | PPA-CF | 1 | 163.7 | 163.7 | Big gear m2.5: sector layer 27 of 40 teeth (rack, v10 release teeth) + full 40T layer (drive), SW_GAP cam bump, on the rail pin |
 | launch_drive_gear | launch | PPA-CF | 1 | 29.9 | 29.9 | Drive gear m2.5 26T, sprag #1 inside on an integral key rib |
 | launch_gear_stub | launch | PPA-CF | 1 | 18.8 | 18.8 | D51 fixed d20 stub for the big gear: head on the right cheek, key rib in sprag #2's inner race, D flat in the left cheek (takes the backstop torque), C clip groove; prints lying on its flat |
 | launch_seat_plunger | launch | PPA-CF | 1 | 1.0 | 1.0 | SW_SEATED plunger: foot pad + stem with a 45 deg chamfer, clip groove on top |
 | launch_seat_pushrod | launch | PPA-CF | 1 | 0.2 | 0.2 | SW_SEATED pushrod d3.2 with the stem slot |
-| launch_sleeve | launch | PPA-CF | 1 | 49.3 | 49.3 | Launch sleeve d20: dog ring flange, integral key ribs (sprag #1, splitter sun), journals |
-| drum_drive_ring | spincast | PPA-CF | 1 | 30.7 | 30.7 | Drive ring (the D50 LAUNCH dog ring with a hex bore): slides on the shaft hex, bolted to the launch sleeve flange (3 lugs, 3 x M3 x 8): the shaft drives the sleeve both ways |
+| launch_sleeve | launch | PPA-CF | 1 | 70.3 | 70.3 | Launch sleeve d20 with its hex ring (slides on the main shaft hex, drives the sleeve both ways; prints ring down), flange, key rib for sprag #1, journals |
+| launch_yoke_peg_l | launch | PPA-CF | 1 | 1.2 | 1.2 | Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred |
+| launch_yoke_peg_m | launch | PPA-CF | 1 | 0.8 | 0.8 | Centre spring peg across the yoke post fork (printed PPA-CF lying down, layers along the pin: 40 N in double shear; 1.4 g moving instead of 7 g of steel), pressed in |
+| launch_yoke_peg_r | launch | PPA-CF | 1 | 1.2 | 1.2 | Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred |
 | spincast_bevel_a | spincast | PPA-CF | 1 | 3.1 | 3.1 | Bevel 20T m1.5 on the cluster shaft flat (a drop of CA): turns the drive onto the lane |
 | spincast_bevel_b | spincast | PPA-CF | 1 | 3.6 | 3.6 | Bevel 20T m1.5 on the lane's front flat: slid along the lane into mesh (towards the apex), a drop of CA |
 | spincast_cluster | spincast | PPA-CF | 1 | 10.3 | 10.3 | Cluster spur 25T m1.5: meshes the coupler's 50T bus gear between the drive bracket's rear arm and its plate, on the cluster shaft flat (a drop of CA) |
-| spincast_gear | spincast | PPA-CF | 1 | 15.3 | 15.3 | Rotor gear 32T m1.5 on the stub's rear flat (a drop of CA): rotor 1.25 x wiper both ways |
+| spincast_gear | spincast | PPA-CF | 1 | 15.2 | 15.2 | Rotor gear 32T m1.5 on the stub's rear flat (a drop of CA): rotor 1.25 x wiper both ways |
 | spincast_idler | spincast | PPA-CF | 1 | 11.5 | 11.5 | Idler 28T m1.5 on a 693ZZ: lane gear to rotor gear (same sense) |
-| spincast_lane | spincast | PPA-CF | 1 | 27.8 | 27.8 | Lane shaft d10 along the rail's motor side (rail y -68, w 42): from the reel frame plate bushing to the drive bracket's front bushing beyond the bevel apex; one flat full length (prints on it, diagonal on the bed) |
+| spincast_lane | spincast | PPA-CF | 1 | 25.9 | 25.9 | Lane shaft d10 along the rail's motor side (rail y -68, w 42): from the reel frame plate bushing to the drive bracket's front bushing beyond the bevel apex; one flat full length (prints on it, diagonal on the bed) |
 | spincast_lane_gear | spincast | PPA-CF | 1 | 5.5 | 5.5 | Lane gear 20T m1.5 behind the reel frame plate, on the lane flat (CA) |
 | spincast_pin | spincast | PPA-CF | 1 | 0.2 | 0.2 | Pickup pin: slides in the rotor skirt; OUT (3 mm proud) when the rotor winds, IN when it unwinds, moved by the drag disc slot; its peg rides the slot |
-| spincast_rotor | spincast | PPA-CF | 1 | 23.3 | 23.3 | Spincast rotor (the ground-station design) about the dart axis: skirt over the spool front, pickup pin guide, D bore on the stub flat (a drop of CA); prints face down |
+| spincast_rotor | spincast | PPA-CF | 1 | 15.2 | 15.2 | Spincast rotor (the ground-station design) about the dart axis: skirt over the spool front, pickup pin guide, D bore on the stub flat (a drop of CA); prints face down |
 
 #### Printed totals
 
 | material | parts | mass g | filament m (1.75 mm) |
 |---|---|---|---|
-| PLA | 44 | 2385 | 799.5 |
-| PPA-CF | 20 | 847 | 281.8 |
+| PLA | 46 | 2366 | 793.3 |
+| PPA-CF | 22 | 829 | 275.8 |
 
 #### Bought parts
 
@@ -347,7 +346,6 @@ keys, tweezers, kitchen scale, luggage scale, tape measure, safety glasses, thin
 
 | item | count | used by |
 |---|---|---|
-| 608ZZ 8x22x7 | 1 | spincast_brg |
 | 693ZZ 3x8x4 | 2 | launch_muzzle_roller_brg, spincast_idler_brg |
 | CSK20PP 20x47x14 sprag #1 | 1 | launch_sprag |
 | CSK20PP 20x47x14 sprag #2 (backstop) | 1 | launch_backstop |
@@ -358,8 +356,7 @@ keys, tweezers, kitchen scale, luggage scale, tape measure, safety glasses, thin
 |---|---|---|
 | M3 nut | 2 | launch_sw_seated_nut, launch_sw_home_nut |
 | M3 nyloc nut | 1 | launch_muzzle_roller_axle |
-| M3x12 SHCS | 1 | spincast_idler_axle |
-| M3x16 SHCS | 1 | launch_muzzle_roller_axle |
+| M3x16 SHCS | 2 | launch_muzzle_roller_axle, spincast_idler_axle |
 | M3x6 SHCS | 2 | launch_sw_seated_screw, launch_sw_home_screw |
 
 ##### Other
@@ -368,12 +365,12 @@ keys, tweezers, kitchen scale, luggage scale, tape measure, safety glasses, thin
 |---|---|---|
 | (part of the wiper motor) | 1 | frame_wiper_shaft |
 | 12 V car wiper motor (self-locking worm), 2-wire rebuild | 1 | frame_wiper_motor |
-| 8 mm steel rod, 20 long, ends deburred | 2 | launch_yoke_peg_l, launch_yoke_peg_r |
+| 8 mm steel rod, 14 long, ends deburred | 1 | launch_anchor_pin_m |
 | 8 mm steel rod, 33 long, two 0.5 mm flats filed (spur 9 long from the rear end + 10, bevel end 6.5) | 1 | spincast_cluster_shaft |
-| 8 mm steel rod, 61 long, two 0.5 mm flats filed from the ends (gear end 8.5 long, rotor end 5 long) | 1 | spincast_stub |
+| 8 mm steel rod, 49 long, two 0.5 mm flats filed from the ends (gear end 8.5 long, rotor end 5 long) | 1 | spincast_stub |
 | 8 mm steel rod, cut to length (see note), ends deburred | 2 | launch_anchor_pin_l, launch_anchor_pin_r |
 | BTS7960 43 A module (IBT-2) | 1 | frame_pcb_bts7960 |
-| Century C-243 (5/8 x 6-1/2 in x 0.054 in wire) extension spring | 2 | launch_spring_l_hook_a, launch_spring_r_hook_a |
+| Century C-243 (5/8 x 6-1/2 in x 0.054 in wire) extension spring | 3 | launch_spring_l_hook_a, launch_spring_r_hook_a, launch_spring_m_hook_a |
 | Dyneema braid 1 mm (LINE) | 10 | launch_line_a0, launch_line_a1, launch_line_a2, launch_line_a3, launch_line_a4, launch_line_a5, launch_line_a6, launch_line_a7, launch_line_a8, spincast_line_pack |
 | Espressif ESP32-S3-DevKitC-1-N8 | 1 | frame_pcb_esp32 |
 | inline ATO fuse holder + 20 A fuse | 1 | frame_fuse_20a |
@@ -385,6 +382,12 @@ keys, tweezers, kitchen scale, luggage scale, tape measure, safety glasses, thin
 | launch_spring_l_3 (bought, no bought_ref) | 1 | launch_spring_l_3 |
 | launch_spring_l_4 (bought, no bought_ref) | 1 | launch_spring_l_4 |
 | launch_spring_l_hook_c (bought, no bought_ref) | 1 | launch_spring_l_hook_c |
+| launch_spring_m_0 (bought, no bought_ref) | 1 | launch_spring_m_0 |
+| launch_spring_m_1 (bought, no bought_ref) | 1 | launch_spring_m_1 |
+| launch_spring_m_2 (bought, no bought_ref) | 1 | launch_spring_m_2 |
+| launch_spring_m_3 (bought, no bought_ref) | 1 | launch_spring_m_3 |
+| launch_spring_m_4 (bought, no bought_ref) | 1 | launch_spring_m_4 |
+| launch_spring_m_hook_c (bought, no bought_ref) | 1 | launch_spring_m_hook_c |
 | launch_spring_r_0 (bought, no bought_ref) | 1 | launch_spring_r_0 |
 | launch_spring_r_1 (bought, no bought_ref) | 1 | launch_spring_r_1 |
 | launch_spring_r_2 (bought, no bought_ref) | 1 | launch_spring_r_2 |
@@ -393,7 +396,7 @@ keys, tweezers, kitchen scale, luggage scale, tape measure, safety glasses, thin
 | launch_spring_r_hook_c (bought, no bought_ref) | 1 | launch_spring_r_hook_c |
 | perfboard 55 x 31 (dividers, pull-downs, 3V3 and GND buses), 2 x M3 x 10 on wall bosses | 1 | frame_perfboard |
 
-Parts that are not printed and have no bought_ref: launch_spring_l_hook_c, launch_spring_l_0, launch_spring_l_1, launch_spring_l_2, launch_spring_l_3, launch_spring_l_4, launch_spring_r_hook_c, launch_spring_r_0, launch_spring_r_1, launch_spring_r_2, launch_spring_r_3, launch_spring_r_4, launch_line_p.
+Parts that are not printed and have no bought_ref: launch_spring_l_hook_c, launch_spring_l_0, launch_spring_l_1, launch_spring_l_2, launch_spring_l_3, launch_spring_l_4, launch_spring_r_hook_c, launch_spring_r_0, launch_spring_r_1, launch_spring_r_2, launch_spring_r_3, launch_spring_r_4, launch_spring_m_hook_c, launch_spring_m_0, launch_spring_m_1, launch_spring_m_2, launch_spring_m_3, launch_spring_m_4, launch_line_p.
 
 
 #### D51 hardware (all in hand; counts from the build steps)
@@ -401,13 +404,13 @@ Parts that are not printed and have no bought_ref: launch_spring_l_hook_c, launc
 | item | count | where |
 |---|---|---|
 | M3 x 4 x 5 heat-set insert | 36 | deck 16, motor plate 4, puck rim 8, electronics bay 8 |
-| M3 x 25 SHCS + washer + nyloc | 23 | deck to the rover plate (drill 3.4 mm) |
-| M3 x 6 SHCS | 4 | SW_HOME, SW_SEATED and SW_INDEX contact screws, end cap on the spigot flat |
-| M3 x 8 SHCS | 5 | drive ring to the sleeve flange 3, ESP32 clamp 2 |
-| M3 x 10 SHCS | 33 | motor leg 4, drive bracket 4, end block 4, yoke 2, contact lever roots 2, splice straps 8, spool 3, bay lid 4, perfboard 2 |
-| M3 x 12 SHCS | 20 | leg bridge 2, puck rim 8, can stay 2, reel cover tabs 3, idler axle 1, stop frame rear feet 4 |
-| M3 x 16 SHCS | 7 | stop frame front feet 4, strut lower plate 2, lip roller axle 1 |
-| M3 x 20 SHCS | 20 | rail flange pairs 8, stop spring draw screws 4, SW_INDEX block 2, strut pad 2, reel frame to the rail block 4 |
+| M3 x 25 SHCS + washer + nyloc | 15 | deck to the rover plate (drill 3.4 mm) |
+| M3 x 6 SHCS | 8 | SW_HOME, SW_SEATED and SW_INDEX contact screws, end cap on the spigot flat, bay lid 4 |
+| M3 x 8 SHCS | 5 | spool tabs to the reel frame plate 3, ESP32 clamp 2 |
+| M3 x 10 SHCS | 30 | motor leg 4, drive bracket 4, end block 4, bay floor pads 4, yoke 2, contact lever roots 2, splice straps 8, perfboard 2 |
+| M3 x 12 SHCS | 23 | leg bridge 2, puck rim 8, can stay 2, reel cover tabs 3, stop frame rear feet 4, spring bridge legs 4 |
+| M3 x 16 SHCS | 8 | stop frame front feet 4, lip roller axle 1, reel idler axle 1, gear cap 2 |
+| M3 x 20 SHCS | 20 | rail flange pairs 8, stop spring draw screws 4, SW_INDEX block 2, end block pad 2, reel frame to the rail block 4 |
 | M3 nut | 11 | rail flanges 8, contacts 3 |
 | M3 nyloc | 1 | lip roller axle |
 | M6 bolt and nut (motor bosses) | 3 | wiper on the puck (size per MEASURE A4 / A8) |
@@ -450,14 +453,14 @@ are in (section 1, order of work).
 ## Day-one risk coupons (print before any big part)
 
 Two plates from the base print pack with small test pieces of the riskiest features. They were made for the D50
-base; D51 still uses these features: printed contact, bearing seats (608, 693ZZ, CSK20PP), heat-set inserts and nut
+base; D51 still uses these features: printed contact, bearing seats (693ZZ, CSK20PP; the 608 seat is no longer used), heat-set inserts and nut
 traps, key rib, gear meshes, shear pin. Skip the swing splitter, dog clutch and slip clutch tests (D51 has none of
 those parts). Do not print the big base parts until the coupons D51 uses pass.
 
 Plates: `base/pack/coupons/risk_plate_1_PLA.3mf` (PLA, 24 pieces) and `risk_plate_2_PPA-CF.3mf` (PPA-CF, 26 pieces). Each
 piece is also there on its own (`base/pack/coupons/rcN_*.stl`) for a reprint. A printable copy of the test sheet is
 `base/pack/coupons/COUPON_TEST.pdf`. The coupons need a few bought parts (MEASURE_LIST C21): M3 screws and a jam
-nut, heat-set inserts, one each of 608ZZ, F693ZZ and 693ZZ, a CSK20PP.
+nut, heat-set inserts, one each of F693ZZ and 693ZZ, a CSK20PP (no 608: skip its seat).
 Take the CSK20PP and bearings back out of the coupons after testing: they go into the base.
 
 If a coupon fails: write down which test and what you saw, and do not change the CAD yourself. The sheet names the
@@ -813,36 +816,43 @@ material). It holds every part already in print orientation, the plates as 3MF, 
 
 ### Print sheet
 
-Generated 2026-12-08 13:01. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times are rough estimates: walls and infill per material from the settings below, volume at a typical print rate plus 5 s per 0.2 mm layer, the layer time counted once per plate.
+Generated 2026-12-08 23:09. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times are rough estimates: walls and infill per material from the settings below, volume at a typical print rate plus 5 s per 0.2 mm layer, the layer time counted once per plate.
+
+#### Warnings
+
+- frame_deck_2: print bbox 247.8 x 191.8 fits the bed but not inside the 5 mm margin; printed alone, centred on its own plate
+- frame_deck_1: print bbox 247.8 x 88.8 fits the bed but not inside the 5 mm margin; printed alone, centred on its own plate
 
 #### Parts
 
 | part | material | qty | print bbox mm | volume cm3 | mass g (each) | time h (each, alone) | overhang mm2 | supports |
 |---|---|---|---|---|---|---|---|---|
-| frame_deck_1 | PLA | 1 | 245.3 x 222.8 x 8.0 | 421.2 | 353.6 | 8.86 | 0 | no |
+| frame_deck_2 | PLA | 1 | 247.8 x 191.8 x 8.0 | 375.4 | 315.9 | 7.92 | 0 | no |
 | frame_cheek_r | PLA | 1 | 215.0 x 220.0 x 30.0 | 248.5 | 205.4 | 5.32 | 1084 | yes, tree supports from the plate (1084 mm2 over 45 deg) |
 | launch_rail_mid | PLA | 1 | 92.5 x 68.0 x 170.0 | 199.5 | 178.0 | 5.61 | 2473 | yes, tree supports from the plate (2473 mm2 over 45 deg) |
-| frame_deck_2 | PLA | 1 | 245.3 x 97.8 x 8.0 | 187.7 | 161.4 | 4.07 | 0 | no |
-| launch_end_block | PLA | 1 | 90.0 x 183.0 x 43.5 | 167.1 | 139.4 | 3.77 | 10575 | yes, tree supports from the plate (10575 mm2 over 45 deg) |
-| frame_motor_leg | PLA | 1 | 49.0 x 69.0 x 187.0 | 159.9 | 117.3 | 4.22 | 222 | yes, tree supports from the plate (222 mm2 over 45 deg) |
+| launch_end_block | PLA | 1 | 234.1 x 234.5 x 34.0 | 174.6 | 150.7 | 3.99 | 137 | yes, tree supports from the plate (137 mm2 over 45 deg) |
+| frame_deck_1 | PLA | 1 | 247.8 x 88.8 x 8.0 | 161.5 | 138.8 | 3.51 | 0 | no |
+| frame_motor_leg | PLA | 1 | 49.0 x 69.0 x 187.0 | 160.0 | 117.3 | 4.22 | 205 | yes, tree supports from the plate (205 mm2 over 45 deg) |
 | launch_rail_rear | PLA | 1 | 160.3 x 68.0 x 40.1 | 149.2 | 126.6 | 3.43 | 4242 | yes, tree supports from the plate (4242 mm2 over 45 deg) |
-| launch_rail_front | PLA | 1 | 131.5 x 128.0 x 48.5 | 146.5 | 137.7 | 3.76 | 7890 | yes, tree supports from the plate (7890 mm2 over 45 deg) |
+| launch_rail_front | PLA | 1 | 131.5 x 128.0 x 48.5 | 146.4 | 137.8 | 3.77 | 7933 | yes, tree supports from the plate (7933 mm2 over 45 deg) |
 | frame_ebay | PLA | 1 | 124.0 x 124.0 x 58.0 | 141.3 | 175.3 | 4.77 | 879 | yes, tree supports from the plate (879 mm2 over 45 deg) |
-| spincast_bracket | PLA | 1 | 144.6 x 51.5 x 214.6 | 125.9 | 118.9 | 4.45 | 1710 | yes, tree supports from the plate (1710 mm2 over 45 deg) |
-| spincast_frame | PLA | 1 | 111.2 x 124.5 x 108.2 | 113.1 | 103.7 | 3.33 | 1251 | yes, tree supports from the plate (1251 mm2 over 45 deg) |
-| launch_stop_spring_l | PLA | 1 | 154.9 x 51.5 x 14.0 | 65.8 | 81.6 | 2.13 | 57 | no |
-| launch_stop_spring_r | PLA | 1 | 154.9 x 51.5 x 14.0 | 65.8 | 81.6 | 2.13 | 57 | no |
+| spincast_bracket | PLA | 1 | 142.4 x 51.5 x 214.6 | 120.9 | 115.8 | 4.37 | 1617 | yes, tree supports from the plate (1617 mm2 over 45 deg) |
+| spincast_frame | PLA | 1 | 91.2 x 130.0 x 102.7 | 98.8 | 98.7 | 3.17 | 749 | yes, tree supports from the plate (749 mm2 over 45 deg) |
+| launch_stop_spring_l | PLA | 1 | 157.0 x 51.5 x 14.0 | 68.2 | 84.6 | 2.20 | 57 | no |
+| launch_stop_spring_r | PLA | 1 | 157.0 x 51.5 x 14.0 | 68.2 | 84.6 | 2.20 | 57 | no |
 | frame_ebay_lid | PLA | 1 | 124.0 x 124.0 x 7.0 | 57.6 | 71.4 | 1.83 | 80 | no |
-| spincast_cover | PLA | 1 | 90.0 x 87.8 x 86.0 | 48.5 | 60.2 | 2.10 | 92 | no |
 | launch_carriage | PLA | 1 | 205.2 x 240.2 x 43.0 | 48.0 | 59.6 | 1.78 | 6453 | yes, tree supports from the plate (6453 mm2 over 45 deg) |
-| spincast_spool | PLA | 1 | 68.0 x 68.0 x 39.5 | 43.0 | 45.8 | 1.42 | 2020 | yes, tree supports from the plate (2020 mm2 over 45 deg) |
+| launch_spring_bridge | PLA | 1 | 32.5 x 140.4 x 104.0 | 42.8 | 44.8 | 1.84 | 409 | yes, tree supports from the plate (409 mm2 over 45 deg) |
+| spincast_cover | PLA | 1 | 75.0 x 74.0 x 69.0 | 32.4 | 40.2 | 1.48 | 92 | no |
 | frame_can_stay | PLA | 1 | 55.0 x 55.0 x 71.0 | 31.0 | 28.4 | 1.20 | 906 | yes, tree supports from the plate (906 mm2 over 45 deg) |
+| spincast_gear_cap | PLA | 1 | 92.2 x 118.5 x 12.0 | 27.9 | 34.6 | 0.95 | 0 | no |
 | launch_stop_frame_l | PLA | 1 | 174.6 x 53.0 x 55.1 | 26.3 | 32.7 | 1.20 | 541 | yes, tree supports from the plate (541 mm2 over 45 deg) |
 | launch_stop_frame_r | PLA | 1 | 174.6 x 53.0 x 55.1 | 26.3 | 32.7 | 1.20 | 541 | yes, tree supports from the plate (541 mm2 over 45 deg) |
-| launch_strut | PLA | 1 | 75.9 x 128.5 x 16.0 | 24.9 | 24.0 | 0.71 | 1928 | yes, tree supports from the plate (1928 mm2 over 45 deg) |
-| launch_carriage_yoke | PLA | 1 | 43.3 x 126.6 x 28.0 | 18.9 | 23.5 | 0.78 | 1406 | yes, tree supports from the plate (1406 mm2 over 45 deg) |
+| launch_carriage_yoke | PLA | 1 | 43.3 x 126.6 x 72.0 | 24.2 | 30.0 | 1.25 | 1697 | yes, tree supports from the plate (1697 mm2 over 45 deg) |
+| spincast_spool | PLA | 1 | 54.1 x 53.1 x 30.5 | 21.1 | 24.8 | 0.83 | 1125 | yes, tree supports from the plate (1125 mm2 over 45 deg) |
+| spincast_lane_guard | PLA | 1 | 147.1 x 147.1 x 15.0 | 12.1 | 15.0 | 0.48 | 2764 | yes, tree supports from the plate (2764 mm2 over 45 deg) |
 | drum_index_block | PLA | 1 | 14.0 x 68.0 x 8.0 | 7.3 | 8.1 | 0.26 | 61 | no |
-| spincast_drag | PLA | 1 | 60.0 x 60.0 x 2.7 | 6.3 | 7.8 | 0.21 | 0 | no |
+| spincast_drag | PLA | 1 | 46.0 x 46.0 x 2.7 | 3.2 | 4.0 | 0.12 | 0 | no |
 | drum_magnet_cap | PLA | 1 | 20.0 x 20.0 x 6.5 | 1.5 | 1.9 | 0.09 | 40 | no |
 | frame_ebay_esp_clamp | PLA | 1 | 43.4 x 8.0 x 4.0 | 1.3 | 1.6 | 0.07 | 0 | no |
 | drum_index_lever | PLA | 1 | 12.9 x 47.5 x 6.0 | 0.7 | 0.9 | 0.06 | 94 | no |
@@ -853,54 +863,58 @@ Generated 2026-12-08 13:01. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times
 | launch_muzzle_roller | PLA | 1 | 14.0 x 14.0 x 5.0 | 0.4 | 0.5 | 0.05 | 64 | no |
 | launch_rail_splice_l | PLA | 1 | 22.0 x 5.0 x 3.0 | 0.2 | 0.3 | 0.03 | 0 | no |
 | launch_rail_splice_r | PLA | 1 | 22.0 x 5.0 x 3.0 | 0.2 | 0.3 | 0.03 | 0 | no |
+| drum_shear_pin | PLA | 6 | 12.1 x 5.8 x 4.9 | 0.2 | 0.3 | 0.04 | 0 | no |
 | launch_drive_washer | PLA | 1 | 32.0 x 32.0 x 0.7 | 0.2 | 0.2 | 0.01 | 0 | no |
-| drum_shear_pin | PLA | 6 | 12.1 x 5.0 x 4.1 | 0.1 | 0.2 | 0.03 | 0 | no |
 | launch_seat_clip | PLA | 1 | 5.6 x 5.6 x 2.4 | 0.1 | 0.1 | 0.02 | 0 | no |
 | launch_muzzle_washer_l | PLA | 1 | 6.2 x 6.2 x 0.9 | 0.0 | 0.0 | 0.01 | 0 | no |
 | launch_muzzle_washer_r | PLA | 1 | 6.2 x 6.2 x 0.9 | 0.0 | 0.0 | 0.01 | 0 | no |
 | frame_motor_adapter | PPA-CF | 1 | 194.0 x 194.0 x 16.0 | 282.4 | 302.7 | 13.57 | 5459 | yes, tree supports from the plate (5459 mm2 over 45 deg) |
 | launch_big_gear | PPA-CF | 1 | 105.0 x 105.0 x 27.3 | 162.5 | 163.7 | 7.47 | 639 | yes, tree supports from the plate (639 mm2 over 45 deg) |
-| drum_coupler | PPA-CF | 1 | 78.0 x 77.9 x 61.5 | 79.6 | 89.3 | 4.40 | 1998 | yes, tree supports from the plate (1998 mm2 over 45 deg) |
-| drum_shaft | PPA-CF | 1 | 170.3 x 25.4 x 22.0 | 44.1 | 46.4 | 2.22 | 880 | yes, tree supports from the plate (880 mm2 over 45 deg) |
-| launch_sleeve | PPA-CF | 1 | 64.0 x 64.0 x 85.0 | 39.4 | 49.3 | 2.78 | 2907 | yes, tree supports from the plate (2907 mm2 over 45 deg) |
-| drum_drive_ring | PPA-CF | 1 | 62.0 x 62.0 x 10.5 | 26.6 | 30.7 | 1.44 | 123 | yes, tree supports from the plate (123 mm2 over 45 deg) |
+| drum_coupler | PPA-CF | 1 | 78.0 x 77.9 x 61.5 | 79.6 | 89.3 | 4.40 | 2002 | yes, tree supports from the plate (2002 mm2 over 45 deg) |
+| launch_sleeve | PPA-CF | 1 | 64.0 x 64.0 x 81.5 | 64.3 | 70.3 | 3.69 | 523 | yes, tree supports from the plate (523 mm2 over 45 deg) |
+| drum_shaft | PPA-CF | 1 | 160.3 x 25.4 x 22.0 | 43.0 | 45.1 | 2.16 | 784 | yes, tree supports from the plate (784 mm2 over 45 deg) |
 | launch_drive_gear | PPA-CF | 1 | 70.0 x 69.7 x 28.8 | 23.9 | 29.9 | 1.53 | 2457 | yes, tree supports from the plate (2457 mm2 over 45 deg) |
-| spincast_lane | PPA-CF | 1 | 211.4 x 211.4 x 9.5 | 22.2 | 27.8 | 1.30 | 698 | yes, tree supports from the plate (698 mm2 over 45 deg) |
-| spincast_rotor | PPA-CF | 1 | 66.0 x 66.0 x 20.0 | 18.6 | 23.3 | 1.17 | 11 | no |
+| spincast_lane | PPA-CF | 1 | 197.3 x 197.3 x 9.5 | 20.7 | 25.9 | 1.22 | 650 | yes, tree supports from the plate (650 mm2 over 45 deg) |
 | launch_gear_stub | PPA-CF | 1 | 26.0 x 26.0 x 53.0 | 17.2 | 18.8 | 1.21 | 98 | no |
-| spincast_gear | PPA-CF | 1 | 51.0 x 51.0 x 8.5 | 12.2 | 15.3 | 0.74 | 0 | no |
-| drum_coupler_hub | PPA-CF | 1 | 26.0 x 26.0 x 32.5 | 11.7 | 14.6 | 0.88 | 37 | no |
-| spincast_idler | PPA-CF | 1 | 45.0 x 45.0 x 7.0 | 9.2 | 11.5 | 0.56 | 38 | no |
+| spincast_gear | PPA-CF | 1 | 51.0 x 51.0 x 7.7 | 12.2 | 15.2 | 0.73 | 0 | no |
+| spincast_rotor | PPA-CF | 1 | 52.0 x 52.0 x 18.0 | 12.2 | 15.2 | 0.80 | 10 | no |
+| drum_coupler_hub | PPA-CF | 1 | 26.0 x 26.0 x 32.5 | 11.7 | 14.6 | 0.87 | 39 | no |
+| spincast_idler | PPA-CF | 1 | 45.0 x 45.0 x 7.0 | 9.2 | 11.5 | 0.56 | 10 | no |
 | spincast_cluster | PPA-CF | 1 | 40.4 x 40.5 x 8.0 | 8.3 | 10.3 | 0.52 | 0 | no |
 | spincast_lane_gear | PPA-CF | 1 | 33.0 x 33.0 x 7.7 | 4.4 | 5.5 | 0.30 | 0 | no |
 | spincast_bevel_b | PPA-CF | 1 | 34.3 x 34.3 x 9.6 | 2.9 | 3.6 | 0.23 | 128 | yes, tree supports from the plate (128 mm2 over 45 deg) |
 | spincast_bevel_a | PPA-CF | 1 | 34.5 x 34.5 x 6.2 | 2.5 | 3.1 | 0.18 | 128 | yes, tree supports from the plate (128 mm2 over 45 deg) |
+| launch_yoke_peg_l | PPA-CF | 1 | 20.0 x 8.0 x 7.4 | 1.0 | 1.2 | 0.11 | 0 | no |
+| launch_yoke_peg_r | PPA-CF | 1 | 20.0 x 8.0 x 7.4 | 1.0 | 1.2 | 0.11 | 0 | no |
 | launch_seat_plunger | PPA-CF | 1 | 29.5 x 15.0 x 19.6 | 0.8 | 1.0 | 0.18 | 0 | no |
+| launch_yoke_peg_m | PPA-CF | 1 | 8.0 x 14.0 x 7.4 | 0.7 | 0.8 | 0.09 | 0 | no |
 | spincast_pin | PPA-CF | 1 | 8.9 x 7.7 x 4.3 | 0.2 | 0.2 | 0.04 | 5 | no |
 | launch_seat_pushrod | PPA-CF | 1 | 16.0 x 4.8 x 3.6 | 0.1 | 0.2 | 0.03 | 0 | no |
 
-- **frame_deck_1**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template)
+- **frame_deck_2**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template)
 - **frame_cheek_r**: Rotated: the part's -y axis points up. motor plate (y -10..0, front face = the spec's y 0): window for the puck adapter, 8 rim holes (M3 x 12 from the front into the puck lip), bridge to the motor leg (2 x M3 x 12), can stay and hood inserts; carved round the other subsystems
 - **launch_rail_mid**: Rotated: the part's -x axis points up. Rail mid piece: shoe track, cheeks on the sleeve, big gear stub bosses (slot right, D hole left), lever seats, strut pilots (the old aim lug holes)
-- **frame_deck_2**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 11 x M3 rover holes (it is its own drill template)
-- **launch_end_block**: Rotated: the part's -y axis points up. End block (replaces the aim housing): launch sleeve end bushing with the thrust lip, strut seat, 4 x M3 x 10 into deck inserts
+- **launch_end_block**: Rotated: the part's -y axis points up. End block and strut in one plate on the rail's outer wall: the launch sleeve end bushing with the thrust lip, the pad that fixes the rail at 34 deg (2 x M3 x 20 into the old aim lug pilots), 4 x M3 x 10 into deck inserts
+- **frame_deck_1**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 3 x M3 rover holes (it is its own drill template)
 - **frame_motor_leg**: As modelled, bottom face on the bed. motor support leg (prints upright): 4 x M3 x 10 into the deck, 2 x M3 x 12 along y into the bridge behind the motor plate
 - **launch_rail_rear**: Rotated: the part's -z axis points up. Rail rear piece: shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the spincast frame flange; no tether pulley: the line runs straight from the reel eye on the axis)
 - **launch_rail_front**: As modelled, bottom face on the bed. Rail front piece: shoe track end, spring anchor posts with straps, muzzle tie
 - **frame_ebay**: As modelled, bottom face on the bed. electronics bay: ESP32-S3 cradle (USB slot), BTS7960 on standoffs with vents, DRV8833, MP1584, HX711 pockets, fuse cradle, wire exits with tie anchors
 - **spincast_bracket**: As modelled, bottom face on the bed. Drive bracket on the deck: the cluster's two bushings (plate and rear arm), the lane's front bushing beyond the bevel apex, the SW_INDEX block bosses, 4 x M3 x 10 into deck inserts
-- **spincast_frame**: Rotated: the part's +x axis points up. Reel frame: rear plate (608, spool, cover, lane bushing, idler axle) and a U keel under the cover to the flange on the rail-rear block (4 x M3 x 20 from the block front); prints on the keel
-- **launch_stop_spring_l**: Rotated: the part's -z axis points up. Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall
-- **launch_stop_spring_r**: Rotated: the part's -z axis points up. Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall
+- **spincast_frame**: Rotated: the part's +x axis points up. Reel frame: rear plate (stub bushing, spool, cover, gear cap, lane bushing and guard socket, idler) and a U keel under the cover to the flange on the rail-rear block (4 x M3 x 20 from the block front); prints on the keel
+- **launch_stop_spring_l**: Rotated: the part's -z axis points up. Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall
+- **launch_stop_spring_r**: Rotated: the part's -z axis points up. Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall
 - **frame_ebay_lid**: Rotated: the part's -z axis points up. bay lid: grille over the BTS7960, 4 x M3 into the corner bosses
-- **spincast_cover**: As modelled, bottom face on the bed. Nose cone with the EYE on the dart axis (rounded mouths): the line leaves straight towards the pusher; 3 rim tabs, M3 x 12 from the front into the frame plate; prints rim down
 - **launch_carriage**: Rotated: the part's +y axis points up. Carriage: rack, shoes, dart cradle, pusher with tether hole, spring arms and pegs, SW feet
-- **spincast_spool**: As modelled, bottom face on the bed. Stationary spool on the dart axis: up to 20 m of 1 mm Dyneema (core d36 tapered, flanges d62 / d60); 3 x M3 x 10 from the plate back; the stub runs in its bore
+- **launch_spring_bridge**: Rotated: the part's -z axis points up. Spring bridge: the centre spring's anchor fork over the dart path (10 mm over the dart), legs outside the front anchor posts, 2 x M3 x 12 per leg into the post faces; prints upside down
+- **spincast_cover**: As modelled, bottom face on the bed. Nose cone with the EYE on the dart axis (rounded mouths): the line leaves straight towards the pusher; 3 rim tabs, M3 x 12 from the front into the frame plate; prints rim down
 - **frame_can_stay**: Rotated: the part's -y axis points up. can stay: post on the motor plate (2 x M3 x 12 into plate inserts), cable tie or hose clamp round the can through the cradle slots; reprint with the adapter
+- **spincast_gear_cap**: As modelled, bottom face on the bed. Gear cap: encloses the lane gear, idler and rotor gear behind the frame plate and holds the idler axle at its outer end; the idler axle and 2 x M3 x 16 into the frame plate
 - **launch_stop_frame_l**: Rotated: the part's -y axis points up. Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs
 - **launch_stop_frame_r**: Rotated: the part's +y axis points up. Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs
-- **launch_strut**: Rotated: the part's +y axis points up. Strut: fixes the rail at 34 deg; pad on the outboard rail wall (2 x M3 x 20 into the old aim lug pilots), lower plate on the end block (2 x M3 x 16)
 - **launch_carriage_yoke**: As modelled, bottom face on the bed. Bolted yoke: both spring arms (hit the stop, d8.1 holes for the 8 mm steel rod spring pegs, D5 holes at y +-56 empty), cross bar, keys, SW_SEATED block, rigid SW_HOME foot. Prints on the peg boss bottoms and key plates (w 62)
+- **spincast_spool**: As modelled, bottom face on the bed. Stationary spool on the line axis: 12 m of 1 mm Dyneema (core d28 tapered, flanges d48 / d46); 3 x M3 x 8 through its tabs into the frame plate; the stub runs in its bore
+- **spincast_lane_guard**: Rotated: the part's +x axis points up. Lane guard tube d16: the lane turns inside it from the reel frame (keyed D socket) to just behind the bevel; prints on its flat
 - **drum_index_block**: As modelled, bottom face on the bed. SW_INDEX block: 2 x M3 x 20 through the D51 drive bracket bosses, tapped into the block, M3 nut contact
 - **spincast_drag**: As modelled, bottom face on the bed. Drag disc: 3 printed flexure fingers drag on the spool boss (no O-ring), spiral slot moves the pin
 - **drum_magnet_cap**: Rotated: the part's -z axis points up. Spigot end cap (the D50 magnet cap, no magnet in D51): holds the main shaft endwise against the sleeve end, M3 x 6 onto the flat
@@ -913,29 +927,31 @@ Generated 2026-12-08 13:01. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times
 - **launch_muzzle_roller**: As modelled, bottom face on the bed. Lip roller at the carriage front: the tether bends down over it in tow and retrieval (groove r 6 for the 1 mm line), 693ZZ inside
 - **launch_rail_splice_l**: As modelled, bottom face on the bed. Top splice strap over the front rail joint (4 x M3 x 10 self tap)
 - **launch_rail_splice_r**: As modelled, bottom face on the bed. Top splice strap over the front rail joint (4 x M3 x 10 self tap)
+- **drum_shear_pin**: Rotated: the part's -z axis points up. Torque limiter shear pin d4.8 (about 7 N m), prints lying; print 6, 5 are spares
 - **launch_drive_washer**: As modelled, bottom face on the bed. Spacer washer: drive gear hub to the left cheek
-- **drum_shear_pin**: Rotated: the part's -z axis points up. Torque limiter shear pin d4 (about 5 N m), prints lying; print 6, 5 are spares
 - **launch_seat_clip**: Rotated: the part's -z axis points up. Head cap on the plunger pin (rests on the yoke block)
 - **launch_muzzle_washer_l**: Rotated: the part's -z axis points up. Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot
 - **launch_muzzle_washer_r**: Rotated: the part's -z axis points up. Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot
 - **frame_motor_adapter**: Rotated: the part's -z axis points up. puck adapter: slotted M6 holes (+-4 mm) for the motor bosses, rear lip with 8 M3 inserts for the rim screws; reprint when the motor is measured
 - **launch_big_gear**: Rotated: the part's -z axis points up. Big gear m2.5: sector layer 27 of 40 teeth (rack, v10 release teeth) + full 40T layer (drive), SW_GAP cam bump, on the rail pin
-- **drum_coupler**: As modelled, bottom face on the bed. Coupler: 5 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring
-- **drum_shaft**: Rotated: the part's +y axis points up. Main shaft: hex 22 AF through the D51 drive ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot)
-- **launch_sleeve**: Rotated: the part's -z axis points up. Launch sleeve d20: dog ring flange, integral key ribs (sprag #1, splitter sun), journals
-- **drum_drive_ring**: Rotated: the part's -z axis points up. Drive ring (the D50 LAUNCH dog ring with a hex bore): slides on the shaft hex, bolted to the launch sleeve flange (3 lugs, 3 x M3 x 8): the shaft drives the sleeve both ways
+- **drum_coupler**: As modelled, bottom face on the bed. Coupler: 7 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring
+- **launch_sleeve**: As modelled, bottom face on the bed. Launch sleeve d20 with its hex ring (slides on the main shaft hex, drives the sleeve both ways; prints ring down), flange, key rib for sprag #1, journals
+- **drum_shaft**: Rotated: the part's +y axis points up. Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot)
 - **launch_drive_gear**: As modelled, bottom face on the bed. Drive gear m2.5 26T, sprag #1 inside on an integral key rib
 - **spincast_lane**: Rotated: the part's -x axis points up. Lane shaft d10 along the rail's motor side (rail y -68, w 42): from the reel frame plate bushing to the drive bracket's front bushing beyond the bevel apex; one flat full length (prints on it, diagonal on the bed)
-- **spincast_rotor**: Rotated: the part's -z axis points up. Spincast rotor (the ground-station design) about the dart axis: skirt over the spool front, pickup pin guide, D bore on the stub flat (a drop of CA); prints face down
 - **launch_gear_stub**: Rotated: the part's +y axis points up. D51 fixed d20 stub for the big gear: head on the right cheek, key rib in sprag #2's inner race, D flat in the left cheek (takes the backstop torque), C clip groove; prints lying on its flat
 - **spincast_gear**: As modelled, bottom face on the bed. Rotor gear 32T m1.5 on the stub's rear flat (a drop of CA): rotor 1.25 x wiper both ways
+- **spincast_rotor**: Rotated: the part's -z axis points up. Spincast rotor (the ground-station design) about the dart axis: skirt over the spool front, pickup pin guide, D bore on the stub flat (a drop of CA); prints face down
 - **drum_coupler_hub**: As modelled, bottom face on the bed. Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole
 - **spincast_idler**: As modelled, bottom face on the bed. Idler 28T m1.5 on a 693ZZ: lane gear to rotor gear (same sense)
 - **spincast_cluster**: As modelled, bottom face on the bed. Cluster spur 25T m1.5: meshes the coupler's 50T bus gear between the drive bracket's rear arm and its plate, on the cluster shaft flat (a drop of CA)
 - **spincast_lane_gear**: As modelled, bottom face on the bed. Lane gear 20T m1.5 behind the reel frame plate, on the lane flat (CA)
 - **spincast_bevel_b**: Rotated: the part's -z axis points up. Bevel 20T m1.5 on the lane's front flat: slid along the lane into mesh (towards the apex), a drop of CA
 - **spincast_bevel_a**: Rotated: the part's -y axis points up. Bevel 20T m1.5 on the cluster shaft flat (a drop of CA): turns the drive onto the lane
+- **launch_yoke_peg_l**: Rotated: the part's +x axis points up. Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred
+- **launch_yoke_peg_r**: Rotated: the part's +x axis points up. Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred
 - **launch_seat_plunger**: As modelled, bottom face on the bed. SW_SEATED plunger: foot pad + stem with a 45 deg chamfer, clip groove on top
+- **launch_yoke_peg_m**: Rotated: the part's +x axis points up. Centre spring peg across the yoke post fork (printed PPA-CF lying down, layers along the pin: 40 N in double shear; 1.4 g moving instead of 7 g of steel), pressed in
 - **spincast_pin**: Rotated: the part's +y axis points up. Pickup pin: slides in the rotor skirt; OUT (3 mm proud) when the rotor winds, IN when it unwinds, moved by the drag disc slot; its peg rides the slot
 - **launch_seat_pushrod**: Rotated: the part's -z axis points up. SW_SEATED pushrod d3.2 with the stem slot
 
@@ -943,21 +959,23 @@ Generated 2026-12-08 13:01. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times
 
 | plate | material | objects | mass g | time h |
 |---|---|---|---|---|
-| plate_1_PLA.3mf | PLA | 1: frame_deck_1 | 354 | 8.9 |
-| plate_2_PLA.3mf | PLA | 2: launch_carriage, launch_drive_washer | 60 | 1.8 |
-| plate_3_PLA.3mf | PLA | 2: drum_magnet_cap, frame_cheek_r | 207 | 5.4 |
-| plate_4_PLA.3mf | PLA | 13: drum_index_lever, drum_shear_pin__c1, drum_shear_pin__c2, drum_shear_pin__c3, drum_shear_pin__c4, drum_shear_pin__c5, drum_shear_pin__c6, frame_deck_2, launch_muzzle_washer_l, launch_muzzle_washer_r, launch_rail_front, launch_seat_clip, spincast_frame | 405 | 10.8 |
-| plate_5_PLA.3mf | PLA | 7: frame_ebay, launch_end_block, launch_rail_splice_l, launch_rail_splice_r, launch_stop_frame_l, spincast_bracket, spincast_drag | 475 | 13.3 |
-| plate_6_PLA.3mf | PLA | 9: drum_index_block, frame_ebay_lid, launch_carriage_yoke, launch_gear_clip, launch_gear_washer, launch_muzzle_roller, launch_rail_mid, launch_rail_rear, launch_strut | 434 | 12.0 |
-| plate_7_PLA.3mf | PLA | 10: frame_can_stay, frame_ebay_esp_clamp, frame_motor_leg, launch_stop_frame_r, launch_stop_spring_l, launch_stop_spring_r, launch_sw_home, launch_sw_seated, spincast_cover, spincast_spool | 451 | 12.5 |
-| plate_8_PPA-CF.3mf | PPA-CF | 5: drum_coupler_hub, drum_shaft, launch_gear_stub, launch_seat_plunger, spincast_lane | 109 | 5.2 |
-| plate_9_PPA-CF.3mf | PPA-CF | 2: frame_motor_adapter, spincast_idler | 314 | 14.1 |
-| plate_10_PPA-CF.3mf | PPA-CF | 13: drum_coupler, drum_drive_ring, launch_big_gear, launch_drive_gear, launch_seat_pushrod, launch_sleeve, spincast_bevel_a, spincast_bevel_b, spincast_cluster, spincast_gear, spincast_lane_gear, spincast_pin, spincast_rotor | 424 | 19.4 |
+| plate_1_PLA.3mf | PLA | 6: launch_end_block, launch_muzzle_washer_l, launch_muzzle_washer_r, launch_rail_splice_l, launch_rail_splice_r, launch_seat_clip | 151 | 4.0 |
+| plate_2_PLA.3mf | PLA | 2: launch_carriage, launch_spring_bridge | 104 | 3.3 |
+| plate_3_PLA.3mf | PLA | 1: frame_cheek_r | 205 | 5.3 |
+| plate_4_PLA.3mf | PLA | 8: drum_magnet_cap, launch_drive_washer, launch_gear_washer, launch_muzzle_roller, launch_rail_rear, spincast_cover, spincast_frame, spincast_lane_guard | 284 | 7.8 |
+| plate_5_PLA.3mf | PLA | 13: drum_index_lever, drum_shear_pin__c1, drum_shear_pin__c2, drum_shear_pin__c3, drum_shear_pin__c4, drum_shear_pin__c5, drum_shear_pin__c6, frame_motor_leg, launch_rail_front, launch_stop_frame_l, launch_stop_frame_r, spincast_drag, spincast_gear_cap | 362 | 10.3 |
+| plate_6_PLA.3mf | PLA | 7: frame_ebay, launch_gear_clip, launch_rail_mid, launch_stop_spring_l, launch_stop_spring_r, launch_sw_home, spincast_bracket | 640 | 17.4 |
+| plate_7_PLA.3mf | PLA | 7: drum_index_block, frame_can_stay, frame_ebay_esp_clamp, frame_ebay_lid, launch_carriage_yoke, launch_sw_seated, spincast_spool | 165 | 4.6 |
+| plate_8_PLA.3mf | PLA | 1: frame_deck_2 | 316 | 7.9 |
+| plate_9_PLA.3mf | PLA | 1: frame_deck_1 | 139 | 3.5 |
+| plate_10_PPA-CF.3mf | PPA-CF | 3: spincast_bevel_b, spincast_lane, spincast_lane_gear | 35 | 1.6 |
+| plate_11_PPA-CF.3mf | PPA-CF | 2: frame_motor_adapter, spincast_idler | 314 | 14.1 |
+| plate_12_PPA-CF.3mf | PPA-CF | 17: drum_coupler, drum_coupler_hub, drum_shaft, launch_big_gear, launch_drive_gear, launch_gear_stub, launch_seat_plunger, launch_seat_pushrod, launch_sleeve, launch_yoke_peg_l, launch_yoke_peg_m, launch_yoke_peg_r, spincast_bevel_a, spincast_cluster, spincast_gear, spincast_pin, spincast_rotor | 480 | 21.9 |
 
 #### Totals on the plates
 
-- PLA: 44 objects on 7 plates, 2385 g, about 799.5 m of 1.75 mm filament, 64.6 h
-- PPA-CF: 20 objects on 3 plates, 847 g, about 281.8 m of 1.75 mm filament, 38.7 h
+- PLA: 46 objects on 9 plates, 2366 g, about 793.4 m of 1.75 mm filament, 64.2 h
+- PPA-CF: 22 objects on 3 plates, 829 g, about 275.8 m of 1.75 mm filament, 37.6 h
 
 #### Recommended settings
 
@@ -981,6 +999,8 @@ Generated 2026-12-08 13:01. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times
 Base plates:
 
 - `base/out/d51/pack/plates/plate_10_PPA-CF.3mf`
+- `base/out/d51/pack/plates/plate_11_PPA-CF.3mf`
+- `base/out/d51/pack/plates/plate_12_PPA-CF.3mf`
 - `base/out/d51/pack/plates/plate_1_PLA.3mf`
 - `base/out/d51/pack/plates/plate_2_PLA.3mf`
 - `base/out/d51/pack/plates/plate_3_PLA.3mf`
@@ -988,15 +1008,15 @@ Base plates:
 - `base/out/d51/pack/plates/plate_5_PLA.3mf`
 - `base/out/d51/pack/plates/plate_6_PLA.3mf`
 - `base/out/d51/pack/plates/plate_7_PLA.3mf`
-- `base/out/d51/pack/plates/plate_8_PPA-CF.3mf`
-- `base/out/d51/pack/plates/plate_9_PPA-CF.3mf`
+- `base/out/d51/pack/plates/plate_8_PLA.3mf`
+- `base/out/d51/pack/plates/plate_9_PLA.3mf`
 
 
 Before printing the base:
 
 1. The wiper and spring numbers are in params.py, and the D51 base pipeline (`bash run_all.sh d51 out/d51` in
    `base/`) and the physics were re-run (section 14, "After you measure"); the audit reads CLEAN.
-2. Print one test part from the pack in PPA-CF and check a 608 drops into its seat with a firm thumb press, and an
+2. Print one test part from the pack in PPA-CF and check the 693ZZ drops into the reel idler's seat with a firm thumb press, and an
    M3 heat-set insert sets straight. Keep hole compensation at 0 for base parts: base fits are
    tuned in the CAD through the coupons, not in the slicer.
 3. PPA-CF: as in the PPA-CF paragraph and the settings table at the top of this section.
@@ -3301,7 +3321,7 @@ Jetson still powered).
 Do it after the base is assembled and wired, springs off, before test stage 4. The bench test (section 11.1) comes
 first, on the bench (order of work step 7). The tension calibration with the luggage scale (MEASURE_LIST G9) needs
 the line on the reel; the cock checks need the springs (test stage 5). The values are stored on the ESP32. The D51
-tension law starts from params (k 11.7 N per A at the full spool, offset -1.5 N) until you calibrate it.
+tension law starts from params (k 14.3 N per A at the full spool, offset -1.5 N) until you calibrate it.
 
 
 *From `firmware/base/CALIBRATION.md`:*
@@ -3723,13 +3743,13 @@ step "Rail bench 2"): estop, fire to empty it, turn the sprag over.
 
 ### Stage 5. Springs on, no dart
 
-Fit both springs. Rail pointing at a clear area. The firmware's `require_seated false` for this stage only.
+Fit all three springs (the centre one over the dart path last). Rail pointing at a clear area. The firmware's `require_seated false` for this stage only.
 
 1. Cock and fire once. Look at every part of the launch train after the shot.
 2. Five more shots. Check the stop flexures, the carriage, the rack teeth and the big gear's last tooth each time.
-3. Watch `amps` while cocking: the physics expects about 4.7 A at the cock stop (trip 6.5 A).
+3. Watch `amps` while cocking: the physics expects about 6.3 A at the cock stop (trip 8 A).
 
-Pass: nothing cracks or loosens over 6 shots, the cock current peaks under 6.5 A. If it fails: cracks at the stops:
+Pass: nothing cracks or loosens over 6 shots, the cock current peaks under 8 A. If it fails: cracks at the stops:
 stop and report. STALL while cocking: the springs are stronger than planned (MEASURE_LIST B2) or something binds.
 Then set `require_seated` true again (or power-cycle) before stage 6.
 
@@ -3742,7 +3762,7 @@ peel force first (MEASURE_LIST G15).
 1. Load the dummy (SW_SEATED closed), `cock` (cock and take-up), fire. Walk out only after the approach checklist
    (build guide section 2).
 2. Film it side-on in slow motion with a tape in view (G5). Measure the range from the ground point under the rail
-   pivot (G6): the physics says about 4.3 m with a 0.8 N peel, 4.9 m with 0.5 N.
+   pivot (G6): the physics says about 6.4 m with a 0.8 N peel, 7.2 m with 0.5 N.
 3. Check the line paid out with no loops and peeled cleanly off the spool front (no tangles at the eye).
 
 Pass: clean exit, nose first, clean payout, range within 30 percent of the physics.
@@ -3807,30 +3827,31 @@ you enter the measured spring and wiper numbers and re-run the physics, they upd
 
 D51 range and motor note (physics, base/physics/d51.py)
 
-Dart KEDGE v35, 249.6 g. Two Century C-243 springs, 12.1 J stored. Muzzle 7.56 m/s at 34 deg with the line taut (take-up) and the 0.8 N spincast peel.
+Dart KEDGE v35, 249.6 g. 3 Century C-243 springs, 18.1 J stored. Muzzle 9.41 m/s at 34 deg with the line taut (take-up) and the 0.8 N spincast peel.
 
 Range (m) from the ground point under the rail pivot, level ground:
 pitch | 0.3 N | 0.5 N | 0.8 N | 1 N
-26 | 4.97 | 4.65 | 4.21 | 3.94
-28 | 5.09 | 4.74 | 4.26 | 3.97
-30 | 5.19 | 4.81 | 4.30 | 3.99
-32 | 5.27 | 4.86 | 4.31 | 3.98
-34 | 5.32 | 4.89 | 4.31 | 3.96
-36 | 5.36 | 4.90 | 4.29 | 3.93
-38 | 5.37 | 4.88 | 4.25 | 3.88
-40 | 5.36 | 4.85 | 4.19 | 3.81
-42 | 5.32 | 4.80 | 4.12 | 3.73
+26 | 7.18 | 6.74 | 6.13 | 5.76
+28 | 7.39 | 6.90 | 6.24 | 5.84
+30 | 7.56 | 7.04 | 6.32 | 5.89
+32 | 7.71 | 7.14 | 6.37 | 5.91
+34 | 7.81 | 7.20 | 6.38 | 5.90
+36 | 7.89 | 7.24 | 6.37 | 5.86
+38 | 7.92 | 7.24 | 6.33 | 5.80
+40 | 7.93 | 7.21 | 6.27 | 5.72
+42 | 7.90 | 7.15 | 6.17 | 5.61
 
-Best angle per peel: 0.3 N: 5.37 m at 38 deg; 0.5 N: 4.90 m at 36 deg; 0.8 N: 4.31 m at 32 deg; 1.0 N: 3.99 m at 30 deg.
-At the fixed 34 deg: 4.31 m at 0.8 N (flight 0.86 s, apex 1.24 m). The range curve is flat from 30 to 36 deg; 34 deg loses under 2 percent at 0.8 N and is the optimum if the real peel is nearer 0.5 N. About 4.5 m needs a peel near 0.3 N: measure the peel (pull the line off the full spool with the luggage scale) and refit.
+Best angle per peel: 0.3 N: 7.93 m at 40 deg; 0.5 N: 7.24 m at 38 deg; 0.8 N: 6.38 m at 34 deg; 1.0 N: 5.91 m at 32 deg.
+At the fixed 34 deg: 6.38 m at 0.8 N (flight 1.02 s, apex 1.66 m). The range curve is flat near the best angle: 34 deg is within 1 percent of the best angle for every peel from 0.3 to 1 N. Measure the peel (pull the line off the full spool with the luggage scale) and refit.
 
-Cock: 2.9 N m at the cock stop (395 deg), 3.07 N m at full draw: about 4.69 to 4.87 A (trip 6.5 A).
-Reel: rotor 1.25 x wiper, line 0.106 to 0.15 m/s at free speed. A 40 N tow at the dart needs 3.11 N m (4.93 A) with a full spool, 2.2 N m empty. The shear pin (5 N m) slips at 64.2 N (full) to 91.0 N (empty) at the dart.
-Tension law for the firmware: T_dart = 11.7 x (25.5 / r_pack) x (I - I_free) - 1.5 N.
+Cock: 4.36 N m at the cock stop (395 deg), 4.6 N m at full draw: about 6.29 to 6.56 A (trip 8 A). The coupler shear pin slips at 7 N m (1.52 x the full-draw torque, 9.2 A); the wiper stalls near 15 N m.
+Springs: 3 x Century C-243, 18.1 J. The dart accelerates at up to 34.9 g on the carriage (43.7 ms stroke, 120.3 N at full draw). Carriage stop: 3.9 J kinetic (88 g) + 0.61 J spring pull over the travel = 4.5 J of the 5.48 J the stop units take (82 percent; peak 396.7 N, leaves 37.7 MPa).
+Reel: rotor 1.25 x wiper, line 0.082 to 0.124 m/s at free speed. A 40 N tow at the dart needs 2.55 N m (4.31 A) with a full spool, 1.7 N m empty. The shear pin (7 N m) slips at 109.8 N (full) to 164.6 N (empty) at the dart.
+Tension law for the firmware: T_dart = 14.3 x (21 / r_pack) x (I - I_free) - 1.5 N.
 
-Tow push on the carriage over the lip roller at 34 deg (spring preload 19.9 N): dart 0.5 m: 43.5 N at 50 N, 34.8 N at 40 N, the carriage stays on its stop up to 22.9 N; dart 1 m: 27.7 N at 50 N, 22.1 N at 40 N, the carriage stays on its stop up to 36.0 N; dart 1.5 m: 21.1 N at 50 N, 16.9 N at 40 N, the carriage stays on its stop up to 47.2 N; dart 2 m: 17.7 N at 50 N, 14.2 N at 40 N, the carriage stays on its stop up to 56.2 N; dart 3 m: 14.4 N at 50 N, 11.6 N at 40 N, the carriage stays on its stop up to 68.9 N; dart 4.5 m: 12.4 N at 50 N, 9.9 N at 40 N, the carriage stays on its stop up to 80.5 N. The in-line reel puts no load on the carriage between the eye and the pusher hole; only the line's turn over the lip roller at the carriage front pushes it, which is the fixed rail and the dart on the ground, not the reel. Cap the tow by line out: the stop-holding tension (with a 0.8 margin) falls below 40 N inside 1.6 m and below 50 N inside 2.4 m of dart distance.
+Tow push on the carriage over the lip roller at 34 deg (spring preload 29.9 N): dart 0.5 m: 43.5 N at 50 N, 34.8 N at 40 N, the carriage stays on its stop up to 34.4 N; dart 1 m: 27.7 N at 50 N, 22.1 N at 40 N, the carriage stays on its stop up to 54.0 N; dart 1.5 m: 21.1 N at 50 N, 16.9 N at 40 N, the carriage stays on its stop up to 71.0 N; dart 2 m: 17.7 N at 50 N, 14.2 N at 40 N, the carriage stays on its stop up to 84.4 N; dart 3 m: 14.4 N at 50 N, 11.6 N at 40 N, the carriage stays on its stop up to 103.5 N; dart 4.5 m: 12.4 N at 50 N, 9.9 N at 40 N, the carriage stays on its stop up to 121.0 N. The in-line reel puts no load on the carriage between the eye and the pusher hole; only the line's turn over the lip roller at the carriage front pushes it, which is the fixed rail and the dart on the ground, not the reel. Cap the tow by line out: the stop-holding tension (with a 0.8 margin) falls below 40 N inside 0.9 m and below 50 N inside 1.2 m of dart distance.
 
-Short cock: 20 mm slack goes taut at 2.71 m/s, momentum flux 0.004 N, loop impulse 3.3e-05 N s; 36 mm slack goes taut at 3.59 m/s, momentum flux 0.008 N, loop impulse 7.8e-05 N s; 45 mm slack goes taut at 3.99 m/s, momentum flux 0.01 N, loop impulse 0.000108 N s. The spool does not turn, so the line only starts to peel (0.8 N): no snatch on the line or the dart and no range change. The loop hangs up to about 30 mm under the line between the eye and the cocked yoke, over the rail block, and pulls straight in the first 20 to 45 mm of the shot.
+Short cock: 20 mm slack goes taut at 3.38 m/s, momentum flux 0.007 N, loop impulse 4.1e-05 N s; 36 mm slack goes taut at 4.47 m/s, momentum flux 0.012 N, loop impulse 9.7e-05 N s; 45 mm slack goes taut at 4.96 m/s, momentum flux 0.015 N, loop impulse 0.000134 N s. The spool does not turn, so the line only starts to peel (0.8 N): no snatch on the line or the dart and no range change. The loop hangs up to about 30 mm under the line between the eye and the cocked yoke, over the rail block, and pulls straight in the first 20 to 45 mm of the shot.
 
 
 # 13. Troubleshooting
@@ -3848,7 +3869,7 @@ First move for any problem: send `stop` (or `estop`, the same in D51); if anythi
 | Wiper does nothing, no fault | R_EN / L_EN not wired, 20 A fuse blown | Battery unplugged, check the fuse and the two enable wires |
 | Wiper turns one way only | RPWM or LPWM loose | Re-seat the Dupont jumper |
 | 20 A fuse blows | Stall into a hard stop, short on the wiper leads | Find the bind by turning by hand; never fit a bigger fuse |
-| Wiper runs but nothing turns, after a jam | The coupler shear pin broke (the torque limiter, about 5 N m, decision D26) | Battery unplugged. Find and clear the jam first. Push the pieces of the old pin out of the coupler with a 3 mm rod, push a spare printed pin in until flush, then jog gently. Never replace it with a metal pin: it protects the printed gears |
+| Wiper runs but nothing turns, after a jam | The coupler shear pin broke (the torque limiter, about 7 N m, decisions D26 and D51i) | Battery unplugged. Find and clear the jam first. Push the pieces of the old pin out of the coupler with a 3 mm rod, push a spare printed pin in until flush, then jog gently. Never replace it with a metal pin: it protects the printed gears |
 | Fault STALL or OVERCURRENT | Something binds, springs stronger than planned, a bevel set too deep | Battery unplugged, turn the train by hand, find the tight spot (the bevel pair needs a hair of backlash); redo the spring measurement |
 | Fault ANGLE_SENSOR | SW_INDEX does not see the coupler cam (contact gap, loose block) | Battery unplugged, ESP32 on USB only: turn the wiper shaft by hand and watch `I` in `sw` close 6 times per turn; reset the contact gap (MEASURE_LIST G12) |
 | Fault SWITCH_DISAGREE | SW_HOME does not match the count (contact gap, the carriage off its stop) | Look at the carriage. At rest and home: `cal` `rest`. Re-set the SW_HOME gap if it chatters |
@@ -3917,21 +3938,21 @@ The springs have initial tension, so use three loads. Every range number scales 
 | Item | How | Changes | Reprint |
 |---|---|---|---|
 | B1 Free length L0 | Steel rule, hook to hook (inside of the hooks), no load | `SPRING.free_len` | Nothing |
-| B2 Rate k and initial tension F0 | Water bottles in a bag, weighed: about 1, 2 and 3 kg. Hang each from ONE spring and measure hook to hook (L1, L2, L3). Or let the computer fit it: `python3 base/physics/calib.py spring L0 W1:L1 W2:L2 W3:L3` (kg:mm). Never more than 3.5 kg, never longer than L0 + 250 mm. Do both springs; enter the mean, the stronger one decides B4 | `SPRING.k_n_per_mm`, `SPRING.F0_n` | Nothing; re-run physics |
+| B2 Rate k and initial tension F0 | Water bottles in a bag, weighed: about 1, 2 and 3 kg. Hang each from ONE spring and measure hook to hook (L1, L2, L3). Or let the computer fit it: `python3 base/physics/calib.py spring L0 W1:L1 W2:L2 W3:L3` (kg:mm). Never more than 3.5 kg, never longer than L0 + 250 mm. Do all three springs; enter the mean, the strongest one decides B4 | `SPRING.k_n_per_mm`, `SPRING.F0_n` | Nothing; re-run physics |
 | B3 Wire and outside diameter | Caliper | `SPRING.wire`, `SPRING.od` | Spring anchors only if OD differs by more than 0.5 mm |
-| B4 Which preload hole | D30: Century C-243, rated 38.4 N. Full cock 265 mm (about 40 N each); the fallback hole set F (8.5 mm rearward) gives 256.5 mm. If the STRONGER spring is over 38.4 N at full cock (`calib.py spring` prints it), use set F. D51 has no spring guard: check both hooks before each session | spring anchor holes | Nothing |
+| B4 Which preload hole | D30: Century C-243, rated 38.4 N. Full cock 265 mm (about 40 N each); the fallback hole set F (8.5 mm rearward) gives 256.5 mm. If the STRONGEST spring is over 38.4 N at full cock (`calib.py spring` prints it), use set F for all three (the centre spring: the bridge's rear hole). D51 has no spring guard: check all six hooks before each session | spring anchor holes | Nothing |
 
-### C. Parts box: confirm you have these (no new purchases; 608ZZ is the one allowed buy)
+### C. Parts box: confirm you have these (nothing to buy)
 
 | Item | How | Needed for | If not |
 |---|---|---|---|
-| C1 One 608ZZ | Parts box | Reel stub bearing in the reel frame plate | Buy 608s (the one planned purchase) |
+| C1 (no 608 any more) | | The compact reel runs its stub in plain bushings (D51h) | |
 | C2 Two CSK20PP one-way bearings | Parts box (they were sprag #1 and #2 in D50) | Sprag #1 in the drive gear (cock and fire), sprag #2 as the big gear backstop | Tell the coordinator: without the backstop the base can still fire and reel, but never reel while cocked, so the cock slack stays in the line at the shot |
 | C3 Two 693ZZ | Parts box (count what is left after the dart) | Lip roller on the carriage, the reel idler (D51g: no line pulleys) | If only 1: the idler runs on its M3 screw axle in a plain printed bore (PPA-CF), slower wear check |
-| C4 8 mm steel rod, about 160 mm | Parts box | 2 spring anchor pins, 2 yoke pegs (20 long), reel stub (59 long, two 0.5 mm flats filed where the gear and rotor set screws bite) | Printed PPA-CF pins work for the pegs; the stub must be steel |
+| C4 8 mm steel rod, about 190 mm | Parts box | 2 spring anchor pins (45 long), the spring bridge pin (14 long), reel stub (49 long) and cluster shaft (33 long), each with two 0.5 mm flats filed | Printed PPA-CF pins work for the pegs; the stub must be steel |
 | C5 Resistors: 2 x 10 k, 1 x 1 k, 1 x 680 R, 1 x 100 k, 1 x 22 k | Parts box | BTS7960 enable pull-downs, IS divider, battery divider | |
 | C6 M3 screws (6, 8, 10, 12, 16, 20 mm; 25 for the rover), M3 nuts and nylocs, M3 x 4 x 5 heat-set inserts, M6 bolts for the motor | Parts box | Every joint | |
-| C7 Dyneema 1 mm, 20 m | Parts box | Tether (the spool takes 20 m; about 10 m is plenty for the MVP) | |
+| C7 Dyneema 1 mm, 12 m | Parts box | Tether (the compact spool takes 12 m; the rover winches about 4 m) | |
 | C8 USB data cable for the DevKitC, XT60 leads with the 20 A fuse | Parts box | Base ESP32, power | |
 
 ### D. Labels to read
@@ -3955,11 +3976,11 @@ The springs have initial tension, so use three loads. Every range number scales 
 | G1 BTS7960 current sense scale | firmware/base/CALIBRATION.md (meter in series at low duty, compare with `amps`) | firmware (stored on the ESP32) |
 | G2 Battery voltage reading | Meter on the LiPo vs `vbat` | firmware |
 | G12 Contact gaps | SW_HOME and SW_SEATED: screw head to the nut, back one full turn (0.5 mm). SW_INDEX about 1.5 mm on a low part of the cam: telemetry must show 6 closures per wiper turn | nothing |
-| G14 Shear pin (before the first powered cock, D44) | Break THREE spare pins on a torque arm (hub in a vice, 300 mm bar, luggage scale at 90 degrees): about 1.2 to 2.0 kg (5 N m), within 20 percent of each other | pin diameter if outside 3.5 to 6 N m |
+| G14 Shear pin (before the first powered cock, D44) | Break THREE spare pins on a torque arm (hub in a vice, 300 mm bar, luggage scale at 90 degrees): about 2.0 to 2.8 kg (7 N m, the d4.8 pin of D51i), within 20 percent of each other | pin diameter if outside 5.5 to 8.5 N m |
 | G15 Spincast peel force (new, D51) | Spool full, pin IN (last wiper run FORWARD). Pull the line straight out of the eye with the luggage scale or hanging weights: note the steady pull. The range model uses 0.8 N (4.3 m at 34 deg); 0.5 N gives about 4.9 m, 0.3 N about 5.3 m | physics (range note), nothing to print |
 | G16 Pickup pin action (new, D51) | By hand: turning the rotor in the wind sense the pin comes out 3 mm within about 30 deg; turning back it goes flush. The drag disc must turn with a light drag (if it slips too easily the pin does not move: print the disc again with the finger bump 0.1 mm bigger) | drag disc reprint |
 | G17 Cock and fire angles (new, D51) | No springs, by hand then powered: SW_HOME must open about 9 wiper deg after the start (1.5 index bumps), the release must come at about 432.7 deg (7.2 bumps), the rest at 553.8. Report the counts | firmware `D51.shot` |
-| G9 Line tension per amp (D51) | Line end tied to a luggage scale on a post, about 2 m out. Reel (BACKWARD) at low duty, stop at about 10, 20 and 30 N, read `amps`; also note the spool fill (line out). Fit `k_n_per_a` and `offset_n` of T = k x (25.5 / r_pack) x (I - I_free) + offset. Start values 11.7 and -1.5 (in-line reel, D51g) | firmware `D51.tension` |
+| G9 Line tension per amp (D51) | Line end tied to a luggage scale on a post, about 2 m out. Reel (BACKWARD) at low duty, stop at about 10, 20 and 30 N, read `amps`; also note the spool fill (line out). Fit `k_n_per_a` and `offset_n` of T = k x (21 / r_pack) x (I - I_free) + offset. Start values 14.3 and -1.5 (compact in-line reel, D51h) | firmware `D51.tension` |
 | G10 Tow limit | Default 40 N, cap 50 N at the dart. The lip-roller push on the carriage stays under the 19.9 N spring preload (0.8 margin) only beyond 1.6 m at 40 N and 2.4 m at 50 N (params tension.tow_cap_m). Keep the first tows at 40 N and short; check the cover eye for wear after each tow (the line turns 39 deg in it, inside the reel) | firmware |
 | G5 Muzzle speed | Phone slow-motion video side-on, tape measure in the flight line: frames for 0.5 m | physics |
 | G6 Range at 34 deg | Tape from the ground point under the rail pivot to the first touch-down, three shots, tether on | physics refit (`calib.py range`) |
@@ -3994,7 +4015,7 @@ The springs have initial tension, so use three loads. Every range number scales 
 ## Numbers still assumed in params.py right now
 
 
-params.py version: `1.5.0`.
+params.py version: `1.6.0-D51`.
 
 | params.py name | State | Who fixes it |
 |---|---|---|
@@ -4083,7 +4104,7 @@ Other documents in the repo: `kedge/pack_v30/KEDGE_v30_engineering_report.pdf` (
 | Shear pin | A printed pin that breaks on purpose to protect the gears from the wiper's full torque |
 | Spincast reel | A reel whose spool never turns: a rotor with a pickup pin lays the line on, and the line peels off the spool's front end |
 | SW_INDEX | The printed contact on the coupler's 6-bump cam: the firmware counts its edges for the wiper angle |
-| Take-up | The short backward run after the cock that winds in the slack the draw made, so the line is straight at the shot |
+| Take-up | The short backward run after each cock step that winds in the slack that step made (the cock is 16 steps of 25 deg, decision D51j), so the line is never more than 14 mm loose and straight at the shot |
 | Telemetry | The status line the base sends 10 times a second (`tel`) |
 | Tether | The Dyneema line between the base and the dart |
 | VTX | The dart's video transmitter (5.8 GHz). Never power it without its antenna |

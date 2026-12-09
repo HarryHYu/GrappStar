@@ -57,6 +57,11 @@ DRAW_DY = 13.0                # draw screws at y_mid +- 13 (the anchor is thicke
 DRAW_PILOT = 12.5             # pilot depth in the anchor (M3 self tap, d2.6)
 DRAW_SCREW_L = 20.0           # M3x20 SHCS, head on the front wall: engagement 5.4 at the start of the pull
                               # (gap DELTA0 open), 12.0 seated (pilot 12.5)
+if os.environ.get("GRAPPSTAR_BUILD", "D50").upper() == "D51":
+    # D51i, three springs: the carriage brings about 4.4 J to the stop (3.7 J kinetic + the springs' pull over the
+    # travel). 15 loops of thicker leaves (T0 3.5) in the same frame: 5.5 J at the travel (80 percent used), peak
+    # 397 N for both units, 37.7 MPa in the leaves (half the PLA bending strength; SIGMA_MAX 35 was the D50 margin)
+    N_LOOPS, T0 = 15, 3.5
 
 
 def _sg(side):

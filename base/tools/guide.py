@@ -47,7 +47,7 @@ SAFETY = [
 D51_SUMMARY = [
     "One 12 V wiper motor drives everything; nothing shifts. Its direction picks the job.",
     "FORWARD (BTS7960 RPWM, GPIO4): sprag #1 in the 26T drive gear locks and turns the big gear. The rack draws the "
-    "carriage back 241 mm against two Century C-243 springs. The firmware stops at 395 wiper deg (COCKED); running on, "
+    "carriage back 241 mm against three Century C-243 springs (the third on the centreline over the dart). The firmware stops at 395 wiper deg (COCKED); running on, "
     "the big gear's cut last tooth lets go at 432.7 deg (the shot) and the gear runs on to rest at 553.8 deg.",
     "BACKWARD (LPWM, GPIO5): sprag #1 freewheels and sprag #2, a backstop in the big gear hub on a fixed stub, holds "
     "the big gear, so the carriage stays where it is. The spincast reel sits IN LINE behind the rail's rear end: its "
@@ -57,13 +57,14 @@ D51_SUMMARY = [
     "spool. Every FORWARD run pulls the pin back in, so at the shot the line peels off the spool front (about 0.8 N).",
     "Stopped: the self-locking worm holds the cock and the tow. There is no de-cock: a cocked launcher is emptied by "
     "firing it with the tether tied on.",
-    "Mission: cock, take-up (backward, winds the slack the cock made), fire, flight, anchor, tow (40 N default, cap 50 N "
-    "at the dart), release, reel in, final approach until SW_SEATED, cock again. The rail is fixed at 34 deg by one "
-    "strut: about 4.3 m with a 0.8 N peel.",
+    "Mission: cock in 16 steps of 25 wiper deg, each followed by a take-up (backward) that winds the 14 mm of line the "
+    "step left slack, so the line never hangs loose; fire, flight, anchor, tow (40 N default, cap 50 N "
+    "at the dart), release, reel in, final approach until SW_SEATED, cock again. The rail is fixed at 34 deg by the "
+    "end block: about 6.4 m with a 0.8 N peel.",
     "Line: spool, rotor edge, the eye on the axis, then STRAIGHT along the rail through the pusher hole to the dart's "
     "tail tie: no pulley and no bend from the eye to the dart; only the lip roller at the carriage front carries the "
     "line down to a dart on the ground. Contacts: SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (6 per wiper turn).",
-    "Full spec: base/spec/D51.md. Decisions D51 to D51g in base/spec/DECISIONS.md.",
+    "Full spec: base/spec/D51.md. Decisions D51 to D51j in base/spec/DECISIONS.md.",
 ]
 
 
@@ -198,7 +199,7 @@ def run(out, only=None, title=None, pack_dir=None, log=print) -> str:
         safety = [x if not x.startswith("Release the spring") else
                   "D51 cannot de-cock: a cocked launcher is emptied only by firing it with the tether tied on. Work on "
                   "the launcher only with the carriage home (SW_HOME closed) or the springs unhooked. No spring guard: "
-                  "nobody within 1 m beside the rail while it is cocked, and check both spring hooks every session."
+                  "nobody within 1 m beside the rail while it is cocked, and check all six spring hooks every session."
                   for x in SAFETY]
     S += [Pp("- " + s) for s in safety]
     d51 = getattr(P, "BUILD", "") == "D51"

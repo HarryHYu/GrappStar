@@ -60,29 +60,32 @@ def _section(ax, SC, pin_out):
     t = SC.COV_T
     _poly(ax, [(zr, SC.R_COV), (SC.Z_CONE, SC.R_COV), (SC.Z_NOSE, SC.R_NOSE), (0.0, SC.R_NOSE), (0.0, SC.R_EYE),
                (-t, SC.R_EYE), (-t, SC.R_NOSE - t), (SC.Z_CONE - 1.0, SC.R_COV - t), (zr, SC.R_COV - t)], fill="#e6e6e6")
-    # frame plate, 608, rotor gear, stub
-    _rect(ax, SC.PL[0], SC.PL[1], 11.2, 50.0, fill="#d0d0d0")
-    _rect(ax, SC.B608[0], SC.B608[1], 4.0, 11.0, hatch="xxxx")
+    # frame plate (plain stub bushing), rotor gear, gear cap, stub
+    _rect(ax, SC.PL[0], SC.PL[1], 4.15, SC.TAB_R + 4.5, fill="#d0d0d0")
     _rect(ax, SC.GZ[0], SC.GZ[1], 4.0, 25.5, fill="#bdbdbd")
+    rc = 25.5 + 6.0
+    _poly(ax, [(SC.CAP[0], 0.0), (SC.CAP[0], rc), (SC.PL[0], rc), (SC.PL[0], rc - 2.0), (SC.CAP[1], rc - 2.0), (SC.CAP[1], 0.0)],
+          fill="#e6e6e6")
     _rect(ax, SC.GZ[0] - 0.5, ZF - 1.4, 0.0, 4.0, fill="#9e9e9e")
     # spool: rear flange, core, front flange, boss; the line pack
     f0, f1 = SC.SP_REAR
     a0, a1 = SC.SP_FRONT
-    _rect(ax, f0, f1, 4.15, 34.0, fill="#f4f4f4")
+    _rect(ax, f0, f1, 4.15, 24.0, fill="#f4f4f4")
     _poly(ax, [(f1, 4.15), (f1, SC.CORE_R), (a0, SC.CORE_R + (a0 - f1) * math.tan(math.radians(4.0))), (a0, 4.15)], fill="#f4f4f4")
-    _rect(ax, a0, a1, 4.15, 30.0, fill="#f4f4f4")
+    _rect(ax, a0, a1, 4.15, R - 3.0, fill="#f4f4f4")
     _rect(ax, a1, SC.BOSS_Z1, 4.15, 10.0, fill="#f4f4f4")
     _poly(ax, [(f1, SC.CORE_R), (f1, SC.PACK_R), (a0, SC.PACK_R),
                (a0, SC.CORE_R + (a0 - f1) * math.tan(math.radians(4.0)))], fill="white", hatch="....")
     # drag disc
-    _rect(ax, SC.DISC_Z[0], SC.DISC_Z[1], 12.6, 30.0, fill="#cfcfcf")
+    _rect(ax, SC.DISC_Z[0], SC.DISC_Z[1], 12.6, R - 3.0, fill="#cfcfcf")
     # rotor: face, skirt, hub
-    _poly(ax, [(ZF - 20.0, R - 2.5), (ZF - 20.0, R), (ZF, R), (ZF, 4.05), (ZF - 5.5, 4.05), (ZF - 5.5, 8.0), (ZF - 3.0, 8.0),
+    zs = SC.SKIRT_Z0
+    _poly(ax, [(zs, R - 2.5), (zs, R), (ZF, R), (ZF, 4.05), (ZF - 5.5, 4.05), (ZF - 5.5, 8.0), (ZF - 3.0, 8.0),
                (ZF - 3.0, R - 2.5)], fill="#dadada")
     # pickup pin (radial post at the pin plane)
     top = R + (SC.PIN_OUT if pin_out else 0.0)
     _rect(ax, SC.PIN_Z - 2.45, SC.PIN_Z + 2.45, R - 5.7, top, fill="black")
-    ax.plot([-108, 40], [0, 0], color="black", lw=0.5, ls=(0, (6, 3, 1, 3)))
+    ax.plot([SC.CAP[0] - 6.0, 40], [0, 0], color="black", lw=0.5, ls=(0, (6, 3, 1, 3)))
 
 
 def make(out):
@@ -99,7 +102,8 @@ def make(out):
     ax = fig.add_subplot(gs[0])
     _section(ax, SC, pin_out=False)
     zp = SC.SP_FRONT[0] - 5.0
-    line = [(zp, SC.PACK_R), (ZF - 20.6, R + 0.6), (ZF - 1.2, R + 0.6), (ZF + 0.6, R - 1.2), (-SC.COV_T - 0.1, 0.0),
+    zl = SC.SKIRT_Z0 - 0.6                                  # the line leaves the pack over the skirt lip
+    line = [(zp, SC.PACK_R), (zl, R + 0.6), (ZF - 1.2, R + 0.6), (ZF + 0.6, R - 1.2), (-SC.COV_T - 0.1, 0.0),
             (0.0, 0.0), (36.0, 0.0)]
     ax.plot(*zip(*line), **lk)
     ax.annotate("", xy=(40.0, 0.0), xytext=(30.0, 0.0), arrowprops=dict(arrowstyle="-|>", color="black", lw=1.2))
@@ -109,17 +113,18 @@ def make(out):
     ax.text(-110.0, 65.5, "straight to the pusher hole and the dart's tail knot: no pulley, no bend. Drag about 0.8 N "
                           "(the peel).", fontsize=6.6)
     _label(ax, "eye on the axis", (0.0, SC.R_EYE + 0.5), (6.0, 14.0))
-    _label(ax, "nose cone", (-18.0, 21.5), (-6.0, 34.0))
+    _label(ax, "nose cone", (-18.0, SC.R_NOSE + 15.0 + 0.5), (-4.0, 34.0))
     _label(ax, "rotor", (ZF + 0.3, 12.0), (-22.0, 5.0))
-    _label(ax, "pickup pin (in)", (SC.PIN_Z, R - 1.0), (-44.0, 57.0))
-    _label(ax, "line peels off here", (ZF - 20.6, R + 0.6), (-62.0, 57.0), ha="right")
+    _label(ax, "pickup pin (in)", (SC.PIN_Z, R - 1.0), (-36.0, 54.0))
+    _label(ax, "line peels off here", (zl, R + 0.6), (-58.0, 54.0), ha="right")
     _label(ax, "drag disc", (sum(SC.DISC_Z) / 2, 16.0), (-46.0, -6.0))
     _label(ax, "line pack", ((SC.SP_REAR[1] + SC.SP_FRONT[0]) / 2, 21.0), (-112.0, 30.0), ha="right")
-    _label(ax, "stationary spool", (-70.0, 12.0), (-112.0, 15.0), ha="right")
-    _label(ax, "608", (sum(SC.B608) / 2, 7.5), (-112.0, 5.0), ha="right")
+    _label(ax, "stationary spool", (SC.SP_REAR[1] + 1.0, 12.0), (-112.0, 15.0), ha="right")
+    _label(ax, "plain bushing (no ball bearing)", (sum(SC.PL) / 2, 5.0), (-112.0, 6.0), ha="right")
     _label(ax, "rotor gear 32T", (SC.GZ[0] + 1.0, 22.0), (-112.0, 23.0), ha="right")
-    _label(ax, "frame plate", (SC.PL[0] + 1.0, 45.0), (-112.0, 45.0), ha="right")
-    _label(ax, "stub on the axis", (-80.0, 2.0), (-100.0, -6.0), ha="right")
+    _label(ax, "frame plate", (SC.PL[0] + 1.0, 38.0), (-112.0, 44.0), ha="right")
+    _label(ax, "gear cap", (SC.CAP[0], 29.0), (-112.0, 37.0), ha="right")
+    _label(ax, "stub on the axis", (SC.GZ[0] + 2.0, 2.0), (-100.0, -6.0), ha="right")
     ax.text(16.0, 2.2, "to the dart", fontsize=6.6)
     ax.set_xlim(-140, 44)
     ax.set_ylim(-9, 80)
@@ -129,7 +134,7 @@ def make(out):
     ax = fig.add_subplot(gs[1])
     _section(ax, SC, pin_out=True)
     rp = R + 1.6
-    line = [(zp - 3.0, SC.PACK_R), (zp, SC.PACK_R + 0.3), (ZF - 20.6, R + 0.6), (SC.PIN_Z - 2.95, rp), (SC.PIN_Z, R + SC.PIN_OUT + 0.6),
+    line = [(zp - 3.0, SC.PACK_R), (zp, SC.PACK_R + 0.3), (zl, R + 0.6), (SC.PIN_Z - 2.95, rp), (SC.PIN_Z, R + SC.PIN_OUT + 0.6),
             (SC.PIN_Z + 2.95, rp), (ZF - 1.2, R + 0.6), (ZF + 0.6, R - 1.2), (-SC.COV_T - 0.1, 0.0), (0.0, 0.0), (30.0, 0.0)]
     ax.plot(*zip(*line), **lk)
     ax.annotate("", xy=(4.0, 0.0), xytext=(18.0, 0.0), arrowprops=dict(arrowstyle="-|>", color="black", lw=1.2))
@@ -138,7 +143,7 @@ def make(out):
                           "the eye and carries it", fontsize=6.6)
     ax.text(-110.0, 65.5, "round the stationary spool: the line is laid on the pack. The drag disc slot pushes the pin OUT "
                           "when winding, IN when unwinding.", fontsize=6.6)
-    _label(ax, "pin OUT carries the line round", (SC.PIN_Z, R + SC.PIN_OUT + 0.6), (-36.0, 57.0))
+    _label(ax, "pin OUT carries the line round", (SC.PIN_Z, R + SC.PIN_OUT + 0.6), (-30.0, 54.0))
     _label(ax, "line laid on the pack", (zp - 1.5, SC.PACK_R + 0.2), (-112.0, 30.0), ha="right")
     _label(ax, "line in through the eye", (-14.0, 13.0), (-2.0, 26.0))
     _label(ax, "rotor turns", (ZF + 0.3, 12.0), (-46.0, -6.0))

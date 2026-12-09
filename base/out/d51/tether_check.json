@@ -1,5 +1,5 @@
 {
- "states": 70,
+ "states": 196,
  "dt": 0.5,
  "line_r": 0.5,
  "hits": {},
@@ -11,7 +11,7 @@
    "bend_at": "none",
    "bends_deg": {},
    "touches": [],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3
   },
   "cock": {
    "eye_dev_deg": 0.0,
@@ -19,7 +19,9 @@
    "bend_at": "none",
    "bends_deg": {},
    "touches": [],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3,
+   "max_slack_mm": 14.2,
+   "max_sag_mm": 36.5
   },
   "take_up": {
    "eye_dev_deg": 0.0,
@@ -27,7 +29,9 @@
    "bend_at": "none",
    "bends_deg": {},
    "touches": [],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3,
+   "max_slack_mm": 14.2,
+   "max_sag_mm": 36.5
   },
   "fire": {
    "eye_dev_deg": 0.0,
@@ -35,85 +39,85 @@
    "bend_at": "none",
    "bends_deg": {},
    "touches": [],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3
   },
   "flight": {
    "eye_dev_deg": 0.0,
-   "max_bend_deg": 12.47,
+   "max_bend_deg": 12.28,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 12.47,
-    "pusher hole": 7.74
+    "lip roller": 12.28,
+    "pusher hole": 9.11
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3
   },
   "anchor": {
    "eye_dev_deg": 0.0,
-   "max_bend_deg": 12.75,
+   "max_bend_deg": 12.28,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 12.75,
+    "lip roller": 12.28,
     "pusher hole": 4.21
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3
   },
   "tow": {
    "eye_dev_deg": 0.0,
-   "max_bend_deg": 12.75,
+   "max_bend_deg": 12.28,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 12.75,
+    "lip roller": 12.28,
     "pusher hole": 4.21
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3
   },
   "release": {
    "eye_dev_deg": 0.0,
-   "max_bend_deg": 12.75,
+   "max_bend_deg": 12.28,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 12.75,
+    "lip roller": 12.28,
     "pusher hole": 4.21
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3
   },
   "reel_in": {
    "eye_dev_deg": 0.0,
-   "max_bend_deg": 12.75,
+   "max_bend_deg": 12.27,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 12.75,
+    "lip roller": 12.27,
     "pusher hole": 4.21
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3
   },
   "approach": {
    "eye_dev_deg": 0.0,
-   "max_bend_deg": 11.43,
+   "max_bend_deg": 11.48,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 11.43,
+    "lip roller": 11.48,
     "pusher hole": 4.21
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3
   },
   "re_cock": {
    "eye_dev_deg": 0.0,
@@ -121,8 +125,20 @@
    "bend_at": "none",
    "bends_deg": {},
    "touches": [],
-   "reel_cone_deg": 38.9
+   "reel_cone_deg": 38.3,
+   "max_slack_mm": 14.2,
+   "max_sag_mm": 36.5
+  },
+  "re_take_up": {
+   "eye_dev_deg": 0.0,
+   "max_bend_deg": 0.0,
+   "bend_at": "none",
+   "bends_deg": {},
+   "touches": [],
+   "reel_cone_deg": 38.3,
+   "max_slack_mm": 14.2,
+   "max_sag_mm": 35.4
   }
  },
- "line_note": "eye_dev_deg: angle between the line leaving the eye and the reel axis (the line axis, parallel to the dart axis through the tail knot); max_bend_deg: largest bend between the eye and the dart tail; touches: parts the line touches outside the reel (the pusher hole, the cradle and the lip roller are on the carriage); reel_cone_deg: the line's turn at the eye from inside the reel (the spincast nose cone, a fixed property of the reel)"
+ "line_note": "eye_dev_deg: angle between the line leaving the eye and the reel axis (the line axis, parallel to the dart axis through the tail knot); max_bend_deg: largest bend between the eye and the dart tail; touches: parts the line touches outside the reel (the pusher hole, the cradle and the lip roller are on the carriage); reel_cone_deg: the line's turn at the eye from inside the reel (the spincast nose cone, a fixed property of the reel); max_slack_mm / max_sag_mm (D51j cock steps): the most line a cock step leaves slack and how far it hangs below the line between the eye and the yoke post (touches lists any part it meets: none)"
 }

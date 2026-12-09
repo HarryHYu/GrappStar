@@ -38,7 +38,7 @@
 | Shear pin | A printed pin that breaks on purpose to protect the gears from the wiper's full torque |
 | Spincast reel | A reel whose spool never turns: a rotor with a pickup pin lays the line on, and the line peels off the spool's front end |
 | SW_INDEX | The printed contact on the coupler's 6-bump cam: the firmware counts its edges for the wiper angle |
-| Take-up | The short backward run after the cock that winds in the slack the draw made, so the line is straight at the shot |
+| Take-up | The short backward run after each cock step that winds in the slack that step made (the cock is 16 steps of 25 deg, decision D51j), so the line is never more than 14 mm loose and straight at the shot |
 | Telemetry | The status line the base sends 10 times a second (`tel`) |
 | Tether | The Dyneema line between the base and the dart |
 | VTX | The dart's video transmitter (5.8 GHz). Never power it without its antenna |

@@ -1,6 +1,6 @@
 # First session back: what to do, in order
 
-Everything else waits until these are done. The measuring takes an afternoon; the coupons wait for the 608s to arrive.
+Everything else waits until these are done. The measuring takes an afternoon; nothing has to be bought.
 
 ## 1. Read (15 minutes)
 
@@ -18,11 +18,11 @@ Write each number into `docs/build/MEASURE_RESULTS.md` (a fill-in sheet; print i
    tape (the spring is longer than a caliper), then hang about 1, 2 and 3 kg of water bottles (weigh each load:
    W1, W2, W3 in kg) from ONE spring and measure hook to hook each time (L1, L2, L3 in mm). Both springs.
    `python3 base/physics/calib.py spring L0 W1:L1 W2:L2 W3:L3` gives the rate, the initial tension and the force
-   at full cock, for each spring. Enter the mean of the two springs' rate and initial tension; the STRONGER
+   at full cock, for each spring. Enter the mean of the three springs' rate and initial tension; the STRONGEST
    spring's force at full cock decides the spring anchor holes (MEASURE_LIST B4: over 38.4 N, hole set F).
 3. Small parts (group H): CSK20PP keyway depths, BTS7960 heatsink height and hole spacing.
-4. Count the parts box (group C): 8 mm steel rod (about 230 mm), 693ZZ left after the dart (the D51 base needs 2),
-   one 608, two CSK20PP, resistors (2 x 10 k, 1 k, 680 R, 100 k, 22 k), spare XT60s, and the coupon extras
+4. Count the parts box (group C): 8 mm steel rod (about 190 mm), 693ZZ left after the dart (the D51 base needs 2),
+   three Century C-243 springs, two CSK20PP, resistors (2 x 10 k, 1 k, 680 R, 100 k, 22 k), spare XT60s, and the coupon extras
    (MEASURE_LIST C21).
 5. Update the design with the numbers (build guide section 14, "After you measure"): the easy way is to open
    Claude Code in the repo, give it MEASURE_RESULTS.md and ask it to enter the numbers in params.py and re-run the
@@ -30,15 +30,15 @@ Write each number into `docs/build/MEASURE_RESULTS.md` (a fill-in sheet; print i
 
 ## 3. Buy
 
-- 608 bearings, a few (search "608ZZ bearing 8x22x7"): the D51 base uses one (the reel stub), the coupons borrow one.
+- Nothing. The compact reel (D51h) dropped the 608: its stub runs in plain printed bushings.
 
 ## 4. Print first (test pieces only)
 
 1. The dart fit coupon (`kedge/pack_v30/fit_coupon.stl`, 20 minutes). Check it against run sheet section 4.
-2. The base fit coupon (`base/pack/fit_coupon/coupon_plate_1.3mf`, PLA; checks in its COUPON.md; tile A uses three
-   608s) and the two base risk coupon plates (`base/pack/coupons/risk_plate_1_PLA.3mf` PLA, `risk_plate_2_PPA-CF.3mf` PPA-CF: hardened
+2. The base fit coupon (`base/pack/fit_coupon/coupon_plate_1.3mf`, PLA; checks in its COUPON.md; skip tile A, the 608
+   seats) and the two base risk coupon plates (`base/pack/coupons/risk_plate_1_PLA.3mf` PLA, `risk_plate_2_PPA-CF.3mf` PPA-CF: hardened
    nozzle, dry spool) and the test sheet `COUPON_TEST.pdf` (test stage 0). Every check must pass before the big
-   base parts. The coupons need a few bought parts (C21) and one each of 608, F693ZZ, 693ZZ and a CSK20PP.
+   base parts. The coupons need a few bought parts (C21) and one each of F693ZZ, 693ZZ and a CSK20PP.
 3. The dart plates A and B do not wait for the base coupon or the measurements: start them once the dart fit
    coupon passes.
 

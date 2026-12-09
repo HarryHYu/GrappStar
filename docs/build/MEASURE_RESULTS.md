@@ -25,17 +25,17 @@ Write each number with its unit. Photo: the file name of the caliper photo in `o
 | B3 Wire and outside diameter |  |  |
 | B4 Which preload hole |  |  |
 
-## C. Parts box: confirm you have these (no new purchases; 608ZZ is the one allowed buy)
+## C. Parts box: confirm you have these (nothing to buy)
 
 | Item | Result (with unit) .................... | Photo file or note ................ |
 |---|---|---|
-| C1 One 608ZZ |  |  |
+| C1 (no 608 any more) |  |  |
 | C2 Two CSK20PP one-way bearings |  |  |
 | C3 Two 693ZZ |  |  |
-| C4 8 mm steel rod, about 160 mm |  |  |
+| C4 8 mm steel rod, about 190 mm |  |  |
 | C5 Resistors: 2 x 10 k, 1 x 1 k, 1 x 680 R, 1 x 100 k, 1 x 22 k |  |  |
 | C6 M3 screws (6, 8, 10, 12, 16, 20 mm; 25 for the rover), M3 nuts ... |  |  |
-| C7 Dyneema 1 mm, 20 m |  |  |
+| C7 Dyneema 1 mm, 12 m |  |  |
 | C8 USB data cable for the DevKitC, XT60 leads with the 20 A fuse |  |  |
 
 ## D. Labels to read

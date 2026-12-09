@@ -1,36 +1,83 @@
-audit: 108 parts, 23393 states + 0 pair sub-states, 347 pairs to check exactly
-audit: exact pairs 32/347 (26 s)
-audit: exact pairs 35/347 (77 s)
-audit: exact pairs 41/347 (101 s)
-audit: exact pairs 60/347 (126 s)
-audit: exact pairs 144/347 (150 s)
-audit: exact pairs 158/347 (183 s)
-audit: exact pairs 162/347 (218 s)
-audit: exact pairs 177/347 (275 s)
-audit: exact pairs 269/347 (302 s)
-audit: exact pairs 315/347 (478 s)
-audit: exact pairs 318/347 (509 s)
-audit: exact pairs 325/347 (533 s)
-audit: exact pairs 344/347 (557 s)
-audit: clearance spincast_rotor / spincast_cover 4656/12508 (20 s)
-audit: clearance spincast_rotor / spincast_cover 9348/12508 (40 s)
-audit: clearance spincast_rotor / spincast_spool 10392/12508 (20 s)
-audit: clearance drum_coupler / spincast_bracket 4764/12414 (20 s)
-audit: clearance drum_coupler / spincast_bracket 9432/12414 (40 s)
-audit: clearance spincast_cluster / spincast_bracket 3684/13599 (20 s)
-audit: clearance spincast_cluster / spincast_bracket 6792/13599 (40 s)
-audit: clearance spincast_cluster / spincast_bracket 9804/13599 (60 s)
-audit: clearance spincast_cluster / spincast_bracket 13080/13599 (80 s)
-audit: clearance spincast_bevel_b / spincast_bracket 3216/13605 (20 s)
-audit: clearance spincast_bevel_b / spincast_bracket 6924/13605 (40 s)
-audit: clearance spincast_bevel_b / spincast_bracket 10248/13605 (60 s)
-parts 108, states 23393, 990.4 s
+audit: 117 parts, 43989 states + 0 pair sub-states, 386 pairs to check exactly
+audit: exact pairs 9/386 (58 s)
+audit: exact pairs 41/386 (79 s)
+audit: exact pairs 42/386 (218 s)
+audit: exact pairs 45/386 (254 s)
+audit: exact pairs 50/386 (277 s)
+audit: exact pairs 61/386 (300 s)
+audit: exact pairs 67/386 (355 s)
+audit: exact pairs 97/386 (401 s)
+audit: exact pairs 156/386 (434 s)
+audit: exact pairs 170/386 (504 s)
+audit: exact pairs 174/386 (585 s)
+audit: exact pairs 177/386 (677 s)
+audit: exact pairs 212/386 (698 s)
+audit: exact pairs 251/386 (719 s)
+audit: exact pairs 275/386 (744 s)
+audit: exact pairs 319/386 (766 s)
+audit: exact pairs 348/386 (1233 s)
+audit: exact pairs 351/386 (1266 s)
+audit: exact pairs 353/386 (1307 s)
+audit: exact pairs 355/386 (1334 s)
+audit: exact pairs 357/386 (1367 s)
+audit: exact pairs 367/386 (1391 s)
+audit: exact pairs 379/386 (1424 s)
+audit: clearance spincast_rotor / spincast_cover 1776/25382 (20 s)
+audit: clearance spincast_rotor / spincast_cover 3492/25382 (40 s)
+audit: clearance spincast_rotor / spincast_cover 5160/25382 (60 s)
+audit: clearance spincast_rotor / spincast_cover 6480/25382 (80 s)
+audit: clearance spincast_rotor / spincast_cover 7944/25382 (101 s)
+audit: clearance spincast_rotor / spincast_cover 9612/25382 (121 s)
+audit: clearance spincast_rotor / spincast_cover 11064/25382 (141 s)
+audit: clearance spincast_rotor / spincast_cover 12504/25382 (161 s)
+audit: clearance spincast_rotor / spincast_cover 13584/25382 (181 s)
+audit: clearance spincast_rotor / spincast_cover 14640/25382 (201 s)
+audit: clearance spincast_rotor / spincast_cover 15756/25382 (221 s)
+audit: clearance spincast_rotor / spincast_cover 16680/25382 (241 s)
+audit: clearance spincast_rotor / spincast_cover 17712/25382 (261 s)
+audit: clearance spincast_rotor / spincast_cover 18840/25382 (281 s)
+audit: clearance spincast_rotor / spincast_cover 20376/25382 (301 s)
+audit: clearance spincast_rotor / spincast_cover 22044/25382 (322 s)
+audit: clearance spincast_rotor / spincast_cover 23820/25382 (342 s)
+audit: clearance spincast_rotor / spincast_cover 25332/25382 (362 s)
+audit: clearance spincast_rotor / spincast_spool 7764/25382 (20 s)
+audit: clearance spincast_rotor / spincast_spool 16260/25382 (40 s)
+audit: clearance spincast_rotor / spincast_spool 22716/25382 (60 s)
+audit: clearance drum_coupler / spincast_bracket 2988/24980 (20 s)
+audit: clearance drum_coupler / spincast_bracket 5808/24980 (40 s)
+audit: clearance drum_coupler / spincast_bracket 8844/24980 (60 s)
+audit: clearance drum_coupler / spincast_bracket 12156/24980 (80 s)
+audit: clearance drum_coupler / spincast_bracket 15144/24980 (100 s)
+audit: clearance drum_coupler / spincast_bracket 18492/24980 (120 s)
+audit: clearance drum_coupler / spincast_bracket 22080/24980 (140 s)
+audit: clearance spincast_cluster / spincast_bracket 2376/30193 (20 s)
+audit: clearance spincast_cluster / spincast_bracket 4812/30193 (40 s)
+audit: clearance spincast_cluster / spincast_bracket 7116/30193 (60 s)
+audit: clearance spincast_cluster / spincast_bracket 9096/30193 (80 s)
+audit: clearance spincast_cluster / spincast_bracket 11244/30193 (100 s)
+audit: clearance spincast_cluster / spincast_bracket 14064/30193 (120 s)
+audit: clearance spincast_cluster / spincast_bracket 16992/30193 (140 s)
+audit: clearance spincast_cluster / spincast_bracket 20028/30193 (160 s)
+audit: clearance spincast_cluster / spincast_bracket 22932/30193 (181 s)
+audit: clearance spincast_cluster / spincast_bracket 25944/30193 (201 s)
+audit: clearance spincast_cluster / spincast_bracket 29004/30193 (221 s)
+audit: clearance spincast_bevel_b / spincast_bracket 3444/30242 (20 s)
+audit: clearance spincast_bevel_b / spincast_bracket 6552/30242 (40 s)
+audit: clearance spincast_bevel_b / spincast_bracket 9708/30242 (60 s)
+audit: clearance spincast_bevel_b / spincast_bracket 12612/30242 (80 s)
+audit: clearance spincast_bevel_b / spincast_bracket 14940/30242 (100 s)
+audit: clearance spincast_bevel_b / spincast_bracket 17880/30242 (120 s)
+audit: clearance spincast_bevel_b / spincast_bracket 20424/30242 (140 s)
+audit: clearance spincast_bevel_b / spincast_bracket 22728/30242 (160 s)
+audit: clearance spincast_bevel_b / spincast_bracket 25548/30242 (181 s)
+audit: clearance spincast_bevel_b / spincast_bracket 28560/30242 (201 s)
+parts 117, states 43989, 2774.4 s
   CLEARANCE ok   frame_motor_adapter / frame_wiper_shaft: min gap 5.0 mm (need 0.5) 
   CLEARANCE ok   frame_cheek_r / frame_wiper_shaft: min gap 5.0 mm (need 0.5) 
   CLEARANCE ok   launch_rail_rear / launch_carriage: min gap 0.0 mm (need 0.0) 
   CLEARANCE ok   launch_big_gear / launch_drive_gear: min gap 0.105 mm (need 0.0) 
-  CLEARANCE ok   spincast_rotor / spincast_cover: min gap 4.489 mm (need 0.5) 
-  CLEARANCE ok   spincast_spool / spincast_rotor: min gap 0.496 mm (need 0.3) 
+  CLEARANCE ok   spincast_rotor / spincast_cover: min gap 4.491 mm (need 0.5) 
+  CLEARANCE ok   spincast_spool / spincast_rotor: min gap 0.497 mm (need 0.3) 
   CLEARANCE ok   drum_coupler / spincast_bracket: min gap 2.0 mm (need 0.4) 
   CLEARANCE ok   spincast_cluster / spincast_bracket: min gap 0.5 mm (need 0.3) 
   CLEARANCE ok   spincast_bevel_b / spincast_bracket: min gap 1.217 mm (need 0.5) 
@@ -64,8 +111,11 @@ parts 108, states 23393, 990.4 s
   warn Allow('launch_muzzle_roller_axle', 'launch_muzzle_roller_brg') never matched an overlap: remove it or narrow it
   warn Allow('launch_muzzle_roller_axle', 'launch_muzzle_washer_*') never matched an overlap: remove it or narrow it
   warn Allow('launch_line_*', 'launch_muzzle_roller') never matched an overlap: remove it or narrow it
-  warn Allow('spincast_stub', 'spincast_gear') never matched an overlap: remove it or narrow it
   warn Allow('spincast_stub', 'spincast_rotor') never matched an overlap: remove it or narrow it
+  warn Allow('spincast_gear_cap', 'spincast_frame') never matched an overlap: remove it or narrow it
+  warn Allow('spincast_idler_axle', 'spincast_gear_cap') never matched an overlap: remove it or narrow it
+  warn Allow('spincast_idler_brg', 'spincast_gear_cap') never matched an overlap: remove it or narrow it
+  warn Allow('spincast_idler_brg', 'spincast_frame') never matched an overlap: remove it or narrow it
   warn Allow('spincast_bevel_a', 'spincast_cluster_shaft') never matched an overlap: remove it or narrow it
   warn Allow('spincast_cluster', 'spincast_cluster_shaft') never matched an overlap: remove it or narrow it
   warn Allow('spincast_cluster_shaft', 'spincast_bracket') never matched an overlap: remove it or narrow it
@@ -85,36 +135,38 @@ parts 108, states 23393, 990.4 s
   warn joint launch_line_a5 is geared to launch_carriage (ratio 0.625) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
   warn joint launch_line_a6 is geared to launch_carriage (ratio 0.75) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
   warn joint launch_line_a7 is geared to launch_carriage (ratio 0.875) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
-  warn frame_motor_leg: overhang 221.9 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn frame_motor_leg: overhang 205.2 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn frame_cheek_r: overhang 1084.5 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn frame_motor_adapter: overhang 5459.1 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn frame_can_stay: overhang 906.5 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn frame_ebay: overhang 878.6 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn drum_coupler: overhang 1998.1 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn drum_shaft: overhang 879.5 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn drum_coupler: overhang 2002.4 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn drum_shaft: overhang 783.8 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_rail_rear: overhang 4241.6 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_rail_mid: overhang 2472.6 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_rail_front: overhang 7889.7 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_rail_front: overhang 7933.3 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_carriage: overhang 6453.4 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_carriage_yoke: overhang 1389.4 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_carriage_yoke: overhang 1679.8 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_big_gear: overhang 639.2 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_drive_gear: overhang 2457.2 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_sleeve: overhang 2907.4 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_sleeve: overhang 522.9 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_spring_l_hook_a: 2 shells
   warn launch_spring_l_hook_c: 2 shells
   warn launch_spring_r_hook_a: 2 shells
   warn launch_spring_r_hook_c: 2 shells
+  warn launch_spring_bridge: overhang 408.9 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_spring_m_hook_a: 2 shells
+  warn launch_spring_m_hook_c: 2 shells
   warn launch_stop_frame_l: overhang 541.0 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_stop_frame_r: overhang 541.0 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_dart: 17 shells
   warn spincast_bevel_a: overhang 128.4 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn spincast_bevel_b: overhang 128.4 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn spincast_lane: overhang 348.9 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn spincast_spool: overhang 2020.0 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn spincast_frame: overhang 1251.3 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn spincast_bracket: overhang 1710.2 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_end_block: overhang 10575.3 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_strut: overhang 1927.5 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn drum_drive_ring: overhang 122.9 mm2 steeper than 45 deg: needs supports or a better print_tf
-  allowed contacts: 66
+  warn spincast_lane: overhang 324.8 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn spincast_spool: overhang 1125.4 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn spincast_frame: overhang 748.7 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn spincast_lane_guard: overhang 2764.1 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn spincast_bracket: overhang 1616.7 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_end_block: overhang 137.1 mm2 steeper than 45 deg: needs supports or a better print_tf
+  allowed contacts: 73
 CLEAN

@@ -59,6 +59,8 @@ def main(argv=None):
     A = Assembly.load(P)
     import launch as LA
     states = TL.timeline(P, a.dt)
+    states += [TL.state_at(P, ph["t1"] - 1e-6) for ph in TL.phases(P)]     # every phase end (D51j: the cock steps peak there)
+    states.sort(key=lambda s_: s_.get("t", 0.0))
     worst = {}
     d51 = getattr(P, "BUILD", "") == "D51"
     stats = {}
@@ -70,8 +72,19 @@ def main(argv=None):
         W = A.world(S)
         posed = {}
         ph = S.get("phase")
+        slack = float(S.get("slack_mm", 0.0) or 0.0)
         if d51:
-            st = stats.setdefault(ph, dict(eye_dev_deg=0.0, bend_deg=0.0, bend_at="", contacts=set(), cone_deg=0.0, at={}))
+            st = stats.setdefault(ph, dict(eye_dev_deg=0.0, bend_deg=0.0, bend_at="", contacts=set(), cone_deg=0.0, at={},
+                                           slack_mm=0.0, sag_mm=0.0))
+        if d51 and slack > 0.05:
+            # D51j cock step: the slack hangs between the eye and the yoke post (spans[1], a catenary): report its sag;
+            # the guided-path figures below are for the taut states (the end of every take-up)
+            lp = np.asarray(spans[1][0], float)
+            ch = lp[-1] - lp[0]
+            sag = max(float(np.linalg.norm(np.cross(ch, q - lp[0])) / np.linalg.norm(ch)) for q in lp)
+            st["slack_mm"] = max(st["slack_mm"], slack)
+            st["sag_mm"] = max(st["sag_mm"], sag)
+        elif d51:
             ext = [np.asarray(q, float) for q in spans[1][0]] + [np.asarray(q, float) for q in spans[2][0][1:]]
             ext = [q for k, q in enumerate(ext) if k == 0 or np.linalg.norm(q - ext[k - 1]) > 1e-6]
             d0 = (ext[1] - ext[0]) / np.linalg.norm(ext[1] - ext[0])
@@ -127,12 +140,16 @@ def main(argv=None):
                                         bend_at=v["bend_at"] or "none",
                                         bends_deg={w: round(b, 2) for w, b in sorted(v["at"].items())},
                                         touches=sorted(v["contacts"]),
-                                        reel_cone_deg=round(v["cone_deg"], 1)) for k, v in stats.items()}
+                                        reel_cone_deg=round(v["cone_deg"], 1),
+                                        **({"max_slack_mm": round(v["slack_mm"], 1), "max_sag_mm": round(v["sag_mm"], 1)}
+                                           if v["slack_mm"] > 0 else {})) for k, v in stats.items()}
         rep["line_note"] = ("eye_dev_deg: angle between the line leaving the eye and the reel axis (the line axis, parallel to "
                             "the dart axis through the tail knot); max_bend_deg: largest bend between the eye and the dart "
                             "tail; touches: parts the line touches outside the reel (the pusher hole, the cradle and the lip "
                             "roller are on the carriage); reel_cone_deg: the line's turn at the eye from inside the reel "
-                            "(the spincast nose cone, a fixed property of the reel)")
+                            "(the spincast nose cone, a fixed property of the reel); max_slack_mm / max_sag_mm (D51j "
+                            "cock steps): the most line a cock step leaves slack and how far it hangs below the line "
+                            "between the eye and the yoke post (touches lists any part it meets: none)")
     json.dump(rep, open(os.path.join(a.out, "tether_check.json"), "w"), indent=1)
     print(json.dumps(rep, indent=1))
     print("CLEAN" if not worst else "NOT CLEAN")

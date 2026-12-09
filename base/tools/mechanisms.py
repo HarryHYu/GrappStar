@@ -173,18 +173,20 @@ FRAME = dict(key="frame", title="Frame and electronics", phase="load", parts=["f
 MECHS_D51 = [
     dict(key="power", title="Motor and torque limiter", phase="cock",
          parts=["frame_wiper_motor", "frame_wiper_shaft", "frame_motor_adapter", "frame_motor_leg", "frame_can_stay",
-                "drum_coupler_hub", "drum_coupler", "drum_shear_pin", "drum_shaft", "drum_drive_ring", "drum_magnet_cap",
+                "drum_coupler_hub", "drum_coupler", "drum_shear_pin", "drum_shaft", "drum_magnet_cap",
                 "drum_index_block", "drum_index_lever"],
          job="The one actuator: a 12 V car wiper motor with a self-locking worm. FORWARD cocks and fires, BACKWARD reels.",
          drive="BTS7960: RPWM GPIO4 = FORWARD, LPWM GPIO5 = BACKWARD.", when="Every phase that moves something.",
-         how="Coupler hub on the wiper shaft, printed shear pin (about 5 N m), outer coupler with the 50T gear that always "
-             "turns the reel and the 6-bump SW_INDEX cam; the hex main shaft drives the launch sleeve through the drive ring.",
+         how="Coupler hub on the wiper shaft, printed shear pin (d4.8, about 7 N m), outer coupler with the 50T gear that always "
+             "turns the reel and the 6-bump SW_INDEX cam; the hex main shaft drives the launch sleeve through the hex ring "
+             "printed on the sleeve.",
          note="Nothing shifts: the direction alone picks the job."),
     dict(key="launch", title="Launch drive: cock and fire (FORWARD)", phase="cock",
          parts=["launch_sleeve", "launch_sprag", "launch_drive_gear", "launch_drive_washer", "launch_big_gear",
                 "launch_backstop", "launch_gear_stub", "launch_gear_washer", "launch_gear_clip", "launch_carriage*",
                 "launch_yoke_peg_*", "launch_spring_*", "launch_anchor_pin_*", "launch_stop_*", "launch_seat_*"],
-         job="One big gear turn: the rack draws the carriage back 241 mm against two springs, the cut last tooth lets go "
+         job="One big gear turn: the rack draws the carriage back 241 mm against three springs (two beside the rail, one on "
+             "the centreline over the dart, from a post on the yoke to a bridge over the front anchor posts), the cut last tooth lets go "
              "(the shot) and the gear runs on to rest.",
          drive="Wiper FORWARD through sprag #1 in the drive gear.",
          when="cock (stops at 395 deg, before the 432.7 deg release), fire (on to 553.8 deg).",
@@ -200,15 +202,17 @@ MECHS_D51 = [
                "idler 28T, rotor gear 32T: rotor 1.25 x wiper, both directions. The drive turns the corner, never the line.",
          when="take-up after the cock, tow, reel in, the final approach.",
          how="A friction drag disc with a spiral slot moves the pin OUT when the rotor winds and IN when it unwinds, so "
-             "every FORWARD run retracts it before the shot (the ground-station reel). The worm holds the tow.",
+             "every FORWARD run retracts it before the shot (the ground-station reel). The worm holds the tow. A gear cap "
+             "closes the rear gears and a tube guards the lane.",
          note="No pulley anywhere on the line: eye, pusher hole and tail knot are on one straight line."),
     dict(key="rail", title="Rail, fixed at 34 deg", phase="flight",
-         parts=["launch_rail_*", "launch_end_block", "launch_strut", "launch_muzzle_*", "launch_line_*", "launch_dart"],
-         job="Carries the carriage and the dart; the strut holds it at 34 deg (no aim).",
+         parts=["launch_rail_*", "launch_end_block", "launch_muzzle_*", "launch_line_*", "launch_dart"],
+         job="Carries the carriage and the dart; the end block holds it at 34 deg (no aim).",
          drive="None (fixed).", when="Always.",
-         how="The rail pivots on the launch sleeve; the end block carries the sleeve end and the strut; the reel hangs on "
-             "the rail's rear end, so the line runs straight from its eye through the pusher hole to the dart tail.",
-         note="Range about 4.2 m at 0.8 N peel (physics)."),
+         how="The rail pivots on the launch sleeve; the end block carries the sleeve end and, with its pad screwed to the "
+             "rail wall, fixes the pitch; the reel hangs on the rail's rear end, so the line runs straight from its eye "
+             "through the pusher hole to the dart tail.",
+         note="Range about 6.4 m at 0.8 N peel (physics, 3 springs, 18 J)."),
     dict(key="sensors", title="Switches", phase="approach",
          parts=["launch_sw_*", "drum_index_*", "launch_seat_*"],
          job="SW_HOME (carriage home), SW_SEATED (dart seated), SW_INDEX (wiper angle, 6 per turn).",

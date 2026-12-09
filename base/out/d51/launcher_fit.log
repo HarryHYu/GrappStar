@@ -1,19 +1,86 @@
 {
  "out": "out35",
  "ref": "out30",
- "states": 346,
+ "states": 499,
  "build": "D51",
  "params_version": "1.6.0-D51",
  "overlaps_new": {},
- "overlaps_ref": {},
- "overlaps_rope": {
-  "launch_line_a8": [
-   14.4,
+ "overlaps_ref": {
+  "launch_spring_m_0": [
+   25.585,
+   "launch_sweep",
+   {}
+  ],
+  "launch_spring_m_2": [
+   289.657,
    "re_cock",
    {
     "aim_deg": 34.0,
-    "dart_flight": 0.0018437500000000329,
-    "dart_return": 0.0018437500000000329
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ],
+  "launch_spring_m_3": [
+   287.921,
+   "approach",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 0.9971000000000001
+   }
+  ],
+  "launch_spring_m_1": [
+   291.405,
+   "re_cock",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ],
+  "launch_spring_m_4": [
+   279.251,
+   "approach",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 0.9675375000000004
+   }
+  ],
+  "launch_spring_bridge": [
+   1031.181,
+   "launch_flight",
+   {
+    "launch_travel": 0.0,
+    "launch_dart_fly": 160.0
+   }
+  ],
+  "launch_spring_m_hook_a": [
+   25.735,
+   "approach",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 0.9584000000000003
+   }
+  ],
+  "launch_anchor_pin_m": [
+   7.549,
+   "launch_flight",
+   {
+    "launch_travel": 0.0,
+    "launch_dart_fly": 160.0
+   }
+  ]
+ },
+ "overlaps_rope": {
+  "launch_line_a8": [
+   14.4,
+   "re_take_up",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
    }
   ],
   "launch_line_p": [
@@ -112,7 +179,6 @@
   "dart_vs_carriage_mm3": 0.0,
   "dart_down_0p5_vs_carriage_mm3": 398.348
  },
- "seconds": 205
+ "seconds": 152
 }
 FITS
-exit 0

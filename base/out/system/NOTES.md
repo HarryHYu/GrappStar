@@ -1,6 +1,6 @@
 # GrappStar system sim: notes
 
-Page: `base/out/system/sim.html`, built by `python -m tools.system_sim --shots` (from `base/`; the D51 build is forced). Built 2026-12-08 23:33 from base/cad/parts and spec/params.py at aa72123 with uncommitted changes in base/cad/parts/drum.py, base/cad/parts/frame.py, base/cad/parts/launch.py, base/cad/parts/launch_stop.py, base/cad/parts/spincast.py, base/spec/BASE_SPEC.md, base/spec/D51.md, base/spec/DECISIONS.md, base/spec/params.py (the base was being made more compact while this ran), kedge/out35 and the D51 landing pick in base/out/system/landing (tools/system_landing.py; render/motion/motion.json only for the carriage stroke shape). Rerun `python -m tools.system_landing --node-path <rapier dir>` when the launch or the dart changes, then `python -m tools.system_sim --shots`: every number below is recomputed.
+Page: `base/out/system/sim.html`, built by `python -m tools.system_sim --shots` (from `base/`; the D51 build is forced). Built 2026-12-09 00:25 from base/cad/parts and spec/params.py at 02324d8, kedge/out35 and the D51 landing pick in base/out/system/landing (tools/system_landing.py; render/motion/motion.json only for the carriage stroke shape). Rerun `python -m tools.system_landing --node-path <rapier dir>` when the launch or the dart changes, then `python -m tools.system_sim --shots`: every number below is recomputed.
 
 ## How the page is put together
 

@@ -121,7 +121,7 @@ def forward_run(K, pin_from=1.0, with_dart=True, hold_text=None, tags=None):
         seg(4.0, 100, lambda u: K.state(w_cs * u, pin_out=pin(w_cs * u)),
             "Cocking: motor forward, 0 to 395 deg",
             "The drive gear turns the big gear. The big gear's teeth mesh with a rack (a straight row of teeth) under "
-            "the carriage, so the turning gear drags the carriage back down the rail and the two springs stretch. The "
+            "the carriage, so the turning gear drags the carriage back down the rail and the three springs stretch. The "
             "dart rides on the carriage.", 1, tags.get("cock")),
         seg(1.6, 8, lambda u: K.state(w_cs, pin_out=0.0),
             "Cocked and held at 395 deg",
@@ -150,8 +150,8 @@ def forward_run(K, pin_from=1.0, with_dart=True, hold_text=None, tags=None):
 
 
 # ================================================================================================ page definitions
-SPRINGS = [f"launch_spring_{s}_{i}" for s in "lr" for i in range(5)]
-SPRING_ALL = SPRINGS + [f"launch_spring_{s}_hook_{h}" for s in "lr" for h in "ac"] + ["launch_anchor_pin_l", "launch_anchor_pin_r"]
+SPRINGS = [f"launch_spring_{s}_{i}" for s in "lrm" for i in range(5)]
+SPRING_ALL = SPRINGS + [f"launch_spring_{s}_hook_{h}" for s in "lrm" for h in "ac"] + ["launch_anchor_pin_l", "launch_anchor_pin_r", "launch_anchor_pin_m", "launch_spring_bridge", "launch_yoke_peg_m"]
 RAIL = ["launch_rail_rear", "launch_rail_mid", "launch_rail_front", "launch_rail_splice_l", "launch_rail_splice_r"]
 STOPS = ["launch_stop_frame_l", "launch_stop_frame_r", "launch_stop_spring_l", "launch_stop_spring_r"]
 
@@ -287,7 +287,7 @@ def page_cock_fire(K):
     return dict(
         name="cock_fire", title="Cock and Fire", heading="Cocking and firing",
         desc="Motor forward: the big gear drags the carriage back to 395 deg, holds, then lets go at about 433 deg.",
-        lead="Motor forward pulls the carriage back against two springs, holds it, then lets it go. There is no "
+        lead="Motor forward pulls the carriage back against three springs, holds it, then lets it go. There is no "
              "trigger: the big gear simply runs out of teeth.",
         parts=parts, ghost=ghost, colors=colors,
         labels=[
@@ -296,7 +296,7 @@ def page_cock_fire(K):
             dict(t="Rack", sub="row of teeth under the carriage", a=dict(part="launch_carriage", local=rack), d=[-210, 60]),
             dict(t="Carriage", sub="carries the dart", a=dict(part="launch_carriage", off=[60, 0, 40]), d=[-150, -140]),
             dict(t="Spring arms (yoke)", a=dict(part="launch_carriage_yoke"), d=[-210, -40]),
-            dict(t="Springs", sub="two, one each side", a=dict(part="launch_spring_r_2"), d=[60, -170], c="green"),
+            dict(t="Springs", sub="three: one each side, one over the dart", a=dict(part="launch_spring_r_2"), d=[60, -170], c="green"),
             dict(t="Stops", sub="springy end buffers", a=dict(part="launch_stop_spring_r", off=[-40, 0, -20]), d=[230, -40]),
             dict(t="Rail", sub="fixed at 34 deg", a=dict(part="launch_rail_rear", off=[60, 0, 30]), d=[-150, 120]),
             dict(t="Dart", a=dict(part="launch_dart"), d=[150, -110]),
@@ -940,10 +940,12 @@ Run it <b>backward</b> and it winds the reel. Nothing shifts: two one-way bearin
 <a class="card gallery" href="parts.html"><span class="num">P</span><span class="ct">Parts gallery</span>
 <span class="cd">Every single part of the base and the dart on its own: turn it, see where it sits, what it does, its size, material and what it touches.</span></a>
 __PICS__
-<div class="next"><h2>Coming next (not in these models yet)</h2><ul>
-<li>A third spring over the dart, for about 6.4 m of range.</li>
-<li>A more compact base.</li>
-<li>A proposal to replace the bevel pair with one printable face gear, so the reel drive has 4 gears instead of 7.</li>
+<div class="next"><h2>Now in these models</h2><ul>
+<li>Three springs (the third runs over the dart), about 6.4 m of range.</li>
+<li>The compact base: smaller reel for 12 m of line, guarded reel gears, electronics box under the rail.</li>
+<li>Cocking in 16 small steps, winding the slack back on after each one.</li>
+</ul><h2>Proposed, waiting for a decision</h2><ul>
+<li>Replace the bevel pair with one printable face gear, so the reel drive has 4 gears instead of 7.</li>
 </ul></div>
 </div></body></html>
 """
@@ -1243,7 +1245,7 @@ DART_GROUPS = [("hull", "Hull"), ("nose", "Nose"), ("tray", "Tray"), ("pods", "P
                ("couplers", "Couplers"), ("elec", "Electronics")]
 
 # merged gallery items: one bought spring is drawn as 5 coil segments and 2 hooks, the line on the rail as 10 pieces
-BASE_MERGE = [("launch_spring_l", "launch_spring_l_*"), ("launch_spring_r", "launch_spring_r_*"), ("launch_line", "launch_line_*")]
+BASE_MERGE = [("launch_spring_l", "launch_spring_l_*"), ("launch_spring_r", "launch_spring_r_*"), ("launch_spring_m", "launch_spring_m_*"), ("launch_line", "launch_line_*")]
 
 # (pattern, group, plain name, what it does)
 BASE_PLAIN = [
@@ -1269,8 +1271,10 @@ BASE_PLAIN = [
     ("launch_carriage_yoke", "cock", "Carriage yoke (spring arms)", "Bolted across the back of the carriage. Its two arms hold the spring pegs and hit the stops at the end of the shot."),
     ("launch_yoke_peg_l", "cock", "Spring peg, left", "A short 8 mm steel rod pressed into the yoke arm. The back end of the left launch spring hooks over it."),
     ("launch_yoke_peg_r", "cock", "Spring peg, right", "A short 8 mm steel rod pressed into the yoke arm. The back end of the right launch spring hooks over it."),
-    ("launch_spring_l", "cock", "Launch spring, left", "One of the two bought extension springs that throw the carriage. Cocking stretches each one to about 40 N."),
-    ("launch_spring_r", "cock", "Launch spring, right", "One of the two bought extension springs that throw the carriage. Cocking stretches each one to about 40 N."),
+    ("launch_spring_l", "cock", "Launch spring, left", "One of the three bought extension springs that throw the carriage. Cocking stretches each one to about 40 N."),
+    ("launch_spring_r", "cock", "Launch spring, right", "One of the three bought extension springs that throw the carriage. Cocking stretches each one to about 40 N."),
+    ("launch_spring_m", "cock", "Launch spring, middle", "The third bought extension spring, on the centreline about 10 mm over the dart, from the post on the carriage yoke to the bridge at the front. Same stretch as the outer two."),
+    ("launch_spring_bridge", "cock", "Spring bridge", "A printed bridge across the front spring posts that anchors the middle spring over the dart. The dart passes under it with about 10 mm to spare."),
     ("launch_anchor_pin_l", "cock", "Spring anchor pin, left", "An 8 mm steel rod through a post at the front of the rail. The front end of the left spring hooks onto it."),
     ("launch_anchor_pin_r", "cock", "Spring anchor pin, right", "An 8 mm steel rod through a post at the front of the rail. The front end of the right spring hooks onto it."),
     ("launch_stop_spring_l", "cock", "Stop buffer, left", "A springy printed zigzag that the carriage's arm hits at the end of the shot. It soaks up the carriage's energy so the dart flies on."),

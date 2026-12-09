@@ -10,6 +10,10 @@ launch_gear_deg / launch_travel state keys, and the line comes from spincast.lin
 follow the parts, arrows show which way each moving part turns or slides (taken from the joint tracks), and each page
 has play / pause, speed, MOTOR FORWARD / MOTOR BACKWARD, a slider and a plain-language box that follows the step.
 
+parts.html is the parts gallery: every base part (and every KEDGE v35 dart part, from --dart, default kedge/out35)
+on its own with an inset of the whole assembly, a plain-language card (material, size, mass, how many, what it
+touches: Manifold.min_gap between the posed parts, plus the gear pairs) and previous / next.
+
 The pages are single offline files: three.js r128 and OrbitControls (tools/web/vendor), tools/web/viewer_core.js,
 the data and the app are inlined; no external scripts. index.html links them. Rerun this on a rebuilt base: the
 part names and S keys it uses are listed in PAGES and the state builders below.
@@ -719,9 +723,11 @@ EXTRA_PICS = [("01_overview.png", "The whole base, main parts named"),
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("out", nargs="?", default=DEFAULT_OUT)
-    ap.add_argument("--only", default="", help="comma separated page names (motor, one_way_bearings, cock_fire, reel_drive, reel, chain)")
+    ap.add_argument("--only", default="", help="comma separated page names (motor, one_way_bearings, cock_fire, reel_drive, reel, chain, parts)")
     ap.add_argument("--cache", default="", help="directory for the built page data (JSON), for --reuse")
     ap.add_argument("--reuse", action="store_true", help="rewrite the pages from --cache only (template and app changes; no CAD)")
+    ap.add_argument("--dart", default=os.path.join(os.path.dirname(BASE), "kedge", "out35"),
+                    help="KEDGE output folder for the parts gallery's DART tab (parts.json, mass_props.json, <part>.npz)")
     a = ap.parse_args(argv)
     t0 = time.time()
     three = open(os.path.join(WEB, "vendor", "three.min.js")).read()
@@ -738,6 +744,10 @@ def main(argv=None):
             with open(os.path.join(a.out, meta["name"] + ".html"), "w") as fh:
                 fh.write(page_html(meta, c["data"], c["expl"], scripts))
             print("  rewrote", meta["name"] + ".html")
+        pc = os.path.join(a.cache, "parts_gallery.json")
+        if (not only or "parts" in only) and os.path.exists(pc):
+            write_parts(a.out, json.load(open(pc)), [three, orbit])
+            print("  rewrote parts.html")
         write_index(a.out, metas, EXTRA_PICS)
         return 0
     P = load_params()
@@ -766,6 +776,20 @@ def main(argv=None):
                 json.dump(dict(data=data, expl=expl), fh, separators=(",", ":"))
         print(f"  {page['name']}.html {os.path.getsize(dst) / 1e6:.2f} MB, {len(data['parts'])} parts, "
               f"{data['tracks']['n']} states ({time.time() - ts:.0f} s)")
+    if not only or "parts" in only:
+        ts = time.time()
+        pdata = dict(base=parts_base(K))
+        if os.path.exists(os.path.join(a.dart, "parts.json")):
+            pdata["dart"] = parts_dart(a.dart)
+        else:
+            print(f"  parts: no dart outputs at {a.dart}: DART tab left out")
+        dst = write_parts(a.out, pdata, [three, orbit])
+        print(f"  parts.html {os.path.getsize(dst) / 1e6:.2f} MB, {len(pdata['base']['items'])} base items"
+              f"{', %d dart items' % len(pdata['dart']['items']) if 'dart' in pdata else ''} ({time.time() - ts:.0f} s)")
+        if a.cache:
+            os.makedirs(a.cache, exist_ok=True)
+            with open(os.path.join(a.cache, "parts_gallery.json"), "w") as fh:
+                json.dump(pdata, fh, separators=(",", ":"))
     write_index(a.out, pages, EXTRA_PICS)
     if a.cache:
         keys = ("name", "title", "heading", "lead", "desc", "info")
@@ -890,6 +914,7 @@ h1{font-size:30px;margin:0 0 6px;line-height:1.2}
 .card:hover,.card:focus-visible{border-color:var(--accent);outline:none}
 .num{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 .ct{font-weight:750;font-size:18px}
+.card.gallery{margin-top:14px;border-color:var(--accent)}
 .cd{color:var(--muted);font-size:15px}
 .how{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 22px}
 .how p{margin:0 0 6px}.how p:last-child{margin:0}
@@ -906,12 +931,14 @@ figcaption{padding:8px 12px;font-size:14px;color:var(--muted)}
 <h1>How the GrappStar base works</h1>
 <p class="lead">Six small interactive models of the D51 base station. Each one shows a single mechanism on its own,
 with labels on every part, arrows for the way each part moves, and a switch for the motor direction. Open them in
-order; the last one puts everything together.</p>
+order; the last one puts everything together. The parts gallery then shows every single part on its own.</p>
 <div class="how"><p><b>The big idea:</b> there is one motor. Run it <b>forward</b> and it cocks and fires the launcher.
 Run it <b>backward</b> and it winds the reel. Nothing shifts: two one-way bearings make the direction choose the job.</p>
 <p><b>Using a model:</b> drag to turn it, scroll or pinch to zoom, press MOTOR FORWARD or MOTOR BACKWARD, and read the
 "What's happening" box as it plays.</p></div>
 <div class="cards">__CARDS__</div>
+<a class="card gallery" href="parts.html"><span class="num">P</span><span class="ct">Parts gallery</span>
+<span class="cd">Every single part of the base and the dart on its own: turn it, see where it sits, what it does, its size, material and what it touches.</span></a>
 __PICS__
 <div class="next"><h2>Coming next (not in these models yet)</h2><ul>
 <li>A third spring over the dart, for about 6.4 m of range.</li>
@@ -1201,6 +1228,631 @@ CADV.boot(function () {
   window.READY = true;
   requestAnimationFrame(tick);
 });
+"""
+
+
+# ================================================================================================ parts gallery
+# Every part on its own (parts.html): the D51 base from the Assembly (posed at the big gear rest) and the KEDGE v35
+# dart from kedge/out35 (parts.json, mass_props.json, <part>.npz, folded pose). Plain names and descriptions below
+# are matched to the CAD part names by fnmatch patterns (first match wins); a part no pattern names keeps its CAD name
+# and the first clause of its CAD note, and is listed under the group of its subsystem, so a rebuilt base still works.
+
+BASE_GROUPS = [("motor", "Motor and coupler"), ("cock", "Cock and fire"), ("reeldrive", "Reel drive"), ("reel", "Reel"),
+               ("frame", "Frame and deck"), ("elec", "Electronics and switches")]
+DART_GROUPS = [("hull", "Hull"), ("nose", "Nose"), ("tray", "Tray"), ("pods", "Pods and augers"), ("leg", "Righting leg"),
+               ("couplers", "Couplers"), ("elec", "Electronics")]
+
+# merged gallery items: one bought spring is drawn as 5 coil segments and 2 hooks, the line on the rail as 10 pieces
+BASE_MERGE = [("launch_spring_l", "launch_spring_l_*"), ("launch_spring_r", "launch_spring_r_*"), ("launch_line", "launch_line_*")]
+
+# (pattern, group, plain name, what it does)
+BASE_PLAIN = [
+    ("frame_wiper_motor", "motor", "Wiper motor", "The one motor that drives everything: a 12 V car windscreen wiper motor. Its worm gearbox is self-locking, so it holds still when the power is off. The shape here is an outline, as the real motor is not measured yet."),
+    ("frame_wiper_shaft", "motor", "Motor output shaft", "The 10 mm steel shaft that comes out of the wiper motor's gearbox. The coupler hub clamps onto its flats."),
+    ("frame_motor_adapter", "motor", "Motor mounting puck", "A round adapter that bolts the wiper motor to the motor plate. Its slotted holes fit the motor's bolts; reprint it once the motor is measured."),
+    ("drum_coupler_hub", "motor", "Coupler hub", "The inner part of the coupler, clamped onto the motor shaft with an M8 nut. The shear pin joins it to the outer coupler."),
+    ("drum_shear_pin", "motor", "Shear pin (the fuse)", "A small printed pin that joins the coupler hub to the coupler. If something jams, it snaps at about 5 N m before a gear can break. Print 6: five are spares."),
+    ("drum_coupler", "motor", "Coupler", "Joins the motor to the main shaft. Its rim is the 50-tooth gear that drives the reel, and it has six bumps for the turn counter."),
+    ("drum_shaft", "motor", "Main shaft", "A hex shaft from the coupler to the launcher. Through the drive ring it turns the launch sleeve, both ways."),
+    ("drum_drive_ring", "motor", "Drive ring", "A ring with a hex hole that slides on the main shaft and bolts to the launch sleeve, so the shaft turns the sleeve."),
+    ("drum_magnet_cap", "motor", "Shaft end cap", "A cap on the far end of the main shaft that stops it sliding out of the launch sleeve."),
+    ("launch_sleeve", "cock", "Launch sleeve", "A tube on the main axis that turns with the motor. One-way bearing 1 sits on it, inside the drive gear."),
+    ("launch_sprag", "cock", "One-way bearing 1", "A bought one-way bearing inside the drive gear. It grips when the motor runs forward, so the gear cocks and fires, and slips when it runs backward."),
+    ("launch_drive_gear", "cock", "Drive gear", "A 26-tooth gear on the launch sleeve. Driven through one-way bearing 1, it turns the big gear."),
+    ("launch_drive_washer", "cock", "Drive gear spacer", "A thin printed washer that keeps the drive gear off the rail's side wall."),
+    ("launch_big_gear", "cock", "Big gear", "A two-layer gear. The drive gear turns its full 40-tooth layer; the other layer has teeth on only 27 of its 40 places, which drag the carriage back by its rack and then let it go."),
+    ("launch_backstop", "cock", "Backstop (one-way bearing 2)", "A bought one-way bearing inside the big gear, on a stub that never turns. The big gear can only turn forward, so running the motor backward never lets the springs unwind."),
+    ("launch_gear_stub", "cock", "Big gear stub", "The fixed axle the big gear turns on. It is keyed into the rail so it cannot turn, which is what lets the backstop hold."),
+    ("launch_gear_washer", "cock", "Big gear spacer", "A thin printed washer between the big gear and the rail wall."),
+    ("launch_gear_clip", "cock", "Big gear clip", "A printed C clip that stops the big gear's stub sliding out."),
+    ("launch_carriage", "cock", "Carriage", "The sled that runs along the rail and carries the dart. Its underside is a rack (a straight row of teeth) that the big gear drags."),
+    ("launch_carriage_yoke", "cock", "Carriage yoke (spring arms)", "Bolted across the back of the carriage. Its two arms hold the spring pegs and hit the stops at the end of the shot."),
+    ("launch_yoke_peg_l", "cock", "Spring peg, left", "A short 8 mm steel rod pressed into the yoke arm. The back end of the left launch spring hooks over it."),
+    ("launch_yoke_peg_r", "cock", "Spring peg, right", "A short 8 mm steel rod pressed into the yoke arm. The back end of the right launch spring hooks over it."),
+    ("launch_spring_l", "cock", "Launch spring, left", "One of the two bought extension springs that throw the carriage. Cocking stretches each one to about 40 N."),
+    ("launch_spring_r", "cock", "Launch spring, right", "One of the two bought extension springs that throw the carriage. Cocking stretches each one to about 40 N."),
+    ("launch_anchor_pin_l", "cock", "Spring anchor pin, left", "An 8 mm steel rod through a post at the front of the rail. The front end of the left spring hooks onto it."),
+    ("launch_anchor_pin_r", "cock", "Spring anchor pin, right", "An 8 mm steel rod through a post at the front of the rail. The front end of the right spring hooks onto it."),
+    ("launch_stop_spring_l", "cock", "Stop buffer, left", "A springy printed zigzag that the carriage's arm hits at the end of the shot. It soaks up the carriage's energy so the dart flies on."),
+    ("launch_stop_spring_r", "cock", "Stop buffer, right", "A springy printed zigzag that the carriage's arm hits at the end of the shot. It soaks up the carriage's energy so the dart flies on."),
+    ("launch_stop_frame_l", "cock", "Stop frame, left", "Holds the left stop buffer on the rail and sets how hard it is pre-squeezed, with two screws."),
+    ("launch_stop_frame_r", "cock", "Stop frame, right", "Holds the right stop buffer on the rail and sets how hard it is pre-squeezed, with two screws."),
+    ("launch_rail_rear", "cock", "Rail, rear piece", "The back of the launch rail, where the carriage sits when cocked. The reel hangs on the block at its end."),
+    ("launch_rail_mid", "cock", "Rail, middle piece", "The middle of the rail. It sits on the launch sleeve and carries the big gear's stub."),
+    ("launch_rail_front", "cock", "Rail, front piece", "The front of the rail, with the posts the launch springs are anchored to."),
+    ("launch_rail_splice_*", "cock", "Rail splice strap", "A strap screwed over the joint between the rail's front and middle pieces."),
+    ("launch_muzzle_roller", "cock", "Lip roller", "A small grooved wheel at the front of the carriage. When the dart is out on the ground the line bends down over it instead of rubbing."),
+    ("launch_muzzle_roller_brg", "cock", "Lip roller bearing", "A small bought ball bearing inside the lip roller."),
+    ("launch_muzzle_roller_axle", "cock", "Lip roller axle", "An M3 screw and nut that the lip roller turns on."),
+    ("launch_muzzle_washer_*", "cock", "Lip roller washer", "A thin printed washer beside the lip roller so it spins freely."),
+    ("launch_dart", "cock", "The dart (KEDGE v35)", "The dart, folded and lying on the carriage with its tail on the pusher. Open the DART tab to see its own parts."),
+    ("launch_line", "reel", "Tether line (on the rail)", "The 1 mm Dyneema line: from the reel's eye straight along the rail, through the carriage, to the dart's tail."),
+    ("spincast_bracket", "reeldrive", "Drive bracket", "Stands on the deck and holds the cluster gear's shaft, the front end of the lane shaft and the turn counter switch."),
+    ("spincast_cluster", "reeldrive", "Cluster gear, 25 teeth", "Meshes with the coupler's 50-tooth gear and turns the cluster shaft, twice as fast as the motor."),
+    ("spincast_cluster_shaft", "reeldrive", "Cluster shaft", "A short 8 mm steel shaft that carries the cluster gear and bevel gear A."),
+    ("spincast_bevel_a", "reeldrive", "Bevel gear A, 20 teeth", "A cone-shaped gear. With bevel gear B it turns the drive through 90 degrees, from across the base to along the rail."),
+    ("spincast_bevel_b", "reeldrive", "Bevel gear B, 20 teeth", "The partner of bevel gear A, on the front end of the lane shaft."),
+    ("spincast_lane", "reeldrive", "Lane shaft", "A long 10 mm shaft beside the rail that carries the turn about 25 cm back to the reel."),
+    ("spincast_lane_gear", "reeldrive", "Lane gear, 20 teeth", "On the back end of the lane shaft, behind the reel. It drives the idler."),
+    ("spincast_idler", "reeldrive", "Idler, 28 teeth", "Passes the turn from the lane gear to the rotor gear, so the rotor turns the right way."),
+    ("spincast_idler_brg", "reeldrive", "Idler bearing", "A small bought ball bearing inside the idler."),
+    ("spincast_idler_axle", "reeldrive", "Idler axle", "An M3 screw the idler turns on, screwed into the reel frame."),
+    ("spincast_gear", "reeldrive", "Rotor gear, 32 teeth", "On the reel's stub shaft. It turns the reel's cup 1.25 times for each turn of the motor."),
+    ("spincast_stub", "reel", "Reel stub shaft", "An 8 mm steel shaft on the shot line. The rotor gear and the cup are fixed on it; the drum sits still around it."),
+    ("spincast_brg", "reel", "Reel bearing", "A bought 608 ball bearing in the reel frame that carries the stub shaft."),
+    ("spincast_spool", "reel", "Drum (spool)", "Holds up to 20 m of line and never turns. The cup winds line on; when the dart flies, the line slides off its front."),
+    ("spincast_line_pack", "reel", "Line on the drum", "The 1 mm Dyneema line wound on the drum, shown about two thirds full."),
+    ("spincast_rotor", "reel", "Cup (rotor)", "Spins round the still drum. When the motor runs backward its hook peg wraps the line onto the drum."),
+    ("spincast_pin", "reel", "Hook peg", "A small peg in the cup's rim. It pops out to catch the line when winding and tucks in so the line can leave freely."),
+    ("spincast_drag", "reel", "Drag disc", "Rubs lightly on the drum. Its spiral slot pushes the hook peg out or in, depending on which way the cup turns."),
+    ("spincast_cover", "reel", "Nose cover", "The cone over the front of the reel. The line leaves through the eye in its tip, straight toward the dart."),
+    ("spincast_frame", "reel", "Reel frame", "Holds the whole reel together and bolts it to the back of the rail."),
+    ("frame_deck_1", "frame", "Deck plate 1", "One of the two flat plates everything stands on. It bolts to the rover and is its own drilling template."),
+    ("frame_deck_2", "frame", "Deck plate 2", "One of the two flat plates everything stands on. It bolts to the rover and is its own drilling template."),
+    ("frame_cheek_r", "frame", "Motor plate", "The upright plate the motor hangs on. It holds the mounting puck and is braced by the motor leg."),
+    ("frame_motor_leg", "frame", "Motor support leg", "A leg from the deck to the back of the motor plate, so the motor's weight and twist go into the deck."),
+    ("frame_can_stay", "frame", "Motor can stay", "A small post on the motor plate. A cable tie or hose clamp goes round the motor's round can through it, so the motor cannot rock."),
+    ("launch_end_block", "frame", "End block", "Bolted to the deck at the far end of the main axis. It holds the end of the launch sleeve and the foot of the strut."),
+    ("launch_strut", "frame", "Rail strut", "A straight brace from the end block to the rail. It fixes the rail at 34 degrees."),
+    ("frame_ebay", "elec", "Electronics box", "The box under the rail that holds the controller board, the motor driver, the fuse and the wiring."),
+    ("frame_ebay_lid", "elec", "Electronics box lid", "The lid of the electronics box, with a grille over the motor driver for cooling."),
+    ("frame_ebay_esp_clamp", "elec", "Controller clamp", "Holds the controller board down in its cradle."),
+    ("frame_pcb_esp32", "elec", "Controller board (ESP32-S3)", "The small computer that runs the base. It reads the switches and tells the motor driver which way to turn."),
+    ("frame_pcb_bts7960", "elec", "Motor driver (BTS7960)", "The power board that switches 12 V to the motor, forward or backward, and reports how much current the motor draws."),
+    ("frame_perfboard", "elec", "Wiring board", "A small perfboard with the voltage dividers and power rails for the switches."),
+    ("frame_fuse_20a", "elec", "20 A fuse", "An inline fuse in the battery lead that protects the wiring."),
+    ("drum_index_lever", "elec", "Turn counter lever", "A springy lever that rides on the coupler's six bumps. Each bump closes a switch, so the controller can count the motor's turns."),
+    ("drum_index_block", "elec", "Turn counter switch block", "Holds the turn counter's contact: a screw and nut that the lever touches on every bump."),
+    ("launch_sw_home", "elec", "Home switch lever", "A springy printed lever on the rail. The carriage presses it when it is fully forward, so the controller knows it is home."),
+    ("launch_sw_seated", "elec", "Dart seated switch lever", "A springy printed lever that is pressed when the dart's tail sits on the pusher."),
+    ("launch_sw_*_screw", "elec", "Switch contact screw", "The screw on a switch lever that touches the nut when the lever is pressed."),
+    ("launch_sw_*_nut", "elec", "Switch contact nut", "The fixed contact of a switch, with its wire under it."),
+    ("launch_seat_plunger", "elec", "Seated switch plunger", "Pushed down by the dart's tail; it presses the seated switch."),
+    ("launch_seat_pushrod", "elec", "Seated switch pushrod", "Passes the plunger's push through the yoke to the seated switch lever."),
+    ("launch_seat_clip", "elec", "Plunger cap", "A cap on top of the plunger pin that stops it dropping out."),
+]
+
+DART_PLAIN = [
+    ("hull_top", "hull", "Hull top half", "The upper half of the dart's body shell. The righting leg lies flush in a groove along its top."),
+    ("hull_bottom", "hull", "Hull bottom half", "The lower half of the body shell. Its round belly rests on the launcher, and the tether ties through two holes in its tail wall."),
+    ("leg_plug_L", "hull", "Skin plug, left", "A small button pressed into the hull over the righting leg's coupler. It holds the coupler in and can be pried out for service."),
+    ("leg_plug_R", "hull", "Skin plug, right", "A small button pressed into the hull over the righting leg's coupler. It holds the coupler in and can be pried out for service."),
+    ("screws_radial", "hull", "Hull screws (8)", "Eight small countersunk screws that hold the two hull halves to the tray."),
+    ("nose", "nose", "Nose", "The blunt front of the dart. It holds the camera and a pocket of ballast putty."),
+    ("camera", "nose", "Camera", "A tiny camera that looks out through the hole in the nose."),
+    ("ballast", "nose", "Ballast putty", "14.6 g of heavy putty in the nose. It moves the balance point forward so the dart flies straight."),
+    ("tray", "tray", "Tray (spine)", "The one-piece inner frame. It holds the batteries, the boards and both small motors, and the hull halves screw onto it."),
+    ("drill_leg_L", "pods", "Drill pod arm, left", "The arm that swings out from the side of the hull and carries a drill. It folds flat for the launch."),
+    ("drill_leg_R", "pods", "Drill pod arm, right", "The arm that swings out from the side of the hull and carries a drill. It folds flat for the launch."),
+    ("drill_leg_L_auger", "pods", "Drill auger, left", "A tapered screw that drills into the ground to anchor the dart. The left one is a left-hand screw."),
+    ("drill_leg_R_auger", "pods", "Drill auger, right", "A tapered screw that drills into the ground to anchor the dart. The right one is a right-hand screw."),
+    ("drill_leg_*_motor", "pods", "Drill motor", "A small gearmotor inside the auger that spins it."),
+    ("drill_leg_*_shaft", "pods", "Drill shaft", "The drill motor's M3 threaded shaft, which is the auger's steel core."),
+    ("drill_leg_*_nut", "pods", "Drill nut", "An M3 nut pressed into the auger that grips the motor shaft."),
+    ("n20_deploy", "pods", "Pod deploy motor", "A small worm gearmotor that swings both drill pods out together."),
+    ("righting_leg", "leg", "Righting leg", "A blade on the dart's back. After landing it swings out to roll the dart upright."),
+    ("n20_leg", "leg", "Righting leg motor", "A small worm gearmotor that swings the righting leg."),
+    ("leg_shaft", "leg", "Leg motor shaft", "The output shaft of the leg motor; it is the leg's hinge."),
+    ("leg_coupler_L", "couplers", "Leg coupler, left", "A short D-shaped pin that joins the leg motor's shaft to the righting leg."),
+    ("leg_coupler_R", "couplers", "Leg coupler, right", "A short D-shaped pin that joins the leg motor's shaft to the righting leg."),
+    ("coupler_L", "couplers", "Pod coupler, left", "A short D-shaped axle that joins the deploy motor's shaft to the left drill pod."),
+    ("coupler_R", "couplers", "Pod coupler, right", "A short D-shaped axle that joins the deploy motor's shaft to the right drill pod."),
+    ("pod_cap_*", "couplers", "Pod cap", "A small printed cap on the end of a pod coupler that stops the pod sliding off."),
+    ("coupler_*_screw", "couplers", "Pod cap screw", "An M3 screw through the pod cap into the coupler."),
+    ("deploy_shaft", "couplers", "Deploy motor shaft", "The output shaft of the deploy motor; both pod couplers sit on it."),
+    ("cell_*", "elec", "Battery cell", "One of two 18350 lithium cells in a row along the belly. Together they power the dart."),
+    ("contacts_front_spring", "elec", "Battery spring contact", "The spring at the front of the battery pair (the minus end)."),
+    ("contacts_mid_strip", "elec", "Battery middle tab", "A nickel strip between the two cells, so the battery protection board can watch each cell."),
+    ("contacts_rear_plate", "elec", "Battery rear contact", "The plate at the back of the battery pair (the plus end)."),
+    ("bms_2s", "elec", "Battery protection board", "Protects the two cells from over-charging, over-draining and short circuits."),
+    ("xiao", "elec", "Controller board (XIAO)", "The dart's small computer. It talks to the base by radio and runs the motors."),
+    ("xiao_antenna", "elec", "Controller antenna", "A flat 2.4 GHz antenna for the controller's radio, stuck inside the hull."),
+    ("drv8833_*", "elec", "Motor driver", "A small board that runs two of the dart's motors, forward or backward."),
+    ("ina219", "elec", "Current sensor", "Measures the battery current, so the dart can tell when a drill is working hard."),
+    ("bno085", "elec", "Motion sensor", "Senses which way is up and how the dart is moving."),
+    ("mp1584", "elec", "5 V power board", "Turns the battery voltage into 5 V for the electronics."),
+    ("capacitor", "elec", "Capacitor", "Smooths the 5 V supply."),
+    ("vtx", "elec", "Video transmitter", "Sends the camera's picture back by radio."),
+    ("antenna", "elec", "Video antenna", "The 5.8 GHz antenna for the video transmitter."),
+    ("jst_loop", "elec", "Power plug socket", "Plugging the shorting plug in here turns the dart on."),
+    ("jst_charge", "elec", "Charge socket", "Used on the bench to charge the cells."),
+]
+
+SUBSYS_GROUP = {"frame": "frame", "drum": "motor", "launch": "cock", "spincast": "reel"}
+# gear pairs that mesh (besides Assembly.meshes): shown as "meshes with"
+MESH_PAIRS = [("launch_drive_gear", "launch_big_gear"), ("launch_big_gear", "launch_carriage"),
+              ("spincast_bevel_a", "spincast_bevel_b"), ("drum_coupler", "spincast_cluster"),
+              ("spincast_lane_gear", "spincast_idler"), ("spincast_idler", "spincast_gear")]
+
+
+def _plain(table, item_id, note, default_group):
+    for pat, g, name, desc in table:
+        if fnmatchcase(item_id, pat):
+            return g, name, desc
+    first = (note or item_id).split(":")[0].split(";")[0].strip()
+    return default_group, item_id.replace("_", " "), (first[:1].upper() + first[1:] + ".") if first else ""
+
+
+def _touching(solids, boxes, tol=0.5):
+    """Pairs (i, j) of posed Manifolds closer than tol mm (min_gap), pre-filtered by world boxes."""
+    n, out = len(solids), set()
+    for i in range(n):
+        for j in range(i + 1, n):
+            a, b = boxes[i], boxes[j]
+            if np.any(a[0] - tol > b[1]) or np.any(b[0] - tol > a[1]):
+                continue
+            si, sj = solids[i], solids[j]
+            if si is None or sj is None:
+                continue
+            try:
+                g = si.min_gap(sj, tol + 0.1)
+            except Exception:              # noqa: BLE001 (a mesh manifold3d cannot take)
+                continue
+            if g < tol:
+                out.add((i, j))
+    return out
+
+
+def _item_record(iid, members_v, members_f, frame_inv, color, group, name, desc, mat, mat_text, mass, count, cad):
+    v = np.concatenate(members_v)
+    off, fs = 0, []
+    for vv, ff in zip(members_v, members_f):
+        fs.append(np.asarray(ff, np.int64) + off)
+        off += len(vv)
+    f = np.concatenate(fs)
+    loc = (np.c_[v, np.ones(len(v))] @ frame_inv.T)[:, :3]
+    size = [round(float(x), 1) for x in (loc.max(0) - loc.min(0))]
+    return dict(id=iid, cad=cad, group=group, name=name, desc=desc, color=color, mat=mat, matText=mat_text,
+                size=size, mass=None if mass is None else round(float(mass), 1), count=count, touch=[], gears=[],
+                m=encode_mesh(v, f))
+
+
+def parts_base(K):
+    from cad.lib import prim
+    asm = K.asm
+    S0 = K.state(0.0)
+    W = asm.world(S0)
+    names = list(asm.parts)
+    item_of = {}
+    for n in names:
+        iid = next((mid for mid, pat in BASE_MERGE if fnmatchcase(n, pat)), n)
+        item_of[n] = iid
+    order = []
+    for n in names:
+        if item_of[n] not in order:
+            order.append(item_of[n])
+    members = {iid: [n for n in names if item_of[n] == iid] for iid in order}
+    # posed solids and meshes per part
+    meshes, solids, boxes = {}, [], []
+    for n in names:
+        p = asm.parts[n]
+        v, f = prim.mesh_of(p.solid)
+        vw = (np.c_[v, np.ones(len(v))] @ W[n].T)[:, :3]
+        meshes[n] = (vw, f)
+        boxes.append((vw.min(0), vw.max(0)))
+        try:
+            solids.append(prim.place(p.solid, W[n]))
+        except Exception:                  # noqa: BLE001
+            solids.append(None)
+    t0 = time.time()
+    pairs = _touching(solids, boxes)
+    print(f"  parts: base contacts {len(pairs)} pairs ({time.time() - t0:.0f} s)")
+    items = {}
+    for iid in order:
+        ms = members[iid]
+        p0 = asm.parts[ms[0]]
+        g, name, desc = _plain(BASE_PLAIN, iid, p0.notes, SUBSYS_GROUP.get(p0.subsystem, "frame"))
+        printed = all(asm.parts[m].printed for m in ms)
+        mat = p0.material if printed and p0.material in ("PLA", "PPA-CF") else ("bought" if not printed else p0.material)
+        ref = next((asm.parts[m].bought_ref for m in ms if asm.parts[m].bought_ref), "")
+        if printed:
+            mat_text = p0.material
+            q = p0.qty
+            count = f"Print {q}" + (f" ({q - 1} spare{'s' if q > 2 else ''})" if q > 1 and "spare" in (p0.notes or "") else "")
+        else:
+            mat_text = "steel rod (bought)" if p0.material == "steel" else "bought"
+            count = "Bought" + (f": {ref}" if ref else "")
+        masses = [asm.parts[m].mass_g() for m in ms]
+        mass = sum(x for x in masses if x is not None) if any(x is not None for x in masses) else None
+        frame_inv = np.linalg.inv(W[ms[0]])
+        items[iid] = _item_record(iid, [meshes[m][0] for m in ms], [meshes[m][1] for m in ms], frame_inv, p0.color, g,
+                                  name, desc, mat, mat_text, mass, count, ms)
+    idx = {n: i for i, n in enumerate(names)}
+    for i, j in pairs:
+        a, b = item_of[names[i]], item_of[names[j]]
+        if a != b:
+            if b not in items[a]["touch"]:
+                items[a]["touch"].append(b)
+            if a not in items[b]["touch"]:
+                items[b]["touch"].append(a)
+    gear_pairs = [(m.gear_a, m.gear_b) for m in getattr(asm, "meshes", [])] + MESH_PAIRS
+    for a, b in gear_pairs:
+        if a in idx and b in idx:
+            ia, ib = item_of[a], item_of[b]
+            if ib not in items[ia]["gears"]:
+                items[ia]["gears"].append(ib)
+            if ia not in items[ib]["gears"]:
+                items[ib]["gears"].append(ia)
+    return _order_items(items, BASE_GROUPS, BASE_PLAIN)
+
+
+def parts_dart(dart_dir):
+    from cad.lib import prim
+    J = json.load(open(os.path.join(dart_dir, "parts.json")))
+    try:
+        MP = json.load(open(os.path.join(dart_dir, "mass_props.json")))["parts"]
+    except (OSError, KeyError, ValueError):
+        MP = {}
+    plist = J["parts"]
+    by = {p["name"]: p for p in plist}
+
+    def world_pos(p):
+        pos, k = np.zeros(3), p
+        guard = 0
+        while k is not None and guard < 20:
+            pos += np.asarray(k.get("pos", [0, 0, 0]), float)
+            k = by.get(k.get("parent")) if k.get("parent") else None
+            guard += 1
+        return pos
+
+    items, solids, boxes, names = {}, [], [], []
+    for p in plist:
+        n = p["name"]
+        fn = os.path.join(dart_dir, n + ".npz")
+        if not os.path.exists(fn):
+            continue
+        z = np.load(fn)
+        v, f = np.asarray(z["v"], float), np.asarray(z["f"], np.int64)
+        off = world_pos(p)
+        vw = v + off
+        names.append(n)
+        boxes.append((vw.min(0), vw.max(0)))
+        try:
+            solids.append(prim.from_mesh(vw.astype(np.float32), f.astype(np.uint32)))
+        except Exception:                  # noqa: BLE001
+            solids.append(None)
+        printable = bool(p.get("printable"))
+        head = (p.get("orient") or "") + " " + (p.get("note") or "")[:60]
+        mat = ("PPA-CF" if "PPA-CF" in head else "PLA") if printable else "bought"
+        mp = MP.get(n, {})
+        mass = mp.get("printed_g", mp.get("bought_g"))
+        if mass is None and p.get("mass_g") is not None:
+            mass = p["mass_g"]
+        g, name, desc = _plain(DART_PLAIN, n, p.get("note"), "elec" if not printable else "hull")
+        count = "Print 1" if printable else "Bought"
+        mat_text = mat if printable else ("putty (bought)" if n == "ballast" else "bought")
+        dims = p.get("dims")
+        rec = _item_record(n, [vw], [f], np.eye(4), p.get("color") or "#c8ccd2", g, name, desc, mat, mat_text, mass, count, [n])
+        if dims:
+            rec["size"] = [round(float(x), 1) for x in dims]
+        items[n] = rec
+    t0 = time.time()
+    for i, j in _touching(solids, boxes):
+        a, b = names[i], names[j]
+        items[a]["touch"].append(b)
+        items[b]["touch"].append(a)
+    print(f"  parts: dart {len(items)} parts, contacts ({time.time() - t0:.0f} s)")
+    return _order_items(items, DART_GROUPS, DART_PLAIN)
+
+
+def _order_items(items, groups, table):
+    gi = {g: k for k, (g, _) in enumerate(groups)}
+
+    def rank(it):
+        pi = next((k for k, row in enumerate(table) if fnmatchcase(it["id"], row[0])), len(table))
+        return (gi.get(it["group"], len(groups)), pi, it["id"])
+    lst = sorted(items.values(), key=rank)
+    known = {it["id"] for it in lst}
+    for it in lst:
+        it["touch"] = sorted((t for t in it["touch"] if t in known and t not in it["gears"]), key=lambda t: rank(items[t]))
+        it["gears"] = [t for t in it["gears"] if t in known]
+    return dict(groups=[dict(id=g, label=l) for g, l in groups if any(it["group"] == g for it in lst)], items=lst)
+
+
+def write_parts(out, data, scripts):
+    """parts.html from the gallery data {base: {...}, dart: {...}}; scripts = [three, orbit]."""
+    t = PARTS_TEMPLATE
+    libs = "".join(_script(s) for s in scripts) + _script("window.PG=" + json.dumps(data, separators=(",", ":")) + ";")
+    libs += _script(PARTS_APP)
+    dst = os.path.join(out, "parts.html")
+    with open(dst, "w") as fh:
+        fh.write(t.replace("<!--LIBS-->", libs))
+    return dst
+
+
+PARTS_TEMPLATE = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parts Gallery</title>
+<meta name="description" content="Every part of the GrappStar D51 base and the KEDGE v35 dart, one at a time, with what it does.">
+<style>
+:root{--bg:#f5f6f8;--panel:#ffffff;--ink:#141a22;--muted:#556170;--line:#d8dde4;--scene:#eef1f4;--inset:#e3e7ec;
+--accent:#c2410c;--focus:#2563eb;--sel:#fff1e8;--chip-pla:#e0ecff;--chip-pla-ink:#1e3a8a;--chip-ppa:#ece4ff;--chip-ppa-ink:#4c1d95;
+--chip-buy:#eceff3;--chip-buy-ink:#374151;--btn:#eef1f5;--btn-ink:#1f2937}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1318;--panel:#171c23;--ink:#e6eaef;--muted:#9aa5b2;
+--line:#2b323c;--scene:#1a1f26;--inset:#232a33;--accent:#fb923c;--focus:#60a5fa;--sel:#2a2119;--chip-pla:#1e2b45;--chip-pla-ink:#bcd3ff;
+--chip-ppa:#2a2145;--chip-ppa-ink:#d8c8ff;--chip-buy:#262c34;--chip-buy-ink:#cbd2da;--btn:#232a33;--btn-ink:#e5e7eb}}
+:root[data-theme="dark"]{--bg:#0f1318;--panel:#171c23;--ink:#e6eaef;--muted:#9aa5b2;--line:#2b323c;--scene:#1a1f26;--inset:#232a33;
+--accent:#fb923c;--focus:#60a5fa;--sel:#2a2119;--chip-pla:#1e2b45;--chip-pla-ink:#bcd3ff;--chip-ppa:#2a2145;--chip-ppa-ink:#d8c8ff;
+--chip-buy:#262c34;--chip-buy-ink:#cbd2da;--btn:#232a33;--btn-ink:#e5e7eb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+a{color:var(--focus)}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 24px 32px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:10px}
+header h1{font-size:24px;margin:0}
+header p{margin:0;color:var(--muted);flex-basis:100%}
+.tabs{display:flex;gap:8px;margin:6px 0 12px}
+.tabs button{font:inherit;font-weight:750;letter-spacing:.03em;padding:9px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--btn);color:var(--btn-ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;position:sticky;top:10px;max-height:calc(100vh - 20px);display:flex;flex-direction:column}
+.side input{font:inherit;width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.count{font-size:13px;color:var(--muted);margin:6px 2px}
+.list{overflow:auto;flex:1;min-height:0}
+.grp{margin:10px 2px 4px;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.it{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:8px;padding:6px 6px;color:var(--ink);cursor:pointer}
+.it:hover{background:var(--btn)}
+.it[aria-current="true"]{background:var(--sel);box-shadow:inset 3px 0 0 var(--accent)}
+.it .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.25)}
+.mt{font-size:11.5px;font-weight:750;padding:1px 7px;border-radius:999px;flex:none}
+.mt.PLA{background:var(--chip-pla);color:var(--chip-pla-ink)}.mt.PPA-CF{background:var(--chip-ppa);color:var(--chip-ppa-ink)}.mt.bought{background:var(--chip-buy);color:var(--chip-buy-ink)}
+.main{min-width:0}
+.stage{position:relative;height:min(60vh,620px);min-height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--scene)}
+#view{position:absolute;inset:0}
+.insetbox{position:absolute;right:10px;top:10px;border:1.5px solid var(--line);border-radius:10px;pointer-events:none;overflow:hidden}
+.ring{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:2.5px solid var(--accent);border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.insetlab{position:absolute;right:16px;font-size:12px;font-weight:700;color:var(--muted)}
+.hint{position:absolute;left:12px;bottom:10px;font-size:12.5px;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:10px;margin:12px 0}
+.nav button{font:inherit;font-weight:700;padding:9px 14px;border-radius:9px;border:1.5px solid var(--line);background:var(--btn);color:var(--btn-ink);cursor:pointer}
+.nav .pos{color:var(--muted);font-size:14px;flex:1;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h2{margin:0;font-size:22px;line-height:1.25}
+.card .cad{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);margin:2px 0 8px;word-break:break-all}
+.card p.d{margin:0 0 12px;font-size:16px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.facts dt{color:var(--muted);font-weight:650}
+.facts dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13.5px;padding:3px 9px;border-radius:999px;border:1.5px solid var(--line);background:var(--btn);color:var(--btn-ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips .dot{width:10px;height:10px}
+footer{margin-top:18px;font-size:13px;color:var(--muted)}
+@media (max-width:860px){.wrap{padding:12px 16px 28px}.layout{grid-template-columns:1fr}.side{position:static;max-height:none;order:2}
+.list{max-height:60vh}.main{order:1}.stage{height:52vh;min-height:300px}header h1{font-size:20px}.hint{display:none}}
+</style></head>
+<body><div class="wrap">
+<header><h1>Parts gallery</h1><a href="index.html">All mechanisms</a>
+<p>Every part on its own. Pick one from the list (or step with Previous and Next); the small view shows where it sits.</p></header>
+<div class="tabs" role="tablist"><button role="tab" id="tab-base" data-tab="base" aria-selected="true">BASE (D51)</button><button role="tab" id="tab-dart" data-tab="dart" aria-selected="false">DART (KEDGE v35)</button></div>
+<div class="layout">
+<aside class="side" aria-label="Parts list"><input id="q" type="search" placeholder="Search parts" aria-label="Search parts"><div class="count" id="count"></div><div class="list" id="list"></div></aside>
+<div class="main">
+<section class="stage" aria-label="3D view of the selected part"><div id="view"></div><div class="insetbox" id="insetbox"><div class="ring" id="ring"></div></div><div class="insetlab" id="insetlab">Where it sits</div><div class="hint">Drag to turn, scroll or pinch to zoom</div></section>
+<div class="nav"><button id="prev">Previous</button><span class="pos" id="pos"></span><button id="next">Next</button></div>
+<section class="card" aria-live="polite"><h2 id="pname"></h2><div class="cad" id="pcad"></div><p class="d" id="pdesc"></p>
+<dl class="facts"><dt>Material</dt><dd id="pmat"></dd><dt>Size</dt><dd id="psize"></dd><dt>Mass</dt><dd id="pmass"></dd><dt>How many</dt><dd id="pcount"></dd>
+<dt id="gl">Meshes with</dt><dd id="pgears" class="chips"></dd><dt>Touches</dt><dd id="ptouch" class="chips"></dd></dl></section>
+</div></div>
+<footer>Shapes, sizes and masses come from the D51 CAD and the KEDGE v35 outputs. Size is along the part's own axes. "Touches" lists the parts whose surfaces come within 0.5 mm of it in the assembly.</footer>
+</div>
+<!--LIBS-->
+</body></html>
+"""
+
+PARTS_APP = r"""
+(function () {
+  'use strict';
+  const D = window.PG, $ = s => document.querySelector(s), T = THREE, V3 = T.Vector3;
+  const root = document.documentElement;
+  const cssv = n => getComputedStyle(root).getPropertyValue(n).trim();
+  const D2R = Math.PI / 180;
+  function b64(s, Ty) { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Ty(u.buffer); }
+  function geom(md) {             // encoded mesh -> non-indexed geometry with creased normals (smooth below 32 deg)
+    const q = b64(md.v, Int16Array), s = md.q[3], pos = new Float32Array(q.length);
+    for (let i = 0; i < q.length; i += 3) { pos[i] = md.q[0] + q[i] * s; pos[i + 1] = md.q[1] + q[i + 1] * s; pos[i + 2] = md.q[2] + q[i + 2] * s; }
+    const idx = b64(md.f, md.wide ? Uint32Array : Uint16Array), nf = idx.length / 3, nv = pos.length / 3, cosT = Math.cos(32 * D2R);
+    const fn = new Float32Array(nf * 3), fa = new Float32Array(nf);
+    for (let f = 0; f < nf; f++) {
+      const a = idx[3 * f] * 3, b = idx[3 * f + 1] * 3, c = idx[3 * f + 2] * 3;
+      const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2], vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; fa[f] = l;
+      fn[3 * f] = nx / l; fn[3 * f + 1] = ny / l; fn[3 * f + 2] = nz / l;
+    }
+    const cnt = new Uint32Array(nv + 1); for (let i = 0; i < idx.length; i++) cnt[idx[i] + 1]++; for (let i = 0; i < nv; i++) cnt[i + 1] += cnt[i];
+    const adj = new Uint32Array(idx.length), fill = cnt.slice(0, nv); for (let i = 0; i < idx.length; i++) adj[fill[idx[i]]++] = (i / 3) | 0;
+    const P = new Float32Array(nf * 9), N = new Float32Array(nf * 9);
+    for (let f = 0; f < nf; f++) {
+      const fx = fn[3 * f], fy = fn[3 * f + 1], fz = fn[3 * f + 2];
+      for (let k = 0; k < 3; k++) {
+        const v = idx[3 * f + k], o = 9 * f + 3 * k; P[o] = pos[3 * v]; P[o + 1] = pos[3 * v + 1]; P[o + 2] = pos[3 * v + 2];
+        let sx = 0, sy = 0, sz = 0;
+        for (let j = cnt[v]; j < cnt[v + 1]; j++) { const g = adj[j], gx = fn[3 * g], gy = fn[3 * g + 1], gz = fn[3 * g + 2]; if (gx * fx + gy * fy + gz * fz >= cosT) { const w = fa[g]; sx += gx * w; sy += gy * w; sz += gz * w; } }
+        const l = Math.hypot(sx, sy, sz) || 1; N[o] = sx / l; N[o + 1] = sy / l; N[o + 2] = sz / l;
+      }
+    }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3));
+    g.computeBoundingBox(); g.computeBoundingSphere(); return g;
+  }
+  // ---------------------------------------------------------------- renderer, scene
+  const host = $('#view');
+  const R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.outputEncoding = T.sRGBEncoding;
+  R.toneMapping = T.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
+  host.appendChild(R.domElement);
+  const scene = new T.Scene();
+  const hemi = new T.HemisphereLight(0xffffff, 0x8a94a0, 0.75); scene.add(hemi);
+  const key = new T.DirectionalLight(0xffffff, 0.85); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+  scene.add(key); scene.add(key.target);
+  const fill = new T.DirectionalLight(0xffffff, 0.35); scene.add(fill);
+  const groundMat = new T.ShadowMaterial({ opacity: 0.25 });
+  const ground = new T.Mesh(new T.PlaneGeometry(1, 1), groundMat); ground.receiveShadow = true; scene.add(ground);
+  const cam = new T.PerspectiveCamera(32, 1, 0.1, 1e5); cam.up.set(0, 0, 1);
+  const icam = new T.PerspectiveCamera(30, 4 / 3, 0.1, 1e5); icam.up.set(0, 0, 1);
+  const ctl = new T.OrbitControls(cam, R.domElement); ctl.enableDamping = false; ctl.screenSpacePanning = true;
+  const ghost = new T.MeshStandardMaterial({ color: 0x8b95a1, transparent: true, opacity: 0.34, depthWrite: false, roughness: 0.8 });
+  const hiMat = new T.MeshStandardMaterial({ color: new T.Color('#f97316').convertSRGBToLinear(), emissive: new T.Color('#f97316').convertSRGBToLinear(), emissiveIntensity: 0.45, roughness: 0.5 });
+  const tabs = {};
+  function buildTab(name) {
+    if (tabs[name]) return tabs[name];
+    const src = D[name], grp = new T.Group(), list = [];
+    const box = new T.Box3();
+    for (const it of src.items) {
+      const g = geom(it.m), metal = it.mat === 'bought' && /steel|bearing|screw|nut|shaft|rod|axle|608|693|pin/i.test(it.matText + ' ' + it.name);
+      const mat = new T.MeshStandardMaterial({ color: new T.Color(it.color).convertSRGBToLinear(), roughness: metal ? 0.38 : 0.62, metalness: metal ? 0.5 : 0.04 });
+      const mesh = new T.Mesh(g, mat); mesh.castShadow = true; mesh.visible = false; grp.add(mesh);
+      list.push({ it, mesh, mat }); box.union(g.boundingBox);
+    }
+    scene.add(grp);
+    return (tabs[name] = { src, grp, list, box, byId: Object.fromEntries(list.map((x, i) => [x.it.id, i])) });
+  }
+  // ---------------------------------------------------------------- state
+  let tab = 'base', sel = 0, shadowDirty = true, dir = new V3(Math.cos(-55 * D2R) * Math.cos(25 * D2R), Math.sin(-55 * D2R) * Math.cos(25 * D2R), Math.sin(25 * D2R));
+  const cur = () => tabs[tab];
+  function fit(keepDir) {
+    const t = cur(), m = t.list[sel].mesh, b = m.geometry.boundingBox, c = b.getCenter(new V3()), r = Math.max(2, b.getSize(new V3()).length() / 2);
+    if (keepDir) { const d = cam.position.clone().sub(ctl.target); if (d.lengthSq() > 0) dir = d.normalize(); }
+    const asp = Math.max(0.3, host.clientWidth / Math.max(1, host.clientHeight)), vf = cam.fov * D2R / 2, hf = Math.atan(Math.tan(vf) * asp);
+    const dist = r / Math.sin(Math.min(vf, hf)) * 1.08;
+    ctl.target.copy(c); cam.position.copy(c).addScaledVector(dir, dist); cam.near = dist / 100; cam.far = dist * 40; cam.updateProjectionMatrix(); ctl.update();
+    ground.position.set(c.x, c.y, b.min.z - Math.max(0.05, r * 0.01)); ground.scale.set(r * 10, r * 10, 1);
+    key.position.set(c.x + r * 1.1, c.y - r * 1.4, c.z + r * 3.2); key.target.position.copy(c);
+    const sc = key.shadow.camera; sc.left = sc.bottom = -r * 2.2; sc.right = sc.top = r * 2.2; sc.near = r * 0.2; sc.far = r * 9; sc.updateProjectionMatrix();
+    fill.position.set(c.x - r * 2, c.y + r * 1.5, c.z + r);
+    shadowDirty = true;
+  }
+  function render() {
+    const t = cur(); if (!t) return;
+    const W = host.clientWidth, H = host.clientHeight;
+    R.setSize(W, H, false); R.domElement.style.width = W + 'px'; R.domElement.style.height = H + 'px';
+    cam.aspect = W / Math.max(1, H); cam.updateProjectionMatrix();
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && root.dataset.theme !== 'light' || root.dataset.theme === 'dark';
+    hemi.groundColor.set(dark ? 0x30343a : 0x8a94a0); groundMat.opacity = dark ? 0.45 : 0.25;
+    R.setScissorTest(true);
+    // main: the part on its own
+    for (const [k, tb] of Object.entries(tabs)) tb.grp.visible = k === tab;
+    t.list.forEach((x, i) => { x.mesh.visible = i === sel; x.mesh.material = x.mat; x.mesh.castShadow = true; });
+    ground.visible = true; scene.background = new T.Color(cssv('--scene') || '#eef1f4');
+    R.setViewport(0, 0, W, H); R.setScissor(0, 0, W, H);
+    if (shadowDirty) { R.shadowMap.needsUpdate = true; shadowDirty = false; }
+    R.render(scene, cam);
+    // inset: the whole assembly, this part highlighted, seen from the same direction
+    const iw = Math.round(Math.min(260, W * 0.36)), ih = Math.round(iw * 0.72), ix = W - iw - 10, iy = H - ih - 10;
+    const ib = $('#insetbox'); ib.style.width = iw + 'px'; ib.style.height = ih + 'px';
+    $('#insetlab').style.top = (10 + ih + 4) + 'px';
+    t.list.forEach((x, i) => { x.mesh.visible = true; x.mesh.material = i === sel ? hiMat : ghost; x.mesh.castShadow = false; });
+    ground.visible = false; scene.background = new T.Color(cssv('--inset') || '#e3e7ec');
+    const bc = t.box.getCenter(new V3());
+    const d = cam.position.clone().sub(ctl.target).normalize();
+    icam.aspect = iw / ih; const tv = Math.tan(icam.fov * D2R / 2), th = tv * icam.aspect;
+    // fit the box corners: camera on the line bc + d * dist, looking at bc
+    icam.position.copy(bc).addScaledVector(d, 1); icam.lookAt(bc); icam.updateMatrixWorld();
+    const inv = icam.matrixWorldInverse; let dist = 0;
+    for (let k = 0; k < 8; k++) {
+      const q = new V3(k & 1 ? t.box.max.x : t.box.min.x, k & 2 ? t.box.max.y : t.box.min.y, k & 4 ? t.box.max.z : t.box.min.z).applyMatrix4(inv);
+      const dz = -q.z - 1;                                         // depth of the corner beyond bc (nearer the camera < 0)
+      dist = Math.max(dist, Math.abs(q.x) / th - dz, Math.abs(q.y) / tv - dz);
+    }
+    dist *= 1.08;
+    icam.position.copy(bc).addScaledVector(d, dist); icam.near = dist / 50; icam.far = dist * 10; icam.lookAt(bc); icam.updateProjectionMatrix(); icam.updateMatrixWorld();
+    const pc = t.list[sel].mesh.geometry.boundingBox.getCenter(new V3()).project(icam), ring = $('#ring');
+    ring.style.left = ((pc.x + 1) / 2 * iw) + 'px'; ring.style.top = ((1 - pc.y) / 2 * ih) + 'px';
+    R.setViewport(ix, iy, iw, ih); R.setScissor(ix, iy, iw, ih);
+    R.render(scene, icam);
+    R.setScissorTest(false);
+    t.list.forEach((x, i) => { x.mesh.visible = i === sel; x.mesh.material = x.mat; });
+  }
+  let pending = false;
+  const req = () => { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; render(); }); } };
+  ctl.addEventListener('change', req);
+  window.addEventListener('resize', () => { fit(true); req(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', req);
+  // ---------------------------------------------------------------- list, card
+  const fmtMass = g => g == null ? 'not listed' : g === 0 ? 'counted with the part it belongs to' : g < 1 ? g.toFixed(2) + ' g' : g < 100 ? g.toFixed(1) + ' g' : Math.round(g) + ' g';
+  function chip(id) {
+    const t = cur(), x = t.list[t.byId[id]]; if (!x) return null;
+    const b = document.createElement('button'); b.innerHTML = '<span class="dot" style="background:' + x.it.color + '"></span>'; b.appendChild(document.createTextNode(x.it.name));
+    b.onclick = () => select(t.byId[id], true); return b;
+  }
+  function card() {
+    const t = cur(), it = t.list[sel].it;
+    $('#pname').textContent = it.name; $('#pcad').textContent = it.cad.length > 1 ? it.id + '_* (' + it.cad.length + ' pieces in the CAD)' : it.cad[0];
+    $('#pdesc').textContent = it.desc; $('#pmat').textContent = it.matText;
+    $('#psize').textContent = it.size.map(v => v < 10 ? v.toFixed(1) : Math.round(v)).join(' \u00d7 ') + ' mm';
+    $('#pmass').textContent = fmtMass(it.mass); $('#pcount').textContent = it.count;
+    const pg = $('#pgears'), pt = $('#ptouch'); pg.innerHTML = ''; pt.innerHTML = '';
+    for (const id of it.gears) { const c = chip(id); if (c) pg.appendChild(c); }
+    for (const id of it.touch) { const c = chip(id); if (c) pt.appendChild(c); }
+    $('#gl').style.display = pg.style.display = it.gears.length ? '' : 'none';
+    if (!it.touch.length) pt.textContent = 'nothing else (it stands apart)';
+    $('#pos').textContent = (sel + 1) + ' of ' + t.list.length;
+    document.querySelectorAll('#list .it').forEach(e => e.setAttribute('aria-current', +e.dataset.i === sel ? 'true' : 'false'));
+  }
+  function buildList() {
+    const t = cur(), L = $('#list'); L.innerHTML = '';
+    for (const g of t.src.groups) {
+      const h = document.createElement('div'); h.className = 'grp'; h.textContent = g.label; h.dataset.g = g.id; L.appendChild(h);
+      t.list.forEach((x, i) => {
+        if (x.it.group !== g.id) return;
+        const b = document.createElement('button'); b.className = 'it'; b.dataset.i = i; b.dataset.g = g.id;
+        b.dataset.s = (x.it.name + ' ' + x.it.cad.join(' ') + ' ' + x.it.desc + ' ' + x.it.matText).toLowerCase();
+        b.innerHTML = '<span class="dot" style="background:' + x.it.color + '"></span><span class="nm"></span><span class="mt ' + x.it.mat + '">' + x.it.mat + '</span>';
+        b.querySelector('.nm').textContent = x.it.name; b.title = x.it.name + ' (' + x.it.cad[0] + ')';
+        b.onclick = () => select(i, true); L.appendChild(b);
+      });
+    }
+    filter();
+  }
+  function filter() {
+    const q = $('#q').value.trim().toLowerCase(), t = cur(); let n = 0;
+    const shown = {};
+    document.querySelectorAll('#list .it').forEach(e => { const ok = !q || e.dataset.s.includes(q); e.style.display = ok ? '' : 'none'; if (ok) { n++; shown[e.dataset.g] = 1; } });
+    document.querySelectorAll('#list .grp').forEach(e => { e.style.display = shown[e.dataset.g] ? '' : 'none'; });
+    $('#count').textContent = q ? n + ' of ' + t.list.length + ' parts' : t.list.length + ' parts';
+  }
+  $('#q').addEventListener('input', filter);
+  function select(i, keepDir) {
+    const t = cur(); sel = (i + t.list.length) % t.list.length; fit(keepDir); card(); req();
+    const e = document.querySelector('#list .it[data-i="' + sel + '"]'); if (e && e.style.display !== 'none') e.scrollIntoView({ block: 'nearest' });
+    try { history.replaceState(null, '', '#' + tab + '/' + t.list[sel].it.id); } catch (e2) { /* file: or sandbox */ }
+  }
+  function setTab(name, id) {
+    tab = name; buildTab(name);
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+    buildList(); const t = cur(); select(id != null && t.byId[id] != null ? t.byId[id] : 0, false);
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+  $('#prev').onclick = () => select(sel - 1, true); $('#next').onclick = () => select(sel + 1, true);
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') { select(sel + 1, true); e.preventDefault(); } if (e.key === 'ArrowLeft') { select(sel - 1, true); e.preventDefault(); }
+  });
+  const h = (location.hash || '').slice(1).split('/');
+  setTab(D[h[0]] ? h[0] : 'base', h[1]);
+  window.GALLERY = { tab: setTab, select: i => select(i, false), find: id => cur().byId[id], count: () => cur().list.length, render };
+  window.READY = true;
+})();
 """
 
 

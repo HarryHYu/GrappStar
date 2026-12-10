@@ -1,0 +1,153 @@
+<title>Clutch drum 3D</title>
+<meta name="claude:search" content="A 3D model of a self-clutching winch drum you can spin around: a fat printed screw shaft, a collar with dog teeth that screws into or out of the drum, the drum with line wound on it, a drag pad and a friction finger. Buttons run the motor backward to reel in, forward to unclutch, fire the dart and hold a tow. A mechanism explainer in 3D.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a mechanism explainer for the builder
+   IDEA a turntable model on a workbench you can spin around
+   PICTURE the drum, fat screw, collar, teeth, finger and line in 3D, animated
+   COLOUR aluminium ground, black ink, orange collar, blue line, grey printed parts
+   TYPE Geist 700 + Geist
+   LAYOUT title, then the 3D view full width; controls and the explanation below, side by side; stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#121314,#eceef0);--mute:light-dark(#5b6068,#a3a9b1);--edge:light-dark(#c9ccd1,#33373c);--org:#ff4f00;--line:light-dark(#1f6fe5,#6aa8ff);--ok:light-dark(#0f8a4b,#46d18a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0;max-width:72ch}
+.fig{position:relative;height:clamp(340px,50vw,560px);background:var(--panel);border:1px solid var(--edge);border-radius:10px;margin-top:16px;overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.tag{position:absolute;top:12px;left:12px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;color:var(--bg);background:var(--ink);z-index:2}
+.hint{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--mute);z-index:2}
+.lab{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--edge);pointer-events:none;z-index:1}
+.lab.o{color:var(--org);border-color:var(--org)}.lab.b{color:var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:16px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{font:inherit;font-weight:700;font-size:15px;min-height:48px;border-radius:8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.state{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:14px;font-size:14px}.state b{font-weight:500;color:var(--mute)}
+h2{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.spec{margin:12px 0 0;padding-left:18px;font-size:14px}.spec li{margin:3px 0}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="band">
+<h1>Clutch drum 3D</h1>
+<p class="lead">The drum on its own, roughly to scale. Drag to spin the view. Run the motor backward and the orange collar screws into the drum's teeth and reels the line in. Run it forward and the collar backs out so the drum is free for the shot.</p>
+<div class="fig" id="fig"><div class="tag" id="tag">LOADING</div><div class="hint">Drag to turn, scroll to zoom</div></div>
+<div class="row">
+<div class="card">
+<div class="btns">
+<button id="b-back">Motor backward<br><span style="font-weight:400;font-size:13px">reel in</span></button>
+<button id="b-fwd">Motor forward<br><span style="font-weight:400;font-size:13px">cocking, unclutch</span></button>
+<button id="b-fire">Fire the dart</button>
+<button id="b-tow">Tow (motor stopped)</button>
+</div>
+<label class="chk"><input type="checkbox" id="cut"> Cut the drum and collar in half</label>
+<label class="chk"><input type="checkbox" id="labs" checked> Labels</label>
+<div class="state"><b>Collar</b><span id="st-col">-</span><b>Drum</b><span id="st-drum">-</span><b>Line</b><span id="st-line">-</span></div>
+</div>
+<div class="card">
+<h2 id="h">-</h2>
+<p id="p" style="margin:0">-</p>
+<ul class="spec">
+<li>Screw shaft 24 mm thick, 2-start square thread, 16 mm lead, PPA-CF at 100 percent infill.</li>
+<li>Collar 54 mm across, 3 dog teeth 6 mm tall, moves 8 mm between in and out (half a turn).</li>
+<li>Drum core 40 mm, flanges 90 mm, holds 12 m of line. Drag pad on the right flange.</li>
+<li>Concept model to show how it works; sizes are a starting point, not final CAD.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const fig=document.getElementById('fig');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const TXT={
+back:['Motor backward: reeling in','The shaft turns. The light finger rubs on the collar so it lags, and because it sits on the screw thread it travels along the shaft into the drum until its teeth lock into the drum\'s teeth. Then the drum turns with the shaft and winds the line in.','MOTOR BACKWARD'],
+fwd:['Motor forward: unclutching','The shaft turns the other way. The lagging collar screws itself back out along the thread and its teeth leave the drum. The drum is now loose on the shaft. Every cock starts with this, so the drum is always free before a shot.','MOTOR FORWARD'],
+fire:['Fire: the line flies off','Nothing holds the drum, so the dart pulls the line and the drum spins freely to let it out. The drag pad rubbing on the flange slows it as the dart lands so the line doesn\'t overspin and tangle.','FIRING'],
+tow:['Tow: holding the pull','The collar is in the teeth. The dart pulls the line, which tries to turn the drum, and that only screws the collar further in. The motor is stopped and its worm gearbox can\'t be turned from outside, so the line holds.','TOW, MOTOR STOPPED']};
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));fig.appendChild(R.domElement);
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,1,5000);C.position.set(150,170,330);
+const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.set(10,0,0);ctl.enableDamping=true;
+S.add(new THREE.HemisphereLight(0xffffff,0x667080,.9));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(200,300,250);S.add(dl);
+R.localClippingEnabled=true;const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o));
+const grey=M(0xb9bec6),dark=M(0x3a3f46),org=M(0xff4f00),blue=M(0x1f6fe5,{roughness:.5}),steel=M(0x8e959e,{metalness:.4,roughness:.4});
+const clipMats=[];function clipM(m){const c=m.clone();clipMats.push(c);return c}
+// layout along X (shaft axis): drum x 20..60, collar travels between x -36 (out) and -28 (in)
+const shaftG=new THREE.Group();S.add(shaftG);
+const shaft=new THREE.Mesh(new THREE.CylinderGeometry(9,9,260,32),steel);shaft.rotation.z=Math.PI/2;shaft.position.x=20;shaftG.add(shaft);
+// fat 2-start square thread as two helical tubes on the shaft between x -80 and 0
+function helix(phase){const pts=[];for(let i=0;i<=240;i++){const t=i/240,x=-80+80*t,a=phase+2*Math.PI*(80/16)*t;pts.push(new THREE.Vector3(x,10.5*Math.cos(a),10.5*Math.sin(a)))}
+ return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),400,2.6,8,false),steel)}
+shaftG.add(helix(0),helix(Math.PI));
+// drive gear at the left end
+const gear=new THREE.Group();const gb=new THREE.Mesh(new THREE.CylinderGeometry(30,30,10,40),dark);gb.rotation.z=Math.PI/2;gear.add(gb);
+for(let i=0;i<24;i++){const t=new THREE.Mesh(new THREE.BoxGeometry(10,6,6),dark);const a=i/24*2*Math.PI;t.position.set(0,32*Math.cos(a),32*Math.sin(a));t.rotation.x=a;gear.add(t)}
+gear.position.x=-100;shaftG.add(gear);
+// collar
+const colG=new THREE.Group();S.add(colG);
+const col=new THREE.Mesh(new THREE.CylinderGeometry(27,27,24,48),clipM(org));col.rotation.z=Math.PI/2;colG.add(col);
+for(let i=0;i<12;i++){const r=new THREE.Mesh(new THREE.BoxGeometry(24.5,2,4),clipM(M(0xc93e00)));const a=i/12*2*Math.PI;r.position.set(0,27*Math.cos(a),27*Math.sin(a));r.rotation.x=a;colG.add(r)}
+for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.BoxGeometry(6,10,14),clipM(org));const a=i/3*2*Math.PI;t.position.set(15,20*Math.cos(a),20*Math.sin(a));t.rotation.x=a;colG.add(t)}
+// drum (free on the shaft)
+const drumG=new THREE.Group();drumG.position.x=40;S.add(drumG);
+const core=new THREE.Mesh(new THREE.CylinderGeometry(20,20,40,48),clipM(grey));core.rotation.z=Math.PI/2;drumG.add(core);
+for(const s of[-1,1]){const f=new THREE.Mesh(new THREE.CylinderGeometry(45,45,4,64),clipM(grey));f.rotation.z=Math.PI/2;f.position.x=s*22;drumG.add(f)}
+for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.BoxGeometry(6,10,14),clipM(grey));const a=(i/3+1/6)*2*Math.PI;t.position.set(-27,20*Math.cos(a),20*Math.sin(a));t.rotation.x=a;drumG.add(t)}
+// line pack with stripes so the spin shows
+const cv=document.createElement('canvas');cv.width=64;cv.height=256;const g2=cv.getContext('2d');g2.fillStyle='#7fb0f3';g2.fillRect(0,0,64,256);g2.fillStyle='#1f6fe5';for(let y=0;y<256;y+=32)g2.fillRect(0,y,64,10);
+const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+let packR=34;const pack=new THREE.Mesh(new THREE.CylinderGeometry(1,1,38,48),clipM(new THREE.MeshStandardMaterial({map:tex,roughness:.6})));pack.rotation.z=Math.PI/2;drumG.add(pack);
+// fixed parts: bearing blocks, base, drag pad, finger
+const base=new THREE.Mesh(new THREE.BoxGeometry(300,8,110),M(0xd1d5da));base.position.set(10,-78,0);S.add(base);
+for(const x of[-120,130]){const b=new THREE.Mesh(new THREE.BoxGeometry(14,70,40),grey);b.position.set(x,-40,0);S.add(b)}
+const pad=new THREE.Mesh(new THREE.BoxGeometry(10,12,20),dark);pad.position.set(64,48,0);S.add(pad);
+const padArm=new THREE.Mesh(new THREE.BoxGeometry(6,70,10),grey);padArm.position.set(70,10,-30);S.add(padArm);
+const fingerG=new THREE.Group();S.add(fingerG);
+const post=new THREE.Mesh(new THREE.BoxGeometry(12,40,12),grey);post.position.set(-7,-55,-36);fingerG.add(post);
+const leaf=new THREE.Mesh(new THREE.BoxGeometry(8,52,3),dark);leaf.position.set(-7,-12,-29);fingerG.add(leaf);
+// free line: from the top tangent of the pack toward the dart (+x far away, up)
+const lineMat=new THREE.MeshStandardMaterial({color:0x1f6fe5});let lineMesh=null;
+function setLine(){if(lineMesh){S.remove(lineMesh);lineMesh.geometry.dispose()}
+ const a=new THREE.Vector3(40,packR,0),b=new THREE.Vector3(420,packR+60,0);
+ lineMesh=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(a,b),1,1.4,6,false),lineMat);S.add(lineMesh)}
+// labels
+const labs=[['Fat screw shaft (2-start thread)',()=>new THREE.Vector3(-60,-30,25),''],['Screw collar',()=>new THREE.Vector3(colG.position.x-4,46,10),'o'],['Dog teeth (collar and drum)',()=>new THREE.Vector3(12,-34,30),'o'],['Drum (free on the shaft)',()=>new THREE.Vector3(40,-58,30),''],['Line to the dart',()=>new THREE.Vector3(250,packR+38,0),'b'],['Drag pad',()=>new THREE.Vector3(64,64,0),''],['Light finger (makes the collar lag)',()=>new THREE.Vector3(-7,-40,-40),''],['Drive gear (from the motor)',()=>new THREE.Vector3(-100,46,0),'']].map(([t,f,c])=>{const d=document.createElement('div');d.className='lab '+c;d.textContent=t;fig.appendChild(d);return{d,f}});
+// state
+const X_IN=-3,X_OUT=-11,LEAD=16;let mode='back',cx=X_OUT,shA=0,colA=0,drA=0,drV=0,lineOut=0;
+function set(m){mode=m;if(m==='fire'){cx=X_OUT;drV=40}
+ const t=TXT[m];document.getElementById('h').textContent=t[0];document.getElementById('p').textContent=t[1];document.getElementById('tag').textContent=t[2];
+ ['back','fwd','fire','tow'].forEach(k=>document.getElementById('b-'+k).classList.toggle('on',k===m))}
+['back','fwd','fire','tow'].forEach(k=>document.getElementById('b-'+k).onclick=()=>set(k));
+document.getElementById('cut').onchange=e=>{clipMats.forEach(m=>{m.clippingPlanes=e.target.checked?[clip]:[];m.side=e.target.checked?THREE.DoubleSide:THREE.FrontSide;m.needsUpdate=true})};
+document.getElementById('labs').onchange=e=>labs.forEach(l=>l.d.hidden=!e.target.checked);
+function size(){const w=fig.clientWidth,h=fig.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(fig);size();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
+function status(){const eng=cx>=X_IN-.2;document.getElementById('st-col').textContent=eng?(mode==='tow'?'pushed hard into the drum teeth':'locked into the drum teeth'):(cx<=X_OUT+.2?'backed out, clear of the drum':'screwing along the thread');
+ document.getElementById('st-drum').textContent=mode==='fire'?'spinning free':(eng&&mode==='back'?'turned by the motor':(mode==='tow'?'held by the stopped motor':'free, not driven'));
+ document.getElementById('st-line').textContent=mode==='fire'?'flying out':(eng&&mode==='back'?'coming in':(mode==='tow'?'pulled tight, held':'still'))}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const w=reduce?0:2.2;
+ if(mode==='back'){shA-=w*dt;if(cx<X_IN){cx=Math.min(X_IN,cx+LEAD*w*dt/(2*Math.PI))}else{colA-=w*dt;drA-=w*dt;lineOut=Math.max(-1,lineOut-dt*.2)}}
+ if(mode==='fwd'){shA+=w*dt;if(cx>X_OUT){cx=Math.max(X_OUT,cx-LEAD*w*dt/(2*Math.PI))}else colA+=w*dt}
+ if(mode==='fire'){drA+=drV*dt;drV=Math.max(0,drV-dt*8)}
+ if(mode==='tow'){cx=X_IN}
+ shaftG.rotation.x=shA;colG.position.x=cx;colG.rotation.x=colA;drumG.rotation.x=drA;tex.offset.y=-drA/(2*Math.PI);
+ pack.scale.set(packR,1,packR);
+ if(reduce){cx=(mode==='back'||mode==='tow')?X_IN:X_OUT}
+ ctl.update();R.render(S,C);
+ const w2=fig.clientWidth,h2=fig.clientHeight;labs.forEach(l=>{const v=l.f().project(C);l.d.style.left=((v.x+1)/2*w2)+'px';l.d.style.top=((1-v.y)/2*h2)+'px';l.d.style.visibility=v.z<1?'visible':'hidden'});
+ status();requestAnimationFrame(frame)}
+setLine();set('back');requestAnimationFrame(frame);
+}
+</script>

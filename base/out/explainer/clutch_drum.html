@@ -1,0 +1,171 @@
+<title>Self-clutching drum</title>
+<meta name="claude:search" content="An animated cutaway of a winch drum that clutches itself: a collar on a screw thread slides into the drum's teeth when the motor runs one way and backs out when it runs the other. Buttons switch the motor direction, fire the dart and hold a tow, and a panel explains each step. A mechanism explainer, like an engineering cutaway drawing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a mechanism explainer for the builder
+   IDEA an engineering cutaway drawing that moves
+   PICTURE the shaft, screw collar, drum, line and drag pad in side section, animated
+   COLOUR aluminium ground, black ink, orange for the moving collar, blue for the line
+   TYPE Geist 700 + Geist
+   LAYOUT title, then the drawing full width; controls and the explanation side by side below; stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#121314,#eceef0);--mute:light-dark(#5b6068,#a3a9b1);--edge:light-dark(#c9ccd1,#33373c);--steel:light-dark(#9aa1aa,#6c737c);--steel2:light-dark(#c3c8ce,#4b5158);--drum:light-dark(#d8dbe0,#3a3f45);--org:#ff4f00;--line:light-dark(#1f6fe5,#6aa8ff);--ok:light-dark(#0f8a4b,#46d18a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0;max-width:70ch}
+.fig{position:relative;height:clamp(300px,42vw,460px);background:var(--panel);border:1px solid var(--edge);border-radius:10px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;top:12px;left:12px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;color:#fff;background:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:16px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{font:inherit;font-weight:700;font-size:15px;min-height:48px;border-radius:8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.state{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:14px;font-size:14px}
+.state b{font-weight:500;color:var(--mute)}
+h2{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.why{margin:14px 0 0;padding-left:18px;color:var(--ink)}
+.why li{margin:4px 0}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tag{transition:none}}
+</style>
+
+<div class="band">
+<h1>Self-clutching drum</h1>
+<p class="lead">A normal winch drum with the line wound on it. A collar on a screw thread slides into the drum's teeth when the motor runs backward, and backs out when it runs forward. No extra motor, no pop-out parts.</p>
+<div class="fig" id="fig"><svg id="s" role="img" aria-label="Cutaway of the shaft, screw collar, drum and line"></svg><div class="tag" id="tag">MOTOR BACKWARD</div></div>
+<div class="row">
+<div class="card">
+<div class="btns">
+<button id="b-back">Motor backward<br><span style="font-weight:400;font-size:13px">reel in</span></button>
+<button id="b-fwd">Motor forward<br><span style="font-weight:400;font-size:13px">cocking</span></button>
+<button id="b-fire">Fire the dart</button>
+<button id="b-tow">Tow (motor stopped)</button>
+</div>
+<div class="state">
+<b>Collar</b><span id="st-col">engaged in the drum teeth</span>
+<b>Drum</b><span id="st-drum">turned by the motor</span>
+<b>Line</b><span id="st-line">coming in</span>
+</div>
+</div>
+<div class="card">
+<h2 id="h">Motor backward: reeling in</h2>
+<p id="p" style="margin:0">The shaft turns. The collar sits on a screw thread and a light finger rubs on it, so it lags behind the shaft and screws itself along the thread toward the drum until its teeth drop into the drum's teeth. Now the drum turns with the shaft and winds the line in.</p>
+<ul class="why">
+<li>The finger only rubs lightly. It just makes the collar lag so the thread can move it.</li>
+<li>Pulling on the line pushes the collar further in, never out, so a tow can't unclutch it.</li>
+<li>The drum's own small drag pad stops it overspinning and tangling after a shot.</li>
+</ul>
+<p class="note">Concept drawing, not to scale. The real one is printed in PPA-CF and driven by flat spur gears from the wiper motor.</p>
+</div>
+</div>
+</div>
+
+<script>
+{
+const s=document.getElementById('s'),fig=document.getElementById('fig');
+const TXT={
+back:['Motor backward: reeling in','The shaft turns. The collar sits on a screw thread and a light finger rubs on it, so it lags behind the shaft and screws itself along the thread toward the drum until its teeth drop into the drum\'s teeth. Now the drum turns with the shaft and winds the line in.','MOTOR BACKWARD','engaged in the drum teeth','turned by the motor','coming in'],
+fwd:['Motor forward: cocking','The shaft turns the other way, so the lagging collar screws itself back along the thread, away from the drum, and its teeth pull out. The drum is now free on the shaft. This happens at the start of every cock, so the drum is always free before a shot.','MOTOR FORWARD','backed out, clear of the drum','free, not driven','still'],
+fire:['Fire: the line flies off','The collar is backed out, so nothing holds the drum. The dart pulls the line and the drum spins freely to let it out, like a fishing reel with the bail open. The small drag pad on the rim slows the drum as the dart lands so the line doesn\'t overspin and tangle.','FIRING','backed out, clear of the drum','spinning free','flying out'],
+tow:['Tow: holding the pull','After reeling in, the collar is in the drum teeth. The dart pulls on the line, which tries to turn the drum backward, and that only drives the collar further into the teeth. The motor is stopped and its worm gearbox can\'t be turned from outside, so the line holds.','TOW, MOTOR STOPPED','pushed hard into the teeth','held by the stopped motor','pulled tight, held']};
+let mode='back',col=0,shaft=0,drum=0,drumV=0,lineDx=0,last=performance.now();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function set(m){
+  mode=m;if(m==='fire'){if(col<.9)col=1;drumV=34}
+  const t=TXT[m];document.getElementById('h').textContent=t[0];document.getElementById('p').textContent=t[1];
+  document.getElementById('tag').textContent=t[2];document.getElementById('st-col').textContent=t[3];
+  document.getElementById('st-drum').textContent=t[4];document.getElementById('st-line').textContent=t[5];
+  ['back','fwd','fire','tow'].forEach(k=>document.getElementById('b-'+k).classList.toggle('on',k===m));
+  if(reduce){col=(m==='back'||m==='tow')?0:1;draw()}
+}
+['back','fwd','fire','tow'].forEach(k=>document.getElementById('b-'+k).onclick=()=>set(k));
+function stripes(x,w,cy,r,ang,n,colr){
+  let o='';for(let i=0;i<n;i++){const a=ang+i*2*Math.PI/n;if(Math.cos(a)<0)continue;const y=cy+r*Math.sin(a);o+=`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="${colr}" stroke-width="2"/>`}return o}
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;const k=Math.min(W/980,H/440);const ox=(W-980*k)/2,oy=(H-440*k)/2;
+  const X=v=>ox+v*k,Y=v=>oy+v*k;
+  const steel=css('--steel'),steel2=css('--steel2'),dr=css('--drum'),ink=css('--ink'),org=css('--org'),ln=css('--line'),mute=css('--mute'),ok=css('--ok'),edge=css('--edge');
+  const cy=240,shR=16;
+  const drumX=470,drumW=200,drumR=86,flR=110;
+  const cX0=386,cX=cX0-col*70,cW=70,cR=40;
+  let g='';
+  // shaft
+  g+=`<rect x="${X(60)}" y="${Y(cy-shR)}" width="${980*k-120*k}" height="${2*shR*k}" fill="${steel}" rx="${3*k}"/>`;
+  g+=stripes(X(60),860*k,Y(cy),shR*k,shaft,6,steel2);
+  // thread on the shaft
+  for(let i=0;i<24;i++){const x=200+i*9;g+=`<line x1="${X(x)}" y1="${Y(cy-shR)}" x2="${X(x+9)}" y2="${Y(cy+shR)}" stroke="${ink}" stroke-opacity=".45" stroke-width="${1.5}"/>`}
+  // bearings / frame
+  g+=`<rect x="${X(80)}" y="${Y(cy+shR)}" width="${30*k}" height="${(440-cy-shR-30)*k}" fill="${edge}"/><rect x="${X(870)}" y="${Y(cy+shR)}" width="${30*k}" height="${(440-cy-shR-30)*k}" fill="${edge}"/>`;
+  g+=`<rect x="${X(40)}" y="${Y(410)}" width="${900*k}" height="${12*k}" fill="${edge}"/>`;
+  // motor
+  g+=`<rect x="${X(10)}" y="${Y(cy-42)}" width="${60*k}" height="${84*k}" rx="${6*k}" fill="${ink}"/>`;
+  // drum: flanges and barrel
+  g+=`<rect x="${X(drumX)}" y="${Y(cy-flR)}" width="${14*k}" height="${2*flR*k}" fill="${steel}" rx="${3*k}"/>`;
+  g+=`<rect x="${X(drumX+drumW-14)}" y="${Y(cy-flR)}" width="${14*k}" height="${2*flR*k}" fill="${steel}" rx="${3*k}"/>`;
+  g+=`<rect x="${X(drumX+14)}" y="${Y(cy-drumR)}" width="${(drumW-28)*k}" height="${2*drumR*k}" fill="${dr}"/>`;
+  // wound line layers
+  for(let j=0;j<5;j++){const rr=drumR-2-j*0;g+=''}
+  const pack=drumR+10;
+  g+=`<rect x="${X(drumX+14)}" y="${Y(cy-pack)}" width="${(drumW-28)*k}" height="${(pack-drumR)*k}" fill="${ln}" opacity=".35"/><rect x="${X(drumX+14)}" y="${Y(cy+drumR)}" width="${(drumW-28)*k}" height="${(pack-drumR)*k}" fill="${ln}" opacity=".35"/>`;
+  g+=stripes(X(drumX+14),(drumW-28)*k,Y(cy),pack*k,drum,10,ln);
+  // dog teeth on the drum's left face
+  for(let i=0;i<3;i++){const y=cy-30+i*24;g+=`<rect x="${X(drumX-12)}" y="${Y(y)}" width="${12*k}" height="${12*k}" fill="${steel}"/>`}
+  // collar on the thread
+  g+=`<rect x="${X(cX)}" y="${Y(cy-cR)}" width="${cW*k}" height="${2*cR*k}" rx="${5*k}" fill="${org}"/>`;
+  g+=stripes(X(cX),cW*k,Y(cy),cR*k,shaft-(mode==='back'?.0:0),6,'#ffffff');
+  for(let i=0;i<3;i++){const y=cy-18+i*24;g+=`<rect x="${X(cX+cW)}" y="${Y(y)}" width="${12*k}" height="${12*k}" fill="${org}"/>`}
+  // light drag finger on the collar
+  g+=`<path d="M${X(cX0-40)} ${Y(90)} L${X(cX0-40)} ${Y(140)} Q${X(cX0-10)} ${Y(170)} ${X(cX+cW/2)} ${Y(cy-cR)}" fill="none" stroke="${ink}" stroke-width="${3}"/>`;
+  g+=`<rect x="${X(cX0-60)} " y="${Y(78)}" width="${40*k}" height="${14*k}" fill="${edge}"/>`;
+  // drag pad on the drum rim
+  g+=`<rect x="${X(drumX+drumW+4)}" y="${Y(cy-flR-4)}" width="${26*k}" height="${18*k}" fill="${ink}" rx="${3*k}"/>`;
+  // line to the dart
+  const tx=drumX+drumW/2,ty=cy-pack;const ex=980,ey=40;
+  const off=((lineDx%40)+40)%40;
+  g+=`<line x1="${X(tx)}" y1="${Y(ty)}" x2="${X(ex)}" y2="${Y(ey)}" stroke="${ln}" stroke-width="${3}" stroke-dasharray="14 6" stroke-dashoffset="${-off*k}"/>`;
+  // arrows
+  const ar=(x1,y1,x2,y2,c)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${c}" stroke-width="4" marker-end="url(#ah)"/>`;
+  let arrows='';
+  if(mode==='back'&&col<.05)arrows+=ar(860,20,790,60,ln);
+  if(mode==='fire')arrows+=ar(790,60,880,10,ln);
+  if(mode==='tow')arrows+=ar(820,48,900,6,ok);
+  if(mode==='back'&&col>.02)arrows+=ar(cX+cW+30,cy+cR+28,cX+cW+70,cy+cR+28,org);
+  if(mode==='fwd'&&col<.98)arrows+=ar(cX-10,cy+cR+28,cX-50,cy+cR+28,org);
+  // labels (fixed 14px)
+  const L=(x,y,t,a='start',c=ink,w=500)=>`<text x="${X(x)}" y="${Y(y)}" text-anchor="${a}" font-size="14" font-weight="${w}" fill="${c}">${t}</text>`;
+  let lab='';
+  lab+=L(40,cy+64,'motor','middle',ink,700);
+  lab+=L(cX+cW/2,cy+cR+56,'screw collar','middle',org,700);
+  lab+=L(cX0-60,70,'light drag finger','start',mute);
+  lab+=L(255,cy-shR-10,'screw thread','middle',mute);
+  lab+=L(drumX+drumW/2,cy+flR+28,'drum (free on the shaft)','middle',ink,700);
+  lab+=L(drumX-6,cy-flR+8,'drum teeth','end',mute);
+  lab+=L(drumX+drumW+34,cy-flR-12,'drag pad','start',mute);
+  lab+=L(960,62,'to the dart','end',ln,700);
+  lab+=L(120,cy-shR-10,'shaft','middle',mute);
+  const eng=col<.08;
+  lab+=L(300,cy+cR+86,eng?'TEETH ENGAGED':'TEETH APART','middle',eng?ok:mute,700);
+  s.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs><g style="paint-order:stroke">${g}${arrows}</g><g style="paint-order:stroke;stroke:${css('--panel')};stroke-width:4px">${lab}</g>`;
+}
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(mode==='back'){col=Math.max(0,col-dt*.9);shaft-=dt*3;if(col<.02){drum-=dt*3;lineDx-=dt*60}}
+  if(mode==='fwd'){col=Math.min(1,col+dt*.9);shaft+=dt*3}
+  if(mode==='fire'){drum+=dt*drumV;lineDx+=dt*drumV*12;drumV=Math.max(0,drumV-dt*9)}
+  if(mode==='tow'){col=Math.max(0,col-dt*2)}
+  draw();requestAnimationFrame(tick);
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+set('back');col=1;
+if(!reduce)requestAnimationFrame(tick);else draw();
+}
+</script>

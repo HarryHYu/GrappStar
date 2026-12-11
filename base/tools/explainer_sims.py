@@ -6,7 +6,7 @@
 Every page shows only its mechanism's parts (meshes from the D51 Assembly, the rest left out or ghosted faint), posed
 by the real kinematics: Assembly.values(S) runs every subsystem kin() (drum, frame, launch, winch), the cock and
 the shot use the launch release table (the real tooth contact between the big gear and the rack) through the
-launch_gear_deg / launch_travel state keys, the D52 winch collar and drum through the clutch / drum_deg keys, and the
+launch_gear_deg / launch_travel state keys, the D52 winch collar and drum through the clutch / winch_deg keys, and the
 line comes from winch.line_head and Assembly.line. Labels
 follow the parts, arrows show which way each moving part turns or slides (taken from the joint tracks), and each page
 has play / pause, speed, MOTOR FORWARD / MOTOR BACKWARD, a slider and a plain-language box that follows the step.
@@ -103,7 +103,7 @@ class Kin:
                  launch_travel=float(tr), clutch=float(clutch), line_out_m=0.0, dart_flight=0.0, dart_return=0.0,
                  anchored=0, fired=0, aim_deg=self.pitch, cock=tr / self.stroke, phase="explainer")
         if drum is not None:
-            S["drum_deg"] = float(drum)
+            S["winch_deg"] = float(drum)
         S.update(kw)
         return S
 

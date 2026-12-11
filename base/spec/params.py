@@ -602,7 +602,7 @@ if BUILD == "D51":
 
     class _Winch:
         """D52 mechanism state for the timeline: wiper w, sleeve s (w - s in 0..play), clutch c (1 in, 0 out), the drum's
-        own angle d (deg from its wiper-0 pose, winch.kin drum_deg), line out (m). The collar sits at rotor_ratio x w -
+        own angle d (deg from its wiper-0 pose, winch.kin winch_deg), line out (m). The collar sits at rotor_ratio x w -
         (1 - c) x clutch_deg x rotor_ratio (it lags the shaft by what screws it along)."""
 
         def __init__(self, w=0.0):
@@ -630,7 +630,7 @@ if BUILD == "D51":
 
         def st(self, **kw):
             return dict(wiper_deg=round(self.w, 4), sleeve_deg=round(self.s, 4), clutch=round(self.c, 4),
-                        drum_deg=round(self.d, 3), **kw)
+                        winch_deg=round(self.d, 3), **kw)
 
     def _lpd(lo):
         return _RT * 2.0 * math.pi * _rpk(lo) / 360.0          # line per backward wiper deg (mm)
@@ -709,7 +709,7 @@ if BUILD == "D51":
     _M.d += _wind_deg(4.6, 0.0) % 360.0                 # (the CAD timeline turns the drum by the payout mod 360: the
     _M.lo = 4.6                                          # drum is round except its dogs, which are clear of the collar)
     _FLIGHT = ("flight", 1.5, "Dart in flight; the free drum pays out (the drag pad on its rim, about 0.5 N of line drag).",
-               dict(dart_flight=1.0, line_out_m=4.6, fired=1, drum_deg=round(_M.d, 3), dir=0.0))
+               dict(dart_flight=1.0, line_out_m=4.6, fired=1, winch_deg=round(_M.d, 3), dir=0.0))
     _TB = []
     for (nm_, tt_, lo1, txt, extra) in (
             ("tow", 6.0, 1.6, "Wiper BACKWARD: the drum winds: the rover winches toward the anchored dart; the worm holds "
@@ -726,14 +726,14 @@ if BUILD == "D51":
         _M.lo = lo1
         _TB.append((nm_, tt_, txt, _M.st(line_out_m=lo1, dir=-1.0, **extra)))
     _WF = _M.w
-    # S keys (D51, D52): wiper_deg (main shaft, coupler, bus gear), sleeve_deg (wiper - the hex ring play, 0..39.5),
+    # S keys (D51, D52): wiper_deg (main shaft, coupler, bus gear), sleeve_deg (wiper - the hex ring play, 0..36),
     # cock (0..1; in the fire_* phases the fire-branch progress, launch.kin), fired, clutch (winch collar: 1 in the dogs,
-    # 0 out), drum_deg (the drum's own angle), line_out_m, dart_flight, dart_return, anchored, aim_deg (fixed 34),
+    # 0 out), winch_deg (the winch drum's own angle; not drum_deg, the old selector drum key), line_out_m, dart_flight, dart_return, anchored, aim_deg (fixed 34),
     # slack_mm (line slack between the drum and the yoke post during a cock step; launch.line_path hangs it).
     TIMELINE = [
         ("load", 2.0, "Dart seated on the carriage (SW_SEATED), carriage home (SW_HOME), rail fixed at 34 deg, line taut, "
                       "the winch collar in the drum's dogs.",
-         dict(wiper_deg=0.0, sleeve_deg=0.0, cock=0.0, fired=0, clutch=1.0, drum_deg=0.0, line_out_m=0.0, dart_flight=0.0,
+         dict(wiper_deg=0.0, sleeve_deg=0.0, cock=0.0, fired=0, clutch=1.0, winch_deg=0.0, line_out_m=0.0, dart_flight=0.0,
               dart_return=0.0, anchored=0, aim_deg=D51["pitch_deg"], dir=1.0, slack_mm=0.0)),
     ] + _COCK1 + _FIREP + [_FLIGHT,
                            ("anchor", 4.0, "The dart plants its foot and screws its two drills into the ground.",

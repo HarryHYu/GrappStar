@@ -14,10 +14,10 @@ D52 (base/spec/D51.md v3.0, DECISIONS D52): the spincast reel is replaced by a p
 - The DRIVE: plain spur gears m2.5, parallel axes: the coupler's bus gear 30T -> idler 76T -> drum gear 16T: the drum
   turns 1.875 x the wiper, in the wiper's sense (backward winds).
 - NO SLACK AT THE SHOT: the launch sleeve's hex ring has PLAY_DEG of lost motion on the shaft hex (launch.py), so every
-  forward run first turns the shaft PLAY_DEG with the big gear standing (the collar screws fully out in 29.3), and the
-  fire is two-staged: forward to the full-draw plateau, a last take-up there, then forward through the lost motion and
-  the rest of the plateau to the release: the line is taut through the pusher hole when the dart goes, and the free drum
-  spins up with it (no snatch).
+  forward run first turns the shaft up to PLAY_DEG with the big gear standing (the collar screws fully out in 29.3), and
+  the fire is three stages: forward to the full-draw plateau, a last take-up there, then forward through the lost motion
+  and the rest of the plateau to the release: the line is taut through the pusher hole when the dart goes, and the free
+  drum spins up with it (no snatch).
 Also here: the D51 end block (deck feet, the sleeve end bushing, the pad that fixes the rail), the drive bracket (deck
 foot, the idler axle, the SW_INDEX block bosses), the Jetson Orin Nano tray on the deck front, drop(P) (the D50 parts
 D51 leaves out) and the whole D51 build order.
@@ -722,7 +722,7 @@ ENGAGE_FROM = (TRAVEL - ENGAGE) / TRAVEL            # clutch value where the dog
 
 def kin(P, S):
     """S keys: wiper_deg (else cad-drum's main shaft), clutch (1 = the collar in the drum's dogs, 0 = out at the mid
-    cheek; default 1), drum_deg (the free drum's own angle; default: it stays with the collar). The collar always sits
+    cheek; default 1), winch_deg (the free drum's own angle; default: it stays with the collar). The collar always sits
     on the helix: collar = shaft + 360 x slide / LEAD (it lags the shaft by exactly what screws it along). Once the dog
     tips overlap (clutch above ENGAGE_FROM) the drum sits in the collar's dog gaps (the chamfered tips find them)."""
     ph = phases(P)
@@ -736,8 +736,8 @@ def kin(P, S):
     cl = float(np.clip(_f(S, "clutch", 1.0), 0.0, 1.0))
     slide = -(1.0 - cl) * TRAVEL
     th_c = th_s + 360.0 * slide / LEAD
-    if S.get("drum_deg") is not None:
-        th_d = ph["s"] + _f(S, "drum_deg", 0.0)
+    if S.get("winch_deg") is not None:
+        th_d = ph["s"] + _f(S, "winch_deg", 0.0)
         if cl > ENGAGE_FROM - 0.02:
             p = 360.0 / DOG_N
             th_d = th_c + p * round((th_d - th_c) / p)
@@ -793,9 +793,9 @@ def audit_states(P):
         out.append(dict(phase="winch_mesh", wiper_deg=float(w), clutch=1.0))
     for c in np.linspace(0.0, 1.0, 12):                              # the collar along its thread (backward: drum still)
         w = -CLUTCH_DEG * c
-        out.append(dict(phase="winch_clutch", wiper_deg=float(w), clutch=float(c), drum_deg=0.0))
+        out.append(dict(phase="winch_clutch", wiper_deg=float(w), clutch=float(c), winch_deg=0.0))
     for d in np.arange(0.0, 60.0, 5.0):                              # collar out, drum anywhere
-        out.append(dict(phase="winch_free", wiper_deg=0.0, clutch=0.0, drum_deg=float(d)))
+        out.append(dict(phase="winch_free", wiper_deg=0.0, clutch=0.0, winch_deg=float(d)))
     for w in np.arange(0.0, 60.0, 0.5):                              # index lever over one cam period
         out.append(dict(phase="winch_index", wiper_deg=float(w), clutch=1.0))
     return out

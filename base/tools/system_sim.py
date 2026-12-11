@@ -707,7 +707,7 @@ def build(out, rebuild=False, dt=0.05, say=print):
                  line_out_m=line_out, dart_flight=0.0, dart_return=0.0, aim_deg=B.pitch,
                  launch_travel=travel, launch_gear_deg=gdeg)
         if drum is not None:
-            S["drum_deg"] = drum
+            S["winch_deg"] = drum
         return S
 
     # ---------------- gear and carriage from the wiper: sprag #1 locks on every forward degree, the backstop holds the gear

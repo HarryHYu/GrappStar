@@ -906,9 +906,9 @@
    ]
   },
   "source": {
-   "head": "04d1dba",
+   "head": "1564f4f",
    "dirty": [],
-   "built": "2026-12-11 01:52"
+   "built": "2026-12-11 03:10"
   }
  },
  "phases": [
@@ -922,7 +922,7 @@
    "name": "cock_take_up",
    "t0": 2.0,
    "t1": 33.432,
-   "text": "48 interleaved steps (D51 TIMELINE, D52 winch): wiper FORWARD about 27 deg: the first 29 deg screw the winch collar out of the drum's dogs, the sleeve's play ends at 36, then the carriage draws about -5 mm and that much line goes slack between the drum and the yoke post; then BACKWARD about 21 deg: the first 29 deg screw the collar back in, the rest winds the slack (stops at 3 N); the backstop holds the cock. Cock stop at 411 deg of drive, 233 mm drawn."
+   "text": "24 interleaved steps (D51 TIMELINE, D52 winch): wiper FORWARD about 53 deg: the first 29 deg screw the winch collar out of the drum's dogs, the sleeve's play ends at 36, then the carriage draws about 10 mm and that much line goes slack between the drum and the yoke post; then BACKWARD about 43 deg: the first 29 deg screw the collar back in, the rest winds the slack (stops at 3 N); the backstop holds the cock. Cock stop at 411 deg of drive, 233 mm drawn."
   },
   {
    "name": "fire",
@@ -982,7 +982,7 @@
    "name": "re_cock",
    "t0": 118.8765,
    "t1": 150.7,
-   "text": "The next cock with the dart seated: 48 interleaved steps (D51 TIMELINE, D52 winch): wiper FORWARD about 27 deg: the first 29 deg screw the winch collar out of the drum's dogs, the sleeve's play ends at 36, then the carriage draws about -5 mm and that much line goes slack between the drum and the yoke post; then BACKWARD about 21 deg: the first 29 deg screw the collar back in, the rest winds the slack (stops at 3 N); the backstop holds the cock. Cock stop at 411 deg of drive, 233 mm drawn."
+   "text": "The next cock with the dart seated: 24 interleaved steps (D51 TIMELINE, D52 winch): wiper FORWARD about 53 deg: the first 29 deg screw the winch collar out of the drum's dogs, the sleeve's play ends at 36, then the carriage draws about 10 mm and that much line goes slack between the drum and the yoke post; then BACKWARD about 43 deg: the first 29 deg screw the collar back in, the rest winds the slack (stops at 3 N); the backstop holds the cock. Cock stop at 411 deg of drive, 233 mm drawn."
   }
  ]
 }

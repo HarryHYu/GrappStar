@@ -5,3 +5,4 @@ __pycache__/
 runs/
 calib/*.local.json
 settings.json
+calib/images_kiyo/

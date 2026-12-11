@@ -470,9 +470,15 @@ def main(argv=None) -> int:
     sub.add_parser("learn", help="re-learn the vision thresholds on your own footage (learn --help)",
                    add_help=False)
 
+    sub.add_parser("desk", help="desktop window on the Jetson's monitor (desk --sim for the simulator)",
+                   add_help=False)
+
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv and argv[0] == "calibrate":
         return cmd_calibrate(None, argv[1:])
+    if argv and argv[0] == "desk":
+        from .desk import main as desk_main
+        return desk_main(argv[1:])
     if argv and argv[0] == "learn":
         from .learn import main as learn_main
         return learn_main(argv[1:])

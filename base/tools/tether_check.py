@@ -1,4 +1,4 @@
-"""Whole-assembly tether check: the line (launch.line_path spans, D51 path from the spincast eye) against every part
+"""Whole-assembly tether check: the line (launch.line_path spans, D51 path from the winch drum top) against every part
 over the mission timeline. A span may touch only the parts it names (pulleys, the rail-rear fork, the reel parts);
 the line model parts are skipped. python -m tools.tether_check OUT [--dt 0.5] -> OUT/tether_check.json, CLEAN / NOT CLEAN
 D51 (in line, D51g) also reports per phase: the line's angle to the reel axis where it leaves the eye, the largest bend
@@ -65,7 +65,7 @@ def main(argv=None):
     d51 = getattr(P, "BUILD", "") == "D51"
     stats = {}
     if d51:
-        import spincast as SC
+        import winch as SC
         axis = SC.N(P)["u_dir"]
     for S in states:
         spans = LA.line_path(P, S)
@@ -77,7 +77,7 @@ def main(argv=None):
             st = stats.setdefault(ph, dict(eye_dev_deg=0.0, bend_deg=0.0, bend_at="", contacts=set(), cone_deg=0.0, at={},
                                            slack_mm=0.0, sag_mm=0.0))
         if d51 and slack > 0.05:
-            # D51j cock step: the slack hangs between the eye and the yoke post (spans[1], a catenary): report its sag;
+            # D51j cock step: the slack hangs between the drum and the yoke post (spans[1], a catenary): report its sag;
             # the guided-path figures below are for the taut states (the end of every take-up)
             lp = np.asarray(spans[1][0], float)
             ch = lp[-1] - lp[0]
@@ -143,13 +143,14 @@ def main(argv=None):
                                         reel_cone_deg=round(v["cone_deg"], 1),
                                         **({"max_slack_mm": round(v["slack_mm"], 1), "max_sag_mm": round(v["sag_mm"], 1)}
                                            if v["slack_mm"] > 0 else {})) for k, v in stats.items()}
-        rep["line_note"] = ("eye_dev_deg: angle between the line leaving the eye and the reel axis (the line axis, parallel to "
-                            "the dart axis through the tail knot); max_bend_deg: largest bend between the eye and the dart "
-                            "tail; touches: parts the line touches outside the reel (the pusher hole, the cradle and the lip "
-                            "roller are on the carriage); reel_cone_deg: the line's turn at the eye from inside the reel "
-                            "(the spincast nose cone, a fixed property of the reel); max_slack_mm / max_sag_mm (D51j "
-                            "cock steps): the most line a cock step leaves slack and how far it hangs below the line "
-                            "between the eye and the yoke post (touches lists any part it meets: none)")
+        rep["line_note"] = ("eye_dev_deg: angle between the line leaving the top of the winch drum and the line axis "
+                            "(parallel to the dart axis through the tail knot; the drum's tangent point is on it at the mid "
+                            "pack radius, 4.5 mm above or below it full or empty); max_bend_deg: largest bend between the "
+                            "drum and the dart tail; touches: parts the line touches outside the drum (the pusher hole, the "
+                            "cradle and the lip roller are on the carriage); reel_cone_deg: the line's turn where it leaves "
+                            "the drum (from the pack's tangent to the line: the same angle, the exit is tangential); "
+                            "max_slack_mm / max_sag_mm (D51j cock steps): the most line a cock step leaves slack and how far "
+                            "it hangs below the line between the drum and the yoke post (touches lists any part it meets)")
     json.dump(rep, open(os.path.join(a.out, "tether_check.json"), "w"), indent=1)
     print(json.dumps(rep, indent=1))
     print("CLEAN" if not worst else "NOT CLEAN")

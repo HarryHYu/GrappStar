@@ -1301,7 +1301,7 @@ def steps_v1(P):
 
 def steps(P):
     if getattr(P, "BUILD", "") == "D51":
-        return []                                          # D51: the whole build order is in spincast.steps
+        return []                                          # D51: the whole build order is in winch.steps
     return steps_v1(P) if cfg(P)["v1"] else steps_legacy(P)
 
 

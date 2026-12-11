@@ -819,7 +819,10 @@ def sleeve_solid(P):
         z_r0 = 100.5 - n["y_flange"]
         s = s + prim.cyl(31.0, -z_r0 + 0.01, z=z_r0)
         from cad.lib import fits
-        s = s - _hex_prism(22.0 + fits.HOLE_SLIDE, z_r0 - 1.0, 0.5)     # cad-drum hex_af 22, slide fit as the old ring
+        # D52: the hex bore is the shaft hex swept over PLAY_DEG (lost motion): every forward run after a backward one
+        # turns the shaft (and the winch) PLAY_DEG before the sleeve moves, so the winch collar screws out first
+        play = float(((getattr(P, "D51", None) or {}).get("cock_steps") or {}).get("play_deg", 0.0))
+        s = s - _hex_sweep(22.0 + fits.HOLE_SLIDE, z_r0 - 1.0, 0.5, play)     # cad-drum hex_af 22, slide fit
     z_b0 = -1.0 - (12.0 if d51 else 0.0)                     # D51: the bore runs on through the hex ring
     s = s - prim.cyl(SPIGOT_BORE / 2, z_end + 1.0 - z_b0, z=z_b0)
     if d51:
@@ -834,6 +837,19 @@ def sleeve_solid(P):
         lug = prim.box(15.0, 21.0, -3.0, 3.0, -3.0, 0.01)
         s = s + prim.place(lug, tf.Rz(60 + 120 * k))
     return s
+
+
+def _hex_sweep(af, z0, z1, play):
+    """Hex bore swept over 0..play deg about z (the sleeve sees the shaft hex at rel = wiper - sleeve in 0..play)."""
+    if play <= 0.0:
+        return _hex_prism(af, z0, z1)
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    r = af / math.sqrt(3.0)
+    polys = []
+    for a in np.linspace(0.0, play, int(math.ceil(play)) + 1):
+        polys.append(Polygon([(r * math.cos(math.radians(60 * k + a)), r * math.sin(math.radians(60 * k + a))) for k in range(6)]))
+    return prim.extrude(prim.shapely_cs(unary_union(polys).simplify(0.002)), z1 - z0, z=z0)
 
 
 def _hex_prism(af, z0, z1):
@@ -1120,7 +1136,7 @@ def parts(P):
                  mid="shoe track, cheeks on the sleeve, big gear pin bosses, lever seats, SW_GAP bracket pilots",
                  front="shoe track end, spring anchor posts with straps, muzzle tie")
     if _d51(P):
-        notes.update(rear="shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the spincast frame "
+        notes.update(rear="shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the winch frame "
                           "flange; no tether pulley: the line runs straight from the reel eye on the axis)",
                      mid="shoe track, cheeks on the sleeve, big gear stub bosses (slot right, D hole left), lever seats, "
                          "strut pilots (the old aim lug holes)")
@@ -1541,7 +1557,7 @@ def _lower_progress(S):
     return (min(1.0, max(0.0, (a0 - a) / max(1e-6, a0 - 6.0))), a0)
 
 
-POST_FIRE_D51 = ("flight", "anchor", "tow", "release", "reel_in", "approach")
+POST_FIRE_D51 = ("flight", "anchor", "tow_clutch", "tow", "release", "reel_in", "approach")
 
 
 def _kin_d51(P, S):
@@ -1566,7 +1582,7 @@ def _kin_d51(P, S):
     if S.get("launch_travel") is not None or S.get("launch_gear_deg") is not None:
         travel = _f(S, "launch_travel", travel)
         gdeg = _f(S, "launch_gear_deg", gear_angle_for_travel(P, travel))
-    elif phase == "fire":
+    elif str(phase).startswith("fire"):                # D52: the fire in three stages (fire_arm .. fire)
         th_r = rt["theta_release"]
         th_pk = gear_angle_for_travel(P, n["stroke"])
         if cock >= cf / 2:
@@ -1583,7 +1599,7 @@ def _kin_d51(P, S):
             gdeg = th_r - 12.0 * f
     elif phase in POST_FIRE_D51:
         gdeg, travel = -360.0, 0.0
-    elif phase == "re_cock":
+    elif str(phase).startswith("re_"):                 # the re-cock steps (one big gear turn later)
         gdeg = -360.0 + gear_angle_for_travel(P, travel)
     elif bool(_f(S, "fired", 0.0)):
         gdeg, travel = (gear_release_angle(P), travel) if travel > 0.0 else (-360.0, 0.0)
@@ -1876,7 +1892,7 @@ def checks(P, asm):
 def grounded(P):
     """The aim housing stands on the deck; everything else must connect to it (or to other subsystems' grounded
     parts) through contacts: rail cheeks on the sleeve, sleeve in the housing bushing, conrod to the crank.
-    D51: the end block (spincast module) is the ground; the launcher has none of its own."""
+    D51: the end block (winch module) is the ground; the launcher has none of its own."""
     return [] if _d51(P) else ["launch_aim_housing"]
 
 
@@ -1891,7 +1907,7 @@ def MZ_PART_NAMES(P):
 def steps(P):
     """Assembly steps for the launcher and aim train (plain language, hardware per step)."""
     if _d51(P):
-        return []                                          # D51: the whole build order is in spincast.steps
+        return []                                          # D51: the whole build order is in winch.steps
     n = L(P)
     sw = [f"launch_spring_{sd}_{i}" for sd in "lr" for i in range(N_SEG)]
     out = [
@@ -2142,11 +2158,12 @@ def _arc(c, r, a0, a1, step=8.0):
 
 
 def _line_path_d51(P, S):
-    """D51 tether (D51g, in line), WORLD frame spans: inside the spincast reel (spincast.line_head: pack -> rotor ->
-    eye) -> STRAIGHT from the eye along the line axis (parallel to the dart axis through the tail knot) to the pusher
-    hole -> the dart tail (over the lip roller, in its groove at y 0, only when the dart is ahead of the carriage and
-    below the axis: flight landing, tow, reel-in, the start of the approach)."""
-    import spincast as SC
+    """D51 tether (D52 winch drum), WORLD frame spans: the line leaves the TOP of the drum tangentially on the line
+    axis (winch.line_head: the tangent point at the pack radius) -> STRAIGHT along the line axis (parallel to the dart
+    axis through the tail knot) through the yoke post hole to the pusher hole -> the dart tail (over the lip roller, in
+    its groove at y 0, only when the dart is ahead of the carriage and below the axis: flight landing, tow, reel-in, the
+    start of the approach)."""
+    import winch as SC
     n = L(P)
     v = kin(P, S)
     pitch, travel = v["launch_rail"], v["launch_carriage"]
@@ -2170,13 +2187,13 @@ def _line_path_d51(P, S):
             allowed_tip.add("launch_muzzle_roller")
     tip.append(tuple(tail))
     slack = float(S.get("slack_mm", 0.0) or 0.0)
-    if slack > 0.05:                   # D51j: the line a cock step leaves slack hangs between the eye and the yoke post
+    if slack > 0.05:                   # D51j: the line a cock step leaves slack hangs between the drum and the yoke post
         post = (n["u_c_home"] - travel + U_PEG_M - 8.0, g["y_line"], g["w_line"])      # the post's rear face (local u -12)
         ew, pw = tf.apply(W, np.array([eye, post]))
-        spans += [(np.array(sag_points(ew, pw, slack)), {"spincast_cover"}),
-                  (tf.apply(W, np.array([post, pusher])), {"spincast_cover"})]
+        spans += [(np.array(sag_points(ew, pw, slack)), {"winch_drum", "winch_line_pack"}),
+                  (tf.apply(W, np.array([post, pusher])), {"winch_drum"})]
     else:
-        spans += [(tf.apply(W, np.array([eye, pusher])), {"spincast_cover"})]
+        spans += [(tf.apply(W, np.array([eye, pusher])), {"winch_drum", "winch_line_pack"})]
     spans += [(tf.apply(W, np.array(tip)), allowed_tip)]
     return spans
 

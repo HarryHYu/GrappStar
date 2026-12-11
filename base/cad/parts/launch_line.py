@@ -36,8 +36,8 @@ def geom(n):
     w_line = n["w_dart"] - 0.4                       # tail hole centre height (dart rests 0.4 low on the cradle)
     u_t = n["u_track0"] - 22.6                        # top / bottom pulley u (behind the cocked SW_SEATED body)
     if n.get("d51"):
-        # D51 (D51g, in line): the spincast reel sits ON the dart axis behind the rail's rear end; the line leaves its
-        # eye straight along the axis to the pusher. No rail-rear pulley.
+        # D51 (D51g, in line; D52 winch drum): the line leaves the top of the drum behind the rail's rear end, on the
+        # line axis, straight to the pusher. No rail-rear pulley. "eye" is the drum's tangent point (mid pack radius).
         # the reel axis is the LINE's own axis: parallel to the dart axis through the tail knot (the v35 tie holes sit
         # 3.5 left and 2.4 low of the dart centre line), so eye, pusher hole and knot are collinear in every carriage
         # position
@@ -48,9 +48,10 @@ def geom(n):
     return dict(w_line=w_line, y_line=0.0, top=top, p_top_front=(u_t, 0.0, w_line))
 
 
-D51_EYE_DU = 26.7            # D51: the spincast eye this far behind the rail rear end (the cocked yoke reaches 24.0)
+D51_EYE_DU = 57.73           # D52: the line leaves the drum top this far behind the rail rear end (winch.U_D -236;
+                             # the cocked yoke reaches 24.0 behind it)
 D51_BLOCK = (12.0, 28.0, 24.0, 58.0)   # D51 reel mount block behind the rear end: depth u, half width y, w 24..58
-D51_SCREWS = ((-10.0, 40.0), (10.0, 40.0), (-10.0, 54.0), (10.0, 54.0))   # (y, w): 4 x M3 x 20 into the reel frame flange
+D51_SCREWS = ((-10.0, 40.0), (10.0, 40.0), (-10.0, 54.0), (10.0, 54.0))   # (y, w): 4 x M3 x 20 into the winch frame plate
 
 
 def tie(n):
@@ -72,7 +73,7 @@ def rail_add(n):
     u0 = n["u_track0"]
     s = []
     if n.get("d51"):
-        # D51 reel mount block behind the rear end (under the cocked yoke, w <= 58): the spincast frame flange bolts to its
+        # D51 reel mount block behind the rear end (under the cocked yoke, w <= 58): the winch frame's rear plate bolts to its
         # rear face, 4 x M3 x 20 from its front face inside the channel
         du, hy, w0, w1 = D51_BLOCK
         return prim.box(u0 - du, u0 + 0.5, -hy, hy, w0, w1)

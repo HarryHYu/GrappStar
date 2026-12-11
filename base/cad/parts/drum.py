@@ -110,6 +110,7 @@ def G(P=None):
         g["hex_s"] = (GEOM["hex_s"][0], 110.5)      # D51: the hex runs on through the sleeve's hex ring (y 100.5..111)
         g["spig_end"], g["cap_s"] = 188.3, (185.0, 191.5)    # D51 compact: sleeve to y 182, end cap 10 mm further in
         g["shear_d"] = 4.8                                    # D51i: three springs cock at 4.6 N m: pin d4.8, about 7 N m
+        g["bus_m"], g["bus_z"] = 2.5, 30                      # D52: bus gear 30T m2.5 (same pitch r 37.5) drives the winch idler
     d = getattr(P, "DRUM", None) if P is not None else None
     if isinstance(d, dict):
         if isinstance(d.get("geom"), dict):
@@ -886,7 +887,7 @@ def index_block(g):
     b, cuts = contact_block(g, 0.0, 0.0, g["idx_r0"], g["idx_bump"], [g["idx_s"]], -12.0, g["sw_L"] + 20.0, s0, s1)
     for (x, y) in idx_block_holes(g):
         cuts.append(cyl(1.25, s1 - 9.0, s1 + 1, x, y, seg=24))
-    cuts.append(cyl(39.8, g["bus_s"][0] - 0.5, s1 + 1))           # 0.8 clear of the bus gear tips
+    cuts.append(cyl(g["bus_m"] * (g["bus_z"] / 2.0 + 1.0) + 0.8, g["bus_s"][0] - 0.5, s1 + 1))   # 0.8 clear of the bus gear tips
     return prim.place(prim.diff(b, cuts), idx_R(g))
 
 
@@ -1353,7 +1354,7 @@ def steps(P):
     """Assembly steps, in order, plain language, hardware per step."""
     g = G(P)
     if g.get("d51"):
-        return []                                          # D51: the whole build order is in spincast.steps
+        return []                                          # D51: the whole build order is in winch.steps
     return [
         dict(title="Drum: bracket A, axle, drum A", stage=130,
              text="Bolt bracket A to the deck (2 x M3 x 12). Press the drum axle into it (flat facing forward). Slide "

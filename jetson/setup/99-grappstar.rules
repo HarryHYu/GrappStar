@@ -53,8 +53,8 @@ SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", SYMLINK+="g
 # the other is metadata. ATTR{index}=="0" picks the picture node only.
 
 # Rover camera: Razer Kiyo X. Razer VID is 1532.
-# PID 0e4f is NOT VERIFIED: check with lsusb and edit this line if it differs.
-SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0e4f", ATTR{index}=="0", SYMLINK+="grappstar-rovercam", MODE="0660", GROUP="video"
+# PID 0e06 VERIFIED on the real Kiyo X (lsusb 1532:0e06, 11 Dec 2026).
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0e06", ATTR{index}=="0", SYMLINK+="grappstar-rovercam", MODE="0660", GROUP="video"
 # Fallback: any Razer camera. Uncomment this line if the PID above is wrong and you
 # have only one Razer camera plugged in.
 #SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1532", ATTR{index}=="0", SYMLINK+="grappstar-rovercam", MODE="0660", GROUP="video"

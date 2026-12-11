@@ -948,7 +948,7 @@ base may be plugged in by USB (jetson/README.md section 4).
    `ls -l /dev/grappstar-base` shows `-> ttyACM0`.
 3. `python3 -m grappstar base ping` (expect `"ok": true`), `python3 -m grappstar base console`.
 4. Cameras: `python3 -m grappstar cameras`; `/dev/grappstar-dartcam` and `/dev/grappstar-rovercam` exist (the dongle
-   ID 534d:2109 and the Kiyo ID 1532:0e4f are NOT VERIFIED: fix `setup/99-grappstar.rules` from `lsusb` if a name is
+   ID 534d:2109 is NOT VERIFIED; the Kiyo ID 1532:0e06 is verified: fix `setup/99-grappstar.rules` from `lsusb` if a name is
    missing). Formats: `v4l2-ctl -d /dev/grappstar-dartcam --list-formats-ext`; start with `--fourcc YUYV`.
 5. Join the dart (dart powered):
 

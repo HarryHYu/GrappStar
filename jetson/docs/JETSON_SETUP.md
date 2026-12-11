@@ -451,7 +451,7 @@ In `serve`, the dart device is `--dart-cam` (settings key `dart_cam`). Example w
 ### 8.2 The rover camera (Razer Kiyo X)
 
 ```bash
-ls -l /dev/grappstar-rovercam                  # CHECK: the rule expects USB ID 1532:0e4f
+ls -l /dev/grappstar-rovercam                  # CHECK: the rule expects USB ID 1532:0e06 (verified)
 v4l2-ctl -d /dev/grappstar-rovercam --list-formats-ext
 ```
 
@@ -649,7 +649,7 @@ README section 10 has more serial and camera cases.
 - The headless serial console on the USB-C port (section 4).
 - The barrel jack input range for the 3S pack and the pigtail polarity (section 2).
 - The WiFi and Ethernet interface names `wlP1p1s0` and `enP8p1s0` (section 2).
-- USB IDs: Kiyo X 1532:0e4f, capture dongle 534d:2109 (sections 8.1, 8.2).
+- USB IDs: Kiyo X 1532:0e06 (verified), capture dongle 534d:2109 (sections 8.1, 8.2).
 - RC832 supply voltage, NTSC mode on the Caddx Ant (section 8.1).
 - How well option A (operator on KEDGE) carries the video (section 5.4).
 - Everything D51 (section 13).

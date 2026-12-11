@@ -2770,7 +2770,7 @@ the dart's Caddx Ant VTX before powering them: a VTX powered without an antenna 
    ```
 
    If a name is missing, run `lsusb`, find the camera's `ID vvvv:pppp`, and fix the line in
-   `setup/99-grappstar.rules` (the Kiyo X ID 1532:0e4f and the dongle ID 534d:2109 are NOT VERIFIED). Then rerun
+   `setup/99-grappstar.rules` (the Kiyo X ID 1532:0e06 is verified; the dongle ID 534d:2109 is NOT VERIFIED). Then rerun
    `bash setup/install.sh --no-apt` and replug.
 3. See exactly which formats each camera offers:
 

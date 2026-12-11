@@ -137,8 +137,6 @@ document.querySelectorAll("button[data-action]").forEach((b) => {
   });
 });
 
-});
-
 // ---------------------------------------------------------------- settings and manual range
 $("btn-target-range").addEventListener("click", async () => {
   const r = parseFloat($("in-tr-range").value), b = parseFloat($("in-tr-bearing").value || "0");

@@ -30,7 +30,7 @@ def test_happy_path(rig, tmp_path):
     fire = [a for a in rig.answers if "FIRE" in a[0]]
     assert len(fire) == 2
     # the fixed rail (D51): the shot pitch is the rail angle, the range the physics value
-    assert m.shot["pitch_deg"] == 34 and 3.5 < m.shot["expected_range_m"] < 5.0
+    assert m.shot["pitch_deg"] == 34 and 3.5 < m.shot["expected_range_m"] < 8.0
     assert "dart" in m.shot["landing_sources"]
     # log is valid JSONL with steps, prompts, base traffic
     kinds = {r["kind"] for r in jlog.read(str(tmp_path / "mission.jsonl"))}

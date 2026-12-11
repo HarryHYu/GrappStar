@@ -17,9 +17,8 @@
 | Deadman | A move that stops by itself unless the same command is sent again in time (the `jog` command) |
 | E-clip | A small spring-steel clip that snaps into a groove on a pin to stop it sliding out |
 | estop | Emergency stop command: wiper off (the same as `stop` in D51) |
-| Eye | The hole in the reel's nose cone the line passes through, on the line's own axis |
-| In line | The D51 reel layout: the spool's axis is the line's axis, so the line runs straight from the eye to the dart (decision D51g) |
-| Lane | The d10 shaft beside the rail that carries the reel drive from the bevel pair to the gears behind the reel |
+| Dog teeth | Square teeth on the face of the winch collar and of the drum that lock together to drive the drum |
+| In line | The D51 line layout: the line runs straight from the top of the winch drum to the dart (decisions D51g, D52) |
 | Fuse | Thin link that melts and cuts the power if the current is far too high |
 | Heat-set insert | Brass M3 thread pressed into a printed hole with a hot soldering iron |
 | Hole compensation | Bambu Studio setting that makes printed holes slightly bigger or smaller |
@@ -28,7 +27,7 @@
 | JSON line | One command or reply as text in curly brackets, for example `{"cmd":"ping"}` |
 | Module (m1.5, m2) | Gear tooth size: pitch diameter = module x number of teeth |
 | N20 | Small 12 mm gearmotor (the dart's motors; the D51 base has none) |
-| Pickup pin | The pin on the spincast rotor: out when winding (it carries the line round the spool), in when unwinding (the line peels off freely) |
+| Play (lost motion) | The 36 degrees the motor turns before the launch sleeve moves on a forward run: it lets the winch collar screw out first |
 | PPA-CF | Strong carbon-filled nylon filament, for loaded gears and keyed shafts |
 | Printed contact | A switch made from an M3 screw head touching an M3 nut |
 | pty | A pretend serial port on the Jetson, used by the fake base for tests |
@@ -36,9 +35,10 @@
 | Self-tapper | A screw that cuts its own thread into plastic |
 | SHCS | Socket head cap screw (hex key head), ISO 4762 |
 | Shear pin | A printed pin that breaks on purpose to protect the gears from the wiper's full torque |
-| Spincast reel | A reel whose spool never turns: a rotor with a pickup pin lays the line on, and the line peels off the spool's front end |
+| Screw collar | The winch's clutch: a collar on a coarse screw on the drum shaft; a light finger holds it back, so motor backward screws it into the drum's teeth and forward screws it out |
+| Winch drum | The D52 reel: a drum behind the rail that winds the line; free (only a light drag pad) when the collar is out |
 | SW_INDEX | The printed contact on the coupler's 6-bump cam: the firmware counts its edges for the wiper angle |
-| Take-up | The short backward run after each cock step that winds in the slack that step made (the cock is 16 steps of 25 deg, decision D51j), so the line is never more than 14 mm loose and straight at the shot |
+| Take-up | The short backward run after each cock step that winds in the slack that step made (the cock is 24 steps of about 17 deg, decisions D51j, D52), and once more at full draw in the fire, so the line is never more than 10 mm loose and tight at the shot |
 | Telemetry | The status line the base sends 10 times a second (`tel`) |
 | Tether | The Dyneema line between the base and the dart |
 | VTX | The dart's video transmitter (5.8 GHz). Never power it without its antenna |

@@ -60,8 +60,8 @@ Write each number with its unit. Photo: the file name of the caliper photo in `o
 | G2 Battery voltage reading |  |  |
 | G12 Contact gaps |  |  |
 | G14 Shear pin (before the first powered cock, D44) |  |  |
-| G15 Spincast peel force (new, D51) |  |  |
-| G16 Pickup pin action (new, D51) |  |  |
+| G15 Drum drag (D52) |  |  |
+| G16 Collar action (D52) |  |  |
 | G17 Cock and fire angles (new, D51) |  |  |
 | G9 Line tension per amp (D51) |  |  |
 | G10 Tow limit |  |  |

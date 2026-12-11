@@ -20,8 +20,9 @@ First move for any problem: send `stop` (or `estop`, the same in D51); if anythi
 | `cock` refused NOT_SEATED | The dart tail is not on the pusher, or SW_SEATED gap | Seat the dart; check `S` in `sw`; bench only: `set require_seated false` |
 | `fire` refused NOT_READY | The take-up did not finish | Send `cock` again (it only runs what is missing) |
 | `LIMIT` with `why` "carriage pushed off its stop" during a close tow | The line turns over the lip roller and pushes the carriage back (the dart is near and low, decision D51d) | Expected inside about 1.6 m at 40 N: tow with a lower `max_n`, or drive the rover closer first |
-| The line catches or frays at the eye | A rough eye mouth, or a knot at the eye | Smooth the eye mouths with fine paper; no knots between the spool and the dart tail |
-| The pickup pin does not come out when reeling | The drag disc fingers too loose, or the pin binds | Turn the rotor by hand in the wind sense (clockwise seen from the front): the pin must come out 3 mm. A loose disc: reprint it; a stiff pin: ease the guide |
+| The line catches or frays at the pusher hole | A rough hole mouth, or a knot near the drum | Smooth the hole mouths with fine paper; no knots between the drum and the dart tail |
+| The drum does not wind when reeling | The collar does not screw in: the finger leaf too loose, or the collar binds on the screw | Turn the shaft backward by hand: the collar must walk 5.5 mm into the drum's teeth. A loose finger: shim its base or reprint it; a stiff collar: ease the thread with fine paper |
+| The drum turns during a cock step, or loose loops at the drum after a shot | The drag pad leaf too light | Shim the finger base 0.2 mm; about 1.5 N at the rim (luggage scale on the line: about 0.5 N to pull line off the free drum) |
 | Base cocked and it must be emptied | D51 cannot de-cock (the backstop) | Fire it, tether tied on, area clear. If it cannot fire, the manual unload in section 2 (battery out, one spring at a time with a hook tool). Never hand-release the carriage |
 
 ## Rover and video

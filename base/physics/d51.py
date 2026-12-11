@@ -311,7 +311,7 @@ def main(argv=None):
                   taut_peak_n=round(t_peak, 1),
                   note="if the fire skipped stage 2 (the take-up at full draw) the 7.8 mm drawn from the cock stop would hang "
                        "slack; the free drum (about 22 g reflected) would be jerked to the dart's speed through the line "
-                       "(EA 3 kN over 0.35 m): the two-stage fire leaves the line taut at the pad tension (0.3 N) instead")
+                       "(EA 3 kN over 0.35 m): the two-stage fire leaves the line taut at the pad tension (about 0.5 N) instead")
     st = strength(75.0)
     doc = dict(
         params="base/spec/params.py D51 (GRAPPSTAR_BUILD=D51), D52 winch drum", dart_kg=DART_KG, pitch_deg=PITCH,

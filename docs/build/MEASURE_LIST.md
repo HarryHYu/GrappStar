@@ -1,7 +1,7 @@
 # What to measure or confirm (D51 MVP base)
 
-D51 (8 Dec 2026) is the fire-and-reel MVP: one wiper motor, the direction picks cock or reel, a spincast reel, the
-rail fixed at 34 deg (base/spec/D51.md). Everything that only the old selector drum, aim train, capstan reel, AS5600
+D51 (8 Dec 2026) is the fire-and-reel MVP: one wiper motor, the direction picks cock or reel, a self-clutching winch
+drum (D52, 11 Dec 2026), the rail fixed at 34 deg (base/spec/D51.md). Everything that only the old selector drum, aim train, capstan reel, AS5600
 or N20 needed is gone from this list (the D50 list is on branch archive/d50-final).
 
 Before printing the base, do A1 to A5, A8, group B, H3 and H4 (caliper and hang tests, no electronics needed): the
@@ -71,10 +71,10 @@ The springs have initial tension, so use three loads. Every range number scales 
 | G2 Battery voltage reading | Meter on the LiPo vs `vbat` | firmware |
 | G12 Contact gaps | SW_HOME and SW_SEATED: screw head to the nut, back one full turn (0.5 mm). SW_INDEX about 1.5 mm on a low part of the cam: telemetry must show 6 closures per wiper turn | nothing |
 | G14 Shear pin (before the first powered cock, D44) | Break THREE spare pins on a torque arm (hub in a vice, 300 mm bar, luggage scale at 90 degrees): about 2.0 to 2.8 kg (7 N m, the d4.8 pin of D51i), within 20 percent of each other | pin diameter if outside 5.5 to 8.5 N m |
-| G15 Spincast peel force (new, D51) | Spool full, pin IN (last wiper run FORWARD). Pull the line straight out of the eye with the luggage scale or hanging weights: note the steady pull. The range model uses 0.8 N (4.3 m at 34 deg); 0.5 N gives about 4.9 m, 0.3 N about 5.3 m | physics (range note), nothing to print |
-| G16 Pickup pin action (new, D51) | By hand: turning the rotor in the wind sense the pin comes out 3 mm within about 30 deg; turning back it goes flush. The drag disc must turn with a light drag (if it slips too easily the pin does not move: print the disc again with the finger bump 0.1 mm bigger) | drag disc reprint |
+| G15 Drum drag (D52) | Drum full, collar OUT (last wiper run FORWARD). Pull the line slowly off the top of the drum with the luggage scale: note the steady pull (the drag pad plus the hub). The range model uses 0.54 N (6.8 m at 34 deg, pad 1.5 N); 0.3 N of line drag gives about 7.6 m but about 2 m of loose line after the landing | finger shim or reprint, physics (range note) |
+| G16 Collar action (D52) | By hand, springs off: turn the wiper shaft BACKWARD: within about 30 deg the collar walks 5.5 mm into the drum's teeth and the drum winds; FORWARD: the collar walks back to the mid cheek within about 30 deg and the drum stands; the launch sleeve only starts after about 36 deg. The collar must never turn with the shaft while it walks (if it does, the finger leaf is too light: shim its base 0.2 mm) | finger shim or reprint |
 | G17 Cock and fire angles (new, D51) | No springs, by hand then powered: SW_HOME must open about 9 wiper deg after the start (1.5 index bumps), the release must come at about 432.7 deg (7.2 bumps), the rest at 553.8. Report the counts | firmware `D51.shot` |
-| G9 Line tension per amp (D51) | Line end tied to a luggage scale on a post, about 2 m out. Reel (BACKWARD) at low duty, stop at about 10, 20 and 30 N, read `amps`; also note the spool fill (line out). Fit `k_n_per_a` and `offset_n` of T = k x (21 / r_pack) x (I - I_free) + offset. Start values 14.3 and -1.5 (compact in-line reel, D51h) | firmware `D51.tension` |
+| G9 Line tension per amp (D51) | Line end tied to a luggage scale on a post, about 2 m out. Reel (BACKWARD) at low duty, stop at about 10, 20 and 30 N, read `amps`; also note the drum fill (line out). Fit `k_n_per_a` and `offset_n` of T = k x (29 / r_pack) x (I - I_free) + offset. Start values 14.8 and -1.5 (D52 winch drum) | firmware `D51.tension` |
 | G10 Tow limit | Default 40 N, cap 50 N at the dart. The lip-roller push on the carriage stays under the 19.9 N spring preload (0.8 margin) only beyond 1.6 m at 40 N and 2.4 m at 50 N (params tension.tow_cap_m). Keep the first tows at 40 N and short; check the cover eye for wear after each tow (the line turns 39 deg in it, inside the reel) | firmware |
 | G5 Muzzle speed | Phone slow-motion video side-on, tape measure in the flight line: frames for 0.5 m | physics |
 | G6 Range at 34 deg | Tape from the ground point under the rail pivot to the first touch-down, three shots, tether on | physics refit (`calib.py range`) |

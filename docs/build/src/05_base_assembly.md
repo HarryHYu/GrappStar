@@ -22,12 +22,13 @@ General rules for the base:
   feed the puck into the motor plate window from behind and fit M3 x 12 from the front into the lip inserts.
 - Coupler: coupler hub onto the wiper shaft (flats in line), the M8 nut on the thread, then the outer coupler over
   the hub and a printed shear pin through both.
-- The reel drive goes in a fixed order (the build sheet steps): the cluster and the first bevel on the drive bracket
-  first; the lane goes into the reel frame plate on the rail bench with the second bevel loose on it, and is slid
-  forward into the drive bracket's front bushing once the rail is on the base; then the second bevel slides INTO mesh.
-  A bevel can only enter its mesh moving towards the gear pair's apex.
-- The line: tie it to the spool core and lead it out through the cover eye before the cover goes on. On the rail it
-  runs straight from the eye through the pusher hole to the tail tie: nothing to thread round.
+- The winch goes in a fixed order (the build sheet steps): the idler on its pin in the drive bracket first; the drum
+  frame on the rail's rear block; the drum and the collar held between the cheeks while the shaft is pushed in from
+  the far side (turn the shaft so the collar screws on); the bushing ring and the finger; the drum gear last, once the
+  rail is on the base, in mesh with the idler. Check by hand: backward the collar walks into the drum's teeth and the
+  drum winds; forward it walks out and the drum stands.
+- The line: tie it through the drum core before the drum goes in. On the rail it runs straight from the top of the
+  drum through the yoke post hole and the pusher hole to the tail tie: nothing to thread round.
 - Wires: leave a 150 mm loop at the rail for SW_SEATED and SW_HOME. Never route a wire across a moving part (the lane
-  and the gears behind the reel turn whenever the wiper turns).
+  and the winch gears turn whenever the wiper turns).
 - Contacts: set each gap by turning the screw (MEASURE_LIST G12).

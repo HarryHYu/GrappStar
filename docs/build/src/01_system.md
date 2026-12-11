@@ -15,15 +15,16 @@ Three parts:
     decision D51i). The firmware stops at the cock stop (COCKED). Running on, the big gear lets go of the rack (the shot)
     and turns on to its rest.
   - BACKWARD: sprag #1 freewheels and a second one-way bearing (the backstop in the big gear hub) holds the big gear,
-    so a cocked carriage stays cocked. The spincast reel winds the line in.
-  - The reel sits IN LINE behind the rail's rear end (decision D51g): its spool does not turn and lies on the line's
-    own axis, so the line runs straight from the reel's eye along the rail, through the carriage's pusher hole, to
-    the dart's tail. No pulley, no bend. A rotor in front of the spool carries a pickup pin: winding (backward) the pin
-    stands out and lays the line on the spool; every forward run pulls it in, so at the shot the line peels off the
-    front of the spool with about 0.8 N of drag. One bevel pair and a shaft beside the rail turn the drive round the
-    corner to the reel; the line itself never turns a corner.
+    so a cocked carriage stays cocked. The winch drum winds the line in.
+  - The WINCH DRUM (decision D52) hangs behind the rail's rear end, its shaft parallel to the motor shaft, so three
+    plain spur gears drive it (30, 76 and 16 teeth). The line leaves the TOP of the drum straight along the rail,
+    through the carriage's pusher hole, to the dart's tail: no pulley, no bend. The drum clutches itself: a collar on
+    a coarse screw on the drum shaft is held back by a light finger, so running BACKWARD screws it into the drum's
+    teeth (the drum winds) and running FORWARD screws it out (the drum is free). The launch sleeve has 36 degrees of
+    play on its shaft, so every forward run frees the drum before the launcher moves. At the shot the line is tight
+    and the free drum spins up with the dart; a light drag pad on its rim stops it after the landing.
   - The rail is fixed at 34 degrees by the end block (one plate that also carries the launch sleeve's outer end).
-    Range about 6.4 m (physics, below).
+    Range about 6.8 m (physics, below).
   - Stopped: the self-locking worm of the wiper holds the cock and the tow. There is no de-cock: a cocked launcher
     is emptied only by firing it with the tether tied on.
   - Protection: current trips in the firmware and a printed torque limiter (about 7 N m) in the wiper coupler.
@@ -37,14 +38,16 @@ Three parts:
 How they talk: the Jetson talks to the base over USB serial (JSON lines, `firmware/base/PROTOCOL.md`) and to the dart
 over WiFi (HTTP at 192.168.4.1, `firmware/dart/API.md`). Video is analog 5.8 GHz into the USB capture.
 
-A mission (D51): `cock` (the carriage is drawn back in 16 steps of 25 wiper deg, each followed by a short take-up
-that winds in the slack that step made, so the line is never more than 14 mm loose; READY at the cock stop); `arm` and `fire` on your confirmation (the shot, then the big gear resets); the dart flies, lands and
+A mission (D51, D52 winch): `cock` (the carriage is drawn back in 24 steps of about 17 degrees, each followed by a
+short take-up that winds in the slack that step made, so the line is never more than 10 mm loose; READY at the cock
+stop); `arm` and `fire` on your confirmation (the fire draws to full draw, takes up the last slack, then lets go, and
+the big gear resets); the dart flies, lands and
 anchors; `tow` winds the line to the tension limit (40 N default, 50 N cap) and the worm holds it; the dart lets go;
 `retrieve` reels it in and pulls it tail first up the rail into the carriage until SW_SEATED; `cock` again.
 
 @ballistics
 
-The bench peel test (section 14) refits it; the full note is in section 12.
+The drag pad's force (section 14) refits it; the full note is in section 12.
 
 ## Order of work
 
@@ -54,7 +57,7 @@ The bench peel test (section 14) refits it; the full note is in section 12.
 1. Measure the wiper motor shaft, mount and housing (section 14, group A), the springs (group B), and the parts in
    group H. Put the numbers in `base/spec/params.py` and re-run the D51 base pipeline and the physics (section 14,
    "After you measure"). The base parts that touch the motor depend on them.
-2. Confirm the parts box (section 14, group C). Nothing to buy: the compact reel (D51h) no longer needs the 608.
+2. Confirm the parts box (section 14, group C). Nothing to buy: the winch drum (D52) is printed, with no bearings.
 3. Print the base fit coupon and the parts of the risk coupon plates that D51 still uses, and test them (section 4,
    test stage 0). The dart plates (section 4) do not wait for the base coupons or the measurements.
 4. Flash the dart and build it (sections 6 and 8, and the dart run sheet: print it separately).

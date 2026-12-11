@@ -12,6 +12,6 @@ Jetson still powered).
 Do it after the base is assembled and wired, springs off, before test stage 4. The bench test (section 11.1) comes
 first, on the bench (order of work step 7). The tension calibration with the luggage scale (MEASURE_LIST G9) needs
 the line on the reel; the cock checks need the springs (test stage 5). The values are stored on the ESP32. The D51
-tension law starts from params (k 14.3 N per A at the full spool, offset -1.5 N) until you calibrate it.
+tension law starts from params (k 14.8 N per A at the full drum, offset -1.5 N) until you calibrate it.
 
 @include firmware/base/CALIBRATION.md

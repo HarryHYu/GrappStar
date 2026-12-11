@@ -15,9 +15,10 @@ Print settings (the 3MF files carry geometry only: set material and settings in 
 
 Supports: none on the coupon plates and the dart plates. The base plates do need them: the D51 print sheet
 (`base/out/d51/pack/PRINT_SHEET.pdf`) lists the parts that need supports; turn supports on in Bambu Studio for
-those (type tree, "On build plate only"). The two carriage stop flexures, the gears, the reel rotor and the pickup
-pin need 100 % infill (all perimeters), set on those objects. The lane (the long d10 shaft) lies on its flat,
-diagonal on the bed. The print sheet has the final word for each part.
+those (type tree, "On build plate only"). The two carriage stop flexures, the gears and every winch part printed in
+PPA-CF (the drum shaft with its screw, the collar, the drum, the dog ring, the idler pin, the finger, the bushing)
+need 100 % infill and 5 walls, set on those objects; the print sheet marks them. The drum shaft stands on its far
+end with an 8 mm brim (the 45 degree screw needs no support). The print sheet has the final word for each part.
 
 Hole compensation is a process setting in Bambu Studio, "X-Y hole compensation" (Process, Quality tab; the name may
 move between versions). It is saved with each project, so check it on every plate.

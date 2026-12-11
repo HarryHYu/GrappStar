@@ -1,6 +1,6 @@
 # First tests: bench to field (D51 MVP base)
 
-D51 (base/spec/D51.md): one wiper motor. FORWARD cocks and fires, BACKWARD reels (spincast reel). The rail is fixed
+D51 (base/spec/D51.md): one wiper motor. FORWARD cocks and fires, BACKWARD reels (the D52 winch drum). The rail is fixed
 at 34 deg. There is no aim, no wrap, no drum and no de-cock: a cocked launcher is emptied only by firing it with the
 tether tied on. The D50 plan (aim, wrap, drum) is on branch archive/d50-final.
 
@@ -24,10 +24,9 @@ Safety for every stage:
 
 ## Stage 0. Fit checks (before the big prints)
 
-Print the drag disc, the pickup pin, the rotor and the gear stub first (small). Check: the pin slides freely in the
-rotor's radial hole; the drag disc's three fingers grip the spool boss with a light drag (it turns by hand and stays
-where it is put); the stub's rib enters a CSK20PP inner keyway and its D flat fits the left cheek's D hole (print
-the rail mid piece's cheek region first if unsure). Break three spare shear pins on a torque arm (MEASURE_LIST G14).
+Print the winch collar, the drum shaft and the gear stub first. Check: the collar screws along the shaft's screw by
+hand with no tight spot and no more than about 0.5 mm of rock; the stub's rib enters a CSK20PP inner keyway and its D
+flat fits the left cheek's D hole (print the rail mid piece's cheek region first if unsure). Break three spare shear pins on a torque arm (MEASURE_LIST G14).
 
 Pass: every fit as described. If it fails: tell a Claude session which fit and by how much; reprint only that part.
 
@@ -59,10 +58,10 @@ built base, turn the wiper one turn with short jogs: SW_INDEX closes 6 times (ME
 Springs off, no line, no dart. With no dart `cock` refuses (no SW_SEATED): for this stage the firmware's bench
 setting `require_seated false` (again after every power-up; it returns to true at start-up).
 
-1. Reel by hand first: turn the rotor in the wind sense: the pickup pin comes out 3 mm; back: it goes flush
-   (MEASURE_LIST G16).
-2. Jog BACKWARD 2 s: the rotor turns, the pin is out, the launch train does not move (sprag #1 freewheels, the
-   backstop holds the big gear). Jog FORWARD 1 s: the pin goes in.
+1. Winch by hand first: turn the wiper shaft backward: the collar walks into the drum's teeth and the drum winds;
+   forward: it walks out and the drum stands (MEASURE_LIST G16).
+2. Jog BACKWARD 2 s: the drum winds, the launch train does not move (sprag #1 freewheels, the backstop holds the big
+   gear). Jog FORWARD 1 s: the collar walks out and the drum stops; the launch sleeve only starts after the play.
 3. Cock and fire with stand-in springs: two strong rubber bands from the anchor pins to the carriage pegs (enough to
    pull the carriage home, far too weak to throw anything). `cock`: the carriage draws back and stops before the
    release (SW_HOME opens near 9 wiper deg; MEASURE_LIST G17); the take-up runs briefly backward and the carriage
@@ -90,13 +89,14 @@ Then set `require_seated` true again (or power-cycle) before stage 6.
 
 Never fire without the tether. Make the dummy: spare v35 hull halves, nose and tail taped shut with sand or nuts to
 250 g. Thread the line as in the assembly step "Thread the line" and tie it through the two tail holes. Measure the
-peel force first (MEASURE_LIST G15).
+drum drag first (MEASURE_LIST G15).
 
 1. Load the dummy (SW_SEATED closed), `cock` (cock and take-up), fire. Walk out only after the approach checklist
    (build guide section 2).
 2. Film it side-on in slow motion with a tape in view (G5). Measure the range from the ground point under the rail
-   pivot (G6): the physics says about 6.4 m with a 0.8 N peel, 7.2 m with 0.5 N.
-3. Check the line paid out with no loops and peeled cleanly off the spool front (no tangles at the eye).
+   pivot (G6): the physics says about 6.8 m with the 1.5 N drag pad (7.3 m at 1 N).
+3. Check the line paid out with no loops: the line tight at the shot (the fire's take-up at full draw), the drum
+   spinning up with the dart and stopping within about 0.6 m of loose line after the landing (no loops round the drum).
 
 Pass: clean exit, nose first, clean payout, range within 30 percent of the physics.
 

@@ -46,7 +46,7 @@ def _label(ax, text, xy, xytext, ha="left"):
                 arrowprops=dict(arrowstyle="-", lw=0.5, color="black", shrinkA=0, shrinkB=0))
 
 
-def _clutch(ax, WN, y, z0, clutch_in, title, text):
+def _clutch(ax, WN, y, z0, clutch_in, title, text, top=36.8):
     """Half section along the drum shaft (x = world y, up = radius), offset z0."""
     out = 0.0 if clutch_in else -WN.TRAVEL
     g0, g1 = WN.GEAR_Y
@@ -68,10 +68,6 @@ def _clutch(ax, WN, y, z0, clutch_in, title, text):
         _rect(ax, y[k][0], y[k][1], z0 + WN.SHAFT_R + 0.3, z0 + 36.0, fill="#efefef", hatch="////")
     _rect(ax, y["far"][0], y["far"][1], z0 + 17.5, z0 + 36.0, fill="#efefef", hatch="////")
     _rect(ax, y["far"][0], y["far"][1], z0 + WN.FAR_R + 0.2, z0 + 17.4, fill="#bdbdbd")
-    # collar with its dogs
-    c0, c1 = y["c_in"] - WN.COLLAR_L + out, y["c_in"] + out
-    _rect(ax, c0, c1, z0 + WN.R_MAJ + 0.4, z0 + WN.COLLAR_R, fill="#8c8c8c")
-    _rect(ax, c1, c1 + WN.DOG_H, z0 + WN.DOG_R[0], z0 + WN.DOG_R[1], fill="#8c8c8c")
     # drum: dog ring (disk, dogs), the core, flanges, pack
     _rect(ax, y["dtip"], y["droot"], z0 + WN.DOG_R[0], z0 + WN.DOG_R[1], fill="white")
     _rect(ax, y["droot"], y["fl_near"][0], z0 + 14.2, z0 + WN.DOG_R[1] + 1.2, fill="white")
@@ -79,13 +75,17 @@ def _clutch(ax, WN, y, z0, clutch_in, title, text):
     _rect(ax, y["groove"][0], y["groove"][1], z0 + WN.HUB_RI, z0 + WN.R0, fill="white")
     _rect(ax, y["groove"][0], y["groove"][1], z0 + WN.R0, z0 + WN.R_MID, fill="white", hatch="....")
     _rect(ax, y["fl_far"][0], y["fl_far"][1], z0 + WN.HUB_RI, z0 + WN.R_FL, fill="white")
+    # collar with its dogs (drawn over the drum's dogs: in, they overlap)
+    c0, c1 = y["c_in"] - WN.COLLAR_L + out, y["c_in"] + out
+    _rect(ax, c0, c1, z0 + WN.R_MAJ + 0.4, z0 + WN.COLLAR_R, fill="#8c8c8c")
+    _rect(ax, c1, c1 + WN.DOG_H, z0 + WN.DOG_R[0], z0 + WN.DOG_R[1], fill="#8c8c8c")
     # finger under the collar (shown above for clarity) and the drag pad on the far flange rim
     yc = 0.5 * (y["c_in"] - WN.COLLAR_L + 3.0 + y["c_out"] - 3.0)
     _rect(ax, yc - 3.0, yc + 3.0, z0 + WN.COLLAR_R, z0 + WN.COLLAR_R + 2.5, fill="black")
     yf = 0.5 * (y["fl_far"][0] + y["fl_far"][1])
     _rect(ax, yf - 0.9, yf + 0.9, z0 + WN.R_FL, z0 + WN.R_FL + 2.5, fill="black")
-    ax.text(g0 - 2.0, z0 + 41.0, title, fontsize=8.0, weight="bold")
-    ax.text(g0 - 2.0, z0 + 36.8, text, fontsize=6.4)
+    ax.text(g0 - 2.0, z0 + top + 4.2, title, fontsize=8.0, weight="bold")
+    ax.text(g0 - 2.0, z0 + top, text, fontsize=6.4)
     return yc, yf
 
 
@@ -100,12 +100,23 @@ def make(out):
     P = load_params()
     n = WN.N(P)
     y = n["y"]
-    fig = plt.figure(figsize=(7.1, 10.2), dpi=200)
-    gs = fig.add_gridspec(3, 1, height_ratios=[0.66, 1.25, 0.5], hspace=0.12)
+    ud = WN.U_D
+    # three panels stacked at one scale per panel, each axes box sized to its data (equal aspect, no dead space)
+    PAN = [((ud - 95.0, 82.0), (-4.0, 132.0)), ((WN.GEAR_Y[0] - 40.0, y["shaft_end"] + 50.0), (-14.0, 134.0)),
+           ((-2.0, 112.0), (5.0, 33.0))]
+    W_, G_, M_ = 6.8, 0.3, 0.1
+    hs = [W_ * (yl[1] - yl[0]) / (xl[1] - xl[0]) for xl, yl in PAN]
+    H_ = sum(hs) + G_ * (len(hs) - 1) + 2 * M_
+    fig = plt.figure(figsize=(W_ + 2 * M_, H_), dpi=200)
+    axs, top_ = [], H_ - M_
+    for h_ in hs:
+        top_ -= h_
+        axs.append(fig.add_axes([M_ / (W_ + 2 * M_), top_ / H_, W_ / (W_ + 2 * M_), h_ / H_]))
+        top_ -= G_
     lk = dict(color="black", lw=1.4, solid_capstyle="round")
     # ---- 1: the line, side view in the rail plane (u along the rail, w up)
-    ax = fig.add_subplot(gs[0])
-    ud, wd = WN.U_D, n["w_d"]
+    ax = axs[0]
+    wd = n["w_d"]
     ub = n["u_block"]
     ax.add_patch(Circle((ud, wd), WN.R_FL, fill=False, lw=1.0))
     ax.add_patch(Circle((ud, wd), WN.R_MID, fill=True, facecolor="white", hatch="....", lw=0.6))
@@ -137,28 +148,29 @@ def make(out):
     ax.set_aspect("equal")
     ax.axis("off")
     # ---- 2: the clutch, two half sections
-    ax = fig.add_subplot(gs[1])
-    yc, yf = _clutch(ax, WN, y, 60.0, True, "BACKWARD: the collar screws INTO the drum's dogs",
+    ax = axs[1]
+    Z1 = 70.0                                                # the BACKWARD section; labels sit in the band above the parts
+    yc, yf = _clutch(ax, WN, y, Z1, True, "BACKWARD: the collar screws INTO the drum's dogs",
                      "The finger holds the collar, so the turning screw (2 starts, lead 36, 45 deg flanks) draws it 5.5 mm "
-                     "into the 6 dog teeth: the drum winds. The line's pull drives it deeper.")
+                     "into the 6 dog teeth: the drum winds. The line's pull drives it deeper.", top=55.0)
     _clutch(ax, WN, y, 0.0, False, "FORWARD: the collar screws OUT, the drum is free",
             f"In the first {WN.CLUTCH_DEG:.0f} wiper deg the collar backs out against the mid cheek; the sleeve's hex ring "
-            f"has {WN.PLAY_DEG:g} deg of play, so the launcher only moves after that.")
-    _label(ax, "collar in the dogs", (y["c_in"] - 6.0, 60.0 + WN.COLLAR_R), (y["c_in"] - 40.0, 60.0 + 30.0), ha="right")
-    _label(ax, "finger", (yc, 60.0 + WN.COLLAR_R + 2.5), (yc - 8.0, 60.0 + 30.5), ha="right")
-    _label(ax, "drag pad", (yf, 60.0 + WN.R_FL + 2.5), (yf + 16.0, 60.0 + 30.0))
-    _label(ax, "line pack", (y["line"], 60.0 + 22.0), (y["line"] + 26.0, 60.0 + 12.0))
-    _label(ax, "dog ring", (y["fl_near"][0], 60.0 + 26.0), (y["fl_near"][0] - 16.0, 60.0 + 33.5), ha="right")
-    _label(ax, "drum gear 16T", (WN.GEAR_Y[0], 15.0), (WN.GEAR_Y[0] - 6.0, 6.0), ha="right")
-    _label(ax, "mid cheek: the collar's stop", (y["mid"][0], 22.0), (y["mid"][0] - 14.0, 15.0), ha="right")
-    _label(ax, "1 mm gap: the drum is free", (y["dtip"] - 0.5, WN.DOG_R[1] - 1.0), (y["dtip"] - 20.0, -6.0), ha="right")
-    _label(ax, "far bushing", (sum(y["far"]) / 2, 15.0), (y["far"][1] + 4.0, -6.0))
-    ax.set_xlim(WN.GEAR_Y[0] - 40.0, y["shaft_end"] + 22.0)
-    ax.set_ylim(-10.0, 106.0)
+            f"has {WN.PLAY_DEG:g} deg of play, so the launcher only moves after that.", top=50.0)
+    _label(ax, "finger", (yc, Z1 + WN.COLLAR_R + 2.5), (100.0, Z1 + 47.0), ha="right")
+    _label(ax, "collar in the dogs", (y["c_in"] - WN.COLLAR_L + 1.5, Z1 + WN.COLLAR_R - 1.0), (98.0, Z1 + 41.0), ha="right")
+    _label(ax, "dog ring", (0.5 * (y["droot"] + y["fl_near"][0]), Z1 + 20.0), (128.0, Z1 + 47.0), ha="right")
+    _label(ax, "drag pad", (yf, Z1 + WN.R_FL + 2.5), (yf, Z1 + 47.0), ha="center")
+    _label(ax, "line pack", (y["line"] + 1.0, Z1 + 21.5), (152.0, Z1 + 41.0))
+    _label(ax, "mid cheek: the collar's stop", (y["mid"][0] + 3.0, 36.0), (88.0, 43.0), ha="right")
+    _label(ax, "drum gear 16T", (WN.GEAR_Y[0], 15.0), (WN.GEAR_Y[0] - 6.0, 4.0), ha="right")
+    _label(ax, "1 mm gap: the drum is free", (y["dtip"] - 0.5, WN.DOG_R[0] + 0.5), (116.0, -8.0), ha="right")
+    _label(ax, "far bushing", (sum(y["far"]) / 2, 15.0), (y["far"][1] + 6.0, -8.0))
+    ax.set_xlim(WN.GEAR_Y[0] - 40.0, y["shaft_end"] + 50.0)
+    ax.set_ylim(-14.0, 134.0)
     ax.set_aspect("equal")
     ax.axis("off")
     # ---- 3: drive and the fire in three stages
-    ax = fig.add_subplot(gs[2])
+    ax = axs[2]
 
     def gear(x, yy, z, name):
         r = 0.1 * z
@@ -171,8 +183,8 @@ def make(out):
     gear(4.5 + 3.0 + 7.6 + 0.2, 17.0, 76, "idler\n76T")
     gear(4.5 + 3.0 + 2 * 7.6 + 1.6 + 0.4, 17.0, 16, "")
     ax.text(4.5, 21.0, "bus 30T", fontsize=5.8, ha="center", va="bottom")
-    ax.text(24.7, 19.4, "drum 16T", fontsize=5.8, ha="center", va="bottom")
-    ax.text(4.5, 13.2, "on the wiper", fontsize=5.8, ha="center", va="top")
+    ax.text(26.6, 19.4, "drum 16T", fontsize=5.8, ha="center", va="bottom")
+    ax.text(3.6, 12.4, "on the wiper", fontsize=5.8, ha="center", va="top")
     ax.text(15.3, 8.6, "drum 30/16 = 1.875 x wiper", fontsize=5.8, ha="center", va="top")
     L = ["1. FORWARD from the cock stop (411): the collar screws out, the play ends, the carriage draws to full draw (424.8) and",
          "    on to the plateau middle (428.5): 7.8 mm of line hangs slack.",

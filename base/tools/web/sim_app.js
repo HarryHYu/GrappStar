@@ -23,12 +23,22 @@ CADV.boot(function () {
 
   // ------------------------------------------------------------------ timeline bar
   const bar = $('#bar'), segs = [];
+  // the stepped cock (D51j / D52) is 4 phases per step; one button per run of steps keeps the list short
+  const STEP = /^(re_)?(unclutch|cock|clutch_in|take_up)$/;
+  function stepGroup(nm) {
+    const m = nm.match(STEP); if (!m) return null;
+    return { key: (m[1] || '') + 'cock', label: m[1] ? 're cock' : 'cock', cock: m[2] === 'cock' ? 1 : 0, parts: 'unclutch, cock, clutch in, take up' };
+  }
+  let lastB = null;
   PH.forEach((p, i) => {
     const s = document.createElement('div'); s.className = 'seg';
     s.style.left = (100 * (p.t0 - T0) / (T_END - T0)) + '%'; s.style.width = (100 * (p.t1 - p.t0) / (T_END - T0)) + '%';
     s.title = p.name + ': ' + (p.text || ''); bar.appendChild(s); segs.push(s);
+    const g = stepGroup(p.name);
+    if (g && lastB && lastB.grp === g.key) { p.btn = lastB; lastB.n += g.cock; lastB.textContent = `${g.label} (${lastB.n} steps)`; return; }
     const b = document.createElement('button'); b.textContent = p.name.replace(/_/g, ' '); b.title = p.text || '';
     b.onclick = () => { t = p.t0 + 1e-4; }; $('#phases').appendChild(b); p.btn = b;
+    if (g) { b.grp = g.key; b.n = g.cock; b.title = g.label + ': each step is ' + g.parts; } lastB = b;
   });
   const cur = document.createElement('div'); cur.className = 'cur'; bar.appendChild(cur);
   function scrub(e) { const r = bar.getBoundingClientRect(); t = T0 + (T_END - T0) * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
@@ -159,7 +169,7 @@ CADV.boot(function () {
     if (pi !== lastPhase) {
       lastPhase = pi; const p = PH[pi];
       $('#ptitle').textContent = `${pi + 1}. ${p.name.replace(/_/g, ' ')}`; $('#ptext').textContent = p.text || '';
-      segs.forEach((g, j) => g.classList.toggle('on', j === pi)); PH.forEach((q, j) => q.btn.classList.toggle('on', j === pi));
+      segs.forEach((g, j) => g.classList.toggle('on', j === pi)); PH.forEach(q => q.btn.classList.remove('on')); PH[pi].btn.classList.add('on');
     }
     readout(s);
     cur.style.left = (100 * (t - T0) / (T_END - T0)) + '%';

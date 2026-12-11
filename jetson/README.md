@@ -9,6 +9,19 @@ disagree, `--help` is right (and please fix this README).
 
 Marked **NOT VERIFIED** below: things nobody has checked on the real hardware yet.
 
+**Checked on the real Jetson (11 Dec 2026, JetPack 6.2 L4T R36.4.7, Python 3.10, numpy 1.26):** install,
+`check_env` (no problems), `selftest` ALL PASS, fast tests pass (15 min; 2 fail only until the base firmware is
+regenerated for D52), operator page in sim from a laptop to DONE, the desk window with the real Kiyo X, Kiyo X
+intrinsics (`calib/intrinsics.json`). Found there:
+
+- An old `pip install opencv-python` in `~/.local` hides NVIDIA's OpenCV (no GStreamer). Fix:
+  `python3 -m pip uninstall opencv-python`; `check_env` must then show OpenCV 4.8.0 with GStreamer YES.
+- Firefox on JetPack 6.2 is a snap and does not start. On the Jetson's own screen use `python3 -m grappstar desk`
+  (a desktop window, no browser); phones and laptops still use the web page.
+- Kiyo X USB ID is 1532:0e06 (the rule now has it). 1280x720 MJPG gives about 50 fps in room light, 1080p 30.
+- The calibration board can be a laptop screen: show a 10 x 7 square board full screen, measure a square
+  (21 mm on Harry's laptop) and pass it as `--square`.
+
 ## Contents
 
 0. What you need
@@ -30,6 +43,7 @@ Command summary:
 
 | Command | What it does |
 |---|---|
+| `python3 -m grappstar desk` | desktop window on the Jetson's monitor: both cameras, STOP (Esc), mission, prompts, target, base, dart, log. Starts the server itself and stops it (and the cameras) when the window closes. `desk --sim` for the simulator |
 | `python3 -m grappstar serve` | operator page at `http://<jetson>:8080`. Options: `--sim`, `--port 8080`, `--base /dev/grappstar-base`, `--dart 192.168.4.1`, `--rover-cam /dev/grappstar-rovercam`, `--dart-cam /dev/grappstar-dartcam`, `--fourcc YUYV` or `MJPG` |
 | `python3 -m grappstar cameras` | list cameras and the formats they offer |
 | `python3 -m grappstar base status` / `ping` / `monitor` | talk to the base. `monitor` prints telemetry live (Ctrl+C stops). Only one program can hold the base port at a time (serve, monitor, console, cmd): a second one says "port busy" |
@@ -70,7 +84,7 @@ On the Jetson:
 cd ~
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/HarryHYu/GrappStar.git
 cd GrappStar
-git checkout main
+git checkout dart-v1
 cd jetson
 ```
 

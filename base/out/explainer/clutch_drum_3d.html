@@ -76,7 +76,7 @@ fwd:['Motor forward: unclutching','The shaft turns the other way. The lagging co
 fire:['Fire: the line flies off','Nothing holds the drum, so the dart pulls the line and the drum spins freely to let it out. The drag pad rubbing on the flange slows it as the dart lands so the line doesn\'t overspin and tangle.','FIRING'],
 tow:['Tow: holding the pull','The collar is in the teeth. The dart pulls the line, which tries to turn the drum, and that only screws the collar further in. The motor is stopped and its worm gearbox can\'t be turned from outside, so the line holds.','TOW, MOTOR STOPPED']};
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));fig.appendChild(R.domElement);
-const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,1,5000);C.position.set(150,170,330);
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,1,5000);C.position.set(330,170,230);
 const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.set(10,0,0);ctl.enableDamping=true;
 S.add(new THREE.HemisphereLight(0xffffff,0x667080,.9));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(200,300,250);S.add(dl);
 R.localClippingEnabled=true;const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
@@ -119,10 +119,10 @@ const leaf=new THREE.Mesh(new THREE.BoxGeometry(8,52,3),dark);leaf.position.set(
 // free line: from the top tangent of the pack toward the dart (+x far away, up)
 const lineMat=new THREE.MeshStandardMaterial({color:0x1f6fe5});let lineMesh=null;
 function setLine(){if(lineMesh){S.remove(lineMesh);lineMesh.geometry.dispose()}
- const a=new THREE.Vector3(40,packR,0),b=new THREE.Vector3(420,packR+60,0);
+ const a=new THREE.Vector3(40,packR,0),b=new THREE.Vector3(40,packR+70,420);
  lineMesh=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(a,b),1,1.4,6,false),lineMat);S.add(lineMesh)}
 // labels
-const labs=[['Fat screw shaft (2-start thread)',()=>new THREE.Vector3(-60,-30,25),''],['Screw collar',()=>new THREE.Vector3(colG.position.x-4,46,10),'o'],['Dog teeth (collar and drum)',()=>new THREE.Vector3(12,-34,30),'o'],['Drum (free on the shaft)',()=>new THREE.Vector3(40,-58,30),''],['Line to the dart',()=>new THREE.Vector3(250,packR+38,0),'b'],['Drag pad',()=>new THREE.Vector3(64,64,0),''],['Light finger (makes the collar lag)',()=>new THREE.Vector3(-7,-40,-40),''],['Drive gear (from the motor)',()=>new THREE.Vector3(-100,46,0),'']].map(([t,f,c])=>{const d=document.createElement('div');d.className='lab '+c;d.textContent=t;fig.appendChild(d);return{d,f}});
+const labs=[['Fat screw shaft (2-start thread)',()=>new THREE.Vector3(-60,-30,25),''],['Screw collar',()=>new THREE.Vector3(colG.position.x-4,46,10),'o'],['Dog teeth (collar and drum)',()=>new THREE.Vector3(12,-34,30),'o'],['Drum (free on the shaft)',()=>new THREE.Vector3(40,-58,30),''],['Line to the dart (leaves the top, square to the drum)',()=>new THREE.Vector3(40,packR+48,260),'b'],['Drag pad',()=>new THREE.Vector3(64,64,0),''],['Light finger (makes the collar lag)',()=>new THREE.Vector3(-7,-40,-40),''],['Drive gear (from the motor)',()=>new THREE.Vector3(-100,46,0),'']].map(([t,f,c])=>{const d=document.createElement('div');d.className='lab '+c;d.textContent=t;fig.appendChild(d);return{d,f}});
 // state
 const X_IN=-3,X_OUT=-11,LEAD=16;let mode='back',cx=X_OUT,shA=0,colA=0,drA=0,drV=0,lineOut=0;
 function set(m){mode=m;if(m==='fire'){cx=X_OUT;drV=40}

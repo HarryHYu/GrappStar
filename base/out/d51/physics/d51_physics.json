@@ -1,334 +1,471 @@
 {
- "params": "base/spec/params.py D51 (GRAPPSTAR_BUILD=D51)",
+ "params": "base/spec/params.py D51 (GRAPPSTAR_BUILD=D51), D52 winch drum",
  "dart_kg": 0.2496,
  "pitch_deg": 34.0,
- "peel_n": 0.8,
- "flight_gain": 1.0,
- "peels_n": [
-  0.3,
+ "peel_n": 0.54,
+ "pad_n": 1.5,
+ "pads_n": [
   0.5,
-  0.8,
-  1.0
+  1.0,
+  1.5,
+  2.0
  ],
  "table": [
   {
    "pitch_deg": 26.0,
    "range_m": [
-    7.184,
-    6.742,
-    6.134,
-    5.762
+    7.088,
+    6.708,
+    6.35,
+    6.013
    ],
-   "v_muzzle": 9.42,
+   "v_muzzle": [
+    9.214,
+    9.203,
+    9.192,
+    9.181
+   ],
    "t_flight_s": [
-    0.909,
-    0.889,
-    0.86,
-    0.842
+    0.902,
+    0.885,
+    0.868,
+    0.852
    ],
    "apex_m": [
-    1.281,
-    1.255,
-    1.218,
-    1.195
-   ]
-  },
-  {
-   "pitch_deg": 28.0,
-   "range_m": [
-    7.39,
-    6.904,
-    6.24,
-    5.838
+    1.256,
+    1.234,
+    1.213,
+    1.193
    ],
-   "v_muzzle": 9.414,
-   "t_flight_s": [
-    0.959,
-    0.936,
-    0.903,
-    0.882
+   "overrun_m": [
+    2.89,
+    1.36,
+    0.8,
+    0.51
    ],
-   "apex_m": [
-    1.401,
-    1.369,
-    1.325,
-    1.297
+   "slack_max_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ]
   },
   {
    "pitch_deg": 30.0,
    "range_m": [
-    7.563,
-    7.036,
-    6.318,
-    5.886
+    7.519,
+    7.058,
+    6.629,
+    6.23
    ],
-   "v_muzzle": 9.409,
+   "v_muzzle": [
+    9.204,
+    9.193,
+    9.182,
+    9.171
+   ],
    "t_flight_s": [
-    1.007,
-    0.981,
-    0.944,
-    0.921
+    1.002,
+    0.979,
+    0.958,
+    0.937
    ],
    "apex_m": [
-    1.524,
-    1.487,
-    1.434,
-    1.402
-   ]
-  },
-  {
-   "pitch_deg": 32.0,
-   "range_m": [
-    7.705,
-    7.136,
-    6.366,
-    5.906
+    1.497,
+    1.465,
+    1.435,
+    1.406
    ],
-   "v_muzzle": 9.405,
-   "t_flight_s": [
-    1.055,
-    1.025,
-    0.984,
-    0.958
+   "overrun_m": [
+    2.6,
+    1.19,
+    0.68,
+    0.43
    ],
-   "apex_m": [
-    1.652,
-    1.608,
-    1.546,
-    1.508
+   "slack_max_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ]
   },
   {
    "pitch_deg": 34.0,
    "range_m": [
-    7.813,
-    7.201,
-    6.384,
-    5.897
+    7.832,
+    7.292,
+    6.795,
+    6.337
    ],
-   "v_muzzle": 9.399,
+   "v_muzzle": [
+    9.193,
+    9.182,
+    9.172,
+    9.161
+   ],
    "t_flight_s": [
-    1.101,
-    1.068,
-    1.022,
-    0.994
+    1.099,
+    1.071,
+    1.043,
+    1.017
    ],
    "apex_m": [
-    1.783,
-    1.731,
-    1.66,
-    1.616
-   ]
-  },
-  {
-   "pitch_deg": 36.0,
-   "range_m": [
-    7.887,
-    7.236,
-    6.373,
-    5.863
+    1.756,
+    1.712,
+    1.671,
+    1.631
    ],
-   "v_muzzle": 9.395,
-   "t_flight_s": [
-    1.146,
-    1.11,
-    1.06,
-    1.028
+   "overrun_m": [
+    2.31,
+    1.03,
+    0.57,
+    0.35
    ],
-   "apex_m": [
-    1.917,
-    1.857,
-    1.776,
-    1.726
+   "slack_max_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ]
   },
   {
    "pitch_deg": 38.0,
    "range_m": [
-    7.924,
-    7.238,
-    6.333,
-    5.803
+    8.023,
+    7.406,
+    6.846,
+    6.335
    ],
-   "v_muzzle": 9.391,
+   "v_muzzle": [
+    9.185,
+    9.174,
+    9.163,
+    9.152
+   ],
    "t_flight_s": [
-    1.19,
-    1.15,
-    1.095,
-    1.061
+    1.192,
+    1.158,
+    1.125,
+    1.093
    ],
    "apex_m": [
-    2.052,
-    1.984,
-    1.892,
-    1.836
-   ]
-  },
-  {
-   "pitch_deg": 40.0,
-   "range_m": [
-    7.928,
-    7.209,
-    6.267,
-    5.718
+    2.029,
+    1.97,
+    1.916,
+    1.864
    ],
-   "v_muzzle": 9.386,
-   "t_flight_s": [
-    1.232,
-    1.189,
-    1.129,
-    1.092
+   "overrun_m": [
+    2.02,
+    0.88,
+    0.47,
+    0.27
    ],
-   "apex_m": [
-    2.188,
-    2.112,
-    2.008,
-    1.945
+   "slack_max_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ]
   },
   {
    "pitch_deg": 42.0,
    "range_m": [
-    7.897,
-    7.147,
-    6.173,
-    5.61
+    8.084,
+    7.399,
+    6.783,
+    6.229
    ],
-   "v_muzzle": 9.383,
+   "v_muzzle": [
+    9.177,
+    9.166,
+    9.155,
+    9.144
+   ],
    "t_flight_s": [
-    1.273,
-    1.226,
-    1.161,
-    1.121
+    1.282,
+    1.24,
+    1.201,
+    1.164
    ],
    "apex_m": [
-    2.325,
-    2.24,
-    2.124,
-    2.054
+    2.31,
+    2.235,
+    2.165,
+    2.1
+   ],
+   "overrun_m": [
+    1.74,
+    0.73,
+    0.38,
+    0.21
+   ],
+   "slack_max_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ]
   }
  ],
  "best": {
-  "0.3": {
-   "range_m": 7.928,
-   "pitch_deg": 40.0
-  },
   "0.5": {
-   "range_m": 7.238,
-   "pitch_deg": 38.0
-  },
-  "0.8": {
-   "range_m": 6.384,
-   "pitch_deg": 34.0
+   "range_m": 8.084,
+   "pitch_deg": 42.0
   },
   "1.0": {
-   "range_m": 5.906,
-   "pitch_deg": 32.0
+   "range_m": 7.406,
+   "pitch_deg": 38.0
+  },
+  "1.5": {
+   "range_m": 6.846,
+   "pitch_deg": 38.0
+  },
+  "2.0": {
+   "range_m": 6.337,
+   "pitch_deg": 34.0
   }
  },
  "at_34": {
-  "v_muzzle": 9.412,
+  "v_muzzle": 9.172,
   "energy_j": 18.09,
-  "range_m": 6.384,
-  "t_flight_s": 1.022,
-  "apex_m": 1.66,
-  "range_by_peel": {
-   "0.3": 7.813,
-   "0.5": 7.201,
-   "0.8": 6.384,
-   "1.0": 5.897
-  }
+  "range_m": 6.795,
+  "t_flight_s": 1.043,
+  "apex_m": 1.671,
+  "range_by_pad": {
+   "0.5": 7.832,
+   "1.0": 7.292,
+   "1.5": 6.795,
+   "2.0": 6.337
+  },
+  "drum_rpm_max": 3023.0,
+  "line_n_flight_max": 0.69,
+  "overrun_after_landing_m": 0.57,
+  "drum_stop_after_landing_s": 0.22,
+  "slack_max_m": 0.0
+ },
+ "spin_up": {
+  "drum_inertia_kg_m2": 1.39e-05,
+  "line_pack_inertia_kg_m2": 4.461e-06,
+  "mass_eff_g": 24.2,
+  "drag_n": 0.58,
+  "peak_line_n": 8.3,
+  "accel_peak_g": 32.68291843420365,
+  "drum_rpm_at_muzzle": 3020.0,
+  "drum_energy_j": 0.92,
+  "energy_share": 0.051,
+  "t_stroke_ms": 44.9,
+  "note": "the drum and the line on it reflected to the line (I / r^2, x the hub friction gain), accelerated with the dart and carriage; the tension peaks at the start of the stroke (full draw, peak acceleration) and falls with the spring force"
  },
  "n_springs": 3,
  "stop": {
   "carriage_kg": 0.088,
-  "ke_carriage_j": 3.9,
+  "ke_carriage_j": 3.7,
   "spring_pull_j": 0.61,
-  "demand_j": 4.5,
+  "demand_j": 4.31,
   "capacity_j": 5.48,
-  "used": 0.82,
+  "used": 0.79,
   "peak_force_n": 396.7,
   "leaf_stress_mpa": 37.7,
   "note": "PLA flexure stop units (launch_stop.py), travel 23.8 mm to the solid stack"
  },
  "launch_accel": {
-  "a_peak_g": 34.9,
-  "t_stroke_ms": 43.7,
+  "a_peak_g": 32.7,
+  "t_stroke_ms": 44.9,
   "f_carriage_full_n": 120.3,
   "note": "dart acceleration on the carriage at the start of the shot (full draw)"
  },
  "cock": {
-  "torque_nm_at_cock_stop": 4.36,
+  "torque_nm_at_cock_stop": 4.49,
   "torque_nm_full": 4.6,
-  "current_a_at_cock_stop": 6.29,
+  "current_a_at_cock_stop": 6.43,
   "current_a_full": 6.56,
   "trip_a": 8.0,
-  "wiper_deg": 395.0,
-  "time_s_at_free_speed": 1.46,
+  "wiper_deg": 411.0,
+  "travel_mm_at_cock_stop": 233.0,
   "shear_pin_nm": 7.0,
   "pin_margin_full": 1.52,
   "wiper_stall_nm": 15.0,
   "current_a_at_pin_slip": 9.2,
-  "note": "spring force on the rack through the big gear (r 50) and 40/26 to the wiper, efficiency 0.85; the peak of the shot cycle is just before the release (432.7 deg)"
+  "note": "spring force on the rack through the big gear (r 50) and 40/26 to the wiper, efficiency 0.85; the fire's first stage draws on to full draw (424.8) and the plateau (428.5)"
  },
  "reel": {
-  "rotor_ratio": 1.25,
+  "rotor_ratio": 1.875,
   "line_speed_mps_free": {
-   "full": 0.124,
-   "empty": 0.082
+   "full": 0.256,
+   "empty": 0.177
   },
   "tow_40n": {
    "full": {
-    "T_spool_n": 80.9,
-    "rotor_nm": 1.7,
-    "wiper_nm": 2.55,
-    "current_a": 4.31
+    "T_drum_n": 40.8,
+    "drum_nm": 1.18,
+    "wiper_nm": 0.7,
+    "current_a": 2.27
    },
    "empty": {
-    "T_spool_n": 80.9,
-    "rotor_nm": 1.13,
-    "wiper_nm": 1.7,
-    "current_a": 3.37
+    "T_drum_n": 40.8,
+    "drum_nm": 0.82,
+    "wiper_nm": 0.48,
+    "current_a": 2.03
    }
   },
   "tow_50n": {
    "full": {
-    "T_spool_n": 101.2,
-    "rotor_nm": 2.12,
-    "wiper_nm": 3.19,
-    "current_a": 5.01
+    "T_drum_n": 51.0,
+    "drum_nm": 1.48,
+    "wiper_nm": 0.87,
+    "current_a": 2.46
    },
    "empty": {
-    "T_spool_n": 101.2,
-    "rotor_nm": 1.42,
-    "wiper_nm": 2.13,
-    "current_a": 3.84
+    "T_drum_n": 51.0,
+    "drum_nm": 1.02,
+    "wiper_nm": 0.6,
+    "current_a": 2.16
    }
   },
   "approach_20n_full": {
-   "T_spool_n": 40.5,
-   "rotor_nm": 0.85,
-   "wiper_nm": 1.28,
-   "current_a": 2.9
+   "T_drum_n": 20.4,
+   "drum_nm": 0.59,
+   "wiper_nm": 0.35,
+   "current_a": 1.88
   },
-  "k_n_per_a_full": 14.25,
-  "k_n_per_a_empty": 21.38,
+  "k_n_per_a_full": 14.81,
+  "k_n_per_a_empty": 21.48,
   "offset_n": -1.5,
   "line_at_shear_pin_n": {
-   "full": 109.8,
-   "empty": 164.6
+   "full": 114.0,
+   "empty": 165.4
   },
-  "path_gain_tow": 2.02,
-  "path_gain_parts": {
-   "pin": 1.42,
-   "cone": 1.397,
-   "lip_roller": 1.02
-  },
-  "drive_efficiency": 0.833,
+  "path_gain_tow": 1.02,
+  "drive_efficiency": 0.904,
+  "free_drag_drum_nmm": 19.7,
   "law": "T_dart = k_n_per_a_full x (r_full / r_pack) x (I - I_free) + offset_n",
-  "note": "wiper 0.909 N m/A (common.Wiper: 15 N m stall at 18 A, 1.5 A free), drive 0.833 (four meshes incl. one bevel, two plain bushings), rotor 1.25; spool side to dart side 2.02 (pickup pin wrap 1.42, the nose cone 1.40: 38 deg over the rotor edge and 38 deg in the eye, lip roller 1.02; no pulley). Offset: the drag disc and pin friction are inside I_free; -1.5 N is the start value. Calibrate with the luggage scale (MEASURE G9)"
+  "note": "wiper 0.909 N m/A (common.Wiper: 15 N m stall at 18 A, 1.5 A free), drive 0.904 (two spur meshes, the idler pin, the shaft bushings), drum 1.875 x wiper; drum side to dart side 1.02 (the lip roller only: the line leaves the drum straight). The drag pad and the collar finger (20 N mm at the drum) are inside I_free; -1.5 N is the start value. Calibrate with the luggage scale (MEASURE G9)"
+ },
+ "snatch_avoided": {
+  "slack_mm": 7.8,
+  "v_when_taut_mps": 2.08,
+  "peak_n": 29.0,
+  "taut_peak_n": 8.3,
+  "note": "if the fire skipped stage 2 (the take-up at full draw) the 7.8 mm drawn from the cock stop would hang slack; the free drum (about 22 g reflected) would be jerked to the dart's speed through the line (EA 3 kN over 0.35 m): the two-stage fire leaves the line taut at the pad tension (0.3 N) instead"
+ },
+ "strength": {
+  "tow_75n": {
+   "drum_torque_nm": 2.18,
+   "line_n_full": 75.0,
+   "line_n_empty": 109.0,
+   "dogs": {
+    "force_per_dog_n": 37.6,
+    "bearing_mpa": 1.67,
+    "shear_mpa": 0.89,
+    "bend_mpa": 1.76,
+    "sf": 17.0
+   },
+   "screw": {
+    "axial_n": 186.0,
+    "flank_mpa": 1.08,
+    "ridge_shear_mpa": 0.23,
+    "sf": 27.8
+   },
+   "shaft": {
+    "torsion_mpa": 1.9,
+    "bend_mpa": 2.02,
+    "von_mises_mpa": 3.86,
+    "sf": 7.8,
+    "note": "d18 at the gear cheek; printed standing: bending across layers"
+   },
+   "gears": {
+    "drum_gear_16t": {
+     "lewis_mpa": 11.9,
+     "sf": 2.1
+    },
+    "idler_76t": {
+     "lewis_mpa": 8.1,
+     "sf": 3.1
+    },
+    "bus_30t": {
+     "lewis_mpa": 14.0,
+     "sf": 1.8
+    }
+   },
+   "idler_pin": {
+    "force_n": 231.0,
+    "bend_mpa": 3.74,
+    "shear_mpa": 1.15,
+    "sf": 21.4
+   }
+  },
+  "pin_slip": {
+   "drum_torque_nm": 3.73,
+   "line_n_full": 129.0,
+   "line_n_empty": 187.0,
+   "dogs": {
+    "force_per_dog_n": 64.5,
+    "bearing_mpa": 2.87,
+    "shear_mpa": 1.54,
+    "bend_mpa": 3.02,
+    "sf": 9.9
+   },
+   "screw": {
+    "axial_n": 319.0,
+    "flank_mpa": 1.86,
+    "ridge_shear_mpa": 0.4,
+    "sf": 16.1
+   },
+   "shaft": {
+    "torsion_mpa": 3.26,
+    "bend_mpa": 3.47,
+    "von_mises_mpa": 6.63,
+    "sf": 4.5,
+    "note": "d18 at the gear cheek; printed standing: bending across layers"
+   },
+   "gears": {
+    "drum_gear_16t": {
+     "lewis_mpa": 20.4,
+     "sf": 1.2
+    },
+    "idler_76t": {
+     "lewis_mpa": 13.9,
+     "sf": 1.8
+    },
+    "bus_30t": {
+     "lewis_mpa": 24.0,
+     "sf": 1.0
+    }
+   },
+   "idler_pin": {
+    "force_n": 397.0,
+    "bend_mpa": 6.42,
+    "shear_mpa": 1.98,
+    "sf": 12.5
+   }
+  },
+  "finger": {
+   "collar_leaf": {
+    "k_n_per_mm": 3.91,
+    "stress_mpa": 12.0
+   },
+   "pad_leaf": {
+    "k_n_per_mm": 4.99,
+    "stress_mpa": 20.7
+   },
+   "note": "PPA-CF leaves 0.8 x 8, printed on the side (bending in the layer plane); preload deflections set the forces"
+  },
+  "sleeve_hex": {
+   "force_per_face_n": 106.0,
+   "contact_mpa": 3.6,
+   "note": "36 deg lost motion: each shaft flat bears on the swept bore over 2.8 mm x 10.5 at the pin slip"
+  },
+  "frame": {
+   "gear_cheek_bend_mpa": 4.0,
+   "note": "PLA gear cheek as a cantilever from the rear plate (41 mm, 6 x 45 section) under the drum gear reaction at the pin slip; printed standing (across layers, PLA z 15 MPa)"
+  },
+  "allow_mpa": {
+   "ppa_xy": 80.0,
+   "ppa_z": 30.0,
+   "pla_xy": 40.0,
+   "pla_z": 15.0,
+   "gear_ppa": 25.0
+  }
  },
  "tow_push": {
   "preload_n": 29.9,
@@ -386,35 +523,6 @@
    "40": 0.89,
    "50": 1.24
   },
-  "note": "push on the carriage along the rail = T (1 - cos a), a = the line's turn on the carriage front (lip roller): rail pitch + the line's angle below horizontal to the dart; t_max_on_stop_n = the tension that just balances the spring preload; the in-line reel loads nothing else on the carriage (line check)"
- },
- "short_cock": {
-  "rows": [
-   {
-    "slack_mm": 20.0,
-    "v_taut_mps": 3.38,
-    "momentum_flux_n": 0.007,
-    "loop_impulse_ns": 4.1e-05,
-    "peel_n": 0.8,
-    "loop_depth_mm": 17.9
-   },
-   {
-    "slack_mm": 36.0,
-    "v_taut_mps": 4.47,
-    "momentum_flux_n": 0.012,
-    "loop_impulse_ns": 9.7e-05,
-    "peel_n": 0.8,
-    "loop_depth_mm": 26.8
-   },
-   {
-    "slack_mm": 45.0,
-    "v_taut_mps": 4.96,
-    "momentum_flux_n": 0.015,
-    "loop_impulse_ns": 0.000134,
-    "peel_n": 0.8,
-    "loop_depth_mm": 31.6
-   }
-  ],
-  "note": "slack left at the shot when the cock stops short; spool stationary: no snatch, the line goes taut at the peel force; loop depth below the line in the 22 mm between the eye and the cocked yoke"
+  "note": "push on the carriage along the rail = T (1 - cos a), a = the line's turn on the carriage front (lip roller): rail pitch + the line's angle below horizontal to the dart; t_max_on_stop_n = the tension that just balances the spring preload"
  }
 }

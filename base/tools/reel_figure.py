@@ -1,12 +1,12 @@
-"""D51 build sheet figure: how the in-line spincast reel works (DECISIONS D51g).
+"""D51 build sheet figure: how the D52 self-clutching winch drum works (DECISIONS D52).
 
     GRAPPSTAR_BUILD=D51 python -m tools.reel_figure OUT  ->  OUT/shots/reel_how.png
 
-Three panels drawn from the CAD numbers in cad/parts/spincast.py (half sections in the reel frame: the line axis
-horizontal, the eye on the right, the dart further right): firing (wiper FORWARD, pin IN: the line peels off the front of
-the stationary spool, over the rotor edge and out of the eye on the axis), reeling (wiper BACKWARD, pin OUT: the pin
-carries the line round and lays it on the spool), and the drive (one bevel pair turns the drive, never the line).
-Plain black, Liberation Sans.
+Three panels drawn from the CAD numbers in cad/parts/winch.py: the line (side view in the rail plane: the line leaves
+the top of the drum tangentially ON the line axis, straight through the yoke post hole and the pusher hole to the dart's
+tail knot), the clutch (half sections along the drum shaft: BACKWARD the screw draws the collar into the drum's dog
+teeth, FORWARD it draws the collar out against the mid cheek and the drum is free), and the drive and the fire in
+three stages (no slack at the shot). Plain black, Liberation Sans.
 """
 from __future__ import annotations
 
@@ -35,16 +35,10 @@ def _font():
     return None
 
 
-def _rect(ax, z0, z1, r0, r1, lw=0.9, fill=None, hatch=None):
+def _rect(ax, x0, x1, y0, y1, lw=0.9, fill=None, hatch=None):
     from matplotlib.patches import Rectangle
-    ax.add_patch(Rectangle((min(z0, z1), r0), abs(z1 - z0), r1 - r0, fill=fill is not None, facecolor=fill or "none",
-                           edgecolor="black", lw=lw, hatch=hatch))
-
-
-def _poly(ax, pts, lw=0.9, fill=None, hatch=None, closed=True):
-    from matplotlib.patches import Polygon
-    ax.add_patch(Polygon(pts, closed=closed, fill=fill is not None, facecolor=fill or "none", edgecolor="black", lw=lw,
-                         hatch=hatch))
+    ax.add_patch(Rectangle((min(x0, x1), min(y0, y1)), abs(x1 - x0), abs(y1 - y0), fill=fill is not None,
+                           facecolor=fill or "none", edgecolor="black", lw=lw, hatch=hatch))
 
 
 def _label(ax, text, xy, xytext, ha="left"):
@@ -52,134 +46,144 @@ def _label(ax, text, xy, xytext, ha="left"):
                 arrowprops=dict(arrowstyle="-", lw=0.5, color="black", shrinkA=0, shrinkB=0))
 
 
-def _section(ax, SC, pin_out):
-    """Half section r >= 0 of the reel (z horizontal: rear left, eye right)."""
-    R, ZF = SC.R_ROT, SC.ZF
-    # cover: cylinder, cone, nose with the eye
-    zr = SC.PL[1]
-    t = SC.COV_T
-    _poly(ax, [(zr, SC.R_COV), (SC.Z_CONE, SC.R_COV), (SC.Z_NOSE, SC.R_NOSE), (0.0, SC.R_NOSE), (0.0, SC.R_EYE),
-               (-t, SC.R_EYE), (-t, SC.R_NOSE - t), (SC.Z_CONE - 1.0, SC.R_COV - t), (zr, SC.R_COV - t)], fill="#e6e6e6")
-    # frame plate (plain stub bushing), rotor gear, gear cap, stub
-    _rect(ax, SC.PL[0], SC.PL[1], 4.15, SC.TAB_R + 4.5, fill="#d0d0d0")
-    _rect(ax, SC.GZ[0], SC.GZ[1], 4.0, 25.5, fill="#bdbdbd")
-    rc = 25.5 + 6.0
-    _poly(ax, [(SC.CAP[0], 0.0), (SC.CAP[0], rc), (SC.PL[0], rc), (SC.PL[0], rc - 2.0), (SC.CAP[1], rc - 2.0), (SC.CAP[1], 0.0)],
-          fill="#e6e6e6")
-    _rect(ax, SC.GZ[0] - 0.5, ZF - 1.4, 0.0, 4.0, fill="#9e9e9e")
-    # spool: rear flange, core, front flange, boss; the line pack
-    f0, f1 = SC.SP_REAR
-    a0, a1 = SC.SP_FRONT
-    _rect(ax, f0, f1, 4.15, 24.0, fill="#f4f4f4")
-    _poly(ax, [(f1, 4.15), (f1, SC.CORE_R), (a0, SC.CORE_R + (a0 - f1) * math.tan(math.radians(4.0))), (a0, 4.15)], fill="#f4f4f4")
-    _rect(ax, a0, a1, 4.15, R - 3.0, fill="#f4f4f4")
-    _rect(ax, a1, SC.BOSS_Z1, 4.15, 10.0, fill="#f4f4f4")
-    _poly(ax, [(f1, SC.CORE_R), (f1, SC.PACK_R), (a0, SC.PACK_R),
-               (a0, SC.CORE_R + (a0 - f1) * math.tan(math.radians(4.0)))], fill="white", hatch="....")
-    # drag disc
-    _rect(ax, SC.DISC_Z[0], SC.DISC_Z[1], 12.6, R - 3.0, fill="#cfcfcf")
-    # rotor: face, skirt, hub
-    zs = SC.SKIRT_Z0
-    _poly(ax, [(zs, R - 2.5), (zs, R), (ZF, R), (ZF, 4.05), (ZF - 5.5, 4.05), (ZF - 5.5, 8.0), (ZF - 3.0, 8.0),
-               (ZF - 3.0, R - 2.5)], fill="#dadada")
-    # pickup pin (radial post at the pin plane)
-    top = R + (SC.PIN_OUT if pin_out else 0.0)
-    _rect(ax, SC.PIN_Z - 2.45, SC.PIN_Z + 2.45, R - 5.7, top, fill="black")
-    ax.plot([SC.CAP[0] - 6.0, 40], [0, 0], color="black", lw=0.5, ls=(0, (6, 3, 1, 3)))
+def _clutch(ax, WN, y, z0, clutch_in, title, text):
+    """Half section along the drum shaft (x = world y, up = radius), offset z0."""
+    out = 0.0 if clutch_in else -WN.TRAVEL
+    g0, g1 = WN.GEAR_Y
+    sh = y["shaft_end"]
+    # shaft: d18 to the thread, the screw (zigzag), d24 journal, shoulder, far journal
+    pts = [(g0 - 0.5, 0), (g0 - 0.5, WN.SHAFT_R), (y["thread"][0], WN.SHAFT_R)]
+    s = y["thread"][0]
+    p = WN.LEAD / WN.STARTS
+    while s < y["thread"][1] - p / 2:
+        pts += [(s + 3.0, WN.R_MIN), (s + 6.0, WN.R_MIN), (s + 9.0, WN.R_MAJ), (s + 15.0, WN.R_MAJ)]
+        s += p
+    pts += [(y["thread"][1], WN.R_MAJ), (y["shoulder"][0], WN.R_MAJ), (y["shoulder"][0], WN.SHOULDER_R),
+            (y["shoulder"][1], WN.SHOULDER_R), (y["cone"][1], WN.FAR_R), (sh, WN.FAR_R), (sh, 0)]
+    from matplotlib.patches import Polygon
+    ax.add_patch(Polygon([(a, b + z0) for a, b in pts], closed=True, fill=True, facecolor="#d8d8d8", edgecolor="black", lw=0.8))
+    # gear, cheeks
+    _rect(ax, g0, g1, z0 + WN.SHAFT_R, z0 + 22.5, fill="#bdbdbd")
+    for k in ("gear_cheek", "mid"):
+        _rect(ax, y[k][0], y[k][1], z0 + WN.SHAFT_R + 0.3, z0 + 36.0, fill="#efefef", hatch="////")
+    _rect(ax, y["far"][0], y["far"][1], z0 + 17.5, z0 + 36.0, fill="#efefef", hatch="////")
+    _rect(ax, y["far"][0], y["far"][1], z0 + WN.FAR_R + 0.2, z0 + 17.4, fill="#bdbdbd")
+    # collar with its dogs
+    c0, c1 = y["c_in"] - WN.COLLAR_L + out, y["c_in"] + out
+    _rect(ax, c0, c1, z0 + WN.R_MAJ + 0.4, z0 + WN.COLLAR_R, fill="#8c8c8c")
+    _rect(ax, c1, c1 + WN.DOG_H, z0 + WN.DOG_R[0], z0 + WN.DOG_R[1], fill="#8c8c8c")
+    # drum: dog ring (disk, dogs), the core, flanges, pack
+    _rect(ax, y["dtip"], y["droot"], z0 + WN.DOG_R[0], z0 + WN.DOG_R[1], fill="white")
+    _rect(ax, y["droot"], y["fl_near"][0], z0 + 14.2, z0 + WN.DOG_R[1] + 1.2, fill="white")
+    _rect(ax, y["fl_near"][0], y["fl_near"][1], z0 + 14.2, z0 + WN.R_FL, fill="white")
+    _rect(ax, y["groove"][0], y["groove"][1], z0 + WN.HUB_RI, z0 + WN.R0, fill="white")
+    _rect(ax, y["groove"][0], y["groove"][1], z0 + WN.R0, z0 + WN.R_MID, fill="white", hatch="....")
+    _rect(ax, y["fl_far"][0], y["fl_far"][1], z0 + WN.HUB_RI, z0 + WN.R_FL, fill="white")
+    # finger under the collar (shown above for clarity) and the drag pad on the far flange rim
+    yc = 0.5 * (y["c_in"] - WN.COLLAR_L + 3.0 + y["c_out"] - 3.0)
+    _rect(ax, yc - 3.0, yc + 3.0, z0 + WN.COLLAR_R, z0 + WN.COLLAR_R + 2.5, fill="black")
+    yf = 0.5 * (y["fl_far"][0] + y["fl_far"][1])
+    _rect(ax, yf - 0.9, yf + 0.9, z0 + WN.R_FL, z0 + WN.R_FL + 2.5, fill="black")
+    ax.text(g0 - 2.0, z0 + 41.0, title, fontsize=8.0, weight="bold")
+    ax.text(g0 - 2.0, z0 + 36.8, text, fontsize=6.4)
+    return yc, yf
 
 
 def make(out):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    _font()
-    import spincast as SC
-    R, ZF = SC.R_ROT, SC.ZF
-    fig = plt.figure(figsize=(7.1, 9.6), dpi=200)
-    gs = fig.add_gridspec(3, 1, height_ratios=[1.0, 1.0, 0.82], hspace=0.28)
-    lk = dict(color="black", lw=1.6, solid_capstyle="round")
-    # ---- firing
-    ax = fig.add_subplot(gs[0])
-    _section(ax, SC, pin_out=False)
-    zp = SC.SP_FRONT[0] - 5.0
-    zl = SC.SKIRT_Z0 - 0.6                                  # the line leaves the pack over the skirt lip
-    line = [(zp, SC.PACK_R), (zl, R + 0.6), (ZF - 1.2, R + 0.6), (ZF + 0.6, R - 1.2), (-SC.COV_T - 0.1, 0.0),
-            (0.0, 0.0), (36.0, 0.0)]
-    ax.plot(*zip(*line), **lk)
-    ax.annotate("", xy=(40.0, 0.0), xytext=(30.0, 0.0), arrowprops=dict(arrowstyle="-|>", color="black", lw=1.2))
-    ax.text(-110.0, 76.0, "FIRING: wiper FORWARD, pickup pin IN", fontsize=8.5, weight="bold")
-    ax.text(-110.0, 70.0, "The spool never turns. The line peels off the front of the pack, over the rotor edge, and leaves "
-                          "the eye ON the line axis,", fontsize=6.6)
-    ax.text(-110.0, 65.5, "straight to the pusher hole and the dart's tail knot: no pulley, no bend. Drag about 0.8 N "
-                          "(the peel).", fontsize=6.6)
-    _label(ax, "eye on the axis", (0.0, SC.R_EYE + 0.5), (6.0, 14.0))
-    _label(ax, "nose cone", (-18.0, SC.R_NOSE + 15.0 + 0.5), (-4.0, 34.0))
-    _label(ax, "rotor", (ZF + 0.3, 12.0), (-22.0, 5.0))
-    _label(ax, "pickup pin (in)", (SC.PIN_Z, R - 1.0), (-36.0, 54.0))
-    _label(ax, "line peels off here", (zl, R + 0.6), (-58.0, 54.0), ha="right")
-    _label(ax, "drag disc", (sum(SC.DISC_Z) / 2, 16.0), (-46.0, -6.0))
-    _label(ax, "line pack", ((SC.SP_REAR[1] + SC.SP_FRONT[0]) / 2, 21.0), (-112.0, 30.0), ha="right")
-    _label(ax, "stationary spool", (SC.SP_REAR[1] + 1.0, 12.0), (-112.0, 15.0), ha="right")
-    _label(ax, "plain bushing (no ball bearing)", (sum(SC.PL) / 2, 5.0), (-112.0, 6.0), ha="right")
-    _label(ax, "rotor gear 32T", (SC.GZ[0] + 1.0, 22.0), (-112.0, 23.0), ha="right")
-    _label(ax, "frame plate", (SC.PL[0] + 1.0, 38.0), (-112.0, 44.0), ha="right")
-    _label(ax, "gear cap", (SC.CAP[0], 29.0), (-112.0, 37.0), ha="right")
-    _label(ax, "stub on the axis", (SC.GZ[0] + 2.0, 2.0), (-100.0, -6.0), ha="right")
-    ax.text(16.0, 2.2, "to the dart", fontsize=6.6)
-    ax.set_xlim(-140, 44)
-    ax.set_ylim(-9, 80)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    # ---- reeling
-    ax = fig.add_subplot(gs[1])
-    _section(ax, SC, pin_out=True)
-    rp = R + 1.6
-    line = [(zp - 3.0, SC.PACK_R), (zp, SC.PACK_R + 0.3), (zl, R + 0.6), (SC.PIN_Z - 2.95, rp), (SC.PIN_Z, R + SC.PIN_OUT + 0.6),
-            (SC.PIN_Z + 2.95, rp), (ZF - 1.2, R + 0.6), (ZF + 0.6, R - 1.2), (-SC.COV_T - 0.1, 0.0), (0.0, 0.0), (30.0, 0.0)]
-    ax.plot(*zip(*line), **lk)
-    ax.annotate("", xy=(4.0, 0.0), xytext=(18.0, 0.0), arrowprops=dict(arrowstyle="-|>", color="black", lw=1.2))
-    ax.text(-110.0, 76.0, "REELING: wiper BACKWARD, pickup pin OUT", fontsize=8.5, weight="bold")
-    ax.text(-110.0, 70.0, "The rotor turns (1.25 x the wiper). Its pin stands 3 mm proud, catches the line coming in through "
-                          "the eye and carries it", fontsize=6.6)
-    ax.text(-110.0, 65.5, "round the stationary spool: the line is laid on the pack. The drag disc slot pushes the pin OUT "
-                          "when winding, IN when unwinding.", fontsize=6.6)
-    _label(ax, "pin OUT carries the line round", (SC.PIN_Z, R + SC.PIN_OUT + 0.6), (-30.0, 54.0))
-    _label(ax, "line laid on the pack", (zp - 1.5, SC.PACK_R + 0.2), (-112.0, 30.0), ha="right")
-    _label(ax, "line in through the eye", (-14.0, 13.0), (-2.0, 26.0))
-    _label(ax, "rotor turns", (ZF + 0.3, 12.0), (-46.0, -6.0))
-    ax.text(14.0, 2.2, "from the dart", fontsize=6.6)
-    ax.set_xlim(-140, 44)
-    ax.set_ylim(-9, 80)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    # ---- drive
-    ax = fig.add_subplot(gs[2])
     from matplotlib.patches import Circle
+    _font()
+    import winch as WN
+    from tools.params import load_params
+    P = load_params()
+    n = WN.N(P)
+    y = n["y"]
+    fig = plt.figure(figsize=(7.1, 10.2), dpi=200)
+    gs = fig.add_gridspec(3, 1, height_ratios=[0.66, 1.25, 0.5], hspace=0.12)
+    lk = dict(color="black", lw=1.4, solid_capstyle="round")
+    # ---- 1: the line, side view in the rail plane (u along the rail, w up)
+    ax = fig.add_subplot(gs[0])
+    ud, wd = WN.U_D, n["w_d"]
+    ub = n["u_block"]
+    ax.add_patch(Circle((ud, wd), WN.R_FL, fill=False, lw=1.0))
+    ax.add_patch(Circle((ud, wd), WN.R_MID, fill=True, facecolor="white", hatch="....", lw=0.6))
+    ax.add_patch(Circle((ud, wd), WN.R0, fill=True, facecolor="#e6e6e6", lw=0.8))
+    ax.add_patch(Circle((ud, wd), WN.SHAFT_R, fill=True, facecolor="#bdbdbd", lw=0.8))
+    _rect(ax, ub, ub + 12.0, 24.0, 58.0, fill="#efefef", hatch="////")          # rail-rear block
+    _rect(ax, ub - 5.0, ub, 24.0, 58.0, fill="#d0d0d0")                          # frame rear plate
+    _rect(ax, ub + 12.0, 60.0, 14.0, 24.0, fill="#efefef")                       # rail track (schematic)
+    wl = n["w_axis"]
+    post = -165.0
+    ax.plot([ud, 70.0], [wl, wl], **lk)
+    ax.annotate("", xy=(78.0, wl), xytext=(62.0, wl), arrowprops=dict(arrowstyle="-|>", color="black", lw=1.0))
+    _rect(ax, post - 4.0, post + 4.0, wl - 9.0, wl + 9.0, fill="#d0d0d0")
+    ax.plot([ud - 40.0, 80.0], [wl, wl], color="black", lw=0.4, ls=(0, (6, 3, 1, 3)))
+    ax.text(ud - 40.0, 126.0, "THE LINE: it leaves the TOP of the drum tangentially, ON the line axis", fontsize=8.0,
+            weight="bold")
+    ax.text(ud - 40.0, 118.5, "Drum centre 24.5 mm under the line axis (rail y -3.5, w 82.2), 58 mm behind the rail's rear "
+                              "end: the line runs dead straight through the", fontsize=6.4)
+    ax.text(ud - 40.0, 112.5, "yoke post hole and the pusher hole to the dart's tail knot. No pulley, no bend; full or empty "
+                             "the pack moves the exit 4.5 mm up or down (at most 4 deg).", fontsize=6.4)
+    _label(ax, "drum, 12 m of line", (ud + 18.0, wd + 18.0), (ud - 60.0, wd + 34.0), ha="right")
+    _label(ax, "drum shaft (world y)", (ud, wd), (ud - 60.0, wd), ha="right")
+    _label(ax, "rail-rear block", (ub + 6.0, 40.0), (ub + 30.0, 4.0))
+    _label(ax, "frame rear plate", (ub - 2.5, 30.0), (ub - 30.0, 4.0), ha="right")
+    _label(ax, "yoke post hole (cocked)", (post, wl - 9.0), (post + 22.0, wl - 22.0))
+    ax.text(40.0, wl + 2.5, "to the pusher hole and the dart", fontsize=6.2, ha="right")
+    ax.set_xlim(ud - 95.0, 82.0)
+    ax.set_ylim(-4.0, 132.0)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    # ---- 2: the clutch, two half sections
+    ax = fig.add_subplot(gs[1])
+    yc, yf = _clutch(ax, WN, y, 60.0, True, "BACKWARD: the collar screws INTO the drum's dogs",
+                     "The finger holds the collar, so the turning screw (2 starts, lead 36, 45 deg flanks) draws it 5.5 mm "
+                     "into the 6 dog teeth: the drum winds. The line's pull drives it deeper.")
+    _clutch(ax, WN, y, 0.0, False, "FORWARD: the collar screws OUT, the drum is free",
+            f"In the first {WN.CLUTCH_DEG:.0f} wiper deg the collar backs out against the mid cheek; the sleeve's hex ring "
+            f"has {WN.PLAY_DEG:g} deg of play, so the launcher only moves after that.")
+    _label(ax, "collar in the dogs", (y["c_in"] - 6.0, 60.0 + WN.COLLAR_R), (y["c_in"] - 40.0, 60.0 + 30.0), ha="right")
+    _label(ax, "finger", (yc, 60.0 + WN.COLLAR_R + 2.5), (yc - 8.0, 60.0 + 30.5), ha="right")
+    _label(ax, "drag pad", (yf, 60.0 + WN.R_FL + 2.5), (yf + 16.0, 60.0 + 30.0))
+    _label(ax, "line pack", (y["line"], 60.0 + 22.0), (y["line"] + 26.0, 60.0 + 12.0))
+    _label(ax, "dog ring", (y["fl_near"][0], 60.0 + 26.0), (y["fl_near"][0] - 16.0, 60.0 + 33.5), ha="right")
+    _label(ax, "drum gear 16T", (WN.GEAR_Y[0], 15.0), (WN.GEAR_Y[0] - 6.0, 6.0), ha="right")
+    _label(ax, "mid cheek: the collar's stop", (y["mid"][0], 22.0), (y["mid"][0] - 14.0, 15.0), ha="right")
+    _label(ax, "1 mm gap: the drum is free", (y["dtip"] - 0.5, WN.DOG_R[1] - 1.0), (y["dtip"] - 20.0, -6.0), ha="right")
+    _label(ax, "far bushing", (sum(y["far"]) / 2, 15.0), (y["far"][1] + 4.0, -6.0))
+    ax.set_xlim(WN.GEAR_Y[0] - 40.0, y["shaft_end"] + 22.0)
+    ax.set_ylim(-10.0, 106.0)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    # ---- 3: drive and the fire in three stages
+    ax = fig.add_subplot(gs[2])
 
-    def gear(x, y, z, name):
-        r = 0.2 * z
-        ax.add_patch(Circle((x, y), r, fill=False, lw=1.0, ec="black"))
-        ax.add_patch(Circle((x, y), r * 0.82, fill=False, lw=0.4, ec="black", ls=":"))
-        ax.text(x, y, name, fontsize=6.2, ha="center", va="center")
+    def gear(x, yy, z, name):
+        r = 0.1 * z
+        ax.add_patch(Circle((x, yy), r, fill=False, lw=1.0, ec="black"))
+        ax.add_patch(Circle((x, yy), r * 0.9, fill=False, lw=0.4, ec="black", ls=":"))
+        ax.text(x, yy, name, fontsize=6.2, ha="center", va="center")
         return r
-    ax.text(0, 32.5, "DRIVE: the drive turns the corner, never the line", fontsize=8.5, weight="bold")
-    gear(10, 20, 50, "coupler\n50T")
-    gear(25, 20, 25, "cluster\n25T")
-    ax.add_patch(plt.Polygon([(32, 15.5), (38, 15.5), (40, 24.5), (30, 24.5)], fill=False, lw=1.0, ec="black"))
-    ax.text(35, 20, "bevel\n20T/20T", fontsize=6.2, ha="center", va="center")
-    ax.plot([40.5, 70], [20, 20], color="black", lw=2.2)
-    ax.text(55.0, 21.6, "lane d10 beside the rail", fontsize=6.2, ha="center")
-    gear(74, 20, 20, "lane\n20T")
-    gear(83.6, 20, 28, "idler\n28T")
-    gear(95.6, 20, 32, "rotor\n32T")
-    ax.text(10, 8.0, "on the wiper", fontsize=5.8, ha="center", va="top")
-    ax.text(95.6, 12.0, "on the line axis", fontsize=5.8, ha="center", va="top")
-    ax.text(0, 3.2, "Wiper shaft (world y) -> one bevel pair -> a lane parallel to the rail -> three spur gears behind the "
-                    "reel -> the rotor about the LINE axis.", fontsize=6.6)
-    ax.text(0, -0.6, "Rotor = 50/25 x 20/20 x 20/32 = 1.25 x wiper, both directions. The line itself never meets a pulley: "
-                    "eye, pusher hole and tail knot are on one line.", fontsize=6.6)
-    ax.set_xlim(-2, 110)
-    ax.set_ylim(-2.5, 35)
+    ax.text(0, 31.0, "DRIVE and the FIRE in three stages (no slack at the shot)", fontsize=8.0, weight="bold")
+    gear(4.5, 17.0, 30, "")
+    gear(4.5 + 3.0 + 7.6 + 0.2, 17.0, 76, "idler\n76T")
+    gear(4.5 + 3.0 + 2 * 7.6 + 1.6 + 0.4, 17.0, 16, "")
+    ax.text(4.5, 21.0, "bus 30T", fontsize=5.8, ha="center", va="bottom")
+    ax.text(24.7, 19.4, "drum 16T", fontsize=5.8, ha="center", va="bottom")
+    ax.text(4.5, 13.2, "on the wiper", fontsize=5.8, ha="center", va="top")
+    ax.text(15.3, 8.6, "drum 30/16 = 1.875 x wiper", fontsize=5.8, ha="center", va="top")
+    L = ["1. FORWARD from the cock stop (411): the collar screws out, the play ends, the carriage draws to full draw (424.8) and",
+         "    on to the plateau middle (428.5): 7.8 mm of line hangs slack.",
+         "2. BACKWARD at full draw (the backstop holds it): the collar screws in, the drum winds the 7.8 mm to the take-up",
+         "    tension: the line is taut through the pusher hole.",
+         "3. FORWARD through the play (36 deg, the sleeve stands): the collar screws out in 29 deg; the drag pad holds the free",
+         "    drum with the line taut; then 4.2 deg more to the release (432.7): the drum spins up with the dart, no snatch."]
+    for k, t in enumerate(L):
+        ax.text(34.0, 26.5 - 3.4 * k, t, fontsize=5.9)
+    ax.set_xlim(-2, 112)
+    ax.set_ylim(5.0, 33.0)
     ax.set_aspect("equal")
     ax.axis("off")
     d = os.path.join(out, "shots")

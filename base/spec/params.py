@@ -452,14 +452,14 @@ D51 = dict(
                              "(winch.py, PPA-CF 1.25 g/cm3, 100 percent); line pack 12 m, packing 1.15 mm2 per mm of line"),
               clutch=dict(thread="2-start right hand, lead 36, 45 deg flanks, d24 / d18 on the PPA-CF drum shaft",
                           travel_mm=5.5, engage_mm=4.5, dogs=6, dog_h_mm=5.0, dog_deg=25.0, clutch_deg=29.33,
-                          finger_n=0.8, drag_pad_n=1.0,
+                          finger_n=0.8, drag_pad_n=1.5,
                           note="the collar lags the shaft (finger), so the screw moves it: BACKWARD screws it into the drum's "
                                "6 dogs (wind, tow: the load drives it deeper), FORWARD screws it out against the mid cheek "
                                "(the drum is free); clutch_deg = travel / lead x 360 / rotor_ratio wiper deg"),
-              peel_n=0.0,
+              peel_n=0.54,                                                   # flight drag at the full drum (pad 0.49 N x hub 1.1)
               note="D52 winch drum (DECISIONS D52): the screw collar on the drum shaft clutches the drum on BACKWARD and "
                    "frees it on FORWARD; a light drag pad on the far flange rim. rotor_ratio = drum turns per wiper turn"),
-    tension=dict(k_n_per_a=14.8, offset_n=-1.5, takeup_n=3.0, approach_n=20.0, tow_limit_n=40.0, tow_limit_max_n=50.0,
+    tension=dict(k_n_per_a=14.81, offset_n=-1.5, takeup_n=3.0, approach_n=20.0, tow_limit_n=40.0, tow_limit_max_n=50.0,
                  tow_cap_m=dict(n40=0.9, n50=1.2, note="the carriage stays on its front stop (3 springs, preload 29.9 N, 0.8 margin) "
                                                        "only above these dart distances at 40 / 50 N: the line's turn over the lip "
                                                        "roller pushes it T (1 - cos a); physics d51_physics.json tow_push"),
@@ -549,8 +549,9 @@ if BUILD == "D51":
                note="D51: no aim train; the rail is fixed at D51 pitch_deg by the end block (its pad on the rail wall)")
     LAUNCH = dict(LAUNCH, spring_guard=False, fixed_pitch=D51["pitch_deg"],
                   carriage_mass_g=88.0,   # D51i estimate: as built 80.5 g + the yoke's centre spring post (6 g) + its peg (1 g)
-                  flight=dict(range_m=6.38, apex_m=1.66, pitch_deg=D51["pitch_deg"], t_flight_s=1.02, v_muzzle=9.41,
-                              note="D51i: three springs (18.1 J), KEDGE v35 249.6 g, 0.8 N spincast peel, 34 deg "
+                  flight=dict(range_m=6.80, apex_m=1.67, pitch_deg=D51["pitch_deg"], t_flight_s=1.04, v_muzzle=9.17,
+                              note="D52: three springs (18.1 J), KEDGE v35 249.6 g, the winch drum spun up with the dart "
+                                   "(8.3 N peak line tension in the stroke), 1.5 N drag pad (0.49 N of line drag), 34 deg "
                                    "(base/out/d51/physics)"))
     REEL = dict(owner="winch", winch=D51["reel"], tow_limit_n=D51["tension"]["tow_limit_n"],
                 tow_limit_max_n=D51["tension"]["tow_limit_max_n"], current_trips_a=D51["trips_a"],
@@ -575,10 +576,10 @@ if BUILD == "D51":
     ASSEMBLY_STAGES = dict(
         prepare=(100, 109, "all", "print, inserts, drill the rover, deck"),
         motor=(110, 119, "all", "motor leg, motor plate, wiper on the puck, can stay"),
-        drive=(120, 129, "all", "coupler, shear pin, drive bracket, cluster, SW_INDEX"),
-        launcher=(130, 149, "all", "rail bench sub-assembly, the reel on the bench and on the rail rear, rail onto the base, end block, lane, gear cap"),
+        drive=(120, 129, "all", "coupler, shear pin, drive bracket, idler, SW_INDEX"),
+        launcher=(130, 149, "all", "rail bench sub-assembly, the winch drum on the bench and on the rail rear, rail onto the base, end block, drum gear"),
         line=(150, 159, "all", "thread the tether"),
-        electronics=(160, 169, "all", "electronics bay and wiring"),
+        electronics=(160, 169, "all", "electronics bay, Jetson and wiring"),
         test_stage_only=(900, 999, "all", "springs (test stage)"),
     )
     ASSEMBLY_STAGE_OVERRIDES = {}
@@ -707,7 +708,7 @@ if BUILD == "D51":
                                 "to rest.", _M.st(cock=0.0, line_out_m=0.0, dart_flight=0.05, dir=1.0)))
     _M.d += _wind_deg(4.6, 0.0) % 360.0                 # (the CAD timeline turns the drum by the payout mod 360: the
     _M.lo = 4.6                                          # drum is round except its dogs, which are clear of the collar)
-    _FLIGHT = ("flight", 1.5, "Dart in flight; the free drum pays out (drag pad on its rim, about 0.4 N).",
+    _FLIGHT = ("flight", 1.5, "Dart in flight; the free drum pays out (the drag pad on its rim, about 0.5 N of line drag).",
                dict(dart_flight=1.0, line_out_m=4.6, fired=1, drum_deg=round(_M.d, 3), dir=0.0))
     _TB = []
     for (nm_, tt_, lo1, txt, extra) in (

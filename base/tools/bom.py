@@ -94,7 +94,8 @@ def printed_mass(p: dict, out: str | None) -> float:
     with no meshes, as in unit tests) the manifest's model mass_g is used."""
     if out is None:
         return p.get("mass_g") or 0.0
-    return print_mass_g(p["volume_mm3"], float(part_mesh(out, p["name"]).area), p["material"])
+    return print_mass_g(p["volume_mm3"], float(part_mesh(out, p["name"]).area), p["material"],
+                        1.0 if float(p.get("infill") or 0.0) >= 0.99 else None)
 
 
 def build(man: dict, out: str | None = None) -> dict:

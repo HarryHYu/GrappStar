@@ -77,7 +77,9 @@ SETTINGS = {
                _walls("PPA-CF"), _infill("PPA-CF"),
                "Dry the filament first (80 C for 8 h or more) and print from a dry box",
                "Enclosure closed, chamber heated if the printer can",
-               "Nozzle 290 to 320 C, bed 100 to 110 C (check the spool label)"],
+               "Nozzle 290 to 320 C, bed 100 to 110 C (check the spool label)",
+               "Parts marked 100 % infill (the winch shaft, collar, drum, dog ring, gears, idler pin, finger, bushing): "
+               "100 % infill, 5 walls; the winch shaft stands on its far journal end with an 8 mm brim"],
     "TPU": ["TPU 95A: 0.4 mm nozzle, 0.2 mm layers", f"{_walls('TPU')}, {_infill('TPU')} (more for stiffer parts)",
             "Slow: max volumetric speed about 3.5 mm3/s", "Retraction short (0.8 mm) or off",
             "Nozzle 220 to 230 C, bed 35 to 45 C", "Feed from an external spool, not through the AMS",
@@ -274,12 +276,13 @@ def plate_time_h(masses_g, height_mm: float, material: str) -> float:
     return (vol / RATE.get(material, 6.0) + height_mm / 0.2 * LAYER_S) / 3600.0
 
 
-def print_mass_g(volume_mm3: float, area_mm2: float, material: str) -> float:
+def print_mass_g(volume_mm3: float, area_mm2: float, material: str, infill: float | None = None) -> float:
     """Printed mass from the PROFILE of the material (the PRINT_SHEET settings): a solid shell of walls x LINE_W over
-    the surface, the infill fraction of the core."""
+    the surface, the infill fraction of the core (infill: a part's own 100 percent overrides the profile)."""
     pr = PROFILE.get(material, PROFILE["PLA"])
     shell = min(volume_mm3, area_mm2 * pr["walls"] * LINE_W)
-    return (shell + (volume_mm3 - shell) * pr["infill"]) * DENSITY.get(material, 1.24) / 1000.0
+    fi = pr["infill"] if infill is None else infill
+    return (shell + (volume_mm3 - shell) * fi) * DENSITY.get(material, 1.24) / 1000.0
 
 
 # ---------------------------------------------------------------------------------------------- pack
@@ -507,7 +510,8 @@ def sheet_md(rep):
                  f"{r['volume_cm3']:.1f} | {r['mass_g']:.1f} | {r['time_h']:.2f} | {fmt_oh(r)} | {r['supports']} |")
     L += [""]
     for r in rep["parts"]:
-        L.append(f"- **{r['name']}**: {clean(r['orientation'])}" + (f" {clean(r['notes'])}" if r["notes"] else ""))
+        L.append(f"- **{r['name']}**: {clean(r['orientation'])}" + (" 100 % infill." if r.get("infill", 0) >= 0.99 else "")
+                 + (f" {clean(r['notes'])}" if r["notes"] else ""))
     L += ["", "## Plates", "", "| plate | material | objects | mass g | time h |", "|---|---|---|---|---|"]
     for pl in rep["plates"]:
         L.append(f"| {pl['file']} | {pl['material']} | {len(pl['items'])}: {', '.join(pl['objects'])} | "
@@ -554,7 +558,8 @@ def sheet_pdf(fn, rep, pack_dir):
     S.append(tbl(rows, [36, 16, 9, 27, 13, 13, 12, 17, 37]))
     S.append(Spacer(1, 4))
     for r in rep["parts"]:
-        S.append(P(f"{r['name']}: {r['orientation']}" + (f" {r['notes']}" if r["notes"] else ""), "SM"))
+        S.append(P(f"{r['name']}: {r['orientation']}" + (" 100 % infill." if r.get("infill", 0) >= 0.99 else "")
+                   + (f" {r['notes']}" if r["notes"] else ""), "SM"))
     S.append(P("Plates", "H2"))
     rows = [["plate", "material", "objects", "mass g", "time h"]]
     for pl in rep["plates"]:
@@ -638,7 +643,8 @@ def run(out, pack_dir, only=None, spacing=5.0, margin=5.0, log=print) -> dict:
         if not wt:
             rep["warnings"].append(f"{name}: STL is not watertight once coincident vertices are merged (the mesh "
                                    f"touches itself along an edge or point); slicers may flag it, fix the model")
-        mass = print_mass_g(p["volume_mm3"], float(m.area), p["material"])
+        solid_part = float(p.get("infill") or 0.0) >= 0.99           # the part asks for 100 percent infill
+        mass = print_mass_g(p["volume_mm3"], float(m.area), p["material"], 1.0 if solid_part else None)
         sup = "no"
         if oh is not None and oh > SUPPORT_MM2:
             sup = f"yes, tree supports from the plate ({oh:.0f} mm2 over 45 deg)"
@@ -653,7 +659,8 @@ def run(out, pack_dir, only=None, spacing=5.0, margin=5.0, log=print) -> dict:
         rep["parts"].append(dict(name=name, subsystem=p.get("subsystem", ""), material=p["material"], qty=int(p.get("qty", 1)),
                                  dims=[round(d, 2) for d in dims], volume_cm3=round(p["volume_mm3"] / 1000.0, 2),
                                  mass_g=round(mass, 1), model_mass_g=p.get("mass_g"), walls=prof["walls"],
-                                 infill=prof["infill"], time_h=round(print_time_h(mass, dims[2], p["material"]), 2),
+                                 infill=1.0 if solid_part else prof["infill"],
+                                 time_h=round(print_time_h(mass, dims[2], p["material"]), 2),
                                  overhang_mm2=oh, supports=sup, orientation=orient, notes=clean(p.get("notes", "")),
                                  watertight=wt, stl=f"stl/{name}.stl"))
     rep["parts"].sort(key=lambda r: (MAT_ORDER.index(r["material"]) if r["material"] in MAT_ORDER else 99, -r["volume_cm3"]))

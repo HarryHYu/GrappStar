@@ -384,14 +384,15 @@ def frame_solid(P):
     return f
 
 
-FIN_T = 0.8                   # finger leaf thickness (PPA-CF): k about 3.7 N/mm, 0.4 mm preload about 1.5 N
+FIN_T = 0.8                   # finger leaf thickness (PPA-CF): k about 4 to 5 N/mm
 
 
 def finger_profile(P):
     """The finger's side profile in (world y, rail w relative to the drum axis): the base on the bar, the COLLAR leaf (a
     cantilever strip 12.8 long, its riser beside the dog ring, its pad under the collar land common to both collar
     positions) and the DRAG PAD leaf (strip 11.8 long from a riser under the dog ring flange, pad under the far flange
-    rim). Drawn installed with 0.1 mm of preload (printed 0.4 / 0.2 proud: about 1.5 N / 1 N)."""
+    rim). Drawn installed with 0.1 mm of preload; the leaves (k about 4 and 5 N/mm) take 0.2 / 0.3 mm more when their
+    screws are tight: about 0.8 N on the collar, 1.5 N on the rim (base/physics/d51.py strength.finger)."""
     from shapely.geometry import box as sbox
     from shapely.ops import unary_union
     y = N(P)["y"]
@@ -415,9 +416,9 @@ def finger_profile(P):
 
 def finger_solid(P):
     """Finger and drag pad (PPA-CF, one print lying on its side: the leaves are 0.8 walls in the layer plane): base on
-    the frame bar (2 x M3 x 12 from below, tapped), the COLLAR leaf (its pad makes the collar lag the shaft, so the screw
-    moves it: BACKWARD in, FORWARD out) and the DRAG PAD leaf on the far flange rim (stops overrun after the shot).
-    Each leaf about 1.5 N. World solid."""
+    the frame bar (2 x M3 x 10 from below, tapped), the COLLAR leaf (its pad makes the collar lag the shaft, so the screw
+    moves it: BACKWARD in, FORWARD out; about 0.8 N) and the DRAG PAD leaf on the far flange rim (holds the free drum,
+    stops its overrun after landing; about 1.5 N). World solid."""
     n = N(P)
     W, Y0, wd = n["W"], n["Y0"], n["w_d"]
     pr = finger_profile(P)

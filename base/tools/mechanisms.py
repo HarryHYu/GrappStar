@@ -189,30 +189,31 @@ MECHS_D51 = [
              "the centreline over the dart, from a post on the yoke to a bridge over the front anchor posts), the cut last tooth lets go "
              "(the shot) and the gear runs on to rest.",
          drive="Wiper FORWARD through sprag #1 in the drive gear.",
-         when="cock (stops at 395 deg, before the 432.7 deg release), fire (on to 553.8 deg).",
+         when="cock (stops at 411 deg, before the 432.7 deg release), fire (three stages, on to 553.8 deg).",
          how="Sprag #1 locks on FORWARD turns and freewheels BACKWARD. Sprag #2 is a backstop in the big gear hub on a fixed "
              "stub: the big gear can only turn forward, so the spring never back-drives it when the motor turns backward.",
          note="No de-cock: a cocked launcher is emptied by firing it, tether attached."),
-    dict(key="reel", title="Spincast reel (BACKWARD)", phase="tow",
-         parts=["spincast_*"],
-         job="Stationary spool ON THE LINE AXIS behind the rail; the rotor's pickup pin wraps the line back on when the "
-             "motor turns BACKWARD; at the shot the line peels off the spool front and leaves the eye straight along the "
-             "dart axis (about 0.8 N).",
-         drive="Coupler 50T to the cluster 25T, ONE bevel pair 20T / 20T onto the lane beside the rail, lane gear 20T, "
-               "idler 28T, rotor gear 32T: rotor 1.25 x wiper, both directions. The drive turns the corner, never the line.",
-         when="take-up after the cock, tow, reel in, the final approach.",
-         how="A friction drag disc with a spiral slot moves the pin OUT when the rotor winds and IN when it unwinds, so "
-             "every FORWARD run retracts it before the shot (the ground-station reel). The worm holds the tow. A gear cap "
-             "closes the rear gears and a tube guards the lane.",
-         note="No pulley anywhere on the line: eye, pusher hole and tail knot are on one straight line."),
+    dict(key="reel", title="Self-clutching winch drum (D52)", phase="tow",
+         parts=["winch_*"],
+         job="A drum behind the rail's rear end, its shaft along the wiper shaft: the line leaves the TOP of the drum "
+             "tangentially on the line axis, straight to the pusher hole. BACKWARD the drum winds; FORWARD it is free, so "
+             "at the shot it spins up with the dart on a taut line, with a light drag pad on its rim.",
+         drive="Coupler bus gear 30T, idler 76T on a PPA-CF pin in the drive bracket, drum gear 16T: drum 1.875 x wiper, "
+               "spur gears only.",
+         when="every take-up (cock steps, the fire's stage 2), tow, reel in, the final approach.",
+         how="A screw collar on the drum shaft (2 starts, lead 36, 45 deg flanks) is held back by a light finger, so the "
+             "turning screw moves it: BACKWARD into the drum's 6 dog teeth (the line's pull drives it deeper), FORWARD out "
+             "against the mid cheek in 29 wiper deg. The sleeve's 36 deg of play makes every forward run free the drum "
+             "before the launcher moves. The worm holds the tow.",
+         note="No pulley anywhere on the line: drum top, pusher hole and tail knot are on one straight line."),
     dict(key="rail", title="Rail, fixed at 34 deg", phase="flight",
          parts=["launch_rail_*", "launch_end_block", "launch_muzzle_*", "launch_line_*", "launch_dart"],
          job="Carries the carriage and the dart; the end block holds it at 34 deg (no aim).",
          drive="None (fixed).", when="Always.",
          how="The rail pivots on the launch sleeve; the end block carries the sleeve end and, with its pad screwed to the "
-             "rail wall, fixes the pitch; the reel hangs on the rail's rear end, so the line runs straight from its eye "
-             "through the pusher hole to the dart tail.",
-         note="Range about 6.4 m at 0.8 N peel (physics, 3 springs, 18 J)."),
+             "rail wall, fixes the pitch; the winch drum hangs on the rail's rear end, so the line runs straight from the "
+             "drum top through the pusher hole to the dart tail.",
+         note="Range about 6.8 m with the 1.5 N drag pad (physics, 3 springs, 18 J)."),
     dict(key="sensors", title="Switches", phase="approach",
          parts=["launch_sw_*", "drum_index_*", "launch_seat_*"],
          job="SW_HOME (carriage home), SW_SEATED (dart seated), SW_INDEX (wiper angle, 6 per turn).",

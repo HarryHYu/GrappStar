@@ -47,24 +47,28 @@ SAFETY = [
 D51_SUMMARY = [
     "One 12 V wiper motor drives everything; nothing shifts. Its direction picks the job.",
     "FORWARD (BTS7960 RPWM, GPIO4): sprag #1 in the 26T drive gear locks and turns the big gear. The rack draws the "
-    "carriage back 241 mm against three Century C-243 springs (the third on the centreline over the dart). The firmware stops at 395 wiper deg (COCKED); running on, "
-    "the big gear's cut last tooth lets go at 432.7 deg (the shot) and the gear runs on to rest at 553.8 deg.",
+    "carriage back 241 mm against three Century C-243 springs (the third on the centreline over the dart). The cock "
+    "stops at 411 deg of drive (READY); the big gear's cut last tooth lets go at 432.7 deg (the shot) and the gear runs "
+    "on to rest at 553.8 deg. The sleeve's hex ring has 36 deg of play on the shaft: every forward run after a backward "
+    "one turns the reel side first.",
     "BACKWARD (LPWM, GPIO5): sprag #1 freewheels and sprag #2, a backstop in the big gear hub on a fixed stub, holds "
-    "the big gear, so the carriage stays where it is. The spincast reel sits IN LINE behind the rail's rear end: its "
-    "stationary spool is on the line's own axis (parallel to the dart axis through the tail knot). The coupler's 50T "
-    "gear drives the cluster 25T, ONE bevel pair turns the drive onto a lane shaft beside the rail, and three spur gears "
-    "behind the reel turn the rotor 1.25 x the wiper. Backward, its pickup pin comes out and wraps the line on the "
-    "spool. Every FORWARD run pulls the pin back in, so at the shot the line peels off the spool front (about 0.8 N).",
+    "the big gear, so the carriage stays where it is. The D52 WINCH DRUM hangs behind the rail's rear end, its shaft "
+    "along the wiper shaft: the coupler's 30T gear drives an idler 76T and the drum gear 16T (drum 1.875 x wiper). A "
+    "screw collar on the drum shaft (2 starts, lead 36, 45 deg flanks) is held back by a light finger, so the screw moves "
+    "it: BACKWARD it screws into the drum's 6 dog teeth and the drum winds; FORWARD it screws out in 29 deg and the drum "
+    "is free, with a light drag pad on its rim.",
     "Stopped: the self-locking worm holds the cock and the tow. There is no de-cock: a cocked launcher is emptied by "
     "firing it with the tether tied on.",
-    "Mission: cock in 16 steps of 25 wiper deg, each followed by a take-up (backward) that winds the 14 mm of line the "
-    "step left slack, so the line never hangs loose; fire, flight, anchor, tow (40 N default, cap 50 N "
-    "at the dart), release, reel in, final approach until SW_SEATED, cock again. The rail is fixed at 34 deg by the "
-    "end block: about 6.4 m with a 0.8 N peel.",
-    "Line: spool, rotor edge, the eye on the axis, then STRAIGHT along the rail through the pusher hole to the dart's "
-    "tail tie: no pulley and no bend from the eye to the dart; only the lip roller at the carriage front carries the "
-    "line down to a dart on the ground. Contacts: SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (6 per wiper turn).",
-    "Full spec: base/spec/D51.md. Decisions D51 to D51j in base/spec/DECISIONS.md.",
+    "Mission: cock in 24 steps of 17 deg, each followed by a take-up (backward) that winds the 10 mm the step left "
+    "slack; FIRE in three stages: forward to the plateau (428.5), a take-up at full draw, then forward through the play "
+    "to the release, so the line is taut at the shot and the free drum spins up with the dart (8 N peak, no snatch); "
+    "flight, anchor, tow (40 N default, cap 50 N at the dart), release, reel in, final approach until SW_SEATED, cock "
+    "again. The rail is fixed at 34 deg by the end block: about 6.8 m with the 1.5 N drag pad.",
+    "Line: it leaves the TOP of the drum tangentially ON the line axis, then STRAIGHT along the rail through the yoke "
+    "post hole and the pusher hole to the dart's tail tie: no pulley and no bend; only the lip roller at the carriage "
+    "front carries the line down to a dart on the ground. Contacts: SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 "
+    "(6 per wiper turn). The Jetson Orin Nano sits on the deck front, its ports at the front edge.",
+    "Full spec: base/spec/D51.md. Decisions D51 to D52 in base/spec/DECISIONS.md.",
 ]
 
 

@@ -520,8 +520,8 @@ class Mission:
 
     def cock_cycle(self, t, names):
         """the interleaved cock and take-up of the D51 TIMELINE (spec/params.py): each FORWARD step draws the carriage at full
-        duty against the springs (sprag #1 drives the big gear, the rotor turns backward and its pin goes in), each BACKWARD
-        step first pushes the pickup pin out (22.4 deg) and then winds the slack that step made (the backstop holds the
+        duty against the springs (sprag #1 drives the big gear, after the collar screws out of the drum and the sleeve's play), each BACKWARD
+        step first screws the winch collar into the drum's dogs and then winds the slack that step made (the backstop holds the
         cock); a step lasts at least its TIMELINE duration (the reversal gaps). A TIMELINE with one cock and one take-up
         entry gives the plain cock then take-up."""
         B = self.B
@@ -558,11 +558,12 @@ class Mission:
             if dw > 0:
                 last_fwd_end = self.wt[-1] if self.wt[-1] < t else t
         mm = st.get("mm_per_deg", 0.567)
+        n_c = max(1, sum(1 for x in steps if x[0] in ("cock", "re_cock")))   # one cock entry per step (4 entries a step)
         if n_f > 1:
-            text = (f"{n_f} interleaved steps (D51 TIMELINE, D52 winch): wiper FORWARD about {w_f / n_f:.0f} deg: the first "
+            text = (f"{n_c} interleaved steps (D51 TIMELINE, D52 winch): wiper FORWARD about {w_f / n_c:.0f} deg: the first "
                     f"{PIN_TRAVEL:.0f} deg screw the winch collar out of the drum's dogs, the sleeve's play ends at {PLAY_DEG:g}, then "
-                    f"the carriage draws about {(w_f / n_f - PLAY_DEG) * mm:.0f} mm and that much line goes slack between the drum and "
-                    f"the yoke post; then BACKWARD about {w_b / max(1, n_b):.0f} deg: the first {PIN_TRAVEL:.0f} deg screw the collar "
+                    f"the carriage draws about {(w_f / n_c - PLAY_DEG) * mm:.0f} mm and that much line goes slack between the drum and "
+                    f"the yoke post; then BACKWARD about {w_b / n_c:.0f} deg: the first {PIN_TRAVEL:.0f} deg screw the collar "
                     f"back in, the rest winds the slack (stops at 3 N); the backstop holds the cock. Cock stop at {B.cock_stop:.0f} "
                     f"deg of drive, {B.cock_frac * B.n['stroke']:.0f} mm drawn.")
         else:

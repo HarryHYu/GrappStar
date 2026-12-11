@@ -125,12 +125,22 @@ CADV.boot(function () {
 
   // ------------------------------------------------------------------ phase bar and list
   const bar = $('#bar'), segs = [];
+  // the stepped cock (D51j / D52) is 4 phases per step; one button per run of steps keeps the list short
+  const STEP = /^(re_)?(unclutch|cock|clutch_in|take_up)$/;
+  function stepGroup(nm) {
+    const m = nm.match(STEP); if (!m) return null;
+    return { key: (m[1] || '') + 'cock', label: m[1] ? 're cock' : 'cock', cock: m[2] === 'cock' ? 1 : 0, parts: 'unclutch, cock, clutch in, take up' };
+  }
+  let lastB = null;
   PH.forEach((p, i) => {
     const s = document.createElement('div'); s.className = 'seg';
     s.style.left = (100 * (p.t0 - T0) / (T_END - T0)) + '%'; s.style.width = (100 * (p.t1 - p.t0) / (T_END - T0)) + '%';
     s.title = `${i + 1}. ${p.name.replace(/_/g, ' ')}: ${p.text || ''}`; bar.appendChild(s); segs.push(s);
+    const g = stepGroup(p.name);
+    if (g && lastB && lastB.grp === g.key) { p.btn = lastB; lastB.n += g.cock; lastB.textContent = `${lastB.i0} ${g.label} (${lastB.n} steps)`; return; }
     const b = document.createElement('button'); b.textContent = `${i + 1} ${p.name.replace(/_/g, ' ')}`; b.title = p.text || '';
     b.onclick = () => { t = p.t0 + 1e-4; lastS = -1; update(); }; $('#phases').appendChild(b); p.btn = b;
+    if (g) { b.grp = g.key; b.n = g.cock; b.i0 = i + 1; b.title = g.label + ': each step is ' + g.parts; } lastB = b;
   });
   const cur = document.createElement('div'); cur.className = 'cur'; bar.appendChild(cur);
   function scrub(e) { const r = bar.getBoundingClientRect(); t = T0 + (T_END - T0) * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
@@ -149,7 +159,7 @@ CADV.boot(function () {
 
   // ------------------------------------------------------------------ readout
   const cols = D.states || {};
-  const RO = [['wiper_deg', 'wiper', 'deg', 1], ['pin_out', 'pickup pin out', '', 2], ['carriage_mm', 'carriage drawn', 'mm', 1],
+  const RO = [['wiper_deg', 'wiper', 'deg', 1], ['pin_out', 'collar in', '', 2], ['carriage_mm', 'carriage drawn', 'mm', 1],
     ['line_out_m', 'line out (from load)', 'm', 3], ['tension_n', 'line tension', 'N', 1], ['rover_m', 'rover moved', 'm', 3],
     ['dart_x_m', 'tail knot from pivot', 'm', 3], ['dart_to_roller_m', 'tail knot to lip roller', 'm', 3], ['dart_pitch_deg', 'dart nose pitch', 'deg', 1],
     ['leg_deg', 'righting leg', 'deg', 1], ['pods_deg', 'pods', 'deg', 1], ['auger_turns', 'auger turns', '', 2]];
@@ -279,7 +289,7 @@ CADV.boot(function () {
     if (pi !== lastPhase) {
       lastPhase = pi; const p = PH[pi];
       $('#ptitle').textContent = `${pi + 1}. ${p.name.replace(/_/g, ' ')}`; $('#ptext').textContent = p.text || '';
-      segs.forEach((g, j) => g.classList.toggle('on', j === pi)); PH.forEach((q, j) => q.btn.classList.toggle('on', j === pi));
+      segs.forEach((g, j) => g.classList.toggle('on', j === pi)); PH.forEach(q => q.btn.classList.remove('on')); PH[pi].btn.classList.add('on');
     }
     readout(s);
     cur.style.left = (100 * (t - T0) / (T_END - T0)) + '%';

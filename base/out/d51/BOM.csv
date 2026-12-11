@@ -6,7 +6,7 @@ printed,drum_shear_pin,drum,PLA,6,0.3,1.6,"Torque limiter shear pin d4.8 (about 
 printed,frame_can_stay,frame,PLA,1,28.4,28.4,"can stay: post on the motor plate (2 x M3 x 12 into plate inserts), cable tie or hose clamp round the can through the cradle slots; reprint with the adapter"
 printed,frame_cheek_r,frame,PLA,1,205.4,205.4,"motor plate (y -10..0, front face = the spec's y 0): window for the puck adapter, 8 rim holes (M3 x 12 from the front into the puck lip), bridge to the motor leg (2 x M3 x 12), can stay and hood inserts; carved round the other subsystems"
 printed,frame_deck_1,frame,PLA,1,138.8,138.8,deck: M3 inserts for every frame foot; 3 x M3 rover holes (it is its own drill template)
-printed,frame_deck_2,frame,PLA,1,315.9,315.9,deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template)
+printed,frame_deck_2,frame,PLA,1,316.0,316.0,deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template)
 printed,frame_ebay,frame,PLA,1,175.3,175.3,"electronics bay: ESP32-S3 cradle (USB slot), BTS7960 on standoffs with vents, DRV8833, MP1584, HX711 pockets, fuse cradle, wire exits with tie anchors"
 printed,frame_ebay_esp_clamp,frame,PLA,1,1.6,1.6,"ESP32 hold-down over the module end, 2 x M3 x 8 into the cradle posts"
 printed,frame_ebay_lid,frame,PLA,1,71.4,71.4,"bay lid: grille over the BTS7960, 4 x M3 into the corner bosses"
@@ -21,7 +21,7 @@ printed,launch_muzzle_washer_l,launch,PLA,1,0.0,0.0,"Lip roller thrust washer (0
 printed,launch_muzzle_washer_r,launch,PLA,1,0.0,0.0,"Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot"
 printed,launch_rail_front,launch,PLA,1,137.8,137.8,"Rail front piece: shoe track end, spring anchor posts with straps, muzzle tie"
 printed,launch_rail_mid,launch,PLA,1,178.0,178.0,"Rail mid piece: shoe track, cheeks on the sleeve, big gear stub bosses (slot right, D hole left), lever seats, strut pilots (the old aim lug holes)"
-printed,launch_rail_rear,launch,PLA,1,126.6,126.6,"Rail rear piece: shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the spincast frame flange; no tether pulley: the line runs straight from the reel eye on the axis)"
+printed,launch_rail_rear,launch,PLA,1,126.6,126.6,"Rail rear piece: shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the winch frame flange; no tether pulley: the line runs straight from the reel eye on the axis)"
 printed,launch_rail_splice_l,launch,PLA,1,0.3,0.3,Top splice strap over the front rail joint (4 x M3 x 10 self tap)
 printed,launch_rail_splice_r,launch,PLA,1,0.3,0.3,Top splice strap over the front rail joint (4 x M3 x 10 self tap)
 printed,launch_seat_clip,launch,PLA,1,0.1,0.1,Head cap on the plunger pin (rests on the yoke block)
@@ -32,52 +32,47 @@ printed,launch_stop_spring_l,launch,PLA,1,84.6,84.6,"Carriage stop flexure: 15 l
 printed,launch_stop_spring_r,launch,PLA,1,84.6,84.6,"Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall"
 printed,launch_sw_home,launch,PLA,1,0.8,0.8,"SW_HOME printed flex lever on the right rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %)"
 printed,launch_sw_seated,launch,PLA,1,0.8,0.8,"SW_SEATED printed flex lever on the left rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %)"
-printed,launch_end_block,spincast,PLA,1,150.7,150.7,"End block and strut in one plate on the rail's outer wall: the launch sleeve end bushing with the thrust lip, the pad that fixes the rail at 34 deg (2 x M3 x 20 into the old aim lug pilots), 4 x M3 x 10 into deck inserts"
-printed,spincast_bracket,spincast,PLA,1,115.8,115.8,"Drive bracket on the deck: the cluster's two bushings (plate and rear arm), the lane's front bushing beyond the bevel apex, the SW_INDEX block bosses, 4 x M3 x 10 into deck inserts"
-printed,spincast_cover,spincast,PLA,1,40.2,40.2,"Nose cone with the EYE on the dart axis (rounded mouths): the line leaves straight towards the pusher; 3 rim tabs, M3 x 12 from the front into the frame plate; prints rim down"
-printed,spincast_drag,spincast,PLA,1,4.0,4.0,"Drag disc: 3 printed flexure fingers drag on the spool boss (no O-ring), spiral slot moves the pin"
-printed,spincast_frame,spincast,PLA,1,98.7,98.7,"Reel frame: rear plate (stub bushing, spool, cover, gear cap, lane bushing and guard socket, idler) and a U keel under the cover to the flange on the rail-rear block (4 x M3 x 20 from the block front); prints on the keel"
-printed,spincast_gear_cap,spincast,PLA,1,34.6,34.6,"Gear cap: encloses the lane gear, idler and rotor gear behind the frame plate and holds the idler axle at its outer end; the idler axle and 2 x M3 x 16 into the frame plate"
-printed,spincast_lane_guard,spincast,PLA,1,15.0,15.0,Lane guard tube d16: the lane turns inside it from the reel frame (keyed D socket) to just behind the bevel; prints on its flat
-printed,spincast_spool,spincast,PLA,1,24.8,24.8,"Stationary spool on the line axis: 12 m of 1 mm Dyneema (core d28 tapered, flanges d48 / d46); 3 x M3 x 8 through its tabs into the frame plate; the stub runs in its bore"
-printed,drum_coupler,drum,PPA-CF,1,89.3,89.3,"Coupler: 7 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring"
+printed,base_jetson_tray,winch,PLA,1,43.8,43.8,"Jetson tray on the deck front: ports at the deck edge, 4 x M3 x 10 into deck inserts, a strap round the kit"
+printed,launch_end_block,winch,PLA,1,147.5,147.5,"End block and strut in one plate on the rail's outer wall: the launch sleeve end bushing with the thrust lip, the pad that fixes the rail at 34 deg (2 x M3 x 20 into the old aim lug pilots), 4 x M3 x 10 into deck inserts"
+printed,winch_bracket,winch,PLA,1,90.5,90.5,"Drive bracket: idler axle bore and boss, the SW_INDEX block bosses, deck foot (4 x M3 x 10 into deck inserts); prints standing on its foot (the plate is a vertical wall, no support)"
+printed,winch_frame,winch,PLA,1,74.8,74.8,"Drum frame (one print, on the rear plate's block face, 5 walls): rear plate on the rail-rear block (4 x M3 x 20 from the block front), gear cheek and mid cheek bushings (the mid cheek is the collar's out-stop), far cheek with the bushing ring, the finger bar"
+printed,drum_coupler,drum,PPA-CF,1,89.1,89.1,"Coupler: 7 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring"
 printed,drum_coupler_hub,drum,PPA-CF,1,14.6,14.6,"Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole"
-printed,drum_shaft,drum,PPA-CF,1,45.1,45.1,"Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot)"
+printed,drum_shaft,drum,PPA-CF,1,53.7,53.7,"Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot)"
 printed,frame_motor_adapter,frame,PPA-CF,1,302.7,302.7,"puck adapter: slotted M6 holes (+-4 mm) for the motor bosses, rear lip with 8 M3 inserts for the rim screws; reprint when the motor is measured"
 printed,launch_big_gear,launch,PPA-CF,1,163.7,163.7,"Big gear m2.5: sector layer 27 of 40 teeth (rack, v10 release teeth) + full 40T layer (drive), SW_GAP cam bump, on the rail pin"
 printed,launch_drive_gear,launch,PPA-CF,1,29.9,29.9,"Drive gear m2.5 26T, sprag #1 inside on an integral key rib"
 printed,launch_gear_stub,launch,PPA-CF,1,18.8,18.8,"D51 fixed d20 stub for the big gear: head on the right cheek, key rib in sprag #2's inner race, D flat in the left cheek (takes the backstop torque), C clip groove; prints lying on its flat"
 printed,launch_seat_plunger,launch,PPA-CF,1,1.0,1.0,"SW_SEATED plunger: foot pad + stem with a 45 deg chamfer, clip groove on top"
 printed,launch_seat_pushrod,launch,PPA-CF,1,0.2,0.2,SW_SEATED pushrod d3.2 with the stem slot
-printed,launch_sleeve,launch,PPA-CF,1,70.3,70.3,"Launch sleeve d20 with its hex ring (slides on the main shaft hex, drives the sleeve both ways; prints ring down), flange, key rib for sprag #1, journals"
+printed,launch_sleeve,launch,PPA-CF,1,69.9,69.9,"Launch sleeve d20 with its hex ring (slides on the main shaft hex, drives the sleeve both ways; prints ring down), flange, key rib for sprag #1, journals"
 printed,launch_yoke_peg_l,launch,PPA-CF,1,1.2,1.2,"Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred"
 printed,launch_yoke_peg_m,launch,PPA-CF,1,0.8,0.8,"Centre spring peg across the yoke post fork (printed PPA-CF lying down, layers along the pin: 40 N in double shear; 1.4 g moving instead of 7 g of steel), pressed in"
 printed,launch_yoke_peg_r,launch,PPA-CF,1,1.2,1.2,"Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred"
-printed,spincast_bevel_a,spincast,PPA-CF,1,3.1,3.1,Bevel 20T m1.5 on the cluster shaft flat (a drop of CA): turns the drive onto the lane
-printed,spincast_bevel_b,spincast,PPA-CF,1,3.6,3.6,"Bevel 20T m1.5 on the lane's front flat: slid along the lane into mesh (towards the apex), a drop of CA"
-printed,spincast_cluster,spincast,PPA-CF,1,10.3,10.3,"Cluster spur 25T m1.5: meshes the coupler's 50T bus gear between the drive bracket's rear arm and its plate, on the cluster shaft flat (a drop of CA)"
-printed,spincast_gear,spincast,PPA-CF,1,15.2,15.2,Rotor gear 32T m1.5 on the stub's rear flat (a drop of CA): rotor 1.25 x wiper both ways
-printed,spincast_idler,spincast,PPA-CF,1,11.5,11.5,Idler 28T m1.5 on a 693ZZ: lane gear to rotor gear (same sense)
-printed,spincast_lane,spincast,PPA-CF,1,25.9,25.9,"Lane shaft d10 along the rail's motor side (rail y -68, w 42): from the reel frame plate bushing to the drive bracket's front bushing beyond the bevel apex; one flat full length (prints on it, diagonal on the bed)"
-printed,spincast_lane_gear,spincast,PPA-CF,1,5.5,5.5,"Lane gear 20T m1.5 behind the reel frame plate, on the lane flat (CA)"
-printed,spincast_pin,spincast,PPA-CF,1,0.2,0.2,"Pickup pin: slides in the rotor skirt; OUT (3 mm proud) when the rotor winds, IN when it unwinds, moved by the drag disc slot; its peg rides the slot"
-printed,spincast_rotor,spincast,PPA-CF,1,15.2,15.2,"Spincast rotor (the ground-station design) about the dart axis: skirt over the spool front, pickup pin guide, D bore on the stub flat (a drop of CA); prints face down"
-bought,693ZZ 3x8x4,bearings,,2,,,launch_muzzle_roller_brg spincast_idler_brg
+printed,winch_bushing,winch,PPA-CF,1,6.6,6.6,"Far bushing ring: in the far cheek's d35 seat round the shaft's d24 far journal, 2 x M3 x 8"
+printed,winch_collar,winch,PPA-CF,1,30.3,30.3,"Screw collar d46 x 18 with the internal 2-start thread and 6 dog teeth 5 tall: PPA-CF 100 percent, printed on its plain face (thread axis vertical, no support)"
+printed,winch_dog_ring,winch,PPA-CF,1,12.1,12.1,"Dog ring: near flange r 31.5 and 6 dog teeth 5 tall, on the drum's hub hex (CA); printed on its flange face"
+printed,winch_drum,winch,PPA-CF,1,19.2,19.2,"Drum: core r 20 x 10 wide, far flange r 31.5, hub hex for the dog ring; printed on the far flange. Light (about 14 g) so it spins up gently with the dart"
+printed,winch_finger,winch,PPA-CF,1,3.1,3.1,"Finger and drag pad (one print lying on its side, the 0.8 leaves in the layer plane): 2 x M3 x 10 from under the frame bar; the collar leaf makes the collar lag (it screws in on BACKWARD, out on FORWARD), the pad leaf brakes the drum rim lightly"
+printed,winch_gear,winch,PPA-CF,1,14.5,14.5,Drum gear 16T m2.5 face 12 on the shaft's D end (a drop of CA)
+printed,winch_idler,winch,PPA-CF,1,161.4,161.4,"Idler 76T m2.5 face 12, spoked; runs on the PPA-CF axle pin"
+printed,winch_idler_axle,winch,PPA-CF,1,7.4,7.4,"Idler axle pin d16 with a head: PPA-CF 100 percent, printed lying on its flat (layers along the pin), pressed into the drive bracket"
+printed,winch_shaft,winch,PPA-CF,1,57.1,57.1,"Drum shaft with the 2-start screw (d24, lead 36, 45 deg flanks): PPA-CF 100 percent, 5 walls, printed STANDING on its d24 far journal end with a brim (screw and shoulder cone need no support)"
+bought,693ZZ 3x8x4,bearings,,1,,,launch_muzzle_roller_brg
 bought,CSK20PP 20x47x14 sprag #1,bearings,,1,,,launch_sprag
 bought,CSK20PP 20x47x14 sprag #2 (backstop),bearings,,1,,,launch_backstop
 bought,M3 nut,fasteners,,2,,,launch_sw_seated_nut launch_sw_home_nut
 bought,M3 nyloc nut,fasteners,,1,,,launch_muzzle_roller_axle
-bought,M3x16 SHCS,fasteners,,2,,,launch_muzzle_roller_axle spincast_idler_axle
+bought,M3x16 SHCS,fasteners,,1,,,launch_muzzle_roller_axle
 bought,M3x6 SHCS,fasteners,,2,,,launch_sw_seated_screw launch_sw_home_screw
 bought,(part of the wiper motor),other,,1,,,frame_wiper_shaft
 bought,"12 V car wiper motor (self-locking worm), 2-wire rebuild",other,,1,,,frame_wiper_motor
 bought,"8 mm steel rod, 14 long, ends deburred",other,,1,,,launch_anchor_pin_m
-bought,"8 mm steel rod, 33 long, two 0.5 mm flats filed (spur 9 long from the rear end + 10, bevel end 6.5)",other,,1,,,spincast_cluster_shaft
-bought,"8 mm steel rod, 49 long, two 0.5 mm flats filed from the ends (gear end 8.5 long, rotor end 5 long)",other,,1,,,spincast_stub
 bought,"8 mm steel rod, cut to length (see note), ends deburred",other,,2,,,launch_anchor_pin_l launch_anchor_pin_r
 bought,BTS7960 43 A module (IBT-2),other,,1,,,frame_pcb_bts7960
 bought,Century C-243 (5/8 x 6-1/2 in x 0.054 in wire) extension spring,other,,3,,,launch_spring_l_hook_a launch_spring_r_hook_a launch_spring_m_hook_a
-bought,Dyneema braid 1 mm (LINE),other,,10,,,launch_line_a0 launch_line_a1 launch_line_a2 launch_line_a3 launch_line_a4 launch_line_a5 launch_line_a6 launch_line_a7 launch_line_a8 spincast_line_pack
+bought,Dyneema braid 1 mm (LINE),other,,9,,,launch_line_a0 launch_line_a1 launch_line_a2 launch_line_a3 launch_line_a4 launch_line_a5 launch_line_a6 launch_line_a7 launch_line_a8
+bought,"Dyneema braid 1 mm, 12 m (LINE)",other,,1,,,winch_line_pack
 bought,Espressif ESP32-S3-DevKitC-1-N8,other,,1,,,frame_pcb_esp32
 bought,inline ATO fuse holder + 20 A fuse,other,,1,,,frame_fuse_20a
 bought,"KEDGE v35 dart (reference, built separately)",other,,1,,,launch_dart
@@ -100,6 +95,7 @@ bought,"launch_spring_r_2 (bought, no bought_ref)",other,,1,,,launch_spring_r_2
 bought,"launch_spring_r_3 (bought, no bought_ref)",other,,1,,,launch_spring_r_3
 bought,"launch_spring_r_4 (bought, no bought_ref)",other,,1,,,launch_spring_r_4
 bought,"launch_spring_r_hook_c (bought, no bought_ref)",other,,1,,,launch_spring_r_hook_c
+bought,NVIDIA Jetson Orin Nano developer kit (in hand),other,,1,,,base_jetson
 bought,"perfboard 55 x 31 (dividers, pull-downs, 3V3 and GND buses), 2 x M3 x 10 on wall bosses",other,,1,,,frame_perfboard
-total,PLA,,PLA,46,,2366.2,793.3 m of 1.75 mm filament
-total,PPA-CF,,PPA-CF,22,,829.3,275.8 m of 1.75 mm filament
+total,PLA,,PLA,42,,2239.1,750.7 m of 1.75 mm filament
+total,PPA-CF,,PPA-CF,22,,1058.5,352.1 m of 1.75 mm filament

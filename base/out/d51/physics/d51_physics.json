@@ -346,7 +346,7 @@
   "v_when_taut_mps": 2.08,
   "peak_n": 29.0,
   "taut_peak_n": 8.3,
-  "note": "if the fire skipped stage 2 (the take-up at full draw) the 7.8 mm drawn from the cock stop would hang slack; the free drum (about 22 g reflected) would be jerked to the dart's speed through the line (EA 3 kN over 0.35 m): the two-stage fire leaves the line taut at the pad tension (0.3 N) instead"
+  "note": "if the fire skipped stage 2 (the take-up at full draw) the 7.8 mm drawn from the cock stop would hang slack; the free drum (about 22 g reflected) would be jerked to the dart's speed through the line (EA 3 kN over 0.35 m): the two-stage fire leaves the line taut at the pad tension (about 0.5 N) instead"
  },
  "strength": {
   "tow_75n": {

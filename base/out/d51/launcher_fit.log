@@ -1,9 +1,9 @@
 {
  "out": "out35",
  "ref": "out30",
- "states": 499,
+ "states": 585,
  "build": "D51",
- "params_version": "1.6.0-D51",
+ "params_version": "1.7.0-D51",
  "overlaps_new": {},
  "overlaps_ref": {
   "launch_spring_m_0": [
@@ -12,7 +12,7 @@
    {}
   ],
   "launch_spring_m_2": [
-   289.657,
+   290.625,
    "re_cock",
    {
     "aim_deg": 34.0,
@@ -21,16 +21,15 @@
    }
   ],
   "launch_spring_m_3": [
-   287.921,
-   "approach",
+   286.023,
+   "launch_stop_overshoot",
    {
     "aim_deg": 34.0,
-    "dart_flight": 1.0,
-    "dart_return": 0.9971000000000001
+    "launch_travel": -3.966666666666667
    }
   ],
   "launch_spring_m_1": [
-   291.405,
+   291.505,
    "re_cock",
    {
     "aim_deg": 34.0,
@@ -39,12 +38,12 @@
    }
   ],
   "launch_spring_m_4": [
-   279.251,
+   271.977,
    "approach",
    {
     "aim_deg": 34.0,
     "dart_flight": 1.0,
-    "dart_return": 0.9675375000000004
+    "dart_return": 0.9639952999999979
    }
   ],
   "launch_spring_bridge": [
@@ -56,12 +55,12 @@
    }
   ],
   "launch_spring_m_hook_a": [
-   25.735,
+   34.629,
    "approach",
    {
     "aim_deg": 34.0,
     "dart_flight": 1.0,
-    "dart_return": 0.9584000000000003
+    "dart_return": 0.9544887999999982
    }
   ],
   "launch_anchor_pin_m": [
@@ -76,7 +75,7 @@
  "overlaps_rope": {
   "launch_line_a8": [
    14.4,
-   "re_take_up",
+   "re_cock",
    {
     "aim_deg": 34.0,
     "dart_flight": 1.0,
@@ -89,51 +88,75 @@
    {}
   ],
   "launch_line_a7": [
-   14.395,
-   "launch_shot",
+   14.397,
+   "fire",
    {
-    "launch_travel": 240.86546738526
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999993035,
+    "dart_return": 0.0
    }
   ],
   "launch_line_a6": [
-   14.391,
-   "launch_sweep",
-   {}
+   14.393,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999993035,
+    "dart_return": 0.0
+   }
   ],
   "launch_line_a5": [
-   14.386,
-   "launch_sweep",
-   {}
+   14.39,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999993035,
+    "dart_return": 0.0
+   }
   ],
   "launch_line_a4": [
-   14.381,
-   "launch_shot",
+   14.387,
+   "fire",
    {
-    "launch_travel": 240.86546738526
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999993035,
+    "dart_return": 0.0
    }
   ],
   "launch_line_a2": [
-   14.372,
-   "launch_sweep",
-   {}
+   14.38,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999993035,
+    "dart_return": 0.0
+   }
   ],
   "launch_line_a3": [
-   14.377,
-   "launch_sweep",
-   {}
+   14.383,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999993035,
+    "dart_return": 0.0
+   }
   ],
   "launch_line_a0": [
-   14.362,
-   "launch_shot",
+   14.373,
+   "fire",
    {
-    "launch_travel": 240.86546738526
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999993035,
+    "dart_return": 0.0
    }
   ],
   "launch_line_a1": [
-   14.367,
-   "launch_shot",
+   14.377,
+   "fire",
    {
-    "launch_travel": 240.86546738526
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999993035,
+    "dart_return": 0.0
    }
   ]
  },
@@ -166,19 +189,19 @@
  "line_model_overlaps": {
   "rope | launch_line_a8": 14.4,
   "rope | launch_line_p": 29.72,
-  "rope | launch_line_a7": 14.395,
-  "rope | launch_line_a6": 14.391,
-  "rope | launch_line_a5": 14.386,
-  "rope | launch_line_a4": 14.381,
-  "rope | launch_line_a2": 14.372,
-  "rope | launch_line_a3": 14.377,
-  "rope | launch_line_a0": 14.362,
-  "rope | launch_line_a1": 14.367
+  "rope | launch_line_a7": 14.397,
+  "rope | launch_line_a6": 14.393,
+  "rope | launch_line_a5": 14.39,
+  "rope | launch_line_a4": 14.387,
+  "rope | launch_line_a2": 14.38,
+  "rope | launch_line_a3": 14.383,
+  "rope | launch_line_a0": 14.373,
+  "rope | launch_line_a1": 14.377
  },
  "rest": {
   "dart_vs_carriage_mm3": 0.0,
   "dart_down_0p5_vs_carriage_mm3": 398.348
  },
- "seconds": 152
+ "seconds": 200
 }
 FITS

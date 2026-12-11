@@ -2,9 +2,9 @@
 
 A rover fires an anchor dart (KEDGE) on a Dyneema tether. The dart films its flight and landing from a nose camera,
 screws itself into the ground, and the rover winches itself out against it. Then the dart lets go and is reeled home.
-Current base: D51 MVP (8 Dec 2026). One 12 V wiper motor; its direction picks the job: FORWARD cocks and fires, BACKWARD
-reels with a spincast reel that sits IN LINE behind the rail (the line runs straight from its eye to the dart, no
-pulley; D51g). The rail is fixed at 34 deg; three springs, about 6.4 m. The D50 base (selector drum, aim, capstan reel unit) is
+Current base: D51 MVP (8 Dec 2026), D52 winch drum (11 Dec 2026). One 12 V wiper motor; its direction picks the job:
+FORWARD cocks and fires, BACKWARD reels with a self-clutching winch drum behind the rail (the line leaves the top of
+the drum straight to the dart, no pulley; D52). The rail is fixed at 34 deg; three springs, about 6.8 m. The D50 base (selector drum, aim, capstan reel unit) is
 archived on branch archive/d50-final and stays below for reference.
 
 Online: base station site https://claude.ai/artifact/5DbSKfyVkJ5iwBb2X2DQ4j (mission sim, assembly steps, measure
@@ -25,24 +25,23 @@ list, datasheet). Dart viewer https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f.
 5. **Try the whole mission on any PC first**: `cd jetson && python3 -m grappstar serve --sim`, then open
    http://localhost:8080: the operator page runs every step against the simulated base, dart and cameras.
 
-## D51 MVP (8 Dec 2026): fire and reel, one motor, direction picks the job
+## D51 MVP (8 Dec 2026, D52 winch drum 11 Dec 2026): fire and reel, one motor, direction picks the job
 
 | Area | State |
 |---|---|
-| Spec | `base/spec/D51.md` v2.1 (mechanism, line path, states, switches, trips), DECISIONS D51 to D51j, BASE_SPEC section 15, params `D51` block (build with `GRAPPSTAR_BUILD=D51`) |
-| Mechanism | FORWARD: D50 launch drive kept (sprag #1, two-layer big gear, rack, flexure stops) with THREE Century C-243 springs (D51i: the third on the centreline 10 mm over the dart, from a yoke post to a bridge over the front anchor posts); the cock is interleaved with the take-up (D51j: 16 steps of 25 wiper deg, each followed by winding its 14 mm of slack), cock stop 395, release 432.7, rest 553.8. BACKWARD: the owner's spincast reel IN LINE behind the rail's rear end (D51g; D51h compact: 12 m of line, no 608, gear cap and lane guard): the spool axis is the line axis, the line runs straight from the eye through the pusher hole to the tail knot, no pulley, no bend. Drive: coupler 50T, cluster 25T, ONE bevel pair 20T/20T, a lane shaft beside the rail, lane gear 20T, idler 28T, rotor gear 32T (rotor 1.25 x wiper, both ways). Sprag #2 is the big gear backstop so reeling never de-cocks (no de-cock). Rail fixed at 34 deg by the end block |
-| Parts | 63 printed (D50: 197), one deck tile long and two wide (248 x 273 mm); envelope 572 x 303 x 430 mm (was 589 x 313 x 422). Bought, all in hand, nothing to buy: wiper, 2 x CSK20PP, 2 x 693ZZ, 3 springs, 8 mm rod, ESP32-S3 DevKitC-1, BTS7960 (no 608, N20, DRV8833, MP1584, AS5600, HX711) |
-| Checks | exact-mesh audit over the whole D51 mission (16 interleaved cock steps, fire, flight, tow, reel in, approach, re-cock): CLEAN (117 parts, 43989 states, global refine); the three spur meshes and the bevel mesh mesh at every angle with real backlash; line check CLEAN (196 states): the line leaves the eye on its axis whenever it is taut, a cock step's 14 mm of slack hangs at most 37 mm and touches nothing, nothing touches the line at the shot but the eye; launcher_fit: KEDGE v35 FITS |
-| Physics | 6.38 m at 34 deg with a 0.8 N spincast peel (7.20 m at 0.5 N), three springs 18.1 J, v35 249.6 g at 9.41 m/s, up to 35 g on the dart; cock 4.6 N m (6.6 A, trip 8 A, shear pin about 7 N m); stop units take 5.48 J, the carriage brings 4.5 J; tension law T = 14.3 x (21 / r_pack) x (I - I_free) - 1.5; the carriage stays on its stop in a tow beyond 0.9 m at 40 N, 1.2 m at 50 N (`base/out/d51/physics`) |
-| Print pack | `base/out/d51/pack`: PLA 9 plates, about 2.37 kg, 64 h; PPA-CF 3 plates, about 0.83 kg, 38 h; `grappstar_d51_print_pack.zip` (STL by material, 3MF plates, print sheet) |
-| Pages | `base/out/d51/sim.html` (mission sim), `base/out/d51/assembly.html` (build steps), `base/out/d51/guide.pdf` (build sheet with "how the reel works"), `base/out/d51/BOM.md`, reel close-ups `base/out/d51/shots/inline/` |
-| Firmware | base-2.0.0 (fw-base) follows D51 (pins, directions); D51h / D51i / D51j change the params it reads: spool_r 14 / 21, line_m 12, k_n_per_a 14.3, trips_a.cock 8, tow_cap_m 0.9 / 1.2, and the new cock_steps (the interleaved cock): regenerate params_gen.h |
+| Spec | `base/spec/D51.md` v3.0 (mechanism, line path, states, firmware keys, strength), DECISIONS D51 to D52d, BASE_SPEC section 15, params `D51` block 1.7.0 (build with `GRAPPSTAR_BUILD=D51`) |
+| Mechanism | FORWARD: D50 launch drive kept (sprag #1, two-layer big gear, rack, flexure stops) with THREE Century C-243 springs (D51i); the sleeve's hex ring has 36 deg of play on the shaft (D52a), so every forward run frees the winch drum first; the cock is interleaved with the take-up (24 steps of 17.1 drive deg, 9.7 mm each), cock stop 411; the FIRE in three stages (to the plateau 428.5, a take-up at full draw, forward through the play to the release 432.7): no slack at the shot. BACKWARD: the D52 WINCH DRUM behind the rail's rear end, its shaft along the wiper shaft: the line leaves the TOP of the drum tangentially on the line axis, straight through the pusher hole to the tail knot. Spur drive 30T / 76T / 16T (drum 1.875 x wiper). Clutch: a screw collar on a 2-start lead 36 screw (45 deg flanks, d24 PPA-CF shaft) with 6 dog teeth 5 tall: BACKWARD screws it into the drum, FORWARD out; a finger makes it lag, a drag pad on the rim. Sprag #2 is the big gear backstop (no de-cock). Rail fixed at 34 deg by the end block. Jetson Orin Nano on the deck front |
+| Parts | 59 printed (D50: 197; D51 v2.1: 63), one deck tile long and two wide (248 x 273 mm); envelope 527 x 303 x 430 mm (was 572 x 303 x 430). Bought, all in hand, nothing to buy: wiper, 2 x CSK20PP, 1 x 693ZZ, 3 springs, 8 mm rod, ESP32-S3 DevKitC-1, BTS7960, the Jetson (no steel shafts in the winch: the drum shaft and the idler pin are printed solid PPA-CF) |
+| Checks | exact-mesh audit over the whole D51 mission (24 interleaved cock steps, the three-stage fire, flight, tow, reel in, approach, re-cock): CLEAN (110 parts, 42482 states, global refine; the collar 0.3 mm off the mid cheek, the cocked yoke 5 mm from the winch); the winch meshes (30T / 76T / 16T) mesh at every angle with the backlash split evenly; line check CLEAN (367 states): at most 4.0 deg at the drum, a cock step's 9.7 mm of slack hangs at most 32 mm and clears every part by 2.8 mm; launcher_fit: KEDGE v35 FITS |
+| Physics | 6.80 m at 34 deg with the 1.5 N drag pad (7.29 m at 1 N), 9.17 m/s, the free drum spinning up with the dart: peak line tension 8.3 N at full draw (24 g of drum and line reflected), 3000 rpm, 0.9 J; 0.57 m of line thrown after the landing; cock 4.6 N m (6.6 A, trip 8 A, shear pin about 7 N m); tension law T = 14.8 x (29 / r_pack) x (I - I_free) - 1.5; strength at 75 N and the pin slip (`base/out/d51/physics`) |
+| Print pack | `base/out/d51/pack`: PLA 8 plates, about 2.24 kg, 60 h; PPA-CF 4 plates, about 1.06 kg, 48 h (100 percent infill parts counted solid); `grappstar_d51_print_pack.zip` (STL by material, 3MF plates, print sheet with settings) |
+| Pages | `base/out/d51/sim.html` (mission sim), `base/out/d51/assembly.html` (build steps), `base/out/d51/guide.pdf` (build sheet with "how the winch works"), `base/out/d51/BOM.md`, winch close-ups `base/out/d51/shots/inline/`; explainer `base/out/explainer/clutch_drum_cad.html` (the clutch from the CAD), reel, reel drive, chain, parts gallery; system sim `base/out/system/sim.html` |
+| Firmware | base-2.0.0 (fw-base) follows D51 (pins, directions); D52 changes the params and the sequence: rotor_ratio 1.875, spool_r 20 / 29, k_n_per_a 14.81, cock stop 411, fire stop 428.5, cock_steps (24 x 17.125, play 36, clutch 29.33, play_duty 0.3); the play, the three-stage fire and the soft play are new firmware work (D51.md section 6) |
 
-Open D51 items: the cover eye takes the reel's own 39 deg turn (first tows 40 N and short, check it for wear); the
-drag disc's printed fingers set the pickup-pin drag (bench check G16); the real peel force decides the range (G15);
-two 693ZZ needed (count left after the dart, C3); no spring guard (D51c: operator rules); the reel and its gears
-overhang the deck by about 240 mm behind the rail (no guard on the lane or the rear gears); a cocked launcher can only
-be emptied by firing; the wiper is still unmeasured (A1 to A8).
+Open D51 / D52 items: the drag pad sets the range and the loose line thrown after the landing (bench check G15); the
+collar must walk without turning (finger force, G16); the bus gear runs at SF 1.0 against the running allowable at a
+shear pin slip (static about 3.3); no spring guard (D51c: operator rules); the drum hangs about 72 mm behind the deck
+(no guard over the drum gear); a cocked launcher can only be emptied by firing; the wiper is still unmeasured (A1 to A8).
 
 ## D50 update (6 Nov 2026): reel unit on the deck behind the launcher
 

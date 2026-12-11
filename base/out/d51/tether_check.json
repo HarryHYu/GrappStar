@@ -1,144 +1,284 @@
 {
- "states": 196,
+ "states": 367,
  "dt": 0.5,
  "line_r": 0.5,
  "hits": {},
  "clean": true,
  "line_by_phase": {
   "load": {
-   "eye_dev_deg": 0.0,
-   "max_bend_deg": 0.0,
-   "bend_at": "none",
-   "bends_deg": {},
+   "eye_dev_deg": 0.84,
+   "max_bend_deg": 0.84,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 0.84
+   },
    "touches": [],
-   "reel_cone_deg": 38.3
+   "reel_cone_deg": 2.8
+  },
+  "unclutch": {
+   "eye_dev_deg": 3.18,
+   "max_bend_deg": 3.18,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 3.18
+   },
+   "touches": [],
+   "reel_cone_deg": 5.2
   },
   "cock": {
+   "eye_dev_deg": 2.16,
+   "max_bend_deg": 2.16,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 2.16
+   },
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 4.2,
+   "max_slack_mm": 9.7,
+   "max_sag_mm": 32.3
+  },
+  "clutch_in": {
    "eye_dev_deg": 0.0,
    "max_bend_deg": 0.0,
    "bend_at": "none",
    "bends_deg": {},
-   "touches": [],
-   "reel_cone_deg": 38.3,
-   "max_slack_mm": 14.2,
-   "max_sag_mm": 36.5
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 0.0,
+   "max_slack_mm": 9.7,
+   "max_sag_mm": 32.3
   },
   "take_up": {
+   "eye_dev_deg": 3.6,
+   "max_bend_deg": 3.6,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 3.6
+   },
+   "touches": [
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 5.6,
+   "max_slack_mm": 9.6,
+   "max_sag_mm": 29.3
+  },
+  "fire_arm": {
+   "eye_dev_deg": 3.6,
+   "max_bend_deg": 3.6,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 3.6
+   },
+   "touches": [],
+   "reel_cone_deg": 5.6
+  },
+  "fire_draw": {
    "eye_dev_deg": 0.0,
    "max_bend_deg": 0.0,
    "bend_at": "none",
    "bends_deg": {},
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 0.0,
+   "max_slack_mm": 7.8,
+   "max_sag_mm": 12.8
+  },
+  "fire_clutch": {
+   "eye_dev_deg": 0.0,
+   "max_bend_deg": 0.0,
+   "bend_at": "none",
+   "bends_deg": {},
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 0.0,
+   "max_slack_mm": 7.8,
+   "max_sag_mm": 12.8
+  },
+  "fire_take_up": {
+   "eye_dev_deg": 4.04,
+   "max_bend_deg": 4.04,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 4.04
+   },
+   "touches": [
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 6.0,
+   "max_slack_mm": 5.5,
+   "max_sag_mm": 10.7
+  },
+  "fire_unclutch": {
+   "eye_dev_deg": 4.04,
+   "max_bend_deg": 4.04,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 4.04
+   },
    "touches": [],
-   "reel_cone_deg": 38.3,
-   "max_slack_mm": 14.2,
-   "max_sag_mm": 36.5
+   "reel_cone_deg": 6.0
   },
   "fire": {
-   "eye_dev_deg": 0.0,
-   "max_bend_deg": 0.0,
-   "bend_at": "none",
-   "bends_deg": {},
+   "eye_dev_deg": 4.03,
+   "max_bend_deg": 4.03,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 4.03
+   },
    "touches": [],
-   "reel_cone_deg": 38.3
+   "reel_cone_deg": 6.0
   },
   "flight": {
-   "eye_dev_deg": 0.0,
-   "max_bend_deg": 12.28,
+   "eye_dev_deg": 0.71,
+   "max_bend_deg": 12.22,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 12.28,
-    "pusher hole": 9.11
+    "lip roller": 12.22,
+    "pusher hole": 3.95
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.3
+   "reel_cone_deg": 2.7
   },
   "anchor": {
-   "eye_dev_deg": 0.0,
-   "max_bend_deg": 12.28,
+   "eye_dev_deg": 0.26,
+   "max_bend_deg": 12.22,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 12.28,
-    "pusher hole": 4.21
+    "lip roller": 12.22,
+    "pusher hole": 3.95
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.3
+   "reel_cone_deg": 2.3
+  },
+  "tow_clutch": {
+   "eye_dev_deg": 0.26,
+   "max_bend_deg": 12.22,
+   "bend_at": "lip roller",
+   "bends_deg": {
+    "lip roller": 12.22,
+    "pusher hole": 3.95
+   },
+   "touches": [
+    "launch_muzzle_roller"
+   ],
+   "reel_cone_deg": 2.3
   },
   "tow": {
-   "eye_dev_deg": 0.0,
-   "max_bend_deg": 12.28,
+   "eye_dev_deg": 0.65,
+   "max_bend_deg": 12.22,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 12.28,
-    "pusher hole": 4.21
+    "lip roller": 12.22,
+    "pusher hole": 3.95
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.3
+   "reel_cone_deg": 2.6
   },
   "release": {
-   "eye_dev_deg": 0.0,
-   "max_bend_deg": 12.28,
+   "eye_dev_deg": 0.65,
+   "max_bend_deg": 12.22,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 12.28,
-    "pusher hole": 4.21
+    "lip roller": 12.22,
+    "pusher hole": 3.58
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.3
+   "reel_cone_deg": 2.6
   },
   "reel_in": {
-   "eye_dev_deg": 0.0,
-   "max_bend_deg": 12.27,
+   "eye_dev_deg": 0.79,
+   "max_bend_deg": 12.21,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 12.27,
-    "pusher hole": 4.21
+    "lip roller": 12.21,
+    "pusher hole": 3.57
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.3
+   "reel_cone_deg": 2.8
   },
   "approach": {
-   "eye_dev_deg": 0.0,
-   "max_bend_deg": 11.48,
+   "eye_dev_deg": 0.84,
+   "max_bend_deg": 11.46,
    "bend_at": "lip roller",
    "bends_deg": {
-    "lip roller": 11.48,
-    "pusher hole": 4.21
+    "lip roller": 11.46,
+    "pusher hole": 3.44
    },
    "touches": [
     "launch_muzzle_roller"
    ],
-   "reel_cone_deg": 38.3
+   "reel_cone_deg": 2.8
+  },
+  "re_unclutch": {
+   "eye_dev_deg": 3.18,
+   "max_bend_deg": 3.18,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 3.18
+   },
+   "touches": [],
+   "reel_cone_deg": 5.2
   },
   "re_cock": {
    "eye_dev_deg": 0.0,
    "max_bend_deg": 0.0,
    "bend_at": "none",
    "bends_deg": {},
-   "touches": [],
-   "reel_cone_deg": 38.3,
-   "max_slack_mm": 14.2,
-   "max_sag_mm": 36.5
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 0.0,
+   "max_slack_mm": 9.7,
+   "max_sag_mm": 32.3
   },
-  "re_take_up": {
+  "re_clutch_in": {
    "eye_dev_deg": 0.0,
    "max_bend_deg": 0.0,
    "bend_at": "none",
    "bends_deg": {},
-   "touches": [],
-   "reel_cone_deg": 38.3,
-   "max_slack_mm": 14.2,
-   "max_sag_mm": 35.4
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 0.0,
+   "max_slack_mm": 9.7,
+   "max_sag_mm": 32.3
+  },
+  "re_take_up": {
+   "eye_dev_deg": 3.6,
+   "max_bend_deg": 3.6,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 3.6
+   },
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 5.6,
+   "max_slack_mm": 9.6,
+   "max_sag_mm": 32.0
   }
  },
- "line_note": "eye_dev_deg: angle between the line leaving the eye and the reel axis (the line axis, parallel to the dart axis through the tail knot); max_bend_deg: largest bend between the eye and the dart tail; touches: parts the line touches outside the reel (the pusher hole, the cradle and the lip roller are on the carriage); reel_cone_deg: the line's turn at the eye from inside the reel (the spincast nose cone, a fixed property of the reel); max_slack_mm / max_sag_mm (D51j cock steps): the most line a cock step leaves slack and how far it hangs below the line between the eye and the yoke post (touches lists any part it meets: none)"
+ "line_note": "eye_dev_deg: angle between the line leaving the top of the winch drum and the line axis (parallel to the dart axis through the tail knot; the drum's tangent point is on it at the mid pack radius, 4.5 mm above or below it full or empty); max_bend_deg: largest bend between the drum and the dart tail; touches: parts the line touches outside the drum (the pusher hole, the cradle and the lip roller are on the carriage); reel_cone_deg: the line's turn where it leaves the drum (from the pack's tangent to the line: the same angle, the exit is tangential); max_slack_mm / max_sag_mm (D51j cock steps): the most line a cock step leaves slack and how far it hangs below the line between the drum and the yoke post (touches lists any part it meets)"
 }

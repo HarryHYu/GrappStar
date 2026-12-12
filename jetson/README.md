@@ -24,6 +24,10 @@ intrinsics (`calib/intrinsics.json`). Found there:
 - Base board (12 Dec, bare ESP32-S3 on USB, fw base-2.0.0 flashed from the Jetson): ping, status, STOP and restart
   work; 10 min of ping + status, about 22,000 commands, 0 errors, ping median 1.8 ms, max 8.1 ms. Not tested: motors,
   switches, battery sense, unplugging USB while the app runs.
+- Dart board (12 Dec, bare XIAO on USB, fw kedge-dart-v4.4 flashed from the Jetson): boots, KEDGE WiFi, status (127 reads,
+  0 errors) and stop. It was reported very hot after about 40 min: find out why before powering it again.
+- Joining KEDGE on the built-in WiFi takes the Jetson off the home network, and it did not rejoin by itself afterwards
+  (about 20 min offline). Plug in Ethernet before a dart test.
 - The calibration board can be a laptop screen: show a 10 x 7 square board full screen, measure a square
   (21 mm on Harry's laptop) and pass it as `--square`.
 

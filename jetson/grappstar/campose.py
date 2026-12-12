@@ -54,6 +54,8 @@ def _rail_y_m(params) -> Optional[float]:
     return None
 
 
+MOUNT_NOT_MEASURED = ("rover camera lens is calibrated, its height and tilt on the rover are not measured: ranges are rough. "
+                      "Once it is mounted: python3 -m grappstar calibrate mount")
 DEFAULT_DECK_HEIGHT_M = 0.15   # base deck top above the ground on the rover: MEASURE (settings.json deck_height_m)
 
 
@@ -124,6 +126,7 @@ def camera_model(calib_path: Optional[str], size=(1280, 720), params_path: str =
     camera ground point into the range and bearing the ballistics and the operator need."""
     from .vision.target import CameraModel
     from .sim.world import default_rover_model
+    lens = "default intrinsics"
     if calib_path and os.path.exists(calib_path):
         m = CameraModel.load(calib_path)
         m.notes = (m.notes or "") + " (calibration file)"
@@ -131,13 +134,23 @@ def camera_model(calib_path: Optional[str], size=(1280, 720), params_path: str =
     else:
         m = default_rover_model(*size)
         src = "default guesses"
+        # `calibrate intrinsics` alone saves the lens (intrinsics.json next to calib_path); rovercam.json only exists
+        # after `calibrate mount`. Use the measured lens now. uncalibrated stays True: height and tilt are still guesses.
+        intr_path = os.path.join(os.path.dirname(calib_path), "intrinsics.json") if calib_path else None
+        if intr_path and os.path.isfile(intr_path):
+            from .vision.calibrate import camera_from, load_json
+            m = camera_from(load_json(intr_path), {"height_m": m.height_m, "pitch_deg": m.pitch_deg})
+            m.uncalibrated = True
+            m.notes = MOUNT_NOT_MEASURED
+            lens = "measured intrinsics"
+            src = "default guesses with measured intrinsics"
     pose = find_camera_pose(load_params(params_path), deck_height_m)
     offset = 0.0
     lateral = 0.0
     if pose:
         if src != "calibration file":
             m.height_m, m.pitch_deg = pose["height_m"], pose["pitch_deg"]
-            src = pose["source"] + " with default intrinsics"
+            src = pose["source"] + f" with {lens}"
         if pose.get("pivot_x_m") is not None:
             offset = pose["x_m"] - pose["pivot_x_m"]
         if pose.get("y_m") is not None and pose.get("rail_y_m") is not None:

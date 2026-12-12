@@ -19,6 +19,11 @@ intrinsics (`calib/intrinsics.json`). Found there:
 - Firefox on JetPack 6.2 is a snap and does not start. On the Jetson's own screen use `python3 -m grappstar desk`
   (a desktop window, no browser); phones and laptops still use the web page.
 - Kiyo X USB ID is 1532:0e06 (the rule now has it). 1280x720 MJPG gives about 50 fps in room light, 1080p 30.
+- The lens calibration (`calib/intrinsics.json`) is used from 12 Dec on; before that the app ignored it until
+  `calibrate mount` was done. Ranges stay marked rough until the camera is mounted and `calibrate mount` is run.
+- Base board (12 Dec, bare ESP32-S3 on USB, fw base-2.0.0 flashed from the Jetson): ping, status, STOP and restart
+  work; 10 min of ping + status, about 22,000 commands, 0 errors, ping median 1.8 ms, max 8.1 ms. Not tested: motors,
+  switches, battery sense, unplugging USB while the app runs.
 - The calibration board can be a laptop screen: show a 10 x 7 square board full screen, measure a square
   (21 mm on Harry's laptop) and pass it as `--square`.
 

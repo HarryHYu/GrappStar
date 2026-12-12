@@ -97,8 +97,10 @@ global variables (9 %), with no warnings. A compile only shows the code builds; 
    ```
 
    The board waits only a short while for the Serial Monitor at start-up, so you may miss `HELLO`. That is fine.
-   With USB only, `vbat` reads about 0: that is normal. Motor commands are refused with `NO_POWER` until the battery
-   is in. Without the GPIO21 jumper (`SW_HOME` open) the base boots `COCKED` with the count unknown: it treats an open
+   With the voltage divider wired and USB only, `vbat` reads about 0: that is normal, and motor commands are refused
+   with `NO_POWER` until the battery is in. A BARE board (no divider on GPIO2, nothing on GPIO1) floats: it read
+   `vbat` about 9 and `amps` 7.8 on the real board (12 Dec 2026), so `NO_POWER` does NOT protect it. Wire the
+   divider before the motor driver, and send no motor command to a bare board. Without the GPIO21 jumper (`SW_HOME` open) the base boots `COCKED` with the count unknown: it treats an open
    carriage contact as a drawn spring.
 4. Type this in the box at the top and press Enter:
 

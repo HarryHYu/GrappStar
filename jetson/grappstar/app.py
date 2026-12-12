@@ -152,7 +152,9 @@ class App:
             self.cam_model = default_rover_model(*self.cfg.rover_size)
             self.syslog.warn(f"rover camera model: default guesses ({e})")
         if getattr(self.cam_model, "uncalibrated", False):
-            self.syslog.warn("rover camera intrinsics not calibrated: python3 -m grappstar calibrate intrinsics")
+            from .campose import MOUNT_NOT_MEASURED
+            self.syslog.warn(MOUNT_NOT_MEASURED if self.cam_model.notes == MOUNT_NOT_MEASURED else
+                             "rover camera intrinsics not calibrated: python3 -m grappstar calibrate intrinsics")
 
     def _start_cameras(self) -> None:
         from .video.camera import Camera

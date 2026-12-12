@@ -112,3 +112,17 @@ def test_ballistics_with_pivot_range_prefers_high_pitch(tmp_path):
     s = b.solve(t["range_m"])
     assert s.reachable and s.pitch_deg > 38          # high branch
     assert b.solve(4.65).pitch_deg != s.pitch_deg     # the camera range alone would aim elsewhere
+
+
+def test_measured_lens_used_before_the_mount_step(tmp_path):
+    """calibrate intrinsics alone: the app uses the measured lens, and still says the ranges are rough."""
+    import json
+    (tmp_path / "intrinsics.json").write_text(json.dumps(dict(
+        fx=861.1, fy=859.1, cx=641.3, cy=362.2, dist=[0.05, -0.12, 0.0, 0.0, 0.0], calib_size=[1280, 720],
+        uncalibrated=False)))
+    p = tmp_path / "params.py"
+    p.write_text("FRAMEWORK = dict(kiyo=dict(z=380.0, tilt_deg=14.0, x=100.0))\nLAUNCH = dict(pivot_x=60.0)\n")
+    m = campose.camera_model(str(tmp_path / "rovercam.json"), params_path=str(p))
+    assert m.fx == 861.1 and m.dist[1] == -0.12 and m.calib_size == (1280, 720)
+    assert m.pitch_deg == 14.0 and "measured intrinsics" in m.pose_source
+    assert m.uncalibrated and m.notes == campose.MOUNT_NOT_MEASURED

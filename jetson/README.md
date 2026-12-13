@@ -358,6 +358,18 @@ read it, so you do not have to type options. Options typed on the command line s
 `deck_height`, `dart_cam_calib` (section 7b), `dart_hfov_deg` (lens guess without a calibration, default 135),
 `dart_aspect` (`4:3` or `16:9`), `dart_video_latency_s` (capture delay, section 12, default 0.06).
 
+### Quick switch: `setup/field.sh` (option A, no sudo)
+
+```bash
+bash setup/field.sh field    # dart on first: joins KEDGE, checks the dart answers, prints the phone address
+bash setup/field.sh home     # back to the home WiFi (remembers which one; retries for about 3 min)
+bash setup/field.sh status   # which network, and the page address
+```
+
+Its connection `grappstar-kedge` never starts by itself, so at home the Jetson does not jump to the dart when the
+dart is switched on (the `kedge` connection below, priority 10, does). The desk window also shows the phone address
+at the bottom right.
+
 ### Option A: the operator joins KEDGE too
 
 1. On the Jetson, find its KEDGE address:

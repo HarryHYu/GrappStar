@@ -108,9 +108,24 @@ def fmt(v) -> str:
     return str(v)
 
 
+def lan_addresses() -> list:
+    """IPv4 addresses of the WiFi and Ethernet interfaces (not loopback, docker or the USB gadget bridge)."""
+    try:
+        out = subprocess.run(["ip", "-4", "-o", "addr", "show"], capture_output=True, text=True, timeout=2).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    ips = []
+    for line in out.splitlines():
+        f = line.split()
+        if len(f) > 3 and not f[1].startswith(("lo", "docker", "l4tbr", "usb", "br-", "veth")):
+            ips.append(f[3].split("/")[0])
+    return ips
+
+
 class Desk:
     def __init__(self, root: tk.Tk, api: Api):
         self.root, self.api = root, api
+        self.port = int(api.url.rsplit(":", 1)[1])
         self.st: dict = {}
         self.prompt_id = None
         self.busy = False
@@ -225,9 +240,18 @@ class Desk:
         self.toast = tk.Label(right, text="", bg=PANEL, fg=FG, font=FONT_B, anchor="w", wraplength=600,
                               justify="left")
         self.toast.grid(row=17, column=0, sticky="ew", pady=(6, 0))
+        self.phone = tk.Label(right, text="", bg=PANEL, fg=DIM, font=FONT, anchor="w", justify="left")
+        self.phone.grid(row=18, column=0, sticky="ew", pady=(6, 0))
+        self.show_phone()
 
         threading.Thread(target=self.poll_status, daemon=True).start()
         self.tick()
+
+    def show_phone(self):
+        """The page address a phone on the same WiFi opens (refreshed every 5 s: the WiFi may change)."""
+        urls = [f"http://{ip}:{self.port}" for ip in lan_addresses()]
+        self.phone.configure(text="Phone (same WiFi): " + ("  ".join(urls) if urls else "no network"))
+        self.root.after(5000, self.show_phone)
 
     # ---- building blocks
     def section(self, parent, row, text):

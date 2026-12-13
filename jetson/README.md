@@ -28,6 +28,9 @@ intrinsics (`calib/intrinsics.json`). Found there:
   0 errors) and stop. It was reported very hot after about 40 min: find out why before powering it again.
 - Joining KEDGE on the built-in WiFi takes the Jetson off the home network, and it did not rejoin by itself afterwards
   (about 20 min offline). Plug in Ethernet before a dart test.
+- Capture dongle (13 Dec, no receiver): USB 534d:0021, YUYV 720x480 at 30 fps, 30 s with 0 failed reads, black frames.
+  Fixed names installed: /dev/grappstar-base and /dev/grappstar-dartcam work. The first base command right after
+  plugging in can come back BAD_JSON (board still booting); retry.
 - The calibration board can be a laptop screen: show a 10 x 7 square board full screen, measure a square
   (21 mm on Harry's laptop) and pass it as `--square`.
 

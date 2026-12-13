@@ -425,7 +425,7 @@ VTX powered without an antenna can burn out. Battery unplugged while you wire th
 On the Jetson:
 
 ```bash
-lsusb                                          # the dongle, CHECK its ID: 534d:2109 (MacroSilicon MS2109) expected
+lsusb                                          # the dongle: 534d:0021 (MacroSilicon MS210x, verified; some dongles are 534d:2109)
 v4l2-ctl --list-devices                        # which /dev/videoN belongs to which device
 ls -l /dev/grappstar-dartcam                   # the udev name, -> videoN
 v4l2-ctl -d /dev/grappstar-dartcam --list-formats-ext    # look for YUYV 720x480
@@ -649,7 +649,7 @@ README section 10 has more serial and camera cases.
 - The headless serial console on the USB-C port (section 4).
 - The barrel jack input range for the 3S pack and the pigtail polarity (section 2).
 - The WiFi and Ethernet interface names `wlP1p1s0` and `enP8p1s0` (section 2).
-- USB IDs: Kiyo X 1532:0e06 (verified), capture dongle 534d:2109 (sections 8.1, 8.2).
+- USB IDs: Kiyo X 1532:0e06 (verified), capture dongle 534d:0021 (verified 13 Dec; sections 8.1, 8.2).
 - RC832 supply voltage, NTSC mode on the Caddx Ant (section 8.1).
 - How well option A (operator on KEDGE) carries the video (section 5.4).
 - Everything D51 (section 13).

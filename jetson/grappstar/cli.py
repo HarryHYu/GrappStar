@@ -75,7 +75,7 @@ def cmd_cameras(a) -> int:
         if c.get("by_id"):
             print(f"    by-id: {c['by_id']}")
         for f in c.get("formats") or []:
-            sizes = ", ".join(f"{s.get('width')}x{s.get('height')}@{'/'.join(str(x) for x in s.get('fps', []))}"
+            sizes = ", ".join(f"{s.get('w')}x{s.get('h')}@{'/'.join(str(x) for x in s.get('fps', []))}"
                               for s in (f.get("sizes") or [])[:6]) if isinstance(f, dict) else str(f)
             name = f.get("fourcc") if isinstance(f, dict) else ""
             print(f"    {name}: {sizes}")

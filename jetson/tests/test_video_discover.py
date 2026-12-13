@@ -95,6 +95,7 @@ def test_guess_role():
     assert guess_role("/dev/v4l/by-id/usb-MACROSILICON_AV_TO_USB2.0-video-index0") == "dart"
     assert guess_role("DIGITNOW Video Capture") == "dart"
     assert guess_role("UVC Camera (534d:2109)") == "dart"
+    assert guess_role("/dev/v4l/by-id/usb-MACROSILICON_USB_Video_20200909-video-index0") == "dart"   # the real dongle (534d:0021)
     assert guess_role("Razer Kiyo X UVC") == "rover"     # rover wins over the generic UVC
     assert guess_role("Logitech C920") is None
 

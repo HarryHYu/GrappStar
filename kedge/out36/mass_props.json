@@ -1,0 +1,4493 @@
+{
+ "frame": "dart: nose tip x 0, +x to the tail, +y left, +z up (hull axis z 0), belly z -21 lying flat",
+ "poses": {
+  "folded": {
+   "leg_or_kick_deg": 0.0,
+   "deploy_deg": 0.0
+  },
+  "deployed": {
+   "leg_or_kick_deg": 0.0,
+   "deploy_deg": 46.75
+  },
+  "leg_out": {
+   "leg_or_kick_deg": 178.0,
+   "deploy_deg": 0.0
+  }
+ },
+ "print_rule": {
+  "rho_g_mm3": {
+   "PPA-CF": 0.0012,
+   "PETG": 0.00127,
+   "TPU": 0.00121,
+   "PLA": 0.00124
+  },
+  "pla_wall_mm": 1.7,
+  "pla_infill": 0.4,
+  "ppa_petg_tpu": "solid"
+ },
+ "ballast_g": 0.0,
+ "totals": {
+  "folded": {
+   "mass_g": 235.4,
+   "cg_mm": [
+    83.25,
+    0.04,
+    1.08
+   ]
+  },
+  "deployed": {
+   "mass_g": 235.4,
+   "cg_mm": [
+    81.22,
+    0.04,
+    -3.54
+   ]
+  },
+  "leg_out": {
+   "mass_g": 235.4,
+   "cg_mm": [
+    80.93,
+    0.04,
+    0.97
+   ]
+  }
+ },
+ "printed_g": 102.7,
+ "printed_by_material": {
+  "PPA-CF": 62.6,
+  "PETG": 13.4,
+  "TPU": 4.7,
+  "PLA": 22.1
+ },
+ "bought_g": 132.7,
+ "extras": [
+  [
+   "wiring + solder (v36: corridors beside the cells, deck to the tail)",
+   12.0,
+   [
+    95.0,
+    0.0,
+    -2.0
+   ]
+  ],
+  [
+   "glue, tape, heat shrink, zip ties",
+   3.0,
+   [
+    90.0,
+    0.0,
+    0.0
+   ]
+  ],
+  [
+   "tether knot and line in the tail plate",
+   0.5,
+   [
+    158.0,
+    0.0,
+    -2.4
+   ]
+  ]
+ ],
+ "parts": {
+  "frame": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "frame",
+   "material": "PPA-CF",
+   "volume_mm3": 29335.0,
+   "area_mm2": 39669.4,
+   "watertight": true,
+   "printed_g": 35.2,
+   "folded": {
+    "centroid_mm": [
+     70.68,
+     0.01,
+     -0.67
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      8014299.9,
+      16628.1,
+      2176376.6
+     ],
+     [
+      16628.1,
+      61983674.4,
+      -5821.6
+     ],
+     [
+      2176376.6,
+      -5821.6,
+      64058345.5
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     70.68,
+     0.01,
+     -0.67
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      8014299.9,
+      16628.1,
+      2176376.6
+     ],
+     [
+      16628.1,
+      61983674.4,
+      -5821.6
+     ],
+     [
+      2176376.6,
+      -5821.6,
+      64058345.5
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     70.68,
+     0.01,
+     -0.67
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      8014299.9,
+      16628.1,
+      2176376.6
+     ],
+     [
+      16628.1,
+      61983674.4,
+      -5821.6
+     ],
+     [
+      2176376.6,
+      -5821.6,
+      64058345.5
+     ]
+    ]
+   }
+  },
+  "tail_plate": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "tail_plate",
+   "material": "PPA-CF",
+   "volume_mm3": 4213.1,
+   "area_mm2": 3451.1,
+   "watertight": true,
+   "printed_g": 5.06,
+   "folded": {
+    "centroid_mm": [
+     157.73,
+     0.01,
+     0.16
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      870385.4,
+      -14.5,
+      -7469.4
+     ],
+     [
+      -14.5,
+      377846.5,
+      -1455.3
+     ],
+     [
+      -7469.4,
+      -1455.3,
+      508092.2
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     157.73,
+     0.01,
+     0.16
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      870385.4,
+      -14.5,
+      -7469.4
+     ],
+     [
+      -14.5,
+      377846.5,
+      -1455.3
+     ],
+     [
+      -7469.4,
+      -1455.3,
+      508092.2
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     157.73,
+     0.01,
+     0.16
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      870385.4,
+      -14.5,
+      -7469.4
+     ],
+     [
+      -14.5,
+      377846.5,
+      -1455.3
+     ],
+     [
+      -7469.4,
+      -1455.3,
+      508092.2
+     ]
+    ]
+   }
+  },
+  "cover_top": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "cover_top",
+   "material": "PETG",
+   "volume_mm3": 4403.6,
+   "area_mm2": 9157.5,
+   "watertight": true,
+   "printed_g": 5.59,
+   "folded": {
+    "centroid_mm": [
+     108.42,
+     0.0,
+     16.74
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      298809.0,
+      29.2,
+      -20168.5
+     ],
+     [
+      29.2,
+      2910079.8,
+      -0.5
+     ],
+     [
+      -20168.5,
+      -0.5,
+      3171598.8
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     108.42,
+     0.0,
+     16.74
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      298809.0,
+      29.2,
+      -20168.5
+     ],
+     [
+      29.2,
+      2910079.8,
+      -0.5
+     ],
+     [
+      -20168.5,
+      -0.5,
+      3171598.8
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     108.42,
+     0.0,
+     16.74
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      298809.0,
+      29.2,
+      -20168.5
+     ],
+     [
+      29.2,
+      2910079.8,
+      -0.5
+     ],
+     [
+      -20168.5,
+      -0.5,
+      3171598.8
+     ]
+    ]
+   }
+  },
+  "hatch": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "hatch",
+   "material": "PETG",
+   "volume_mm3": 657.5,
+   "area_mm2": 1280.6,
+   "watertight": true,
+   "printed_g": 0.83,
+   "folded": {
+    "centroid_mm": [
+     55.33,
+     0.0,
+     15.19
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      31148.0,
+      -0.9,
+      -198.4
+     ],
+     [
+      -0.9,
+      23837.1,
+      -0.2
+     ],
+     [
+      -198.4,
+      -0.2,
+      53661.2
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     55.33,
+     0.0,
+     15.19
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      31148.0,
+      -0.9,
+      -198.4
+     ],
+     [
+      -0.9,
+      23837.1,
+      -0.2
+     ],
+     [
+      -198.4,
+      -0.2,
+      53661.2
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     55.33,
+     0.0,
+     15.19
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      31148.0,
+      -0.9,
+      -198.4
+     ],
+     [
+      -0.9,
+      23837.1,
+      -0.2
+     ],
+     [
+      -198.4,
+      -0.2,
+      53661.2
+     ]
+    ]
+   }
+  },
+  "cover_belly": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "cover_belly",
+   "material": "PETG",
+   "volume_mm3": 5497.7,
+   "area_mm2": 11408.0,
+   "watertight": true,
+   "printed_g": 6.98,
+   "folded": {
+    "centroid_mm": [
+     88.46,
+     0.0,
+     -17.56
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      433261.0,
+      0.0,
+      -1010.6
+     ],
+     [
+      0.0,
+      8261698.6,
+      -0.0
+     ],
+     [
+      -1010.6,
+      -0.0,
+      8626551.9
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     88.46,
+     0.0,
+     -17.56
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      433261.0,
+      0.0,
+      -1010.6
+     ],
+     [
+      0.0,
+      8261698.6,
+      -0.0
+     ],
+     [
+      -1010.6,
+      -0.0,
+      8626551.9
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     88.46,
+     0.0,
+     -17.56
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      433261.0,
+      0.0,
+      -1010.6
+     ],
+     [
+      0.0,
+      8261698.6,
+      -0.0
+     ],
+     [
+      -1010.6,
+      -0.0,
+      8626551.9
+     ]
+    ]
+   }
+  },
+  "nose": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "nose",
+   "material": "TPU",
+   "volume_mm3": 3864.8,
+   "area_mm2": 5129.1,
+   "watertight": true,
+   "printed_g": 4.68,
+   "folded": {
+    "centroid_mm": [
+     8.32,
+     0.0,
+     -2.11
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      672722.0,
+      0.1,
+      27886.1
+     ],
+     [
+      0.1,
+      401363.5,
+      -0.0
+     ],
+     [
+      27886.1,
+      -0.0,
+      532452.7
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     8.32,
+     0.0,
+     -2.11
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      672722.0,
+      0.1,
+      27886.1
+     ],
+     [
+      0.1,
+      401363.5,
+      -0.0
+     ],
+     [
+      27886.1,
+      -0.0,
+      532452.7
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     8.32,
+     0.0,
+     -2.11
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      672722.0,
+      0.1,
+      27886.1
+     ],
+     [
+      0.1,
+      401363.5,
+      -0.0
+     ],
+     [
+      27886.1,
+      -0.0,
+      532452.7
+     ]
+    ]
+   }
+  },
+  "cap_L": {
+   "printable": true,
+   "group": "legs",
+   "parent": null,
+   "root": "cap_L",
+   "material": "PPA-CF",
+   "volume_mm3": 592.7,
+   "area_mm2": 808.6,
+   "watertight": true,
+   "printed_g": 0.71,
+   "folded": {
+    "centroid_mm": [
+     41.43,
+     27.42,
+     9.37
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      7782.6,
+      -695.2,
+      -64.1
+     ],
+     [
+      -695.2,
+      27440.9,
+      -150.2
+     ],
+     [
+      -64.1,
+      -150.2,
+      20914.2
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     41.43,
+     27.42,
+     9.37
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      7782.6,
+      -695.2,
+      -64.1
+     ],
+     [
+      -695.2,
+      27440.9,
+      -150.2
+     ],
+     [
+      -64.1,
+      -150.2,
+      20914.2
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     41.43,
+     27.42,
+     9.37
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      7782.6,
+      -695.2,
+      -64.1
+     ],
+     [
+      -695.2,
+      27440.9,
+      -150.2
+     ],
+     [
+      -64.1,
+      -150.2,
+      20914.2
+     ]
+    ]
+   }
+  },
+  "cap_R": {
+   "printable": true,
+   "group": "legs",
+   "parent": null,
+   "root": "cap_R",
+   "material": "PPA-CF",
+   "volume_mm3": 592.7,
+   "area_mm2": 808.6,
+   "watertight": true,
+   "printed_g": 0.71,
+   "folded": {
+    "centroid_mm": [
+     41.43,
+     -27.42,
+     9.37
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      7782.6,
+      695.2,
+      -64.1
+     ],
+     [
+      695.2,
+      27440.9,
+      150.2
+     ],
+     [
+      -64.1,
+      150.2,
+      20914.2
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     41.43,
+     -27.42,
+     9.37
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      7782.6,
+      695.2,
+      -64.1
+     ],
+     [
+      695.2,
+      27440.9,
+      150.2
+     ],
+     [
+      -64.1,
+      150.2,
+      20914.2
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     41.43,
+     -27.42,
+     9.37
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      7782.6,
+      695.2,
+      -64.1
+     ],
+     [
+      695.2,
+      27440.9,
+      150.2
+     ],
+     [
+      -64.1,
+      150.2,
+      20914.2
+     ]
+    ]
+   }
+  },
+  "leg_carrier": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "leg_carrier",
+   "material": "PPA-CF",
+   "volume_mm3": 2149.9,
+   "area_mm2": 2951.9,
+   "watertight": true,
+   "printed_g": 2.58,
+   "folded": {
+    "centroid_mm": [
+     33.24,
+     -0.0,
+     -8.58
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      211699.4,
+      -0.0,
+      -1511.7
+     ],
+     [
+      -0.0,
+      200623.8,
+      0.0
+     ],
+     [
+      -1511.7,
+      0.0,
+      95066.9
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     33.24,
+     -0.0,
+     -8.58
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      211699.4,
+      -0.0,
+      -1511.7
+     ],
+     [
+      -0.0,
+      200623.8,
+      0.0
+     ],
+     [
+      -1511.7,
+      0.0,
+      95066.9
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     33.24,
+     -0.0,
+     -8.58
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      211699.4,
+      -0.0,
+      -1511.7
+     ],
+     [
+      -0.0,
+      200623.8,
+      0.0
+     ],
+     [
+      -1511.7,
+      0.0,
+      95066.9
+     ]
+    ]
+   }
+  },
+  "deck": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "deck",
+   "material": "PPA-CF",
+   "volume_mm3": 4759.0,
+   "area_mm2": 8773.1,
+   "watertight": true,
+   "printed_g": 5.71,
+   "folded": {
+    "centroid_mm": [
+     106.94,
+     -0.0,
+     4.17
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      245246.6,
+      0.0,
+      15896.0
+     ],
+     [
+      0.0,
+      3747946.2,
+      0.0
+     ],
+     [
+      15896.0,
+      0.0,
+      3859574.6
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     106.94,
+     -0.0,
+     4.17
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      245246.6,
+      0.0,
+      15896.0
+     ],
+     [
+      0.0,
+      3747946.2,
+      0.0
+     ],
+     [
+      15896.0,
+      0.0,
+      3859574.6
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     106.94,
+     -0.0,
+     4.17
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      245246.6,
+      0.0,
+      15896.0
+     ],
+     [
+      0.0,
+      3747946.2,
+      0.0
+     ],
+     [
+      15896.0,
+      0.0,
+      3859574.6
+     ]
+    ]
+   }
+  },
+  "righting_leg": {
+   "printable": true,
+   "group": "legs",
+   "parent": null,
+   "root": "righting_leg",
+   "material": "PLA",
+   "volume_mm3": 4256.7,
+   "area_mm2": 5139.6,
+   "watertight": true,
+   "printed_g": 5.28,
+   "folded": {
+    "centroid_mm": [
+     84.66,
+     0.0,
+     17.89
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      198086.7,
+      -9.5,
+      -92305.7
+     ],
+     [
+      -9.5,
+      8083328.1,
+      0.4
+     ],
+     [
+      -92305.7,
+      0.4,
+      8226700.9
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     84.66,
+     0.0,
+     17.89
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      198086.7,
+      -9.5,
+      -92305.7
+     ],
+     [
+      -9.5,
+      8083328.1,
+      0.4
+     ],
+     [
+      -92305.7,
+      0.4,
+      8226700.9
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     -18.74,
+     0.0,
+     12.91
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      201426.4,
+      9.5,
+      187943.1
+     ],
+     [
+      9.5,
+      8083328.1,
+      -0.7
+     ],
+     [
+      187943.1,
+      -0.7,
+      8223361.1
+     ]
+    ]
+   }
+  },
+  "leg_coupler_L": {
+   "printable": true,
+   "group": "legs",
+   "parent": "righting_leg",
+   "root": "righting_leg",
+   "material": "PPA-CF",
+   "volume_mm3": 152.3,
+   "area_mm2": 235.8,
+   "watertight": true,
+   "printed_g": 0.18,
+   "folded": {
+    "centroid_mm": [
+     33.0,
+     8.98,
+     14.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1022.3,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      783.1,
+      1.0
+     ],
+     [
+      0.0,
+      1.0,
+      1071.3
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     33.0,
+     8.98,
+     14.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1022.3,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      783.1,
+      1.0
+     ],
+     [
+      0.0,
+      1.0,
+      1071.3
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     33.0,
+     8.98,
+     14.6
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1022.4,
+      -0.0,
+      1.7
+     ],
+     [
+      -0.0,
+      783.1,
+      -1.0
+     ],
+     [
+      1.7,
+      -1.0,
+      1071.2
+     ]
+    ]
+   }
+  },
+  "leg_coupler_R": {
+   "printable": true,
+   "group": "legs",
+   "parent": "righting_leg",
+   "root": "righting_leg",
+   "material": "PPA-CF",
+   "volume_mm3": 152.3,
+   "area_mm2": 235.8,
+   "watertight": true,
+   "printed_g": 0.18,
+   "folded": {
+    "centroid_mm": [
+     33.0,
+     -8.98,
+     14.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1022.3,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      783.1,
+      -1.0
+     ],
+     [
+      -0.0,
+      -1.0,
+      1071.3
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     33.0,
+     -8.98,
+     14.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1022.3,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      783.1,
+      -1.0
+     ],
+     [
+      -0.0,
+      -1.0,
+      1071.3
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     33.0,
+     -8.98,
+     14.6
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1022.4,
+      0.0,
+      1.7
+     ],
+     [
+      0.0,
+      783.1,
+      1.0
+     ],
+     [
+      1.7,
+      1.0,
+      1071.2
+     ]
+    ]
+   }
+  },
+  "leg_plug_L": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "leg_plug_L",
+   "material": "PPA-CF",
+   "volume_mm3": 120.0,
+   "area_mm2": 192.4,
+   "watertight": true,
+   "printed_g": 0.14,
+   "folded": {
+    "centroid_mm": [
+     33.0,
+     14.12,
+     13.28
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      479.9,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      718.4,
+      97.4
+     ],
+     [
+      -0.0,
+      97.4,
+      690.2
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     33.0,
+     14.12,
+     13.28
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      479.9,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      718.4,
+      97.4
+     ],
+     [
+      -0.0,
+      97.4,
+      690.2
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     33.0,
+     14.12,
+     13.28
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      479.9,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      718.4,
+      97.4
+     ],
+     [
+      -0.0,
+      97.4,
+      690.2
+     ]
+    ]
+   }
+  },
+  "leg_plug_R": {
+   "printable": true,
+   "group": "hull",
+   "parent": null,
+   "root": "leg_plug_R",
+   "material": "PPA-CF",
+   "volume_mm3": 120.0,
+   "area_mm2": 192.4,
+   "watertight": true,
+   "printed_g": 0.14,
+   "folded": {
+    "centroid_mm": [
+     33.0,
+     -14.12,
+     13.28
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      480.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      718.4,
+      -97.4
+     ],
+     [
+      0.0,
+      -97.4,
+      690.2
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     33.0,
+     -14.12,
+     13.28
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      480.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      718.4,
+      -97.4
+     ],
+     [
+      0.0,
+      -97.4,
+      690.2
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     33.0,
+     -14.12,
+     13.28
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      480.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      718.4,
+      -97.4
+     ],
+     [
+      0.0,
+      -97.4,
+      690.2
+     ]
+    ]
+   }
+  },
+  "drill_leg_L": {
+   "printable": true,
+   "group": "legs",
+   "parent": null,
+   "root": "drill_leg_L",
+   "material": "PPA-CF",
+   "volume_mm3": 3932.5,
+   "area_mm2": 3312.1,
+   "watertight": true,
+   "printed_g": 4.72,
+   "folded": {
+    "centroid_mm": [
+     58.47,
+     21.22,
+     8.58
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      217679.9,
+      -46622.5,
+      -1447.7
+     ],
+     [
+      -46622.5,
+      408214.5,
+      -18698.9
+     ],
+     [
+      -1447.7,
+      -18698.9,
+      377950.5
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     55.14,
+     21.22,
+     2.7
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      301262.4,
+      -45564.7,
+      80074.2
+     ],
+     [
+      -45564.7,
+      408214.5,
+      21146.3
+     ],
+     [
+      80074.2,
+      21146.3,
+      294368.0
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     58.47,
+     21.22,
+     8.58
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      217679.9,
+      -46622.5,
+      -1447.7
+     ],
+     [
+      -46622.5,
+      408214.5,
+      -18698.9
+     ],
+     [
+      -1447.7,
+      -18698.9,
+      377950.5
+     ]
+    ]
+   }
+  },
+  "drill_leg_L_auger": {
+   "printable": true,
+   "group": "legs",
+   "parent": "drill_leg_L",
+   "root": "drill_leg_L",
+   "material": "PLA",
+   "volume_mm3": 6764.3,
+   "area_mm2": 6448.6,
+   "watertight": true,
+   "printed_g": 8.39,
+   "folded": {
+    "centroid_mm": [
+     100.72,
+     22.96,
+     9.54
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      255902.2,
+      1907.5,
+      5308.7
+     ],
+     [
+      1907.5,
+      3565305.0,
+      347.7
+     ],
+     [
+      5308.7,
+      347.7,
+      3566148.7
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     84.78,
+     22.96,
+     -27.41
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      2017367.1,
+      1560.2,
+      1651712.0
+     ],
+     [
+      1560.2,
+      3565305.0,
+      -1151.1
+     ],
+     [
+      1651712.0,
+      -1151.1,
+      1804683.8
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     100.72,
+     22.96,
+     9.54
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      255902.2,
+      1907.5,
+      5308.7
+     ],
+     [
+      1907.5,
+      3565305.0,
+      347.7
+     ],
+     [
+      5308.7,
+      347.7,
+      3566148.7
+     ]
+    ]
+   }
+  },
+  "drill_leg_L_motor": {
+   "printable": false,
+   "group": "electronics",
+   "parent": "drill_leg_L",
+   "root": "drill_leg_L",
+   "material": null,
+   "volume_mm3": 2668.7,
+   "area_mm2": 1199.5,
+   "watertight": true,
+   "bought_g": 11.0,
+   "folded": {
+    "centroid_mm": [
+     73.75,
+     23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      48686.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      161011.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      153349.6
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     66.27,
+     23.0,
+     -7.8
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      104212.9,
+      -0.0,
+      52233.9
+     ],
+     [
+      -0.0,
+      161011.6,
+      -0.0
+     ],
+     [
+      52233.9,
+      -0.0,
+      97823.3
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     73.75,
+     23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      48686.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      161011.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      153349.6
+     ]
+    ]
+   }
+  },
+  "drill_leg_L_shaft": {
+   "printable": false,
+   "group": "electronics",
+   "parent": "drill_leg_L",
+   "root": "drill_leg_L",
+   "material": null,
+   "volume_mm3": 354.6,
+   "area_mm2": 512.4,
+   "watertight": true,
+   "bought_g": 0.0,
+   "folded": {
+    "centroid_mm": [
+     113.49,
+     23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      357.2,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      92947.4,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      92947.4
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     93.5,
+     23.0,
+     -36.74
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      49478.5,
+      -0.0,
+      46208.8
+     ],
+     [
+      -0.0,
+      92947.4,
+      0.0
+     ],
+     [
+      46208.8,
+      0.0,
+      43826.0
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     113.49,
+     23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      357.2,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      92947.4,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      92947.4
+     ]
+    ]
+   }
+  },
+  "drill_leg_L_nut": {
+   "printable": false,
+   "group": "electronics",
+   "parent": "drill_leg_L",
+   "root": "drill_leg_L",
+   "material": null,
+   "volume_mm3": 45.9,
+   "area_mm2": 106.6,
+   "watertight": true,
+   "bought_g": 0.5,
+   "folded": {
+    "centroid_mm": [
+     91.84,
+     23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      245.1,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      144.6,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      144.6
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     78.67,
+     23.0,
+     -20.98
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      191.8,
+      0.0,
+      -50.2
+     ],
+     [
+      0.0,
+      144.6,
+      -0.0
+     ],
+     [
+      -50.2,
+      -0.0,
+      197.9
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     91.84,
+     23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      245.1,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      144.6,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      144.6
+     ]
+    ]
+   }
+  },
+  "drill_leg_R": {
+   "printable": true,
+   "group": "legs",
+   "parent": null,
+   "root": "drill_leg_R",
+   "material": "PPA-CF",
+   "volume_mm3": 3932.5,
+   "area_mm2": 3312.1,
+   "watertight": true,
+   "printed_g": 4.72,
+   "folded": {
+    "centroid_mm": [
+     58.47,
+     -21.22,
+     8.58
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      217679.9,
+      46622.5,
+      -1447.7
+     ],
+     [
+      46622.5,
+      408214.5,
+      18698.9
+     ],
+     [
+      -1447.7,
+      18698.9,
+      377950.5
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     55.14,
+     -21.22,
+     2.7
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      301262.4,
+      45564.7,
+      80074.2
+     ],
+     [
+      45564.7,
+      408214.5,
+      -21146.3
+     ],
+     [
+      80074.2,
+      -21146.3,
+      294368.0
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     58.47,
+     -21.22,
+     8.58
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      217679.9,
+      46622.5,
+      -1447.7
+     ],
+     [
+      46622.5,
+      408214.5,
+      18698.9
+     ],
+     [
+      -1447.7,
+      18698.9,
+      377950.5
+     ]
+    ]
+   }
+  },
+  "drill_leg_R_auger": {
+   "printable": true,
+   "group": "legs",
+   "parent": "drill_leg_R",
+   "root": "drill_leg_R",
+   "material": "PLA",
+   "volume_mm3": 6764.3,
+   "area_mm2": 6448.6,
+   "watertight": true,
+   "printed_g": 8.39,
+   "folded": {
+    "centroid_mm": [
+     100.72,
+     -22.96,
+     9.54
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      255902.2,
+      -1907.5,
+      5308.7
+     ],
+     [
+      -1907.5,
+      3565305.0,
+      -347.7
+     ],
+     [
+      5308.7,
+      -347.7,
+      3566148.7
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     84.78,
+     -22.96,
+     -27.41
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      2017367.1,
+      -1560.2,
+      1651712.0
+     ],
+     [
+      -1560.2,
+      3565305.0,
+      1151.1
+     ],
+     [
+      1651712.0,
+      1151.1,
+      1804683.9
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     100.72,
+     -22.96,
+     9.54
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      255902.2,
+      -1907.5,
+      5308.7
+     ],
+     [
+      -1907.5,
+      3565305.0,
+      -347.7
+     ],
+     [
+      5308.7,
+      -347.7,
+      3566148.7
+     ]
+    ]
+   }
+  },
+  "drill_leg_R_motor": {
+   "printable": false,
+   "group": "electronics",
+   "parent": "drill_leg_R",
+   "root": "drill_leg_R",
+   "material": null,
+   "volume_mm3": 2668.7,
+   "area_mm2": 1199.5,
+   "watertight": true,
+   "bought_g": 11.0,
+   "folded": {
+    "centroid_mm": [
+     73.75,
+     -23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      48686.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      161011.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      153349.6
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     66.27,
+     -23.0,
+     -7.8
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      104212.9,
+      -0.0,
+      52233.9
+     ],
+     [
+      -0.0,
+      161011.6,
+      -0.0
+     ],
+     [
+      52233.9,
+      -0.0,
+      97823.3
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     73.75,
+     -23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      48686.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      161011.6,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      153349.6
+     ]
+    ]
+   }
+  },
+  "drill_leg_R_shaft": {
+   "printable": false,
+   "group": "electronics",
+   "parent": "drill_leg_R",
+   "root": "drill_leg_R",
+   "material": null,
+   "volume_mm3": 354.6,
+   "area_mm2": 512.4,
+   "watertight": true,
+   "bought_g": 0.0,
+   "folded": {
+    "centroid_mm": [
+     113.49,
+     -23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      357.2,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      92947.4,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      92947.4
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     93.5,
+     -23.0,
+     -36.74
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      49478.5,
+      0.0,
+      46208.8
+     ],
+     [
+      0.0,
+      92947.4,
+      -0.0
+     ],
+     [
+      46208.8,
+      -0.0,
+      43826.0
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     113.49,
+     -23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      357.2,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      92947.4,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      92947.4
+     ]
+    ]
+   }
+  },
+  "drill_leg_R_nut": {
+   "printable": false,
+   "group": "electronics",
+   "parent": "drill_leg_R",
+   "root": "drill_leg_R",
+   "material": null,
+   "volume_mm3": 45.9,
+   "area_mm2": 106.6,
+   "watertight": true,
+   "bought_g": 0.5,
+   "folded": {
+    "centroid_mm": [
+     91.84,
+     -23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      245.1,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      144.6,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      144.6
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     78.67,
+     -23.0,
+     -20.98
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      191.8,
+      -0.0,
+      -50.2
+     ],
+     [
+      -0.0,
+      144.6,
+      0.0
+     ],
+     [
+      -50.2,
+      0.0,
+      197.9
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     91.84,
+     -23.0,
+     9.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      245.1,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      144.6,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      144.6
+     ]
+    ]
+   }
+  },
+  "coupler_L": {
+   "printable": true,
+   "group": "legs",
+   "parent": null,
+   "root": "coupler_L",
+   "material": "PPA-CF",
+   "volume_mm3": 1039.6,
+   "area_mm2": 755.1,
+   "watertight": true,
+   "printed_g": 1.25,
+   "folded": {
+    "centroid_mm": [
+     50.0,
+     17.08,
+     9.37
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      48556.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      8503.3,
+      8.0
+     ],
+     [
+      -0.0,
+      8.0,
+      49044.4
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     49.91,
+     17.08,
+     9.41
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      48815.4,
+      5.8,
+      243.4
+     ],
+     [
+      5.8,
+      8503.3,
+      5.5
+     ],
+     [
+      243.4,
+      5.5,
+      48785.7
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     50.0,
+     17.08,
+     9.37
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      48556.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      8503.3,
+      8.0
+     ],
+     [
+      -0.0,
+      8.0,
+      49044.4
+     ]
+    ]
+   }
+  },
+  "coupler_R": {
+   "printable": true,
+   "group": "legs",
+   "parent": null,
+   "root": "coupler_R",
+   "material": "PPA-CF",
+   "volume_mm3": 1039.6,
+   "area_mm2": 755.1,
+   "watertight": true,
+   "printed_g": 1.25,
+   "folded": {
+    "centroid_mm": [
+     50.0,
+     -17.08,
+     9.37
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      48556.7,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      8503.3,
+      -8.0
+     ],
+     [
+      0.0,
+      -8.0,
+      49044.4
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     49.91,
+     -17.08,
+     9.41
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      48815.4,
+      -5.8,
+      243.4
+     ],
+     [
+      -5.8,
+      8503.3,
+      -5.5
+     ],
+     [
+      243.4,
+      -5.5,
+      48785.7
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     50.0,
+     -17.08,
+     9.37
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      48556.7,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      8503.3,
+      -8.0
+     ],
+     [
+      0.0,
+      -8.0,
+      49044.4
+     ]
+    ]
+   }
+  },
+  "cell_1": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "cell_1",
+   "material": null,
+   "volume_mm3": 9897.1,
+   "area_mm2": 2678.7,
+   "watertight": true,
+   "bought_g": 22.0,
+   "folded": {
+    "centroid_mm": [
+     80.31,
+     -0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      429573.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      1297287.5,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1297287.5
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     80.31,
+     -0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      429573.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      1297287.5,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1297287.5
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     80.31,
+     -0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      429573.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      1297287.5,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1297287.5
+     ]
+    ]
+   }
+  },
+  "cell_2": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "cell_2",
+   "material": null,
+   "volume_mm3": 9897.1,
+   "area_mm2": 2678.7,
+   "watertight": true,
+   "bought_g": 22.0,
+   "folded": {
+    "centroid_mm": [
+     117.48,
+     0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      429573.2,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1297287.9,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1297287.8
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     117.48,
+     0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      429573.2,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1297287.9,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1297287.8
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     117.48,
+     0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      429573.2,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1297287.9,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1297287.8
+     ]
+    ]
+   }
+  },
+  "n20_leg": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "n20_leg",
+   "material": null,
+   "volume_mm3": 3947.8,
+   "area_mm2": 1729.0,
+   "watertight": true,
+   "bought_g": 10.5,
+   "folded": {
+    "centroid_mm": [
+     33.0,
+     0.0,
+     3.93
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      400600.3,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      396503.7,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      79931.6
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     33.0,
+     0.0,
+     3.93
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      400600.3,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      396503.7,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      79931.6
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     33.0,
+     0.0,
+     3.93
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      400600.3,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      396503.7,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      79931.6
+     ]
+    ]
+   }
+  },
+  "leg_shaft": {
+   "printable": false,
+   "group": "electronics",
+   "parent": "righting_leg",
+   "root": "righting_leg",
+   "material": null,
+   "volume_mm3": 135.9,
+   "area_mm2": 209.9,
+   "watertight": true,
+   "bought_g": 0.0,
+   "folded": {
+    "centroid_mm": [
+     33.0,
+     -0.0,
+     14.35
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      5340.3,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      139.7,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      5363.3
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     33.0,
+     -0.0,
+     14.35
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      5340.3,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      139.7,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      5363.3
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     33.01,
+     -0.0,
+     14.65
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      5340.3,
+      0.0,
+      0.8
+     ],
+     [
+      0.0,
+      139.7,
+      0.0
+     ],
+     [
+      0.8,
+      0.0,
+      5363.3
+     ]
+    ]
+   }
+  },
+  "n20_deploy": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "n20_deploy",
+   "material": null,
+   "volume_mm3": 3947.8,
+   "area_mm2": 1729.0,
+   "watertight": true,
+   "bought_g": 10.5,
+   "folded": {
+    "centroid_mm": [
+     50.0,
+     0.0,
+     -1.07
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      400600.3,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      396503.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      79931.6
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     50.0,
+     0.0,
+     -1.07
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      400600.3,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      396503.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      79931.6
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     50.0,
+     0.0,
+     -1.07
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      400600.3,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      396503.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      79931.6
+     ]
+    ]
+   }
+  },
+  "deploy_shaft": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "deploy_shaft",
+   "material": null,
+   "volume_mm3": 188.5,
+   "area_mm2": 286.4,
+   "watertight": true,
+   "bought_g": 0.0,
+   "folded": {
+    "centroid_mm": [
+     50.0,
+     -0.0,
+     9.35
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      14189.8,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      193.8,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      14221.8
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     49.89,
+     -0.0,
+     9.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      14206.8,
+      0.0,
+      16.0
+     ],
+     [
+      0.0,
+      193.8,
+      -0.0
+     ],
+     [
+      16.0,
+      -0.0,
+      14204.8
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     50.0,
+     -0.0,
+     9.35
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      14189.8,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      193.8,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      14221.8
+     ]
+    ]
+   }
+  },
+  "drv8833_1": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "drv8833_1",
+   "material": null,
+   "volume_mm3": 902.8,
+   "area_mm2": 746.9,
+   "watertight": true,
+   "bought_g": 1.8,
+   "folded": {
+    "centroid_mm": [
+     93.22,
+     0.0,
+     10.65
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      13055.7,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      31954.4,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      43166.9
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     93.22,
+     0.0,
+     10.65
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      13055.7,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      31954.4,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      43166.9
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     93.22,
+     0.0,
+     10.65
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      13055.7,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      31954.4,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      43166.9
+     ]
+    ]
+   }
+  },
+  "drv8833_2": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "drv8833_2",
+   "material": null,
+   "volume_mm3": 902.8,
+   "area_mm2": 746.9,
+   "watertight": true,
+   "bought_g": 1.8,
+   "folded": {
+    "centroid_mm": [
+     114.72,
+     0.0,
+     10.65
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      13055.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      31954.3,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      43166.8
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     114.72,
+     0.0,
+     10.65
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      13055.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      31954.3,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      43166.8
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     114.72,
+     0.0,
+     10.65
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      13055.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      31954.3,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      43166.8
+     ]
+    ]
+   }
+  },
+  "ina219": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "ina219",
+   "material": null,
+   "volume_mm3": 2453.5,
+   "area_mm2": 1476.5,
+   "watertight": true,
+   "bought_g": 2.2,
+   "folded": {
+    "centroid_mm": [
+     142.82,
+     0.0,
+     3.75
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      88937.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      139454.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      219358.8
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     142.82,
+     0.0,
+     3.75
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      88937.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      139454.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      219358.8
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     142.82,
+     0.0,
+     3.75
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      88937.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      139454.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      219358.8
+     ]
+    ]
+   }
+  },
+  "bno085": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "bno085",
+   "material": null,
+   "volume_mm3": 2793.5,
+   "area_mm2": 1633.9,
+   "watertight": true,
+   "bought_g": 2.6,
+   "folded": {
+    "centroid_mm": [
+     115.91,
+     0.0,
+     3.79
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      125993.9,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      159294.0,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      274694.5
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     115.91,
+     0.0,
+     3.79
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      125993.9,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      159294.0,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      274694.5
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     115.91,
+     0.0,
+     3.79
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      125993.9,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      159294.0,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      274694.5
+     ]
+    ]
+   }
+  },
+  "mp1584": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "mp1584",
+   "material": null,
+   "volume_mm3": 1502.6,
+   "area_mm2": 1067.3,
+   "watertight": true,
+   "bought_g": 2.0,
+   "folded": {
+    "centroid_mm": [
+     70.73,
+     0.0,
+     10.89
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      38000.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      64027.9,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      98061.3
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     70.73,
+     0.0,
+     10.89
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      38000.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      64027.9,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      98061.3
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     70.73,
+     0.0,
+     10.89
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      38000.2,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      64027.9,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      98061.3
+     ]
+    ]
+   }
+  },
+  "vtx": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "vtx",
+   "material": null,
+   "volume_mm3": 5055.6,
+   "area_mm2": 2429.6,
+   "watertight": true,
+   "bought_g": 3.6,
+   "folded": {
+    "centroid_mm": [
+     80.72,
+     0.0,
+     4.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      182224.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      767263.7,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      919053.0
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     80.72,
+     0.0,
+     4.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      182224.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      767263.7,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      919053.0
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     80.72,
+     0.0,
+     4.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      182224.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      767263.7,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      919053.0
+     ]
+    ]
+   }
+  },
+  "bms_2s": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "bms_2s",
+   "material": null,
+   "volume_mm3": 685.4,
+   "area_mm2": 857.8,
+   "watertight": true,
+   "bought_g": 1.5,
+   "folded": {
+    "centroid_mm": [
+     83.4,
+     10.5,
+     -4.0
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      3907.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      98740.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      95336.2
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     83.4,
+     10.5,
+     -4.0
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      3907.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      98740.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      95336.2
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     83.4,
+     10.5,
+     -4.0
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      3907.6,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      98740.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      95336.2
+     ]
+    ]
+   }
+  },
+  "xiao": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "xiao",
+   "material": null,
+   "volume_mm3": 1307.4,
+   "area_mm2": 1169.2,
+   "watertight": true,
+   "bought_g": 3.0,
+   "folded": {
+    "centroid_mm": [
+     143.08,
+     -0.0,
+     10.97
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      28415.0,
+      0.0,
+      555.2
+     ],
+     [
+      0.0,
+      50009.3,
+      0.0
+     ],
+     [
+      555.2,
+      0.0,
+      73874.3
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     143.08,
+     -0.0,
+     10.97
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      28415.0,
+      0.0,
+      555.2
+     ],
+     [
+      0.0,
+      50009.3,
+      0.0
+     ],
+     [
+      555.2,
+      0.0,
+      73874.3
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     143.08,
+     -0.0,
+     10.97
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      28415.0,
+      0.0,
+      555.2
+     ],
+     [
+      0.0,
+      50009.3,
+      0.0
+     ],
+     [
+      555.2,
+      0.0,
+      73874.3
+     ]
+    ]
+   }
+  },
+  "camera": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "camera",
+   "material": null,
+   "volume_mm3": 3327.9,
+   "area_mm2": 1370.1,
+   "watertight": true,
+   "bought_g": 2.2,
+   "folded": {
+    "centroid_mm": [
+     11.35,
+     0.0,
+     -2.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      109779.9,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      133263.5,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      128701.7
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     11.35,
+     0.0,
+     -2.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      109779.9,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      133263.5,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      128701.7
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     11.35,
+     0.0,
+     -2.4
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      109779.9,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      133263.5,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      128701.7
+     ]
+    ]
+   }
+  },
+  "contacts_front_spring": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "contacts_front_spring",
+   "material": null,
+   "volume_mm3": 190.7,
+   "area_mm2": 211.9,
+   "watertight": true,
+   "bought_g": 0.5,
+   "folded": {
+    "centroid_mm": [
+     60.4,
+     0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1928.8,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      1107.4,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1107.4
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     60.4,
+     0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1928.8,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      1107.4,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1107.4
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     60.4,
+     0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1928.8,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      1107.4,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1107.4
+     ]
+    ]
+   }
+  },
+  "contacts_mid_strip": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "contacts_mid_strip",
+   "material": null,
+   "volume_mm3": 23.6,
+   "area_mm2": 168.8,
+   "watertight": true,
+   "bought_g": 0.3,
+   "folded": {
+    "centroid_mm": [
+     99.22,
+     0.0,
+     -7.88
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      378.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      279.2,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      100.0
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     99.22,
+     0.0,
+     -7.88
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      378.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      279.2,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      100.0
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     99.22,
+     0.0,
+     -7.88
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      378.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      279.2,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      100.0
+     ]
+    ]
+   }
+  },
+  "contacts_rear_plate": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "contacts_rear_plate",
+   "material": null,
+   "volume_mm3": 50.8,
+   "area_mm2": 149.7,
+   "watertight": true,
+   "bought_g": 0.3,
+   "folded": {
+    "centroid_mm": [
+     136.74,
+     -0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      514.3,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      259.9,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      259.9
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     136.74,
+     -0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      514.3,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      259.9,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      259.9
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     136.74,
+     -0.0,
+     -9.2
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      514.3,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      259.9,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      259.9
+     ]
+    ]
+   }
+  },
+  "jst_loop": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "jst_loop",
+   "material": null,
+   "volume_mm3": 216.5,
+   "area_mm2": 219.1,
+   "watertight": true,
+   "bought_g": 1.2,
+   "folded": {
+    "centroid_mm": [
+     152.87,
+     5.9,
+     -6.7
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1438.7,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1068.2,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1605.0
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     152.87,
+     5.9,
+     -6.7
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1438.7,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1068.2,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1605.0
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     152.87,
+     5.9,
+     -6.7
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      1438.7,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1068.2,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1605.0
+     ]
+    ]
+   }
+  },
+  "jst_charge": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "jst_charge",
+   "material": null,
+   "volume_mm3": 289.6,
+   "area_mm2": 273.3,
+   "watertight": true,
+   "bought_g": 0.8,
+   "folded": {
+    "centroid_mm": [
+     152.88,
+     -4.7,
+     -4.95
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      2968.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      3190.9,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      1429.1
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     152.88,
+     -4.7,
+     -4.95
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      2968.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      3190.9,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      1429.1
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     152.88,
+     -4.7,
+     -4.95
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      2968.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      3190.9,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      1429.1
+     ]
+    ]
+   }
+  },
+  "antenna": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "antenna",
+   "material": null,
+   "volume_mm3": 155.4,
+   "area_mm2": 221.4,
+   "watertight": true,
+   "bought_g": 0.6,
+   "folded": {
+    "centroid_mm": [
+     113.0,
+     -7.95,
+     10.6
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      174.6,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      6353.7,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      6353.7
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     113.0,
+     -7.95,
+     10.6
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      174.6,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      6353.7,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      6353.7
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     113.0,
+     -7.95,
+     10.6
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      174.6,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      6353.7,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      6353.7
+     ]
+    ]
+   }
+  },
+  "xiao_antenna": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "xiao_antenna",
+   "material": null,
+   "volume_mm3": 16.8,
+   "area_mm2": 125.7,
+   "watertight": true,
+   "bought_g": 0.6,
+   "folded": {
+    "centroid_mm": [
+     136.0,
+     -7.6,
+     17.15
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      11.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      560.1,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      571.0
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     136.0,
+     -7.6,
+     17.15
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      11.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      560.1,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      571.0
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     136.0,
+     -7.6,
+     17.15
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      11.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      560.1,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      571.0
+     ]
+    ]
+   }
+  },
+  "capacitor": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "capacitor",
+   "material": null,
+   "volume_mm3": 602.6,
+   "area_mm2": 402.0,
+   "watertight": true,
+   "bought_g": 1.0,
+   "folded": {
+    "centroid_mm": [
+     144.5,
+     0.0,
+     -7.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      9639.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      9639.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      4816.5
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     144.5,
+     0.0,
+     -7.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      9639.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      9639.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      4816.5
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     144.5,
+     0.0,
+     -7.5
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      9639.7,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      9639.7,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      4816.5
+     ]
+    ]
+   }
+  },
+  "screws": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "screws",
+   "material": null,
+   "volume_mm3": 321.1,
+   "area_mm2": 534.5,
+   "watertight": true,
+   "bought_g": 2.2,
+   "folded": {
+    "centroid_mm": [
+     85.45,
+     0.0,
+     -0.02
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      176012.1,
+      -0.0,
+      217528.9
+     ],
+     [
+      -0.0,
+      1151251.1,
+      0.0
+     ],
+     [
+      217528.9,
+      0.0,
+      1241147.3
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     85.45,
+     0.0,
+     -0.02
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      176012.1,
+      -0.0,
+      217528.9
+     ],
+     [
+      -0.0,
+      1151251.1,
+      0.0
+     ],
+     [
+      217528.9,
+      0.0,
+      1241147.3
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     85.45,
+     0.0,
+     -0.02
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      176012.1,
+      -0.0,
+      217528.9
+     ],
+     [
+      -0.0,
+      1151251.1,
+      0.0
+     ],
+     [
+      217528.9,
+      0.0,
+      1241147.3
+     ]
+    ]
+   }
+  },
+  "inserts": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "inserts",
+   "material": null,
+   "volume_mm3": 276.8,
+   "area_mm2": 374.6,
+   "watertight": true,
+   "bought_g": 1.0,
+   "folded": {
+    "centroid_mm": [
+     95.05,
+     0.0,
+     -2.25
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      111146.3,
+      0.0,
+      188822.4
+     ],
+     [
+      0.0,
+      971828.6,
+      -0.0
+     ],
+     [
+      188822.4,
+      -0.0,
+      1005925.3
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     95.05,
+     0.0,
+     -2.25
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      111146.3,
+      0.0,
+      188822.4
+     ],
+     [
+      0.0,
+      971828.6,
+      -0.0
+     ],
+     [
+      188822.4,
+      -0.0,
+      1005925.3
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     95.05,
+     0.0,
+     -2.25
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      111146.3,
+      0.0,
+      188822.4
+     ],
+     [
+      0.0,
+      971828.6,
+      -0.0
+     ],
+     [
+      188822.4,
+      -0.0,
+      1005925.3
+     ]
+    ]
+   }
+  },
+  "ballast": {
+   "printable": false,
+   "group": "electronics",
+   "parent": null,
+   "root": "ballast",
+   "material": null,
+   "volume_mm3": 425.7,
+   "area_mm2": 525.0,
+   "watertight": true,
+   "bought_g": 0.0,
+   "folded": {
+    "centroid_mm": [
+     11.95,
+     -0.0,
+     -12.63
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      13742.8,
+      -0.3,
+      296.0
+     ],
+     [
+      -0.3,
+      2670.9,
+      0.0
+     ],
+     [
+      296.0,
+      0.0,
+      14900.5
+     ]
+    ]
+   },
+   "deployed": {
+    "centroid_mm": [
+     11.95,
+     -0.0,
+     -12.63
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      13742.8,
+      -0.3,
+      296.0
+     ],
+     [
+      -0.3,
+      2670.9,
+      0.0
+     ],
+     [
+      296.0,
+      0.0,
+      14900.5
+     ]
+    ]
+   },
+   "leg_out": {
+    "centroid_mm": [
+     11.95,
+     -0.0,
+     -12.63
+    ],
+    "inertia_unit_density_mm5": [
+     [
+      13742.8,
+      -0.3,
+      296.0
+     ],
+     [
+      -0.3,
+      2670.9,
+      0.0
+     ],
+     [
+      296.0,
+      0.0,
+      14900.5
+     ]
+    ]
+   }
+  }
+ }
+}

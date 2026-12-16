@@ -139,7 +139,7 @@ function pose(){
     piv.visible=gok&&!q.hidden;q.ui.classList.toggle('off',!piv.visible);
     if(p.parent)continue;
     const off=new THREE.Vector3();
-    if(n==='hull_top')off.set(0,0,55);else if(n==='hull_bottom')off.set(0,0,-55);else if(n==='nose')off.set(-45,0,0);else if(n==='tail_cap')off.set(45,0,0);
+    if(p.explode)off.set(...p.explode);else if(n==='hull_top')off.set(0,0,55);else if(n==='hull_bottom')off.set(0,0,-55);else if(n==='nose')off.set(-45,0,0);else if(n==='tail_cap')off.set(45,0,0);
     else if(n==='kick_leg'||p.joint==='leg')off.set(0,0,40);else if(n==='leg_plug_L')off.set(0,30,25);else if(n==='leg_plug_R')off.set(0,-30,25);else if(n.startsWith('drill_leg'))off.set(0,Math.sign(p.pos[1])*40,0);else if(n==='coupler_L')off.set(0,25,0);else if(n==='coupler_R')off.set(0,-25,0);
     piv.position.copy(q.base).addScaledVector(off,ex);
     const mv=MOVE(n,p);if(mv==='k')piv.rotation.y=SGN(n,p)*THREE.MathUtils.degToRad(k);else if(mv==='d')piv.rotation.y=SGN(n,p)*THREE.MathUtils.degToRad(d);
@@ -199,6 +199,7 @@ $('#stopplay').onclick=()=>{if(anim)cancelAnimationFrame(anim);anim=null;};
 window.AUD={pose:(k,d)=>{$('#kick').value=k;$('#dep').value=d;pose();},cam:(t,r,az,el)=>{orb.t.set(...t);orb.r=r;orb.az=az;orb.el=el;},
   cut:(ax,c)=>{$('#cax').value=ax;$('#cut').min=-200;$('#cut').max=400;$('#cut').value=c;pose();},flags:(h,e,g)=>{$('#hull').checked=h;$('#elec').checked=e;$('#ground').checked=g;pose();},
   hide:(names)=>{for(const q of parts)q.hidden=names.includes(q.p.name);pose();},
+  exp:(v)=>{$('#exp').value=v;pose();},show:(names)=>{for(const q of parts)q.hidden=!names.includes(q.p.name);pose();},
   ready:()=>parts.length>0};
 </script>
 </body>

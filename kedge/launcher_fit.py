@@ -23,6 +23,9 @@ OUT = sys.argv[1]
 REF = sys.argv[2] if len(sys.argv) > 2 else None
 
 
+DART_DX = float(os.environ.get("DART_DX", "0"))    # v36 concept: shift the dart along x (models base moving the pusher for a longer dart)
+
+
 def dart_from_out(out):
     J = json.load(open(os.path.join(out, "parts.json"))); P = J["P"]
     PP = {p["name"]: p for p in J["parts"]}
@@ -35,6 +38,8 @@ def dart_from_out(out):
             if not q.get("parent"):
                 break
             q = PP[q["parent"]]
+        if out == OUT and DART_DX:
+            v = v + np.array([DART_DX, 0.0, 0.0])
         tm = trimesh.Trimesh(v, f, process=True)
         for c in tm.split(only_watertight=False):
             try:
@@ -183,7 +188,10 @@ def main():
     P = A.P
     darts = {}
     U, DP = dart_from_out(OUT)
-    darts["new"] = U + prim.cylX(DP["R_OUT"], DP["NOSE_L"], DP["L"]) + prim.place(prim.cyl(DP["NOSE_R0"], DP["NOSE_L"], r2=DP["R_OUT"]), tf.Ry(90))
+    if DP.get("LAYOUT") == "frame_v36":             # v36: the slim body is in the meshes (no Ø42 hull cylinder over the waist)
+        darts["new"] = U
+    else:
+        darts["new"] = U + prim.cylX(DP["R_OUT"], DP["NOSE_L"], DP["L"]) + prim.place(prim.cyl(DP["NOSE_R0"], DP["NOSE_L"], r2=DP["R_OUT"]), tf.Ry(90))
     if REF:
         U2, RP = dart_from_out(REF)
         darts["ref"] = U2 + prim.cylX(RP["R_OUT"], RP["NOSE_L"], RP["L"]) + prim.place(prim.cyl(RP["NOSE_R0"], RP["NOSE_L"], r2=RP["R_OUT"]), tf.Ry(90))
@@ -194,9 +202,9 @@ def main():
         rc = rope_checks(OUT); print("rope checks:", json.dumps(rc))
         rope = rope_manifold(DP); darts["rope"] = rope
     elif "TIE" in DP:                                # simple tail tie: the knot and 25 mm of line straight back from the two tail holes
-        T_ = DP["TIE"]; k_ = np.array(T_["knot"], float); r_ = T_["line_d"] / 2
+        T_ = DP["TIE"]; k_ = np.array(T_["knot"], float) + np.array([DART_DX if OUT else 0.0, 0, 0]); r_ = T_["line_d"] / 2
         ms_ = [m3.Manifold.sphere(T_["knot_r"], 24).translate(tuple(float(c) for c in k_)), _seg_tube(k_, k_ + np.array([25.0, 0, 0]), r_)]
-        ms_ += [_seg_tube(np.array(h, float) - np.array([0.5, 0, 0]), k_, r_) for h in T_["holes"]]
+        ms_ += [_seg_tube(np.array(h, float) + np.array([DART_DX - 0.5, 0, 0]), k_, r_) for h in T_["holes"]]
         rope = m3.Manifold.batch_boolean(ms_, m3.OpType.Add); darts["rope"] = rope
         rc = dict(tie=T_, ok=True)
     states = [S for S in A.extra_states if str(S.get("phase", "")).startswith("launch")]

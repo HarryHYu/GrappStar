@@ -338,7 +338,7 @@
     41.5
    ],
    "volume_cm3": 32.35,
-   "watertight": false,
+   "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
    "explode": [
@@ -377,9 +377,9 @@
    "nsolids": 1,
    "material": "PPA-CF",
    "explode": [
-    40.0,
+    25.0,
     0.0,
-    0.0
+    -45.0
    ],
    "print_dir": "z"
   },

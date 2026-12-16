@@ -1,0 +1,85 @@
+{
+ "clean": true,
+ "collisions": {},
+ "kick_range": [
+  0,
+  178.0
+ ],
+ "deploy_range": [
+  0,
+  46.75
+ ],
+ "kick_steps": 91,
+ "deploy_steps": 48,
+ "auger_depth_mm": {
+  "drill_leg_L_auger": 44.0,
+  "drill_leg_R_auger": 44.0
+ },
+ "pod_clear_mm": {
+  "drill_leg_L": 6.03,
+  "drill_leg_R": 6.03
+ },
+ "foot_housing_clear_mm": null,
+ "folded_bbox": [
+  -0.0,
+  -32.4,
+  -21.0,
+  160.0,
+  32.4,
+  21.9
+ ],
+ "printed_cm3": 90.29,
+ "printed_g_solid_PLA": 109.9,
+ "printed_g_by_material": {
+  "PPA-CF": 67.2,
+  "PETG": 15.8,
+  "TPU": 5.0,
+  "PLA": 21.8
+ },
+ "hard_stops_mm3": {
+  "deploy_at": 0.0,
+  "deploy_+1": 12.64,
+  "deploy_+2.5": 43.29,
+  "fold_at_0": 0.0,
+  "fold_-1": 0.0,
+  "fold_-3": 10.29,
+  "leg_rest_-0.5": 0.0,
+  "leg_rest_+2": 77.81,
+  "leg_fold_0": 0.0,
+  "leg_fold_-2": 596.13
+ },
+ "insertion_slides": {
+  "cover_top": {},
+  "hatch": {},
+  "hatch_fwd": {},
+  "cover_belly": {},
+  "deck": {},
+  "deck2": {},
+  "tail_plate": {},
+  "leg_carrier": {},
+  "n20_deploy": {},
+  "cap_L": {},
+  "drill_leg_L": {},
+  "cap_R": {},
+  "drill_leg_R": {}
+ },
+ "launcher_zones": {
+  "folded_bbox": [
+   -0.0,
+   -32.4,
+   -21.0,
+   160.0,
+   32.4,
+   21.9
+  ],
+  "stop_spring_zone_|y|>25_z<-0.6": {},
+  "cradle_belly_rule": {}
+ },
+ "mass_g": 242.6,
+ "cg_folded_mm": [
+  83.42,
+  0.03,
+  1.09
+ ],
+ "note": "v36 polish: check36.py (exact meshes: static, pods 0..46.75 at 1 deg, leg 0..178 at 2 deg, hard stops, insertion slides, launcher zones); printed_g_solid_PLA holds the printed mass (PPA-CF / PETG / TPU solid, PLA house rule)"
+}

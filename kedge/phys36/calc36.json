@@ -15,24 +15,24 @@
   "v35": {
    "wedge_3to4deg_mm3": 2.62,
    "overlap_at_4deg_mm3": 6.46,
-   "lever_eff_mm": 4.18,
+   "lever_eff_mm": 3.94,
    "lever_range_mm": [
     0.0,
-    7.4
+    6.9
    ],
    "radius_range_mm": [
-    6.8,
-    9.2
+    6.7,
+    8.8
    ],
    "contact_area_mm2": 40.7,
    "Int_t_dA_mm3": 150.3,
-   "t_max_mm": 7.47,
+   "t_max_mm": 7.31,
    "patch_x": [
     41.2,
     48.8
    ],
    "patch_y": [
-    22.2,
+    22.1,
     27.6
    ],
    "patch_z": [
@@ -41,31 +41,31 @@
    ]
   },
   "v36": {
-   "wedge_3to4deg_mm3": 11.37,
-   "overlap_at_4deg_mm3": 39.92,
-   "lever_eff_mm": 14.39,
+   "wedge_3to4deg_mm3": 10.81,
+   "overlap_at_4deg_mm3": 37.76,
+   "lever_eff_mm": 14.5,
    "lever_range_mm": [
-    8.0,
+    8.4,
     17.6
    ],
    "radius_range_mm": [
-    10.6,
+    11.1,
     18.4
    ],
-   "contact_area_mm2": 46.8,
-   "Int_t_dA_mm3": 651.6,
-   "t_max_mm": 17.77,
+   "contact_area_mm2": 48.2,
+   "Int_t_dA_mm3": 619.5,
+   "t_max_mm": 17.78,
    "patch_x": [
     38.3,
-    43.3
+    44.7
    ],
    "patch_y": [
     13.5,
     19.0
    ],
    "patch_z": [
-    -5.5,
-    1.7
+    -5.2,
+    3.1
    ]
   }
  },
@@ -76,44 +76,44 @@
  "stop_loads": {
   "v35": {
    "55N": {
-    "stop_N": 507.0,
-    "mean_pressure_MPa": 12.5,
-    "peak_pressure_MPa": 25.2
+    "stop_N": 538.0,
+    "mean_pressure_MPa": 13.2,
+    "peak_pressure_MPa": 26.2
    },
    "75N": {
-    "stop_N": 692.0,
-    "mean_pressure_MPa": 17.0,
-    "peak_pressure_MPa": 34.4
+    "stop_N": 734.0,
+    "mean_pressure_MPa": 18.0,
+    "peak_pressure_MPa": 35.7
    }
   },
   "v36": {
    "55N": {
-    "stop_N": 147.0,
+    "stop_N": 146.0,
     "stop_vec_N": [
-     117.7,
-     -88.7
+     116.8,
+     -88.0
     ],
     "pivot_reaction_on_axle_N": [
-     104.2,
-     -107.4
+     103.3,
+     -106.7
     ],
-    "pivot_reaction_N": 150.0,
-    "mean_pressure_MPa": 3.1,
-    "peak_pressure_MPa": 4.0
+    "pivot_reaction_N": 148.0,
+    "mean_pressure_MPa": 3.0,
+    "peak_pressure_MPa": 4.2
    },
    "75N": {
-    "stop_N": 201.0,
+    "stop_N": 199.0,
     "stop_vec_N": [
-     160.4,
-     -120.9
+     159.2,
+     -120.0
     ],
     "pivot_reaction_on_axle_N": [
-     142.0,
-     -146.4
+     140.8,
+     -145.5
     ],
-    "pivot_reaction_N": 204.0,
-    "mean_pressure_MPa": 4.3,
-    "peak_pressure_MPa": 5.5
+    "pivot_reaction_N": 202.0,
+    "mean_pressure_MPa": 4.1,
+    "peak_pressure_MPa": 5.7
    }
   },
   "v35_as_quoted": {
@@ -124,39 +124,39 @@
  },
  "stresses_75N_and_landing": {
   "arm horn root bending (in layers)": {
-   "M_Nmm": 1385,
-   "sigma_MPa": 27.3,
+   "M_Nmm": 1393,
+   "sigma_MPa": 27.5,
    "SF": 2.9
   },
   "stop face contact, arm and lobe (compression)": {
-   "peak_MPa": 5.5,
-   "mean_MPa": 4.3,
-   "SF_vs_80": 14.5
+   "peak_MPa": 5.7,
+   "mean_MPa": 4.1,
+   "SF_vs_80": 14.0
   },
   "frame lobe root (bending along y, in the x-y layers)": {
    "sigma_MPa": 2.5,
    "tau_MPa": 1.2,
-   "SF": 32.0
+   "SF": 33.0
   },
   "coupler bending, held both sides (in layers)": {
-   "R_axle_N": 204,
-   "inner_journal_N": 94,
-   "cap_bore_N": 110,
-   "M_max_Nmm": 503,
-   "sigma_MPa": 10.0,
-   "SF": 8.0
+   "R_axle_N": 202,
+   "inner_journal_N": 100,
+   "cap_bore_N": 103,
+   "M_max_Nmm": 439,
+   "sigma_MPa": 6.1,
+   "SF": 13.0
   },
   "cap bore bearing (layers in x-z, in-plane)": {
-   "p_MPa": 7.6,
-   "SF_vs_80": 10.5
+   "p_MPa": 8.0,
+   "SF_vs_80": 10.0
   },
-  "rail journal + U-slot bearing": {
-   "p_MPa": 1.7
+  "rail journal (2.0) + U-slot journal (5.0) bearing": {
+   "p_MPa": 1.6
   },
   "v35 coupler bending, overhung (for comparison)": {
-   "load_N": 692,
-   "M_Nmm": 4360,
-   "sigma_MPa": 129.5,
+   "load_N": 734,
+   "M_Nmm": 4624,
+   "sigma_MPa": 137.3,
    "SF": 0.6,
    "note": "plus part of it through the N20 output stub until the 0.2 mm bore clearance closes (review 4b)"
   },
@@ -171,18 +171,22 @@
   },
   "tail plate T-tongues (bearing on the slot lips, neck tension)": {
    "bearing_MPa": 1.04,
-   "neck_MPa": 1.6
+   "neck_MPa": 1.6,
+   "head_thickness_mm": 1.3
   },
   "rails, tow tension": {
-   "sigma_MPa": 0.78
+   "sigma_MPa": 0.59,
+   "note": "rails 2.0 (1.5 below z -10 and at the board pockets)"
   },
   "coupler torsion at landing (layers along the axle: part of the shear is interlaminar)": {
-   "tau_MPa": 12.4,
-   "SF_across": 1.4,
+   "tau_MPa": 8.7,
+   "SF_across": 2.1,
+   "SF_vs_30": 3.4,
+   "v35_style_\u00d88_tau_MPa": 12.4,
    "note": "interlaminar shear allowable taken as 0.6 x 30"
   },
-  "arm D bore at landing (snug D fit: flat 3.9 x 12.5)": {
-   "p_MPa": 17.1
+  "arm D bore at landing (snug D fit: flat 4.5 wide x 12.5)": {
+   "p_MPa": 14.8
   },
   "frame deploy cradle at landing (can couple on the tube walls)": {
    "p_MPa": 1.74

@@ -202,7 +202,7 @@ def mesh_of(solid, tol=0.02):
     """tessellate; if the mesh is not closed, retry with other tolerances and vertex merges (OCC can leave hairline gaps on complex booleans)"""
     tmp = os.path.join(OUT, "_tmp.stl")
     best = None
-    for t_, dg in ((tol, 4), (tol, 3), (0.05, 4), (0.05, 3)):
+    for t_, dg in ((tol, 4), (tol, 3), (0.05, 4), (0.05, 3), (0.012, 4), (0.03, 4), (0.03, 3), (0.08, 3)):
         export_stl(solid, tmp, tolerance=t_, angular_tolerance=0.15)
         m = trimesh.load(tmp, process=True)
         m.update_faces(m.nondegenerate_faces(height=1e-6)); m.merge_vertices(digits_vertex=dg); m.remove_unreferenced_vertices()
@@ -263,6 +263,11 @@ def add(name, solid, group, color, pos=(0, 0, 0), axis=None, deg=(0, 0), note=""
             print("    clean/fix failed", str(e)[:60])
     if not m.is_watertight:
         trimesh.repair.fill_holes(m); trimesh.repair.fix_normals(m)
+    if not m.is_watertight:
+        tp2 = os.path.join(OUT, "_tmp2.stl"); m.export(tp2); m3_ = trimesh.load(tp2, process=True); os.remove(tp2)
+        m3_.merge_vertices(digits_vertex=3); m3_.update_faces(m3_.nondegenerate_faces(height=1e-6)); m3_.remove_unreferenced_vertices()
+        if m3_.is_watertight:
+            m = m3_; print("    closed by a 1 um vertex merge")
     m.export(os.path.join(OUT, name + ".stl"))
     if step and printable and DO_STEP:
         export_step(solid, os.path.join(OUT, name + ".step"))
@@ -809,7 +814,8 @@ def build_frame():
     for c in LEGCUT:
         body = safe_sub(body, c, 'c')
     body = safe_sub(body, FLUTE_LIPS, 'FLUTE_LIPS')                                                                 # the flute's lips r 1.5 (front block part)
-    body = safe_sub(body, bx(*KN_X, -KN_Y, KN_Y, -5, KN_TOP), 'bx(*KN_X, -KN_Y, KN_Y, -5, KN_')                                   # knuckle cavity (leg worm box)
+    body = safe_sub(body, bx(*KN_X, -KN_Y, KN_Y, -5, KN_TOP), 'bx(*KN_X, -KN_Y, KN_Y, -5, KN_')
+    body = safe_sub(body, bx(X_LCR[0] - 0.2, X_LCR[1] + 0.2, -7.6, 7.6, KZ - 1, LZ - 6.0 - 0.2), 'carrier well')   # the leg N20 carrier's well (from below)                                   # knuckle cavity (leg worm box)
     body = safe_sub(body, bx(DX - P["N20_BOXH"] / 2 - 0.25, DX + P["N20_BOXH"] / 2 + 0.25, -P["N20_BOXW"] / 2 - 0.25, P["N20_BOXW"] / 2 + 0.25, dcz - 0.25, DZ + P["N20_BOX"] / 2 + 0.25), 'deploy worm box clearance')   # the box rests on the cradle walls (1.2)
     for s in (1, -1):
         ya, yb = sorted((s * (KN_Y - 0.1), s * (P["PK_Y1"] + 0.5)))
@@ -852,9 +858,9 @@ def build_frame():
         body = safe_sub(body, bx(DECK2_GR[0], X_TP + 1, s * (RYT - 0.05), s * DECK2_GR[1], DECK2 - 1.35, DECK2 + 0.15), 'bx(DECK2_GR[0], X_TP + 1, s ')
     body = safe_sub(body, bx(X_D2[0] - 0.5, X_D2[1] + 0.5, -1.2, 1.2, DECK1 - 1.6, DECK1), 'rib notch')   # deck 1's ribs pass the rear bulkhead
     body = body + (bx(X_D1B[0], X_D1B[1], -7.0, 7.0, DECK1 - 1.2, DECK1 + 1.25))               # lip over the deck's front tongue (1.2 over the slot)
-    body = safe_sub(body, bx(X_D1B[0] + 0.1, X_D1B[1] + 0.5, -5.2, 5.2, DECK1 - 1.25, DECK1 + 0.05), 'deck tongue slot')
+    body = safe_sub(body, bx(X_D1B[0] - 0.3, X_D1B[1] + 0.5, -5.2, 5.2, DECK1 - 1.25, DECK1 + 0.05), 'deck tongue slot')
     body = safe_sub(safe_sub(body, cylx(10.0, 0.8, X_D1B[1] - 0.8 + 0.01, z=P["CELL_Z"]), 'cylx(10.0, 0.8, X_D1B[1] - 0'), cylx(10.0, 0.8, X_D2[0] - 0.01, z=P["CELL_Z"]), 'cylx(10.0, 0.8, X_D2[0] - 0.')
-    body = safe_sub(body, bx(X_LCR[0] - 0.2, X_LCR[1] + 0.2, -7.6, 7.6, KZ - 1, LZ - 6.0 - 0.2), 'carrier well')   # the leg N20 carrier's well (from below), cut last
+    body = safe_sub(body, bx(X_LCR[0] - 0.2, X_LCR[1] + 0.2, -3.5, 3.5, KZ - 1, KZ + 1.8), 'carrier well keel')   # (OCC re-fills the keel there in a later cut: clear it again)
     return body
 
 # stations and small features
@@ -1119,7 +1125,7 @@ def build_deck2():
 
 print("tail plate, covers, nose, caps, carrier, deck ...", flush=True)
 tplate = build_tail_plate()
-add("tail_plate", tplate, "hull", "#5f6876", material="PPA-CF", print_dir="z", explode=(40, 0, 0),
+add("tail_plate", tplate, "hull", "#5f6876", material="PPA-CF", print_dir="z", explode=(25, 0, -45),
     orient="standing on its flat belly edge (layers in x-y), 100 %: the tow pulls the tie web and the T-tongues in the layer plane",
     note="Tail plate (PPA-CF): the launcher pusher face, the tether tie (two Ø2 holes one above the other, web %.1f, rounded edges, sheared in the layer plane), the XIAO USB-C window, two T-tongues that slide UP into the frame's tail-block T-slots (the tow and the push bear on the slot faces), two flush M3 x 8 into heat-set inserts that only stop it sliding down; it closes the cover slide" % P["TIE_WEB"])
 ctop = build_cover(True)

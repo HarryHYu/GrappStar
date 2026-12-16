@@ -14,7 +14,8 @@ import numpy as np, trimesh, manifold3d as mf
 from trimesh.transformations import rotation_matrix as RM, translation_matrix as TM
 HERE = os.path.dirname(os.path.abspath(__file__))
 DELTA = 1.0
-DC = 8.0                                                        # v36 coupler diameter (v35 7.0)
+DC = 9.0                                                        # v36 coupler diameter (polish: Ø9 torque section; v35 7.0)
+DC_END = 8.0                                                    # its end in the cap's blind bore (1.6 long)
 D1, D2 = 3.0, 4.0                                               # incremental wedge past the carve gap (v35 0.1, v36 0.15 mm)
 ALLOW = {"PPA-CF": (80.0, 30.0), "PLA": (40.0, 15.0)}       # MPa in the layers / across them (repo convention, base physics)
 
@@ -99,14 +100,14 @@ def main(res):
     s1 = fx * dy / (15 * 11 ** 2 / 6) + fz * dy / (11 * 15 ** 2 / 6); t1 = F75 / (11 * 15)
     S["frame lobe root (bending along y, in the x-y layers)"] = dict(sigma_MPa=round(s1, 1), tau_MPa=round(t1, 1), SF=round(ALLOW["PPA-CF"][0] / max(s1, 1e-6), 0))
     # coupler between the rail journal (effective at |y| 11) and the cap bore (27.2); head load spread over |y| 13.45..26.0
-    a_, b_, h0, h1 = 11.0, 27.2, 13.45, 26.0; span = b_ - a_; q = Rm / (h1 - h0); xc = (h0 + h1) / 2
+    a_, b_, h0, h1 = 12.15, 27.1, 13.45, 26.0; span = b_ - a_; q = Rm / (h1 - h0); xc = (h0 + h1) / 2
     Rb = Rm * (xc - a_) / span; Ra = Rm - Rb
     ys = np.linspace(a_, b_, 400); Mx = [Ra * (y - a_) - q * max(0.0, min(y, h1) - h0) ** 2 / 2 * (1 if y >= h0 else 0) if y <= h1 else Rb * (b_ - y) for y in ys]
     Mmax = max(abs(m) for m in Mx); sc = Mmax / (math.pi * DC ** 3 / 32)
     S["coupler bending, held both sides (in layers)"] = dict(R_axle_N=round(Rm), inner_journal_N=round(Ra), cap_bore_N=round(Rb), M_max_Nmm=round(Mmax), sigma_MPa=round(sc, 1),
                                                          SF=round(ALLOW["PPA-CF"][0] / sc, 1))
-    S["cap bore bearing (layers in x-z, in-plane)"] = dict(p_MPa=round(Rb / (DC * 1.8), 1), SF_vs_80=round(80 / (Rb / (DC * 1.8)), 1))
-    S["rail journal + U-slot bearing"] = dict(p_MPa=round(Ra / (DC * 6.9), 1))
+    S["cap bore bearing (layers in x-z, in-plane)"] = dict(p_MPa=round(Rb / (DC_END * 1.6), 1), SF_vs_80=round(80 / (Rb / (DC_END * 1.6)), 1))
+    S["rail journal (2.0) + U-slot journal (5.0) bearing"] = dict(p_MPa=round(Ra / (DC * 7.0), 1))
     # v35 coupler for comparison: overhung beyond the hull bore (bore edge |y| 21.6, head centroid 27.9), stop force at the quoted lever
     F35 = out["v35"]["75N"]["stop_N"]; M35 = F35 * (27.9 - 21.6); s35 = M35 / (math.pi * 7.0 ** 3 / 32)
     S["v35 coupler bending, overhung (for comparison)"] = dict(load_N=round(F35), M_Nmm=round(M35), sigma_MPa=round(s35, 1), SF=round(80 / s35, 1),
@@ -116,14 +117,15 @@ def main(res):
     S["tail plate tie web shear (in layers)"] = dict(tau_MPa=round(2 * T / (2 * 3.2 * 4.0), 1), SF=round(ALLOW["PPA-CF"][0] * 0.55 / (2 * T / (2 * 3.2 * 4.0)), 1),
                                                      note="in-plane shear allowable taken as 0.55 x 80")
     S["tail plate tie, line bearing on the web"] = dict(p_MPa=round(2 * T / (1.2 * 3.2), 0), note="Dyneema 1.2 on the 3.2 web, edges rounded; compression in the layers")
-    S["tail plate T-tongues (bearing on the slot lips, neck tension)"] = dict(bearing_MPa=round(T / 2 / (2 * 1.0 * 18.0), 2), neck_MPa=round(T / 2 / (1.3 * 18.0), 1))
-    S["rails, tow tension"] = dict(sigma_MPa=round(T / (2 * 1.5 * 32.0), 2))
+    S["tail plate T-tongues (bearing on the slot lips, neck tension)"] = dict(bearing_MPa=round(T / 2 / (2 * 1.0 * 18.0), 2), neck_MPa=round(T / 2 / (1.3 * 18.0), 1), head_thickness_mm=1.3)
+    S["rails, tow tension"] = dict(sigma_MPa=round(T / (2 * 2.0 * 32.0), 2), note="rails 2.0 (1.5 below z -10 and at the board pockets)")
     # landing: 2.5 N m through the deploy worm (both pods), 1.25 a coupler
     Tl = 1250.0
     tau = 16 * Tl / (math.pi * DC ** 3)
     S["coupler torsion at landing (layers along the axle: part of the shear is interlaminar)"] = dict(tau_MPa=round(tau, 1), SF_across=round(ALLOW["PPA-CF"][1] * 0.6 / tau, 1),
+                                                                                                     SF_vs_30=round(ALLOW["PPA-CF"][1] / tau, 1), v35_style_Ø8_tau_MPa=round(16 * Tl / (math.pi * 8.0 ** 3), 1),
                                                                                                      note="interlaminar shear allowable taken as 0.6 x 30")
-    S["arm D bore at landing (snug D fit: flat 3.9 x 12.5)"] = dict(p_MPa=round(Tl / 1.5 / (3.9 * 12.5), 1))
+    S["arm D bore at landing (snug D fit: flat 4.5 wide x 12.5)"] = dict(p_MPa=round(Tl / 1.5 / (4.5 * 12.5), 1))
     S["frame deploy cradle at landing (can couple on the tube walls)"] = dict(p_MPa=round(2500.0 / 12.0 / (10.0 * 12.0), 2))
     S["leg couplers at landing (1.8 N m, two Ø6, unchanged from v35)"] = dict(tau_MPa=round(16 * 900.0 / (math.pi * 6.0 ** 3), 1), note="open item: bench test B2 decides the worms anyway")
     R["stresses_75N_and_landing"] = S

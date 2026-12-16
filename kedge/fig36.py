@@ -133,13 +133,13 @@ def f1():
 def f2():
     fig, axs = plt.subplots(1, 3, figsize=(13, 4.8))
     x = 110.0
-    parts = [("frame", C["PPA-CF"]), ("cover_top", C["PETG"]), ("cover_belly", C["PETG"]), ("deck", "#6b7280")]
+    parts = [("frame", C["PPA-CF"]), ("cover_top", C["PETG"]), ("cover_belly", C["PETG"]), ("deck", "#6b7280"), ("deck2", "#6b7280")]
     for ax, (zc, ttl) in zip(axs[:2], ((14.0, "top cover hook on the rail lip (section x 110)"), (-14.0, "belly cover hook on the rail lip (section x 110)"))):
         for n, col in parts:
             draw(ax, section(world(OUT, n), "x", x, [1, 2]), col, lw=0.5)
         ax.set_xlim(6.5, 15.5); ax.set_ylim(zc - 5.5, zc + 5.5); ax.set_aspect("equal"); ax.set_title(ttl, fontsize=9)
         ax.set_xlabel("y (mm)"); ax.set_ylabel("z (mm)")
-        ax.annotate("rail (frame)", (12.4, zc - 2.5 * np.sign(zc)), fontsize=8, color="w")
+        ax.annotate("rail", (11.5, zc - 2.5 * np.sign(zc)), fontsize=8, color="w")
         ax.annotate("cover hook: stem + toe\n(slides along x, captured, free)", (6.7, zc + (3.6 if zc > 0 else -4.6)), fontsize=7.5)
         ax.annotate("pods stay outside |y| 13.15", (13.2, zc + (4.6 if zc > 0 else -5.2)), fontsize=7)
     ax = axs[2]

@@ -61,3 +61,44 @@ hinged at the front (pivot x 50, z 9.5), tips raked back.
 Run sheet, wire list (capacitor move), DART_PULLTEST rewrite, report claim fix, STEP export and check, pack (STL, 3MF, PDFs), righting /
 tow sim with a v36 collision model (the slim waist changes how the dart lies on its side: v35's capsule model does not apply), print time
 per plate, smoothing the TPU nose's flute steps and the front block's aft edges, pub36.
+
+## Polish round (16 Dec 2026, concept stage, coordinator's list)
+
+### What changed
+- Far-rest flute (TPU nose + front block to x 25.5): one smooth channel from the leg's swept envelope (sampled over 90 to 179.5 deg:
+  floor = the leg's crown + 0.3, walls at the swept half width + 0.35 with a cosine flare 4.6 to 11.55), lips r 1.5 (nose: lofted cutter
+  that follows the cone; front block: prism), the floor's front edge 45 deg x 1.2. The exact sweeps only behind x 25.5 (tine pockets kept).
+- Front block aft shoulder: outer edge r 2 outside the rails, r 2 inside fillets where the rails meet the front block and the tail blocks;
+  rail tops between front block and top cover r 1. Lobe-to-skin inside corners: OCC cannot fillet those intersection curves (tried r 2,
+  1.5, 1): not done (lobe root 2.5 MPa, SF 33, so a Kt of 3 still leaves SF 10).
+- Covers 1.2 PETG (long outer edges r 1, front ends 0.4 chamfer, top cover tail end 0.4); belly cover runs to the TPU nose (x 20.15) and
+  stays 1.2 through the tail roll. Hooks: every stem, toe and lip 1.2, toe under the lip 1.5 (top and belly; the belly toe's inner corner
+  chamfered 0.6 to clear the cells). Rails 2.0 above z -10 (1.5 below: the cells leave no room for the belly hooks; 1.5 pockets at the
+  BNO085, which moved to the tail end of deck 1 so its pocket runs out the tail, and at the BMS).
+- Keel z -19.6 with a cradle top (1.0 on the centre line under the cells, 1.6 at its edges); frame inside r 19.7.
+- Coupler Ø9 D (torque: stub socket, journals, arm head), Ø8 end 1.6 into the cap; U-ring journals r 6.0; arm head wall 1.9; leg bridge
+  relieved 0.45 over the couplers and the deploy lid stepped there (1.2 throughout); leg channel 2.7 deep (lid hump 1.2).
+- Deck split in two plates (no posts): deck 1 (1.2) with four ribs on the cell tops (0.1 interference: the cells cannot lift or rattle,
+  sideways the saddles, along x the B- spring), deck 2 (1.2, 23.5 wide) slides in grooves in the rails (rail 1.2 behind the groove).
+- Tail plate: T-slot exits hidden: a plain rounded plug fills each slot's exit flush with the skin (no T on the outside); T-heads 1.3;
+  leading edges 0.7 chamfer; screws moved to y +-3 (clear of the belly hooks' path); the righting pad shortened to x 153.6..157.95 (no
+  feather lip at the tail end) and the top cover now floors the pad recess over the rails (no hole beside it).
+- Knuckle blister 1.2 (v35 0.6), camera tube walls 1.2, cap circle r 5.4 (bore wall 1.3, outer face chamfered 0.8 on the bed, inner
+  face r 0.8), cap floor behind the coupler 1.2, leg plugs Ø8.7 (bore wall 1.2), arm lead path 1.5 in from the head's face, deck tongue 1.2,
+  deploy cradle walls 1.2 (the worm box rests on them again).
+
+### Numbers (polish)
+- Mass 242.6 g without putty (printed 109.9: PPA-CF 67.2, PETG 15.8, TPU 5.0, PLA 21.8; bought + wiring 132.7). CG folded x 83.4,
+  z +1.1; deployed x 81.5, z -3.4. Width 64.7 (y +-32.4), 160 long, z -21.0 to 21.9.
+- check36 (exact meshes, pods at 1 deg, leg at 2 deg, all assembly slides incl. deck 2, stop-spring zone, cradle belly rule): CLEAN.
+  Stops: deploy +1 deg 12.6 mm3, +2.5 deg 43.3; fold -3 deg 10.3; leg rest +2 deg 77.8; leg fold -2 deg 596.
+- Belly strip steps (steps36.py): nose -> belly cover: cover leading edge 0.35 under the nose, flush (r 20.99) 0.4 behind it;
+  belly cover -> tail plate: plate leading edge 0.38 under the cover. No forward-facing step anywhere.
+- Walls (walls36.py, inward rays to the first opposing face, 5th percentile; the min values are ray artefacts at edges): frame 1.2
+  (keel centre line 1.0 by design), tail plate 1.3, covers 1.15 to 1.2, lid 1.2, nose 1.25, caps 1.2, carrier 1.0 (front wall: can and
+  flute end leave no more), deck 1.2, deck 2 1.2, arms 1.7, couplers 2.9, augers 1.2 (0.8 PLA round the shaft end, by design).
+- Stresses at 75 N (calc36): stop 199 N a pod, peak 5.7 MPa; horn root 27.5 MPa (SF 2.9); coupler bending 6.1 MPa (SF 13); cap bore
+  8.0 MPa (SF 10); landing torsion Ø9 8.7 MPa: SF 2.1 on the 18 MPa interlaminar value, 3.4 on 30 (Ø8 was 12.4, SF 1.4).
+- Flight (flight36.py, D51 launch: 9.42 m/s, 34 deg rail, base tip-off 11.9 deg as attitude, as 1.38 rad/s, and with 1 rad/s, plus the
+  old disturbances, rails 10 / 20 / 34 / 47): nose first in every case with 1.5 N and with 0.25 N, no putty. Worst AoA 17.8 deg (1.5 N),
+  28.6 (0.25 N); sideslip 11.7 / 19.0. Neutral speed 26.2 m/s (1.5 N) and 10.7 (0.25 N) against 9.42 at launch and 8.5 at impact.

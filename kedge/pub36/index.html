@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>KEDGE Dart Viewer</title>
 <style>
   :root{--bg:#f3f4f6;--panel:#ffffff;--ink:#15171a;--mute:#5b6470;--line:#d7dae0;--acc:#c8642a}
@@ -34,12 +35,12 @@
   <div class="row"><input type="checkbox" id="ground" checked><label for="ground">Ground plane (dart lying flat)</label></div>
   <div class="row"><input type="checkbox" id="rope" checked><label for="rope">Tether (line to the rover)</label></div>
   <div class="row"><input type="checkbox" id="elec" checked><label for="elec">Bought parts (motors, boards, cells)</label></div>
-  <div class="row"><input type="checkbox" id="hull" checked><label for="hull">Hull and nose</label></div>
+  <div class="row"><input type="checkbox" id="hull" checked><label for="hull">Frame, case and nose</label></div>
   <h2>Simulation</h2>
   <div><button id="play">Play deployment</button><button id="stopplay">Stop</button></div>
   <div class="d" id="phase">Kick swings out, the foot auger spins in as it lands, then the pods swing down with the drills spinning.</div>
   <h2>Views</h2>
-  <div><button data-v="all">Whole dart</button><button data-v="dep">Deployed</button><button data-v="kick">Kick drive</button><button data-v="pod">Drill pod</button><button data-v="tray">Tray</button><button data-v="tail">Tail</button></div>
+  <div><button data-v="all">Whole dart</button><button data-v="dep">Deployed</button><button data-v="kick">Kick drive</button><button data-v="pod">Drill pod</button><button data-v="tray">Inside</button><button data-v="tail">Tail</button></div>
   <h2>Audit (this exact geometry)</h2>
   <div id="aud" class="d"></div>
   <h2>Parts</h2>
@@ -76,7 +77,7 @@ Promise.all([fetch('parts.json').then(r=>r.json()),fetch('meshes.json').then(r=>
   J=j;P=J.P;
   $('#ttl').textContent='KEDGE dart '+(J.version||'');
   const isLeg=J.parts.some(p=>p.joint==='leg');if(isLeg){$('#klab').firstChild.textContent='Righting leg ';$('#phase').textContent=P.POD_DIR===1?'The righting leg swings out over the nose and back, then the pods swing down and back with the drills spinning: the drills rake back toward the tether.':'The righting leg swings out over the nose and back, then the pods swing down at the tail with the drills spinning.';}
-  $('#sub').textContent=`Ø${2*P.R_OUT} hull, 1.5 walls, ${P.L} long. ${isLeg?'Righting leg':'Kick'} 0 to ${P.KICK_DEG}°, drills 0 to ${P.DEPLOY_DEG}°. Every mesh is the exact file that prints.`;
+  $('#sub').textContent=`PPA-CF frame, PETG covers, TPU nose. ${P.L} long, 65 wide folded. ${isLeg?'Righting leg':'Kick'} 0 to ${P.KICK_DEG}°, drills 0 to ${P.DEPLOY_DEG}°. Every mesh is the exact file that prints.`;
   $('#kick').max=P.KICK_DEG;$('#dep').max=Math.max(38,P.DEPLOY_DEG);
   const gp=new THREE.GridHelper(700,35,dark?0x3a3f46:0xb9bec6,dark?0x2a2e34:0xd5d8de);gp.rotation.x=Math.PI/2;gp.position.set(P.L/2,0,J.ground);
   const gs=new THREE.Mesh(new THREE.PlaneGeometry(700,450),new THREE.MeshStandardMaterial({color:dark?0x1b1e22:0xe2e5ea,side:THREE.DoubleSide,transparent:true,opacity:0.92}));

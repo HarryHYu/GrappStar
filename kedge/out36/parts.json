@@ -34,7 +34,7 @@
   "LEG_CH": [
    9.0,
    24.5,
-   2.4,
+   2.7,
    7.0
   ],
   "LEG_W": 8.5,
@@ -50,9 +50,9 @@
   "PK_Y0": 7.6,
   "PK_Y1": 11.4,
   "LEG_CPL_D": 6.0,
-  "LEG_PLUG_D": 7.5,
+  "LEG_PLUG_D": 8.7,
   "PAD_X0": 153.6,
-  "PAD_X1": 159.4,
+  "PAD_X1": 157.95,
   "PAD_DEG": 62.0,
   "PAD_T": 2.0,
   "DRILL_X": 50.0,
@@ -62,7 +62,8 @@
   "DEPLOY_TARGET": 50.0,
   "HORN_GAP": 0.15,
   "HEAD_IN": 13.45,
-  "CPL_D": 8.0,
+  "CPL_D": 9.0,
+  "CPL_END_D": 8.0,
   "STUB_TRIM": 14.985,
   "HORN_RAY": 233.0,
   "HORN_R": 18.5,
@@ -98,29 +99,44 @@
   "NUT_T": 2.4,
   "DTERM": 1.2,
   "WAIST": 13.15,
-  "RAIL_T": 1.5,
+  "RAIL_T": 2.0,
+  "RAIL_T_LO": 1.5,
+  "Z_RS": -10.0,
   "X_FB": 44.0,
   "X_TB": 152.0,
   "X_TP": 156.0,
   "X_TC": 65.0,
-  "KEEL_Z": -19.75,
+  "KEEL_Z": -19.6,
   "KEEL_W": 3.15,
-  "COVER_T": 1.0,
-  "LIP": [
-   10.4,
-   13.6,
-   14.6
+  "COVER_T": 1.2,
+  "LIP_T": [
+   9.45,
+   14.6,
+   15.8
   ],
-  "HOOK": [
-   9.2,
-   10.2,
+  "HOOK_T": [
+   8.05,
+   9.25,
+   10.95,
+   13.2,
+   14.4
+  ],
+  "LIP_B": [
+   9.95,
+   14.5,
+   15.7
+  ],
+  "HOOK_B": [
+   8.55,
+   9.75,
    11.45,
-   12.4,
-   13.4
+   13.1,
+   14.3
   ],
+  "X_FL": 25.5,
   "CAP_Y": [
    26.3,
-   29.0
+   29.3
   ],
   "INS_D": 4.0,
   "INS_L": 5.5,
@@ -191,13 +207,13 @@
     0.0,
     1.4
    ],
-   "bno085": [
+   "ina219": [
     103.05,
     0.0,
     1.4
    ],
-   "ina219": [
-    129.97,
+   "bno085": [
+    129.94,
     0.0,
     1.4
    ],
@@ -249,7 +265,7 @@
   "TS": {
    "x": [
     153.2,
-    154.6
+    154.8
    ],
    "y": [
     14.6,
@@ -258,7 +274,7 @@
    "ztop": 6.0
   },
   "TP_SCREW": [
-   6.8,
+   3.0,
    -14.0
   ],
   "RING_XS": [
@@ -271,7 +287,7 @@
    147.2,
    153.25
   ],
-  "CPL_OUT": 28.1,
+  "CPL_OUT": 27.900000000000002,
   "TIE": {
    "holes": [
     [
@@ -319,10 +335,10 @@
    "dims": [
     146.5,
     52.6,
-    41.0
+    41.5
    ],
-   "volume_cm3": 29.35,
-   "watertight": true,
+   "volume_cm3": 32.35,
+   "watertight": false,
    "nsolids": 1,
    "material": "PPA-CF",
    "explode": [
@@ -352,11 +368,11 @@
    "printable": true,
    "orient": "standing on its flat belly edge (layers in x-y), 100 %: the tow pulls the tie web and the T-tongues in the layer plane",
    "dims": [
-    6.6,
+    6.8,
     42.0,
-    40.4
+    41.5
    ],
-   "volume_cm3": 4.22,
+   "volume_cm3": 4.32,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -389,9 +405,9 @@
    "dims": [
     93.9,
     26.2,
-    8.3
+    9.0
    ],
-   "volume_cm3": 4.41,
+   "volume_cm3": 5.31,
    "watertight": true,
    "nsolids": 1,
    "material": "PETG",
@@ -423,10 +439,10 @@
    "orient": "outer face up on a curved support? no: printed upside down on its front tongue edge is awkward; print it crown up on tree supports (small part)",
    "dims": [
     24.0,
-    22.6,
-    5.2
+    21.9,
+    4.9
    ],
-   "volume_cm3": 0.66,
+   "volume_cm3": 0.69,
    "watertight": true,
    "nsolids": 1,
    "material": "PETG",
@@ -452,16 +468,16 @@
     0,
     0
    ],
-   "note": "Belly cover (PETG, not structural): the launcher running surface x 21..156 (one smooth arc |y| <= 13.2), resting on the keel flat, hooked over the rails' bottom lips; slides on from the tail, stops on the nose bulkhead lip, locked by the tail plate",
+   "note": "Belly cover (PETG, not structural): the launcher running surface x 20..156 (one smooth arc |y| <= 13.2), resting on the keel flat, hooked over the rails' bottom lips; slides on from the tail, stops on the nose bulkhead lip, locked by the tail plate",
    "parent": null,
    "printable": true,
    "orient": "standing on its tail end (prismatic, no supports), translucent PETG",
    "dims": [
-    134.7,
+    135.7,
     26.2,
-    8.6
+    7.9
    ],
-   "volume_cm3": 5.51,
+   "volume_cm3": 6.49,
    "watertight": true,
    "nsolids": 1,
    "material": "PETG",
@@ -494,9 +510,9 @@
    "dims": [
     20.0,
     42.0,
-    38.4
+    37.0
    ],
-   "volume_cm3": 3.88,
+   "volume_cm3": 4.14,
    "watertight": true,
    "nsolids": 1,
    "material": "TPU",
@@ -527,11 +543,11 @@
    "printable": true,
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
    "dims": [
-    24.4,
-    4.5,
+    24.5,
+    4.8,
     13.2
    ],
-   "volume_cm3": 0.59,
+   "volume_cm3": 0.68,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -562,11 +578,11 @@
    "printable": true,
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
    "dims": [
-    24.4,
-    4.5,
+    24.5,
+    4.8,
     13.2
    ],
-   "volume_cm3": 0.59,
+   "volume_cm3": 0.68,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -599,9 +615,9 @@
    "dims": [
     12.6,
     14.8,
-    31.1
+    31.0
    ],
-   "volume_cm3": 2.15,
+   "volume_cm3": 2.12,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -627,16 +643,16 @@
     0,
     0
    ],
-   "note": "Board deck (PPA-CF): deck 1 over the cells (ribs clamp them into the keel saddles) with the VTX, BNO085 (flat, as v35: no firmware axis change) and INA219; deck 2 on posts with the MP1584, the two DRV8833 (flat) and the XIAO (USB-C to the tail plate window); two M3 x 8 down into inserts in the contact bulkheads",
+   "note": "Deck 1 (PPA-CF plate 1.2): over the cells with the VTX, BNO085 (flat, as v35: no firmware axis change) and INA219; slides in from the tail, its front tongue into the front bulkhead's slot, its rear hook under the JST bracket's lip; four ribs press the cell tops (0.1 interference): the cells cannot lift or rattle",
    "parent": null,
    "printable": true,
-   "orient": "deck 1 down on the bed (layers in x-y); deck 2 bridges between its posts",
+   "orient": "flat on the bed (layers in x-y), ribs up",
    "dims": [
     98.7,
-    22.7,
-    11.5
+    21.7,
+    4.1
    ],
-   "volume_cm3": 4.76,
+   "volume_cm3": 2.5,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -644,6 +660,41 @@
     0.0,
     0.0,
     22.0
+   ],
+   "print_dir": "z"
+  },
+  {
+   "name": "deck2",
+   "file": "deck2.stl",
+   "group": "hull",
+   "color": "#5f6876",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Deck 2 (PPA-CF plate 1.2, 23.5 wide): slides in from the tail with its edges in grooves in the rails (no posts), the MP1584, the two DRV8833 (flat) and the XIAO (USB-C to the tail plate window); the tail plate closes the grooves",
+   "parent": null,
+   "printable": true,
+   "orient": "flat on the bed (layers in x-y)",
+   "dims": [
+    97.3,
+    23.5,
+    1.2
+   ],
+   "volume_cm3": 2.6,
+   "watertight": true,
+   "nsolids": 1,
+   "material": "PPA-CF",
+   "explode": [
+    0.0,
+    0.0,
+    36.0
    ],
    "print_dir": "z"
   },
@@ -662,16 +713,16 @@
     0,
     178.0
    ],
-   "note": "Righting leg (PLA, v35 mechanism, 10 mm longer: the pad now rests on the tail end, x 153.6..159.4): blade flush in the top cover's groove, cheeks on the two \u00d86 couplers in the front block's side pockets, bridge over the knuckle and the deploy worm box",
+   "note": "Righting leg (PLA, v35 mechanism, 10 mm longer: the pad now rests on the tail end, x 153.6..157.9): blade flush in the top cover's groove, cheeks on the two \u00d86 couplers in the front block's side pockets, bridge over the knuckle and the deploy worm box",
    "parent": null,
    "printable": true,
    "orient": "upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch",
    "dims": [
-    132.0,
+    130.5,
     36.4,
     12.1
    ],
-   "volume_cm3": 4.26,
+   "volume_cm3": 4.07,
    "watertight": true,
    "nsolids": 1,
    "sgn": -1,
@@ -764,11 +815,11 @@
    "printable": true,
    "orient": "outer face up, no supports",
    "dims": [
-    7.5,
-    6.6,
-    6.8
+    8.7,
+    6.9,
+    7.4
    ],
-   "volume_cm3": 0.12,
+   "volume_cm3": 0.17,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -799,11 +850,11 @@
    "printable": true,
    "orient": "outer face up, no supports",
    "dims": [
-    7.5,
-    6.6,
-    6.8
+    8.7,
+    6.9,
+    7.4
    ],
-   "volume_cm3": 0.12,
+   "volume_cm3": 0.17,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -838,7 +889,7 @@
     18.9,
     27.4
    ],
-   "volume_cm3": 3.94,
+   "volume_cm3": 3.78,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -994,7 +1045,7 @@
     18.9,
     27.4
    ],
-   "volume_cm3": 3.94,
+   "volume_cm3": 3.78,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -1146,11 +1197,11 @@
    "printable": true,
    "orient": "lying on its D flat (layers along the axle), PPA-CF",
    "dims": [
-    8.0,
-    22.8,
-    7.4
+    9.0,
+    22.6,
+    8.4
    ],
-   "volume_cm3": 1.04,
+   "volume_cm3": 1.31,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -1183,11 +1234,11 @@
    "printable": true,
    "orient": "lying on its D flat (layers along the axle), PPA-CF",
    "dims": [
-    8.0,
-    22.8,
-    7.4
+    9.0,
+    22.6,
+    8.4
    ],
-   "volume_cm3": 1.04,
+   "volume_cm3": 1.31,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -1581,7 +1632,7 @@
     0,
     0
    ],
-   "note": "XIAO ESP32S3 on deck 2, USB-C to the tail plate window (reachable on the bench with the pods on)",
+   "note": "XIAO ESP32S3 on deck 2 (shield can about 13 wide), USB-C to the tail plate window (reachable on the bench with the pods on)",
    "parent": null,
    "printable": false,
    "orient": null,
@@ -1590,7 +1641,7 @@
     17.7,
     4.5
    ],
-   "volume_cm3": 1.31,
+   "volume_cm3": 1.18,
    "watertight": true,
    "nsolids": 1
   },
@@ -1665,14 +1716,14 @@
     0,
     0
    ],
-   "note": "BM tap strip between the cells",
+   "note": "BM tap strip between the cells (tab 0.4 under the cell tops: deck 1's ribs slide over it)",
    "parent": null,
    "printable": false,
    "orient": null,
    "dims": [
     0.3,
     9.0,
-    13.9
+    13.3
    ],
    "volume_cm3": 0.02,
    "watertight": true,
@@ -1805,16 +1856,16 @@
     0,
     0
    ],
-   "note": "XIAO 2.4 GHz FPC antenna stuck inside the PETG top cover",
+   "note": "XIAO 2.4 GHz FPC antenna stuck inside the PETG top cover, between the hook stems",
    "parent": null,
    "printable": false,
    "orient": null,
    "dims": [
     20.0,
-    2.8,
+    1.8,
     0.3
    ],
-   "volume_cm3": 0.02,
+   "volume_cm3": 0.01,
    "watertight": true,
    "nsolids": 1
   },
@@ -1867,7 +1918,7 @@
    "orient": null,
    "dims": [
     125.7,
-    58.4,
+    59.0,
     29.0
    ],
    "volume_cm3": 0.32,

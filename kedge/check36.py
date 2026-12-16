@@ -61,7 +61,8 @@ def ov(a, b):
 # designed contacts: bought parts pressed / screwed into printed ones, motor shafts in their gearboxes
 OWN = {("deploy_shaft", "n20_deploy"), ("leg_shaft", "n20_leg"), ("inserts", "frame"), ("ballast", "nose"), ("screws", "inserts"), ("screws", "frame"),
        ("drill_leg_L_shaft", "drill_leg_L_auger"), ("drill_leg_R_shaft", "drill_leg_R_auger"),
-       ("coupler_L", "deploy_shaft"), ("coupler_R", "deploy_shaft"), ("leg_coupler_L", "leg_shaft"), ("leg_coupler_R", "leg_shaft")}
+       ("coupler_L", "deploy_shaft"), ("coupler_R", "deploy_shaft"), ("leg_coupler_L", "leg_shaft"), ("leg_coupler_R", "leg_shaft"),
+       ("deck", "cell_1"), ("deck", "cell_2")}                       # deck 1's ribs press the cell tops (0.1 interference, by design)
 OWN = {tuple(sorted(p)) for p in OWN}
 rep = {"static": {}, "swing": {}, "stops": {}, "slides": {}, "zones": {}, "thin": {}}
 def rec(key, a, b, tag, v, thr=0.05):
@@ -118,8 +119,11 @@ if A.slides:
           ("hatch", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (0, 0, 1), 30.0, (3.5, 0, 0)),
           ("hatch_fwd", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 3.5),
           ("cover_belly", ["cover_belly"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 145.0),
-          ("deck", ["deck", "vtx", "bno085", "ina219", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna"],
-           [n for n in fixed_all if n not in ("deck", "vtx", "bno085", "ina219", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna",
+          ("deck", ["deck", "vtx", "bno085", "ina219"],
+           [n for n in fixed_all if n not in ("deck", "deck2", "vtx", "bno085", "ina219", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna",
+                                              "cover_top", "cover_belly", "tail_plate", "hatch")], (1, 0, 0), 110.0),
+          ("deck2", ["deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna"],
+           [n for n in fixed_all if n not in ("deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna",
                                               "cover_top", "cover_belly", "tail_plate", "hatch")], (1, 0, 0), 110.0),
           ("tail_plate", ["tail_plate"], [n for n in fixed_all if n != "tail_plate"], (0, 0, -1), 45.0),
           ("leg_carrier", ["leg_carrier", "n20_leg"], [n for n in fixed_all if n not in ("leg_carrier", "n20_leg", "cover_belly")], (0, 0, -1), 40.0),

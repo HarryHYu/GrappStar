@@ -3,15 +3,15 @@
  "swing": {},
  "stops": {
   "deploy_at": 0.0,
-  "deploy_+1": 13.36,
-  "deploy_+2.5": 45.91,
+  "deploy_+1": 12.64,
+  "deploy_+2.5": 43.29,
   "fold_at_0": 0.0,
   "fold_-1": 0.0,
-  "fold_-3": 13.7,
+  "fold_-3": 10.29,
   "leg_rest_-0.5": 0.0,
-  "leg_rest_+2": 22.73,
+  "leg_rest_+2": 77.81,
   "leg_fold_0": 0.0,
-  "leg_fold_-2": 640.81
+  "leg_fold_-2": 596.13
  },
  "slides": {
   "cover_top": {},
@@ -19,6 +19,7 @@
   "hatch_fwd": {},
   "cover_belly": {},
   "deck": {},
+  "deck2": {},
   "tail_plate": {},
   "leg_carrier": {},
   "n20_deploy": {},
@@ -34,12 +35,12 @@
    -21.0,
    160.0,
    32.4,
-   21.3
+   21.9
   ],
   "stop_spring_zone_|y|>25_z<-0.6": {},
   "cradle_belly_rule": {}
  },
  "thin": {},
  "stops_ok": true,
- "seconds": 39.3
+ "seconds": 80.0
 }

@@ -29,10 +29,10 @@
   32.4,
   21.9
  ],
- "printed_cm3": 90.22,
- "printed_g_solid_PLA": 109.8,
+ "printed_cm3": 90.51,
+ "printed_g_solid_PLA": 110.2,
  "printed_g_by_material": {
-  "PPA-CF": 67.2,
+  "PPA-CF": 67.5,
   "PETG": 15.8,
   "TPU": 5.0,
   "PLA": 21.8
@@ -76,11 +76,11 @@
   "stop_spring_zone_|y|>25_z<-0.6": {},
   "cradle_belly_rule": {}
  },
- "mass_g": 242.5,
+ "mass_g": 242.9,
  "cg_folded_mm": [
-  83.41,
+  83.51,
   0.03,
-  1.09
+  1.07
  ],
  "note": "v36: check36.py (exact meshes: static, pods and leg at 1 deg, hard stops, insertion slides, launcher zones); printed_g_solid_PLA holds the printed mass (PPA-CF / PETG / TPU solid, PLA house rule)"
 }

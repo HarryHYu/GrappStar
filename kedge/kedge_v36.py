@@ -57,7 +57,7 @@ P = dict(
     LIP_T=(9.45, 14.6, 15.8), HOOK_T=(8.05, 9.25, 10.95, 13.2, 14.4),
     LIP_B=(9.95, 14.5, 15.7), HOOK_B=(8.55, 9.75, 11.45, 13.1, 14.3),
     X_FL=25.5,                                  # the smooth far-rest flute (nose + front block) runs to x 25.5; exact leg sweeps behind it
-    CAP_Y=(26.3, 29.3), INS_D=4.4, INS_L=5.0, INS_OD=5.0, INS_LEN=4.0, SCREW_CLR=3.4,   # Harry's M3 x 4 x 5 heat-set inserts read as 4 long, Ø5: hole Ø4.4 x 5 deep
+    CAP_Y=(26.3, 29.3), INS_D=4.0, INS_L=6.0, INS_OD=4.2, INS_LEN=5.0, SCREW_CLR=3.4,   # M3 x 4 x 5 heat-set inserts as base designs them (base/cad/lib/fits.py): hole Ø4.0, 5 long + 1 melt room = 6 deep
     # power and boards (M)
     CELL_D=18.66, CELL_L=36.87, CELL_Z=-9.2, CONTACT=3.6, MIDPLATE=0.3,
     TIE_Z=-2.4, TIE_D=2.0, TIE_WEB=3.2,
@@ -814,7 +814,7 @@ def build_frame():
     for s in (1, -1):
         body = body + (PADFILL & bx(X_TB, X_TP, s * WY, s * 30, -30, 30))
     for s in (1, -1):                                                                      # bosses for the tail plate's screws (inserts along x)
-        body = body + (bx(X_TP - 7.0, X_TP, s * (TP_SCREW_Y - 3.0), s * (P["HOOK_B"][0] - 0.3), TP_SCREW_Z - 3.0, TP_SCREW_Z + 3.0) & cylx(2 * RIN, 20, X_TP - 10))
+        body = body + (bx(X_TP - 7.3, X_TP, s * (TP_SCREW_Y - 3.0), s * (P["HOOK_B"][0] - 0.3), TP_SCREW_Z - 4.6, TP_SCREW_Z + 3.7) & cylx(2 * RIN, 20, X_TP - 10))
     body = body + (bx(SOCK_BR[0], SOCK_BR[1], -RY - 0.3, RY + 0.3, -11.0, 0.0) & cylx(2 * RIN, 20, SOCK_BR[0] - 5))   # bracket the two JST headers are glued to
     body = body + bx(SOCK_BR[1] - 0.01, SOCK_BR[1] + 1.5, -2.2, 2.2, -1.3, 0.0)                # lip that the deck's rear hook catches under
     # tail-end envelope (top edge r 2.5, lower edge r 6: the dart is reeled home tail first over the muzzle roller)
@@ -854,7 +854,7 @@ def build_frame():
         body = safe_sub(body, bx(TS_X[0], TS_X[1], s * TS_Y[0], s * TS_Y[1], -30, TS_ZTOP), 'bx(TS_X[0], TS_X[1], s * TS_Y[')
         body = safe_sub(body, bx(TS_X[1] - 0.01, X_TP + 0.1, s * (TS_Y[0] + 1.0), s * (TS_Y[1] - 1.0), -30, TS_ZTOP), 'bx(TS_X[1] - 0.01, X_TP + 0.')
         body = safe_sub(body, ts_plug(s, 0.0), 'ts_plug(s, 0.0)')
-        body = safe_sub(body, tear_x(P["INS_D"], P["INS_L"] + 0.5, X_TP - P["INS_L"] - 0.5, y=s * TP_SCREW_Y, z=TP_SCREW_Z), 'tail insert hole (teardrop)')
+        body = safe_sub(body, (cylx(P["INS_D"], P["INS_L"], X_TP - P["INS_L"], y=s * TP_SCREW_Y, z=TP_SCREW_Z) - bx(140, 160, -20, 20, TP_SCREW_Z + 1.75, 0)), 'tail insert hole (flat top)')
     # the covers' channels: the frame stays inside r 19.7 between the rails behind the nose bulkhead (below the split) and the front block
     body = safe_sub(body, (bx(X_NOSE - 0.05, X_TP + 1, -WY, WY, -30, 0.0) - cylx(2 * RIN, L, 0)), 'belly channel')
     body = safe_sub(body, (bx(X_TC - 3.0, X_TP + 1, -WY, WY, 0.0, 30) - cylx(2 * RIN, L, 0)), '(bx(X_TC - 3.0, X_TP + 1, -W')
@@ -1309,7 +1309,7 @@ for nm, txt in (("jst_loop", "JST-XH 2-pin power loop socket (shorting plug = ON
     hw(nm, bx(SOCK_BR[1] + 0.05, X_TP - 0.2, y0, y1, z0, z1), "#f5f5f5", txt)
 hw("antenna", cylx(3.0, 22, 102.0, y=-7.95, z=10.6), "#222222", "VTX u.FL 5.8 GHz antenna under the PETG top cover (keep it out of the carbon frame's shadow; optional for the MVP)")
 hw("xiao_antenna", bx(126.0, 146.0, -7.85, -6.05, 17.65, 17.95), "#c8a000", "XIAO 2.4 GHz FPC antenna stuck inside the PETG top cover, between the hook stems")
-hw("capacitor", cylz(P["CAP_D"], P["CAP_L"], -13.5, x=144.5, y=0.0), "#334488",
+hw("capacitor", cylz(P["CAP_D"], P["CAP_L"], -13.5, x=144.0, y=0.0), "#334488",
    "470 to 1000 uF electrolytic in the tail bay, on the XIAO side of the Schottky (diode cathode to GND): rides the XIAO through a cell-contact bounce at landing")
 INS = []
 def insert_at(x, y, z, axis):
@@ -1333,7 +1333,7 @@ for s in (1, -1):
         SCR.append(screw_along((xc, s * (CAP_Y1 - 1.6), zc), (0, -s, 0), 8.0, head="cap"))
     SCR.append(screw_along((L - 0.05, s * TP_SCREW_Y, TP_SCREW_Z), (-1, 0, 0), 8.0))
 hw("screws", union_all(SCR), "#8a9099", "M3 screws: 2 x M3 x 8 cap screws (one per pod cap, head in a counterbore), 2 x M3 x 8 countersunk (tail plate, flush in the pusher face); every one into a brass heat-set insert, none carries the tow, the stops or the launch push")
-hw("inserts", union_all(INS), "#c9a227", "M3 x 4 x 5 brass heat-set inserts (4 long, Ø5; holes Ø4.4 x 5 deep, teardrop tops): 2 for the caps, 2 for the tail plate = 4 of Harry's 40")
+hw("inserts", union_all(INS), "#c9a227", "M3 x 4 x 5 brass heat-set inserts (5 long; holes Ø4.0 x 6 deep as base's, teardrop / flat tops): 2 for the caps, 2 for the tail plate = 4 of Harry's 40")
 bp_v = P["BALLAST_G"] / P["BAL_RHO"] * 1000
 ball = (Solid.make_cone(nose_ri(6.0), nose_ri(14.8), 8.8, Plane.YZ.offset(6.0)) & bx(6, 14.8, -30, 30, -30, -9.8)) - rrect_x(P["CAM_W"] + 2 * CLR + 2.8, P["CAM_H"] + 2 * CLR + 2.8, 12, 4, z=P["CAM_Z"], r=1.5)
 hw("ballast", ball, "#7a6a55", "OPTIONAL nose putty (%.1f g at %g g/cm3 fills %.2f cm3): the lower TPU nose hollow under the camera, pressed in before the nose goes on" % (P["BALLAST_G"], P["BAL_RHO"], bp_v / 1000), mass_g=0.0)

@@ -11,17 +11,18 @@
  "parts": {
   "frame": {
    "material": "PPA-CF",
-   "grams": 38.8,
-   "volume_cm3": 32.3,
+   "grams": 39.1,
+   "volume_cm3": 32.59,
    "size_mm": [
     146.5,
     52.6,
     41.5
    ],
-   "est_hours": 2.79,
-   "overhang_mm2": 3649.0,
+   "est_hours": 2.82,
+   "overhang_mm2": 3608.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces"
+   "orient": "belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces",
+   "brim_mm": 0
   },
   "tail_plate": {
    "material": "PPA-CF",
@@ -35,7 +36,8 @@
    "est_hours": 0.57,
    "overhang_mm2": 167.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "standing on its flat belly edge (layers in x-y), 100 %: the tow pulls the tie web and the T-tongues in the layer plane"
+   "orient": "standing on its flat belly edge (layers in x-y), 100 %: the tow pulls the tie web and the T-tongues in the layer plane",
+   "brim_mm": 0
   },
   "cover_top": {
    "material": "PETG",
@@ -48,8 +50,9 @@
    ],
    "est_hours": 0.77,
    "overhang_mm2": 54.0,
-   "supports": "tree supports under the down-facing areas",
-   "orient": "standing on its tail end (layers across x: the section is prismatic, no supports), translucent PETG"
+   "supports": "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick",
+   "orient": "standing on its tail end (layers across x: the section is prismatic, no supports), translucent PETG",
+   "brim_mm": 8
   },
   "hatch": {
    "material": "PETG",
@@ -63,7 +66,8 @@
    "est_hours": 0.06,
    "overhang_mm2": 135.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "outer face up on a curved support? no: printed upside down on its front tongue edge is awkward; print it crown up on tree supports (small part)"
+   "orient": "outer face up on a curved support? no: printed upside down on its front tongue edge is awkward; print it crown up on tree supports (small part)",
+   "brim_mm": 0
   },
   "cover_belly": {
    "material": "PETG",
@@ -76,8 +80,9 @@
    ],
    "est_hours": 1.05,
    "overhang_mm2": 15.0,
-   "supports": "none",
-   "orient": "standing on its tail end (prismatic, no supports), translucent PETG"
+   "supports": "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick",
+   "orient": "standing on its tail end (prismatic, no supports), translucent PETG",
+   "brim_mm": 8
   },
   "nose": {
    "material": "TPU",
@@ -91,7 +96,8 @@
    "est_hours": 0.68,
    "overhang_mm2": 50.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "tip down on the bed (flat \u00d822), TPU 95A"
+   "orient": "tip down on the bed (flat \u00d822), TPU 95A",
+   "brim_mm": 0
   },
   "cap_L": {
    "material": "PPA-CF",
@@ -105,7 +111,8 @@
    "est_hours": 0.08,
    "overhang_mm2": 44.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)"
+   "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
+   "brim_mm": 0
   },
   "cap_R": {
    "material": "PPA-CF",
@@ -119,7 +126,8 @@
    "est_hours": 0.08,
    "overhang_mm2": 44.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)"
+   "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
+   "brim_mm": 0
   },
   "leg_carrier": {
    "material": "PPA-CF",
@@ -133,7 +141,8 @@
    "est_hours": 0.34,
    "overhang_mm2": 83.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "flat bottom on the bed (layers in x-y)"
+   "orient": "flat bottom on the bed (layers in x-y)",
+   "brim_mm": 0
   },
   "deck": {
    "material": "PPA-CF",
@@ -147,7 +156,8 @@
    "est_hours": 0.22,
    "overhang_mm2": 6.0,
    "supports": "none",
-   "orient": "flat on the bed (layers in x-y), ribs up"
+   "orient": "flat on the bed (layers in x-y), ribs up",
+   "brim_mm": 0
   },
   "deck2": {
    "material": "PPA-CF",
@@ -161,7 +171,8 @@
    "est_hours": 0.21,
    "overhang_mm2": 0.0,
    "supports": "none",
-   "orient": "flat on the bed (layers in x-y)"
+   "orient": "flat on the bed (layers in x-y)",
+   "brim_mm": 0
   },
   "righting_leg": {
    "material": "PLA",
@@ -175,7 +186,8 @@
    "est_hours": 0.21,
    "overhang_mm2": 339.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch"
+   "orient": "upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch",
+   "brim_mm": 5
   },
   "leg_coupler_L": {
    "material": "PPA-CF",
@@ -189,7 +201,8 @@
    "est_hours": 0.04,
    "overhang_mm2": 14.0,
    "supports": "none",
-   "orient": "lying on its D flat, PPA-CF"
+   "orient": "lying on its D flat, PPA-CF",
+   "brim_mm": 0
   },
   "leg_coupler_R": {
    "material": "PPA-CF",
@@ -203,7 +216,8 @@
    "est_hours": 0.04,
    "overhang_mm2": 14.0,
    "supports": "none",
-   "orient": "lying on its D flat, PPA-CF"
+   "orient": "lying on its D flat, PPA-CF",
+   "brim_mm": 0
   },
   "leg_plug_L": {
    "material": "PPA-CF",
@@ -217,7 +231,8 @@
    "est_hours": 0.05,
    "overhang_mm2": 29.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "outer face up, no supports"
+   "orient": "outer face up, no supports",
+   "brim_mm": 0
   },
   "leg_plug_R": {
    "material": "PPA-CF",
@@ -231,7 +246,8 @@
    "est_hours": 0.05,
    "overhang_mm2": 29.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "outer face up, no supports"
+   "orient": "outer face up, no supports",
+   "brim_mm": 0
   },
   "drill_leg_L": {
    "material": "PPA-CF",
@@ -245,7 +261,8 @@
    "est_hours": 0.4,
    "overhang_mm2": 569.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "on its side (layers in the swing plane: the horn, head and neck loads are in the layers), 45 deg keel under the bushing, no supports"
+   "orient": "on its side (layers in the swing plane: the horn, head and neck loads are in the layers), 45 deg keel under the bushing, no supports",
+   "brim_mm": 0
   },
   "drill_leg_L_auger": {
    "material": "PLA",
@@ -259,7 +276,8 @@
    "est_hours": 0.75,
    "overhang_mm2": 24.0,
    "supports": "none",
-   "orient": "standing on its base (dome up), brim 5 mm"
+   "orient": "standing on its base (dome up), brim 5 mm",
+   "brim_mm": 5
   },
   "drill_leg_R": {
    "material": "PPA-CF",
@@ -273,7 +291,8 @@
    "est_hours": 0.4,
    "overhang_mm2": 569.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "on its side (layers in the swing plane: the horn, head and neck loads are in the layers), 45 deg keel under the bushing, no supports"
+   "orient": "on its side (layers in the swing plane: the horn, head and neck loads are in the layers), 45 deg keel under the bushing, no supports",
+   "brim_mm": 0
   },
   "drill_leg_R_auger": {
    "material": "PLA",
@@ -287,7 +306,8 @@
    "est_hours": 0.75,
    "overhang_mm2": 24.0,
    "supports": "none",
-   "orient": "standing on its base (dome up), brim 5 mm"
+   "orient": "standing on its base (dome up), brim 5 mm",
+   "brim_mm": 5
   },
   "coupler_L": {
    "material": "PPA-CF",
@@ -301,7 +321,8 @@
    "est_hours": 0.15,
    "overhang_mm2": 50.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "lying on its D flat (layers along the axle), PPA-CF"
+   "orient": "lying on its D flat (layers along the axle), PPA-CF",
+   "brim_mm": 0
   },
   "coupler_R": {
    "material": "PPA-CF",
@@ -315,7 +336,8 @@
    "est_hours": 0.15,
    "overhang_mm2": 50.0,
    "supports": "tree supports under the down-facing areas",
-   "orient": "lying on its D flat (layers along the axle), PPA-CF"
+   "orient": "lying on its D flat (layers along the axle), PPA-CF",
+   "brim_mm": 0
   }
  },
  "plates": {
@@ -324,7 +346,7 @@
    "parts": [
     "frame"
    ],
-   "grams": 38.8,
+   "grams": 39.1,
    "est_hours": 2.8,
    "infill": "100 %"
   },
@@ -383,7 +405,7 @@
   }
  },
  "totals": {
-  "grams": 109.8,
+  "grams": 110.1,
   "est_hours": 9.9
  }
 }

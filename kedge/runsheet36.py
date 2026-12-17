@@ -56,7 +56,7 @@ E += [p("How each part lies on the bed (the layer directions were chosen for the
 ori = [["Part", "Lies on the bed", "Supports"]]
 txt = {"frame": "belly down on the keel strip (layers flat: the tow and the rail bending run in the layers)",
        "tail_plate": "on its lower edge, tie holes horizontal (the tie web and T-tongues load in the layers)", "deck": "flat, ribs up", "deck2": "flat",
-       "leg_carrier": "flat bottom down", "cover_top": "standing on its tail end", "cover_belly": "standing on its tail end", "hatch": "crown up",
+       "leg_carrier": "flat bottom down", "cover_top": "standing on its tail end, 8 mm brim (tall and thin: no supports needed this way)", "cover_belly": "standing on its tail end, 8 mm brim (135 tall, 1.2 thick)", "hatch": "crown up",
        "nose": "tip down", "cap_L": "outer face down", "cap_R": "outer face down", "drill_leg_L": "on the head's outer face", "drill_leg_R": "on the head's outer face",
        "coupler_L": "on its D flat", "coupler_R": "on its D flat", "leg_coupler_L": "on its D flat", "leg_coupler_R": "on its D flat",
        "leg_plug_L": "outer face up", "leg_plug_R": "outer face up", "drill_leg_L_auger": "standing on its base", "drill_leg_R_auger": "standing on its base",
@@ -72,7 +72,7 @@ bought = [["Part", "Qty", "Note"],
           ["OTOTEC 2S stick BMS, 18350 cells", "1, 2", "BMS stands on edge in the left corridor"],
           ["N20 worm gearmotor (deploy, righting leg)", "2", "deploy N20 stubs NOT trimmed; leg N20 stubs trimmed to 10.8 each side (as v35)"],
           ["Drill gearmotor (threaded M3 shaft) and M3 nut", "2 + 2", "nut pressed into the auger's hex pocket, threadlocker on the shaft"],
-          ["M3 x 4 x 5 brass heat-set inserts", "4", "2 in the lobes (pod caps), 2 in the tail boss (tail plate)"],
+          ["M3 x 4 x 5 brass heat-set inserts", "4", "2 in the lobes (pod caps), 2 in the tail boss (tail plate); holes Ø4.0 x 6, as the launcher's"],
           ["M3 x 8 cap screws / M3 x 8 countersunk", "2 / 2", "cap screws hold the pod caps; countersunk screws hold the tail plate"],
           ["Battery spring, contact plate, BM strip", "1 each", "spring on the front bulkhead, plate on the rear bulkhead"],
           ["JST-XH 2-pin socket + shorting plug, JST-XH 3-pin socket", "1 + 1, 1", "glued to the bracket in the tail bay, plugs from the tail face"],
@@ -81,10 +81,10 @@ bought = [["Part", "Qty", "Note"],
           ["Wire 22/24/26/28 AWG (silicone for the drill and leg leads), heat shrink, CA glue, threadlocker", "", "cut list in section 6"]]
 E += [tbl(bought, [72, 22, 75], 8)]
 E += [p("3. Heat-set inserts (before anything else goes into the frame)", H2)]
-E += steps(["Soldering iron with an insert tip (or a clean conical tip) at 290 to 300 °C: PPA-CF needs about its print temperature. Practise one on a spare print first.",
-            "Two inserts go into the holes in the lobes (one each side, x 37, z 9.5, from the side the pod caps sit on). Two go into the tail boss from the tail end (x 150 to 156, y +-3, z -14).",
+E += steps(["The holes are Ø4.0 and 6 deep, the same as the launcher's (the insert is 5 long; 1 mm is melt room). Soldering iron with an insert tip (or a clean conical tip) at 290 to 300 °C: PPA-CF needs about its print temperature. Practise one on a spare print first.",
+            "Two inserts go into the holes in the lobes (one each side, x 37, z 9.5, from the side the pod caps sit on). Two go into the tail boss from the tail end (y +-3, z -14).",
             "Stand the insert on the hole, put the iron in it, let it sink by its own weight with light pressure, straight. Stop when it is flush. Hold a flat steel part on it for 10 s while it cools.",
-            "Check: an M3 x 8 screw goes in by hand, straight, and the insert does not turn."])
+            "Check: an M3 x 8 screw goes in by hand, straight, and the insert does not turn. Each M3 x 8 gets 4 mm or more of thread in its insert."])
 E += [p("4. Assembly order (each slide in this order was checked clear on the CAD)", H2)]
 E += steps(["Solder the battery leads first (wires %s): the front spring's tab (B-), the BM strip, the rear plate's tab (B+). Glue the spring onto the front bulkhead's rear face (x 58.6) and the plate onto the rear bulkhead's front face (x 137.2)." % ", ".join(str(n) for n in (1, 2, 3)),
             "Leg N20: trim its stubs to 10.8 each side, solder its two leads (leave 40 mm slack), set it in the leg carrier (worm box on the carrier's walls), and push the carrier UP into its well from below. The stubs rise into their slots; the carrier's tongues close them.",

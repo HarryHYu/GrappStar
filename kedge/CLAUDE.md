@@ -166,14 +166,15 @@ runs from the TPU nose to the tail plate; a PETG deploy lid over the deploy N20 
 cover). Tail plate (PPA-CF): pusher face, tie (two Ø2 holes one above the other, web 3.2), USB-C and JST windows, slides UP into the T-slots
 (plugs fill the slot exits flush), two M3 x 8 countersunk into inserts at y +-3, z -14. TPU nose: Ø22 blunt tip, camera window, one smooth
 far-rest flute for the leg (lips r 1.5). Decks: deck 1 (1.2, ribs on the cells) slides in over the cells; deck 2 (1.2) slides in grooves in
-the rails. Inserts: Harry's M3 x 4 x 5 read as 4 long, Ø5: holes Ø4.4 x 5 deep, teardrop tops (all horizontal frame holes are teardrops).
+the rails. Inserts: Harry's M3 x 4 x 5 as base designs them (base/cad/lib/fits.py): holes Ø4.0 x 6 deep (5 long + 1 melt room), teardrop tops (the
+tail ones flat-topped); M3 x 8 gets 4.6 (caps) and 4.0 (tail plate) of thread. Covers print standing on their tail ends with an 8 mm brim.
 Bought hardware: 4 inserts, 2 x M3 x 8 cap, 2 x M3 x 8 countersunk, 2 M3 nuts (augers). Capacitor on the XIAO side of the Schottky.
 Results (out36, 17 Dec): check36.py CLEAN (exact meshes: static, pods and leg at 1 deg, hard stops deploy +2.5 deg 43.3 mm3 / fold -3 deg
 10.3 / leg rest +2 deg 77.8 / leg fold -2 deg 596, every assembly slide, stop-spring zone, cradle belly rule); deploy 46.75 deg (motor end
 0.55 above flat ground, augers 44 deep); ALL STEP VALID (22); wire room OK (48 wires, min free / need 3.8); launcher_fit with the dart 8 mm
 forward (base moves its pusher aft): fits all 585 D51 states, only base's line axis meets the carriage yoke (base moves it to the
-centreline). Folded 64.7 wide, 160 long, z -21.0 to 21.9. Mass 242.5 g (printed 109.8: PPA-CF 67.1, PETG 15.8, TPU 5.0, PLA 21.8), CG
-folded x 83.4, z +1.1. Flight (flight36.py, D51 launch 9.42 m/s, tip-off 11.9 deg, rails 10..47 deg): nose first in every case at 1.5 N and
+centreline). Folded 64.7 wide, 160 long, z -21.0 to 21.9. Mass 242.9 g (printed 110.2: PPA-CF 67.5, PETG 15.8, TPU 5.0, PLA 21.8), CG
+folded x 83.5, z +1.1. Flight (flight36.py, D51 launch 9.42 m/s, tip-off 11.9 deg, rails 10..47 deg): nose first in every case at 1.5 N and
 at 0.25 N line drag, no putty (worst AoA 17.8 / 28.6 deg). Righting / tow (sim_righting/v36_check, v36 collision model: slim waist, pods at
 |y| 23): righted loam 80/80, sand 20/20, named poses 30/30 (incl. upside down and on either side), fixed paths 40/40; tow: deploy worm
 0.00 N m, the stops take it (4.6 N m both pods); slides at about 49 N in loam (the sim's soil cap), 17 N in sand. Belly strip: no

@@ -49,7 +49,8 @@ for p in J["parts"]:
     hrs = vol_eff / RATE[mat] / 3600 + (m.extents[2] / 0.2) * 4 / 3600
     rep["parts"][n] = dict(material=mat, grams=round(g, 1), volume_cm3=round(v / 1000, 2), size_mm=[round(float(t), 1) for t in m.extents],
                            est_hours=round(hrs, 2), overhang_mm2=round(sup, 0), supports=("tree supports under the down-facing areas" if sup > 25 else "none"),
-                           orient=p.get("orient", ""))
+                           orient=p.get("orient", ""), brim_mm=8 if n in ("cover_top", "cover_belly") else (5 if n in ("righting_leg", "drill_leg_L_auger", "drill_leg_R_auger") else 0))
+    if n in ("cover_top", "cover_belly"): rep["parts"][n]["supports"] = "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick"
 for pl, mat, names in PLATES:
     placed = place(names)
     sc = trimesh.Scene(); [sc.add_geometry(m, node_name=n, geom_name=n) for n, m in placed.items()]

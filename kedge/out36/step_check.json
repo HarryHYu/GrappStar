@@ -74,7 +74,7 @@
  "frame": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 32.305,
+  "volume_cm3": 32.595,
   "stl_diff_pct": 0.03
  },
  "hatch": {

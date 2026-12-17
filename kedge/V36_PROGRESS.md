@@ -108,8 +108,9 @@ per plate, smoothing the TPU nose's flute steps and the front block's aft edges,
 ### Geometry
 - Lobes skirted into the Ø42 skin r 2 (fillet on the raw lobe extruded from the centre plane plus a skin patch that crosses it, then the
   outer face r 1.2; the earlier attempts failed because the patch face coincided with the lobe face).
-- Heat-set inserts: Harry's M3 x 4 x 5 read as 4 long, Ø5 (decision): holes Ø4.4 x 5 deep; insert models Ø5 x 4. M3 x 8 cap screws in the
-  caps engage 4.0 in the insert, M3 x 8 countersunk in the tail plate 4.0.
+- Heat-set inserts (review fix): holes Ø4.0 x 6 deep as base designs the same inserts (5 long + 1 melt room); cap holes teardrop-topped,
+  tail holes flat-topped (the tail boss is 1.3 longer and 0.7 taller so every wall is 1.2 or more); M3 x 8 gets 4.6 of thread in the caps'
+  inserts and 4.0 in the tail plate's. Covers print standing on their tail ends (prismatic, no supports) with an 8 mm brim.
 - Teardrop tops on every horizontal hole in the frame that bridges (frame prints belly down): leg coupler bores, drill lead holes, cap insert
   holes and boss pockets, tail plate insert holes. The coupler bores already have the stub slot over them; the Ø11 camera hole bridges.
 - Slivers: deploy lid (0.1 slit under the hump's sides filled); tail plate plugs (the plate's leading-edge chamfer no longer cuts across

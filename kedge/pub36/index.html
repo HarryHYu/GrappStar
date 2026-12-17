@@ -5,7 +5,7 @@
   :root[data-theme="dark"]{--bg:#15171a;--panel:#1e2126;--ink:#e8eaed;--mute:#9aa3ad;--line:#2c3036;--acc:#e07b39}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
   #c{position:fixed;inset:0;display:block;touch-action:none}
-  #ui{position:fixed;top:0;left:0;bottom:0;width:310px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:12px 14px;box-sizing:border-box}
+  #ui{position:fixed;top:0;left:0;bottom:0;width:310px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:12px 14px;box-sizing:border-box}
   h1{font-size:15px;margin:0 0 4px}h2{font-size:11px;margin:14px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
   .row{display:flex;align-items:center;gap:8px;margin:3px 0}.row label{flex:1}
   button{background:var(--line);color:var(--ink);border:0;padding:5px 8px;border-radius:4px;cursor:pointer;font-size:12px;margin:2px 2px 2px 0}
@@ -17,7 +17,7 @@
   #hint{position:fixed;right:12px;bottom:10px;color:var(--mute);font-size:11px;text-align:right;max-width:60vw}
   #toggle{position:fixed;left:10px;top:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:5px 9px;border-radius:4px;cursor:pointer;display:none;z-index:3}
   #tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);padding:6px 8px;border-radius:4px;max-width:270px;display:none;font-size:12px}
-  @media (max-width:760px){#ui{width:88vw;transform:translateX(-100%);transition:.2s;z-index:2;padding-top:44px}#ui.open{transform:none}#toggle{display:block}#hint{display:none}}
+  @media (max-width:760px){#ui{width:82vw;transform:translateX(-100%);transition:.2s;z-index:2;padding-top:44px}#ui.open{transform:none}#toggle{display:block;left:auto;right:10px}#hint{max-width:70vw;font-size:10px}}
   body.shot #ui,body.shot #hint,body.shot #toggle{display:none!important}
 </style>
 <canvas id="c" tabindex="0"></canvas>
@@ -155,22 +155,35 @@ $('#rope').onchange=pose;
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
 ['kick','dep','exp','cut','ground','elec','hull','cax'].forEach(id=>$('#'+id).addEventListener('input',pose));
 $('#cax').addEventListener('change',()=>{const ax=$('#cax').value;const r=ax==='x'?[-5,160,160]:ax==='y'?[-45,45,45]:[-30,80,80];$('#cut').min=r[0];$('#cut').max=r[1];$('#cut').value=r[2];pose();});
-// controls: orbit, pan, zoom (mouse + touch)
-const ray=new THREE.Raycaster(),tip=$('#tip');let drag=null,pinch=null;
+// controls. Mouse: left drag turns, right drag (or shift) moves, wheel zooms, click a part hides it.
+// Touch: one finger turns, two fingers move and pinch to zoom, tap a part shows what it is.
+const ray=new THREE.Raycaster(),tip=$('#tip');const ptr=new Map();let g=null;
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,b:e.button,moved:0};canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointerup',e=>{if(drag&&drag.moved<4&&e.button===0){const h=pick(e);if(h){h.object.userData.q.hidden=true;pose();}}drag=null});
+function panBy(dx,dy){const s=orb.r*0.0016;const rx=new THREE.Vector3(-Math.sin(orb.az),Math.cos(orb.az),0);orb.t.addScaledVector(rx,-dx*s).addScaledVector(new THREE.Vector3(0,0,1),dy*s);}
+function two(){const [a,b]=[...ptr.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};}
 function pick(e){const r=canvas.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height*2-1)},cam);
   return ray.intersectObjects(parts.filter(q=>q.piv.visible).map(q=>q.m),false).find(h=>{const p=h.point;const ax=$('#cax').value;const c=+$('#cut').value;return (ax==='x'?p.x:ax==='y'?p.y:p.z)<=c;});}
+function showTip(e,h){const q=h.object.userData.q;tip.style.display='block';tip.style.left=Math.max(4,Math.min(e.clientX+14,innerWidth-284))+'px';tip.style.top=Math.max(4,Math.min(e.clientY+14,innerHeight-120))+'px';tip.innerHTML=`<b>${q.p.name}</b> · ${q.p.dims.join('×')} mm<br>${q.p.note}`;}
+canvas.addEventListener('pointerdown',e=>{try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+  ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});tip.style.display='none';
+  if(ptr.size===1)g={mode:(e.button===2||e.shiftKey)?'pan':'orbit',moved:0};
+  else if(ptr.size===2){const t=two();g={mode:'two',moved:99,cx:t.x,cy:t.y,d:t.d};}
+  e.preventDefault();});
 canvas.addEventListener('pointermove',e=>{
-  if(!drag){const h=pick(e);if(h){const q=h.object.userData.q;tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';tip.innerHTML=`<b>${q.p.name}</b> · ${q.p.dims.join('×')} mm<br>${q.p.note}`;}else tip.style.display='none';return;}
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.abs(dx)+Math.abs(dy);
-  if(drag.b===2||e.shiftKey){const s=orb.r*0.0016;const rx=new THREE.Vector3(-Math.sin(orb.az),Math.cos(orb.az),0);const up=new THREE.Vector3(0,0,1);orb.t.addScaledVector(rx,-dx*s).addScaledVector(up,dy*s);}
-  else{orb.az-=dx*0.006;orb.el=Math.max(-1.5,Math.min(1.5,orb.el+dy*0.006));}});
+  const p=ptr.get(e.pointerId);
+  if(!p){if(e.pointerType==='mouse'){const h=pick(e);if(h)showTip(e,h);else tip.style.display='none';}return;}
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(!g)return;
+  if(g.mode==='two'){if(ptr.size<2)return;const t=two();panBy(t.x-g.cx,t.y-g.cy);orb.r=Math.max(30,Math.min(1500,orb.r*g.d/t.d));g.cx=t.x;g.cy=t.y;g.d=t.d;return;}
+  g.moved+=Math.abs(dx)+Math.abs(dy);
+  if(g.mode==='rest')return;if(g.mode==='pan')panBy(dx,dy);else{orb.az-=dx*0.006;orb.el=Math.max(-1.5,Math.min(1.5,orb.el+dy*0.006));}});
+function lift(e){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);
+  if(e.type==='pointerup'&&g&&g.mode!=='two'&&ptr.size===0&&g.moved<8){const h=pick(e);
+    if(h){if(e.pointerType==='mouse'){if(e.button===0){h.object.userData.q.hidden=true;pose();}}else showTip(e,h);}}
+  if(ptr.size===0)g=null;else if(g&&g.mode==='two')g={mode:'rest',moved:99};}   // after a pinch, wait for both fingers to lift
+canvas.addEventListener('pointerup',lift);canvas.addEventListener('pointercancel',lift);
 canvas.addEventListener('wheel',e=>{e.preventDefault();orb.r=Math.max(30,Math.min(1500,orb.r*Math.exp(e.deltaY*0.001)))},{passive:false});
-canvas.addEventListener('touchstart',e=>{if(e.touches.length===2){const [a,b]=e.touches;pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r:orb.r};}},{passive:true});
-canvas.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){const [a,b]=e.touches;const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);orb.r=Math.max(30,pinch.r*pinch.d/d);}},{passive:true});
-$('#toggle').onclick=()=>$('#ui').classList.toggle('open');
+if(matchMedia('(pointer:coarse)').matches)$('#hint').textContent='one finger = turn · two fingers = move · pinch = zoom · tap a part = what it is';
+$('#toggle').onclick=()=>{const o=$('#ui').classList.toggle('open');$('#toggle').textContent=o?'close':'panel';tip.style.display='none';$('#hint').style.visibility=o?'hidden':'';};
 function resize(){const w=innerWidth,h=innerHeight;if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}}
 function loop(){resize();place();renderer.render(scene,cam);requestAnimationFrame(loop);}loop();
 // deployment animation

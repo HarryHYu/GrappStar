@@ -749,8 +749,19 @@ def build_frame():
     # lobes (deploy-stop body forward of each arm head, cap seat, fold stop), skirted into the skin
     lobes = None
     for s in (1, -1):
-        up_l = arc_prism([(36.8, 9.5, 6.8), (42.0, 13.8, 2.6), (42.0, 4.0, 2.2)], *sorted((s * (WY - 0.5), s * CAP_Y0)))
+        UPC = [(36.8, 9.5, 6.8), (42.0, 13.8, 2.6), (42.0, 4.0, 2.2)]
+        up_l = arc_prism(UPC, *sorted((s * (WY - 0.5), s * CAP_Y0)))
         up_l = yfillet(up_l, (s * CAP_Y0,), 1.2, "lobe face")
+        try:                                       # skirt the lobe into the skin r 2: raw lobe from the centre plane + a skin patch across it
+            raw = arc_prism(UPC, *sorted((0.0, s * CAP_Y0))) & bx(X_NOSE, X_FB - 1.2, -40, 40, -30, 30)
+            u_ = ((cylx(2 * R, 30, 25) - cylx(2 * RB, 34, 23)) & bx(25, 50, *sorted((-s * 1.0, s * 40.0)), -30, 30)) + raw
+            ed_ = [e for e in u_.edges() if all(abs(math.hypot(e.position_at(t).Y, e.position_at(t).Z) - R) < 0.02 and abs(e.position_at(t).Y) > 5
+                                                and 26 < e.position_at(t).X < 43.7 for t in (0, .25, .5, .75, 1))]
+            u_ = yfillet(fillet(ed_, 2.0), (s * CAP_Y0,), 1.2, "lobe face (skirted)")
+            up_l = (u_ & bx(X_NOSE, 42.0, *sorted((s * (WY - 0.5), s * CAP_Y0)), -30, 30)) + (up_l & bx(41.9, X_FB - 1.2, -40, 40, -30, 30))
+            P["LOBE_SKIRT_R"] = 2.0
+        except Exception as e:
+            print("  lobe skirt failed:", str(e)[:50])
         lo_l = arc_prism([(39.0, -2.0, 6.6), (43.0, 3.0, 0.8), (36.0, 5.0, 2.0)], *sorted((s * (WY - 0.5), s * (P["HORN_Y1"] + 0.8))))
         lo_l = yfillet(lo_l, (s * (P["HORN_Y1"] + 0.8),), 1.0, "lower lobe face")
         lob = (up_l + lo_l) & bx(X_NOSE, X_FB - 1.2, -40, 40, -30, 30) & (cylx(2 * R, 40, 20) + bx(0, 60, -40, 40, -1.0, 30))

@@ -12,14 +12,14 @@
   "frame": {
    "material": "PPA-CF",
    "grams": 38.8,
-   "volume_cm3": 32.24,
+   "volume_cm3": 32.3,
    "size_mm": [
     146.5,
     52.6,
     41.5
    ],
-   "est_hours": 2.8,
-   "overhang_mm2": 3689.0,
+   "est_hours": 2.79,
+   "overhang_mm2": 3649.0,
    "supports": "tree supports under the down-facing areas",
    "orient": "belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces"
   },

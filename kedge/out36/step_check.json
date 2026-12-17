@@ -1,0 +1,135 @@
+{
+ "cap_L": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 0.678,
+  "stl_diff_pct": 0.05
+ },
+ "cap_R": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 0.678,
+  "stl_diff_pct": 0.05
+ },
+ "coupler_L": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 1.311,
+  "stl_diff_pct": 0.08
+ },
+ "coupler_R": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 1.311,
+  "stl_diff_pct": 0.08
+ },
+ "cover_belly": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 6.49,
+  "stl_diff_pct": 0.01
+ },
+ "cover_top": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 5.306,
+  "stl_diff_pct": 0.13
+ },
+ "deck": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 2.464,
+  "stl_diff_pct": 0.0
+ },
+ "deck2": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 2.597,
+  "stl_diff_pct": 0.0
+ },
+ "drill_leg_L": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 3.774,
+  "stl_diff_pct": 0.06
+ },
+ "drill_leg_L_auger": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 6.764,
+  "stl_diff_pct": 0.0
+ },
+ "drill_leg_R": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 3.774,
+  "stl_diff_pct": 0.06
+ },
+ "drill_leg_R_auger": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 6.764,
+  "stl_diff_pct": 0.0
+ },
+ "frame": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 32.252,
+  "stl_diff_pct": 0.03
+ },
+ "hatch": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 0.687,
+  "stl_diff_pct": 0.03
+ },
+ "leg_carrier": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 2.115,
+  "stl_diff_pct": 0.06
+ },
+ "leg_coupler_L": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 0.152,
+  "stl_diff_pct": 0.08
+ },
+ "leg_coupler_R": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 0.152,
+  "stl_diff_pct": 0.08
+ },
+ "leg_plug_L": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 0.172,
+  "stl_diff_pct": 0.1
+ },
+ "leg_plug_R": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 0.172,
+  "stl_diff_pct": 0.1
+ },
+ "nose": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 4.135,
+  "stl_diff_pct": 0.17
+ },
+ "righting_leg": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 4.07,
+  "stl_diff_pct": 0.01
+ },
+ "tail_plate": {
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 4.338,
+  "stl_diff_pct": 0.1
+ },
+ "ALL_VALID": true
+}

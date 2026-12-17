@@ -57,7 +57,7 @@ P = dict(
     LIP_T=(9.45, 14.6, 15.8), HOOK_T=(8.05, 9.25, 10.95, 13.2, 14.4),
     LIP_B=(9.95, 14.5, 15.7), HOOK_B=(8.55, 9.75, 11.45, 13.1, 14.3),
     X_FL=25.5,                                  # the smooth far-rest flute (nose + front block) runs to x 25.5; exact leg sweeps behind it
-    CAP_Y=(26.3, 29.3), INS_D=4.0, INS_L=5.5, SCREW_CLR=3.4,
+    CAP_Y=(26.3, 29.3), INS_D=4.4, INS_L=5.0, INS_OD=5.0, INS_LEN=4.0, SCREW_CLR=3.4,   # Harry's M3 x 4 x 5 heat-set inserts read as 4 long, Ø5: hole Ø4.4 x 5 deep
     # power and boards (M)
     CELL_D=18.66, CELL_L=36.87, CELL_Z=-9.2, CONTACT=3.6, MIDPLATE=0.3,
     TIE_Z=-2.4, TIE_D=2.0, TIE_WEB=3.2,
@@ -782,6 +782,7 @@ def build_frame():
         ring = cyly(2 * 6.0, RYT - 6.25 + 0.3, *[6.25 if s > 0 else -RYT - 0.3], x=DX, z=DZ) & bx(0, 100, -20, 20, -30, 12.2)
         web = bx(DX - 6.0, DX + 6.0, s * 6.25, s * (RYT + 0.3), dcz - 0.2, DZ)
         dc = dc + ring + web
+    dc = dc - bx(DX - 2.5, DX + 2.5, -7.6, -6.0, KZ + 1.5, KZ + 4.5)                          # wire notch (deploy N20 leads out to the right)
     body = body + dc
     # --- contact bulkheads (springs front, plates rear) and the cell saddles
     for xa, xb in (X_D1B, X_D2):
@@ -819,14 +820,14 @@ def build_frame():
     body = safe_sub(body, bx(DX - P["N20_BOXH"] / 2 - 0.25, DX + P["N20_BOXH"] / 2 + 0.25, -P["N20_BOXW"] / 2 - 0.25, P["N20_BOXW"] / 2 + 0.25, dcz - 0.25, DZ + P["N20_BOX"] / 2 + 0.25), 'deploy worm box clearance')   # the box rests on the cradle walls (1.2)
     for s in (1, -1):
         ya, yb = sorted((s * (KN_Y - 0.1), s * (P["PK_Y1"] + 0.5)))
-        body = safe_sub(body, cyly(P["LEG_CPL_D"] + 0.3, yb - ya, ya, x=LX, z=LZ), 'cyly(P["LEG_CPL_D"] + 0.3, y')
+        body = safe_sub(body, tear_y(P["LEG_CPL_D"] + 0.3, yb - ya, ya, x=LX, z=LZ), 'leg coupler bore (teardrop: prints belly down)')
         ya, yb = sorted((s * P["PK_Y1"], s * (R + 2)))
         body = safe_sub(body, cyly(P["LEG_PLUG_D"] + 0.1, yb - ya, ya, x=LX, z=LZ), 'cyly(P["LEG_PLUG_D"] + 0.1, ')
         body = safe_sub(body, bx(LX - 1.75, LX + 1.75, s * (KN_YC - 0.05), s * (P["LEG_STUB"] + 0.4), -5, LZ), 'bx(LX - 1.75, LX + 1.75, s *')             # leg stub slots (closed by the carrier's tongues)
         # pod axle: Ø9.2 bore through the U-slot journal and the rail (the coupler slides in from outside); the stub drops in through the slot
         body = safe_sub(body, cyly(P["CPL_D"] + 0.2, WY + 1 - 5.0, *[5.0 if s > 0 else -WY - 1], x=DX, z=DZ), 'cyly(P["CPL_D"] + 0.2, WY + ')
         body = safe_sub(body, bx(DX - 1.75, DX + 1.75, s * 5.0, s * (WY + 1.0), DZ, DZ + 12), 'bx(DX - 1.75, DX + 1.75, s *')
-        body = safe_sub(body, cyly(3.0, 4.0, *[RYT - 1.0 if s > 0 else -WY - 1.0], x=DX + 9.5, z=15.0), 'cyly(3.0, 4.0, *[RYT - 1.0 i')
+        body = safe_sub(body, tear_y(3.0, 4.0, *[RYT - 1.0 if s > 0 else -WY - 1.0], x=DX + 9.5, z=15.0), 'drill lead hole (teardrop)')
     body = safe_sub(body, rrect_x(cw + 0.2, ch + 0.2, 19.8 - 7.0, 7.0, z=P["CAM_Z"], r=0.8), 'rrect_x(cw + 0.2, ch + 0.2, ')
     for s in (1, -1):                                                                      # pockets for the lid's front tongues, under the front block's floor
         body = safe_sub(body, bx(X_FB - 3.2, X_FB + 0.5, s * 5.4, s * 7.55, LID_Z - 1.15 - 0.05, LID_Z + 0.05 + 0.2), 'bx(X_FB - 3.2, X_FB + 0.5, s')
@@ -834,15 +835,15 @@ def build_frame():
     # cap seats on the lobes: two counterbores (the cap's bosses, shear) with the insert hole under the first
     for s in (1, -1):
         for i_, (xc, zc) in enumerate(CAP_PINS):
-            body = safe_sub(body, cyly(6.0 if i_ == 0 else 5.2, 2.0, *[CAP_Y0 - 2.0 if s > 0 else -CAP_Y0], x=xc, z=zc), 'cyly(6.0 if i_ == 0 else 5.2')
+            body = safe_sub(body, tear_y(6.0 if i_ == 0 else 5.2, 2.0, *[CAP_Y0 - 2.0 if s > 0 else -CAP_Y0], x=xc, z=zc), 'cap boss pocket (teardrop)')
         for (xc, zc) in CAP_HOLES:
-            body = safe_sub(body, cyly(P["INS_D"], P["INS_L"] + 2.0, *[CAP_Y0 - 2.0 - P["INS_L"] if s > 0 else -CAP_Y0 + 2.0], x=xc, z=zc), 'cyly(P["INS_D"], P["INS_L"] ')
+            body = safe_sub(body, tear_y(P["INS_D"], P["INS_L"] + 2.0, *[CAP_Y0 - 2.0 - P["INS_L"] if s > 0 else -CAP_Y0 + 2.0], x=xc, z=zc), 'cap insert hole (teardrop)')
     # tail: T-slots for the tail plate (a plain rounded pocket where they meet the skin: the plate's plug fills it flush), insert holes
     for s in (1, -1):
         body = safe_sub(body, bx(TS_X[0], TS_X[1], s * TS_Y[0], s * TS_Y[1], -30, TS_ZTOP), 'bx(TS_X[0], TS_X[1], s * TS_Y[')
         body = safe_sub(body, bx(TS_X[1] - 0.01, X_TP + 0.1, s * (TS_Y[0] + 1.0), s * (TS_Y[1] - 1.0), -30, TS_ZTOP), 'bx(TS_X[1] - 0.01, X_TP + 0.')
         body = safe_sub(body, ts_plug(s, 0.0), 'ts_plug(s, 0.0)')
-        body = safe_sub(body, cylx(P["INS_D"], P["INS_L"] + 0.5, X_TP - P["INS_L"] - 0.5, y=s * TP_SCREW_Y, z=TP_SCREW_Z), 'cylx(P["INS_D"], P["INS_L"] ')
+        body = safe_sub(body, tear_x(P["INS_D"], P["INS_L"] + 0.5, X_TP - P["INS_L"] - 0.5, y=s * TP_SCREW_Y, z=TP_SCREW_Z), 'tail insert hole (teardrop)')
     # the covers' channels: the frame stays inside r 19.7 between the rails behind the nose bulkhead (below the split) and the front block
     body = safe_sub(body, (bx(X_NOSE - 0.05, X_TP + 1, -WY, WY, -30, 0.0) - cylx(2 * RIN, L, 0)), 'belly channel')
     body = safe_sub(body, (bx(X_TC - 3.0, X_TP + 1, -WY, WY, 0.0, 30) - cylx(2 * RIN, L, 0)), '(bx(X_TC - 3.0, X_TP + 1, -W')
@@ -959,7 +960,10 @@ def build_tail_plate():
         tp = tp - c
     # leading edges 0.7 x 45 deg (plate front at x 156 and the plugs' fronts): never proud of the cover / frame ahead of them in the cradle
     for xe in (X_TP, TS_X[0] - 0.15 + 0.15):
-        tp = tp - (cylx(2 * 23.0, 3.0, xe - 1.0) - Solid.make_cone(R - 0.7 - 1.0, R - 0.7 + 2.0, 3.0, Plane.YZ.offset(xe - 1.0)))
+        cut_ = cylx(2 * 23.0, 3.0, xe - 1.0) - Solid.make_cone(R - 0.7 - 1.0, R - 0.7 + 2.0, 3.0, Plane.YZ.offset(xe - 1.0))
+        if xe == X_TP:                                                                   # (not across the plugs: they run on forward of x 156)
+            cut_ = cut_ - bx(X_TB, X_TP + 3, TS_Y[0] - 0.6, TS_Y[1] + 0.6, -30, -6.0) - bx(X_TB, X_TP + 3, -TS_Y[1] - 0.6, -TS_Y[0] + 0.6, -30, -6.0)
+        tp = tp - cut_
     return tp
 
 # ================================================================== COVERS (PETG): slide on from the tail along the rails' hook lips
@@ -1014,6 +1018,8 @@ def build_hatch():
     fl = LEGFILL & bx(x0, x1, -LID_Y, LID_Y, zb, 30)
     pl = bx(x0, x1, -LID_Y, LID_Y, zb, LID_Z + 0.6) - bx(46.5, 53.5, -LID_Y - 1, LID_Y + 1, zb - 1, zb + 0.45) + bx(46.5, 53.5, -LID_Y, LID_Y, zb + 0.45, LID_Z + 1.2)
     sh = fl + pl
+    for s in (1, -1):                                                                        # fill under the hump's sides (no 0.1 slit / fin)
+        sh = sh + bx(x0, x1, s * 5.0, s * 6.55, zb + 0.45, LID_Z + 0.85)                              # (over the Ø9 couplers too)
     for s in (1, -1):                                                                        # front tongues (under the front block's floor)
         sh = sh + bx(X_FB - 3.0, x0 + 0.6, s * 5.6, s * 7.35, zb, zb + 1.2)                       # (between the worm box and the tine pockets)
     for s in (1, -1):
@@ -1104,7 +1110,7 @@ def build_deck():
     x0, x1 = X_D1B[1] + 0.4, X_TP - 0.4
     d1 = bx(x0, x1, -RYT + 0.3, RYT - 0.3, DECK1 - 1.2, DECK1)
     d1 = d1 + bx(X_D1B[0] + 0.3, x0 + 0.01, -5.0, 5.0, DECK1 - 1.2, DECK1)                    # front tongue 1.2 (into the front bulkhead's slot)
-    for xw in (x0 + 6.0, X_D2[0] - 6.0):
+    for xw in (x0 + 6.0, X_D2[0] - 6.0, 141.0):
         for s in (1, -1):
             d1 = d1 - bx(xw, xw + 5.0, s * 6.6, s * 9.6, -5, 5)                           # wire slots (rim 1.25)
     ctop = P["CELL_Z"] + P["CELL_D"] / 2
@@ -1296,12 +1302,13 @@ hw("capacitor", cylz(P["CAP_D"], P["CAP_L"], -13.5, x=144.5, y=0.0), "#334488",
    "470 to 1000 uF electrolytic in the tail bay, on the XIAO side of the Schottky (diode cathode to GND): rides the XIAO through a cell-contact bounce at landing")
 INS = []
 def insert_at(x, y, z, axis):
-    c = cylx(4.2, 5.0, x, y=y, z=z) if axis == "x" else (cyly(4.2, 5.0, y, x=x, z=z) if axis == "y" else cylz(4.2, 5.0, z, x=x, y=y))
+    d_, l_ = P["INS_OD"], P["INS_LEN"]
+    c = cylx(d_, l_, x, y=y, z=z) if axis == "x" else (cyly(d_, l_, y, x=x, z=z) if axis == "y" else cylz(d_, l_, z, x=x, y=y))
     INS.append(c)
 for s in (1, -1):
     for (xc, zc) in CAP_HOLES:
-        insert_at(xc, s * (CAP_Y0 - 2.0) - (5.0 if s > 0 else 0.0), zc, "y")
-    insert_at(X_TP - 5.4, s * TP_SCREW_Y, TP_SCREW_Z, "x")
+        insert_at(xc, s * (CAP_Y0 - 2.0) - (P["INS_LEN"] if s > 0 else 0.0), zc, "y")
+    insert_at(X_TP - P["INS_LEN"], s * TP_SCREW_Y, TP_SCREW_Z, "x")
 SCR = []
 def screw_along(p0, d, L_, head="csk"):
     """M3 screw: head at p0 (on the surface), shank L_ along unit vector d"""
@@ -1315,7 +1322,7 @@ for s in (1, -1):
         SCR.append(screw_along((xc, s * (CAP_Y1 - 1.6), zc), (0, -s, 0), 8.0, head="cap"))
     SCR.append(screw_along((L - 0.05, s * TP_SCREW_Y, TP_SCREW_Z), (-1, 0, 0), 8.0))
 hw("screws", union_all(SCR), "#8a9099", "M3 screws: 2 x M3 x 8 cap screws (one per pod cap, head in a counterbore), 2 x M3 x 8 countersunk (tail plate, flush in the pusher face); every one into a brass heat-set insert, none carries the tow, the stops or the launch push")
-hw("inserts", union_all(INS), "#c9a227", "M3 x 4 x 5 brass heat-set inserts (Ø4.0 holes): 2 for the caps, 2 for the tail plate = 4 of Harry's 40")
+hw("inserts", union_all(INS), "#c9a227", "M3 x 4 x 5 brass heat-set inserts (4 long, Ø5; holes Ø4.4 x 5 deep, teardrop tops): 2 for the caps, 2 for the tail plate = 4 of Harry's 40")
 bp_v = P["BALLAST_G"] / P["BAL_RHO"] * 1000
 ball = (Solid.make_cone(nose_ri(6.0), nose_ri(14.8), 8.8, Plane.YZ.offset(6.0)) & bx(6, 14.8, -30, 30, -30, -9.8)) - rrect_x(P["CAM_W"] + 2 * CLR + 2.8, P["CAM_H"] + 2 * CLR + 2.8, 12, 4, z=P["CAM_Z"], r=1.5)
 hw("ballast", ball, "#7a6a55", "OPTIONAL nose putty (%.1f g at %g g/cm3 fills %.2f cm3): the lower TPU nose hollow under the camera, pressed in before the nose goes on" % (P["BALLAST_G"], P["BAL_RHO"], bp_v / 1000), mass_g=0.0)

@@ -93,7 +93,7 @@ if not A.noswing:
             ra = [r for r in DEP if a in family(r)][0]; rb = [r for r in DEP if b in family(r)][0]
             if ra != rb: rec("swing", a, b, f"d{d:.1f}", ov(M[a], M[b]))
     K = P["LEG_DEG"]
-    for k in list(np.arange(0, K + 1e-6, max(A.step * 2, 2.0))) + [K]:
+    for k in list(np.arange(0, K + 1e-6, max(A.step, 1.0))) + [K]:
         M = {n: world(n, leg=k) for n in leg_fam}
         for a in leg_fam:
             for b in fixed_all + dep_fams:

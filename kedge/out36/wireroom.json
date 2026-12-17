@@ -1,0 +1,238 @@
+{
+ "rows": [
+  {
+   "x": 40.0,
+   "free_mm2": 717.6,
+   "largest_free_mm2": 673.5,
+   "wires": 5,
+   "bundle_mm2": 13.2,
+   "ok": true
+  },
+  {
+   "x": 44.0,
+   "free_mm2": 421.4,
+   "largest_free_mm2": 275.9,
+   "wires": 5,
+   "bundle_mm2": 13.2,
+   "ok": true
+  },
+  {
+   "x": 48.0,
+   "free_mm2": 344.4,
+   "largest_free_mm2": 273.1,
+   "wires": 5,
+   "bundle_mm2": 13.2,
+   "ok": true
+  },
+  {
+   "x": 52.0,
+   "free_mm2": 344.0,
+   "largest_free_mm2": 272.8,
+   "wires": 7,
+   "bundle_mm2": 19.7,
+   "ok": true
+  },
+  {
+   "x": 56.0,
+   "free_mm2": 453.6,
+   "largest_free_mm2": 394.9,
+   "wires": 7,
+   "bundle_mm2": 19.7,
+   "ok": true
+  },
+  {
+   "x": 60.0,
+   "free_mm2": 477.0,
+   "largest_free_mm2": 354.2,
+   "wires": 12,
+   "bundle_mm2": 38.3,
+   "ok": true
+  },
+  {
+   "x": 64.0,
+   "free_mm2": 250.4,
+   "largest_free_mm2": 250.0,
+   "wires": 11,
+   "bundle_mm2": 38.1,
+   "ok": true
+  },
+  {
+   "x": 68.0,
+   "free_mm2": 272.7,
+   "largest_free_mm2": 232.7,
+   "wires": 11,
+   "bundle_mm2": 38.1,
+   "ok": true
+  },
+  {
+   "x": 72.0,
+   "free_mm2": 242.1,
+   "largest_free_mm2": 135.1,
+   "wires": 12,
+   "bundle_mm2": 46.1,
+   "ok": true
+  },
+  {
+   "x": 76.0,
+   "free_mm2": 242.3,
+   "largest_free_mm2": 135.2,
+   "wires": 12,
+   "bundle_mm2": 46.1,
+   "ok": true
+  },
+  {
+   "x": 80.0,
+   "free_mm2": 242.4,
+   "largest_free_mm2": 135.2,
+   "wires": 12,
+   "bundle_mm2": 46.1,
+   "ok": true
+  },
+  {
+   "x": 84.0,
+   "free_mm2": 265.6,
+   "largest_free_mm2": 135.2,
+   "wires": 12,
+   "bundle_mm2": 46.1,
+   "ok": true
+  },
+  {
+   "x": 88.0,
+   "free_mm2": 265.5,
+   "largest_free_mm2": 135.1,
+   "wires": 12,
+   "bundle_mm2": 46.1,
+   "ok": true
+  },
+  {
+   "x": 92.0,
+   "free_mm2": 226.1,
+   "largest_free_mm2": 95.4,
+   "wires": 12,
+   "bundle_mm2": 46.1,
+   "ok": true
+  },
+  {
+   "x": 96.0,
+   "free_mm2": 265.9,
+   "largest_free_mm2": 135.2,
+   "wires": 16,
+   "bundle_mm2": 58.2,
+   "ok": true
+  },
+  {
+   "x": 100.0,
+   "free_mm2": 270.4,
+   "largest_free_mm2": 234.0,
+   "wires": 17,
+   "bundle_mm2": 61.4,
+   "ok": true
+  },
+  {
+   "x": 104.0,
+   "free_mm2": 355.9,
+   "largest_free_mm2": 320.2,
+   "wires": 21,
+   "bundle_mm2": 79.3,
+   "ok": true
+  },
+  {
+   "x": 108.0,
+   "free_mm2": 302.4,
+   "largest_free_mm2": 171.3,
+   "wires": 21,
+   "bundle_mm2": 79.3,
+   "ok": true
+  },
+  {
+   "x": 112.0,
+   "free_mm2": 302.8,
+   "largest_free_mm2": 171.4,
+   "wires": 21,
+   "bundle_mm2": 79.3,
+   "ok": true
+  },
+  {
+   "x": 116.0,
+   "free_mm2": 304.9,
+   "largest_free_mm2": 171.4,
+   "wires": 23,
+   "bundle_mm2": 69.4,
+   "ok": true
+  },
+  {
+   "x": 120.0,
+   "free_mm2": 307.8,
+   "largest_free_mm2": 171.4,
+   "wires": 23,
+   "bundle_mm2": 69.4,
+   "ok": true
+  },
+  {
+   "x": 124.0,
+   "free_mm2": 309.3,
+   "largest_free_mm2": 171.4,
+   "wires": 23,
+   "bundle_mm2": 69.4,
+   "ok": true
+  },
+  {
+   "x": 128.0,
+   "free_mm2": 358.0,
+   "largest_free_mm2": 344.3,
+   "wires": 23,
+   "bundle_mm2": 69.4,
+   "ok": true
+  },
+  {
+   "x": 132.0,
+   "free_mm2": 354.2,
+   "largest_free_mm2": 171.8,
+   "wires": 19,
+   "bundle_mm2": 60.4,
+   "ok": true
+  },
+  {
+   "x": 136.0,
+   "free_mm2": 536.1,
+   "largest_free_mm2": 416.8,
+   "wires": 19,
+   "bundle_mm2": 60.4,
+   "ok": true
+  },
+  {
+   "x": 140.0,
+   "free_mm2": 554.4,
+   "largest_free_mm2": 435.1,
+   "wires": 18,
+   "bundle_mm2": 54.7,
+   "ok": true
+  },
+  {
+   "x": 144.0,
+   "free_mm2": 469.9,
+   "largest_free_mm2": 351.9,
+   "wires": 7,
+   "bundle_mm2": 30.0,
+   "ok": true
+  },
+  {
+   "x": 148.0,
+   "free_mm2": 554.4,
+   "largest_free_mm2": 393.6,
+   "wires": 5,
+   "bundle_mm2": 21.2,
+   "ok": true
+  },
+  {
+   "x": 152.0,
+   "free_mm2": 421.2,
+   "largest_free_mm2": 289.8,
+   "wires": 0,
+   "bundle_mm2": 0.0,
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "rule": "free section >= sum of wire sections / 0.35"
+}

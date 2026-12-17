@@ -1,0 +1,913 @@
+{
+ "wires": [
+  {
+   "n": 1,
+   "fr": "Front spring (B-, cell 1 base)",
+   "to": "BMS B-",
+   "col": "black",
+   "g": "22 AWG",
+   "len": 55,
+   "note": "solder to the spring tab before the cells go in; out the front bulkhead's left window to the BMS's front end",
+   "route": [
+    "sprg",
+    "win_fL",
+    "bms_f"
+   ]
+  },
+  {
+   "n": 2,
+   "fr": "BM strip tab (between the cells)",
+   "to": "BMS BM",
+   "col": "white",
+   "g": "26 AWG",
+   "len": 55,
+   "note": "solder before the cells go in; the tab sits 0.4 under the cell tops",
+   "route": [
+    "mid",
+    "mid_s",
+    "bms_r"
+   ]
+  },
+  {
+   "n": 3,
+   "fr": "Rear plate (B+, cell 2 button)",
+   "to": "BMS B+",
+   "col": "red",
+   "g": "22 AWG",
+   "len": 85,
+   "note": "out the rear bulkhead's left window, forward beside cell 2",
+   "route": [
+    "plate",
+    "win_rL",
+    "bms_r"
+   ]
+  },
+  {
+   "n": 4,
+   "fr": "BMS B-",
+   "to": "Charge socket pin 1 (JST-XH 3-pin, right, tail face)",
+   "col": "black",
+   "g": "26 AWG",
+   "len": 105,
+   "note": "balance charge; behind the rear bulkhead to the right header",
+   "route": [
+    "bms_r",
+    "win_rL",
+    "sockR"
+   ]
+  },
+  {
+   "n": 5,
+   "fr": "BMS BM",
+   "to": "Charge socket pin 2 (JST-XH 3-pin, right, tail face)",
+   "col": "white",
+   "g": "26 AWG",
+   "len": 105,
+   "note": "",
+   "route": [
+    "bms_r",
+    "win_rL",
+    "sockR"
+   ]
+  },
+  {
+   "n": 6,
+   "fr": "BMS B+",
+   "to": "Charge socket pin 3 (JST-XH 3-pin, right, tail face)",
+   "col": "red",
+   "g": "26 AWG",
+   "len": 105,
+   "note": "",
+   "route": [
+    "bms_r",
+    "win_rL",
+    "sockR"
+   ]
+  },
+  {
+   "n": 7,
+   "fr": "BMS P+",
+   "to": "Power loop socket pin 1 (JST-XH 2-pin, left, tail face)",
+   "col": "red",
+   "g": "22 AWG",
+   "len": 95,
+   "note": "the shorting plug is the ON switch",
+   "route": [
+    "bms_r",
+    "win_rL",
+    "sockL"
+   ]
+  },
+  {
+   "n": 8,
+   "fr": "Power loop socket pin 2",
+   "to": "INA219 VIN+",
+   "col": "red",
+   "g": "22 AWG",
+   "len": 95,
+   "note": "up through deck 1's tail slot",
+   "route": [
+    "sockL",
+    "d1t_L",
+    "ina"
+   ]
+  },
+  {
+   "n": 9,
+   "fr": "INA219 VIN+ (same pad)",
+   "to": "MP1584 IN+",
+   "col": "red",
+   "g": "22 AWG",
+   "len": 115,
+   "note": "buck taps before the shunt",
+   "route": [
+    "ina",
+    "d2m_R",
+    "mp"
+   ]
+  },
+  {
+   "n": 10,
+   "fr": "INA219 VIN-",
+   "to": "DRV#1 VM",
+   "col": "red",
+   "g": "22 AWG",
+   "len": 85,
+   "note": "motor rail 6.0 to 8.4 V",
+   "route": [
+    "ina",
+    "d2m_R",
+    "drv1"
+   ]
+  },
+  {
+   "n": 11,
+   "fr": "DRV#1 VM",
+   "to": "DRV#2 VM",
+   "col": "red",
+   "g": "22 AWG",
+   "len": 55,
+   "note": "deck 2 neighbours",
+   "route": [
+    "drv1",
+    "drv2"
+   ]
+  },
+  {
+   "n": 12,
+   "fr": "BMS P-",
+   "to": "MP1584 IN-",
+   "col": "black",
+   "g": "22 AWG",
+   "len": 90,
+   "note": "main ground",
+   "route": [
+    "bms_f",
+    "d1f_R",
+    "d2f_R",
+    "mp"
+   ]
+  },
+  {
+   "n": 13,
+   "fr": "MP1584 IN- (same pad)",
+   "to": "DRV#1 GND",
+   "col": "black",
+   "g": "22 AWG",
+   "len": 60,
+   "note": "",
+   "route": [
+    "mp",
+    "drv1"
+   ]
+  },
+  {
+   "n": 14,
+   "fr": "DRV#1 GND",
+   "to": "DRV#2 GND",
+   "col": "black",
+   "g": "22 AWG",
+   "len": 55,
+   "note": "",
+   "route": [
+    "drv1",
+    "drv2"
+   ]
+  },
+  {
+   "n": 15,
+   "fr": "MP1584 OUT+ (5.04 V)",
+   "to": "Schottky anode (diode stripe toward the XIAO)",
+   "col": "orange",
+   "g": "24 AWG",
+   "len": 110,
+   "note": "set and check 5.04 V BEFORE connecting; 1N5817 or SS14 in heat shrink, at the XIAO end",
+   "route": [
+    "mp",
+    "xiao_5v"
+   ]
+  },
+  {
+   "n": 16,
+   "fr": "Schottky cathode (stripe)",
+   "to": "XIAO 5V",
+   "col": "orange",
+   "g": "24 AWG",
+   "len": 30,
+   "note": "keep it short: the diode sits on the XIAO's 5V pad",
+   "route": [
+    "xiao_5v",
+    "xiao_5v"
+   ]
+  },
+  {
+   "n": 17,
+   "fr": "MP1584 OUT-",
+   "to": "XIAO GND",
+   "col": "black",
+   "g": "24 AWG",
+   "len": 110,
+   "note": "",
+   "route": [
+    "mp",
+    "xiao_5v"
+   ]
+  },
+  {
+   "n": 18,
+   "fr": "MP1584 OUT+",
+   "to": "VTX 5V in",
+   "col": "orange",
+   "g": "26 AWG",
+   "len": 70,
+   "note": "down through deck 2's front window",
+   "route": [
+    "mp",
+    "d2f_L",
+    "vtx"
+   ]
+  },
+  {
+   "n": 19,
+   "fr": "MP1584 OUT-",
+   "to": "VTX GND",
+   "col": "black",
+   "g": "26 AWG",
+   "len": 70,
+   "note": "",
+   "route": [
+    "mp",
+    "d2f_L",
+    "vtx"
+   ]
+  },
+  {
+   "n": 20,
+   "fr": "VTX 5V in (same pad)",
+   "to": "Camera + (red)",
+   "col": "orange",
+   "g": "28 AWG",
+   "len": 125,
+   "note": "optional for the MVP: fit the camera, do not wire it yet; forward through the front bulkhead's right window, beside the carrier, through the camera hole",
+   "route": [
+    "vtx",
+    "win_fR",
+    "side_fb_R",
+    "cam"
+   ]
+  },
+  {
+   "n": 21,
+   "fr": "VTX GND (same pad)",
+   "to": "Camera - (black)",
+   "col": "black",
+   "g": "28 AWG",
+   "len": 125,
+   "note": "",
+   "route": [
+    "vtx",
+    "win_fR",
+    "side_fb_R",
+    "cam"
+   ]
+  },
+  {
+   "n": 22,
+   "fr": "Camera video (yellow)",
+   "to": "VTX video in",
+   "col": "yellow",
+   "g": "28 AWG",
+   "len": 125,
+   "note": "",
+   "route": [
+    "vtx",
+    "win_fR",
+    "side_fb_R",
+    "cam"
+   ]
+  },
+  {
+   "n": 23,
+   "fr": "XIAO 3V3",
+   "to": "DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN)",
+   "col": "red/white",
+   "g": "28 AWG",
+   "len": 90,
+   "note": "wakes the driver; meter check first (WIRING.md step B6)",
+   "route": [
+    "xiao",
+    "drv1"
+   ]
+  },
+  {
+   "n": 24,
+   "fr": "DRV#1 SLP",
+   "to": "DRV#2 SLP",
+   "col": "red/white",
+   "g": "28 AWG",
+   "len": 55,
+   "note": "",
+   "route": [
+    "drv1",
+    "drv2"
+   ]
+  },
+  {
+   "n": 25,
+   "fr": "XIAO 3V3",
+   "to": "INA219 VCC",
+   "col": "red/white",
+   "g": "28 AWG",
+   "len": 90,
+   "note": "",
+   "route": [
+    "xiao",
+    "d2r_L",
+    "ina"
+   ]
+  },
+  {
+   "n": 26,
+   "fr": "INA219 VCC",
+   "to": "BNO085 VIN",
+   "col": "red/white",
+   "g": "28 AWG",
+   "len": 50,
+   "note": "deck 1 neighbours",
+   "route": [
+    "ina",
+    "bno"
+   ]
+  },
+  {
+   "n": 27,
+   "fr": "XIAO GND",
+   "to": "INA219 GND",
+   "col": "black",
+   "g": "28 AWG",
+   "len": 90,
+   "note": "",
+   "route": [
+    "xiao",
+    "d2r_L",
+    "ina"
+   ]
+  },
+  {
+   "n": 28,
+   "fr": "INA219 GND",
+   "to": "BNO085 GND",
+   "col": "black",
+   "g": "28 AWG",
+   "len": 50,
+   "note": "",
+   "route": [
+    "ina",
+    "bno"
+   ]
+  },
+  {
+   "n": 29,
+   "fr": "XIAO D4",
+   "to": "INA219 SDA",
+   "col": "blue",
+   "g": "28 AWG",
+   "len": 90,
+   "note": "I2C SDA",
+   "route": [
+    "xiao",
+    "d2r_L",
+    "ina"
+   ]
+  },
+  {
+   "n": 30,
+   "fr": "INA219 SDA",
+   "to": "BNO085 SDA",
+   "col": "blue",
+   "g": "28 AWG",
+   "len": 50,
+   "note": "",
+   "route": [
+    "ina",
+    "bno"
+   ]
+  },
+  {
+   "n": 31,
+   "fr": "XIAO D5",
+   "to": "INA219 SCL",
+   "col": "green",
+   "g": "28 AWG",
+   "len": 90,
+   "note": "I2C SCL",
+   "route": [
+    "xiao",
+    "d2r_L",
+    "ina"
+   ]
+  },
+  {
+   "n": 32,
+   "fr": "INA219 SCL",
+   "to": "BNO085 SCL",
+   "col": "green",
+   "g": "28 AWG",
+   "len": 50,
+   "note": "",
+   "route": [
+    "ina",
+    "bno"
+   ]
+  },
+  {
+   "n": 33,
+   "fr": "XIAO D0",
+   "to": "DRV#1 AIN1",
+   "col": "purple",
+   "g": "28 AWG",
+   "len": 90,
+   "note": "deploy (along deck 2's left edge)",
+   "route": [
+    "xiao",
+    "drv1"
+   ]
+  },
+  {
+   "n": 34,
+   "fr": "XIAO D1",
+   "to": "DRV#1 AIN2",
+   "col": "grey",
+   "g": "28 AWG",
+   "len": 90,
+   "note": "deploy (along deck 2's left edge)",
+   "route": [
+    "xiao",
+    "drv1"
+   ]
+  },
+  {
+   "n": 35,
+   "fr": "XIAO D2",
+   "to": "DRV#1 BIN1",
+   "col": "purple",
+   "g": "28 AWG",
+   "len": 90,
+   "note": "righting leg (along deck 2's left edge)",
+   "route": [
+    "xiao",
+    "drv1"
+   ]
+  },
+  {
+   "n": 36,
+   "fr": "XIAO D3",
+   "to": "DRV#1 BIN2",
+   "col": "grey",
+   "g": "28 AWG",
+   "len": 90,
+   "note": "righting leg (along deck 2's left edge)",
+   "route": [
+    "xiao",
+    "drv1"
+   ]
+  },
+  {
+   "n": 37,
+   "fr": "XIAO D8",
+   "to": "DRV#2 AIN1 (only AIN1: NO bridge to BIN1)",
+   "col": "purple",
+   "g": "28 AWG",
+   "len": 65,
+   "note": "drills",
+   "route": [
+    "xiao",
+    "drv2"
+   ]
+  },
+  {
+   "n": 38,
+   "fr": "XIAO D9",
+   "to": "DRV#2 AIN2 (only AIN2: NO bridge to BIN2)",
+   "col": "grey",
+   "g": "28 AWG",
+   "len": 65,
+   "note": "drills",
+   "route": [
+    "xiao",
+    "drv2"
+   ]
+  },
+  {
+   "n": 39,
+   "fr": "DRV#1 AOUT1",
+   "to": "Deploy N20 + (red)",
+   "col": "red",
+   "g": "26 AWG",
+   "len": 135,
+   "note": "over the front bulkhead, down the cradle's right side, in through the notch in its right wall to the end-cap tabs. Direction as v35: key 1 turns the stub COUNTER-clockwise seen from the left (else swap these two)",
+   "route": [
+    "drv1",
+    "edge_fR",
+    "over_bh_R",
+    "cradle_R",
+    "deploy_tabs"
+   ]
+  },
+  {
+   "n": 40,
+   "fr": "DRV#1 AOUT2",
+   "to": "Deploy N20 - (black)",
+   "col": "black",
+   "g": "26 AWG",
+   "len": 135,
+   "note": "",
+   "route": [
+    "drv1",
+    "edge_fR",
+    "over_bh_R",
+    "cradle_R",
+    "deploy_tabs"
+   ]
+  },
+  {
+   "n": 41,
+   "fr": "DRV#1 BOUT1",
+   "to": "Leg N20 + (red)",
+   "col": "red",
+   "g": "26 AWG",
+   "len": 195,
+   "note": "forward beside the deploy cradle, into the carrier's bottom slot to the end-cap tabs (solder before the carrier goes in; leave 40 mm slack)",
+   "route": [
+    "drv1",
+    "edge_fR",
+    "over_bh_R",
+    "side_fb_R",
+    "carrier_slot",
+    "leg_tabs"
+   ]
+  },
+  {
+   "n": 42,
+   "fr": "DRV#1 BOUT2",
+   "to": "Leg N20 - (black)",
+   "col": "black",
+   "g": "26 AWG",
+   "len": 195,
+   "note": "",
+   "route": [
+    "drv1",
+    "edge_fR",
+    "over_bh_R",
+    "side_fb_R",
+    "carrier_slot",
+    "leg_tabs"
+   ]
+  },
+  {
+   "n": 43,
+   "fr": "DRV#2 AOUT1",
+   "to": "Drill motor RIGHT + (red)",
+   "col": "red",
+   "g": "26 AWG",
+   "len": 160,
+   "note": "deck 2's right edge forward, out the right tight hole (x 59.5, z 15), 25 mm loop into the pod neck (silicone wire)",
+   "route": [
+    "drv2",
+    "edge_fR",
+    "hole_R",
+    "flank_R"
+   ]
+  },
+  {
+   "n": 44,
+   "fr": "DRV#2 AOUT2",
+   "to": "Drill motor RIGHT - (black)",
+   "col": "black",
+   "g": "26 AWG",
+   "len": 160,
+   "note": "",
+   "route": [
+    "drv2",
+    "edge_fR",
+    "hole_R",
+    "flank_R"
+   ]
+  },
+  {
+   "n": 45,
+   "fr": "DRV#2 AOUT1 (same pad as the RIGHT red)",
+   "to": "Drill motor LEFT - (black)  SWAPPED",
+   "col": "black",
+   "g": "26 AWG",
+   "len": 160,
+   "note": "reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)",
+   "route": [
+    "drv2",
+    "edge_fL",
+    "hole_L",
+    "flank_L"
+   ]
+  },
+  {
+   "n": 46,
+   "fr": "DRV#2 AOUT2 (same pad as the RIGHT black)",
+   "to": "Drill motor LEFT + (red)  SWAPPED",
+   "col": "red",
+   "g": "26 AWG",
+   "len": 160,
+   "note": "",
+   "route": [
+    "drv2",
+    "edge_fL",
+    "hole_L",
+    "flank_L"
+   ]
+  },
+  {
+   "n": 47,
+   "fr": "Capacitor + (long leg, 470 to 1000 uF)",
+   "to": "XIAO 5V (the Schottky's cathode side)",
+   "col": "orange",
+   "g": "24 AWG",
+   "len": 80,
+   "note": "v36: on the XIAO side of the Schottky, so it holds the XIAO up through a cell-contact bounce; the can stands in the tail bay",
+   "route": [
+    "cap",
+    "d1t_R",
+    "xiao_5v"
+   ]
+  },
+  {
+   "n": 48,
+   "fr": "Capacitor - (striped leg)",
+   "to": "XIAO GND",
+   "col": "black",
+   "g": "24 AWG",
+   "len": 80,
+   "note": "",
+   "route": [
+    "cap",
+    "d1t_R",
+    "xiao_5v"
+   ]
+  }
+ ],
+ "points": {
+  "xiao": [
+   143.0,
+   0.0,
+   10.0
+  ],
+  "xiao_5v": [
+   135.0,
+   5.0,
+   10.0
+  ],
+  "drv1": [
+   93.2,
+   0.0,
+   9.5
+  ],
+  "drv2": [
+   114.7,
+   0.0,
+   9.5
+  ],
+  "ina": [
+   115.9,
+   0.0,
+   4.0
+  ],
+  "bno": [
+   131.0,
+   0.0,
+   4.0
+  ],
+  "mp": [
+   70.7,
+   0.0,
+   10.0
+  ],
+  "vtx": [
+   61.0,
+   0.0,
+   4.0
+  ],
+  "vtx_r": [
+   100.0,
+   0.0,
+   4.0
+  ],
+  "bms_f": [
+   63.5,
+   10.5,
+   -4.0
+  ],
+  "bms_r": [
+   103.5,
+   10.5,
+   -4.0
+  ],
+  "cam": [
+   20.0,
+   0.0,
+   -2.4
+  ],
+  "sprg": [
+   58.8,
+   4.0,
+   -9.2
+  ],
+  "plate": [
+   137.0,
+   4.0,
+   -9.2
+  ],
+  "mid": [
+   99.2,
+   0.0,
+   -0.4
+  ],
+  "mid_s": [
+   99.2,
+   9.0,
+   -1.0
+  ],
+  "win_fL": [
+   57.6,
+   10.3,
+   -5.0
+  ],
+  "win_fR": [
+   57.6,
+   -10.3,
+   -5.0
+  ],
+  "win_rL": [
+   138.2,
+   10.3,
+   -5.0
+  ],
+  "win_rR": [
+   138.2,
+   -10.3,
+   -5.0
+  ],
+  "corR_f": [
+   62.0,
+   -10.3,
+   -5.0
+  ],
+  "corR_r": [
+   136.0,
+   -10.3,
+   -5.0
+  ],
+  "sockL": [
+   150.2,
+   5.9,
+   -6.7
+  ],
+  "sockR": [
+   150.2,
+   -4.7,
+   -5.0
+  ],
+  "cap": [
+   144.5,
+   0.0,
+   -1.5
+  ],
+  "d1f_R": [
+   67.5,
+   -8.1,
+   0.8
+  ],
+  "d1r_R": [
+   133.7,
+   -8.1,
+   0.8
+  ],
+  "d1t_L": [
+   143.5,
+   8.1,
+   0.8
+  ],
+  "d1t_R": [
+   143.5,
+   -8.1,
+   0.8
+  ],
+  "d2f_L": [
+   67.0,
+   9.4,
+   8.3
+  ],
+  "d2f_R": [
+   67.0,
+   -9.4,
+   8.3
+  ],
+  "d2m_R": [
+   103.0,
+   -9.4,
+   8.3
+  ],
+  "d2r_L": [
+   129.0,
+   9.4,
+   8.3
+  ],
+  "d2r_R": [
+   129.0,
+   -9.4,
+   8.3
+  ],
+  "edge_fL": [
+   60.0,
+   7.2,
+   10.5
+  ],
+  "edge_fR": [
+   60.0,
+   -7.2,
+   10.5
+  ],
+  "over_bh_L": [
+   57.5,
+   8.5,
+   4.0
+  ],
+  "over_bh_R": [
+   57.5,
+   -8.5,
+   4.0
+  ],
+  "cradle_R": [
+   50.0,
+   -8.5,
+   -15.5
+  ],
+  "deploy_tabs": [
+   50.0,
+   0.0,
+   -17.5
+  ],
+  "carrier_slot": [
+   33.0,
+   -8.5,
+   -14.5
+  ],
+  "leg_tabs": [
+   33.0,
+   0.0,
+   -12.5
+  ],
+  "side_fb_R": [
+   40.0,
+   -9.5,
+   -8.0
+  ],
+  "hole_L": [
+   59.5,
+   12.15,
+   15.0
+  ],
+  "hole_R": [
+   59.5,
+   -12.15,
+   15.0
+  ],
+  "flank_L": [
+   59.5,
+   16.0,
+   15.0
+  ],
+  "flank_R": [
+   59.5,
+   -16.0,
+   15.0
+  ]
+ }
+}

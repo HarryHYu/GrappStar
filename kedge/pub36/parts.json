@@ -138,8 +138,10 @@
    26.3,
    29.3
   ],
-  "INS_D": 4.0,
-  "INS_L": 5.5,
+  "INS_D": 4.4,
+  "INS_L": 5.0,
+  "INS_OD": 5.0,
+  "INS_LEN": 4.0,
   "SCREW_CLR": 3.4,
   "CELL_D": 18.66,
   "CELL_L": 36.87,
@@ -337,7 +339,7 @@
     52.6,
     41.5
    ],
-   "volume_cm3": 32.35,
+   "volume_cm3": 32.25,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -372,7 +374,7 @@
     42.0,
     41.5
    ],
-   "volume_cm3": 4.32,
+   "volume_cm3": 4.34,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -652,7 +654,7 @@
     21.7,
     4.1
    ],
-   "volume_cm3": 2.5,
+   "volume_cm3": 2.46,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1940,16 +1942,16 @@
     0,
     0
    ],
-   "note": "M3 x 4 x 5 brass heat-set inserts (\u00d84.0 holes): 2 for the caps, 2 for the tail plate = 4 of Harry's 40",
+   "note": "M3 x 4 x 5 brass heat-set inserts (4 long, \u00d85; holes \u00d84.4 x 5 deep, teardrop tops): 2 for the caps, 2 for the tail plate = 4 of Harry's 40",
    "parent": null,
    "printable": false,
    "orient": null,
    "dims": [
-    120.7,
+    121.5,
     48.6,
-    27.7
+    28.5
    ],
-   "volume_cm3": 0.28,
+   "volume_cm3": 0.31,
    "watertight": true,
    "nsolids": 4
   },

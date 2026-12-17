@@ -170,8 +170,9 @@ covers the USB-C window, so the XIAO is flashed over USB before the pods go on a
 
 ### 5.2 Anchoring physics and the tent-peg rake
 
-How the anchor holds. Each drill is a short lateral pile. Under the tow the line pulls the hull back and slightly up;
-the hull pushes each drill sideways through the soil about its pod pivot. The soil resists with a passive pressure
+How the anchor holds. Each drill is a short pile loaded both down (holding the dart down as it pitches up about its
+heel) and across its axis, with a smaller pull-out along it (see item 2 below; the v31 model treated it as a purely
+lateral pile, so its numbers are an upper bound on the lateral part only). The soil resists with a passive pressure
 that grows with depth and cohesion (Broms' lateral pile model in `kedge/dart_anchor.py`). In v31 the predicted
 holding at 3 m from the rover was 8.3 N in dry sand, 45.5 N in moist loam with 5 kPa cohesion and about 290 N in firm
 clay if the drills could install there, which they cannot (`kedge/DART_PHYSICS31.md`). Holding scales mostly with
@@ -185,8 +186,12 @@ Two things follow:
 1. The tow moment on each pod tries to swing it further down, which drives it onto its printed deploy stop. The
    stop, not the worm gearbox, carries the load. In the simulation the deploy worm sees 0.00 N m in the tow; in v34
    (tips forward, line on the hull) it saw about 0.9 N m against a 0.21 N m drive stall.
-2. Each drill is loaded about 95 percent sideways (as a pile) and only about 4 N along its axis outward, so the pull
-   does not unscrew it.
+2. At the moment the dart starts to slide (simulation, moist loam, median per drill) each tip carries about 23 N: 18.7 N
+   downward and 13.5 N horizontal, that is 11.6 N along the drill axis (pulling it out) and 20.1 N across it. The line pulls
+   62 mm above the tips, so the dart pitches nose up about its heel (about 13 deg before it slides) and the drills
+   mostly hold the dart down rather than resist the pull directly. The augers cannot screw themselves in (their axis
+   passes through the hinge); they mill their way in. The yard pull test (kedge/DART_PULLTEST.md) measures what the
+   simulation cannot.
 
 | Tow result (simulation, rover 3 m) | v34 (tips forward) | v35 (tips back) |
 |---|---|---|

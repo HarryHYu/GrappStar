@@ -73,3 +73,15 @@ at 6 and 47 deg, stop, every mission state with the dart on, off or returning to
 `check36.py out36 --slides` (exact meshes): static overlaps, pod swing 0 to 46.75 deg at 1 deg and leg swing, hard stops, every slide
 path of the assembly, the stop-spring zone and the cradle belly rule: CLEAN. `launcher_fit.py` as above (`out36/launcher_fit.json`,
 `out36/launcher_fit_dx-8.json`).
+
+## 8. Final state (detail stage, 17 Dec 2026)
+
+Geometry frozen for the first build (out36, pack_v36). launcher_fit with the dart 8 mm forward fits all 585 D51 states; the only failure is
+base's line model against the carriage yoke. What base must change, in one list:
+1. Move the pusher face 8 mm aft (the dart is 160 long; v35 152), or shorten the seat by the same amount.
+2. Move the line axis to the dart's centreline (y 0, z -2.4 at x 160): the line leaves the two tie holes one above the other.
+3. Regenerate the base's dart model from out36 (launch_dartmesh.py) and rerun the base audit.
+4. Rerun base/physics/d51.py with 242.5 g; the dart's own flight sim gives about 7.9 m at 34 deg with a 0.25 N line drag and about 5.1 m
+   with 1.5 N.
+Nothing else changes: cradle, rails, stop springs (the dart has nothing below z -1.1 outboard of |y| 25), muzzle roller, funnel.
+

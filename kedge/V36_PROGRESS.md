@@ -102,3 +102,32 @@ per plate, smoothing the TPU nose's flute steps and the front block's aft edges,
 - Flight (flight36.py, D51 launch: 9.42 m/s, 34 deg rail, base tip-off 11.9 deg as attitude, as 1.38 rad/s, and with 1 rad/s, plus the
   old disturbances, rails 10 / 20 / 34 / 47): nose first in every case with 1.5 N and with 0.25 N, no putty. Worst AoA 17.8 deg (1.5 N),
   28.6 (0.25 N); sideslip 11.7 / 19.0. Neutral speed 26.2 m/s (1.5 N) and 10.7 (0.25 N) against 9.42 at launch and 8.5 at impact.
+
+## Detail stage (17 Dec 2026, Harry's go: 160 + Ø42 tail ring, translucent PETG, no putty)
+
+### Geometry
+- Lobes skirted into the Ø42 skin r 2 (fillet on the raw lobe extruded from the centre plane plus a skin patch that crosses it, then the
+  outer face r 1.2; the earlier attempts failed because the patch face coincided with the lobe face).
+- Heat-set inserts: Harry's M3 x 4 x 5 read as 4 long, Ø5 (decision): holes Ø4.4 x 5 deep; insert models Ø5 x 4. M3 x 8 cap screws in the
+  caps engage 4.0 in the insert, M3 x 8 countersunk in the tail plate 4.0.
+- Teardrop tops on every horizontal hole in the frame that bridges (frame prints belly down): leg coupler bores, drill lead holes, cap insert
+  holes and boss pockets, tail plate insert holes. The coupler bores already have the stub slot over them; the Ø11 camera hole bridges.
+- Slivers: deploy lid (0.1 slit under the hump's sides filled); tail plate plugs (the plate's leading-edge chamfer no longer cuts across
+  them). The leg plug's top edge stays thin where it meets the skin: the v35 leg hinge (z 14.5) puts the Ø6 coupler's end and its plug right
+  under the skin at the top; a real fix lowers the hinge (a leg mechanism change, left for later; the plug only bears the coupler's end).
+- Deploy cradle: wire notch in its right wall (deploy N20 leads); deck 1: a third slot pair near the tail (capacitor, loop socket leads).
+
+### Pipeline (run_all36.sh)
+- check36 CLEAN with the pods AND the leg at 1 deg; deploy 46.75 deg solved (motor end 0.55 above flat ground, augers 44 deep).
+- STEP: 22 printed parts export and reimport valid (volumes within 0.2 % of the STL).
+- Wire list wires36.py: 48 wires on the v36 routes (capacitor on the XIAO side of the Schottky: wires 47, 48); wire room OK, min free
+  section / bundle 3.8 (x stations every 4 mm).
+- launcher_fit with the dart 8 mm forward: fits all 585 D51 states; only base's line axis meets the carriage yoke (base side).
+- Flight at the D51 launch: unchanged from the polish round (nose first in every case, 1.5 N and 0.25 N, no putty).
+- Righting / tow (sim_righting/v36_check/run36_shared.mjs: run35_shared with a v36 collision model: TPU nose cone, Ø42 front block, convex
+  stadium waist, Ø42 tail ring, lobe + cap blocks; pods at |y| 23, r 8.5; hull 185.2 g, CG x 84.8, z -1.7; tie at x 160, z -2.4):
+  righted loam 80/80, sand 20/20, named poses 30/30 (belly, lean, left, right, upside down), fixed arrival paths 40/40. Tow: deploy worm
+  0.00 N m in every run; the stops take 4.6 N m (both pods) at the slide in loam, 1.4 in sand; slides at 44 to 52 N in loam (median 49),
+  17 N in sand, which is the sim's soil cap (25 N a drill), as v35. Hand check: calc36 gives 2.12 N m a pod at 55 N, so about 3.9 N m both
+  at 50 N against the sim's 4.6 (the sim's anchor sits at the tip, a little further out): consistent.
+- Pack (pack36.py): 5 plates by material, 109.8 g, about 10 h (estimate). Run sheet PDF (6 pages). dist_v36 zips. pub36 rebuilt.

@@ -9,6 +9,8 @@ photos of every part is `measurements.pdf` (145 MB, look at it for SHAPES, not j
 ## 0. HOW HARRY WANTS YOU TO WORK
 
 - Very brief replies. Short and direct. He pushes back if long.
+- Never assume he read an earlier message (18 Dec 2026). Unless he quotes it or says he read it, explain the point again in plain words (within reason).
+- Don't ask him things he can't answer without reading your work. If there is work to do, he has said yes: do it.
 - No em dashes in ANY deliverable (docs, comments shown to him, PDFs).
 - Documents: PDF, plain black Arial (Liberation Sans is fine as the Arial metric twin), no decorative styling, no name on documents.
 - Never advise him to stop iterating or freeze the design. Keep auditing every round.

@@ -1,0 +1,16 @@
+"""Reimport every STEP of a v36 OUT and compare it with the part's STL: python3 stepcheck36.py OUT -> OUT/step_check.json"""
+import json, sys, glob, os
+import numpy as np, trimesh
+from build123d import import_step
+OUT = sys.argv[1]; R = {}
+for f in sorted(glob.glob(f"{OUT}/*.step")):
+    n = os.path.basename(f)[:-5]
+    try:
+        s = import_step(f); v = s.volume; ok = bool(s.is_valid)
+        m = trimesh.load(f"{OUT}/{n}.stl"); dv = abs(v - m.volume) / m.volume * 100
+        R[n] = dict(valid=ok, solids=len(s.solids()), volume_cm3=round(v / 1000, 3), stl_diff_pct=round(dv, 2))
+    except Exception as e:
+        R[n] = dict(valid=False, error=str(e)[:80])
+    print(n, R[n], flush=True)
+R["ALL_VALID"] = all(r.get("valid") and r.get("stl_diff_pct", 99) < 1.0 for r in R.values() if isinstance(r, dict))
+json.dump(R, open(f"{OUT}/step_check.json", "w"), indent=1); print("ALL STEP VALID" if R["ALL_VALID"] else "STEP ISSUES")

@@ -1,6 +1,6 @@
 """KEDGE v36 print pack: oriented STLs, one 3MF per plate (by material), print_report.json with grams, hour estimates and supports.
   python3 pack36.py OUT PACK
-Orientations (the layer planes chosen in the generator's notes): frame, tail plate, carrier, deck 2 flat, deck 1 ribs up (layers x-y); covers on
+Orientations (the layer planes chosen in the generator's notes): frame, tail plate, deck 2 flat; leg carrier on its flat side (19 Dec: on its curved bottom it toppled in a PLA test), deck 1 ribs up (layers x-y); covers on
 their tail end; nose tip down; caps outer face down; arms on the head's outer face (layers in the swing plane); augers on their base;
 couplers and leg couplers on their D flat; leg plugs outer face up; righting leg upside down. Bambu X2D, 256 x 256 bed assumed.
 Hours: volume / a material's average volumetric rate + 4 s a layer (PPA-CF 100 % 3.5 mm3/s, PETG 6, TPU 2, PLA 8 at 4 walls / 40 %):
@@ -11,7 +11,7 @@ from trimesh.transformations import rotation_matrix as RM
 OUT, PK = sys.argv[1], sys.argv[2]; os.makedirs(PK, exist_ok=True)
 J = json.load(open(f"{OUT}/parts.json")); M = json.load(open(f"{OUT}/mass_props.json"))["parts"]
 X, Y = [1, 0, 0], [0, 1, 0]
-ORI = {"frame": None, "tail_plate": None, "leg_carrier": None, "deck": RM(math.pi, X), "deck2": None, "hatch": None,
+ORI = {"frame": None, "tail_plate": None, "leg_carrier": RM(math.pi / 2, X), "deck": RM(math.pi, X), "deck2": None, "hatch": None,
        "cover_top": RM(math.pi / 2, Y), "cover_belly": RM(math.pi / 2, Y), "nose": RM(-math.pi / 2, Y),
        "cap_L": RM(-math.pi / 2, X), "cap_R": RM(math.pi / 2, X), "drill_leg_L": RM(-math.pi / 2, X), "drill_leg_R": RM(math.pi / 2, X),
        "drill_leg_L_auger": RM(-math.pi / 2, Y), "drill_leg_R_auger": RM(-math.pi / 2, Y), "coupler_L": RM(math.pi, X), "coupler_R": RM(math.pi, X),

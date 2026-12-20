@@ -2,7 +2,7 @@
  "printer": "Bambu X2D (256 x 256 bed assumed)",
  "notes": [
   "  python3 pack36.py OUT PACK",
-  "Orientations (the layer planes chosen in the generator's notes): frame, tail plate, carrier, deck 2 flat, deck 1 ribs up (layers x-y); covers on",
+  "Orientations (the layer planes chosen in the generator's notes): frame, tail plate, deck 2 flat; leg carrier on its flat side (19 Dec: on its curved bottom it toppled in a PLA test), deck 1 ribs up (layers x-y); covers on",
   "their tail end; nose tip down; caps outer face down; arms on the head's outer face (layers in the swing plane); augers on their base;",
   "couplers and leg couplers on their D flat; leg plugs outer face up; righting leg upside down. Bambu X2D, 256 x 256 bed assumed.",
   "Hours: volume / a material's average volumetric rate + 4 s a layer (PPA-CF 100 % 3.5 mm3/s, PETG 6, TPU 2, PLA 8 at 4 walls / 40 %):",
@@ -135,11 +135,11 @@
    "volume_cm3": 2.11,
    "size_mm": [
     12.6,
-    14.8,
-    31.0
+    31.0,
+    14.8
    ],
-   "est_hours": 0.34,
-   "overhang_mm2": 83.0,
+   "est_hours": 0.25,
+   "overhang_mm2": 229.0,
    "supports": "tree supports under the down-facing areas",
    "orient": "flat bottom on the bed (layers in x-y)",
    "brim_mm": 0
@@ -369,7 +369,7 @@
     "leg_plug_R"
    ],
    "grams": 28.4,
-   "est_hours": 2.8,
+   "est_hours": 2.7,
    "infill": "100 %"
   },
   "C_PETG_case": {
@@ -406,6 +406,6 @@
  },
  "totals": {
   "grams": 110.1,
-  "est_hours": 9.9
+  "est_hours": 9.8
  }
 }

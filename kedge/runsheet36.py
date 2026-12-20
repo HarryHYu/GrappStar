@@ -56,7 +56,7 @@ E += [p("How each part lies on the bed (the layer directions were chosen for the
 ori = [["Part", "Lies on the bed", "Supports"]]
 txt = {"frame": "belly down on the keel strip (layers flat: the tow and the rail bending run in the layers)",
        "tail_plate": "on its lower edge, tie holes horizontal (the tie web and T-tongues load in the layers)", "deck": "flat, ribs up", "deck2": "flat",
-       "leg_carrier": "flat bottom down", "cover_top": "standing on its tail end, 8 mm brim (tall and thin: no supports needed this way)", "cover_belly": "standing on its tail end, 8 mm brim (135 tall, 1.2 thick)", "hatch": "crown up",
+       "leg_carrier": "on its flat side (one long wall on the bed, the two small tongues lie flat): standing on its curved bottom it only touches the bed on a strip and topples", "cover_top": "standing on its tail end, 8 mm brim (tall and thin: no supports needed this way)", "cover_belly": "standing on its tail end, 8 mm brim (135 tall, 1.2 thick)", "hatch": "crown up",
        "nose": "tip down", "cap_L": "outer face down", "cap_R": "outer face down", "drill_leg_L": "on the head's outer face", "drill_leg_R": "on the head's outer face",
        "coupler_L": "on its D flat", "coupler_R": "on its D flat", "leg_coupler_L": "on its D flat", "leg_coupler_R": "on its D flat",
        "leg_plug_L": "outer face up", "leg_plug_R": "outer face up", "drill_leg_L_auger": "standing on its base", "drill_leg_R_auger": "standing on its base",

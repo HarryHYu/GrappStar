@@ -1,0 +1,46 @@
+{
+ "static": {},
+ "swing": {},
+ "stops": {
+  "deploy_at": 0.0,
+  "deploy_+1": 12.64,
+  "deploy_+2.5": 43.29,
+  "fold_at_0": 0.0,
+  "fold_-1": 0.0,
+  "fold_-3": 10.29,
+  "leg_rest_-0.5": 0.0,
+  "leg_rest_+2": 77.81,
+  "leg_fold_0": 0.0,
+  "leg_fold_-2": 596.13
+ },
+ "slides": {
+  "cover_top": {},
+  "hatch": {},
+  "hatch_fwd": {},
+  "cover_belly": {},
+  "deck": {},
+  "deck2": {},
+  "tail_plate": {},
+  "leg_carrier": {},
+  "n20_deploy": {},
+  "cap_L": {},
+  "drill_leg_L": {},
+  "cap_R": {},
+  "drill_leg_R": {}
+ },
+ "zones": {
+  "folded_bbox": [
+   -0.0,
+   -32.4,
+   -21.0,
+   160.0,
+   32.4,
+   21.9
+  ],
+  "stop_spring_zone_|y|>25_z<-0.6": {},
+  "cradle_belly_rule": {}
+ },
+ "thin": {},
+ "stops_ok": true,
+ "seconds": 129.0
+}

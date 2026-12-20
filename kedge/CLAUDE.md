@@ -21,6 +21,9 @@ photos of every part is `measurements.pdf` (145 MB, look at it for SHAPES, not j
 - Price is not the point. Minimise actuators (no springs, no extra motors; a second hinge was rejected).
 - Before sending any CAD: run the full audit, look at the 24-angle sheet and section cuts yourself. Never send unchecked geometry.
 - His standards: smooth surfaces, minimum mass, nothing floating, nothing inside something else, every part explained.
+- From his v36 PLA fit test (20 Dec 2026, full list in V36_TEST_NOTES.md): real prints are not perfect. Design with generous
+  tolerance, every joint easy to take apart for repair, simple PPA-CF parts, nothing tiny that gets handled or snaps when the
+  supports come off, parts located firmly (not loose in empty space), and the line tied to the main structure, not a removable cap.
 - He uses a Bambu X2D printer, PLA (PPA-CF only for reel gears). Mac. Arduino IDE.
 
 ---------------------------------------------------------------------------------------------------

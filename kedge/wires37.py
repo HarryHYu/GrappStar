@@ -1,29 +1,31 @@
 """KEDGE v37 harness: firmware v4 pin map (firmware/dart/WIRING.md), 48 wires on the v37 routes, cut list CSV + JSON.
   python3 wires37.py OUT PACK
 Passages (frame build): deck 2's edges (|y| 6.4..8.0 beside the drivers and the XIAO, z 8.9..13) for the logic harness; three wire
-windows in deck 2 and three slot pairs in deck 1 to go between the decks; the RIGHT corridor beside the cells (|y| 9.4..11.1, z -9..-2,
-through both bulkheads' wire windows) for the power run to the tail sockets (the BMS fills the left corridor along cell 1); the drill
-leads out of the two tight holes in the rails at x 59.5, z 15; the deploy N20 leads out of the notch in its cradle's right wall; the
-leg N20 leads out of the carrier's bottom slot. Length rule as v29 / v35: Manhattan length x 1.15 + 30 mm, rounded up to 5 mm.
+windows in deck 2 (|y| 8.7, inside the ledges) and three slot pairs in deck 1 to go between the decks; the RIGHT corridor beside the
+cells (|y| 9.4..11.1, z -9..-2, through both bulkheads' wire windows) for the power run to the tail sockets (the BMS fills the left
+corridor along cell 1); the drill leads out of the two tight holes in the rails at x 59.5, z 12. Length rule as v29 / v35: Manhattan
+length x 1.15 + 30 mm, rounded up to 5 mm.
 v36 change: the CAPACITOR moves to the XIAO side of the Schottky (between the diode's cathode / the XIAO 5V pad and XIAO GND), wires 47-48.
 v37 changes: the JST headers sit in press pockets on the bay floor (x 150.25.., below the line's tie bar), the capacitor in a cup at
-x 143.5; deck 2's wire windows at |y| 8.7 (inside the new ledges); the leg N20 leads go through a window into the right channel (now
-|y| 9.0..11.15, 1.2 wall to the holder well); the drill leads get a 40 mm service loop each (the pods come off without cutting)."""
+x 143.5; the BMS 3.4 mm aft; the leg N20 leads leave the back of the holder's slot and the deploy N20 leads go forward under its
+cradle's front wall, both up the lead passage behind the holder (|y| < 1.5) and across into the right channel (|y| 9.0..11.15,
+above the belly hooks: in v36 these leads crossed the belly cover's hook path); the drill leads get a 40 mm service loop each (the
+pods come off without cutting)."""
 import json, math, csv, sys, os
 import numpy as np
 OUT, PK = sys.argv[1], sys.argv[2]; os.makedirs(PK, exist_ok=True)
 P = json.load(open(f"{OUT}/parts.json"))["P"]
 X = {k: np.array(v, float) for k, v in dict(
     xiao=(143.0, 0, 10.0), xiao_5v=(135.0, 5.0, 10.0), drv1=(93.2, 0, 9.5), drv2=(114.7, 0, 9.5), ina=(115.9, 0, 4.0), bno=(131.0, 0, 4.0),
-    mp=(70.7, 0, 10.0), vtx=(61.0, 0, 4.0), vtx_r=(100.0, 0, 4.0), bms_f=(63.5, 10.5, -4.0), bms_r=(103.5, 10.5, -4.0), cam=(20.0, 0, -2.4),
+    mp=(70.7, 0, 10.0), vtx=(61.0, 0, 4.0), vtx_r=(100.0, 0, 4.0), bms_f=(66.9, 10.85, -4.0), bms_r=(106.9, 10.85, -4.0), cam=(20.0, 0, -2.4),
     sprg=(58.8, 4.0, -9.2), plate=(137.0, 4.0, -9.2), mid=(99.2, 0, -0.4), mid_s=(99.2, 9.0, -1.0),
     win_fL=(57.6, 10.3, -5.0), win_fR=(57.6, -10.3, -5.0), win_rL=(138.2, 10.3, -5.0), win_rR=(138.2, -10.3, -5.0),
-    corR_f=(62.0, -10.3, -5.0), corR_r=(136.0, -10.3, -5.0), sockL=(150.2, 3.3, -13.8), sockR=(150.2, -3.3, -12.6), cap=(143.5, 0, -2.0),
+    corR_f=(62.0, -10.3, -5.0), corR_r=(136.0, -10.3, -5.0), sockL=(150.2, 4.9, -13.8), sockR=(150.2, -4.9, -12.6), cap=(143.5, 0, -2.0),
     d1f_R=(67.5, -8.1, 0.8), d1r_R=(133.7, -8.1, 0.8), d1t_L=(143.5, 8.1, 0.8), d1t_R=(143.5, -8.1, 0.8),
     d2f_L=(67.0, 8.7, 8.3), d2f_R=(67.0, -8.7, 8.3), d2m_R=(103.0, -8.7, 8.3), d2r_L=(129.0, 8.7, 8.3), d2r_R=(129.0, -8.7, 8.3),
     edge_fL=(60.0, 7.2, 10.5), edge_fR=(60.0, -7.2, 10.5), over_bh_L=(57.5, 8.5, 4.0), over_bh_R=(57.5, -8.5, 4.0),
-    cradle_R=(50.0, -8.5, -15.5), deploy_tabs=(50.0, 0, -17.5), carrier_slot=(33.0, -9.8, -14.6), leg_tabs=(33.0, 0, -12.5),
-    side_fb_R=(40.0, -10.0, -8.0), hole_L=(59.5, 12.15, 15.0), hole_R=(59.5, -12.15, 15.0), flank_L=(59.5, 16.0, 15.0), flank_R=(59.5, -16.0, 15.0)).items()}
+    chan_R=(41.0, -10.0, -6.0), pass_x=(41.0, 0.0, -10.5), pass_dn=(41.0, 0.0, -17.0), deploy_tabs=(50.0, 0, -17.5), carrier_slot=(37.0, 0.0, -14.6), leg_tabs=(33.0, 0, -12.5),
+    side_fb_R=(40.0, -10.0, -8.0), hole_L=(59.5, 12.15, 12.0), hole_R=(59.5, -12.15, 12.0), flank_L=(59.5, 16.0, 12.0), flank_R=(59.5, -16.0, 12.0)).items()}
 def L(names, extra=0):
     pts = [X[n] for n in names]; d = sum(np.abs(pts[i + 1] - pts[i]).sum() for i in range(len(pts) - 1))
     return int(math.ceil((d * 1.15 + 30 + extra) / 5.0) * 5)
@@ -65,12 +67,12 @@ for pin, to, col, what in (("D0", "DRV#1 AIN1", "purple", "deploy"), ("D1", "DRV
     w("XIAO " + pin, to, col, "28 AWG", ["xiao", "drv1"], what + " (along deck 2's left edge)")
 for pin, to, col in (("D8", "DRV#2 AIN1 (only AIN1: NO bridge to BIN1)", "purple"), ("D9", "DRV#2 AIN2 (only AIN2: NO bridge to BIN2)", "grey")):
     w("XIAO " + pin, to, col, "28 AWG", ["xiao", "drv2"], "drills")
-w("DRV#1 AOUT1", "Deploy N20 + (red)", "red", "26 AWG", ["drv1"] + LOG_F + ["cradle_R", "deploy_tabs"], "over the front bulkhead, down the cradle's right side, in through the notch in its right wall to the end-cap tabs. Direction as v35: key 1 turns the stub COUNTER-clockwise seen from the left (else swap these two)")
-w("DRV#1 AOUT2", "Deploy N20 - (black)", "black", "26 AWG", ["drv1"] + LOG_F + ["cradle_R", "deploy_tabs"], "")
-w("DRV#1 BOUT1", "Leg N20 + (red)", "red", "26 AWG", ["drv1"] + LOG_F + ["side_fb_R", "carrier_slot", "leg_tabs"], "forward beside the deploy cradle, into the carrier's bottom slot to the end-cap tabs (solder before the carrier goes in; leave 40 mm slack)", extra=40)
-w("DRV#1 BOUT2", "Leg N20 - (black)", "black", "26 AWG", ["drv1"] + LOG_F + ["side_fb_R", "carrier_slot", "leg_tabs"], "", extra=40)
+w("DRV#1 AOUT1", "Deploy N20 + (red)", "red", "26 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "pass_dn", "deploy_tabs"], "v37: over the front bulkhead, down the right channel, across and down the lead passage behind the holder, forward under the cradle's front wall to the end-cap tabs (never across the belly hooks)")
+w("DRV#1 AOUT2", "Deploy N20 - (black)", "black", "26 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "pass_dn", "deploy_tabs"], "")
+w("DRV#1 BOUT1", "Leg N20 + (red)", "red", "26 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack)", extra=40)
+w("DRV#1 BOUT2", "Leg N20 - (black)", "black", "26 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "", extra=40)
 pod = 12 + 25 + 40                          # v37: + a 40 mm service loop in each pod (the pod comes off without cutting)
-w("DRV#2 AOUT1", "Drill motor RIGHT + (red)", "red", "26 AWG", ["drv2", "edge_fR", "hole_R", "flank_R"], "deck 2's right edge forward, out the right tight hole (x 59.5, z 15), 25 mm loop into the pod neck (silicone wire)", extra=pod)
+w("DRV#2 AOUT1", "Drill motor RIGHT + (red)", "red", "26 AWG", ["drv2", "edge_fR", "hole_R", "flank_R"], "deck 2's right edge forward, out the right tight hole (x 59.5, z 12), 25 mm loop into the pod neck (silicone wire)", extra=pod)
 w("DRV#2 AOUT2", "Drill motor RIGHT - (black)", "black", "26 AWG", ["drv2", "edge_fR", "hole_R", "flank_R"], "", extra=pod)
 w("DRV#2 AOUT1 (same pad as the RIGHT red)", "Drill motor LEFT - (black)  SWAPPED", "black", "26 AWG", ["drv2", "edge_fL", "hole_L", "flank_L"], "reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)", extra=pod)
 w("DRV#2 AOUT2 (same pad as the RIGHT black)", "Drill motor LEFT + (red)  SWAPPED", "red", "26 AWG", ["drv2", "edge_fL", "hole_L", "flank_L"], "", extra=pod)

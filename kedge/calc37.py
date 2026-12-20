@@ -90,7 +90,7 @@ def main(res):
     F75 = out["v37"]["75N"]["stop_N"]; Rv = np.array(out["v37"]["75N"]["pivot_reaction_on_axle_N"]); Rm = float(np.linalg.norm(Rv))
     S = {}
     # horn root (arm, PPA-CF printed on its side: horn bending in the layer plane): section at r 7.5 (the horn meets the head and neck)
-    b_y, w_root, r_root = 5.55, 7.4, 7.5
+    b_y, w_root, r_root = 18.8 - 13.45, 7.4, 7.5                   # v37 horn band 5.35 (v36 5.55: 0.2 off so the front block skin over its sweep is 1.2)
     Mh = F75 * (c36["lever_eff_mm"] - r_root); sig = 6 * Mh / (b_y * w_root ** 2)
     S["arm horn root bending (in layers)"] = dict(M_Nmm=round(Mh), sigma_MPa=round(sig, 1), SF=round(ALLOW["PPA-CF"][0] / sig, 1))
     p_pk = out["v37"]["75N"]["peak_pressure_MPa"]
@@ -137,7 +137,7 @@ def main(res):
     Fleg = 20.0; arm_ = 4.0
     Mc = Fleg / 2 * arm_; sc_ = Mc / (math.pi * 6.0 ** 3 / 32 * 0.85)
     S["leg coupler, cheek cantilevered from the knuckle wall bore (20 N on the leg, two couplers)"] = dict(M_Nmm=round(Mc), sigma_MPa=round(sc_, 1), SF=round(ALLOW["PPA-CF"][0] / sc_, 0),
-        bore_bearing_MPa=round(Fleg / 2 / (6.0 * 2.3), 2), note="0.85: the D flat at 1.9; the plug only holds it in now (its top would be a feather if it also carried a bearing)")
+        bore_bearing_MPa=round(Fleg / 2 / (6.0 * 2.3), 2), note="0.85: the D flat at 2.23; the plug only holds it in now (its top would be a feather if it also carried a bearing)")
     S["rails, tow tension"] = dict(sigma_MPa=round(T / (2 * 2.0 * 32.0), 2), note="rails 2.0 (1.5 below z -10 and at the board pockets)")
     # landing: 2.5 N m through the deploy worm (both pods), 1.25 a coupler
     Tl = 1250.0
@@ -147,7 +147,7 @@ def main(res):
                                                                                                      note="interlaminar shear allowable taken as 0.6 x 30")
     S["arm D bore at landing (D fit + 0.2: flat 4.5 wide x 12.5)"] = dict(p_MPa=round(Tl / 1.5 / (4.5 * 12.5), 1))
     S["frame deploy cradle at landing (can couple on the tube walls)"] = dict(p_MPa=round(2500.0 / 12.0 / (10.0 * 12.0), 2))
-    S["leg couplers at landing (1.8 N m, two Ø6 with the D flat at 1.9)"] = dict(tau_MPa=round(16 * 900.0 / (math.pi * 6.0 ** 3 * 0.8), 1), note="open item: bench test B2 decides the worms anyway")
+    S["leg couplers at landing (1.8 N m, two Ø6 with the D flat at 2.23)"] = dict(tau_MPa=round(16 * 900.0 / (math.pi * 6.0 ** 3 * 0.88), 1), note="open item: bench test B2 decides the worms anyway")
     R["stresses_75N_and_landing"] = S
     os.makedirs(res, exist_ok=True); json.dump(R, open(os.path.join(res, "calc37.json"), "w"), indent=1)
     return R

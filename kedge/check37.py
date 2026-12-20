@@ -135,6 +135,9 @@ if A.slides:
           ("cell_pad_2_up", ["cell_pad_2"], [n for n in fixed_all if n not in ("cell_pad_2", "cell_2", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, 0, 1), 25.0, (0, -1.0, 0.0)),
           ("leg_carrier", ["leg_carrier", "n20_leg"], [n for n in fixed_all if n not in ("leg_carrier", "n20_leg", "cover_belly")], (0, 0, -1), 40.0),
           ("n20_deploy", ["n20_deploy"], [n for n in fixed_all if n not in ("n20_deploy", "cover_top", "hatch")], (0, 0, 1), 40.0)]
+    for s_, sd in ((1, "L"), (-1, "R")):                          # v37: the leg couplers go in from outside through the plug hole, then the plugs
+        SL.append((f"leg_coupler_{sd}", [f"leg_coupler_{sd}"], [n for n in fixed_all if n not in (f"leg_plug_{sd}",)] + ["righting_leg"], (0, s_, 0), 9.0))
+        SL.append((f"leg_plug_{sd}", [f"leg_plug_{sd}"], [n for n in fixed_all if n not in (f"leg_plug_{sd}", "cap_L", "cap_R")], (0, s_, 0), 6.0))   # before the caps (it clears the skin after 4)
     for s_ in (1, -1):
         cp = "cap_L" if s_ > 0 else "cap_R"
         SL.append((cp, [cp], [n for n in fixed_all if n != cp], (0, s_, 0), 15.0))

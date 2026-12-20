@@ -62,7 +62,9 @@ def ov(a, b):
 OWN = {("deploy_shaft", "n20_deploy"), ("leg_shaft", "n20_leg"), ("inserts", "frame"), ("ballast", "nose"), ("screws", "inserts"), ("screws", "frame"),
        ("drill_leg_L_shaft", "drill_leg_L_auger"), ("drill_leg_R_shaft", "drill_leg_R_auger"),
        ("coupler_L", "deploy_shaft"), ("coupler_R", "deploy_shaft"), ("leg_coupler_L", "leg_shaft"), ("leg_coupler_R", "leg_shaft"),
-       ("deck", "cell_1"), ("deck", "cell_2"), ("frame", "leg_plug_L"), ("frame", "leg_plug_R"), ("leg_carrier", "screws")}   # + v37 press-fit plugs, the holder screw clamps the holder                       # deck 1's ribs press the cell tops (0.1 interference, by design)
+       ("cell_pad_1", "cell_1"), ("cell_pad_2", "cell_2"), ("frame", "leg_plug_L"), ("frame", "leg_plug_R"), ("leg_carrier", "screws"),
+       ("frame", "jst_loop"), ("frame", "jst_charge"), ("frame", "capacitor")}
+# v37: the TPU cell clamps' blades sit 0.45 into the cells by design (the preload; reported under "zones"), the plugs press in, the holder screw clamps   # + v37 press-fit plugs, the holder screw clamps the holder                       # deck 1's ribs press the cell tops (0.1 interference, by design)
 OWN = {tuple(sorted(p)) for p in OWN}
 rep = {"static": {}, "swing": {}, "stops": {}, "slides": {}, "zones": {}, "thin": {}}
 def rec(key, a, b, tag, v, thr=0.05):
@@ -125,7 +127,12 @@ if A.slides:
           ("deck2", ["deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna"],
            [n for n in fixed_all if n not in ("deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna",
                                               "cover_top", "cover_belly", "tail_plate", "hatch")], (1, 0, 0), 110.0),
-          ("tail_plate", ["tail_plate"], [n for n in fixed_all if n != "tail_plate"], (0, 0, -1), 45.0),
+          ("tail_plate", ["tail_plate"], [n for n in fixed_all if n not in ("tail_plate", "tow_line")], (1, 0, 0), 20.0),       # v37 tail cover comes off aft (line untied)
+          # v37 TPU cell clamps go in after the cells, before deck 1: down at 1.0 inboard of their seat, then out into it (2 stages)
+          ("cell_pad_1_out", ["cell_pad_1"], [n for n in fixed_all if n not in ("cell_pad_1", "cell_1", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, 1, 0), 1.0),
+          ("cell_pad_1_up", ["cell_pad_1"], [n for n in fixed_all if n not in ("cell_pad_1", "cell_1", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, 0, 1), 25.0, (0, 1.0, 0.0)),
+          ("cell_pad_2_out", ["cell_pad_2"], [n for n in fixed_all if n not in ("cell_pad_2", "cell_2", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, -1, 0), 1.0),
+          ("cell_pad_2_up", ["cell_pad_2"], [n for n in fixed_all if n not in ("cell_pad_2", "cell_2", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, 0, 1), 25.0, (0, -1.0, 0.0)),
           ("leg_carrier", ["leg_carrier", "n20_leg"], [n for n in fixed_all if n not in ("leg_carrier", "n20_leg", "cover_belly")], (0, 0, -1), 40.0),
           ("n20_deploy", ["n20_deploy"], [n for n in fixed_all if n not in ("n20_deploy", "cover_top", "hatch")], (0, 0, 1), 40.0)]
     for s_ in (1, -1):
@@ -164,6 +171,8 @@ for n in PP:
     if bad.any(): bel[n] = round(float(r[bad].max()), 2)
 rep["zones"]["stop_spring_zone_|y|>25_z<-0.6"] = spr
 rep["zones"]["cradle_belly_rule"] = bel
+# v37: the TPU cell clamps' designed interference with their cells (mm3; the preload: about 0.45 deep along the blade's foot)
+rep["zones"]["cell_clamp_interference_mm3"] = {f"cell_pad_{i}": round(ov(FOLD[f"cell_pad_{i}"], FOLD[f"cell_{i}"]), 2) for i in (1, 2) if f"cell_pad_{i}" in FOLD}
 # thin walls
 if A.thin:
     for n, p in PP.items():

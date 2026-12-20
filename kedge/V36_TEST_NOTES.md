@@ -49,6 +49,46 @@ perfect, so the design needs more tolerance, simpler parts, and parts that are e
 Drill arms on their axle pins, the pods swinging and stopping, the caps on the side lobes, the righting leg and its pins and
 plugs, the reprinted holder and lid. Add the findings below.
 
-## Findings from plate U
+## Findings from plate U (20 Dec 2026)
 
-(none yet)
+13. Harry: "not much to change ig.... as long as motors are held fine in place". Check of each motor:
+    - Drill motors: held. The can's flat sides key it in the arm's tube (it cannot spin), its back end sits at the arm's end wall
+      (1.2 mm room for the terminals, so it can move back up to 1.2 mm), and the drill screwed onto its shaft holds the front.
+    - Front (deploy) motor: sits in its pocket with the gearbox on the pocket walls; only the small lid holds it down, and the lid's
+      tabs are what snapped. Not good enough.
+    - Leg motor: in the loose holder (finding 1). Not good enough.
+
+## Plan for the next version (v37), everything above plus my own additions
+
+Holding things firmly
+- Leg motor holder: snug pocket, one M3 screw into a brass insert so it cannot drop out, the empty space round it filled, a flat
+  face to print on. (1)
+- Front motor: held down by a part that screws on, not by the small tabbed lid. (13, 10)
+- Board trays: more clearance, then held firmly (stop at the front, back cover or one screw at the back); no click that depends on
+  exact sizes. Batteries clamped so they cannot rattle (the ribbed tray only pressed them with about 0.2 N). (2)
+- Nose: a real hold that can be undone: a ridge on the frame that the rubbery TPU nose snaps over; one screw if that is not enough. (7)
+- Drill motors: keep as they are; take out the 1.2 mm play at the back. (13)
+The line
+- Tie the line to the frame itself (a thick bar across the frame's tail end); the back plate becomes a plain cover that comes off
+  easily, with a hole for the line. Base must follow if the line's exit point moves. (6)
+Taking it apart
+- No glue anywhere: pins drive by their flat sides and are kept in by caps and plugs that come off. (5)
+- Few screws, all the same (M3 x 8 into brass inserts), all reachable from outside. (5)
+- Drill motor wires: small plugs at the pods if Harry has them (pods come off without desoldering); otherwise a service loop.
+Printing
+- More clearance on every fit, all set from one place in the generator so every fit can be loosened or tightened at once. (4)
+- A small fit test piece first (each joint at two or three clearances: axle pin, leg pin, cover slide, tray groove, slot, insert
+  hole, nose ridge), so the big parts are printed with fits that are known to work on his printer. (4)
+- Simpler PPA-CF parts, fewer supports, nothing thin that gets handled (tabs 2 mm or more), every part with a flat side to print
+  on. (3, 10, 11, holder orientation)
+- Fix the thin spots left from v36: the two 1.0 mm walls (keel centre line, holder front wall) and the leg plug's thin edge.
+Space, weight, wiring
+- Use the empty space at the front where it holds things; recheck weight and balance. (8)
+- Keep room for the wiring and recheck it with the real wire list. (9)
+Drills
+- Sharp tips with the thread down to the point: done 20 Dec. (12) Watch the sharp tips when the dart is reeled home (the launcher may
+  need a lead-in).
+Launcher (after the dart)
+- Pusher 8 mm aft, line on the centreline, follow any move of the line's tie point, regenerate the dart model in base and recheck.
+Checks before sending
+- Collision sweep, launcher fit, stresses by hand, flight and righting sims sanity-checked; then a PLA test print before PPA-CF.

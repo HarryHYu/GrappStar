@@ -72,16 +72,26 @@ ori = [["Part", "Lies on the bed", "Supports"]]
 txt = {"frame": "belly down on the keel strip (layers flat: the tow and the rail bending run in the layers)",
        "tail_plate": "flat on its inner face, the pusher face up", "deck": "flat", "deck2": "flat",
        "leg_carrier": "upright on its flat bottom (the box and the screw foot share it)", "cover_top": "standing on its tail end, 8 mm brim", "cover_belly": "standing on its tail end, 8 mm brim (135 tall, 1.2 thick)", "hatch": "on its flat underside",
-       "nose": "tip down", "cell_pad_1": "on its flat inner face (TPU)", "cell_pad_2": "on its flat inner face (TPU)", "cap_L": "outer face down", "cap_R": "outer face down", "drill_leg_L": "on the head's outer face", "drill_leg_R": "on the head's outer face",
+       "nose": "tip down", "cell_pad_1": "on its flat inner face (TPU)", "cell_pad_2": "on its flat inner face (TPU)", "cap_L": "outer face down", "cap_R": "outer face down", "drill_leg_L": "on the head's flat inner (horn) face (not on the round shoulder)", "drill_leg_R": "on the head's flat inner (horn) face (not on the round shoulder)",
        "coupler_L": "on its D flat", "coupler_R": "on its D flat", "leg_coupler_L": "on its D flat", "leg_coupler_R": "on its D flat",
        "leg_plug_L": "inner face down", "leg_plug_R": "inner face down", "drill_leg_L_auger": "standing on its base, sharp point up (slow last layers so the point stays sharp)", "drill_leg_R_auger": "standing on its base, sharp point up",
        "righting_leg": "upside down (blade crown on the bed), brim 5 mm"}
+SUP = {"frame": "tree supports, BUILD PLATE ONLY: they go under the belly-cover lips along both rails (1.5 overhang, 4 above the bed), the "
+               "lobes' lower faces, the nose seat's lower edge and the camera tube's underside (in front). Nothing inside: the deck ledges and lips, JST pocket roofs, the holder "
+               "well's roof, the camera tube's roof and the tie bar's underside are short flat ceilings the printer bridges",
+       "tail_plate": "none (the deck tongue pockets' roofs are 1.6 bridges)", "deck": "none", "deck2": "none",
+       "leg_carrier": "none (the screw head's seat and the lead slot are short bridges)", "hatch": "none (the hump's roof bridges 10 mm)",
+       "nose": "tree supports, build plate only (TPU: slow, 100 %)", "cell_pad_1": "none", "cell_pad_2": "none",
+       "cap_L": "none or tree supports, build plate only (the bosses rise from the bed face)", "cap_R": "none or tree supports, build plate only (the bosses rise from the bed face)",
+       "drill_leg_L": "tree supports, build plate only, under the bushing (the round tube that holds the motor)", "drill_leg_R": "tree supports, build plate only, under the bushing (the round tube that holds the motor)",
+       "coupler_L": "none (the round rises from the flat)", "coupler_R": "none (the round rises from the flat)", "leg_coupler_L": "none", "leg_coupler_R": "none",
+       "leg_plug_L": "none", "leg_plug_R": "none", "drill_leg_L_auger": "none (the thread's lower face is 45 deg)", "drill_leg_R_auger": "none (the thread's lower face is 45 deg)",
+       "righting_leg": "tree supports, build plate only, under the ends of the pad arch",
+       "cover_top": "none (prismatic, standing on its tail end)", "cover_belly": "none (prismatic, standing on its tail end)"}
 for n, t in txt.items():
     r = PR["parts"].get(n)
     if r is None: continue
-    s_ = "none" if r["overhang_mm2"] < 25 else ("tree supports where the slicer marks overhangs (%d mm2)" % r["overhang_mm2"])
-    if r.get("trapped_overhang_mm2", 0) > 5: s_ += "; %d mm2 inside a cavity: let the slicer bridge it, no support there" % r["trapped_overhang_mm2"]
-    if n in ("cover_top", "cover_belly"): s_ = "none (prismatic, standing on its tail end)"
+    s_ = SUP.get(n) or ("none" if r["overhang_mm2"] < 25 else "tree supports, build plate only")
     ori.append([n, t, s_])
 E += [tbl(ori, [32, 80, 57], 7.5), PageBreak()]
 E += [p("2. Parts you need besides the prints", H2)]
@@ -106,7 +116,7 @@ sc = [["Where", "Insert", "Screw", "Reach it", "Holds"],
       ["Leg motor holder (1)", "in the front block above the holder's foot, from below (x 23, y 0)", "M3 x 8 cap, up through the foot", "from below, belly cover off", "the holder up in its well"]]
 E += [tbl(sc, [30, 46, 36, 27, 30], 7.4)]
 E += [p("3. Heat-set inserts (before anything else goes into the frame)", H2)]
-E += steps(["The holes are Ø4.0 (or what row C picked) and 6 deep; the insert is 5 long, 1 mm is melt room. Iron with an insert tip at 290 to 300 °C for PPA-CF. Practise on the coupon first.",
+E += steps(["The holes are Ø4.0 (or what row C picked) and 6 deep (the holder's 5.8: it sits under the camera lead hole); the insert is 5 long, the rest is melt room. Iron with an insert tip at 290 to 300 °C for PPA-CF. Practise on the coupon first.",
             "Two inserts go into the lobes (one each side, from the side the pod caps sit on). Two go into the tie bar bosses from the tail end. One goes up into the front block from below, above the holder's foot pocket.",
             "Stand the insert on the hole, put the iron in it, let it sink with light pressure, straight. Stop when it is flush. Hold a flat steel part on it for 10 s while it cools.",
             "Check: an M3 x 8 screw goes in by hand, straight, and the insert does not turn."])
@@ -126,7 +136,7 @@ E += steps(["Battery contacts: solder their leads first (wires 1 to 3). Drop the
             "The line: thread it in through the tail cover's UPPER hole from behind, over the frame's tie bar, round its rounded front, back under it and out of the LOWER hole. Put the tail cover on (its pockets take the two decks' tail tongues), two M3 x 8 countersunk screws. Tie the two ends to each other behind the cover (the knot sits in the launcher pusher's Ø14 hole). The pull goes into the frame's bar; the cover only guides the line.",
             "Righting leg: lay its cheeks in the side pockets of the front block (blade in the top cover's groove), push each Ø6 leg coupler in from outside through the plug hole, through the cheek, onto the stub (D flats lined up: press fits, no glue), then press a leg plug into each hole, flat top up. To take a plug out later: thread an M3 screw into its small hole and pull.",
             "Pods: drill motor into each arm's tube (can flats keyed, back end on the small post), M3 nut in the auger's hex pocket, screw the auger on until its base touches the shoulder, back off a quarter turn. Pull the auger by hand: if the motor slides out of the tube, wrap one turn of tape round the motor can before it goes in. Slide the arm head onto the coupler (D flat) with the pod folded along the flank. Cap on: its two bosses into the lobe's pockets, one M3 x 8 cap screw into the insert.",
-            "Nose: camera in its pocket if fitted, then push the TPU nose straight onto the frame's seat until its bead clicks into the groove. To take it off: pull it straight off by hand."])
+            "Nose: camera in its pocket if fitted, then push the TPU nose straight onto the frame's seat until its bead clicks into the groove. To take it off: pull it straight off by hand. The real nose is open at the top over its last 5 mm (the leg's flute), so it grips less than the coupon's full ring: if it pulls off easily, ask for the next tighter snap."])
 E += [img(OUT + "/review/r07_exploded.png", 120), PageBreak()]
 E += [p("5. Wiring rules (read before you solder)", H2)]
 E += steps(["XIAO 3V3 goes to the DRV8833 SLP / nSLEEP / EEP pad, never VCC or VIN (meter check: the pad must not beep to VM).",

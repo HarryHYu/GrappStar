@@ -188,7 +188,7 @@ if A.thin:
         d = np.full(len(pts), np.nan); d[ri] = np.linalg.norm(loc - pts[ri], axis=1)
         d = d[np.isfinite(d)]
         if len(d): rep["thin"][n] = dict(min=round(float(d.min()), 2), p1=round(float(np.percentile(d, 1)), 2), p5=round(float(np.percentile(d, 5)), 2))
-rep["seconds"] = round(time.time() - t0, 1)
+rep["step_deg"] = A.step; rep["seconds"] = round(time.time() - t0, 1)
 json.dump(rep, open(OUT + "/check37.json", "w"), indent=1)
 print(json.dumps(rep, indent=1))
 bad = rep["static"] or rep["swing"] or not rep["stops_ok"] or any(rep["slides"].values()) or rep["zones"]["stop_spring_zone_|y|>25_z<-0.6"] or rep["zones"]["cradle_belly_rule"]

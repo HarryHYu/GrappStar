@@ -31,6 +31,8 @@ def dart_from_out(out):
     PP = {p["name"]: p for p in J["parts"]}
     ms = []
     for n, p in PP.items():
+        if n == "tow_line":                            # v37: the dart's own model of the tied line: the rope is checked as the rope
+            continue
         z = np.load(os.path.join(out, n + ".npz")); v = np.asarray(z["v"], float); f = np.asarray(z["f"], np.int64)
         q = p
         while True:                                   # folded pose: sum of pos up the parent chain (as launch_dart_v30.json)
@@ -102,6 +104,8 @@ def _posed(out, deploy_deg, leg_deg):
         return M
     out_m = {}
     for n in PP:
+        if n == "tow_line":                            # v37: the dart's own model of the tied line (the rope is checked as the rope below)
+            continue
         z = np.load(os.path.join(out, n + ".npz")); v = np.asarray(z["v"], float); M = T(n)
         out_m[n] = trimesh.Trimesh((np.c_[v, np.ones(len(v))] @ M.T)[:, :3], z["f"], process=False)
     return out_m, PP

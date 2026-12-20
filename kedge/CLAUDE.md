@@ -1,4 +1,4 @@
-# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 17 Dec 2026, current design = v36)
+# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 20 Dec 2026, current design = v37)
 
 Read this whole file first. It is everything known about the project from the cloud session (1-2 Nov 2026).
 Older full handover (v26, bench history, v26 source) is in `HANDOVER_v26_original.md`. Original caliper PDF with
@@ -153,7 +153,48 @@ Jetson /dev/video0. Control: 2.4 GHz WiFi, XIAO softAP.
 
 ---------------------------------------------------------------------------------------------------
 
-## 5. GEOMETRY v36 (generator `kedge_v36.py`, its defaults ARE v36; v35 = `kedge_v35.py` right after the v36 block; v34 = `kedge_v34.py` right after the v35 block; v33 = `kedge_v33.py` and v32c = `kedge_v32.py` after that; v31 = `kedge_v27.py`)
+## 5. GEOMETRY v37 (generator `kedge_v37.py`, its defaults ARE v37; v36 = `kedge_v36.py` right after the v37 block; v35 = `kedge_v35.py` right after the v36 block; v34 = `kedge_v34.py` right after the v35 block; v33 = `kedge_v33.py` and v32c = `kedge_v32.py` after that; v31 = `kedge_v27.py`)
+
+v37 (20 Dec 2026, dart-v1) = v36 rebuilt from Harry's PLA fit test (findings 1 to 13 in V36_TEST_NOTES.md, each with a "-> v37" line).
+Running handover and every decision: kedge/V37_PROGRESS.md; base side: kedge/V37_LAUNCH_INTERFACE.md. Layout unchanged (front-hinged
+pods raked back, sharp drills, one deploy N20 on the two-sided axle with hard stops, righting leg, PPA-CF frame, PETG covers, TPU nose,
+160 long). Everything prints at 100 % infill (PLA too); mass and CG use that.
+FITS: one table FIT in the generator (slide 0.30 a side, run 0.40, key 0.20, press 0.05, pocket 0.30, box 0.20, stop 0.15, snap 0.45;
+KOV_FIT='{"run": 0.5}' changes one). Fit coupon (coupon37.py: plate 0 in PLA, about 1 h, plus three TPU rings) tries each at three
+sizes: the run sheet's step 0.
+HOLDS: leg N20 holder snug in a filled front block, one M3 x 8 up through its front foot into an insert, flat print bottom. Deploy N20:
+no screwed part fits (no frame within reach of an insert); its shaft is pressed in both couplers, the lid's hump 0.05 over the worm
+box, lid tongues 2.05 x 1.6 printed flat. Decks: deck 2 on 1.2 ledges under 1.2 lips with a wedge seat at the front (slot 1.6 -> 1.1
+over 6 mm), deck 1 under rail lips with its front tongue in the bulkhead slot; both decks' tail tongues sit in pockets in the tail
+cover. Cells: two TPU clamps (cell_pad_1/2, blade 1.8 x 20, about 7 N each) in seats on the rails under deck 1. Nose: a TPU bead
+snaps into a 0.45 groove round the frame's seat at x 18.9. Drill motors: a Ø2 post on the arm's end wall takes out the 1.2 back play.
+LINE: tied round a 6.5 x 4.5 frame tie bar (x 149.5 to 156, z -5.5 to -1.0, front r 2) through two Ø2.6 holes in the tail cover
+(y 1.5, z -0.4 and -6.1), knot behind the cover in the pusher hole; tail cover = plain 4 mm plate, two M3 x 8 countersunk at y +-9,
+z -3.4. Tow line z -3.25, y 1.5.
+TAKING APART: no glue anywhere; 5 screws (holder 1, caps 2, tail cover 2), 5 inserts, all M3 x 8 into M3 x 4 x 5 (holes Ø4.0 x 6).
+WIRING: a lead passage takes both worm motor leads up behind the holder and over the belly cover's hooks (in v36 they ran beside the
+hooks and would have been pinched); deck 2 wire windows; drill leads at z 12 with 40 mm service loops. JST headers press into
+pockets on the tail bay floor (1.2 to the hook channels).
+FOUND AND FIXED (also in v36): the far-rest flute cut the frame's nose seat open at the top (x 15 to 20), so the nose's inside round the
+camera was open to the outside with the leg folded: the seat is now solid under the flute.
+THIN SPOTS: keel 1.2, holder walls 1.2, leg plug Ø6.4 D disc (flat at z 16.78, 1.2), horn band 5.35; the new wall check (walls37.py,
+ball opening D 1.2) and sharp-edge scan (edges37.py: corners of the folded dart's outer shape, joint lines excluded) drove the rest.
+KNOWN GAP (for v38): nothing positively holds a drill unit (motor + auger) against being pulled OUT along its axis; can friction only.
+Run sheet: pull test on each auger, a turn of tape round the can if it slides. A keeper needs a re-laid pod.
+Results (out37, 20 Dec): check37 CLEAN at 1 deg (static, pods and leg, hard stops deploy +2.5 deg 40.6 mm3 / fold -3 deg 9.2 / leg rest
++2 deg 98.1 / leg fold -2 deg 598, every assembly slide incl. the cell clamps, couplers and plugs, stop-spring zone, cradle belly rule);
+mass 252.5 g at 100 % (printed 119.5: PPA-CF 75.7, PETG 15.8, TPU 5.7, PLA 22.3), CG folded x 82.6, z +1.0; walls: every PPA-CF part
+0 except the frame 2.4 mm3 in slivers <= 0.34; knife edges frame 4.8 mm, nose 8.8 (TPU), 90 deg outer corners left (frame 455 mm);
+calc37 at 75 N: stop 199 N a pod (6.1 MPa), horn root SF 2.8, tie bar 13.2 MPa (SF 6), holder screw 19 N; ALL STEP VALID; wire room
+OK (3.57); launcher_fit (D51, DART_DX -8) FITS, no dart overlap, the v36 rope / yoke overlap gone; flight (D51) nose first in every
+case, worst AoA 18.9 / 30.1 deg at 1.5 / 0.25 N line drag, range at 34 deg 5.2 / 8.0 m; righting/tow sim: loam 80/80, sand 20/20, poses
+30/30, paths 40/40, deploy worm 0.00 N m. Pack: pack_v37 (fit coupon plates 0 and 0b first, then A to E: 119.4 g, about 10.3 h; PLA
+fit-test plates T and U), KEDGE_v37_run_sheet.pdf (coupon step 0, screws and inserts table); dist_v37; viewer data pub37.
+Open: the drill unit pull-out (above), the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has
+no screwed hold-down.
+Tools: kedge_v37.py, check37.py, calc37.py, mass37.py, flight37.py, steps37.py, walls37.py, edges37.py, wires37.py, wireroom37.py,
+coupon37.py, pack37.py, pack37_fit.py (PLA fit plates T, U), stepcheck37.py, audit37.py, runsheet37.py, review37.js + views37.json,
+run_all37.sh, make_dist37.sh, sim_righting/v37_check/run37_shared.mjs + summarize37.py.
 
 v36 (15 to 17 Dec 2026, dart-v1) = a new BUILD for the v35 layout (pods hinged at the front, pivot x 50, z 9.5, tips raked back; Harry:
 keep the layout, the tow goes into the stops and the axle, never into the deploy N20). Running handover: kedge/V36_PROGRESS.md; base side:
@@ -380,6 +421,9 @@ Rules learned (do not regress):
 - OCC fillets: fillet a sub-solid before the boolean that makes awkward edges (arm head before the shoulder union); skirt features into
   the skin through a local patch (skirt()); one skirt per feature group (saddle + ear together failed with the blocks); fillet only the long
   lip edges of a groove; chamfer (not fillet) edges that sit on the print bed.
+- A sweep cut through a skin (the leg flute, a bore) can open an inside cavity to the outside: v36/v37's flute opened the nose round
+  the camera. edges37.py with EDGES_DUMP=file saves the air a 4 mm ball reaches from outside; look at slices of it.
+- Check every part's print pose for real bed contact (pack37 bed_contact_mm2): v36 stood the drill arms on a round shoulder (2 mm2).
 
 ---------------------------------------------------------------------------------------------------
 
@@ -422,6 +466,7 @@ Pipeline (run from this folder; `.venv/bin/python` has build123d, trimesh, manif
 - `review.js OUT` + `montage.py` : close-up renders to OUT/review; `pubshots.js PUBDIR OUTDIR` : shots of the published viewer page.
 - `viewer.html` : three.js viewer (pose sliders, explode, section cut, audit panel, Play deployment animation).
 Outputs:
+- `out37/ pack_v37/ dist_v37/ pub37/` : v37 (`./run_all37.sh` = generate, check37 at 1 deg with slides, mass, stresses, belly steps, walls, edges, STEP check, wire list + wire room, launcher fit with DART_DX -8, flight, righting / tow sim, coupon + pack + PLA fit plates, audit, run sheet, viewer data, sheet + sections, review renders, about 50 min; `./make_dist37.sh`; tools listed in the v37 block of section 5).
 - `out36/ pack_v36/ dist_v36/ pub36/` : v36 (`./run_all36.sh` = generate, check36 at 1 deg, mass, stresses, belly steps, walls, STEP check, wire list + wire room, launcher fit with DART_DX -8, flight, righting / tow sim, pack, audit, run sheet, viewer data, sheet + sections, review renders; `./make_dist36.sh`; tools listed in the v36 block of section 5).
 - `out35/ pack_v35/ dist_v35/ pub35/` : v35 (`GEN=kedge_v35.py ./run_all.sh out35 v35 1 1`, `GEN=kedge_v35.py ./make_dist.sh v35`; close-ups `node review34.js out35`; v35 tools: runsheet35.py, report35.py (runsheet.py / report.py dispatch on P.POD_DIR 1), wires34.py (v35 routes when P.POD_DIR 1), flight35.py (-> phys35/flight35.json), sim_righting/v35_check/ (run35_shared.mjs, summarize35.py, v35_righting_tow.json). out35/READY = the CAD is final (the Blender pipeline waits on it).
 - `out34/ pack_v34/ dist_v34/ pub34/` : v34 (`GEN=kedge_v34.py ./run_all.sh out34 v34 1 1`, `GEN=kedge_v34.py ./make_dist.sh v34`; close-ups `node review34.js out34 [views.json]`; v34 tools: wires34.py, runsheet34.py, report34.py, ovl.py (overlap locator), qrender.py).

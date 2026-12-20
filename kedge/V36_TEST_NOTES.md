@@ -15,34 +15,46 @@ perfect, so the design needs more tolerance, simpler parts, and parts that are e
    Its inside also printed badly ("the inside is just cooked"), because it printed standing on its curved bottom. The print
    orientation is already fixed in the pack (19 Dec: it lies on its flat side), but the holder itself needs a redesign:
    a snug, positive location and its own hold in the front block, using the empty space there.
+    -> v37: the front block is filled solid round a snug well (0.3 a side, chamfered lead-in 0.8). The holder has one M3 x 8 screw up through its front foot into an insert in the front block, so it cannot drop out even with the belly cover off. Walls 1.2 (v36 front wall 1.0, floor 0.6 under the can gone). Prints upright on its flat bottom, nothing to support inside.
 2. Board trays (the ribbed bottom one and the flat top one). "rather unstable especially the bottom one that clicks".
    They need firm location that still works with imperfect prints (more clearance plus a positive stop or clamp, not a
    snap that depends on exact sizes).
+    -> v37: no click any more. Deck 2 rides on ledges with lips over it (0.3 a side) and jams in a wedge seat at the front (the slot narrows from 1.6 to 1.1 over 6 mm, so it holds whatever its printed thickness). Deck 1 runs under lips on the rails with its front tongue in the bulkhead slot. Both decks' tail tongues sit in pockets in the tail cover, so the cover keeps them in. Cells: a printed TPU clamp beside each cell presses it into its saddle with about 7 N (the v36 ribs about 0.2 N).
 3. The frame (the biggest part) is meant to be PPA-CF. "with pla we already can't ensure quality so with ppacf it'll only
    be worse". Simplify the PPA-CF parts: fewer small features, bigger tolerances, and only put in PPA-CF what needs it.
+    -> v37: the frame lost the tail T-slots, the JST bracket and lip, the deck grooves; the leg plugs are plain discs; every PPA-CF part has a flat face on the bed (orientation table in the pack). The frame stays one part: it carries every load.
 4. Fits and joints in general. "our intricate parts are barely fitting so u may need to redesign the joints and stuff a bit
    more tolerance". More clearance on every slide, slot and tongue.
+    -> v37: one fit table in the generator (slide 0.30 a side, run 0.40, key 0.20, pocket 0.30, snap 0.45, ...); every joint takes its clearance from it. A fit coupon (plate 0, PLA, about 1 h) tries each fit at three sizes before the big parts are printed: step 0 of the run sheet.
 5. Taking it apart. "these joints should be much easier to take apart", "shit will break and the last thing we want is not
    even being able to get in". Every joint must come apart easily for repairs.
+    -> v37: no glue. Tail cover 2 screws, holder 1, caps 1 each (5 screws, all M3 x 8, all from outside); decks slide out, cell clamps lift out, lid slides back, nose pulls off, leg plugs pull out with an M3 screw in their 2.5 mm hole; the pins drive by their flats and are kept in by the caps and plugs.
 6. Back plate and the rope. "this is taking literally all the force like i don't like how it's just a cap... the rope should
    be more attached to the body". It is also hard to get in. The line should tie to the frame itself; the back plate should
    become an easy cover. (The other option, making it truly one with the body and strong, he accepts only if it really
    fits and is strong; it does not now.)
+    -> v37: the line now ties round a 6.5 x 4.5 bar that is part of the frame (across the tail bay, between the rails). The back plate is a plain 4 mm cover with two line holes and 2 screws; it carries no tow. Bar at 75 N: 13 MPa (safety factor 6). The line's exit moved (V37_LAUNCH_INTERFACE.md).
 7. Nose. "how does the nose even stay there like yeah it fits but how is it joined". Nothing holds it: it sits on a cone with
    0.12 mm clearance and no lock. It needs a real hold that can still be undone.
+    -> v37: a bead inside the TPU nose snaps into a 0.45 deep groove round the frame's nose seat; it comes off with a firm pull. Coupon row F tests the snap on his printer first (three groove sizes).
 8. Use the empty space. "there's a lot of empty space that could be used", mainly at the front. Make parts more solid where it
    helps, while keeping weight down and the balance right. (Infill can differ per part, and Bambu Studio can make chosen areas
    denser with modifiers, so local solid areas are possible.)
+    -> v37: filled: the lower front block, the space between the leg's knuckle and the deploy cradle up to the lid, a chin block in the nose seat. Everything at 100 % infill: 252.5 g, centre of mass folded x 82.6 (v36 83.5), z 1.0. Also found: the leg's flute cut the nose seat open at the top, so the inside of the nose was open to dirt (v36 too); the seat is solid under the flute now.
 9. Leave room for the wiring.
+    -> v37: wire room rechecked with all 48 wires. Found and fixed: in v36 both worm motor leads ran down beside the belly cover's hooks, which would pinch them as the cover slides on. v37 has a passage up behind the holder and across into a channel above the hooks. Deck 2 has wire windows; drill leads get a 40 mm service loop.
 10. Small parts snap. "some parts in this design are just too small as well man and they snap when removing supports" (the
     lid's tabs snapped). Nothing tiny that gets handled; design to print with few or no supports.
+    -> v37: no handled tab under 2 mm (the lid's front tongues are 2.05 x 1.6 and the lid prints flat with no supports); a wall check per part (1.2 general) and a sharp-edge check were added to the pipeline. The drill arms now print on the head's flat face (v36 stood them on the round shoulder with the head on supports) and the leg motor holder on a flat bottom.
 11. Reduce the complexity of the parts printed in PPA-CF in general.
+    -> v37: as 3, and the v36 thin spots are fixed: keel 1.2 (was 1.0), holder front wall 1.2 (was 1.0), leg plug a plain D disc 1.2 thick at its thinnest (no feather edge).
 
 ## Changed now anyway (Harry asked for it straight away, 20 Dec 2026)
 
 12. Drill tips: "why tf is it that round and why does the screw's thread start so high up... make it sharp mate like our main problem
     is entering the dirt in the first place. once we can get the tip in slightly the drill will pull us in". Done: sharp Ø0.6 point and
     the thread runs down the point to 1.2 mm from the tip (only the drill augers changed). Details in V36_PROGRESS.md (20 Dec).
+    -> v37: kept: the same sharp augers.
 
 ## Still to test (plate U)
 
@@ -57,6 +69,7 @@ plugs, the reprinted holder and lid. Add the findings below.
     - Front (deploy) motor: sits in its pocket with the gearbox on the pocket walls; only the small lid holds it down, and the lid's
       tabs are what snapped. Not good enough.
     - Leg motor: in the loose holder (finding 1). Not good enough.
+    -> v37: drill motors: a 2 mm post on the arm's end wall takes out the 1.2 mm play (the terminals stay free beside it). Front motor: a screwed part does not fit (no frame within reach for an insert, the leg and rails are in the way); it is held by its shaft pressed into both couplers, the lid's hump now 0.05 over the gearbox, and the lid has two 2 mm tongues printed flat. Leg motor: see 1. Found: nothing positively holds a drill unit against being pulled outward along its axis (the can only sits in the tube by friction). Run sheet: pull test on each auger, tape round the can if it slides. Proper fix needs a re-laid pod (v38).
 
 ## Plan for the next version (v37), everything above plus my own additions
 

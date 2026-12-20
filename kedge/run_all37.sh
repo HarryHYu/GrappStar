@@ -20,6 +20,7 @@ mkdir -p phys37; timeout 3600 $PY flight37.py > phys37/flight37.log 2>&1; cut -c
 rm -rf pack_v37/*.stl pack_v37/*.3mf pack_v37/coupon; $PY coupon37.py out37 pack_v37/coupon; $PY pack37.py out37 pack_v37
 $PY pack37_fit.py pack_v37 T > /dev/null; $PY pack37_fit.py pack_v37 U > /dev/null
 $PY audit37.py out37; $PY runsheet37.py out37 pack_v37; ./mkpub.sh out37 pub37 > /dev/null
-timeout 900 node shots.js out37 > /dev/null && $PY sheet.py out37 && rm -f out37/_c*.png out37/_s*.png out37/_shots.json
+timeout 900 node shots.js out37 > /dev/null
+$PY sheet.py out37; rm -f out37/_c*.png out37/_s*.png out37/_shots.json
 timeout 1800 node review37.js out37 views37.json
 echo "v37 pipeline done"

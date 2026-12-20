@@ -17,7 +17,7 @@ J = json.load(open(f"{OUT}/parts.json")); M = json.load(open(f"{OUT}/mass_props.
 X, Y = [1, 0, 0], [0, 1, 0]
 ORI = {"frame": None, "tail_plate": RM(-math.pi / 2, Y), "leg_carrier": None, "deck": None, "deck2": None, "hatch": None,
        "cover_top": RM(math.pi / 2, Y), "cover_belly": RM(math.pi / 2, Y), "nose": RM(-math.pi / 2, Y),
-       "cap_L": RM(-math.pi / 2, X), "cap_R": RM(math.pi / 2, X), "drill_leg_L": RM(-math.pi / 2, X), "drill_leg_R": RM(math.pi / 2, X),
+       "cap_L": RM(-math.pi / 2, X), "cap_R": RM(math.pi / 2, X), "drill_leg_L": RM(math.pi / 2, X), "drill_leg_R": RM(-math.pi / 2, X),
        "drill_leg_L_auger": RM(-math.pi / 2, Y), "drill_leg_R_auger": RM(-math.pi / 2, Y), "coupler_L": RM(math.pi, X), "coupler_R": RM(math.pi, X),
        "leg_coupler_L": RM(math.pi, X), "leg_coupler_R": RM(math.pi, X), "leg_plug_L": RM(math.pi / 2, X), "leg_plug_R": RM(-math.pi / 2, X),
        "righting_leg": RM(math.pi, X), "cell_pad_1": RM(-math.pi / 2, X), "cell_pad_2": RM(math.pi / 2, X)}

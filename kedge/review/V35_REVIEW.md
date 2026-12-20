@@ -181,7 +181,7 @@ saws printed edges. A failure loses the dart in the field.
 
 | Fix | Parts | Mass | Reprint | Risk | Effort |
 |---|---|---|---|---|---|
-| 6a. Blunt auger ends: replace the 14 mm point (D_TIP_R 0.3) by a short dome r 2.5 to 3 | none | -0.1 g | 2 augers (8 g each) | about 2 mm less depth; check the spine stays 0.8 mm inside | S |
+| 6a. Blunt auger ends: replace the 14 mm point (D_TIP_R 0.3) by a short dome r 2.5 to 3 (done in v36, then OVERRULED by Harry 20 Dec 2026: sharp point again, thread to the tip, because getting into the dirt matters more; watch for snagging on retrieve) | none | -0.1 g | 2 augers (8 g each) | about 2 mm less depth; check the spine stays 0.8 mm inside | S |
 | 6b. Lower tail edge r 2.5 to r 6 on hull_bottom only (the pusher contacts only |y| up to 11, launch.py pusher; the leg pad on the top half keeps r 2.5) so the tail climbs the roller and the 2 mm cradle lead-in | none | -0.2 g | hull_bottom (with 5a) | launcher_fit to re-run | S |
 | 6c. Firmware (base and dart): stop the reel about 0.5 m out, let the dart right itself with the pods (it already can), then approach | none | 0 | none | needs line length on the base (`set line_m`) | S to M |
 | 6d. Hoods over the auger points (open below for the deploy) on hull_top | none | +2 to 3 g | hull_top | launcher_fit and pod swing audit | M; only if 6a is not enough |

@@ -38,6 +38,12 @@ perfect, so the design needs more tolerance, simpler parts, and parts that are e
     lid's tabs snapped). Nothing tiny that gets handled; design to print with few or no supports.
 11. Reduce the complexity of the parts printed in PPA-CF in general.
 
+## Changed now anyway (Harry asked for it straight away, 20 Dec 2026)
+
+12. Drill tips: "why tf is it that round and why does the screw's thread start so high up... make it sharp mate like our main problem
+    is entering the dirt in the first place. once we can get the tip in slightly the drill will pull us in". Done: sharp Ø0.6 point and
+    the thread runs down the point to 1.2 mm from the tip (only the drill augers changed). Details in V36_PROGRESS.md (20 Dec).
+
 ## Still to test (plate U)
 
 Drill arms on their axle pins, the pods swinging and stopping, the caps on the side lobes, the righting leg and its pins and

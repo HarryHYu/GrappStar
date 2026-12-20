@@ -56,7 +56,7 @@
  "drill_leg_L_auger": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 6.764,
+  "volume_cm3": 6.963,
   "stl_diff_pct": 0.0
  },
  "drill_leg_R": {
@@ -68,7 +68,7 @@
  "drill_leg_R_auger": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 6.764,
+  "volume_cm3": 6.963,
   "stl_diff_pct": 0.0
  },
  "frame": {

@@ -12,8 +12,8 @@
  "kick_steps": 180,
  "deploy_steps": 48,
  "auger_depth_mm": {
-  "drill_leg_L_auger": 44.0,
-  "drill_leg_R_auger": 44.0
+  "drill_leg_L_auger": 43.5,
+  "drill_leg_R_auger": 43.5
  },
  "pod_clear_mm": {
   "drill_leg_L": 6.03,
@@ -29,13 +29,13 @@
   32.4,
   21.9
  ],
- "printed_cm3": 90.51,
- "printed_g_solid_PLA": 110.2,
+ "printed_cm3": 90.91,
+ "printed_g_solid_PLA": 110.7,
  "printed_g_by_material": {
   "PPA-CF": 67.5,
   "PETG": 15.8,
   "TPU": 5.0,
-  "PLA": 21.8
+  "PLA": 22.3
  },
  "hard_stops_mm3": {
   "deploy_at": 0.0,
@@ -76,11 +76,11 @@
   "stop_spring_zone_|y|>25_z<-0.6": {},
   "cradle_belly_rule": {}
  },
- "mass_g": 242.9,
+ "mass_g": 243.4,
  "cg_folded_mm": [
-  83.51,
+  83.6,
   0.03,
-  1.07
+  1.09
  ],
  "note": "v36: check36.py (exact meshes: static, pods and leg at 1 deg, hard stops, insertion slides, launcher zones); printed_g_solid_PLA holds the printed mass (PPA-CF / PETG / TPU solid, PLA house rule)"
 }

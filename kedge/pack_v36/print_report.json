@@ -266,17 +266,17 @@
   },
   "drill_leg_L_auger": {
    "material": "PLA",
-   "grams": 8.4,
-   "volume_cm3": 6.76,
+   "grams": 8.6,
+   "volume_cm3": 6.96,
    "size_mm": [
     18.7,
     18.7,
     92.6
    ],
-   "est_hours": 0.75,
+   "est_hours": 0.76,
    "overhang_mm2": 24.0,
    "supports": "none",
-   "orient": "standing on its base (dome up), brim 5 mm",
+   "orient": "standing on its base (point up), brim 5 mm",
    "brim_mm": 5
   },
   "drill_leg_R": {
@@ -296,17 +296,17 @@
   },
   "drill_leg_R_auger": {
    "material": "PLA",
-   "grams": 8.4,
-   "volume_cm3": 6.76,
+   "grams": 8.6,
+   "volume_cm3": 6.96,
    "size_mm": [
     18.7,
     18.7,
     92.6
    ],
-   "est_hours": 0.75,
+   "est_hours": 0.76,
    "overhang_mm2": 24.0,
    "supports": "none",
-   "orient": "standing on its base (dome up), brim 5 mm",
+   "orient": "standing on its base (point up), brim 5 mm",
    "brim_mm": 5
   },
   "coupler_L": {
@@ -399,13 +399,13 @@
     "drill_leg_R_auger",
     "righting_leg"
    ],
-   "grams": 21.8,
+   "grams": 22.2,
    "est_hours": 1.7,
    "infill": "4 walls, 40 % gyroid"
   }
  },
  "totals": {
-  "grams": 110.1,
+  "grams": 110.5,
   "est_hours": 9.8
  }
 }

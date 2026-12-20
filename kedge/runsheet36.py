@@ -59,7 +59,7 @@ txt = {"frame": "belly down on the keel strip (layers flat: the tow and the rail
        "leg_carrier": "on its flat side (one long wall on the bed, the two small tongues lie flat): standing on its curved bottom it only touches the bed on a strip and topples", "cover_top": "standing on its tail end, 8 mm brim (tall and thin: no supports needed this way)", "cover_belly": "standing on its tail end, 8 mm brim (135 tall, 1.2 thick)", "hatch": "crown up",
        "nose": "tip down", "cap_L": "outer face down", "cap_R": "outer face down", "drill_leg_L": "on the head's outer face", "drill_leg_R": "on the head's outer face",
        "coupler_L": "on its D flat", "coupler_R": "on its D flat", "leg_coupler_L": "on its D flat", "leg_coupler_R": "on its D flat",
-       "leg_plug_L": "outer face up", "leg_plug_R": "outer face up", "drill_leg_L_auger": "standing on its base", "drill_leg_R_auger": "standing on its base",
+       "leg_plug_L": "outer face up", "leg_plug_R": "outer face up", "drill_leg_L_auger": "standing on its base, sharp point up (print the last layers slowly so the point stays sharp)", "drill_leg_R_auger": "standing on its base, sharp point up (print the last layers slowly so the point stays sharp)",
        "righting_leg": "upside down (blade crown on the bed), brim 5 mm"}
 sup = {"frame": "tree supports under the front block's lower sides, the tail blocks and the lobes; none inside", "deck": "none", "deck2": "none", "nose": "none",
        "drill_leg_L_auger": "none, brim 5 mm", "drill_leg_R_auger": "none, brim 5 mm", "coupler_L": "none", "coupler_R": "none", "leg_coupler_L": "none", "leg_coupler_R": "none"}

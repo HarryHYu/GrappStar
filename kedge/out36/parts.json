@@ -87,8 +87,10 @@
   "D_CORE0": 9.6,
   "D_CORE1": 6.0,
   "D_TAPER": 14.0,
-  "D_TAPER_F": 22.0,
-  "D_TIP_R": 2.6,
+  "D_TAPER_F": 14.0,
+  "D_TIP_R": 0.3,
+  "D_TIP_FLIGHT_H": 1.2,
+  "D_FLIGHT_GAP": 1.2,
   "D_LOAD_DEG": 45.0,
   "D_LEAD_DEG": 30.0,
   "D_LAND": 0.6,
@@ -201,7 +203,7 @@
   "SHAFT_END": 91.5,
   "D_HOLD": [
    45.47,
-   79.33
+   87.33
   ],
   "LOBE_SKIRT_R": 2.0,
   "LAY": {
@@ -920,16 +922,16 @@
     0,
     0
    ],
-   "note": "Tapered drill auger, left-hand (v35 flights and spine), BLUNT end: the core tapers to \u00d85.2 and ends in a dome r 2.6 (no point to snag when reeled home tail first)",
+   "note": "Tapered drill auger, left-hand (v35 flights and spine), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in)",
    "parent": "drill_leg_L",
    "printable": true,
-   "orient": "standing on its base (dome up), brim 5 mm",
+   "orient": "standing on its base (point up), brim 5 mm",
    "dims": [
     92.6,
     18.7,
     18.7
    ],
-   "volume_cm3": 6.76,
+   "volume_cm3": 6.96,
    "watertight": true,
    "nsolids": 1,
    "material": "PLA",
@@ -1076,16 +1078,16 @@
     0,
     0
    ],
-   "note": "Tapered drill auger, right-hand (v35 flights and spine), BLUNT end: the core tapers to \u00d85.2 and ends in a dome r 2.6 (no point to snag when reeled home tail first)",
+   "note": "Tapered drill auger, right-hand (v35 flights and spine), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in)",
    "parent": "drill_leg_R",
    "printable": true,
-   "orient": "standing on its base (dome up), brim 5 mm",
+   "orient": "standing on its base (point up), brim 5 mm",
    "dims": [
     92.6,
     18.7,
     18.7
    ],
-   "volume_cm3": 6.76,
+   "volume_cm3": 6.96,
    "watertight": true,
    "nsolids": 1,
    "material": "PLA",

@@ -47,7 +47,7 @@ P = dict(
     # drill motor  M: gearbox 11.95, 24.27 face to back, shaft 2.84 x 56.03
     MOTOR_W=12.0, MOTOR_H=10.0, MOTOR_L=24.27, DSHAFT_L=56.03, DSHAFT_D=2.84,
     SLEEVE_BORE=16.3, SLEEVE_WALL=1.2, MOTOR_GB_L=9.0,
-    FLIGHT_D=16.0, D_PITCH=12.0, D_CORE0=9.6, D_CORE1=6.0, D_TAPER=14.0, D_TAPER_F=22.0, D_TIP_R=2.6,   # v36: blunt dome r 2.6
+    FLIGHT_D=16.0, D_PITCH=12.0, D_CORE0=9.6, D_CORE1=6.0, D_TAPER=14.0, D_TAPER_F=14.0, D_TIP_R=0.3, D_TIP_FLIGHT_H=1.2, D_FLIGHT_GAP=1.2,   # 20 Dec 2026 (Harry): SHARP point (Ø0.6); the full thread now runs down to where the point starts (D_TAPER_F 22 -> 14) and on down the point to 1.2 from the tip, 1.2 high there: getting the tip into the dirt is the hard part, once the first turn bites the screw pulls the pod in (replaces the v36 blunt dome r 2.6)
     D_LOAD_DEG=45.0, D_LEAD_DEG=30.0, D_LAND=0.6, D_SPINE_BORE=2.6, D_SPINE_WALL=0.8, D_NECK=9.0,
     NUT_AF=5.5, NUT_T=2.4, DTERM=1.2,
     # body
@@ -1201,23 +1201,27 @@ for nm, s in (("leg_plug_L", 1), ("leg_plug_R", -1)):
 
 # ================================================================== DRILL ARMS + AUGERS
 def taper_auger(lefthand):
+    """20 Dec 2026, Harry: "make it sharp mate, our main problem is entering the dirt in the first place. once we can get the tip in
+    slightly the drill will pull us in". So the end is a SHARP cone again (Ø6 at XT0 to a Ø0.6 point over 14 mm, as v35: the spine bore
+    keeps its 0.8 wall at SPINE_END) and the buttress thread no longer stops 6 mm short of a round dome: it runs on down the point to
+    D_FLIGHT_GAP from the tip, its height above the core falling from full at XC0 to D_TIP_FLIGHT_H at the end, so the first turn bites
+    as soon as the point is in. Same length (TIP), same full flight, hub, neck, spine and nut: nothing else changes."""
     hr, rc0, rc1 = HUB_D / 2, P["D_CORE0"] / 2, P["D_CORE1"] / 2
     rd = P["D_TIP_R"]
     neck = lambda z: rc0 + (hr - rc0) * (1 + math.cos(math.pi * (z - XE0) / (XR - XE0))) / 2
-    zd = TIP - rd                                            # dome centre: the core tapers Ø6 -> Ø5.2 and ends in a hemisphere r 2.6
-    prof = [(0.0, S0), (hr - 0.4, S0), (hr, S0 + 0.4)] + [(neck(z_), z_) for z_ in np.linspace(XE0, XR, 25)] + [(rc1, XT0), (rd, zd)]
-    prof = round_poly(prof, {len(prof) - 2: 25.0})
-    prof += [(rd * math.cos(a), zd + rd * math.sin(a)) for a in np.linspace(0, math.pi / 2, 12)[1:]] + [(0.0, TIP)]
-    body = revolve(prof)
+    prof = [(0.0, S0), (hr - 0.4, S0), (hr, S0 + 0.4)] + [(neck(z_), z_) for z_ in np.linspace(XE0, XR, 25)] + [(rc1, XT0), (rd, TIP), (0.0, TIP)]
+    body = revolve(round_poly(prof, {len(prof) - 3: 25.0}))
     def r_body(z):
         if z <= XE0: return hr
         if z <= XR: return neck(z)
         if z <= XT0: return rc0 + (rc1 - rc0) * (z - XR) / (XT0 - XR)
-        if z <= zd: return rc1 + (rd - rc1) * (z - XT0) / (zd - XT0)
-        return math.sqrt(max(rd * rd - (z - zd) ** 2, 0.04))
+        return max(rc1 + (rd - rc1) * (z - XT0) / (TIP - XT0), 0.2)
     rf = P["FLIGHT_D"] / 2
-    zf1 = TIP - 6.0
-    r_out = lambda z: rf if z <= XC0 else rf + (rd + 0.9 - rf) * min(1.0, (z - XC0) / (zf1 - XC0))
+    zf1 = TIP - P["D_FLIGHT_GAP"]
+    h0 = rf - r_body(XC0)
+    def r_out(z):                                            # full crest to XC0, then the height over the core falls to D_TIP_FLIGHT_H at zf1
+        if z <= XC0: return rf
+        return r_body(z) + h0 + (P["D_TIP_FLIGHT_H"] - h0) * min(1.0, (z - XC0) / (zf1 - XC0))
     z0 = XE0 + (XR - XE0) * math.acos(2 * (rf - 0.5 - rc0) / (hr - rc0) - 1) / math.pi + P["D_LAND"]
     fl = buttress_flight(z0, zf1, P["D_PITCH"], r_body, r_out, P["D_LOAD_DEG"], P["D_LEAD_DEG"], P["D_LAND"], lefthand=lefthand)
     cav = revolve([(0.0, S0 - 1.0), (R_BORE, S0 - 1.0), (R_BORE, X_ROOF0), (P["D_SPINE_BORE"] / 2, X_ROOF0 + R_BORE - P["D_SPINE_BORE"] / 2),
@@ -1237,8 +1241,8 @@ def drill(prefix, side, color):
     want_right = side < 0
     au = taper_auger(lefthand=not want_right)
     add(prefix + "_auger", au, "legs", "#b23a48", parent=prefix, material="PLA", print_dir="x", explode=(0, 0, 0),
-        orient="standing on its base (dome up), brim 5 mm",
-        note="Tapered drill auger, %s-hand (v35 flights and spine), BLUNT end: the core tapers to Ø5.2 and ends in a dome r %.1f (no point to snag when reeled home tail first)" % ("right" if want_right else "left", P["D_TIP_R"]))
+        orient="standing on its base (point up), brim 5 mm",
+        note="Tapered drill auger, %s-hand (v35 flights and spine), SHARP point (Ø%.1f) with the thread running down the point to %.1f mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in)" % ("right" if want_right else "left", 2 * P["D_TIP_R"], P["D_FLIGHT_GAP"]))
     can = cylx(P["MOTOR_W"], GB0 - MB, MB) & bx(MB - 1, GB0 + 1, -P["MOTOR_H"] / 2, P["MOTOR_H"] / 2, -10, 10)
     gbx = bx(GB0, XS, -P["MOTOR_H"] / 2, P["MOTOR_H"] / 2, -P["MOTOR_W"] / 2, P["MOTOR_W"] / 2)
     add(prefix + "_motor", can + gbx, "electronics", "#6c757d", parent=prefix, printable=False, note="Drill gearmotor 12 x 10, gearbox 11.95, 24.27 face to back (measured)")

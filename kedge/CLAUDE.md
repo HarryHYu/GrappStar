@@ -174,6 +174,13 @@ far-rest flute for the leg (lips r 1.5). Decks: deck 1 (1.2, ribs on the cells) 
 the rails. Inserts: Harry's M3 x 4 x 5 as base designs them (base/cad/lib/fits.py): holes Ø4.0 x 6 deep (5 long + 1 melt room), teardrop tops (the
 tail ones flat-topped); M3 x 8 gets 4.6 (caps) and 4.0 (tail plate) of thread. Covers print standing on their tail ends with an 8 mm brim.
 Bought hardware: 4 inserts, 2 x M3 x 8 cap, 2 x M3 x 8 countersunk, 2 M3 nuts (augers). Capacitor on the XIAO side of the Schottky.
+DRILL TIPS (20 Dec 2026, Harry's PLA test): SHARP again. Harry: "make it sharp mate, our main problem is entering the dirt in the
+first place. once we can get the tip in slightly the drill will pull us in". The tip is a Ø0.6 point (D_TIP_R 0.3, the v35 14 mm cone from
+Ø6) instead of the blunt dome r 2.6 (V35_REVIEW 6a, overruled: the dome was there so the tips would not snag when the dart is reeled home
+tail first; watch that in the retrieve test), and the thread runs down the point to 1.2 mm from the tip, 1.2 high there (D_FLIGHT_GAP,
+D_TIP_FLIGHT_H), where before it stopped 6 mm short of the dome; the full-height thread now runs down to where the point starts
+(D_TAPER_F 22 -> 14). Same length, hub, spine and nut; only the two augers changed (meshes compared). check36 CLEAN, launcher fit unchanged
+(the dart touches nothing; only base's old rope model meets the yoke), auger STEP valid, mass 243.4 g, CG folded x 83.6 (was 83.4).
 Results (out36, 17 Dec): check36.py CLEAN (exact meshes: static, pods and leg at 1 deg, hard stops deploy +2.5 deg 43.3 mm3 / fold -3 deg
 10.3 / leg rest +2 deg 77.8 / leg fold -2 deg 596, every assembly slide, stop-spring zone, cradle belly rule); deploy 46.75 deg (motor end
 0.55 above flat ground, augers 44 deep); ALL STEP VALID (22); wire room OK (48 wires, min free / need 3.8); launcher_fit with the dart 8 mm

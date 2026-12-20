@@ -132,3 +132,15 @@ per plate, smoothing the TPU nose's flute steps and the front block's aft edges,
   17 N in sand, which is the sim's soil cap (25 N a drill), as v35. Hand check: calc36 gives 2.12 N m a pod at 55 N, so about 3.9 N m both
   at 50 N against the sim's 4.6 (the sim's anchor sits at the tip, a little further out): consistent.
 - Pack (pack36.py): 5 plates by material, 109.8 g, about 10 h (estimate). Run sheet PDF (6 pages). dist_v36 zips. pub36 rebuilt.
+
+### 20 Dec 2026: sharp drill tips (Harry, after the PLA fit test)
+Harry: "why tf is it that round and why does the screw's thread start so high up... make it sharp mate like our main problem is entering
+the dirt in the first place. once we can get the tip in slightly the drill will pull us in". Change (taper_auger only, nothing else):
+- Point: the v35 14 mm cone from Ø6 to a Ø0.6 tip (D_TIP_R 0.3) replaces the v36 blunt dome r 2.6. The steel spine bore keeps its 0.8 wall.
+- Thread: runs down the point to 1.2 mm from the tip (D_FLIGHT_GAP), its height over the core falling from full at x 79.3 to 1.2 there
+  (D_TIP_FLIGHT_H); before, it stopped 6 mm short of the dome, so the first 20 mm had almost no thread.
+- Why it matters: entry force is the hard part; a sharp point needs far less push to start, and once the first turn bites the screw feeds
+  itself in (12 mm a turn).
+- Trade-off: the blunt dome was V35_REVIEW item 6a, so the folded tips (which point back toward the tail) would not snag when the dart is
+  reeled home tail first. Harry overruled it; watch for snagging in the retrieve test.
+- The last 9 mm of the point is plastic only (the steel shaft ends 9 mm short of the tip): a stone can break it; reprint the auger.

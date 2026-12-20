@@ -1,0 +1,68 @@
+{
+ "out": "out37",
+ "ref": "base/cad/parts/launch_dart_v30_solid.npz",
+ "states": 585,
+ "build": "D51",
+ "params_version": "1.7.0-D51",
+ "overlaps_new": {},
+ "overlaps_ref": {},
+ "overlaps_rope": {
+  "launch_line_p": [
+   7.401,
+   "re_take_up",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ]
+ },
+ "rope_checks": {
+  "tie": {
+   "holes": [
+    [
+     160.0,
+     1.5,
+     -0.4
+    ],
+    [
+     160.0,
+     1.5,
+     -6.1
+    ]
+   ],
+   "knot": [
+    162.2,
+    1.5,
+    -3.25
+   ],
+   "hole_d": 2.6,
+   "line_d": 1.2,
+   "knot_r": 2.0,
+   "bar": {
+    "x": [
+     149.5,
+     156.0
+    ],
+    "z": [
+     -5.5,
+     -1.0
+    ],
+    "y": [
+     -11.15,
+     11.15
+    ]
+   }
+  },
+  "ok": true
+ },
+ "fails": {},
+ "line_model_overlaps": {
+  "rope | launch_line_p": 7.401
+ },
+ "rest": {
+  "dart_vs_carriage_mm3": 0.0,
+  "dart_down_0p5_vs_carriage_mm3": 143.226
+ },
+ "seconds": 128
+}

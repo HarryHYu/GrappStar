@@ -1,0 +1,26 @@
+#!/bin/bash
+# v37 pipeline: ./run_all37.sh   (out37, pack_v37; about 60 min). Each step must pass before the pack is used. Heavy steps run one at
+# a time (calc37 peaks near 11 GB, walls37 near 6 GB).
+set -e
+cd "$(dirname "$0")"
+PY=.venv/bin/python
+STEP=1 KV=v37 timeout 3000 $PY kedge_v37.py out37 > out37.gen.log 2>&1 || { tail -20 out37.gen.log; exit 1; }
+grep -E "wt=False|WARNING cut|WARNING mesh|chamfer skipped|fillet skipped" out37.gen.log && exit 1 || true
+$PY meshes.py out37 > /dev/null
+timeout 3000 $PY check37.py out37 --step 1 --slides > out37.check.log 2>&1 || true; tail -1 out37.check.log
+grep -q "CHECK CLEAN" out37.check.log || { echo "check37 not clean"; exit 1; }
+$PY mass37.py out37 > /dev/null; timeout 1800 $PY calc37.py > /dev/null; $PY steps37.py out37
+timeout 4000 $PY walls37.py out37 0.08 > out37.walls.log; timeout 3000 $PY edges37.py out37 > out37.edges.log
+timeout 1800 $PY stepcheck37.py out37 | tail -1
+$PY wires37.py out37 pack_v37; $PY wireroom37.py out37 pack_v37 | tail -1
+GRAPPSTAR_BUILD=D51 DART_DX=-8 LAUNCHER_FIT_JSON=out37/launcher_fit_dx-8.json timeout 2400 $PY launcher_fit.py out37 > out37.fit.log 2>&1 || true
+$PY -c "import json;r=json.load(open('out37/launcher_fit_dx-8.json'));print('launcher: dart overlaps', r['overlaps_new'], 'fails', list(r['fails']))"
+mkdir -p phys37; timeout 3600 $PY flight37.py > phys37/flight37.log 2>&1; cut -c1-160 phys37/flight37.log
+(cd sim_righting/v37_check && timeout 3600 node run37_shared.mjs "$(cat F37_rigid_tie.job)" > res/F37.log 2>&1 && python3 summarize37.py v37_righting_tow.json res/F37_rigid_tie.json | tail -5)
+rm -rf pack_v37/*.stl pack_v37/*.3mf pack_v37/coupon; $PY coupon37.py out37 pack_v37/coupon; $PY pack37.py out37 pack_v37
+$PY pack37_fit.py pack_v37 T > /dev/null; $PY pack37_fit.py pack_v37 U > /dev/null
+$PY audit37.py out37; $PY runsheet37.py out37 pack_v37; ./mkpub.sh out37 pub37 > /dev/null
+timeout 900 node shots.js out37 > /dev/null
+$PY sheet.py out37; rm -f out37/_c*.png out37/_s*.png out37/_shots.json
+timeout 1800 node review37.js out37 views37.json
+echo "v37 pipeline done"

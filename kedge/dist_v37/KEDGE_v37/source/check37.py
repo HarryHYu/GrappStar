@@ -1,0 +1,195 @@
+"""v37 quick checks (the slide sweeps cover removal too: the same path backwards) on exact meshes (run after every geometry change):
+python3 check37.py OUT [--parts a,b] [--step 2] [--slides] [--thin]
+- static: every pair of non-moving parts in the folded pose (bought parts that are designed to sit in printed ones are listed in OWN)
+- swings: pods 0..DEPLOY (step) and the leg 0..LEG_DEG+rest vs every fixed part; hard stops (deploy +2.5 deg, fold -3 deg, leg rest)
+- slides (--slides): insertion paths of the assembly order (covers along x from the tail, deck along x, tail plate up, leg carrier up,
+  caps along y, couplers along y, pods' heads along y)
+- launcher zones: nothing below z -1.1 outboard of |y| 25 (stop springs), nothing between r 21.05 and 26 below z -5 (cradle), folded bbox
+- thin (--thin): wall thickness of each printed part by inward rays from 4000 surface samples (5th percentile and min)
+Writes OUT/check37.json and prints a short report."""
+import json, math, sys, time, itertools, argparse
+import numpy as np, trimesh, manifold3d as mf
+from trimesh.transformations import rotation_matrix as RM, translation_matrix as TM
+
+ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--parts", default=""); ap.add_argument("--step", type=float, default=2.0)
+ap.add_argument("--slides", action="store_true"); ap.add_argument("--thin", action="store_true"); ap.add_argument("--noswing", action="store_true")
+A = ap.parse_args()
+OUT = A.out
+J = json.load(open(OUT + "/parts.json")); P = J["P"]
+PP = {p["name"]: p for p in J["parts"]}
+RAW = {n: (np.asarray(np.load(f"{OUT}/{n}.npz")["v"], float), np.asarray(np.load(f"{OUT}/{n}.npz")["f"], np.int64)) for n in PP}
+FOCUS = set(A.parts.split(",")) if A.parts else None
+kids = {}
+for n, p in PP.items():
+    if p.get("parent"): kids.setdefault(p["parent"], []).append(n)
+def family(root):
+    out = [root]
+    for k in kids.get(root, []): out += family(k)
+    return out
+roots = [n for n, p in PP.items() if not p.get("parent")]
+moving = [n for n in roots if PP[n].get("axis")]
+LEG = [n for n in moving if PP[n].get("joint") == "leg"]
+DEP = [n for n in moving if PP[n].get("joint") == "deploy"]
+fixed = [n for n in roots if n not in moving]
+
+def T_of(name, deg):
+    p = PP[name]
+    return TM(p["pos"]) @ RM(math.radians(p.get("sgn", 1) * deg), [0, 1, 0])
+def xf(name, T):
+    v, f = RAW[name]; return (np.c_[v, np.ones(len(v))] @ T.T)[:, :3], f
+def world(name, dep=0.0, leg=0.0):
+    chain = []; q = PP[name]
+    while True:
+        chain.append(q)
+        if not q.get("parent"): break
+        q = PP[q["parent"]]
+    T = np.eye(4)
+    for i, q in enumerate(chain[::-1]):
+        if i == 0 and q.get("axis"):
+            T = T_of(q["name"], leg if q.get("joint") == "leg" else dep)
+        else:
+            T = T @ TM(q["pos"])
+    return xf(name, T)
+def to_mf(v, f):
+    return mf.Manifold(mf.Mesh(vert_properties=np.asarray(v, np.float32), tri_verts=np.asarray(f, np.uint32)))
+def ov(a, b):
+    (va, fa), (vb, fb) = a, b
+    if (va.min(0) > vb.max(0) + 0.01).any() or (vb.min(0) > va.max(0) + 0.01).any(): return 0.0
+    ma, mb = to_mf(va, fa), to_mf(vb, fb)
+    if ma.status() != mf.Error.NoError or mb.status() != mf.Error.NoError: return -1.0
+    return float((ma ^ mb).volume())
+# designed contacts: bought parts pressed / screwed into printed ones, motor shafts in their gearboxes
+OWN = {("deploy_shaft", "n20_deploy"), ("leg_shaft", "n20_leg"), ("inserts", "frame"), ("ballast", "nose"), ("screws", "inserts"), ("screws", "frame"),
+       ("drill_leg_L_shaft", "drill_leg_L_auger"), ("drill_leg_R_shaft", "drill_leg_R_auger"),
+       ("coupler_L", "deploy_shaft"), ("coupler_R", "deploy_shaft"), ("leg_coupler_L", "leg_shaft"), ("leg_coupler_R", "leg_shaft"),
+       ("cell_pad_1", "cell_1"), ("cell_pad_2", "cell_2"), ("frame", "leg_plug_L"), ("frame", "leg_plug_R"), ("leg_carrier", "screws"),
+       ("frame", "jst_loop"), ("frame", "jst_charge"), ("frame", "capacitor")}
+# v37: the TPU cell clamps' blades sit 0.45 into the cells by design (the preload; reported under "zones"), the plugs press in, the holder screw clamps   # + v37 press-fit plugs, the holder screw clamps the holder                       # deck 1's ribs press the cell tops (0.1 interference, by design)
+OWN = {tuple(sorted(p)) for p in OWN}
+rep = {"static": {}, "swing": {}, "stops": {}, "slides": {}, "zones": {}, "thin": {}}
+def rec(key, a, b, tag, v, thr=0.05):
+    if tuple(sorted((a, b))) in OWN: return
+    if FOCUS and a not in FOCUS and b not in FOCUS: return
+    if v > thr or v < -0.5:
+        d = rep[key].setdefault(f"{a} | {b}", [])
+        if len(d) < 6: d.append((tag, round(v, 2)))
+t0 = time.time()
+# folded world meshes
+FOLD = {n: world(n) for n in PP}
+fixed_all = [n for n in PP if n not in sum([family(r) for r in moving], [])]
+for a, b in itertools.combinations(fixed_all, 2):
+    rec("static", a, b, "folded", ov(FOLD[a], FOLD[b]))
+for r in moving:                                         # within each moving family (folded)
+    for a, b in itertools.combinations(family(r), 2):
+        rec("static", a, b, "family", ov(FOLD[a], FOLD[b]))
+dep_fams = sum([family(r) for r in DEP], [])
+leg_fam = sum([family(r) for r in LEG], [])
+if not A.noswing:
+    D = P["DEPLOY_DEG"]
+    for d in list(np.arange(0, D + 1e-6, A.step)) + [D]:
+        M = {n: world(n, dep=d) for n in dep_fams}
+        for a in dep_fams:
+            for b in fixed_all + leg_fam:
+                rec("swing", a, b, f"d{d:.1f}", ov(M[a], FOLD[b]))
+        for a, b in itertools.combinations(dep_fams, 2):
+            ra = [r for r in DEP if a in family(r)][0]; rb = [r for r in DEP if b in family(r)][0]
+            if ra != rb: rec("swing", a, b, f"d{d:.1f}", ov(M[a], M[b]))
+    K = P["LEG_DEG"]
+    for k in list(np.arange(0, K + 1e-6, max(A.step, 1.0))) + [K]:
+        M = {n: world(n, leg=k) for n in leg_fam}
+        for a in leg_fam:
+            for b in fixed_all + dep_fams:
+                rec("swing", a, b, f"k{k:.0f}", ov(M[a], FOLD[b]))
+# hard stops: pods against the frame, leg against frame + nose + covers
+STOPP = ["frame"]
+pods = [n for n in DEP if n.startswith("drill_leg")]
+def stop_ov(d):
+    return round(sum(max(ov(world(n, dep=d), FOLD[s]), 0) for n in pods for s in STOPP), 2)
+D = P["DEPLOY_DEG"]
+rep["stops"] = {"deploy_at": stop_ov(D), "deploy_+1": stop_ov(D + 1.0), "deploy_+2.5": stop_ov(D + 2.5), "fold_at_0": stop_ov(0.0), "fold_-1": stop_ov(-1.0), "fold_-3": stop_ov(-3.0)}
+kr = P["LEG_DEG"] + P["LEG_REST_DEG"]
+LS = ["frame", "nose", "cover_top", "tail_plate"]
+def leg_ov(k):
+    return round(sum(max(ov(world(n, leg=k), FOLD[s]), 0) for n in LEG for s in LS if s in FOLD), 2)
+rep["stops"].update({"leg_rest_-0.5": leg_ov(kr - 0.5), "leg_rest_+2": leg_ov(kr + 2.0), "leg_fold_0": leg_ov(0.0), "leg_fold_-2": leg_ov(-2.0)})
+st = rep["stops"]
+rep["stops_ok"] = bool(st["deploy_at"] == 0 and st["deploy_+2.5"] > 1 and st["fold_at_0"] == 0 and st["fold_-3"] > 1 and st["leg_rest_-0.5"] == 0
+                       and st["leg_rest_+2"] > 1 and st["leg_fold_0"] == 0 and st["leg_fold_-2"] > 1)
+# slides (assembly order): (moving set, fixed set, direction, distance)
+if A.slides:
+    SL = [("cover_top", ["cover_top"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 125.0),
+          ("hatch", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (0, 0, 1), 30.0, (3.5, 0, 0)),
+          ("hatch_fwd", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 3.5),
+          ("cover_belly", ["cover_belly"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 145.0),
+          ("deck", ["deck", "vtx", "bno085", "ina219"],
+           [n for n in fixed_all if n not in ("deck", "deck2", "vtx", "bno085", "ina219", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna",
+                                              "cover_top", "cover_belly", "tail_plate", "hatch")], (1, 0, 0), 110.0),
+          ("deck2", ["deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna"],
+           [n for n in fixed_all if n not in ("deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna",
+                                              "cover_top", "cover_belly", "tail_plate", "hatch")], (1, 0, 0), 110.0),
+          ("tail_plate", ["tail_plate"], [n for n in fixed_all if n not in ("tail_plate", "tow_line")], (1, 0, 0), 20.0),       # v37 tail cover comes off aft (line untied)
+          # v37 TPU cell clamps go in after the cells, before deck 1: down at 1.0 inboard of their seat, then out into it (2 stages)
+          ("cell_pad_1_out", ["cell_pad_1"], [n for n in fixed_all if n not in ("cell_pad_1", "cell_1", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, 1, 0), 1.0),
+          ("cell_pad_1_up", ["cell_pad_1"], [n for n in fixed_all if n not in ("cell_pad_1", "cell_1", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, 0, 1), 25.0, (0, 1.0, 0.0)),
+          ("cell_pad_2_out", ["cell_pad_2"], [n for n in fixed_all if n not in ("cell_pad_2", "cell_2", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, -1, 0), 1.0),
+          ("cell_pad_2_up", ["cell_pad_2"], [n for n in fixed_all if n not in ("cell_pad_2", "cell_2", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, 0, 1), 25.0, (0, -1.0, 0.0)),
+          ("leg_carrier", ["leg_carrier", "n20_leg"], [n for n in fixed_all if n not in ("leg_carrier", "n20_leg", "cover_belly")], (0, 0, -1), 40.0),
+          ("n20_deploy", ["n20_deploy"], [n for n in fixed_all if n not in ("n20_deploy", "cover_top", "hatch")], (0, 0, 1), 40.0)]
+    for s_, sd in ((1, "L"), (-1, "R")):                          # v37: the leg couplers go in from outside through the plug hole, then the plugs
+        SL.append((f"leg_coupler_{sd}", [f"leg_coupler_{sd}"], [n for n in fixed_all if n not in (f"leg_plug_{sd}",)] + ["righting_leg"], (0, s_, 0), 9.0))
+        SL.append((f"leg_plug_{sd}", [f"leg_plug_{sd}"], [n for n in fixed_all if n not in (f"leg_plug_{sd}", "cap_L", "cap_R")], (0, s_, 0), 6.0))   # before the caps (it clears the skin after 4)
+    for s_ in (1, -1):
+        cp = "cap_L" if s_ > 0 else "cap_R"
+        SL.append((cp, [cp], [n for n in fixed_all if n != cp], (0, s_, 0), 15.0))
+        pod = "drill_leg_L" if s_ > 0 else "drill_leg_R"          # the pod goes on before its cap: head slid onto the coupler along y
+        fam = family(pod); cpl = "coupler_L" if s_ > 0 else "coupler_R"
+        SL.append((pod, fam, [n for n in fixed_all if n not in (cp, "screws")] + [cpl, "deploy_shaft"], (0, s_, 0), 22.0))
+    MF = {n: to_mf(*FOLD[n]) for n in PP}
+    for sl in SL:
+        tag, mov, fix, dvec, dist = sl[:5]; base = np.array(sl[5] if len(sl) > 5 else (0, 0, 0), float)
+        if not all(m in PP for m in mov): continue
+        worst = {}
+        for t in np.arange(dist, -1e-6, -0.5):
+            off = np.array(dvec, float) * t + base
+            for a in mov:
+                ma = MF[a].translate(tuple(float(c) for c in off))
+                lo, hi = np.array(ma.bounding_box()[:3]), np.array(ma.bounding_box()[3:])
+                for b in fix:
+                    if b in mov or b in ("screws",) or tuple(sorted((a, b))) in OWN: continue
+                    vb = FOLD[b][0]
+                    if (lo > vb.max(0) + 0.01).any() or (vb.min(0) > hi + 0.01).any(): continue
+                    v = float((ma ^ MF[b]).volume())
+                    if v > 0.05 and v > worst.get(f"{a} | {b}", (0,))[0]: worst[f"{a} | {b}"] = (round(v, 2), round(float(t), 1))
+        rep["slides"][tag] = worst
+# launcher zones (folded): stop springs, cradle belly rule, bbox
+allv = np.vstack([FOLD[n][0] for n in PP])
+rep["zones"]["folded_bbox"] = [round(float(x), 1) for x in allv.min(0)] + [round(float(x), 1) for x in allv.max(0)]
+spr, bel = {}, {}
+for n in PP:
+    tm = trimesh.Trimesh(*FOLD[n], process=False); pts = np.vstack([tm.vertices, tm.sample(6000)])
+    m = (np.abs(pts[:, 1]) > 25.0) & (pts[:, 2] < -1.1 + 0.5)
+    if m.any(): spr[n] = round(float(pts[m, 2].min()), 2)
+    m = pts[:, 2] < -5.0; r = np.hypot(pts[m, 1], pts[m, 2])
+    bad = (r > P["R_OUT"] + 0.05) & (r < 26.0)
+    if bad.any(): bel[n] = round(float(r[bad].max()), 2)
+rep["zones"]["stop_spring_zone_|y|>25_z<-0.6"] = spr
+rep["zones"]["cradle_belly_rule"] = bel
+# v37: the TPU cell clamps' designed interference with their cells (mm3; the preload: about 0.45 deep along the blade's foot)
+rep["zones"]["cell_clamp_interference_mm3"] = {f"cell_pad_{i}": round(ov(FOLD[f"cell_pad_{i}"], FOLD[f"cell_{i}"]), 2) for i in (1, 2) if f"cell_pad_{i}" in FOLD}
+# thin walls
+if A.thin:
+    for n, p in PP.items():
+        if not p["printable"]: continue
+        if FOCUS and n not in FOCUS: continue
+        tm = trimesh.Trimesh(*RAW[n], process=True)
+        pts, fi = trimesh.sample.sample_surface(tm, 4000, seed=1)
+        nrm = tm.face_normals[fi]
+        loc, ri, ti = tm.ray.intersects_location(pts - nrm * 1e-3, -nrm, multiple_hits=False)
+        d = np.full(len(pts), np.nan); d[ri] = np.linalg.norm(loc - pts[ri], axis=1)
+        d = d[np.isfinite(d)]
+        if len(d): rep["thin"][n] = dict(min=round(float(d.min()), 2), p1=round(float(np.percentile(d, 1)), 2), p5=round(float(np.percentile(d, 5)), 2))
+rep["step_deg"] = A.step; rep["seconds"] = round(time.time() - t0, 1)
+json.dump(rep, open(OUT + "/check37.json", "w"), indent=1)
+print(json.dumps(rep, indent=1))
+bad = rep["static"] or rep["swing"] or not rep["stops_ok"] or any(rep["slides"].values()) or rep["zones"]["stop_spring_zone_|y|>25_z<-0.6"] or rep["zones"]["cradle_belly_rule"]
+print("CHECK", "CLEAN" if not bad else "ISSUES")

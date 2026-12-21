@@ -16,51 +16,51 @@
  "parts": {
   "frame": {
    "material": "PPA-CF",
-   "grams": 48.0,
-   "volume_cm3": 39.99,
+   "grams": 47.8,
+   "volume_cm3": 39.83,
    "size_mm": [
     146.5,
     52.6,
     41.6
    ],
-   "est_hours": 3.41,
+   "est_hours": 3.39,
    "bed_contact_mm2": 456.0,
-   "overhang_mm2": 4592.0,
-   "trapped_overhang_mm2": 4583.0,
+   "overhang_mm2": 4553.0,
+   "trapped_overhang_mm2": 4543.0,
    "supports": "tree supports under the down-facing areas",
    "orient": "belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces",
    "brim_mm": 0
   },
   "tail_plate": {
    "material": "PPA-CF",
-   "grams": 4.8,
-   "volume_cm3": 3.98,
+   "grams": 4.7,
+   "volume_cm3": 3.94,
    "size_mm": [
-    41.4,
+    41.1,
     42.0,
     4.0
    ],
    "est_hours": 0.34,
-   "bed_contact_mm2": 1006.0,
-   "overhang_mm2": 115.0,
-   "trapped_overhang_mm2": 115.0,
+   "bed_contact_mm2": 968.0,
+   "overhang_mm2": 94.0,
+   "trapped_overhang_mm2": 94.0,
    "supports": "tree supports under the down-facing areas",
    "orient": "flat on its inner face (x 156), the pusher face up: plain plate, no supports",
    "brim_mm": 0
   },
   "cover_top": {
    "material": "PETG",
-   "grams": 6.8,
-   "volume_cm3": 5.32,
+   "grams": 6.7,
+   "volume_cm3": 5.28,
    "size_mm": [
-    8.6,
+    8.5,
     26.2,
     93.9
    ],
    "est_hours": 0.77,
    "bed_contact_mm2": 35.0,
-   "overhang_mm2": 48.0,
-   "trapped_overhang_mm2": 48.0,
+   "overhang_mm2": 51.0,
+   "trapped_overhang_mm2": 51.0,
    "supports": "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick",
    "orient": "standing on its tail end (layers across x: the section is prismatic, no supports), translucent PETG",
    "brim_mm": 8
@@ -68,7 +68,7 @@
   "hatch": {
    "material": "PETG",
    "grams": 0.9,
-   "volume_cm3": 0.71,
+   "volume_cm3": 0.69,
    "size_mm": [
     24.0,
     21.9,
@@ -85,7 +85,7 @@
   "cover_belly": {
    "material": "PETG",
    "grams": 8.2,
-   "volume_cm3": 6.45,
+   "volume_cm3": 6.44,
    "size_mm": [
     8.0,
     26.2,
@@ -102,10 +102,10 @@
   "nose": {
    "material": "TPU",
    "grams": 5.2,
-   "volume_cm3": 4.32,
+   "volume_cm3": 4.3,
    "size_mm": [
-    37.0,
-    42.0,
+    36.4,
+    41.4,
     20.0
    ],
    "est_hours": 0.71,
@@ -238,7 +238,7 @@
   "righting_leg": {
    "material": "PLA",
    "grams": 5.0,
-   "volume_cm3": 4.07,
+   "volume_cm3": 4.05,
    "size_mm": [
     130.5,
     36.4,
@@ -246,8 +246,8 @@
    ],
    "est_hours": 0.21,
    "bed_contact_mm2": 221.0,
-   "overhang_mm2": 339.0,
-   "trapped_overhang_mm2": 339.0,
+   "overhang_mm2": 320.0,
+   "trapped_overhang_mm2": 320.0,
    "supports": "tree supports under the down-facing areas",
    "orient": "upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch",
    "brim_mm": 5
@@ -293,7 +293,7 @@
    "size_mm": [
     6.4,
     5.5,
-    6.2
+    5.9
    ],
    "est_hours": 0.04,
    "bed_contact_mm2": 29.0,
@@ -310,7 +310,7 @@
    "size_mm": [
     6.4,
     5.5,
-    6.2
+    5.9
    ],
    "est_hours": 0.04,
    "bed_contact_mm2": 29.0,
@@ -322,8 +322,8 @@
   },
   "drill_leg_L": {
    "material": "PPA-CF",
-   "grams": 4.5,
-   "volume_cm3": 3.74,
+   "grams": 4.4,
+   "volume_cm3": 3.69,
    "size_mm": [
     34.0,
     27.4,
@@ -331,8 +331,8 @@
    ],
    "est_hours": 0.4,
    "bed_contact_mm2": 148.0,
-   "overhang_mm2": 411.0,
-   "trapped_overhang_mm2": 411.0,
+   "overhang_mm2": 413.0,
+   "trapped_overhang_mm2": 413.0,
    "supports": "tree supports under the down-facing areas",
    "orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
    "brim_mm": 0
@@ -340,24 +340,24 @@
   "drill_leg_L_auger": {
    "material": "PLA",
    "grams": 8.6,
-   "volume_cm3": 6.96,
+   "volume_cm3": 6.92,
    "size_mm": [
     18.7,
     18.7,
     92.6
    ],
-   "est_hours": 0.76,
+   "est_hours": 0.75,
    "bed_contact_mm2": 43.0,
-   "overhang_mm2": 24.0,
-   "trapped_overhang_mm2": 24.0,
-   "supports": "none",
+   "overhang_mm2": 55.0,
+   "trapped_overhang_mm2": 55.0,
+   "supports": "tree supports under the down-facing areas",
    "orient": "standing on its base (point up), brim 5 mm",
    "brim_mm": 5
   },
   "drill_leg_R": {
    "material": "PPA-CF",
-   "grams": 4.5,
-   "volume_cm3": 3.74,
+   "grams": 4.4,
+   "volume_cm3": 3.69,
    "size_mm": [
     34.0,
     27.4,
@@ -365,8 +365,8 @@
    ],
    "est_hours": 0.4,
    "bed_contact_mm2": 148.0,
-   "overhang_mm2": 411.0,
-   "trapped_overhang_mm2": 411.0,
+   "overhang_mm2": 413.0,
+   "trapped_overhang_mm2": 413.0,
    "supports": "tree supports under the down-facing areas",
    "orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
    "brim_mm": 0
@@ -374,17 +374,17 @@
   "drill_leg_R_auger": {
    "material": "PLA",
    "grams": 8.6,
-   "volume_cm3": 6.96,
+   "volume_cm3": 6.92,
    "size_mm": [
     18.7,
     18.7,
     92.6
    ],
-   "est_hours": 0.76,
+   "est_hours": 0.75,
    "bed_contact_mm2": 43.0,
-   "overhang_mm2": 24.0,
-   "trapped_overhang_mm2": 24.0,
-   "supports": "none",
+   "overhang_mm2": 55.0,
+   "trapped_overhang_mm2": 55.0,
+   "supports": "tree supports under the down-facing areas",
    "orient": "standing on its base (point up), brim 5 mm",
    "brim_mm": 5
   },
@@ -429,7 +429,7 @@
    "parts": [
     "frame"
    ],
-   "grams": 48.0,
+   "grams": 47.8,
    "est_hours": 3.4,
    "infill": "100 %"
   },
@@ -451,7 +451,7 @@
     "leg_plug_L",
     "leg_plug_R"
    ],
-   "grams": 27.7,
+   "grams": 27.4,
    "est_hours": 2.5,
    "infill": "100 %"
   },
@@ -462,7 +462,7 @@
     "cover_top",
     "hatch"
    ],
-   "grams": 15.9,
+   "grams": 15.8,
    "est_hours": 1.9,
    "infill": "100 %"
   },
@@ -494,6 +494,10 @@
     "coupon_F_spigot_1",
     "coupon_F_spigot_2",
     "coupon_F_spigot_3",
+    "coupon_G_ring_1",
+    "coupon_G_ring_2",
+    "coupon_G_stub_1",
+    "coupon_G_stub_2",
     "coupon_bar_A_B_C",
     "coupon_bar_D",
     "coupon_bar_E_hook",
@@ -504,8 +508,8 @@
     "coupon_plug_12x10",
     "coupon_strip_1p2"
    ],
-   "grams": 26.6,
-   "est_hours": 0.9,
+   "grams": 30.7,
+   "est_hours": 1.01,
    "infill": "100 %",
    "note": "print this FIRST: the fit coupon"
   },
@@ -523,8 +527,8 @@
   }
  },
  "totals": {
-  "grams": 119.4,
+  "grams": 118.8,
   "est_hours": 10.3,
-  "coupon_grams": 29.9
+  "coupon_grams": 34.0
  }
 }

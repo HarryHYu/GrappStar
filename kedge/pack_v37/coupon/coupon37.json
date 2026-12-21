@@ -100,6 +100,46 @@
    ],
    "material": "TPU"
   },
+  "coupon_G_stub_1": {
+   "vol_mm3": 1281.0,
+   "watertight": true,
+   "bbox": [
+    22.0,
+    22.0,
+    8.0
+   ],
+   "material": "PLA"
+  },
+  "coupon_G_ring_1": {
+   "vol_mm3": 352.7,
+   "watertight": true,
+   "bbox": [
+    18.7,
+    18.7,
+    6.0
+   ],
+   "material": "PLA"
+  },
+  "coupon_G_stub_2": {
+   "vol_mm3": 1269.1,
+   "watertight": true,
+   "bbox": [
+    22.0,
+    22.0,
+    8.0
+   ],
+   "material": "PLA"
+  },
+  "coupon_G_ring_2": {
+   "vol_mm3": 352.1,
+   "watertight": true,
+   "bbox": [
+    18.7,
+    18.7,
+    6.0
+   ],
+   "material": "PLA"
+  },
   "coupon_pin_D9": {
    "vol_mm3": 870.9,
    "watertight": true,
@@ -151,5 +191,5 @@
    "material": "PLA"
   }
  },
- "rows": "KEDGE v37 FIT COUPON: one small PLA print (plus one tiny TPU ring) that tries every critical v37 joint at three clearances, so the\nbig parts get fits that work on Harry's printer. python3 coupon37.py OUT PACK\nRead the numbers as 1 / 2 / 3 notches cut in the edge next to each feature (1 = tightest). Each row uses the same clearance names as\nkedge_v37.py's fit table (FIT), so the result goes straight back into the generator (KOV_FIT='{\"run\": 0.5}' etc.).\nRows (all holes vertical, the part flat on the bed, no supports):\n  A  run    \u00d89 axle pin in its journal and \u00d86 leg pin in the knuckle bore: holes \u00d89 / \u00d86 + 0.3 / 0.4 / 0.5 (v37 default 0.4)\n  B  key    D bores for the arm head on the \u00d89 D coupler and the leg cheek on the \u00d86 D coupler: + 0.1 / 0.2 / 0.3 (default 0.2)\n  C  insert M3 x 4 x 5 heat-set insert holes \u00d83.9 / 4.0 / 4.1 x 6 deep (default 4.0, as base)\n  D  pocket the holder in its well (a 12 x 10 plug in 12 x 10 pockets + 0.2 / 0.3 / 0.4 a side, default 0.3) and the drill can in its\n            tube (the real motor in 12 x 10 D tubes + 0.1 / 0.15 / 0.25 a side, v36 0.15)\n  E  slide  the tray channel (a 1.2 strip between a ledge and a lip, gap 1.4 / 1.6 / 1.8, default 1.6) and the cover hook (a 1.2 hook\n            under a lip, + 0.2 / 0.3 / 0.4 a side, default 0.3)\n  F  snap   the nose: three spigot ring segments with the groove 0.3 / 0.45 / 0.6 deep (default 0.45); the TPU test ring (printed with\n            the TPU parts) snaps into each: pick the one that holds by hand and still comes off\nPins (the male halves, nominal size, printed standing): \u00d89 D pin, \u00d86 D pin, 12 x 10 plug, 1.2 test strip, hook, TPU ring."
+ "rows": "KEDGE v37 FIT COUPON: one small PLA print (plus one tiny TPU ring) that tries every critical v37 joint at three clearances, so the\nbig parts get fits that work on Harry's printer. python3 coupon37.py OUT PACK\nRead the numbers as 1 / 2 / 3 notches cut in the edge next to each feature (1 = tightest). Each row uses the same clearance names as\nkedge_v37.py's fit table (FIT), so the result goes straight back into the generator (KOV_FIT='{\"run\": 0.5}' etc.).\nRows (all holes vertical, the part flat on the bed, no supports):\n  A  run    \u00d89 axle pin in its journal and \u00d86 leg pin in the knuckle bore: holes \u00d89 / \u00d86 + 0.3 / 0.4 / 0.5 (v37 default 0.4)\n  B  key    D bores for the arm head on the \u00d89 D coupler and the leg cheek on the \u00d86 D coupler: + 0.1 / 0.2 / 0.3 (default 0.2)\n  C  insert M3 x 4 x 5 heat-set insert holes \u00d83.9 / 4.0 / 4.1 x 6 deep (default 4.0, as base)\n  D  pocket the holder in its well (a 12 x 10 plug in 12 x 10 pockets + 0.2 / 0.3 / 0.4 a side, default 0.3) and the drill can in its\n            tube (the real motor in 12 x 10 D tubes + 0.1 / 0.15 / 0.25 a side, v36 0.15)\n  E  slide  the tray channel (a 1.2 strip between a ledge and a lip, gap 1.4 / 1.6 / 1.8, default 1.6) and the cover hook (a 1.2 hook\n            under a lip, + 0.2 / 0.3 / 0.4 a side, default 0.3)\n  F  snap   the nose: three spigot ring segments with the groove 0.3 / 0.45 / 0.6 deep (default 0.45); the TPU test ring (printed with\n            the TPU parts) snaps into each: pick the one that holds by hand and still comes off\n  G  wire   the drill's lock wire (v37 round 2): two bushing stubs (the arm's \u00d815.8 end with the wire groove, channel play 0.10 / 0.20\n            a side, default 0.10) and two hub rings (the auger's base: bore 16.3, OD 18.7, its groove and the tangential hole). Slide a\n            ring on its stub, push a straightened paperclip (\u00d81.0) in through the hole round the groove, bend the tail into the hole's\n            mouth: the ring must spin freely and not come off when you pull hard. Use the 0.10 pair unless the wire jams\nPins (the male halves, nominal size, printed standing): \u00d89 D pin, \u00d86 D pin, 12 x 10 plug, 1.2 test strip, hook, TPU ring."
 }

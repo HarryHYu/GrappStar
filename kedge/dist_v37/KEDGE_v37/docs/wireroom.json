@@ -18,23 +18,23 @@
   },
   {
    "x": 48.0,
-   "free_mm2": 339.8,
-   "largest_free_mm2": 202.1,
+   "free_mm2": 341.0,
+   "largest_free_mm2": 203.4,
    "wires": 7,
    "bundle_mm2": 19.7,
    "ok": true
   },
   {
    "x": 52.0,
-   "free_mm2": 339.6,
-   "largest_free_mm2": 202.0,
+   "free_mm2": 340.9,
+   "largest_free_mm2": 203.2,
    "wires": 7,
    "bundle_mm2": 19.7,
    "ok": true
   },
   {
    "x": 56.0,
-   "free_mm2": 448.4,
+   "free_mm2": 449.1,
    "largest_free_mm2": 388.2,
    "wires": 7,
    "bundle_mm2": 19.7,
@@ -42,7 +42,7 @@
   },
   {
    "x": 60.0,
-   "free_mm2": 472.7,
+   "free_mm2": 473.0,
    "largest_free_mm2": 337.0,
    "wires": 12,
    "bundle_mm2": 38.3,

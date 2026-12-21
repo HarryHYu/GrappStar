@@ -63,6 +63,7 @@ P = dict(
     # power and boards (M)
     CELL_D=18.66, CELL_L=36.87, CELL_Z=-9.0,     # v37: cells and decks 0.2 up (keel 1.2 under the cells)
     CONTACT=3.6, MIDPLATE=0.3,
+    LOCK_WIRE_D=1.0,                            # v37 round 2: the drill auger's lock wire (steel, a straightened paperclip)
     TIE_Z=-3.25, TIE_D=2.6, TIE_WEB=3.2, TIE_HOLES_Z=(-0.4, -6.1), TIE_Y=1.5,   # v37: the line's two holes in the tail cover, either side of the frame's tie bar; y 1.5 so the lower one keeps 1.5 from the 3-pin JST opening
     CAP_D=8.0, CAP_L=12.0, BALLAST_G=14.6, BAL_RHO=9.0,
     RHO=dict(PPA=1.20, PETG=1.27, TPU=1.21, PLA=1.24),
@@ -79,10 +80,11 @@ FIT = dict(
     box=0.20,      # per side, the leg N20's worm box in the knuckle (the knuckle's back wall is 1.2 between it and the leg's sweep)
     stop=0.15,     # hard stops (the swept arm, grown by this)
     snap=0.45,     # how deep the TPU nose's bead sits in the spigot's groove (= the nose's stretch going on)
+    wire=0.10,     # radial play each side of the drill's lock wire in its ring channel (bushing groove + hub groove)
 )
+FIT.update(json.loads(os.environ.get("KOV_FIT", "{}")))                                  # (v37 round 2: KOV_FIT used to land in P, not in FIT)
 P["FIT"] = FIT
 P["HORN_GAP"] = FIT["stop"]
-P.update(json.loads(os.environ.get("KOV_FIT", "{}")))
 P.update(json.loads(os.environ.get("KOV", "{}")))
 P["KICK_DEG"] = P["LEG_DEG"]
 R, RB, W = P["R_OUT"], P["R_BAY"], P["WALL"]
@@ -254,6 +256,14 @@ def _extra(sgn, joint, mass_g, material, explode, print_dir):
     if print_dir is not None: e["print_dir"] = print_dir
     return e
 
+# v37 round 2 (Harry: no sharp edges): every edge the edge scan (edges37.py) found on the folded dart's OUTER SHAPE, listed per part in
+# edges_fix37.json (its own frame), gets a 0.6 chamfer (0.4 / 0.25 where a side face is narrower) cut into the part's print mesh by
+# edgefix37.py (exact mesh booleans: the kernel's own chamfer fails on most of these edges, which sit on faceted surfaces). The STEP
+# keeps the CAD solid without them. EDGES_FIX=off builds without; refresh the list after a scan: merge_edges37.py OUT
+_FXP = os.environ.get("EDGES_FIX", os.path.join(os.path.dirname(os.path.abspath(__file__)), "edges_fix37.json"))
+EDGE_FIX = json.load(open(_FXP))["parts"] if _FXP != "off" and os.path.exists(_FXP) else {}
+EDGE_LOG = {}
+
 def add(name, solid, group, color, pos=(0, 0, 0), axis=None, deg=(0, 0), note="", printable=True, parent=None,
         orient=None, step=True, tol=0.02, sgn=None, joint=None, mass_g=None, material=None, explode=None, print_dir=None):
     ex = _extra(sgn, joint, mass_g, material, explode, print_dir)
@@ -274,6 +284,7 @@ def add(name, solid, group, color, pos=(0, 0, 0), axis=None, deg=(0, 0), note=""
         return
     if isinstance(solid, (list, tuple)):
         solid = Compound(children=list(solid))
+
     if hasattr(solid, "solids") and len(solid.solids()) > 1 and printable:
         print(f"  WARNING {name}: {len(solid.solids())} separate solids")
         for so in solid.solids():
@@ -295,6 +306,11 @@ def add(name, solid, group, color, pos=(0, 0, 0), axis=None, deg=(0, 0), note=""
         m3_.merge_vertices(digits_vertex=3); m3_.update_faces(m3_.nondegenerate_faces(height=1e-6)); m3_.remove_unreferenced_vertices()
         if m3_.is_watertight:
             m = m3_; print("    closed by a 1 um vertex merge")
+    if printable and name in EDGE_FIX:                                                  # v37 round 2: 0.6 chamfers on the outer edges
+        import edgefix37
+        m, rep_ = edgefix37.mesh_chamfer(m, EDGE_FIX[name]); EDGE_LOG[name] = rep_
+        print("  edge chamfers %-14s %d edges, %.1f mm (0.6: %d, 0.4: %d, 0.25: %d), left %d, %.1f mm3 off%s" % (name, rep_["edges"], rep_["mm"], rep_["at_0p6"],
+              rep_["at_0p4"], rep_["at_0p25"], rep_["skipped"], rep_["removed_mm3"], ("  REJECTED " + rep_["rejected"]) if rep_.get("rejected") else ""), flush=True)
     m.export(os.path.join(OUT, name + ".stl"))
     if step and printable and DO_STEP:
         export_step(solid, os.path.join(OUT, name + ".step"))
@@ -432,6 +448,19 @@ R_BORE = P["SLEEVE_BORE"] / 2
 X_ROOF0 = XS + 0.3
 HEX_R = (P["NUT_AF"] + 0.35) / math.sqrt(3)
 X_NA = (X_ROOF0 + R_BORE - HEX_R, X_ROOF0 + R_BORE - HEX_R + P["NUT_T"] + 0.2)
+# v37 round 2, LOCK WIRE (the auger must not walk off its arm when the point bites and the screw pulls, or when the tow pulls a drill
+# outward): a Ø1.0 steel wire lies in a ring channel made of a 0.45 groove round the arm's bushing and a 0.5 groove in the hub's bore,
+# fed in through one tangential hole in the hub. The pull goes hub -> wire -> bushing -> arm, never through the motor's gearbox (an N20
+# output shaft takes only a few N along its axis), and the hub still turns freely (the wire turns with it, sliding in the bushing's groove).
+LW_D, LW_C = P["LOCK_WIRE_D"], FIT["wire"]
+LW_RB = BUSH_D / 2 - 0.45                                   # bushing groove bottom (r 7.45: 1.25 of wall left at the can's round sides)
+LW_RH = LW_RB + LW_D + 2 * LW_C                             # hub groove top (r 8.65: 0.7 of hub wall left over it)
+LW_RC = (LW_RB + LW_RH) / 2                                 # wire centre radius
+LW_XB = (BW1 + 0.05, BW1 + 0.05 + LW_D + 2 * LW_C)          # bushing groove x (round the motor's terminal space)
+LW_XC = sum(LW_XB) / 2
+LW_XH = (LW_XC - (LW_D + 0.45) / 2, LW_XC + (LW_D + 0.45) / 2)   # hub groove (0.125 wider each side: the hub's axial play)
+P.update(LOCK_WIRE=dict(d=LW_D, r_centre=round(LW_RC, 3), x=round(LW_XC, 3), bushing_groove=[round(LW_RB, 3), *[round(v, 3) for v in LW_XB]],
+                        hub_groove=[round(LW_RH, 3), *[round(v, 3) for v in LW_XH]], hub_behind=round(LW_XH[0] - S0, 3)))
 XE0 = XS + 1.0
 XR = XE0 + P["D_NECK"]
 SPINE_END = SHAFT_END + 0.5
@@ -489,9 +518,12 @@ def build_arm(side):
     cuts = [D_bore_tear(P["CPL_D"] + FIT["key"], y0 - 1, y1 + 1), can_hole, cylx(4.5, BW1 - 2.0 + 0.5, 2.0, y=-1.5, z=2.5), cylz(4.5, 10, 2.5, x=3.5, y=-1.5)]   # v36: lead path 1.5 in from the head's outer face (wall 2.25)
     for c in cuts:
         arm = arm - c
+    zt_ = HH / 2                                                 # v37 round 2: the lead hole's rim on the neck's flat top (z 6.4) gets a 45 deg 0.75 countersink
+    arm = arm - Solid.make_cone(2.25 - 0.05, 2.25 + 1.6, 1.65, Plane(origin=(3.5, -1.5, zt_ - 0.75), z_dir=(0, 0, 1)))
     # v37 (Harry's plate U: the motor could move back 1.2 mm): a Ø2 post on the end wall, off the lead hole and between the terminals,
     # stops the can's back 0.15 short of the v36 seat; the terminals keep their 1.2 mm room round it
     arm = arm + cylx(2.0, P["DTERM"] - 0.15 + 0.01, BW1 - 0.01, y=1.2, z=-0.8)
+    arm = arm - (cylx(BUSH_D + 2.0, LW_XB[1] - LW_XB[0], LW_XB[0]) - cylx(2 * LW_RB, LW_XB[1] - LW_XB[0] + 2, LW_XB[0] - 1))   # lock wire groove
     if side < 0:
         arm = arm.mirror(Plane.XZ)
     return arm
@@ -946,6 +978,12 @@ def build_frame():
         body = safe_sub(body, cyly(P["LEG_PLUG_D"] - FIT["press"], yb - ya, ya, x=LX, z=LZ) - bx(LX - 6, LX + 6, ya - 1, yb + 1, PLUG_FLAT_Z + 0.05, 30), 'leg plug bore (D: flat top)')
         hw_ = math.sqrt((P["LEG_PLUG_D"] / 2) ** 2 - (PLUG_FLAT_Z + 0.05 - LZ) ** 2) - 0.03
         body = safe_sub(body, bx(LX - hw_, LX + hw_, ya, yb, PLUG_FLAT_Z + 0.05, 30), 'open over the plug (no 0.8 bridge of frame over its flat)')
+        # v37 round 2: past the plug (|y| > 17.64) the plug's insertion bore runs on through the lobe and broke out of its top as two
+        # 69 deg cusps: there it is a plain slot with straight walls and 0.6 x 45 deg edges at the lobe top (z 16.2)
+        ys_ = sorted((s * (P["PK_Y1"] + 6.25), s * (R + 9)))
+        rr_ = (P["LEG_PLUG_D"] - FIT["press"]) / 2 + 0.12
+        body = safe_sub(body, prism_xz([(LX - rr_, LZ - 0.01), (LX + rr_, LZ - 0.01), (LX + rr_, 15.6), (LX + rr_ + 3.0, 18.6), (LX - rr_ - 3.0, 18.6), (LX - rr_, 15.6)], *ys_),
+                        'plug bore past the plug: slot with chamfered edges')
         body = safe_sub(body, bx(LX - 1.75, LX + 1.75, s * (KN_YC - 0.05), s * (P["LEG_STUB"] + 0.4), KZ - 1, LZ), 'bx(LX - 1.75, LX + 1.75, s *')             # leg stub slots (closed by the carrier's tongues)
         # pod axle: Ø9.2 bore through the U-slot journal and the rail (the coupler slides in from outside); the stub drops in through the slot
         body = safe_sub(body, cyly(P["CPL_D"] + FIT["run"], WY + 1 - 5.0, *[5.0 if s > 0 else -WY - 1], x=DX, z=DZ), 'cyly(P["CPL_D"] + 0.2, WY + ')
@@ -1167,7 +1205,7 @@ def build_cover(top):
     zc_ = math.sqrt((R - P["COVER_T"]) ** 2 - (WY - 0.05) ** 2)                               # v37: the edge's inner corner at the rail (49 deg, exposed on
     for s in (1, -1):                                                                        # the flank) gets a 45 deg cut: no knife edge on the joint line
         sh = sh - prism_yz([(s * (WY + 0.1), s_ * (zc_ + 0.95)), (s * (WY + 0.1), s_ * 12.5), (s * (WY - 1.05), s_ * 12.5), (s * (WY - 1.05), s_ * (zc_ - 0.1))], x0 - 1, x1 + 1)
-    sh = sh - end_chamfer(x0, True)
+    sh = sh - end_chamfer(x0, True, 0.4 if top else 0.8)     # v37 round 2: the belly cover's lead-in 0.8 (r 20.2), under the nose's chamfered rim (r 20.4)
     if top: sh = sh - end_chamfer(x1, False)               # (the belly cover's tail end stays full: the tail plate's leading edge is chamfered below it)
     hy0, hy1, hy2, hz0, hz1 = P["HOOK_T"] if top else P["HOOK_B"]
     hx0 = X_TC + 4.5 if top else X_NOSE + 2.0
@@ -1440,12 +1478,41 @@ def taper_auger(lefthand):
         return r_body(z) + h0 + (P["D_TIP_FLIGHT_H"] - h0) * min(1.0, (z - XC0) / (zf1 - XC0))
     z0 = XE0 + (XR - XE0) * math.acos(2 * (rf - 0.5 - rc0) / (hr - rc0) - 1) / math.pi + P["D_LAND"]
     fl = buttress_flight(z0, zf1, P["D_PITCH"], r_body, r_out, P["D_LOAD_DEG"], P["D_LEAD_DEG"], P["D_LAND"], lefthand=lefthand)
-    cav = revolve([(0.0, S0 - 1.0), (R_BORE, S0 - 1.0), (R_BORE, X_ROOF0), (P["D_SPINE_BORE"] / 2, X_ROOF0 + R_BORE - P["D_SPINE_BORE"] / 2),
+    cav = revolve([(0.0, S0 - 1.0), (R_BORE, S0 - 1.0), (R_BORE, LW_XH[0]), (LW_RH, LW_XH[0]), (LW_RH, LW_XH[1]), (R_BORE, LW_XH[1]),   # (lock wire groove)
+                   (R_BORE, X_ROOF0), (P["D_SPINE_BORE"] / 2, X_ROOF0 + R_BORE - P["D_SPINE_BORE"] / 2),
                    (P["D_SPINE_BORE"] / 2, SPINE_END), (0.0, SPINE_END + P["D_SPINE_BORE"] / 2)], 72)
     hexp = m3.CrossSection.circle(HEX_R, 6).extrude(X_NA[1] - X_NA[0] + 0.5).translate([0, 0, X_NA[0] - 0.5])
-    au = (body + fl) - cav - hexp
+    au = (body + fl) - cav - hexp - lock_wire_hole()
     assert str(au.status()).endswith("NoError"), au.status()
     m = tm_of(au); m.apply_transform(Z2X); return m
+
+def lock_wire_hole():
+    """the lock wire's way in (auger frame, axis z, the base on the bed): a chord tangent to the wire's circle at (LW_RC, 0, LW_XC), out
+    through the hub's wall both sides; a teardrop (point up as printed: a horizontal Ø1.2 hole)"""
+    r_ = LW_D / 2 + LW_C
+    pts = [(r_ * math.cos(a), r_ * math.sin(a)) for a in np.linspace(math.radians(-225), math.radians(45), 28)] + [(0.0, r_ * math.sqrt(2))]
+    h = m3.CrossSection([pts]).extrude(16.0).rotate([90, 0, 0])           # section (x, z), length along y
+    lo_, hi_ = np.asarray(h.bounding_box()[:3]), np.asarray(h.bounding_box()[3:])
+    assert h.volume() > 10.0 and abs(hi_[1] - lo_[1] - 16.0) < 0.01, "lock wire hole"
+    return h.translate([LW_RC, -(lo_[1] + hi_[1]) / 2, LW_XC])            # a through chord: in from either side, push the old wire out
+
+def lock_wire_mesh(turn_deg=300.0):
+    """the wire as fitted: in through the hole (its tail bent into the hole's mouth, inside the hub's outline), round the channel"""
+    pts = [np.array([LW_RC, 3.5, LW_XC]), np.array([LW_RC, 0.0, LW_XC])]
+    pts += [np.array([LW_RC * math.cos(a), LW_RC * math.sin(a), LW_XC]) for a in np.linspace(0, -math.radians(turn_deg), 40)[1:]]
+    M = None
+    for a_, b_ in zip(pts[:-1], pts[1:]):
+        d = b_ - a_; ln = float(np.linalg.norm(d))
+        c = trimesh.creation.cylinder(radius=LW_D / 2, height=ln, sections=12)
+        z_ = np.array([0, 0, 1.0]); ax = np.cross(z_, d / ln); an = math.acos(max(-1, min(1, float(np.dot(z_, d / ln)))))
+        if np.linalg.norm(ax) > 1e-9: c.apply_transform(RM(an, ax / np.linalg.norm(ax)))
+        c.apply_translation((a_ + b_) / 2)
+        sph = trimesh.creation.icosphere(subdivisions=1, radius=LW_D / 2); sph.apply_translation(b_)
+        for m_ in (c, sph):
+            mm = m3.Manifold(m3.Mesh(vert_properties=np.asarray(m_.vertices, np.float32), tri_verts=np.asarray(m_.faces, np.uint32)))
+            M = mm if M is None else M + mm
+    o = M.to_mesh(); m = trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=True)
+    m.apply_transform(Z2X); return m
 
 def drill(prefix, side, color):
     arm = build_arm(side)
@@ -1465,6 +1532,8 @@ def drill(prefix, side, color):
     add(prefix + "_shaft", cylx(P["DSHAFT_D"], P["DSHAFT_L"], XS), "electronics", "#d0d4d8", parent=prefix, printable=False, note="M3 threaded motor shaft Ø2.84 x 56.03: the auger's steel spine")
     nut = trimesh.creation.cylinder(radius=P["NUT_AF"] / math.sqrt(3), height=P["NUT_T"], sections=6); nut.apply_transform(RM(math.pi / 2, [0, 1, 0])); nut.apply_transform(TM([X_NA[1] - 0.1 - P["NUT_T"] / 2, 0, 0])); nut = tD(nut, [tcylx(3.0, 6, X_NA[0] - 1)])
     add(prefix + "_nut", nut, "electronics", "#777", parent=prefix, printable=False, note="M3 nut A pressed into the hex pocket at the end of the hub bore")
+    add(prefix + "_wire", lock_wire_mesh(), "electronics", "#9aa0a6", parent=prefix, printable=False, mass_g=0.3,
+        note="Lock wire (v37 round 2): Ø%.1f steel (a straightened paperclip), pushed in through the hole near the auger's base, about 300 deg round the channel between the arm's bushing groove and the hub's groove, its tail bent into the hole's mouth. It keeps the auger on the arm when the screw pulls (more than 100 N), the auger still turns freely. Out: lift the tail, pull it with pliers" % LW_D)
 
 print("drills ...", flush=True)
 drill("drill_leg_L", +1, "#d9534f")
@@ -1593,5 +1662,6 @@ P["TIE"] = dict(holes=[[L, P["TIE_Y"], z_] for z_ in P["TIE_HOLES_Z"]], knot=[ro
                 bar=dict(x=[TIE_BAR[0], X_TP], z=[TIE_BAR[1], TIE_BAR[2]], y=[-RYT, RYT]))
 add("tow_line", line_mesh(), "electronics", "#e9c46a", printable=False, step=False,
     note="Tow line Ø1.2 (v37): tied round the FRAME's tie bar (6.5 x 5 PPA-CF across the tail bay, front edges r 2): in through the tail cover's upper hole, over the bar, round its front, under it and out of the lower hole, the ends knotted behind the cover (inside the pusher's Ø14 hole). The cover only guides it")
+P["EDGE_FIX"] = EDGE_LOG
 json.dump(dict(version=os.environ.get("KV", "v36"), P=P, ground=GROUND, parts=parts), open(os.path.join(OUT, "parts.json"), "w"), indent=1)
 print("parts:", len(parts), "L =", L, "t =", round(time.time() - T0), "s")

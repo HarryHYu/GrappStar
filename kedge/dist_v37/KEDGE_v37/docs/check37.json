@@ -3,15 +3,15 @@
  "swing": {},
  "stops": {
   "deploy_at": 0.0,
-  "deploy_+1": 11.94,
-  "deploy_+2.5": 40.62,
+  "deploy_+1": 10.74,
+  "deploy_+2.5": 38.0,
   "fold_at_0": 0.0,
   "fold_-1": 0.0,
-  "fold_-3": 9.22,
+  "fold_-3": 9.2,
   "leg_rest_-0.5": 0.0,
-  "leg_rest_+2": 98.1,
+  "leg_rest_+2": 93.51,
   "leg_fold_0": 0.0,
-  "leg_fold_-2": 598.43
+  "leg_fold_-2": 597.95
  },
  "slides": {
   "cover_top": {},
@@ -55,5 +55,5 @@
  "thin": {},
  "stops_ok": true,
  "step_deg": 1.0,
- "seconds": 120.1
+ "seconds": 162.0
 }

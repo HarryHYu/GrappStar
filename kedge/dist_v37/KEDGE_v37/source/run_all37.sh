@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 PY=.venv/bin/python
 STEP=1 KV=v37 timeout 3000 $PY kedge_v37.py out37 > out37.gen.log 2>&1 || { tail -20 out37.gen.log; exit 1; }
-grep -E "wt=False|WARNING cut|WARNING mesh|chamfer skipped|fillet skipped" out37.gen.log && exit 1 || true
+grep -E "wt=False|WARNING cut|WARNING mesh|chamfer skipped|fillet skipped|REJECTED" out37.gen.log && exit 1 || true
 $PY meshes.py out37 > /dev/null
 timeout 3000 $PY check37.py out37 --step 1 --slides > out37.check.log 2>&1 || true; tail -1 out37.check.log
 grep -q "CHECK CLEAN" out37.check.log || { echo "check37 not clean"; exit 1; }
@@ -23,4 +23,5 @@ $PY audit37.py out37; $PY runsheet37.py out37 pack_v37; ./mkpub.sh out37 pub37 >
 timeout 900 node shots.js out37 > /dev/null
 $PY sheet.py out37; rm -f out37/_c*.png out37/_s*.png out37/_shots.json
 timeout 1800 node review37.js out37 views37.json
+$PY lockwire37.py out37 out37/review/c22_lock_wire_section_y23.png 2> /dev/null
 echo "v37 pipeline done"

@@ -12,6 +12,10 @@ Rows (all holes vertical, the part flat on the bed, no supports):
             under a lip, + 0.2 / 0.3 / 0.4 a side, default 0.3)
   F  snap   the nose: three spigot ring segments with the groove 0.3 / 0.45 / 0.6 deep (default 0.45); the TPU test ring (printed with
             the TPU parts) snaps into each: pick the one that holds by hand and still comes off
+  G  wire   the drill's lock wire (v37 round 2): two bushing stubs (the arm's Ø15.8 end with the wire groove, channel play 0.10 / 0.20
+            a side, default 0.10) and two hub rings (the auger's base: bore 16.3, OD 18.7, its groove and the tangential hole). Slide a
+            ring on its stub, push a straightened paperclip (Ø1.0) in through the hole round the groove, bend the tail into the hole's
+            mouth: the ring must spin freely and not come off when you pull hard. Use the 0.10 pair unless the wire jams
 Pins (the male halves, nominal size, printed standing): Ø9 D pin, Ø6 D pin, 12 x 10 plug, 1.2 test strip, hook, TPU ring."""
 import sys, os, json, math
 from build123d import *
@@ -96,6 +100,30 @@ for k, dpt in enumerate([0.3, 0.45, 0.6]):
     for j in range(k + 1):
         tr = tr - bx(R1 + 0.6, R1 + 2.0, -0.4 + 1.4 * j, 0.2 + 1.4 * j, 1.5, 3.0)
     parts["coupon_F_tpu_ring_%d" % (k + 1)] = Pos(0, 0, 2.5) * tr
+# --- row G: the lock wire. Stub = the arm's bushing (Ø15.8) on a Ø22 flange (its top is the arm's shoulder face); ring = the auger's
+# base (bore 16.3, OD 18.7, from 0.2 over the shoulder); grooves and hole as the generator (P["LOCK_WIRE"])
+LW = P.get("LOCK_WIRE", dict(d=1.0, bushing_groove=[7.45, 10.05, 11.25], hub_groove=[8.65, 9.925, 11.375], r_centre=8.05, x=10.65))
+SH = 8.5                                                # the shoulder face (arm frame x)
+for k, play in enumerate([0.10, 0.20]):
+    rb = LW["bushing_groove"][0] - 2 * (play - 0.10)
+    stub = Cylinder(11.0, 2.0, align=(Align.CENTER, Align.CENTER, Align.MIN)) + Pos(0, 0, 2.0) * Cylinder(7.9, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    g0, g1 = LW["bushing_groove"][1] - SH + 2.0, LW["bushing_groove"][2] - SH + 2.0
+    stub = stub - (Pos(0, 0, g0) * (Cylinder(9.0, g1 - g0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(rb, g1 - g0, align=(Align.CENTER, Align.CENTER, Align.MIN))))
+    stub = stub - Cylinder(5.0, 30)                     # (hollow: less plastic)
+    for j in range(k + 1):
+        stub = stub - bx(9.6, 11.1, -0.3 + 1.4 * j, 0.3 + 1.4 * j, 1.0, 2.1)
+    parts["coupon_G_stub_%d" % (k + 1)] = stub
+    rh = LW["hub_groove"][0] + 2 * (play - 0.10) * 0.0
+    ring = Cylinder(9.35, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(8.15, 7.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    h0, h1 = LW["hub_groove"][1] - SH - 0.2, LW["hub_groove"][2] - SH - 0.2
+    ring = ring - (Pos(0, 0, h0) * (Cylinder(rh, h1 - h0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(8.0, h1 - h0, align=(Align.CENTER, Align.CENTER, Align.MIN))))
+    rr = LW["d"] / 2 + 0.10; zc = LW["x"] - SH - 0.2
+    td = [(rr * math.cos(a), rr * math.sin(a)) for a in np.linspace(math.radians(-225), math.radians(45), 28)] + [(0.0, rr * math.sqrt(2))]
+    hole = extrude(Plane.XZ.offset(-8.0) * Polygon(*td, align=None), amount=16.0)     # a through chord, y -8..8 (teardrop point up)
+    ring = ring - Pos(LW["r_centre"], 0, zc) * hole
+    for j in range(k + 1):
+        ring = ring - bx(-9.6, -8.6, -0.3 + 1.4 * j, 0.3 + 1.4 * j, 4.5, 6.01)
+    parts["coupon_G_ring_%d" % (k + 1)] = ring
 # --- pins (nominal, like the real parts)
 parts["coupon_pin_D9"] = dz(9.0, 14.0, 0.0, flat=9.0 / 2 - 0.5)
 parts["coupon_pin_D6"] = dz(6.0, 14.0, 0.0, flat=1.9)

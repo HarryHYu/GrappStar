@@ -136,6 +136,7 @@
   "CELL_Z": -9.0,
   "CONTACT": 3.6,
   "MIDPLATE": 0.3,
+  "LOCK_WIRE_D": 1.0,
   "TIE_Z": -3.25,
   "TIE_D": 2.6,
   "TIE_WEB": 3.2,
@@ -165,7 +166,8 @@
    "pocket": 0.3,
    "box": 0.2,
    "stop": 0.15,
-   "snap": 0.45
+   "snap": 0.45,
+   "wire": 0.1
   },
   "KICK_DEG": 178.0,
   "LIP_T": [
@@ -221,6 +223,22 @@
    43.5,
    56.5
   ],
+  "LOCK_WIRE": {
+   "d": 1.0,
+   "r_centre": 8.05,
+   "x": 10.65,
+   "bushing_groove": [
+    7.45,
+    10.05,
+    11.25
+   ],
+   "hub_groove": [
+    8.65,
+    9.925,
+    11.375
+   ],
+   "hub_behind": 1.225
+  },
   "AUGER_L": 92.63,
   "POD_XS": 35.47,
   "POD_S0": 8.7,
@@ -363,6 +381,129 @@
      11.15
     ]
    }
+  },
+  "EDGE_FIX": {
+   "frame": {
+    "edges": 1233,
+    "mm": 650.0,
+    "at_0p6": 975,
+    "at_0p4": 124,
+    "at_0p25": 134,
+    "skipped": 631,
+    "expected_mm3": 111.97,
+    "removed_mm3": 118.51,
+    "pass2_edges": 0,
+    "extended": 867
+   },
+   "tail_plate": {
+    "edges": 470,
+    "mm": 243.7,
+    "at_0p6": 417,
+    "at_0p4": 51,
+    "at_0p25": 2,
+    "skipped": 0,
+    "expected_mm3": 35.62,
+    "removed_mm3": 35.15,
+    "pass2_edges": 0,
+    "extended": 123
+   },
+   "cover_top": {
+    "edges": 493,
+    "mm": 213.6,
+    "at_0p6": 485,
+    "at_0p4": 2,
+    "at_0p25": 6,
+    "skipped": 14,
+    "expected_mm3": 38.4,
+    "removed_mm3": 37.62,
+    "pass2_edges": 0,
+    "extended": 350
+   },
+   "hatch": {
+    "edges": 48,
+    "mm": 83.8,
+    "at_0p6": 46,
+    "at_0p4": 2,
+    "at_0p25": 0,
+    "skipped": 4,
+    "expected_mm3": 15.05,
+    "removed_mm3": 16.27,
+    "pass2_edges": 0,
+    "extended": 23
+   },
+   "nose": {
+    "edges": 166,
+    "mm": 121.3,
+    "at_0p6": 139,
+    "at_0p4": 13,
+    "at_0p25": 14,
+    "skipped": 93,
+    "expected_mm3": 21.18,
+    "removed_mm3": 19.64,
+    "pass2_edges": 0,
+    "extended": 117
+   },
+   "righting_leg": {
+    "edges": 103,
+    "mm": 91.4,
+    "at_0p6": 103,
+    "at_0p4": 0,
+    "at_0p25": 0,
+    "skipped": 4,
+    "expected_mm3": 16.44,
+    "removed_mm3": 18.3,
+    "pass2_edges": 0,
+    "extended": 0,
+    "note": "run-on along the lines rejected (not 1 closed body after the cut (1, watertight False; bodies); listed edges only"
+   },
+   "leg_plug_L": {
+    "edges": 71,
+    "mm": 18.0,
+    "at_0p6": 71,
+    "at_0p4": 0,
+    "at_0p25": 0,
+    "skipped": 0,
+    "expected_mm3": 3.24,
+    "removed_mm3": 2.91,
+    "pass2_edges": 0,
+    "extended": 69
+   },
+   "leg_plug_R": {
+    "edges": 78,
+    "mm": 17.9,
+    "at_0p6": 78,
+    "at_0p4": 0,
+    "at_0p25": 0,
+    "skipped": 0,
+    "expected_mm3": 3.23,
+    "removed_mm3": 2.9,
+    "pass2_edges": 0,
+    "extended": 73
+   },
+   "drill_leg_L": {
+    "edges": 125,
+    "mm": 77.1,
+    "at_0p6": 117,
+    "at_0p4": 4,
+    "at_0p25": 4,
+    "skipped": 6,
+    "expected_mm3": 13.33,
+    "removed_mm3": 14.17,
+    "pass2_edges": 0,
+    "extended": 54
+   },
+   "drill_leg_R": {
+    "edges": 125,
+    "mm": 77.1,
+    "at_0p6": 117,
+    "at_0p4": 4,
+    "at_0p25": 4,
+    "skipped": 6,
+    "expected_mm3": 13.33,
+    "removed_mm3": 14.17,
+    "pass2_edges": 0,
+    "extended": 56
+   }
   }
  },
  "ground": -21.0,
@@ -391,7 +532,7 @@
     52.6,
     41.6
    ],
-   "volume_cm3": 40.0,
+   "volume_cm3": 39.96,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -424,7 +565,7 @@
    "dims": [
     4.0,
     42.0,
-    41.4
+    41.1
    ],
    "volume_cm3": 3.98,
    "watertight": true,
@@ -459,7 +600,7 @@
    "dims": [
     93.9,
     26.2,
-    8.6
+    8.5
    ],
    "volume_cm3": 5.33,
    "watertight": true,
@@ -531,7 +672,7 @@
     26.2,
     8.0
    ],
-   "volume_cm3": 6.45,
+   "volume_cm3": 6.44,
    "watertight": true,
    "nsolids": 1,
    "material": "PETG",
@@ -563,8 +704,8 @@
    "orient": "tip down on the bed (flat \u00d822), TPU 95A",
    "dims": [
     20.0,
-    42.0,
-    37.0
+    41.4,
+    36.4
    ],
    "volume_cm3": 4.33,
    "watertight": true,
@@ -940,7 +1081,7 @@
    "orient": "outer face up, no supports",
    "dims": [
     6.4,
-    6.2,
+    5.9,
     5.5
    ],
    "volume_cm3": 0.11,
@@ -975,7 +1116,7 @@
    "orient": "outer face up, no supports",
    "dims": [
     6.4,
-    6.2,
+    5.9,
     5.5
    ],
    "volume_cm3": 0.11,
@@ -1013,7 +1154,7 @@
     18.9,
     27.4
    ],
-   "volume_cm3": 3.75,
+   "volume_cm3": 3.71,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -1050,7 +1191,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 6.96,
+   "volume_cm3": 6.92,
    "watertight": true,
    "nsolids": 1,
    "material": "PLA",
@@ -1146,6 +1287,35 @@
    "nsolids": 1
   },
   {
+   "name": "drill_leg_L_wire",
+   "file": "drill_leg_L_wire.stl",
+   "group": "electronics",
+   "color": "#9aa0a6",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Lock wire (v37 round 2): \u00d81.0 steel (a straightened paperclip), pushed in through the hole near the auger's base, about 300 deg round the channel between the arm's bushing groove and the hub's groove, its tail bent into the hole's mouth. It keeps the auger on the arm when the screw pulls (more than 100 N), the auger still turns freely. Out: lift the tail, pull it with pliers",
+   "parent": "drill_leg_L",
+   "printable": false,
+   "orient": null,
+   "dims": [
+    1.0,
+    17.1,
+    17.1
+   ],
+   "volume_cm3": 0.03,
+   "watertight": true,
+   "nsolids": 1,
+   "mass_g": 0.3
+  },
+  {
    "name": "drill_leg_R",
    "file": "drill_leg_R.stl",
    "group": "legs",
@@ -1169,7 +1339,7 @@
     18.9,
     27.4
    ],
-   "volume_cm3": 3.75,
+   "volume_cm3": 3.71,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -1206,7 +1376,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 6.96,
+   "volume_cm3": 6.92,
    "watertight": true,
    "nsolids": 1,
    "material": "PLA",
@@ -1300,6 +1470,35 @@
    "volume_cm3": 0.05,
    "watertight": true,
    "nsolids": 1
+  },
+  {
+   "name": "drill_leg_R_wire",
+   "file": "drill_leg_R_wire.stl",
+   "group": "electronics",
+   "color": "#9aa0a6",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Lock wire (v37 round 2): \u00d81.0 steel (a straightened paperclip), pushed in through the hole near the auger's base, about 300 deg round the channel between the arm's bushing groove and the hub's groove, its tail bent into the hole's mouth. It keeps the auger on the arm when the screw pulls (more than 100 N), the auger still turns freely. Out: lift the tail, pull it with pliers",
+   "parent": "drill_leg_R",
+   "printable": false,
+   "orient": null,
+   "dims": [
+    1.0,
+    17.1,
+    17.1
+   ],
+   "volume_cm3": 0.03,
+   "watertight": true,
+   "nsolids": 1,
+   "mass_g": 0.3
   },
   {
    "name": "coupler_L",

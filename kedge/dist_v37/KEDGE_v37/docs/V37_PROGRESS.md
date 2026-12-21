@@ -146,14 +146,68 @@ The numbers are in "Results" at the end (final run of run_all37.sh, 20 Dec 22:05
 
 ## Not perfect (and why)
 
-- Drill unit pull-out (above): needs a re-laid pod; v37 has the pull test and tape.
+- Drill unit pull-out: FIXED in round 2 (the lock wire, below).
 - Deploy N20: held by its shaft in the couplers and the lid, not by a screwed part (no frame in reach of an insert).
 - Ø6 leg couplers at a hard landing: about 24 MPa shear across the layers, over what PPA-CF takes between layers; the worms would
   likely let go first (bench test B2).
-- 90 deg corners stay unrounded on the outside (above): rounding every edge of the frame in the CAD kernel is not reliable, and
-  printed corners round off a little anyway. Every knife edge longer than 2.4 mm on a PPA-CF or PETG part is gone.
+- Outer corners: round 2 chamfers 58 % of them (below); the rest are listed with the reason.
 - The nose's snap is tested on a full ring on the coupon, but the real nose is open at the top over its last 5 mm (the leg's flute),
   so it grips less: the run sheet says to go one step tighter if it pulls off easily.
 - Sharp drill points: they may snag when the dart is reeled home tail first (Harry's call, 20 Dec).
 - The frame still needs tree supports from the build plate (belly lips, lobes, nose seat, camera tube); everything inside bridges.
 - The righting sim uses the v36-style collision model with v37 masses (hull CG x 83.1 in the job, the CAD now 82.6).
+
+## Round 2 (coordinator review, 20 to 21 Dec): drill lock wire, outer edges
+
+DRILL UNIT RETENTION (was the open gap). Chosen: a LOCK WIRE, the wire version of a quick-connect hairpin. A U-pin's bend would stand
+outside the hub's Ø18.7, which may not grow (0.5 from the rail), and two straight pins walk out along their own axis (the groove's
+friction runs along them). Retention on the motor (fingers on the gearbox face) was rejected: the pull would then go through the N20's
+output shaft into its gearbox, which takes only a few N along its axis.
+- A ring channel round the arm's bushing: a groove in the bushing (0.45 deep, x 10.05 to 11.25 from the pivot, round the motor's terminal
+  space: 1.25 of wall left at the can's round sides) and a groove in the hub's bore (0.5 deep, x 9.925 to 11.375: 1.225 of hub behind
+  it, 0.7 of hub wall over it). A Ø1.0 steel wire (a straightened paperclip) is pushed in through a tangential Ø1.2 teardrop chord hole
+  in the hub (through both sides) and on round the channel (about 300 deg); its tail is bent into the hole's mouth, inside the hub's
+  outline. Play 0.1 a side radially (FIT "wire"), the hub moves 0.25 along the axis before the wire takes the pull.
+- The hub still turns freely (the wire turns with it in the bushing's groove). It comes apart: lift the tail, pull the wire with pliers
+  (or push it out from the other side of the chord).
+- Load path: auger -> hub groove -> wire -> bushing groove -> arm; the motor, its shaft and the gearbox carry none of the pull.
+- Design pull 100 N a drill (calc37): the auger's thread can pull at most about 34 N at the motor's stall (2 pi T eta / p, T 0.13 N m,
+  eta 0.5, pitch 12), the tow about 4 N; 100 N is the coordinator's 50 N x 2 and SF 3 on the motor. At 100 N: hub groove flank 7.7 MPa
+  (SF 6.5 on PLA), hub ring behind the groove 1.8 MPa, hub wall over it 2.5 MPa across the layers (SF 5.9), bushing flank 5.5 MPa (SF 14),
+  bushing section 1.6 MPa, wire 2.4 MPa. Pull-out about 500 N. Friction while it pulls 100 N: 0.16 N m (0.05 at 34 N).
+- Printing: the hub's groove is a 0.5 internal step near the bed (the auger prints standing on its base); the chord hole is a horizontal
+  Ø1.2 teardrop. Known small flaw: where the chord leaves the hub's outside its edge is a 30 deg feather (about 4.4 mm of edge per
+  auger, PLA): the wire's bent tail lies in it.
+- Fit coupon row G: two bushing stubs (play 0.10 / 0.20) and two hub rings with the hole; run sheet: the wire step in the pods step and
+  "paperclips" in the parts list.
+
+OUTER EDGES. Target: no exposed outer edge of the folded dart sharper than a 0.6 chamfer. Tried first in the CAD kernel (chamfer the
+edges the scan lists, in groups, check each result): it chamfered 6 of 99 edges on the tail cover, 4 of 44 on the top cover, about half
+on the frame and broke the frame's tessellation once. Most of these edges sit on faceted surfaces (arcs made of 0.25 to 0.6 mm polygon
+facets from the 2D profile tools: shapely buffers, polygon revolves), where a kernel chamfer has no room. So the chamfers are cut into
+the print meshes with exact mesh booleans (edgefix37.py): for every listed edge a 45 deg wedge 0.6 back along both faces (0.4 or 0.25
+where a side face is narrower), run on along its sharp line to the next corner; checked closed and one body, else the part keeps its
+mesh. The edge list is edges_fix37.json (merge_edges37.py adds a scan's exposed edges; 3 scans merged). The STL / 3MF / npz carry
+the chamfers (every check uses them); the STEP files are the CAD solids without them (run sheet says so). The edge scan now judges a
+corner over 0.3 mm (so the 0.02 mm facet steps a mesh boolean leaves along a chamfer do not count).
+
+Round 2 results (final run, 21 Dec 01:00):
+- check37 at 1 deg CLEAN, the lock wires included (0.1 clear of both grooves, 0.1 in the hole); stops deploy +1 deg 10.7 mm3, +2.5 deg
+  38.0, fold -3 deg 9.2, leg rest +2 deg 93.5, leg fold -2 deg 598 (the chamfers take a little off the stop corners: contact area 41.5 mm2,
+  stop 198 N a pod, peak 6.2 MPa); every slide clear. The hub and the wire stay inside Ø18.7: the hub sweep is unchanged (0.5 to the rail).
+- Belly steps: nose -> belly cover -0.16, belly cover -> tail cover -0.43 (all backward): the belly cover's lead-in went to 0.8, under the
+  nose's chamfered rim (with 0.4 it was a 0.24 forward step).
+- Mass 252.5 g, CG folded x 82.6, y 0.08, z +1.0 (chamfers -0.4 g, wires +0.6 g); flight and righting as before (same mass): nose first in
+  every case, worst AoA 18.9 / 30.0 deg; launcher fit FITS, no dart overlap.
+- Walls: PPA-CF parts 0 except the frame 1.9 mm3 (slivers <= 0.34) and the arms 0.02; augers 4.2 each (the 0.7 hub wall over the wire
+  groove and the hole's mouths, see above).
+- Outer edges, exposed sharp length before -> after: frame 455 -> 160 mm, tail cover 134 -> 68, top cover 66 -> 20, lid 35 -> 5, drill arms
+  55 -> 13 each, righting leg 30 -> 39, leg plugs 0 -> 2, nose 50 -> 50 (TPU), belly cover 0 -> 0; all parts 879 -> 371 (the augers' thread
+  crests and points are sharp on purpose and not counted). Knife edges (60 deg or sharper): frame 8.2 mm in short bits, arms 2.8, nose 7.3.
+- Also changed for it: the lead hole's rim on each arm head has a 0.7 countersink; past the leg plug the plug's insertion bore through the
+  lobe is a slot with 0.6 x 45 deg edges (it broke out of the lobe top as two 69 deg cusps).
+- What is left and why: the frame's remaining 160 mm are mostly edges on faceted surfaces where a 0.25 chamfer does not fit between facets
+  (the rail's outer face where the pod sweep cuts it, x 58 to 67; the lower lobes' aft corners; the plug slot's front cusp), short bits
+  where a chamfer meets a curved face, and 48 mm in pieces under 1 mm. The tail cover keeps 36 mm on the leg pad recess's back edge (it
+  runs into the faceted r 2.5 top roll). The leg's grew where the frame's and covers' edges next to it were chamfered and its own edge now
+  stands proud. The nose is TPU (soft). Getting the rest to zero needs the faceted profiles rebuilt from true arcs (v38).

@@ -1383,8 +1383,8 @@ def build_tail_plate():
     tp = tp - (Pos(X_TP - 1, 0, ZU) * extrude(Plane.YZ * RectangleRounded(9.6, 3.9, 1.2), amount=10))   # USB-C window
     for s in (1, -1):                                                                     # two M3 x 8, heads under the pusher face
         tp = tp - cylx(P["SCREW_CLR"], 10, X_TP - 2, y=s * TP_SCREW_Y, z=TP_SCREW_Z)
-        tp = tp - cylx(6.2, 2.9, L - 2.8, y=s * TP_SCREW_Y, z=TP_SCREW_Z)                     # round 3: 1.2 of floor under the head (a cap head stands 0.2
-        tp = tp - Solid.make_cone(P["SCREW_CLR"] / 2 + 0.5, P["SCREW_CLR"] / 2 - 0.01, 0.51, Plane(origin=(L - 2.8 + 0.01, s * TP_SCREW_Y, TP_SCREW_Z), z_dir=(-1, 0, 0)))   # proud, outside the pusher's |y| 11; 0.5 x 45 deg at the hole: a countersunk one sits 0.8 under)
+        tp = tp - cylx(6.2, 3.2, L - 3.1, y=s * TP_SCREW_Y, z=TP_SCREW_Z)                     # round 3: a cap head 0.1 under the face (proud, it met base's seat
+        tp = tp - Solid.make_cone(P["SCREW_CLR"] / 2 + 0.5, P["SCREW_CLR"] / 2 - 0.01, 0.51, Plane(origin=(L - 3.1 + 0.01, s * TP_SCREW_Y, TP_SCREW_Z), z_dir=(-1, 0, 0)))   # switch rod and yoke); the 0.9 floor is clamped flat on the tail block and the insert (compression only); 0.5 x 45 deg at the hole: a countersunk head seats too
         tp = tp - Solid.make_cone(3.1 + 0.5, 3.1 - 0.01, 0.51, Plane(origin=(L + 0.01, s * TP_SCREW_Y, TP_SCREW_Z), z_dir=(-1, 0, 0)))   # 0.5 x 45 deg
     for nm_, (y0, y1, z0, z1) in JST.items():                                             # openings for the plugs (recessed headers); round 3
         zt_ = z1 - 0.5                                                                    # (review S8): a 0.5 lip over the header's top rim holds
@@ -1962,7 +1962,7 @@ def screw_along(p0, d, L_, head="csk"):
 for s in (1, -1):
     for (xc, zc) in CAP_HOLES:
         SCR.append(screw_along((xc, s * (CAP_Y1 - 1.25), zc), (0, -s, 0), 8.0, head="cap"))      # round 3: modelled as a cap head (the worst case: 1.75 proud)
-    SCR.append(screw_along((L - 2.8, s * TP_SCREW_Y, TP_SCREW_Z), (-1, 0, 0), 8.0, head="cap"))  # round 3: M3 x 8 cap in the tail cover's counterbores (0.2 proud)
+    SCR.append(screw_along((L - 3.1, s * TP_SCREW_Y, TP_SCREW_Z), (-1, 0, 0), 8.0, head="cap"))  # round 3: M3 x 8 cap in the tail cover's counterbores (0.1 under the face)
 SCR.append(screw_along((HOLD_SCREW[0], HOLD_SCREW[1], KZ + 3.2), (0, 0, 1), 8.0, head="cap"))   # v37: holds the leg N20 holder up in its well
 hw("screws", union_all(SCR), "#8a9099", "M3 x 8 screws, 5 (round 3, Harry: no buying; nothing else): every seat takes a cap head or a countersunk one (2 pod caps: a countersunk head sits 0.45 under the face, a cap head 1.75 proud, as modelled; 2 for the tail cover; 1 up through the leg N20 holder's foot); each into a brass heat-set insert; none carries the tow, the stops or the launch push")
 hw("inserts", union_all(INS), "#c9a227", "M3 x 4 x 5 brass heat-set inserts in the frame (5 long; holes Ø4.0 x 6 deep as base's): 2 for the caps, 2 for the tail cover (in the tail blocks), 1 for the holder = 5 (two more are used as the drills' jam nuts, not heat-set)")

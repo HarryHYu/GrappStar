@@ -221,8 +221,17 @@ fit-test plates T and U), KEDGE_v37_run_sheet.pdf (coupon step 0, screws and ins
 Round 2 results (out37, 21 Dec): check37 CLEAN at 1 deg (incl. the lock wires), stops deploy +2.5 deg 38.0 mm3 / fold -3 deg 9.2, every slide;
 belly steps all backward (the belly cover's lead-in is 0.8 under the nose's chamfered rim); mass 252.5 g, CG folded x 82.6, z +1.0;
 ALL STEP VALID; walls: PPA-CF parts 0 except the frame 1.9 mm3 (slivers <= 0.34) and the arms 0.02; augers 4.2 (the wire groove and hole).
+Round 3 results (out37, 21 Dec, final): check37 CLEAN at 1 deg with every slide (stops deploy +2.5 deg 38.0 mm3 / fold -3 deg 9.2;
+drill leads 1.06 clear over the swing; LINE TIE zone: line 1.78 from the tail cover, strands r 4.84 and window r 6.81 at the pusher
+face, inside its Ø14 hole); mass 254.5 g, CG folded x 82.33, z +1.02 (printed 120.9); calc37 at 75 N: tie bar 6.1 MPa at its r 0.4
+roots (Kt 1.71, in the layers, SF 13), tie block root 4.6 MPa across the layers (Kt 1.22, SF 4.4), jam insert holds 0.23 N m against the
+0.13 stall; walls: PPA-CF 0 but the frame 2.3 mm3 (slivers), the arms 0.47 (one 1.1 spot), the tail cover 12.7 mm3 (its 0.9 floor under
+the screw heads, clamped on the tail block); edges 376.6 mm left (V37_PROGRESS lists each cluster and why); ALL STEP VALID; wire room
+OK; launcher_fit (D51, DART_DX -8) FITS, no dart overlap, rope clear (only base's own line model); flight nose first in every case (worst AoA 18.6 / 30.0); righting / tow sim loam 80/80, sand 20/20, poses 30/30, paths
+40/40, deploy worm 0.00 N m; retired37: no retired words, hardware matches (5 M3 x 8, 7 inserts, 2 nuts, 2 paperclips).
 Open: the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has no screwed hold-down, the remaining
-outer corners (V37_PROGRESS.md lists them), the wire hole's two mouths on each auger are 30 deg feathers (PLA).
+outer corners (V37_PROGRESS.md lists them by cluster), the auger's lock wire mouth is a 30 deg feather (PLA), the line on printed
+PPA-CF (polish the bar, watch the line).
 Tools: kedge_v37.py, check37.py, calc37.py, mass37.py, flight37.py, steps37.py, walls37.py, edges37.py, wires37.py, wireroom37.py,
 coupon37.py, pack37.py, pack37_fit.py (PLA fit plates T, U), stepcheck37.py, audit37.py, runsheet37.py, review37.js + views37.json,
 run_all37.sh, make_dist37.sh, edgefix37.py + merge_edges37.py + edges_fix37.json, sim_righting/v37_check/run37_shared.mjs + summarize37.py.

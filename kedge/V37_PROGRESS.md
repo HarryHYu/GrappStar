@@ -234,26 +234,33 @@ BLOCKING
   (static) and over the deploy swing as a path slot -> 1.3 out -> 1.5 above the arm's hole -> the hole: clear of the arm, auger, frame, lid,
   cover and cap by 0.71 at every degree; its length changes by 4.6 over the swing (it slides through the slot). The service loop is inside
   the bay, not outside: outside it would hang next to the turning auger. Launcher fit includes all of them.
-- B3 drill drive (confirmed). Fixed: two M3 nuts jammed together on the motor's shaft drive a hex pocket 7.4 long (x 40.54 to 47.94: the
-  pair plus 1.2 float each way), the spine bore is a Ø3.1 clearance bore (no thread cut in the PLA); the taper start follows the bore, so
-  the point is 1.3 further out (POD_TIP 102.6; the folded tips stay 1.7+ clear of the tail blocks over the swing). The hub floats between
-  the shoulder (push, 0.2 away) and the lock wire (pull, 0.33 away); the motor sits 0.4 off its post (M5: more than the shoulder's 0.2).
-  A printed nut gauge (coupon plate) sets the first nut 6.4 from the gearbox face. Buy 4 M3 nuts (two per drill). calc37: 0.13 N m stall
-  gives 9 N a flat on the hex (about 2 MPa); a hand-jammed pair holds about 600 N mm.
+- B3 drill drive (confirmed). Fixed: ONE M3 nut on the motor's shaft drives a hex pocket 5.0 long (x 40.54 to 45.54: the nut plus 1.2
+  float each way); an M3 x 4 x 5 brass insert screwed on COLD against it is its jam nut (Harry, 21 Dec: no buying; he has 2 nuts and 40
+  inserts; the first fix used two jammed nuts, 4 in all). The insert (Ø4.2 over the knurl) never touches the hex's flats (5.85) and goes
+  on the side drilling pushes the nut into: the right-hand auger's shaft turns clockwise seen from the back, the soil holds the auger,
+  so its nut is urged toward the gearbox on the right-hand thread: its insert sits on the gearbox side (x 36.84 to 41.84, 1.37 from the
+  gearbox face, in the roof cone); the left drill's on the tip side (x 44.24 to 49.24, in a Ø5.0 bore to 50.54 with the same float, 45
+  deg cones at both ends: no flat ceilings point up). Drilling out relies on the jam's preload (calc37). The spine bore is a Ø3.1
+  clearance bore; the taper start follows it, so the point is 1.3 further out (POD_TIP 102.6). The hub floats between the shoulder
+  (push, 0.2 away) and the lock wire (pull, 0.33 away); the motor sits 0.4 off its post. The nut gauge (coupon plate) sets the nut 6.4
+  from the gearbox face; its slot (4.6) passes an insert, and it has the auger's hex and the insert's bore to try them in.
 - B4 run sheet: the decks are wired and TESTED before any coupler, pod or the leg goes on: first power-up (or a bench supply on the power
   loop socket), the direction test with bare stubs and the drill motors on the bench, then the stub flats set with the worms themselves
   (deploy and leg stubs' D flats UP, which is how the couplers' flats sit with the pods and the leg folded), power off, then couplers, pods,
   leg, plugs, nose.
-- B5 line (confirmed). Fixed: the line loops round a steel M3 x 30 cap screw across the tail bay (axis y, x 151.6, z -3.25), 4.4 inside the
-  open tail end: tail cover off, push a loop of the line in, push the screw through it from the left flank's counterbore into a brass insert
-  in the right tail block (3.8 of thread), thread the ends out through the cover's holes, cover on. Two bosses on the JST block carry the
-  screw 3.6 either side of the line; the v37 tie bar and its bosses are gone (and with them M3's 0.3 slit). At 75 N: 101 MPa in the screw
-  between the bosses (8.8 yield 640: SF 6.3), 312 MPa if the bosses gave way (SF 2.1); boss bending across the layers 8.4 MPa. The tail
-  cover's screws moved into the tail blocks (y +-14.85, z 3.4, cap heads in counterbores); the tail blocks run forward to x 147.2 below z 7
-  round the line screw and those inserts (the augers sweep 1.7+ outside r 21 there). Line holes' edges rounded r 1.0 (was a 0.6 cone).
-  Harry has M3 x 8 only: BUY one M3 x 30 cap screw (partly threaded is best). The frame-bar fallback was not kept (it cannot be threaded).
-
-SHOULD FIX
+- B5 line (confirmed). First fix: a steel M3 x 30 line screw across the tail bay. Harry (21 Dec): "no buying anything", "why do we
+  need a screw for the rope... printing ppacf is much stronger", "design it elegantly, like a tapered, smooth way so the force doesn't go
+  into a sharp corner". Final: the line ties round a Ø4 PPA-CF BAR printed across a 2.4 slot in the frame's TIE BLOCK on the centre line
+  at the tail (bar centre x 153.6, z -3.0). Threaded from OUTSIDE at any time, nothing opened: through a 3.2 x 6.4 window in the tail
+  cover (a stadium, y -1.6..1.6, z -6.2..0.2, inside the pusher's Ø14 hole: r 6.66 at most), in over the bar, round its front (a 1.6
+  channel guides a paperclip leader round), out under it; bowline 3.5 behind the tail face. The bar's roots in the slot walls are r 0.4,
+  the slot's mouth at the block's aft face r 1.5; the block stands flush with the JST block's front and aft faces (no notch where its
+  bending stress peaks), r 3 fillets at its sides into the JST block's top, which is the bay floor from rail to rail on the keel, with
+  r 3 fillets at its front corners into the rails: bar -> block -> floor -> rails and keel, no sharp re-entrant corner on the way. The
+  line is 0.05 off the bar in the model, 1.78 from the cover (which carries no tow) and 0.15 under deck 1 (check37 "line_tie"). The
+  tail cover's screws are in the tail blocks (y +-14.85, z 3.4, Ø6.2 counterbores take a cap or a countersunk head); the tail blocks
+  run forward to x 146 round those inserts, their bottom rising 45 deg (no support). The tie bar of rounds 1-2 sat under the decks and
+  could not be threaded; this one is in reach through the window.
 - S1 deck 1: its rail lips are FIT slide (0.3) over its top; the TPU clamps are built for the deck pushed up 0.3 against them (the deck
   rides over them going in, 15 mm3 of designed squeeze each, like the clamps' 6.5 mm3 on the cells); front tongue slot 0.4 under and 0.2
   over the deck pushed up; the clamp seats stop 0.1 under the deck. With deck 1 up 0.3 the VTX would touch deck 2: deck 2 has a 0.35 relief
@@ -280,14 +287,20 @@ SHOULD FIX
   lips' roots and ledges (except over the BNO085) and under the cell clamp seats; the closed void between the camera tube and the holder's
   well is filled (its 22 wide roof was an internal bridge). The pack now splits every part's down-facing area into plate-reachable,
   bridged inside and unreachable (the run sheet prints that, no hand-written "none").
-- S11 stale notes: all fixed (couplers Ø9, no CA, no tie bar or T-slots, cap bore Ø8.4, holder screw, clamps, deck, rails 11.15..13.15,
-  inserts 6, arms on the inner face, cell clamps on their inner face, the supports column). New check retired37.py (in run_all37.sh):
-  fails the pipeline if a retired word or number is in the notes, the print report, the wire list or the run sheet PDF.
+- S11 stale notes: all fixed (couplers Ø9, no CA, no T-slots, cap bore Ø8.4, holder screw, clamps, deck, rails 11.15..13.15, the
+  inserts, arms on the inner face, cell clamps on their inner face, the supports column; the tail cover's note still said "countersunk
+  into the tie bar's bosses": fixed; the run sheet's step numbers 4.15 / 4.17 / 15 were off by one: fixed). New check retired37.py (in
+  run_all37.sh): fails the pipeline if a retired word or number is in the notes, the print report, the wire list or the run sheet PDF,
+  and (Harry's hardware rule) if any fastener other than M3 x 8 screws, M3 x 4 x 5 inserts, 2 M3 nuts and paperclips appears, or the run
+  sheet's counts differ from the CAD's (P.HARDWARE, pack_v37/hardware.json).
 MINOR
-- M1 caps: countersunk M3 x 8, flush (the 1.6 counterbore left a cap head 1.4 proud; a 3.0 deep one does not fit a 3 mm cap). Screws now:
-  2 countersunk (caps), 3 cap (tail cover 2, holder 1): exactly what Harry has, plus the M3 x 30.
+- M1 caps: the 1.6 counterbore left a cap head 1.4 proud and a 3.0 deep one does not fit the 3 mm cap. First fix: a flush countersink.
+  Final (Harry has "M3 x 8 screws", head type not known): every seat takes either head: a Ø6.2 counterbore with a 0.5 x 45 deg chamfer
+  at the hole (and at the rim). In the caps it is 1.25 deep: a countersunk head sits 0.45 under the face, a cap head 1.75 proud (modelled
+  so, the worst case for check37 and the launcher fit); the tail cover's and the holder's take a cap head fully. Hardware in all (Harry: nothing to buy): 5 M3 x 8, 7 inserts (5 heat-set, 2 cold as jam nuts), 2 M3 nuts, paperclips.
 - M2 lid: the top cover's hooks start 0.15 behind the lid's rear tabs: the lid cannot slide back (it could 3.3 with the leg up).
-- M3: gone with the tie bar. M4: the nose is solid above the camera up to the flute (no flute walls hanging over the hollow; 45 deg bead).
+- M3: gone with the old tie bar's bosses. M4: the nose is solid above the camera up to the flute (no flute walls hanging over the hollow; 45 deg bead).
 - M5: see B3. M6: see S2. M7: both covers' hook ends 45 deg x 0.8 on the toe's tip and its face toward the lip.
-- M8 simpler frame: no tie bar or its bosses, the camera tube 5.5 shorter, one void filled instead of a ceiling.
+- M8 simpler frame: no screw or bosses at the tail (one printed tie block), the camera tube 5.5 shorter, one void filled instead of a
+  ceiling.
 EDGES: see the results below.

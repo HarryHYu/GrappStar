@@ -6,7 +6,7 @@ cells (|y| 9.4..11.1, z -9..-2, through both bulkheads' wire windows) for the po
 corridor along cell 1); the drill leads out of the two rail lead slots at x 60.6..63.2, z 14..15.4 (round 3). Length rule as v29 / v35: Manhattan
 length x 1.15 + 30 mm, rounded up to 5 mm.
 v36 change: the CAPACITOR moves to the XIAO side of the Schottky (between the diode's cathode / the XIAO 5V pad and XIAO GND), wires 47-48.
-v37 changes: the JST headers sit in press pockets on the bay floor (x 150.25.., below the line screw's bosses), the capacitor in a cup at
+v37 changes: the JST headers sit in press pockets on the bay floor (x 150.25.., below the line's tie block), the capacitor in a cup at
 x 143.5; the BMS 3.4 mm aft; the leg N20 leads leave the back of the holder's slot and the deploy N20 leads go forward under its
 cradle's front wall, both up the lead passage behind the holder (|y| < 1.5) and across into the right channel (|y| 9.0..11.15,
 above the belly hooks: in v36 these leads crossed the belly cover's hook path). Round 3: the drill leads run forward on deck 2, back

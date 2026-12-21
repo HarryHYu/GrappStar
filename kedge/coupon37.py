@@ -3,7 +3,7 @@ big parts get fits that work on Harry's printer. python3 coupon37.py OUT PACK
 Read the numbers as 1 / 2 / 3 notches cut in the edge next to each feature (1 = tightest). Each row uses the same clearance names as
 kedge_v37.py's fit table (FIT), so the result goes straight back into the generator (KOV_FIT='{"run": 0.5}' etc.).
 v37 round 3 (review S3): every feature is printed the way it prints in the real part: the frame's journals, coupler and plug bores and
-four of the six insert holes are HORIZONTAL (the frame prints belly down), the leg cheek's D bore is horizontal (the leg prints crown
+four of the five insert holes are HORIZONTAL (the frame prints belly down), the leg cheek's D bore is horizontal (the leg prints crown
 down), the arm's can tube lies on its side with its bridged top and its lock-wire groove (the arm prints on its side), the arm head's
 D bore and the holder's well stay vertical. Plus a PRESS row (the 0.05 press fits) and the TPU leg plug.
 Rows:
@@ -11,7 +11,7 @@ Rows:
             horizontal teardrop as the frame's): the Ø9 and Ø6 D pins must turn freely, no wobble
   B  key    the arm head's D bore on the Ø9 D pin (vertical, as the arm prints) and the leg cheek's D bore on the Ø6 D pin (horizontal,
             as the leg prints): + 0.1 / 0.2 / 0.3, slides on by hand, no turning play
-  C  insert heat-set insert holes Ø3.9 / 4.0 / 4.1 x 6, HORIZONTAL (four of the six are: caps, tail cover, line screw) and one
+  C  insert heat-set insert holes Ø3.9 / 4.0 / 4.1 x 6, HORIZONTAL (four of the five are: caps, tail cover) and one
             vertical set (the holder's)
   D  pocket the holder's 12 x 10 well (+ 0.2 / 0.3 / 0.4 a side, vertical) and the drill can's D tube LYING DOWN with its round top
             bridged as on the arm (+ 0.1 / 0.15 / 0.25 a side): the real motor slides in by hand, no play
@@ -23,7 +23,8 @@ Rows:
             (Ø8, on the real capacitor) and a JST-XH 2-pin header pocket (on the real header): it must hold by itself, go on by hand
   I  grip   three TPU leg plugs (+ 0.10 / 0.15 / 0.20 over the frame's Ø6.35 D bore) and the PLA bore block (horizontal): it must stay
             in when shaken and come out with an M3 screw threaded in and pulled
-Also: the NUT GAUGE (the drills: the first M3 nut's distance from the gearbox face), PLA.
+Also: the NUT GAUGE (the drills: the M3 nut's distance from the gearbox face; round 3: its C slot passes the jam insert, and it has the
+auger's hex pocket and the insert's round bore to try the nut and the insert in), PLA.
 Pins (the male halves, nominal size): Ø9 D pin, Ø6 D pin, 12 x 10 plug, 1.2 test strip, hook."""
 import sys, os, json, math
 from build123d import *
@@ -190,9 +191,14 @@ barI = bx(0, x - 3.5, 0, 6.0, 0, 9.0)
 for c in cuts:
     barI = barI - c
 parts["coupon_bar_I_plug_bores"] = barI
-# --- the NUT GAUGE: a C block NUT_SET thick that slides round the drill shaft against the gearbox face; run the first nut down onto it
+# --- the NUT GAUGE: a C block NUT_SET thick that slides round the drill shaft against the gearbox face; run the nut down onto it.
+# Round 3 (one nut + a brass insert as its jam nut): the C slot is 4.6 wide so it also passes the insert (the right drill has its insert
+# on the gearbox side); beside it, the auger's hex pocket (5.5 + 0.35 across the flats: the nut drops in, turns a few degrees) and the
+# insert's round bore (Ø JAM_BORE: the insert drops through), both standing as the auger prints
 NS = P.get("NUT_SET", 6.4)
-g_ = bx(-6.0, 6.0, -5.0, 5.0, 0, NS) - bx(-1.7, 1.7, -0.5, 6.0, -1, NS + 1) - cylz(3.4, NS + 2, -1)
+HXR = (P.get("NUT_AF", 5.5) + 0.35) / math.sqrt(3)
+g_ = bx(-12.5, 12.5, -5.0, 5.0, 0, NS) - bx(-2.3, 2.3, 0.0, 6.0, -1, NS + 1) - cylz(4.6, NS + 2, -1)
+g_ = g_ - Pos(-7.6, 0, -1) * extrude(RegularPolygon(HXR, 6), amount=NS + 2) - cylz(P.get("JAM_BORE", 5.0), NS + 2, -1, x=7.6)
 parts["coupon_nut_gauge"] = g_
 # --- pins (nominal, like the real parts)
 parts["coupon_pin_D9"] = dz(9.0, 14.0, 0.0, flat=9.0 / 2 - 0.5)

@@ -16,32 +16,32 @@ edited.
 
 ## 2. Tail pusher face (the tail cover, was the tail plate)
 
-The tail cover's aft face, x 160, flat PPA-CF (edges r 2.5 top, r 6 bottom, as v36). It is a plain cover held by two M3 x 8 cap
-screws into inserts in the frame's tail blocks (round 3, 21 Dec: y +-14.85, z +3.4, heads in Ø6 counterbores 0.1 under the face,
+The tail cover's aft face, x 160, flat PPA-CF (edges r 2.5 top, r 6 bottom, as v36). It is a plain cover held by two M3 x 8
+screws into inserts in the frame's tail blocks (round 3, 21 Dec: y +-14.85, z +3.4, heads in Ø6.2 counterbores 0.1 under the face,
 outside the pusher's |y| <= 11; v37 round 1: countersunk at y +-9.0, z -3.4; v36 y +-3.0, z -14). Base's pusher bears on |y| <= 11:
 every feature in that area is flush or recessed:
 
 | Feature | Where (y, z) | v36 |
 |---|---|---|
 | XIAO USB-C window 9.6 x 3.9, edges chamfered 0.5 | y +-4.8, z about 9.8 to 13.7 | same |
-| line holes Ø2.6, edges rounded r 1.0 both faces (round 3; was a 0.6 cone) | y 1.5, z -0.4 and -6.1 | Ø2.0 at y 0, z +0.2 and -5.0 |
-| two M3 cap heads in Ø6 counterbores, 0.1 under the face (round 3) | y +-14.85, z +3.4 (outside |y| 11) | y +-3.0, z -14 |
+| line WINDOW 3.2 wide, a stadium, edges rounded r 0.6 outside / r 1.0 inside (round 3, 21 Dec late: the line ties to the frame's bar behind it); its farthest point from the axis is r 6.66 at the face, inside the pusher's Ø14 hole | y -1.6 to 1.6, z -6.2 to 0.2 | two Ø2.0 holes at y 0, z +0.2 and -5.0 |
+| two M3 x 8 heads (cap or countersunk) in Ø6.2 counterbores, 0.1 under the face (round 3) | y +-14.85, z +3.4 (outside |y| 11) | y +-3.0, z -14 |
 | deck 2's two tongue slots, through (round 3: deck 2's seat varies with the print) | y +-8.55 to +-11.15, z 7.7 to 9.3 | pockets |
 | JST plug openings (recessed headers, plugs about 3 below the face), open at the bottom into the r 6 roll | 2-pin y 1.6 to 7.0, z up to -9.6; 3-pin y -7.0 to -1.6, z up to -7.1 | beside the tie, higher |
 
 ## 3. Tether exit (MOVED: the line is tied to the frame now)
 
-The line is no longer tied to the plate. Round 3 (21 Dec): it goes in through the cover's UPPER hole, round the front of a steel
-M3 x 30 LINE SCREW across the tail bay (axis y, x 151.6, z -3.25, carried by the rails, the tail blocks and two bosses 3.6 either side
-of the line; it replaced v37's PPA-CF tie bar, which could not be threaded with the decks in), and out of the LOWER hole; the two ends
-are knotted to each other behind the cover. The exit point, the line of action and the knot are unchanged by round 3. The knot sits at about (162.2, 1.5, -3.25), inside the
-pusher's Ø14 hole (v36 knot (162.2, 0, -2.4)). Tow line of action: z -3.25 (0.85 lower than v36), y 1.5 (the holes sit 1.5 left
-of the centre line so the lower one keeps 1.5 of plate from the 3-pin JST opening; 1.5 mm of lever on a 75 N pull is 0.11 N m of
-yaw, nothing), about 77 mm behind the CG.
+The line is not tied to the plate. Round 3 (21 Dec, final): it is tied round a Ø4 PPA-CF BAR printed in the frame's tie block (bar
+centre x 153.6, y 0, z -3.0; the block stands on the bay floor and runs into the rails and keel), threaded from outside through the tail
+cover's window: in over the bar, round its front, out under it, and a bowline round the standing part about 3.5 behind the tail face.
+(The first round 3 fix, a steel M3 x 30 line screw at x 151.6, z -3.25, was dropped the same night: Harry has no M3 x 30 and does not
+want a screw for the rope.) The knot sits at about (163.5, 0, -3.0), inside the pusher's Ø14 hole (v36 knot (162.2, 0, -2.4)). The two
+strands cross the tail face at y 0, z -2.03 and -3.97 (r 4.57 with the line's radius). Tow line of action: y 0, z -3.0 (0.6 lower than
+v36), about 77 mm behind the CG; no yaw lever any more (round 3's first fix had the line at y 1.5).
 
-What base must do: nothing new if its pusher hole (Ø14) is centred on the dart's tail at z -2.4 or anywhere between z -3.8 and
--1.8: the two holes (y 1.5, z -0.4 and -6.1, Ø2.6) and the knot (r about 2) stay inside a Ø14 circle centred there. If base
-modelled the line's exit point for the line path or the carriage yoke, move it from (160, 0, -2.4) to (160, 1.5, -3.25).
+What base must do: nothing new if its pusher hole (Ø14) is centred on the dart's axis (base's launch.py: cyl_u(7.0, ..., 0, w_dart)):
+the window (r 6.66 at most), the strands and the knot (r about 2) are inside it. If base modelled the line's exit point for the line path
+or the carriage yoke, move it to (160, 0, -3.0) in dart coordinates.
 
 ## 4. Launcher fit
 

@@ -71,7 +71,7 @@ OWN = {("deploy_shaft", "n20_deploy"), ("leg_shaft", "n20_leg"), ("inserts", "fr
        ("frame", "jst_loop"), ("frame", "jst_charge"), ("frame", "capacitor"),
        ("deck", "cell_pad_1"), ("deck", "cell_pad_2"),                   # round 3: deck 1 rides over the TPU clamps going in (0.3, reported under zones)
        ("drill_lead_L_span", "drill_leg_L_lead"), ("drill_lead_R_span", "drill_leg_R_lead"), ("drill_lead_L_span", "drill_lead_L"), ("drill_lead_R_span", "drill_lead_R"),
-       ("screws", "tow_line")}                                            # (the leads' parts meet end to end; the line lies on the line screw)
+       }                                                                   # (the leads' parts meet end to end)
 # v37: the TPU cell clamps' blades sit 0.45 into the cells by design (the preload; reported under "zones"), the plugs press in, the holder screw clamps   # + v37 press-fit plugs, the holder screw clamps the holder                       # deck 1's ribs press the cell tops (0.1 interference, by design)
 OWN = {tuple(sorted(p)) for p in OWN}
 rep = {"static": {}, "swing": {}, "stops": {}, "slides": {}, "zones": {}, "thin": {}}
@@ -233,6 +233,30 @@ rep["zones"]["deck1_pushed_up_overlaps"] = up
 rep["zones"]["deck1_rides_over_clamps_mm3"] = {f"cell_pad_{i}": round(ov(FOLD["deck"], FOLD[f"cell_pad_{i}"]), 2) for i in (1, 2) if f"cell_pad_{i}" in FOLD}
 # v37: the TPU cell clamps' designed interference with their cells (mm3; the preload: about 0.45 deep along the blade's foot)
 rep["zones"]["cell_clamp_interference_mm3"] = {f"cell_pad_{i}": round(ov(FOLD[f"cell_pad_{i}"], FOLD[f"cell_{i}"]), 2) for i in (1, 2) if f"cell_pad_{i}" in FOLD}
+# round 3 LINE TIE: the line clear of the frame (it lies 0.05 off the bar in the model) and of the tail cover (the cover carries no tow),
+# the strands and the cover's window inside the launcher pusher's Ø14 hole (centred on the axis) where they cross the pusher face
+if "tow_line" in FOLD and "tail_plate" in FOLD and "TIE" in P:
+    lv = FOLD["tow_line"][0]; Lx = P["L_HULL"]
+    tie = {}
+    for nm in ("frame", "tail_plate", "deck"):
+        if nm not in FOLD: continue
+        tm_ = trimesh.Trimesh(*FOLD[nm], process=False)
+        sel = lv[np.linalg.norm(lv[:, 1:] - np.array([P["TIE"]["line_y"], P["TIE"]["line_z"]]), axis=1) < 12.0]
+        sd = trimesh.proximity.signed_distance(tm_, sel)                   # > 0 inside the part
+        tie[f"line_min_clear_to_{nm}"] = round(float(-sd.max()), 3)
+    tie["strands_r_max_at_face"] = round(max(math.hypot(h[1], h[2]) for h in P["TIE"]["holes"]) + P["TIE"]["line_d"] / 2, 2)   # (where the strands cross x 160)
+    sec = trimesh.Trimesh(*FOLD["tail_plate"], process=False).section(plane_origin=[Lx - 0.02, 0, 0], plane_normal=[1, 0, 0])
+    wr = None
+    if sec is not None:
+        for d_ in sec.discrete:
+            c_ = d_.mean(0)
+            if math.hypot(c_[1] - P["TIE"]["line_y"], c_[2] - P["TIE"]["line_z"]) < 3.0:
+                wr = round(float(np.hypot(d_[:, 1], d_[:, 2]).max()), 2)
+    tie["window_r_max_at_face"] = wr
+    tie["pusher_hole_r"] = 7.0
+    tie["ok"] = bool(tie.get("line_min_clear_to_frame", -1) >= 0 and tie.get("line_min_clear_to_tail_plate", -1) > 0.1 and
+                     (tie["strands_r_max_at_face"] or 99) <= 7.0 and (wr or 99) <= 7.0)
+    rep["zones"]["line_tie"] = tie
 # thin walls
 if A.thin:
     for n, p in PP.items():
@@ -249,5 +273,6 @@ rep["step_deg"] = A.step; rep["seconds"] = round(time.time() - t0, 1)
 json.dump(rep, open(OUT + "/check37.json", "w"), indent=1)
 print(json.dumps(rep, indent=1))
 bad = rep["static"] or rep["swing"] or not rep["stops_ok"] or any(rep["slides"].values()) or rep["zones"]["stop_spring_zone_|y|>25_z<-0.6"] or rep["zones"]["cradle_belly_rule"] \
-    or rep["zones"].get("deck1_pushed_up_overlaps") or any(not v.get("ok", True) for v in rep.get("leads", {}).values())
+    or rep["zones"].get("deck1_pushed_up_overlaps") or any(not v.get("ok", True) for v in rep.get("leads", {}).values()) \
+    or not rep["zones"].get("line_tie", {}).get("ok", False)
 print("CHECK", "CLEAN" if not bad else "ISSUES")

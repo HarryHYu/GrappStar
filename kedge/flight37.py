@@ -1,5 +1,5 @@
-"""KEDGE v37 flight check: flight35.py's model (strip aero, planar pitch and yaw; v37 line looped round the frame's line screw (round 3), out of the tail cover at x 160,
-z -3.25 between its two holes) on the folded out37 geometry (100 % infill masses), at the D51 launch from base (base/out/system/system.json checks.separation: v0 9.422 m/s,
+"""KEDGE v37 flight check: flight35.py's model (strip aero, planar pitch and yaw; v37 line tied round the frame's tie bar (round 3), out of the tail cover's window at x 160,
+z from parts.json TIE line_z, -3.0 in round 3) on the folded out37 geometry (100 % infill masses), at the D51 launch from base (base/out/system/system.json checks.separation: v0 9.422 m/s,
 tip-off 11.9 deg let in over 0.15 s, 34 deg rail), line drag 1.5 N (expected payout drag) and 0.25 N (worst case, the lowest).
 Disturbances: flight35's (5 deg + 1 rad/s, cradle tip-off 0.4 rad/s) plus the base tip-off as an attitude (+-11.9 deg), as a rate
 (11.9 deg over 0.15 s = +-1.38 rad/s) and the attitude together with 1 rad/s. v36 (out36) at the same inputs for reference.
@@ -10,6 +10,7 @@ import flight35 as F
 import mass34
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEP = json.load(open(os.path.join(HERE, "..", "base", "out", "system", "system.json")))["checks"]["separation"]
+PT = json.load(open(os.path.join(HERE, "out37", "parts.json")))["P"]
 V0 = float(SEP["v0"]); TIP = float(SEP["tipoff_deg"]); WT = math.radians(TIP) / 0.15
 DIST = dict(F.DIST)
 DIST.update({f"tip-off {TIP} deg nose up": (TIP, 0.0), f"tip-off {TIP} deg nose down": (-TIP, 0.0),
@@ -26,7 +27,7 @@ def builds_of():
         for k in keys:
             cc = C[k]
             name = f"{tag} {k.replace('putty, ', '')}"
-            B[name] = (air, cc["mass_g"] / 1000, cc["cg_mm"], cc["I_gmm2"] * 1e-9, dict(kind="point", x=160.0, z=-3.25 if tag == "v37" else -2.4))
+            B[name] = (air, cc["mass_g"] / 1000, cc["cg_mm"], cc["I_gmm2"] * 1e-9, dict(kind="point", x=160.0, z=float(PT["TIE"]["line_z"]) if tag == "v37" else -2.4))
     return B
 
 def main(res, only=None):

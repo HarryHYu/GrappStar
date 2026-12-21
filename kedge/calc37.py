@@ -1,4 +1,4 @@
-"""v37 hand calculations (no simulation): deploy-stop lever, face load, contact pressure and the PPA-CF stresses, v36 vs v37, plus the v37 line screw (round 3), the drill drive, holder screw, trays and leg couplers.
+"""v37 hand calculations (no simulation): deploy-stop lever, face load, contact pressure and the PPA-CF stresses, v36 vs v37, plus the v37 line tie (round 3: a printed bar, Kt at its fillets), the drill drive (one nut + a jam insert), holder screw, trays and leg couplers.
 python3 calc37.py  -> phys37/calc37.json
 
 Stop contact from the exact meshes: the pod is turned DELTA past its deploy angle into its stop part (v35 hull_top, v36 frame); the
@@ -37,13 +37,16 @@ def stop_contact(out, pod, stop, sgn_side=1):
     me = I.to_mesh()
     Im = trimesh.Trimesh(np.asarray(me.vert_properties)[:, :3], np.asarray(me.tri_verts), process=True)
     V = float(I.volume())
-    pts = trimesh.sample.volume_mesh(Im, 60000)
+    lo_, hi_ = Im.bounds[0] - 2.0, Im.bounds[1] + 2.0                      # round 3: work on the stop part's faces near the contact only (the full
+    keep_ = ((st.triangles_center > lo_) & (st.triangles_center < hi_)).all(1)   # frame mesh made closest_point run out of memory)
+    st = trimesh.Trimesh(st.vertices, st.faces[keep_], process=False); st.remove_unreferenced_vertices()
+    pts = np.vstack([trimesh.sample.volume_mesh(Im, 8000) for _ in range(6)])      # (round 3: in batches: one 60000 call ran out of memory)
     _, _, tri = trimesh.proximity.closest_point(st, pts)
     n = st.face_normals[tri][:, [0, 2]]; n /= np.maximum(np.linalg.norm(n, axis=1)[:, None], 1e-9)
     r = pts[:, [0, 2]] - piv
     t = np.abs(r[:, 0] * n[:, 1] - r[:, 1] * n[:, 0]); rr = np.linalg.norm(r, axis=1)
     lever = float(t.mean())
-    N = 400000; sp, _ = trimesh.sample.sample_surface(st, N, seed=7)
+    N = int(min(12000, 40.0 * st.area)); sp, _ = trimesh.sample.sample_surface(st, N, seed=7)      # (round 3: on the faces near the contact, up to 12000)
     lo, hi = Im.bounds[0] - 0.5, Im.bounds[1] + 0.5; sel = ((sp > lo) & (sp < hi)).all(1)
     inside = np.zeros(len(sp), bool); inside[sel] = arm.contains(sp[sel])
     A = float(inside.sum()) * st.area / N
@@ -108,28 +111,44 @@ def main(res):
                                                          SF=round(ALLOW["PPA-CF"][0] / sc, 1))
     S["cap bore bearing (layers in x-z, in-plane)"] = dict(p_MPa=round(Rb / (DC_END * 1.6), 1), SF_vs_80=round(80 / (Rb / (DC_END * 1.6)), 1))
     S["rail journal (2.0) + U-slot journal (5.0) bearing"] = dict(p_MPa=round(Ra / (DC * 7.0), 1))
-    # ---- v37 round 3 LINE SCREW: the line loops round a steel M3 x 30 across the tail bay (x, z from parts.json), carried by two PPA-CF
-    # bosses on the JST block 3.6 either side of the line, and by both rails / tail blocks
-    J7 = json.load(open(os.path.join(HERE, "out37", "parts.json"))); P7 = J7["P"]; LS7 = P7["LINE_SCREW"]
-    T = 75.0; d_root = 2.39; Zs = math.pi * d_root ** 3 / 32; As_ = 5.03; Sy88 = 640.0
-    Lb = 2 * LS7["bosses"][0]; Mb = T * Lb / 4; sb = Mb / Zs
-    S["line screw bending at 75 N between the bosses (M3 8.8, root Ø2.39)"] = dict(span_mm=round(Lb, 1), M_Nmm=round(Mb), sigma_MPa=round(sb), SF_yield=round(Sy88 / sb, 1))
-    Lr = 2 * 11.15; Mr = T * Lr / 4; sr = Mr / Zs
-    S["line screw bending if the bosses gave way (span between the rails)"] = dict(span_mm=round(Lr, 1), sigma_MPa=round(sr), SF_yield=round(Sy88 / sr, 2), note="the fallback: still under yield")
-    S["line screw shear (two sections)"] = dict(tau_MPa=round(T / 2 / As_, 1))
-    hb = LS7["z"] - P7["JST_BLK"][1] if "JST_BLK" in P7 else 4.05
-    Mbo = T / 2 * 4.05; Zbo = 3.0 * 6.0 ** 2 / 6
-    S["line screw boss bending (3 wide, 6 deep, load 4.05 over the JST block; ACROSS the layers)"] = dict(M_Nmm=round(Mbo), sigma_MPa=round(Mbo / Zbo, 1),
-        SF_vs_20_interlayer=round(20.0 / (Mbo / Zbo), 1), note="interlayer tension; if a boss cracks the screw still spans the rails (above)")
-    S["boss / rail bearing on the screw"] = dict(p_MPa=round(T / 2 / (3.0 * 3.0), 1))
-    S["the line on the screw (Ø1.2 Dyneema round Ø3 steel, two strands)"] = dict(p_MPa=round(T / 2 / (1.2 * 1.5), 1), bend_ratio_D_over_d=round(3.0 / 1.2, 1),
-        note="Dyneema keeps about half its strength at D/d 2.5: a 1.2 line (about 100 kg) still holds 50 kg against the 7.6 kg design pull; the tail cover's hole edges are rounded r 1.0")
-    S["rails, tow path from the screw (two rails, 2.0 x 30 each above z -10)"] = dict(sigma_MPa=round(T / (2 * 2.0 * 30.0), 2), note="the rails carry it forward to the front block and the lobes")
-    # ---- v37 round 3 DRILL DRIVE: two jammed M3 nuts drive the hex pocket (torque only); thrust goes hub -> shoulder, pull hub -> lock wire
-    Tm = 130.0; rf = 2.4; Fn = Tm / rf / 6; Ac = 3.18 * 0.3 * 2 * P7["NUT_T"]
-    S["drill drive: two jammed M3 nuts in the PLA hex pocket at the motor's stall (0.13 N m)"] = dict(force_per_flat_N=round(Fn, 1), bearing_MPa=round(Fn / Ac, 1),
-        float_each_way_mm=P7["NUT_FLOAT"], jam_torque_Nmm_typ=600, note="the jam (two spanners) holds about 600 N mm on the thread, five times the stall; the nuts never touch the pocket's ends (1.2 float each way, more than the hub's 0.2 + 0.33 travel and the motor's 0.4 off its post)")
-    S["tail cover (no tow): two M3 x 8 cap screws into inserts in the tail blocks"] = dict(note="it only pushes on the launcher's pusher (compression on the flat face), closes the slides and holds the JST headers in")
+    # ---- v37 round 3 LINE TIE (Harry: no screw, printed PPA-CF; "tapered, smooth, no sharp corner"): the line wraps a Ø4 bar printed
+    # across a 2.4 slot in the tie block (frame, belly down: layers in x-y). Peak stresses use Peterson's shoulder-fillet factor in
+    # bending, fitted as Kt = 0.90 (r/d)^-0.28 (D/d >= 2; within about 5 % of the chart for r/d 0.05 to 0.4)
+    J7 = json.load(open(os.path.join(HERE, "out37", "parts.json"))); P7 = J7["P"]; LT = P7["LINE_TIE"]
+    T = 75.0
+    def Kt(r, d): return 0.90 * (r / d) ** -0.28
+    db, span = LT["bar_d"], LT["slot"]
+    Mb = T * span / 8; Zb = math.pi * db ** 3 / 32; kb = Kt(LT["bar_root_fillet"], db)
+    S["line tie bar, Ø%.0f across the %.1f slot, both ends built in (bending along y: IN the layers)" % (db, span)] = dict(
+        M_Nmm=round(Mb, 1), sigma_nominal_MPa=round(Mb / Zb, 1), Kt_root_fillet_r=LT["bar_root_fillet"], Kt=round(kb, 2), sigma_peak_MPa=round(kb * Mb / Zb, 1),
+        SF=round(ALLOW["PPA-CF"][0] / (kb * Mb / Zb), 1), note="75 N on the bar's middle (the line's two strands, 37.5 N each, wrap its front); fixed-fixed: M = F L / 8 at the ends")
+    tau_b = 4.0 / 3.0 * (T / 2) / (math.pi * db ** 2 / 4)
+    S["line tie bar shear at its two roots (in the layers)"] = dict(tau_max_MPa=round(tau_b, 1), SF=round(ALLOW["PPA-CF"][1] / tau_b, 1))
+    S["the line on the bar (Ø1.2 Dyneema, two strands round Ø%.0f)" % db] = dict(p_MPa=round(T / 2 / (db / 2 * 1.2), 1), bend_ratio_D_over_d=round(db / 1.2, 1),
+        note="Dyneema keeps about 60 %% of its strength at D/d %.1f (a 1.2 line, about 100 kg, holds about 60 kg against the 7.6 kg design pull); PPA-CF is rough: floss the bar smooth (run step) and look at the line after the first pulls" % (db / 1.2))
+    x0b, x1b, y0b, y1b, zjb, ztb = LT["block"]
+    bb, hb, arm = (y1b - y0b), (x1b - x0b), LT["bar_z"] - zjb
+    Mr = T * arm; Zr = bb * hb ** 2 / 6; kr = Kt(LT["root_fillet"], bb)
+    S["tie block root on the JST block (horizontal section %.1f x %.1f, 75 N at %.1f above it: ACROSS the layers)" % (bb, hb, arm)] = dict(
+        M_Nmm=round(Mr), sigma_nominal_MPa=round(Mr / Zr, 1), Kt_side_fillets_r=LT["root_fillet"], Kt=round(kr, 2), sigma_peak_MPa=round(kr * Mr / Zr, 1),
+        SF_vs_20_interlayer=round(20.0 / (kr * Mr / Zr), 1), interlayer_shear_MPa=round(1.5 * T / (bb * hb), 2),
+        note="the block's front and aft faces run flush into the JST block's (no notch where the bending stress peaks); the r 3 fillets are at its sides")
+    Ls = 2 * (P7["WAIST"] - P7["RAIL_T"]); hj = zjb - P7["KEEL_Z"]; Mj = T * Ls / 8; Zj = hj * hb ** 2 / 6; kj = Kt(3.0, hb)
+    S["JST block (bay floor, %.1f between the rails, %.1f tall) carrying the tie to the rails and keel (IN the layers)" % (Ls, hj)] = dict(
+        M_Nmm=round(Mj), sigma_nominal_MPa=round(Mj / Zj, 2), Kt_front_corner_fillets_r=3.0, Kt=round(kj, 2), sigma_peak_MPa=round(kj * Mj / Zj, 2),
+        rail_joint_shear_MPa=round(T / (2 * hb * hj), 2), note="also sits on the keel and the tail blocks; built in at both rails: M = F L / 8")
+    S["rails, tow path from the tie (two rails, 2.0 x 30 each above z -10)"] = dict(sigma_MPa=round(T / (2 * 2.0 * 30.0), 2), note="the rails carry it forward to the front block and the lobes")
+    # ---- v37 round 3 DRILL DRIVE: one M3 nut drives the hex pocket (torque only), a brass insert screwed against it locks it (Harry: no
+    # buying, 2 nuts); thrust goes hub -> shoulder, pull hub -> lock wire
+    Tm = 130.0; rf = 2.4; Fn = Tm / rf / 3; Ac = 3.18 * 0.3 * P7["NUT_T"]
+    S["drill drive: one M3 nut in the PLA hex pocket at the motor's stall (0.13 N m), three flats bearing"] = dict(force_per_flat_N=round(Fn, 1), bearing_MPa=round(Fn / Ac, 1),
+        SF_vs_PLA_60=round(60.0 / (Fn / Ac), 1), float_each_way_mm=P7["NUT_FLOAT"],
+        note="the nut never touches the pocket's ends (1.2 float each way, more than the hub's 0.2 + 0.33 travel and the motor's 0.4 off its post)")
+    Fj = 500.0; mu = 0.15; d2 = 2.675; pitch = 0.5; rface = 2.0
+    Tt = Fj * (0.16 * pitch + mu * 0.58 * d2 + mu * rface); Tl = Fj * (mu * 0.58 * d2 - 0.16 * pitch + mu * rface)
+    S["drill drive: the brass insert as the nut's jam nut"] = dict(jam_preload_N=Fj, tighten_torque_Nmm=round(Tt), nut_breakaway_Nmm=round(Tl), SF_vs_stall=round(Tl / Tm, 1),
+        note="pliers on the insert's knurl, a 5.5 spanner on the nut, about 0.3 N m (a firm squeeze). Drilling IN pushes each nut INTO its insert (the right drill's insert is on the gearbox side, the left's on the tip side): no slip possible that way. Drilling OUT relies on the preload: holds about %.2f N m against the 0.13 stall" % (Tl / 1000))
+    S["tail cover (no tow): two M3 x 8 into inserts in the tail blocks"] = dict(note="it only pushes on the launcher's pusher (compression on the flat face), closes the slides and holds the JST headers in; the line passes its window without touching it")
     # ---- leg N20 holder screw: holder + N20 about 13 g; landing 150 g on it (belly first), the screw takes it in tension
     mh = 0.013; Fl = mh * 9.81 * 150
     S["holder screw (M3 x 8 into an insert, 5 mm thread) at a 150 g landing"] = dict(load_N=round(Fl, 1), insert_pullout_N_typ=400, SF=round(400 / Fl, 0),

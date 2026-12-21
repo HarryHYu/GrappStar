@@ -30,7 +30,7 @@
   "LEG_Z": 14.5,
   "LEG_DEG": 178.0,
   "LEG_REST_DEG": 1.5,
-  "LEG_STUB": 10.8,
+  "LEG_STUB": 9.5,
   "LEG_CH": [
    9.0,
    24.5,
@@ -94,12 +94,16 @@
   "D_LOAD_DEG": 45.0,
   "D_LEAD_DEG": 30.0,
   "D_LAND": 0.6,
-  "D_SPINE_BORE": 2.6,
+  "D_SPINE_BORE": 3.1,
   "D_SPINE_WALL": 0.8,
   "D_NECK": 9.0,
   "NUT_AF": 5.5,
   "NUT_T": 2.4,
+  "NUT_N": 1,
+  "NUT_FLOAT": 1.2,
+  "JAM_BORE": 5.0,
   "DTERM": 1.2,
+  "POST_GAP": 0.4,
   "WAIST": 13.15,
   "RAIL_T": 2.0,
   "RAIL_T_LO": 1.5,
@@ -137,14 +141,18 @@
   "CONTACT": 3.6,
   "MIDPLATE": 0.3,
   "LOCK_WIRE_D": 1.0,
-  "TIE_Z": -3.25,
-  "TIE_D": 2.6,
-  "TIE_WEB": 3.2,
-  "TIE_HOLES_Z": [
-   -0.4,
-   -6.1
-  ],
+  "TIE_X": 153.6,
+  "TIE_Z": -3.0,
   "TIE_Y": 1.5,
+  "TIE_BAR_D": 4.0,
+  "TIE_CH": 1.6,
+  "TIE_SLOT": 2.4,
+  "TIE_W": 4.5,
+  "TIE_WIN": [
+   3.2,
+   -6.2,
+   0.2
+  ],
   "CAP_D": 8.0,
   "CAP_L": 12.0,
   "BALLAST_G": 14.6,
@@ -167,7 +175,8 @@
    "box": 0.2,
    "stop": 0.15,
    "snap": 0.45,
-   "wire": 0.1
+   "wire": 0.15,
+   "grip": 0.15
   },
   "KICK_DEG": 178.0,
   "LIP_T": [
@@ -225,7 +234,7 @@
   ],
   "LOCK_WIRE": {
    "d": 1.0,
-   "r_centre": 8.05,
+   "r_centre": 8.1,
    "x": 10.65,
    "bushing_groove": [
     7.45,
@@ -233,23 +242,158 @@
     11.25
    ],
    "hub_groove": [
-    8.65,
+    8.75,
     9.925,
     11.375
    ],
    "hub_behind": 1.225
   },
-  "AUGER_L": 92.63,
+  "AUGER_L": 93.93,
   "POD_XS": 35.47,
   "POD_S0": 8.7,
-  "POD_TIP": 101.33,
+  "POD_TIP": 102.63,
   "HUB_D": 18.7,
   "SHAFT_END": 91.5,
   "D_HOLD": [
    45.47,
-   87.33
+   88.63
   ],
+  "NUT_POCKET": [
+   40.54,
+   45.54
+  ],
+  "NUT_AT": [
+   41.84,
+   44.24
+  ],
+  "NUT_SET": 6.37,
+  "JAM_AT": {
+   "left_hand_auger": [
+    44.24,
+    49.24
+   ],
+   "right_hand_auger": [
+    36.84,
+    41.84
+   ]
+  },
+  "JAM_POCKET": [
+   45.54,
+   50.54
+  ],
+  "JAM_D": 4.2,
+  "JAM_SET_GB": 1.37,
   "LOBE_SKIRT_R": 2.0,
+  "LEG_CPL_Y1": 11.75,
+  "LEG_PLUG_Y0": 11.85,
+  "LEADS": {
+   "L": {
+    "path": [
+     {
+      "A": [
+       61.300000000000004,
+       13.7,
+       14.7
+      ],
+      "Wf": [
+       61.300000000000004,
+       15.0,
+       17.2
+      ],
+      "Wa_local": [
+       5.707275478588188,
+       -5.909942479346583,
+       9.754405188866611
+      ],
+      "B_local": [
+       5.707275478588188,
+       -5.909942479346583,
+       7.954405188866612
+      ]
+     },
+     {
+      "A": [
+       62.50000000000001,
+       13.7,
+       14.7
+      ],
+      "Wf": [
+       62.50000000000001,
+       15.0,
+       17.2
+      ],
+      "Wa_local": [
+       5.707275478588188,
+       -4.7689224168208035,
+       10.125987234872154
+      ],
+      "B_local": [
+       5.707275478588188,
+       -4.7689224168208035,
+       8.325987234872153
+      ]
+     }
+    ],
+    "span_len": [
+     10.93,
+     12.52
+    ],
+    "r": 0.55
+   },
+   "R": {
+    "path": [
+     {
+      "A": [
+       61.300000000000004,
+       -13.7,
+       14.7
+      ],
+      "Wf": [
+       61.300000000000004,
+       -15.0,
+       17.2
+      ],
+      "Wa_local": [
+       5.707275478588188,
+       5.909942479346583,
+       9.754405188866611
+      ],
+      "B_local": [
+       5.707275478588188,
+       5.909942479346583,
+       7.954405188866612
+      ]
+     },
+     {
+      "A": [
+       62.50000000000001,
+       -13.7,
+       14.7
+      ],
+      "Wf": [
+       62.50000000000001,
+       -15.0,
+       17.2
+      ],
+      "Wa_local": [
+       5.707275478588188,
+       4.7689224168208035,
+       10.125987234872154
+      ],
+      "B_local": [
+       5.707275478588188,
+       4.7689224168208035,
+       8.325987234872153
+      ]
+     }
+    ],
+    "span_len": [
+     10.93,
+     12.52
+    ],
+    "r": 0.55
+   }
+  },
   "LAY": {
    "vtx": [
     59.7,
@@ -269,17 +413,17 @@
    "mp1584": [
     59.7,
     0.0,
-    9.1
+    9.2
    ],
    "drv8833_1": [
     83.16,
     0.0,
-    9.1
+    9.2
    ],
    "drv8833_2": [
     104.67,
     0.0,
-    9.1
+    9.2
    ],
    "bms_2s": [
     66.5,
@@ -289,12 +433,12 @@
    "xiao": [
     132.55,
     0.0,
-    9.1
+    9.2
    ]
   },
   "DECK1": 1.6,
-  "DECK2": 9.1,
-  "ZU": 11.73,
+  "DECK2": 9.2,
+  "ZU": 11.83,
   "CAP_HOLES": [
    [
     37.0,
@@ -312,8 +456,8 @@
    ]
   ],
   "TP_SCREW": [
-   9.0,
-   -3.4
+   14.85,
+   3.4
   ],
   "RING_XS": [
    69.30000000000001,
@@ -339,170 +483,170 @@
    150.25,
    156.0
   ],
-  "TIE_BAR": [
-   149.5,
-   -5.5,
-   -1.0
-  ],
   "CAP_X": 143.5,
+  "LINE_TIE": {
+   "bar_x": 153.6,
+   "bar_z": -3.0,
+   "bar_d": 4.0,
+   "slot": 2.4,
+   "channel": 1.6,
+   "block": [
+    148.4,
+    156.0,
+    -4.5,
+    4.5,
+    -7.3,
+    0.10000000000000014
+   ],
+   "window": [
+    3.2,
+    -6.2,
+    0.2
+   ],
+   "mouth_r": 1.5,
+   "root_fillet": 3.0,
+   "bar_root_fillet": 0.4
+  },
+  "HARDWARE": {
+   "M3 x 8 screw": 5,
+   "M3 x 4 x 5 insert": 7,
+   "M3 nut": 2,
+   "paperclip": 2
+  },
+  "LEAD_SLOT": [
+   60.6,
+   63.2,
+   14.0,
+   15.4
+  ],
+  "D1_UP": 0.3,
+  "D2_WEDGE": 2.0,
+  "CAM_TUBE_X0": 15.0,
   "CPL_OUT": 27.900000000000002,
   "TIE": {
    "holes": [
     [
      160.0,
      1.5,
-     -0.4
+     -2.03
     ],
     [
      160.0,
      1.5,
-     -6.1
+     -3.97
     ]
    ],
    "knot": [
-    162.2,
+    163.5,
     1.5,
-    -3.25
+    -3.0
    ],
-   "hole_d": 2.6,
    "line_d": 1.2,
    "knot_r": 2.0,
    "bar": {
-    "x": [
-     149.5,
-     156.0
-    ],
-    "z": [
-     -5.5,
-     -1.0
-    ],
-    "y": [
-     -11.15,
-     11.15
-    ]
-   }
+    "x": 153.6,
+    "z": -3.0,
+    "d": 4.0
+   },
+   "line_z": -3.0,
+   "line_y": 1.5
   },
   "EDGE_FIX": {
    "frame": {
-    "edges": 1233,
-    "mm": 650.0,
-    "at_0p6": 975,
-    "at_0p4": 124,
-    "at_0p25": 134,
-    "skipped": 631,
-    "expected_mm3": 111.97,
-    "removed_mm3": 118.51,
+    "edges": 1307,
+    "mm": 692.0,
+    "at_0p6": 1077,
+    "at_0p4": 113,
+    "at_0p25": 117,
+    "skipped": 439,
+    "expected_mm3": 119.56,
+    "removed_mm3": 127.1,
     "pass2_edges": 0,
-    "extended": 867
+    "extended": 866
    },
    "tail_plate": {
-    "edges": 470,
-    "mm": 243.7,
-    "at_0p6": 417,
-    "at_0p4": 51,
-    "at_0p25": 2,
-    "skipped": 0,
-    "expected_mm3": 35.62,
-    "removed_mm3": 35.15,
+    "edges": 482,
+    "mm": 237.3,
+    "at_0p6": 439,
+    "at_0p4": 43,
+    "at_0p25": 0,
+    "skipped": 8,
+    "expected_mm3": 36.55,
+    "removed_mm3": 35.94,
     "pass2_edges": 0,
-    "extended": 123
+    "extended": 201
    },
    "cover_top": {
-    "edges": 493,
-    "mm": 213.6,
-    "at_0p6": 485,
-    "at_0p4": 2,
-    "at_0p25": 6,
-    "skipped": 14,
-    "expected_mm3": 38.4,
-    "removed_mm3": 37.62,
+    "edges": 512,
+    "mm": 206.8,
+    "at_0p6": 484,
+    "at_0p4": 14,
+    "at_0p25": 14,
+    "skipped": 11,
+    "expected_mm3": 36.88,
+    "removed_mm3": 36.72,
     "pass2_edges": 0,
-    "extended": 350
+    "extended": 305
    },
    "hatch": {
     "edges": 48,
-    "mm": 83.8,
+    "mm": 82.3,
     "at_0p6": 46,
     "at_0p4": 2,
     "at_0p25": 0,
     "skipped": 4,
-    "expected_mm3": 15.05,
-    "removed_mm3": 16.27,
+    "expected_mm3": 14.78,
+    "removed_mm3": 16.32,
     "pass2_edges": 0,
-    "extended": 23
+    "extended": 22
    },
    "nose": {
-    "edges": 166,
-    "mm": 121.3,
-    "at_0p6": 139,
-    "at_0p4": 13,
-    "at_0p25": 14,
-    "skipped": 93,
+    "edges": 147,
+    "mm": 122.3,
+    "at_0p6": 123,
+    "at_0p4": 12,
+    "at_0p25": 12,
+    "skipped": 89,
     "expected_mm3": 21.18,
-    "removed_mm3": 19.64,
+    "removed_mm3": 19.44,
     "pass2_edges": 0,
-    "extended": 117
+    "extended": 126
    },
    "righting_leg": {
-    "edges": 103,
-    "mm": 91.4,
-    "at_0p6": 103,
+    "edges": 438,
+    "mm": 430.6,
+    "at_0p6": 419,
     "at_0p4": 0,
-    "at_0p25": 0,
-    "skipped": 4,
-    "expected_mm3": 16.44,
-    "removed_mm3": 18.3,
+    "at_0p25": 19,
+    "skipped": 37,
+    "expected_mm3": 76.82,
+    "removed_mm3": 78.16,
     "pass2_edges": 0,
-    "extended": 0,
-    "note": "run-on along the lines rejected (not 1 closed body after the cut (1, watertight False; bodies); listed edges only"
-   },
-   "leg_plug_L": {
-    "edges": 71,
-    "mm": 18.0,
-    "at_0p6": 71,
-    "at_0p4": 0,
-    "at_0p25": 0,
-    "skipped": 0,
-    "expected_mm3": 3.24,
-    "removed_mm3": 2.91,
-    "pass2_edges": 0,
-    "extended": 69
-   },
-   "leg_plug_R": {
-    "edges": 78,
-    "mm": 17.9,
-    "at_0p6": 78,
-    "at_0p4": 0,
-    "at_0p25": 0,
-    "skipped": 0,
-    "expected_mm3": 3.23,
-    "removed_mm3": 2.9,
-    "pass2_edges": 0,
-    "extended": 73
+    "extended": 367
    },
    "drill_leg_L": {
-    "edges": 125,
-    "mm": 77.1,
-    "at_0p6": 117,
+    "edges": 93,
+    "mm": 73.1,
+    "at_0p6": 85,
     "at_0p4": 4,
     "at_0p25": 4,
     "skipped": 6,
-    "expected_mm3": 13.33,
-    "removed_mm3": 14.17,
+    "expected_mm3": 12.63,
+    "removed_mm3": 13.11,
     "pass2_edges": 0,
-    "extended": 54
+    "extended": 49
    },
    "drill_leg_R": {
-    "edges": 125,
-    "mm": 77.1,
-    "at_0p6": 117,
+    "edges": 93,
+    "mm": 73.1,
+    "at_0p6": 85,
     "at_0p4": 4,
     "at_0p25": 4,
     "skipped": 6,
-    "expected_mm3": 13.33,
-    "removed_mm3": 14.17,
+    "expected_mm3": 12.63,
+    "removed_mm3": 13.11,
     "pass2_edges": 0,
-    "extended": 56
+    "extended": 51
    }
   }
  },
@@ -523,16 +667,16 @@
     0,
     0
    ],
-   "note": "One-piece PPA-CF frame: two flat side rails (|y| 11.65..13.15, the flanks between the pods) with hook lips for the covers, a keel with 45 deg chamfers and four cell saddles, the front block (righting-leg knuckle, side pockets, coupler bores, far-rest flute), two LOBES (deploy stop faces about 11 to 18.5 from the pivot for the arm horns, fold stops, cap seats with heat-set inserts), the deploy N20 cradle with U-slot journals (inner axle bearing), contact bulkheads, tail blocks with T-slots for the tail plate and the JST seats",
+   "note": "One-piece PPA-CF frame: two flat side rails (|y| 11.15..13.15, 2.0 thick; 1.5 below z -10: the flanks between the pods) with hook lips for the covers and the drill lead slots, a keel with 45 deg chamfers and four cell saddles, the front block (righting-leg knuckle, side pockets, coupler bores, far-rest flute, the camera tube and the nose seat), two LOBES (deploy stop faces about 11 to 18.5 from the pivot for the arm horns, fold stops, cap seats with heat-set inserts), the deploy N20 cradle with U-slot journals (inner axle bearing), contact bulkheads, the JST block (bay floor) with the TIE BLOCK on it (the line wraps its \u00d84 bar, threaded from outside through the tail cover's window), tail blocks with the tail cover's inserts",
    "parent": null,
    "printable": true,
    "orient": "belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces",
    "dims": [
-    146.5,
+    141.0,
     52.6,
     41.6
    ],
-   "volume_cm3": 39.96,
+   "volume_cm3": 40.83,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -558,16 +702,16 @@
     0,
     0
    ],
-   "note": "Tail cover (PPA-CF, v37): the flat launcher pusher face; a plain 4 mm cover held by two flush M3 x 8 countersunk into inserts in the frame's tie bar bosses (easy on and off). The line passes through its two \u00d82.6 holes (z -0.40 and -6.10, edges rounded) to the FRAME's tie bar behind it, so the cover carries no tow. Also the XIAO USB-C window and the openings for the two JST plugs; it closes the cover slides and pushes both trays home",
+   "note": "Tail cover (PPA-CF, v37 round 3): the flat launcher pusher face; a plain 4 mm cover held by two M3 x 8 into inserts in the frame's tail blocks (heads in counterbores 0.1 under the face; easy on and off). A 3.2 wide window (z -6.2 to 0.2, inside the pusher's \u00d814 hole, edges rounded) shows the FRAME's tie bar behind it: the line is threaded and tied from outside and never touches the cover, which carries no tow. Also the XIAO USB-C window and the openings for the two JST plugs (a 0.5 lip holds the headers in); it closes the cover slides and keeps deck 1 by its tail tongues",
    "parent": null,
    "printable": true,
    "orient": "flat on its inner face (x 156), the pusher face up: plain plate, no supports",
    "dims": [
     4.0,
     42.0,
-    41.1
+    40.0
    ],
-   "volume_cm3": 3.98,
+   "volume_cm3": 3.79,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -602,7 +746,7 @@
     26.2,
     8.5
    ],
-   "volume_cm3": 5.33,
+   "volume_cm3": 5.36,
    "watertight": true,
    "nsolids": 1,
    "material": "PETG",
@@ -637,7 +781,7 @@
     21.9,
     4.9
    ],
-   "volume_cm3": 0.71,
+   "volume_cm3": 0.68,
    "watertight": true,
    "nsolids": 1,
    "material": "PETG",
@@ -707,7 +851,7 @@
     41.4,
     36.4
    ],
-   "volume_cm3": 4.33,
+   "volume_cm3": 5.38,
    "watertight": true,
    "nsolids": 1,
    "material": "TPU",
@@ -733,7 +877,7 @@
     0,
     0
    ],
-   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d87.2 bore on the coupler end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it. Undo it to slide the pod off (no glue on the arm heads)",
+   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d88.4 bore on the coupler's \u00d88 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one countersunk M3 x 8 (flush) into a heat-set insert only clamps it. Undo it to slide the pod off (no glue on the arm heads)",
    "parent": null,
    "printable": true,
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
@@ -768,7 +912,7 @@
     0,
     0
    ],
-   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d87.2 bore on the coupler end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it. Undo it to slide the pod off (no glue on the arm heads)",
+   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d88.4 bore on the coupler's \u00d88 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one countersunk M3 x 8 (flush) into a heat-set insert only clamps it. Undo it to slide the pod off (no glue on the arm heads)",
    "parent": null,
    "printable": true,
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
@@ -803,7 +947,7 @@
     0,
     0
    ],
-   "note": "Leg N20 carrier (PPA-CF): the leg N20 sits in it (worm box on the front and back walls, can in the tube); it goes up into the front block from below so the trimmed stubs rise into their slots, its two tongues close the slots under the coupler bores; held in its well by the belly cover (no screws)",
+   "note": "Leg N20 holder (PPA-CF): the leg N20 sits in it (worm box on top, can in the box, leads out of its back slot); it slides up into its well in the front block from below so the trimmed stubs rise into their slots, one M3 x 8 cap screw up through its foot into an insert holds it (it drops out with the motor when that screw is out: the leg comes off after the couplers and this)",
    "parent": null,
    "printable": true,
    "orient": "flat bottom on the bed (layers in x-y)",
@@ -838,7 +982,7 @@
     0,
     0
    ],
-   "note": "Deck 1 (PPA-CF plate 1.2, v37): over the cells with the VTX, BNO085 (flat) and INA219; slides in from the tail under the rail lips (x 58.7..129.2), front tongue into the front bulkhead's slot (the stop), two tail tongues into the tail cover's pockets. No click, no hook. The four TPU cell clamps peg into its underside and push it up against the lips",
+   "note": "Deck 1 (PPA-CF plate 1.2, v37): over the cells with the VTX, BNO085 (flat) and INA219; slides in from the tail 0.3 under the rail lips (x 58.7..129.2), riding over the two TPU cell clamps, front tongue into the front bulkhead's slot (the stop), two tail tongues into the tail cover's pockets. No click, no hook: the clamps push it up 0.3 against the lips",
    "parent": null,
    "printable": true,
    "orient": "flat on the bed (layers in x-y)",
@@ -847,7 +991,7 @@
     22.0,
     1.2
    ],
-   "volume_cm3": 2.49,
+   "volume_cm3": 2.48,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -876,13 +1020,13 @@
    "note": "TPU cell clamp (v37, Harry: batteries must not rattle), cell 1, right side: sits between two stops on the rail face under deck 1; its 1.8 blade's foot sits 0.45 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 7 N; v36 about 0.2 N). Fit after the cells, before deck 1",
    "parent": null,
    "printable": true,
-   "orient": "on its flat outer side (y face), TPU 95A, no supports",
+   "orient": "on its flat inner side (the base and the blade share it), TPU 95A, no supports",
    "dims": [
     20.0,
     2.6,
-    5.0
+    5.3
    ],
-   "volume_cm3": 0.19,
+   "volume_cm3": 0.2,
    "watertight": true,
    "nsolids": 1,
    "material": "TPU",
@@ -911,13 +1055,13 @@
    "note": "TPU cell clamp (v37, Harry: batteries must not rattle), cell 2, left side: sits between two stops on the rail face under deck 1; its 1.8 blade's foot sits 0.45 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 7 N; v36 about 0.2 N). Fit after the cells, before deck 1",
    "parent": null,
    "printable": true,
-   "orient": "on its flat outer side (y face), TPU 95A, no supports",
+   "orient": "on its flat inner side (the base and the blade share it), TPU 95A, no supports",
    "dims": [
     20.0,
     2.6,
-    5.0
+    5.3
    ],
-   "volume_cm3": 0.19,
+   "volume_cm3": 0.2,
    "watertight": true,
    "nsolids": 1,
    "material": "TPU",
@@ -948,7 +1092,7 @@
    "printable": true,
    "orient": "flat on the bed (layers in x-y)",
    "dims": [
-    98.7,
+    99.1,
     21.7,
     1.2
    ],
@@ -987,7 +1131,7 @@
     36.4,
     12.1
    ],
-   "volume_cm3": 4.07,
+   "volume_cm3": 4.03,
    "watertight": true,
    "nsolids": 1,
    "sgn": -1,
@@ -1015,16 +1159,16 @@
     0,
     0
    ],
-   "note": "\u00d86 D coupler (PPA-CF) on the leg N20's trimmed stub (press fit, CA), through the cheek (press fit, CA) and the knuckle wall bore; its outer end runs in the skin plug",
+   "note": "\u00d86 D leg coupler (PPA-CF, v37 round 3): slides onto the leg N20's stub (key fit, the D flat drives; blind socket, stubs trimmed to 9.5), through the knuckle wall's bore and the leg cheek's D bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in",
    "parent": "righting_leg",
    "printable": true,
    "orient": "lying on its D flat, PPA-CF",
    "dims": [
     6.0,
-    6.0,
-    5.2
+    6.4,
+    5.3
    ],
-   "volume_cm3": 0.12,
+   "volume_cm3": 0.13,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1045,16 +1189,16 @@
     0,
     0
    ],
-   "note": "\u00d86 D coupler (PPA-CF) on the leg N20's trimmed stub (press fit, CA), through the cheek (press fit, CA) and the knuckle wall bore; its outer end runs in the skin plug",
+   "note": "\u00d86 D leg coupler (PPA-CF, v37 round 3): slides onto the leg N20's stub (key fit, the D flat drives; blind socket, stubs trimmed to 9.5), through the knuckle wall's bore and the leg cheek's D bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in",
    "parent": "righting_leg",
    "printable": true,
    "orient": "lying on its D flat, PPA-CF",
    "dims": [
     6.0,
-    6.0,
-    5.2
+    6.4,
+    5.3
    ],
-   "volume_cm3": 0.12,
+   "volume_cm3": 0.13,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1064,7 +1208,7 @@
    "name": "leg_plug_L",
    "file": "leg_plug_L.stl",
    "group": "hull",
-   "color": "#555d6b",
+   "color": "#2b2b2b",
    "pos": [
     0.0,
     0.0,
@@ -1075,19 +1219,19 @@
     0,
     0
    ],
-   "note": "Skin plug (PPA-CF, v37): a \u00d86.4 D-shaped disc (v36 \u00d88.7: it no longer carries a bearing, and the smaller hole leaves 1.2 to the cap's insert) pressed into the front block's side over the leg coupler's end; it keeps the coupler in (no glue). Its flat top at z 16.78 keeps it 1.2 thick where v36 ran out to a feather. \u00d82.5 puller hole: thread an M3 screw in and pull to take it out",
+   "note": "Leg plug (TPU, v37 round 3): a \u00d86.5 D plug squeezed into the front block's side over the leg coupler's end (FIT grip, 0.15); it keeps the coupler in. Out: thread an M3 x 8 through its centre hole into the coupler's pull hole and pull both out with pliers (v37's PPA-CF press plugs could not come out)",
    "parent": null,
    "printable": true,
-   "orient": "outer face up, no supports",
+   "orient": "inner face down, TPU 95A, no supports",
    "dims": [
-    6.4,
-    5.9,
+    6.5,
+    5.8,
     5.5
    ],
-   "volume_cm3": 0.11,
+   "volume_cm3": 0.09,
    "watertight": true,
    "nsolids": 1,
-   "material": "PPA-CF",
+   "material": "TPU",
    "explode": [
     0.0,
     30.0,
@@ -1099,7 +1243,7 @@
    "name": "leg_plug_R",
    "file": "leg_plug_R.stl",
    "group": "hull",
-   "color": "#555d6b",
+   "color": "#2b2b2b",
    "pos": [
     0.0,
     0.0,
@@ -1110,19 +1254,19 @@
     0,
     0
    ],
-   "note": "Skin plug (PPA-CF, v37): a \u00d86.4 D-shaped disc (v36 \u00d88.7: it no longer carries a bearing, and the smaller hole leaves 1.2 to the cap's insert) pressed into the front block's side over the leg coupler's end; it keeps the coupler in (no glue). Its flat top at z 16.78 keeps it 1.2 thick where v36 ran out to a feather. \u00d82.5 puller hole: thread an M3 screw in and pull to take it out",
+   "note": "Leg plug (TPU, v37 round 3): a \u00d86.5 D plug squeezed into the front block's side over the leg coupler's end (FIT grip, 0.15); it keeps the coupler in. Out: thread an M3 x 8 through its centre hole into the coupler's pull hole and pull both out with pliers (v37's PPA-CF press plugs could not come out)",
    "parent": null,
    "printable": true,
-   "orient": "outer face up, no supports",
+   "orient": "inner face down, TPU 95A, no supports",
    "dims": [
-    6.4,
-    5.9,
+    6.5,
+    5.8,
     5.5
    ],
-   "volume_cm3": 0.11,
+   "volume_cm3": 0.09,
    "watertight": true,
    "nsolids": 1,
-   "material": "PPA-CF",
+   "material": "TPU",
    "explode": [
     0.0,
     -30.0,
@@ -1145,7 +1289,7 @@
     0,
     46.75
    ],
-   "note": "Drill arm (PPA-CF): round head on the \u00d87 D coupler between the rail journal and the cap (no glue: the cap retains it, the D flat keys it), keel HORN on the inner 5.4 mm (its leading face is the deploy stop face, radial, 18 mm long; bears on the lobe about 11 to 18.5 from the pivot), fold lug (fold stop), neck with the motor-lead channel, thrust shoulder, bushing that holds the drill gearmotor by its can",
+   "note": "Drill arm (PPA-CF): round head on the \u00d89 D coupler between the rail journal and the cap (no glue: the cap retains it, the D flat keys it), keel HORN on the inner 5.4 mm (its leading face is the deploy stop face, radial, 18 mm long; bears on the lobe about 11 to 18.5 from the pivot), fold lug (fold stop), thrust shoulder, bushing that holds the drill gearmotor by its can; the motor leads leave by a \u00d82.8 hole from behind the can to the shoulder's top (round 3)",
    "parent": null,
    "printable": true,
    "orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
@@ -1154,7 +1298,7 @@
     18.9,
     27.4
    ],
-   "volume_cm3": 3.71,
+   "volume_cm3": 3.85,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -1182,16 +1326,16 @@
     0,
     0
    ],
-   "note": "Tapered drill auger, left-hand (v35 flights and spine), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in)",
+   "note": "Tapered drill auger, left-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
    "parent": "drill_leg_L",
    "printable": true,
    "orient": "standing on its base (point up), brim 5 mm",
    "dims": [
-    92.6,
+    93.9,
     18.7,
     18.7
    ],
-   "volume_cm3": 6.92,
+   "volume_cm3": 6.8,
    "watertight": true,
    "nsolids": 1,
    "material": "PLA",
@@ -1273,18 +1417,19 @@
     0,
     0
    ],
-   "note": "M3 nut A pressed into the hex pocket at the end of the hub bore",
+   "note": "One M3 nut on the motor's threaded shaft (round 3), 6.4 from the gearbox face (the nut gauge), with an M3 x 4 x 5 brass insert tightened against it as a jam nut (not heat-set; pliers on its knurl, a 5.5 spanner on the nut), on its tip side so drilling in pushes the nut into it. The nut drives the auger's hex pocket with 1.2 of float each way; the insert floats free and only locks the nut (no thrust through the gearbox)",
    "parent": "drill_leg_L",
    "printable": false,
    "orient": null,
    "dims": [
-    2.4,
+    7.4,
     5.5,
     6.4
    ],
-   "volume_cm3": 0.05,
+   "volume_cm3": 0.08,
    "watertight": true,
-   "nsolids": 1
+   "nsolids": 2,
+   "mass_g": 0.5
   },
   {
    "name": "drill_leg_L_wire",
@@ -1301,19 +1446,107 @@
     0,
     0
    ],
-   "note": "Lock wire (v37 round 2): \u00d81.0 steel (a straightened paperclip), pushed in through the hole near the auger's base, about 300 deg round the channel between the arm's bushing groove and the hub's groove, its tail bent into the hole's mouth. It keeps the auger on the arm when the screw pulls (more than 100 N), the auger still turns freely. Out: lift the tail, pull it with pliers",
+   "note": "Lock wire (v37 round 2, round 3 per hand): \u00d81.0 steel (a standard paperclip, 0.9 to 1.0; jumbo clips 1.2+ do not fit), pre-curved on a \u00d815 rod, tip rounded, pushed in through the one hole near the auger's base, about 300 deg round the channel AGAINST the drilling rotation (the drag pushes it in), its tail bent 30 deg into the tail slot (under the hub's outside). It keeps the auger on the arm when the screw pulls (more than 100 N), the auger still turns freely. Out: lift the tail, pull it with pliers",
    "parent": "drill_leg_L",
    "printable": false,
    "orient": null,
    "dims": [
     1.0,
-    17.1,
-    17.1
+    17.2,
+    17.2
    ],
-   "volume_cm3": 0.03,
+   "volume_cm3": 0.04,
    "watertight": true,
    "nsolids": 1,
    "mass_g": 0.3
+  },
+  {
+   "name": "drill_leg_L_lead",
+   "file": "drill_leg_L_lead.stl",
+   "group": "electronics",
+   "color": "#c0392b",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Drill motor leads inside the arm (2 x 26 AWG silicone, \u00d81.1): from the motor's terminals behind the can up the \u00d82.8 lead hole to the shoulder's top",
+   "parent": "drill_leg_L",
+   "printable": false,
+   "orient": null,
+   "dims": [
+    6.0,
+    4.2,
+    8.2
+   ],
+   "volume_cm3": 0.02,
+   "watertight": true,
+   "nsolids": 2,
+   "mass_g": 0.0
+  },
+  {
+   "name": "drill_lead_L_span",
+   "file": "drill_lead_L_span.stl",
+   "group": "electronics",
+   "color": "#c0392b",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Drill motor leads, the free span from the rail's lead slot (x 60.6..63.2, z 14.0..15.4) to the arm's lead hole, as laid with the pod folded (it straightens when the pod swings down; check37 checks it taut at every angle)",
+   "parent": null,
+   "printable": false,
+   "orient": null,
+   "dims": [
+    7.9,
+    5.6,
+    6.0
+   ],
+   "volume_cm3": 0.02,
+   "watertight": true,
+   "nsolids": 1,
+   "mass_g": 0.0,
+   "flex": "lead"
+  },
+  {
+   "name": "drill_lead_L",
+   "file": "drill_lead_L.stl",
+   "group": "electronics",
+   "color": "#c0392b",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Drill motor leads inside the bay: from DRV#2 forward on deck 2, a service loop aft beside the boards (about 34 mm: pull it out through the slot to take the pod off without cutting), up past the lid's notch and out of the rail's lead slot",
+   "parent": null,
+   "printable": false,
+   "orient": null,
+   "dims": [
+    40.8,
+    7.7,
+    6.1
+   ],
+   "volume_cm3": 0.15,
+   "watertight": true,
+   "nsolids": 1,
+   "mass_g": 0.0
   },
   {
    "name": "drill_leg_R",
@@ -1330,7 +1563,7 @@
     0,
     46.75
    ],
-   "note": "Drill arm (PPA-CF): round head on the \u00d87 D coupler between the rail journal and the cap (no glue: the cap retains it, the D flat keys it), keel HORN on the inner 5.4 mm (its leading face is the deploy stop face, radial, 18 mm long; bears on the lobe about 11 to 18.5 from the pivot), fold lug (fold stop), neck with the motor-lead channel, thrust shoulder, bushing that holds the drill gearmotor by its can",
+   "note": "Drill arm (PPA-CF): round head on the \u00d89 D coupler between the rail journal and the cap (no glue: the cap retains it, the D flat keys it), keel HORN on the inner 5.4 mm (its leading face is the deploy stop face, radial, 18 mm long; bears on the lobe about 11 to 18.5 from the pivot), fold lug (fold stop), thrust shoulder, bushing that holds the drill gearmotor by its can; the motor leads leave by a \u00d82.8 hole from behind the can to the shoulder's top (round 3)",
    "parent": null,
    "printable": true,
    "orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
@@ -1339,7 +1572,7 @@
     18.9,
     27.4
    ],
-   "volume_cm3": 3.71,
+   "volume_cm3": 3.85,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -1367,16 +1600,16 @@
     0,
     0
    ],
-   "note": "Tapered drill auger, right-hand (v35 flights and spine), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in)",
+   "note": "Tapered drill auger, right-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
    "parent": "drill_leg_R",
    "printable": true,
    "orient": "standing on its base (point up), brim 5 mm",
    "dims": [
-    92.6,
+    93.9,
     18.7,
     18.7
    ],
-   "volume_cm3": 6.92,
+   "volume_cm3": 6.8,
    "watertight": true,
    "nsolids": 1,
    "material": "PLA",
@@ -1458,18 +1691,19 @@
     0,
     0
    ],
-   "note": "M3 nut A pressed into the hex pocket at the end of the hub bore",
+   "note": "One M3 nut on the motor's threaded shaft (round 3), 6.4 from the gearbox face (the nut gauge), with an M3 x 4 x 5 brass insert tightened against it as a jam nut (not heat-set; pliers on its knurl, a 5.5 spanner on the nut), on its gearbox side so drilling in pushes the nut into it. The nut drives the auger's hex pocket with 1.2 of float each way; the insert floats free and only locks the nut (no thrust through the gearbox)",
    "parent": "drill_leg_R",
    "printable": false,
    "orient": null,
    "dims": [
-    2.4,
+    7.4,
     5.5,
     6.4
    ],
-   "volume_cm3": 0.05,
+   "volume_cm3": 0.08,
    "watertight": true,
-   "nsolids": 1
+   "nsolids": 2,
+   "mass_g": 0.5
   },
   {
    "name": "drill_leg_R_wire",
@@ -1486,19 +1720,107 @@
     0,
     0
    ],
-   "note": "Lock wire (v37 round 2): \u00d81.0 steel (a straightened paperclip), pushed in through the hole near the auger's base, about 300 deg round the channel between the arm's bushing groove and the hub's groove, its tail bent into the hole's mouth. It keeps the auger on the arm when the screw pulls (more than 100 N), the auger still turns freely. Out: lift the tail, pull it with pliers",
+   "note": "Lock wire (v37 round 2, round 3 per hand): \u00d81.0 steel (a standard paperclip, 0.9 to 1.0; jumbo clips 1.2+ do not fit), pre-curved on a \u00d815 rod, tip rounded, pushed in through the one hole near the auger's base, about 300 deg round the channel AGAINST the drilling rotation (the drag pushes it in), its tail bent 30 deg into the tail slot (under the hub's outside). It keeps the auger on the arm when the screw pulls (more than 100 N), the auger still turns freely. Out: lift the tail, pull it with pliers",
    "parent": "drill_leg_R",
    "printable": false,
    "orient": null,
    "dims": [
     1.0,
-    17.1,
-    17.1
+    17.2,
+    17.2
    ],
-   "volume_cm3": 0.03,
+   "volume_cm3": 0.04,
    "watertight": true,
    "nsolids": 1,
    "mass_g": 0.3
+  },
+  {
+   "name": "drill_leg_R_lead",
+   "file": "drill_leg_R_lead.stl",
+   "group": "electronics",
+   "color": "#c0392b",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Drill motor leads inside the arm (2 x 26 AWG silicone, \u00d81.1): from the motor's terminals behind the can up the \u00d82.8 lead hole to the shoulder's top",
+   "parent": "drill_leg_R",
+   "printable": false,
+   "orient": null,
+   "dims": [
+    6.0,
+    4.2,
+    8.2
+   ],
+   "volume_cm3": 0.02,
+   "watertight": true,
+   "nsolids": 2,
+   "mass_g": 0.0
+  },
+  {
+   "name": "drill_lead_R_span",
+   "file": "drill_lead_R_span.stl",
+   "group": "electronics",
+   "color": "#c0392b",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Drill motor leads, the free span from the rail's lead slot (x 60.6..63.2, z 14.0..15.4) to the arm's lead hole, as laid with the pod folded (it straightens when the pod swings down; check37 checks it taut at every angle)",
+   "parent": null,
+   "printable": false,
+   "orient": null,
+   "dims": [
+    7.9,
+    5.6,
+    6.0
+   ],
+   "volume_cm3": 0.02,
+   "watertight": true,
+   "nsolids": 1,
+   "mass_g": 0.0,
+   "flex": "lead"
+  },
+  {
+   "name": "drill_lead_R",
+   "file": "drill_lead_R.stl",
+   "group": "electronics",
+   "color": "#c0392b",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Drill motor leads inside the bay: from DRV#2 forward on deck 2, a service loop aft beside the boards (about 34 mm: pull it out through the slot to take the pod off without cutting), up past the lid's notch and out of the rail's lead slot",
+   "parent": null,
+   "printable": false,
+   "orient": null,
+   "dims": [
+    40.8,
+    7.7,
+    6.1
+   ],
+   "volume_cm3": 0.15,
+   "watertight": true,
+   "nsolids": 1,
+   "mass_g": 0.0
   },
   {
    "name": "coupler_L",
@@ -1515,7 +1837,7 @@
     0,
     46.75
    ],
-   "note": "\u00d87 D coupler (PPA-CF): press-fit D socket (CA) on the deploy N20's trimmed stub; runs in the frame's U-slot journal and rail bore, through the arm head's D bore (slip fit, no glue), its outer end in the cap's blind bore: the pod sits on an axle held on both sides, the N20 stub only drives it",
+   "note": "\u00d89 D coupler (PPA-CF): press-fit D socket (no glue) on the deploy N20's full-length stub; runs in the frame's U-slot journal and rail bore, through the arm head's D bore (key fit, no glue), its \u00d88 outer end in the cap's blind bore: the pod sits on an axle held on both sides, the N20 stub only drives it",
    "parent": null,
    "printable": true,
    "orient": "lying on its D flat (layers along the axle), PPA-CF",
@@ -1552,7 +1874,7 @@
     0,
     46.75
    ],
-   "note": "\u00d87 D coupler (PPA-CF): press-fit D socket (CA) on the deploy N20's trimmed stub; runs in the frame's U-slot journal and rail bore, through the arm head's D bore (slip fit, no glue), its outer end in the cap's blind bore: the pod sits on an axle held on both sides, the N20 stub only drives it",
+   "note": "\u00d89 D coupler (PPA-CF): press-fit D socket (no glue) on the deploy N20's full-length stub; runs in the frame's U-slot journal and rail bore, through the arm head's D bore (key fit, no glue), its \u00d88 outer end in the cap's blind bore: the pod sits on an axle held on both sides, the N20 stub only drives it",
    "parent": null,
    "printable": true,
    "orient": "lying on its D flat (layers along the axle), PPA-CF",
@@ -1589,7 +1911,7 @@
     0,
     0
    ],
-   "note": "18350 \u00d818.66 x 36.87 incl. button (measured); in line in the keel saddles, clamped by the deck's ribs",
+   "note": "18350 \u00d818.66 x 36.87 incl. button (measured); in line in the keel saddles, pressed down by the TPU cell clamps",
    "parent": null,
    "printable": false,
    "orient": null,
@@ -1617,7 +1939,7 @@
     0,
     0
    ],
-   "note": "18350 \u00d818.66 x 36.87 incl. button (measured); in line in the keel saddles, clamped by the deck's ribs",
+   "note": "18350 \u00d818.66 x 36.87 incl. button (measured); in line in the keel saddles, pressed down by the TPU cell clamps",
    "parent": null,
    "printable": false,
    "orient": null,
@@ -1645,7 +1967,7 @@
     0,
     0
    ],
-   "note": "LEG worm N20, motor pointing down in the carrier, worm box in the knuckle; stubs trimmed to |y| 10.8",
+   "note": "LEG worm N20, motor pointing down in the carrier, worm box in the knuckle; stubs trimmed to |y| 9.5",
    "parent": null,
    "printable": false,
    "orient": null,
@@ -1679,10 +2001,10 @@
    "orient": null,
    "dims": [
     3.0,
-    21.6,
+    19.0,
     2.5
    ],
-   "volume_cm3": 0.14,
+   "volume_cm3": 0.12,
    "watertight": true,
    "nsolids": 1
   },
@@ -2235,16 +2557,16 @@
     0,
     0
    ],
-   "note": "M3 screws: 2 x M3 x 8 cap screws (one per pod cap, head in a counterbore), 2 x M3 x 8 countersunk (tail plate, flush in the pusher face); every one into a brass heat-set insert, none carries the tow, the stops or the launch push",
+   "note": "M3 x 8 screws, 5 (round 3, Harry: no buying; nothing else): every seat takes a cap head or a countersunk one (2 pod caps: a countersunk head sits 0.45 under the face, a cap head 1.75 proud, as modelled; 2 for the tail cover; 1 up through the leg N20 holder's foot); each into a brass heat-set insert; none carries the tow, the stops or the launch push",
    "parent": null,
    "printable": false,
    "orient": null,
    "dims": [
-    139.7,
-    59.0,
-    30.5
+    139.6,
+    62.1,
+    31.6
    ],
-   "volume_cm3": 0.42,
+   "volume_cm3": 0.62,
    "watertight": true,
    "nsolids": 5
   },
@@ -2263,7 +2585,7 @@
     0,
     0
    ],
-   "note": "M3 x 4 x 5 brass heat-set inserts (5 long; holes \u00d84.0 x 6 deep as base's, teardrop / flat tops): 2 for the caps, 2 for the tail plate = 4 of Harry's 40",
+   "note": "M3 x 4 x 5 brass heat-set inserts in the frame (5 long; holes \u00d84.0 x 6 deep as base's): 2 for the caps, 2 for the tail cover (in the tail blocks), 1 for the holder = 5 (two more are used as the drills' jam nuts, not heat-set)",
    "parent": null,
    "printable": false,
    "orient": null,
@@ -2320,16 +2642,16 @@
     0,
     0
    ],
-   "note": "Tow line \u00d81.2 (v37): tied round the FRAME's tie bar (6.5 x 5 PPA-CF across the tail bay, front edges r 2): in through the tail cover's upper hole, over the bar, round its front, under it and out of the lower hole, the ends knotted behind the cover (inside the pusher's \u00d814 hole). The cover only guides it",
+   "note": "Tow line \u00d81.2 (v37 round 3): tied round the FRAME's tie bar (\u00d84 PPA-CF across a slot in the tie block at x 153.6, z -3.0): in through the tail cover's window, over the bar, round its front, under it, back out, and a bowline with a stopper about 3 mm behind the tail face (inside the pusher's \u00d814 hole). Threaded from outside at any time; the cover never touches it",
    "parent": null,
    "printable": false,
    "orient": null,
    "dims": [
-    15.9,
+    15.1,
     4.0,
-    6.9
+    6.5
    ],
-   "volume_cm3": 0.07,
+   "volume_cm3": 0.06,
    "watertight": true,
    "nsolids": 1
   }

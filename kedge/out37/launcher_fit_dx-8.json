@@ -8,12 +8,12 @@
  "overlaps_ref": {},
  "overlaps_rope": {
   "launch_line_p": [
-   7.401,
-   "re_take_up",
+   7.964,
+   "approach",
    {
     "aim_deg": 34.0,
     "dart_flight": 1.0,
-    "dart_return": 1.0
+    "dart_return": 0.9985642999999995
    }
   ]
  },
@@ -23,46 +23,38 @@
     [
      160.0,
      1.5,
-     -0.4
+     -2.03
     ],
     [
      160.0,
      1.5,
-     -6.1
+     -3.97
     ]
    ],
    "knot": [
-    162.2,
+    163.5,
     1.5,
-    -3.25
+    -3.0
    ],
-   "hole_d": 2.6,
    "line_d": 1.2,
    "knot_r": 2.0,
    "bar": {
-    "x": [
-     149.5,
-     156.0
-    ],
-    "z": [
-     -5.5,
-     -1.0
-    ],
-    "y": [
-     -11.15,
-     11.15
-    ]
-   }
+    "x": 153.6,
+    "z": -3.0,
+    "d": 4.0
+   },
+   "line_z": -3.0,
+   "line_y": 1.5
   },
   "ok": true
  },
  "fails": {},
  "line_model_overlaps": {
-  "rope | launch_line_p": 7.401
+  "rope | launch_line_p": 7.964
  },
  "rest": {
   "dart_vs_carriage_mm3": 0.0,
-  "dart_down_0p5_vs_carriage_mm3": 67.553
+  "dart_down_0p5_vs_carriage_mm3": 132.202
  },
- "seconds": 139
+ "seconds": 141
 }

@@ -41,9 +41,9 @@
 40,DRV#1 AOUT2,Deploy N20 - (black),black,26 AWG,160,,drv1 > edge_fR > over_bh_R > chan_R > pass_x > pass_dn > deploy_tabs
 41,DRV#1 BOUT1,Leg N20 + (red),red,26 AWG,195,"v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack)",drv1 > edge_fR > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs
 42,DRV#1 BOUT2,Leg N20 - (black),black,26 AWG,195,,drv1 > edge_fR > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs
-43,DRV#2 AOUT1,Drill motor RIGHT + (red),red,26 AWG,195,"deck 2's right edge forward, out the right tight hole (x 59.5, z 12), 25 mm loop into the pod neck (silicone wire)",drv2 > edge_fR > hole_R > flank_R
-44,DRV#2 AOUT2,Drill motor RIGHT - (black),black,26 AWG,195,,drv2 > edge_fR > hole_R > flank_R
-45,DRV#2 AOUT1 (same pad as the RIGHT red),Drill motor LEFT - (black)  SWAPPED,black,26 AWG,195,"reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)",drv2 > edge_fL > hole_L > flank_L
-46,DRV#2 AOUT2 (same pad as the RIGHT black),Drill motor LEFT + (red)  SWAPPED,red,26 AWG,195,,drv2 > edge_fL > hole_L > flank_L
+43,DRV#2 AOUT1,Drill motor RIGHT + (red),red,26 AWG,185,"deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.6..63.2, z 14..15.4), into the arm's lead hole on the shoulder's top (silicone wire)",drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R
+44,DRV#2 AOUT2,Drill motor RIGHT - (black),black,26 AWG,185,,drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R
+45,DRV#2 AOUT1 (same pad as the RIGHT red),Drill motor LEFT - (black)  SWAPPED,black,26 AWG,185,"reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)",drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L
+46,DRV#2 AOUT2 (same pad as the RIGHT black),Drill motor LEFT + (red)  SWAPPED,red,26 AWG,185,,drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L
 47,"Capacitor + (long leg, 470 to 1000 uF)",XIAO 5V (the Schottky's cathode side),orange,24 AWG,80,"v36: on the XIAO side of the Schottky, so it holds the XIAO up through a cell-contact bounce; the can stands in the tail bay",cap > d1t_R > xiao_5v
 48,Capacitor - (striped leg),XIAO GND,black,24 AWG,80,,cap > d1t_R > xiao_5v

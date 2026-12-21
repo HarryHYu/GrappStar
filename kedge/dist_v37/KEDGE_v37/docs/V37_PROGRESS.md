@@ -155,7 +155,15 @@ The numbers are in "Results" at the end (final run of run_all37.sh, 20 Dec 22:05
   so it grips less: the run sheet says to go one step tighter if it pulls off easily.
 - Sharp drill points: they may snag when the dart is reeled home tail first (Harry's call, 20 Dec).
 - The frame still needs tree supports from the build plate (belly lips, lobes, nose seat, camera tube); everything inside bridges.
-- The righting sim uses the v36-style collision model with v37 masses (hull CG x 83.1 in the job, the CAD now 82.6).
+- The righting sim uses the v36-style collision model with v37 masses (round 3 job: hull 199.2 g, CG x 82.9).
+- Round 3: the line runs on printed PPA-CF (Harry's call), which is rougher than steel: polish the bar once (run sheet step 12) and
+  look at the line after the first pulls.
+- Round 3: drilling OUT the jam insert holds the nut by its preload only (0.23 N m against the motor's 0.13); a hand-tight insert holds
+  less: tighten it firmly with pliers.
+- Round 3: with only cap-head M3 x 8, the pod caps' heads stand 1.75 proud (checked: clear in check37 and the launcher fit);
+  countersunk heads sit under the face.
+- Round 3: one 1.1 wall in each drill arm (the lead hole's bend near the shoulder's rim) and the tail cover's 0.9 floor under its
+  screw heads (clamped flat on the tail block: compression only) are under the 1.2 wall rule.
 
 ## Round 2 (coordinator review, 20 to 21 Dec): drill lock wire, outer edges
 
@@ -211,3 +219,154 @@ Round 2 results (final run, 21 Dec 01:00):
   where a chamfer meets a curved face, and 48 mm in pieces under 1 mm. The tail cover keeps 36 mm on the leg pad recess's back edge (it
   runs into the faceted r 2.5 top roll). The leg's grew where the frame's and covers' edges next to it were chamfered and its own edge now
   stands proud. The nose is TPU (soft). Getting the rest to zero needs the faceted profiles rebuilt from true arcs (v38).
+
+## Round 3 (coordinator review of out37, 21 Dec): every item, what was done, checked on the meshes
+
+BLOCKING
+- B1 leg plugs (confirmed: the puller hole was cut at |y| 18 to 22, the plug ends at 17.6 at most: the plugs could not come out, so the
+  leg, its couplers and its N20 were trapped, and the folded leg's pad blocks the top cover's slide). Fixed: the leg couplers are a KEY
+  fit on the stubs (they slide off by hand; the D flat drives), their sockets blind (stubs trimmed to 9.5, was 10.8: at 10.0 the cheek's stub slot left a 0.8 web, walls37) with a Ø2.5 pull hole
+  in the outer end; the plugs are TPU (FIT grip 0.15 over the bore) with a Ø2.5 hole on the same axis. An M3 x 8 threaded through the plug
+  into the coupler's pull hole pulls both out (pliers). Then the leg turns free on its stubs by hand: raise it and slide the top cover off
+  (check37 slide "cover_top_leg_at_90" clear). To take the leg off completely: belly cover off, holder screw out, the holder and the leg
+  N20 drop out downward (a 3.5 slot in each leg cheek, from the bore down as deep as the stub, lets the stubs out: slide "leg_n20_down"
+  clear), the leg lifts off (slide "leg_up" clear). Powered: key 2 raises the leg. Run sheet section 5. A jack screw against the coupler
+  (the review's suggestion) was not used: the coupler's end was the open socket, and the jack force would have gone through the N20's
+  output shaft into its gearbox.
+- B2 drill lead exit (confirmed: at the z 12 holes the folded arm was 0.53 from the rail and the hub 0.77 to 0.99). Fixed: a stadium SLOT
+  through each rail, x 60.6 to 63.2, z 14.0 to 15.4, both mouths flared, 11.5+ from the pivot (the arm's near-rail parts reach 10.64), 1.66
+  to 2.6 from the folded hub; a gap in the lid ledge and a notch in the lid's edge (3.5 longer: the lid drops in 3.5 back) let the leads up
+  from deck 2. In the arm, the leads now go up a Ø2.8 hole from the terminal space to the shoulder's top (S5), bent once inside the thrust shoulder
+  (straight, it came 0.4 to 0.7 from the bushing's outside where the hub runs; now 1.7). The leads are parts:
+  drill_lead_L/R (in the bay: deck 2, a SERVICE LOOP of about 35 mm aft beside the boards, up past the lid notch, out of the slot),
+  drill_leg_L/R_lead (inside the arm) and drill_lead_L/R_span (the free span outside, flagged flex). check37 checks the span as laid
+  (static) and over the deploy swing as a path slot -> 1.3 out -> 1.5 above the arm's hole -> the hole: clear of the arm, auger, frame, lid,
+  cover and cap by 0.71 at every degree; its length changes by 4.6 over the swing (it slides through the slot). The service loop is inside
+  the bay, not outside: outside it would hang next to the turning auger. Launcher fit includes all of them.
+- B3 drill drive (confirmed). Fixed: ONE M3 nut on the motor's shaft drives a hex pocket 5.0 long (x 40.54 to 45.54: the nut plus 1.2
+  float each way); an M3 x 4 x 5 brass insert screwed on COLD against it is its jam nut (Harry, 21 Dec: no buying; he has 2 nuts and 40
+  inserts; the first fix used two jammed nuts, 4 in all). The insert (Ø4.2 over the knurl) never touches the hex's flats (5.85) and goes
+  on the side drilling pushes the nut into: the right-hand auger's shaft turns clockwise seen from the back, the soil holds the auger,
+  so its nut is urged toward the gearbox on the right-hand thread: its insert sits on the gearbox side (x 36.84 to 41.84, 1.37 from the
+  gearbox face, in the roof cone); the left drill's on the tip side (x 44.24 to 49.24, in a Ø5.0 bore to 50.54 with the same float, 45
+  deg cones at both ends: no flat ceilings point up). Drilling out relies on the jam's preload (calc37). The spine bore is a Ø3.1
+  clearance bore; the taper start follows it, so the point is 1.3 further out (POD_TIP 102.6). The hub floats between the shoulder
+  (push, 0.2 away) and the lock wire (pull, 0.33 away); the motor sits 0.4 off its post. The nut gauge (coupon plate) sets the nut 6.4
+  from the gearbox face; its slot (4.6) passes an insert, and it has the auger's hex and the insert's bore to try them in.
+- B4 run sheet: the decks are wired and TESTED before any coupler, pod or the leg goes on: first power-up (or a bench supply on the power
+  loop socket), the direction test with bare stubs and the drill motors on the bench, then the stub flats set with the worms themselves
+  (deploy and leg stubs' D flats UP, which is how the couplers' flats sit with the pods and the leg folded), power off, then couplers, pods,
+  leg, plugs, nose.
+- B5 line (confirmed). First fix: a steel M3 x 30 line screw across the tail bay. Harry (21 Dec): "no buying anything", "why do we
+  need a screw for the rope... printing ppacf is much stronger", "design it elegantly, like a tapered, smooth way so the force doesn't go
+  into a sharp corner". Final: the line ties round a Ø4 PPA-CF BAR printed across a 2.4 slot in the frame's TIE BLOCK at the tail (bar
+  centre x 153.6, y 1.5, z -3.0: 1.5 left of the centre line as in rounds 1-2, where base's yoke has its line bore; at y 0 the rope
+  model met the yoke, 3.3 mm3, the v36 case). Threaded from OUTSIDE at any time, nothing opened: through a 3.2 x 6.4 window in the tail
+  cover (a stadium, y -0.1..3.1, z -6.2..0.2, inside the pusher's Ø14 hole), in over the bar, round its front (a 1.6
+  channel guides a paperclip leader round), out under it; bowline 3.5 behind the tail face. The bar's roots in the slot walls are r 0.4,
+  the slot's mouth at the block's aft face r 1.5; the block stands flush with the JST block's front and aft faces (no notch where its
+  bending stress peaks), r 3 fillets at its sides into the JST block's top, which is the bay floor from rail to rail on the keel, with
+  r 3 fillets at its front corners into the rails: bar -> block -> floor -> rails and keel, no sharp re-entrant corner on the way. The
+  line is 0.05 off the bar in the model, 1.78 from the cover (which carries no tow) and 0.15 under deck 1 (check37 "line_tie"). The
+  tail cover's screws are in the tail blocks (y +-14.85, z 3.4, Ø6.2 counterbores take a cap or a countersunk head); the tail blocks
+  run forward to x 146 round those inserts, their bottom rising 45 deg (no support). The tie bar of rounds 1-2 sat under the decks and
+  could not be threaded; this one is in reach through the window.
+- S1 deck 1: its rail lips are FIT slide (0.3) over its top; the TPU clamps are built for the deck pushed up 0.3 against them (the deck
+  rides over them going in, 15 mm3 of designed squeeze each, like the clamps' 6.5 mm3 on the cells); front tongue slot 0.4 under and 0.2
+  over the deck pushed up; the clamp seats stop 0.1 under the deck. With deck 1 up 0.3 the VTX would touch deck 2: deck 2 sits 0.1
+  higher (z 9.2; a 0.35 relief in it and a 0.8 ledge over the BNO085, the first fix, were thin walls), the BNO pocket goes to z 7.05;
+  check37 "deck1_pushed_up_overlaps": none.
+- S2 deck 2: the wedge seat is 2 mm long (was 6): the seat moves 4 mm per mm of deck thickness (was 12), still self-locking (7 deg a face);
+  deck 2 ends 1.6 short of the tail cover and its tongues run THROUGH the cover (open-ended), so the cover can never push it. M6: tongues 2.0.
+- S3 fit coupon: every feature lies as in its real part: the axle journals, the leg coupler bore (teardrop), the leg cheek's D bore and
+  three insert holes horizontal; the arm head's D bore and three insert holes vertical; the drill can's D tube lying down with its bridged
+  flat top; the lock-wire stub lying down on a keel, the ring standing; NEW row H press (the deploy coupler's horizontal D socket on the
+  real stub, the capacitor cup, a JST-XH pocket; 0.00 / 0.05 / 0.10) and row I grip (three TPU leg plugs in three horizontal D bores);
+  the nut gauge. 27 pieces, all closed.
+- S4 lock wire: one mouth per hub, the chord made per hand so the wire goes in AGAINST the drilling rotation (right-hand auger turns + about
+  its axis drilling, its wire runs -), a tangential tail slot 25 deg long at the mouth takes the bent tail under the hub's outside; the
+  hub runs on the bushing with FIT run (0.2 a side, bushing Ø15.9) and the wire channel's radial play is FIT wire 0.15 a side (0.3 in all):
+  a side load lands on the bushing before the groove can pinch the wire (calc37 reports it). Run sheet: pre-curve on a Ø15 rod, round the
+  tip, standard clip 0.9 to 1.0 (jumbo 1.2 to 1.3 does not fit).
+- S5 arm lead path: see B2; 3.4+ from the coupler's D bore (was breaking into it over 4.5 mm).
+- S6 nose: seat cone clearance 0.12 a side (was 0.37 to 0.45); the bead is a 45 deg V revolved profile fused into the wall.
+- S7 pad recess: 45 deg end walls in the top cover and the tail cover (they print standing on x); the frame keeps vertical walls (it prints
+  belly down; a 45 deg front there cut the tail block's front into a 45 deg wedge).
+- S8 JST headers: the tail cover's openings stop 0.5 below the headers' top rims (latch side down): the cover holds them in.
+- S9 frame printing: 8 mm brim (pack and run sheet); the camera pocket's roof is a row of 45 deg ridges along x (no bridge) and the frame's
+  camera tube starts at the seat (x 15), the TPU nose's sleeve holds the camera in front; 45 deg webs under the lid ledges, under the deck-2
+  lips' roots and ledges (except over the BNO085) and under the cell clamp seats; the closed void between the camera tube and the holder's
+  well is filled (its 22 wide roof was an internal bridge). The pack now splits every part's down-facing area into plate-reachable,
+  bridged inside and unreachable (the run sheet prints that, no hand-written "none").
+- S11 stale notes: all fixed (couplers Ø9, no CA, no T-slots, cap bore Ø8.4, holder screw, clamps, deck, rails 11.15..13.15, the
+  inserts, arms on the inner face, cell clamps on their inner face, the supports column; the tail cover's note still said "countersunk
+  into the tie bar's bosses": fixed; the run sheet's step numbers 4.15 / 4.17 / 15 were off by one: fixed). New check retired37.py (in
+  run_all37.sh): fails the pipeline if a retired word or number is in the notes, the print report, the wire list or the run sheet PDF,
+  and (Harry's hardware rule) if any fastener other than M3 x 8 screws, M3 x 4 x 5 inserts, 2 M3 nuts and paperclips appears, or the run
+  sheet's counts differ from the CAD's (P.HARDWARE, pack_v37/hardware.json).
+MINOR
+- M1 caps: the 1.6 counterbore left a cap head 1.4 proud and a 3.0 deep one does not fit the 3 mm cap. First fix: a flush countersink.
+  Final (Harry has "M3 x 8 screws", head type not known): every seat takes either head: a Ø6.2 counterbore with a 0.5 x 45 deg chamfer
+  at the hole (and at the rim). In the caps it is 1.25 deep: a countersunk head sits 0.45 under the face, a cap head 1.75 proud (modelled
+  so, the worst case for check37 and the launcher fit); the tail cover's and the holder's take a cap head fully. Hardware in all (Harry: nothing to buy): 5 M3 x 8, 7 inserts (5 heat-set, 2 cold as jam nuts), 2 M3 nuts, paperclips.
+- M2 lid: the top cover's hooks start 0.15 behind the lid's rear tabs: the lid cannot slide back (it could 3.3 with the leg up).
+- M3: gone with the old tie bar's bosses. M4: the nose is solid above the camera up to the flute (no flute walls hanging over the hollow; 45 deg bead).
+- M5: see B3. M6: see S2. M7: both covers' hook ends 45 deg x 0.8 on the toe's tip and its face toward the lip.
+- M8 simpler frame: no screw or bosses at the tail (one printed tie block), the camera tube 5.5 shorter, one void filled instead of a
+  ceiling.
+EDGES and WALLS: see the results below.
+
+### Round 3 results (out37, 21 Dec, final)
+
+- check37 CLEAN at 1 deg with every assembly slide: static none, swing none, stops deploy +1 deg 10.7 mm3, +2.5 deg 38.0, fold -3 deg
+  9.2, leg rest +2 deg 93.5, leg fold -2 deg 585; drill leads 1.06 clear at every degree, 7.8 to 12.5 long (4.7 slides through the slot);
+  deck 1 pushed up: no overlap; LINE TIE (new zone check): the line 0.05 off the bar (as modelled), 1.78 from the tail cover, 0.15 under
+  deck 1; at the pusher face the strands reach r 4.84 and the window r 6.81, inside the pusher's Ø14 hole (r 7).
+- Mass 254.5 g at 100 % (printed 120.9: PPA-CF 76.2, PETG 15.8, TPU 7.2, PLA 21.8), CG folded x 82.33, z +1.02 (round 2: 256.3 g,
+  x 82.92: the steel line screw and its bosses are gone).
+- calc37 at 75 N: tie bar 3.6 MPa nominal, 6.1 peak at its r 0.4 roots (Kt 1.71), in the layers, SF 13; root shear 4.0 MPa (SF 7.5);
+  the line on the bar 15.6 MPa, D/d 3.3; tie block root on the bay floor 3.7 MPa nominal, 4.6 at the r 3 side fillets (Kt 1.22), across
+  the layers: SF 4.4 on 20; bay floor to the rails 2.1 MPa peak (Kt 1.17 at its r 3 corners); rails 0.6 MPa. Kt from Peterson's shoulder
+  fillet chart (fit 0.90 (r/d)^-0.28). Drill drive: 18 N a flat on the hex at the 0.13 N m stall (7.9 MPa, SF 7.6 on PLA); the jam insert
+  pliers-tight (about 0.3 N m, 500 N preload) holds the nut to 0.23 N m the loosening way (drilling out), more than the motor can give;
+  drilling in pushes the nut into its insert. Deploy stop 199 N a pod (6.2 MPa peak).
+- WALLS (walls37, ball 1.2): frame 2.3 mm3 (round 2: 1.9; slivers at the nose seat, the lead slot's flare and the pad floor's edge
+  flat, 0.34 mm3 at most), tail cover 12.7 (its 0.9 floor under the two screw heads, clamped flat on the tail block and the
+  insert: compression only; a 1.2 floor stood the cap heads 0.2 proud, and in launcher_fit they met base's seat-switch rod and yoke),
+  deck 2 0, leg 0.02, leg couplers 0, holder 0.02, top cover 0.37 (the hooks' 45 deg end
+  chamfers taper the 1.2 toes: the chamfer itself), drill arms 0.47 (one spot 1.1 thick between the lead hole's bend and the
+  shoulder's rim), augers 9.5 (by design: the hub wall 0.6 over the lock wire groove, the 0.8 wall round the spine bore's end, the
+  Ø0.6 point). The round's own fixes had made thin walls that this check found: the lobe skin 0.7 (horn band), the deck-2 ledge 0.8
+  over the BNO085 and a 0.35 relief over the VTX in deck 2 (now deck 2 is 0.1 higher), the tail cover's floor under the screw heads,
+  the leg cheek's web past its stub slot 0.8 (stubs 9.5 now), the leg coupler 1.10 over its socket's flat (its flat now 2.28) and the
+  arm's straight lead hole 0.4 from the bushing's outside (now bent inside the shoulder). All fixed at the source.
+- EDGES (edges37): exposed sharp edge length frame 173.5 mm (round 2 160), tail cover 59.3, top cover 20.5, lid 9.1, nose 46.1 (TPU),
+  leg 41.8, plugs 7.6 / 8.0 (TPU), arms 5.4 each (round 2 11); all parts but the auger threads 376.6 (round 2 371; the round added the
+  tie block, the window, the lead slots and the lobe fix; final scan 377.8 with the tail cover's recessed heads). Knife edges: frame 6.4 mm, nose 7.0 (TPU), plugs 2.3 (TPU). What is left, by
+  cluster (probed on the mesh: the widest chamfer both side faces take; the generator's smallest is 0.25):
+  - frame, lobe tops x 36, |y| 13 to 16 (23.6 mm): the plug bore's "open over" slot meets the lobe top in 0.1 to 0.15 lands;
+  - frame, the rail's outer face x 48 to 67 (16.4 mm): the 0.15 step where the arm's 0.15 clearance is carved into the rail (a 0.15
+    land; under a layer's height; a 45 deg ramp there was tried and read the same);
+  - frame, the front block's aft end x 42, |y| 21, z 0.3 to 0.5 (14.4 mm): where the horn's path now cuts through the skin (the round's
+    lobe fix), lands 0 to 0.4 against the skin's aft round;
+  - frame, the nose seat x 19.6, |y| 8 (10.4 mm, under the TPU nose), the tail block extension's 45 deg underside meeting the skin
+    x 147 to 153 (14 mm, lands 0.05 to 0.2), the pad floor's edge flat x 152.6 (7.6), the lower lobe's aft corner x 40 to 41 (10.1),
+    the flute lips x 25 (10.9), the rail lips x 60 to 67 (7.4): lands 0.05 to 0.3, or curved faces the chamfer cannot follow;
+  - tail cover (59.3): 32 mm are 61 to 63 deg turns where the pad recess's side walls meet the r 2.5 roll (faces wide, just over the
+    scan's 60 deg judged over 0.3 mm on the faceted roll: no single facet edge over 60 deg for the chamfer to follow; not a knife), the
+    rest the JST openings' bottoms running into the r 6 roll (lands 0 to 0.1);
+  - top cover (20.5): the groove lips' 0.3 land (x 63 to 88) read as 90 deg, and the hook end at x 151; leg (41.8): the blade top's 77
+    deg edge at x 25 (14.2) and the channel lips (lands 0 to 0.25); nose and plugs: TPU.
+- ALL STEP VALID; wire room OK (min free / need 3.56).
+- LAUNCHER (base D51, DART_DX -8): FITS: no dart part meets any launcher part in any state (with the pod caps' heads modelled 1.75
+  proud); the rope clear of the yoke (line at y 1.5); only the rope against base's own line model (8.0 mm3, the same line twice); at
+  HOME the dart rests on the cradle (0.0 mm3, 132 if lowered 0.5).
+- Flight (D51): nose first in every case; worst AoA 18.6 / 30.0 deg at 1.5 / 0.25 N line drag (31.3 with the bought parts aft), range
+  at 34 deg 5.2 / 8.0 m.
+- Righting / tow sim (hull 199.2 g, CG x 82.9, z -1.54, line at z -3.0): righted loam 80/80, sand 20/20, poses 30/30, fixed paths
+  40/40; deploy worm 0.00 N m, the stops take the tow (4.6 N m median in loam).
+- Pack: pack_v37, fit coupon plates 0 (PLA, 52.9 g, about 1.6 h; with the nut gauge) and 0b (TPU rings), then A to E 120.8 g, about
+  10.5 h; run sheet KEDGE_v37_run_sheet.pdf (parts list with the exact hardware, the tie threading step, the nut + jam insert per drill). retired37: no retired words; hardware: 5 M3 x 8, 7 inserts (5 heat-set + 2 jam), 2 nuts, 2 paperclips,
+  the run sheet's counts match the CAD.
+- Renders: out37/review c01 (tie block), c02 (section through the line, y 1.5), c24 (section z -3), c30 (the window from behind), c31
+  (section x 152: the block's r 3 fillets into the bay floor), c27 / c27b (left / right drill: nut, jam insert, pocket).

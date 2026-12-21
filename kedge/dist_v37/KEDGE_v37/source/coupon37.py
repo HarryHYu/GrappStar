@@ -1,22 +1,31 @@
-"""KEDGE v37 FIT COUPON: one small PLA print (plus one tiny TPU ring) that tries every critical v37 joint at three clearances, so the
+"""KEDGE v37 FIT COUPON: one small PLA print (plus a few TPU pieces) that tries every critical v37 joint at three clearances, so the
 big parts get fits that work on Harry's printer. python3 coupon37.py OUT PACK
 Read the numbers as 1 / 2 / 3 notches cut in the edge next to each feature (1 = tightest). Each row uses the same clearance names as
 kedge_v37.py's fit table (FIT), so the result goes straight back into the generator (KOV_FIT='{"run": 0.5}' etc.).
-Rows (all holes vertical, the part flat on the bed, no supports):
-  A  run    Ø9 axle pin in its journal and Ø6 leg pin in the knuckle bore: holes Ø9 / Ø6 + 0.3 / 0.4 / 0.5 (v37 default 0.4)
-  B  key    D bores for the arm head on the Ø9 D coupler and the leg cheek on the Ø6 D coupler: + 0.1 / 0.2 / 0.3 (default 0.2)
-  C  insert M3 x 4 x 5 heat-set insert holes Ø3.9 / 4.0 / 4.1 x 6 deep (default 4.0, as base)
-  D  pocket the holder in its well (a 12 x 10 plug in 12 x 10 pockets + 0.2 / 0.3 / 0.4 a side, default 0.3) and the drill can in its
-            tube (the real motor in 12 x 10 D tubes + 0.1 / 0.15 / 0.25 a side, v36 0.15)
-  E  slide  the tray channel (a 1.2 strip between a ledge and a lip, gap 1.4 / 1.6 / 1.8, default 1.6) and the cover hook (a 1.2 hook
-            under a lip, + 0.2 / 0.3 / 0.4 a side, default 0.3)
-  F  snap   the nose: three spigot ring segments with the groove 0.3 / 0.45 / 0.6 deep (default 0.45); the TPU test ring (printed with
-            the TPU parts) snaps into each: pick the one that holds by hand and still comes off
-  G  wire   the drill's lock wire (v37 round 2): two bushing stubs (the arm's Ø15.8 end with the wire groove, channel play 0.10 / 0.20
-            a side, default 0.10) and two hub rings (the auger's base: bore 16.3, OD 18.7, its groove and the tangential hole). Slide a
-            ring on its stub, push a straightened paperclip (Ø1.0) in through the hole round the groove, bend the tail into the hole's
-            mouth: the ring must spin freely and not come off when you pull hard. Use the 0.10 pair unless the wire jams
-Pins (the male halves, nominal size, printed standing): Ø9 D pin, Ø6 D pin, 12 x 10 plug, 1.2 test strip, hook, TPU ring."""
+v37 round 3 (review S3): every feature is printed the way it prints in the real part: the frame's journals, coupler and plug bores and
+four of the five insert holes are HORIZONTAL (the frame prints belly down), the leg cheek's D bore is horizontal (the leg prints crown
+down), the arm's can tube lies on its side with its bridged top and its lock-wire groove (the arm prints on its side), the arm head's
+D bore and the holder's well stay vertical. Plus a PRESS row (the 0.05 press fits) and the TPU leg plug.
+Rows:
+  A  run    the pod axle journal (Ø9 + 0.3 / 0.4 / 0.5, horizontal, round as the frame's) and the leg coupler bore (Ø6 + the same,
+            horizontal teardrop as the frame's): the Ø9 and Ø6 D pins must turn freely, no wobble
+  B  key    the arm head's D bore on the Ø9 D pin (vertical, as the arm prints) and the leg cheek's D bore on the Ø6 D pin (horizontal,
+            as the leg prints): + 0.1 / 0.2 / 0.3, slides on by hand, no turning play
+  C  insert heat-set insert holes Ø3.9 / 4.0 / 4.1 x 6, HORIZONTAL (four of the five are: caps, tail cover) and one
+            vertical set (the holder's)
+  D  pocket the holder's 12 x 10 well (+ 0.2 / 0.3 / 0.4 a side, vertical) and the drill can's D tube LYING DOWN with its round top
+            bridged as on the arm (+ 0.1 / 0.15 / 0.25 a side): the real motor slides in by hand, no play
+  E  slide  the tray channel (gap 1.4 / 1.6 / 1.8) and the cover hook (+ 0.2 / 0.3 / 0.4 a side)
+  F  snap   the nose: three spigot rings, groove 0.3 / 0.45 / 0.6; the TPU test rings snap in
+  G  wire   the lock wire: two bushing stubs LYING DOWN (as the arm prints) with the groove, radial play 0.10 / 0.15 a side (v37 round 3
+            default 0.15), two hub rings (standing, as the auger prints) with the one-mouth hole and its tail slot
+  H  press  0.00 / 0.05 / 0.10 under nominal: the deploy coupler's D socket (horizontal, on the real N20's stub), the capacitor's cup
+            (Ø8, on the real capacitor) and a JST-XH 2-pin header pocket (on the real header): it must hold by itself, go on by hand
+  I  grip   three TPU leg plugs (+ 0.10 / 0.15 / 0.20 over the frame's Ø6.35 D bore) and the PLA bore block (horizontal): it must stay
+            in when shaken and come out with an M3 screw threaded in and pulled
+Also: the NUT GAUGE (the drills: the M3 nut's distance from the gearbox face; round 3: its C slot passes the jam insert, and it has the
+auger's hex pocket and the insert's round bore to try the nut and the insert in), PLA.
+Pins (the male halves, nominal size): Ø9 D pin, Ø6 D pin, 12 x 10 plug, 1.2 test strip, hook."""
 import sys, os, json, math
 from build123d import *
 import trimesh, numpy as np
@@ -36,38 +45,65 @@ def notches(x, y, n, z1):                               # n notches on the bar e
 
 T = 6.0                                                 # bar height
 parts = {}
-# --- bar 1: rows A (run), B (key), C (inserts): 3 x 3 + 3 x 3 + 3 holes
-holes, cuts = [], []
-bar1 = bx(0, 98, 0, 16, 0, T)
-cols = [0.3, 0.4, 0.5]
-x = 6.5
-for k, c in enumerate(cols):                            # A: Ø9 and Ø6 + run
-    cuts += [cylz(9.0 + c, T + 2, -1, x=x, y=5.0), cylz(6.0 + c, T + 2, -1, x=x, y=12.0)] + notches(x, 16.0, k + 1, T)
-    x += 11.0
-for k, c in enumerate([0.1, 0.2, 0.3]):                 # B: D bores + key (flat gap half of it)
-    cuts += [dz(9.0 + c, T + 2, -1, x=x, y=5.0, flat=(9.0 / 2 - 0.5) + c / 2), dz(6.0 + c, T + 2, -1, x=x, y=12.0, flat=1.9 + c / 2)] + notches(x, 16.0, k + 1, T)
-    x += 11.0
-for k, d in enumerate([3.9, 4.0, 4.1]):                 # C: insert holes 6 deep
-    cuts += [cylz(d, 6.0, T - 6.0 + 0.01, x=x, y=8.0)] + notches(x, 16.0, k + 1, T)
-    x += 6.5
-bar1 = bx(0, x + 1.0, 0, 16, 0, T)
+def cyly_(d, l, y0, x=0, z=0):
+    return Pos(x, y0 + l / 2, z) * Rot(90, 0, 0) * Cylinder(d / 2, l)
+def tear_y_(d, l, y0, x=0, z=0):                        # horizontal teardrop hole along y (point up), as the frame's
+    r = d / 2; a = r / math.sqrt(2)
+    sk = Circle(r) + Polygon((-a, a), (a, a), (0, r * math.sqrt(2)), align=None)
+    return Pos(x, y0, z) * extrude(Plane.XZ * sk, amount=-l)
+def dy_(d, l, y0, x=0, z=0, flat=None):                  # horizontal D hole along y, flat on top
+    f = d / 2 - 0.5 if flat is None else flat
+    return cyly_(d, l, y0, x, z) - bx(x - d, x + d, y0 - 1, y0 + l + 1, z + f, z + d)
+
+T = 6.0                                                 # bar height
+parts = {}
+# --- bar 1: A (run, horizontal), B (key: the arm head's D bore vertical, the leg cheek's D bore horizontal), C (inserts horizontal + vertical)
+W1 = 8.0                                                # bar depth (y): the horizontal holes run through it
+cuts = []; x = 6.5
+for k, c in enumerate([0.3, 0.4, 0.5]):                 # A: Ø9 journal (round) and Ø6 leg coupler bore (teardrop), horizontal
+    cuts += [cyly_(9.0 + c, W1 + 2, -1, x=x, z=7.0), tear_y_(6.0 + c, W1 + 2, -1, x=x + 11.0, z=6.0)] + notches(x + 5.5, W1, k + 1, 14.0)
+    x += 22.0
+for k, c in enumerate([0.1, 0.2, 0.3]):                 # B: the leg cheek's D bore, horizontal (flat up as the leg prints crown down)
+    cuts += [dy_(6.0 + c, W1 + 2, -1, x=x, z=6.0, flat=1.9 + c / 2)] + notches(x, W1, k + 1, 14.0)
+    x += 10.0
+for k, d in enumerate([3.9, 4.0, 4.1]):                 # C: insert holes 6 deep, horizontal (from the front face)
+    cuts += [cyly_(d, 6.0, -0.01, x=x, z=6.0)] + notches(x, W1, k + 1, 14.0)
+    x += 7.0
+bar1 = bx(0, x, 0, W1, 0, 14.0)
 for c in cuts:
     bar1 = bar1 - c
 parts["coupon_bar_A_B_C"] = bar1
+# vertical: the arm head's D bore (B) and the holder's insert hole (C), on a flat plate
+cuts = []; x = 7.0
+for k, c in enumerate([0.1, 0.2, 0.3]):
+    cuts += [dz(9.0 + c, T + 2, -1, x=x, y=6.5, flat=(9.0 / 2 - 0.5) + c / 2)] + notches(x, 14.0, k + 1, T)
+    x += 12.0
+for k, d in enumerate([3.9, 4.0, 4.1]):
+    cuts += [cylz(d, 6.0, T - 6.0 + 0.01, x=x, y=7.0)] + notches(x, 14.0, k + 1, T)
+    x += 7.0
+bar1v = bx(0, x - 2.0, 0, 14, 0, T)
+for c in cuts:
+    bar1v = bar1v - c
+parts["coupon_bar_B_C_vertical"] = bar1v
 
-# --- bar 2: rows D (holder pocket, drill can tube)
+# --- bar 2: D: the holder's well (vertical) and the drill can's D tube LYING DOWN (axis y, flats at the sides, round top bridged)
 cuts = []; x = 9.0
-for k, c in enumerate([0.2, 0.3, 0.4]):                 # holder: 12 x 10 pockets, 4 deep (a plug 12 x 10 goes in)
+for k, c in enumerate([0.2, 0.3, 0.4]):
     cuts += [bx(x - 6 - c, x + 6 + c, 3.0 - c, 13.0 + c, T - 4.0, T + 1)] + notches(x, 17.0, k + 1, T)
-    x += 16.5
-for k, c in enumerate([0.1, 0.15, 0.25]):               # drill can: Ø12 round with 10 flats, through (the real motor slides in)
-    can = cylz(12.0 + 2 * c, T + 2, -1, x=x, y=8.0) & bx(x - 7, x + 7, 8.0 - 5.0 - c, 8.0 + 5.0 + c, -2, T + 2)
-    cuts += [can] + notches(x, 17.0, k + 1, T)
     x += 16.5
 bar2 = bx(0, x - 6.0, 0, 17, 0, T)
 for c in cuts:
     bar2 = bar2 - c
-parts["coupon_bar_D"] = bar2
+parts["coupon_bar_D_well"] = bar2
+cuts = []; x = 9.0; WT = 10.0
+for k, c in enumerate([0.1, 0.15, 0.25]):               # the can: Ø12 round with 10 flats; the arm prints with the flats top and bottom
+    can = cyly_(12.0 + 2 * c, WT + 2, -1, x=x, z=6.75) & bx(x - 7.0, x + 7.0, -2, WT + 2, 6.75 - 5.0 - c, 6.75 + 5.0 + c)   # (the top flat is bridged)
+    cuts += [can] + notches(x, WT, k + 1, 13.5)
+    x += 16.0
+bar2b = bx(0, x - 7.0, 0, WT, 0, 13.5)
+for c in cuts:
+    bar2b = bar2b - c
+parts["coupon_bar_D_can_tube"] = bar2b
 
 # --- bar 3: row E (tray channel, cover hook): profiles extruded along x (short), standing on the bed
 bar3 = bx(0, 60, 0, 14, 0, 2.0)
@@ -100,30 +136,70 @@ for k, dpt in enumerate([0.3, 0.45, 0.6]):
     for j in range(k + 1):
         tr = tr - bx(R1 + 0.6, R1 + 2.0, -0.4 + 1.4 * j, 0.2 + 1.4 * j, 1.5, 3.0)
     parts["coupon_F_tpu_ring_%d" % (k + 1)] = Pos(0, 0, 2.5) * tr
-# --- row G: the lock wire. Stub = the arm's bushing (Ø15.8) on a Ø22 flange (its top is the arm's shoulder face); ring = the auger's
-# base (bore 16.3, OD 18.7, from 0.2 over the shoulder); grooves and hole as the generator (P["LOCK_WIRE"])
-LW = P.get("LOCK_WIRE", dict(d=1.0, bushing_groove=[7.45, 10.05, 11.25], hub_groove=[8.65, 9.925, 11.375], r_centre=8.05, x=10.65))
-SH = 8.5                                                # the shoulder face (arm frame x)
-for k, play in enumerate([0.10, 0.20]):
-    rb = LW["bushing_groove"][0] - 2 * (play - 0.10)
-    stub = Cylinder(11.0, 2.0, align=(Align.CENTER, Align.CENTER, Align.MIN)) + Pos(0, 0, 2.0) * Cylinder(7.9, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    g0, g1 = LW["bushing_groove"][1] - SH + 2.0, LW["bushing_groove"][2] - SH + 2.0
-    stub = stub - (Pos(0, 0, g0) * (Cylinder(9.0, g1 - g0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(rb, g1 - g0, align=(Align.CENTER, Align.CENTER, Align.MIN))))
-    stub = stub - Cylinder(5.0, 30)                     # (hollow: less plastic)
+# --- row G: the lock wire. Stub = the arm's bushing (r BUSH) LYING DOWN on a 45 deg keel (as the arm prints), its groove; ring = the
+# auger's base (bore 16.3, OD 18.7, standing as the auger prints) with the hub groove, the one-mouth hole and its tail slot (P["LOCK_WIRE"])
+LW = P["LOCK_WIRE"]; SH = 8.5; RB = P.get("SLEEVE_BORE", 16.3) / 2 - FIT.get("run", 0.4) / 2
+for k, play in enumerate([0.10, 0.15]):
+    rb = LW["bushing_groove"][0] - 2 * (play - FIT.get("wire", 0.15))           # the groove bottom for this play (the hub groove stays)
+    L0 = 8.0
+    stub = Pos(0, 0, RB + 0.6) * Rot(0, 90, 0) * (Cylinder(RB, L0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(5.0, 30))
+    stub = stub + Pos(L0 / 2, 0, 0) * (Box(L0, 1.8, RB + 0.6, align=(Align.CENTER, Align.CENTER, Align.MIN)))          # keel to the bed
+    g0, g1 = LW["bushing_groove"][1] - SH, LW["bushing_groove"][2] - SH
+    stub = stub - Pos(g0, 0, RB + 0.6) * Rot(0, 90, 0) * (Cylinder(RB + 1, g1 - g0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(rb, g1 - g0, align=(Align.CENTER, Align.CENTER, Align.MIN)))
+    stub = stub + bx(-2.0, 0.01, -RB - 1.5, RB + 1.5, 0, 2 * RB + 2.0)                        # a flange at x 0: the arm's shoulder face
     for j in range(k + 1):
-        stub = stub - bx(9.6, 11.1, -0.3 + 1.4 * j, 0.3 + 1.4 * j, 1.0, 2.1)
+        stub = stub - bx(-2.1, -0.5, -RB - 1.6, -RB - 0.9, 1.0 + 1.4 * j, 1.6 + 1.4 * j)
     parts["coupon_G_stub_%d" % (k + 1)] = stub
-    rh = LW["hub_groove"][0] + 2 * (play - 0.10) * 0.0
     ring = Cylinder(9.35, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(8.15, 7.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
     h0, h1 = LW["hub_groove"][1] - SH - 0.2, LW["hub_groove"][2] - SH - 0.2
-    ring = ring - (Pos(0, 0, h0) * (Cylinder(rh, h1 - h0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(8.0, h1 - h0, align=(Align.CENTER, Align.CENTER, Align.MIN))))
-    rr = LW["d"] / 2 + 0.10; zc = LW["x"] - SH - 0.2
+    ring = ring - (Pos(0, 0, h0) * (Cylinder(LW["hub_groove"][0], h1 - h0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(8.0, h1 - h0, align=(Align.CENTER, Align.CENTER, Align.MIN))))
+    rr = LW["d"] / 2 + play; zc = LW["x"] - SH - 0.2
     td = [(rr * math.cos(a), rr * math.sin(a)) for a in np.linspace(math.radians(-225), math.radians(45), 28)] + [(0.0, rr * math.sqrt(2))]
-    hole = extrude(Plane.XZ.offset(-8.0) * Polygon(*td, align=None), amount=16.0)     # a through chord, y -8..8 (teardrop point up)
+    hole = extrude(Plane.XZ.offset(1.0) * Polygon(*td, align=None), amount=-7.0)       # one mouth (+y), to 1.0 past the tangent point
     ring = ring - Pos(LW["r_centre"], 0, zc) * hole
+    ym = math.degrees(math.atan2(math.sqrt(9.35 ** 2 - LW["r_centre"] ** 2), LW["r_centre"]))
+    arc = [(9.85 * math.cos(math.radians(a)), 9.85 * math.sin(math.radians(a))) for a in np.linspace(ym - 4, ym + 25, 10)]
+    arc += [(LW["hub_groove"][0] - 0.55) * np.array([math.cos(math.radians(a)), math.sin(math.radians(a))]) for a in np.linspace(ym + 25, ym - 4, 10)]
+    ring = ring - Pos(0, 0, zc - (LW["d"] / 2 + play)) * extrude(Polygon(*[tuple(p) for p in arc], align=None), amount=LW["d"] + 2 * play)
     for j in range(k + 1):
         ring = ring - bx(-9.6, -8.6, -0.3 + 1.4 * j, 0.3 + 1.4 * j, 4.5, 6.01)
     parts["coupon_G_ring_%d" % (k + 1)] = ring
+# --- row H: PRESS (0.00 / 0.05 / 0.10 under nominal): the deploy coupler's Ø3 D socket on the N20 stub (horizontal, as the coupler prints
+# on its D flat: the crown unsupported), the capacitor's Ø8 cup (vertical, as the frame), a JST-XH 2-pin pocket (5.0 x 7.4, along x)
+cuts = []; x = 5.0; WH = 10.0
+for k, pr in enumerate([0.0, 0.05, 0.10]):
+    cuts += [dy_(3.0 - pr, 7.0, WH - 7.0 + 0.01, x=x, z=3.0, flat=1.03 - pr / 2)] + notches(x, 0.6, k + 1, 9.0)
+    cuts += [cylz(8.0 - pr, 5.0, 9.0 - 5.0 + 0.01, x=x + 10.0, y=5.0)]
+    cuts += [bx(x + 18.0 - 2.5 + pr / 2, x + 18.0 + 2.5 - pr / 2, WH - 5.75, WH + 0.01, 9.0 - 7.4 + pr / 2 - 0.6, 9.0 - 0.6 - pr / 2)]
+    x += 25.5
+barH = bx(0, x - 2.0, 0, WH, 0, 9.0)
+for c in cuts:
+    barH = barH - c
+parts["coupon_bar_H_press"] = barH
+# --- row I: the TPU leg plugs (+0.10 / 0.15 / 0.20 over the bore) and the PLA block with three of the frame's Ø6.35 D bores (horizontal)
+DB, FZ = 6.35, 2.33                                     # the bore and its flat (above the axis), as the frame's
+cuts = []; x = 5.5
+for k, g in enumerate([0.10, 0.15, 0.20]):
+    cuts += [dy_(DB, 6.0, -0.01, x=x, z=4.5, flat=FZ)] + notches(x, 6.0, k + 1, 9.0)
+    pl = Pos(0, 0, 0) * (Cylinder((DB + g) / 2, 4.0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Pos(0, FZ - 0.08, 0) * Box(10, 10, 10, align=(Align.CENTER, Align.MIN, Align.MIN)))
+    pl = pl - Cylinder(1.25, 10)
+    for j in range(k + 1):
+        pl = pl - bx(-3.6, -2.6, -0.3 + 1.4 * j - 1.4, 0.3 + 1.4 * j - 1.4, 3.0, 4.01)
+    parts["coupon_I_tpu_plug_%d" % (k + 1)] = pl
+    x += 9.0
+barI = bx(0, x - 3.5, 0, 6.0, 0, 9.0)
+for c in cuts:
+    barI = barI - c
+parts["coupon_bar_I_plug_bores"] = barI
+# --- the NUT GAUGE: a C block NUT_SET thick that slides round the drill shaft against the gearbox face; run the nut down onto it.
+# Round 3 (one nut + a brass insert as its jam nut): the C slot is 4.6 wide so it also passes the insert (the right drill has its insert
+# on the gearbox side); beside it, the auger's hex pocket (5.5 + 0.35 across the flats: the nut drops in, turns a few degrees) and the
+# insert's round bore (Ø JAM_BORE: the insert drops through), both standing as the auger prints
+NS = P.get("NUT_SET", 6.4)
+HXR = (P.get("NUT_AF", 5.5) + 0.35) / math.sqrt(3)
+g_ = bx(-12.5, 12.5, -5.0, 5.0, 0, NS) - bx(-2.3, 2.3, 0.0, 6.0, -1, NS + 1) - cylz(4.6, NS + 2, -1)
+g_ = g_ - Pos(-7.6, 0, -1) * extrude(RegularPolygon(HXR, 6), amount=NS + 2) - cylz(P.get("JAM_BORE", 5.0), NS + 2, -1, x=7.6)
+parts["coupon_nut_gauge"] = g_
 # --- pins (nominal, like the real parts)
 parts["coupon_pin_D9"] = dz(9.0, 14.0, 0.0, flat=9.0 / 2 - 0.5)
 parts["coupon_pin_D6"] = dz(6.0, 14.0, 0.0, flat=1.9)

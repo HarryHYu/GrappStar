@@ -596,13 +596,16 @@
    "to": "Drill motor RIGHT + (red)",
    "col": "red",
    "g": "26 AWG",
-   "len": 195,
-   "note": "deck 2's right edge forward, out the right tight hole (x 59.5, z 12), 25 mm loop into the pod neck (silicone wire)",
+   "len": 185,
+   "note": "deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.6..63.2, z 14..15.4), into the arm's lead hole on the shoulder's top (silicone wire)",
    "route": [
     "drv2",
-    "edge_fR",
-    "hole_R",
-    "flank_R"
+    "run_R",
+    "loopa_R",
+    "loopb_R",
+    "slot_R",
+    "armx_R",
+    "term_R"
    ]
   },
   {
@@ -611,13 +614,16 @@
    "to": "Drill motor RIGHT - (black)",
    "col": "black",
    "g": "26 AWG",
-   "len": 195,
+   "len": 185,
    "note": "",
    "route": [
     "drv2",
-    "edge_fR",
-    "hole_R",
-    "flank_R"
+    "run_R",
+    "loopa_R",
+    "loopb_R",
+    "slot_R",
+    "armx_R",
+    "term_R"
    ]
   },
   {
@@ -626,13 +632,16 @@
    "to": "Drill motor LEFT - (black)  SWAPPED",
    "col": "black",
    "g": "26 AWG",
-   "len": 195,
+   "len": 185,
    "note": "reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)",
    "route": [
     "drv2",
-    "edge_fL",
-    "hole_L",
-    "flank_L"
+    "run_L",
+    "loopa_L",
+    "loopb_L",
+    "slot_L",
+    "armx_L",
+    "term_L"
    ]
   },
   {
@@ -641,13 +650,16 @@
    "to": "Drill motor LEFT + (red)  SWAPPED",
    "col": "red",
    "g": "26 AWG",
-   "len": 195,
+   "len": 185,
    "note": "",
    "route": [
     "drv2",
-    "edge_fL",
-    "hole_L",
-    "flank_L"
+    "run_L",
+    "loopa_L",
+    "loopb_L",
+    "slot_L",
+    "armx_L",
+    "term_L"
    ]
   },
   {
@@ -905,25 +917,65 @@
    -10.0,
    -8.0
   ],
-  "hole_L": [
-   59.5,
-   12.15,
-   12.0
+  "run_L": [
+   84.2,
+   7.65,
+   9.75
   ],
-  "hole_R": [
-   59.5,
-   -12.15,
-   12.0
+  "run_R": [
+   84.2,
+   -7.65,
+   9.75
   ],
-  "flank_L": [
-   59.5,
-   16.0,
-   12.0
+  "loopa_L": [
+   100.0,
+   9.85,
+   11.3
   ],
-  "flank_R": [
-   59.5,
-   -16.0,
-   12.0
+  "loopa_R": [
+   100.0,
+   -9.85,
+   11.3
+  ],
+  "loopb_L": [
+   63.6,
+   9.85,
+   12.45
+  ],
+  "loopb_R": [
+   63.6,
+   -9.85,
+   12.45
+  ],
+  "slot_L": [
+   61.9,
+   12.1,
+   14.7
+  ],
+  "slot_R": [
+   61.9,
+   -12.1,
+   14.7
+  ],
+  "armx_L": [
+   56.2,
+   18.0,
+   17.5
+  ],
+  "armx_R": [
+   56.2,
+   -18.0,
+   17.5
+  ],
+  "term_L": [
+   60.5,
+   19.5,
+   10.7
+  ],
+  "term_R": [
+   60.5,
+   -19.5,
+   10.7
   ]
  }
 }

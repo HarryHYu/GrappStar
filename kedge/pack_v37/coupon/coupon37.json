@@ -1,22 +1,42 @@
 {
  "parts": {
   "coupon_bar_A_B_C": {
-   "vol_mm3": 5263.7,
+   "vol_mm3": 10472.4,
    "watertight": true,
    "bbox": [
-    93.0,
-    16.0,
+    123.5,
+    8.0,
+    14.0
+   ],
+   "material": "PLA"
+  },
+  "coupon_bar_B_C_vertical": {
+   "vol_mm3": 3806.9,
+   "watertight": true,
+   "bbox": [
+    62.0,
+    14.0,
     6.0
    ],
    "material": "PLA"
   },
-  "coupon_bar_D": {
-   "vol_mm3": 6811.0,
+  "coupon_bar_D_well": {
+   "vol_mm3": 3749.8,
    "watertight": true,
    "bbox": [
-    102.0,
+    52.5,
     17.0,
     6.0
+   ],
+   "material": "PLA"
+  },
+  "coupon_bar_D_can_tube": {
+   "vol_mm3": 3438.4,
+   "watertight": true,
+   "bbox": [
+    50.0,
+    10.0,
+    13.5
    ],
    "material": "PLA"
   },
@@ -101,17 +121,17 @@
    "material": "TPU"
   },
   "coupon_G_stub_1": {
-   "vol_mm3": 1281.0,
+   "vol_mm3": 1693.7,
    "watertight": true,
    "bbox": [
-    22.0,
-    22.0,
-    8.0
+    10.0,
+    18.9,
+    17.9
    ],
    "material": "PLA"
   },
   "coupon_G_ring_1": {
-   "vol_mm3": 352.7,
+   "vol_mm3": 344.6,
    "watertight": true,
    "bbox": [
     18.7,
@@ -121,22 +141,82 @@
    "material": "PLA"
   },
   "coupon_G_stub_2": {
-   "vol_mm3": 1269.1,
+   "vol_mm3": 1687.5,
    "watertight": true,
    "bbox": [
-    22.0,
-    22.0,
-    8.0
+    10.0,
+    18.9,
+    17.9
    ],
    "material": "PLA"
   },
   "coupon_G_ring_2": {
-   "vol_mm3": 352.1,
+   "vol_mm3": 343.4,
    "watertight": true,
    "bbox": [
     18.7,
     18.7,
     6.0
+   ],
+   "material": "PLA"
+  },
+  "coupon_bar_H_press": {
+   "vol_mm3": 5653.8,
+   "watertight": true,
+   "bbox": [
+    79.5,
+    10.0,
+    9.0
+   ],
+   "material": "PLA"
+  },
+  "coupon_I_tpu_plug_1": {
+   "vol_mm3": 98.4,
+   "watertight": true,
+   "bbox": [
+    6.4,
+    5.5,
+    4.0
+   ],
+   "material": "TPU"
+  },
+  "coupon_I_tpu_plug_2": {
+   "vol_mm3": 99.5,
+   "watertight": true,
+   "bbox": [
+    6.5,
+    5.5,
+    4.0
+   ],
+   "material": "TPU"
+  },
+  "coupon_I_tpu_plug_3": {
+   "vol_mm3": 100.8,
+   "watertight": true,
+   "bbox": [
+    6.5,
+    5.5,
+    4.0
+   ],
+   "material": "TPU"
+  },
+  "coupon_bar_I_plug_bores": {
+   "vol_mm3": 1039.9,
+   "watertight": true,
+   "bbox": [
+    29.0,
+    6.0,
+    9.0
+   ],
+   "material": "PLA"
+  },
+  "coupon_nut_gauge": {
+   "vol_mm3": 1079.3,
+   "watertight": true,
+   "bbox": [
+    25.0,
+    10.0,
+    6.4
    ],
    "material": "PLA"
   },
@@ -191,5 +271,5 @@
    "material": "PLA"
   }
  },
- "rows": "KEDGE v37 FIT COUPON: one small PLA print (plus one tiny TPU ring) that tries every critical v37 joint at three clearances, so the\nbig parts get fits that work on Harry's printer. python3 coupon37.py OUT PACK\nRead the numbers as 1 / 2 / 3 notches cut in the edge next to each feature (1 = tightest). Each row uses the same clearance names as\nkedge_v37.py's fit table (FIT), so the result goes straight back into the generator (KOV_FIT='{\"run\": 0.5}' etc.).\nRows (all holes vertical, the part flat on the bed, no supports):\n  A  run    \u00d89 axle pin in its journal and \u00d86 leg pin in the knuckle bore: holes \u00d89 / \u00d86 + 0.3 / 0.4 / 0.5 (v37 default 0.4)\n  B  key    D bores for the arm head on the \u00d89 D coupler and the leg cheek on the \u00d86 D coupler: + 0.1 / 0.2 / 0.3 (default 0.2)\n  C  insert M3 x 4 x 5 heat-set insert holes \u00d83.9 / 4.0 / 4.1 x 6 deep (default 4.0, as base)\n  D  pocket the holder in its well (a 12 x 10 plug in 12 x 10 pockets + 0.2 / 0.3 / 0.4 a side, default 0.3) and the drill can in its\n            tube (the real motor in 12 x 10 D tubes + 0.1 / 0.15 / 0.25 a side, v36 0.15)\n  E  slide  the tray channel (a 1.2 strip between a ledge and a lip, gap 1.4 / 1.6 / 1.8, default 1.6) and the cover hook (a 1.2 hook\n            under a lip, + 0.2 / 0.3 / 0.4 a side, default 0.3)\n  F  snap   the nose: three spigot ring segments with the groove 0.3 / 0.45 / 0.6 deep (default 0.45); the TPU test ring (printed with\n            the TPU parts) snaps into each: pick the one that holds by hand and still comes off\n  G  wire   the drill's lock wire (v37 round 2): two bushing stubs (the arm's \u00d815.8 end with the wire groove, channel play 0.10 / 0.20\n            a side, default 0.10) and two hub rings (the auger's base: bore 16.3, OD 18.7, its groove and the tangential hole). Slide a\n            ring on its stub, push a straightened paperclip (\u00d81.0) in through the hole round the groove, bend the tail into the hole's\n            mouth: the ring must spin freely and not come off when you pull hard. Use the 0.10 pair unless the wire jams\nPins (the male halves, nominal size, printed standing): \u00d89 D pin, \u00d86 D pin, 12 x 10 plug, 1.2 test strip, hook, TPU ring."
+ "rows": "KEDGE v37 FIT COUPON: one small PLA print (plus a few TPU pieces) that tries every critical v37 joint at three clearances, so the\nbig parts get fits that work on Harry's printer. python3 coupon37.py OUT PACK\nRead the numbers as 1 / 2 / 3 notches cut in the edge next to each feature (1 = tightest). Each row uses the same clearance names as\nkedge_v37.py's fit table (FIT), so the result goes straight back into the generator (KOV_FIT='{\"run\": 0.5}' etc.).\nv37 round 3 (review S3): every feature is printed the way it prints in the real part: the frame's journals, coupler and plug bores and\nfour of the five insert holes are HORIZONTAL (the frame prints belly down), the leg cheek's D bore is horizontal (the leg prints crown\ndown), the arm's can tube lies on its side with its bridged top and its lock-wire groove (the arm prints on its side), the arm head's\nD bore and the holder's well stay vertical. Plus a PRESS row (the 0.05 press fits) and the TPU leg plug.\nRows:\n  A  run    the pod axle journal (\u00d89 + 0.3 / 0.4 / 0.5, horizontal, round as the frame's) and the leg coupler bore (\u00d86 + the same,\n            horizontal teardrop as the frame's): the \u00d89 and \u00d86 D pins must turn freely, no wobble\n  B  key    the arm head's D bore on the \u00d89 D pin (vertical, as the arm prints) and the leg cheek's D bore on the \u00d86 D pin (horizontal,\n            as the leg prints): + 0.1 / 0.2 / 0.3, slides on by hand, no turning play\n  C  insert heat-set insert holes \u00d83.9 / 4.0 / 4.1 x 6, HORIZONTAL (four of the five are: caps, tail cover) and one\n            vertical set (the holder's)\n  D  pocket the holder's 12 x 10 well (+ 0.2 / 0.3 / 0.4 a side, vertical) and the drill can's D tube LYING DOWN with its round top\n            bridged as on the arm (+ 0.1 / 0.15 / 0.25 a side): the real motor slides in by hand, no play\n  E  slide  the tray channel (gap 1.4 / 1.6 / 1.8) and the cover hook (+ 0.2 / 0.3 / 0.4 a side)\n  F  snap   the nose: three spigot rings, groove 0.3 / 0.45 / 0.6; the TPU test rings snap in\n  G  wire   the lock wire: two bushing stubs LYING DOWN (as the arm prints) with the groove, radial play 0.10 / 0.15 a side (v37 round 3\n            default 0.15), two hub rings (standing, as the auger prints) with the one-mouth hole and its tail slot\n  H  press  0.00 / 0.05 / 0.10 under nominal: the deploy coupler's D socket (horizontal, on the real N20's stub), the capacitor's cup\n            (\u00d88, on the real capacitor) and a JST-XH 2-pin header pocket (on the real header): it must hold by itself, go on by hand\n  I  grip   three TPU leg plugs (+ 0.10 / 0.15 / 0.20 over the frame's \u00d86.35 D bore) and the PLA bore block (horizontal): it must stay\n            in when shaken and come out with an M3 screw threaded in and pulled\nAlso: the NUT GAUGE (the drills: the M3 nut's distance from the gearbox face; round 3: its C slot passes the jam insert, and it has the\nauger's hex pocket and the insert's round bore to try the nut and the insert in), PLA.\nPins (the male halves, nominal size): \u00d89 D pin, \u00d86 D pin, 12 x 10 plug, 1.2 test strip, hook."
 }

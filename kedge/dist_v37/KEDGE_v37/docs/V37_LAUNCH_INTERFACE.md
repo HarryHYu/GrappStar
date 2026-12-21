@@ -16,37 +16,42 @@ edited.
 
 ## 2. Tail pusher face (the tail cover, was the tail plate)
 
-The tail cover's aft face, x 160, flat PPA-CF (edges r 2.5 top, r 6 bottom, as v36). It is now a plain cover held by two M3 x 8
-countersunk screws into inserts in the frame (y +-9.0, z -3.4, heads flush; v36 y +-3.0, z -14). Base's pusher bears on |y| <= 11:
+The tail cover's aft face, x 160, flat PPA-CF (edges r 2.5 top, r 6 bottom, as v36). It is a plain cover held by two M3 x 8
+screws into inserts in the frame's tail blocks (round 3, 21 Dec: y +-14.85, z +3.4, heads in Ø6.2 counterbores: a cap head 0.1 under the face, a countersunk one deeper,
+outside the pusher's |y| <= 11; v37 round 1: countersunk at y +-9.0, z -3.4; v36 y +-3.0, z -14). Base's pusher bears on |y| <= 11:
 every feature in that area is flush or recessed:
 
 | Feature | Where (y, z) | v36 |
 |---|---|---|
 | XIAO USB-C window 9.6 x 3.9, edges chamfered 0.5 | y +-4.8, z about 9.8 to 13.7 | same |
-| line holes Ø2.6, edges rounded 0.6 both faces | y 1.5, z -0.4 and -6.1 | Ø2.0 at y 0, z +0.2 and -5.0 |
-| two countersunk M3 heads (flush) | y +-9.0, z -3.4 | y +-3.0, z -14 |
+| line WINDOW 3.2 wide, a stadium, edges rounded r 0.5 outside / r 1.0 inside (round 3, 21 Dec late: the line ties to the frame's bar behind it); its farthest point from the axis is r 6.81 at the face (with the round), inside the pusher's Ø14 hole | y -0.1 to 3.1, z -6.2 to 0.2 | two Ø2.0 holes at y 0, z +0.2 and -5.0 |
+| two M3 x 8 heads in Ø6.2 counterbores, a cap head 0.1 under the face (round 3; 0.2 proud met base's seat-switch rod and the yoke in launcher_fit) | y +-14.85, z +3.4 (outside |y| 11; base's seat-switch rod tip at |y| 15, z +1 lands partly on the cover's face below the counterbore) | y +-3.0, z -14 |
+| deck 2's two tongue slots, through (round 3: deck 2's seat varies with the print) | y +-8.55 to +-11.15, z 7.7 to 9.3 | pockets |
 | JST plug openings (recessed headers, plugs about 3 below the face), open at the bottom into the r 6 roll | 2-pin y 1.6 to 7.0, z up to -9.6; 3-pin y -7.0 to -1.6, z up to -7.1 | beside the tie, higher |
 
 ## 3. Tether exit (MOVED: the line is tied to the frame now)
 
-The line is no longer tied to the plate. It goes in through the cover's UPPER hole, over the frame's tie bar (a 6.5 x 4.5 PPA-CF
-bar across the tail bay, x 149.5 to 156, z -5.5 to -1.0, front edges r 2), round its rounded front, back under it and out of the
-LOWER hole; the two ends are knotted to each other behind the cover. The knot sits at about (162.2, 1.5, -3.25), inside the
-pusher's Ø14 hole (v36 knot (162.2, 0, -2.4)). Tow line of action: z -3.25 (0.85 lower than v36), y 1.5 (the holes sit 1.5 left
-of the centre line so the lower one keeps 1.5 of plate from the 3-pin JST opening; 1.5 mm of lever on a 75 N pull is 0.11 N m of
-yaw, nothing), about 77 mm behind the CG.
+The line is not tied to the plate. Round 3 (21 Dec, final): it is tied round a Ø4 PPA-CF BAR printed in the frame's tie block (bar
+centre x 153.6, y 1.5, z -3.0; the block stands on the bay floor and runs into the rails and keel), threaded from outside through the tail
+cover's window: in over the bar, round its front, out under it, and a bowline round the standing part about 3.5 behind the tail face.
+(The first round 3 fix, a steel M3 x 30 line screw at x 151.6, z -3.25, was dropped the same night: Harry has no M3 x 30 and does not
+want a screw for the rope.) The knot sits at about (163.5, 1.5, -3.0), inside the pusher's Ø14 hole (v36 knot (162.2, 0, -2.4)). The two
+strands cross the tail face at y 1.5, z -2.03 and -3.97 (r 4.84 at most with the line's radius). Tow line of action: y 1.5, z -3.0
+(rounds 1 to 3 had y 1.5, z -3.25: 0.25 higher now), about 77 mm behind the CG. Kept at y 1.5 on purpose: centred (y 0) the rope model
+met base's carriage yoke (3.3 mm3 at launch_sweep, the v36 failure); at 1.5 it runs into the yoke's line bore.
 
-What base must do: nothing new if its pusher hole (Ø14) is centred on the dart's tail at z -2.4 or anywhere between z -3.8 and
--1.8: the two holes (y 1.5, z -0.4 and -6.1, Ø2.6) and the knot (r about 2) stay inside a Ø14 circle centred there. If base
-modelled the line's exit point for the line path or the carriage yoke, move it from (160, 0, -2.4) to (160, 1.5, -3.25).
+What base must do: nothing new. Its pusher hole (Ø14, centred on the dart's axis in launch.py) holds the window (r 6.81 at most), the
+strands and the knot (r about 2). If base modelled the line's exit point for its line path, it is (160, 1.5, -3.0) in dart coordinates
+(was (160, 1.5, -3.25)).
 
 ## 4. Launcher fit
 
-launcher_fit.py against the current base (GRAPPSTAR_BUILD=D51, DART_DX -8, out37/launcher_fit_dx-8.json, 20 Dec 22:00): FITS.
-- No dart part meets any launcher part in any base state (overlaps_new empty).
-- At HOME the dart rests on the cradle: 0.0 mm3 overlap, 143 mm3 if lowered 0.5 mm (it sits on it, as v36).
-- The only overlap left is the tow rope with base's own line model (launch_line_p, 7.4 mm3): the same line modelled twice.
-- The v36 failure (rope against the carriage yoke at re_take_up, 3.2 mm3) is gone with the line leaving at y 1.5; base still wants
-  its line model on the dart's real exit (160, 1.5, -3.25 in dart coordinates).
-- launcher_fit.py now leaves out the dart's own line part (tow_line): it is the rope, and the rope is checked as the rope.
+launcher_fit.py against the current base (GRAPPSTAR_BUILD=D51, DART_DX -8, out37/launcher_fit_dx-8.json, 21 Dec, round 3 final): FITS.
+- No dart part meets any launcher part in any base state (overlaps_new empty), with the pod caps' screw heads modelled as cap heads
+  1.75 proud (the worst case) and the tail cover's heads 0.1 under the face (0.2 proud, they met the seat-switch rod and the yoke).
+- At HOME the dart rests on the cradle: 0.0 mm3 overlap, 132 mm3 if lowered 0.5 mm (it sits on it).
+- The rope (knot and 25 mm straight back from the tail face) clears base's carriage yoke with the line at y 1.5; centred at y 0 it met
+  the yoke (3.3 mm3, the v36 case), so the tie stays 1.5 left of the centre line.
+- The only overlap left is the rope with base's own line model (launch_line_p, 8.0 mm3): the same line modelled twice.
+- launcher_fit.py leaves out the dart's own line part (tow_line): it is the rope, and the rope is checked as the rope.
 Base still needs the v36 change: pusher, yoke post and seat pushrod 8 mm aft (or the dart datum 8 mm forward).

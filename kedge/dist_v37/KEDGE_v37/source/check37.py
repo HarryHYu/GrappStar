@@ -5,6 +5,10 @@ python3 check37.py OUT [--parts a,b] [--step 2] [--slides] [--thin]
 - slides (--slides): insertion paths of the assembly order (covers along x from the tail, deck along x, tail plate up, leg carrier up,
   caps along y, couplers along y, pods' heads along y)
 - launcher zones: nothing below z -1.1 outboard of |y| 25 (stop springs), nothing between r 21.05 and 26 below z -5 (cradle), folded bbox
+- round 3: flexible parts (flex: the drill leads' free spans) are checked as laid in the folded pose, and over the deploy swing as a
+  taut segment from the rail slot to the arm's lead hole (clearance to the arm, auger, frame, lid and covers; taut length vs the span);
+  deck 1 is also checked pushed up FIT slide (where the TPU clamps put it); the leg's removal path (plugs and couplers out, the holder
+  and the leg N20 down, the leg up) and the top cover's slide with the leg raised to 90 deg
 - thin (--thin): wall thickness of each printed part by inward rays from 4000 surface samples (5th percentile and min)
 Writes OUT/check37.json and prints a short report."""
 import json, math, sys, time, itertools, argparse
@@ -31,6 +35,7 @@ moving = [n for n in roots if PP[n].get("axis")]
 LEG = [n for n in moving if PP[n].get("joint") == "leg"]
 DEP = [n for n in moving if PP[n].get("joint") == "deploy"]
 fixed = [n for n in roots if n not in moving]
+FLEX = [n for n in PP if PP[n].get("flex")]
 
 def T_of(name, deg):
     p = PP[name]
@@ -63,7 +68,10 @@ OWN = {("deploy_shaft", "n20_deploy"), ("leg_shaft", "n20_leg"), ("inserts", "fr
        ("drill_leg_L_shaft", "drill_leg_L_auger"), ("drill_leg_R_shaft", "drill_leg_R_auger"),
        ("coupler_L", "deploy_shaft"), ("coupler_R", "deploy_shaft"), ("leg_coupler_L", "leg_shaft"), ("leg_coupler_R", "leg_shaft"),
        ("cell_pad_1", "cell_1"), ("cell_pad_2", "cell_2"), ("frame", "leg_plug_L"), ("frame", "leg_plug_R"), ("leg_carrier", "screws"),
-       ("frame", "jst_loop"), ("frame", "jst_charge"), ("frame", "capacitor")}
+       ("frame", "jst_loop"), ("frame", "jst_charge"), ("frame", "capacitor"),
+       ("deck", "cell_pad_1"), ("deck", "cell_pad_2"),                   # round 3: deck 1 rides over the TPU clamps going in (0.3, reported under zones)
+       ("drill_lead_L_span", "drill_leg_L_lead"), ("drill_lead_R_span", "drill_leg_R_lead"), ("drill_lead_L_span", "drill_lead_L"), ("drill_lead_R_span", "drill_lead_R"),
+       }                                                                   # (the leads' parts meet end to end)
 # v37: the TPU cell clamps' blades sit 0.45 into the cells by design (the preload; reported under "zones"), the plugs press in, the holder screw clamps   # + v37 press-fit plugs, the holder screw clamps the holder                       # deck 1's ribs press the cell tops (0.1 interference, by design)
 OWN = {tuple(sorted(p)) for p in OWN}
 rep = {"static": {}, "swing": {}, "stops": {}, "slides": {}, "zones": {}, "thin": {}}
@@ -90,6 +98,7 @@ if not A.noswing:
         M = {n: world(n, dep=d) for n in dep_fams}
         for a in dep_fams:
             for b in fixed_all + leg_fam:
+                if b in FLEX and d > 0: continue                         # a lead's free span moves with the pod (checked taut below)
                 rec("swing", a, b, f"d{d:.1f}", ov(M[a], FOLD[b]))
         for a, b in itertools.combinations(dep_fams, 2):
             ra = [r for r in DEP if a in family(r)][0]; rb = [r for r in DEP if b in family(r)][0]
@@ -100,6 +109,33 @@ if not A.noswing:
         for a in leg_fam:
             for b in fixed_all + dep_fams:
                 rec("swing", a, b, f"k{k:.0f}", ov(M[a], FOLD[b]))
+# round 3: the drill leads' free spans over the deploy swing. Each lead: A (the slot's mouth) -> Wf (1 out, frame) -> Wa (2.5 above the
+# arm's hole, moves with the arm) -> B (the hole's exit). The segment Wf -> Wa is the free part: it must clear the arm, auger, frame,
+# lid, covers and cap at every angle; its total length changes with the angle (the difference slides through the slot to the service loop)
+rep["leads"] = {}
+if not A.noswing and P.get("LEADS"):
+    from trimesh.proximity import signed_distance
+    def tmw(n, d): v, f = world(n, dep=d); return trimesh.Trimesh(v, f, process=False)
+    for sd, L_ in P["LEADS"].items():
+        arm = "drill_leg_" + sd
+        worst = dict(min_clear=99.0, at=None, len_min=99.0, len_max=0.0)
+        obst_fixed = {n: trimesh.Trimesh(*FOLD[n], process=False) for n in ("frame", "hatch", "cover_top", "cap_" + sd) if n in FOLD}
+        for d in list(np.arange(0, P["DEPLOY_DEG"] + 1e-6, max(A.step, 1.0))) + [P["DEPLOY_DEG"]]:
+            Tm = T_of(arm, d)
+            obs = dict(obst_fixed); obs[arm] = tmw(arm, d); obs[arm + "_auger"] = tmw(arm + "_auger", d)
+            for pth in L_["path"]:
+                a_, wf = np.array(pth["A"]), np.array(pth["Wf"])
+                wa = (Tm @ np.r_[pth["Wa_local"], 1.0])[:3]; b_ = (Tm @ np.r_[pth["B_local"], 1.0])[:3]
+                ln = float(np.linalg.norm(wf - a_) + np.linalg.norm(wa - wf) + np.linalg.norm(b_ - wa))
+                worst["len_min"] = min(worst["len_min"], round(ln, 2)); worst["len_max"] = max(worst["len_max"], round(ln, 2))
+                ts = np.linspace(0.06, 0.94, 23)
+                pts = np.vstack([wf[None] + ts[:, None] * (wa - wf)[None], wa[None] + np.linspace(0.0, 0.6, 7)[:, None] * (b_ - wa)[None]])
+                for n, m in obs.items():
+                    c = float((-signed_distance(m, pts)).min()) - L_["r"]               # trimesh: + inside, so clearance = -sd - r
+                    if c < worst["min_clear"]: worst.update(min_clear=round(c, 2), at=f"d{d:.1f} {n}")
+        worst["span_len_as_drawn"] = L_["span_len"]; worst["slides_through_slot_mm"] = round(worst["len_max"] - worst["len_min"], 2)
+        worst["ok"] = bool(worst["min_clear"] >= 0.0 and worst["slides_through_slot_mm"] <= 6.0)
+        rep["leads"][sd] = worst
 # hard stops: pods against the frame, leg against frame + nose + covers
 STOPP = ["frame"]
 pods = [n for n in DEP if n.startswith("drill_leg")]
@@ -117,24 +153,33 @@ rep["stops_ok"] = bool(st["deploy_at"] == 0 and st["deploy_+2.5"] > 1 and st["fo
                        and st["leg_rest_+2"] > 1 and st["leg_fold_0"] == 0 and st["leg_fold_-2"] > 1)
 # slides (assembly order): (moving set, fixed set, direction, distance)
 if A.slides:
+    LEADS_IN = tuple(n for n in PP if n.startswith("drill_lead_"))              # round 3: laid after the decks and the clamps (step 9)
     SL = [("cover_top", ["cover_top"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 125.0),
           ("hatch", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (0, 0, 1), 30.0, (3.5, 0, 0)),
           ("hatch_fwd", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 3.5),
           ("cover_belly", ["cover_belly"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 145.0),
           ("deck", ["deck", "vtx", "bno085", "ina219"],
            [n for n in fixed_all if n not in ("deck", "deck2", "vtx", "bno085", "ina219", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna",
-                                              "cover_top", "cover_belly", "tail_plate", "hatch")], (1, 0, 0), 110.0),
+                                              "cover_top", "cover_belly", "tail_plate", "hatch") + LEADS_IN], (1, 0, 0), 110.0),
           ("deck2", ["deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna"],
            [n for n in fixed_all if n not in ("deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna",
-                                              "cover_top", "cover_belly", "tail_plate", "hatch")], (1, 0, 0), 110.0),
+                                              "cover_top", "cover_belly", "tail_plate", "hatch") + LEADS_IN], (1, 0, 0), 110.0),
           ("tail_plate", ["tail_plate"], [n for n in fixed_all if n not in ("tail_plate", "tow_line")], (1, 0, 0), 20.0),       # v37 tail cover comes off aft (line untied)
           # v37 TPU cell clamps go in after the cells, before deck 1: down at 1.0 inboard of their seat, then out into it (2 stages)
-          ("cell_pad_1_out", ["cell_pad_1"], [n for n in fixed_all if n not in ("cell_pad_1", "cell_1", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, 1, 0), 1.0),
-          ("cell_pad_1_up", ["cell_pad_1"], [n for n in fixed_all if n not in ("cell_pad_1", "cell_1", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, 0, 1), 25.0, (0, 1.0, 0.0)),
-          ("cell_pad_2_out", ["cell_pad_2"], [n for n in fixed_all if n not in ("cell_pad_2", "cell_2", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, -1, 0), 1.0),
-          ("cell_pad_2_up", ["cell_pad_2"], [n for n in fixed_all if n not in ("cell_pad_2", "cell_2", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate")], (0, 0, 1), 25.0, (0, -1.0, 0.0)),
+          ("cell_pad_1_out", ["cell_pad_1"], [n for n in fixed_all if n not in ("cell_pad_1", "cell_1", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate") + LEADS_IN], (0, 1, 0), 1.0),
+          ("cell_pad_1_up", ["cell_pad_1"], [n for n in fixed_all if n not in ("cell_pad_1", "cell_1", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate") + LEADS_IN], (0, 0, 1), 25.0, (0, 1.0, 0.0)),
+          ("cell_pad_2_out", ["cell_pad_2"], [n for n in fixed_all if n not in ("cell_pad_2", "cell_2", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate") + LEADS_IN], (0, -1, 0), 1.0),
+          ("cell_pad_2_up", ["cell_pad_2"], [n for n in fixed_all if n not in ("cell_pad_2", "cell_2", "deck", "vtx", "bno085", "ina219", "deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna", "cover_top", "hatch", "tail_plate") + LEADS_IN], (0, 0, 1), 25.0, (0, -1.0, 0.0)),
           ("leg_carrier", ["leg_carrier", "n20_leg"], [n for n in fixed_all if n not in ("leg_carrier", "n20_leg", "cover_belly")], (0, 0, -1), 40.0),
           ("n20_deploy", ["n20_deploy"], [n for n in fixed_all if n not in ("n20_deploy", "cover_top", "hatch")], (0, 0, 1), 40.0)]
+    # round 3 (review B1): the leg comes OFF this way: plugs and couplers out (above), belly cover off, the holder screw out and the holder
+    # with the leg N20 down (its stubs leave the cheeks by their slots), then the leg up; or, powered, raise the leg and slide the top cover
+    LEGOUT = ("leg_plug_L", "leg_plug_R")
+    SL.append(("leg_n20_down", ["leg_carrier", "n20_leg", "leg_shaft"], [n for n in fixed_all if n not in ("leg_carrier", "n20_leg", "cover_belly") + LEGOUT] + ["righting_leg"], (0, 0, -1), 40.0))
+    SL.append(("leg_up", ["righting_leg"], [n for n in fixed_all if n not in ("leg_carrier", "n20_leg", "cover_belly") + LEGOUT], (0, 0, 1), 40.0))
+    SL.append(("cover_top_leg_at_90", ["cover_top"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")] + ["righting_leg@90"], (1, 0, 0), 125.0))
+    for s_, sd in ((1, "L"), (-1, "R")):                          # round 3: the deploy couplers go in from outside along y, the covers and the lid on
+        SL.append((f"coupler_{sd}", [f"coupler_{sd}"], [n for n in fixed_all if n not in ("cap_L", "cap_R")] + ["deploy_shaft"], (0, s_, 0), 25.0))
     for s_, sd in ((1, "L"), (-1, "R")):                          # v37: the leg couplers go in from outside through the plug hole, then the plugs
         SL.append((f"leg_coupler_{sd}", [f"leg_coupler_{sd}"], [n for n in fixed_all if n not in (f"leg_plug_{sd}",)] + ["righting_leg"], (0, s_, 0), 9.0))
         SL.append((f"leg_plug_{sd}", [f"leg_plug_{sd}"], [n for n in fixed_all if n not in (f"leg_plug_{sd}", "cap_L", "cap_R")], (0, s_, 0), 6.0))   # before the caps (it clears the skin after 4)
@@ -145,6 +190,7 @@ if A.slides:
         fam = family(pod); cpl = "coupler_L" if s_ > 0 else "coupler_R"
         SL.append((pod, fam, [n for n in fixed_all if n not in (cp, "screws")] + [cpl, "deploy_shaft"], (0, s_, 0), 22.0))
     MF = {n: to_mf(*FOLD[n]) for n in PP}
+    FOLD["righting_leg@90"] = world("righting_leg", leg=90.0); MF["righting_leg@90"] = to_mf(*FOLD["righting_leg@90"])
     for sl in SL:
         tag, mov, fix, dvec, dist = sl[:5]; base = np.array(sl[5] if len(sl) > 5 else (0, 0, 0), float)
         if not all(m in PP for m in mov): continue
@@ -174,8 +220,43 @@ for n in PP:
     if bad.any(): bel[n] = round(float(r[bad].max()), 2)
 rep["zones"]["stop_spring_zone_|y|>25_z<-0.6"] = spr
 rep["zones"]["cradle_belly_rule"] = bel
+# round 3 (review S1): deck 1 as the clamps put it, FIT slide up: against the lips, clear of everything else
+D1F = [n for n in ("deck", "vtx", "bno085", "ina219") if n in FOLD]
+up = {}
+for a in D1F:
+    va, fa = FOLD[a]; mv = (va + np.array([0, 0, P.get("D1_UP", 0.0)]), fa)
+    for b in fixed_all:
+        if b in D1F or b.startswith("cell_pad") or b in FLEX: continue
+        v = ov(mv, FOLD[b])
+        if v > 0.05: up[f"{a} | {b}"] = round(v, 2)
+rep["zones"]["deck1_pushed_up_overlaps"] = up
+rep["zones"]["deck1_rides_over_clamps_mm3"] = {f"cell_pad_{i}": round(ov(FOLD["deck"], FOLD[f"cell_pad_{i}"]), 2) for i in (1, 2) if f"cell_pad_{i}" in FOLD}
 # v37: the TPU cell clamps' designed interference with their cells (mm3; the preload: about 0.45 deep along the blade's foot)
 rep["zones"]["cell_clamp_interference_mm3"] = {f"cell_pad_{i}": round(ov(FOLD[f"cell_pad_{i}"], FOLD[f"cell_{i}"]), 2) for i in (1, 2) if f"cell_pad_{i}" in FOLD}
+# round 3 LINE TIE: the line clear of the frame (it lies 0.05 off the bar in the model) and of the tail cover (the cover carries no tow),
+# the strands and the cover's window inside the launcher pusher's Ø14 hole (centred on the axis) where they cross the pusher face
+if "tow_line" in FOLD and "tail_plate" in FOLD and "TIE" in P:
+    lv = FOLD["tow_line"][0]; Lx = P["L_HULL"]
+    tie = {}
+    for nm in ("frame", "tail_plate", "deck"):
+        if nm not in FOLD: continue
+        tm_ = trimesh.Trimesh(*FOLD[nm], process=False)
+        sel = lv[np.linalg.norm(lv[:, 1:] - np.array([P["TIE"]["line_y"], P["TIE"]["line_z"]]), axis=1) < 12.0]
+        sd = trimesh.proximity.signed_distance(tm_, sel)                   # > 0 inside the part
+        tie[f"line_min_clear_to_{nm}"] = round(float(-sd.max()), 3)
+    tie["strands_r_max_at_face"] = round(max(math.hypot(h[1], h[2]) for h in P["TIE"]["holes"]) + P["TIE"]["line_d"] / 2, 2)   # (where the strands cross x 160)
+    sec = trimesh.Trimesh(*FOLD["tail_plate"], process=False).section(plane_origin=[Lx - 0.02, 0, 0], plane_normal=[1, 0, 0])
+    wr = None
+    if sec is not None:
+        for d_ in sec.discrete:
+            c_ = d_.mean(0)
+            if math.hypot(c_[1] - P["TIE"]["line_y"], c_[2] - P["TIE"]["line_z"]) < 3.0:
+                wr = round(float(np.hypot(d_[:, 1], d_[:, 2]).max()), 2)
+    tie["window_r_max_at_face"] = wr
+    tie["pusher_hole_r"] = 7.0
+    tie["ok"] = bool(tie.get("line_min_clear_to_frame", -1) >= 0 and tie.get("line_min_clear_to_tail_plate", -1) > 0.1 and
+                     (tie["strands_r_max_at_face"] or 99) <= 7.0 and (wr or 99) <= 7.0)
+    rep["zones"]["line_tie"] = tie
 # thin walls
 if A.thin:
     for n, p in PP.items():
@@ -191,5 +272,7 @@ if A.thin:
 rep["step_deg"] = A.step; rep["seconds"] = round(time.time() - t0, 1)
 json.dump(rep, open(OUT + "/check37.json", "w"), indent=1)
 print(json.dumps(rep, indent=1))
-bad = rep["static"] or rep["swing"] or not rep["stops_ok"] or any(rep["slides"].values()) or rep["zones"]["stop_spring_zone_|y|>25_z<-0.6"] or rep["zones"]["cradle_belly_rule"]
+bad = rep["static"] or rep["swing"] or not rep["stops_ok"] or any(rep["slides"].values()) or rep["zones"]["stop_spring_zone_|y|>25_z<-0.6"] or rep["zones"]["cradle_belly_rule"] \
+    or rep["zones"].get("deck1_pushed_up_overlaps") or any(not v.get("ok", True) for v in rep.get("leads", {}).values()) \
+    or not rep["zones"].get("line_tie", {}).get("ok", False)
 print("CHECK", "CLEAN" if not bad else "ISSUES")

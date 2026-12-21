@@ -2,56 +2,74 @@
  "printer": "Bambu X2D (256 x 256 bed assumed)",
  "infill": "100 % for every part and material (Harry 20 Dec 2026)",
  "notes": [
-  "estimates, supports and a PRINT ORIENTATION TABLE (bed contact, overhangs, trapped supports) for every printed part.",
+  "estimates, supports and a PRINT ORIENTATION TABLE (bed contact, overhangs: reachable from the plate, bridged inside, unreachable) for every printed part.",
   "  python3 pack37.py OUT PACK",
-  "Everything prints at 100 % infill (Harry 20 Dec 2026), PLA included. Orientations (also in the generator's notes): frame belly down;",
-  "tail cover on its inner face (the pusher face up); decks flat; the leg N20 holder upright on its flat bottom (the foot and the box",
-  "share it); deploy lid on its flat underside; covers on their tail end; nose tip down; caps outer face down; arms on the head's outer",
-  "face; augers on their base; couplers on their D flat; leg plugs inner face down; righting leg upside down; TPU cell clamps on their",
-  "inner face (base and blade share it). Bambu X2D, 256 x 256 bed assumed.",
+  "Everything prints at 100 % infill (Harry 20 Dec 2026), PLA included. Orientations (also in the generator's notes): frame belly down",
+  "(8 mm brim: it stands on a 4.8 wide keel strip); tail cover on its inner face (the pusher face up); decks flat; the leg N20 holder",
+  "upright on its flat bottom (the foot and the box share it); deploy lid on its flat underside; covers on their tail end; nose tip",
+  "down; caps outer face down; arms on the head's inner (horn) face; augers on their base; couplers on their D flat; TPU leg plugs",
+  "inner face down; righting leg upside down; TPU cell clamps on their inner face (base and blade share it). Bambu X2D, 256 x 256 bed.",
   "Hours: volume / a material's average volumetric rate + 4 s a layer (PPA-CF 3.5 mm3/s, PETG 6, TPU 2, PLA 8, all 100 %): an",
-  "estimate, the slicer decides. Supports: down-facing area steeper than 45 deg more than 0.5 above the bed. Trapped: a down-facing",
-  "face whose rays down, sideways and diagonally all hit the part again (support there could not be pulled out)."
+  "estimate, the slicer decides. Supports (round 3): down-facing area steeper than 45 deg more than 0.5 above the bed, split by what is",
+  "under it: the bed (a build-plate-only tree support reaches it) or the part (inside: short bridges <= 12 and ledges <= 2 print; the",
+  "rest is listed as unreachable)."
  ],
  "parts": {
   "frame": {
    "material": "PPA-CF",
-   "grams": 47.8,
-   "volume_cm3": 39.83,
+   "grams": 48.8,
+   "volume_cm3": 40.69,
    "size_mm": [
-    146.5,
+    141.0,
     52.6,
     41.6
    ],
-   "est_hours": 3.39,
+   "est_hours": 3.46,
    "bed_contact_mm2": 456.0,
-   "overhang_mm2": 4553.0,
-   "trapped_overhang_mm2": 4543.0,
-   "supports": "tree supports under the down-facing areas",
+   "overhang_mm2": 3472.0,
+   "plate_reachable_mm2": 2009.0,
+   "inside_bridges_mm2": 1432.0,
+   "inside_unsupported_mm2": 31.0,
+   "inside_unsupported_at": [
+    [
+     1.2,
+     18.6,
+     8.4
+    ],
+    [
+     28.9,
+     34.0,
+     35.2
+    ]
+   ],
+   "supports": "tree supports, BUILD PLATE ONLY, under 2009 mm2; inside: 1432 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside",
    "orient": "belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces",
-   "brim_mm": 0
+   "brim_mm": 8
   },
   "tail_plate": {
    "material": "PPA-CF",
-   "grams": 4.7,
-   "volume_cm3": 3.94,
+   "grams": 4.5,
+   "volume_cm3": 3.75,
    "size_mm": [
-    41.1,
+    40.0,
     42.0,
     4.0
    ],
-   "est_hours": 0.34,
-   "bed_contact_mm2": 968.0,
-   "overhang_mm2": 94.0,
-   "trapped_overhang_mm2": 94.0,
-   "supports": "tree supports under the down-facing areas",
+   "est_hours": 0.32,
+   "bed_contact_mm2": 958.0,
+   "overhang_mm2": 18.0,
+   "plate_reachable_mm2": 18.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "none",
    "orient": "flat on its inner face (x 156), the pusher face up: plain plate, no supports",
    "brim_mm": 0
   },
   "cover_top": {
    "material": "PETG",
-   "grams": 6.7,
-   "volume_cm3": 5.28,
+   "grams": 6.8,
+   "volume_cm3": 5.32,
    "size_mm": [
     8.5,
     26.2,
@@ -59,26 +77,32 @@
    ],
    "est_hours": 0.77,
    "bed_contact_mm2": 35.0,
-   "overhang_mm2": 51.0,
-   "trapped_overhang_mm2": 51.0,
+   "overhang_mm2": 14.0,
+   "plate_reachable_mm2": 14.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
    "supports": "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick",
    "orient": "standing on its tail end (layers across x: the section is prismatic, no supports), translucent PETG",
    "brim_mm": 8
   },
   "hatch": {
    "material": "PETG",
-   "grams": 0.9,
-   "volume_cm3": 0.69,
+   "grams": 0.8,
+   "volume_cm3": 0.67,
    "size_mm": [
     24.0,
     21.9,
     4.9
    ],
    "est_hours": 0.06,
-   "bed_contact_mm2": 221.0,
-   "overhang_mm2": 186.0,
-   "trapped_overhang_mm2": 186.0,
-   "supports": "tree supports under the down-facing areas",
+   "bed_contact_mm2": 203.0,
+   "overhang_mm2": 184.0,
+   "plate_reachable_mm2": 126.0,
+   "inside_bridges_mm2": 58.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "tree supports, BUILD PLATE ONLY, under 126 mm2; inside: 58 mm2 of short bridges and ledges the printer spans",
    "orient": "flat underside on the bed (the tabs and the hump rise from it; the hump's ceiling bridges 10 mm), PETG",
    "brim_mm": 0
   },
@@ -93,26 +117,32 @@
    ],
    "est_hours": 1.05,
    "bed_contact_mm2": 36.0,
-   "overhang_mm2": 15.0,
-   "trapped_overhang_mm2": 15.0,
+   "overhang_mm2": 12.0,
+   "plate_reachable_mm2": 12.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
    "supports": "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick",
    "orient": "standing on its tail end (prismatic, no supports), translucent PETG",
    "brim_mm": 8
   },
   "nose": {
    "material": "TPU",
-   "grams": 5.2,
-   "volume_cm3": 4.3,
+   "grams": 6.5,
+   "volume_cm3": 5.35,
    "size_mm": [
     36.4,
     41.4,
     20.0
    ],
-   "est_hours": 0.71,
+   "est_hours": 0.85,
    "bed_contact_mm2": 221.0,
-   "overhang_mm2": 75.0,
-   "trapped_overhang_mm2": 75.0,
-   "supports": "tree supports under the down-facing areas",
+   "overhang_mm2": 2.0,
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 2.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "none; inside: 2 mm2 of short bridges and ledges the printer spans",
    "orient": "tip down on the bed (flat \u00d822), TPU 95A",
    "brim_mm": 0
   },
@@ -126,10 +156,13 @@
     4.8
    ],
    "est_hours": 0.08,
-   "bed_contact_mm2": 190.0,
-   "overhang_mm2": 44.0,
-   "trapped_overhang_mm2": 44.0,
-   "supports": "tree supports under the down-facing areas",
+   "bed_contact_mm2": 176.0,
+   "overhang_mm2": 15.0,
+   "plate_reachable_mm2": 15.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "none",
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
    "brim_mm": 0
   },
@@ -143,10 +176,13 @@
     4.8
    ],
    "est_hours": 0.08,
-   "bed_contact_mm2": 190.0,
-   "overhang_mm2": 44.0,
-   "trapped_overhang_mm2": 44.0,
-   "supports": "tree supports under the down-facing areas",
+   "bed_contact_mm2": 176.0,
+   "overhang_mm2": 15.0,
+   "plate_reachable_mm2": 15.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "none",
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
    "brim_mm": 0
   },
@@ -161,25 +197,31 @@
    ],
    "est_hours": 0.33,
    "bed_contact_mm2": 218.0,
-   "overhang_mm2": 26.0,
-   "trapped_overhang_mm2": 26.0,
-   "supports": "tree supports under the down-facing areas",
+   "overhang_mm2": 20.0,
+   "plate_reachable_mm2": 17.0,
+   "inside_bridges_mm2": 4.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "none; inside: 4 mm2 of short bridges and ledges the printer spans",
    "orient": "flat bottom on the bed (layers in x-y)",
    "brim_mm": 0
   },
   "deck": {
    "material": "PPA-CF",
    "grams": 3.0,
-   "volume_cm3": 2.49,
+   "volume_cm3": 2.48,
    "size_mm": [
     100.9,
     22.0,
     1.2
    ],
    "est_hours": 0.2,
-   "bed_contact_mm2": 2063.0,
+   "bed_contact_mm2": 2062.0,
    "overhang_mm2": 0.0,
-   "trapped_overhang_mm2": 0.0,
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
    "supports": "none",
    "orient": "flat on the bed (layers in x-y)",
    "brim_mm": 0
@@ -187,35 +229,41 @@
   "cell_pad_1": {
    "material": "TPU",
    "grams": 0.2,
-   "volume_cm3": 0.19,
+   "volume_cm3": 0.2,
    "size_mm": [
     20.0,
-    5.0,
+    5.3,
     2.6
    ],
    "est_hours": 0.04,
-   "bed_contact_mm2": 87.0,
+   "bed_contact_mm2": 93.0,
    "overhang_mm2": 0.0,
-   "trapped_overhang_mm2": 0.0,
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
    "supports": "none",
-   "orient": "on its flat outer side (y face), TPU 95A, no supports",
+   "orient": "on its flat inner side (the base and the blade share it), TPU 95A, no supports",
    "brim_mm": 0
   },
   "cell_pad_2": {
    "material": "TPU",
    "grams": 0.2,
-   "volume_cm3": 0.19,
+   "volume_cm3": 0.2,
    "size_mm": [
     20.0,
-    5.0,
+    5.3,
     2.6
    ],
    "est_hours": 0.04,
-   "bed_contact_mm2": 87.0,
+   "bed_contact_mm2": 93.0,
    "overhang_mm2": 0.0,
-   "trapped_overhang_mm2": 0.0,
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
    "supports": "none",
-   "orient": "on its flat outer side (y face), TPU 95A, no supports",
+   "orient": "on its flat inner side (the base and the blade share it), TPU 95A, no supports",
    "brim_mm": 0
   },
   "deck2": {
@@ -223,168 +271,220 @@
    "grams": 2.9,
    "volume_cm3": 2.38,
    "size_mm": [
-    98.7,
+    99.1,
     21.7,
     1.2
    ],
    "est_hours": 0.2,
-   "bed_contact_mm2": 1980.0,
+   "bed_contact_mm2": 1977.0,
    "overhang_mm2": 0.0,
-   "trapped_overhang_mm2": 0.0,
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
    "supports": "none",
    "orient": "flat on the bed (layers in x-y)",
    "brim_mm": 0
   },
   "righting_leg": {
    "material": "PLA",
-   "grams": 5.0,
-   "volume_cm3": 4.05,
+   "grams": 4.9,
+   "volume_cm3": 3.95,
    "size_mm": [
     130.5,
     36.4,
     12.1
    ],
-   "est_hours": 0.21,
-   "bed_contact_mm2": 221.0,
-   "overhang_mm2": 320.0,
-   "trapped_overhang_mm2": 320.0,
-   "supports": "tree supports under the down-facing areas",
+   "est_hours": 0.2,
+   "bed_contact_mm2": 220.0,
+   "overhang_mm2": 284.0,
+   "plate_reachable_mm2": 268.0,
+   "inside_bridges_mm2": 16.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "tree supports, BUILD PLATE ONLY, under 268 mm2; inside: 16 mm2 of short bridges and ledges the printer spans",
    "orient": "upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch",
    "brim_mm": 5
   },
   "leg_coupler_L": {
    "material": "PPA-CF",
    "grams": 0.1,
-   "volume_cm3": 0.12,
+   "volume_cm3": 0.13,
    "size_mm": [
     6.0,
-    6.0,
-    5.2
+    6.4,
+    5.3
    ],
    "est_hours": 0.04,
-   "bed_contact_mm2": 23.0,
+   "bed_contact_mm2": 24.0,
    "overhang_mm2": 13.0,
-   "trapped_overhang_mm2": 13.0,
-   "supports": "none",
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 13.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "none; inside: 13 mm2 of short bridges and ledges the printer spans",
    "orient": "lying on its D flat, PPA-CF",
    "brim_mm": 0
   },
   "leg_coupler_R": {
    "material": "PPA-CF",
    "grams": 0.1,
-   "volume_cm3": 0.12,
+   "volume_cm3": 0.13,
    "size_mm": [
     6.0,
-    6.0,
-    5.2
+    6.4,
+    5.3
    ],
    "est_hours": 0.04,
-   "bed_contact_mm2": 23.0,
+   "bed_contact_mm2": 24.0,
    "overhang_mm2": 13.0,
-   "trapped_overhang_mm2": 13.0,
-   "supports": "none",
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 13.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "none; inside: 13 mm2 of short bridges and ledges the printer spans",
    "orient": "lying on its D flat, PPA-CF",
    "brim_mm": 0
   },
   "leg_plug_L": {
-   "material": "PPA-CF",
+   "material": "TPU",
    "grams": 0.1,
-   "volume_cm3": 0.11,
+   "volume_cm3": 0.09,
    "size_mm": [
-    6.4,
+    6.5,
     5.5,
-    5.9
+    5.8
    ],
    "est_hours": 0.04,
-   "bed_contact_mm2": 29.0,
+   "bed_contact_mm2": 25.0,
    "overhang_mm2": 0.0,
-   "trapped_overhang_mm2": 0.0,
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
    "supports": "none",
-   "orient": "outer face up, no supports",
+   "orient": "inner face down, TPU 95A, no supports",
    "brim_mm": 0
   },
   "leg_plug_R": {
-   "material": "PPA-CF",
+   "material": "TPU",
    "grams": 0.1,
-   "volume_cm3": 0.11,
+   "volume_cm3": 0.09,
    "size_mm": [
-    6.4,
+    6.5,
     5.5,
-    5.9
+    5.8
    ],
    "est_hours": 0.04,
-   "bed_contact_mm2": 29.0,
+   "bed_contact_mm2": 25.0,
    "overhang_mm2": 0.0,
-   "trapped_overhang_mm2": 0.0,
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 0.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
    "supports": "none",
-   "orient": "outer face up, no supports",
+   "orient": "inner face down, TPU 95A, no supports",
    "brim_mm": 0
   },
   "drill_leg_L": {
    "material": "PPA-CF",
-   "grams": 4.4,
-   "volume_cm3": 3.69,
+   "grams": 4.6,
+   "volume_cm3": 3.83,
    "size_mm": [
     34.0,
     27.4,
     18.9
    ],
-   "est_hours": 0.4,
+   "est_hours": 0.41,
    "bed_contact_mm2": 148.0,
-   "overhang_mm2": 413.0,
-   "trapped_overhang_mm2": 413.0,
-   "supports": "tree supports under the down-facing areas",
+   "overhang_mm2": 364.0,
+   "plate_reachable_mm2": 210.0,
+   "inside_bridges_mm2": 154.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 154 mm2 of short bridges and ledges the printer spans",
    "orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
    "brim_mm": 0
   },
   "drill_leg_L_auger": {
    "material": "PLA",
-   "grams": 8.6,
-   "volume_cm3": 6.92,
+   "grams": 8.4,
+   "volume_cm3": 6.8,
    "size_mm": [
     18.7,
     18.7,
-    92.6
+    93.9
    ],
-   "est_hours": 0.75,
+   "est_hours": 0.76,
    "bed_contact_mm2": 43.0,
-   "overhang_mm2": 55.0,
-   "trapped_overhang_mm2": 55.0,
-   "supports": "tree supports under the down-facing areas",
+   "overhang_mm2": 33.0,
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 29.0,
+   "inside_unsupported_mm2": 4.0,
+   "inside_unsupported_at": [
+    [
+     14.8,
+     2.3,
+     2.6
+    ],
+    [
+     17.7,
+     5.4,
+     2.7
+    ]
+   ],
+   "supports": "none; inside: 29 mm2 of short bridges and ledges the printer spans",
    "orient": "standing on its base (point up), brim 5 mm",
    "brim_mm": 5
   },
   "drill_leg_R": {
    "material": "PPA-CF",
-   "grams": 4.4,
-   "volume_cm3": 3.69,
+   "grams": 4.6,
+   "volume_cm3": 3.83,
    "size_mm": [
     34.0,
     27.4,
     18.9
    ],
-   "est_hours": 0.4,
+   "est_hours": 0.41,
    "bed_contact_mm2": 148.0,
-   "overhang_mm2": 413.0,
-   "trapped_overhang_mm2": 413.0,
-   "supports": "tree supports under the down-facing areas",
+   "overhang_mm2": 364.0,
+   "plate_reachable_mm2": 210.0,
+   "inside_bridges_mm2": 154.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 154 mm2 of short bridges and ledges the printer spans",
    "orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
    "brim_mm": 0
   },
   "drill_leg_R_auger": {
    "material": "PLA",
-   "grams": 8.6,
-   "volume_cm3": 6.92,
+   "grams": 8.4,
+   "volume_cm3": 6.8,
    "size_mm": [
     18.7,
     18.7,
-    92.6
+    93.9
    ],
-   "est_hours": 0.75,
+   "est_hours": 0.76,
    "bed_contact_mm2": 43.0,
-   "overhang_mm2": 55.0,
-   "trapped_overhang_mm2": 55.0,
-   "supports": "tree supports under the down-facing areas",
+   "overhang_mm2": 33.0,
+   "plate_reachable_mm2": 0.0,
+   "inside_bridges_mm2": 29.0,
+   "inside_unsupported_mm2": 4.0,
+   "inside_unsupported_at": [
+    [
+     14.8,
+     13.4,
+     2.6
+    ],
+    [
+     17.7,
+     16.4,
+     2.7
+    ]
+   ],
+   "supports": "none; inside: 29 mm2 of short bridges and ledges the printer spans",
    "orient": "standing on its base (point up), brim 5 mm",
    "brim_mm": 5
   },
@@ -399,9 +499,12 @@
    ],
    "est_hours": 0.15,
    "bed_contact_mm2": 96.0,
-   "overhang_mm2": 47.0,
-   "trapped_overhang_mm2": 47.0,
-   "supports": "tree supports under the down-facing areas",
+   "overhang_mm2": 32.0,
+   "plate_reachable_mm2": 9.0,
+   "inside_bridges_mm2": 23.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "none; inside: 23 mm2 of short bridges and ledges the printer spans",
    "orient": "lying on its D flat (layers along the axle), PPA-CF",
    "brim_mm": 0
   },
@@ -416,9 +519,12 @@
    ],
    "est_hours": 0.15,
    "bed_contact_mm2": 96.0,
-   "overhang_mm2": 47.0,
-   "trapped_overhang_mm2": 47.0,
-   "supports": "tree supports under the down-facing areas",
+   "overhang_mm2": 32.0,
+   "plate_reachable_mm2": 9.0,
+   "inside_bridges_mm2": 23.0,
+   "inside_unsupported_mm2": 0.0,
+   "inside_unsupported_at": [],
+   "supports": "none; inside: 23 mm2 of short bridges and ledges the printer spans",
    "orient": "lying on its D flat (layers along the axle), PPA-CF",
    "brim_mm": 0
   }
@@ -429,8 +535,8 @@
    "parts": [
     "frame"
    ],
-   "grams": 47.8,
-   "est_hours": 3.4,
+   "grams": 48.8,
+   "est_hours": 3.5,
    "infill": "100 %"
   },
   "B_PPA-CF_parts": {
@@ -447,12 +553,10 @@
     "coupler_L",
     "coupler_R",
     "leg_coupler_L",
-    "leg_coupler_R",
-    "leg_plug_L",
-    "leg_plug_R"
+    "leg_coupler_R"
    ],
    "grams": 27.4,
-   "est_hours": 2.5,
+   "est_hours": 2.4,
    "infill": "100 %"
   },
   "C_PETG_case": {
@@ -466,15 +570,17 @@
    "est_hours": 1.9,
    "infill": "100 %"
   },
-  "D_TPU_nose_clamps": {
+  "D_TPU_nose_clamps_plugs": {
    "material": "TPU",
    "parts": [
     "nose",
     "cell_pad_1",
-    "cell_pad_2"
+    "cell_pad_2",
+    "leg_plug_L",
+    "leg_plug_R"
    ],
-   "grams": 5.6,
-   "est_hours": 0.8,
+   "grams": 7.1,
+   "est_hours": 1.0,
    "infill": "100 %"
   },
   "E_PLA_augers_leg": {
@@ -484,7 +590,7 @@
     "drill_leg_R_auger",
     "righting_leg"
    ],
-   "grams": 22.2,
+   "grams": 21.7,
    "est_hours": 1.7,
    "infill": "100 %"
   },
@@ -499,17 +605,22 @@
     "coupon_G_stub_1",
     "coupon_G_stub_2",
     "coupon_bar_A_B_C",
-    "coupon_bar_D",
+    "coupon_bar_B_C_vertical",
+    "coupon_bar_D_can_tube",
+    "coupon_bar_D_well",
     "coupon_bar_E_hook",
     "coupon_bar_E_tray",
+    "coupon_bar_H_press",
+    "coupon_bar_I_plug_bores",
     "coupon_hook",
+    "coupon_nut_gauge",
     "coupon_pin_D6",
     "coupon_pin_D9",
     "coupon_plug_12x10",
     "coupon_strip_1p2"
    ],
-   "grams": 30.7,
-   "est_hours": 1.01,
+   "grams": 52.9,
+   "est_hours": 1.63,
    "infill": "100 %",
    "note": "print this FIRST: the fit coupon"
   },
@@ -518,17 +629,20 @@
    "parts": [
     "coupon_F_tpu_ring_1",
     "coupon_F_tpu_ring_2",
-    "coupon_F_tpu_ring_3"
+    "coupon_F_tpu_ring_3",
+    "coupon_I_tpu_plug_1",
+    "coupon_I_tpu_plug_2",
+    "coupon_I_tpu_plug_3"
    ],
-   "grams": 3.3,
-   "est_hours": 0.52,
+   "grams": 3.6,
+   "est_hours": 0.56,
    "infill": "100 %",
    "note": "print this FIRST: the fit coupon"
   }
  },
  "totals": {
-  "grams": 118.8,
-  "est_hours": 10.3,
-  "coupon_grams": 34.0
+  "grams": 120.8,
+  "est_hours": 10.5,
+  "coupon_grams": 56.5
  }
 }

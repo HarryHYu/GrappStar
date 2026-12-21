@@ -4,14 +4,14 @@
  "stops": {
   "deploy_at": 0.0,
   "deploy_+1": 10.74,
-  "deploy_+2.5": 38.0,
+  "deploy_+2.5": 37.95,
   "fold_at_0": 0.0,
   "fold_-1": 0.0,
-  "fold_-3": 9.2,
+  "fold_-3": 9.16,
   "leg_rest_-0.5": 0.0,
   "leg_rest_+2": 93.51,
   "leg_fold_0": 0.0,
-  "leg_fold_-2": 597.95
+  "leg_fold_-2": 584.68
  },
  "slides": {
   "cover_top": {},
@@ -27,6 +27,11 @@
   "cell_pad_2_up": {},
   "leg_carrier": {},
   "n20_deploy": {},
+  "leg_n20_down": {},
+  "leg_up": {},
+  "cover_top_leg_at_90": {},
+  "coupler_L": {},
+  "coupler_R": {},
   "leg_coupler_L": {},
   "leg_plug_L": {},
   "leg_coupler_R": {},
@@ -41,20 +46,60 @@
    -0.0,
    -32.4,
    -21.0,
-   164.2,
+   165.5,
    32.4,
    22.0
   ],
   "stop_spring_zone_|y|>25_z<-0.6": {},
   "cradle_belly_rule": {},
+  "deck1_pushed_up_overlaps": {},
+  "deck1_rides_over_clamps_mm3": {
+   "cell_pad_1": 15.18,
+   "cell_pad_2": 15.18
+  },
   "cell_clamp_interference_mm3": {
    "cell_pad_1": 6.49,
    "cell_pad_2": 6.49
+  },
+  "line_tie": {
+   "line_min_clear_to_frame": 0.049,
+   "line_min_clear_to_tail_plate": 1.78,
+   "line_min_clear_to_deck": 0.15,
+   "strands_r_max_at_face": 4.84,
+   "window_r_max_at_face": 6.81,
+   "pusher_hole_r": 7.0,
+   "ok": true
   }
  },
  "thin": {},
+ "leads": {
+  "L": {
+   "min_clear": 1.06,
+   "at": "d0.0 drill_leg_L_auger",
+   "len_min": 7.78,
+   "len_max": 12.52,
+   "span_len_as_drawn": [
+    10.93,
+    12.52
+   ],
+   "slides_through_slot_mm": 4.74,
+   "ok": true
+  },
+  "R": {
+   "min_clear": 1.06,
+   "at": "d0.0 drill_leg_R_auger",
+   "len_min": 7.78,
+   "len_max": 12.52,
+   "span_len_as_drawn": [
+    10.93,
+    12.52
+   ],
+   "slides_through_slot_mm": 4.74,
+   "ok": true
+  }
+ },
  "stops_ok": true,
  "step_deg": 1.0,
- "seconds": 162.0
+ "seconds": 271.1
 }
 CHECK CLEAN

@@ -16,10 +16,10 @@ RHO = {"PPA-CF": 1.20e-3, "PETG": 1.27e-3, "TPU": 1.21e-3, "PLA": 1.24e-3}
 WALL, INFILL = 1.7, 1.00                    # v37: 100 % infill everywhere
 BOUGHT = dict(dm.BOUGHT_G)
 BOUGHT.update({"n20_leg": 10.5, "contacts_front_spring": 0.5, "contacts_mid_strip": 0.3, "contacts_rear_plate": 0.3,
-               "screws": 5 * 0.55, "inserts": 5 * 0.25, "tow_line": 0.0})   # v37: 2 caps, 2 tail cover, 1 holder
+               "screws": 5 * 0.55, "inserts": 5 * 0.25, "tow_line": 0.0})   # round 3: 5 x M3 x 8, 5 inserts in the frame (the drills' nut + jam insert parts carry 0.5 g each)
 ZERO = set(dm.ZERO_G) | {"leg_shaft"}
 EXTRA = [("wiring + solder (v37: corridors beside the cells, deck to the tail, drill service loops)", 12.5, (95.0, 0.0, -2.0)),
-         ("tape, heat shrink, zip ties (no glue in v37)", 2.0, (90.0, 0.0, 0.0)), ("tether knot and line round the frame's tie bar", 0.5, (156.0, 0.0, -3.25))]
+         ("tape, heat shrink, zip ties (no glue in v37)", 2.0, (90.0, 0.0, 0.0)), ("tether knot and line round the frame's tie bar", 0.5, (158.0, 0.0, -3.0))]
 kids = {}
 def root(n):
     while PP[n].get("parent"): n = PP[n]["parent"]

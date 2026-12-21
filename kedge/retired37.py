@@ -7,7 +7,7 @@ import json, os, re, subprocess, sys
 OUT, PK = sys.argv[1], sys.argv[2]
 RETIRED = [
     (r"line screw", "the printed tie bar in the frame (round 3, Harry: no screw)"), (r"T-slot", "no T-slots: the tail cover has two screws"),
-    (r"\btwo (jammed )?(M3 )?nuts\b|jammed nuts|jammed together|second nut|4 M3 nuts", "one nut + a brass insert as its jam nut"),
+    (r"\btwo jammed\b|jammed nuts|jammed together|two (M3 )?nuts (per|on each|jammed)|4 M3 nuts|run the second nut", "one nut + a brass insert as its jam nut"),
     (r"tail cover's two holes|its two Ø2\.6 holes", "the tail cover's window"), (r"looped round", "tied round the tie bar"),
     (r"\bØ7 D\b|\bØ7\b", "the deploy couplers are Ø9"), (r"\(CA\)|, CA\b|press fit, CA|\bCA glue", "no glue anywhere"),
     (r"skin plug", "TPU leg plug"), (r"deck's ribs|cells? .{0,20}ribs", "TPU cell clamps"), (r"peg into", "the clamps sit on the rail face under deck 1"),

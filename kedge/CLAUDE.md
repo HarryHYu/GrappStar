@@ -168,7 +168,7 @@ no screwed part fits (no frame within reach of an insert); its shaft is pressed 
 box, lid tongues 2.05 x 1.6 printed flat; the top cover's hooks start 0.15 behind the lid's rear tabs (round 3: the lid cannot slide
 back). Decks: deck 2 on 1.2 ledges under 1.2 lips with a wedge seat at the front (slot 1.6 -> 1.1 over 2 mm, round 3: was 6), 1.6 short
 of the tail cover, its tail tongues THROUGH the cover; deck 1 0.3 under the rail lips (the TPU clamps push it up against them), its front
-tongue in the bulkhead slot, its tail tongues in pockets in the tail cover; deck 2 has a 0.35 relief over the VTX. Cells: two TPU clamps (cell_pad_1/2, blade 1.8 x 20, about 7 N each) in seats on the rails under deck 1. Nose: a TPU bead
+tongue in the bulkhead slot, its tail tongues in pockets in the tail cover; deck 2 at z 9.2 (round 3: 0.1 up, clear of the VTX and BNO085 with deck 1 pushed up). Cells: two TPU clamps (cell_pad_1/2, blade 1.8 x 20, about 7 N each) in seats on the rails under deck 1. Nose: a TPU bead
 snaps into a 0.45 groove round the frame's seat at x 18.9. Drill motors: a Ø2 post on the arm's end wall takes out the 1.2 back play.
 DRILL DRIVE (round 3): ONE M3 nut on the motor's shaft drives a 5.0 long hex pocket (1.2 float each way), an M3 x 4 x 5 brass insert
 screwed on cold against it is its jam nut (Harry has 2 nuts; no buying), on the side drilling pushes the nut into (right drill: gearbox
@@ -184,10 +184,10 @@ through a tangential Ø1.2 teardrop chord hole in the hub; tail bent into the ho
 arm, never through the gearbox; the hub turns freely; out with pliers. 100 N design pull (the screw can pull about 34 N at stall): hub
 flank 7.7 MPa (SF 6.5), hub wall 2.5 MPa (SF 5.9 across layers), bushing flank 5.5 MPa; holds about 500 N. FIT wire 0.10; coupon row G.
 LINE (round 3, Harry: "why do we need a screw for the rope", "tapered, smooth"): tied round a Ø4 PPA-CF BAR printed across a 2.4 slot in
-the frame's TIE BLOCK (centre line, bar centre x 153.6, z -3.0; a 1.6 channel round its front guides the end; root fillets r 0.4; mouth
+the frame's TIE BLOCK (bar centre x 153.6, y 1.5, z -3.0; a 1.6 channel round its front guides the end; root fillets r 0.4; mouth
 r 1.5; block flush with the JST block's front and aft faces, r 3 fillets at its sides, the JST block r 3 into the rails), threaded from
 OUTSIDE at any time through a 3.2 x 6.4 window in the tail cover (inside the pusher's Ø14 hole: r 6.66 at most) with a paperclip, bowline
-3.5 behind the tail face. The line never touches the cover (1.78 clear), which carries no tow. Tow line z -3.0, y 0. Tail cover = plain
+3.5 behind the tail face. The line never touches the cover (1.78 clear), which carries no tow. Tow line z -3.0, y 1.5 (into base's yoke line bore, as rounds 1-2). Tail cover = plain
 4 mm plate, two M3 x 8 into the tail blocks (y +-14.85, z 3.4). (Rounds 1-2: a tie bar under the decks, not threadable; round 3 first
 fix: a steel M3 x 30 line screw, dropped: nothing to buy.)
 HARDWARE (Harry, 21 Dec: "no buying anything"): only M3 x 8 screws (5: caps 2, tail cover 2, holder 1; every

@@ -217,7 +217,7 @@ Round 2 results (final run, 21 Dec 01:00):
 BLOCKING
 - B1 leg plugs (confirmed: the puller hole was cut at |y| 18 to 22, the plug ends at 17.6 at most: the plugs could not come out, so the
   leg, its couplers and its N20 were trapped, and the folded leg's pad blocks the top cover's slide). Fixed: the leg couplers are a KEY
-  fit on the stubs (they slide off by hand; the D flat drives), their sockets blind (stubs trimmed to 10.0, was 10.8) with a Ø2.5 pull hole
+  fit on the stubs (they slide off by hand; the D flat drives), their sockets blind (stubs trimmed to 9.5, was 10.8: at 10.0 the cheek's stub slot left a 0.8 web, walls37) with a Ø2.5 pull hole
   in the outer end; the plugs are TPU (FIT grip 0.15 over the bore) with a Ø2.5 hole on the same axis. An M3 x 8 threaded through the plug
   into the coupler's pull hole pulls both out (pliers). Then the leg turns free on its stubs by hand: raise it and slide the top cover off
   (check37 slide "cover_top_leg_at_90" clear). To take the leg off completely: belly cover off, holder screw out, the holder and the leg
@@ -228,7 +228,8 @@ BLOCKING
 - B2 drill lead exit (confirmed: at the z 12 holes the folded arm was 0.53 from the rail and the hub 0.77 to 0.99). Fixed: a stadium SLOT
   through each rail, x 60.6 to 63.2, z 14.0 to 15.4, both mouths flared, 11.5+ from the pivot (the arm's near-rail parts reach 10.64), 1.66
   to 2.6 from the folded hub; a gap in the lid ledge and a notch in the lid's edge (3.5 longer: the lid drops in 3.5 back) let the leads up
-  from deck 2. In the arm, the leads now go up a straight Ø2.8 hole from the terminal space to the shoulder's top (S5). The leads are parts:
+  from deck 2. In the arm, the leads now go up a Ø2.8 hole from the terminal space to the shoulder's top (S5), bent once inside the thrust shoulder
+  (straight, it came 0.4 to 0.7 from the bushing's outside where the hub runs; now 1.7). The leads are parts:
   drill_lead_L/R (in the bay: deck 2, a SERVICE LOOP of about 35 mm aft beside the boards, up past the lid notch, out of the slot),
   drill_leg_L/R_lead (inside the arm) and drill_lead_L/R_span (the free span outside, flagged flex). check37 checks the span as laid
   (static) and over the deploy swing as a path slot -> 1.3 out -> 1.5 above the arm's hole -> the hole: clear of the arm, auger, frame, lid,
@@ -250,9 +251,10 @@ BLOCKING
   leg, plugs, nose.
 - B5 line (confirmed). First fix: a steel M3 x 30 line screw across the tail bay. Harry (21 Dec): "no buying anything", "why do we
   need a screw for the rope... printing ppacf is much stronger", "design it elegantly, like a tapered, smooth way so the force doesn't go
-  into a sharp corner". Final: the line ties round a Ø4 PPA-CF BAR printed across a 2.4 slot in the frame's TIE BLOCK on the centre line
-  at the tail (bar centre x 153.6, z -3.0). Threaded from OUTSIDE at any time, nothing opened: through a 3.2 x 6.4 window in the tail
-  cover (a stadium, y -1.6..1.6, z -6.2..0.2, inside the pusher's Ø14 hole: r 6.66 at most), in over the bar, round its front (a 1.6
+  into a sharp corner". Final: the line ties round a Ø4 PPA-CF BAR printed across a 2.4 slot in the frame's TIE BLOCK at the tail (bar
+  centre x 153.6, y 1.5, z -3.0: 1.5 left of the centre line as in rounds 1-2, where base's yoke has its line bore; at y 0 the rope
+  model met the yoke, 3.3 mm3, the v36 case). Threaded from OUTSIDE at any time, nothing opened: through a 3.2 x 6.4 window in the tail
+  cover (a stadium, y -0.1..3.1, z -6.2..0.2, inside the pusher's Ø14 hole), in over the bar, round its front (a 1.6
   channel guides a paperclip leader round), out under it; bowline 3.5 behind the tail face. The bar's roots in the slot walls are r 0.4,
   the slot's mouth at the block's aft face r 1.5; the block stands flush with the JST block's front and aft faces (no notch where its
   bending stress peaks), r 3 fillets at its sides into the JST block's top, which is the bay floor from rail to rail on the keel, with
@@ -263,8 +265,9 @@ BLOCKING
   could not be threaded; this one is in reach through the window.
 - S1 deck 1: its rail lips are FIT slide (0.3) over its top; the TPU clamps are built for the deck pushed up 0.3 against them (the deck
   rides over them going in, 15 mm3 of designed squeeze each, like the clamps' 6.5 mm3 on the cells); front tongue slot 0.4 under and 0.2
-  over the deck pushed up; the clamp seats stop 0.1 under the deck. With deck 1 up 0.3 the VTX would touch deck 2: deck 2 has a 0.35 relief
-  over the VTX, the deck-2 ledge is 0.8 thick over the BNO085, the BNO pocket goes to z 7.05; check37 "deck1_pushed_up_overlaps": none.
+  over the deck pushed up; the clamp seats stop 0.1 under the deck. With deck 1 up 0.3 the VTX would touch deck 2: deck 2 sits 0.1
+  higher (z 9.2; a 0.35 relief in it and a 0.8 ledge over the BNO085, the first fix, were thin walls), the BNO pocket goes to z 7.05;
+  check37 "deck1_pushed_up_overlaps": none.
 - S2 deck 2: the wedge seat is 2 mm long (was 6): the seat moves 4 mm per mm of deck thickness (was 12), still self-locking (7 deg a face);
   deck 2 ends 1.6 short of the tail cover and its tongues run THROUGH the cover (open-ended), so the cover can never push it. M6: tongues 2.0.
 - S3 fit coupon: every feature lies as in its real part: the axle journals, the leg coupler bore (teardrop), the leg cheek's D bore and

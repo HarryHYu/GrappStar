@@ -60,7 +60,9 @@ def orient_report(m):
         o2 = tc[ins] + np.array([0, 0, -0.2]); dist = {}
         for k, d in (("px", [1, 0, 0]), ("mx", [-1, 0, 0]), ("py", [0, 1, 0]), ("my", [0, -1, 0])):
             loc, ri, _ = m.ray.intersects_location(o2, np.repeat([d], len(o2), 0), multiple_hits=False)
-            dd = np.full(len(o2), np.inf); dd[ri] = np.linalg.norm(loc - o2[ri], axis=1); dist[k] = dd
+            dd = np.full(len(o2), np.inf); ri = np.asarray(ri, dtype=np.int64)
+            if len(ri): dd[ri] = np.linalg.norm(np.asarray(loc).reshape(-1, 3) - o2[ri], axis=1)
+            dist[k] = dd
         span = np.minimum(dist["px"] + dist["mx"], dist["py"] + dist["my"]); ledge = np.minimum.reduce([dist[k] for k in dist])
         okk = (span <= 12.0) | (ledge <= 2.0)
         out["inside_bridges_mm2"] = round(float(A[ins][okk].sum()), 0); out["inside_unsupported_mm2"] = round(float(A[ins][~okk].sum()), 0)

@@ -150,9 +150,11 @@ def _mesh_chamfer(m, segs, d=0.6, second=False, extend=True):
     rep["removed_mm3"] = round(float(m.volume - out.volume), 2); rep["mm"] = round(rep["mm"], 1); rep["expected_mm3"] = round(rep["expected_mm3"], 2)
     big = lambda mm: [p_ for p_ in mm.split(only_watertight=False) if abs(p_.volume) > 0.01]
     parts_ = big(out); n0 = len(big(m))
-    if len(parts_) != len(out.split(only_watertight=False)):                      # zero-volume crumbs from the boolean
-        out = trimesh.util.concatenate(parts_) if len(parts_) > 1 else parts_[0]
-        out.merge_vertices(); out.remove_unreferenced_vertices()
+    if len(parts_) != len(out.split(only_watertight=False)):                      # zero-volume crumbs from the boolean: drop their faces
+        comps = trimesh.graph.connected_components(out.face_adjacency, nodes=np.arange(len(out.faces)), min_len=1)   # (keep the
+        keep = [c for c in comps if abs(trimesh.Trimesh(out.vertices, out.faces[c], process=False).volume) > 0.01]       # manifold's own
+        out = trimesh.Trimesh(out.vertices, out.faces[np.sort(np.concatenate(keep))], process=False)                       # indexing: round 3)
+        out.remove_unreferenced_vertices()
     if not out.is_watertight:
         o2 = trimesh.Trimesh(np.asarray(out.vertices), np.asarray(out.faces), process=True)
         if o2.is_watertight:

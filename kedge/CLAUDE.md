@@ -159,28 +159,39 @@ v37 (20 Dec 2026, dart-v1) = v36 rebuilt from Harry's PLA fit test (findings 1 t
 Running handover and every decision: kedge/V37_PROGRESS.md; base side: kedge/V37_LAUNCH_INTERFACE.md. Layout unchanged (front-hinged
 pods raked back, sharp drills, one deploy N20 on the two-sided axle with hard stops, righting leg, PPA-CF frame, PETG covers, TPU nose,
 160 long). Everything prints at 100 % infill (PLA too); mass and CG use that.
-FITS: one table FIT in the generator (slide 0.30 a side, run 0.40, key 0.20, press 0.05, pocket 0.30, box 0.20, stop 0.15, snap 0.45;
+FITS: one table FIT in the generator (slide 0.30 a side, run 0.40, key 0.20, press 0.05, grip 0.15 (TPU in PPA-CF), pocket 0.30, box 0.20,
+stop 0.15, snap 0.45, wire 0.15;
 KOV_FIT='{"run": 0.5}' changes one). Fit coupon (coupon37.py: plate 0 in PLA, about 1 h, plus three TPU rings) tries each at three
 sizes: the run sheet's step 0.
 HOLDS: leg N20 holder snug in a filled front block, one M3 x 8 up through its front foot into an insert, flat print bottom. Deploy N20:
 no screwed part fits (no frame within reach of an insert); its shaft is pressed in both couplers, the lid's hump 0.05 over the worm
-box, lid tongues 2.05 x 1.6 printed flat. Decks: deck 2 on 1.2 ledges under 1.2 lips with a wedge seat at the front (slot 1.6 -> 1.1
-over 6 mm), deck 1 under rail lips with its front tongue in the bulkhead slot; both decks' tail tongues sit in pockets in the tail
-cover. Cells: two TPU clamps (cell_pad_1/2, blade 1.8 x 20, about 7 N each) in seats on the rails under deck 1. Nose: a TPU bead
+box, lid tongues 2.05 x 1.6 printed flat; the top cover's hooks start 0.15 behind the lid's rear tabs (round 3: the lid cannot slide
+back). Decks: deck 2 on 1.2 ledges under 1.2 lips with a wedge seat at the front (slot 1.6 -> 1.1 over 2 mm, round 3: was 6), 1.6 short
+of the tail cover, its tail tongues THROUGH the cover; deck 1 0.3 under the rail lips (the TPU clamps push it up against them), its front
+tongue in the bulkhead slot, its tail tongues in pockets in the tail cover; deck 2 has a 0.35 relief over the VTX. Cells: two TPU clamps (cell_pad_1/2, blade 1.8 x 20, about 7 N each) in seats on the rails under deck 1. Nose: a TPU bead
 snaps into a 0.45 groove round the frame's seat at x 18.9. Drill motors: a Ø2 post on the arm's end wall takes out the 1.2 back play.
-DRILL LOCK WIRE (round 2, 21 Dec): the auger can no longer walk off its arm when the point bites and the screw pulls. A Ø1.0 steel wire (a
+DRILL DRIVE (round 3): two M3 nuts jammed on the motor's shaft drive a 7.4 long hex pocket (1.2 float each way), the shaft in a Ø3.1
+clearance bore: torque only through the nuts, push on the arm's shoulder, pull on the lock wire; the motor 0.4 off its post; nut gauge on
+the coupon plate (first nut 6.4 from the gearbox face); points 1.3 further out (POD_TIP 102.6).
+DRILL LOCK WIRE (round 2, 21 Dec; round 3: ONE mouth per hub made per hand so drilling drags the wire in, a 25 deg tail slot under the
+hub's outside, radial play 0.15 a side > the hub's 0.2 on the Ø15.9 bushing): the auger can no longer walk off its arm when the point
+bites and the screw pulls. A Ø1.0 steel wire (a
 straightened paperclip) runs about 300 deg round a ring channel: a 0.45 groove round the arm's bushing (x 10.05 to 11.25 from the pivot,
 round the motor's terminal space) and a 0.5 groove in the hub's bore (x 9.925 to 11.375, 1.225 of hub behind it, 0.7 of wall over it), fed in
 through a tangential Ø1.2 teardrop chord hole in the hub; tail bent into the hole's mouth (inside Ø18.7). The pull goes hub -> wire ->
 arm, never through the gearbox; the hub turns freely; out with pliers. 100 N design pull (the screw can pull about 34 N at stall): hub
 flank 7.7 MPa (SF 6.5), hub wall 2.5 MPa (SF 5.9 across layers), bushing flank 5.5 MPa; holds about 500 N. FIT wire 0.10; coupon row G.
-LINE: tied round a 6.5 x 4.5 frame tie bar (x 149.5 to 156, z -5.5 to -1.0, front r 2) through two Ø2.6 holes in the tail cover
-(y 1.5, z -0.4 and -6.1), knot behind the cover in the pusher hole; tail cover = plain 4 mm plate, two M3 x 8 countersunk at y +-9,
-z -3.4. Tow line z -3.25, y 1.5.
-TAKING APART: no glue anywhere; 5 screws (holder 1, caps 2, tail cover 2), 5 inserts, all M3 x 8 into M3 x 4 x 5 (holes Ø4.0 x 6).
+LINE (round 3): looped round a steel M3 x 30 cap screw across the tail bay (axis y, x 151.6, z -3.25; in from the left flank into an
+insert in the right tail block; two bosses 3.6 either side of the line) through two Ø2.6 holes in the tail cover (y 1.5, z -0.4 and
+-6.1, edges r 1.0), knot behind the cover in the pusher hole; tail cover = plain 4 mm plate, two M3 x 8 cap screws into the tail blocks
+(y +-14.85, z 3.4). Tow line z -3.25, y 1.5. (Round 1-2 had a PPA-CF tie bar there: it could not be threaded with the decks in.)
+TAKING APART (round 3): no glue anywhere; 6 screws (holder 1 cap, caps 2 countersunk, tail cover 2 cap, the line screw M3 x 30), 6
+inserts M3 x 4 x 5 (holes Ø4.0 x 6). TPU leg plugs and key-fit leg couplers come out together with an M3 x 8 pulled; then the leg turns
+free (top cover off past it), or the holder and leg N20 drop out (slots in the leg cheeks) and the leg lifts off. Run sheet section 5.
 WIRING: a lead passage takes both worm motor leads up behind the holder and over the belly cover's hooks (in v36 they ran beside the
-hooks and would have been pinched); deck 2 wire windows; drill leads at z 12 with 40 mm service loops. JST headers press into
-pockets on the tail bay floor (1.2 to the hook channels).
+hooks and would have been pinched); deck 2 wire windows; drill leads (round 3) through a slot in each rail (x 60.6 to 63.2, z 14 to
+15.4), a 35 mm service loop inside the bay, into the arm by a Ø2.8 hole up through the shoulder (parts drill_lead_*, checked over the
+swing). JST headers press into pockets on the tail bay floor, the tail cover's 0.5 lip holds them (latch side down).
 FOUND AND FIXED (also in v36): the far-rest flute cut the frame's nose seat open at the top (x 15 to 20), so the nose's inside round the
 camera was open to the outside with the leg folded: the seat is now solid under the flute.
 THIN SPOTS: keel 1.2, holder walls 1.2, leg plug Ø6.4 D disc (flat at z 16.78, 1.2), horn band 5.35; the new wall check (walls37.py,

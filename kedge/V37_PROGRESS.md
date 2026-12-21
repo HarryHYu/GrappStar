@@ -211,3 +211,83 @@ Round 2 results (final run, 21 Dec 01:00):
   where a chamfer meets a curved face, and 48 mm in pieces under 1 mm. The tail cover keeps 36 mm on the leg pad recess's back edge (it
   runs into the faceted r 2.5 top roll). The leg's grew where the frame's and covers' edges next to it were chamfered and its own edge now
   stands proud. The nose is TPU (soft). Getting the rest to zero needs the faceted profiles rebuilt from true arcs (v38).
+
+## Round 3 (coordinator review of out37, 21 Dec): every item, what was done, checked on the meshes
+
+BLOCKING
+- B1 leg plugs (confirmed: the puller hole was cut at |y| 18 to 22, the plug ends at 17.6 at most: the plugs could not come out, so the
+  leg, its couplers and its N20 were trapped, and the folded leg's pad blocks the top cover's slide). Fixed: the leg couplers are a KEY
+  fit on the stubs (they slide off by hand; the D flat drives), their sockets blind (stubs trimmed to 10.0, was 10.8) with a Ø2.5 pull hole
+  in the outer end; the plugs are TPU (FIT grip 0.15 over the bore) with a Ø2.5 hole on the same axis. An M3 x 8 threaded through the plug
+  into the coupler's pull hole pulls both out (pliers). Then the leg turns free on its stubs by hand: raise it and slide the top cover off
+  (check37 slide "cover_top_leg_at_90" clear). To take the leg off completely: belly cover off, holder screw out, the holder and the leg
+  N20 drop out downward (a 3.5 slot in each leg cheek, from the bore down as deep as the stub, lets the stubs out: slide "leg_n20_down"
+  clear), the leg lifts off (slide "leg_up" clear). Powered: key 2 raises the leg. Run sheet section 5. A jack screw against the coupler
+  (the review's suggestion) was not used: the coupler's end was the open socket, and the jack force would have gone through the N20's
+  output shaft into its gearbox.
+- B2 drill lead exit (confirmed: at the z 12 holes the folded arm was 0.53 from the rail and the hub 0.77 to 0.99). Fixed: a stadium SLOT
+  through each rail, x 60.6 to 63.2, z 14.0 to 15.4, both mouths flared, 11.5+ from the pivot (the arm's near-rail parts reach 10.64), 1.66
+  to 2.6 from the folded hub; a gap in the lid ledge and a notch in the lid's edge (3.5 longer: the lid drops in 3.5 back) let the leads up
+  from deck 2. In the arm, the leads now go up a straight Ø2.8 hole from the terminal space to the shoulder's top (S5). The leads are parts:
+  drill_lead_L/R (in the bay: deck 2, a SERVICE LOOP of about 35 mm aft beside the boards, up past the lid notch, out of the slot),
+  drill_leg_L/R_lead (inside the arm) and drill_lead_L/R_span (the free span outside, flagged flex). check37 checks the span as laid
+  (static) and over the deploy swing as a path slot -> 1.3 out -> 1.5 above the arm's hole -> the hole: clear of the arm, auger, frame, lid,
+  cover and cap by 0.71 at every degree; its length changes by 4.6 over the swing (it slides through the slot). The service loop is inside
+  the bay, not outside: outside it would hang next to the turning auger. Launcher fit includes all of them.
+- B3 drill drive (confirmed). Fixed: two M3 nuts jammed together on the motor's shaft drive a hex pocket 7.4 long (x 40.54 to 47.94: the
+  pair plus 1.2 float each way), the spine bore is a Ø3.1 clearance bore (no thread cut in the PLA); the taper start follows the bore, so
+  the point is 1.3 further out (POD_TIP 102.6; the folded tips stay 1.7+ clear of the tail blocks over the swing). The hub floats between
+  the shoulder (push, 0.2 away) and the lock wire (pull, 0.33 away); the motor sits 0.4 off its post (M5: more than the shoulder's 0.2).
+  A printed nut gauge (coupon plate) sets the first nut 6.4 from the gearbox face. Buy 4 M3 nuts (two per drill). calc37: 0.13 N m stall
+  gives 9 N a flat on the hex (about 2 MPa); a hand-jammed pair holds about 600 N mm.
+- B4 run sheet: the decks are wired and TESTED before any coupler, pod or the leg goes on: first power-up (or a bench supply on the power
+  loop socket), the direction test with bare stubs and the drill motors on the bench, then the stub flats set with the worms themselves
+  (deploy and leg stubs' D flats UP, which is how the couplers' flats sit with the pods and the leg folded), power off, then couplers, pods,
+  leg, plugs, nose.
+- B5 line (confirmed). Fixed: the line loops round a steel M3 x 30 cap screw across the tail bay (axis y, x 151.6, z -3.25), 4.4 inside the
+  open tail end: tail cover off, push a loop of the line in, push the screw through it from the left flank's counterbore into a brass insert
+  in the right tail block (3.8 of thread), thread the ends out through the cover's holes, cover on. Two bosses on the JST block carry the
+  screw 3.6 either side of the line; the v37 tie bar and its bosses are gone (and with them M3's 0.3 slit). At 75 N: 101 MPa in the screw
+  between the bosses (8.8 yield 640: SF 6.3), 312 MPa if the bosses gave way (SF 2.1); boss bending across the layers 8.4 MPa. The tail
+  cover's screws moved into the tail blocks (y +-14.85, z 3.4, cap heads in counterbores); the tail blocks run forward to x 147.2 below z 7
+  round the line screw and those inserts (the augers sweep 1.7+ outside r 21 there). Line holes' edges rounded r 1.0 (was a 0.6 cone).
+  Harry has M3 x 8 only: BUY one M3 x 30 cap screw (partly threaded is best). The frame-bar fallback was not kept (it cannot be threaded).
+
+SHOULD FIX
+- S1 deck 1: its rail lips are FIT slide (0.3) over its top; the TPU clamps are built for the deck pushed up 0.3 against them (the deck
+  rides over them going in, 15 mm3 of designed squeeze each, like the clamps' 6.5 mm3 on the cells); front tongue slot 0.4 under and 0.2
+  over the deck pushed up; the clamp seats stop 0.1 under the deck. With deck 1 up 0.3 the VTX would touch deck 2: deck 2 has a 0.35 relief
+  over the VTX, the deck-2 ledge is 0.8 thick over the BNO085, the BNO pocket goes to z 7.05; check37 "deck1_pushed_up_overlaps": none.
+- S2 deck 2: the wedge seat is 2 mm long (was 6): the seat moves 4 mm per mm of deck thickness (was 12), still self-locking (7 deg a face);
+  deck 2 ends 1.6 short of the tail cover and its tongues run THROUGH the cover (open-ended), so the cover can never push it. M6: tongues 2.0.
+- S3 fit coupon: every feature lies as in its real part: the axle journals, the leg coupler bore (teardrop), the leg cheek's D bore and
+  three insert holes horizontal; the arm head's D bore and three insert holes vertical; the drill can's D tube lying down with its bridged
+  flat top; the lock-wire stub lying down on a keel, the ring standing; NEW row H press (the deploy coupler's horizontal D socket on the
+  real stub, the capacitor cup, a JST-XH pocket; 0.00 / 0.05 / 0.10) and row I grip (three TPU leg plugs in three horizontal D bores);
+  the nut gauge. 27 pieces, all closed.
+- S4 lock wire: one mouth per hub, the chord made per hand so the wire goes in AGAINST the drilling rotation (right-hand auger turns + about
+  its axis drilling, its wire runs -), a tangential tail slot 25 deg long at the mouth takes the bent tail under the hub's outside; the
+  hub runs on the bushing with FIT run (0.2 a side, bushing Ø15.9) and the wire channel's radial play is FIT wire 0.15 a side (0.3 in all):
+  a side load lands on the bushing before the groove can pinch the wire (calc37 reports it). Run sheet: pre-curve on a Ø15 rod, round the
+  tip, standard clip 0.9 to 1.0 (jumbo 1.2 to 1.3 does not fit).
+- S5 arm lead path: see B2; 3.4+ from the coupler's D bore (was breaking into it over 4.5 mm).
+- S6 nose: seat cone clearance 0.12 a side (was 0.37 to 0.45); the bead is a 45 deg V revolved profile fused into the wall.
+- S7 pad recess: 45 deg end walls in the top cover and the tail cover (they print standing on x); the frame keeps vertical walls (it prints
+  belly down; a 45 deg front there cut the tail block's front into a 45 deg wedge).
+- S8 JST headers: the tail cover's openings stop 0.5 below the headers' top rims (latch side down): the cover holds them in.
+- S9 frame printing: 8 mm brim (pack and run sheet); the camera pocket's roof is a row of 45 deg ridges along x (no bridge) and the frame's
+  camera tube starts at the seat (x 15), the TPU nose's sleeve holds the camera in front; 45 deg webs under the lid ledges, under the deck-2
+  lips' roots and ledges (except over the BNO085) and under the cell clamp seats; the closed void between the camera tube and the holder's
+  well is filled (its 22 wide roof was an internal bridge). The pack now splits every part's down-facing area into plate-reachable,
+  bridged inside and unreachable (the run sheet prints that, no hand-written "none").
+- S11 stale notes: all fixed (couplers Ø9, no CA, no tie bar or T-slots, cap bore Ø8.4, holder screw, clamps, deck, rails 11.15..13.15,
+  inserts 6, arms on the inner face, cell clamps on their inner face, the supports column). New check retired37.py (in run_all37.sh):
+  fails the pipeline if a retired word or number is in the notes, the print report, the wire list or the run sheet PDF.
+MINOR
+- M1 caps: countersunk M3 x 8, flush (the 1.6 counterbore left a cap head 1.4 proud; a 3.0 deep one does not fit a 3 mm cap). Screws now:
+  2 countersunk (caps), 3 cap (tail cover 2, holder 1): exactly what Harry has, plus the M3 x 30.
+- M2 lid: the top cover's hooks start 0.15 behind the lid's rear tabs: the lid cannot slide back (it could 3.3 with the leg up).
+- M3: gone with the tie bar. M4: the nose is solid above the camera up to the flute (no flute walls hanging over the hollow; 45 deg bead).
+- M5: see B3. M6: see S2. M7: both covers' hook ends 45 deg x 0.8 on the toe's tip and its face toward the lip.
+- M8 simpler frame: no tie bar or its bosses, the camera tube 5.5 shorter, one void filled instead of a ceiling.
+EDGES: see the results below.

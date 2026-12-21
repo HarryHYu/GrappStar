@@ -1,4 +1,4 @@
-"""v37 hand calculations (no simulation): deploy-stop lever, face load, contact pressure and the PPA-CF stresses, v36 vs v37, plus the v37 line tie bar, holder screw, trays and leg couplers.
+"""v37 hand calculations (no simulation): deploy-stop lever, face load, contact pressure and the PPA-CF stresses, v36 vs v37, plus the v37 line screw (round 3), the drill drive, holder screw, trays and leg couplers.
 python3 calc37.py  -> phys37/calc37.json
 
 Stop contact from the exact meshes: the pod is turned DELTA past its deploy angle into its stop part (v35 hull_top, v36 frame); the
@@ -108,18 +108,28 @@ def main(res):
                                                          SF=round(ALLOW["PPA-CF"][0] / sc, 1))
     S["cap bore bearing (layers in x-z, in-plane)"] = dict(p_MPa=round(Rb / (DC_END * 1.6), 1), SF_vs_80=round(80 / (Rb / (DC_END * 1.6)), 1))
     S["rail journal (2.0) + U-slot journal (5.0) bearing"] = dict(p_MPa=round(Ra / (DC * 7.0), 1))
-    # ---- v37 LINE TIE: the line wraps the frame's tie bar (x 149.5..156, z -5.5..-1.0, front edges r 2) between the rails (|y| 11.15)
-    J7 = json.load(open(os.path.join(HERE, "out37", "parts.json"))); P7 = J7["P"]; TB = P7["TIE_BAR"]
-    T = 75.0; Ls = 2 * 11.15; bx_, bz_ = P7["X_TP"] - TB[0], TB[2] - TB[1]       # span between the rail faces, section (x deep, z tall)
-    Mb = T * Ls / 4                                                               # simply supported (the rails are stiffer: fixed ends halve it)
-    Sb = bz_ * bx_ ** 2 / 6; sb = Mb / Sb
-    S["tie bar bending at 75 N (span between the rails, simply supported; bending in the x-y layers)"] = dict(span_mm=round(Ls, 1), section_mm=[round(bx_, 1), round(bz_, 1)],
-        M_Nmm=round(Mb), S_mm3=round(Sb, 1), sigma_MPa=round(sb, 1), SF=round(ALLOW["PPA-CF"][0] / sb, 1), sigma_fixed_ends_MPa=round(sb / 2, 1))
-    tb = T / 2 / (bx_ * bz_)
-    S["tie bar end shear into each rail (in layers)"] = dict(tau_MPa=round(tb, 2), SF=round(ALLOW["PPA-CF"][0] * 0.55 / tb, 0), note="plus the boss (5.8..11.45) and the JST block under it: more area")
-    S["line bearing on the bar's rounded front (r 2, Ø1.2 line, two strands)"] = dict(p_MPa=round(T / 2 / (1.2 * 2.0), 1), note="each strand 37.5 N round r 2: p = T / (d r); compression in the layers, no edge (r 2, the top and bottom faces are flat)")
-    S["rails, tow path from the bar (two rails, 2.0 x 30 each above z -10)"] = dict(sigma_MPa=round(T / (2 * 2.0 * 30.0), 2), note="the rails carry it forward to the front block and the lobes")
-    S["tail cover (no tow): two M3 x 8 into inserts, 4 mm of thread each"] = dict(note="it only pushes on the launcher's pusher (compression on the flat face) and closes the slides")
+    # ---- v37 round 3 LINE SCREW: the line loops round a steel M3 x 30 across the tail bay (x, z from parts.json), carried by two PPA-CF
+    # bosses on the JST block 3.6 either side of the line, and by both rails / tail blocks
+    J7 = json.load(open(os.path.join(HERE, "out37", "parts.json"))); P7 = J7["P"]; LS7 = P7["LINE_SCREW"]
+    T = 75.0; d_root = 2.39; Zs = math.pi * d_root ** 3 / 32; As_ = 5.03; Sy88 = 640.0
+    Lb = 2 * LS7["bosses"][0]; Mb = T * Lb / 4; sb = Mb / Zs
+    S["line screw bending at 75 N between the bosses (M3 8.8, root Ø2.39)"] = dict(span_mm=round(Lb, 1), M_Nmm=round(Mb), sigma_MPa=round(sb), SF_yield=round(Sy88 / sb, 1))
+    Lr = 2 * 11.15; Mr = T * Lr / 4; sr = Mr / Zs
+    S["line screw bending if the bosses gave way (span between the rails)"] = dict(span_mm=round(Lr, 1), sigma_MPa=round(sr), SF_yield=round(Sy88 / sr, 2), note="the fallback: still under yield")
+    S["line screw shear (two sections)"] = dict(tau_MPa=round(T / 2 / As_, 1))
+    hb = LS7["z"] - P7["JST_BLK"][1] if "JST_BLK" in P7 else 4.05
+    Mbo = T / 2 * 4.05; Zbo = 3.0 * 6.0 ** 2 / 6
+    S["line screw boss bending (3 wide, 6 deep, load 4.05 over the JST block; ACROSS the layers)"] = dict(M_Nmm=round(Mbo), sigma_MPa=round(Mbo / Zbo, 1),
+        SF_vs_20_interlayer=round(20.0 / (Mbo / Zbo), 1), note="interlayer tension; if a boss cracks the screw still spans the rails (above)")
+    S["boss / rail bearing on the screw"] = dict(p_MPa=round(T / 2 / (3.0 * 3.0), 1))
+    S["the line on the screw (Ø1.2 Dyneema round Ø3 steel, two strands)"] = dict(p_MPa=round(T / 2 / (1.2 * 1.5), 1), bend_ratio_D_over_d=round(3.0 / 1.2, 1),
+        note="Dyneema keeps about half its strength at D/d 2.5: a 1.2 line (about 100 kg) still holds 50 kg against the 7.6 kg design pull; the tail cover's hole edges are rounded r 1.0")
+    S["rails, tow path from the screw (two rails, 2.0 x 30 each above z -10)"] = dict(sigma_MPa=round(T / (2 * 2.0 * 30.0), 2), note="the rails carry it forward to the front block and the lobes")
+    # ---- v37 round 3 DRILL DRIVE: two jammed M3 nuts drive the hex pocket (torque only); thrust goes hub -> shoulder, pull hub -> lock wire
+    Tm = 130.0; rf = 2.4; Fn = Tm / rf / 6; Ac = 3.18 * 0.3 * 2 * P7["NUT_T"]
+    S["drill drive: two jammed M3 nuts in the PLA hex pocket at the motor's stall (0.13 N m)"] = dict(force_per_flat_N=round(Fn, 1), bearing_MPa=round(Fn / Ac, 1),
+        float_each_way_mm=P7["NUT_FLOAT"], jam_torque_Nmm_typ=600, note="the jam (two spanners) holds about 600 N mm on the thread, five times the stall; the nuts never touch the pocket's ends (1.2 float each way, more than the hub's 0.2 + 0.33 travel and the motor's 0.4 off its post)")
+    S["tail cover (no tow): two M3 x 8 cap screws into inserts in the tail blocks"] = dict(note="it only pushes on the launcher's pusher (compression on the flat face), closes the slides and holds the JST headers in")
     # ---- leg N20 holder screw: holder + N20 about 13 g; landing 150 g on it (belly first), the screw takes it in tension
     mh = 0.013; Fl = mh * 9.81 * 150
     S["holder screw (M3 x 8 into an insert, 5 mm thread) at a 150 g landing"] = dict(load_N=round(Fl, 1), insert_pullout_N_typ=400, SF=round(400 / Fl, 0),
@@ -154,7 +164,7 @@ def main(res):
     # drill about 4 N along its axis (sim), so 100 N is SF 3 on the motor-limited pull (the coordinator's 50 N x 2)
     LW = P7.get("LOCK_WIRE", dict(d=1.0, r_centre=8.05, bushing_groove=[7.45, 10.05, 11.25], hub_groove=[8.65, 9.925, 11.375], hub_behind=1.225))
     F = 100.0; wrap = 300.0 / 360.0; d_w = LW["d"]; rb, rh = LW["bushing_groove"][0], LW["hub_groove"][0]
-    R_BORE7, R_HUB7, R_BUSH7 = 16.3 / 2, 18.7 / 2, 15.8 / 2
+    R_BORE7, R_HUB7, R_BUSH7 = P7["SLEEVE_BORE"] / 2, P7["HUB_D"] / 2, (P7["SLEEVE_BORE"] - P7["FIT"]["run"]) / 2     # round 3: bushing Ø15.9
     e_h = rb + d_w - R_BORE7                                   # the wire's reach into the hub groove, wire on the groove bottom (worst)
     e_b = R_BUSH7 - rb                                         # its depth in the bushing groove
     A_h = e_h * 2 * math.pi * (R_BORE7 + e_h / 2) * wrap
@@ -164,7 +174,10 @@ def main(res):
     A_bs = math.pi * rb ** 2 - (math.pi * 6.2 ** 2 - 2 * 0.5 * 6.2 ** 2 * (2 * math.acos(5.2 / 6.2) - math.sin(2 * math.acos(5.2 / 6.2))))
     S["drill lock wire (per drill), 100 N pull: hub groove flank bearing (PLA auger)"] = dict(engagement_mm=round(e_h, 2), area_mm2=round(A_h, 1), p_MPa=round(F / A_h, 1), SF_vs_50=round(50.0 / (F / A_h), 1))
     S["drill lock wire: hub ring behind the groove, shear (1.2 axial, across the layers' bonds)"] = dict(area_mm2=round(A_sh, 1), tau_MPa=round(F / A_sh, 2), SF_vs_15=round(15.0 / (F / A_sh), 1))
-    S["drill lock wire: hub wall over the groove (0.7), tension across the layers"] = dict(area_mm2=round(A_w, 1), sigma_MPa=round(F / A_w, 2), SF_vs_15=round(15.0 / (F / A_w), 1))
+    S["drill lock wire: hub wall over the groove (%.2f), tension across the layers" % (R_HUB7 - rh)] = dict(area_mm2=round(A_w, 1), sigma_MPa=round(F / A_w, 2), SF_vs_15=round(15.0 / (F / A_w), 1))
+    S["drill lock wire: a side load lands on the bushing first (round 3, review S4)"] = dict(hub_on_bushing_radial_play_mm=round(R_BORE7 - R_BUSH7, 3),
+        wire_channel_radial_play_both_sides_mm=round(rh - rb - d_w, 3), ok=bool(R_BORE7 - R_BUSH7 < rh - rb - d_w),
+        note="the hub touches the bushing before its groove can pinch the wire")
     S["drill lock wire: bushing groove flank bearing (PPA-CF arm)"] = dict(engagement_mm=round(e_b, 2), area_mm2=round(A_b, 1), p_MPa=round(F / A_b, 1), SF_vs_80=round(80.0 / (F / A_b), 1))
     S["drill lock wire: bushing section at the groove (round the motor's terminal space)"] = dict(area_mm2=round(A_bs, 1), sigma_MPa=round(F / A_bs, 2))
     S["drill lock wire: the wire (steel Ø1.0, sheared along its length)"] = dict(tau_MPa=round(F / (d_w * 2 * math.pi * LW["r_centre"] * wrap), 2))

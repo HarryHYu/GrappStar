@@ -1,13 +1,13 @@
 """KEDGE v37 PLA fit-test plate: the PPA-CF frame and its bolt-on parts, the PETG case and the TPU nose, all on one plate in PLA,
 to check sizes and fits (motors, cells, boards, covers sliding on, tail plate, nose) before the real materials.
 Same orientations as the real pack (pack_v37/*.stl). Not for flying: PLA is weaker and fits may differ slightly from PPA-CF.
-  python3 pack37_fit.py PACK [T|U]   (T: frame, case, nose; U: moving parts; the TPU cell clamps stay TPU)"""
+  python3 pack37_fit.py PACK [T|U]   (T: frame, case, nose; U: moving parts; the TPU cell clamps and leg plugs stay TPU)"""
 import sys, json, trimesh
 PK = sys.argv[1] if len(sys.argv) > 1 else "pack_v37"
 PLATES = {"T": ["frame", "tail_plate", "deck", "deck2", "leg_carrier", "cap_L", "cap_R", "cover_top", "cover_belly", "hatch", "nose"],
           # U: the moving parts (drill arms and augers, axle couplers, righting leg and its couplers and plugs)
           "U": ["drill_leg_L", "drill_leg_R", "drill_leg_L_auger", "drill_leg_R_auger", "coupler_L", "coupler_R", "righting_leg",
-                "leg_coupler_L", "leg_coupler_R", "leg_plug_L", "leg_plug_R"]}
+                "leg_coupler_L", "leg_coupler_R"]}                       # (round 3: the leg plugs are TPU, they stay TPU)
 PL = sys.argv[2] if len(sys.argv) > 2 else "T"
 NAMES = PLATES[PL]
 MS = {n: trimesh.load(f"{PK}/{n}.stl", force="mesh") for n in NAMES}

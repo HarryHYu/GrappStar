@@ -1,4 +1,4 @@
-"""KEDGE v37 flight check: flight35.py's model (strip aero, planar pitch and yaw; v37 line tied round the frame's tie bar, out of the tail cover at x 160,
+"""KEDGE v37 flight check: flight35.py's model (strip aero, planar pitch and yaw; v37 line looped round the frame's line screw (round 3), out of the tail cover at x 160,
 z -3.25 between its two holes) on the folded out37 geometry (100 % infill masses), at the D51 launch from base (base/out/system/system.json checks.separation: v0 9.422 m/s,
 tip-off 11.9 deg let in over 0.15 s, 34 deg rail), line drag 1.5 N (expected payout drag) and 0.25 N (worst case, the lowest).
 Disturbances: flight35's (5 deg + 1 rad/s, cradle tip-off 0.4 rad/s) plus the base tip-off as an attitude (+-11.9 deg), as a rate

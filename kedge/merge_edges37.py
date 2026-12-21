@@ -3,7 +3,7 @@ chamfer list edges_fix37.json (a union over the runs, so the edges fixed last ti
 import sys, json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); FX = os.path.join(HERE, "edges_fix37.json")
 OUT = sys.argv[1]; only = sys.argv[2].split(",") if len(sys.argv) > 2 else None
-SKIP = ("drill_leg_L_auger", "drill_leg_R_auger")            # the thread crests and the points are sharp on purpose
+SKIP = ("drill_leg_L_auger", "drill_leg_R_auger", "leg_plug_L", "leg_plug_R")   # the thread crests and points are sharp on purpose; the TPU plugs: chamfers made knives there
 new = json.load(open(os.path.join(OUT, "edges37_exposed.json")))["parts"]
 fx = json.load(open(FX)) if os.path.exists(FX) else dict(what="kedge_v37.py chamfers 0.6 the CAD edges on these segments (part frame); built by merge_edges37.py", parts={})
 for n, segs in new.items():

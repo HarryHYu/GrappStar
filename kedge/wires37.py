@@ -3,14 +3,15 @@
 Passages (frame build): deck 2's edges (|y| 6.4..8.0 beside the drivers and the XIAO, z 8.9..13) for the logic harness; three wire
 windows in deck 2 (|y| 8.7, inside the ledges) and three slot pairs in deck 1 to go between the decks; the RIGHT corridor beside the
 cells (|y| 9.4..11.1, z -9..-2, through both bulkheads' wire windows) for the power run to the tail sockets (the BMS fills the left
-corridor along cell 1); the drill leads out of the two tight holes in the rails at x 59.5, z 12. Length rule as v29 / v35: Manhattan
+corridor along cell 1); the drill leads out of the two rail lead slots at x 60.6..63.2, z 14..15.4 (round 3). Length rule as v29 / v35: Manhattan
 length x 1.15 + 30 mm, rounded up to 5 mm.
 v36 change: the CAPACITOR moves to the XIAO side of the Schottky (between the diode's cathode / the XIAO 5V pad and XIAO GND), wires 47-48.
-v37 changes: the JST headers sit in press pockets on the bay floor (x 150.25.., below the line's tie bar), the capacitor in a cup at
+v37 changes: the JST headers sit in press pockets on the bay floor (x 150.25.., below the line screw's bosses), the capacitor in a cup at
 x 143.5; the BMS 3.4 mm aft; the leg N20 leads leave the back of the holder's slot and the deploy N20 leads go forward under its
 cradle's front wall, both up the lead passage behind the holder (|y| < 1.5) and across into the right channel (|y| 9.0..11.15,
-above the belly hooks: in v36 these leads crossed the belly cover's hook path); the drill leads get a 40 mm service loop each (the
-pods come off without cutting)."""
+above the belly hooks: in v36 these leads crossed the belly cover's hook path). Round 3: the drill leads run forward on deck 2, back
+aft beside the boards (the SERVICE LOOP, about 35 mm, inside the bay: a pod comes off without cutting) and forward again, up past the
+lid's notch and out of the rail's lead slot, then over the arm's shoulder into its lead hole and down to the motor's terminals."""
 import json, math, csv, sys, os
 import numpy as np
 OUT, PK = sys.argv[1], sys.argv[2]; os.makedirs(PK, exist_ok=True)
@@ -25,7 +26,9 @@ X = {k: np.array(v, float) for k, v in dict(
     d2f_L=(67.0, 8.7, 8.3), d2f_R=(67.0, -8.7, 8.3), d2m_R=(103.0, -8.7, 8.3), d2r_L=(129.0, 8.7, 8.3), d2r_R=(129.0, -8.7, 8.3),
     edge_fL=(60.0, 7.2, 10.5), edge_fR=(60.0, -7.2, 10.5), over_bh_L=(57.5, 8.5, 4.0), over_bh_R=(57.5, -8.5, 4.0),
     chan_R=(41.0, -10.0, -6.0), pass_x=(41.0, 0.0, -10.5), pass_dn=(41.0, 0.0, -17.0), deploy_tabs=(50.0, 0, -17.5), carrier_slot=(37.0, 0.0, -14.6), leg_tabs=(33.0, 0, -12.5),
-    side_fb_R=(40.0, -10.0, -8.0), hole_L=(59.5, 12.15, 12.0), hole_R=(59.5, -12.15, 12.0), flank_L=(59.5, 16.0, 12.0), flank_R=(59.5, -16.0, 12.0)).items()}
+    side_fb_R=(40.0, -10.0, -8.0), run_L=(84.2, 7.65, 9.75), run_R=(84.2, -7.65, 9.75), loopa_L=(100.0, 9.85, 11.3), loopa_R=(100.0, -9.85, 11.3),
+    loopb_L=(63.6, 9.85, 12.45), loopb_R=(63.6, -9.85, 12.45), slot_L=(61.9, 12.1, 14.7), slot_R=(61.9, -12.1, 14.7),
+    armx_L=(56.2, 18.0, 17.5), armx_R=(56.2, -18.0, 17.5), term_L=(60.5, 19.5, 10.7), term_R=(60.5, -19.5, 10.7)).items()}
 def L(names, extra=0):
     pts = [X[n] for n in names]; d = sum(np.abs(pts[i + 1] - pts[i]).sum() for i in range(len(pts) - 1))
     return int(math.ceil((d * 1.15 + 30 + extra) / 5.0) * 5)
@@ -71,11 +74,11 @@ w("DRV#1 AOUT1", "Deploy N20 + (red)", "red", "26 AWG", ["drv1"] + LOG_F + ["cha
 w("DRV#1 AOUT2", "Deploy N20 - (black)", "black", "26 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "pass_dn", "deploy_tabs"], "")
 w("DRV#1 BOUT1", "Leg N20 + (red)", "red", "26 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack)", extra=40)
 w("DRV#1 BOUT2", "Leg N20 - (black)", "black", "26 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "", extra=40)
-pod = 12 + 25 + 40                          # v37: + a 40 mm service loop in each pod (the pod comes off without cutting)
-w("DRV#2 AOUT1", "Drill motor RIGHT + (red)", "red", "26 AWG", ["drv2", "edge_fR", "hole_R", "flank_R"], "deck 2's right edge forward, out the right tight hole (x 59.5, z 12), 25 mm loop into the pod neck (silicone wire)", extra=pod)
-w("DRV#2 AOUT2", "Drill motor RIGHT - (black)", "black", "26 AWG", ["drv2", "edge_fR", "hole_R", "flank_R"], "", extra=pod)
-w("DRV#2 AOUT1 (same pad as the RIGHT red)", "Drill motor LEFT - (black)  SWAPPED", "black", "26 AWG", ["drv2", "edge_fL", "hole_L", "flank_L"], "reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)", extra=pod)
-w("DRV#2 AOUT2 (same pad as the RIGHT black)", "Drill motor LEFT + (red)  SWAPPED", "red", "26 AWG", ["drv2", "edge_fL", "hole_L", "flank_L"], "", extra=pod)
+pod = 5                                     # round 3: the service loop is in the route (run_ -> loopa_ -> loopb_); 5 mm of slack outside
+w("DRV#2 AOUT1", "Drill motor RIGHT + (red)", "red", "26 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.6..63.2, z 14..15.4), into the arm's lead hole on the shoulder's top (silicone wire)", extra=pod)
+w("DRV#2 AOUT2", "Drill motor RIGHT - (black)", "black", "26 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "", extra=pod)
+w("DRV#2 AOUT1 (same pad as the RIGHT red)", "Drill motor LEFT - (black)  SWAPPED", "black", "26 AWG", ["drv2", "run_L", "loopa_L", "loopb_L", "slot_L", "armx_L", "term_L"], "reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)", extra=pod)
+w("DRV#2 AOUT2 (same pad as the RIGHT black)", "Drill motor LEFT + (red)  SWAPPED", "red", "26 AWG", ["drv2", "run_L", "loopa_L", "loopb_L", "slot_L", "armx_L", "term_L"], "", extra=pod)
 w("Capacitor + (long leg, 470 to 1000 uF)", "XIAO 5V (the Schottky's cathode side)", "orange", "24 AWG", ["cap", "d1t_R", "xiao_5v"], "v36: on the XIAO side of the Schottky, so it holds the XIAO up through a cell-contact bounce; the can stands in the tail bay")
 w("Capacitor - (striped leg)", "XIAO GND", "black", "24 AWG", ["cap", "d1t_R", "xiao_5v"], "")
 assert len(W) == 48, len(W)

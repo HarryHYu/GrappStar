@@ -1,5 +1,6 @@
 """KEDGE v37 sharp-edge scan (Harry 20 Dec: nothing sharp to cut hands or snag): python3 edges37.py OUT [ANGLE]
-Every printed part's mesh edges whose two faces turn more than ANGLE (60 deg: 45 deg chamfers, the 129 deg cover edges and
+Every printed part's mesh edges whose two faces turn more than ANGLE (judged over 0.3 mm: the area-weighted normals of the faces
+within 0.3 mm on each side, so the 0.02 mm facet steps a mesh boolean leaves along a chamfer do not count) (60 deg: 45 deg chamfers, the 129 deg cover edges and
 r >= 0.8 fillets pass; a tessellated r 0.8 round turns about 9 deg a facet) are SHARP. A sharp edge is EXPOSED when it can be
 touched from outside the folded dart: the point 0.4 mm out along the outward bisector of its two faces lies in air that a 4 mm
 ball reaches from outside (the whole folded assembly voxelised at 0.25 mm, line included; the air opened by the ball and flood-filled
@@ -86,12 +87,28 @@ def outside(p):
     ok = (ijk >= 0).all(1) & (ijk < np.array([nx, ny, nz])).all(1)
     r = np.ones(len(p), bool); r[ok] = OUTSIDE[ijk[ok, 2], ijk[ok, 1], ijk[ok, 0]]
     return r
-res = {}
+res = {}; EXPOSED = {}                                          # exposed sharp segments per part, in the part's own frame (edges_fix37.json)
 for n, p in PP.items():
     if not p["printable"]: continue
     m = MW[n]
     ang = m.face_adjacency_angles; conv = m.face_adjacency_convex
     sharp = (ang > math.radians(ANGLE)) & conv
+    if sharp.any():                                                     # judged over 0.3 mm: the faces' area-weighted normals on each side
+        from scipy.spatial import cKDTree                               # (a mesh boolean leaves 0.02 mm facet steps along a chamfer: a printer
+        si = np.flatnonzero(sharp); fa = m.face_adjacency[si]           # cannot make them and a finger cannot feel them; a real corner keeps its angle)
+        ev_ = m.face_adjacency_edges[si]; md = (m.vertices[ev_[:, 0]] + m.vertices[ev_[:, 1]]) / 2
+        FT = cKDTree(m.triangles_center); FN = m.face_normals; FA = m.area_faces
+        keep = np.ones(len(si), bool)
+        for k_, (f1, f2) in enumerate(fa):
+            near = FT.query_ball_point(md[k_], 0.3)
+            if len(near) <= 2: continue
+            nn = FN[near]; aa = FA[near]
+            g1 = np.einsum("ij,j->i", nn, FN[f1]) >= np.einsum("ij,j->i", nn, FN[f2])
+            N1 = (nn[g1] * aa[g1, None]).sum(0); N2 = (nn[~g1] * aa[~g1, None]).sum(0)
+            if np.linalg.norm(N1) < 1e-9 or np.linalg.norm(N2) < 1e-9: continue
+            c_ = float(np.dot(N1, N2) / np.linalg.norm(N1) / np.linalg.norm(N2))
+            keep[k_] = math.degrees(math.acos(max(-1.0, min(1.0, c_)))) > ANGLE
+        sharp[si[~keep]] = False
     if not sharp.any():
         res[n] = dict(exposed_mm=0.0, knife_mm=0.0, joint_line_mm=0.0, bed_mm=0.0, clusters=[], knife_clusters=[]); print("%-20s none" % n); continue
     adj = m.face_adjacency[sharp]; ev = m.face_adjacency_edges[sharp]; a = m.vertices[ev[:, 0]]; b = m.vertices[ev[:, 1]]
@@ -104,6 +121,10 @@ for n, p in PP.items():
     fr = np.ones(len(mid)); fr[touch] = solid_frac(mid[touch])
     exposed = touch & (fr < FRAC_MAX)                                     # a corner of the dart's outer shape
     joint_mm = float(L[touch & ~exposed].sum())                           # sharp on its part, flush with the next part (joint lines)
+    if exposed.any():
+        Ti = np.linalg.inv(T_world(n))
+        loc = lambda q: (np.c_[q, np.ones(len(q))] @ Ti.T)[:, :3]
+        EXPOSED[n] = np.round(np.stack([loc(a[exposed]), loc(b[exposed])], 1), 4).tolist()
     pts = mid[exposed]; ln = L[exposed]; an = ang[sharp][exposed]
     cl = []
     if len(pts):
@@ -125,3 +146,5 @@ for n, p in PP.items():
                   clusters=cl[:30], knife_clusters=kcl)
     print("%-20s exposed sharp %7.1f mm, knife %6.1f  (flush joint lines %6.1f, bed %6.1f)  top: %s" % (n, ln.sum(), ln[kn].sum(), joint_mm, L[on_bed].sum(), [(c["mm"], c["at"], c["max_turn_deg"]) for c in cl[:5]]), flush=True)
 json.dump(dict(angle_deg=ANGLE, pitch_mm=PITCH, rule=__doc__.split("\n")[1], parts=res), open(f"{OUT}/edges37.json", "w"), indent=1)
+json.dump(dict(what="exposed sharp edge segments [[a, b], ...] per part in the part's own frame (kedge_v37.py chamfers the CAD edges on them, EDGES_FIX)",
+               parts=EXPOSED), open(f"{OUT}/edges37_exposed.json", "w"))

@@ -55,11 +55,13 @@ cr = [["Row", "What to try", "Versions (1 / 2 / 3)", "Good fit", "Now set"],
       ["C insert", "heat-set an M3 x 4 x 5 insert in each hole (iron 290 to 300 °C for PPA-CF; ~220 °C for this PLA test)", "Ø3.9 / 4.0 / 4.1", "goes in straight, does not turn when an M3 screw is tightened", "Ø%.1f" % P.get("INS_D", 4.0)],
       ["D pocket", "12 x 10 plug in the three pockets (the leg motor holder in its well); a drill motor in the three D tubes", "+0.2 / +0.3 / +0.4 a side; tubes +0.10 / 0.15 / 0.25", "plug drops in with no rattle; motor slides in by hand, no play", "+%.2f" % FIT.get("pocket", 0.3)],
       ["E slide", "the 1.2 strip in the three tray channels; the hook under the three lips (the covers)", "gap 1.4 / 1.6 / 1.8; hook +0.2 / 0.3 / 0.4", "slides the full length with a light push, no rattle", "+%.2f" % FIT.get("slide", 0.3)],
-      ["F snap", "push each TPU ring over the PLA ring with the same number of notches", "bead 0.30 / 0.45 / 0.60", "clicks in, holds when you pull by hand, comes off with a firm pull", "%.2f" % FIT.get("snap", 0.45)]]
+      ["F snap", "push each TPU ring over the PLA ring with the same number of notches", "bead 0.30 / 0.45 / 0.60", "clicks in, holds when you pull by hand, comes off with a firm pull", "%.2f" % FIT.get("snap", 0.45)],
+      ["G wire", "drill lock wire: each hub ring on the stub with the same notches, a straightened paperclip pushed in through the ring's hole, tail bent into the hole", "play 0.10 / 0.20 a side", "goes round the groove, ring spins freely, does not come off when you pull hard", "%.2f" % FIT.get("wire", 0.10)]]
 E += [tbl(cr, [14, 62, 33, 38, 16], 7.4)]
 E += [p("1. Print (after the coupon is done and the fit table is set)", H2),
       p("Plate B first: its small parts check your PPA-CF settings before the long frame print. Dry the PPA-CF (it takes up water) and use a hardened nozzle. "
-        "Every part at 100 % infill, all materials. Hours are estimates; the slicer decides.")]
+        "Every part at 100 % infill, all materials. Hours are estimates; the slicer decides. Print from the 3MF / STL files: they carry the "
+        "0.6 chamfers on every outer edge; the STEP files are the CAD solids without those chamfers.")]
 rows = [["Plate", "Material", "Parts", "Grams", "Hours (est.)"]]
 order = ["0_PLA_fit_coupon", "0b_TPU_fit_coupon_rings", "B_PPA-CF_parts", "A_PPA-CF_frame", "C_PETG_case", "D_TPU_nose_clamps", "E_PLA_augers_leg"]
 for k in order:
@@ -100,6 +102,7 @@ bought = [["Part", "Qty", "Note"],
           ["OTOTEC 2S stick BMS, 18350 cells", "1, 2", "BMS stands on edge in the left corridor beside cell 1"],
           ["N20 worm gearmotor (deploy, righting leg)", "2", "deploy N20 stubs NOT trimmed; leg N20 stubs trimmed to 10.8 each side"],
           ["Drill gearmotor (threaded M3 shaft) and M3 nut", "2 + 2", "nut pressed into the auger's hex pocket"],
+          ["Paperclips (Ø1.0 steel wire), straightened", "2 (+1 for the coupon)", "the drill lock wires, about 50 mm each"],
           ["M3 x 4 x 5 brass heat-set inserts", "5", "see the screw table below"],
           ["M3 x 8 cap screws / M3 x 8 countersunk", "3 / 2", "see the screw table below"],
           ["Battery spring, contact plate, BM strip", "1 each", "they drop into U rims on the bulkheads (no glue)"],
@@ -135,7 +138,7 @@ E += steps(["Battery contacts: solder their leads first (wires 1 to 3). Drop the
             "Belly cover: slide it on from the tail until it stops at the nose. Top cover: slide it on from the tail; its front end sits on the lid's rear tabs.",
             "The line: thread it in through the tail cover's UPPER hole from behind, over the frame's tie bar, round its rounded front, back under it and out of the LOWER hole. Put the tail cover on (its pockets take the two decks' tail tongues), two M3 x 8 countersunk screws. Tie the two ends to each other behind the cover (the knot sits in the launcher pusher's Ø14 hole). The pull goes into the frame's bar; the cover only guides the line.",
             "Righting leg: lay its cheeks in the side pockets of the front block (blade in the top cover's groove), push each Ø6 leg coupler in from outside through the plug hole, through the cheek, onto the stub (D flats lined up: press fits, no glue), then press a leg plug into each hole, flat top up. To take a plug out later: thread an M3 screw into its small hole and pull.",
-            "Pods: drill motor into each arm's tube (can flats keyed, back end on the small post), M3 nut in the auger's hex pocket, screw the auger on until its base touches the shoulder, back off a quarter turn. Pull the auger by hand: if the motor slides out of the tube, wrap one turn of tape round the motor can before it goes in. Slide the arm head onto the coupler (D flat) with the pod folded along the flank. Cap on: its two bosses into the lobe's pockets, one M3 x 8 cap screw into the insert.",
+            "Pods: drill motor into each arm's tube (can flats keyed, back end on the small post), M3 nut in the auger's hex pocket, screw the auger on until its base touches the shoulder, back off a quarter turn. LOCK WIRE (keeps the auger on the arm when it bites and pulls): straighten a paperclip (Ø1.0; or 1 mm steel wire), push it into the small hole near the auger's base and on round the groove inside until it stops (about three quarters of a turn, 40 mm). Cut it 3 mm outside the hole and bend that end down into the hole's mouth: nothing may stick out past the auger. Spin the auger by hand: it turns freely. Pull it hard: it moves 0.3 mm and stops. To take it off: lift the bent end with a knife tip and pull the wire out with pliers. Slide the arm head onto the coupler (D flat) with the pod folded along the flank. Cap on: its two bosses into the lobe's pockets, one M3 x 8 cap screw into the insert.",
             "Nose: camera in its pocket if fitted, then push the TPU nose straight onto the frame's seat until its bead clicks into the groove. To take it off: pull it straight off by hand. The real nose is open at the top over its last 5 mm (the leg's flute), so it grips less than the coupon's full ring: if it pulls off easily, ask for the next tighter snap."])
 E += [img(OUT + "/review/r07_exploded.png", 120), PageBreak()]
 E += [p("5. Wiring rules (read before you solder)", H2)]

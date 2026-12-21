@@ -149,6 +149,27 @@ def main(res):
     S["frame deploy cradle at landing (can couple on the tube walls)"] = dict(p_MPa=round(2500.0 / 12.0 / (10.0 * 12.0), 2))
     S["leg couplers at landing (1.8 N m, two Ø6 with the D flat at 2.23)"] = dict(tau_MPa=round(16 * 900.0 / (math.pi * 6.0 ** 3 * 0.88), 1), note="open item: bench test B2 decides the worms anyway")
     R["stresses_75N_and_landing"] = S
+    # v37 round 2: the drill auger's lock wire (per drill). Design pull 100 N: the auger's thread can pull at most about
+    # F = 2 pi T eta / p = 2 pi x 0.13 N m x 0.5 / 0.012 m = 34 N at the drill motor's stall (about 1.3 kg cm at 8 V), the tow loads a
+    # drill about 4 N along its axis (sim), so 100 N is SF 3 on the motor-limited pull (the coordinator's 50 N x 2)
+    LW = P7.get("LOCK_WIRE", dict(d=1.0, r_centre=8.05, bushing_groove=[7.45, 10.05, 11.25], hub_groove=[8.65, 9.925, 11.375], hub_behind=1.225))
+    F = 100.0; wrap = 300.0 / 360.0; d_w = LW["d"]; rb, rh = LW["bushing_groove"][0], LW["hub_groove"][0]
+    R_BORE7, R_HUB7, R_BUSH7 = 16.3 / 2, 18.7 / 2, 15.8 / 2
+    e_h = rb + d_w - R_BORE7                                   # the wire's reach into the hub groove, wire on the groove bottom (worst)
+    e_b = R_BUSH7 - rb                                         # its depth in the bushing groove
+    A_h = e_h * 2 * math.pi * (R_BORE7 + e_h / 2) * wrap
+    A_sh = 2 * math.pi * rh * LW["hub_behind"] * wrap
+    A_w = math.pi * (R_HUB7 ** 2 - rh ** 2)
+    A_b = e_b * 2 * math.pi * (rb + e_b / 2) * wrap
+    A_bs = math.pi * rb ** 2 - (math.pi * 6.2 ** 2 - 2 * 0.5 * 6.2 ** 2 * (2 * math.acos(5.2 / 6.2) - math.sin(2 * math.acos(5.2 / 6.2))))
+    S["drill lock wire (per drill), 100 N pull: hub groove flank bearing (PLA auger)"] = dict(engagement_mm=round(e_h, 2), area_mm2=round(A_h, 1), p_MPa=round(F / A_h, 1), SF_vs_50=round(50.0 / (F / A_h), 1))
+    S["drill lock wire: hub ring behind the groove, shear (1.2 axial, across the layers' bonds)"] = dict(area_mm2=round(A_sh, 1), tau_MPa=round(F / A_sh, 2), SF_vs_15=round(15.0 / (F / A_sh), 1))
+    S["drill lock wire: hub wall over the groove (0.7), tension across the layers"] = dict(area_mm2=round(A_w, 1), sigma_MPa=round(F / A_w, 2), SF_vs_15=round(15.0 / (F / A_w), 1))
+    S["drill lock wire: bushing groove flank bearing (PPA-CF arm)"] = dict(engagement_mm=round(e_b, 2), area_mm2=round(A_b, 1), p_MPa=round(F / A_b, 1), SF_vs_80=round(80.0 / (F / A_b), 1))
+    S["drill lock wire: bushing section at the groove (round the motor's terminal space)"] = dict(area_mm2=round(A_bs, 1), sigma_MPa=round(F / A_bs, 2))
+    S["drill lock wire: the wire (steel Ø1.0, sheared along its length)"] = dict(tau_MPa=round(F / (d_w * 2 * math.pi * LW["r_centre"] * wrap), 2))
+    S["drill lock wire: friction torque at the full 100 N (steel on PPA-CF, mu 0.2)"] = dict(T_Nm=round(0.2 * F * LW["r_centre"] / 1000.0, 3),
+        at_34N_Nm=round(0.2 * 34.0 * LW["r_centre"] / 1000.0, 3), note="only while the auger pulls; like the push on the shoulder face; the gearbox carries none of it")
     os.makedirs(res, exist_ok=True); json.dump(R, open(os.path.join(res, "calc37.json"), "w"), indent=1)
     return R
 

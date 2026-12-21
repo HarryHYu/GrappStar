@@ -168,6 +168,12 @@ box, lid tongues 2.05 x 1.6 printed flat. Decks: deck 2 on 1.2 ledges under 1.2 
 over 6 mm), deck 1 under rail lips with its front tongue in the bulkhead slot; both decks' tail tongues sit in pockets in the tail
 cover. Cells: two TPU clamps (cell_pad_1/2, blade 1.8 x 20, about 7 N each) in seats on the rails under deck 1. Nose: a TPU bead
 snaps into a 0.45 groove round the frame's seat at x 18.9. Drill motors: a Ø2 post on the arm's end wall takes out the 1.2 back play.
+DRILL LOCK WIRE (round 2, 21 Dec): the auger can no longer walk off its arm when the point bites and the screw pulls. A Ø1.0 steel wire (a
+straightened paperclip) runs about 300 deg round a ring channel: a 0.45 groove round the arm's bushing (x 10.05 to 11.25 from the pivot,
+round the motor's terminal space) and a 0.5 groove in the hub's bore (x 9.925 to 11.375, 1.225 of hub behind it, 0.7 of wall over it), fed in
+through a tangential Ø1.2 teardrop chord hole in the hub; tail bent into the hole's mouth (inside Ø18.7). The pull goes hub -> wire ->
+arm, never through the gearbox; the hub turns freely; out with pliers. 100 N design pull (the screw can pull about 34 N at stall): hub
+flank 7.7 MPa (SF 6.5), hub wall 2.5 MPa (SF 5.9 across layers), bushing flank 5.5 MPa; holds about 500 N. FIT wire 0.10; coupon row G.
 LINE: tied round a 6.5 x 4.5 frame tie bar (x 149.5 to 156, z -5.5 to -1.0, front r 2) through two Ø2.6 holes in the tail cover
 (y 1.5, z -0.4 and -6.1), knot behind the cover in the pusher hole; tail cover = plain 4 mm plate, two M3 x 8 countersunk at y +-9,
 z -3.4. Tow line z -3.25, y 1.5.
@@ -178,9 +184,13 @@ pockets on the tail bay floor (1.2 to the hook channels).
 FOUND AND FIXED (also in v36): the far-rest flute cut the frame's nose seat open at the top (x 15 to 20), so the nose's inside round the
 camera was open to the outside with the leg folded: the seat is now solid under the flute.
 THIN SPOTS: keel 1.2, holder walls 1.2, leg plug Ø6.4 D disc (flat at z 16.78, 1.2), horn band 5.35; the new wall check (walls37.py,
-ball opening D 1.2) and sharp-edge scan (edges37.py: corners of the folded dart's outer shape, joint lines excluded) drove the rest.
-KNOWN GAP (for v38): nothing positively holds a drill unit (motor + auger) against being pulled OUT along its axis; can friction only.
-Run sheet: pull test on each auger, a turn of tape round the can if it slides. A keeper needs a re-laid pod.
+ball opening D 1.2) and sharp-edge scan (edges37.py: corners of the folded dart's outer shape a 4 mm ball touches, joint lines excluded,
+judged over 0.3 mm) drove the rest.
+OUTER EDGES (round 2): every edge the scan lists (edges_fix37.json, merged from scans by merge_edges37.py) gets a 0.6 x 45 deg chamfer (0.4
+or 0.25 where a side face is narrower), run on to the next corner, CUT INTO THE PRINT MESH by edgefix37.py with exact mesh booleans: the
+kernel's own chamfer failed on most of them (faceted surfaces: tail cover 6 of 99, top cover 4 of 44). STL / 3MF / npz have them, the STEP
+files are the CAD solids without them (stepcheck37 allows for it). Exposed sharp edge length before -> after: frame 455 -> 160 mm, tail
+cover 134 -> 68, top cover 66 -> 20, lid 35 -> 5, arms 55 -> 13 each, leg 30 -> 39, nose 50 -> 50 (TPU); all parts 879 -> 371.
 Results (out37, 20 Dec): check37 CLEAN at 1 deg (static, pods and leg, hard stops deploy +2.5 deg 40.6 mm3 / fold -3 deg 9.2 / leg rest
 +2 deg 98.1 / leg fold -2 deg 598, every assembly slide incl. the cell clamps, couplers and plugs, stop-spring zone, cradle belly rule);
 mass 252.5 g at 100 % (printed 119.5: PPA-CF 75.7, PETG 15.8, TPU 5.7, PLA 22.3), CG folded x 82.6, z +1.0; walls: every PPA-CF part
@@ -190,11 +200,14 @@ OK (3.57); launcher_fit (D51, DART_DX -8) FITS, no dart overlap, the v36 rope / 
 case, worst AoA 18.9 / 30.1 deg at 1.5 / 0.25 N line drag, range at 34 deg 5.2 / 8.0 m; righting/tow sim: loam 80/80, sand 20/20, poses
 30/30, paths 40/40, deploy worm 0.00 N m. Pack: pack_v37 (fit coupon plates 0 and 0b first, then A to E: 119.4 g, about 10.3 h; PLA
 fit-test plates T and U), KEDGE_v37_run_sheet.pdf (coupon step 0, screws and inserts table); dist_v37; viewer data pub37.
-Open: the drill unit pull-out (above), the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has
-no screwed hold-down.
+Round 2 results (out37, 21 Dec): check37 CLEAN at 1 deg (incl. the lock wires), stops deploy +2.5 deg 38.0 mm3 / fold -3 deg 9.2, every slide;
+belly steps all backward (the belly cover's lead-in is 0.8 under the nose's chamfered rim); mass 252.5 g, CG folded x 82.6, z +1.0;
+ALL STEP VALID; walls: PPA-CF parts 0 except the frame 1.9 mm3 (slivers <= 0.34) and the arms 0.02; augers 4.2 (the wire groove and hole).
+Open: the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has no screwed hold-down, the remaining
+outer corners (V37_PROGRESS.md lists them), the wire hole's two mouths on each auger are 30 deg feathers (PLA).
 Tools: kedge_v37.py, check37.py, calc37.py, mass37.py, flight37.py, steps37.py, walls37.py, edges37.py, wires37.py, wireroom37.py,
 coupon37.py, pack37.py, pack37_fit.py (PLA fit plates T, U), stepcheck37.py, audit37.py, runsheet37.py, review37.js + views37.json,
-run_all37.sh, make_dist37.sh, sim_righting/v37_check/run37_shared.mjs + summarize37.py.
+run_all37.sh, make_dist37.sh, edgefix37.py + merge_edges37.py + edges_fix37.json, sim_righting/v37_check/run37_shared.mjs + summarize37.py.
 
 v36 (15 to 17 Dec 2026, dart-v1) = a new BUILD for the v35 layout (pods hinged at the front, pivot x 50, z 9.5, tips raked back; Harry:
 keep the layout, the tow goes into the stops and the axle, never into the deploy N20). Running handover: kedge/V36_PROGRESS.md; base side:

@@ -26,9 +26,9 @@
    ],
    "est_hours": 3.49,
    "bed_contact_mm2": 456.0,
-   "overhang_mm2": 3496.0,
-   "plate_reachable_mm2": 2011.0,
-   "inside_bridges_mm2": 1454.0,
+   "overhang_mm2": 3473.0,
+   "plate_reachable_mm2": 2010.0,
+   "inside_bridges_mm2": 1432.0,
    "inside_unsupported_mm2": 31.0,
    "inside_unsupported_at": [
     [
@@ -42,7 +42,7 @@
      35.2
     ]
    ],
-   "supports": "tree supports, BUILD PLATE ONLY, under 2011 mm2; inside: 1454 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside",
+   "supports": "tree supports, BUILD PLATE ONLY, under 2010 mm2; inside: 1432 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside",
    "orient": "belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces",
    "brim_mm": 8
   },
@@ -287,36 +287,36 @@
    "brim_mm": 0
   },
   "righting_leg": {
-   "material": "PLA",
-   "grams": 4.9,
-   "volume_cm3": 3.95,
+   "material": "PPA-CF",
+   "grams": 4.8,
+   "volume_cm3": 3.96,
    "size_mm": [
     130.5,
     36.4,
     12.1
    ],
-   "est_hours": 0.2,
+   "est_hours": 0.38,
    "bed_contact_mm2": 220.0,
-   "overhang_mm2": 284.0,
+   "overhang_mm2": 288.0,
    "plate_reachable_mm2": 268.0,
-   "inside_bridges_mm2": 16.0,
+   "inside_bridges_mm2": 20.0,
    "inside_unsupported_mm2": 0.0,
    "inside_unsupported_at": [],
-   "supports": "tree supports, BUILD PLATE ONLY, under 268 mm2; inside: 16 mm2 of short bridges and ledges the printer spans",
-   "orient": "upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch",
+   "supports": "tree supports, BUILD PLATE ONLY, under 268 mm2; inside: 20 mm2 of short bridges and ledges the printer spans",
+   "orient": "upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch only (2 mm thick there: snap the supports off sideways, not up)",
    "brim_mm": 5
   },
   "leg_coupler_L": {
    "material": "PPA-CF",
    "grams": 0.1,
-   "volume_cm3": 0.13,
+   "volume_cm3": 0.12,
    "size_mm": [
-    6.0,
+    5.6,
     6.4,
     5.3
    ],
    "est_hours": 0.04,
-   "bed_contact_mm2": 24.0,
+   "bed_contact_mm2": 21.0,
    "overhang_mm2": 14.0,
    "plate_reachable_mm2": 0.0,
    "inside_bridges_mm2": 14.0,
@@ -329,14 +329,14 @@
   "leg_coupler_R": {
    "material": "PPA-CF",
    "grams": 0.1,
-   "volume_cm3": 0.13,
+   "volume_cm3": 0.12,
    "size_mm": [
-    6.0,
+    5.6,
     6.4,
     5.3
    ],
    "est_hours": 0.04,
-   "bed_contact_mm2": 24.0,
+   "bed_contact_mm2": 21.0,
    "overhang_mm2": 14.0,
    "plate_reachable_mm2": 0.0,
    "inside_bridges_mm2": 14.0,
@@ -530,13 +530,14 @@
   }
  },
  "plates": {
-  "A_PPA-CF_frame": {
+  "A_PPA-CF_frame_leg": {
    "material": "PPA-CF",
    "parts": [
-    "frame"
+    "frame",
+    "righting_leg"
    ],
-   "grams": 49.2,
-   "est_hours": 3.5,
+   "grams": 54.0,
+   "est_hours": 3.9,
    "infill": "100 %"
   },
   "B_PPA-CF_parts": {
@@ -583,15 +584,14 @@
    "est_hours": 1.0,
    "infill": "100 %"
   },
-  "E_PLA_augers_leg": {
+  "E_PLA_augers": {
    "material": "PLA",
    "parts": [
     "drill_leg_L_auger",
-    "drill_leg_R_auger",
-    "righting_leg"
+    "drill_leg_R_auger"
    ],
-   "grams": 21.9,
-   "est_hours": 1.7,
+   "grams": 17.0,
+   "est_hours": 1.5,
    "infill": "100 %"
   },
   "0_PLA_fit_coupon": {
@@ -623,10 +623,11 @@
     "coupon_pin_D6",
     "coupon_pin_D9",
     "coupon_plug_12x10",
-    "coupon_strip_1p2"
+    "coupon_strip_1p2",
+    "coupon_wall_K_lead_grip"
    ],
-   "grams": 59.4,
-   "est_hours": 1.81,
+   "grams": 60.0,
+   "est_hours": 1.83,
    "infill": "100 %",
    "note": "print this FIRST: the fit coupon"
   },
@@ -647,8 +648,8 @@
   }
  },
  "totals": {
-  "grams": 121.4,
-  "est_hours": 10.5,
-  "coupon_grams": 63.0
+  "grams": 121.3,
+  "est_hours": 10.7,
+  "coupon_grams": 63.6
  }
 }

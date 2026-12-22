@@ -1,7 +1,7 @@
 {
  "parts": {
   "coupon_bar_A_B_C": {
-   "vol_mm3": 10472.4,
+   "vol_mm3": 10492.0,
    "watertight": true,
    "bbox": [
     123.5,
@@ -261,7 +261,7 @@
    "material": "PLA"
   },
   "coupon_paperclip_former": {
-   "vol_mm3": 821.4,
+   "vol_mm3": 699.4,
    "watertight": true,
    "bbox": [
     14.0,
@@ -280,6 +280,16 @@
    ],
    "material": "PLA"
   },
+  "coupon_wall_K_lead_grip": {
+   "vol_mm3": 632.2,
+   "watertight": true,
+   "bbox": [
+    26.0,
+    8.0,
+    9.0
+   ],
+   "material": "PLA"
+  },
   "coupon_pin_D9": {
    "vol_mm3": 870.9,
    "watertight": true,
@@ -291,12 +301,12 @@
    "material": "PLA"
   },
   "coupon_pin_D6": {
-   "vol_mm3": 346.0,
+   "vol_mm3": 350.9,
    "watertight": true,
    "bbox": [
-    6.0,
-    4.9,
-    14.0
+    5.6,
+    14.0,
+    5.3
    ],
    "material": "PLA"
   },
@@ -331,5 +341,5 @@
    "material": "PLA"
   }
  },
- "rows": "KEDGE v37 FIT COUPON: one small PLA print (plus a few TPU pieces) that tries every critical v37 joint at three clearances, so the\nbig parts get fits that work on Harry's printer. python3 coupon37.py OUT PACK\nRead the numbers as 1 / 2 / 3 notches cut in the edge next to each feature (1 = tightest). Each row uses the same clearance names as\nkedge_v37.py's fit table (FIT), so the result goes straight back into the generator (KOV_FIT='{\"run\": 0.5}' etc.).\nv37 round 3 (review S3): every feature is printed the way it prints in the real part: the frame's journals, coupler and plug bores and\nfour of the five insert holes are HORIZONTAL (the frame prints belly down), the leg cheek's D bore is horizontal (the leg prints crown\ndown), the arm's can tube lies on its side with its bridged top and its lock-wire groove (the arm prints on its side), the arm head's\nD bore and the holder's well stay vertical. Plus a PRESS row (the 0.05 press fits) and the TPU leg plug.\nRows:\n  A  run    the pod axle journal (\u00d89 + 0.3 / 0.4 / 0.5, horizontal, round as the frame's) and the leg coupler bore (\u00d86 + the same,\n            horizontal teardrop as the frame's): the \u00d89 and \u00d86 D pins must turn freely, no wobble\n  B  key    the arm head's D bore on the \u00d89 D pin (vertical, as the arm prints) and the leg cheek's D bore on the \u00d86 D pin (horizontal,\n            as the leg prints): + 0.1 / 0.2 / 0.3, slides on by hand, no turning play\n  C  insert heat-set insert holes \u00d83.9 / 4.0 / 4.1 x 6, HORIZONTAL (four of the five are: caps, tail cover) and one\n            vertical set (the holder's)\n  D  pocket the holder's 12 x 10 well (+ 0.2 / 0.3 / 0.4 a side, vertical) and the drill can's D tube LYING DOWN with its round top\n            bridged as on the arm (+ 0.1 / 0.15 / 0.25 a side): the real motor slides in by hand, no play\n  E  slide  the tray channel (gap 1.4 / 1.6 / 1.8) and the cover hook (+ 0.2 / 0.3 / 0.4 a side)\n  F  snap   the nose: three spigot rings, groove 0.3 / 0.45 / 0.6; the TPU test rings snap in\n  G  wire   the lock wire: two bushing stubs LYING DOWN (as the arm prints) with the groove, radial play 0.10 / 0.15 a side (v37 round 3\n            default 0.15), two hub rings (standing, as the auger prints) with the one-mouth hole and its tail slot\n  H  press  0.00 / 0.05 / 0.10 under nominal: the deploy coupler's D socket (horizontal, on the real N20's stub), the capacitor's cup\n            (\u00d88, on the real capacitor) and a JST-XH 2-pin header pocket (on the real header): it must hold by itself, go on by hand\n  I  grip   three TPU leg plugs (+ 0.10 / 0.15 / 0.20 over the frame's \u00d86.35 D bore) and the PLA bore block (horizontal): it must stay\n            in when shaken and come out with an M3 screw threaded in and pulled\n  J  snug   the leg coupler's stub socket (round 4, review N2): three horizontal D holes (flat down, as the coupler prints) \u00d83.1 with the\n            flat 0.02 / 0.03 / 0.05 over the N20 stub's: it slides on by hand, no turning play you can feel, and pulls off\nAlso: the NUT GAUGES L and R (the drills: the M3 nut's distance from the gearbox face, 1 / 2 notches; their C slot passes the jam insert;\nL has the auger's hex pocket and the insert's round bore to try the nut and the insert in), the INSERT WRENCH (round 4, review N7: a\nsplit \u00d84.1 bore squeezed round the insert's knurl with pliers, so the knurl is not crushed), two LINE THREADERS (round 4, review N1:\ncurved needles on the tie tunnel's radius, the line's end taped along the thin tail strip) and the paperclip FORMER (a \u00d87.8 post: a paperclip\nwrapped round it has the threader's radius), PLA.\nPins (the male halves, nominal size): \u00d89 D pin, \u00d86 D pin, 12 x 10 plug, 1.2 test strip, hook."
+ "rows": "KEDGE v37 FIT COUPON: one small PLA print (plus a few TPU pieces) that tries every critical v37 joint at three clearances, so the\nbig parts get fits that work on Harry's printer. python3 coupon37.py OUT PACK\nRead the numbers as 1 / 2 / 3 notches cut in the edge next to each feature (1 = tightest). Each row uses the same clearance names as\nkedge_v37.py's fit table (FIT), so the result goes straight back into the generator (KOV_FIT='{\"run\": 0.5}' etc.).\nv37 round 3 (review S3): every feature is printed the way it prints in the real part: the frame's journals, coupler and plug bores and\nfour of the five insert holes are HORIZONTAL (the frame prints belly down), the leg cheek's D bore is horizontal (the leg prints crown\ndown), the arm's can tube lies on its side with its bridged top and its lock-wire groove (the arm prints on its side), the arm head's\nD bore and the holder's well stay vertical. Plus a PRESS row (the 0.05 press fits) and the TPU leg plug.\nRows:\n  A  run    the pod axle journal (\u00d89 + 0.3 / 0.4 / 0.5, horizontal, round as the frame's) and the leg coupler bore (\u00d86 + the same,\n            horizontal teardrop as the frame's): the \u00d89 and \u00d86 D pins must turn freely, no wobble\n  B  key    the arm head's D bore on the \u00d89 D pin (vertical, as the arm prints): + 0.1 / 0.2 / 0.3, slides on by hand, no turning\n            play; and (round 4) the leg cheek's SIX-FLAT bore on the six-flat \u00d86 pin (horizontal, as the leg prints): the flats 0.02 /\n            0.03 / 0.05 over the pin's, round + 0.10: slides on by hand, no turning play (snug, like the stub sockets)\n  C  insert heat-set insert holes \u00d83.9 / 4.0 / 4.1 x 6, HORIZONTAL (four of the five are: caps, tail cover) and one\n            vertical set (the holder's)\n  D  pocket the holder's 12 x 10 well (+ 0.2 / 0.3 / 0.4 a side, vertical) and the drill can's D tube LYING DOWN with its round top\n            bridged as on the arm (+ 0.1 / 0.15 / 0.25 a side): the real motor slides in by hand, no play\n  E  slide  the tray channel (gap 1.4 / 1.6 / 1.8) and the cover hook (+ 0.2 / 0.3 / 0.4 a side)\n  F  snap   the nose: three spigot rings, groove 0.3 / 0.45 / 0.6; the TPU test rings snap in\n  G  wire   the lock wire: two bushing stubs LYING DOWN (as the arm prints) with the groove, radial play 0.10 / 0.15 a side (v37 round 3\n            default 0.15), two hub rings (standing, as the auger prints) with the one-mouth hole and its tail slot\n  H  press  0.00 / 0.05 / 0.10 under nominal: the deploy coupler's D socket (horizontal, on the real N20's stub), the capacitor's cup\n            (\u00d88, on the real capacitor) and a JST-XH 2-pin header pocket (on the real header): it must hold by itself, go on by hand\n  I  grip   three TPU leg plugs (+ 0.10 / 0.15 / 0.20 over the frame's \u00d86.35 D bore) and the PLA bore block (horizontal): it must stay\n            in when shaken and come out with an M3 screw threaded in and pulled\n  J  snug   the leg coupler's stub socket (round 4, review N2): three horizontal D holes (flat down, as the coupler prints) \u00d83.1 with the\n            flat 0.02 / 0.03 / 0.05 over the N20 stub's: it slides on by hand, no turning play you can feel, and pulls off\n  K  grip   the drill leads' slot in the rail (round 4 review): an upright 2.0 wall with three 2.4 tall stadium slots 0.9 / 1.0 / 1.1\n            wide (the dart has 1.0), standing as the rail prints: two real \u00d81.1 silicone leads one above the other must pull through\n            with a firm pull and stay put when the wire is waved\nAlso: the NUT GAUGES L and R (the drills: the M3 nut's distance from the gearbox face, 1 / 2 notches; their C slot passes the jam insert;\nL has the auger's hex pocket and the insert's round bore to try the nut and the insert in), the INSERT WRENCH (round 4, review N7: a\nsplit \u00d84.1 bore squeezed round the insert's knurl with pliers, so the knurl is not crushed), two LINE THREADERS (round 4, review N1:\ncurved needles on the tie tunnel's radius, the line's end taped along the thin tail strip) and the paperclip FORMER (a \u00d86.6 post: a paperclip\nwrapped round it has the threader's radius), PLA.\nPins (the male halves, nominal size): \u00d89 D pin, \u00d86 D pin, 12 x 10 plug, 1.2 test strip, hook."
 }

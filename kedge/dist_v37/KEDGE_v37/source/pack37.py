@@ -24,11 +24,11 @@ ORI = {"frame": None, "tail_plate": RM(-math.pi / 2, Y), "leg_carrier": None, "d
        "righting_leg": RM(math.pi, X), "cell_pad_1": RM(-math.pi / 2, X), "cell_pad_2": RM(math.pi / 2, X)}
 RATE = {"PPA-CF": 3.5, "PETG": 6.0, "TPU": 2.0, "PLA": 8.0}
 RHO = {"PPA-CF": 1.20, "PETG": 1.27, "TPU": 1.21, "PLA": 1.24}
-PLATES = [("A_PPA-CF_frame", "PPA-CF", ["frame"]),
+PLATES = [("A_PPA-CF_frame_leg", "PPA-CF", ["frame", "righting_leg"]),          # round 4: the leg is PPA-CF
           ("B_PPA-CF_parts", "PPA-CF", ["tail_plate", "deck", "deck2", "leg_carrier", "drill_leg_L", "drill_leg_R", "cap_L", "cap_R", "coupler_L", "coupler_R",
                                          "leg_coupler_L", "leg_coupler_R"]),
           ("C_PETG_case", "PETG", ["cover_belly", "cover_top", "hatch"]), ("D_TPU_nose_clamps_plugs", "TPU", ["nose", "cell_pad_1", "cell_pad_2", "leg_plug_L", "leg_plug_R"]),
-          ("E_PLA_augers_leg", "PLA", ["drill_leg_L_auger", "drill_leg_R_auger", "righting_leg"])]
+          ("E_PLA_augers", "PLA", ["drill_leg_L_auger", "drill_leg_R_auger"])]
 rep = dict(printer="Bambu X2D (256 x 256 bed assumed)", infill="100 % for every part and material (Harry 20 Dec 2026)", notes=__doc__.split("\n")[1:], parts={}, plates={})
 def place(MS, names, bed=250.0, gap=6.0):
     out, x, y, row = {}, 0.0, 0.0, 0.0

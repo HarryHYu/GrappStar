@@ -10,7 +10,8 @@ $PY meshes.py out37 > /dev/null
 timeout 3000 $PY check37.py out37 --step 1 --slides > out37.check.log 2>&1 || true; tail -1 out37.check.log
 grep -q "CHECK CLEAN" out37.check.log || { echo "check37 not clean"; exit 1; }
 $PY threader37.py out37 > out37.threader.log 2>&1 || { tail -5 out37.threader.log; echo "line threader blocked"; exit 1; }; tail -1 out37.threader.log
-$PY mass37.py out37 > /dev/null; timeout 1800 $PY calc37.py > /dev/null; $PY steps37.py out37
+$PY mass37.py out37 > /dev/null; mkdir -p phys37; timeout 1800 $PY legfe37.py out37 phys37 > phys37/legfe37.log 2>&1 || { tail -5 phys37/legfe37.log; exit 1; }
+timeout 1800 $PY calc37.py > /dev/null; $PY steps37.py out37
 timeout 4000 $PY walls37.py out37 0.08 > out37.walls.log; timeout 3000 $PY edges37.py out37 > out37.edges.log
 timeout 1800 $PY stepcheck37.py out37 | tail -1
 $PY wires37.py out37 pack_v37; $PY wireroom37.py out37 pack_v37 | tail -1

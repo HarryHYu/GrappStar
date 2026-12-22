@@ -126,6 +126,15 @@ def main(res):
     S["line tie post, Ø%.1f half-disc, %.1f free between the tunnel's floor and roof (bending ACROSS the layers)" % (2 * rp, hb_)] = dict(
         M_Nmm=round(Mp, 1), sigma_nominal_MPa=round(sp, 1), Kt_root_r=rr_, Kt=round(kp, 2), sigma_peak_MPa=round(kp * sp, 1),
         SF_vs_20_interlayer=round(20.0 / (kp * sp), 1), note="75 N at mid-height, built in above and below (M = F h / 8); the half-disc's section modulus about y")
+    # round 4 review: the tunnel's roof is only about 1.6 (1.2 at the teardrop's flat top) under the block's top, so the post's upper end may
+    # act PINNED rather than built in: then M = F h / 4 at mid-height (no root Kt there). The truth is between the two; quote both
+    sp_pin = (T * hb_ / 4) / (I_hd / c_hd)
+    S["line tie post, the range: ends built in (above) to pinned (the thin tunnel roof)"] = dict(sigma_built_in_nominal_MPa=round(sp, 1),
+        sigma_pinned_MPa=round(sp_pin, 1), SF_vs_20_interlayer_pinned=round(20.0 / sp_pin, 2),
+        at_40N_PLA_frame_pinned_MPa=round(sp_pin * 40 / T, 1), SF_vs_PLA_15_at_40N=round(15.0 / (sp_pin * 40 / T), 2),
+        at_150N_PPA_CF_pull_test_pinned_MPa=round(sp_pin * 150 / T, 1),
+        note="no free way to stiffen it (a lower tunnel moves the line, a higher block meets deck 1, a thicker post moves the mouths and the "
+             "window): run sheet section 9 has a luggage scale pull test, 40 N on a PLA test frame, 150 N on PPA-CF")
     tau_p = 1.5 * (T / 2) / A_hd
     S["line tie post shear at its two roots (across the layers)"] = dict(area_mm2=round(A_hd, 1), tau_max_MPa=round(tau_p, 1), SF_vs_15_interlayer=round(15.0 / tau_p, 1))
     S["the line on the post (Ø1.2 Dyneema, two strands round Ø%.1f)" % (2 * rp)] = dict(p_MPa=round(T / 2 / (rp * 1.2), 1), bend_ratio_D_over_d=round(2 * rp / 1.2, 1),
@@ -171,30 +180,48 @@ def main(res):
     Mc = Fleg / 2 * arm_; sc_ = Mc / (math.pi * 6.0 ** 3 / 32 * 0.85)
     S["leg coupler, cheek cantilevered from the knuckle wall bore (20 N on the leg, two couplers)"] = dict(M_Nmm=round(Mc), sigma_MPa=round(sc_, 1), SF=round(ALLOW["PPA-CF"][0] / sc_, 0),
         bore_bearing_MPa=round(Fleg / 2 / (6.0 * 2.3), 2), note="0.85: the D flat at 2.23; the plug only holds it in now (its top would be a feather if it also carried a bearing)")
-    # v37 round 4 (review minor): the leg cheek's stub exit slot (3.5 wide, from the bore down, over 2.1 of the cheek's 3.4). Torque path:
-    # coupler D flat (on TOP, at 2.28) -> the cheek's D flat; the flat's push is balanced by the coupler's round on the BOTTOM of the cheek's
-    # bore, which is where the slot is. Model: the flat bears from the axis to its corner (linear pressure: lever 2/3 of the half width), the
-    # round reaction F straight down; in the slotted 2.1 the lips are springy (a C), so the stiff PPA-CF coupler puts F into the closed 1.3
-    # (the ring past the slot): its bottom bridge (2.5 thick between the slot's planes) shears out on two planes, ACROSS the layers (the leg
-    # prints upside down: the cheek's ring stands across the layers). Loads: the leg N20 drives at most its 0.21 N m stall; the sim's peak
-    # while righting is 0.61 N m with the worm HOLDING (the dart rocking back onto the leg), shared by the two cheeks (equal share assumed).
-    LEG_FLAT7 = P7.get("LEG_CPL_FLAT", 2.28); w_ = math.sqrt(3.0 ** 2 - LEG_FLAT7 ** 2)
-    L_ch, L_cl = P7["CH_Y1"] - P7["CH_Y0"], P7["CH_Y1"] - (P7["LEG_STUB"] + 0.4)
-    t_ch = P7["LEG_CHEEK_R"] - (P7["LEG_CPL_D"] + P7["FIT"]["key"]) / 2
-    rows = {}
-    for nm_, T_ in (("motor stall 0.21 N m, both cheeks", 105.0), ("sim righting peak 0.61 N m (worm holding), both cheeks", 305.0), ("hard landing 1.9 N m (sim), both cheeks", 950.0)):
-        F_ = 1.5 * T_ / w_
-        rows[nm_] = dict(flat_force_N=round(F_), flat_mean_bearing_MPa=round(F_ / (L_ch * w_), 1),
-                         closed_bridge_shear_MPa=round(F_ / (2 * t_ch * L_cl), 1), SF_closed_vs_15=round(15.0 / (F_ / (2 * t_ch * L_cl)), 2),
-                         unslotted_bridge_shear_MPa=round(F_ / (2 * t_ch * L_ch), 1))
-    S["leg cheek with its stub exit slot (round 4 review): D flat bearing and the closed ring past the slot, PLA"] = dict(
-        flat_half_width_mm=round(w_, 2), cheek_len_mm=L_ch, closed_len_mm=round(L_cl, 2), wall_mm=round(t_ch, 2), cases=rows,
-        note="CONSERVATIVE (all of the round's reaction on the closed 1.3 past the slot, none on the slot's lips, no friction, the flat bearing "
-             "from its corner side): driving, at most the motor's stall, SF 1.2 across the layers; the sim's held righting peak SF 0.4 "
-             "(the same model gives the unslotted v36 cheek 1.1), a hard landing far over (the same flat in every version since v34: the "
-             "landing item stays open). The slot takes the bridge out over 2.1 of the 3.4, so the closed 1.3 is the limit by this model. "
-             "Bench check (run sheet section 9, the leg cheek check): 0.5 kg hung on the leg pad, motor unpowered: the slots must not open. If they do: "
-             "print the leg in PPA-CF (allowables 80 / 30, same file)")
+    # v37 round 4 (coordinator): the leg's drive chain at the sim's HELD righting peak, 0.61 N m (the worm holding while the dart rocks
+    # back onto the leg; the motor itself drives at most its 0.21 N m stall), per cheek: equal share 0.305 N m, and 70 % on one cheek
+    # 0.427 N m. Targets: SF 2 at the equal share, 1.2 at 70 %. Links: (1) the coupler's D socket on the N20's steel D stub (Ø3, flat
+    # 0.5 deep), (2) the coupler in torsion, (3) the cheek's six-flat bore in bearing, (4) the cheek's ring (voxel FE, legfe37.py).
+    # D-flat bearing: elastic pressure rising from the flat's middle to its corner (no friction): mean F / (L w) with F = 1.5 T / w per
+    # loaded half-flat; with friction (mu 0.25) and the flat yielded the capacity is s L w (w / 2 + mu (e + R)). Allowables PPA-CF 80 in
+    # the layers, 30 across (interlaminar shear 0.6 x 30 for the coupler's torsion, as the deploy couplers), PLA 40 / 15
+    T_eq, T_70, T_land = 305.0, 427.0, 950.0
+    sh_r, sh_e = P7["SHAFT_D"] / 2, 1.00; w_s = math.sqrt(sh_r ** 2 - sh_e ** 2)
+    KN_Y7 = P7.get("N20_BOXW", 9.94) / 2 + P7["FIT"]["box"]; L_s = P7["LEG_STUB"] - (KN_Y7 + 0.15)
+    p_s = lambda T_: 1.5 * T_ / (L_s * w_s ** 2)
+    cap_s = 80.0 * L_s * w_s * (w_s / 2 + 0.25 * (sh_e + sh_r))
+    nf = P7.get("LEG_CPL_NF", 1); hf = P7.get("LEG_CPL_HF", 2.8); rc = P7["LEG_CPL_D"] / 2
+    w_f = math.sqrt(rc ** 2 - hf ** 2) if nf > 1 else math.sqrt(rc ** 2 - P7["LEG_CPL_FLAT"] ** 2)
+    L_c = P7["CH_Y1"] - P7["CH_Y0"]
+    n_eff = (nf - 0.6) if nf > 1 else 1.0                                    # the stub slot takes about 0.6 of a flat's bearing (rot 0: two flats in part)
+    p_c = lambda T_: (T_ / (n_eff * 2.0 / 3.0 * w_f)) / (L_c * w_f)
+    seg = (rc ** 2 * (2 * math.acos(hf / rc) - math.sin(2 * math.acos(hf / rc))) / 2) if nf > 1 else 0.0
+    d_eq = math.sqrt((math.pi * rc ** 2 - nf * seg) * 4 / math.pi) if nf > 1 else P7["LEG_CPL_D"] * 0.97
+    tau_c = lambda T_: 16 * T_ / (math.pi * d_eq ** 3 * (1 - ((sh_r * 2 + 0.1) / d_eq) ** 4))
+    FE = {}
+    fp = os.path.join(res, "legfe37.json")
+    if os.path.exists(fp): FE = json.load(open(fp))["res"]
+    ccw = FE.get("CCW (righting)", {}); cw = FE.get("CW", {})
+    ring_ten = max(ccw.get("across_z_tension", [0])[0], cw.get("across_z_tension", [0])[0]); ring_sh = max(ccw.get("across_z_shear", [0])[0], cw.get("across_z_shear", [0])[0])
+    ring_p1 = max(ccw.get("p1", [0])[0], cw.get("p1", [0])[0])
+    chain = {
+        "1 coupler socket on the steel stub (PPA-CF, %.2f engaged)" % L_s: dict(mean_bearing_MPa_equal=round(p_s(T_eq), 1), SF_equal=round(80 / p_s(T_eq), 2),
+            SF_70pc=round(80 / p_s(T_70), 2), capacity_with_friction_Nm=round(cap_s / 1000, 2), SF_equal_with_friction=round(cap_s / T_eq, 2), SF_70pc_with_friction=round(cap_s / T_70, 2),
+            note="THE LIMIT: the N20's stub (Ø3, D flat 0.5 deep) is what it is and its length is cut to %.1f; the socket is PPA-CF" % P7["LEG_STUB"]),
+        "2 coupler torsion (six-flat Ø6, d_eq %.2f, the socket inside)" % d_eq: dict(tau_MPa_equal=round(tau_c(T_eq), 1), SF_equal_vs_18=round(18 / tau_c(T_eq), 2), SF_70pc=round(18 / tau_c(T_70), 2)),
+        "3 cheek bore bearing (%d flats, half width %.2f, %.1f long, PPA-CF leg)" % (nf, w_f, L_c): dict(mean_bearing_MPa_equal=round(p_c(T_eq), 1), SF_equal_vs_80=round(80 / p_c(T_eq), 2),
+            SF_70pc=round(80 / p_c(T_70), 2), SF_equal_if_PLA_40=round(40 / p_c(T_eq), 2)),
+        "4 cheek ring (voxel FE, 99.5th percentile, leg crown down)": dict(across_layers_tension_MPa=ring_ten, across_layers_shear_MPa=ring_sh, in_layers_principal_MPa=ring_p1,
+            SF_equal_vs_30=round(30 / max(ring_ten, ring_sh, 1e-9), 2), SF_70pc=round(30 / max(ring_ten, ring_sh, 1e-9) * T_eq / T_70, 2), SF_in_layers_vs_80=round(80 / max(ring_p1, 1e-9), 2),
+            SF_equal_if_PLA_15=round(15 / max(ring_ten, ring_sh, 1e-9), 2), fe_rotation_rad=ccw.get("theta"),
+            note="the old single D flat: %s" % ("37 MPa across the layers (FE), the cheek bent by the flat-up / round-down pair")),
+    }
+    S["leg drive chain at the held righting peak (round 4): per link, equal share and 70 % on one cheek"] = dict(links=chain,
+        hard_landing_1p9Nm="the coupler's socket on the steel stub gives first (about %.2f N m a side with friction, %.2f without, against 0.95 a side): a 0.1 g PPA-CF coupler to reprint (plate B); then the stub, the gearbox and the cheek see no more than that (the cheek ring at that torque %.0f MPa across the layers of 30, the coupler %.0f MPa of 18)"
+            % (cap_s / 1000, 80 * L_s * w_s ** 2 / 2 / 1000, ring_ten * cap_s / T_eq, tau_c(cap_s)),
+        bench="run sheet section 9: the leg check with 0.5 kg on the pad (about 0.6 N m)")
     S["rails, tow tension"] = dict(sigma_MPa=round(T / (2 * 2.0 * 32.0), 2), note="rails 2.0 (1.5 below z -10 and at the board pockets)")
     # landing: 2.5 N m through the deploy worm (both pods), 1.25 a coupler
     Tl = 1250.0

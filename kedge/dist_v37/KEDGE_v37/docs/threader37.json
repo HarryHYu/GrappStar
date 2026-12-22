@@ -1,18 +1,21 @@
 {
- "what": "v37 round 4 (review N1): PROVE that the tow line can be threaded from outside round the post in the frame's tie block.",
+ "what": "v37 round 4 (review N1): PROVE that the tow line can be threaded from outside round the post in the frame's tie block, with the",
  "r_centre": 4.4,
- "needle_deg": 125.0,
- "tail_deg": 55.0,
- "needle_section": [
-  -0.72,
-  0.72,
-  0.72
- ],
- "tail_section": [
-  -1.02,
-  1.05,
-  0.75
- ],
+ "tools": {
+  "paperclip": {
+   "deg": 180.0,
+   "wire_d": 1.0,
+   "ring_r": 3.8000000000000003,
+   "taped_deg": 80.0,
+   "tape": 0.15,
+   "line_on": "outside"
+  },
+  "printed": {
+   "needle_deg": 125.0,
+   "tail_deg": 55.0,
+   "tape": 0.15
+  }
+ },
  "bore": 3.0,
  "window": [
   11.0,
@@ -20,10 +23,19 @@
   -1.4
  ],
  "overlaps": {},
- "least_clearance_mm": 0.204,
- "least_at": [
-  "frame",
-  160.0
- ],
+ "least_clearance_mm": {
+  "paperclip": 0.246,
+  "printed": 0.069
+ },
+ "least_at": {
+  "paperclip": [
+   "frame",
+   340.0
+  ],
+  "printed": [
+   "frame",
+   150.0
+  ]
+ },
  "ok": true
 }

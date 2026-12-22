@@ -462,7 +462,9 @@ struct Base {
     if (!w.running() && now - w.stopT > 500 && w.amps > c.idleMaxA) return "CURRENT_SENSOR";   // a stopped motor "draws" current: the wire is off or not calibrated
     return nullptr;
   }
-  void startWiper(int dir, int duty, float trip) { w.c.tripA = trip; w.want(dir, duty); markMoving(); }
+  void startWiper(int dir, int duty, float trip) {
+    if (state != S_HOLD) tCur = tensionN = tRaw = tRate = 0;       // a pull begins with a fresh estimate, not with the one of the pull before
+    w.c.tripA = trip; w.want(dir, duty); markMoving(); }
   // cock: draw the carriage to the cock stop in steps, each followed by a take-up (D51.md states 2 and 3).
   // Already drawn: only what is missing (the rest of the steps, the take-up). Already READY: COCKED and READY at once.
   const char* cmdCock() {
@@ -556,8 +558,8 @@ struct Base {
     int d = (int)lround(duty * 255); if (d < c.reelMinDuty) d = c.reelMinDuty;
     if (un == 2) {                                            // retrieve: "duty" is the approach duty; the fast part runs at full
       approachDutyCmd = d; reelDutyCmd = c.reelDuty;
-      float v = lineMps(approachDutyCmd / 255.f);
-      float sec = haveS ? (float)ms : lineKnown ? fmaxf(c.approachMinMs / 1000.f, 10.f + 1.5f * fmaxf(0, lineM - c.seatSlowM) / lineMps(1.f) + 1.5f * fminf(lineM, c.seatSlowM) / v) : c.approachUnknownMs / 1000.f;
+      float v = lineMps(approachDutyCmd / 255.f), L = lineM + c.lineErrM;
+      float sec = haveS ? (float)ms : lineKnown ? fmaxf(c.approachMinMs / 1000.f, 10.f + 1.5f * fmaxf(0, L - c.seatSlowM) / lineMps(1.f) + 1.5f * fminf(L, c.seatSlowM) / v) : c.approachUnknownMs / 1000.f;
       if (sec > 600) sec = 600;
       approachMs = (uint32_t)(sec * 1000);
     } else reelDutyCmd = d;
@@ -574,7 +576,9 @@ struct Base {
   void evSeated() { lineM = 0; lineKnown = true; JOut o(evBuf, sizeof evBuf); evBegin(o, "SEATED"); evEnd(o); dirty = true; }
   // the end of a pull at its limit. tow: hold (state HOLD, the worm holds the line); otherwise back to IDLE
   void enterHold(const char* why, bool tow) {
-    if (tRaw > tCur) { tCur = tRaw; tensionN = tCur; }      // hold the higher estimate (raw cut: the average lags)
+    // hold the higher estimate (raw cut: the average lags), with what the line still gets while the shaft runs down
+    float held = tRaw + (now - w.startT > 500 ? fminf(fmaxf(tRate, 0.f) * c.tensionLeadMs / 1000.f, 0.25f * maxN) : 0);   // (not the start of the motor)
+    if (held > tCur) { tCur = held; tensionN = tCur; }
     if (tow && strcmp(why, "already at the limit")) {         // a real pull: did the line ever go slack in it?
       if (pullMinN >= 0.9f * maxN) { atLimitPulls++; limitPullN = maxN; } else atLimitPulls = 0; }
     JOut o(evBuf, sizeof evBuf); evBegin(o, "LIMIT"); o.num("tension_n", tensionN, 1); o.num("max_n", maxN, 1); o.str("why", why);
@@ -1054,7 +1058,11 @@ struct Base {
     bool in = m.clutch > 0.999f && (m.wound > c.dogExtraDeg || pullA() > c.loadOnA);   // the drum has clutched in (and its dogs have met)
     if (state == S_TOW) {                             // start slow, speed up only while the line is still slack
       if (!in || frac > c.towSlackFrac) towDuty = in ? pullDuty() : c.reelMinDuty;
-      else towDuty = towDuty + c.towRampPerTick > reelDutyCmd ? reelDutyCmd : towDuty + c.towRampPerTick;
+      else {
+        float k = maxN / c.towFullSpeedN; if (lineKnown && lineM < c.towFullSpeedM) k *= lineM / c.towFullSpeedM;   // a short line is stiffer
+        int top = (int)(c.reelDuty * fmaxf(k, 0.35f)); if (top > reelDutyCmd) top = reelDutyCmd;
+        towDuty = towDuty + c.towRampPerTick > top ? top : towDuty + c.towRampPerTick;
+      }
       if (duty > towDuty) duty = towDuty;
     }
     if (!in) { int d = dutyFor(c.clutchDps); if (duty > d) duty = d; }

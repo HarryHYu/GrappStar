@@ -537,6 +537,15 @@ static void testTow() {
   CHECK(R.err("{\"id\":8,\"cmd\":\"tow\",\"max_n\":51}") == "BAD_ARG", "max_n over the 50 N cap");
   R.cmd("{\"id\":9,\"cmd\":\"stop\"}");
   CHECK(R.B.state == gb::S_IDLE && R.lastEvt("ABORTED").find("HOLD") != std::string::npos, "stop: ABORTED HOLD");
+  { Rig Q; landed(Q, 5); Q.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":5}"); S.anchorTautAt = 4.7; S.anchorK = 5600;
+    Q.ok("{\"id\":2,\"cmd\":\"tow\",\"duty\":0.6,\"max_n\":15}"); bool h = Q.until([&] { return Q.B.state == gb::S_HOLD; }, 60000); Q.run(300);
+    printf("    check pull of 15 N, 0.3 m loose, the stiffest line: peak %.1f N\n", S.peakTension);
+    CHECK(h && S.peakTension < 28, "a low limit winds slower, so that the pull does not shoot far past it"); }
+  // the rover drives closer, then stop and tow arrive in the same moment: the memory of the last pull is not a pull
+  { Rig Q; landed(Q, 5); Q.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":5}"); S.anchorTautAt = 4.9; S.anchorK = 400;
+    Q.ok("{\"id\":2,\"cmd\":\"tow\",\"max_n\":40}"); Q.until([&] { return Q.B.state == gb::S_HOLD; }, 60000); Q.run(100);
+    S.anchorTautAt -= 0.3; Q.run(100); double slack = S.tension(); Q.cmd("{\"id\":3,\"cmd\":\"stop\"}"); Q.ok("{\"id\":4,\"cmd\":\"tow\",\"max_n\":40}");
+    CHECK(slack < 1 && Q.until([&] { return Q.B.state == gb::S_HOLD; }, 60000) && S.tension() > 28, "stop and tow at once on a slack line: pulls again before it says LIMIT"); }
   // stiff short line: the lead term holds it
   Rig Q; landed(Q, 3); Q.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":3}"); S.anchorTautAt = 2.95; S.anchorK = 5600;
   CHECK(Q.ok("{\"id\":2,\"cmd\":\"tow\",\"duty\":1,\"max_n\":40}") && Q.until([&] { return Q.B.state == gb::S_HOLD; }, 200000), "stiff line holds");
@@ -622,6 +631,8 @@ static void testRetrieve() {
   CHECK(S.seated() && R.B.closed(gb::SW_SEATED) && R.B.lineM == 0 && R.B.lineKnown, "plant seated, line_m 0");
   CHECK(S.peakTension < (S.inertiaMs > 50 ? 30 : 20), "approach under 20 N (a heavy coast adds a little at the seat)");
   CHECK(R.cockReady() && R.fire() && S.shots == 2, "reload: cock and fire again");
+  { Rig E; landed(E, 1.7); E.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":0.7}"); S.vbatOverride = 10.8;
+    CHECK(E.ok("{\"id\":2,\"cmd\":\"retrieve\"}") && E.until([&] { return E.evt("SEATED"); }, 200000), "line_m a metre short, battery low: still comes home in time"); }
   // refusals and faults
   Rig Q; CHECK(Q.ok("{\"id\":1,\"cmd\":\"retrieve\"}") && Q.evt("SEATED"), "already seated: SEATED at once");
   CHECK(Q.cockReady() && Q.err("{\"id\":2,\"cmd\":\"retrieve\"}") == "NOT_AT_REST", "cocked: NOT_AT_REST");

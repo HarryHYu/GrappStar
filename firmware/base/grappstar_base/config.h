@@ -132,6 +132,9 @@ struct Cfg {
   float towCapLineM = 0.3f;
   float approachN = P_D51_TENSION_APPROACH_N;  // final approach: over this = DART_STUCK (D41)
   float towSlackFrac = 0.25f;                  // tow: above this fraction of max_n the duty stays at the minimum (taut line)
+  // tow: the loose line comes in at full speed only for a limit and a line length this high, else slower in proportion:
+  // the faster it goes tight, the more the pull overshoots (a low limit and a short, stiff line feel that most)
+  float towFullSpeedN = 55.0f, towFullSpeedM = 4.0f;
   int towRampPerTick = 2;                      // tow: duty ramp while the line is slack (min to full in about 0.5 s)
   float tensionLeadMs = 60;                    // tow: cut when the raw estimate plus its rise rate x this reaches max_n
   uint32_t rawHoldMs = 30;                     // the unfiltered estimate at or over max_n this long holds the tow
@@ -139,6 +142,7 @@ struct Cfg {
   uint32_t tensionIgnoreMs = 80;               // ramp inrush is not tension
   float taperFrac = 0.30f;                     // the duty tapers over the last 30 percent of max_n
   float seatSlowM = 1.5f;                      // retrieve: full duty down to this line_m, then the approach duty
+  float lineErrM = 1.0f;                       // retrieve: line_m is only an estimate, the time limit allows for this much more
   uint32_t approachMinMs = 20000, approachUnknownMs = 600000;   // retrieve time limit (line_m unknown: 600 s)
   uint32_t reelMaxMs = 240000;
 

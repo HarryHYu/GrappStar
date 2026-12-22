@@ -129,7 +129,7 @@ off, about a minute with one spring). `stop` works until the shot.
   off its place, the tow stops: `why:"carriage pushed off its stop"`.
 - `until:"seated"` (retrieve): only with the launcher at rest (`NOT_AT_REST`). Full speed while `line_m` is over 1.5 m, then slow
   until `SW_SEATED` closes (`SEATED`, `line_m` = 0). Over `max_n`: fault `DART_STUCK`. Without `max_s` the time limit
-  follows from `line_m`; 600 s when it is not known. 4 m take about 80 s in the simulation.
+  follows from `line_m` plus 1 m, because `line_m` is an estimate; 600 s when it is not known. 4 m take about 80 s in the simulation.
 
 ### `creep`: the gentle wind-in while the dart drills
 

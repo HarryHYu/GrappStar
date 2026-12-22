@@ -11,10 +11,10 @@ has never run on a board, and no version has ever driven the motor.
 | What | Result |
 |---|---|
 | Generator of `params_gen.h` | 21 of 21 |
-| Logic checks against a model of motor, springs, line and contacts | 491 of 491, the same with a lighter and a heavier motor shaft (20 and 50 ms instead of 30) |
+| Logic checks against a model of motor, springs, line and contacts | 494 of 494, the same with a lighter and a heavier motor shaft (20 and 50 ms instead of 30) |
 | Fuzz: random commands, broken contacts, wrong calibration, power cuts, lost links | 150 runs of 300 commands and 100 runs of 400: no safety rule broken by the firmware |
 | Random mechanisms: every spring, friction, motor and gear number off by up to 30 % | see below |
-| Compile for the ESP32-S3 DevKitC-1 (esp32 core 3.3.12, USB CDC On Boot enabled) | 373,789 bytes (28 %), RAM 32,056 bytes (9 %), no warnings |
+| Compile for the ESP32-S3 DevKitC-1 (esp32 core 3.3.12, USB CDC On Boot enabled) | 373,985 bytes (28 %), RAM 32,072 bytes (9 %), no warnings |
 | The Jetson program against this firmware | `jetson/REPORT.md` and `systest/REPORT.md` |
 
 Random mechanisms, 300 each, `springs` set to what is fitted: with three, two and one spring and with rubber bands no launcher let go
@@ -37,7 +37,9 @@ With one spring fitted but `springs` left at 3, 159 of 300 stopped with a fault 
    that watchdog), too much current, a stall, a battery under the limit, a sensor that cannot be right, a hung program (0.6 s).
 6. **A dart that is seated at the start of the draw** counts as seated while the launcher is drawn. If its lever opens clearly before the carriage lever,
    that is taken back and the fire command is refused.
-7. **Pull at the dart is capped at 50 N**, and lower close to the base, because a steep line could lift the carriage.
+7. **Pull at the dart is capped at 50 N**, and lower close to the base, because a steep line could lift the carriage. The pull is worked
+   out from the motor current. In the simulation it ends within about 10 % of the limit; with a very short, very stiff line it can be
+   10 to 18 N more than the base says, because the motor still turns for a moment after the stop.
 8. **The gentle wind-in (`creep`)** needs a sign of life every 1.5 s, has a length limit and a pull limit, and is refused while the launcher
    is drawn or armed.
 9. SW_INDEX is on GPIO40, not 35 (some modules use 35 to 37 for their memory).
@@ -47,7 +49,7 @@ With one spring fitted but `springs` left at 3, 159 of 300 stopped with a fault 
 CALIBRATION.md says how each is measured. All motor numbers (`P_MAIN_...`: 16.4 turns a minute, 11.9 N m and 12 A stalled, 1.5 A
 turning free), `amps_per_volt` 12.5, `k_n_per_a` 17 and its offset, the current trips (`cock_trip_a` 8 A), and in `config.h`
 the angles and times around the draw (`kSpeed0`, `slowDps`, `spinMs`, `aheadDeg`, `weakAheadDeg`, `feltLateDeg`, `loadOnA`,
-`dropA`, `dropFrac`, `resetLoadA`, `dogExtraDeg`, `seatLeadDeg`) and all numbers of `creep`.
+`dropA`, `dropFrac`, `resetLoadA`, `dogExtraDeg`, `seatLeadDeg`, `towFullSpeedN`, `towFullSpeedM`) and all numbers of `creep`.
 
 ## Open questions for the bench
 

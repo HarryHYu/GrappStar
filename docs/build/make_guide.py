@@ -677,23 +677,23 @@ def build_cheatsheets():
     base_pins = first_table_after("firmware/base/WIRING.md", r"^## 1\. Pin table")
     base_md = f"""# Base ESP32-S3 wiring cheat sheet
 
-**Battery unplugged before any wire moves.** ESP32-S3 DevKitC-1-N8, powered only by USB (port marked USB) from the
+**Battery unplugged before any wire moves.** ESP32-S3 DevKitC-1, powered only by USB (socket marked USB) from the
 Jetson or the Mac. Pins from `firmware/base/WIRING.md` (that file wins if this page is older).
 
 {base_pins or placeholder("firmware/base/WIRING.md", "fw-base")}
 
-Power: 3S LiPo, XT60 lead #2 (20 A fuse), BTS7960 B+ / B- (14 AWG). Wiper on M+ (red) / M- (black), 14 AWG.
-D51: no drum motor, no DRV8833, no buck, no AS5600. Contacts SW_HOME, SW_SEATED, SW_INDEX to GND (internal pull-ups).
+Power: 3S LiPo, XT60 lead #2 (20 A fuse), BTS7960 B+ / B- (14 AWG). Motor on M+ (red) / M- (black), 14 AWG.
+The plug of lead #2 is the emergency switch. Contacts: one wire to the pin, the other to GND, no resistors.
 
-Resistors: 10 k R_EN to GND, 10 k L_EN to GND, IS: R_IS + L_IS tied, 1 k to GPIO1, 680 R GPIO1 to GND. Battery:
+Resistors: 10 k R_EN to GND, 10 k L_EN to GND, IS: R_IS + L_IS tied, 1 k to GPIO1, 680 R and 1 uF GPIO1 to GND. Battery:
 100 k at the B+ screw to GPIO2, 22 k GPIO2 to GND. Common ground: ESP32 GND, BTS7960 GND.
 
-Never: the wiper's park switch wired; a plug pulled with the battery in.
+Never: the motor's green wire connected; a plug pulled with the battery in (only lead #2 may be).
 """
     dart_pins = first_table_after("firmware/dart/WIRING.md", r"^Pin map")
     dart_md = f"""# Dart XIAO ESP32S3 wiring cheat sheet
 
-**Power loop plug out before any wire moves or USB goes in.** Dart v37, firmware v4.5. Full wire list with lengths:
+**Power loop plug out before any wire moves or USB goes in.** Dart v37, firmware v4.6. Full wire list with lengths:
 `kedge/pack_v37/wire_cut_list.csv`. LEFT = your left when the nose points at you.
 
 {dart_pins or placeholder("firmware/dart/WIRING.md", "fw-dart")}
@@ -716,9 +716,9 @@ before any power.
 On the Jetson, in `~/GrappStar/jetson`. One program on the base port at a time. Full lists: `firmware/base/PROTOCOL.md`, `firmware/dart/API.md`,
 `jetson/README.md`. If a command here and those files disagree, those files win.
 
-**Stop:** 1. `stop` or `estop` (or STOP on the operator page). 2. Pull lead #2's XT60 (wiper off). 3. Main battery.
-Cutting power does NOT release a drawn spring or a taut line, and D51 cannot de-cock: a cocked launcher is emptied by
-firing it. **Before walking up:** `stop`, lead #2 out, `phase` REST and `H` closed, line slack, dart IDLE or its loop
+**Stop:** 1. `stop` or `estop` (or STOP on the operator page). 2. Pull lead #2's XT60 (motor off). 3. Main battery.
+Cutting power does NOT release a drawn launcher or a tight line, and there is no way to let it down: a drawn launcher is emptied by
+firing it. **Before walking up:** `stop`, lead #2 out, `phase` REST and `H` closed, line loose, dart IDLE or its loop
 plug out. Never fire without the tether. Stand beside, never in line with, a towing line.
 
 ## Jetson
@@ -729,29 +729,29 @@ plug out. Never fire without the tether. Stand beside, never in line with, a tow
 | `python3 -m grappstar base ping` / `status` / `monitor` | talk to the base; `monitor` shows live telemetry (Ctrl+C stops) |
 | `python3 -m grappstar base console` | live telemetry and events; type commands (JSON, `reel duty=0.3 until=stop`, `stop`); `quit` |
 | `python3 -m grappstar base cmd '<json>'` | send one base command (below) |
-| `python3 -m grappstar base cock` / `base fire` | draw and take up (COCKED, READY); fire asks you to type FIRE, then arms and fires |
+| `python3 -m grappstar base cock` / `base fire` | draw (about a minute); fire asks you to type FIRE, the shot comes 10 to 20 s later |
 | `python3 -m grappstar base tow --max-n 40` / `base retrieve` | tow to the limit and hold; reel in and seat the dart |
 | `python3 -m grappstar dart status` | one dart status reading |
 | `python3 -m grappstar dart key 2 --hold 1.0` | hold a dart key for 1 s (quote `'!'`, `'#'`, `'$'`) |
 | `python3 -m grappstar dart auto` / `release` / `flightlog` | anchor, release, download the flight log |
-| `python3 -m grappstar cameras` | list the cameras |
 | `sudo shutdown now` | before unplugging the battery |
 
-## Base commands (JSON, for `base cmd`; D51, firmware/base/PROTOCOL.md)
+## Base commands (JSON, for `base cmd`; all of them: firmware/base/PROTOCOL.md)
 
 | Command | What it does |
 |---|---|
-| `{"cmd":"stop"}` / `{"cmd":"estop"}` | wiper off at once. Always safe to send |
+| `{"cmd":"stop"}` / `{"cmd":"estop"}` | motor off at once. Always safe to send |
 | `{"cmd":"clear"}` | clear a fault once its cause is gone |
-| `{"cmd":"cock"}` | draw the carriage to the cock stop (COCKED), then the take-up winds the slack (READY) |
-| `python3 -m grappstar base fire` (Jetson CLI) | arm and fire in one go after you type FIRE. Tether on, area clear |
+| `{"cmd":"set","key":"springs","val":3}` | how many springs are fitted: 0 (rubber bands), 1, 2, 3. **Set it before the first draw**; it stays |
+| `{"cmd":"cock"}` | draw in small steps (COCKED, READY). From now on the launcher is loaded |
 | `{"cmd":"tow","max_n":40}` | wind to the tension limit and hold (the worm holds the line) |
+| `{"cmd":"creep","slack_m":0.5}` | the gentle wind-in while the dart drills (by hand it ends after 1.5 s) |
 | `{"cmd":"reel","duty":0.5,"until":"stop"}` | wind in (`until`: stop, tension, seated) |
 | `{"cmd":"retrieve","duty":0.3}` | reel in, then the slow approach until the dart seats (SW_SEATED) |
-| `{"cmd":"jog","motor":"wiper","dir":-1,"ms":300}` | short deadman move; `dir` 1 forward (cocks), -1 backward (winds), up to 1500 ms |
-| `{"cmd":"cal","what":"rest"}` | confirm the big gear is at rest and the carriage home (after a restart) |
-| `{"cmd":"set","key":"limit_n","val":40}` | set a stored value (tow limit; 40 N or less for the first field tows) |
-| `{"cmd":"get","key":"limit_n"}` | read a stored value |
+| `{"cmd":"jog","dir":-1,"ms":300}` | short move; `dir` 1 forward (draws), -1 backward (winds), up to 1500 ms |
+| `{"cmd":"cal","what":"free"}` / `"current"` / `"seated"` | teach it: free running current, zero current, the dart is in (firmware/base/CALIBRATION.md) |
+| `{"cmd":"cal","what":"rest"}` | "the carriage is really at the front", after a wrong count |
+| `{"cmd":"set","key":"limit_n","val":40}` | set a stored value (here the tow limit); `get` reads it |
 
 ## Dart keys (WiFi KEDGE, password grappstar, http://192.168.4.1, or Serial 115200)
 

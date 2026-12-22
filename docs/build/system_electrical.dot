@@ -22,9 +22,9 @@ digraph G {
   }
 
   subgraph cluster_mech {
-    label="Base mechanism (D51: FORWARD cocks and fires, BACKWARD reels)"; style=solid;
-    wiper [label="12 V wiper motor\n(2 wires, worm, self-locking)"];
-    sw    [label="Printed contacts (M3 screw on M3 nut)\nSW_HOME, SW_SEATED,\nSW_INDEX (6-land cam: the angle count)"];
+    label="Base mechanism (FORWARD draws and fires, BACKWARD winds line in)"; style=solid;
+    wiper [label="12 V wiper motor\n(red and black; green wire taped off)"];
+    sw    [label="3 printed contacts (green levers)\nSW_HOME, SW_SEATED on the rail,\nSW_INDEX on the gear stand (6 bumps: the angle count)"];
   }
 
   subgraph cluster_jetson {

@@ -5,7 +5,7 @@ shows a placeholder; re-run the script after it lands.
 
 @status
 
-Appendix attached after this page (when present): the D51 build sheet `base/out/d51/guide.pdf`. Print separately:
+Attached after this page (when present): the parts and assembly sheet of the base `base/out/d51/guide.pdf`. Print separately:
 the dart run sheet (`kedge/pack_v37/KEDGE_v37_run_sheet.pdf`) and the electronics guide `docs/build/ELECTRONICS_BUILD.pdf`.
 
 Printable one-pagers next to this guide: `docs/build/START_HERE.md`, `Wiring_Cheat_Sheet_Base.pdf`,

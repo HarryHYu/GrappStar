@@ -1,4 +1,4 @@
-// GrappStar rover side: power, dart video and networking. Run IDs = docs/build/SYSTEM_ELECTRICAL.md section 3 (D51: P4, P5, P6, L2, L3, L5 gone).
+// GrappStar rover side: power, dart video and networking. Run IDs = docs/build/SYSTEM_ELECTRICAL.md section 3.
 // Render: python3 docs/build/make_electronics.py
 graph rover {
   graph [rankdir=LR, splines=true, nodesep=0.15, ranksep=0.5, fontname="Liberation Sans", fontsize=20, bgcolor="white",

@@ -19,6 +19,9 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | Motor runs but nothing turns, after a jam | the filament pins broke: they are the fuse of the machine | battery unplugged. Clear the jam first. Push the pieces out with new filament, 1.75 mm. Never a metal pin |
 | `STALL` or `OVERCURRENT` in a draw | something binds, or springs stronger than planned | battery unplugged, turn the hand crank and feel for the tight spot. Do not raise the limit |
 | "no spring felt" in a draw | `springs` not set for what is fitted (rubber bands 0, one spring 1), a broken pin, a loose wire at pin 1; or a motor that is new to the board (its speed is not known yet) | look, `set springs`, `clear`, `cock`. All in order? `clear` and `cock` again, up to three times |
+| "line stays loose: cal free, or line caught" | the base winds and winds but the loose line does not get less: friction it has not been taught, or a loop caught somewhere | battery unplugged, look at the line from the drum to the dart. Free? CALIBRATION.md section 3b, `clear`, `cock` |
+| "spring felt, SW_HOME still closed (or cal free)" | the motor works hard but the right lever says the carriage has not moved: friction it has not been taught, or that contact is stuck closed | look at the carriage. It has moved: bend the lever free. It has not: CALIBRATION.md section 3b |
+| "fire cycle took too long" | with one spring or rubber bands and much friction it did not find the release within two minutes | the launcher is still drawn: stay clear. `clear`, `cock` (it only winds the line in now), `arm`, `fire` |
 | `ANGLE_SENSOR` | the lever on the gear stand does not follow the bumps of the main gear | battery unplugged, USB in: turn the hand crank, `I` must come and go 6 times per turn; bend or clean the contact |
 | `SWITCH_DISAGREE` | `SW_HOME` (right lever) does not agree with the count | look at the carriage. Really at the front: `cal rest`, `clear`. Drawn: repair the contact, `clear` |
 | `cock` refused `NOT_SEATED` | the dart does not press the left lever | push the dart right home, look for `S` in `sw`; on the bench only: `set require_seated false` |
@@ -46,5 +49,6 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | No KEDGE WiFi | XIAO not powered or crashed | Loop plug in? 5 V at the XIAO? Press reset |
 | Warning `tail_up` after the anchor | the drills are not all the way in, so the tail still stands up | release, choose softer ground, anchor again; no pull on the line |
 | A motor turns the wrong way | Leads reversed | Loop plug out, swap that motor's two thin input wires at its driver (section 6, "Reverse a motor"); only if just one drill is wrong, swap that drill's motor leads |
-| Current trip during anchoring | Stall on a stone, or the trip set too low | Re-measure the stall currents (firmware/dart/BENCH_TEST.md) and set them in `kedge_logic.h` |
+| Current trip during anchoring | Stall on a stone, or the trip set too low | Measure the stall currents again (firmware/dart/BENCH_TEST.md) and set them in `kedge_logic.h` |
+| A pod hangs a little low although it is folded | its printed coupler slipped on the motor shaft in a hard landing | hold `!` until the pods stop; still low: print `coupler_L` / `coupler_R` again (plate B). It can still anchor like that |
 | INA219 or BNO085 not found | I2C wiring | `z` key scans; SDA and SCL must not be swapped |

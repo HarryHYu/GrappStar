@@ -3,7 +3,7 @@
 Diagram: `system_electrical.svg` / `system_electrical.png` (source `system_electrical.dot`). The ESP32 pin
 table is owned by `firmware/base/WIRING.md` and `firmware/base/grappstar_base/pins.h`; this page shows how the
 whole rover is powered and connected. If this page and WIRING.md ever disagree on a pin, WIRING.md wins. The base has
-one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.0`).
+one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.1`).
 
 ## 1. What is on the rover
 
@@ -42,7 +42,7 @@ Why it is laid out this way:
   ground path through USB, the Jetson and its barrel lead, so if the BTS7960 B- screw came loose the wiper current
   would try to return through the thin GND jumper and the USB cable. Keep the B- screw tight (tug test) and never
   run the wiper with B- disconnected.
-- The wiper and the Jetson share the pack. A wiper stall (about 18 A) makes the pack voltage sag; with a low pack
+- The wiper and the Jetson share the pack. A blocked motor (12 A or more) makes the pack voltage sag; with a low pack
   that sag can brown out the Jetson. Charge the pack when it reads 3.6 V per cell at rest (10.8 V).
 
 ## 3. Wires and connectors
@@ -59,10 +59,10 @@ Why it is laid out this way:
 | S3 | RC832 AV out | DIGITNOW video in | | yellow RCA | Video only; audio not used |
 | S4 | Jetson USB-A | Kiyo X | | its own USB plug | |
 | L1 | ESP32 pins | BTS7960 RPWM, LPWM, R_EN, L_EN, IS, VCC, GND | 26 to 28 AWG | Dupont jumpers | Pins in firmware/base/WIRING.md (GPIO 4, 5, 6, 7, IS on 1) |
-| L4 | ESP32 pins | SW_HOME (GPIO21), SW_SEATED (GPIO41), SW_INDEX (GPIO40) | 26 AWG twisted pair | Dupont at the ESP32, M3 ring or solder at the contact | One wire to the pin, the other to GND |
+| L4 | ESP32 pins | SW_HOME (GPIO21), SW_SEATED (GPIO41), SW_INDEX (GPIO40) | 26 AWG twisted pair | plug at the ESP32; at the contact the bare end goes once round the screw, under its head | One wire to the pin, the other to GND |
 | L6 | BTS7960 B+ | ESP32 battery pin through the 100 k / 22 k divider | 26 AWG | solder the 100 k resistor right at the B+ screw (in heat shrink), so the long wire only carries the divided voltage; the 22 k goes from the pin to GND at the ESP32 | 12.6 V reads 2.27 V at the pin |
 
-Gauges assume runs under 0.5 m. 14 AWG carries the 18 A wiper stall; 18 AWG is fine for the Jetson (about 2.5 A at
+Gauges assume runs under 0.5 m. 14 AWG carries what the motor takes when it is blocked (12 A by the present guess, the 20 A fuse ends it); 18 AWG is fine for the Jetson (about 2.5 A at
 10 V); 22 AWG is fine for the RC832 (about 0.2 A).
 
 ## 4. First power-on sequence (do it in this order, once, after any rewiring)
@@ -113,7 +113,7 @@ unplug the battery.
 - Battery unplugged before you touch, add or move any wire, or fit a fuse. This killed the first XIAO.
 - Battery unplugged before you plug the ESP32 into the Mac. Flash from the Mac; battery out is enough, the
   wiring can stay on the board (firmware/base/README.md).
-- Charge the LiPo at 3.6 V per cell at rest (10.8 V). Never run it below 3.3 V per cell under load (9.9 V); the
+- Charge the LiPo when it reads 3.6 V per cell at rest (10.8 V). Never run it below 3.3 V per cell under load (9.9 V); the
   firmware reports `vbat`.
 - On the dart, never put 3V3 on a DRV8833 pad called VIN, VCC or VM: on these carriers that is the motor supply.
 - Dart: power loop plug out whenever a wire moves or USB is plugged in (the dart run sheet rule).

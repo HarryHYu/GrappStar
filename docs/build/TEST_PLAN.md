@@ -35,7 +35,8 @@ Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, neve
 
 ## C. Both together, on the ground
 
-The base on its board on the grass with a heavy crate on it, not on the rover yet. Dart batteries charged.
+The base on its board on the grass with a heavy crate on it, not on the rover yet. Dart batteries charged. **Every time you change the springs, tell
+the base how many are in** (`set springs` 1, 2 or 3): with the wrong number it can stop half way, or let go by itself.
 
 | Step | Do | Good when |
 |---|---|---|

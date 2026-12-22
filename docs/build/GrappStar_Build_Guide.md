@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-23 04:31 Sydney time from commit `88dd255`.
+Built 2026-12-23 05:15 Sydney time from commit `2ce50b6`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -1008,7 +1008,7 @@ appendix at the end of this guide), which also has the parts list, the print lis
 reel works.
 
 
-> NOT IN THE REPO YET: `base/out/d51/guide.pdf` (written by cad-infra (assembly pipeline)). Re-run `python3 docs/build/make_guide.py` after it lands and this section fills in.
+Present: `base/out/d51/guide.pdf` (attached at the end of this guide).
 
 
 General rules for the base:
@@ -1071,7 +1071,7 @@ Power loop plug OUT before any wire moves, before USB goes in, and whenever the 
 
 *From `firmware/dart/WIRING.md`:*
 
-### KEDGE dart wiring (firmware v4.5, dart v37)
+### KEDGE dart wiring (firmware v4.6, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
 `docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v37/wire_cut_list.csv` (48 wires); the wire
@@ -1089,7 +1089,7 @@ numbers below are its numbers.
 
 #### Pins
 
-Pin map (firmware v4.5, dart v37):
+Pin map (firmware v4.6, dart v37):
 
 | XIAO pin | Goes to | What it drives |
 |---|---|---|
@@ -1277,7 +1277,7 @@ changing a sign in the firmware.
 
 *From `firmware/dart/BENCH_TEST.md`:*
 
-### KEDGE dart bench test (firmware v4.5, dart v37)
+### KEDGE dart bench test (firmware v4.6, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -1293,7 +1293,7 @@ When to run each part:
 | Steps | When |
 |---|---|
 | 0 to 2, and the direction + free current parts of 3 to 6 | motors wired but nothing on their shafts (bench supply) |
-| stall at the end stops in 3 to 6, the holding check 3b, then 7 to 10 | assembled: hull closed, leg and pods fitted (run sheet done) |
+| stall at the end stops in 3 to 6, the holding check 3b, then 7 to 10 | assembled: covers on, pods and leg fitted (run sheet step 4.22 done) |
 | 11, and 12 step 4 (camera picture) | after the Jetson, RC832 and capture card are set up (rover section) |
 
 You need: charged 18350 cells (XTAR MC2), multimeter, phone or laptop on WiFi `KEDGE`, a stopwatch, a tray or bucket
@@ -1331,12 +1331,12 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse), as in run sheet step 7.5.
   the LiPo. "The battery voltage" means: the bench supply voltage, metered at INA219 VIN+ to ground (about 8.0 V).
 - **USB out** while the bench supply is connected, exactly as with the battery.
 - The assembled steps (end-stop stalls in 3 to 6, then 7 to 10) use the real cells and the power loop plug.
-- **Before the cells go in: LiPo unplugged, remove the bench leads** (unclip, or desolder the two temporary wires). Nothing of the bench supply may stay inside the hull.
+- **Before the cells go in: LiPo unplugged, remove the bench leads** (unclip, or desolder the two temporary wires). Nothing of the bench supply may stay inside the dart.
 
 #### Step 0. Set up
 
 1. **Battery unplugged.** Wiring done and meter-checked (WIRING.md). Firmware flashed (README.md).
-2. Loose motors on the bench, or the assembled dart (hull closed, run sheet done) with the leg and the pods free to
+2. Loose motors on the bench, or the assembled dart (covers on, run sheet done) with the leg and the pods free to
    swing, folded. Nothing near the augers. Fingers clear.
 3. The u.FL antenna must be clicked onto the VTX before any power (a VTX without its antenna can burn out). Unplug USB.
    Then insert the power loop plug. Nothing moves, nothing gets warm in 30 s. If anything heats: pull the plug.
@@ -1365,11 +1365,11 @@ INA219. Then, with the power off (plug out or LiPo unplugged), plug in USB: Seri
 #### Step 2. BNO085 and attitude
 
 1. Press `b`: roll, pitch and |a| about 1.00 g with the dart still.
-2. Status `IDLE`, no key pressed, hands off the legs. Tilt the dart nose up: roll or pitch changes by about 90 (which
+2. Status `IDLE`, no key pressed, hands off the leg and the pods. Tilt the dart nose up: roll or pitch changes by about 90 (which
    one depends on how the chip sits; step 7 maps the axes). Roll it on its side: the other one changes by about 90.
 3. Orientation: dart flat on its belly, the third status line says `upright` and `tilt` under 15.
    Lay it on its side: `side` (tilt about 90). On its back: `inverted`. If belly down reads `inverted`, the BNO085 board
-   sits upside down in the hull: set `imuUpAxis = -3` in step 10. If belly down reads `side`, the board stands on edge:
+   sits upside down on its deck: set `imuUpAxis = -3` in step 10. If belly down reads `side`, the board stands on edge:
    find the up axis in step 7 and set `imuUpAxis` to it. This matters: `/auto` rights the dart first whenever the
    tilt is 15 deg or more, so a wrong axis makes it try to right a dart that already lies on its belly.
 4. If `BNO085 MISSING`: battery unplugged, check wires. Then, plug still out, plug in USB: Serial `z` must list 0x4a (or 0x4b).
@@ -1391,35 +1391,47 @@ the motor supply on that board: do not connect 3V3 to it (WIRING step B6).
    Write down that mA: **deploy stall = ____ mA**. While moving freely, `current` reads **deploy free = ____ mA**.
 3. Hold `pods up` (`!`) until they fold and stop by themselves.
 4. **Pods travel time.** Speed 255. Pods stowed. Hold `1` and time with the stopwatch from the start until the pods hit
-   the down stop: **pods travel = ____ ms** (default 1400). This goes into `podsTravelMs` (step 10). The firmware uses
+   the down stop: **pods travel = ____ ms** (default 1550). This goes into `podsTravelMs` (step 10). The firmware uses
    it to tell a stall in soil (keep milling) from the down stop, so measure it carefully: repeat three times, take the
    middle value. Bring the pods back up with `!`.
 
-#### Step 3b. Stopped deploy worm: holding check (assembled, battery unplugged)
+#### Step 3b. Do the pods hold when they are pushed? (assembled, battery unplugged)
 
-Why: in the landing simulation an impact puts up to **2.1 N m** (median 0.88 N m) through the stopped deploy
-worm, while the deploy N20 drives with only about 0.21 N m at stall. How much a stopped worm holds has never been
-measured. Both pods load the same worm through the stiff coupler axle, so loading one pod tests the whole worm.
+Why: when the dart lands, the tail slaps down and the pods want to swing on, down, by themselves. Two small printed
+couplers stop them (one on each end of the pod motor's shaft, no glue). By calculation each one holds about 0.47 N m,
+with friction about twice that. An average landing stays under it, the hardest one does not. This test shows whether the
+couplers sit as they should, **without breaking them. Do not hang more on a pod than the table says.**
 
-1. **Battery unplugged** (the worm must hold with no power, as at the landing). Pods folded with `!` before.
-2. Lay the dart on its side on the bench edge, the hull clamped or taped down on a folded towel, so that one pod arm
-   sticks out roughly level beyond the edge. Hang the load from a loop of string round the DRILL MOTOR CAN right at
-   the arm (never on the auger flights, never on the leads), hanging straight down, 5 cm above a towel on the floor.
-3. Measure **R** = the distance from the pod pivot axis (the centre of the coupler) to the string, in metres. The mass
-   for a torque T is m = T / (9.81 x R). For 2.1 N m: R 0.05 m = 4.3 kg, 0.06 m = 3.6 kg, 0.08 m = 2.7 kg,
-   0.10 m = 2.1 kg. Water bottles in a bag are fine; weigh them on a kitchen scale.
-4. Start with the mass for 0.9 N m, then add in steps of 0.5 kg up to the 2.1 N m mass, 10 s at each step. Mark the
-   arm and the hull with a pen line first: the pod must not creep away from the line, and nothing may click or crack.
-5. Do it again in the other direction (turn the dart over so the same load pushes the pod the other way).
+1. Hold `1` for about 0.8 s, so that both pods hang about half way. STOP. **Plug out**: the motor must hold them with no
+   power, as at a landing.
+2. Lay the dart belly down on the edge of a table, on a folded towel, the pods and the tail past the edge. Hold the nose
+   down with your hand. Put a loop of string round the ARM of one pod (the printed part, never round the screw, never
+   on the wires).
+3. Measure **R**: from the round cap of the pod (where it turns) to the string, level, not along the arm. Hang this on the string:
 
-Pass figure: **holds 2.1 N m for 10 s in both directions**, the pod back on its pen line within about 2 deg when
-unloaded, no click, no crack: **holding = ____ N m (direction 1), ____ N m (direction 2)**.
-- Slips between 0.9 and 2.1 N m: the median landing is held but the hardest landings can turn the pods. Write the slip
-  torque down. No field shots yet: the deploy may need a positive lock or a stiffer coupler. Bench and soil tests may
-  go on.
-- Slips below 0.9 N m, or the coupler turns on the stub or in the arm: not ready to fly. Check the coupler press fits
-  (CA on the stub and in the arm head) and the worm gearbox, then test again.
-- Afterwards drive the pods with `!` to their fold stop again (a slip moves them away from the firmware's count).
+| R | Mass for 0.45 N m |
+|---|---|
+| 5 cm | 0.92 kg |
+| 8 cm | 0.57 kg |
+| 10 cm | 0.46 kg |
+
+   (Any other R: mass in kg = 4.6 / R in cm. A water bottle on the kitchen scale is fine.)
+4. Draw a pen line across the pod and the frame first. Let the weight hang for **10 s**. The line must still fit when you
+   take it off, and nothing may click. A little spring back is normal. Then the other pod.
+5. The other direction: lay the dart on its back in the same way and do both pods again.
+6. Last, dart on its belly again: **both pods together**, the same mass on each (0.45 N m each, 0.9 N m in total), 10 s.
+   That is the end of the test. Not more.
+
+Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ kg, both together ok / slipped.**
+
+- It holds: good.
+- It slips with less: stop here and send a photo of both couplers. They are the parts `coupler_L` and `coupler_R` on
+  plate B, 0.1 g each to print again.
+- Afterwards hold `!` until the pods stop by themselves.
+
+**What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they
+should be folded. Hold `!` until they stop. If they do not come up fully, print the two couplers again. The dart can still
+anchor like that: the worn side of the coupler only matters for folding.
 
 #### Step 4. Drills (DRV#2 A, both motors)
 
@@ -1455,14 +1467,14 @@ unloaded, no click, no crack: **holding = ____ N m (direction 1), ____ N m (dire
 #### Step 7. BNO085 axes (for the Jetson flight analysis)
 
 This step needs power for the IMU while you turn the dart by hand: status `IDLE` (not armed), nobody else on the
-page or the Jetson, no key pressed, hands off the legs and augers.
+page or the Jetson, no key pressed, hands off the leg, the pods and the augers.
 
 1. Lay the dart flat, belly down. Open `http://192.168.4.1/flightlog` and look at the last sample: `ax, ay, az`.
    The axis reading about +9.8 points **up**.
 2. Stand the dart on its tail, nose up: the axis reading about +9.8 points to the **nose**.
 3. Lay it on its right side: the axis reading +9.8 points **left**.
 4. Write: **nose = ___ (e.g. +x), left = ___, up = ___**. The Jetson flight analysis needs this mapping.
-5. In the hull the BNO085 lies flat on deck 1, parts up (up = +z), with its printed arrow to the nose. If that arrow is Y, the nose is +y (`imuNoseAxis = 2`); if it is X, the nose is +x (`imuNoseAxis = 1`).
+5. In the dart the BNO085 lies flat on deck 1, parts up (up = +z), with its printed arrow to the nose. If that arrow is Y, the nose is +y (`imuNoseAxis = 2`); if it is X, the nose is +x (`imuNoseAxis = 1`).
    The check in this step decides, not the arrow.
 6. The firmware needs two of them too (step 10): `imuUpAxis` = the up axis, `imuNoseAxis` = the nose axis, coded
    1 = x, 2 = y, 3 = z, with a minus sign for a minus axis (up = -z means `imuUpAxis = -3`). With `imuNoseAxis` set the
@@ -1480,7 +1492,7 @@ page or the Jetson, no key pressed, hands off the legs and augers.
 5. Open `http://192.168.4.1/stop` to disarm.
 
 **Safe to touch, after any arm or auto test:** press STOP, check the status is not `ARMED`, `FLIGHT`, `ANCHORING` or
-`RELEASING` (`IDLE`, `LANDED` or `ANCHORED` is fine), pull the power loop plug (or unplug the bench LiPo), and only then pick the dart up or touch a leg. An
+`RELEASING` (`IDLE`, `LANDED` or `ANCHORED` is fine), pull the power loop plug (or unplug the bench LiPo), and only then pick the dart up or touch a pod or the leg. An
 armed dart can start the auto sequence by itself after a knock.
 
 #### Step 8b. Optional video switch (only if you fitted it, WIRING.md "Optional: video power switch")
@@ -1488,15 +1500,15 @@ armed dart can start the auto sequence by itself after a knock.
 1. RC832 on, picture visible. Press `video off` on the page: the picture goes within 1 s. Press `video on`: it comes back.
 2. Press `arm / disarm` with the video off: arming switches it back on. Press it again to disarm.
 
-#### Step 9. Anchor and release on soil (assembled, hull closed)
+#### Step 9. Anchor and release on soil (assembled, covers on)
 
 1. **Battery unplugged.** Leg and pods folded. Lay the dart on the damp soil, belly down, nose clear of the tray wall. Plug in.
 2. Page: press `AUTO anchor`. This is what you should see:
    - `auto: upright (tilt N deg)` (no righting). The pods start to swing down and stop for a moment at about 10 deg while
      the drills come up to speed.
-   - **The tail lifts off the ground, up to about 24 deg.** That is normal: the pods stand the dart up on its drill tips.
+   - **The tail lifts off the ground, up to about 26 deg.** That is normal: the pods stand the dart up on its drill tips.
      `current` rises by about 110 mA. Write that rise down: **pods carrying the tail = ____ mA**.
-   - `drills finishing`: the screws pull themselves in, the tail comes back down and the dart slides back about 10 cm.
+   - `drills finishing`: the screws pull themselves in, the tail comes back down and the dart slides back about 11 cm.
      This takes 5 to 25 s. Then `ANCHORED`.
    - A **gentle** pull on the line by hand (about the weight of a mug, 2 to 3 N) helps the screws to bite. A strong pull
      (over 5 N) drags the dart out of its holes instead.
@@ -1535,7 +1547,7 @@ The four-motor arrays are in the order {deploy, leg (the `KICK` channel), drills
 | `stallMa[DRILLS]` | 85 % of drill pair stall | 600 |
 | `freeMa[...]` | measured free currents (steps 3 to 5) | 30, 30, 70, (45) |
 | `loadMa[...]` | typical working current in soil (step 9) | 40, 70, 420, 130 |
-| `podsTravelMs` | pods travel stowed to down at full speed (step 3.4, the middle of three timings, in the air) | 1400 |
+| `podsTravelMs` | pods travel stowed to down at full speed (step 3.4, the middle of three timings, in the air) | 1550 |
 | `kickSwingMs` | leg swing from step 5 (the firmware's own `leg travel` number), in ms | 3800 |
 | `impactG` | under the `peak_g` of a real landing (step 8 and the first shots), over 2 g | 3.5 |
 | `kickMaxMs` | leg fold time limit: 2 x leg swing time, at least 8000 | 15000 |
@@ -1557,14 +1569,19 @@ Re-run `test/run_tests.sh`, upload, repeat steps 3 and 5 and step 9 once to see 
 From the Jetson on `KEDGE`: `python3 -m grappstar dart status` (the jetson package).
 Phase `IDLE`, fields present. Or simply `curl http://192.168.4.1/status`.
 
-#### Step 12. Re-check the wiring inside the closed hull
+#### Step 12. Look at the wires again after the tests
 
-The run sheet (8e) closes the hull before the legs go on. This step is a re-check after all the tests.
-1. **Battery unplugged.**
-2. Check the routing (the route column of `kedge/pack_v37/wire_cut_list.csv`): drill wires with a loop at each side for
-   the pod swing; the leg pair clear of the leg; nothing crossing a hinge; nothing pinched. DRV#2 B stays empty.
-3. Insert the plug and repeat steps 3 and 5 (one swing each way) to make sure no wire catches. Then fold the pods
-   (`!`) and the leg (`@`) to their stops.
+1. **Battery unplugged.** Take the tail cover off (two screws, untie the line) and slide the belly cover off to the tail.
+2. Look at each of these:
+   - Drill wires: on each side they come out through a narrow upright slot in the rail, one wire above the other. The slot
+     grips them: that is wanted. Between the slot and the pod they must bow freely and not be tight with the pod down.
+     A wire with a cut or a flat spot at the slot: replace it.
+   - The two wires of the pod motor and of the leg motor go up behind the leg motor's holder. None of them may lie where
+     the covers slide.
+   - No wire touches the leg or a screw.
+   - DRV#2: the two pads BOUT1 / BOUT2 stay empty.
+3. Covers back on (belly cover, then the tail cover, line tied again). Plug in and swing the pods and the leg once each
+   way. Watch the drill wires while the pods move. Then fold the pods (`!`) and the leg (`@`) to their stops.
 4. Camera (after the RC832 is set up): switch on the RC832 and check the picture.
 
 Bring back: the numbers from steps 1 to 5, 7 and 9. They go into `Tuning` and the REPORT.
@@ -1572,14 +1589,14 @@ Bring back: the numbers from steps 1 to 5, 7 and 9. They go into `Tuning` and th
 
 # 7. Electronics and wiring (base and rover)
 
-Battery unplugged for every step in this section. Two documents, used in this order:
+Battery unplugged for every step in this section. New to soldering? `docs/build/ELECTRONICS_BUILD.pdf` has the same wiring joint by joint, with
+the solder skills, a picture and a meter check after every group of wires (its section 5 is the base, section 6 the rover).
 
-1. **Base electronics bay, on the bench** (7.2, `firmware/base/WIRING.md`): wire the ESP32, the BTS7960, the
-   battery divider and the three contacts, run the meter checks, first power with the ESP32 on the Mac's USB. Then
-   the first page of `firmware/base/README.md` and `firmware/base/BENCH_TEST.md` part 1.
+1. **Base electronics, on the table** (7.2, `firmware/base/WIRING.md`): wire the ESP32, the BTS7960 and the small board with the
+   resistors, run the meter checks, first power with the ESP32 on the Mac's USB. Then `firmware/base/BENCH_TEST.md` part 1. The boards go
+   into the printed box, and the three contacts get their wires, in base stage 5.
 2. **The whole rover** (7.1, the system page): the XT60 Y harness, the fuses, the Jetson and video, and the first
-   power-on of everything together (its part 4). Do this once the base is assembled and on the rover (order of
-   work step 9), and again after any rewiring.
+   power-on of everything together (its part 4). Do this when the Jetson joins (order of work step 8), and again after any rewiring.
 
 One-page printable pin sheets for the bench: `docs/build/Wiring_Cheat_Sheet_Base.pdf` (base ESP32-S3) and
 `docs/build/Wiring_Cheat_Sheet_Dart.pdf` (dart XIAO).
@@ -1597,7 +1614,7 @@ always come from WIRING.md.
 Diagram: `system_electrical.svg` / `system_electrical.png` (source `system_electrical.dot`). The ESP32 pin
 table is owned by `firmware/base/WIRING.md` and `firmware/base/grappstar_base/pins.h`; this page shows how the
 whole rover is powered and connected. If this page and WIRING.md ever disagree on a pin, WIRING.md wins. The base has
-one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.0`).
+one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.1`).
 
 #### 1. What is on the rover
 
@@ -1636,7 +1653,7 @@ Why it is laid out this way:
   ground path through USB, the Jetson and its barrel lead, so if the BTS7960 B- screw came loose the wiper current
   would try to return through the thin GND jumper and the USB cable. Keep the B- screw tight (tug test) and never
   run the wiper with B- disconnected.
-- The wiper and the Jetson share the pack. A wiper stall (about 18 A) makes the pack voltage sag; with a low pack
+- The wiper and the Jetson share the pack. A blocked motor (12 A or more) makes the pack voltage sag; with a low pack
   that sag can brown out the Jetson. Charge the pack when it reads 3.6 V per cell at rest (10.8 V).
 
 #### 3. Wires and connectors
@@ -1653,10 +1670,10 @@ Why it is laid out this way:
 | S3 | RC832 AV out | DIGITNOW video in | | yellow RCA | Video only; audio not used |
 | S4 | Jetson USB-A | Kiyo X | | its own USB plug | |
 | L1 | ESP32 pins | BTS7960 RPWM, LPWM, R_EN, L_EN, IS, VCC, GND | 26 to 28 AWG | Dupont jumpers | Pins in firmware/base/WIRING.md (GPIO 4, 5, 6, 7, IS on 1) |
-| L4 | ESP32 pins | SW_HOME (GPIO21), SW_SEATED (GPIO41), SW_INDEX (GPIO40) | 26 AWG twisted pair | Dupont at the ESP32, M3 ring or solder at the contact | One wire to the pin, the other to GND |
+| L4 | ESP32 pins | SW_HOME (GPIO21), SW_SEATED (GPIO41), SW_INDEX (GPIO40) | 26 AWG twisted pair | plug at the ESP32; at the contact the bare end goes once round the screw, under its head | One wire to the pin, the other to GND |
 | L6 | BTS7960 B+ | ESP32 battery pin through the 100 k / 22 k divider | 26 AWG | solder the 100 k resistor right at the B+ screw (in heat shrink), so the long wire only carries the divided voltage; the 22 k goes from the pin to GND at the ESP32 | 12.6 V reads 2.27 V at the pin |
 
-Gauges assume runs under 0.5 m. 14 AWG carries the 18 A wiper stall; 18 AWG is fine for the Jetson (about 2.5 A at
+Gauges assume runs under 0.5 m. 14 AWG carries what the motor takes when it is blocked (12 A by the present guess, the 20 A fuse ends it); 18 AWG is fine for the Jetson (about 2.5 A at
 10 V); 22 AWG is fine for the RC832 (about 0.2 A).
 
 #### 4. First power-on sequence (do it in this order, once, after any rewiring)
@@ -1707,7 +1724,7 @@ unplug the battery.
 - Battery unplugged before you touch, add or move any wire, or fit a fuse. This killed the first XIAO.
 - Battery unplugged before you plug the ESP32 into the Mac. Flash from the Mac; battery out is enough, the
   wiring can stay on the board (firmware/base/README.md).
-- Charge the LiPo at 3.6 V per cell at rest (10.8 V). Never run it below 3.3 V per cell under load (9.9 V); the
+- Charge the LiPo when it reads 3.6 V per cell at rest (10.8 V). Never run it below 3.3 V per cell under load (9.9 V); the
   firmware reports `vbat`.
 - On the dart, never put 3V3 on a DRV8833 pad called VIN, VCC or VM: on these carriers that is the motor supply.
 - Dart: power loop plug out whenever a wire moves or USB is plugged in (the dart run sheet rule).
@@ -1723,7 +1740,7 @@ unplug the battery.
 
 ### Base station wiring
 
-For firmware `base-3.0.0`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
+For firmware `base-3.0.1`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
 BTS7960, the board with a big black finned heat sink and four big screw terminals. The pin numbers are the ones in
 `grappstar_base/pins.h`. This wiring has not been tested on a real base yet: check every step with the multimeter.
 
@@ -1862,12 +1879,12 @@ You need: multimeter, the 20 A fuse lead (XT60 lead #2), resistors 2 x 10 k, 1 k
 Rules for both boards: battery unplugged (dart: power loop plug out) before the USB cable goes in. Use a data USB
 cable. Flash the dart XIAO before it is soldered in.
 
-## 8.1 Base: ESP32-S3 DevKitC-1-N8
+## 8.1 Base: ESP32-S3 DevKitC-1
 
 
 *From `firmware/base/README.md`:*
 
-### GrappStar base station firmware (base-3.0.0)
+### GrappStar base station firmware (base-3.0.1)
 
 This is the program for the computer board in the base (ESP32-S3 DevKitC: a black board as long as a finger, with two USB
 sockets side by side). It runs the one wiper motor that draws the launcher, fires it and winds the line in, and it reads the
@@ -1899,8 +1916,8 @@ parts D54). It has passed its tests on a computer; it has not run a real base ye
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, line ending "Newline", tap RST | a line with `"evt":"BOOT"`, `"fw":"base-3.0.0"`, `"phase":"REST"`, then lines starting `{"tel":` running by ten times a second | nothing at all: wrong socket, or "USB CDC On Boot" was not Enabled. `"phase":"COCKED"`: the wire on pin 21 is off; the base takes that for a drawn launcher, on purpose |
-| type `{"id":1,"cmd":"ping"}`, Enter | `{"id":1,"ok":true,"fw":"base-3.0.0",...}` between the other lines (untick Autoscroll to read) | line ending is not "Newline". `BAD_JSON`: a typing mistake, use straight quotes |
+| Tools > Serial Monitor, line ending "Newline", tap RST | a line with `"evt":"BOOT"`, `"fw":"base-3.0.1"`, `"phase":"REST"`, then lines starting `{"tel":` running by ten times a second | nothing at all: wrong socket, or "USB CDC On Boot" was not Enabled. `"phase":"COCKED"`: the wire on pin 21 is off; the base takes that for a drawn launcher, on purpose |
+| type `{"id":1,"cmd":"ping"}`, Enter | `{"id":1,"ok":true,"fw":"base-3.0.1",...}` between the other lines (untick Autoscroll to read) | line ending is not "Newline". `BAD_JSON`: a typing mistake, use straight quotes |
 | look at `"sw"` | `{"H":1,"S":1}`: both contacts closed | |
 | pull the wire off pin 21, put it back | `H` goes away and comes back | wrong pin: count again from the print on the board |
 | the same with pin 41 | `S` goes and comes back | the same |
@@ -1998,15 +2015,13 @@ at every point, and random commands with broken contacts and wrong gears. Look f
 
 ## 8.2 Dart: XIAO ESP32S3
 
-Arduino IDE: board XIAO_ESP32S3, Tools > USB CDC On Boot: Enabled (the sketch refuses to compile otherwise).
-Library: Adafruit BNO08x (the INA219 library is no longer needed). Open `firmware/dart/kedge_dart/kedge_dart.ino`. After the first USB
-upload you can upload over WiFi (port "kedge"). On a bare XIAO the `z` scan finds nothing: 0x40 and 0x4a only
-appear once the INA219 and BNO085 are wired.
+One library is needed here: Adafruit BNO08x. After the first upload by USB you can upload over WiFi (port "kedge"). On a bare XIAO the `z`
+scan finds nothing: 0x40 and 0x4a only appear once the two sensors are wired.
 
 
 *From `firmware/dart/README.md`:*
 
-### KEDGE dart firmware v4.5 (dart v37, also runs v35 and v36)
+### KEDGE dart firmware v4.6 (dart v37, also runs v35 and v36)
 
 This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
 socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
@@ -2037,7 +2052,7 @@ the flight, and takes commands over WiFi.
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.5 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
+| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.6 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
 | type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
 | type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
 | type `4`, Enter | `refused: no foot on this dart` | |
@@ -2082,8 +2097,8 @@ arduino-cli lib install "Adafruit BNO08x"
 arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all firmware/dart/kedge_dart
 ```
 
-v4.5, 22 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,026,295 B flash (30 %),
-70,900 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
+v4.6, 22 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,026,579 B flash (30 %),
+70,916 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
 refuses to compile, on purpose).
 
 #### Driving it
@@ -2119,6 +2134,8 @@ refuses to compile, on purpose).
   that the drills can still be backed out in firmer loam.
 - v4.5: the drills are at full speed before their tips touch the ground, they run on until the tail is back down, and an
   anchor with the tail still up says so (`tail_up`).
+- v4.6: a pod that slipped on its motor in a hard landing (it hangs a little low) no longer spoils the count. `/auto`
+  waits up to 4 s for a silent tilt sensor before it decides.
 - **Power on with the leg and the pods folded** (drive them to stall toward fold with `@` and `!` before loading the
   dart). The firmware counts their travel from power-on to tell a jam from the fold stop.
 
@@ -2503,7 +2520,7 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v4.5): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+Dart keys (firmware v4.6): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
 `#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 #### Tell the Jetson how the IMU sits in the dart
@@ -2976,17 +2993,18 @@ Never move the USB plug with the battery in. On the rover, where CALIBRATION.md 
 you can touch a contact while reading `sw`, pull the fused motor plug instead (lead #2: motor dead, ESP32 and Jetson
 still powered).
 
-Sections 1 to 3 are done on the bench with the bare motor, right after the bench test (section 11.1). The pull on the line
-(section 4) needs the assembled base with two or three springs and a luggage scale, and it must be done before the first tow. The
-limit of the draw (section 5) and the look at the shot (section 6) go with test stages 5 and 6. The values stay in the ESP32.
-Until the pull is calibrated the base uses a guess from the physics model and the operator page refuses to tow.
+Sections 1 to 3 are done on the bench with the bare motor, right after the bench test part 1 (section 11.1). **Section 3b comes in the
+assembled base, before the first draw**: five minutes that teach it the friction and the cam. The pull on the line
+(section 4) needs a luggage scale and must be done before the first tow. The limit of the draw (section 5) and the look at the shot
+(section 6) go with the first draws and shots (BENCH_TEST part 2, C). The values stay in the ESP32. Until the pull is calibrated the base uses a guess
+from the physics model and the operator page refuses to tow.
 
 
 *From `firmware/base/CALIBRATION.md`:*
 
 ## Base station calibration
 
-Firmware `base-3.0.0`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
+Firmware `base-3.0.1`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
 motor, the rest in the assembled base. In this order, because each one uses the ones before.
 
 - Commands go into the Arduino Serial Monitor (line ending "Newline"), or on the Jetson into `python3 -m grappstar base console`
@@ -3019,6 +3037,24 @@ The three weights and the turns in 30 seconds from the motor test (`base/stages/
 they are in, `python3 firmware/base/tools/gen_params.py` and a new upload. The firmware then knows the real speed, strength and
 current limits, and the warning "motor not measured" is gone.
 
+### 3b. Friction and cam of the assembled base (before the first draw)
+
+Gears, bearings and the drum rub, so the motor in the finished base draws more than the bare one. The base must know how much, because
+it feels a tight line and the springs by the current above that. In the same run it learns how fast the shaft really turns and how
+wide the printed bumps really press the `SW_INDEX` lever. No springs needed. Carriage at the front, no dart.
+
+1. Two metres of line loose on the ground, nothing tied to its end, nobody near the drum. Battery in.
+2. `{"id":1,"cmd":"set","key":"line_m","val":6}` (only so that the pull limit does not end the run early).
+3. `{"id":2,"cmd":"reel","duty":1.0,"max_n":50}`. The line comes in, 9 cm a second: you have about 20 seconds. Count to three,
+   `{"id":3,"cmd":"cal","what":"free"}`, count to three again, `{"id":4,"cmd":"stop"}`. Stop before the end of the line reaches the launcher.
+4. `{"id":5,"cmd":"get","key":"free_a"}`: 1.5 to 2.5 is fine. Over 3: something rubs. Turn the hand crank and look for it before you go on.
+5. Pull the line out again (BENCH_TEST.md, end of part 2) and set `line_m` back to 0.
+
+If the reel ends by itself with `LIMIT`, it rubs a lot: look for it. Nothing found: `set free_a` 2.5 and once more from step 3.
+
+All of it counts at once and stays in the board. Do it again after every change of gears, bearings or drum, and whenever a draw stops with
+"line stays loose", "SW_INDEX edge overdue" or "spring felt, SW_HOME still closed (or cal free)" although nothing is caught.
+
 ### 4. The pull on the line (before the first tow)
 
 There is no force sensor. The base works out the pull from the motor current:
@@ -3030,8 +3066,7 @@ pull at the dart = k_n_per_a x (29 / radius of the line on the drum in mm) x (am
 The operator page refuses a tow until this is calibrated. You need a luggage scale, a solid post (a tree, a fence post) about 5 m in front
 of the launcher, two or three springs fitted, launcher empty with the carriage at the front.
 
-1. **Free current.** Line loose on the ground, nothing pulling: `{"id":1,"cmd":"reel","duty":1.0}`, count to two,
-   `{"id":2,"cmd":"cal","what":"free"}`, `{"id":3,"cmd":"stop"}`. `get free_a` shows about 1.5.
+1. **Free current.** Section 3b once more, now that everything has run in.
 2. Free the drum (`set require_seated false`, `{"id":4,"cmd":"jog","dir":1,"ms":800}`), pull about 5 m of line out, tie the end to the scale and
    the scale to the post. A little slack is fine. Measure from the front of the launcher to the scale, for example 4.8 m:
    `{"id":5,"cmd":"set","key":"line_m","val":4.8}`.
@@ -3056,7 +3091,7 @@ motor early. With one spring more, put it back to 8 first.
 
 ### 6. The draw and the shot
 
-- `COCKED` shows `cock_deg` about 411. Look at the carriage: drawn back about 23 cm, the rack still well in the big gear's teeth. The real
+- `COCKED` shows `cock_deg` about 411 (394 with one spring). Look at the carriage: drawn back about 23 cm, the rack still well in the big gear's teeth. The real
   position may be up to 70 degrees less than the count, never more. If it looks too close to letting go, lower the stop:
   `{"id":1,"cmd":"set","key":"cock_stop_deg","val":395}`.
 - `READY` should say `"taut":true` when a dart is tied on. False: the line was still loose, look at it, then `cock` once more.
@@ -3073,7 +3108,8 @@ own eyes. **Never guess here:** done on a drawn launcher, the next `cock` can fi
 
 ## 11.1 Base
 
-This runs on the bench before the base is assembled (order of work step 7): wiper motor clamped in a vice. Where to type the commands: on the bench (ESP32 on the Mac's USB) in the Arduino Serial Monitor. Once the ESP32 is
+Part 1 runs on the table with the bare motor, as soon as the electronics are wired. Part 2 is for the assembled base (base stage 5, order of
+work step 7). Where to type the commands: on the bench (ESP32 on the Mac's USB) in the Arduino Serial Monitor. Once the ESP32 is
 on the Jetson: `python3 -m grappstar base console` in `~/GrappStar/jetson`. It shows telemetry twice a second and
 every event, and sends what you type: a JSON line, or a word with key=value pairs (`reel duty=0.3 until=stop`,
 `set key=limit_n val=40`), or a bare `stop` / `estop` / `status`; `quit` ends. Only one program may
@@ -3081,12 +3117,11 @@ hold the serial port: stop the operator page and the grappstar service first (`s
 Never move the USB plug with the battery in.
 
 
-
 *From `firmware/base/BENCH_TEST.md`:*
 
 ### Base station bench test
 
-Firmware `base-3.0.0`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
+Firmware `base-3.0.1`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
 checks). This page is in two parts: **Part 1** the electronics with the bare motor, before the launcher is built; **Part 2** the
 assembled base, from rubber bands to three springs. The geometry and the safety distances for Part 2 are in
 `docs/build/TEST_PLAN.md`.
@@ -3140,6 +3175,9 @@ shot empties it.**
 | 4 | battery in, `{"id":1,"cmd":"set","key":"require_seated","val":false}`, then `{"id":2,"cmd":"jog","dir":1,"ms":500}` | the hand crank end turns **counter-clockwise** (seen from the left). That is FORWARD | it turns clockwise: battery out, swap the two motor wires at M+ and M- |
 | 5 | `{"id":3,"cmd":"jog","dir":-1,"ms":1000}` | after about a tenth of a turn the drum turns and would wind line; the big gear stands still | the big gear turns back: its one-way bearing sits the wrong way round |
 
+Then teach it the friction and the cam: **CALIBRATION.md section 3b** (five minutes, two metres of loose line on the drum). Without that a stiff mechanism
+feels like a tight line, and the first draw may stop with "line stays loose" or "spring felt, SW_HOME still closed (or cal free)".
+
 ##### B. Rubber bands instead of springs, no dart, no line
 
 Two strong rubber bands from the anchors to the carriage, just enough to pull it to the front by themselves.
@@ -3147,14 +3185,15 @@ Two strong rubber bands from the anchors to the carriage, just enough to pull it
 1. `{"id":1,"cmd":"set","key":"springs","val":0}`. The base then counts the angle and does not wait to feel a spring. (The setting
    stays in the board. Forget it and the draw stops with "no spring felt": harmless, `set` it, `clear`, `cock` again.)
 2. `{"id":2,"cmd":"set","key":"require_seated","val":false}` (it goes back to true at every restart).
-3. `{"id":3,"cmd":"cock"}`. About 25 small steps forward and back, 80 seconds; `step` counts. At the end `COCKED` and `READY`
+3. `{"id":3,"cmd":"cock"}`. About 24 small steps forward and back, about 80 seconds without a line; `step` counts. At the end `COCKED` and `READY`
    (`"taut":false`, there is no line).
 4. `{"id":4,"cmd":"arm"}` gives a `token`. Within 3 seconds: `{"id":5,"cmd":"fire","token":123456}` with your number (type it all but
-   the number beforehand). Up to a minute later the carriage flies to the front: `FIRED`, then `RESET`.
+   the number beforehand). After about 20 seconds, in a stiff mechanism up to two minutes, the carriage flies to the front: `FIRED`, then
+   `RESET`. Hands stay away all that time.
 5. Do it five times. Look at the gear teeth and the rack after each.
 6. Test the stop: `cock`, and in the middle `stop`. It stops; `cock` again carries on to `READY`. Then fire it empty.
 7. Test the power cut: in the middle of a `cock` pull the 20 A fuse plug AND the USB cable. Nothing may move. USB in, fuse in: `BOOT` with
-   `"phase":"COCKED"`, `"cock_known":false`. `cock` (it now only winds line), `cal seated`, `arm`, `fire`: it takes up to a minute
+   `"phase":"COCKED"`, `"cock_known":false`. `cock` (it now only winds line), `cal seated`, `arm`, `fire`: it takes up to two minutes
    and empties the launcher.
 
 ##### C. One spring, then two, then three
@@ -3164,7 +3203,7 @@ dart is used.
 
 | Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far (dart on the line) |
 |---|---|---|---|---|
-| 1 | about 60 s, 80 s without a line | about 3.5 | up to 30 s | 2 m |
+| 1 | about 60 s, 80 s without a line | about 3.5 | about 20 s, up to two minutes | 2 m |
 | 2 | about 60 s | about 4.5 | about 11 s | 4.4 m |
 | 3 | about 60 s | about 6 | about 11 s | 6 m |
 
@@ -3191,7 +3230,6 @@ To pull line out by hand the drum must be free. It is free after a shot. After w
 ## 11.2 Dart
 
 The dart bench tests are in section 6 (`firmware/dart/BENCH_TEST.md` and the dart's order of work, steps 6 and 8).
-Foot check: key 4 turns the foot auger clockwise seen from the motor end, looking toward the tip.
 
 # 12. First tests, bench to field
 
@@ -3235,7 +3273,8 @@ Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, neve
 
 ### C. Both together, on the ground
 
-The base on its board on the grass with a heavy crate on it, not on the rover yet. Dart batteries charged.
+The base on its board on the grass with a heavy crate on it, not on the rover yet. Dart batteries charged. **Every time you change the springs, tell
+the base how many are in** (`set springs` 1, 2 or 3): with the wrong number it can stop half way, or let go by itself.
 
 | Step | Do | Good when |
 |---|---|---|
@@ -3276,8 +3315,8 @@ lay it in by hand and send a film.
 
 ## Expected numbers (physics model)
 
-Compare your test results with these (D51, `base/physics/d51.py`). They are recomputed from params.py, so after
-you enter the measured spring and wiper numbers and re-run the physics, they update.
+Compare your test results with these (`base/physics/d51.py`). They are worked out from `base/spec/params.py`: when your measured spring and
+motor numbers are in there and the physics has run again, they change too.
 
 
 *From `base/out/d51/physics/RANGE_NOTE.md`:*
@@ -3332,6 +3371,9 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | Motor runs but nothing turns, after a jam | the filament pins broke: they are the fuse of the machine | battery unplugged. Clear the jam first. Push the pieces out with new filament, 1.75 mm. Never a metal pin |
 | `STALL` or `OVERCURRENT` in a draw | something binds, or springs stronger than planned | battery unplugged, turn the hand crank and feel for the tight spot. Do not raise the limit |
 | "no spring felt" in a draw | `springs` not set for what is fitted (rubber bands 0, one spring 1), a broken pin, a loose wire at pin 1; or a motor that is new to the board (its speed is not known yet) | look, `set springs`, `clear`, `cock`. All in order? `clear` and `cock` again, up to three times |
+| "line stays loose: cal free, or line caught" | the base winds and winds but the loose line does not get less: friction it has not been taught, or a loop caught somewhere | battery unplugged, look at the line from the drum to the dart. Free? CALIBRATION.md section 3b, `clear`, `cock` |
+| "spring felt, SW_HOME still closed (or cal free)" | the motor works hard but the right lever says the carriage has not moved: friction it has not been taught, or that contact is stuck closed | look at the carriage. It has moved: bend the lever free. It has not: CALIBRATION.md section 3b |
+| "fire cycle took too long" | with one spring or rubber bands and much friction it did not find the release within two minutes | the launcher is still drawn: stay clear. `clear`, `cock` (it only winds the line in now), `arm`, `fire` |
 | `ANGLE_SENSOR` | the lever on the gear stand does not follow the bumps of the main gear | battery unplugged, USB in: turn the hand crank, `I` must come and go 6 times per turn; bend or clean the contact |
 | `SWITCH_DISAGREE` | `SW_HOME` (right lever) does not agree with the count | look at the carriage. Really at the front: `cal rest`, `clear`. Drawn: repair the contact, `clear` |
 | `cock` refused `NOT_SEATED` | the dart does not press the left lever | push the dart right home, look for `S` in `sw`; on the bench only: `set require_seated false` |
@@ -3359,7 +3401,8 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | No KEDGE WiFi | XIAO not powered or crashed | Loop plug in? 5 V at the XIAO? Press reset |
 | Warning `tail_up` after the anchor | the drills are not all the way in, so the tail still stands up | release, choose softer ground, anchor again; no pull on the line |
 | A motor turns the wrong way | Leads reversed | Loop plug out, swap that motor's two thin input wires at its driver (section 6, "Reverse a motor"); only if just one drill is wrong, swap that drill's motor leads |
-| Current trip during anchoring | Stall on a stone, or the trip set too low | Re-measure the stall currents (firmware/dart/BENCH_TEST.md) and set them in `kedge_logic.h` |
+| Current trip during anchoring | Stall on a stone, or the trip set too low | Measure the stall currents again (firmware/dart/BENCH_TEST.md) and set them in `kedge_logic.h` |
+| A pod hangs a little low although it is folded | its printed coupler slipped on the motor shaft in a hard landing | hold `!` until the pods stop; still low: print `coupler_L` / `coupler_R` again (plate B). It can still anchor like that |
 | INA219 or BNO085 not found | I2C wiring | `z` key scans; SDA and SCL must not be swapped |
 
 # 14. Measure list
@@ -3367,112 +3410,86 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 
 *From `docs/build/MEASURE_LIST.md`:*
 
-## What to measure or confirm (D51 MVP base)
+## What to measure or read
 
-D51 (8 Dec 2026) is the fire-and-reel MVP: one wiper motor, the direction picks cock or reel, a self-clutching winch
-drum (D52, 11 Dec 2026), the rail fixed at 34 deg (base/spec/D51.md). Everything that only the old selector drum, aim train, capstan reel, AS5600
-or N20 needed is gone from this list (the D50 list is on branch archive/d50-final).
+Everything that is still a guess and that only you can measure, in the order in which you meet it. The page `base/spec/ASSUMPTIONS.md` says what was guessed
+instead and what happens if a guess is wrong. Write the numbers into `MEASURE_RESULTS.pdf` or just send them.
 
-Before printing the base, do A1 to A5, A8, group B, H3 and H4 (caliper and hang tests, no electronics needed): the
-parts that depend on them should not be printed until those numbers are in `base/spec/params.py` and the D51
-pipeline and the physics have been re-run (see "After you measure"). Tools: caliper, multimeter, kitchen scale,
-luggage scale, phone camera, tape measure.
+Photo rule: for a caliper reading, take a photo with the caliper on the part and the number visible.
 
-Photo rule: for every caliper reading, take a photo with the caliper on the part and the reading visible. Put the
-photos in `originals/measure_2026-11/` so the numbers can be checked later.
+### A. Wiper motor
 
-### A. Wiper motor (params.py `WIPER`, set `measured=True` when done)
+| Item | How | Used for |
+|---|---|---|
+| A1 Photos of the open gearbox with the measuring card, three depths | `base/stages/0_measuring_card` | the printed cover and the disc on the white wheel |
+| A2 Strength when it is held still | `base/stages/2_motor`, test 2: kilograms on the kitchen scale, three times | two or three springs, size of the small gear |
+| A3 Turns in 30 seconds, both ways | `base/stages/2_motor`, test 1 | how long a draw takes |
+| A4 Does it hold with the battery off | `base/stages/2_motor`, test 3: how far the end of the arm moves by hand | the whole base relies on it |
+| A5 Current while it runs free | `firmware/base/CALIBRATION.md` section 2, note the meter's number too | the program's limits |
 
-| Item | How | Changes | Reprint |
-|---|---|---|---|
-| A1 Output shaft diameter | Caliper across the round part of the shaft, 3 places, take the smallest | `WIPER.shaft_d` | Coupler hub |
-| A2 Shaft flats or spline | Flats: caliper across the flats (`shaft_flat`). Spline: count the teeth, caliper the outside and root diameter, photo end-on | `WIPER.shaft_flat` | Coupler hub |
-| A3 Shaft end thread and length | Thread a nut you know (M6, M8) onto it. Caliper the shaft length from the housing face to the tip | `WIPER.shaft_thread`, `WIPER.shaft_len` | Coupler hub |
-| A4 Mount hole pattern | Lay the motor face down on paper, press so the holes mark it. Caliper each hole centre from the shaft centre along two square directions and each hole diameter. Photo of the paper with a ruler | `WIPER.mount_holes` | `frame_motor_adapter`, `frame_can_stay` |
-| A5 Housing size | Caliper the gearbox box and the motor can (diameter, length), and how far the shaft sits from each edge | `WIPER.body_box` | Motor plate if it clashes (the audit says) |
-| A6 Free speed and free current | After the current scale (G1). Motor clamped, nothing on the shaft (or the base built: the free run then includes the reel drag). Jog it for about 10 s and read `rpm` (SW_INDEX count), `amps` and `vbat`; check rpm by eye too (tape flag, turns in 10 s x 6) | `WIPER.n0_rpm`, `WIPER.free_a` | Nothing; re-run physics |
-| A7 Stall torque (optional) | 300 mm bar on the shaft, luggage scale at 90 degrees, jog until the trip and read the peak: N m = kg x 9.81 x 0.30 | `WIPER.stall_nm` as a lower bound | Nothing |
-| A8 Mounting boss and hub details | Caliper the boss round the output shaft (`boss_d`, `boss_h`), the hub (`hub_d`, `hub_h`), the threaded length (`thread_len`), where the can starts (`can_x0`), and the bolt and nut sizes (M6 assumed) | `WIPER` boss and hub fields | `frame_motor_adapter`, `frame_can_stay`, coupler hub |
+### B. Launch springs
 
-### B. Launch springs (params.py `SPRING`, set `measured=True` when done)
+| Item | How | Used for |
+|---|---|---|
+| B1 How many you have | count | how far it can shoot |
+| B2 Strength | safety glasses on. Length from hook to hook without a load, then with 1, 2 and 3 kg of water bottles hung on ONE spring. Not more than 3.5 kg. Each spring once | speed and distance |
+| B3 Thickness of the wire and of the spring | caliper | the pins the springs sit on |
 
-The springs have initial tension, so use three loads. Every range number scales with the energy they store.
+### C. Is it in the box (nothing has to be bought)
 
-| Item | How | Changes | Reprint |
-|---|---|---|---|
-| B1 Free length L0 | Steel rule, hook to hook (inside of the hooks), no load | `SPRING.free_len` | Nothing |
-| B2 Rate k and initial tension F0 | Water bottles in a bag, weighed: about 1, 2 and 3 kg. Hang each from ONE spring and measure hook to hook (L1, L2, L3). Or let the computer fit it: `python3 base/physics/calib.py spring L0 W1:L1 W2:L2 W3:L3` (kg:mm). Never more than 3.5 kg, never longer than L0 + 250 mm. Do all three springs; enter the mean, the strongest one decides B4 | `SPRING.k_n_per_mm`, `SPRING.F0_n` | Nothing; re-run physics |
-| B3 Wire and outside diameter | Caliper | `SPRING.wire`, `SPRING.od` | Spring anchors only if OD differs by more than 0.5 mm |
-| B4 Which preload hole | D30: Century C-243, rated 38.4 N. Full cock 265 mm (about 40 N each); the fallback hole set F (8.5 mm rearward) gives 256.5 mm. If the STRONGEST spring is over 38.4 N at full cock (`calib.py spring` prints it), use set F for all three (the centre spring: the bridge's rear hole). D51 has no spring guard: check all six hooks before each session | spring anchor holes | Nothing |
-
-### C. Parts box: confirm you have these (nothing to buy)
-
-| Item | How | Needed for | If not |
-|---|---|---|---|
-| C1 (no 608 any more) | | The compact reel runs its stub in plain bushings (D51h) | |
-| C2 Two CSK20PP one-way bearings | Parts box (they were sprag #1 and #2 in D50) | Sprag #1 in the drive gear (cock and fire), sprag #2 as the big gear backstop | Tell the coordinator: without the backstop the base can still fire and reel, but never reel while cocked, so the cock slack stays in the line at the shot |
-| C3 Two 693ZZ | Parts box (count what is left after the dart) | Lip roller on the carriage, the reel idler (D51g: no line pulleys) | If only 1: the idler runs on its M3 screw axle in a plain printed bore (PPA-CF), slower wear check |
-| C4 8 mm steel rod, about 190 mm | Parts box | 2 spring anchor pins (45 long), the spring bridge pin (14 long), reel stub (49 long) and cluster shaft (33 long), each with two 0.5 mm flats filed | Printed PPA-CF pins work for the pegs; the stub must be steel |
-| C5 Resistors: 2 x 10 k, 1 x 1 k, 1 x 680 R, 1 x 100 k, 1 x 22 k | Parts box | BTS7960 enable pull-downs, IS divider, battery divider | |
-| C6 M3 screws (6, 8, 10, 12, 16, 20 mm; 25 for the rover), M3 nuts and nylocs, M3 x 4 x 5 heat-set inserts, M6 bolts for the motor | Parts box | Every joint | |
-| C7 Dyneema 1 mm, 12 m | Parts box | Tether (the compact spool takes 12 m; the rover winches about 4 m) | |
-| C8 USB data cable for the DevKitC, XT60 leads with the 20 A fuse | Parts box | Base ESP32, power | |
+| Item | What it is | Used for |
+|---|---|---|
+| C1 M3 x 8 screws | count them: 40 for the base, 5 for the dart | everything |
+| C2 Two one-way bearings CSK20PP | steel rings, 47 mm outside, 20 mm hole | base, stages 1 and 4 |
+| C3 M3 brass inserts | count them: 16 for the base, 7 for the dart, 6 for its fit test | everything |
+| C7 Resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k; a 1 uF capacitor | small parts with coloured rings, meter each on ohms | base electronics |
+| C8 Fuse holder for a wire, with a 1 A fuse | | video receiver on the rover |
+| C9 Round power plug 5.5 x 2.5 mm with two wires | the same size as the plug of the Jetson's own supply | Jetson on the battery |
+| C10 Yellow video cable | | video receiver to the USB stick |
+| C11 USB cable that carries data for each board | the Mac shows a port when it is plugged in | flashing |
 
 ### D. Labels to read
 
-| Item | How | Changes |
+| Item | Where | Why |
 |---|---|---|
-| D4 DevKitC board version | Printed on the back (v1.0 or v1.1); the firmware avoids both RGB LED pins | Nothing |
-| H5 DevKitC USB socket | Micro-USB or USB-C: the slot fits both, have the right cable | Nothing |
+| D1 Voltage the video receiver (RC832) accepts | sticker on the receiver | it gets 9.9 to 12.6 V from the battery |
+| D2 Voltage the Jetson accepts | sticker on its own supply, and the page of the maker | the same |
+| D3 Voltage the dart's video transmitter accepts | its data sheet or shop page | it gets 5 V |
+| D4 Marking on the INA219 board (dart) | the biggest resistor must say R100 | the program counts with it |
+| D5 Resistor on the motor driver board (BTS7960) | meter, battery out: `docs/build/ELECTRONICS_BUILD.md` step B4 | current scale |
 
 ### E. Rover
 
-| Item | How | Changes |
+| Item | How | Used for |
 |---|---|---|
-| E1 Deck size and mounting holes | Tape the free deck area: the D51 deck is two tiles, about 245 x 305 mm | Deck tiles (drill template) |
-| E4 Base launch height | Ground to the main shaft axis when mounted | Physics (range from the pivot) |
+| E1 Free flat place | tape measure: 24 cm long, 28 cm wide, 8 cm more behind it, nothing high in the 18 cm in front | the base's deck |
+| E2 Height of that place over the ground | tape measure | distance of the shot, where the camera looks |
+| E3 Weight of the rover | bathroom scale | does the pull move it |
 
-### G. Bench and field numbers (TEST_PLAN stages)
+### G. On the bench and in the garden
 
-| Item | How | Changes |
+| Item | How | Used for |
 |---|---|---|
-| G1 BTS7960 current sense scale | firmware/base/CALIBRATION.md (meter in series at low duty, compare with `amps`) | firmware (stored on the ESP32) |
-| G2 Battery voltage reading | Meter on the LiPo vs `vbat` | firmware |
-| G12 Contact gaps | SW_HOME and SW_SEATED: screw head to the nut, back one full turn (0.5 mm). SW_INDEX about 1.5 mm on a low part of the cam: telemetry must show 6 closures per wiper turn | nothing |
-| G14 Shear pin (before the first powered cock, D44) | Break THREE spare pins on a torque arm (hub in a vice, 300 mm bar, luggage scale at 90 degrees): about 2.0 to 2.8 kg (7 N m, the d4.8 pin of D51i), within 20 percent of each other | pin diameter if outside 5.5 to 8.5 N m |
-| G15 Drum drag (D52) | Drum full, collar OUT (last wiper run FORWARD). Pull the line slowly off the top of the drum with the luggage scale: note the steady pull (the drag pad plus the hub). The range model uses 0.54 N (6.8 m at 34 deg, pad 1.5 N); 0.3 N of line drag gives about 7.6 m but about 2 m of loose line after the landing | finger shim or reprint, physics (range note) |
-| G16 Collar action (D52) | By hand, springs off: turn the wiper shaft BACKWARD: within about 30 deg the collar walks 5.5 mm into the drum's teeth and the drum winds; FORWARD: the collar walks back to the mid cheek within about 30 deg and the drum stands; the launch sleeve only starts after about 36 deg. The collar must never turn with the shaft while it walks (if it does, the finger leaf is too light: shim its base 0.2 mm) | finger shim or reprint |
-| G17 Cock and fire angles (new, D51) | No springs, by hand then powered: SW_HOME must open about 9 wiper deg after the start (1.5 index bumps), the release must come at about 432.7 deg (7.2 bumps), the rest at 553.8. Report the counts | firmware `D51.shot` |
-| G9 Line tension per amp (D51) | Line end tied to a luggage scale on a post, about 2 m out. Reel (BACKWARD) at low duty, stop at about 10, 20 and 30 N, read `amps`; also note the drum fill (line out). Fit `k_n_per_a` and `offset_n` of T = k x (29 / r_pack) x (I - I_free) + offset. Start values 14.8 and -1.5 (D52 winch drum) | firmware `D51.tension` |
-| G10 Tow limit | Default 40 N, cap 50 N at the dart. The lip-roller push on the carriage stays under the 19.9 N spring preload (0.8 margin) only beyond 1.6 m at 40 N and 2.4 m at 50 N (params tension.tow_cap_m). Keep the first tows at 40 N and short; check the cover eye for wear after each tow (the line turns 39 deg in it, inside the reel) | firmware |
-| G5 Muzzle speed | Phone slow-motion video side-on, tape measure in the flight line: frames for 0.5 m | physics |
-| G6 Range at 34 deg | Tape from the ground point under the rail pivot to the first touch-down, three shots, tether on | physics refit (`calib.py range`) |
-| G7 Soil holding force | Dart anchored, luggage scale on the tether, pull slowly to 50 N | tow limit |
-| G8 Rail friction | Rail on a board, dart in the cradle, tilt until it slides: friction = tan(angle) | physics |
+| G1 Current scale of the base | `firmware/base/CALIBRATION.md` section 2 | everything that is worked out from the current |
+| G2 Battery voltage on the screen against the meter | `firmware/base/BENCH_TEST.md` part 1, step 3 | the program's battery limits |
+| G3 Friction and cam of the assembled base | `firmware/base/CALIBRATION.md` section 3b | the count of the draw |
+| G4 Highest current and time of a draw, with one, two and three springs | `firmware/base/BENCH_TEST.md` part 2, C | the limit of the draw |
+| G5 Loose line at the shot and after the landing | look, and a tape measure | the gentle wind-in while the dart drills |
+| G6 Distance of the shots, for each number of springs | tape measure, three shots each | the shot table of the Jetson |
+| G9 Pull on the line | luggage scale: `firmware/base/CALIBRATION.md` section 4 | the tow limit. Without it the Jetson refuses to tow |
+| G10 The dart's motors: currents and times | `firmware/dart/BENCH_TEST.md` steps 3 to 5, 7 and 9 | the program of the dart |
+| G11 Do the pods hold when they are pushed | `firmware/dart/BENCH_TEST.md` step 3b | landings |
+| G12 How hard the dart holds in your soil | `kedge/DART_PULLTEST.md` test 2 | the tow limit: 80 % of the lowest pull that moved it |
+| G13 Delay of the dart's video | `jetson/README.md` section 12, step 1 | landing spot from the video |
 
-### H. Other parts the CAD assumed
+### When you have numbers
 
-| Item | How | Changes | Reprint |
-|---|---|---|---|
-| H3 CSK20PP keyway depths | Caliper the inner keyway (2.8 assumed) and outer keyway (1.5 assumed) | sleeve rib, stub rib, drive gear and big gear seats | those parts |
-| H4 BTS7960 module | Heatsink height (22 assumed) and the mounting hole spacing (40 x 40 assumed) | `frame_ebay` standoffs | electronics bay |
+Send them, or ask a Claude Code session in the repository to enter them. By hand:
 
-### After you measure
-
-1. Fill in `docs/build/MEASURE_RESULTS.md` and put the photos in `originals/measure_2026-11/`.
-2. Easy way: ask a Claude Code session in the repo to enter the results into `base/spec/params.py` and re-run.
-3. By hand, in Terminal on the Mac:
-
-   ```
-   cd ~/GrappStar
-   bash kedge/setup_mac.sh                                   # once: builds kedge/.venv
-   # edit base/spec/params.py: WIPER and SPRING (measured=True), the D51 block for G9 / G15 / G17
-   bash base/run_all.sh d51                                   # D51 assembly, audit (must say CLEAN), pack, pages
-   cd base/physics && GRAPPSTAR_BUILD=D51 ../../kedge/.venv/bin/python d51.py   # range and motor note
-   ```
-
-   If `base/out/d51/audit.txt` does not say CLEAN, do not print: give the file to a Claude session.
-4. Reprint only the parts named in the "Reprint" column.
+1. Motor photos and springs: `base/spec/params.py`, then `bash base/run_all.sh d51`, then `python3 firmware/base/tools/gen_params.py`, and flash the base again.
+2. The base's own calibration (G1 to G4, G9) stays in the board. Nothing to enter.
+3. The dart's numbers (G10): `struct Tuning` in `firmware/dart/kedge_dart/kedge_logic.h`, BENCH_TEST.md step 10.
+4. The Jetson's numbers (G6, G13): `jetson/README.md` sections 6 and 12.
 
 
 ## Numbers still assumed in params.py right now
@@ -3499,7 +3516,7 @@ shows a placeholder; re-run the script after it lands.
 | `base/pack` | cad-infra (print pack) | yes |
 | `base/out` | cad-infra (assembly pipeline) | yes |
 | `base/spec/D51.md` | coordinator (D51 MVP spec) | yes |
-| `base/out/d51/guide.pdf` | cad (D51 build sheet) | NOT YET |
+| `base/out/d51/guide.pdf` | cad (D51 build sheet) | yes |
 | `base/out/d51/pack/PRINT_SHEET.md` | cad (D51 print sheet) | yes |
 | `base/out/d51/BOM.md` | cad (D51 bill of materials) | yes |
 | `base/out/d51/physics/d51_physics.json` | physics (D51) | yes |
@@ -3518,7 +3535,7 @@ shows a placeholder; re-run the script after it lands.
 | `jetson/README.md` | jetson | yes |
 
 
-Appendix attached after this page (when present): the D51 build sheet `base/out/d51/guide.pdf`. Print separately:
+Attached after this page (when present): the parts and assembly sheet of the base `base/out/d51/guide.pdf`. Print separately:
 the dart run sheet (`kedge/pack_v37/KEDGE_v37_run_sheet.pdf`) and the electronics guide `docs/build/ELECTRONICS_BUILD.pdf`.
 
 Printable one-pagers next to this guide: `docs/build/START_HERE.md`, `Wiring_Cheat_Sheet_Base.pdf`,

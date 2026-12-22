@@ -9,9 +9,10 @@ Never move the USB plug with the battery in. On the rover, where CALIBRATION.md 
 you can touch a contact while reading `sw`, pull the fused motor plug instead (lead #2: motor dead, ESP32 and Jetson
 still powered).
 
-Sections 1 to 3 are done on the bench with the bare motor, right after the bench test (section 11.1). The pull on the line
-(section 4) needs the assembled base with two or three springs and a luggage scale, and it must be done before the first tow. The
-limit of the draw (section 5) and the look at the shot (section 6) go with test stages 5 and 6. The values stay in the ESP32.
-Until the pull is calibrated the base uses a guess from the physics model and the operator page refuses to tow.
+Sections 1 to 3 are done on the bench with the bare motor, right after the bench test part 1 (section 11.1). **Section 3b comes in the
+assembled base, before the first draw**: five minutes that teach it the friction and the cam. The pull on the line
+(section 4) needs a luggage scale and must be done before the first tow. The limit of the draw (section 5) and the look at the shot
+(section 6) go with the first draws and shots (BENCH_TEST part 2, C). The values stay in the ESP32. Until the pull is calibrated the base uses a guess
+from the physics model and the operator page refuses to tow.
 
 @include firmware/base/CALIBRATION.md

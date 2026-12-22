@@ -4,17 +4,15 @@ Step-by-step wiring, soldering, flashing, first power-on and bench tests for the
 
 1. **The KEDGE v37 dart** (section 4): XIAO ESP32S3, two DRV8833, INA219, BNO085, MP1584, 2S BMS, two 18350 cells,
    camera and VTX, four motors.
-2. **The base station, D51 MVP** (section 5): one wiper motor on a BTS7960, an ESP32-S3 DevKitC-1, three printed
-   contacts. **Provisional**: the D51 firmware pin map is being updated while this is written (section 5.0 says what
-   is fixed and what may still change).
+2. **The base station** (section 5): one wiper motor on a BTS7960, an ESP32-S3 DevKitC-1, three printed contacts.
 3. **The rover side** (section 6): the Jetson Orin Nano, its power, the RC832 video receiver and USB capture for the
    dart camera, and the network links to the base and the dart.
 
-Electronics only. Printed parts, the rail and the reel are in their own guides (they are still being
-refined). Where a step depends on a printed part, it names the run sheet.
+Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v37` for the dart).
+Where a step depends on a printed part, it names the page.
 
-State of the sources (22 Dec 2026): dart firmware v4.5 (`firmware/dart`), dart CAD v37 of 22 Dec (`kedge/pack_v37`), base spec
-D51 v1.1 (`base/spec/D51.md`), base firmware base-1.3.1 committed (D50; the D51 version base-2.0.0 is in progress), Jetson software as in
+State of the sources (22 Dec 2026): dart firmware v4.6 (`firmware/dart`), dart CAD v37 of 22 Dec (`kedge/pack_v37`), base spec
+`base/spec/D51.md` with decisions up to D55, base firmware base-3.0.1 (`firmware/base`), Jetson software as in
 `jetson/README.md`. Every pin and voltage here was checked against the firmware source. Section 8 lists every place
 where the documents disagree and which one this guide follows.
 
@@ -24,8 +22,9 @@ Which file wins if this guide is older than it:
 |---|---|
 | Dart pins | `firmware/dart/kedge_dart/kedge_logic.h` (`PINS`, `PIN_SDA_GPIO`, `PIN_VIDEO_GPIO`) |
 | Dart wire list (numbers, colours, lengths, routes) | `kedge/pack_v37/wire_cut_list.csv` |
-| Base mechanism, switches and GPIOs | `base/spec/D51.md`, then `firmware/base/grappstar_base/pins.h` once it is updated for D51 |
-| Base resistor values and BTS7960 details | `firmware/base/WIRING.md` sections 2 and 4 (unchanged by D51) |
+| Base pins | `firmware/base/grappstar_base/pins.h` |
+| Base wiring, resistors, BTS7960 details | `firmware/base/WIRING.md` |
+| Base mechanism | `base/spec/D51.md` |
 | Jetson software set-up | `jetson/README.md` |
 
 ## 1. Tools and consumables
@@ -46,7 +45,7 @@ Which file wins if this guide is older than it:
 | Small insulated screwdriver | MP1584 trim screw | plastic or ceramic trimmer tool is best |
 | Silicone soldering mat, safety glasses, small fan or fume extractor | | glasses also when you clip wire ends |
 | Marker pen, masking tape for labels, ruler | label every wire end with its number | |
-| Arduino IDE 2 on the Mac, USB-C data cable (dart), USB data cable for the DevKitC (micro-USB or USB-C, MEASURE H5) | flashing | a charge-only cable shows no port |
+| Arduino IDE 2 on the Mac, USB-C data cable (dart), USB data cable for the DevKitC | flashing | a charge-only cable shows no port |
 | iMax B6 charger with its leads, XTAR MC2 | charging | |
 | Fire-safe surface for charging (tile, concrete or a LiPo bag) | | |
 
@@ -58,14 +57,14 @@ Which file wins if this guide is older than it:
 | No-clean flux pen | 1 | pads that will not wet, two-wire joints, XT60 |
 | Heat shrink: 1.5, 2.5, 3.5, 5, 8 mm | assortment | every joint that could touch something, the diode, the 100 k divider resistor |
 | Kapton tape | 1 roll | insulating boards from each other and from the cells |
-| Double-sided foam tape | small | DRV8833 boards (run sheet 5.3) |
+| Thin tape | 1 roll | holds the dart's boards on their decks (run sheet 4.8) |
 | Isopropyl alcohol and a toothbrush | | cleaning flux off boards |
 | Dart wire (from the v37 cut list, totals below, add 20 percent) | see 1.3 | dart harness |
 | 14 AWG silicone red and black | about 1 m each | base wiper and battery |
 | 18 AWG red and black | about 0.5 m each | Jetson barrel lead |
 | 22 AWG red and black | about 0.5 m each | RC832 tap |
 | 26 AWG twisted pair (or two 26 AWG wires you twist) | about 3 m | base contacts |
-| Dupont female jumper wires, 20 cm | 10 | ESP32 to BTS7960 |
+| Female jumper wires, 20 cm | 6 | ESP32 to BTS7960 |
 | Small perfboard (about 30 x 40 mm) | 1 | base dividers |
 | Resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k; capacitor 1 uF (and optional 100 nF) | 1 set | base (MEASURE C7) |
 | Inline fuse holder with a 1 A fuse | 1 | RC832 tap |
@@ -91,14 +90,14 @@ Read these before every session. They are short on purpose.
 
 1. **POWER OFF before you touch a wire.** The first XIAO died because it was wired with the battery live. Before you
    solder, cut, move a wire, plug or unplug a sensor, or fit a fuse:
-   - Dart: the **power loop plug is out** (the ON switch in the left flank), the bench LiPo is unplugged, and USB is
+   - Dart: the **power loop plug is out** (the ON switch, the left socket at the tail), the bench LiPo is unplugged, and USB is
      unplugged.
    - Base and rover: the **LiPo XT60 is unplugged** from the Y harness.
    Look at the plug in your hand. Then start. Every step in this guide starts with "POWER OFF" for this reason.
 2. **Dart: never USB and the power loop plug in at the same time.** Flash with the loop plug out. (The Schottky
    diode protects the USB port, but the rule stays: it costs nothing.)
 3. **Base and rover order:** USB cables in first, battery last. Power down: battery out first. Never pull a sensor or
-   signal plug while the battery is in. The one exception: lead #2's XT60 is the motor kill switch and may be pulled
+   signal plug while the battery is in. The one exception: lead #2's XT60 is the motor's emergency switch and may be pulled
    at any time.
 4. **Meter before power.** After any wiring: continuity beep across every supply (red to black must not beep
    steadily). A short chirp that stops is a capacitor charging and is fine. Measure every supply voltage before the
@@ -114,9 +113,9 @@ Read these before every session. They are short on purpose.
    iron off printed parts (PLA softens at about 60 C). Glasses on when you clip wire ends. Wash your hands after
    leaded solder. Ventilate.
 9. **Moving parts.** Dart: nothing within reach of the augers (cloth winds in and pulls fingers with it; use a
-   printed stick or a pencil to load an auger), the leg sweeps about 115 mm over the nose. Base: the wiper is about
-   15 N m and self-locking, hands out of the gears and rail while the battery is in; safety glasses and nobody
-   within 1 m beside the rail while it is cocked (D51 has no spring guard and no de-cock).
+   printed stick or a pencil to load an auger), the leg sweeps about 115 mm over the nose. Base: the motor does not stop
+   for a finger, hands out of the gears and the rail while the battery is in; safety glasses, nobody in front and nobody
+   within 2 m beside the launcher from the moment the draw begins. Only a shot empties it.
 10. **Something smells, smokes, clicks or gets hot:** pull the power at once (dart: loop plug; base: lead #2 XT60 or the
     main XT60). Do not touch the hot part. Find the cause with the power off before you try again.
 
@@ -370,7 +369,7 @@ Each step starts POWER OFF (section 2 rule 1). "Check" lines must all pass befor
 - Check: every reading above as stated; INA219 says R100; you know which pad is SLP on each driver.
 
 **D2. Flash the bare XIAO (USB only, nothing soldered to it).** Section 4.7. Click the FPC antenna on first.
-- Check: Serial Monitor shows `KEDGE v4.5 (v37) ready.`; `z` finds `0 device(s)`;
+- Check: Serial Monitor shows `KEDGE v4.6 (v37) ready.`; `z` finds `0 device(s)`;
   your phone sees the WiFi network `KEDGE`. This proves the XIAO, the cable and the IDE before any soldering. Unplug
   USB.
 
@@ -528,7 +527,7 @@ Upload over USB:
 3. Upload. Wait for "Hard resetting via RTS pin".
    No port, or the upload fails: hold the XIAO's **B** (boot) button, tap **R** (reset), release B, upload again, then
    tap R once.
-4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v4.5 (v37) ready. 1/! pods down/up ...`
+4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v4.6 (v37) ready. 1/! pods down/up ...`
    (v37 uses the same firmware). Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
    Blank monitor: right port, 115200, tap R.
 
@@ -654,227 +653,219 @@ Alternative: take the cells out (opening the dart) and charge them in the XTAR M
 | WiFi `KEDGE` missing | XIAO not running, or its FPC antenna is off | check the XIAO LED, the antenna; USB serial output |
 | Motor or board gets hot at idle | a short, or 3V3 on a pad tied to VM | pull the plug; D12 checks; D1 SLP check |
 
-## 5. Base station, D51 MVP
+## 5. Base station
 
-### 5.0 Status of this section (read first)
+### 5.0 What it is and in which order
 
-**PROVISIONAL.** D51 (`base/spec/D51.md` v1.1, 8 Dec 2026) is binding for the mechanism, the switches and the GPIO
-numbers. The firmware (`firmware/base`) is being updated to D51 (base-2.0.0) while this is written; until it is
-committed, the D50 firmware `base-1.3.1` still expects the drum, the AS5600 and 12 contacts, so flash the D51
-version once it lands. What is fixed and what is not:
+One motor, one motor driver board, one computer board, a small hole board with five resistors and a capacitor, and three printed
+contacts. That is all the electronics of the base. The program is `base-3.0.1` (`firmware/base`). It has run on the bare
+computer board only, never yet with a motor.
 
-| Item | Status |
-|---|---|
-| GPIO numbers (D51 section 7) | fixed: they are the D50 `pins.h` numbers carried over (RPWM 4, LPWM 5, R_EN 6, L_EN 7, IS 1, VBAT 2, SW_HOME 21, SW_SEATED 41, SW_INDEX 40). base-2.0.0 moved SW_INDEX from GPIO35 to GPIO40 on 8 Dec so it works on every DevKitC-1 module (GPIO35 to 37 are octal PSRAM on N8R8 / N16R8) |
-| Resistors, IS divider, battery divider, 10 k pull-downs | fixed (unchanged from D50, `firmware/base/WIRING.md` sections 2 and 4) |
-| Removed from the base | fixed: no MP1584 buck, no 2 A fuse, no DRV8833, no N20, no AS5600, no HX711, no SW_GAP, SW_RAIL_LOW, SW_ARM, drum-code or dog contacts |
-| Wire lengths | provisional: the D51 CAD (electronics bay position) is not final. Measure on the built frame |
-| Firmware commands in 5.7 and 5.8 | provisional: use the D51 `firmware/base/BENCH_TEST.md` when it is updated. The commands shown (`ping`, `status`, `stop`, `estop`, `cal`, `set`, `jog` with `motor` `wiper`) and the telemetry switch keys `H`, `S`, `I` are in the base-2.0.0 work in progress |
+1. On the table: 5.6 steps B1 to B12, with the bare motor. Then `firmware/base/BENCH_TEST.md` Part 1.
+2. When the launcher and the winch are built (`base/stages/5_all_together`): everything into the printed box, step B13. Then
+   `firmware/base/BENCH_TEST.md` Part 2.
+
+The pins and resistors here are the ones of `firmware/base/WIRING.md`. If the two ever differ, WIRING.md is right.
 
 ### 5.1 How the base is powered
 
 - The 3S LiPo (9.9 V empty in use, 12.6 V full) feeds the XT60 Y harness. One leg, **XT60 lead #2 with the 20 A
-  fuse**, goes to the BTS7960 B+ / B- screws in 14 AWG. The BTS7960 drives the wiper (M+ / M-, 14 AWG). The other leg
+  fuse**, goes to the BTS7960 B+ / B- screws in 14 AWG. The BTS7960 drives the motor (M+ / M-, 14 AWG). The other leg
   (lead #1) is the rover side (section 6).
+- **The plug of lead #2 is the emergency switch**: pull it and the motor is dead, whatever the program does. It is the one plug
+  that may be pulled with the battery in.
 - The ESP32-S3 DevKitC-1 takes its power **only from USB** (the Jetson; the Mac on the bench). Never connect the
   battery to its 5V or 3V3 pins.
 - The BTS7960 logic (VCC) runs from the ESP32 3V3. The ESP32 GND joins the BTS7960 GND (the module joins it to B-), so
   the signals share a reference.
 - Two dividers tell the ESP32 the battery voltage (100 k from B+ to GPIO2, 22 k to GND: 12.6 V reads 2.27 V) and the
-  wiper current (R_IS + L_IS through 1 k to GPIO1, 680 R and 1 uF to GND: 20 A reads about 1.6 V; `amps_per_volt`
-  12.5 with no onboard IS resistor).
-- The three printed contacts (M3 screw head on an M3 nut) each connect a GPIO to GND when closed. The ESP32's
-  internal pull-up does the rest: closed reads LOW.
-- Wiper: FORWARD (RPWM) cocks and fires; BACKWARD (LPWM) takes up, tows, reels and reloads. Stall about 18 A.
+  motor current (R_IS + L_IS through 1 k to GPIO1, 680 R and 1 uF to GND: 20 A reads about 1.6 V).
+- The three printed contacts each connect a pin to GND when closed: closed reads LOW, the ESP32's own pull-up does the rest.
+- Motor FORWARD (RPWM) draws the launcher and fires it. BACKWARD (LPWM) winds line in.
 
 ### 5.2 Parts (what you have)
 
-| Part | Qty | Checks |
+| Part | Qty | What it looks like, checks |
 |---|---|---|
-| ESP32-S3 DevKitC-1 | 1 | read the module can: **ESP32-S3-WROOM-1-N8** (or N8R2). Any variant works now (SW_INDEX is on GPIO40, which is free on N8, N8R2, N8R8 and N16R8). USB socket type (MEASURE H5) |
-| BTS7960 module (IBT-2) | 1 | header: RPWM, LPWM, R_EN, L_EN, R_IS, L_IS, VCC, GND; screws B+, B-, M+, M- |
-| 12 V wiper motor, rebuilt to 2 wires | 1 | red and black used; the green park wire is never wired (tape its end) |
-| XT60 lead #2 with 20 A fuse | 1 | built (10 A blew on wiper inrush; keep 20 A) |
-| XT60 Y harness | 1 | shared with the rover (section 6.4 step R1 if not made) |
-| Resistors 10 k x 2, 1 k, 680 R, 100 k, 22 k; 1 uF capacitor; optional 100 nF | 1 set | meter each resistor on ohms before soldering (MEASURE C7) |
-| Small perfboard | 1 | the dividers |
-| Dupont female jumpers | 10 | ESP32 header to BTS7960 header |
-| 26 AWG twisted pair | about 3 m | three contacts |
-| Printed contacts SW_HOME, SW_SEATED, SW_INDEX (M3 screw + M3 nut each) | 3 | from the D51 CAD |
-| USB data cable to the Jetson | 1 | port marked USB on the DevKitC |
+| ESP32-S3 DevKitC-1 | 1 | black board as long as a finger, two USB sockets side by side. Any variant works |
+| BTS7960 module (IBT-2) | 1 | board with a big black finned heat sink and four big screw terminals (B+, B-, M+, M-). Header: RPWM, LPWM, R_EN, L_EN, R_IS, L_IS, VCC, GND |
+| 12 V wiper motor | 1 | red and black used; the green wire is never connected (tape its end) |
+| XT60 lead #2 with 20 A fuse | 1 | yellow plug, thick wires, built (10 A blew when the motor started; keep 20 A) |
+| XT60 Y harness | 1 | shared with the rover (step R1 if not made) |
+| Resistors 10 k x 2, 1 k, 680 R, 100 k, 22 k; 1 uF capacitor; optional 100 nF | 1 set | meter each resistor on ohms before soldering. A value is missing: the last column of the table in WIRING.md section 2 says what else will do |
+| Small hole board | 1 | for the resistors. It slides into two grooves of the printed box |
+| Female jumper wires | 6 | ESP32 header to BTS7960 header |
+| Thin wire (26 AWG) | about 3 m | two wires of about 40 cm for each contact, and the wires of the hole board |
+| Printed contacts: three green levers | 3 | plate `5b_big_winch_gear`. Each has two M3 x 8 screws as contacts and one that holds it |
+| USB data cable | 1 | into the socket marked **USB**, not UART |
 
-No longer needed on the base in D51: MP1584 #2, the 2 A inline fuse, DRV8833 #3, the N20, the AS5600 and its magnet,
-the HX711 (D51 section 2).
+### 5.3 Pin map (as in `firmware/base/grappstar_base/pins.h`)
 
-### 5.3 Pin map (D51 section 7, cross-checked with `pins.h`)
-
-| GPIO | Name (`pins.h`, D51) | Connects to | Role | Check |
+| GPIO | Name in `pins.h` | Connects to | What it does | Resistor |
 |---|---|---|---|---|
-| 4 | `PIN_RPWM` | BTS7960 RPWM | wiper FORWARD: cock, then fire and reset | PWM 20 kHz (pins.h `PWM_HZ`) |
-| 5 | `PIN_LPWM` | BTS7960 LPWM | wiper BACKWARD: take-up, tow, reel in, reload | |
-| 6 | `PIN_REN` | BTS7960 R_EN | enable | 10 k to GND at the header |
-| 7 | `PIN_LEN` | BTS7960 L_EN | enable | 10 k to GND at the header |
-| 1 | `PIN_WIPER_IS` | R_IS + L_IS through 1 k | current (ADC1_CH0) | 680 R and 1 uF to GND |
-| 2 | `PIN_VBAT` | 100 k from B+ | battery (ADC1_CH1) | 22 k to GND |
-| 21 | `SW_HOME` | contact, other side GND | carriage on its front stop | internal pull-up, closed = LOW |
-| 41 | `SW_SEATED` | contact, other side GND | dart tail on the pusher | |
-| 40 | `SW_INDEX` | contact, other side GND | 6 lands per wiper turn (on the coupler cam, the contact block on the reel bracket) = the angle encoder | free on every DevKitC-1 variant (JTAG MTDO pin, used as a plain input) |
-| 3V3 | | BTS7960 VCC | logic | |
-| GND | | BTS7960 GND, perfboard GND bus, contact GND sides | common ground | |
-| USB (native port) | | Jetson USB-A | power and JSON lines | not the UART port |
-
-Avoided on purpose (D50 rules, still true): 0, 3, 45, 46 (strapping), 19, 20 (USB), 26 to 32 (flash), 43, 44 (UART),
-38, 48 (RGB LED). Freed by D51: 8, 9 (kept free for a later AS5600), 10 to 18, 39, 40, 42, 47.
+| 4 | `PIN_RPWM` | BTS7960 RPWM | motor FORWARD: draw, fire | |
+| 5 | `PIN_LPWM` | BTS7960 LPWM | motor BACKWARD: wind line in | |
+| 6 | `PIN_REN` | BTS7960 R_EN | enable | 10 k from R_EN to GND, at the header |
+| 7 | `PIN_LEN` | BTS7960 L_EN | enable | 10 k from L_EN to GND, at the header |
+| 1 | `PIN_WIPER_IS` | R_IS and L_IS (tied) through 1 k | motor current | 680 R and 1 uF from GPIO1 to GND |
+| 2 | `PIN_VBAT` | 100 k from B+ | battery voltage | 22 k from GPIO2 to GND |
+| 21 | `PIN_SW_HOME` | contact, other side GND | right lever on the rail: the carriage is at the front | none |
+| 41 | `PIN_SW_SEATED` | contact, other side GND | left lever on the rail: the dart is in the launcher | none |
+| 40 | `PIN_SW_INDEX` | contact, other side GND | lever on the gear stand: the six bumps of the main gear, the angle count | none |
+| 3V3 | | BTS7960 VCC | logic supply | |
+| GND | | BTS7960 GND, hole board GND, second wire of each contact | common ground | |
+| USB socket | | Jetson or Mac | power and commands | |
 
 ### 5.4 Wiring table
 
-IDs follow `docs/build/SYSTEM_ELECTRICAL.md` section 3 (P = power, L = logic, S = USB). Lengths marked "measure" are
-provisional (the D51 electronics bay is not final): route along the frame, add 50 mm, cut, trim at the end.
+The IDs are those of `docs/build/SYSTEM_ELECTRICAL.md` section 3 (P = power, L = logic, S = USB). "Measure" means: hold the wire along its
+way in the built base, add 50 mm, cut.
 
 | ID | From | To | Colour | Gauge | Length | Note |
 |---|---|---|---|---|---|---|
-| P1 | LiPo XT60 | Y harness male XT60 | red / black | 14 AWG | each Y leg under 100 mm | the only unfused run: short, sleeved, strapped |
-| P2 | Y harness, lead #2 (20 A fuse in +) | BTS7960 B+ / B- screws | red / black | 14 AWG | lead #2 as made (measure to the bay) | red to B+ |
-| P3 | BTS7960 M+ / M- screws | wiper red / black | red / black | 14 AWG silicone | measure, about 200 mm | never the green park wire |
-| L1-1 | ESP32 GPIO4 | BTS7960 RPWM | purple (suggested) | Dupont 26 to 28 AWG | 200 mm jumper | |
-| L1-2 | ESP32 GPIO5 | BTS7960 LPWM | grey | Dupont | 200 mm | |
-| L1-3 | ESP32 GPIO6 | BTS7960 R_EN | blue | Dupont | 200 mm | 10 k R_EN to GND soldered at the header |
-| L1-4 | ESP32 GPIO7 | BTS7960 L_EN | green | Dupont | 200 mm | 10 k L_EN to GND at the header |
-| L1-5 | ESP32 3V3 | BTS7960 VCC | red | Dupont | 200 mm | |
-| L1-6 | ESP32 GND | BTS7960 GND | black | Dupont | 200 mm | |
-| L1-7 | BTS7960 R_IS and L_IS (tied with a short link at the header) | perfboard IS input | yellow | 26 AWG | measure, about 150 mm | |
-| L1-8 | perfboard: 1 k from the IS input to the GPIO1 node; 680 R and 1 uF from the node to GND | ESP32 GPIO1 | yellow | 26 AWG | short, under 80 mm | 1 uF at the ESP32 end |
-| L1-9 | perfboard GND bus | ESP32 GND | black | 26 AWG | short | |
-| L6-1 | BTS7960 B+ screw: 100 k soldered right at the screw, heat shrunk | perfboard GPIO2 node | pink or red/white | 26 AWG | measure | the long wire carries only the divided voltage |
-| L6-2 | perfboard GPIO2 node (22 k to GND, optional 100 nF) | ESP32 GPIO2 | pink or red/white | 26 AWG | short | 12.6 V reads 2.27 V |
-| L4-1 | SW_HOME contact | ESP32 GPIO21 and GND | twisted pair | 26 AWG | measure (rail front stop to the bay) | one wire to the pin, one to GND |
-| L4-2 | SW_SEATED contact | ESP32 GPIO41 and GND | twisted pair | 26 AWG | measure | |
-| L4-3 | SW_INDEX contact | ESP32 GPIO40 and GND | twisted pair | 26 AWG | measure (coupler to the bay) | |
-| S1 | ESP32 USB port (native, marked USB) | Jetson USB-A | | USB data cable | | not the UART port |
+| P1 | LiPo XT60 | Y harness | red / black | 14 AWG | each Y leg under 100 mm | the only piece without a fuse: short, sleeved, strapped |
+| P2 | Y harness, lead #2 (20 A fuse in +) | BTS7960 B+ / B- screws | red / black | 14 AWG | as made | red to B+ |
+| P3 | BTS7960 M+ / M- screws | motor red / black | red / black | 14 AWG | measure | never the green wire |
+| L1-1 | ESP32 GPIO4 | BTS7960 RPWM | purple (suggested) | jumper | 200 mm | |
+| L1-2 | ESP32 GPIO5 | BTS7960 LPWM | grey | jumper | 200 mm | |
+| L1-3 | ESP32 GPIO6 | BTS7960 R_EN | blue | jumper | 200 mm | 10 k R_EN to GND soldered at the header |
+| L1-4 | ESP32 GPIO7 | BTS7960 L_EN | green | jumper | 200 mm | 10 k L_EN to GND at the header |
+| L1-5 | ESP32 3V3 | BTS7960 VCC | red | jumper | 200 mm | |
+| L1-6 | ESP32 GND | BTS7960 GND | black | jumper | 200 mm | |
+| L1-7 | BTS7960 R_IS and L_IS (tied with a short link at the header) | hole board, IS input | yellow | 26 AWG | about 150 mm | |
+| L1-8 | hole board, GPIO1 node (1 k from the IS input; 680 R and 1 uF to GND) | ESP32 GPIO1 | yellow | 26 AWG | under 80 mm | 1 uF at the ESP32 end |
+| L1-9 | hole board GND | ESP32 GND | black | 26 AWG | short | |
+| L6-1 | BTS7960 B+ screw: 100 k soldered right at the screw, heat shrunk | hole board, GPIO2 node | pink or red/white | 26 AWG | about 150 mm | the long wire carries only the divided voltage |
+| L6-2 | hole board, GPIO2 node (22 k to GND, optional 100 nF) | ESP32 GPIO2 | pink or red/white | 26 AWG | short | 12.6 V reads 2.27 V |
+| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | two wires | 26 AWG | about 400 mm | bare end once round each contact screw, under the head |
+| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | two wires | 26 AWG | about 400 mm | the same |
+| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | two wires | 26 AWG | about 400 mm | the same. Put the wires in before the lever goes on |
+| S1 | ESP32 socket marked USB | Jetson USB-A | | USB data cable | | not the socket marked UART |
 
-Gauges: 14 AWG carries the 18 A wiper stall; the signal wires carry milliamps.
+14 AWG carries what the motor takes when it is blocked (12 A by the present guess, the 20 A fuse ends it); the signal wires carry
+milliamps.
 
 ### 5.5 Wiring diagram
 
-![Base station D51 MVP wiring (provisional)](electronics/base_d51.png)
+![Base station wiring](electronics/base_d51.png)
 
 Source `docs/build/electronics/base_d51.dot` (also `base_d51.svg`).
 
 ### 5.6 Build order with checks
 
-Every step starts POWER OFF: the LiPo unplugged from the Y harness. The wiper motor is clamped in a vice with nothing
-on its shaft and a tape flag on the shaft for the bench steps (the base frame comes later).
+Every step starts POWER OFF: the LiPo unplugged from the Y harness. For steps B1 to B12 the motor is screwed to its board as in
+stage 2 of the base build (`base/stages/2_motor`, without the test arm) or clamped to the bench, a tape flag on its shaft.
 
-**B1. Parts check.** Meter each resistor on ohms and label it (10 k, 10 k, 1 k, 680 R, 100 k, 22 k). Read the ESP32
-module marking (section 5.2). BTS7960 on beep: B+ to B- and M+ to M- no steady beep.
-- Check: values within 5 percent; module N8 / N8R2.
+**B1. Parts check.** Meter each resistor on ohms and label it (10 k, 10 k, 1 k, 680 R, 100 k, 22 k). BTS7960 on beep: B+ to B- and
+M+ to M- no steady beep.
+- Check: values within 5 percent.
 
-**B2. Flash the bare ESP32 (USB only).** Section 5.7. Check: the `HELLO` line and telemetry appear.
+**B2. Flash the bare ESP32 (USB only).** Section 5.7. Check: the `BOOT` line and running telemetry.
 
 **B3. POWER OFF. BTS7960 pull-downs.** Solder a 10 k from R_EN to a GND pin and a 10 k from L_EN to a GND pin on the
-BTS7960 header (keeps the bridge off while the ESP32 resets or is flashed). Heat shrink the legs.
+BTS7960 header (they keep the motor off while the ESP32 restarts or is flashed). Heat shrink the legs.
 - Check (ohms): R_EN to GND about 10 k, L_EN to GND about 10 k.
 
 **B4. POWER OFF. Look for an onboard IS resistor.** Tie R_IS and L_IS together with a short link. Ohms from that point to
 GND: `OL` means none (the default scale 12.5 is right). A reading Rb means: `Rx = 1680 in parallel with Rb`, then
-`amps_per_volt = 8500 x 1680 / (Rx x 680)` (two onboard 1 k give about 54.5); write it down for 5.8.
+`amps_per_volt = 8500 x 1680 / (Rx x 680)` (two onboard 1 k give about 54.5); write it down, you send it to the base in 5.8.
 
-**B5. POWER OFF. Perfboard dividers.** On the perfboard: IS input pad, 1 k from it to the GPIO1 node, 680 R from the node
-to the GND bus, 1 uF from the node to GND (electrolytic: striped leg to GND). The GPIO2 node with 22 k to GND (and
-100 nF to GND if you have it). Wires L1-7, L1-8, L1-9, L6-2.
+**B5. POWER OFF. Hole board.** The IS input, 1 k from it to the GPIO1 node, 680 R from the node to GND, 1 uF from the node to GND
+(a capacitor like a small can: striped leg to GND). The GPIO2 node with 22 k to GND (and 100 nF to GND if you have it).
+Wires L1-7, L1-8, L1-9, L6-2.
 - Check (ohms): GPIO1 node to GND about 680 R (it may creep while the capacitor charges); GPIO2 node to GND about 22 k;
   IS input to the GPIO1 node about 1 k.
 
 **B6. POWER OFF. The 100 k at the B+ screw (L6-1).** Turn the BTS7960 over: the B+ screw terminal's pins are
-soldered through the board. Solder one leg of the 100 k to the B+ terminal pin's joint on the underside (that is
-"right at the screw"; if you cannot reach it, clamp the leg under the B+ screw together with the lead #2 red wire in
-B10). Heat shrink the whole resistor, then run the long 26 AWG wire from its other leg to the perfboard GPIO2 node.
+soldered through the board. Solder one leg of the 100 k to the B+ pin's joint on the underside (that is
+"right at the screw"; if you cannot reach it, clamp the leg under the B+ screw together with the red wire of lead #2 in
+B10). Heat shrink the whole resistor, then run the long 26 AWG wire from its other leg to the GPIO2 node.
 - Check (ohms): B+ screw to the GPIO2 node about 100 k.
 
 **B7. POWER OFF. Logic jumpers (L1-1 to L1-6).** RPWM to GPIO4, LPWM to GPIO5, R_EN to GPIO6, L_EN to GPIO7, VCC to
-3V3, GND to GND. Label both ends. A dab of hot glue over the Dupont housings once tested (they shake loose on a rover).
+3V3, GND to GND. Label both ends. A dab of hot glue over the plugs once everything is tested (they shake loose on a rover).
 - Check (beep): each jumper end to end; 3V3 does NOT beep to GND (a chirp is fine); 3V3 does NOT beep to B+.
 
-**B8. POWER OFF. Contacts (L4-1 to L4-3).** Twisted pair to each printed contact: one wire to the screw, one to the nut
-(solder, or an M3 ring under the nut). At the ESP32: SW_HOME to GPIO21, SW_SEATED to GPIO41, SW_INDEX to GPIO40, the
-three GND wires to one GND pin. Contacts not built yet: leave the pairs loose with their ends apart.
-- Check (beep): pin to its contact side; with the contact pressed closed, the GPIO beeps to GND; open, it does not.
+**B8. POWER OFF. Stand-ins for the contacts.** The levers come later. Now: a wire from GPIO21 to GND and one from GPIO41 to GND (carriage at the
+front, dart in place), and a loose wire on GPIO40, to touch to GND by hand.
+- Check (beep): GPIO21 and GPIO41 beep to GND, GPIO40 does not.
 
-**B9. USB-only check.** Plug USB (port marked USB) into the Mac. Serial Monitor (line ending Newline): `HELLO`, then
-telemetry with `vbat` about 0. Close each contact by hand (or touch its two wires together): the matching switch in
-telemetry `sw` changes (`H` SW_HOME, `S` SW_SEATED, `I` SW_INDEX; the same keys in D50 and in the D51 work in progress).
-Unplug USB.
+**B9. USB-only check.** Plug USB (socket marked USB) into the Mac. Serial Monitor, line ending Newline: the `BOOT` line, then telemetry with
+`"state":"IDLE"`, `"phase":"REST"`, `"sw":{"H":1,"S":1}`, `vbat` and `amps` about 0. Take the wire off GPIO21: `H` goes; off GPIO41: `S`
+goes; touch the GPIO40 wire to GND: `I` comes. Put them back. Unplug USB.
+- `amps` shows several A: the resistors at GPIO1 are missing or loose (B5).
 
 **B10. POWER OFF. Power side.** Lead #2 to the BTS7960: red to B+, black to B- (14 AWG; the 100 k from B6 at the B+
-screw). Wiper red to M+, black to M-. Tighten every screw firmly, then tug each wire. Green park wire taped off.
-- Check (beep): B+ to B- no steady beep (a chirp is the module's capacitor). M+ to M- beeps (that is the wiper winding,
-  about 1 ohm or less on ohms: normal). M+ to B+ and M+ to B-: no steady beep both ways round (section 3.2).
-- Check (beep): ESP32 GND to BTS7960 GND, perfboard GND and B- all beep (common ground).
+screw). Motor red to M+, black to M-. Tighten every screw firmly, then tug each wire. Green wire taped off.
+- Check (beep): B+ to B- no steady beep (a chirp is the module's capacitor). M+ to M- beeps (that is the motor's winding,
+  about 1 ohm: normal). M+ to B+ and M+ to B-: no steady beep both ways round (section 3.2).
+- Check (beep): ESP32 GND to BTS7960 GND, hole board GND and B- all beep (common ground).
 
 **B11. First power-on.** Section 5.8.
 
-**B12. Bench tests.** Section 5.8.
+**B12. Bench test with the bare motor.** `firmware/base/BENCH_TEST.md` Part 1, twelve steps.
 
-**B13. In the base (after the frame is built).** POWER OFF, move the boards into the electronics bay, re-run B7 to B10
-checks, then the direction check in the base (5.8 test W4).
+**B13. Into the base** (`base/stages/5_all_together`, page "Electronics"). POWER OFF. ESP32 into its place in the box, sockets to the
+outside, the small bar over its end; motor driver on its two pins, 2 screws; hole board into its two grooves; the fuse with a cable tie.
+Box onto the deck, 1 screw. The two stand-in wires of B8 off, the six wires of the real levers on (L4-1 to L4-3). Repeat the checks of B7 and
+B10.
+- Check (beep): each lever pressed: its GPIO beeps to GND; let go: it does not. The right lever is pressed by the carriage while
+  it stands at the front.
+- No wire may cross a gear, the drum or the way of the carriage.
 
 ### 5.7 Flashing the base firmware
 
 | Setting | Value |
 |---|---|
-| Boards Manager | esp32 by Espressif Systems **3.3.12** |
-| Library | base-1.3.1 (D50) needs HX711 by Rob Tillaart 0.6.6. The D51 work in progress (base-2.0.0) includes no extra library: follow the D51 README once it lands (provisional) |
+| Boards Manager | esp32 by Espressif Systems, 3.3.x (tested with 3.3.12) |
+| Library | none |
 | Sketch | `firmware/base/grappstar_base/grappstar_base.ino` (all `.h` files open as tabs) |
 | Tools > Board | **ESP32S3 Dev Module** |
 | USB CDC On Boot | **Enabled** (the sketch refuses to compile otherwise) |
-| USB Mode | **Hardware CDC and JTAG** |
-| Flash Size | **8MB** |
-| Everything else | default |
-| Port | the DevKitC port marked **USB** (the native port), not UART |
+| Everything else | leave it as it is |
+| Port | the socket marked **USB**, not UART |
 | arduino-cli | `--fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc` (on this board `cdc` means Enabled; on the XIAO it is the opposite) |
 
-Upload with the battery unplugged (USB only). If it cannot connect: hold BOOT, tap RESET, release BOOT, upload, tap
-RESET. Then `python3 firmware/base/tools/gen_params.py` only when params change (never edit `params_gen.h` by hand).
+Upload with the battery unplugged (USB only). If it cannot connect: hold BOOT, tap RST, let go of BOOT, upload, tap RST. What you
+should see, line by line: `firmware/base/README.md`, "First flash and first look".
 
-### 5.8 First power-on and bench tests (provisional commands)
+### 5.8 First power-on and tests
 
-First power-on:
-1. POWER OFF. All B checks done. Wiper clamped, nothing on its shaft, tape flag on.
-2. Plug USB first (Mac on the bench, or the Jetson). Telemetry shows the idle state.
-3. Hands clear of the motor. Plug the LiPo into the Y harness (lead #2 fused). Nothing moves.
-4. Meter: BTS7960 B+ to B- = battery voltage, positive. ESP32 GPIO2 to GND = battery x 22 / 122 (12.0 V gives 2.16 V).
-   Telemetry `vbat` within 0.3 V of the meter at the XT60.
-5. Anything hot, a smell, or a motor moving by itself: pull lead #2's XT60 at once.
+1. POWER OFF. All checks of B3 to B10 done. Nothing on the motor's shaft but the tape flag.
+2. Plug USB in first. Telemetry shows `"state":"IDLE"`.
+3. Hands clear of the motor. Plug the LiPo into the Y harness, last. Nothing moves.
+4. Meter: BTS7960 B+ to B- = battery voltage, positive. GPIO2 to GND = battery x 22 / 122 (12.0 V gives 2.16 V).
+   `vbat` in telemetry within 0.3 V of the meter at the XT60.
+5. Anything hot, a smell, or a motor that moves by itself: pull the plug of lead #2 at once.
+6. Only if B4 found an onboard resistor: `{"id":1,"cmd":"set","key":"amps_per_volt","val":54.5}` with your number.
 
-Bench tests (commands as JSON lines, line ending Newline; `{"id":9,"cmd":"stop"}` ready to paste):
+The commands and what must happen are in one place only, so that they are always those of the program you flashed:
 
-| Test | How | Pass |
-|---|---|---|
-| W1 Link | `{"id":1,"cmd":"ping"}` | `"ok":true` with the firmware name |
-| W2 Contacts | close each contact by hand | its key in `sw` changes, the others do not |
-| W3 Current zero | motor stopped: `{"id":4,"cmd":"cal","what":"current"}` | `"ok":true`, `amps` 0.0 |
-| W4 Wiper direction | short forward jog: `{"id":5,"cmd":"jog","motor":"wiper","dir":1,"ms":500}` | shaft turns, soft start; mark the direction. In the built base a FORWARD run must cock (carriage moves back); if not: POWER OFF, swap M+ and M- |
-| W5 Backward | short backward jog (`dir -1`) once the D51 firmware allows it on the bench | turns the other way |
-| W6 Free current | 1.5 s forward jog, then `status` | `peak_a` a few amps at most on the bare motor |
-| W7 SW_INDEX | POWER OFF, turn the coupler one full turn by hand; then with USB on, watch `sw` while turning slowly | 6 closures per turn (each land is 24 degrees wide, every 60 degrees, D51 v1.1), clean (no flicker at each edge) |
-| W8 Stop and kill switch | start a jog, send `stop`; start another, pull lead #2's XT60 | the motor stops each time; the ESP32 stays alive on USB; motor commands then refused (`NO_POWER`) |
-| W9 Current scale | meter in series on its 10 A range at low duty (`firmware/base/CALIBRATION.md` (b)) | `amps` agrees with the meter; set `amps_per_volt` if not |
-| W10 Tension | luggage scale at the line end (CALIBRATION (f), MEASURE G9) | before the first tow |
+| What | Where |
+|---|---|
+| Bare motor: refused without a battery, turns both ways, stops, restarts, notices a missing wire | `firmware/base/BENCH_TEST.md` Part 1 |
+| Teach it your motor: current zero, current scale, battery | `firmware/base/CALIBRATION.md` sections 1 to 3 |
+| Built base: levers, direction, friction, rubber bands, one, two and three springs, winding in | `firmware/base/BENCH_TEST.md` Part 2 |
+| Pull on the line with a luggage scale, before the first tow | `firmware/base/CALIBRATION.md` section 4 |
 
 ### 5.9 Troubleshooting
 
 | Symptom | Likely cause | Fix (POWER OFF first) |
 |---|---|---|
-| No output in the Serial Monitor | UART port used, charge-only cable, USB CDC On Boot disabled | port marked USB, data cable, settings in 5.7 |
-| `vbat` about 0 with the battery in | divider open (100 k or 22 k), wire L6 | ohms B+ to GPIO2 node 100 k, node to GND 22 k |
+| No output in the Serial Monitor | socket marked UART used, charge-only cable, USB CDC On Boot disabled | socket marked USB, data cable, settings in 5.7 |
+| `"phase":"COCKED"` on the bench | GPIO21 is open: the base takes that for a drawn launcher, on purpose | the stand-in wire of B8 |
+| `vbat` about 0 with the battery in | divider open (100 k or 22 k), wire L6 | ohms: B+ to the GPIO2 node 100 k, node to GND 22 k |
 | `vbat` reads wrong by a fixed ratio | other resistor values | the firmware assumes exactly 100 k / 22 k |
-| Motor command refused `NO_POWER` | battery out, lead #2 pulled, divider open | as above |
-| Command accepted, motor does not move | fuse, B+ / B- screw, R_EN / L_EN wire, VCC | meter B+ to B- powered; beep L1-3, L1-4, L1-5 |
-| Motor twitches while the ESP32 resets or flashes | 10 k pull-downs missing | B3 |
-| `amps` far off | onboard IS resistor not accounted for | B4, then W9 |
-| A contact always reads closed | wire pinched to the frame, or the GND side on the signal pin | beep the pair; check the pin is GPIO, the other is GND |
-| SW_INDEX never changes | wired to the wrong pin (it must be GPIO40), or the cam lever not closing | read the module marking; adjust the contact |
-| Wiper current returns through USB (ESP32 resets on big loads) | B- screw loose | tighten B-, tug test; never run with B- off |
+| Motor command refused `NO_POWER` | battery out, lead #2 pulled, fuse, divider open | as above |
+| Every motor command refused `CURRENT_SENSOR` | `amps` over 2.5 A while the motor stands: resistors or wire at GPIO1 | B5, then `cal current` |
+| Command accepted, motor does not move, then `FAULT` `CURRENT_SENSOR` | motor wire off, R_EN / L_EN wire, VCC | beep P3, L1-3, L1-4, L1-5 |
+| `FAULT` `ANGLE_SENSOR` with the bare motor | right: no bump has pressed the contact on GPIO40 for 100 degrees | touch the GPIO40 wire to GND, `clear` |
+| Motor twitches while the ESP32 restarts or is flashed | 10 k pull-downs missing | B3 |
+| `amps` far off | onboard IS resistor not accounted for | B4 |
+| A contact always reads closed | its two screws touch, or a wire is pinched | the screw heads must stand a little less than 1 mm apart; bend the lever |
+| ESP32 restarts when the motor starts | B- screw or the GND wire L1-6 loose | tighten B-, tug test; never run with B- off |
+
+More, for the built base: chapter 13 of the build guide.
 
 ## 6. Rover side: Jetson, video receiver and networking
 
@@ -921,8 +912,7 @@ Bench tests (commands as JSON lines, line ending Newline; `{"id":9,"cmd":"stop"}
 | S3 | RC832 AV out (yellow) | DIGITNOW video in (yellow) | | yellow RCA | | video only, audio not used |
 | S4 | Jetson USB-A | Kiyo X | | its own USB plug | | optional |
 
-Runs from `docs/build/SYSTEM_ELECTRICAL.md` section 3. D51 removes P4, P5, P6 (the drum buck, its DRV8833 and N20) and
-L2, L3, L5 (drum driver logic, AS5600, HX711).
+The same runs, with the reasons, are in `docs/build/SYSTEM_ELECTRICAL.md` section 3.
 
 ### 6.4 Wiring diagram
 
@@ -958,7 +948,7 @@ DIGITNOW into a Jetson USB-A port. Kiyo X into another.
 **R5. Base USB.** The DevKitC port marked USB to a Jetson USB-A port (data cable). For the first base pairing only the
 base may be plugged in by USB (jetson/README.md section 4).
 
-**R6. First power-on** (SYSTEM_ELECTRICAL.md section 4, D51 version):
+**R6. First power-on** (the short form of SYSTEM_ELECTRICAL.md section 4):
 1. POWER OFF. Jetson barrel and ESP32 USB unplugged. Pull the 20 A, 10 A and 1 A fuses.
 2. Meter on beep, no steady beep anywhere: the Y harness male XT60 pins, BTS7960 B+ / B-, the barrel plug, the RC832
    lead.
@@ -1012,8 +1002,8 @@ python3 -m grappstar dart status
 | J2 Base link | `python3 -m grappstar base ping`, then `base console` | `"ok": true`; telemetry; `vbat` within 0.3 V of the meter |
 | J3 Dart link | dart on cells, `python3 -m grappstar dart status` (or `curl http://192.168.4.1/status`) | phase `IDLE`, fields present (BENCH_TEST step 11) |
 | J4 Dart video | power the dart (VTX antenna on); step the RC832 channels | a clean picture on the RC832 output; then on the operator page via the DIGITNOW |
-| J5 Range walk | carry the dart away slowly while watching `dart status` and the picture | both hold beyond the expected range (about 3.5 to 4.5 m, D51 section 3); note the distance where either drops |
-| J6 Brownout margin | run the wiper with a low pack | the Jetson does not reboot; if it does, charge earlier (3.7 V per cell at rest) |
+| J5 Range walk | carry the dart away slowly while watching `dart status` and the picture | both hold well beyond the longest shot (about 6 m with three springs); note the distance where either drops |
+| J6 Brownout margin | draw the launcher with a low pack | the Jetson does not reboot; if it does, charge earlier (3.7 V per cell at rest) |
 | J7 Video latency | jetson/README section 12 step 1, after the first shots | `dart_video_latency_s` set from the measurement |
 
 ### 6.8 Troubleshooting
@@ -1021,7 +1011,7 @@ python3 -m grappstar dart status
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Jetson does not start on the LiPo | barrel polarity or size, 10 A fuse, input range | POWER OFF; meter the barrel (centre +); MEASURE D2 |
-| Jetson turns off when the wiper runs | low pack, loose barrel | charge (3.6 V per cell at rest is the latest); tight barrel |
+| Jetson turns off when the base motor runs | low pack, loose barrel | charge (3.6 V per cell at rest is the latest); tight barrel |
 | No `/dev/grappstar-base` | serial not saved, UART port, charge-only cable | jetson/README section 4; port marked USB; `lsusb` shows 303a:1001 |
 | Snow on the dart video | wrong channel, missing antenna, too far | match the VTX channel; antennas; closer |
 | Black dart picture on the page | wrong fourcc, dongle name missing | try `--fourcc MJPG`; fix the udev rule from `lsusb` |
@@ -1035,42 +1025,34 @@ Power up:
 2. Dart: pods and leg folded (drive `!` and `@` to stall after power-on if unsure), VTX antenna on, insert the power
    loop plug. The Jetson joins KEDGE by itself (priority 10).
 3. RC832 picture on, operator page open.
+4. Look at the base on the page: `REST` means that the launcher is empty. Anything else: treat it as loaded and stay out of its way.
 
 Power down:
-1. Dart: STOP on the page, status not `ARMED`, `FLIGHT`, `ANCHORING` or `RELEASING`; pull the loop plug.
-2. Base: `estop`.
-3. Jetson: `sudo shutdown now`, wait for the LED to go off.
-4. Unplug the LiPo.
+1. Base: is the launcher drawn? Only a shot empties it, and it stays drawn with the power off. Empty it first, or put the red safety bar in.
+2. Dart: STOP on the page, status not `ARMED`, `FLIGHT`, `ANCHORING` or `RELEASING`; pull the loop plug.
+3. Base: `estop`.
+4. Jetson: `sudo shutdown now`, wait for the LED to go off.
+5. Unplug the LiPo.
 
-## 8. Where the documents disagree (cross-check results)
+## 8. Where the documents disagree, and what is still open
 
-Checked on 8 Dec 2026 against `kedge_logic.h`, `kedge_dart.ino`, `pins.h` (committed D50 and the D51 version in
-progress), `base/spec/D51.md`, the dart's cut list and run sheet (dart rows brought to v37 on 22 Dec). What this guide uses is in the last column.
+Checked on 22 Dec 2026 against `kedge_logic.h`, `kedge_dart.ino`, `firmware/base/grappstar_base/pins.h`, `base/spec/D51.md` and the dart's cut
+list and run sheet. Rows that were solved are gone.
 
-| # | Where | What disagrees | This guide |
+| # | Where | What | This guide |
 |---|---|---|---|
-| 1 | Deploy direction | the firmware sign stays +1; the leads decide (cut list wires 39, 40) | the key 1 check is mandatory (4.3) |
-| 2 | Drill directions | older sheets (v34) have the mirror: "left clockwise, right anticlockwise", right drill swapped | since v35: left ANTICLOCKWISE, right CLOCKWISE, the LEFT pair swapped (wires 45, 46) |
-| 3 | Sketch header comment and `kedge_logic.h` `DRILL_SIGN` comment | may still say "right drill leads swapped" | comment only, no code effect; the left pair is swapped |
-| 4 | Wire numbers | v37 has 48 wires: the Schottky's own lead became number 16, so every number from the old 16 on moved up by one, and the capacitor's leads are 47 and 48 | `kedge/pack_v37/wire_cut_list.csv` |
-| 5 | Firmware banner | v4.5 prints `KEDGE v4.5 (v37) ready.` | matches |
-| 6 | `firmware/dart/WIRING.md` older notes | sockets "in the flank seats" (v34, v35) or "on the tail cap" (v31, v32) | v37: both at the tail face, left 2-pin ON loop, right 3-pin charge |
-| 7 | DRV8833 pad order | wire lists before 22 Dec used an assumed pad order | the maker's drawing (4.2), and the names printed on the board |
-| 8 | MP1584 numbering | older sheets number the bucks differently ("MP1584 #1 / #2") | labels "BUCK 5V" (dart) and "BUCK 8V" (bench) |
-| 9 | Capacitor | up to v35 across the MP1584 output; since v36 on the XIAO's side of the diode | wires 47, 48 at the XIAO (4.4) |
-| 10 | MP1584 plus and minus sides | the photos do not show clearly which side is plus | read the labels on the board |
-| 11 | Charging | build guide: "B6, Li-ion (LiIo) 2S balance, 1.0 A through the tail balance socket": the B6 also needs its main leads on the pack, and no doc says how with only a 3-pin socket; LiIo stops at 4.1 V per cell | the charge lead in 4.10, 0.5 A |
-| 12 | INA219 shunt | the firmware assumes 0.1 ohm (`INA_CAL 4096`); no build doc says to check the board | check R100 (D1) |
-| 13 | `kedge/CLAUDE.md` section 3 parts list | DRV8833 x 3, "N20 3 needed"; since v34 the dart uses 2 DRV8833 and 2 worm N20 | 2 and 2 |
-| 14 | `kedge/CLAUDE.md` section 4 | v29 pin map (DRV#3, bridged DRV#2); already marked superseded there | firmware v4.3 |
-| 15 | `firmware/dart/WIRING.md` step B1 | "series link (wire 2) ... 22 AWG"; there is no series link any more (the cells touch through the BM strip) and wire 2 is the 26 AWG BM tab | v37 cut list |
-| 16 | Base: `firmware/base/pins.h` and `WIRING.md` (committed) | still D50: AS5600 (8, 9), drum N20 DRV8833 (15, 16), 12 contacts, HX711 (17, 18), LPWM comment "aim"; D51 drops all of these. The uncommitted D51 `pins.h` in progress (base-2.0.0) matches D51 section 7 exactly | D51 section 7 (provisional until committed) |
-| 17 | `docs/build/SYSTEM_ELECTRICAL.md` and the build guide safety page | D50: MP1584 #2 at 9.0 V, 2 A fuse, DRV8833 #3, drum N20, AS5600, HX711, "never connect the DRV8833 VM to the LiPo, it runs from the 9.0 V buck" | D51: none of these on the base |
-| 18 | The task list for D51 electronics named "buck, AS5600, maybe HX711" | D51 section 2: "No longer needed: N20, DRV8833 #3, MP1584 #2, AS5600, HX711" | D51 |
-| 19 | GPIO35 for SW_INDEX | RESOLVED 8 Dec: base-2.0.0 moved SW_INDEX to GPIO40, free on every module variant (GPIO35 to 37 are octal PSRAM on N8R8 / N16R8) | none |
-| 20 | `firmware/dart/WIRING.md` vs base decision D9 | the dart wires 3V3 to the DRV8833 SLP; the base (D50) left SLP unwired because the Pololu board pulls it high. Both work; D51 has no DRV8833 on the base | dart as its WIRING.md (SLP meter check first) |
-| 21 | VTX supply | every doc feeds the Zeus nano VTX 5 V from the MP1584; no doc records its rated input | check the label before the first power (4.2) |
-| 22 | Jetson DC input and RC832 input | still open in MEASURE_LIST (D1, D2) | check before the first rover power-on |
+| 1 | Dart, deploy direction | the program does not know which way is down; the two leads decide (wires 39, 40) | the key 1 check is mandatory (4.3) |
+| 2 | Dart, drill directions | sheets of older darts (v34) show the mirror image | left ANTICLOCKWISE, right CLOCKWISE, the LEFT pair swapped (wires 45, 46) |
+| 3 | Dart, wire numbers | v37 has 48 wires; in lists of older darts every number from 16 on is one lower | `kedge/pack_v37/wire_cut_list.csv` |
+| 4 | Dart, DRV8833 pad order | wire lists before 22 Dec used an assumed order | the maker's drawing (4.2), and the names printed on the board |
+| 5 | Dart, MP1584 plus and minus sides | the photos do not show which side is plus | read the labels on the board |
+| 6 | The two MP1584 boards | some older sheets number them the other way round | labels "BUCK 5V" (dart) and "BUCK 8V" (bench supply for loose dart motors). The base uses none |
+| 7 | Dart, INA219 | the program assumes the resistor marked R100 | check it (D1) |
+| 8 | Dart, SLP pads | the driver boards also wake up by themselves; the wires 23 and 24 are an extra | fit them, after the meter check of the pad |
+| 9 | `kedge/CLAUDE.md` sections 3 and 4 | parts and pins of the v29 dart, marked there as history | 2 DRV8833, 2 worm motors, the pins of 4.3 |
+| 10 | Dart, video transmitter | nobody has written down its rated input; it gets 5 V | read the label before the first power (4.2) |
+| 11 | Rover, Jetson and RC832 inputs | still to be read off the labels (MEASURE_LIST D1, D2) | before the first power-on of the rover |
+| 12 | Base, blocked motor | 12 A in `base/spec/params.py`, 18 A in older pages; both are guesses | stage 2 of the base build measures the strength; the 20 A fuse and the program's 8 A limit cover both |
 
 ## 9. Sources
 
@@ -1078,7 +1060,7 @@ progress), `base/spec/D51.md`, the dart's cut list and run sheet (dart rows brou
   `README.md`, `kedge/pack_v37/wire_cut_list.csv` (from `kedge/wires37.py`, lengths from `kedge/wirepath37.py`),
   `kedge/runsheet37.py` (`kedge/pack_v37/KEDGE_v37_run_sheet.pdf`), `kedge/CLAUDE.md` sections 2 to 5; DRV8833 pads: Pololu's
   pinout drawing of carrier 2130.
-- Base: `base/spec/D51.md`, `base/spec/DECISIONS.md`, `firmware/base/WIRING.md`, `README.md`, `BENCH_TEST.md`,
-  `CALIBRATION.md`, `firmware/base/grappstar_base/pins.h`.
+- Base: `firmware/base/WIRING.md`, `README.md`, `BENCH_TEST.md`, `CALIBRATION.md`, `grappstar_base/pins.h` (all in `firmware/base`),
+  `base/spec/D51.md`, `base/stages/5_all_together`.
 - Rover: `docs/build/SYSTEM_ELECTRICAL.md`, `jetson/README.md`, `docs/build/MEASURE_LIST.md`.
 - Diagrams: `docs/build/electronics/*.dot`; this file and its PDF are rebuilt with `python3 docs/build/make_electronics.py`.

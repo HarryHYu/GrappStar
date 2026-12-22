@@ -1,5 +1,7 @@
 /home/user/grappstar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
   center_mass = integrated[1:4] / volume
+/home/user/grappstar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
 {
  "out": "out37",
  "ref": "base/cad/parts/launch_dart_v30_solid.npz",
@@ -152,6 +154,13 @@
   "ok": true
  },
  "fails": {},
+ "wanted_contacts": {
+  "launch_sw_seated": {
+   "mm3": 0.387,
+   "max_mm3": 6.0,
+   "why": "the dart's pod presses the nub"
+  }
+ },
  "line_model_overlaps": {
   "rope | launch_line_a8": 10.125,
   "rope | launch_line_p": 33.995,
@@ -166,8 +175,8 @@
  },
  "rest": {
   "dart_vs_carriage_mm3": 0.0,
-  "dart_down_0p5_vs_carriage_mm3": 0.0
+  "dart_down_0p5_vs_carriage_mm3": 1064.037
  },
- "seconds": 358
+ "seconds": 217
 }
 FITS

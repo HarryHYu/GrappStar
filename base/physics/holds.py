@@ -97,6 +97,13 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
     T_back = 121.0 * 50.0                                                                  # the drawn springs on the big gear's teeth, N mm
     add("3 springs drawn", "square hole of the gear axle in the right side plate (side pressure)", f"{T_back / 1000:.1f} N m", 3 * T_back / (D.PL_T * D.STUB_SQ ** 2), PLA_IN,
         plate="4e", share=area_share(D.PL_T, 20.0, SKIN, wall("4e")))
+    # the red safety bar with the full pull of three springs on it, half on each side of the rail
+    bw, bh = D.SAFE_U[1] - D.SAFE_U[0] - 2 * 0.4, D.SAFE_W[1] - D.SAFE_W[0] - 0.6
+    arm = 0.5 * (75.0 - D.Y1W)                                                             # middle of the yoke's wing, from the wall
+    add("3 springs on the red bar", "red bar beside the rail (along the layers)", f"60 N at {arm:.0f} mm", 60.5 * arm / (bh * bw ** 2 / 6), PLA_IN)
+    web = D.SAFE_U2[0] - D.SAFE_U[1]
+    add("3 springs on the red bar", "rail between the two windows (shear between layers)", "60 N a side", 60.5 / (2 * web * (D.Y1W - D.Y0W)), PLA_Z / 2,
+        plate="4b", share=area_share(D.Y1W - D.Y0W, web, wall("4b"), SKIN))
     # the shot's kick backwards: springs push the carriage, the whole machine is pushed back
     # ---- 2 winch gears: tooth forces on the gear stand and on the motor unit (backward = the pulling direction)
     m0, i, d = np.zeros(2), np.array(W.N(P)["i"], float), np.array(W.N(P)["d"], float)

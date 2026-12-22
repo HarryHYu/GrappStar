@@ -148,7 +148,7 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.875):
                   "outside until its thumb plate touches, a bit of filament from top to bottom right behind that plate, both ends melted to a head. Pull "
                   "the other loop back to the yoke with pliers or a loop of line (about 1 kg) and pin it the same way. Start with ONE, on the right; the "
                   "second goes on the left; a third goes outside the right one on the same two pins, one pin through both loops. The test sheet says when to "
-                  "add the next. The red safety bar fits only when the front edge of the yoke is between the two lines on the left edge of the rail, and it stops the "
-                  "carriage, not the dart. Nobody in front, ever.",
+                  "add the next. The red safety bar goes from the left into the window just in front of the drawn yoke (the rear one when the front edge of the yoke is "
+                  "between the two lines on the rail), never into one behind it. It stops the carriage, not the dart. Nobody in front, ever.",
              parts=["launch_pin_gate_l", "launch_pin_gate_r", "launch_pin_yoke_l", "launch_pin_yoke_r"] + hooks + pull),
     ]

@@ -2,7 +2,7 @@
 
 The launcher throws the dart. Two or three long springs pull a sled forward along a rail; a yoke on the sled pushes the dart. To draw the springs, a gear pulls the sled back tooth by tooth. The gear has a gap without teeth: when the gap comes round, the sled is free and shoots forward by itself. In this stage you turn that gear by hand with the crank. No motor, no electronics. **Left, right, front and rear** are always meant as you see them when you stand behind the launcher and look the way the dart flies; the crank is on the left.
 
-> **Springs hurt.** Three springs hold about as much energy as a hammer blow. Safety glasses on, always, for everybody in the room, from the moment the first spring is on. Nobody and nothing in front of the launcher, ever, **also not when the red bar is in**: the bar fits only at the very end of the draw, and it stops the sled, not the dart. Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. An adult is with you for every shot.
+> **Springs hurt.** Three springs hold about as much energy as a hammer blow. Safety glasses on, always, for everybody in the room, from the moment the first spring is on. Nobody and nothing in front of the launcher, ever, **also not when the red bar is in**: it goes in only for the last part of the draw, and it stops the sled, not the dart. Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. An adult is with you for every shot.
 
 ![Finished, with one spring on, the crank on its extension and the winch from stage 3 on the rear end.](ready.jpg "96 mm")
 
@@ -21,8 +21,8 @@ The launcher throws the dart. Two or three long springs pull a sled forward alon
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
 | 4a_deck_big.3mf | PLA | A = the big deck tile | 0.2 mm, 100 % infill, no support | 10 h 5 min, 558 g |
-| 4b_rails.3mf | PLA | A = the front rail (with the two ears); B = the rear rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 18 h 5 min, 560 g |
-| 4c_deck_small_and_tools.3mf | PLA | A = the extension for the hand crank; B = the dummy dart; C = the small deck tile; D = the plain loose ring; E = the loose ring with a nose; F = the safety bar (print it in red if you can); G = the square blocks (x2) | 0.2 mm, 100 % infill, no support | 10 h 50 min, 499 g |
+| 4b_rails.3mf | PLA | A = the front rail (with the two ears); B = the rear rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 18 h 5 min, 557 g |
+| 4c_deck_small_and_tools.3mf | PLA | A = the extension for the hand crank; B = the dummy dart; C = the small deck tile; D = the plain loose ring; E = the loose ring with a nose; F = the safety bar (print it in red if you can); G = the square blocks (x2) | 0.2 mm, 100 % infill, no support | 10 h 50 min, 498 g |
 | 4d_side_left.3mf | PLA | A = the left side plate | 0.2 mm, 100 % infill, no support | 4 h 45 min, 213 g |
 | 4e_side_right.3mf | PLA | A = the right side plate | 0.2 mm, 100 % infill, no support | 4 h 30 min, 199 g |
 | 4f_moving_try.3mf | PLA | A = the big gear; B = the sled (long, with teeth); C = the yoke (the wide fork); D = the drive gear; E = the gear axle (with the square); F = the launch sleeve (with the six sided cup); G = the spring pins (x4) | 0.2 mm, 100 % infill, no support, brim 5 mm | 15 h 45 min, 459 g |
@@ -36,8 +36,8 @@ Order: 4a to 4g first. With the PLA parts of 4f do everything up to and includin
 | Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place, 30 % |
 |---|---|---|---|
 | 4a_deck_big | 558 g, 10 h 5 min | 6 walls: 297 g, 6 h 50 min | holds 2.0 times the load |
-| 4b_rails | 560 g, 18 h 5 min | 4 walls: 372 g, 13 h 30 min | holds 2.6 times the load |
-| 4c_deck_small_and_tools (only the small deck tile is lighter) | 499 g, 10 h 50 min | 6 walls: 441 g, 10 h 5 min | holds 2.1 times the load |
+| 4b_rails | 557 g, 18 h 5 min | 4 walls: 372 g, 13 h 35 min | holds 2.6 times the load |
+| 4c_deck_small_and_tools (only the small deck tile is lighter) | 498 g, 10 h 50 min | 6 walls: 440 g, 10 h 5 min | holds 2.1 times the load |
 | 4d_side_left | 213 g, 4 h 45 min | 4 walls: 124 g, 3 h 25 min | holds 2.8 times the load |
 | 4e_side_right | 199 g, 4 h 30 min | 4 walls: 117 g, 3 h 15 min | holds 2.8 times the load |
 
@@ -78,13 +78,14 @@ Either works; the lower one saves 0.7 kg and 11 hours. (At 100 % the weakest pla
 2. Hold the yoke at the front against the bumpers with one finger from behind. Look at the launcher from its left side and turn the crank COUNTER-CLOCKWISE. After a moment the teeth take the sled: let it go. The gear pulls it back.
 3. Stop half way and let go of the crank: nothing moves. Turn the crank back: it turns free and the sled stays. (This is the backstop. It must never slip.)
 4. Turn on. After a little more than one full turn from the start the sled comes free. Without springs it just stays at the rear. Push it to the front by hand.
-5. Do this ten times. Then once more, slowly, with the red bar (18). At the rear end two lines are cut into the left edge of the rail, with the word BAR between them. When the front edge of the yoke stands between the lines, stop and push the bar from the left through both windows of the rail, in front of the yoke. Pull at the yoke: it cannot come forward any more.
+5. Do this ten times. Then once more, slowly, with the red bar (18). At the rear end two lines are cut into the left edge of the rail, with the word BAR between them. When the front edge of the yoke stands between the lines, stop and push the bar from the left through the REAR window of the rail and out on the other side, right in front of the yoke. Pull at the yoke: it cannot come forward any more.
+6. Try the bar in the FRONT window too. It is for a draw that ends early, as the motor does it later with one spring. Rule: **the window just in front of the yoke, never one behind it. None free: no hand goes near.**
 
 ![Seen from the left and from above. The second line is still under the yoke: when the yoke's front edge reaches it, the sled flies.](mark.jpg "62 mm")
 
-![There the red bar goes through both walls of the rail, in front of the yoke.](bar.jpg "66 mm")
+![There the red bar goes through both walls of the rail, in front of the yoke. The front window is the free one.](bar.jpg "66 mm")
 
-**What the bar cannot do.** It fits only between 221 and 241 mm of the way back. That is 20 mm, and one push of the crank moves the yoke 50 mm: less than half a push from the first line to the second, and at the second line it flies. Before the first line nothing but the gears holds the springs: hands on the crank only. And the bar stops the sled, not the dart.
+**What the bar cannot do.** It goes in only for the last part of the draw: into the front window from 169 mm on, into the rear one from 209 mm on, and at 241 mm the sled flies. One push of the crank moves the yoke 50 mm. Before that nothing but the gears holds the springs: hands on the crank only. The bar stops the sled, not the dart. And it is made to hold the sled, not to catch a shot: if the sled ever hit it, look for cracks.
 
 ## The first spring
 
@@ -103,7 +104,7 @@ Where: outside on grass, or a hall. Free space in front: 15 m, 4 m wide, nobody 
 1. Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every bit of filament with both heads.
 2. Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.
 3. Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: there it would tip the launcher. With every push the dummy goes back by about 5 cm, together with the yoke.
-4. Count the pushes from the moment the dummy moves. In the fifth push it flies, so go slowly after the fourth and watch the two lines: about a third of a push later the yoke's front edge passes the first one. Want to stop here? Red bar in. There is only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot.
+4. Count the pushes from the moment the dummy moves. The fourth push ends close to the first line, and in the fifth it flies, so go slowly now. Want to stop here? Front edge of the yoke just past the first line, red bar into the rear window. There is only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot.
 5. Red bar out. Call "Shot". Push on: it flies before this push is over. Your hand is low and far from the springs.
 6. Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground.
 

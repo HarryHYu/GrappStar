@@ -93,6 +93,28 @@
    "sf_low": 6.9
   },
   {
+   "case": "3 springs on the red bar",
+   "what": "red bar beside the rail (along the layers)",
+   "load": "60 N at 24 mm",
+   "value": 2.2,
+   "unit": "MPa",
+   "allowed": 40.0,
+   "sf": 18.0,
+   "plate": null,
+   "sf_low": null
+  },
+  {
+   "case": "3 springs on the red bar",
+   "what": "rail between the two windows (shear between layers)",
+   "load": "60 N a side",
+   "value": 0.3,
+   "unit": "MPa",
+   "allowed": 7.5,
+   "sf": 28.3,
+   "plate": "4b",
+   "sf_low": 17.6
+  },
+  {
    "case": "75 N tow",
    "what": "gear stand: pull on the hardest loaded deck screw",
    "load": "tooth force 109 N",

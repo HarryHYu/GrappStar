@@ -1,6 +1,6 @@
 # Print sheet
 
-Generated 2026-12-22 19:22. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are the ones of the test stages in base/stages: print them in the order of the stage sheets (1 to 5). Time and weight of a plate come from the slicer. The parts table lists the finished machine: volume, and mass at 100 % infill; its times are rough estimates for one part alone.
+Generated 2026-12-22 21:16. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are the ones of the test stages in base/stages: print them in the order of the stage sheets (1 to 5). Time and weight of a plate come from the slicer. The parts table lists the finished machine: volume, and mass at 100 % infill; its times are rough estimates for one part alone.
 
 ## Parts
 
@@ -10,14 +10,14 @@ Generated 2026-12-22 19:22. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are t
 | launch_rail_front | PLA | 1 | 56.0 x 150.0 x 224.3 | 265.0 | 328.6 | 9.74 | 883 | no (short bridges only, sliced and looked at) |
 | drum_coupler | PLA | 1 | 115.0 x 115.0 x 60.0 | 187.9 | 233.1 | 6.22 | 1987 | no (short bridges only, sliced and looked at) |
 | motor_plate | PLA | 1 | 138.0 x 189.0 x 45.0 | 180.9 | 224.3 | 5.90 | 94 | no |
-| launch_rail_rear | PLA | 1 | 45.1 x 100.0 x 212.8 | 178.2 | 221.0 | 6.98 | 800 | no (short bridges only, sliced and looked at) |
-| launch_side_l | PLA | 1 | 240.1 x 238.7 x 22.0 | 170.2 | 211.1 | 5.41 | 62 | no |
-| launch_side_r | PLA | 1 | 238.7 x 240.1 x 22.0 | 158.9 | 197.0 | 5.06 | 62 | no |
-| frame_ebay | PLA | 1 | 135.0 x 129.5 x 58.0 | 139.6 | 173.0 | 4.71 | 2190 | no (short bridges only, sliced and looked at) |
-| winch_bracket | PLA | 1 | 230.9 x 163.5 x 42.8 | 133.4 | 165.4 | 4.41 | 116 | no (short bridges only, sliced and looked at) |
+| launch_rail_rear | PLA | 1 | 45.1 x 100.0 x 212.8 | 175.7 | 217.8 | 6.90 | 951 | no (short bridges only, sliced and looked at) |
+| launch_side_l | PLA | 1 | 240.1 x 238.7 x 22.0 | 170.2 | 211.1 | 5.41 | 61 | no |
+| launch_side_r | PLA | 1 | 238.7 x 240.1 x 22.0 | 158.9 | 197.0 | 5.06 | 61 | no |
+| frame_ebay | PLA | 1 | 135.0 x 129.5 x 58.0 | 139.6 | 173.0 | 4.71 | 1795 | no (short bridges only, sliced and looked at) |
+| winch_bracket | PLA | 1 | 230.9 x 163.5 x 42.8 | 133.6 | 165.6 | 4.42 | 115 | no (short bridges only, sliced and looked at) |
 | winch_idler | PLA | 1 | 195.0 x 195.0 x 12.0 | 127.4 | 158.0 | 4.02 | 0 | no |
 | frame_deck_2 | PLA | 1 | 238.8 x 59.9 x 30.0 | 111.7 | 138.5 | 3.66 | 456 | no (short bridges only, sliced and looked at) |
-| winch_frame | PLA | 1 | 138.7 x 124.9 x 82.0 | 104.5 | 129.6 | 3.80 | 1067 | no (short bridges only, sliced and looked at) |
+| winch_frame | PLA | 1 | 138.7 x 124.9 x 82.0 | 104.5 | 129.6 | 3.80 | 1310 | no (short bridges only, sliced and looked at) |
 | frame_ebay_lid | PLA | 1 | 119.3 x 120.6 x 3.6 | 44.6 | 55.3 | 1.40 | 0 | no |
 | launch_spacer_drive | PLA | 1 | 44.0 x 44.0 x 11.2 | 11.9 | 14.7 | 0.44 | 0 | no |
 | launch_spacer_big | PLA | 1 | 44.0 x 44.0 x 9.0 | 10.7 | 13.3 | 0.39 | 0 | no |
@@ -29,20 +29,20 @@ Generated 2026-12-22 19:22. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are t
 | frame_ebay_esp_clamp | PLA | 1 | 42.0 x 8.0 x 4.0 | 1.3 | 1.6 | 0.07 | 0 | no |
 | winch_idler_cap | PLA | 1 | 28.0 x 28.0 x 2.5 | 0.7 | 0.9 | 0.04 | 0 | no |
 | launch_big_gear | PPA-CF | 1 | 105.0 x 105.0 x 27.5 | 124.6 | 155.7 | 7.11 | 1 | no |
-| motor_cover | PPA-CF | 1 | 85.5 x 80.3 x 25.1 | 76.0 | 95.0 | 4.40 | 180 | no (short bridges only, sliced and looked at) |
+| motor_cover | PPA-CF | 1 | 85.5 x 80.3 x 25.5 | 78.1 | 97.6 | 4.52 | 180 | no (short bridges only, sliced and looked at) |
 | launch_carriage_yoke | PPA-CF | 1 | 53.0 x 150.0 x 140.0 | 61.6 | 77.0 | 4.39 | 225 | no (short bridges only, sliced and looked at) |
-| winch_shaft | PPA-CF | 1 | 34.0 x 34.0 x 137.5 | 56.4 | 70.5 | 4.09 | 48 | no |
-| launch_carriage | PPA-CF | 1 | 197.0 x 194.8 x 43.0 | 52.0 | 65.0 | 3.19 | 2463 | no (short bridges only, sliced and looked at) |
+| winch_shaft | PPA-CF | 1 | 34.0 x 34.0 x 137.5 | 56.4 | 70.5 | 4.09 | 51 | no |
+| launch_carriage | PPA-CF | 1 | 197.0 x 194.8 x 43.0 | 52.0 | 65.0 | 3.19 | 2717 | no (short bridges only, sliced and looked at) |
 | launch_sleeve | PPA-CF | 1 | 48.0 x 48.0 x 106.5 | 49.1 | 61.4 | 3.47 | 2 | no |
-| launch_gear_stub | PPA-CF | 1 | 60.0 x 60.0 x 84.0 | 44.8 | 56.0 | 3.07 | 34 | no |
+| launch_gear_stub | PPA-CF | 1 | 60.0 x 60.0 x 84.0 | 44.8 | 56.1 | 3.07 | 32 | no |
 | drum_shaft | PPA-CF | 1 | 25.4 x 22.0 x 96.9 | 34.8 | 43.5 | 2.60 | 0 | no |
 | winch_drum | PPA-CF | 1 | 62.9 x 62.9 x 30.5 | 32.6 | 40.8 | 2.02 | 19 | no |
-| motor_shaft | PPA-CF | 1 | 46.8 x 48.0 x 54.8 | 24.5 | 30.6 | 1.74 | 103 | no (short bridges only, sliced and looked at) |
+| motor_shaft | PPA-CF | 1 | 46.8 x 48.0 x 55.2 | 24.6 | 30.8 | 1.75 | 103 | no (short bridges only, sliced and looked at) |
 | winch_collar | PPA-CF | 1 | 46.0 x 46.0 x 23.0 | 22.9 | 28.7 | 1.43 | 0 | no |
 | launch_drive_gear | PPA-CF | 1 | 70.0 x 69.7 x 16.5 | 21.7 | 27.1 | 1.32 | 0 | no |
 | motor_pinion | PPA-CF | 1 | 45.0 x 45.0 x 28.0 | 19.5 | 24.3 | 1.28 | 68 | no |
 | motor_disc | PPA-CF | 1 | 48.0 x 48.0 x 14.8 | 16.1 | 20.1 | 1.00 | 0 | no |
-| winch_gear | PPA-CF | 1 | 45.0 x 45.0 x 21.0 | 15.6 | 19.5 | 1.01 | 16 | no |
+| winch_gear | PPA-CF | 1 | 45.0 x 45.0 x 21.0 | 15.6 | 19.5 | 1.01 | 17 | no |
 | motor_puck | PPA-CF | 1 | 48.0 x 46.8 x 11.6 | 10.5 | 13.1 | 0.66 | 0 | no |
 | winch_bushing | PPA-CF | 1 | 48.0 x 48.0 x 9.0 | 6.1 | 7.6 | 0.40 | 0 | no |
 | launch_pin_yoke_l | PPA-CF | 1 | 14.0 x 39.4 x 7.3 | 2.0 | 2.5 | 0.16 | 8 | no |
@@ -93,10 +93,10 @@ Generated 2026-12-22 19:22. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are t
 - **winch_gear**: Rotated: the part's -z axis points up. 100 % infill. Winch gear, 16 teeth, on the shaft's six sided end; a bit of filament through its collar holds it
 - **motor_puck**: As modelled, bottom face on the bed. 100 % infill. Floating joint: loose between disc and shaft, takes up to 1.5 mm of offset
 - **winch_bushing**: Rotated: the part's -z axis points up. 100 % infill. Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out
-- **launch_pin_yoke_l**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the yoke, kept in by 25 mm of 1.75 filament
-- **launch_pin_gate_l**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament
-- **launch_pin_yoke_r**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the yoke, kept in by 25 mm of 1.75 filament
-- **launch_pin_gate_r**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament
+- **launch_pin_yoke_l**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head
+- **launch_pin_gate_l**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head
+- **launch_pin_yoke_r**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head
+- **launch_pin_gate_r**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head
 - **launch_bumper_l**: As modelled, bottom face on the bed. 100 % infill. Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear
 - **launch_bumper_r**: As modelled, bottom face on the bed. 100 % infill. Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear
 - **winch_finger_collar**: Rotated: the part's +y axis points up. 100 % infill. Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: holds the collar back a little so that it screws along the shaft
@@ -106,26 +106,26 @@ Generated 2026-12-22 19:22. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are t
 
 | plate | material | objects | mass g | time h |
 |---|---|---|---|---|
-| 1_fit_test/1a_fit_test_PLA.3mf | PLA, brim | holes, seats, plug, stub, block, strap, track, runner | 114 | 3.9 |
+| 1_fit_test/1a_fit_test_PLA.3mf | PLA, brim | holes, seats, plug, stub, block, strap, insert_bar, track, runner | 123 | 4.2 |
 | 1_fit_test/1b_fit_test_PPACF.3mf | PPA-CF, brim | seats, plug, stub, runner | 46 | 2.0 |
-| 2_motor/2a_shaft_and_arm.3mf | PLA | motor_shaft, motor_puck, motor_pinion, test_arm, drill_guide, ring_04, ring_08 | 146 | 4.0 |
+| 2_motor/2a_shaft_and_arm.3mf | PLA | motor_shaft, motor_puck, motor_pinion, test_arm, drill_guide, ring_04, ring_08 | 145 | 4.1 |
 | 2_motor/2b_motor_plate.3mf | PLA | motor_plate | 226 | 5.0 |
-| 2_motor/2c_check_sheet.3mf | PLA | check_sheet | 5 | 0.2 |
-| 2_motor/2d_cover_and_disc.3mf | PLA | motor_cover, motor_disc | 116 | 3.1 |
-| 2_motor/2e_final_set.3mf | PPA-CF | motor_cover, motor_disc, motor_puck, motor_shaft, motor_pinion | 178 | 6.8 |
+| 2_motor/2c_check_sheet.3mf | PLA | check_sheet | 4 | 0.2 |
+| 2_motor/2d_cover_and_disc.3mf | PLA | motor_cover, motor_disc | 118 | 3.1 |
+| 2_motor/2e_final_set.3mf | PPA-CF | motor_cover, motor_disc, motor_puck, motor_shaft, motor_pinion | 180 | 6.8 |
 | 3_winch_by_hand/3a_frame_and_crank.3mf | PLA | winch_frame, hand_crank | 201 | 5.9 |
 | 3_winch_by_hand/3b_winch_try.3mf | PLA, brim | winch_shaft, winch_collar, winch_drum, winch_bushing | 149 | 4.1 |
 | 3_winch_by_hand/3c_soft_fingers.3mf | TPU | soft_finger x2 | 5 | 0.5 |
 | 3_winch_by_hand/3d_winch_final.3mf | PPA-CF, brim | winch_shaft, winch_collar, winch_drum, winch_bushing, winch_gear | 163 | 6.3 |
 | 4_launcher/4a_deck_big.3mf | PLA | frame_deck_1 | 558 | 10.1 |
-| 4_launcher/4b_rails.3mf | PLA, brim | launch_rail_rear, launch_rail_front | 560 | 18.1 |
-| 4_launcher/4c_deck_small_and_tools.3mf | PLA | frame_deck_2, launch_spacer_big, launch_spacer_drive, square_block x2, safety_bar, crank_extension, dummy_dart | 499 | 10.8 |
+| 4_launcher/4b_rails.3mf | PLA, brim | launch_rail_rear, launch_rail_front | 557 | 18.0 |
+| 4_launcher/4c_deck_small_and_tools.3mf | PLA | frame_deck_2, launch_spacer_big, launch_spacer_drive, square_block x2, safety_bar, crank_extension, dummy_dart | 498 | 10.8 |
 | 4_launcher/4d_side_left.3mf | PLA | launch_side_l | 213 | 4.7 |
 | 4_launcher/4e_side_right.3mf | PLA | launch_side_r | 199 | 4.5 |
 | 4_launcher/4f_moving_try.3mf | PLA, brim | launch_carriage, launch_carriage_yoke, launch_big_gear, launch_drive_gear, launch_sleeve, launch_gear_stub, spring_pin x4 | 459 | 15.7 |
 | 4_launcher/4g_bumpers.3mf | TPU | bumper x2 | 49 | 3.8 |
 | 4_launcher/4h_moving_final.3mf | PPA-CF, brim | launch_carriage, launch_carriage_yoke, launch_big_gear, launch_drive_gear, launch_sleeve, launch_gear_stub, spring_pin x4 | 444 | 19.2 |
-| 5_all_together/5a_gear_stand.3mf | PLA | winch_bracket | 167 | 4.2 |
+| 5_all_together/5a_gear_stand.3mf | PLA | winch_bracket | 168 | 4.2 |
 | 5_all_together/5b_big_winch_gear.3mf | PLA | winch_idler, winch_idler_cap, lever x3, frame_ebay_esp_clamp | 177 | 5.4 |
 | 5_all_together/5c_main_gear_lid.3mf | PLA | drum_coupler, frame_ebay_lid | 291 | 7.2 |
 | 5_all_together/5d_box.3mf | PLA | frame_ebay | 173 | 5.5 |
@@ -133,8 +133,8 @@ Generated 2026-12-22 19:22. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are t
 
 ## Totals on the plates
 
-- PLA: 58 objects on 17 plates, 4252 g, about 1425.7 m of 1.75 mm filament, 112.2 h
-- PPA-CF: 25 objects on 5 plates, 873 g, about 290.3 m of 1.75 mm filament, 35.9 h
+- PLA: 59 objects on 17 plates, 4259 g, about 1428.0 m of 1.75 mm filament, 112.7 h
+- PPA-CF: 25 objects on 5 plates, 875 g, about 291.1 m of 1.75 mm filament, 35.9 h
 - TPU: 4 objects on 2 plates, 54 g, about 18.6 m of 1.75 mm filament, 4.3 h
 
 ## Recommended settings

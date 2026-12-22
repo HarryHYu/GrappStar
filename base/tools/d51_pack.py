@@ -23,7 +23,7 @@ OTHER = [
     ("Pull springs, 165 mm long and 16 mm thick (Century C-243, Bunnings 0487961)", "1 to 3", "between the front rail and the yoke; the machine works with 1, 2 or 3"),
     ("One-way bearing, 20 mm hole, 47 mm outside", "2", "one in the drive gear, one in the big gear"),
     ("Car wiper motor with its white wheel and its steel pin", "1", "behind the motor plate, printed cover instead of the steel one"),
-    ("Filament 1.75 mm, plain PLA", "about 0.5 m", "keepers of pins and rings; two 30 mm bits are the fuse of the drive"),
+    ("Filament 1.75 mm, plain PLA", "about 1 m", "two 40 mm bits are the fuse of the drive (new ones every 10 shots with three springs); 40 mm bits with two melted heads keep pins, axle and rings on"),
     ("Rope: Dyneema braid, 1 mm thick", "12 m", "on the drum; the other end is tied into the dart"),
     ("Computer board ESP32-S3 DevKitC-1", "1", "electronics box"),
     ("Motor driver BTS7960 (IBT-2, the one with the big heat sink)", "1", "electronics box"),

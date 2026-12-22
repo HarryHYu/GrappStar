@@ -115,7 +115,7 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 | 1 fit test | 123 g | 46 g |  | 6 h, 2 plates |
 | 2 motor | 494 g | 180 g |  | 19 h, 5 plates |
 | 3 winch by hand | 350 g | 163 g | 5 g | 17 h, 4 plates |
-| 4 launcher | 2488 g | 444 g | 49 g | 87 h, 8 plates |
+| 4 launcher | 2484 g | 444 g | 49 g | 87 h, 8 plates |
 | 5 all together | 808 g | 42 g |  | 24 h, 5 plates |
 | **Everything** | **4.3 kg** | **875 g** | **54 g** | **153 h** |
 <!-- plates:end -->
@@ -126,8 +126,8 @@ If you want to save plastic, these plates may be lighter. They carry little for 
 | Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place at 30 % |
 |---|---|---|---|
 | 4a_deck_big | 558 g, 10 h 05 min | 6 walls: 297 g, 6 h 50 min | holds 2.0 times the load |
-| 4b_rails | 560 g, 18 h 05 min | 4 walls: 372 g, 13 h 30 min | holds 2.6 times the load |
-| 4c_deck_small_and_tools (only the small deck tile is lighter) | 499 g, 10 h 50 min | 6 walls: 441 g, 10 h 05 min | holds 2.1 times the load |
+| 4b_rails | 557 g, 18 h 05 min | 4 walls: 372 g, 13 h 35 min | holds 2.6 times the load |
+| 4c_deck_small_and_tools (only the small deck tile is lighter) | 498 g, 10 h 50 min | 6 walls: 440 g, 10 h 05 min | holds 2.1 times the load |
 | 4d_side_left | 213 g, 4 h 45 min | 4 walls: 124 g, 3 h 25 min | holds 2.8 times the load |
 | 4e_side_right | 199 g, 4 h 30 min | 4 walls: 117 g, 3 h 15 min | holds 2.8 times the load |
 

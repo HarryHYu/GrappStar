@@ -58,7 +58,9 @@ FLANGE_U = (U_REAR, U_REAR + 12.0)               # winch flange at the rear end
 FLANGE_W0, FLANGE_Y, FLANGE_W1 = 19.0, 50.0, 37.5   # it reaches out to |y| 50 below the yoke's lobes
 WINCH_SCREWS = ((-44.7, 28.5), (44.7, 28.5))    # (y, w) inserts in the rear face: a screwdriver reaches both with the winch built
 WINCH_KEYS, KEY_A, KEY_T = ((-21.0, 33.0), (21.0, 33.0)), 13.0, 9.0      # two loose square blocks between winch and rail (y, w), side, length
-SAFE_U, SAFE_W = (-150.0, -129.0), (36.4, 46.4)  # window for the safety bar
+# two windows for the safety bar, u and w. The base stops the draw early on purpose (firmware/base/REPORT.md: at 211 to 227 mm with two or
+# three springs, 171 to 198 with one): the rear window is free from 209 mm on, the front one from 169
+SAFE_U, SAFE_U2, SAFE_W = (-138.0, -117.0), (-98.0, -77.0), (36.4, 46.4)
 MARK_D, MARK_L = 0.6, 0.9                        # the two lines cut into the left lip (see bar_marks): depth, width
 # yoke
 YK_T = 15.0                      # yoke plate, s -15..0
@@ -232,7 +234,7 @@ def winch_key_solid(P=None):
 
 
 def bar_marks(P):
-    """The yoke's front edge (u) when the red bar just fits in front of it, and when the teeth let the sled go: (u_fits, u_flies)."""
+    """The yoke's front edge (u) when the red bar just fits in front of it (rear window), and when the teeth let the sled go: (u_fits, u_flies)."""
     n = L(P)
     return SAFE_U[0] + fits.LOOSE - 1.2, n["u_c_home"] - n["stroke"]
 
@@ -244,7 +246,7 @@ def _bar_mark_cut(P):
     a, b = bar_marks(P)
     w = W_LIP[1]
     c = [B(a, a + MARK_L, Y_LIP - 1.0, Y1W + 1.0, w - MARK_D, w + 1.0), B(b - MARK_L, b, Y_LIP - 1.0, Y1W + 1.0, w - MARK_D, w + 1.0)]
-    t = RG.text("BAR", 5.6, MARK_D + 1.0)
+    t = RG.text("BAR", 7.0, MARK_D + 1.0)
     M = np.array([[-1, 0, 0, 0.5 * (a + b)], [0, -1, 0, 0.5 * (Y_LIP + Y1W)], [0, 0, 1, w - MARK_D], [0, 0, 0, 1]], float)
     return c + [prim.place(t, M)]
 
@@ -265,7 +267,7 @@ def rail_rear_solid(P):
         cut.append(bolt("insert", (u0, y, w), (-1, 0, 0), depth=7.0))
     for (y, w) in WINCH_KEYS:
         cut.append(key_pocket(u0, y, w, 1))
-    cut += [Bs(*SAFE_U, Y0W - 1.0, Y1W + 1.0, *SAFE_W), gear_room(n), lead_in(u1, 1), lead_in(u0, -1), *_bar_mark_cut(P)]
+    cut += [Bs(*SAFE_U, Y0W - 1.0, Y1W + 1.0, *SAFE_W), Bs(*SAFE_U2, Y0W - 1.0, Y1W + 1.0, *SAFE_W), gear_room(n), lead_in(u1, 1), lead_in(u0, -1), *_bar_mark_cut(P)]
     return prim.tidy(prim.diff(r, cut))
 
 
@@ -905,10 +907,14 @@ def safety_bar_solid(P=None):
     u0, u1 = SAFE_U[0] + f, SAFE_U[1] - f
     w0, w1 = SAFE_W[0] + 0.1, SAFE_W[1] - 0.5
     b = B(u0, u1, -66.0, 80.0, w0, w1)
-    b = b + ext_w([(u0 - 8.0, 80.0), (u1 + 8.0, 80.0), (u1 + 8.0, 112.0), (u0 - 8.0, 112.0)], w0, w1)
-    b = b - ext_w([(u0 - 0.5, 88.0), (u1 + 0.5, 88.0), (u1 + 0.5, 104.0), (u0 - 0.5, 104.0)], w0 - 1, w1 + 1)
+    b = b + ext_w([(u0 - 15.0, 80.0), (u1 - 1.0, 80.0), (u1 - 1.0, 112.0), (u0 - 15.0, 112.0)], w0, w1)              # to the rear: the crank swings past in front
+    b = b - ext_w([(u0 - 7.5, 88.0), (u1 - 8.5, 88.0), (u1 - 8.5, 104.0), (u0 - 7.5, 104.0)], w0 - 1, w1 + 1)
     # lead at the tip
     return b - ext_w([(u0 - 1, -60.0), (u0 - 1, -70.0), (u0 + 5.0, -70.0)], w0 - 1, w1 + 1) - ext_w([(u1 + 1, -60.0), (u1 + 1, -70.0), (u1 - 5.0, -70.0)], w0 - 1, w1 + 1)
+
+
+def bar_in_front_window(P=None):
+    return safety_bar_solid(P).translate((SAFE_U2[0] - SAFE_U[0], 0, 0))
 
 
 # ================================================================================================ module contract (D51 build)
@@ -1148,14 +1154,18 @@ def checks(P, asm):
     v = (bar ^ rail).volume()
     if v > 1e-3:
         fails.append(f"safety bar cuts the rear rail ({v:.2f} mm3)")
-    for f in np.linspace(cf, 1.0, 4):
-        M = tf.T(n["u_c_home"] - f * n["stroke"], 0, 0)
-        v = (prim.place(yk, M) ^ bar).volume() + (prim.place(sl, M) ^ bar).volume()
-        if v > 1e-3:
-            fails.append(f"safety bar touches the carriage at {f:.3f} of the stroke ({v:.2f} mm3)")
-    M = tf.T(n["u_c_home"] - cf * n["stroke"] + 16.0, 0, 0)
-    if (prim.place(yk, M) ^ bar).volume() < 50.0:
-        fails.append("safety bar does not stop the carriage within 16 mm of the cock stop")
+    bar2 = bar_in_front_window(P)
+    if (bar2 ^ rail).volume() > 1e-3:
+        fails.append("safety bar does not go into the front window")
+    for b, tr0, nm in ((bar, 209.5, "rear"), (bar2, 169.5, "front")):             # travel (mm) from which the bar has to go in
+        for tr in np.linspace(tr0, n["stroke"], 6):
+            M = tf.T(n["u_c_home"] - tr, 0, 0)
+            v = (prim.place(yk, M) ^ b).volume() + (prim.place(sl, M) ^ b).volume()
+            if v > 1e-3:
+                fails.append(f"safety bar in the {nm} window touches the carriage at {tr:.0f} mm ({v:.2f} mm3)")
+        M = tf.T(n["u_c_home"] - tr0 + 2.5, 0, 0)
+        if (prim.place(yk, M) ^ b).volume() < 50.0:
+            fails.append(f"safety bar in the {nm} window does not stop the carriage at {tr0 - 2.5:.0f} mm")
     return fails
 
 

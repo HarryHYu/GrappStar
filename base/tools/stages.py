@@ -15,7 +15,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BASE not in sys.path:
     sys.path.insert(0, BASE)
 
-from cad.lib import prim, tf                       # noqa: E402
+from cad.lib import prim, tf, fits                 # noqa: E402
 from tools import stage_kit as K                   # noqa: E402
 
 STAGES = K.STAGES
@@ -599,7 +599,7 @@ def stage4():
               "turn that gear by hand with the crank. No motor, no electronics. **Left, right, front and rear** are always meant as you see them when you stand behind the launcher and look the way the dart flies; "
               "the crank is on the left."),
         ("box", "**Springs hurt.** Three springs hold about as much energy as a hammer blow. Safety glasses on, always, for everybody in the room, from the moment the first spring is on. "
-                "Nobody and nothing in front of the launcher, ever, **also not when the red bar is in**: the bar fits only at the very end of the draw, and it stops the sled, not the dart. "
+                "Nobody and nothing in front of the launcher, ever, **also not when the red bar is in**: it goes in only for the last part of the draw, and it stops the sled, not the dart. "
                 "Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. An adult is with you for every shot."),
         ("img", img("ready.jpg"), 96, "Finished, with one spring on, the crank on its extension and the winch from stage 3 on the rear end."),
         ("h", "You need as well"),
@@ -628,7 +628,7 @@ def stage4():
         ("p", "**Bits of filament** keep several parts on. Always the same way: cut 40 mm of 1.75 filament, push it through the hole, cut it off 5 mm outside on both sides and touch each end with the hot soldering iron until it is a thick "
               "round head. Now it cannot fall out. To take it out, cut one head off."),
         ("n", [
-            f"**Inserts.** 2 into the deck (the two 4 mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the underside of the yoke (12). Iron at about 220 C for PLA, 280 C for PPA-CF; slowly, straight, level with the surface.",
+            f"**Inserts.** 2 into the deck (the two {fits.M3_INSERT_D:g} mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the underside of the yoke (12). Iron at about 220 C for PLA, 280 C for PPA-CF; slowly, straight, level with the surface.",
             "**Bearings into the gears.** Push one bearing into the big gear (4) and the other into the drive gear (6), the rib in the gear's seat into the slot on the bearing's outside. "
             "Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. "
             "BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.",
@@ -658,11 +658,12 @@ def stage4():
                "Stop half way and let go of the crank: nothing moves. Turn the crank back: it turns free and the sled stays. (This is the backstop. It must never slip.)",
                "Turn on. After a little more than one full turn from the start the sled comes free. Without springs it just stays at the rear. Push it to the front by hand.",
                "Do this ten times. Then once more, slowly, with the red bar (18). At the rear end two lines are cut into the left edge of the rail, with the word BAR between them. When the front edge of the yoke stands between the lines, stop and push the "
-               "bar from the left through both windows of the rail, in front of the yoke. Pull at the yoke: it cannot come forward any more."]),
+               "bar from the left through the REAR window of the rail and out on the other side, right in front of the yoke. Pull at the yoke: it cannot come forward any more.",
+               "Try the bar in the FRONT window too. It is for a draw that ends early, as the motor does it later with one spring. Rule: **the window just in front of the yoke, never one behind it. None free: no hand goes near.**"]),
         ("img", img("mark.jpg"), 62, "Seen from the left and from above. The second line is still under the yoke: when the yoke's front edge reaches it, the sled flies."),
-        ("img", img("bar.jpg"), 66, "There the red bar goes through both walls of the rail, in front of the yoke."),
-        ("p", f"**What the bar cannot do.** It fits only between {n['u_c_home'] - D.bar_marks(P)[0]:.0f} and {n['stroke']:.0f} mm of the way back. That is {round(n['stroke']) - round(n['u_c_home'] - D.bar_marks(P)[0])} mm, and one push of the crank moves the yoke 50 mm: less than half a push from the first line to the second, and at the second "
-              "line it flies. Before the first line nothing but the gears holds the springs: hands on the crank only. And the bar stops the sled, not the dart."),
+        ("img", img("bar.jpg"), 66, "There the red bar goes through both walls of the rail, in front of the yoke. The front window is the free one."),
+        ("p", f"**What the bar cannot do.** It goes in only for the last part of the draw: into the front window from {n['u_c_home'] - D.SAFE_U2[0]:.0f} mm on, into the rear one from {n['u_c_home'] - D.bar_marks(P)[0]:.0f} mm on, and at {n['stroke']:.0f} mm the sled flies. "
+              "One push of the crank moves the yoke 50 mm. Before that nothing but the gears holds the springs: hands on the crank only. The bar stops the sled, not the dart. And it is made to hold the sled, not to catch a shot: if the sled ever hit it, look for cracks."),
         ("h", "The first spring"),
         ("n", ["Safety glasses on. Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does.",
                "The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside until its flat plate touches.",
@@ -677,7 +678,7 @@ def stage4():
                "Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.",
                "Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: "
                "there it would tip the launcher. With every push the dummy goes back by about 5 cm, together with the yoke.",
-               "Count the pushes from the moment the dummy moves. In the fifth push it flies, so go slowly after the fourth and watch the two lines: about a third of a push later the yoke's front edge passes the first one. Want to stop here? Red bar in. There is "
+               "Count the pushes from the moment the dummy moves. The fourth push ends close to the first line, and in the fifth it flies, so go slowly now. Want to stop here? Front edge of the yoke just past the first line, red bar into the rear window. There is "
                "only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot.",
                "Red bar out. Call \"Shot\". Push on: it flies before this push is over. Your hand is low and far from the springs.",
                "Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground."]),
@@ -750,10 +751,10 @@ def _stage4_pictures(P, img):
     um, w = D.bar_marks(P), D.W_LIP[1]
     at = lambda u, y, z=w: tf.apply(R, [[u, y, z]])[0]
     K.shots([(k, v, col.get(k, "#999999")) for k, v in G2.items()] + [("bar", bar, "#d01818"), ("ink", ink, "#202020")],
-            [vm := K.view(img("mark.jpg"), at(um[0] + 4.0, 24.0), 230, 96, 52, w=1300, h=640, fov=25)])
-    K.label_view(vm, [("line 1", (645, 600), at(um[0] + 0.4, D.Y1W - 1.0)), ("front edge of the yoke", (1080, 60), at(D.L(P)["u_c_home"] - 0.985 * D.L(P)["stroke"], 24.0, w + 8.0)),
-                      ("red bar in its window", (210, 560), at(-142.0, D.Y1W + 22.0, 46.0))], size=26)
-    K.label_view(vb, [("18  red safety bar", (900, 790), tf.apply(R, [[-140.0, 90.0, 42.0]])[0]), ("yoke, drawn back", (1080, 200), _mid(G, "launch_carriage_yoke"))], size=24)
+            [vm := K.view(img("mark.jpg"), at(um[0] - 2.0, 24.0), 235, 96, 52, w=1300, h=640, fov=25)])
+    K.label_view(vm, [("front window", (120, 330), at(0.5 * sum(D.SAFE_U2), D.Y1W, 41.0)), ("line 1", (560, 600), at(um[0] + 0.4, D.Y1W - 1.0)), ("front edge of the yoke", (1080, 60), at(D.L(P)["u_c_home"] - 0.985 * D.L(P)["stroke"], 24.0, w + 8.0)),
+                      ("red bar in the rear window", (190, 560), at(0.5 * sum(D.SAFE_U), D.Y1W + 22.0, 46.0))], size=26)
+    K.label_view(vb, [("18  red safety bar", (900, 790), tf.apply(R, [[-140.0, 90.0, 42.0]])[0]), ("yoke, drawn back", (1080, 200), _mid(G, "launch_carriage_yoke")), ("front window", (900, 110), tf.apply(R, [[0.5 * sum(D.SAFE_U2), D.Y1W, 41.0]])[0])], size=24)
 
 
 def _mid(A, k):
@@ -793,7 +794,7 @@ def stage5():
               "are meant as you see them when you stand behind the launcher and look the way the dart flies."),
         ("box", "**Rules.** Battery unplugged whenever a hand, a wire or a tool is in the machine. The 20 A fuse plug in the motor's battery wire is the emergency switch: know where it is. "
                 "Safety glasses from the first spring on. Nobody in front, nobody within 2 m beside it. From the moment the draw begins the launcher counts as loaded, and only a shot empties it. "
-                "Red safety bar in before a hand comes near a drawn sled. With springs on, no shot without the dart or the dummy **tied to the line**; nobody holds the line or stands on it. An adult is with you for every shot."),
+                "Red safety bar in before a hand comes near a drawn sled, into the window just in front of the yoke; if it does not go in, nobody goes near. With springs on, no shot without the dart or the dummy **tied to the line**; nobody holds the line or stands on it. An adult is with you for every shot."),
         ("img", img("right.jpg"), 128, "Everything in its place, seen from the right."),
         ("h", "Before you start"),
         ("b", ["Stages 1 to 4 are passed, and the final parts are in the machine: 2e, 3d and 4h, all in PPA-CF.",
@@ -809,7 +810,7 @@ def stage5():
         ("p", "All of this stays at 100 % infill: the gear stand, the gears and the shaft carry the motor's full force, and the box, the lid and the levers have such thin walls that less infill would save only 26 g."),
         ("h", "Gear stand and big winch gear"),
         ("img", img("stand.jpg"), 128, "Seen from the right rear, the motor unit not in yet."),
-        ("n", ["4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four 4 mm holes on the right half; the others are 3.4).",
+        ("n", [f"4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four {fits.M3_INSERT_D:g} mm holes on the right half; the others are 3.4).",
                "Gear stand (1) into its place between the low ridges on the deck, 2 screws.",
                "Winch gear from stage 3 onto the six sided end of the winch's shaft, a bit of filament with two heads through the small hole in both (as in stage 4: 40 mm long, cut off 5 mm outside, both ends melted to a thick head).",
                "A little vaseline on the round post. Big winch gear (2) onto the post, then the thin ring (3), then a bit of filament with two heads through the end of the post. The gear turns freely and its teeth "
@@ -864,7 +865,7 @@ def stage5():
               "jumps a tooth, or anything turns white or cracks. When the dummy flies well every time, use the real dart, first with one spring."),
         ("h", "It is drawn and the motor does not run any more"),
         ("p", "It happens: empty battery, broken wire, a fault. The sled stays where it is, the one-way bearing holds it."),
-        ("n", ["Glasses on, red safety bar in, battery unplugged.", "The bar goes in only when the front edge of the yoke is between the two lines on the rail. If it stopped before that, keep your hands off the rail and the springs and do the steps without the bar.",
+        ("n", ["Glasses on, red safety bar in, battery unplugged.", "The bar goes into the window just in front of the yoke, from the left. If the sled stopped so early that no window is free in front of the yoke, keep your hands off the rail and the springs and do the steps without the bar.",
                "Try to find the fault. If the motor runs again: bar out, everybody away, shoot as usual.",
                "If not: take the two bits of filament out of the small gear: push the plain end in with the pliers, the head comes out on the other side, grip it there and pull. No room on that side: cut the head off and pull the plain end. It may click once.",
                "Extension and crank onto the six sided end on the left. Something must lie in the half pipe: dart or dummy.", "Everybody behind the launcher. Bar out. Handle to the front, push it down to its lowest point, bring it up at the front, push again, as in stage 4: it shoots."]),

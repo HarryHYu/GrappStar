@@ -1,5 +1,5 @@
 {
- "created": "2026-12-22 19:22",
+ "created": "2026-12-22 21:16",
  "bed": [
   256.0,
   256.0,
@@ -110,13 +110,13 @@
     100.0,
     212.8
    ],
-   "volume_cm3": 178.23,
-   "mass_g": 221.0,
-   "model_mass_g": 221.0,
+   "volume_cm3": 175.65,
+   "mass_g": 217.8,
+   "model_mass_g": 217.81,
    "walls": null,
    "infill": 1.0,
-   "time_h": 6.98,
-   "overhang_mm2": 799.5,
+   "time_h": 6.9,
+   "overhang_mm2": 950.7,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's +x axis points up.",
    "notes": "Rear rail: a U channel with the sled's track; prints standing on its rear end, no support",
@@ -139,7 +139,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 5.41,
-   "overhang_mm2": 61.5,
+   "overhang_mm2": 61.2,
    "supports": "no",
    "orientation": "Rotated: the part's +y axis points up.",
    "notes": "Left side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face",
@@ -162,7 +162,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 5.06,
-   "overhang_mm2": 61.5,
+   "overhang_mm2": 61.2,
    "supports": "no",
    "orientation": "Rotated: the part's -y axis points up.",
    "notes": "Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face",
@@ -185,7 +185,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 4.71,
-   "overhang_mm2": 2190.4,
+   "overhang_mm2": 1795.4,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "electronics box: places for the ESP32 (USB slot in the rear wall), the motor driver with air slots, the fuse and the small board; two tongues go under the bridges on the deck, one M3 x 8 through the tab on its left into the deck",
@@ -202,13 +202,13 @@
     163.5,
     42.8
    ],
-   "volume_cm3": 133.39,
-   "mass_g": 165.4,
-   "model_mass_g": 165.41,
+   "volume_cm3": 133.56,
+   "mass_g": 165.6,
+   "model_mass_g": 165.61,
    "walls": null,
    "infill": 1.0,
-   "time_h": 4.41,
-   "overhang_mm2": 116.5,
+   "time_h": 4.42,
+   "overhang_mm2": 114.9,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -y axis points up.",
    "notes": "Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support",
@@ -277,7 +277,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 3.8,
-   "overhang_mm2": 1066.7,
+   "overhang_mm2": 1310.4,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -x axis points up.",
    "notes": "Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), stands on a table on its floor; prints standing on its bolting face, no support",
@@ -545,14 +545,14 @@
    "dims": [
     85.5,
     80.3,
-    25.1
+    25.5
    ],
-   "volume_cm3": 76.02,
-   "mass_g": 95.0,
-   "model_mass_g": 95.03,
+   "volume_cm3": 78.11,
+   "mass_g": 97.6,
+   "model_mass_g": 97.64,
    "walls": null,
    "infill": 1.0,
-   "time_h": 4.4,
+   "time_h": 4.52,
    "overhang_mm2": 180.3,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -z axis points up.",
@@ -593,13 +593,13 @@
     33.99,
     137.5
    ],
-   "volume_cm3": 56.42,
+   "volume_cm3": 56.41,
    "mass_g": 70.5,
-   "model_mass_g": 70.53,
+   "model_mass_g": 70.51,
    "walls": null,
    "infill": 1.0,
    "time_h": 4.09,
-   "overhang_mm2": 47.7,
+   "overhang_mm2": 50.6,
    "supports": "no",
    "orientation": "Rotated: the part's -z axis points up.",
    "notes": "Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support",
@@ -622,7 +622,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 3.19,
-   "overhang_mm2": 2463.4,
+   "overhang_mm2": 2717.2,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's +y axis points up.",
    "notes": "Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge",
@@ -663,12 +663,12 @@
     84.0
    ],
    "volume_cm3": 44.84,
-   "mass_g": 56.0,
-   "model_mass_g": 56.05,
+   "mass_g": 56.1,
+   "model_mass_g": 56.06,
    "walls": null,
    "infill": 1.0,
    "time_h": 3.07,
-   "overhang_mm2": 33.8,
+   "overhang_mm2": 32.2,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange",
@@ -729,14 +729,14 @@
    "dims": [
     46.83,
     48.0,
-    54.8
+    55.2
    ],
-   "volume_cm3": 24.51,
-   "mass_g": 30.6,
-   "model_mass_g": 30.64,
+   "volume_cm3": 24.63,
+   "mass_g": 30.8,
+   "model_mass_g": 30.79,
    "walls": null,
    "infill": 1.0,
-   "time_h": 1.74,
+   "time_h": 1.75,
    "overhang_mm2": 103.2,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
@@ -846,13 +846,13 @@
     45.0,
     21.0
    ],
-   "volume_cm3": 15.58,
+   "volume_cm3": 15.57,
    "mass_g": 19.5,
-   "model_mass_g": 19.47,
+   "model_mass_g": 19.46,
    "walls": null,
    "infill": 1.0,
    "time_h": 1.01,
-   "overhang_mm2": 15.7,
+   "overhang_mm2": 17.4,
    "supports": "no",
    "orientation": "Rotated: the part's -z axis points up.",
    "notes": "Winch gear, 16 teeth, on the shaft's six sided end; a bit of filament through its collar holds it",
@@ -924,7 +924,7 @@
    "overhang_mm2": 7.5,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Spring pin in the yoke, kept in by 25 mm of 1.75 filament",
+   "notes": "Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
    "watertight": true,
    "stl": "stl/launch_pin_yoke_l.stl"
   },
@@ -947,7 +947,7 @@
    "overhang_mm2": 7.5,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament",
+   "notes": "Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
    "watertight": true,
    "stl": "stl/launch_pin_gate_l.stl"
   },
@@ -970,7 +970,7 @@
    "overhang_mm2": 7.5,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Spring pin in the yoke, kept in by 25 mm of 1.75 filament",
+   "notes": "Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
    "watertight": true,
    "stl": "stl/launch_pin_yoke_r.stl"
   },
@@ -993,7 +993,7 @@
    "overhang_mm2": 7.5,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament",
+   "notes": "Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
    "watertight": true,
    "stl": "stl/launch_pin_gate_r.stl"
   },
@@ -1132,7 +1132,7 @@
     {
      "name": "block",
      "qty": 1,
-     "volume_mm3": 11583.1,
+     "volume_mm3": 11646.1,
      "model": [
       "block"
      ]
@@ -1143,6 +1143,14 @@
      "volume_mm3": 6427.5,
      "model": [
       "strap"
+     ]
+    },
+    {
+     "name": "insert_bar",
+     "qty": 1,
+     "volume_mm3": 7465.0,
+     "model": [
+      "insert_bar"
      ]
     },
     {
@@ -1169,13 +1177,14 @@
     "stub",
     "block",
     "strap",
+    "insert_bar",
     "track",
     "runner"
    ],
-   "build_items": 8,
+   "build_items": 9,
    "solo": false,
-   "mass_g": 113.5,
-   "time_h": 3.86,
+   "mass_g": 123.1,
+   "time_h": 4.19,
    "brim": true
   },
   {
@@ -1238,7 +1247,7 @@
     {
      "name": "motor_shaft",
      "qty": 1,
-     "volume_mm3": 24508.3,
+     "volume_mm3": 24633.8,
      "model": [
       "motor_shaft"
      ]
@@ -1262,7 +1271,7 @@
     {
      "name": "test_arm",
      "qty": 1,
-     "volume_mm3": 60365.7,
+     "volume_mm3": 59547.2,
      "model": [
       "test_arm"
      ]
@@ -1270,7 +1279,7 @@
     {
      "name": "drill_guide",
      "qty": 1,
-     "volume_mm3": 1371.4,
+     "volume_mm3": 982.6,
      "model": [
       "drill_guide"
      ]
@@ -1303,8 +1312,8 @@
    ],
    "build_items": 7,
    "solo": false,
-   "mass_g": 146.5,
-   "time_h": 3.97,
+   "mass_g": 145.2,
+   "time_h": 4.14,
    "brim": false
   },
   {
@@ -1340,7 +1349,7 @@
     {
      "name": "check_sheet",
      "qty": 1,
-     "volume_mm3": 3821.6,
+     "volume_mm3": 3470.5,
      "model": [
       "check_sheet"
      ]
@@ -1351,8 +1360,8 @@
    ],
    "build_items": 1,
    "solo": false,
-   "mass_g": 4.8,
-   "time_h": 0.17,
+   "mass_g": 4.4,
+   "time_h": 0.16,
    "brim": false
   },
   {
@@ -1364,7 +1373,7 @@
     {
      "name": "motor_cover",
      "qty": 1,
-     "volume_mm3": 76022.8,
+     "volume_mm3": 78111.8,
      "model": [
       "motor_cover"
      ]
@@ -1384,8 +1393,8 @@
    ],
    "build_items": 2,
    "solo": false,
-   "mass_g": 115.5,
-   "time_h": 3.07,
+   "mass_g": 118.1,
+   "time_h": 3.11,
    "brim": false
   },
   {
@@ -1397,7 +1406,7 @@
     {
      "name": "motor_cover",
      "qty": 1,
-     "volume_mm3": 76022.8,
+     "volume_mm3": 78111.8,
      "model": [
       "motor_cover"
      ]
@@ -1421,7 +1430,7 @@
     {
      "name": "motor_shaft",
      "qty": 1,
-     "volume_mm3": 24508.3,
+     "volume_mm3": 24633.8,
      "model": [
       "motor_shaft"
      ]
@@ -1444,8 +1453,8 @@
    ],
    "build_items": 5,
    "solo": false,
-   "mass_g": 177.9,
-   "time_h": 6.77,
+   "mass_g": 180.5,
+   "time_h": 6.85,
    "brim": false
   },
   {
@@ -1465,7 +1474,7 @@
     {
      "name": "hand_crank",
      "qty": 1,
-     "volume_mm3": 55298.4,
+     "volume_mm3": 55284.4,
      "model": [
       "hand_crank"
      ]
@@ -1478,7 +1487,7 @@
    "build_items": 2,
    "solo": false,
    "mass_g": 200.9,
-   "time_h": 5.94,
+   "time_h": 5.93,
    "brim": false
   },
   {
@@ -1490,7 +1499,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 56421.8,
+     "volume_mm3": 56410.2,
      "model": [
       "winch_shaft"
      ]
@@ -1566,7 +1575,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 56421.8,
+     "volume_mm3": 56410.2,
      "model": [
       "winch_shaft"
      ]
@@ -1598,7 +1607,7 @@
     {
      "name": "winch_gear",
      "qty": 1,
-     "volume_mm3": 15577.5,
+     "volume_mm3": 15570.8,
      "model": [
       "winch_gear"
      ]
@@ -1650,7 +1659,7 @@
     {
      "name": "launch_rail_rear",
      "qty": 1,
-     "volume_mm3": 178226.1,
+     "volume_mm3": 175654.3,
      "model": [
       "launch_rail_rear"
      ]
@@ -1670,8 +1679,8 @@
    ],
    "build_items": 2,
    "solo": false,
-   "mass_g": 560.4,
-   "time_h": 18.06,
+   "mass_g": 557.1,
+   "time_h": 18.02,
    "brim": true
   },
   {
@@ -1716,7 +1725,7 @@
     {
      "name": "safety_bar",
      "qty": 1,
-     "volume_mm3": 35317.1,
+     "volume_mm3": 35016.3,
      "model": [
       "safety_bar"
      ]
@@ -1724,7 +1733,7 @@
     {
      "name": "crank_extension",
      "qty": 1,
-     "volume_mm3": 21503.1,
+     "volume_mm3": 21492.6,
      "model": [
       "crank_extension"
      ]
@@ -1749,8 +1758,8 @@
    ],
    "build_items": 8,
    "solo": false,
-   "mass_g": 498.7,
-   "time_h": 10.83,
+   "mass_g": 498.3,
+   "time_h": 10.8,
    "brim": false
   },
   {
@@ -1850,7 +1859,7 @@
     {
      "name": "launch_gear_stub",
      "qty": 1,
-     "volume_mm3": 44838.0,
+     "volume_mm3": 44844.4,
      "model": [
       "launch_gear_stub"
      ]
@@ -1956,7 +1965,7 @@
     {
      "name": "launch_gear_stub",
      "qty": 1,
-     "volume_mm3": 44838.0,
+     "volume_mm3": 44844.4,
      "model": [
       "launch_gear_stub"
      ]
@@ -1997,7 +2006,7 @@
     {
      "name": "winch_bracket",
      "qty": 1,
-     "volume_mm3": 133394.1,
+     "volume_mm3": 133557.7,
      "model": [
       "winch_bracket"
      ]
@@ -2008,8 +2017,8 @@
    ],
    "build_items": 1,
    "solo": false,
-   "mass_g": 167.3,
-   "time_h": 4.17,
+   "mass_g": 167.5,
+   "time_h": 4.18,
    "brim": false
   },
   {
@@ -2151,16 +2160,16 @@
  "warnings": [],
  "totals": {
   "PLA": {
-   "mass_g": 4252.1,
-   "filament_m": 1425.66,
-   "time_h": 112.22,
-   "count": 58,
+   "mass_g": 4259.1,
+   "filament_m": 1428.01,
+   "time_h": 112.68,
+   "count": 59,
    "plates": 17
   },
   "PPA-CF": {
-   "mass_g": 872.7,
-   "filament_m": 290.26,
-   "time_h": 35.86,
+   "mass_g": 875.3,
+   "filament_m": 291.13,
+   "time_h": 35.94,
    "count": 25,
    "plates": 5
   },

@@ -17,13 +17,14 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
 
 ## Checks (all of 22 December 2026, params 1.8.0, after the changes of D56)
 
-`JOBS=2 STEP_ARGS=--no-assembly bash base/run_all.sh d51`: every step passed, 27 minutes. (The run itself said once that the page ASSUMPTIONS.md was not up to date; it was filled again after it.)
+`JOBS=2 STEP_ARGS=--no-assembly bash base/run_all.sh d51`: every step passed, 22 minutes.
 
 | Check | Result |
 |---|---|
 | Collisions, 92 parts in 33624 states of the whole mission | CLEAN, 80 contacts allowed on purpose, 3 gear pairs right |
 | Path of the line in every phase | OK |
 | Build order: every step played backwards, a screwdriver on every screw | OK |
+| The printed red bar (mesh out of plate 4c) in both windows of the printed rail (out of plate 4b) | goes in from the left without touching, 0.6 mm play up and down, 0.8 along the rail; holds 18 times the pull of three springs |
 | What holds it together (`physics/holds.py`) | lowest factor 2.3 (post of the gear stand when the filament fuse breaks); with 30 % infill on the plates where it is allowed 2.0 (deck screw of the motor plate when the fuse breaks, the bridge on the deck 2.1 at a hard stop) |
 | Gears and shafts (`physics/d51.py`, `physics/motor_chain.py`) | lowest: teeth of the main gear's small ring (PLA) 1.6 against the value for many pulls at 75 N (the line is never pulled over 50 N), 1.7 against one strong load when the fuse breaks |
 | Does it stand still without screws (`physics/kick.py`) | 2, 4, 6 kg on the deck for 1, 2, 3 springs in stage 4 (hops 11 mm at most); nothing in stage 5 (23 mm with three springs) |
@@ -32,7 +33,7 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
 | Dart on its seat (`tools/dart_seat.py`) | touches the yoke behind and below within 0.1 mm, 0.4 mm play at most to the sides, free upward |
 | STEP files | 92 valid |
 | Tool tests (`tools/tests`, without `GRAPPSTAR_BUILD`) | 149 passed, among them the way from drawn photos to the finished cover and disc |
-| Drill guide on the disc, test arm on the shaft at every angle, red bar between the lines on the rail (`tools/tests/test_stage_parts.py`) | no contact |
+| Drill guide on the disc, test arm on the shaft at every angle, red bar in both windows at every place where the base may stop a draw (`tools/tests/test_stage_parts.py`) | no contact |
 | Fuse pins with 40 mm (3.2 mm out on both sides), motor turning | 3.5 mm from the main gear, nothing else near; pliers reach every end at every angle, along the pin or from the side |
 
 Main numbers: 18.1 J, 8.16 m/s, 5.95 m with three springs; 6.83 m/s, 4.4 m with two; 4.24 m/s, 2.0 m with one (on the rover, line on). Drawing three springs takes 4.6 N m on the
@@ -40,8 +41,7 @@ main shaft, 2.3 to 2.8 N m at the white wheel of the motor's guessed 6. The fila
 
 ## Good to know
 
-- `kedge/launcher_fit.py` still asks whether the dart rests on the part `launch_carriage`. The half pipe is on `launch_carriage_yoke` now, so its "rest" numbers are always 0 and say nothing.
-  `tools/dart_seat.py` does this check.
+- `kedge/launcher_fit.py` writes into the dart's folder. To run it while the dart is being rebuilt: copy the `.npz` files and `parts.json` of `kedge/out37` somewhere and give it that folder.
 - The stage sheets exist twice from one source: as PDF to print and as Markdown (`stages/<n>/img/<n>.md`) for the build guide.
 - `out/system` (the big page with rover, base and dart together) still shows the base of 11 December and dart v35.
 - Not proved by any calculation: that the dart, wound home tail first, slides over the sled's nose into the half pipe. Stage 5 and the first field tests show it.

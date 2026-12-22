@@ -48,7 +48,13 @@ def test_bar_fits_between_the_lines():
     n = D.L(P)
     fits_u, flies_u = D.bar_marks(P)
     yoke, bar, rail = D.yoke_solid(P), D.safety_bar_solid(P), D.rail_rear_solid(P)
-    assert (bar ^ rail).volume() < 0.01
+    front = D.bar_in_front_window(P)
+    assert (bar ^ rail).volume() < 0.01 and (front ^ rail).volume() < 0.01
+    # the base stops a draw at 211 to 227 mm with 2 or 3 springs, at 171 to 198 with one (firmware/base/REPORT.md): one window is always free
+    for lo, hi, b in ((211.0, 241.0, bar), (171.0, 241.0, front)):
+        for i in range(8):
+            u = n["u_c_home"] - lo - (min(hi, n["stroke"]) - lo) * i / 7
+            assert (prim.place(yoke, tf.T(u, 0, 0)) ^ b).volume() < 0.01, (lo, i)
     for u in (fits_u, 0.5 * (fits_u + flies_u), flies_u):                               # the yoke's front edge is its u 0
         assert (prim.place(yoke, tf.T(u, 0, 0)) ^ bar).volume() < 0.01, u
     assert (prim.place(yoke, tf.T(fits_u + 3.0, 0, 0)) ^ bar).volume() > 10.0            # before the first line it does not go in

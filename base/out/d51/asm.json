@@ -1,6 +1,6 @@
 {
  "version": 1,
- "created": "2026-12-22 18:52",
+ "created": "2026-12-22 21:16",
  "subsystems": [
   "frame",
   "motor",
@@ -637,7 +637,7 @@
      0.0,
      0.0,
      1.0,
-     -33.1
+     -33.5
     ],
     [
      0.890213,
@@ -669,7 +669,7 @@
      0.0,
      0.0,
      -1.0,
-     25.1
+     25.5
     ],
     [
      0.0,
@@ -683,8 +683,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 76022.78,
-   "mass_g": 95.03,
+   "volume_mm3": 78111.75,
+   "mass_g": 97.64,
    "bbox": [
     [
      -47.999,
@@ -694,7 +694,7 @@
     [
      37.5,
      42.799,
-     25.1
+     25.5
     ]
    ],
    "step": null
@@ -827,7 +827,7 @@
      0.0,
      0.0,
      1.0,
-     30.6
+     31.0
     ],
     [
      0.0,
@@ -847,12 +847,12 @@
     [
      -24.0,
      -23.416,
-     -30.6
+     -31.0
     ],
     [
      24.0,
      23.416,
-     -19.0
+     -19.4
     ]
    ],
    "step": null
@@ -906,7 +906,7 @@
      0.0,
      0.0,
      1.0,
-     24.3
+     24.7
     ],
     [
      0.0,
@@ -920,13 +920,13 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 24508.25,
-   "mass_g": 30.64,
+   "volume_mm3": 24633.84,
+   "mass_g": 30.79,
    "bbox": [
     [
      -23.416,
      -24.0,
-     -24.3
+     -24.7
     ],
     [
      23.416,
@@ -1050,20 +1050,20 @@
    "print_tf": null,
    "color": "#ff3030",
    "notes": "Overload fuse: 2 pieces of filament, about 1.7 N m each",
-   "bought_ref": "1.75 mm PLA filament, pieces 37 long (off any spool)",
+   "bought_ref": "1.75 mm PLA filament, pieces 40 long (off any spool)",
    "printed": false,
    "infill": 0.4,
-   "volume_mm3": 174.06,
+   "volume_mm3": 190.23,
    "mass_g": null,
    "bbox": [
     [
-     -18.3,
-     -16.286,
+     -20.0,
+     -17.758,
      17.625
     ],
     [
-     18.3,
-     16.286,
+     20.0,
+     17.758,
      23.875
     ]
    ],
@@ -1165,7 +1165,7 @@
      0.0,
      0.0,
      1.0,
-     -33.1
+     -33.5
     ],
     [
      0.890213,
@@ -1219,7 +1219,7 @@
      0.0,
      0.0,
      1.0,
-     -33.1
+     -33.5
     ],
     [
      0.890213,
@@ -1743,8 +1743,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 178226.08,
-   "mass_g": 221.0,
+   "volume_mm3": 175654.27,
+   "mass_g": 217.81,
    "bbox": [
     [
      -178.0,
@@ -2404,8 +2404,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 44837.97,
-   "mass_g": 56.05,
+   "volume_mm3": 44844.43,
+   "mass_g": 56.06,
    "bbox": [
     [
      -30.0,
@@ -2874,7 +2874,7 @@
     ]
    ],
    "color": "#c03030",
-   "notes": "Spring pin in the yoke, kept in by 25 mm of 1.75 filament",
+   "notes": "Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
@@ -2953,7 +2953,7 @@
     ]
    ],
    "color": "#c03030",
-   "notes": "Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament",
+   "notes": "Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
@@ -3111,7 +3111,7 @@
     ]
    ],
    "color": "#c03030",
-   "notes": "Spring pin in the yoke, kept in by 25 mm of 1.75 filament",
+   "notes": "Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
@@ -3190,7 +3190,7 @@
     ]
    ],
    "color": "#c03030",
-   "notes": "Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament",
+   "notes": "Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
@@ -3983,7 +3983,7 @@
      0.0,
      1.0,
      0.0,
-     65.0
+     -65.0
     ],
     [
      0.0,
@@ -4037,7 +4037,7 @@
      0.0,
      1.0,
      0.0,
-     65.0
+     -65.0
     ],
     [
      0.0,
@@ -4091,7 +4091,7 @@
      0.0,
      1.0,
      0.0,
-     65.0
+     -65.0
     ],
     [
      0.0,
@@ -4145,7 +4145,7 @@
      0.0,
      1.0,
      0.0,
-     65.0
+     -65.0
     ],
     [
      0.0,
@@ -4199,7 +4199,7 @@
      0.0,
      1.0,
      0.0,
-     65.0
+     -65.0
     ],
     [
      0.0,
@@ -4253,7 +4253,7 @@
      0.0,
      1.0,
      0.0,
-     65.0
+     -65.0
     ],
     [
      0.0,
@@ -4307,7 +4307,7 @@
      0.0,
      1.0,
      0.0,
-     65.0
+     -65.0
     ],
     [
      0.0,
@@ -5159,8 +5159,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 56421.77,
-   "mass_g": 70.53,
+   "volume_mm3": 56410.18,
+   "mass_g": 70.51,
    "bbox": [
     [
      -17.0,
@@ -5238,8 +5238,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 15577.53,
-   "mass_g": 19.47,
+   "volume_mm3": 15570.8,
+   "mass_g": 19.46,
    "bbox": [
     [
      -22.5,
@@ -6003,8 +6003,8 @@
    "bought_ref": "2 x M3x8 screw; 2 x M3 heat-set insert",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 133394.13,
-   "mass_g": 165.41,
+   "volume_mm3": 133557.68,
+   "mass_g": 165.61,
    "bbox": [
     [
      -160.0,
@@ -6160,7 +6160,7 @@
    "kind": "rev",
    "origin": [
     -53.13907460616906,
-    -33.1,
+    -33.5,
     -53.139074606169046
    ],
    "axis": [
@@ -7439,7 +7439,7 @@
   },
   {
    "title": "Loose rings and the left side plate",
-   "text": "Slide one loose ring onto the axle and the one with the nose onto the sleeve, nose first. Then the left side plate over both ends: 3 x M3 x 8 into the rails. Push a 25 mm bit of filament through the small hole in the axle's end, outside the plate. Spin the sleeve by hand: it must turn freely; a tight spot means a screw pulled something crooked, so loosen all six and tighten them again evenly.",
+   "text": "Slide one loose ring onto the axle and the one with the nose onto the sleeve, nose first. Then the left side plate over both ends: 3 x M3 x 8 into the rails. Push a 40 mm bit of filament through the small hole in the axle's end, outside the plate, cut it off 5 mm outside on both sides and melt both ends to a thick head, so it cannot fall out. Spin the sleeve by hand: it must turn freely; a tight spot means a screw pulled something crooked, so loosen all six and tighten them again evenly.",
    "parts": [
     "launch_spacer_big",
     "launch_spacer_drive",
@@ -7527,7 +7527,7 @@
   },
   {
    "title": "Drum, collar and shaft",
-   "text": "Hold the drum in the wide space of the frame, its teeth towards the narrow side, and the collar beside it, teeth to teeth. Push the shaft in from the wide side, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse thread, then through both walls. Round bearing plate over the thick end, its peg into the wall, 1 x M3 x 8. Winch gear onto the six sided end, a bit of 1.75 filament through both, ends cut off.",
+   "text": "Hold the drum in the wide space of the frame, its teeth towards the narrow side, and the collar beside it, teeth to teeth. Push the shaft in from the wide side, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse thread, then through both walls. Round bearing plate over the thick end, its peg into the wall, 1 x M3 x 8. Winch gear onto the six sided end, a bit of 1.75 filament through both, both ends melted to a head.",
    "parts": [
     "winch_collar",
     "winch_shaft",
@@ -7581,7 +7581,7 @@
   },
   {
    "title": "Gear stand and big winch gear",
-   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. Big winch gear onto the round post from the motor side, then the loose ring, then a 35 mm bit of filament through the end of the post. The gear must turn freely and mesh with the winch gear.",
+   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. Big winch gear onto the round post from the motor side, then the loose ring, then a bit of filament through the end of the post, both ends melted to a head. The gear must turn freely and mesh with the winch gear.",
    "parts": [
     "winch_bracket",
     "winch_idler",
@@ -7627,7 +7627,7 @@
   },
   {
    "title": "Motor plate, small gear, main gear",
-   "text": "Motor cover against the back of the motor plate, 3 x M3 x 8. Small gear onto the shaft, two bits of filament straight through gear and shaft: they are the fuse and break before anything else does. Main gear onto the plate's round stub (a little grease), then the main shaft into its six sided hole.",
+   "text": "Motor cover against the back of the motor plate, 3 x M3 x 8. Small gear onto the shaft, two bits of filament, 40 mm long, straight through gear and shaft, one end melted to a head: they are the fuse and break before anything else does. Main gear onto the plate's round stub (a little grease), then the main shaft into its six sided hole.",
    "parts": [
     "motor_plate",
     "motor_pinion",
@@ -7743,7 +7743,7 @@
   },
   {
    "title": "Springs (only at the test that needs them)",
-   "text": "Carriage home, motor unplugged, safety glasses on. Loop of a spring into the slot of the front gate, red pin through from outside until its thumb plate touches, a 25 mm bit of filament through the pin's end. Pull the other loop back to the yoke with pliers or a loop of line (about 1 kg) and pin it the same way. One spring each side; a third goes outside the left one on the same two pins. Start with ONE: the test sheet says when to add the next. Red safety bar through the rail whenever the carriage is drawn back and a hand comes near it. Nobody in front, ever.",
+   "text": "Carriage home, motor unplugged, safety glasses on. Loop of a spring into the slot of the front gate, red pin through from outside until its thumb plate touches, a bit of filament from top to bottom right behind that plate, both ends melted to a head. Pull the other loop back to the yoke with pliers or a loop of line (about 1 kg) and pin it the same way. Start with ONE, on the right; the second goes on the left; a third goes outside the right one on the same two pins, one pin through both loops. The test sheet says when to add the next. The red safety bar goes from the left into the window just in front of the drawn yoke (the rear one when the front edge of the yoke is between the two lines on the rail), never into one behind it. It stops the carriage, not the dart. Nobody in front, ever.",
    "parts": [
     "launch_pin_gate_l",
     "launch_pin_gate_r",
@@ -8754,10 +8754,12 @@
    ],
    "wheel_d": 55.0,
    "wheel_below_rim": 7.0,
+   "rim_in_d": 66.6,
    "pin_d": 6.0,
    "pin_below_rim": 3.0,
    "hub_d": 0.0,
    "hub_h": 0.0,
+   "ears_fixed": "own",
    "crank": true,
    "crank_d": 5.5,
    "crank_r": 13.7,
@@ -8767,6 +8769,7 @@
    "can_offset": 24.7,
    "can_len": 100.0,
    "box_depth": 24.0,
+   "cover_extra": 0.4,
    "stall_nm": 6.0,
    "stall_range_nm": [
     4.5,
@@ -13362,7 +13365,7 @@
   {
    "stage": 114,
    "title": "Loose rings and the left side plate",
-   "text": "Slide one loose ring onto the axle and the one with the nose onto the sleeve, nose first. Then the left side plate over both ends: 3 x M3 x 8 into the rails. Push a 25 mm bit of filament through the small hole in the axle's end, outside the plate. Spin the sleeve by hand: it must turn freely; a tight spot means a screw pulled something crooked, so loosen all six and tighten them again evenly.",
+   "text": "Slide one loose ring onto the axle and the one with the nose onto the sleeve, nose first. Then the left side plate over both ends: 3 x M3 x 8 into the rails. Push a 40 mm bit of filament through the small hole in the axle's end, outside the plate, cut it off 5 mm outside on both sides and melt both ends to a thick head, so it cannot fall out. Spin the sleeve by hand: it must turn freely; a tight spot means a screw pulled something crooked, so loosen all six and tighten them again evenly.",
    "parts": [
     "launch_spacer_big",
     "launch_spacer_drive",
@@ -13415,7 +13418,7 @@
   {
    "stage": 131,
    "title": "Drum, collar and shaft",
-   "text": "Hold the drum in the wide space of the frame, its teeth towards the narrow side, and the collar beside it, teeth to teeth. Push the shaft in from the wide side, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse thread, then through both walls. Round bearing plate over the thick end, its peg into the wall, 1 x M3 x 8. Winch gear onto the six sided end, a bit of 1.75 filament through both, ends cut off.",
+   "text": "Hold the drum in the wide space of the frame, its teeth towards the narrow side, and the collar beside it, teeth to teeth. Push the shaft in from the wide side, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse thread, then through both walls. Round bearing plate over the thick end, its peg into the wall, 1 x M3 x 8. Winch gear onto the six sided end, a bit of 1.75 filament through both, both ends melted to a head.",
    "parts": [
     "winch_collar",
     "winch_shaft",
@@ -13444,7 +13447,7 @@
   {
    "stage": 134,
    "title": "Gear stand and big winch gear",
-   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. Big winch gear onto the round post from the motor side, then the loose ring, then a 35 mm bit of filament through the end of the post. The gear must turn freely and mesh with the winch gear.",
+   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. Big winch gear onto the round post from the motor side, then the loose ring, then a bit of filament through the end of the post, both ends melted to a head. The gear must turn freely and mesh with the winch gear.",
    "parts": [
     "winch_bracket",
     "winch_idler",
@@ -13471,7 +13474,7 @@
   {
    "stage": 141,
    "title": "Motor plate, small gear, main gear",
-   "text": "Motor cover against the back of the motor plate, 3 x M3 x 8. Small gear onto the shaft, two bits of filament straight through gear and shaft: they are the fuse and break before anything else does. Main gear onto the plate's round stub (a little grease), then the main shaft into its six sided hole.",
+   "text": "Motor cover against the back of the motor plate, 3 x M3 x 8. Small gear onto the shaft, two bits of filament, 40 mm long, straight through gear and shaft, one end melted to a head: they are the fuse and break before anything else does. Main gear onto the plate's round stub (a little grease), then the main shaft into its six sided hole.",
    "parts": [
     "motor_plate",
     "motor_pinion",
@@ -13543,7 +13546,7 @@
   {
    "stage": 999,
    "title": "Springs (only at the test that needs them)",
-   "text": "Carriage home, motor unplugged, safety glasses on. Loop of a spring into the slot of the front gate, red pin through from outside until its thumb plate touches, a 25 mm bit of filament through the pin's end. Pull the other loop back to the yoke with pliers or a loop of line (about 1 kg) and pin it the same way. One spring each side; a third goes outside the left one on the same two pins. Start with ONE: the test sheet says when to add the next. Red safety bar through the rail whenever the carriage is drawn back and a hand comes near it. Nobody in front, ever.",
+   "text": "Carriage home, motor unplugged, safety glasses on. Loop of a spring into the slot of the front gate, red pin through from outside until its thumb plate touches, a bit of filament from top to bottom right behind that plate, both ends melted to a head. Pull the other loop back to the yoke with pliers or a loop of line (about 1 kg) and pin it the same way. Start with ONE, on the right; the second goes on the left; a third goes outside the right one on the same two pins, one pin through both loops. The test sheet says when to add the next. The red safety bar goes from the left into the window just in front of the drawn yoke (the rear one when the front edge of the yoke is between the two lines on the rail), never into one behind it. It stops the carriage, not the dart. Nobody in front, ever.",
    "parts": [
     "launch_pin_gate_l",
     "launch_pin_gate_r",

@@ -1,6 +1,6 @@
 {
  "stage 4": {
-  "mass_kg": 2.59,
+  "mass_kg": 2.58,
   "centre_x_mm": -24,
   "rows": [
    {
@@ -12,7 +12,7 @@
     "shot": {
      "hop_mm": {
       "rear right": 3.1,
-      "rear left": 3.7,
+      "rear left": 3.8,
       "front right": 0.3,
       "front left": 1.5
      },
@@ -21,7 +21,7 @@
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 19.8,
+      "rear right": 19.9,
       "rear left": 19.9,
       "front right": 2.4,
       "front left": 1.6
@@ -49,12 +49,12 @@
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 46.6,
-      "rear left": 47.2,
-      "front right": 5.6,
+      "rear right": 46.8,
+      "rear left": 47.4,
+      "front right": 5.7,
       "front left": 6.1
      },
-     "slide_mm": -55.7,
+     "slide_mm": -55.8,
      "tilt_when_the_dart_leaves_deg": 0.01
     },
     "ok": true
@@ -72,17 +72,17 @@
       "front right": 0.4,
       "front left": 0.5
      },
-     "slide_mm": 7.8,
+     "slide_mm": 7.7,
      "tilt_when_the_dart_leaves_deg": 0.04
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 84.7,
-      "rear left": 85.8,
-      "front right": 10.2,
-      "front left": 11.8
+      "rear right": 85.0,
+      "rear left": 86.1,
+      "front right": 10.3,
+      "front left": 11.9
      },
-     "slide_mm": -83.6,
+     "slide_mm": -83.8,
      "tilt_when_the_dart_leaves_deg": 0.04
     },
     "ok": true
@@ -131,20 +131,20 @@
      "hop_mm": {
       "rear right": 11.1,
       "rear left": 12.9,
-      "front right": 0.8,
+      "front right": 0.7,
       "front left": 4.1
      },
-     "slide_mm": 1.0,
+     "slide_mm": 1.2,
      "tilt_when_the_dart_leaves_deg": 0.02
     },
     "shot_without_weight": {
      "hop_mm": {
       "rear right": 11.1,
       "rear left": 12.9,
-      "front right": 0.8,
+      "front right": 0.7,
       "front left": 4.1
      },
-     "slide_mm": 1.0,
+     "slide_mm": 1.2,
      "tilt_when_the_dart_leaves_deg": 0.02
     },
     "ok": true
@@ -158,7 +158,7 @@
     "shot": {
      "hop_mm": {
       "rear right": 17.8,
-      "rear left": 23.3,
+      "rear left": 23.4,
       "front right": 0.8,
       "front left": 8.6
      },
@@ -168,7 +168,7 @@
     "shot_without_weight": {
      "hop_mm": {
       "rear right": 17.8,
-      "rear left": 23.3,
+      "rear left": 23.4,
       "front right": 0.8,
       "front left": 8.6
      },

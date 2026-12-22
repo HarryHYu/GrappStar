@@ -486,15 +486,15 @@
   },
   "4b_rails": {
    "material": "PLA",
-   "time_h": 18.06,
-   "grams": 560.3,
+   "time_h": 18.02,
+   "grams": 557.1,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
    "supports": false,
    "low": {
-    "time_h": 13.42,
-    "grams": 372.1,
+    "time_h": 13.52,
+    "grams": 372.5,
     "walls": 4,
     "infill": "30 %",
     "pattern": "cubic",
@@ -505,7 +505,7 @@
     {
      "name": "launch_rail_rear",
      "qty": 1,
-     "volume_mm3": 178189.0,
+     "volume_mm3": 175654.3,
      "model": [
       "launch_rail_rear"
      ]
@@ -522,15 +522,15 @@
   },
   "4c_deck_small_and_tools": {
    "material": "PLA",
-   "time_h": 10.83,
-   "grams": 498.7,
+   "time_h": 10.8,
+   "grams": 498.3,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
    "low": {
-    "time_h": 10.08,
-    "grams": 440.7,
+    "time_h": 10.05,
+    "grams": 440.3,
     "walls": 6,
     "infill": "30 %",
     "pattern": "cubic",
@@ -576,7 +576,7 @@
     {
      "name": "safety_bar",
      "qty": 1,
-     "volume_mm3": 35317.1,
+     "volume_mm3": 35016.3,
      "model": [
       "safety_bar"
      ]

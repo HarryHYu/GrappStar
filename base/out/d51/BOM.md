@@ -11,7 +11,7 @@
 | frame_ebay_esp_clamp | frame | PLA | 1 | 1.6 | 1.6 | bar over the ESP32: one end in the slot, one M3 x 8 at the other |
 | frame_ebay_lid | frame | PLA | 1 | 55.3 | 55.3 | lid of the electronics box: slides in from the left in its two grooves, one M3 x 8 at its left end |
 | launch_rail_front | launch | PLA | 1 | 328.6 | 328.6 | Front rail: the same channel with the two stop ears and the gate the springs hook onto; prints standing on its front end |
-| launch_rail_rear | launch | PLA | 1 | 221.0 | 221.0 | Rear rail: a U channel with the sled's track; prints standing on its rear end, no support |
+| launch_rail_rear | launch | PLA | 1 | 217.8 | 217.8 | Rear rail: a U channel with the sled's track; prints standing on its rear end, no support |
 | launch_side_l | launch | PLA | 1 | 211.1 | 211.1 | Left side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face |
 | launch_side_r | launch | PLA | 1 | 197.0 | 197.0 | Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face |
 | launch_spacer_big | launch | PLA | 1 | 13.3 | 13.3 | Loose ring between the big gear and the left side plate |
@@ -21,7 +21,7 @@
 | launch_winch_key_l | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | launch_winch_key_r | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | motor_plate | motor | PLA | 1 | 224.3 | 224.3 | Motor plate with its deck foot, ribs and the main gear's d26 stub, one print on its back face, no support |
-| winch_bracket | winch | PLA | 1 | 165.4 | 165.4 | Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
+| winch_bracket | winch | PLA | 1 | 165.6 | 165.6 | Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
 | winch_frame | winch | PLA | 1 | 129.6 | 129.6 | Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), stands on a table on its floor; prints standing on its bolting face, no support |
 | winch_idler | winch | PLA | 1 | 158.0 | 158.0 | Big winch gear, 76 teeth, between the main gear and the winch gear |
 | winch_idler_cap | winch | PLA | 1 | 0.9 | 0.9 | Loose ring in front of the big winch gear; a bit of filament through the post keeps both on |
@@ -31,17 +31,17 @@
 | launch_carriage | launch | PPA-CF | 1 | 65.0 | 65.0 | Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge |
 | launch_carriage_yoke | launch | PPA-CF | 1 | 77.0 | 77.0 | Yoke: pushes the dart, carries the springs and the dart's half pipe, its lobes hit the bumpers; on the sled with a tongue and 4 x M3 x 8 from below; prints standing on its flat rear face |
 | launch_drive_gear | launch | PPA-CF | 1 | 27.1 | 27.1 | Small drive gear, 26 teeth, with the other one-way bearing |
-| launch_gear_stub | launch | PPA-CF | 1 | 56.0 | 56.0 | Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange |
-| launch_pin_gate_l | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament |
-| launch_pin_gate_r | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament |
-| launch_pin_yoke_l | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the yoke, kept in by 25 mm of 1.75 filament |
-| launch_pin_yoke_r | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the yoke, kept in by 25 mm of 1.75 filament |
+| launch_gear_stub | launch | PPA-CF | 1 | 56.1 | 56.1 | Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange |
+| launch_pin_gate_l | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head |
+| launch_pin_gate_r | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head |
+| launch_pin_yoke_l | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head |
+| launch_pin_yoke_r | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head |
 | launch_sleeve | launch | PPA-CF | 1 | 61.4 | 61.4 | Launch sleeve: its hex cup sits loose on the main shaft (36 deg of play on purpose), its key drives the bearing in the drive gear, the hex at the far end takes the hand crank; prints standing on the cup |
-| motor_cover | motor | PPA-CF | 1 | 95.0 | 95.0 | Printed gearbox cover and motor mount: on the gearbox's own ear screws, three inserts on the front for the motor plate, plain bearing d20.5 for the shaft. FOLLOWS THE MOTOR: reprint when it is measured |
+| motor_cover | motor | PPA-CF | 1 | 97.6 | 97.6 | Printed gearbox cover and motor mount: on the gearbox's own ear screws, three inserts on the front for the motor plate, plain bearing d20.5 for the shaft. FOLLOWS THE MOTOR: reprint when it is measured |
 | motor_disc | motor | PPA-CF | 1 | 20.1 | 20.1 | Drive disc on the white wheel: slot for the wheel's crank pin, 4 x M3 x 8 into the nylon, two dogs. FOLLOWS THE MOTOR: reprint when it is measured |
 | motor_pinion | motor | PPA-CF | 1 | 24.3 | 24.3 | Pinion 16T m2.5, prints gear down; held by the filament pins |
 | motor_puck | motor | PPA-CF | 1 | 13.1 | 13.1 | Floating joint: loose between disc and shaft, takes up to 1.5 mm of offset |
-| motor_shaft | motor | PPA-CF | 1 | 30.6 | 30.6 | Shaft d20 with its flange; prints on the flange |
+| motor_shaft | motor | PPA-CF | 1 | 30.8 | 30.8 | Shaft d20 with its flange; prints on the flange |
 | winch_bushing | winch | PPA-CF | 1 | 7.6 | 7.6 | Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out |
 | winch_collar | winch | PPA-CF | 1 | 28.7 | 28.7 | Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it |
 | winch_drum | winch | PPA-CF | 1 | 40.8 | 40.8 | Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support |
@@ -56,13 +56,13 @@
 
 | material | parts | mass g | filament m (1.75 mm) |
 |---|---|---|---|
-| PLA | 22 | 2841 | 952.5 |
-| PPA-CF | 21 | 846 | 281.3 |
+| PLA | 22 | 2838 | 951.5 |
+| PPA-CF | 21 | 849 | 282.3 |
 | TPU | 4 | 52 | 17.9 |
 
 ## Screws, inserts and the other things
 
-Only one kind of screw: M3 x 8. Brass inserts M3 x 4 x 5. 40 screws and 16 inserts in all (the base may use 27 of the 40 inserts).
+Only one kind of screw: M3 x 8. Brass inserts M3 x 4 x 5. 40 screws and 16 inserts in all (23 if the inserts of the two PLA try parts are not pulled out and used again: cover 3, yoke 4; the base may use 27 of the 40 inserts). Three more screws if the old ones of the motor's cover are gone.
 
 | stage | place | screws | inserts | the screw goes into |
 |---|---|---|---|---|
@@ -78,14 +78,14 @@ Only one kind of screw: M3 x 8. Brass inserts M3 x 4 x 5. 40 screws and 16 inser
 | 5 | gear stand | 2 | 2 | insert in the deck |
 | 5 | third contact lever, on the gear stand | 3 |  | plastic |
 | 5 | electronics box: tab on the deck 1, lid 1, bar over the ESP32 1, motor driver 2 | 5 |  | plastic |
-| 1 | screw block of the fit test (its screws are used again) |  | 1 | |
+| 1 | small bar with three holes of the fit test |  | 1 | |
 
 | other things | count | where |
 |---|---|---|
 | Pull springs, 165 mm long and 16 mm thick (Century C-243, Bunnings 0487961) | 1 to 3 | between the front rail and the yoke; the machine works with 1, 2 or 3 |
 | One-way bearing, 20 mm hole, 47 mm outside | 2 | one in the drive gear, one in the big gear |
 | Car wiper motor with its white wheel and its steel pin | 1 | behind the motor plate, printed cover instead of the steel one |
-| Filament 1.75 mm, plain PLA | about 0.5 m | keepers of pins and rings; two 30 mm bits are the fuse of the drive |
+| Filament 1.75 mm, plain PLA | about 1 m | two 40 mm bits are the fuse of the drive (new ones every 10 shots with three springs); 40 mm bits with two melted heads keep pins, axle and rings on |
 | Rope: Dyneema braid, 1 mm thick | 12 m | on the drum; the other end is tied into the dart |
 | Computer board ESP32-S3 DevKitC-1 | 1 | electronics box |
 | Motor driver BTS7960 (IBT-2, the one with the big heat sink) | 1 | electronics box |

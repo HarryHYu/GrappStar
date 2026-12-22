@@ -11,7 +11,7 @@ has never run on a board, and no version has ever driven the motor.
 | What | Result |
 |---|---|
 | Generator of `params_gen.h` | 21 of 21 |
-| Logic checks against a model of motor, springs, line and contacts | 576 of 576, the same with a lighter and a heavier motor shaft (20 and 50 ms instead of 30) |
+| Logic checks against a model of motor, springs, line and contacts | 578 of 578, the same with a lighter and a heavier motor shaft (20 and 50 ms instead of 30) |
 | Fuzz: random commands, broken contacts, wrong calibration, power cuts, lost links | 150 runs of 300 commands and 100 runs of 400 in every test run; once more with 1500 and 1000 new ones for this version (518 hours, 8200 shots): no safety rule broken by the firmware |
 | Random mechanisms: every spring, friction, motor and gear number off by up to 30 % | see below |
 | Compile for the ESP32-S3 DevKitC-1 (esp32 core 3.3.12, USB CDC On Boot enabled) | 375,577 bytes (28 %), RAM 32,152 bytes (9 %), no warnings |

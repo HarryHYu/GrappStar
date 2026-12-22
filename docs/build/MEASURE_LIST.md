@@ -64,7 +64,7 @@ Photo rule: for a caliper reading, take a photo with the caliper on the part and
 | G4 Highest current and time of a draw, with one, two and three springs | `firmware/base/BENCH_TEST.md` part 2, C | the limit of the draw |
 | G5 Loose line at the shot and after the landing | look, and a tape measure | the gentle wind-in while the dart drills |
 | G6 Distance of the shots, for each number of springs | tape measure, three shots each | the shot table of the Jetson |
-| G9 Pull on the line | luggage scale: `firmware/base/CALIBRATION.md` section 4 | the tow limit. Without it the Jetson refuses to tow |
+| G9 Pull on the line | luggage scale and a bungee cord or strong rubber bands: `firmware/base/CALIBRATION.md` section 4 | the tow limit. Without it the Jetson refuses to tow |
 | G10 The dart's motors: currents and times | `firmware/dart/BENCH_TEST.md` steps 3 to 5, 7 and 9 | the program of the dart |
 | G11 Do the pods hold when they are pushed | `firmware/dart/BENCH_TEST.md` step 3b | landings |
 | G12 How hard the dart holds in your soil | `kedge/DART_PULLTEST.md` test 2 | the tow limit: 80 % of the lowest pull that moved it |

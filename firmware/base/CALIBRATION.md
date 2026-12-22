@@ -60,25 +60,26 @@ There is no force sensor. The base works out the pull from the motor current:
 pull at the dart = k_n_per_a x (29 / radius of the line on the drum in mm) x (amps - free_a) + tension_offset_n
 ```
 
-The operator page refuses a tow until this is calibrated. You need a luggage scale, a solid post (a tree, a fence post) about 5 m in front
-of the launcher, two or three springs fitted, launcher empty with the carriage at the front.
+The operator page refuses a tow until this is calibrated. You need: a luggage scale; a solid post (a tree, a fence post) about 5 m in front of
+the launcher; **something springy** that gives 5 to 15 cm when you pull it with 2.5 kg (a bungee cord, or strong rubber bands side by side:
+try it by hand first); two or three springs fitted, launcher empty, carriage at the front; safety glasses. Without the springy part the line
+goes tight with a jerk, and the numbers come out wrong.
 
 1. **Free current.** Section 3b once more, now that everything has run in.
-2. Free the drum (`set require_seated false`, `{"id":4,"cmd":"jog","dir":1,"ms":800}`), pull about 5 m of line out, tie the end to the scale and
-   the scale to the post. A little slack is fine. Measure from the front of the launcher to the scale, for example 4.8 m:
-   `{"id":5,"cmd":"set","key":"line_m","val":4.8}`.
-3. Stand beside the line, never in line with it. `{"id":6,"cmd":"tow","max_n":10}`. Wait for `LIMIT`. Write down its `tension_n` (E1) and the
-   scale, in newtons (S1: kilograms x 9.81). The gearbox holds the line, so there is time.
-4. From there `{"id":7,"cmd":"tow","max_n":25}`: E2 and S2 (25 N is about 2.5 kg).
-5. Work it out:
-   - a = (S2 - S1) / (E2 - E1), b = S1 - a x E1
-   - new `k_n_per_a` = a x old, new `tension_offset_n` = a x old + b
-
-   Example: E1 10.2, S1 8.6, E2 25.3, S2 23.9: a = 1.013, b = -1.73. Old 17.0 and -1.5 become 17.2 and -3.25.
-6. `stop`, then `{"id":8,"cmd":"set","key":"k_n_per_a","val":17.2}` and `{"id":9,"cmd":"set","key":"tension_offset_n","val":-3.25}`.
-7. Check: free the drum as in step 2 (hold the line: it lets go with a jerk), then `{"id":10,"cmd":"tow","max_n":20}`. The scale
-   should show 18 to 22 N (1.8 to 2.2 kg). More than 3 N off: do steps 3 to 6 again.
+2. Free the drum: `set require_seated false`, `{"id":4,"cmd":"jog","dir":1,"ms":800}` (still stiff: once more with `"ms":300`). Pull about 5 m of
+   line out. In a row: line, scale, springy part, post. Leave the line about 30 cm loose. Measure from the front of the launcher to the scale, for
+   example 4.8 m: `{"id":5,"cmd":"set","key":"line_m","val":4.8}`.
+3. Stand beside the line, never in line with it. First a gentle one: `{"id":6,"cmd":"tow","max_n":10}`, wait for `LIMIT`. The scale should show about
+   1 kg. Over 2 kg the motor is much stronger than planned: `stop`, and send the numbers before you go on.
+4. Now the pull that counts. `stop`, free the drum, pull the line 30 cm loose again (hold it: it lets go with a jerk), set `line_m` again, then
+   `{"id":7,"cmd":"tow","max_n":25}`. At `LIMIT` write down its `tension_n` and what the scale shows. The gearbox holds the line, so there is time.
+5. Step 4 three times, always from a loose line. Each time work out: scale in kg x 9.81 / `tension_n`. Take the middle one of the three.
+6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 17.0 x 0.89 = 15.1. `stop`, then
+   `{"id":8,"cmd":"set","key":"k_n_per_a","val":15.1}`.
+7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
 8. `stop`, free the drum, untie the scale.
+
+`tension_offset_n` stays as it is.
 
 ## 5. Current limit of the draw
 

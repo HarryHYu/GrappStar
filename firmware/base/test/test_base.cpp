@@ -2,6 +2,7 @@
 // README). Every command and fault path runs against the simulation in sim.h; the checks use plant truth (shots,
 // loose line at the shot, the collar, line tension, seated) as well as replies, events and telemetry.
 #include <stdio.h>
+#include <algorithm>
 #include <functional>
 #include <string>
 #include "sim.h"
@@ -549,6 +550,33 @@ static void testBenchSteps() {
   CHECK(!noBump, "SW_INDEX comes and goes");
   CHECK(!faults, "no fault");
 }
+// CALIBRATION.md section 4, as written there: a springy part in the line, 25 N three times from a loose line, middle ratio
+static void testPullRecipe() {
+  T("calibration section 4: the recipe gives the right pull");
+  double lo = 99, hi = 0; int bad = 0;
+  for (double load : {0.0, 1.0}) for (double g : {0.7, 1.0, 1.4}) for (double K : {170.0, 500.0}) for (double drag : {0.0, 0.35}) for (int seed = 0; seed < 2; seed++) {
+    Rig R; S.extraLoadNm = load; S.noiseA = 0.1; S.rnd = 77 + seed * 131; if (drag > 0) S.rotorDragNm = drag; S.dartIn = false; S.looseEnd = true; S.lineOut = 2; S.loose = 2; S.onSpool -= 2;
+    S.pathGain = S.gain() * g;                                          // the real base pulls 1/g of what the firmware assumes
+    R.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"require_seated\",\"val\":false}"); R.ok("{\"id\":2,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":6}");
+    R.ok("{\"id\":3,\"cmd\":\"reel\",\"duty\":1.0,\"max_n\":50}"); R.run(3000); R.ok("{\"id\":4,\"cmd\":\"cal\",\"what\":\"free\"}"); R.run(3000); R.ok("{\"id\":5,\"cmd\":\"stop\"}"); R.run(500);
+    S.looseEnd = false; S.anchorK = K;
+    auto tow = [&](int n, double L, double* said) {                     // from a loose line
+      R.ok("{\"id\":6,\"cmd\":\"stop\"}"); R.run(300); R.ok("{\"id\":7,\"cmd\":\"jog\",\"dir\":1,\"ms\":800}"); R.run(1500);
+      S.clutch = 0; S.lineOut = L; S.onSpool = 12 - L; S.loose = 0; S.slack = 0; S.anchorTautAt = L - 0.3;
+      R.ok("{\"id\":8,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":" + std::to_string(L - 0.2) + "}");
+      R.ok("{\"id\":9,\"cmd\":\"tow\",\"max_n\":" + std::to_string(n) + "}"); R.waitRest(90000); R.run(300);
+      std::string e = R.lastEvt("LIMIT"); size_t p = e.find("\"tension_n\":"); if (said) *said = p == std::string::npos ? 0 : atof(e.c_str() + p + 12);
+      return S.tension(); };
+    double r[3]; for (double& x : r) { double said = 0, real = tow(25, 5, &said); x = said > 0 ? real / said : 0; }
+    std::sort(r, r + 3); R.ok("{\"id\":10,\"cmd\":\"stop\"}"); R.run(300);
+    if (!(r[1] > 0) || !R.ok("{\"id\":11,\"cmd\":\"set\",\"key\":\"k_n_per_a\",\"val\":" + std::to_string(R.B.c.kNperA * r[1]) + "}")) { bad++; continue; }
+    double t = tow(40, 9, nullptr); lo = fmin(lo, t); hi = fmax(hi, t);
+  }
+  char m[80]; snprintf(m, sizeof m, "a tow at 40 N then pulls 34 to 50 N (%.1f to %.1f)", lo, hi);
+  CHECK(!bad && lo > 34 && hi < 50, m);
+  Rig Q; CHECK(Q.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"k_n_per_a\",\"val\":15.1}") && Q.cmd("{\"id\":2,\"cmd\":\"get\",\"key\":\"tension_cal\"}").find("true") != std::string::npos,
+    "setting k_n_per_a alone counts as calibrated");
+}
 static void testJog() {
   T("jog: deadman, forward only up to the first tooth, backward winds");
   Rig R;
@@ -955,12 +983,12 @@ static void testTelemetryRate() {
 int main(int argc, char** argv) {
   if (argc > 1) { std::string w = argv[1];
     if (w == "cock") testCock(); else if (w == "springs") testFewSprings(); else if (w == "stiff") testStiff(); else if (w == "chatter") testChatterAtRest(); else if (w == "cam") { testCamPlaces(); testBumpWidth(); } else if (w == "fire") testFire(); else if (w == "tow") testTow(); else if (w == "retrieve") testRetrieve();
-    else if (w == "power") testPowerLoss(); else if (w == "faults") testFaults(); else if (w == "jog") { testJog(); testBenchSteps(); } else if (w == "mission") testFullMission();
+    else if (w == "power") testPowerLoss(); else if (w == "faults") testFaults(); else if (w == "jog") { testJog(); testBenchSteps(); testPullRecipe(); } else if (w == "mission") testFullMission();
     else if (w == "reel") testReel(); else if (w == "trips") testTowTrips(); else if (w == "cap") testTowCap(); else if (w == "idx") testIndexAngle(); else if (w == "stop") testStop(); else if (w == "creep") testCreep(); else if (w == "spread") testCockSpread(); else if (w == "wrap") testMillisWrap(); else if (w == "accident") testFireAccidents(); else if (w == "refuse") testFireRefusals(); else if (w == "stopfire") testStoppedFire();
     printf("%d passed, %d failed\n", pass, fail); return fail ? 1 : 0; }
   testJson(); testSwitches(); testIndexAngle(); testWiperDrive(); testPersist();
   testProtocolBasics(); testTelemetryWorstCase(); testBooting(); testCock(); testCockSpread(); testFewSprings(); testStiff(); testChatterAtRest(); testCamPlaces(); testBumpWidth(); testCockRefusals(); testFire(); testFireRefusals(); testFireAccidents(); testStoppedFire(); testNoRelease();
-  testRebound(); testJog(); testBenchSteps(); testCreep(); testTow(); testTowTrips(); testTowCap(); testReel(); testRetrieve(); testTension(); testFaults(); testStop(); testHostTimeout();
+  testRebound(); testJog(); testBenchSteps(); testPullRecipe(); testCreep(); testTow(); testTowTrips(); testTowCap(); testReel(); testRetrieve(); testTension(); testFaults(); testStop(); testHostTimeout();
   testPowerLoss(); testMillisWrap(); testSaveGate(); testFullMission(); testTelemetryRate();
   printf("\n%d checks, %d passed, %d failed: %s\n", pass + fail, pass, fail, fail ? "FAILURES" : "ALL PASS");
   return fail ? 1 : 0;

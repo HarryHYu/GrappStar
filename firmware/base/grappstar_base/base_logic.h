@@ -1075,8 +1075,9 @@ struct Base {
     if (now - rawOverT >= c.rawHoldMs) { creepEnd("tension"); return; }        // a hard pull ends it at once
     if (!creepTaut) {                                // the loose line first
       if (!(steady && tCur >= c.creepTautN)) tautT = now;
-      if (now - tautT < 100 && woundM < creepSlackM) { w.want(c.reelDir, woundM > c.creepFastFromM && woundM < c.creepFastFrac * creepSlackM ? c.reelDuty : c.creepSlackDuty); return; }
-      w.halt(now, io.wiper); creepTaut = true; pulseT = now; creepAfterM = woundM; return;
+      bool felt = now - tautT >= 100;
+      if (!felt && woundM < c.creepFastFrac * creepSlackM) { w.want(c.reelDir, woundM > c.creepFastFromM ? c.reelDuty : c.creepSlackDuty); return; }
+      w.halt(now, io.wiper); creepTaut = true; pulseT = now; creepAfterM = felt ? woundM : fmaxf(woundM, creepSlackM); return;
     }
     if (w.wantDir) {                                 // a pulse is running
       if (steady) { pulseSum += tRaw; pulseN++; }

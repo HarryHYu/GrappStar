@@ -483,9 +483,12 @@ static void testCreep() {
     CHECK(R.B.state == gb::S_IDLE && e.find("\"why\":\"length\"") != std::string::npos, "a dart that slides along: ends by length");
     CHECK(w > 0.4 + 0.13 && w < 0.4 + 0.20, "the loose line and about 150 mm"); }
   { Rig R; out(R, 7, 0.57); uint32_t t0 = S.t; R.ok("{\"id\":2,\"cmd\":\"creep\",\"slack_m\":0.57}");
-    while (S.loose > 0.001 && S.t - t0 < 60000) { R.cmd("{\"id\":8,\"cmd\":\"creep\"}"); R.run(400); }
-    printf("    0.57 m of loose line in %.0f s\n", (S.t - t0) / 1000.0);
-    CHECK(S.t - t0 < 25000, "the loose line after a landing is in within 25 s"); }
+    double l1 = 0; while (S.loose > 0.001 && S.t - t0 < 60000) { R.cmd("{\"id\":8,\"cmd\":\"creep\"}"); R.run(400); if (S.t - t0 > 6500 && !l1) l1 = S.loose; }
+    printf("    0.57 m of loose line: %.2f m left after 6.5 s, all in after %.0f s\n", l1, (S.t - t0) / 1000.0);
+    CHECK(l1 > 0.15 && l1 < 0.26, "the first 60 percent come in fast, the rest in pulses"); CHECK(S.t - t0 < 30000, "all in within 30 s"); }
+  { Rig R; out(R, 5, 0.2); R.ok("{\"id\":2,\"cmd\":\"creep\",\"slack_m\":1.0}"); keep(R, 9000); double l0 = S.lineOut; keep(R, 8000);   // less loose than the Jetson thinks, a dart that only
+    printf("    1.0 m asked, 0.2 m loose: after 9 s the dart comes along at %.0f mm/s\n", (l0 - S.lineOut) / 8 * 1000);                                    // slides cannot be felt
+    CHECK(R.B.state == gb::S_CREEP && (l0 - S.lineOut) / 8 < 0.016, "then the dart moves no faster than the screws can follow"); }
   { Rig R; out(R, 5, 0); double l0 = S.lineOut; uint32_t t0 = S.t;
     CHECK(R.ok("{\"id\":2,\"cmd\":\"creep\",\"slack_m\":0}"), "no loose line: only the pulses"); keep(R, 5000);
     double v = (l0 - S.lineOut) / ((S.t - t0) / 1000.0);

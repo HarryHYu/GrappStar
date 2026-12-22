@@ -147,9 +147,12 @@ struct Cfg {
   float creepPulseM = 0.010f;                  // line per pulse
   uint32_t creepPeriodMs = 800;                // one pulse in this time: 10 mm / 0.8 s = 12.5 mm/s on average
   float creepM = 0.15f;                        // at most this much line after the loose line is in
-  float creepFastFromM = 0.04f;                // the loose line starts slowly (it may be less than the Jetson thinks) ...
-  float creepFastFrac = 0.7f;                  // ... comes in at full speed (about 8 cm/s) up to this part of it ...
-  int creepSlackDuty = 160;                    // ... the rest at this duty (about 5 cm/s); the pulses run at the slowest duty
+  // the loose line: nobody knows how much there really is (the dart may have slid on after the landing), and the base cannot feel a
+  // dart that only slides along (1 to 2 N). So only the part that is loose for sure comes in fast, the rest in pulses like
+  // the pull itself: a line that is tight early then moves the dart no faster than the screws can follow
+  int creepSlackDuty = 160;                    // the start (about 5 cm/s) ...
+  float creepFastFromM = 0.04f;                // ... after this much line at full speed (about 8 cm/s) ...
+  float creepFastFrac = 0.6f;                  // ... up to this part of the loose line, then the pulses
   float creepSlackMaxM = 2.0f;                 // the most loose line a "creep" may take in first (slack_m)
   float creepTautN = 3.0f;                     // the loose line counts as in when the average tension reaches this
   float creepMaxN = 6.0f, creepMaxNCap = 12.0f;   // ends at this tension (default of max_n, and its limit)

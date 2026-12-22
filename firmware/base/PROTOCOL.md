@@ -136,8 +136,10 @@ off, about a minute with one spring). `stop` works until the shot.
 Why: the drills press harder into the ground when the line pulls a little (2 to 3 N), and the dart slides about 0.1 m
 toward the rover while its arms swing down.
 
-- `{"cmd":"creep","slack_m":1.0}` starts it. First it takes in up to `slack_m` of loose line (the first 4 cm slowly, in case
-  the line is tight already; it stops as soon as it feels about 3 N), then it winds 10 mm every 0.8 s, at most 0.15 m.
+- `{"cmd":"creep","slack_m":1.0}` starts it. `slack_m` is how much line may lie loose. The first 60 percent of it come in fast (the
+  first 4 cm slowly, in case the line is tight already), then it winds 10 mm every 0.8 s: the rest of `slack_m` and 0.15 m
+  more at most. Nobody knows exactly how much is loose, and the base cannot feel a dart that only slides along. So it goes on
+  slowly before the line can be tight. If it feels about 3 N earlier, the pulses begin there.
 - `{"cmd":"creep"}` without `slack_m` keeps it alive. Without one for 1.5 s it stops (`why:"host silent"`). When it has ended:
   `NOT_RUNNING`; a late keep-alive never starts it again. `slack_m` while it runs: `BUSY`.
 - It ends by itself with the event `CREEP`: `length` (all wound), `tension` (two pulses in a row reached `max_n`, or one hard

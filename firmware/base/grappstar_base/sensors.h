@@ -1,5 +1,5 @@
-// Sensor logic for the D51 base: debounced printed contact switches with chatter detection, and the wiper angle from
-// the 6-bump index cam SW_INDEX (D12, D51.md section 7: there is no AS5600 in D51). Plain C++ (no Arduino calls),
+// Sensor logic of the base: debounced printed contact switches with chatter detection, and the wiper angle from
+// the 6-bump index cam SW_INDEX (D51.md section 7). Plain C++ (no Arduino calls),
 // tested on a PC by test/test_base.cpp.
 #pragma once
 #include <stdint.h>
@@ -47,6 +47,7 @@ struct Switches {
   bool fell(int i) const { return i >= 0 && i < MAX_SW && ((~stable & prev) >> i) & 1; }     // just opened
   float edgeAux(int i) const { return i >= 0 && i < MAX_SW ? candAux[i] : 0; }
   uint32_t edgeTime(int i) const { return i >= 0 && i < MAX_SW ? candT[i] : 0; }
+  bool pending(int i) const { return i >= 0 && i < MAX_SW && ((raw ^ stable) >> i) & 1; }       // changed, not debounced yet
   bool chattering(int i) const { return i >= 0 && i < MAX_SW && (chatter >> i) & 1; }
   // the position estimate jumped by d (an index snap): move the recorded edge positions with it
   void shiftAux(float d) { for (int i = 0; i < MAX_SW; i++) candAux[i] += d; }
@@ -56,10 +57,9 @@ struct Switches {
 // Wiper angle from the index cam: 6 lands per turn (every 60 deg, bumpDeg wide) read by SW_INDEX. Both edges of a land
 // are references: a FORWARD run closes the contact at the land start (lattice + k x 60) and opens it at the land end
 // (bumpDeg on); a BACKWARD run meets them the other way round. So an edge comes every bumpDeg or 60 - bumpDeg degrees.
-// The direction is the one the firmware drives (the cam cannot tell). Between edges the angle is interpolated from a
-// rate the caller supplies (the larger of the measured edge-to-edge rate and the nominal speed at the duty, so the
-// estimate runs ahead and a stop based on it comes early) and never past the next edge it has not seen. Each edge snaps
-// the angle to the lattice, learned from the first edge after a start-up without a trusted saved angle.
+// The direction is the one the firmware drives (the cam cannot tell). Between edges the angle is interpolated from the
+// speed the caller supplies (from the duty, the battery and the motor current), never past the next edge it has not
+// seen. Each edge snaps the angle to the lattice, learned from the first edge after a start-up without a trusted record.
 struct IndexAngle {
   float bumpDeg = 24;           // land width (contact closed), deg
   float deg = 0;                // wiper angle estimate, multi-turn, FORWARD positive
@@ -69,8 +69,6 @@ struct IndexAngle {
   float prevLast = 0;           // position of the edge before it
   bool lastStart = true;        // the last edge was a land start (else a land end)
   int lastDir = 0;              // the way the shaft crossed it
-  float prevLow = 0;            // the lowest position the shaft could have had just before the last edge
-  float runMin = 0;             // lowest estimate since the start, before any edge (backward estimates lead: a safe bound)
   float rate = 0; int rateDir = 0;   // last measured edge-to-edge rate (deg/s) and its direction
   uint32_t rateFromT = 0;       // raw time of the earlier edge of that pair (a rate from an earlier run is not used)
   uint32_t lastRawT = 0; bool haveEdge = false;
@@ -87,14 +85,10 @@ struct IndexAngle {
     if (haveEdge && lastDir != 0 && (dir > 0) != (lastDir > 0)) return room(-dir);   // back over the same edge first: up to the far one
     return room(dir);
   }
-  // the shaft cannot be below this (it would have crossed another edge): at the last edge after a forward crossing,
-  // else down to the next edge below it
-  float lowBound() const { if (!haveEdge) return fminf(last, runMin); return lastDir > 0 ? last : last - room(-1); }   // (before any edge: the start or lower)
   // a debounced edge of SW_INDEX. dir: the way the shaft turns; rising: the contact closed. rawDeg / rawT: the estimate
   // and the time when the raw level changed (the debounce delay is added back from the estimate since then)
   void onEdge(int dir, bool rising, float rawDeg, uint32_t rawT) {
     if (!dir) return;
-    prevLow = lowBound();
     bool start = rising == (dir > 0);
     float off = start ? 0 : bumpDeg;
     float since = deg - rawDeg;                      // travel estimated since the raw edge
@@ -103,7 +97,7 @@ struct IndexAngle {
     else { float k = roundf((rawDeg - off - latOff) / 60.f); at = latOff + off + k * 60.f; lastSnap = at - rawDeg; }
     if (haveEdge && rateDir == dir && (int32_t)(rawT - lastRawT) > 0) {
       float step = fabsf(at - last);
-      if (step > 10 && step < 70) { float r = step * 1000.f / (float)(rawT - lastRawT); if (r > 20 && r < 600) { rate = r; rateFromT = lastRawT; } }
+      if (step > 10 && step < 70) { float r = step * 1000.f / (float)(rawT - lastRawT); if (r > 5 && r < 600) { rate = r; rateFromT = lastRawT; } }
     }
     prevLast = last; last = at; lastStart = start; lastDir = dir; lastRawT = rawT; rateDir = dir; haveEdge = true; edges++;
     deg = at + since;
@@ -113,21 +107,18 @@ struct IndexAngle {
   // last edge, so going back the next edge is that same edge (and the other way round)
   float hiLimit() const { return haveEdge && lastDir < 0 ? last - 0.5f : last + room(+1) - 1.f; }
   float loLimit() const { return haveEdge && lastDir > 0 ? last + 0.5f : last - room(-1) + 1.f; }
-  void advance(int dir, float rateDps, uint32_t dtMs) {
+  // crossed: the contact has just changed (not debounced yet): the shaft is past that edge, so nothing holds the estimate
+  void advance(int dir, float rateDps, uint32_t dtMs, bool crossed = false) {
     if (!dir || rateDps <= 0) return;
     float nd = deg + dir * rateDps * dtMs / 1000.f;
+    if (crossed) { deg = nd; return; }
     if (dir > 0) { float hi = hiLimit(); if (nd > hi) nd = fmaxf(deg, hi); }
     else { float lo = loLimit(); if (nd < lo) nd = fminf(deg, lo); }
     deg = nd;
-    if (deg < runMin) runMin = deg;
   }
-  bool atLimit(int dir) const { return dir > 0 ? deg >= hiLimit() - 0.5f : dir < 0 ? deg <= loLimit() + 0.5f : false; }
   // a start-up with a trusted saved angle and lattice (the next edge decides the side)
-  void restore(float d, bool lat, float off) { deg = d; last = d; runMin = d; lattice = lat; latOff = wrap60(off); haveEdge = false; rate = 0; lastDir = 0; }
+  void restore(float d, bool lat, float off) { deg = d; last = d; lattice = lat; latOff = wrap60(off); haveEdge = false; rate = 0; lastDir = 0; }
   float rpm() const { return rate / 6.f; }
 };
-
-// Battery and wiper-current scaling helpers --------------------------------------------------------------------
-struct Lowpass { float y = 0; bool init = false; float a = 0.2f; float step(float x) { if (!init) { y = x; init = true; } else y += (x - y) * a; return y; } };
 
 }  // namespace gb

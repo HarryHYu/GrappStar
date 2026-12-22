@@ -1,6 +1,6 @@
-// GrappStar base station firmware, D51 fire-and-reel MVP (ESP32-S3 DevKitC-1-N8). ONE wiper motor (BTS7960): FORWARD
-// cocks and fires, BACKWARD winds the spincast reel (take-up, tow, reel in, reload). The wiper angle comes from the
-// index cam contact SW_INDEX. The Jetson talks to it over the native USB port: JSON lines, contract C1, see
+// GrappStar base station firmware (ESP32-S3 DevKitC-1-N8). ONE wiper motor (BTS7960): FORWARD cocks and fires, BACKWARD
+// winds line on the winch drum (take-up, tow, reel in, reload). The angle of the main shaft comes from the index cam
+// contact SW_INDEX. The Jetson talks to it over the native USB port: JSON lines, contract C1, see
 // PROTOCOL.md. All logic is in base_logic.h (plain C++, tested on a PC: test/run_tests.sh); this file is only the
 // hardware glue.
 //
@@ -72,17 +72,18 @@ void hwOut(const char* line) {
 uint32_t hwRand() { return esp_random(); }
 
 // ---------------------------------------------------------------- tick task
-volatile uint32_t tickOverruns = 0;
+volatile uint32_t loopBeat = 0;                         // millis() of the last pass of loop()
 void tickTask(void*) {
   esp_task_wdt_add(NULL);                              // a hung tick resets the board; the BTS7960 EN pull-downs then stop the motor
   TickType_t last = xTaskGetTickCount();
   for (;;) {
-    uint32_t t0 = micros();
     xSemaphoreTake(mtx, portMAX_DELAY);
-    B.tick(millis());
+    uint32_t now = millis();
+    // the loop reads the USB port: if it hangs, no "stop" can arrive any more
+    if (B.moving() && (int32_t)(now - loopBeat) > 2500) B.linkLost();
+    B.tick(now);
     xSemaphoreGive(mtx);
     esp_task_wdt_reset();
-    if (micros() - t0 > 4000) tickOverruns = tickOverruns + 1;
     vTaskDelayUntil(&last, pdMS_TO_TICKS(5));
   }
 }
@@ -106,6 +107,9 @@ void setup() {
   for (int i = 0; i < N_SW_PINS; i++) pinMode(SW_PINS[i], INPUT_PULLUP);
   analogSetPinAttenuation(PIN_WIPER_IS, ADC_11db);
   analogSetPinAttenuation(PIN_VBAT, ADC_11db);
+  analogReadMilliVolts(PIN_WIPER_IS);                  // (the first read sets the pin up and switches its pulls off)
+  gpio_pulldown_en((gpio_num_t)PIN_WIPER_IS);          // about 45 k: with the current wire off the pin reads 0, not noise. With
+                                                       // the 680 R in place it changes the reading by 1.5 percent
 
   Serial.setTxBufferSize(2048);                        // room for a burst of events; the default 256 cannot hold a full line + newline
   Serial.setRxBufferSize(1024);
@@ -122,7 +126,7 @@ void setup() {
   io.rand32 = hwRand;
   B.io = io;
   B.saveAck = true;                                    // motors start only after the "moving" record is in flash
-  prefs.begin("gsbase51", false);                      // D51 records (the D50 namespace "gsbase" is left alone)
+  prefs.begin("gsbase51", false);
   gb::Tun tun; bool haveTun = prefs.getBytes("tun", &tun, sizeof tun) == sizeof tun;
   B.restoreTun(haveTun ? &tun : nullptr);
   B.begin(millis());
@@ -134,12 +138,13 @@ void setup() {
   snprintf(hello, sizeof hello, "{\"evt\":\"HELLO\",\"fw\":\"%s\",\"reset\":\"%s\",\"pwm\":%s}", GB_FW_VERSION, resetName(),
            pwmOk ? "true" : "false");
 #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0)
-  esp_task_wdt_config_t wdt = {.timeout_ms = 300, .idle_core_mask = 0, .trigger_panic = true};
+  esp_task_wdt_config_t wdt = {.timeout_ms = 600,   // (a flash sector erase can stall both cores up to 0.4 s)
+                               .idle_core_mask = 0, .trigger_panic = true};
   esp_task_wdt_reconfigure(&wdt);
 #else
   esp_task_wdt_init(1, true);                          // IDF 4: whole seconds only
 #endif
-  writeLine(hello, 100);
+  writeLine(hello, 100); loopBeat = millis();
   xTaskCreatePinnedToCore(tickTask, "base_tick", 8192, nullptr, 3, nullptr, 1);
 }
 
@@ -179,6 +184,7 @@ void handleLine() {
 }
 
 void loop() {
+  loopBeat = millis();
   while (Serial.available()) {
     int ch = Serial.read();
     if (ch < 0) break;
@@ -200,8 +206,8 @@ void loop() {
   // flash writes outside the lock (a write stalls both cores for a few ms)
   if (saveDue) {
     gb::Saved s; xSemaphoreTake(mtx, portMAX_DELAY); s = saveBuf; saveDue = false; xSemaphoreGive(mtx);
-    prefs.putBytes("rec", &s, sizeof s);
-    B.saveDoneSeq = s.seq;                             // lets a waiting motor start
+    if (prefs.putBytes("rec", &s, sizeof s) == sizeof s) B.saveDoneSeq = s.seq;   // lets a waiting motor start
+    else B.saveFailed = true;                          // full or worn flash: the motor stays off (BAD_STATE)
   }
   if (tunDue) { gb::Tun t; xSemaphoreTake(mtx, portMAX_DELAY); t = tunBuf; tunDue = false; xSemaphoreGive(mtx); prefs.putBytes("tun", &t, sizeof t); }
   delay(1);

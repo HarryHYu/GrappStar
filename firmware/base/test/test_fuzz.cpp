@@ -1,7 +1,8 @@
 // Randomized property test (fuzzer) for the GrappStar base firmware logic, against the simulation in sim.h.
-// D51 fire-and-reel MVP. For each seed: a fresh rig (sim + gb::Base), then a few hundred random steps mixing valid and
-// invalid command lines, time, fault injection in the sim, power cuts (Base rebuilt from the saved record, sim kept) and
-// complete missions (shot: cock, arm, fire; reel: tow, release, retrieve) so the firing and reel paths really run.
+// One motor, D52 winch. For each seed: a fresh rig (sim + gb::Base) with its own building tolerances, then a few hundred
+// random steps mixing valid and invalid command lines, time, fault injection in the sim, power cuts (Base rebuilt from the
+// saved record, sim kept) and complete missions (shot: cock, arm, fire; reel: creep, tow, release, retrieve) so the firing
+// and reel paths really run.
 // Invariants are checked after every command and every 5 ms tick (see check* below).
 //
 // Build and run:  g++ -std=c++17 -O1 -g -fsanitize=address,undefined -I. -o test_fuzz test_fuzz.cpp && ./test_fuzz [seeds] [first]
@@ -52,8 +53,8 @@ int stepNow = 0;
 // cannot always see through those, the clean ones are firmware bugs
 void violation(const std::string& kind0, const std::string& detail) {
   bool proto = kind0.rfind("BAD_", 0) == 0 || kind0.rfind("ID_", 0) == 0 || kind0.rfind("REPLY_", 0) == 0;
-  // never excused by a hazard: a pin catch, a fire without a token, a motor in a resting state
-  if (kind0 == "PIN_CATCH" || kind0 == "FIRE_WITHOUT_TOKEN" || kind0 == "MOTOR_IN_REST_STATE") proto = true;
+  // never excused by a hazard: a fire or a creep nobody asked for, the winch clutched in at the shot, a motor in a resting state
+  if (kind0 == "COLLAR_IN_AT_SHOT" || kind0 == "FIRE_WITHOUT_TOKEN" || kind0 == "CREEP_WITHOUT_COMMAND" || kind0 == "MOTOR_IN_REST_STATE") proto = true;
   std::string kind = kind0 + (tags.empty() || proto ? "" : " [hazard]");
   Kind& k = viol[kind];
   k.count++;
@@ -61,9 +62,9 @@ void violation(const std::string& kind0, const std::string& detail) {
   if (k.count == 1) {
     flushAdvance();
     std::string tg; for (auto& t : tags) tg += t + " ";
-    printf("\n*** VIOLATION %s (seed %u, step %d, t=%u ms): %s\n    hazards in this seed: %s\n    state %s phase %s fault %s, fw cock %.1f known %d, sim cockPh %.1f fired %d pin %.2f dartIn %d wDir %d\n    last 30 lines:\n",
+    printf("\n*** VIOLATION %s (seed %u, step %d, t=%u ms): %s\n    hazards in this seed: %s\n    state %s phase %s fault %s, fw cock %.1f known %d, sim cockPh %.1f fired %d collar %.2f dartIn %d wDir %d\n    last 30 lines:\n",
            kind.c_str(), (unsigned)seedNow, stepNow, (unsigned)S.t, detail.c_str(), tg.empty() ? "none" : tg.c_str(),
-           STATE_NAME[B->state], PHASE_NAME[B->phase], B->fault ? FAULT_NAME[B->fault] : "-", B->cockPhase, (int)B->cockKnown, S.cockPh, (int)S.fired, S.pin, (int)S.dartIn, S.wDir);
+           STATE_NAME[B->state], PHASE_NAME[B->phase], B->fault ? FAULT_NAME[B->fault] : "-", B->m.cock, (int)B->cockKnown, S.cockPh, (int)S.fired, S.clutch, (int)S.dartIn, S.wDir);
     for (auto& l : logRing) printf("      %s\n", l.c_str());
   }
 }
@@ -89,8 +90,16 @@ void scanEvents() {
 double rd(double a, double b);
 // ------------------------------------------------------------------------------------------------ invariants per tick
 bool fireAuth = false;                    // the base is in FIRE because a fire command with a valid token was accepted
+bool creepAuth = false; uint32_t creepCmdT = 0; double creepAsk = 0;   // the same for CREEP: an accepted "creep" with slack_m, kept alive
 void checkStates(const char* where) {
   int st = B->state;
+  if (st != S_CREEP) creepAuth = false;
+  else {
+    if (!creepAuth) violation("CREEP_WITHOUT_COMMAND", std::string("state CREEP without an accepted creep command (") + where + ")");
+    if (S.t - creepCmdT > 1600) violation("CREEP_WITHOUT_HOST", "creep goes on " + std::to_string(S.t - creepCmdT) + " ms after the last creep command");
+    if (B->phase != PH_REST) violation("CREEP_WHILE_DRAWN", "creep with the launcher drawn");
+    if (B->woundM > creepAsk + 0.19) violation("CREEP_TOO_LONG", "creep wound " + std::to_string(B->woundM) + " m, asked for " + std::to_string(creepAsk) + " m of loose line");
+  }
   if (st != S_FIRE) fireAuth = false;
   else if (!fireAuth) violation("FIRE_WITHOUT_TOKEN", std::string("state FIRE without an accepted fire command (") + where + ")");
 }
@@ -103,10 +112,15 @@ void tick() {
   static uint32_t fireEndT = 0; if (prevState == S_FIRE) fireEndT = S.t;
   if (S.shots > shots0 && prevState != S_FIRE && !(fireEndT && S.t - fireEndT < 400 && S.inertiaMs > 0))
     violation("SHOT_OUTSIDE_FIRE", std::string("sim fired while the base was in ") + STATE_NAME[prevState]);
-  if (S.dryFires) { violation("DRY_FIRE", "the carriage was released without the dart in it"); S.dryFires = 0; }
-  if (S.pinCatches) { violation("PIN_CATCH", "released with the pickup pin out (the line would catch)"); S.pinCatches = 0; }
-  // forward drive moves the big gear toward the release: outside FIRE never within 25 deg of it
-  if (S.wDir == 1 && S.wDuty > 0 && prevState != S_FIRE && !S.fired && S.cockPh > S.c.releaseDeg - 25)
+  if (S.shots > shots0) {
+    if (S.dryFires) { violation("DRY_FIRE", "the carriage was released without the dart in it"); S.dryFires = 0; }
+    if (S.collarAtShot) { violation("COLLAR_IN_AT_SHOT", "the winch was clutched in at the shot: the drum cannot pay out"); S.collarAtShot = 0; }
+    if (S.slackAtShot > 0.0115) violation("LOOSE_LINE_AT_SHOT", std::to_string(S.slackAtShot * 1000) + " mm of loose line at the shot");
+  }
+  // more loose line in the carriage than about two cock steps would reach moving parts (D51.md section 4)
+  if (S.dartIn && S.maxSlack > 0.026) { violation("LOOSE_LINE", std::to_string(S.maxSlack * 1000) + " mm of loose line, base in " + STATE_NAME[prevState]); S.maxSlack = 0; }
+  // outside FIRE the forward drive never gets near the release (the cock stop is 21.7 deg before it)
+  if (S.wDir == 1 && S.wDuty > 0 && prevState != S_FIRE && !S.fired && S.cockPh > S.c.releaseDeg - 4)
     violation("FORWARD_NEAR_RELEASE", "wiper driven forward " + std::to_string(S.c.releaseDeg - S.cockPh) + " deg before the release in " + STATE_NAME[prevState]);
   static double towStartN = 0; static int lastSt = 0;
   if ((prevState == S_TOW || prevState == S_RETRIEVE) && lastSt != prevState) towStartN = S.tension();   // a line already over the limit is not the pull's doing
@@ -122,10 +136,10 @@ void tick() {
   static uint32_t tw0 = getenv("FUZZ_T0") ? atoi(getenv("FUZZ_T0")) : 0, tw1 = getenv("FUZZ_T1") ? atoi(getenv("FUZZ_T1")) : 0;
   if (trace && S.t >= tw0 && S.t <= tw1)
     printf("    tick t=%u %s fw cock %.1f idx %.1f last %.1f start %d dir %d edges %u | sim cockPh %.1f wiper %.1f vel %.0f sw 0x%02x wDir %d\n", (unsigned)S.t,
-           STATE_NAME[B->state], B->cockPhase, B->idx.deg, B->idx.last, (int)B->idx.lastStart, B->idx.lastDir, B->idx.edges, S.cockPh, S.wiperDeg, S.vel, S.contactsRaw(), S.wDir);
+           STATE_NAME[B->state], B->m.cock, B->idx.deg, B->idx.last, (int)B->idx.lastStart, B->idx.lastDir, B->idx.edges, S.cockPh, S.wiperDeg, S.vel, S.contactsRaw(), S.wDir);
   else if (trace && S.wDir && S.t % 50 == 0)
-    printf("    trace t=%u %s %s fw: cock %.1f idx %.1f line %.2f | sim: cockPh %.1f wiper %.1f pin %.2f lineOut %.2f T %.1f sw 0x%02x wDir %d\n", (unsigned)S.t,
-           STATE_NAME[B->state], PHASE_NAME[B->phase], B->cockPhase, B->idx.deg, B->lineM, S.cockPh, S.wiperDeg, S.pin, S.lineOut, S.tension(), S.contactsRaw(), S.wDir);
+    printf("    trace t=%u %s %s fw: cock %.1f idx %.1f line %.2f | sim: cockPh %.1f wiper %.1f collar %.2f lineOut %.2f T %.1f sw 0x%02x wDir %d\n", (unsigned)S.t,
+           STATE_NAME[B->state], PHASE_NAME[B->phase], B->m.cock, B->idx.deg, B->lineM, S.cockPh, S.wiperDeg, S.clutch, S.lineOut, S.tension(), S.contactsRaw(), S.wDir);
   scanEvents();
   if (B->telDue(S.t)) { char tel[300]; B->telemetry(tel, sizeof tel); validLine(tel, "TELEMETRY", false); }
 }
@@ -135,7 +149,7 @@ double midRate = 0; void injectFault();
 bool waitRest(uint32_t maxMs) { for (uint32_t i = 0; i < maxMs; i += 5) { tick(); if (midRate > 0 && rd(0,1) < midRate) injectFault(); if (resting()) return true; } return false; }
 
 // ------------------------------------------------------------------------------------------------ commands
-const std::vector<std::string> calibKeys = {"amps_per_volt", "offset_a", "trip_a", "k_n_per_a", "free_a", "tension_offset_n", "cock_stop_deg", "takeup_n", "takeup_m"};
+const std::vector<std::string> calibKeys = {"amps_per_volt", "offset_a", "trip_a", "k_n_per_a", "free_a", "tension_offset_n", "cock_stop_deg", "takeup_n"};
 std::string lastReply;
 uint32_t lastToken = 0; bool haveToken = false;
 std::string cmd(const std::string& line) {
@@ -148,7 +162,7 @@ std::string cmd(const std::string& line) {
   // exactly one reply line, valid JSON, at most 256 bytes, numeric ids echoed
   if (validLine(rep, "REPLY", true)) {
     JObj ro; jsonParse(rep, (int)strlen(rep), &ro);
-    bool okv; if (!ro.boolean("ok", &okv)) violation("REPLY_NO_OK", r);
+    bool okv = false; if (!ro.boolean("ok", &okv)) violation("REPLY_NO_OK", r);
     if (line.size() <= 256) {
       JObj in;
       if (jsonParse(line.c_str(), (int)line.size(), &in)) {
@@ -179,6 +193,7 @@ std::string cmd(const std::string& line) {
     JObj in; const char* c = nullptr;
     if (okv && line.size() <= 256 && jsonParse(line.c_str(), (int)line.size(), &in) && in.str("cmd", &c)) {
       if (!strcmp(c, "fire")) fireAuth = true;
+      if (!strcmp(c, "creep")) { double sl; if (in.num("slack_m", &sl)) { creepAuth = true; creepAsk = sl; } creepCmdT = S.t; }
       const char* key = nullptr; bool force = false;
       if (!strcmp(c, "set") && in.str("key", &key))
         for (auto& ck : calibKeys) if (ck == key) tags.insert("miscal:" + ck);   // calibration values changed at random
@@ -280,12 +295,12 @@ struct Range { double lo, hi; };
 Range keyRange(const std::string& k) {
   static std::map<std::string, Range> m = {{"limit_n", {1, 60}}, {"k_n_per_a", {0.1, 200}}, {"free_a", {0, 10}}, {"amps_per_volt", {1, 200}},
       {"offset_a", {0, 5}}, {"line_m", {0, 100}}, {"trip_a", {3, 19}}, {"cock_trip_a", {3, 19}}, {"tow_trip_a", {3, 19}}, {"vbat_low", {6, 12}},
-      {"cock_stop_deg", {280, 420}}, {"takeup_n", {0, 20}}, {"takeup_m", {0, 1.2}}, {"host_timeout_s", {0, 600}}, {"require_seated", {0, 1}}, {"require_taut", {0, 1}}, {"vbat_wired", {0, 1}}};
+      {"cock_stop_deg", {280, 425}}, {"takeup_n", {0, 20}}, {"host_timeout_s", {0, 600}}, {"require_seated", {0, 1}}, {"require_taut", {0, 1}}, {"vbat_wired", {0, 1}}};
   auto it = m.find(k); return it == m.end() ? Range{0, 1} : it->second;
 }
 
 std::string randomCommand() {
-  int k = ri(0, 23);
+  int k = ri(0, 24);
   switch (k) {
     case 0: return obj("ping", {});
     case 1: return obj("status", {});
@@ -304,7 +319,7 @@ std::string randomCommand() {
       else t = numJson(100000, 999999);
       return obj("fire", {{"token", t}});
     }
-    case 9: return obj(pick(std::vector<std::string>{"mode", "aim", "wrap", "unwrap", "tidy", "decock"}), {{"to", "\"LAUNCH\""}, {"deg", "30"}});   // gone in D51
+    case 9: return obj(pick(std::vector<std::string>{"mode", "aim", "wrap", "unwrap", "tidy", "decock"}), {{"to", "\"LAUNCH\""}, {"deg", "30"}});   // commands of older designs
     case 10: case 11:
       return obj("reel", {{"duty", pr(0.3) ? std::string() : numJson(0, 1)}, {"max_n", pr(0.3) ? std::string() : numJson(0, 60)},
                           {"until", pr(0.3) ? std::string() : strJson({"stop", "seated", "tension"})}, {"max_s", pr(0.8) ? std::string() : numJson(0, 700)}});
@@ -332,6 +347,7 @@ std::string randomCommand() {
     }
     case 20: return obj(pick(std::vector<std::string>{"fly", "PING", "", "fire\\u0000"}), {});
     case 21: return obj("", {{"what", "1"}});        // no cmd
+    case 22: return obj("creep", {{"slack_m", pr(0.4) ? std::string() : numJson(0, 1)}, {"max_n", pr(0.7) ? std::string() : numJson(0, 14)}});
     default: return obj("status", {});
   }
 }
@@ -361,7 +377,7 @@ void buildBase() {
   B->restoreTun(tunHas ? &tunStore : nullptr);
   B->begin(S.t);
   B->restore(S.nvsHas ? &S.nvs : nullptr);
-  fireAuth = false;
+  fireAuth = creepAuth = false;
 }
 void powerCut() {
   flushAdvance(); logl("POWER CUT");
@@ -371,7 +387,12 @@ void powerCut() {
   run(100);
 }
 void freshRig() {
-  S = Sim(); S.inertiaMs = seedNow % 3 == 1 ? 40 : seedNow % 3 == 2 ? 100 : 0; S.camOff = (seedNow * 37) % 60;   // wiper coast in 2 of 3 seeds
+  S = Sim(); S.rnd = seedNow; S.camOff = (seedNow * 37) % 60;
+  if (seedNow % 4) {                       // 3 of 4 seeds: a mechanism and a motor as they may really come out
+    S.playDeg = rd(34.5, 37.5); S.lockDeg = rd(0, 1); S.backDeg = rd(0, 0.7); S.dogMax = rd(0, 18.7); S.landDeg = rd(22.5, 25.5);
+    S.n0rpm *= rd(0.88, 1.12); S.stallNm *= rd(0.9, 1.15); S.stallA *= rd(0.9, 1.1); S.inertiaMs = rd(22, 42); S.noiseA = rd(0, 0.1);
+    S.vbat0 = rd(11, 12.6); S.looseAfterShot = rd(0, 0.6);
+  }
   tunHas = false; logRing.clear(); tags.clear(); outSeen = 0; haveToken = false; idCounter = 0; pendingAdvance = 0;
   buildBase();
   run(100);
@@ -384,8 +405,8 @@ void healAll() {
   flushAdvance(); logl("inject: heal all");
 }
 // (the spool bookkeeping follows: 20 m of line in all, line out plus line on the spool; a seated dart = a full spool)
-void dartSeated() { if (S.fired || S.cockPh < S.c.homeOpenDeg) { S.dartIn = true; S.slack = 0; S.lineOut = 0; S.onSpool = S.c.lineTotalM; S.anchorTautAt = -1; S.snagAt = -1; } }
-void dartOut(double m) { if (S.dartIn && !(S.fired || S.cockPh < S.c.homeOpenDeg)) return; S.dartIn = false; S.lineOut = m; S.onSpool = S.c.lineTotalM - m; S.slack = 0; S.anchorTautAt = -1; S.snagAt = -1; }
+void dartSeated() { if (S.fired || S.cockPh < S.c.homeOpenDeg) { S.dartIn = true; S.slack = 0; S.lineOut = 0; S.loose = 0; S.onSpool = S.c.lineTotalM; S.anchorTautAt = -1; S.snagAt = -1; } }
+void dartOut(double m) { if (S.dartIn && !(S.fired || S.cockPh < S.c.homeOpenDeg)) return; S.dartIn = false; S.lineOut = m; S.loose = 0; S.onSpool = S.c.lineTotalM - m; S.slack = 0; S.anchorTautAt = -1; S.snagAt = -1; }
 void injectFault() {
   int k = ri(0, 12); std::string d;
   switch (k) {
@@ -414,16 +435,16 @@ void missionShot() {
   if (!resting()) { cmd("{\"id\":" + idn() + ",\"cmd\":\"stop\"}"); run(250); }
   if (pr(0.85)) { dartSeated(); flushAdvance(); logl("inject: dart seated"); run(50); }
   cmd("{\"id\":" + idn() + ",\"cmd\":\"cock\"}");
-  if (pr(0.1)) { run(ri(5, 6000)); cmd("{\"id\":" + idn() + ",\"cmd\":\"" + (pr(0.5) ? "stop" : "estop") + "\"}"); }
-  waitRest(30000);
+  if (pr(0.15)) { run(ri(5, 60000)); cmd("{\"id\":" + idn() + ",\"cmd\":\"" + (pr(0.5) ? "stop" : "estop") + "\"}"); }
+  waitRest(130000);
   cmd("{\"id\":" + idn() + ",\"cmd\":\"arm\"}");
   bool armed = replyOk();
   if (pr(0.1)) run(ri(0, 4000));                  // maybe let it expire
   std::string tok = armed ? std::to_string(lastToken) : std::to_string(ri(100000, 999999));
   if (pr(0.05)) tok = std::to_string(lastToken + 1);
   cmd("{\"id\":" + idn() + ",\"cmd\":\"fire\",\"token\":" + tok + "}");
-  if (pr(0.1)) { run(ri(5, 3000)); cmd("{\"id\":" + idn() + ",\"cmd\":\"" + (pr(0.5) ? "stop" : "estop") + "\"}"); }
-  waitRest(30000);
+  if (pr(0.15)) { run(ri(5, 12000)); cmd("{\"id\":" + idn() + ",\"cmd\":\"" + (pr(0.5) ? "stop" : "estop") + "\"}"); }
+  waitRest(100000);
   if (pr(0.7)) cmd("{\"id\":" + idn() + ",\"cmd\":\"set\",\"key\":\"line_m\",\"val\":" + fmtShort(S.dartIn ? rd(0, 10) : S.lineOut + rd(-0.3, 0.3)) + "}");
 }
 void missionReel() {
@@ -433,6 +454,12 @@ void missionReel() {
   if (S.dartIn && (S.fired || S.cockPh < S.c.homeOpenDeg) && pr(0.7)) { dartOut(rd(1, 12)); flushAdvance(); logl("inject: dart out (landed)"); run(50); }
   if (!S.dartIn && pr(0.7)) cmd("{\"id\":" + idn() + ",\"cmd\":\"set\",\"key\":\"line_m\",\"val\":" + fmtShort(fmax(0, S.lineOut + rd(-0.3, 0.3))) + "}");
   if (!S.dartIn && pr(0.6)) { S.anchorTautAt = S.lineOut - rd(0.05, 1); S.anchorK = rd(20, getenv("KMAX") ? atof(getenv("KMAX")) : 600); flushAdvance(); logl("inject: anchored"); }
+  if (pr(0.5)) {                                            // the gentle wind-in, kept alive like the mission does
+    cmd("{\"id\":" + idn() + ",\"cmd\":\"creep\",\"slack_m\":" + fmtShort(rd(0, 0.8)) + "}");
+    int n = ri(0, 60); for (int i = 0; i < n && B->state == S_CREEP; i++) { run(400); cmd("{\"id\":" + idn() + ",\"cmd\":\"creep\"}"); }
+    if (pr(0.5)) run(2000);
+    cmd("{\"id\":" + idn() + ",\"cmd\":\"stop\"}");
+  }
   if (pr(0.7)) { cmd("{\"id\":" + idn() + ",\"cmd\":\"tow\",\"max_n\":" + fmtShort(rd(5, 50)) + "}"); run(ri(500, 20000)); }
   if (B->state == S_HOLD && pr(0.5)) cmd("{\"id\":" + idn() + ",\"cmd\":\"tow\",\"max_n\":" + fmtShort(rd(5, 50)) + "}");
   cmd("{\"id\":" + idn() + ",\"cmd\":\"stop\"}");
@@ -468,7 +495,7 @@ void runSeed(uint32_t seed, int steps) {
     else if ((x -= 0.015) < 0) powerCut();
     else if ((x -= 0.05) < 0) missionShot();
     else if ((x -= 0.03) < 0) missionReel();
-    else if ((x -= 0.02) < 0) waitRest(30000);
+    else if ((x -= 0.02) < 0) waitRest(130000);
     else if ((x -= jogRate) < 0) missionJog();
     else { pendingAdvance += 5; run(5); }
     if (S.out.size() > 64) { S.out.clear(); outSeen = 0; }
@@ -499,7 +526,7 @@ int main(int argc, char** argv) {
     printf("\n");
   }
   // [hazard]: a contact was lying (stuck or chattering), an interlock was switched off, or the operator declared the dart
-  // seated or the launcher at rest by hand. D51 has three contacts and no cross-checks for SW_SEATED: these are reported,
+  // seated or the launcher at rest by hand. The base has three contacts and no cross-checks for SW_SEATED: these are reported,
   // not failed (BENCH_TEST checks every contact before the springs go on)
   if (!clean) printf("fuzz: no invariant violated by the firmware itself (hazard cases above are listed for information)\n");
   return clean ? 1 : 0;

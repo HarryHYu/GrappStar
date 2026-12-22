@@ -2,7 +2,7 @@
 // launch backstop (sprag #2) only lets the big gear turn forward, so the mechanism stays where it stopped. The rule:
 //  - at every motion start the record is written with moving = 1 ("position unknown" until the motion ends);
 //  - when the motor has stopped it is written again with the final positions and moving = 0.
-// D51 has no absolute angle sensor (the index cam only counts), so after a cut mid-motion the base trusts only what
+// There is no absolute angle sensor (the index cam only counts), so after a cut mid-motion the base trusts only what
 // SW_HOME and SW_SEATED prove; after an idle cut the saved count is kept. Plain C++, tested on a PC.
 #pragma once
 #include <stdint.h>
@@ -10,8 +10,8 @@
 
 namespace gb {
 
-static const uint32_t SAVE_MAGIC = 0x47534232;   // "GSB2" (D51; a D50 "GSB1" record is ignored)
-static const uint16_t SAVE_VER = 1;
+static const uint32_t SAVE_MAGIC = 0x47534232;   // "GSB2"
+static const uint16_t SAVE_VER = 2;               // 2: the D52 winch (lead, collar, loose line), learned speed factor
 
 struct Saved {
   uint32_t magic = SAVE_MAGIC;
@@ -19,18 +19,20 @@ struct Saved {
   uint8_t moving = 0;           // 1 = the motor was running when this was written: positions below are NOT trusted
   uint8_t phase = 0;            // shot phase (enum Phase in base_logic.h)
   uint8_t cockKnown = 0;        // cockPhase is known
-  uint8_t takenUp = 0;          // bit 0: the cock slack was wound in (READY); bit 1: taut; bit 2: near the release
+  uint8_t takenUp = 0;          // bit 0: the slack was wound in (READY); bit 1: taut
   uint8_t seated = 0;           // the dart was seated when the cock started (SW_SEATED only reads at HOME)
-  uint8_t lattice = 0;          // the index bump positions are known
+  uint8_t lattice = 0;          // bit 0: the index bump positions are known; bit 1: lead and clutch are known; bit 2: kSpeed was learned
   float wiperDeg = 0;           // wiper angle (index count, deg)
   float latOff = 0;             // index bump lattice offset (0..60)
-  float cockPhase = 0;          // forward wiper deg from the big gear rest within one shot cycle
+  float cockPhase = 0;          // big gear: forward sleeve deg from its rest within one shot cycle
   float lineM = 0;              // line out (estimate), -1 = unknown
+  float lead = 0, clutch = 0, slackMm = 0;   // mech.h: wiper ahead of the sleeve, winch collar, loose line
+  float kSpeed = 1;             // how the real wiper speed compares with the model (learned at the cam edges)
   uint32_t seq = 0;             // write counter
   uint32_t crc = 0;
 };
 
-static_assert(sizeof(Saved) == 36, "Saved layout changed: bump SAVE_VER");
+static_assert(sizeof(Saved) == 52, "Saved layout changed: bump SAVE_VER");
 
 static uint32_t crc32(const uint8_t* d, int n) {
   uint32_t c = 0xFFFFFFFFu;
@@ -45,13 +47,15 @@ static bool sameSaved(const Saved& a, const Saved& b) {   // ignoring seq / crc
   Saved x = a, y = b; x.seq = y.seq = 0; x.crc = y.crc = 0; return memcmp(&x, &y, sizeof(Saved)) == 0;
 }
 
-// Bench settings changed with "set" or learned with "cal" (kept apart from the position record, written rarely)
-static const uint32_t TUN_MAGIC = 0x47535432;   // "GST2" (D51; a D50 "GST1" record is ignored)
-static const uint16_t TUN_VER = 2;                // 2: takeup_m added
+// Bench settings changed with "set" or learned with "cal" (kept apart from the position record, written rarely). Only the
+// values whose mask bit is set were changed on the bench; the others come from the firmware's params (base_logic.h
+// tunables() has the order: append, never reorder without a new TUN_VER)
+static const uint32_t TUN_MAGIC = 0x47535432;   // "GST2"
+static const uint16_t TUN_VER = 3;                // 3: the mask (a version 2 record held old params numbers: ignored)
+static const int N_TUN = 12;
 struct Tun {
   uint32_t magic = TUN_MAGIC; uint16_t ver = TUN_VER; uint8_t flags = 0; uint8_t pad = 0;   // flags bit 2: tension calibrated
-  float ampsPerVolt = 0, offsetA = 0, freeA = 0, kNperA = 0, tensOffsetN = 0, limitN = 0;
-  float tripA = 0, cockTripA = 0, towTripA = 0, vbatLow = 0, cockStopDeg = 0, takeupN = 0, takeupM = 0;
+  uint16_t mask = 0, pad2 = 0; float v[N_TUN] = {0};
   uint32_t crc = 0;
 };
 static_assert(sizeof(Tun) == 64, "Tun layout changed: bump TUN_VER");

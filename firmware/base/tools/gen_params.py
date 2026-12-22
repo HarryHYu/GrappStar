@@ -1,25 +1,34 @@
 #!/usr/bin/env python3
 """Generate firmware/base/grappstar_base/params_gen.h from base/spec/params.py.
 
-Usage (from anywhere):  python3 firmware/base/tools/gen_params.py [path/to/params.py] [out.h]
-Defaults: <repo>/base/spec/params.py and <repo>/firmware/base/grappstar_base/params_gen.h.
+After ANY change of base/spec/params.py (or of the physics results it feeds) run this one command, from anywhere:
+
+    python3 firmware/base/tools/gen_params.py
+
+then run the tests (scripts/check_all.sh) and upload the base firmware again. Optional: gen_params.py params.py out.h
 
 Every top-level UPPER_CASE value in params.py becomes C macros, flattened with underscores:
   WIPER = dict(stall_a=18.0)        ->  #define P_WIPER_STALL_A 18.0f
   BED = (256.0, 256.0, 260.0)       ->  static const float P_BED[] = {...};  #define P_BED_N 3
   lists of dicts with numbers       ->  one array per key (P_NAME_KEY[]) plus P_NAME_N
-  None                              ->  a comment (the firmware then uses its own default, see config.h)
+  None                              ->  a comment
 Strings are emitted as string macros when short and plain ASCII. Booleans become 1 / 0.
-The firmware only ever uses P_* names behind #ifdef, so a missing or renamed value falls back to the firmware
-default (config.h) instead of breaking the build; EXPECTED below lists the names the firmware expects so a rename
-shows up as a WARNING here.
 
-D51 (fire-and-reel MVP, base/spec/D51.md): params.py is run with GRAPPSTAR_BUILD=D51 (its D51 overlay; the version
-string becomes "1.6.0-D51") and only the blocks the D51 firmware reads are written (BLOCKS). The D50 drum, aim and
-reel blocks stay in params.py for the archived D50 build (branch archive/d50-final), not in the firmware.
+params.py is run with GRAPPSTAR_BUILD=D51 (the one-motor base; its D52 winch lives in the same block) and only the
+blocks the firmware reads are written (BLOCKS). A few physics results (base/out/d51/physics/d51_physics.json, PHYS
+below) follow as P_PHYS_*: the PC simulation and the load checks use them.
+
+P_MAIN_*: the motor as the MAIN SHAFT feels it (the shaft with the index cam, all firmware angles are its angles). With a
+MOTOR block in params.py (D53: the motor's white wheel drives the main shaft through a gear pair) speed and torque go
+through that gear pair, its losses from base/out/d51/physics/motor_chain.json; without one the WIPER block is used as it is.
+
+The firmware has NO second copy of these numbers. The names it reads are found by scanning its sources, so a name that
+was renamed or removed in params.py is an ERROR here (exit 1), not a silent old default.
 """
+import json
 import math
 import os
+import re
 import runpy
 import sys
 
@@ -28,21 +37,29 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 DEF_IN = os.path.join(REPO, "base", "spec", "params.py")
 DEF_OUT = os.path.join(REPO, "firmware", "base", "grappstar_base", "params_gen.h")
 
-# names the firmware reads (config.h / base_logic.h). Missing ones only warn: config.h has a default for each (the
-# test test_gen_params.py fails when the real params.py lacks one, so a rename in params cannot pass unnoticed).
-EXPECTED = [
-    "P_WIPER_STALL_A", "P_WIPER_FREE_A", "P_WIPER_N0_RPM",
-    "P_D51_RAIL_DEG", "P_D51_SHOT_CYCLE_DEG", "P_D51_SHOT_HOME_OPEN_DEG", "P_D51_SHOT_COCK_STOP_DEG",
-    "P_D51_SHOT_RELEASE_DEG", "P_D51_INDEX_BUMP_DEG",
-    "P_D51_REEL_ROTOR_RATIO", "P_D51_REEL_SPOOL_R_EMPTY", "P_D51_REEL_SPOOL_R_FULL", "P_D51_REEL_LINE_M",
-    "P_D51_TENSION_K_N_PER_A", "P_D51_TENSION_OFFSET_N", "P_D51_TENSION_TAKEUP_N", "P_D51_TENSION_APPROACH_N",
-    "P_D51_TENSION_TOW_LIMIT_N", "P_D51_TENSION_TOW_LIMIT_MAX_N",
-    "P_D51_TRIPS_A_COCK", "P_D51_TRIPS_A_TAKE_UP", "P_D51_TRIPS_A_TOW", "P_D51_TRIPS_A_REEL_IN",
-    "P_D51_TRIPS_A_APPROACH", "P_D51_TRIPS_A_BLANK_MS", "P_D51_TRIPS_A_HOLD_MS", "P_D51_TRIPS_A_TOW_AVG_MS",
-]
+DEF_PHYS = os.path.join(REPO, "base", "out", "d51", "physics", "d51_physics.json")
+DEF_CHAIN = os.path.join(REPO, "base", "out", "d51", "physics", "motor_chain.json")
+FW_DIR = os.path.join(REPO, "firmware", "base", "grappstar_base")
+# physics results: macro name -> path in d51_physics.json
+PHYS = {
+    "P_PHYS_RANGE_M": ("at_34", "range_m"), "P_PHYS_T_FLIGHT_S": ("at_34", "t_flight_s"),
+    "P_PHYS_LOOSE_AFTER_LANDING_M": ("at_34", "overrun_after_landing_m"),
+    "P_PHYS_COCK_NM_FULL": ("cock", "torque_nm_full"), "P_PHYS_PRELOAD_N": ("tow_push", "preload_n"),
+    "P_PHYS_SPRING_FULL_N": ("launch_accel", "f_carriage_full_n"),
+}
 # top-level params.py blocks the D51 firmware reads (None = every block, used by the generator tests)
 BLOCKS = ["WIPER", "BATTERY", "LINE", "D51"]
 BUILD = "D51"
+
+
+def firmware_names(fw_dir=FW_DIR):
+    """Every P_* name the firmware sources use (params_gen.h itself excluded)."""
+    names = set()
+    for f in sorted(os.listdir(fw_dir)):
+        if f.endswith((".h", ".ino")) and f != "params_gen.h":
+            with open(os.path.join(fw_dir, f)) as fh:
+                names |= set(re.findall(r"\bP_[A-Z][A-Z0-9_]*\b", fh.read()))
+    return names
 
 
 def cname(parts):
@@ -119,7 +136,35 @@ def emit(lines, parts, v, warn):
         pass  # functions, modules, classes: not data
 
 
-def generate(inp, out, blocks=None, build=None):
+def main_shaft(P, chain, warn):
+    """{name: value} of the motor at the main shaft (P_MAIN_*), and a check of the tension law against it."""
+    M = P.get("MOTOR") or {}
+    W = P["WIPER"]
+    if not M:
+        r = dict(n0=W["n0_rpm"], nm=W["stall_nm"], a=W["stall_a"], free=W["free_a"], ratio=1.0, meas=bool(W.get("measured")))
+        gain = 1.0
+    else:
+        gain = float(M["ratio"]) * 0.85                      # no physics file: 15 percent lost
+        try:
+            with open(chain) as f:
+                c = json.load(f)["cases"]["three springs"]
+            gain = c["T_main"] / c["T_wheel"]
+        except (OSError, KeyError, ValueError):
+            warn.append("no usable %s: the motor gear pair counts as 85 percent efficient" % os.path.basename(chain))
+        r = dict(n0=M["n0_rpm"] / M["ratio"], nm=M["stall_nm"] * gain, a=M["stall_a"], free=M["free_a"], ratio=M["ratio"], meas=bool(M.get("measured")))
+    if not r["meas"]:
+        warn.append("the motor is not measured yet: P_MAIN_* (speed, torque, currents) are guesses")
+    # the tension law k = (N m per A at the main shaft) x drive / (drum ratio x pack radius) x path (physics d51.py)
+    reel, t = P["D51"]["reel"], P["D51"]["tension"]
+    k = r["nm"] / (r["a"] - r["free"]) * 0.904 / (reel["rotor_ratio"] * reel["spool_r_full"] / 1000.0) * 0.98
+    if abs(k / t["k_n_per_a"] - 1) > 0.10:
+        warn.append("D51 tension.k_n_per_a is %.2f, but this motor and drum give about %.1f: check params.py (the tow limit leans on it)"
+                    % (t["k_n_per_a"], k))
+    return {"P_MAIN_N0_RPM": round(r["n0"], 3), "P_MAIN_STALL_NM": round(r["nm"], 3), "P_MAIN_STALL_A": r["a"], "P_MAIN_FREE_A": r["free"],
+            "P_MAIN_RATIO": r["ratio"], "P_MAIN_MEASURED": int(r["meas"])}
+
+
+def generate(inp, out, blocks=None, build=None, phys=None, chain=DEF_CHAIN):
     if build:
         os.environ["GRAPPSTAR_BUILD"] = build
     P = runpy.run_path(inp)
@@ -136,12 +181,33 @@ def generate(inp, out, blocks=None, build=None):
         if blocks is not None and k not in blocks:
             continue
         emit(lines, [k], v, warn)
+    if blocks is not None and "D51" in P:
+        lines.append("// the motor at the main shaft (all firmware angles are main shaft angles)")
+        for name, v in main_shaft(P, chain, warn).items():
+            lines.append("#define %s %s" % (name, fnum(v)))
+    if phys:
+        with open(phys) as f:
+            J = json.load(f)
+        lines.append("// physics results (base/out/d51/physics/d51_physics.json)")
+        for name, path in PHYS.items():
+            v = J
+            for k in path:
+                v = v.get(k) if isinstance(v, dict) else None
+            if is_num(v):
+                lines.append("#define %s %s" % (name, fnum(float(v))))
+            else:
+                warn.append("no %s in %s" % (".".join(path), os.path.basename(phys)))
+        # the close-tow cap: how far the lip roller stands above the dart's line knot, and the push the springs hold with margin
+        r = J["tow_push"]["rows"][1]
+        bend = math.radians(r["bend_deg"])
+        lines.append("#define P_PHYS_LIP_DROP_M %s" % fnum(round(r["dart_m"] * math.tan(bend - math.radians(P["D51"]["rail_deg"])), 3)))
+        lines.append("#define P_PHYS_TOW_PUSH_MAX_N %s" % fnum(round(r["t_max_with_margin_n"] * (1 - math.cos(bend)), 2)))
     lines.append("")
-    defined = {l.split()[1] for l in lines if l.startswith("#define ")}
+    defined = {"P_VERSION"} | {l.split()[1] for l in lines if l.startswith("#define ")}
     defined |= {l.split()[3].split("[")[0] for l in lines if l.startswith("static const")}
-    for e in EXPECTED:
-        if e not in defined:
-            warn.append("firmware expects %s (default used)" % e)
+    if blocks is not None and phys:
+        for e in sorted(firmware_names() - defined):
+            warn.append("ERROR: the firmware reads %s but params.py does not define it" % e)
     body = "\n".join(head + ['#define P_VERSION %s' % cstr(str(P.get("VERSION", "?")))] + lines) + "\n"
     with open(out, "w") as f:
         f.write(body)
@@ -151,7 +217,9 @@ def generate(inp, out, blocks=None, build=None):
 if __name__ == "__main__":
     inp = sys.argv[1] if len(sys.argv) > 1 else DEF_IN
     out = sys.argv[2] if len(sys.argv) > 2 else DEF_OUT
-    warn, n = generate(inp, out, BLOCKS, BUILD)
+    warn, n = generate(inp, out, BLOCKS, BUILD, DEF_PHYS)
     for w in warn:
-        print("WARNING:", w)
+        print(w if w.startswith("ERROR") else "WARNING: " + w)
     print("wrote %s (%d values) from %s" % (os.path.relpath(out, REPO), n, os.path.relpath(inp, REPO)))
+    if any(w.startswith("ERROR") for w in warn):
+        sys.exit(1)

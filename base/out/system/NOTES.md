@@ -1,5 +1,7 @@
 # GrappStar system sim: notes
 
+**Old: this page shows the base of 11 December (D51/D52) and dart v35, not the present base (D53 to D55) and dart v37. Its ranges and speeds are too high. Present base: `base/out/d51/sim.html`; numbers: `base/spec/BASE_PROGRESS.md`.**
+
 Page: `base/out/system/sim.html`, built by `python -m tools.system_sim --shots` (from `base/`; the D51 build is forced). Built 2026-12-11 03:10 from base/cad/parts and spec/params.py at 1564f4f, kedge/out35 and the D51 landing pick in base/out/system/landing (tools/system_landing.py; render/motion/motion.json only for the carriage stroke shape). Rerun `python -m tools.system_landing --node-path <rapier dir>` when the launch or the dart changes, then `python -m tools.system_sim --shots`: every number below is recomputed.
 
 ## How the page is put together

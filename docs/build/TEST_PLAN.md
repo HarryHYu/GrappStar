@@ -1,151 +1,74 @@
-# First tests: bench to field (D51 MVP base)
+# First tests, from the table to the garden
 
-D51 (base/spec/D51.md): one wiper motor. FORWARD cocks and fires, BACKWARD reels (the D52 winch drum). The rail is fixed
-at 34 deg. There is no aim, no wrap, no drum and no de-cock: a cocked launcher is emptied only by firing it with the
-tether tied on. The D50 plan (aim, wrap, drum) is on branch archive/d50-final.
+Every single part has its own test sheet: the base stages in `base/stages` (0 to 5), the dart in its fit test sheet, its run sheet and
+`firmware/dart/BENCH_TEST.md`. This page says in which order they come and what follows when both machines work: the tests of both together.
 
-Do the stages in order. Do not skip ahead when a stage fails: fix it, then repeat the stage. Write the date and the
-result of each stage in a notebook (or `docs/build/test_log.md`).
+Do them in order. When one fails, stop there, write down what happened, send a photo or a film, and do not try the next one.
 
-Commands: the base firmware's D51 command set (firmware/base/PROTOCOL.md): `cock` (cock to 395 deg, then the
-take-up), `arm` and `fire` (with the token), `reel` (with `max_n` for a tow, or until `stop`), `stop`, `retrieve`
-(final approach until SW_SEATED), `set` (for example `line_m`), `cal`, `estop`. Send them from the Jetson console
-(`python3 -m grappstar base console`); fire with `python3 -m grappstar base fire` (it types the token for you).
+**For every test:** battery unplugged before you touch a wire or a gear. From the first spring on: safety glasses for everybody, nobody in front, nobody
+within 2 m beside the launcher, an adult with you. Nothing is ever shot without the rope tied on.
 
-Safety for every stage:
-- Battery unplugged before you touch any wire.
-- Hands out of the gears, the reel and the rail whenever the battery is plugged in.
-- From stage 5 on: nobody in front of or beside the rail within 1 m while it is cocked, safety glasses on, the
-  launch area clear for 30 m. D51 has no spring guard (decision D51c): look at both spring hooks before each
-  session and replace a spring with an opened or marked hook.
-- Never fire a dart (dummy or real) without the tether tied on.
-- A cocked launcher cannot be de-cocked. If a cock is interrupted, finish it (`cock`) and fire into the clear area
-  with the tether on. Cutting power does not release a drawn spring or a taut line.
+## A. Each machine alone
 
-## Stage 0. Fit checks (before the big prints)
+| Step | What | Sheet | Go on when |
+|---|---|---|---|
+| A1 | Dart: do the parts fit | `KEDGE_v37_fit_test_sheet.pdf` | the table is filled in, letter L (the motor) fits |
+| A2 | Base: do the parts fit | `base/stages/1_fit_test` | the table is filled in |
+| A3 | Base: how strong is the motor | `base/stages/2_motor` | it holds 3 kg on the test arm |
+| A4 | Base: the winch by hand | `base/stages/3_winch_by_hand` | the drum couples in and out ten times without a miss |
+| A5 | Dart: built and wired, all motors turn the right way | run sheet, then `firmware/dart/BENCH_TEST.md` steps 0 to 7 | every step passed |
+| A6 | Base: the launcher by hand, one spring, then two or three, dummy dart | `base/stages/4_launcher` | five shots each in the range of the table, nothing cracked |
+| A7 | Base: with motor and electronics, dummy dart | `base/stages/5_all_together`, `firmware/base/BENCH_TEST.md` | all six tests passed |
+| A8 | Base: how hard it pulls | `firmware/base/CALIBRATION.md` section 4 | scale and screen agree within 3 N |
 
-Print the winch collar, the drum shaft and the gear stub first. Check: the collar screws along the shaft's screw by
-hand with no tight spot and no more than about 0.5 mm of rock; the stub's rib enters a CSK20PP inner keyway and its D
-flat fits the left cheek's D hole (print the rail mid piece's cheek region first if unsure). Break three spare shear pins on a torque arm (MEASURE_LIST G14).
+A1, A5 and part B belong to the dart, the others to the base. Neither waits for the other.
 
-Pass: every fit as described. If it fails: tell a Claude session which fit and by how much; reprint only that part.
+## B. The dart in the garden, by hand
 
-## Stage 1. Power-on (motor disconnected)
+| Step | What | Sheet | Go on when |
+|---|---|---|---|
+| B1 | One drill in your hand | `kedge/DART_PULLTEST.md` 1a | it pulls itself in within about 5 s at 150 g in soft soil |
+| B2 | It turns itself upright and drills in | `BENCH_TEST.md` step 9 | upright from its back and both sides, `ANCHORED`, comes out again after `RELEASE` |
+| B3 | How hard can you pull | `kedge/DART_PULLTEST.md` test 2 | you know the lowest pull that moved it, for each soil |
 
-SYSTEM_ELECTRICAL.md section 4, the first power-on sequence, without the N20, DRV8833 #3 and MP1584 #2 steps (D51
-has none). Wiper leads disconnected from the BTS7960.
+Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, never over 40 N for the first pulls.
 
-Pass: no beeps on the short check, the Jetson boots, `ping` replies, `vbat` within 0.3 V of the meter, no fault.
+## C. Both together, on the ground
 
-## Stage 2. The wiper alone, out of the base
+The base on its board on the grass with a heavy crate on it, not on the rover yet. Dart batteries charged.
 
-Battery unplugged. Wiper on BTS7960 M+ / M-, clamped to the bench. Battery in.
-
-1. Jog FORWARD (RPWM) for 300 ms, then BACKWARD. Mark with a pen arrow which way the shaft turns FORWARD. Once
-   assembled, a short forward jog must draw the carriage BACK (cock); if it moves the wrong way, swap the wiper
-   leads at M+ / M- (battery unplugged).
-2. Current-sense calibration (MEASURE_LIST G1), then watch `amps` in a 1.5 s jog: about 1 to 2 A free.
-
-Pass: the wiper turns both ways and stops when the jog ends.
-
-## Stage 3. Contacts alone
-
-Touch SW_HOME, SW_SEATED and SW_INDEX closed with a finger: each entry in `sw` changes and changes back. On the
-built base, turn the wiper one turn with short jogs: SW_INDEX closes 6 times (MEASURE_LIST G12).
-
-## Stage 4. Base assembled, dry cycles, NO springs, no line
-
-Springs off, no line, no dart. With no dart `cock` refuses (no SW_SEATED): for this stage the firmware's bench
-setting `require_seated false` (again after every power-up; it returns to true at start-up).
-
-1. Winch by hand first: turn the wiper shaft backward: the collar walks into the drum's teeth and the drum winds;
-   forward: it walks out and the drum stands (MEASURE_LIST G16).
-2. Jog BACKWARD 2 s: the drum winds, the launch train does not move (sprag #1 freewheels, the backstop holds the big
-   gear). Jog FORWARD 1 s: the collar walks out and the drum stops; the launch sleeve only starts after the play.
-3. Cock and fire with stand-in springs: two strong rubber bands from the anchor pins to the carriage pegs (enough to
-   pull the carriage home, far too weak to throw anything). `cock`: the carriage draws back and stops before the
-   release (SW_HOME opens near 9 wiper deg; MEASURE_LIST G17); the take-up runs briefly backward and the carriage
-   stays back (the backstop). Fire: the carriage releases, the bands pull it home, the big gear runs on to rest.
-   10 cycles.
-4. `estop` in the middle of each kind of move once: the wiper stops at once and holds.
-
-Pass: all cycles with no fault, no clicking or skipped teeth, the carriage never creeps forward while the motor
-runs backward. If the carriage creeps forward on a backward run: the backstop is in the wrong way round (assembly
-step "Rail bench 2"): estop, fire to empty it, turn the sprag over.
-
-## Stage 5. Springs on, no dart
-
-Fit all three springs (the centre one over the dart path last). Rail pointing at a clear area. The firmware's `require_seated false` for this stage only.
-
-1. Cock and fire once. Look at every part of the launch train after the shot.
-2. Five more shots. Check the stop flexures, the carriage, the rack teeth and the big gear's last tooth each time.
-3. Watch `amps` while cocking: the physics expects about 6.3 A at the cock stop (trip 8 A).
-
-Pass: nothing cracks or loosens over 6 shots, the cock current peaks under 8 A. If it fails: cracks at the stops:
-stop and report. STALL while cocking: the springs are stronger than planned (MEASURE_LIST B2) or something binds.
-Then set `require_seated` true again (or power-cycle) before stage 6.
-
-## Stage 6. Dummy dart WITH the tether, first shots
-
-Never fire without the tether. Make the dummy: a v37 PLA fit-test dart (plates T and U)
-with the covers taped shut, filled with sand or nuts to 255 g. Thread the line round the post in its tail as in the run
-sheet and tie it. Measure the
-drum drag first (MEASURE_LIST G15).
-
-1. Load the dummy (SW_SEATED closed), `cock` (cock and take-up), fire. Walk out only after the approach checklist
-   (build guide section 2).
-2. Film it side-on in slow motion with a tape in view (G5). Measure the range from the ground point under the rail
-   pivot (G6): the physics says about 6.8 m with the 1.5 N drag pad (7.3 m at 1 N).
-3. Check the line paid out with no loops: the line tight at the shot (the fire's take-up at full draw), the drum
-   spinning up with the dart and stopping within about 0.6 m of loose line after the landing (no loops round the drum).
-
-Pass: clean exit, nose first, clean payout, range within 30 percent of the physics.
-
-## Stage 7. Reel and reload with the dummy
-
-| Step | Send | Wait for |
+| Step | Do | Good when |
 |---|---|---|
-| after the shot | `set` line_m to the measured distance | reply |
-| reel in | `reel` until stop, then `stop` when line_m reads about 1.5 | stopped |
-| final approach | `retrieve` (slow, BACKWARD) | `SEATED`: the dummy came over the lip roller, onto the cradle, tail first to the pusher |
-| next shot | `cock`, then fire | `FIRED` |
+| C1 | Dart with its plug OUT (no power), one spring, on the rope, over soft grass. Film from the side. 3 shots | flies nose first, the rope runs out without loops, about 2 m, nothing broken: look at nose, leg, arms, tail cover, rope |
+| C2 | The same with two springs, 3 shots | about 4.4 m, nothing broken. This is the normal shot. The third spring only when you need the distance |
+| C3 | Dart with power, only recording (`arm`, log only), two springs, 2 shots | after the landing it says `LANDED`, the flight log can be loaded. All motors still turn (keys 1, 2, 3 and back). Arms and leg fully folded again |
+| C4 | Dart with power, `arm` with auto, two springs. The base winds gently while the dart drills (`creep`, or by hand 200 to 300 g on the rope) | turns upright by itself, drills in, `ANCHORED`. Try it 5 times and count |
+| C5 | Pull: `tow` 15 N, then 25 N, then your limit from B3. Stand beside the rope, never in line with it | the dart holds, the base stops at the limit |
+| C6 | `RELEASE`, then `retrieve`. Walk beside it the first times and keep it on its belly | drills out, comes home tail first, slides in, `SEATED` |
+| C7 | C4 to C6 in one go, three times | nobody touches anything between the shot and `SEATED` |
 
-Pass: 5 full cycles: the pin catches the line every time, the line lays on the spool without falling off the rear
-flange, the dummy seats, the next shot pays out cleanly. If it fails: `DART_STUCK`: the dummy snagged (clear it by
-hand after the approach checklist). The line falls behind the spool: check the skirt over the front flange.
+C6 has never been tried on a real machine: the last 30 cm into the launcher are the most likely to go wrong. If it gets stuck, `stop`, battery out,
+lay it in by hand and send a film.
 
-## Stage 7b. Bench tow (before the first field tow)
+## D. With the Jetson
 
-Rover chocked, the line end tied to the luggage scale on a post at least 5 m away; everyone beside the line,
-glasses on. Free current and tension calibrated (MEASURE_LIST G9).
+1. First without any machine: `cd jetson && python3 -m grappstar serve --sim`, open http://localhost:8080 and run a whole mission on the screen.
+2. Then base and dart connected, on the ground as in C, from the web page: C4 to C7 again.
 
-1. First pull: `reel` with `max_n` 30, then the real one with `max_n` 40 (the first-tows limit).
-2. Read the scale when the base holds: 35 to 45 N. Feel the cover eye after the pull: warm is fine, soft or marked
-   is not (the line turns 39 deg in the eye inside the reel; outside it runs straight, D51g).
-3. Watch the carriage: it must stay on its stop (the line over the lip roller pushes it back by about 12 to 15 N,
-   the springs hold it with 19.9 N).
+## E. On the rover
 
-Pass: holds at 35 to 45 N, the carriage stays home, the eye is unmarked. To slacken: the worm holds the line;
-`retrieve` and `reel` only wind in, so walk the scale end slowly toward the base, standing beside the line.
+1. The base bolted on, the LiPo strapped down. Wheels blocked. One shot with one spring, plug out: does the rover stay where it is?
+2. Two springs, as C2.
+3. Wheels free, on grass: anchor, `tow` up to your limit. Does the rover roll toward the dart?
+4. The whole mission from the web page.
 
-## Stage 8. The anchor in soil
+**Passed** when the rover pulls itself 1 m toward the dart, the dart lets go, and comes home.
 
-The real dart (v37), built and tested to its run sheet. Moist loam.
+## Write down for every shot
 
-1. Place the dart on the soil by hand, tether tied, line slack. Send `/auto` from the operator page.
-2. When ANCHORED: standing beside the line, pull by hand with the luggage scale up to 50 N or until it moves (G7).
-3. Tow limit: the hand result minus 10 N, never above 40 N for the first field tows (firmware cap 50 N). Rover
-   chocked, everyone beside the line: `reel` with your `max_n`.
-4. `stop`, then release the dart (operator page): drills out, pods up. Then reel in and `retrieve` as stage 7.
-
-Pass: anchors, holds at least 20 N in loam, the base stops at its limit, the dart releases and comes home seated.
-
-## Stage 9. Full mission
-
-From the operator page: preflight, point the rover at the target (the rail is fixed at 34 deg: range is set by the
-rover's distance, about 4 m), confirm the fire prompt (the base cocks, takes up the slack and fires), flight video,
-landing verdict, anchor, tow, release, reel home and seat.
-
-Pass: the whole sequence runs with only the expected confirmations, the dart lands within 2 m of the target,
-anchors, the rover is pulled toward it, the dart releases and is reeled home seated. If it fails: note the step and
-the fault code (`mission.jsonl`), then repeat the stage where that step was first tested.
+| Date | Springs | Distance (m) | Dart ok? | Upright by itself? | `ANCHORED` after (s) | Pull that moved it (N) | What went wrong |
+|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |

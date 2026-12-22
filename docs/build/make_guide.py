@@ -245,13 +245,11 @@ def d_ballistics(args, level):
         a = d.get("at_34", {})
         rb = a.get("range_by_pad", a.get("range_by_peel", {}))
         pad = d.get("pad_n")
-        drag = (f"the {pad:g} N drag pad on the winch drum ({d.get('peel_n', 0.5):g} N of line drag)" if pad is not None
-                else f"the {d.get('peel_n', 0.8):g} N payout drag")
-        return (f"Range today (D51 with the D52 winch drum, from `base/out/d51/physics/d51_physics.json`, rail fixed at "
-                f"{d.get('pitch_deg', 34):g} degrees, measured from the ground point under the rail pivot): about "
+        drag = f"{pad:g} N of brake on the free drum" if pad is not None else f"{d.get('peel_n', 0.8):g} N of line drag"
+        return (f"Range with three springs, worked out from the design (rail at {d.get('pitch_deg', 34):g} degrees, on the rover): about "
                 f"{a.get('range_m', 0):.1f} m with {drag}, leaving the rail at about {a.get('v_muzzle', 0):.1f} m/s"
-                + (f"; about {rb['1.0']:.1f} m with a 1 N pad" if "1.0" in rb else "")
-                + ". These numbers change after the spring, wiper and drum drag measurements; rebuild the guide.")
+                + (f"; about {rb['1.0']:.1f} m with 1 N" if "1.0" in rb else "")
+                + ". Your own springs, motor and drum will change these numbers a little.")
     p = os.path.join(ROOT, "base/out/ballistics.json")
     if not os.path.exists(p):
         return placeholder("base/out/ballistics.json", "physics")

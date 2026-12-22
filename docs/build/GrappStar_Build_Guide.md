@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-23 04:26 Sydney time from commit `483eba5`.
+Built 2026-12-23 04:31 Sydney time from commit `88dd255`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -99,79 +99,55 @@ All the base's guesses: `base/spec/ASSUMPTIONS.md`. All the dart's: the end of `
 
 # 1. What the system is
 
-GrappStar is a rover that can pull itself out of trouble. A launcher on the rover fires a small dart (KEDGE) on a
-Dyneema tether. The dart lands, screws itself into the soil, and the rover winches against it. Then the dart lets go
-and is reeled home.
+GrappStar is a rover that can pull itself out of trouble. A launcher on the rover throws a small dart (KEDGE) on a thin strong rope. The dart lands,
+screws itself into the soil, and the rover winds itself toward it. Then the dart lets go and is wound home.
 
 Three parts:
 
-- **Rover.** Jetson Orin Nano Super on the rover's 3S LiPo. It runs the mission, the operator web page, and the
-  vision (rover camera Razer Kiyo X, and the dart's video through an RC832 receiver and a DIGITNOW USB capture).
-- **Base station, D51 MVP** (on the rover; `base/spec/D51.md`). ONE 12 V wiper motor drives everything and nothing
-  shifts: the motor's direction picks the job.
-  - FORWARD: a one-way bearing (sprag #1) in the drive gear turns the big gear, whose rack draws the spring carriage
-    back 241 mm against three launch springs (two beside the rail, the third on the centreline just over the dart,
-    decision D51i). The firmware stops at the cock stop (COCKED). Running on, the big gear lets go of the rack (the shot)
-    and turns on to its rest.
-  - BACKWARD: sprag #1 freewheels and a second one-way bearing (the backstop in the big gear hub) holds the big gear,
-    so a cocked carriage stays cocked. The winch drum winds the line in.
-  - The WINCH DRUM (decision D52) hangs behind the rail's rear end, its shaft parallel to the motor shaft, so three
-    plain spur gears drive it (30, 76 and 16 teeth). The line leaves the TOP of the drum straight along the rail,
-    through the carriage's pusher hole, to the dart's tail: no pulley, no bend. The drum clutches itself: a collar on
-    a coarse screw on the drum shaft is held back by a light finger, so running BACKWARD screws it into the drum's
-    teeth (the drum winds) and running FORWARD screws it out (the drum is free). The launch sleeve has 36 degrees of
-    play on its shaft, so every forward run frees the drum before the launcher moves. At the shot the line is tight
-    and the free drum spins up with the dart; a light drag pad on its rim stops it after the landing.
-  - The rail is fixed at 34 degrees by the end block (one plate that also carries the launch sleeve's outer end).
-    Range about 6.8 m (physics, below).
-  - Stopped: the self-locking worm of the wiper holds the cock and the tow. There is no de-cock: a cocked launcher
-    is emptied only by firing it with the tether tied on.
-  - Protection: current trips in the firmware and a printed torque limiter (about 7 N m) in the wiper coupler.
-  - Brain: an ESP32-S3 DevKitC on USB from the Jetson, a BTS7960 for the wiper, and three printed contact switches
-    (an M3 screw head touching an M3 nut): SW_HOME (carriage home), SW_SEATED (dart in the carriage) and SW_INDEX (a
-    6-bump cam on the coupler: the wiper angle).
-- **Dart (KEDGE v37).** 42 mm x 160 mm, about 255 g, its own XIAO ESP32S3, 2S 18350 pack, WiFi access point. After
-  landing a leg swings over the nose and rolls it upright, then two drill pods swing down, tips raked back toward the
-  rover, and screw in. The line is tied to the frame at the tail. A nose camera sends analog video at 5.8 GHz.
+- **Rover.** A Jetson Orin Nano on the rover's 3S LiPo. It runs the mission, the web page for the operator and the video (rover camera Razer Kiyo X,
+  the dart's camera through an RC832 receiver and a USB capture stick).
+- **Base** (on the rover; how it works in detail: `base/spec/D51.md`). ONE 12 V wiper motor drives everything, and nothing is shifted: the direction
+  of the motor picks the job.
+  - The motor's gearbox is open. A printed disc sits on its white wheel, a printed cover takes the place of the steel one, and a small gear on the
+    shaft turns the main gear. Two bits of filament in the small gear are the fuse: they break before anything else does.
+  - FORWARD: a gear draws a sled back along a rail, tooth by tooth, against one, two or three long springs. Then a gap without teeth comes round, the
+    sled is free and throws the dart.
+  - BACKWARD: the big gear stands still (a one-way bearing holds it) and a drum behind the rail winds the rope in. The drum couples itself in: a
+    collar on a coarse screw walks into its teeth when the motor turns backward, and out again when it turns forward.
+  - STOPPED: the motor's gearbox holds everything, also without power. There is no way to let a drawn launcher down again: it is emptied by a shot.
+  - The rail stands at 34 degrees, always. A computer board (ESP32-S3), a motor driver (BTS7960) and three printed contact levers (sled at the front,
+    dart in the launcher, bumps of the main gear) do the rest.
+- **Dart (KEDGE v37).** 160 mm long, 42 mm thick, about 255 g, with its own small computer (XIAO ESP32S3), two 18350 cells and its own WiFi. After the
+  landing a leg swings over the nose and turns it upright, then two arms with drills swing down, tips raked back toward the rover like tent pegs, and
+  screw in. The rope is tied round a post in the frame. A camera in the nose sends pictures at 5.8 GHz.
 
-How they talk: the Jetson talks to the base over USB serial (JSON lines, `firmware/base/PROTOCOL.md`) and to the dart
-over WiFi (HTTP at 192.168.4.1, `firmware/dart/API.md`). Video is analog 5.8 GHz into the USB capture.
+How they talk: the Jetson talks to the base over USB (`firmware/base/PROTOCOL.md`) and to the dart over WiFi (`firmware/dart/API.md`).
 
-A mission (D51, D52 winch): `cock` (the carriage is drawn back in 24 steps of about 17 degrees, each followed by a
-short take-up that winds in the slack that step made, so the line is never more than 10 mm loose; READY at the cock
-stop); `arm` and `fire` on your confirmation (the fire draws to full draw, takes up the last slack, then lets go, and
-the big gear resets); the dart flies, lands and
-anchors; `tow` winds the line to the tension limit (40 N default, 50 N cap) and the worm holds it; the dart lets go;
-`retrieve` reels it in and pulls it tail first up the rail into the carriage until SW_SEATED; `cock` again.
+A mission: `cock` draws the springs in 24 small steps and winds in the slack after each; `arm` and `fire` after your confirmation; the dart flies, lands,
+turns upright and drills itself in while the base winds very gently; `tow` winds the rope up to the set pull (40 N, never over 50); the dart unscrews;
+`retrieve` winds it home, tail first into the launcher.
 
-Range today (D51 with the D52 winch drum, from `base/out/d51/physics/d51_physics.json`, rail fixed at 34 degrees, measured from the ground point under the rail pivot): about 6.0 m with the 0.5 N drag pad on the winch drum (0.36 N of line drag), leaving the rail at about 8.2 m/s; about 5.2 m with a 1 N pad. These numbers change after the spring, wiper and drum drag measurements; rebuild the guide.
+Range with three springs, worked out from the design (rail at 34 degrees, on the rover): about 6.0 m with 0.5 N of brake on the free drum, leaving the rail at about 8.2 m/s; about 5.2 m with 1 N. Your own springs, motor and drum will change these numbers a little.
 
-The drag pad's force (section 14) refits it; the full note is in section 12.
+With fewer springs: about 4.4 m with two and 2.0 m with one.
 
 ## Order of work
 
-0. Get the repo onto the Mac (Terminal; if macOS asks to install the command line developer tools for `git`,
-   say Install and run the command again): `cd ~ && GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/HarryHYu/GrappStar.git`
-   (skips the 145 MB photo PDF). `git pull` updates it later.
-1. Measure the wiper motor shaft, mount and housing (section 14, group A), the springs (group B), and the parts in
-   group H. Put the numbers in `base/spec/params.py` and re-run the D51 base pipeline and the physics (section 14,
-   "After you measure"). The base parts that touch the motor depend on them.
-2. Confirm the parts box (section 14, group C). Nothing to buy: the winch drum (D52) is printed, with no bearings.
-3. Print the base fit coupon and the parts of the risk coupon plates that D51 still uses, and test them (section 4,
-   test stage 0). The dart plates (section 4) do not wait for the base coupons or the measurements.
-4. Flash the dart and build it (sections 6 and 8, and the dart run sheet: print it separately).
-5. Set up the Jetson on its own wall supply (section 9, steps 0 to 3 only; its step 4 comes at the end of step 7).
-6. Flash the base ESP32 from the Mac (section 8.1). Battery out is enough: any wiring already on the board can stay.
-7. Wire the base electronics on the bench, wiper motor clamped in a vice (section 7.2, firmware/base/WIRING.md), then
-   bench test them (section 11.1) and do the bench calibration (section 10). At the end: battery out, Jetson still on
-   its wall supply, plug the ESP32 into the Jetson and do Jetson section 9 step 4 (it creates `/dev/grappstar-base`,
-   which every later `base` command uses).
-8. Print the base (section 4, after the coupons pass and the measurements are in) and assemble it (section 5, the
-   D51 build sheet attached at the end of this guide).
-9. Put the base on the rover and wire the rover (section 7.1), then do the first power-on of everything together
-   (7.1, its part 4). Then finish the Jetson setup (section 9, steps 5 to 7: cameras, dart WiFi, rover camera calibration).
-10. Calibrate on the rover (section 10). Commands go to the base from the Jetson from now on.
-11. Run the staged tests from stage 4 on (section 12; stages 0 to 3 were done in steps 3, 7 and 9).
+`docs/build/START_HERE.pdf` is the same thing on two pages, with the files to print first.
+
+0. Get the files onto the Mac (Terminal; if macOS asks to install the command line developer tools for `git`, say Install and run the command again):
+   `cd ~ && GIT_LFS_SKIP_SMUDGE=1 git clone -b dart-v1 https://github.com/HarryHYu/GrappStar.git` (skips the 145 MB photo PDF). `git pull` updates it.
+1. The two fit tests (dart plate 0, base stage 1) and the measuring card (base stage 0). Send the answers and the photos.
+2. Flash both boards on USB, no battery (section 8).
+3. Dart: print, wire and build it by its run sheet (sections 6 and 7), then its bench test (section 11).
+4. Base stages 2 and 3 on the table: the motor with its test arm, then the winch turned by hand (section 5).
+5. The dart in the garden by hand: do the drills bite, how hard can you pull (section 12, part C).
+6. Base stage 4: the launcher turned by hand, dummy dart (section 5).
+7. Base stage 5: everything together, with the motor and the electronics (sections 5, 7 and 11).
+8. Jetson on its own wall supply, then on the rover (section 9).
+9. First shots with the real dart, pulls, and the whole mission (section 12).
+
+Dart and base do not wait for each other before step 9.
 
 # 2. Safety
 
@@ -198,12 +174,12 @@ Read this before any hands-on step.
   before the loop plug goes in. Look the cells over after a hard landing; a dented cell is scrapped.
 - Setting a buck on the live LiPo (dart step 3, base WIRING Part A): use clip leads or insulate every free lead end
   first, so nothing loose can touch.
-- The dart's DRV8833 motor supply (VM) never goes to the rover LiPo. The D51 base has no DRV8833 and no buck.
+- The dart's DRV8833 motor supply (VM) never goes to the rover LiPo.
 - The dart VTX must have its antenna on before it is powered.
 
 ## Mechanical
 
-- The wiper motor is strong (about 15 N m) and self-locking. Hands out of the gears, the winch and the rail
+- The wiper motor is strong and holds by itself when it is off. Hands out of the gears, the winch and the rail
   while the battery is plugged in. The main shaft, the hand crank end and the winch gears turn whenever the motor turns and have no
   guard: keep fingers and loose clothing away, and take the hand crank off before the battery goes in.
 - **Stopping (the same everywhere):** 1. send `estop` or `stop` (both stop the motor).
@@ -214,24 +190,22 @@ Read this before any hands-on step.
 - **A drawn launcher cannot be let down again.** A one-way bearing stops the big gear turning back, so it is emptied only by
   firing it, tether tied on, area clear. Count it as loaded from the moment `cock` is sent, and as able to go off by itself while
   it is being drawn: a wrong setting or a worn part could let go early. So clear the area before `cock`, not before `fire`. If the firmware cannot fire (a fault you cannot clear), unload by hand:
-  battery out (the worm and the backstop hold the spring where it is), safety glasses on, stand to the side, and
-  unhook ONE spring at a time from its anchor pin with a hook tool (a bent coat-hanger wire or a long screwdriver
-  through the hook), never with fingers in the hook. Then the carriage is slack and safe.
+  battery out (the gears hold the springs where they are), red safety bar in, safety glasses on, and shoot it with the hand crank as
+  the last page of the sheet of base stage 5 says. Never take a spring off a drawn launcher.
 - **Before you walk up to the base or the dart** (to measure a range, fetch the dart, or touch anything): `stop`;
   lead #2 out; telemetry shows `phase` `REST` and `H` (SW_HOME) closed in `sw`; the line is slack (no tension); the
   dart reads IDLE on the operator page, or its loop plug is out.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
-  No spring guard in the MVP (decision D51c): nobody within 1 m beside the rail while it is cocked, check all six spring
-  hooks every session, cock only as part of a shot. The spring hooks have little margin at full draw (about 40 N
-  each against the 38.4 N rating of the Century C-243, decision D30): stand beside the base, not behind or in front
-  of the springs.
+  There is no guard over the springs: nobody within 2 m beside the launcher while it is drawn, look at the loops of all springs every
+  session, draw only as part of a shot. The springs are pulled a little over their rated load at full draw (40 N against 38 N): a spring that stays
+  longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled.**
 - **Line under tension:** the motor's gearbox holds the line, also with the power off. During any pull (hand test or tow) stand beside or behind the rover, never in line
   with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart.
   Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow.
 - Chock or brake the rover during every shot and every tow. Strap the LiPo down under a cover on the rover.
 - **Picking up a landed dart:** send dart STOP, check it reads IDLE (an armed dart can start anchoring when moved),
   then pull its loop plug before you touch it.
-- The dart is about 250 g leaving the rail at about 8 m/s: about 8 J, like a hard-thrown cricket ball, with sharp
+- The dart is about 255 g and leaves the rail at about 8 m/s with three springs: about 8 J, like a hard-thrown cricket ball, with sharp
   augers. From the first spring test on: safety glasses on, nobody in front of the rail or within 2 m to either side,
   and the area in front clear for 30 m.
 - Before every shot: look along the rail, call "firing" out loud, keep hands off the rail and carriage.
@@ -239,7 +213,7 @@ Read this before any hands-on step.
   (`cock_deg` null while not at rest) counts as loaded.
 - **Never fire a dart, dummy or real, without the tether tied on.** The tether keeps it nose first; without it the
   dart can tumble or come down tail first.
-- Augers and drills are sharp and turn with force. Hold the dart by the hull, never near a pod or the foot.
+- The drills are sharp and turn with force. Hold the dart by the body, never near an arm or the leg.
 - Soldering: iron on its stand, fan on for fumes, 3 s at most per joint near PLA. Heat gun on low, no lighter near PLA.
 
 # 3. Parts
@@ -292,7 +266,152 @@ keys, tweezers, kitchen scale, luggage scale, tape measure, safety glasses, thin
 ## Base bill of materials (from the model)
 
 
-> NOT IN THE REPO YET: `base/out/d51/BOM.md` (written by cad-infra (assembly pipeline)). Re-run `python3 docs/build/make_guide.py` after it lands and this section fills in.
+*From `base/out/d51/BOM.md`:*
+
+### Bill of materials
+
+#### Printed parts
+
+| part | subsystem | material | qty | mass g each | mass g total | notes |
+|---|---|---|---|---|---|---|
+| drum_coupler | drum | PLA | 1 | 233.1 | 233.1 | Main gear, one print on its big gear: 44T m2.5 from the motor unit, SW_INDEX cam, 30T m2.5 to the winch, hex socket for the main shaft; turns on the motor plate's stub |
+| frame_deck_1 | frame | PLA | 1 | 557.5 | 557.5 | deck, motor side: 7 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts |
+| frame_deck_2 | frame | PLA | 1 | 138.5 | 138.5 | deck, left side: 4 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts |
+| frame_ebay | frame | PLA | 1 | 173.0 | 173.0 | electronics box: places for the ESP32 (USB slot in the rear wall), the motor driver with air slots, the fuse and the small board; two tongues go under the bridges on the deck, one M3 x 8 through the tab on its left into the deck |
+| frame_ebay_esp_clamp | frame | PLA | 1 | 1.6 | 1.6 | bar over the ESP32: one end in the slot, one M3 x 8 at the other |
+| frame_ebay_lid | frame | PLA | 1 | 55.3 | 55.3 | lid of the electronics box: slides in from the left in its two grooves, one M3 x 8 at its left end |
+| launch_rail_front | launch | PLA | 1 | 328.6 | 328.6 | Front rail: the same channel with the two stop ears and the gate the springs hook onto; prints standing on its front end |
+| launch_rail_rear | launch | PLA | 1 | 221.0 | 221.0 | Rear rail: a U channel with the sled's track; prints standing on its rear end, no support |
+| launch_side_l | launch | PLA | 1 | 211.1 | 211.1 | Left side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face |
+| launch_side_r | launch | PLA | 1 | 197.0 | 197.0 | Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face |
+| launch_spacer_big | launch | PLA | 1 | 13.3 | 13.3 | Loose ring between the big gear and the left side plate |
+| launch_spacer_drive | launch | PLA | 1 | 14.7 | 14.7 | Loose ring between the drive gear and the left side plate |
+| launch_sw_home | launch | PLA | 1 | 4.7 | 4.7 | Contact lever felt by the carriage: closed when the carriage is home; the same print as the other one |
+| launch_sw_seated | launch | PLA | 1 | 4.7 | 4.7 | Contact lever felt by the dart's motor pod: closed when the dart sits on the pusher; the same print as the other one |
+| launch_winch_key_l | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
+| launch_winch_key_r | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
+| motor_plate | motor | PLA | 1 | 224.3 | 224.3 | Motor plate with its deck foot, ribs and the main gear's d26 stub, one print on its back face, no support |
+| winch_bracket | winch | PLA | 1 | 165.4 | 165.4 | Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
+| winch_frame | winch | PLA | 1 | 129.6 | 129.6 | Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), stands on a table on its floor; prints standing on its bolting face, no support |
+| winch_idler | winch | PLA | 1 | 158.0 | 158.0 | Big winch gear, 76 teeth, between the main gear and the winch gear |
+| winch_idler_cap | winch | PLA | 1 | 0.9 | 0.9 | Loose ring in front of the big winch gear; a bit of filament through the post keeps both on |
+| winch_sw_index | winch | PLA | 1 | 4.7 | 4.7 | Contact lever felt by the main gear's six bumps: tells the computer how far the shaft has turned; the same print as the two on the launcher |
+| drum_shaft | drum | PPA-CF | 1 | 43.5 | 43.5 | Main shaft: a six sided bar (22 across) with a short round end that sits inside the launch sleeve; prints standing on its thick end with a brim |
+| launch_big_gear | launch | PPA-CF | 1 | 155.7 | 155.7 | Big gear m2.5: 27 of 40 teeth for the rack and a full ring of 40 for the small gear; the one-way bearing sits in its back |
+| launch_carriage | launch | PPA-CF | 1 | 65.0 | 65.0 | Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge |
+| launch_carriage_yoke | launch | PPA-CF | 1 | 77.0 | 77.0 | Yoke: pushes the dart, carries the springs and the dart's half pipe, its lobes hit the bumpers; on the sled with a tongue and 4 x M3 x 8 from below; prints standing on its flat rear face |
+| launch_drive_gear | launch | PPA-CF | 1 | 27.1 | 27.1 | Small drive gear, 26 teeth, with the other one-way bearing |
+| launch_gear_stub | launch | PPA-CF | 1 | 56.0 | 56.0 | Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange |
+| launch_pin_gate_l | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament |
+| launch_pin_gate_r | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament |
+| launch_pin_yoke_l | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the yoke, kept in by 25 mm of 1.75 filament |
+| launch_pin_yoke_r | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the yoke, kept in by 25 mm of 1.75 filament |
+| launch_sleeve | launch | PPA-CF | 1 | 61.4 | 61.4 | Launch sleeve: its hex cup sits loose on the main shaft (36 deg of play on purpose), its key drives the bearing in the drive gear, the hex at the far end takes the hand crank; prints standing on the cup |
+| motor_cover | motor | PPA-CF | 1 | 95.0 | 95.0 | Printed gearbox cover and motor mount: on the gearbox's own ear screws, three inserts on the front for the motor plate, plain bearing d20.5 for the shaft. FOLLOWS THE MOTOR: reprint when it is measured |
+| motor_disc | motor | PPA-CF | 1 | 20.1 | 20.1 | Drive disc on the white wheel: slot for the wheel's crank pin, 4 x M3 x 8 into the nylon, two dogs. FOLLOWS THE MOTOR: reprint when it is measured |
+| motor_pinion | motor | PPA-CF | 1 | 24.3 | 24.3 | Pinion 16T m2.5, prints gear down; held by the filament pins |
+| motor_puck | motor | PPA-CF | 1 | 13.1 | 13.1 | Floating joint: loose between disc and shaft, takes up to 1.5 mm of offset |
+| motor_shaft | motor | PPA-CF | 1 | 30.6 | 30.6 | Shaft d20 with its flange; prints on the flange |
+| winch_bushing | winch | PPA-CF | 1 | 7.6 | 7.6 | Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out |
+| winch_collar | winch | PPA-CF | 1 | 28.7 | 28.7 | Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it |
+| winch_drum | winch | PPA-CF | 1 | 40.8 | 40.8 | Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support |
+| winch_gear | winch | PPA-CF | 1 | 19.5 | 19.5 | Winch gear, 16 teeth, on the shaft's six sided end; a bit of filament through its collar holds it |
+| winch_shaft | winch | PPA-CF | 1 | 70.5 | 70.5 | Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support |
+| launch_bumper_l | launch | TPU | 1 | 23.5 | 23.5 | Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear |
+| launch_bumper_r | launch | TPU | 1 | 23.5 | 23.5 | Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear |
+| winch_finger_collar | winch | TPU | 1 | 2.6 | 2.6 | Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: holds the collar back a little so that it screws along the shaft |
+| winch_finger_drum | winch | TPU | 1 | 2.6 | 2.6 | Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: a light brake on the drum, so the line does not overrun |
+
+#### Printed totals
+
+| material | parts | mass g | filament m (1.75 mm) |
+|---|---|---|---|
+| PLA | 22 | 2841 | 952.5 |
+| PPA-CF | 21 | 846 | 281.3 |
+| TPU | 4 | 52 | 17.9 |
+
+#### Bought parts
+
+##### Bearings
+
+| item | count | used by |
+|---|---|---|
+| CSK20PP 20x47x14 one-way bearing | 2 | launch_sprag, launch_backstop |
+
+##### Fasteners
+
+| item | count | used by |
+|---|---|---|
+| M3 heat-set insert | 15 | motor_plate, launch_side_l, launch_side_r, launch_carriage, winch_frame, winch_bracket |
+| M3x8 screw | 40 | frame_ebay, motor_disc, motor_plate, launch_side_l, launch_side_r, launch_carriage, launch_sw_seated, launch_sw_home, winch_bushing, winch_frame, winch_bracket, winch_sw_index |
+
+##### Other
+
+| item | count | used by |
+|---|---|---|
+| (part of the wiper motor) | 2 | motor_wheel_pin, motor_white_wheel |
+| (the disc's four screws, drawn) | 1 | motor_disc_screws |
+| 1.75 mm PLA filament, pieces 37 long (off any spool) | 1 | motor_shear_pins |
+| 12 V wiper motor (in hand), gearbox open, linkage out | 1 | motor_gearbox |
+| BTS7960 43 A motor driver module (IBT-2) | 1 | frame_pcb_bts7960 |
+| Century C-243 (5/8 x 6-1/2 in x 0.054 in wire) extension spring | 3 | launch_spring_l_hook_a, launch_spring_r_hook_a, launch_spring_m_hook_a |
+| Dyneema braid 1 mm (LINE) | 9 | launch_line_a0, launch_line_a1, launch_line_a2, launch_line_a3, launch_line_a4, launch_line_a5, launch_line_a6, launch_line_a7, launch_line_a8 |
+| Dyneema braid 1 mm, 12 m (LINE) | 1 | winch_line_pack |
+| ESP32-S3 board | 1 | frame_pcb_esp32 |
+| inline fuse holder with a 20 A fuse | 1 | frame_fuse_20a |
+| KEDGE v37 dart (made separately) | 1 | launch_dart |
+| launch_line_p (bought, no bought_ref) | 1 | launch_line_p |
+| launch_spring_l_0 (bought, no bought_ref) | 1 | launch_spring_l_0 |
+| launch_spring_l_1 (bought, no bought_ref) | 1 | launch_spring_l_1 |
+| launch_spring_l_2 (bought, no bought_ref) | 1 | launch_spring_l_2 |
+| launch_spring_l_3 (bought, no bought_ref) | 1 | launch_spring_l_3 |
+| launch_spring_l_4 (bought, no bought_ref) | 1 | launch_spring_l_4 |
+| launch_spring_l_hook_c (bought, no bought_ref) | 1 | launch_spring_l_hook_c |
+| launch_spring_m_0 (bought, no bought_ref) | 1 | launch_spring_m_0 |
+| launch_spring_m_1 (bought, no bought_ref) | 1 | launch_spring_m_1 |
+| launch_spring_m_2 (bought, no bought_ref) | 1 | launch_spring_m_2 |
+| launch_spring_m_3 (bought, no bought_ref) | 1 | launch_spring_m_3 |
+| launch_spring_m_4 (bought, no bought_ref) | 1 | launch_spring_m_4 |
+| launch_spring_m_hook_c (bought, no bought_ref) | 1 | launch_spring_m_hook_c |
+| launch_spring_r_0 (bought, no bought_ref) | 1 | launch_spring_r_0 |
+| launch_spring_r_1 (bought, no bought_ref) | 1 | launch_spring_r_1 |
+| launch_spring_r_2 (bought, no bought_ref) | 1 | launch_spring_r_2 |
+| launch_spring_r_3 (bought, no bought_ref) | 1 | launch_spring_r_3 |
+| launch_spring_r_4 (bought, no bought_ref) | 1 | launch_spring_r_4 |
+| launch_spring_r_hook_c (bought, no bought_ref) | 1 | launch_spring_r_hook_c |
+| NVIDIA Jetson Orin Nano developer kit (in hand) | 1 | base_jetson |
+| perfboard 55 x 31 (dividers, pull-downs, 3V3 and GND) | 1 | frame_perfboard |
+
+Parts that are not printed and have no bought_ref: launch_spring_l_hook_c, launch_spring_l_0, launch_spring_l_1, launch_spring_l_2, launch_spring_l_3, launch_spring_l_4, launch_spring_r_hook_c, launch_spring_r_0, launch_spring_r_1, launch_spring_r_2, launch_spring_r_3, launch_spring_r_4, launch_spring_m_hook_c, launch_spring_m_0, launch_spring_m_1, launch_spring_m_2, launch_spring_m_3, launch_spring_m_4, launch_line_p.
+
+
+#### Screws, inserts and the other things
+
+Only one kind of screw: M3 x 8. Brass inserts M3 x 4 x 5. 40 screws and 16 inserts in all (the base may use 30 of the 40 inserts).
+
+| stage | place | screws | inserts | the screw goes into |
+|---|---|---|---|---|
+| 2 | motor plate onto the printed gearbox cover | 3 | 3 | insert in the cover |
+| 2 | drive disc onto the white wheel | 4 |  | the white nylon wheel |
+| 3 | bearing plate on the winch frame | 1 |  | plastic |
+| 4 | yoke onto the sled | 4 | 4 | insert in the yoke |
+| 4 | side plates onto the rail | 6 |  | plastic |
+| 4 | launcher's feet, front | 2 | 2 | insert in the deck |
+| 5 | two contact levers on the rail (3 each: foot, moving contact, fixed contact) | 6 |  | plastic |
+| 4 | winch frame onto the rail's rear end | 2 | 2 | insert in the rail |
+| 5 | motor plate's foot | 2 | 2 | insert in the deck |
+| 5 | gear stand | 2 | 2 | insert in the deck |
+| 5 | third contact lever, on the gear stand | 3 |  | plastic |
+| 5 | electronics box: tab on the deck 1, lid 1, bar over the ESP32 1, motor driver 2 | 5 |  | plastic |
+| 1 | screw block of the fit test (its screws are used again) |  | 1 | |
+
+| other things | count | where |
+|---|---|---|
+| Pull springs of about 245 mm (Century C-243 or the like) | 1 to 3 | between the front rail and the yoke; the machine works with 1, 2 or 3 |
+| One-way bearing, 20 mm hole, 47 mm outside | 2 | one in the drive gear, one in the big gear |
+| Car wiper motor with its white wheel and its steel pin | 1 | behind the motor plate, printed cover instead of the steel one |
+| Filament 1.75 mm, plain PLA | about 0.5 m | keepers of pins and rings; two 30 mm bits are the fuse of the drive |
+| Cable ties | 2 | fuse holder in the box, strap of the Jetson |
 
 
 # 4. Printing
@@ -714,487 +833,162 @@ material). It holds every part already in print orientation, the plates as 3MF, 
 
 ### Print sheet
 
-Generated 2026-11-06 03:45. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times are rough estimates: walls and infill per material from the settings below, volume at a typical print rate plus 5 s per 0.2 mm layer, the layer time counted once per plate.
-
-#### Warnings
-
-- frame_deck_ext: print bbox 246.5 x 208.0 fits the bed but not inside the 5 mm margin; printed alone, centred on its own plate
-- launch_guard_l_a: print bbox 250.0 x 49.0 fits the bed but not inside the 5 mm margin; printed alone, centred on its own plate
-- launch_guard_r_a: print bbox 250.0 x 49.0 fits the bed but not inside the 5 mm margin; printed alone, centred on its own plate
+Generated 2026-12-22 17:26. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are the ones of the test stages in base/stages: print them in the order of the stage sheets (1 to 5). Time and weight of a plate come from the slicer. The parts table lists the finished machine: volume, and mass at 100 % infill; its times are rough estimates for one part alone.
 
 #### Parts
 
 | part | material | qty | print bbox mm | volume cm3 | mass g (each) | time h (each, alone) | overhang mm2 | supports |
 |---|---|---|---|---|---|---|---|---|
-| frame_deck_ext | PLA | 1 | 246.5 x 208.0 x 8.0 | 405.4 | 340.5 | 8.53 | 0 | no |
-| frame_deck_3 | PLA | 1 | 228.9 x 211.3 x 8.0 | 358.7 | 302.3 | 7.58 | 0 | no |
-| frame_deck_1 | PLA | 1 | 219.9 x 211.3 x 8.0 | 344.8 | 290.3 | 7.28 | 0 | no |
-| frame_deck_4 | PLA | 1 | 228.9 x 169.3 x 8.0 | 295.6 | 249.9 | 6.28 | 0 | no |
-| reel_wall | PLA | 1 | 201.3 x 82.0 x 213.0 | 294.2 | 291.1 | 8.72 | 1757 | yes, tree supports from the plate (1757 mm2 over 45 deg) |
-| frame_deck_2 | PLA | 1 | 219.9 x 169.3 x 8.0 | 284.8 | 241.0 | 6.06 | 0 | no |
-| frame_camera_mount | PLA | 1 | 58.0 x 72.0 x 236.4 | 236.8 | 166.5 | 5.79 | 672 | yes, tree supports from the plate (672 mm2 over 45 deg) |
-| frame_cheek_r | PLA | 1 | 215.0 x 220.0 x 30.0 | 234.7 | 197.7 | 5.13 | 5118 | yes, tree supports from the plate (5118 mm2 over 45 deg) |
-| launch_aim_housing | PLA | 1 | 176.5 x 59.0 x 183.0 | 212.8 | 185.4 | 5.89 | 761 | yes, tree supports from the plate (761 mm2 over 45 deg) |
-| launch_rail_mid | PLA | 1 | 92.5 x 68.0 x 170.0 | 201.1 | 178.6 | 5.63 | 2315 | yes, tree supports from the plate (2315 mm2 over 45 deg) |
-| drum_drum_a | PLA | 1 | 97.1 x 97.1 x 75.0 | 195.6 | 146.5 | 4.17 | 732 | yes, tree supports from the plate (732 mm2 over 45 deg) |
-| frame_motor_leg | PLA | 1 | 49.0 x 69.0 x 187.0 | 159.9 | 117.3 | 4.22 | 222 | yes, tree supports from the plate (222 mm2 over 45 deg) |
-| launch_rail_rear | PLA | 1 | 180.9 x 68.0 x 76.1 | 150.0 | 135.9 | 3.91 | 4407 | yes, tree supports from the plate (4407 mm2 over 45 deg) |
-| launch_rail_front | PLA | 1 | 131.5 x 128.0 x 48.5 | 146.5 | 137.7 | 3.76 | 7890 | yes, tree supports from the plate (7890 mm2 over 45 deg) |
-| frame_ebay | PLA | 1 | 124.0 x 124.0 x 58.0 | 141.3 | 175.3 | 4.77 | 879 | yes, tree supports from the plate (879 mm2 over 45 deg) |
-| reel_cheek_i | PLA | 1 | 63.5 x 225.5 x 22.0 | 115.9 | 102.1 | 2.70 | 13980 | yes, tree supports from the plate (13980 mm2 over 45 deg) |
-| reel_cheek_o | PLA | 1 | 63.5 x 225.5 x 22.0 | 115.9 | 102.1 | 2.70 | 375 | yes, tree supports from the plate (375 mm2 over 45 deg) |
-| drum_drum_b | PLA | 1 | 60.0 x 60.0 x 58.4 | 109.1 | 79.0 | 2.37 | 1818 | yes, tree supports from the plate (1818 mm2 over 45 deg) |
-| launch_stop_spring_l | PLA | 1 | 154.9 x 51.5 x 14.0 | 65.8 | 81.6 | 2.13 | 57 | no |
-| launch_stop_spring_r | PLA | 1 | 154.9 x 51.5 x 14.0 | 65.8 | 81.6 | 2.13 | 57 | no |
-| reel_t_bracket | PLA | 1 | 48.0 x 195.5 x 20.0 | 58.6 | 58.3 | 1.59 | 27 | no |
-| frame_ebay_lid | PLA | 1 | 124.0 x 124.0 x 7.0 | 57.6 | 71.4 | 1.83 | 80 | no |
-| launch_guard_l_a | PLA | 1 | 250.0 x 49.0 x 40.0 | 52.4 | 65.0 | 1.90 | 93 | no |
-| launch_guard_r_a | PLA | 1 | 250.0 x 49.0 x 40.0 | 52.4 | 65.0 | 1.90 | 93 | no |
-| launch_carriage | PLA | 1 | 205.2 x 240.2 x 43.0 | 48.0 | 59.6 | 1.78 | 6453 | yes, tree supports from the plate (6453 mm2 over 45 deg) |
-| drum_bracket_a | PLA | 1 | 104.9 x 117.0 x 6.7 | 37.5 | 37.7 | 0.99 | 32 | no |
-| frame_guard_front | PLA | 1 | 155.0 x 104.0 x 16.4 | 37.1 | 46.0 | 1.26 | 40 | no |
-| reel_spool | PLA | 1 | 62.0 x 62.0 x 38.0 | 36.1 | 36.1 | 1.16 | 4580 | yes, tree supports from the plate (4580 mm2 over 45 deg) |
-| frame_can_stay | PLA | 1 | 55.0 x 55.0 x 71.0 | 31.0 | 28.4 | 1.20 | 906 | yes, tree supports from the plate (906 mm2 over 45 deg) |
-| reel_p1_leg | PLA | 1 | 26.0 x 36.0 x 125.0 | 30.2 | 30.8 | 1.64 | 43 | no |
-| launch_stop_frame_l | PLA | 1 | 174.6 x 53.0 x 55.1 | 26.3 | 32.7 | 1.20 | 541 | yes, tree supports from the plate (541 mm2 over 45 deg) |
-| launch_stop_frame_r | PLA | 1 | 174.6 x 53.0 x 55.1 | 26.3 | 32.7 | 1.20 | 541 | yes, tree supports from the plate (541 mm2 over 45 deg) |
-| drum_bracket_b | PLA | 1 | 79.0 x 117.0 x 6.0 | 22.0 | 23.4 | 0.62 | 32 | no |
-| reel_p2_leg | PLA | 1 | 26.0 x 26.0 x 125.0 | 21.7 | 22.8 | 1.44 | 43 | no |
-| frame_guard_hood | PLA | 1 | 122.0 x 60.0 x 14.4 | 21.1 | 26.2 | 0.75 | 84 | no |
-| drum_fork | PLA | 1 | 87.1 x 94.1 x 83.0 | 21.0 | 25.9 | 1.22 | 1302 | yes, tree supports from the plate (1302 mm2 over 45 deg) |
-| launch_carriage_yoke | PLA | 1 | 43.3 x 126.6 x 28.0 | 18.9 | 23.5 | 0.78 | 1406 | yes, tree supports from the plate (1406 mm2 over 45 deg) |
-| reel_sw_bracket | PLA | 1 | 39.5 x 63.0 x 57.9 | 18.6 | 20.6 | 0.92 | 334 | yes, tree supports from the plate (334 mm2 over 45 deg) |
-| frame_rc832_holder | PLA | 1 | 97.0 x 21.6 x 40.0 | 18.4 | 22.8 | 0.84 | 0 | no |
-| drum_switch_block | PLA | 1 | 26.0 x 51.0 x 24.0 | 18.1 | 16.6 | 0.58 | 216 | yes, tree supports from the plate (216 mm2 over 45 deg) |
-| launch_guard_r_b2 | PLA | 1 | 145.3 x 32.5 x 40.0 | 17.6 | 21.8 | 0.82 | 56 | no |
-| sensors_sw_rail_low_bracket | PLA | 1 | 31.0 x 48.0 x 74.0 | 16.1 | 17.8 | 0.96 | 65 | no |
-| launch_guard_l_b2 | PLA | 1 | 145.3 x 32.5 x 40.0 | 14.4 | 17.9 | 0.72 | 33 | no |
-| drum_bracket_idler2 | PLA | 1 | 50.1 x 141.0 x 6.0 | 13.9 | 16.2 | 0.44 | 32 | no |
-| sensors_as5600_carrier | PLA | 1 | 34.0 x 67.5 x 11.0 | 12.4 | 12.7 | 0.39 | 90 | no |
-| drum_bracket_idler | PLA | 1 | 52.0 x 71.1 x 7.0 | 11.8 | 12.5 | 0.36 | 32 | no |
-| reel_post_t | PLA | 1 | 26.0 x 14.0 x 119.8 | 11.0 | 12.8 | 1.15 | 43 | no |
-| reel_cup | PLA | 1 | 48.0 x 53.4 x 18.0 | 10.2 | 12.7 | 0.44 | 1210 | yes, tree supports from the plate (1210 mm2 over 45 deg) |
-| drum_n20_cradle | PLA | 1 | 32.0 x 53.5 x 19.0 | 9.6 | 11.9 | 0.43 | 108 | yes, tree supports from the plate (108 mm2 over 45 deg) |
-| sensors_sw_gap | PLA | 1 | 63.5 x 43.3 x 11.5 | 8.0 | 9.9 | 0.33 | 64 | no |
-| drum_index_block | PLA | 1 | 14.0 x 68.0 x 8.0 | 7.3 | 8.1 | 0.26 | 61 | no |
-| sensors_sw_rail_low | PLA | 1 | 48.0 x 35.0 x 11.5 | 5.9 | 7.3 | 0.26 | 22 | no |
-| reel_sw_base | PLA | 1 | 46.0 x 35.0 x 11.6 | 5.7 | 7.0 | 0.26 | 22 | no |
-| reel_tab_c | PLA | 1 | 16.0 x 26.0 x 34.5 | 5.4 | 6.6 | 0.40 | 58 | no |
-| drum_dog_post | PLA | 1 | 36.8 x 71.0 x 41.7 | 4.8 | 6.0 | 0.44 | 476 | yes, tree supports from the plate (476 mm2 over 45 deg) |
-| reel_tab_k | PLA | 1 | 16.0 x 20.0 x 36.5 | 4.6 | 5.6 | 0.39 | 36 | no |
-| launch_aim_cap | PLA | 1 | 45.5 x 14.0 x 19.4 | 4.2 | 5.2 | 0.27 | 0 | no |
-| launch_guard_l_c | PLA | 1 | 32.0 x 54.5 x 26.0 | 3.8 | 4.8 | 0.30 | 3 | no |
-| launch_guard_r_c | PLA | 1 | 32.0 x 54.5 x 26.0 | 3.8 | 4.8 | 0.30 | 3 | no |
-| launch_guard_l_b1 | PLA | 1 | 11.7 x 49.0 x 40.0 | 3.6 | 4.5 | 0.39 | 22 | no |
-| launch_guard_r_b1 | PLA | 1 | 11.7 x 49.0 x 40.0 | 3.6 | 4.5 | 0.39 | 22 | no |
-| frame_cable_anchor_1 | PLA | 1 | 16.0 x 24.0 x 10.0 | 3.2 | 4.0 | 0.17 | 141 | yes, tree supports from the plate (141 mm2 over 45 deg) |
-| frame_cable_anchor_2 | PLA | 1 | 24.0 x 16.0 x 10.0 | 3.2 | 4.0 | 0.17 | 141 | yes, tree supports from the plate (141 mm2 over 45 deg) |
-| drum_hand_lever | PLA | 1 | 46.0 x 24.0 x 6.5 | 3.2 | 4.0 | 0.14 | 0 | no |
-| reel_spacer_1 | PLA | 1 | 10.0 x 10.0 x 33.5 | 2.3 | 2.9 | 0.30 | 0 | no |
-| reel_spacer_2 | PLA | 1 | 10.0 x 10.0 x 33.5 | 2.3 | 2.9 | 0.30 | 0 | no |
-| reel_spacer_3 | PLA | 1 | 10.0 x 10.0 x 33.5 | 2.3 | 2.9 | 0.30 | 0 | no |
-| drum_n20_strap | PLA | 1 | 17.9 x 53.5 x 3.0 | 2.2 | 2.7 | 0.09 | 0 | no |
-| drum_magnet_cap | PLA | 1 | 20.0 x 20.0 x 6.5 | 1.5 | 1.9 | 0.09 | 40 | no |
-| reel_t | PLA | 1 | 26.0 x 26.0 x 5.0 | 1.3 | 1.7 | 0.08 | 0 | no |
-| frame_ebay_esp_clamp | PLA | 1 | 43.4 x 8.0 x 4.0 | 1.3 | 1.6 | 0.07 | 0 | no |
-| sensors_sw_gap_lever | PLA | 1 | 40.0 x 9.0 x 8.0 | 1.1 | 1.4 | 0.09 | 32 | no |
-| sensors_sw_rail_low_lever | PLA | 1 | 44.0 x 5.0 x 8.0 | 1.1 | 1.3 | 0.09 | 32 | no |
-| reel_sw_lever | PLA | 1 | 42.0 x 5.0 x 8.0 | 1.0 | 1.3 | 0.09 | 32 | no |
-| reel_bar_cap_1 | PLA | 1 | 10.0 x 20.0 x 4.6 | 0.8 | 1.0 | 0.06 | 0 | no |
-| reel_bar_cap_2 | PLA | 1 | 10.0 x 20.0 x 4.6 | 0.8 | 1.0 | 0.06 | 0 | no |
-| reel_sleeve_clip | PLA | 1 | 26.9 x 24.9 x 3.1 | 0.8 | 1.0 | 0.05 | 0 | no |
-| reel_c_clip | PLA | 1 | 26.9 x 24.9 x 3.1 | 0.8 | 1.0 | 0.05 | 0 | no |
-| drum_sw_lever_0 | PLA | 1 | 13.7 x 47.5 x 6.0 | 0.8 | 1.0 | 0.07 | 97 | no |
-| drum_sw_lever_1 | PLA | 1 | 13.7 x 47.5 x 6.0 | 0.8 | 1.0 | 0.07 | 97 | no |
-| drum_sw_lever_2 | PLA | 1 | 13.7 x 47.5 x 6.0 | 0.8 | 1.0 | 0.07 | 97 | no |
-| sensors_as5600_strip_top | PLA | 1 | 25.4 x 11.8 x 3.1 | 0.8 | 1.0 | 0.05 | 0 | no |
-| sensors_as5600_strip_bot | PLA | 1 | 25.4 x 11.8 x 3.1 | 0.8 | 1.0 | 0.05 | 0 | no |
-| drum_index_lever | PLA | 1 | 12.9 x 47.5 x 6.0 | 0.7 | 0.9 | 0.06 | 94 | no |
-| launch_sw_seated | PLA | 1 | 41.5 x 8.4 x 6.0 | 0.7 | 0.8 | 0.06 | 24 | no |
-| launch_sw_home | PLA | 1 | 41.5 x 8.4 x 6.0 | 0.7 | 0.8 | 0.06 | 24 | no |
-| launch_muzzle_roller | PLA | 1 | 14.0 x 14.0 x 5.0 | 0.4 | 0.5 | 0.05 | 64 | no |
-| launch_pulley_top | PLA | 1 | 14.0 x 14.0 x 5.0 | 0.4 | 0.5 | 0.05 | 64 | no |
-| reel_cs_clip | PLA | 1 | 21.6 x 19.9 x 2.5 | 0.4 | 0.5 | 0.03 | 0 | no |
-| launch_gear_washer | PLA | 1 | 18.0 x 18.0 x 2.3 | 0.4 | 0.5 | 0.03 | 0 | no |
-| launch_aim_drag_pad | PLA | 1 | 8.8 x 24.5 x 4.0 | 0.3 | 0.4 | 0.04 | 0 | no |
-| launch_gear_clip | PLA | 1 | 17.3 x 18.0 x 1.4 | 0.2 | 0.3 | 0.02 | 0 | no |
-| reel_cup_clip | PLA | 1 | 14.0 x 13.7 x 2.0 | 0.2 | 0.3 | 0.02 | 0 | no |
-| launch_rail_splice_l | PLA | 1 | 22.0 x 5.0 x 3.0 | 0.2 | 0.3 | 0.03 | 0 | no |
-| launch_rail_splice_r | PLA | 1 | 22.0 x 5.0 x 3.0 | 0.2 | 0.3 | 0.03 | 0 | no |
-| launch_drive_washer | PLA | 1 | 32.0 x 32.0 x 0.7 | 0.2 | 0.2 | 0.01 | 0 | no |
-| drum_shear_pin | PLA | 6 | 12.1 x 5.0 x 4.1 | 0.1 | 0.2 | 0.03 | 0 | no |
-| reel_k_clip | PLA | 1 | 13.5 x 12.5 x 1.5 | 0.1 | 0.1 | 0.01 | 0 | no |
-| reel_k_clip2 | PLA | 1 | 13.5 x 12.5 x 1.5 | 0.1 | 0.1 | 0.01 | 0 | no |
-| reel_kc_clip | PLA | 1 | 13.5 x 12.5 x 1.5 | 0.1 | 0.1 | 0.01 | 0 | no |
-| launch_aim_drag_shim | PLA | 1 | 8.6 x 7.0 x 4.0 | 0.1 | 0.1 | 0.03 | 0 | no |
-| launch_pulley_top_washer_l | PLA | 1 | 8.8 x 8.8 x 1.5 | 0.1 | 0.1 | 0.01 | 0 | no |
-| launch_pulley_top_washer_r | PLA | 1 | 8.8 x 8.8 x 1.5 | 0.1 | 0.1 | 0.01 | 0 | no |
-| launch_aim_idler_clip | PLA | 1 | 10.8 x 10.0 x 1.4 | 0.1 | 0.1 | 0.01 | 0 | no |
-| launch_aim_crankpin_clip | PLA | 1 | 10.8 x 10.0 x 1.4 | 0.1 | 0.1 | 0.01 | 0 | no |
-| launch_aim_lugpin_clip | PLA | 1 | 10.8 x 10.0 x 1.4 | 0.1 | 0.1 | 0.01 | 0 | no |
-| reel_s_clip | PLA | 1 | 10.8 x 10.0 x 1.4 | 0.1 | 0.1 | 0.01 | 0 | no |
-| launch_seat_clip | PLA | 1 | 5.6 x 5.6 x 2.4 | 0.1 | 0.1 | 0.02 | 0 | no |
-| launch_muzzle_washer_l | PLA | 1 | 6.2 x 6.2 x 0.9 | 0.0 | 0.0 | 0.01 | 0 | no |
-| launch_muzzle_washer_r | PLA | 1 | 6.2 x 6.2 x 0.9 | 0.0 | 0.0 | 0.01 | 0 | no |
-| frame_motor_adapter | PPA-CF | 1 | 194.0 x 194.0 x 16.0 | 277.9 | 299.3 | 13.41 | 6735 | yes, tree supports from the plate (6735 mm2 over 45 deg) |
-| launch_big_gear | PPA-CF | 1 | 105.0 x 105.0 x 27.3 | 184.2 | 177.6 | 8.09 | 639 | yes, tree supports from the plate (639 mm2 over 45 deg) |
-| reel_p1 | PPA-CF | 1 | 161.0 x 185.0 x 14.0 | 89.5 | 111.9 | 5.07 | 0 | no |
-| drum_gear_reel | PPA-CF | 1 | 104.0 x 103.9 x 19.0 | 87.9 | 95.9 | 4.39 | 0 | no |
-| drum_coupler | PPA-CF | 1 | 78.0 x 77.9 x 61.5 | 79.6 | 89.3 | 4.40 | 1998 | yes, tree supports from the plate (1998 mm2 over 45 deg) |
-| reel_icr | PPA-CF | 1 | 120.0 x 119.9 x 14.0 | 73.9 | 89.2 | 4.06 | 8349 | yes, tree supports from the plate (8349 mm2 over 45 deg) |
-| reel_p2 | PPA-CF | 1 | 154.8 x 148.3 x 6.0 | 68.8 | 86.0 | 3.87 | 0 | no |
-| reel_ic | PPA-CF | 1 | 85.9 x 86.0 x 12.0 | 62.1 | 67.6 | 3.09 | 0 | no |
-| reel_ikr | PPA-CF | 1 | 117.0 x 117.0 x 5.0 | 50.5 | 63.1 | 2.84 | 0 | no |
-| drum_shaft | PPA-CF | 1 | 170.3 x 25.4 x 22.0 | 42.7 | 45.2 | 2.16 | 922 | yes, tree supports from the plate (922 mm2 over 45 deg) |
-| reel_drum | PPA-CF | 1 | 46.0 x 46.0 x 43.0 | 41.0 | 44.5 | 2.27 | 251 | yes, tree supports from the plate (251 mm2 over 45 deg) |
-| launch_sleeve | PPA-CF | 1 | 64.0 x 64.0 x 85.0 | 39.4 | 49.3 | 2.78 | 2907 | yes, tree supports from the plate (2907 mm2 over 45 deg) |
-| drum_collar | PPA-CF | 1 | 60.0 x 60.0 x 26.0 | 38.5 | 44.0 | 2.14 | 2694 | yes, tree supports from the plate (2694 mm2 over 45 deg) |
-| launch_aim_crank | PPA-CF | 1 | 62.3 x 59.6 x 38.0 | 28.9 | 35.3 | 1.83 | 985 | yes, tree supports from the plate (985 mm2 over 45 deg) |
-| launch_drive_gear | PPA-CF | 1 | 70.0 x 69.7 x 28.8 | 23.9 | 29.9 | 1.53 | 2457 | yes, tree supports from the plate (2457 mm2 over 45 deg) |
-| drum_idler_gear | PPA-CF | 1 | 66.0 x 65.9 x 9.3 | 22.0 | 27.5 | 1.29 | 0 | no |
-| launch_aim_output | PPA-CF | 1 | 48.0 x 47.8 x 59.5 | 21.8 | 26.2 | 1.58 | 0 | no |
-| reel_bus | PPA-CF | 1 | 72.0 x 71.9 x 9.5 | 21.0 | 26.3 | 1.23 | 0 | no |
-| reel_lane_c | PPA-CF | 1 | 12.0 x 12.0 x 161.2 | 18.0 | 21.5 | 2.08 | 33 | no |
-| launch_aim_worm | PPA-CF | 1 | 28.0 x 28.0 x 54.5 | 17.1 | 21.3 | 1.33 | 2779 | yes, tree supports from the plate (2779 mm2 over 45 deg) |
-| reel_c | PPA-CF | 1 | 28.0 x 28.0 x 65.4 | 15.8 | 19.8 | 1.33 | 391 | yes, tree supports from the plate (391 mm2 over 45 deg) |
-| reel_gc | PPA-CF | 1 | 48.0 x 47.9 x 12.0 | 15.5 | 19.4 | 0.95 | 0 | no |
-| drum_dogring_launch | PPA-CF | 1 | 62.0 x 62.0 x 10.5 | 15.2 | 19.0 | 0.92 | 123 | yes, tree supports from the plate (123 mm2 over 45 deg) |
-| launch_aim_sun | PPA-CF | 1 | 48.0 x 47.8 x 12.0 | 14.6 | 18.3 | 0.89 | 0 | no |
-| launch_aim_lug | PPA-CF | 1 | 30.0 x 58.0 x 27.8 | 13.6 | 16.9 | 0.95 | 995 | yes, tree supports from the plate (995 mm2 over 45 deg) |
-| reel_ti | PPA-CF | 1 | 54.0 x 53.9 x 6.0 | 11.8 | 14.7 | 0.70 | 0 | no |
-| drum_coupler_hub | PPA-CF | 1 | 26.0 x 26.0 x 32.5 | 11.7 | 14.6 | 0.88 | 37 | no |
-| reel_lane_k | PPA-CF | 1 | 8.0 x 8.0 x 233.5 | 11.6 | 14.5 | 2.27 | 18 | no |
-| launch_aim_conrod | PPA-CF | 1 | 173.0 x 17.0 x 6.0 | 11.3 | 14.2 | 0.67 | 0 | no |
-| reel_s | PPA-CF | 1 | 62.0 x 62.0 x 48.3 | 11.3 | 14.1 | 0.96 | 11 | no |
-| reel_hub | PPA-CF | 1 | 45.0 x 45.0 x 16.9 | 10.5 | 13.1 | 0.70 | 778 | yes, tree supports from the plate (778 mm2 over 45 deg) |
-| drum_axle | PPA-CF | 1 | 141.0 x 10.0 x 9.0 | 10.5 | 13.1 | 0.64 | 0 | no |
-| drum_rail | PPA-CF | 1 | 141.0 x 10.0 x 9.0 | 10.5 | 13.1 | 0.64 | 0 | no |
-| reel_icr_axle | PPA-CF | 1 | 26.0 x 26.0 x 33.1 | 10.4 | 11.9 | 0.76 | 355 | yes, tree supports from the plate (355 mm2 over 45 deg) |
-| reel_lane_t | PPA-CF | 1 | 8.0 x 8.0 x 202.6 | 10.1 | 12.6 | 1.97 | 4 | no |
-| reel_ik1 | PPA-CF | 1 | 54.0 x 53.9 x 5.0 | 9.8 | 12.3 | 0.58 | 0 | no |
-| reel_gk | PPA-CF | 1 | 38.9 x 38.9 x 23.3 | 9.5 | 11.9 | 0.69 | 668 | yes, tree supports from the plate (668 mm2 over 45 deg) |
-| reel_gi | PPA-CF | 1 | 48.0 x 47.8 x 6.0 | 9.1 | 11.3 | 0.55 | 0 | no |
-| reel_ga | PPA-CF | 1 | 44.0 x 44.0 x 8.0 | 8.9 | 11.2 | 0.55 | 0 | no |
-| reel_cs | PPA-CF | 1 | 16.0 x 16.0 x 42.5 | 8.2 | 9.3 | 0.71 | 10 | no |
-| reel_gt2 | PPA-CF | 1 | 44.9 x 44.9 x 6.0 | 7.9 | 9.8 | 0.48 | 0 | no |
-| reel_ss | PPA-CF | 1 | 8.0 x 8.0 x 157.1 | 7.7 | 9.6 | 1.52 | 4 | no |
-| reel_kc | PPA-CF | 1 | 10.0 x 10.0 x 103.2 | 7.7 | 9.6 | 1.14 | 36 | no |
-| reel_gk2 | PPA-CF | 1 | 48.0 x 47.9 x 5.0 | 7.6 | 9.5 | 0.46 | 0 | no |
-| reel_ik2 | PPA-CF | 1 | 48.0 x 47.8 x 5.0 | 7.6 | 9.4 | 0.45 | 0 | no |
-| reel_gk1 | PPA-CF | 1 | 48.0 x 47.8 x 5.0 | 7.4 | 9.3 | 0.45 | 0 | no |
-| reel_gc2 | PPA-CF | 1 | 43.8 x 43.8 x 8.0 | 7.4 | 9.2 | 0.47 | 0 | no |
-| launch_aim_bevel30 | PPA-CF | 1 | 52.6 x 52.4 x 9.7 | 7.0 | 8.8 | 0.46 | 590 | yes, tree supports from the plate (590 mm2 over 45 deg) |
-| reel_sleeve | PPA-CF | 1 | 34.0 x 34.0 x 23.7 | 6.7 | 8.4 | 0.54 | 87 | no |
-| reel_bcx | PPA-CF | 1 | 44.0 x 44.0 x 7.7 | 6.4 | 8.0 | 0.41 | 337 | yes, tree supports from the plate (337 mm2 over 45 deg) |
-| reel_bar | PPA-CF | 1 | 153.5 x 18.6 x 15.8 | 6.3 | 7.9 | 0.46 | 0 | no |
-| drum_idler | PPA-CF | 1 | 22.0 x 21.7 x 46.0 | 6.0 | 7.6 | 0.66 | 331 | yes, tree supports from the plate (331 mm2 over 45 deg) |
-| reel_bc | PPA-CF | 1 | 44.0 x 44.0 x 8.2 | 6.0 | 7.5 | 0.39 | 337 | yes, tree supports from the plate (337 mm2 over 45 deg) |
-| launch_aim_idler | PPA-CF | 1 | 30.0 x 29.7 x 12.0 | 6.0 | 7.5 | 0.42 | 0 | no |
-| launch_aim_arm | PPA-CF | 1 | 63.6 x 41.0 x 19.3 | 5.3 | 6.6 | 0.43 | 14 | no |
-| reel_rocker | PPA-CF | 1 | 29.0 x 91.7 x 6.0 | 4.9 | 6.1 | 0.31 | 27 | no |
-| reel_hub_flange | PPA-CF | 1 | 62.0 x 62.0 x 1.9 | 4.8 | 6.0 | 0.28 | 71 | no |
-| reel_k | PPA-CF | 1 | 10.0 x 10.0 x 58.7 | 4.4 | 5.5 | 0.65 | 40 | no |
-| reel_swing_arm | PPA-CF | 1 | 84.1 x 38.0 x 8.6 | 4.4 | 5.5 | 0.30 | 0 | no |
-| launch_gear_pin | PPA-CF | 1 | 53.0 x 16.0 x 12.5 | 4.3 | 5.4 | 0.33 | 68 | no |
-| reel_gr | PPA-CF | 1 | 33.0 x 33.0 x 6.4 | 3.7 | 4.7 | 0.25 | 0 | no |
-| reel_ga2 | PPA-CF | 1 | 33.0 x 33.0 x 5.0 | 3.2 | 4.0 | 0.21 | 0 | no |
-| reel_gkc | PPA-CF | 1 | 33.0 x 33.0 x 5.0 | 3.1 | 3.8 | 0.20 | 0 | no |
-| reel_bk2 | PPA-CF | 1 | 30.0 x 29.7 x 7.5 | 2.7 | 3.3 | 0.20 | 166 | yes, tree supports from the plate (166 mm2 over 45 deg) |
-| reel_bkx | PPA-CF | 1 | 30.0 x 29.7 x 7.0 | 2.5 | 3.1 | 0.19 | 166 | yes, tree supports from the plate (166 mm2 over 45 deg) |
-| reel_gt3 | PPA-CF | 1 | 27.0 x 27.0 x 6.0 | 2.3 | 2.9 | 0.17 | 0 | no |
-| reel_gs | PPA-CF | 1 | 27.0 x 27.0 x 6.0 | 2.3 | 2.9 | 0.17 | 0 | no |
-| reel_t2 | PPA-CF | 1 | 8.0 x 8.0 x 39.0 | 1.9 | 2.4 | 0.38 | 18 | no |
-| reel_crank | PPA-CF | 1 | 21.1 x 28.0 x 12.4 | 1.7 | 2.1 | 0.18 | 0 | no |
-| reel_ic_axle | PPA-CF | 1 | 12.0 x 12.0 x 30.8 | 1.6 | 2.0 | 0.30 | 0 | no |
-| reel_k2 | PPA-CF | 1 | 8.0 x 8.0 x 33.2 | 1.6 | 2.0 | 0.32 | 18 | no |
-| reel_bt2 | PPA-CF | 1 | 22.0 x 22.0 x 6.8 | 1.2 | 1.5 | 0.11 | 81 | no |
-| reel_btx | PPA-CF | 1 | 22.0 x 22.0 x 6.3 | 1.1 | 1.4 | 0.10 | 81 | no |
-| reel_bt3x | PPA-CF | 1 | 22.0 x 22.0 x 6.3 | 1.1 | 1.4 | 0.10 | 81 | no |
-| reel_bt3 | PPA-CF | 1 | 22.0 x 22.0 x 5.8 | 1.0 | 1.3 | 0.10 | 81 | no |
-| reel_ik1_axle | PPA-CF | 1 | 12.0 x 12.0 x 17.8 | 1.0 | 1.2 | 0.18 | 63 | no |
-| reel_ik2_axle | PPA-CF | 1 | 12.0 x 12.0 x 17.8 | 1.0 | 1.2 | 0.18 | 63 | no |
-| reel_t3 | PPA-CF | 1 | 8.0 x 8.0 x 20.5 | 1.0 | 1.2 | 0.20 | 0 | no |
-| launch_yoke_peg_l | PPA-CF | 1 | 20.0 x 8.0 x 7.4 | 1.0 | 1.2 | 0.11 | 0 | no |
-| launch_yoke_peg_r | PPA-CF | 1 | 20.0 x 8.0 x 7.4 | 1.0 | 1.2 | 0.11 | 0 | no |
-| reel_ti_axle | PPA-CF | 1 | 12.0 x 12.0 x 14.8 | 0.8 | 1.0 | 0.15 | 63 | no |
-| launch_seat_plunger | PPA-CF | 1 | 29.5 x 15.0 x 19.6 | 0.8 | 1.0 | 0.18 | 0 | no |
-| drum_reel_washer | PPA-CF | 1 | 35.1 x 35.1 x 1.4 | 0.8 | 0.9 | 0.05 | 0 | no |
-| reel_ikr_axle | PPA-CF | 1 | 12.0 x 12.0 x 7.8 | 0.5 | 0.6 | 0.08 | 63 | no |
-| drum_n20_pinion | PPA-CF | 1 | 9.8 x 9.5 x 8.0 | 0.4 | 0.5 | 0.08 | 0 | no |
-| launch_seat_pushrod | PPA-CF | 1 | 16.0 x 4.8 x 3.6 | 0.1 | 0.2 | 0.03 | 0 | no |
-| reel_crank_washer | PPA-CF | 1 | 12.0 x 12.0 x 1.2 | 0.1 | 0.2 | 0.02 | 0 | no |
+| frame_deck_1 | PLA | 1 | 238.8 x 226.8 x 30.0 | 449.6 | 557.5 | 14.08 | 523 | no (short bridges only, sliced and looked at) |
+| launch_rail_front | PLA | 1 | 56.0 x 150.0 x 224.3 | 265.0 | 328.6 | 9.74 | 883 | no (short bridges only, sliced and looked at) |
+| drum_coupler | PLA | 1 | 115.0 x 115.0 x 60.0 | 187.9 | 233.1 | 6.22 | 1987 | no (short bridges only, sliced and looked at) |
+| motor_plate | PLA | 1 | 138.0 x 189.0 x 45.0 | 180.9 | 224.3 | 5.90 | 94 | no |
+| launch_rail_rear | PLA | 1 | 45.1 x 100.0 x 212.8 | 178.2 | 221.0 | 6.98 | 800 | no (short bridges only, sliced and looked at) |
+| launch_side_l | PLA | 1 | 240.1 x 238.7 x 22.0 | 170.2 | 211.1 | 5.41 | 61 | no |
+| launch_side_r | PLA | 1 | 238.7 x 240.1 x 22.0 | 158.9 | 197.0 | 5.06 | 61 | no |
+| frame_ebay | PLA | 1 | 135.0 x 129.5 x 58.0 | 139.6 | 173.0 | 4.71 | 1795 | no (short bridges only, sliced and looked at) |
+| winch_bracket | PLA | 1 | 230.9 x 163.5 x 42.8 | 133.4 | 165.4 | 4.41 | 116 | no (short bridges only, sliced and looked at) |
+| winch_idler | PLA | 1 | 195.0 x 195.0 x 12.0 | 127.4 | 158.0 | 4.02 | 0 | no |
+| frame_deck_2 | PLA | 1 | 238.8 x 59.9 x 30.0 | 111.7 | 138.5 | 3.66 | 456 | no (short bridges only, sliced and looked at) |
+| winch_frame | PLA | 1 | 138.7 x 124.9 x 82.0 | 104.5 | 129.6 | 3.80 | 1310 | no (short bridges only, sliced and looked at) |
+| frame_ebay_lid | PLA | 1 | 119.3 x 120.6 x 3.6 | 44.6 | 55.3 | 1.40 | 0 | no |
+| launch_spacer_drive | PLA | 1 | 44.0 x 44.0 x 11.2 | 11.9 | 14.7 | 0.44 | 0 | no |
+| launch_spacer_big | PLA | 1 | 44.0 x 44.0 x 9.0 | 10.7 | 13.3 | 0.39 | 0 | no |
+| launch_sw_seated | PLA | 1 | 59.0 x 37.8 x 8.0 | 3.8 | 4.7 | 0.17 | 74 | no |
+| launch_sw_home | PLA | 1 | 59.0 x 37.8 x 8.0 | 3.8 | 4.7 | 0.17 | 74 | no |
+| winch_sw_index | PLA | 1 | 59.0 x 37.8 x 8.0 | 3.8 | 4.7 | 0.17 | 74 | no |
+| launch_winch_key_r | PLA | 1 | 13.0 x 13.0 x 9.0 | 1.5 | 1.9 | 0.11 | 0 | no |
+| launch_winch_key_l | PLA | 1 | 13.0 x 13.0 x 9.0 | 1.5 | 1.9 | 0.11 | 0 | no |
+| frame_ebay_esp_clamp | PLA | 1 | 42.0 x 8.0 x 4.0 | 1.3 | 1.6 | 0.07 | 0 | no |
+| winch_idler_cap | PLA | 1 | 28.0 x 28.0 x 2.5 | 0.7 | 0.9 | 0.04 | 0 | no |
+| launch_big_gear | PPA-CF | 1 | 105.0 x 105.0 x 27.5 | 124.6 | 155.7 | 7.11 | 1 | no |
+| motor_cover | PPA-CF | 1 | 85.5 x 80.3 x 25.1 | 76.0 | 95.0 | 4.40 | 180 | no (short bridges only, sliced and looked at) |
+| launch_carriage_yoke | PPA-CF | 1 | 53.0 x 150.0 x 140.0 | 61.6 | 77.0 | 4.39 | 225 | no (short bridges only, sliced and looked at) |
+| winch_shaft | PPA-CF | 1 | 34.0 x 34.0 x 137.5 | 56.4 | 70.5 | 4.09 | 48 | no |
+| launch_carriage | PPA-CF | 1 | 197.0 x 194.8 x 43.0 | 52.0 | 65.0 | 3.19 | 2717 | no (short bridges only, sliced and looked at) |
+| launch_sleeve | PPA-CF | 1 | 48.0 x 48.0 x 106.5 | 49.1 | 61.4 | 3.47 | 2 | no |
+| launch_gear_stub | PPA-CF | 1 | 60.0 x 60.0 x 84.0 | 44.8 | 56.0 | 3.07 | 34 | no |
+| drum_shaft | PPA-CF | 1 | 25.4 x 22.0 x 96.9 | 34.8 | 43.5 | 2.60 | 0 | no |
+| winch_drum | PPA-CF | 1 | 62.9 x 62.9 x 30.5 | 32.6 | 40.8 | 2.02 | 19 | no |
+| motor_shaft | PPA-CF | 1 | 46.8 x 48.0 x 54.8 | 24.5 | 30.6 | 1.74 | 103 | no (short bridges only, sliced and looked at) |
+| winch_collar | PPA-CF | 1 | 46.0 x 46.0 x 23.0 | 22.9 | 28.7 | 1.43 | 0 | no |
+| launch_drive_gear | PPA-CF | 1 | 70.0 x 69.7 x 16.5 | 21.7 | 27.1 | 1.32 | 0 | no |
+| motor_pinion | PPA-CF | 1 | 45.0 x 45.0 x 28.0 | 19.5 | 24.3 | 1.28 | 68 | no |
+| motor_disc | PPA-CF | 1 | 48.0 x 48.0 x 14.8 | 16.1 | 20.1 | 1.00 | 0 | no |
+| winch_gear | PPA-CF | 1 | 45.0 x 45.0 x 21.0 | 15.6 | 19.5 | 1.01 | 16 | no |
+| motor_puck | PPA-CF | 1 | 48.0 x 46.8 x 11.6 | 10.5 | 13.1 | 0.66 | 0 | no |
+| winch_bushing | PPA-CF | 1 | 48.0 x 48.0 x 9.0 | 6.1 | 7.6 | 0.40 | 0 | no |
+| launch_pin_yoke_l | PPA-CF | 1 | 14.0 x 39.4 x 7.3 | 2.0 | 2.5 | 0.16 | 8 | no |
+| launch_pin_gate_l | PPA-CF | 1 | 14.0 x 39.4 x 7.3 | 2.0 | 2.5 | 0.16 | 8 | no |
+| launch_pin_yoke_r | PPA-CF | 1 | 14.0 x 39.4 x 7.3 | 2.0 | 2.5 | 0.16 | 8 | no |
+| launch_pin_gate_r | PPA-CF | 1 | 14.0 x 39.4 x 7.3 | 2.0 | 2.5 | 0.16 | 8 | no |
+| launch_bumper_l | TPU | 1 | 60.0 x 28.0 x 23.0 | 19.4 | 23.5 | 2.32 | 102 | no (short bridges only, sliced and looked at) |
+| launch_bumper_r | TPU | 1 | 60.0 x 28.0 x 23.0 | 19.4 | 23.5 | 2.32 | 102 | no (short bridges only, sliced and looked at) |
+| winch_finger_collar | TPU | 1 | 21.5 x 35.5 x 9.0 | 2.2 | 2.6 | 0.30 | 74 | no |
+| winch_finger_drum | TPU | 1 | 21.5 x 35.5 x 9.0 | 2.2 | 2.6 | 0.30 | 74 | no |
 
-- **frame_deck_ext**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 8 x M3 rover holes (it is its own drill template)
-- **frame_deck_3**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 7 x M3 rover holes (it is its own drill template)
-- **frame_deck_1**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 9 x M3 rover holes (it is its own drill template)
-- **frame_deck_4**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 11 x M3 rover holes (it is its own drill template)
-- **reel_wall**: Rotated: the part's +y axis points up. Reel wall: foot, take-off bosses (C, K2, T2, idlers), rocker ears, stop pins, brake guides and crank boss. Print on its foot
-- **frame_deck_2**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 8 x M3 rover holes (it is its own drill template)
-- **frame_camera_mount**: As modelled, bottom face on the bed. Kiyo X mount: its own clip grips the 16 mm edge plate (or a 1/4-20 screw), 4 x M3 x 10 into the deck
-- **frame_cheek_r**: Rotated: the part's -y axis points up. motor plate (y -10..0, front face = the spec's y 0): window for the puck adapter, 8 rim holes (M3 x 12 from the front into the puck lip), bridge to the motor leg (2 x M3 x 12), can stay and hood inserts; carved round the other subsystems
-- **launch_aim_housing**: As modelled, bottom face on the bed. Aim housing on the deck (4 x M3 x 10 from the top through its counterbored foot flanges into the deck inserts): sleeve end bushing, countershaft bushings, worm saddles, M8 wheel bolt (head on the outer boss, nut in the inner face hex pocket), engaged and swung-out swing arm stop posts
-- **launch_rail_mid**: Rotated: the part's -x axis points up. Rail mid piece: shoe track, cheeks on the sleeve, big gear pin bosses, lever seats, SW_GAP bracket pilots
-- **drum_drum_a**: As modelled, bottom face on the bed. Drum A: N20 gear 120T m0.8, brake cam, wrap segment gear + locking arc, hex spigot
-- **frame_motor_leg**: As modelled, bottom face on the bed. motor support leg (prints upright): 4 x M3 x 10 into the deck, 2 x M3 x 12 along y into the bridge behind the motor plate
-- **launch_rail_rear**: As modelled, bottom face on the bed. Rail rear piece: shoe track, walls, tether fork and two pulleys behind the rear end
-- **launch_rail_front**: As modelled, bottom face on the bed. Rail front piece: shoe track end, spring anchor posts with straps, muzzle tie
-- **frame_ebay**: As modelled, bottom face on the bed. electronics bay: ESP32-S3 cradle (USB slot), BTS7960 on standoffs with vents, DRV8833, MP1584, HX711 pockets, fuse cradle, wire exits with tie anchors
-- **reel_cheek_i**: Rotated: the part's +y axis points up. Inboard cheek: spool shaft 608, P2 bolts to its front edge. Print flat
-- **reel_cheek_o**: Rotated: the part's +y axis points up. Outboard cheek: spool shaft 608, P2 bolts to its front edge. Print flat
-- **drum_drum_b**: As modelled, bottom face on the bed. Drum B: shift groove barrel, Gray code bands A B C, hand lever hex boss
-- **launch_stop_spring_l**: Rotated: the part's -z axis points up. Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall
-- **launch_stop_spring_r**: Rotated: the part's -z axis points up. Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall
-- **reel_t_bracket**: Rotated: the part's +y axis points up. T bracket: bushings for T3 and the spool shaft behind the 45T pair. Print flat
-- **frame_ebay_lid**: Rotated: the part's -z axis points up. bay lid: grille over the BTS7960, 4 x M3 into the corner bosses
-- **launch_guard_l_a**: Rotated: the part's -y axis points up. Spring guard left rear (end wall, top cover) (D33): 2 mm side plate outside both spring pairs, 4 wall brackets (M3x12 self tap into the rail wall); fit by moving it inward
-- **launch_guard_r_a**: Rotated: the part's +y axis points up. Spring guard right rear (end wall, top cover) (D33): 2 mm side plate outside both spring pairs, 4 wall brackets (M3x12 self tap into the rail wall); fit by moving it inward
-- **launch_carriage**: Rotated: the part's +y axis points up. Carriage: rack, shoes, dart cradle, pusher with tether hole, spring arms and pegs, SW feet
-- **drum_bracket_a**: As modelled, bottom face on the bed. Drum bracket A: axle, shift rail, N20 ear, 2 x M3 to the deck
-- **frame_guard_front**: Rotated: the part's -x axis points up. front gear guard between the drum gears and the bay, M3 x 10 into the deck
-- **reel_spool**: Rotated: the part's -z axis points up. Free storage spool: 20 m of 1 mm Dyneema on a dia 40 core, d62 flanges, keyed on the spool shaft
-- **frame_can_stay**: Rotated: the part's -y axis points up. can stay: post on the motor plate (2 x M3 x 12 into plate inserts), cable tie or hose clamp round the can through the cradle slots; reprint with the adapter
-- **reel_p1_leg**: As modelled, bottom face on the bed. P1 leg: from the deck up to P1; lane T runs through its bushing. Print on its side
-- **launch_stop_frame_l**: Rotated: the part's -y axis points up. Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs
-- **launch_stop_frame_r**: Rotated: the part's +y axis points up. Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs
-- **drum_bracket_b**: As modelled, bottom face on the bed. Drum bracket B: axle, shift rail, 2 x M3 to the deck
-- **reel_p2_leg**: As modelled, bottom face on the bed. P2 leg: from the deck up to P2; lane T runs through its bushing. Print on its side
-- **frame_guard_hood**: Rotated: the part's -z axis points up. gear hood over the reel and bus gears, M3 x 10 through its lugs into the motor plate
-- **drum_fork**: As modelled, bottom face on the bed. Compliant shift fork: thin yoke is the spring (about 1.5 N/mm), follower pin in groove 1, contact tab
-- **launch_carriage_yoke**: As modelled, bottom face on the bed. Bolted yoke: both spring arms (hit the stop, d8.1 holes for the 8 mm steel rod spring pegs, D5 holes at y +-56 empty), cross bar, keys, SW_SEATED block, rigid SW_HOME foot. Prints on the peg boss bottoms and key plates (w 62)
-- **reel_sw_bracket**: As modelled, bottom face on the bed. SW_ARM bracket: screwed to the wall below the gears. Print flat
-- **frame_rc832_holder**: As modelled, bottom face on the bed. RC832 holder: receiver stands antenna-end up in the slot, leads out low, 2 x M3 x 10
-- **drum_switch_block**: As modelled, bottom face on the bed. Code switch block: 3 lever feet, 3 M3 nut contacts (SW_DRUM_A, B, C)
-- **launch_guard_r_b2**: Rotated: the part's +y axis points up. Spring guard right mid under the stop spring (D33): 2 mm side plate outside both spring pairs, 2 wall brackets (M3x12 self tap into the rail wall) and a foot on the front plate (M3x10 self tap down); fit by moving it inward
-- **sensors_sw_rail_low_bracket**: As modelled, bottom face on the bed. SW_RAIL_LOW bracket on the aim housing foot extension: an M3x10 into the extension and its own deck screw, an M3x16 from the top through the counterbored foot and the extension into a deck insert
-- **launch_guard_l_b2**: Rotated: the part's -y axis points up. Spring guard left mid under the stop spring (D33): 2 mm side plate outside both spring pairs, 1 wall bracket (M3x12 self tap into the rail wall) and a foot on the front plate (M3x10 self tap down); fit by moving it inward
-- **drum_bracket_idler2**: As modelled, bottom face on the bed. Wrap idler second journal post (motor end), 2 x M3 to the deck
-- **sensors_as5600_carrier**: Rotated: the part's -y axis points up. AS5600 carrier: plate with 4 pegs through the board holes, column screwed to the aim housing spine
-- **drum_bracket_idler**: As modelled, bottom face on the bed. Wrap idler journal post, 2 x M3 to the deck
-- **reel_post_t**: As modelled, bottom face on the bed. Lane T front post on the deck extension. Print on its foot
-- **reel_cup**: As modelled, bottom face on the bed. Wrap cup (you v7, ring hole turned axial): ring at the bottom at home, the line passes straight through it. Print open end down
-- **drum_n20_cradle**: As modelled, bottom face on the bed. N20 cradle on the bracket A ear: pivot + swing screw (hand fallback), SW_N20 contact
-- **sensors_sw_gap**: As modelled, bottom face on the bed. SW_GAP printed contact base (cad.lib.switch, coupon 2 geometry): with its arm screwed to the right rail cheek outer face below the big gear, closed by the big gear cam bump (gear in its gap)
-- **drum_index_block**: As modelled, bottom face on the bed. SW_INDEX block: 2 x M3 x 12 through the idler post 2 strut, M3 nut contact
-- **sensors_sw_rail_low**: As modelled, bottom face on the bed. SW_RAIL_LOW printed contact base (cad.lib.switch, coupon 2 geometry): on its bracket on the aim housing foot, closed by the crank cam at the LOW dead point
-- **reel_sw_base**: As modelled, bottom face on the bed. SW_ARM contact base (printed switch, M3 head on M3 nut)
-- **reel_tab_c**: Rotated: the part's -y axis points up. Lane C bushing tab: screwed to the wall front. Print on its flange
-- **drum_dog_post**: Rotated: the part's -z axis points up. Dog contact post on the shift rail: SW_DOG_R and SW_DOG_L screws (collar fully engaged)
-- **reel_tab_k**: Rotated: the part's -y axis points up. Lane K bushing tab: screwed to the wall front. Print on its flange
-- **launch_aim_cap**: Rotated: the part's -z axis points up. Worm shaft saddle cap, 4 x M3x30 through the legs into 13 deep pilots in the saddles
-- **launch_guard_l_c**: Rotated: the part's -y axis points up. Spring guard left front (top cover) (D33): 2 mm side plate outside both spring pairs, 2 bosses on the front plate edge (M3x12 self tap along y); fit by moving it inward
-- **launch_guard_r_c**: Rotated: the part's +y axis points up. Spring guard right front (top cover) (D33): 2 mm side plate outside both spring pairs, 2 bosses on the front plate edge (M3x12 self tap along y); fit by moving it inward
-- **launch_guard_l_b1**: Rotated: the part's -y axis points up. Spring guard left mid front of the stop frame (D33): 2 mm side plate outside both spring pairs, 1 wall bracket (M3x12 self tap into the rail wall); fit by moving it inward
-- **launch_guard_r_b1**: Rotated: the part's +y axis points up. Spring guard right mid front of the stop frame (D33): 2 mm side plate outside both spring pairs, 1 wall bracket (M3x12 self tap into the rail wall); fit by moving it inward
-- **frame_cable_anchor_1**: As modelled, bottom face on the bed. cable-tie anchor (strain relief), 1 x M3 x 12 into the deck
-- **frame_cable_anchor_2**: As modelled, bottom face on the bed. cable-tie anchor (strain relief), 1 x M3 x 12 into the deck
-- **drum_hand_lever**: As modelled, bottom face on the bed. Hand lever on the drum hex boss (fallback: swing the N20 out first)
-- **reel_spacer_1**: Rotated: the part's -x axis points up. Spacer tube between P1 and P2 (M3 through)
-- **reel_spacer_2**: Rotated: the part's -x axis points up. Spacer tube between P1 and P2 (M3 through)
-- **reel_spacer_3**: Rotated: the part's -x axis points up. Spacer tube between P1 and P2 (M3 through)
-- **drum_n20_strap**: As modelled, bottom face on the bed. End plate closing the N20 cradle, 2 x M3 x 8
-- **drum_magnet_cap**: Rotated: the part's -z axis points up. AS5600 magnet cap on the spigot end (6 x 2.5 diametric or edge-on disc), M3 x 6 onto the flat
-- **reel_t**: As modelled, bottom face on the bed. Thrust ring: the rocker pushes it onto the rear 608 inner race
-- **frame_ebay_esp_clamp**: As modelled, bottom face on the bed. ESP32 hold-down over the module end, 2 x M3 x 8 into the cradle posts
-- **sensors_sw_gap_lever**: Rotated: the part's +y axis points up. SW_GAP lever, t 1.4 mm, print on its side so layers run along the beam
-- **sensors_sw_rail_low_lever**: Rotated: the part's +y axis points up. SW_RAIL_LOW lever, t 1.4 mm, print on its side so layers run along the beam
-- **reel_sw_lever**: Rotated: the part's +y axis points up. SW_ARM lever: rides the cup gear's raised track (contact closed) and drops into its home notch (open). Print on its side
-- **reel_bar_cap_1**: Rotated: the part's -y axis points up. Bar guide cap: closes the U guide over the bar. Print flat
-- **reel_bar_cap_2**: Rotated: the part's -y axis points up. Bar guide cap: closes the U guide over the bar. Print flat
-- **reel_sleeve_clip**: As modelled, bottom face on the bed. C-clip on the sleeve behind the bus gear hub
-- **reel_c_clip**: As modelled, bottom face on the bed. C-clip behind G_c
-- **drum_sw_lever_0**: As modelled, bottom face on the bed. Code switch lever A: flexure, round nub, M3 x 6 contact screw
-- **drum_sw_lever_1**: As modelled, bottom face on the bed. Code switch lever B: flexure, round nub, M3 x 6 contact screw
-- **drum_sw_lever_2**: As modelled, bottom face on the bed. Code switch lever C: flexure, round nub, M3 x 6 contact screw
-- **sensors_as5600_strip_top**: Rotated: the part's +y axis points up. AS5600 clamp strip on the board edge over the pegs, M3 from the strip front into a nut in the carrier back
-- **sensors_as5600_strip_bot**: Rotated: the part's +y axis points up. AS5600 clamp strip on the board edge over the pegs, M3 from the strip front into a nut in the carrier back
-- **drum_index_lever**: As modelled, bottom face on the bed. SW_INDEX lever on the 6-bump coupler cam (D12 fallback encoder)
-- **launch_sw_seated**: Rotated: the part's +y axis points up. SW_SEATED printed flex lever on the left rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %)
-- **launch_sw_home**: Rotated: the part's +y axis points up. SW_HOME printed flex lever on the right rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %)
-- **launch_muzzle_roller**: As modelled, bottom face on the bed. Lip roller at the carriage front: the tether bends down over it in tow and retrieval (groove r 6 for the 1 mm line), 693ZZ inside
-- **launch_pulley_top**: As modelled, bottom face on the bed. Rail-rear tether pulley (D50, the line runs under it), groove r 6, 693ZZ inside
-- **reel_cs_clip**: As modelled, bottom face on the bed. C-clip behind the C gear
-- **launch_gear_washer**: As modelled, bottom face on the bed. Spacer washer: big gear hub to the left cheek
-- **launch_aim_drag_pad**: As modelled, bottom face on the bed. Flexure drag pad: cantilever finger t 2, tip bump 0.45 into the sleeve d20 (strain 0.43 %, about 2.3 N), root block pushed axially into the arm hub pocket
-- **launch_gear_clip**: As modelled, bottom face on the bed. C clip on the big gear pin groove
-- **reel_cup_clip**: As modelled, bottom face on the bed. your v7 C-clip on the cup shaft neck in front of the cup
-- **launch_rail_splice_l**: As modelled, bottom face on the bed. Top splice strap over the front rail joint (4 x M3 x 10 self tap)
-- **launch_rail_splice_r**: As modelled, bottom face on the bed. Top splice strap over the front rail joint (4 x M3 x 10 self tap)
-- **launch_drive_washer**: As modelled, bottom face on the bed. Spacer washer: drive gear hub to the left cheek
-- **drum_shear_pin**: Rotated: the part's -z axis points up. Torque limiter shear pin d4 (about 5 N m), prints lying; print 6, 5 are spares
-- **reel_k_clip**: As modelled, bottom face on the bed. C-clip holding the cup gear on the cup shaft
-- **reel_k_clip2**: As modelled, bottom face on the bed. C-clip in front of the riser gear
-- **reel_kc_clip**: As modelled, bottom face on the bed. C-clip behind P2
-- **launch_aim_drag_shim**: As modelled, bottom face on the bed. Preload shim behind the drag pad root block (nominal; print up to 0.25 thicker for more drag, strain stays under 0.7 %)
-- **launch_pulley_top_washer_l**: Rotated: the part's -z axis points up. Printed top-hat thrust washer between fork plate and 693ZZ inner race
-- **launch_pulley_top_washer_r**: Rotated: the part's -z axis points up. Printed top-hat thrust washer between fork plate and 693ZZ inner race
-- **launch_aim_idler_clip**: As modelled, bottom face on the bed. Printed C clip on the arm pin, holds the idler
-- **launch_aim_crankpin_clip**: As modelled, bottom face on the bed. Printed C clip on the crank pin, inboard of the conrod
-- **launch_aim_lugpin_clip**: As modelled, bottom face on the bed. Printed C clip on the lug pin, outboard of the conrod
-- **reel_s_clip**: As modelled, bottom face on the bed. C-clip holding the reel gear
-- **launch_seat_clip**: Rotated: the part's -z axis points up. Head cap on the plunger pin (rests on the yoke block)
-- **launch_muzzle_washer_l**: Rotated: the part's -z axis points up. Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot
-- **launch_muzzle_washer_r**: Rotated: the part's -z axis points up. Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot
-- **frame_motor_adapter**: Rotated: the part's -z axis points up. puck adapter: slotted M6 holes (+-4 mm) for the motor bosses, rear lip with 8 M3 inserts for the rim screws; reprint when the motor is measured
-- **launch_big_gear**: Rotated: the part's -z axis points up. Big gear m2.5: sector layer 27 of 40 teeth (rack, v10 release teeth) + full 40T layer (drive), SW_GAP cam bump, on the rail pin
-- **reel_p1**: Rotated: the part's -x axis points up. Reel unit front plate P1 with the sprag #2 seat and the capstan bushing. Print front face down
-- **drum_gear_reel**: As modelled, bottom face on the bed. REEL output gear m2 50T face 12 (D20), free on its sleeve, dog face toward the collar
-- **drum_coupler**: As modelled, bottom face on the bed. Coupler: 5 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring
-- **reel_icr**: Rotated: the part's -z axis points up. I_c m2 z58: idler from lane C to the capstan, sprag #2 pressed in its hub
-- **reel_p2**: Rotated: the part's -x axis points up. Reel unit rear plate P2: cup shaft and lane K journals, I_k axle. Print flat
-- **reel_ic**: As modelled, bottom face on the bed. REEL idler m2 z41: from the REEL gear to the C gear
-- **reel_ikr**: As modelled, bottom face on the bed. I_k m1.5 z76: idler from lane K to the cup shaft
-- **drum_shaft**: Rotated: the part's +y axis points up. Main shaft: hex 22 AF, d12 spigot into the launch sleeve; prints on a hex flat (support under the spigot)
-- **reel_drum**: As modelled, bottom face on the bed. Capstan drum dia 40 x 40 (you v7), keyed on the tube. Print flange down
-- **launch_sleeve**: Rotated: the part's -z axis points up. Launch sleeve d20: dog ring flange, integral key ribs (sprag #1, splitter sun), journals
-- **drum_collar**: As modelled, bottom face on the bed. Dog collar: hex bore, 4 back-cut roofed dogs each face, fork groove (bridges over the lower dogs)
-- **launch_aim_crank**: As modelled, bottom face on the bed. Worm wheel m2 z20 face 16 = crank gear, crank arm r30 and d8 crank pin in one part, two 608 inside
-- **launch_drive_gear**: As modelled, bottom face on the bed. Drive gear m2.5 26T, sprag #1 inside on an integral key rib
-- **drum_idler_gear**: As modelled, bottom face on the bed. Wrap idler output gear 42T m1.5 (D bore) to the cad-reel cup ring 24T: 7 cup turns
-- **launch_aim_output**: As modelled, bottom face on the bed. Splitter output m1.5 z30 face 12 with its d8 countershaft (D flat)
-- **reel_bus**: Rotated: the part's -z axis points up. Bus gear m1.5 z46 (free on the sleeve): driven by the drum's bus gear, drives the swing idler. Print face down
-- **reel_lane_c**: As modelled, bottom face on the bed. Lane C (PPA-CF d12): the capstan drive along the deck to the reel unit. Print standing
-- **launch_aim_worm**: As modelled, bottom face on the bed. Worm m2 pd24 single start (lead angle 4.8 deg, self-locking) + d8 shaft + bevel z15
-- **reel_c**: As modelled, bottom face on the bed. Capstan tube C: key rib in the sprag and the drum, D flat for G_c. Print standing
-- **reel_gc**: As modelled, bottom face on the bed. C gear m2 z22: driven by the REEL gear (50T) through the 41T idler
-- **drum_dogring_launch**: Rotated: the part's -z axis points up. LAUNCH dog ring: 3 slots for the launch sleeve lugs, 3 x M3 from the sleeve side
-- **launch_aim_sun**: As modelled, bottom face on the bed. Splitter sun m1.5 z30 face 12, keyed on the launch sleeve
-- **launch_aim_lug**: Rotated: the part's +y axis points up. Lug bracket (PPA-CF), 2 x M3 into the rail wall, d8 lug pin at (u 115.2, w 0)
-- **reel_ti**: As modelled, bottom face on the bed. Take-up idler m1.5 z34
-- **drum_coupler_hub**: As modelled, bottom face on the bed. Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole
-- **reel_lane_k**: As modelled, bottom face on the bed. Lane K (PPA-CF d8): the cup drive along the deck to the reel unit. Print standing
-- **launch_aim_conrod**: Rotated: the part's +y axis points up. Conrod 156 between pin centres (PPA-CF), printed C clips on both pins
-- **reel_s**: Rotated: the part's -z axis points up. Reel shaft: 608 journals, head = clutch disk, D flat for the reel gear. Print head down
-- **reel_hub**: As modelled, bottom face on the bed. Clutch hub: two 608s on the reel shaft, 40T teeth drive T2 (and the spool 1:1). Print rear face down
-- **drum_axle**: Rotated: the part's -x axis points up. Fixed drum axle d10, pressed into brackets A and B
-- **drum_rail**: Rotated: the part's -x axis points up. Shift rail d10, pressed into brackets A and B
-- **reel_icr_axle**: As modelled, bottom face on the bed. I_c axle (PPA-CF d20, keyed): fixed in P1 (D flat), carries sprag #2's inner race
-- **reel_lane_t**: As modelled, bottom face on the bed. Lane T (PPA-CF d8): the take-up drive along the deck to the spool. Print standing
-- **reel_ik1**: As modelled, bottom face on the bed. Cup riser idler m1.5 z34 on its axle pin in the wall
-- **reel_gk**: As modelled, bottom face on the bed. Cup gear m1.5 z24: driven by the drum's wrap idler; the raised track on its back holds SW_ARM closed, the notch at home lets it open
-- **reel_gi**: As modelled, bottom face on the bed. Swing idler m1.5 z30: meshes the reel gear only on forward wiper turns
-- **reel_ga**: As modelled, bottom face on the bed. G_a m2 z20 on lane C
-- **reel_cs**: Rotated: the part's -z axis points up. Countershaft C (PPA-CF d16): bevel in front of the wall, wall bushing, 22T gear behind
-- **reel_gt2**: As modelled, bottom face on the bed. T2 gear m1.5 z28: meshes the clutch hub 1:1
-- **reel_ss**: As modelled, bottom face on the bed. Spool shaft (PPA-CF d8): 45T gear, bushing in the T bracket, 608s in both cheeks, the spool on its flat
-- **reel_kc**: As modelled, bottom face on the bed. Rear cup shaft K': cup in front, G_k behind, journal in P2. Print standing
-- **reel_gk2**: As modelled, bottom face on the bed. K2 riser gear m1.5 z30
-- **reel_ik2**: As modelled, bottom face on the bed. Cup riser idler m1.5 z30 on its axle pin in the wall
-- **reel_gk1**: As modelled, bottom face on the bed. Cup riser gear m1.5 z30 on the cup shaft in front of the wall (1:1 riser to K2)
-- **reel_gc2**: As modelled, bottom face on the bed. G_c m2 z20 on the capstan tube
-- **launch_aim_bevel30**: As modelled, bottom face on the bed. Bevel m1.5 z30 on the countershaft D flat, drives the z15 2:1
-- **reel_sleeve**: Rotated: the part's -z axis points up. Stationary sleeve at the old capstan axis: c1 turns on it, the cup shaft inside. Print flange down
-- **reel_bcx**: As modelled, bottom face on the bed. Lane C bevel m2 z20 (meshes the C bevel)
-- **reel_bar**: As modelled, bottom face on the bed. Brake bar: cad-drum's track 2 cam pushes its nose, its left end turns the crank. Print flat
-- **drum_idler**: As modelled, bottom face on the bed. Wrap idler shaft: pinion 10T m1.25 (locked at home by the drum lock arc), lock cam, two journals
-- **reel_bc**: As modelled, bottom face on the bed. C bevel m2 z20 (1:1 into lane C)
-- **launch_aim_idler**: As modelled, bottom face on the bed. Splitter idler m1.5 z18 face 12 on the arm pin
-- **launch_aim_arm**: Rotated: the part's -z axis points up. Swing arm on the sleeve, dragged by the printed PLA flexure pad in its hub; printed idler pin with a printed C clip groove
-- **reel_rocker**: As modelled, bottom face on the bed. Brake rocker: flexible PPA-CF lever = clutch spring, pushed by the crank. Print flat
-- **reel_hub_flange**: As modelled, bottom face on the bed. Friction disc: keeps the front 608 in, carries the clutch friction ring. Print flat
-- **reel_k**: Rotated: the part's -z axis points up. Cup shaft K: through the sleeve, cup gear behind the wall, riser gear in front. Print standing
-- **reel_swing_arm**: As modelled, bottom face on the bed. Swing arm: rides on the bus gear hub, carries the idler into mesh on forward wiper turns. Print flat
-- **launch_gear_pin**: Rotated: the part's -x axis points up. Snap pin d10 for the big gear, C clip; prints lying on its flat
-- **reel_gr**: As modelled, bottom face on the bed. Reel gear m1.5 z20: turns the clutch disk 2.5 x wiper speed
-- **reel_ga2**: As modelled, bottom face on the bed. G_a' m1.5 z20 on lane K
-- **reel_gkc**: As modelled, bottom face on the bed. G_k m1.5 z20 on the cup shaft K'
-- **reel_bk2**: As modelled, bottom face on the bed. K bevel m1.5 z18 on K2 (1:1 into lane K)
-- **reel_bkx**: As modelled, bottom face on the bed. Lane K bevel m1.5 z18 (meshes the K2 bevel)
-- **reel_gt3**: As modelled, bottom face on the bed. T3 gear m1.5 z16
-- **reel_gs**: As modelled, bottom face on the bed. Spool shaft gear m1.5 z16
-- **reel_t2**: Rotated: the part's -z axis points up. T2 stub (PPA-CF d8): wall bushing, 40T gear and the T bevel
-- **reel_crank**: Rotated: the part's -y axis points up. Brake bell crank: the bar turns it, arm B pushes the rocker leg. Print on its flat side
-- **reel_ic_axle**: As modelled, bottom face on the bed. REEL idler axle pin (PPA-CF d8): pressed into the wall from behind, head behind the idler
-- **reel_k2**: Rotated: the part's -z axis points up. K2 stub (PPA-CF d8): wall bushing, riser gear and the K bevel
-- **reel_bt2**: As modelled, bottom face on the bed. T bevel m1 z20 on T2 (1:1 into lane T)
-- **reel_btx**: As modelled, bottom face on the bed. Lane T front bevel m1 z20 (meshes the T2 bevel)
-- **reel_bt3x**: As modelled, bottom face on the bed. Lane T rear bevel m1 z20 (meshes T3 in front of its axis)
-- **reel_bt3**: As modelled, bottom face on the bed. T3 bevel m1 z20
-- **reel_ik1_axle**: As modelled, bottom face on the bed. Idler axle pin (PPA-CF d8): pressed into the wall from the front, head in front of the idler
-- **reel_ik2_axle**: As modelled, bottom face on the bed. Idler axle pin (PPA-CF d8): pressed into the wall from the front, head in front of the idler
-- **reel_t3**: As modelled, bottom face on the bed. T3 stub (PPA-CF d8): rear T bevel and the 45T gear
-- **launch_yoke_peg_l**: Rotated: the part's +x axis points up. Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred
-- **launch_yoke_peg_r**: Rotated: the part's +x axis points up. Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred
-- **reel_ti_axle**: As modelled, bottom face on the bed. Take-up idler axle pin (PPA-CF d8): pressed into the T bracket, head on the inboard side of the idler
-- **launch_seat_plunger**: As modelled, bottom face on the bed. SW_SEATED plunger: foot pad + stem with a 45 deg chamfer, clip groove on top
-- **drum_reel_washer**: As modelled, bottom face on the bed. REEL gear retaining washer on the coupler journal end, 2 x M3 x 6
-- **reel_ikr_axle**: As modelled, bottom face on the bed. I_k axle pin (PPA-CF d8): pressed into P2, head in front of the idler
-- **drum_n20_pinion**: As modelled, bottom face on the bed. N20 pinion 10T m0.8, D bore pressed on the N20 shaft
-- **launch_seat_pushrod**: Rotated: the part's -z axis points up. SW_SEATED pushrod d3.2 with the stem slot
-- **reel_crank_washer**: As modelled, bottom face on the bed. Printed washer: keeps the crank on its boss
+- **frame_deck_1**: As modelled, bottom face on the bed. 100 % infill. deck, motor side: 7 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts
+- **launch_rail_front**: Rotated: the part's -x axis points up. 100 % infill. Front rail: the same channel with the two stop ears and the gate the springs hook onto; prints standing on its front end
+- **drum_coupler**: As modelled, bottom face on the bed. 100 % infill. Main gear, one print on its big gear: 44T m2.5 from the motor unit, SW_INDEX cam, 30T m2.5 to the winch, hex socket for the main shaft; turns on the motor plate's stub
+- **motor_plate**: Rotated: the part's +y axis points up. 100 % infill. Motor plate with its deck foot, ribs and the main gear's d26 stub, one print on its back face, no support
+- **launch_rail_rear**: Rotated: the part's +x axis points up. 100 % infill. Rear rail: a U channel with the sled's track; prints standing on its rear end, no support
+- **launch_side_l**: Rotated: the part's +y axis points up. 100 % infill. Left side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face
+- **launch_side_r**: Rotated: the part's -y axis points up. 100 % infill. Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face
+- **frame_ebay**: As modelled, bottom face on the bed. 100 % infill. electronics box: places for the ESP32 (USB slot in the rear wall), the motor driver with air slots, the fuse and the small board; two tongues go under the bridges on the deck, one M3 x 8 through the tab on its left into the deck
+- **winch_bracket**: Rotated: the part's -y axis points up. 100 % infill. Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support
+- **winch_idler**: As modelled, bottom face on the bed. 100 % infill. Big winch gear, 76 teeth, between the main gear and the winch gear
+- **frame_deck_2**: As modelled, bottom face on the bed. 100 % infill. deck, left side: 4 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts
+- **winch_frame**: Rotated: the part's -x axis points up. 100 % infill. Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), stands on a table on its floor; prints standing on its bolting face, no support
+- **frame_ebay_lid**: As modelled, bottom face on the bed. 100 % infill. lid of the electronics box: slides in from the left in its two grooves, one M3 x 8 at its left end
+- **launch_spacer_drive**: Rotated: the part's -z axis points up. 100 % infill. Loose ring between the drive gear and the left side plate
+- **launch_spacer_big**: Rotated: the part's -z axis points up. 100 % infill. Loose ring between the big gear and the left side plate
+- **launch_sw_seated**: Rotated: the part's +y axis points up. 100 % infill. Contact lever felt by the dart's motor pod: closed when the dart sits on the pusher; the same print as the other one
+- **launch_sw_home**: Rotated: the part's +y axis points up. 100 % infill. Contact lever felt by the carriage: closed when the carriage is home; the same print as the other one
+- **winch_sw_index**: Rotated: the part's +y axis points up. 100 % infill. Contact lever felt by the main gear's six bumps: tells the computer how far the shaft has turned; the same print as the two on the launcher
+- **launch_winch_key_r**: As modelled, bottom face on the bed. 100 % infill. Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws
+- **launch_winch_key_l**: As modelled, bottom face on the bed. 100 % infill. Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws
+- **frame_ebay_esp_clamp**: As modelled, bottom face on the bed. 100 % infill. bar over the ESP32: one end in the slot, one M3 x 8 at the other
+- **winch_idler_cap**: As modelled, bottom face on the bed. 100 % infill. Loose ring in front of the big winch gear; a bit of filament through the post keeps both on
+- **launch_big_gear**: Rotated: the part's -z axis points up. 100 % infill. Big gear m2.5: 27 of 40 teeth for the rack and a full ring of 40 for the small gear; the one-way bearing sits in its back
+- **motor_cover**: Rotated: the part's -z axis points up. 100 % infill. Printed gearbox cover and motor mount: on the gearbox's own ear screws, three inserts on the front for the motor plate, plain bearing d20.5 for the shaft. FOLLOWS THE MOTOR: reprint when it is measured
+- **launch_carriage_yoke**: Rotated: the part's +x axis points up. 100 % infill. Yoke: pushes the dart, carries the springs and the dart's half pipe, its lobes hit the bumpers; on the sled with a tongue and 4 x M3 x 8 from below; prints standing on its flat rear face
+- **winch_shaft**: Rotated: the part's -z axis points up. 100 % infill. Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support
+- **launch_carriage**: Rotated: the part's +y axis points up. 100 % infill. Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge
+- **launch_sleeve**: As modelled, bottom face on the bed. 100 % infill. Launch sleeve: its hex cup sits loose on the main shaft (36 deg of play on purpose), its key drives the bearing in the drive gear, the hex at the far end takes the hand crank; prints standing on the cup
+- **launch_gear_stub**: As modelled, bottom face on the bed. 100 % infill. Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange
+- **drum_shaft**: As modelled, bottom face on the bed. 100 % infill. Main shaft: a six sided bar (22 across) with a short round end that sits inside the launch sleeve; prints standing on its thick end with a brim
+- **winch_drum**: Rotated: the part's -z axis points up. 100 % infill. Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support
+- **motor_shaft**: As modelled, bottom face on the bed. 100 % infill. Shaft d20 with its flange; prints on the flange
+- **winch_collar**: As modelled, bottom face on the bed. 100 % infill. Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it
+- **launch_drive_gear**: Rotated: the part's -z axis points up. 100 % infill. Small drive gear, 26 teeth, with the other one-way bearing
+- **motor_pinion**: As modelled, bottom face on the bed. 100 % infill. Pinion 16T m2.5, prints gear down; held by the filament pins
+- **motor_disc**: As modelled, bottom face on the bed. 100 % infill. Drive disc on the white wheel: slot for the wheel's crank pin, 4 x M3 x 8 into the nylon, two dogs. FOLLOWS THE MOTOR: reprint when it is measured
+- **winch_gear**: Rotated: the part's -z axis points up. 100 % infill. Winch gear, 16 teeth, on the shaft's six sided end; a bit of filament through its collar holds it
+- **motor_puck**: As modelled, bottom face on the bed. 100 % infill. Floating joint: loose between disc and shaft, takes up to 1.5 mm of offset
+- **winch_bushing**: Rotated: the part's -z axis points up. 100 % infill. Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out
+- **launch_pin_yoke_l**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the yoke, kept in by 25 mm of 1.75 filament
+- **launch_pin_gate_l**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament
+- **launch_pin_yoke_r**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the yoke, kept in by 25 mm of 1.75 filament
+- **launch_pin_gate_r**: As modelled, bottom face on the bed. 100 % infill. Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament
+- **launch_bumper_l**: As modelled, bottom face on the bed. 100 % infill. Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear
+- **launch_bumper_r**: As modelled, bottom face on the bed. 100 % infill. Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear
+- **winch_finger_collar**: Rotated: the part's +y axis points up. 100 % infill. Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: holds the collar back a little so that it screws along the shaft
+- **winch_finger_drum**: Rotated: the part's +y axis points up. 100 % infill. Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: a light brake on the drum, so the line does not overrun
 
 #### Plates
 
 | plate | material | objects | mass g | time h |
 |---|---|---|---|---|
-| plate_1_PLA.3mf | PLA | 3: launch_carriage, launch_guard_r_b2, sensors_as5600_carrier | 94 | 2.6 |
-| plate_2_PLA.3mf | PLA | 4: frame_deck_3, launch_guard_l_b1, launch_guard_r_b1, sensors_as5600_strip_bot | 312 | 8.1 |
-| plate_3_PLA.3mf | PLA | 15: drum_magnet_cap, drum_switch_block, frame_cheek_r, launch_gear_clip, launch_gear_washer, launch_muzzle_roller, launch_pulley_top, reel_c_clip, reel_cup_clip, reel_p1_leg, reel_p2_leg, reel_post_t, reel_t, reel_tab_c, reel_tab_k | 300 | 8.3 |
-| plate_4_PLA.3mf | PLA | 1: frame_deck_1 | 290 | 7.3 |
-| plate_5_PLA.3mf | PLA | 3: drum_sw_lever_2, frame_deck_4, reel_cheek_i | 353 | 8.9 |
-| plate_6_PLA.3mf | PLA | 2: frame_deck_2, reel_cheek_o | 343 | 8.7 |
-| plate_7_PLA.3mf | PLA | 13: drum_dog_post, drum_drum_a, frame_rc832_holder, launch_aim_crankpin_clip, launch_aim_idler_clip, launch_aim_lugpin_clip, launch_rail_front, launch_rail_splice_l, launch_rail_splice_r, reel_cs_clip, reel_s_clip, reel_sw_bracket, reel_wall | 626 | 17.1 |
-| plate_8_PLA.3mf | PLA | 19: drum_index_lever, drum_n20_cradle, drum_shear_pin__c1, drum_shear_pin__c2, drum_shear_pin__c3, drum_shear_pin__c4, drum_shear_pin__c5, drum_shear_pin__c6, frame_camera_mount, frame_ebay, frame_ebay_esp_clamp, frame_guard_front, launch_muzzle_washer_l, launch_muzzle_washer_r, launch_rail_rear, launch_seat_clip, reel_k_clip, reel_k_clip2, reel_kc_clip | 540 | 15.1 |
-| plate_9_PLA.3mf | PLA | 8: drum_bracket_a, drum_sw_lever_0, drum_sw_lever_1, frame_ebay_lid, launch_aim_housing, launch_carriage_yoke, reel_t_bracket, sensors_as5600_strip_top | 379 | 10.7 |
-| plate_10_PLA.3mf | PLA | 10: drum_bracket_b, drum_fork, drum_hand_lever, launch_stop_frame_l, launch_stop_frame_r, launch_stop_spring_l, launch_sw_home, launch_sw_seated, reel_sleeve_clip, reel_spool | 239 | 6.5 |
-| plate_11_PLA.3mf | PLA | 23: drum_bracket_idler, drum_bracket_idler2, drum_drum_b, drum_index_block, frame_cable_anchor_1, frame_cable_anchor_2, frame_guard_hood, frame_motor_leg, launch_aim_drag_pad, launch_aim_drag_shim, launch_guard_l_b2, launch_pulley_top_washer_l, launch_pulley_top_washer_r, launch_rail_mid, launch_stop_spring_r, reel_bar_cap_1, reel_bar_cap_2, reel_spacer_1, reel_spacer_2, reel_spacer_3, reel_sw_lever, sensors_sw_gap_lever, sensors_sw_rail_low_lever | 561 | 15.3 |
-| plate_12_PLA.3mf | PLA | 11: drum_n20_strap, frame_can_stay, launch_aim_cap, launch_drive_washer, launch_guard_l_c, launch_guard_r_c, reel_cup, reel_sw_base, sensors_sw_gap, sensors_sw_rail_low, sensors_sw_rail_low_bracket | 101 | 3.0 |
-| plate_13_PLA.3mf | PLA | 1: frame_deck_ext | 340 | 8.5 |
-| plate_14_PLA.3mf | PLA | 1: launch_guard_l_a | 65 | 1.9 |
-| plate_15_PLA.3mf | PLA | 1: launch_guard_r_a | 65 | 1.9 |
-| plate_16_PPA-CF.3mf | PPA-CF | 8: drum_shaft, frame_motor_adapter, launch_aim_arm, launch_gear_pin, reel_drum, reel_gk, reel_gt2, reel_hub | 436 | 19.7 |
-| plate_17_PPA-CF.3mf | PPA-CF | 7: drum_coupler, drum_reel_washer, launch_drive_gear, reel_bus, reel_ik1, reel_p1, reel_ti | 285 | 13.1 |
-| plate_18_PPA-CF.3mf | PPA-CF | 16: drum_dogring_launch, drum_idler_gear, launch_aim_conrod, launch_aim_lug, launch_seat_plunger, launch_sleeve, launch_yoke_peg_l, launch_yoke_peg_r, reel_crank_washer, reel_ic, reel_lane_k, reel_lane_t, reel_p2, reel_s, reel_ss, reel_t2 | 337 | 16.6 |
-| plate_19_PPA-CF.3mf | PPA-CF | 11: drum_axle, drum_gear_reel, launch_big_gear, reel_ic_axle, reel_icr, reel_ik1_axle, reel_ik2_axle, reel_ikr, reel_ikr_axle, reel_lane_c, reel_ti_axle | 466 | 21.9 |
-| plate_20_PPA-CF.3mf | PPA-CF | 17: drum_collar, drum_rail, launch_aim_bevel30, launch_aim_crank, launch_aim_output, launch_aim_sun, reel_bar, reel_bcx, reel_ga, reel_gc, reel_gi, reel_gk1, reel_gk2, reel_hub_flange, reel_ik2, reel_rocker, reel_swing_arm | 249 | 11.5 |
-| plate_21_PPA-CF.3mf | PPA-CF | 28: drum_coupler_hub, drum_idler, drum_n20_pinion, launch_aim_idler, launch_aim_worm, launch_seat_pushrod, reel_bc, reel_bk2, reel_bkx, reel_bt2, reel_bt3, reel_bt3x, reel_btx, reel_c, reel_crank, reel_cs, reel_ga2, reel_gc2, reel_gkc, reel_gr, reel_gs, reel_gt3, reel_icr_axle, reel_k, reel_k2, reel_kc, reel_sleeve, reel_t3 | 168 | 8.2 |
+| 1_fit_test/1a_fit_test_PLA.3mf | PLA, brim | holes, seats, plug, stub, block, strap, track, runner | 114 | 3.9 |
+| 1_fit_test/1b_fit_test_PPACF.3mf | PPA-CF, brim | seats, plug, stub, runner | 46 | 2.0 |
+| 2_motor/2a_shaft_and_arm.3mf | PLA | motor_shaft, motor_puck, motor_pinion, test_arm, drill_guide, ring_04, ring_08 | 146 | 4.0 |
+| 2_motor/2b_motor_plate.3mf | PLA | motor_plate | 226 | 5.0 |
+| 2_motor/2c_check_sheet.3mf | PLA | check_sheet | 5 | 0.2 |
+| 2_motor/2d_cover_and_disc.3mf | PLA | motor_cover, motor_disc | 116 | 3.1 |
+| 2_motor/2e_final_set.3mf | PPA-CF | motor_cover, motor_disc, motor_puck, motor_shaft, motor_pinion | 178 | 6.8 |
+| 3_winch_by_hand/3a_frame_and_crank.3mf | PLA | winch_frame, hand_crank | 201 | 5.9 |
+| 3_winch_by_hand/3b_winch_try.3mf | PLA, brim | winch_shaft, winch_collar, winch_drum, winch_bushing | 149 | 4.1 |
+| 3_winch_by_hand/3c_soft_fingers.3mf | TPU | soft_finger x2 | 5 | 0.5 |
+| 3_winch_by_hand/3d_winch_final.3mf | PPA-CF, brim | winch_shaft, winch_collar, winch_drum, winch_bushing, winch_gear | 163 | 6.3 |
+| 4_launcher/4a_deck_big.3mf | PLA | frame_deck_1 | 558 | 10.1 |
+| 4_launcher/4b_rails.3mf | PLA, brim | launch_rail_rear, launch_rail_front | 560 | 18.1 |
+| 4_launcher/4c_deck_small_and_tools.3mf | PLA | frame_deck_2, launch_spacer_big, launch_spacer_drive, square_block x2, safety_bar, crank_extension, dummy_dart | 499 | 10.8 |
+| 4_launcher/4d_side_left.3mf | PLA | launch_side_l | 213 | 4.7 |
+| 4_launcher/4e_side_right.3mf | PLA | launch_side_r | 199 | 4.5 |
+| 4_launcher/4f_moving_try.3mf | PLA, brim | launch_carriage, launch_carriage_yoke, launch_big_gear, launch_drive_gear, launch_sleeve, launch_gear_stub, spring_pin x4 | 459 | 15.7 |
+| 4_launcher/4g_bumpers.3mf | TPU | bumper x2 | 49 | 3.8 |
+| 4_launcher/4h_moving_final.3mf | PPA-CF, brim | launch_carriage, launch_carriage_yoke, launch_big_gear, launch_drive_gear, launch_sleeve, launch_gear_stub, spring_pin x4 | 444 | 19.2 |
+| 5_all_together/5a_gear_stand.3mf | PLA | winch_bracket | 167 | 4.2 |
+| 5_all_together/5b_big_winch_gear.3mf | PLA | winch_idler, winch_idler_cap, lever x3, frame_ebay_esp_clamp | 177 | 5.4 |
+| 5_all_together/5c_main_gear_lid.3mf | PLA | drum_coupler, frame_ebay_lid | 291 | 7.2 |
+| 5_all_together/5d_box.3mf | PLA | frame_ebay | 173 | 5.5 |
+| 5_all_together/5e_main_shaft.3mf | PPA-CF, brim | drum_shaft | 42 | 1.6 |
 
 #### Totals on the plates
 
-- PLA: 115 objects on 15 plates, 4609 g, about 1545.2 m of 1.75 mm filament, 123.9 h
-- PPA-CF: 87 objects on 6 plates, 1943 g, about 646.1 m of 1.75 mm filament, 90.9 h
+- PLA: 58 objects on 17 plates, 4252 g, about 1425.7 m of 1.75 mm filament, 112.2 h
+- PPA-CF: 25 objects on 5 plates, 873 g, about 290.3 m of 1.75 mm filament, 35.9 h
+- TPU: 4 objects on 2 plates, 54 g, about 18.6 m of 1.75 mm filament, 4.3 h
 
 #### Recommended settings
 
 ##### PLA
-- 0.4 mm nozzle, 0.2 mm layers
-- 4 walls, 5 top and 5 bottom layers
-- 40 % gyroid infill
-- Nozzle 220 C, bed 55 to 60 C, textured PEI plate
-- Door open or top vented
+- 0.4 mm nozzle, 0.2 mm layers, 100 % infill, no supports
+- Nozzle 220 C, bed 55 to 60 C, textured plate
+- Brim 5 mm where the plate table says so
 
 ##### PPA-CF
-- Hardened steel nozzle (0.4 or 0.6 mm), never a brass nozzle
-- 0.2 mm layers
-- 6 walls, 6 top and 6 bottom layers
-- 60 % gyroid infill
+- Hardened steel nozzle, never a brass one. 0.2 mm layers, 100 % infill, no supports
 - Dry the filament first (80 C for 8 h or more) and print from a dry box
-- Enclosure closed, chamber heated if the printer can
-- Nozzle 290 to 320 C, bed 100 to 110 C (check the spool label)
+- Enclosure closed
+- Nozzle and bed temperature as on the spool label (about 300 C and 100 C)
+- Brim 5 mm where the plate table says so
 
+##### TPU
+- 0.2 mm layers, 100 % infill, no supports
+- Slowly, from an outside spool, not through the AMS
+- Nozzle 220 to 230 C, bed 35 to 45 C
 
-Base plates:
-
-- `base/out/base/pack/plates/plate_10_PLA.3mf`
-- `base/out/base/pack/plates/plate_11_PLA.3mf`
-- `base/out/base/pack/plates/plate_12_PLA.3mf`
-- `base/out/base/pack/plates/plate_13_PLA.3mf`
-- `base/out/base/pack/plates/plate_14_PLA.3mf`
-- `base/out/base/pack/plates/plate_15_PLA.3mf`
-- `base/out/base/pack/plates/plate_16_PPA-CF.3mf`
-- `base/out/base/pack/plates/plate_17_PPA-CF.3mf`
-- `base/out/base/pack/plates/plate_18_PPA-CF.3mf`
-- `base/out/base/pack/plates/plate_19_PPA-CF.3mf`
-- `base/out/base/pack/plates/plate_1_PLA.3mf`
-- `base/out/base/pack/plates/plate_20_PPA-CF.3mf`
-- `base/out/base/pack/plates/plate_21_PPA-CF.3mf`
-- `base/out/base/pack/plates/plate_2_PLA.3mf`
-- `base/out/base/pack/plates/plate_3_PLA.3mf`
-- `base/out/base/pack/plates/plate_4_PLA.3mf`
-- `base/out/base/pack/plates/plate_5_PLA.3mf`
-- `base/out/base/pack/plates/plate_6_PLA.3mf`
-- `base/out/base/pack/plates/plate_7_PLA.3mf`
-- `base/out/base/pack/plates/plate_8_PLA.3mf`
-- `base/out/base/pack/plates/plate_9_PLA.3mf`
 
 
 Before printing the base:
@@ -3404,157 +3198,80 @@ Foot check: key 4 turns the foot auger clockwise seen from the motor end, lookin
 
 *From `docs/build/TEST_PLAN.md`:*
 
-## First tests: bench to field (D51 MVP base)
+## First tests, from the table to the garden
 
-D51 (base/spec/D51.md): one wiper motor. FORWARD cocks and fires, BACKWARD reels (the D52 winch drum). The rail is fixed
-at 34 deg. There is no aim, no wrap, no drum and no de-cock: a cocked launcher is emptied only by firing it with the
-tether tied on. The D50 plan (aim, wrap, drum) is on branch archive/d50-final.
+Every single part has its own test sheet: the base stages in `base/stages` (0 to 5), the dart in its fit test sheet, its run sheet and
+`firmware/dart/BENCH_TEST.md`. This page says in which order they come and what follows when both machines work: the tests of both together.
 
-Do the stages in order. Do not skip ahead when a stage fails: fix it, then repeat the stage. Write the date and the
-result of each stage in a notebook (or `docs/build/test_log.md`).
+Do them in order. When one fails, stop there, write down what happened, send a photo or a film, and do not try the next one.
 
-Commands: the base firmware's D51 command set (firmware/base/PROTOCOL.md): `cock` (cock to 395 deg, then the
-take-up), `arm` and `fire` (with the token), `reel` (with `max_n` for a tow, or until `stop`), `stop`, `retrieve`
-(final approach until SW_SEATED), `set` (for example `line_m`), `cal`, `estop`. Send them from the Jetson console
-(`python3 -m grappstar base console`); fire with `python3 -m grappstar base fire` (it types the token for you).
+**For every test:** battery unplugged before you touch a wire or a gear. From the first spring on: safety glasses for everybody, nobody in front, nobody
+within 2 m beside the launcher, an adult with you. Nothing is ever shot without the rope tied on.
 
-Safety for every stage:
-- Battery unplugged before you touch any wire.
-- Hands out of the gears, the reel and the rail whenever the battery is plugged in.
-- From stage 5 on: nobody in front of or beside the rail within 1 m while it is cocked, safety glasses on, the
-  launch area clear for 30 m. D51 has no spring guard (decision D51c): look at both spring hooks before each
-  session and replace a spring with an opened or marked hook.
-- Never fire a dart (dummy or real) without the tether tied on.
-- A cocked launcher cannot be de-cocked. If a cock is interrupted, finish it (`cock`) and fire into the clear area
-  with the tether on. Cutting power does not release a drawn spring or a taut line.
+### A. Each machine alone
 
-### Stage 0. Fit checks (before the big prints)
+| Step | What | Sheet | Go on when |
+|---|---|---|---|
+| A1 | Dart: do the parts fit | `KEDGE_v37_fit_test_sheet.pdf` | the table is filled in, letter L (the motor) fits |
+| A2 | Base: do the parts fit | `base/stages/1_fit_test` | the table is filled in |
+| A3 | Base: how strong is the motor | `base/stages/2_motor` | it holds 3 kg on the test arm |
+| A4 | Base: the winch by hand | `base/stages/3_winch_by_hand` | the drum couples in and out ten times without a miss |
+| A5 | Dart: built and wired, all motors turn the right way | run sheet, then `firmware/dart/BENCH_TEST.md` steps 0 to 7 | every step passed |
+| A6 | Base: the launcher by hand, one spring, then two or three, dummy dart | `base/stages/4_launcher` | five shots each in the range of the table, nothing cracked |
+| A7 | Base: with motor and electronics, dummy dart | `base/stages/5_all_together`, `firmware/base/BENCH_TEST.md` | all six tests passed |
+| A8 | Base: how hard it pulls | `firmware/base/CALIBRATION.md` section 4 | scale and screen agree within 3 N |
 
-Print the winch collar, the drum shaft and the gear stub first. Check: the collar screws along the shaft's screw by
-hand with no tight spot and no more than about 0.5 mm of rock; the stub's rib enters a CSK20PP inner keyway and its D
-flat fits the left cheek's D hole (print the rail mid piece's cheek region first if unsure). Break three spare shear pins on a torque arm (MEASURE_LIST G14).
+A1, A5 and part B belong to the dart, the others to the base. Neither waits for the other.
 
-Pass: every fit as described. If it fails: tell a Claude session which fit and by how much; reprint only that part.
+### B. The dart in the garden, by hand
 
-### Stage 1. Power-on (motor disconnected)
+| Step | What | Sheet | Go on when |
+|---|---|---|---|
+| B1 | One drill in your hand | `kedge/DART_PULLTEST.md` 1a | it pulls itself in within about 5 s at 150 g in soft soil |
+| B2 | It turns itself upright and drills in | `BENCH_TEST.md` step 9 | upright from its back and both sides, `ANCHORED`, comes out again after `RELEASE` |
+| B3 | How hard can you pull | `kedge/DART_PULLTEST.md` test 2 | you know the lowest pull that moved it, for each soil |
 
-SYSTEM_ELECTRICAL.md section 4, the first power-on sequence, without the N20, DRV8833 #3 and MP1584 #2 steps (D51
-has none). Wiper leads disconnected from the BTS7960.
+Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, never over 40 N for the first pulls.
 
-Pass: no beeps on the short check, the Jetson boots, `ping` replies, `vbat` within 0.3 V of the meter, no fault.
+### C. Both together, on the ground
 
-### Stage 2. The wiper alone, out of the base
+The base on its board on the grass with a heavy crate on it, not on the rover yet. Dart batteries charged.
 
-Battery unplugged. Wiper on BTS7960 M+ / M-, clamped to the bench. Battery in.
-
-1. Jog FORWARD (RPWM) for 300 ms, then BACKWARD. Mark with a pen arrow which way the shaft turns FORWARD. Once
-   assembled, a short forward jog must draw the carriage BACK (cock); if it moves the wrong way, swap the wiper
-   leads at M+ / M- (battery unplugged).
-2. Current-sense calibration (MEASURE_LIST G1), then watch `amps` in a 1.5 s jog: about 1 to 2 A free.
-
-Pass: the wiper turns both ways and stops when the jog ends.
-
-### Stage 3. Contacts alone
-
-Touch SW_HOME, SW_SEATED and SW_INDEX closed with a finger: each entry in `sw` changes and changes back. On the
-built base, turn the wiper one turn with short jogs: SW_INDEX closes 6 times (MEASURE_LIST G12).
-
-### Stage 4. Base assembled, dry cycles, NO springs, no line
-
-Springs off, no line, no dart. With no dart `cock` refuses (no SW_SEATED): for this stage the firmware's bench
-setting `require_seated false` (again after every power-up; it returns to true at start-up).
-
-1. Winch by hand first: turn the wiper shaft backward: the collar walks into the drum's teeth and the drum winds;
-   forward: it walks out and the drum stands (MEASURE_LIST G16).
-2. Jog BACKWARD 2 s: the drum winds, the launch train does not move (sprag #1 freewheels, the backstop holds the big
-   gear). Jog FORWARD 1 s: the collar walks out and the drum stops; the launch sleeve only starts after the play.
-3. Cock and fire with stand-in springs: two strong rubber bands from the anchor pins to the carriage pegs (enough to
-   pull the carriage home, far too weak to throw anything). `cock`: the carriage draws back and stops before the
-   release (SW_HOME opens near 9 wiper deg; MEASURE_LIST G17); the take-up runs briefly backward and the carriage
-   stays back (the backstop). Fire: the carriage releases, the bands pull it home, the big gear runs on to rest.
-   10 cycles.
-4. `estop` in the middle of each kind of move once: the wiper stops at once and holds.
-
-Pass: all cycles with no fault, no clicking or skipped teeth, the carriage never creeps forward while the motor
-runs backward. If the carriage creeps forward on a backward run: the backstop is in the wrong way round (assembly
-step "Rail bench 2"): estop, fire to empty it, turn the sprag over.
-
-### Stage 5. Springs on, no dart
-
-Fit all three springs (the centre one over the dart path last). Rail pointing at a clear area. The firmware's `require_seated false` for this stage only.
-
-1. Cock and fire once. Look at every part of the launch train after the shot.
-2. Five more shots. Check the stop flexures, the carriage, the rack teeth and the big gear's last tooth each time.
-3. Watch `amps` while cocking: the physics expects about 6.3 A at the cock stop (trip 8 A).
-
-Pass: nothing cracks or loosens over 6 shots, the cock current peaks under 8 A. If it fails: cracks at the stops:
-stop and report. STALL while cocking: the springs are stronger than planned (MEASURE_LIST B2) or something binds.
-Then set `require_seated` true again (or power-cycle) before stage 6.
-
-### Stage 6. Dummy dart WITH the tether, first shots
-
-Never fire without the tether. Make the dummy: a v37 PLA fit-test dart (plates T and U)
-with the covers taped shut, filled with sand or nuts to 255 g. Thread the line round the post in its tail as in the run
-sheet and tie it. Measure the
-drum drag first (MEASURE_LIST G15).
-
-1. Load the dummy (SW_SEATED closed), `cock` (cock and take-up), fire. Walk out only after the approach checklist
-   (build guide section 2).
-2. Film it side-on in slow motion with a tape in view (G5). Measure the range from the ground point under the rail
-   pivot (G6): the physics says about 6.8 m with the 1.5 N drag pad (7.3 m at 1 N).
-3. Check the line paid out with no loops: the line tight at the shot (the fire's take-up at full draw), the drum
-   spinning up with the dart and stopping within about 0.6 m of loose line after the landing (no loops round the drum).
-
-Pass: clean exit, nose first, clean payout, range within 30 percent of the physics.
-
-### Stage 7. Reel and reload with the dummy
-
-| Step | Send | Wait for |
+| Step | Do | Good when |
 |---|---|---|
-| after the shot | `set` line_m to the measured distance | reply |
-| reel in | `reel` until stop, then `stop` when line_m reads about 1.5 | stopped |
-| final approach | `retrieve` (slow, BACKWARD) | `SEATED`: the dummy came over the lip roller, onto the cradle, tail first to the pusher |
-| next shot | `cock`, then fire | `FIRED` |
+| C1 | Dart with its plug OUT (no power), one spring, on the rope, over soft grass. Film from the side. 3 shots | flies nose first, the rope runs out without loops, about 2 m, nothing broken: look at nose, leg, arms, tail cover, rope |
+| C2 | The same with two springs, 3 shots | about 4.4 m, nothing broken. This is the normal shot. The third spring only when you need the distance |
+| C3 | Dart with power, only recording (`arm`, log only), two springs, 2 shots | after the landing it says `LANDED`, the flight log can be loaded. All motors still turn (keys 1, 2, 3 and back). Arms and leg fully folded again |
+| C4 | Dart with power, `arm` with auto, two springs. The base winds gently while the dart drills (`creep`, or by hand 200 to 300 g on the rope) | turns upright by itself, drills in, `ANCHORED`. Try it 5 times and count |
+| C5 | Pull: `tow` 15 N, then 25 N, then your limit from B3. Stand beside the rope, never in line with it | the dart holds, the base stops at the limit |
+| C6 | `RELEASE`, then `retrieve`. Walk beside it the first times and keep it on its belly | drills out, comes home tail first, slides in, `SEATED` |
+| C7 | C4 to C6 in one go, three times | nobody touches anything between the shot and `SEATED` |
 
-Pass: 5 full cycles: the pin catches the line every time, the line lays on the spool without falling off the rear
-flange, the dummy seats, the next shot pays out cleanly. If it fails: `DART_STUCK`: the dummy snagged (clear it by
-hand after the approach checklist). The line falls behind the spool: check the skirt over the front flange.
+C6 has never been tried on a real machine: the last 30 cm into the launcher are the most likely to go wrong. If it gets stuck, `stop`, battery out,
+lay it in by hand and send a film.
 
-### Stage 7b. Bench tow (before the first field tow)
+### D. With the Jetson
 
-Rover chocked, the line end tied to the luggage scale on a post at least 5 m away; everyone beside the line,
-glasses on. Free current and tension calibrated (MEASURE_LIST G9).
+1. First without any machine: `cd jetson && python3 -m grappstar serve --sim`, open http://localhost:8080 and run a whole mission on the screen.
+2. Then base and dart connected, on the ground as in C, from the web page: C4 to C7 again.
 
-1. First pull: `reel` with `max_n` 30, then the real one with `max_n` 40 (the first-tows limit).
-2. Read the scale when the base holds: 35 to 45 N. Feel the cover eye after the pull: warm is fine, soft or marked
-   is not (the line turns 39 deg in the eye inside the reel; outside it runs straight, D51g).
-3. Watch the carriage: it must stay on its stop (the line over the lip roller pushes it back by about 12 to 15 N,
-   the springs hold it with 19.9 N).
+### E. On the rover
 
-Pass: holds at 35 to 45 N, the carriage stays home, the eye is unmarked. To slacken: the worm holds the line;
-`retrieve` and `reel` only wind in, so walk the scale end slowly toward the base, standing beside the line.
+1. The base bolted on, the LiPo strapped down. Wheels blocked. One shot with one spring, plug out: does the rover stay where it is?
+2. Two springs, as C2.
+3. Wheels free, on grass: anchor, `tow` up to your limit. Does the rover roll toward the dart?
+4. The whole mission from the web page.
 
-### Stage 8. The anchor in soil
+**Passed** when the rover pulls itself 1 m toward the dart, the dart lets go, and comes home.
 
-The real dart (v37), built and tested to its run sheet. Moist loam.
+### Write down for every shot
 
-1. Place the dart on the soil by hand, tether tied, line slack. Send `/auto` from the operator page.
-2. When ANCHORED: standing beside the line, pull by hand with the luggage scale up to 50 N or until it moves (G7).
-3. Tow limit: the hand result minus 10 N, never above 40 N for the first field tows (firmware cap 50 N). Rover
-   chocked, everyone beside the line: `reel` with your `max_n`.
-4. `stop`, then release the dart (operator page): drills out, pods up. Then reel in and `retrieve` as stage 7.
-
-Pass: anchors, holds at least 20 N in loam, the base stops at its limit, the dart releases and comes home seated.
-
-### Stage 9. Full mission
-
-From the operator page: preflight, point the rover at the target (the rail is fixed at 34 deg: range is set by the
-rover's distance, about 4 m), confirm the fire prompt (the base cocks, takes up the slack and fires), flight video,
-landing verdict, anchor, tow, release, reel home and seat.
-
-Pass: the whole sequence runs with only the expected confirmations, the dart lands within 2 m of the target,
-anchors, the rover is pulled toward it, the dart releases and is reeled home seated. If it fails: note the step and
-the fault code (`mission.jsonl`), then repeat the stage where that step was first tested.
+| Date | Springs | Distance (m) | Dart ok? | Upright by itself? | `ANCHORED` after (s) | Pull that moved it (N) | What went wrong |
+|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
 
 
 ## Expected numbers (physics model)
@@ -3783,8 +3500,8 @@ shows a placeholder; re-run the script after it lands.
 | `base/out` | cad-infra (assembly pipeline) | yes |
 | `base/spec/D51.md` | coordinator (D51 MVP spec) | yes |
 | `base/out/d51/guide.pdf` | cad (D51 build sheet) | NOT YET |
-| `base/out/d51/pack/PRINT_SHEET.md` | cad (D51 print sheet) | NOT YET |
-| `base/out/d51/BOM.md` | cad (D51 bill of materials) | NOT YET |
+| `base/out/d51/pack/PRINT_SHEET.md` | cad (D51 print sheet) | yes |
+| `base/out/d51/BOM.md` | cad (D51 bill of materials) | yes |
 | `base/out/d51/physics/d51_physics.json` | physics (D51) | yes |
 | `base/pack/fit_coupon/COUPON.md` | cad-infra (base fit coupon) | yes |
 | `base/pack/coupons/COUPON_TEST.md` | cad-infra (risk coupons) | yes |
@@ -3819,19 +3536,17 @@ Other documents in the repo: `kedge/V37_PROGRESS.md` (dart design, loads and che
 | AF | Across flats: the spanner size of a nut or hex (M3 nut 5.5 AF) |
 | AWG | Wire size: smaller number = thicker wire. 14 AWG for the wiper, 22 to 28 AWG for signals |
 | Backlash | The small free play between two gears in mesh |
+| Backstop | The one-way bearing in the big gear: that gear can only turn forward, so a drawn sled stays drawn while the drum winds |
 | BASE_SPEC, params.py | The base design description and the file with every shared number (`base/spec/`) |
 | BTS7960 | The big motor driver board that runs the wiper motor in both directions |
-| Backstop | The second one-way bearing, in the big gear hub: the big gear can only turn forward, so a cocked carriage stays cocked while the reel winds (and there is no de-cock) |
-| Bevel pair | Two cone-shaped gears at 90 degrees: in D51 they turn the drive from the wiper shaft onto the lane beside the rail |
-| Cock | Draw the launch springs back to the cock stop. D51 cannot let them back down: a cocked launcher is emptied by firing it |
-| Crush rib | A thin printed rib that squashes to hold a bearing firmly in its seat |
-| CSK20PP, sprag | One-way bearing: turns freely one way, locks the other |
-| D9, D12, D27 ... | Numbered design decisions in `base/spec/DECISIONS.md`; they override older notes |
+| Cock | Draw the launch springs. A drawn launcher cannot be let down again, only shot |
+| Collar | The winch's coupling: a ring on a coarse screw. A soft finger rubs on it, so motor backward walks it into the drum's teeth, forward walks it out |
+| CSK20PP, one-way bearing | A steel ring that turns freely one way and grips the other way |
 | Deadman | A move that stops by itself unless the same command is sent again in time (the `jog` command) |
-| E-clip | A small spring-steel clip that snaps into a groove on a pin to stop it sliding out |
-| estop | Emergency stop command: wiper off (the same as `stop` in D51) |
-| Dog teeth | Square teeth on the face of the winch collar and of the drum that lock together to drive the drum |
-| In line | The D51 line layout: the line runs straight from the top of the winch drum to the dart (decisions D51g, D52) |
+| Decision D51, D53 ... | Numbered design decisions in `base/spec/DECISIONS.md`; the higher number wins |
+| Drum | Winds the rope, behind the rail; free (only lightly braked) when the collar is out |
+| estop | Emergency stop command: motor off |
+| Fuse filament | Two bits of plain 1.75 mm PLA filament through the small gear on the motor: they break before a gear or shaft does |
 | Fuse | Thin link that melts and cuts the power if the current is far too high |
 | Heat-set insert | Brass M3 thread pressed into a printed hole with a hot soldering iron |
 | Hole compensation | Bambu Studio setting that makes printed holes slightly bigger or smaller |
@@ -3839,20 +3554,19 @@ Other documents in the repo: `kedge/V37_PROGRESS.md` (dart design, loads and che
 | Jam nut | A second nut tightened against the first so a screw cannot turn |
 | JSON line | One command or reply as text in curly brackets, for example `{"cmd":"ping"}` |
 | Module (m1.5, m2) | Gear tooth size: pitch diameter = module x number of teeth |
-| N20 | Small 12 mm gearmotor (the dart's motors; the D51 base has none) |
-| Play (lost motion) | The 36 degrees the motor turns before the launch sleeve moves on a forward run: it lets the winch collar screw out first |
+| N20 | Small 12 mm motor with gearbox (the dart's four motors) |
+| Play (lost motion) | The 36 degrees the main shaft turns before the launcher moves: in that time the winch lets go of the drum |
+| Pods, righting leg | The dart's two arms with the drills; the leg that turns it upright |
 | PPA-CF | Strong carbon-filled nylon filament, for loaded gears and keyed shafts |
-| Printed contact | A switch made from an M3 screw head touching an M3 nut |
+| Printed contact | A switch made of a green printed lever and two M3 screw heads that touch |
 | pty | A pretend serial port on the Jetson, used by the fake base for tests |
 | Pull-down / pull-up | A resistor that holds a pin low (or high) when nothing else drives it |
-| Self-tapper | A screw that cuts its own thread into plastic |
-| SHCS | Socket head cap screw (hex key head), ISO 4762 |
-| Shear pin | A printed pin that breaks on purpose to protect the gears from the wiper's full torque |
-| Screw collar | The winch's clutch: a collar on a coarse screw on the drum shaft; a light finger holds it back, so motor backward screws it into the drum's teeth and forward screws it out |
-| Winch drum | The D52 reel: a drum behind the rail that winds the line; free (only a light drag pad) when the collar is out |
-| SW_INDEX | The printed contact on the coupler's 6-bump cam: the firmware counts its edges for the wiper angle |
-| Take-up | The short backward run after each cock step that winds in the slack that step made (the cock is 24 steps of about 17 deg, decisions D51j, D52), and once more at full draw in the fire, so the line is never more than 10 mm loose and tight at the shot |
+| Self-cutting | An M3 screw that cuts its own thread into a 2.6 mm hole in plastic |
+| Sled, yoke | The strip with teeth that the springs pull along the rail, and the wide fork on it that pushes the dart |
+| SW_INDEX | The contact lever at the main gear's six bumps: the program counts them to know the angle |
+| Take-up | The short backward run after each of the 24 steps of a draw: winds in the slack, so the rope never hangs in loops |
 | Telemetry | The status line the base sends 10 times a second (`tel`) |
-| Tether | The Dyneema line between the base and the dart |
+| Tether, line, rope | The braided Dyneema line between base and dart |
 | VTX | The dart's video transmitter (5.8 GHz). Never power it without its antenna |
+| White wheel | The nylon gear in the open wiper motor. It is the only thing of the motor that turns now |
 | XT60 | The yellow battery plug used on the LiPo and its leads |

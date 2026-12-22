@@ -655,3 +655,12 @@ GUESSES in v37 (nothing here was measured on the real part; each is checked by t
 - PPA-CF as printed: 60 / 30 MPa along / across the layers for one strong pull; a line pull test at 150 N proves the post and the frame.
 - soil: the drill tip bites at 150 g; about 49 N holding in loam, 17 N in dry sand (simulation): DART_PULLTEST.md tests 1 and 2.
 - tip-off at launch (11.9 deg a second plus) from the launcher's simulation, not filmed yet.
+
+HARD LANDING, the pods' drive (22 Dec, by hand; was not written down before): nose down at 36 deg and 8.2 m/s the nose impact leaves the
+folded pods nearly unloaded (pivot and hull turn together, 6 rad/s apart), the TAIL SLAP after it (tail about 6.5 m/s) stops the hull's turn
+by about 63 rad/s while the pods want to keep swinging down: 0.16 J and 5 mN m s a pod, about 1.0 N m a pod over 5 ms (hard ground), 0.3 to
+0.5 over 10 to 15 ms (lawn); fits the old simulation's 0.88 N m median / 2.1 N m worst for both. The Ø9 couplers' D sockets on the deploy
+N20's stubs (9.3 mm engaged, flat 0.5 deep) hold 0.47 N m a side without friction, 0.98 with: a median landing holds, the hardest can turn a
+socket on its stub by up to 16 deg, where the drill tips meet the ground. It wears only the socket's FOLDING edge, the deploying edge stays, so the
+dart still anchors; new couplers are 0.1 g on plate B. No latch (the rule since v34) and no soft element in the axle (the tow goes through it).
+Bench step 3b now asks 0.45 N m a pod, never the old 2.1 N m on one pod (it would have broken the coupler).

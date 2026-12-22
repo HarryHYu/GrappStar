@@ -1051,6 +1051,7 @@ def build(P):
     for k in range(len(pieces)):
         if sum(1 for r in rover if r[2] == k) < 3:
             info["warnings"].append(f"deck tile {k + 1} has fewer than 3 rover holes (feet cover its edge)")
+    d51 = getattr(P, "BUILD", "") == "D51"
     for k, pc in enumerate(pieces):
         sol = prim.extrude(prim.shapely_cs(pc), t, z=-t)
         cuts = []
@@ -1058,10 +1059,12 @@ def build(P):
             if pc.buffer(-3.0).contains(Point(hx, hy)):
                 info.setdefault("_ins_ok", set()).add((round(hx, 2), round(hy, 2)))
                 cuts.append(U.insert_hole(hx, hy, 0.0))
+                if d51:                                       # a longer screw goes on through
+                    cuts.append(U.clear_hole(hx, hy, -t - 1, -1.0))
         for (rx, ry, kk) in rover:
             if kk == k:
                 # M3 SHCS from the top, head counterbored flush
-                cuts.append(U.clear_hole(rx, ry, -t - 1, 1, head_top=0.01))
+                cuts.append(U.clear_hole(rx, ry, -t - 1, 1, head_top=0.01, **(dict(head_h=5.0) if d51 else {})))
         # lightening: pockets on the TOP (the underside stays flat on the rover), deck_pocket_depth deep, on a grid,
         # never under a foot, an insert, a rover bolt, a seam or the edge
         if fw["deck_pocket_depth"] > 0:

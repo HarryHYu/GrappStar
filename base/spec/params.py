@@ -439,10 +439,9 @@ D51 = dict(
     reel=dict(kind="winch", rotor_ratio=30.0 / 16.0, spool_r_empty=20.0, spool_r_full=29.0, line_m=12.0,
               layout="D52 SELF-CLUTCHING DRUM behind the rail's rear end: drum axis along world y, the line leaves the TOP "
                      "of the drum tangentially on the line axis, straight through the pusher hole to the tail knot",
-              axis=dict(rail_u=-236.0, rail_y=-3.5, rail_w=57.7, line_w=82.2, eye_u=-236.0,
-                        note="rail frame: the drum centre R_MID (24.5) under the line axis (rail y -3.5, w 82.2, where the "
-                             "v35 tail tie holes put the knot), 57.7 behind the rail rear end; the cocked yoke reaches 24.0 "
-                             "behind it, the flanges stay 4.7 clear of it"),
+              axis=dict(rail_u=-236.0, rail_y=-1.5, rail_w=57.11, line_w=81.6, eye_u=-236.0,
+                        note="D54: the drum centre R_MID (24.5) under the line axis (rail y -1.5, w 81.6, where the "
+                             "v37 tail tie holes put the knot), 58 behind the rail's rear end"),
               train=dict(module=2.5, bus=30, idler=76, drum=16, face=12.0, face_bus=8.0,
                          note="coupler bus gear 30T m2.5 (y 40..48) -> idler 76T on a PPA-CF pin in the drive bracket -> drum "
                               "gear 16T on the drum shaft: drum = 30/16 = 1.875 x wiper, same sense (FORWARD pays out, "
@@ -450,7 +449,7 @@ D51 = dict(
               drum=dict(core_r=20.0, groove_w=10.0, flange_r=31.5, flange_t=2.5, mass_g=26.0, inertia_kg_m2=1.30e-5,
                         note="drum (core, far flange, hub hex) + dog ring (near flange, 6 dogs); mass and inertia from the CAD "
                              "(winch.py, PPA-CF 1.25 g/cm3, 100 percent); line pack 12 m, packing 1.15 mm2 per mm of line"),
-              clutch=dict(thread="2-start right hand, lead 36, 45 deg flanks, d24 / d18 on the PPA-CF drum shaft",
+              clutch=dict(thread="2-start right hand, lead 36, 45 deg flanks, d26 / d20 on the PPA-CF drum shaft",
                           travel_mm=5.5, engage_mm=4.5, dogs=6, dog_h_mm=5.0, dog_deg=25.0, clutch_deg=29.33,
                           finger_n=0.8, drag_pad_n=1.5,
                           note="the collar lags the shaft (finger), so the screw moves it: BACKWARD screws it into the drum's "
@@ -470,8 +469,9 @@ D51 = dict(
     trips_a=dict(cock=8.0, take_up=3.0, tow=6.5, reel_in=5.0, approach=3.0, blank_ms=50, hold_ms=30, tow_avg_ms=200),
     # ---- CAD keys
     pitch_deg=34.0,
-    reel_mount=dict(block_u=(-190.27, -178.27), block_w=(24.0, 58.0), half_width=28.0, screws="4 x M3 x 20 from the block front "
-                    "into the winch frame's rear plate", note="the winch frame hangs on the rail's rear end, under the cocked yoke (w <= 58)"),
+    reel_mount=dict(block_u=(-178.0, -166.0), block_w=(19.0, 53.0), half_width=44.5, screws="3 x M3 x 8 from behind through the "
+                    "winch frame's front wall into the rail's rear end, two loose square blocks between them",
+                    note="D54: the winch frame bolts to the rail's rear end, under the cocked yoke and sled; it stands on a table on its floor"),
     backstop=dict(part="CSK20PP #2 in the big gear hub on a fixed d20 keyed stub", sense="big gear turns forward (cock) only"),
     cock_frac=233.02 / 240.87,           # carriage travel at the cock stop (411) / stroke (release table, 0.567 mm per deg)
     # ---- firmware keys (D51j, D52): the INTERLEAVED cock. The line runs from the drum top to the pusher, so the cock (the
@@ -493,7 +493,7 @@ D51 = dict(
                          "last 10 deg of the play (soft take-up of the play: no knock on the shear pin); t_fwd_s / t_back_s "
                          "include the 300 ms reversal gap; 48 reversals, about 28 s for the whole cock"),
     spring_guard=False,
-    footprint=dict(x=(-187.5, 60.4), y=(-83.0, 190.0)),       # D51 compact deck (one tile long, two wide)
+    footprint=dict(x=(-185.5, 53.3), y=(-83.0, 196.0)),       # D54 deck: 239 long (one tile), two tiles wide
 )
 # ------------------------------------------------------------------------------------------------ D53: the real wiper motor
 # D53 (22 Dec 2026): the wiper's own output shaft does not turn any more (Harry took the oscillating linkage out); the
@@ -535,19 +535,18 @@ if BUILD == "D51":
     LAYOUT = dict(LAYOUT)
     LAYOUT["footprint"] = dict(x=D51["footprint"]["x"], y=D51["footprint"]["y"],
                                note="D51 compact: motor, drive bracket, electronics bay (under the rail rear), the Jetson on the "
-                                    "deck front and the end block on two deck tiles; the D52 winch drum hangs on the rail's rear "
-                                    "end, just behind the deck")
+                                    "deck front and the launcher's two side plates on two deck tiles; the winch hangs on the "
+                                    "rail's rear end, just behind the deck")
     LAYOUT["axes"] = dict(LAYOUT["axes"])
     LAYOUT["axes"].pop("reel_unit_capstan", None)
     LAYOUT["axes"].pop("aim_crank", None)
     _ca, _sa = math.cos(math.radians(D51["pitch_deg"])), math.sin(math.radians(D51["pitch_deg"]))
     _AX = _R["axis"]
     _XD, _ZD = _AX["rail_u"] * _ca - _AX["rail_w"] * _sa, _AX["rail_u"] * _sa + _AX["rail_w"] * _ca
-    LAYOUT["axes"]["winch_drum"] = dict(owner="winch", origin=(_XD, 0.0, _ZD), axis=(0, 1, 0), y=(35.5, 163.0),
-                                        note="D52 drum shaft (world y): drum gear 36..48, gear cheek 49..55, mid cheek 91.2..97.2, "
-                                             "screw 98..121.5 under the collar, dog ring 121.5..131.5, groove 131.5..141.5 (the "
-                                             "line plane y 136.5), far flange 141.5..144, shoulder 144.5..153.5, far cheek "
-                                             "154.5..160.5")
+    LAYOUT["axes"]["winch_drum"] = dict(owner="winch", origin=(_XD, 0.0, _ZD), axis=(0, 1, 0), y=(27.0, 164.5),
+                                        note="D54 winch shaft (world y): winch gear 27..48, gear wall 49..56, middle wall 84..91, "
+                                             "screw 92..115.5 under the collar, drum 115.5..146 (line plane y 138.5), shoulder "
+                                             "146.5..154.5, far wall 155.5..162.5")
     _A, _B = 2.5 * (30 + 76) / 2.0 + 0.15, 2.5 * (76 + 16) / 2.0 + 0.15
     _DD = math.hypot(_XD, _ZD)
     _XA = (_A * _A - _B * _B + _DD * _DD) / (2 * _DD)
@@ -557,17 +556,15 @@ if BUILD == "D51":
     _I2 = (_XA * _EX + _H * _EZ, _XA * _EZ - _H * _EX)
     _XI, _ZI = max((_I1, _I2), key=lambda q: q[1])
     LAYOUT["axes"]["winch_idler"] = dict(owner="winch", origin=(_XI, 0.0, _ZI), axis=(0, 1, 0), y=(36.0, 48.0),
-                                         note="idler 76T m2.5 on the coupler's 30T bus gear and the drum gear 16T, on a PPA-CF "
-                                              "pin pressed into the drive bracket")
+                                         note="big winch gear 76T m2.5 between the main gear's 30T ring and the winch gear 16T, on "
+                                              "the gear stand's d20 post")
     LAYOUT["stack"] = [
-        dict(y=(0.5, 46.0), part="drum_coupler: hub on the wiper shaft, printed shear pin d4.8 (about 7 N m, D51i), SW_INDEX cam y 33.5..38.5", owner="cad-drum"),
-        dict(y=(40.0, 48.0), part="bus gear m2.5 30T on the coupler (D52): drives the winch idler 76T", owner="cad-drum"),
-        dict(y=(33.0, 59.5), part="D52 winch idler 76T (y 36..48) on its axle pin (head 33..36, bracket plate 48.5..53.5, boss to 59.5)", owner="winch"),
-        dict(y=(100.5, 111.0), part="D51 launch sleeve hex ring (one part with the sleeve): on the shaft hex with 36 deg of lost motion (D52)", owner="cad-launch"),
-        dict(y=(111.0, 182.0), part="LAUNCH sleeve: flange, rail cheek journals, drive gear 26T m2.5 on sprag #1 (y 142.5..158.5)", owner="cad-launch"),
-        dict(y=(174.5, 184.0), part="sleeve outboard bushing (to y 182) and thrust lip in the D51 end block", owner="winch"),
-        dict(y=(106.0, 188.3), part="main shaft d12 spigot through the launch sleeve", owner="cad-drum"),
-        dict(y=(185.0, 191.5), part="spigot end cap (the old magnet cap: holds the shaft endwise)", owner="cad-drum"),
+        dict(y=(-8.0, 25.0), part="motor plate and its d26 stub (D53)", owner="motor"),
+        dict(y=(2.0, 62.0), part="main gear (drum_coupler): 44T y 2..14, index bumps y 17..22, 30T y 36..48, hex socket", owner="cad-drum"),
+        dict(y=(28.6, 125.5), part="main shaft: hex 22 to y 102.9, 45 deg cone, d12 end inside the launch sleeve", owner="cad-drum"),
+        dict(y=(48.5, 56.5), part="gear stand plate (its post and the index tower reach back to y 35.6 and 15.5)", owner="winch"),
+        dict(y=(92.5, 199.0), part="launch sleeve: hex cup y 92.5..103.5 (36 deg of play), right plate y 104..112, drive gear y 142..159, "
+                                   "left plate y 168..176, hex 17 for the hand crank y 187..199", owner="cad-launch"),
     ]
     LAYOUT["keep_out"] = dict(rail="rail fixed at 34 deg", line="D52 line: from the top of the drum straight on the line axis through the pusher hole to the tail knot (no pulley)")
     SPRAG = dict(SPRAG, roles={1: "spring cock and fire (drive gear)", 2: "big gear backstop (D51)"})
@@ -578,7 +575,7 @@ if BUILD == "D51":
     DART = dict(DART, mass_kg=0.2496, version="v35", folded_bbox=dict(x=(0.0, 152.0), y=(-40.5, 40.5), z=(-21.0, 21.3)),
                 tether="tail face, two d2.0 holes, tied to itself (v34/v35 tail tie)")
     AIM = dict(AIM, pitch_min=D51["pitch_deg"], pitch_max=D51["pitch_deg"], fixed=True,
-               note="D51: no aim train; the rail is fixed at D51 pitch_deg by the end block (its pad on the rail wall)")
+               note="D51: no aim train; the rail angle D51 pitch_deg is cut into the launcher's two side plates (D54)")
     LAUNCH = dict(LAUNCH, spring_guard=False, fixed_pitch=D51["pitch_deg"],
                   carriage_mass_g=88.0,   # D51i estimate: as built 80.5 g + the yoke's centre spring post (6 g) + its peg (1 g)
                   flight=dict(range_m=6.80, apex_m=1.67, pitch_deg=D51["pitch_deg"], t_flight_s=1.04, v_muzzle=9.17,
@@ -588,7 +585,7 @@ if BUILD == "D51":
     REEL = dict(owner="winch", winch=D51["reel"], tow_limit_n=D51["tension"]["tow_limit_n"],
                 tow_limit_max_n=D51["tension"]["tow_limit_max_n"], current_trips_a=D51["trips_a"],
                 rover_mount=REEL.get("rover_mount", "flat deck"))
-    FRAMEWORK = dict(FRAMEWORK,
+    FRAMEWORK = dict(FRAMEWORK, deck_margin=4.0,
                      ebay=dict(x=(-181.5, -57.5), y=(60.0, 184.0), yaw=270.0,
                                note="D51 compact: under the rail's rear half behind the drive bracket; the wire exits face the "
                                     "motor (+x), the USB faces the deck's rear edge"),

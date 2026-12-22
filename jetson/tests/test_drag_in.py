@@ -8,7 +8,7 @@ from grappstar.ballistics import Ballistics
 from grappstar.mission import DRILL_SEQS, MissionConfig
 from mission_harness import SCALE, Rig
 
-LOOSE = Ballistics.load().at_pitch()["overrun_m"]              # what the physics says runs off the drum after the landing
+LOOSE = Ballistics.load().with_range(3.8).at_pitch()["overrun_m"]     # what runs off the drum after a landing at the harness' 3.8 m
 
 
 class DragRig(Rig):

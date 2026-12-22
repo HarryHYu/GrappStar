@@ -13,8 +13,8 @@ analysed.
 
 | What | Result |
 |---|---|
-| Fast suite: `python3 -m pytest` | @FAST@ |
-| With the real base firmware logic and the real dart firmware in a simulator: `python3 -m pytest -m slow` | @SLOW@ |
+| Fast suite: `python3 -m pytest` | 467 of 467, 16 minutes (one expectation in `test_drag_in.py` was corrected after the full run, that file then ran again) |
+| With the real base firmware logic and the real dart firmware in a simulator: `python3 -m pytest -m slow` | 19 of 19, 6 minutes |
 | Whole missions with both firmwares and this program: `systest/` | @SYS@ |
 | How well the dart vision works on artificial flights | README section 13 |
 
@@ -40,7 +40,7 @@ analysed.
 
 ## Numbers that are guesses
 
-`drag_in_slack_m` 1.0 and `drag_in_max_n`, the expected distance (6.0 / 4.4 / 2.0 m for three, two, one spring: physics),
+the loose line after a landing (1.0 m from the physics, `drag_in_slack_m`), `drag_in_max_n`, the expected distance (6.0 / 4.4 / 2.0 m for three, two, one spring: physics),
 `dart_video_latency_s` 0.06, `dart_hfov_deg` 135, `imu_axes`, `deck_height`, `tow_limit` 40 N (use what the dart really held by hand, minus
 10 N), all time limits in `MissionConfig`, and every threshold of the vision (tuned on artificial pictures only).
 

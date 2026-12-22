@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run every test suite in the repo and print one summary line per suite. About 45 minutes; the longest are the Jetson tests
+# Run every test suite in the repo and print one summary line per suite. About 75 minutes; the longest are the Jetson tests
 # and the whole missions.
 # Usage: scripts/check_all.sh            (from the repo root)
 # Python env for CAD and physics: kedge/.venv (kedge/setup_mac.sh or: python3 -m venv kedge/.venv &&

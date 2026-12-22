@@ -1530,6 +1530,7 @@ def build_hatch():
     sh = fl + pl
     for s in (1, -1):                                                                        # fill under the hump's sides (no 0.1 slit / fin)
         sh = sh + bx(x0, x1, s * 5.0, s * 6.55, zb + 0.45, LID_Z + 0.85)                              # (over the Ø9 couplers too)
+    sh = sh + bx(53.4, 57.3, -5.1, 5.1, zb + 1.7, zb + 1.95)                                # 22 Dec: fills a sealed 0.15 mm slit inside the lid (found by slicing)
     for s in (1, -1):                                                                        # v37: two front tongues 2.05 x 1.6 (beside the worm box,
         sh = sh + bx(X_FB - 3.0, x0 + 0.6, s * LID_TG[0], s * LID_TG[1], zb, zb + LID_TG[2])     # inside the leg's cheeks), flat on the bed
     for s in (1, -1):

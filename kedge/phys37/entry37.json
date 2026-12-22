@@ -1,0 +1,227 @@
+{
+ "tips_touch_at_deg": 17.3,
+ "deployed_deg": 46.75,
+ "dart_slides_aft_mm": 107,
+ "pitch_mm": 12,
+ "rpm": 100,
+ "feed_time_s": 5.4,
+ "statics": [
+  {
+   "pods_deg": 17.3,
+   "pull_N": 0,
+   "tail_up_deg": 0.0,
+   "drill_below_level_deg": 17.3,
+   "tips_down_N_each": 0.6,
+   "push_along_drill_N_each": 0.18,
+   "across_N_each": 0.57,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 17.3,
+   "pull_N": 1,
+   "tail_up_deg": 0.0,
+   "drill_below_level_deg": 17.3,
+   "tips_down_N_each": 0.61,
+   "push_along_drill_N_each": 0.66,
+   "across_N_each": 0.44,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 17.3,
+   "pull_N": 2,
+   "tail_up_deg": 0.0,
+   "drill_below_level_deg": 17.3,
+   "tips_down_N_each": 0.63,
+   "push_along_drill_N_each": 1.14,
+   "across_N_each": 0.3,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 17.3,
+   "pull_N": 3,
+   "tail_up_deg": 0.0,
+   "drill_below_level_deg": 17.3,
+   "tips_down_N_each": 0.64,
+   "push_along_drill_N_each": 1.61,
+   "across_N_each": 0.17,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 17.3,
+   "pull_N": 5,
+   "tail_up_deg": 0.0,
+   "drill_below_level_deg": 17.3,
+   "tips_down_N_each": 0.67,
+   "push_along_drill_N_each": 2.57,
+   "across_N_each": -0.1,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 25,
+   "pull_N": 0,
+   "tail_up_deg": 6.1,
+   "drill_below_level_deg": 18.9,
+   "tips_down_N_each": 0.59,
+   "push_along_drill_N_each": 0.19,
+   "across_N_each": 0.56,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 25,
+   "pull_N": 1,
+   "tail_up_deg": 6.1,
+   "drill_below_level_deg": 18.9,
+   "tips_down_N_each": 0.67,
+   "push_along_drill_N_each": 0.69,
+   "across_N_each": 0.47,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 25,
+   "pull_N": 2,
+   "tail_up_deg": 6.1,
+   "drill_below_level_deg": 18.9,
+   "tips_down_N_each": 0.74,
+   "push_along_drill_N_each": 1.18,
+   "across_N_each": 0.38,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 25,
+   "pull_N": 3,
+   "tail_up_deg": 6.1,
+   "drill_below_level_deg": 18.9,
+   "tips_down_N_each": 0.82,
+   "push_along_drill_N_each": 1.68,
+   "across_N_each": 0.29,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 25,
+   "pull_N": 5,
+   "tail_up_deg": 6.1,
+   "drill_below_level_deg": 18.9,
+   "tips_down_N_each": 0.97,
+   "push_along_drill_N_each": 2.67,
+   "across_N_each": 0.11,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 35,
+   "pull_N": 0,
+   "tail_up_deg": 14.2,
+   "drill_below_level_deg": 20.8,
+   "tips_down_N_each": 0.57,
+   "push_along_drill_N_each": 0.2,
+   "across_N_each": 0.54,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 35,
+   "pull_N": 1,
+   "tail_up_deg": 14.2,
+   "drill_below_level_deg": 20.8,
+   "tips_down_N_each": 0.74,
+   "push_along_drill_N_each": 0.73,
+   "across_N_each": 0.51,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 35,
+   "pull_N": 2,
+   "tail_up_deg": 14.2,
+   "drill_below_level_deg": 20.8,
+   "tips_down_N_each": 0.9,
+   "push_along_drill_N_each": 1.25,
+   "across_N_each": 0.49,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 35,
+   "pull_N": 3,
+   "tail_up_deg": 14.2,
+   "drill_below_level_deg": 20.8,
+   "tips_down_N_each": 1.06,
+   "push_along_drill_N_each": 1.77,
+   "across_N_each": 0.46,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 35,
+   "pull_N": 5,
+   "tail_up_deg": 14.2,
+   "drill_below_level_deg": 20.8,
+   "tips_down_N_each": 0.99,
+   "push_along_drill_N_each": 2.68,
+   "across_N_each": 0.04,
+   "nose_lifts": true
+  },
+  {
+   "pods_deg": 46.75,
+   "pull_N": 0,
+   "tail_up_deg": 24.2,
+   "drill_below_level_deg": 22.5,
+   "tips_down_N_each": 0.53,
+   "push_along_drill_N_each": 0.2,
+   "across_N_each": 0.49,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 46.75,
+   "pull_N": 1,
+   "tail_up_deg": 24.2,
+   "drill_below_level_deg": 22.5,
+   "tips_down_N_each": 0.81,
+   "push_along_drill_N_each": 0.77,
+   "across_N_each": 0.56,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 46.75,
+   "pull_N": 2,
+   "tail_up_deg": 24.2,
+   "drill_below_level_deg": 22.5,
+   "tips_down_N_each": 1.09,
+   "push_along_drill_N_each": 1.34,
+   "across_N_each": 0.63,
+   "nose_lifts": false
+  },
+  {
+   "pods_deg": 46.75,
+   "pull_N": 3,
+   "tail_up_deg": 24.2,
+   "drill_below_level_deg": 22.5,
+   "tips_down_N_each": 1.09,
+   "push_along_drill_N_each": 1.8,
+   "across_N_each": 0.44,
+   "nose_lifts": true
+  },
+  {
+   "pods_deg": 46.75,
+   "pull_N": 5,
+   "tail_up_deg": 24.2,
+   "drill_below_level_deg": 22.5,
+   "tips_down_N_each": 0.99,
+   "push_along_drill_N_each": 2.68,
+   "across_N_each": -0.04,
+   "nose_lifts": true
+  }
+ ],
+ "point_goes_in_before_any_screwing_mm": {
+  "loose garden bed 0.1 MPa": {
+   "pull 0 N": 2.6,
+   "pull 2 N": 9.2,
+   "pull 5 N": 13.6
+  },
+  "moist loam 0.4 MPa": {
+   "pull 0 N": 0.5,
+   "pull 2 N": 3.8,
+   "pull 5 N": 6.0
+  },
+  "lawn 1.0 MPa": {
+   "pull 0 N": 0,
+   "pull 2 N": 1.8,
+   "pull 5 N": 3.2
+  }
+ }
+}

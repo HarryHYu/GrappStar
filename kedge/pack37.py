@@ -99,7 +99,7 @@ if os.path.isdir(CP):
     CM = {os.path.basename(f)[:-4]: trimesh.load(f, force="mesh") for f in sorted(glob.glob(os.path.join(CP, "coupon_*.stl")))}
     for pl, mat, keep in (("0_PLA_fit_coupon", "PLA", lambda n: "tpu" not in n), ("0b_TPU_fit_coupon_rings", "TPU", lambda n: "tpu" in n)):
         names = [n for n in CM if keep(n)]
-        placed = place(CM, names, bed=200.0, gap=5.0)
+        placed = place(CM, names, bed=215.0, gap=9.0)                        # 22 Dec: 9 apart (5 let the lock wire stubs' supports touch in the slicer)
         sc = trimesh.Scene(); [sc.add_geometry(m, node_name=n, geom_name=n) for n, m in placed.items()]
         sc.export(f"{PK}/plate_{pl}.3mf")
         g = sum(m.volume for m in placed.values()) / 1000 * RHO[mat]; h = sum(m.volume for m in placed.values()) / RATE[mat] / 3600 + 0.15

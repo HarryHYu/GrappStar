@@ -50,7 +50,7 @@ E += [p("KEDGE dart v37: build day run sheet", H1),
         "(nothing touches, the pods, the leg and the drill leads swing clear at 1° steps, the hard stops catch them, every slide in this sheet's order goes in and out clear: check37 CLEAN)."),
       p("Rules for the whole day: the power loop plug stays OUT while you solder, move a wire or plug in USB. Never let the two cells touch metal "
         "together. One step at a time; each step says what you should see before you move on. Detailed wiring help: firmware/dart/WIRING.md and BENCH_TEST.md.")]
-E += [p("0. Fit coupon FIRST (about 1.5 hours PLA plus a few minutes of TPU)", H2),
+E += [p("0. Fit coupon FIRST (PLA plate 0, then a small TPU plate 0b)", H2),
       p("Your printer decides the fits, so test them before the long prints. Print plate 0 (PLA) and plate 0b (TPU rings and plugs). Each test has three "
         "versions marked with 1, 2 or 3 notches (1 = tightest). Every feature lies on the bed the way it does in the real part (the frame's holes are horizontal, the arm's can tube lies down). "
         "For each row write down the notch count that works best, then send the list to Claude: "
@@ -75,14 +75,17 @@ E += [p("0a. PLA TEST PRINT first (you print in PLA before the real materials)",
       p("Print in this order and check each plate before the next. Same files, same orientations and supports as the real parts (the frame belly down, "
         "the covers standing on their tail ends, the leg crown down, the arms on the head's flat face, the augers point up); every plate fits your 256 bed with a margin. "
         "Tree supports, build plate only; pull them off SIDEWAYS from thin edges (the leg's pad ends, the frame's lobes), never by levering against a thin wall."),
-      p("1) Plate 0 (the fit coupon, PLA, about %.1f h) and 0b (TPU rings): do section 0 and send Claude the notch list. "
+      p("1) Plate 0 (the fit coupon, PLA, about %.0f g) and 0b (TPU rings): do section 0 and send Claude the notch list. Plates T, U and D are made at version 2 of every row: "
+        "if 2 fits best everywhere, print them as they are; if not, Claude resizes them first. Load plate D in the same TPU session if row F and row I both like version 2. "
         "2) Plate T (%s; %.0f x %.0f mm, about %.0f g): check that the covers slide on from the tail and off again, the decks slide in and seat, the leg N20 holder pushes up into its well, "
-        "the tail cover fits with its two screws (heat-set inserts in PLA at about 220 °C), the nose snaps on and pulls off, and the line threads round the post with the paperclip (step 4.%d; the pull test: 40 N at most on PLA). "
+        "the tail cover fits with its two screws (heat-set inserts in PLA at about 220 °C), and the line threads round the post with the paperclip (step 4.%d; the pull test: 40 N at most on PLA). "
         "3) Plate U (%s; %.0f x %.0f mm, about %.0f g): check that each pod swings on its couplers from folded to its stop, the auger slides on its arm and the lock wire goes round, "
-        "the leg swings 0 to 180° on its couplers with no play you can feel at the pad, and the leg and its couplers come off as section 5 says. Write down anything that is tight or loose for Claude."
-        % (PR["plates"].get("0_PLA_fit_coupon", {}).get("est_hours", 1.8),
+        "the leg swings 0 to 180° on its couplers with no play you can feel at the pad, and the leg and its couplers come off as section 5 says. 4) Plate D in its real TPU (nose, two cell clamps, two leg plugs, about %.0f g): not in PLA, because these parts work by "
+        "stretching and a PLA nose can crack at its snap. Check that the nose clicks on and pulls off by hand, the clamps stop the cells rattling and the plugs hold the leg couplers in. "
+        "Write down anything that is tight or loose for Claude."
+        % (PR["plates"].get("0_PLA_fit_coupon", {}).get("grams", 65),
            ", ".join(FITP.get("T", {}).get("parts", [])), *(FITP.get("T", {}).get("footprint_mm", [0, 0])[:2]), FITP.get("T", {}).get("grams_PLA", 0), ST["line"],
-           ", ".join(FITP.get("U", {}).get("parts", [])), *(FITP.get("U", {}).get("footprint_mm", [0, 0])[:2]), FITP.get("U", {}).get("grams_PLA", 0)), S)]
+           ", ".join(FITP.get("U", {}).get("parts", [])), *(FITP.get("U", {}).get("footprint_mm", [0, 0])[:2]), FITP.get("U", {}).get("grams_PLA", 0), PR["plates"].get("D_TPU_nose_clamps_plugs", {}).get("grams", 7)), S)]
 E += [p("1. Print (after the coupon is done and the fit table is set)", H2),
       p("Plate B first: its small parts check your PPA-CF settings before the long frame print. Dry the PPA-CF (it takes up water) and use a hardened nozzle. "
         "Every part at 100 % infill, all materials. Hours are estimates; the slicer decides. Print from the 3MF / STL files: they carry the "
@@ -217,7 +220,8 @@ E += steps(["Key 2 (hold): the leg N20 stubs turn the way that lifts the leg up 
             "Then set the stub flats (step 4.%d) and finish the assembly. With the pods and leg fitted: run each key in short bursts. The pods stop on their deploy stops at %.2f° and on their fold stops at 0°; the leg stops on its groove floor folded and in the nose flute at the far rest; the drill leads follow the pods without pulling tight (the slot grips them: the span outside keeps its length and bows up and out when the pod folds)." % (ST["flats"], P["DEPLOY_DEG"]),
             "LEG CHEEK CHECK (round 4, once, on the bench): raise the leg to about 90° with the motor, then power OFF. Stand the dart on its tail (nose up) and hold it: the leg now sticks out sideways, level. Hang 0.5 kg (a water bottle on a string) on the leg's pad end for 10 s; then hold the dart nose down and do it again (the weight now pulls the other way). That is about 0.6 N m, the most the righting sim asks of the leg. Look at each leg cheek's slot (under the coupler, on the leg's side) with a torch: it must not open, nothing creaks and the leg comes back to where it was. If the leg turns under the weight with the motor off, a coupler has slipped on its stub: reprint the two leg couplers (plate B, 0.1 g each: they are the part meant to give first) and tell Claude.",
             "LINE PULL TEST (once, before the first launch): hook a luggage scale on the line about 30 cm behind the tail, hold the dart by its body and pull straight back along the dart, slowly, to 40 N (4 kg on the scale) on a PLA test frame, 150 N (15 kg) on the PPA-CF frame; hold 5 s. Nothing may creak; look at the tie block through the window. Never pull more than that.",
-            "Then the yard pull test: kedge/DART_PULLTEST.md (luggage scale)."])
+            "DRILL BITE TEST (outdoors, 5 minutes, worth doing as soon as ONE drill is printed): one drill motor with its auger in your hand, turning the way that screws in. Practise on a kitchen scale how 20 g, 150 g and 300 g feel. Then lean the drill over, about halfway between flat and 45°, tip on the soil, and press that hard: garden bed, lawn, dry dirt. It should pull itself in within about 5 s at 150 g. If it does not, send a video before printing more. A gentle pull on the line (about 200 to 300 g) helps the whole dart in the same way: its tips point back toward the rover and dig in like a ship's anchor.",
+            "Then the yard tests with the whole dart: DART_PULLTEST.md in the docs folder (test 1: do the drills go in, with the line slack and with a gentle pull; test 2: how hard can the rover pull)."])
 E += [p("Checks behind this sheet: check37 CLEAN at 1° (pods, leg and the drill leads' free spans), hard stops deploy +2.5° %.1f mm3 and fold -3° %.1f mm3 of overlap (they catch), every slide clear in and out (incl. the cell clamps, the couplers, the leg plugs, the leg N20 and holder coming out downward, the leg lifting off, the top cover past the raised leg); deck 1 clear when the clamps push it up; walls 1.2 and up; launcher fit; STEP files reimport valid." %
         (C["stops"]["deploy_+2.5"], C["stops"]["fold_-3"]), S)]
 doc = SimpleDocTemplate(PK + "/KEDGE_v37_run_sheet.pdf", pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=12 * mm, bottomMargin=12 * mm, title="KEDGE v37 run sheet", author="")

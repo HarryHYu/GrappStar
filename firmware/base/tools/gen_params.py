@@ -45,7 +45,9 @@ PHYS = {
     "P_PHYS_RANGE_M": ("at_34", "range_m"), "P_PHYS_T_FLIGHT_S": ("at_34", "t_flight_s"),
     "P_PHYS_LOOSE_AFTER_LANDING_M": ("at_34", "overrun_after_landing_m"),
     "P_PHYS_COCK_NM_FULL": ("cock", "torque_nm_full"), "P_PHYS_PRELOAD_N": ("tow_push", "preload_n"),
-    "P_PHYS_SPRING_FULL_N": ("launch_accel", "f_carriage_full_n"),
+    "P_PHYS_SPRING_FULL_N": ("launch_accel", "f_carriage_full_n"), "P_PHYS_SPRINGS": ("n_springs",),
+    "P_PHYS_DRIVE_EFF": ("reel", "drive_efficiency"),
+    "P_PHYS_LINE_GAIN": ("reel", "path_gain_tow"),           # the line's turn over the sled's nose: drum side / dart side
 }
 # top-level params.py blocks the D51 firmware reads (None = every block, used by the generator tests)
 BLOCKS = ["WIPER", "BATTERY", "LINE", "D51"]
@@ -136,7 +138,7 @@ def emit(lines, parts, v, warn):
         pass  # functions, modules, classes: not data
 
 
-def main_shaft(P, chain, warn):
+def main_shaft(P, chain, warn, reel_phys=None):
     """{name: value} of the motor at the main shaft (P_MAIN_*), and a check of the tension law against it."""
     M = P.get("MOTOR") or {}
     W = P["WIPER"]
@@ -154,9 +156,9 @@ def main_shaft(P, chain, warn):
         r = dict(n0=M["n0_rpm"] / M["ratio"], nm=M["stall_nm"] * gain, a=M["stall_a"], free=M["free_a"], ratio=M["ratio"], meas=bool(M.get("measured")))
     if not r["meas"]:
         warn.append("the motor is not measured yet: P_MAIN_* (speed, torque, currents) are guesses")
-    # the tension law k = (N m per A at the main shaft) x drive / (drum ratio x pack radius) x path (physics d51.py)
-    reel, t = P["D51"]["reel"], P["D51"]["tension"]
-    k = r["nm"] / (r["a"] - r["free"]) * 0.904 / (reel["rotor_ratio"] * reel["spool_r_full"] / 1000.0) * 0.98
+    # the tension law k = (N m per A at the main shaft) x drive / (drum ratio x pack radius) / path (physics d51.py)
+    reel, t, rp = P["D51"]["reel"], P["D51"]["tension"], reel_phys or {}
+    k = r["nm"] / (r["a"] - r["free"]) * rp.get("drive_efficiency", 0.9) / (reel["rotor_ratio"] * reel["spool_r_full"] / 1000.0) / rp.get("path_gain_tow", 1.0)
     if abs(k / t["k_n_per_a"] - 1) > 0.10:
         warn.append("D51 tension.k_n_per_a is %.2f, but this motor and drum give about %.1f: check params.py (the tow limit leans on it)"
                     % (t["k_n_per_a"], k))
@@ -183,7 +185,11 @@ def generate(inp, out, blocks=None, build=None, phys=None, chain=DEF_CHAIN):
         emit(lines, [k], v, warn)
     if blocks is not None and "D51" in P:
         lines.append("// the motor at the main shaft (all firmware angles are main shaft angles)")
-        for name, v in main_shaft(P, chain, warn).items():
+        rp = None
+        if phys:
+            with open(phys) as f:
+                rp = json.load(f).get("reel")
+        for name, v in main_shaft(P, chain, warn, rp).items():
             lines.append("#define %s %s" % (name, fnum(v)))
     if phys:
         with open(phys) as f:
@@ -197,11 +203,21 @@ def generate(inp, out, blocks=None, build=None, phys=None, chain=DEF_CHAIN):
                 lines.append("#define %s %s" % (name, fnum(float(v))))
             else:
                 warn.append("no %s in %s" % (".".join(path), os.path.basename(phys)))
-        # the close-tow cap: how far the lip roller stands above the dart's line knot, and the push the springs hold with margin
-        r = J["tow_push"]["rows"][1]
-        bend = math.radians(r["bend_deg"])
-        lines.append("#define P_PHYS_LIP_DROP_M %s" % fnum(round(r["dart_m"] * math.tan(bend - math.radians(P["D51"]["rail_deg"])), 3)))
-        lines.append("#define P_PHYS_TOW_PUSH_MAX_N %s" % fnum(round(r["t_max_with_margin_n"] * (1 - math.cos(bend)), 2)))
+        # the close-tow cap: how far the line's last turn on the base (the sled's nose) stands above the dart's line knot, and
+        # the push the springs hold with margin. push per N = line gain - cos(bend); checked against every row of the physics
+        rows, gain = J["tow_push"]["rows"], float(J["reel"]["path_gain_tow"])
+        r = rows[1]
+        drop = r["dart_m"] * math.tan(math.radians(r["bend_deg"] - P["D51"]["rail_deg"]))
+        push = r["t_max_with_margin_n"] * (gain - math.cos(math.radians(r["bend_deg"])))
+        for q in rows:
+            bend = math.radians(P["D51"]["rail_deg"]) + math.atan(drop / q["dart_m"])
+            cap = push / (gain - math.cos(bend))
+            if abs(cap / q["t_max_with_margin_n"] - 1) > 0.03:
+                warn.append("ERROR: the close-tow cap law gives %.1f N at %.1f m, the physics says %.1f" % (cap, q["dart_m"], q["t_max_with_margin_n"]))
+        used = J["tow_push"].get("preload_used_n", J["tow_push"]["preload_n"])
+        lines.append("#define P_PHYS_LIP_DROP_M %s" % fnum(round(drop, 3)))
+        lines.append("#define P_PHYS_TOW_PUSH_MAX_N %s" % fnum(round(push, 2)))
+        lines.append("#define P_PHYS_TOW_PUSH_SPRINGS %s" % fnum(round(used / J["tow_push"]["preload_n"] * J["n_springs"])))
     lines.append("")
     defined = {"P_VERSION"} | {l.split()[1] for l in lines if l.startswith("#define ")}
     defined |= {l.split()[3].split("[")[0] for l in lines if l.startswith("static const")}

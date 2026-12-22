@@ -165,6 +165,9 @@ static void testPersist() {
   { gb::Base B; float cock = B.c.cockTripA; B.c.cockTripA = cock + 1;      // a newer firmware with another params number
     B.restoreTun(&kept); B.begin(0);
     CHECK(B.c.kNperA == 13.5f && B.tensionCal && B.c.cockTripA == cock + 1, "the calibration is kept, everything else comes from the firmware"); }
+  { Rig R; R.B.io.saveTun = [](const gb::Tun& x) { kept = x; have = true; };
+    R.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"springs\",\"val\":1}"); R.run(500); gb::Base B; B.restoreTun(&kept); B.begin(0);
+    CHECK(B.c.springs == 1 && B.weak() && B.m.play == B.c.playDeg - B.c.weakAheadDeg, "the number of springs is kept over a power cycle, and used"); }
 }
 
 // ------------------------------------------------------------------------------------------------ protocol
@@ -259,7 +262,7 @@ static void testCockSpread() {
   srand(4); auto U = [](double a, double b) { return a + (b - a) * (rand() / (RAND_MAX + 1.0)); };
   double lo = 1e9, hi = -1e9, sl = 0, ms = 0, rel = 0; int bad = 0;
   for (int i = 0; i < 60; i++) {
-    Rig R; S.rnd = 100 + i; S.playDeg = U(34, 38); S.lockDeg = U(0, 1.5); S.backDeg = U(0, 1); S.dogMax = U(0, 18.7); S.landDeg = U(22, 26); S.camOff = U(0, 60);
+    Rig R; S.rnd = 100 + i; S.playDeg = U(34, 38); S.lockDeg = U(0, 1.5); S.backDeg = U(0, 1); S.dogMax = U(0, 18.7); S.landDeg = U(22, 26); S.camOff = U(0, 60); S.seatOpenDeg = U(4, 16);
     S.n0rpm *= U(0.8, 1.2); S.stallNm *= U(0.85, 1.2); S.stallA *= U(0.85, 1.15); S.inertiaMs = U(20, 45); S.noiseA = U(0, 0.15); S.isAmpsPerVolt *= U(0.93, 1.07); S.vbat0 = U(11, 12.6);
     R.B.c.freeA = (float)(S.freeA * R.B.w.c.ampsPerVolt / S.isAmpsPerVolt + U(-0.3, 0.3));   // "cal free", not quite right
     R.B.c.cockTripA = (float)(1.35 * (S.freeA + (S.stallA - S.freeA) * S.cockMaxNm / S.stallNm) * 12.5 / S.isAmpsPerVolt);   // set for the real motor (CALIBRATION.md)
@@ -272,6 +275,37 @@ static void testCockSpread() {
   CHECK(bad == 0 && Rig::unordered == 0, "all of them cock and fire, no shot during a cock");
   CHECK(lo > -4, "the count is never behind the gear by more than a few deg (the plateau starts 13.8 deg after the cock stop)");
   CHECK(sl < 0.003 && ms < 0.0145, "the line is straight at every shot");
+}
+
+// one spring, or rubber bands for the first bench test: too little to be felt in the motor current ("set springs")
+static void testFewSprings() {
+  T("springs: one spring and rubber bands (the first bench tests)");
+  srand(9); auto U = [](double a, double b) { return a + (b - a) * (rand() / (RAND_MAX + 1.0)); };
+  for (double fit : {1.0, 0.15}) {
+    double lo = 1e9, rel = 0, sl = 0; int bad = 0;
+    for (int i = 0; i < 30; i++) {
+      Rig R; S.setSprings(fit);
+      if (i) { S.rnd = 100 + i; S.playDeg = U(34, 38); S.lockDeg = U(0, 1.5); S.backDeg = U(0, 1); S.dogMax = U(0, 18.7); S.landDeg = U(22, 26); S.camOff = U(0, 60); S.seatOpenDeg = U(4, 16);
+        S.n0rpm *= U(0.8, 1.2); S.stallNm *= U(0.85, 1.2); S.stallA *= U(0.85, 1.15); S.inertiaMs = U(20, 45); S.noiseA = U(0, 0.15); S.isAmpsPerVolt *= U(0.93, 1.07); S.vbat0 = U(11, 12.6); }
+      if (!R.ok(fit < 1 ? "{\"id\":1,\"cmd\":\"set\",\"key\":\"springs\",\"val\":0}" : "{\"id\":1,\"cmd\":\"set\",\"key\":\"springs\",\"val\":1}")) bad++;
+      if (!R.cockReady() || S.shots) { bad++; printf("    cock: %s\n", R.B.faultWhy); continue; }
+      lo = fmin(lo, R.B.m.cock - S.cockPh);
+      uint32_t t = S.t; if (!R.fire() || S.shots != 1 || S.collarAtShot) { bad++; printf("    fire: %s\n", R.B.faultWhy); continue; }
+      sl = fmax(sl, S.slackAtShot); rel = fmax(rel, (S.releaseT - t) / 1000.0);
+    }
+    printf("    %.2f springs: the count is at least %.1f deg ahead, release within %.1f s of the command, loose line at the shot at most %.1f mm\n", fit, lo, rel, sl * 1000);
+    CHECK(bad == 0 && Rig::unordered == 0, "30 different mechanisms cock and fire, no shot during a cock");
+    CHECK(sl < 0.010, "never more loose line at the shot than one step makes");
+  }
+  { Rig R; S.setSprings(0.15);
+    R.ok("{\"id\":1,\"cmd\":\"cock\"}"); R.waitRest(100000);
+    CHECK(R.B.fault == gb::F_BAD_STATE && std::string(R.B.faultWhy).find("set springs") != std::string::npos, "rubber bands without the setting: the fault says what to do"); }
+  { Rig R; CHECK(R.err("{\"id\":1,\"cmd\":\"set\",\"key\":\"springs\",\"val\":1.5}") == "OUT_OF_RANGE" && R.err("{\"id\":1,\"cmd\":\"set\",\"key\":\"springs\",\"val\":4}") == "OUT_OF_RANGE", "springs: 0, 1, 2 or 3");
+    CHECK(R.ok("{\"id\":2,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":1.5}"), "dart 1.5 m out"); float cap2 = R.B.towCapN();
+    CHECK(R.ok("{\"id\":3,\"cmd\":\"set\",\"key\":\"springs\",\"val\":1}") && fabsf(R.B.towCapN() - cap2 / 2) < 0.1f, "one spring holds the carriage half as well: half the close-tow cap");
+    CHECK(R.cmd("{\"id\":4,\"cmd\":\"status\"}").find("\"springs\":1") != std::string::npos, "status shows it");
+  }
+  { Rig R; CHECK(R.cockReady() && R.err("{\"id\":5,\"cmd\":\"set\",\"key\":\"springs\",\"val\":1}") == "NOT_AT_REST", "not while the launcher is drawn"); }
 }
 
 static void testCockRefusals() {
@@ -445,6 +479,10 @@ static void testCreep() {
     printf("    %s after %.1f s, plant wound %.3f m, peak %.1f N\n", e.c_str(), (S.t - t0) / 1000.0, w, S.peakTension);
     CHECK(R.B.state == gb::S_IDLE && e.find("\"why\":\"length\"") != std::string::npos, "a dart that slides along: ends by length");
     CHECK(w > 0.4 + 0.13 && w < 0.4 + 0.20, "the loose line and about 150 mm"); }
+  { Rig R; out(R, 7, 0.57); uint32_t t0 = S.t; R.ok("{\"id\":2,\"cmd\":\"creep\",\"slack_m\":0.57}");
+    while (S.loose > 0.001 && S.t - t0 < 60000) { R.cmd("{\"id\":8,\"cmd\":\"creep\"}"); R.run(400); }
+    printf("    0.57 m of loose line in %.0f s\n", (S.t - t0) / 1000.0);
+    CHECK(S.t - t0 < 25000, "the loose line after a landing is in within 25 s"); }
   { Rig R; out(R, 5, 0); double l0 = S.lineOut; uint32_t t0 = S.t;
     CHECK(R.ok("{\"id\":2,\"cmd\":\"creep\",\"slack_m\":0}"), "no loose line: only the pulses"); keep(R, 5000);
     double v = (l0 - S.lineOut) / ((S.t - t0) / 1000.0);
@@ -785,12 +823,12 @@ static void testTelemetryRate() {
 
 int main(int argc, char** argv) {
   if (argc > 1) { std::string w = argv[1];
-    if (w == "cock") testCock(); else if (w == "fire") testFire(); else if (w == "tow") testTow(); else if (w == "retrieve") testRetrieve();
+    if (w == "cock") testCock(); else if (w == "springs") testFewSprings(); else if (w == "fire") testFire(); else if (w == "tow") testTow(); else if (w == "retrieve") testRetrieve();
     else if (w == "power") testPowerLoss(); else if (w == "faults") testFaults(); else if (w == "jog") testJog(); else if (w == "mission") testFullMission();
     else if (w == "reel") testReel(); else if (w == "trips") testTowTrips(); else if (w == "cap") testTowCap(); else if (w == "idx") testIndexAngle(); else if (w == "stop") testStop(); else if (w == "creep") testCreep(); else if (w == "spread") testCockSpread(); else if (w == "wrap") testMillisWrap(); else if (w == "accident") testFireAccidents(); else if (w == "refuse") testFireRefusals(); else if (w == "stopfire") testStoppedFire();
     printf("%d passed, %d failed\n", pass, fail); return fail ? 1 : 0; }
   testJson(); testSwitches(); testIndexAngle(); testWiperDrive(); testPersist();
-  testProtocolBasics(); testTelemetryWorstCase(); testBooting(); testCock(); testCockSpread(); testCockRefusals(); testFire(); testFireRefusals(); testFireAccidents(); testStoppedFire(); testNoRelease();
+  testProtocolBasics(); testTelemetryWorstCase(); testBooting(); testCock(); testCockSpread(); testFewSprings(); testCockRefusals(); testFire(); testFireRefusals(); testFireAccidents(); testStoppedFire(); testNoRelease();
   testRebound(); testJog(); testCreep(); testTow(); testTowTrips(); testTowCap(); testReel(); testRetrieve(); testTension(); testFaults(); testStop(); testHostTimeout();
   testPowerLoss(); testMillisWrap(); testSaveGate(); testFullMission(); testTelemetryRate();
   printf("\n%d checks, %d passed, %d failed: %s\n", pass + fail, pass, fail, fail ? "FAILURES" : "ALL PASS");

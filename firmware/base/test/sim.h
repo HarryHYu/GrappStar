@@ -45,6 +45,7 @@ struct Sim {
   double backDeg = 0;              // the backstop lets the big gear roll back this far at every reversal
   double dogMax = 0;               // the collar's dogs meet the drum's this late (0 .. dogMax wiper deg, changing)
   double landDeg = 24;             // the real width of the cam lands
+  double seatOpenDeg = 9;          // SW_SEATED opens here in a draw (its lever is a separate printed part)
   // ---- drive inputs
   int wDir = 0, wDuty = 0;
   // ---- motor model: 0.909 N m per amp above free (physics D51), so the firmware's default tension law is right
@@ -59,8 +60,8 @@ struct Sim {
   // 0 = derived from the firmware config, so the plant is a bench calibrated to the params tension law
   double rotorDragNm = 0;
   double pathGain = 0;
-  double mesh = 0.904;             // drive efficiency (two spur meshes, the idler pin, the bushings)
-  // the lip-roller push on the carriage per N of tension: 1 - cos(rail + atan(lipDropM / d)) for the dart at d m. The drop
+  double mesh = P_PHYS_DRIVE_EFF;  // drive efficiency (two spur meshes, the idler pin, the bushings)
+  // the push of the line on the carriage per N of tension: gain - cos(rail + atan(lipDropM / d)) for the dart at d m. The drop
   // is the physics one (P_PHYS_LIP_DROP_M). pushFrac >= 0 overrides it with a constant
   double pushFrac = -1, lipDropM = P_PHYS_LIP_DROP_M, lineInBaseM = 0.3;
   // ---- sensors
@@ -86,6 +87,8 @@ struct Sim {
   double rand01() { rnd = rnd * 1664525u + 1013904223u; return (rnd >> 8) / 16777216.0; }
 
   Sim() { onSpool = c.lineTotalM; }
+  // fit n springs (a fraction: rubber bands for the first bench test)
+  void setSprings(double n) { double f = n / P_PHYS_SPRINGS; cockMaxNm = P_PHYS_COCK_NM_FULL * f; preloadN = P_PHYS_PRELOAD_N * f; springFullN = P_PHYS_SPRING_FULL_N * f; }
   double kSim() const { return (stallA - freeA) / stallNm; }                     // A per N m at the wiper
   double dragNm() const { return rotorDragNm > 0 ? rotorDragNm : fmax(0.0, -c.tensOffsetN / (c.kNperA * kSim())); }
   double gain() const { return pathGain > 0 ? pathGain : mesh / (kSim() * c.kNperA * c.rotorRatio * c.spoolRFull / 1000.0); }
@@ -123,10 +126,10 @@ struct Sim {
   double pushPerN() const {
     if (pushFrac >= 0) return pushFrac;
     double d = fmax(0.01, lineOut - lineInBaseM);
-    return 1 - cos(c.railDeg * M_PI / 180 + atan(lipDropM / d));
+    return P_PHYS_LINE_GAIN - cos(c.railDeg * M_PI / 180 + atan(lipDropM / d));
   }
   bool pushed() const { return !dartIn && tension() * pushPerN() > preloadN && (fired || cockPh < c.homeOpenDeg); }
-  bool seated() const { return dartIn && carriageHome(); }
+  bool seated() const { return dartIn && (fired ? carriageHome() : cockPh < seatOpenDeg); }
 
   uint16_t contactsRaw() {
     uint16_t b = 0;

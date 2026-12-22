@@ -51,14 +51,14 @@ static bool sameSaved(const Saved& a, const Saved& b) {   // ignoring seq / crc
 // values whose mask bit is set were changed on the bench; the others come from the firmware's params (base_logic.h
 // tunables() has the order: append, never reorder without a new TUN_VER)
 static const uint32_t TUN_MAGIC = 0x47535432;   // "GST2"
-static const uint16_t TUN_VER = 3;                // 3: the mask (a version 2 record held old params numbers: ignored)
-static const int N_TUN = 12;
+static const uint16_t TUN_VER = 4;                // 4: springs (an older record is ignored: calibrate again)
+static const int N_TUN = 13;
 struct Tun {
   uint32_t magic = TUN_MAGIC; uint16_t ver = TUN_VER; uint8_t flags = 0; uint8_t pad = 0;   // flags bit 2: tension calibrated
   uint16_t mask = 0, pad2 = 0; float v[N_TUN] = {0};
   uint32_t crc = 0;
 };
-static_assert(sizeof(Tun) == 64, "Tun layout changed: bump TUN_VER");
+static_assert(sizeof(Tun) == 68, "Tun layout changed: bump TUN_VER");
 static void sealTun(Tun* t) { t->magic = TUN_MAGIC; t->ver = TUN_VER; t->crc = crc32((const uint8_t*)t, (int)(sizeof(Tun) - 4)); }
 static bool validTun(const Tun* t) { return t->magic == TUN_MAGIC && t->ver == TUN_VER && t->crc == crc32((const uint8_t*)t, (int)(sizeof(Tun) - 4)); }
 

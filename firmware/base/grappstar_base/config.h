@@ -72,7 +72,8 @@ struct Cfg {
   float notDrawnExtraDeg = 15;                 // "carriage not drawn": debounce travel beyond the SW_HOME window
   float homeLateDeg = 25.0f;                   // the spring is felt this far but SW_HOME has not opened: the contact is stuck
   float restEarlyDeg = 25.0f;                  // the reset stops this far before the rest (coast margin: never into the next draw)
-  float seatLeadDeg = 4;                       // SW_SEATED opening more than this before SW_HOME in a cock: the dart was taken out
+  float seatLeadDeg = 15;                      // SW_SEATED opening more than this before SW_HOME in a cock: the dart was taken out (both
+                                               // open within the first 4 mm of the draw, about 7 deg; the levers are printed: some margin)
   uint32_t reboundIgnoreMs = 500;              // D45: SW_HOME ignored this long after the release (the carriage rebounds)
 
   // ---- D52: lost motion, winch clutch, the cock in steps (D51.md states 2, 3 and 5; mech.h)
@@ -89,12 +90,19 @@ struct Cfg {
   // the play does not add up over 24 steps
   float loadOnA = 0.4f;                        // this much over free_a = the big gear is pulling the spring (the preload alone: about 1 A)
   float aheadDeg = 1.8f;                       // the count runs ahead of the truth by this per step (a draw ends early, never late)
+  float feltLateDeg = 4.0f;                    // a load felt later than this after the play counts from here: never behind the truth
   float noLoadDeg = 9.0f;                      // no spring felt this far past the play: draw on at the normal speed
+  // how many springs are fitted ("set springs"; 0 = rubber bands for the first bench test). One spring or none pulls too
+  // little to be felt in the motor current: then nothing is judged by it. Every step counts from weakAheadDeg before the
+  // end of the play (the count runs ahead, a draw ends early), and the fire goes on step by step, with a take-up after
+  // each, until SW_HOME says the carriage flew
+  float springs = P_PHYS_SPRINGS;
+  float weakAheadDeg = 4.0f;
   float dropA = 1.5f, dropFrac = 0.45f;        // plateau: a load of at least dropA falls below this fraction of itself
   float dropFromDeg = 250.0f;                  // ... only looked for beyond this count while cocking
   float resetLoadA = 1.5f;                     // this much over free_a after a "release" = it was none (full draw: about 4 A)
   int maxSegments = 40;                        // cock: never more steps than this. Fire: the same
-  uint32_t cockMaxMs = 120000, fireMaxMs = 90000;
+  uint32_t cockMaxMs = 120000, fireMaxMs = 120000;
   // ---- index cam (D12, D51.md section 7): 6 bumps per wiper turn
   float bumpDeg = P_D51_INDEX_BUMP_DEG;        // angular width of one bump (contact closed)
   float kSpeed0 = 1.25f;                       // a new board takes the motor as this much faster than params.py until the cam has shown the
@@ -115,10 +123,11 @@ struct Cfg {
   float limitN = P_D51_TENSION_TOW_LIMIT_N;    // default max_n for reel and tow
   float limitMaxN = P_D51_TENSION_TOW_LIMIT_MAX_N;   // absolute cap at the dart (BAD_ARG above)
   // the close-tow cap (params tension.tow_cap_m, physics tow_push): with the dart ahead and below, the line turns over the
-  // lip roller and pushes the carriage back by T (1 - cos a), a = rail angle + the line's angle down to the dart. The
-  // firmware lowers max_n of a tow or reel in so that this push stays under what the springs hold with margin. The dart's
-  // distance is line_m minus towCapLineM (the line inside the base). line_m unknown: the dart counts as at the lip
-  float towDropM = P_PHYS_LIP_DROP_M, towPushMaxN = P_PHYS_TOW_PUSH_MAX_N;
+  // sled's nose and pushes the carriage back by T (gain - cos a), a = rail angle + the line's angle down to the dart, gain =
+  // the friction of that turn. The firmware lowers max_n of a tow or reel in so that this push stays under what the springs
+  // hold with margin (worked out for two springs; with one fitted: half). The dart's distance is line_m minus towCapLineM
+  // (the line inside the base). line_m unknown: the dart counts as at the nose
+  float towDropM = P_PHYS_LIP_DROP_M, towPushMaxN = P_PHYS_TOW_PUSH_MAX_N, towLineGain = P_PHYS_LINE_GAIN;
   float towCapLineM = 0.3f;
   float approachN = P_D51_TENSION_APPROACH_N;  // final approach: over this = DART_STUCK (D41)
   float towSlackFrac = 0.25f;                  // tow: above this fraction of max_n the duty stays at the minimum (taut line)
@@ -137,7 +146,9 @@ struct Cfg {
   float creepPulseM = 0.010f;                  // line per pulse
   uint32_t creepPeriodMs = 800;                // one pulse in this time: 10 mm / 0.8 s = 12.5 mm/s on average
   float creepM = 0.15f;                        // at most this much line after the loose line is in
-  float creepSlackMaxM = 1.0f;                 // the most loose line a "creep" may take in first (slack_m)
+  float creepFastFrac = 0.7f;                  // the first part of the loose line comes in at full speed (about 8 cm/s) ...
+  int creepSlackDuty = 160;                    // ... the rest at this duty (about 5 cm/s); the pulses run at the slowest duty
+  float creepSlackMaxM = 2.0f;                 // the most loose line a "creep" may take in first (slack_m)
   float creepTautN = 3.0f;                     // the loose line counts as in when the average tension reaches this
   float creepMaxN = 6.0f, creepMaxNCap = 12.0f;   // ends at this tension (default of max_n, and its limit)
   uint32_t creepHoldMs = 1500;                 // deadman: every "creep" keeps it alive this long

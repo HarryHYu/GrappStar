@@ -15,7 +15,7 @@ analysed.
 |---|---|
 | Fast suite: `python3 -m pytest` | 467 of 467, 16 minutes |
 | With the real base firmware logic and the real dart firmware in a simulator: `python3 -m pytest -m slow` | 19 of 19, 6 minutes |
-| Whole missions with both firmwares and this program: `systest/` | @SYS@ |
+| Whole missions with both firmwares and this program: `systest/` | 23 of 23, 40 minutes |
 | How well the dart vision works on artificial flights | README section 13 |
 
 ## What changed for the new base (22 Dec 2026)

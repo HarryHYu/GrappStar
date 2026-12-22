@@ -5,8 +5,8 @@ real kind of link; only the machines around them are models. Older reports (D50 
 
 | Part | What runs | Link |
 |---|---|---|
-| Base | the firmware logic that is compiled into the board (`firmware/base/grappstar_base/base_logic.h`, base-3.0.0) with a model of motor, springs, line and contacts (`firmware/base/test/sim.h`) | a serial line, like the USB cable |
-| Dart | the unchanged dart firmware (`firmware/dart/kedge_dart`, v4.5) with a model of its motors, battery and motion sensor | HTTP, like over WiFi |
+| Base | the firmware logic that is compiled into the board (`firmware/base/grappstar_base/base_logic.h`, base-3.0.1) with a model of motor, springs, line and contacts (`firmware/base/test/sim.h`) | a serial line, like the USB cable |
+| Dart | the unchanged dart firmware (`firmware/dart/kedge_dart`, v4.6) with a model of its motors, battery and motion sensor | HTTP, like over WiFi |
 | Jetson | the real mission program (`jetson/grappstar`), the camera pictures and the flight video are drawn by the computer | |
 
 `harness.py` plays the outside world: the flight, the ground, the rover that drives toward the dart, a person who answers
@@ -17,7 +17,7 @@ did (for example the pull on the line, the state of the launcher, whether anythi
 
 ```bash
 cd grappstar
-sh systest/batch.sh 2                                  # everything, two at a time, about 45 minutes
+sh systest/batch.sh 2                                  # everything, two at a time, about 40 minutes
 python3 systest/harness.py --scenario nominal          # one scenario
 python3 systest/harness.py --list                      # their names
 sh systest/stop_all.sh                                 # stop a running batch
@@ -28,11 +28,34 @@ the logs of the three programs).
 
 ## Results
 
-@RESULT@
+**23 of 23 passed** (22 Dec 2026, base-3.0.1 and dart v4.6). In every one with a power cut, a drawn launcher starts again as drawn, never moves by
+itself, and a person confirms by eye that the dart is seated.
 
 | Scenario | What happens | Result |
 |---|---|---|
-@TABLE@
+| `nominal` | whole mission: cock, fire, land, anchor with the gentle wind-in, check, tow, release, retrieve, seated | passed |
+| `no_drag_in` | whole mission with the gentle wind-in switched off: the dart anchors without it | passed |
+| `nominal_uncal` | whole mission with the pull not calibrated (CALIBRATION.md not done): the Jetson must refuse the tow and bring the dart home | passed |
+| `tow_stiff` | short stiff tow: about 3 m of 1 mm Dyneema (EA 20 kN, about 7 kN/m): does the tow stop within 18 N of the limit? | passed |
+| `stall_cock` | the motor stalls while cocking (STALL), load removed, Retry: the cock finishes, no dry fire | passed |
+| `power_cock` | power loss early in the cock, restart, the mission goes on | passed |
+| `power_cock_late` | power loss late in the cock (spring over half drawn), restart, the mission goes on | passed |
+| `power_fire` | power loss between the fire command and the shot, restart, the mission goes on | passed |
+| `power_creep` | power loss in the gentle wind-in, restart, the mission goes on | passed |
+| `power_tow` | power loss in the check pull, restart, the mission goes on | passed |
+| `power_hold` | power loss while the tow holds, restart, the mission goes on | passed |
+| `power_retrieve` | power loss in the retrieve, restart, the mission goes on | passed |
+| `dart_never_anchors` | the dart's drills are jammed: /auto still says ANCHORED (stall = stone), the dart does not hold; the check pull must catch it, release (jammed: operator frees it) and bring it home | passed |
+| `dart_drags20` | the dart drags at 20 N (above the 15 N check pull): the check passes, the tow must find the dart coming in at 20 N and never claim the rover is held | passed |
+| `snag_retrieve` | line snags while reeling in: DART_STUCK over the 20 N approach limit, operator frees it, Retry | passed |
+| `usb_unplug_tow` | USB unplugged for 3 s while the base holds the tow (board loses power), replugged | passed |
+| `usb_glitch_retrieve` | USB re-enumerates (no reset) while retrieving: the link recovers | passed |
+| `serial_garbage` | malformed and wrong lines on the serial link (boot text, bad JSON, a stale reply, split, bad UTF-8, unknown event, 300 bytes) during COCK and TOW | passed |
+| `nogo_reshoot` | first landing on water (NO GO): retrieve the free dart and reshoot, second lands on hard ground | passed |
+| `dart_wifi_drop` | the dart's WiFi station drops right after landing | passed |
+| `dart_silent_drilling` | the dart stops answering for 6 s while its drills go in: the gentle wind-in ends within about 2 s, is not started again, and the mission goes on when the dart answers | passed |
+| `brownout_tow` | battery sags under 9.9 V while towing: BROWNOUT, the worm holds the line, battery back, Retry | passed |
+| `coast_40ms` | the motor coasts 40 ms after every stop (inertia): the count still holds | passed |
 
 ## What it found in this round
 

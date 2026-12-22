@@ -1,8 +1,8 @@
 #!/bin/sh
-# Stop the harness processes that batch.sh started (their process ids are in systest/runs/pids); each one stops its own
-# base and dart simulators.
+# Stop a running batch.sh: no new scenario starts, and the running ones end (their process ids are in systest/runs/pid.*); each
+# one stops its own base and dart simulators.
 cd "$(dirname "$0")/.."
-F=${SYSTEST_RUNS:-systest/runs}/pids
-[ -f "$F" ] || { echo "nothing running (no $F)"; exit 0; }
-while read -r p; do kill "$p" 2>/dev/null && echo "stopped $p"; done < "$F"
-rm -f "$F"
+OUT=${SYSTEST_RUNS:-systest/runs}
+ls "$OUT"/pid.* >/dev/null 2>&1 || { echo "nothing running"; exit 0; }
+touch "$OUT/stop"
+for f in "$OUT"/pid.*; do p=$(cat "$f"); kill "$p" 2>/dev/null && echo "stopped $p"; done

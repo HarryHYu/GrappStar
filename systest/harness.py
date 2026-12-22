@@ -1194,7 +1194,6 @@ def main() -> int:
     ap.add_argument("--scenario", default="nominal")
     ap.add_argument("--speed", type=float, default=float(os.environ.get("SYSTEST_SPEED", "2")))
     ap.add_argument("--list", action="store_true")
-    ap.add_argument("--shard", default="", help="i/n: run every n-th scenario starting at i (parallel batches)")
     a = ap.parse_args()
     if a.list:
         for s in SCENARIOS.values():
@@ -1203,10 +1202,6 @@ def main() -> int:
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))        # stop_all.sh: ends through rig.close(), which stops the simulators
     build()
     names = list(SCENARIOS) if a.scenario == "all" else a.scenario.split(",")
-    tag = ""
-    if a.shard:
-        i, n = (int(x) for x in a.shard.split("/"))
-        names, tag = names[i::n], f"_shard{i}"
     results = []
     for n in names:
         s = SCENARIOS[n]
@@ -1225,10 +1220,6 @@ def main() -> int:
         print(f"=== {n}: {'PASS' if res.get('pass') else 'FAIL'} ({res.get('mission_state')}, {res.get('duration_s')} s)")
         for c in res.get("checks", []):
             print(f"    {'ok  ' if c['ok'] else 'FAIL'} {c['check']}: {c['detail']}")
-    os.makedirs(RUNS, exist_ok=True)
-    with open(os.path.join(RUNS, f"results{tag}.json"), "w") as f:
-        json.dump([{k: r.get(k) for k in ("scenario", "pass", "mission_state", "error", "duration_s", "checks", "steps")}
-                   for r in results], f, indent=1, default=str)
     print("\nSUMMARY")
     for r in results:
         bad = [c["check"] for c in r.get("checks", []) if not c["ok"]]

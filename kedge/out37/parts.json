@@ -103,7 +103,7 @@
   "NUT_FLOAT": 1.2,
   "JAM_BORE": 5.0,
   "DTERM": 1.2,
-  "POST_GAP": 0.4,
+  "POST_GAP": 0.15,
   "WAIST": 13.15,
   "RAIL_T": 2.0,
   "RAIL_T_LO": 1.5,
@@ -141,18 +141,18 @@
   "CONTACT": 3.6,
   "MIDPLATE": 0.3,
   "LOCK_WIRE_D": 1.0,
-  "TIE_X": 153.6,
   "TIE_Z": -3.0,
-  "TIE_Y": 1.5,
-  "TIE_BAR_D": 4.0,
-  "TIE_CH": 1.6,
-  "TIE_SLOT": 2.4,
-  "TIE_W": 4.5,
+  "TIE_Y": 0.0,
+  "TIE_R": 4.4,
+  "TIE_BORE": 3.0,
+  "TIE_W": 8.0,
+  "TIE_MOUTH_R": 1.2,
   "TIE_WIN": [
-   3.2,
-   -6.2,
-   0.2
+   11.0,
+   -4.6,
+   -1.4
   ],
+  "TIE_KNOT_Y": 1.5,
   "CAP_D": 8.0,
   "CAP_L": 12.0,
   "BALLAST_G": 14.6,
@@ -176,7 +176,8 @@
    "stop": 0.15,
    "snap": 0.45,
    "wire": 0.15,
-   "grip": 0.15
+   "grip": 0.15,
+   "snug": 0.03
   },
   "KICK_DEG": 178.0,
   "LIP_T": [
@@ -258,23 +259,36 @@
    45.47,
    88.63
   ],
-  "NUT_POCKET": [
-   40.54,
-   45.54
-  ],
-  "NUT_AT": [
-   41.84,
-   44.24
-  ],
+  "NUT_POCKET": {
+   "left_hand_auger": [
+    40.54,
+    45.54
+   ],
+   "right_hand_auger": [
+    40.54,
+    46.67
+   ]
+  },
+  "NUT_AT": {
+   "left_hand_auger": [
+    41.84,
+    44.24
+   ],
+   "right_hand_auger": [
+    42.97,
+    45.37
+   ]
+  },
   "NUT_SET": 6.37,
+  "NUT_SET_R": 7.5,
   "JAM_AT": {
    "left_hand_auger": [
     44.24,
     49.24
    ],
    "right_hand_auger": [
-    36.84,
-    41.84
+    37.97,
+    42.97
    ]
   },
   "JAM_POCKET": [
@@ -282,7 +296,13 @@
    50.54
   ],
   "JAM_D": 4.2,
-  "JAM_SET_GB": 1.37,
+  "JAM_SET_GB": 2.5,
+  "HUB_FLAT_RING": [
+   7.0,
+   8.15,
+   0.3
+  ],
+  "LEG_CPL_FLAT": 2.28,
   "LOBE_SKIRT_R": 2.0,
   "LEG_CPL_Y1": 11.75,
   "LEG_PLUG_Y0": 11.85,
@@ -291,107 +311,119 @@
     "path": [
      {
       "A": [
-       61.300000000000004,
-       13.7,
-       14.7
+       61.15,
+       13.450000000000001,
+       13.700000000000001
       ],
-      "Wf": [
-       61.300000000000004,
-       15.0,
-       17.2
-      ],
-      "Wa_local": [
-       5.707275478588188,
-       -5.909942479346583,
-       9.754405188866611
+      "tA": [
+       0.0,
+       0.5,
+       0.866
       ],
       "B_local": [
        5.707275478588188,
        -5.909942479346583,
        7.954405188866612
-      ]
+      ],
+      "tB_local": [
+       -0.410603767843177,
+       -0.28286037340307757,
+       0.8668301765578181
+      ],
+      "L0": 9.63
      },
      {
       "A": [
-       62.50000000000001,
-       13.7,
-       14.7
+       61.15,
+       13.450000000000001,
+       14.9
       ],
-      "Wf": [
-       62.50000000000001,
-       15.0,
-       17.2
-      ],
-      "Wa_local": [
-       5.707275478588188,
-       -4.7689224168208035,
-       10.125987234872154
+      "tA": [
+       0.0,
+       0.5,
+       0.866
       ],
       "B_local": [
        5.707275478588188,
        -4.7689224168208035,
        8.325987234872153
-      ]
+      ],
+      "tB_local": [
+       -0.410603767843177,
+       -0.28286037340307757,
+       0.8668301765578181
+      ],
+      "L0": 9.98
      }
     ],
-    "span_len": [
-     10.93,
-     12.52
+    "r": 0.55,
+    "in_arm_len": [
+     9.4,
+     9.8
     ],
-    "r": 0.55
+    "out_of_slot": [
+     20.0,
+     20.0
+    ]
    },
    "R": {
     "path": [
      {
       "A": [
-       61.300000000000004,
-       -13.7,
-       14.7
+       61.15,
+       -13.450000000000001,
+       13.700000000000001
       ],
-      "Wf": [
-       61.300000000000004,
-       -15.0,
-       17.2
-      ],
-      "Wa_local": [
-       5.707275478588188,
-       5.909942479346583,
-       9.754405188866611
+      "tA": [
+       0.0,
+       -0.5,
+       0.866
       ],
       "B_local": [
        5.707275478588188,
        5.909942479346583,
        7.954405188866612
-      ]
+      ],
+      "tB_local": [
+       -0.410603767843177,
+       0.28286037340307757,
+       0.8668301765578181
+      ],
+      "L0": 9.63
      },
      {
       "A": [
-       62.50000000000001,
-       -13.7,
-       14.7
+       61.15,
+       -13.450000000000001,
+       14.9
       ],
-      "Wf": [
-       62.50000000000001,
-       -15.0,
-       17.2
-      ],
-      "Wa_local": [
-       5.707275478588188,
-       4.7689224168208035,
-       10.125987234872154
+      "tA": [
+       0.0,
+       -0.5,
+       0.866
       ],
       "B_local": [
        5.707275478588188,
        4.7689224168208035,
        8.325987234872153
-      ]
+      ],
+      "tB_local": [
+       -0.410603767843177,
+       0.28286037340307757,
+       0.8668301765578181
+      ],
+      "L0": 9.98
      }
     ],
-    "span_len": [
-     10.93,
-     12.52
+    "r": 0.55,
+    "in_arm_len": [
+     9.4,
+     9.8
     ],
-    "r": 0.55
+    "out_of_slot": [
+     20.0,
+     20.0
+    ]
    }
   },
   "LAY": {
@@ -485,39 +517,46 @@
   ],
   "CAP_X": 143.5,
   "LINE_TIE": {
-   "bar_x": 153.6,
-   "bar_z": -3.0,
-   "bar_d": 4.0,
-   "slot": 2.4,
-   "channel": 1.6,
+   "axis": [
+    156.0,
+    0.0,
+    -3.0
+   ],
+   "r_centre": 4.4,
+   "bore": 3.0,
+   "post_d": 5.8,
+   "mouths_y": [
+    -4.4,
+    4.4
+   ],
    "block": [
     148.4,
     156.0,
-    -4.5,
-    4.5,
+    -8.0,
+    8.0,
     -7.3,
-    0.10000000000000014
+    0.1
    ],
    "window": [
-    3.2,
-    -6.2,
-    0.2
+    11.0,
+    -4.6,
+    -1.4
    ],
-   "mouth_r": 1.5,
+   "mouth_r": 1.2,
    "root_fillet": 3.0,
-   "bar_root_fillet": 0.4
+   "post_root_r": 1.5
   },
   "HARDWARE": {
    "M3 x 8 screw": 5,
    "M3 x 4 x 5 insert": 7,
    "M3 nut": 2,
-   "paperclip": 2
+   "paperclip": 4
   },
   "LEAD_SLOT": [
-   60.6,
-   63.2,
-   14.0,
-   15.4
+   60.65,
+   61.65,
+   13.1,
+   15.5
   ],
   "D1_UP": 0.3,
   "D2_WEDGE": 2.0,
@@ -527,13 +566,13 @@
    "holes": [
     [
      160.0,
-     1.5,
-     -2.03
+     2.46,
+     -3.0
     ],
     [
      160.0,
-     1.5,
-     -3.97
+     -0.86,
+     -3.0
     ]
    ],
    "knot": [
@@ -543,26 +582,236 @@
    ],
    "line_d": 1.2,
    "knot_r": 2.0,
-   "bar": {
-    "x": 153.6,
-    "z": -3.0,
-    "d": 4.0
+   "u": {
+    "axis": [
+     156.0,
+     0.0,
+     -3.0
+    ],
+    "r": 4.4,
+    "bore": 3.0
    },
    "line_z": -3.0,
    "line_y": 1.5
   },
   "EDGE_FIX": {
    "frame": {
-    "edges": 1307,
-    "mm": 692.0,
-    "at_0p6": 1077,
-    "at_0p4": 113,
+    "edges": 1300,
+    "mm": 692.1,
+    "at_0p6": 1068,
+    "at_0p4": 115,
     "at_0p25": 117,
-    "skipped": 439,
+    "skipped": 442,
     "expected_mm3": 119.56,
-    "removed_mm3": 127.1,
+    "removed_mm3": 127.23,
     "pass2_edges": 0,
-    "extended": 866
+    "extended": 881
+   },
+   "frame_roundoff": {
+    "r": 0.5,
+    "half": 2.2,
+    "h": 0.05,
+    "spots": [
+     {
+      "at": [
+       36.25,
+       13.6,
+       16.05
+      ],
+      "removed_mm3": 0.12,
+      "voxel_estimate_mm3": 0.179
+     },
+     {
+      "at": [
+       36.25,
+       16.8,
+       16.05
+      ],
+      "removed_mm3": 0.067,
+      "voxel_estimate_mm3": 0.122
+     },
+     {
+      "at": [
+       38.0,
+       13.2,
+       16.5
+      ],
+      "removed_mm3": 0.029,
+      "voxel_estimate_mm3": 0.047
+     },
+     {
+      "at": [
+       40.6,
+       13.2,
+       16.5
+      ],
+      "removed_mm3": 0.34,
+      "voxel_estimate_mm3": 0.472
+     },
+     {
+      "at": [
+       42.1,
+       20.3,
+       0.65
+      ],
+      "removed_mm3": 0.082,
+      "voxel_estimate_mm3": 0.125
+     },
+     {
+      "at": [
+       42.1,
+       24.0,
+       0.65
+      ],
+      "removed_mm3": 0.002,
+      "voxel_estimate_mm3": 0.002
+     },
+     {
+      "at": [
+       26.6,
+       6.5,
+       20.5
+      ],
+      "removed_mm3": 0.141,
+      "voxel_estimate_mm3": 0.207
+     },
+     {
+      "at": [
+       152.2,
+       15.0,
+       14.3
+      ],
+      "removed_mm3": 0.909,
+      "voxel_estimate_mm3": 1.276
+     },
+     {
+      "at": [
+       41.7,
+       19.4,
+       -7.0
+      ],
+      "removed_mm3": 0.359,
+      "voxel_estimate_mm3": 0.516
+     },
+     {
+      "at": [
+       39.9,
+       5.9,
+       21.1
+      ],
+      "removed_mm3": 0.253,
+      "voxel_estimate_mm3": 0.364
+     },
+     {
+      "at": [
+       42.2,
+       25.7,
+       16.3
+      ],
+      "removed_mm3": 0.433,
+      "voxel_estimate_mm3": 0.569
+     },
+     {
+      "at": [
+       36.25,
+       -13.6,
+       16.05
+      ],
+      "removed_mm3": 0.103,
+      "voxel_estimate_mm3": 0.151
+     },
+     {
+      "at": [
+       36.25,
+       -16.8,
+       16.05
+      ],
+      "removed_mm3": 0.067,
+      "voxel_estimate_mm3": 0.122
+     },
+     {
+      "at": [
+       38.0,
+       -13.2,
+       16.5
+      ],
+      "removed_mm3": 0.002,
+      "voxel_estimate_mm3": 0.002
+     },
+     {
+      "at": [
+       40.6,
+       -13.2,
+       16.5
+      ],
+      "removed_mm3": 0.3,
+      "voxel_estimate_mm3": 0.406
+     },
+     {
+      "at": [
+       42.1,
+       -20.3,
+       0.65
+      ],
+      "removed_mm3": 0.082,
+      "voxel_estimate_mm3": 0.125
+     },
+     {
+      "at": [
+       42.1,
+       -24.0,
+       0.65
+      ],
+      "removed_mm3": 0.002,
+      "voxel_estimate_mm3": 0.002
+     },
+     {
+      "at": [
+       26.6,
+       -6.5,
+       20.5
+      ],
+      "removed_mm3": 0.158,
+      "voxel_estimate_mm3": 0.242
+     },
+     {
+      "at": [
+       152.2,
+       -15.0,
+       14.3
+      ],
+      "removed_mm3": 0.847,
+      "voxel_estimate_mm3": 1.194
+     },
+     {
+      "at": [
+       41.7,
+       -19.4,
+       -7.0
+      ],
+      "removed_mm3": 0.353,
+      "voxel_estimate_mm3": 0.513
+     },
+     {
+      "at": [
+       39.9,
+       -5.9,
+       21.1
+      ],
+      "removed_mm3": 0.253,
+      "voxel_estimate_mm3": 0.364
+     },
+     {
+      "at": [
+       42.2,
+       -25.7,
+       16.3
+      ],
+      "removed_mm3": 0.221,
+      "voxel_estimate_mm3": 0.303
+     }
+    ],
+    "removed_mm3": 5.123
    },
    "tail_plate": {
     "edges": 482,
@@ -591,12 +840,12 @@
    "hatch": {
     "edges": 48,
     "mm": 82.3,
-    "at_0p6": 46,
-    "at_0p4": 2,
-    "at_0p25": 0,
+    "at_0p6": 42,
+    "at_0p4": 4,
+    "at_0p25": 2,
     "skipped": 4,
-    "expected_mm3": 14.78,
-    "removed_mm3": 16.32,
+    "expected_mm3": 14.16,
+    "removed_mm3": 15.87,
     "pass2_edges": 0,
     "extended": 22
    },
@@ -667,7 +916,7 @@
     0,
     0
    ],
-   "note": "One-piece PPA-CF frame: two flat side rails (|y| 11.15..13.15, 2.0 thick; 1.5 below z -10: the flanks between the pods) with hook lips for the covers and the drill lead slots, a keel with 45 deg chamfers and four cell saddles, the front block (righting-leg knuckle, side pockets, coupler bores, far-rest flute, the camera tube and the nose seat), two LOBES (deploy stop faces about 11 to 18.5 from the pivot for the arm horns, fold stops, cap seats with heat-set inserts), the deploy N20 cradle with U-slot journals (inner axle bearing), contact bulkheads, the JST block (bay floor) with the TIE BLOCK on it (the line wraps its \u00d84 bar, threaded from outside through the tail cover's window), tail blocks with the tail cover's inserts",
+   "note": "One-piece PPA-CF frame: two flat side rails (|y| 11.15..13.15, 2.0 thick; 1.5 below z -10: the flanks between the pods) with hook lips for the covers and the drill lead slots, a keel with 45 deg chamfers and four cell saddles, the front block (righting-leg knuckle, side pockets, coupler bores, far-rest flute, the camera tube and the nose seat), two LOBES (deploy stop faces about 11 to 18.5 from the pivot for the arm horns, fold stops, cap seats with heat-set inserts), the deploy N20 cradle with U-slot journals (inner axle bearing), contact bulkheads, the JST block (bay floor) with the TIE BLOCK on it (round 4: the line runs round a \u00d85.8 post through a U tunnel, bore 3.0, threaded from outside through the tail cover's window), tail blocks with the tail cover's inserts",
    "parent": null,
    "printable": true,
    "orient": "belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces",
@@ -676,7 +925,7 @@
     52.6,
     41.6
    ],
-   "volume_cm3": 40.83,
+   "volume_cm3": 41.15,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -702,7 +951,7 @@
     0,
     0
    ],
-   "note": "Tail cover (PPA-CF, v37 round 3): the flat launcher pusher face; a plain 4 mm cover held by two M3 x 8 into inserts in the frame's tail blocks (heads in counterbores 0.1 under the face; easy on and off). A 3.2 wide window (z -6.2 to 0.2, inside the pusher's \u00d814 hole, edges rounded) shows the FRAME's tie bar behind it: the line is threaded and tied from outside and never touches the cover, which carries no tow. Also the XIAO USB-C window and the openings for the two JST plugs (a 0.5 lip holds the headers in); it closes the cover slides and keeps deck 1 by its tail tongues",
+   "note": "Tail cover (PPA-CF, v37 round 3, window round 4): the flat launcher pusher face; a plain 4 mm cover held by two M3 x 8 into inserts in the frame's tail blocks (heads in counterbores 0.1 under the face; easy on and off). A 11.0 wide window (z -4.6 to -1.4, inside the pusher's \u00d814 hole, edges rounded) shows the two mouths of the FRAME's line tunnel behind it (round 4: a U round a printed post): the line is threaded and tied from outside and never touches the cover, which carries no tow. Also the XIAO USB-C window and the openings for the two JST plugs (a 0.5 lip holds the headers in); it closes the cover slides and keeps deck 1 by its tail tongues",
    "parent": null,
    "printable": true,
    "orient": "flat on its inner face (x 156), the pusher face up: plain plate, no supports",
@@ -711,7 +960,7 @@
     42.0,
     40.0
    ],
-   "volume_cm3": 3.79,
+   "volume_cm3": 3.72,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -737,7 +986,7 @@
     0,
     0
    ],
-   "note": "Top cover (PETG, not structural): the crown between the rails with the righting leg's groove and its floor, two hook stems with toes that run under the rails' top lips (captured, free to slide along x); slides on from the tail, stops on the front block, locked by the tail plate",
+   "note": "Top cover (PETG, not structural): the crown between the rails with the righting leg's groove and its floor, two hook stems with toes that run under the rails' top lips (captured, free to slide along x); slides on from the tail until its hooks reach the deploy lid's rear tabs (the lid's tongues are under the front block's roof), locked by the tail cover",
    "parent": null,
    "printable": true,
    "orient": "standing on its tail end (layers across x: the section is prismatic, no supports), translucent PETG",
@@ -772,7 +1021,7 @@
     0,
     0
    ],
-   "note": "Deploy lid (PETG, v37): the cover over the deploy N20 (the leg bridge's floor, the hump 0.05 over the worm box holds the motor down); goes on after the deploy N20 and the couplers: slides forward so its two front tongues (2.05 x 1.6, flat on the bed: v36's 1.75 x 1.2 tabs snapped under supports) go under the front block's roof, its two rear tabs (3 x 5) sit under the top cover's front end. No screw (no frame within reach for an insert); the motor itself is held by its shaft in both couplers",
+   "note": "Deploy lid (PETG, v37): the cover over the deploy N20 (the leg bridge's floor, the hump 0.05 over the worm box holds the motor down); goes on at run sheet step 10, after the deploy N20 and the drill leads (they pass its two edge notches), before the covers: slides forward so its two front tongues (2.05 x 1.6, flat on the bed: v36's 1.75 x 1.2 tabs snapped under supports) go under the front block's roof, its two rear tabs (3 x 5) sit under the top cover's front end. No screw (no frame within reach for an insert); the motor itself is held by its shaft in both couplers",
    "parent": null,
    "printable": true,
    "orient": "flat underside on the bed (the tabs and the hump rise from it; the hump's ceiling bridges 10 mm), PETG",
@@ -781,7 +1030,7 @@
     21.9,
     4.9
    ],
-   "volume_cm3": 0.68,
+   "volume_cm3": 0.69,
    "watertight": true,
    "nsolids": 1,
    "material": "PETG",
@@ -807,7 +1056,7 @@
     0,
     0
    ],
-   "note": "Belly cover (PETG, not structural): the launcher running surface x 20..156 (one smooth arc |y| <= 13.2), resting on the keel flat, hooked over the rails' bottom lips; slides on from the tail, stops on the nose bulkhead lip, locked by the tail plate",
+   "note": "Belly cover (PETG, not structural): the launcher running surface x 20..156 (one smooth arc |y| <= 13.2), resting on the keel flat, hooked over the rails' bottom lips; slides on from the tail, stops on the nose bulkhead lip, locked by the tail cover",
    "parent": null,
    "printable": true,
    "orient": "standing on its tail end (prismatic, no supports), translucent PETG",
@@ -877,7 +1126,7 @@
     0,
     0
    ],
-   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d88.4 bore on the coupler's \u00d88 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one countersunk M3 x 8 (flush) into a heat-set insert only clamps it. Undo it to slide the pod off (no glue on the arm heads)",
+   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d88.4 bore on the coupler's \u00d88 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it (its seat takes a countersunk head, 0.45 under the face, or a cap head, 1.75 proud). Undo it to slide the pod off (no glue on the arm heads)",
    "parent": null,
    "printable": true,
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
@@ -912,7 +1161,7 @@
     0,
     0
    ],
-   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d88.4 bore on the coupler's \u00d88 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one countersunk M3 x 8 (flush) into a heat-set insert only clamps it. Undo it to slide the pod off (no glue on the arm heads)",
+   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d88.4 bore on the coupler's \u00d88 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it (its seat takes a countersunk head, 0.45 under the face, or a cap head, 1.75 proud). Undo it to slide the pod off (no glue on the arm heads)",
    "parent": null,
    "printable": true,
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
@@ -1087,7 +1336,7 @@
     0,
     0
    ],
-   "note": "Deck 2 (PPA-CF plate 1.2, 21.7 wide, v37): rides on the rails' ledges under their lips (0.2 / 0.3 clearance, no grooves); pushed in from the tail it jams in the front wedge seat (firm, whatever the print) and its two tail tongues go into the tail cover's pockets. MP1584, two DRV8833 (flat), XIAO (USB-C at the tail cover's window)",
+   "note": "Deck 2 (PPA-CF plate 1.2, 21.7 wide, v37): rides on the rails' ledges under their lips (no grooves); pushed in from the tail it jams in the front wedge seat (firm, whatever the print), 1.6 short of the tail cover, and its two tail tongues run through slots in the cover (open-ended: the cover never pushes it). MP1584, two DRV8833 (flat), XIAO (USB-C at the tail cover's window)",
    "parent": null,
    "printable": true,
    "orient": "flat on the bed (layers in x-y)",
@@ -1335,7 +1584,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 6.8,
+   "volume_cm3": 6.83,
    "watertight": true,
    "nsolids": 1,
    "material": "PLA",
@@ -1417,7 +1666,7 @@
     0,
     0
    ],
-   "note": "One M3 nut on the motor's threaded shaft (round 3), 6.4 from the gearbox face (the nut gauge), with an M3 x 4 x 5 brass insert tightened against it as a jam nut (not heat-set; pliers on its knurl, a 5.5 spanner on the nut), on its tip side so drilling in pushes the nut into it. The nut drives the auger's hex pocket with 1.2 of float each way; the insert floats free and only locks the nut (no thrust through the gearbox)",
+   "note": "One M3 nut on the motor's threaded shaft (round 3), 6.4 from the gearbox face (the nut gauge, L side), with an M3 x 4 x 5 brass insert tightened against it as a jam nut (not heat-set; the coupon's insert wrench on its knurl, a 5.5 spanner on the nut), on its tip side so drilling in pushes the nut into it. The nut drives the auger's hex pocket with 1.2 of float each way; the insert floats free and only locks the nut (no thrust through the gearbox)",
    "parent": "drill_leg_L",
    "printable": false,
    "orient": null,
@@ -1504,18 +1753,18 @@
     0,
     0
    ],
-   "note": "Drill motor leads, the free span from the rail's lead slot (x 60.6..63.2, z 14.0..15.4) to the arm's lead hole, as laid with the pod folded (it straightens when the pod swings down; check37 checks it taut at every angle)",
+   "note": "Drill motor leads, the free span from the rail's lead slot (x 60.6..61.6, z 13.1..15.5: it grips them) to the arm's lead hole, as it lies with the pod folded: a fixed length (set at step 9), an easy curve folded (the longest reach), bowed up and out as the pod deploys (check37 solves that shape at every angle)",
    "parent": null,
    "printable": false,
    "orient": null,
    "dims": [
-    7.9,
-    5.6,
-    6.0
+    6.7,
+    6.5,
+    6.5
    ],
    "volume_cm3": 0.02,
    "watertight": true,
-   "nsolids": 1,
+   "nsolids": 2,
    "mass_g": 0.0,
    "flex": "lead"
   },
@@ -1539,9 +1788,9 @@
    "printable": false,
    "orient": null,
    "dims": [
-    40.8,
-    7.7,
-    6.1
+    41.0,
+    6.9,
+    6.2
    ],
    "volume_cm3": 0.15,
    "watertight": true,
@@ -1609,7 +1858,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 6.8,
+   "volume_cm3": 6.85,
    "watertight": true,
    "nsolids": 1,
    "material": "PLA",
@@ -1691,7 +1940,7 @@
     0,
     0
    ],
-   "note": "One M3 nut on the motor's threaded shaft (round 3), 6.4 from the gearbox face (the nut gauge), with an M3 x 4 x 5 brass insert tightened against it as a jam nut (not heat-set; pliers on its knurl, a 5.5 spanner on the nut), on its gearbox side so drilling in pushes the nut into it. The nut drives the auger's hex pocket with 1.2 of float each way; the insert floats free and only locks the nut (no thrust through the gearbox)",
+   "note": "One M3 nut on the motor's threaded shaft (round 3), 7.5 from the gearbox face (the nut gauge, R side), with an M3 x 4 x 5 brass insert tightened against it as a jam nut (not heat-set; the coupon's insert wrench on its knurl, a 5.5 spanner on the nut), on its gearbox side so drilling in pushes the nut into it. The nut drives the auger's hex pocket with 1.2 of float each way; the insert floats free and only locks the nut (no thrust through the gearbox)",
    "parent": "drill_leg_R",
    "printable": false,
    "orient": null,
@@ -1778,18 +2027,18 @@
     0,
     0
    ],
-   "note": "Drill motor leads, the free span from the rail's lead slot (x 60.6..63.2, z 14.0..15.4) to the arm's lead hole, as laid with the pod folded (it straightens when the pod swings down; check37 checks it taut at every angle)",
+   "note": "Drill motor leads, the free span from the rail's lead slot (x 60.6..61.6, z 13.1..15.5: it grips them) to the arm's lead hole, as it lies with the pod folded: a fixed length (set at step 9), an easy curve folded (the longest reach), bowed up and out as the pod deploys (check37 solves that shape at every angle)",
    "parent": null,
    "printable": false,
    "orient": null,
    "dims": [
-    7.9,
-    5.6,
-    6.0
+    6.7,
+    6.5,
+    6.5
    ],
    "volume_cm3": 0.02,
    "watertight": true,
-   "nsolids": 1,
+   "nsolids": 2,
    "mass_g": 0.0,
    "flex": "lead"
   },
@@ -1813,9 +2062,9 @@
    "printable": false,
    "orient": null,
    "dims": [
-    40.8,
-    7.7,
-    6.1
+    41.0,
+    6.9,
+    6.2
    ],
    "volume_cm3": 0.15,
    "watertight": true,
@@ -2417,7 +2666,7 @@
     0,
     0
    ],
-   "note": "JST-XH 2-pin power loop socket (shorting plug = ON), recessed behind the tail plate's opening (the plug sits 0.5 below the pusher face)",
+   "note": "JST-XH 2-pin power loop socket (shorting plug = ON), recessed behind the tail cover's opening (the plug sits 0.5 below the pusher face)",
    "parent": null,
    "printable": false,
    "orient": null,
@@ -2445,7 +2694,7 @@
     0,
     0
    ],
-   "note": "JST-XH 3-pin charge socket, recessed behind the tail plate's opening (bench only)",
+   "note": "JST-XH 3-pin charge socket, recessed behind the tail cover's opening (bench only)",
    "parent": null,
    "printable": false,
    "orient": null,
@@ -2619,10 +2868,10 @@
    "orient": null,
    "dims": [
     8.8,
-    27.1,
+    27.0,
     6.9
    ],
-   "volume_cm3": 0.43,
+   "volume_cm3": 0.42,
    "watertight": true,
    "nsolids": 1,
    "mass_g": 0.0
@@ -2642,14 +2891,14 @@
     0,
     0
    ],
-   "note": "Tow line \u00d81.2 (v37 round 3): tied round the FRAME's tie bar (\u00d84 PPA-CF across a slot in the tie block at x 153.6, z -3.0): in through the tail cover's window, over the bar, round its front, under it, back out, and a bowline with a stopper about 3 mm behind the tail face (inside the pusher's \u00d814 hole). Threaded from outside at any time; the cover never touches it",
+   "note": "Tow line \u00d81.2 (v37 round 4): round the post in the FRAME's tie block: in through the tail cover's window into one mouth of the U tunnel (r 4.4, bore 3.0, z -3.0), round the post, out of the other mouth, and a bowline with a stopper about 3 mm behind the tail face (inside the pusher's \u00d814 hole). Threaded from outside at any time with the curved threader; the cover never touches it",
    "parent": null,
    "printable": false,
    "orient": null,
    "dims": [
-    15.1,
-    4.0,
-    6.5
+    13.6,
+    8.3,
+    4.0
    ],
    "volume_cm3": 0.06,
    "watertight": true,

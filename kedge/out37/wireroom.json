@@ -202,8 +202,8 @@
   },
   {
    "x": 140.0,
-   "free_mm2": 456.4,
-   "largest_free_mm2": 442.0,
+   "free_mm2": 456.5,
+   "largest_free_mm2": 442.1,
    "wires": 18,
    "bundle_mm2": 54.7,
    "ok": true
@@ -226,8 +226,8 @@
   },
   {
    "x": 152.0,
-   "free_mm2": 306.3,
-   "largest_free_mm2": 252.6,
+   "free_mm2": 252.9,
+   "largest_free_mm2": 202.4,
    "wires": 0,
    "bundle_mm2": 0.0,
    "ok": true

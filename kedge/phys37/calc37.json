@@ -15,46 +15,46 @@
   "v36": {
    "wedge_3to4deg_mm3": 10.81,
    "overlap_at_4deg_mm3": 37.76,
-   "lever_eff_mm": 14.39,
+   "lever_eff_mm": 14.44,
    "lever_range_mm": [
-    7.3,
-    17.6
+    8.2,
+    17.7
    ],
    "radius_range_mm": [
-    9.4,
-    18.3
+    9.9,
+    18.4
    ],
    "contact_area_mm2": 48.2,
    "Int_t_dA_mm3": 619.5,
-   "t_max_mm": 17.79,
+   "t_max_mm": 17.78,
    "patch_x": [
     38.3,
-    44.7
+    44.6
    ],
    "patch_y": [
     13.5,
     19.0
    ],
    "patch_z": [
-    -5.2,
+    -5.3,
     3.0
    ]
   },
   "v37": {
    "wedge_3to4deg_mm3": 9.95,
-   "overlap_at_4deg_mm3": 33.76,
-   "lever_eff_mm": 14.48,
+   "overlap_at_4deg_mm3": 33.74,
+   "lever_eff_mm": 14.46,
    "lever_range_mm": [
     8.6,
-    17.6
+    17.7
    ],
    "radius_range_mm": [
     11.4,
-    18.3
+    18.4
    ],
-   "contact_area_mm2": 40.9,
+   "contact_area_mm2": 39.0,
    "Int_t_dA_mm3": 569.8,
-   "t_max_mm": 17.76,
+   "t_max_mm": 17.77,
    "patch_x": [
     38.3,
     42.7
@@ -64,7 +64,7 @@
     18.8
    ],
    "patch_z": [
-    -5.3,
+    -5.6,
     1.1
    ]
   }
@@ -78,72 +78,72 @@
    "55N": {
     "stop_N": 147.0,
     "stop_vec_N": [
-     117.7,
-     -88.7
+     117.3,
+     -88.4
     ],
     "pivot_reaction_on_axle_N": [
-     104.2,
-     -107.4
+     103.8,
+     -107.1
     ],
-    "pivot_reaction_N": 150.0,
+    "pivot_reaction_N": 149.0,
     "mean_pressure_MPa": 3.0,
     "peak_pressure_MPa": 4.2
    },
    "75N": {
-    "stop_N": 201.0,
+    "stop_N": 200.0,
     "stop_vec_N": [
-     160.4,
-     -120.9
+     159.9,
+     -120.5
     ],
     "pivot_reaction_on_axle_N": [
-     142.0,
-     -146.4
+     141.5,
+     -146.0
     ],
-    "pivot_reaction_N": 204.0,
-    "mean_pressure_MPa": 4.2,
-    "peak_pressure_MPa": 5.8
+    "pivot_reaction_N": 203.0,
+    "mean_pressure_MPa": 4.1,
+    "peak_pressure_MPa": 5.7
    }
   },
   "v37": {
    "55N": {
-    "stop_N": 146.0,
+    "stop_N": 147.0,
     "stop_vec_N": [
-     116.9,
-     -88.1
+     117.1,
+     -88.2
     ],
     "pivot_reaction_on_axle_N": [
-     103.4,
-     -106.8
+     103.6,
+     -106.9
     ],
     "pivot_reaction_N": 149.0,
-    "mean_pressure_MPa": 3.6,
+    "mean_pressure_MPa": 3.8,
     "peak_pressure_MPa": 4.6
    },
    "75N": {
     "stop_N": 200.0,
     "stop_vec_N": [
-     159.4,
-     -120.2
+     159.7,
+     -120.3
     ],
     "pivot_reaction_on_axle_N": [
-     141.0,
-     -145.7
+     141.3,
+     -145.8
     ],
     "pivot_reaction_N": 203.0,
-    "mean_pressure_MPa": 4.9,
+    "mean_pressure_MPa": 5.1,
     "peak_pressure_MPa": 6.2
    }
   }
  },
  "stresses_75N_and_landing": {
   "arm horn root bending (in layers)": {
-   "M_Nmm": 1396,
-   "sigma_MPa": 28.6,
+   "M_Nmm": 1392,
+   "sigma_MPa": 28.5,
    "SF": 2.8
   },
   "stop face contact, arm and lobe (compression)": {
    "peak_MPa": 6.2,
-   "mean_MPa": 4.9,
+   "mean_MPa": 5.1,
    "SF_vs_80": 12.9
   },
   "frame lobe root (bending along y, in the x-y layers)": {
@@ -156,7 +156,7 @@
    "inner_journal_N": 100,
    "cap_bore_N": 103,
    "M_max_Nmm": 440,
-   "sigma_MPa": 6.1,
+   "sigma_MPa": 6.2,
    "SF": 13.0
   },
   "cap bore bearing (layers in x-z, in-plane)": {
@@ -166,32 +166,33 @@
   "rail journal (2.0) + U-slot journal (5.0) bearing": {
    "p_MPa": 1.6
   },
-  "line tie bar, \u00d84 across the 2.4 slot, both ends built in (bending along y: IN the layers)": {
-   "M_Nmm": 22.5,
-   "sigma_nominal_MPa": 3.6,
-   "Kt_root_fillet_r": 0.4,
-   "Kt": 1.71,
-   "sigma_peak_MPa": 6.1,
-   "SF": 13.0,
-   "note": "75 N on the bar's middle (the line's two strands, 37.5 N each, wrap its front); fixed-fixed: M = F L / 8 at the ends"
+  "line tie post, \u00d85.8 half-disc, 3.0 free between the tunnel's floor and roof (bending ACROSS the layers)": {
+   "M_Nmm": 28.1,
+   "sigma_nominal_MPa": 6.0,
+   "Kt_root_r": 1.5,
+   "Kt": 1.31,
+   "sigma_peak_MPa": 7.9,
+   "SF_vs_20_interlayer": 2.5,
+   "note": "75 N at mid-height, built in above and below (M = F h / 8); the half-disc's section modulus about y"
   },
-  "line tie bar shear at its two roots (in the layers)": {
-   "tau_max_MPa": 4.0,
-   "SF": 7.5
+  "line tie post shear at its two roots (across the layers)": {
+   "area_mm2": 13.2,
+   "tau_max_MPa": 4.3,
+   "SF_vs_15_interlayer": 3.5
   },
-  "the line on the bar (\u00d81.2 Dyneema, two strands round \u00d84)": {
-   "p_MPa": 15.6,
-   "bend_ratio_D_over_d": 3.3,
-   "note": "Dyneema keeps about 60 % of its strength at D/d 3.3 (a 1.2 line, about 100 kg, holds about 60 kg against the 7.6 kg design pull); PPA-CF is rough: floss the bar smooth (run step) and look at the line after the first pulls"
+  "the line on the post (\u00d81.2 Dyneema, two strands round \u00d85.8)": {
+   "p_MPa": 10.8,
+   "bend_ratio_D_over_d": 4.8,
+   "note": "Dyneema keeps about 70 % of its strength at D/d 4.8; the line runs ALONG the layers round the post (smooth that way); polish the tunnel once with the threader (run sheet)"
   },
-  "tie block root on the JST block (horizontal section 9.0 x 7.6, 75 N at 4.3 above it: ACROSS the layers)": {
+  "tie block root on the JST block (horizontal section 16.0 x 7.6, 75 N at 4.3 above it: ACROSS the layers)": {
    "M_Nmm": 322,
-   "sigma_nominal_MPa": 3.7,
+   "sigma_nominal_MPa": 2.1,
    "Kt_side_fillets_r": 3.0,
-   "Kt": 1.22,
-   "sigma_peak_MPa": 4.6,
-   "SF_vs_20_interlayer": 4.4,
-   "interlayer_shear_MPa": 1.64,
+   "Kt": 1.44,
+   "sigma_peak_MPa": 3.0,
+   "SF_vs_20_interlayer": 6.6,
+   "interlayer_shear_MPa": 0.93,
    "note": "the block's front and aft faces run flush into the JST block's (no notch where the bending stress peaks); the r 3 fillets are at its sides"
   },
   "JST block (bay floor, 22.3 between the rails, 12.3 tall) carrying the tie to the rails and keel (IN the layers)": {
@@ -254,6 +255,36 @@
    "SF": 36.0,
    "bore_bearing_MPa": 0.72,
    "note": "0.85: the D flat at 2.23; the plug only holds it in now (its top would be a feather if it also carried a bearing)"
+  },
+  "leg cheek with its stub exit slot (round 4 review): D flat bearing and the closed ring past the slot, PLA": {
+   "flat_half_width_mm": 1.95,
+   "cheek_len_mm": 3.3999999999999995,
+   "closed_len_mm": 1.3,
+   "wall_mm": 2.5,
+   "cases": {
+    "motor stall 0.21 N m, both cheeks": {
+     "flat_force_N": 81,
+     "flat_mean_bearing_MPa": 12.2,
+     "closed_bridge_shear_MPa": 12.4,
+     "SF_closed_vs_15": 1.21,
+     "unslotted_bridge_shear_MPa": 4.8
+    },
+    "sim righting peak 0.61 N m (worm holding), both cheeks": {
+     "flat_force_N": 235,
+     "flat_mean_bearing_MPa": 35.4,
+     "closed_bridge_shear_MPa": 36.1,
+     "SF_closed_vs_15": 0.42,
+     "unslotted_bridge_shear_MPa": 13.8
+    },
+    "hard landing 1.9 N m (sim), both cheeks": {
+     "flat_force_N": 731,
+     "flat_mean_bearing_MPa": 110.2,
+     "closed_bridge_shear_MPa": 112.4,
+     "SF_closed_vs_15": 0.13,
+     "unslotted_bridge_shear_MPa": 43.0
+    }
+   },
+   "note": "CONSERVATIVE (all of the round's reaction on the closed 1.3 past the slot, none on the slot's lips, no friction, the flat bearing from its corner side): driving, at most the motor's stall, SF 1.2 across the layers; the sim's held righting peak SF 0.4 (the same model gives the unslotted v36 cheek 1.1), a hard landing far over (the same flat in every version since v34: the landing item stays open). The slot takes the bridge out over 2.1 of the 3.4, so the closed 1.3 is the limit by this model. Bench check (run sheet section 9, the leg cheek check): 0.5 kg hung on the leg pad, motor unpowered: the slots must not open. If they do: print the leg in PPA-CF (allowables 80 / 30, same file)"
   },
   "rails, tow tension": {
    "sigma_MPa": 0.59,

@@ -4,14 +4,14 @@
     python -m tools.explainer_sims OUT --only reel,motor            (some pages; index.html is always rewritten)
 
 Every page shows only its mechanism's parts (meshes from the D51 Assembly, the rest left out or ghosted faint), posed
-by the real kinematics: Assembly.values(S) runs every subsystem kin() (drum, frame, launch, winch), the cock and
+by the real kinematics: Assembly.values(S) runs every subsystem kin() (frame, motor, drum, launch, winch), the cock and
 the shot use the launch release table (the real tooth contact between the big gear and the rack) through the
 launch_gear_deg / launch_travel state keys, the D52 winch collar and drum through the clutch / winch_deg keys, and the
 line comes from winch.line_head and Assembly.line. Labels
 follow the parts, arrows show which way each moving part turns or slides (taken from the joint tracks), and each page
 has play / pause, speed, MOTOR FORWARD / MOTOR BACKWARD, a slider and a plain-language box that follows the step.
 
-parts.html is the parts gallery: every base part (and every KEDGE v35 dart part, from --dart, default kedge/out35)
+parts.html is the parts gallery: every base part (and every KEDGE v37 dart part, from --dart, default kedge/out37)
 on its own with an inset of the whole assembly, a plain-language card (material, size, mass, how many, what it
 touches: Manifold.min_gap between the posed parts, plus the gear pairs) and previous / next.
 
@@ -133,104 +133,112 @@ def forward_run(K, clutch_from=1.0, with_dart=True, hold_text=None, tags=None):
     gd_fs, tr_fs = K.gear(w_fs), K.travel(K.gear(w_fs))
     out = [
         seg(4.0, 100, lambda u: K.state(w_cs * u, clutch=cl(w_cs * u), drum=0.0),
-            f"Cocking: motor forward, 0 to {w_cs:.0f} deg",
-            "The drive gear turns the big gear. The big gear's teeth mesh with a rack (a straight row of teeth) under "
-            "the carriage, so the turning gear drags the carriage back down the rail and the three springs stretch. The "
-            "dart rides on the carriage. (In a real cock this happens in 24 short steps, each followed by a take-up.)",
+            f"Drawing: motor forward, 0 to {w_cs:.0f} deg",
+            "The drive gear turns the big gear. The big gear's teeth sit between the teeth under the sled, so the turning gear "
+            "pulls the sled back down the rail and the springs stretch. The dart lies on the sled. (In a real draw this "
+            "happens in 24 short steps, and after each one the winch takes up the loose line.)",
             1, tags.get("cock")),
         seg(1.6, 8, lambda u: K.state(w_cs, clutch=0.0, drum=0.0),
-            f"Cocked and held at {w_cs:.0f} deg (READY)",
-            hold_text or "The motor stops with the carriage about 23 cm back and each spring pulling about 40 N. The "
-            "backstop and the self-locking worm hold it there with no power. The motor has just run backward for a "
-            "moment to wind in the slack line (take-up); the launcher did not move.", 0, tags.get("hold")),
+            f"Drawn and held at {w_cs:.0f} deg (READY)",
+            hold_text or "The motor stops with the sled about 23 cm back and each spring pulling about 40 N (4 kg). The "
+            "one-way bearing in the big gear holds it there with no power. The motor has just run backward for a "
+            "moment to wind in the loose line; the launcher did not move.", 0, tags.get("hold")),
         seg(1.2, 30, lambda u: K.state(w_cs + (w_fs - w_cs) * u, clutch=0.0, drum=0.0),
-            "Fire, stage 1: forward to full draw",
-            f"The motor runs forward again: the big gear drags the carriage the last centimetre to full draw and on "
-            f"along the last tooth's flat top (the plateau) to {w_fs:.1f} deg, short of the release.", 1, tags.get("draw")),
+            "Shot, part 1: forward to full draw",
+            f"The motor runs forward again: the big gear pulls the sled the last centimetre to full draw and on "
+            f"along the flat top of its last tooth to {w_fs:.1f} deg, just short of the end.", 1, tags.get("draw")),
         seg(1.2, 12, lambda u: K.state(w_fs, gd=gd_fs, tr=tr_fs, clutch=min(1.0, 2.0 * u), drum=0.0),
-            "Fire, stage 2: a take-up at full draw",
-            "A short backward run: the backstop holds the full draw and the reel winds in the line the last draw left "
-            "slack, so the line is tight through the pusher hole.", -1, tags.get("hold")),
+            "Shot, part 2: the line is made tight",
+            "A short backward run: the one-way bearing holds the full draw and the winch takes up the line the last bit left "
+            "loose, so nothing jerks at the shot.", -1, tags.get("hold")),
         seg(0.9, 24, lambda u: K.state(w_fs + (w_rel - w_fs) * u, clutch=max(0.0, 1.0 - 2.0 * u), drum=0.0),
-            "Fire, stage 3: forward through the play to the release",
-            f"Forward again: the first {K.play:.0f} deg only free the reel (the sleeve's play); then the big gear turns on "
-            "the last few degrees to the release.", 1, tags.get("draw")),
+            "Shot, part 3: forward, and the last tooth lets go",
+            f"Forward again: the first {K.play:.0f} deg only free the winch drum (the main shaft has that much play in the "
+            "launch sleeve); then the big gear turns on the last few degrees.", 1, tags.get("draw")),
         seg(0.9, 30, lambda u: K.state(w_rel, gd=gd_rel - 0.2 * u, tr=tr_rel * (1.0 - u * u), clutch=0.0, drum=0.0),
             "Let go at about 433 deg",
-            "The big gear has two layers. The drive gear turns the full layer; the front layer, which meshes with the "
-            "rack, has teeth on only part of its edge (27 of 40). At about 433 deg its last tooth slides off the end of "
-            "the rack, and nothing holds the carriage any more: the springs throw it up the rail. Slow motion: the "
-            "real throw takes about 0.05 s.", 1, tags.get("throw")),
+            "The big gear has two rings of teeth. The drive gear turns the full one; the other one, which pulls the sled, "
+            "has teeth on only part of its edge (27 of 40). At about 433 deg its last tooth slides off the end of the "
+            "sled's row of teeth, and nothing holds the sled any more: the springs throw it up the rail. Slow motion: the "
+            "real throw takes 0.05 s.", 1, tags.get("throw")),
     ]
     if with_dart:
         out.append(seg(2.2, 50, lambda u: K.state(w_rel + (w_rest - w_rel) * u, gd=min(gd_rel - 0.2, K.gear(w_rel + (w_rest - w_rel) * u)),
                                                  tr=0.0, clutch=0.0, drum=0.0, dart_flight=0.05 * u, fired=1),
-                       "Carriage stops, dart flies on",
-                       "The carriage's spring arms hit the stops (springy printed buffers) and the carriage stops dead. "
-                       "The dart is not fixed to it, so it flies on up the shot line. The big gear runs on to its rest, "
-                       "ready for the next cock.", 1, tags.get("after")))
+                       "The sled stops, the dart flies on",
+                       "The yoke hits two soft rings on the ears of the front rail and the sled stops. "
+                       "The dart is not fixed to it, so it flies on. The big gear runs on to its rest, "
+                       "ready for the next draw.", 1, tags.get("after")))
     return out
 
 
 # ================================================================================================ page definitions
 SPRINGS = [f"launch_spring_{s}_{i}" for s in "lrm" for i in range(5)]
-SPRING_ALL = SPRINGS + [f"launch_spring_{s}_hook_{h}" for s in "lrm" for h in "ac"] + ["launch_anchor_pin_l", "launch_anchor_pin_r", "launch_anchor_pin_m", "launch_spring_bridge", "launch_yoke_peg_m"]
-RAIL = ["launch_rail_rear", "launch_rail_mid", "launch_rail_front", "launch_rail_splice_l", "launch_rail_splice_r"]
-STOPS = ["launch_stop_frame_l", "launch_stop_frame_r", "launch_stop_spring_l", "launch_stop_spring_r"]
+SPRING_ALL = SPRINGS + [f"launch_spring_{s}_hook_{h}" for s in "lrm" for h in "ac"] + ["launch_pin_gate_l", "launch_pin_gate_r", "launch_pin_yoke_l", "launch_pin_yoke_r"]
+RAIL = ["launch_rail_rear", "launch_rail_front"]
+STOPS = ["launch_bumper_l", "launch_bumper_r"]
 
 C_FWD, C_BWD = "#15803d", "#1d4ed8"
 C_ARROW = "#e11d48"
 
 
 def page_motor(K):
-    fwd = [seg(4.0, 90, lambda u: K.state(180.0 * u), "Motor forward",
-               "The wiper motor runs forward. Inside its box a worm (a gear shaped like a screw) turns a big wheel on the "
-               "output shaft. The coupler hub is clamped on that shaft, so it turns too.", 1),
-           seg(4.0, 90, lambda u: K.state(180.0 + 180.0 * u), "The shear pin carries the turn",
-               "The shear pin sits half in the hub and half in the coupler, so the coupler turns with the hub. The "
-               "coupler turns the hex main shaft, and the main shaft turns the launcher. Forward is the launcher's "
-               "direction: it cocks and fires.", 1)]
-    bwd = [seg(4.0, 90, lambda u: K.state(-180.0 * u), "Motor backward",
-               "Same parts, opposite way. Backward is the reel's direction: it winds line in. Nothing shifts or clicks "
-               "over; the direction alone picks the job (the one-way bearings page shows how).", -1),
-           seg(4.0, 90, lambda u: K.state(-180.0 - 180.0 * u), "Stopped means held",
-               "When the motor stops, the worm cannot be turned from the wheel side, so the shaft stays locked without "
-               "power. That is how a cocked spring or a tight line is held. If something jams, the shear pin snaps "
-               "(at about 7 N m) before a gear breaks; spare pins are printed with the parts.", -1)]
+    q = 1.0 / K.P.MOTOR["ratio"]                           # main shaft degrees per degree of the white wheel
+    fwd = [seg(5.0, 120, lambda u: K.state(360.0 * q * u), "The white wheel turns",
+               "Inside the motor a worm (a gear shaped like a screw) turns the white wheel. The motor's old output next to it "
+               "does nothing any more. A disc is screwed onto the wheel and turns with it.", 1),
+           seg(5.0, 120, lambda u: K.state(360.0 * q * (1.0 + u)), "Through the loose ring to the shaft",
+               "The loose ring sits between the disc and the shaft, with two claws to each side, crossed. If the shaft "
+               "stands a millimetre beside the wheel's middle, the ring slides a little on every turn and nothing jams.", 1),
+           seg(6.0, 140, lambda u: K.state(360.0 * q * (2.0 + 1.5 * u)), "Small gear, big gear",
+               "The small gear has 16 teeth, the main gear 44: the main shaft turns 2.75 times slower and 2.75 times "
+               "stronger than the white wheel, and the other way round. The main shaft goes on to the launcher.", 1)]
+    bwd = [seg(5.0, 120, lambda u: K.state(-360.0 * q * u), "Motor backward",
+               "Same parts, opposite way. Backward winds the line. Nothing is shifted; the direction alone picks the job "
+               "(the page about the one-way bearings shows how).", -1),
+           seg(5.0, 120, lambda u: K.state(-360.0 * q * (1.0 + u)), "Stopped means held, and the fuse",
+               "When the motor stops, the wheel cannot turn the worm, so everything stays where it is without power. Two "
+               "bits of 1.75 mm filament hold the small gear on its shaft. If anything jams they break before a gear does. "
+               "New bits cost nothing.", -1)]
+    c = K.asm.world(K.state(0.0))["motor_shaft"][:3, 3]
     return dict(
-        name="motor", title="Motor and Coupler", heading="Motor, coupler and shear pin",
-        desc="The one wiper motor, the coupler with its shear pin (the safety fuse) and the main shaft.",
-        lead="One 12 V wiper motor turns everything. The coupler joins it to the main shaft, with a shear pin as a fuse.",
-        parts=["frame_wiper_motor", "frame_motor_adapter", "frame_wiper_shaft", "drum_coupler_hub", "drum_shear_pin",
-               "drum_coupler", "drum_shaft", "drum_drive_ring", "drum_index_lever", "drum_index_block", "drum_magnet_cap",
-               "launch_sleeve"],
-        ghost={"frame_motor_adapter": 0.14, "drum_coupler": 0.2, "drum_coupler_hub": 0.55, "launch_sleeve": 0.12}, glow=["drum_shear_pin"],
-        colors={"drum_coupler_hub": "#f59e0b", "drum_shear_pin": "#e11d48", "drum_coupler": "#3b82f6",
-                "drum_shaft": "#475569", "frame_wiper_shaft": "#9ca3af", "drum_drive_ring": "#d97706"},
+        name="motor", title="The Motor", heading="From the white wheel to the main shaft",
+        desc="Cut open: the white wheel in the wiper motor turns a disc, a loose ring, a printed shaft and the first pair of gears.",
+        lead="The white wheel inside the opened wiper motor turns everything. A printed cover, a disc and a loose ring bring "
+             "its turn out to a pair of gears.",
+        parts=["motor_gearbox", "motor_white_wheel", "motor_wheel_pin", "motor_disc", "motor_disc_screws", "motor_puck", "motor_shaft",
+               "motor_cover", "motor_plate", "motor_pinion", "motor_shear_pins", "drum_coupler", "drum_shaft"],
+        ghost={"motor_plate": 0.13, "motor_gearbox": 0.45}, glow=["motor_shear_pins"],
+        colors={"motor_white_wheel": "#f8fafc", "motor_disc": "#f59e0b", "motor_puck": "#16a34a", "motor_shaft": "#475569",
+                "motor_cover": "#ea580c", "motor_pinion": "#7c3aed", "motor_shear_pins": "#e11d48", "drum_coupler": "#3b82f6", "drum_shaft": "#334155",
+                "motor_gearbox": "#9ca3af"},
+        clip=dict(parts=["motor_cover", "motor_gearbox", "motor_plate"], normal=[-1, 0, 0], point=[float(c[0]) - 0.01, float(c[1]), float(c[2])]),
         labels=[
-            dict(t="Wiper motor", sub="12 V, worm gearbox inside", a=dict(part="frame_wiper_motor"), d=[-230, -60]),
-            dict(t="Motor output shaft", a=dict(part="frame_wiper_shaft"), d=[-200, 150]),
-            dict(t="Coupler hub", sub="clamped on the motor shaft", a=dict(part="drum_coupler_hub"), d=[-120, 210]),
-            dict(t="Shear pin", sub="the fuse: snaps at about 7 N m", a=dict(part="drum_shear_pin"), d=[-60, -200], c="red"),
-            dict(t="Coupler", sub="see-through here; 30-tooth gear on its rim", a=dict(part="drum_coupler", off=[0, 10, 30]), d=[40, -230], c="blue"),
-            dict(t="Turn counter", sub="6 bumps press a switch", a=dict(part="drum_index_lever"), d=[-240, 60], m=1),
-            dict(t="Main shaft", sub="hex, to the launcher", a=dict(part="drum_shaft", off=[0, 40, 0]), d=[160, 150]),
-            dict(t="Drive ring", sub="bolted to the launch sleeve", a=dict(part="drum_drive_ring"), d=[190, -110]),
+            dict(t="Wiper motor", sub="the opened gearbox", a=dict(part="motor_gearbox"), d=[-190, 150]),
+            dict(t="White wheel", sub="the only thing that turns", a=dict(part="motor_white_wheel", off=[0, 0, 20]), d=[-230, -90]),
+            dict(t="Disc", sub="4 screws into the wheel", a=dict(part="motor_disc", off=[0, 0, 18]), d=[-150, -190]),
+            dict(t="Loose ring", sub="lets the shaft stand off centre", a=dict(part="motor_puck", off=[0, 0, 14]), d=[-40, -240], c="green"),
+            dict(t="Cover", sub="holds shaft and grease", a=dict(part="motor_cover", off=[0, 0, 30]), d=[70, -190]),
+            dict(t="Shaft", sub="20 mm thick", a=dict(part="motor_shaft", off=[0, 14, 0]), d=[-60, 190]),
+            dict(t="Small gear, 16 teeth", a=dict(part="motor_pinion"), d=[170, -110]),
+            dict(t="The fuse", sub="two bits of filament", a=dict(part="motor_shear_pins"), d=[220, -20], c="red"),
+            dict(t="Main gear, 44 teeth", a=dict(part="drum_coupler", off=[0, 0, -30]), d=[190, 150], c="blue"),
+            dict(t="Main shaft", sub="to the launcher", a=dict(part="drum_shaft", off=[0, 20, 0]), d=[230, 70]),
         ],
-        arrows=[dict(joint="drum_main", r=48, along=24, c=C_ARROW), dict(joint="drum_main", r=20, along=150, c=C_ARROW)],
-        cam=dict(az=42, el=20, fit=["drum_coupler", "drum_coupler_hub", "drum_shaft", "frame_wiper_motor", "drum_drive_ring"], margin=0.6, shift=[0, 0, -30]),
+        arrows=[dict(joint="motor_pinion", r=30, along=4, c=C_ARROW), dict(joint="drum_main", r=62, along=24, c=C_ARROW)],
+        cam=dict(az=-18, el=16, fit=["motor_white_wheel", "motor_cover", "motor_pinion", "drum_coupler"], margin=0.78),
         modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd)),
-        info="""<h3>The worm gearbox</h3><svg viewBox="0 0 320 150" role="img" aria-label="Worm and wheel: the worm turns the wheel, the wheel cannot turn the worm">
+        info="""<h3>The worm and the white wheel</h3><svg viewBox="0 0 320 150" role="img" aria-label="Worm and wheel: the worm turns the wheel, the wheel cannot turn the worm">
 <circle cx="225" cy="75" r="58" class="sk"/><g class="tt">""" + "".join(
             f'<line x1="{225 + 58 * math.cos(math.radians(a)):.1f}" y1="{75 + 58 * math.sin(math.radians(a)):.1f}" x2="{225 + 66 * math.cos(math.radians(a)):.1f}" y2="{75 + 66 * math.sin(math.radians(a)):.1f}"/>'
             for a in range(0, 360, 15)) + """</g>
 <rect x="30" y="2" width="120" height="22" rx="4" class="sk"/>""" + "".join(
             f'<line x1="{40 + 12 * i}" y1="2" x2="{48 + 12 * i}" y2="24" class="tt"/>' for i in range(9)) + """
-<text x="20" y="48">worm (on the motor)</text><text x="196" y="80">wheel</text><text x="170" y="146">output shaft</text>
+<text x="20" y="48">worm (on the motor)</text><text x="190" y="80">white wheel</text>
 <path d="M60 70 q30 25 0 50" class="ar"/><text x="10" y="140">motor turns the worm</text></svg>
-<p>The worm is a screw-shaped gear on the motor. One turn of the worm moves the wheel by just one tooth, so the
-output is slow and strong. Pushing on the wheel cannot turn the worm back (the thread is too flat), so the gearbox
-is <b>self-locking</b>: it holds its position when the power is off.</p>""",
+<p>The worm is a gear shaped like a screw. One turn of it moves the wheel by just one tooth, so the wheel is slow and
+strong. Pushing on the wheel cannot turn the worm back (its thread is too flat): the motor <b>holds by itself</b> when the
+power is off.</p>""",
     )
 
 
@@ -242,23 +250,23 @@ def page_one_way(K):
                "gear. Turned this way it grips (LOCKED), so the drive gear turns with the sleeve and turns the big gear.",
                1, tg_f),
            seg(3.0, 70, lambda u: K.state(200.0 + (K.cock_stop - 200.0) * u, clutch=0.0), "The backstop lets it pass",
-               "One-way bearing 2, the backstop, sits between the big gear and a fixed stub that never turns. The big "
-               "gear is turning its allowed way, so the backstop spins freely (FREE) and the carriage is pulled back.",
+               "One-way bearing 2, the backstop, sits between the big gear and a fixed axle that never turns. The big "
+               "gear is turning its allowed way, so the backstop spins freely (FREE) and the sled is pulled back.",
                1, tg_f)]
     gd_c, tr_c = K.gear(K.cock_stop), K.travel(K.gear(K.cock_stop))
     bwd = [seg(3.0, 70, lambda u: K.state(K.cock_stop - 150.0 * u, gd=gd_c, tr=tr_c, clutch=1.0), "Backward: bearing 1 slips",
                "Now the motor turns the sleeve backward. Bearing 1 spins freely (FREE), so the drive gear does not move. "
-               "The motor's turn only goes on to the reel.", -1, tg_b),
+               "The motor's turn only goes on to the winch.", -1, tg_b),
            seg(3.0, 70, lambda u: K.state(K.cock_stop - 150.0 - 150.0 * u, gd=gd_c, tr=tr_c, clutch=1.0),
                "The backstop holds the springs",
-               "The stretched springs pull the carriage and try to turn the big gear backward. The backstop grips its "
-               "fixed stub (LOCKED), so nothing moves: the launcher stays cocked while the reel winds in line.", -1, tg_b)]
+               "The stretched springs pull the sled and try to turn the big gear backward. The backstop grips its "
+               "fixed axle (LOCKED), so nothing moves: the launcher stays drawn while the winch takes up line.", -1, tg_b)]
     return dict(
         name="one_way_bearings", title="One-Way Bearings", heading="Two one-way bearings",
         desc="Bearing 1 in the drive gear grips only going forward; bearing 2, the backstop, stops the big gear turning back.",
         lead="A one-way bearing grips when it is turned one way and spins freely the other way. Two of them let the "
              "motor's direction choose the job.",
-        parts=["launch_sleeve", "drum_drive_ring", "drum_shaft", "launch_drive_gear", "launch_sprag", "launch_big_gear",
+        parts=["launch_sleeve", "drum_shaft", "launch_drive_gear", "launch_sprag", "launch_big_gear",
                "launch_backstop", "launch_gear_stub", "launch_carriage", "launch_carriage_yoke"],
         ghost={"launch_drive_gear": 0.34, "launch_big_gear": 0.34, "launch_carriage": 0.1, "launch_carriage_yoke": 0.1,
                "drum_shaft": 0.25},
@@ -270,8 +278,8 @@ def page_one_way(K):
             dict(t="One-way bearing 1", sub="inside the drive gear", a=dict(part="launch_sprag"), d=[200, 20], c="green"),
             dict(t="Big gear", sub="40 teeth", a=dict(part="launch_big_gear", off=[30, 0, 30]), d=[-150, -120]),
             dict(t="One-way bearing 2: backstop", sub="inside the big gear", a=dict(part="launch_backstop"), d=[-230, 40], c="purple"),
-            dict(t="Fixed stub", sub="never turns", a=dict(part="launch_gear_stub", off=[0, -20, 0]), d=[-180, 150]),
-            dict(t="Carriage", sub="the springs pull it", a=dict(part="launch_carriage"), d=[-120, -70]),
+            dict(t="Fixed axle", sub="never turns", a=dict(part="launch_gear_stub", off=[0, -20, 0]), d=[-180, 150]),
+            dict(t="Sled", sub="the springs pull it", a=dict(part="launch_carriage"), d=[-120, -70]),
         ],
         tags=[dict(id="b1", a=dict(part="launch_sprag"), d=[200, -24]), dict(id="b2", a=dict(part="launch_backstop"), d=[-230, -6])],
         arrows=[dict(joint="launch_sleeve", r=26, along=40, c=C_ARROW), dict(joint="launch_drive", r=40, along=2, c=C_ARROW),
@@ -290,37 +298,35 @@ narrow end and lock the rings together. Turned the other way they roll into the 
 
 
 def page_cock_fire(K):
-    tags = dict(cock={"b2": "FREE"}, hold={"b2": "LOCKED", "st": "COCKED"}, draw={"b2": "FREE"},
+    tags = dict(cock={"b2": "FREE"}, hold={"b2": "LOCKED", "st": "DRAWN"}, draw={"b2": "FREE"},
                 throw={"st": "RELEASED"}, after={})
     fwd = forward_run(K, clutch_from=0.0, tags=tags)
     gd_c, tr_c = K.gear(K.cock_stop), K.travel(K.gear(K.cock_stop))
-    bwd = [seg(4.0, 80, lambda u: K.state(K.cock_stop - 300.0 * u, gd=gd_c, tr=tr_c), "Motor backward while cocked",
+    bwd = [seg(4.0, 80, lambda u: K.state(K.cock_stop - 300.0 * u, gd=gd_c, tr=tr_c), "Motor backward while drawn",
                "Running backward does nothing here. Bearing 1 lets the sleeve slip inside the drive gear, and the "
-               "backstop stops the big gear turning back, so the carriage stays cocked. This is the take-up step: the "
-               "backward turn only drives the reel, which winds in the slack line.", -1, {"b2": "LOCKED", "st": "COCKED"})]
+               "backstop stops the big gear turning back, so the sled stays drawn. This is how the loose line is taken up: the "
+               "backward turn only drives the winch.", -1, {"b2": "LOCKED", "st": "DRAWN"})]
     parts = (["launch_sleeve", "launch_drive_gear", "launch_big_gear", "launch_backstop", "launch_gear_stub",
-              "launch_carriage", "launch_carriage_yoke", "launch_yoke_peg_l", "launch_yoke_peg_r", "launch_muzzle_roller",
-              "launch_dart"] + SPRING_ALL + RAIL + STOPS)
+              "launch_carriage", "launch_carriage_yoke", "launch_dart"] + SPRING_ALL + RAIL + STOPS)
     ghost = {n: 0.1 for n in RAIL}
-    ghost.update({"launch_stop_frame_l": 0.12, "launch_stop_frame_r": 0.12, "launch_stop_spring_l": 0.4,
-                  "launch_stop_spring_r": 0.4, "launch_sleeve": 0.2, "launch_dart": 0.55})
+    ghost.update({"launch_sleeve": 0.2, "launch_dart": 0.55})
     colors = {n: "#16a34a" for n in SPRINGS}
-    colors.update({"launch_backstop": "#c026d3", "launch_big_gear": "#2563eb", "launch_drive_gear": "#1e40af"})
+    colors.update({"launch_backstop": "#c026d3", "launch_big_gear": "#2563eb", "launch_drive_gear": "#1e40af", "launch_carriage_yoke": "#ea580c"})
     rack = rack_local(K)
     return dict(
-        name="cock_fire", title="Cock and Fire", heading="Cocking and firing",
-        desc="Motor forward: the big gear drags the carriage back to 411 deg, holds, then fires in three stages and lets go at about 433 deg.",
-        lead="Motor forward pulls the carriage back against three springs, holds it, then lets it go. There is no "
+        name="cock_fire", title="Draw and Shoot", heading="Drawing the springs and shooting",
+        desc="Motor forward: the big gear pulls the sled back, holds it, and lets go where its teeth end.",
+        lead="Motor forward pulls the sled back against the springs, holds it, then lets it go. There is no "
              "trigger: the big gear simply runs out of teeth.",
         parts=parts, ghost=ghost, colors=colors,
         labels=[
             dict(t="Drive gear", sub="26 teeth, turned by the motor", a=dict(part="launch_drive_gear", off=[0, -10, -25]), d=[120, 150]),
-            dict(t="Big gear", sub="2 layers; the rack layer has 27 of 40 teeth", a=dict(part="launch_big_gear", off=[25, -10, -25]), d=[230, 40]),
-            dict(t="Rack", sub="row of teeth under the carriage", a=dict(part="launch_carriage", local=rack), d=[-210, 60]),
-            dict(t="Carriage", sub="carries the dart", a=dict(part="launch_carriage", off=[60, 0, 40]), d=[-150, -140]),
-            dict(t="Spring arms (yoke)", a=dict(part="launch_carriage_yoke"), d=[-210, -40]),
-            dict(t="Springs", sub="three: one each side, one over the dart", a=dict(part="launch_spring_r_2"), d=[60, -170], c="green"),
-            dict(t="Stops", sub="springy end buffers", a=dict(part="launch_stop_spring_r", off=[-40, 0, -20]), d=[230, -40]),
+            dict(t="Big gear", sub="2 rings; the one for the sled has 27 of 40 teeth", a=dict(part="launch_big_gear", off=[25, -10, -25]), d=[230, 40]),
+            dict(t="Row of teeth", sub="under the sled", a=dict(part="launch_carriage", local=rack), d=[-210, 60]),
+            dict(t="Sled", sub="carries the dart", a=dict(part="launch_carriage", off=[60, 0, 40]), d=[-150, -140]),
+            dict(t="Yoke", sub="holds the springs, pushes the dart", a=dict(part="launch_carriage_yoke"), d=[-210, -40]),
+            dict(t="Springs", sub="one, two or three", a=dict(part="launch_spring_r_2"), d=[60, -170], c="green"),
+            dict(t="Soft rings", sub="catch the yoke", a=dict(part="launch_bumper_r"), d=[230, -40]),
             dict(t="Rail", sub="fixed at 34 deg", a=dict(part="launch_rail_rear", off=[60, 0, 30]), d=[-150, 120]),
             dict(t="Dart", a=dict(part="launch_dart"), d=[150, -110]),
             dict(t="Backstop", sub="bearing 2", a=dict(part="launch_backstop"), d=[120, 190], c="purple"),
@@ -330,12 +336,12 @@ def page_cock_fire(K):
                 dict(joint="launch_sleeve", r=22, along=-60, c="#64748b", modes=["bwd"]),
                 dict(kind="slide", joint="launch_carriage", a=dict(part="launch_carriage_yoke"), len=70, off=[0, -70, 0], c=C_ARROW),
                 dict(kind="slide", joint="launch_dart", a=dict(part="launch_dart"), len=90, off=[0, -60, 0], c=C_ARROW)],
-        cam=dict(az=-80, el=10, fit=["launch_big_gear", "launch_carriage", "launch_stop_frame_r", "launch_rail_rear"], margin=0.64, shift=[30, 0, 30]),
+        cam=dict(az=-80, el=10, fit=["launch_big_gear", "launch_carriage", "launch_rail_front", "launch_rail_rear"], margin=0.64, shift=[30, 0, 30]),
         modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd)),
-        info="""<h3>Why 411, 428.5 and 433 deg?</h3><p>Angles are counted in degrees of the big gear's drive from its rest.
-The cock stops at 411 deg (READY), safely short of the release. The fire runs on to 428.5 deg, where the carriage is
-at full draw on the last tooth's flat top, winds in the slack line there, and only then turns through the sleeve's
-36 deg of play (which frees the reel drum) and the last 4 deg to the release at 432.7 deg. So the line is tight at
+        info="""<h3>Why 411, 428.5 and 433 deg?</h3><p>The angles are degrees of the launch sleeve, counted from its rest.
+The draw stops at 411 deg (READY), safely short of the shot. The shot runs on to 428.5 deg, where the sled is
+at full draw on the flat top of the last tooth, takes up the loose line there, and only then turns through the
+36 deg of play (which frees the drum) and the last 4 deg to 432.7 deg. So the line is tight at
 the shot and the free drum spins up smoothly with the dart. One whole shot, from rest to rest, is 553.8 deg (one turn
 of the big gear).</p>""",
     )
@@ -354,39 +360,39 @@ def rack_local(K):
     return [round(float(x), 2) for x in (np.linalg.inv(Wc) @ p)[:3]]
 
 
-WINCH = ["winch_shaft", "winch_gear", "winch_collar", "winch_drum", "winch_dog_ring", "winch_line_pack", "winch_finger",
+WINCH = ["winch_shaft", "winch_gear", "winch_collar", "winch_drum", "winch_line_pack", "winch_finger_collar", "winch_finger_drum",
          "winch_bushing", "winch_frame"]
 
 
 def page_reel_drive(K):
     cd, R = K.clutch_deg, K.ratio_drum
     fwd = [seg(5.0, 120, lambda u: K.state(360.0 * u, clutch=max(0.0, 1.0 - 360.0 * u / cd), drum=0.0), "Motor forward",
-               "Every gear turns whenever the motor turns. Running forward, the screw on the drum shaft draws the collar out "
+               "Every gear turns whenever the motor turns. Running forward, the screw on the winch shaft moves the collar out "
                "of the drum's teeth in the first 29 degrees; after that the collar spins with the shaft and the drum stands "
                "still (free).", 1)]
     bwd = [seg(5.0, 120, lambda u: K.state(-360.0 * u, clutch=min(1.0, 360.0 * u / cd),
-                                           drum=5.0 - R * max(0.0, 360.0 * u - cd)), "Motor backward: reel in",
+                                           drum=5.0 - R * max(0.0, 360.0 * u - cd)), "Motor backward: winding",
                "Running backward, the collar screws into the drum's teeth in the first 29 degrees, then the drum winds. "
-               "Follow the turn: the 30-tooth gear on the coupler, the big 76-tooth idler, the 16-tooth drum gear on the "
-               "drum shaft. The drum turns 1.875 times for each motor turn.", -1)]
-    parts = ["frame_wiper_motor", "frame_wiper_shaft", "drum_coupler_hub", "drum_coupler", "drum_shaft", "winch_idler",
-             "winch_idler_axle", "winch_bracket", "launch_rail_rear", "launch_rail_mid"] + WINCH
-    ghost = {"frame_wiper_motor": 0.16, "winch_frame": 0.14, "winch_bracket": 0.14, "drum_shaft": 0.3,
-             "launch_rail_rear": 0.07, "launch_rail_mid": 0.07, "winch_line_pack": 0.6}
+               "Follow the turn: the ring with 30 teeth on the main gear, the big winch gear with 76, the small one with 16 on the "
+               "winch shaft. The drum turns 1.875 times for each turn of the main shaft.", -1)]
+    parts = ["motor_gearbox", "motor_cover", "motor_plate", "motor_pinion", "drum_coupler", "drum_shaft", "winch_idler",
+             "winch_idler_cap", "winch_bracket", "launch_rail_rear"] + WINCH
+    ghost = {"motor_gearbox": 0.16, "motor_cover": 0.2, "motor_plate": 0.1, "winch_frame": 0.14, "winch_bracket": 0.14, "drum_shaft": 0.3,
+             "launch_rail_rear": 0.07, "winch_line_pack": 0.6}
     colors = {"drum_coupler": "#334155", "winch_idler": "#2563eb", "winch_gear": "#7c3aed", "winch_shaft": "#475569",
-              "winch_collar": "#ea580c", "winch_drum": "#94a3b8", "winch_dog_ring": "#cbd5e1", "winch_line_pack": "#fdba74"}
+              "winch_collar": "#ea580c", "winch_drum": "#94a3b8", "winch_line_pack": "#fdba74", "motor_pinion": "#a78bfa"}
     return dict(
-        name="reel_drive", title="Reel Drive Gears", heading="The reel drive gear train",
-        desc="Three spur gears carry the motor's turn back to the winch drum behind the rail.",
-        lead="Three plain spur gears carry the motor's turn about 23 cm back to the winch drum. No corner to turn: the "
-             "drum shaft is parallel to the motor shaft.",
+        name="reel_drive", title="Winch Gears", heading="The gears to the winch",
+        desc="Three plain gears carry the turn back to the winch drum behind the rail.",
+        lead="Three plain gears carry the turn of the main gear about 23 cm back to the winch drum. No corner to turn: all "
+             "shafts lie the same way.",
         parts=parts, ghost=ghost, colors=colors,
         labels=[
-            dict(t="Motor shaft", sub="points sideways", a=dict(part="frame_wiper_shaft"), d=[150, -150]),
-            dict(t="1. Bus gear, 30 teeth", sub="on the coupler", a=dict(part="drum_coupler", off=[0, 4, 30]), d=[190, -60]),
-            dict(t="2. Idler, 76 teeth", sub="passes the turn on", a=dict(part="winch_idler"), d=[110, 170]),
-            dict(t="3. Drum gear, 16 teeth", a=dict(part="winch_gear"), d=[-230, 120]),
-            dict(t="Drum shaft", sub="with the screw", a=dict(part="winch_shaft", off=[0, 30, 0]), d=[-200, -60]),
+            dict(t="Motor", sub="turns the main gear", a=dict(part="motor_gearbox"), d=[150, -150]),
+            dict(t="1. Main gear", sub="its small ring, 30 teeth", a=dict(part="drum_coupler", off=[0, 4, 30]), d=[190, -60]),
+            dict(t="2. Big winch gear, 76 teeth", sub="passes the turn on", a=dict(part="winch_idler"), d=[110, 170]),
+            dict(t="3. Winch gear, 16 teeth", a=dict(part="winch_gear"), d=[-230, 120]),
+            dict(t="Winch shaft", sub="with the coarse screw", a=dict(part="winch_shaft", off=[0, 30, 0]), d=[-200, -60]),
             dict(t="Collar", sub="the clutch", a=dict(part="winch_collar"), d=[-120, -170], c="red"),
             dict(t="Winch drum", sub="the line leaves its top", a=dict(part="winch_drum"), d=[-60, -210]),
         ],
@@ -394,10 +400,10 @@ def page_reel_drive(K):
                 dict(joint="winch_shaft", r=24, along=-50, c=C_ARROW), dict(joint="winch_drum", r=36, along=95, c=C_ARROW)],
         cam=dict(az=-140, el=20, fit=["drum_coupler", "winch_idler", "winch_drum", "winch_frame"], margin=0.84),
         modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd)),
-        info="""<h3>Why an idler?</h3><p>The drum must turn the same way as the motor, so that motor backward winds and
-motor forward lets go. One gear pair reverses the turn; the idler in the middle reverses it again. It is big (76 teeth)
-only to span the 24 cm from the motor shaft to the drum; its size does not change the ratio, which is 30 / 16 = 1.875
-drum turns per motor turn.</p>""",
+        info="""<h3>Why the big gear in the middle?</h3><p>The drum must turn the same way as the main shaft, so that backward winds and
+forward lets go. One pair of gears reverses the turn; the gear in the middle reverses it again. It is big (76 teeth)
+only to bridge the 24 cm to the drum; its size does not change the speed, which is 30 / 16 = 1.875
+turns of the drum for one of the main shaft.</p>""",
     )
 
 
@@ -419,18 +425,18 @@ def page_reel(K):
         return K.state(w, clutch=min(1.0, -w / cd), drum=5.0 - R * max(0.0, -w - cd), line_out_m=0.3 + 0.000 * u)
     fwd = [seg(2.5, 60, lambda u: K.state(60.0 * u, clutch=max(0.0, 1.0 - 60.0 * u / cd), drum=0.0, line_out_m=0.3),
                "Forward: the collar lets go",
-               "The motor runs forward. The finger holds the collar, so the turning screw draws it out of the drum's "
+               "The motor runs forward. A soft finger rubs on the collar and holds it back, so the turning screw moves it out of the drum's "
                "teeth (OUT). This happens in the first 29 degrees of every forward run, before the launcher moves.", 1,
                {"cl": "FREE"}),
            seg(3.0, 60, lambda u: K.state(60.0 + 240.0 * u, clutch=0.0, drum=0.0, line_out_m=0.3), "The drum is free",
-               "The collar spins with the shaft against the middle cheek; the drum does not turn. The drag pad on its rim "
+               "The collar spins with the shaft against the middle wall; the drum does not turn. The second soft finger on its rim "
                "holds it lightly, so the line stays tight. Press Shoot to see the line leave.", 1, {"cl": "FREE"})]
     bwd = [seg(2.0, 50, lambda u: bwd_state(u * 60.0 / wind), "Backward: the collar screws in",
-               "The motor runs backward. The finger holds the collar, so the screw draws it into the drum's six teeth "
+               "The motor runs backward. The finger holds the collar back, so the screw moves it into the drum's six teeth "
                "(LOCKED).", -1, {"cl": "LOCKED"}),
            seg(6.0, 160, lambda u: bwd_state((60.0 + (wind - 60.0) * u) / wind), "Winding the line on",
-               "Now the drum turns with the shaft and winds the line into its groove. This is how the reel takes up "
-               "slack, tows the rover and pulls the dart home. The line's pull only screws the collar in harder.", -1,
+               "Now the drum turns with the shaft and winds the line into its groove. This is how the winch takes up "
+               "loose line, pulls the rover and pulls the dart home. The line's pull only screws the collar in harder.", -1,
                {"cl": "LOCKED"})]
 
     def shoot_state(u):
@@ -438,34 +444,34 @@ def page_reel(K):
         return K.state(300.0, clutch=0.0, drum=math.degrees((lo - 0.3) * 1000.0 / 27.0), line_out_m=lo)
     shoot = [seg(4.5, 150, shoot_state, "Shoot: the free drum spins up with the dart",
                  "The dart pulls the line straight off the top of the drum. The line was tight, so the drum starts "
-                 "turning at once and spins up with the dart (about 3000 rpm, 8 N on the line at the start); the drag pad "
-                 "slows it once the dart lands.", 0, {"cl": "FREE"})]
+                 "turning at once and spins up with the dart (about 2700 turns a minute, 8 N on the line at the start); the soft finger "
+                 "stops it once the dart lands.", 0, {"cl": "FREE"})]
     parts = WINCH + ["winch_idler", "launch_rail_rear"]
     top = K.drum_top
     return dict(
         name="reel", title="Winch Drum", heading="The winch drum, cut open",
-        desc="Cut open: the collar screws into the drum's teeth to wind, and out so the free drum lets the line go at the shot.",
+        desc="Cut open: a collar on a coarse screw moves into the drum's teeth to wind, and out so the free drum lets the line go.",
         lead="The line leaves the top of the drum, straight toward the dart. Backward the drum winds; forward it is free.",
         parts=parts, ghost={"winch_frame": 0.14, "winch_idler": 0.05, "launch_rail_rear": 0.06},
-        colors={"winch_drum": "#94a3b8", "winch_dog_ring": "#cbd5e1", "winch_line_pack": "#fdba74", "winch_collar": "#ea580c",
-                "winch_shaft": "#475569", "winch_finger": "#f59e0b", "winch_gear": "#7c3aed", "winch_bushing": "#334155"},
-        clip=dict(parts=["winch_drum", "winch_dog_ring", "winch_collar", "winch_frame", "winch_line_pack", "winch_bushing"],
-                  normal=[0, 0, -1], point=[float(K.drum_c[0]), float(K.drum_c[1]), float(K.drum_c[2]) - 0.01]),
+        colors={"winch_drum": "#94a3b8", "winch_line_pack": "#fdba74", "winch_collar": "#ea580c",
+                "winch_shaft": "#475569", "winch_finger_collar": "#f59e0b", "winch_finger_drum": "#f59e0b", "winch_gear": "#7c3aed", "winch_bushing": "#334155"},
+        clip=dict(parts=["winch_drum", "winch_collar", "winch_frame", "winch_line_pack", "winch_bushing"],
+                  normal=[1, 0, 0], point=[float(K.drum_c[0]) + 0.01, float(K.drum_c[1]), float(K.drum_c[2])]),
         line=dict(color="#f97316", r=0.9, px=2.4),
         labels=[
             dict(t="Drum", sub="12 m of line in a 10 mm groove", a=dict(part="winch_drum", off=[0, 4, -30]), d=[-170, 170]),
             dict(t="Line on the drum", a=dict(part="winch_line_pack", off=[0, 0, -22]), d=[-220, -150]),
             dict(t="Collar", sub="screws in or out", a=dict(part="winch_collar", off=[0, 0, -20]), d=[60, 200], c="red"),
-            dict(t="Dog teeth", sub="6 on the drum, 6 on the collar", a=dict(part="winch_dog_ring", off=[0, -4, -19]), d=[150, -170]),
-            dict(t="Screw", sub="2 starts, 36 mm lead", a=dict(part="winch_shaft", off=[0, -30, 0]), d=[200, 120]),
-            dict(t="Finger and drag pad", a=dict(part="winch_finger"), d=[220, 20]),
+            dict(t="Teeth", sub="6 on the drum, 6 on the collar", a=dict(part="winch_drum", off=[0, -12, -19]), d=[150, -170]),
+            dict(t="Coarse screw", sub="36 mm for one turn", a=dict(part="winch_shaft", off=[0, -30, 0]), d=[200, 120]),
+            dict(t="Two soft fingers", sub="on collar and drum", a=dict(part="winch_finger_collar"), d=[220, 20]),
             dict(t="Line leaves the top", sub="straight to the dart", a=dict(world=[float(x) for x in top]), d=[150, -60]),
         ],
         tags=[dict(id="cl", a=dict(part="winch_collar"), d=[60, 160])],
         arrows=[dict(joint="winch_drum", r=36, along=95, c=C_ARROW),
                 dict(kind="fixed", w0=[float(x) for x in top + K.line_dir * 8.0], w1=[float(x) for x in top + K.line_dir * 60.0],
                      modes=["shoot"], c=C_ARROW)],
-        cam=dict(az=-50, el=36, fit=["winch_drum", "winch_collar", "winch_frame"], margin=0.8),
+        cam=dict(az=-158, el=24, fit=["winch_drum", "winch_collar", "winch_frame"], margin=0.8),
         modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd),
                    shoot=dict(label="Shoot", segs=shoot, loop=False)),
         buttons=[dict(label="Shoot", mode="shoot")],
@@ -486,53 +492,52 @@ def page_clutch(K):
         w = 120.0 * u
         return K.state(w, clutch=max(0.0, 1.0 - w / cd), drum=0.0, line_out_m=1.0)
     bwd = [seg(3.0, 70, lambda u: wind(u * cd / 300.0), "BACKWARD: the collar screws in",
-               "The shaft turns backward. The finger rubs the collar, so the collar lags behind the shaft, and the "
-               "two-start screw (45 degree flanks, 36 mm per turn) draws it 5.5 mm toward the drum: its six teeth slide "
-               "into the six gaps of the drum's teeth (chamfered tips find the gaps).", -1, {"cl": "LOCKED"}),
+               "The shaft turns backward. A soft finger rubs on the collar, so the collar lags behind the shaft, and the "
+               "coarse screw (36 mm for one turn) moves it 5.5 mm toward the drum: its six teeth slide "
+               "into the six gaps of the drum's teeth (the slanted tips find the gaps).", -1, {"cl": "LOCKED"}),
            seg(5.0, 120, lambda u: wind(cd / 300.0 + (1.0 - cd / 300.0) * u), "The drum winds",
                "Collar and drum turn with the shaft: the drum winds line in. The line pulls back on the drum, which pushes "
                "the collar's teeth, and the screw turns that into a push INTO the drum: the harder the tow, the tighter "
                "the clutch.", -1, {"cl": "LOCKED"})]
     fwd = [seg(3.0, 70, lambda u: free(u * cd / 120.0), "FORWARD: the collar screws out",
                "The shaft turns forward. The collar lags again, so the screw draws it out of the drum's teeth until it "
-               "rests on the middle cheek, 29 motor degrees later; the launch sleeve has not moved yet (36 deg of play).",
+               "rests on the middle wall, 29 degrees of the main shaft later; the launcher has not moved yet (36 deg of play).",
                1, {"cl": "FREE"}),
            seg(4.0, 90, lambda u: free(cd / 120.0 + (1.0 - cd / 120.0) * u), "The drum is free",
                "The collar spins with the shaft, 1 mm clear of the drum's teeth. The drum stands still, held only by the "
-               "light drag pad on its rim, ready to spin up with the dart.", 1, {"cl": "FREE"})]
+               "second soft finger on its rim, ready to spin up with the dart.", 1, {"cl": "FREE"})]
 
     def pay(u):
         lo = 1.0 + 0.5 * u
         return K.state(120.0, clutch=0.0, drum=math.degrees((lo - 1.0) * 1000.0 / 25.0), line_out_m=lo)
     shoot = [seg(4.0, 140, pay, "The shot: the free drum pays out",
-                 "The dart pulls the tight line off the top of the drum. Drum and line weigh only about 24 g at the drum's "
-                 "rim, so the line pulls about 8 N at the start of the 45 ms stroke and the drum reaches about 3000 rpm.",
+                 "The dart pulls the tight line off the top of the drum. Drum and line feel like only 29 g to the line, "
+                 "so it pulls about 8 N at the start and the drum reaches about 2700 turns a minute in 0.05 s.",
                  0, {"cl": "FREE"})]
-    parts = ["winch_shaft", "winch_gear", "winch_collar", "winch_drum", "winch_dog_ring", "winch_line_pack", "winch_finger",
-             "winch_bushing", "winch_frame"]
+    parts = list(WINCH)
     return dict(
-        name="clutch_drum_cad", title="Self-Clutching Drum", heading="The self-clutching drum, from the CAD",
-        desc="Close up, from the real CAD: the screw collar walks into the drum's teeth on BACKWARD and out on FORWARD.",
+        name="clutch_drum_cad", title="The Collar", heading="The collar on the coarse screw, close up",
+        desc="Close up: the collar walks into the drum's teeth on BACKWARD and out on FORWARD.",
         lead="A collar on a coarse screw is the whole clutch: motor backward screws it into the drum's teeth (wind), "
-             "motor forward screws it out (the drum is free for the shot). No solenoid, no switch.",
+             "motor forward screws it out (the drum is free for the shot). No second motor, no switch.",
         parts=parts, ghost={"winch_frame": 0.12, "winch_bushing": 0.4},
-        colors={"winch_shaft": "#475569", "winch_collar": "#ea580c", "winch_drum": "#94a3b8", "winch_dog_ring": "#60a5fa",
-                "winch_line_pack": "#fdba74", "winch_finger": "#f59e0b", "winch_gear": "#7c3aed"},
-        clip=dict(parts=["winch_collar", "winch_drum", "winch_dog_ring", "winch_line_pack", "winch_frame", "winch_bushing"],
-                  normal=[0, 0, -1], point=[float(K.drum_c[0]), float(K.drum_c[1]), float(K.drum_c[2]) - 0.01]),
+        colors={"winch_shaft": "#475569", "winch_collar": "#ea580c", "winch_drum": "#94a3b8",
+                "winch_line_pack": "#fdba74", "winch_finger_collar": "#f59e0b", "winch_finger_drum": "#f59e0b", "winch_gear": "#7c3aed"},
+        clip=dict(parts=["winch_collar", "winch_drum", "winch_line_pack", "winch_frame", "winch_bushing"],
+                  normal=[1, 0, 0], point=[float(K.drum_c[0]) + 0.01, float(K.drum_c[1]), float(K.drum_c[2])]),
         line=dict(color="#f97316", r=0.9, px=2.4),
         labels=[
-            dict(t="Screw on the drum shaft", sub="2 starts, 45 deg flanks", a=dict(part="winch_shaft", off=[0, -30, 0]), d=[-210, 150]),
+            dict(t="Coarse screw on the winch shaft", sub="36 mm for one turn", a=dict(part="winch_shaft", off=[0, -30, 0]), d=[-210, 150]),
             dict(t="Collar", sub="the clutch", a=dict(part="winch_collar", off=[0, 0, -20]), d=[-150, -170], c="red"),
-            dict(t="Dog teeth", sub="6 + 6, 5 mm tall", a=dict(part="winch_dog_ring", off=[0, -4, -19]), d=[60, -200], c="blue"),
+            dict(t="Teeth", sub="6 and 6, 5 mm tall", a=dict(part="winch_drum", off=[0, -12, -19]), d=[60, -200], c="blue"),
             dict(t="Drum", a=dict(part="winch_drum", off=[0, 4, -30]), d=[190, -120]),
-            dict(t="Finger", sub="makes the collar lag", a=dict(part="winch_finger"), d=[-60, 200]),
-            dict(t="Middle cheek", sub="the collar's stop", a=dict(part="winch_frame"), d=[-240, 20], m=1),
+            dict(t="Soft finger", sub="makes the collar lag", a=dict(part="winch_finger_collar"), d=[-60, 200]),
+            dict(t="Middle wall", sub="the collar's stop", a=dict(part="winch_frame"), d=[-240, 20], m=1),
         ],
         tags=[dict(id="cl", a=dict(part="winch_collar"), d=[-150, -130])],
         arrows=[dict(joint="winch_shaft", r=16, along=-40, c=C_ARROW), dict(joint="winch_drum", r=36, along=95, c=C_ARROW),
                 dict(kind="slide", joint="winch_collar_slide", a=dict(part="winch_collar"), len=20, off=[0, 0, 30], c=C_ARROW)],
-        cam=dict(az=-30, el=42, fit=["winch_collar", "winch_dog_ring", "winch_drum"], margin=0.72),
+        cam=dict(az=-160, el=20, fit=["winch_collar", "winch_drum"], margin=0.72),
         modes=dict(bwd=dict(label="Motor backward", segs=bwd), fwd=dict(label="Motor forward", segs=fwd),
                    shoot=dict(label="Shoot", segs=shoot, loop=False)),
         buttons=[dict(label="Shoot", mode="shoot")],
@@ -540,29 +545,20 @@ def page_clutch(K):
         info="""<h3>Why it cannot let go under load</h3><p>The thread is right handed and the collar sits on the motor
 side of the drum. When the motor winds, the line's pull tries to turn the drum back; the drum's teeth push the collar's
 teeth, and on this screw that push drives the collar further INTO the drum. Only a forward turn of the motor, with
-the line slack or held by the drag pad, screws it out. The collar travels 5.5 mm: 4.5 mm of tooth overlap and 1 mm of
+the line loose or lightly held, screws it out. The collar travels 5.5 mm: 4.5 mm of tooth overlap and 1 mm of
 clearance when out.</p>""",
     )
 
 
 MECH_GROUPS = [
-    ("power", "Motor, coupler, main shaft", "#64748b",
-     ["frame_wiper_motor", "frame_wiper_shaft", "drum_coupler_hub", "drum_coupler", "drum_shear_pin", "drum_shaft",
-      "drum_magnet_cap", "drum_index_lever", "drum_index_block", "drum_drive_ring"]),
+    ("power", "Motor, first gears, main shaft", "#64748b", ["motor_*", "drum_coupler", "drum_shaft"]),
     ("gears", "Launch gears and one-way bearings", "#2563eb",
-     ["launch_sleeve", "launch_drive_gear", "launch_drive_washer", "launch_sprag", "launch_big_gear", "launch_backstop",
-      "launch_gear_stub", "launch_gear_washer", "launch_gear_clip"]),
-    ("launcher", "Carriage, springs, stops", "#ea580c",
-     ["launch_carriage", "launch_carriage_yoke", "launch_yoke_peg_*", "launch_spring_*", "launch_anchor_pin_*",
-      "launch_stop_*", "launch_muzzle_*", "launch_seat_*", "launch_sw_*"]),
-    ("reeldrive", "Reel drive gears", "#16a34a", ["winch_idler*", "winch_gear"]),
-    ("reel", "Self-clutching winch drum", "#7c3aed",
-     ["winch_shaft", "winch_collar", "winch_drum", "winch_dog_ring", "winch_line_pack", "winch_finger", "winch_bushing",
-      "winch_frame"]),
-    ("elec", "Electronics box and Jetson", "#0891b2", ["frame_ebay*", "frame_pcb_*", "frame_perfboard", "frame_fuse_20a",
-                                                       "base_jetson"]),
-    ("frame", "Rail and frame (fixed)", "#c4cbd4",
-     ["launch_rail_*", "launch_end_block", "launch_strut", "frame_*", "winch_bracket", "base_jetson_tray"]),
+     ["launch_sleeve", "launch_drive_gear", "launch_spacer_*", "launch_sprag", "launch_big_gear", "launch_backstop", "launch_gear_stub"]),
+    ("launcher", "Sled, springs, soft rings", "#ea580c", ["launch_carriage*", "launch_pin_*", "launch_spring_*", "launch_bumper_*", "launch_sw_*"]),
+    ("reeldrive", "Winch gears", "#16a34a", ["winch_idler*", "winch_gear"]),
+    ("reel", "Winch", "#7c3aed", ["winch_shaft", "winch_collar", "winch_drum", "winch_line_pack", "winch_finger_*", "winch_bushing", "winch_frame"]),
+    ("elec", "Electronics box and Jetson", "#0891b2", ["frame_ebay*", "frame_pcb_*", "frame_perfboard", "frame_fuse_20a", "base_jetson"]),
+    ("frame", "Rail, side plates, deck (fixed)", "#c4cbd4", ["launch_rail_*", "launch_side_*", "launch_winch_key_*", "frame_*", "winch_bracket", "winch_sw_*"]),
 ]
 
 
@@ -588,29 +584,30 @@ def page_chain(K):
     P = K.P
     mission = TL.timeline(P, 0.05)
     tw = {p["name"]: p for p in TL.phases(P)}
+    fl = P.LAUNCH["flight"]
     texts = dict(
-        load=("Loaded (motor off)", "The dart sits on the carriage with its tail on the pusher; the line runs straight from the top of the winch drum to the dart's tail.", 0),
-        unclutch=("Cock step: the drum lets go (motor forward)", "The first 29 degrees of every forward run screw the winch collar out of the drum's teeth; the launcher has not moved yet (the sleeve's play).", 1),
-        cock=("Cock step (motor forward)", "The big gear drags the carriage back one step (about 1 cm); that much line goes slack between the drum and the carriage.", 1),
-        clutch_in=("Take-up: the drum locks (motor backward)", "The collar screws back into the drum's teeth. The backstop keeps the launcher cocked.", -1),
-        take_up=("Take-up (motor backward)", "The drum winds the slack back in. Twenty-four such steps make the whole cock.", -1),
-        fire_arm=("Fire, stage 1 (motor forward)", "The collar screws out again before the launcher moves.", 1),
-        fire_draw=("Fire, stage 1: to full draw", "The big gear draws the carriage to full draw and onto the last tooth's flat top, short of the release.", 1),
-        fire_clutch=("Fire, stage 2 (motor backward)", "The collar screws in; the backstop holds full draw.", -1),
-        fire_take_up=("Fire, stage 2: take-up", "The drum winds in the slack: the line is tight through the pusher hole.", -1),
-        fire_unclutch=("Fire, stage 3 (motor forward)", "The sleeve's play: the collar screws out, the drum is free and the drag pad keeps the line tight.", 1),
-        fire=("Fire!", "The last tooth leaves the rack, the springs throw the carriage, it hits the stops and the dart flies. The free drum spins up with it on the tight line.", 1),
-        flight=("Flight (motor off)", "The dart flies about 6.8 m. The free drum pays out, braked lightly by the drag pad.", 0),
-        anchor=("Anchor (motor off)", "The dart lands, plants its foot and screws its two drills into the ground.", 0),
-        tow_clutch=("Tow: the drum locks (motor backward)", "The collar screws into the drum's teeth.", -1),
-        tow=("Tow (motor backward)", "The drum winds in. The dart is anchored, so the line pulls the rover toward the dart. When the motor stops, the worm holds the line tight.", -1),
+        load=("Loaded (motor off)", "The dart lies on the sled with its flat tail against the yoke; the line runs straight from the top of the winch drum to the dart's tail.", 0),
+        unclutch=("Draw step: the drum lets go (motor forward)", "The first 29 degrees of every forward run move the collar out of the drum's teeth; the launcher has not moved yet (the play).", 1),
+        cock=("Draw step (motor forward)", "The big gear pulls the sled back by about 1 cm; that much line hangs loose between the drum and the yoke.", 1),
+        clutch_in=("Taking up: the drum locks (motor backward)", "The collar goes back into the drum's teeth. The backstop keeps the launcher drawn.", -1),
+        take_up=("Taking up the loose line (motor backward)", "The drum winds the loose line in. Twenty-four such steps make the whole draw.", -1),
+        fire_arm=("Shot, part 1 (motor forward)", "The collar moves out again before the launcher moves.", 1),
+        fire_draw=("Shot, part 1: to full draw", "The big gear pulls the sled to full draw and onto the flat top of its last tooth.", 1),
+        fire_clutch=("Shot, part 2 (motor backward)", "The collar goes in; the backstop holds the full draw.", -1),
+        fire_take_up=("Shot, part 2: the line is made tight", "The drum takes up the last loose bit.", -1),
+        fire_unclutch=("Shot, part 3 (motor forward)", "The play: the collar moves out, the drum is free and the soft finger keeps the line tight.", 1),
+        fire=("The shot", "The last tooth leaves the sled, the springs throw it, the yoke hits the soft rings and the dart flies on. The free drum spins up with it.", 1),
+        flight=("Flight (motor off)", f"With three springs the dart flies about {fl['range_m']:.0f} m. The free drum pays out, braked lightly by the soft finger.", 0),
+        anchor=("Anchor (motor off)", "The dart lands, stands up and screws its two drills into the ground.", 0),
+        tow_clutch=("Tow: the drum locks (motor backward)", "The collar goes into the drum's teeth.", -1),
+        tow=("Tow (motor backward)", "The drum winds in. The dart holds in the ground, so the line pulls the rover toward the dart. When the motor stops, the worm keeps the line tight.", -1),
         release=("Release (motor off)", "The dart unscrews its drills and lets go.", 0),
         reel_in=("Reel in (motor backward)", "The drum winds the loose dart back toward the base.", -1),
-        approach=("Reload (motor backward, slow)", "The line pulls the dart over the lip roller at the front of the carriage, onto the cradle and tail first into the carriage, until the seated switch clicks.", -1),
-        re_unclutch=("Re-cock (motor forward)", "The next cock starts. The backstop kept the big gear at its rest through all the backward running.", 1),
-        re_cock=("Re-cock (motor forward)", "Another cock step.", 1),
-        re_clutch_in=("Re-cock take-up (motor backward)", "The collar screws in.", -1),
-        re_take_up=("Re-cock take-up (motor backward)", "The drum winds the slack in.", -1),
+        approach=("Reload (motor backward, slow)", "The line pulls the dart tail first over the round nose of the sled into the half pipe, until the left lever closes.", -1),
+        re_unclutch=("Next draw (motor forward)", "The backstop kept the big gear at its rest through all the backward running.", 1),
+        re_cock=("Next draw (motor forward)", "Another step.", 1),
+        re_clutch_in=("Next draw, taking up (motor backward)", "The collar goes in.", -1),
+        re_take_up=("Next draw, taking up (motor backward)", "The drum winds the loose line in.", -1),
     )
     mission_segs = []
     for name in [p["name"] for p in TL.phases(P)]:
@@ -620,9 +617,9 @@ def page_chain(K):
     fwd = forward_run(K, clutch_from=1.0)
     bwd = [seg(5.0, 120, lambda u: K.state(K.cock_stop - 360.0 * u, gd=gd_c, tr=tr_c, clutch=min(1.0, 360.0 * u / K.clutch_deg),
                                            drum=5.0 - K.ratio_drum * max(0.0, 360.0 * u - K.clutch_deg)),
-               "Backward: take-up and reel",
-               "The launcher holds still: bearing 1 slips and the backstop holds the big gear, so the carriage stays "
-               "cocked. The three reel gears spin, the collar screws into the drum's teeth and the drum winds the line.", -1)]
+               "Backward: the winch",
+               "The launcher holds still: bearing 1 slips and the backstop holds the big gear, so the sled stays "
+               "drawn. The three winch gears spin, the collar goes into the drum's teeth and the drum winds the line.", -1)]
     parts = None            # every part
     colors, legend = {}, []
     for key, label, col, _ in MECH_GROUPS:
@@ -630,20 +627,20 @@ def page_chain(K):
     return dict(
         name="chain", title="Whole Base Chain", heading="The whole base, all together",
         desc="Everything at once, coloured by mechanism, with the motor toggle and the full mission cycle as buttons.",
-        lead="Everything together, coloured by mechanism. One motor: forward cocks and fires (and frees the drum), backward reels.",
+        lead="Everything together, one colour for each mechanism. One motor: forward draws and shoots (and frees the drum), backward winds.",
         parts=parts, ghost={}, colors=colors, mech=True, legend=legend, ground=True,
         line=dict(color="#e11d48", r=0.6, px=1.6),
         labels=[
-            dict(t="Wiper motor", a=dict(part="frame_wiper_motor", off=[0, 0, 40]), d=[160, -60]),
-            dict(t="Coupler", sub="shear pin inside", a=dict(part="drum_coupler", off=[0, -10, 10]), d=[200, 40]),
+            dict(t="Wiper motor", a=dict(part="motor_gearbox"), d=[160, -60]),
+            dict(t="Main gear", a=dict(part="drum_coupler", off=[0, -10, 10]), d=[200, 40]),
             dict(t="Main shaft", a=dict(world=[0.0, 82.0, 0.0]), d=[190, 120], m=1),
             dict(t="Drive gear + bearing 1", a=dict(part="launch_drive_gear"), d=[150, -150]),
             dict(t="Big gear + backstop", a=dict(part="launch_big_gear", off=[-45, -10, -15]), d=[-220, -60]),
-            dict(t="Carriage", a=dict(part="launch_carriage_yoke"), d=[-210, -110]),
+            dict(t="Yoke on the sled", a=dict(part="launch_carriage_yoke"), d=[-210, -110]),
             dict(t="Springs", a=dict(part="launch_spring_r_2"), d=[140, -120]),
-            dict(t="Stops", a=dict(part="launch_stop_spring_r"), d=[170, -40], m=1),
-            dict(t="Reel gears", sub="30, 76 and 16 teeth", a=dict(part="winch_idler"), d=[190, 110]),
-            dict(t="Winch drum", sub="self-clutching", a=dict(part="winch_drum"), d=[-150, 60]),
+            dict(t="Soft rings", a=dict(part="launch_bumper_r"), d=[170, -40], m=1),
+            dict(t="Winch gears", sub="30, 76 and 16 teeth", a=dict(part="winch_idler"), d=[190, 110]),
+            dict(t="Winch drum", a=dict(part="winch_drum"), d=[-150, 60]),
             dict(t="Jetson", a=dict(part="base_jetson"), d=[160, 170], m=1),
             dict(t="Electronics box", a=dict(part="frame_ebay"), d=[200, 150], m=1),
             dict(t="Dart", a=dict(part="launch_dart"), d=[-120, -120], m=1),
@@ -655,7 +652,7 @@ def page_chain(K):
         cam=dict(az=-150, el=28, fit=None, margin=0.64, shift=[0, 0, -10]),
         modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd),
                    mission=dict(label="Whole cycle", mission=mission_segs, states=mission)),
-        buttons=[dict(label="Cock step", mode="m:cock"), dict(label="Take-up", mode="m:take_up"), dict(label="Fire", mode="m:fire+flight"),
+        buttons=[dict(label="Draw step", mode="m:cock"), dict(label="Take up", mode="m:take_up"), dict(label="Shoot", mode="m:fire+flight"),
                  dict(label="Tow", mode="m:tow"), dict(label="Reel in", mode="m:reel_in"), dict(label="Reload", mode="m:approach"),
                  dict(label="Whole cycle", mode="mission")],
         line_fn=lambda S: K.asm.line(S),
@@ -823,10 +820,10 @@ def write_index(out, pages, extras):
         fh.write(t)
 
 
-EXTRA_PICS = [("01_overview.png", "The whole base, main parts named"),
-              ("01_xray.png", "See-through view: the drive line from the motor to the launcher and the reel"),
-              ("02_motor_coupler.png", "Motor, coupler, turn counter and main shaft"),
-              ("02_shear_pin.png", "Cut through the coupler: the shear pin joins the hub to the coupler")]
+EXTRA_PICS = [("base.jpg", "Everything in its place, seen from the right"), ("motor_unit.jpg", "The motor unit, pulled apart"),
+              ("winch.jpg", "The winch, pulled apart"), ("launcher.jpg", "The launcher without the deck, pulled apart")]
+PIC_FROM = {"base.jpg": "5_all_together/img/right.jpg", "motor_unit.jpg": "5_all_together/img/unit.jpg", "winch.jpg": "3_winch_by_hand/img/explode.jpg",
+            "launcher.jpg": "4_launcher/img/explode.jpg"}          # pictures of the stage sheets (tools.stages)
 
 
 def main(argv=None):
@@ -835,7 +832,7 @@ def main(argv=None):
     ap.add_argument("--only", default="", help="comma separated page names (motor, one_way_bearings, cock_fire, reel_drive, reel, clutch_drum_cad, chain, parts)")
     ap.add_argument("--cache", default="", help="directory for the built page data (JSON), for --reuse")
     ap.add_argument("--reuse", action="store_true", help="rewrite the pages from --cache only (template and app changes; no CAD)")
-    ap.add_argument("--dart", default=os.path.join(os.path.dirname(BASE), "kedge", "out35"),
+    ap.add_argument("--dart", default=os.path.join(os.path.dirname(BASE), "kedge", "out37"),
                     help="KEDGE output folder for the parts gallery's DART tab (parts.json, mass_props.json, <part>.npz)")
     a = ap.parse_args(argv)
     t0 = time.time()
@@ -899,6 +896,11 @@ def main(argv=None):
             os.makedirs(a.cache, exist_ok=True)
             with open(os.path.join(a.cache, "parts_gallery.json"), "w") as fh:
                 json.dump(pdata, fh, separators=(",", ":"))
+    import shutil
+    os.makedirs(os.path.join(a.out, "img"), exist_ok=True)
+    for f, src in PIC_FROM.items():
+        if os.path.exists(os.path.join(BASE, "stages", src)):
+            shutil.copyfile(os.path.join(BASE, "stages", src), os.path.join(a.out, "img", f))
     write_index(a.out, pages, EXTRA_PICS)
     if a.cache:
         keys = ("name", "title", "heading", "lead", "desc", "info")
@@ -1038,23 +1040,20 @@ figcaption{padding:8px 12px;font-size:14px;color:var(--muted)}
 </style></head>
 <body><div class="wrap">
 <h1>How the GrappStar base works</h1>
-<p class="lead">Seven small interactive models of the D51 base station. Each one shows a single mechanism on its own,
+<p class="lead">Seven small moving models of the base. Each one shows a single mechanism on its own,
 with labels on every part, arrows for the way each part moves, and a switch for the motor direction. Open them in
 order; the last one puts everything together. The parts gallery then shows every single part on its own.</p>
-<div class="how"><p><b>The big idea:</b> there is one motor. Run it <b>forward</b> and it cocks and fires the launcher.
-Run it <b>backward</b> and it winds the reel. Nothing shifts: two one-way bearings make the direction choose the job.</p>
+<div class="how"><p><b>The big idea:</b> there is one motor. Run it <b>forward</b> and it draws the launcher and shoots.
+Run it <b>backward</b> and it winds the line. Nothing shifts: two one-way bearings make the direction choose the job.</p>
 <p><b>Using a model:</b> drag to turn it, scroll or pinch to zoom, press MOTOR FORWARD or MOTOR BACKWARD, and read the
 "What's happening" box as it plays.</p></div>
 <div class="cards">__CARDS__</div>
 <a class="card gallery" href="parts.html"><span class="num">P</span><span class="ct">Parts gallery</span>
 <span class="cd">Every single part of the base and the dart on its own: turn it, see where it sits, what it does, its size, material and what it touches.</span></a>
 __PICS__
-<div class="next"><h2>Now in these models</h2><ul>
-<li>Three springs (the third runs over the dart), about 6.4 m of range.</li>
-<li>The compact base: smaller reel for 12 m of line, guarded reel gears, electronics box under the rail.</li>
-<li>Cocking in 16 small steps, winding the slack back on after each one.</li>
-</ul><h2>Proposed, waiting for a decision</h2><ul>
-<li>Replace the bevel pair with one printable face gear, so the reel drive has 4 gears instead of 7.</li>
+<div class="next"><h2>To build and test it</h2><ul>
+<li>The sheets in base/stages, 0 to 5, in that order.</li>
+<li>Every number that is still a guess: base/spec/ASSUMPTIONS.md.</li>
 </ul></div>
 </div></body></html>
 """
@@ -1343,152 +1342,139 @@ CADV.boot(function () {
 
 
 # ================================================================================================ parts gallery
-# Every part on its own (parts.html): the D51 base from the Assembly (posed at the big gear rest) and the KEDGE v35
-# dart from kedge/out35 (parts.json, mass_props.json, <part>.npz, folded pose). Plain names and descriptions below
+# Every part on its own (parts.html): the D51 base from the Assembly (posed at the big gear rest) and the KEDGE v37
+# dart from kedge/out37 (parts.json, mass_props.json, <part>.npz, folded pose). Plain names and descriptions below
 # are matched to the CAD part names by fnmatch patterns (first match wins); a part no pattern names keeps its CAD name
 # and the first clause of its CAD note, and is listed under the group of its subsystem, so a rebuilt base still works.
 
-BASE_GROUPS = [("motor", "Motor and coupler"), ("cock", "Cock and fire"), ("reeldrive", "Reel drive"), ("reel", "Reel"),
-               ("frame", "Frame and deck"), ("elec", "Electronics and switches")]
-DART_GROUPS = [("hull", "Hull"), ("nose", "Nose"), ("tray", "Tray"), ("pods", "Pods and augers"), ("leg", "Righting leg"),
-               ("couplers", "Couplers"), ("elec", "Electronics")]
+BASE_GROUPS = [("motor", "Motor and first gears"), ("cock", "Launcher"), ("reeldrive", "Winch gears"), ("reel", "Winch"),
+               ("frame", "Deck and stands"), ("elec", "Electronics and contacts")]
+DART_GROUPS = [("hull", "Frame and covers"), ("nose", "Nose"), ("pods", "Drill arms"), ("leg", "Righting leg"), ("couplers", "Axles and caps"),
+               ("elec", "Electronics")]
 
 # merged gallery items: one bought spring is drawn as 5 coil segments and 2 hooks, the line on the rail as 10 pieces
 BASE_MERGE = [("launch_spring_l", "launch_spring_l_*"), ("launch_spring_r", "launch_spring_r_*"), ("launch_spring_m", "launch_spring_m_*"), ("launch_line", "launch_line_*")]
 
 # (pattern, group, plain name, what it does)
 BASE_PLAIN = [
-    ("frame_wiper_motor", "motor", "Wiper motor", "The one motor that drives everything: a 12 V car windscreen wiper motor. Its worm gearbox is self-locking, so it holds still when the power is off. The shape here is an outline, as the real motor is not measured yet."),
-    ("frame_wiper_shaft", "motor", "Motor output shaft", "The 10 mm steel shaft that comes out of the wiper motor's gearbox. The coupler hub clamps onto its flats."),
-    ("frame_motor_adapter", "motor", "Motor mounting puck", "A round adapter that bolts the wiper motor to the motor plate. Its slotted holes fit the motor's bolts; reprint it once the motor is measured."),
-    ("drum_coupler_hub", "motor", "Coupler hub", "The inner part of the coupler, clamped onto the motor shaft with an M8 nut. The shear pin joins it to the outer coupler."),
-    ("drum_shear_pin", "motor", "Shear pin (the fuse)", "A small printed pin that joins the coupler hub to the coupler. If something jams, it snaps at about 7 N m before a gear can break. Print 6: five are spares."),
-    ("drum_coupler", "motor", "Coupler", "Joins the motor to the main shaft. Its rim is the 30-tooth gear that drives the reel, and it has six bumps for the turn counter."),
-    ("drum_shaft", "motor", "Main shaft", "A hex shaft from the coupler to the launcher. Through the drive ring it turns the launch sleeve, both ways."),
-    ("drum_drive_ring", "motor", "Drive ring", "A ring with a hex hole that slides on the main shaft and bolts to the launch sleeve, so the shaft turns the sleeve."),
-    ("drum_magnet_cap", "motor", "Shaft end cap", "A cap on the far end of the main shaft that stops it sliding out of the launch sleeve."),
-    ("launch_sleeve", "cock", "Launch sleeve", "A tube on the main axis that turns with the motor. Its hex ring has 36 degrees of play on the shaft, so every forward run frees the winch drum first. One-way bearing 1 sits on it, inside the drive gear."),
-    ("launch_sprag", "cock", "One-way bearing 1", "A bought one-way bearing inside the drive gear. It grips when the motor runs forward, so the gear cocks and fires, and slips when it runs backward."),
-    ("launch_drive_gear", "cock", "Drive gear", "A 26-tooth gear on the launch sleeve. Driven through one-way bearing 1, it turns the big gear."),
-    ("launch_drive_washer", "cock", "Drive gear spacer", "A thin printed washer that keeps the drive gear off the rail's side wall."),
-    ("launch_big_gear", "cock", "Big gear", "A two-layer gear. The drive gear turns its full 40-tooth layer; the other layer has teeth on only 27 of its 40 places, which drag the carriage back by its rack and then let it go."),
-    ("launch_backstop", "cock", "Backstop (one-way bearing 2)", "A bought one-way bearing inside the big gear, on a stub that never turns. The big gear can only turn forward, so running the motor backward never lets the springs unwind."),
-    ("launch_gear_stub", "cock", "Big gear stub", "The fixed axle the big gear turns on. It is keyed into the rail so it cannot turn, which is what lets the backstop hold."),
-    ("launch_gear_washer", "cock", "Big gear spacer", "A thin printed washer between the big gear and the rail wall."),
-    ("launch_gear_clip", "cock", "Big gear clip", "A printed C clip that stops the big gear's stub sliding out."),
-    ("launch_carriage", "cock", "Carriage", "The sled that runs along the rail and carries the dart. Its underside is a rack (a straight row of teeth) that the big gear drags."),
-    ("launch_carriage_yoke", "cock", "Carriage yoke (spring arms)", "Bolted across the back of the carriage. Its two arms hold the spring pegs and hit the stops at the end of the shot."),
-    ("launch_yoke_peg_l", "cock", "Spring peg, left", "A short 8 mm steel rod pressed into the yoke arm. The back end of the left launch spring hooks over it."),
-    ("launch_yoke_peg_r", "cock", "Spring peg, right", "A short 8 mm steel rod pressed into the yoke arm. The back end of the right launch spring hooks over it."),
-    ("launch_spring_l", "cock", "Launch spring, left", "One of the three bought extension springs that throw the carriage. Cocking stretches each one to about 40 N."),
-    ("launch_spring_r", "cock", "Launch spring, right", "One of the three bought extension springs that throw the carriage. Cocking stretches each one to about 40 N."),
-    ("launch_spring_m", "cock", "Launch spring, middle", "The third bought extension spring, on the centreline about 10 mm over the dart, from the post on the carriage yoke to the bridge at the front. Same stretch as the outer two."),
-    ("launch_spring_bridge", "cock", "Spring bridge", "A printed bridge across the front spring posts that anchors the middle spring over the dart. The dart passes under it with about 10 mm to spare."),
-    ("launch_anchor_pin_l", "cock", "Spring anchor pin, left", "An 8 mm steel rod through a post at the front of the rail. The front end of the left spring hooks onto it."),
-    ("launch_anchor_pin_r", "cock", "Spring anchor pin, right", "An 8 mm steel rod through a post at the front of the rail. The front end of the right spring hooks onto it."),
-    ("launch_stop_spring_l", "cock", "Stop buffer, left", "A springy printed zigzag that the carriage's arm hits at the end of the shot. It soaks up the carriage's energy so the dart flies on."),
-    ("launch_stop_spring_r", "cock", "Stop buffer, right", "A springy printed zigzag that the carriage's arm hits at the end of the shot. It soaks up the carriage's energy so the dart flies on."),
-    ("launch_stop_frame_l", "cock", "Stop frame, left", "Holds the left stop buffer on the rail and sets how hard it is pre-squeezed, with two screws."),
-    ("launch_stop_frame_r", "cock", "Stop frame, right", "Holds the right stop buffer on the rail and sets how hard it is pre-squeezed, with two screws."),
-    ("launch_rail_rear", "cock", "Rail, rear piece", "The back of the launch rail, where the carriage sits when cocked. The winch drum's frame bolts to the block at its end."),
-    ("launch_rail_mid", "cock", "Rail, middle piece", "The middle of the rail. It sits on the launch sleeve and carries the big gear's stub."),
-    ("launch_rail_front", "cock", "Rail, front piece", "The front of the rail, with the posts the launch springs are anchored to."),
-    ("launch_rail_splice_*", "cock", "Rail splice strap", "A strap screwed over the joint between the rail's front and middle pieces."),
-    ("launch_muzzle_roller", "cock", "Lip roller", "A small grooved wheel at the front of the carriage. When the dart is out on the ground the line bends down over it instead of rubbing."),
-    ("launch_muzzle_roller_brg", "cock", "Lip roller bearing", "A small bought ball bearing inside the lip roller."),
-    ("launch_muzzle_roller_axle", "cock", "Lip roller axle", "An M3 screw and nut that the lip roller turns on."),
-    ("launch_muzzle_washer_*", "cock", "Lip roller washer", "A thin printed washer beside the lip roller so it spins freely."),
-    ("launch_dart", "cock", "The dart (KEDGE v35)", "The dart, folded and lying on the carriage with its tail on the pusher. Open the DART tab to see its own parts."),
-    ("launch_line", "reel", "Tether line (on the rail)", "The 1 mm Dyneema line: from the top of the winch drum straight along the rail, through the carriage, to the dart's tail."),
-    ("winch_bracket", "reeldrive", "Drive bracket", "Stands on the deck in front of the electronics box: holds the idler's axle pin and the turn counter switch."),
-    ("winch_idler", "reeldrive", "Idler, 76 teeth", "A big spoked gear between the coupler's 30-tooth gear and the drum gear, so the drum turns the same way as the motor. Its size only spans the distance; the ratio is 30 to 16."),
-    ("winch_idler_axle", "reeldrive", "Idler axle pin", "A fat printed pin (16 mm) pressed into the drive bracket; the idler turns on it."),
-    ("winch_gear", "reeldrive", "Drum gear, 16 teeth", "On the flat end of the drum shaft. It turns the drum shaft 1.875 times for each motor turn."),
-    ("winch_shaft", "reel", "Drum shaft with the screw", "A thick printed shaft (24 mm, solid) with a coarse two-start screw under the collar. It runs in three printed bushings in the drum frame."),
-    ("winch_collar", "reel", "Screw collar (the clutch)", "Runs on the shaft's screw. A finger makes it lag, so motor backward screws it into the drum's teeth (wind) and motor forward screws it out (the drum is free)."),
-    ("winch_drum", "reel", "Winch drum", "Holds the 12 m of line in a narrow 10 mm groove. The line leaves its top, straight toward the dart. Light, so it spins up gently at the shot."),
-    ("winch_dog_ring", "reel", "Drum dog ring", "The drum's near flange with six chunky teeth (5 mm tall) that the collar's teeth lock into. Glued onto the drum's hex hub."),
-    ("winch_line_pack", "reel", "Line on the drum", "The 1 mm Dyneema line wound in the drum's groove, shown half full."),
-    ("winch_finger", "reel", "Finger and drag pad", "One printed part with two springy leaves: one rubs the collar so it lags the shaft, the other rubs the drum's rim as a light brake."),
-    ("winch_bushing", "reel", "Far bushing ring", "A printed ring in the far cheek that carries the end of the drum shaft. It goes in after the shaft."),
-    ("winch_frame", "reel", "Drum frame", "Bolted to the block at the rail's back end: a rear plate and three cheeks that carry the drum shaft, the stop for the collar and the finger's bar."),
-    ("base_jetson_tray", "frame", "Jetson tray", "Holds the Jetson on the deck front with its plugs at the deck edge, easy to reach."),
-    ("base_jetson", "elec", "Jetson Orin Nano", "The rover's onboard computer, on the deck front. A USB lead goes to the controller in the electronics box."),
-    ("frame_deck_1", "frame", "Deck plate 1", "One of the two flat plates everything stands on. It bolts to the rover and is its own drilling template."),
-    ("frame_deck_2", "frame", "Deck plate 2", "One of the two flat plates everything stands on. It bolts to the rover and is its own drilling template."),
-    ("frame_cheek_r", "frame", "Motor plate", "The upright plate the motor hangs on. It holds the mounting puck and is braced by the motor leg."),
-    ("frame_motor_leg", "frame", "Motor support leg", "A leg from the deck to the back of the motor plate, so the motor's weight and twist go into the deck."),
-    ("frame_can_stay", "frame", "Motor can stay", "A small post on the motor plate. A cable tie or hose clamp goes round the motor's round can through it, so the motor cannot rock."),
-    ("launch_end_block", "frame", "End block", "Bolted to the deck at the far end of the main axis. It holds the end of the launch sleeve and the foot of the strut."),
-    ("launch_strut", "frame", "Rail strut", "A straight brace from the end block to the rail. It fixes the rail at 34 degrees."),
-    ("frame_ebay", "elec", "Electronics box", "The box under the rail that holds the controller board, the motor driver, the fuse and the wiring."),
-    ("frame_ebay_lid", "elec", "Electronics box lid", "The lid of the electronics box, with a grille over the motor driver for cooling."),
-    ("frame_ebay_esp_clamp", "elec", "Controller clamp", "Holds the controller board down in its cradle."),
-    ("frame_pcb_esp32", "elec", "Controller board (ESP32-S3)", "The small computer that runs the base. It reads the switches and tells the motor driver which way to turn."),
-    ("frame_pcb_bts7960", "elec", "Motor driver (BTS7960)", "The power board that switches 12 V to the motor, forward or backward, and reports how much current the motor draws."),
-    ("frame_perfboard", "elec", "Wiring board", "A small perfboard with the voltage dividers and power rails for the switches."),
-    ("frame_fuse_20a", "elec", "20 A fuse", "An inline fuse in the battery lead that protects the wiring."),
-    ("drum_index_lever", "elec", "Turn counter lever", "A springy lever that rides on the coupler's six bumps. Each bump closes a switch, so the controller can count the motor's turns."),
-    ("drum_index_block", "elec", "Turn counter switch block", "Holds the turn counter's contact: a screw and nut that the lever touches on every bump."),
-    ("launch_sw_home", "elec", "Home switch lever", "A springy printed lever on the rail. The carriage presses it when it is fully forward, so the controller knows it is home."),
-    ("launch_sw_seated", "elec", "Dart seated switch lever", "A springy printed lever that is pressed when the dart's tail sits on the pusher."),
-    ("launch_sw_*_screw", "elec", "Switch contact screw", "The screw on a switch lever that touches the nut when the lever is pressed."),
-    ("launch_sw_*_nut", "elec", "Switch contact nut", "The fixed contact of a switch, with its wire under it."),
-    ("launch_seat_plunger", "elec", "Seated switch plunger", "Pushed down by the dart's tail; it presses the seated switch."),
-    ("launch_seat_pushrod", "elec", "Seated switch pushrod", "Passes the plunger's push through the yoke to the seated switch lever."),
-    ("launch_seat_clip", "elec", "Plunger cap", "A cap on top of the plunger pin that stops it dropping out."),
+    ("motor_gearbox", "motor", "Wiper motor", "The one motor that drives everything: a 12 V car windscreen wiper motor with its gearbox opened. Its worm holds by itself when the power is off. The shape is guessed from photos until the motor is measured."),
+    ("motor_white_wheel", "motor", "White wheel", "The nylon wheel inside the gearbox: the only thing of the motor that still turns."),
+    ("motor_wheel_pin", "motor", "Steel pin of the wheel", "The pin in the gearbox that the white wheel turns on."),
+    ("motor_disc_screws", "motor", "Four screws in the wheel", "M3 x 8 screws that hold the disc on the white wheel. They cut their own thread in the nylon."),
+    ("motor_disc", "motor", "Drive disc", "Lies on the white wheel and turns with it. Two claws on top drive the loose ring."),
+    ("motor_puck", "motor", "Loose ring", "Sits between the disc and the shaft with crossed slots, so the shaft may stand a millimetre beside the middle of the wheel."),
+    ("motor_shaft", "motor", "Motor shaft", "A 20 mm printed shaft that brings the turn out through the cover."),
+    ("motor_cover", "motor", "Gearbox cover", "Replaces the steel cover on the same three screw holes. Holds the wheel down, keeps the grease in and carries the shaft."),
+    ("motor_pinion", "motor", "Small gear, 16 teeth", "On the motor shaft, held by two bits of filament. It turns the main gear."),
+    ("motor_shear_pins", "motor", "The fuse: two bits of filament", "Plain 1.75 mm PLA filament through the small gear and the shaft. If anything jams they break first. Taken out, the machine turns by hand."),
+    ("motor_plate", "motor", "Motor plate", "Stands on the deck, carries the motor on its cover and has a thick round stub that the main gear turns on."),
+    ("drum_coupler", "motor", "Main gear", "44 teeth for the small gear, a second ring with 30 teeth for the winch, and six bumps for the click lever."),
+    ("drum_shaft", "motor", "Main shaft", "A six sided shaft from the main gear into the cup of the launch sleeve."),
+    ("launch_sleeve", "cock", "Launch sleeve", "Turns the launcher. The main shaft has 36 degrees of play in its cup, so every forward run frees the winch drum first. The hand crank goes on its six sided end."),
+    ("launch_sprag", "cock", "One-way bearing 1", "A bought steel ring inside the drive gear. It grips when the motor runs forward and slips when it runs backward."),
+    ("launch_drive_gear", "cock", "Drive gear, 26 teeth", "Sits on the launch sleeve with one-way bearing 1 inside. It turns the big gear."),
+    ("launch_big_gear", "cock", "Big gear", "Two rings of teeth. The drive gear turns the full one (40 teeth); the other one has teeth on only 27 of its 40 places. They pull the sled back and then let it go."),
+    ("launch_backstop", "cock", "One-way bearing 2, the backstop", "A bought steel ring inside the big gear, on an axle that never turns. The big gear can only turn forward, so the springs never pull it back."),
+    ("launch_gear_stub", "cock", "Gear axle", "The fixed axle of the big gear. Its square end sits in the right side plate, which is what lets the backstop hold."),
+    ("launch_spacer_drive", "cock", "Loose ring with a nose", "Keeps the drive gear in its place on the launch sleeve."),
+    ("launch_spacer_big", "cock", "Plain loose ring", "Keeps the big gear in its place on its axle."),
+    ("launch_carriage", "cock", "Sled", "Runs along the rail and carries the dart. The row of teeth under it is what the big gear pulls."),
+    ("launch_carriage_yoke", "cock", "Yoke", "The wide fork on the sled. It pushes the dart, holds the rear ends of the springs and hits the soft rings at the front."),
+    ("launch_pin_yoke_*", "cock", "Spring pin, rear", "A thick printed pin through the fork of the yoke. The rear loops of the springs hang on it; a bit of filament keeps it in."),
+    ("launch_pin_gate_*", "cock", "Spring pin, front", "The same pin at the front of the rail, for the front loops of the springs."),
+    ("launch_spring_l", "cock", "Spring, left", "A long pull spring. Drawn, it pulls with about 40 N (4 kg)."),
+    ("launch_spring_r", "cock", "Spring, right", "A long pull spring. Drawn, it pulls with about 40 N (4 kg)."),
+    ("launch_spring_m", "cock", "Third spring", "Outside the left one on the same two pins. The launcher works without it, only shorter."),
+    ("launch_bumper_*", "cock", "Soft rings", "Two soft rings on the ears of the front rail. They catch the yoke at the end of the shot."),
+    ("launch_rail_rear", "cock", "Rear rail", "The lower half of the rail. The winch is screwed to its rear end."),
+    ("launch_rail_front", "cock", "Front rail", "The upper half of the rail with the two ears for the springs and the soft rings."),
+    ("launch_side_l", "cock", "Left side plate", "One of the two flat plates that carry the rail, the big gear and the launch sleeve. Its foot hooks under a bridge on the deck."),
+    ("launch_side_r", "cock", "Right side plate", "One of the two flat plates that carry the rail, the big gear and the launch sleeve. The square hole holds the gear axle."),
+    ("launch_winch_key_*", "cock", "Square block", "Sits half in the rail and half in the winch frame and takes the load off the two screws."),
+    ("launch_dart", "cock", "The dart (KEDGE v37)", "The dart, folded, lying on the sled with its flat tail against the yoke. Open the DART tab to see its own parts."),
+    ("launch_line", "reel", "The line (on the rail)", "The 1 mm braided line: from the top of the winch drum straight along the rail, through the yoke, to the dart's tail."),
+    ("winch_bracket", "reeldrive", "Gear stand", "Stands on the deck and carries the big winch gear on a thick post, and the click lever."),
+    ("winch_idler", "reeldrive", "Big winch gear, 76 teeth", "Between the main gear and the winch gear, so the drum turns the same way as the main shaft. Its size only bridges the distance."),
+    ("winch_idler_cap", "reeldrive", "Thin loose ring", "Keeps the big winch gear on its post, with a bit of filament through the end of the post."),
+    ("winch_gear", "reeldrive", "Winch gear, 16 teeth", "On the six sided end of the winch shaft. It turns 1.875 times for each turn of the main shaft."),
+    ("winch_shaft", "reel", "Winch shaft with the coarse screw", "A thick printed shaft with a very steep thread under the collar."),
+    ("winch_collar", "reel", "Collar with six teeth", "Runs on the coarse screw. A soft finger holds it back a little, so backward it moves into the drum's teeth (wind) and forward out of them (the drum is free)."),
+    ("winch_drum", "reel", "Winch drum", "Holds 12 m of line in a narrow groove. The six teeth for the collar are part of it."),
+    ("winch_line_pack", "reel", "Line on the drum", "The 1 mm line wound in the drum's groove, shown half full."),
+    ("winch_finger_collar", "reel", "Soft finger on the collar", "A small soft part that rubs on the collar, so the collar lags behind the shaft."),
+    ("winch_finger_drum", "reel", "Soft finger on the drum", "The same part again. It rubs on the drum's rim as a light brake, so no loose loops form."),
+    ("winch_bushing", "reel", "Round bearing plate", "Closes the wide side of the winch frame and carries the thick end of the shaft. One screw."),
+    ("winch_frame", "reel", "Winch frame", "Three walls and a floor in one print. It stands alone on a table for the first tests and is screwed to the rail later."),
+    ("base_jetson", "elec", "Jetson Orin Nano", "The rover's computer, in its rim on the front of the deck."),
+    ("frame_deck_1", "frame", "Big deck tile", "The flat plate everything stands on. Its holes are the drill guide for the rover."),
+    ("frame_deck_2", "frame", "Small deck tile", "Hooks onto the big one."),
+    ("frame_ebay", "elec", "Electronics box", "Under the rail. Holds the computer board, the motor driver, the fuse and the small board. Hooks under two bridges on the deck."),
+    ("frame_ebay_lid", "elec", "Lid of the box", "Slides in from the left. One screw."),
+    ("frame_ebay_esp_clamp", "elec", "Small bar", "Holds the computer board down."),
+    ("frame_pcb_esp32", "elec", "Computer board (ESP32-S3)", "The small computer that runs the base. It reads the contacts and tells the motor driver which way to turn."),
+    ("frame_pcb_bts7960", "elec", "Motor driver (BTS7960)", "Switches 12 V to the motor, forward or backward, and says how much current the motor draws."),
+    ("frame_perfboard", "elec", "Small hole board", "Carries a few resistors and the common wires."),
+    ("frame_fuse_20a", "elec", "20 A fuse", "In the motor's battery wire. Pulling it out is the emergency switch."),
+    ("winch_sw_index", "elec", "Click lever", "Rides on the six bumps of the main gear. Each bump closes the contact, so the computer can count the turns."),
+    ("launch_sw_home", "elec", "Contact lever, right", "Pressed by the yoke when the sled is at the front."),
+    ("launch_sw_seated", "elec", "Contact lever, left", "Pressed by a dart lying in the launcher."),
 ]
 
 DART_PLAIN = [
-    ("hull_top", "hull", "Hull top half", "The upper half of the dart's body shell. The righting leg lies flush in a groove along its top."),
-    ("hull_bottom", "hull", "Hull bottom half", "The lower half of the body shell. Its round belly rests on the launcher, and the tether ties through two holes in its tail wall."),
-    ("leg_plug_L", "hull", "Skin plug, left", "A small button pressed into the hull over the righting leg's coupler. It holds the coupler in and can be pried out for service."),
-    ("leg_plug_R", "hull", "Skin plug, right", "A small button pressed into the hull over the righting leg's coupler. It holds the coupler in and can be pried out for service."),
-    ("screws_radial", "hull", "Hull screws (8)", "Eight small countersunk screws that hold the two hull halves to the tray."),
-    ("nose", "nose", "Nose", "The blunt front of the dart. It holds the camera and a pocket of ballast putty."),
-    ("camera", "nose", "Camera", "A tiny camera that looks out through the hole in the nose."),
-    ("ballast", "nose", "Ballast putty", "14.6 g of heavy putty in the nose. It moves the balance point forward so the dart flies straight."),
-    ("tray", "tray", "Tray (spine)", "The one-piece inner frame. It holds the batteries, the boards and both small motors, and the hull halves screw onto it."),
-    ("drill_leg_L", "pods", "Drill pod arm, left", "The arm that swings out from the side of the hull and carries a drill. It folds flat for the launch."),
-    ("drill_leg_R", "pods", "Drill pod arm, right", "The arm that swings out from the side of the hull and carries a drill. It folds flat for the launch."),
-    ("drill_leg_L_auger", "pods", "Drill auger, left", "A tapered screw that drills into the ground to anchor the dart. The left one is a left-hand screw."),
-    ("drill_leg_R_auger", "pods", "Drill auger, right", "A tapered screw that drills into the ground to anchor the dart. The right one is a right-hand screw."),
-    ("drill_leg_*_motor", "pods", "Drill motor", "A small gearmotor inside the auger that spins it."),
-    ("drill_leg_*_shaft", "pods", "Drill shaft", "The drill motor's M3 threaded shaft, which is the auger's steel core."),
-    ("drill_leg_*_nut", "pods", "Drill nut", "An M3 nut pressed into the auger that grips the motor shaft."),
-    ("n20_deploy", "pods", "Pod deploy motor", "A small worm gearmotor that swings both drill pods out together."),
-    ("righting_leg", "leg", "Righting leg", "A blade on the dart's back. After landing it swings out to roll the dart upright."),
-    ("n20_leg", "leg", "Righting leg motor", "A small worm gearmotor that swings the righting leg."),
-    ("leg_shaft", "leg", "Leg motor shaft", "The output shaft of the leg motor; it is the leg's hinge."),
-    ("leg_coupler_L", "couplers", "Leg coupler, left", "A short D-shaped pin that joins the leg motor's shaft to the righting leg."),
-    ("leg_coupler_R", "couplers", "Leg coupler, right", "A short D-shaped pin that joins the leg motor's shaft to the righting leg."),
-    ("coupler_L", "couplers", "Pod coupler, left", "A short D-shaped axle that joins the deploy motor's shaft to the left drill pod."),
-    ("coupler_R", "couplers", "Pod coupler, right", "A short D-shaped axle that joins the deploy motor's shaft to the right drill pod."),
-    ("pod_cap_*", "couplers", "Pod cap", "A small printed cap on the end of a pod coupler that stops the pod sliding off."),
-    ("coupler_*_screw", "couplers", "Pod cap screw", "An M3 screw through the pod cap into the coupler."),
-    ("deploy_shaft", "couplers", "Deploy motor shaft", "The output shaft of the deploy motor; both pod couplers sit on it."),
-    ("cell_*", "elec", "Battery cell", "One of two 18350 lithium cells in a row along the belly. Together they power the dart."),
-    ("contacts_front_spring", "elec", "Battery spring contact", "The spring at the front of the battery pair (the minus end)."),
-    ("contacts_mid_strip", "elec", "Battery middle tab", "A nickel strip between the two cells, so the battery protection board can watch each cell."),
-    ("contacts_rear_plate", "elec", "Battery rear contact", "The plate at the back of the battery pair (the plus end)."),
-    ("bms_2s", "elec", "Battery protection board", "Protects the two cells from over-charging, over-draining and short circuits."),
-    ("xiao", "elec", "Controller board (XIAO)", "The dart's small computer. It talks to the base by radio and runs the motors."),
-    ("xiao_antenna", "elec", "Controller antenna", "A flat 2.4 GHz antenna for the controller's radio, stuck inside the hull."),
-    ("drv8833_*", "elec", "Motor driver", "A small board that runs two of the dart's motors, forward or backward."),
-    ("ina219", "elec", "Current sensor", "Measures the battery current, so the dart can tell when a drill is working hard."),
-    ("bno085", "elec", "Motion sensor", "Senses which way is up and how the dart is moving."),
-    ("mp1584", "elec", "5 V power board", "Turns the battery voltage into 5 V for the electronics."),
-    ("capacitor", "elec", "Capacitor", "Smooths the 5 V supply."),
-    ("vtx", "elec", "Video transmitter", "Sends the camera's picture back by radio."),
-    ("antenna", "elec", "Video antenna", "The 5.8 GHz antenna for the video transmitter."),
-    ("jst_loop", "elec", "Power plug socket", "Plugging the shorting plug in here turns the dart on."),
-    ("jst_charge", "elec", "Charge socket", "Used on the bench to charge the cells."),
+    ("frame", "hull", "Frame", "The one strong part inside the dart: two side rails with everything screwed or hooked to them."),
+    ("tail_plate", "hull", "Tail cover", "The flat rear end. The launcher pushes here, and the line goes in through its window."),
+    ("cover_top", "hull", "Top cover", "Closes the top. The righting leg lies in its groove."),
+    ("cover_belly", "hull", "Belly cover", "The smooth belly the dart slides on."),
+    ("hatch", "hull", "Small lid", "Over the motor that swings the drill arms out."),
+    ("deck", "hull", "Lower shelf", "A thin plate over the batteries that carries the video sender and the sensors."),
+    ("deck2", "hull", "Upper shelf", "A thin plate that carries the small computer and the motor drivers."),
+    ("cell_pad_*", "hull", "Soft battery clamp", "Presses a battery cell down so it cannot rattle."),
+    ("leg_carrier", "leg", "Holder of the leg motor", "The motor of the righting leg sits in it; it slides up into the frame."),
+    ("nose", "nose", "Soft nose", "Takes the hit of the landing. The camera looks out through it."),
+    ("camera", "nose", "Camera", "A tiny camera behind the hole in the nose. The dart also works without it."),
+    ("ballast", "nose", "Putty in the nose", "Room for a little putty if the dart needs more weight at the front."),
+    ("drill_leg_L", "pods", "Drill arm, left", "Swings out from the side and carries a drill. Folded flat for the shot."),
+    ("drill_leg_R", "pods", "Drill arm, right", "Swings out from the side and carries a drill. Folded flat for the shot."),
+    ("drill_leg_*_auger", "pods", "Drill", "A tapered screw that goes into the ground and holds the dart. Left and right turn opposite ways."),
+    ("drill_leg_*_motor", "pods", "Drill motor", "A small gearmotor inside the drill that turns it."),
+    ("drill_leg_*_shaft", "pods", "Motor's threaded shaft", "The long steel thread of the drill motor, the core of the drill."),
+    ("drill_leg_*_nut", "pods", "Nut on the shaft", "Holds the drill on the threaded shaft."),
+    ("drill_leg_*_wire", "pods", "Lock wire", "A bit of paperclip that stops the drill turning on its shaft."),
+    ("drill_lea*", "pods", "Drill motor wires", "The two thin wires of a drill motor."),
+    ("righting_leg", "leg", "Righting leg", "A blade on the dart's back. If the dart lands upside down it swings out and flips it over."),
+    ("n20_leg", "leg", "Leg motor", "A small worm gearmotor that swings the righting leg."),
+    ("leg_shaft", "leg", "Leg motor's shaft", "The hinge of the leg."),
+    ("leg_coupler_*", "couplers", "Leg axle", "Joins the leg motor's shaft to the righting leg."),
+    ("leg_plug_*", "couplers", "Soft plug", "Closes the hole over a leg axle and keeps the axle in."),
+    ("coupler_*", "couplers", "Arm axle", "Joins the motor's shaft to a drill arm."),
+    ("cap_*", "couplers", "Arm cap", "Holds the drill arm on its axle. One screw."),
+    ("n20_deploy", "pods", "Arm motor", "A small worm gearmotor that swings both drill arms out together."),
+    ("deploy_shaft", "couplers", "Arm motor's shaft", "Goes through to both arm axles."),
+    ("cell_*", "elec", "Battery cell", "One of two 18350 lithium cells in a row along the belly."),
+    ("contacts_front_spring", "elec", "Battery spring", "The minus contact at the front of the two cells."),
+    ("contacts_mid_strip", "elec", "Middle battery strip", "A strip between the two cells, so the protection board can watch each cell."),
+    ("contacts_rear_plate", "elec", "Rear battery contact", "The plus contact at the back of the two cells."),
+    ("bms_2s", "elec", "Battery protection board", "Protects the two cells from too much and too little charge and from short circuits."),
+    ("xiao", "elec", "Small computer (XIAO)", "Talks to the base by radio and runs the motors."),
+    ("xiao_antenna", "elec", "Computer's antenna", "A flat antenna for the radio to the base."),
+    ("drv8833_*", "elec", "Motor driver", "Runs two of the dart's motors, forward or backward."),
+    ("ina219", "elec", "Current sensor", "Tells when a drill is working hard."),
+    ("bno085", "elec", "Motion sensor", "Feels which way is up and how the dart moves."),
+    ("mp1584", "elec", "5 V power board", "Turns the battery voltage into 5 V."),
+    ("capacitor", "elec", "Capacitor", "Bridges short breaks of the battery contacts at the landing."),
+    ("vtx", "elec", "Video sender", "Sends the camera's picture by radio."),
+    ("antenna", "elec", "Video antenna", "The antenna of the video sender."),
+    ("jst_loop", "elec", "Power socket", "A plug with a wire bridge in here turns the dart on."),
+    ("jst_charge", "elec", "Charge socket", "For charging on the bench."),
+    ("screws", "elec", "Screws, 5 x M3 x 8", "All screws of the dart."),
+    ("inserts", "elec", "Brass inserts", "Melted into the frame; the screws go into them."),
+    ("tow_line", "elec", "The line at the dart", "Goes round a thick post inside the tail."),
 ]
 
-SUBSYS_GROUP = {"frame": "frame", "drum": "motor", "launch": "cock", "winch": "reel"}
+SUBSYS_GROUP = {"frame": "frame", "motor": "motor", "drum": "motor", "launch": "cock", "winch": "reel"}
 # gear pairs that mesh (besides Assembly.meshes): shown as "meshes with"
 MESH_PAIRS = [("launch_drive_gear", "launch_big_gear"), ("launch_big_gear", "launch_carriage"),
-              ("drum_coupler", "winch_idler"), ("winch_idler", "winch_gear"), ("winch_collar", "winch_dog_ring")]
+              ("motor_pinion", "drum_coupler"), ("drum_coupler", "winch_idler"), ("winch_idler", "winch_gear"), ("winch_collar", "winch_drum")]
 
 
 def _plain(table, item_id, note, default_group):
@@ -1569,7 +1555,7 @@ def parts_base(K):
         p0 = asm.parts[ms[0]]
         g, name, desc = _plain(BASE_PLAIN, iid, p0.notes, SUBSYS_GROUP.get(p0.subsystem, "frame"))
         printed = all(asm.parts[m].printed for m in ms)
-        mat = p0.material if printed and p0.material in ("PLA", "PPA-CF") else ("bought" if not printed else p0.material)
+        mat = p0.material if printed and p0.material in ("PLA", "PPA-CF", "TPU") else ("bought" if not printed else p0.material)
         ref = next((asm.parts[m].bought_ref for m in ms if asm.parts[m].bought_ref), "")
         if printed:
             mat_text = p0.material
@@ -1639,7 +1625,7 @@ def parts_dart(dart_dir):
             solids.append(None)
         printable = bool(p.get("printable"))
         head = (p.get("orient") or "") + " " + (p.get("note") or "")[:60]
-        mat = ("PPA-CF" if "PPA-CF" in head else "PLA") if printable else "bought"
+        mat = next((m for m in ("PPA-CF", "PETG", "TPU") if m in head), "PLA") if printable else "bought"
         mp = MP.get(n, {})
         mass = mp.get("printed_g", mp.get("bought_g"))
         if mass is None and p.get("mass_g") is not None:
@@ -1689,7 +1675,7 @@ def write_parts(out, data, scripts):
 PARTS_TEMPLATE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parts Gallery</title>
-<meta name="description" content="Every part of the GrappStar D51 base and the KEDGE v35 dart, one at a time, with what it does.">
+<meta name="description" content="Every part of the GrappStar D51 base and the KEDGE v37 dart, one at a time, with what it does.">
 <style>
 :root{--bg:#f5f6f8;--panel:#ffffff;--ink:#141a22;--muted:#556170;--line:#d8dde4;--scene:#eef1f4;--inset:#e3e7ec;
 --accent:#c2410c;--focus:#2563eb;--sel:#fff1e8;--chip-pla:#e0ecff;--chip-pla-ink:#1e3a8a;--chip-ppa:#ece4ff;--chip-ppa-ink:#4c1d95;
@@ -1723,7 +1709,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-
 .it .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dot{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.25)}
 .mt{font-size:11.5px;font-weight:750;padding:1px 7px;border-radius:999px;flex:none}
-.mt.PLA{background:var(--chip-pla);color:var(--chip-pla-ink)}.mt.PPA-CF{background:var(--chip-ppa);color:var(--chip-ppa-ink)}.mt.bought{background:var(--chip-buy);color:var(--chip-buy-ink)}
+.mt.TPU,.mt.PETG{background:var(--chip-buy);color:var(--chip-buy-ink)}.mt.PLA{background:var(--chip-pla);color:var(--chip-pla-ink)}.mt.PPA-CF{background:var(--chip-ppa);color:var(--chip-ppa-ink)}.mt.bought{background:var(--chip-buy);color:var(--chip-buy-ink)}
 .main{min-width:0}
 .stage{position:relative;height:min(60vh,620px);min-height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--scene)}
 #view{position:absolute;inset:0}
@@ -1751,7 +1737,7 @@ footer{margin-top:18px;font-size:13px;color:var(--muted)}
 <body><div class="wrap">
 <header><h1>Parts gallery</h1><a href="index.html">All mechanisms</a>
 <p>Every part on its own. Pick one from the list (or step with Previous and Next); the small view shows where it sits.</p></header>
-<div class="tabs" role="tablist"><button role="tab" id="tab-base" data-tab="base" aria-selected="true">BASE (D51)</button><button role="tab" id="tab-dart" data-tab="dart" aria-selected="false">DART (KEDGE v35)</button></div>
+<div class="tabs" role="tablist"><button role="tab" id="tab-base" data-tab="base" aria-selected="true">BASE</button><button role="tab" id="tab-dart" data-tab="dart" aria-selected="false">DART</button></div>
 <div class="layout">
 <aside class="side" aria-label="Parts list"><input id="q" type="search" placeholder="Search parts" aria-label="Search parts"><div class="count" id="count"></div><div class="list" id="list"></div></aside>
 <div class="main">
@@ -1761,7 +1747,7 @@ footer{margin-top:18px;font-size:13px;color:var(--muted)}
 <dl class="facts"><dt>Material</dt><dd id="pmat"></dd><dt>Size</dt><dd id="psize"></dd><dt>Mass</dt><dd id="pmass"></dd><dt>How many</dt><dd id="pcount"></dd>
 <dt id="gl">Meshes with</dt><dd id="pgears" class="chips"></dd><dt>Touches</dt><dd id="ptouch" class="chips"></dd></dl></section>
 </div></div>
-<footer>Shapes, sizes and masses come from the D51 CAD and the KEDGE v35 outputs. Size is along the part's own axes. "Touches" lists the parts whose surfaces come within 0.5 mm of it in the assembly.</footer>
+<footer>Shapes, sizes and masses come from the CAD of the base and of the dart (KEDGE v37). Size is along the part's own axes. "Touches" lists the parts whose surfaces come within 0.5 mm of it in the assembly.</footer>
 </div>
 <!--LIBS-->
 </body></html>

@@ -1,10 +1,11 @@
-# KEDGE dart HTTP API (contract C2, firmware kedge-dart-v4.4, dart v35; the API is unchanged since v4.3)
+# KEDGE dart HTTP API (contract C2, firmware kedge-dart-v4.5, dart v37)
 
-v4.3 in one paragraph (details in "Changes from v4.2 to v4.3" at the end): the v34 dart has no foot and no kick leg.
-The kick channel drives the righting leg (`motors.kick`, keys `2` / `@`), `motors.foot` is always 0 and keys `4` / `$`
-are refused (`no foot on v34`). `/auto` rights the dart first when it is not belly down (`seq` `righting: ...`, still
-phase `ANCHORING`), then runs the pods down with the drills; it no longer refuses `not upright`. A dart it cannot right
-in 6 moves ends in fault `NOT_UPRIGHT`.
+In one paragraph: the dart has three motor channels: the pods (`deploy`), the righting leg (`kick`, the name of an older
+part that used the same channel) and the drills. There is no foot: `motors.foot` is always 0 and keys `4` / `$` are
+refused (`no foot on this dart`). `/auto` rights the dart first when it is not belly down (`seq` `righting: ...`, phase
+`ANCHORING`), then swings the pods down with the drills spinning and lets the drills run on until the tail is back on
+the ground. A dart it cannot right in 6 moves ends in fault `NOT_UPRIGHT`. What changed in v4.5 is in "Changes from v4.4
+to v4.5" near the end.
 
 The dart is a WiFi access point. Join SSID `KEDGE`, password `grappstar`. The dart is at `http://192.168.4.1` (port 80).
 Every call is a plain HTTP GET. The server handles one request at a time, so keep requests short, use a 1 s timeout,
@@ -25,7 +26,7 @@ Refusal reasons: `in flight`, `busy` (a sequence owns the motors), `already anch
 `fault latched: send stop first`, `both directions held`, `sent before a stop`,
 `battery low`, `anchored: release first`, `legs out: release first`, `unknown key`, and for `/flightlog` `busy (motors running)`, `armed (disarm first)`, `in flight`.
 v4.1 adds, for `/auto`: `motors hot after a long milling: wait 60 s` and `battery low: charge it (release still works)`
-(the v4.1 / v4.2 `not upright: ...` refusals are gone in v4.3: the dart rights itself). v4.3 adds `no foot on v34` (keys `4` / `$`).
+(the v4.1 / v4.2 `not upright: ...` refusals are gone in v4.3: the dart rights itself). Keys `4` / `$` answer `no foot on this dart`.
 
 **One request at a time.** If a client opens a connection and never sends a request (a browser tab closing mid
 request can do this), the ESP32 web server waits up to 5 s for it before serving anyone else. Motors are not affected
@@ -45,7 +46,7 @@ in `/status`). To line it up with the Jetson clock, read `t_ms` from `/status`.
 JSON, always 200. Example (written by the host test to `test/out/status_anchoring.json`):
 
 ```json
-{"fw":"kedge-dart-v4.4","t_ms":5535,"phase":"ANCHORING","fault":null,"rail_V":7.60,"current_mA":24,"peak_mA":24,
+{"fw":"kedge-dart-v4.5","t_ms":5535,"phase":"ANCHORING","fault":null,"rail_V":7.60,"current_mA":24,"peak_mA":24,
  "speed":255,"motors":{"deploy":1,"kick":0,"drills":0,"foot":0},"seq":"deploy + drills","armed":false,
  "auto_on_landing":true,"landed":true,"roll":1.5,"pitch":-3.2,"accel_g":1.01,"peak_g":8.00,"ina_ok":true,"imu_ok":true,
  "t_launch_ms":3000,"t_land_ms":4010,"log_frozen":false,"reset":"poweron","warnings":[],"video":true,"batt":"ok",
@@ -62,7 +63,7 @@ JSON, always 200. Example (written by the host test to `test/out/status_anchorin
 | `current_mA` | number | total motor current, last good reading (stale when `ina_ok` is false; 9999 = INA219 range overflow, which trips) |
 | `peak_mA` | number | highest current since the last `/auto`, `/release` or key `i` |
 | `speed` | int | PWM duty 50..255 (keys `+` / `-`) |
-| `motors` | object | `deploy`, `kick`, `drills`, `foot`: -1, 0 or +1 (+1 = out / in / down, -1 = back / up / unscrew). v4.3 (v34): `kick` is the righting leg (+1 = out over the nose, -1 = fold), `foot` is always 0 |
+| `motors` | object | `deploy`, `kick`, `drills`, `foot`: -1, 0 or +1 (+1 = out / in / down, -1 = back / up / unscrew). `kick` is the righting leg (+1 = out over the nose, -1 = fold), `foot` is always 0 |
 | `seq` | string | sequence step (below) |
 | `armed` | bool | landing detector armed (cleared on landing, `/stop`, `/auto`, `/release`, `/arm?on=0`, or the 15 min arm expiry) |
 | `auto_on_landing` | bool | when armed: start `/auto` by itself on landing |
@@ -74,7 +75,7 @@ JSON, always 200. Example (written by the host test to `test/out/status_anchorin
 | `t_launch_ms`, `t_land_ms` | int or null | detected launch and landing times, null when none |
 | `log_frozen` | bool | flight log holds a finished flight |
 | `reset` | string | why the dart last booted: `poweron`, `software`, `brownout`, `panic`, `task_wdt`, `int_wdt`, `wdt`, `reset_pin`, `deepsleep`, `other` (USB upload) |
-| `warnings` | array of strings | what went less than perfectly in the last `/auto` or `/release`, empty when clean: `drills_stalled` (stone or full depth), `pods_time_limit` (the pods step ended on a time limit: firm soil, or no stall seen at the stop), `depth_limited` (v4.2: the deploy guard stopped the pods part way, firm soil or a stone). `ANCHORED` with warnings may be a weak anchor. (`foot_stalled`, `kick_plant_time_limit`, `kick_already_down` belong to v4.2 and are never set on v34) |
+| `warnings` | array of strings | what went less than perfectly in the last `/auto` or `/release`, empty when clean: `drills_stalled` (stone or full depth), `pods_time_limit` (the pods step ended on a time limit: firm soil, or no stall seen at the stop), `depth_limited` (v4.2: the deploy guard stopped the pods part way, firm soil or a stone), `tail_up` (v4.5: the drills are finished but the tail is still in the air, so the screws are not all the way in). `ANCHORED` with warnings may be a weak anchor. (`foot_stalled`, `kick_plant_time_limit`, `kick_already_down` belong to v4.2 and are never set any more) |
 | `video` | bool | v4.1: camera + VTX power wanted on (the optional switch on D10; without it the video is always on) |
 | `batt` | string | v4.1: battery at rest (no motor for 1 s): `ok`, `low` (under 6.8 V: about 10 % left), `critical` (under 6.4 V: `/auto` refused, video switched off, `/release` and keys still work), `none` (rail under 3 V: plug out), `unknown` (no reading yet). 0.1 V hysteresis |
 | `batt_V` | number | v4.1: the resting battery voltage behind `batt` (-1 before the first reading) |
@@ -96,7 +97,7 @@ known folded), `released`. The v4.2 names `kick swing`, `kick + foot planting`, 
 Manual key, same keys as the web page and Serial Monitor.
 
 - Run keys: `1` / `!` pods down / up (the drills swing down / back), `2` / `@` righting leg out over the nose / fold
-  (v4.3; the old kick channel), `3` / `#` drills in / out. `4` / `$` are refused `no foot on v34` (nothing changes).
+  (v4.3; the old kick channel), `3` / `#` drills in / out. `4` / `$` are refused `no foot on this dart` (nothing changes).
   `ms` is how long the motor runs if no repeat arrives (deadman). Default 350, clamped to 50..500. To hold a key,
   repeat it every 150 ms with `ms=350`; when the repeats stop, the motor stops within 350 ms.
 - A hold (one key repeated without a gap) is capped at 8 s in total, 2 s when the INA219 is missing. After the cap
@@ -135,6 +136,8 @@ Manual key, same keys as the web page and Serial Monitor.
 - A launch detected while a manual motor runs stops it (event `launch: motors stopped`).
 - Sequences (`/auto`, `/release`) always run at full duty, whatever `speed` is.
 - A manual run key moves the legs out of a known state, so `seq` `anchored` / `released` / `aborted` becomes `idle`.
+- `!` (pods up), held alone until the pods stop by themselves, tells the firmware that they are folded, whatever it had
+  counted before (v4.5). This is the way out when a release ends in a wrong `PODS_JAM`.
 
 ### GET /stop
 
@@ -163,8 +166,8 @@ How a client holds a run key, for example to bring the kick back (`@`) or push i
 
 ### GET /auto (and /auto?force=1)
 
-v4.3 (dart v34): righting first when the dart is not belly down, then the anchor: pods down with the drills spinning,
-drills finishing, `anchored`. The righting is the policy of the study sim (kedge/sim_righting simCore; the v34 check
+Righting first when the dart is not belly down, then the anchor: pods down with the drills spinning (`deploy + drills`),
+the drills run on until the tail is down (`drills finishing`), `anchored`. The righting is the policy of the study sim (kedge/sim_righting simCore; the v34 check
 righted loam 40/40, sand 20/20) on v34's hardware, where one deploy worm drives both pods:
 
 1. If the leg is not known to be folded (moved by hand, or after a reset other than a power-on) it first goes back to
@@ -187,23 +190,33 @@ righted loam 40/40, sand 20/20) on v34's hardware, where one deploy worm drives 
    - after 6 moves still not upright: fault `NOT_UPRIGHT` (`auto: not upright after 6 righting moves (tilt N deg)`), all
      motors off, leg and pods folded. The rover reels it in and fires again (or the operator forces it).
    Righting runs one motor at a time; the drills never turn while righting. The whole anchor is limited to 240 s.
-4. The anchor itself is v4.2's: the pods go down with the drills spinning (milling in soil, deploy guard), drills
-   finishing 3 s, `anchored`. The leg stays folded.
+4. `deploy + drills`: the pods start alone, stop after about 0.3 s at about 10 of their 46.75 deg, wait 0.25 s while the
+   drills reach full speed, and go on. So the drills always turn at full speed before their tips touch the ground
+   (17 deg). From there the pods cannot push the screws in: they lift the TAIL of the dart (up to about 24 deg), and the
+   pods motor turns at about half speed and draws about 110 mA. That is normal, not a stall (the stall line is 160 mA in
+   this step, 150 mA everywhere else).
+5. `drills finishing`: the screws pull themselves in and the tail comes back down while the dart slides backwards (about
+   107 mm, toward the rover). The drills run at least 5 s and until the tilt is back under 5 deg (or under the tilt the
+   dart had before the pods moved plus 1 deg, on a slope) for 0.5 s, at most 25 s. A tail that is still up then gives the
+   warning `tail_up` (event `auto: anchored, but the tail is up (N deg): drills not all in`). Without the BNO085 the
+   drills run the full 25 s.
+6. `anchored`. The leg stays folded.
 
 v4.1 and v4.2 notes that still hold for the anchor step:
 - **Battery critical** (`batt` `critical`): refused (`battery low: ...`), so the dart never anchors without the charge to
   let go. `/release` always runs.
-- **Milling deploy.** The augers sweep sideways through soil, so the deploy worm stalls in soil long before its stop. In
-  the pods step, a deploy stall before 85 % of the estimated pods travel (`podsTravelMs`; the estimate is the travel up
-  to the stall reading, at most one 0.55 s cycle long) is soil: the deploy pauses 0.2 s while the drills keep cutting,
+- **Milling deploy.** The augers sweep sideways through soil, so the deploy worm can stall in soil long before its stop. In
+  the pods step, a deploy stall before 85 % of the estimated pods travel is soil (the estimate is motor time against
+  `podsTravelMs`; v4.5: once the pods motor was seen to carry the tail, over 80 mA read against the drills alone, the
+  part of the swing after the touch is counted at 45 % speed, so 85 % needs about 2.0 s of motor time instead of 1.2 s): the deploy pauses 0.2 s while the drills keep cutting,
   then pushes again (event `pods in soil, milling`). No estimated travel gained for 5 s ends the step: taken as the stop
-  when past 60 % (`pods down (no progress, past 60 %: the stop)`), else warning `pods_time_limit` (firm soil). The
-  pods step is limited to 6 s until milling starts, 150 s with milling (loam takes about 90 s). A pods step that never
+  when past 60 % (`pods down (no more progress)`), else warning `pods_time_limit` (firm soil). The
+  pods step is limited to 6 s until milling starts (or 4 x `podsTravelMs` when that is longer), 150 s with milling (loam takes about 90 s). A pods step that never
   sees a stall (play or compliance at the stop) ends on these limits: `ANCHORED` with warning `pods_time_limit`, never a
   hang. After a pods step over 60 s the next `/auto` is refused for 60 s (`motors hot after a long milling: wait 60 s`).
   With the travel unknown (after a reset or hand moves with other motors) the first stall is the stop, as in v4.
-- **Deploy guard (v4.2, dart-physics v32).** When the drill pair, read alone (in the worm's pause, two readings in a row,
-  or for 0.2 s during a milling pause), is over 67 % of its real stall current (`drillPairStallMa`, 700 mA at 8.0 V,
+- **Deploy guard (v4.2).** When the drill pair, read alone (in the worm's pause, two readings in a row,
+  or for 0.2 s during a milling pause or in `drills finishing`), is over 67 % of its real stall current (`drillPairStallMa`, 700 mA at 8.0 V,
   measured in BENCH_TEST step 4), the pods stop where they are, the drills stop, and the anchor ends `ANCHORED` with
   warning `depth_limited` (event `drills at 67 % of stall: depth limited, anchored`).
 - Known limit: a soil stall past about 85 % of the estimated travel (less up to one cycle, so possibly from about 50 %)
@@ -217,7 +230,7 @@ v4.1 and v4.2 notes that still hold for the anchor step:
 - Accepted from `IDLE`, `ARMED`, `LANDED` and `FAULT` (it clears the fault).
 - Timings: righting moves as above (leg out at most 9 s, leg fold 15 s then `KICK_TIMEOUT`, pods roll at most 10 s,
   pods back 6 s); pods down until they stall (6 s, 150 s once milling started, then it carries on, no fault); drills
-  finishing 3 s. Whole sequence limit 240 s (v4.3: room for 6 righting moves before the 150 s milling deploy).
+  finishing 5 to 25 s. Whole sequence limit 240 s (v4.3: room for 6 righting moves before the 150 s milling deploy).
 - A single motor that draws no current faults the sequence (`NO_CURRENT`): the leg in a flip, the pods in a roll, and
   the deploy worm alone for 0.3 s at the start of the pods step. In the release the drills keep unscrewing from the
   start of the pods lift (the augers may still be in soil).
@@ -246,7 +259,7 @@ Starts the release sequence: drills out, pods up, and (v4.3) the leg to its fold
 way up before 60 % of their way back are **milled** up (deploy paused 0.2 s while the drills unscrew, then up again,
 event `pods held in soil, milling up`) and only give `PODS_JAM` after 5 s without progress.
 
-1. drills unscrew alone for 3 s (`release: drills out`)
+1. drills unscrew alone for 6 s (`release: drills out`; 3 s before v4.5)
 2. pods lift while the drills keep unscrewing for 0.6 s more, then the pods go on alone until they stall on their
    stowed stop (event `release: pods up`; on the time limit `release: pods time limit (stowed or stalled)`). Alone, the
    pods are read every 5 ms, so a stall before they came 60 % of their estimated way back is milled up, then
@@ -348,12 +361,12 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
 | `KICK_TIMEOUT` | v4.3: the righting leg did not reach its fold stop in 15 s (anchor or release), or a leg timer ran out while current reads were failing | all off |
 | `SEQ_TIMEOUT` | anchor sequence over 240 s (v4.3), release over 180 s | all off |
 | `NO_CURRENT` | a lone motor in a sequence drew under 40 % of its free current for 0.5 s: open wire or shorted output | all off |
-| `DRILL_JAM` | stalled while unscrewing in release (`FOOT_JAM`: v4.2 only, never on v34) | all off |
+| `DRILL_JAM` | stalled while unscrewing in release (`FOOT_JAM`: v4.2 only) | all off |
 | `CURRENT_SENSOR` | 3 failed INA219 reads in a row during a sequence | all off; manual keys still work on timers |
 | `LOW_RAIL` | rail under 5.6 V (including a dead 0 V rail) for 0.5 s while a motor runs | all off |
 | `KICK_JAM` | v4.3: the righting leg, folding (after a flip, or in `/release`), stalled before its travel back covered 60 % of its travel out | all off |
-| `PODS_JAM` | in `/release` the pods stalled before they came 60 % of their estimated way back (jammed part way up) | all off |
-| `NO_GROUND` | v4.2 only (the kick's end stop in air); never raised on v34, where the leg's far stop in air is normal | |
+| `PODS_JAM` | in `/release` the pods stalled before they came 60 % of their estimated way back (jammed part way up). If the pods are in fact folded: STOP, hold `!` until they stop by themselves | all off |
+| `NO_GROUND` | v4.2 only (the kick's end stop in air); never raised any more: the leg's far stop in air is normal | |
 | `NOT_UPRIGHT` | v4.3: still not upright (tilt 20 deg or more) after 6 righting moves | all off, leg and pods folded: reel in and fire again |
 | `BROWNOUT` | the dart rebooted from a brownout | booted with motors off |
 | `WATCHDOG` | the dart rebooted from a crash or the 2 s safety-task watchdog | booted with motors off |
@@ -361,7 +374,7 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
 ## Flight detection (decision record)
 
 - v4.1: the flight windows below are shorter than in v4 (push-over 400 -> 200 ms, first impact 400 -> 250 ms after
-  launch): the real launcher flies 0.37 s at its 6 deg low aim, about 0.42 s from the start of the push to the impact.
+  launch). The launcher's shortest flight is about 0.9 s (base at full draw), so they are on the safe side.
 - Launch: \|a\| over 4 g continuously for 20 ms, **only while armed**, and not within 400 ms after free fall (\|a\|
   under 0.5 g for 40 ms or more). A dropped dart is in free fall before it hits, so a drop is never taken as a launch;
   rail vibration, tilts, the cocking jerk and the push's own ramp never read that low, so they do not matter. Launch
@@ -371,7 +384,7 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
   or less never, 15 to 23 ms sometimes. A launch alone never starts motors.
 - Landing: once the dart has been in free fall (\|a\| under 0.6 g for 60 ms in total, or, for a tumbling dart that
   never reads that low, 200 ms after launch with \|a\| back under 4 g),
-  an impact over 3.5 g at least 250 ms after launch (the shortest real flight is about 0.42 s from the push; this keeps
+  an impact over 3.5 g at least 250 ms after launch (this keeps
   the push and the line snatch in the stroke from counting as a landing), then \|a\| between 0.85 and 1.15 g for 1 s. Each new impact restarts the stillness timer;
   landing time = the last impact. The free-fall rule stops a bump on the bench from counting as a flight.
 - **Impact level 3.5 g, not the 6 g in C2.** The BNO085 clips at 8 g and low-pass filters its output, so a 2 ms
@@ -390,6 +403,16 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
   foul the tether, and the landing detector starts the sequence itself on landing. If detection fails, the 15 s timeout
   ends FLIGHT, and `/stop` ends it at once.
 - Manual keys and `/release` are refused during FLIGHT for the same reason.
+
+## Changes from v4.4 to v4.5 (22 Dec 2026, dart v37, for client authors)
+
+- `fw` is `kedge-dart-v4.5`. Endpoints, fields, keys, phases, `seq` names and faults are unchanged.
+- New warning `tail_up`, new event `auto: anchored, but the tail is up (N deg): drills not all in`. Such an anchor is weak:
+  release and try again, or pull gently and look.
+- `drills finishing` now lasts 5 to 25 s (was 3 s): most of the screwing in happens there. A gentle pull on the line helps
+  in both `deploy + drills` and `drills finishing` (the rover's "gentle wind-in" does that; the dart does not need it).
+- The release unscrews for 6 s before the pods lift (was 3 s).
+- Refusal text for keys `4` / `$` is now `no foot on this dart`.
 
 ## Changes from v4.3 to v4.4 (8 Dec 2026, dart v35, for client authors)
 

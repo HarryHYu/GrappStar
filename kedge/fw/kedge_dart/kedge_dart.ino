@@ -1,25 +1,21 @@
-// KEDGE dart firmware v4.4 for the v35 dart (also runs v34)  (Seeed XIAO ESP32S3)
+// KEDGE dart firmware v4.5 for the v37 dart (also runs v35 and v36)  (Seeed XIAO ESP32S3)
 // Control logic lives in kedge_logic.h (unit-tested on a PC: ../test/test_logic.cpp). This file is the hardware glue.
+// Full API: ../API.md. Wiring: ../WIRING.md. First flash and tests: ../BENCH_TEST.md.
 //
-// v4 (3 Nov 2026): DRV8833 #3 is no longer on the dart. DRV#1 A = deploy, DRV#1 B = kick, DRV#2 A = BOTH drill motors
-// (right drill leads swapped so the augers counter-rotate), DRV#2 B = foot. New API: /release, /flightlog, /arm, and
-// "phase" + "fault" in /status. Full API: ../API.md. Wiring: ../WIRING.md.
-// v4.1 (7 Nov 2026): shorter flight windows for the real launcher, orientation ("orient", /auto refused on its side or
-// back unless force=1), battery state at rest ("batt"), optional video power switch on D10 (/video).
-// v4.2: deploy guard (depth_limited at 67 % of the drill pair stall); per-motor gear sign (v32 drills: direct, +1).
-// v4.3 (9 Nov 2026, dart v34): no foot, no kick. DRV#1 B (D2/D3) drives the RIGHTING LEG; DRV#2 B (D6/D7) is not wired.
-// /auto rights the dart first when it is not belly down (belly up: leg flip; on a flank: pods out, drills off), then the
-// pods go down with the drills spinning. Keys 4 / $ are refused ("no foot on v34").
-// v4.4 (8 Dec 2026, dart v35): no behaviour change, only the version and the v35 notes. The v35 pods hinge at the front
-// and fold back; their deploy turns the other way from v34, handled in the WIRING (the deploy N20 leads swapped at
-// DRV#1 AOUT1 / AOUT2, cut list 38 / 39), not in the firmware (PINS[DEPLOY].sign stays +1). The LEFT drill's leads are
-// the swapped pair on v35 (the left pod has the left-hand auger): left auger anticlockwise, right clockwise.
+// Motors: DRV#1 A = deploy (both drill pods), DRV#1 B = righting leg, DRV#2 A = BOTH drill motors (the LEFT drill's leads
+// are the swapped pair, so the two screws turn opposite ways), DRV#2 B (D6/D7) = not wired. Which way the pods go is set by
+// the wiring (cut list 39 / 40), never here (PINS[DEPLOY].sign stays +1).
+// v4.1 battery state at rest, optional video power switch on D10. v4.2 deploy guard (depth_limited at 67 % of the drill
+// pair stall). v4.3 rights itself first (belly up: leg flip; on a flank: pods out, drills off); keys 4 / $ refused.
+// v4.5 (22 Dec 2026, dart v37): the drills are at full speed before their tips touch the ground, and after the pods they
+// run on until the tail is back down (5 to 25 s); a tail left in the air ends with the warning tail_up. A pods stall in
+// the soil is told from the end stop by the time the pods need with the tail on their tips. See kedge_logic.h.
 //
 // Keyboard control, two ways:
 //   1. USB:  Arduino Serial Monitor, 115200 baud, "No line ending". Type a key, press Enter (each press runs 1.5 s).
 //   2. WiFi: join "KEDGE" (password grappstar), open http://192.168.4.1 . Hold a key or button to run, release to stop.
 // Keys:  1 / !  pods down / up (drills swing down)   2 / @  righting leg out (over the nose) / back (fold)
-//        3 / #  drill augers in / out          (4 / $ refused: no foot on v34)
+//        3 / #  drill augers in / out          (4 / $ refused: no foot)
 //        space or s  STOP ALL   + / -  speed   i  current   b  attitude   z  I2C scan   p  status   f  flight log
 //        a  auto-anchor now     r  release now     A  arm / disarm (auto-anchor on landing)     h  help
 // Board: "XIAO_ESP32S3", Tools > USB CDC On Boot: Enabled. Pull the power loop plug before plugging in USB.
@@ -35,14 +31,14 @@
 #include <esp_system.h>
 #include "kedge_logic.h"
 #if !ARDUINO_USB_CDC_ON_BOOT
-#error "Set Tools > USB CDC On Boot: Enabled. With it disabled, Serial uses GPIO43/44 = D6/D7 (held low, not wired on v34)."
+#error "Set Tools > USB CDC On Boot: Enabled. With it disabled, Serial uses GPIO43/44 = D6/D7 (held low, not wired)."
 #endif
 
 using kedge::PINS;
 static_assert(PINS[kedge::DEPLOY].gpioA == D0 && PINS[kedge::DEPLOY].gpioB == D1, "deploy pins");
 static_assert(PINS[kedge::KICK].gpioA == D2 && PINS[kedge::KICK].gpioB == D3, "leg pins (the old kick channel)");
 static_assert(PINS[kedge::DRILLS].gpioA == D8 && PINS[kedge::DRILLS].gpioB == D9, "drill pins");
-static_assert(PINS[kedge::FOOT].gpioA == D6 && PINS[kedge::FOOT].gpioB == D7, "D6/D7: no foot on v34, held low");
+static_assert(PINS[kedge::FOOT].gpioA == D6 && PINS[kedge::FOOT].gpioB == D7, "D6/D7: not wired, held low");
 static_assert(kedge::PIN_SDA_GPIO == D4 && kedge::PIN_SCL_GPIO == D5, "I2C pins");
 static_assert(kedge::PIN_VIDEO_GPIO == D10, "video switch pin");
 const int PWM_HZ = 20000, PWM_BITS = 8;
@@ -74,7 +70,7 @@ void pwmWrite(int pin, int ch, int duty) { (void)pin; ledcWrite(ch, duty); }
 // DRV8833 slow decay: one input high, the other PWM inverted, so the bridge alternates drive and brake. Supply current
 // then goes as duty squared at stall (the logic scales its thresholds that way). Duty 255 = plain DC. Both low = coast.
 void hwSetMotor(int m, int dir, int duty) {
-  dir *= PINS[m].sign;                                 // -1 only for a gear stage that reverses the part (none on v32)
+  dir *= PINS[m].sign;                                 // -1 only for a gear stage that reverses the part (none on this dart)
   if (duty < 0) duty = 0;
   if (duty > 255) duty = 255;
   pwmWrite(PINS[m].gpioA, 2 * m, dir > 0 ? 255 : dir < 0 ? 255 - duty : 0);
@@ -181,7 +177,7 @@ void scanI2C() {
   say(String(n) + " device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).");
 }
 void help() {
-  say("KEDGE v4.4 (v35) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out  (no foot on v34)");
+  say("KEDGE v4.5 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out");
   say("space/s STOP  +/- speed  i current  b attitude  z I2C scan  p status  f flight log  a auto-anchor  r release  A arm");
 }
 
@@ -254,7 +250,7 @@ int resetFault() {
 
 const char PAGE[] PROGMEM = R"HTML(<!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
 <title>KEDGE</title><style>body{font:15px Arial;margin:16px;background:#111;color:#eee}button{font:15px Arial;padding:14px;margin:4px;min-width:120px;touch-action:none;user-select:none;-webkit-user-select:none}
-#s{font:13px monospace;white-space:pre-wrap;background:#222;padding:8px}pre{background:#222;padding:8px;height:30vh;overflow:auto}a{color:#8cf}</style></head><body><h3>KEDGE dart v4.4 (v35)</h3>
+#s{font:13px monospace;white-space:pre-wrap;background:#222;padding:8px}pre{background:#222;padding:8px;height:30vh;overflow:auto}a{color:#8cf}</style></head><body><h3>KEDGE dart v4.5 (v37)</h3>
 <p>Hold a key or button to run, release to stop. 1/! pods  2/@ leg  3/# drills  space STOP  a auto  r release  A arm. <a href=/flightlog download=flightlog.json>flight log</a></p>
 <div id=b></div><div id=s></div><pre id=o></pre><script>
 const o=document.getElementById('o'),S=document.getElementById('s');const held=new Map();
@@ -279,7 +275,7 @@ const B=document.getElementById('b');for(const [c,n] of L){const x=document.crea
 x.tabIndex=-1;const id='btn'+c;x.onpointerdown=()=>hold(id,c);x.onpointerup=()=>release(id);x.onpointerleave=()=>release(id);x.onpointercancel=()=>release(id);B.appendChild(x)}
 for(const [c,n] of [[' ','STOP'],['a','AUTO anchor'],['r','RELEASE'],['A','arm / disarm'],['i','current'],['b','attitude']]){const x=document.createElement('button');x.textContent=n;x.tabIndex=-1;x.onclick=()=>{if(c===' ')stop();else send(c);x.blur()};B.appendChild(x)}
 for(const [v,n] of [['1','video on'],['0','video off']]){const x=document.createElement('button');x.textContent=n;x.tabIndex=-1;x.onclick=()=>{fetch('/video?on='+v).then(r=>r.text()).then(add).catch(()=>{});x.blur()};B.appendChild(x)}
-setInterval(()=>fetch('/status').then(r=>r.json()).then(j=>{S.textContent=`${j.phase}${j.fault?' '+j.fault:''}   ${j.seq}\nrail ${j.rail_V} V  ${j.current_mA} mA (peak ${j.peak_mA})  roll ${j.roll}  pitch ${j.pitch}  ${j.accel_g} g\nINA219 ${j.ina_ok?'ok':'MISSING'}  BNO085 ${j.imu_ok?'ok':'MISSING'}  ${j.armed?'ARMED':''}\nbattery ${j.batt} ${j.batt_V} V  ${j.orient} (tilt ${j.tilt_deg})  video ${j.video?'on':'off'}\nlast: ${j.event}`}).catch(()=>{}),400);
+setInterval(()=>fetch('/status').then(r=>r.json()).then(j=>{S.textContent=`${j.phase}${j.fault?' '+j.fault:''}   ${j.seq}\nrail ${j.rail_V} V  ${j.current_mA} mA (peak ${j.peak_mA})  roll ${j.roll}  pitch ${j.pitch}  ${j.accel_g} g\nINA219 ${j.ina_ok?'ok':'MISSING'}  BNO085 ${j.imu_ok?'ok':'MISSING'}  ${j.armed?'ARMED':''}\nbattery ${j.batt} ${j.batt_V} V  ${j.orient} (tilt ${j.tilt_deg})  video ${j.video?'on':'off'}${j.warnings.length?'\nWARNING '+j.warnings.join(', '):''}\nlast: ${j.event}`}).catch(()=>{}),400);
 </script></body></html>)HTML";
 
 void sendResult(const char* why) {

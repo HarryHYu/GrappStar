@@ -320,7 +320,7 @@ class SimTest(unittest.TestCase):
             self.assertIn(k, s)
         self.assertIn("rail", d.key("i"))
         seen = []
-        t = threading.Thread(target=d.hold, args=("3", 1.2))   # drills in (in air): v34 has no foot for key 4
+        t = threading.Thread(target=d.hold, args=("3", 1.2))   # drills in (in air): there is no foot for key 4
         t.start()
         while t.is_alive():
             seen.append(self.get_status()["motors"]["drills"])
@@ -331,7 +331,7 @@ class SimTest(unittest.TestCase):
         s = self.get_status()                                # hold() ends with /stop
         self.assertEqual(s["motors"]["drills"], 0)
         self.assertEqual(s["event"], "stop")
-        self.assertRefused("/key?c=4&ms=350", "no foot on v34")
+        self.assertRefused("/key?c=4&ms=350", "no foot on this dart")
         self.assertEqual(self.get_status()["motors"]["foot"], 0)
 
     def test_11_imu_stays_fresh_with_realistic_i2c_time(self):
@@ -486,6 +486,39 @@ class SimTest(unittest.TestCase):
             self.assertLess(self.sim_state()["deploy_pos"], 1400, "pods stopped part way")
         finally:
             self.sim_set(drill_jam=0)
+            self.get("/stop")
+            self.sim_set(kick_pos=0, deploy_pos=0)
+
+    def test_16_v45_tail_up_until_the_screws_are_in(self):
+        # v37: the tips lift the tail; the screws bite after 3 s and pull it down; anchored only then, without a warning
+        self.get("/stop"); time.sleep(0.3)
+        self.get("/key?c=3&ms=100"); time.sleep(0.3); self.get("/stop")      # a hand move: not "already anchored" any more
+        self.sim_set(kick_pos=0, deploy_pos=0, pose=0, ground=3)
+        try:
+            up, seqs = 0.0, []
+            self.assertEqual(self.get("/auto")[0], 200)
+            t0 = time.time()
+            while time.time() - t0 < 40:
+                s = self.get_status()
+                if s["seq"] not in seqs:
+                    seqs.append(s["seq"])
+                up = max(up, s["tilt_deg"])
+                if s["phase"] in ("ANCHORED", "FAULT"):
+                    break
+                time.sleep(0.1)
+            w = self.sim_state()
+            self.assertEqual((s["phase"], s["warnings"]), ("ANCHORED", []), s)
+            self.assertEqual([q for q in seqs if not q.startswith("righting")], ["deploy + drills", "drills finishing", "anchored"])
+            self.assertGreater(up, 12, "the tail came up")
+            self.assertLess(w["tail_deg"], 5); self.assertGreater(w["drill_mm"], 30); self.assertEqual(w["deploy_pos"], 1400)
+            # and screws that never bite: it says so
+            self.get("/release"); self.wait_for(lambda s: s["seq"] == "released", 40.0, "released", poll=0.3)
+            self.sim_set(deploy_pos=0, ground=1e9)
+            self.assertEqual(self.get("/auto")[0], 200)
+            s = self.wait_for(lambda s: s["phase"] in ("ANCHORED", "FAULT"), 45.0, "anchored", poll=0.3)
+            self.assertEqual((s["phase"], s["warnings"]), ("ANCHORED", ["tail_up"]), s)
+        finally:
+            self.sim_set(ground=-1)
             self.get("/stop")
             self.sim_set(kick_pos=0, deploy_pos=0)
 

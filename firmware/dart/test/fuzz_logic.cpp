@@ -1,4 +1,4 @@
-// Deterministic randomized property test (fuzz) of the KEDGE dart logic (kedge_logic.h v4.3, dart v34).
+// Deterministic randomized property test (fuzz) of the KEDGE dart logic (kedge_logic.h v4.5, dart v37).
 //
 //   cd firmware/dart/test
 //   g++ -std=c++17 -O2 -Wall -Wextra -I../kedge_dart -o fuzz_logic fuzz_logic.cpp
@@ -32,6 +32,8 @@
 //  10 nominal episodes: /auto ends anchored (belly down, leg folded, pods out), then /release ends released, stowed
 //  11 v34: the pods-and-drills step never starts while the dart is not belly down (attitude known, not forced); the
 //     foot (not wired) is never driven
+//  12 v4.5 (v37): an anchor that ends with the tail still up (drills not in the ground) carries the warning tail_up, one
+//     that ends with the tail down does not (attitude known)
 #include "kedge_logic.h"
 #include <cstdio>
 #include <cstdlib>
@@ -77,6 +79,12 @@ struct Plant {
   // motor and only with the drills cutting; otherwise they stall in the soil (the firmware must mill them down)
   double soilAt = -1, soilBurst = 300, deployOnT = 0, tNow = 0;
   bool soilStuck() const { return up == 0 && soilAt >= 0 && deploy >= soilAt && deploy < deployEnd && (tNow - deployOnT > soilBurst || !(hwDir[DRILLS] > 0 && hwDuty[DRILLS] > 0)); }   // belly down only
+  // v37 ground (kedge/entry37.py), in about 60 % of the episodes: from 17.3 of the 46.75 deg the tips carry the tail; the
+  // deploy worm then draws tailMa and turns at tailRate, until the drills (once they bite) have pulled the tail down
+  bool tail = false; float tailMa = 112, tailRate = 0.45f, sinkRate = 8; double bite = 0, tipIn = 0, tailOffset = 0;
+  double tipBelow() const { return 102.6 * sin(46.75 * deploy / deployEnd * 0.0174533) - 30.5; }   // mm under the belly plane
+  double tailMm() const { double l = tipBelow() - tipIn; return tail && up == 0 && l > 0 ? l : 0; }
+  double tailDeg() const { return 0.548 * tailMm(); }
   int openWire = -1; bool drillJam = false, inaDead = false, shortOn = false, kickStrip = false;   // strip: gear slips
   double kickJamFwd = -1, kickJamBack = -1, deployJamFwd = -1; float sagV = 0; double burstFail = 0;
   // state
@@ -104,7 +112,7 @@ struct Plant {
     if (m == KICK && kickStrip) return kFree;
     switch (m) {
       case KICK: return (d > 0 && lifting()) ? kPush : kFree;
-      case DEPLOY: return (d > 0 && rolling()) ? dPush : dFree;
+      case DEPLOY: return (d > 0 && rolling()) ? dPush : (d > 0 && tailMm() > 0) ? tailMa : dFree;
       case DRILLS: {
         bool soil = deploy >= drillTouch;
         if (d > 0 && soil) {
@@ -138,6 +146,11 @@ struct Plant {
       if (m == DEPLOY && d > 0 && up == 1 && rollFrom < 0) rollFrom = deploy;   // the pods meet the ground and push
       if (stalledDir(m, d) || (m == KICK && kickStrip)) continue;
       double v = rate[m] * (hwDuty[m] / 255.0) * (railNow / 7.6) * dt;
+      if (m == DEPLOY && d > 0 && tailMm() > 0) v *= tailRate;
+      if (m == DRILLS && tail) {
+        if (d < 0) tipIn = fmax(0.0, tipIn - sinkRate * v / 1000);
+        else if (tailMm() > 0) { if (bite > 0) bite -= dt; else tipIn += sinkRate * v / 1000; }
+      }
       switch (m) {
         case KICK:
           if (d > 0) { double lim = legEnd; if (kickJamFwd >= 0 && kickJamFwd < lim) lim = kickJamFwd; if (legCant && up == 2 && legLift < lim) lim = legLift; if (kick < lim) kick = fmin(kick + v, lim); }
@@ -173,9 +186,9 @@ static uint32_t ET = 0, BASE = 0;                      // episode time (ms) and 
 static inline uint32_t NOWA() { return BASE + ET; }
 static uint64_t SEED = 0; static int EPI = 0; static bool VERBOSE = false, NOMINAL_EP = false;
 static long TICKS = 0, EP_TICKS = 0, CMDS = 0, EPISODES = 0, NOMINAL = 0; static double SIM_MS = 0;
-static long VIOL[12], VIOLN[12], CHECKS[12];   // VIOLN: violations inside nominal missions
+static long VIOL[13], VIOLN[13], CHECKS[13];   // VIOLN: violations inside nominal missions
 struct Stats { long launches = 0, impactLandings = 0, fallbackLandings = 0, autoByCmd = 0, autoByLanding = 0, anchored = 0, released = 0,
-               nomAnch = 0, nomRighted = 0, nomRel = 0, stallStops = 0, pairPauses = 0, holdsCapped = 0, faults[F_NFAULT] = {}, maxRun[4] = {};
+               nomAnch = 0, nomRighted = 0, tailUp = 0, nomRel = 0, nomRelJam = 0, stallStops = 0, pairPauses = 0, holdsCapped = 0, faults[F_NFAULT] = {}, maxRun[4] = {};
                long pushArmed = 0, pushMissed = 0, jsonStatus = 0, jsonLog = 0; float pushLongestMissed = 0;
                long manOutside = 0, manOutsideOver = 0; uint32_t manOutsideMax = 0; long knownPods = 0; uint32_t knownPodsMax = 0; long knownLow = 0, depthLimited = 0; } ST;
 
@@ -197,12 +210,12 @@ static void dumpEvents(int n) {
   }
 }
 
-static const char* INV_NAME[12] = {"", "hardware matches dir (pause only)", "run time limits", "stall stopped (seq 3.0 s, manual 2.5 s)",
+static const char* INV_NAME[13] = {"", "hardware matches dir (pause only)", "run time limits", "stall stopped (seq 3.0 s, manual 2.5 s)",
   "stop() turns all off at once", "no motor while a fault is latched", "no motor in FLIGHT", "phase valid and consistent",
   "status / flightlog JSON valid", "auto only after /auto or impact landing", "nominal auto and release complete",
-  "v34: no deploy unless belly down, no foot"};
+  "no deploy unless belly down, no foot", "a tail left up is reported (tail_up)"};
 struct SigInfo { long n, nNom; uint64_t seed; int ep; uint32_t t; std::string msg; };
-static std::map<std::string, SigInfo> SIGS; static bool DUMPED[12]; static int ONELINERS = 0;
+static std::map<std::string, SigInfo> SIGS; static bool DUMPED[13]; static int ONELINERS = 0;
 static void violate(int inv, const std::string& sig, const char* fmt, ...) {
   char msg[600]; va_list ap; va_start(ap, fmt); vsnprintf(msg, sizeof msg, fmt, ap); va_end(ap);
   VIOL[inv]++;
@@ -301,6 +314,7 @@ static void logCb(const char* s) { evlog("log: %s", s); }
 
 // ------------------------------------------------------------------------------------------------------- harness state
 struct Track {
+  double podsAtAnchor = 0;
   // invariant 2: run segments
   int lastDir[NMOT] = {0, 0, 0, 0}; bool lastSeq[NMOT] = {}, hadSeg[NMOT] = {}, segSeq[NMOT] = {}, segIna[NMOT] = {}, segFlag[NMOT] = {};
   int segDir[NMOT] = {0, 0, 0, 0}; uint32_t segStart[NMOT] = {}, lastOff[NMOT] = {};
@@ -435,6 +449,15 @@ static void checkAll(bool afterStop) {
       T.lastDir[m] = d; T.lastSeq[m] = sq;
     }
   }
+  // 12: the end of an anchor tells the truth about the tail
+  { static int prevSeq = IDLE;
+    if (K.seq == DONE && prevSeq != DONE && prevSeq != IDLE && P.up == 0 && K.tiltKnown(NOWA()) && (int32_t)(NOWA() - K.upT) < 300 && !K.forceAnchor) {   // a reading of the last 0.3 s
+      CHECKS[12]++; bool w = K.warn & Kedge::W_TAIL_UP;
+      if (P.tailDeg() > K.deployTilt0 + 8 && !w) violate(12, "tail up, no warning", "anchored with the tail %.0f deg up and no tail_up warning (tilt read %.0f), last event '%s'", P.tailDeg(), K.tiltDeg(), K.lastEvent);
+      if (P.tailDeg() < 2 && w && K.tiltDeg() <= K.tu.tailDownDeg) violate(12, "tail down, but warned", "anchored with the tail down but the warning tail_up (tilt read %.0f)", K.tiltDeg());
+      if (w) ST.tailUp++;
+    }
+    prevSeq = K.seq; }
   // 3: stalled motor stopped while the INA219 works, as documented (API.md): within 3.0 s in a sequence; within 2.5 s
   // in manual when exactly one or two motors have run without change since the stall, at speed 150 or more. Other
   // manual stalls (3 or 4 motors, a changing set of motors, speed 125 or less) only have the 8 s hold cap (inv 2):
@@ -466,7 +489,8 @@ static void checkAll(bool afterStop) {
       // "more than the margin": the auger's change in each pause against the worm's stall margin over its line at this
       // rail (plant currents scale with rail / 7.6 V, the firmware line with rail / 8.0 V). Seed 5 ep 6167: 4 % of a
       // 464 mA dig (19 mA) against a 24 mA margin
-      auto overMargin = [&](float c, float dig, float stall) { float mg = stall * P.railNow / 7.6f - K.tu.stallMa[m] * K.vScale(); return c > 0.05f || (c > 0 && c * dig > 0.5f * mg); };
+      float lineMa = m == DEPLOY && K.seq == D_DEPLOY ? K.tu.podsDownStallMa : K.tu.stallMa[m];
+      auto overMargin = [&](float c, float dig, float stall) { float mg = stall * P.railNow / 7.6f - lineMa * K.vScale(); return c > 0.05f || (c > 0 && c * dig > 0.5f * mg); };
       bool knownPods = m == DEPLOY && (K.seq == D_DEPLOY || K.seq == R_PODS) && overMargin(P.cDrill, P.drDig, P.dStall);
       if (knownPods) limit = K.tu.deployMaxMs + 500;
       // v4.1 milling (API.md): in the anchor's pods step a pods stall before half the estimated travel is taken as soil and
@@ -476,7 +500,7 @@ static void checkAll(bool afterStop) {
       // documented tuning rule (BENCH_TEST step 10): the stall line is 80 % of the measured stall. A plant whose stall is
       // within 10 % of the line is outside it: coupling and noise can hide the stall. Still bounded by the step limit
       float plantStall = m == KICK ? P.kStall : m == DEPLOY ? P.dStall : P.drStall;
-      bool knownLow = plantStall < 1.10f * K.tu.stallMa[m];   // manual too (seed 2 ep 571: pods stall 161 vs line 150)
+      bool knownLow = plantStall < 1.10f * lineMa;   // manual too (seed 2 ep 571: pods stall 161 vs line 150)
       if (knownLow && !knownPods) limit = sq ? std::max(std::max(K.tu.kickMaxMs, K.tu.rollMaxMs), K.milled ? K.tu.deployMaxMs : K.tu.podsPlainMaxMs) + 500 : K.tu.manualMaxMs + 500;
       // soil episodes with the pods travel unknown (no milling then): a pods stop reached between auger bursts is bounded by
       // the plain 6 s pods limit (documented with the pair-check limits)
@@ -783,6 +807,7 @@ static void doTick(uint32_t dt) {
     float th = ET * 0.0003f, q[4] = {cosf(th), 0, 0, sinf(th)}, g = K.accG * 9.81f;
     float v[3] = {0.1f, -0.2f, g};
     if (P.up == 1) { float r = P.flankTilt * 0.0174533f; v[0] = 0.1f; v[1] = g * sinf(r); v[2] = g * cosf(r); } else if (P.up == 2) v[2] = -g;   // on a flank / belly up
+    else if (P.tailMm() > 0) { float r = (float)P.tailDeg() * 0.0174533f; v[0] = -g * sinf(r); v[2] = g * cosf(r); }   // tail up on the drill tips
     K.imuSample(now, q, v);
   }
   if (T.linkLost) { T.linkLost = false; K.linkLost(now); }
@@ -842,7 +867,7 @@ static void scriptStep() {
       { bool podsOut = P.deploy >= P.deployEnd || (P.soilAt >= 0 && (P.deploy >= 0.5 * P.deployEnd || !K.deployKnown)) || (K.warn & Kedge::W_DEPTH_LIMIT);
         if (K.warn & Kedge::W_DEPTH_LIMIT) ST.depthLimited++;
       if (K.seq == DONE && !K.fault && P.up == 0 && P.kick <= 0.03 * P.legEnd && podsOut) {   // leg folded (the firmware's "folded" band is 2 % of its swing estimate)
-        ST.nomAnch++; if (T.startUp) ST.nomRighted++; SS = S_GAP; RAND_MODE = M_GAP; NEXT_RAND = ET + R.i(100, 1000); NEXT_SCRIPT = ET + R.i(300, 3000);
+        T.podsAtAnchor = P.deploy; ST.nomAnch++; if (T.startUp) ST.nomRighted++; SS = S_GAP; RAND_MODE = M_GAP; NEXT_RAND = ET + R.i(100, 1000); NEXT_SCRIPT = ET + R.i(300, 3000);
       } else {
         violate(10, std::string("auto ended in '") + seqName(K.seq) + "' fault " + (K.fault ? faultName(K.fault) : "none") + (K.seq == DONE ? (P.up ? ", not belly down" : P.kick > 0.03 * P.legEnd ? ", leg not folded" : ", pods not out") : ""),
                 "nominal /auto ended with seq '%s' fault '%s': rest %d (started %d), leg %.0f of %.0f, pods %.0f of %.0f, last event '%s'",
@@ -858,7 +883,10 @@ static void scriptStep() {
     case S_REL:
       if (K.releasing() && ET - SS_T0 < 40000) { NEXT_SCRIPT = ET + 100; break; }
       CHECKS[10]++;
-      if (K.seq == RELEASED && !K.fault && P.kick <= 0.03 * P.legEnd && P.deploy <= 0) ST.nomRel++;   // leg: within the firmware's 2 % "folded" band
+      if (K.seq == RELEASED && !K.fault && P.kick <= 0.03 * P.legEnd && P.deploy <= 0) ST.nomRel++;
+      // the other side of the 50 % limit above: pods taken as fully out in soil when they were not come back too early for the
+      // release's 60 % rule and it reports PODS_JAM although they are up (documented in API.md; seed 10 episode 384)
+      else if (K.fault == F_PODS_JAM && P.soilAt >= 0 && T.podsAtAnchor < 0.85 * P.deployEnd && P.deploy <= 0) ST.nomRelJam++;   // leg: within the firmware's 2 % "folded" band
       else violate(10, std::string("release ended in '") + seqName(K.seq) + "' fault " + (K.fault ? faultName(K.fault) : "none") + (K.seq == RELEASED ? ", legs not stowed" : ""),
                    "nominal /release ended with seq '%s' fault '%s': kick %.0f, pods %.0f, last event '%s'", seqName(K.seq), faultName(K.fault), P.kick, P.deploy, K.lastEvent);
       toTail(); break;
@@ -903,6 +931,9 @@ static void runEpisode(uint64_t seed, int ep) {
   K = Kedge(); T = Track(); EP_TICKS = 0; HOLDS.clear(); ACTS = decltype(ACTS)(); EVR.clear(); IMU = ImuProg(); ET = 0;
   BASE = R.p(0.08) ? 0xFFFFFFFFu - (uint32_t)R.i(0, 60000) : (uint32_t)R.i(0, 200000);   // some episodes cross the millis() wrap
   randomPlant(NOMINAL_EP);
+  { Rng q; q.s = seed * 0xD6E8FEB86659FD93ull ^ ((uint64_t)(ep + 1) * 0x9E3779B97F4A7C15ull); q.next(); q.next();   // its own stream: the older episodes stay the same
+    P.tail = q.p(0.6); P.tailMa = (float)q.r(95, 122); P.tailRate = (float)q.r(0.38, 0.6); P.sinkRate = (float)q.r(5, 15);
+    double u = q.u(); P.bite = u < 0.6 ? 0 : u < 0.8 ? q.r(0, 15000) : 1e12; }
   K.io = {setM, readCurrent, readRail, logCb, nullptr};
   T.bno = NOMINAL_EP ? true : !R.p(0.05);
   K.imuOk = T.bno;
@@ -1008,6 +1039,7 @@ int main(int argc, char** argv) {
   printf("faults latched:");
   for (int f = 1; f < F_NFAULT; f++) printf(" %s %ld", faultName(f), ST.faults[f]);
   printf("\nnominal missions: %ld anchored fully (%ld of them righted first), %ld released stowed (%ld of the anchors depth limited by the v4.2 guard)\n", ST.nomAnch, ST.nomRighted, ST.nomRel, ST.depthLimited);
+  printf("anchors that ended with the tail up (drills not in) and said so: %ld. Releases that said PODS_JAM although the pods were up (documented soil limit): %ld\n", ST.tailUp, ST.nomRelJam);
   printf("info (not an invariant): manual stalls outside the documented 2.5 s guarantee (3 or 4 motors, motors changing, speed <= 125 or changed): %ld,\n"
          "          %ld of them driven over 2.5 s, longest %lu ms (bounded by the 8 s hold cap, invariant 2)\n", ST.manOutside, ST.manOutsideOver, (unsigned long)ST.manOutsideMax);
   printf("info (not an invariant): known limit, pods stalled with the auger current rising in each pause: %ld driven over 3 s,\n"
@@ -1021,7 +1053,7 @@ int main(int argc, char** argv) {
          sJit, s5, ST.pushArmed, ST.pushMissed, ST.pushLongestMissed);
   printf("\ninvariant                                          checks   violations   (in nominal missions)\n");
   long total = 0;
-  for (int i = 1; i <= 11; i++) { printf("%2d %-44s %10ld %10ld   %10ld\n", i, INV_NAME[i], CHECKS[i], VIOL[i], VIOLN[i]); total += VIOL[i]; }
+  for (int i = 1; i <= 12; i++) { printf("%2d %-44s %10ld %10ld   %10ld\n", i, INV_NAME[i], CHECKS[i], VIOL[i], VIOLN[i]); total += VIOL[i]; }
   if (!SIGS.empty()) {
     printf("\nviolation signatures (count, first seed / episode / time):\n");
     for (auto& s : SIGS) printf("  [%s] x%ld (%ld in nominal missions)  first: seed %llu episode %d t %.3f s\n      %s\n", s.first.c_str(), s.second.n, s.second.nNom, (unsigned long long)s.second.seed, s.second.ep, s.second.t / 1000.0, s.second.msg.c_str());

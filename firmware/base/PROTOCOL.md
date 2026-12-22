@@ -1,6 +1,6 @@
 # GrappStar base station protocol (contract C1)
 
-Firmware `base-3.0.0` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
+Firmware `base-3.0.1` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
 motor drive D53, launcher D54). This file is the contract the Jetson program is written against. Section 10 lists what
 changed from `base-2.0.0`.
 
@@ -109,8 +109,8 @@ once, nothing moves. **Treat the launcher as loaded from the moment `cock` is se
 | `NOT_ARMED`, `TOKEN_EXPIRED`, `BAD_TOKEN` | only `fire`: no token, older than 3 s, or wrong |
 
 `fire` does not shoot at once: it draws the last 14 degrees to full draw, winds the line tight there, and then runs forward
-through the play to the release. **The shot comes about 9 to 15 s after the command** (up to 30 s when the count was far
-off, about a minute with one spring). `stop` works until the shot.
+through the play to the release. **The shot comes about 11 s after the command** (up to 30 s when the count was far off). With one
+spring or rubber bands about 20 s, in a stiff mechanism up to two minutes; after 120 s it gives up with a fault. `stop` works until the shot.
 
 ### `reel`, `tow`, `retrieve`
 
@@ -163,7 +163,7 @@ toward the rover while its arms swing down.
 |---|---|
 | `state` | `IDLE`, `READY` (idle, drawn, line wound in), `COCK`, `FIRE` (also the run back to rest), `REEL`, `TOW`, `RETRIEVE`, `CREEP`, `HOLD`, `JOG`, `FAULT` |
 | `phase` | `REST`, `COCKING` (partly drawn), `COCKED`, `FIRING`, `RESETTING` |
-| `cock_deg` | how far the big gear is drawn, degrees from rest (stops at 411, release at 432.7). `null` when not known. The count may run ahead of the truth (up to about 70 degrees), never behind |
+| `cock_deg` | how far the big gear is drawn, degrees from rest (stops at 411, with one spring or rubber bands at 394; release at 432.7). `null` when not known. The count may run ahead of the truth (up to about 70 degrees), never behind |
 | `wiper_deg` | main shaft angle, counts on over many turns, FORWARD positive |
 | `rpm`, `amps` | main shaft speed (signed) and motor current |
 | `line_m` | line out, estimated. `null` after a shot until `set line_m` or `SEATED` |
@@ -210,7 +210,7 @@ too long as `state`, `phase`, `fault`, `"trunc":true`. The Jetson must accept al
 | 0 | rest: the gap in the big gear's teeth faces the carriage, `SW_HOME` closed |
 | about 9 | the first tooth has moved the carriage 4 mm: `SW_HOME` opens and sets the count |
 | 9 to 411 | the draw: 17 degrees forward, then backward until the line is tight, again and again. The last 70 degrees slowly |
-| 411 | `COCKED`, `READY` (97 percent of the draw) |
+| 411 | `COCKED`, `READY` (97 percent of the draw). With `springs` 1 or 0 one step earlier, at 394 |
 | 424.8 to 432.7 | `fire`: full draw. The carriage stands on the flat top of the last tooth, the motor current falls: that is how the firmware knows it is there. Here it winds the line tight once more |
 | 432.7 | the last tooth lets go: the shot. `SW_HOME` closes and sets the count again |
 | 528.8 | the motor stops 25 degrees before the next rest |
@@ -255,10 +255,14 @@ says that the carriage flew.
 | `OVERCURRENT` | "wiper over 8.0 A", "wiper over 6.5 A (200 ms average)" |
 | `CURRENT_SENSOR` | "motor on but no current: check its wires" |
 | `ANGLE_SENSOR` | "SW_INDEX edge overdue (index cam or contact)", "SW_INDEX contact chattering" |
-| `SWITCH_DISAGREE` | "SW_HOME closed while cocking: look first", "SW_HOME closed while cocked", "SW_HOME contact chattering", "SW_HOME opened at the wrong angle", "spring felt but SW_HOME stays closed", "SW_HOME closed but the spring still pulls", "SW_HOME closed but the saved state is cocked" |
+| `SWITCH_DISAGREE` | "SW_HOME closed while cocking: look first", "SW_HOME closed while cocked", "SW_HOME contact chattering", "SW_HOME opened at the wrong angle", "spring felt, SW_HOME still closed (or cal free)", "SW_HOME closed but the spring still pulls", "SW_HOME closed but the saved state is cocked" |
 | `BROWNOUT` | "battery sagged under load" (under `vbat_low` for 0.3 s while the motor runs) |
-| `BAD_STATE` | "carriage not drawn (SW_HOME still closed): rack not engaged", "no spring felt: wire, pin, gear, or set springs", "cocking made no progress", "cocking took too long", "no release seen (SW_HOME did not close)", "fire cycle took too long", "SW_HOME opened while resetting", "reset ended with the carriage off its stop", "cannot write to flash: position not safe" |
+| `BAD_STATE` | "carriage not drawn (SW_HOME still closed): rack not engaged", "no spring felt: wire, pin, gear, or set springs", "line stays loose: cal free, or line caught", "cocking made no progress", "cocking took too long", "no release seen (SW_HOME did not close)", "fire cycle took too long", "SW_HOME opened while resetting", "reset ended with the carriage off its stop", "cannot write to flash: position not safe" |
 | `DART_STUCK` | "final approach: tension over 20 N", "final approach: no SW_SEATED in N s" |
+
+"line stays loose" means: a step of the draw made line loose, the take-up after it felt a pull before that line can have been wound
+in, and this added up to more than 20 mm. Either the line hangs somewhere, or something in the mechanism rubs so much that the motor's
+current looks like a tight line. Look at the line, then `clear`. If it is free: `cal free` (CALIBRATION.md section 3b), then `cock`.
 
 A fault stops the motor at once and uses up the token. What the launcher is afterwards follows from the contacts and the count:
 when in doubt it counts as drawn with the angle unknown. Then `cock` only winds the line in, it never draws further, and the
@@ -283,7 +287,7 @@ with `BUSY` while the motor runs or a tow holds. An unknown key gives `BAD_KEY`,
 | `springs` | 3 | 0, 1, 2, 3 | how many launch springs are fitted (0 = rubber bands). Only at rest (`NOT_AT_REST`). Set it before the first cock and after every change |
 | `k_n_per_a` | 17.0 (params) | 0.1 to 200 | newtons per amp at the full drum. Setting it or the offset marks the pull as calibrated (`tension_cal`) |
 | `tension_offset_n` | -1.5 (params) | -50 to 50 | offset of that law |
-| `free_a` | 1.5 (params) | 0 to 10 | current of the motor running free |
+| `free_a` | 1.5 (params) | 0 to 10 | current of the motor running free, in the assembled base. Counts at once, no restart |
 | `amps_per_volt` | 12.5 | 1 to 200 | scale of the driver board's current output |
 | `offset_a` | 0 | 0 to 5 | its zero |
 | `limit_n` | 40 | 1 to 50 | default `max_n` |
@@ -302,7 +306,7 @@ Only `get`: `fw`, `params`, `tension_cal`, `rail_deg`, `k_now`, `tow_cap_n`.
 | `cal` what | does |
 |---|---|
 | `current` | motor stopped: the present reading becomes zero amps |
-| `free` | while line is wound in without a load (at least 0.8 s): the present current becomes `free_a` |
+| `free` | while line is wound in without a load (at least 0.8 s): the present current becomes `free_a`, at once. Do it in the assembled base before the first `cock` (CALIBRATION.md section 3b) |
 | `factory` | all bench settings back to the firmware's own |
 | `rest` | a person has seen that the launcher is empty and the carriage at the front. `SWITCH_DISAGREE` if `SW_HOME` is open (`"force":true` when that contact is known to be broken) |
 | `seated` | a person has seen the dart in the drawn launcher, tied on |
@@ -339,9 +343,15 @@ final position after it. After a start it never moves by itself; `BOOT` says wha
 | `SW_HOME` open, power lost during a move, or no record | `COCKED`, angle unknown, dart not confirmed |
 
 In the last case the only way out is a shot: `cock` (winds the line in), look at the dart, `cal seated`, point the launcher at a free
-area with the line tied on, `arm`, `fire`. It may take up to a minute until the shot.
+area with the line tied on, `arm`, `fire`. It may take up to two minutes until the shot.
 
-## 10. Changes from `base-2.0.0`
+## 10. Changes
+
+`base-3.0.1`: works in a stiffer mechanism. The friction of the assembled base is learned in every run and by `cal free`, which now counts at
+once; loose line is never carried on to the shot (new fault "line stays loose"); the real width of the cam's bumps is learned while line is wound
+in; a chattering `SW_INDEX` wire at rest no longer moves the angle; a tow on a line that is already pulled harder ends at once. With `springs` 1 or 0 the draw stops one step earlier (394).
+
+From `base-2.0.0` to `base-3.0.0`:
 
 - The cock runs in small steps with a take-up after each; the separate state `TAKE_UP`, the key `takeup_m`, the refusal and status
   field `NEAR_RELEASE` / `near_release`, and `by`, `wound_m`, `tension_n` in `READY` are gone. New: `step` in telemetry, `steps` in `READY` and `FIRED`.

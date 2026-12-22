@@ -11,7 +11,7 @@
 namespace gb {
 
 static const uint32_t SAVE_MAGIC = 0x47534232;   // "GSB2"
-static const uint16_t SAVE_VER = 2;               // 2: the D52 winch (lead, collar, loose line), learned speed factor
+static const uint16_t SAVE_VER = 3;               // 3: the learned width of the cam's bumps
 
 struct Saved {
   uint32_t magic = SAVE_MAGIC;
@@ -21,18 +21,19 @@ struct Saved {
   uint8_t cockKnown = 0;        // cockPhase is known
   uint8_t takenUp = 0;          // bit 0: the slack was wound in (READY); bit 1: taut
   uint8_t seated = 0;           // the dart was seated when the cock started (SW_SEATED only reads at HOME)
-  uint8_t lattice = 0;          // bit 0: the index bump positions are known; bit 1: lead and clutch are known; bit 2: kSpeed was learned
+  uint8_t lattice = 0;          // bit 0: the index bump positions are known; bit 1: lead and clutch are known; bit 2: kSpeed was learned; bit 3: bumpDeg was
   float wiperDeg = 0;           // wiper angle (index count, deg)
   float latOff = 0;             // index bump lattice offset (0..60)
   float cockPhase = 0;          // big gear: forward sleeve deg from its rest within one shot cycle
   float lineM = 0;              // line out (estimate), -1 = unknown
   float lead = 0, clutch = 0, slackMm = 0;   // mech.h: wiper ahead of the sleeve, winch collar, loose line
   float kSpeed = 1;             // how the real wiper speed compares with the model (learned at the cam edges)
+  float bumpDeg = 0;            // how wide a bump really closes the contact (learned while line is wound in)
   uint32_t seq = 0;             // write counter
   uint32_t crc = 0;
 };
 
-static_assert(sizeof(Saved) == 52, "Saved layout changed: bump SAVE_VER");
+static_assert(sizeof(Saved) == 56, "Saved layout changed: bump SAVE_VER");
 
 static uint32_t crc32(const uint8_t* d, int n) {
   uint32_t c = 0xFFFFFFFFu;

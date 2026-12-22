@@ -20,7 +20,7 @@
 
 namespace gb {
 
-#define GB_FW_VERSION "base-3.0.0"
+#define GB_FW_VERSION "base-3.0.1"
 
 enum Fault { F_NONE, F_STALL, F_OVERCURRENT, F_ANGLE_SENSOR, F_SWITCH_DISAGREE, F_BROWNOUT, F_BAD_STATE, F_DART_STUCK, F_CURRENT_SENSOR };
 static const char* const FAULT_NAME[] = {nullptr, "STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT",
@@ -80,7 +80,7 @@ struct Base {
   uint32_t token = 0, tokenT = 0; bool tokenLive = false, tokenExpired = false;
   // the wiper's speed and the index cam
   uint32_t runT = 0, runs = 0; bool backEdge = false; float spd = 0, kSpeed = 1.f;   // spd: estimated speed (deg/s) along lastDir; kSpeed learned at the edges
-  float predDeg = 0, modelDeg = 0, runDeg = 0; int predDir = 0; bool edgeThisRun = false; int blindRuns = 0;
+  float predDeg = 0, modelDeg = 0, runDeg = 0; int predDir = 0; bool edgeThisRun = false; int blindRuns = 0, edgesRun = 0; float waited = 0;
   bool idxOverdue = false; uint32_t idxChatMs = 0; bool zeroFresh = false;
   bool stallSeen = false; uint32_t stallT = 0, noAmpsT = 0;
   // persistence: saveAck (set by the sketch): the motor may only START once the "moving" record is in flash
@@ -96,11 +96,13 @@ struct Base {
     now = bootT = stT = t; telT = t;
     sw.debounceMs = c.debounceMs; idx.bumpDeg = c.bumpDeg;
     w.c.tripA = c.tripA; w.c.ignoreMs = c.tripBlankMs; w.c.tripSamples = c.tripSamples; w.c.hardA = c.hardTripA;
-    spinMs = c.spinMs; freeFwd = freeBack = c.freeA; kSpeed = c.kSpeed0; applySprings(); m.forget(0); m.clutchDeg = c.clutchDeg; m.mmPerDeg = c.mmPerDeg; m.fullDeg = c.fullDrawDeg;
+    spinMs = c.spinMs; applyFree(); kSpeed = c.kSpeed0; applySprings(); m.forget(0); m.clutchDeg = c.clutchDeg; m.mmPerDeg = c.mmPerDeg; m.fullDeg = c.fullDrawDeg;
   }
   // one spring or none ("set springs"): not felt in the motor current, everything goes by the count (config.h)
   bool weak() const { return c.springs < 1.5f; }
-  void applySprings() { m.play = c.playDeg - (weak() ? c.weakAheadDeg : 0); }
+  float cockStop() const { return c.cockStopDeg - (weak() ? c.weakStopSteps * c.stepDeg : 0); }
+  void applyFree() { freeFwd = freeBack = c.freeA; }          // a new free_a counts at once (learned again in every run)
+  void applySprings() { m.play = c.playDeg - (weak() ? c.weakAheadDeg + (idx.landN ? 0 : 1) : 0); }   // (one more while the bumps' real width is not known)
   // The bench settings kept in flash: only the ones that were really set or calibrated (tunMask), so a new firmware
   // with new params keeps the calibration and takes every other number from the params.
   int tunables(float** p) {
@@ -191,7 +193,7 @@ struct Base {
       if (drawn()) slackUnknown();
       cockKnown = false; idx.lattice = false; m.forget(idx.deg);
     }
-    if (phase == PH_COCKING && (!cockKnown || m.cock >= c.cockStopDeg - 0.5f * c.stepDeg)) phase = PH_COCKED;
+    if (phase == PH_COCKING && (!cockKnown || m.cock >= cockStop() - 0.5f * c.stepDeg)) phase = PH_COCKED;
     if (drawn() && m.slackMm > 1.5f) takenUp = false;          // stopped with loose line: "cock" winds it in first
   }
   void raise(int f, const char* why) {
@@ -210,8 +212,8 @@ struct Base {
   Saved snapshot(uint8_t movingMask) const {
     Saved s; s.moving = movingMask; s.phase = (uint8_t)phase; s.cockKnown = cockKnown; s.seated = seatedAtCock;
     s.takenUp = (uint8_t)((takenUp ? 1 : 0) | (taut ? 2 : 0));
-    s.lattice = (uint8_t)((idx.lattice ? 1 : 0) | (m.leadKnown && m.clutchKnown ? 2 : 0) | (kN ? 4 : 0)); s.wiperDeg = idx.deg; s.latOff = idx.latOff; s.cockPhase = m.cock; s.lineM = lineKnown ? lineM : -1.f;
-    s.lead = m.lead; s.clutch = m.clutch; s.slackMm = m.slackMm; s.kSpeed = kSpeed;
+    s.lattice = (uint8_t)((idx.lattice ? 1 : 0) | (m.leadKnown && m.clutchKnown ? 2 : 0) | (kN ? 4 : 0) | (idx.landN ? 8 : 0)); s.wiperDeg = idx.deg; s.latOff = idx.latOff; s.cockPhase = m.cock; s.lineM = lineKnown ? lineM : -1.f;
+    s.lead = m.lead; s.clutch = m.clutch; s.slackMm = m.slackMm; s.kSpeed = kSpeed; s.bumpDeg = idx.bumpDeg;
     return s;
   }
   void persist(uint8_t movingMask) {
@@ -229,6 +231,7 @@ struct Base {
     const Saved* s = bootValid ? &boot : nullptr;
     bool trust = s && !s->moving;
     if (s && (s->lattice & 4) && s->kSpeed >= 0.5f && s->kSpeed <= 2.f) { kSpeed = s->kSpeed; kN = 3; }
+    if (s && (s->lattice & 8) && s->bumpDeg > 15 && s->bumpDeg < 33) { idx.bumpDeg = s->bumpDeg; idx.landN = 3; }
     if (trust) {
       idx.restore(s->wiperDeg, s->lattice & 1, s->latOff); m.w0 = m.wOn = idx.deg;
       if (s->lattice & 2) { m.lead = s->lead; m.leadKnown = true; m.clutch = s->clutch; m.clutchKnown = true; }
@@ -262,12 +265,14 @@ struct Base {
   // the wiper's speed (deg/s) from the duty, the battery and the current: what the current does not explain as load is
   // speed (back EMF). While the big gear is driven the load counts at most 30 percent over what the spring can ask, so a
   // current scale that reads high cannot make the estimate fall behind the shaft
+  float spanA() const { return c.stallA - P_MAIN_FREE_A; }   // from free to stall: friction in the mechanism does not change it
+  float zeroNow() const { return w.outDir == c.cockDir ? freeFwd : state == S_COCK || state == S_FIRE ? freeBack : c.freeA; }   // (measured in the last runs)
+  float dragFrac() const { return fminf(fmaxf(zeroNow() - P_MAIN_FREE_A, 0.f) / spanA(), 0.25f); }   // more current without a load than the bare motor = the mechanism turns stiffly
   float loadFrac() const {
-    float zero = w.outDir == c.cockDir ? freeFwd : state == S_COCK || state == S_FIRE ? freeBack : c.freeA;   // (measured in the last runs)
-    float load = fminf(fmaxf((w.ampsRaw - zero) / (c.stallA - c.freeA), 0.f), 0.95f);
+    float load = fminf(fmaxf((w.ampsRaw - zeroNow()) / spanA(), 0.f), 0.95f);
     return w.outDir == c.cockDir ? fminf(load, 1.3f * springLoad(cockKnown ? m.cock + 30 : c.fullDrawDeg) + 0.05f) : load;
   }
-  float emfDps() const { return c.n0Rpm * 6.f * fmaxf(w.outDuty / 255.f * (isnan(vbatF) ? 12.4f : vbatF) / 12.6f - loadFrac(), 0.f); }
+  float emfDps() const { return c.n0Rpm * 6.f * fmaxf(w.outDuty / 255.f * (isnan(vbatF) ? 12.4f : vbatF) / 12.6f - loadFrac() - dragFrac(), 0.f); }
   // two edges of the cam in one run without load (the play, the loose line): how the real speed compares with the model
   float loadDeg = 0; int kN = 0;                             // kN: how often it was learned (0: still c.kSpeed0)
   void learnSpeed(float real) {
@@ -275,6 +280,7 @@ struct Base {
     float gain = kN < 2 ? 1.f / (kN + 1) : 0.35f; if (kN < 100) kN++;
     kSpeed = fminf(fmaxf(kSpeed * (1 + gain * (fminf(fmaxf(real / modelDeg, 0.5f), 1.6f) - 1)), 0.5f), 2.f);
   }
+  uint32_t standMs = 0;                                      // how long the shaft has been standing still
   // index cam (D12): the direction is the one driven (a coast after a stop goes on the same way)
   void indexTick(uint32_t dt) {
     float down = fminf(1.f, dt / spinMs), fall = spd * (1 - down);     // the shaft slows down no faster than this
@@ -284,13 +290,20 @@ struct Base {
     if (w.outDir) { predDeg += st; modelDeg += st; runDeg += st; loadDeg += c.n0Rpm * 6.f * kSpeed * loadFrac() * dt / 1000.f; }
     idx.lastSnap = 0;
     // (an edge with the motor off is the coast in the last driven direction: the worm cannot be back-driven)
-    if (dir && (rose(SW_INDEX) || fell(SW_INDEX))) {
+    // ...but the shaft stands still soon after that: a contact that changes later is only believed next to an edge of the
+    // cam. (A loose wire that chattered at rest counted as turning back, and with it loose line as wound in)
+    standMs = w.outDir || spd > 0 ? 0 : standMs < 1000 ? standMs + dt : standMs;
+    if (dir && (rose(SW_INDEX) || fell(SW_INDEX)) && !(standMs > 300 && idx.edgeOff(dir, rose(SW_INDEX), sw.edgeAux(bit)) > 5)) {
       uint32_t rateT0 = idx.rateFromT;
       idx.onEdge(dir, rose(SW_INDEX), sw.edgeAux(bit), sw.edgeTime(bit));
+      if (w.outDir != dir) idx.seenN = 0; else idx.learnLand(rose(SW_INDEX), sw.edgeTime(bit), w.dutyT + (uint32_t)(4 * spinMs));
       sw.shiftAux(idx.lastSnap);                              // edges recorded before the snap move with the estimate
+      // the estimate waits at the next edge until the contact confirms it. At the first edge of a run that wait shows how much
+      // further back the shaft had really started
+      waited = !edgeThisRun && w.outDir == dir && kN >= 2 ? fminf(fmaxf(runDeg - m.ran(idx.deg), 0.f), 6.f) : 0;
       // two edges inside this run: learn how the real speed compares with the model
       if (edgeThisRun && idx.rateFromT != rateT0 && w.outDir == dir) learnSpeed(fabsf(idx.last - idx.prevLast));
-      predDeg = 0; modelDeg = loadDeg = 0; edgeThisRun = edgeThisRun || w.outDir != 0; blindRuns = 0;
+      predDeg = 0; modelDeg = loadDeg = 0; edgeThisRun = edgeThisRun || w.outDir != 0; edgesRun += w.outDir != 0; blindRuns = 0;
       return;
     }
     if (!dir) return;
@@ -316,7 +329,7 @@ struct Base {
     ampsAvg = w.running() ? ampsAvg + (w.amps - ampsAvg) * al : 0;
     vbat = io.vbat && c.vbatWired ? io.vbat() : NAN;
     float f = w.outDuty / 255.f * (isnan(vbatF) ? 12.4f : vbatF) / 12.6f;   // the part of the current that only speeds the shaft up
-    fSlow += (f - fSlow) * fminf(1.f, dt / (1.3f * spinMs)); w.inertA = inertA = fmaxf(f - fSlow, 0.f) * (c.stallA - c.freeA);
+    fSlow += (f - fSlow) * fminf(1.f, dt / (1.3f * spinMs)); w.inertA = inertA = fmaxf(f - fSlow, 0.f) * spanA();
     // tension estimate (D51.md section 8): only while the drum winds (backward, collar in), not during the soft start
     bool winding = w.outDir == c.reelDir && m.dir == c.reelDir && m.clutch > 0.999f && now - w.startT > c.tensionIgnoreMs;
     float tc = winding ? pullA() * kNow() + c.tensOffsetN : 0; if (tc < 0) tc = 0;
@@ -338,13 +351,18 @@ struct Base {
       // cock and fire runs are longer than the widest gap of the cam: two of them without an edge = the cam failed
       if (runDeg > 45 && !edgeThisRun) { if (++blindRuns >= 2) idxOverdue = true; }
       if (w.outDir != predDir) predDeg = 0;                   // same way as before: the travel since the last edge goes on
-      predDir = w.outDir; modelDeg = loadDeg = 0; runDeg = 0; edgeThisRun = false;
-      m.start(w.outDir, idx.deg); onN = dropN = 0; loadPk = 0; loadDrop = false; feltAt = NAN; rampSum = freeSum = 0; rampN = freeN = 0;
+      predDir = w.outDir; modelDeg = loadDeg = 0; runDeg = 0; edgeThisRun = false; edgesRun = 0;
+      m.start(w.outDir, idx.deg); onN = dropN = 0; loadPk = 0; loadDrop = false; feltAt = NAN; rampSum = freeSum = restSum = 0; rampN = freeN = restN = 0;
     }
     float snap = idx.lastSnap;
-    if (snap != 0 && backEdge && m.dir == c.reelDir) { backEdge = false; m.fixEnd(fminf(fmaxf(snap, -20.f), 20.f)); }
+    // the run before had gone on that much further than thought (one call of fixEnd: only the first one corrects the count).
+    // With a spring that can be felt the feeling sets the count better
+    float more = waited > 0 && weak() && drawn() ? waited : 0;
+    if (more > 0 && m.dir == c.cockDir) m.w0 -= more;
+    if ((snap != 0 || more > 0) && backEdge && m.dir == c.reelDir) { backEdge = false; m.fixEnd(fminf(fmaxf(snap + more, -20.f), 20.f)); }
     if (snap < 0 && zeroFresh && m.dir == c.cockDir) m.setCock(m.cock - snap);   // the re-zero was made on the same estimate: the count never falls back
     if (snap != 0) zeroFresh = false;
+    waited = 0;
     onAt += snap;
     float wind = m.update(idx.deg);
     if (wind != 0) {
@@ -365,13 +383,14 @@ struct Base {
   }
   // How fast the shaft speeds up and runs down: while the duty ramps up in the play (nothing to drive) the shaft lags
   // behind it, and the current shows by how much. Learned in every step, so another motor needs no setting
-  float spinMs = 45, rampSum = 0; int rampN = 0; float riseA = 0;
+  float spinMs = 45, rampSum = 0, restSum = 0; int rampN = 0, restN = 0; float riseA = 0;
   float freeFwd = 1.5f, freeSum = 0; int freeN = 0;   // the current in the play, just before the load comes (its zero)
+  float zeroOk(float a) const { return fminf(fmaxf(a, c.freeA - 1.f), c.freeA + c.freeUpA); }   // a learned zero stays near free_a
   void learnSpin() {
     float ia = w.ampsRaw - freeFwd;
     if (w.outDuty < w.wantDuty) { if (now - w.startT >= 90) { rampSum += ia; rampN++; } return; }
     if (rampN >= 8) {
-      float v = isnan(vbatF) ? 12.4f : vbatF, t = w.c.rampMs * rampSum / rampN / ((c.stallA - c.freeA) * v / 12.6f);
+      float v = isnan(vbatF) ? 12.4f : vbatF, t = w.c.rampMs * rampSum / rampN / (spanA() * v / 12.6f);
       spinMs += 0.5f * (fminf(fmaxf(t, 10.f), 90.f) - spinMs);
     }
     rampSum = 0; rampN = 0;
@@ -379,21 +398,29 @@ struct Base {
   // the current passes the threshold this long after the load came: it rises with the same time constant towards the
   // load current (the last step's, a little less than this one's: the count errs ahead)
   float loadLagMs() const {
-    float rise = riseA > 0 ? riseA : springLoad(cockKnown ? m.cock : 0) * (c.stallA - c.freeA);
+    float rise = riseA > 0 ? riseA : springLoad(cockKnown ? m.cock : 0) * spanA();
     return 5.f + spinMs * -logf(1.f - fminf(c.loadOnA / rise, 0.8f));
   }
   // forward: when the big gear starts to pull the spring the motor current rises (the play is over), and on the flat of
   // the last tooth at full draw it falls to almost nothing (the plateau, 8 deg before the release)
   void feelSpring() {
-    float ia = w.ampsRaw - freeFwd; uint32_t steadyMs = now - w.dutyT;
-    bool nearEnd = m.playLeft0() - m.ran(idx.deg) < c.playSoftDeg;
+    uint32_t steadyMs = now - w.dutyT; bool nearEnd = m.playLeft0() - m.ran(idx.deg) < c.playSoftDeg;
+    // from rest: the first steady 50 ms of this run are the zero, the first tooth comes later. A stiff new mechanism
+    // must not look like a spring (a launcher that is loaded already goes over freeUpA at once, or SW_HOME comes late)
+    if (phase == PH_REST && restN < 10) {
+      learnSpin();
+      if (steadyMs > 4 * spinMs) { restSum += w.ampsRaw; if (++restN == 10) freeFwd = freeBack = zeroOk(restSum / 10); }
+      return;
+    }
+    if (isnan(feltAt)) {
+      if (!nearEnd) { if (steadyMs > 4 * spinMs) { freeSum += w.ampsRaw; freeN++; } }
+      else if (freeN >= 5) { freeFwd = zeroOk(freeSum / freeN); freeN = 0; freeSum = 0; }
+    }
     if (weak()) { if (!nearEnd) learnSpin(); return; }        // too little to feel
-    // (not while the shaft speeds up: that draws current too)
-    bool load = nearEnd && steadyMs > (phase == PH_REST ? 4 * spinMs + 40 : 40) && ia > c.loadOnA;
+    float ia = w.ampsRaw - freeFwd;
+    bool load = nearEnd && steadyMs > 40 && ia > c.loadOnA;   // (not while the shaft speeds up: that draws current too)
     if (isnan(feltAt)) {
       learnSpin();
-      if (!nearEnd) { if (steadyMs > 4 * spinMs) { freeSum += w.ampsRaw; freeN++; } }
-      else if (freeN >= 5) { freeFwd = fminf(fmaxf(freeSum / freeN, c.freeA - 1.f), c.freeA + 1.f); freeN = 0; freeSum = 0; }
       if (!load) { onN = 0; return; }
       if (onN++ == 0) { onAt = idx.deg; onSpd = spd; }
       if (onN < 3) return;
@@ -476,11 +503,11 @@ struct Base {
     if (phase == PH_REST) {
       if (!home) return "SWITCH_DISAGREE";                    // at rest the carriage is home
       if (c.requireSeated && !closed(SW_SEATED)) return fitted(SW_SEATED) ? "NOT_SEATED" : "NO_SENSOR";   // no dry fire
-      seatedAtCock = closed(SW_SEATED); m.setSlack(0);
+      seatedAtCock = closed(SW_SEATED); m.setSlack(0); lostMm = 0; if (weak()) applySprings();
       beginCock(c.cockDir); return nullptr;
     }
     if (home) return "SWITCH_DISAGREE";                       // drawn by the count but SW_HOME says home: check by eye
-    if (phase == PH_COCKING && cockKnown && m.cock < c.cockStopDeg - 0.5f * c.stepDeg) { beginCock(m.slackMm > 1.5f ? c.reelDir : c.cockDir); return nullptr; }
+    if (phase == PH_COCKING && cockKnown && m.cock < cockStop() - 0.5f * c.stepDeg) { beginCock(m.slackMm > 1.5f ? c.reelDir : c.cockDir); return nullptr; }
     phase = PH_COCKED;                                        // drawn (or treated as drawn): never forward from here
     if (takenUp) { steps = 0; evCocked(); evReady(); return nullptr; }
     beginCock(c.reelDir);
@@ -490,7 +517,7 @@ struct Base {
   // one part of a cock or a fire: FORWARD (the play, then the big gear) or BACKWARD (the take-up)
   uint32_t segRun = 0; int misses = 0;
   void startSeg(int dir) {
-    segDir = dir; segRun = runs; segCock0 = m.cock; slowSeg = !cockKnown || m.cock + c.stepDeg > c.cockStopDeg - c.slowZoneDeg; woundM = 0; rawOverT = now; if (dir == c.cockDir) steps++;
+    segDir = dir; segRun = runs; segCock0 = m.cock; slowSeg = !cockKnown || m.cock + c.stepDeg > cockStop() - c.slowZoneDeg; woundM = 0; rawOverT = now; if (dir == c.cockDir) steps++;
     startWiper(dir, dutyFor(dir == c.cockDir ? c.playDps : c.windDps), dir == c.cockDir ? c.cockTripA : c.tripA);
   }
   bool segRuns() const { return runs != segRun && m.dir == segDir; }   // the motor has started this part (it waits 300 ms to reverse)
@@ -555,7 +582,7 @@ struct Base {
     if (un == 1 && atLimitPulls >= 3 && (float)mxn <= limitPullN + 0.5f) { maxN = (float)mxn; enterHold("already at the limit", true); return nullptr; }
     if (un != 1) atLimitPulls = 0;
     pullMinN = 1e9f; maxN = (float)mxn; rawOverT = now; woundM = 0;
-    int d = (int)lround(duty * 255); if (d < c.reelMinDuty) d = c.reelMinDuty;
+    int d = (int)lround(duty * 255); if (d < minDuty()) d = minDuty();
     if (un == 2) {                                            // retrieve: "duty" is the approach duty; the fast part runs at full
       approachDutyCmd = d; reelDutyCmd = c.reelDuty;
       float v = lineMps(approachDutyCmd / 255.f), L = lineM + c.lineErrM;
@@ -563,9 +590,9 @@ struct Base {
       if (sec > 600) sec = 600;
       approachMs = (uint32_t)(sec * 1000);
     } else reelDutyCmd = d;
-    towDuty = c.reelMinDuty;
+    towDuty = minDuty();
     float trip = un == 1 ? c.hardTripA : un == 2 ? (retrieveFast() ? c.tripA : approachTrip()) : c.tripA;
-    startWiper(c.reelDir, c.reelMinDuty, trip);
+    startWiper(c.reelDir, minDuty(), trip);
     state = un == 1 ? S_TOW : un == 2 ? S_RETRIEVE : S_REEL; stT = opT = now; dirty = true;
     return nullptr;
   }
@@ -603,7 +630,7 @@ struct Base {
     tokenLive = false; atLimitPulls = 0; maxN = hm ? (float)mx : c.creepMaxN;
     woundM = 0; creepSlackM = (float)s; creepTaut = s < 0.005; creepAfterM = 0; pulseM = 0; creepOver = 0; tautT = rawOverT = now; pulseSum = 0; pulseN = 0;
     creepUntil = now + c.creepHoldMs; pulseT = now;
-    startWiper(c.reelDir, creepTaut ? c.reelMinDuty : c.creepSlackDuty, c.tripA); state = S_CREEP; stT = opT = now; dirty = true;
+    startWiper(c.reelDir, creepTaut ? minDuty() : c.creepSlackDuty, c.tripA); state = S_CREEP; stT = opT = now; dirty = true;
     return nullptr;
   }
   void creepEnd(const char* why) {
@@ -626,7 +653,7 @@ struct Base {
       if (c.requireSeated && !closed(SW_SEATED)) return fitted(SW_SEATED) ? "NOT_SEATED" : "NO_SENSOR";   // a draw needs the dart
       seatedAtCock = closed(SW_SEATED); takenUp = false; taut = false; m.setSlack(0); segCock0 = m.cock;
       startWiper(dd, dutyFor(c.playDps), c.cockTripA);
-    } else startWiper(dd, dutyFor(c.jogDps), c.jogTripA);            // backward: the drum winds (line in)
+    } else startWiper(dd, dutyFor(c.jogDps), c.jogTripA + fmaxf(c.freeA - P_MAIN_FREE_A, 0.f));            // backward: the drum winds (line in)
     segRun = runs; segDir = dd;
     jogDir = dd; jogUntil = now + (uint32_t)ms; state = S_JOG; stT = now;
     return nullptr;
@@ -642,14 +669,14 @@ struct Base {
       if (!w.running() || now - w.startT < 800) return "NOT_RUNNING";
       if (w.outDir != c.reelDir || (state != S_REEL && state != S_JOG)) return "BUSY";
       if (ampsAvg > 10) return "OUT_OF_RANGE";
-      c.freeA = ampsAvg; touchTun(&c.freeA); return nullptr;
+      c.freeA = ampsAvg; applyFree(); touchTun(&c.freeA); return nullptr;
     }
     if (!strcmp(what, "factory")) {                           // bench settings back to the params defaults; tension not calibrated
       if (moving() || state == S_HOLD) return "BUSY";
       Cfg d0; c.kNperA = d0.kNperA; c.tensOffsetN = d0.tensOffsetN; c.freeA = d0.freeA; c.limitN = d0.limitN; c.tripA = d0.tripA;
       c.cockTripA = d0.cockTripA; c.towTripA = d0.towTripA; c.vbatLow = d0.vbatLow; c.cockStopDeg = d0.cockStopDeg; c.takeupN = d0.takeupN;
-      c.springs = d0.springs; applySprings();
-      WiperCfg w0; w.c.ampsPerVolt = w0.ampsPerVolt; w.c.offsetA = w0.offsetA; tensionCal = false; tunMask = 0; tunDirty = true; kSpeed = c.kSpeed0; kN = 0; return nullptr;
+      c.springs = d0.springs; applySprings(); applyFree();
+      WiperCfg w0; w.c.ampsPerVolt = w0.ampsPerVolt; w.c.offsetA = w0.offsetA; tensionCal = false; tunMask = 0; tunDirty = true; kSpeed = c.kSpeed0; kN = 0; idx.bumpDeg = c.bumpDeg; idx.landN = 0; return nullptr;
     }
     if (!strcmp(what, "rest")) {                              // the operator saw the launcher empty with the carriage home
       if (moving() || state == S_HOLD) return "BUSY";
@@ -700,6 +727,7 @@ struct Base {
       if (!strcmp(k, "springs")) { if (v != floor(v)) return "OUT_OF_RANGE"; if (phase != PH_REST) return "NOT_AT_REST"; }
       *ks[i].f = (float)v; touchTun(ks[i].f);
       if (!strcmp(k, "springs")) applySprings();
+      if (!strcmp(k, "free_a")) applyFree();
       if (!strcmp(k, "line_m")) { lineKnown = true; dirty = true; }
       if (!strcmp(k, "k_n_per_a") || !strcmp(k, "tension_offset_n")) { tensionCal = true; tunDirty = true; }
       return nullptr;
@@ -900,12 +928,14 @@ struct Base {
   // ---- forward runs (cock, fire, jog)
   // the duty that turns the main shaft at dps against a load (a fraction of the stall torque), corrected for the battery
   int dutyFor(float dps, float load = 0) const {
-    float v = isnan(vbatF) || vbatF < 8 ? 12.6f : vbatF; int d = (int)((load + dps / (c.n0Rpm * 6.f)) * 255.f * 12.6f / v);
-    return d < c.reelMinDuty ? c.reelMinDuty : d > 255 ? 255 : d;
+    float v = isnan(vbatF) || vbatF < 8 ? 12.6f : vbatF; int d = (int)((load + dragFrac() + dps / (c.n0Rpm * 6.f)) * 255.f * 12.6f / v);
+    return d < minDuty() ? minDuty() : d > 255 ? 255 : d;
   }
+  // the slowest duty: a mechanism that turns stiffly (seen in the current without a load) needs more to keep turning
+  int minDuty() const { return c.reelMinDuty + (int)(255 * dragFrac()); }
   // slowSeg is fixed at the start of a run: a change of duty in the middle of a draw would look like the plateau
   bool slowSeg = false;
-  float loadSeen() const { return fminf(fmaxf((w.amps - c.freeA) / (c.stallA - c.freeA), 0.f), 0.6f); }   // the load by the current
+  float loadSeen() const { return fminf(fmaxf((w.amps - zeroNow()) / spanA(), 0.f), 0.6f); }   // the load by the current
   // a pull never drops below the duty that keeps the drum turning slowly against the load it feels: it ends at its
   // tension limit, not in a stall just before it
   int pullDuty() const { return dutyFor(c.towDps, loadSeen()); }
@@ -934,7 +964,7 @@ struct Base {
     }
     // the spring is felt but SW_HOME stays closed: the contact is stuck. The launcher is drawn a little, angle unknown
     if (!isnan(feltAt) && m.cock - feltAt > c.homeLateDeg) {
-      phase = PH_COCKED; cockKnown = false; slackUnknown(); raise(F_SWITCH_DISAGREE, "spring felt but SW_HOME stays closed"); return true;
+      phase = PH_COCKED; cockKnown = false; slackUnknown(); raise(F_SWITCH_DISAGREE, "spring felt, SW_HOME still closed (or cal free)"); return true;
     }
     // gap position known: SW_HOME must open within the first-tooth window; unknown: within the whole gap
     bool late = cockKnown ? m.cock > c.homeOpenDeg + c.homeWinDeg + c.notDrawnExtraDeg
@@ -943,25 +973,31 @@ struct Base {
     return false;
   }
   // ---- the take-up: true when the line is tight, or enough of it is wound
+  float lostMm = 0;                                          // loose line that the take-ups of this cock did not wind in
   int hardN = 0, zeroN = 0; float freeBack = 1.5f, zeroSum = 0;   // freeBack: the current while the line is still loose
   float takeA() const { return fminf(fmaxf((c.takeupN - c.tensOffsetN) / kNow(), 0.2f), 1.5f); }   // (a wrong calibration cannot switch it off)
   bool takeUp() {
     // slow where the line should come tight (after a restart from the start: the collar may be in)
     float mm = segRuns() ? m.wound * mmPerWind() : 0; bool slow = !m.clutchKnown || !slackSure || mm > m.slack0 - c.windSlowMm;
-    w.want(c.reelDir, slow ? c.reelMinDuty : dutyFor(c.windDps));
+    w.want(c.reelDir, slow ? minDuty() : dutyFor(c.windDps));
     if (!segRuns()) { rawOverT = now; hardN = zeroN = 0; zeroSum = 0; return false; }
     bool in = m.clutch > 0.999f; uint32_t steadyMs = now - w.dutyT;
     // the first 60 percent are loose for sure: that current is the zero of this motor today (free_a is only a setting)
-    if (slackSure && mm < 0.6f * m.slack0) { if (steadyMs > 4 * spinMs) { zeroSum += w.ampsRaw; if (++zeroN >= 5) freeBack = fminf(fmaxf(zeroSum / zeroN, c.freeA - 1.f), c.freeA + 1.f); } rawOverT = now; }
+    if (slackSure && mm < 0.6f * m.slack0) { if (steadyMs > 4 * spinMs) { zeroSum += w.ampsRaw; if (++zeroN >= 5) freeBack = zeroOk(zeroSum / zeroN); } rawOverT = now; }
     // tight: the current of takeup_n for 30 ms with the motor at a steady speed (it is only about 0.3 A), or a clear
     // pull at any time
     else if (!(in && steadyMs > 70 && w.ampsRaw - freeBack >= takeA())) rawOverT = now;
-    if ((in || steadyMs > 2 * spinMs) && w.ampsRaw > c.takeupTripA + (steadyMs > 40 ? 0 : 2)) hardN++; else hardN = 0;
+    if ((in || steadyMs > 2 * spinMs) && w.ampsRaw - freeBack > c.takeupTripA - P_MAIN_FREE_A + (steadyMs > 40 ? 0 : 2)) hardN++; else hardN = 0;
     if (hardN >= 2 && !in) m.clutchIn(idx.deg);            // the count of the collar is behind (a missed bump): the pull says it is in
     bool tight = hardN >= 2 || now - rawOverT >= c.rawHoldMs;
     if (!tight && mm < m.slack0 + (c.windMarginDeg + c.dogExtraDeg) * mmPerWind()) return false;
-    w.halt(now, io.wiper); taut = tight; slackSure = true;
-    m.slackMm = tight ? fminf(fmaxf(m.slack0 - mm, 0), 5.f) : 0;   // tight early: the rest may still hang somewhere, the next take-up looks for it
+    w.halt(now, io.wiper); taut = tight;
+    float rest = fmaxf(m.slack0 - mm, 0); m.slackMm = tight ? fminf(rest, 5.f) : 0;   // tight early: the rest may still hang somewhere, the next take-up looks for it
+    if (tight && slackSure) lostMm += rest - m.slackMm;
+    slackSure = true;
+    // step after step ends "tight" before its loose line is in: the current reads high (something rubs), or the line is
+    // caught. Never READY so
+    if (lostMm > c.lostMaxMm) { lostMm = 0; slackUnknown(); raise(F_BAD_STATE, "line stays loose: cal free, or line caught"); return false; }
     return true;
   }
   void tickCock() {
@@ -971,13 +1007,15 @@ struct Base {
       if (!segRuns()) return;
       if (phase == PH_REST) { fromRest(); return; }
       bool full = loadDrop && m.cock > c.dropFromDeg;        // the load fell away at full draw: the count was behind. Stop here
-      float end = fminf(segCock0 + c.stepDeg, c.cockStopDeg);
-      if (!full && m.cock + coast() < end) return;
+      float end = fminf(segCock0 + c.stepDeg, cockStop());
+      // a new board does not know the shaft's speed yet, and with the cam in an unlucky place every step passes one edge
+      // only: then step 2 or 3 runs on to its second edge (at most 60 deg of shaft: the play and 24 deg of draw)
+      if (!full && (m.cock + coast() < end || (!kN && (steps == 2 || steps == 3) && edgesRun < 2 && m.slack0 < 2))) return;
       w.halt(now, io.wiper);
       // two whole steps without the spring's load (one may miss while the motor's real speed is still being learned)
       if (!isnan(feltAt) || weak()) misses = 0; else if (++misses >= (kN < 2 ? 4 : 2)) { raise(F_BAD_STATE, "no spring felt: wire, pin, gear, or set springs"); return; }
       if (full) m.setCock(c.fireStopDeg);
-      if (m.cock + coast() >= c.cockStopDeg - 0.5f * c.stepDeg) phase = PH_COCKED;
+      if (m.cock + coast() >= cockStop() - 0.5f * c.stepDeg) phase = PH_COCKED;
       if (steps >= c.maxSegments) { raise(F_BAD_STATE, "cocking made no progress"); return; }
       dirty = true; startSeg(c.reelDir);
     } else if (takeUp()) {
@@ -1011,7 +1049,7 @@ struct Base {
         if (!homeReopenT) homeReopenT = now; else if (now - homeReopenT >= 80) { raise(F_BAD_STATE, "SW_HOME opened while resetting"); return; }
       } else homeReopenT = 0;
       // after a shot the big gear turns freely: a motor that still pulls means SW_HOME closed without a shot
-      if (w.running() && now - releaseT > 100 && pullA() > c.resetLoadA) {
+      if (w.running() && now - releaseT > 100 && w.amps - inertA - freeFwd > c.resetLoadA) {
         if (!loadT) loadT = now; else if (now - loadT >= 100) { raise(F_SWITCH_DISAGREE, "SW_HOME closed but the spring still pulls"); return; }
       } else loadT = 0;
       if (!resetEnd && m.cock + coast() < c.cycleDeg - c.restEarlyDeg) { w.want(c.cockDir, dutyFor(c.resetDps)); return; }
@@ -1057,7 +1095,7 @@ struct Base {
     }
     bool in = m.clutch > 0.999f && (m.wound > c.dogExtraDeg || pullA() > c.loadOnA);   // the drum has clutched in (and its dogs have met)
     if (state == S_TOW) {                             // start slow, speed up only while the line is still slack
-      if (!in || frac > c.towSlackFrac) towDuty = in ? pullDuty() : c.reelMinDuty;
+      if (!in || frac > c.towSlackFrac) towDuty = in ? pullDuty() : minDuty();
       else {
         float k = maxN / c.towFullSpeedN; if (lineKnown && lineM < c.towFullSpeedM) k *= lineM / c.towFullSpeedM;   // a short line is stiffer
         int top = (int)(c.reelDuty * fmaxf(k, 0.35f)); if (top > reelDutyCmd) top = reelDutyCmd;
@@ -1070,7 +1108,9 @@ struct Base {
       int dd = (int)(reelDutyCmd * (1 - frac) / c.taperFrac);
       if (dd < duty) duty = dd;
     }
-    if (in && duty < pullDuty()) duty = pullDuty();
+    // never down to 0: that is a stop and a new start, and every start is blind for a moment. A line that was already over
+    // the limit when the tow began was wound on in such hiccups, 100 ms at a time, instead of ending as "holding"
+    int least = in ? pullDuty() : minDuty(); if (duty < least) duty = least;
     w.want(c.reelDir, duty);
     if (state != S_RETRIEVE && now - opT > c.reelMaxMs) { w.halt(now, io.wiper); evAborted(STATE_NAME[state], "timeout"); state = S_IDLE; stT = now; dirty = true; }
   }
@@ -1097,7 +1137,7 @@ struct Base {
     }
     if (now - pulseT < c.creepPeriodMs) return;
     if (woundM - creepAfterM > c.creepM - 0.5f * c.creepPulseM) { creepEnd("length"); return; }
-    pulseT = now; pulseM = woundM; pulseSum = 0; pulseN = 0; w.want(c.reelDir, c.reelMinDuty);
+    pulseT = now; pulseM = woundM; pulseSum = 0; pulseN = 0; w.want(c.reelDir, minDuty());
   }
   void tickJog() {
     if (jogDir == c.cockDir) {                        // forward: only as far as the first tooth

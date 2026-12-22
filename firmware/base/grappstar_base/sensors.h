@@ -85,6 +85,23 @@ struct IndexAngle {
     if (haveEdge && lastDir != 0 && (dir > 0) != (lastDir > 0)) return room(-dir);   // back over the same edge first: up to the far one
     return room(dir);
   }
+  // How wide a land really is: a printed lever on a printed bump closes a little before or after the drawing says, and in the
+  // draw that error would count in every step. Over three edges in a row at a steady speed the contact is closed for
+  // bumpDeg out of 60. That long a run happens only while line is wound in (also in "cal free")
+  int landN = 0, seenN = 0; uint32_t seenT[2] = {0, 0}; bool seenR[2] = {false, false};
+  void learnLand(bool rising, uint32_t rawT, uint32_t steadyFrom) {
+    if (seenN == 2 && seenR[1] != rising && seenR[0] == rising && (int32_t)(seenT[0] - steadyFrom) >= 0) {
+      float a = (float)(seenT[1] - seenT[0]), b = (float)(rawT - seenT[1]), wide = a + b > 200 ? 60.f * (rising ? a : b) / (a + b) : 0;
+      if (wide > 15 && wide < 33) { bumpDeg += (wide - bumpDeg) / (landN < 9 ? ++landN : 10); }
+    }
+    if (seenN == 2) { seenT[0] = seenT[1]; seenR[0] = seenR[1]; seenN = 1; }
+    seenT[seenN] = rawT; seenR[seenN++] = rising;
+  }
+  // how far from the estimate the edge of the cam lies that such a change of the contact means
+  float edgeOff(int dir, bool rising, float rawDeg) const {
+    if (!lattice) return 60;
+    float at = rawDeg - (rising == (dir > 0) ? 0 : bumpDeg) - latOff; return fabsf(at - roundf(at / 60.f) * 60.f);
+  }
   // a debounced edge of SW_INDEX. dir: the way the shaft turns; rising: the contact closed. rawDeg / rawT: the estimate
   // and the time when the raw level changed (the debounce delay is added back from the estimate since then)
   void onEdge(int dir, bool rising, float rawDeg, uint32_t rawT) {

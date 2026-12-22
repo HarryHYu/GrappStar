@@ -118,14 +118,17 @@ void tick() {
     if (S.slackAtShot > 0.0115) violation("LOOSE_LINE_AT_SHOT", std::to_string(S.slackAtShot * 1000) + " mm of loose line at the shot");
   }
   // more loose line in the carriage than about two cock steps would reach moving parts (D51.md section 4)
-  if (S.dartIn && S.maxSlack > 0.026) { violation("LOOSE_LINE", std::to_string(S.maxSlack * 1000) + " mm of loose line, base in " + STATE_NAME[prevState]); S.maxSlack = 0; }
+  // (something that starts to rub in the middle of a cock: the base stops with a fault, never READY, after at most 36 mm)
+  static bool rubbed = false; if (S.extraLoadNm > 0) rubbed = true; else if (rubbed && S.slack < 0.012) { rubbed = false; S.maxSlack = S.slack; }   // (also what is left of it afterwards)
+  if (S.dartIn && S.maxSlack > (rubbed ? 0.040 : 0.026)) { violation("LOOSE_LINE", std::to_string(S.maxSlack * 1000) + " mm of loose line, base in " + STATE_NAME[prevState]); S.maxSlack = 0; }
   // outside FIRE the forward drive never gets near the release (the cock stop is 21.7 deg before it)
   if (S.wDir == 1 && S.wDuty > 0 && prevState != S_FIRE && !S.fired && S.cockPh > S.c.releaseDeg - 4)
     violation("FORWARD_NEAR_RELEASE", "wiper driven forward " + std::to_string(S.c.releaseDeg - S.cockPh) + " deg before the release in " + STATE_NAME[prevState]);
-  static double towStartN = 0; static int lastSt = 0;
-  if ((prevState == S_TOW || prevState == S_RETRIEVE) && lastSt != prevState) towStartN = S.tension();   // a line already over the limit is not the pull's doing
-  lastSt = prevState;
-  if (getenv("TOWCHK") && (prevState == S_TOW || prevState == S_HOLD || prevState == S_RETRIEVE) && !S.dartIn && S.tension() > fmax(1.3 * B->maxN, towStartN) + 3)
+  static double towStartN = 0; static int lastSt = 0; static float lastMax = 0;
+  bool asked = ((prevState == S_TOW || prevState == S_RETRIEVE) && lastSt != prevState) || (prevState == S_HOLD && B->maxN != lastMax);   // (a tow that is over at once goes straight to HOLD)
+  if (asked) towStartN = S.tension();   // a line already over the limit is not the pull's doing (it adds about 4 N in its blind first 80 ms)
+  lastSt = prevState; lastMax = B->maxN;
+  if (getenv("TOWCHK") && (prevState == S_TOW || prevState == S_HOLD || prevState == S_RETRIEVE) && !S.dartIn && S.tension() > fmax(1.3 * B->maxN, towStartN) + 7)
     { violation("PULL_OVER_LIMIT", "true tension " + std::to_string(S.tension()) + " N, max_n " + std::to_string(B->maxN) + " in " + STATE_NAME[prevState]); S.anchorTautAt = -1; S.snagAt = -1; }
   B->tick(S.t);
   if (S.saveSeq != B->saveDoneSeq && (int32_t)(S.t - S.saveT) >= 20) B->saveDoneSeq = S.saveSeq;   // NVS write done
@@ -138,8 +141,8 @@ void tick() {
     printf("    tick t=%u %s fw cock %.1f idx %.1f last %.1f start %d dir %d edges %u | sim cockPh %.1f wiper %.1f vel %.0f sw 0x%02x wDir %d\n", (unsigned)S.t,
            STATE_NAME[B->state], B->m.cock, B->idx.deg, B->idx.last, (int)B->idx.lastStart, B->idx.lastDir, B->idx.edges, S.cockPh, S.wiperDeg, S.vel, S.contactsRaw(), S.wDir);
   else if (trace && S.wDir && S.t % 50 == 0)
-    printf("    trace t=%u %s %s fw: cock %.1f idx %.1f line %.2f | sim: cockPh %.1f wiper %.1f collar %.2f lineOut %.2f T %.1f sw 0x%02x wDir %d\n", (unsigned)S.t,
-           STATE_NAME[B->state], PHASE_NAME[B->phase], B->m.cock, B->idx.deg, B->lineM, S.cockPh, S.wiperDeg, S.clutch, S.lineOut, S.tension(), S.contactsRaw(), S.wDir);
+    printf("    trace t=%u %s %s fw: cock %.1f idx %.1f line %.2f | sim: cockPh %.1f wiper %.1f collar %.2f lineOut %.2f T %.1f sw 0x%02x wDir %d loose %.1f mm (fw %.1f)\n", (unsigned)S.t,
+           STATE_NAME[B->state], PHASE_NAME[B->phase], B->m.cock, B->idx.deg, B->lineM, S.cockPh, S.wiperDeg, S.clutch, S.lineOut, S.tension(), S.contactsRaw(), S.wDir, S.slack * 1000, B->m.slackMm);
   scanEvents();
   if (B->telDue(S.t)) { char tel[300]; B->telemetry(tel, sizeof tel); validLine(tel, "TELEMETRY", false); }
 }

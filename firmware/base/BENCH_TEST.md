@@ -1,6 +1,6 @@
 # Base station bench test
 
-Firmware `base-3.0.0`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
+Firmware `base-3.0.1`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
 checks). This page is in two parts: **Part 1** the electronics with the bare motor, before the launcher is built; **Part 2** the
 assembled base, from rubber bands to three springs. The geometry and the safety distances for Part 2 are in
 `docs/build/TEST_PLAN.md`.
@@ -54,6 +54,9 @@ shot empties it.**
 | 4 | battery in, `{"id":1,"cmd":"set","key":"require_seated","val":false}`, then `{"id":2,"cmd":"jog","dir":1,"ms":500}` | the hand crank end turns **counter-clockwise** (seen from the left). That is FORWARD | it turns clockwise: battery out, swap the two motor wires at M+ and M- |
 | 5 | `{"id":3,"cmd":"jog","dir":-1,"ms":1000}` | after about a tenth of a turn the drum turns and would wind line; the big gear stands still | the big gear turns back: its one-way bearing sits the wrong way round |
 
+Then teach it the friction and the cam: **CALIBRATION.md section 3b** (five minutes, two metres of loose line on the drum). Without that a stiff mechanism
+feels like a tight line, and the first draw may stop with "line stays loose" or "spring felt, SW_HOME still closed (or cal free)".
+
 ### B. Rubber bands instead of springs, no dart, no line
 
 Two strong rubber bands from the anchors to the carriage, just enough to pull it to the front by themselves.
@@ -61,14 +64,15 @@ Two strong rubber bands from the anchors to the carriage, just enough to pull it
 1. `{"id":1,"cmd":"set","key":"springs","val":0}`. The base then counts the angle and does not wait to feel a spring. (The setting
    stays in the board. Forget it and the draw stops with "no spring felt": harmless, `set` it, `clear`, `cock` again.)
 2. `{"id":2,"cmd":"set","key":"require_seated","val":false}` (it goes back to true at every restart).
-3. `{"id":3,"cmd":"cock"}`. About 25 small steps forward and back, 80 seconds; `step` counts. At the end `COCKED` and `READY`
+3. `{"id":3,"cmd":"cock"}`. About 24 small steps forward and back, about 80 seconds without a line; `step` counts. At the end `COCKED` and `READY`
    (`"taut":false`, there is no line).
 4. `{"id":4,"cmd":"arm"}` gives a `token`. Within 3 seconds: `{"id":5,"cmd":"fire","token":123456}` with your number (type it all but
-   the number beforehand). Up to a minute later the carriage flies to the front: `FIRED`, then `RESET`.
+   the number beforehand). After about 20 seconds, in a stiff mechanism up to two minutes, the carriage flies to the front: `FIRED`, then
+   `RESET`. Hands stay away all that time.
 5. Do it five times. Look at the gear teeth and the rack after each.
 6. Test the stop: `cock`, and in the middle `stop`. It stops; `cock` again carries on to `READY`. Then fire it empty.
 7. Test the power cut: in the middle of a `cock` pull the 20 A fuse plug AND the USB cable. Nothing may move. USB in, fuse in: `BOOT` with
-   `"phase":"COCKED"`, `"cock_known":false`. `cock` (it now only winds line), `cal seated`, `arm`, `fire`: it takes up to a minute
+   `"phase":"COCKED"`, `"cock_known":false`. `cock` (it now only winds line), `cal seated`, `arm`, `fire`: it takes up to two minutes
    and empties the launcher.
 
 ### C. One spring, then two, then three
@@ -78,7 +82,7 @@ dart is used.
 
 | Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far (dart on the line) |
 |---|---|---|---|---|
-| 1 | about 60 s, 80 s without a line | about 3.5 | up to 30 s | 2 m |
+| 1 | about 60 s, 80 s without a line | about 3.5 | about 20 s, up to two minutes | 2 m |
 | 2 | about 60 s | about 4.5 | about 11 s | 4.4 m |
 | 3 | about 60 s | about 6 | about 11 s | 6 m |
 

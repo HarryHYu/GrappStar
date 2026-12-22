@@ -1,6 +1,6 @@
 # Base station calibration
 
-Firmware `base-3.0.0`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
+Firmware `base-3.0.1`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
 motor, the rest in the assembled base. In this order, because each one uses the ones before.
 
 - Commands go into the Arduino Serial Monitor (line ending "Newline"), or on the Jetson into `python3 -m grappstar base console`
@@ -33,6 +33,24 @@ The three weights and the turns in 30 seconds from the motor test (`base/stages/
 they are in, `python3 firmware/base/tools/gen_params.py` and a new upload. The firmware then knows the real speed, strength and
 current limits, and the warning "motor not measured" is gone.
 
+## 3b. Friction and cam of the assembled base (before the first draw)
+
+Gears, bearings and the drum rub, so the motor in the finished base draws more than the bare one. The base must know how much, because
+it feels a tight line and the springs by the current above that. In the same run it learns how fast the shaft really turns and how
+wide the printed bumps really press the `SW_INDEX` lever. No springs needed. Carriage at the front, no dart.
+
+1. Two metres of line loose on the ground, nothing tied to its end, nobody near the drum. Battery in.
+2. `{"id":1,"cmd":"set","key":"line_m","val":6}` (only so that the pull limit does not end the run early).
+3. `{"id":2,"cmd":"reel","duty":1.0,"max_n":50}`. The line comes in, 9 cm a second: you have about 20 seconds. Count to three,
+   `{"id":3,"cmd":"cal","what":"free"}`, count to three again, `{"id":4,"cmd":"stop"}`. Stop before the end of the line reaches the launcher.
+4. `{"id":5,"cmd":"get","key":"free_a"}`: 1.5 to 2.5 is fine. Over 3: something rubs. Turn the hand crank and look for it before you go on.
+5. Pull the line out again (BENCH_TEST.md, end of part 2) and set `line_m` back to 0.
+
+If the reel ends by itself with `LIMIT`, it rubs a lot: look for it. Nothing found: `set free_a` 2.5 and once more from step 3.
+
+All of it counts at once and stays in the board. Do it again after every change of gears, bearings or drum, and whenever a draw stops with
+"line stays loose", "SW_INDEX edge overdue" or "spring felt, SW_HOME still closed (or cal free)" although nothing is caught.
+
 ## 4. The pull on the line (before the first tow)
 
 There is no force sensor. The base works out the pull from the motor current:
@@ -44,8 +62,7 @@ pull at the dart = k_n_per_a x (29 / radius of the line on the drum in mm) x (am
 The operator page refuses a tow until this is calibrated. You need a luggage scale, a solid post (a tree, a fence post) about 5 m in front
 of the launcher, two or three springs fitted, launcher empty with the carriage at the front.
 
-1. **Free current.** Line loose on the ground, nothing pulling: `{"id":1,"cmd":"reel","duty":1.0}`, count to two,
-   `{"id":2,"cmd":"cal","what":"free"}`, `{"id":3,"cmd":"stop"}`. `get free_a` shows about 1.5.
+1. **Free current.** Section 3b once more, now that everything has run in.
 2. Free the drum (`set require_seated false`, `{"id":4,"cmd":"jog","dir":1,"ms":800}`), pull about 5 m of line out, tie the end to the scale and
    the scale to the post. A little slack is fine. Measure from the front of the launcher to the scale, for example 4.8 m:
    `{"id":5,"cmd":"set","key":"line_m","val":4.8}`.
@@ -70,7 +87,7 @@ motor early. With one spring more, put it back to 8 first.
 
 ## 6. The draw and the shot
 
-- `COCKED` shows `cock_deg` about 411. Look at the carriage: drawn back about 23 cm, the rack still well in the big gear's teeth. The real
+- `COCKED` shows `cock_deg` about 411 (394 with one spring). Look at the carriage: drawn back about 23 cm, the rack still well in the big gear's teeth. The real
   position may be up to 70 degrees less than the count, never more. If it looks too close to letting go, lower the stop:
   `{"id":1,"cmd":"set","key":"cock_stop_deg","val":395}`.
 - `READY` should say `"taut":true` when a dart is tied on. False: the line was still loose, look at it, then `cock` once more.

@@ -37,7 +37,7 @@ struct Cfg {
 
   // ---- current trips (D8, D33, D51.md section 8): 30 ms over the trip, ignored for 50 ms after a start
   float cockTripA = P_D51_TRIPS_A_COCK;        // forward with the spring (the peak at full draw is about 6.6 A, the shear pin slips at 9.2 A)
-  float takeupTripA = P_D51_TRIPS_A_TAKE_UP;   // take-up: this current means the line is tight (not a fault)
+  float takeupTripA = P_D51_TRIPS_A_TAKE_UP;   // take-up: the line is tight (not a fault); counted from the motor's real free current, not from the params one
   float towTripA = P_D51_TRIPS_A_TOW;          // tow: on the 200 ms AVERAGE (the tension estimate is the real limit)
   float tripA = P_D51_TRIPS_A_REEL_IN;         // reel in and the run back to rest after a release
   float approachTripA = P_D51_TRIPS_A_APPROACH;   // the final approach (retrieve), the gentle wind-in
@@ -83,11 +83,13 @@ struct Cfg {
   float windMarginDeg = P_D51_COCK_STEPS_WIND_MARGIN_DEG;
   float dogExtraDeg = 19.0f;                   // ... and this much more before the length stop: the collar's dogs may have to slide on
                                                // to the next gap of the drum (up to 35 deg of drum). Normally the tight line stops it
+  float lostMaxMm = 12;                        // a cock ends in a fault when this much loose line was never wound in (normally none)
   float windSlowMm = 2.5f;                     // take-up: slow from this much before the line should come tight
   float playSoftDeg = 12.0f;                   // the spring is looked for from this far before the end of the play
   float slowZoneDeg = 70.0f;                   // slow this far before the cock stop and from there on
   // the spring felt in the motor current: a forward run counts big gear travel from there (mech.h), so the error of
   // the play does not add up over 24 steps
+  float freeUpA = 1.5f;                        // a measured zero (current without a load) at most this much over free_a. GUESS
   float loadOnA = 0.4f;                        // this much over free_a = the big gear is pulling the spring (the preload alone: about 1 A)
   float aheadDeg = 1.8f;                       // the count runs ahead of the truth by this per step (a draw ends early, never late)
   float feltLateDeg = 4.0f;                    // a load felt later than this after the play counts from here: never behind the truth
@@ -97,7 +99,8 @@ struct Cfg {
   // end of the play (the count runs ahead, a draw ends early), and the fire goes on step by step, with a take-up after
   // each, until SW_HOME says the carriage flew
   float springs = P_PHYS_SPRINGS;
-  float weakAheadDeg = 4.0f;
+  float weakAheadDeg = 2.0f;
+  float weakStopSteps = 1;                     // ... and the draw stops this many steps earlier: nothing corrects the count there
   float dropA = 1.5f, dropFrac = 0.45f;        // plateau: a load of at least dropA falls below this fraction of itself
   float dropFromDeg = 250.0f;                  // ... only looked for beyond this count while cocking
   float resetLoadA = 1.5f;                     // this much over free_a after a "release" = it was none (full draw: about 4 A)

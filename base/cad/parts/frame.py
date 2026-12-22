@@ -1180,7 +1180,14 @@ def parts(P):  # noqa: F811  (adds the moving shaft stub to the static list)
     return lst
 
 
+def loose(P):
+    """Parts held with play on purpose (the audit counts them as touching up to this gap)."""
+    return [("frame_ebay_lid", "frame_ebay", 0.35, "the lid slides in its two grooves")] if _d53(P) else []
+
+
 def allowed(P):
+    if _d53(P):
+        return []                                                # the D53 parts stand clear of each other or just touch
     a = [
         Allow("frame_wiper_shaft", "frame_wiper_motor", "shaft runs in the gearbox"),
         Allow("frame_blk_*", "frame_cheek_*", "block spigot sits in the cheek hole (clearance fit, touching faces)", max_vol=1.0),

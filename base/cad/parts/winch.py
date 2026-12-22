@@ -256,7 +256,7 @@ def pack_solid(P, r_pack=None):
 
 
 def idler_solid(P):
-    """Idler 76T m2.5 face 12 (PPA-CF): full-face rim and hub, a 6 mm spoked web (light), bore on the drive
+    """Idler 76T m2.5 face 12 (PLA is enough, D55): full-face rim and hub, a 6 mm spoked web (light), bore on the drive
     bracket's d20 post; prints web down."""
     from cad.lib import gears
     from shapely.geometry import Point, Polygon
@@ -364,6 +364,11 @@ def frame_solid(P):
     prof = Polygon([(uf, FR_W0), (uf, 30.0), (uf - 13.0, 40.5), (U_D + 12.0, wd + 13.5), (U_D, wd + 16.0), (U_D - 13.0, wd + 11.0), (u1, wd), (u1, FR_W0)])
     prof = prof.union(Point(U_D, wd).buffer(17.0, 64)).intersection(Polygon([(uf, 0), (uf, 200), (u1, 200), (u1, 0)]))
     big = prof.union(Point(U_D, wd).buffer(26.0, 64)).intersection(Polygon([(uf, 0), (uf, 200), (u1 - 8.0, 200), (u1 - 8.0, 0)]))
+    # as printed (up = -u) the round parts must rise at 45 deg: fill up to the 45 deg tangent on their upper side
+    def ramp(r, w_lo):
+        k = r * math.sqrt(2.0)
+        return Polygon([(U_D + r / math.sqrt(2.0), wd + r / math.sqrt(2.0)), (U_D + k + wd - w_lo, w_lo), (U_D, w_lo), (U_D, wd)])
+    prof, big = prof.union(ramp(17.0, 36.5)), big.union(ramp(26.0, 36.5))
     s += [_rail_poly(prof, *ch["gear"]), _rail_poly(prof, *ch["mid"]), _rail_poly(big, *ch["far"])]
     f = prim.union(s)
     Md = tf.mul(tf.T(U_D, -Y0, wd), tf.Rx(-90))                            # drum frame -> rail frame (turned to rail axes)
@@ -595,7 +600,7 @@ def parts(P):
         notes="Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support")
     add("winch_line_pack", pack_solid(P), "bought", "winch_drum", color="#f0f0f0",
         bought_ref=f"Dyneema braid 1 mm, {LINE_M:g} m (LINE)", notes="The line on the drum (drawn at the mid pack radius)")
-    add("winch_idler", idler_solid(P), "PPA-CF", "winch_idler", color="#2563eb",
+    add("winch_idler", idler_solid(P), "PLA", "winch_idler", color="#2563eb",
         notes="Big winch gear, 76 teeth, between the main gear and the winch gear")
     c = idler_cap_solid(P)
     add("winch_idler_cap", c, "PLA", place=Mi, R=I4, color="#5a5f65", infill=1.0,
@@ -720,17 +725,11 @@ def kin(P, S):
 
 def allowed(P):
     return [
-        Allow("winch_gear", "winch_shaft", "gear on the shaft's six sided end", max_vol=1.0),
-        Allow("winch_line_pack", "winch_drum", "the line wound on the core", max_vol=1.0),
         Allow("winch_line_pack", "launch_line_*", "the line leaves the pack at the drum top", max_vol=2.0),
         Allow("winch_finger_collar", "winch_collar", "soft finger drawn unbent: it presses on the collar", max_vol=420.0),
         Allow("winch_finger_drum", "winch_drum", "soft finger drawn unbent: it presses on the drum's rim", max_vol=90.0),
-        Allow("winch_finger_*", "winch_line_pack", "soft finger drawn unbent beside the rim it rides on", max_vol=20.0),
         Allow("winch_sw_index", "drum_coupler", "the nub rides on the bumps", max_vol=2.0),
-        Allow("winch_sw_index", "winch_bracket", "the lever's recess on the tower's boss", max_vol=1.0),
         Allow("winch_finger_*", "winch_frame", "soft finger tight on its peg", max_vol=20.0),
-        Allow("winch_frame", "launch_rail_rear", "bolting face on the rail's rear end", max_vol=1.0),
-        Allow("base_jetson", "frame_deck_*", "the kit in its rim on the deck", max_vol=1.0),
     ]
 
 

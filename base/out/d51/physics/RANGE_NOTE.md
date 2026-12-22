@@ -1,4 +1,4 @@
-Range, motor and strength note of the base (physics, base/physics/d51.py), state D54
+Range, motor and strength note of the base (physics, base/physics/d51.py), state D55
 
 Dart KEDGE v37, 254.8 g. Moving parts of the launcher 146 g, drum 41 g (all from the CAD).
 
@@ -21,7 +21,7 @@ Winch: line 6.4 to 9.3 cm/s at free speed. A 50 N tow needs 0.48 N m at the whit
 Tension law for the firmware: T_dart = 17.0 x (29 / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).
 A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside 2.0 m and under 50 N inside 3.6 m (two springs).
 
-Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15):
-- 50 N tow and half as much again: drum torque 2.18 N m (line 75 N, full drum). Dogs 1.76 MPa (factor 17.0), screw 0.97 MPa (30.9), shaft 2.9 MPa (10.3), 16 teeth gear 11.9 MPa (2.1), 30 teeth ring 9.3 MPa (2.7), post of the big gear 2.65 MPa (5.7).
-- the pins break: drum torque 5.42 N m (line 187 N, full drum). Dogs 4.38 MPa (factor 6.8), screw 2.43 MPa (12.3), shaft 7.23 MPa (4.1), 16 teeth gear 29.6 MPa (2.0), 30 teeth ring 23.3 MPa (2.6), post of the big gear 6.61 MPa (2.3).
+Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15, gear teeth 15, once 40):
+- 50 N tow and half as much again: drum torque 2.18 N m (line 75 N, full drum). Dogs 1.76 MPa (factor 17.0), screw 0.97 MPa (30.9), shaft 2.9 MPa (10.3), 16 teeth gear 11.9 MPa (2.1), 30 teeth ring 9.3 MPa (1.6), post of the big gear 2.65 MPa (5.7).
+- the pins break: drum torque 5.42 N m (line 187 N, full drum). Dogs 4.38 MPa (factor 6.8), screw 2.43 MPa (12.3), shaft 7.23 MPa (4.1), 16 teeth gear 29.6 MPa (2.0), 30 teeth ring 23.3 MPa (1.7), post of the big gear 6.61 MPa (2.3).
 - Launch sleeve's hex cup when the pins break: 5.2 MPa. Winch frame: its two screws pull with 133 N each at the tow, 331 N when the pins break (an M3 insert holds about 600 N or more in PLA); its walls 4.4 MPa.

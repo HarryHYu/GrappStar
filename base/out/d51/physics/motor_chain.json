@@ -60,11 +60,18 @@
    "factor": 2.5
   },
   {
-   "link": "teeth of the 44T gear (PPA-CF)",
+   "link": "teeth of the 44T gear (PLA)",
    "load": "90 N on one tooth",
    "mpa": 7.2,
-   "allowed": 25.0,
-   "factor": 3.5
+   "allowed": 15.0,
+   "factor": 2.1
+  },
+  {
+   "link": "six sided socket of the main gear (PLA)",
+   "load": "5.0 N m",
+   "mpa": 1.8,
+   "allowed": 40.0,
+   "factor": 22.1
   },
   {
    "link": "shaft d20 across the layers (PPA-CF)",
@@ -137,11 +144,11 @@
    "factor": 25.3
   },
   {
-   "link": "cover on the motor plate, 6 x M3 (PLA 3 mm)",
-   "load": "20 N each",
-   "mpa": 2.2,
+   "link": "cover on the motor plate, 3 x M3 (PLA 3 mm)",
+   "load": "30 N each",
+   "mpa": 3.4,
    "allowed": 40.0,
-   "factor": 17.8
+   "factor": 11.8
   },
   {
    "link": "stub d26 on the motor plate, bending across the layers (PLA)",
@@ -156,15 +163,22 @@
    "link": "teeth of the 16T pinion (PPA-CF)",
    "load": "192 N on one tooth",
    "mpa": 21.1,
-   "allowed": 25.0,
-   "factor": 1.2
+   "allowed": 60.0,
+   "factor": 2.8
   },
   {
-   "link": "teeth of the 44T gear (PPA-CF)",
+   "link": "teeth of the 44T gear (PLA)",
    "load": "192 N on one tooth",
    "mpa": 15.3,
-   "allowed": 25.0,
-   "factor": 1.6
+   "allowed": 40.0,
+   "factor": 2.6
+  },
+  {
+   "link": "six sided socket of the main gear (PLA)",
+   "load": "10.6 N m",
+   "mpa": 3.9,
+   "allowed": 40.0,
+   "factor": 10.4
   },
   {
    "link": "shaft d20 across the layers (PPA-CF)",
@@ -237,11 +251,11 @@
    "factor": 11.9
   },
   {
-   "link": "cover on the motor plate, 6 x M3 (PLA 3 mm)",
-   "load": "32 N each",
-   "mpa": 3.5,
+   "link": "cover on the motor plate, 3 x M3 (PLA 3 mm)",
+   "load": "54 N each",
+   "mpa": 5.9,
    "allowed": 40.0,
-   "factor": 11.3
+   "factor": 6.7
   },
   {
    "link": "stub d26 on the motor plate, bending across the layers (PLA)",

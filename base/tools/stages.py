@@ -97,6 +97,7 @@ def _P():
 BRIDGES = {      # parts with short bridges the slicer remarks on, looked at layer by layer (floating islands are checked for every part)
     "launch_carriage": "the upper edge strip spans 13 mm from bar to bar of the lattice, nothing runs on that side",
     "runner": "the same strip as on the sled",
+    "winch_frame": "flat ceilings 9 and 13 mm wide over the bearing holes, held on both sides and 0.8 above the round part: a little sag touches nothing",
 }
 
 
@@ -138,6 +139,7 @@ def _plate_rows(res, words):
 # ------------------------------------------------------------------------------------------------ stage 1: the fit coupon
 def stage1():
     from cad.parts import coupon_base as C
+    from cad.parts import hardware as HW
     P = _P()
     d = dirs("1_fit_test")
     img = lambda n: os.path.join(d, "img", n)
@@ -165,7 +167,7 @@ def stage1():
     vw = K.view(img("tests.jpg"), (140, 0, 10), 900, -62, 34, w=1500, h=820, fov=24)
     K.shots(ms, [vw])
     K.label_view(vw, [("1 and 2: plug in the holes", (260, 60), (0, 14, 45)), ("4 and 5: bearing and rings", (800, 60), (150, 0, 60)),
-                      ("7: sled in the rail", (1290, 60), (300, 0, 40))])
+                      ("8: sled in the rail", (1290, 60), (300, 0, 40))])
     bl = [
         ("p", "This small print shows how exact your printer really prints, before the big parts are made. Every joint of the base is on it, most "
               "of them in three sizes: one dot is tight, two dots is what the base uses now, three dots is loose. You only push things "
@@ -177,7 +179,7 @@ def stage1():
               "machine has PPA-CF shafts in PLA holes."),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates], 150),
         ("h", "You need as well"),
-        ("b", ["One of the two one-way bearings (the steel ring 47 mm wide, 20 mm hole).", "2 screws M3 x 8 and 2 brass inserts M3.",
+        ("b", ["One of the two one-way bearings (the steel ring 47 mm wide, 20 mm hole).", "2 screws M3 x 8 and 1 brass insert M3.",
                "A short piece of 1.75 mm filament.", "Nothing else, no glue. Do not file anything: a tight fit is a result too."]),
         ("h", "Test"),
         ("img", img("tests.jpg"), 165),
@@ -189,15 +191,18 @@ def stage1():
             "Then push the bearing into the three rings, the rib of the ring in the slot. It should go in by hand and come out again by hand.",
             "**Bearing, inside.** Push the short plug with the rib into the bearing's hole. Then hold the ring and turn the plug: one way it turns, the other way it grips. "
             "It has to grip at once and hold as hard as you can twist it by hand.",
-            "**Screws.** Melt the 2 inserts into the block (soldering iron 220 C, slowly, level with the surface). Put the strap on it, the square lug in the square hole, and "
-            "drive in 2 screws M3 x 8. The heads must disappear in the strap and the strap must sit tight. Count your M3 x 8 screws: the whole base needs about 85, the dart 5.",
+            "**Screws.** Melt the insert into the wider hole of the block (soldering iron 220 C, slowly, level with the surface). The narrow hole stays empty: there the screw cuts its "
+            "own thread in the plastic, like at most places of the base. Put the strap on, the square lug in the square hole, and drive in 2 screws M3 x 8, slowly, only until the head touches. "
+            "The heads must disappear in the strap and the strap must sit tight. Then take the screw in the plastic out and put it in again three times: it must still hold.",
+            "**Count your M3 x 8 screws.** " + f"The whole base needs {HW.totals(P)['screws']}, the dart 5. Of your 40 brass inserts the base uses {HW.totals(P)['inserts']}, the dart 7 to 9.",
             "**Rail and sled.** Push the piece with the teeth through the piece of rail, teeth down. It must fall through by its own weight.",
         ]),
         ("h", "Write down and send"),
         ("t", [["Test", "one dot", "two dots", "three dots", "best one"],
                ["1  round holes", "", "", "", ""], ["2  six sided holes", "", "", "", ""], ["3  small holes for filament", "", "", "", ""],
                ["4  bearing in the rings", "", "", "", ""], ["5  plug in the bearing", "fits / too tight / too loose", "", "", ""],
-               ["6  screws and lug", "fits / too tight / too loose", "", "", ""], ["7  sled in the rail", "falls / slides / sticks", "", "", ""],
+               ["6  square lug in the strap", "fits / too tight / too loose", "", "", ""], ["6  screw straight in plastic", "holds / slips / will not go in", "", "", ""],
+               ["8  sled in the rail", "falls / slides / sticks", "", "", ""],
                ["Number of M3 x 8 screws you have", "", "", "", ""]], [58, 44, 24, 24, 24]),
         ("p", "**Passed** when two dots is right everywhere, or when one dot also works. Then print the next stage. If another size is better, one table is changed and "
               "all parts are made again with it, so please do not print the big parts before that."),
@@ -225,7 +230,7 @@ def stage2():
     ]
     res = _build(d, plates)
     _stage2_pictures(P, parts, img)
-    words = dict(motor_shaft="the black shaft with the flat round foot", motor_puck="the loose ring between disc and shaft",
+    words = dict(motor_shaft="the shaft with the flat round foot", motor_puck="the loose ring between disc and shaft",
                  motor_pinion="the small gear", test_arm="the test arm", drill_guide="the drill guide", ring_04="thin ring 0.4 mm",
                  ring_08="thin ring 0.8 mm", motor_plate="the motor plate", check_sheet="the check sheet",
                  motor_cover="the new cover", motor_disc="the drive disc")
@@ -238,7 +243,7 @@ def stage2():
               "No springs and no launcher yet. The printed cover takes the place of the steel cover. Under it a disc sits on the white "
               "wheel and turns with it; a loose ring passes the turning on to the shaft, so nothing jams when the wheel does not sit "
               "exactly in the middle."),
-        ("img", img("explode.jpg"), 128, "All the parts in the order they go on. The numbers are used in the steps."),
+        ("img", img("explode.jpg"), 128, "All the parts in the order they go on. The numbers are used in the steps; the letters below only show where each part lies on its plate."),
         ("h", "Print"),
         ("t", _plate_rows(res, words), [43, 18, 55, 32, 26]),
     ]
@@ -250,7 +255,7 @@ def stage2():
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates[:3]], 174),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates[3:]], 116),
         ("h", "You need as well"),
-        ("b", ["6 screws M3 x 8 (4 more if the disc is screwed on as well) and 6 brass inserts M3.",
+        ("b", ["3 screws M3 x 8 (4 more if the disc is screwed on as well) and 3 brass inserts M3.",
                "The small screws that held the steel cover.",
                "A few short pieces of PLA filament (1.75 mm), cut 37 mm long.",
                "A wooden board about 40 x 20 cm (a shelf, a chopping board) and 4 wood screws 3 mm thick.",
@@ -259,7 +264,7 @@ def stage2():
         ("n", [
             "**Check sheet first.** Lay the thin sheet on the open gearbox, the word UP on top, its small notch at the long can. All screw "
             "holes must line up and the white wheel must be free inside the big hole. If not, stop and send a photo from straight above.",
-            "Melt the 6 inserts into the front face of the new cover (1), the face without the big round hollow. They sit flush with the face.",
+            "Melt the 3 inserts into the front face of the new cover (1), the face without the big round hollow. They sit flush with the face.",
             "Grease the teeth of the white wheel and the worm again.",
             "Put the drive disc (2) on the white wheel. The pin in the middle of the wheel goes into the middle hole" +
             (", the second pin of the wheel goes into the slot beside it. The disc must lie flat on the wheel." if crank else ". The disc must lie flat on the wheel."),
@@ -272,10 +277,10 @@ def stage2():
             "them: it must stay as easy as before.",
             "Pull the shaft up and push it down. It should move between 0.3 and 1.2 mm. More: take the cover off and put a thin ring on the shaft (0.4 "
             "or 0.8 mm). None at all: write that down, the cover then has to be a little thicker.",
-            "Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down with the long can pointing away to the side. 6 screws M3 x 8.",
+            "Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down with the long can pointing away to the side. 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)",
             "Screw the foot of the plate onto the board with the 4 wood screws, about in the middle of the board.",
         ]),
-        ("img", img("section.jpg"), 105, "Cut through the middle: the wheel (white) turns the disc (blue), the ring (yellow) and the shaft (dark)."),
+        ("img", img("section.jpg"), 96, "Cut through the middle: the wheel (white) turns the disc (blue), the ring (yellow) and the shaft (dark)."),
         ("box", "**Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the "
                 "wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse."),
         ("h", "Test 1: does it turn"),
@@ -283,7 +288,7 @@ def stage2():
                "The shaft turns evenly, no clicking, no scraping, and the cover does not get warm. Swap the two wires: it turns the other way.",
                "Put a piece of tape on the shaft as a flag and count the turns in 30 seconds."]),
         ("h", "Test 2: how strong is it"),
-        ("img", img("test.jpg"), 105, "The arm is level when it touches the scale."),
+        ("img", img("test.jpg"), 96, "The arm is level when it touches the scale."),
         ("n", ["Test 1 showed which way the shaft turns with which wires. Choose the wires so that the arm will turn DOWN onto the scale "
                "on the side shown in the picture (the other way it bumps into the thick pin of the plate).",
                "Slide the test arm onto the shaft and push THREE pieces of filament through the holes of its round part and the shaft.",
@@ -352,6 +357,156 @@ def _stage2_pictures(P, parts, img):
            ("b1", prim.box(30, 160, -30, 100, dz, dz + 28), "#7f98b5"), ("b2", prim.box(38, 156, -25, 92, dz + 28, zc - 26), "#b57f7f"),
            ("scale", prim.box(32, 152, -28, 72, zc - 26, zc - 4), "#e8e8e8"), ("pan", prim.box(40, 144, -10, 64, zc - 4, zc), "#c4c8cc")]
     K.shots(ms, [K.view(img("test.jpg"), (0, 0, m["zp"] - 40), 1050, 62, 18, w=1300, h=900, fov=25)])
+
+
+# ------------------------------------------------------------------------------------------------ stage 3: the winch by hand
+_ASM = {}
+
+
+def asm(P):
+    from tools.assembly import Assembly
+    if "a" not in _ASM:
+        _ASM["a"] = Assembly.load(P)
+    return _ASM["a"]
+
+
+def placed(P, names, S=None, W=None):
+    """{part: solid} as in the machine (or in the frame whose placement in the world is W, e.g. the rail's)."""
+    import fnmatch
+    a = asm(P)
+    w = a.world(S or {})
+    iv = tf.I4 if W is None else tf.inv(W)
+    return {n: prim.place(p.solid, tf.mul(iv, w[n])) for n, p in a.parts.items() if any(fnmatch.fnmatch(n, k) for k in names)}
+
+
+def stage3():
+    from cad.parts import winch as W, launch_d54 as D, hardware as HW
+    P = _P()
+    d = dirs("3_winch_by_hand")
+    img = lambda n: os.path.join(d, "img", n)
+    parts = asm(P).parts
+    it = lambda n, q=1, **kw: K.Item(n, parts[n].solid, parts[n].print_tf, q, **kw)
+    core = lambda: [it("winch_shaft", brim=True), it("winch_collar"), it("winch_drum"), it("winch_bushing")]
+    plates = [
+        K.Plate("3a_frame_and_crank", "PLA", [it("winch_frame"), K.Item("hand_crank", D.crank_solid(P), tf.I4)]),
+        K.Plate("3b_winch_try", "PLA", core()),
+        K.Plate("3c_soft_fingers", "TPU", [K.Item("soft_finger", parts["winch_finger_drum"].solid, parts["winch_finger_drum"].print_tf, 2)]),
+        K.Plate("3d_winch_final", "PPA-CF", core() + [it("winch_gear")]),
+    ]
+    res = _build(d, plates)
+    words = dict(winch_frame="the frame with three walls", hand_crank="the hand crank", winch_shaft="the shaft with the coarse screw",
+                 winch_collar="the collar with six teeth", winch_drum="the drum", winch_bushing="the round bearing plate",
+                 soft_finger="the soft rubbing fingers", winch_gear="the winch gear (for stage 5)")
+    _stage3_pictures(P, img)
+    y = W.N(P)["y"]
+    free = 360.0 * W.TRAVEL / W.LEAD
+    grams = P.D51["reel"]["peel_n"] / 9.81 * 1000.0 * W.R_FULL / 21.0      # 1 m of line on the drum: it leaves at r 21
+    bl = [
+        ("p", "The winch pulls the line in and also has to let it go in an instant when the dart flies. A collar on a coarse screw does both: turn the "
+              "shaft one way and the collar walks into the drum's six teeth and takes it along, turn it the other way and the collar walks out again "
+              "and the drum spins freely. This stage shows by hand that it works, without motor and without springs."),
+        ("img", img("explode.jpg"), 150, "All the parts in the order they go together. The numbers are used in the steps; the letters below only show where each part "
+                                        "lies on its plate."),
+        ("h", "Print"),
+        ("t", _plate_rows(res, words), [43, 18, 55, 32, 26]),
+        ("p", "Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final parts. When everything works, print 3d (the same parts in PPA-CF, dry "
+              "the filament first) and do tests 1 and 2 once more with them: these are the ones that stay in the machine."),
+        ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates], 174),
+        ("h", "You need as well"),
+        ("b", ["1 screw M3 x 8. No brass insert.",
+               "The line of the dart (braided, about 1 mm thick), 6 m or more.",
+               "A piece of board about 18 mm thick, 30 cm or longer, and 2 wood screws 3 mm thick and 20 to 30 mm long.",
+               "A kitchen scale and two small bags with rice or coins, one weighing 30 g and one 120 g.",
+               "A full 2 litre bottle, a thick glove, vaseline."]),
+        ("h", "Put it together"),
+        ("n", [
+            "Push the two soft fingers (1) onto their pegs inside the frame (2), right down to the wall. They look the same and are the same.",
+            "Push the end of the line from the groove of the drum (3) through the small hole into its big hole. Tie a thick knot (a figure of eight, twice) and pull it back "
+            "until it sits in its pocket. Nothing may stick into the big hole.",
+            "A thin film of vaseline on the screw and on the round parts of the shaft. None on the soft fingers and where they rub: they need the friction.",
+            "Hold the drum in the wide space of the frame, its six teeth towards the narrow space, and the collar (4) in the narrow space, teeth to teeth.",
+            "Push the shaft (5) in from the wide side, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse screw, "
+            "then through both walls until the six sided end sticks out on the other side.",
+            "Round bearing plate (6) over the thick end of the shaft, its small peg into the hole in the wall, 1 screw M3 x 8 straight into the plastic. Stop when the head touches.",
+            "Hand crank (7) onto the six sided end. Turn it slowly: nothing may scrape.",
+        ]),
+        ("h", "Test 1: in and out"),
+        ("p", f"Look at the crank from its side. Turn it counter-clockwise: after at most {free / 360:.2f} of a turn (about a seventh) the collar has walked into the drum and the drum turns "
+              "along. Turn it clockwise: after the same bit of turning the collar has walked out and the drum stands still. Do it 30 times, slowly and fast. "
+              "It must work every time."),
+        ("h", "Test 2: the free drum"),
+        ("p", "Collar out. Wind 1 m of line onto the drum by hand. Hold the frame up in the air, its front wall (the one with the two screw holes) pointing DOWN, so that the line "
+              "hangs straight down from the drum and touches nothing."),
+        ("t", [["Tie to the line", "Should", "If not"],
+               ["120 g", "pull the line off, slowly", "The soft fingers press too hard: write it down"],
+               ["30 g", "not move", "The drum runs too easily: write it down"]], [52, 50, 72]),
+        ("p", "Then pull half a metre off with a quick jerk and stop dead. The drum may run on a little, but no loose loops may jump off it."),
+        ("h", "Test 3: winding"),
+        ("p", "Wind 5 m of line on with the crank, holding the line lightly tight with the glove and leading it slowly from side to side. The turns stay inside the two rims."),
+        ("h", "Test 4: pulling"),
+        ("img", img("bench.jpg"), 108, "The line leaves the TOP of the drum and runs over the board."),
+        ("p", "Lay the board flat on the table and screw the frame with its front wall to the end of the board: 2 wood screws through the two holes in the front wall. The side with the crank "
+              "must be level with the side of the board and of the table, so that the crank can swing past them. Weigh the board down with books. Lead the line over the far end of the board (stick a piece of tape on "
+              "the edge) and tie it to the full 2 litre bottle on the floor. Lift it half a metre with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend. **Keep your feet away from under the bottle and never let the crank go "
+              "while the bottle hangs: it spins back.** (Later the motor holds it.)"),
+        ("h", "Send back"),
+        ("t", [["Test", "Result"], ["1  30 times in and out", "all / failed how often"], ["2  120 g pulls the line off", "yes / no"], ["2  30 g stays", "yes / no"],
+               ["2  after a jerk", "tidy / loose loops"], ["3  5 m wound on", "tidy / jumps over the rim"], ["4  2 kg up and down", "yes / what happened"],
+               ["Anything too tight or too loose", ""]], [70, 104]),
+        ("p", f"**Passed** when all lines are good. A photo of the drum with the line on it helps. (The free drum should start to turn at about {grams:.0f} g.)"),
+    ]
+    K.sheet(os.path.join(d, "3_winch_by_hand.pdf"), "Stage 3: the winch by hand", bl)
+    return res
+
+
+def _stage3_pictures(P, img):
+    from cad.parts import winch as W, launch_d54 as D
+    n = W.N(P)
+    RW = n["W"]
+    S = dict(clutch=0.0)
+    A = placed(P, ["winch_*"], S, RW)
+    col = {k: asm(P).parts[k].color for k in A}
+    w_d = n["w_d"]
+    Y0 = n["Y0"]
+    crank = prim.place(D.crank_solid(P), tf.mul(tf.T(W.U_D, W.GEAR_HUB_Y0 - 0.5 + 12.5 - Y0, w_d), tf.Rx(90), tf.Rz(-55)))
+    off = {"winch_frame": (0, 0, 0), "winch_finger_drum": (120, -10, 60), "winch_finger_collar": (120, -10, 60), "winch_collar": (0, -6, 72), "winch_drum": (0, 12, 72),
+           "winch_shaft": (0, 175, 0), "winch_bushing": (0, 62, 0)}
+    ms = [(k, A[k].translate(o), col[k]) for k, o in off.items()] + [("crank", crank.translate((0, -45, 0)), "#d97a00")]
+    vw = K.view(img("explode.jpg"), (-215, 28, 62), 1000, -128, 28, w=1500, h=950, fov=25)
+    K.shots(ms, [vw])
+    c = lambda k: [0.5 * (a + b) + o for a, b, o in zip(*prim.bbox(A[k]), off[k])]
+    K.label_view(vw, [("1  soft fingers", (1010, 60), c("winch_finger_collar")), ("2  frame", (760, 880), (-222, 0, 22)), ("3  drum", (420, 60), c("winch_drum")),
+                      ("4  collar", (740, 40), c("winch_collar")), ("5  shaft", (130, 240), c("winch_shaft")), ("6  bearing plate", (330, 700), c("winch_bushing")),
+                      ("7  hand crank", (1330, 420), (W.U_D + 60, -160, w_d - 86))])
+    # on the board, the line over it to the bottle
+    f0 = W.FR_W0
+    u0, y0 = -178.0, prim.bbox(A["winch_frame"])[0][1]
+    L = 340.0
+    rt = 0.5 * (W.R0 + W.R_MID) + 4.0
+    board = prim.box(u0, u0 + L, y0, y0 + 200.0, f0, f0 + 18.0)
+    table = prim.box(u0 - 150, u0 + L - 4, y0 - 0.0, y0 + 330.0, f0 - 26.0, f0 - 0.1)
+    yl = n["y"]["line"] - Y0
+    ue = u0 + L
+    line = prim.union([_rod((W.U_D, yl, w_d + rt), (ue + 1.0, yl, f0 + 19.0), 1.0), _rod((ue + 1.0, yl, f0 + 19.0), (ue + 2.0, yl, f0 - 85.0), 1.0)])
+    bottle = prim.cyl(42.0, 150.0, x=ue + 2.0, y=yl, z=f0 - 295.0) + prim.cyl(42.0, 40.0, x=ue + 2.0, y=yl, z=f0 - 145.01, r2=14.0) + prim.cyl(14.0, 24.0, x=ue + 2.0, y=yl, z=f0 - 105.5)
+    pack = prim.tube(rt, W.R0, W.WG - 1.0, z=0.0)
+    pack = prim.place(pack, tf.mul(tf.T(W.U_D, yl + W.WG / 2 - 0.5, w_d), tf.Rx(90)))
+    B = {k: v for k, v in placed(P, ["winch_*"], dict(clutch=1.0), RW).items() if k in off}
+    ms = [(k, v, col[k]) for k, v in B.items()] + [("crank", crank, "#d97a00"), ("board", board, "#d8b98a"), ("table", table, "#e9e6df"), ("line", line, "#d02020"),
+          ("pack", pack, "#d02020"), ("bottle", bottle, "#7fb0d8")]
+    for k in range(2):
+        ms.append((f"book{k}", prim.box(u0 + 120, u0 + 300, 16 + 4 * k, 104 + 2 * k, f0 + 18.1 + 24 * k, f0 + 42.0 + 24 * k), ("#b57f7f", "#7f98b5")[k]))
+    vw = K.view(img("bench.jpg"), (u0 + 95, y0 + 70, f0 - 55), 1650, -62, 24, w=1500, h=1000, fov=25)
+    K.shots(ms, [vw])
+
+
+def _rod(a, b, r):
+    a, b = [float(x) for x in a], [float(x) for x in b]
+    v = [q - p for p, q in zip(a, b)]
+    L = math.sqrt(sum(x * x for x in v))
+    from cad.parts import launch_d54 as D
+    import numpy as np
+    return prim.place(prim.cyl(r, L), tf.mul(tf.T(*a), D._z_to(np.array(v) / L)))
 
 
 def main(argv=None):

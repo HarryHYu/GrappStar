@@ -327,7 +327,7 @@ def coupler_hub(g, P):
 
 
 def main_gear(g, P):
-    """D53 main gear (PPA-CF, part name drum_coupler): one print, standing on the 44T gear's face, every step above it
+    """D53 main gear (PLA is enough, D55; part name drum_coupler): one print, standing on the 44T gear's face, every step above it
     carried by a 45 deg cone (no support). From the motor plate outwards: 44T m2.5 (y 2..14, driven by the motor unit's
     16T pinion), the SW_INDEX cam (y 17..22), the 30T m2.5 bus gear (y 36..48, drives the winch idler), the hex socket for
     the main shaft. It turns on the motor plate's d26 stub (bore d26.5, 25 long)."""
@@ -1103,7 +1103,7 @@ def parts(P):
                         color=COL.get(color, color), notes=notes, **kw))
 
     if g.get("d53"):
-        add("drum_coupler", main_gear(g, P), "PPA-CF", "drum_main", color="ppa", infill=1.0,
+        add("drum_coupler", main_gear(g, P), "PLA", "drum_main", color="#8f98a3", infill=1.0,
             notes="Main gear, one print on its big gear: 44T m2.5 from the motor unit, SW_INDEX cam, 30T m2.5 to the winch, hex "
                   "socket for the main shaft; turns on the motor plate's stub")
     else:
@@ -1375,6 +1375,8 @@ def kin(P, S):
 
 
 def allowed(P):
+    if getattr(P, "BUILD", "") == "D51":
+        return []
     return [
         Allow("drum_shaft", "drum_coupler", "hex spigot in the coupler socket (sliding fit)", max_vol=1.0),
         Allow("drum_rail", "drum_bracket_*", "rail pressed into the brackets"),

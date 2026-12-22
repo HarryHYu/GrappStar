@@ -51,8 +51,10 @@ def chain(P, T_main, mu=MU):
     return dict(T_main=T_main, F_mesh=F, T_pinion=Tp, R_front=R1, R_rear=R2, T_bearing=Tb, T_thrust=Tt, T_wheel=Tw + Tt)
 
 
-def stresses(P, Tp):
-    """MPa in each link at pinion torque Tp (N m), with the allowed value and the safety factor."""
+def stresses(P, Tp, once=False):
+    """MPa in each link at pinion torque Tp (N m), with the allowed value and the safety factor. once: the pins break, a single
+    event, so the gear teeth may go to the material's strength (PPA-CF 60, PLA 40) and not only to what they take for ever."""
+    import drum as DR
     import motor as MO
     from cad.lib import fits
     m = MO.cfg(P)
@@ -63,8 +65,12 @@ def stresses(P, Tp):
         rows.append(dict(link=link, load=what, mpa=round(s, 1), allowed=allow, factor=round(allow / s, 1) if s > 0 else None))
     f = MO.GEAR_Y[1] - MO.GEAR_Y[0]
     Ft = N / (MO.MOD * MO.Z1 / 2)
-    add("teeth of the 16T pinion (PPA-CF)", f"{Ft:.0f} N on one tooth", Ft / (f * MO.MOD * lewis_y(MO.Z1)), 25.0)
-    add("teeth of the 44T gear (PPA-CF)", f"{Ft:.0f} N on one tooth", Ft / (f * MO.MOD * lewis_y(MO.Z2)), 25.0)
+    add("teeth of the 16T pinion (PPA-CF)", f"{Ft:.0f} N on one tooth", Ft / (f * MO.MOD * lewis_y(MO.Z1)), 60.0 if once else 25.0)
+    add("teeth of the 44T gear (PLA)", f"{Ft:.0f} N on one tooth", Ft / (f * MO.MOD * lewis_y(MO.Z2)), 40.0 if once else 15.0)
+    g = DR.G(P)
+    Lh, side = g["rsl_journal"][1] - g["sock_s"], g["hex_af"] / math.sqrt(3.0)
+    Tm = N * MO.Z2 / MO.Z1                                                # each half face carries a triangle of pressure
+    add("six sided socket of the main gear (PLA)", f"{Tm / 1000:.1f} N m", 2.0 * Tm / (Lh * side ** 2), 40.0)
     d = MO.SHAFT_D
     J = math.pi * d ** 3 / 16 - MO.PIN_D * d * d / 6 * 1.0               # solid less one cross hole
     add("shaft d20 across the layers (PPA-CF)", f"twist {Tp:.1f} N m", N / J * 1.6, 15.0)
@@ -89,7 +95,7 @@ def stresses(P, Tp):
     Fe = N * 1.0 / (re_ * len(m["ears_m"]))
     add("ear screws under the cover (PPA-CF 3 mm)", f"{Fe:.0f} N each", Fe / (3.0 * MO.EAR_T), 60.0)
     Fb = N / (MO.BOLT_R * MO.BOLT_N) + 30.0 / 3
-    add("cover on the motor plate, 6 x M3 (PLA 3 mm)", f"{Fb:.0f} N each", Fb / (3.0 * 3.0), 40.0)
+    add(f"cover on the motor plate, {MO.BOLT_N} x M3 (PLA 3 mm)", f"{Fb:.0f} N each", Fb / (3.0 * 3.0), 40.0)
     Fst = Ft / math.cos(math.radians(20))
     add("stub d26 on the motor plate, bending across the layers (PLA)", f"{Fst:.0f} N at 8 mm", Fst * 8.0 / (math.pi * 26.0 ** 3 / 32), 15.0)
     return rows
@@ -125,10 +131,10 @@ def main(argv=None):
     Tb = out["pins"][int(M["shear_pins"])][1]
     out["break_nm"], out["break_main_nm"] = Tb, round(Tb * M["ratio"] * 0.96, 1)
     out["links_cock"] = stresses(P, chain(P, c3)["T_pinion"])
-    out["links_break"] = stresses(P, Tb)
+    out["links_break"] = stresses(P, Tb, once=True)
     print(f"links, cocking peak / {M['shear_pins']} pins breaking at {Tb} N m (main shaft {out['break_main_nm']} N m):")
     for x, y in zip(out["links_cock"], out["links_break"]):
-        print(f"  {x['link']:62s} {x['mpa']:6.1f} (x{x['factor']}) / {y['mpa']:6.1f} (x{y['factor']})  allowed {x['allowed']:g}  {y['load']}")
+        print(f"  {x['link']:62s} {x['mpa']:6.1f} (x{x['factor']}) / {y['mpa']:6.1f} (x{y['factor']})  allowed {x['allowed']:g} / {y['allowed']:g}  {y['load']}")
     os.makedirs(a.out, exist_ok=True)
     json.dump(out, open(os.path.join(a.out, "motor_chain.json"), "w"), indent=1)
     return out

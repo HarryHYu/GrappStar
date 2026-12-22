@@ -484,18 +484,8 @@ def kin(P, S):
 
 def allowed(P):
     return [
-        Allow("motor_shear_pins", "motor_pinion", "filament through the hub", max_vol=5.0),
-        Allow("motor_shear_pins", "motor_shaft", "filament through the shaft", max_vol=5.0),
         Allow("motor_disc_screws", "motor_white_wheel", "screws cut into the nylon"),
-        Allow("motor_disc_screws", "motor_disc", "screw heads on their seats", max_vol=2.0),
-        Allow("motor_white_wheel", "motor_gearbox", "the wheel in its own gearbox (drawn from photos)"),
         Allow("motor_wheel_pin", "motor_gearbox", "the wheel's pin in its own gearbox"),
-        Allow("motor_wheel_pin", "motor_white_wheel", "the wheel on its own pin", max_vol=1.0),
-        Allow("motor_cover", "motor_gearbox", "cover on the gearbox rim", max_vol=1.0),
-        Allow("motor_cover", "motor_plate", "cover's front face on the plate", max_vol=1.0),
-        Allow("motor_plate", "frame_deck*", "plate foot on the deck", max_vol=1.0),
-        Allow("motor_disc", "motor_white_wheel", "disc on the wheel's face", max_vol=1.0),
-        Allow("motor_plate", "drum_coupler", "main gear on its stub", max_vol=1.0),
     ]
 
 

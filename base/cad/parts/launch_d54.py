@@ -1066,22 +1066,12 @@ def allowed(P):
     LA = _LA()
     return [
         Allow("launch_sprag", "launch_sleeve", "the sleeve's key in the bearing's inner ring (the model has no slot there)"),
-        Allow("launch_sprag", "launch_drive_gear", "the gear's key in the bearing's outer slot", max_vol=110.0),
         Allow("launch_backstop", "launch_gear_stub", "the stub's key in the bearing's inner ring"),
-        Allow("launch_backstop", "launch_big_gear", "the gear's key in the bearing's outer slot", max_vol=110.0),
-        Allow("launch_spring_*_hook_a", "launch_pin_gate_*", "spring loop round its pin", max_vol=8.0),
-        Allow("launch_spring_*_hook_c", "launch_pin_yoke_*", "spring loop round its pin", max_vol=8.0),
         Allow("launch_spring_*", "launch_spring_*", "the drawn spring pieces telescope when the carriage runs into the bumpers"),
         Allow("launch_bumper_*", "launch_rail_front", "TPU holes tight on the pegs (0.15)", max_vol=80.0),
         Allow("launch_bumper_*", "launch_carriage_yoke", "the lobes press the bumpers (drawn at rest)"),
         Allow("launch_sw_seated", "launch_dart", "the dart's pod presses the nub", max_vol=6.0),
         Allow("launch_sw_home", "launch_carriage_yoke", "the tab presses the nub", max_vol=6.0),
-        Allow("launch_pin_*", "launch_carriage_yoke", "pin in its hole", max_vol=1.0),
-        Allow("launch_pin_*", "launch_rail_front", "pin in its hole", max_vol=1.0),
-        Allow("launch_line_p", "launch_carriage_yoke", "line through the pusher hole"),
-        Allow("launch_rail_rear", "launch_rail_front", "end to end", max_vol=1.0),
-        Allow("launch_winch_key_*", "launch_rail_rear", "square block in its pocket", max_vol=1.0),
-        Allow("launch_winch_key_*", "winch_frame", "square block in its pocket", max_vol=1.0),
     ] + LA.LN.allowed_line()
 
 
@@ -1189,8 +1179,9 @@ def crank_solid(P=None):
     from shapely.ops import unary_union
     a = unary_union([Point(0, 0).buffer(20.0, 64), LineString([(0, 0), (180.0, 0)]).buffer(9.0, 32), Point(180.0, 0).buffer(13.0, 48)])
     c = prim.extrude(_cs(a.buffer(-6.0, 16).buffer(12.0, 16).buffer(-6.0, 16)), 12.0)
+    rc = af / math.sqrt(3)
     c = c + prim.cyl(11.0, 72.0, x=180.0) + prim.cyl(11.0, 3.0, x=180.0, z=72.0 - 0.01, r2=8.0)
-    return c - _LA()._hex_prism(af, -1.0, 13.0) - prim.cyl(af / math.sqrt(3) + 0.8, 0.81, z=-0.01, r2=af / math.sqrt(3)) - prim.cyl(4.0, 90.0, x=180.0, z=3.0)
+    return c - _LA()._hex_prism(af, -1.0, 13.0) - prim.cyl(rc + 0.8, 0.81, z=-0.01, r2=rc + 0.05) - prim.cyl(4.0, 90.0, x=180.0, z=3.0)
 
 
 def dummy_dart_solid(P=None):

@@ -313,7 +313,7 @@ def plate_picture(plate, fn, w=900):
     for nm, it, s in plate.placed:
         if it.name in i:
             continue
-        i[it.name] = len(i) + 1
+        i[it.name] = chr(65 + len(i))                      # letters: the numbers belong to the build steps
         lo, hi = prim.bbox(s)
         c = ((lo[0] + hi[0]) / 2 * k, (BED - (lo[1] + hi[1]) / 2) * k)
         marks.append((str(i[it.name]), c, None))
@@ -366,7 +366,10 @@ def sheet(fn, title, blocks):
             x = [Paragraph(esc(t), li, bulletText=(f"{i + 1}." if k == "n" else "-")) for i, t in enumerate(b[1])]
         elif k == "img":
             trim(b[1])
-            x = [KeepTogether([pack.pdf_image(b[1], b[2], b[4] if len(b) > 4 else None)] + ([Paragraph(esc(b[3]), cap)] if len(b) > 3 and b[3] else [Spacer(1, 6)]))]
+            x = [pack.pdf_image(b[1], b[2], b[4] if len(b) > 4 else None)] + ([Paragraph(esc(b[3]), cap)] if len(b) > 3 and b[3] else [Spacer(1, 6)])
+            el.append(KeepTogether(hold + x))              # one flat block: nested ones start a new page too early
+            hold = []
+            continue
         elif k == "imgs":                                    # pictures side by side: (path, caption) list, total width
             n = len(b[1])
             w = b[2] / n - 2

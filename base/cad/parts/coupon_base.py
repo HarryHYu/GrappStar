@@ -87,11 +87,11 @@ def _rib(R):
 
 
 def screw_block_solid():
-    """Block with two brass insert holes and a rib like the lugs of the side plates (a square standing on its corner)."""
+    """Block with one brass insert hole (the wide one) and one 2.6 mm hole for a screw straight into the plastic, as most of
+    the base has them, and a rib like the lugs of the side plates (a square standing on its corner)."""
     b = prim.extrude(_rr(56.0, 18.0, 3.0), 11.0)
     b = b + _diamond(12.0, 5.0).translate((0, 0, 10.99))
-    for x in (-20.0, 20.0):
-        b = b - FF.m3_insert(depth=8.0).translate((x, 0, 11.0))
+    b = b - FF.m3_insert(depth=8.0).translate((-20.0, 0, 11.0)) - FF.m3_tap(7.0).translate((20.0, 0, 11.0))
     return prim.tidy(b)
 
 

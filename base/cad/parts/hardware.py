@@ -22,7 +22,7 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
 HAVE_INSERTS, DART_INSERTS, DART_COUPON_INSERTS, HAVE_INSERTS_BASE = 40, 7, 2, 30
-COUPON_INSERTS = 2                          # the fit test's screw block (they stay in it)
+COUPON_INSERTS = 1                          # the fit test's screw block (it stays in it; its two screws are used again)
 STAGE_NAMES = {1: "1 fit test", 2: "2 motor", 3: "3 winch by hand", 4: "4 launcher", 5: "5 everything together"}
 
 

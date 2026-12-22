@@ -1,4 +1,4 @@
-"""D51 build physics, state D54 (launcher of flat plates, winch drum, the real wiper motor through 2.75:1): range at the
+"""D51 build physics, state D55 (launcher of flat plates, winch drum, the real wiper motor through 2.75:1): range at the
 fixed rail angle with the free drum spinning up with the dart (drum and line inertia, the rubbing finger, the hub
 friction), the line tension in the stroke and in flight, the drum's overrun after landing, motor load for cocking and
 winding, the tension law the firmware uses, the tow's push on the carriage, the carriage's stop in the TPU bumpers, and
@@ -186,7 +186,7 @@ def strength(T_line):
     break (the most the drive can put in)."""
     out = {}
     cases = dict(tow_75n=75.0 * R_FULL, pin_slip=min(SHEAR_PIN_NM, 1.2 * STALL_MAIN) * 16.0 / 30.0)
-    allow = dict(ppa_xy=80.0, ppa_z=30.0, pla_xy=40.0, pla_z=15.0, gear_ppa=25.0)
+    allow = dict(ppa_xy=80.0, ppa_z=30.0, pla_xy=40.0, pla_z=15.0, gear_ppa=25.0, gear_pla=15.0)
     for k, Td in cases.items():
         Td_nmm = Td * 1000.0
         r_dog = 19.3
@@ -213,7 +213,8 @@ def strength(T_line):
         gears_ = {}
         for nm, z, b in (("drum_gear_16t", 16, 12.0), ("idler_76t", 76, 12.0), ("bus_30t", 30, 12.0)):
             s_ = Ft / (b * 2.5 * lewis_y(z))
-            al = allow["gear_ppa"] if k == "tow_75n" else 60.0        # once, when the pins break: the tooth's strength, not its life
+            pla = nm != "drum_gear_16t"                                # the two big gears are PLA (D55)
+            al = (allow["gear_pla"] if pla else allow["gear_ppa"]) if k == "tow_75n" else (40.0 if pla else 60.0)   # pins breaking happens once: strength, not life
             gears_[nm] = dict(lewis_mpa=round(s_, 1), sf=round(al / s_, 1))
         F_pin = 2 * Ft / math.cos(math.radians(20.0))        # worst case: both mesh forces in line on the idler pin
         pin = dict(force_n=round(F_pin, 0), bend_mpa=round(32 * F_pin * 9.0 / (math.pi * 20.0 ** 3), 2),
@@ -404,7 +405,7 @@ def main(argv=None):
                        "would be jerked to the dart's speed (line EA 3 kN over 0.35 m)")
     st = strength(75.0)
     doc = dict(
-        params="base/spec/params.py D51 (GRAPPSTAR_BUILD=D51), state D54", dart_kg=DART_KG, pitch_deg=PITCH, cad=CAD,
+        params="base/spec/params.py D51 (GRAPPSTAR_BUILD=D51), state D55", dart_kg=DART_KG, pitch_deg=PITCH, cad=CAD,
         motor=dict(measured=MOTOR["measured"], stall_nm=MOTOR["stall_nm"], gain_main=round(GAIN_MAIN, 3), stall_main_nm=round(STALL_MAIN, 2),
                    n0_main_rpm=round(N0_MAIN, 1), kt_main=round(KT, 3)),
         peel_n=round(pad_line_n(PAD_N) * GAIN_HUB, 2), pad_n=PAD_N, pads_n=pads, table=table,
@@ -420,7 +421,7 @@ def main(argv=None):
     json.dump(doc, open(os.path.join(a.out, "d51_physics.json"), "w"), indent=1)
     L = []
     A = L.append
-    A("Range, motor and strength note of the base (physics, base/physics/d51.py), state D54")
+    A("Range, motor and strength note of the base (physics, base/physics/d51.py), state D55")
     A("")
     A(f"Dart KEDGE v37, {DART_KG * 1000:.1f} g. Moving parts of the launcher {CAD['carriage_kg'] * 1000:.0f} g, drum {CAD['drum_kg'] * 1000:.0f} g (all from the CAD).")
     A("")
@@ -452,7 +453,7 @@ def main(argv=None):
     A(f"Tension law for the firmware: T_dart = {k_full:.1f} x ({R_FULL * 1000:g} / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).")
     A(f"A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside {d_cap(40.0):.1f} m and under 50 N inside {d_cap(50.0):.1f} m (two springs).")
     A("")
-    A("Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15):")
+    A("Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15, gear teeth 15, once 40):")
     for nm, c in (("50 N tow and half as much again", st["tow_75n"]), ("the pins break", st["pin_slip"])):
         A(f"- {nm}: drum torque {c['drum_torque_nm']} N m (line {c['line_n_full']:.0f} N, full drum). Dogs {c['dogs']['bend_mpa']} MPa (factor {c['dogs']['sf']}), screw "
           f"{c['screw']['flank_mpa']} MPa ({c['screw']['sf']}), shaft {c['shaft']['von_mises_mpa']} MPa ({c['shaft']['sf']}), 16 teeth gear {c['gears']['drum_gear_16t']['lewis_mpa']} MPa "

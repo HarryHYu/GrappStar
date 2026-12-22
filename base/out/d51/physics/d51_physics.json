@@ -1,5 +1,5 @@
 {
- "params": "base/spec/params.py D51 (GRAPPSTAR_BUILD=D51), state D54",
+ "params": "base/spec/params.py D51 (GRAPPSTAR_BUILD=D51), state D55",
  "dart_kg": 0.2548,
  "pitch_deg": 34.0,
  "cad": {
@@ -754,11 +754,11 @@
     },
     "idler_76t": {
      "lewis_mpa": 8.1,
-     "sf": 3.1
+     "sf": 1.8
     },
     "bus_30t": {
      "lewis_mpa": 9.3,
-     "sf": 2.7
+     "sf": 1.6
     }
    },
    "idler_pin": {
@@ -806,11 +806,11 @@
     },
     "idler_76t": {
      "lewis_mpa": 20.3,
-     "sf": 3.0
+     "sf": 2.0
     },
     "bus_30t": {
      "lewis_mpa": 23.3,
-     "sf": 2.6
+     "sf": 1.7
     }
    },
    "idler_pin": {
@@ -848,7 +848,8 @@
    "ppa_z": 30.0,
    "pla_xy": 40.0,
    "pla_z": 15.0,
-   "gear_ppa": 25.0
+   "gear_ppa": 25.0,
+   "gear_pla": 15.0
   }
  },
  "tow_push": {

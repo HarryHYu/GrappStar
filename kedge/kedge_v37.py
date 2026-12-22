@@ -80,13 +80,14 @@ FIT = dict(
     slide=0.30,    # per side, sliding parts: covers' hooks on the rail lips, trays on their ledges, tail cover, holder in its well (v36 0.15 to 0.2)
     run=0.40,      # on the diameter, pins that turn in bores: deploy couplers in the journals and the cap, leg couplers in the knuckle wall and plug
     key=0.20,      # on the diameter, D-flat drives that slide on by hand: arm head on the coupler, leg cheek on the leg coupler (flat gap half of it)
-    press=0.05,    # on the diameter, press fits that hold without glue: coupler socket on the N20 stub, leg plugs, JST headers, contacts
+    press=0.05,    # on the diameter, press fits that hold without glue: coupler socket on the N20 stub, leg plugs, contacts
     pocket=0.30,   # per side, motors in their pockets: leg N20 in the holder, deploy worm box in the cradle
     box=0.20,      # per side, the leg N20's worm box in the knuckle (the knuckle's back wall is 1.2 between it and the leg's sweep)
     stop=0.15,     # hard stops (the swept arm, grown by this)
     snap=0.45,     # how deep the TPU nose's bead sits in the spigot's groove (= the nose's stretch going on)
     wire=0.15,     # radial play each side of the drill's lock wire in its ring channel (v37 round 3: 0.15, more than the hub's 0.2 radial play on the bushing over two sides, so a side load lands on the bushing, not the wire)
     grip=0.15,     # on the diameter, TPU parts pressed into PPA-CF (the leg plugs): they hold by the TPU's squeeze and pull out with a screw
+    jst=0.20,      # round 8: over the JST-XH headers' real size: they go in by hand (the pocket carries the plug's push, the tail cover's lip its pull)
     snug=0.03,     # round 4 (review N2): the leg coupler's socket on the leg N20's stub: the D flat's gap (the round part +0.10 on the diameter); slides on, no turning play, pulls off
 )
 FIT.update(json.loads(os.environ.get("KOV_FIT", "{}")))                                  # (v37 round 2: KOV_FIT used to land in P, not in FIT)
@@ -1175,7 +1176,7 @@ def build_frame():
                        & cylx(2 * RIN - 0.3, 20, JST_BLK[0] - 5))
     body = body + tie_block()                                                              # round 3: the line's tie block
     jc = JST["jst_charge"]
-    body = body + bx(JST_BLK[0], X_TP, jc[0] - 1.2, -1.0, KZ, jc[3] + 1.25)                 # roof 1.2 over the 3-pin header (the line passes at y 0.9..2.1)
+    body = body + bx(JST_BLK[0], X_TP, jc[0] - 1.2, jc[1] + 1.2, KZ, jc[3] + 1.25)           # roof 1.2 over the 3-pin header (inside the tie block)
     body = body + (cylz(P["CAP_D"] + 2.4, -10.2 - KZ, KZ, x=CAP_X) & cylx(2 * RIN - 0.3, 20, CAP_X - 10))                  # capacitor cup (a pillar on the keel)
     # tail-end envelope (top edge r 2.5, lower edge r 6: the dart is reeled home tail first over the muzzle roller)
     body = (body - (bx(150.0, L + 5, -40, 40, -40, 40) - TAIL_ENV)) & bx(0, L + 5, -40, 40, KZ, 40)
@@ -1219,6 +1220,9 @@ def build_frame():
         rr_ = (P["LEG_PLUG_D"] - FIT["press"]) / 2 + 0.12
         body = safe_sub(body, prism_xz([(LX - rr_, LZ - 0.01), (LX + rr_, LZ - 0.01), (LX + rr_, 15.6), (LX + rr_ + 3.0, 18.6), (LX - rr_ - 3.0, 18.6), (LX - rr_, 15.6)], *ys_),
                         'plug bore past the plug: slot with chamfered edges')
+        # round 8 (review: a cap head M3 x 8 as the coupler's handle hit the lobe's rim, y 24 to 26.3): the groove runs on out through the lobe's face
+        ya, yb = sorted((s * (P["PK_Y1"] + 6.0), s * (R + 9)))
+        body = safe_sub(body, cyly(P["LEG_PLUG_D"] - 0.05, yb - ya, ya, x=LX, z=LZ), 'plug groove: out through the lobe')
         body = safe_sub(body, bx(LX - 1.75, LX + 1.75, s * (KN_YC - 0.05), s * (P["LEG_STUB"] + 0.4), KZ - 1, LZ), 'bx(LX - 1.75, LX + 1.75, s *')             # leg stub slots (closed by the carrier's tongues)
         # round 6: the Ø4 x 0.5 shoulder round the stub's root goes up through the slot too
         body = safe_sub(body, bx(LX - 2.3, LX + 2.3, s * (KN_YC - 0.05), s * (N20_RY + P["N20_SHLD"][1] + 0.3), KZ - 1, LZ), 'leg stub slot: the shoulder')
@@ -1242,7 +1246,7 @@ def build_frame():
     # cap seats on the lobes: two counterbores (the cap's bosses, shear) with the insert hole under the first
     for s in (1, -1):
         for i_, (xc, zc) in enumerate(CAP_PINS):
-            body = safe_sub(body, tear_y((5.8 if i_ == 0 else 4.4) + FIT["key"], 2.0, *[CAP_Y0 - 2.0 if s > 0 else -CAP_Y0], x=xc, z=zc), 'cap boss pocket (teardrop)')
+            body = safe_sub(body, tear_y(CAP_PIN_D[i_] + FIT["key"], 2.0, *[CAP_Y0 - 2.0 if s > 0 else -CAP_Y0], x=xc, z=zc), 'cap boss pocket (teardrop)')
         for (xc, zc) in CAP_HOLES:
             body = safe_sub(body, tear_y(P["INS_D"], P["INS_L"] + 2.0, *[CAP_Y0 - 2.0 - P["INS_L"] if s > 0 else -CAP_Y0 + 2.0], x=xc, z=zc), 'cap insert hole (teardrop)')
     for s in (1, -1):                                                                      # round 6: the lobe's front wall beside the open leg coupler groove ran up into a knife edge: down to the groove's floor, 45 deg
@@ -1251,9 +1255,13 @@ def build_frame():
     for s in (1, -1):
         body = safe_sub(body, cylx(P["INS_D"], P["INS_L"] + 1.5, X_TP - P["INS_L"] - 1.5, y=s * TP_SCREW_Y, z=TP_SCREW_Z), 'tail cover insert hole (in the tail block; 1.5 deeper: the cap screw reaches 148.8)')
     body = safe_sub(body, tie_cuts(), 'tie block: the slot round the bar, its mouth rounded r 1.5')
-    pr = FIT["press"]
-    for nm_, (y0, y1, z0, z1) in JST.items():                                              # JST headers press into pockets (no glue)
-        body = safe_sub(body, bx(JST_X[0], X_TP + 1, y0 + pr / 2, y1 - pr / 2, z0 + pr / 2, z1 - pr / 2), 'JST pocket')
+    pr = FIT["press"]; pj = FIT["jst"] / 2
+    for nm_, (y0, y1, z0, z1) in JST.items():                                              # JST headers: hand fit in their pockets (no glue), the tail cover's lip keeps them in
+        body = safe_sub(body, bx(JST_X[0] - 0.05, X_TP + 1, y0 - pj, y1 + pj, z0 - pj, z1 + pj), 'JST pocket')
+        ym_, zm_ = (y0 + y1) / 2, (z0 + z1) / 2                                             # round 8: 0.4 x 45 deg lead-in round the mouth
+        mouth = loft([Plane(origin=(X_TP - 0.4, ym_, zm_), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * Rectangle(y1 - y0 + 2 * pj, z1 - z0 + 2 * pj),
+                      Plane(origin=(X_TP + 0.1, ym_, zm_), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * Rectangle(y1 - y0 + 2 * pj + 1.0, z1 - z0 + 2 * pj + 1.0)])
+        body = safe_sub(body, mouth, 'JST pocket mouth')
         body = safe_sub(body, bx(JST_BLK[0] - 1, JST_X[0] + 0.1, y0 + 0.8, y1 - 0.8, z0 + 0.8, z1 - 0.8), 'JST pin window')
     body = safe_sub(body, cylz(P["CAP_D"] - pr, 5.0, -14.21, x=CAP_X), 'capacitor cup bore')
     # the covers' channels: the frame stays inside r 19.7 between the rails behind the nose bulkhead (below the split) and the front block
@@ -1335,7 +1343,8 @@ def build_frame():
 # stations and small features
 RING_XS = (X_C1[0] + 7, X_C1[1] - 9, X_C2[0] + 9, X_C2[1] - 7)
 CAP_HOLES = ((38.5, DZ - 1.7),)                              # one M3 x 8 per cap (it only clamps); round 6: 2.3 of wall to the leg plug's groove, 1.2 from the peg's pocket to the stop face
-CAP_PINS = ((38.5, DZ - 1.7), (34.1, DZ - 1.5))                    # bosses on the cap's inner face in pockets in the lobe: they carry the load (round 6: both inside the lobe's face)
+CAP_PINS = ((38.5, DZ - 1.7), (34.7, DZ - 3.4))                    # bosses on the cap's inner face in pockets in the lobe: they carry the load (round 6: both inside the lobe's face; round 8: the second Ø4.0 and lower, 1.2 under the leg plug's groove)
+CAP_PIN_D = (5.8, 4.0)
 LID_Y = 10.95                                                # deploy lid half width
 LID_ZB = DZ + P["N20_SH"] + 0.05                             # round 6: the lid's front half is a flat plate 0.05 over the deploy N20 (z 15.05, no hump)
 LID_Z = LID_ZB + 1.2                                         # its top (0.25 under the leg's bridge channel)
@@ -1377,8 +1386,12 @@ def flute_lips(rho=1.5):
 
 DECK_SCREW_Y = 6.5                    # cap boss / insert stations (x, z) on the lobes
 TP_SCREW_Y, TP_SCREW_Z = 14.85, 3.4                        # v37 round 3: tail cover screws into inserts in the tail blocks (v37 round 1-2: in the old tie bar's bosses)
-JST = {"jst_loop": (1.8, 6.8, -17.2, -9.8), "jst_charge": (-6.8, -1.8, -17.2, -7.3)}   # v37: both headers on their sides on the bay floor, inside the belly hooks' path (y0, y1, z0, z1); 1.2 to the hooks' channel (|y| 8.05) and 1.2 of floor over the belly cover
-JST_X = (150.25, X_TP)                                          # header body x (mating face at the tail cover)
+# round 8 (second independent review; JST's own drawing eXH.pdf): the XH headers are 5.75 THICK x 7.4 / 9.9 wide x 7.0 tall (v37 had 5.0 thick and 5.75
+# deep: they would not have gone in), a plugged-in plug's back is 9.8 over the header's base, its last 0.8 a FLANGE as big as the header.
+# Both headers stand on their narrow ends on the bay floor, the side with the two slots toward the MIDDLE, inside the belly hooks' path
+JST = {"jst_loop": (1.05, 6.8, -17.2, -9.8), "jst_charge": (-6.8, -1.05, -17.2, -7.3)}   # y0, y1, z0, z1; 1.2 to the hooks' channel (|y| 8.05), 2.1 between the two, 1.2 of floor over the belly cover
+JST_X = (150.0, X_TP + 1.0)                                     # header body x: 6.0 deep in the frame, its last 1.0 stands in the tail cover's opening: the plug's back is at x 159.8, 0.2 inside the pusher face
+JST_PIN_Y = 6.8 - 2.35                                          # the pins' |y| (2.35 from the side without slots), 2.5 apart in z from 2.45 over the narrow end
 # v37 round 4 LINE TIE (Harry, 21 Dec: "why do we need a screw for the rope... printing ppacf is much stronger"; "design it elegantly,
 # like a tapered smooth way so the force doesn't go into a sharp corner"; round 4 review N1: round 3's vertical U had 1.4 over the bar
 # under deck 1, so nothing could be threaded round it). The line runs round a HORIZONTAL U-shaped tunnel in a TIE BLOCK on the frame's
@@ -1497,7 +1510,7 @@ def hole_round(x_face, d, y, z, rh, rho, n=16):
 def build_tail_plate():
     """v37 TAIL COVER (PPA-CF): the flat launcher pusher face, a plain cover on the frame's tail; two M3 x 8 cap screws into inserts
     in the tail blocks (round 3). It carries no tow (the line passes through its window to the frame's tie bar); it closes the
-    cover slides, holds the JST headers in (a 0.5 lip over their top rims) and keeps deck 1 by its tongues (deck 2's tongues pass through)"""
+    cover slides, holds the JST headers in (a 0.5 lip over their top rims; round 8: one stepped opening for both plugs) and keeps deck 1 by its tongues (deck 2's tongues pass through)"""
     tp = env42(X_TP, L + 0.1) & TAIL_ENV & bx(X_TP, L + 1, -30, 30, KZ - 1.5, 30)
     def face_chamfer(yc, zc, w, h, rr, d=0.5):
         pl_ = Plane(origin=(L + 0.01, yc, zc), x_dir=(0, 1, 0), z_dir=(-1, 0, 0))
@@ -1520,11 +1533,16 @@ def build_tail_plate():
         tp = tp - cylx(6.2, 3.2, L - 3.1, y=s * TP_SCREW_Y, z=TP_SCREW_Z)                     # round 3: a cap head 0.1 under the face (proud, it met base's seat
         tp = tp - Solid.make_cone(P["SCREW_CLR"] / 2 + 0.5, P["SCREW_CLR"] / 2 - 0.01, 0.51, Plane(origin=(L - 3.1 + 0.01, s * TP_SCREW_Y, TP_SCREW_Z), z_dir=(-1, 0, 0)))   # switch rod and yoke); the 0.9 floor is clamped flat on the tail block and the insert (compression only); 0.5 x 45 deg at the hole: a countersunk head seats too
         tp = tp - Solid.make_cone(3.1 + 0.5, 3.1 - 0.01, 0.51, Plane(origin=(L + 0.01, s * TP_SCREW_Y, TP_SCREW_Z), z_dir=(-1, 0, 0)))   # 0.5 x 45 deg
-    for nm_, (y0, y1, z0, z1) in JST.items():                                             # openings for the plugs (recessed headers); round 3
-        zt_ = z1 - 0.5                                                                    # (review S8): a 0.5 lip over the header's top rim holds
-        tp = tp - (Pos(X_TP - 1, (y0 + y1) / 2, (z0 - 0.2 + zt_) / 2) * extrude(Plane.YZ * RectangleRounded(abs(y1 - y0) + 0.4, zt_ - z0 + 0.2, 0.6), amount=10))   # it in (latch side down)
-        tp = tp - bx(X_TP - 1, L + 1, y0 - 0.2, y1 + 0.2, KZ - 5, (z0 + z1) / 2)           # v37: open at the bottom (the opening's floor ran out
-                                                                                            # into the r 6 roll as a 0.4 knife edge)
+    # round 8: ONE opening for both plugs (no web between them to snap), open at the bottom, its top edge a step (2-pin side lower). The
+    # headers stand 1.0 into it (0.25 round them). The LIP over each header's top rim: 0.5 past its edge, 45 deg on both sides (prints without
+    # support, inner face down), its tip at x 157.55 to 158.1, so the plug's flange (x 159.0 to 159.8, as wide as the header) goes home behind it
+    xe_ = JST_X[1] + 0.05
+    for nm_, (y0, y1, z0, z1) in JST.items():
+        ya_, yb_ = (0.0, y1 + 0.25) if y1 > 0 else (y0 - 0.25, 0.0)
+        tp = tp - prism_xz([(X_TP - 1.0, z1 + 0.25), (xe_ - 0.25, z1 + 0.25), (xe_ + 0.5, z1 - 0.5), (X_TP + 2.1, z1 - 0.5), (X_TP + 3.0, z1 + 0.4), (L + 1.0, z1 + 0.4),
+                            (L + 1.0, KZ - 6.0), (X_TP - 1.0, KZ - 6.0)], ya_, yb_)
+    for s_ in (1, -1):                                                                     # round 8: the two points beside the opening's foot cut blunt (45 deg, from 2 up)
+        tp = tp - prism_yz([(s_ * 6.9, -17.75), (s_ * 10.9, -21.75), (s_ * 6.9, -21.75)], X_TP - 1.0, L + 1.0)
     for (yc, zc, w, h, rr) in [(0.0, ZU, 9.6, 3.9, 1.2)]:                                  # v37: the USB window only (the JST openings run into the r 6 roll)
         fc = face_chamfer(yc, zc, w, h, rr)
         if fc is not None: tp = tp - fc
@@ -1669,7 +1687,7 @@ def build_cap(s):
     ed = [e for e in c.edges() if all(abs(e.position_at(t).Y - s * CAP_Y1) < 1e-3 for t in (0.0, 0.5, 1.0))]
     c = safe_chamfer(c, ed, 0.8, "cap bed face")                                               # the outer face prints on the bed: chamfer 0.8
     for i_, (xc, zc) in enumerate(CAP_PINS):
-        c = c + cyly(5.8 if i_ == 0 else 4.4, 1.8, *[CAP_Y0 - 1.8 if s > 0 else -CAP_Y0], x=xc, z=zc)
+        c = c + cyly(CAP_PIN_D[i_], 1.8, *[CAP_Y0 - 1.8 if s > 0 else -CAP_Y0], x=xc, z=zc)
     for (xc, zc) in CAP_HOLES:
         c = c - cyly(P["SCREW_CLR"], 10, -5 + s * CAP_Y0, x=xc, z=zc)
         # round 3 (review M1 + Harry's no-buying rule): a seat for EITHER head: a Ø6.2 counterbore 1.25 deep with 0.5 x 45 deg at the hole
@@ -1678,6 +1696,8 @@ def build_cap(s):
         c = c - Solid.make_cone(P["SCREW_CLR"] / 2 + 0.5, P["SCREW_CLR"] / 2 - 0.01, 0.51, Plane(origin=(xc, s * (CAP_Y1 - 1.25 + 0.005), zc), z_dir=(0, -s, 0)))
         c = c - Solid.make_cone(3.1 + 0.5, 3.1 - 0.01, 0.51, Plane(origin=(xc, s * (CAP_Y1 + 0.01), zc), z_dir=(0, -s, 0)))   # rim 0.5 x 45 deg
     c = c - cyly(P["CPL_END_D"] + FIT["run"], CPL_OUT - CAP_Y0 + 0.2, *[CAP_Y0 - 0.01 if s > 0 else -CPL_OUT - 0.19], x=DX, z=DZ)   # blind bore on the coupler's Ø8 end
+    rh_ = (P["LEG_PLUG_D"] - 0.05) / 2; yh_ = sorted((s * (CAP_Y0 - 1.0), s * (CAP_Y0 + 0.8)))                             # round 8: 0.8 deep, open at the top: the head of the leg coupler's
+    c = safe_sub(c, cyly(2 * rh_, 1.8, yh_[0], x=LX, z=LZ) + bx(LX - rh_, LX + rh_, *yh_, LZ, LZ + 12), "cap: groove for the handle screw's head")   # handle screw passes here on its way in and out
     return c
 
 # ================================================================== LEG N20 CARRIER (PPA-CF): holds the leg N20 from below, tongues close the stub slots
@@ -1724,7 +1744,7 @@ def build_deck():
     d1 = d1 - bx(D1_NOTCH[0], X_TP + 5, -30, -D1_NOTCH[1], -5, 5)                             # round 7: the right tail corner (wires 47, 48)
     for s in (1, -1):
         d1 = d1 - deck_window(DECK_WIN, s, -5, 5)                                         # wire windows (round 5: none under a board)
-    return d1
+    return safe_sub(d1, board_marks(("vtx", "ina219", "bno085"), DECK1), "deck 1 board marks")
 
 def build_cell_pad(s, xm):
     """v37 TPU cell clamp (one per cell, Harry: batteries must not rattle): a base 1.0 thick under deck 1 beside the rail, between two
@@ -1757,7 +1777,23 @@ def build_deck2():
     for w in (DECK_WIN, DECK2_WIN2):
         for s in (1, -1):
             d2 = d2 - deck_window(w, s, 5, 15)                                                # wire windows (inside the ledges; round 5: 2.4 wide)
-    return d2
+    return safe_sub(d2, board_marks(("mp1584", "drv8833_1", "drv8833_2", "xiao"), DECK2), "deck 2 board marks")
+
+MARK_D, MARK_W, MARK_L = 0.3, 0.5, 3.0
+def board_marks(names, z):
+    """round 8: a corner of a square, 0.3 deep and 0.5 wide, outside each corner of each board: lay the board between its four marks
+    (its place across the deck matters to 0.25: the covers' hooks and the other deck pass close to it)"""
+    out = None
+    for nm in names:
+        lx, ly, _ = BOARD[nm]; x, y, _z = LAY[nm]
+        if nm == "xiao": lx = 21.45
+        for cx, sx in ((x, -1), (x + lx, 1)):
+            for cy, sy in ((y - ly / 2, -1), (y + ly / 2, 1)):
+                xa, xb = sorted((cx - sx * MARK_L, cx + sx * MARK_W)); ya, yb = sorted((cy, cy + sy * MARK_W))
+                xc, xd = sorted((cx, cx + sx * MARK_W)); yc, yd = sorted((cy - sy * MARK_L, cy + sy * MARK_W))
+                m = bx(xa, xb, ya, yb, z - MARK_D, z + 1) + bx(xc, xd, yc, yd, z - MARK_D, z + 1)
+                out = m if out is None else out + m
+    return out
 
 print("tail plate, covers, nose, caps, carrier, deck ...", flush=True)
 tplate = build_tail_plate()
@@ -1871,6 +1907,9 @@ def taper_auger(lefthand):
         jam = revolve([(0.0, X_JB[0] - 0.5), (P["JAM_BORE"] / 2, X_JB[0] - 0.5), (P["JAM_BORE"] / 2, X_JB[1]), (P["D_SPINE_BORE"] / 2 - 0.01, X_JB[1] + P["JAM_BORE"] / 2 - P["D_SPINE_BORE"] / 2 + 0.01),
                        (0.0, X_JB[1] + P["JAM_BORE"] / 2 - P["D_SPINE_BORE"] / 2 + 0.01)], 48)   # the jam insert's round bore, 45 deg cone into the spine bore
         au = au - jam
+    for k_ in range(1 if lefthand else 2):                   # round 8: ONE dimple = LEFT, TWO = RIGHT (as the nut gauges' notches); Ø3 x 0.45 in the hub's outside
+        rs_ = (1.5 ** 2 + 0.45 ** 2) / 0.9
+        au = au - m3.Manifold.sphere(rs_, 48).translate([0.0, HUB_D / 2 + rs_ - 0.45, S0 + 12.0 + 5.0 * k_])
     assert str(au.status()).endswith("NoError"), au.status()
     m = tm_of(au); m.apply_transform(Z2X); return m
 
@@ -2023,8 +2062,8 @@ def coupler(s):
     lo, hi = sorted((s * ya, s * CPL_OUT))
     c = c - bx(-5, 5, lo - 1, hi + 1, P["CPL_D"] / 2 - 0.6, 5)                   # the D flat runs through: the Ø8 end passes the head's D bore
     # round 6: the pivot is 1.5 higher, the lid's underside 4.05 over it: between the worm box and the rail the coupler is r 3.9 (as its D
-    # flat) over the arc that faces up anywhere in the swing; it clears the lid by 0.15 (2.4 of wall left over the Ø3 stub)
-    sec = [(0.0, 0.0)] + [(12.0 * math.sin(math.radians(a)), 12.0 * math.cos(math.radians(a))) for a in np.linspace(5.0, -P["DEPLOY_DEG"] - 32.0, 24)]
+    # flat) over the arc that faces up anywhere in the swing; it clears the lid by 0.15 (2.4 of wall left over the Ø3 stub). Round 8: the same on both sides of the flat, so LEFT and RIGHT are ONE part (swapped, the old ones would have jammed under the lid)
+    sec = [(0.0, 0.0)] + [(12.0 * math.sin(math.radians(a)), 12.0 * math.cos(math.radians(a))) for a in np.linspace(P["DEPLOY_DEG"] + 32.0, -P["DEPLOY_DEG"] - 32.0, 48)]
     c = c - ((cyly(12.0, 6.0, s * 5.0 if s > 0 else -11.0) - cyly(2 * 3.9, 8.0, 4.0 if s > 0 else -12.0)) & prism_xz(sec, -12.0, 12.0))
     yi = s * CPL_YA; dep = P["STUB_TRIM"] - abs(yi) + 0.5
     c = c - D_bore(P["SHAFT_D"] - FIT["press"], dep, yi if s > 0 else yi - dep, flat=1.03 - FIT["press"] / 2)
@@ -2076,10 +2115,20 @@ spr = cylx(9.0, 3.0, X_C1[0] - 3.6 + 0.3, z=cz)
 hw("contacts_front_spring", spr, "#c0c0c0", "battery spring (B-) on the front contact bulkhead: its Ø9 plate drops into the bulkhead's U rim (no glue)")
 hw("contacts_mid_strip", cylx(9.0, 0.3, X_MID[0], z=cz) + bx(X_MID[0], X_MID[1], -1.5, 1.5, cz + 4.3, cz + 8.8), "#c0c0c0", "BM tap strip between the cells (clamped between them; its tab 0.4 under the cell tops)")
 hw("contacts_rear_plate", cylx(9.0, 0.8, X_C2[1] + 0.1, z=cz), "#c0c0c0", "rigid contact plate (B+) on the rear bulkhead: drops into the bulkhead's U rim (no glue)")
-for nm, txt in (("jst_loop", "JST-XH 2-pin power loop socket (shorting plug = ON), recessed behind the tail cover's opening (the plug sits 0.5 below the pusher face)"),
-                ("jst_charge", "JST-XH 3-pin charge socket, recessed behind the tail cover's opening (bench only)")):
-    y0, y1, z0, z1 = JST[nm]
-    hw(nm, bx(JST_X[0], X_TP - 0.2, y0, y1, z0, z1), "#f5f5f5", txt)
+for nm, txt in (("jst_loop", "JST-XH 2-pin power loop socket (shorting plug = ON): 5.75 x 7.4 x 7.0, its pins forward; the side with the two slots toward the middle"),
+                ("jst_charge", "JST-XH 3-pin charge socket (bench only): 5.75 x 9.9 x 7.0, its pins forward; the side with the two slots toward the middle")):
+    y0, y1, z0, z1 = JST[nm]; yp_ = math.copysign(JST_PIN_Y, y0 + y1)
+    b_ = bx(JST_X[0], JST_X[1], y0, y1, z0, z1)
+    for i_ in range(2 if nm == "jst_loop" else 3):
+        b_ = b_ + bx(JST_X[0] - 3.4, JST_X[0] + 0.01, yp_ - 0.32, yp_ + 0.32, z0 + 2.45 + 2.5 * i_ - 0.32, z0 + 2.45 + 2.5 * i_ + 0.32)
+    hw(nm, b_, "#f5f5f5", txt)
+# round 8: the shorting plug as it sits for a shot: body, flange (back at x 159.8) and its loop of wire (Ø1.5, 6 behind the tail face)
+y0, y1, z0, z1 = JST["jst_loop"]; xm_ = JST_X[1]
+plg = bx(xm_ + 0.01, xm_ + 2.8, y0 + 0.02, y0 + 5.1, z0 + 0.85, z1 - 0.85) + bx(xm_ + 2.0, xm_ + 2.8, y0 + 0.9, y1 - 0.02, z0 + 0.05, z1 - 0.05)
+for i_ in range(2):
+    plg = plg + cylx(1.5, 4.2, xm_ + 2.79, y=JST_PIN_Y, z=z0 + 2.45 + 2.5 * i_)
+plg = plg + bx(xm_ + 5.6, xm_ + 7.0 + 1.0, JST_PIN_Y - 0.75, JST_PIN_Y + 0.75, z0 + 2.45 - 0.75, z0 + 4.95 + 0.75)
+hw("jst_plug", plg, "#e9e4d4", "the ON switch: a JST-XH 2-pin plug with its two contacts joined by a short loop of wire (keep the loop under 6 behind the tail face; pull it out by the loop)", mass_g=0.4)
 hw("antenna", cylx(3.0, 22, 102.0, y=-7.95, z=10.8), "#222222", "VTX u.FL 5.8 GHz antenna under the PETG top cover (keep it out of the carbon frame's shadow; optional for the MVP)")
 hw("xiao_antenna", bx(134.0, 154.0, 9.0, 9.3, 9.4, 13.0), "#c8a000", "XIAO 2.4 GHz FPC antenna standing on deck 2 beside the XIAO, under the PETG top cover (v37: the cover slides past it)")
 hw("capacitor", cylz(P["CAP_D"], P["CAP_L"], -14.0, x=CAP_X, y=0.0), "#334488",

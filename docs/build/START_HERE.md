@@ -19,13 +19,22 @@ Everything at 0.2 mm layers and 100 % infill. While one prints, do something fro
 Then the dart itself in PLA: `plate_T` (6 h 40), `plate_U` (2 h 30), and `plate_D` in TPU (40 min). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
 fit test, print them straight away.** If not, send your answers first: the files are then made again to fit your printer.
 
+**Printed plate 0 before 23 December?** Then print `plate_0c_PLA_socket_test.3mf` too (one tiny block, a few minutes): the holes for the white plug sockets were too small on the first plate 0.
+
+**Settings for the big dart plates.** `plate_T`: tree supports, *on build plate only*, and an 8 mm brim on the frame and on both covers. `plate_U`: tree supports, on build plate only, and a
+5 mm brim on the drills and on the leg. (In Bambu Studio: click the part, Others, Brim type "Outer brim only".)
+
+**Taking the supports off.** Pull sideways, in small pieces, never lever against a thin wall. The frame has supports inside too: along the whole long bay under the two long lips, in the front
+well and in the motor's pocket. Scrape the undersides of the two lips smooth with a small flat screwdriver, until a tray slides under them by hand. On the drill arms clean the underside of the
+tube and the groove round it (the paperclip runs there). Trim the brim of both covers flush with a sharp knife.
+
 ## 2. Do these, in this order
 
 1. **Dart fit test**, sheet `KEDGE_v37_fit_test_sheet.pdf`. Start with letter L: does the right-angle motor (its two metal tabs cut and folded first) drop into the blue tower and hang on its shaft? Fill in the table on its last page.
 2. **Wiper motor photos**, sheet `0_measuring_card.pdf`. Two parts of the motor drive (2c, 2d) wait for them.
 3. **Springs**, safety glasses on: count them. Measure one from hook to hook, then hang 1, 2 and 3 kg of water bottles on it and measure each time.
 4. **Garden test**: one drill motor with its printed drill in your hand, as in `kedge/DART_PULLTEST.md` test 1a (the nut and the insert that hold the drill
-   on: run sheet step 4.19, with tools 1 to 3 from the fit test plate).
+   on: run sheet step 4.14, with tools 1 to 3 from the fit test plate).
 5. **Base fit test**, sheet `1_fit_test.pdf`.
 6. **Count your M3 x 8 screws.** The base needs 40 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. Inserts: 23 for the base (16 if you pull 7 out
    of the PLA test parts again), 7 for the dart, 6 for its fit test: that fits your 40. **Hold one insert to a ruler:** how wide, how long?
@@ -65,7 +74,7 @@ I guessed these because nobody has measured them. If one is wrong, only the part
 | The drill tip bites in your soil at 150 g | worked out by hand | only the two drills | garden test |
 | Size of the dart's small battery board | 40.8 x 8 x 2.1 mm, from the shop's page | its pocket in the frame | hold a ruler to it |
 | Size of the brass inserts | 4 mm wide, 5 mm long | all insert holes (one number each) | hold one to a ruler |
-| Where the thread stops on the drill motors | within 2.5 mm of the box | the nut's place | run sheet step 4.19 |
+| Where the thread stops on the drill motors | within 2.5 mm of the box | the nut's place | run sheet step 4.14 |
 | Plus and minus on the small 5 V board | drawn the usual way | nothing to print: follow the labels on the board | read them |
 | Free place on the rover | 24 x 28 cm, flat | the base's bottom plate | tape measure |
 

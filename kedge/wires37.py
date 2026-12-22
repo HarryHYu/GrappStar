@@ -6,7 +6,7 @@ cells (|y| 9.4..11.1, z -9..-2, through both bulkheads' wire windows) for the po
 corridor along cell 1); the drill leads out of the two rail lead slots at x 60.45..61.45, z 13.5..15.9 (round 6); the capacitor's two wires come up behind both decks at the tail (round 7). Length rule as v29 / v35: Manhattan
 length x 1.15 + 30 mm, rounded up to 5 mm.
 v36 change: the CAPACITOR moves to the XIAO side of the Schottky (between the diode's cathode / the XIAO 5V pad and XIAO GND), wires 47-48.
-v37 changes: the JST headers sit in press pockets on the bay floor (x 150.25.., below the line's tie block), the capacitor in a cup at
+v37 changes: the JST headers sit in pockets on the bay floor (x 150.., below the line's tie block), the capacitor in a cup at
 x 143.5; the BMS 3.4 mm aft; the leg N20 leads leave the back of the holder's slot and the deploy N20 leads go forward under its
 cradle's front wall, both up the lead passage behind the holder (|y| < 1.5) and across into the right channel (|y| 9.0..11.15,
 above the belly hooks: in v36 these leads crossed the belly cover's hook path). Round 3: the drill leads run forward on deck 2, back
@@ -36,7 +36,7 @@ def _row(x0, n, y, z, step=2.54): return [(x0 + step * i, y, z) for i in range(n
 PAD = dict(
     spr=(60.3, 5.4, -9.0), plate=(139.6, 0.0, -9.0), mid=(99.35, 8.6, -2.6),
     bms_bm=(108.2, 10.6, -6.5), bms_b_=(65.4, 10.6, -6.0), bms_bp=(108.2, 10.6, -4.0), bms_pp=(108.2, 10.6, -1.5), bms_p_=(65.4, 10.6, -2.5),
-    chg1=(149.0, -4.3, -14.75), chg2=(149.0, -4.3, -12.25), chg3=(149.0, -4.3, -9.75), loop1=(149.0, 4.3, -14.75), loop2=(149.0, 4.3, -12.25),
+    chg1=(148.6, -4.45, -14.75), chg2=(148.6, -4.45, -12.25), chg3=(148.6, -4.45, -9.75), loop1=(148.6, 4.45, -14.75), loop2=(148.6, 4.45, -12.25),
     mp_inp=(60.6, -6.1, 10.6), mp_inm=(60.6, 7.1, 10.6), mp_outp=(81.1, -6.1, 10.6), mp_outm=(81.1, 7.1, 10.6),
     ina_vinp=(108.8, 8.9, 3.6), ina_vinm=(111.34, 8.9, 3.6), ina_sda=(113.88, 8.9, 3.6), ina_scl=(116.42, 8.9, 3.6), ina_gnd=(118.96, 8.9, 3.6), ina_vcc=(121.5, 8.9, 3.6),
     bno_sda=(137.8, 10.0, 3.6), bno_scl=(140.3, 10.0, 3.6), bno_gnd=(142.9, 10.0, 3.6), bno_vin=(147.9, 10.0, 3.6),
@@ -114,11 +114,11 @@ w("DRV#1 AOUT1", "Deploy N20 + (red)", "red", "28 AWG", ["drv1"] + LOG_F + ["cha
 w("DRV#1 AOUT2", "Deploy N20 - (black)", "black", "28 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "pass_dn", "deploy_tabs"], "")
 w("DRV#1 BOUT1", "Leg N20 + (red)", "red", "28 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack). On deck 2: cross to the LEFT in front of the deck, back along the MP1584's left edge, across between the two boards to DRV#1 (six wires do not fit on the right)", extra=40)
 w("DRV#1 BOUT2", "Leg N20 - (black)", "black", "28 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "", extra=40)
-pod = 5                                     # round 3: the service loop is in the route (run_ -> loopa_ -> loopb_); 5 mm of slack outside
-w("DRV#2 AOUT1", "Drill motor RIGHT + (red)", "red", "26 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire)", extra=pod)
-w("DRV#2 AOUT2", "Drill motor RIGHT - (black)", "black", "26 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "", extra=pod)
-w("DRV#2 AOUT1 (same pad as the RIGHT red)", "Drill motor LEFT - (black)  SWAPPED", "black", "26 AWG", ["drv2", "run_L", "loopa_L", "loopb_L", "slot_L", "armx_L", "term_L"], "reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)", extra=pod)
-w("DRV#2 AOUT2 (same pad as the RIGHT black)", "Drill motor LEFT + (red)  SWAPPED", "red", "26 AWG", ["drv2", "run_L", "loopa_L", "loopb_L", "slot_L", "armx_L", "term_L"], "", extra=pod)
+pod = 30                                    # round 3: the service loop is in the route (run_ -> loopa_ -> loopb_); round 8: soldered to the motor first, to DRV#2 LAST (30 to hold and cut)
+w("DRV#2 AOUT1", "Drill motor RIGHT + (red)", "red", "28 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire)", extra=pod)
+w("DRV#2 AOUT2", "Drill motor RIGHT - (black)", "black", "28 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "", extra=pod)
+w("DRV#2 AOUT1 (same pad as the RIGHT red)", "Drill motor LEFT - (black)  SWAPPED", "black", "28 AWG", ["drv2", "run_L", "loopa_L", "loopb_L", "slot_L", "armx_L", "term_L"], "reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)", extra=pod)
+w("DRV#2 AOUT2 (same pad as the RIGHT black)", "Drill motor LEFT + (red)  SWAPPED", "red", "28 AWG", ["drv2", "run_L", "loopa_L", "loopb_L", "slot_L", "armx_L", "term_L"], "", extra=pod)
 w("Capacitor + (long leg, 470 to 1000 uF)", "XIAO 5V (the Schottky's cathode side)", "orange", "28 AWG", ["cap", "tail_ch", "tail_up", "xiao_5v"], "solder it to the leg BEFORE the capacitor goes into its cup; out to the RIGHT past the rope block, hanging out of the tail; after the decks are in, up behind them to the XIAO. On the XIAO side of the Schottky: it holds the XIAO up through a cell-contact bounce")
 w("Capacitor - (striped leg)", "XIAO GND", "black", "28 AWG", ["cap", "tail_ch", "tail_up", "xiao_5v"], "as 47")
 assert len(W) == 48, len(W)

@@ -133,7 +133,7 @@ def rope_checks(out):
     tail = np.vstack([_dense(leg[-2:]) for leg in rope_paths(P)])
     worst = {}
     for n, m in fold.items():
-        if n == "jst_loop_plug":
+        if n in ("jst_loop_plug", "jst_plug"):
             continue
         lo, hi = m.bounds
         q = np.vstack([pts, tail]); sel = ((q > lo - 3) & (q < hi + 3)).all(1)
@@ -164,7 +164,7 @@ def rope_checks(out):
         q = _dense([np.array(RP["eye_deployed"], float) * [1, sg, 1], b])          # straight from the eye (as towed), other parts
         q2 = _dense([np.array(RP["leg_start_deployed"], float) * [1, sg, 1], b])   # from the bowline: the own arm (wrap contact allowed)
         for n, m in dep.items():
-            if n == "jst_loop_plug":
+            if n in ("jst_loop_plug", "jst_plug"):
                 continue
             mine = n in kids.get(pod, [])
             qq = q2 if mine else q

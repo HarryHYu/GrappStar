@@ -57,7 +57,7 @@ Which file wins if this guide is older than it:
 | No-clean flux pen | 1 | pads that will not wet, two-wire joints, XT60 |
 | Heat shrink: 1.5, 2.5, 3.5, 5, 8 mm | assortment | every joint that could touch something, the diode, the 100 k divider resistor |
 | Kapton tape | 1 roll | insulating boards from each other and from the cells |
-| Thin tape | 1 roll | holds the dart's boards on their decks (run sheet step 4.8) |
+| Thin clear tape | 1 roll | small loops under the dart's boards hold them on their decks (run sheet step 4.8) |
 | Isopropyl alcohol and a toothbrush | | cleaning flux off boards |
 | Dart wire (from the v37 cut list, totals below, add 20 percent) | see 1.3 | dart harness |
 | 14 AWG silicone red and black | about 1 m each | base wiper and battery |
@@ -152,7 +152,8 @@ behind them. Tin the tab first, then the wire, then join. On all four dart motor
 flat first (step D5).
 
 **JST-XH sockets (the two white plug sockets at the dart's tail):** push the matching plug onto the pins while you
-solder, so the pins stay straight when the plastic warms up. One pin at a time, heat shrink over each pin.
+solder, so the pins stay straight when the plastic warms up. One pin at a time, heat shrink over each pin. **Which way round:** one long side of
+each white socket has two slots in it. In the dart that side looks toward the MIDDLE, on both sockets.
 
 **Removing the INA219 screw terminal:** braid and iron on each of its two pins from below, or cut the plastic body
 away with flush cutters and then heat and pull each pin out with tweezers. Clear the holes with the pump.
@@ -335,7 +336,7 @@ MP1584's plus and minus sides are a guess in the picture: **read the labels on t
 
 **Order.** Both decks are wired on the bench as one piece, then slid into the frame from the tail together. Eight
 joints are made last, on top of deck 2, with everything still open: **8, 12, 39 to 42, 47, 48**. Then come the drill
-leads 43 to 46. To take the decks out later you undo only these. The other ends of these eight wires are soldered earlier:
+motors' wires 43 to 46, when the drills go onto the dart. To take the decks out later you undo only these. The other ends of these eight wires are soldered earlier:
 8 at the 2-pin socket, 12 at the BMS, 39 to 42 at the two motors, 47 and 48 at the capacitor's legs before it goes into
 its cup. Wires 23 and 24 (SLP) may be left out: this driver board wakes itself up.
 
@@ -373,9 +374,9 @@ together, this list says what to solder and what to check.
 | D6 | steps 4.1 and 4.3 to 4.7 (the frame: contacts, two motors, cells, sockets, capacitor) |
 | D7 to D11 | step 4.8 (both decks, on the bench) |
 | D12 | steps 4.9 and 4.10 (decks in, the last joints) |
-| D13 | step 4.11 (drill leads) |
-| D14, D15 | step 4.12 (first power in the dart, direction test) |
-| D16 | steps 4.13 to 4.22 (stub flats, then closing it up) |
+| D13, D14 | step 4.11 (first power in the dart, direction test of the two right-angle motors) |
+| D15 | steps 4.12 to 4.15 (stub flats, the two round shafts, the drills and their wires) |
+| D16 | steps 4.16 to 4.22 (closing it up) |
 
 **The lid, the covers and the tail cover go on only after the first power and the direction test.** Until then you see
 every joint, and the USB plug goes straight into the XIAO.
@@ -441,9 +442,9 @@ A pad that takes two wires gets both at once.
    the BMS, the long thin board on edge at the left: 1 to B-, 2 to BM, 3 to B+. Solder the BMS while it is still loose, then set
    it in its place.
 2. Charge socket (3 pins, right): BMS B- to pin 1 (4, black), BM to pin 2 (5, white), B+ to pin 3 (6, red). Lead the wires
-   through the window in the rear wall **before** you solder them to the socket. Pin 1 is the pin marked with the small
+   through the window in the rear wall and on **out through the socket's own square hole at the tail**, then solder the socket on out there and let it hang. Pin 1 is the pin marked with the small
    triangle or "1" on the housing: write down which end it is.
-3. Power loop socket (2 pins, left): BMS P+ to pin 1 (7, red 22 AWG). Pin 2 gets wire 8 (red 22 AWG), which goes round
+3. Power loop socket (2 pins, left), the same way, out through its square hole: BMS P+ to pin 1 (7, red 22 AWG). Pin 2 gets wire 8 (red 22 AWG), which goes round
    behind the rear wall to the RIGHT and forward beside the cells.
 4. 12 (black 22 AWG) on BMS **P-**. The free ends of 8 and 12 go up over the front wall and wait there. A bit of tape over
    each bare end.
@@ -455,17 +456,17 @@ A pad that takes two wires gets both at once.
   and charge pin 3; BMS P+ to loop pin 1; loop pin 2 to the free end of 8; BMS P- to the free end of 12. Charge pins 1, 2, 3:
   no beep between any two. Loop pin 1 to pin 2: no beep with the shorting plug out, beep with it in. **Then the shorting
   plug stays OUT.**
-7. Now the cells: cell 1 base forward against the spring, cell 2 button against the rear plate, then the two soft clamps (run
-   sheet steps 4.5 and 4.6). **From here on the BMS and the pins of the charge socket are live.** Push both sockets into their
-   pockets, latch side down, the capacitor into its cup, 47 and 48 out to the RIGHT past the block with the two round holes
+7. Now the cells: cell 1 base forward against the spring, then the thin strip with wire 2 standing up behind cell 1's button, its tab up and to the left,
+   then cell 2, button against the rear plate: it presses the strip against cell 1. Then the two soft clamps (run sheet steps 4.5 and 4.6). **From here on the BMS and the pins of the charge socket are live.** Push both sockets into their
+   square holes from the tail, pins first, the side with the two slots toward the middle, until 1 mm still stands out; the capacitor into its cup, 47 and 48 out to the RIGHT past the block with the two round holes
    and hanging out of the tail (step 4.7). A strip of tape over the charge socket's opening until you use it.
 - Check (DC volts): charge pin 3 (red probe) to pin 1: **7.4 to 8.4 V, positive**. Pin 2 to pin 1: 3.7 to 4.2 V (cell 1).
   Pin 3 to pin 2: 3.7 to 4.2 V (cell 2). Loop pin 1 to the free end of wire 12: the same as pin 3 to pin 1 (0 V: the BMS is asleep,
   section 4.11). Loop pin 2 to the free end of wire 12: **0 V**. A cell the wrong way round shows here, while you can still reach it.
 
 **D7. POWER OFF. Deck 1's own ends, with deck 2 out of the way (wires 9, 10, 18 to 22, 25 to 32).** Not in the frame: on the
-bench. Lay each board on its deck as in the picture in 4.4 and hold it with a strip of thin tape over the board, stuck to
-the deck on both sides (nothing round the deck's long edges: they slide in the frame).
+bench. Lay each board on its deck as in the picture in 4.4, between its four corner marks, and hold it with a small loop of thin tape UNDER it, sticky side
+out (nothing may stick out past the deck's long edges: they slide in the frame).
 1. **Click the u.FL antenna onto the VTX now.** Never power the VTX without it.
 2. Sensor wires, INA219 (the board with the one big resistor) and BNO085: VCC takes 25 and 26, GND 27 and 28, SDA 29 and 30, SCL 31 and 32. Two
    wires in one pad, both at once. The far ends of 26, 28, 30, 32 go to the BNO085: VIN, GND, SDA, SCL.
@@ -536,16 +537,7 @@ the right. Both decks slide in from the tail together (run sheet step 4.9). Then
   driver's internal diode, section 3.2).
 - Check (polarity, by eye): capacitor long leg on XIAO 5V. A reversed capacitor can burst.
 
-**D13. POWER OFF. Drill leads (wires 43 to 46).** The run sheet's step 4.11 gives the route (a loop beside the boards, out
-through the narrow slot in each side rail, down through the arm) and the length to leave outside. Solder them to the
-drill motors last, when they have come out of the front of the arm's tube. Heat shrink on each tab. The motors stay outside the arms, on the table.
-1. RIGHT drill: red to DRV#2 **AOUT1** (43), black to **AOUT2** (44).
-2. LEFT drill, **swapped on purpose**: black to **AOUT1** (45, same pad as 43), red to **AOUT2** (46, same pad as 44).
-   Two wires per pad, twisted and tinned together (section 3.1). The swap makes the pair counter-rotate.
-- Check (beep): AOUT1 beeps to the right drill red AND the left drill black; AOUT2 to the right black AND the left red.
-  Ohms from AOUT1 to AOUT2: the two windings in parallel (roughly 5 to 20 ohm), never 0.0.
-
-**D14. POWER OFF. Meter check in the dart** (loop plug out, USB out). The cells are in: use beep and ohms only on the points below, never on the BMS
+**D13. POWER OFF. Meter check in the dart** (loop plug out, USB out). The cells are in: use beep and ohms only on the points below, never on the BMS
 or the charge socket.
 
 | Test (beep unless noted) | Must |
@@ -558,16 +550,28 @@ or the charge socket.
 | **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 7.4 to 8.4 V, positive (it proves wire 12 too) |
 | **DC volts:** loop pin 2 to MP1584 IN- | 0 V |
 
-**D15. First power in the dart, on its cells, and the direction test.** Section 4.8, part B, then section 4.9, tests T1 to T6. Everything is still
+**D14. First power in the dart, on its cells, and the direction test.** Section 4.8, part B, then section 4.9, tests T1 to T6 without the drills (key `3` waits for D15). Everything is still
 open: **keep a finger on top of the deploy motor while it runs**, so it stays down in its pocket (the lid does that later), and
-**hold the white socket with a finger when you pull its plug** (the tail cover does that later).
+**hold the white socket with two fingers when you pull its plug** (the tail cover does that later).
 
-**D16. Stub flats, then close it up.**
-1. Set the flats of the motor stubs (run sheet step 4.13): key `1` or `!` in short taps until both deploy stubs' flat sides face straight UP, key `2`
-   or `@` until the leg stubs' flat sides face about UP. Loop plug out.
-2. Last USB flash if you want one, and confirm that OTA works (section 4.7). Later the USB-C socket is behind the
+**D15. POWER OFF, plug OUT. Stub flats, the two round shafts, the drills and their wires (43 to 46).**
+1. Set the flats of the motor stubs (run sheet step 4.12): key `1` or `!` in short taps until both deploy stubs' flat sides face straight UP, key `2`
+   or `@` until the leg stubs' flat sides face about UP. Loop plug out. Then the two round shafts (step 4.13).
+2. On the table (step 4.14): thin 28 AWG silicone wire, at most 1.3 mm thick outside. Push the two wires down through the arm's hole, solder them
+   to the drill motor's two tabs, heat shrink on each. Mark both wires with a pen at the lengths the run sheet gives, and leave them long.
+3. On the dart (step 4.15): the wires go in from outside through the narrow slot in the side rail, one above the other, the arm onto its shaft, the
+   cap on. From inside pull each wire until its pen mark sits at the slot's outer edge. A loop of about 35 mm beside the boards, then to DRV#2:
+   - RIGHT drill: red to **AOUT1** (43), black to **AOUT2** (44).
+   - LEFT drill, **swapped on purpose**: black to **AOUT1** (45, same pad as 43), red to **AOUT2** (46, same pad as 44).
+     Two wires per pad, twisted and tinned together (section 3.1): do both drills first, then solder. The swap makes the pair counter-rotate.
+- Check (beep): AOUT1 beeps to the right drill red AND the left drill black; AOUT2 to the right black AND the left red.
+  Ohms from AOUT1 to AOUT2: the two windings in parallel (roughly 5 to 20 ohm), never 0.0.
+- Then the plug in, hands clear of the drills, key `3` and `#`: the drills' part of section 4.9. Plug out again.
+
+**D16. Close it up.**
+1. Last USB flash if you want one, and confirm that OTA works (section 4.7). Later the USB-C socket is behind the
    tail cover's window: a slim plug fits with the cover on, otherwise take the cover off (two screws, the line untied).
-3. Then the run sheet's steps 4.14 to 4.22: deploy couplers, lid, covers, line, tail cover, pods, leg, nose, motion test. Look before each cover goes on: no wire where
+2. Then the run sheet's steps 4.16 to 4.22: lid, covers, line, tail cover, leg, nose, motion test. Look before each cover goes on: no wire where
    it slides, 47 and 48 not under the tail cover's edge.
 
 ### 4.7 Flashing the dart firmware
@@ -634,21 +638,21 @@ Optional before flashing: `cd firmware/dart/test && ./run_tests.sh --quick` (nee
    `BNO085 ok`, rail about 8.0 V, third line `battery ok`. Tilt the decks: roll and pitch follow (key `b`).
 7. Unplug the LiPo. **Take the clips off**: nothing of the bench supply may stay on the decks when they go into the frame.
 
-**Part B: in the dart, on its cells (step D15, run sheet step 4.12).** Decks in the frame, all motors connected, **no couplers, pods or
-leg on, no lid, no covers**: nothing touches the motor shafts, the two drill motors lie on the table.
+**Part B: in the dart, on its cells (step D14, run sheet step 4.11).** Decks in the frame, both right-angle motors connected, **no couplers, pods or
+leg on, no lid, no covers**: nothing touches the motor shafts. The two drill motors are not connected yet.
 
 1. POWER OFF: loop plug out. Antennas on. Look once more: bench clips gone, no bare wire end anywhere.
 2. USB check: plug the USB cable straight into the XIAO (hold deck 2 with a finger while you push). Serial Monitor, `z`: `0x40` and
    `0x4a` (or `0x4b`). Unplug USB.
 3. DC volts, loop pin 1 to MP1584 IN-: 7.4 to 8.4 V, positive. Loop pin 2 to MP1584 IN-: 0 V.
-4. Hands clear of the drill motors. **Insert the power loop plug** (hold the white socket). Nothing moves, nothing gets warm in 30 s.
+4. **Insert the power loop plug** (hold the white socket). Nothing moves, nothing gets warm in 30 s.
 5. Page: `IDLE`, `INA219 ok`, `BNO085 ok`, rail matches the metered pack voltage within 0.15 V, `battery ok 7.xx V`.
 6. Go on with the direction test (section 4.9), a finger on top of the deploy motor.
 7. Power off: pull the loop plug, a finger on the white socket.
 
 ### 4.9 Bench tests and pass criteria
 
-The full procedure is `firmware/dart/BENCH_TEST.md`. "Open" means run sheet step 4.12: decks in the frame, running on the cells,
+The full procedure is `firmware/dart/BENCH_TEST.md`. "Open" means run sheet step 4.11: decks in the frame, running on the cells,
 nothing on the motor shafts, no lid and no covers yet. "Closed" means the whole dart, run sheet step 4.22 done. Once the pods and the leg are on:
 fold the pods (`!`) and the leg (`@`) to their stops before every power-on; the firmware counts
 their travel from power-on. Press `i` before each hold to reset the peak current.
@@ -658,7 +662,7 @@ their travel from power-on. Press `i` before each hold to reset the peak current
 | T1 Power and current sensor (BT step 1) | open | meter MP1584 IN+ to IN-; compare `rail` on the page; idle `current`; run a motor | rail within 0.15 V of the meter; idle current 0 to 5 mA; current POSITIVE while a motor runs |
 | T2 BNO085 (BT step 2) | decks alone (part A) or open | key `b`; tilt the decks or the frame nose up, roll them | about 1.00 g at rest; roll or pitch changes about 90 degrees; belly down reads `upright` (tilt under 15) |
 | T3 Pods direction (BT step 3.1) | open, a finger on top of the deploy motor | marker dot on the stub; hold `1` for 1 s | stub ANTICLOCKWISE seen from the left; free current about 20 to 30 mA |
-| T4 Drills (BT step 4) | open, the drill motors on the table | hold `3` for 2 s, watch each shaft from the motor's back end | LEFT anticlockwise, RIGHT clockwise; pair free 60 to 70 mA. Closed, later: a pencil on a flight raises the current |
+| T4 Drills (BT step 4) | drills on (step D15), lid still off | hold `3` for 2 s, watch the threads | on both the ridges crawl from the tip toward the motor (from the motor end: LEFT anticlockwise, RIGHT clockwise); pair free 60 to 70 mA. Closed, later: a pencil on a flight raises the current |
 | T5 Leg direction (BT step 5.1) | open | marker dot on the stub; hold `2` for 1 s | stub CLOCKWISE seen from the left; free about 20 to 30 mA |
 | T6 No foot (BT step 6) | any | press `4`, then `$` | page says `refused: no foot on this dart`, nothing turns |
 | T7 IMU axes (BT step 7) | closed | `/flightlog` last sample with the dart belly down, nose up, on its right side | you know which chip axis is up, nose and left; write `imuUpAxis`, `imuNoseAxis` |

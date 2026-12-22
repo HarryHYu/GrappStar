@@ -173,8 +173,10 @@ snaps into a 0.45 groove round the frame's seat at x 18.9. Drill motors: a Ø2 p
 DRILL DRIVE (round 3): ONE M3 nut on the motor's shaft drives a 5.0 long hex pocket (1.2 float each way), an M3 x 4 x 5 brass insert
 screwed on cold against it is its jam nut (Harry has 2 nuts; no buying), on the side drilling pushes the nut into (right drill: gearbox
 side; left drill: tip side, in a Ø5.0 bore past the hex); the shaft in a Ø3.1 clearance bore: torque only through the nut, push on the
-arm's shoulder, pull on the lock wire; the motor 0.4 off its post; nut gauge on the coupon plate (nut 6.4 from the gearbox face; its 4.6
-slot passes an insert; it has the hex and the insert bore to try them in); points 1.3 further out (POD_TIP 102.6).
+arm's shoulder, pull on the lock wire; the motor 0.15 off its post (round 4), the gearbox's corners on a flat ring in the hub's roof;
+nut gauges on the coupon plate (L: nut 6.37 from the gearbox face, with the hex and the insert bore to try them in; R (round 4): 7.50,
+so the right drill's insert sits 2.5 to 7.5 off the face, clear of where the shaft's thread may stop; their 4.6 slots pass an insert);
+a printed insert wrench (split Ø4.1); points 1.3 further out (POD_TIP 102.6).
 DRILL LOCK WIRE (round 2, 21 Dec; round 3: ONE mouth per hub made per hand so drilling drags the wire in, a 25 deg tail slot under the
 hub's outside, radial play 0.15 a side > the hub's 0.2 on the Ø15.9 bushing): the auger can no longer walk off its arm when the point
 bites and the screw pulls. A Ø1.0 steel wire (a
@@ -183,21 +185,28 @@ round the motor's terminal space) and a 0.5 groove in the hub's bore (x 9.925 to
 through a tangential Ø1.2 teardrop chord hole in the hub; tail bent into the hole's mouth (inside Ø18.7). The pull goes hub -> wire ->
 arm, never through the gearbox; the hub turns freely; out with pliers. 100 N design pull (the screw can pull about 34 N at stall): hub
 flank 7.7 MPa (SF 6.5), hub wall 2.5 MPa (SF 5.9 across layers), bushing flank 5.5 MPa; holds about 500 N. FIT wire 0.10; coupon row G.
-LINE (round 3, Harry: "why do we need a screw for the rope", "tapered, smooth"): tied round a Ø4 PPA-CF BAR printed across a 2.4 slot in
-the frame's TIE BLOCK (bar centre x 153.6, y 1.5, z -3.0; a 1.6 channel round its front guides the end; root fillets r 0.4; mouth
-r 1.5; block flush with the JST block's front and aft faces, r 3 fillets at its sides, the JST block r 3 into the rails), threaded from
-OUTSIDE at any time through a 3.2 x 6.4 window in the tail cover (inside the pusher's Ø14 hole: r 6.66 at most) with a paperclip, bowline
-3.5 behind the tail face. The line never touches the cover (1.78 clear), which carries no tow. Tow line z -3.0, y 1.5 (into base's yoke line bore, as rounds 1-2). Tail cover = plain
-4 mm plate, two M3 x 8 into the tail blocks (y +-14.85, z 3.4). (Rounds 1-2: a tie bar under the decks, not threadable; round 3 first
-fix: a steel M3 x 30 line screw, dropped: nothing to buy.)
+LINE (round 4, 22 Dec; Harry: no screw for the rope, "tapered, smooth"): round a vertical Ø5.8 PPA-CF POST printed in the frame's TIE
+BLOCK, through a horizontal U TUNNEL (bore Ø3.0, centreline r 4.4 round the axis x 156, y 0, z -3.0; mouths in the frame's aft face at
+y +-4.4, bells r 1.2; the post's roots are the bore's own r 1.5 round; block x 148.4..156, |y| 8.0, z -7.6..0.1, r 3 root fillets into
+the JST block = the bay floor, which runs into the rails and keel). Threaded from OUTSIDE at any time through an 11.0 x 3.2 horizontal
+window in the tail cover (r 6.81 at most, inside the pusher's Ø14 hole; 1.0 wider for the cover's inner 2.4) with the printed curved
+THREADER from the coupon (or a paperclip half ring bent on the coupon's former), the line taped to its tail; threader37.py sweeps it
+round the whole turn against every part with the cover on: no contact, 0.20 clearance. Polished once with a sandpaper strip pulled the
+same way. Bowline about 3.5 behind the tail face; the loop runs free, the knot sits at y 1.5 (base's yoke line bore). 75 N: post 7.9
+MPa peak across the layers (SF 2.5), 4.3 MPa shear (SF 3.5). The line never touches the cover (1.11 clear), which carries no tow. Tail
+cover = plain 4 mm plate, two M3 x 8 into the tail blocks (y +-14.85, z 3.4). (Rounds 1-2: a tie bar under the decks; round 3: a Ø4 bar
+across a slot, not threadable (1.4 over the bar under deck 1); a steel line screw was dropped: nothing to buy.)
 HARDWARE (Harry, 21 Dec: "no buying anything"): only M3 x 8 screws (5: caps 2, tail cover 2, holder 1; every
-seat takes a cap or a countersunk head), M3 x 4 x 5 inserts (7: 5 heat-set in the frame, 2 cold as the drills' jam nuts; he has 40), 2 M3 nuts, paperclips (2
-lock wires + 1 to thread the line). retired37.py fails the pipeline on anything else or a count that differs from the CAD.
-TAKING APART (round 3): no glue anywhere; 5 screws, 5 heat-set inserts (holes Ø4.0 x 6). TPU leg plugs and key-fit leg couplers come out together with an M3 x 8 pulled; then the leg turns
-free (top cover off past it), or the holder and leg N20 drop out (slots in the leg cheeks) and the leg lifts off. Run sheet section 5.
+seat takes a cap or a countersunk head), M3 x 4 x 5 inserts (7: 5 heat-set in the frame, 2 cold as the drills' jam nuts; he has 40), 2 M3 nuts, paperclips (4: 2
+lock wires, 1 coupon row G, 1 spare line threader). retired37.py fails the pipeline on anything else or a count that differs from the CAD.
+TAKING APART (round 4 order): no glue anywhere; 5 screws, 5 heat-set inserts (holes Ø4.0 x 6). Line, tail cover (it locks the covers), belly
+cover; TPU leg plugs and the leg couplers (snug on the stubs, round 4) come out together with an M3 x 8 pulled (stop turning when it
+bottoms on the stub); the leg turns free by hand: lift it, top cover off under it, leg down, holder screw out: the holder and leg N20
+drop out (slots in the leg cheeks), the leg lifts off. Run sheet section 5.
 WIRING: a lead passage takes both worm motor leads up behind the holder and over the belly cover's hooks (in v36 they ran beside the
-hooks and would have been pinched); deck 2 wire windows; drill leads (round 3) through a slot in each rail (x 60.6 to 63.2, z 14 to
-15.4), a 35 mm service loop inside the bay, into the arm by a Ø2.8 hole up through the shoulder (parts drill_lead_*, checked over the
+hooks and would have been pinched); deck 2 wire windows; drill leads (round 4) through an upright 1.0 x 2.4 slot in each rail (x 60.65 to 61.65, z 13.1 to
+15.5) that GRIPS them: the outside span is a fixed length (set at step 4.9, 20 mm from the solder joints; checked at that length over
+the swing, 0.44 clear), a 35 mm service loop inside the bay laid before the covers, into the arm by a Ø2.8 hole up through the shoulder (parts drill_lead_*, checked over the
 swing). JST headers press into pockets on the tail bay floor, the tail cover's 0.5 lip holds them (latch side down).
 FOUND AND FIXED (also in v36): the far-rest flute cut the frame's nose seat open at the top (x 15 to 20), so the nose's inside round the
 camera was open to the outside with the leg folded: the seat is now solid under the flute.

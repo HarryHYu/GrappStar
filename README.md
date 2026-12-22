@@ -15,7 +15,7 @@ itself into the ground. The rover pulls itself out against it, then the dart let
 | Print files | `kedge/pack_v37` | `base/stages` |
 | How to build it | `KEDGE_v37_run_sheet.pdf` in the same folder | the PDF in each stage's folder |
 | What was guessed | end of `kedge/V37_PROGRESS.md` | `base/spec/ASSUMPTIONS.md` |
-| Program on its board | `firmware/dart` (v4.5) | `firmware/base` (base-3.0) |
+| Program on its board | `firmware/dart` (v4.6) | `firmware/base` (base-3.0.1) |
 
 Nothing has to be bought. Nothing of this version has run on real parts yet: every number above comes from drawings and calculations.
 

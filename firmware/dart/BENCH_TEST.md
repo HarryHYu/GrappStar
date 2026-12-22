@@ -13,9 +13,14 @@ When to run each part:
 
 | Steps | When |
 |---|---|
-| 0 to 2, and the direction + free current parts of 3 to 6 | motors wired but nothing on their shafts (bench supply) |
-| stall at the end stops in 3 to 6, the holding check 3b, then 7 to 10 | assembled: covers on, pods and leg fitted (run sheet step 4.22 done) |
+| **Open:** 0 to 2, the direction and the free current in 3, 4 and 5 (step 3.1, 4.1, 4.2 and 5.1), and 6 | run sheet step 4.12. Both decks are in the frame, the cells are in, all wires on. **Lid, covers and tail cover are still off**, nothing is on the motor shafts, the two drill motors lie on the table |
+| the flat sides of the motor stubs | run sheet step 4.13, straight after that, still open |
+| **Closed:** the stalls and times in 3 to 5, the holding check 3b, then 7 to 10 | the whole dart is together, pods and leg on (run sheet step 4.22 done) |
 | 11, and 12 step 4 (camera picture) | after the Jetson, RC832 and capture card are set up (rover section) |
+
+**While the dart is open:** keep a finger on top of the deploy motor (the one that swings the pods) whenever it runs, so it stays
+down in its pocket; the lid does that later. Hold the white socket at the tail with a finger when you pull its plug; the tail cover does that
+later. The USB plug goes straight into the XIAO, with the power loop plug out.
 
 You need: charged 18350 cells (XTAR MC2), multimeter, phone or laptop on WiFi `KEDGE`, a stopwatch, a tray or bucket
 of damp soil at least 10 cm deep, a folded towel, and this sheet to write numbers on.
@@ -34,31 +39,30 @@ AOUT2, wires 39 / 40; leg: DRV#1 BOUT1 / BOUT2, wires 41 / 42; drills: see WIRIN
 its two thin input wires (DRV#1 AIN1 / AIN2 or BIN1 / BIN2) does the same. Then check again. Never fix a direction by
 changing a sign in the firmware.
 
-**Before loading the dart into the launcher, and before every power-on with the battery:** drive the pods with `!`
+**Once the pods and the leg are on: before loading the dart into the launcher, and before every power-on with the battery,** drive the pods with `!`
 until they stall at their fold stop, and the leg with `@` until it stalls in its groove (STOP after each). The firmware
 counts the pods' and the leg's travel from where they are at power-on and takes that as folded. (Holding `!` until the
 pods stop by themselves also tells it that they are folded.)
 
-## Power: bench supply or battery
+## Power: the battery, and once the bench supply
 
-The loose-motor steps (0 to 2, and the direction and free-current parts of 3 to 6) usually run before the cells and the
-power loop socket are fitted. Then power comes from the **bench supply**: the spare MP1584 (#2) set to **8.0 V**, fed
-by the 3S LiPo on XT60 lead #1 (10 A fuse), as in run sheet step 7.5.
+Every test in this sheet runs on the dart's own cells with the power loop plug. "Insert the plug" switches it on, "battery unplugged" means the
+plug is out.
 
-- Connect it with the LiPo unplugged and the power loop plug out: bench MP1584 OUT+ to the dart's **MP1584 IN+** pad
-  (the same point as INA219 VIN+), bench MP1584 OUT- to the dart's **MP1584 IN-** pad (the main ground). Use small clip
-  leads, or two temporary wires soldered to those pads. Check the polarity twice: red to IN+, black to IN-.
-- "Insert the power loop plug" below then means: plug the LiPo into the bench MP1584. "Pull the plug" means: unplug
-  the LiPo. "The battery voltage" means: the bench supply voltage, metered at INA219 VIN+ to ground (about 8.0 V).
-- **USB out** while the bench supply is connected, exactly as with the battery.
-- The assembled steps (end-stop stalls in 3 to 6, then 7 to 10) use the real cells and the power loop plug.
-- **Before the cells go in: LiPo unplugged, remove the bench leads** (unclip, or desolder the two temporary wires). Nothing of the bench supply may stay inside the dart.
+Only the very first power of all is on the **bench supply**: the two decks alone on the table, before they go into the frame
+(`docs/build/ELECTRONICS_BUILD.md` section 4.8, part A). The bench supply is the spare MP1584 (#2) set to **8.0 V**, fed
+by the 3S LiPo on XT60 lead #1 (10 A fuse).
+
+- Connect it with the LiPo unplugged: bench MP1584 OUT+ to the decks' **MP1584 IN+** pad, bench MP1584 OUT- to the decks' **MP1584 IN-** pad.
+  Use small clip leads. Check the polarity twice: red to IN+, black to IN-. USB is out while it is connected.
+- You can do step 0 (3 and 4), step 1 (1, 2 and 4) and step 2 (1 to 4) of this sheet like that. "The plug" is then the plug of the LiPo.
+- **Before the decks go into the frame: LiPo unplugged, clip leads off.** The bench supply and the dart's own cells never go together.
 
 ## Step 0. Set up
 
 1. **Battery unplugged.** Wiring done and meter-checked (WIRING.md). Firmware flashed (README.md).
-2. Loose motors on the bench, or the assembled dart (covers on, run sheet done) with the leg and the pods free to
-   swing, folded. Nothing near the augers. Fingers clear.
+2. Open dart: nothing touches the motor shafts, the two drill motors lie on the table, apart from each other. Closed dart: the leg and the
+   pods free to swing, folded, nothing near the augers. Fingers clear.
 3. The u.FL antenna must be clicked onto the VTX before any power (a VTX without its antenna can burn out). Unplug USB.
    Then insert the power loop plug. Nothing moves, nothing gets warm in 30 s. If anything heats: pull the plug.
 4. Join `KEDGE`, open `http://192.168.4.1`. The status line must show `IDLE`, `INA219 ok`, `BNO085 ok`, and on the
@@ -70,18 +74,19 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse), as in run sheet step 7.5.
    (0.1 ohm, what the firmware assumes). R010 or R050 makes every current read 10 or 2 times too low: replace the board.
    With the board fitted you can also check it in step 4: the drill pair free current must read about 60 to 70 mA, not
    about 6 or 30.
-1. Meter the supply: the battery at the power loop socket, or the bench supply at INA219 VIN+ to ground. Compare with
+1. Meter the supply. Open dart, plug in: from the MP1584's IN+ pad (red probe) to its IN- pad (black), both at the front of the upper deck. Closed dart,
+   before you put the plug in: pin 3 to pin 1 of the charge socket. Compare with
    `rail` on the page: within 0.15 V (the INA219 reads after its shunt, so `rail` can be a few tens of mV lower). Write
    both down.
 2. With nothing running, `current` reads 0 to 5 mA (the INA219 sees the motor rail only).
    When a motor runs (step 3) the current must read **positive**. A negative current means INA219 VIN+ and VIN- are
    swapped: the firmware then treats the sensor as failed (`INA219 MISSING`). Battery unplugged and swap them.
 3. Press `i` on the page: it prints rail, current, and the peak since the last `i`.
-4. Battery state : the third status line shows `battery ok 7.xx V`. That number is the resting voltage
+4. Battery state: the third status line shows `battery ok 7.xx V`. That number is the resting voltage
    with no motor running; it should match the meter within 0.15 V.
 
 Pass: INA219 ok, rail agrees with the meter. If `INA219 MISSING`: battery unplugged, check D4/D5 and 3V3/GND to the
-INA219. Then, with the power off (plug out or LiPo unplugged), plug in USB: Serial Monitor `z` must list 0x40.
+INA219. Then, with the plug out, plug in USB: Serial Monitor `z` must list 0x40.
 
 ## Step 2. BNO085 and attitude
 
@@ -96,7 +101,7 @@ INA219. Then, with the power off (plug out or LiPo unplugged), plug in USB: Seri
 4. If `BNO085 MISSING`: battery unplugged, check wires. Then, plug still out, plug in USB: Serial `z` must list 0x4a (or 0x4b).
    If the Serial Monitor stays blank: right port, 115200 baud, tap R on the XIAO.
 
-If a motor in steps 3 to 6 does not stop by itself at the end within 8 s (the hold cap), the default stall threshold
+If a motor on the closed dart does not stop by itself at the end within 8 s (the hold cap), the default stall threshold
 is above its real stall current. So press `i` once BEFORE each hold (it resets the peak), then hold, release, and
 press `i` again: the peak it prints is the stall current.
 
@@ -105,10 +110,12 @@ the motor supply on that board: do not connect 3V3 to it (WIRING step B6).
 
 ## Step 3. Pods (DRV#1 A)
 
-1. Hold `pods down` (key `1`) for 1 s. The pods swing the drills **down** (the deploy stub turns anticlockwise seen from
-   the left). Wrong way: battery unplugged, swap wires 39 / 40 at DRV#1 AOUT1 / AOUT2, never the firmware.
-   Lift the dart off the table for this: on a table the tips push the tail up and the numbers below come out wrong.
-2. Hold it until the pods reach the end. They stop by themselves (event `stalled: deploy at ... mA, stopped`).
+1. **Open dart:** a finger on top of the deploy motor, a dot of marker on the end of its shaft. Hold `pods down` (key `1`) for 1 s: the
+   shaft turns **anticlockwise** seen from the left. `current` while it runs free: about 20 to 30 mA. Wrong way: battery
+   unplugged, swap wires 39 / 40 at DRV#1 AOUT1 / AOUT2, never the firmware.
+   The rest of this step is for the **closed dart**: key `1` swings the drills **down**. Lift the dart off the table for this: on a table the tips
+   push the tail up and the numbers below come out wrong.
+2. Hold `1` until the pods reach the end. They stop by themselves (event `stalled: deploy at ... mA, stopped`).
    Write down that mA: **deploy stall = ____ mA**. While moving freely, `current` reads **deploy free = ____ mA**.
 3. Hold `pods up` (`!`) until they fold and stop by themselves.
 4. **Pods travel time.** Speed 255. Pods stowed. Hold `1` and time with the stopwatch from the start until the pods hit
@@ -116,7 +123,7 @@ the motor supply on that board: do not connect 3V3 to it (WIRING step B6).
    it to tell a stall in soil (keep milling) from the down stop, so measure it carefully: repeat three times, take the
    middle value. Bring the pods back up with `!`.
 
-## Step 3b. Do the pods hold when they are pushed? (assembled, battery unplugged)
+## Step 3b. Do the pods hold when they are pushed? (closed dart, battery unplugged)
 
 Why: when the dart lands, the tail slaps down and the pods want to swing on, down, by themselves. Two small printed
 couplers stop them (one on each end of the pod motor's shaft, no glue). By calculation each one holds about 0.47 N m,
@@ -156,9 +163,10 @@ anchor like that: the worn side of the coupler only matters for folding.
 
 ## Step 4. Drills (DRV#2 A, both motors)
 
-1. Pods down first (step 3), the tips off the table. Hold `drills in` (`3`) for 2 s. Check the screw directions in the table (left
-   anticlockwise, right clockwise, from the motor end to the tip). Wrong: WIRING.md "Drill direction check".
-2. **Drill pair free = ____ mA** (expect 60 to 70). Press a printed stick or a
+1. **Open dart:** the two drill motors lie on the table, held down with a bit of tape, a dot of marker on each shaft. Hold
+   `drills in` (`3`) for 2 s. Look from each motor's back end along its shaft: the LEFT one turns anticlockwise, the RIGHT one clockwise. Wrong: WIRING.md "Drill direction check".
+   Look again on the closed dart (pods down first, the tips off the table): the screws turn the same way as their motors.
+2. **Drill pair free = ____ mA** (expect 60 to 70). Closed dart, pods down: press a printed stick or a
    pencil end lightly against one auger flight (never a cloth or fingers: cloth winds in and pulls fingers with it):
    current rises.
    Do not stall both for long (two sticks, never hands). Stalling both reads **drill pair stall = ____ mA** (expect about 700 at 8 V).
@@ -168,9 +176,10 @@ anchor like that: the worn side of the coupler only matters for folding.
 
 ## Step 5. Righting leg (DRV#1 B)
 
-1. Hold `leg out` (`2`) for 1 s: the leg **lifts off the tail** and swings up **over the nose**. Wrong way: battery
+1. **Open dart:** a dot of marker on the end of the leg motor's shaft. Hold `leg out` (`2`) for 1 s: the shaft turns **clockwise** seen from the left. (With the
+   leg on, the same key **lifts the leg off the tail** and swings it **over the nose**.) Wrong way: battery
    unplugged, swap wires 41 / 42 at DRV#1 BOUT1 / BOUT2. Check again.
-2. Assembled (leg fitted). **Battery unplugged.** Dart belly down, leg folded in its groove, pods folded. Plug in
+2. **Closed dart.** Battery unplugged. Dart belly down, leg folded in its groove, pods folded. Plug in
    (power on with them folded: the firmware counts the leg's travel from here). Speed 255. Hold `leg out` (`2`) until
    the leg stops by itself on its bed in the nose top (0 to 178 deg; a hold is capped at 8 s: if it is not there yet,
    release and hold again). While it swings, read `current` on the status line: **leg free = ____ mA**. When it stops,
@@ -221,7 +230,7 @@ armed dart can start the auto sequence by itself after a knock.
 1. RC832 on, picture visible. Press `video off` on the page: the picture goes within 1 s. Press `video on`: it comes back.
 2. Press `arm / disarm` with the video off: arming switches it back on. Press it again to disarm.
 
-## Step 9. Anchor and release on soil (assembled, covers on)
+## Step 9. Anchor and release on soil (closed dart)
 
 1. **Battery unplugged.** Leg and pods folded. Lay the dart on the damp soil, belly down, nose clear of the tray wall. Plug in.
 2. Page: press `AUTO anchor`. This is what you should see:
@@ -299,6 +308,7 @@ Phase `IDLE`, fields present. Or simply `curl http://192.168.4.1/status`.
      A wire with a cut or a flat spot at the slot: replace it.
    - The two wires of the pod motor and of the leg motor go up behind the leg motor's holder. None of them may lie where
      the covers slide.
+   - The capacitor's two wires (orange, black) come up behind both decks at the right. The tail cover must not pinch them.
    - No wire touches the leg or a screw.
    - DRV#2: the two pads BOUT1 / BOUT2 stay empty.
 3. Covers back on (belly cover, then the tail cover, line tied again). Plug in and swing the pods and the leg once each

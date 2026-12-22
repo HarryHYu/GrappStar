@@ -14,4 +14,4 @@ Never move the USB plug with the battery in.
 
 ## 11.2 Dart
 
-The dart bench tests are in section 6 (`firmware/dart/BENCH_TEST.md` and the dart's order of work, steps 6 and 8).
+The dart bench tests are in section 6 (`firmware/dart/BENCH_TEST.md` and the dart's order of work, steps 7 and 9).

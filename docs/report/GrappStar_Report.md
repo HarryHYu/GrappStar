@@ -418,7 +418,7 @@ boot into FAULT with the motors off; a 50 Hz flight log keeps 12 s around each f
 
 ### 5.11 Jetson vision and mission
 
-Source: `jetson/README.md`, `jetson/REPORT.md`, `jetson/REPORT_VISION.md`.
+Source: `jetson/README.md` (vision numbers: section 13), `jetson/REPORT.md`.
 
 | Module | What it does | Checked on |
 |---|---|---|
@@ -652,7 +652,7 @@ Project files (repository paths):
 - Righting and tow simulation: `kedge/sim_righting/` (study), `kedge/sim_righting/v35_check/v35_righting_tow.json`
 - Dart pack: `kedge/pack_v35/KEDGE_v35_engineering_report.pdf` (generator `kedge/report35.py`), `kedge/pack_v35/KEDGE_v35_run_sheet.pdf`
 - Firmware: `firmware/base/REPORT.md`, `firmware/base/PROTOCOL.md`, `firmware/base/CALIBRATION.md`, `firmware/dart/REPORT.md`, `firmware/dart/API.md`, `firmware/dart/BENCH_TEST.md`, `firmware/dart/FAILURE_MODES.md`
-- Jetson: `jetson/README.md`, `jetson/REPORT.md`, `jetson/REPORT_VISION.md`, `jetson/INTERFACES.md`
+- Jetson: `jetson/README.md`, `jetson/REPORT.md`, `jetson/INTERFACES.md`
 - System test: `systest/REPORT.md`, `systest/FINDINGS.md`
 - Build and test: `docs/build/GrappStar_Build_Guide.pdf`, `docs/build/TEST_PLAN.md`, `docs/build/MEASURE_LIST.md`, `docs/build/MEASURE_RESULTS.md`, `docs/build/SYSTEM_ELECTRICAL.md`
 - Renders: `render/SPEC.md`, `render/BUILD.md`, `render/out/`

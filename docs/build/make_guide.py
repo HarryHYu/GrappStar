@@ -155,7 +155,7 @@ def printlist_dart():
     s = "Dart plates (in `kedge/pack_v37/`). Order: 0 and 0b (fit coupons), T, U and D (PLA fit test), then A to E:\n\n"
     s += "".join(f"- `{rel(p)}`\n" for p in plates) + "\n"
     s += _table(rows, ["Dart part", "Material", "Size on bed mm", "Grams", "Supports"])
-    s += "\nSettings and print poses: run sheet sections 1 and 2. Everything at 100 % infill.\n"
+    s += "\nSettings and print poses: run sheet sections 0 and 1. Everything at 100 % infill.\n"
     return s
 
 
@@ -726,7 +726,8 @@ Never: the motor's green wire connected; a plug pulled with the battery in (only
 Power: 2 x 18350 in series (2S, 6.0 to 8.4 V), OTOTEC BMS, JST-XH loop plug = ON switch, then MP1584 IN+ and from that pad
 on to INA219 VIN+; INA219 VIN- is the motor rail to DRV#1 VIN and DRV#2 VIN (no buck for the motors). MP1584 at 5.04 V:
 OUT+ through a Schottky diode (stripe toward the XIAO) to XIAO 5V, and to the VTX and camera. Capacitor from XIAO 5V
-(long leg) to XIAO GND (striped leg).
+(long leg) to XIAO GND (striped leg). Ground: BMS P- to MP1584 IN-; from MP1584 OUT- to both drivers, the XIAO and the VTX
+(meter first: IN- beeps to OUT-). Thick wire (22 AWG) only on 1, 3, 7, 8, 12; the motor rail and its grounds are 26 AWG.
 
 DRV8833 pads, parts side up, counted from the end with the two SQUARE pads. Logic row: GND, VMM, BIN1, BIN2, AIN2, AIN1,
 SLP, FLT. Motor row: GND, VIN, BOUT1, BOUT2, AOUT2, AOUT1, AISEN, BISEN. VIN is the motor supply; 3V3 goes only to SLP

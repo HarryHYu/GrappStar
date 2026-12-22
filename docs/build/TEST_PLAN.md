@@ -16,7 +16,7 @@ within 2 m beside the launcher, an adult with you. Nothing is ever shot without 
 | A2 | Base: do the parts fit | `base/stages/1_fit_test` | the table is filled in |
 | A3 | Base: how strong is the motor | `base/stages/2_motor` | it holds 3 kg on the test arm |
 | A4 | Base: the winch by hand | `base/stages/3_winch_by_hand` | the drum couples in and out ten times without a miss |
-| A5 | Dart: built and wired, all motors turn the right way | run sheet, then `firmware/dart/BENCH_TEST.md` steps 0 to 7 | every step passed |
+| A5 | Dart: built and wired, all motors turn the right way | run sheet (first power at its step 4.12, before the lid and the covers go on), then `firmware/dart/BENCH_TEST.md` steps 0 to 7 | every step passed |
 | A6 | Base: the launcher by hand, one spring, then two or three, dummy dart | `base/stages/4_launcher` | five shots each in the range of the table, nothing cracked |
 | A7 | Base: with motor and electronics, dummy dart | `base/stages/5_all_together`, `firmware/base/BENCH_TEST.md` | all six tests passed |
 | A8 | Base: how hard it pulls | `firmware/base/CALIBRATION.md` section 4 | scale and screen agree within 3 N |

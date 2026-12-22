@@ -14,16 +14,19 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
 
 ## Order of work
 
-1. Print the two coupon plates (0 in PLA, 0b in TPU) and find your notch numbers (run sheet section 1). The motor gauge
-   first: it says whether the two right-angle motors fit.
+1. Print the two coupon plates (0 in PLA, 0b in TPU) and find your notch numbers (the fit test sheet, short form in run sheet section 0). The motor gauge
+   first: it says whether the two right-angle motors fit. Plate 0 also has the small tools, among them the two tray racks for soldering.
 2. PLA fit test (plates T and U, plate D in TPU): put the whole dart together once without electronics.
-3. Flash the bare XIAO (section 8.2 of this guide), set the MP1584 to 5.04 V, prepare the motors.
-4. Wire both decks on the bench as one piece (electronics guide, steps D6 to D10), with the meter checks.
-5. The frame: inserts, contacts, motors, cells, sockets (run sheet section 4), then both decks slide in from the tail and the
-   last joints are made.
-6. First power-up and the motor direction test, with nothing on the motor shafts.
-7. Couplers, pods, leg, covers, line, nose (run sheet section 4).
-8. `BENCH_TEST.md` (below), then the pull test of the line and the drill bite test (run sheet section 9).
+3. Flash the bare XIAO (section 8.2 of this guide), set the MP1584 to 5.04 V, prepare the motors (electronics guide, steps D1 to D5).
+4. The frame: brass inserts (run sheet section 3), then contacts, both right-angle motors, cells, sockets, capacitor (its steps 4.1 to 4.7, electronics
+   guide step D6).
+5. Wire both decks on the bench, held apart by the tray racks: the lower deck's own ends first, then the upper deck (run sheet step 4.8, electronics guide
+   steps D7 to D10). Power them once on the bench supply (D11).
+6. Both decks slide in from the tail together, the last joints and the drill leads are made (4.9 to 4.11).
+7. **First power in the dart and the motor direction test (4.12), then the flat sides of the motor stubs (4.13): lid, covers and tail cover are still off**, nothing is on
+   the motor shafts.
+8. Then close it: couplers, lid, covers, line, tail cover, pods, leg, nose (4.14 to 4.22).
+9. The rest of `BENCH_TEST.md` (below), then the pull test of the line and the drill bite test (run sheet section 9).
 
 Power loop plug OUT before any wire moves, before USB goes in, and whenever the dart is not being tested.
 

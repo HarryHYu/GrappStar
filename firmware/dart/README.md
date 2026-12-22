@@ -36,13 +36,14 @@ the flight, and takes commands over WiFi.
 
 Nothing can move on USB alone: the motors get power only from the battery side.
 
-**D. First look on its own power** (wired and meter-checked, WIRING.md)
+**D. First look on its own power** (wired and meter-checked, WIRING.md; run sheet step 4.12: the lid and all covers are still off)
 
-1. Pull the USB cable. Video antenna clicked on. Hands away from the drills. Put the power loop plug in.
+1. Pull the USB cable. Video antenna clicked on. Hands away from the motors. Put the power loop plug in, a finger on its white socket.
    You should see: nothing moves, nothing gets warm in 30 seconds. Anything hot or smelling: plug out at once.
 2. On the phone or Mac join WiFi `KEDGE`, password `grappstar` ("no internet" is normal). Open `http://192.168.4.1`.
    You should see: `IDLE`, `INA219 ok`, `BNO085 ok`, a rail of 7 to 8.4 V, `battery ok`.
-3. Hold a button on the page: that motor runs. Let go: it stops at once. The big STOP button stops everything.
+3. Hold a button on the page: that motor runs (keep a finger on top of the deploy motor, the lid is not on yet). Let go: it stops at
+   once. The big STOP button stops everything.
 4. Go on with BENCH_TEST.md, step 1. It says which way every motor must turn and which numbers to write down.
 
 The board gets warm after a while with its WiFi on. That is normal; pull the plug when you are not using it.

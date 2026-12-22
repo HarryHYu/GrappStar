@@ -53,11 +53,18 @@ Motors to drivers:
 
 - Cells and BMS, then the power loop plug (2-pin socket at the tail face, left: the ON switch), then the MP1584 IN+ pad
   and the INA219 VIN+ pad (wires 8, 9), INA219 VIN- to DRV#1 VM (10) and on to DRV#2 VM (11). The INA219 therefore reads
-  motor current only.
+  motor current only. All motors together take under 2 A, so 9, 10, 11 and the drivers' grounds 13, 14 are thin 26 AWG; 22 AWG (thick)
+  is only on 1, 3, 7, 8 and 12.
+- Ground: BMS P- to MP1584 **IN-** (12); from MP1584 **OUT-** on to DRV#1 GND and DRV#2 GND (13, 14), to the XIAO (17) and the VTX (19).
+  The MP1584 joins IN- and OUT- on its own board. **Check it with the meter first: IN- beeps to OUT-.** If it does not on your
+  board, wire 13 comes from IN- instead.
 - MP1584 set to **5.04 V before anything is connected to it**. Its OUT+ goes through the Schottky diode (stripe toward
   the XIAO) to the XIAO 5V pad (15, 16).
 - **The capacitor (470 to 1000 uF) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
-  minus), not across the MP1584 output: it keeps the XIAO running through a short break in the battery contact.
+  minus), not across the MP1584 output: it keeps the XIAO running through a short break in the battery contact. Its two wires (28 AWG)
+  are soldered to its legs **before** it goes into its cup; they hang out of the tail at the right until both decks are in.
+- Deck 2's sides: the deploy motor's wires 39, 40 lie on the RIGHT of the MP1584 (with wire 9), the leg motor's 41, 42 cross over in front of
+  the deck and lie on its LEFT. Six wires do not fit on one side.
 - 3-pin charge socket at the tail face, right: bench only, its pins are the bare cells.
 - **INA219 marking.** The large resistor must read **R100** (0.1 ohm). R010 or R050 makes every current read 10 or 2
   times too low, and the motor stops would never trip: do not fit such a board.
@@ -70,13 +77,14 @@ SLP to VCC, open the bridge first.
 
 ## Meter checks before the first power
 
-Battery unplugged, USB unplugged. Meter on beep:
+Battery unplugged (power loop plug out), USB unplugged. In the run sheet's order the cells are already in the dart now: keep the meter's
+probes off the BMS and off the 3-pin charge socket. Meter on beep:
 
 - DRV#2 AOUT1 beeps to the RIGHT drill red and to the LEFT drill black. AOUT2 to the RIGHT drill black and LEFT drill red.
 - DRV#1 AOUT1 / AOUT2 beep to the deploy motor red / black, BOUT1 / BOUT2 to the leg motor red / black.
 - No beep between any AOUT pad and any BOUT pad. No beep between XIAO pins next to each other.
 - DRV#2 BOUT1, BOUT2 and XIAO D6, D7 beep to nothing.
-- DRV#1 GND beeps to DRV#2 GND and to the MP1584 IN- pad. DRV#1 VM beeps to DRV#2 VM.
+- DRV#1 GND beeps to DRV#2 GND and to both minus pads of the MP1584 (IN- and OUT-). DRV#1 VM beeps to DRV#2 VM.
 - VM to GND, 5V to GND, 3V3 to GND: a short chirp is a capacitor charging and is fine. A steady beep is a short: find it
   before power.
 - Meter on ohms: AOUT1 to AOUT2 and BOUT1 to BOUT2 read a few ohms or more (the motor), never 0.0.
@@ -106,14 +114,19 @@ them: find it, or the switch does nothing (no harm, just always on).
 
 ## Power-on check
 
-1. **Battery unplugged.** Nothing on the motor shafts yet, or everything free to turn and nothing touching the drills.
-2. USB only, power loop plug out: flash the firmware (README.md). Serial Monitor at 115200. Type `z`: expect `0x40` and
-   `0x4a` (or `0x4b`).
-3. Antenna on the VTX (it can burn out without one). Unplug USB. Insert the power loop plug. Nothing moves, nothing gets
+This is run sheet step 4.12: both decks in the frame, all joints made, **lid, covers and tail cover still off**, nothing on the motor
+shafts, the two drill motors on the table. (The two decks alone were powered once before that, on the bench supply:
+`docs/build/ELECTRONICS_BUILD.md` section 4.8, part A.)
+
+1. **Battery unplugged.** Look over the joints. Nothing touches the motor shafts.
+2. USB only, power loop plug out: the cable goes straight into the XIAO. Flash the firmware if it is not on yet (README.md). Serial
+   Monitor at 115200. Type `z`: expect `0x40` and `0x4a` (or `0x4b`).
+3. Antenna on the VTX (it can burn out without one). Unplug USB. Insert the power loop plug, a finger on the white socket (the tail
+   cover holds it later, not yet; the same when you pull the plug). Nothing moves, nothing gets
    warm. Join WiFi `KEDGE`.
 4. Open `http://192.168.4.1`. The status must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail about 7 to 8.4 V, and
    `battery ok` (charge the cells if it says `low` or `critical`).
-5. Go on with BENCH_TEST.md.
+5. Go on with BENCH_TEST.md. While the deploy motor runs keep a finger on top of it: the lid that holds it down is not on yet.
 
 ## Drill direction check
 

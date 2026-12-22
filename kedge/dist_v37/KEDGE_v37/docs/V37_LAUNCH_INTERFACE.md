@@ -4,6 +4,13 @@
 belly z -21 lying flat. Everything here is the same as v36 (`V36_LAUNCH_INTERFACE.md`) except what is listed. Nothing in base/ was
 edited.
 
+## 0. Round 6 (22 Dec, night): what changed for the base
+
+- The pods' axle is 1.5 HIGHER: pivot x 50, z 11.0 (was 9.5); deploy angle 49.75 deg (was 46.75). Folded, the drill hubs' band is z 1.65 to
+  20.35 (|y| to 32.4), the lobes' tops z about 17.8. Nothing is wider, nothing reaches lower, length and tail face unchanged.
+- "+y left" = the side on your left when the nose points at you (from behind it is the other way round).
+- Mass and CG (final): 254.7 g; folded (82.41, 0.08, 1.33), pods down (80.25, 0.08, -3.28), leg out (80.5, 0.08, 1.22); out37/mass_props.json (totals).
+
 ## 1. What is the same as v36
 
 - Folded outer shape and envelope: x 0 to 160, y -32.4 to 32.4 (64.7 wide), z -21.0 to 22.0 (v36 21.9: the leg worm box's

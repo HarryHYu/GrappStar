@@ -15,7 +15,9 @@ P = json.load(open(os.path.join(OUT, "parts.json")))["P"]; FIT = P["FIT"]
 A = dict(h=0.3, R=P["LEG_CHEEK_R"], tine=tuple(P.get("TINE_C", (11.0, 3.0, 3.0))), y0=P["CH_Y0"], y1=P["CH_Y1"], bore_r=(P["LEG_CPL_D"] + 0.10) / 2,
          slot_deg=-90.0, slot_w=3.5, slot_y=[P["CH_Y0"] - 0.5, P["LEG_STUB"] + 0.4], fix_x=10.0, E=3500.0, nu=0.35, T=305.0, gap=FIT.get("snug", 0.03),
          nflat=P.get("LEG_CPL_NF", 1), hex_f=P.get("LEG_CPL_HF", 2.8) + FIT.get("snug", 0.03), hex_rot=P.get("LEG_CPL_ROT", 0.0),
-         top_f=P["LEG_CPL_FLAT"] + FIT.get("snug", 0.03), flat_z=P["LEG_CPL_FLAT"] + FIT.get("snug", 0.03))
+         top_f=(P["LEG_CPL_FLAT"] + FIT.get("snug", 0.03)) if not P.get("LEG_DRIVE_DEG") else None, flat_z=P["LEG_CPL_FLAT"] + FIT.get("snug", 0.03),
+         drive_deg=P.get("LEG_DRIVE_DEG"), dgap=None)      # round 5: drive_deg = the cheek bore's flats (the others are relieved to the round);
+                                                          # dgap = extra gap per flat (mm), a print error: which flats touch first
 A.update(json.loads(sys.argv[3]) if len(sys.argv) > 3 else {})
 h = A["h"]; R = A["R"]; tx_, tz_, tr_ = A["tine"]
 xs = np.arange(-R - 0.5, tx_ + tr_ + 0.25, h); zs = np.arange(-R - 0.5, max(R, tz_ + tr_) + 0.5, h); ys = np.arange(A["y0"], A["y1"] - 1e-9, h)
@@ -35,12 +37,12 @@ def in_hull(x, z):
     return ins | band
 S = in_hull(XC, ZC)
 NF = A.get("nflat", 1); HF = A.get("hex_f", 2.83); HROT = math.radians(A.get("hex_rot", 90.0))
+ANG = [math.radians(a) for a in A["drive_deg"]] if A.get("drive_deg") else [HROT + 2 * math.pi * i / NF for i in range(NF)]
 def in_bore(x, z):
     if NF == 1:
         return ((x ** 2 + z ** 2) <= A["bore_r"] ** 2) & (z <= A["flat_z"])
     ok = (x ** 2 + z ** 2) <= A["bore_r"] ** 2
-    for i in range(NF):
-        a_ = HROT + 2 * math.pi * i / NF
+    for a_ in ANG:
         ok &= (x * math.cos(a_) + z * math.sin(a_)) <= HF
     if A.get("top_f"): ok &= z <= A["top_f"]
     return ok
@@ -94,16 +96,18 @@ if NF == 1:
     flat = (pz >= A["flat_z"] - h * 0.6) & (np.abs(px) < math.sqrt(max(A["bore_r"] ** 2 - A["flat_z"] ** 2, 0)) + 0.01)
     r_ = np.hypot(px, pz); nxn = np.where(flat, 0.0, px / np.maximum(r_, 1e-9)); nzn = np.where(flat, 1.0, pz / np.maximum(r_, 1e-9))
 else:                                                     # the flat whose plane is nearest, else radial (the arcs)
-    r_ = np.hypot(px, pz); nxn = px / np.maximum(r_, 1e-9); nzn = pz / np.maximum(r_, 1e-9); flat = np.zeros(len(px), bool)
-    for i in range(NF):
-        a_ = HROT + 2 * math.pi * i / NF; d_ = px * math.cos(a_) + pz * math.sin(a_)
+    r_ = np.hypot(px, pz); nxn = px / np.maximum(r_, 1e-9); nzn = pz / np.maximum(r_, 1e-9); flat = np.zeros(len(px), bool); ONS = []
+    for a_ in ANG:
+        d_ = px * math.cos(a_) + pz * math.sin(a_)
         on = (d_ >= HF - h * 0.6) & (np.abs(-px * math.sin(a_) + pz * math.cos(a_)) <= math.sqrt(max(A["bore_r"] ** 2 - HF ** 2, 0)) + 0.01)
-        nxn = np.where(on, math.cos(a_), nxn); nzn = np.where(on, math.sin(a_), nzn); flat |= on
+        nxn = np.where(on, math.cos(a_), nxn); nzn = np.where(on, math.sin(a_), nzn); flat |= on; ONS.append(on)
     if A.get("top_f"):
         on = (pz >= A["top_f"] - h * 0.6) & (np.abs(px) <= math.sqrt(max(A["bore_r"] ** 2 - A["top_f"] ** 2, 0)) + 0.01)
         nxn = np.where(on, 0.0, nxn); nzn = np.where(on, 1.0, nzn); flat |= on
 # the coupler's own surface at that node: its flat sits gap under the bore's flat, its round gap inside the bore's round
 gap = np.full(len(cn), A["gap"])
+if A.get("dgap") and NF > 1:
+    for on, g_ in zip(ONS, A["dgap"]): gap[on] += g_
 kp = 30.0 * E * h
 fixed = np.flatnonzero(NP[:, 0] >= A["fix_x"])
 fixd = np.concatenate([3 * fixed, 3 * fixed + 1, 3 * fixed + 2])
@@ -154,7 +158,7 @@ for sense in (1, -1):
     res["CCW (righting)" if sense > 0 else "CW"] = dict(T=round(T, 1), theta=round(th2, 5), p1=q(p1), across_z_tension=q(lay_z), across_z_shear=q(tau_z),
         across_y_tension=q(lay_y), across_y_shear=q(tau_y), worst_at=[round(float(v), 2) for v in worst], F_flat_N=round(float(fl), 1), F_round_N=round(float(rn), 1),
         contact_nodes=int(act.sum()), coupler_t=[round(float(u[3 * nn]), 4), round(float(u[3 * nn + 1]), 4)])
-R_ = dict(what=__doc__.split("\n")[0], args={k: (list(A[k]) if isinstance(A[k], tuple) else A[k]) for k in ("nflat", "hex_f", "hex_rot", "top_f", "bore_r", "gap", "slot_deg", "slot_w", "slot_y", "y0", "y1", "R", "h", "T", "fix_x")},
+R_ = dict(what=__doc__.split("\n")[0], args={k: (list(A[k]) if isinstance(A[k], tuple) else A[k]) for k in ("nflat", "hex_f", "hex_rot", "top_f", "drive_deg", "dgap", "bore_r", "gap", "slot_deg", "slot_w", "slot_y", "y0", "y1", "R", "h", "T", "fix_x")},
           res=res, seconds=round(time.time() - t0))
 os.makedirs(RES, exist_ok=True); json.dump(R_, open(os.path.join(RES, "legfe37.json"), "w"), indent=1)
 print(json.dumps(R_, indent=1))

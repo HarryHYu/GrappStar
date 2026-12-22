@@ -2,82 +2,82 @@ leg ...
 leg cuts ...
 tail envelope ...
 frame ...
-  edge chamfers frame          1317 edges, 691.8 mm (0.6: 1083, 0.4: 115, 0.25: 119), left 444, 127.2 mm3 off
-  round-off frame             22 spots (r 0.5 opening), 5.12 mm3 off, watertight True
-frame                [141.   52.6  41.6] vol  41.15 cm3 wt=True solids=1 t=580s
+  edge chamfers frame          1004 edges, 604.0 mm (0.6: 859, 0.4: 71, 0.25: 74), left 284, 112.7 mm3 off
+  round-off frame             32 spots (r 0.5 opening), 9.24 mm3 off, watertight True
+frame                [141.   52.6  41.6] vol  41.41 cm3 wt=True solids=1 t=260s
 tail plate, covers, nose, caps, carrier, deck ...
   edge chamfers tail_plate     482 edges, 237.3 mm (0.6: 439, 0.4: 43, 0.25: 0), left 8, 35.9 mm3 off
-tail_plate           [ 4. 42. 40.] vol   3.72 cm3 wt=True solids=1 t=588s
+tail_plate           [ 4. 42. 40.] vol   3.72 cm3 wt=True solids=1 t=269s
 /home/user/grappstar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
   center_mass = integrated[1:4] / volume
-  edge chamfers cover_top      512 edges, 206.8 mm (0.6: 484, 0.4: 14, 0.25: 14), left 11, 36.7 mm3 off
-cover_top            [93.9 26.2  8.5] vol   5.36 cm3 wt=True solids=1 t=591s
-  edge chamfers hatch          48 edges, 82.3 mm (0.6: 42, 0.4: 4, 0.25: 2), left 4, 15.9 mm3 off
-hatch                [24.  21.9  4.9] vol   0.69 cm3 wt=True solids=1 t=592s
-cover_belly          [135.7  26.2   8. ] vol   6.44 cm3 wt=True solids=1 t=592s
+  edge chamfers cover_top      488 edges, 202.3 mm (0.6: 461, 0.4: 13, 0.25: 14), left 20, 35.8 mm3 off
+cover_top            [93.9 26.2  8.5] vol   5.36 cm3 wt=True solids=1 t=271s
+  edge chamfers hatch          22 edges, 42.7 mm (0.6: 22, 0.4: 0, 0.25: 0), left 4, 8.7 mm3 off
+hatch                [24.6 21.9  2.4] vol   0.52 cm3 wt=True solids=1 t=272s
+cover_belly          [135.7  26.2   8. ] vol   6.44 cm3 wt=True solids=1 t=272s
   edge chamfers nose           147 edges, 122.3 mm (0.6: 123, 0.4: 12, 0.25: 12), left 89, 19.4 mm3 off
-nose                 [20.  41.4 36.4] vol   5.38 cm3 wt=True solids=1 t=611s
-cap_L                [24.5  4.8 13.2] vol   0.67 cm3 wt=True solids=1 t=611s
-cap_R                [24.5  4.8 13.2] vol   0.67 cm3 wt=True solids=1 t=611s
-leg_carrier          [19.2 15.  26.5] vol   2.33 cm3 wt=True solids=1 t=611s
-deck                 [100.9  22.    1.2] vol   2.48 cm3 wt=True solids=1 t=611s
-cell_pad_1           [20.   2.6  5.3] vol   0.20 cm3 wt=True solids=1 t=611s
-cell_pad_2           [20.   2.6  5.3] vol   0.20 cm3 wt=True solids=1 t=611s
-deck2                [99.1 21.7  1.2] vol   2.38 cm3 wt=True solids=1 t=611s
-  edge chamfers righting_leg   438 edges, 430.6 mm (0.6: 419, 0.4: 0, 0.25: 19), left 37, 78.2 mm3 off
-righting_leg         [130.5  36.4  12.1] vol   4.04 cm3 wt=True solids=1 t=613s
-leg_coupler_L        [5.6 6.4 5.3] vol   0.12 cm3 wt=True solids=1 t=613s
-leg_coupler_R        [5.6 6.4 5.3] vol   0.12 cm3 wt=True solids=1 t=613s
-leg_plug_L           [6.5 5.8 5.5] vol   0.09 cm3 wt=True solids=1 t=613s
-leg_plug_R           [6.5 5.8 5.5] vol   0.09 cm3 wt=True solids=1 t=613s
+nose                 [20.  41.4 36.4] vol   5.38 cm3 wt=True solids=1 t=291s
+cap_L                [24.5  4.8 13.2] vol   0.67 cm3 wt=True solids=1 t=291s
+cap_R                [24.5  4.8 13.2] vol   0.67 cm3 wt=True solids=1 t=291s
+leg_carrier          [19.2 15.  26.5] vol   2.24 cm3 wt=True solids=1 t=291s
+deck                 [101.   22.    1.2] vol   2.55 cm3 wt=True solids=1 t=291s
+cell_pad_1           [20.   2.6  5.3] vol   0.20 cm3 wt=True solids=1 t=291s
+cell_pad_2           [20.   2.6  5.3] vol   0.20 cm3 wt=True solids=1 t=291s
+deck2                [99.1 21.7  1.2] vol   2.44 cm3 wt=True solids=1 t=292s
+  edge chamfers righting_leg   266 edges, 218.3 mm (0.6: 247, 0.4: 0, 0.25: 19), left 37, 38.9 mm3 off
+righting_leg         [130.5  36.4  12.1] vol   4.14 cm3 wt=True solids=1 t=293s
+leg_coupler_L        [6.  6.1 5.5] vol   0.12 cm3 wt=True solids=1 t=294s
+leg_coupler_R        [6.  6.1 5.5] vol   0.12 cm3 wt=True solids=1 t=294s
+leg_plug_L           [6.5 5.8 5.5] vol   0.09 cm3 wt=True solids=1 t=294s
+leg_plug_R           [6.5 5.8 5.5] vol   0.09 cm3 wt=True solids=1 t=294s
 drills ...
-  edge chamfers drill_leg_L    93 edges, 73.1 mm (0.6: 85, 0.4: 4, 0.25: 4), left 6, 13.1 mm3 off
-drill_leg_L          [34.  18.9 27.4] vol   3.85 cm3 wt=True solids=1 t=616s
-drill_leg_L_auger    [93.9 18.7 18.7] vol   6.83 cm3 wt=True bodies=1 (mesh) t=637s
-drill_leg_L_motor    [24.3 10.  12. ] vol   2.67 cm3 wt=True solids=1 t=637s
-drill_leg_L_shaft    [56.   2.8  2.8] vol   0.35 cm3 wt=True solids=1 t=637s
-drill_leg_L_nut      [7.4 5.5 6.4] vol   0.08 cm3 wt=True bodies=2 (mesh) t=637s
-drill_leg_L_wire     [ 1.  17.2 17.2] vol   0.04 cm3 wt=True bodies=1 (mesh) t=637s
-drill_leg_L_lead     [6.  4.2 8.2] vol   0.02 cm3 wt=True bodies=2 (mesh) t=637s
-drill_lead_L_span    [6.7 6.5 6.5] vol   0.02 cm3 wt=True bodies=2 (mesh) t=638s
-drill_lead_L         [41.   6.9  6.2] vol   0.15 cm3 wt=True bodies=1 (mesh) t=638s
-  edge chamfers drill_leg_R    93 edges, 73.1 mm (0.6: 85, 0.4: 4, 0.25: 4), left 6, 13.1 mm3 off
-drill_leg_R          [34.  18.9 27.4] vol   3.85 cm3 wt=True solids=1 t=640s
-drill_leg_R_auger    [93.9 18.7 18.7] vol   6.85 cm3 wt=True bodies=1 (mesh) t=656s
-drill_leg_R_motor    [24.3 10.  12. ] vol   2.67 cm3 wt=True solids=1 t=656s
-drill_leg_R_shaft    [56.   2.8  2.8] vol   0.35 cm3 wt=True solids=1 t=656s
-drill_leg_R_nut      [7.4 5.5 6.4] vol   0.08 cm3 wt=True bodies=2 (mesh) t=656s
-drill_leg_R_wire     [ 1.  17.2 17.2] vol   0.04 cm3 wt=True bodies=1 (mesh) t=656s
-drill_leg_R_lead     [6.  4.2 8.2] vol   0.02 cm3 wt=True bodies=2 (mesh) t=656s
-drill_lead_R_span    [6.7 6.5 6.5] vol   0.02 cm3 wt=True bodies=2 (mesh) t=656s
-drill_lead_R         [41.   6.9  6.2] vol   0.15 cm3 wt=True bodies=1 (mesh) t=657s
-coupler_L            [ 9.  22.6  8.4] vol   1.32 cm3 wt=True solids=1 t=657s
-coupler_R            [ 9.  22.6  8.4] vol   1.32 cm3 wt=True solids=1 t=657s
-cell_1               [36.9 18.7 18.7] vol   9.91 cm3 wt=True solids=1 t=657s
-cell_2               [36.9 18.7 18.7] vol   9.91 cm3 wt=True solids=1 t=657s
-n20_leg              [11.9 12.  33. ] vol   3.95 cm3 wt=True solids=1 t=657s
-leg_shaft            [ 3.  19.   2.5] vol   0.12 cm3 wt=True solids=1 t=657s
-n20_deploy           [11.9 12.  33. ] vol   3.95 cm3 wt=True solids=1 t=657s
-deploy_shaft         [ 3.  30.   2.5] vol   0.19 cm3 wt=True solids=1 t=657s
-drv8833_1            [20.3 12.7  3.5] vol   0.90 cm3 wt=True solids=1 t=657s
-drv8833_2            [20.3 12.7  3.5] vol   0.90 cm3 wt=True solids=1 t=657s
-ina219               [25.7 20.3  4.7] vol   2.45 cm3 wt=True solids=1 t=657s
-bno085               [25.7 22.8  4.8] vol   2.79 cm3 wt=True solids=1 t=657s
-mp1584               [22.3 17.   4. ] vol   1.50 cm3 wt=True solids=1 t=657s
-vtx                  [42.2 19.9  6. ] vol   5.06 cm3 wt=True solids=1 t=657s
-bms_2s               [40.8  2.1  8. ] vol   0.69 cm3 wt=True solids=1 t=657s
-xiao                 [22.8 17.7  4.5] vol   1.18 cm3 wt=True solids=1 t=657s
-camera               [18.3 14.  14.6] vol   3.33 cm3 wt=True solids=1 t=657s
-contacts_front_spring [3. 9. 9.] vol   0.19 cm3 wt=True solids=1 t=657s
-contacts_mid_strip   [ 0.3  9.  13.3] vol   0.02 cm3 wt=True solids=1 t=657s
-contacts_rear_plate  [0.8 9.  9. ] vol   0.05 cm3 wt=True solids=1 t=657s
-jst_loop             [5.6 5.  7.4] vol   0.21 cm3 wt=True solids=1 t=657s
-jst_charge           [5.6 5.  9.9] vol   0.27 cm3 wt=True solids=1 t=657s
-antenna              [22.  3.  3.] vol   0.16 cm3 wt=True solids=1 t=657s
-xiao_antenna         [20.   0.3  3.6] vol   0.02 cm3 wt=True solids=1 t=657s
-capacitor            [ 8.  8. 12.] vol   0.60 cm3 wt=True solids=1 t=657s
-screws               [139.6  62.1  31.6] vol   0.62 cm3 wt=True solids=5 t=657s
-inserts              [135.1  48.6  26.5] vol   0.35 cm3 wt=True solids=5 t=657s
-ballast              [ 8.8 26.7  6.8] vol   0.40 cm3 wt=True solids=1 t=657s
-tow_line             [13.6  8.3  4. ] vol   0.06 cm3 wt=True bodies=1 (mesh) t=657s
-parts: 65 L = 160.0 t = 657 s
+  edge chamfers drill_leg_L    103 edges, 71.3 mm (0.6: 85, 0.4: 9, 0.25: 9), left 13, 12.7 mm3 off
+drill_leg_L          [34.  18.9 27.2] vol   3.73 cm3 wt=True solids=1 t=298s
+drill_leg_L_auger    [93.9 18.7 18.7] vol   6.83 cm3 wt=True bodies=1 (mesh) t=314s
+drill_leg_L_motor    [24.3 10.  12. ] vol   2.67 cm3 wt=True solids=1 t=314s
+drill_leg_L_shaft    [56.   2.8  2.8] vol   0.35 cm3 wt=True solids=1 t=314s
+drill_leg_L_nut      [7.4 5.5 6.4] vol   0.08 cm3 wt=True bodies=2 (mesh) t=314s
+drill_leg_L_wire     [ 1.  17.2 17.2] vol   0.04 cm3 wt=True bodies=1 (mesh) t=314s
+drill_leg_L_lead     [6.  4.2 8.2] vol   0.02 cm3 wt=True bodies=2 (mesh) t=314s
+drill_lead_L_span    [6.6 6.5 7.6] vol   0.02 cm3 wt=True bodies=1 (mesh) t=314s
+drill_lead_L         [41.2  6.9  6.7] vol   0.15 cm3 wt=True bodies=1 (mesh) t=314s
+  edge chamfers drill_leg_R    103 edges, 71.3 mm (0.6: 85, 0.4: 9, 0.25: 9), left 13, 12.7 mm3 off
+drill_leg_R          [34.  18.9 27.2] vol   3.73 cm3 wt=True solids=1 t=318s
+drill_leg_R_auger    [93.9 18.7 18.7] vol   6.85 cm3 wt=True bodies=1 (mesh) t=334s
+drill_leg_R_motor    [24.3 10.  12. ] vol   2.67 cm3 wt=True solids=1 t=334s
+drill_leg_R_shaft    [56.   2.8  2.8] vol   0.35 cm3 wt=True solids=1 t=334s
+drill_leg_R_nut      [7.4 5.5 6.4] vol   0.08 cm3 wt=True bodies=2 (mesh) t=334s
+drill_leg_R_wire     [ 1.  17.2 17.2] vol   0.04 cm3 wt=True bodies=1 (mesh) t=334s
+drill_leg_R_lead     [6.  4.2 8.2] vol   0.02 cm3 wt=True bodies=2 (mesh) t=334s
+drill_lead_R_span    [6.6 6.5 7.6] vol   0.02 cm3 wt=True bodies=1 (mesh) t=335s
+drill_lead_R         [41.2  6.9  6.7] vol   0.15 cm3 wt=True bodies=1 (mesh) t=335s
+coupler_L            [ 9.  22.2  8.4] vol   1.28 cm3 wt=True solids=1 t=335s
+coupler_R            [ 9.  22.2  8.4] vol   1.28 cm3 wt=True solids=1 t=335s
+cell_1               [36.9 18.7 18.7] vol   9.91 cm3 wt=True solids=1 t=335s
+cell_2               [36.9 18.7 18.7] vol   9.91 cm3 wt=True solids=1 t=335s
+n20_leg              [12.  10.9 34.2] vol   3.74 cm3 wt=True solids=1 t=335s
+leg_shaft            [ 3.  19.   2.5] vol   0.12 cm3 wt=True solids=1 t=335s
+n20_deploy           [12.  10.9 34.2] vol   3.74 cm3 wt=True solids=1 t=335s
+deploy_shaft         [ 3.  30.   2.5] vol   0.19 cm3 wt=True solids=1 t=335s
+drv8833_1            [20.3 12.7  3.5] vol   0.90 cm3 wt=True solids=1 t=335s
+drv8833_2            [20.3 12.7  3.5] vol   0.90 cm3 wt=True solids=1 t=335s
+ina219               [25.7 20.3  4.7] vol   2.45 cm3 wt=True solids=1 t=335s
+bno085               [25.7 22.8  4.8] vol   2.79 cm3 wt=True solids=1 t=335s
+mp1584               [22.3 17.   4. ] vol   1.50 cm3 wt=True solids=1 t=335s
+vtx                  [42.2 15.3  6. ] vol   2.65 cm3 wt=True solids=1 t=335s
+bms_2s               [40.8  2.1  8. ] vol   0.69 cm3 wt=True solids=1 t=335s
+xiao                 [22.8 17.7  4.5] vol   1.18 cm3 wt=True solids=1 t=336s
+camera               [18.3 14.  14.6] vol   3.33 cm3 wt=True solids=1 t=336s
+contacts_front_spring [3. 9. 9.] vol   0.19 cm3 wt=True solids=1 t=336s
+contacts_mid_strip   [ 0.3  9.  13.3] vol   0.02 cm3 wt=True solids=1 t=336s
+contacts_rear_plate  [0.8 9.  9. ] vol   0.05 cm3 wt=True solids=1 t=336s
+jst_loop             [5.6 5.  7.4] vol   0.21 cm3 wt=True solids=1 t=336s
+jst_charge           [5.6 5.  9.9] vol   0.27 cm3 wt=True solids=1 t=336s
+antenna              [22.  3.  3.] vol   0.16 cm3 wt=True solids=1 t=336s
+xiao_antenna         [20.   0.3  3.6] vol   0.02 cm3 wt=True solids=1 t=336s
+capacitor            [ 8.  8. 12.] vol   0.60 cm3 wt=True solids=1 t=336s
+screws               [139.6  62.1  31.4] vol   0.62 cm3 wt=True solids=5 t=336s
+inserts              [135.1  48.6  26.3] vol   0.35 cm3 wt=True solids=5 t=336s
+ballast              [ 8.8 26.7  6.8] vol   0.40 cm3 wt=True solids=1 t=336s
+tow_line             [13.6  8.3  4. ] vol   0.06 cm3 wt=True bodies=1 (mesh) t=336s
+parts: 65 L = 160.0 t = 336 s

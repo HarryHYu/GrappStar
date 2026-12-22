@@ -13,7 +13,7 @@ Step-by-step wiring, soldering, flashing, first power-on and bench tests for the
 Electronics only. Printed parts, the rail and the reel are in their own guides (they are still being
 refined). Where a step depends on a printed part, it names the run sheet.
 
-State of the sources (8 Dec 2026): dart firmware v4.4 (`firmware/dart`), dart CAD v37 of 22 Dec (`kedge/pack_v37`), base spec
+State of the sources (22 Dec 2026): dart firmware v4.5 (`firmware/dart`), dart CAD v37 of 22 Dec (`kedge/pack_v37`), base spec
 D51 v1.1 (`base/spec/D51.md`), base firmware base-1.3.1 committed (D50; the D51 version base-2.0.0 is in progress), Jetson software as in
 `jetson/README.md`. Every pin and voltage here was checked against the firmware source. Section 8 lists every place
 where the documents disagree and which one this guide follows.
@@ -75,6 +75,12 @@ Which file wins if this guide is older than it:
 ### 1.3 Dart wire, totals from the v37 cut list (cut length, before the 20 percent spare)
 
 <!-- DART_TOTALS_BEGIN -->
+| Gauge | Colour and total mm |
+|---|---|
+| 22 AWG | black 255, red 565 |
+| 24 AWG | black 295, orange 295 |
+| 26 AWG | black 635, orange 90, red 430, white 130 |
+| 28 AWG | black 605, blue 115, green 115, grey 260, orange 115, purple 250, red 290, red/white 300, yellow 130 |
 <!-- DART_TOTALS_END -->
 
 The drill motor leads (43 to 46) must be silicone wire: they flex on every swing.
@@ -270,6 +276,56 @@ through the CAD, plus 10 percent and at least 25 mm. "Same pad" means a second w
 (section 3.1). This table is filled from the cut list by `make_electronics.py`: do not edit it by hand.
 
 <!-- DART_WIRES_BEGIN -->
+| # | From | To | Colour | Gauge | Cut mm | Note |
+|---|---|---|---|---|---|---|
+| 1 | Front spring (B-, cell 1 base) | BMS B- | black | 22 AWG | 35 | solder to the spring tab before the cells go in; out the front bulkhead's left window to the BMS's front end |
+| 2 | BM strip tab (between the cells) | BMS BM | white | 26 AWG | 40 | solder before the cells go in; the tab sits 0.4 under the cell tops |
+| 3 | Rear plate (B+, cell 2 button) | BMS B+ | red | 22 AWG | 70 | out the rear bulkhead's left window, forward beside cell 2 |
+| 4 | BMS B- | Charge socket pin 1 (JST-XH 3-pin, right, tail face) | black | 26 AWG | 155 | balance charge; behind the rear bulkhead to the right header |
+| 5 | BMS BM | Charge socket pin 2 (JST-XH 3-pin, right, tail face) | white | 26 AWG | 90 |  |
+| 6 | BMS B+ | Charge socket pin 3 (JST-XH 3-pin, right, tail face) | red | 26 AWG | 90 |  |
+| 7 | BMS P+ | Power loop socket pin 1 (JST-XH 2-pin, left, tail face) | red | 22 AWG | 80 | the shorting plug is the ON switch |
+| 8 | Power loop socket pin 2 | MP1584 IN+ | red | 22 AWG | 175 | round behind the rear bulkhead to the right, forward beside the cells, up over the front bulkhead |
+| 9 | MP1584 IN+ (same pad) | INA219 VIN+ | red | 22 AWG | 120 | the buck taps before the shunt |
+| 10 | INA219 VIN- | DRV#1 VM (marked VIN) | red | 22 AWG | 65 | motor rail 6.0 to 8.4 V |
+| 11 | DRV#1 VM (marked VIN) | DRV#2 VM (marked VIN) | red | 22 AWG | 55 | deck 2 neighbours |
+| 12 | BMS P- | MP1584 IN- | black | 22 AWG | 70 | main ground |
+| 13 | MP1584 IN- (same pad) | DRV#1 GND | black | 22 AWG | 100 |  |
+| 14 | DRV#1 GND | DRV#2 GND | black | 22 AWG | 50 |  |
+| 15 | MP1584 OUT+ (5.04 V) | Schottky anode (diode stripe toward the XIAO) | orange | 24 AWG | 120 | set and check 5.04 V BEFORE connecting; 1N5817 or SS14 in heat shrink, at the XIAO end |
+| 16 | Schottky cathode (stripe) | XIAO 5V | orange | 24 AWG | 30 | keep it short: the diode sits on the XIAO's 5V pad |
+| 17 | MP1584 OUT- | XIAO GND | black | 24 AWG | 140 |  |
+| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 90 | down through deck 2's left window |
+| 19 | MP1584 OUT- | VTX GND | black | 26 AWG | 80 |  |
+| 20 | VTX 5V in (same pad) | Camera + (red) | orange | 28 AWG | 115 | optional for the MVP: fit the camera, do not wire it yet; forward through the front bulkhead's right window, beside the carrier, through the camera hole |
+| 21 | VTX GND (same pad) | Camera - (black) | black | 28 AWG | 125 |  |
+| 22 | Camera video (yellow) | VTX video in | yellow | 28 AWG | 130 |  |
+| 23 | XIAO 3V3 | DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN) | red/white | 28 AWG | 105 | wakes the driver; meter check first (WIRING.md step B6) |
+| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 50 |  |
+| 25 | XIAO 3V3 | INA219 VCC | red/white | 28 AWG | 90 |  |
+| 26 | INA219 VCC | BNO085 VIN | red/white | 28 AWG | 55 | deck 1 neighbours |
+| 27 | XIAO GND | INA219 GND | black | 28 AWG | 75 |  |
+| 28 | INA219 GND | BNO085 GND | black | 28 AWG | 60 |  |
+| 29 | XIAO D4 | INA219 SDA | blue | 28 AWG | 60 | I2C SDA |
+| 30 | INA219 SDA | BNO085 SDA | blue | 28 AWG | 55 |  |
+| 31 | XIAO D5 | INA219 SCL | green | 28 AWG | 55 | I2C SCL |
+| 32 | INA219 SCL | BNO085 SCL | green | 28 AWG | 60 |  |
+| 33 | XIAO D0 | DRV#1 AIN1 | purple | 28 AWG | 105 | deploy (along deck 2's left edge) |
+| 34 | XIAO D1 | DRV#1 AIN2 | grey | 28 AWG | 95 | deploy (along deck 2's left edge) |
+| 35 | XIAO D2 | DRV#1 BIN1 | purple | 28 AWG | 80 | righting leg (along deck 2's left edge) |
+| 36 | XIAO D3 | DRV#1 BIN2 | grey | 28 AWG | 90 | righting leg (along deck 2's left edge) |
+| 37 | XIAO D8 | DRV#2 AIN1 (only AIN1: NO bridge to BIN1) | purple | 28 AWG | 65 | drills |
+| 38 | XIAO D9 | DRV#2 AIN2 (only AIN2: NO bridge to BIN2) | grey | 28 AWG | 75 | drills |
+| 39 | DRV#1 AOUT1 | Deploy N20 + (red) | red | 28 AWG | 120 | v37: over the front bulkhead, down the right channel, across and down the lead passage behind the holder, forward under the cradle's front wall to the end-cap tabs (never across the belly hooks) |
+| 40 | DRV#1 AOUT2 | Deploy N20 - (black) | black | 28 AWG | 150 |  |
+| 41 | DRV#1 BOUT1 | Leg N20 + (red) | red | 28 AWG | 170 | v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack) |
+| 42 | DRV#1 BOUT2 | Leg N20 - (black) | black | 28 AWG | 195 |  |
+| 43 | DRV#2 AOUT1 | Drill motor RIGHT + (red) | red | 26 AWG | 160 | deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire) |
+| 44 | DRV#2 AOUT2 | Drill motor RIGHT - (black) | black | 26 AWG | 225 |  |
+| 45 | DRV#2 AOUT1 (same pad as the RIGHT red) | Drill motor LEFT - (black) SWAPPED | black | 26 AWG | 175 | reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35) |
+| 46 | DRV#2 AOUT2 (same pad as the RIGHT black) | Drill motor LEFT + (red) SWAPPED | red | 26 AWG | 180 |  |
+| 47 | Capacitor + (long leg, 470 to 1000 uF) | XIAO 5V (the Schottky's cathode side) | orange | 24 AWG | 145 | v36: on the XIAO side of the Schottky, so it holds the XIAO up through a cell-contact bounce; the can stands in the tail bay |
+| 48 | Capacitor - (striped leg) | XIAO GND | black | 24 AWG | 155 |  |
 <!-- DART_WIRES_END -->
 
 The picture shows where each wire lands (you look down on both decks, nose at the bottom, pointing at you). The
@@ -314,7 +370,7 @@ Each step starts POWER OFF (section 2 rule 1). "Check" lines must all pass befor
 - Check: every reading above as stated; INA219 says R100; you know which pad is SLP on each driver.
 
 **D2. Flash the bare XIAO (USB only, nothing soldered to it).** Section 4.7. Click the FPC antenna on first.
-- Check: Serial Monitor shows `KEDGE v4.4 (v35) ready.` (v37 runs the same firmware); `z` finds `0 device(s)`;
+- Check: Serial Monitor shows `KEDGE v4.5 (v37) ready.`; `z` finds `0 device(s)`;
   your phone sees the WiFi network `KEDGE`. This proves the XIAO, the cable and the IDE before any soldering. Unplug
   USB.
 
@@ -472,7 +528,7 @@ Upload over USB:
 3. Upload. Wait for "Hard resetting via RTS pin".
    No port, or the upload fails: hold the XIAO's **B** (boot) button, tap **R** (reset), release B, upload again, then
    tap R once.
-4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v4.4 (v35) ready. 1/! pods down/up ...`
+4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v4.5 (v37) ready. 1/! pods down/up ...`
    (v37 uses the same firmware). Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
    Blank monitor: right port, 115200, tap R.
 
@@ -997,7 +1053,7 @@ progress), `base/spec/D51.md`, the dart's cut list and run sheet (dart rows brou
 | 2 | Drill directions | older sheets (v34) have the mirror: "left clockwise, right anticlockwise", right drill swapped | since v35: left ANTICLOCKWISE, right CLOCKWISE, the LEFT pair swapped (wires 45, 46) |
 | 3 | Sketch header comment and `kedge_logic.h` `DRILL_SIGN` comment | may still say "right drill leads swapped" | comment only, no code effect; the left pair is swapped |
 | 4 | Wire numbers | v37 has 48 wires: the Schottky's own lead became number 16, so every number from the old 16 on moved up by one, and the capacitor's leads are 47 and 48 | `kedge/pack_v37/wire_cut_list.csv` |
-| 5 | Firmware banner | the sketch prints `KEDGE v4.4 (v35) ready.`: v35, v36 and v37 share the firmware | v4.4 text |
+| 5 | Firmware banner | v4.5 prints `KEDGE v4.5 (v37) ready.` | matches |
 | 6 | `firmware/dart/WIRING.md` older notes | sockets "in the flank seats" (v34, v35) or "on the tail cap" (v31, v32) | v37: both at the tail face, left 2-pin ON loop, right 3-pin charge |
 | 7 | DRV8833 pad order | wire lists before 22 Dec used an assumed pad order | the maker's drawing (4.2), and the names printed on the board |
 | 8 | MP1584 numbering | older sheets number the bucks differently ("MP1584 #1 / #2") | labels "BUCK 5V" (dart) and "BUCK 8V" (bench) |

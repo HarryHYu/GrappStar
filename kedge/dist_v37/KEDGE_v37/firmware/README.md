@@ -1,94 +1,90 @@
-# KEDGE dart firmware v4.4 (dart v35, also runs v34)
+# KEDGE dart firmware v4.5 (dart v37, also runs v35 and v36)
 
-Firmware for the KEDGE dart: Seeed XIAO ESP32S3, two DRV8833 drivers, INA219 current sensor, BNO085 IMU. After
-landing it rights the dart if it is not belly down, anchors it, releases it again, records the flight, and takes
-commands over WiFi.
+This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
+socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
+the flight, and takes commands over WiFi.
 
-v4.4 (8 Dec 2026) is v4.3 for the v35 dart: no behaviour change, only the version string and the v35 notes. The v35
-pods hinge at the front and fold back, so their deploy turns the other way from v34. That is set in the WIRING, not in
-the firmware: the deploy N20's two leads are swapped at DRV#1 AOUT1 / AOUT2 (cut list wires 38 / 39) and
-`PINS[DEPLOY].sign` stays +1. On v35 the LEFT drill's leads are the swapped pair (the left pod has the left-hand auger).
-WIRING.md "v35: read this first" and BENCH_TEST.md steps 3, 3b and 4 have the checks.
+## First flash and first look (one page, about 30 minutes)
 
-v4.3 (9 Nov 2026) is for the v34 dart: three motor channels. DRV#1 A = pods (deploy), DRV#1 B = the righting leg (the
-old kick channel and N20), DRV#2 A = both drills. No foot and no kick leg: DRV#2 B and D6 / D7 are not wired, keys
-`4` / `$` are refused. `/auto`: righting (belly up: the leg flips it end over end; on a flank: both pods roll it with
-the drills off; the policy of the study sim, kedge/sim_righting), then pods down with the drills spinning. Details:
-API.md "/auto" and "Changes from v4.2 to v4.3".
+**The rule: the power loop plug (the ON switch in the dart's tail) is OUT whenever the USB cable is in.** Never both.
+
+**A. Once, on the Mac**
+
+1. Install Arduino IDE 2 (arduino.cc).
+2. File > Preferences (Mac: Settings) > Additional boards manager URLs, paste:
+   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+3. Tools > Board > Boards Manager: search `esp32`, install **esp32 by Espressif Systems** (3.3.x).
+4. Tools > Manage Libraries: install **Adafruit BNO08x** and say yes to its extra libraries.
+
+**B. Flash**
+
+1. Plug OUT. USB-C cable (one that carries data) from the Mac to the XIAO.
+2. File > Open `firmware/dart/kedge_dart/kedge_dart.ino`. A second tab, `kedge_logic.h`, opens with it.
+3. Tools > Board > esp32 > **XIAO_ESP32S3**. Tools > Port: the one that appeared (`/dev/cu.usbmodem...`). Change nothing
+   else.
+4. Click the arrow (Upload). You should see: `Done uploading` or `Hard resetting via RTS pin`.
+   No port, or an error: hold the tiny **B** button on the XIAO, tap **R**, let go of B, upload again, then tap R once.
+
+**C. First look, still on USB**
+
+| Do | You should see | If not |
+|---|---|---|
+| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.5 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
+| type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
+| type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
+| type `4`, Enter | `refused: no foot on this dart` | |
+
+Nothing can move on USB alone: the motors get power only from the battery side.
+
+**D. First look on its own power** (wired and meter-checked, WIRING.md)
+
+1. Pull the USB cable. Video antenna clicked on. Hands away from the drills. Put the power loop plug in.
+   You should see: nothing moves, nothing gets warm in 30 seconds. Anything hot or smelling: plug out at once.
+2. On the phone or Mac join WiFi `KEDGE`, password `grappstar` ("no internet" is normal). Open `http://192.168.4.1`.
+   You should see: `IDLE`, `INA219 ok`, `BNO085 ok`, a rail of 7 to 8.4 V, `battery ok`.
+3. Hold a button on the page: that motor runs. Let go: it stops at once. The big STOP button stops everything.
+4. Go on with BENCH_TEST.md, step 1. It says which way every motor must turn and which numbers to write down.
+
+The board gets warm after a while with its WiFi on. That is normal; pull the plug when you are not using it.
+
+## Flashing again later over WiFi
+
+USB unplugged, power loop plug in, Mac on WiFi `KEDGE`. Tools > Port > network port `kedge`, Upload. All motors stop and
+the dart disarms when the upload starts.
+
+## Files
 
 | File | What |
 |---|---|
 | `kedge_dart/kedge_dart.ino` | the sketch (hardware: pins, PWM, I2C, WiFi, web page, HTTP API) |
 | `kedge_dart/kedge_logic.h` | all control logic (sequences, safety, flight detection, flight log), plain C++ |
-| `test/test_logic.cpp`, `test/run_tests.sh` | PC tests of the logic against a motor model and synthetic IMU traces |
-| `API.md` | the HTTP API for the Jetson (contract C2) |
-| `WIRING.md`, `wiring/` | wire cut list, change list from v29, diagram |
-| `BENCH_TEST.md` | how to check every motor and sensor before closing the hull |
-| `tools/sync_kedge_fw.sh` | copies this firmware into `kedge/fw/` (that folder is a synced copy; run_tests.sh checks it) |
-| `tools/wires_v4.py` | regenerates `wiring/` (run from the repo root; needs python3 with numpy, graphviz `dot`, and `kedge/out30`. Another graphviz version gives harmless image differences) |
-| `sim/` | host simulator: the real sketch compiled on Linux with stub Arduino headers, serving the real HTTP API (`make && python3 test_sim.py`) |
-| `REPORT.md` | build-day report |
+| `WIRING.md` | pin map, meter checks, motor directions |
+| `BENCH_TEST.md` | how to check every motor and sensor, and the numbers to write into the firmware |
+| `API.md` | the HTTP interface the Jetson uses (contract C2), every status field and fault |
+| `FAILURE_MODES.md` | what can go wrong and what the firmware does about it |
+| `test/` | PC tests of the logic (motor model, synthetic flights) and a random-operation test |
+| `sim/` | the real sketch compiled on Linux against simulated hardware, serving the real web page |
+| `tools/sync_kedge_fw.sh` | copies this firmware into `kedge/fw/` (run it after every change; run_tests.sh checks it) |
 
-## Arduino IDE setup (once)
+## For arduino-cli users
 
-1. Install Arduino IDE 2 (arduino.cc).
-2. File > Preferences > Additional boards manager URLs, add:
-   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
-3. Tools > Board > Boards Manager: search `esp32`, install **esp32 by Espressif Systems** (3.3.x tested; 2.0.17 also
-   compiles).
-4. Sketch > Include Library > Manage Libraries: install **Adafruit BNO08x** (say yes to its dependencies, Adafruit
-   BusIO). The INA219 is read directly, so the Adafruit INA219 library is no longer needed (having it installed does no
-   harm).
-5. Open `firmware/dart/kedge_dart/kedge_dart.ino` (the folder name must stay `kedge_dart`; `kedge_logic.h` sits next to
-   it and opens as a second tab).
+```
+arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli lib install "Adafruit BNO08x"
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all firmware/dart/kedge_dart
+```
 
-## Tested versions (`arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all`)
-
-v4.3, 9 Nov 2026: esp32 core 3.3.12 (XIAO_ESP32S3, USB CDC On Boot Enabled) compiles with no warnings from the sketch:
-1,025,367 B flash (30 %), 70,852 B RAM (21 %). v4.1, 7 Nov 2026: esp32 core 3.3.12 and 2.0.17 compile with no warnings
-from the sketch (Adafruit BNO08x 1.2.7, arduino-cli 1.5.2-rc.1). The table below is v4 (3 Nov).
-
-| esp32 core | Result | Flash | RAM |
-|---|---|---|---|
-| 3.3.12 (latest) | OK, no warnings from the sketch | 1,014,379 B (30 %) | 70,500 B (21 %) |
-| 3.3.2 | OK, no warnings from the sketch | 1,018,875 B (30 %) | 68,512 B (20 %) |
-| 2.0.17 | OK, no warnings from the sketch | 805,405 B (24 %) | 66,968 B (20 %) |
-
-Libraries: Adafruit BNO08x 1.2.7, plus Adafruit BusIO 1.17.4 and Adafruit Unified Sensor 1.1.15 (installed with it).
-arduino-cli 1.5.2-rc.1.
-Note for arduino-cli users: on this board the menu value for "USB CDC On Boot: Enabled" is `CDCOnBoot=default` and
-`CDCOnBoot=cdc` means Disabled (the sketch then refuses to compile, on purpose).
-
-## Board settings
-
-- Tools > Board > esp32 > **XIAO_ESP32S3**.
-- Tools > **USB CDC On Boot: Enabled** (the default for this board). If it is Disabled, the sketch will not compile.
-- Leave the rest at the defaults.
-
-## Upload over USB
-
-1. **Battery unplugged** (power loop plug out). Never have the battery plug and USB in together while you work.
-2. Plug the XIAO into the Mac with a USB-C data cable.
-3. Tools > Port: pick the one that appears (Mac `/dev/cu.usbmodem...`, Linux `/dev/ttyACM0`, Windows `COM3` or similar).
-4. Click Upload (arrow). Wait for "Hard resetting via RTS pin" / "Done uploading".
-   If the port does not appear or the upload fails: hold the XIAO's **B** (boot) button, tap **R** (reset), release
-   B, then upload again. After such an upload, tap R once.
-5. Tools > Serial Monitor, 115200 baud, "No line ending". You should see `KEDGE v4.4 (v35) ready` and the key list.
-   Type `z` and press Enter: expect `I2C device at 0x40` (INA219) and `0x4a` (BNO085; some boards answer at `0x4b`, also fine).
-
-## Upload over WiFi (after the first USB upload)
-
-USB unplugged, power loop plug in. Join WiFi `KEDGE` (password `grappstar`). Tools > Port > network port `kedge`. Upload. Motors stop, any sequence is
-aborted and the dart disarms when the upload starts.
+v4.5, 22 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,026,295 B flash (30 %),
+70,900 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
+refuses to compile, on purpose).
 
 ## Driving it
 
 - Web page: join `KEDGE`, open `http://192.168.4.1`. Hold a button or key to run, release to stop.
 - Serial Monitor: type a key and press Enter, each press runs 1.5 s.
-- v4.1 page buttons `video on` / `video off` (optional switch, WIRING.md); third status line: battery, orientation,
-  video.
+- Page buttons `video on` / `video off` (optional switch, WIRING.md); third status line: battery, orientation, video.
 - Keys: `1`/`!` pods down/up, `2`/`@` righting leg out (over the nose)/back (fold), `3`/`#` drills in/out (`4`/`$`
-  refused: no foot on v34), space or `s` STOP,
+  refused: no foot), space or `s` STOP,
   `a` auto-anchor, `r` release, `A` arm/disarm (auto-anchor on landing), `+`/`-` speed, `i` current, `b` attitude,
   `p` status, `f` flight log summary, `z` I2C scan, `h` help.
 - Jetson: see `API.md`.
@@ -107,19 +103,22 @@ aborted and the dart disarms when the upload starts.
 - INA219 missing: manual keys only (on timers), auto and release refused. BNO085 missing: no arming, no flight log.
 - A stuck I2C bus is recovered (9 clocks and a Wire restart). If the web loop hangs for 30 s while nothing moves, the
   dart is not armed or in flight, and no OTA upload runs, it restarts itself.
-- v4.1: `/auto` refuses when the battery is critical (6.4 V at rest; `/release` always runs). In soil the pods are
+- `/auto` refuses when the battery is critical (6.4 V at rest; `/release` always runs). In soil the pods are
   milled down in pulses (up to 150 s; loam about 90 s). Released drills that stick are rocked before `DRILL_JAM`.
-- v4.3: a dart on its side or back is righted first (one motor at a time, drills off, 6 moves at most, then fault
+- A dart on its side or back is righted first (one motor at a time, drills off, 6 moves at most, then fault
   `NOT_UPRIGHT`); the leg's far stop in air is normal; the pods never deploy with the leg out.
-- v4.2: the deploy guard stops the pods when the drill pair reaches 67 % of its stall (`depth_limited`): the main
-  safeguard that the sleeves can still be backed out in firmer loam. v32 drives the sleeves directly (`DRILL_SIGN` +1).
+- The deploy guard stops the pods when the drill pair reaches 67 % of its stall (`depth_limited`): the main safeguard
+  that the drills can still be backed out in firmer loam.
+- v4.5: the drills are at full speed before their tips touch the ground, they run on until the tail is back down, and an
+  anchor with the tail still up says so (`tail_up`).
 - **Power on with the leg and the pods folded** (drive them to stall toward fold with `@` and `!` before loading the
   dart). The firmware counts their travel from power-on to tell a jam from the fold stop.
 
 ## Tuning
 
-The current thresholds in `kedge_logic.h` (`struct Tuning`) are from the v29 bench numbers at 8 V. Measure the real
-ones with BENCH_TEST.md steps 3 to 5 and write them in at step 10. Then run the PC tests.
+The current limits and travel times in `kedge_logic.h` (`struct Tuning`) are guesses from motor data and older bench
+numbers at 8 V. Measure the real ones with BENCH_TEST.md steps 3 to 5 and 9 and write them in at step 10. Then run the PC
+tests, `tools/sync_kedge_fw.sh`, and upload.
 
 ## PC tests
 
@@ -141,20 +140,10 @@ Needs Linux, g++, make, pthread, python3, and for the page check node 18+ with P
 (`npm i playwright && npx playwright install chromium`).
 
 ```
-cd firmware/dart/sim && make && python3 test_sim.py      # 15 HTTP tests against the real sketch
+cd firmware/dart/sim && make && python3 test_sim.py      # 16 HTTP tests against the real sketch
 python3 test_jetson_client.py                            # 10 tests: the Jetson's own dart client against the real sketch (C2)
 node test_page.js                                        # 12 checks of the web page in headless Chromium (one logged 409 is expected)
 ./kedge_sim --port 8790                                  # then open http://localhost:8790 (the real web page)
 ```
 
 `/sim/launch`, `/sim/state` and `/sim/set?k=v` drive the simulated hardware (see `sim/sim_main.cpp`).
-
-## Compile check without the IDE (optional)
-
-Run from the repo root:
-
-```
-arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
-arduino-cli lib install "Adafruit BNO08x"
-arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all firmware/dart/kedge_dart
-```

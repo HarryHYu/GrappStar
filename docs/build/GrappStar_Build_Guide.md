@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-11 13:59 Sydney time from commit `6c0bb2d`.
+Built 2026-12-23 04:21 Sydney time from commit `7a287a2`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -17,56 +17,72 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 ## First session back: what to do, in order
 
-Everything else waits until these are done. The measuring takes an afternoon; nothing has to be bought.
+One afternoon. Nothing has to be bought. The printer does the waiting: start a print, do the next thing, come back.
 
-### 1. Read (15 minutes)
+### 1. Read (10 minutes)
 
 - Build guide sections 1 (what the system is) and 2 (safety).
-- The rule for every wiring step: battery unplugged first.
+- The one rule for everything with wires: **battery unplugged before you touch, add or move a wire.** On the dart: the power loop plug
+  (the ON switch in the tail) out, and never in together with the USB cable.
 
-### 2. Measure (1 to 2 hours; caliper, kitchen scale, water bottles, phone camera)
+### 2. Start the first two prints (white or light PLA)
 
-Take a photo of every caliper reading and put them in a new folder `originals/measure_2026-11/` (create it).
-Write each number into `docs/build/MEASURE_RESULTS.md` (a fill-in sheet; print it).
+| Print | Time | What for |
+|---|---|---|
+| `base/stages/0_measuring_card/measuring_card.3mf` | about 1 hour | measures the open wiper gearbox from photos |
+| `kedge/pack_v37/plate_0_PLA_fit_coupon.3mf` | about 2 hours | finds the right clearances for the dart on your printer |
 
-1. Wiper motor (MEASURE_LIST A1 to A5, A8): output shaft diameter and flats, end thread and length, the mount hole
-   pattern (press the motor face onto paper), the housing size, the boss and hub.
-2. Launch springs (B1 to B3), safety glasses on while a loaded spring hangs: free length with a steel rule or
-   tape (the spring is longer than a caliper), then hang about 1, 2 and 3 kg of water bottles (weigh each load:
-   W1, W2, W3 in kg) from ONE spring and measure hook to hook each time (L1, L2, L3 in mm). Both springs.
-   `python3 base/physics/calib.py spring L0 W1:L1 W2:L2 W3:L3` gives the rate, the initial tension and the force
-   at full cock, for each spring. Enter the mean of the three springs' rate and initial tension; the STRONGEST
-   spring's force at full cock decides the spring anchor holes (MEASURE_LIST B4: over 38.4 N, hole set F).
-3. Small parts (group H): CSK20PP keyway depths, BTS7960 heatsink height and hole spacing.
-4. Count the parts box (group C): 8 mm steel rod (about 190 mm), 693ZZ left after the dart (the D51 base needs 2),
-   three Century C-243 springs, two CSK20PP, resistors (2 x 10 k, 1 k, 680 R, 100 k, 22 k), spare XT60s, and the coupon extras
-   (MEASURE_LIST C21).
-5. Update the design with the numbers (build guide section 14, "After you measure"): the easy way is to open
-   Claude Code in the repo, give it MEASURE_RESULTS.md and ask it to enter the numbers in params.py and re-run the
-   base pipeline and the physics. By hand: the commands are in that section.
+Next in the queue: `base/stages/1_fit_test/1a_fit_test_PLA.3mf` (3 hours, the same for the base), then
+`kedge/pack_v37/plate_0b_TPU_fit_coupon_rings.3mf` (TPU, half an hour).
 
-### 3. Buy
+### 3. While it prints: flash both boards (1 hour, USB cable only)
 
-- Nothing. The compact reel (D51h) dropped the 608: its stub runs in plain printed bushings.
+No battery anywhere. Each page has a table with what you should see at every step.
 
-### 4. Print first (test pieces only)
+1. The dart's board (thumbnail size, USB-C): `firmware/dart/README.md`, "First flash and first look", parts A to C.
+2. The base's board (finger length, two USB sockets): `firmware/base/README.md`, "First flash and first look", parts A to C.
 
-1. The dart fit coupon (`kedge/pack_v30/fit_coupon.stl`, 20 minutes). Check it against run sheet section 4.
-2. The base fit coupon (`base/pack/fit_coupon/coupon_plate_1.3mf`, PLA; checks in its COUPON.md; skip tile A, the 608
-   seats) and the two base risk coupon plates (`base/pack/coupons/risk_plate_1_PLA.3mf` PLA, `risk_plate_2_PPA-CF.3mf` PPA-CF: hardened
-   nozzle, dry spool) and the test sheet `COUPON_TEST.pdf` (test stage 0). Every check must pass before the big
-   base parts. The coupons need a few bought parts (C21) and one each of F693ZZ, 693ZZ and a CSK20PP.
-3. The dart plates A and B do not wait for the base coupon or the measurements: start them once the dart fit
-   coupon passes.
+If something does not look like the table: write down what you see, exactly, and send it. That is worth more than guessing.
 
-### 5. Do NOT do yet
+### 4. The measuring photos (15 minutes)
 
-- Do not print the big base parts until the coupons pass AND the measurements are in params.py and the pipeline
-  has been re-run (the motor adapter, can stay and wiper shaft coupler depend on them).
-- Do not connect the LiPo to anything new. No wiring with a battery plugged in, ever.
-- Do not fit the launch springs (they go on at test stage 5).
-- Do not fire anything. When the time comes: never without the tether tied on.
-- Do not plug the dart into the Mac with its power loop plug in.
+`base/stages/0_measuring_card/0_measuring_card.pdf`: open the wiper motor, lay it in the printed card, take four photos, send them.
+Two printed parts of the motor drive wait for these photos.
+
+### 5. The springs (15 minutes, safety glasses on)
+
+For each launch spring: its length from hook to hook with a ruler, unloaded (L0). Then hang it from a strong hook and hang about 1, 2 and 3 kg of
+water bottles on it, one after the other (weigh each load), and measure hook to hook each time. Send the numbers. Say how many
+springs you have: the base works with two, three shoot further.
+
+### 6. The fit tests (30 minutes, when the prints are done)
+
+- Dart: `kedge/pack_v37/KEDGE_v37_run_sheet.pdf` section 0. For every row write down the number of notches that fits best.
+- Base: `base/stages/1_fit_test/1_fit_test.pdf`. For every test write down one, two or three dots.
+
+Send both lists. The big parts are then made to fit your printer. Do not file anything: too tight is a result too.
+
+### 7. If there is time: the motor test
+
+Print `base/stages/2_motor/2a_shaft_and_arm.3mf` and `2b_motor_plate.3mf` (they do not depend on the photos) and read
+`base/stages/2_motor/2_motor.pdf`. The test itself needs parts 2c and 2d, which wait for the photos.
+
+### 8. Do NOT do yet
+
+- Do not print the big parts of the base or the dart in the expensive filament before the fit lists are worked in.
+- Do not connect the big battery to anything new. That comes with `firmware/base/WIRING.md` and its meter checks.
+- Do not fit the launch springs. The first draws are done with rubber bands (`firmware/base/BENCH_TEST.md` part 2).
+- Do not fire anything. When the time comes: never without the line tied on.
+
+### What comes after
+
+| Then | Where |
+|---|---|
+| Wire the base electronics, first power, bare motor | `firmware/base/WIRING.md`, `firmware/base/BENCH_TEST.md` part 1 |
+| Wire the dart, first power, each motor | `docs/build/ELECTRONICS_BUILD.md` section 4, `firmware/dart/BENCH_TEST.md` |
+| Teach the base its motor and the pull on the line | `firmware/base/CALIBRATION.md` |
+| Rubber bands, one spring, two, three; then the field | `firmware/base/BENCH_TEST.md` part 2, `docs/build/TEST_PLAN.md` |
+| How hard the dart holds in the lawn | `kedge/DART_PULLTEST.md` |
 
 
 # 1. What the system is
@@ -102,9 +118,9 @@ Three parts:
   - Brain: an ESP32-S3 DevKitC on USB from the Jetson, a BTS7960 for the wiper, and three printed contact switches
     (an M3 screw head touching an M3 nut): SW_HOME (carriage home), SW_SEATED (dart in the carriage) and SW_INDEX (a
     6-bump cam on the coupler: the wiper angle).
-- **Dart (KEDGE).** 42 mm x 152 mm, its own XIAO ESP32S3, 2S 18350 pack, WiFi access point. After landing a kick
-  leg swings over the nose and plants a foot auger, then two drill pods swing down and screw in. A nose camera
-  sends analog video at 5.8 GHz.
+- **Dart (KEDGE v37).** 42 mm x 160 mm, about 255 g, its own XIAO ESP32S3, 2S 18350 pack, WiFi access point. After
+  landing a leg swings over the nose and rolls it upright, then two drill pods swing down, tips raked back toward the
+  rover, and screw in. The line is tied to the frame at the tail. A nose camera sends analog video at 5.8 GHz.
 
 How they talk: the Jetson talks to the base over USB serial (JSON lines, `firmware/base/PROTOCOL.md`) and to the dart
 over WiFi (HTTP at 192.168.4.1, `firmware/dart/API.md`). Video is analog 5.8 GHz into the USB capture.
@@ -116,7 +132,7 @@ the big gear resets); the dart flies, lands and
 anchors; `tow` winds the line to the tension limit (40 N default, 50 N cap) and the worm holds it; the dart lets go;
 `retrieve` reels it in and pulls it tail first up the rail into the carriage until SW_SEATED; `cock` again.
 
-Range today (D51 with the D52 winch drum, from `base/out/d51/physics/d51_physics.json`, rail fixed at 34 degrees, measured from the ground point under the rail pivot): about 6.8 m with the 1.5 N drag pad on the winch drum (0.54 N of line drag), leaving the rail at about 9.2 m/s; about 7.3 m with a 1 N pad. These numbers change after the spring, wiper and drum drag measurements; rebuild the guide.
+Range today (D51 with the D52 winch drum, from `base/out/d51/physics/d51_physics.json`, rail fixed at 34 degrees, measured from the ground point under the rail pivot): about 6.0 m with the 0.5 N drag pad on the winch drum (0.36 N of line drag), leaving the rail at about 8.2 m/s; about 5.2 m with a 1 N pad. These numbers change after the spring, wiper and drum drag measurements; rebuild the guide.
 
 The drag pad's force (section 14) refits it; the full note is in section 12.
 
@@ -154,7 +170,7 @@ Read this before any hands-on step.
 - **Battery unplugged before you touch, add or move any wire.** On the dart that means the power loop plug out. The
   first XIAO died from wiring with the battery live.
 - Order for every power-up: USB cables in first, battery last. Power-down: battery out first. The base ESP32 may stay on
-  the Mac's USB while the battery goes in (firmware/base/WIRING.md Part D does this), but never plug the USB in
+  the Mac's USB while the battery goes in (firmware/base/WIRING.md Part C does this), but never plug the USB in
   while the battery is in. The dart: never USB and the power loop plug in at the same time.
 - Check for shorts with the meter on beep before the first power-on of anything you wired: red to black must not beep.
 - The 3S LiPo can deliver over 100 A into a short. Keep the 20 A and 10 A fuses in their leads. Never bypass them.
@@ -175,16 +191,17 @@ Read this before any hands-on step.
 
 ## Mechanical
 
-- The wiper motor is strong (about 15 N m) and self-locking. Hands out of the gears, the reel drive and the rail
-  while the battery is plugged in. The reel's lane shaft beside the rail and the three gears behind the reel turn
-  whenever the wiper turns: no guard in the MVP, so keep fingers and loose clothing away.
-- **Stopping (the same everywhere):** 1. send `estop` or `stop` (D51: both stop the wiper; there is nothing to park).
+- The wiper motor is strong (about 15 N m) and self-locking. Hands out of the gears, the winch and the rail
+  while the battery is plugged in. The main shaft, the hand crank end and the winch gears turn whenever the motor turns and have no
+  guard: keep fingers and loose clothing away, and take the hand crank off before the battery goes in.
+- **Stopping (the same everywhere):** 1. send `estop` or `stop` (both stop the motor).
   2. If anything still moves, pull lead #2's XT60: the wiper loses power, the Jetson stays up. Keep that plug within
   arm's reach whenever the base is powered; it is the physical kill switch. 3. Only then the main battery plug.
 - **Cutting power freezes stored energy, it does not release it.** The wiper worm self-locks and the big gear has a
   backstop, so a drawn spring and a line under tension stay loaded with the power off. The dart has its own battery.
-- **D51 cannot de-cock.** The backstop stops the big gear turning back, so a cocked carriage is emptied only by
-  firing it, tether tied on, area clear. If the firmware cannot fire (a fault you cannot clear), unload by hand:
+- **A drawn launcher cannot be let down again.** A one-way bearing stops the big gear turning back, so it is emptied only by
+  firing it, tether tied on, area clear. Count it as loaded from the moment `cock` is sent, and as able to go off by itself while
+  it is being drawn: a wrong setting or a worn part could let go early. So clear the area before `cock`, not before `fire`. If the firmware cannot fire (a fault you cannot clear), unload by hand:
   battery out (the worm and the backstop hold the spring where it is), safety glasses on, stand to the side, and
   unhook ONE spring at a time from its anchor pin with a hook tool (a bent coat-hanger wire or a long screwdriver
   through the hook), never with fingers in the hook. Then the carriage is slack and safe.
@@ -196,14 +213,13 @@ Read this before any hands-on step.
   hooks every session, cock only as part of a shot. The spring hooks have little margin at full draw (about 40 N
   each against the 38.4 N rating of the Century C-243, decision D30): stand beside the base, not behind or in front
   of the springs.
-- **Line under tension:** the worm holds the line and nothing at the base lets it off (a forward run would cock the
-  launcher, not pay line out). During any pull (hand test or tow) stand beside or behind the rover, never in line
-  with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart. Calibrate the
-  current-to-tension number (MEASURE_LIST G9) before any tow.
+- **Line under tension:** the motor's gearbox holds the line, also with the power off. During any pull (hand test or tow) stand beside or behind the rover, never in line
+  with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart.
+  Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow.
 - Chock or brake the rover during every shot and every tow. Strap the LiPo down under a cover on the rover.
 - **Picking up a landed dart:** send dart STOP, check it reads IDLE (an armed dart can start anchoring when moved),
   then pull its loop plug before you touch it.
-- The dart is about 250 g leaving the rail at about 7.6 m/s: about 7 J, like a hard-thrown cricket ball, with sharp
+- The dart is about 250 g leaving the rail at about 8 m/s: about 8 J, like a hard-thrown cricket ball, with sharp
   augers. From the first spring test on: safety glasses on, nobody in front of the rail or within 2 m to either side,
   and the area in front clear for 30 m.
 - Before every shot: look along the rail, call "firing" out loud, keep hands off the rail and carriage.
@@ -264,175 +280,27 @@ keys, tweezers, kitchen scale, luggage scale, tape measure, safety glasses, thin
 ## Base bill of materials (from the model)
 
 
-*From `base/out/d51/BOM.md`:*
-
-### Bill of materials
-
-#### Printed parts
-
-| part | subsystem | material | qty | mass g each | mass g total | notes |
-|---|---|---|---|---|---|---|
-| drum_index_block | drum | PLA | 1 | 8.1 | 8.1 | SW_INDEX block: 2 x M3 x 20 through the D51 drive bracket bosses, tapped into the block, M3 nut contact |
-| drum_index_lever | drum | PLA | 1 | 0.9 | 0.9 | SW_INDEX lever on the 6-bump coupler cam (D12 fallback encoder) |
-| drum_magnet_cap | drum | PLA | 1 | 1.9 | 1.9 | Spigot end cap (the D50 magnet cap, no magnet in D51): holds the main shaft endwise against the sleeve end, M3 x 6 onto the flat |
-| drum_shear_pin | drum | PLA | 6 | 0.3 | 1.6 | Torque limiter shear pin d4.8 (about 7 N m), prints lying; print 6, 5 are spares |
-| frame_can_stay | frame | PLA | 1 | 28.4 | 28.4 | can stay: post on the motor plate (2 x M3 x 12 into plate inserts), cable tie or hose clamp round the can through the cradle slots; reprint with the adapter |
-| frame_cheek_r | frame | PLA | 1 | 205.4 | 205.4 | motor plate (y -10..0, front face = the spec's y 0): window for the puck adapter, 8 rim holes (M3 x 12 from the front into the puck lip), bridge to the motor leg (2 x M3 x 12), can stay and hood inserts; carved round the other subsystems |
-| frame_deck_1 | frame | PLA | 1 | 138.8 | 138.8 | deck: M3 inserts for every frame foot; 3 x M3 rover holes (it is its own drill template) |
-| frame_deck_2 | frame | PLA | 1 | 316.0 | 316.0 | deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template) |
-| frame_ebay | frame | PLA | 1 | 175.3 | 175.3 | electronics bay: ESP32-S3 cradle (USB slot), BTS7960 on standoffs with vents, DRV8833, MP1584, HX711 pockets, fuse cradle, wire exits with tie anchors |
-| frame_ebay_esp_clamp | frame | PLA | 1 | 1.6 | 1.6 | ESP32 hold-down over the module end, 2 x M3 x 8 into the cradle posts |
-| frame_ebay_lid | frame | PLA | 1 | 71.4 | 71.4 | bay lid: grille over the BTS7960, 4 x M3 into the corner bosses |
-| frame_motor_leg | frame | PLA | 1 | 117.3 | 117.3 | motor support leg (prints upright): 4 x M3 x 10 into the deck, 2 x M3 x 12 along y into the bridge behind the motor plate |
-| launch_carriage | launch | PLA | 1 | 59.6 | 59.6 | Carriage: rack, shoes, dart cradle, pusher with tether hole, spring arms and pegs, SW feet |
-| launch_carriage_yoke | launch | PLA | 1 | 30.0 | 30.0 | Bolted yoke: both spring arms (hit the stop, d8.1 holes for the 8 mm steel rod spring pegs, D5 holes at y +-56 empty), cross bar, keys, SW_SEATED block, rigid SW_HOME foot. Prints on the peg boss bottoms and key plates (w 62) |
-| launch_drive_washer | launch | PLA | 1 | 0.2 | 0.2 | Spacer washer: drive gear hub to the left cheek |
-| launch_gear_clip | launch | PLA | 1 | 0.6 | 0.6 | C clip on the stub groove beyond the left cheek |
-| launch_gear_washer | launch | PLA | 1 | 0.8 | 0.8 | Spacer washer on the stub: big gear hub to the left cheek |
-| launch_muzzle_roller | launch | PLA | 1 | 0.5 | 0.5 | Lip roller at the carriage front: the tether bends down over it in tow and retrieval (groove r 6 for the 1 mm line), 693ZZ inside |
-| launch_muzzle_washer_l | launch | PLA | 1 | 0.0 | 0.0 | Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot |
-| launch_muzzle_washer_r | launch | PLA | 1 | 0.0 | 0.0 | Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot |
-| launch_rail_front | launch | PLA | 1 | 137.8 | 137.8 | Rail front piece: shoe track end, spring anchor posts with straps, muzzle tie |
-| launch_rail_mid | launch | PLA | 1 | 178.0 | 178.0 | Rail mid piece: shoe track, cheeks on the sleeve, big gear stub bosses (slot right, D hole left), lever seats, strut pilots (the old aim lug holes) |
-| launch_rail_rear | launch | PLA | 1 | 126.6 | 126.6 | Rail rear piece: shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the winch frame flange; no tether pulley: the line runs straight from the reel eye on the axis) |
-| launch_rail_splice_l | launch | PLA | 1 | 0.3 | 0.3 | Top splice strap over the front rail joint (4 x M3 x 10 self tap) |
-| launch_rail_splice_r | launch | PLA | 1 | 0.3 | 0.3 | Top splice strap over the front rail joint (4 x M3 x 10 self tap) |
-| launch_seat_clip | launch | PLA | 1 | 0.1 | 0.1 | Head cap on the plunger pin (rests on the yoke block) |
-| launch_spring_bridge | launch | PLA | 1 | 44.8 | 44.8 | Spring bridge: the centre spring's anchor fork over the dart path (10 mm over the dart), legs outside the front anchor posts, 2 x M3 x 12 per leg into the post faces; prints upside down |
-| launch_stop_frame_l | launch | PLA | 1 | 32.7 | 32.7 | Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs |
-| launch_stop_frame_r | launch | PLA | 1 | 32.7 | 32.7 | Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs |
-| launch_stop_spring_l | launch | PLA | 1 | 84.6 | 84.6 | Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall |
-| launch_stop_spring_r | launch | PLA | 1 | 84.6 | 84.6 | Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall |
-| launch_sw_home | launch | PLA | 1 | 0.8 | 0.8 | SW_HOME printed flex lever on the right rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %) |
-| launch_sw_seated | launch | PLA | 1 | 0.8 | 0.8 | SW_SEATED printed flex lever on the left rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %) |
-| base_jetson_tray | winch | PLA | 1 | 43.8 | 43.8 | Jetson tray on the deck front: ports at the deck edge, 4 x M3 x 10 into deck inserts, a strap round the kit |
-| launch_end_block | winch | PLA | 1 | 147.5 | 147.5 | End block and strut in one plate on the rail's outer wall: the launch sleeve end bushing with the thrust lip, the pad that fixes the rail at 34 deg (2 x M3 x 20 into the old aim lug pilots), 4 x M3 x 10 into deck inserts |
-| winch_bracket | winch | PLA | 1 | 90.5 | 90.5 | Drive bracket: idler axle bore and boss, the SW_INDEX block bosses, deck foot (4 x M3 x 10 into deck inserts); prints standing on its foot (the plate is a vertical wall, no support) |
-| winch_frame | winch | PLA | 1 | 74.8 | 74.8 | Drum frame (one print, on the rear plate's block face, 5 walls): rear plate on the rail-rear block (4 x M3 x 20 from the block front), gear cheek and mid cheek bushings (the mid cheek is the collar's out-stop), far cheek with the bushing ring, the finger bar |
-| drum_coupler | drum | PPA-CF | 1 | 89.1 | 89.1 | Coupler: 7 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring |
-| drum_coupler_hub | drum | PPA-CF | 1 | 14.6 | 14.6 | Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole |
-| drum_shaft | drum | PPA-CF | 1 | 53.7 | 53.7 | Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot) |
-| frame_motor_adapter | frame | PPA-CF | 1 | 302.7 | 302.7 | puck adapter: slotted M6 holes (+-4 mm) for the motor bosses, rear lip with 8 M3 inserts for the rim screws; reprint when the motor is measured |
-| launch_big_gear | launch | PPA-CF | 1 | 163.7 | 163.7 | Big gear m2.5: sector layer 27 of 40 teeth (rack, v10 release teeth) + full 40T layer (drive), SW_GAP cam bump, on the rail pin |
-| launch_drive_gear | launch | PPA-CF | 1 | 29.9 | 29.9 | Drive gear m2.5 26T, sprag #1 inside on an integral key rib |
-| launch_gear_stub | launch | PPA-CF | 1 | 18.8 | 18.8 | D51 fixed d20 stub for the big gear: head on the right cheek, key rib in sprag #2's inner race, D flat in the left cheek (takes the backstop torque), C clip groove; prints lying on its flat |
-| launch_seat_plunger | launch | PPA-CF | 1 | 1.0 | 1.0 | SW_SEATED plunger: foot pad + stem with a 45 deg chamfer, clip groove on top |
-| launch_seat_pushrod | launch | PPA-CF | 1 | 0.2 | 0.2 | SW_SEATED pushrod d3.2 with the stem slot |
-| launch_sleeve | launch | PPA-CF | 1 | 69.9 | 69.9 | Launch sleeve d20 with its hex ring (slides on the main shaft hex, drives the sleeve both ways; prints ring down), flange, key rib for sprag #1, journals |
-| launch_yoke_peg_l | launch | PPA-CF | 1 | 1.2 | 1.2 | Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred |
-| launch_yoke_peg_m | launch | PPA-CF | 1 | 0.8 | 0.8 | Centre spring peg across the yoke post fork (printed PPA-CF lying down, layers along the pin: 40 N in double shear; 1.4 g moving instead of 7 g of steel), pressed in |
-| launch_yoke_peg_r | launch | PPA-CF | 1 | 1.2 | 1.2 | Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred |
-| winch_bushing | winch | PPA-CF | 1 | 6.6 | 6.6 | Far bushing ring: in the far cheek's d35 seat round the shaft's d24 far journal, 2 x M3 x 8 |
-| winch_collar | winch | PPA-CF | 1 | 30.3 | 30.3 | Screw collar d46 x 18 with the internal 2-start thread and 6 dog teeth 5 tall: PPA-CF 100 percent, printed on its plain face (thread axis vertical, no support) |
-| winch_dog_ring | winch | PPA-CF | 1 | 12.1 | 12.1 | Dog ring: near flange r 31.5 and 6 dog teeth 5 tall, on the drum's hub hex (CA); printed on its flange face |
-| winch_drum | winch | PPA-CF | 1 | 19.2 | 19.2 | Drum: core r 20 x 10 wide, far flange r 31.5, hub hex for the dog ring; printed on the far flange. Light (about 14 g) so it spins up gently with the dart |
-| winch_finger | winch | PPA-CF | 1 | 3.1 | 3.1 | Finger and drag pad (one print lying on its side, the 0.8 leaves in the layer plane): 2 x M3 x 10 from under the frame bar; the collar leaf makes the collar lag (it screws in on BACKWARD, out on FORWARD), the pad leaf brakes the drum rim lightly |
-| winch_gear | winch | PPA-CF | 1 | 14.5 | 14.5 | Drum gear 16T m2.5 face 12 on the shaft's D end (a drop of CA) |
-| winch_idler | winch | PPA-CF | 1 | 161.4 | 161.4 | Idler 76T m2.5 face 12, spoked; runs on the PPA-CF axle pin |
-| winch_idler_axle | winch | PPA-CF | 1 | 7.4 | 7.4 | Idler axle pin d16 with a head: PPA-CF 100 percent, printed lying on its flat (layers along the pin), pressed into the drive bracket |
-| winch_shaft | winch | PPA-CF | 1 | 57.1 | 57.1 | Drum shaft with the 2-start screw (d24, lead 36, 45 deg flanks): PPA-CF 100 percent, 5 walls, printed STANDING on its d24 far journal end with a brim (screw and shoulder cone need no support) |
-
-#### Printed totals
-
-| material | parts | mass g | filament m (1.75 mm) |
-|---|---|---|---|
-| PLA | 42 | 2239 | 750.7 |
-| PPA-CF | 22 | 1058 | 352.1 |
-
-#### Bought parts
-
-##### Bearings
-
-| item | count | used by |
-|---|---|---|
-| 693ZZ 3x8x4 | 1 | launch_muzzle_roller_brg |
-| CSK20PP 20x47x14 sprag #1 | 1 | launch_sprag |
-| CSK20PP 20x47x14 sprag #2 (backstop) | 1 | launch_backstop |
-
-##### Fasteners
-
-| item | count | used by |
-|---|---|---|
-| M3 nut | 2 | launch_sw_seated_nut, launch_sw_home_nut |
-| M3 nyloc nut | 1 | launch_muzzle_roller_axle |
-| M3x16 SHCS | 1 | launch_muzzle_roller_axle |
-| M3x6 SHCS | 2 | launch_sw_seated_screw, launch_sw_home_screw |
-
-##### Other
-
-| item | count | used by |
-|---|---|---|
-| (part of the wiper motor) | 1 | frame_wiper_shaft |
-| 12 V car wiper motor (self-locking worm), 2-wire rebuild | 1 | frame_wiper_motor |
-| 8 mm steel rod, 14 long, ends deburred | 1 | launch_anchor_pin_m |
-| 8 mm steel rod, cut to length (see note), ends deburred | 2 | launch_anchor_pin_l, launch_anchor_pin_r |
-| BTS7960 43 A module (IBT-2) | 1 | frame_pcb_bts7960 |
-| Century C-243 (5/8 x 6-1/2 in x 0.054 in wire) extension spring | 3 | launch_spring_l_hook_a, launch_spring_r_hook_a, launch_spring_m_hook_a |
-| Dyneema braid 1 mm (LINE) | 9 | launch_line_a0, launch_line_a1, launch_line_a2, launch_line_a3, launch_line_a4, launch_line_a5, launch_line_a6, launch_line_a7, launch_line_a8 |
-| Dyneema braid 1 mm, 12 m (LINE) | 1 | winch_line_pack |
-| Espressif ESP32-S3-DevKitC-1-N8 | 1 | frame_pcb_esp32 |
-| inline ATO fuse holder + 20 A fuse | 1 | frame_fuse_20a |
-| KEDGE v35 dart (reference, built separately) | 1 | launch_dart |
-| launch_line_p (bought, no bought_ref) | 1 | launch_line_p |
-| launch_spring_l_0 (bought, no bought_ref) | 1 | launch_spring_l_0 |
-| launch_spring_l_1 (bought, no bought_ref) | 1 | launch_spring_l_1 |
-| launch_spring_l_2 (bought, no bought_ref) | 1 | launch_spring_l_2 |
-| launch_spring_l_3 (bought, no bought_ref) | 1 | launch_spring_l_3 |
-| launch_spring_l_4 (bought, no bought_ref) | 1 | launch_spring_l_4 |
-| launch_spring_l_hook_c (bought, no bought_ref) | 1 | launch_spring_l_hook_c |
-| launch_spring_m_0 (bought, no bought_ref) | 1 | launch_spring_m_0 |
-| launch_spring_m_1 (bought, no bought_ref) | 1 | launch_spring_m_1 |
-| launch_spring_m_2 (bought, no bought_ref) | 1 | launch_spring_m_2 |
-| launch_spring_m_3 (bought, no bought_ref) | 1 | launch_spring_m_3 |
-| launch_spring_m_4 (bought, no bought_ref) | 1 | launch_spring_m_4 |
-| launch_spring_m_hook_c (bought, no bought_ref) | 1 | launch_spring_m_hook_c |
-| launch_spring_r_0 (bought, no bought_ref) | 1 | launch_spring_r_0 |
-| launch_spring_r_1 (bought, no bought_ref) | 1 | launch_spring_r_1 |
-| launch_spring_r_2 (bought, no bought_ref) | 1 | launch_spring_r_2 |
-| launch_spring_r_3 (bought, no bought_ref) | 1 | launch_spring_r_3 |
-| launch_spring_r_4 (bought, no bought_ref) | 1 | launch_spring_r_4 |
-| launch_spring_r_hook_c (bought, no bought_ref) | 1 | launch_spring_r_hook_c |
-| NVIDIA Jetson Orin Nano developer kit (in hand) | 1 | base_jetson |
-| perfboard 55 x 31 (dividers, pull-downs, 3V3 and GND buses), 2 x M3 x 10 on wall bosses | 1 | frame_perfboard |
-
-Parts that are not printed and have no bought_ref: launch_spring_l_hook_c, launch_spring_l_0, launch_spring_l_1, launch_spring_l_2, launch_spring_l_3, launch_spring_l_4, launch_spring_r_hook_c, launch_spring_r_0, launch_spring_r_1, launch_spring_r_2, launch_spring_r_3, launch_spring_r_4, launch_spring_m_hook_c, launch_spring_m_0, launch_spring_m_1, launch_spring_m_2, launch_spring_m_3, launch_spring_m_4, launch_line_p.
-
-
-#### D51 hardware (all in hand; counts from the build steps)
-
-| item | count | where |
-|---|---|---|
-| M3 x 4 x 5 heat-set insert | 40 | deck 20 (motor leg, drive bracket, end block, bay, Jetson tray), motor plate 4, puck rim 8, electronics bay 8 |
-| M3 x 25 SHCS + washer + nyloc | 15 | deck to the rover plate (drill 3.4 mm) |
-| M3 x 6 SHCS | 8 | SW_HOME, SW_SEATED and SW_INDEX contact screws, end cap on the spigot flat, bay lid 4 |
-| M3 x 8 SHCS | 4 | winch far bushing ring 2, ESP32 clamp 2 |
-| M3 x 10 SHCS | 36 | motor leg 4, drive bracket 4, end block 4, Jetson tray 4, bay floor pads 4, yoke 2, contact lever roots 2, splice straps 8, perfboard 2, winch finger 2 |
-| M3 x 12 SHCS | 20 | leg bridge 2, puck rim 8, can stay 2, stop frame rear feet 4, spring bridge legs 4 |
-| M3 x 16 SHCS | 5 | stop frame front feet 4, lip roller axle 1 |
-| M3 x 20 SHCS | 20 | rail flange pairs 8, stop spring draw screws 4, SW_INDEX block 2, end block pad 2, winch frame to the rail block 4 |
-| M3 nut | 11 | rail flanges 8, contacts 3 |
-| M3 nyloc | 1 | lip roller axle |
-| M6 bolt and nut (motor bosses) | 3 | wiper on the puck (size per MEASURE A4 / A8) |
-| Cable ties | 6 | can stay, wire strain relief, the Jetson strap 2 |
-| CA glue | 1 | winch dog ring on the drum hub, drum gear on the shaft, idler pin end |
+> NOT IN THE REPO YET: `base/out/d51/BOM.md` (written by cad-infra (assembly pipeline)). Re-run `python3 docs/build/make_guide.py` after it lands and this section fills in.
 
 
 # 4. Printing
 
 Printer: Bambu X2D (bed 256 x 256 x 260 mm). PLA for everything except loaded gears and keyed shafts, which are
-PPA-CF (the print list says which).
+PPA-CF (the print list says which). The dart's frame, leg and small load parts are PPA-CF, its covers PETG, its nose
+and clamps TPU, its drills PLA.
 
 Print settings (the 3MF files carry geometry only: set material and settings in Bambu Studio for each plate):
 
 | Plate | Material | Layer | Walls | Infill | Top / bottom | Hole compensation |
 |---|---|---|---|---|---|---|
-| Dart fit coupon, dart plates A and B | PLA | 0.16 mm | 4 | 40% gyroid | 5 / 5 | start at 0; adjust from the dart fit coupon (run sheet section 4) |
+| Dart, every plate (0, 0b, T, U, A to E) | by plate | 0.2 mm | 4 | **100 %** | solid | 0; the fit coupon tells which notch fits (run sheet section 1) |
 | Base fit coupon, risk plate 1 | PLA | 0.2 mm | 4 | 40% gyroid | 5 / 5 | 0 ("print as exported") |
 | Risk plate 2 | PPA-CF | 0.2 mm | 6 | 60% gyroid | 6 / 6 | 0 |
 | Base plates, PLA | PLA | 0.2 mm | 4 | 40% gyroid | 5 / 5 | 0, unless the coupons showed a fit off |
 | Base plates, PPA-CF | PPA-CF | 0.2 mm | 6 | 60% gyroid | 6 / 6 | 0, unless the coupons showed a fit off |
 
-Supports: none on the coupon plates and the dart plates. The base plates do need them: the D51 print sheet
+Supports: dart plates as the run sheet's print table says (tree, build plate only, under the frame and the leg; none on
+the coupons). The base plates do need them: the D51 print sheet
 (`base/out/d51/pack/PRINT_SHEET.pdf`) lists the parts that need supports; turn supports on in Bambu Studio for
 those (type tree, "On build plate only"). The two carriage stop flexures, the gears and every winch part printed in
 PPA-CF (the drum shaft with its screw, the collar, the drum, the dog ring, the idler pin, the finger, the bushing)
@@ -447,7 +315,7 @@ Dry the spool first (about 80 C for 8 hours in a filament dryer, or the printer'
 absorbs water and prints weak and stringy otherwise). Use the Bambu PPA-CF profile for temperatures. Print with the
 room ventilated, and wear a dust mask when sanding or trimming CF parts.
 
-Order: dart fit coupon first (20 minutes, checks your printer's hole sizes), then the base fit coupon
+Order: dart fit coupon first (about 3 hours, checks every fit and the motor pocket), then the base fit coupon
 (`base/pack/fit_coupon/coupon_plate_1.3mf`, PLA) and the two base risk coupon plates (below, test stage 0), then the dart plates, then the base once the coupons pass and the wiper and spring numbers
 are in (section 1, order of work).
 
@@ -784,29 +652,46 @@ Write the numbers you chose and the date at the top of fits.py as a comment, for
 
 ## Dart prints
 
-Dart plates (in `kedge/pack_v30/`, also inside `kedge/dist_v30/KEDGE_v30_build_pack.zip` under `print/`):
+Dart plates (in `kedge/pack_v37/`). Order: 0 and 0b (fit coupons), T, U and D (PLA fit test), then A to E:
 
-- `kedge/pack_v30/plate_A_hull.3mf`
-- `kedge/pack_v30/plate_B_legs_tray.3mf`
-- `kedge/pack_v30/fit_coupon.stl` (print this first, 20 minutes)
+- `kedge/pack_v37/plate_0_PLA_fit_coupon.3mf`
+- `kedge/pack_v37/plate_0b_TPU_fit_coupon_rings.3mf`
+- `kedge/pack_v37/plate_A_PPA-CF_frame_leg.3mf`
+- `kedge/pack_v37/plate_B_PPA-CF_parts.3mf`
+- `kedge/pack_v37/plate_C_PETG_case.3mf`
+- `kedge/pack_v37/plate_D_TPU_nose_clamps_plugs.3mf`
+- `kedge/pack_v37/plate_E_PLA_augers.3mf`
+- `kedge/pack_v37/plate_T_PLA_fit_test.3mf`
+- `kedge/pack_v37/plate_U_PLA_fit_test.3mf`
 
-| Dart part | Print pose | Size on bed mm | Volume cm3 |
-|---|---|---|---|
-| hull_top | split face down (on the bed), saddle up | 121 x 50 x 35 | 17.41 |
-| hull_bottom | split face down, belly up | 121 x 42 x 21 | 11.5 |
-| nose | tip down on the bed (flat Ø22), spigot up | 42 x 42 x 27 | 8.25 |
-| tail_cap | end face down, spigot up (no supports) | 42 x 42 x 15 | 7.13 |
-| tray | keel down on the bed; discs stand up, decks bridge 26 mm between discs | 109 x 39 x 36 | 15.98 |
-| kick_leg | on its side (pole axis horizontal, hub face down) | 119 x 15 x 15 | 8.7 |
-| drill_leg_L | upright, motor pocket open to the top (as installed folded) | 46 x 15 x 13 | 3.37 |
-| drill_leg_R | upright, motor pocket open to the top (as installed folded) | 46 x 15 x 13 | 3.37 |
-| drill_leg_L_auger | base down, nut slot sideways | 17 x 17 x 73 | 5.5 |
-| drill_leg_R_auger | base down, nut slot sideways | 17 x 17 x 73 | 5.5 |
-| foot_auger | base down | 17 x 17 x 40 | 3.06 |
-| coupler_L | standing on its socket end | 7 x 6 x 36 | 1.24 |
-| coupler_R | standing on its socket end | 7 x 6 x 27 | 0.9 |
+| Dart part | Material | Size on bed mm | Grams | Supports |
+|---|---|---|---|---|
+| frame | PPA-CF | 141 x 53 x 42 | 49.5 | tree supports, BUILD PLATE ONLY, under 2051 mm2; inside: 1407 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside |
+| tail_plate | PPA-CF | 40 x 42 x 4 | 4.4 | none |
+| cover_top | PETG | 8 x 26 x 94 | 6.8 | none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick |
+| hatch | PETG | 25 x 22 x 2 | 0.7 | tree supports, BUILD PLATE ONLY, under 80 mm2 |
+| cover_belly | PETG | 8 x 26 x 136 | 8.2 | none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick |
+| nose | TPU | 36 x 41 x 20 | 6.5 | none; inside: 2 mm2 of short bridges and ledges the printer spans |
+| cap_L | PPA-CF | 24 x 13 x 5 | 0.8 | none |
+| cap_R | PPA-CF | 24 x 13 x 5 | 0.8 | none |
+| leg_carrier | PPA-CF | 19 x 15 x 26 | 2.7 | none |
+| deck | PPA-CF | 101 x 22 x 1 | 3.1 | none |
+| cell_pad_1 | TPU | 20 x 5 x 3 | 0.2 | none |
+| cell_pad_2 | TPU | 20 x 5 x 3 | 0.2 | none |
+| deck2 | PPA-CF | 99 x 22 x 1 | 2.9 | none |
+| righting_leg | PPA-CF | 130 x 36 x 12 | 4.9 | tree supports, BUILD PLATE ONLY, under 268 mm2; inside: 10 mm2 of short bridges and ledges the printer spans |
+| leg_coupler_L | PPA-CF | 6 x 6 x 6 | 0.1 | none; inside: 13 mm2 of short bridges and ledges the printer spans |
+| leg_coupler_R | PPA-CF | 6 x 6 x 6 | 0.1 | none; inside: 13 mm2 of short bridges and ledges the printer spans |
+| leg_plug_L | TPU | 6 x 6 x 6 | 0.1 | none |
+| leg_plug_R | TPU | 6 x 6 x 6 | 0.1 | none |
+| drill_leg_L | PPA-CF | 34 x 27 x 19 | 4.5 | tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 162 mm2 of short bridges and ledges the printer spans |
+| drill_leg_L_auger | PLA | 19 x 19 x 94 | 8.5 | tree supports, BUILD PLATE ONLY, under 55 mm2; inside: 29 mm2 of short bridges and ledges the printer spans |
+| drill_leg_R | PPA-CF | 34 x 27 x 19 | 4.5 | tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 162 mm2 of short bridges and ledges the printer spans |
+| drill_leg_R_auger | PLA | 19 x 19 x 94 | 8.5 | tree supports, BUILD PLATE ONLY, under 55 mm2; inside: 29 mm2 of short bridges and ledges the printer spans |
+| coupler_L | PPA-CF | 9 x 22 x 8 | 1.5 | none; inside: 22 mm2 of short bridges and ledges the printer spans |
+| coupler_R | PPA-CF | 9 x 22 x 8 | 1.5 | none; inside: 22 mm2 of short bridges and ledges the printer spans |
 
-Settings: PLA, 0.4 nozzle, 0.16 mm layers, 4 walls, 40% gyroid infill, 5 top and bottom layers, supports off, brim on for the augers and couplers. Hole compensation from the fit coupon (run sheet section 4).
+Settings and print poses: run sheet sections 1 and 2. Everything at 100 % infill.
 
 
 ## Base prints
@@ -817,158 +702,444 @@ material). It holds every part already in print orientation, the plates as 3MF, 
 
 ### Print sheet
 
-Generated 2026-12-11 01:24. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times are rough estimates: walls and infill per material from the settings below, volume at a typical print rate plus 5 s per 0.2 mm layer, the layer time counted once per plate.
+Generated 2026-11-06 03:45. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times are rough estimates: walls and infill per material from the settings below, volume at a typical print rate plus 5 s per 0.2 mm layer, the layer time counted once per plate.
 
 #### Warnings
 
-- frame_deck_2: print bbox 247.8 x 191.8 fits the bed but not inside the 5 mm margin; printed alone, centred on its own plate
-- frame_deck_1: print bbox 247.8 x 88.8 fits the bed but not inside the 5 mm margin; printed alone, centred on its own plate
+- frame_deck_ext: print bbox 246.5 x 208.0 fits the bed but not inside the 5 mm margin; printed alone, centred on its own plate
+- launch_guard_l_a: print bbox 250.0 x 49.0 fits the bed but not inside the 5 mm margin; printed alone, centred on its own plate
+- launch_guard_r_a: print bbox 250.0 x 49.0 fits the bed but not inside the 5 mm margin; printed alone, centred on its own plate
 
 #### Parts
 
 | part | material | qty | print bbox mm | volume cm3 | mass g (each) | time h (each, alone) | overhang mm2 | supports |
 |---|---|---|---|---|---|---|---|---|
-| frame_deck_2 | PLA | 1 | 247.8 x 191.8 x 8.0 | 375.0 | 316.0 | 7.92 | 0 | no |
-| frame_cheek_r | PLA | 1 | 215.0 x 220.0 x 30.0 | 248.5 | 205.4 | 5.32 | 1084 | yes, tree supports from the plate (1084 mm2 over 45 deg) |
-| launch_rail_mid | PLA | 1 | 92.5 x 68.0 x 170.0 | 199.5 | 178.0 | 5.61 | 2473 | yes, tree supports from the plate (2473 mm2 over 45 deg) |
-| launch_end_block | PLA | 1 | 234.1 x 234.5 x 32.0 | 171.1 | 147.5 | 3.89 | 137 | yes, tree supports from the plate (137 mm2 over 45 deg) |
-| frame_deck_1 | PLA | 1 | 247.8 x 88.8 x 8.0 | 161.4 | 138.8 | 3.51 | 0 | no |
-| frame_motor_leg | PLA | 1 | 49.0 x 69.0 x 187.0 | 160.0 | 117.3 | 4.22 | 205 | yes, tree supports from the plate (205 mm2 over 45 deg) |
-| launch_rail_rear | PLA | 1 | 160.3 x 68.0 x 40.1 | 149.2 | 126.6 | 3.43 | 4242 | yes, tree supports from the plate (4242 mm2 over 45 deg) |
-| launch_rail_front | PLA | 1 | 131.5 x 128.0 x 48.5 | 146.4 | 137.8 | 3.77 | 7933 | yes, tree supports from the plate (7933 mm2 over 45 deg) |
+| frame_deck_ext | PLA | 1 | 246.5 x 208.0 x 8.0 | 405.4 | 340.5 | 8.53 | 0 | no |
+| frame_deck_3 | PLA | 1 | 228.9 x 211.3 x 8.0 | 358.7 | 302.3 | 7.58 | 0 | no |
+| frame_deck_1 | PLA | 1 | 219.9 x 211.3 x 8.0 | 344.8 | 290.3 | 7.28 | 0 | no |
+| frame_deck_4 | PLA | 1 | 228.9 x 169.3 x 8.0 | 295.6 | 249.9 | 6.28 | 0 | no |
+| reel_wall | PLA | 1 | 201.3 x 82.0 x 213.0 | 294.2 | 291.1 | 8.72 | 1757 | yes, tree supports from the plate (1757 mm2 over 45 deg) |
+| frame_deck_2 | PLA | 1 | 219.9 x 169.3 x 8.0 | 284.8 | 241.0 | 6.06 | 0 | no |
+| frame_camera_mount | PLA | 1 | 58.0 x 72.0 x 236.4 | 236.8 | 166.5 | 5.79 | 672 | yes, tree supports from the plate (672 mm2 over 45 deg) |
+| frame_cheek_r | PLA | 1 | 215.0 x 220.0 x 30.0 | 234.7 | 197.7 | 5.13 | 5118 | yes, tree supports from the plate (5118 mm2 over 45 deg) |
+| launch_aim_housing | PLA | 1 | 176.5 x 59.0 x 183.0 | 212.8 | 185.4 | 5.89 | 761 | yes, tree supports from the plate (761 mm2 over 45 deg) |
+| launch_rail_mid | PLA | 1 | 92.5 x 68.0 x 170.0 | 201.1 | 178.6 | 5.63 | 2315 | yes, tree supports from the plate (2315 mm2 over 45 deg) |
+| drum_drum_a | PLA | 1 | 97.1 x 97.1 x 75.0 | 195.6 | 146.5 | 4.17 | 732 | yes, tree supports from the plate (732 mm2 over 45 deg) |
+| frame_motor_leg | PLA | 1 | 49.0 x 69.0 x 187.0 | 159.9 | 117.3 | 4.22 | 222 | yes, tree supports from the plate (222 mm2 over 45 deg) |
+| launch_rail_rear | PLA | 1 | 180.9 x 68.0 x 76.1 | 150.0 | 135.9 | 3.91 | 4407 | yes, tree supports from the plate (4407 mm2 over 45 deg) |
+| launch_rail_front | PLA | 1 | 131.5 x 128.0 x 48.5 | 146.5 | 137.7 | 3.76 | 7890 | yes, tree supports from the plate (7890 mm2 over 45 deg) |
 | frame_ebay | PLA | 1 | 124.0 x 124.0 x 58.0 | 141.3 | 175.3 | 4.77 | 879 | yes, tree supports from the plate (879 mm2 over 45 deg) |
-| winch_bracket | PLA | 1 | 215.7 x 18.5 x 157.4 | 85.2 | 90.5 | 3.35 | 1268 | yes, tree supports from the plate (1268 mm2 over 45 deg) |
-| winch_frame | PLA | 1 | 65.0 x 119.0 x 60.7 | 73.5 | 74.8 | 2.28 | 834 | yes, tree supports from the plate (834 mm2 over 45 deg) |
-| launch_stop_spring_l | PLA | 1 | 157.0 x 51.5 x 14.0 | 68.2 | 84.6 | 2.20 | 57 | no |
-| launch_stop_spring_r | PLA | 1 | 157.0 x 51.5 x 14.0 | 68.2 | 84.6 | 2.20 | 57 | no |
+| reel_cheek_i | PLA | 1 | 63.5 x 225.5 x 22.0 | 115.9 | 102.1 | 2.70 | 13980 | yes, tree supports from the plate (13980 mm2 over 45 deg) |
+| reel_cheek_o | PLA | 1 | 63.5 x 225.5 x 22.0 | 115.9 | 102.1 | 2.70 | 375 | yes, tree supports from the plate (375 mm2 over 45 deg) |
+| drum_drum_b | PLA | 1 | 60.0 x 60.0 x 58.4 | 109.1 | 79.0 | 2.37 | 1818 | yes, tree supports from the plate (1818 mm2 over 45 deg) |
+| launch_stop_spring_l | PLA | 1 | 154.9 x 51.5 x 14.0 | 65.8 | 81.6 | 2.13 | 57 | no |
+| launch_stop_spring_r | PLA | 1 | 154.9 x 51.5 x 14.0 | 65.8 | 81.6 | 2.13 | 57 | no |
+| reel_t_bracket | PLA | 1 | 48.0 x 195.5 x 20.0 | 58.6 | 58.3 | 1.59 | 27 | no |
 | frame_ebay_lid | PLA | 1 | 124.0 x 124.0 x 7.0 | 57.6 | 71.4 | 1.83 | 80 | no |
+| launch_guard_l_a | PLA | 1 | 250.0 x 49.0 x 40.0 | 52.4 | 65.0 | 1.90 | 93 | no |
+| launch_guard_r_a | PLA | 1 | 250.0 x 49.0 x 40.0 | 52.4 | 65.0 | 1.90 | 93 | no |
 | launch_carriage | PLA | 1 | 205.2 x 240.2 x 43.0 | 48.0 | 59.6 | 1.78 | 6453 | yes, tree supports from the plate (6453 mm2 over 45 deg) |
-| launch_spring_bridge | PLA | 1 | 32.5 x 140.4 x 104.0 | 42.8 | 44.8 | 1.84 | 409 | yes, tree supports from the plate (409 mm2 over 45 deg) |
-| base_jetson_tray | PLA | 1 | 94.5 x 107.0 x 13.0 | 35.3 | 43.8 | 1.18 | 0 | no |
+| drum_bracket_a | PLA | 1 | 104.9 x 117.0 x 6.7 | 37.5 | 37.7 | 0.99 | 32 | no |
+| frame_guard_front | PLA | 1 | 155.0 x 104.0 x 16.4 | 37.1 | 46.0 | 1.26 | 40 | no |
+| reel_spool | PLA | 1 | 62.0 x 62.0 x 38.0 | 36.1 | 36.1 | 1.16 | 4580 | yes, tree supports from the plate (4580 mm2 over 45 deg) |
 | frame_can_stay | PLA | 1 | 55.0 x 55.0 x 71.0 | 31.0 | 28.4 | 1.20 | 906 | yes, tree supports from the plate (906 mm2 over 45 deg) |
+| reel_p1_leg | PLA | 1 | 26.0 x 36.0 x 125.0 | 30.2 | 30.8 | 1.64 | 43 | no |
 | launch_stop_frame_l | PLA | 1 | 174.6 x 53.0 x 55.1 | 26.3 | 32.7 | 1.20 | 541 | yes, tree supports from the plate (541 mm2 over 45 deg) |
 | launch_stop_frame_r | PLA | 1 | 174.6 x 53.0 x 55.1 | 26.3 | 32.7 | 1.20 | 541 | yes, tree supports from the plate (541 mm2 over 45 deg) |
-| launch_carriage_yoke | PLA | 1 | 43.3 x 126.6 x 72.0 | 24.2 | 30.0 | 1.25 | 1697 | yes, tree supports from the plate (1697 mm2 over 45 deg) |
+| drum_bracket_b | PLA | 1 | 79.0 x 117.0 x 6.0 | 22.0 | 23.4 | 0.62 | 32 | no |
+| reel_p2_leg | PLA | 1 | 26.0 x 26.0 x 125.0 | 21.7 | 22.8 | 1.44 | 43 | no |
+| frame_guard_hood | PLA | 1 | 122.0 x 60.0 x 14.4 | 21.1 | 26.2 | 0.75 | 84 | no |
+| drum_fork | PLA | 1 | 87.1 x 94.1 x 83.0 | 21.0 | 25.9 | 1.22 | 1302 | yes, tree supports from the plate (1302 mm2 over 45 deg) |
+| launch_carriage_yoke | PLA | 1 | 43.3 x 126.6 x 28.0 | 18.9 | 23.5 | 0.78 | 1406 | yes, tree supports from the plate (1406 mm2 over 45 deg) |
+| reel_sw_bracket | PLA | 1 | 39.5 x 63.0 x 57.9 | 18.6 | 20.6 | 0.92 | 334 | yes, tree supports from the plate (334 mm2 over 45 deg) |
+| frame_rc832_holder | PLA | 1 | 97.0 x 21.6 x 40.0 | 18.4 | 22.8 | 0.84 | 0 | no |
+| drum_switch_block | PLA | 1 | 26.0 x 51.0 x 24.0 | 18.1 | 16.6 | 0.58 | 216 | yes, tree supports from the plate (216 mm2 over 45 deg) |
+| launch_guard_r_b2 | PLA | 1 | 145.3 x 32.5 x 40.0 | 17.6 | 21.8 | 0.82 | 56 | no |
+| sensors_sw_rail_low_bracket | PLA | 1 | 31.0 x 48.0 x 74.0 | 16.1 | 17.8 | 0.96 | 65 | no |
+| launch_guard_l_b2 | PLA | 1 | 145.3 x 32.5 x 40.0 | 14.4 | 17.9 | 0.72 | 33 | no |
+| drum_bracket_idler2 | PLA | 1 | 50.1 x 141.0 x 6.0 | 13.9 | 16.2 | 0.44 | 32 | no |
+| sensors_as5600_carrier | PLA | 1 | 34.0 x 67.5 x 11.0 | 12.4 | 12.7 | 0.39 | 90 | no |
+| drum_bracket_idler | PLA | 1 | 52.0 x 71.1 x 7.0 | 11.8 | 12.5 | 0.36 | 32 | no |
+| reel_post_t | PLA | 1 | 26.0 x 14.0 x 119.8 | 11.0 | 12.8 | 1.15 | 43 | no |
+| reel_cup | PLA | 1 | 48.0 x 53.4 x 18.0 | 10.2 | 12.7 | 0.44 | 1210 | yes, tree supports from the plate (1210 mm2 over 45 deg) |
+| drum_n20_cradle | PLA | 1 | 32.0 x 53.5 x 19.0 | 9.6 | 11.9 | 0.43 | 108 | yes, tree supports from the plate (108 mm2 over 45 deg) |
+| sensors_sw_gap | PLA | 1 | 63.5 x 43.3 x 11.5 | 8.0 | 9.9 | 0.33 | 64 | no |
 | drum_index_block | PLA | 1 | 14.0 x 68.0 x 8.0 | 7.3 | 8.1 | 0.26 | 61 | no |
+| sensors_sw_rail_low | PLA | 1 | 48.0 x 35.0 x 11.5 | 5.9 | 7.3 | 0.26 | 22 | no |
+| reel_sw_base | PLA | 1 | 46.0 x 35.0 x 11.6 | 5.7 | 7.0 | 0.26 | 22 | no |
+| reel_tab_c | PLA | 1 | 16.0 x 26.0 x 34.5 | 5.4 | 6.6 | 0.40 | 58 | no |
+| drum_dog_post | PLA | 1 | 36.8 x 71.0 x 41.7 | 4.8 | 6.0 | 0.44 | 476 | yes, tree supports from the plate (476 mm2 over 45 deg) |
+| reel_tab_k | PLA | 1 | 16.0 x 20.0 x 36.5 | 4.6 | 5.6 | 0.39 | 36 | no |
+| launch_aim_cap | PLA | 1 | 45.5 x 14.0 x 19.4 | 4.2 | 5.2 | 0.27 | 0 | no |
+| launch_guard_l_c | PLA | 1 | 32.0 x 54.5 x 26.0 | 3.8 | 4.8 | 0.30 | 3 | no |
+| launch_guard_r_c | PLA | 1 | 32.0 x 54.5 x 26.0 | 3.8 | 4.8 | 0.30 | 3 | no |
+| launch_guard_l_b1 | PLA | 1 | 11.7 x 49.0 x 40.0 | 3.6 | 4.5 | 0.39 | 22 | no |
+| launch_guard_r_b1 | PLA | 1 | 11.7 x 49.0 x 40.0 | 3.6 | 4.5 | 0.39 | 22 | no |
+| frame_cable_anchor_1 | PLA | 1 | 16.0 x 24.0 x 10.0 | 3.2 | 4.0 | 0.17 | 141 | yes, tree supports from the plate (141 mm2 over 45 deg) |
+| frame_cable_anchor_2 | PLA | 1 | 24.0 x 16.0 x 10.0 | 3.2 | 4.0 | 0.17 | 141 | yes, tree supports from the plate (141 mm2 over 45 deg) |
+| drum_hand_lever | PLA | 1 | 46.0 x 24.0 x 6.5 | 3.2 | 4.0 | 0.14 | 0 | no |
+| reel_spacer_1 | PLA | 1 | 10.0 x 10.0 x 33.5 | 2.3 | 2.9 | 0.30 | 0 | no |
+| reel_spacer_2 | PLA | 1 | 10.0 x 10.0 x 33.5 | 2.3 | 2.9 | 0.30 | 0 | no |
+| reel_spacer_3 | PLA | 1 | 10.0 x 10.0 x 33.5 | 2.3 | 2.9 | 0.30 | 0 | no |
+| drum_n20_strap | PLA | 1 | 17.9 x 53.5 x 3.0 | 2.2 | 2.7 | 0.09 | 0 | no |
 | drum_magnet_cap | PLA | 1 | 20.0 x 20.0 x 6.5 | 1.5 | 1.9 | 0.09 | 40 | no |
+| reel_t | PLA | 1 | 26.0 x 26.0 x 5.0 | 1.3 | 1.7 | 0.08 | 0 | no |
 | frame_ebay_esp_clamp | PLA | 1 | 43.4 x 8.0 x 4.0 | 1.3 | 1.6 | 0.07 | 0 | no |
+| sensors_sw_gap_lever | PLA | 1 | 40.0 x 9.0 x 8.0 | 1.1 | 1.4 | 0.09 | 32 | no |
+| sensors_sw_rail_low_lever | PLA | 1 | 44.0 x 5.0 x 8.0 | 1.1 | 1.3 | 0.09 | 32 | no |
+| reel_sw_lever | PLA | 1 | 42.0 x 5.0 x 8.0 | 1.0 | 1.3 | 0.09 | 32 | no |
+| reel_bar_cap_1 | PLA | 1 | 10.0 x 20.0 x 4.6 | 0.8 | 1.0 | 0.06 | 0 | no |
+| reel_bar_cap_2 | PLA | 1 | 10.0 x 20.0 x 4.6 | 0.8 | 1.0 | 0.06 | 0 | no |
+| reel_sleeve_clip | PLA | 1 | 26.9 x 24.9 x 3.1 | 0.8 | 1.0 | 0.05 | 0 | no |
+| reel_c_clip | PLA | 1 | 26.9 x 24.9 x 3.1 | 0.8 | 1.0 | 0.05 | 0 | no |
+| drum_sw_lever_0 | PLA | 1 | 13.7 x 47.5 x 6.0 | 0.8 | 1.0 | 0.07 | 97 | no |
+| drum_sw_lever_1 | PLA | 1 | 13.7 x 47.5 x 6.0 | 0.8 | 1.0 | 0.07 | 97 | no |
+| drum_sw_lever_2 | PLA | 1 | 13.7 x 47.5 x 6.0 | 0.8 | 1.0 | 0.07 | 97 | no |
+| sensors_as5600_strip_top | PLA | 1 | 25.4 x 11.8 x 3.1 | 0.8 | 1.0 | 0.05 | 0 | no |
+| sensors_as5600_strip_bot | PLA | 1 | 25.4 x 11.8 x 3.1 | 0.8 | 1.0 | 0.05 | 0 | no |
 | drum_index_lever | PLA | 1 | 12.9 x 47.5 x 6.0 | 0.7 | 0.9 | 0.06 | 94 | no |
-| launch_gear_washer | PLA | 1 | 28.0 x 28.0 x 2.3 | 0.7 | 0.8 | 0.04 | 0 | no |
 | launch_sw_seated | PLA | 1 | 41.5 x 8.4 x 6.0 | 0.7 | 0.8 | 0.06 | 24 | no |
 | launch_sw_home | PLA | 1 | 41.5 x 8.4 x 6.0 | 0.7 | 0.8 | 0.06 | 24 | no |
-| launch_gear_clip | PLA | 1 | 27.2 x 29.0 x 1.4 | 0.5 | 0.6 | 0.02 | 0 | no |
 | launch_muzzle_roller | PLA | 1 | 14.0 x 14.0 x 5.0 | 0.4 | 0.5 | 0.05 | 64 | no |
+| launch_pulley_top | PLA | 1 | 14.0 x 14.0 x 5.0 | 0.4 | 0.5 | 0.05 | 64 | no |
+| reel_cs_clip | PLA | 1 | 21.6 x 19.9 x 2.5 | 0.4 | 0.5 | 0.03 | 0 | no |
+| launch_gear_washer | PLA | 1 | 18.0 x 18.0 x 2.3 | 0.4 | 0.5 | 0.03 | 0 | no |
+| launch_aim_drag_pad | PLA | 1 | 8.8 x 24.5 x 4.0 | 0.3 | 0.4 | 0.04 | 0 | no |
+| launch_gear_clip | PLA | 1 | 17.3 x 18.0 x 1.4 | 0.2 | 0.3 | 0.02 | 0 | no |
+| reel_cup_clip | PLA | 1 | 14.0 x 13.7 x 2.0 | 0.2 | 0.3 | 0.02 | 0 | no |
 | launch_rail_splice_l | PLA | 1 | 22.0 x 5.0 x 3.0 | 0.2 | 0.3 | 0.03 | 0 | no |
 | launch_rail_splice_r | PLA | 1 | 22.0 x 5.0 x 3.0 | 0.2 | 0.3 | 0.03 | 0 | no |
-| drum_shear_pin | PLA | 6 | 12.1 x 5.8 x 4.9 | 0.2 | 0.3 | 0.04 | 0 | no |
 | launch_drive_washer | PLA | 1 | 32.0 x 32.0 x 0.7 | 0.2 | 0.2 | 0.01 | 0 | no |
+| drum_shear_pin | PLA | 6 | 12.1 x 5.0 x 4.1 | 0.1 | 0.2 | 0.03 | 0 | no |
+| reel_k_clip | PLA | 1 | 13.5 x 12.5 x 1.5 | 0.1 | 0.1 | 0.01 | 0 | no |
+| reel_k_clip2 | PLA | 1 | 13.5 x 12.5 x 1.5 | 0.1 | 0.1 | 0.01 | 0 | no |
+| reel_kc_clip | PLA | 1 | 13.5 x 12.5 x 1.5 | 0.1 | 0.1 | 0.01 | 0 | no |
+| launch_aim_drag_shim | PLA | 1 | 8.6 x 7.0 x 4.0 | 0.1 | 0.1 | 0.03 | 0 | no |
+| launch_pulley_top_washer_l | PLA | 1 | 8.8 x 8.8 x 1.5 | 0.1 | 0.1 | 0.01 | 0 | no |
+| launch_pulley_top_washer_r | PLA | 1 | 8.8 x 8.8 x 1.5 | 0.1 | 0.1 | 0.01 | 0 | no |
+| launch_aim_idler_clip | PLA | 1 | 10.8 x 10.0 x 1.4 | 0.1 | 0.1 | 0.01 | 0 | no |
+| launch_aim_crankpin_clip | PLA | 1 | 10.8 x 10.0 x 1.4 | 0.1 | 0.1 | 0.01 | 0 | no |
+| launch_aim_lugpin_clip | PLA | 1 | 10.8 x 10.0 x 1.4 | 0.1 | 0.1 | 0.01 | 0 | no |
+| reel_s_clip | PLA | 1 | 10.8 x 10.0 x 1.4 | 0.1 | 0.1 | 0.01 | 0 | no |
 | launch_seat_clip | PLA | 1 | 5.6 x 5.6 x 2.4 | 0.1 | 0.1 | 0.02 | 0 | no |
 | launch_muzzle_washer_l | PLA | 1 | 6.2 x 6.2 x 0.9 | 0.0 | 0.0 | 0.01 | 0 | no |
 | launch_muzzle_washer_r | PLA | 1 | 6.2 x 6.2 x 0.9 | 0.0 | 0.0 | 0.01 | 0 | no |
-| frame_motor_adapter | PPA-CF | 1 | 194.0 x 194.0 x 16.0 | 282.4 | 302.7 | 13.57 | 5459 | yes, tree supports from the plate (5459 mm2 over 45 deg) |
-| launch_big_gear | PPA-CF | 1 | 105.0 x 105.0 x 27.3 | 162.5 | 163.7 | 7.47 | 639 | yes, tree supports from the plate (639 mm2 over 45 deg) |
-| winch_idler | PPA-CF | 1 | 195.0 x 195.0 x 12.0 | 129.1 | 161.4 | 7.26 | 0 | no |
-| drum_coupler | PPA-CF | 1 | 80.0 x 79.7 x 61.5 | 79.5 | 89.1 | 4.39 | 1986 | yes, tree supports from the plate (1986 mm2 over 45 deg) |
-| launch_sleeve | PPA-CF | 1 | 64.0 x 64.0 x 81.5 | 63.5 | 69.9 | 3.67 | 591 | yes, tree supports from the plate (591 mm2 over 45 deg) |
-| winch_shaft | PPA-CF | 1 | 34.0 x 34.0 x 127.5 | 45.7 | 57.1 | 3.42 | 1 | no |
-| drum_shaft | PPA-CF | 1 | 160.3 x 25.4 x 22.0 | 43.0 | 53.7 | 2.54 | 784 | yes, tree supports from the plate (784 mm2 over 45 deg) |
-| winch_collar | PPA-CF | 1 | 46.0 x 46.0 x 23.0 | 24.2 | 30.3 | 1.51 | 0 | no |
+| frame_motor_adapter | PPA-CF | 1 | 194.0 x 194.0 x 16.0 | 277.9 | 299.3 | 13.41 | 6735 | yes, tree supports from the plate (6735 mm2 over 45 deg) |
+| launch_big_gear | PPA-CF | 1 | 105.0 x 105.0 x 27.3 | 184.2 | 177.6 | 8.09 | 639 | yes, tree supports from the plate (639 mm2 over 45 deg) |
+| reel_p1 | PPA-CF | 1 | 161.0 x 185.0 x 14.0 | 89.5 | 111.9 | 5.07 | 0 | no |
+| drum_gear_reel | PPA-CF | 1 | 104.0 x 103.9 x 19.0 | 87.9 | 95.9 | 4.39 | 0 | no |
+| drum_coupler | PPA-CF | 1 | 78.0 x 77.9 x 61.5 | 79.6 | 89.3 | 4.40 | 1998 | yes, tree supports from the plate (1998 mm2 over 45 deg) |
+| reel_icr | PPA-CF | 1 | 120.0 x 119.9 x 14.0 | 73.9 | 89.2 | 4.06 | 8349 | yes, tree supports from the plate (8349 mm2 over 45 deg) |
+| reel_p2 | PPA-CF | 1 | 154.8 x 148.3 x 6.0 | 68.8 | 86.0 | 3.87 | 0 | no |
+| reel_ic | PPA-CF | 1 | 85.9 x 86.0 x 12.0 | 62.1 | 67.6 | 3.09 | 0 | no |
+| reel_ikr | PPA-CF | 1 | 117.0 x 117.0 x 5.0 | 50.5 | 63.1 | 2.84 | 0 | no |
+| drum_shaft | PPA-CF | 1 | 170.3 x 25.4 x 22.0 | 42.7 | 45.2 | 2.16 | 922 | yes, tree supports from the plate (922 mm2 over 45 deg) |
+| reel_drum | PPA-CF | 1 | 46.0 x 46.0 x 43.0 | 41.0 | 44.5 | 2.27 | 251 | yes, tree supports from the plate (251 mm2 over 45 deg) |
+| launch_sleeve | PPA-CF | 1 | 64.0 x 64.0 x 85.0 | 39.4 | 49.3 | 2.78 | 2907 | yes, tree supports from the plate (2907 mm2 over 45 deg) |
+| drum_collar | PPA-CF | 1 | 60.0 x 60.0 x 26.0 | 38.5 | 44.0 | 2.14 | 2694 | yes, tree supports from the plate (2694 mm2 over 45 deg) |
+| launch_aim_crank | PPA-CF | 1 | 62.3 x 59.6 x 38.0 | 28.9 | 35.3 | 1.83 | 985 | yes, tree supports from the plate (985 mm2 over 45 deg) |
 | launch_drive_gear | PPA-CF | 1 | 70.0 x 69.7 x 28.8 | 23.9 | 29.9 | 1.53 | 2457 | yes, tree supports from the plate (2457 mm2 over 45 deg) |
-| launch_gear_stub | PPA-CF | 1 | 26.0 x 26.0 x 53.0 | 17.2 | 18.8 | 1.21 | 98 | no |
-| winch_drum | PPA-CF | 1 | 62.9 x 62.9 x 17.5 | 15.3 | 19.2 | 0.97 | 29 | no |
-| drum_coupler_hub | PPA-CF | 1 | 26.0 x 26.0 x 32.5 | 11.7 | 14.6 | 0.87 | 39 | no |
-| winch_gear | PPA-CF | 1 | 45.0 x 45.0 x 12.0 | 11.6 | 14.5 | 0.73 | 0 | no |
-| winch_dog_ring | PPA-CF | 1 | 62.9 x 62.9 x 10.0 | 9.7 | 12.1 | 0.61 | 0 | no |
-| winch_idler_axle | PPA-CF | 1 | 24.0 x 27.0 x 19.4 | 5.9 | 7.4 | 0.46 | 86 | no |
-| winch_bushing | PPA-CF | 1 | 46.0 x 46.0 x 8.0 | 5.2 | 6.6 | 0.35 | 0 | no |
-| winch_finger | PPA-CF | 1 | 17.1 x 48.0 x 8.0 | 2.5 | 3.1 | 0.19 | 20 | no |
+| drum_idler_gear | PPA-CF | 1 | 66.0 x 65.9 x 9.3 | 22.0 | 27.5 | 1.29 | 0 | no |
+| launch_aim_output | PPA-CF | 1 | 48.0 x 47.8 x 59.5 | 21.8 | 26.2 | 1.58 | 0 | no |
+| reel_bus | PPA-CF | 1 | 72.0 x 71.9 x 9.5 | 21.0 | 26.3 | 1.23 | 0 | no |
+| reel_lane_c | PPA-CF | 1 | 12.0 x 12.0 x 161.2 | 18.0 | 21.5 | 2.08 | 33 | no |
+| launch_aim_worm | PPA-CF | 1 | 28.0 x 28.0 x 54.5 | 17.1 | 21.3 | 1.33 | 2779 | yes, tree supports from the plate (2779 mm2 over 45 deg) |
+| reel_c | PPA-CF | 1 | 28.0 x 28.0 x 65.4 | 15.8 | 19.8 | 1.33 | 391 | yes, tree supports from the plate (391 mm2 over 45 deg) |
+| reel_gc | PPA-CF | 1 | 48.0 x 47.9 x 12.0 | 15.5 | 19.4 | 0.95 | 0 | no |
+| drum_dogring_launch | PPA-CF | 1 | 62.0 x 62.0 x 10.5 | 15.2 | 19.0 | 0.92 | 123 | yes, tree supports from the plate (123 mm2 over 45 deg) |
+| launch_aim_sun | PPA-CF | 1 | 48.0 x 47.8 x 12.0 | 14.6 | 18.3 | 0.89 | 0 | no |
+| launch_aim_lug | PPA-CF | 1 | 30.0 x 58.0 x 27.8 | 13.6 | 16.9 | 0.95 | 995 | yes, tree supports from the plate (995 mm2 over 45 deg) |
+| reel_ti | PPA-CF | 1 | 54.0 x 53.9 x 6.0 | 11.8 | 14.7 | 0.70 | 0 | no |
+| drum_coupler_hub | PPA-CF | 1 | 26.0 x 26.0 x 32.5 | 11.7 | 14.6 | 0.88 | 37 | no |
+| reel_lane_k | PPA-CF | 1 | 8.0 x 8.0 x 233.5 | 11.6 | 14.5 | 2.27 | 18 | no |
+| launch_aim_conrod | PPA-CF | 1 | 173.0 x 17.0 x 6.0 | 11.3 | 14.2 | 0.67 | 0 | no |
+| reel_s | PPA-CF | 1 | 62.0 x 62.0 x 48.3 | 11.3 | 14.1 | 0.96 | 11 | no |
+| reel_hub | PPA-CF | 1 | 45.0 x 45.0 x 16.9 | 10.5 | 13.1 | 0.70 | 778 | yes, tree supports from the plate (778 mm2 over 45 deg) |
+| drum_axle | PPA-CF | 1 | 141.0 x 10.0 x 9.0 | 10.5 | 13.1 | 0.64 | 0 | no |
+| drum_rail | PPA-CF | 1 | 141.0 x 10.0 x 9.0 | 10.5 | 13.1 | 0.64 | 0 | no |
+| reel_icr_axle | PPA-CF | 1 | 26.0 x 26.0 x 33.1 | 10.4 | 11.9 | 0.76 | 355 | yes, tree supports from the plate (355 mm2 over 45 deg) |
+| reel_lane_t | PPA-CF | 1 | 8.0 x 8.0 x 202.6 | 10.1 | 12.6 | 1.97 | 4 | no |
+| reel_ik1 | PPA-CF | 1 | 54.0 x 53.9 x 5.0 | 9.8 | 12.3 | 0.58 | 0 | no |
+| reel_gk | PPA-CF | 1 | 38.9 x 38.9 x 23.3 | 9.5 | 11.9 | 0.69 | 668 | yes, tree supports from the plate (668 mm2 over 45 deg) |
+| reel_gi | PPA-CF | 1 | 48.0 x 47.8 x 6.0 | 9.1 | 11.3 | 0.55 | 0 | no |
+| reel_ga | PPA-CF | 1 | 44.0 x 44.0 x 8.0 | 8.9 | 11.2 | 0.55 | 0 | no |
+| reel_cs | PPA-CF | 1 | 16.0 x 16.0 x 42.5 | 8.2 | 9.3 | 0.71 | 10 | no |
+| reel_gt2 | PPA-CF | 1 | 44.9 x 44.9 x 6.0 | 7.9 | 9.8 | 0.48 | 0 | no |
+| reel_ss | PPA-CF | 1 | 8.0 x 8.0 x 157.1 | 7.7 | 9.6 | 1.52 | 4 | no |
+| reel_kc | PPA-CF | 1 | 10.0 x 10.0 x 103.2 | 7.7 | 9.6 | 1.14 | 36 | no |
+| reel_gk2 | PPA-CF | 1 | 48.0 x 47.9 x 5.0 | 7.6 | 9.5 | 0.46 | 0 | no |
+| reel_ik2 | PPA-CF | 1 | 48.0 x 47.8 x 5.0 | 7.6 | 9.4 | 0.45 | 0 | no |
+| reel_gk1 | PPA-CF | 1 | 48.0 x 47.8 x 5.0 | 7.4 | 9.3 | 0.45 | 0 | no |
+| reel_gc2 | PPA-CF | 1 | 43.8 x 43.8 x 8.0 | 7.4 | 9.2 | 0.47 | 0 | no |
+| launch_aim_bevel30 | PPA-CF | 1 | 52.6 x 52.4 x 9.7 | 7.0 | 8.8 | 0.46 | 590 | yes, tree supports from the plate (590 mm2 over 45 deg) |
+| reel_sleeve | PPA-CF | 1 | 34.0 x 34.0 x 23.7 | 6.7 | 8.4 | 0.54 | 87 | no |
+| reel_bcx | PPA-CF | 1 | 44.0 x 44.0 x 7.7 | 6.4 | 8.0 | 0.41 | 337 | yes, tree supports from the plate (337 mm2 over 45 deg) |
+| reel_bar | PPA-CF | 1 | 153.5 x 18.6 x 15.8 | 6.3 | 7.9 | 0.46 | 0 | no |
+| drum_idler | PPA-CF | 1 | 22.0 x 21.7 x 46.0 | 6.0 | 7.6 | 0.66 | 331 | yes, tree supports from the plate (331 mm2 over 45 deg) |
+| reel_bc | PPA-CF | 1 | 44.0 x 44.0 x 8.2 | 6.0 | 7.5 | 0.39 | 337 | yes, tree supports from the plate (337 mm2 over 45 deg) |
+| launch_aim_idler | PPA-CF | 1 | 30.0 x 29.7 x 12.0 | 6.0 | 7.5 | 0.42 | 0 | no |
+| launch_aim_arm | PPA-CF | 1 | 63.6 x 41.0 x 19.3 | 5.3 | 6.6 | 0.43 | 14 | no |
+| reel_rocker | PPA-CF | 1 | 29.0 x 91.7 x 6.0 | 4.9 | 6.1 | 0.31 | 27 | no |
+| reel_hub_flange | PPA-CF | 1 | 62.0 x 62.0 x 1.9 | 4.8 | 6.0 | 0.28 | 71 | no |
+| reel_k | PPA-CF | 1 | 10.0 x 10.0 x 58.7 | 4.4 | 5.5 | 0.65 | 40 | no |
+| reel_swing_arm | PPA-CF | 1 | 84.1 x 38.0 x 8.6 | 4.4 | 5.5 | 0.30 | 0 | no |
+| launch_gear_pin | PPA-CF | 1 | 53.0 x 16.0 x 12.5 | 4.3 | 5.4 | 0.33 | 68 | no |
+| reel_gr | PPA-CF | 1 | 33.0 x 33.0 x 6.4 | 3.7 | 4.7 | 0.25 | 0 | no |
+| reel_ga2 | PPA-CF | 1 | 33.0 x 33.0 x 5.0 | 3.2 | 4.0 | 0.21 | 0 | no |
+| reel_gkc | PPA-CF | 1 | 33.0 x 33.0 x 5.0 | 3.1 | 3.8 | 0.20 | 0 | no |
+| reel_bk2 | PPA-CF | 1 | 30.0 x 29.7 x 7.5 | 2.7 | 3.3 | 0.20 | 166 | yes, tree supports from the plate (166 mm2 over 45 deg) |
+| reel_bkx | PPA-CF | 1 | 30.0 x 29.7 x 7.0 | 2.5 | 3.1 | 0.19 | 166 | yes, tree supports from the plate (166 mm2 over 45 deg) |
+| reel_gt3 | PPA-CF | 1 | 27.0 x 27.0 x 6.0 | 2.3 | 2.9 | 0.17 | 0 | no |
+| reel_gs | PPA-CF | 1 | 27.0 x 27.0 x 6.0 | 2.3 | 2.9 | 0.17 | 0 | no |
+| reel_t2 | PPA-CF | 1 | 8.0 x 8.0 x 39.0 | 1.9 | 2.4 | 0.38 | 18 | no |
+| reel_crank | PPA-CF | 1 | 21.1 x 28.0 x 12.4 | 1.7 | 2.1 | 0.18 | 0 | no |
+| reel_ic_axle | PPA-CF | 1 | 12.0 x 12.0 x 30.8 | 1.6 | 2.0 | 0.30 | 0 | no |
+| reel_k2 | PPA-CF | 1 | 8.0 x 8.0 x 33.2 | 1.6 | 2.0 | 0.32 | 18 | no |
+| reel_bt2 | PPA-CF | 1 | 22.0 x 22.0 x 6.8 | 1.2 | 1.5 | 0.11 | 81 | no |
+| reel_btx | PPA-CF | 1 | 22.0 x 22.0 x 6.3 | 1.1 | 1.4 | 0.10 | 81 | no |
+| reel_bt3x | PPA-CF | 1 | 22.0 x 22.0 x 6.3 | 1.1 | 1.4 | 0.10 | 81 | no |
+| reel_bt3 | PPA-CF | 1 | 22.0 x 22.0 x 5.8 | 1.0 | 1.3 | 0.10 | 81 | no |
+| reel_ik1_axle | PPA-CF | 1 | 12.0 x 12.0 x 17.8 | 1.0 | 1.2 | 0.18 | 63 | no |
+| reel_ik2_axle | PPA-CF | 1 | 12.0 x 12.0 x 17.8 | 1.0 | 1.2 | 0.18 | 63 | no |
+| reel_t3 | PPA-CF | 1 | 8.0 x 8.0 x 20.5 | 1.0 | 1.2 | 0.20 | 0 | no |
 | launch_yoke_peg_l | PPA-CF | 1 | 20.0 x 8.0 x 7.4 | 1.0 | 1.2 | 0.11 | 0 | no |
 | launch_yoke_peg_r | PPA-CF | 1 | 20.0 x 8.0 x 7.4 | 1.0 | 1.2 | 0.11 | 0 | no |
+| reel_ti_axle | PPA-CF | 1 | 12.0 x 12.0 x 14.8 | 0.8 | 1.0 | 0.15 | 63 | no |
 | launch_seat_plunger | PPA-CF | 1 | 29.5 x 15.0 x 19.6 | 0.8 | 1.0 | 0.18 | 0 | no |
-| launch_yoke_peg_m | PPA-CF | 1 | 8.0 x 14.0 x 7.4 | 0.7 | 0.8 | 0.09 | 0 | no |
+| drum_reel_washer | PPA-CF | 1 | 35.1 x 35.1 x 1.4 | 0.8 | 0.9 | 0.05 | 0 | no |
+| reel_ikr_axle | PPA-CF | 1 | 12.0 x 12.0 x 7.8 | 0.5 | 0.6 | 0.08 | 63 | no |
+| drum_n20_pinion | PPA-CF | 1 | 9.8 x 9.5 x 8.0 | 0.4 | 0.5 | 0.08 | 0 | no |
 | launch_seat_pushrod | PPA-CF | 1 | 16.0 x 4.8 x 3.6 | 0.1 | 0.2 | 0.03 | 0 | no |
+| reel_crank_washer | PPA-CF | 1 | 12.0 x 12.0 x 1.2 | 0.1 | 0.2 | 0.02 | 0 | no |
 
-- **frame_deck_2**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 12 x M3 rover holes (it is its own drill template)
+- **frame_deck_ext**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 8 x M3 rover holes (it is its own drill template)
+- **frame_deck_3**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 7 x M3 rover holes (it is its own drill template)
+- **frame_deck_1**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 9 x M3 rover holes (it is its own drill template)
+- **frame_deck_4**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 11 x M3 rover holes (it is its own drill template)
+- **reel_wall**: Rotated: the part's +y axis points up. Reel wall: foot, take-off bosses (C, K2, T2, idlers), rocker ears, stop pins, brake guides and crank boss. Print on its foot
+- **frame_deck_2**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 8 x M3 rover holes (it is its own drill template)
+- **frame_camera_mount**: As modelled, bottom face on the bed. Kiyo X mount: its own clip grips the 16 mm edge plate (or a 1/4-20 screw), 4 x M3 x 10 into the deck
 - **frame_cheek_r**: Rotated: the part's -y axis points up. motor plate (y -10..0, front face = the spec's y 0): window for the puck adapter, 8 rim holes (M3 x 12 from the front into the puck lip), bridge to the motor leg (2 x M3 x 12), can stay and hood inserts; carved round the other subsystems
-- **launch_rail_mid**: Rotated: the part's -x axis points up. Rail mid piece: shoe track, cheeks on the sleeve, big gear stub bosses (slot right, D hole left), lever seats, strut pilots (the old aim lug holes)
-- **launch_end_block**: Rotated: the part's -y axis points up. End block and strut in one plate on the rail's outer wall: the launch sleeve end bushing with the thrust lip, the pad that fixes the rail at 34 deg (2 x M3 x 20 into the old aim lug pilots), 4 x M3 x 10 into deck inserts
-- **frame_deck_1**: As modelled, bottom face on the bed. deck: M3 inserts for every frame foot; 3 x M3 rover holes (it is its own drill template)
+- **launch_aim_housing**: As modelled, bottom face on the bed. Aim housing on the deck (4 x M3 x 10 from the top through its counterbored foot flanges into the deck inserts): sleeve end bushing, countershaft bushings, worm saddles, M8 wheel bolt (head on the outer boss, nut in the inner face hex pocket), engaged and swung-out swing arm stop posts
+- **launch_rail_mid**: Rotated: the part's -x axis points up. Rail mid piece: shoe track, cheeks on the sleeve, big gear pin bosses, lever seats, SW_GAP bracket pilots
+- **drum_drum_a**: As modelled, bottom face on the bed. Drum A: N20 gear 120T m0.8, brake cam, wrap segment gear + locking arc, hex spigot
 - **frame_motor_leg**: As modelled, bottom face on the bed. motor support leg (prints upright): 4 x M3 x 10 into the deck, 2 x M3 x 12 along y into the bridge behind the motor plate
-- **launch_rail_rear**: Rotated: the part's -z axis points up. Rail rear piece: shoe track, walls, the reel mount block behind the rear end (4 x M3 x 20 into the winch frame flange; no tether pulley: the line runs straight from the reel eye on the axis)
+- **launch_rail_rear**: As modelled, bottom face on the bed. Rail rear piece: shoe track, walls, tether fork and two pulleys behind the rear end
 - **launch_rail_front**: As modelled, bottom face on the bed. Rail front piece: shoe track end, spring anchor posts with straps, muzzle tie
 - **frame_ebay**: As modelled, bottom face on the bed. electronics bay: ESP32-S3 cradle (USB slot), BTS7960 on standoffs with vents, DRV8833, MP1584, HX711 pockets, fuse cradle, wire exits with tie anchors
-- **winch_bracket**: As modelled, bottom face on the bed. Drive bracket: idler axle bore and boss, the SW_INDEX block bosses, deck foot (4 x M3 x 10 into deck inserts); prints standing on its foot (the plate is a vertical wall, no support)
-- **winch_frame**: Rotated: the part's -x axis points up. Drum frame (one print, on the rear plate's block face, 5 walls): rear plate on the rail-rear block (4 x M3 x 20 from the block front), gear cheek and mid cheek bushings (the mid cheek is the collar's out-stop), far cheek with the bushing ring, the finger bar
-- **launch_stop_spring_l**: Rotated: the part's -z axis points up. 100 % infill. Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall
-- **launch_stop_spring_r**: Rotated: the part's -z axis points up. 100 % infill. Carriage stop flexure: 15 loops (29 tapered leaves t 3.5/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 4.6 mm by 2 x M3x20 draw screws through the frame front wall
+- **reel_cheek_i**: Rotated: the part's +y axis points up. Inboard cheek: spool shaft 608, P2 bolts to its front edge. Print flat
+- **reel_cheek_o**: Rotated: the part's +y axis points up. Outboard cheek: spool shaft 608, P2 bolts to its front edge. Print flat
+- **drum_drum_b**: As modelled, bottom face on the bed. Drum B: shift groove barrel, Gray code bands A B C, hand lever hex boss
+- **launch_stop_spring_l**: Rotated: the part's -z axis points up. Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall
+- **launch_stop_spring_r**: Rotated: the part's -z axis points up. Carriage stop flexure: 16 loops (31 tapered leaves t 3.15/1.0 x 14), print upside down on the flat w 83.5 face, 100% infill / all perimeters; preload 6.6 mm by 2 x M3x20 draw screws through the frame front wall
+- **reel_t_bracket**: Rotated: the part's +y axis points up. T bracket: bushings for T3 and the spool shaft behind the 45T pair. Print flat
 - **frame_ebay_lid**: Rotated: the part's -z axis points up. bay lid: grille over the BTS7960, 4 x M3 into the corner bosses
+- **launch_guard_l_a**: Rotated: the part's -y axis points up. Spring guard left rear (end wall, top cover) (D33): 2 mm side plate outside both spring pairs, 4 wall brackets (M3x12 self tap into the rail wall); fit by moving it inward
+- **launch_guard_r_a**: Rotated: the part's +y axis points up. Spring guard right rear (end wall, top cover) (D33): 2 mm side plate outside both spring pairs, 4 wall brackets (M3x12 self tap into the rail wall); fit by moving it inward
 - **launch_carriage**: Rotated: the part's +y axis points up. Carriage: rack, shoes, dart cradle, pusher with tether hole, spring arms and pegs, SW feet
-- **launch_spring_bridge**: Rotated: the part's -z axis points up. Spring bridge: the centre spring's anchor fork over the dart path (10 mm over the dart), legs outside the front anchor posts, 2 x M3 x 12 per leg into the post faces; prints upside down
-- **base_jetson_tray**: As modelled, bottom face on the bed. Jetson tray on the deck front: ports at the deck edge, 4 x M3 x 10 into deck inserts, a strap round the kit
+- **drum_bracket_a**: As modelled, bottom face on the bed. Drum bracket A: axle, shift rail, N20 ear, 2 x M3 to the deck
+- **frame_guard_front**: Rotated: the part's -x axis points up. front gear guard between the drum gears and the bay, M3 x 10 into the deck
+- **reel_spool**: Rotated: the part's -z axis points up. Free storage spool: 20 m of 1 mm Dyneema on a dia 40 core, d62 flanges, keyed on the spool shaft
 - **frame_can_stay**: Rotated: the part's -y axis points up. can stay: post on the motor plate (2 x M3 x 12 into plate inserts), cable tie or hose clamp round the can through the cradle slots; reprint with the adapter
+- **reel_p1_leg**: As modelled, bottom face on the bed. P1 leg: from the deck up to P1; lane T runs through its bushing. Print on its side
 - **launch_stop_frame_l**: Rotated: the part's -y axis points up. Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs
 - **launch_stop_frame_r**: Rotated: the part's +y axis points up. Stop frame (print outboard face down): outboard preload ledge, anchor seat, rear foot (2 x M3x12 into the rail wall), front foot (2 x M3x16 into the rail front plate, hex key through the d6.5 holes in the front wall). Fit before the spring guards and the main springs
+- **drum_bracket_b**: As modelled, bottom face on the bed. Drum bracket B: axle, shift rail, 2 x M3 to the deck
+- **reel_p2_leg**: As modelled, bottom face on the bed. P2 leg: from the deck up to P2; lane T runs through its bushing. Print on its side
+- **frame_guard_hood**: Rotated: the part's -z axis points up. gear hood over the reel and bus gears, M3 x 10 through its lugs into the motor plate
+- **drum_fork**: As modelled, bottom face on the bed. Compliant shift fork: thin yoke is the spring (about 1.5 N/mm), follower pin in groove 1, contact tab
 - **launch_carriage_yoke**: As modelled, bottom face on the bed. Bolted yoke: both spring arms (hit the stop, d8.1 holes for the 8 mm steel rod spring pegs, D5 holes at y +-56 empty), cross bar, keys, SW_SEATED block, rigid SW_HOME foot. Prints on the peg boss bottoms and key plates (w 62)
-- **drum_index_block**: As modelled, bottom face on the bed. SW_INDEX block: 2 x M3 x 20 through the D51 drive bracket bosses, tapped into the block, M3 nut contact
-- **drum_magnet_cap**: Rotated: the part's -z axis points up. Spigot end cap (the D50 magnet cap, no magnet in D51): holds the main shaft endwise against the sleeve end, M3 x 6 onto the flat
+- **reel_sw_bracket**: As modelled, bottom face on the bed. SW_ARM bracket: screwed to the wall below the gears. Print flat
+- **frame_rc832_holder**: As modelled, bottom face on the bed. RC832 holder: receiver stands antenna-end up in the slot, leads out low, 2 x M3 x 10
+- **drum_switch_block**: As modelled, bottom face on the bed. Code switch block: 3 lever feet, 3 M3 nut contacts (SW_DRUM_A, B, C)
+- **launch_guard_r_b2**: Rotated: the part's +y axis points up. Spring guard right mid under the stop spring (D33): 2 mm side plate outside both spring pairs, 2 wall brackets (M3x12 self tap into the rail wall) and a foot on the front plate (M3x10 self tap down); fit by moving it inward
+- **sensors_sw_rail_low_bracket**: As modelled, bottom face on the bed. SW_RAIL_LOW bracket on the aim housing foot extension: an M3x10 into the extension and its own deck screw, an M3x16 from the top through the counterbored foot and the extension into a deck insert
+- **launch_guard_l_b2**: Rotated: the part's -y axis points up. Spring guard left mid under the stop spring (D33): 2 mm side plate outside both spring pairs, 1 wall bracket (M3x12 self tap into the rail wall) and a foot on the front plate (M3x10 self tap down); fit by moving it inward
+- **drum_bracket_idler2**: As modelled, bottom face on the bed. Wrap idler second journal post (motor end), 2 x M3 to the deck
+- **sensors_as5600_carrier**: Rotated: the part's -y axis points up. AS5600 carrier: plate with 4 pegs through the board holes, column screwed to the aim housing spine
+- **drum_bracket_idler**: As modelled, bottom face on the bed. Wrap idler journal post, 2 x M3 to the deck
+- **reel_post_t**: As modelled, bottom face on the bed. Lane T front post on the deck extension. Print on its foot
+- **reel_cup**: As modelled, bottom face on the bed. Wrap cup (you v7, ring hole turned axial): ring at the bottom at home, the line passes straight through it. Print open end down
+- **drum_n20_cradle**: As modelled, bottom face on the bed. N20 cradle on the bracket A ear: pivot + swing screw (hand fallback), SW_N20 contact
+- **sensors_sw_gap**: As modelled, bottom face on the bed. SW_GAP printed contact base (cad.lib.switch, coupon 2 geometry): with its arm screwed to the right rail cheek outer face below the big gear, closed by the big gear cam bump (gear in its gap)
+- **drum_index_block**: As modelled, bottom face on the bed. SW_INDEX block: 2 x M3 x 12 through the idler post 2 strut, M3 nut contact
+- **sensors_sw_rail_low**: As modelled, bottom face on the bed. SW_RAIL_LOW printed contact base (cad.lib.switch, coupon 2 geometry): on its bracket on the aim housing foot, closed by the crank cam at the LOW dead point
+- **reel_sw_base**: As modelled, bottom face on the bed. SW_ARM contact base (printed switch, M3 head on M3 nut)
+- **reel_tab_c**: Rotated: the part's -y axis points up. Lane C bushing tab: screwed to the wall front. Print on its flange
+- **drum_dog_post**: Rotated: the part's -z axis points up. Dog contact post on the shift rail: SW_DOG_R and SW_DOG_L screws (collar fully engaged)
+- **reel_tab_k**: Rotated: the part's -y axis points up. Lane K bushing tab: screwed to the wall front. Print on its flange
+- **launch_aim_cap**: Rotated: the part's -z axis points up. Worm shaft saddle cap, 4 x M3x30 through the legs into 13 deep pilots in the saddles
+- **launch_guard_l_c**: Rotated: the part's -y axis points up. Spring guard left front (top cover) (D33): 2 mm side plate outside both spring pairs, 2 bosses on the front plate edge (M3x12 self tap along y); fit by moving it inward
+- **launch_guard_r_c**: Rotated: the part's +y axis points up. Spring guard right front (top cover) (D33): 2 mm side plate outside both spring pairs, 2 bosses on the front plate edge (M3x12 self tap along y); fit by moving it inward
+- **launch_guard_l_b1**: Rotated: the part's -y axis points up. Spring guard left mid front of the stop frame (D33): 2 mm side plate outside both spring pairs, 1 wall bracket (M3x12 self tap into the rail wall); fit by moving it inward
+- **launch_guard_r_b1**: Rotated: the part's +y axis points up. Spring guard right mid front of the stop frame (D33): 2 mm side plate outside both spring pairs, 1 wall bracket (M3x12 self tap into the rail wall); fit by moving it inward
+- **frame_cable_anchor_1**: As modelled, bottom face on the bed. cable-tie anchor (strain relief), 1 x M3 x 12 into the deck
+- **frame_cable_anchor_2**: As modelled, bottom face on the bed. cable-tie anchor (strain relief), 1 x M3 x 12 into the deck
+- **drum_hand_lever**: As modelled, bottom face on the bed. Hand lever on the drum hex boss (fallback: swing the N20 out first)
+- **reel_spacer_1**: Rotated: the part's -x axis points up. Spacer tube between P1 and P2 (M3 through)
+- **reel_spacer_2**: Rotated: the part's -x axis points up. Spacer tube between P1 and P2 (M3 through)
+- **reel_spacer_3**: Rotated: the part's -x axis points up. Spacer tube between P1 and P2 (M3 through)
+- **drum_n20_strap**: As modelled, bottom face on the bed. End plate closing the N20 cradle, 2 x M3 x 8
+- **drum_magnet_cap**: Rotated: the part's -z axis points up. AS5600 magnet cap on the spigot end (6 x 2.5 diametric or edge-on disc), M3 x 6 onto the flat
+- **reel_t**: As modelled, bottom face on the bed. Thrust ring: the rocker pushes it onto the rear 608 inner race
 - **frame_ebay_esp_clamp**: As modelled, bottom face on the bed. ESP32 hold-down over the module end, 2 x M3 x 8 into the cradle posts
+- **sensors_sw_gap_lever**: Rotated: the part's +y axis points up. SW_GAP lever, t 1.4 mm, print on its side so layers run along the beam
+- **sensors_sw_rail_low_lever**: Rotated: the part's +y axis points up. SW_RAIL_LOW lever, t 1.4 mm, print on its side so layers run along the beam
+- **reel_sw_lever**: Rotated: the part's +y axis points up. SW_ARM lever: rides the cup gear's raised track (contact closed) and drops into its home notch (open). Print on its side
+- **reel_bar_cap_1**: Rotated: the part's -y axis points up. Bar guide cap: closes the U guide over the bar. Print flat
+- **reel_bar_cap_2**: Rotated: the part's -y axis points up. Bar guide cap: closes the U guide over the bar. Print flat
+- **reel_sleeve_clip**: As modelled, bottom face on the bed. C-clip on the sleeve behind the bus gear hub
+- **reel_c_clip**: As modelled, bottom face on the bed. C-clip behind G_c
+- **drum_sw_lever_0**: As modelled, bottom face on the bed. Code switch lever A: flexure, round nub, M3 x 6 contact screw
+- **drum_sw_lever_1**: As modelled, bottom face on the bed. Code switch lever B: flexure, round nub, M3 x 6 contact screw
+- **drum_sw_lever_2**: As modelled, bottom face on the bed. Code switch lever C: flexure, round nub, M3 x 6 contact screw
+- **sensors_as5600_strip_top**: Rotated: the part's +y axis points up. AS5600 clamp strip on the board edge over the pegs, M3 from the strip front into a nut in the carrier back
+- **sensors_as5600_strip_bot**: Rotated: the part's +y axis points up. AS5600 clamp strip on the board edge over the pegs, M3 from the strip front into a nut in the carrier back
 - **drum_index_lever**: As modelled, bottom face on the bed. SW_INDEX lever on the 6-bump coupler cam (D12 fallback encoder)
-- **launch_gear_washer**: Rotated: the part's +y axis points up. Spacer washer on the stub: big gear hub to the left cheek
 - **launch_sw_seated**: Rotated: the part's +y axis points up. SW_SEATED printed flex lever on the left rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %)
 - **launch_sw_home**: Rotated: the part's +y axis points up. SW_HOME printed flex lever on the right rail lip, at rest (prints on its side): beam 0.8 thick, contact gap 0.50 (one screw turn), pad pretravel 0.70 + overtravel 0.25, peak strain 0.10 % (limit 0.8 %)
-- **launch_gear_clip**: Rotated: the part's +y axis points up. C clip on the stub groove beyond the left cheek
 - **launch_muzzle_roller**: As modelled, bottom face on the bed. Lip roller at the carriage front: the tether bends down over it in tow and retrieval (groove r 6 for the 1 mm line), 693ZZ inside
+- **launch_pulley_top**: As modelled, bottom face on the bed. Rail-rear tether pulley (D50, the line runs under it), groove r 6, 693ZZ inside
+- **reel_cs_clip**: As modelled, bottom face on the bed. C-clip behind the C gear
+- **launch_gear_washer**: As modelled, bottom face on the bed. Spacer washer: big gear hub to the left cheek
+- **launch_aim_drag_pad**: As modelled, bottom face on the bed. Flexure drag pad: cantilever finger t 2, tip bump 0.45 into the sleeve d20 (strain 0.43 %, about 2.3 N), root block pushed axially into the arm hub pocket
+- **launch_gear_clip**: As modelled, bottom face on the bed. C clip on the big gear pin groove
+- **reel_cup_clip**: As modelled, bottom face on the bed. your v7 C-clip on the cup shaft neck in front of the cup
 - **launch_rail_splice_l**: As modelled, bottom face on the bed. Top splice strap over the front rail joint (4 x M3 x 10 self tap)
 - **launch_rail_splice_r**: As modelled, bottom face on the bed. Top splice strap over the front rail joint (4 x M3 x 10 self tap)
-- **drum_shear_pin**: Rotated: the part's -z axis points up. 100 % infill. Torque limiter shear pin d4.8 (about 7 N m), prints lying; print 6, 5 are spares
 - **launch_drive_washer**: As modelled, bottom face on the bed. Spacer washer: drive gear hub to the left cheek
+- **drum_shear_pin**: Rotated: the part's -z axis points up. Torque limiter shear pin d4 (about 5 N m), prints lying; print 6, 5 are spares
+- **reel_k_clip**: As modelled, bottom face on the bed. C-clip holding the cup gear on the cup shaft
+- **reel_k_clip2**: As modelled, bottom face on the bed. C-clip in front of the riser gear
+- **reel_kc_clip**: As modelled, bottom face on the bed. C-clip behind P2
+- **launch_aim_drag_shim**: As modelled, bottom face on the bed. Preload shim behind the drag pad root block (nominal; print up to 0.25 thicker for more drag, strain stays under 0.7 %)
+- **launch_pulley_top_washer_l**: Rotated: the part's -z axis points up. Printed top-hat thrust washer between fork plate and 693ZZ inner race
+- **launch_pulley_top_washer_r**: Rotated: the part's -z axis points up. Printed top-hat thrust washer between fork plate and 693ZZ inner race
+- **launch_aim_idler_clip**: As modelled, bottom face on the bed. Printed C clip on the arm pin, holds the idler
+- **launch_aim_crankpin_clip**: As modelled, bottom face on the bed. Printed C clip on the crank pin, inboard of the conrod
+- **launch_aim_lugpin_clip**: As modelled, bottom face on the bed. Printed C clip on the lug pin, outboard of the conrod
+- **reel_s_clip**: As modelled, bottom face on the bed. C-clip holding the reel gear
 - **launch_seat_clip**: Rotated: the part's -z axis points up. Head cap on the plunger pin (rests on the yoke block)
 - **launch_muzzle_washer_l**: Rotated: the part's -z axis points up. Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot
 - **launch_muzzle_washer_r**: Rotated: the part's -z axis points up. Lip roller thrust washer (0.9 thick, flange on the cheek side) between the bearing inner race and the cheek: put both in the roller bore, then drop roller and washers into the fork slot
 - **frame_motor_adapter**: Rotated: the part's -z axis points up. puck adapter: slotted M6 holes (+-4 mm) for the motor bosses, rear lip with 8 M3 inserts for the rim screws; reprint when the motor is measured
 - **launch_big_gear**: Rotated: the part's -z axis points up. Big gear m2.5: sector layer 27 of 40 teeth (rack, v10 release teeth) + full 40T layer (drive), SW_GAP cam bump, on the rail pin
-- **winch_idler**: As modelled, bottom face on the bed. 100 % infill. Idler 76T m2.5 face 12, spoked; runs on the PPA-CF axle pin
-- **drum_coupler**: As modelled, bottom face on the bed. Coupler: 7 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring
-- **launch_sleeve**: As modelled, bottom face on the bed. Launch sleeve d20 with its hex ring (slides on the main shaft hex, drives the sleeve both ways; prints ring down), flange, key rib for sprag #1, journals
-- **winch_shaft**: Rotated: the part's -z axis points up. 100 % infill. Drum shaft with the 2-start screw (d24, lead 36, 45 deg flanks): PPA-CF 100 percent, 5 walls, printed STANDING on its d24 far journal end with a brim (screw and shoulder cone need no support)
-- **drum_shaft**: Rotated: the part's +y axis points up. 100 % infill. Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; prints on a hex flat (support under the spigot)
-- **winch_collar**: As modelled, bottom face on the bed. 100 % infill. Screw collar d46 x 18 with the internal 2-start thread and 6 dog teeth 5 tall: PPA-CF 100 percent, printed on its plain face (thread axis vertical, no support)
+- **reel_p1**: Rotated: the part's -x axis points up. Reel unit front plate P1 with the sprag #2 seat and the capstan bushing. Print front face down
+- **drum_gear_reel**: As modelled, bottom face on the bed. REEL output gear m2 50T face 12 (D20), free on its sleeve, dog face toward the collar
+- **drum_coupler**: As modelled, bottom face on the bed. Coupler: 5 N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring
+- **reel_icr**: Rotated: the part's -z axis points up. I_c m2 z58: idler from lane C to the capstan, sprag #2 pressed in its hub
+- **reel_p2**: Rotated: the part's -x axis points up. Reel unit rear plate P2: cup shaft and lane K journals, I_k axle. Print flat
+- **reel_ic**: As modelled, bottom face on the bed. REEL idler m2 z41: from the REEL gear to the C gear
+- **reel_ikr**: As modelled, bottom face on the bed. I_k m1.5 z76: idler from lane K to the cup shaft
+- **drum_shaft**: Rotated: the part's +y axis points up. Main shaft: hex 22 AF, d12 spigot into the launch sleeve; prints on a hex flat (support under the spigot)
+- **reel_drum**: As modelled, bottom face on the bed. Capstan drum dia 40 x 40 (you v7), keyed on the tube. Print flange down
+- **launch_sleeve**: Rotated: the part's -z axis points up. Launch sleeve d20: dog ring flange, integral key ribs (sprag #1, splitter sun), journals
+- **drum_collar**: As modelled, bottom face on the bed. Dog collar: hex bore, 4 back-cut roofed dogs each face, fork groove (bridges over the lower dogs)
+- **launch_aim_crank**: As modelled, bottom face on the bed. Worm wheel m2 z20 face 16 = crank gear, crank arm r30 and d8 crank pin in one part, two 608 inside
 - **launch_drive_gear**: As modelled, bottom face on the bed. Drive gear m2.5 26T, sprag #1 inside on an integral key rib
-- **launch_gear_stub**: Rotated: the part's +y axis points up. D51 fixed d20 stub for the big gear: head on the right cheek, key rib in sprag #2's inner race, D flat in the left cheek (takes the backstop torque), C clip groove; prints lying on its flat
-- **winch_drum**: Rotated: the part's -z axis points up. 100 % infill. Drum: core r 20 x 10 wide, far flange r 31.5, hub hex for the dog ring; printed on the far flange. Light (about 14 g) so it spins up gently with the dart
+- **drum_idler_gear**: As modelled, bottom face on the bed. Wrap idler output gear 42T m1.5 (D bore) to the cad-reel cup ring 24T: 7 cup turns
+- **launch_aim_output**: As modelled, bottom face on the bed. Splitter output m1.5 z30 face 12 with its d8 countershaft (D flat)
+- **reel_bus**: Rotated: the part's -z axis points up. Bus gear m1.5 z46 (free on the sleeve): driven by the drum's bus gear, drives the swing idler. Print face down
+- **reel_lane_c**: As modelled, bottom face on the bed. Lane C (PPA-CF d12): the capstan drive along the deck to the reel unit. Print standing
+- **launch_aim_worm**: As modelled, bottom face on the bed. Worm m2 pd24 single start (lead angle 4.8 deg, self-locking) + d8 shaft + bevel z15
+- **reel_c**: As modelled, bottom face on the bed. Capstan tube C: key rib in the sprag and the drum, D flat for G_c. Print standing
+- **reel_gc**: As modelled, bottom face on the bed. C gear m2 z22: driven by the REEL gear (50T) through the 41T idler
+- **drum_dogring_launch**: Rotated: the part's -z axis points up. LAUNCH dog ring: 3 slots for the launch sleeve lugs, 3 x M3 from the sleeve side
+- **launch_aim_sun**: As modelled, bottom face on the bed. Splitter sun m1.5 z30 face 12, keyed on the launch sleeve
+- **launch_aim_lug**: Rotated: the part's +y axis points up. Lug bracket (PPA-CF), 2 x M3 into the rail wall, d8 lug pin at (u 115.2, w 0)
+- **reel_ti**: As modelled, bottom face on the bed. Take-up idler m1.5 z34
 - **drum_coupler_hub**: As modelled, bottom face on the bed. Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole
-- **winch_gear**: As modelled, bottom face on the bed. 100 % infill. Drum gear 16T m2.5 face 12 on the shaft's D end (a drop of CA)
-- **winch_dog_ring**: Rotated: the part's -z axis points up. 100 % infill. Dog ring: near flange r 31.5 and 6 dog teeth 5 tall, on the drum's hub hex (CA); printed on its flange face
-- **winch_idler_axle**: Rotated: the part's +y axis points up. 100 % infill. Idler axle pin d16 with a head: PPA-CF 100 percent, printed lying on its flat (layers along the pin), pressed into the drive bracket
-- **winch_bushing**: Rotated: the part's -z axis points up. 100 % infill. Far bushing ring: in the far cheek's d35 seat round the shaft's d24 far journal, 2 x M3 x 8
-- **winch_finger**: Rotated: the part's -x axis points up. 100 % infill. Finger and drag pad (one print lying on its side, the 0.8 leaves in the layer plane): 2 x M3 x 10 from under the frame bar; the collar leaf makes the collar lag (it screws in on BACKWARD, out on FORWARD), the pad leaf brakes the drum rim lightly
+- **reel_lane_k**: As modelled, bottom face on the bed. Lane K (PPA-CF d8): the cup drive along the deck to the reel unit. Print standing
+- **launch_aim_conrod**: Rotated: the part's +y axis points up. Conrod 156 between pin centres (PPA-CF), printed C clips on both pins
+- **reel_s**: Rotated: the part's -z axis points up. Reel shaft: 608 journals, head = clutch disk, D flat for the reel gear. Print head down
+- **reel_hub**: As modelled, bottom face on the bed. Clutch hub: two 608s on the reel shaft, 40T teeth drive T2 (and the spool 1:1). Print rear face down
+- **drum_axle**: Rotated: the part's -x axis points up. Fixed drum axle d10, pressed into brackets A and B
+- **drum_rail**: Rotated: the part's -x axis points up. Shift rail d10, pressed into brackets A and B
+- **reel_icr_axle**: As modelled, bottom face on the bed. I_c axle (PPA-CF d20, keyed): fixed in P1 (D flat), carries sprag #2's inner race
+- **reel_lane_t**: As modelled, bottom face on the bed. Lane T (PPA-CF d8): the take-up drive along the deck to the spool. Print standing
+- **reel_ik1**: As modelled, bottom face on the bed. Cup riser idler m1.5 z34 on its axle pin in the wall
+- **reel_gk**: As modelled, bottom face on the bed. Cup gear m1.5 z24: driven by the drum's wrap idler; the raised track on its back holds SW_ARM closed, the notch at home lets it open
+- **reel_gi**: As modelled, bottom face on the bed. Swing idler m1.5 z30: meshes the reel gear only on forward wiper turns
+- **reel_ga**: As modelled, bottom face on the bed. G_a m2 z20 on lane C
+- **reel_cs**: Rotated: the part's -z axis points up. Countershaft C (PPA-CF d16): bevel in front of the wall, wall bushing, 22T gear behind
+- **reel_gt2**: As modelled, bottom face on the bed. T2 gear m1.5 z28: meshes the clutch hub 1:1
+- **reel_ss**: As modelled, bottom face on the bed. Spool shaft (PPA-CF d8): 45T gear, bushing in the T bracket, 608s in both cheeks, the spool on its flat
+- **reel_kc**: As modelled, bottom face on the bed. Rear cup shaft K': cup in front, G_k behind, journal in P2. Print standing
+- **reel_gk2**: As modelled, bottom face on the bed. K2 riser gear m1.5 z30
+- **reel_ik2**: As modelled, bottom face on the bed. Cup riser idler m1.5 z30 on its axle pin in the wall
+- **reel_gk1**: As modelled, bottom face on the bed. Cup riser gear m1.5 z30 on the cup shaft in front of the wall (1:1 riser to K2)
+- **reel_gc2**: As modelled, bottom face on the bed. G_c m2 z20 on the capstan tube
+- **launch_aim_bevel30**: As modelled, bottom face on the bed. Bevel m1.5 z30 on the countershaft D flat, drives the z15 2:1
+- **reel_sleeve**: Rotated: the part's -z axis points up. Stationary sleeve at the old capstan axis: c1 turns on it, the cup shaft inside. Print flange down
+- **reel_bcx**: As modelled, bottom face on the bed. Lane C bevel m2 z20 (meshes the C bevel)
+- **reel_bar**: As modelled, bottom face on the bed. Brake bar: cad-drum's track 2 cam pushes its nose, its left end turns the crank. Print flat
+- **drum_idler**: As modelled, bottom face on the bed. Wrap idler shaft: pinion 10T m1.25 (locked at home by the drum lock arc), lock cam, two journals
+- **reel_bc**: As modelled, bottom face on the bed. C bevel m2 z20 (1:1 into lane C)
+- **launch_aim_idler**: As modelled, bottom face on the bed. Splitter idler m1.5 z18 face 12 on the arm pin
+- **launch_aim_arm**: Rotated: the part's -z axis points up. Swing arm on the sleeve, dragged by the printed PLA flexure pad in its hub; printed idler pin with a printed C clip groove
+- **reel_rocker**: As modelled, bottom face on the bed. Brake rocker: flexible PPA-CF lever = clutch spring, pushed by the crank. Print flat
+- **reel_hub_flange**: As modelled, bottom face on the bed. Friction disc: keeps the front 608 in, carries the clutch friction ring. Print flat
+- **reel_k**: Rotated: the part's -z axis points up. Cup shaft K: through the sleeve, cup gear behind the wall, riser gear in front. Print standing
+- **reel_swing_arm**: As modelled, bottom face on the bed. Swing arm: rides on the bus gear hub, carries the idler into mesh on forward wiper turns. Print flat
+- **launch_gear_pin**: Rotated: the part's -x axis points up. Snap pin d10 for the big gear, C clip; prints lying on its flat
+- **reel_gr**: As modelled, bottom face on the bed. Reel gear m1.5 z20: turns the clutch disk 2.5 x wiper speed
+- **reel_ga2**: As modelled, bottom face on the bed. G_a' m1.5 z20 on lane K
+- **reel_gkc**: As modelled, bottom face on the bed. G_k m1.5 z20 on the cup shaft K'
+- **reel_bk2**: As modelled, bottom face on the bed. K bevel m1.5 z18 on K2 (1:1 into lane K)
+- **reel_bkx**: As modelled, bottom face on the bed. Lane K bevel m1.5 z18 (meshes the K2 bevel)
+- **reel_gt3**: As modelled, bottom face on the bed. T3 gear m1.5 z16
+- **reel_gs**: As modelled, bottom face on the bed. Spool shaft gear m1.5 z16
+- **reel_t2**: Rotated: the part's -z axis points up. T2 stub (PPA-CF d8): wall bushing, 40T gear and the T bevel
+- **reel_crank**: Rotated: the part's -y axis points up. Brake bell crank: the bar turns it, arm B pushes the rocker leg. Print on its flat side
+- **reel_ic_axle**: As modelled, bottom face on the bed. REEL idler axle pin (PPA-CF d8): pressed into the wall from behind, head behind the idler
+- **reel_k2**: Rotated: the part's -z axis points up. K2 stub (PPA-CF d8): wall bushing, riser gear and the K bevel
+- **reel_bt2**: As modelled, bottom face on the bed. T bevel m1 z20 on T2 (1:1 into lane T)
+- **reel_btx**: As modelled, bottom face on the bed. Lane T front bevel m1 z20 (meshes the T2 bevel)
+- **reel_bt3x**: As modelled, bottom face on the bed. Lane T rear bevel m1 z20 (meshes T3 in front of its axis)
+- **reel_bt3**: As modelled, bottom face on the bed. T3 bevel m1 z20
+- **reel_ik1_axle**: As modelled, bottom face on the bed. Idler axle pin (PPA-CF d8): pressed into the wall from the front, head in front of the idler
+- **reel_ik2_axle**: As modelled, bottom face on the bed. Idler axle pin (PPA-CF d8): pressed into the wall from the front, head in front of the idler
+- **reel_t3**: As modelled, bottom face on the bed. T3 stub (PPA-CF d8): rear T bevel and the 45T gear
 - **launch_yoke_peg_l**: Rotated: the part's +x axis points up. Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred
 - **launch_yoke_peg_r**: Rotated: the part's +x axis points up. Spring peg on the yoke arm (printed PPA-CF lying down, or 8 mm steel rod 20 long): pressed into the blind d8.1 hole from below up to its end (a drop of CA if it is loose), the spring hook sits on the 6 mm below the boss (held at w 60 by the spring line); ends deburred
+- **reel_ti_axle**: As modelled, bottom face on the bed. Take-up idler axle pin (PPA-CF d8): pressed into the T bracket, head on the inboard side of the idler
 - **launch_seat_plunger**: As modelled, bottom face on the bed. SW_SEATED plunger: foot pad + stem with a 45 deg chamfer, clip groove on top
-- **launch_yoke_peg_m**: Rotated: the part's +x axis points up. Centre spring peg across the yoke post fork (printed PPA-CF lying down, layers along the pin: 40 N in double shear; 1.4 g moving instead of 7 g of steel), pressed in
+- **drum_reel_washer**: As modelled, bottom face on the bed. REEL gear retaining washer on the coupler journal end, 2 x M3 x 6
+- **reel_ikr_axle**: As modelled, bottom face on the bed. I_k axle pin (PPA-CF d8): pressed into P2, head in front of the idler
+- **drum_n20_pinion**: As modelled, bottom face on the bed. N20 pinion 10T m0.8, D bore pressed on the N20 shaft
 - **launch_seat_pushrod**: Rotated: the part's -z axis points up. SW_SEATED pushrod d3.2 with the stem slot
+- **reel_crank_washer**: As modelled, bottom face on the bed. Printed washer: keeps the crank on its boss
 
 #### Plates
 
 | plate | material | objects | mass g | time h |
 |---|---|---|---|---|
-| plate_1_PLA.3mf | PLA | 6: drum_shear_pin__c5, drum_shear_pin__c6, launch_end_block, launch_muzzle_washer_l, launch_muzzle_washer_r, launch_seat_clip | 148 | 3.9 |
-| plate_2_PLA.3mf | PLA | 3: launch_carriage, launch_gear_washer, launch_spring_bridge | 105 | 3.3 |
-| plate_3_PLA.3mf | PLA | 12: drum_index_block, drum_index_lever, drum_magnet_cap, drum_shear_pin__c1, drum_shear_pin__c2, drum_shear_pin__c3, drum_shear_pin__c4, frame_cheek_r, launch_muzzle_roller, launch_rail_splice_l, launch_rail_splice_r, winch_bracket | 309 | 8.8 |
-| plate_4_PLA.3mf | PLA | 6: base_jetson_tray, frame_motor_leg, launch_gear_clip, launch_rail_front, launch_rail_mid, launch_rail_rear | 604 | 16.3 |
-| plate_5_PLA.3mf | PLA | 7: frame_ebay, frame_ebay_esp_clamp, launch_stop_frame_l, launch_stop_frame_r, launch_stop_spring_l, launch_sw_home, launch_sw_seated | 328 | 8.6 |
-| plate_6_PLA.3mf | PLA | 6: frame_can_stay, frame_ebay_lid, launch_carriage_yoke, launch_drive_washer, launch_stop_spring_r, winch_frame | 289 | 7.7 |
-| plate_7_PLA.3mf | PLA | 1: frame_deck_2 | 316 | 7.9 |
-| plate_8_PLA.3mf | PLA | 1: frame_deck_1 | 139 | 3.5 |
-| plate_9_PPA-CF.3mf | PPA-CF | 4: winch_bushing, winch_collar, winch_gear, winch_idler | 213 | 9.6 |
-| plate_10_PPA-CF.3mf | PPA-CF | 1: frame_motor_adapter | 303 | 13.6 |
-| plate_11_PPA-CF.3mf | PPA-CF | 16: drum_coupler, drum_coupler_hub, drum_shaft, launch_big_gear, launch_drive_gear, launch_gear_stub, launch_seat_plunger, launch_seat_pushrod, launch_sleeve, launch_yoke_peg_l, launch_yoke_peg_m, launch_yoke_peg_r, winch_drum, winch_finger, winch_idler_axle, winch_shaft | 531 | 24.5 |
-| plate_12_PPA-CF.3mf | PPA-CF | 1: winch_dog_ring | 12 | 0.6 |
+| plate_1_PLA.3mf | PLA | 3: launch_carriage, launch_guard_r_b2, sensors_as5600_carrier | 94 | 2.6 |
+| plate_2_PLA.3mf | PLA | 4: frame_deck_3, launch_guard_l_b1, launch_guard_r_b1, sensors_as5600_strip_bot | 312 | 8.1 |
+| plate_3_PLA.3mf | PLA | 15: drum_magnet_cap, drum_switch_block, frame_cheek_r, launch_gear_clip, launch_gear_washer, launch_muzzle_roller, launch_pulley_top, reel_c_clip, reel_cup_clip, reel_p1_leg, reel_p2_leg, reel_post_t, reel_t, reel_tab_c, reel_tab_k | 300 | 8.3 |
+| plate_4_PLA.3mf | PLA | 1: frame_deck_1 | 290 | 7.3 |
+| plate_5_PLA.3mf | PLA | 3: drum_sw_lever_2, frame_deck_4, reel_cheek_i | 353 | 8.9 |
+| plate_6_PLA.3mf | PLA | 2: frame_deck_2, reel_cheek_o | 343 | 8.7 |
+| plate_7_PLA.3mf | PLA | 13: drum_dog_post, drum_drum_a, frame_rc832_holder, launch_aim_crankpin_clip, launch_aim_idler_clip, launch_aim_lugpin_clip, launch_rail_front, launch_rail_splice_l, launch_rail_splice_r, reel_cs_clip, reel_s_clip, reel_sw_bracket, reel_wall | 626 | 17.1 |
+| plate_8_PLA.3mf | PLA | 19: drum_index_lever, drum_n20_cradle, drum_shear_pin__c1, drum_shear_pin__c2, drum_shear_pin__c3, drum_shear_pin__c4, drum_shear_pin__c5, drum_shear_pin__c6, frame_camera_mount, frame_ebay, frame_ebay_esp_clamp, frame_guard_front, launch_muzzle_washer_l, launch_muzzle_washer_r, launch_rail_rear, launch_seat_clip, reel_k_clip, reel_k_clip2, reel_kc_clip | 540 | 15.1 |
+| plate_9_PLA.3mf | PLA | 8: drum_bracket_a, drum_sw_lever_0, drum_sw_lever_1, frame_ebay_lid, launch_aim_housing, launch_carriage_yoke, reel_t_bracket, sensors_as5600_strip_top | 379 | 10.7 |
+| plate_10_PLA.3mf | PLA | 10: drum_bracket_b, drum_fork, drum_hand_lever, launch_stop_frame_l, launch_stop_frame_r, launch_stop_spring_l, launch_sw_home, launch_sw_seated, reel_sleeve_clip, reel_spool | 239 | 6.5 |
+| plate_11_PLA.3mf | PLA | 23: drum_bracket_idler, drum_bracket_idler2, drum_drum_b, drum_index_block, frame_cable_anchor_1, frame_cable_anchor_2, frame_guard_hood, frame_motor_leg, launch_aim_drag_pad, launch_aim_drag_shim, launch_guard_l_b2, launch_pulley_top_washer_l, launch_pulley_top_washer_r, launch_rail_mid, launch_stop_spring_r, reel_bar_cap_1, reel_bar_cap_2, reel_spacer_1, reel_spacer_2, reel_spacer_3, reel_sw_lever, sensors_sw_gap_lever, sensors_sw_rail_low_lever | 561 | 15.3 |
+| plate_12_PLA.3mf | PLA | 11: drum_n20_strap, frame_can_stay, launch_aim_cap, launch_drive_washer, launch_guard_l_c, launch_guard_r_c, reel_cup, reel_sw_base, sensors_sw_gap, sensors_sw_rail_low, sensors_sw_rail_low_bracket | 101 | 3.0 |
+| plate_13_PLA.3mf | PLA | 1: frame_deck_ext | 340 | 8.5 |
+| plate_14_PLA.3mf | PLA | 1: launch_guard_l_a | 65 | 1.9 |
+| plate_15_PLA.3mf | PLA | 1: launch_guard_r_a | 65 | 1.9 |
+| plate_16_PPA-CF.3mf | PPA-CF | 8: drum_shaft, frame_motor_adapter, launch_aim_arm, launch_gear_pin, reel_drum, reel_gk, reel_gt2, reel_hub | 436 | 19.7 |
+| plate_17_PPA-CF.3mf | PPA-CF | 7: drum_coupler, drum_reel_washer, launch_drive_gear, reel_bus, reel_ik1, reel_p1, reel_ti | 285 | 13.1 |
+| plate_18_PPA-CF.3mf | PPA-CF | 16: drum_dogring_launch, drum_idler_gear, launch_aim_conrod, launch_aim_lug, launch_seat_plunger, launch_sleeve, launch_yoke_peg_l, launch_yoke_peg_r, reel_crank_washer, reel_ic, reel_lane_k, reel_lane_t, reel_p2, reel_s, reel_ss, reel_t2 | 337 | 16.6 |
+| plate_19_PPA-CF.3mf | PPA-CF | 11: drum_axle, drum_gear_reel, launch_big_gear, reel_ic_axle, reel_icr, reel_ik1_axle, reel_ik2_axle, reel_ikr, reel_ikr_axle, reel_lane_c, reel_ti_axle | 466 | 21.9 |
+| plate_20_PPA-CF.3mf | PPA-CF | 17: drum_collar, drum_rail, launch_aim_bevel30, launch_aim_crank, launch_aim_output, launch_aim_sun, reel_bar, reel_bcx, reel_ga, reel_gc, reel_gi, reel_gk1, reel_gk2, reel_hub_flange, reel_ik2, reel_rocker, reel_swing_arm | 249 | 11.5 |
+| plate_21_PPA-CF.3mf | PPA-CF | 28: drum_coupler_hub, drum_idler, drum_n20_pinion, launch_aim_idler, launch_aim_worm, launch_seat_pushrod, reel_bc, reel_bk2, reel_bkx, reel_bt2, reel_bt3, reel_bt3x, reel_btx, reel_c, reel_crank, reel_cs, reel_ga2, reel_gc2, reel_gkc, reel_gr, reel_gs, reel_gt3, reel_icr_axle, reel_k, reel_k2, reel_kc, reel_sleeve, reel_t3 | 168 | 8.2 |
 
 #### Totals on the plates
 
-- PLA: 42 objects on 8 plates, 2239 g, about 750.8 m of 1.75 mm filament, 60.1 h
-- PPA-CF: 22 objects on 4 plates, 1058 g, about 352.1 m of 1.75 mm filament, 48.3 h
+- PLA: 115 objects on 15 plates, 4609 g, about 1545.2 m of 1.75 mm filament, 123.9 h
+- PPA-CF: 87 objects on 6 plates, 1943 g, about 646.1 m of 1.75 mm filament, 90.9 h
 
 #### Recommended settings
 
@@ -987,23 +1158,31 @@ Generated 2026-12-11 01:24. Bed 256 x 256 x 260 mm (Bambu X2D). Masses and times
 - Dry the filament first (80 C for 8 h or more) and print from a dry box
 - Enclosure closed, chamber heated if the printer can
 - Nozzle 290 to 320 C, bed 100 to 110 C (check the spool label)
-- Parts marked 100 % infill (the winch shaft, collar, drum, dog ring, gears, idler pin, finger, bushing): 100 % infill, 5 walls; the winch shaft stands on its far journal end with an 8 mm brim
 
 
 Base plates:
 
-- `base/out/d51/pack/plates/plate_10_PPA-CF.3mf`
-- `base/out/d51/pack/plates/plate_11_PPA-CF.3mf`
-- `base/out/d51/pack/plates/plate_12_PPA-CF.3mf`
-- `base/out/d51/pack/plates/plate_1_PLA.3mf`
-- `base/out/d51/pack/plates/plate_2_PLA.3mf`
-- `base/out/d51/pack/plates/plate_3_PLA.3mf`
-- `base/out/d51/pack/plates/plate_4_PLA.3mf`
-- `base/out/d51/pack/plates/plate_5_PLA.3mf`
-- `base/out/d51/pack/plates/plate_6_PLA.3mf`
-- `base/out/d51/pack/plates/plate_7_PLA.3mf`
-- `base/out/d51/pack/plates/plate_8_PLA.3mf`
-- `base/out/d51/pack/plates/plate_9_PPA-CF.3mf`
+- `base/out/base/pack/plates/plate_10_PLA.3mf`
+- `base/out/base/pack/plates/plate_11_PLA.3mf`
+- `base/out/base/pack/plates/plate_12_PLA.3mf`
+- `base/out/base/pack/plates/plate_13_PLA.3mf`
+- `base/out/base/pack/plates/plate_14_PLA.3mf`
+- `base/out/base/pack/plates/plate_15_PLA.3mf`
+- `base/out/base/pack/plates/plate_16_PPA-CF.3mf`
+- `base/out/base/pack/plates/plate_17_PPA-CF.3mf`
+- `base/out/base/pack/plates/plate_18_PPA-CF.3mf`
+- `base/out/base/pack/plates/plate_19_PPA-CF.3mf`
+- `base/out/base/pack/plates/plate_1_PLA.3mf`
+- `base/out/base/pack/plates/plate_20_PPA-CF.3mf`
+- `base/out/base/pack/plates/plate_21_PPA-CF.3mf`
+- `base/out/base/pack/plates/plate_2_PLA.3mf`
+- `base/out/base/pack/plates/plate_3_PLA.3mf`
+- `base/out/base/pack/plates/plate_4_PLA.3mf`
+- `base/out/base/pack/plates/plate_5_PLA.3mf`
+- `base/out/base/pack/plates/plate_6_PLA.3mf`
+- `base/out/base/pack/plates/plate_7_PLA.3mf`
+- `base/out/base/pack/plates/plate_8_PLA.3mf`
+- `base/out/base/pack/plates/plate_9_PLA.3mf`
 
 
 Before printing the base:
@@ -1023,7 +1202,7 @@ appendix at the end of this guide), which also has the parts list, the print lis
 reel works.
 
 
-Present: `base/out/d51/guide.pdf` (attached at the end of this guide).
+> NOT IN THE REPO YET: `base/out/d51/guide.pdf` (written by cad-infra (assembly pipeline)). Re-run `python3 docs/build/make_guide.py` after it lands and this section fills in.
 
 
 General rules for the base:
@@ -1054,324 +1233,120 @@ General rules for the base:
 
 # 6. Dart build
 
-The dart is built from three documents. This section says which to use for what, and in what order.
+The dart is the KEDGE v37. It is built from three documents:
 
-- **KEDGE v30 run sheet** (`kedge/pack_v30/KEDGE_v30_run_sheet.pdf`, a separate 10-page PDF from the dart project: print it
-  alongside this guide): printing, board
-  prep, mechanical assembly, function test. Its own section numbers are used below.
-- **`firmware/dart/WIRING.md`** (below): the new wiring. It replaces the run sheet's wiring (its sections 7 and 9 and
-  its wiring picture).
-- **`firmware/dart/BENCH_TEST.md`** (below): the bench checks for the new firmware.
+- **KEDGE v37 run sheet** (`kedge/pack_v37/KEDGE_v37_run_sheet.pdf`, a separate PDF: print it alongside this guide): the fit
+  coupon, printing, every assembly step in order, taking it apart, the wire cut list, first power-up, motor direction
+  test.
+- **`docs/build/ELECTRONICS_BUILD.md`** (also as PDF): soldering skills, the pad to pad wiring table, a meter check
+  after every group of wires, flashing, first power-on, bench tests with pass numbers, charging, troubleshooting. Its
+  section 4 is the dart.
+- **`firmware/dart/BENCH_TEST.md`** (below): the bench checks for the firmware.
 
-## What changed from the run sheet
+LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means the nose is on your right.
 
-- The dart now uses two DRV8833 boards. DRV#3 goes to the base selector drum; its pocket on the keel stays empty.
-- DRV#2 channel A drives BOTH drill motors (right drill leads still swapped), channel B drives the foot.
-- No pin bridge on DRV#2 (ignore the bridge in run sheet 7.3).
-- To reverse a motor, swap its two thin input wires at the driver instead of the motor leads (run sheet 7.6 and
-  10 swap motor leads by v29 number): drills = D8 / D9 at DRV#2 AIN1 / AIN2, foot = D6 / D7 at DRV#2 BIN1 / BIN2,
-  deploy = D0 / D1 at DRV#1 AIN1 / AIN2, kick = D2 / D3 at DRV#1 BIN1 / BIN2. Exception: if only ONE drill turns
-  the wrong way, swap that drill's motor leads.
-- **Wire numbers changed.** The tape flags carry the NEW numbers from the new cut list. Wherever the run sheet names
-  a wire number (sections 2 (parts table, "in wire 18"), 6.4, 6.5, 7.1, 7.6, 8b, 8d, 8e, 8f and 10), look it up in
-  the table "Run sheet wire numbers" below. The two that matter most: run sheet 6.4 "3V3 wires (25 to 27) go only
-  to the SLP pad" means NEW wires 23 and 24; run sheet 6.5 "wire 18 has a Schottky diode" means NEW wire 16.
-- The old cut list, `wires.json` and `wiring.png` in `kedge/pack_v30/` are the 53-wire v29 files: replaced by
-  `firmware/dart/wiring/` (wire_cut_list.csv, wiring.png).
-- Use the firmware in `firmware/dart/`, not the copy inside the v30 pack. Ignore the run sheet's `firmware/reel`
-  sketch: `firmware/base/` replaces it. The Adafruit INA219 library is no longer needed (BNO08x still is).
-- Run sheet section 10, "Put them in kedge_logic.h (kickContactMa, kickStallMa, deployStallMa)": kickContactMa is
-  still there, but kickStallMa and deployStallMa are gone (now `stallMa[]`). Enter the measured currents as
-  BENCH_TEST.md says.
-- Foot direction: the foot auger is right-hand thread, so it screws in when it turns **clockwise seen from the motor
-  end, looking toward the auger tip**. The run sheet's "clockwise, seen from the shaft end" in 7.6 means the same
-  only if you stand behind the motor; use the motor-end wording.
+## Order of work
 
-## Dart build order (follow this; it merges the three documents)
+1. Print the two coupon plates (0 in PLA, 0b in TPU) and find your notch numbers (run sheet section 1). The motor gauge
+   first: it says whether the two right-angle motors fit.
+2. PLA fit test (plates T and U, plate D in TPU): put the whole dart together once without electronics.
+3. Flash the bare XIAO (section 8.2 of this guide), set the MP1584 to 5.04 V, prepare the motors.
+4. Wire both decks on the bench as one piece (electronics guide, steps D6 to D10), with the meter checks.
+5. The frame: inserts, contacts, motors, cells, sockets (run sheet section 4), then both decks slide in from the tail and the
+   last joints are made.
+6. First power-up and the motor direction test, with nothing on the motor shafts.
+7. Couplers, pods, leg, covers, line, nose (run sheet section 4).
+8. `BENCH_TEST.md` (below), then the pull test of the line and the drill bite test (run sheet section 9).
 
-1. Run sheet section 4: print and check the fit coupon.
-2. Run sheet section 5: start plate A, flash the firmware from `firmware/dart/` (section 8.2 of this guide).
-3. Run sheet section 6 steps 1 to 3: clip headers, set the buck, cut the wires (cut and flag them from the NEW cut
-   list below, not the run sheet's section 9). Set MP1584 #1 to 5.04 V and MP1584 #2 to 8.0 V
-   from the 3S LiPo on XT60 lead #1 (run sheet 6.2), before either buck is soldered to anything. (This replaces
-   WIRING.md step B2.) MP1584 #2 later becomes the base drum supply at 9.0 V.
-   Then fit the one capacitor (470 to 1000 uF, 10 V or more) across MP1584 #1's output: long leg OUT+, striped leg
-   OUT- (run sheet 7.1; this is the capacitor WIRING.md B2 fits).
-4. Run sheet section 6 step 4: find the SLP pad on DRV#1 and DRV#2 (WIRING.md step B6). Meter on ohms (not beep: beep only catches a dead short): SLP to VM must read over 50 ohms (a Pololu pull-up of
-   tens of kilohms is fine). Under 50 ohms means the pad is the motor supply: do not put 3V3 on it.
-5. Battery unplugged. Solder the bench harness with WIRING.md Path B, steps B3 to B10 (B2 is replaced by step 3
-   above), on the bench, outside the hull, motor leads left free at their far ends. B1 (cells and BMS) and every
-   wire end that goes to the BMS (P+, P-) wait for step 9. Heat-shrink or tape every free wire end (wire 9 at its
-   socket end, wire 13 at its BMS end): they are live during the bench power-up.
-6. Battery unplugged. **Click the u.FL antenna onto the VTX** (never power the VTX without it). Bench power-up: the
-   8.0 V MP1584 #2 on the LiPo feeds the INA219 VIN+ pad and main ground, exactly as run sheet 7.5. Check the
-   readings there (about 4.7 V at the XIAO 5V pad, VTX LED on; on the KEDGE WiFi page key `z` finds 0x40 and 0x4a). USB unplugged whenever the
-   bench supply is connected. BENCH_TEST.md section "Power: bench supply or battery" says how the bench supply
-   stands in for the battery.
-7. Motor directions on the bench (BENCH_TEST.md, the steps that need only a loose motor; run sheet 7.6 with the
-   new wire numbers). Mark each motor lead. Disconnect the bench supply.
-8. Start plate B. Run sheet 8a: nose ballast.
-9. Battery unplugged. Run sheet 8b: battery contacts and BMS, using the new wire numbers.
-10. Run sheet 8c, 8d, 8e, 8f in order (pods, tray, close the hull, kick leg and foot). The run sheet closes the hull
-    with the kick and drill leads threaded out through their holes, then solders those motors outside: that is
-    intended. Antenna still on before every loop-plug-in.
-11. BENCH_TEST.md for everything that needs the legs fitted, then run sheet section 10 (function test in damp soil).
-    Steps that use the Jetson (`kedge_client.py`, the RC832) wait until sections 7 and 9 are done: from the Jetson
-    use `python3 -m grappstar dart status`.
+Power loop plug OUT before any wire moves, before USB goes in, and whenever the dart is not being tested.
 
-## Dart wiring (new pin map)
+## Dart wiring (pin map)
 
 
 *From `firmware/dart/WIRING.md`:*
 
-### KEDGE dart wiring (firmware v4.4, dart v35)
+### KEDGE dart wiring (firmware v4.5, dart v37)
 
-#### v35: read this first
+This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
+`docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v37/wire_cut_list.csv` (48 wires); the wire
+numbers below are its numbers.
 
-The v35 dart uses the v34 electronics and pin map (the table under "v34" below) with four differences. Its harness is
-`kedge/pack_v35/wire_cut_list.csv`, built with the v35 run sheet `kedge/pack_v35/KEDGE_v35_run_sheet.pdf`.
-
-- **Deploy direction: set in the wiring, not in the firmware.** The v35 pods hinge at the front and fold back, so the
-  deploy turns the other way from v34. The firmware is the same (`PINS[DEPLOY].sign` stays +1 in `kedge_logic.h`); the
-  deploy N20's two leads are swapped at DRV#1 AOUT1 / AOUT2 compared with v34 (cut list wires 38 and 39). On a harness
-  already wired as v34: battery unplugged, swap wires 38 and 39 at DRV#1. Check: seen from the dart's LEFT side (nose
-  to your right), key `1` turns the deploy stub **anticlockwise**, the pods swing down and the drills rake back. If it
-  turns clockwise: battery unplugged, swap 38 and 39 again. Never change the firmware sign as well (that undoes it).
-- **Drills: the LEFT drill's leads are the swapped pair.** The v35 pods are the v34 pods turned round and swapped over:
-  the left pod has the left-hand auger. Cut list 44 / 45: the left drill's black on AOUT1 and its red on AOUT2, the
-  right drill red on AOUT1 and black on AOUT2. Directions: see "Drill direction check" at the end.
-- **Sockets in the flank seats** (there is no tail cap on v34 / v35): the 2-pin power loop socket (the ON plug) in the
-  LEFT flank seat behind the pivot block, the 3-pin charge socket (B-, BM, B+) in the RIGHT flank seat (bench only).
-- **INA219 shunt: check the marking before fitting the board.** The firmware assumes a 0.1 ohm shunt. The large
-  resistor on the INA219 board must read **R100** (0.1 ohm). R010 (0.01 ohm) or R050 (0.05 ohm) would make every
-  current read 10 or 2 times too low, so the stall and safety thresholds would never trip: do not fit such a board
-  (use one marked R100, or ask for a firmware change first).
-
-
-#### v34: read this first
-
-The v34 dart (self-righting layout) has **no foot and no kick leg**. Its harness is dart-cad4's routed list
-`kedge/pack_v34/wire_cut_list.csv` (45 wires, with the v34 run sheet `kedge/pack_v34/KEDGE_v34_run_sheet.pdf`). The
-files in `firmware/dart/wiring/` and the steps further down are the v31 / v32 harness (50 wires + 51), kept for those
-builds; where they talk about the foot or the kick, read the v34 notes here instead.
-
-What is different on v34:
-- **No foot pair.** Nothing on DRV#2 channel B (BIN1, BIN2, BOUT1, BOUT2 stay empty) and nothing on XIAO D6 / D7. The
-  v32 wires 39, 40 (D6 / D7 to DRV#2 BIN1 / BIN2) and 49, 50 (DRV#2 BOUT1 / BOUT2 to the foot) are not fitted. The foot
-  N20 is a spare. The firmware never drives D6 / D7 (it holds them low) and refuses keys `4` / `$` (`no foot on v34`).
-- **Righting leg on DRV#1 B**, the old kick channel, driven by the old kick N20 (motor pointing down, two couplers):
-  XIAO D2 / D3 to DRV#1 BIN1 / BIN2 (v34 wires 34, 35), DRV#1 BOUT1 / BOUT2 to the leg N20 + red / - black (wires 40,
-  41, 175 mm).
-- Deploy (pods) on DRV#1 A and both drills on DRV#2 A as before (wires 32, 33, 36 to 39, 42 to 45; the right drill's
-  leads swapped).
-- No series link wire: the cells sit in line and touch through the BM strip (wire 2 is the BM tab).
-
-Pin map (firmware v4.3, dart v34):
-
-| XIAO pin | Goes to | Motor |
-|---|---|---|
-| D0 / D1 | DRV#1 AIN1 / AIN2 | deploy N20 (pods) |
-| D2 / D3 | DRV#1 BIN1 / BIN2 | righting leg N20 (the old kick motor) |
-| D8 / D9 | DRV#2 AIN1 / AIN2 | both drill motors |
-| D6 / D7 | nothing | (no foot on v34; DRV#2 B empty) |
-| D4 / D5 | INA219 + BNO085 SDA / SCL | I2C |
-| 3V3 | DRV#1 SLP, DRV#2 SLP, INA219 VCC, BNO085 VIN | logic power |
-| D10 | optional video switch (MOSFET gate) | nothing else; leave it empty on the first build |
-
-v34 meter checks (battery unplugged, meter on beep), in addition to the general ones in step A7 / B10 below:
-- DRV#1 BOUT1 beeps to the leg N20 red, BOUT2 to its black. AOUT1 / AOUT2 to the deploy N20 red / black.
-- DRV#2 BOUT1 and BOUT2 beep to nothing (no foot). XIAO D6 and D7 beep to nothing.
-- Meter on ohms: DRV#1 BOUT1 to BOUT2 reads the leg winding (a few ohms or more), never 0.0.
-
-v34 directions (BENCH_TEST.md has the full table): key `1` swings the drills **down**; key `2` **lifts the leg off the
-tail and over the nose** (if it presses into the tail instead: battery unplugged, swap the leg motor's two leads at
-DRV#1 BOUT1 / BOUT2); key `3` screws the augers in (drill check at the end of this sheet).
-
-#### v31 / v32 harness (history; v34 differs as listed above)
-
-This replaces Appendix A of `kedge/CLAUDE.md` (the v29 list of 53 wires) and the old 53-wire files in `kedge/pack_v30/`.
-The new list has 50 wires, plus wire 51 for the optional video switch: `firmware/dart/wiring/wire_cut_list.csv`. Diagram: `firmware/dart/wiring/wiring.svg` /
-`wiring.png`. Changes only: `firmware/dart/wiring/changes_from_v29.csv`.
-Regenerate everything with `python3 firmware/dart/tools/wires_v4.py`. v4.1 (7 Nov 2026): the lengths and routes now come
-from dart-cad's routed list (`kedge/pack_v32/wire_cut_list.csv` for the v32 build, else `pack_v31`; the `route` column
-names the wire passages). What the v31 / v32 hull changes for the harness:
-- The **BNO085 sits in the sled** (under the MP1584 shelf, turned 90 deg), so its four wires from the INA219 (26, 28, 30,
-  32) are 180 mm and run through the keel channel under the cells. Twist SDA and SCL loosely with the GND wire.
-- (v31 / v32 only) The **power loop socket (ON plug) is on top of the tail cap**, the charge socket alone at the
-  bottom. v34 and v35 have no tail cap: both sockets sit in the flank seats (see "v35: read this first").
-- The XIAO is turned 90 deg with its USB-C at a hull window on the right flank: you can flash it with the hull closed
-  (battery unplugged first, as always).
-
-What changed:
-- DRV8833 #3 leaves the dart and goes to the base station (selector drum). **The dart geometry does not change.** v30 is
-  still the default build; the DRV#3 pocket on the keel in the sled simply stays empty.
-- DRV#2 channel A now drives **both** drill motors (wired in parallel on AOUT1 / AOUT2). The pair stalls at about
-  0.7 A, inside one channel's 1.2 A. The right drill's leads stay swapped so the augers counter-rotate.
-- DRV#2 channel B now drives the **foot** motor (it was on DRV#3).
-- The pin bridge on DRV#2 (AIN1 to BIN1, AIN2 to BIN2) is **gone**. Channels A and B now have their own inputs.
-
-Pin map (firmware v4 to v4.2, v31 / v32 dart; v34: see the table at the top):
-
-| XIAO pin | Goes to | Motor |
-|---|---|---|
-| D0 / D1 | DRV#1 AIN1 / AIN2 | deploy N20 |
-| D2 / D3 | DRV#1 BIN1 / BIN2 | kick N20 (v34: the righting leg) |
-| D8 / D9 | DRV#2 AIN1 / AIN2 | both drill motors |
-| D6 / D7 | DRV#2 BIN1 / BIN2 | foot N20 (these two pins twitch at reset: harmless on the slow worm; v34: not wired) |
-| D4 / D5 | INA219 + BNO085 SDA / SCL | I2C |
-| 3V3 | DRV#1 SLP, DRV#2 SLP, INA219 VCC, BNO085 VIN | logic power |
-| D10 | optional video switch (MOSFET gate) | nothing else; leave it empty on the first build |
-
-Why these pins (checked against the XIAO ESP32S3 and ESP32-S3 datasheets, 7 Nov 2026):
-- D0 to D3, D8, D9 (GPIO1 to 4, 7, 8) float at reset and the DRV8833 inputs have their own pull-downs, so those motors
-  stay off while the XIAO boots or is being flashed. D2 is GPIO3, a strapping pin that only matters when a special
-  eFuse is burned (it is not on the XIAO); the driver's pull-down holds it low, which is harmless.
-- D6 / D7 are GPIO43 / 44, the chip's UART0. For about 25 ms after every reset the chip prints its boot text on D6, so
-  the foot could twitch a fraction of a turn (v34: nothing is wired there, so nothing twitches). That is also why the
-  firmware refuses to compile with "USB CDC On Boot" disabled (Serial would then use D6/D7).
-- D4 / D5 are the XIAO's default I2C pins. Both boards have their own 10 k pull-ups to 3V3.
-- D10 (GPIO9) is not a strapping pin and is quiet at boot.
-
-#### Pad names on the boards
-
-Different DRV8833 boards print different names for the same pad. Use this table when a step says VM, SLP or AIN1:
-
-| This sheet says | Pololu DRV8833 board | Purple generic DRV8833 board | What it is |
-|---|---|---|---|
-| VM | VIN | VCC (or VM) | motor supply from the battery (6.0 to 8.4 V) |
-| GND | GND | GND | ground |
-| SLP | SLP | EEP (or nSLEEP) | wake input: gets 3V3 from the XIAO (step B6 checks it first) |
-| AIN1 / AIN2 / BIN1 / BIN2 | AIN1 / AIN2 / BIN1 / BIN2 | IN1 / IN2 / IN3 / IN4 (or ANI1 / ANI2 / BNI1 / BNI2) | inputs from the XIAO |
-| AOUT1 / AOUT2 / BOUT1 / BOUT2 | AOUT1 / AOUT2 / BOUT1 / BOUT2 | OUT1 / OUT2 / OUT3 / OUT4 (or AO1 / AO2 / BO1 / BO2) | to the motors |
-| (not used) | FLT | ULT (or nFAULT) | fault output: leave it unconnected |
-
-INA219: VIN+ and VIN- are the two pads (or the screw terminal) for the current path; VCC, GND, SDA, SCL are the
-logic side. BNO085 (Adafruit): VIN, GND, SDA, SCL; leave every other pad (INT, RST, PS0, PS1, DI) unconnected.
+**LEFT is your left when the NOSE POINTS AT YOU.** "Seen from the LEFT" = the nose is on your right.
 
 #### Rules for every step
 
 1. **Battery unplugged.** Pull the power loop plug (the ON switch in the tail) before you touch any wire, and leave it
    out until the step says so. The first XIAO died from wiring with the battery live.
-2. USB unplugged while you solder. Never have USB and the power loop plug in at the same time unless a step says so.
+2. USB unplugged while you solder. Never have USB and the power loop plug in at the same time.
 3. Heat shrink on before you solder, not after. Keep the iron off the PLA.
 4. After each solder joint, tug the wire gently. It must not move.
 
-#### Path A: you already wired the v29 harness (convert it)
+#### Pins
 
-Do these steps in order. Wire numbers in brackets are the v29 numbers, then the new numbers.
+Pin map (firmware v4.5, dart v37):
 
-**Step A1. Battery unplugged.** Pull the power loop plug. Unplug USB. Take the cells out if the hull is open.
+| XIAO pin | Goes to | What it drives |
+|---|---|---|
+| D0 / D1 | DRV#1 AIN1 / AIN2 (wires 33, 34) | deploy motor: swings both drill pods |
+| D2 / D3 | DRV#1 BIN1 / BIN2 (35, 36) | righting leg motor (the web page and the code still call this channel "kick") |
+| D8 / D9 | DRV#2 AIN1 / AIN2 (37, 38) | both drill motors together |
+| D6 / D7 | nothing | (no foot on this dart; DRV#2 B stays empty) |
+| D4 / D5 | INA219 + BNO085 SDA / SCL (29 to 32) | the two sensors |
+| 3V3 | DRV#1 SLP, DRV#2 SLP, INA219 VCC, BNO085 VIN (23 to 26) | logic power |
+| D10 | optional video switch (MOSFET gate) | nothing else; leave it empty on the first build |
 
-**Step A2. Battery unplugged. Remove DRV#3.** Unsolder and remove these three wires completely:
-- [13] DRV#2 VM to DRV#3 VM (red, 22 AWG)
-- [17] DRV#2 GND to DRV#3 GND (black, 22 AWG)
-- [27] DRV#2 SLP to DRV#3 SLP (red/white, 28 AWG)
-Wires [13] and [17] share the DRV#2 VM and GND pads with wires [12] and [16] (new 12 and 15): leave those in place and
-tug them after.
-Also unsolder the foot motor wires [52] [53] from DRV#3, and remove the XIAO D6 / D7 wires [42] [43] completely
-(desolder them at the XIAO end too and throw them away). Lift DRV#3 out of the sled and put it in a labelled bag for
-the base station. The pocket stays empty.
+What the boards are: XIAO = the thumbnail-sized board with the USB-C socket (the computer). DRV#1 and DRV#2 = the two
+small motor driver boards (DRV8833). INA219 = the current sensor, the board with one large resistor. BNO085 = the tilt
+and motion sensor. MP1584 = the small 5 V supply board with a tiny brass screw. VTX = the video transmitter.
 
-**Step A3. Battery unplugged. Cut the bridge on DRV#2.** In v29 the D8 wire went to AIN1 *and* BIN1 (bridged), and the
-D9 wire to AIN2 *and* BIN2. Desolder the jumper wire or solder blob that joins AIN1 to BIN1 and AIN2 to BIN2
-(desoldering braid). The 45 mm D8 and D9 wires stay. After this:
-- D8 goes to **AIN1 only** ([40], new wire 37)
-- D9 goes to **AIN2 only** ([41], new wire 38)
-Check with the meter on beep: AIN1 to BIN1 must NOT beep. AIN2 to BIN2 must NOT beep.
+Motors to drivers:
 
-**Step A4. Battery unplugged. Move the right drill to channel A.** Unsolder the right drill wires from BOUT1 / BOUT2 and
-solder them to the channel A pads, keeping the swap:
-- right drill **black** to **AOUT1** (the same pad as the left drill red) ([50], new wire 47)
-- right drill **red** to **AOUT2** (the same pad as the left drill black) ([51], new wire 48)
-Two wires in one pad hole, one pad at a time: desolder the left drill red from AOUT1 (braid or pump). Strip 3 mm of
-it and of the right drill black, twist the two bare ends together, tin them, push them through the hole, solder. Trim
-the ends flush on the far side. Check with a magnifier that no strand touches the next pad. Tug both. Then the same on
-AOUT2 with the left drill black and the right drill red.
+| Driver pad | Wire | Goes to |
+|---|---|---|
+| DRV#1 AOUT1 / AOUT2 | 39 / 40 | deploy motor red / black |
+| DRV#1 BOUT1 / BOUT2 | 41 / 42 | leg motor red / black |
+| DRV#2 AOUT1 | 43 and 45 | RIGHT drill red **and** LEFT drill black |
+| DRV#2 AOUT2 | 44 and 46 | RIGHT drill black **and** LEFT drill red |
 
-**Step A5. Battery unplugged. Foot inputs to DRV#2 B.** Cut two new 45 mm 28 AWG wires (purple and grey):
-- XIAO D6 to DRV#2 **BIN1** (purple, new wire 39)
-- XIAO D7 to DRV#2 **BIN2** (grey, new wire 40)
+- **The LEFT drill is swapped on purpose**, so the two screws turn opposite ways.
+- **Pad names on the driver boards** (Pololu 2130 layout, parts side up, counted from the end with the two SQUARE pads):
+  logic row GND, VMM, BIN1, BIN2, AIN2, AIN1, SLP, FLT; motor row GND, **VIN**, BOUT1, BOUT2, AOUT2, AOUT1, AISEN, BISEN.
+  **VIN is the motor supply** (these sheets call it VM). In the dart the square end points to the tail and the logic row
+  is on the left. A purple generic board prints other names: VCC = VM, EEP = SLP, IN1 to IN4 = AIN1, AIN2, BIN1, BIN2,
+  OUT1 to OUT4 = AOUT1, AOUT2, BOUT1, BOUT2.
+- FLT (or ULT) and VMM stay empty. On the BNO085 only VIN, GND, SDA and SCL are used.
 
-**Step A6. Battery unplugged. Foot motor to DRV#2 B.** The foot wires are now longer, because DRV#2 sits in the board
-bay behind the cells, not in the sled. Cut two new 300 mm silicone 26 AWG wires (red and black). Run them forward
-along the top of the hull through the disc notches (with the camera wires), out the skin hole, a 60 mm loop round the
-kick hub, then down the pole channel:
-- DRV#2 **BOUT1** to foot N20 **+ (red)** ([52], new wire 49)
-- DRV#2 **BOUT2** to foot N20 **- (black)** ([53], new wire 50)
-If the old 255 mm foot wires are already through the pole channel, you may instead solder an 80 mm extension at the
-DRV#2 end: joint inside the hull, heat shrunk, never in the hub loop.
+#### Power path
 
-**Step A6b. Battery unplugged. Only if you move to the v31 hull: BNO085 to the sled.** Unsolder the four short wires
-from the INA219 to the BNO085 (v29 numbers [29] [31] [33] [35]). Cut four new 180 mm 28 AWG wires (red/white, black,
-blue, green: new wires 26, 28, 30, 32), run them through the keel channel, and solder INA219 VCC to BNO085 VIN, GND to
-GND, SDA to SDA, SCL to SCL. Twist SDA and SCL loosely with the GND wire. Then BENCH_TEST step 7 again (the board is
-turned 90 deg, so its axes changed).
+- Cells and BMS, then the power loop plug (2-pin socket at the tail face, left: the ON switch), then the MP1584 IN+ pad
+  and the INA219 VIN+ pad (wires 8, 9), INA219 VIN- to DRV#1 VM (10) and on to DRV#2 VM (11). The INA219 therefore reads
+  motor current only.
+- MP1584 set to **5.04 V before anything is connected to it**. Its OUT+ goes through the Schottky diode (stripe toward
+  the XIAO) to the XIAO 5V pad (15, 16).
+- **The capacitor (470 to 1000 uF) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
+  minus), not across the MP1584 output: it keeps the XIAO running through a short break in the battery contact.
+- 3-pin charge socket at the tail face, right: bench only, its pins are the bare cells.
+- **INA219 marking.** The large resistor must read **R100** (0.1 ohm). R010 or R050 makes every current read 10 or 2
+  times too low, and the motor stops would never trip: do not fit such a board.
 
-**Step A7. Battery unplugged. Meter checks** (meter on beep, nothing powered):
-- DRV#2 AOUT1 beeps to the left drill red AND the right drill black.
-- DRV#2 AOUT2 beeps to the left drill black AND the right drill red.
-- DRV#2 BOUT1 beeps to the foot red, BOUT2 to the foot black.
-- No beep between any AOUT pad and any BOUT pad.
-- No beep between XIAO D6, D7, D8, D9 (each pair).
-- DRV#2 GND beeps to DRV#1 GND, and DRV#2 VM beeps to DRV#1 VM (the pads reheated in step A2).
-- Meter on ohms (not beep): AOUT1 to AOUT2 and BOUT1 to BOUT2 read a few ohms or more (that is the motor winding),
-  never 0.0.
-- VM to GND: a short chirp is a capacitor charging and is fine; a steady beep is a short: find it before power.
-Then go to "Power-on check" below.
+**Step B6. Battery unplugged. Find the SLP pad** (before wires 23 and 24). On each motor driver find the pad named SLP,
+nSLEEP or EEP. Meter on **ohms** (beep mode only catches a dead short): that pad to VM. **Under 50 ohms means it is tied
+to the motor supply on this board: do not connect 3V3 to it.** On the Pololu layout the board pulls SLP up through a
+large resistor, which is fine; there wires 23 and 24 may also be left out. On a generic board with a solder bridge from
+SLP to VCC, open the bridge first.
 
-#### Path B: fresh build (the whole harness)
+#### Meter checks before the first power
 
-Use `firmware/dart/wiring/wire_cut_list.csv` for colours, gauges and cut lengths. Cut every wire 10 mm longer than listed if you are
-unsure; trim at the end. Work in this order. Every step starts with the battery unplugged.
+Battery unplugged, USB unplugged. Meter on beep:
 
-**Step B1. Battery unplugged. Cells and BMS** (wires 1 to 8). Solder the plate tabs before the plates go in their
-recesses. The series link (wire 2) carries the full current: 22 AWG. Charge socket pins: 1 = B-, 2 = BM, 3 = B+.
-Wire 8: BMS P+ to power loop socket pin 1 (red, 22 AWG).
-
-**Step B2. Battery unplugged. Set the buck before it is wired in** (as in the run sheet step 6.2). With the LiPo
-unplugged, clip or solder the MP1584 IN+ / IN- to the fused side of XT60 lead #1 (red to IN+, black to IN-), nothing on
-the output, free ends insulated. Meter on beep: IN+ to IN- must not beep steadily (a short). Then plug the LiPo in, put the meter on DC volts across OUT+ and OUT-, turn the small
-brass screw until it reads **5.04 V**, and unplug the LiPo. Then fit the capacitor across OUT (long leg OUT+, striped
-leg OUT-; rated 10 V or more).
-
-**Step B3. Battery unplugged. Motor rail** (wires 9 to 15). Power loop socket pin 2 to INA219 VIN+, the buck IN+ taps
-the same VIN+ pad, INA219 VIN- to DRV#1 VM, then DRV#1 VM to DRV#2 VM. Grounds: BMS P- to buck IN-, buck IN- to DRV#1 GND,
-DRV#1 GND to DRV#2 GND. **The chain ends at DRV#2.** There is no DRV#3.
-
-**Step B4. Battery unplugged. 5 V** (wires 16 to 21). Click the u.FL antenna onto the VTX now: never power a VTX
-without its antenna. Buck OUT+ to XIAO 5V **through the Schottky diode, stripe
-towards the XIAO**. Buck OUT- to XIAO GND. Buck OUT to the VTX, VTX pads on to the camera.
-
-**Step B5. Battery unplugged. Camera video** (wire 22): camera yellow to VTX video in, twisted with the camera ground.
-
-**Step B6. Battery unplugged. Find the SLP pad** (before wires 23, 24). On each DRV8833 board find the pad named SLP,
-nSLEEP or EEP. Meter on **ohms** (beep mode only catches a dead short): that pad to VM. **Under 50 ohms means it is
-tied to the motor supply on this board: do not connect 3V3 to it.** (Pololu boards pull SLP up through a resistor of
-tens of kilohms, which is fine; on a generic board with a solder bridge from SLP to VCC, open the bridge first.)
-Then: XIAO 3V3 to DRV#1 SLP (wire 23), DRV#1 SLP to DRV#2 SLP (wire 24).
-
-**Step B7. Battery unplugged. Sensors** (wires 25 to 32). 3V3 and GND from the XIAO to the INA219, then on to the
-BNO085. SDA (blue): D4 to INA219 SDA to BNO085 SDA. SCL (green): D5 to INA219 SCL to BNO085 SCL.
-
-**Step B8. Battery unplugged. Driver inputs** (wires 33 to 40): D0, D1 to DRV#1 AIN1, AIN2 (deploy). D2, D3 to DRV#1
-BIN1, BIN2 (kick; v34: the leg). D8, D9 to DRV#2 AIN1, AIN2 (drills). D6, D7 to DRV#2 BIN1, BIN2 (foot; **v34: leave
-out**). **No bridges between pads.**
-
-**Step B9. Battery unplugged. Motors, leave them hanging outside the hull for now** (wires 41 to 50):
-- DRV#1 AOUT1 / AOUT2 to deploy red / black.
-- DRV#1 BOUT1 / BOUT2 to kick red / black (v34: the leg N20).
-- DRV#2 AOUT1 to left drill red **and** right drill black; DRV#2 AOUT2 to left drill black **and** right drill red
-  (two wires per pad, twisted and tinned together exactly as in step A4).
-- DRV#2 BOUT1 / BOUT2 to foot red / black (330 mm silicone). **v34: leave out (no foot).**
-
-**Step B10. Battery unplugged. Meter checks:** the list in step A7, plus 5V to GND and 3V3 to GND: no steady beep.
-The motors are not connected yet on this path, so AOUT1 to AOUT2 and BOUT1 to BOUT2 read open (`OL`): that is correct.
-
-**Optional, if you have them (recommended). Battery unplugged, USB unplugged before you solder them:**
-- 470 to 1000 uF, 10 V or more, across the MP1584 output (long leg to OUT+, short leg to OUT-), as in the build guide.
-  It keeps the XIAO running through a short power break at impact (the JST plug is the only power path), so the
-  flight state survives. Glue or tape the power loop plug so it cannot shake loose.
-- 100 uF, 16 V, across DRV#1 VM and GND (long leg to VM): bulk capacitor for the motor rail (TI asks for 10 uF or more).
+- DRV#2 AOUT1 beeps to the RIGHT drill red and to the LEFT drill black. AOUT2 to the RIGHT drill black and LEFT drill red.
+- DRV#1 AOUT1 / AOUT2 beep to the deploy motor red / black, BOUT1 / BOUT2 to the leg motor red / black.
+- No beep between any AOUT pad and any BOUT pad. No beep between XIAO pins next to each other.
+- DRV#2 BOUT1, BOUT2 and XIAO D6, D7 beep to nothing.
+- DRV#1 GND beeps to DRV#2 GND and to the MP1584 IN- pad. DRV#1 VM beeps to DRV#2 VM.
+- VM to GND, 5V to GND, 3V3 to GND: a short chirp is a capacitor charging and is fine. A steady beep is a short: find it
+  before power.
+- Meter on ohms: AOUT1 to AOUT2 and BOUT1 to BOUT2 read a few ohms or more (the motor), never 0.0.
 
 #### Optional: video power switch (firmware v4.1, skip it on the first build)
 
@@ -1386,10 +1361,9 @@ and one 100 k resistor (1/8 W or 0603), heat shrink.
 **Step V1. Battery unplugged, USB unplugged.** Find wire 19 (MP1584 OUT- to VTX GND). Cut it about 30 mm from the VTX.
 **Step V2. Battery unplugged.** Solder the MP1584 end of wire 19 to the MOSFET **S** (source) pin, the VTX end to the
 **D** (drain) pin. Solder the 100 k resistor from **G** (gate) to **S**.
-**Step V3. Battery unplugged.** Cut wire 51 (white, 28 AWG, 120 mm). Solder the 100 ohm resistor to the gate, wire 51
-to the other end of that resistor, and wire 51's far end to **XIAO D10**. Heat shrink over everything, nothing bare.
-Where it goes (dart-cad): tape the heat-shrunk MOSFET in the pocket beside the VTX over the cells (about 5 x 6 mm of
-room each side). Nothing else is modelled for it.
+**Step V3. Battery unplugged.** Cut a white wire (28 AWG, 120 mm). Solder the 100 ohm resistor to the gate, the wire
+to the other end of that resistor, and the wire's far end to **XIAO D10**. Heat shrink over everything, nothing bare.
+Tape the heat-shrunk MOSFET beside the VTX. No place is modelled for it.
 
 **Step V4. Battery unplugged. Meter on beep:** VTX GND must **not** beep to XIAO GND (the switch is the only path);
 MOSFET S must beep to XIAO GND. If VTX GND beeps to XIAO GND, something else (a screw, a shield, the camera ground) joins
@@ -1397,167 +1371,99 @@ them: find it, or the switch does nothing (no harm, just always on).
 **Step V5.** Antenna on the VTX, then power on: the page shows `video on` and the RC832 shows a picture. Press
 `video off`: the picture goes. Press `video on`: it comes back within about 2 s.
 
-#### Power-on check (both paths)
+#### Power-on check
 
-1. **Battery unplugged.** Motors still outside the hull, legs free to turn, nothing touching the augers.
-2. USB only, power loop plug out: flash the firmware (README.md). Serial Monitor at 115200. Type `z`: expect `0x40` and `0x4a` (or `0x4b`).
-3. Antenna on the VTX. Unplug USB. Insert the power loop plug. Nothing should move, nothing should get warm. Join WiFi `KEDGE`.
-4. Open `http://192.168.4.1`. Status line must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail about 7 to 8.4 V, and
+1. **Battery unplugged.** Nothing on the motor shafts yet, or everything free to turn and nothing touching the drills.
+2. USB only, power loop plug out: flash the firmware (README.md). Serial Monitor at 115200. Type `z`: expect `0x40` and
+   `0x4a` (or `0x4b`).
+3. Antenna on the VTX (it can burn out without one). Unplug USB. Insert the power loop plug. Nothing moves, nothing gets
+   warm. Join WiFi `KEDGE`.
+4. Open `http://192.168.4.1`. The status must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail about 7 to 8.4 V, and
    `battery ok` (charge the cells if it says `low` or `critical`).
-5. Go through BENCH_TEST.md: steps 0 to 6 (directions, free currents) on the loose motors now, the rest after
-   assembly (the table at the top of BENCH_TEST.md says which).
+5. Go on with BENCH_TEST.md.
 
-**Drill direction check** (BENCH_TEST.md step 4): hold "drills in" (key `3`) and look at each **sleeve auger** (the
-outside, not the motor) from its pivot end, looking toward the tip.
-- **v35:** the LEFT sleeve (left-hand flights) must turn **anticlockwise**, the RIGHT sleeve (right-hand flights)
-  **clockwise**: then both screw into the ground. The wiring is as listed: the LEFT drill's leads swapped (cut list
-  44 / 45), D8 / D9 on AIN1 / AIN2.
-- v34 (the mirror): left clockwise, right anticlockwise, the right drill's leads swapped.
-Each drill motor drives its sleeve directly through the tip hub, so the sleeve turns the same way as its motor
-(`DRILL_SIGN = +1` in `kedge_logic.h`, the default).
-- Both wrong: battery unplugged, swap the two thin input wires at DRV#2 AIN1 and AIN2 (D8 and D9). This reverses both
-  drills. Check again.
-- Then if only one sleeve is wrong: battery unplugged, swap that drill's own two wires on AOUT1 / AOUT2 (on v35 the
-  left drill's pair is the swapped one).
-- Swapping a motor's two input wires at its driver is the easy way to reverse any motor.
+#### Drill direction check
 
-#### Totals (cut from the reel, v32 routes; v34: see kedge/pack_v34/wire_cut_list.csv)
+(BENCH_TEST.md step 4.) Hold "drills in" (key `3`) and look at each screw from its motor end toward its tip: the **LEFT
+screw turns anticlockwise, the RIGHT screw clockwise**. Then both pull themselves into the ground. Each motor drives its
+screw directly, so the screw turns the way its motor does.
 
-| Wire | mm |
-|---|---|
-| 22 AWG red | 595 |
-| 22 AWG black | 405 |
-| 24 AWG orange / black | 195 / 195 |
-| 26 AWG silicone red / black (foot pair) | 300 / 300 |
-| 26 AWG red / black (other motors) | 865 / 960 |
-| 26 AWG white / orange | 145 / 95 |
-| 28 AWG red/white, black, blue, green, purple, grey, yellow, orange | 365, 360, 240, 240, 210, 210, 120, 120 |
-| 28 AWG white (optional video switch, wire 51) | 115 |
+- Both wrong: battery unplugged, swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38). Check again.
+- Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2.
+
+The other two motors, seen from the LEFT: key `1` turns the deploy stub **anticlockwise** (the drills swing down), key
+`2` turns the leg stub **clockwise** (the leg lifts off the tail and goes over the nose). Wrong way round: battery
+unplugged, swap that motor's two wires at its driver (39 / 40, or 41 / 42). Always fix a direction in the wiring, never by
+changing a sign in the firmware.
+
+#### Why these pins (for whoever changes them)
+
+- D0 to D3, D8, D9 (GPIO1 to 4, 7, 8) float at reset and the DRV8833 inputs have their own pull-downs, so the motors stay
+  off while the XIAO boots or is being flashed.
+- D6 / D7 are GPIO43 / 44, the chip's own serial port: it prints its boot text there for about 25 ms after every reset.
+  Nothing is wired there. It is also why the sketch refuses to compile with "USB CDC On Boot" disabled.
+- D10 (GPIO9) is quiet at boot.
 
 
 
-![Dart wiring v4 (numbers match the new cut list). To zoom in, open firmware/dart/wiring/wiring.svg on a screen.](../../firmware/dart/wiring/wiring.png)
+![Dart wiring (numbers match the cut list). To zoom in, open docs/build/electronics/dart_v37.svg on a screen.](electronics/dart_v37.png)
 
 
-### Run sheet wire numbers
-
-When the run sheet names a wire number, use the new number from this table.
-
-| Run sheet wire | New wire | Run sheet says |
-|---|---|---|
-| 1 | 1 | Rear plate, cell 1 (-) to BMS B- |
-| 2 | 2 | Front spring, cell 1 (+) to Front spring, cell 2 (-) |
-| 3 | 3 | Front spring pair (cell 1 + / cell 2 -) to BMS BM |
-| 4 | 4 | Rear plate, cell 2 (+) to BMS B+ |
-| 5 | 5 | BMS B- to Charge socket pin 1 (tail window) |
-| 6 | 6 | BMS BM to Charge socket pin 2 |
-| 7 | 7 | BMS B+ to Charge socket pin 3 |
-| 8 | 8 | BMS P+ to Power loop socket pin 1 (tail window) |
-| 9 | 9 | Power loop socket pin 2 to INA219 VIN+ |
-| 10 | 10 | INA219 VIN+ (same pad) to MP1584 IN+ |
-| 11 | 11 | INA219 VIN- to DRV#1 VM |
-| 12 | 12 | DRV#1 VM to DRV#2 VM |
-| 13 | REMOVED (no DRV#3) | DRV#2 VM to DRV#3 VM |
-| 14 | 13 | BMS P- to MP1584 IN- |
-| 15 | 14 | MP1584 IN- (same pad) to DRV#1 GND |
-| 16 | 15 | DRV#1 GND to DRV#2 GND |
-| 17 | REMOVED (no DRV#3) | DRV#2 GND to DRV#3 GND |
-| 18 | 16 | MP1584 OUT+ (5.04 V) to XIAO 5V via a Schottky diode (stripe toward the XIAO) |
-| 19 | 17 | MP1584 OUT- to XIAO GND |
-| 20 | 18 | MP1584 OUT+ to VTX 5V in |
-| 21 | 19 | MP1584 OUT- to VTX GND |
-| 22 | 20 | VTX 5V in (same pad) to Camera + (red) |
-| 23 | 21 | VTX GND (same pad) to Camera - (black) |
-| 24 | 22 | Camera video (yellow) to VTX video in |
-| 25 | 23 | XIAO 3V3 to DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN) |
-| 26 | 24 | DRV#1 SLP to DRV#2 SLP |
-| 27 | REMOVED (no DRV#3) | DRV#2 SLP to DRV#3 SLP |
-| 28 | 25 | XIAO 3V3 to INA219 VCC |
-| 29 | 26 | INA219 VCC to BNO085 VIN |
-| 30 | 27 | XIAO GND to INA219 GND |
-| 31 | 28 | INA219 GND to BNO085 GND |
-| 32 | 29 | XIAO D4 to INA219 SDA |
-| 33 | 30 | INA219 SDA to BNO085 SDA |
-| 34 | 31 | XIAO D5 to INA219 SCL |
-| 35 | 32 | INA219 SCL to BNO085 SCL |
-| 36 | 33 | XIAO D0 to DRV#1 AIN1 |
-| 37 | 34 | XIAO D1 to DRV#1 AIN2 |
-| 38 | 35 | XIAO D2 to DRV#1 BIN1 |
-| 39 | 36 | XIAO D3 to DRV#1 BIN2 |
-| 40 | 37 | XIAO D8 to DRV#2 AIN1 + BIN1 (bridge the two pads) |
-| 41 | 38 | XIAO D9 to DRV#2 AIN2 + BIN2 (bridge the two pads) |
-| 42 | 39 | XIAO D6 to DRV#3 AIN1 |
-| 43 | 40 | XIAO D7 to DRV#3 AIN2 |
-| 44 | 41 | DRV#1 AOUT1 to Deploy N20 + (red) |
-| 45 | 42 | DRV#1 AOUT2 to Deploy N20 - (black) |
-| 46 | 43 | DRV#1 BOUT1 to Kick N20 + (red) |
-| 47 | 44 | DRV#1 BOUT2 to Kick N20 - (black) |
-| 48 | 45 | DRV#2 AOUT1 to Drill motor LEFT + (red) |
-| 49 | 46 | DRV#2 AOUT2 to Drill motor LEFT - (black) |
-| 50 | 47 | DRV#2 BOUT1 to Drill motor RIGHT - (black)  SWAPPED |
-| 51 | 48 | DRV#2 BOUT2 to Drill motor RIGHT + (red)  SWAPPED |
-| 52 | 49 | DRV#3 AOUT1 to Foot N20 + (red) |
-| 53 | 50 | DRV#3 AOUT2 to Foot N20 - (black) |
+### Dart wire cut list
 
 
-### New dart wire cut list (replaces run sheet section 9)
+*From `kedge/pack_v37/wire_cut_list.csv`:*
 
-
-*From `firmware/dart/wiring/wire_cut_list.csv`:*
-
-| # | from | to | colour | gauge | cut length mm | note | v29 # | route (pack_v32 passages) |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Rear plate, cell 1 (-) | BMS B- | black | 22 AWG | 45 | solder to the plate tab before it goes in its recess | 1 | d4 > bms_r |
-| 2 | Front spring, cell 1 (+) | Front spring, cell 2 (-) | red | 22 AWG | 45 | the series link: carries the full battery current; glue both springs in the front recess | 2 |  |
-| 3 | Front spring pair (cell 1 + / cell 2 -) | BMS BM | white | 26 AWG | 55 | midpoint sense | 3 | d3 > keel_d2 > bms_f |
-| 4 | Rear plate, cell 2 (+) | BMS B+ | red | 22 AWG | 45 |  | 4 | d4 > bms_r |
-| 5 | BMS B- | Charge socket pin 1 (tail cap, bottom seat) | black | 26 AWG | 90 | JST-XH 3-pin, balance charge | 5 | bms_r > keel_d3 > keel_d4 > tail_bot |
-| 6 | BMS BM | Charge socket pin 2 (tail cap, bottom seat) | white | 26 AWG | 90 |  | 6 | bms_r > keel_d3 > keel_d4 > tail_bot |
-| 7 | BMS B+ | Charge socket pin 3 (tail cap, bottom seat) | red | 26 AWG | 90 |  | 7 | bms_r > keel_d3 > keel_d4 > tail_bot |
-| 8 | BMS P+ | Power loop socket pin 1 (tail cap, top seat) | red | 22 AWG | 105 | JST-XH 2-pin; the shorting plug is the ON switch | 8 | bms_r > keel_d3 > keel_d4 > tail_top |
-| 9 | Power loop socket pin 2 | INA219 VIN+ | red | 22 AWG | 80 | main + after the loop | 9 | tail_top > win_d4 > ina |
-| 10 | INA219 VIN+ (same pad) | MP1584 IN+ | red | 22 AWG | 200 | buck taps before the shunt, so INA219 reads motor current only | 10 | ina > chase > keel_d3 > keel_d2 > sled > mp |
-| 11 | INA219 VIN- | DRV#1 VM | red | 22 AWG | 50 | motor rail 6.0-8.4 V | 11 | ina > drv1 |
-| 12 | DRV#1 VM | DRV#2 VM | red | 22 AWG | 70 | daisy chain ends here (no DRV#3) | 12 | drv1 > drv2 |
-| 13 | BMS P- | MP1584 IN- | black | 22 AWG | 90 | main ground | 14 | bms_f > keel_d2 > sled > mp |
-| 14 | MP1584 IN- (same pad) | DRV#1 GND | black | 22 AWG | 200 |  | 15 | mp > sled > keel_d2 > keel_d3 > chase > drv1 |
-| 15 | DRV#1 GND | DRV#2 GND | black | 22 AWG | 70 |  | 16 | drv1 > drv2 |
-| 16 | MP1584 OUT+ (5.04 V) | XIAO 5V via a Schottky diode (stripe toward the XIAO) | orange | 24 AWG | 195 | set and check 5.04 V BEFORE connecting; 1N5817 or SS14 in heat shrink | 18 | mp > sled > keel_d2 > keel_d3 > chase > xiao_5v |
-| 17 | MP1584 OUT- | XIAO GND | black | 24 AWG | 195 |  | 19 | mp > sled > keel_d2 > keel_d3 > chase > xiao_5v |
-| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 95 |  | 20 | mp > top_d2 > vtx |
-| 19 | MP1584 OUT- | VTX GND | black | 26 AWG | 95 |  | 21 | mp > top_d2 > vtx |
-| 20 | VTX 5V in (same pad) | Camera + (red) | orange | 28 AWG | 120 | runs forward along the top through the disc notches | 22 | vtx > top_d2 > top_d1 > cam |
-| 21 | VTX GND (same pad) | Camera - (black) | black | 28 AWG | 120 |  | 23 | vtx > top_d2 > top_d1 > cam |
-| 22 | Camera video (yellow) | VTX video in | yellow | 28 AWG | 120 | twist with the camera ground | 24 | vtx > top_d2 > top_d1 > cam |
-| 23 | XIAO 3V3 | DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN) | red/white | 28 AWG | 55 | wakes the driver; meter check first (WIRING.md step B6) | 25 | xiao_pins > drv1 |
-| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 70 |  | 26 | drv1 > drv2 |
-| 25 | XIAO 3V3 | INA219 VCC | red/white | 28 AWG | 60 |  | 28 | xiao_pins > ina |
-| 26 | INA219 VCC | BNO085 VIN | red/white | 28 AWG | 180 |  | 29 | ina > chase > keel_d3 > keel_d2 > sled > bno |
-| 27 | XIAO GND | INA219 GND | black | 28 AWG | 60 |  | 30 | xiao_pins > ina |
-| 28 | INA219 GND | BNO085 GND | black | 28 AWG | 180 |  | 31 | ina > chase > keel_d3 > keel_d2 > sled > bno |
-| 29 | XIAO D4 | INA219 SDA | blue | 28 AWG | 60 | I2C SDA | 32 | xiao_pins > ina |
-| 30 | INA219 SDA | BNO085 SDA | blue | 28 AWG | 180 |  | 33 | ina > chase > keel_d3 > keel_d2 > sled > bno |
-| 31 | XIAO D5 | INA219 SCL | green | 28 AWG | 60 | I2C SCL | 34 | xiao_pins > ina |
-| 32 | INA219 SCL | BNO085 SCL | green | 28 AWG | 180 |  | 35 | ina > chase > keel_d3 > keel_d2 > sled > bno |
-| 33 | XIAO D0 | DRV#1 AIN1 | purple | 28 AWG | 55 | deploy | 36 | xiao_pins > drv1 |
-| 34 | XIAO D1 | DRV#1 AIN2 | grey | 28 AWG | 55 | deploy | 37 | xiao_pins > drv1 |
-| 35 | XIAO D2 | DRV#1 BIN1 | purple | 28 AWG | 55 | kick | 38 | xiao_pins > drv1 |
-| 36 | XIAO D3 | DRV#1 BIN2 | grey | 28 AWG | 55 | kick | 39 | xiao_pins > drv1 |
-| 37 | XIAO D8 | DRV#2 AIN1 (only AIN1: NO bridge to BIN1) | purple | 28 AWG | 50 | drills | 40 | xiao_pins > drv2 |
-| 38 | XIAO D9 | DRV#2 AIN2 (only AIN2: NO bridge to BIN2) | grey | 28 AWG | 50 | drills | 41 | xiao_pins > drv2 |
-| 39 | XIAO D6 | DRV#2 BIN1 | purple | 28 AWG | 50 | foot (slow worm, harmless if it twitches at reset) | 42 | xiao_pins > drv2 |
-| 40 | XIAO D7 | DRV#2 BIN2 | grey | 28 AWG | 50 | foot | 43 | xiao_pins > drv2 |
-| 41 | DRV#1 AOUT1 | Deploy N20 + (red) | red | 26 AWG | 220 | motor sits in the sled cradle | 44 | drv1 > chase > keel_d3 > keel_d2 > sled > bno > win_d1 > dep |
-| 42 | DRV#1 AOUT2 | Deploy N20 - (black) | black | 26 AWG | 220 |  | 45 | drv1 > chase > keel_d3 > keel_d2 > sled > bno > win_d1 > dep |
-| 43 | DRV#1 BOUT1 | Kick N20 + (red) | red | 26 AWG | 215 | out through the hole in the saddle floor | 46 | drv1 > chase > keel_d3 > keel_d2 > sled > kick_hole |
-| 44 | DRV#1 BOUT2 | Kick N20 - (black) | black | 26 AWG | 215 |  | 47 | drv1 > chase > keel_d3 > keel_d2 > sled > kick_hole |
-| 45 | DRV#2 AOUT1 | Drill motor LEFT + (red) | red | 26 AWG | 170 | out the left flank hole, 30 mm loop for the pod swing; v32: the motor drives the sleeve directly, so the sleeve turns with the motor (BENCH_TEST step 4 checks the sleeves) | 48 | drv2 > top_d3 > top_d2 > flankL |
-| 46 | DRV#2 AOUT2 | Drill motor LEFT - (black) | black | 26 AWG | 170 |  | 49 | drv2 > top_d3 > top_d2 > flankL |
-| 47 | DRV#2 AOUT1 (same pad as the LEFT red) | Drill motor RIGHT - (black)  SWAPPED | black | 26 AWG | 170 | reversed on purpose: the pair counter-rotates; v32: the motor drives the sleeve directly, so the sleeve turns with the motor (BENCH_TEST step 4 checks the sleeves) | 50 | drv2 > top_d3 > top_d2 > flankR |
-| 48 | DRV#2 AOUT2 (same pad as the LEFT black) | Drill motor RIGHT + (red)  SWAPPED | red | 26 AWG | 170 |  | 51 | drv2 > top_d3 > top_d2 > flankR |
-| 49 | DRV#2 BOUT1 | Foot N20 + (red) | red | 26 AWG | 300 | forward along the top through the disc notches, out the skin hole, 60 mm loop round the hub, through the pole channel | 52 | drv2 > top_d3 > top_d2 > foot_hole |
-| 50 | DRV#2 BOUT2 | Foot N20 - (black) | black | 26 AWG | 300 | silicone wire, it flexes every deploy | 53 | drv2 > top_d3 > top_d2 > foot_hole |
-| 51 | XIAO D10 | Video MOSFET gate (AO3400A, through a 100 ohm resistor) | white | 28 AWG | 115 | OPTIONAL video switch (WIRING.md): the MOSFET sits in wire 19 near the VTX (source to the MP1584 OUT- side, drain to the VTX GND side), 100 k from gate to source |  |  |
+| # | from | to | colour | gauge | cut length mm | note | route |
+|---|---|---|---|---|---|---|---|
+| 1 | Front spring (B-, cell 1 base) | BMS B- | black | 22 AWG | 35 | solder to the spring tab before the cells go in; out the front bulkhead's left window to the BMS's front end | sprg > win_fL > bms_f |
+| 2 | BM strip tab (between the cells) | BMS BM | white | 26 AWG | 40 | solder before the cells go in; the tab sits 0.4 under the cell tops | mid > mid_s > bms_r |
+| 3 | Rear plate (B+, cell 2 button) | BMS B+ | red | 22 AWG | 70 | out the rear bulkhead's left window, forward beside cell 2 | plate > win_rL > bms_r |
+| 4 | BMS B- | Charge socket pin 1 (JST-XH 3-pin, right, tail face) | black | 26 AWG | 155 | balance charge; behind the rear bulkhead to the right header | bms_r > win_rL > sockR |
+| 5 | BMS BM | Charge socket pin 2 (JST-XH 3-pin, right, tail face) | white | 26 AWG | 90 |  | bms_r > win_rL > sockR |
+| 6 | BMS B+ | Charge socket pin 3 (JST-XH 3-pin, right, tail face) | red | 26 AWG | 90 |  | bms_r > win_rL > sockR |
+| 7 | BMS P+ | Power loop socket pin 1 (JST-XH 2-pin, left, tail face) | red | 22 AWG | 80 | the shorting plug is the ON switch | bms_r > win_rL > sockL |
+| 8 | Power loop socket pin 2 | MP1584 IN+ | red | 22 AWG | 175 | round behind the rear bulkhead to the right, forward beside the cells, up over the front bulkhead | sockL > corR_r > corR_f > over_bh_R > mp |
+| 9 | MP1584 IN+ (same pad) | INA219 VIN+ | red | 22 AWG | 120 | the buck taps before the shunt | mp > win_dL > ina |
+| 10 | INA219 VIN- | DRV#1 VM (marked VIN) | red | 22 AWG | 65 | motor rail 6.0 to 8.4 V | ina > win_dL > drv1 |
+| 11 | DRV#1 VM (marked VIN) | DRV#2 VM (marked VIN) | red | 22 AWG | 55 | deck 2 neighbours | drv1 > drv2 |
+| 12 | BMS P- | MP1584 IN- | black | 22 AWG | 70 | main ground | bms_f > win_fL > over_bh_L > mp |
+| 13 | MP1584 IN- (same pad) | DRV#1 GND | black | 22 AWG | 100 |  | mp > drv1 |
+| 14 | DRV#1 GND | DRV#2 GND | black | 22 AWG | 50 |  | drv1 > drv2 |
+| 15 | MP1584 OUT+ (5.04 V) | Schottky anode (diode stripe toward the XIAO) | orange | 24 AWG | 120 | set and check 5.04 V BEFORE connecting; 1N5817 or SS14 in heat shrink, at the XIAO end | mp > xiao_5v |
+| 16 | Schottky cathode (stripe) | XIAO 5V | orange | 24 AWG | 30 | keep it short: the diode sits on the XIAO's 5V pad | xiao_5v > xiao_5v |
+| 17 | MP1584 OUT- | XIAO GND | black | 24 AWG | 140 |  | mp > xiao_5v |
+| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 90 | down through deck 2's left window | mp > win_dL > vtx |
+| 19 | MP1584 OUT- | VTX GND | black | 26 AWG | 80 |  | mp > win_dL > vtx |
+| 20 | VTX 5V in (same pad) | Camera + (red) | orange | 28 AWG | 115 | optional for the MVP: fit the camera, do not wire it yet; forward through the front bulkhead's right window, beside the carrier, through the camera hole | vtx > win_fR > side_fb_R > cam |
+| 21 | VTX GND (same pad) | Camera - (black) | black | 28 AWG | 125 |  | vtx > win_fR > side_fb_R > cam |
+| 22 | Camera video (yellow) | VTX video in | yellow | 28 AWG | 130 |  | vtx > win_fR > side_fb_R > cam |
+| 23 | XIAO 3V3 | DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN) | red/white | 28 AWG | 105 | wakes the driver; meter check first (WIRING.md step B6) | xiao > drv1 |
+| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 50 |  | drv1 > drv2 |
+| 25 | XIAO 3V3 | INA219 VCC | red/white | 28 AWG | 90 |  | xiao > d2r_R > ina |
+| 26 | INA219 VCC | BNO085 VIN | red/white | 28 AWG | 55 | deck 1 neighbours | ina > bno |
+| 27 | XIAO GND | INA219 GND | black | 28 AWG | 75 |  | xiao > d2r_R > ina |
+| 28 | INA219 GND | BNO085 GND | black | 28 AWG | 60 |  | ina > bno |
+| 29 | XIAO D4 | INA219 SDA | blue | 28 AWG | 60 | I2C SDA | xiao > d2r_L > ina |
+| 30 | INA219 SDA | BNO085 SDA | blue | 28 AWG | 55 |  | ina > bno |
+| 31 | XIAO D5 | INA219 SCL | green | 28 AWG | 55 | I2C SCL | xiao > d2r_L > ina |
+| 32 | INA219 SCL | BNO085 SCL | green | 28 AWG | 60 |  | ina > bno |
+| 33 | XIAO D0 | DRV#1 AIN1 | purple | 28 AWG | 105 | deploy (along deck 2's left edge) | xiao > drv1 |
+| 34 | XIAO D1 | DRV#1 AIN2 | grey | 28 AWG | 95 | deploy (along deck 2's left edge) | xiao > drv1 |
+| 35 | XIAO D2 | DRV#1 BIN1 | purple | 28 AWG | 80 | righting leg (along deck 2's left edge) | xiao > drv1 |
+| 36 | XIAO D3 | DRV#1 BIN2 | grey | 28 AWG | 90 | righting leg (along deck 2's left edge) | xiao > drv1 |
+| 37 | XIAO D8 | DRV#2 AIN1 (only AIN1: NO bridge to BIN1) | purple | 28 AWG | 65 | drills | xiao > drv2 |
+| 38 | XIAO D9 | DRV#2 AIN2 (only AIN2: NO bridge to BIN2) | grey | 28 AWG | 75 | drills | xiao > drv2 |
+| 39 | DRV#1 AOUT1 | Deploy N20 + (red) | red | 28 AWG | 120 | v37: over the front bulkhead, down the right channel, across and down the lead passage behind the holder, forward under the cradle's front wall to the end-cap tabs (never across the belly hooks) | drv1 > edge_fR > over_bh_R > chan_R > pass_x > pass_dn > deploy_tabs |
+| 40 | DRV#1 AOUT2 | Deploy N20 - (black) | black | 28 AWG | 150 |  | drv1 > edge_fR > over_bh_R > chan_R > pass_x > pass_dn > deploy_tabs |
+| 41 | DRV#1 BOUT1 | Leg N20 + (red) | red | 28 AWG | 170 | v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack) | drv1 > edge_fR > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs |
+| 42 | DRV#1 BOUT2 | Leg N20 - (black) | black | 28 AWG | 195 |  | drv1 > edge_fR > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs |
+| 43 | DRV#2 AOUT1 | Drill motor RIGHT + (red) | red | 26 AWG | 160 | deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire) | drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R |
+| 44 | DRV#2 AOUT2 | Drill motor RIGHT - (black) | black | 26 AWG | 225 |  | drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R |
+| 45 | DRV#2 AOUT1 (same pad as the RIGHT red) | Drill motor LEFT - (black)  SWAPPED | black | 26 AWG | 175 | reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35) | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
+| 46 | DRV#2 AOUT2 (same pad as the RIGHT black) | Drill motor LEFT + (red)  SWAPPED | red | 26 AWG | 180 |  | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
+| 47 | Capacitor + (long leg, 470 to 1000 uF) | XIAO 5V (the Schottky's cathode side) | orange | 24 AWG | 145 | v36: on the XIAO side of the Schottky, so it holds the XIAO up through a cell-contact bounce; the can stands in the tail bay | cap > corR_r > win_dR > xiao_5v |
+| 48 | Capacitor - (striped leg) | XIAO GND | black | 24 AWG | 155 |  | cap > corR_r > win_dR > xiao_5v |
 
 
 ## Dart bench tests
@@ -1565,23 +1471,22 @@ When the run sheet names a wire number, use the new number from this table.
 
 *From `firmware/dart/BENCH_TEST.md`:*
 
-### KEDGE dart bench test (firmware v4.4, dart v35)
+### KEDGE dart bench test (firmware v4.5, dart v37)
 
-Goal: every motor turns the right way and stops on its own, both sensors work, the current thresholds are real
-numbers, the dart rights itself from its back and its flanks, and one full anchor + release runs on soil. About 1 hour.
+Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
+dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
 
-v35 (and v34) have three motor channels: pods (DRV#1 A), the RIGHTING LEG (DRV#1 B, the old kick channel and kick N20)
-and the drills (DRV#2 A). There is no foot and no kick leg: DRV#2 B is not wired, and keys `4` / `$` answer
-`no foot on v34`. v35 differs from v34 in three directions, all set by the wiring (WIRING.md "v35: read this first"):
-the pods hinge at the FRONT and fold BACK along the flanks, the deploy turns the other way (the deploy N20's leads are
-swapped at DRV#1 compared with v34; the firmware sign stays +1), and the drills are the mirror of v34 (the LEFT drill's
-leads are the swapped pair).
+The dart has three motor channels: the pods (they swing both drills down), the righting leg, and the two drills. Every
+direction is set by the wiring, never in the firmware. LEFT is your left when the nose points at you; "seen from the
+left" means the nose is on your right.
+
+**First flash and first look: README.md "First flash", then come back here.**
 
 When to run each part:
 
 | Steps | When |
 |---|---|
-| 0 to 2, and the direction + free current parts of 3 to 6 | loose motors on the bench (bench harness, before routing into the hull) |
+| 0 to 2, and the direction + free current parts of 3 to 6 | motors wired but nothing on their shafts (bench supply) |
 | stall at the end stops in 3 to 6, the holding check 3b, then 7 to 10 | assembled: hull closed, leg and pods fitted (run sheet done) |
 | 11, and 12 step 4 (camera picture) | after the Jetson, RC832 and capture card are set up (rover section) |
 
@@ -1592,19 +1497,20 @@ Directions used below (firmware convention, +1 in `/status` `motors`):
 
 | Key | Motor | Must do |
 |---|---|---|
-| `1` | pods (deploy) | the pods swing the drills **DOWN** (v35: from lying BACK along the flanks to pointing down and back, like tent pegs). Seen from the dart's left side (nose to your right) the deploy stub turns **anticlockwise** (v34 turned the other way) |
-| `2` | righting leg | the leg **lifts off the tail** (its pad leaves the tail top) and swings up **over the nose** |
-| `3` | drills | augers turn to **screw in**, seen from the pivot end, looking toward the tip: v35 **left anticlockwise, right clockwise** (v34 was the mirror). The motor drives the auger directly, so the auger turns the way its motor does |
-| `4` / `$` | (none) | refused: `no foot on v34`, nothing turns |
+| `1` | pods (deploy) | the pods swing the drills **DOWN**, from lying back along the sides to pointing down and back, like tent pegs. Seen from the left the deploy stub turns **anticlockwise** |
+| `2` | righting leg | the leg **lifts off the tail** (its pad leaves the tail top) and swings up **over the nose**. Seen from the left the leg stub turns **clockwise** |
+| `3` | drills | the screws turn to **screw in**, seen from the motor end looking toward the tip: **left anticlockwise, right clockwise**. The motor drives the screw directly, so the screw turns the way its motor does |
+| `4` / `$` | (none) | refused: `no foot on this dart`, nothing turns |
 
 If a motor turns the wrong way: **battery unplugged**, swap that motor's two leads at its driver (pods: DRV#1 AOUT1 /
-AOUT2, the cut list wires 38 / 39; leg: DRV#1 BOUT1 / BOUT2; drills: see WIRING.md "Drill direction check"). Swapping
+AOUT2, wires 39 / 40; leg: DRV#1 BOUT1 / BOUT2, wires 41 / 42; drills: see WIRING.md "Drill direction check"). Swapping
 its two thin input wires (DRV#1 AIN1 / AIN2 or BIN1 / BIN2) does the same. Then check again. Never fix a direction by
-changing a sign in the firmware: v35 sets every direction in the wiring and the firmware signs stay as shipped.
+changing a sign in the firmware.
 
 **Before loading the dart into the launcher, and before every power-on with the battery:** drive the pods with `!`
 until they stall at their fold stop, and the leg with `@` until it stalls in its groove (STOP after each). The firmware
-counts the pods' and the leg's travel from where they are at power-on and takes that as folded.
+counts the pods' and the leg's travel from where they are at power-on and takes that as folded. (Holding `!` until the
+pods stop by themselves also tells it that they are folded.)
 
 #### Power: bench supply or battery
 
@@ -1612,19 +1518,18 @@ The loose-motor steps (0 to 2, and the direction and free-current parts of 3 to 
 power loop socket are fitted. Then power comes from the **bench supply**: the spare MP1584 (#2) set to **8.0 V**, fed
 by the 3S LiPo on XT60 lead #1 (10 A fuse), as in run sheet step 7.5.
 
-- Connect it with the LiPo unplugged: bench MP1584 OUT+ to the dart's **INA219 VIN+** pad, bench MP1584 OUT- to the
-  dart's **main ground** (the dart MP1584 IN- pad). Use small clip leads, or two temporary wires soldered to those pads.
-  Check the polarity twice: red to VIN+, black to ground.
+- Connect it with the LiPo unplugged and the power loop plug out: bench MP1584 OUT+ to the dart's **MP1584 IN+** pad
+  (the same point as INA219 VIN+), bench MP1584 OUT- to the dart's **MP1584 IN-** pad (the main ground). Use small clip
+  leads, or two temporary wires soldered to those pads. Check the polarity twice: red to IN+, black to IN-.
 - "Insert the power loop plug" below then means: plug the LiPo into the bench MP1584. "Pull the plug" means: unplug
   the LiPo. "The battery voltage" means: the bench supply voltage, metered at INA219 VIN+ to ground (about 8.0 V).
 - **USB out** while the bench supply is connected, exactly as with the battery.
 - The assembled steps (end-stop stalls in 3 to 6, then 7 to 10) use the real cells and the power loop plug.
-- **Before the cells go in: LiPo unplugged, remove the bench leads** (unclip, or desolder the two temporary wires from
-  INA219 VIN+ and the MP1584 IN- pad). Nothing of the bench supply may stay inside the hull.
+- **Before the cells go in: LiPo unplugged, remove the bench leads** (unclip, or desolder the two temporary wires). Nothing of the bench supply may stay inside the hull.
 
 #### Step 0. Set up
 
-1. **Battery unplugged.** Wiring done and meter-checked (WIRING.md, v35 and v34 sections). Firmware flashed (README.md).
+1. **Battery unplugged.** Wiring done and meter-checked (WIRING.md). Firmware flashed (README.md).
 2. Loose motors on the bench, or the assembled dart (hull closed, run sheet done) with the leg and the pods free to
    swing, folded. Nothing near the augers. Fingers clear.
 3. The u.FL antenna must be clicked onto the VTX before any power (a VTX without its antenna can burn out). Unplug USB.
@@ -1645,7 +1550,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse), as in run sheet step 7.5.
    When a motor runs (step 3) the current must read **positive**. A negative current means INA219 VIN+ and VIN- are
    swapped: the firmware then treats the sensor as failed (`INA219 MISSING`). Battery unplugged and swap them.
 3. Press `i` on the page: it prints rail, current, and the peak since the last `i`.
-4. Battery state (firmware v4.1): the third status line shows `battery ok 7.xx V`. That number is the resting voltage
+4. Battery state : the third status line shows `battery ok 7.xx V`. That number is the resting voltage
    with no motor running; it should match the meter within 0.15 V.
 
 Pass: INA219 ok, rail agrees with the meter. If `INA219 MISSING`: battery unplugged, check D4/D5 and 3V3/GND to the
@@ -1659,7 +1564,7 @@ INA219. Then, with the power off (plug out or LiPo unplugged), plug in USB: Seri
 3. Orientation: dart flat on its belly, the third status line says `upright` and `tilt` under 15.
    Lay it on its side: `side` (tilt about 90). On its back: `inverted`. If belly down reads `inverted`, the BNO085 board
    sits upside down in the hull: set `imuUpAxis = -3` in step 10. If belly down reads `side`, the board stands on edge:
-   find the up axis in step 7 and set `imuUpAxis` to it. This matters (v4.3): `/auto` rights the dart first whenever the
+   find the up axis in step 7 and set `imuUpAxis` to it. This matters: `/auto` rights the dart first whenever the
    tilt is 15 deg or more, so a wrong axis makes it try to right a dart that already lies on its belly.
 4. If `BNO085 MISSING`: battery unplugged, check wires. Then, plug still out, plug in USB: Serial `z` must list 0x4a (or 0x4b).
    If the Serial Monitor stays blank: right port, 115200 baud, tap R on the XIAO.
@@ -1673,20 +1578,20 @@ the motor supply on that board: do not connect 3V3 to it (WIRING step B6).
 
 #### Step 3. Pods (DRV#1 A)
 
-1. Hold `pods down` (key `1`) for 1 s. The pods swing the drills **down** (v35: out of their folded-back position,
-   drills raking back; the deploy stub turns anticlockwise seen from the left). Wrong way: battery unplugged, swap the
-   deploy leads 38 / 39 at DRV#1 AOUT1 / AOUT2 (on a harness wired as v34 this swap is needed), never the firmware.
+1. Hold `pods down` (key `1`) for 1 s. The pods swing the drills **down** (the deploy stub turns anticlockwise seen from
+   the left). Wrong way: battery unplugged, swap wires 39 / 40 at DRV#1 AOUT1 / AOUT2, never the firmware.
+   Lift the dart off the table for this: on a table the tips push the tail up and the numbers below come out wrong.
 2. Hold it until the pods reach the end. They stop by themselves (event `stalled: deploy at ... mA, stopped`).
    Write down that mA: **deploy stall = ____ mA**. While moving freely, `current` reads **deploy free = ____ mA**.
 3. Hold `pods up` (`!`) until they fold and stop by themselves.
 4. **Pods travel time.** Speed 255. Pods stowed. Hold `1` and time with the stopwatch from the start until the pods hit
-   the down stop: **pods travel = ____ ms** (default 1400). This goes into `podsTravelMs` (step 10). Firmware v4.1 uses
+   the down stop: **pods travel = ____ ms** (default 1400). This goes into `podsTravelMs` (step 10). The firmware uses
    it to tell a stall in soil (keep milling) from the down stop, so measure it carefully: repeat three times, take the
    middle value. Bring the pods back up with `!`.
 
 #### Step 3b. Stopped deploy worm: holding check (assembled, battery unplugged)
 
-Why: in the v35 landing simulation an impact puts up to **2.1 N m** (median 0.88 N m) through the stopped deploy
+Why: in the landing simulation an impact puts up to **2.1 N m** (median 0.88 N m) through the stopped deploy
 worm, while the deploy N20 drives with only about 0.21 N m at stall. How much a stopped worm holds has never been
 measured. Both pods load the same worm through the stiff coupler axle, so loading one pod tests the whole worm.
 
@@ -1704,28 +1609,28 @@ measured. Both pods load the same worm through the stiff coupler axle, so loadin
 Pass figure: **holds 2.1 N m for 10 s in both directions**, the pod back on its pen line within about 2 deg when
 unloaded, no click, no crack: **holding = ____ N m (direction 1), ____ N m (direction 2)**.
 - Slips between 0.9 and 2.1 N m: the median landing is held but the hardest landings can turn the pods. Write the slip
-  torque down and send it to the dart owner (the deploy may need a positive lock or a stiffer coupler) before field
-  shots; bench and soil tests may go on.
+  torque down. No field shots yet: the deploy may need a positive lock or a stiffer coupler. Bench and soil tests may
+  go on.
 - Slips below 0.9 N m, or the coupler turns on the stub or in the arm: not ready to fly. Check the coupler press fits
   (CA on the stub and in the arm head) and the worm gearbox, then test again.
 - Afterwards drive the pods with `!` to their fold stop again (a slip moves them away from the firmware's count).
 
 #### Step 4. Drills (DRV#2 A, both motors)
 
-1. Pods down first (step 3). Hold `drills in` (`3`) for 2 s. Check the SLEEVE directions in the table (v35: left
-   anticlockwise, right clockwise, from the pivot end to the tip). Wrong: WIRING.md "Drill direction check".
+1. Pods down first (step 3), the tips off the table. Hold `drills in` (`3`) for 2 s. Check the screw directions in the table (left
+   anticlockwise, right clockwise, from the motor end to the tip). Wrong: WIRING.md "Drill direction check".
 2. **Drill pair free = ____ mA** (expect 60 to 70). Press a printed stick or a
    pencil end lightly against one auger flight (never a cloth or fingers: cloth winds in and pulls fingers with it):
    current rises.
    Do not stall both for long (two sticks, never hands). Stalling both reads **drill pair stall = ____ mA** (expect about 700 at 8 V).
-   Write it into BOTH `stallMa[DRILLS]` (85 % of it) and `drillPairStallMa` (the number itself) in step 10: the v4.2
+   Write it into BOTH `stallMa[DRILLS]` (85 % of it) and `drillPairStallMa` (the number itself) in step 10: the
    deploy guard stops the pods when the drills read 67 % of it, so the augers never go deeper than they can be backed out.
 3. Hold `drills out` (`#`): they reverse.
 
-#### Step 5. Righting leg (DRV#1 B, the old kick channel)
+#### Step 5. Righting leg (DRV#1 B)
 
 1. Hold `leg out` (`2`) for 1 s: the leg **lifts off the tail** and swings up **over the nose**. Wrong way: battery
-   unplugged, swap the leg motor's two leads at DRV#1 BOUT1 / BOUT2. Check again.
+   unplugged, swap wires 41 / 42 at DRV#1 BOUT1 / BOUT2. Check again.
 2. Assembled (leg fitted). **Battery unplugged.** Dart belly down, leg folded in its groove, pods folded. Plug in
    (power on with them folded: the firmware counts the leg's travel from here). Speed 255. Hold `leg out` (`2`) until
    the leg stops by itself on its bed in the nose top (0 to 178 deg; a hold is capped at 8 s: if it is not there yet,
@@ -1737,9 +1642,9 @@ unloaded, no click, no crack: **holding = ____ N m (direction 1), ____ N m (dire
    Reaching the nose-top bed in air is normal (it is where the leg ends when the dart is already upright); the
    righting folds it back from there.
 
-#### Step 6. No foot (v34)
+#### Step 6. The unused key
 
-1. Press `4`: the page log says `refused: no foot on v34` and nothing turns. Same for `$`.
+1. Press `4`: the page log says `refused: no foot on this dart` and nothing turns. Same for `$`.
 
 #### Step 7. BNO085 axes (for the Jetson flight analysis)
 
@@ -1751,8 +1656,7 @@ page or the Jetson, no key pressed, hands off the legs and augers.
 2. Stand the dart on its tail, nose up: the axis reading about +9.8 points to the **nose**.
 3. Lay it on its right side: the axis reading +9.8 points **left**.
 4. Write: **nose = ___ (e.g. +x), left = ___, up = ___**. The Jetson flight analysis needs this mapping.
-5. In the v34 hull the BNO085 lies flat on deck 1, parts up (up = +z), with its silkscreen arrow to the nose
-   (dart-cad4). If that arrow is Y, the nose is +y (`imuNoseAxis = 2`); if it is X, the nose is +x (`imuNoseAxis = 1`).
+5. In the hull the BNO085 lies flat on deck 1, parts up (up = +z), with its printed arrow to the nose. If that arrow is Y, the nose is +y (`imuNoseAxis = 2`); if it is X, the nose is +x (`imuNoseAxis = 1`).
    The check in this step decides, not the arrow.
 6. The firmware needs two of them too (step 10): `imuUpAxis` = the up axis, `imuNoseAxis` = the nose axis, coded
    1 = x, 2 = y, 3 = z, with a minus sign for a minus axis (up = -z means `imuUpAxis = -3`). With `imuNoseAxis` set the
@@ -1781,15 +1685,25 @@ armed dart can start the auto sequence by itself after a knock.
 #### Step 9. Anchor and release on soil (assembled, hull closed)
 
 1. **Battery unplugged.** Leg and pods folded. Lay the dart on the damp soil, belly down, nose clear of the tray wall. Plug in.
-2. Page: press `AUTO anchor`. Watch the status: `auto: upright (tilt N deg)` (no righting), deploy + drills, drills
-   finishing, `ANCHORED`. The leg stays folded. In firm soil you will see `pods in soil, milling` and the pods go down
-   in pulses (this can take up to 150 s, loam about 90 s); write down how long the pods step took and the `soil_mA` value from the status. Write the time of each event from the event lines on the web page
-   (not the Serial Monitor: no USB while the battery is in). Note the working currents for `loadMa`.
-3. Pull the tether gently by hand: the dart should hold.
-4. Press `RELEASE`: drills out, pods up, `released`. The pods end folded, the leg was never moved. Before lifting the
+2. Page: press `AUTO anchor`. This is what you should see:
+   - `auto: upright (tilt N deg)` (no righting). The pods start to swing down and stop for a moment at about 10 deg while
+     the drills come up to speed.
+   - **The tail lifts off the ground, up to about 24 deg.** That is normal: the pods stand the dart up on its drill tips.
+     `current` rises by about 110 mA. Write that rise down: **pods carrying the tail = ____ mA**.
+   - `drills finishing`: the screws pull themselves in, the tail comes back down and the dart slides back about 10 cm.
+     This takes 5 to 25 s. Then `ANCHORED`.
+   - A **gentle** pull on the line by hand (about the weight of a mug, 2 to 3 N) helps the screws to bite. A strong pull
+     (over 5 N) drags the dart out of its holes instead.
+   - `auto: anchored, but the tail is up` (warning `tail_up`): the screws did not go in. Release and try again on softer
+     or damper soil, with the gentle pull.
+   - In firm soil you may see `pods in soil, milling` and the pods go down in pulses (up to 150 s).
+   Write down how long each step took and the `soil_mA` value from the status. Take the times from the event lines on the
+   web page (not the Serial Monitor: no USB while the battery is in). Note the working currents for `loadMa`.
+3. Pull the tether by hand, slowly harder: the dart should hold. The full pull test is `kedge/DART_PULLTEST.md`.
+4. Press `RELEASE`: the drills unscrew for about 6 s, the pods go up, `released`. The pods end folded, the leg was never moved. Before lifting the
    dart out of the soil: STOP, status `IDLE`, plug out (the "safe to touch" rule in step 8).
 5. If it stops with `FAULT`: write down the fault and the last event, press STOP, and fix the threshold (step 10).
-6. Righting from its back (v4.3). STOP, **battery unplugged**. Leg and pods folded (`@`, `!` to their stops). Lay the
+6. Righting from its back. STOP, **battery unplugged**. Leg and pods folded (`@`, `!` to their stops). Lay the
    dart on its back on the soil, nothing within reach of the leg (it sweeps about 115 mm over the nose) or the augers.
    Plug in. Press `AUTO anchor`: `righting 1: leg flip`, the leg pushes the dart end over end over its nose (`going
    over`), folds back into its groove (`leg folded`); if it lands on a flank, `righting 2: pods roll it, drills off`:
@@ -1802,18 +1716,20 @@ armed dart can start the auto sequence by itself after a knock.
 #### Step 10. Write the real thresholds
 
 In `firmware/dart/kedge_dart/kedge_logic.h`, `struct Tuning`, set (all at full speed 255, battery fully charged).
-The four-motor arrays are in the order {deploy, leg (the `KICK` channel), drills, foot (not on v34, leave it)}:
+The four-motor arrays are in the order {deploy, leg (the `KICK` channel), drills, foot (not fitted, leave it)}:
 `stallMa[0]` is the pods, `stallMa[1]` the leg, `stallMa[2]` the drills. `impactG` is the one exception: it is in
 `struct Flight`, not `Tuning`.
 
 | Setting | Rule | Default |
 |---|---|---|
-| `stallMa[DEPLOY]` | 80 % of pods stall | 150 |
+| `stallMa[DEPLOY]` | 80 % of pods stall (step 3.2) | 150 |
+| `podsDownStallMa` | 90 % of pods stall. It must also be at least 30 mA above "pods carrying the tail" (step 9.2): if it is not, write it down and stop here: the motor is too weak for the tail and the design needs a look | 160 |
+| `podsLoadedMa` | half way between pods free and "pods carrying the tail" | 80 |
 | `stallMa[KICK]` | 80 % of leg stall (step 5.3) | 150 |
 | `stallMa[DRILLS]` | 85 % of drill pair stall | 600 |
 | `freeMa[...]` | measured free currents (steps 3 to 5) | 30, 30, 70, (45) |
 | `loadMa[...]` | typical working current in soil (step 9) | 40, 70, 420, 130 |
-| `podsTravelMs` | pods travel stowed to down at full speed (step 3.4, the middle of three timings; v4.1 milling depends on it) | 1400 |
+| `podsTravelMs` | pods travel stowed to down at full speed (step 3.4, the middle of three timings, in the air) | 1400 |
 | `kickSwingMs` | leg swing from step 5 (the firmware's own `leg travel` number), in ms | 3800 |
 | `impactG` | under the `peak_g` of a real landing (step 8 and the first shots), over 2 g | 3.5 |
 | `kickMaxMs` | leg fold time limit: 2 x leg swing time, at least 8000 | 15000 |
@@ -1822,7 +1738,7 @@ The four-motor arrays are in the order {deploy, leg (the `KICK` channel), drills
 | `imuUpAxis`, `imuNoseAxis` | from step 7 (1 = x, 2 = y, 3 = z, minus for a minus axis) | 3, 0 (0 = nose not known: tilt check only) |
 | `battLowV`, `battCritV` | leave unless the BMS cuts out earlier than 6.4 V at rest | 6.8, 6.4 |
 
-The PC tests use a motor model with the v29 stall currents (pods and leg 185 mA, drills 700: `Plant` in
+The PC tests use a motor model with the old bench stall currents (pods and leg 185 mA, drills 700: `Plant` in
 `test/test_logic.cpp`, and the `kStall`, `dStall`, `drStall` ranges in `test/fuzz_logic.cpp`). If a stall you
 measured is higher, raise the model's number to your measured stall first, or `run_tests.sh` fails (for example
 `stallMa[2]` over 700 fails "drill stall threshold below it"). The drill pair stall must stay under 1200 mA (one
@@ -1839,8 +1755,8 @@ Phase `IDLE`, fields present. Or simply `curl http://192.168.4.1/status`.
 
 The run sheet (8e) closes the hull before the legs go on. This step is a re-check after all the tests.
 1. **Battery unplugged.**
-2. Check the routing (pack_v34 routes): drill wires with a loop at each flank hole for the pod swing; the leg pair
-   clear of the leg cradle; nothing crossing a hinge; nothing pinched by the hull halves. DRV#2 B stays empty.
+2. Check the routing (the route column of `kedge/pack_v37/wire_cut_list.csv`): drill wires with a loop at each side for
+   the pod swing; the leg pair clear of the leg; nothing crossing a hinge; nothing pinched. DRV#2 B stays empty.
 3. Insert the plug and repeat steps 3 and 5 (one swing each way) to make sure no wire catches. Then fold the pods
    (`!`) and the leg (`@`) to their stops.
 4. Camera (after the RC832 is set up): switch on the RC832 and check the picture.
@@ -1854,7 +1770,7 @@ Battery unplugged for every step in this section. Two documents, used in this or
 
 1. **Base electronics bay, on the bench** (7.2, `firmware/base/WIRING.md`): wire the ESP32, the BTS7960, the
    battery divider and the three contacts, run the meter checks, first power with the ESP32 on the Mac's USB. Then
-   `firmware/base/BENCH_TEST.md`. D51 has no drum motor, no DRV8833, no buck and no AS5600.
+   the first page of `firmware/base/README.md` and `firmware/base/BENCH_TEST.md` part 1.
 2. **The whole rover** (7.1, the system page): the XT60 Y harness, the fuses, the Jetson and video, and the first
    power-on of everything together (its part 4). Do this once the base is assembled and on the rover (order of
    work step 9), and again after any rewiring.
@@ -1874,18 +1790,17 @@ always come from WIRING.md.
 
 Diagram: `system_electrical.svg` / `system_electrical.png` (source `system_electrical.dot`). The ESP32 pin
 table is owned by `firmware/base/WIRING.md` and `firmware/base/grappstar_base/pins.h`; this page shows how the
-whole rover is powered and connected. If this page and WIRING.md ever disagree on a pin, WIRING.md wins. The base is
-the D51 fire-and-reel MVP (firmware `base-2.0.0`): one wiper motor on one BTS7960, three contacts, no drum branch, no
-AS5600 and no load cell.
+whole rover is powered and connected. If this page and WIRING.md ever disagree on a pin, WIRING.md wins. The base has
+one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.0`).
 
 #### 1. What is on the rover
 
 | Block | Part | Powered from |
 |---|---|---|
 | Battery | Zeee 3S LiPo 5200 mAh, XT60 (9.9 V empty in use, 11.1 V nominal, 12.6 V full) | |
-| Wiper branch | XT60 lead #2 with the 20 A fuse, BTS7960 module, 12 V wiper motor (red and black only; never wire the green park wire, it may switch +12 V: tape it off). FORWARD cocks and fires, BACKWARD reels | LiPo |
+| Wiper branch | XT60 lead #2 with the 20 A fuse, BTS7960 module, 12 V wiper motor (red and black only; never wire the green park wire, it may switch +12 V: tape it off). FORWARD draws and fires, BACKWARD winds line in | LiPo |
 | Base brain | ESP32-S3 DevKitC-1 (any variant) | Jetson USB (the port marked USB, not UART) |
-| Sensors on the ESP32 | three printed contacts (M3 screw head on an M3 nut): SW_HOME, SW_SEATED, SW_INDEX (the 6-land cam on the wiper shaft: the angle count); the battery divider | ESP32 internal pull-ups |
+| Sensors on the ESP32 | three printed contacts (green levers, two screws that touch when pressed): SW_HOME, SW_SEATED on the rail, SW_INDEX on the gear stand (the six bumps of the main gear: the angle count); the battery divider | ESP32 internal pull-ups |
 | Jetson | Orin Nano Super dev kit | XT60 lead #1 (10 A fuse) to a 5.5 x 2.5 mm barrel pigtail |
 | Video in | Lockmaner RC832 5.8 GHz receiver, AV (yellow RCA) out to the DIGITNOW USB capture, which plugs into the Jetson | XT60 lead #1 branch (12 V class input) |
 | Rover camera | Razer Kiyo X | Jetson USB |
@@ -1975,7 +1890,8 @@ Jetson, battery out), and in step 8 expect only the RC832 and ESP32 LEDs. Multim
     Nothing moves until a command is sent.
 
 Emergency stop: send `estop`. If that does not stop it, pull lead #2's XT60 (or its 20 A fuse): that kills the
-motor and leaves the Jetson running. D51 has no de-cock: a cocked launcher stays cocked until a shot. Pull the main battery plug only if that is not enough.
+motor and leaves the Jetson running. A drawn launcher stays drawn until a shot, also with the power off. Pull the main battery plug
+only if that is not enough.
 
 Shut-down order (every time): `estop`, then `sudo shutdown now` on the Jetson and wait for its LED to go off, then
 unplug the battery.
@@ -1999,41 +1915,33 @@ unplug the battery.
 
 *From `firmware/base/WIRING.md`:*
 
-### Base station wiring (D51)
+### Base station wiring
 
-Board: ESP32-S3 DevKitC-1 (any variant: N8, N8R8, N16R8). Pins come from `grappstar_base/pins.h` (firmware
-`base-2.0.0`, the D51 fire-and-reel MVP, `base/spec/D51.md` section 7). Nothing here has been wired and tested on real
-hardware yet: check every step with the multimeter. `docs/build/SYSTEM_ELECTRICAL.md` has the same pins in the
-electronics guide.
+For firmware `base-3.0.0`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
+BTS7960, the board with a big black finned heat sink and four big screw terminals. The pin numbers are the ones in
+`grappstar_base/pins.h`. This wiring has not been tested on a real base yet: check every step with the multimeter.
 
 **The rule: battery unplugged whenever a wire or plug moves. Plug the battery in last, after the checks. Never pull a
-plug while the battery is in.** The one exception: lead #2's XT60 is the physical motor kill switch and may be pulled
-at any time.
+plug while the battery is in.** The one exception: the fused plug in the motor's battery wire (lead #2) is the motor's emergency
+switch and may be pulled at any time.
 
-D51 is much smaller than D50: one motor driver, one battery divider and three contacts. There is no drum, no N20, no
-DRV8833, no buck, no AS5600 and no load cell.
+There are few parts: one motor driver, five resistors for measuring and safety, one capacitor and three printed contacts.
 
 #### 1. Pin table
 
 | GPIO | Name in pins.h | Connects to | Note |
 |---|---|---|---|
-| 4 | `PIN_RPWM` | BTS7960 RPWM | wiper FORWARD (`dir` 1): cock, fire, reset. PWM 20 kHz |
-| 5 | `PIN_LPWM` | BTS7960 LPWM | wiper BACKWARD (`dir` -1): take-up, tow, reel in, retrieve. PWM 20 kHz |
+| 4 | `PIN_RPWM` | BTS7960 RPWM | motor FORWARD (`dir` 1): draw, fire |
+| 5 | `PIN_LPWM` | BTS7960 LPWM | motor BACKWARD (`dir` -1): wind line in |
 | 6 | `PIN_REN` | BTS7960 R_EN | plus 10 k from R_EN to GND |
 | 7 | `PIN_LEN` | BTS7960 L_EN | plus 10 k from L_EN to GND |
 | 1 | `PIN_WIPER_IS` | BTS7960 R_IS + L_IS through 1 k | plus 680 R and a 1 uF capacitor from GPIO1 to GND (the IS divider and filter) |
 | 2 | `PIN_VBAT` | battery divider middle | 100 k from 3S + (at the BTS7960 B+ screw) to GPIO2, 22 k from GPIO2 to GND |
-| 21 | `PIN_SW_HOME` | contact `SW_HOME` | carriage on its front stop (uncocked, or released) |
-| 41 | `PIN_SW_SEATED` | contact `SW_SEATED` | dart tail on the pusher (readable only with the carriage home) |
-| 40 | `PIN_SW_INDEX` | contact `SW_INDEX` | the 6-land index cam on the wiper shaft: the angle count |
+| 21 | `PIN_SW_HOME` | contact `SW_HOME` | right green lever on the rail: the carriage is at the front |
+| 41 | `PIN_SW_SEATED` | contact `SW_SEATED` | left green lever on the rail: the dart is in the launcher (readable only with the carriage at the front) |
+| 40 | `PIN_SW_INDEX` | contact `SW_INDEX` | green lever on the gear stand: the six bumps on the main gear, the angle count |
 | 3V3 | | BTS7960 VCC | logic supply |
 | GND | | common ground (section 3) | |
-
-`SW_INDEX` is on GPIO40, not pin 35 as D51.md first said: on N8R8 and N16R8 modules pins 35 to 37 carry the octal
-PSRAM. GPIO40 (JTAG MTDO, free while JTAG runs over USB) is a plain input on every DevKitC-1 variant.
-
-Free now (D50 used them): pins 8 and 9 (the old AS5600 I2C, kept free for a later magnet), 10 to 16, 17 and 18, 39,
-42, 47.
 
 Pins the firmware avoids on purpose: 0, 3, 45, 46 (boot strapping), 19 and 20 (the USB port), 26 to 32 (flash),
 35 to 37 (octal PSRAM on R8 modules), 43 and 44 (UART), 38 and 48 (the RGB LED).
@@ -2046,7 +1954,7 @@ Pins the firmware avoids on purpose: 0, 3, 45, 46 (boot strapping), 19 and 20 (t
 | 10 k | BTS7960 L_EN | GND (BTS7960 header) | same | any value from 4.7 k to 47 k |
 | 1 k | R_IS + L_IS (tied) | GPIO1 | series protection for the pin | any value from 1 k to 4.7 k |
 | 680 R | GPIO1 | GND | turns the IS current into a voltage (`amps_per_volt` = 8500 / 680 = 12.5) | any value from 470 R to 1 k, then `set amps_per_volt` to 8500 / your value (1 k: 8.5) |
-| 1 uF capacitor (strongly recommended) | GPIO1 (at the ESP32 end of the IS wire) | GND | smooths the IS pulses (the sketch already averages 16 reads across the PWM period) | 1 uF to 2.2 uF, ceramic best. The tension estimate leans on this reading more than D50 did: fit it |
+| 1 uF capacitor (strongly recommended) | GPIO1 (at the ESP32 end of the IS wire) | GND | smooths the IS pulses (the sketch already averages 16 reads across the PWM period) | 1 uF to 2.2 uF, ceramic best. The pull on the line is worked out from this reading: fit it |
 | 100 k | BTS7960 B+ screw (soldered right at the screw) | the long wire to GPIO2 | battery divider top: the long wire carries only the divided voltage | leave the divider out (both resistors) and send `{"id":1,"cmd":"set","key":"vbat_wired","val":false}` after every start-up: no `vbat`, no battery checks |
 | 22 k | GPIO2 | GND | battery divider bottom (12.6 V reads 2.27 V) | as above: the firmware assumes exactly 100 k / 22 k |
 | 20 A fuse | battery + (XT60 lead #2) | BTS7960 B+ | main fuse | none: never run without it |
@@ -2056,15 +1964,15 @@ Optional: 100 nF from GPIO2 to GND (steadies `vbat`).
 #### 3. Power
 
 ```
-3S LiPo + --> 20 A fuse (XT60 lead #2) --> BTS7960 B+ screw --+--> 100 k (at the screw) --> long wire --> GPIO2 --> 22 k --> GND
-3S LiPo - -----------------------------------------------> BTS7960 B-
+3S battery + --> 20 A fuse (XT60 lead #2) --> BTS7960 B+ screw --+--> 100 k (at the screw) --> long wire --> GPIO2 --> 22 k --> GND
+3S battery - -----------------------------------------------> BTS7960 B-
 
 BTS7960 M+ / M-  --> wiper motor red / black (never the green park switch wire)
 ESP32 power: USB from the Jetson (from the Mac on the bench)
 ```
 
-- **Wiper:** 3S LiPo, then the 20 A fuse, then BTS7960 B+ and B-. Use thick wire (14 AWG) on B+, B-, M+ and M-.
-  Never wire the wiper's green park switch wire.
+- **Motor:** battery, then the 20 A fuse, then BTS7960 B+ and B-. Use thick wire (14 AWG) on B+, B-, M+ and M-.
+  Never connect the motor's green wire (a park switch): tape its end off.
 - **ESP32:** powered over USB from the Jetson (on the bench: from the Mac). Never connect the battery to the ESP32
   5V or 3V3 pins.
 - **Common ground:** ESP32 GND and the BTS7960 logic GND must be joined.
@@ -2075,7 +1983,7 @@ ESP32 power: USB from the Jetson (from the Mac on the bench)
 #### 4. BTS7960 details
 
 - **10 k pull-downs on R_EN and L_EN.** While the ESP32 resets or is being flashed its pins float, and a floating
-  enable pin can let the motor twitch. Solder each resistor between the EN pin and a GND pin on the BTS7960 header.
+  enable pin can let the motor twitch. Solder each resistor between the EN pin and a GND pin on the BTS7960 header. BENCH_TEST.md step 10 checks them.
 - **VCC** to ESP32 3V3, **GND** to ESP32 GND.
 - **IS divider:** tie R_IS and L_IS together, a 1 k resistor to GPIO1, a 680 R resistor from GPIO1 to GND. The IS pin
   gives motor amps divided by 8500: at 20 A that is 2.35 mA, about 1.6 V at GPIO1. So `amps_per_volt` = 12.5 (the
@@ -2085,32 +1993,29 @@ ESP32 power: USB from the Jetson (from the Mac on the bench)
   `Rx = 1680 in parallel with Rb`, then `amps_per_volt = 8500 x 1680 / (Rx x 680)` (two onboard 1 k give about 54.5).
   Set it with `{"id":1,"cmd":"set","key":"amps_per_volt","val":54.5}` (your number), then calibrate it
   (CALIBRATION.md).
-- **Which way is FORWARD.** RPWM high (`dir` 1) must turn the big gear the cocking way (through one-way clutch #1). If
-  the first forward jog winds line instead (the rotor turns, the carriage does not move), swap M+ and M- at the
-  BTS7960 (battery unplugged). BENCH_TEST.md step 4 checks it.
+- **Which way is FORWARD.** FORWARD must turn the hand crank end (left side of the launcher) counter-clockwise. The motor sits
+  behind a pair of gears, so its own shaft then turns clockwise. You see it in BENCH_TEST.md part 2, A4. If it is the other way
+  round: battery unplugged, swap the two motor wires at M+ and M-.
 
 #### 5. Contact switches
 
-Each printed contact is an M3 screw head touching an M3 nut.
+Each contact is a printed green lever with two screws: when the lever is pressed, the two screw heads touch. A wire end sits
+under each head.
 
-- One side of each contact to its GPIO, the other side to GND.
-- The ESP32 uses its internal pull-up. Closed = LOW = shown as closed in telemetry.
-- No resistors needed. All the GND sides may share one GND wire.
+- One wire of each contact goes to its pin, the other to GND. All the GND wires may share one GND pin.
+- No resistors needed. Telemetry `sw` shows only the closed ones.
 
-| Contact | GPIO | Telemetry `sw` key | Closed means |
+| Contact | Pin | Letter in `sw` | Closed means |
 |---|---|---|---|
-| `SW_HOME` | 21 | `H` | the carriage sits on its front stop. It opens when the first rack tooth takes the carriage (9 wiper deg) and closes again at the release |
-| `SW_SEATED` | 41 | `S` | the dart tail presses the pusher. The carriage plunger reaches the lever only at HOME, so it is open whenever the carriage is drawn |
-| `SW_INDEX` | 40 | `I` | the follower sits on one of the 6 cam lands (24 deg closed, 36 deg open per 60 deg) |
+| `SW_HOME`, right lever on the rail | 21 | `H` | the carriage is at the front. Opens after the first 4 mm of a draw, closes again at the shot |
+| `SW_SEATED`, left lever on the rail | 41 | `S` | the dart's left motor pod presses it. It is read as the draw begins; while the launcher is drawn it is open |
+| `SW_INDEX`, lever on the gear stand | 40 | `I` | it sits on one of the six bumps of the main gear (24 of every 60 degrees) |
 
-On the bench, before the mechanism is built: a jumper from GPIO21 to GND stands for the carriage at home (needed for
-`cock` to start), GPIO41 to GND for a seated dart. `SW_INDEX` must really turn with the wiper for any motion to run
-long (a still contact while driving is `ANGLE_SENSOR` within a cam gap).
+A broken wire looks like an open contact, and an open `SW_HOME` counts as a drawn launcher: the safe side.
 
 #### 6. Build order, step by step
 
-You need: multimeter, the 20 A fuse lead (XT60 lead #2), 2 x 10 k, 1 k, 680 R, 100 k, 22 k, a 1 uF to 2.2 uF capacitor
-(strongly recommended), optionally a 100 nF capacitor.
+You need: multimeter, the 20 A fuse lead (XT60 lead #2), resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k, a 1 uF to 2.2 uF capacitor.
 
 ##### Part A: build
 
@@ -2121,13 +2026,12 @@ You need: multimeter, the 20 A fuse lead (XT60 lead #2), 2 x 10 k, 1 k, 680 R, 1
 4. Battery unplugged. BTS7960 logic: RPWM GPIO4, LPWM GPIO5, R_EN GPIO6, L_EN GPIO7, VCC 3V3, GND to ESP32 GND.
 5. Battery unplugged. Battery divider: solder the 100 k right at the BTS7960 B+ screw, run the long wire from its
    other end to GPIO2, 22 k from GPIO2 to GND. Optional 100 nF from GPIO2 to GND.
-6. Battery unplugged. Contacts: one side to the GPIO from section 5, other side to GND. Not built yet: the bench
-   jumpers (section 5).
-7. Battery unplugged. USB check with no power wiring yet: plug USB into the port labelled USB, do "First contact" in
-   README.md, close each contact and watch telemetry `sw` (BENCH_TEST.md step 2). Unplug USB.
+6. Battery unplugged. Contacts: one wire to the pin from section 5, the other to GND. Launcher not built yet: a wire from pin
+   21 to GND and one from pin 41 to GND instead.
+7. Battery unplugged. USB check with no power wiring yet: plug USB into the port labelled USB, do "First look" in
+   README.md, close each contact and watch `sw`. Now `vbat` and `amps` must read about 0. Unplug USB.
 8. Battery unplugged. Power: fused XT60 lead + to BTS7960 B+, - to B-. Use 14 AWG. The 20 A fuse in the + lead.
-9. Battery unplugged. Wiper motor to M+ and M- (red to M+, black to M-). On the bench the motor is clamped with
-   nothing attached (BENCH_TEST.md).
+9. Battery unplugged. Motor to M+ and M- (red to M+, black to M-).
 10. Battery unplugged. Ground: check ESP32 GND and BTS7960 GND are joined.
 
 ##### Part B: checks with the multimeter (still unplugged)
@@ -2150,211 +2054,140 @@ You need: multimeter, the 20 A fuse lead (XT60 lead #2), 2 x 10 k, 1 k, 680 R, 1
 # 8. Flashing both ESP32s
 
 Rules for both boards: battery unplugged (dart: power loop plug out) before the USB cable goes in. Use a data USB
-cable. Flash the dart XIAO before it goes into the hull (run sheet section 5).
+cable. Flash the dart XIAO before it is soldered in.
 
 ## 8.1 Base: ESP32-S3 DevKitC-1-N8
 
 
 *From `firmware/base/README.md`:*
 
-### GrappStar base station firmware
+### GrappStar base station firmware (base-3.0.0)
 
-Firmware `base-2.0.0` for the ESP32-S3 DevKitC-1 in the base station: the D51 fire-and-reel MVP
-(`base/spec/D51.md`, params `1.6.0-D51` generated into `params_gen.h`). The D50 drum firmware (`base-1.3.1`) is in git
-history only (tag `archive/d50-final`).
+This is the program for the computer board in the base (ESP32-S3 DevKitC: a black board as long as a finger, with two USB
+sockets side by side). It runs the one wiper motor that draws the launcher, fires it and winds the line in, and it reads the
+three printed contacts, the motor current and the battery voltage. It fits the one-motor base (`base/spec/D51.md`, printed
+parts D54). It has passed its tests on a computer; it has not run a real base yet, so go one step at a time.
 
-Nothing in this folder has run on real hardware yet. The logic passes the PC tests (a simulation). Go slowly the first
-time and follow BENCH_TEST.md before the wiper motor goes into the base.
+#### First flash and first look (one page, about 30 minutes)
+
+**The rule: battery unplugged whenever a wire or a plug moves. For this page the battery stays away altogether.**
+
+**A. Once, on the Mac** (skip it if you did it for the dart)
+
+1. Install Arduino IDE 2 (arduino.cc).
+2. Arduino IDE > Settings > Additional boards manager URLs, paste:
+   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+3. Tools > Board > Boards Manager: search `esp32`, install **esp32 by Espressif Systems** (3.3.x). No extra library is needed.
+
+**B. Flash**
+
+1. USB cable (one that carries data) into the socket marked **USB**, not the one marked UART.
+2. File > Open `firmware/base/grappstar_base/grappstar_base.ino`. The `.h` files open as tabs next to it.
+3. Tools > Board > esp32 > **ESP32S3 Dev Module**. Tools > **USB CDC On Boot: Enabled**. Tools > Port: the one that appeared
+   (`/dev/cu.usbmodem...`). Change nothing else.
+4. Click the arrow (Upload). You should see `Hard resetting via RTS pin`. No port, or an error: hold the BOOT button, tap RST,
+   let go of BOOT, upload again, then tap RST once.
+
+**C. First look, USB only.** Two short jumper wires stand in for the contacts: pin **21 to GND** (carriage at the front) and pin
+**41 to GND** (dart in the launcher). Pull the USB cable while you put them on.
+
+| Do | You should see | If not |
+|---|---|---|
+| Tools > Serial Monitor, line ending "Newline", tap RST | a line with `"evt":"BOOT"`, `"fw":"base-3.0.0"`, `"phase":"REST"`, then lines starting `{"tel":` running by ten times a second | nothing at all: wrong socket, or "USB CDC On Boot" was not Enabled. `"phase":"COCKED"`: the wire on pin 21 is off; the base takes that for a drawn launcher, on purpose |
+| type `{"id":1,"cmd":"ping"}`, Enter | `{"id":1,"ok":true,"fw":"base-3.0.0",...}` between the other lines (untick Autoscroll to read) | line ending is not "Newline". `BAD_JSON`: a typing mistake, use straight quotes |
+| look at `"sw"` | `{"H":1,"S":1}`: both contacts closed | |
+| pull the wire off pin 21, put it back | `H` goes away and comes back | wrong pin: count again from the print on the board |
+| the same with pin 41 | `S` goes and comes back | the same |
+| touch a wire from GND to pin 40 | `I` appears while it touches | the same |
+
+`vbat` and `amps` show nonsense on a bare board (about 9 and 8 were seen): those two pins hang in the air until the resistors of
+WIRING.md are fitted. Send no motor command to a board without those resistors.
+
+**D. Next:** wire it (WIRING.md, all with the battery unplugged), then BENCH_TEST.md: first power, which way the motor turns, stop,
+and the fault checks, with what you should see at each step. The numbers of your own motor come after that (CALIBRATION.md).
+
+#### Flashing again later
+
+Battery unplugged, USB cable from the board to the Mac, Upload. The wiring can stay on. Your bench settings stay in the board.
+From a terminal: `arduino-cli compile -u -p <port> --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc firmware/base/grappstar_base`.
 
 #### What it does
 
-One 12 V wiper motor (BTS7960 driver) does everything, and the direction picks the job. Nothing shifts:
-
-| Wiper direction | What turns | Jobs |
+| Motor | What turns | Jobs |
 |---|---|---|
-| FORWARD (`dir` 1, RPWM) | the big gear, through one-way clutch #1 | cock (draw the carriage to the cock stop), fire (run on to the release), reset (back to rest) |
-| BACKWARD (`dir` -1, LPWM) | the spincast rotor (geared 1.25 times the wiper through a bevel pair; the reel sits in line behind the rail, D51g): its pickup pin comes out and winds line onto the stationary spool. The backstop (one-way clutch #2) holds the big gear | take-up after the cock, tow, reel in, retrieve (the dart flies tail first back into the carriage) |
+| FORWARD (`dir` 1) | the big gear, through a one-way bearing | draw the launcher (`cock`), let it go (`fire`), back to rest |
+| BACKWARD (`dir` -1) | the line drum, through a screw collar; a second one-way bearing holds the big gear | wind line in: between the draw steps, the tow, bringing the dart home |
 
-The rail is fixed at 34 deg: the rover is placed so the target is at the landing range (about 4.3 m, physics D51g).
-There is no de-cock: once cocked, only a shot empties the launcher.
+A shot: `cock` draws the carriage in about 25 small steps and winds the loose line in after each one (about a minute), then
+`READY`. `arm` gives a six-digit token that lives 3 seconds, `fire` with that token winds the line tight once more and lets go:
+the shot comes about 10 s after the command. After the landing: a gentle wind-in while the dart drills (`creep`), `tow` to
+pull the rover, `stop`, and `retrieve` to bring the dart home into the launcher.
 
-A shot: `cock` draws the carriage back (about 6 s, `COCKED`), then the take-up winds the loose line in (about 6 s,
-`READY`). `arm` gives a token, `fire` runs on to the release (`FIRED`) and resets (`RESET`). After the landing: `tow`
-pulls the anchored dart to a tension limit and holds (`LIMIT`, state `HOLD`), `stop`, the dart releases, `retrieve`
-reels it home into the carriage (`SEATED`).
+There is no way to let a drawn launcher down again: only a shot empties it. Treat it as loaded from the moment you send `cock`.
 
-Three printed contacts tell the firmware where things are:
+There is no force sensor. The pull on the line is worked out from the motor current, so it has to be calibrated once with a
+luggage scale (CALIBRATION.md). The operator page warns until that is done and refuses a tow.
 
-- `SW_HOME`: the carriage is on its front stop.
-- `SW_SEATED`: the dart tail presses the pusher (readable only with the carriage home).
-- `SW_INDEX`: a cam with 6 lands on the wiper shaft. It is the angle count (D51 has no AS5600).
+#### Commands by hand
 
-The tension at the dart is estimated from the motor current (there is no load cell):
-`T = k_n_per_a x (25.5 / r_pack) x (I - free_a) + tension_offset_n`, with the spool pack radius from the line on the
-spool. CALIBRATION.md (f) calibrates it with a luggage scale. The mission refuses a tow until that is done.
+In the Serial Monitor, one line each. The `id` is any whole number; the answer carries the same one.
+
+```
+{"id":2,"cmd":"status"}
+{"id":3,"cmd":"jog","dir":-1,"ms":500}
+{"id":4,"cmd":"stop"}
+{"id":5,"cmd":"set","key":"springs","val":1}
+{"id":6,"cmd":"clear"}
+```
+
+`"ok":false` with an `"err"` means refused, nothing moved. A `FAULT` line says why the base stopped; fix the cause, then `clear`.
+Everything is in PROTOCOL.md. On the Jetson the same goes through `python3 -m grappstar base console` (stop the service first:
+`sudo systemctl stop grappstar`).
 
 #### Files
 
 | File | What |
 |---|---|
-| `grappstar_base/grappstar_base.ino` | the sketch: hardware glue (pins, USB, PWM, ADC, flash). Open this one in the Arduino IDE |
-| `grappstar_base/pins.h` | every GPIO pin |
-| `grappstar_base/config.h` | defaults: the shot angles, duties, trips, tension law, timings |
-| `grappstar_base/base_logic.h` | all the logic: commands, states, the take-up, the tension estimate, faults, telemetry |
-| `grappstar_base/drives.h` | wiper drive (soft start, reverse pause, current trip) |
-| `grappstar_base/sensors.h` | contact debounce and chatter, the index cam angle count |
-| `grappstar_base/persist.h` | what is saved in flash |
-| `grappstar_base/json_lite.h` | small JSON reader and writer |
-| `grappstar_base/params_gen.h` | GENERATED from `base/spec/params.py` (its D51 overlay). Do not edit |
-| `tools/gen_params.py` | makes `params_gen.h` |
-| `test/run_tests.sh` | builds and runs the PC tests |
-| `PROTOCOL.md` | every command, reply, event, setting and fault code |
-| `WIRING.md` | pin table, power, step by step build |
-| `BENCH_TEST.md` | first checks on the bench, before the motor goes into the base |
-| `CALIBRATION.md` | direction, current, coast, the take-up and the tension calibration |
-| `REPORT.md` | what was decided and why, test results, open questions |
+| `grappstar_base/grappstar_base.ino` | the sketch: pins, USB, PWM, analog inputs, flash. Open this one |
+| `grappstar_base/base_logic.h` | all the logic: commands, the steps of the draw, the shot, winding, faults |
+| `grappstar_base/config.h` | the default numbers, each with a word on where it comes from |
+| `grappstar_base/mech.h` | the angle count and the play of the collar |
+| `grappstar_base/drives.h`, `sensors.h`, `persist.h`, `pins.h`, `json_lite.h` | motor output and current trip, contacts, flash records, pin numbers, JSON |
+| `grappstar_base/params_gen.h` | GENERATED from `base/spec/params.py`: do not edit |
+| `PROTOCOL.md` | every command, answer, event, setting and fault |
+| `WIRING.md`, `BENCH_TEST.md`, `CALIBRATION.md` | build it, test it, teach it your motor: in this order |
+| `REPORT.md` | how it was tested, what is a guess, what is still open |
 
-#### Arduino IDE setup (Mac)
+#### When base/spec/params.py changes
 
-1. Install the Arduino IDE 2 from arduino.cc if you do not have it.
-2. Arduino IDE > Settings. In "Additional boards manager URLs" add
-   `https://espressif.github.io/arduino-esp32/package_esp32_index.json` (skip if it is already there).
-3. Tools > Board > Boards Manager. Search `esp32`. Install **esp32 by Espressif Systems**, version **3.3.12**.
-   The sketch compiles with this version (checked with arduino-cli 1.1.1). No extra library is needed (D51 has no
-   HX711 and no AS5600).
-4. File > Open: `firmware/base/grappstar_base/grappstar_base.ino`. All the `.h` files open as tabs next to it.
-5. In the Tools menu set exactly these:
-   - Board "ESP32S3 Dev Module"
-   - "USB CDC On Boot: Enabled" (the sketch refuses to compile otherwise, on purpose)
-   - "USB Mode: Hardware CDC and JTAG"
-   - Flash Size: 8MB (or the size of your module)
-   - Leave the rest at the defaults.
-6. Plug a USB cable into the DevKitC port labelled **USB** (the native USB port). This is the same port the Jetson
-   uses. Do not use the port labelled UART for this firmware.
-7. Tools > Port: pick the one called something like `/dev/cu.usbmodem...`.
-8. Click Upload (the arrow). If the upload cannot connect: hold the BOOT button, tap RESET, release BOOT, then Upload
-   again. After an upload done this way, tap RESET once.
-
-Coming from the D50 firmware: D51 keeps its records in a new flash namespace (`gsbase51`, records `GSB2` and `GST2`),
-so every bench value starts at its default. Calibrate again (CALIBRATION.md).
-
-Command line instead of the IDE (same settings): `arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc
-firmware/base/grappstar_base` from the repository folder. It reports about 366 kB of program (27 %) and about 32 kB of
-global variables (9 %), with no warnings. A compile only shows the code builds; it says nothing about the hardware.
-
-#### First contact
-
-1. Battery unplugged. USB only. If the contacts are not wired yet, put a jumper from GPIO21 to GND (the carriage at
-   home) and one from GPIO41 to GND (a seated dart). WIRING.md section 5.
-2. Tools > Serial Monitor. At the bottom right set the line ending to **Newline**. The baud rate does not matter (USB).
-3. Tap RESET on the board. You should see a `HELLO` line, then a `BOOT` line, then telemetry lines:
-
-   ```
-   {"evt":"HELLO","fw":"base-2.0.0","reset":"POWERON","pwm":true}
-   {"evt":"BOOT","t":60,"fw":"base-2.0.0","record":false,"was_moving":false,"phase":"REST","cock_known":false,"ready":false,"home":true,"seated":true}
-   {"tel":{"state":"IDLE","phase":"REST","cock_deg":null,"wiper_deg":0,"rpm":0,"amps":0,"line_m":null,"tension_n":null,"sw":{"H":1,"S":1},"fault":null,"vbat":0}}
-   ```
-
-   The board waits only a short while for the Serial Monitor at start-up, so you may miss `HELLO`. That is fine.
-   With USB only, `vbat` reads about 0: that is normal. Motor commands are refused with `NO_POWER` until the battery
-   is in. Without the GPIO21 jumper (`SW_HOME` open) the base boots `COCKED` with the count unknown: it treats an open
-   carriage contact as a drawn spring.
-4. Type this in the box at the top and press Enter:
-
-   ```
-   {"id":1,"cmd":"ping"}
-   ```
-
-   You should get `{"id":1,"ok":true,"fw":"base-2.0.0","t":...}` somewhere between the telemetry lines.
-5. Telemetry scrolls fast. Untick "Autoscroll" to read a line, tick it again to follow.
-6. Also try `{"id":2,"cmd":"status"}`.
-7. Telemetry `sw` lists the closed contacts with one letter each: `H` (`SW_HOME`), `S` (`SW_SEATED`), `I`
-   (`SW_INDEX`).
-
-In the first 60 ms after a start-up motor commands, `set` and `cal` are refused with `BOOTING`: send again.
-
-On the Jetson the same commands go through the GrappStar program instead of the Serial Monitor. Stop the service
-first (`sudo systemctl stop grappstar`), then run `python3 -m grappstar base console`: one connection, telemetry
-twice a second plus every event; type a JSON line, `key=value` words (`reel duty=0.3 until=stop`) or a bare `stop`,
-`estop` or `status`, and `quit` to end.
-
-Every command is one line of JSON with a `"cmd"`. The `"id"` is any whole number you like; the reply carries the same
-id. A few examples (all in PROTOCOL.md):
-
-```
-{"id":3,"cmd":"jog","dir":-1,"ms":500}
-{"id":4,"cmd":"stop"}
-{"id":5,"cmd":"get","key":"amps_per_volt"}
-{"id":6,"cmd":"set","key":"limit_n","val":30}
-{"id":7,"cmd":"clear"}
-```
-
-A refused command replies with `"ok":false` and an `"err"` code, and nothing moves.
-
-#### PC tests
-
-The logic is plain C++ and runs on a computer against a simulated base (`test/sim.h`: the wiper, the launch train, the
-spincast reel, the line and the dart, the contacts, faults). On the Mac you need the command line tools once:
-`xcode-select --install` (gives `g++` and `python3`). Then, from the repository folder:
-
-```
-sh firmware/base/test/run_tests.sh
-```
-
-It tests the params generator, then builds `test_base` (the mission and fault tests) and runs it, again with 40 ms of
-wiper coast in the plant, then the fuzz test (random commands, faults and plant changes, checking that nothing unsafe
-ever happens). Look for `ALL PASS` and `fuzz: no invariant violated by the firmware itself`.
-
-`jetson/tools/basesim` runs the same logic and plant behind a C1 serial port, for the Jetson tests.
-
-#### How spec numbers get into the firmware
-
-The shared numbers live in `base/spec/params.py`. After that file changes, run:
+One command, from the repository folder, then upload again:
 
 ```
 python3 firmware/base/tools/gen_params.py
 ```
 
-It runs `params.py` with its D51 overlay and rewrites `grappstar_base/params_gen.h`. Then upload again. Never edit
-`params_gen.h` by hand. If a value is missing, the firmware uses its own default from `config.h`, so the build never
-breaks.
+It rewrites `params_gen.h`, checks the numbers against each other and says `ERROR` if they cannot be right. A `WARNING` that the
+motor is not measured is normal until stage 2 of the base build (`base/stages/2_motor`) has given its numbers.
 
-Bench values (current scale, current zero, free current, the tension law, the trips, the take-up settings) are not in
-`params.py`. You set them over USB with `set` or learn them with `cal` (CALIBRATION.md). They are saved in flash and
-kept over a power cycle and over a new upload of the same firmware generation.
+#### Tests on the computer
 
-#### Safety summary
+```
+sh firmware/base/test/run_tests.sh
+```
 
-- No dry fire: `cock` needs the dart seated (`SW_SEATED` closed) at rest, and that reading counts while drawn. If the
-  dart is taken out right at the cock command, `arm` refuses (`NOT_SEATED`). After a restart while drawn the reading is
-  lost: the operator looks and confirms with `cal seated`.
-- Fire needs `READY` (cocked and taken up) and a fresh 6-digit token from `arm`, valid 3 s, used once.
-- There is no de-cock. A drawn launcher is emptied only by a shot: point the rover at a clear area at least 6 m long,
-  check the tether is tied to the dart, everyone behind the launcher.
-- The worm self-locks and the backstop holds the big gear, so the mechanism stays where it stopped when the power goes.
-  The position is saved in flash; after a power cut the base never moves by itself and only trusts what its contacts
-  can prove (PROTOCOL.md section 9). An open `SW_HOME` at boot counts as a drawn spring.
-- Never forward by jog past the cock stop, never forward from `COCKED`. No backward run close to the release
-  (`NEAR_RELEASE`): the pickup pin must be in at the shot.
-- `SW_HOME` closing while the count says drawn is a lying contact: `FAULT` `SWITCH_DISAGREE`, and nothing cocks or
-  fires on it.
-- The tow cap at the dart is 50 N, and lower with the dart close: the line's turn over the lip roller pushes the
-  carriage back, more the closer the dart (params `tension.tow_cap_m`: 40 N only beyond 1.6 m, 50 N beyond 2.4 m;
-  PROTOCOL.md section 2). The tow also stops
-  if the carriage is pushed off its stop.
-- `stop` and `estop`: the motor off now.
-- Soft start: the wiper ramps up over 300 ms. It always stops for 300 ms before it changes direction (the index cam
-  cannot tell the direction, so the coast must be over first).
-- Current trips per job (each for 30 ms, ignored for 50 ms after a start): cock and fire 6.5 A, take-up 3 A, reel in
-  5 A, tow 6.5 A on the 200 ms average (the tension estimate is the real tow limit), the retrieve approach about 3 A,
-  jogs 3 A; 17 A at any time. A shaft that stops with current flowing: `STALL`.
-- A missing index cam edge while driving: `ANGLE_SENSOR` (or `STALL`).
-- Battery below 9.9 V for 300 ms while the motor runs: `BROWNOUT`.
-- After a fault, fix the cause, then send `{"id":1,"cmd":"clear"}`.
+Two to three minutes. It runs the real logic against a simulated base: the whole mission, every refusal and fault, a power cut
+at every point, and random commands with broken contacts and wrong gears. Look for `ALL PASS` and
+`no invariant violated by the firmware itself`. On a Mac `xcode-select --install` once gives the compiler.
 
-And the rule that matters most: **battery unplugged whenever a wire or plug moves.** Plug the battery in last, and
-never pull a plug while the battery is in. The one exception: lead #2's XT60 is the physical motor kill switch and
-may be pulled at any time (motor dead, the ESP32 and the Jetson stay up).
+#### Safety in short
+
+- No shot without all of these: dart seen in the launcher when the draw began, line wound in, a fresh token, the `fire` command.
+- Any doubt about the launcher counts as "drawn". After a power cut nothing moves by itself.
+- The motor stops when: the current is too high, the shaft stands still, a contact does not come when it must, the battery sags,
+  the Jetson has been silent for 2.5 s, or the board itself hangs.
+- The 20 A fuse plug in the motor's battery wire is the real emergency switch: pull it and the motor is dead while the computers
+  stay on. It is the only plug you may pull with the battery in.
+- The pull is limited: 50 N at most, less when the dart is close (PROTOCOL.md section 2).
 
 
 ## 8.2 Dart: XIAO ESP32S3
@@ -2367,97 +2200,93 @@ appear once the INA219 and BNO085 are wired.
 
 *From `firmware/dart/README.md`:*
 
-### KEDGE dart firmware v4.4 (dart v35, also runs v34)
+### KEDGE dart firmware v4.5 (dart v37, also runs v35 and v36)
 
-Firmware for the KEDGE dart: Seeed XIAO ESP32S3, two DRV8833 drivers, INA219 current sensor, BNO085 IMU. After
-landing it rights the dart if it is not belly down, anchors it, releases it again, records the flight, and takes
-commands over WiFi.
+This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
+socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
+the flight, and takes commands over WiFi.
 
-v4.4 (8 Dec 2026) is v4.3 for the v35 dart: no behaviour change, only the version string and the v35 notes. The v35
-pods hinge at the front and fold back, so their deploy turns the other way from v34. That is set in the WIRING, not in
-the firmware: the deploy N20's two leads are swapped at DRV#1 AOUT1 / AOUT2 (cut list wires 38 / 39) and
-`PINS[DEPLOY].sign` stays +1. On v35 the LEFT drill's leads are the swapped pair (the left pod has the left-hand auger).
-WIRING.md "v35: read this first" and BENCH_TEST.md steps 3, 3b and 4 have the checks.
+#### First flash and first look (one page, about 30 minutes)
 
-v4.3 (9 Nov 2026) is for the v34 dart: three motor channels. DRV#1 A = pods (deploy), DRV#1 B = the righting leg (the
-old kick channel and N20), DRV#2 A = both drills. No foot and no kick leg: DRV#2 B and D6 / D7 are not wired, keys
-`4` / `$` are refused. `/auto`: righting (belly up: the leg flips it end over end; on a flank: both pods roll it with
-the drills off; the policy of the study sim, kedge/sim_righting), then pods down with the drills spinning. Details:
-API.md "/auto" and "Changes from v4.2 to v4.3".
+**The rule: the power loop plug (the ON switch in the dart's tail) is OUT whenever the USB cable is in.** Never both.
+
+**A. Once, on the Mac**
+
+1. Install Arduino IDE 2 (arduino.cc).
+2. File > Preferences (Mac: Settings) > Additional boards manager URLs, paste:
+   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+3. Tools > Board > Boards Manager: search `esp32`, install **esp32 by Espressif Systems** (3.3.x).
+4. Tools > Manage Libraries: install **Adafruit BNO08x** and say yes to its extra libraries.
+
+**B. Flash**
+
+1. Plug OUT. USB-C cable (one that carries data) from the Mac to the XIAO.
+2. File > Open `firmware/dart/kedge_dart/kedge_dart.ino`. A second tab, `kedge_logic.h`, opens with it.
+3. Tools > Board > esp32 > **XIAO_ESP32S3**. Tools > Port: the one that appeared (`/dev/cu.usbmodem...`). Change nothing
+   else.
+4. Click the arrow (Upload). You should see: `Done uploading` or `Hard resetting via RTS pin`.
+   No port, or an error: hold the tiny **B** button on the XIAO, tap **R**, let go of B, upload again, then tap R once.
+
+**C. First look, still on USB**
+
+| Do | You should see | If not |
+|---|---|---|
+| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.5 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
+| type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
+| type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
+| type `4`, Enter | `refused: no foot on this dart` | |
+
+Nothing can move on USB alone: the motors get power only from the battery side.
+
+**D. First look on its own power** (wired and meter-checked, WIRING.md)
+
+1. Pull the USB cable. Video antenna clicked on. Hands away from the drills. Put the power loop plug in.
+   You should see: nothing moves, nothing gets warm in 30 seconds. Anything hot or smelling: plug out at once.
+2. On the phone or Mac join WiFi `KEDGE`, password `grappstar` ("no internet" is normal). Open `http://192.168.4.1`.
+   You should see: `IDLE`, `INA219 ok`, `BNO085 ok`, a rail of 7 to 8.4 V, `battery ok`.
+3. Hold a button on the page: that motor runs. Let go: it stops at once. The big STOP button stops everything.
+4. Go on with BENCH_TEST.md, step 1. It says which way every motor must turn and which numbers to write down.
+
+The board gets warm after a while with its WiFi on. That is normal; pull the plug when you are not using it.
+
+#### Flashing again later over WiFi
+
+USB unplugged, power loop plug in, Mac on WiFi `KEDGE`. Tools > Port > network port `kedge`, Upload. All motors stop and
+the dart disarms when the upload starts.
+
+#### Files
 
 | File | What |
 |---|---|
 | `kedge_dart/kedge_dart.ino` | the sketch (hardware: pins, PWM, I2C, WiFi, web page, HTTP API) |
 | `kedge_dart/kedge_logic.h` | all control logic (sequences, safety, flight detection, flight log), plain C++ |
-| `test/test_logic.cpp`, `test/run_tests.sh` | PC tests of the logic against a motor model and synthetic IMU traces |
-| `API.md` | the HTTP API for the Jetson (contract C2) |
-| `WIRING.md`, `wiring/` | wire cut list, change list from v29, diagram |
-| `BENCH_TEST.md` | how to check every motor and sensor before closing the hull |
-| `tools/sync_kedge_fw.sh` | copies this firmware into `kedge/fw/` (that folder is a synced copy; run_tests.sh checks it) |
-| `tools/wires_v4.py` | regenerates `wiring/` (run from the repo root; needs python3 with numpy, graphviz `dot`, and `kedge/out30`. Another graphviz version gives harmless image differences) |
-| `sim/` | host simulator: the real sketch compiled on Linux with stub Arduino headers, serving the real HTTP API (`make && python3 test_sim.py`) |
-| `REPORT.md` | build-day report |
+| `WIRING.md` | pin map, meter checks, motor directions |
+| `BENCH_TEST.md` | how to check every motor and sensor, and the numbers to write into the firmware |
+| `API.md` | the HTTP interface the Jetson uses (contract C2), every status field and fault |
+| `FAILURE_MODES.md` | what can go wrong and what the firmware does about it |
+| `test/` | PC tests of the logic (motor model, synthetic flights) and a random-operation test |
+| `sim/` | the real sketch compiled on Linux against simulated hardware, serving the real web page |
+| `tools/sync_kedge_fw.sh` | copies this firmware into `kedge/fw/` (run it after every change; run_tests.sh checks it) |
 
-#### Arduino IDE setup (once)
+#### For arduino-cli users
 
-1. Install Arduino IDE 2 (arduino.cc).
-2. File > Preferences > Additional boards manager URLs, add:
-   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
-3. Tools > Board > Boards Manager: search `esp32`, install **esp32 by Espressif Systems** (3.3.x tested; 2.0.17 also
-   compiles).
-4. Sketch > Include Library > Manage Libraries: install **Adafruit BNO08x** (say yes to its dependencies, Adafruit
-   BusIO). The INA219 is read directly, so the Adafruit INA219 library is no longer needed (having it installed does no
-   harm).
-5. Open `firmware/dart/kedge_dart/kedge_dart.ino` (the folder name must stay `kedge_dart`; `kedge_logic.h` sits next to
-   it and opens as a second tab).
+```
+arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli lib install "Adafruit BNO08x"
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all firmware/dart/kedge_dart
+```
 
-#### Tested versions (`arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all`)
-
-v4.3, 9 Nov 2026: esp32 core 3.3.12 (XIAO_ESP32S3, USB CDC On Boot Enabled) compiles with no warnings from the sketch:
-1,025,367 B flash (30 %), 70,852 B RAM (21 %). v4.1, 7 Nov 2026: esp32 core 3.3.12 and 2.0.17 compile with no warnings
-from the sketch (Adafruit BNO08x 1.2.7, arduino-cli 1.5.2-rc.1). The table below is v4 (3 Nov).
-
-| esp32 core | Result | Flash | RAM |
-|---|---|---|---|
-| 3.3.12 (latest) | OK, no warnings from the sketch | 1,014,379 B (30 %) | 70,500 B (21 %) |
-| 3.3.2 | OK, no warnings from the sketch | 1,018,875 B (30 %) | 68,512 B (20 %) |
-| 2.0.17 | OK, no warnings from the sketch | 805,405 B (24 %) | 66,968 B (20 %) |
-
-Libraries: Adafruit BNO08x 1.2.7, plus Adafruit BusIO 1.17.4 and Adafruit Unified Sensor 1.1.15 (installed with it).
-arduino-cli 1.5.2-rc.1.
-Note for arduino-cli users: on this board the menu value for "USB CDC On Boot: Enabled" is `CDCOnBoot=default` and
-`CDCOnBoot=cdc` means Disabled (the sketch then refuses to compile, on purpose).
-
-#### Board settings
-
-- Tools > Board > esp32 > **XIAO_ESP32S3**.
-- Tools > **USB CDC On Boot: Enabled** (the default for this board). If it is Disabled, the sketch will not compile.
-- Leave the rest at the defaults.
-
-#### Upload over USB
-
-1. **Battery unplugged** (power loop plug out). Never have the battery plug and USB in together while you work.
-2. Plug the XIAO into the Mac with a USB-C data cable.
-3. Tools > Port: pick the one that appears (Mac `/dev/cu.usbmodem...`, Linux `/dev/ttyACM0`, Windows `COM3` or similar).
-4. Click Upload (arrow). Wait for "Hard resetting via RTS pin" / "Done uploading".
-   If the port does not appear or the upload fails: hold the XIAO's **B** (boot) button, tap **R** (reset), release
-   B, then upload again. After such an upload, tap R once.
-5. Tools > Serial Monitor, 115200 baud, "No line ending". You should see `KEDGE v4.4 (v35) ready` and the key list.
-   Type `z` and press Enter: expect `I2C device at 0x40` (INA219) and `0x4a` (BNO085; some boards answer at `0x4b`, also fine).
-
-#### Upload over WiFi (after the first USB upload)
-
-USB unplugged, power loop plug in. Join WiFi `KEDGE` (password `grappstar`). Tools > Port > network port `kedge`. Upload. Motors stop, any sequence is
-aborted and the dart disarms when the upload starts.
+v4.5, 22 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,026,295 B flash (30 %),
+70,900 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
+refuses to compile, on purpose).
 
 #### Driving it
 
 - Web page: join `KEDGE`, open `http://192.168.4.1`. Hold a button or key to run, release to stop.
 - Serial Monitor: type a key and press Enter, each press runs 1.5 s.
-- v4.1 page buttons `video on` / `video off` (optional switch, WIRING.md); third status line: battery, orientation,
-  video.
+- Page buttons `video on` / `video off` (optional switch, WIRING.md); third status line: battery, orientation, video.
 - Keys: `1`/`!` pods down/up, `2`/`@` righting leg out (over the nose)/back (fold), `3`/`#` drills in/out (`4`/`$`
-  refused: no foot on v34), space or `s` STOP,
+  refused: no foot), space or `s` STOP,
   `a` auto-anchor, `r` release, `A` arm/disarm (auto-anchor on landing), `+`/`-` speed, `i` current, `b` attitude,
   `p` status, `f` flight log summary, `z` I2C scan, `h` help.
 - Jetson: see `API.md`.
@@ -2476,19 +2305,22 @@ aborted and the dart disarms when the upload starts.
 - INA219 missing: manual keys only (on timers), auto and release refused. BNO085 missing: no arming, no flight log.
 - A stuck I2C bus is recovered (9 clocks and a Wire restart). If the web loop hangs for 30 s while nothing moves, the
   dart is not armed or in flight, and no OTA upload runs, it restarts itself.
-- v4.1: `/auto` refuses when the battery is critical (6.4 V at rest; `/release` always runs). In soil the pods are
+- `/auto` refuses when the battery is critical (6.4 V at rest; `/release` always runs). In soil the pods are
   milled down in pulses (up to 150 s; loam about 90 s). Released drills that stick are rocked before `DRILL_JAM`.
-- v4.3: a dart on its side or back is righted first (one motor at a time, drills off, 6 moves at most, then fault
+- A dart on its side or back is righted first (one motor at a time, drills off, 6 moves at most, then fault
   `NOT_UPRIGHT`); the leg's far stop in air is normal; the pods never deploy with the leg out.
-- v4.2: the deploy guard stops the pods when the drill pair reaches 67 % of its stall (`depth_limited`): the main
-  safeguard that the sleeves can still be backed out in firmer loam. v32 drives the sleeves directly (`DRILL_SIGN` +1).
+- The deploy guard stops the pods when the drill pair reaches 67 % of its stall (`depth_limited`): the main safeguard
+  that the drills can still be backed out in firmer loam.
+- v4.5: the drills are at full speed before their tips touch the ground, they run on until the tail is back down, and an
+  anchor with the tail still up says so (`tail_up`).
 - **Power on with the leg and the pods folded** (drive them to stall toward fold with `@` and `!` before loading the
   dart). The firmware counts their travel from power-on to tell a jam from the fold stop.
 
 #### Tuning
 
-The current thresholds in `kedge_logic.h` (`struct Tuning`) are from the v29 bench numbers at 8 V. Measure the real
-ones with BENCH_TEST.md steps 3 to 5 and write them in at step 10. Then run the PC tests.
+The current limits and travel times in `kedge_logic.h` (`struct Tuning`) are guesses from motor data and older bench
+numbers at 8 V. Measure the real ones with BENCH_TEST.md steps 3 to 5 and 9 and write them in at step 10. Then run the PC
+tests, `tools/sync_kedge_fw.sh`, and upload.
 
 #### PC tests
 
@@ -2510,23 +2342,13 @@ Needs Linux, g++, make, pthread, python3, and for the page check node 18+ with P
 (`npm i playwright && npx playwright install chromium`).
 
 ```
-cd firmware/dart/sim && make && python3 test_sim.py      # 15 HTTP tests against the real sketch
+cd firmware/dart/sim && make && python3 test_sim.py      # 16 HTTP tests against the real sketch
 python3 test_jetson_client.py                            # 10 tests: the Jetson's own dart client against the real sketch (C2)
 node test_page.js                                        # 12 checks of the web page in headless Chromium (one logged 409 is expected)
 ./kedge_sim --port 8790                                  # then open http://localhost:8790 (the real web page)
 ```
 
 `/sim/launch`, `/sim/state` and `/sim/set?k=v` drive the simulated hardware (see `sim/sim_main.cpp`).
-
-#### Compile check without the IDE (optional)
-
-Run from the repo root:
-
-```
-arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
-arduino-cli lib install "Adafruit BNO08x"
-arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all firmware/dart/kedge_dart
-```
 
 
 # 9. Jetson setup
@@ -2547,6 +2369,31 @@ Every command has `--help`, for example `python3 -m grappstar serve --help`. If 
 disagree, `--help` is right (and please fix this README).
 
 Marked **NOT VERIFIED** below: things nobody has checked on the real hardware yet.
+
+**Checked on the real Jetson (11 Dec 2026, JetPack 6.2 L4T R36.4.7, Python 3.10, numpy 1.26):** install,
+`check_env` (no problems), `selftest` ALL PASS, fast tests (15 min), operator page in sim from a laptop to DONE, the desk window with the real Kiyo X, Kiyo X
+intrinsics (`calib/intrinsics.json`). Found there:
+
+- An old `pip install opencv-python` in `~/.local` hides NVIDIA's OpenCV (no GStreamer). Fix:
+  `python3 -m pip uninstall opencv-python`; `check_env` must then show OpenCV 4.8.0 with GStreamer YES.
+- Firefox on JetPack 6.2 is a snap and does not start. On the Jetson's own screen use `python3 -m grappstar desk`
+  (a desktop window, no browser); phones and laptops still use the web page.
+- Kiyo X USB ID is 1532:0e06 (the rule now has it). 1280x720 MJPG gives about 50 fps in room light, 1080p 30.
+- The lens calibration (`calib/intrinsics.json`) is used from 12 Dec on; before that the app ignored it until
+  `calibrate mount` was done. Ranges stay marked rough until the camera is mounted and `calibrate mount` is run.
+- Base board (12 Dec, bare ESP32-S3 on USB, the older firmware base-2.0.0): ping, status, STOP and restart
+  work; 10 min of ping + status, about 22,000 commands, 0 errors, ping median 1.8 ms, max 8.1 ms. Not tested: motors,
+  switches, battery sense, unplugging USB while the app runs.
+- Dart board (12 Dec, bare XIAO on USB, the older firmware v4.4): boots, KEDGE WiFi, status (127 reads, 0 errors) and stop.
+  It was reported very hot after about 40 min. Warm is normal with the WiFi on; if you cannot keep a finger on it, unplug
+  it and look for a short before powering it again (firmware/dart/README.md).
+- Joining KEDGE on the built-in WiFi takes the Jetson off the home network, and it did not rejoin by itself afterwards
+  (about 20 min offline). Plug in Ethernet before a dart test.
+- Capture dongle (13 Dec, no receiver): USB 534d:0021, YUYV 720x480 at 30 fps, 30 s with 0 failed reads, black frames.
+  Fixed names installed: /dev/grappstar-base and /dev/grappstar-dartcam work. The first base command right after
+  plugging in can come back BAD_JSON (board still booting); retry.
+- The calibration board can be a laptop screen: show a 10 x 7 square board full screen, measure a square
+  (it was 21 mm on the laptop used) and pass it as `--square`.
 
 ### Contents
 
@@ -2569,9 +2416,11 @@ Command summary:
 
 | Command | What it does |
 |---|---|
+| `python3 -m grappstar desk` | desktop window on the Jetson's monitor: both cameras, STOP (Esc), mission, prompts, target, base, dart, log. Starts the server itself and stops it (and the cameras) when the window closes. `desk --sim` for the simulator |
 | `python3 -m grappstar serve` | operator page at `http://<jetson>:8080`. Options: `--sim`, `--port 8080`, `--base /dev/grappstar-base`, `--dart 192.168.4.1`, `--rover-cam /dev/grappstar-rovercam`, `--dart-cam /dev/grappstar-dartcam`, `--fourcc YUYV` or `MJPG` |
 | `python3 -m grappstar cameras` | list cameras and the formats they offer |
 | `python3 -m grappstar base status` / `ping` / `monitor` | talk to the base. `monitor` prints telemetry live (Ctrl+C stops). Only one program can hold the base port at a time (serve, monitor, console, cmd): a second one says "port busy" |
+| `python3 -m grappstar base cock` / `fire` / `tow --max-n 40` / `reel` / `retrieve` | one base action. The command stays until the action has ended (the base stops its motor when nobody talks to it), Ctrl+C stops it. `fire` asks you to type FIRE. `base stop` lets a held tow go |
 | `python3 -m grappstar base cmd '<json>'` | send one raw command, e.g. `'{"cmd": "status"}'` |
 | `python3 -m grappstar base console` | one connection that prints telemetry (twice a second) and every event, and sends what you type: a word (`stop`, `estop`, `status`), a word with `key=value` pairs (`reel duty=0.3 max_n=20 until=stop`) or a JSON line. `quit` ends. Use it for calibration (watch the tension, type `stop`) |
 | `python3 -m grappstar dart status` | one dart status reading |
@@ -2609,13 +2458,11 @@ On the Jetson:
 cd ~
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/HarryHYu/GrappStar.git
 cd GrappStar
-git checkout main
+git checkout dart-v1
 cd jetson
 ```
 
 - `GIT_LFS_SKIP_SMUDGE=1` skips the big caliper photo PDF (145 MB). The Jetson does not need it.
-- If `main` has no `jetson/` folder yet (before the build day merge), use the integration branch instead:
-  `git checkout base-v1`.
 - To update later: `cd ~/GrappStar && git pull`.
 
 ### 2. Install
@@ -2697,7 +2544,7 @@ python3 -m grappstar base ping --base /dev/pts/5    # terminal 2, using the path
 ### 4. Plug in the base
 
 **Battery unplugged.** For this step the base runs from USB only: the Jetson's USB powers the DevKitC. Do not connect
-the 3S LiPo, the BTS7960 or the motors yet (if you are following the build guide, they are already wired: battery
+the big battery or the motor yet (if you are following the build guide, they are already wired: battery
 unplugged, just check the USB port). Any time you change wiring, unplug the battery first.
 
 Why this step matters: the base (ESP32-S3 DevKitC) and the dart (XIAO ESP32S3) show up on USB with the same ID,
@@ -2850,9 +2697,8 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v4.3, v34 dart): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back
-(fold), `3` drills in, `#` drills out. The v34 dart has no foot: `4` and `$` are refused (`no foot on v34`). Quote the
-symbols in the shell, e.g. `dart key '!' --hold 1.0`.
+Dart keys (firmware v4.5): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+`#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 #### Tell the Jetson how the IMU sits in the dart
 
@@ -2867,9 +2713,21 @@ example `y,x,z`) is refused: one sign is wrong.
 
 Copy `settings.example.json` to `settings.json` in this folder and edit it once. `serve` (and the boot service)
 read it, so you do not have to type options. Options typed on the command line still win. Keys: `base`, `dart`,
-`rover_cam`, `dart_cam`, `fourcc`, `rover_fourcc`, `rover_size`, `dart_size`, `tow_limit`, `drag`, `imu_axes`,
-`deck_height`, `dart_cam_calib` (section 7b), `dart_hfov_deg` (lens guess without a calibration, default 135),
+`rover_cam`, `dart_cam`, `fourcc`, `rover_fourcc`, `rover_size`, `dart_size`, `tow_limit`, `range_m` (measured landing distance,
+0 = computed), `no_drag_in` (true switches the gentle wind-in off), `imu_axes`, `deck_height`, `dart_cam_calib` (section 7b), `dart_hfov_deg` (lens guess without a calibration, default 135),
 `dart_aspect` (`4:3` or `16:9`), `dart_video_latency_s` (capture delay, section 12, default 0.06).
+
+#### Quick switch: `setup/field.sh` (option A, no sudo)
+
+```bash
+bash setup/field.sh field    # dart on first: joins KEDGE, checks the dart answers, prints the phone address
+bash setup/field.sh home     # back to the home WiFi (remembers which one; retries for about 3 min)
+bash setup/field.sh status   # which network, and the page address
+```
+
+Its connection `grappstar-kedge` never starts by itself, so at home the Jetson does not jump to the dart when the
+dart is switched on (the `kedge` connection below, priority 10, does). The desk window also shows the phone address
+at the bottom right.
 
 #### Option A: the operator joins KEDGE too
 
@@ -2975,8 +2833,8 @@ Run every command from this folder (`jetson/`). Files go into `calib/`. Every co
    prints a WARNING about an uncalibrated camera instead, do the Intrinsics part first.
 4. It saves camera height, pitch and roll to `calib/rovercam.json`. Check the height against a tape measure.
 5. Check: put an orange object at a distance you measured with a tape (for example 5.0 m) from the ground point
-   under the rail pivot (the launcher's main axis, D29), click it on the page, and compare the range the page shows
-   (it adds the camera offset to the pivot by itself). Within about 5 percent is good.
+   under the front of the rail, click it on the page, and compare the range the page shows
+   (it adds the camera offset by itself). Within about 5 percent is good.
 
 ### 7b. Calibrate the dart camera (fisheye)
 
@@ -3031,31 +2889,32 @@ What is on the page (layout may differ a little from this list):
 
 - **Camera views**: rover camera and dart camera, live. Tap (or click) the rover view to mark a target, or press
   **Auto target**.
-- **Base panel**: state, launcher (REST or LOADED), shot phase, cock angle, line out, tension (the current estimate
-  while the reel winds or holds), current, battery, dart seated, fault.
-- **Dart panel**: link, phase (IDLE, ARMED, FLIGHT, LANDED, ANCHORING, ANCHORED, RELEASING, FAULT), battery.
-- **Mission panel**: current step, history, **Preflight**, **Start mission**, **Abort**, and the **prompt** box.
+- **Base** telemetry: state, launcher (REST or LOADED, or NOT KNOWN SAFE when the link is down), how far it is drawn, line out, pull on
+  the line (worked out from the motor current), current, battery, contacts, fault.
+- **Dart** telemetry: link, phase (IDLE, ARMED, FLIGHT, LANDED, ANCHORING, ANCHORED, RELEASING, FAULT), battery, warnings.
+- **Mission**: current step, history, **Preflight**, **Start mission**, **Abort**, and the **prompt** card.
   The mission stops and asks you before each big move. The confirmations, in order: **Base may move**, **Rover in
   place**, **Cock**, **Fire** then **FIRE NOW** (two presses), and the landing verdict (**Anchor** or **Retrieve and
-  reshoot**). After "Base may move" the base is LIVE: the cock, the take-up and reel turns happen between prompts.
-- **Recover dart**: if a mission is aborted while the dart is still out, or the launcher was left drawn, the Mission
-  panel shows a **Recover dart** button. It releases the dart if needed, offers a shot into a clear area for a drawn
-  launcher (the only way to empty it: there is no de-cock), and reels the dart home into the carriage. Keep clear of
-  the line.
-- **LAUNCHER LOADED** (red banner at the top): the spring is drawn. Hands off the rail. The base cannot de-cock: the
-  only way to empty it is a shot into a clear area at least 6 m long with the tether tied to the dart (Recover dart
-  offers it).
-- **Target**: range and bearing of the clicked or auto found target. The rail is fixed at 34 degrees, so the shot
-  always lands about the physics range (about 4.3 m, `base/out/d51/physics`): the page tells you how far to turn and
-  drive the rover so the target sits there. A typed range is measured from the ground point under the rail pivot
-  (D29), not from the camera or the rover nose; tapped targets get the camera offset added automatically.
-- **Results**: after a flight, the landing zone verdict (GO, NO_GO or UNSURE with reasons), the landing image, the
-  aerial map built from the dart video, and the flight analysis.
-- **Manual**: **Cock**, **Retrieve**, **Clear fault**, **Recover dart**, record on or off; hold-to-run wiper jogs
-  (back = reel in, stops itself at 10 N; forward = draw, refused once cocked and stopped short of the cock stop); the
-  dart keys (1 ! pods, 2 @ righting leg, 3 # drills).
-- **Settings**: the tow limit at the dart (1 to 50 N) and the drag column for the vision priors.
-- **STOP** and **ESTOP** (both: the wiper off now). Always visible at the top. Keyboard: **Esc** is STOP from anywhere
+  reshoot**). After "Base may move" the base is LIVE: it also moves between prompts.
+- **LAUNCHER LOADED** (red banner at the top): the launcher is drawn or being drawn. Hands off the rail. It cannot be let down
+  again: only a shot into a clear area, line tied to the dart, empties it.
+- **Recover dart**: when a mission was aborted while the dart is still out or the launcher was left drawn. It releases the dart if
+  needed, offers the shot into a clear area for a drawn launcher, and reels the dart home. Keep clear of the line.
+- **Target and settings**: distance and direction of the target. The rail is fixed at 34 degrees, so the dart always lands at about the
+  same distance (computed: 6.0 m with three springs, 4.4 m with two, 2.0 m with one; the base tells the page how many are set). The page
+  tells you how far to turn and drive the rover so that the target sits there. A typed distance is measured from the ground under the
+  front of the rail; a tapped target gets the camera offset by itself. After the first shots measure the real landing distance with
+  a tape and enter it under **Landing distance m, measured**: from then on that number counts.
+- **Tow limit** at the dart (1 to 50 N).
+- **Wind the line in gently while the dart drills in** (on by default): while the dart reports that it is drilling, the base takes in the
+  loose line and then a centimetre at a time, so that the drills are pressed into the ground a little. Switched off, the dart
+  anchors without it.
+- **Landing zone**, **Mosaic**, **Flight**: the verdict (GO, NO_GO or UNSURE with reasons), the aerial map from the dart video, the
+  flight analysis.
+- **Manual**: **Cock**, **Retrieve**, **Clear fault**, **Recover dart**, record on or off; hold-to-run jogs of the motor
+  (back = wind line in, stops by itself at 10 N; forward = only as far as the first tooth); the dart keys (1 ! pods, 2 @ righting
+  leg, 3 # drills).
+- **STOP** and **ESTOP** (both: motor off now). Always visible at the top. Keyboard: **Esc** is STOP from anywhere
   on the page (Space too, when you are not typing). Holding STOP for 1 s is ESTOP. Know where they are before you
   press anything else.
 
@@ -3072,23 +2931,23 @@ The mission steps, in order (the page highlights the current one; `base/spec/D51
 |---|---|---|
 | PREFLIGHT | links, faults, dart seated, battery, videos, a target set | fix what it lists, then Retry; then confirm "Base may move" |
 | AIM | the rail is fixed at 34 degrees; the page says how far to turn the rover and how far to drive it so the target is at the landing range | turn and place the rover, press Rover in place |
-| COCK | the base draws the spring to the cock stop (about 6 s), then the take-up winds the loose line in (about 6 s more) | confirm Cock |
+| COCK | the base draws the launcher in about 25 small steps and winds the loose line in after each one, about a minute | confirm Cock |
 | ARM | the dart's landing detector is armed (it only records; you decide on anchoring) | |
-| FIRE | two confirmations, then the shot (FIRED, then the launcher RESET) | Fire, then FIRE NOW |
+| FIRE | two confirmations; the base winds the line tight once more, and about 10 seconds later the dart flies | Fire, then FIRE NOW |
 | FLIGHT | waits for the dart to say LANDED (or the dart video to go still) | |
 | LANDING_ZONE | landing report, map, verdict; the base is told how much line is out | Anchor, or Retrieve and reshoot |
-| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills | if it reports warnings, choose Tow anyway or Release and reshoot; if it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
+| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently | if it reports warnings (for example `tail_up`: the drills are not all the way in), choose Tow anyway or Release and reshoot; if it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
 | CHECK | a gentle test pull (15 N) must reach the check tension and hold it | |
-| TOW | reel to the tension limit and hold; with the dart close the base lowers the limit so the line's turn over the lip roller never lifts the carriage (40 N only beyond 1.6 m, 50 N beyond 2.4 m) | drive the rover gently, then Take up slack or Rover free |
-| RELEASE | base stops (the worm holds the line), then the dart unscrews and folds | |
+| TOW | wind in up to the tow limit and hold; with the dart close the base lowers the limit, because the line then pushes the carriage back (40 N only from 2.3 m, 50 N from 4 m; with one spring half of that) | drive the rover gently, then Take up slack or Rover free |
+| RELEASE | base stops (the gearbox holds the line), then the dart unscrews and folds | |
 | RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | |
 | DONE | mission over; the log folder is shown | |
 
 A NO GO verdict comes before the anchor: the dart is not anchored, so it comes straight home by RETRIEVE, and the
 next shot starts at AIM.
 
-If you abort after COCK and before FIRE, the spring stays drawn and the red **LAUNCHER LOADED** banner shows. There is
-no de-cock: press **Recover dart** and fire into a clear area with the tether on, or Start a new mission.
+If you abort after COCK and before FIRE, the launcher stays drawn and the red **LAUNCHER LOADED** banner shows. Press
+**Recover dart** and fire into a clear area with the tether on, or Start a new mission.
 
 Dry mission in sim, step by step:
 
@@ -3117,7 +2976,7 @@ Before the first real launch:
 - [ ] Steps 3 to 8 all worked. `python3 -m pytest` passes on the Jetson.
 - [ ] Clear area: nobody in front of the launcher or anywhere along the flight path or the line. Check behind the
       target too. Everyone knows the shout for stop.
-- [ ] Line tied to the dart tail and running from the reel eye through the carriage, laid so it cannot snag on the
+- [ ] Line tied to the dart tail and running straight from the drum through the hole in the carriage, laid so it cannot snag on the
       rover, feet or wires.
 - [ ] Tow limit set, and you know what it is. The rule: the dart's hand-pull holding force (TEST_PLAN) minus 10 N;
       firmware cap 50 N at the dart, and lower with the dart close (the base caps it by the line out). Set it in two
@@ -3128,20 +2987,19 @@ Before the first real launch:
       1. ESTOP or the page's STOP button.
       2. Pull lead #2's XT60 (motor off, the Jetson stays up).
       3. The main battery.
-      Cutting power FREEZES a drawn spring and a taut line (the worm and the backstop hold them); it does not release
-      them. Treat a cocked launcher and a loaded line as live. A drawn launcher is emptied only by a shot.
+      Cutting power FREEZES a drawn launcher and a taut line; it does not release them. Treat both as live. A drawn launcher is emptied only by a shot.
 - [ ] The base is live from the "Base may move" confirmation until DONE.
 - [ ] Battery charged (3S full is 12.6 V), 20 A fuse fitted. Battery unplugged while you check any wiring.
 - [ ] Antennas on the VTX and RC832 before power. Dart view clean on the page.
 - [ ] Dart status OK (`python3 -m grappstar dart status`), base ping OK, preflight all green.
 - [ ] Recording on, so you can replay it.
-- [ ] HARD PREREQUISITE before any tow: `free_a` and the tension law calibrated with the luggage scale
-      (firmware/base/CALIBRATION.md (d) free running current and (f) tension) and `limit_n` set. Reason: there is
-      no load cell, the tension limit is estimated from the wiper current. The mission refuses the TOW step until the
-      base says the tension is calibrated (`get tension_cal`).
-- [ ] The take-up checked on the bench (CALIBRATION.md (e)): the line straight at the cock stop.
-- [ ] The landing range is fixed by the rail (about 4.3 m): place the rover, do not expect the launcher to reach a
-      far target.
+- [ ] Number of springs set on the base (`base cmd '{"cmd": "set", "key": "springs", "val": 2}'`): the page shows it with the
+      computed distance.
+- [ ] HARD PREREQUISITE before any tow: the pull calibrated with the luggage scale (firmware/base/CALIBRATION.md section 4). There is no
+      force sensor, the limit is worked out from the motor current. The mission refuses the TOW step until the base says it is
+      calibrated (`get tension_cal`).
+- [ ] The line looked at once in the drawn launcher: straight, no loops.
+- [ ] The landing distance is fixed by the launcher: place the rover for it, do not expect it to reach a far target.
 
 ### 10. Troubleshooting
 
@@ -3151,6 +3009,7 @@ Before the first real launch:
 | Only `/dev/grappstar-base-uart` | cable in the UART/COM port | move it to the port marked USB |
 | `/dev/ttyUSB0` appears then vanishes (CH340) | brltty grabs it | `bash setup/install.sh --remove-brltty` |
 | `Permission denied` on the serial port or camera | not in groups dialout or video yet | `groups` should list both. If not, `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
+| Base motion stops after 2.5 s with `HOST` "host silent" | nobody talks to the base any more: the program was closed or hangs | normal. Use `base console`, `serve` or the single commands, not a script that sends one line and exits |
 | Base ping times out | wrong firmware USB mode, or another program has the port | check the firmware is built with "USB CDC On Boot: Enabled". Stop the service (`sudo systemctl stop grappstar`) or other `serve` before using `base` commands |
 | Camera black, or JPEG errors like "Corrupt JPEG data" | format mismatch with NVIDIA's JPEG library (seen in August) | set the format explicitly: `--fourcc YUYV`, or `--fourcc MJPG` if YUYV does not offer the size. Check sizes with `v4l2-ctl --list-formats-ext` |
 | Camera "busy" or will not open | another program has it (Cheese, a second `serve`, the service, calibrate) | close it. `sudo fuser /dev/video*` shows who holds it |
@@ -3185,8 +3044,7 @@ jetson/
     rover.py             rover side helpers
                          (defaults: mission.MissionConfig, app.AppConfig, cli.py)
     jlog.py              mission logs
-    ballistics.py        aim solution from the ballistics table
-    data/                placeholder ballistics table
+    ballistics.py        where the dart lands: the shot table from base/out/d51/physics
     comms/               base.py (serial), dart.py (HTTP), mock_base.py, mock_dart.py
     video/               camera capture, discovery, frame quality, recording, replay
     learn.py             re-learn the vision numbers on your own footage (section 12)
@@ -3209,7 +3067,7 @@ the missions wrote (`runs/<date-time>/`: `dart_shot0.avi`, its time stamps, `fli
 copy of `runs/`.
 
 1. **Capture delay** (the dart video arrives a little late; the flight log has to be lined up with it). Do 3 or
-   more shots with the rail low (about 10 degrees) so the dart camera sees ground on the rail, then:
+   more shots, then:
 
    ```bash
    python3 -m grappstar learn latency runs/2026*
@@ -3219,7 +3077,7 @@ copy of `runs/`.
    0.072`. Put that in `settings.json`.
 
 2. **Range against the tape** (is the real launcher as strong as the physics table?). For each shot measure with a
-   tape from the ground under the launcher pivot (the main axis) to the mark where the dart first hit the ground.
+   tape from the ground under the front of the rail to the mark where the dart first hit the ground.
    Write one line per shot into a text file `shots.csv`:
 
    ```
@@ -3234,12 +3092,11 @@ copy of `runs/`.
    python3 -m grappstar learn flight shots.csv
    ```
 
-   It compares the tape with the physics table at the pitch you fired at and with the analysis (with and without
-   the flight log), measures how late the video sees the impact, and writes `calib/flight_tuning.json`:
-   `table_scale` (real range / table range: the aim solver and the range estimate both use it, so a launcher that
-   shoots 8 percent short is aimed higher), `VID_T_LATE` and `VID_IMPACT_LATE_TYP` (video timing). Use 5 or more
-   shots at different pitches. If `table_scale` is far from 1 (more than 10 percent), also check the payout brake
-   and the springs, and tell whoever owns the physics model. `--dry` prints without writing.
+   It compares the tape with the physics table and with the analysis (with and without the flight log), measures how late the
+   video sees the impact, and writes `calib/flight_tuning.json`: `table_scale` (real distance / computed distance: the page and the
+   range estimate both use it), `VID_T_LATE` and `VID_IMPACT_LATE_TYP` (video timing). Use 5 or more shots. If `table_scale` is far
+   from 1 (more than 10 percent), check the springs, the rubbing finger on the drum and the `springs` setting. `--dry` prints
+   without writing.
 
 3. **Landing ground types** (the GO / NO GO classifier). First pull the landing pictures out of your runs:
 
@@ -3272,8 +3129,8 @@ The dart lens (section 7b) and the IMU axes (section 6) are measured once on the
 ### 13. How well the dart vision works (synthetic tests)
 
 The dart vision was tuned and checked on synthetic flights made to look like the real ones
-(`grappstar/sim/flight_video.py`, profile `caddx`): the real launcher (about 6.9 m/s from the base physics table,
-2.6 to 4.8 m, 2 to 3 percent speed scatter), dart-physics' flight and landing (the nose swings 4 to 16 degrees about
+(`grappstar/sim/flight_video.py`, profile `caddx`): the real launcher (8.2 m/s from the base physics table with 3
+percent scatter, rail angles from 8 to 46 degrees, landing 3.4 to 7.1 m out), dart-physics' flight and landing (the nose swings 4 to 16 degrees about
 the flight path, the dart skids 0.1 to 1 m and leans about 42 degrees on a flank on hard ground), the Caddx Ant
 fisheye with an unknown field of view (125 to 150 degrees, analysed with the uncalibrated 135 degree guess), a 4:3
 picture in 720x480, auto exposure lag, motion blur, sensor and radio noise, sparkles, interlacing, colour smear, the
@@ -3283,17 +3140,17 @@ mission calls it; `tests/test_realistic_flight.py` re-checks a smaller set every
 
 | What | 48 flights at 360x240 (seeds 0-47) | 24 flights at 720x480 (seeds 100-123) |
 |---|---|---|
-| Range with the dart's flight log (normal case) | median 1.2 %, 90 % of shots within 3.2 %, worst 4.2 % | median 1.1 %, 90 % within 2.2 %, worst 5.5 % |
-| Range from the video only (log missing, commanded pitch known) | median 4.4 %, 90 % within 18 %, worst 71 % (a missed landing) | median 4.3 %, 90 % within 19 % |
-| Aerial map landing marker against the true impact point | median 0.07 m, 90 % within 0.15 m | median 0.04 m, 90 % within 0.14 m |
-| Landing verdict as expected (GO on hard ground and loose soil, NO GO on sand, rock, water, UNSURE on grass) | 90 % | 88 % |
+| Range with the dart's flight log (normal case) | median 1.2 %, 90 % of shots within 2.1 %, worst 5.2 % | median 1.5 %, 90 % within 3.0 %, worst 10 % |
+| Range from the video only (log missing, rail angle known) | median 5.8 %, 90 % within 21 %, worst 78 % (a missed landing) | median 6.9 %, 90 % within 20 %, worst 76 % |
+| Aerial map landing marker against the true impact point | median 0.06 m, 90 % within 0.26 m | median 0.05 m, 90 % within 0.16 m |
+| Landing verdict as expected (GO on hard ground and loose soil, NO GO on sand, rock, water, UNSURE on grass) | 90 % | 92 % |
 | GO given on sand, rock or water (unsafe) | 0 of 24 | 0 of 12 |
-| GO on hard ground and loose soil | 16 of 16 | 6 of 8 (2 UNSURE) |
+| GO on hard ground and loose soil | 16 of 16 | 7 of 8 (1 UNSURE) |
 
 Other checks: the camera's link check on 4 realistic flights (daylight, overcast, low light, weak link) caught every
 snow, no-signal and torn frame and threw away no clean one (`tests/test_realistic_flight.py`); the dart lens calibration gets the field of view back within 0.1 degree from 24 noisy synthetic board
-pictures (`tests/test_lens.py`); rover camera targeting at 2.8 to 4.75 m is within 4 percent and 1 degree, and the
-aim from it lands within 5 percent by the table (`tests/test_targeting_realistic.py`); a 2 cm deck height error moves a
+pictures (`tests/test_lens.py`); rover camera targeting is within 4 percent at 3 to 4.75 m, 6 percent at 6 to
+6.8 m, and 1 degree (`tests/test_targeting_realistic.py`); a 2 cm deck height error moves a
 4 m target under 6 percent.
 
 What this does NOT prove: the textures, the radio noise, the dart's real attitude in flight and the landing are
@@ -3310,198 +3167,100 @@ every event, and sends what you type: a JSON line, or a word with key=value pair
 `set key=limit_n val=40`), or a bare `stop` / `estop` / `status`; `quit` ends. Only one program may
 hold the serial port: stop the operator page and the grappstar service first (`sudo systemctl stop grappstar`).
 Never move the USB plug with the battery in. On the rover, where CALIBRATION.md says "battery unplugged" only so
-you can touch a contact while reading `sw`, use the motors-safe state: lead #2's XT60 out (wiper dead, ESP32 and
-Jetson still powered).
+you can touch a contact while reading `sw`, pull the fused motor plug instead (lead #2: motor dead, ESP32 and Jetson
+still powered).
 
-Do it after the base is assembled and wired, springs off, before test stage 4. The bench test (section 11.1) comes
-first, on the bench (order of work step 7). The tension calibration with the luggage scale (MEASURE_LIST G9) needs
-the line on the reel; the cock checks need the springs (test stage 5). The values are stored on the ESP32. The D51
-tension law starts from params (k 14.8 N per A at the full drum, offset -1.5 N) until you calibrate it.
+Sections 1 to 3 are done on the bench with the bare motor, right after the bench test (section 11.1). The pull on the line
+(section 4) needs the assembled base with two or three springs and a luggage scale, and it must be done before the first tow. The
+limit of the draw (section 5) and the look at the shot (section 6) go with test stages 5 and 6. The values stay in the ESP32.
+Until the pull is calibrated the base uses a guess from the physics model and the operator page refuses to tow.
 
 
 *From `firmware/base/CALIBRATION.md`:*
 
-## Base station calibration (D51)
+## Base station calibration
 
-Firmware `base-2.0.0`. Do BENCH_TEST.md first. Sections (a) to (c) can be done on the bench. The rest needs the base
-assembled with the line on the spool and a dart (or a dummy dart of the same weight) tied on. Do them in order: (f)
-needs (b) and (d).
+Firmware `base-3.0.0`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
+motor, the rest in the assembled base. In this order, because each one uses the ones before.
 
-- Two ways to send the commands below:
-  - on the bench: the Arduino Serial Monitor (line ending "Newline"), as in README.md;
-  - on the Jetson: stop the service first (`sudo systemctl stop grappstar`), then run
-    `python3 -m grappstar base console`. It keeps one connection, prints telemetry twice a second plus every event,
-    and takes a typed JSON line, `key=value` words (for example `reel duty=0.3 until=stop`) or a bare `stop`; `quit`
-    ends it.
-- Any whole `id` number works.
-- Every value you `set` or learn with `cal` is **saved in flash automatically** (once everything has stopped) and is
-  kept over a power cycle and over a new upload. Read a value back with `get`, for example
-  `{"id":1,"cmd":"get","key":"amps_per_volt"}`. Coming from the D50 firmware: nothing carries over, every value starts
-  at its default.
-- In the first 60 ms after a start-up commands are refused with `BOOTING`: just send again.
-- If something faults, read the `FAULT` line (`code` and `why`), fix the cause, then send `{"id":1,"cmd":"clear"}`.
-- `stop` is always there: `{"id":1,"cmd":"stop"}`. Keep it pasted in the box, ready to send.
-- **Battery unplugged** before you move any wire, plug, contact or the meter leads. Never pull a plug while the
-  battery is in. The one exception: lead #2's XT60 is the physical motor kill switch and may be pulled at any time
-  (**motors-safe state**: the motor is dead, the ESP32 and the Jetson stay up).
-- **D51 has no de-cock.** Once `cock` has drawn the carriage, only a shot empties the launcher. Every step below that
-  cocks says so and ends with a shot into a clear area, tether on.
+- Commands go into the Arduino Serial Monitor (line ending "Newline"), or on the Jetson into `python3 -m grappstar base console`
+  (after `sudo systemctl stop grappstar`).
+- Whatever you `set` or `cal` here stays in the board, also after a new upload (`set line_m` too, until the next shot). Read a value
+  with `{"id":1,"cmd":"get","key":"free_a"}`. `{"id":1,"cmd":"cal","what":"factory"}` puts all of it back.
+- After a `FAULT`: read `why`, fix the cause, `{"id":1,"cmd":"clear"}`.
+- Battery unplugged before you move any wire, plug or the meter leads.
 
-Nothing here has been tried on the real base yet. Expect to adjust.
+### 1. Current zero
 
-### New build
+Battery in, motor standing still for a second: `{"id":1,"cmd":"cal","what":"current"}`. `amps` reads 0. `OUT_OF_RANGE` means more than
+5 A at rest: the wiring at pin 1 is wrong (WIRING.md section 4).
 
-A new build boots `REST` when `SW_HOME` is closed (the carriage on its front stop): there is nothing to declare. If
-`SW_HOME` reads open at boot the firmware treats the launcher as drawn (`COCKED`, count unknown). Look at the carriage:
-if it really is home, the contact is not touching: fix it (motors-safe), restart. If a contact is known broken and you
-have SEEN the carriage on its stop, `{"id":1,"cmd":"cal","what":"rest","force":true}` declares it at rest. A wrong
-`force` on a drawn spring makes the next `cock` drive a drawn launcher into its release: never guess.
+### 2. Current scale (multimeter with a 10 A socket)
 
-### (a) Wiper direction
+The driver board's current output differs a lot from board to board, so compare it once with the meter. Only with the bare motor or a
+loose line, never against a stop: a stalled motor would blow the meter's fuse.
 
-FORWARD (`dir` 1) must turn the big gear the cocking way, through one-way clutch #1. BACKWARD (`dir` -1) must turn
-the spincast rotor the winding way while the backstop holds the big gear.
+1. Battery unplugged. Meter on 10 A DC, red lead in the 10 A socket, in the MOTOR wire: M+ screw, meter, red motor wire.
+2. Battery in. `{"id":2,"cmd":"jog","dir":-1,"ms":1500}`, and read the meter and `amps` at the same moment (film both). The bare motor
+   stops after 100 degrees (BENCH_TEST.md step 7): touch the pin 40 wire to GND, `clear`, again.
+3. New value = old value x meter / shown. Example: meter 1.8 A, shown 1.5 A, old value 12.5: 15.0.
+   `{"id":3,"cmd":"set","key":"amps_per_volt","val":15.0}`
+4. Once more: both agree within 0.1 A. Battery unplugged, meter out, motor wire back on its screw.
 
-1. Motors on, launcher at rest, the dart seated (or the bench jumpers on), the line slack.
-2. `{"id":1,"cmd":"jog","dir":-1,"ms":500}`: the rotor turns and winds a little line. The big gear does not move.
-3. `{"id":2,"cmd":"jog","dir":1,"ms":300}`: the big gear turns a little toward the first tooth (the carriage does not
-   move yet: the first tooth takes the rack at 9 deg).
+### 3. Motor numbers for the design
 
-If it is the other way round (a forward jog winds line): battery unplugged, swap M+ and M- at the BTS7960. Never
-change the firmware for it.
+The three weights and the turns in 30 seconds from the motor test (`base/stages/2_motor`) go into `base/spec/params.py`. Send them; after
+they are in, `python3 firmware/base/tools/gen_params.py` and a new upload. The firmware then knows the real speed, strength and
+current limits, and the warning "motor not measured" is gone.
 
-### (b) Wiper current
+### 4. The pull on the line (before the first tow)
 
-#### Current zero
-
-1. Motors on, wiper stopped (`"amps"` should be near 0 anyway).
-2. Send `{"id":1,"cmd":"cal","what":"current"}`. `amps` now reads 0.0 when stopped. `OUT_OF_RANGE` means the zero
-   would be over 5 A: something is wrong with the IS wiring (WIRING.md section 4).
-
-#### Current scale (multimeter with a 10 A range, low duty only)
-
-Fit the 1 uF capacitor from GPIO1 to GND first (WIRING.md section 2). If WIRING.md section 4 found an onboard IS
-resistor, set the computed `amps_per_volt` first.
-
-The meter's 10 A range cannot take a start surge or a stall, so this is done at low duty with nothing loading the
-shaft: a slack reel in at 30 percent (the dart unhooked or plenty of slack line).
-
-1. Battery unplugged. Put the meter in series with the motor + wire (BTS7960 M+ to the meter 10 A jack, meter COM to
-   the motor red wire). In the MOTOR wire, not the battery wire. Meter on the 10 A DC range.
-2. Battery in, motors on. `{"id":2,"cmd":"reel","duty":0.3,"until":"stop"}`.
-3. Read the meter once it is steady, and `amps` in telemetry at the same moment. `{"id":3,"cmd":"stop"}`.
-4. `new value = old value x meter amps / shown amps`. The old value is 12.5 unless you changed it. Example: meter
-   1.8 A, shown 1.5 A: 12.5 x 1.8 / 1.5 = 15.0. Send `{"id":4,"cmd":"set","key":"amps_per_volt","val":15.0}`.
-5. Reel again and check they now agree. Then battery unplugged, take the meter out, reconnect the motor wire directly.
-6. From now on every higher current comes from `amps` in telemetry, never from the meter.
-
-### (c) Coast after a stop
-
-The index cam cannot tell the direction: the firmware counts every edge in the direction it drives, and an edge after
-a stop counts in the last direction. So the shaft must be still before the drive reverses (the firmware waits 300 ms)
-and a coast must be short (the count allows 120 ms). The worm should stop the shaft almost at once; check it.
-
-1. Motors on, the line slack. Film the wiper shaft with a phone in slow motion (a paint mark on the coupler helps).
-2. `{"id":1,"cmd":"jog","dir":-1,"ms":1000}` and let it end by itself.
-3. In the video, count the frames from the moment the motor note stops to the moment the mark stops.
-
-Pass: under 50 ms (the PC tests also pass with 40 ms of coast). Over 100 ms: report it before going on (the count could
-miss a direction change).
-
-### (d) Free running current
-
-1. Motors on, the line slack (the dart unhooked or lying loose, nothing pulling).
-2. `{"id":1,"cmd":"reel","duty":1.0,"until":"stop"}`. Wait 2 s.
-3. `{"id":2,"cmd":"cal","what":"free"}` while it runs (`NOT_RUNNING` if sent in the first 0.8 s or after a stop).
-4. `{"id":3,"cmd":"stop"}`. `{"id":4,"cmd":"get","key":"free_a"}`: expect about 1.5 A.
-
-### (e) The take-up
-
-The draw takes the dart back with the carriage, so about 0.24 m of line lies loose at the cock stop. The take-up winds
-it in: it stops when `takeup_m` (0.26 m) is wound, or earlier when the tension estimate reaches `takeup_n` (3 N).
-
-**This step cocks the launcher. It ends with a shot.**
-
-1. Motors on, the rover pointed at a clear area at least 6 m long, the tether tied to a dart (or a dummy dart of the
-   same weight), everyone behind the launcher. Launcher at rest, dart seated (`S` in `sw`).
-2. `{"id":1,"cmd":"cock"}`. Wait for `COCKED` (about 6 s, `"seated":true`), then `READY` (about 6 s more).
-3. Read `READY`: `by` (`length` or `tension`) and `wound_m`. Look at the line between the reel eye and the dart
-   tail: it should be straight, not loose, and the dart should not be pulled against the pusher.
-4. If the line is still loose, raise `takeup_m` by the loose length (for example
-   `{"id":2,"cmd":"set","key":"takeup_m","val":0.30}`); if the dart is pulled hard into the carriage, lower it. The
-   setting applies from the next cock.
-5. Empty the launcher: `{"id":3,"cmd":"arm"}`, then within 3 s `{"id":4,"cmd":"fire","token":<the token>}`. `FIRED`,
-   then `RESET`. Retrieve the dart (`{"id":5,"cmd":"retrieve"}`) after it lands.
-
-### (f) Tension (must be done before the first tow)
-
-**Do not tow before this is done.** D51 has no load cell: the firmware stops a tow on its tension ESTIMATE from the
-motor current. The Jetson refuses a tow while `tension_cal` is false (`{"id":1,"cmd":"get","key":"tension_cal"}` or
-`status`). Setting `k_n_per_a` or `tension_offset_n` sets it to true (saved in flash).
-`{"id":1,"cmd":"cal","what":"factory"}` puts every bench value back to its default and clears it again.
-
-The estimate (D51.md section 8):
+There is no force sensor. The base works out the pull from the motor current:
 
 ```
-T_dart = k_n_per_a x (25.5 / r_pack) x (amps - free_a) + tension_offset_n
+pull at the dart = k_n_per_a x (29 / radius of the line on the drum in mm) x (amps - free_a) + tension_offset_n
 ```
 
-`r_pack` is the spool pack radius from the line on the spool (18 mm empty, 25.5 mm full with 20 m). So the line out
-must be known (`line_m`) while you calibrate: with `line_m` unknown the firmware assumes the empty spool (it reads high
-on purpose). Defaults come from params (`tension.k_n_per_a` and `tension.offset_n`, physics D51g): 11.7 and -1.5 in
-`1.6.0-D51`; `{"id":1,"cmd":"get","key":"k_n_per_a"}` shows the value in your build.
+The operator page refuses a tow until this is calibrated. You need a luggage scale, a solid post (a tree, a fence post) about 5 m in front
+of the launcher, two or three springs fitted, launcher empty with the carriage at the front.
 
-You need a luggage scale, a solid post about 3 m in front of the launcher, and (b) and (d) done (do not change
-`free_a` afterwards). Keep the post at least 2.7 m of line away: closer, the close-tow cap (PROTOCOL.md section 2)
-lowers the pulls below the numbers you ask for.
+1. **Free current.** Line loose on the ground, nothing pulling: `{"id":1,"cmd":"reel","duty":1.0}`, count to two,
+   `{"id":2,"cmd":"cal","what":"free"}`, `{"id":3,"cmd":"stop"}`. `get free_a` shows about 1.5.
+2. Free the drum (`set require_seated false`, `{"id":4,"cmd":"jog","dir":1,"ms":800}`), pull about 5 m of line out, tie the end to the scale and
+   the scale to the post. A little slack is fine. Measure from the front of the launcher to the scale, for example 4.8 m:
+   `{"id":5,"cmd":"set","key":"line_m","val":4.8}`.
+3. Stand beside the line, never in line with it. `{"id":6,"cmd":"tow","max_n":10}`. Wait for `LIMIT`. Write down its `tension_n` (E1) and the
+   scale, in newtons (S1: kilograms x 9.81). The gearbox holds the line, so there is time.
+4. From there `{"id":7,"cmd":"tow","max_n":25}`: E2 and S2 (25 N is about 2.5 kg).
+5. Work it out:
+   - a = (S2 - S1) / (E2 - E1), b = S1 - a x E1
+   - new `k_n_per_a` = a x old, new `tension_offset_n` = a x old + b
 
-1. Motors-safe state. Launcher at rest. Pull out about 3 m of line by hand from the carriage (the dart out of the
-   carriage) and tie the line end to the luggage scale; hook the scale to the post. Measure the line out from the
-   carriage to the scale (for example 3.1 m).
-2. Motors on. Tell the base the line out: `{"id":2,"cmd":"set","key":"line_m","val":3.1}`.
-3. Stand to the side of the line, never in line with it. First pull:
+   Example: E1 10.2, S1 8.6, E2 25.3, S2 23.9: a = 1.013, b = -1.73. Old 17.0 and -1.5 become 17.2 and -3.25.
+6. `stop`, then `{"id":8,"cmd":"set","key":"k_n_per_a","val":17.2}` and `{"id":9,"cmd":"set","key":"tension_offset_n","val":-3.25}`.
+7. Check: free the drum as in step 2 (hold the line: it lets go with a jerk), then `{"id":10,"cmd":"tow","max_n":20}`. The scale
+   should show 18 to 22 N (1.8 to 2.2 kg). More than 3 N off: do steps 3 to 6 again.
+8. `stop`, free the drum, untie the scale.
 
-   ```
-   {"id":3,"cmd":"tow","max_n":10}
-   ```
+### 5. Current limit of the draw
 
-   Wait for `LIMIT` (`"holding":true`). Write down its `tension_n` (the estimate E1) and the scale reading S1 (the worm
-   holds the line, so the scale stays put).
-4. Second pull, from the hold: `{"id":4,"cmd":"tow","max_n":25}`. `LIMIT` again: E2 and S2.
-5. Fit:
-   - a = (S2 - S1) / (E2 - E1)
-   - b = S1 - a x E1
-   - new `k_n_per_a` = a x old `k_n_per_a`
-   - new `tension_offset_n` = a x old `tension_offset_n` + b
+After the first good draw with ALL the springs you will use: `{"id":1,"cmd":"status"}` shows `peak_a`, the highest current of that draw. Set
+the limit to 1.35 times that number, but not under 4 and not over 8: `{"id":2,"cmd":"set","key":"cock_trip_a","val":7}`. So a jam stops the
+motor early. With one spring more, put it back to 8 first.
 
-   Example: E1 10.2 with S1 8.6 N, E2 25.3 with S2 23.9 N: a = 15.3 / 15.1 = 1.013, b = 8.6 - 10.33 = -1.73.
-   With the old k 11.7: k = 1.013 x 11.7 = 11.85, offset = 1.013 x -1.5 - 1.73 = -3.2.
-6. Set them: `{"id":5,"cmd":"set","key":"k_n_per_a","val":11.85}` and
-   `{"id":6,"cmd":"set","key":"tension_offset_n","val":-3.2}` (your numbers). `stop` first if a tow holds (`BUSY`).
-7. Check: `{"id":7,"cmd":"stop"}`, unhook the scale from the post by hand, slowly (25 N is about 2.5 kg: hold it
-   firmly), hook it again with the line slack, then `{"id":8,"cmd":"tow","max_n":20}`: the scale should read 20 N
-   plus or minus 2 N at `LIMIT`. Over 3 N off: repeat the pulls.
-8. `stop`, release the scale as in step 7, untie the line. `retrieve` (or reel in by hand-guided jogs) to bring the
-   line home; `SEATED` sets `line_m` to 0.
+### 6. The draw and the shot
 
-Keep every load under 40 N during calibration. A `FAULT` `OVERCURRENT` during a pull means the load went too high or
-the line jammed: `clear` and use lower loads. The tension constants cannot be set while the motor runs or a tow holds
-(`BUSY`).
+- `COCKED` shows `cock_deg` about 411. Look at the carriage: drawn back about 23 cm, the rack still well in the big gear's teeth. The real
+  position may be up to 70 degrees less than the count, never more. If it looks too close to letting go, lower the stop:
+  `{"id":1,"cmd":"set","key":"cock_stop_deg","val":395}`.
+- `READY` should say `"taut":true` when a dart is tied on. False: the line was still loose, look at it, then `cock` once more.
+- `FIRED` shows `cock_deg` between about 430 and 500. Write down a few.
 
-### (g) Cock and release check
+### A contact that says the wrong thing
 
-**This step cocks the launcher. It ends with a shot.**
-
-1. As (e) step 1: clear area, tether on, everyone behind.
-2. `{"id":1,"cmd":"cock"}`. At `COCKED`: `cock_deg` about 395. Look at the carriage: drawn back about 0.22 m, the
-   rack still in the big gear (not at the relieved last tooth). `H` is gone from `sw`.
-3. `arm`, `fire`. Read `FIRED`: `cock_deg` is where the firmware saw the release, nominally 432.7. The count only errs
-   ahead, so expect 432 to 470. Report anything outside 425 to 470 with the numbers (the firmware itself faults
-   `BAD_STATE` "release at the wrong angle" only when it is more than 90 deg off).
-4. After `RESET`, `H` is back in `sw` and `phase` is `REST`.
-5. If the carriage at the cock stop is closer to the release than you like, lower the stop:
-   `{"id":2,"cmd":"set","key":"cock_stop_deg","val":385}` (300 to 402.7: it always stays at least 30 deg short of the
-   release, so the pickup pin is pulled in before the shot).
+`SW_HOME` open at the start means "drawn", whatever you see. Look at the carriage. Is it really at the front? Then the contact does not
+touch: battery unplugged, clean or bend it, start again. `{"id":1,"cmd":"cal","what":"rest","force":true}` declares the launcher empty by your
+own eyes. **Never guess here:** done on a drawn launcher, the next `cock` can fire it.
 
 
 # 11. Bench tests
@@ -3519,140 +3278,113 @@ Never move the USB plug with the battery in.
 
 *From `firmware/base/BENCH_TEST.md`:*
 
-### Base station bench test (D51)
+### Base station bench test
 
-No-load checks BEFORE the wiper motor goes into the base, with firmware `base-2.0.0`. Nothing here has run on real
-hardware yet, so this is the first time the firmware meets the parts. Go one step at a time.
+Firmware `base-3.0.0`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
+checks). This page is in two parts: **Part 1** the electronics with the bare motor, before the launcher is built; **Part 2** the
+assembled base, from rubber bands to three springs. The geometry and the safety distances for Part 2 are in
+`docs/build/TEST_PLAN.md`.
 
-Each step says what to type, what you should see, and what to do if not. Keep `{"id":9,"cmd":"stop"}` ready to paste.
+**Rules for all of it**
 
-Two ways to send the commands:
+- Battery unplugged whenever a wire or plug moves. The one exception is the 20 A fuse plug in the motor's battery wire: it is
+  the emergency switch, pull it at any time.
+- The motor does not stop for a finger. Nothing near a turning shaft, no hand on it, sleeves and hair tied back.
+- Keep `{"id":9,"cmd":"stop"}` ready to paste.
 
-- On the bench: the Arduino Serial Monitor (line ending "Newline"), as in README.md "First contact".
-- On the Jetson: stop the service first (`sudo systemctl stop grappstar`), then run
-  `python3 -m grappstar base console`. It keeps one connection, prints telemetry twice a second plus every event, and
-  takes a typed JSON line, `key=value` words (for example `jog dir=-1 ms=500`) or a bare `stop`; `quit` ends it.
+Commands go into the Arduino Serial Monitor (line ending "Newline"), one line each. On the Jetson: `sudo systemctl stop grappstar`,
+then `python3 -m grappstar base console`, where `jog dir=-1 ms=500` or a bare `stop` is enough.
 
-Two rules for the whole test:
+#### Part 1: electronics and bare motor
 
-- **Battery unplugged** before you touch any wire, jumper or plug. The one exception: lead #2's XT60 is the physical
-  motor kill switch and may be pulled at any time.
-- Never hold a turning shaft, and never put a hand near a spinning shaft.
+Set-up, battery unplugged: the motor on its board as in stage 2 of the base build (`base/stages/2_motor`, without the arm) or
+clamped to the bench. Three wires with a bare end stand in for the contacts: pin **21 to GND** and pin **41 to GND** joined all the
+time (carriage at the front, dart in place), a wire on pin **40** loose, to touch to GND by hand.
 
-#### Set-up
+| Step | Do | You should see | If not |
+|---|---|---|---|
+| 1 | USB in, battery still out | telemetry with `"state":"IDLE"`, `"phase":"REST"`, `"sw":{"H":1,"S":1}`, `vbat` about 0, `amps` about 0 | `amps` of several A: the two resistors at pin 1 are missing or loose (WIRING.md section 4) |
+| 2 | `{"id":1,"cmd":"jog","dir":-1,"ms":500}` | refused: `"err":"NO_POWER"` | answered `ok`: the battery divider at pin 2 is wrong |
+| 3 | hands off, battery in, last | nothing moves; `vbat` within 0.3 V of the meter at the battery plug | moves, smells, gets hot: battery out at once |
+| 4 | `{"id":2,"cmd":"cal","what":"current"}` | `ok`, and `amps` 0 | `OUT_OF_RANGE`: over 5 A at rest, wiring of pin 1 |
+| 5 | the jog of step 2 again | the shaft turns for half a second; `wiper_deg` goes DOWN by about 30; `amps` about 1.5 to 3 while it turns. Note which way it turned | no movement: meter between M+ and M- during a jog. Fault `CURRENT_SENSOR`: motor wire open, or the wire to pin 1 |
+| 6 | the same with `"dir":1` | the shaft turns the other way, a little less far; `wiper_deg` goes UP | |
+| 7 | step 5 three or four times more | the base stops with `FAULT`, `ANGLE_SENSOR`, "SW_INDEX edge overdue". **That is right:** it has turned 100 degrees and no bump has pressed the contact on pin 40 | it never stops: battery out, report it |
+| 8 | touch the pin 40 wire to GND once, then `{"id":3,"cmd":"clear"}`, then step 5 | it runs again (every touch is good for another 100 degrees) | `I` must show in `sw` while you touch |
+| 9 | `{"id":4,"cmd":"jog","dir":-1,"ms":1500}` and at once `{"id":9,"cmd":"stop"}` | stops at once, `ABORTED`, `"why":"stop"` | battery out, report it |
+| 10 | the long jog again, and while it runs press the RST button on the board | the motor stops at once, stays off, and the board starts again with a `BOOT` line | the two 10 k resistors at R_EN and L_EN are missing: battery out |
+| 11 | battery out. Take one motor wire off its screw. Battery in, long jog | `FAULT` `CURRENT_SENSOR`, "motor on but no current" within half a second | battery out, report it |
+| 12 | battery out, motor wire back on | | |
 
-1. Battery unplugged. Clamp the wiper motor firmly in a vice or to the bench.
-2. Battery unplugged. Fit the printed outer coupler with the index cam on the wiper shaft, and the `SW_INDEX` contact
-   on its follower next to it (the same parts as in the base). D51 has no angle sensor: the cam is how the firmware
-   counts the shaft, and any motion longer than one cam gap stops with `FAULT` `ANGLE_SENSOR` if the contact never
-   changes. Nothing else on the shaft. A strip of tape on the coupler as a flag.
-3. Battery unplugged. `SW_HOME` and `SW_SEATED` loose on their wires. Put two jumper wires on:
-   - GPIO21 (`SW_HOME`) to GND: the carriage at home. Without it the base boots treating the launcher as drawn.
-   - GPIO41 (`SW_SEATED`) to GND: a seated dart (forward jogs at rest need it, like `cock`).
-4. Battery unplugged. Wired as in WIRING.md, and the Part B multimeter checks done. The 1 uF capacitor from GPIO1 to
-   GND fitted.
+After every fault: `clear`. Write down: the `amps` of step 5, which way `dir` -1 turned, and how warm the driver board got.
 
-#### Step 1: USB only
+#### Part 2: the assembled base
 
-Battery unplugged. Plug USB into the port labelled USB. Open the Serial Monitor.
+Do them in this order. Before every `cock`: line tied to the dart (or no dart at all, in B and the first draws of C), safety glasses on, the
+area in front clear, nobody within 2 m beside the launcher. **From the moment you send `cock` the launcher counts as loaded, and only a
+shot empties it.**
 
-- Type: `{"id":1,"cmd":"ping"}`
-- You should see: `{"id":1,"ok":true,"fw":"base-2.0.0","t":...}`, and telemetry with `"state":"IDLE"`,
-  `"phase":"REST"`, `"sw":{"H":1,"S":1}` (plus `"I":1` if the follower sits on a land) and `vbat` about 0.
-- If not: no output at all means wrong port or "USB CDC On Boot: Enabled" not set (README.md). Telemetry but no reply
-  means the line ending is not "Newline". `BAD_JSON` means a typo (straight quotes only). `BOOTING` means you sent it
-  in the first 60 ms after a start-up: send again.
-- Type: `{"id":2,"cmd":"status"}`. You should see `"phase":"REST"`, `"seated":true`, `"edges":0`.
+##### A. No springs, no line
 
-#### Step 2: contacts, one at a time
+| Step | Do | You should see | If not |
+|---|---|---|---|
+| 1 | Press each green lever by hand (battery out, USB in) | right lever on the rail: `H`; left lever: `S`; lever on the gear stand: `I`. With the carriage at the front `H` is on by itself | bend or clean the contact; the screws must part again by themselves |
+| 2 | Turn the hand crank (left end) counter-clockwise by one tooth or two and look at `I` | it comes and goes with the bumps of the main gear, 6 times per turn | the lever does not reach the bumps |
+| 3 | Turn on until the carriage is let go once and sits at the front again (`H` on). Pull the USB cable and plug it in again | `"phase":"REST"` | `COCKED`: `H` is not closed |
+| 4 | battery in, `{"id":1,"cmd":"set","key":"require_seated","val":false}`, then `{"id":2,"cmd":"jog","dir":1,"ms":500}` | the hand crank end turns **counter-clockwise** (seen from the left). That is FORWARD | it turns clockwise: battery out, swap the two motor wires at M+ and M- |
+| 5 | `{"id":3,"cmd":"jog","dir":-1,"ms":1000}` | after about a tenth of a turn the drum turns and would wind line; the big gear stands still | the big gear turns back: its one-way bearing sits the wrong way round |
 
-Motors-safe (battery unplugged is fine on the bench, USB stays in).
+##### B. Rubber bands instead of springs, no dart, no line
 
-1. Take the GPIO21 jumper off: `H` disappears from `sw`. Put it back: `H` returns.
-2. The same with GPIO41: `S` goes and comes back.
-3. Turn the coupler slowly by hand, one full turn: `I` must appear and disappear 6 times (24 deg on, 36 deg off).
-   Fewer than 6, or flicker while still: adjust the follower or the contact gap.
+Two strong rubber bands from the anchors to the carriage, just enough to pull it to the front by themselves.
 
-Watch for a contact that flickers on its own when touched: printed contacts chatter. A chattering `SW_HOME` faults a
-cock, a chattering `SW_INDEX` faults any long motion.
+1. `{"id":1,"cmd":"set","key":"springs","val":0}`. The base then counts the angle and does not wait to feel a spring. (The setting
+   stays in the board. Forget it and the draw stops with "no spring felt": harmless, `set` it, `clear`, `cock` again.)
+2. `{"id":2,"cmd":"set","key":"require_seated","val":false}` (it goes back to true at every restart).
+3. `{"id":3,"cmd":"cock"}`. About 25 small steps forward and back, 80 seconds; `step` counts. At the end `COCKED` and `READY`
+   (`"taut":false`, there is no line).
+4. `{"id":4,"cmd":"arm"}` gives a `token`. Within 3 seconds: `{"id":5,"cmd":"fire","token":123456}` with your number (type it all but
+   the number beforehand). Up to a minute later the carriage flies to the front: `FIRED`, then `RESET`.
+5. Do it five times. Look at the gear teeth and the rack after each.
+6. Test the stop: `cock`, and in the middle `stop`. It stops; `cock` again carries on to `READY`. Then fire it empty.
+7. Test the power cut: in the middle of a `cock` pull the 20 A fuse plug AND the USB cable. Nothing may move. USB in, fuse in: `BOOT` with
+   `"phase":"COCKED"`, `"cock_known":false`. `cock` (it now only winds line), `cal seated`, `arm`, `fire`: it takes up to a minute
+   and empties the launcher.
 
-#### Step 3: battery in, current zero
+##### C. One spring, then two, then three
 
-1. Hands clear. Plug the battery in. Nothing moves. `vbat` reads the battery (within 0.2 V of a meter at the XT60).
-2. `{"id":3,"cmd":"cal","what":"current"}`. `amps` reads 0.0.
+For each: battery out, launcher empty, fit the spring, battery in, `set springs` 1, then 2, then 3, and `set require_seated false` while no
+dart is used.
 
-#### Step 4: jog the wiper, and its direction
+| Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far (dart on the line) |
+|---|---|---|---|---|
+| 1 | about 60 s, 80 s without a line | about 3.5 | up to 30 s | 2 m |
+| 2 | about 60 s | about 4.5 | about 11 s | 4.4 m |
+| 3 | about 60 s | about 6 | about 11 s | 6 m |
 
-1. Type: `{"id":4,"cmd":"jog","dir":-1,"ms":500}` (BACKWARD, the winding way).
-2. You should see: the shaft turns for half a second, `wiper_deg` in telemetry goes down (negative), `amps` above 0
-   while it runs, and `status` `edges` grows. Note which way it turned, seen from the shaft end (CW or CCW): that is
-   BACKWARD. In the base it must wind line (CALIBRATION.md (a)).
-3. Type: `{"id":5,"cmd":"jog","dir":1,"ms":500}` (FORWARD, the cocking way).
-4. You should see: the shaft turns the other way, `wiper_deg` goes up.
+These numbers come from the simulation with a guessed motor: write your own beside them. Stop and send them if `peak_a` is
+over 7 with three springs, if the motor gets too hot to touch, or if anything creaks. A `FAULT` `OVERCURRENT` "wiper over 8.0 A"
+in a draw means something binds or the springs are stronger than planned: do not raise the limit.
 
-Keep forward jogs short on the bench: with `SW_HOME` jumpered closed, the firmware expects the carriage to leave home
-within about 220 deg of forward travel, and stops with `FAULT` `BAD_STATE` "carriage not drawn (SW_HOME still closed):
-rack not engaged" after that (`clear`). That is correct behaviour.
+After the first draw with a dart and line, look before you `arm`: the line from the drum to the dart must lie straight, not in loops.
+A loop at the shot can catch the dart.
 
-If the shaft does not turn at all: battery unplugged, check RPWM, LPWM, R_EN, L_EN and the motor wires (WIRING.md
-section 4). If it turns but `edges` stays 0: the index cam contact (Step 2).
+##### D. Winding in
 
-#### Step 5: coast after a stop
+| Step | Do | You should see |
+|---|---|---|
+| 1 | after a shot: `{"id":1,"cmd":"set","key":"line_m","val":5}` (your distance along the ground) | `ok` |
+| 2 | `{"id":2,"cmd":"creep","slack_m":0.5}` | the line comes in for a second and a half, then the base stops by itself: `CREEP`, `"why":"host silent"`. That is right: only the Jetson, which asks again all the time, keeps it going |
+| 3 | `{"id":3,"cmd":"retrieve"}`, walk beside the dart and keep it on its belly | it comes in, slows down for the last 1.5 m, slides into the launcher: `SEATED` |
+| 4 | the pull: CALIBRATION.md section 4, before the first tow | |
 
-Do CALIBRATION.md (c) here: film a 1 s backward jog in slow motion and count the coast after the motor stops. Pass:
-under 50 ms. Write the number down.
-
-#### Step 6: fault test, the index cam
-
-1. Battery unplugged. Hold the `SW_INDEX` follower off the cam with a strip of tape (the contact stays open).
-2. Plug the battery in. Type: `{"id":6,"cmd":"jog","dir":-1,"ms":1500}`.
-3. You should see: the shaft turns for about one cam gap (well under a second), then stops with
-   `{"evt":"FAULT",...,"code":"ANGLE_SENSOR","why":"SW_INDEX edge overdue (index cam or contact)"}`.
-4. Battery unplugged, take the tape off, battery in, `{"id":7,"cmd":"clear"}`. The same jog runs the full 1.5 s again.
-5. If the motor ran the full 1.5 s in step 3: battery unplugged, do not go on, report it.
-
-#### Step 7: fault test, stall (optional: skip if unsure)
-
-**Never hold the shaft with your hands or fingers.** A wiper motor is strong enough to hurt you. Only do this with a
-proper stop. Skip it if you do not have one: the PC tests check stall detection.
-
-1. Battery unplugged. Fix a solid arm to the coupler. Clamp a padded block to the bench so the arm hits it after about
-   a quarter turn BACKWARD.
-2. Plug the battery in. Stand clear. Type: `{"id":8,"cmd":"jog","dir":-1,"ms":1500}`.
-3. You should see: the arm hits the block, and within a fraction of a second the motor stops with
-   `FAULT` `OVERCURRENT` "wiper over 3.0 A" (the jog trip), or `STALL` followed by a `{"evt":"STALL",...}` line, or
-   `ANGLE_SENSOR` (no cam edge). Any of them is a correct stop.
-4. `{"id":9,"cmd":"status"}` shows `peak_a`. Write it down. `{"id":10,"cmd":"clear"}`. Battery unplugged before you
-   remove the arm.
-
-#### Step 8: stop and estop
-
-- Type: `{"id":11,"cmd":"jog","dir":-1,"ms":1500}`, then at once `{"id":12,"cmd":"stop"}`.
-- You should see: the motor stops at once. `{"evt":"ABORTED",...,"what":"JOG","why":"stop"}`.
-- Same again with `{"id":13,"cmd":"estop"}`: `ABORTED` with `"why":"estop"`.
-- If the motor keeps running: unplug the battery. Report it.
-
-#### Step 9: brownout (optional)
-
-This needs the battery below 12 V (check `vbat`). It raises the low-battery level for a moment so a normal battery
-looks low.
-
-1. Type: `{"id":14,"cmd":"set","key":"vbat_low","val":12}`
-2. Type: `{"id":15,"cmd":"jog","dir":-1,"ms":1500}`
-3. You should see: after about 0.3 s the motor stops with `FAULT` `BROWNOUT` "battery sagged under load".
-4. **Set it back first** (it is saved in flash): `{"id":16,"cmd":"set","key":"vbat_low","val":9.9}`. Check with
-   `{"id":17,"cmd":"get","key":"vbat_low"}`.
-5. Then `{"id":18,"cmd":"clear"}`. (Clearing before you set it back gives `STILL_PRESENT`.)
-
-#### Done
-
-Battery unplugged. Write down: which way BACKWARD turns (CW or CCW from the shaft end), the coast time, the `peak_a`
-values, anything odd. Then build the base and go on with CALIBRATION.md.
+To pull line out by hand the drum must be free. It is free after a shot. After winding it is locked: `set require_seated false`, then
+`{"id":4,"cmd":"jog","dir":1,"ms":800}` frees it (still stiff: once more with `"ms":300`; not more, or the first tooth takes the carriage).
 
 
 ## 11.2 Dart
 
-The dart bench tests are in section 6 (`firmware/dart/BENCH_TEST.md` and the dart build order, steps 6, 7 and 11).
+The dart bench tests are in section 6 (`firmware/dart/BENCH_TEST.md` and the dart's order of work, steps 6 and 8).
 Foot check: key 4 turns the foot auger clockwise seen from the motor end, looking toward the tip.
 
 # 12. First tests, bench to field
@@ -3749,8 +3481,9 @@ Then set `require_seated` true again (or power-cycle) before stage 6.
 
 ### Stage 6. Dummy dart WITH the tether, first shots
 
-Never fire without the tether. Make the dummy: spare v35 hull halves, nose and tail taped shut with sand or nuts to
-250 g. Thread the line as in the assembly step "Thread the line" and tie it through the two tail holes. Measure the
+Never fire without the tether. Make the dummy: a v37 PLA fit-test dart (plates T and U)
+with the covers taped shut, filled with sand or nuts to 255 g. Thread the line round the post in its tail as in the run
+sheet and tie it. Measure the
 drum drag first (MEASURE_LIST G15).
 
 1. Load the dummy (SW_SEATED closed), `cock` (cock and take-up), fire. Walk out only after the approach checklist
@@ -3791,7 +3524,7 @@ Pass: holds at 35 to 45 N, the carriage stays home, the eye is unmarked. To slac
 
 ### Stage 8. The anchor in soil
 
-The real dart (v35), built and tested to its run sheet. Moist loam.
+The real dart (v37), built and tested to its run sheet. Moist loam.
 
 1. Place the dart on the soil by hand, tether tied, line slack. Send `/auto` from the operator page.
 2. When ANCHORED: standing beside the line, pull by hand with the luggage scale up to 50 N or until it moves (G7).
@@ -3820,64 +3553,65 @@ you enter the measured spring and wiper numbers and re-run the physics, they upd
 
 *From `base/out/d51/physics/RANGE_NOTE.md`:*
 
-D51 range and motor note (physics, base/physics/d51.py), D52 winch drum
+Range, motor and strength note of the base (physics, base/physics/d51.py), state D55
 
-Dart KEDGE v35, 249.6 g. 3 Century C-243 springs, 18.1 J stored. Muzzle 9.17 m/s at 34 deg: the line is taut through the pusher hole (the two-stage fire) and the free drum spins up with the dart.
+Dart KEDGE v37, 254.8 g. Moving parts of the launcher 146 g, drum 41 g (all from the CAD).
 
-Drum spin-up in the 44.9 ms stroke: drum and dog ring 13.9 kg mm2 plus the line on it 4.5 kg mm2, at r 29: 24.2 g on the line. Peak line tension 8.3 N at the start of the stroke (32.7 g), then falling; the drum reaches 3020 rpm and holds 0.92 J (5.1 percent of the springs). What limits it: the drum's and the line's inertia (the flanges r 31.5 are most of it), times the dart's acceleration.
+| Springs | energy (J) | speed (m/s) | range (m) | flight (s) | highest point (m) | same speed by hand formula |
+|---|---|---|---|---|---|---|
+| 3 | 18.09 | 8.16 | 5.95 | 0.97 | 1.46 | 8.06 |
+| 2 | 12.06 | 6.83 | 4.37 | 0.85 | 1.17 | 6.83 |
+| 1 | 6.03 | 4.24 | 1.99 | 0.61 | 0.74 | 4.21 |
 
-Range (m) from the ground point under the rail pivot, level ground, by the drag pad preload:
-pitch | pad 0.5 N | pad 1 N | pad 1.5 N | pad 2 N
-26 | 7.09 | 6.71 | 6.35 | 6.01
-30 | 7.52 | 7.06 | 6.63 | 6.23
-34 | 7.83 | 7.29 | 6.79 | 6.34
-38 | 8.02 | 7.41 | 6.85 | 6.33
-42 | 8.08 | 7.40 | 6.78 | 6.23
-Overrun after landing (m of line the drum throws before the pad stops it): pad 0.5 N: 2.31; pad 1 N: 1.03; pad 1.5 N: 0.57; pad 2 N: 0.35.
+Rail at 34 deg, level ground, measured from under the main shaft. The finger on the drum pushes with 0.5 N, which is 0.42 N of drag on the line. More or less push (three springs, 34 deg):
+0.25 N: 6.38 m, 2.16 m of loose line after landing; 0.5 N: 5.95 m, 1.00 m of loose line after landing; 1 N: 5.19 m, 0.35 m of loose line after landing; 1.5 N: 4.53 m, 0.14 m of loose line after landing.
 
-At the fixed 34 deg with the 1.5 N pad (0.49 N of line drag at the full drum): 6.80 m (flight 1.04 s, apex 1.67 m), line tension in flight at most 0.69 N, the drum up to 3023 rpm, slack in flight at most 0 mm; after landing the drum throws 0.57 m of line in 0.22 s before the pad stops it (it lies loose in front of the rail; a stiffer pad shortens it and the range).
+Cocking 3 springs: 4.6 N m at the main shaft, 2.33 N m at the motor's white wheel (2.75 without grease): 39 percent of the guessed 6 N m, about 5.57 A (trip 8 A). The filament pins break at 10.16 N m at the main shaft (2.21 times).
+Stopping the carriage, 3 springs: 5.47 J into the two TPU bumpers: 27.5 mm and 442 N if the TPU is soft, 19.6 mm and 559 N if hard (40 mm is all there is).
+Cocking 2 springs: 3.07 N m at the main shaft, 1.55 N m at the motor's white wheel (1.83 without grease): 26 percent of the guessed 6 N m, about 4.21 A (trip 8 A). The filament pins break at 10.16 N m at the main shaft (3.32 times).
+Stopping the carriage, 2 springs: 3.81 J into the two TPU bumpers: 23.1 mm and 330 N if the TPU is soft, 16.3 mm and 466 N if hard (40 mm is all there is).
+The dart is pushed with up to 25.4 g (50.2 ms stroke). The line is taut at the shot and pulls the drum round with at most 7.7 N.
 
-No slack at the shot: the fire stops on the plateau (428.5), takes up the 7.8 mm at full draw, then turns through the play to the release, so the line is taut at the pad tension. Without stage 2 the slack would run out at 2.08 m/s and snatch the free drum at about 29 N instead of the 8.3 N taut spin-up.
+Winch: line 6.4 to 9.3 cm/s at free speed. A 50 N tow needs 0.48 N m at the white wheel (2.33 A) with a full drum. The most the drive can pull before the pins break or the motor stops: 153 N (full drum) to 222 N (empty).
+Tension law for the firmware: T_dart = 17.0 x (29 / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).
+A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside 2.0 m and under 50 N inside 3.6 m (two springs).
 
-Cock: 4.49 N m at the cock stop (411 deg), 4.6 N m at full draw: about 6.43 to 6.56 A (trip 8 A). The coupler shear pin slips at 7 N m (1.52 x the full-draw torque).
-Springs: 3 x Century C-243. The dart accelerates at up to 32.7 g (44.9 ms stroke). Carriage stop: 4.31 J of the 5.48 J the stop units take (79 percent).
-Reel: drum 1.875 x wiper, line 0.177 to 0.256 m/s at free speed. A 50 N tow at the dart needs 0.87 N m (2.46 A) with a full drum, 0.6 N m empty. The shear pin slips at 114.0 N (full) to 165.4 N (empty) at the dart.
-Tension law for the firmware: T_dart = 14.8 x (29 / r_pack) x (I - I_free) - 1.5 N.
-
-Strength (PPA-CF allowables 80 MPa in the layers, 30 across, gears 25; the lower of the two cases rules):
-- 50 N tow + 50 percent: drum torque 2.18 N m (line 75 N full drum). Dogs (3 of 6 loaded) 37.6 N each, bending 1.76 MPa, contact 1.67 MPa, SF 17.0. Screw: 186 N axial, flanks 1.08 MPa, SF 27.8. Shaft d18: 3.86 MPa, SF 7.8. Gears (Lewis): 16T 11.9 MPa SF 2.1, 76T 8.1 MPa, 30T 14.0 MPa SF 1.8. Idler pin 3.74 MPa, SF 21.4.
-- shear pin slip: drum torque 3.73 N m (line 129 N full drum). Dogs (3 of 6 loaded) 64.5 N each, bending 3.02 MPa, contact 2.87 MPa, SF 9.9. Screw: 319 N axial, flanks 1.86 MPa, SF 16.1. Shaft d18: 6.63 MPa, SF 4.5. Gears (Lewis): 16T 20.4 MPa SF 1.2, 76T 13.9 MPa, 30T 24.0 MPa SF 1.0. Idler pin 6.42 MPa, SF 12.5.
-- Finger leaves: collar 12.0 MPa, pad 20.7 MPa (PPA-CF in the layers). Sleeve hex lost motion: 3.6 MPa at the pin slip. Frame gear cheek: 4.0 MPa (PLA across layers 15).
-
-Tow push on the carriage over the lip roller at 34 deg (spring preload 29.9 N): dart 0.5 m: 43.5 N at 50 N; dart 1 m: 27.7 N at 50 N; dart 1.5 m: 21.1 N at 50 N; dart 2 m: 17.7 N at 50 N; dart 3 m: 14.4 N at 50 N; dart 4.5 m: 12.4 N at 50 N. Cap the tow by line out: below 40 N inside 0.9 m and 50 N inside 1.2 m.
+Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15, gear teeth 15, once 40):
+- 50 N tow and half as much again: drum torque 2.18 N m (line 75 N, full drum). Dogs 1.76 MPa (factor 17.0), screw 0.97 MPa (30.9), shaft 2.9 MPa (10.3), 16 teeth gear 11.9 MPa (2.1), 30 teeth ring 9.3 MPa (1.6), post of the big gear 2.65 MPa (5.7).
+- the pins break: drum torque 5.42 N m (line 187 N, full drum). Dogs 4.38 MPa (factor 6.8), screw 2.43 MPa (12.3), shaft 7.23 MPa (4.1), 16 teeth gear 29.6 MPa (2.0), 30 teeth ring 23.3 MPa (1.7), post of the big gear 6.61 MPa (2.3).
+- Launch sleeve's hex cup when the pins break: 5.2 MPa. Winch frame: its two screws pull with 133 N each at the tow, 331 N when the pins break (an M3 insert holds about 600 N or more in PLA); its walls 4.4 MPa.
 
 
 # 13. Troubleshooting
 
-First move for any problem: send `stop` (or `estop`, the same in D51); if anything still moves, pull lead #2's XT60
-(section 2, Stopping). Then read the `fault` field in telemetry and `status` (`why`). Fault codes and refusals:
-`firmware/base/PROTOCOL.md` section 6.
+First move for any problem: send `stop` (or `estop`, the same thing). If anything still moves, pull the fused motor plug (lead #2;
+section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All fault texts and refusals:
+`firmware/base/PROTOCOL.md` sections 2 and 6.
 
 ## Base
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| No reply from the base on the Jetson | Charge-only USB cable; cable in the UART port; wrong serial device | Data cable in the port marked USB. On the Jetson, `ls -l /dev/grappstar-base` must show a link to ttyACM0 (jetson/README.md section 4) |
-| ESP32 resets when the wiper starts | Ground or USB power dip | Check the ESP32 GND wire to the BTS7960 GND; short USB cable; report BROWNOUT faults |
-| Wiper does nothing, no fault | R_EN / L_EN not wired, 20 A fuse blown | Battery unplugged, check the fuse and the two enable wires |
-| Wiper turns one way only | RPWM or LPWM loose | Re-seat the Dupont jumper |
-| 20 A fuse blows | Stall into a hard stop, short on the wiper leads | Find the bind by turning by hand; never fit a bigger fuse |
-| Wiper runs but nothing turns, after a jam | The coupler shear pin broke (the torque limiter, about 7 N m, decisions D26 and D51i) | Battery unplugged. Find and clear the jam first. Push the pieces of the old pin out of the coupler with a 3 mm rod, push a spare printed pin in until flush, then jog gently. Never replace it with a metal pin: it protects the printed gears |
-| Fault STALL or OVERCURRENT | Something binds, springs stronger than planned, a bevel set too deep | Battery unplugged, turn the train by hand, find the tight spot (the bevel pair needs a hair of backlash); redo the spring measurement |
-| Fault ANGLE_SENSOR | SW_INDEX does not see the coupler cam (contact gap, loose block) | Battery unplugged, ESP32 on USB only: turn the wiper shaft by hand and watch `I` in `sw` close 6 times per turn; reset the contact gap (MEASURE_LIST G12) |
-| Fault SWITCH_DISAGREE | SW_HOME does not match the count (contact gap, the carriage off its stop) | Look at the carriage. At rest and home: `cal` `rest`. Re-set the SW_HOME gap if it chatters |
-| `cock` refused NOT_SEATED | The dart tail is not on the pusher, or SW_SEATED gap | Seat the dart; check `S` in `sw`; bench only: `set require_seated false` |
-| `fire` refused NOT_READY | The take-up did not finish | Send `cock` again (it only runs what is missing) |
-| `LIMIT` with `why` "carriage pushed off its stop" during a close tow | The line turns over the lip roller and pushes the carriage back (the dart is near and low, decision D51d) | Expected inside about 1.6 m at 40 N: tow with a lower `max_n`, or drive the rover closer first |
-| The line catches or frays at the pusher hole | A rough hole mouth, or a knot near the drum | Smooth the hole mouths with fine paper; no knots between the drum and the dart tail |
-| The drum does not wind when reeling | The collar does not screw in: the finger leaf too loose, or the collar binds on the screw | Turn the shaft backward by hand: the collar must walk 5.5 mm into the drum's teeth. A loose finger: shim its base or reprint it; a stiff collar: ease the thread with fine paper |
-| The drum turns during a cock step, or loose loops at the drum after a shot | The drag pad leaf too light | Shim the finger base 0.2 mm; about 1.5 N at the rim (luggage scale on the line: about 0.5 N to pull line off the free drum) |
-| Base cocked and it must be emptied | D51 cannot de-cock (the backstop) | Fire it, tether tied on, area clear. If it cannot fire, the manual unload in section 2 (battery out, one spring at a time with a hook tool). Never hand-release the carriage |
+| No reply from the base on the Jetson | charge-only USB cable; cable in the socket marked UART; wrong serial device | data cable in the socket marked USB. On the Jetson `ls -l /dev/grappstar-base` must show a link to ttyACM0 (jetson/README.md section 4) |
+| Everything refused with `NO_POWER` | battery out, fuse blown, or the divider at pin 2 | meter at B+ and B-, then `vbat` in telemetry |
+| Everything refused with `CURRENT_SENSOR` | `amps` shows over 2.5 A while the motor stands: the wire or the resistors at pin 1 | WIRING.md section 4, then `cal current` |
+| ESP32 restarts when the motor starts | ground or USB power dip | the GND wire between ESP32 and BTS7960; short USB cable; look for `BROWNOUT` |
+| Motor does nothing, no fault or `CURRENT_SENSOR` "motor on but no current" | R_EN / L_EN not wired, a motor wire off, 20 A fuse blown | battery unplugged, check the fuse, the two enable wires, M+ and M- |
+| Motor turns one way only | RPWM or LPWM loose | push the jumper back on |
+| Motor turns the wrong way (FORWARD winds line) | motor wires swapped | battery unplugged, swap the two wires at M+ and M- |
+| 20 A fuse blows | stall into a hard stop, or a short in the motor wires | find what binds by turning the hand crank; never fit a bigger fuse |
+| Motor runs but nothing turns, after a jam | the filament pins broke: they are the fuse of the machine | battery unplugged. Clear the jam first. Push the pieces out with new filament, 1.75 mm. Never a metal pin |
+| `STALL` or `OVERCURRENT` in a draw | something binds, or springs stronger than planned | battery unplugged, turn the hand crank and feel for the tight spot. Do not raise the limit |
+| "no spring felt" in a draw | `springs` not set for what is fitted (rubber bands 0, one spring 1), a broken pin, a loose wire at pin 1; or a motor that is new to the board (its speed is not known yet) | look, `set springs`, `clear`, `cock`. All in order? `clear` and `cock` again, up to three times |
+| `ANGLE_SENSOR` | the lever on the gear stand does not follow the bumps of the main gear | battery unplugged, USB in: turn the hand crank, `I` must come and go 6 times per turn; bend or clean the contact |
+| `SWITCH_DISAGREE` | `SW_HOME` (right lever) does not agree with the count | look at the carriage. Really at the front: `cal rest`, `clear`. Drawn: repair the contact, `clear` |
+| `cock` refused `NOT_SEATED` | the dart does not press the left lever | push the dart right home, look for `S` in `sw`; on the bench only: `set require_seated false` |
+| `arm` refused `NOT_READY` | the draw was stopped half way | send `cock` again, it carries on |
+| `LIMIT` with "carriage pushed off its stop" in a tow | the dart is close: the line turns over the front of the launcher and pushes the carriage back | tow with a lower `max_n`, or drive the rover closer first |
+| The shot comes only after half a minute | after a power cut or with one spring the base looks for the release step by step | normal |
+| The drum does not wind | the collar does not screw in | turn the winch gear by hand: the collar must walk into the drum's teeth within a seventh of a turn. If not: the rubbing finger on the collar has no grip, or the coarse thread is stiff |
+| Loose loops at the drum after a shot | the drum's rubbing finger has no grip | set it again; the line should pull off the free drum with about the weight of 50 g |
+| The launcher is drawn and must be emptied | there is no way back, only a shot | line tied on, area clear: `cock`, look at the dart, `cal seated`, `arm`, `fire`. If it cannot fire: the manual unload in section 2. Never let the carriage go by hand |
 
 ## Rover and video
 
@@ -3894,8 +3628,9 @@ First move for any problem: send `stop` (or `estop`, the same in D51); if anythi
 |---|---|---|
 | Serial Monitor blank | Wrong port, monitor not at 115200, or the board needs a reset | Check Tools > Port, 115200 baud, press the XIAO reset button once (the sketch will not even compile with USB CDC On Boot disabled) |
 | No KEDGE WiFi | XIAO not powered or crashed | Loop plug in? 5 V at the XIAO? Press reset |
+| Warning `tail_up` after the anchor | the drills are not all the way in, so the tail still stands up | release, choose softer ground, anchor again; no pull on the line |
 | A motor turns the wrong way | Leads reversed | Loop plug out, swap that motor's two thin input wires at its driver (section 6, "Reverse a motor"); only if just one drill is wrong, swap that drill's motor leads |
-| Current trip during anchoring | Stall on a stone, or the trip set too low | Re-measure stall currents (section 14 F3) and update the tuning |
+| Current trip during anchoring | Stall on a stone, or the trip set too low | Re-measure the stall currents (firmware/dart/BENCH_TEST.md) and set them in `kedge_logic.h` |
 | INA219 or BNO085 not found | I2C wiring | `z` key scans; SDA and SCL must not be swapped |
 
 # 14. Measure list
@@ -4020,6 +3755,7 @@ params.py version: `1.5.0`.
 |---|---|---|
 | WIPER | assumed, not measured yet | MEASURE_LIST |
 | SPRING | assumed, not measured yet | MEASURE_LIST |
+| MOTOR | assumed, not measured yet | MEASURE_LIST |
 
 
 # 15. Sources and appendices
@@ -4034,13 +3770,13 @@ shows a placeholder; re-run the script after it lands.
 | `base/pack` | cad-infra (print pack) | yes |
 | `base/out` | cad-infra (assembly pipeline) | yes |
 | `base/spec/D51.md` | coordinator (D51 MVP spec) | yes |
-| `base/out/d51/guide.pdf` | cad (D51 build sheet) | yes |
-| `base/out/d51/pack/PRINT_SHEET.md` | cad (D51 print sheet) | yes |
-| `base/out/d51/BOM.md` | cad (D51 bill of materials) | yes |
+| `base/out/d51/guide.pdf` | cad (D51 build sheet) | NOT YET |
+| `base/out/d51/pack/PRINT_SHEET.md` | cad (D51 print sheet) | NOT YET |
+| `base/out/d51/BOM.md` | cad (D51 bill of materials) | NOT YET |
 | `base/out/d51/physics/d51_physics.json` | physics (D51) | yes |
 | `base/pack/fit_coupon/COUPON.md` | cad-infra (base fit coupon) | yes |
 | `base/pack/coupons/COUPON_TEST.md` | cad-infra (risk coupons) | yes |
-| `kedge/pack_v30/KEDGE_v30_run_sheet.pdf` | dart v30 pack (done) | yes |
+| `kedge/pack_v37/KEDGE_v37_run_sheet.pdf` | dart v37 pack | yes |
 | `firmware/base/WIRING.md` | fw-base | yes |
 | `firmware/base/README.md` | fw-base | yes |
 | `firmware/base/CALIBRATION.md` | fw-base | yes |
@@ -4054,12 +3790,12 @@ shows a placeholder; re-run the script after it lands.
 
 
 Appendix attached after this page (when present): the D51 build sheet `base/out/d51/guide.pdf`. Print separately:
-the dart run sheet (follow section 6 of this guide for the dart pin map).
+the dart run sheet (`kedge/pack_v37/KEDGE_v37_run_sheet.pdf`) and the electronics guide `docs/build/ELECTRONICS_BUILD.pdf`.
 
 Printable one-pagers next to this guide: `docs/build/FIRST_DAY.md`, `Wiring_Cheat_Sheet_Base.pdf`,
 `Wiring_Cheat_Sheet_Dart.pdf`, `Commands_Cheat_Sheet.pdf`, `MEASURE_RESULTS.pdf` (fill-in).
 
-Other documents in the repo: `kedge/pack_v30/KEDGE_v30_engineering_report.pdf` (dart physics and loads),
+Other documents in the repo: `kedge/V37_PROGRESS.md` (dart design, loads and checks),
 `base/spec/D51.md`, `base/spec/BASE_SPEC.md` and `base/spec/DECISIONS.md` (base design and the decisions behind it), `firmware/base/PROTOCOL.md` (base serial protocol), `firmware/dart/API.md`
 (dart HTTP API), `jetson/INTERFACES.md` (Jetson software).
 

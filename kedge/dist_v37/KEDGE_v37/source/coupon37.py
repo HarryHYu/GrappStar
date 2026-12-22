@@ -29,6 +29,8 @@ Rows:
   K  grip   the drill leads' slot in the rail (round 4 review): an upright 2.0 wall with three 2.4 tall stadium slots 0.9 / 1.0 / 1.1
             wide (the dart has 1.0), standing as the rail prints: two real Ø1.1 silicone leads one above the other must pull through
             with a firm pull and stay put when the wire is waved
+  L  motor  the MOTOR GAUGE (round 6): the frame's pocket for the right-angle worm motors as a small open tower: the real motor drops in with
+            its back end down, its shaft sits in the middle of the two round slots, its top is level with the rim
 Also: the NUT GAUGES L and R (the drills: the M3 nut's distance from the gearbox face, 1 / 2 notches; their C slot passes the jam insert;
 L has the auger's hex pocket and the insert's round bore to try the nut and the insert in), the INSERT WRENCH (round 4, review N7: a
 split Ø4.1 bore squeezed round the insert's knurl with pliers, so the knurl is not crushed), two LINE THREADERS (round 4, review N1:
@@ -73,14 +75,14 @@ for k, c in enumerate([0.3, 0.4, 0.5]):                 # A: Ø9 journal (round)
     cuts += [cyly_(9.0 + c, W1 + 2, -1, x=x, z=7.0), tear_y_(6.0 + c, W1 + 2, -1, x=x + 11.0, z=6.0)] + notches(x + 5.5, W1, k + 1, 14.0)
     x += 22.0
 CHF, CROT, CTOP = P.get("LEG_CPL_HF", 2.8), P.get("LEG_CPL_ROT", 0.0), P.get("LEG_CPL_FLAT", 2.28)
-def six_cut(f, y0, y1, rot=CROT):                      # the slabs beyond the leg coupler's six drive flats, along y (round 4)
+def six_cut(f, y0, y1, degs=None):                     # the slabs beyond the leg coupler's six flats (or those at degs), along y
     cut = None
-    for i_ in range(6):
-        sl = Rot(0, -(rot + 60.0 * i_), 0) * bx(f, f + 6, y0, y1, -6, 6)
+    for a_ in ([CROT + 60.0 * i_ for i_ in range(6)] if degs is None else degs):
+        sl = Rot(0, -a_, 0) * bx(f, f + 6, y0, y1, -6, 6)
         cut = sl if cut is None else cut + sl
     return cut
 for k, g in enumerate([0.02, 0.03, 0.05]):              # B (round 4): the leg cheek's SIX-FLAT bore, horizontal, its D flat DOWN (the leg prints
-    hole = Pos(x, 0, 6.0) * (cyly_(6.10, W1 + 2, -1) - six_cut(CHF + g, -2, W1 + 3) - bx(-4, 4, -2, W1 + 3, -4, -(CTOP + g)))   # crown down)
+    hole = Pos(x, 0, 6.0) * (cyly_(6.10, W1 + 2, -1) - six_cut(CHF + g, -2, W1 + 3, P["LEG_DRIVE_DEG"]))   # crown down); round 5: four side flats
     cuts += [hole] + notches(x, W1, k + 1, 14.0)
     x += 10.0
 for k, d in enumerate([3.9, 4.0, 4.1]):                 # C: insert holes 6 deep, horizontal (from the front face)
@@ -265,12 +267,24 @@ for k, w in enumerate([0.9, 1.0, 1.1]):
         wallK = wallK - c
     x += 8.0
 parts["coupon_wall_K_lead_grip"] = wallK
+# --- L the MOTOR GAUGE (round 6): the frame's own pocket for the right-angle worm motors, cut out as a small open tower: the pocket (12 x 10
+# + FIT pocket a side), the two floor ledges at the real height over the belly cover (the table), the shaft's round slots at the height where
+# the shaft must come out, the rim at the lid's height. It proves the motor's true shape (the CAD had it turned 90 deg up to round 5)
+MG_W, MG_L, MG_R = 1.6, 1.66, P["FIT"]["pocket"]                                             # wall, ledge (the room under the can), clearance
+mx, my = P["N20_CAN_D"] / 2 + MG_R, max(P["N20_CAN_W"], 9.94) / 2 + MG_R
+mh = MG_L + 33.04 - P["N20_SH"]; mt = MG_L + 0.2 + 33.04 + 0.05                               # the shaft's height with the motor standing on the ledges; the lid's underside
+mg = bx(-mx - MG_W, mx + MG_W, -my - MG_W, my + MG_W, 0, mt) - bx(-mx, mx, -my, my, MG_L, mt + 1) - bx(-mx, mx, -3.4, 3.4, -1, MG_L + 0.01)
+mg = mg - cyly_(4.6, 2 * my + 10, -my - 5, z=mh) - bx(-2.3, 2.3, -my - 5, my + 5, mh, mt + 1)
+mg = mg - extrude(Plane.YZ.offset(-mx - 5) * Pos(0, 0) * make_face(Polyline((-3.2, 7), (3.2, 7), (3.2, 20), (0, 23.2), (-3.2, 20), close=True)), 2 * mx + 10)   # windows to look in
+parts["coupon_motor_gauge"] = mg
 # --- pins (nominal, like the real parts)
 parts["coupon_pin_D9"] = dz(9.0, 14.0, 0.0, flat=9.0 / 2 - 0.5)
-parts["coupon_pin_D6"] = Pos(0, 0, CTOP) * (cyly_(6.0, 14.0, 0.0) - six_cut(CHF, -1, 15) - bx(-4, 4, -1, 15, -4, -CTOP))   # round 4: the leg coupler's six-flat Ø6, lying on its D flat as it prints
+parts["coupon_pin_D6"] = Pos(0, 0, CTOP) * (cyly_(6.0, 14.0, 0.0) - six_cut(CHF, -1, 15))   # the leg coupler's six-flat Ø6, lying on a flat as it prints
 parts["coupon_plug_12x10"] = bx(-6, 6, -5, 5, 0, 8)
 parts["coupon_strip_1p2"] = bx(0, 40, 0, 6, 0, 1.2)
-parts["coupon_hook"] = bx(0, 12, 0, 1.2, 0, 8) + bx(0, 12, 0, 4.0, 8, 9.2)        # stem + toe 1.2 (the cover's hook, nominal)
+# the cover's hook, nominal (stem and toe 1.2), standing on its profile as the covers print (round 5: lying, its toe was a 2.8 overhang),
+# with a grip to hold it by
+parts["coupon_hook"] = bx(0, 8.1, 0, 1.2, 0, 12) + bx(8, 9.2, 0, 4.0, 0, 12) + bx(-4.0, 0.01, -4.8, 1.2, 0, 12)
 
 rep = {}
 for n, sol in parts.items():

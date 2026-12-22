@@ -131,7 +131,7 @@ if not A.noswing and P.get("LEADS"):
     def tmw(n, d): v, f = world(n, dep=d); return trimesh.Trimesh(v, f, process=False)
     for sd, L_ in P["LEADS"].items():
         arm = "drill_leg_" + sd
-        worst = dict(min_clear=99.0, at=None, chord_min=99.0, chord_max=0.0, bow_k_max=0.0, top_z_max=-99.0)
+        worst = dict(min_clear=99.0, at=None, min_to={}, chord_min=99.0, chord_max=0.0, bow_k_max=0.0, top_z_max=-99.0)
         obst_fixed = {n: trimesh.Trimesh(*FOLD[n], process=False) for n in ("frame", "hatch", "cover_top", "cap_" + sd) if n in FOLD}
         for d in list(np.arange(0, P["DEPLOY_DEG"] + 1e-6, max(A.step, 1.0))) + [P["DEPLOY_DEG"]]:
             Tm = T_of(arm, d)
@@ -146,9 +146,10 @@ if not A.noswing and P.get("LEADS"):
                 q = pts[2:-3]                                                                      # (its ends sit in the grip and in the hole)
                 for n, m in obs.items():
                     c = float((-signed_distance(m, q)).min()) - L_["r"]                        # trimesh: + inside, so clearance = -sd - r
+                    if c < worst["min_to"].get(n, 99.0): worst["min_to"][n] = round(c, 2)
                     if c < worst["min_clear"]: worst.update(min_clear=round(c, 2), at=f"d{d:.1f} {n}")
         worst["L0"] = [p["L0"] for p in L_["path"]]; worst["out_of_slot_mm"] = L_.get("out_of_slot")
-        worst["ok"] = bool(worst["min_clear"] >= 0.0)
+        worst["ok"] = bool(worst["min_clear"] >= 0.0 and worst["min_to"][arm + "_auger"] >= 0.2)   # it may lie on the slot's mouth, never on the turning auger
         rep["leads"][sd] = worst
 # hard stops: pods against the frame, leg against frame + nose + covers
 STOPP = ["frame"]
@@ -169,8 +170,8 @@ rep["stops_ok"] = bool(st["deploy_at"] == 0 and st["deploy_+2.5"] > 1 and st["fo
 if A.slides:
     LEADS_IN = tuple(n for n in PP if n.startswith("drill_lead_"))              # round 3: laid after the decks and the clamps (step 9)
     SL = [("cover_top", ["cover_top"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 125.0),
-          ("hatch", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (0, 0, 1), 30.0, (3.5, 0, 0)),
-          ("hatch_fwd", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 3.5),
+          ("hatch", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (0, 0, 1), 30.0, (4.0, 0, 0)),
+          ("hatch_fwd", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 4.0),
           ("cover_belly", ["cover_belly"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 145.0),
           ("deck", ["deck", "vtx", "bno085", "ina219"],
            [n for n in fixed_all if n not in ("deck", "deck2", "vtx", "bno085", "ina219", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna",
@@ -195,8 +196,13 @@ if A.slides:
     for s_, sd in ((1, "L"), (-1, "R")):                          # round 3: the deploy couplers go in from outside along y, the covers and the lid on
         SL.append((f"coupler_{sd}", [f"coupler_{sd}"], [n for n in fixed_all if n not in ("cap_L", "cap_R")] + ["deploy_shaft"], (0, s_, 0), 25.0))
     for s_, sd in ((1, "L"), (-1, "R")):                          # v37: the leg couplers go in from outside through the plug hole, then the plugs
-        SL.append((f"leg_coupler_{sd}", [f"leg_coupler_{sd}"], [n for n in fixed_all if n not in (f"leg_plug_{sd}",)] + ["righting_leg"], (0, s_, 0), 9.0))
-        SL.append((f"leg_plug_{sd}", [f"leg_plug_{sd}"], [n for n in fixed_all if n not in (f"leg_plug_{sd}", "cap_L", "cap_R")], (0, s_, 0), 6.0))   # before the caps (it clears the skin after 4)
+        # round 5: the real way out, plug and coupler together on one screw: LEG_OUT straight out (the coupler leaves the cheek at 5.9),
+        # then up through the open top of the bore; in: the reverse. With the caps and the folded pods on (run sheet order)
+        LO = 6.6; REST = [n for n in fixed_all + dep_fams if n not in (f"leg_plug_{sd}",)] + ["righting_leg"]
+        SL.append((f"leg_coupler_{sd}_out", [f"leg_coupler_{sd}"], REST, (0, s_, 0), LO))
+        SL.append((f"leg_coupler_{sd}_up", [f"leg_coupler_{sd}"], REST, (0, 0, 1), 25.0, (0, s_ * LO, 0)))
+        SL.append((f"leg_plug_{sd}_out", [f"leg_plug_{sd}"], REST, (0, s_, 0), LO))
+        SL.append((f"leg_plug_{sd}_up", [f"leg_plug_{sd}"], REST, (0, 0, 1), 25.0, (0, s_ * LO, 0)))
     for s_ in (1, -1):
         cp = "cap_L" if s_ > 0 else "cap_R"
         SL.append((cp, [cp], [n for n in fixed_all if n != cp], (0, s_, 0), 15.0))

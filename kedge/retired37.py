@@ -13,7 +13,7 @@ RETIRED = [
     (r"skin plug", "TPU leg plug"), (r"deck's ribs|cells? .{0,20}ribs", "TPU cell clamps"), (r"peg into", "the clamps sit on the rail face under deck 1"),
     (r"four TPU cell clamps", "two clamps"), (r"held (in its well )?by the belly cover", "one M3 x 8 through the holder's foot"),
     (r"its two tongues close", "no tongues on the holder"), (r"blind Ø7\.2", "the cap's bore is Ø8.4"), (r"11\.65\.\.13\.15", "rails 11.15..13.15"),
-    (r"head's outer face", "arms print on the head's inner (horn) face"), (r"x 59\.5, z 1[25]", "the lead slot x 60.6..63.2, z 14..15.4"),
+    (r"head's outer face", "arms print on the head's inner (horn) face"), (r"x 59\.5, z 1[25]", "the lead slot x 60.45..61.45, z 13.5..15.9"),
     (r"service loop outside", "the service loop is inside the bay"), (r"countersunk, flush in the pusher face", "tail cover: cap screws in counterbores"),
     (r"M3 nut A pressed|nut pressed into", "one nut + a jam insert"), (r"of Harry's 40|= 4 of|= 6\b", "seven inserts"), (r"trimmed to 10\.8", "leg stubs 10.0"),
     (r"screw the auger on", "the auger slides on over the nut"), (r"self-tap", None), (r"tight holes?", "the lead slot"),

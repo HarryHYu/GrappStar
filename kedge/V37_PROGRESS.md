@@ -631,3 +631,14 @@ teardrop roof was a leftover from printing it standing; its point came out throu
 the positions from before the axle moved and cut little notches); merge_edges37.py has SKIP_ZONES (spots the chamfers only chew up), roundoff37.py
 rounds those instead, with a local fill for steps under 1.2 mm; its level set lookup is written out (9 min -> 1 min a build). check37 now gives
 the drill leads' clearance to each part and fails under 0.2 mm to the turning auger (0.34; they may lie on the slot's mouth).
+
+Results (out37, 22 Dec, final): check37 CLEAN at 1 deg with every slide (stops deploy +2.5 deg 38.0 mm3, fold -3 deg 9.2, leg rest +2 deg 93.5, leg fold -2 deg
+588); threader37 clear (paperclip 0.25, printed 0.07); wirepath37 all 47 wires at once OK, wire room OK (3.0); drill leads 0.34 from the turning auger;
+mass 254.7 g, CG folded x 82.41, z +1.33 (deployed x 80.25, z -3.28); calc37 at 75 N as round 5 (line post SF 2.5 built in / 1.65 pinned; the leg
+couplers' socket on the N20 stub stays the part that gives first: 0.85 frictionless / 1.35 with friction at the held righting peak); walls: frame 31.9 mm3, all but
+slivers the two floor ledges of the deploy motor (1.0 by design), tail cover 12.7 (by design), arms 0.42; edges: frame 99.5 mm exposed (motor windows added), tail
+cover 48.6, top cover 9.0; ALL STEP VALID; launcher_fit FITS, no dart overlap (base frozen at f9c0cde); flight nose first in every case (worst AoA 19.6 / 31.9
+deg); righting / tow sim: loam 80/80, sand 20/20, poses 30/30, paths 40/40, deploy worm 0.00 N m; hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips.
+Plates sliced for real (sliceall37.py: tree supports, build plate only, 100 %): 0 3.5 h, 0b 0.3, A 4.7, B 1.7, C 1.7, D 0.6, E 1.3 (A to E 139 g with supports,
+10.1 h), T 6.7 h, U 2.4 h; parts now 9 to 20 mm apart (brims and supports of neighbours touched at 6). NEW fitsheet37.py: KEDGE_v37_fit_test_sheet.pdf, the
+fit test with pictures and a table for the answers (read this one first, the run sheet's section 0 is the short form).

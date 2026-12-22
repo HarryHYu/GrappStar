@@ -7,19 +7,19 @@
  ],
  "deploy_range": [
   0,
-  46.75
+  49.75
  ],
  "kick_steps": 180,
- "deploy_steps": 48,
+ "deploy_steps": 51,
  "auger_depth_mm": {
-  "drill_leg_L_auger": 44.5,
-  "drill_leg_R_auger": 44.5
+  "drill_leg_L_auger": 46.5,
+  "drill_leg_R_auger": 46.5
  },
  "pod_clear_mm": {
-  "drill_leg_L": 5.99,
-  "drill_leg_R": 5.99
+  "drill_leg_L": 6.89,
+  "drill_leg_R": 6.89
  },
- "motor_end_above_ground_mm": 0.55,
+ "motor_end_above_ground_mm": 1.05,
  "foot_housing_clear_mm": null,
  "folded_bbox": [
   -0.0,
@@ -29,25 +29,25 @@
   32.4,
   22.0
  ],
- "printed_cm3": 100.15,
- "printed_g_solid_PLA": 121.2,
+ "printed_cm3": 100.06,
+ "printed_g_solid_PLA": 121.1,
  "printed_g_by_material": {
-  "PPA-CF": 81.3,
-  "PETG": 15.8,
+  "PPA-CF": 81.4,
+  "PETG": 15.6,
   "TPU": 7.2,
   "PLA": 17.0
  },
  "hard_stops_mm3": {
   "deploy_at": 0.0,
-  "deploy_+1": 10.72,
-  "deploy_+2.5": 37.91,
+  "deploy_+1": 10.7,
+  "deploy_+2.5": 37.99,
   "fold_at_0": 0.0,
   "fold_-1": 0.0,
-  "fold_-3": 9.16,
+  "fold_-3": 9.15,
   "leg_rest_-0.5": 0.0,
   "leg_rest_+2": 93.51,
   "leg_fold_0": 0.0,
-  "leg_fold_-2": 584.68
+  "leg_fold_-2": 588.18
  },
  "insertion_slides": {
   "cover_top": {},
@@ -68,10 +68,14 @@
   "cover_top_leg_at_90": {},
   "coupler_L": {},
   "coupler_R": {},
-  "leg_coupler_L": {},
-  "leg_plug_L": {},
-  "leg_coupler_R": {},
-  "leg_plug_R": {},
+  "leg_coupler_L_out": {},
+  "leg_coupler_L_up": {},
+  "leg_plug_L_out": {},
+  "leg_plug_L_up": {},
+  "leg_coupler_R_out": {},
+  "leg_coupler_R_up": {},
+  "leg_plug_R_out": {},
+  "leg_plug_R_up": {},
   "cap_L": {},
   "drill_leg_L": {},
   "cap_R": {},
@@ -107,11 +111,11 @@
    "ok": true
   }
  },
- "mass_g": 254.8,
+ "mass_g": 254.7,
  "cg_folded_mm": [
   82.41,
   0.08,
-  1.01
+  1.33
  ],
  "note": "v37: check37.py (exact meshes: static, pods and leg at 1 deg, hard stops, insertion slides, launcher zones); printed_g_solid_PLA holds the printed mass (PPA-CF / PETG / TPU solid, PLA too: everything at 100 % infill)"
 }

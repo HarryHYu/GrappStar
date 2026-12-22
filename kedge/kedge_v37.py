@@ -1222,7 +1222,7 @@ def build_frame():
         # (the Ø9 coupler stays captured)
         body = safe_sub(body, bx(DX - 3.3, DX + 3.3, s * 10.0, s * (WY + 1.0), DZ + 3.0, DZ + 12), 'pod axle: the slot opens in the rail top')
         body = safe_sub(body, bx(44.5, 47.35, s * 7.45, s * (RYT - 0.02), DZ + 2.7, DZ + 7), 'no feather between the leg cheek pocket and the coupler bore')   # round 6: it ran out to nothing at z 16
-        body = safe_sub(body, lead_slot(s), 'drill lead slot (round 3: x 60.6..63.2, z 14.0..15.4, mouths flared 0.5)')
+        body = safe_sub(body, lead_slot(s), 'drill lead slot (upright stadium LEAD_SLOT, mouths flared 0.5)')
     body = safe_sub(body, rrect_x(cw + 0.2, ch + 0.2, 19.8 - 7.0, 7.0, z=P["CAM_Z"], r=0.8), 'rrect_x(cw + 0.2, ch + 0.2, ')
     # round 3 (review S9): the camera pocket's roof is a row of 45 deg ridges along x (the printer needs no bridge; v37: a 14.6 flat
     # bridge 0.1 over the camera); the camera's top bears on the ridges' valleys, 0.3 over it

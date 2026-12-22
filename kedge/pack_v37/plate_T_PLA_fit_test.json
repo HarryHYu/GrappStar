@@ -10,13 +10,12 @@
   "frame",
   "hatch",
   "leg_carrier",
-  "nose",
   "tail_plate"
  ],
  "footprint_mm": [
-  209.8,
-  131.7,
+  225.5,
+  136.5,
   135.7
  ],
- "grams_PLA": 88.0
+ "grams_PLA": 81.6
 }

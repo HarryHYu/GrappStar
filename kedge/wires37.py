@@ -3,7 +3,7 @@
 Passages (frame build): deck 2's edges (|y| 6.4..8.0 beside the drivers and the XIAO, z 8.9..13) for the logic harness; three wire
 windows in deck 2 (|y| 8.7, inside the ledges) and three slot pairs in deck 1 to go between the decks; the RIGHT corridor beside the
 cells (|y| 9.4..11.1, z -9..-2, through both bulkheads' wire windows) for the power run to the tail sockets (the BMS fills the left
-corridor along cell 1); the drill leads out of the two rail lead slots at x 60.6..63.2, z 14..15.4 (round 3). Length rule as v29 / v35: Manhattan
+corridor along cell 1); the drill leads out of the two rail lead slots at x 60.45..61.45, z 13.5..15.9 (round 6). Length rule as v29 / v35: Manhattan
 length x 1.15 + 30 mm, rounded up to 5 mm.
 v36 change: the CAPACITOR moves to the XIAO side of the Schottky (between the diode's cathode / the XIAO 5V pad and XIAO GND), wires 47-48.
 v37 changes: the JST headers sit in press pockets on the bay floor (x 150.25.., below the line's tie block), the capacitor in a cup at
@@ -109,7 +109,7 @@ w("DRV#1 AOUT2", "Deploy N20 - (black)", "black", "28 AWG", ["drv1"] + LOG_F + [
 w("DRV#1 BOUT1", "Leg N20 + (red)", "red", "28 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack)", extra=40)
 w("DRV#1 BOUT2", "Leg N20 - (black)", "black", "28 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "", extra=40)
 pod = 5                                     # round 3: the service loop is in the route (run_ -> loopa_ -> loopb_); 5 mm of slack outside
-w("DRV#2 AOUT1", "Drill motor RIGHT + (red)", "red", "26 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.6..63.2, z 14..15.4), into the arm's lead hole on the shoulder's top (silicone wire)", extra=pod)
+w("DRV#2 AOUT1", "Drill motor RIGHT + (red)", "red", "26 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire)", extra=pod)
 w("DRV#2 AOUT2", "Drill motor RIGHT - (black)", "black", "26 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "", extra=pod)
 w("DRV#2 AOUT1 (same pad as the RIGHT red)", "Drill motor LEFT - (black)  SWAPPED", "black", "26 AWG", ["drv2", "run_L", "loopa_L", "loopb_L", "slot_L", "armx_L", "term_L"], "reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)", extra=pod)
 w("DRV#2 AOUT2 (same pad as the RIGHT black)", "Drill motor LEFT + (red)  SWAPPED", "red", "26 AWG", ["drv2", "run_L", "loopa_L", "loopb_L", "slot_L", "armx_L", "term_L"], "", extra=pod)

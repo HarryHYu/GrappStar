@@ -9,7 +9,7 @@ import numpy as np
 import flight35 as F
 import mass34
 HERE = os.path.dirname(os.path.abspath(__file__))
-SEP = json.load(open(os.path.join(HERE, "..", "base", "out", "system", "system.json")))["checks"]["separation"]
+SEP = json.load(open(os.path.join(os.environ.get("GRAPPSTAR_BASE_DIR") or os.path.join(HERE, "..", "base"), "out", "system", "system.json")))["checks"]["separation"]
 PT = json.load(open(os.path.join(HERE, "out37", "parts.json")))["P"]
 V0 = float(SEP["v0"]); TIP = float(SEP["tipoff_deg"]); WT = math.radians(TIP) / 0.15
 DIST = dict(F.DIST)

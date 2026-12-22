@@ -22,7 +22,7 @@ def place(names, bed=250.0, gap=8.0):
         x += e[0] + gap; row = max(row, e[1])
     assert y + row <= bed + 1, ("plate overflow", y + row)
     return out
-pl = place(NAMES, bed=220.0)
+pl = place(NAMES, bed=236.0, gap={"T": 18.0, "U": 12.0}[PL])           # 22 Dec: room for the 8 / 5 mm brims
 sc = trimesh.Scene(); [sc.add_geometry(m, node_name=n, geom_name=n) for n, m in pl.items()]
 sc.export(f"{PK}/plate_{PL}_PLA_fit_test.3mf")
 ext = trimesh.util.concatenate(list(pl.values())).bounds

@@ -1,4 +1,4 @@
-# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = v37 round 4)
+# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = v37 round 6)
 
 Read this whole file first. It is everything known about the project from the cloud session (1-2 Nov 2026).
 Older full handover (v26, bench history, v26 source) is in `HANDOVER_v26_original.md`. Original caliper PDF with
@@ -267,6 +267,22 @@ Round 4b results (out37, 22 Dec, final): six-flat leg drive in a PPA-CF leg, tea
 with every slide; threader37 clear (paperclip 0.25, printed 0.07); legfe37 9.9 / 11.4 MPa across the layers (was 36.7); mass 254.8 g, CG x
 82.41, z +1.01; walls and edges as round 4 (frame 83.1 mm); ALL STEP VALID; launcher_fit FITS; flight nose first; righting 170/170, worm
 0.00 N m; pack 121.3 g, about 10.7 h, PLA fit plates T 210 x 132 and U 215 x 67 (256 bed). V37_PROGRESS.md "Round 4b".
+Round 6 (out37, 22 Dec, final; round 5 and 6 in full in V37_PROGRESS.md; where a number above differs, these win): THE WORM MOTORS' TRUE SHAPE (section 2):
+neither would have fitted since v36. Pods' axle z 11.0 (was 9.5), deploy 49.75 deg (was 46.75), pocket for the deploy N20 12.6 x 10.5 with two floor ledges and an
+open floor under it, lid a plain 1.2 plate, leg N20's gear box held by the knuckle walls over 17 mm; coupon row L = the motor gauge (first thing to try). Round 5:
+the leg cheek drives on four side flats (30, 150, 210, 330 deg), coupler and plug go in through the bore's open top groove. EVERY WIRE has a proven way
+(wirepath37.py threads all 47 at once), both decks wired on the bench and slid in together, boards37.py draws the pads. Drill lead slot x 60.45 to 61.45, z 13.5 to 15.9.
+Edge smoothing: edges_fix37.json rebuilt from an empty list, SKIP_ZONES in merge_edges37.py, FILL_SPOTS + ROUND_SPOTS in roundoff37.py.
+Results (out37, 22 Dec, final): check37 CLEAN at 1 deg with every slide (stops deploy +2.5 deg 38.0 mm3, fold -3 deg 9.2, leg rest +2 deg 93.5, leg fold -2 deg
+588); threader37 clear (paperclip 0.25, printed 0.07); wirepath37 all 47 wires at once OK, wire room OK (3.0); drill leads 0.34 from the turning auger;
+mass 254.7 g, CG folded x 82.41, z +1.33 (deployed x 80.25, z -3.28); calc37 at 75 N as round 5 (line post SF 2.5 built in / 1.65 pinned; the leg
+couplers' socket on the N20 stub stays the part that gives first: 0.85 frictionless / 1.35 with friction at the held righting peak); walls: frame 31.9 mm3, all but
+slivers the two floor ledges of the deploy motor (1.0 by design), tail cover 12.7 (by design), arms 0.42; edges: frame 99.5 mm exposed (motor windows added), tail
+cover 48.6, top cover 9.0; ALL STEP VALID; launcher_fit FITS, no dart overlap (base frozen at f9c0cde); flight nose first in every case (worst AoA 19.6 / 31.9
+deg); righting / tow sim: loam 80/80, sand 20/20, poses 30/30, paths 40/40, deploy worm 0.00 N m; hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips.
+Plates sliced for real (sliceall37.py: tree supports, build plate only, 100 %): 0 3.5 h, 0b 0.3, A 4.7, B 1.7, C 1.7, D 0.6, E 1.3 (A to E 139 g with supports,
+10.1 h), T 6.7 h, U 2.4 h; parts now 9 to 20 mm apart (brims and supports of neighbours touched at 6). NEW fitsheet37.py: KEDGE_v37_fit_test_sheet.pdf, the
+fit test with pictures and a table for the answers (read this one first, the run sheet's section 0 is the short form).
 Open: the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has no screwed hold-down, the remaining
 outer corners (V37_PROGRESS.md lists them by cluster), the auger's lock wire mouth is a 30 deg feather (PLA), the line on printed
 PPA-CF (polish the tunnel once, watch the line), the leg couplers' D sockets on the N20's Ø3 stub (SF 0.9 frictionless / 1.45 with friction at the held
@@ -275,7 +291,8 @@ Tools: kedge_v37.py, check37.py, calc37.py, mass37.py, flight37.py, steps37.py, 
 coupon37.py, pack37.py, pack37_fit.py (PLA fit plates T, U), stepcheck37.py, audit37.py, runsheet37.py, review37.js + views37.json,
 run_all37.sh, make_dist37.sh, edgefix37.py + merge_edges37.py + edges_fix37.json, roundoff37.py (round 4), threader37.py (round 4:
 the line threading sweep), sim_righting/v37_check/run37_shared.mjs + summarize37.py + simjob37.py (round 4: the job from the final CAD), legfe37.py (round 4b: voxel FE
-of a leg cheek on its coupler, phys37/legfe37.json).
+of a leg cheek on its coupler, phys37/legfe37.json), entry37.py (round 5), wirepath37.py + boards37.py (round 6), sliceall37.py + fitsheet37.py (round 6: real slices, the fit test's
+picture sheet).
 
 v36 (15 to 17 Dec 2026, dart-v1) = a new BUILD for the v35 layout (pods hinged at the front, pivot x 50, z 9.5, tips raked back; Harry:
 keep the layout, the tow goes into the stops and the axle, never into the deploy N20). Running handover: kedge/V36_PROGRESS.md; base side:

@@ -554,3 +554,91 @@ bed with 10 mm to spare (pack37_fit.py asserts it) and use the real parts' orien
   cover off and the field method (4.12, 4.13), the six-flat couplers (4.18), the line pull test and the leg check (section 9).
 - Renders: out37/review/c33_leg_cheek_six_flats.png (sections across the cheek on its coupler), c31 (the teardrop tunnel), c32 (the
   paperclip half ring's turn).
+
+
+## Round 5 (22 Dec 2026, evening): independent review of round 4b, drill entry, small fixes
+
+Harry prints in PLA first; everything below is in the plates T, U and D he gets.
+
+LEG DRIVE (review S1 to S4). Measured on the frame's mesh: the plug bore is round (r 3.172) and open at its top, so a full Ø6 coupler
+passes it at any angle: the D flat on the coupler was a leftover. It was also harmful: 0.03 of play over its wide flat closed first, so
+with any print error it drove alone (the push the six flats were meant to end). Now:
+- the leg coupler is an even six-flat bar (flats at 2.75, at 30, 90, .. 330 deg), no D; both couplers are the same part; plates B and U
+  carry two spares.
+- the cheek's bore has only FOUR drive flats (30, 150, 210, 330): two opposite pairs, so pure couples whatever the print does; its top and
+  bottom are round (the bottom is where the stub's slot is).
+- assembly angle: the coupler fits the cheek in any of six turns, the leg is rocked until the socket meets the stub's flat; the stub's
+  flat only has to be about up (it needed +-4 deg by eye before).
+- legfe37 now takes a print error (dgap: extra gap per flat). At 0.305 N m a cheek, across the layers / shear, MPa:
+  nominal: D + six flats 9.9 / 11.4, new 11.8 / 11.8 (2.75), 10.8 / 10.8 (2.70); with the side flats 0.08 late (D first): 17.9 / 14.3; new with
+  one flat 0.08 early: 13.1 / 13.1. So the new drive is about the same when printed perfectly and clearly better when not.
+- the way in: the lobe ends the plug bore at |y| 24 (now 1 longer), so nothing goes in or out straight from the side: coupler and plug go
+  6 mm out, then UP through the bore's open top (straight walls 6.15 apart, was 4.3 with chamfers). check37 now sweeps exactly that, with
+  caps and pods on. The run sheet said "straight in" and "straight out": rewritten (4.18, 5.5).
+- the socket on the N20's stub stays the part that gives first (SF 0.91 frictionless / 1.45 with friction at the held righting peak, 2.7
+  against what the motor itself can push). The bench check now hangs 0.25 kg, not 0.5 (0.5 kg was right at the fuse).
+
+DRILL ENTRY (new, entry37.py, phys37/entry37.json; hand statics). The pods swing about a fixed hinge, so nothing pushes a drill along its
+axis but the dart's weight: 0.2 N per drill. The righting sim never modelled entry (its augers are simply "in"). The tips rake toward the
+rover, so a gentle line pull makes them dig like an anchor: 2 N gives 1.3 N a drill, 3 N 1.8 N; above about 5 N they start to skate. When
+the screws feed, the dart creeps about 107 mm toward the rover while the pods swing. So: the mission winds in slowly while the dart drills
+(base firmware and Jetson, separate job), and the yard test starts with entry (DART_PULLTEST.md test 1; run sheet section 9: one drill in the
+hand). If the drills do not bite at 150 g in a garden bed, the tip is changed before anything else is printed.
+
+SMALL FIXES
+- Lid: a sealed 0.15 mm slit inside it (found by slicing) is filled.
+- Coupon: 9 mm between pieces (the lock wire stubs' supports touched in the slicer); the cover's hook piece now stands on its L profile, as the
+  covers print, with a grip (it printed with a 2.8 overhang); row B's holes and the pin follow the new leg drive; row K is in the run sheet.
+- The TPU nose, clamps and plugs are tried in TPU (plate D), not in PLA: a PLA nose can crack at its snap.
+- Run sheet: brims named, print order says when to wait for Claude, leg steps, coupon rows J and K, putty note (the pocket holds about 3.6 g).
+- Viewer: the canvas was drawn at twice its size on high-resolution screens (a quarter visible); fits a phone now.
+- run_all37.sh waits for free memory before its two big steps; GRAPPSTAR_BASE_DIR points launcher_fit and flight37 at a frozen copy of base/
+  (this run: base at f9c0cde) while base/ is being redesigned.
+
+## Round 6 (22 Dec 2026, night): the worm motors' true shape, every wire threaded, higher pods
+
+FOUND: THE WORM MOTORS WOULD NOT HAVE FITTED (since v36). Measuring the photos in measurements.pdf again: the round can is flattened on the
+two sides ALONG the output shaft, and the shaft sits 4.0 from the end of an 18 long gear box, not in the middle of a 12 mm one. The CAD had
+the can turned 90 deg and the shaft 2 mm off. Harry's v36 PLA prints could not have held either motor (he had not tried them). True model:
+n20_vertical() in the generator, with the bump behind the can, the two solder tabs (cut to 2 mm, folded flat) and the shoulders at the shaft.
+- Deploy motor: pocket 12.6 x 10.5, rear wall = the contact bulkhead; it hangs on the couplers, two floor ledges carry it until then; the
+  frame's floor is open under its back end (its leads are laid in from below, the belly cover closes it).
+- Leg motor: the knuckle's own walls hold the gear box over 17 mm (they take the leg's torque); the holder (15 wide) carries it from below.
+- Room for the higher deploy motor: the lid is now a plain 1.2 plate (no hump), the leg's bridge has one 2.0 deep channel over it.
+- Pods' axle 1.5 higher (z 9.5 -> 11.0), deploy angle 46.75 -> 49.75 deg: the motor end stays 1.0 over flat ground, the tips go 46.5 deep.
+- Drill motors: the same bump: it is now the motor's stop, on a pad; 2.1 of room round it for the folded tabs.
+- COUPON ROW L, the motor gauge: the frame's pocket as a small tower. Do this one first: motor in, shaft up, no rocking.
+- Pod caps: insert hole at (38.5, 9.3), second peg at (34.1, 9.5): 2.3 of wall to the leg plug's groove (it broke into it with the higher axle).
+
+EVERY WIRE NOW HAS A PROVEN WAY (wirepath37.py). Before, the wire check only compared areas. The new tool threads all 47 wires through the CAD
+at their real thickness, all at once, and moves them until none overlaps. It showed that the wire windows in deck 1 sat under the boards. Now:
+one pair of long windows straight through both decks, a second pair in deck 2 behind DRV#2, wider bulkhead windows, a slot for the B+ wire.
+The cut list's lengths are measured along these ways (x 1.1 + 25 mm at least). The four worm motor leads are 28 AWG.
+
+ASSEMBLY OF THE ELECTRONICS: both decks are wired on the bench as one piece and slide in together; the last eight joints (8, 12, 39 to 42, 47,
+48) and the drill leads are on top of deck 2. Taking the decks out = undoing those.
+
+DRV8833 PADS: the wire list had an assumed pad order. Now the maker's (Pololu 2130, the photos show that board): firmware/dart/WIRING.md "v37".
+boards37.py draws both decks from above with every wire's number at its pad (in the run sheet).
+
+LEFT AND RIGHT: +y, called LEFT everywhere, is the side on your left when the NOSE POINTS AT YOU. No sheet said so; now they all do.
+
+SMALL: drill leads' slot 0.4 higher and 0.2 forward with a low hump of rail over it, and the leads leave it steeper (they brushed the folded
+auger's hub); the print mesh writer no longer opens a seam when it drops needle triangles; a 1 mm void behind the leg's bridge roof filled.
+Last pass (22 Dec, afternoon UTC): a feather edge between the leg's cheek pocket and the coupler bore taken off (it ran out to nothing at z 16);
+the lobe's front wall beside the open leg coupler groove cut down to the groove's floor (knife edge); the arm's axle hole is plain round with its flat (the
+teardrop roof was a leftover from printing it standing; its point came out through the thrust shoulder); edges_fix37.json built again from an empty list for the frame, top cover, lid and leg (it still held
+the positions from before the axle moved and cut little notches); merge_edges37.py has SKIP_ZONES (spots the chamfers only chew up), roundoff37.py
+rounds those instead, with a local fill for steps under 1.2 mm; its level set lookup is written out (9 min -> 1 min a build). check37 now gives
+the drill leads' clearance to each part and fails under 0.2 mm to the turning auger (0.34; they may lie on the slot's mouth).
+
+Results (out37, 22 Dec, final): check37 CLEAN at 1 deg with every slide (stops deploy +2.5 deg 38.0 mm3, fold -3 deg 9.2, leg rest +2 deg 93.5, leg fold -2 deg
+588); threader37 clear (paperclip 0.25, printed 0.07); wirepath37 all 47 wires at once OK, wire room OK (3.0); drill leads 0.34 from the turning auger;
+mass 254.7 g, CG folded x 82.41, z +1.33 (deployed x 80.25, z -3.28); calc37 at 75 N as round 5 (line post SF 2.5 built in / 1.65 pinned; the leg
+couplers' socket on the N20 stub stays the part that gives first: 0.85 frictionless / 1.35 with friction at the held righting peak); walls: frame 31.9 mm3, all but
+slivers the two floor ledges of the deploy motor (1.0 by design), tail cover 12.7 (by design), arms 0.42; edges: frame 99.5 mm exposed (motor windows added), tail
+cover 48.6, top cover 9.0; ALL STEP VALID; launcher_fit FITS, no dart overlap (base frozen at f9c0cde); flight nose first in every case (worst AoA 19.6 / 31.9
+deg); righting / tow sim: loam 80/80, sand 20/20, poses 30/30, paths 40/40, deploy worm 0.00 N m; hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips.
+Plates sliced for real (sliceall37.py: tree supports, build plate only, 100 %): 0 3.5 h, 0b 0.3, A 4.7, B 1.7, C 1.7, D 0.6, E 1.3 (A to E 139 g with supports,
+10.1 h), T 6.7 h, U 2.4 h; parts now 9 to 20 mm apart (brims and supports of neighbours touched at 6). NEW fitsheet37.py: KEDGE_v37_fit_test_sheet.pdf, the
+fit test with pictures and a table for the answers (read this one first, the run sheet's section 0 is the short form).

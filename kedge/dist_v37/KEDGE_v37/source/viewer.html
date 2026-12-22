@@ -9,7 +9,7 @@
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15171a;--panel:#1e2126;--ink:#e8eaed;--mute:#9aa3ad;--line:#2c3036;--acc:#e07b39}}
   :root[data-theme="dark"]{--bg:#15171a;--panel:#1e2126;--ink:#e8eaed;--mute:#9aa3ad;--line:#2c3036;--acc:#e07b39}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
-  #c{position:fixed;inset:0;display:block;touch-action:none}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
   #ui{position:fixed;top:0;left:0;bottom:0;width:310px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:12px 14px;box-sizing:border-box}
   h1{font-size:15px;margin:0 0 4px}h2{font-size:11px;margin:14px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
   .row{display:flex;align-items:center;gap:8px;margin:3px 0}.row label{flex:1}
@@ -74,7 +74,8 @@ let BRIDLE_L=80;   // each bridle leg, eye to knot (mm); v34 cad5: P.BRIDLE_L
 function seg(m,a,b){const d=b.clone().sub(a),L=d.length();m.scale.set(1,L,1);m.position.copy(a).addScaledVector(d,0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());}
 // orbit camera
 const orb={t:new THREE.Vector3(75,0,0),r:330,az:-1.05,el:0.42};
-function place(){const c=Math.cos(orb.el);cam.position.set(orb.t.x+orb.r*c*Math.cos(orb.az),orb.t.y+orb.r*c*Math.sin(orb.az),orb.t.z+orb.r*Math.sin(orb.el));cam.lookAt(orb.t);}
+function place(){const c=Math.cos(orb.el),R=orb.r*Math.max(1,0.95/cam.aspect);   // a tall phone screen: further back, so every view shows the whole width
+  cam.position.set(orb.t.x+R*c*Math.cos(orb.az),orb.t.y+R*c*Math.sin(orb.az),orb.t.z+R*Math.sin(orb.el));cam.lookAt(orb.t);}
 const SPIN={kick_leg:-1};
 const MOVE=(n,p)=>p&&p.joint?(p.joint==='leg'?'k':'d'):(n==='kick_leg'?'k':(n.startsWith('drill_leg')||n.startsWith('coupler')||n==='deploy_shaft')?'d':null);
 const SGN=(n,p)=>p&&p.sgn!=null?p.sgn:(n==='kick_leg'?-1:1);
@@ -166,7 +167,7 @@ $('#cax').addEventListener('change',()=>{const ax=$('#cax').value;const r=ax==='
 // Touch: one finger turns, two fingers move and pinch to zoom, tap a part shows what it is.
 const ray=new THREE.Raycaster(),tip=$('#tip');const ptr=new Map();let g=null;
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-function panBy(dx,dy){const s=orb.r*0.0016;const rx=new THREE.Vector3(-Math.sin(orb.az),Math.cos(orb.az),0);orb.t.addScaledVector(rx,-dx*s).addScaledVector(new THREE.Vector3(0,0,1),dy*s);}
+function panBy(dx,dy){const s=orb.r*Math.max(1,0.95/cam.aspect)*0.63/Math.max(innerHeight,1);const rx=new THREE.Vector3(-Math.sin(orb.az),Math.cos(orb.az),0);orb.t.addScaledVector(rx,-dx*s).addScaledVector(new THREE.Vector3(0,0,1),dy*s);}
 function two(){const [a,b]=[...ptr.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};}
 function pick(e){const r=canvas.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height*2-1)},cam);
   return ray.intersectObjects(parts.filter(q=>q.piv.visible).map(q=>q.m),false).find(h=>{const p=h.point;const ax=$('#cax').value;const c=+$('#cut').value;return (ax==='x'?p.x:ax==='y'?p.y:p.z)<=c;});}

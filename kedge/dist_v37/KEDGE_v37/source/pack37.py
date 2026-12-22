@@ -16,7 +16,7 @@ from trimesh.transformations import rotation_matrix as RM
 OUT, PK = sys.argv[1], sys.argv[2]; os.makedirs(PK, exist_ok=True)
 J = json.load(open(f"{OUT}/parts.json")); M = json.load(open(f"{OUT}/mass_props.json"))["parts"]
 X, Y = [1, 0, 0], [0, 1, 0]
-ORI = {"frame": None, "tail_plate": RM(-math.pi / 2, Y), "leg_carrier": None, "deck": None, "deck2": None, "hatch": None,
+ORI = {"frame": None, "tail_plate": RM(-math.pi / 2, Y), "leg_carrier": None, "deck": None, "deck2": None, "hatch": RM(math.pi, X),
        "cover_top": RM(math.pi / 2, Y), "cover_belly": RM(math.pi / 2, Y), "nose": RM(-math.pi / 2, Y),
        "cap_L": RM(-math.pi / 2, X), "cap_R": RM(math.pi / 2, X), "drill_leg_L": RM(math.pi / 2, X), "drill_leg_R": RM(-math.pi / 2, X),
        "drill_leg_L_auger": RM(-math.pi / 2, Y), "drill_leg_R_auger": RM(-math.pi / 2, Y), "coupler_L": RM(math.pi, X), "coupler_R": RM(math.pi, X),
@@ -86,8 +86,12 @@ for p in J["parts"]:
                            + ("; NOTHING REACHES %d mm2 inside" % o["inside_unsupported_mm2"] if o["inside_unsupported_mm2"] > 5 else ""),
                            orient=p.get("orient", ""), brim_mm=8 if n in ("cover_top", "cover_belly", "frame") else (5 if n in ("righting_leg", "drill_leg_L_auger", "drill_leg_R_auger") else 0))
     if n in ("cover_top", "cover_belly"): rep["parts"][n]["supports"] = "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick"
+# round 5: the two leg couplers are the same shape and the part meant to give first (0.1 g): plate B carries two spares
+SPARE = {"B_PPA-CF_parts": {"leg_coupler_spare_1": "leg_coupler_L", "leg_coupler_spare_2": "leg_coupler_L"}}
+GAPS = {"A": 20.0, "B": 11.0, "C": 20.0, "D": 9.0, "E": 14.0}
 for pl, mat, names in PLATES:
-    placed = place(MS, names)
+    sp = SPARE.get(pl, {}); MS.update({k: MS[v] for k, v in sp.items()})
+    placed = place(MS, names + list(sp), bed=236.0, gap=GAPS[pl[0]])          # 22 Dec: room for both parts' brims and tree supports (6 let them touch in the slicer)
     sc = trimesh.Scene(); [sc.add_geometry(m, node_name=n, geom_name=n) for n, m in placed.items()]
     sc.export(f"{PK}/plate_{pl}.3mf")
     g = sum(rep["parts"][n]["grams"] for n in names); h = sum(rep["parts"][n]["est_hours"] for n in names)
@@ -99,7 +103,7 @@ if os.path.isdir(CP):
     CM = {os.path.basename(f)[:-4]: trimesh.load(f, force="mesh") for f in sorted(glob.glob(os.path.join(CP, "coupon_*.stl")))}
     for pl, mat, keep in (("0_PLA_fit_coupon", "PLA", lambda n: "tpu" not in n), ("0b_TPU_fit_coupon_rings", "TPU", lambda n: "tpu" in n)):
         names = [n for n in CM if keep(n)]
-        placed = place(CM, names, bed=200.0, gap=5.0)
+        placed = place(CM, names, bed=236.0, gap=12.0)                        # 22 Dec: 12 apart (5 let the lock wire stubs' supports touch in the slicer)
         sc = trimesh.Scene(); [sc.add_geometry(m, node_name=n, geom_name=n) for n, m in placed.items()]
         sc.export(f"{PK}/plate_{pl}.3mf")
         g = sum(m.volume for m in placed.values()) / 1000 * RHO[mat]; h = sum(m.volume for m in placed.values()) / RATE[mat] / 3600 + 0.15

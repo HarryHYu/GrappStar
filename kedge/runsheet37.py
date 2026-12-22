@@ -15,6 +15,10 @@ _reg, _bold = next(f for f in _F if os.path.exists(f[0]))
 pdfmetrics.registerFont(TTFont("Arial", _reg)); pdfmetrics.registerFont(TTFont("Arial-Bold", _bold))
 J = json.load(open(OUT + "/parts.json")); P = J["P"]; C = json.load(open(OUT + "/check37.json")); MP = json.load(open(OUT + "/mass_props.json"))
 PR = json.load(open(PK + "/print_report.json")); WJ = json.load(open(PK + "/wires.json"))
+if os.path.exists(PK + "/slices.json"):                            # 22 Dec: real slicer hours and grams (sliceall37.py) instead of the volume estimate
+    for k_, v_ in json.load(open(PK + "/slices.json")).items():
+        if k_ in PR["plates"]: PR["plates"][k_].update(grams=v_["grams"], est_hours=v_["time_h"])
+    PR["totals"] = dict(PR["totals"], **{q: sum(v[q] for k_, v in PR["plates"].items() if k_[0] in "ABCDE") for q in ("grams", "est_hours")})
 HW = P["HARDWARE"]                                       # round 3: the bought hardware, counted from the CAD (retired37 checks it)
 json.dump(dict(HW, rule="only M3 x 8 screws, M3 x 4 x 5 inserts, 2 M3 nuts, paperclips (Harry, 21 Dec: no buying)"), open(PK + "/hardware.json", "w"), indent=1)
 B = ParagraphStyle("b", fontName="Arial", fontSize=9.5, leading=12.5, textColor=colors.black)
@@ -55,7 +59,8 @@ E += [p("0. Fit coupon FIRST (PLA plate 0, then a small TPU plate 0b)", H2),
       p("Your printer decides the fits, so test them before the long prints. Print plate 0 (PLA) and plate 0b (TPU rings and plugs). Each test has three "
         "versions marked with 1, 2 or 3 notches (1 = tightest). Every feature lies on the bed the way it does in the real part (the frame's holes are horizontal, the arm's can tube lies down). "
         "For each row write down the notch count that works best, then send the list to Claude: "
-        "the generator has ONE fit table and every joint of the dart takes its clearance from it, so the big parts come out right for your printer.")]
+        "the generator has ONE fit table and every joint of the dart takes its clearance from it, so the big parts come out right for your printer. "
+        "The same test with pictures: KEDGE_v37_fit_test_sheet.pdf. Print plate 0 with tree supports, BUILD PLATE ONLY (they hold up the round undersides of row G), 0.2 layers, 100 % infill.")]
 cr = [["Row", "What to try", "Versions (1 / 2 / 3)", "Good fit", "Now set"],
       ["A run", "Ø9 D pin through the three horizontal Ø9 holes (the pod axle's journal), the six-sided Ø6 pin through the three horizontal teardrop Ø6 holes (the leg coupler's bore)", "+0.3 / +0.4 / +0.5", "turns freely, no wobble you can feel", "+%.2f" % FIT.get("run", 0.4)],
       ["B key", "the Ø9 D pin in the vertical D holes (the arm head)", "+0.1 / +0.2 / +0.3", "slides on by hand, no turning play", "+%.2f" % FIT.get("key", 0.2)],

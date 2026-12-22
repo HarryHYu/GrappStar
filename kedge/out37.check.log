@@ -1,17 +1,21 @@
+/home/user/grappstar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/home/user/grappstar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
 {
  "static": {},
  "swing": {},
  "stops": {
   "deploy_at": 0.0,
-  "deploy_+1": 10.72,
-  "deploy_+2.5": 37.91,
+  "deploy_+1": 10.7,
+  "deploy_+2.5": 37.99,
   "fold_at_0": 0.0,
   "fold_-1": 0.0,
-  "fold_-3": 9.16,
+  "fold_-3": 9.15,
   "leg_rest_-0.5": 0.0,
   "leg_rest_+2": 93.51,
   "leg_fold_0": 0.0,
-  "leg_fold_-2": 584.68
+  "leg_fold_-2": 588.18
  },
  "slides": {
   "cover_top": {},
@@ -32,10 +36,14 @@
   "cover_top_leg_at_90": {},
   "coupler_L": {},
   "coupler_R": {},
-  "leg_coupler_L": {},
-  "leg_plug_L": {},
-  "leg_coupler_R": {},
-  "leg_plug_R": {},
+  "leg_coupler_L_out": {},
+  "leg_coupler_L_up": {},
+  "leg_plug_L_out": {},
+  "leg_plug_L_up": {},
+  "leg_coupler_R_out": {},
+  "leg_coupler_R_up": {},
+  "leg_plug_R_out": {},
+  "leg_plug_R_up": {},
   "cap_L": {},
   "drill_leg_L": {},
   "cap_R": {},
@@ -74,42 +82,58 @@
  "thin": {},
  "leads": {
   "L": {
-   "min_clear": 0.44,
-   "at": "d2.0 frame",
-   "chord_min": 4.22,
-   "chord_max": 7.81,
-   "bow_k_max": 1.46,
-   "top_z_max": 19.12,
+   "min_clear": 0.08,
+   "at": "d14.0 frame",
+   "min_to": {
+    "frame": 0.08,
+    "hatch": 2.32,
+    "cover_top": 0.58,
+    "cap_L": 9.52,
+    "drill_leg_L": 0.57,
+    "drill_leg_L_auger": 0.34
+   },
+   "chord_min": 4.16,
+   "chord_max": 8.28,
+   "bow_k_max": 1.57,
+   "top_z_max": 20.56,
    "L0": [
-    9.63,
-    9.98
+    10.37,
+    10.64
    ],
    "out_of_slot_mm": [
     20.0,
-    20.0
+    21.0
    ],
    "ok": true
   },
   "R": {
-   "min_clear": 0.44,
-   "at": "d2.0 frame",
-   "chord_min": 4.22,
-   "chord_max": 7.81,
-   "bow_k_max": 1.46,
-   "top_z_max": 19.12,
+   "min_clear": 0.08,
+   "at": "d14.0 frame",
+   "min_to": {
+    "frame": 0.08,
+    "hatch": 2.32,
+    "cover_top": 0.58,
+    "cap_R": 9.52,
+    "drill_leg_R": 0.57,
+    "drill_leg_R_auger": 0.34
+   },
+   "chord_min": 4.16,
+   "chord_max": 8.28,
+   "bow_k_max": 1.57,
+   "top_z_max": 20.56,
    "L0": [
-    9.63,
-    9.98
+    10.37,
+    10.64
    ],
    "out_of_slot_mm": [
     20.0,
-    20.0
+    21.0
    ],
    "ok": true
   }
  },
  "stops_ok": true,
  "step_deg": 1.0,
- "seconds": 471.2
+ "seconds": 1125.7
 }
 CHECK CLEAN

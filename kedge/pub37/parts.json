@@ -17,12 +17,20 @@
   "NOSE_LIP": 1.2,
   "CAM_Z": -2.4,
   "N20_L": 33.04,
-  "N20_BOX": 12.0,
+  "N20_SH": 4.0,
+  "N20_GB": 18.0,
   "N20_BOXW": 9.94,
   "N20_BOXH": 11.93,
-  "N20_CAN": [
-   12.0,
-   10.0
+  "N20_CAN_D": 12.0,
+  "N20_CAN_W": 10.0,
+  "N20_BUMP": [
+   4.0,
+   1.0
+  ],
+  "N20_TAB": 3.65,
+  "N20_SHLD": [
+   4.0,
+   0.5
   ],
   "N20_TIP": 14.985,
   "SHAFT_D": 3.0,
@@ -33,9 +41,9 @@
   "LEG_STUB": 9.5,
   "LEG_CH": [
    9.0,
-   24.5,
-   2.7,
-   7.0
+   24.0,
+   2.0,
+   11.6
   ],
   "LEG_W": 8.5,
   "LEG_W_TIP": 6.6,
@@ -56,9 +64,9 @@
   "PAD_DEG": 62.0,
   "PAD_T": 2.0,
   "DRILL_X": 50.0,
-  "DRILL_PIV_Z": 9.5,
+  "DRILL_PIV_Z": 11.0,
   "DRILL_PIV_Y": 23.0,
-  "DEPLOY_DEG": 46.75,
+  "DEPLOY_DEG": 49.75,
   "DEPLOY_TARGET": 50.0,
   "HORN_GAP": 0.15,
   "HEAD_IN": 13.45,
@@ -104,6 +112,7 @@
   "JAM_BORE": 5.0,
   "DTERM": 1.2,
   "POST_GAP": 0.15,
+  "TAB_ROOM": 0.9,
   "WAIST": 13.15,
   "RAIL_T": 2.0,
   "RAIL_T_LO": 1.5,
@@ -206,32 +215,32 @@
   ],
   "L": 160.0,
   "X_D1B": [
-   56.7,
-   58.7
+   56.6,
+   58.6
   ],
   "X_C1": [
-   62.300000000000004,
-   99.17
+   62.2,
+   99.07
   ],
   "X_MID": [
-   99.17,
-   99.47
+   99.07,
+   99.36999999999999
   ],
   "X_C2": [
-   99.47,
-   136.34
+   99.36999999999999,
+   136.23999999999998
   ],
   "X_D2": [
-   137.34,
-   139.34
+   137.23999999999998,
+   139.23999999999998
   ],
   "X_LCR": [
    26.5,
    39.5
   ],
   "X_DCR": [
-   43.5,
-   56.5
+   42.5,
+   57.5
   ],
   "LOCK_WIRE": {
    "d": 1.0,
@@ -307,10 +316,18 @@
    3.0,
    3.0
   ],
-  "LEG_CPL_FLAT": 2.28,
+  "LEG_CPL_FLAT": 2.75,
   "LEG_CPL_NF": 6,
-  "LEG_CPL_HF": 2.8,
-  "LEG_CPL_ROT": 0.0,
+  "LEG_CPL_HF": 2.75,
+  "LEG_CPL_ROT": 30.0,
+  "LEG_DRIVE_DEG": [
+   30.0,
+   150.0,
+   210.0,
+   330.0
+  ],
+  "LEG_NECK": 6.15,
+  "LEG_CPL_YA": 5.62,
   "LOBE_SKIRT_R": 2.0,
   "LEG_CPL_Y1": 11.75,
   "LEG_PLUG_Y0": 11.85,
@@ -319,14 +336,14 @@
     "path": [
      {
       "A": [
-       61.15,
-       13.450000000000001,
-       13.700000000000001
+       60.95,
+       13.25,
+       14.1
       ],
       "tA": [
        0.0,
-       0.5,
-       0.866
+       0.309,
+       0.951
       ],
       "B_local": [
        5.707275478588188,
@@ -338,18 +355,18 @@
        -0.28286037340307757,
        0.8668301765578181
       ],
-      "L0": 9.63
+      "L0": 10.37
      },
      {
       "A": [
-       61.15,
-       13.450000000000001,
-       14.9
+       60.95,
+       13.25,
+       15.299999999999999
       ],
       "tA": [
        0.0,
-       0.5,
-       0.866
+       0.309,
+       0.951
       ],
       "B_local": [
        5.707275478588188,
@@ -361,7 +378,7 @@
        -0.28286037340307757,
        0.8668301765578181
       ],
-      "L0": 9.98
+      "L0": 10.64
      }
     ],
     "r": 0.55,
@@ -371,21 +388,21 @@
     ],
     "out_of_slot": [
      20.0,
-     20.0
+     21.0
     ]
    },
    "R": {
     "path": [
      {
       "A": [
-       61.15,
-       -13.450000000000001,
-       13.700000000000001
+       60.95,
+       -13.25,
+       14.1
       ],
       "tA": [
        0.0,
-       -0.5,
-       0.866
+       -0.309,
+       0.951
       ],
       "B_local": [
        5.707275478588188,
@@ -397,18 +414,18 @@
        0.28286037340307757,
        0.8668301765578181
       ],
-      "L0": 9.63
+      "L0": 10.37
      },
      {
       "A": [
-       61.15,
-       -13.450000000000001,
-       14.9
+       60.95,
+       -13.25,
+       15.299999999999999
       ],
       "tA": [
        0.0,
-       -0.5,
-       0.866
+       -0.309,
+       0.951
       ],
       "B_local": [
        5.707275478588188,
@@ -420,7 +437,7 @@
        0.28286037340307757,
        0.8668301765578181
       ],
-      "L0": 9.98
+      "L0": 10.64
      }
     ],
     "r": 0.55,
@@ -430,43 +447,43 @@
     ],
     "out_of_slot": [
      20.0,
-     20.0
+     21.0
     ]
    }
   },
   "LAY": {
    "vtx": [
-    59.7,
+    59.6,
     0.0,
     1.6
    ],
    "ina219": [
-    103.15,
+    103.05,
     0.0,
     1.6
    ],
    "bno085": [
-    130.04,
+    129.94,
     0.0,
     1.6
    ],
    "mp1584": [
-    59.7,
+    59.6,
     0.0,
     9.2
    ],
    "drv8833_1": [
-    83.16,
+    83.06,
     0.0,
     9.2
    ],
    "drv8833_2": [
-    104.67,
+    104.57,
     0.0,
     9.2
    ],
    "bms_2s": [
-    66.5,
+    66.4,
     10.85,
     -7.8
    ],
@@ -481,18 +498,18 @@
   "ZU": 11.83,
   "CAP_HOLES": [
    [
-    37.0,
-    9.5
+    38.5,
+    9.3
    ]
   ],
   "CAP_PINS": [
    [
-    37.0,
-    9.5
+    38.5,
+    9.3
    ],
    [
-    40.4,
-    7.2
+    34.1,
+    9.5
    ]
   ],
   "TP_SCREW": [
@@ -500,10 +517,10 @@
    3.4
   ],
   "RING_XS": [
-   69.30000000000001,
-   90.17,
-   108.47,
-   129.34
+   69.2,
+   90.07,
+   108.36999999999999,
+   129.23999999999998
   ],
   "JST": {
    "jst_loop": [
@@ -561,10 +578,10 @@
    "paperclip": 4
   },
   "LEAD_SLOT": [
-   60.65,
-   61.65,
-   13.1,
-   15.5
+   60.45,
+   61.45,
+   13.5,
+   15.9
   ],
   "D1_UP": 0.3,
   "D2_WEDGE": 2.0,
@@ -604,16 +621,16 @@
   },
   "EDGE_FIX": {
    "frame": {
-    "edges": 1317,
-    "mm": 691.8,
-    "at_0p6": 1083,
-    "at_0p4": 115,
-    "at_0p25": 119,
-    "skipped": 444,
-    "expected_mm3": 119.5,
-    "removed_mm3": 127.2,
+    "edges": 1004,
+    "mm": 604.0,
+    "at_0p6": 859,
+    "at_0p4": 71,
+    "at_0p25": 74,
+    "skipped": 284,
+    "expected_mm3": 106.01,
+    "removed_mm3": 112.66,
     "pass2_edges": 0,
-    "extended": 881
+    "extended": 732
    },
    "frame_roundoff": {
     "r": 0.5,
@@ -626,8 +643,8 @@
        13.6,
        16.05
       ],
-      "removed_mm3": 0.12,
-      "voxel_estimate_mm3": 0.179
+      "removed_mm3": 0.427,
+      "voxel_estimate_mm3": 0.613
      },
      {
       "at": [
@@ -635,8 +652,8 @@
        16.8,
        16.05
       ],
-      "removed_mm3": 0.067,
-      "voxel_estimate_mm3": 0.122
+      "removed_mm3": 0.252,
+      "voxel_estimate_mm3": 0.346
      },
      {
       "at": [
@@ -644,8 +661,8 @@
        13.2,
        16.5
       ],
-      "removed_mm3": 0.029,
-      "voxel_estimate_mm3": 0.047
+      "removed_mm3": 0.107,
+      "voxel_estimate_mm3": 0.164
      },
      {
       "at": [
@@ -653,8 +670,8 @@
        13.2,
        16.5
       ],
-      "removed_mm3": 0.34,
-      "voxel_estimate_mm3": 0.472
+      "removed_mm3": 0.674,
+      "voxel_estimate_mm3": 0.942
      },
      {
       "at": [
@@ -662,8 +679,8 @@
        20.3,
        0.65
       ],
-      "removed_mm3": 0.081,
-      "voxel_estimate_mm3": 0.126
+      "removed_mm3": 0.058,
+      "voxel_estimate_mm3": 0.093
      },
      {
       "at": [
@@ -671,8 +688,7 @@
        24.0,
        0.65
       ],
-      "removed_mm3": 0.002,
-      "voxel_estimate_mm3": 0.002
+      "removed_mm3": 0.0
      },
      {
       "at": [
@@ -680,8 +696,8 @@
        6.5,
        20.5
       ],
-      "removed_mm3": 0.138,
-      "voxel_estimate_mm3": 0.204
+      "removed_mm3": 0.176,
+      "voxel_estimate_mm3": 0.256
      },
      {
       "at": [
@@ -689,8 +705,8 @@
        15.0,
        14.3
       ],
-      "removed_mm3": 0.914,
-      "voxel_estimate_mm3": 1.28
+      "removed_mm3": 0.951,
+      "voxel_estimate_mm3": 1.305
      },
      {
       "at": [
@@ -698,8 +714,8 @@
        19.4,
        -7.0
       ],
-      "removed_mm3": 0.359,
-      "voxel_estimate_mm3": 0.516
+      "removed_mm3": 0.554,
+      "voxel_estimate_mm3": 0.766
      },
      {
       "at": [
@@ -707,17 +723,62 @@
        5.9,
        21.1
       ],
-      "removed_mm3": 0.25,
-      "voxel_estimate_mm3": 0.362
+      "removed_mm3": 0.201,
+      "voxel_estimate_mm3": 0.293
      },
      {
       "at": [
        42.2,
        25.7,
-       16.3
+       16.8
       ],
-      "removed_mm3": 0.433,
-      "voxel_estimate_mm3": 0.569
+      "removed_mm3": 0.475,
+      "voxel_estimate_mm3": 0.64
+     },
+     {
+      "at": [
+       41.7,
+       17.0,
+       -5.8
+      ],
+      "removed_mm3": 0.239,
+      "voxel_estimate_mm3": 0.321
+     },
+     {
+      "at": [
+       41.4,
+       18.9,
+       -9.1
+      ],
+      "removed_mm3": 0.233,
+      "voxel_estimate_mm3": 0.362
+     },
+     {
+      "at": [
+       42.0,
+       19.6,
+       3.6
+      ],
+      "removed_mm3": 0.004,
+      "voxel_estimate_mm3": 0.01
+     },
+     {
+      "at": [
+       31.0,
+       18.6,
+       11.4
+      ],
+      "removed_mm3": 0.041,
+      "voxel_estimate_mm3": 0.064
+     },
+     {
+      "at": [
+       58.9,
+       12.8,
+       17.0
+      ],
+      "removed_mm3": 0.224,
+      "voxel_estimate_mm3": 0.381
      },
      {
       "at": [
@@ -725,8 +786,8 @@
        -13.6,
        16.05
       ],
-      "removed_mm3": 0.103,
-      "voxel_estimate_mm3": 0.152
+      "removed_mm3": 0.426,
+      "voxel_estimate_mm3": 0.605
      },
      {
       "at": [
@@ -734,8 +795,8 @@
        -16.8,
        16.05
       ],
-      "removed_mm3": 0.067,
-      "voxel_estimate_mm3": 0.122
+      "removed_mm3": 0.252,
+      "voxel_estimate_mm3": 0.345
      },
      {
       "at": [
@@ -743,8 +804,8 @@
        -13.2,
        16.5
       ],
-      "removed_mm3": 0.002,
-      "voxel_estimate_mm3": 0.002
+      "removed_mm3": 0.108,
+      "voxel_estimate_mm3": 0.165
      },
      {
       "at": [
@@ -752,8 +813,8 @@
        -13.2,
        16.5
       ],
-      "removed_mm3": 0.3,
-      "voxel_estimate_mm3": 0.406
+      "removed_mm3": 0.674,
+      "voxel_estimate_mm3": 0.942
      },
      {
       "at": [
@@ -761,8 +822,8 @@
        -20.3,
        0.65
       ],
-      "removed_mm3": 0.081,
-      "voxel_estimate_mm3": 0.126
+      "removed_mm3": 0.058,
+      "voxel_estimate_mm3": 0.093
      },
      {
       "at": [
@@ -770,8 +831,7 @@
        -24.0,
        0.65
       ],
-      "removed_mm3": 0.002,
-      "voxel_estimate_mm3": 0.002
+      "removed_mm3": 0.0
      },
      {
       "at": [
@@ -779,8 +839,8 @@
        -6.5,
        20.5
       ],
-      "removed_mm3": 0.156,
-      "voxel_estimate_mm3": 0.239
+      "removed_mm3": 0.176,
+      "voxel_estimate_mm3": 0.255
      },
      {
       "at": [
@@ -788,8 +848,8 @@
        -15.0,
        14.3
       ],
-      "removed_mm3": 0.847,
-      "voxel_estimate_mm3": 1.194
+      "removed_mm3": 0.951,
+      "voxel_estimate_mm3": 1.305
      },
      {
       "at": [
@@ -797,8 +857,8 @@
        -19.4,
        -7.0
       ],
-      "removed_mm3": 0.353,
-      "voxel_estimate_mm3": 0.513
+      "removed_mm3": 0.559,
+      "voxel_estimate_mm3": 0.774
      },
      {
       "at": [
@@ -806,20 +866,66 @@
        -5.9,
        21.1
       ],
-      "removed_mm3": 0.25,
-      "voxel_estimate_mm3": 0.362
+      "removed_mm3": 0.201,
+      "voxel_estimate_mm3": 0.293
      },
      {
       "at": [
        42.2,
        -25.7,
-       16.3
+       16.8
       ],
-      "removed_mm3": 0.221,
-      "voxel_estimate_mm3": 0.303
+      "removed_mm3": 0.475,
+      "voxel_estimate_mm3": 0.64
+     },
+     {
+      "at": [
+       41.7,
+       -17.0,
+       -5.8
+      ],
+      "removed_mm3": 0.239,
+      "voxel_estimate_mm3": 0.321
+     },
+     {
+      "at": [
+       41.4,
+       -18.9,
+       -9.1
+      ],
+      "removed_mm3": 0.234,
+      "voxel_estimate_mm3": 0.362
+     },
+     {
+      "at": [
+       42.0,
+       -19.6,
+       3.6
+      ],
+      "removed_mm3": 0.004,
+      "voxel_estimate_mm3": 0.01
+     },
+     {
+      "at": [
+       31.0,
+       -18.6,
+       11.4
+      ],
+      "removed_mm3": 0.041,
+      "voxel_estimate_mm3": 0.064
+     },
+     {
+      "at": [
+       58.9,
+       -12.8,
+       17.0
+      ],
+      "removed_mm3": 0.224,
+      "voxel_estimate_mm3": 0.381
      }
     ],
-    "removed_mm3": 5.115
+    "filled_mm3": 0.275,
+    "removed_mm3": 9.238
    },
    "tail_plate": {
     "edges": 482,
@@ -834,28 +940,28 @@
     "extended": 201
    },
    "cover_top": {
-    "edges": 512,
-    "mm": 206.8,
-    "at_0p6": 484,
-    "at_0p4": 14,
+    "edges": 488,
+    "mm": 202.3,
+    "at_0p6": 461,
+    "at_0p4": 13,
     "at_0p25": 14,
-    "skipped": 11,
-    "expected_mm3": 36.88,
-    "removed_mm3": 36.72,
+    "skipped": 20,
+    "expected_mm3": 36.09,
+    "removed_mm3": 35.82,
     "pass2_edges": 0,
-    "extended": 305
+    "extended": 357
    },
    "hatch": {
-    "edges": 48,
-    "mm": 82.3,
-    "at_0p6": 42,
-    "at_0p4": 4,
-    "at_0p25": 2,
+    "edges": 22,
+    "mm": 42.7,
+    "at_0p6": 22,
+    "at_0p4": 0,
+    "at_0p25": 0,
     "skipped": 4,
-    "expected_mm3": 14.16,
-    "removed_mm3": 15.87,
+    "expected_mm3": 7.69,
+    "removed_mm3": 8.71,
     "pass2_edges": 0,
-    "extended": 22
+    "extended": 14
    },
    "nose": {
     "edges": 147,
@@ -870,40 +976,40 @@
     "extended": 126
    },
    "righting_leg": {
-    "edges": 438,
-    "mm": 430.6,
-    "at_0p6": 419,
+    "edges": 266,
+    "mm": 218.3,
+    "at_0p6": 247,
     "at_0p4": 0,
     "at_0p25": 19,
     "skipped": 37,
-    "expected_mm3": 76.82,
-    "removed_mm3": 78.16,
+    "expected_mm3": 38.62,
+    "removed_mm3": 38.92,
     "pass2_edges": 0,
-    "extended": 367
+    "extended": 244
    },
    "drill_leg_L": {
-    "edges": 93,
-    "mm": 73.1,
+    "edges": 103,
+    "mm": 71.3,
     "at_0p6": 85,
-    "at_0p4": 4,
-    "at_0p25": 4,
-    "skipped": 6,
-    "expected_mm3": 12.63,
-    "removed_mm3": 13.11,
+    "at_0p4": 9,
+    "at_0p25": 9,
+    "skipped": 13,
+    "expected_mm3": 12.26,
+    "removed_mm3": 12.68,
     "pass2_edges": 0,
-    "extended": 49
+    "extended": 77
    },
    "drill_leg_R": {
-    "edges": 93,
-    "mm": 73.1,
+    "edges": 103,
+    "mm": 71.3,
     "at_0p6": 85,
-    "at_0p4": 4,
-    "at_0p25": 4,
-    "skipped": 6,
-    "expected_mm3": 12.63,
-    "removed_mm3": 13.11,
+    "at_0p4": 9,
+    "at_0p25": 9,
+    "skipped": 13,
+    "expected_mm3": 12.26,
+    "removed_mm3": 12.68,
     "pass2_edges": 0,
-    "extended": 51
+    "extended": 79
    }
   }
  },
@@ -933,7 +1039,7 @@
     52.6,
     41.6
    ],
-   "volume_cm3": 41.15,
+   "volume_cm3": 41.41,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1029,16 +1135,16 @@
     0,
     0
    ],
-   "note": "Deploy lid (PETG, v37): the cover over the deploy N20 (the leg bridge's floor, the hump 0.05 over the worm box holds the motor down); goes on at run sheet step 10, after the deploy N20 and the drill leads (they pass its two edge notches), before the covers: slides forward so its two front tongues (2.05 x 1.6, flat on the bed: v36's 1.75 x 1.2 tabs snapped under supports) go under the front block's roof, its two rear tabs (3 x 5) sit under the top cover's front end. No screw (no frame within reach for an insert); the motor itself is held by its shaft in both couplers",
+   "note": "Deploy lid (PETG, v37): the cover over the deploy N20 (the leg bridge's floor; a plain plate 1.2 thick, 0.05 over the worm box: it holds the motor down); goes on at run sheet step 10, after the deploy N20 and the drill leads (they pass its two edge notches), before the covers: slides forward so its two front tongues (2.05 x 1.6, flat on the bed) go under the front block's roof, its two rear tabs (3 x 5 x 2.4) sit under the top cover's front end. No screw (no frame within reach for an insert); the motor itself is held by its shaft in both couplers",
    "parent": null,
    "printable": true,
-   "orient": "flat underside on the bed (the tabs and the hump rise from it; the hump's ceiling bridges 10 mm), PETG",
+   "orient": "upside down: its flat top on the bed (tongues and rear tabs too); only the half step behind the motor hangs 1.2 over it, PETG",
    "dims": [
-    24.0,
+    24.6,
     21.9,
-    4.9
+    2.4
    ],
-   "volume_cm3": 0.69,
+   "volume_cm3": 0.52,
    "watertight": true,
    "nsolids": 1,
    "material": "PETG",
@@ -1213,7 +1319,7 @@
     15.0,
     26.5
    ],
-   "volume_cm3": 2.33,
+   "volume_cm3": 2.24,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1239,16 +1345,16 @@
     0,
     0
    ],
-   "note": "Deck 1 (PPA-CF plate 1.2, v37): over the cells with the VTX, BNO085 (flat) and INA219; slides in from the tail 0.3 under the rail lips (x 58.7..129.2), riding over the two TPU cell clamps, front tongue into the front bulkhead's slot (the stop), two tail tongues into the tail cover's pockets. No click, no hook: the clamps push it up 0.3 against the lips",
+   "note": "Deck 1 (PPA-CF plate 1.2, v37): over the cells with the VTX, BNO085 (flat) and INA219; slides in from the tail 0.3 under the rail lips (x 58.6..129.2), riding over the two TPU cell clamps, front tongue into the front bulkhead's slot (the stop), two tail tongues into the tail cover's pockets. No click, no hook: the clamps push it up 0.3 against the lips",
    "parent": null,
    "printable": true,
    "orient": "flat on the bed (layers in x-y)",
    "dims": [
-    100.9,
+    101.0,
     22.0,
     1.2
    ],
-   "volume_cm3": 2.48,
+   "volume_cm3": 2.55,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1353,7 +1459,7 @@
     21.7,
     1.2
    ],
-   "volume_cm3": 2.38,
+   "volume_cm3": 2.44,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1388,7 +1494,7 @@
     36.4,
     12.1
    ],
-   "volume_cm3": 4.04,
+   "volume_cm3": 4.14,
    "watertight": true,
    "nsolids": 1,
    "sgn": -1,
@@ -1416,14 +1522,14 @@
     0,
     0
    ],
-   "note": "\u00d86 leg coupler (PPA-CF, v37 round 4): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to 9.5; the stub's D flat drives it), six drive flats at 2.80 round its outside plus the D flat on top: snug in the leg cheek's six-flat bore (the flats share the torque; no backlash), its round arcs run in the knuckle wall's bore and pass the plug bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in. At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor",
+   "note": "\u00d86 leg coupler (PPA-CF, v37 round 5): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to 9.5; the stub's D flat drives it), six even flats at 2.75 round its outside: it goes into the leg cheek in any of six turns, where four side flats drive (two opposite pairs; no backlash); its round corners run in the knuckle wall's bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in. At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor",
    "parent": "righting_leg",
    "printable": true,
-   "orient": "lying on its D flat, PPA-CF",
+   "orient": "lying on one of its six flats, the hole for the motor stub sideways, PPA-CF",
    "dims": [
-    5.6,
-    6.4,
-    5.3
+    6.0,
+    6.1,
+    5.5
    ],
    "volume_cm3": 0.12,
    "watertight": true,
@@ -1446,14 +1552,14 @@
     0,
     0
    ],
-   "note": "\u00d86 leg coupler (PPA-CF, v37 round 4): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to 9.5; the stub's D flat drives it), six drive flats at 2.80 round its outside plus the D flat on top: snug in the leg cheek's six-flat bore (the flats share the torque; no backlash), its round arcs run in the knuckle wall's bore and pass the plug bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in. At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor",
+   "note": "\u00d86 leg coupler (PPA-CF, v37 round 5): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to 9.5; the stub's D flat drives it), six even flats at 2.75 round its outside: it goes into the leg cheek in any of six turns, where four side flats drive (two opposite pairs; no backlash); its round corners run in the knuckle wall's bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in. At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor",
    "parent": "righting_leg",
    "printable": true,
-   "orient": "lying on its D flat, PPA-CF",
+   "orient": "lying on one of its six flats, the hole for the motor stub sideways, PPA-CF",
    "dims": [
-    5.6,
-    6.4,
-    5.3
+    6.0,
+    6.1,
+    5.5
    ],
    "volume_cm3": 0.12,
    "watertight": true,
@@ -1539,12 +1645,12 @@
    "pos": [
     50.0,
     23.0,
-    9.5
+    11.0
    ],
    "axis": "y",
    "deg": [
     0,
-    46.75
+    49.75
    ],
    "note": "Drill arm (PPA-CF): round head on the \u00d89 D coupler between the rail journal and the cap (no glue: the cap retains it, the D flat keys it), keel HORN on the inner 5.4 mm (its leading face is the deploy stop face, radial, 18 mm long; bears on the lobe about 11 to 18.5 from the pivot), fold lug (fold stop), thrust shoulder, bushing that holds the drill gearmotor by its can; the motor leads leave by a \u00d82.8 hole from behind the can to the shoulder's top (round 3)",
    "parent": null,
@@ -1553,9 +1659,9 @@
    "dims": [
     34.0,
     18.9,
-    27.4
+    27.2
    ],
-   "volume_cm3": 3.85,
+   "volume_cm3": 3.73,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -1761,18 +1867,18 @@
     0,
     0
    ],
-   "note": "Drill motor leads, the free span from the rail's lead slot (x 60.6..61.6, z 13.1..15.5: it grips them) to the arm's lead hole, as it lies with the pod folded: a fixed length (set at step 9), an easy curve folded (the longest reach), bowed up and out as the pod deploys (check37 solves that shape at every angle)",
+   "note": "Drill motor leads, the free span from the rail's lead slot (x 60.5..61.5, z 13.5..15.9: it grips them) to the arm's lead hole, as it lies with the pod folded: a fixed length (set at step 9), an easy curve folded (the longest reach), bowed up and out as the pod deploys (check37 solves that shape at every angle)",
    "parent": null,
    "printable": false,
    "orient": null,
    "dims": [
-    6.7,
+    6.6,
     6.5,
-    6.5
+    7.6
    ],
    "volume_cm3": 0.02,
    "watertight": true,
-   "nsolids": 2,
+   "nsolids": 1,
    "mass_g": 0.0,
    "flex": "lead"
   },
@@ -1796,9 +1902,9 @@
    "printable": false,
    "orient": null,
    "dims": [
-    41.0,
+    41.2,
     6.9,
-    6.2
+    6.7
    ],
    "volume_cm3": 0.15,
    "watertight": true,
@@ -1813,12 +1919,12 @@
    "pos": [
     50.0,
     -23.0,
-    9.5
+    11.0
    ],
    "axis": "y",
    "deg": [
     0,
-    46.75
+    49.75
    ],
    "note": "Drill arm (PPA-CF): round head on the \u00d89 D coupler between the rail journal and the cap (no glue: the cap retains it, the D flat keys it), keel HORN on the inner 5.4 mm (its leading face is the deploy stop face, radial, 18 mm long; bears on the lobe about 11 to 18.5 from the pivot), fold lug (fold stop), thrust shoulder, bushing that holds the drill gearmotor by its can; the motor leads leave by a \u00d82.8 hole from behind the can to the shoulder's top (round 3)",
    "parent": null,
@@ -1827,9 +1933,9 @@
    "dims": [
     34.0,
     18.9,
-    27.4
+    27.2
    ],
-   "volume_cm3": 3.85,
+   "volume_cm3": 3.73,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -2035,18 +2141,18 @@
     0,
     0
    ],
-   "note": "Drill motor leads, the free span from the rail's lead slot (x 60.6..61.6, z 13.1..15.5: it grips them) to the arm's lead hole, as it lies with the pod folded: a fixed length (set at step 9), an easy curve folded (the longest reach), bowed up and out as the pod deploys (check37 solves that shape at every angle)",
+   "note": "Drill motor leads, the free span from the rail's lead slot (x 60.5..61.5, z 13.5..15.9: it grips them) to the arm's lead hole, as it lies with the pod folded: a fixed length (set at step 9), an easy curve folded (the longest reach), bowed up and out as the pod deploys (check37 solves that shape at every angle)",
    "parent": null,
    "printable": false,
    "orient": null,
    "dims": [
-    6.7,
+    6.6,
     6.5,
-    6.5
+    7.6
    ],
    "volume_cm3": 0.02,
    "watertight": true,
-   "nsolids": 2,
+   "nsolids": 1,
    "mass_g": 0.0,
    "flex": "lead"
   },
@@ -2070,9 +2176,9 @@
    "printable": false,
    "orient": null,
    "dims": [
-    41.0,
+    41.2,
     6.9,
-    6.2
+    6.7
    ],
    "volume_cm3": 0.15,
    "watertight": true,
@@ -2087,12 +2193,12 @@
    "pos": [
     50.0,
     0.0,
-    9.5
+    11.0
    ],
    "axis": "y",
    "deg": [
     0,
-    46.75
+    49.75
    ],
    "note": "\u00d89 D coupler (PPA-CF): press-fit D socket (no glue) on the deploy N20's full-length stub; runs in the frame's U-slot journal and rail bore, through the arm head's D bore (key fit, no glue), its \u00d88 outer end in the cap's blind bore: the pod sits on an axle held on both sides, the N20 stub only drives it",
    "parent": null,
@@ -2100,10 +2206,10 @@
    "orient": "lying on its D flat (layers along the axle), PPA-CF",
    "dims": [
     9.0,
-    22.6,
+    22.2,
     8.4
    ],
-   "volume_cm3": 1.32,
+   "volume_cm3": 1.28,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -2124,12 +2230,12 @@
    "pos": [
     50.0,
     0.0,
-    9.5
+    11.0
    ],
    "axis": "y",
    "deg": [
     0,
-    46.75
+    49.75
    ],
    "note": "\u00d89 D coupler (PPA-CF): press-fit D socket (no glue) on the deploy N20's full-length stub; runs in the frame's U-slot journal and rail bore, through the arm head's D bore (key fit, no glue), its \u00d88 outer end in the cap's blind bore: the pod sits on an axle held on both sides, the N20 stub only drives it",
    "parent": null,
@@ -2137,10 +2243,10 @@
    "orient": "lying on its D flat (layers along the axle), PPA-CF",
    "dims": [
     9.0,
-    22.6,
+    22.2,
     8.4
    ],
-   "volume_cm3": 1.32,
+   "volume_cm3": 1.28,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -2229,11 +2335,11 @@
    "printable": false,
    "orient": null,
    "dims": [
-    11.9,
     12.0,
-    33.0
+    10.9,
+    34.2
    ],
-   "volume_cm3": 3.95,
+   "volume_cm3": 3.74,
    "watertight": true,
    "nsolids": 1
   },
@@ -2285,11 +2391,11 @@
    "printable": false,
    "orient": null,
    "dims": [
-    11.9,
     12.0,
-    33.0
+    10.9,
+    34.2
    ],
-   "volume_cm3": 3.95,
+   "volume_cm3": 3.74,
    "watertight": true,
    "nsolids": 1
   },
@@ -2301,12 +2407,12 @@
    "pos": [
     50.0,
     0.0,
-    9.5
+    11.0
    ],
    "axis": "y",
    "deg": [
     0,
-    46.75
+    49.75
    ],
    "note": "deploy N20 output shaft, stubs trimmed to |y| 15.0, both in the couplers",
    "parent": null,
@@ -2484,10 +2590,10 @@
    "orient": null,
    "dims": [
     42.2,
-    19.9,
+    15.3,
     6.0
    ],
-   "volume_cm3": 5.06,
+   "volume_cm3": 2.65,
    "watertight": true,
    "nsolids": 1
   },
@@ -2821,7 +2927,7 @@
    "dims": [
     139.6,
     62.1,
-    31.6
+    31.4
    ],
    "volume_cm3": 0.62,
    "watertight": true,
@@ -2849,7 +2955,7 @@
    "dims": [
     135.1,
     48.6,
-    26.5
+    26.3
    ],
    "volume_cm3": 0.35,
    "watertight": true,
@@ -2870,7 +2976,7 @@
     0,
     0
    ],
-   "note": "OPTIONAL nose putty (14.6 g at 9 g/cm3 fills 1.62 cm3): the lower TPU nose hollow under the camera, pressed in before the nose goes on",
+   "note": "OPTIONAL nose putty: the lower TPU nose hollow under the camera holds about 3.6 g (0.40 cm3 at 9 g/cm3), pressed in before the nose goes on",
    "parent": null,
    "printable": false,
    "orient": null,

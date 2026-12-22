@@ -1,4 +1,4 @@
-# Dart firmware report (kedge-dart-v4.5, dart v37, 22 Dec 2026)
+# Dart firmware report (kedge-dart-v4.6, dart v37, 22 Dec 2026)
 
 How it was tested, what was decided, what is still a guess. The documents to work with are README.md, WIRING.md,
 BENCH_TEST.md, API.md and FAILURE_MODES.md. Reports on older darts (v29 to v35) are in git history.
@@ -6,32 +6,42 @@ BENCH_TEST.md, API.md and FAILURE_MODES.md. Reports on older darts (v29 to v35) 
 On real hardware so far: v4.4 booted on the bare XIAO on 12 Dec 2026 and answered over its WiFi. No motor, sensor or battery
 has been driven by this firmware yet.
 
-## What is new in v4.5
+## What is new in v4.6
 
-`kedge/entry37.py` showed that the pods cannot push the screws into the ground. When the tips touch (17 of 46.75 deg) the
-pods lift the tail, up to 24 deg, at half speed and about 110 mA, and the screws then pull the tail down again in 5 s or
-more. Against a model of that ground (now in both PC tests and in the simulator) v4.4:
+Two things the hand calculation of the final v37 showed: the pods now swing 49.75 deg (tips touch at 18.2 deg), and the
+hardest landing can turn a pod's printed coupler on the motor shaft by up to 16 deg. The damaged side of the coupler is the
+one that folds the pod; the side that pushes it down stays good. The PC model now has pods that hang 0, 8 or 16 deg lower than
+the motor says, both or one side only, and runs righting, anchor and release with each. What came out:
 
-- took that load for soil in some runs and ended with a false `pods_time_limit`;
-- started the drills only about 0.2 s before the tips touched (less with fast pods);
-- stopped the drills 3 s after the pods, whether or not the screws were in, and then reported a plain `anchored`.
+- **`/auto` does not fold the pods first.** After a slip, folding takes the motor up to 16 deg past its old zero. A count
+  started there reaches "down" too early, and pods held by firm soil at 36 of 50 deg passed for down. Without folding first,
+  every slip case ends at 44 deg or more.
+- A release, or a pod roll that did not work, does fold them. The program then sees that the motor turned further back than
+  it went down, and keeps that difference.
+- The tilt after a pod roll was taken for a slope, so the drills stopped with the screws 35 to 38 of 46 mm in. Now 42 or more.
+- With the attitude sensor silent just after the landing, the dart anchored as it lay, also on its back. It now waits up to 4 s.
+- `podsTravelMs` 1550 (was 1400).
 
-Changed: the pods wait at about 10 deg until the drills are at full speed; the time the pods need is judged with the load
-seen; the drills run 5 to 25 s after the pods, until the tilt says that the tail is down; warning `tail_up` when it is
-not; the release unscrews for 6 s first; holding `!` until the pods stop resets a wrong travel count (the way out of a
-false `PODS_JAM`); every event line now fits the 63 characters of the sketch's queue (longer ones were cut).
+## What came in v4.5
+
+`kedge/entry37.py` showed that the pods cannot push the screws into the ground: when the tips touch, the pods lift the tail, at
+half speed and about 110 mA, and the screws then pull the tail down again in 5 s or more. So the pods wait at about 10 deg
+until the drills are at full speed; the time the pods need is judged with the load seen; the drills run 5 to 25 s after the
+pods, until the tilt says that the tail is down; warning `tail_up` when it is not; the release unscrews for 6 s first; holding
+`!` until the pods stop resets a wrong travel count (the way out of a false `PODS_JAM`); every event line fits the 63
+characters of the sketch's queue.
 
 ## Tests (on a PC, `test/run_tests.sh`)
 
 | What | Result |
 |---|---|
-| Logic checks with a model of motors, soil and battery | 343 of 343 |
+| Logic checks with a model of motors, soil and battery | 364 of 364 |
 | Fuzz: random keys, commands, faults and soils, 12 rules checked at every step | no rule broken |
 | Replays of runs that failed in the past | pass |
 | The real sketch in a simulator, over HTTP | 16 of 16 |
 | The Jetson's own dart client against that simulator | 10 of 10 |
 | The control page in a real browser (Chromium) | 12 of 12 |
-| Compile for the XIAO ESP32S3 (esp32 core 3.3.12) | 1,026,231 bytes (30 %), RAM 70,900 bytes (21 %), no warnings |
+| Compile for the XIAO ESP32S3 (esp32 core 3.3.12) | 1,026,579 bytes (30 %), RAM 70,916 bytes (21 %), no warnings |
 
 ## Decisions
 
@@ -48,14 +58,16 @@ false `PODS_JAM`); every event line now fits the 63 characters of the sketch's q
 
 ## Numbers that are guesses (BENCH_TEST.md measures them, `Tuning` in `kedge_logic.h` holds them)
 
-`podsTravelMs` 1400, `kickSwingMs` 3800, all stall and free currents (deploy line 150 mA, 160 in the pods step; leg 150;
-drill pair 600 and 700), `podsLoadedMa` 80, `podsLoadSpeed` 0.45, `podsTouchFrac` 0.37, `drillLeadMs` 6000, `drillAfterMs`
+`podsTravelMs` 1550, `kickSwingMs` 3800, all stall and free currents (deploy line 150 mA, 160 in the pods step; leg 150;
+drill pair 600 and 700), `podsLoadedMa` 80, `podsLoadSpeed` 0.45, `podsTouchFrac` 0.37, `podsPlayMin` 0.05 and `podsPlayMax` 0.4, `drillLeadMs` 6000, `drillAfterMs`
 5000 and `drillAfterMaxMs` 25000, `tailDownDeg` 5, `impactG` 3.5, `lowRailV` 5.6.
 
 ## Known limits
 
 - One dead drill, or a drill wired backwards, cannot be detected: check the turning directions on the bench.
 - A leg jam in the last 40 % of the way back is not noticed.
+- After a slipped coupler, folding by hand and then very firm soil: the pods can stop at 36 of 50 deg and be reported as down.
+- One slipped pod stays hanging a little low after a release: the good one stops the motor.
 - A manual key at a very low speed setting is stopped by the 8 s limit only, not by the current.
 - After hand keys in soil a false `PODS_JAM` can stay although the pods are up: hold `!` until they stop, or fold them and power off
   and on.

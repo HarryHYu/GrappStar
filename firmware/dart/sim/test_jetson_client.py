@@ -128,7 +128,7 @@ class JetsonClientTest(unittest.TestCase):
         s = self.d.wait_phase("ANCHORED", 45.0)
         self.assertEqual(s["seq"], "anchored"); self.assertEqual(s["warnings"], [])
         st = self.sim("/sim/state")
-        self.assertEqual(st["kick_pos"], 0); self.assertEqual(st["deploy_pos"], 1400)   # v34 belly down: no righting, leg folded
+        self.assertEqual(st["kick_pos"], 0); self.assertEqual(st["deploy_pos"], 1550)   # v34 belly down: no righting, leg folded
         with self.assertRaises(self.m.DartRefused) as cm:
             self.d.auto()
         self.assertIn("already anchored", cm.exception.reason)

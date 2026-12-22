@@ -3,12 +3,12 @@
 // Motor plant (currents are rail mA at PWM duty 255 and scale with duty / 255; travel speed scales the same way):
 //   kick    the RIGHTING LEG on the old kick channel: position 0..3800 ms of travel, 0 = folded (groove floor), 3800 =
 //           its far stop (the bed in the nose top). free 25, lifting the dart 70, stalled at either end (or kick_jam) 185.
-//   deploy  position 0..1400 (0 = pods up / stowed). free 30, rolling the dart 70, stalled at either end (or deploy_jam) 185.
+//   deploy  position 0..1550 (0 = pods up / stowed). free 30, rolling the dart 70, stalled at either end (or deploy_jam) 185.
 //   drills  140 spinning in air, 420 digging (forward while the pods are low enough to reach the soil), 200 reversing,
 //           700 when jammed (drill_jam).
 //   foot    not wired (DRV#2 B): draws nothing.
-// Ground (knob ground=<s>, dart v37, kedge/entry37.py): the drill tips touch the ground at 17.3 of the 46.75 deg pods
-// swing. From there they carry the tail (up to 24 deg, the BNO085 reads it), the deploy draws 112 and turns at 45 %.
+// Ground (knob ground=<s>, dart v37, kedge/entry37.py): the drill tips touch the ground at 18.2 of the 49.75 deg pods
+// swing. From there they carry the tail (up to 26 deg, the BNO085 reads it), the deploy draws 112 and turns at 45 %.
 // After <s> seconds of turning on the ground the screws bite and pull the tail back down at 8 mm/s.
 // Attitude (knob pose=<tilt deg>[&side=-1|1]): the BNO085 reads gravity from it while no trace plays. When a trace
 // ends, the plant takes over from the trace's last (resting) gravity, so a righting move can act on that pose. Belly up (tilt 110
@@ -40,7 +40,7 @@ enum { DEPLOY, KICK, DRILLS, FOOT, NMOT };
 const char* const MOTOR_NAME[NMOT] = {"deploy", "kick", "drills", "foot"};
 const int PIN_A[NMOT] = {1, 3, 7, 43}, PIN_B[NMOT] = {2, 4, 8, 44};   // D0/D1, D2/D3, D8/D9, D6/D7
 
-const double KICK_TRAVEL = 3800, DEPLOY_TRAVEL = 1400, DEPLOY_DIG = 900;
+const double KICK_TRAVEL = 3800, DEPLOY_TRAVEL = 1550, DEPLOY_DIG = 900;
 const double KICK_FREE = 25, KICK_LIFT = 70, STALL = 185, DEPLOY_FREE = 30, DEPLOY_ROLL = 70;
 const double DRILL_AIR = 140, DRILL_DIG = 420, DRILL_REV = 200, DRILL_JAM = 700;
 const double DEPLOY_TAIL = 112, TAIL_RATE = 0.45, SINK_MM_S = 8;
@@ -80,9 +80,9 @@ bool soilStuck(uint64_t now) {
 }
 double tailMm() {   // how far the tips hold the tail off the ground
   if (ground < 0 || inv || flankRest > 0) return 0;
-  return std::max(0.0, 102.6 * sin(46.75 * deployPos / DEPLOY_TRAVEL * M_PI / 180) - 30.5 - tipIn);
+  return std::max(0.0, 102.6 * sin(49.75 * deployPos / DEPLOY_TRAVEL * M_PI / 180) - 32.0 - tipIn);
 }
-double tailDeg() { return tailMm() * 24.2 / 44.2; }
+double tailDeg() { return tailMm() * 26.2 / 46.3; }
 bool lifting() { return inv && !K.legAir && kickPos >= LEG_LIFT_AT; }
 void setPose(double t, int sd) { tilt = t; side = sd; inv = t >= 110; flankRest = (!inv && t >= 15) ? t : 0; if (inv) invRest = t; rollFrom = -1; attOn = true; }
 // move the legs for the time since the last call, with the drive that was in force during that time
@@ -346,14 +346,14 @@ static bool parseBool(const std::string& v, bool& out) {
 //                    reads it and the leg and the pods move it (see the top of this file). side alone flips the flank.
 //   leg_air=0|1      belly up in a hollow: the leg meets nothing and swings in air to its far stop
 //   rail_v=<volts>   motor rail voltage read by the INA219 (default 7.6)
-//   kick_pos=<0..3800>, deploy_pos=<0..1400>        put the leg / the pods somewhere
+//   kick_pos=<0..3800>, deploy_pos=<0..1550>        put the leg / the pods somewhere
 //   imu_dead=0|1     BNO085 stops sending reports
 //   bno_reset=1      BNO085 resets: all reports off until re-enabled, wasReset() true once
 //   imu_xfer_us=<us> simulated I2C time of each sh2_service() call that moves data (default 0)
 //   accel_noise=<m/s^2>  accelerometer noise amplitude (default 0.02)
 //   ground=<s>       on soil: the tips lift the tail, the screws bite after <s> seconds (see the top; 1e9 = never, -1 = no ground)
 //   drill_gear_reverse=0|1  a reversing gear stage in the sleeve tips (v32 as built: none, default 0)
-//   soil_at=<0..1400>  v4.1 soil: past it the pods move only 300 ms after each deploy (re)start, with the drills on (-1 = off)
+//   soil_at=<0..1550>  v4.1 soil: past it the pods move only 300 ms after each deploy (re)start, with the drills on (-1 = off)
 bool setKnob(const std::string& key, const std::string& v, std::string& err) {
   Lock l(mu);
   advance();

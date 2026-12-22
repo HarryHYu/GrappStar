@@ -262,7 +262,7 @@ class SimTest(unittest.TestCase):
         self.assertIsInstance(s["t_launch_ms"], int); self.assertIsInstance(s["t_land_ms"], int)
         self.assertTrue(150 < s["t_land_ms"] - s["t_launch_ms"] < 2000, s)
         st = self.sim_state()
-        self.assertEqual(st["kick_pos"], 0); self.assertEqual(st["deploy_pos"], 1400)   # v34: belly down, no righting: the leg stays folded
+        self.assertEqual(st["kick_pos"], 0); self.assertEqual(st["deploy_pos"], 1550)   # v34: belly down, no righting: the leg stays folded
         self.assertTrue(all(m["dir"] == 0 for m in st["motors"].values()))
 
     def test_08_flightlog_after_landing(self):
@@ -376,7 +376,7 @@ class SimTest(unittest.TestCase):
             self.assertIn("deploy + drills", seqs)
             self.assertEqual(s["fault"], None)
             st = self.sim_state()
-            self.assertEqual(st["tilt"], 0); self.assertEqual(st["kick_pos"], 0); self.assertEqual(st["deploy_pos"], 1400)
+            self.assertEqual(st["tilt"], 0); self.assertEqual(st["kick_pos"], 0); self.assertEqual(st["deploy_pos"], 1550)
             self.assertEqual(s["orient"], "upright")
             code, body = self.get("/release")
             self.assertEqual(code, 200, body)
@@ -449,7 +449,7 @@ class SimTest(unittest.TestCase):
         self.get("/stop")
 
     def test_14_v41_milling_deploy_in_soil(self):
-        # the pods stall in soil from 500 of 1400: the anchor mills them down to the stop instead of stopping there
+        # the pods stall in soil from 500 of 1550: the anchor mills them down to the stop instead of stopping there
         self.get("/stop"); time.sleep(0.3)
         self.sim_set(kick_pos=0, deploy_pos=0, soil_at=500)
         try:
@@ -483,7 +483,7 @@ class SimTest(unittest.TestCase):
             s = self.wait_for(lambda s: s["phase"] in ("ANCHORED", "FAULT"), 30.0, "anchored", poll=0.3)
             self.assertEqual(s["phase"], "ANCHORED", s)
             self.assertIn("depth_limited", s["warnings"])
-            self.assertLess(self.sim_state()["deploy_pos"], 1400, "pods stopped part way")
+            self.assertLess(self.sim_state()["deploy_pos"], 1550, "pods stopped part way")
         finally:
             self.sim_set(drill_jam=0)
             self.get("/stop")
@@ -510,7 +510,7 @@ class SimTest(unittest.TestCase):
             self.assertEqual((s["phase"], s["warnings"]), ("ANCHORED", []), s)
             self.assertEqual([q for q in seqs if not q.startswith("righting")], ["deploy + drills", "drills finishing", "anchored"])
             self.assertGreater(up, 12, "the tail came up")
-            self.assertLess(w["tail_deg"], 5); self.assertGreater(w["drill_mm"], 30); self.assertEqual(w["deploy_pos"], 1400)
+            self.assertLess(w["tail_deg"], 5); self.assertGreater(w["drill_mm"], 30); self.assertEqual(w["deploy_pos"], 1550)
             # and screws that never bite: it says so
             self.get("/release"); self.wait_for(lambda s: s["seq"] == "released", 40.0, "released", poll=0.3)
             self.sim_set(deploy_pos=0, ground=1e9)

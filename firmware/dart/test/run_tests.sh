@@ -19,8 +19,9 @@ for seed in 20261103 1; do
   if ./fuzz_logic --quick $seed > out/fuzz_$seed.log 2>&1; then tail -18 out/fuzz_$seed.log; else tail -40 out/fuzz_$seed.log; echo "FUZZ FAILED (seed $seed, out/fuzz_$seed.log)"; exit 1; fi
 done
 # episodes that once failed in full runs, replayed alone (v4.1: seed 8 episode 4747, a refused press of the other
-# direction restarted the 2 s hold cap; seeds 3, 5 and 1: test-side classification of documented limits)
-for ep in "8 4748 4747" "3 741 740" "5 6168 6167" "1 1774 1773" "3 5452 5451" "8 2822 2821" "2 572 571" "1 5683 5682" "1 3730 3729"; do
+# direction restarted the 2 s hold cap; seeds 3, 5 and 1: test-side classification of documented limits; v4.6: seed 11
+# episode 1927, the attitude sensor silent just at the landing: no righting)
+for ep in "8 4748 4747" "3 741 740" "5 6168 6167" "1 1774 1773" "3 5452 5451" "8 2822 2821" "2 572 571" "1 5683 5682" "1 3730 3729" "11 1928 1927"; do
   if ! ./fuzz_logic $ep > out/fuzz_replay.log 2>&1; then tail -30 out/fuzz_replay.log; echo "FUZZ REPLAY FAILED ($ep)"; exit 1; fi
 done
 echo "fuzz replays of past failures: PASS"

@@ -21,8 +21,8 @@ ok:   boot after watchdog reset: phase FAULT (WATCHDOG)
 == auto anchor (belly down: no righting)
 ok:   auto accepted from IDLE
         500 ms  auto: upright (tilt 0 deg), deploy with drills spinning
-       3210 ms  auto: pods down, drills finishing
-       8210 ms  auto: anchored, holding (worms self-lock)
+       3760 ms  auto: pods down, drills finishing
+       8760 ms  auto: anchored, holding (worms self-lock)
 ok:   auto sequence reaches anchored, phase ANCHORED
 ok:   belly down (tilt under 15 deg): no righting, the pods start at once
 ok:   the leg stays folded and the foot is never driven
@@ -46,7 +46,7 @@ ok:   repeated /release accepted without restart; /auto refused while releasing
 ok:   release step 2: pods lift while the drills keep unscrewing (no deploy-alone lead: augers may still be in soil)
       20000 ms  release: drills out
       26000 ms  release: pods up, drills still out
-      27770 ms  release: done, legs stowed
+      27920 ms  release: done, legs stowed
 ok:   pods stop on the stowed-end stall, then the release is done
 ok:   no leg step (the anchor left it folded) and no foot step
 ok:   released: legs stowed, all motors off
@@ -274,9 +274,9 @@ ok:   arm (even log-only) is refused while ANCHORED
        4020 ms  leg travel from folded 3810 ms (at 8.0 V)
 ok:   a leg held out in air to its far stop reports its travel (within 5 % of the real 3800 ms)
 ok:   the 8 s hold cap refuses with 'hold limit', not 'stalled' (a client can tell it from an end stop)
-ok:   pods jam at 1300 of 1400 on the way up: PODS_JAM, not 'legs stowed'
-ok:   pods jam at 1000 of 1400 on the way up: PODS_JAM, not 'legs stowed'
-ok:   pods jam at 700 of 1400 on the way up: PODS_JAM, not 'legs stowed'
+ok:   pods jam at 1300 of 1550 on the way up: PODS_JAM, not 'legs stowed'
+ok:   pods jam at 1000 of 1550 on the way up: PODS_JAM, not 'legs stowed'
+ok:   pods jam at 700 of 1550 on the way up: PODS_JAM, not 'legs stowed'
 ok:   a normal release still ends released (no false PODS_JAM)
 ok:   pods held up by hand until they stop: counted as folded again (arming works)
 ok:   leg jams 1400 ms into its 3800 ms return: KICK_JAM (travel counted only up to a reading under the line)
@@ -304,7 +304,9 @@ ok:   on its side: /auto accepted, righting starts (pods out, drills off)
 ok:   on its side: /auto?force=1 anchors as it lies (no righting)
 ok:   upside down: /auto accepted, righting starts with a leg flip
 ok:   nose down 60 deg (buried nose): orient upright (tilt-only), /auto runs; tilt over 15 deg: righting first
-ok:   BNO085 silent: orientation unknown, /auto not blocked, no righting
+ok:   no BNO085 since power-on: orientation unknown, /auto not blocked, no righting, no wait
+ok:   BNO085 silent just after the landing, back 1 s later: /auto waits for it and rights the dart
+ok:   ...silent for good: 4 s later it anchors as it lies
 ok:   imuUpAxis -1: chip -x up reads upright
 ok:   impact landing on its back: auto on landing starts and rights it first (leg flip)
 ok:   ...righted and anchored (no foot)
@@ -317,8 +319,8 @@ ok:   6.6 V after critical: low
 ok:   7.4 V: ok again
 ok:   a sag while a motor runs is not counted as the resting battery
 ok:   rail 0 V (plug out, USB only): batt none
-     soil from 600 of 1400: pods ended at 1400, events: milling 1
-ok:   pods stalled in soil at 600 of 1400: milled down to the stop (not taken as down)
+     soil from 600 of 1550: pods ended at 1550, events: milling 1
+ok:   pods stalled in soil at 600 of 1550: milled down to the stop (not taken as down)
 ok:   no soil resistance: no milling, anchors as before
 ok:   soil_mA: the drills' current in soil is reported (about 380 mA here)
 ok:   drill pair over 67 % of its stall: deploy stopped where it was, drills off, ANCHORED with depth_limited
@@ -348,21 +350,21 @@ ok:   status JSON has video, batt, batt_V, orient, tilt_deg and stays under 1000
 == v4.5 (dart v37): the tips lift the tail, the screws pull it down again
           0 ms  boot, motors off
           0 ms  auto: attitude unknown, no righting: deploy + drills
-       4360 ms  auto: pods down, drills finishing
-       9360 ms  auto: anchored, holding (worms self-lock)
-      10360 ms  battery ok (7.60 V at rest)
-     pods down after 4360 ms at 1402 of 1400, tail up to 12 deg, anchored after 9360 ms, 44 mm deep, drills on 470 ms before the tips touched
+       4910 ms  auto: pods down, drills finishing
+       9910 ms  auto: anchored, holding (worms self-lock)
+      10910 ms  battery ok (7.60 V at rest)
+     pods down after 4910 ms at 1551 of 1550, tail up to 13 deg, anchored after 9910 ms, 46 mm deep, drills on 520 ms before the tips touched
 ok:   tail lift (112 mA) is not a stall: the pods go on to their real stop
 ok:   the drills run on until the tail is down again, then stop: anchored, no warning
 ok:   the drills turn at least 0.3 s before the tips touch the ground
 ok:   pods swing in 700 ms (measured): pods fully down, drills spinning first (300 ms), anchored without a warning
 ok:   pods swing in 1000 ms (measured): pods fully down, drills spinning first (320 ms), anchored without a warning
-ok:   pods swing in 2500 ms (measured): pods fully down, drills spinning first (1025 ms), anchored without a warning
-ok:   pods swing in 4000 ms (measured): pods fully down, drills spinning first (1730 ms), anchored without a warning
-     soil stall from 950 of 1400 with the tail up: pods ended at 1402
+ok:   pods swing in 2500 ms (measured): pods fully down, drills spinning first (1015 ms), anchored without a warning
+ok:   pods swing in 4000 ms (measured): pods fully down, drills spinning first (1715 ms), anchored without a warning
+     soil stall from 950 of 1550 with the tail up: pods ended at 1551
 ok:   a soil stall at 68 % of the real swing (100 % by the clock) is milled, not taken for the end stop
 ok:   drills that bite only after 15 s (the rover's line pull arrives): still drilled in, no warning
-     auto: anchored, but the tail is up (24 deg): drills not all in
+     auto: anchored, but the tail is up (26 deg): drills not all in
 ok:   drills that never bite: they stop 25 s after the pods
 ok:   ...anchored with the warning tail_up (the screws are not in the ground)
 ok:   no attitude: the drills run the full 25 s, no tail warning
@@ -372,8 +374,29 @@ ok:   STOP while the drills finish: everything off at once
 ok:   drills stopped by a stone with the tail up and the pods stuck: ends by itself, warnings say so
 ok:   release after it: screws out, pods up, released
 
+== v4.6 (dart v37): the pods slipped on their motor at a hard landing (0, 8 or 16 deg, one side or both)
+ok:   slip 0 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 49 deg (second shot 49), tail 2.3
+ok:   slip 8 / 8 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 44 deg (second shot 36), tail 2.3
+ok:   slip 16 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 36), tail 2.3
+ok:   slip 16 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
+ok:   slip 0 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
+ok:   slip 8 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 44 deg (second shot 36), tail 2.3
+ok:   slip 0 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 49 deg (second shot 49), tail 2.3
+ok:   slip 8 / 8 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 36 deg (second shot 36), tail 2.3
+ok:   slip 16 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 36 deg (second shot 36), tail 2.3
+ok:   slip 16 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
+ok:   slip 0 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
+ok:   slip 8 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 36 deg (second shot 36), tail 2.3
+ok:   release after a 16 deg slip: the motor stops 16 deg behind its old zero and the count says so
+ok:   ...so soil that holds the pods at 24 deg in the next shot is not taken for the down stop
+ok:   both slipped, ! held: the pods come fully up
+ok:   one slipped, ! held: the good pod stops the motor, the other one stays hanging 16 deg (new couplers)
+ok:   a pod roll that failed: folding measures the slip too
+ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (42 mm in)
+ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (42 mm in)
+
 == v4.3 (dart v34): righting first, then pods + drills; no foot, no kick
-ok:   fw version kedge-dart-v4.5
+ok:   fw version kedge-dart-v4.6
 ok:   righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg
 ok:   belly up: /auto starts a leg flip (seq 'righting: leg out')
        1705 ms  righting 1: leg flip (tilt 175 deg)
@@ -414,7 +437,7 @@ ok:   BNO085 dropping out during a flip: the move goes on, no fault
 
 == whole mission phases
 ok:   IDLE > ARMED > FLIGHT > ANCHORING > ANCHORED > RELEASING > IDLE
-longest event: "auto: anchored, but the tail is up (24 deg): drills not all in"
+longest event: "auto: anchored, but the tail is up (26 deg): drills not all in"
 ok:   every event line fits the sketch's queue (63 characters)
 
-343 checks, ALL PASS
+364 checks, ALL PASS

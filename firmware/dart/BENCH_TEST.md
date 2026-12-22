@@ -1,4 +1,4 @@
-# KEDGE dart bench test (firmware v4.5, dart v37)
+# KEDGE dart bench test (firmware v4.6, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -14,7 +14,7 @@ When to run each part:
 | Steps | When |
 |---|---|
 | 0 to 2, and the direction + free current parts of 3 to 6 | motors wired but nothing on their shafts (bench supply) |
-| stall at the end stops in 3 to 6, the holding check 3b, then 7 to 10 | assembled: hull closed, leg and pods fitted (run sheet done) |
+| stall at the end stops in 3 to 6, the holding check 3b, then 7 to 10 | assembled: covers on, pods and leg fitted (run sheet step 4.22 done) |
 | 11, and 12 step 4 (camera picture) | after the Jetson, RC832 and capture card are set up (rover section) |
 
 You need: charged 18350 cells (XTAR MC2), multimeter, phone or laptop on WiFi `KEDGE`, a stopwatch, a tray or bucket
@@ -52,12 +52,12 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse), as in run sheet step 7.5.
   the LiPo. "The battery voltage" means: the bench supply voltage, metered at INA219 VIN+ to ground (about 8.0 V).
 - **USB out** while the bench supply is connected, exactly as with the battery.
 - The assembled steps (end-stop stalls in 3 to 6, then 7 to 10) use the real cells and the power loop plug.
-- **Before the cells go in: LiPo unplugged, remove the bench leads** (unclip, or desolder the two temporary wires). Nothing of the bench supply may stay inside the hull.
+- **Before the cells go in: LiPo unplugged, remove the bench leads** (unclip, or desolder the two temporary wires). Nothing of the bench supply may stay inside the dart.
 
 ## Step 0. Set up
 
 1. **Battery unplugged.** Wiring done and meter-checked (WIRING.md). Firmware flashed (README.md).
-2. Loose motors on the bench, or the assembled dart (hull closed, run sheet done) with the leg and the pods free to
+2. Loose motors on the bench, or the assembled dart (covers on, run sheet done) with the leg and the pods free to
    swing, folded. Nothing near the augers. Fingers clear.
 3. The u.FL antenna must be clicked onto the VTX before any power (a VTX without its antenna can burn out). Unplug USB.
    Then insert the power loop plug. Nothing moves, nothing gets warm in 30 s. If anything heats: pull the plug.
@@ -86,11 +86,11 @@ INA219. Then, with the power off (plug out or LiPo unplugged), plug in USB: Seri
 ## Step 2. BNO085 and attitude
 
 1. Press `b`: roll, pitch and |a| about 1.00 g with the dart still.
-2. Status `IDLE`, no key pressed, hands off the legs. Tilt the dart nose up: roll or pitch changes by about 90 (which
+2. Status `IDLE`, no key pressed, hands off the leg and the pods. Tilt the dart nose up: roll or pitch changes by about 90 (which
    one depends on how the chip sits; step 7 maps the axes). Roll it on its side: the other one changes by about 90.
 3. Orientation: dart flat on its belly, the third status line says `upright` and `tilt` under 15.
    Lay it on its side: `side` (tilt about 90). On its back: `inverted`. If belly down reads `inverted`, the BNO085 board
-   sits upside down in the hull: set `imuUpAxis = -3` in step 10. If belly down reads `side`, the board stands on edge:
+   sits upside down on its deck: set `imuUpAxis = -3` in step 10. If belly down reads `side`, the board stands on edge:
    find the up axis in step 7 and set `imuUpAxis` to it. This matters: `/auto` rights the dart first whenever the
    tilt is 15 deg or more, so a wrong axis makes it try to right a dart that already lies on its belly.
 4. If `BNO085 MISSING`: battery unplugged, check wires. Then, plug still out, plug in USB: Serial `z` must list 0x4a (or 0x4b).
@@ -112,35 +112,47 @@ the motor supply on that board: do not connect 3V3 to it (WIRING step B6).
    Write down that mA: **deploy stall = ____ mA**. While moving freely, `current` reads **deploy free = ____ mA**.
 3. Hold `pods up` (`!`) until they fold and stop by themselves.
 4. **Pods travel time.** Speed 255. Pods stowed. Hold `1` and time with the stopwatch from the start until the pods hit
-   the down stop: **pods travel = ____ ms** (default 1400). This goes into `podsTravelMs` (step 10). The firmware uses
+   the down stop: **pods travel = ____ ms** (default 1550). This goes into `podsTravelMs` (step 10). The firmware uses
    it to tell a stall in soil (keep milling) from the down stop, so measure it carefully: repeat three times, take the
    middle value. Bring the pods back up with `!`.
 
-## Step 3b. Stopped deploy worm: holding check (assembled, battery unplugged)
+## Step 3b. Do the pods hold when they are pushed? (assembled, battery unplugged)
 
-Why: in the landing simulation an impact puts up to **2.1 N m** (median 0.88 N m) through the stopped deploy
-worm, while the deploy N20 drives with only about 0.21 N m at stall. How much a stopped worm holds has never been
-measured. Both pods load the same worm through the stiff coupler axle, so loading one pod tests the whole worm.
+Why: when the dart lands, the tail slaps down and the pods want to swing on, down, by themselves. Two small printed
+couplers stop them (one on each end of the pod motor's shaft, no glue). By calculation each one holds about 0.47 N m,
+with friction about twice that. An average landing stays under it, the hardest one does not. This test shows whether the
+couplers sit as they should, **without breaking them. Do not hang more on a pod than the table says.**
 
-1. **Battery unplugged** (the worm must hold with no power, as at the landing). Pods folded with `!` before.
-2. Lay the dart on its side on the bench edge, the hull clamped or taped down on a folded towel, so that one pod arm
-   sticks out roughly level beyond the edge. Hang the load from a loop of string round the DRILL MOTOR CAN right at
-   the arm (never on the auger flights, never on the leads), hanging straight down, 5 cm above a towel on the floor.
-3. Measure **R** = the distance from the pod pivot axis (the centre of the coupler) to the string, in metres. The mass
-   for a torque T is m = T / (9.81 x R). For 2.1 N m: R 0.05 m = 4.3 kg, 0.06 m = 3.6 kg, 0.08 m = 2.7 kg,
-   0.10 m = 2.1 kg. Water bottles in a bag are fine; weigh them on a kitchen scale.
-4. Start with the mass for 0.9 N m, then add in steps of 0.5 kg up to the 2.1 N m mass, 10 s at each step. Mark the
-   arm and the hull with a pen line first: the pod must not creep away from the line, and nothing may click or crack.
-5. Do it again in the other direction (turn the dart over so the same load pushes the pod the other way).
+1. Hold `1` for about 0.8 s, so that both pods hang about half way. STOP. **Plug out**: the motor must hold them with no
+   power, as at a landing.
+2. Lay the dart belly down on the edge of a table, on a folded towel, the pods and the tail past the edge. Hold the nose
+   down with your hand. Put a loop of string round the ARM of one pod (the printed part, never round the screw, never
+   on the wires).
+3. Measure **R**: from the round cap of the pod (where it turns) to the string, level, not along the arm. Hang this on the string:
 
-Pass figure: **holds 2.1 N m for 10 s in both directions**, the pod back on its pen line within about 2 deg when
-unloaded, no click, no crack: **holding = ____ N m (direction 1), ____ N m (direction 2)**.
-- Slips between 0.9 and 2.1 N m: the median landing is held but the hardest landings can turn the pods. Write the slip
-  torque down. No field shots yet: the deploy may need a positive lock or a stiffer coupler. Bench and soil tests may
-  go on.
-- Slips below 0.9 N m, or the coupler turns on the stub or in the arm: not ready to fly. Check the coupler press fits
-  (CA on the stub and in the arm head) and the worm gearbox, then test again.
-- Afterwards drive the pods with `!` to their fold stop again (a slip moves them away from the firmware's count).
+| R | Mass for 0.45 N m |
+|---|---|
+| 5 cm | 0.92 kg |
+| 8 cm | 0.57 kg |
+| 10 cm | 0.46 kg |
+
+   (Any other R: mass in kg = 4.6 / R in cm. A water bottle on the kitchen scale is fine.)
+4. Draw a pen line across the pod and the frame first. Let the weight hang for **10 s**. The line must still fit when you
+   take it off, and nothing may click. A little spring back is normal. Then the other pod.
+5. The other direction: lay the dart on its back in the same way and do both pods again.
+6. Last, dart on its belly again: **both pods together**, the same mass on each (0.45 N m each, 0.9 N m in total), 10 s.
+   That is the end of the test. Not more.
+
+Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ kg, both together ok / slipped.**
+
+- It holds: good.
+- It slips with less: stop here and send a photo of both couplers. They are the parts `coupler_L` and `coupler_R` on
+  plate B, 0.1 g each to print again.
+- Afterwards hold `!` until the pods stop by themselves.
+
+**What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they
+should be folded. Hold `!` until they stop. If they do not come up fully, print the two couplers again. The dart can still
+anchor like that: the worn side of the coupler only matters for folding.
 
 ## Step 4. Drills (DRV#2 A, both motors)
 
@@ -176,14 +188,14 @@ unloaded, no click, no crack: **holding = ____ N m (direction 1), ____ N m (dire
 ## Step 7. BNO085 axes (for the Jetson flight analysis)
 
 This step needs power for the IMU while you turn the dart by hand: status `IDLE` (not armed), nobody else on the
-page or the Jetson, no key pressed, hands off the legs and augers.
+page or the Jetson, no key pressed, hands off the leg, the pods and the augers.
 
 1. Lay the dart flat, belly down. Open `http://192.168.4.1/flightlog` and look at the last sample: `ax, ay, az`.
    The axis reading about +9.8 points **up**.
 2. Stand the dart on its tail, nose up: the axis reading about +9.8 points to the **nose**.
 3. Lay it on its right side: the axis reading +9.8 points **left**.
 4. Write: **nose = ___ (e.g. +x), left = ___, up = ___**. The Jetson flight analysis needs this mapping.
-5. In the hull the BNO085 lies flat on deck 1, parts up (up = +z), with its printed arrow to the nose. If that arrow is Y, the nose is +y (`imuNoseAxis = 2`); if it is X, the nose is +x (`imuNoseAxis = 1`).
+5. In the dart the BNO085 lies flat on deck 1, parts up (up = +z), with its printed arrow to the nose. If that arrow is Y, the nose is +y (`imuNoseAxis = 2`); if it is X, the nose is +x (`imuNoseAxis = 1`).
    The check in this step decides, not the arrow.
 6. The firmware needs two of them too (step 10): `imuUpAxis` = the up axis, `imuNoseAxis` = the nose axis, coded
    1 = x, 2 = y, 3 = z, with a minus sign for a minus axis (up = -z means `imuUpAxis = -3`). With `imuNoseAxis` set the
@@ -201,7 +213,7 @@ page or the Jetson, no key pressed, hands off the legs and augers.
 5. Open `http://192.168.4.1/stop` to disarm.
 
 **Safe to touch, after any arm or auto test:** press STOP, check the status is not `ARMED`, `FLIGHT`, `ANCHORING` or
-`RELEASING` (`IDLE`, `LANDED` or `ANCHORED` is fine), pull the power loop plug (or unplug the bench LiPo), and only then pick the dart up or touch a leg. An
+`RELEASING` (`IDLE`, `LANDED` or `ANCHORED` is fine), pull the power loop plug (or unplug the bench LiPo), and only then pick the dart up or touch a pod or the leg. An
 armed dart can start the auto sequence by itself after a knock.
 
 ## Step 8b. Optional video switch (only if you fitted it, WIRING.md "Optional: video power switch")
@@ -209,15 +221,15 @@ armed dart can start the auto sequence by itself after a knock.
 1. RC832 on, picture visible. Press `video off` on the page: the picture goes within 1 s. Press `video on`: it comes back.
 2. Press `arm / disarm` with the video off: arming switches it back on. Press it again to disarm.
 
-## Step 9. Anchor and release on soil (assembled, hull closed)
+## Step 9. Anchor and release on soil (assembled, covers on)
 
 1. **Battery unplugged.** Leg and pods folded. Lay the dart on the damp soil, belly down, nose clear of the tray wall. Plug in.
 2. Page: press `AUTO anchor`. This is what you should see:
    - `auto: upright (tilt N deg)` (no righting). The pods start to swing down and stop for a moment at about 10 deg while
      the drills come up to speed.
-   - **The tail lifts off the ground, up to about 24 deg.** That is normal: the pods stand the dart up on its drill tips.
+   - **The tail lifts off the ground, up to about 26 deg.** That is normal: the pods stand the dart up on its drill tips.
      `current` rises by about 110 mA. Write that rise down: **pods carrying the tail = ____ mA**.
-   - `drills finishing`: the screws pull themselves in, the tail comes back down and the dart slides back about 10 cm.
+   - `drills finishing`: the screws pull themselves in, the tail comes back down and the dart slides back about 11 cm.
      This takes 5 to 25 s. Then `ANCHORED`.
    - A **gentle** pull on the line by hand (about the weight of a mug, 2 to 3 N) helps the screws to bite. A strong pull
      (over 5 N) drags the dart out of its holes instead.
@@ -256,7 +268,7 @@ The four-motor arrays are in the order {deploy, leg (the `KICK` channel), drills
 | `stallMa[DRILLS]` | 85 % of drill pair stall | 600 |
 | `freeMa[...]` | measured free currents (steps 3 to 5) | 30, 30, 70, (45) |
 | `loadMa[...]` | typical working current in soil (step 9) | 40, 70, 420, 130 |
-| `podsTravelMs` | pods travel stowed to down at full speed (step 3.4, the middle of three timings, in the air) | 1400 |
+| `podsTravelMs` | pods travel stowed to down at full speed (step 3.4, the middle of three timings, in the air) | 1550 |
 | `kickSwingMs` | leg swing from step 5 (the firmware's own `leg travel` number), in ms | 3800 |
 | `impactG` | under the `peak_g` of a real landing (step 8 and the first shots), over 2 g | 3.5 |
 | `kickMaxMs` | leg fold time limit: 2 x leg swing time, at least 8000 | 15000 |
@@ -278,14 +290,19 @@ Re-run `test/run_tests.sh`, upload, repeat steps 3 and 5 and step 9 once to see 
 From the Jetson on `KEDGE`: `python3 -m grappstar dart status` (the jetson package).
 Phase `IDLE`, fields present. Or simply `curl http://192.168.4.1/status`.
 
-## Step 12. Re-check the wiring inside the closed hull
+## Step 12. Look at the wires again after the tests
 
-The run sheet (8e) closes the hull before the legs go on. This step is a re-check after all the tests.
-1. **Battery unplugged.**
-2. Check the routing (the route column of `kedge/pack_v37/wire_cut_list.csv`): drill wires with a loop at each side for
-   the pod swing; the leg pair clear of the leg; nothing crossing a hinge; nothing pinched. DRV#2 B stays empty.
-3. Insert the plug and repeat steps 3 and 5 (one swing each way) to make sure no wire catches. Then fold the pods
-   (`!`) and the leg (`@`) to their stops.
+1. **Battery unplugged.** Take the tail cover off (two screws, untie the line) and slide the belly cover off to the tail.
+2. Look at each of these:
+   - Drill wires: on each side they come out through a narrow upright slot in the rail, one wire above the other. The slot
+     grips them: that is wanted. Between the slot and the pod they must bow freely and not be tight with the pod down.
+     A wire with a cut or a flat spot at the slot: replace it.
+   - The two wires of the pod motor and of the leg motor go up behind the leg motor's holder. None of them may lie where
+     the covers slide.
+   - No wire touches the leg or a screw.
+   - DRV#2: the two pads BOUT1 / BOUT2 stay empty.
+3. Covers back on (belly cover, then the tail cover, line tied again). Plug in and swing the pods and the leg once each
+   way. Watch the drill wires while the pods move. Then fold the pods (`!`) and the leg (`@`) to their stops.
 4. Camera (after the RC832 is set up): switch on the RC832 and check the picture.
 
 Bring back: the numbers from steps 1 to 5, 7 and 9. They go into `Tuning` and the REPORT.

@@ -1,4 +1,4 @@
-# KEDGE dart: what can go wrong (firmware v4.5, dart v37)
+# KEDGE dart: what can go wrong (firmware v4.6, dart v37)
 
 What can break, what the dart notices, what it does by itself, and what you or the Jetson should do. Limits are from
 `kedge_dart/kedge_logic.h` (`struct Tuning`, `struct Flight`); currents are at 8.0 V. "Tested" says where:
@@ -16,6 +16,7 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 | **One** drill is dead or turns the wrong way | nothing: both share one wire pair and one reading | goes on; the anchor may end with `tail_up` | watch both screws before the first shot of the day (BENCH_TEST step 4): free current about half | no |
 | Pods wired the wrong way round | nothing (a stall at the wrong stop) | `ANCHORED`, warning `pods_time_limit` or `tail_up` | BENCH_TEST step 3 | logic |
 | Pods stuck while going down (stone, firm soil) | stall before 85 % of the swing | pushes in pulses while the drills cut; 5 s without progress ends the step with the warning `pods_time_limit` | look at the anchor before you pull | logic, fuzz, sim |
+| A pod slipped on its motor shaft in a hard landing (it hangs up to 16 deg low; the printed coupler's hole is worn on one side) | nothing at once; the way back up then takes longer than the way down did | goes on: the worn side only matters for folding. The count allows for it after the next release | hold `!` until the pods stop. If one stays low: print its coupler again (`coupler_L` / `coupler_R`, plate B) | logic, fuzz |
 | Screws do not bite: the tail stays in the air | tilt still over 5 deg when the drills are done | warning `tail_up` | release, damper or softer ground, gentle pull | logic, fuzz, sim |
 | Drills loaded over 67 % of their stall | drill pair read alone | stops there: `ANCHORED`, warning `depth_limited` (so they can still come out) | gentle pull test | logic, fuzz, sim |
 | Drills stuck while unscrewing | stall | rocks them in and out up to 5 times, then fault `DRILL_JAM` | one more `/release`, then dig it out | logic, sim |
@@ -37,7 +38,7 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 | INA219 VIN+ and VIN- swapped | negative current | treated as missing | swap the two | code |
 | INA219 with the wrong resistor (R010, R050) | nothing: all currents read too low, no motor ever "stalls" | nothing | read the marking (WIRING.md) | no |
 | BNO085 (tilt sensor) missing at power-on | no answer | `/arm` refused; the rest works; no righting; the drills always run the full 25 s | check wires 26, 28, 30, 32, power on again | sim |
-| BNO085 goes silent | 1 s without data | `imu_ok` false, asked again every 2 s. An armed dart then cannot see its launch or landing | the Jetson does not fire while `imu_ok` is false; after a shot send `/auto` | logic, sim |
+| BNO085 goes silent | 1 s without data | `imu_ok` false, asked again every 2 s. `/auto` waits up to 4 s for it, then anchors as the dart lies. An armed dart then cannot see its launch or landing | the Jetson does not fire while `imu_ok` is false; after a shot send `/auto` | logic, sim |
 | BNO085 axes set wrong | nothing | may try to right a dart that lies well | BENCH_TEST steps 2 and 7 | no |
 | Sensor bus stuck | both sensors silent for 1 s | clocks the bus free and restarts it, at most every 3 s | if it stays: plug out, a wire is shorted | code |
 

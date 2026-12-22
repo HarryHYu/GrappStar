@@ -23,8 +23,13 @@ Rows:
             (Ø8, on the real capacitor) and a JST-XH 2-pin header pocket (on the real header): it must hold by itself, go on by hand
   I  grip   three TPU leg plugs (+ 0.10 / 0.15 / 0.20 over the frame's Ø6.35 D bore) and the PLA bore block (horizontal): it must stay
             in when shaken and come out with an M3 screw threaded in and pulled
-Also: the NUT GAUGE (the drills: the M3 nut's distance from the gearbox face; round 3: its C slot passes the jam insert, and it has the
-auger's hex pocket and the insert's round bore to try the nut and the insert in), PLA.
+  J  snug   the leg coupler's stub socket (round 4, review N2): three horizontal D holes (flat down, as the coupler prints) Ø3.1 with the
+            flat 0.02 / 0.03 / 0.05 over the N20 stub's: it slides on by hand, no turning play you can feel, and pulls off
+Also: the NUT GAUGES L and R (the drills: the M3 nut's distance from the gearbox face, 1 / 2 notches; their C slot passes the jam insert;
+L has the auger's hex pocket and the insert's round bore to try the nut and the insert in), the INSERT WRENCH (round 4, review N7: a
+split Ø4.1 bore squeezed round the insert's knurl with pliers, so the knurl is not crushed), two LINE THREADERS (round 4, review N1:
+curved needles on the tie tunnel's radius, the line's end taped in the tail's groove) and the paperclip FORMER (a Ø7 post: a paperclip
+wrapped round it has the threader's radius), PLA.
 Pins (the male halves, nominal size): Ø9 D pin, Ø6 D pin, 12 x 10 plug, 1.2 test strip, hook."""
 import sys, os, json, math
 from build123d import *
@@ -191,15 +196,49 @@ barI = bx(0, x - 3.5, 0, 6.0, 0, 9.0)
 for c in cuts:
     barI = barI - c
 parts["coupon_bar_I_plug_bores"] = barI
-# --- the NUT GAUGE: a C block NUT_SET thick that slides round the drill shaft against the gearbox face; run the nut down onto it.
+# --- the NUT GAUGES: a C block NUT_SET thick that slides round the drill shaft against the gearbox face; run the nut down onto it.
 # Round 3 (one nut + a brass insert as its jam nut): the C slot is 4.6 wide so it also passes the insert (the right drill has its insert
-# on the gearbox side); beside it, the auger's hex pocket (5.5 + 0.35 across the flats: the nut drops in, turns a few degrees) and the
-# insert's round bore (Ø JAM_BORE: the insert drops through), both standing as the auger prints
-NS = P.get("NUT_SET", 6.4)
+# on the gearbox side); the L gauge also has the auger's hex pocket (5.5 + 0.35 across the flats: the nut drops in, turns a few degrees)
+# and the insert's round bore (Ø JAM_BORE: the insert drops through), both standing as the auger prints. Round 4: the right drill's nut
+# sits further out (its insert starts 2.5 from the gearbox face): gauge R, two notches
 HXR = (P.get("NUT_AF", 5.5) + 0.35) / math.sqrt(3)
-g_ = bx(-12.5, 12.5, -5.0, 5.0, 0, NS) - bx(-2.3, 2.3, 0.0, 6.0, -1, NS + 1) - cylz(4.6, NS + 2, -1)
-g_ = g_ - Pos(-7.6, 0, -1) * extrude(RegularPolygon(HXR, 6), amount=NS + 2) - cylz(P.get("JAM_BORE", 5.0), NS + 2, -1, x=7.6)
-parts["coupon_nut_gauge"] = g_
+for tag, NS, nn in (("L", P.get("NUT_SET", 6.4), 1), ("R", P.get("NUT_SET_R", 7.5), 2)):
+    g_ = bx(-12.5, 12.5, -5.0, 5.0, 0, NS) - bx(-2.3, 2.3, 0.0, 6.0, -1, NS + 1) - cylz(4.6, NS + 2, -1)
+    if tag == "L":
+        g_ = g_ - Pos(-7.6, 0, -1) * extrude(RegularPolygon(HXR, 6), amount=NS + 2) - cylz(P.get("JAM_BORE", 5.0), NS + 2, -1, x=7.6)
+    for j in range(nn):
+        g_ = g_ - bx(10.0 - 1.4 * j, 10.6 - 1.4 * j, -5.01, -4.4, NS - 1.0, NS + 0.01)
+    parts["coupon_nut_gauge_" + tag] = g_
+# --- INSERT WRENCH (round 4, review N7): a split Ø4.1 bore; slip it over the jam insert, squeeze the jaws with pliers, turn
+wr = bx(0, 26, -4.5, 4.5, 0, 5.0) - cylz(4.1, 7, -1, x=5.0) - bx(-1, 5.0, -0.5, 0.5, -1, 6)
+parts["coupon_insert_wrench"] = wr
+# --- LINE THREADERS (round 4, review N1): a 180 deg arc on the tie tunnel's centreline radius: a 1.4 x 1.4 needle (rounded tip) for
+# 125 deg, then a 0.8 x 1.4 tail strip on the inside of the arc; the line's end lies along the strip's outside and is taped to it (strip
+# + line + tape 2.0 x 1.4 in the Ø3.0 tunnel). It is turned through the tunnel like a curved needle (threader37.py sweeps it)
+LT = P.get("LINE_TIE", {}); RC = float(LT.get("r_centre", 4.0))
+def sector(r0, r1, a0, a1, n=48):
+    t = np.radians(np.linspace(a0, a1, n))
+    return [(r1 * math.cos(a), r1 * math.sin(a)) for a in t] + [(r0 * math.cos(a), r0 * math.sin(a)) for a in t[::-1]]
+for k in range(2):
+    ox = 8.0 + 16.0 * k
+    nd = extrude(Polygon(*sector(RC - 0.7, RC + 0.7, 0.0, 125.0), align=None), amount=1.4)
+    nd = nd + Pos(RC * math.cos(math.radians(125)), RC * math.sin(math.radians(125)), 0) * Cylinder(0.7, 1.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    tl = extrude(Polygon(*sector(RC - 1.0, RC - 0.2, -55.0, 0.5), align=None), amount=1.4)
+    parts["coupon_line_threader_%d" % (k + 1)] = Pos(ox, 0, 0) * (nd + tl)
+# --- the paperclip FORMER: a paperclip (Ø1.0) wrapped round the post (Ø 2 x r_centre - 1.0) has the threader's centreline radius
+parts["coupon_paperclip_former"] = bx(-7, 7, -7, 7, 0, 2.0) + cylz(2 * RC - 1.0, 9.0, 1.99)
+# --- J snug (round 4, review N2): the leg coupler's stub socket, Ø SHAFT + 0.10, horizontal, its D flat DOWN (as the coupler prints on
+# its own D flat), the flat 0.02 / 0.03 / 0.05 over the stub's (1.00 from the axis)
+cuts = []; x = 5.5
+SD = P.get("SHAFT_D", 3.0)
+for k, g in enumerate([0.02, 0.03, 0.05]):
+    hole = cyly_(SD + 0.10, W1 + 2, -1, x=x, z=4.0) - bx(x - 3, x + 3, -2, W1 + 3, 4.0 - 3, 4.0 - (1.00 + g))
+    cuts += [hole] + notches(x, W1, k + 1, 8.0)
+    x += 8.0
+barJ = bx(0, x - 2.5, 0, W1, 0, 8.0)
+for c in cuts:
+    barJ = barJ - c
+parts["coupon_bar_J_snug"] = barJ
 # --- pins (nominal, like the real parts)
 parts["coupon_pin_D9"] = dz(9.0, 14.0, 0.0, flat=9.0 / 2 - 0.5)
 parts["coupon_pin_D6"] = dz(6.0, 14.0, 0.0, flat=1.9)

@@ -1,6 +1,7 @@
 """KEDGE v37 sharp-edge scan (Harry 20 Dec: nothing sharp to cut hands or snag): python3 edges37.py OUT [ANGLE]
 Every printed part's mesh edges whose two faces turn more than ANGLE (judged over 0.3 mm: the area-weighted normals of the faces
-within 0.3 mm on each side, so the 0.02 mm facet steps a mesh boolean leaves along a chamfer do not count) (60 deg: 45 deg chamfers, the 129 deg cover edges and
+within 0.3 mm on each side (round 4: any point of a face within 0.3 mm, its weight its area up to the 0.3 ball's section; it used the
+faces' centres, so next to a long facet a 0.001 mm2 sliver decided), so the 0.02 mm facet steps a mesh boolean leaves along a chamfer do not count) (60 deg: 45 deg chamfers, the 129 deg cover edges and
 r >= 0.8 fillets pass; a tessellated r 0.8 round turns about 9 deg a facet) are SHARP. A sharp edge is EXPOSED when it can be
 touched from outside the folded dart: the point 0.4 mm out along the outward bisector of its two faces lies in air that a 4 mm
 ball reaches from outside (the whole folded assembly voxelised at 0.25 mm, line included; the air opened by the ball and flood-filled
@@ -97,14 +98,23 @@ for n, p in PP.items():
         from scipy.spatial import cKDTree                               # (a mesh boolean leaves 0.02 mm facet steps along a chamfer: a printer
         si = np.flatnonzero(sharp); fa = m.face_adjacency[si]           # cannot make them and a finger cannot feel them; a real corner keeps its angle)
         ev_ = m.face_adjacency_edges[si]; md = (m.vertices[ev_[:, 0]] + m.vertices[ev_[:, 1]]) / 2
-        FT = cKDTree(m.triangles_center); FN = m.face_normals; FA = m.area_faces
+        FN = m.face_normals; FA = m.area_faces
+        # round 4: the faces within 0.3 mm of the edge (any point of the triangle, not its centre: a long facet's centre can lie mm away,
+        # and then a 0.001 mm2 sliver step decided the turn), each weighted by its area up to the 0.3 ball's section (0.28 mm2)
+        RT = m.triangles_tree; TRI = m.triangles
         keep = np.ones(len(si), bool)
         for k_, (f1, f2) in enumerate(fa):
-            near = FT.query_ball_point(md[k_], 0.3)
+            q = md[k_]
+            cand = np.array(list(RT.intersection(np.r_[q - 0.3, q + 0.3])), int)
+            if len(cand) <= 2: continue
+            cp = trimesh.triangles.closest_point(TRI[cand], np.repeat(q[None], len(cand), 0))
+            near = cand[np.linalg.norm(cp - q, axis=1) <= 0.3]
             if len(near) <= 2: continue
-            nn = FN[near]; aa = FA[near]
+            nn = FN[near]; aa = np.minimum(FA[near], math.pi * 0.3 ** 2)
             g1 = np.einsum("ij,j->i", nn, FN[f1]) >= np.einsum("ij,j->i", nn, FN[f2])
             N1 = (nn[g1] * aa[g1, None]).sum(0); N2 = (nn[~g1] * aa[~g1, None]).sum(0)
+            if min(aa[g1].sum(), aa[~g1].sum()) < 0.3 * 0.05:                  # round 4: one side is a face under 0.05 wide over the 0.3:
+                keep[k_] = False; continue                                     # a micro step a boolean left, not a corner
             if np.linalg.norm(N1) < 1e-9 or np.linalg.norm(N2) < 1e-9: continue
             c_ = float(np.dot(N1, N2) / np.linalg.norm(N1) / np.linalg.norm(N2))
             keep[k_] = math.degrees(math.acos(max(-1.0, min(1.0, c_)))) > ANGLE

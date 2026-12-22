@@ -18,6 +18,13 @@ RETIRED = [
     (r"M3 nut A pressed|nut pressed into", "one nut + a jam insert"), (r"of Harry's 40|= 4 of|= 6\b", "seven inserts"), (r"trimmed to 10\.8", "leg stubs 10.0"),
     (r"screw the auger on", "the auger slides on over the nut"), (r"self-tap", None), (r"tight holes?", "the lead slot"),
     (r"in the frame's tie bar bosses", "in the tail blocks"), (r"push the old wire out", "one mouth"),
+    (r"tie bar|over the bar|round the bar|Ø4 bar|the bar.s (front|roots)|polish the bar|across a slot|channel round (its|the bar)|bar takes it", "round 4: the U tunnel round the post"),
+    (r"0\.2 / 0\.3 clearance", "deck 2 rides on the ledges, its tongues run through the cover"),
+    (r"two tail tongues go into the tail cover's pockets|pockets take its tail tongues", "deck 2's tongues run through slots in the tail cover"),
+    (r"after the deploy N20 and the couplers", "the lid goes on at step 10, before the couplers"),
+    (r"countersunk M3 x 8 \(flush\)|countersunk \(flush\)|one countersunk M3 x 8 into", "the cap's seat takes either head"),
+    (r"stops on the front block", "the top cover stops on the deploy lid's rear tabs"), (r"locked by the tail plate", "the tail cover"),
+    (r"3\.2 x 6\.4 window|its window \(3\.2", "round 4: the 11.0 x 3.2 window (horizontal)"),
 ]
 SKIP_SELF_TAP_OK = ("pull hole", "self-taps 1.35")          # self-tap is right for the M3 pull holes
 texts = {}

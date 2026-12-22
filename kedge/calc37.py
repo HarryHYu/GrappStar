@@ -17,6 +17,7 @@ DELTA = 1.0
 DC = 9.0                                                        # v36 coupler diameter (polish: Ø9 torque section; v35 7.0)
 DC_END = 8.0                                                    # its end in the cap's blind bore (1.6 long)
 D1, D2 = 3.0, 4.0                                               # incremental wedge past the carve gap (v35 0.1, v36 0.15 mm)
+OUT7 = os.environ.get("CALC_OUT", "out37")                     # round 4: the build to read (a scratch build for checks)
 ALLOW = {"PPA-CF": (80.0, 30.0), "PLA": (40.0, 15.0)}       # MPa in the layers / across them (repo convention, base physics)
 
 def load(out, n):
@@ -72,7 +73,7 @@ def pod_loads(M_Nm, lever_mm, ray_deg=None, soil=(-13.5, -18.7), scale=1.0):
 def main(res):
     R = dict(what=__doc__.split("\n\n")[0], delta_deg=DELTA, allowables_MPa=ALLOW)
     c35 = stop_contact("out36", "drill_leg_L", "frame")              # (named c35 below for the old code path: here it is v36)
-    c36 = stop_contact("out37", "drill_leg_L", "frame")
+    c36 = stop_contact(OUT7, "drill_leg_L", "frame")
     R["stop_contact"] = {"v36": c35, "v37": c36}
     M55, M75 = 4.24 / 2, 4.24 / 2 * 75 / 55
     R["pod_moment_Nm"] = {"55 N tow (sim)": round(M55, 2), "75 N tow (design)": round(M75, 2)}
@@ -111,23 +112,26 @@ def main(res):
                                                          SF=round(ALLOW["PPA-CF"][0] / sc, 1))
     S["cap bore bearing (layers in x-z, in-plane)"] = dict(p_MPa=round(Rb / (DC_END * 1.6), 1), SF_vs_80=round(80 / (Rb / (DC_END * 1.6)), 1))
     S["rail journal (2.0) + U-slot journal (5.0) bearing"] = dict(p_MPa=round(Ra / (DC * 7.0), 1))
-    # ---- v37 round 3 LINE TIE (Harry: no screw, printed PPA-CF; "tapered, smooth, no sharp corner"): the line wraps a Ø4 bar printed
-    # across a 2.4 slot in the tie block (frame, belly down: layers in x-y). Peak stresses use Peterson's shoulder-fillet factor in
-    # bending, fitted as Kt = 0.90 (r/d)^-0.28 (D/d >= 2; within about 5 % of the chart for r/d 0.05 to 0.4)
-    J7 = json.load(open(os.path.join(HERE, "out37", "parts.json"))); P7 = J7["P"]; LT = P7["LINE_TIE"]
+    # ---- v37 round 4 LINE TIE (Harry: no screw, printed PPA-CF; "tapered, smooth, no sharp corner"; review N1: threadable): the line
+    # runs round a Ø6 POST inside a horizontal U tunnel in the tie block (frame, belly down: layers in x-y). The post is the half-disc
+    # inside the U, joined to the block above and below the tunnel (its roots are the tunnel's own round, r = bore / 2). Loaded by the
+    # line at its mid-height, it is a short beam built in at both ends across the layers: bending M = F h / 8, shear 1.5 V / A per end.
+    # Peak stresses use Peterson's shoulder-fillet factor in bending, fitted as Kt = 0.90 (r/d)^-0.28 (D/d >= 2, r/d 0.05 to 0.4)
+    J7 = json.load(open(os.path.join(HERE, OUT7, "parts.json"))); P7 = J7["P"]; LT = P7["LINE_TIE"]
     T = 75.0
     def Kt(r, d): return 0.90 * (r / d) ** -0.28
-    db, span = LT["bar_d"], LT["slot"]
-    Mb = T * span / 8; Zb = math.pi * db ** 3 / 32; kb = Kt(LT["bar_root_fillet"], db)
-    S["line tie bar, Ø%.0f across the %.1f slot, both ends built in (bending along y: IN the layers)" % (db, span)] = dict(
-        M_Nmm=round(Mb, 1), sigma_nominal_MPa=round(Mb / Zb, 1), Kt_root_fillet_r=LT["bar_root_fillet"], Kt=round(kb, 2), sigma_peak_MPa=round(kb * Mb / Zb, 1),
-        SF=round(ALLOW["PPA-CF"][0] / (kb * Mb / Zb), 1), note="75 N on the bar's middle (the line's two strands, 37.5 N each, wrap its front); fixed-fixed: M = F L / 8 at the ends")
-    tau_b = 4.0 / 3.0 * (T / 2) / (math.pi * db ** 2 / 4)
-    S["line tie bar shear at its two roots (in the layers)"] = dict(tau_max_MPa=round(tau_b, 1), SF=round(ALLOW["PPA-CF"][1] / tau_b, 1))
-    S["the line on the bar (Ø1.2 Dyneema, two strands round Ø%.0f)" % db] = dict(p_MPa=round(T / 2 / (db / 2 * 1.2), 1), bend_ratio_D_over_d=round(db / 1.2, 1),
-        note="Dyneema keeps about 60 %% of its strength at D/d %.1f (a 1.2 line, about 100 kg, holds about 60 kg against the 7.6 kg design pull); PPA-CF is rough: floss the bar smooth (run step) and look at the line after the first pulls" % (db / 1.2))
+    rp, hb_, rr_ = LT["post_d"] / 2, LT["bore"], LT["post_root_r"]
+    A_hd = math.pi * rp ** 2 / 2; I_hd = (math.pi / 8 - 8 / (9 * math.pi)) * rp ** 4; c_hd = rp * (1 - 4 / (3 * math.pi))
+    Mp = T * hb_ / 8; sp = Mp / (I_hd / c_hd); kp = Kt(rr_, 2 * rp)
+    S["line tie post, Ø%.1f half-disc, %.1f free between the tunnel's floor and roof (bending ACROSS the layers)" % (2 * rp, hb_)] = dict(
+        M_Nmm=round(Mp, 1), sigma_nominal_MPa=round(sp, 1), Kt_root_r=rr_, Kt=round(kp, 2), sigma_peak_MPa=round(kp * sp, 1),
+        SF_vs_20_interlayer=round(20.0 / (kp * sp), 1), note="75 N at mid-height, built in above and below (M = F h / 8); the half-disc's section modulus about y")
+    tau_p = 1.5 * (T / 2) / A_hd
+    S["line tie post shear at its two roots (across the layers)"] = dict(area_mm2=round(A_hd, 1), tau_max_MPa=round(tau_p, 1), SF_vs_15_interlayer=round(15.0 / tau_p, 1))
+    S["the line on the post (Ø1.2 Dyneema, two strands round Ø%.1f)" % (2 * rp)] = dict(p_MPa=round(T / 2 / (rp * 1.2), 1), bend_ratio_D_over_d=round(2 * rp / 1.2, 1),
+        note="Dyneema keeps about 70 %% of its strength at D/d %.1f; the line runs ALONG the layers round the post (smooth that way); polish the tunnel once with the threader (run sheet)" % (2 * rp / 1.2))
     x0b, x1b, y0b, y1b, zjb, ztb = LT["block"]
-    bb, hb, arm = (y1b - y0b), (x1b - x0b), LT["bar_z"] - zjb
+    bb, hb, arm = (y1b - y0b), (x1b - x0b), LT["axis"][2] - zjb
     Mr = T * arm; Zr = bb * hb ** 2 / 6; kr = Kt(LT["root_fillet"], bb)
     S["tie block root on the JST block (horizontal section %.1f x %.1f, 75 N at %.1f above it: ACROSS the layers)" % (bb, hb, arm)] = dict(
         M_Nmm=round(Mr), sigma_nominal_MPa=round(Mr / Zr, 1), Kt_side_fillets_r=LT["root_fillet"], Kt=round(kr, 2), sigma_peak_MPa=round(kr * Mr / Zr, 1),
@@ -167,6 +171,30 @@ def main(res):
     Mc = Fleg / 2 * arm_; sc_ = Mc / (math.pi * 6.0 ** 3 / 32 * 0.85)
     S["leg coupler, cheek cantilevered from the knuckle wall bore (20 N on the leg, two couplers)"] = dict(M_Nmm=round(Mc), sigma_MPa=round(sc_, 1), SF=round(ALLOW["PPA-CF"][0] / sc_, 0),
         bore_bearing_MPa=round(Fleg / 2 / (6.0 * 2.3), 2), note="0.85: the D flat at 2.23; the plug only holds it in now (its top would be a feather if it also carried a bearing)")
+    # v37 round 4 (review minor): the leg cheek's stub exit slot (3.5 wide, from the bore down, over 2.1 of the cheek's 3.4). Torque path:
+    # coupler D flat (on TOP, at 2.28) -> the cheek's D flat; the flat's push is balanced by the coupler's round on the BOTTOM of the cheek's
+    # bore, which is where the slot is. Model: the flat bears from the axis to its corner (linear pressure: lever 2/3 of the half width), the
+    # round reaction F straight down; in the slotted 2.1 the lips are springy (a C), so the stiff PPA-CF coupler puts F into the closed 1.3
+    # (the ring past the slot): its bottom bridge (2.5 thick between the slot's planes) shears out on two planes, ACROSS the layers (the leg
+    # prints upside down: the cheek's ring stands across the layers). Loads: the leg N20 drives at most its 0.21 N m stall; the sim's peak
+    # while righting is 0.61 N m with the worm HOLDING (the dart rocking back onto the leg), shared by the two cheeks (equal share assumed).
+    LEG_FLAT7 = P7.get("LEG_CPL_FLAT", 2.28); w_ = math.sqrt(3.0 ** 2 - LEG_FLAT7 ** 2)
+    L_ch, L_cl = P7["CH_Y1"] - P7["CH_Y0"], P7["CH_Y1"] - (P7["LEG_STUB"] + 0.4)
+    t_ch = P7["LEG_CHEEK_R"] - (P7["LEG_CPL_D"] + P7["FIT"]["key"]) / 2
+    rows = {}
+    for nm_, T_ in (("motor stall 0.21 N m, both cheeks", 105.0), ("sim righting peak 0.61 N m (worm holding), both cheeks", 305.0), ("hard landing 1.9 N m (sim), both cheeks", 950.0)):
+        F_ = 1.5 * T_ / w_
+        rows[nm_] = dict(flat_force_N=round(F_), flat_mean_bearing_MPa=round(F_ / (L_ch * w_), 1),
+                         closed_bridge_shear_MPa=round(F_ / (2 * t_ch * L_cl), 1), SF_closed_vs_15=round(15.0 / (F_ / (2 * t_ch * L_cl)), 2),
+                         unslotted_bridge_shear_MPa=round(F_ / (2 * t_ch * L_ch), 1))
+    S["leg cheek with its stub exit slot (round 4 review): D flat bearing and the closed ring past the slot, PLA"] = dict(
+        flat_half_width_mm=round(w_, 2), cheek_len_mm=L_ch, closed_len_mm=round(L_cl, 2), wall_mm=round(t_ch, 2), cases=rows,
+        note="CONSERVATIVE (all of the round's reaction on the closed 1.3 past the slot, none on the slot's lips, no friction, the flat bearing "
+             "from its corner side): driving, at most the motor's stall, SF 1.2 across the layers; the sim's held righting peak SF 0.4 "
+             "(the same model gives the unslotted v36 cheek 1.1), a hard landing far over (the same flat in every version since v34: the "
+             "landing item stays open). The slot takes the bridge out over 2.1 of the 3.4, so the closed 1.3 is the limit by this model. "
+             "Bench check (run sheet section 9, the leg cheek check): 0.5 kg hung on the leg pad, motor unpowered: the slots must not open. If they do: "
+             "print the leg in PPA-CF (allowables 80 / 30, same file)")
     S["rails, tow tension"] = dict(sigma_MPa=round(T / (2 * 2.0 * 32.0), 2), note="rails 2.0 (1.5 below z -10 and at the board pockets)")
     # landing: 2.5 N m through the deploy worm (both pods), 1.25 a coupler
     Tl = 1250.0

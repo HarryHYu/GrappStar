@@ -2042,6 +2042,7 @@ HARDWARE = {"M3 x 8 screw": len(SCR), "M3 x 4 x 5 insert": len(INS) + 2, "M3 nut
 bp_v = P["BALLAST_G"] / P["BAL_RHO"] * 1000
 ball = (Solid.make_cone(nose_ri(6.0) - 0.15, nose_ri(14.8) - 0.15, 8.8, Plane.YZ.offset(6.0)) & bx(6, 14.8, -30, 30, -30, -9.8))   # round 4: 0.15 inside the nose's hollow (the shared face overlapped 2 mm3 as meshes) - rrect_x(P["CAM_W"] + 2 * CLR + 2.8, P["CAM_H"] + 2 * CLR + 2.8, 12, 4, z=P["CAM_Z"], r=1.5)
 ball = ball - nose                                                                         # round 4 (review): only the nose's hollow (it overlapped the TPU by 8 mm3)
+ball = max(ball.solids(), key=lambda s_: s_.volume)                                        # round 4b: 0.15 inside the hollow left a 12 mm3 sliver on its own: one lump
 hw("ballast", ball, "#7a6a55", "OPTIONAL nose putty (%.1f g at %g g/cm3 fills %.2f cm3): the lower TPU nose hollow under the camera, pressed in before the nose goes on" % (P["BALLAST_G"], P["BAL_RHO"], bp_v / 1000), mass_g=0.0)
 
 P.update(LAY={k: [round(float(c), 2) for c in v] for k, v in LAY.items()}, DECK1=DECK1, DECK2=DECK2, ZU=round(ZU, 2),

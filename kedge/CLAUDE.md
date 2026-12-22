@@ -186,19 +186,28 @@ through a tangential Ø1.2 teardrop chord hole in the hub; tail bent into the ho
 arm, never through the gearbox; the hub turns freely; out with pliers. 100 N design pull (the screw can pull about 34 N at stall): hub
 flank 7.7 MPa (SF 6.5), hub wall 2.5 MPa (SF 5.9 across layers), bushing flank 5.5 MPa; holds about 500 N. FIT wire 0.10; coupon row G.
 LINE (round 4, 22 Dec; Harry: no screw for the rope, "tapered, smooth"): round a vertical Ø5.8 PPA-CF POST printed in the frame's TIE
-BLOCK, through a horizontal U TUNNEL (bore Ø3.0, centreline r 4.4 round the axis x 156, y 0, z -3.0; mouths in the frame's aft face at
+BLOCK, through a horizontal U TUNNEL (bore Ø3.0, a teardrop roof since round 4b (it prints belly down), centreline r 4.4 round the axis x 156, y 0, z -3.0; mouths in the frame's aft face at
 y +-4.4, bells r 1.2; the post's roots are the bore's own r 1.5 round; block x 148.4..156, |y| 8.0, z -7.6..0.1, r 3 root fillets into
 the JST block = the bay floor, which runs into the rails and keel). Threaded from OUTSIDE at any time through an 11.0 x 3.2 horizontal
-window in the tail cover (r 6.81 at most, inside the pusher's Ø14 hole; 1.0 wider for the cover's inner 2.4) with the printed curved
-THREADER from the coupon (or a paperclip half ring bent on the coupon's former), the line taped to its tail; threader37.py sweeps it
-round the whole turn against every part with the cover on: no contact, 0.20 clearance. Polished once with a sandpaper strip pulled the
+window in the tail cover (r 6.81 at most, inside the pusher's Ø14 hole; 1.0 wider for the cover's inner 2.4) with a
+paperclip half ring bent on the coupon's former (round 4b: the main tool; the printed THREADER is the spare), the line taped along its
+outside; the first time with the tail cover OFF (a finger on each mouth), both strands out through the window, cover on, bowline;
+threader37.py sweeps both tools round the whole turn with the cover on (the field method): no contact, 0.25 / 0.07 least. Polished once with a sandpaper strip pulled the
 same way. Bowline about 3.5 behind the tail face; the loop runs free, the knot sits at y 1.5 (base's yoke line bore). 75 N: post 7.9
-MPa peak across the layers (SF 2.5), 4.3 MPa shear (SF 3.5). The line never touches the cover (1.11 clear), which carries no tow. Tail
+MPa peak across the layers built in, 12.1 if the thin roof lets it act pinned (SF 2.5 / 1.65), 4.3 MPa shear (SF 3.5); run sheet
+luggage scale pull test 40 N on a PLA frame, 150 N on PPA-CF. The line never touches the cover (1.11 clear), which carries no tow. Tail
 cover = plain 4 mm plate, two M3 x 8 into the tail blocks (y +-14.85, z 3.4). (Rounds 1-2: a tie bar under the decks; round 3: a Ø4 bar
 across a slot, not threadable (1.4 over the bar under deck 1); a steel line screw was dropped: nothing to buy.)
 HARDWARE (Harry, 21 Dec: "no buying anything"): only M3 x 8 screws (5: caps 2, tail cover 2, holder 1; every
 seat takes a cap or a countersunk head), M3 x 4 x 5 inserts (7: 5 heat-set in the frame, 2 cold as the drills' jam nuts; he has 40), 2 M3 nuts, paperclips (4: 2
-lock wires, 1 coupon row G, 1 spare line threader). retired37.py fails the pipeline on anything else or a count that differs from the CAD.
+lock wires, 1 coupon row G, 1 bent into the line threading half ring). retired37.py fails the pipeline on anything else or a count that differs from the CAD.
+LEG DRIVE (round 4b, coordinator: the cheek at the held righting peak, 0.61 N m with the worm holding): the leg is PPA-CF, its couplers
+have SIX FLATS at 2.80 round the Ø6 (plus the D flat on top at 2.28 for the plug bore), the cheeks' bores the same, snug (flats 0.03,
+round 0.10; no backlash). legfe37.py (voxel FE of a cheek with contact) showed the single D flat bent the cheek ring by a diametral pair
+(37 MPa across the layers at 0.305 N m a cheek, slot or no slot); six flats: 9.9 / 11.4. Chain per cheek at the equal share (70 %):
+stub socket on the steel N20 stub SF 0.91 frictionless / 1.45 with friction (0.65 / 1.04): THE LIMIT, set by the N20's Ø3 D stub;
+coupler torsion 2.09 (1.49); cheek bearing 3.72 (2.66); cheek ring 2.63 (1.88). At a hard landing the coupler's socket rounds out first
+(0.1 g PPA-CF, plate B), not the motor. Bench: run sheet section 9, 0.5 kg on the pad.
 TAKING APART (round 4 order): no glue anywhere; 5 screws, 5 heat-set inserts (holes Ø4.0 x 6). Line, tail cover (it locks the covers), belly
 cover; TPU leg plugs and the leg couplers (snug on the stubs, round 4) come out together with an M3 x 8 pulled (stop turning when it
 bottoms on the stub); the leg turns free by hand: lift it, top cover off under it, leg down, holder screw out: the holder and leg N20
@@ -249,14 +258,19 @@ post 7.9 MPa peak across the layers (SF 2.5), shear 4.3 (SF 3.5), block root 3.0
 FITS (no dart overlap, rope clear, rest 0.0 / 128 lowered 0.5); flight nose first in every case (worst AoA 18.6 / 30.2, range at 34 deg
 5.2 / 8.0 m); righting / tow sim with the job from the final CAD (hull 199.9 g, x 82.82): loam 80/80, sand 20/20, poses 30/30, paths
 40/40, deploy worm 0.00 N m; retired37 clean, hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. V37_PROGRESS.md "Round 4" has each item.
+Round 4b results (out37, 22 Dec, final): six-flat leg drive in a PPA-CF leg, teardrop tunnel, paperclip threading; check37 CLEAN at 1 deg
+with every slide; threader37 clear (paperclip 0.25, printed 0.07); legfe37 9.9 / 11.4 MPa across the layers (was 36.7); mass 254.8 g, CG x
+82.41, z +1.01; walls and edges as round 4 (frame 83.1 mm); ALL STEP VALID; launcher_fit FITS; flight nose first; righting 170/170, worm
+0.00 N m; pack 121.3 g, about 10.7 h, PLA fit plates T 210 x 132 and U 215 x 67 (256 bed). V37_PROGRESS.md "Round 4b".
 Open: the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has no screwed hold-down, the remaining
 outer corners (V37_PROGRESS.md lists them by cluster), the auger's lock wire mouth is a 30 deg feather (PLA), the line on printed
-PPA-CF (polish the tunnel once, watch the line), the leg cheeks' D drive at the held righting peak (conservative SF 0.4; the bench check
-in run sheet section 9 decides; PPA-CF leg as the fallback), the threader is a small tool (two on the coupon, a paperclip as a spare).
+PPA-CF (polish the tunnel once, watch the line), the leg couplers' D sockets on the N20's Ø3 stub (SF 0.9 frictionless / 1.45 with friction at the held
+righting peak: the weakest link, by design the part that gives first), the threader is a small tool (two on the coupon, a paperclip as a spare).
 Tools: kedge_v37.py, check37.py, calc37.py, mass37.py, flight37.py, steps37.py, walls37.py, edges37.py, wires37.py, wireroom37.py,
 coupon37.py, pack37.py, pack37_fit.py (PLA fit plates T, U), stepcheck37.py, audit37.py, runsheet37.py, review37.js + views37.json,
 run_all37.sh, make_dist37.sh, edgefix37.py + merge_edges37.py + edges_fix37.json, roundoff37.py (round 4), threader37.py (round 4:
-the line threading sweep), sim_righting/v37_check/run37_shared.mjs + summarize37.py + simjob37.py (round 4: the job from the final CAD).
+the line threading sweep), sim_righting/v37_check/run37_shared.mjs + summarize37.py + simjob37.py (round 4: the job from the final CAD), legfe37.py (round 4b: voxel FE
+of a leg cheek on its coupler, phys37/legfe37.json).
 
 v36 (15 to 17 Dec 2026, dart-v1) = a new BUILD for the v35 layout (pods hinged at the front, pivot x 50, z 9.5, tips raked back; Harry:
 keep the layout, the tow goes into the stops and the axle, never into the deploy N20). Running handover: kedge/V36_PROGRESS.md; base side:

@@ -104,7 +104,7 @@ txt = {"frame": "belly down on the keel strip (layers flat: the tow and the rail
        "leg_plug_L": "inner face down (TPU)", "leg_plug_R": "inner face down (TPU)", "drill_leg_L_auger": "standing on its base, sharp point up (slow last layers so the point stays sharp)", "drill_leg_R_auger": "standing on its base, sharp point up",
        "righting_leg": "upside down (blade crown on the bed), brim 5 mm"}
 NOTE = {"frame": "8 mm brim (it stands on the 4.8 wide keel strip). Inside, only the top cover's hook lips (1.8 ledges along both rails) are left as ledges: print them slowly",
-        "nose": "TPU: slow, 100 %", "cover_top": "8 mm brim", "cover_belly": "8 mm brim (135 tall, 1.2 thick)", "righting_leg": "5 mm brim",
+        "nose": "TPU: slow, 100 %", "cover_top": "8 mm brim", "cover_belly": "8 mm brim (135 tall, 1.2 thick)", "righting_leg": "5 mm brim; PPA-CF since round 4b: snap the supports under the pad ends off sideways (the pad is 2 mm there)",
         "drill_leg_L_auger": "5 mm brim; the thread's lower face is 45 deg", "drill_leg_R_auger": "5 mm brim; the thread's lower face is 45 deg"}
 for n, t in txt.items():                                       # round 3: the supports column is the pack's own figure (no hand text)
     r = PR["parts"].get(n)

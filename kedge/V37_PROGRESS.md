@@ -486,3 +486,71 @@ MINOR
 - Renders: out37/review c01 (tie block and mouths), c02 (section y 0 through the post), c24 (section z -3: the U round the post), c30
   (the window from behind), c31 (section x 154: both legs of the U, the block's r 3 fillets), c32 (the threader's turn), c25 / c26 (the
   leads folded / deployed), c27b (right drill: insert 2.5 off the gearbox face).
+
+## Round 4b (coordinator, 22 Dec): the leg's drive at the righting peak, and the reviewer's last items
+
+THE LEG CHEEK (the round 4 calc gave SF 0.42 at the sim's held righting peak, 0.61 N m with the worm holding). A voxel finite-element
+model of one cheek driven by its coupler through the bore's contact (legfe37.py: the cheek's profile from the generator extruded over its
+3.4, the stub exit slot, penalty contact with the fit's clearance, no friction, 0.3 grid, both senses; results in phys37/legfe37.json)
+showed what really loads it: the single D flat pushes the cheek's bore UP at the flat and the coupler's round pushes it DOWN on the other
+side, a diametral pair that bends the 2.5 ring: 37 MPa across the layers (99.5th percentile) at 0.305 N m a cheek, with or without the
+stub slot (the slot was not the problem: the unslotted ring gave 36.5). Fix: the leg coupler has SIX FLATS at 2.80 round its Ø6 (plus the D
+flat on top at 2.28 that the frame's plug bore needs; LEG_CPL_NF / HF / ROT), the cheek's bore the same, SNUG (flats 0.03 over, round
++0.10: no backlash; the key fit gave +-2.9 deg, about 6 mm at the pad). Six flats share the torque as a ring of contacts with no net push,
+so the ring only sees a small, even load: 9.9 MPa tension and 11.4 MPa shear across the layers (rotation 0.04 rad instead of 0.21). Tried
+and dropped: the slot pointing forward (the leg standing for removal), worse (19.7); a flat instead of a corner at the bottom, worse
+(14.4). The coupler's arcs between the flats still run in the knuckle wall's round bore and the whole coupler still passes the plug bore;
+its walls over the stub socket are 1.25. The LEG is now PPA-CF (allowables 80 in the layers / 30 across): in PLA the ring would be SF 1.3.
+It still prints crown down, tree supports under the pad arch's ends only (2 mm there: snap them off sideways). The leg moved to plate A
+with the frame; plate E is the two augers.
+The chain at the held peak, per cheek (equal share 0.305 N m; 70 % on one cheek 0.427), calc37 "leg drive chain":
+  1 the coupler's D socket on the N20's steel stub (Ø3, flat 0.5 deep, 4.18 engaged): 87.6 MPa mean bearing (no friction): SF 0.91
+    (0.65 at 70 %); with friction (mu 0.25, the flat yielded) it holds 0.44 N m: SF 1.45 (1.04). THIS IS THE LIMIT: the stub is what it
+    is and Harry cuts it to 9.5; the socket is already PPA-CF. Not fixed, stated.
+  2 the coupler in torsion (six-flat Ø6, d_eq 5.81, the socket inside): 8.6 MPa against 18 interlaminar: SF 2.09 (1.49).
+  3 the cheek's six-flat bore in bearing (PPA-CF): 21.5 MPa mean: SF 3.72 (2.66).
+  4 the cheek's ring (FE): 9.9 / 11.4 MPa across the layers: SF 2.63 (1.88); 21.1 in the layers: SF 3.8.
+  HARD LANDING (1.9 N m, 0.95 a side): the coupler's socket on the steel stub gives first (about 0.44 N m a side with friction, 0.21
+  without): it rounds out and the leg turns on its stub; the coupler is a 0.1 g PPA-CF part on plate B. The stub, the gearbox and the
+  cheek see no more than that (the cheek 14 MPa of 30, the coupler 12 MPa of 18). The run sheet's leg check (0.5 kg on the pad, motor
+  off) says to reprint the couplers if the leg turns under it.
+THE REVIEWER'S ITEMS (on 31d3701: N1 to N5, N7, N8 fixed, "PLA test print: READY"):
+  1 the line tunnel's Ø3.0 bore is a TEARDROP now (45 deg roof, its peak cut flat 1.2 under the block's top): the frame prints belly down
+    and the 180 deg crown printed unsupported. The line bears on the post side only, which stays round.
+  2 the post: 6.0 MPa built in at both ends, 12.1 if the thin tunnel roof lets the top act pinned (calc37 quotes both: SF 3.3 / 1.65 on
+    20 across the layers). No free way to stiffen it (a lower tunnel moves the line, a higher block meets deck 1, a thicker post moves the
+    mouths and the window), so the run sheet has a luggage scale pull test: 40 N at most on a PLA test frame, 150 N on PPA-CF.
+  3 threading for a beginner: the first time with the tail cover OFF, a finger on each mouth; the main tool is a standard paperclip bent
+    round the coupon's former into a half ring 0.6 inside the tunnel's centreline, the line's end taped along its OUTSIDE with 2 to 3
+    turns, so the pair rides in the middle of the bore; both strands go out through the cover's window, the cover goes on, the bowline is
+    tied outside. The printed threader is the spare. The cover-on way stays as the field method. threader37 now sweeps BOTH tools with
+    the cover on: no contact; least clearance paperclip 0.25, printed threader 0.07 (it is the spare).
+  4 coupon row K: the drill leads' grip slot at 0.9 / 1.0 / 1.1 wide, an upright 2.0 wall as the rail prints, both mouths flared.
+  5 the cheek on the snug fit too (above), the coupler's note says so.
+  6 the putty model sits 0.15 inside the nose's hollow (it overlapped 2.06 mm3 as meshes), one lump (the inset left a 12 mm3 sliver on its
+    own, dropped). Not done: the 3.2 mm of 124 deg edge on each arm's shoulder front at (56.1, +-31.3, 9.5): it is
+    the ring round the arm's motor bore and shoulder, where the auger's hub bears, and a local round-off there would touch those faces.
+PLA TEST PRINT (Harry prints in PLA first): the run sheet now starts with the order and the checks: plate 0 (coupon) and 0b first, then
+plate T (frame and case), then plate U (moving parts), each with what to check before the next; both fit plates are checked to fit a 256
+bed with 10 mm to spare (pack37_fit.py asserts it) and use the real parts' orientations and supports.
+
+### Round 4b results (out37, 22 Dec, final)
+
+- check37 CLEAN at 1 deg with every slide (incl. the six-flat leg couplers through the plug bores, the leg N20 and holder dropping out
+  through the cheeks' slots, the leg lifting off, the top cover past the raised leg): static and swing none, stops deploy +2.5 deg 37.9
+  mm3, fold -3 deg 9.2, leg rest +2 deg 93.5, leg fold -2 deg 585; drill leads 0.44 clear; line tie as round 4.
+- threader37 (cover on): no contact; least clearance paperclip half ring 0.25, printed threader 0.07.
+- legfe37 (six flats, snug, the slot): 9.9 / 11.4 MPa across the layers, 21.1 in the layers, rotation 0.042 rad at 0.305 N m (the
+  single D flat: 36.7 / 19.5 MPa, 0.218 rad). calc37 "leg drive chain" as listed above.
+- Mass 254.8 g (printed 121.2: PPA-CF 81.3, PETG 15.8, TPU 7.2, PLA 17.0), CG folded x 82.41, z +1.01.
+- Walls: frame 1.97 mm3 (the same slivers), leg 0.02, leg couplers 0, tail cover 12.7 (by design), arms 0.47, augers 9.5 (by design).
+- Edges: frame 83.1 mm (the teardrop's mouths add 1.8), all parts but the auger threads 241.1; the leg couplers 0.
+- ALL STEP VALID; wire room OK (3.56); launcher_fit FITS (no dart overlap; rope clear; rest 0.0 / 128 lowered 0.5).
+- Flight nose first in every case (worst AoA 18.6 / 30.1 deg; range at 34 deg 5.2 / 8.0 m). Righting / tow sim (hull 200.0 g, x 82.83,
+  leg 5.1 g): loam 80/80, sand 20/20, poses 30/30, paths 40/40, deploy worm 0.00 N m.
+- Pack: coupon plate 0 60.0 g (about 1.8 h, with row K), 0b; A (PPA-CF frame and leg) 54.0 g 3.9 h, B 27.3 g, C 15.9 g, D 7.1 g, E (PLA
+  augers) 17.0 g: 121.3 g, about 10.7 h. PLA fit plates T 210 x 132 mm (about 88 g) and U 215 x 67 mm (about 35 g). retired37 clean,
+  hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. Run sheet: the PLA test print order (section 0a), the line threading with the
+  cover off and the field method (4.12, 4.13), the six-flat couplers (4.18), the line pull test and the leg check (section 9).
+- Renders: out37/review/c33_leg_cheek_six_flats.png (sections across the cheek on its coupler), c31 (the teardrop tunnel), c32 (the
+  paperclip half ring's turn).

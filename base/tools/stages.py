@@ -56,7 +56,7 @@ def stage0():
               "100 percent (not \"fit to page\") and check the 100 mm line on it with a ruler."),
         ("h", "Get the motor ready"),
         ("n", ["Unplug the motor from everything.",
-               "Take off the flat round steel cover (the small screws round its edge). Keep the cover and the screws.",
+               "Take off the flat round steel cover, if it is still on. Keep it, and the small screws that held it, if you still have them.",
                "Wipe the grease off the top edge of the gearbox and off the top of the white wheel, so the edges can be seen. "
                "Leave the grease in the teeth.",
                "Lay the card on a table that has another colour than the card: a white card on a dark table, a dark card on "
@@ -69,7 +69,7 @@ def stage0():
         ("imgs", [(img("photo_top.jpg"), "Photo 1: from straight above."), (img("photo_left.jpg"), "Photo 2: from the left, about half way down."),
                   (img("photo_front.jpg"), "Photo 3: from the front, about half way down.")], 174),
         ("n", ["From straight above.", "From the left side, leaning about half way down.", "From the front (the closed end of the card), about half way down.",
-               "Now lay the steel cover (inside facing up) and its screws in the opening. One photo from straight above.",
+               "Now lay the steel cover (inside facing up) and its screws, if there are any, in the opening. One photo from straight above.",
                "Hold the white wheel with two fingers and try to lift it straight up, turning it a little. If it comes out "
                "easily, lay it upside down in the opening and take one photo from straight above, then put it back. If it "
                "does not come out easily, leave it in."]),
@@ -80,10 +80,14 @@ def stage0():
                "the fuse). Count how often the dot comes round in 30 seconds.",
                "Swap the two wires and do it again."]),
         ("h", "Send back"),
-        ("b", ["The photos (as they come from the phone, not screenshots).",
-               "The two counts from the small test.",
+        ("b", ["The photos (as they come from the phone, not screenshots) and the two counts from the small test.",
                "Did the wheel lift out easily: yes or no.",
-               "Does anything stick up from the wheel besides the pin in its middle? If yes, does it wobble or is it firm?"]),
+               "Is the top of the white wheel flat, or does its middle or its edge stand up? Does a second pin stick up from it, and is that firm or loose?",
+               "**The screws of the steel cover:** do you still have them? How many, and how long is the thread?",
+               "**The two or three holes round the gearbox's edge:** hold one of your M3 x 8 screws to them. Does it screw in, drop through, or not go in? And how thick is the metal there? "
+               "(Without the old screws the new cover is held by three of your M3 x 8, from above or from below. The answer decides which.)",
+               "If you have a caliper: lay a ruler across the open gearbox and measure from the ruler's lower edge down to the flat top of the white wheel, "
+               "and to its middle if that stands up. The photos give the same depths; two ways are better than one."]),
         ("p", "Then the cover and the disc that touch your motor are made to fit, and stage 2 can be printed."),
     ])
     return rep, sl
@@ -181,16 +185,17 @@ def stage1():
     img = lambda n: os.path.join(d, "img", n)
     I = tf.I4
     it = lambda n, s, R=I, q=1, **kw: K.Item(n, s, R, q, **kw)
-    plug, stub, holes, seats = C.plug_solid(), C.stub_solid(), C.hole_bar_solid(), C.seats_solid()
+    plug, stub, holes, seats, insb = C.plug_solid(), C.stub_solid(), C.hole_bar_solid(), C.seats_solid(), C.insert_bar_solid()
+    tot = HW.totals(P)
     block, strap, track, runner = C.screw_block_solid(), C.screw_strap_solid(), C.track_solid(P), C.runner_solid(P)
     plates = [
-        K.Plate("1a_fit_test_PLA", "PLA", [it("holes", holes), it("seats", seats), it("plug", plug), it("stub", stub), it("block", block), it("strap", strap),
+        K.Plate("1a_fit_test_PLA", "PLA", [it("holes", holes), it("seats", seats), it("plug", plug), it("stub", stub), it("block", block), it("strap", strap), it("insert_bar", insb),
                                            it("track", track, C.R_TRACK), it("runner", runner, C.R_RUNNER, brim=True)]),
         K.Plate("1b_fit_test_PPACF", "PPA-CF", [it("seats", seats), it("plug", plug), it("stub", stub), it("runner", runner, C.R_RUNNER, brim=True)]),
     ]
     res = _build(d, plates)
     words = dict(holes="the bar with round and six sided holes", seats="the three thin rings", plug="the plug with a six sided end",
-                 stub="the short plug with a rib", block="the block with a square lug", strap="the strap with a square hole",
+                 stub="the short plug with a rib", block="the block with a square lug", strap="the strap with a square hole", insert_bar="the small bar with three wide holes",
                  track="a short piece of the rail", runner="a short piece of the sled with teeth")
     # pictures: what goes into what
     from cad.lib import bearings as BR
@@ -216,7 +221,7 @@ def stage1():
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates], 150),
         ("h", "You need as well"),
         ("b", ["One of the two one-way bearings (the steel ring 47 mm wide, 20 mm hole).", "2 screws M3 x 8 and 1 brass insert M3.",
-               "A short piece of 1.75 mm filament.", "Tools: soldering iron, the key or screwdriver for the M3 screws.", "Nothing else, no glue. Do not file anything: a tight fit is a result too."]),
+               "A short piece of 1.75 mm filament.", "Tools: soldering iron, the key or screwdriver for the M3 screws, a caliper or a ruler.", "Nothing else, no glue. Do not file anything: a tight fit is a result too."]),
         ("h", "Test"),
         ("img", img("tests.jpg"), 165),
         ("n", [
@@ -227,19 +232,22 @@ def stage1():
             "Then push the bearing into the three rings, the rib of the ring in the slot. It should go in by hand and come out again by hand.",
             "**Bearing, inside.** Push the short plug with the rib into the bearing's hole. Then hold the ring and turn the plug: one way it turns, the other way it grips. "
             "It has to grip at once and hold as hard as you can twist it by hand.",
-            "**Screws.** Melt the insert into the wider hole of the block (soldering iron 220 C, slowly, level with the surface). The narrow hole stays empty: there the screw cuts its "
-            "own thread in the plastic, like at most places of the base. Put the strap on, the square lug in the square hole, and drive in 2 screws M3 x 8, slowly, only until the head touches. "
-            "The heads must disappear in the strap and the strap must sit tight. Then take the screw in the plastic out and put it in again three times: it must still hold.",
-            "**Count your M3 x 8 screws.** " + f"The whole base needs {HW.totals(P)['screws']}, the dart 5. Of your 40 brass inserts the base uses {HW.totals(P)['inserts']}, the dart 7 to 9.",
+            "**Brass insert.** First measure one: how thick outside, how long. Then stand it, cold, on the three holes of the small bar. The right hole is the widest one it does NOT drop into. "
+            "Melt it into that hole (soldering iron 220 C, slowly, straight, level with the surface), let it cool and turn a screw in: the insert must not turn along or come up.",
+            "**Screws in plastic.** The two holes of the block are narrow on purpose: the screw cuts its own thread, like at most places of the base. Put the strap on, the square lug in the square hole, and "
+            "drive in 2 screws M3 x 8, slowly, only until the head touches. The heads must disappear in the strap and the strap must sit tight. Take one screw out and put it in again three times: it must still hold.",
             "**Rail and sled.** Push the piece with the teeth through the piece of rail, teeth down. It must fall through by its own weight.",
+            f"**Count your M3 x 8 screws and your inserts.** The base needs {tot['screws']} screws (3 more if the old screws of the motor's cover are gone), the dart 5. Inserts: the base {tot['inserts_all_new']}, "
+            f"or only {tot['inserts']} when you pull 7 of them out of the PLA test parts and use them again; the dart 7, and 6 for its fit test.",
         ]),
         ("h", "Write down and send"),
         ("t", [["Test", "one dot", "two dots", "three dots", "best one"],
                ["1  round holes", "", "", "", ""], ["2  six sided holes", "", "", "", ""], ["3  small holes for filament", "", "", "", ""],
                ["4  bearing in the rings", "", "", "", ""], ["5  plug in the bearing", "fits / too tight / too loose", "", "", ""],
-               ["6  square lug in the strap", "fits / too tight / too loose", "", "", ""], ["6  screw straight in plastic", "holds / slips / will not go in", "", "", ""],
+               ["6  brass insert, cold", "drops in / stands on it", "", "", ""], ["6  the insert: thick, long", "... mm thick, ... mm long", "", "", ""],
+               ["7  square lug in the strap", "fits / too tight / too loose", "", "", ""], ["7  screw straight in plastic", "holds / slips / will not go in", "", "", ""],
                ["8  sled in the rail", "falls / slides / sticks", "", "", ""],
-               ["Number of M3 x 8 screws you have", "", "", "", ""]], [58, 44, 24, 24, 24]),
+               ["9  M3 x 8 screws, inserts you have", "... screws, ... inserts", "", "", ""]], [58, 44, 24, 24, 24]),
         ("p", "**Passed** when two dots is right everywhere, or when one dot also works. Then print the next stage. If another size is better, one table is changed and "
               "all parts are made again with it, so please do not print the big parts before that."),
     ]
@@ -248,7 +256,7 @@ def stage1():
 
 
 def stage2():
-    from cad.parts import motor as MO, rig as RG, drum as DR
+    from cad.parts import motor as MO, rig as RG, drum as DR, hardware as HW
     P = _P()
     d = dirs("2_motor")
     img = lambda n: os.path.join(d, "img", n)
@@ -272,8 +280,12 @@ def stage2():
                  motor_cover="the new cover", motor_disc="the drive disc")
     measured = bool(P.MOTOR.get("measured"))
     crank = bool(P.MOTOR.get("crank"))
-    note = ("" if measured else "2c, 2d and 2e are still drawn from guesses. Wait with them until the photos of stage 0 have been worked in; "
-            "2a and 2b do not depend on the photos and can be printed now.")
+    note = "Print 2a and 2b when stage 1 has passed (they use its gaps); they do not depend on the photos of stage 0. " + (
+        "" if measured else "**2c, 2d and 2e are still drawn from guesses: wait with them until the photos have been worked in.**")
+    old_n = HW.TRY_INSERTS[2]
+    ear = {"own": "put the old cover screws back",
+           "m3": "put M3 x 8 screws through its ears into the threads of the gearbox",
+           "from below": "hold it down and put M3 x 8 screws from below through the gearbox's ears into the plastic"}[P.MOTOR["ears_fixed"]]
     bl = [
         ("p", "This stage joins your wiper motor to the printed parts through the white wheel, and measures how strong the motor is. "
               "No springs and no launcher yet. The printed cover takes the place of the steel cover. Under it a disc sits on the white "
@@ -283,37 +295,36 @@ def stage2():
         ("h", "Print"),
         ("t", _plate_rows(res, words), [43, 18, 55, 32, 26]),
     ]
-    if note:
-        bl.append(("p", note))
+    bl.append(("p", note))
     bl += [
         ("p", "Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e (the same parts in PPA-CF) and swap them in. "
-              "2e: dry the filament first (70 C for 8 hours, or what the bag says)."),
+              f"2e: dry the filament first (70 C for 8 hours, or what the bag says). Take the {old_n} brass inserts out of the PLA cover for it: a screw half way in, the hot iron on the brass, pull the screw with pliers."),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates[:3]], 174),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates[3:]], 116),
         ("h", "You need as well"),
         ("b", ["3 screws M3 x 8 (4 more if the disc is screwed on as well) and 3 brass inserts M3.",
-               "The small screws that held the steel cover.",
-               "A few short pieces of PLA filament (1.75 mm), cut 37 mm long.",
+               "The small screws that held the steel cover." if P.MOTOR["ears_fixed"] == "own" else f"{len(P.MOTOR['ears'])} more screws M3 x 8 for the cover.",
+               "Pieces of plain PLA filament (1.75 mm), cut 40 mm long.",
                "A wooden board about 40 x 20 cm (a shelf, a chopping board) and 4 wood screws 3 mm thick; or two screw clamps that hold the foot of the plate on the edge of a table.",
                "A kitchen scale, some books, the 12 V battery with its fuse, vaseline or the old grease.",
                "Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit."]),
         ("h", "Put it together"),
         ("n", [
             "**Check sheet first.** Lay the thin sheet on the open gearbox, the word UP on top, its small notch at the long can. All screw "
-            "holes must line up and the white wheel must be free inside the big hole. If not, stop and send a photo from straight above.",
+            f"holes must line up. Look from straight above: the white wheel shows in the big hole with the same narrow gap all round (about {RG.sheet_hole_r(P) - P.MOTOR['wheel_d'] / 2:.0f} mm). If not, stop and send a photo from straight above.",
             "Melt the 3 inserts into the front face of the new cover (1), the face without the big round hollow. Iron at about 220 C for PLA, 280 C for PPA-CF. They sit flush with the face.",
             "Grease the teeth of the white wheel and the worm again.",
             "Put the drive disc (2) on the white wheel. The pin in the middle of the wheel goes into the middle hole" +
             (", the second pin of the wheel goes into the slot beside it. The disc must lie flat on the wheel." if crank else ". The disc must lie flat on the wheel."),
             ("If the second pin is loose, or if you want to be sure: " if crank else "The wheel has no second pin, so the disc is screwed on: ") +
-            "push the drill guide into one of the four screw holes of the disc and drill 6 mm deep with a 2.5 mm drill (tape round the drill "
-            "as a mark). Screw in an M3 x 8. Do the other three the same way. Clean out all the chips.",
+            f"push the drill guide into one of the four screw holes of the disc and drill with a 2.5 mm drill through it into the white wheel. Tape round the drill {RG.drill_mark(P):.0f} mm from its tip: stop when the tape "
+            "touches the guide, the hole in the wheel is then 6 mm deep. Screw in an M3 x 8. Do the other three the same way. Clean out all the chips.",
             "Lay the loose ring (3) on the disc: the two blocks of the disc go into its two slots. Then the shaft (4), its two slots over the "
             "two blocks of the ring. A little vaseline on all the faces that slide.",
-            "Slide the new cover over the shaft down onto the gearbox and put the old cover screws back. Turn the shaft by hand while you tighten "
-            "them: it must stay as easy as before.",
-            "Pull the shaft up and push it down. It should move between 0.3 and 1.2 mm. More: take the cover off and put a thin ring on the shaft (0.4 "
-            "or 0.8 mm). None at all: write that down, the cover then has to be a little thicker.",
+            f"Slide the new cover over the shaft down onto the gearbox. It must lie on the gearbox's edge all round without being pressed. If it stands off, something under it is too high: stop and send a photo. Then {ear}, a little at a time, all round.",
+            "You cannot turn the shaft by hand now: the motor's gearbox holds it, and that is right. But it must still wobble a little, and move up and down when you pull and push it: between 0.3 and 1 mm. More: take the cover off and put "
+            "a thin ring on the shaft (0.4 or 0.8 mm). Nothing moves: do not switch on, loosen the screws and write it down, the cover then has to be thicker.",
+            "Hands away, battery on for ONE second: the shaft turns evenly. It stops or grinds: battery off, cover off, look.",
             "Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down with the long can pointing away to the side. 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)",
             "Screw the foot of the plate onto the board with the 4 wood screws, about in the middle of the board.",
         ]),
@@ -327,9 +338,9 @@ def stage2():
         ("h", "Test 2: how strong is it"),
         ("img", img("test.jpg"), 96, "The arm is level when it touches the scale."),
         ("n", ["Test 1 showed which way the shaft turns with which wires. Choose the wires so that the arm will turn DOWN onto the scale "
-               "on the side shown in the picture (the other way it bumps into the thick pin of the plate).",
-               "Slide the test arm onto the shaft and push THREE pieces of filament through the holes of its round part and the shaft.",
-               "Touch the battery for a blink, again and again, until the arm points to the scale's side and is about level.",
+               "on the side shown in the picture (on the other side is the thick pin of the plate).",
+               "Battery off. Hold the arm so that it points to the scale's side, a little above level, and slide it onto the shaft. Its round part has holes all round at three heights: turn it a little to and fro until you can look "
+               "straight through at each height (that happens every 30 degrees). Push THREE pieces of filament through, one at each height.",
                "Build up books and the kitchen scale on the board until the scale is just under the end of the arm. A few centimetres above or below "
                "level make no difference.",
                "Set the scale to zero. Hands away. Connect the battery for ONE to TWO seconds, read the scale, disconnect. The motor stops "
@@ -340,7 +351,7 @@ def stage2():
                ["1.8 to 2.6 kg", "Good for two springs. For three, the small gear has to be changed first (send the number)."],
                ["less than 1.8 kg", "Send the number. The small gear gets fewer teeth: slower, but stronger."]], [70, 104]),
         ("p", "The filament is the fuse of the whole machine: if something jams, it snaps before a gear or the motor breaks. Push the old pieces "
-              "out with a new one. In normal use there are two pieces, not three."),
+              "out with a new one. In normal use there are two pieces, not three, and always plain PLA."),
         ("h", "Test 3: does it hold"),
         ("p", "With the battery off, press on the end of the arm by hand. It must not turn, only move a few millimetres. That is the worm in the motor "
               "holding. The whole machine relies on this."),
@@ -437,6 +448,7 @@ def stage3():
     _stage3_pictures(P, img)
     y = W.N(P)["y"]
     free = 360.0 * W.TRAVEL / W.LEAD
+    most = math.ceil(10.0 * (free + 2.0 * W.DOG_DEG) / 360.0) / 10.0          # the teeth meet tip on tip: they first have to slide past each other
     grams = P.D51["reel"]["peel_n"] / 9.81 * 1000.0 * W.R_FULL / 21.0      # 1 m of line on the drum: it leaves at r 21
     bl = [
         ("p", "The winch pulls the line in and also has to let it go in an instant when the dart flies. A collar on a coarse screw does both: turn the "
@@ -468,8 +480,8 @@ def stage3():
             "Hand crank (7) onto the six sided end. Turn it slowly: nothing may scrape.",
         ]),
         ("h", "Test 1: in and out"),
-        ("p", f"Look at the crank from its side. Turn it counter-clockwise: after at most {free / 360:.2f} of a turn (about a seventh) the collar has walked into the drum and the drum turns "
-              "along. Turn it clockwise: after the same bit of turning the collar has walked out and the drum stands still. Do it 30 times, slowly and fast. "
+        ("p", f"Look at the crank from its side. Turn it counter-clockwise: after a seventh of a turn, at most {most:.1f} of a turn when two teeth meet tip on tip, the collar has walked into the drum and the drum turns "
+              "along. Turn it clockwise: after about a seventh of a turn the collar has walked out and the drum stands still. Do it 30 times, slowly and fast. "
               "It must work every time."),
         ("h", "Test 2: the free drum"),
         ("p", "Collar out. Wind 1 m of line onto the drum by hand. Hold the frame up in the air, its front wall (the one with the two screw holes) pointing DOWN, so that the line "
@@ -484,7 +496,7 @@ def stage3():
         ("img", img("bench.jpg"), 90, "The line leaves the TOP of the drum and runs over the board."),
         ("p", "Lay the board flat on the table and screw the frame with its front wall to the end of the board: 2 wood screws through the two holes in the front wall. The side with the crank "
               "must be level with the side of the board and of the table, so that the crank can swing past them. Weigh the board down with books. Lead the line over the far end of the board (stick a piece of tape on "
-              "the edge) and tie it to the full 2 litre bottle on the floor. Lift it half a metre with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend. **Keep your feet away from under the bottle and never let the crank go "
+              "the edge) and tie it to the full 2 litre bottle on the floor. Lift it 20 cm with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend. **Keep your feet away from under the bottle and never let the crank go "
               "while the bottle hangs: it spins back.** (Later the motor holds it.)"),
         ("h", "Send back"),
         ("t", [["Test", "Result"], ["1  30 times in and out", "all / failed how often"], ["2  120 g pulls the line off", "yes / no"], ["2  30 g stays", "yes / no"],
@@ -579,7 +591,7 @@ def stage4():
     kg = sum(res[n]["slice"]["grams"] - q["grams"] for n, q in low.items()) / 1000.0
     hr = sum(res[n]["slice"]["time_h"] - q["time_h"] for n, q in low.items())
     _stage4_pictures(P, img)
-    st = HW.by_stage(P)[4]
+    st, n = HW.by_stage(P)[4], D.L(P)
     a, b = RANGE_FLOOR, HW.STAGE_NAMES
     bl = [
         ("p", "The launcher throws the dart. Two or three long springs pull a sled forward along a rail; a yoke on the sled pushes the dart. To draw the springs, a gear pulls the "
@@ -587,8 +599,8 @@ def stage4():
               "turn that gear by hand with the crank. No motor, no electronics. **Left, right, front and rear** are always meant as you see them when you stand behind the launcher and look the way the dart flies; "
               "the crank is on the left."),
         ("box", "**Springs hurt.** Three springs hold about as much energy as a hammer blow. Safety glasses on, always, for everybody in the room, from the moment the first spring is on. "
-                "Nobody and nothing in front of the launcher, ever. Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Red safety bar in "
-                "before any hand comes near. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. An adult is with you for every shot."),
+                "Nobody and nothing in front of the launcher, ever, **also not when the red bar is in**: the bar fits only at the very end of the draw, and it stops the sled, not the dart. "
+                "Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. An adult is with you for every shot."),
         ("img", img("ready.jpg"), 96, "Finished, with one spring on, the crank on its extension and the winch from stage 3 on the rear end."),
         ("h", "You need as well"),
         ("b", [f"{st['screws']} screws M3 x 8 and {st['inserts']} brass inserts M3.",
@@ -601,7 +613,8 @@ def stage4():
         ("h", "Print"),
         ("t", _plate_rows(res, words, {"4h_moving_final": "the same parts as on 4f, with the same letters"}), [43, 18, 55, 32, 26]),
         ("p", "Order: 4a to 4g first. With the PLA parts of 4f do everything up to and including the shots with ONE spring. Then print 4h (the same parts in PPA-CF, dry the filament first), "
-              "swap them in (take the launcher apart in the reverse order of the steps) and go on with two springs. Do not use the PLA parts with two or three springs."),
+              f"swap them in (take the launcher apart in the reverse order of the steps) and go on with two springs. Do not use the PLA parts with two or three springs. The new yoke needs {HW.TRY_INSERTS[4]} brass inserts: pull them "
+              "out of the PLA yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers) or take new ones."),
         ("h", "Save plastic, if you like"),
         ("t", [["Plate", "100 % infill", "30 % infill, pattern \"cubic\"", "Weakest place, 30 %"]] +
               [[n + (" (only the small deck tile is lighter)" if q["only"] else ""), f"{res[n]['slice']['grams']:.0f} g, {hm(res[n]['slice']['time_h'])}", f"{q['walls']} walls: {q['grams']:.0f} g, {hm(q['time_h'])}",
@@ -612,6 +625,8 @@ def stage4():
         ("imgs", [(img(p.name + ".jpg"), p.name + (", 4h" if p.name.startswith("4f") else "")) for p in plates[4:7]], 111),
         ("h", "Put it together"),
         ("img", img("explode.jpg"), 170, "The launcher without the deck. The numbers are used in the steps."),
+        ("p", "**Bits of filament** keep several parts on. Always the same way: cut 40 mm of 1.75 filament, push it through the hole, cut it off 5 mm outside on both sides and touch each end with the hot soldering iron until it is a thick "
+              "round head. Now it cannot fall out. To take it out, cut one head off."),
         ("n", [
             f"**Inserts.** 2 into the deck (the two 4 mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the underside of the yoke (12). Iron at about 220 C for PLA, 280 C for PPA-CF; slowly, straight, level with the surface.",
             "**Bearings into the gears.** Push one bearing into the big gear (4) and the other into the drive gear (6), the rib in the gear's seat into the slot on the bearing's outside. "
@@ -623,14 +638,14 @@ def stage4():
             "Seen from the left, the gear must now turn clockwise only.",
             "**Drive gear.** Hold it in the slot next to it, bearing towards the right side plate, and push the launch sleeve (7) in from outside, its rib in the slot of the bearing, until the cup is close to the plate. "
             "Turn the big gear until its long gap without teeth looks up into the rail.",
-            "**Left side.** Plain ring (8) onto the axle, ring with the nose (9) onto the sleeve, nose first. Left side plate (10) over both ends, 3 screws. Push a 25 mm piece of filament through the small hole in the "
+            "**Left side.** Plain ring (8) onto the axle, ring with the nose (9) onto the sleeve, nose first. Left side plate (10) over both ends, 3 screws. A bit of filament with two heads through the small hole in the "
             "axle's end. The sleeve must turn freely one way and take the gears along the other way. If it is stiff, loosen all 6 screws and tighten them evenly.",
             "**Sled.** Yoke (12) onto the sled (11), its tongue into the slot, 4 screws from below. A thin film of vaseline on the sled's two running strips. Slide it into the rail from the REAR end, round nose first, "
             "teeth down, all the way to the front. Then press the two soft bumpers (13) onto the pegs of the two ears of the front rail.",
             "**Winch.** The two square blocks (14) into the pockets in the rail's rear end, the winch over them, 2 screws from behind. From now on the sled cannot slide out at the back.",
             "**Deck.** Slide the two deck tiles together from above. Screw them to the board, the four holes round the two bridges first. Lift the launcher's nose a finger's width, slide both feet back under the two "
             "bridges until they stop, lower the nose: the feet drop behind the two low steps. 1 screw at the front of each foot.",
-            "**Crank.** Extension (15) onto the six sided end on the left, crank (16) onto the extension, a 45 mm piece of filament through the small hole in both.",
+            "**Crank.** Extension (15) onto the six sided end on the left, crank (16) onto the extension, a 50 mm piece of filament through the small hole in both, a head on one end only: the crank comes off again.",
         ]),
         ("img", img("feet.jpg"), 80, "One foot: its rear tab is under the bridge, its front edge behind the low step, one screw."),
         ("p", "**No board, no screws?** Leave them out in step 9 and stand the launcher on the floor with weight on the deck: at least **2 kg for one spring, 4 kg for two, 6 kg for three.** A full 2 litre bottle is 2 kg. The first one stands in the right rear "
@@ -642,28 +657,32 @@ def stage4():
                "The gear pulls it back.",
                "Stop half way and let go of the crank: nothing moves. Turn the crank back: it turns free and the sled stays. (This is the backstop. It must never slip.)",
                "Turn on. After a little more than one full turn from the start the sled comes free. Without springs it just stays at the rear. Push it to the front by hand.",
-               "Do this ten times. Then once more with the safety bar: stop when the yoke has passed the two windows at the rear of the rail and push the red bar (18) from the left through both windows of the rail. It goes in "
-               "only in front of the drawn yoke. Pull at the yoke: it cannot come forward any more."]),
-        ("img", img("bar.jpg"), 60, "The red bar goes through both walls of the rail, in front of the drawn yoke."),
+               "Do this ten times. Then once more, slowly, with the red bar (18). At the rear end two lines are cut into the left edge of the rail, with the word BAR between them. When the front edge of the yoke stands between the lines, stop and push the "
+               "bar from the left through both windows of the rail, in front of the yoke. Pull at the yoke: it cannot come forward any more."]),
+        ("img", img("mark.jpg"), 62, "Seen from the left and from above. The second line is still under the yoke: when the yoke's front edge reaches it, the sled flies."),
+        ("img", img("bar.jpg"), 66, "There the red bar goes through both walls of the rail, in front of the yoke."),
+        ("p", f"**What the bar cannot do.** It fits only between {n['u_c_home'] - D.bar_marks(P)[0]:.0f} and {n['stroke']:.0f} mm of the way back. That is {round(n['stroke']) - round(n['u_c_home'] - D.bar_marks(P)[0])} mm, and one push of the crank moves the yoke 50 mm: less than half a push from the first line to the second, and at the second "
+              "line it flies. Before the first line nothing but the gears holds the springs: hands on the crank only. And the bar stops the sled, not the dart."),
         ("h", "The first spring"),
-        ("n", ["Safety glasses on. Sled at the FRONT. Always put springs on and take them off with the sled at the front.",
-               "Loop of the spring into the slot at the very front of the rail, on the left. Push a pin (17) through from outside until its flat plate touches. A 25 mm piece of filament through the hole at the pin's end, on the inside.",
+        ("n", ["Safety glasses on. Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does.",
+               "The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside until its flat plate touches.",
+               "Now lock the pin: the small hole for the filament goes from top to bottom right behind the pin's flat plate. A bit of filament through it, two heads (as above).",
                "Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and filament the same way.",
-               "The second spring goes on the right side in the same way, the third one outside the first one, on the same two pins."]),
-        ("img", img("spring.jpg"), 68, "One spring on the left side: a pin at each end, a bit of filament through each pin."),
+               "The second spring goes on the left side in the same way. A third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both."]),
+        ("img", img("spring.jpg"), 68, "One spring on the right side: a pin at each end, a bit of filament with two heads right behind each flat plate."),
         ("h", "A shot"),
         ("p", "Where: outside on grass, or a hall. Free space in front: 15 m, 4 m wide, nobody in it. Launcher on its board on the ground, the heavy crate on the rear of the board. Put the box with the blanket where the "
               "dummy should land (table below), then look at the real distance and move it."),
-        ("n", ["Glasses on. Look round: nobody in front.",
+        ("n", ["Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every bit of filament with both heads.",
                "Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.",
                "Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: "
                "there it would tip the launcher. With every push the dummy goes back by about 5 cm, together with the yoke.",
-               "Count the pushes from the moment the dummy moves. In the fifth push it flies, so go slowly after the fourth: about a third of a push later the yoke has passed the two windows at the rear. Want to stop here? Red bar in. There is "
+               "Count the pushes from the moment the dummy moves. In the fifth push it flies, so go slowly after the fourth and watch the two lines: about a third of a push later the yoke's front edge passes the first one. Want to stop here? Red bar in. There is "
                "only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot.",
                "Red bar out. Call \"Shot\". Push on: it flies before this push is over. Your hand is low and far from the springs.",
                "Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground."]),
         ("t", [["Springs", "Moving parts", "Should fly", "Good if between", "Shots"],
-               ["1 (left)", "PLA (4f)", f"{a[1][1]:.1f} m", "1.5 and 2.7 m", "5"],
+               ["1 (right)", "PLA (4f)", f"{a[1][1]:.1f} m", "1.5 and 2.7 m", "5"],
                ["2", "PPA-CF (4h)", f"{a[2][1]:.1f} m", "3.6 and 5.7 m", "5"],
                ["3, if you have a third one", "PPA-CF (4h)", f"{a[3][1]:.1f} m", "5.0 and 7.8 m", "5"]], [46, 32, 34, 38, 24]),
         ("p", "After every shot look at: the yoke's fork and lugs, the two ears of the front rail, the bumpers, the bridges on the deck, the screws, and the teeth of the sled. White lines, cracks or a gap that was not there before: stop and send "
@@ -706,10 +725,10 @@ def _stage4_pictures(P, img):
                       ("14  square blocks", (930, 1110), c("launch_winch_key_l")), ("15  extension", (1500, 1000), [0, 140 + 260 + 70, 0]), ("16  hand crank", (1760, 900), [-8, 140 + 300 + 88, 60])], size=24)
     # 2 ready for one spring
     deck = ["frame_deck_*"]
-    lch = [k for k in A if k not in ("launch_pin_gate_r", "launch_pin_yoke_r")]
+    lch = [k for k in A if k not in ("launch_pin_gate_l", "launch_pin_yoke_l")]
     dz = float(P.LAYOUT["deck_top_z"])
     board = prim.box(-330, 200, -60, 330, dz - 26, dz - 8.05)
-    F = placed(P, deck + lch + ["winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "winch_gear", "winch_finger_*", "launch_spring_l_*"], dict(cock=0.0))
+    F = placed(P, deck + lch + ["winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "winch_gear", "winch_finger_*", "launch_spring_r_*"], dict(cock=0.0))
     dm = prim.place(X["dummy_dart"][0], _dart_place(P))
     extra = [("board", board, "#d8b98a"), ("ext", ext, "#d97a00"), ("crank", prim.place(X["hand_crank"][0], tf.mul(R, D.crank_place(P, 60.0))), "#d97a00")]
     crate = prim.box(-320, -215, 200, 320, dz - 8, dz + 120)
@@ -720,12 +739,20 @@ def _stage4_pictures(P, img):
     bx, by = 0.5 * (D.BRG_X[0] + D.BRG_X[1]), 140.0 + D.FOOT_Y1 + 3.0
     K.label_view(vf, [("bridge", (1080, 230), (bx, by, dz + 18)), ("low step", (140, 640), (0.5 * (D.STEP_X[0] + D.STEP_X[1]), 185, dz + 2)),
                       ("screw", (330, 90), (D.FOOT_SCREWS_X[0], 184, dz + 6))], size=24)
-    K.shots([(k, v, col.get(k, "#999999")) for k, v in F.items() if not k.startswith(("winch",))], [vs := K.view(img("spring.jpg"), (90, 185, 110), 820, 62, 24, w=1300, h=850, fov=25)])
-    K.label_view(vs, [("17  pin", (420, 60), _mid(F, "launch_pin_gate_l")), ("17  pin", (1130, 330), _mid(F, "launch_pin_yoke_l")), ("spring", (760, 90), _mid(F, "launch_spring_l_2")),
-                      ("bumper", (330, 700), _mid(F, "launch_bumper_l")), ("fork of the yoke", (1090, 130), [q + o for q, o in zip(_mid(F, "launch_pin_yoke_l"), (0, -22, 0))])], size=24)
-    G = placed(P, deck + lch + ["winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "winch_finger_*"], dict(cock=0.995))
+    K.shots([(k, v, col.get(k, "#999999")) for k, v in F.items() if not k.startswith(("winch",))], [vs := K.view(img("spring.jpg"), (90, 95, 110), 820, -62, 24, w=1300, h=850, fov=25)])
+    K.label_view(vs, [("17  pin", (900, 60), _mid(F, "launch_pin_gate_r")), ("17  pin", (170, 330), _mid(F, "launch_pin_yoke_r")), ("spring", (560, 90), _mid(F, "launch_spring_r_2")),
+                      ("bumper", (980, 700), _mid(F, "launch_bumper_r")), ("fork of the yoke", (210, 130), [q + o for q, o in zip(_mid(F, "launch_pin_yoke_r"), (0, 22, 0))])], size=24)
+    G = placed(P, deck + lch + ["winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "winch_finger_*"], dict(cock=0.955))
     bar = prim.place(X["safety_bar"][0], R)
     K.shots([(k, v, col.get(k, "#999999")) for k, v in G.items() if k != "launch_dart"] + [("bar", bar, "#d01818")], [vb := K.view(img("bar.jpg"), (-90, 160, -10), 900, 80, 32, w=1300, h=850, fov=25)])
+    G2 = placed(P, ["launch_rail_rear", "launch_carriage", "launch_carriage_yoke"], dict(cock=0.985))
+    ink = prim.place(prim.union(D._bar_mark_cut(P)) ^ prim.box(-300, 0, 0, 60, D.W_LIP[1] - 1.0, D.W_LIP[1] - 0.1), R)               # the cut lines dark, or they do not show
+    um, w = D.bar_marks(P), D.W_LIP[1]
+    at = lambda u, y, z=w: tf.apply(R, [[u, y, z]])[0]
+    K.shots([(k, v, col.get(k, "#999999")) for k, v in G2.items()] + [("bar", bar, "#d01818"), ("ink", ink, "#202020")],
+            [vm := K.view(img("mark.jpg"), at(um[0] + 4.0, 24.0), 230, 96, 52, w=1300, h=640, fov=25)])
+    K.label_view(vm, [("line 1", (645, 600), at(um[0] + 0.4, D.Y1W - 1.0)), ("front edge of the yoke", (1080, 60), at(D.L(P)["u_c_home"] - 0.985 * D.L(P)["stroke"], 24.0, w + 8.0)),
+                      ("red bar in its window", (210, 560), at(-142.0, D.Y1W + 22.0, 46.0))], size=26)
     K.label_view(vb, [("18  red safety bar", (900, 790), tf.apply(R, [[-140.0, 90.0, 42.0]])[0]), ("yoke, drawn back", (1080, 200), _mid(G, "launch_carriage_yoke"))], size=24)
 
 
@@ -784,8 +811,8 @@ def stage5():
         ("img", img("stand.jpg"), 128, "Seen from the right rear, the motor unit not in yet."),
         ("n", ["4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four 4 mm holes on the right half; the others are 3.4).",
                "Gear stand (1) into its place between the low ridges on the deck, 2 screws.",
-               "Winch gear from stage 3 onto the six sided end of the winch's shaft, a piece of filament through the small hole in both, ends cut off.",
-               "A little vaseline on the round post. Big winch gear (2) onto the post, then the thin ring (3), then a 35 mm piece of filament through the end of the post. The gear turns freely and its teeth "
+               "Winch gear from stage 3 onto the six sided end of the winch's shaft, a bit of filament with two heads through the small hole in both (as in stage 4: 40 mm long, cut off 5 mm outside, both ends melted to a thick head).",
+               "A little vaseline on the round post. Big winch gear (2) onto the post, then the thin ring (3), then a bit of filament with two heads through the end of the post. The gear turns freely and its teeth "
                "stand between the teeth of the small one."]),
         ("h", "The contact levers"),
         ("img", img("lever.jpg"), 104, "The left lever. The right one is the same, on the other wall."),
@@ -806,12 +833,13 @@ def stage5():
         ("n", ["Crank with the extension on. Counter-clockwise, seen from the left: the sled goes back as in stage 4, but now all gears turn along, and the drum stands still and free. Nothing may scrape. "
                "The third lever clicks 6 times in one turn of the main gear.",
                "Turn on until the sled comes free, push it to the front.",
-               "Clockwise: after about a tenth of a turn the drum begins to turn, and the big gear under the rail stands still.",
+               "Clockwise: after a fifth to a quarter of a turn (first the play of the crank, then the collar) the drum begins to turn, and the big gear under the rail stands still.",
                "Wind the line onto the drum this way, 8 m, held lightly tight with a glove, the turns side by side. Stick its end to the drum with a bit of tape. (Test 2 needs 2 m of it for a moment; then tape it back.)",
-               "Turn counter-clockwise by about a tenth of a turn: the drum is free again."]),
+               "Turn counter-clockwise by about a fifth of a turn: the drum is free again."]),
         ("h", "The two bits of filament"),
-        ("p", "Turn the small gear on the motor's shaft until you can look through the two pairs of holes. Push a 30 mm piece of 1.75 filament straight through each pair, ends cut off 2 mm outside. They are the "
-              "fuse of the whole machine: if anything jams, they break first. **Always the same plain PLA filament, never a screw or a nail.** Now the crank only moves by about a tenth of a turn: the motor holds everything. Crank and extension off: they stay off when the motor runs."),
+        ("p", "The small gear and the motor's shaft have three pairs of small holes. Turn the gear until you can look through all of them. Use the two pairs nearest the teeth: a 40 mm piece of 1.75 filament straight through each, one end melted to a head, "
+              "the other end left as it is. Do NOT cut them shorter: about 4 mm must stand out, so that you can get them out if the motor ever dies while the launcher is drawn. They are the "
+              "fuse of the whole machine: if anything jams, they break first. **Always plain PLA filament, never a screw or a nail.** With three springs a draw takes up to 80 percent of what they hold, so then put two new ones in every 10 shots. Now the crank only moves by about a tenth of a turn: the motor holds everything. Crank and extension off: they stay off when the motor runs."),
         ("h", "Electronics"),
         ("img", img("box.jpg"), 112, "The box from above, lid off, no wires drawn."),
         ("n", ["Fill the box on the table. Computer board into its place, plugs to the outside, the small bar (8) over its end: one end in the slot, 1 screw at the other. Motor driver on its two pins, 2 screws in the other two corners. "
@@ -830,13 +858,15 @@ def stage5():
         ("p", "**Does it stand still?** Now it weighs 5 kg: with one or two springs it stands by itself. With three springs the rear end hops about 2 cm just after the dart has gone. That does no harm; screwed to a board it stays down."),
         ("p", "**Before test 4:** same place, same free space (15 m) and same box with the blanket as in stage 4. Take the tape off the line, lead its end forward through the hole in the yoke and tie it to the dummy: through the hole in the "
               "flat end, a thick knot in the window; pull hard at it once. Before every shot the line must lie straight from the drum to the dummy, no loops. (The line keeps the dart straight in the air, so the real dart never flies without it.)"),
-        ("p", "Stop and send a photo when: the two bits of filament break (they should not: the draw needs only half to two thirds of what they hold), the current goes over 7 A, the motor gets too hot to touch, a gear "
+        ("p", "**A look before every shot:** the spring pins, flat plate tight and both heads on every bit of filament. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). "
+              "**And before you wind in:** no loop of line hangs over the rim of the drum. If one does, fuse plug out, lay it back by hand."),
+        ("p", "Stop and send a photo when: the two bits of filament break (they should not, but see the 10 shots above), the current goes over 7 A, the motor gets too hot to touch, a gear "
               "jumps a tooth, or anything turns white or cracks. When the dummy flies well every time, use the real dart, first with one spring."),
         ("h", "It is drawn and the motor does not run any more"),
         ("p", "It happens: empty battery, broken wire, a fault. The sled stays where it is, the one-way bearing holds it."),
-        ("n", ["Glasses on, red safety bar in, battery unplugged.", "The bar goes in only when the yoke has passed the windows. If it stopped before that, keep your hands off the rail and the springs and do the steps without the bar.",
+        ("n", ["Glasses on, red safety bar in, battery unplugged.", "The bar goes in only when the front edge of the yoke is between the two lines on the rail. If it stopped before that, keep your hands off the rail and the springs and do the steps without the bar.",
                "Try to find the fault. If the motor runs again: bar out, everybody away, shoot as usual.",
-               "If not: pull the two bits of filament out of the small gear with pliers. It may click once.",
+               "If not: take the two bits of filament out of the small gear: push the plain end in with the pliers, the head comes out on the other side, grip it there and pull. No room on that side: cut the head off and pull the plain end. It may click once.",
                "Extension and crank onto the six sided end on the left. Something must lie in the half pipe: dart or dummy.", "Everybody behind the launcher. Bar out. Handle to the front, push it down to its lowest point, bring it up at the front, push again, as in stage 4: it shoots."]),
         ("h", "Send back"),
         ("t", [["Test", "Result"], ["1  by hand: scraping, tight places", ""], ["1  the third lever clicks 6 times", "yes / no"], ["2  levers on the screen, direction", "right at once / wires swapped"], ["3  rubber bands, 5 times", "all / what happened"],

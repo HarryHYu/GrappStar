@@ -1,21 +1,23 @@
-# Base (D53 to D55): state and handover, 22 December 2026
+# Base (D53 to D56): state and handover, 22 December 2026
 
 The job was: make the base ready for testing, connected to the real wiper motor through its white wheel, matched to dart v37, printable, easy to build and to
 test in stages. It is done on the computer. Nothing of it has been printed yet.
 
-- How it works: `D51.md`. Why it is so: `DECISIONS.md` D53 to D55f. What was guessed: `ASSUMPTIONS.md`. What to print and do: `base/stages`, 0 to 5.
+- How it works: `D51.md`. Why it is so: `DECISIONS.md` D53 to D56g. What was guessed: `ASSUMPTIONS.md`. What to print and do: `base/stages`, 0 to 5.
 
 ## What comes next
 
-1. The photos of stage 0. `tools/measure_photo.py solve ... --write` writes `spec/motor_measured.json`; then stage 2 again
+1. The photos of stage 0. `tools/measure_photo.py solve ... --write` (needs a Python with OpenCV: `python3`, not the one of the CAD) writes `spec/motor_measured.json`. Look at its
+   "sure to" column: nothing is written while a size is missing or not sure enough. The answers about the old cover screws go into `points.json` (`ears_fixed`). Then stage 2 again
    (`cd base; GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.stages 2`): cover, disc and check sheet follow the motor.
-2. The answers of stage 1: gaps are changed in `cad/lib/fits.py`, then all stages and the pipeline again.
+2. The answers of stage 1: gaps, the filament hole (`FIL_D`) and the insert hole (`M3_INSERT_D`) are changed in `cad/lib/fits.py`, then all stages and the pipeline again. The dart uses
+   4.0 mm insert holes too: tell it the answer.
 3. Springs (how many, how strong), motor strength, free place on the rover: `spec/params.py`.
 4. After every change of `params.py`: `bash base/run_all.sh d51`, then `python3 firmware/base/tools/gen_params.py`.
 
-## Checks (all of 22 December 2026, params 1.8.0)
+## Checks (all of 22 December 2026, params 1.8.0, after the changes of D56)
 
-`JOBS=3 STEP_ARGS=--no-assembly bash base/run_all.sh d51`: every step passed, 27 minutes.
+`JOBS=2 STEP_ARGS=--no-assembly bash base/run_all.sh d51`: every step passed, 27 minutes. (The run itself said once that the page ASSUMPTIONS.md was not up to date; it was filled again after it.)
 
 | Check | Result |
 |---|---|
@@ -29,7 +31,9 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
 | Fit of the dart, from the dart's side (`kedge/launcher_fit.py out37`, dart shifted by 0) | FITS, 765 states, no overlap but the pressed contact lever (0.4 mm3). Report: `out/d51/launcher_fit_v37.json` |
 | Dart on its seat (`tools/dart_seat.py`) | touches the yoke behind and below within 0.1 mm, 0.4 mm play at most to the sides, free upward |
 | STEP files | 92 valid |
-| Tool tests (`tools/tests`) | 142 passed |
+| Tool tests (`tools/tests`, without `GRAPPSTAR_BUILD`) | 149 passed, among them the way from drawn photos to the finished cover and disc |
+| Drill guide on the disc, test arm on the shaft at every angle, red bar between the lines on the rail (`tools/tests/test_stage_parts.py`) | no contact |
+| Fuse pins with 40 mm (3.2 mm out on both sides), motor turning | 3.5 mm from the main gear, nothing else near; pliers reach every end at every angle, along the pin or from the side |
 
 Main numbers: 18.1 J, 8.16 m/s, 5.95 m with three springs; 6.83 m/s, 4.4 m with two; 4.24 m/s, 2.0 m with one (on the rover, line on). Drawing three springs takes 4.6 N m on the
 main shaft, 2.3 to 2.8 N m at the white wheel of the motor's guessed 6. The filament fuse breaks at 10.2 N m on the main shaft, 2.2 times the draw.

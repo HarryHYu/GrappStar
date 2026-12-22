@@ -2,8 +2,8 @@
  "1": {
   "1a_fit_test_PLA": {
    "material": "PLA",
-   "time_h": 3.86,
-   "grams": 113.5,
+   "time_h": 4.19,
+   "grams": 123.1,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -44,7 +44,7 @@
     {
      "name": "block",
      "qty": 1,
-     "volume_mm3": 11583.1,
+     "volume_mm3": 11646.1,
      "model": [
       "block"
      ]
@@ -55,6 +55,14 @@
      "volume_mm3": 6427.5,
      "model": [
       "strap"
+     ]
+    },
+    {
+     "name": "insert_bar",
+     "qty": 1,
+     "volume_mm3": 7465.0,
+     "model": [
+      "insert_bar"
      ]
     },
     {
@@ -122,8 +130,8 @@
  "2": {
   "2a_shaft_and_arm": {
    "material": "PLA",
-   "time_h": 3.97,
-   "grams": 146.5,
+   "time_h": 4.14,
+   "grams": 145.2,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -132,7 +140,7 @@
     {
      "name": "motor_shaft",
      "qty": 1,
-     "volume_mm3": 24508.3,
+     "volume_mm3": 24633.8,
      "model": [
       "motor_shaft"
      ]
@@ -156,7 +164,7 @@
     {
      "name": "test_arm",
      "qty": 1,
-     "volume_mm3": 60365.7,
+     "volume_mm3": 59547.2,
      "model": [
       "test_arm"
      ]
@@ -164,7 +172,7 @@
     {
      "name": "drill_guide",
      "qty": 1,
-     "volume_mm3": 1371.4,
+     "volume_mm3": 982.6,
      "model": [
       "drill_guide"
      ]
@@ -208,8 +216,8 @@
   },
   "2c_check_sheet": {
    "material": "PLA",
-   "time_h": 0.17,
-   "grams": 4.8,
+   "time_h": 0.16,
+   "grams": 4.4,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -218,7 +226,7 @@
     {
      "name": "check_sheet",
      "qty": 1,
-     "volume_mm3": 3821.6,
+     "volume_mm3": 3470.5,
      "model": [
       "check_sheet"
      ]
@@ -227,8 +235,8 @@
   },
   "2d_cover_and_disc": {
    "material": "PLA",
-   "time_h": 3.07,
-   "grams": 115.5,
+   "time_h": 3.11,
+   "grams": 118.1,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -237,7 +245,7 @@
     {
      "name": "motor_cover",
      "qty": 1,
-     "volume_mm3": 76022.8,
+     "volume_mm3": 78111.8,
      "model": [
       "motor_cover"
      ]
@@ -254,8 +262,8 @@
   },
   "2e_final_set": {
    "material": "PPA-CF",
-   "time_h": 6.77,
-   "grams": 177.9,
+   "time_h": 6.85,
+   "grams": 180.5,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -264,7 +272,7 @@
     {
      "name": "motor_cover",
      "qty": 1,
-     "volume_mm3": 76022.8,
+     "volume_mm3": 78111.8,
      "model": [
       "motor_cover"
      ]
@@ -288,7 +296,7 @@
     {
      "name": "motor_shaft",
      "qty": 1,
-     "volume_mm3": 24508.3,
+     "volume_mm3": 24633.8,
      "model": [
       "motor_shaft"
      ]
@@ -307,7 +315,7 @@
  "3": {
   "3a_frame_and_crank": {
    "material": "PLA",
-   "time_h": 5.94,
+   "time_h": 5.93,
    "grams": 200.9,
    "infill": "100 %",
    "layer": "0.2 mm",
@@ -325,7 +333,7 @@
     {
      "name": "hand_crank",
      "qty": 1,
-     "volume_mm3": 55298.4,
+     "volume_mm3": 55284.4,
      "model": [
       "hand_crank"
      ]
@@ -344,7 +352,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 56421.8,
+     "volume_mm3": 56410.2,
      "model": [
       "winch_shaft"
      ]
@@ -407,7 +415,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 56421.8,
+     "volume_mm3": 56410.2,
      "model": [
       "winch_shaft"
      ]
@@ -439,7 +447,7 @@
     {
      "name": "winch_gear",
      "qty": 1,
-     "volume_mm3": 15577.5,
+     "volume_mm3": 15570.8,
      "model": [
       "winch_gear"
      ]
@@ -479,13 +487,13 @@
   "4b_rails": {
    "material": "PLA",
    "time_h": 18.06,
-   "grams": 560.4,
+   "grams": 560.3,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
    "supports": false,
    "low": {
-    "time_h": 13.41,
+    "time_h": 13.42,
     "grams": 372.1,
     "walls": 4,
     "infill": "30 %",
@@ -497,7 +505,7 @@
     {
      "name": "launch_rail_rear",
      "qty": 1,
-     "volume_mm3": 178226.1,
+     "volume_mm3": 178189.0,
      "model": [
       "launch_rail_rear"
      ]
@@ -576,7 +584,7 @@
     {
      "name": "crank_extension",
      "qty": 1,
-     "volume_mm3": 21503.1,
+     "volume_mm3": 21492.6,
      "model": [
       "crank_extension"
      ]
@@ -699,7 +707,7 @@
     {
      "name": "launch_gear_stub",
      "qty": 1,
-     "volume_mm3": 44838.0,
+     "volume_mm3": 44844.4,
      "model": [
       "launch_gear_stub"
      ]
@@ -789,7 +797,7 @@
     {
      "name": "launch_gear_stub",
      "qty": 1,
-     "volume_mm3": 44838.0,
+     "volume_mm3": 44844.4,
      "model": [
       "launch_gear_stub"
      ]
@@ -811,8 +819,8 @@
  "5": {
   "5a_gear_stand": {
    "material": "PLA",
-   "time_h": 4.17,
-   "grams": 167.3,
+   "time_h": 4.18,
+   "grams": 167.5,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -821,7 +829,7 @@
     {
      "name": "winch_bracket",
      "qty": 1,
-     "volume_mm3": 133394.1,
+     "volume_mm3": 133557.7,
      "model": [
       "winch_bracket"
      ]

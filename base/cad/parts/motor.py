@@ -74,21 +74,27 @@ STUB_R, STUB_Y = 13.0, 26.5          # main gear's bearing stub on the plate
 THRUST = 1.5                         # raised rings on the plate the gears run against
 HEAD_CB = fits.M3_HEAD_D + 0.2       # 6.3 counterbore
 LINING = 1.6
+HUB_AIR = 0.4                        # over a raised hub of the wheel
+RIM_SEAT = 1.6                       # the cover lies on at least that much of the gearbox's edge all round (the edge is about 2.4 wide)
+PIN_L = 40.0                         # pieces of filament: 3 stick out on each side of the pinion's hub, enough for pliers
 
 
 def cfg(P):
     m = dict(getattr(P, "MOTOR", {}) or {})
     if not m:
         raise ValueError("params MOTOR is missing (GRAPPSTAR_BUILD=D51)")
-    # disc top above the rim: over the crank pin's end, never below 2.0, never a disc thinner than DISC_MIN
-    top = max(2.0, DISC_MIN - m["wheel_below_rim"])
+    # disc top above the rim: over the ends of the crank pin and the centre pin and over the raised hub, never below 2.0,
+    # never a disc thinner than DISC_MIN
+    top = max(2.0, DISC_MIN - m["wheel_below_rim"], -m["pin_below_rim"] + 0.6)
+    if m.get("hub_h", 0.0) > 0.0:
+        top = max(top, -m["wheel_below_rim"] + m["hub_h"] + HUB_AIR + 0.6)
     if m.get("crank"):
         top = max(top, -m["crank_below_rim"] + 0.6)
     m["z_wheel"] = -float(m["wheel_below_rim"])
     m["z_disc"] = round(top, 2)
     m["z_puck"] = m["z_disc"] + JG
     m["z_fl"] = m["z_puck"] + PUCK_T + JG
-    m["z_roof"] = m["z_fl"] + FLANGE_T + JG
+    m["z_roof"] = m["z_fl"] + FLANGE_T + JG + float(m.get("cover_extra", 0.0))
     m["z_front"] = m["z_roof"] + FLOOR
     a = math.radians(AXIS_DEG)
     m["xp"], m["zp"] = CD * math.cos(a), CD * math.sin(a)
@@ -174,7 +180,7 @@ def disc_solid(P):
     d = d + _round_dog(90.0, z1 - 0.01, z1 + DOG_H) + _round_dog(270.0, z1 - 0.01, z1 + DOG_H)
     d = d - cyl(m["pin_d"] / 2 + fits.RUN, 60.0, z=z0 - 1.0)                      # turns on (or with) the wheel's own pin
     if m.get("hub_h", 0.0) > 0.0:                                                 # a raised hub round the pin, if there is one
-        r, h = m["hub_d"] / 2 + 0.5, m["hub_h"] + 0.4
+        r, h = m["hub_d"] / 2 + 0.5, m["hub_h"] + HUB_AIR
         d = d - cyl(r, h, z=z0 - 0.01) - cyl(r, r - m["pin_d"] / 2, z=z0 + h - 0.02, r2=m["pin_d"] / 2)
     if m.get("crank"):
         w = m["crank_d"] + 2 * fits.STEEL
@@ -187,7 +193,7 @@ def disc_solid(P):
 
 def cover_outline(P, grow=0.0):
     m = cfg(P)
-    s = [Point(0, 0).buffer(R_BODY, 128)]
+    s = [Point(0, 0).buffer(R_BODY, 128), Point(m["rim_dx"], m["rim_dy"]).buffer(m["rim_d"] / 2, 128)]      # it covers the whole edge of the gearbox
     for (x, y, _d) in m["ears_m"]:
         r = math.hypot(x, y)
         s.append(unary_union([Point(x, y).buffer(EAR_R, 48), Point(0, 0).buffer(2 * EAR_R / 2)]).convex_hull)
@@ -203,9 +209,13 @@ def cover_solid(P):
     c = c - cyl(R_PKT, m["z_roof"] + 1.0, z=-1.0)
     c = c - cyl(SHAFT_D / 2 + fits.RUN, 60.0, z=-1.0) - cyl(SHAFT_D / 2 + fits.RUN + 1.2, 1.2, z=m["z_roof"] - 0.01, r2=SHAFT_D / 2 + fits.RUN)
     c = c - cyl(SHAFT_D / 2 + fits.RUN, 1.0, z=zf - 0.99, r2=SHAFT_D / 2 + fits.RUN + 1.0)
-    for (x, y, d) in m["ears_m"]:                          # ear screws: from the front, down a deep hole
-        c = c - cyl((d + 1.3) / 2, 10.0, x=x, y=y, z=-1.0, seg=40) - cyl(HEAD_D / 2, zf, x=x, y=y, z=EAR_T, seg=48)
-        c = c - bridged_step(HEAD_D / 2, (d + 1.3) / 2).translate((x, y, EAR_T))
+    for (x, y, d) in m["ears_m"]:
+        if m["ears_fixed"] == "from below":                # M3 x 8 from the gearbox's side through its ear into the plastic
+            c = c - cyl(fits.M3_TAP_D / 2, 9.0, x=x, y=y, z=-1.0, seg=24) - cyl(1.9, 0.6, x=x, y=y, z=-0.01, r2=fits.M3_TAP_D / 2, seg=24)
+            continue
+        q = 0.5 * (fits.M3_CLEAR_D + 0.4 if m["ears_fixed"] == "m3" else d + 1.3)       # ear screws: from the front, down a deep hole
+        c = c - cyl(q, 10.0, x=x, y=y, z=-1.0, seg=40) - cyl(HEAD_D / 2, zf, x=x, y=y, z=EAR_T, seg=48)
+        c = c - bridged_step(HEAD_D / 2, q).translate((x, y, EAR_T))
     Mi = tf.mul(tf.inv(M_motor(P)))
     for (x, z) in bolt_xz(P):                              # inserts for the plate's screws, on the front face
         p = tf.apply(Mi, np.array([[x, PLATE_Y[0], z]]))[0]
@@ -262,7 +272,7 @@ def pinion_solid(P=None):
 
 def pins_solid(n=2):
     """The pieces of 1.75 mm filament in the holes nearest the gear."""
-    return prim.union([prim.place(cyl(0.875, 2 * HUB_R + 3.0, z=-HUB_R - 1.5, seg=24), tf.mul(tf.T(0, 0, y), tf.Rz(a), tf.Ry(90)))
+    return prim.union([prim.place(cyl(0.875, PIN_L, z=-PIN_L / 2, seg=24), tf.mul(tf.T(0, 0, y), tf.Rz(a), tf.Ry(90)))
                        for y, a in list(zip(PIN_Y, PIN_A))[:n]])
 
 
@@ -376,6 +386,8 @@ def wheel_solid(P):
     m = cfg(P)
     z = m["z_wheel"]
     w = cyl(m["wheel_d"] / 2, 12.0, z=z - 12.0) - cyl(m["pin_d"] / 2 + 0.05, 40, z=z - 20)
+    if m.get("hub_h", 0.0) > 0.0:
+        w = w + (cyl(m["hub_d"] / 2, m["hub_h"] + 1.0, z=z - 1.0) - cyl(m["pin_d"] / 2 + 0.05, 40, z=z - 20))
     if m.get("crank"):
         h = -m["crank_below_rim"] - z
         w = w + cyl(m["crank_d"] / 2, h + 4.0, x=m["crank_r"], z=z - 4.0, seg=32)
@@ -421,7 +433,7 @@ def parts(P):
     out.append(Part("motor_pinion", pi, "PPA-CF", joint="motor_pinion", print_tf=_bed(pi), color="#d97a00", infill=1.0,
                     notes=f"Pinion {Z1}T m{MOD:g}, prints gear down; held by the filament pins"))
     out.append(Part("motor_shear_pins", pins_solid(int(m["shear_pins"])), "bought", joint="motor_pinion", color="#ff3030",
-                    bought_ref="1.75 mm PLA filament, pieces 37 long (off any spool)",
+                    bought_ref=f"1.75 mm PLA filament, pieces {PIN_L:.0f} long (off any spool)",
                     notes=f"Overload fuse: {m['shear_pins']} pieces of filament, about {m['shear_pin_nm']:g} N m each"))
     pl = plate_solid(P)
     out.append(Part("motor_plate", pl, "PLA", print_tf=_bed(pl, tf.Rx(90)), color="#aab4be", infill=1.0,
@@ -544,6 +556,42 @@ def loose(P):
             ("motor_shear_pins", "motor_pinion", 0.3, "filament in its hole")]
 
 
+def fit_checks(P):
+    """Do cover and disc suit this gearbox? (These numbers change with the measured motor.)"""
+    m = cfg(P)
+    f = []
+    off, ri, ro = math.hypot(m["rim_dx"], m["rim_dy"]), m["rim_in_d"] / 2, m["rim_d"] / 2
+    if ri - off < R_J + 0.8:
+        f.append(f"the disc (d {2 * R_J:.0f}) does not pass the gearbox opening: d {2 * ri:.1f}, {off:.1f} off the wheel's middle")
+    # the cover on the gearbox's edge, all round (without the ears): from the bigger of pocket and opening to the smaller of the two outsides
+    o = cover_outline(P)
+    ring = Point(m["rim_dx"], m["rim_dy"]).buffer(ro, 256).difference(Point(m["rim_dx"], m["rim_dy"]).buffer(ri, 256))
+    seat = ring.intersection(o).difference(Point(0, 0).buffer(R_PKT, 128))
+    want = min(RIM_SEAT, ro - ri - 0.05)
+    for a in range(0, 360, 5):
+        d = (math.cos(math.radians(a)), math.sin(math.radians(a)))
+        ray = Polygon([(m["rim_dx"], m["rim_dy"]), (m["rim_dx"] + 60 * d[0] - 0.05 * d[1], m["rim_dy"] + 60 * d[1] + 0.05 * d[0]),
+                       (m["rim_dx"] + 60 * d[0] + 0.05 * d[1], m["rim_dy"] + 60 * d[1] - 0.05 * d[0])])
+        g = seat.intersection(ray)
+        w = 0.0 if g.is_empty else max(math.hypot(x - m["rim_dx"], y - m["rim_dy"]) for x, y in _pts(g)) - min(math.hypot(x - m["rim_dx"], y - m["rim_dy"]) for x, y in _pts(g))
+        if w < want:
+            f.append(f"the cover lies on only {w:.1f} mm of the gearbox's edge at {a} deg (need {want:.1f})")
+            break
+    if m.get("hub_h", 0.0) > 0.0:
+        r = m["hub_d"] / 2 + 0.5
+        if r > SCREW_R - HEAD_CB / 2 - 0.4:
+            f.append(f"the wheel's raised middle (d {m['hub_d']:.1f}) reaches under the disc's screws: move SCREW_R out or drop the screws")
+        if r > DOG_R0 + 1.0 and m["z_disc"] - m["z_wheel"] - m["hub_h"] - HUB_AIR < 3.0:
+            f.append("the disc is thinner than 3 mm over the wheel's raised middle: make it thicker (DISC_MIN)")
+    if m["ears_fixed"] not in ("own", "m3", "from below"):
+        f.append(f"ears_fixed {m['ears_fixed']!r} is not known")
+    return f
+
+
+def _pts(g):
+    return [p for q in (g.geoms if hasattr(g, "geoms") else [g]) if hasattr(q, "exterior") for p in q.exterior.coords]
+
+
 def checks(P, asm=None):
     m = cfg(P)
     f = []
@@ -559,8 +607,7 @@ def checks(P, asm=None):
                 f.append(f"a plate screw's insert meets the ear hole at ({ex:.0f}, {ey:.0f}): turn BOLT_A0")
     if m.get("crank") and not (6.0 < m["crank_r"] < DOG_R0 + 6.0):
         f.append(f"crank pin radius {m['crank_r']:.1f} outside the disc's slot range")
-    if m["rim_d"] / 2 - 2.4 - math.hypot(m["rim_dx"], m["rim_dy"]) < R_J + 1.0 and m["z_disc"] - m["wheel_below_rim"] < 0:
-        f.append("the disc does not pass the gearbox opening")
+    f += fit_checks(P)
     return f + _gap_checks(P)
 
 

@@ -59,6 +59,7 @@ FLANGE_W0, FLANGE_Y, FLANGE_W1 = 19.0, 50.0, 37.5   # it reaches out to |y| 50 b
 WINCH_SCREWS = ((-44.7, 28.5), (44.7, 28.5))    # (y, w) inserts in the rear face: a screwdriver reaches both with the winch built
 WINCH_KEYS, KEY_A, KEY_T = ((-21.0, 33.0), (21.0, 33.0)), 13.0, 9.0      # two loose square blocks between winch and rail (y, w), side, length
 SAFE_U, SAFE_W = (-150.0, -129.0), (36.4, 46.4)  # window for the safety bar
+MARK_D, MARK_L = 0.6, 0.9                        # the two lines cut into the left lip (see bar_marks): depth, width
 # yoke
 YK_T = 15.0                      # yoke plate, s -15..0
 LOBE_Y, LOBE_W0 = (38.8, 64.5), 41.0
@@ -84,7 +85,9 @@ EAR_Y1, EAR_W, EAR_T = 65.5, (38.5, 63.0), 8.0
 # gate
 GATE_T = 15.0
 # switch levers
-SPRING_AT = (("l", 1, 0), ("r", -1, 0), ("m", 1, 1))        # name, side, place: the third one goes outside on the left
+# name, side, place. Order of fitting: r (one spring: on the right, the person at the crank stands on the left), l, then m outside r on
+# the same two pins
+SPRING_AT = (("l", 1, 0), ("r", -1, 0), ("m", -1, 1))
 HOOK_L = 12.0
 SLEEVE_RING = (-47.5, -36.5, 24.0)       # rail y0, y1, radius
 HAND_HEX = (47.0, 59.0, 17.0)            # rail y0, y1, across flats: the hand crank goes on here
@@ -228,6 +231,24 @@ def winch_key_solid(P=None):
                       for sx in (1, -1) for sy in (1, -1) for z in (-KEY_T / 2, -KEY_T / 2 + e, KEY_T / 2 - e, KEY_T / 2)])
 
 
+def bar_marks(P):
+    """The yoke's front edge (u) when the red bar just fits in front of it, and when the teeth let the sled go: (u_fits, u_flies)."""
+    n = L(P)
+    return SAFE_U[0] + fits.LOOSE - 1.2, n["u_c_home"] - n["stroke"]
+
+
+def _bar_mark_cut(P):
+    """Two lines and the word BAR between them on the top of the left lip. The yoke's front edge passes 2 mm over it: between the lines
+    the red bar fits, at the second line the sled flies. Read from the left side of the launcher."""
+    from cad.parts import rig as RG
+    a, b = bar_marks(P)
+    w = W_LIP[1]
+    c = [B(a, a + MARK_L, Y_LIP - 1.0, Y1W + 1.0, w - MARK_D, w + 1.0), B(b - MARK_L, b, Y_LIP - 1.0, Y1W + 1.0, w - MARK_D, w + 1.0)]
+    t = RG.text("BAR", 5.6, MARK_D + 1.0)
+    M = np.array([[-1, 0, 0, 0.5 * (a + b)], [0, -1, 0, 0.5 * (Y_LIP + Y1W)], [0, 0, 1, w - MARK_D], [0, 0, 0, 1]], float)
+    return c + [prim.place(t, M)]
+
+
 def rail_rear_solid(P):
     n = L(P)
     add, cut = _rail_mounts(SCR_U[0], DIA_U[0])
@@ -244,7 +265,7 @@ def rail_rear_solid(P):
         cut.append(bolt("insert", (u0, y, w), (-1, 0, 0), depth=7.0))
     for (y, w) in WINCH_KEYS:
         cut.append(key_pocket(u0, y, w, 1))
-    cut += [Bs(*SAFE_U, Y0W - 1.0, Y1W + 1.0, *SAFE_W), gear_room(n), lead_in(u1, 1), lead_in(u0, -1)]
+    cut += [Bs(*SAFE_U, Y0W - 1.0, Y1W + 1.0, *SAFE_W), gear_room(n), lead_in(u1, 1), lead_in(u0, -1), *_bar_mark_cut(P)]
     return prim.tidy(prim.diff(r, cut))
 
 
@@ -645,7 +666,7 @@ def gear_stub_solid(P):
          prim.cyl(13.0, SPR2_Y[0] - 0.2 + Y1W + 0.3, z=-Y1W - 0.3), prim.cyl(r0, ze - SPR2_Y[0] + 1.0, z=SPR2_Y[0] - 1.0),
          _inner_rib(SPR2_Y[0] - 1.0, SPR2_Y[1] - 0.4, 5.0)]
     b = prim.union(s) - prim.chamfer_ring(r0, 10.0, 1.2, z=ze - 10.0)
-    return prim.tidy(b - prim.cylX(1.1, -20.0, 20.0, y=0.0, z=STUB_KEEP_Y, seg=16))
+    return prim.tidy(b - prim.cylX(fits.FIL_D / 2, -20.0, 20.0, y=0.0, z=STUB_KEEP_Y, seg=16))
 
 
 def spacer_solid(which):
@@ -824,8 +845,8 @@ def _fork_cut(u_pin, u0, u1, up):
         for y in PIN_YS:
             c.append(B(u0 - 1.0, u1 + 1.0, sg * (y - WIN_Y), sg * (y + WIN_Y), WIN_BOT, 120.0))
         c.append(_pin_hole(u_pin, PIN_W, 39.5, WING_Y, sg, up))
-        c.append(prim.cyl(1.05, 40.0, x=u_pin, y=sg * KEEP_Y, z=PIN_W - 20.0, seg=16))     # the bit of filament
-        k, yk = 1.03 / math.sqrt(2), sg * KEEP_Y                                           # its pointed roof as printed
+        c.append(prim.cyl(fits.FIL_D / 2, 40.0, x=u_pin, y=sg * KEEP_Y, z=PIN_W - 20.0, seg=16))     # the bit of filament
+        k, yk = (fits.FIL_D / 2 - 0.02) / math.sqrt(2), sg * KEEP_Y                                           # its pointed roof as printed
         c.append(ext_w([(u_pin, yk), (u_pin + up * k, yk - k), (u_pin + up * 2 * k, yk), (u_pin + up * k, yk + k)], PIN_W - 20.0, PIN_W + 20.0))
     return prim.union(c)
 
@@ -844,7 +865,7 @@ def pin_solid(P=None):
     ln = WING_Y - 40.0
     p = prim.cylY(PIN_R - 0.05, 0.0, ln + 0.5) + prim.box(-7.0, 7.0, ln + 0.4, ln + 4.4, -PIN_R + 0.55, PIN_R - 0.45)
     p = p - prim.box(-20, 20, -5, ln + 10, -10, -PIN_R + 0.6)
-    p = p - prim.cyl(1.1, 20.0, x=0.0, y=KEEP_Y - 40.0, z=-10.0, seg=16)
+    p = p - prim.cyl(fits.FIL_D / 2 + 0.05, 20.0, x=0.0, y=KEEP_Y - 40.0, z=-10.0, seg=16)
     return p - prim.box(-20, 20, -1, 1.2, -10, -PIN_R + 1.6)
 
 
@@ -1000,9 +1021,9 @@ def parts(P):
             notes="Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear")
         s = pin_solid(P)
         add(f"launch_pin_yoke_{sd}", s, "PPA-CF", "launch_carriage", tf.mul(car, pin_place(sg, PIN_S)), bed(s, tf.I4), "#c03030",
-            notes="Spring pin in the yoke, kept in by 25 mm of 1.75 filament")
+            notes="Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head")
         add(f"launch_pin_gate_{sd}", s, "PPA-CF", "launch_rail", pin_place(sg, gate_pin_u(P)), bed(s, tf.I4), "#c03030",
-            notes="Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament")
+            notes="Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head")
     # springs
     seg = (n["L_home"] - 2 * LA.HOOK_L) / LA.N_SEG
     ref = (getattr(P, "SPRING", None) or {}).get("name", "extension spring") + " extension spring"
@@ -1202,7 +1223,7 @@ def crank_solid(P=None):
     rc = af / math.sqrt(3)
     c = c + prim.cyl(11.0, 72.0, x=r) + prim.cyl(11.0, 3.0, x=r, z=72.0 - 0.01, r2=8.0)
     c = c - _LA()._hex_prism(af, -1.0, CRANK_T + 1.0) - prim.cyl(rc + 0.8, 0.81, z=-0.01, r2=rc + 0.05) - prim.cyl(4.0, 90.0, x=r, z=3.0)
-    return c - prim.cylY(0.95, -30.0, 30.0, x=0.0, z=CRANK_PIN_Z)
+    return c - prim.cylY(fits.FIL_D / 2, -30.0, 30.0, x=0.0, z=CRANK_PIN_Z)
 
 
 def crank_ext_solid(P=None):
@@ -1216,7 +1237,7 @@ def crank_ext_solid(P=None):
     b = prim.cyl(14.5, CRANK_Y - z0, z=z0) + LA._hex_prism(af, CRANK_Y - 1.0, CRANK_Y + CRANK_T)
     b = b - LA._hex_prism(ai, z0 - 1.0, zc) - (LA._hex_prism(ai, zc - 0.01, zc + 12.0) ^ prim.cyl(rc + 0.05, rc - 2.0, z=zc - 0.02, r2=2.0).rotate((0, 0, 1.3)))
     b = b - prim.cyl(rc + 0.8, 0.81, z=z0 - 0.01, r2=rc + 0.05).rotate((0, 0, 1.3)) - prim.chamfer_ring(af / 2 + 0.95, CRANK_T, 1.0, z=CRANK_Y).rotate((0, 0, 1.3))
-    return b - prim.cylY(0.95, -30.0, 30.0, x=0.0, z=CRANK_Y + CRANK_PIN_Z)
+    return b - prim.cylY(fits.FIL_D / 2, -30.0, 30.0, x=0.0, z=CRANK_Y + CRANK_PIN_Z)
 
 
 def crank_place(P, th=0.0):

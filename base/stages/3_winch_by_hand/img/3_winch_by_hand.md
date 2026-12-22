@@ -39,7 +39,7 @@ Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final pa
 
 ## Test 1: in and out
 
-Look at the crank from its side. Turn it counter-clockwise: after at most 0.15 of a turn (about a seventh) the collar has walked into the drum and the drum turns along. Turn it clockwise: after the same bit of turning the collar has walked out and the drum stands still. Do it 30 times, slowly and fast. It must work every time.
+Look at the crank from its side. Turn it counter-clockwise: after a seventh of a turn, at most 0.3 of a turn when two teeth meet tip on tip, the collar has walked into the drum and the drum turns along. Turn it clockwise: after about a seventh of a turn the collar has walked out and the drum stands still. Do it 30 times, slowly and fast. It must work every time.
 
 ## Test 2: the free drum
 
@@ -60,7 +60,7 @@ Wind 5 m of line on with the crank, holding the line lightly tight with the glov
 
 ![The line leaves the TOP of the drum and runs over the board.](bench.jpg "90 mm")
 
-Lay the board flat on the table and screw the frame with its front wall to the end of the board: 2 wood screws through the two holes in the front wall. The side with the crank must be level with the side of the board and of the table, so that the crank can swing past them. Weigh the board down with books. Lead the line over the far end of the board (stick a piece of tape on the edge) and tie it to the full 2 litre bottle on the floor. Lift it half a metre with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend. **Keep your feet away from under the bottle and never let the crank go while the bottle hangs: it spins back.** (Later the motor holds it.)
+Lay the board flat on the table and screw the frame with its front wall to the end of the board: 2 wood screws through the two holes in the front wall. The side with the crank must be level with the side of the board and of the table, so that the crank can swing past them. Weigh the board down with books. Lead the line over the far end of the board (stick a piece of tape on the edge) and tie it to the full 2 litre bottle on the floor. Lift it 20 cm with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend. **Keep your feet away from under the bottle and never let the crank go while the bottle hangs: it spins back.** (Later the motor holds it.)
 
 ## Send back
 

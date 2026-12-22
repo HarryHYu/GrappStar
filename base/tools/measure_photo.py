@@ -22,7 +22,9 @@ or of two places along it (lines), per photo:
 A circle may also be given as {"mid": [x, y], "size": [width, height]} (as it looks in the photo, in pixels) when all of
 its edge can be seen. A few pixels off is fine, the script moves the ring onto the real edge by itself. If part of the
 edge is hidden (the wheel behind the near wall of the gearbox), give single points, and only where the edge is seen.
-Names used for the motor cover: see NAMES below. Everything in one photo only is measured too, but then its height is
+Names used for the motor cover: see NAMES below. Depths under the gearbox edge read with a caliper go into "caliper", for example
+{"wheel_below_rim": 7.1, "hub_below_rim": 4.6}: they replace the photo's, and a difference over 0.6 mm is reported. How the cover is
+held goes into "ears_fixed" (see EARS_FIXED). Everything in one photo only is measured too, but then its height is
 taken from the circle named in "height_of" (default: the rim), and the report says so.
 """
 from __future__ import annotations
@@ -44,13 +46,22 @@ CARD_T = 1.2                    # card thickness; the dots of a printed card are
 MARGIN = 9.5                    # card edge beyond the outer dot centres
 NAMES = {
     "rim": "outer edge of the gearbox, on its top face (where the steel cover sat)",
+    "rim_in": "inner edge of that top face (the opening the white wheel sits in)",
     "ear1, ear2, ear3 ...": "the screw holes of the cover, going round the gearbox",
     "wheel": "outer edge (tooth tips) of the white wheel, on its top face",
     "pin": "the steel pin in the middle of the wheel, its top end",
-    "hub": "raised ring round the middle of the wheel, if there is one",
+    "hub": "raised ring or step round the middle of the wheel, its top edge, if there is one (in two photos at least)",
     "crank": "the off-centre steel pin on the wheel, its top end, if it is still there",
     "can_edge_a, can_edge_b": "(lines) the two long sides of the motor can",
 }
+
+
+# how the printed cover is held on the gearbox's ears (cad/parts/motor.py cuts the cover for it)
+EARS_FIXED = {"own": "the steel cover's own screws, from the cover's side",
+              "m3": "an M3 screw goes into the thread of the ear: M3 x 8 from the cover's side",
+              "from below": "the ear is a plain hole: M3 x 8 from below through the ear into the printed cover"}
+NEED = ("rim_d", "rim_dx", "rim_dy", "ears", "wheel_d", "wheel_below_rim", "pin_d", "pin_below_rim", "can_dir_deg")    # without these no cover can be made
+SURE = dict(height=0.35, place=0.35, size=0.4)                    # mm (two sigma): worse than that and the first cover may not fit
 
 
 def pattern():
@@ -478,8 +489,8 @@ def cmd_find(a):
     pj = os.path.join(a.out, "points.json")
     if not os.path.exists(pj):
         doc = dict(photos=files, paper=a.paper, corners=cor or {},
-                   circles={k: {n: [] for n in files} for k in ("rim", "ear1", "ear2", "ear3", "wheel", "pin", "crank")},
-                   points={}, lines={k: {n: [] for n in files} for k in ("can_edge_a", "can_edge_b")},
+                   circles={k: {n: [] for n in files} for k in ("rim", "rim_in", "ear1", "ear2", "ear3", "wheel", "pin", "hub", "crank")},
+                   caliper={}, ears_fixed="", points={}, lines={k: {n: [] for n in files} for k in ("can_edge_a", "can_edge_b")},
                    names=NAMES, note="fill in pixel positions [x, y]; 5 or more round each circle's edge; delete what is not there")
         json.dump(doc, open(pj, "w"), indent=1)
         print("wrote", pj, "(fill it in, then: solve)")
@@ -544,8 +555,9 @@ def run_solve(doc, log=print, snap_px=None):
     return dict(res=res, frame=frame, lines=lines, ims=ims, gr=gr, cams=cams, used=used, rms=rms)
 
 
-def summary(res, lines, log=print):
-    """Plain table and the numbers the motor cover needs, seen from the middle of the wheel's pin."""
+def summary(res, lines, log=print, caliper=None):
+    """Plain table and the numbers the motor cover needs, seen from the middle of the wheel's pin (names as in params MOTOR). m["faults"]
+    lists in plain words what is missing or not sure enough to print a cover from."""
     log("")
     log(f"{'what':14s}{'across mm':>11s}{'x':>9s}{'y':>9s}{'height':>9s}   sure to")
     for n, o in res.items():
@@ -555,18 +567,39 @@ def summary(res, lines, log=print):
     c = res.get("pin") or res.get("wheel") or res.get("rim")
     if c is None:
         return {}
-    m = {}
+    m, faults = {}, []
     ears = sorted((n for n in res if n.startswith("ear")), key=lambda n: math.atan2(res[n]["y"] - c["y"], res[n]["x"] - c["x"]))
     if "rim" in res:
         r = res["rim"]
         m.update(rim_d=r["d"], rim_dx=r["x"] - c["x"], rim_dy=r["y"] - c["y"])
-        m["ears"] = [[res[n]["x"] - c["x"], res[n]["y"] - c["y"], res[n].get("d", 3.0)] for n in ears]
+        if ears:
+            m["ears"] = [[res[n]["x"] - c["x"], res[n]["y"] - c["y"], res[n].get("d", 3.0)] for n in ears]
         for k in ("wheel", "pin", "crank", "hub"):
             if k in res and res[k]["photos"] > 1 and r["photos"] > 1:
                 m[f"{k}_below_rim"] = r["h"] - res[k]["h"]
-    for k in ("wheel", "pin", "hub"):
+                e = 2 * math.hypot(r["sd_h"], res[k]["sd_h"])
+                if e > SURE["height"] and f"{k}_below_rim" not in (caliper or {}):
+                    faults.append(f"the depth of \"{k}\" is only sure to {e:.2f} mm: one more photo from the side, or a caliper")
+    for k in ("wheel", "pin", "hub", "rim_in"):
         if k in res:
             m[f"{k}_d"] = res[k].get("d")
+    for n in ears + [k for k in ("rim", "pin", "crank", "hub") if k in res]:
+        e, q = 2 * res[n]["sd_xy"], 2 * res[n].get("sd_d", 0.0)
+        if e > SURE["place"] or q > SURE["size"]:
+            faults.append(f"\"{n}\" is only sure to {e:.2f} mm in place and {q:.2f} mm in size: give more points on its edge, or a sharper photo")
+    for k, v in (caliper or {}).items():
+        if not k.endswith("_below_rim"):
+            raise SystemExit(f"caliper: \"{k}\" is no depth under the gearbox edge (wheel_below_rim, hub_below_rim, pin_below_rim, crank_below_rim)")
+        if k in m and abs(m[k] - float(v)) > 0.6:
+            faults.append(f"{k}: the photos say {m[k]:.2f}, the caliper {float(v):.2f} mm. One of them is wrong")
+        m[k] = float(v)
+    if "hub_d" in m:                                       # the disc's hollow needs the hub's height over the wheel's flat face
+        if "hub_below_rim" in m and "wheel_below_rim" in m:
+            m["hub_h"] = m["wheel_below_rim"] - m.pop("hub_below_rim")
+            if m["hub_h"] < -0.3:
+                faults.append(f"the middle of the wheel lies {-m['hub_h']:.1f} mm LOWER than its flat face: look at the photo again")
+        else:
+            faults.append("the wheel has a raised middle but its height is not known: mark \"hub\" in a second photo, or measure hub_below_rim with a caliper")
     if "crank" in res:
         k = res["crank"]
         m.update(crank_d=k.get("d"), crank_r=math.hypot(k["x"] - c["x"], k["y"] - c["y"]))
@@ -578,6 +611,8 @@ def summary(res, lines, log=print):
             v = -v
         u = u / np.linalg.norm(u) + v / np.linalg.norm(v)
         u = u / np.linalg.norm(u)
+        if u @ (0.5 * (A.mean(0) + B.mean(0)) - np.array([c["x"], c["y"]])) < 0:      # from the wheel out along the can, whichever end was marked first
+            u = -u
         nrm = np.array([-u[1], u[0]])
         a, b = nrm @ A.mean(0), nrm @ B.mean(0)
         mid = 0.5 * (a + b)
@@ -591,6 +626,12 @@ def summary(res, lines, log=print):
     if "ears" in m:
         for (x, y, d), n in zip(m["ears"], ears):
             log(f"  {n}: {math.hypot(x, y):.2f} mm out, at {math.degrees(math.atan2(y, x)) % 360:.1f} deg")
+        if len(m["ears"]) < 2:
+            faults.append("only one screw hole found: the cover needs two at least")
+    faults += [f"{k} is missing: mark it in the photos" for k in NEED + (("crank_below_rim",) if "crank_d" in m else ()) if k not in m]
+    m["faults"] = faults
+    for f in faults:
+        log(f"  NOT GOOD ENOUGH: {f}")
     return m
 
 
@@ -598,7 +639,14 @@ def cmd_solve(a):
     import cv2
     doc = json.load(open(a.points))
     S = run_solve(doc)
-    m = summary(S["res"], S["lines"])
+    m = summary(S["res"], S["lines"], caliper=doc.get("caliper"))
+    faults = m.pop("faults", [])
+    if doc.get("ears_fixed"):
+        if doc["ears_fixed"] not in EARS_FIXED:
+            raise SystemExit(f"ears_fixed must be one of {list(EARS_FIXED)}")
+        m["ears_fixed"] = doc["ears_fixed"]
+    else:
+        faults.append("ears_fixed is missing: how is the cover held? " + "; ".join(f"\"{k}\": {v}" for k, v in EARS_FIXED.items()))
     wd = os.path.dirname(os.path.abspath(a.points))
     for p, im in S["ims"].items():
         o = im.copy()
@@ -612,6 +660,9 @@ def cmd_solve(a):
         fn = os.path.join(wd, f"check_{p}.jpg")
         cv2.imwrite(fn, o, [cv2.IMWRITE_JPEG_QUALITY, 88])
         print("wrote", fn, "(red rings must lie on the edges)")
+    if a.write and faults and not a.accept:
+        raise SystemExit("NOT written, a cover made from these numbers may not fit:\n  " + "\n  ".join(faults) +
+                         "\nMend that, or add --accept when you know better (what is missing then stays a guess).")
     if a.write:
         json.dump(dict(m, source="measure_photo.py", fit_mm=round(S["rms"], 3)), open(a.write, "w"), indent=1)
         print("wrote", a.write)
@@ -627,7 +678,8 @@ def main(argv=None):
     f.add_argument("--corners", nargs=4, help="the four big dots by hand, x,y in pixels")
     s = sp.add_parser("solve", help="points file -> measurements")
     s.add_argument("points")
-    s.add_argument("--write", help="also write the numbers for the motor cover to this file")
+    s.add_argument("--write", help="also write the numbers for the motor cover to this file (refused while something is missing or unsure)")
+    s.add_argument("--accept", action="store_true", help="write in spite of what is missing or unsure")
     a = ap.parse_args(argv)
     (cmd_find if a.cmd == "find" else cmd_solve)(a)
 

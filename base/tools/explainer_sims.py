@@ -1384,7 +1384,7 @@ BASE_PLAIN = [
     ("launch_pin_gate_*", "cock", "Spring pin, front", "The same pin at the front of the rail, for the front loops of the springs."),
     ("launch_spring_l", "cock", "Spring, left", "A long pull spring. Drawn, it pulls with about 40 N (4 kg)."),
     ("launch_spring_r", "cock", "Spring, right", "A long pull spring. Drawn, it pulls with about 40 N (4 kg)."),
-    ("launch_spring_m", "cock", "Third spring", "Outside the left one on the same two pins. The launcher works without it, only shorter."),
+    ("launch_spring_m", "cock", "Third spring", "Outside the right one on the same two pins. The launcher works without it, only shorter."),
     ("launch_bumper_*", "cock", "Soft rings", "Two soft rings on the ears of the front rail. They catch the yoke at the end of the shot."),
     ("launch_rail_rear", "cock", "Rear rail", "The lower half of the rail. The winch is screwed to its rear end."),
     ("launch_rail_front", "cock", "Front rail", "The upper half of the rail with the two ears for the springs and the soft rings."),

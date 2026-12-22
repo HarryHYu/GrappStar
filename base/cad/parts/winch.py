@@ -204,7 +204,7 @@ def shaft_solid(P):
          cyl(SHOULDER_R, y["cone"][1] - y["cone"][0], z=y["cone"][0], r2=FAR_R),
          cyl(FAR_R, y["shaft_end"] - y["cone"][1] + 0.01, z=y["cone"][1] - 0.01)]
     sh = prim.union(s) - prim.chamfer_ring(HEX_AF / 2 + 1.0, 10.0, 1.2, z=e, top=False)
-    return prim.tidy(sh - prim.cylX(0.95, -30, 30, y=0.0, z=GEAR_PIN_Y))
+    return prim.tidy(sh - prim.cylX(fits.FIL_D / 2, -30, 30, y=0.0, z=GEAR_PIN_Y))
 
 
 GEAR_HUB_Y0 = 27.0            # the drum gear's hub reaches here (motor side); a bit of 1.75 filament goes through it
@@ -215,7 +215,7 @@ def gear_solid(P):
     from cad.lib import gears
     import launch as LA
     g = gears.spur_gear(M_G, Z_DRUM, GEAR_Y[1] - GEAR_Y[0]).translate((0, 0, GEAR_Y[0])) + cyl(15.0, GEAR_Y[0] - GEAR_HUB_Y0 + 0.01, z=GEAR_HUB_Y0)
-    g = g - LA._hex_prism(HEX_AF + 2 * fits.SLIDE, 0.0, 60.0) - prim.cylX(0.95, -30, 30, y=0.0, z=GEAR_PIN_Y)
+    g = g - LA._hex_prism(HEX_AF + 2 * fits.SLIDE, 0.0, 60.0) - prim.cylX(fits.FIL_D / 2, -30, 30, y=0.0, z=GEAR_PIN_Y)
     return prim.tidy(g)
 
 
@@ -280,7 +280,7 @@ IDLER_WEB = 6.0               # idler web thickness at the motor side (rim and h
 
 POST_R = 10.0                 # the drive bracket's post the idler turns on
 WASH_Y = (GEAR_Y[0] - 2.9, GEAR_Y[0] - 0.4)      # loose ring in front of the idler
-POST_PIN_Y = WASH_Y[0] - 1.3  # a bit of filament goes through the post here and keeps ring and idler on
+POST_PIN_Y = WASH_Y[0] - 1.8  # a bit of filament goes through the post here and keeps ring and idler on (its melted heads, about d 3, stay clear of the ring)
 POST_Y = POST_PIN_Y - 3.8     # the post's end
 
 
@@ -519,7 +519,7 @@ def bracket_solid(P):
     s += [prim.place(a, M) for a in add]
     b = prim.union(s)
     c = [prim.place(q, M) for q in cut]
-    c += [prim.cylX(1.1, xi - 20.0, xi + 20.0, y=POST_PIN_Y, z=zi, seg=16), prim.place(prim.chamfer_ring(POST_R + 0.01, 1.0, 1.0, z=0.0, top=True), tf.mul(tf.T(xi, POST_Y, zi), tf.Rx(90)))]
+    c += [prim.cylX(fits.FIL_D / 2, xi - 20.0, xi + 20.0, y=POST_PIN_Y, z=zi, seg=16), prim.place(prim.chamfer_ring(POST_R + 0.01, 1.0, 1.0, z=0.0, top=True), tf.mul(tf.T(xi, POST_Y, zi), tf.Rx(90)))]
     for (x, yy) in bracket_deck_holes(P):
         c.append(FF.m3_counterbore(BR_FOOT_T + 1.0, head_depth=5.0, horizontal=True).translate((x, yy, dz + BR_FOOT_T)))
         c.append(prim.cyl(3.4, 30.0, x=x, y=yy, z=dz + BR_FOOT_T - 1.0))

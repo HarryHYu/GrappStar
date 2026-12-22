@@ -15,7 +15,8 @@ whatever comes out here.
 | What it is | Guess | How sure | If it is wrong | Check |
 |---|---|---|---|---|
 | Size of the round silver gearbox, where its screw ears and the pin of the white wheel are | 71.4 mm across, three ears, holes 3.2 mm | guess, read from the background of a photo | the cover does not fit | stage 0: two photos with the printed card, a script does the rest |
-| How deep the white wheel lies under the rim | 7.0 mm | guess | the disc rubs or does not reach | stage 0, three depths with the caliper |
+| The three screws of the old steel cover | you still have them, about 3 mm thick | guess, the photos show empty holes | three of your M3 x 8 hold the new cover, from above or from below. The drawing knows both ways | stage 0, "Send back" |
+| How deep the white wheel lies under the rim, and is its top flat | 7.0 mm, flat | guess | the disc rubs or does not reach, the cover does not close | stage 0, three depths with the caliper |
 | Is the bent steel pin still on the wheel, off its middle | yes, 5.5 mm thick, 13.7 mm from the middle | fair | without it four screws in the nylon carry the pull. They can: 17 times what is needed | look |
 | Strength of the wheel when it is held still | 6 N m at 12 V (range 4.5 to 12) | guess | three springs need 2.4 to 2.8 N m, two springs 1.6 to 1.9. Weaker than 3.5: use two springs, and another pair of gears (14 and 46 teeth instead of 16 and 44) takes 16 % off | stage 2: arm on a kitchen scale, 3 kg must hold |
 | Speed of the wheel | 45 turns a minute | guess | the draw takes longer or shorter than a minute, nothing else | stage 2: count the turns in 30 s |
@@ -33,7 +34,7 @@ whatever comes out here.
 
 ## 3. Screws, inserts, bearings
 
-You buy nothing. There is one screw (M3 x 8) and one insert (M3, 5 mm long) in the whole base.
+You buy nothing. There is one screw (M3 x 8) and one insert (M3, brass, melted into the plastic) in the whole base.
 
 <!-- hardware:begin -->
 | Stage | New screws M3 x 8 | New brass inserts |
@@ -48,13 +49,16 @@ You buy nothing. There is one screw (M3 x 8) and one insert (M3, 5 mm long) in t
 | The dart's own fit test | 0 | 6 |
 | You have | not counted yet | 40 |
 
-So 11 inserts are left over. The base may never use more than 27: the build stops with an error if it does.
+Two parts are printed twice, first in PLA to try, then in PPA-CF to stay: the motor's cover (3 inserts) and the yoke (4). The table counts their inserts once: pull them out of the PLA part with the hot iron and use them again. With new ones the base needs 23. So 11 inserts are left over, or 4 with new ones. The base may never use more than 27: the build stops with an error if it does.
+
+If the old screws of the motor's cover are gone, three more M3 x 8 hold it: 43 screws.
 <!-- hardware:end -->
 
 | What it is | Guess | How sure | If it is wrong | Check |
 |---|---|---|---|---|
 | Number of M3 x 8 screws you have | enough | guess | the places marked "no load" work with a cable tie or a drop of glue for the start | count, stage 1 asks for it |
-| M3 screws hold straight in printed plastic, in a 2.6 mm hole | 300 N each, about 30 kg | fair | the hole becomes 2.5 or 2.7 mm | stage 1, test 6 |
+| Hole for the brass inserts ("M3 x 4 x 5" can mean two kinds) | 4.0 mm wide, for an insert up to 5 mm long | guess | the insert drops in, or splits the plastic: the hole becomes 4.3 or 4.6 mm, in the dart too | stage 1, test 6: three holes, and measure one insert |
+| M3 screws hold straight in printed plastic, in a 2.6 mm hole | 300 N each, about 30 kg | fair | the hole becomes 2.5 or 2.7 mm | stage 1, test 7 |
 | The one-way bearings: 47 mm outside, 20 mm hole, 14 mm wide, a slot 6 mm wide outside (1.5 deep) and inside (2.8 deep) | as said | fair, from the data sheet of the type with two slots | the bearing does not go in | stage 1, tests 4 and 5 |
 | What a one-way bearing carries | far more than here (4.6 of about 80 N m) | sure | | |
 
@@ -97,7 +101,7 @@ So 11 inserts are left over. The base may never use more than 27: the build stop
 | Gaps between parts | 0.20 mm a side where something slides, 0.25 where it turns, 0.15 round steel | guess for your printer | everything too tight or too loose. ONE table (`base/cad/lib/fits.py`) is changed and all parts are made again | stage 1: the whole test is about this |
 | Strength of PPA-CF along the layers, across them | 60 and 30 N per mm2 for one strong pull; 25 and 15 for many | fair, half of the data sheet | wet filament loses a third: dry it | stage 2, arm test; look for white lines |
 | Strength of PLA along the layers, across them | 40 and 15 N per mm2 | fair | the loads on PLA parts stay under half of it | look for white lines round the two bridges on the deck |
-| Strength of the bits of filament that act as a fuse | two of them break between 2.7 and 3.9 N m on the motor shaft; three springs need 1.8 | guess | too weak: they break while drawing. Then put in the third one, there is a hole for it | stage 2, last test |
+| Strength of the bits of filament that act as a fuse | two of them break between 2.7 and 3.9 N m on the motor shaft; three springs need 1.8, with dry gears up to 2.2 (47 to 81 percent) | guess | too weak: they break while drawing. New ones every 10 shots with three springs. If they still break, put in the third one, there is a hole for it | stage 2, last test |
 | TPU for the bumpers and the soft fingers | about as hard as a car tyre (95 A) | fair | softer: the sled hits harder | press it with a finger nail |
 | Friction of the sled in the rail | 0.30 | guess | 0.20 or 0.40 hardly changes the speed | stage 4, test 1: it falls by its own weight |
 
@@ -108,12 +112,12 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 <!-- plates:begin -->
 | Stage | PLA | PPA-CF | TPU | Time on the printer |
 |---|---|---|---|---|
-| 1 fit test | 114 g | 46 g |  | 6 h, 2 plates |
-| 2 motor | 493 g | 178 g |  | 19 h, 5 plates |
+| 1 fit test | 123 g | 46 g |  | 6 h, 2 plates |
+| 2 motor | 494 g | 180 g |  | 19 h, 5 plates |
 | 3 winch by hand | 350 g | 163 g | 5 g | 17 h, 4 plates |
 | 4 launcher | 2488 g | 444 g | 49 g | 87 h, 8 plates |
 | 5 all together | 808 g | 42 g |  | 24 h, 5 plates |
-| **Everything** | **4.3 kg** | **873 g** | **54 g** | **152 h** |
+| **Everything** | **4.3 kg** | **875 g** | **54 g** | **153 h** |
 <!-- plates:end -->
 
 If you want to save plastic, these plates may be lighter. They carry little for their size, and the slicer still puts solid walls round every hole.
@@ -122,7 +126,7 @@ If you want to save plastic, these plates may be lighter. They carry little for 
 | Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place at 30 % |
 |---|---|---|---|
 | 4a_deck_big | 558 g, 10 h 05 min | 6 walls: 297 g, 6 h 50 min | holds 2.0 times the load |
-| 4b_rails | 560 g, 18 h 05 min | 4 walls: 372 g, 13 h 25 min | holds 2.6 times the load |
+| 4b_rails | 560 g, 18 h 05 min | 4 walls: 372 g, 13 h 30 min | holds 2.6 times the load |
 | 4c_deck_small_and_tools (only the small deck tile is lighter) | 499 g, 10 h 50 min | 6 walls: 441 g, 10 h 05 min | holds 2.1 times the load |
 | 4d_side_left | 213 g, 4 h 45 min | 4 walls: 124 g, 3 h 25 min | holds 2.8 times the load |
 | 4e_side_right | 199 g, 4 h 30 min | 4 walls: 117 g, 3 h 15 min | holds 2.8 times the load |

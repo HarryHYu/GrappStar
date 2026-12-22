@@ -2,7 +2,7 @@
 
 The launcher throws the dart. Two or three long springs pull a sled forward along a rail; a yoke on the sled pushes the dart. To draw the springs, a gear pulls the sled back tooth by tooth. The gear has a gap without teeth: when the gap comes round, the sled is free and shoots forward by itself. In this stage you turn that gear by hand with the crank. No motor, no electronics. **Left, right, front and rear** are always meant as you see them when you stand behind the launcher and look the way the dart flies; the crank is on the left.
 
-> **Springs hurt.** Three springs hold about as much energy as a hammer blow. Safety glasses on, always, for everybody in the room, from the moment the first spring is on. Nobody and nothing in front of the launcher, ever. Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Red safety bar in before any hand comes near. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. An adult is with you for every shot.
+> **Springs hurt.** Three springs hold about as much energy as a hammer blow. Safety glasses on, always, for everybody in the room, from the moment the first spring is on. Nobody and nothing in front of the launcher, ever, **also not when the red bar is in**: the bar fits only at the very end of the draw, and it stops the sled, not the dart. Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. An adult is with you for every shot.
 
 ![Finished, with one spring on, the crank on its extension and the winch from stage 3 on the rear end.](ready.jpg "96 mm")
 
@@ -29,14 +29,14 @@ The launcher throws the dart. Two or three long springs pull a sled forward alon
 | 4g_bumpers.3mf | TPU | A = the soft bumpers (x2) | 0.2 mm, 100 % infill, no support | 3 h 50 min, 49 g |
 | 4h_moving_final.3mf | PPA-CF | the same parts as on 4f, with the same letters | 0.2 mm, 100 % infill, no support, brim 5 mm | 19 h 15 min, 444 g |
 
-Order: 4a to 4g first. With the PLA parts of 4f do everything up to and including the shots with ONE spring. Then print 4h (the same parts in PPA-CF, dry the filament first), swap them in (take the launcher apart in the reverse order of the steps) and go on with two springs. Do not use the PLA parts with two or three springs.
+Order: 4a to 4g first. With the PLA parts of 4f do everything up to and including the shots with ONE spring. Then print 4h (the same parts in PPA-CF, dry the filament first), swap them in (take the launcher apart in the reverse order of the steps) and go on with two springs. Do not use the PLA parts with two or three springs. The new yoke needs 4 brass inserts: pull them out of the PLA yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers) or take new ones.
 
 ## Save plastic, if you like
 
 | Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place, 30 % |
 |---|---|---|---|
 | 4a_deck_big | 558 g, 10 h 5 min | 6 walls: 297 g, 6 h 50 min | holds 2.0 times the load |
-| 4b_rails | 560 g, 18 h 5 min | 4 walls: 372 g, 13 h 25 min | holds 2.6 times the load |
+| 4b_rails | 560 g, 18 h 5 min | 4 walls: 372 g, 13 h 30 min | holds 2.6 times the load |
 | 4c_deck_small_and_tools (only the small deck tile is lighter) | 499 g, 10 h 50 min | 6 walls: 441 g, 10 h 5 min | holds 2.1 times the load |
 | 4d_side_left | 213 g, 4 h 45 min | 4 walls: 124 g, 3 h 25 min | holds 2.8 times the load |
 | 4e_side_right | 199 g, 4 h 30 min | 4 walls: 117 g, 3 h 15 min | holds 2.8 times the load |
@@ -55,16 +55,18 @@ Either works; the lower one saves 0.7 kg and 11 hours. (At 100 % the weakest pla
 
 ![The launcher without the deck. The numbers are used in the steps.](explode.jpg "170 mm")
 
+**Bits of filament** keep several parts on. Always the same way: cut 40 mm of 1.75 filament, push it through the hole, cut it off 5 mm outside on both sides and touch each end with the hot soldering iron until it is a thick round head. Now it cannot fall out. To take it out, cut one head off.
+
 1. **Inserts.** 2 into the deck (the two 4 mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the underside of the yoke (12). Iron at about 220 C for PLA, 280 C for PPA-CF; slowly, straight, level with the surface.
 2. **Bearings into the gears.** Push one bearing into the big gear (4) and the other into the drive gear (6), the rib in the gear's seat into the slot on the bearing's outside. Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.
 3. **Rails.** Lay the right side plate (1) down, inner face up. Lay the rear rail (2) on it, then the front rail (3): the square lugs drop into the square holes. Hold them, turn it all over, 3 screws from outside. Turn each screw slowly and stop when the head touches: it cuts its thread in the plastic.
 4. **Big gear.** Hold it in the slot under the rail, bearing towards the right side plate. Push the gear axle (5) in from outside: its square goes into the plate, its rib into the slot in the bearing. Seen from the left, the gear must now turn clockwise only.
 5. **Drive gear.** Hold it in the slot next to it, bearing towards the right side plate, and push the launch sleeve (7) in from outside, its rib in the slot of the bearing, until the cup is close to the plate. Turn the big gear until its long gap without teeth looks up into the rail.
-6. **Left side.** Plain ring (8) onto the axle, ring with the nose (9) onto the sleeve, nose first. Left side plate (10) over both ends, 3 screws. Push a 25 mm piece of filament through the small hole in the axle's end. The sleeve must turn freely one way and take the gears along the other way. If it is stiff, loosen all 6 screws and tighten them evenly.
+6. **Left side.** Plain ring (8) onto the axle, ring with the nose (9) onto the sleeve, nose first. Left side plate (10) over both ends, 3 screws. A bit of filament with two heads through the small hole in the axle's end. The sleeve must turn freely one way and take the gears along the other way. If it is stiff, loosen all 6 screws and tighten them evenly.
 7. **Sled.** Yoke (12) onto the sled (11), its tongue into the slot, 4 screws from below. A thin film of vaseline on the sled's two running strips. Slide it into the rail from the REAR end, round nose first, teeth down, all the way to the front. Then press the two soft bumpers (13) onto the pegs of the two ears of the front rail.
 8. **Winch.** The two square blocks (14) into the pockets in the rail's rear end, the winch over them, 2 screws from behind. From now on the sled cannot slide out at the back.
 9. **Deck.** Slide the two deck tiles together from above. Screw them to the board, the four holes round the two bridges first. Lift the launcher's nose a finger's width, slide both feet back under the two bridges until they stop, lower the nose: the feet drop behind the two low steps. 1 screw at the front of each foot.
-10. **Crank.** Extension (15) onto the six sided end on the left, crank (16) onto the extension, a 45 mm piece of filament through the small hole in both.
+10. **Crank.** Extension (15) onto the six sided end on the left, crank (16) onto the extension, a 50 mm piece of filament through the small hole in both, a head on one end only: the crank comes off again.
 
 ![One foot: its rear tab is under the bridge, its front edge behind the low step, one screw.](feet.jpg "80 mm")
 
@@ -76,33 +78,38 @@ Either works; the lower one saves 0.7 kg and 11 hours. (At 100 % the weakest pla
 2. Hold the yoke at the front against the bumpers with one finger from behind. Look at the launcher from its left side and turn the crank COUNTER-CLOCKWISE. After a moment the teeth take the sled: let it go. The gear pulls it back.
 3. Stop half way and let go of the crank: nothing moves. Turn the crank back: it turns free and the sled stays. (This is the backstop. It must never slip.)
 4. Turn on. After a little more than one full turn from the start the sled comes free. Without springs it just stays at the rear. Push it to the front by hand.
-5. Do this ten times. Then once more with the safety bar: stop when the yoke has passed the two windows at the rear of the rail and push the red bar (18) from the left through both windows of the rail. It goes in only in front of the drawn yoke. Pull at the yoke: it cannot come forward any more.
+5. Do this ten times. Then once more, slowly, with the red bar (18). At the rear end two lines are cut into the left edge of the rail, with the word BAR between them. When the front edge of the yoke stands between the lines, stop and push the bar from the left through both windows of the rail, in front of the yoke. Pull at the yoke: it cannot come forward any more.
 
-![The red bar goes through both walls of the rail, in front of the drawn yoke.](bar.jpg "60 mm")
+![Seen from the left and from above. The second line is still under the yoke: when the yoke's front edge reaches it, the sled flies.](mark.jpg "62 mm")
+
+![There the red bar goes through both walls of the rail, in front of the yoke.](bar.jpg "66 mm")
+
+**What the bar cannot do.** It fits only between 221 and 241 mm of the way back. That is 20 mm, and one push of the crank moves the yoke 50 mm: less than half a push from the first line to the second, and at the second line it flies. Before the first line nothing but the gears holds the springs: hands on the crank only. And the bar stops the sled, not the dart.
 
 ## The first spring
 
-1. Safety glasses on. Sled at the FRONT. Always put springs on and take them off with the sled at the front.
-2. Loop of the spring into the slot at the very front of the rail, on the left. Push a pin (17) through from outside until its flat plate touches. A 25 mm piece of filament through the hole at the pin's end, on the inside.
-3. Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and filament the same way.
-4. The second spring goes on the right side in the same way, the third one outside the first one, on the same two pins.
+1. Safety glasses on. Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does.
+2. The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside until its flat plate touches.
+3. Now lock the pin: the small hole for the filament goes from top to bottom right behind the pin's flat plate. A bit of filament through it, two heads (as above).
+4. Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and filament the same way.
+5. The second spring goes on the left side in the same way. A third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both.
 
-![One spring on the left side: a pin at each end, a bit of filament through each pin.](spring.jpg "68 mm")
+![One spring on the right side: a pin at each end, a bit of filament with two heads right behind each flat plate.](spring.jpg "68 mm")
 
 ## A shot
 
 Where: outside on grass, or a hall. Free space in front: 15 m, 4 m wide, nobody in it. Launcher on its board on the ground, the heavy crate on the rear of the board. Put the box with the blanket where the dummy should land (table below), then look at the real distance and move it.
 
-1. Glasses on. Look round: nobody in front.
+1. Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every bit of filament with both heads.
 2. Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.
 3. Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: there it would tip the launcher. With every push the dummy goes back by about 5 cm, together with the yoke.
-4. Count the pushes from the moment the dummy moves. In the fifth push it flies, so go slowly after the fourth: about a third of a push later the yoke has passed the two windows at the rear. Want to stop here? Red bar in. There is only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot.
+4. Count the pushes from the moment the dummy moves. In the fifth push it flies, so go slowly after the fourth and watch the two lines: about a third of a push later the yoke's front edge passes the first one. Want to stop here? Red bar in. There is only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot.
 5. Red bar out. Call "Shot". Push on: it flies before this push is over. Your hand is low and far from the springs.
 6. Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground.
 
 | Springs | Moving parts | Should fly | Good if between | Shots |
 |---|---|---|---|---|
-| 1 (left) | PLA (4f) | 2.2 m | 1.5 and 2.7 m | 5 |
+| 1 (right) | PLA (4f) | 2.2 m | 1.5 and 2.7 m | 5 |
 | 2 | PPA-CF (4h) | 4.9 m | 3.6 and 5.7 m | 5 |
 | 3, if you have a third one | PPA-CF (4h) | 6.7 m | 5.0 and 7.8 m | 5 |
 

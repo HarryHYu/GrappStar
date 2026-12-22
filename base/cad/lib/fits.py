@@ -15,6 +15,7 @@ STEEL = 0.15             # printed bore over a steel part that must come off aga
 HOLE_CLEAR = 0.50        # free running / clearance on a bolt or shaft (diametral)
 HOLE_SLIDE = 2 * SLIDE   # sliding fit (pin that must move by hand)
 HOLE_PRESS = -0.10       # light press of a steel part into a printed bore (smooth bore, no ribs)
+FIL_D = 2.1              # hole for a bit of 1.75 filament that keeps a part on (stage 1, test 3)
 HOLE_HORIZ_EXTRA = 0.15  # extra for holes printed horizontal (sag on the roof)
 
 # 608 bearing seats with crush ribs
@@ -32,8 +33,11 @@ LAYER = 0.2              # layer height used for heights of bridges and sacrific
 M3_CLEAR_D = 3.4
 M3_CLOSE_D = 3.2
 M3_TAP_D = 2.6           # self tapping into PLA
-M3_INSERT_D = 4.0        # M3x4x5 heat-set insert hole (CNC Kitchen style: 4.0 top, 4.0 straight)
-M3_INSERT_L = 5.0
+# "M3 x 4 x 5" is read two ways by the shops: 4 hole, 5 long (about 4.2 to 4.6 outside), or 4 long, 5 outside. Stage 1, test 6 tells which:
+# the widest of the holes INSERT_TRY the cold insert does not drop into. Put that number here (and tell the dart: it uses 4.0 as well).
+M3_INSERT_D = 4.0        # heat-set insert hole, straight
+INSERT_TRY = (4.0, 4.3, 4.6)
+M3_INSERT_L = 5.0        # the holes are 6 deep and more: both lengths fit
 M3_HEAD_D = 5.5 + 0.6    # SHCS head 5.5, counterbore 6.1
 M3_HEAD_H = 3.0
 M3_NUT_AF = 5.5 + 0.3    # nut trap across flats

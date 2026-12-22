@@ -76,10 +76,11 @@ def main(argv=None):
         txt = open(bom).read().split("\n" + mark)[0].split("\n## Bought parts")[0]        # the model's list names drawn pieces (a spring is seven)
         t = HW.totals(P)
         rows = [f"| {r['stage']} | {r['place']} | {r['screws']} | {r['inserts'] or ''} | {r['into']} |" for r in HW.rows(P)]
-        rows.append(f"| 1 | screw block of the fit test (its screws are used again) |  | {HW.COUPON_INSERTS} | |")
+        rows.append(f"| 1 | small bar with three holes of the fit test |  | {HW.COUPON_INSERTS} | |")
         with open(bom, "w") as fh:
             fh.write(txt + "\n" + mark + "\n\nOnly one kind of screw: M3 x 8. Brass inserts M3 x 4 x 5. "
-                     f"{t['screws']} screws and {t['inserts']} inserts in all (the base may use {HW.HAVE_INSERTS_BASE} of the {HW.HAVE_INSERTS} inserts).\n\n"
+                     f"{t['screws']} screws and {t['inserts']} inserts in all ({t['inserts_all_new']} if the inserts of the two PLA try parts are not pulled out and used again: cover {HW.TRY_INSERTS[2]}, yoke {HW.TRY_INSERTS[4]}; "
+                     f"the base may use {HW.HAVE_INSERTS_BASE} of the {HW.HAVE_INSERTS} inserts). Three more screws if the old ones of the motor's cover are gone.\n\n"
                      "| stage | place | screws | inserts | the screw goes into |\n|---|---|---|---|---|\n" + "\n".join(rows)
                      + "\n\n| other things | count | where |\n|---|---|---|\n" + "\n".join("| " + " | ".join(r) + " |" for r in OTHER) + "\n")
     print(json.dumps(dict(zip=zf, parts=len(printed), totals=rep.get("totals"), faults=faults), indent=1))

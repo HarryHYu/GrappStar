@@ -7,6 +7,7 @@ and M3 x 8 screws (number unknown). Nothing is bought.
     refs(P)      part name -> bought_ref for the parts list
     by_stage(P)  stage -> new screws and inserts
     check(P)     list of faults: more than 27 inserts, a hole that is not where the list says
+    TRY_INSERTS  inserts in the parts that are printed twice (PLA to try, PPA-CF to stay): in new ones twice, or pulled out and used again
 
 An insert only where a joint is opened often or a screw is really pulled; everywhere else the screw goes straight into a
 2.6 mm hole in the plastic. This file is no subsystem (it has no parts/joints/kin)."""
@@ -22,7 +23,8 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
 HAVE_INSERTS, DART_INSERTS, DART_COUPON_INSERTS, HAVE_INSERTS_BASE = 40, 7, 6, 27
-COUPON_INSERTS = 1                          # the fit test's screw block (it stays in it; its two screws are used again)
+COUPON_INSERTS = 1                          # the fit test's bar (it stays in it; its two screws are used again)
+TRY_INSERTS = {2: 3, 4: 4}                  # stage: inserts in the PLA cover (plate 2d) and in the PLA yoke (4f), each printed again in PPA-CF
 STAGE_NAMES = {1: "1 fit test", 2: "2 motor", 3: "3 winch by hand", 4: "4 launcher", 5: "5 everything together"}
 
 
@@ -91,7 +93,8 @@ def by_stage(P):
 
 def totals(P):
     b = by_stage(P)
-    return dict(screws=sum(v["screws"] for v in b.values()), inserts=sum(v["inserts"] for v in b.values()))
+    i = sum(v["inserts"] for v in b.values())
+    return dict(screws=sum(v["screws"] for v in b.values()), inserts=i, inserts_all_new=i + sum(TRY_INSERTS.values()))
 
 
 def _hole(solid, p, d, r, depth):
@@ -109,8 +112,11 @@ def check(P, asm=None):
     4 mm hole and every screw into plastic its 2.6 mm hole, in the solid that is printed?"""
     out = []
     t = totals(P)
-    if t["inserts"] > HAVE_INSERTS_BASE:
-        out.append(f"{t['inserts']} brass inserts, but only {HAVE_INSERTS_BASE} are free for the base (40 in hand, the dart and its coupon take {DART_INSERTS + DART_COUPON_INSERTS})")
+    rs = {(r["stage"], r["part"]): r["inserts"] for r in rows(P)}
+    if TRY_INSERTS != {2: rs[(2, "motor_plate")], 4: rs[(4, "launch_carriage")]}:
+        out.append(f"TRY_INSERTS {TRY_INSERTS} does not match the cover's and the yoke's inserts")
+    if t["inserts_all_new"] > HAVE_INSERTS_BASE:
+        out.append(f"{t['inserts_all_new']} brass inserts (with new ones in the parts printed twice), but only {HAVE_INSERTS_BASE} are free for the base (40 in hand, the dart and its coupon take {DART_INSERTS + DART_COUPON_INSERTS})")
     if asm is None:
         return out
     import re

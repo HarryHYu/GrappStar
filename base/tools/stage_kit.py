@@ -462,6 +462,7 @@ def sheet(fn, title, blocks):
     reg, bold, _ = pack.fonts()
     st["B"] = ParagraphStyle("b2", fontName=reg, fontSize=11, leading=15.5, spaceAfter=4)
     li = ParagraphStyle("li", parent=st["B"], leftIndent=16, bulletIndent=0, spaceAfter=3.5)
+    li2 = ParagraphStyle("li2", parent=li, leftIndent=21)                      # room for "10."
     cap = ParagraphStyle("cap", fontName=reg, fontSize=9.5, leading=12.5, spaceAfter=6)
 
     def esc(t):
@@ -477,7 +478,7 @@ def sheet(fn, title, blocks):
         if k == "p":
             x = [Paragraph(esc(b[1]), st["B"])]
         elif k in ("n", "b"):
-            x = [Paragraph(esc(t), li, bulletText=(f"{i + 1}." if k == "n" else "-")) for i, t in enumerate(b[1])]
+            x = [Paragraph(esc(t), li2 if k == "n" and len(b[1]) > 9 else li, bulletText=(f"{i + 1}." if k == "n" else "-")) for i, t in enumerate(b[1])]
         elif k == "img":
             trim(b[1])
             x = [pack.pdf_image(b[1], b[2], b[4] if len(b) > 4 else None)] + ([Paragraph(esc(b[3]), cap)] if len(b) > 3 and b[3] else [Spacer(1, 6)])

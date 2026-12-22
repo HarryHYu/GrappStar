@@ -20,7 +20,7 @@ cyl, box = prim.cyl, prim.box
 RUNS = (fits.RUN - 0.10, fits.RUN, fits.RUN + 0.10)                  # a side: round shaft turning in a hole
 SLIDES = (fits.SLIDE - 0.10, fits.SLIDE, fits.SLIDE + 0.10)          # a side: six sided end in its hole
 SEATS = (fits.STEEL - 0.08, fits.STEEL, fits.STEEL + 0.10)           # a side: the steel bearing in a printed seat
-PINS = (1.9, 2.1, 2.3)                                               # holes for a bit of 1.75 filament
+PINS = (fits.FIL_D - 0.2, fits.FIL_D, fits.FIL_D + 0.2)                                               # holes for a bit of 1.75 filament
 HEX = 17.0
 T = 8.0                              # strap (as thick as a side plate)
 T_BAR = 6.0                          # bar with the holes
@@ -87,11 +87,24 @@ def _rib(R):
 
 
 def screw_block_solid():
-    """Block with one brass insert hole (the wide one) and one 2.6 mm hole for a screw straight into the plastic, as most of
-    the base has them, and a rib like the lugs of the side plates (a square standing on its corner)."""
+    """Block with two 2.6 mm holes for screws straight into the plastic, as most of the base has them, and a rib like the lugs of the
+    side plates (a square standing on its corner)."""
     b = prim.extrude(_rr(56.0, 18.0, 3.0), 11.0)
     b = b + _diamond(12.0, 5.0).translate((0, 0, 10.99))
-    b = b - FF.m3_insert(depth=8.0).translate((-20.0, 0, 11.0)) - FF.m3_tap(7.0).translate((20.0, 0, 11.0))
+    for x in (-20.0, 20.0):
+        b = b - FF.m3_tap(7.0).translate((x, 0, 11.0))
+    return prim.tidy(b)
+
+
+def insert_bar_solid():
+    """Bar with the hole for a brass insert in three sizes, one, two, three dots. Which one is right depends on how thick the inserts
+    are outside: "M3 x 4 x 5" is used for two kinds."""
+    p, h = 14.0, 9.0
+    b = prim.extrude(_rr(3 * p + 2.0, 20.0, 3.0), h)
+    for i, d in enumerate(fits.INSERT_TRY):
+        x = (i - 1) * p
+        b = b - cyl(d / 2, 7.0, x=x, y=-3.0, z=h - 6.5, seg=48) - cyl(1.75, h + 2, x=x, y=-3.0, z=-1.0, seg=24) - \
+            cyl(d / 2, 0.41, x=x, y=-3.0, z=h - 0.4, r2=d / 2 + 0.4, seg=48) - _dots(i + 1, x, 6.0, h)
     return prim.tidy(b)
 
 

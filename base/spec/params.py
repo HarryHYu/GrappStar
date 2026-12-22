@@ -513,25 +513,41 @@ MOTOR = dict(
     rim_d=71.4, rim_dx=-2.8, rim_dy=-1.5,             # gearbox rim circle and its centre from the wheel pin
     ears=[(-40.0, -3.1, 3.2), (23.1, -28.3, 3.2), (5.6, 34.8, 3.2)],     # screw ears: x, y, hole d (two seen, the third guessed)
     wheel_d=55.0, wheel_below_rim=7.0,                # white wheel: outside diameter, its flat face below the rim
+    rim_in_d=66.6,                                    # opening of the gearbox (the wall is guessed 2.4 thick)
     pin_d=6.0, pin_below_rim=3.0,                     # steel pin the wheel turns on
-    hub_d=0.0, hub_h=0.0,                             # raised ring of the wheel round that pin (0 = flat)
+    hub_d=0.0, hub_h=0.0,                             # raised ring of the wheel round that pin (0 = flat): height over the flat face
+    ears_fixed="own",                                 # how the cover is held: "own" screws, "m3" thread in the ear, "from below" (tools/measure_photo.py)
     crank=True, crank_d=5.5, crank_r=13.7, crank_below_rim=-1.6,         # off-centre steel pin on the wheel (if still there)
     can_d=38.0, can_dir_deg=-117.1, can_offset=24.7, can_len=100.0,      # motor can: axis direction and offset from the pin
     box_depth=24.0,                                   # gearbox depth below the rim (picture only)
+    cover_extra=0.4,                                  # the cover's hollow is that much deeper than the stack needs: thin rings take up what is too loose
     stall_nm=6.0, stall_range_nm=(4.5, 12.0),         # torque of the white wheel when held still: assumed, tested at stage 2
     n0_rpm=45.0, stall_a=12.0, free_a=1.5,            # speed of the wheel, currents (assumed)
     z_pinion=16, z_main=44, module=2.5, ratio=44.0 / 16.0,     # the drive from the motor unit to the main shaft
     shear_pins=2, shear_pin_nm=1.7,                   # pieces of 1.75 mm filament through pinion and shaft; torque each
 )
+def motor_measured(base, d):
+    """The guesses `base` with the measured numbers `d` (spec/motor_measured.json) in their place. A name that is not known stops
+    everything: a measured size that is silently dropped gives a cover that does not close (that happened to hub_h)."""
+    extra = ("source", "fit_mm")
+    bad = [k for k in d if k not in base and k not in extra]
+    if bad:
+        raise ValueError(f"motor_measured.json: unknown {', '.join(bad)}. Known names: {', '.join(sorted(base))}")
+    if (d.get("hub_d") or 0.0) > 0.0 and "hub_h" not in d:
+        raise ValueError("motor_measured.json: hub_d without hub_h: how high is the raised middle of the wheel?")
+    m = dict(base)
+    m.update({k: v for k, v in d.items() if k in base})
+    m["measured"], m["source"] = True, str(d.get("source", "motor_measured.json"))
+    if "crank_d" not in d and "crank" not in d:
+        m["crank"] = False                            # measured photos without a crank pin: the disc gets screws only
+    return m
+
+
 _mj = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "motor_measured.json")
 if _os.path.exists(_mj):
     import json as _json
     with open(_mj) as _f:
-        _d = _json.load(_f)
-    MOTOR.update({k: v for k, v in _d.items() if k in MOTOR})
-    MOTOR["measured"], MOTOR["source"] = True, str(_d.get("source", "motor_measured.json"))
-    if "crank_d" not in _d and "crank" not in _d:
-        MOTOR["crank"] = False                        # measured photos without a crank pin: the disc gets screws only
+        MOTOR = motor_measured(MOTOR, _json.load(_f))
 
 D51["angles"] = dict(release=D51["shot"]["release_deg"], rest=D51["shot"]["cycle_deg"], cock_stop=D51["shot"]["cock_stop_deg"])
 

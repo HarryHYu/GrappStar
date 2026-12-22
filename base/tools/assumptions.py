@@ -20,11 +20,15 @@ NAMES = {"1": "fit test", "2": "motor", "3": "winch by hand", "4": "launcher", "
 def hardware_table(P):
     from cad.parts import hardware as HW
     b, t = HW.by_stage(P), HW.totals(P)
+    left = HW.HAVE_INSERTS - t["inserts"] - HW.DART_INSERTS - HW.DART_COUPON_INSERTS
     out = ["| Stage | New screws M3 x 8 | New brass inserts |", "|---|---|---|"]
     out += [f"| {k} {NAMES[str(k)]} | {v['screws']} | {v['inserts']} |" for k, v in b.items()]
     out += [f"| **The whole base** | **{t['screws']}** | **{t['inserts']}** |", f"| The dart | 5 | {HW.DART_INSERTS} |", f"| The dart's own fit test | 0 | {HW.DART_COUPON_INSERTS} |",
             f"| You have | not counted yet | {HW.HAVE_INSERTS} |", "",
-            f"So {HW.HAVE_INSERTS - t['inserts'] - HW.DART_INSERTS - HW.DART_COUPON_INSERTS} inserts are left over. The base may never use more than {HW.HAVE_INSERTS_BASE}: the build stops with an error if it does."]
+            f"Two parts are printed twice, first in PLA to try, then in PPA-CF to stay: the motor's cover ({HW.TRY_INSERTS[2]} inserts) and the yoke ({HW.TRY_INSERTS[4]}). The table counts "
+            f"their inserts once: pull them out of the PLA part with the hot iron and use them again. With new ones the base needs {t['inserts_all_new']}. So {left} inserts are left over, or {left - sum(HW.TRY_INSERTS.values())} with new ones. "
+            f"The base may never use more than {HW.HAVE_INSERTS_BASE}: the build stops with an error if it does.", "",
+            f"If the old screws of the motor's cover are gone, three more M3 x 8 hold it: {t['screws'] + 3} screws."]
     return "\n".join(out)
 
 

@@ -446,15 +446,32 @@ SHOW_SPIG_END = 255.0     # show build: the d12 spigot runs on past the aim hous
 
 
 def main_shaft(g):
+    if g.get("d53"):
+        return main_shaft_d53(g)
     h0, h1 = g["hex_s"]
     e = g["spig_end"] if g.get("d51") else max(g["spig_end"], SHOW_SPIG_END)
     sh = prim.union([hexprism(g["hex_af"], h0, h1), cyl(g["spig_d"] / 2, h1 - 0.5, e)])
     if not g.get("d53"):
         sh = sh - cyl(4.8, h0 - 1, h0 + 5.0)                            # room for the wiper shaft thread end (to s 32)
     sh = sh - prim.box(g["spig_d"] / 2 - 1.0, 20, -20, 20, g["cap_s"][0] - 0.5, e + 1)      # flat for the cap screw
-    if g.get("d53"):         # flat along the spigot's print underside: the support never touches the running surface
-        sh = sh - prim.box(-20, 20, -20, -4.3, h1, e + 1)
     return sh
+
+
+D53_SHAFT = dict(hex_s=(28.6, 102.9), cone=(13.0, 7.0), spig_r=6.0, end=125.5)
+
+
+def main_shaft_d53(g):
+    """D53 main shaft (PPA-CF, printed STANDING on its hex end): hex 22 from the main gear's socket through the launch
+    sleeve's hex cup, then a 45 deg cone and a short d12 end that centres it in the sleeve. Nothing holds it endwise but
+    the socket's floor and the sleeve's cone (about 0.6 of float), so it just lifts out with the launcher."""
+    q = D53_SHAFT
+    h0, h1 = q["hex_s"]
+    af = g["hex_af"]
+    rc = af / math.sqrt(3)
+    h = rc - q["spig_r"]
+    b = prim.union([hexprism(af, h0, h1), hexprism(af, h1 - 0.01, h1 + h) ^ prim.cyl(rc, h, z=h1, r2=q["spig_r"]),
+                    cyl(q["spig_r"], h1 + h - 1.0, q["end"])])
+    return b - prim.chamfer_ring(rc, 6.0, 1.0, z=h0, top=False) - prim.chamfer_ring(q["spig_r"], 4.0, 1.0, z=q["end"] - 4.0)
 
 
 def reel_gear(g, c):
@@ -1097,8 +1114,9 @@ def parts(P):
         notes=f"Coupler: {tq:.0f} N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring")
         add("drum_shear_pin", shear_pin(g), "PLA", "drum_main", R=tf.Ry(180), color="sw", qty=6,
             infill=1.0, notes=f"Torque limiter shear pin d{g['shear_d']:g} (about {tq:.0f} N m), prints lying; print 6, 5 are spares")
-    add("drum_shaft", main_shaft(g), "PPA-CF", "drum_main", R=tf.Rx(90) @ tf.Ry(90), color="ppa",
-        infill=1.0, notes=("Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; "
+    add("drum_shaft", main_shaft(g), "PPA-CF", "drum_main", R=I if g.get("d53") else tf.Rx(90) @ tf.Ry(90), color="ppa",
+        infill=1.0, notes="Main shaft: a six sided bar (22 across) with a short round end that sits inside the launch sleeve; prints "
+        "standing on its thick end with a brim" if g.get("d53") else ("Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; "
                            "prints on a hex flat (support under the spigot)") if g.get("d51") else
         "Main shaft: hex 22 AF, d12 spigot through the launch sleeve and on to the hand crank (show build); prints on a hex flat (support under the spigot)")
     add("drum_reel_washer", reel_washer(g), "PPA-CF", "drum_main", color="ppa",

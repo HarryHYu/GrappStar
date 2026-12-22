@@ -55,6 +55,8 @@ def deck_holes(P):
     """Aim housing deck screws (world x, y), re-exported from launch_aim: cad-frame's _frame_others.deck_contacts
     reads module.deck_holes of the subsystem modules only (launch_aim is a helper module) and cuts an M3 heat-set
     insert in the deck under each point."""
+    if _d51(P):
+        return D54.deck_holes(P)
     return _aim("deck_holes", P)
 
 # ------------------------------------------------------------------------------------------------ layout numbers
@@ -139,6 +141,10 @@ def L(P):
     n["pad_y"] = (33.0, 41.0)
     n["pad_w"] = (69.0, 77.5)
     n["d51"] = _d51(P)
+    n["P"] = P
+    if n["d51"]:                                                # D54 (launch_d54.py): the pusher face IS the carriage's s = 0
+        n["pusher_t"] = 0.0
+        n["u_tail_home"] = n["u_c_home"]
     return n
 
 
@@ -923,7 +929,9 @@ def dart_solid(P=None):
     """KEDGE v34 folded, dart frame (nose x = 0, tail face x = 152, belly z = -21; pods out to |y| 40.5, z up to 21.3):
     every closed part mesh of kedge/out34 (launch_dart_v34_solid.npz, built by launch_dartmesh.py) plus the hull and
     nose as solids (R_OUT, NOSE_L, L, NOSE_R0 from launch_dart_v34.json)."""
-    ver = "v35" if _d51(P) else "v34"                      # D51: KEDGE v35 (kedge/out35, READY)
+    if _d51(P):
+        return D54.dart_solid(P)
+    ver = "v34"
     if ver in _DART:
         return _DART[ver]
     import json
@@ -941,6 +949,8 @@ def dart_solid(P=None):
 def dart_tie(P=None):
     """v34 simple tail tie in the RAIL frame (u, y, w) at HOME: the two tail holes and the knot (about 2 mm behind the
     tail face). Dart frame -> rail frame: u = u_tail_home + 152 - x, y = -y, w = w_dart - 0.4 + z (launch_dart place)."""
+    if _d51(P):
+        return D54.dart_tie(P)
     import json
     n = L(P)
     J = json.load(open(os.path.join(_HERE, "launch_dart_v34.json")))
@@ -1128,6 +1138,8 @@ SEAT_COLLAR_U = (-3.0, -1.2)     # pushrod collar (pressed); the lug step is at 
 
 
 def parts(P):
+    if _d51(P):
+        return D54.parts(P)
     n = L(P)
     out = []
     pcs = rail_pieces(P)
@@ -1339,6 +1351,8 @@ def n_clip_z(P):
 
 
 def joints(P):
+    if _d51(P):
+        return D54.joints(P)
     n = L(P)
     out = [
         Joint("launch_rail", None, "rev", (0.0, n["Y0"], n["axis_z"]), (0, -1, 0), limits=(5.5, 47.5)),
@@ -1610,7 +1624,7 @@ def _kin_d51(P, S):
            "launch_drive": drive_rel - pitch + _drive_phase(P)}
     du, dw, dr = dart_offsets(P, S, pitch, travel)
     out["launch_dart"], out["launch_dart_w"], out["launch_dart_rot"] = du, dw, dr
-    out.update(sw_lever_kin(P, travel))
+    out.update(D54.lever_kin(P, travel, du, dw, dr))
     sl = S.get("sleeve_deg", S.get("wiper_deg"))
     out["launch_sleeve"] = _f(S, "sleeve_deg", _f(S, "wiper_deg", 0.0)) if sl is not None else drive_rel
     return out
@@ -1801,6 +1815,8 @@ def dart_offsets(P, S, pitch, travel):
 
 def allowed(P):
     if _d51(P):
+        return D54.allowed(P)
+    if _d51(P):
         extra = [Allow("launch_sprag", "launch_sleeve", "sprag #1 inner race on the keyed sleeve"),
                  Allow("launch_sprag", "launch_drive_gear", "sprag #1 outer race on the drive gear rib", max_vol=2.0),
                  Allow("launch_backstop", "launch_gear_stub", "sprag #2 inner race on the stub rib (fixed)"),
@@ -1823,11 +1839,15 @@ def allowed(P):
 
 
 def clearances(P):
+    if _d51(P):
+        return D54.clearances(P)
     return [Clearance("launch_carriage", "launch_rail_*", 0.0, "carriage slides in the track"),
             Clearance("launch_big_gear", "launch_drive_gear", 0.0, "mesh")] + _aim("clearances_aim", P)
 
 
 def audit_states(P):
+    if _d51(P):
+        return D54.audit_states(P)
     n = L(P)
     S = []
     if _d51(P):
@@ -1872,6 +1892,8 @@ def checks(P, asm):
     """Carriage stop overshoot (the compressed flexure is not modelled as a moving part): at overshoot d the arms may
     touch the stop's rear bar only (contact), never the swept stack / frame / ledges (keepout), and the hard stop only
     at full travel."""
+    if _d51(P):
+        return D54.checks(P, asm)
     n = L(P)
     fails = []
     arms = [prim.place(carriage_yoke_solid(P), tf.T(n["u_c_home"], 0, 0))]
@@ -1893,6 +1915,8 @@ def grounded(P):
     """The aim housing stands on the deck; everything else must connect to it (or to other subsystems' grounded
     parts) through contacts: rail cheeks on the sleeve, sleeve in the housing bushing, conrod to the crank.
     D51: the end block (winch module) is the ground; the launcher has none of its own."""
+    if _d51(P):
+        return D54.grounded(P)
     return [] if _d51(P) else ["launch_aim_housing"]
 
 
@@ -2163,39 +2187,7 @@ def _line_path_d51(P, S):
     axis through the tail knot) through the yoke post hole to the pusher hole -> the dart tail (over the lip roller, in
     its groove at y 0, only when the dart is ahead of the carriage and below the axis: flight landing, tow, reel-in, the
     start of the approach)."""
-    import winch as SC
-    n = L(P)
-    v = kin(P, S)
-    pitch, travel = v["launch_rail"], v["launch_carriage"]
-    g = LN.geom(n)
-    W = _rail_to_world(P, pitch)
-    spans, eye_w = SC.line_head(P, S)
-    eye = tuple(tf.apply(tf.inv(W), np.array([eye_w]))[0])
-    pusher = (n["u_c_home"] - travel, g["y_line"], g["w_line"])
-    tail_seat = np.array(LN.tie(n)["knot"]) - np.array((travel, 0.0, 0.0))
-    du, dw = v.get("launch_dart", 0.0), v.get("launch_dart_w", 0.0)
-    tail = tail_seat + np.array((du, 0.0, dw))
-    tip = [pusher]
-    allowed_tip = {"launch_carriage", "launch_dart", "launch_line_p"}
-    ur, wr = MZ.U_R + n["u_c_home"] - travel, MZ.W_R
-    if tail[0] > ur + LN.R_PATH:
-        f = (ur - pusher[0]) / (tail[0] - pusher[0])
-        if pusher[2] + f * (tail[2] - pusher[2]) < wr + LN.R_PATH + 1.5:
-            a_d = min(90.0, _tangent_angle((ur, wr), LN.R_PATH, (tail[0], tail[2]), 1.0))
-            tip += [(ur + LN.R_PATH * math.cos(math.radians(a)), 0.0, wr + LN.R_PATH * math.sin(math.radians(a)))
-                    for a in np.linspace(90.0, a_d, 4)]
-            allowed_tip.add("launch_muzzle_roller")
-    tip.append(tuple(tail))
-    slack = float(S.get("slack_mm", 0.0) or 0.0)
-    if slack > 0.05:                   # D51j: the line a cock step leaves slack hangs between the drum and the yoke post
-        post = (n["u_c_home"] - travel + U_PEG_M - 8.0, g["y_line"], g["w_line"])      # the post's rear face (local u -12)
-        ew, pw = tf.apply(W, np.array([eye, post]))
-        spans += [(np.array(sag_points(ew, pw, slack)), {"winch_drum", "winch_line_pack"}),
-                  (tf.apply(W, np.array([post, pusher])), {"winch_drum"})]
-    else:
-        spans += [(tf.apply(W, np.array([eye, pusher])), {"winch_drum", "winch_line_pack"})]
-    spans += [(tf.apply(W, np.array(tip)), allowed_tip)]
-    return spans
+    return D54.line_path(P, S)
 
 
 def sag_points(p, q, slack, n=28):
@@ -2262,3 +2254,4 @@ def line_path(P, S=None):
 import launch_stop as ST                                        # noqa: E402  (imports launch: keep at the end)
 import launch_muzzle as MZ                                      # noqa: E402
 import launch_guard as GD                                       # noqa: E402
+import launch_d54 as D54                                        # noqa: E402  (the D51 build's launcher)

@@ -1,5 +1,6 @@
 """Primitive solids and 2D helpers on manifold3d. All lengths mm. Axis-aligned helpers build along +Z unless named."""
 import math
+import os
 
 import numpy as np
 import manifold3d as m3
@@ -168,6 +169,12 @@ def tidy(solid, tol=1e-3, vmin=0.05):
     s = from_trimesh(keep[0])
     for c in keep[1:]:
         s = s + from_trimesh(c)
+    v0 = solid.volume()
+    if abs(s.volume() - v0) > 1.0 + 1e-5 * v0:          # the mesh split tore a real pocket off at a touching edge: drop crumbs only
+        if os.environ.get("TIDY_LOG"):
+            print(f"tidy: kept the clean solid ({v0:.1f} mm3, split gave {s.volume():.1f})")
+        ds = [d for d in clean(solid, tol).decompose() if d.volume() > vmin]
+        s = union(ds) if ds else solid
     return s
 
 

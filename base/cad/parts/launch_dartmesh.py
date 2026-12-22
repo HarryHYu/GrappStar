@@ -71,9 +71,17 @@ def main():
                         f=mm.tri_verts.astype(np.uint32))
     P = J["P"]
     lo, hi = U.bounding_box()[:3], U.bounding_box()[3:]
+    vv = np.asarray(mm.vert_properties)[:, :3]
+    side = vv[(np.abs(vv[:, 1]) > P["R_OUT"] + 0.8) & (vv[:, 0] > 40) & (vv[:, 0] < P["L"] - 5)]
+    pod = dict(z0=round(float(side[:, 2].min()), 2), y1=round(float(np.abs(side[:, 1]).max()), 2)) if len(side) else None
+    if pod:                                     # the pods' lowest band that the seat switch feels, and where it starts
+        low = side[side[:, 2] < pod["z0"] + 0.5]
+        band = U ^ m3.Manifold.cube((30.0, 2.0, 60.0)).translate((58.0, 28.0, -30.0))
+        pod["z_lever"] = round(float(band.bounding_box()[2]), 2)
+        pod["x0"], pod["x1"] = round(float(low[:, 0].min()), 1), round(float(low[:, 0].max()), 1)
     info = dict(source=f"kedge/{os.path.basename(os.path.normpath(out))} parts.json + per-part npz, folded (every joint 0 deg)",
                 frame="nose tip x=0, x to the tail, y left, z up, hull axis y=z=0, belly z=-21, tail face x=L",
-                R_OUT=P["R_OUT"], NOSE_L=P["NOSE_L"], L=P["L"], NOSE_R0=P["NOSE_R0"], TIE=P.get("TIE"),
+                POD=pod, R_OUT=P["R_OUT"], NOSE_L=P["NOSE_L"], L=P["L"], NOSE_R0=P["NOSE_R0"], TIE=P.get("TIE"),
                 bbox_min=[round(float(x), 2) for x in lo], bbox_max=[round(float(x), 2) for x in hi],
                 components=len(ms), parts=names)
     json.dump(info, open(os.path.join(HERE, f"launch_dart_{ver}.json"), "w"), indent=1)

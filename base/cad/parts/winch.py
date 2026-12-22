@@ -48,7 +48,7 @@ M_G = 2.5                     # spur module of the reel drive (fat teeth)
 Z_BUS, Z_IDLER, Z_DRUM = 30, 76, 16
 RATIO = Z_BUS / Z_DRUM        # drum turns per wiper turn (1.875), same sense as the wiper (two meshes)
 GEAR_Y = (36.0, 48.0)         # idler and drum gear face 12 (the coupler's bus gear is y 40..48, face 8)
-BR_Y = (48.5, 53.5)           # drive bracket plate, 0.5 in front of the gears
+BR_Y = (48.5, 56.5)           # drive bracket plate, 0.5 in front of the gears
 U_D = -236.0                  # drum centre, rail u: the flanges stay behind the cocked yoke
 R0, WG = 20.0, 10.0           # core radius, groove width
 LINE_M, LINE_A = 12.0, 1.15   # line on the drum (m) and its packed area per mm (1 mm braid)
@@ -56,22 +56,23 @@ R_FULL = math.sqrt(R0 ** 2 + LINE_M * 1000.0 * LINE_A / (math.pi * WG))      # a
 R_MID = 0.5 * (R0 + R_FULL)   # the line axis is tangent at the mid pack radius
 FL_T = 2.5
 R_FL = R_FULL + 2.5           # flange radius
-HUB_RI = 12.25                # drum hub bore on the d24 journal
-HEX_AF = 28.0                 # drum hub hex under the dog ring (torque from the dog ring into the drum)
+HUB_RI = 13.0 + fits.RUN      # drum hub bore on the d26 journal
 DOG_N, DOG_H, DOG_DEG = 6, 5.0, 25.0     # 6 chunky dog teeth, 5 tall, 25 deg wide (35 deg gaps: 5 deg each side)
 DOG_R = (16.8, 21.8)
 TRAVEL, ENGAGE = 5.5, 4.5     # collar travel; dog overlap when in
 COLLAR_L, COLLAR_R = 18.0, 23.0
 LEAD, STARTS = 36.0, 2        # 2-start right-hand thread, lead 36 (pitch 18), 45 deg flanks
-R_MAJ, R_MIN = 12.0, 9.0      # thread d24 / d18
+R_MAJ, R_MIN = 13.0, 10.0     # thread d26 / d20
 CREST_W = 6.0                 # thread crest width (root width 12, root gap 6 at pitch 18)
 THREAD_CR, THREAD_CN = 0.4, 0.3   # collar thread: radial clearance at crest and root, normal flank clearance
 CLUTCH_DEG = TRAVEL / LEAD * 360.0 / RATIO   # wiper deg to screw the collar fully in or out (29.3)
 PLAY_DEG = 36.0               # lost motion in the launch sleeve hex ring (params cock_steps.play_deg)
-SHAFT_R = 9.0                 # d18 journals
-FAR_R = 12.0                  # d24 far journal
+SHAFT_R = 9.9                 # d19.8 journals
+FAR_R = 13.0                  # d26 far journal
+HEX_AF = 16.8                 # gear end: a hex, the same as on the launch sleeve (the hand crank fits both)
 SHOULDER_R = 17.0
-BUSH = 0.2                    # radial running clearance of the plain bushings
+BUSH = fits.RUN               # radial running clearance of the plain bushings (the fit table)
+CONE_W = 1.5                  # the drum's motor side flange is a 45 deg cone on a disc this thick
 
 
 def line_plane_y(P):
@@ -85,9 +86,9 @@ def Y_(P):
     yl = line_plane_y(P)
     y = dict(line=yl)
     y["groove"] = (yl - WG / 2, yl + WG / 2)
-    y["fl_near"] = (y["groove"][0] - FL_T, y["groove"][0])       # dog ring flange (groove face at fl_near[1])
+    y["cone_n"] = (y["groove"][0] - (R_FL - R0), y["groove"][0])  # motor side flange: a 45 deg cone, so the drum is one print
     y["fl_far"] = (y["groove"][1], y["groove"][1] + FL_T)
-    y["droot"] = y["fl_near"][0] - 2.5                          # dog disk -y face = the drum dogs' roots
+    y["droot"] = y["cone_n"][0] - CONE_W                        # dog disc -y face = the drum dogs' roots
     y["dtip"] = y["droot"] - DOG_H
     y["hub_far"] = y["fl_far"][1]                               # the hub ends flush with the far flange (prints on it)
     y["c_in"] = y["droot"] - (DOG_H - ENGAGE) - DOG_H            # collar dog roots when in (tips 0.5 short of the drum's)
@@ -143,7 +144,7 @@ def N(P):
     n["i"] = (float(I[0]), float(I[1]))
     n["Mi"] = tf.mul(tf.T(n["i"][0], 0.0, n["i"][1]), tf.Rx(-90))
     n["cd_bi"], n["cd_id"] = a, b
-    n["u_block"] = ln["u_track0"] - LN.D51_BLOCK[0]                       # rail-rear block rear face
+    n["u_block"] = -178.0                                                  # rail rear face (launch_d54.U_REAR)
     _N[key] = n
     return n
 
@@ -193,27 +194,33 @@ DRUM_DOG_PHASE = 360.0 / DOG_N / 2       # drum dogs sit between the collar dogs
 
 # ------------------------------------------------------------------------------------------------ parts (drum frame)
 def shaft_solid(P):
-    """Drum shaft (PPA-CF, 100 percent, printed STANDING on its far journal end: the 45 deg screw and the 45 deg cone
-    under the thrust shoulder print without support): D end for the gear, d18 journals in the gear cheek and the mid
-    cheek, the 2-start screw under the collar, d24 journal under the drum, the d34 thrust shoulder, the d24 far journal."""
+    """Drum shaft (PPA-CF, 100 percent, printed STANDING on its far end: the 45 deg screw and the 45 deg cone under the
+    shoulder print without support): a hex end for the gear (and the hand crank), d19.8 journals in the gear cheek and the
+    mid cheek, the 2-start screw under the collar, d26 journal under the drum, the d34 shoulder, the d26 far journal."""
+    import launch as LA
     y = N(P)["y"]
-    g0 = GEAR_Y[0] - 0.5
-    s = [cyl(SHAFT_R, y["thread"][0] - g0 + 0.01, z=g0),
+    e = GEAR_HUB_Y0 - 0.5
+    s = [LA._hex_prism(HEX_AF, e, GEAR_Y[1] + 0.51),
+         cyl(SHAFT_R, y["thread"][0] - GEAR_Y[1] - 0.5 + 0.01, z=GEAR_Y[1] + 0.5),
          thread_solid(*y["thread"]),
          cyl(R_MAJ - 0.05, y["shoulder"][0] - y["thread"][1] + 0.02, z=y["thread"][1] - 0.01),
          cyl(SHOULDER_R, y["shoulder"][1] - y["shoulder"][0], z=y["shoulder"][0]),
          cyl(SHOULDER_R, y["cone"][1] - y["cone"][0], z=y["cone"][0], r2=FAR_R),
          cyl(FAR_R, y["shaft_end"] - y["cone"][1] + 0.01, z=y["cone"][1] - 0.01)]
-    sh = prim.union(s)
-    sh = sh - box(SHAFT_R - 1.0, SHAFT_R + 1.0, -12, 12, g0 - 1.0, GEAR_Y[1] + 0.5)     # D flat for the gear
-    return sh
+    sh = prim.union(s) - prim.chamfer_ring(HEX_AF / 2 + 1.0, 10.0, 1.2, z=e, top=False)
+    return prim.tidy(sh - prim.cylX(0.95, -30, 30, y=0.0, z=GEAR_PIN_Y))
+
+
+GEAR_HUB_Y0 = 27.0            # the drum gear's hub reaches here (motor side); a bit of 1.75 filament goes through it
+GEAR_PIN_Y = 31.0
 
 
 def gear_solid(P):
     from cad.lib import gears
-    g = gears.spur_gear(M_G, Z_DRUM, GEAR_Y[1] - GEAR_Y[0]).translate((0, 0, GEAR_Y[0]))
-    g = g - cyl(SHAFT_R + 0.1, 20, z=GEAR_Y[0] - 1)
-    return g + box(SHAFT_R - 0.9, SHAFT_R + 0.5, -5.0, 5.0, GEAR_Y[0], GEAR_Y[1])       # the D onto the shaft flat
+    import launch as LA
+    g = gears.spur_gear(M_G, Z_DRUM, GEAR_Y[1] - GEAR_Y[0]).translate((0, 0, GEAR_Y[0])) + cyl(15.0, GEAR_Y[0] - GEAR_HUB_Y0 + 0.01, z=GEAR_HUB_Y0)
+    g = g - LA._hex_prism(HEX_AF + 2 * fits.SLIDE, 0.0, 60.0) - prim.cylX(0.95, -30, 30, y=0.0, z=GEAR_PIN_Y)
+    return prim.tidy(g)
 
 
 def collar_solid(P):
@@ -228,33 +235,22 @@ def collar_solid(P):
 
 
 def drum_solid(P):
-    """Drum (PPA-CF, printed on its far flange: everything above it is smaller): far flange r 31.5, core r 20 (the hub
-    wall, light), the hex under the dog ring, d24.5 bore on the shaft journal, the line anchor hole."""
+    """Drum in one print (PPA-CF, standing on its far flange): far flange r 31.5, core r 20, the motor side flange as a 45 deg
+    cone (no support) on a thin disc, 6 dog teeth on top; d26.5 bore on the shaft's journal, the line's anchor hole."""
     y = N(P)["y"]
-    parts = [cyl(R0, WG + 0.01, z=y["groove"][0]),
-             cyl(R_FL, FL_T, z=y["fl_far"][0]),
-             _hex(HEX_AF, y["droot"], y["groove"][0] + 0.01)]
-    d = prim.union(parts) - cyl(HUB_RI, y["hub_far"] - y["droot"] + 10, z=y["droot"] - 5)
-    d = d - cylX(1.0, R0 - 4.0, R0 + 1.0, y=0.0, z=y["line"])                    # line anchor hole (a stopper knot inside)
-    d = d - box(R0 - 7.0, R0 - 3.0, -3.0, 3.0, y["line"] - 3.0, y["line"] + 3.0)  # knot pocket
-    return d
-
-
-def _hex(af, z0, z1):
-    r = af / math.sqrt(3.0)
-    pts = [(r * math.cos(math.radians(30 + 60 * k)), r * math.sin(math.radians(30 + 60 * k))) for k in range(6)]
-    return prim.extrude(prim.poly_cs(pts), z1 - z0, z=z0)
-
-
-def dog_ring_solid(P):
-    """Dog ring (PPA-CF, printed on its groove face): the near flange r 31.5 and the dog disk with 6 dog teeth 5 tall,
-    a hex bore on the drum's hub hex (the torque), pressed on and glued with CA; the collar's thrust pushes it home."""
-    y = N(P)["y"]
-    zr = y["droot"]
-    r = prim.union([cyl(R_FL, FL_T, z=y["fl_near"][0]),
-                    cyl(DOG_R[1] + 1.2, y["fl_near"][0] - zr + 0.01, z=zr),
-                    _dogs(zr + 0.01, y["dtip"], DRUM_DOG_PHASE)])
-    return r - _hex(HEX_AF + 0.3, zr - 6.0, y["fl_near"][1] + 1.0)
+    c0, c1 = y["cone_n"]
+    d = prim.union([cyl(R0, WG + 0.02, z=y["groove"][0] - 0.01), cyl(R_FL, FL_T, z=y["fl_far"][0]),
+                    cyl(R_FL, c1 - c0, z=c0, r2=R0), cyl(R_FL, CONE_W + 0.01, z=y["droot"]),
+                    _dogs(y["droot"] + 0.01, y["dtip"], DRUM_DOG_PHASE)])
+    d = d - cyl(HUB_RI, y["hub_far"] - y["dtip"] + 10, z=y["dtip"] - 5)
+    # light: a ring shaped pocket behind the cone, open on the dog side (up in print); the wall under the cone stays 2 mm
+    ri, zr = DOG_R[1] + 1.4, y["droot"]
+    ro = R_FL - 1.8
+    zb = c0 + (R_FL - 2.9 - ri)
+    d = d - prim.revolve_pts([(ri, zr - 1.0), (ro, zr - 1.0), (ro, c0 - 1.1), (ri, zb)])
+    d = d - cylX(1.0, HUB_RI - 1.0, R0 + 1.0, y=0.0, z=y["groove"][0] + 2.0)      # the line goes in here ...
+    d = d - prim.cylX(2.2, HUB_RI - 1.0, HUB_RI + 3.2, y=0.0, z=y["groove"][0] + 2.0)   # ... its stopper knot sits in this pocket
+    return prim.tidy(d)
 
 
 def pack_solid(P, r_pack=None):
@@ -264,8 +260,8 @@ def pack_solid(P, r_pack=None):
 
 
 def idler_solid(P):
-    """Idler 76T m2.5 face 12 (PPA-CF): full-face rim and hub, a 6 mm spoked web (light), d16.4 bore on the PPA-CF
-    axle pin; prints web down."""
+    """Idler 76T m2.5 face 12 (PPA-CF): full-face rim and hub, a 6 mm spoked web (light), bore on the drive
+    bracket's d20 post; prints web down."""
     from cad.lib import gears
     from shapely.geometry import Point, Polygon
     g = gears.spur_gear(M_G, Z_IDLER, GEAR_Y[1] - GEAR_Y[0])
@@ -279,21 +275,21 @@ def idler_solid(P):
         win.append(prim.extrude(prim.shapely_cs(ring.intersection(sector).buffer(-3.0, 16)), 20, z=-2))
     face = GEAR_Y[1] - GEAR_Y[0]
     web = prim.tube(rr + 0.5, 20.5, face - IDLER_WEB + 0.01, z=IDLER_WEB)     # leaves the web z 0..6 (y 36..42)
-    g = g - prim.union(win) - web - cyl(8.2, 20, z=-2)
+    g = g - prim.union(win) - web - cyl(POST_R + fits.RUN, 20, z=-2)
     return g.translate((0, 0, GEAR_Y[0]))
 
 
 IDLER_WEB = 6.0               # idler web thickness at the motor side (rim and hub keep the full face)
 
 
-AXLE_Y = (GEAR_Y[0] - 3.5, BR_Y[1] + 6.0)
+POST_R = 10.0                 # the drive bracket's post the idler turns on
+POST_Y = GEAR_Y[0] - 0.4      # its end: 0.4 past the idler's face
 
 
-def idler_axle_solid(P):
-    """Idler axle pin (PPA-CF, 100 percent, printed lying on a 0.6 flat): d16, head d24 behind the idler, pressed into
-    the bracket plate and its boss (a drop of CA)."""
-    a = cyl(8.0, AXLE_Y[1] - (GEAR_Y[0] - 0.5), z=GEAR_Y[0] - 0.5) + cyl(12.0, 3.0, z=AXLE_Y[0])
-    return a - box(-20, 20, -20, -7.4, AXLE_Y[0] - 1, AXLE_Y[1] + 1)          # one flat along pin and head (the bed)
+def idler_cap_solid(P):
+    """Cap on the end of the bracket's post: keeps the idler on (1 x M3 x 8 into the post's insert). Prints flat."""
+    c = cyl(14.0, 3.5, z=POST_Y - 3.5)
+    return c - cyl(1.7, 10.0, z=POST_Y - 6.0) - cyl(3.1, 1.5, z=POST_Y - 3.5 - 0.01)
 
 
 def bushing_solid(P):
@@ -301,7 +297,7 @@ def bushing_solid(P):
     shaft goes in), ID 24.4 on the far journal, flange with 2 x M3 x 8 into the cheek."""
     y = N(P)["y"]
     f0, f1 = y["far"]
-    b = cyl(17.4, f1 - f0, z=f0) + cyl(23.0, 2.0, z=f1)
+    b = cyl(17.5 - fits.SLIDE, f1 - f0, z=f0) + cyl(24.0, 3.0, z=f1)
     b = b - cyl(FAR_R + BUSH, 20.0, z=f0 - 1.0)
     for a in BUSH_SCREW_DEG:
         b = b - cyl(1.7, 4.0, x=20.2 * math.cos(math.radians(a)), y=20.2 * math.sin(math.radians(a)), z=f1 - 1.0)
@@ -312,13 +308,13 @@ BUSH_SCREW_DEG = (0.0, 180.0)
 
 
 # ------------------------------------------------------------------------------------------------ frame on the rail block
-def _rail_poly(pts_uw, y0, y1, W):
+def _rail_poly(pts_uw, y0, y1, W=None):
     """Extrude a (u, w) polygon across rail y0..y1 and place it in the world (rail frame -> world)."""
     from shapely.geometry import Polygon
     pg = Polygon(pts_uw) if not hasattr(pts_uw, "exterior") else pts_uw
     s = prim.extrude(prim.shapely_cs(pg), y1 - y0, z=0.0)                    # (x=u, y=w, z=y)
     M = np.array([[1, 0, 0, 0], [0, 0, 1, y0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
-    return prim.place(s, tf.mul(W, M))
+    return prim.place(s, M if W is None else tf.mul(W, M))
 
 
 def _rail_axis(n, d):
@@ -332,139 +328,160 @@ def _rail_axis(n, d):
     return M
 
 
-BAR_W = (-50.0, -40.0)        # finger bar under the drum, rail w relative to the drum axis
-BAR_U = 8.0                   # half width (rail u)
-FINGER_SCREWS = (104.0, 138.0)    # world y of the 2 x M3 x 10 from under the bar into the finger base
+# The frame is modelled in the RAIL frame (u, y, w); its front face u -178 bolts to the rail's rear end (and is the print bed).
+FR_W0, FR_FLOOR = 19.0, 24.0  # underside (it stands on a table like that) and top of the floor
+FR_FRONT = 8.0                # front wall thickness
+FR_YP = 44.5                  # the front wall reaches this far to the left (+y)
+CH_T = 7.0                    # cheeks
+FIN_FOOT = 31.0               # w of the rubbing fingers' screws
+FIN_B = 8.0                   # finger width
+FIN_T = 2.0                   # its bending part
+FIN_PRESS = 3.0               # how far the free finger would reach into the drum's rim
+FIN_MORE = 2.0                # and that much more into the collar
 
 
-def frame_profile(P):
-    from shapely.geometry import Point, Polygon
-    n = N(P)
-    ub, wd = n["u_block"], n["w_d"]
-    plate = Polygon([(ub - 5.0, 24.0), (ub, 24.0), (ub, 58.0), (ub - 5.0, 58.0)])
-    boss = Point(U_D, wd).buffer(15.0, 64)
-    bar = Polygon([(U_D - BAR_U, wd + BAR_W[0]), (U_D + BAR_U, wd + BAR_W[0]), (U_D + BAR_U, wd + BAR_W[1]),
-                   (U_D - BAR_U, wd + BAR_W[1])])
-    return plate.union(boss).union(bar).convex_hull
+def _cheeks(P):
+    y, Y0 = N(P)["y"], N(P)["Y0"]
+    return dict(gear=(y["gear_cheek"][0] - Y0, y["gear_cheek"][0] - Y0 + CH_T), mid=(y["mid"][1] - Y0 - CH_T, y["mid"][1] - Y0),
+                far=(y["far"][0] - Y0, y["far"][1] - Y0))
 
 
 def frame_solid(P):
-    """Drum frame (PLA, one print, on its rear plate face): the rear plate on the rail-rear block (4 x M3 x 20 from the
-    block's front face, the D51 holes), the gear cheek (shaft bushing beside the gear), the mid cheek (shaft bushing and
-    the collar's out-stop face), the far cheek (the bushing ring's d35 seat) and the finger bar between the mid and far
-    cheeks. World solid."""
-    import launch_line as LN
+    """Drum frame (PLA, one print standing on its front face), rail frame: a front wall that bolts to the rail's rear end,
+    a floor and three cheeks. It also stands on a table on its floor (test stage 3)."""
+    from shapely.geometry import Point, Polygon
+    from cad.lib import fasteners as FF
+    import launch_d54 as D54
     n = N(P)
-    y = n["y"]
-    W, Y0 = n["W"], n["Y0"]
-    ub, wd = n["u_block"], n["w_d"]
-    rp = [(ub - 5.0, 24.0), (ub, 24.0), (ub, 58.0), (ub - 5.0, 58.0)]
-    prof = frame_profile(P)
-    s = [_rail_poly(rp, y["gear_cheek"][0] - Y0, LN.D51_BLOCK[1], W)]
-    for k in ("gear_cheek", "mid", "far"):
-        s.append(_rail_poly(prof, y[k][0] - Y0, y[k][1] - Y0, W))
-    bar = [(U_D - BAR_U, wd + BAR_W[0]), (U_D + BAR_U, wd + BAR_W[0]), (U_D + BAR_U, wd + BAR_W[1]), (U_D - BAR_U, wd + BAR_W[1])]
-    s.append(_rail_poly(bar, y["mid"][1] - Y0 - 1.0, y["far"][0] - Y0 + 1.0, W))
+    y, Y0 = n["y"], n["Y0"]
+    wd, uf = n["w_d"], n["u_block"]
+    ch = _cheeks(P)
+    u1 = U_D - 16.0
+    y0, y1 = ch["gear"][0], ch["far"][1]
+    s = [box(uf - FR_FRONT, uf, y0, FR_YP, FR_W0, 30.0), box(uf - FR_FRONT, uf, -45.0, FR_YP, FR_W0, 37.5),
+         box(uf - FR_FRONT, uf, -28.0, 28.0, FR_W0, 52.4), box(u1, uf, y0, y1, FR_W0, FR_FLOOR)]
+    prof = Polygon([(uf, FR_W0), (uf, 30.0), (uf - 13.0, 40.5), (U_D + 12.0, wd + 13.5), (U_D, wd + 16.0), (U_D - 13.0, wd + 11.0), (u1, wd), (u1, FR_W0)])
+    prof = prof.union(Point(U_D, wd).buffer(17.0, 64)).intersection(Polygon([(uf, 0), (uf, 200), (u1, 200), (u1, 0)]))
+    big = prof.union(Point(U_D, wd).buffer(26.0, 64)).intersection(Polygon([(uf, 0), (uf, 200), (u1 - 8.0, 200), (u1 - 8.0, 0)]))
+    s += [_rail_poly(prof, *ch["gear"]), _rail_poly(prof, *ch["mid"]), _rail_poly(big, *ch["far"])]
     f = prim.union(s)
-    Md = n["Md"]
-    f = f - prim.place(cyl(SHAFT_R + BUSH, y["mid"][1] - y["gear_cheek"][0] + 2.0, z=y["gear_cheek"][0] - 1.0), Md)
-    f = f - prim.place(cyl(17.5, y["far"][1] - y["far"][0] + 2.0, z=y["far"][0] - 1.0), Md)
-    # the drum, collar and dog ring sweep: nothing of the frame inside r 33 between the cheeks
-    f = f - prim.place(cyl(R_FL + 1.5, y["far"][0] - y["mid"][1] - 0.02, z=y["mid"][1] + 0.01), Md)
-    for a in BUSH_SCREW_DEG:                                   # bushing ring screws, tapped
-        p = (20.2 * math.cos(math.radians(a)), 20.2 * math.sin(math.radians(a)))
-        f = f - prim.place(cyl(1.25, 9.0, x=p[0], y=p[1], z=y["far"][1] - 8.0), Md)
-    for (yy, ww) in LN.D51_SCREWS:                             # 4 x M3 x 20 from the block front, tapped d2.5
-        p = tf.apply(W, np.array([[ub - 2.5, yy, ww]]))[0]
-        f = f - prim.place(cyl(1.25, 12.0, z=-6.0), tf.mul(tf.T(*p), _rail_axis(n, "u")))
-    for yy in FINGER_SCREWS:                                   # finger screws from below: clearance and counterbore
-        p = tf.apply(W, np.array([[U_D, yy - Y0, wd + BAR_W[0]]]))[0]
-        M = tf.mul(tf.T(*p), _rail_axis(n, "w"))
-        f = f - prim.place(cyl(1.7, 12.0, z=-1.0), M) - prim.place(cyl(3.1, 3.4, z=-1.0), M)
-    return f
+    Md = tf.mul(tf.T(U_D, -Y0, wd), tf.Rx(-90))                            # drum frame -> rail frame (turned to rail axes)
+    c = [prim.place(cyl(SHAFT_R + BUSH, 200.0, z=y["gear_cheek"][0] - 5.0) ^ cyl(40.0, y["mid"][1] + 1.0 - y["gear_cheek"][0] + 5.0, z=y["gear_cheek"][0] - 5.0), Md),
+         prim.place(cyl(17.5, 30.0, z=y["far"][0] - 1.0), Md)]
+    for r, (ya, yb) in ((SHAFT_R + BUSH, ch["gear"]), (SHAFT_R + BUSH, ch["mid"]), (17.5, ch["far"])):      # 45 deg roofs over the bores (print's top is -u)
+        h, q = r + 0.8, r / math.sqrt(2.0)
+        t = r * math.sqrt(2.0) - h
+        c.append(_rail_poly([(U_D, wd), (U_D - q, wd - q), (U_D - h, wd - t), (U_D - h, wd + t), (U_D - q, wd + q)], ya - 1.0, yb + 1.0))
+    # a window in the floor under the drum and in the cheeks (45 deg pointed towards the print's top, -u)
+    yy = (y["dtip"] - Y0 - 2.0, y["fl_far"][1] - Y0 + 2.0)
+    ym, h = 0.5 * (yy[0] + yy[1]), 0.5 * (yy[1] - yy[0])
+    c.append(_ext_w([(uf - 20.0, yy[0]), (u1 + 22.0, yy[0]), (u1 + 22.0 - h, ym), (u1 + 22.0, yy[1]), (uf - 20.0, yy[1])], FR_W0 - 1, FR_FLOOR + 1))
+    for (yy_, ww) in D54.WINCH_SCREWS:
+        c.append(prim.place(FF.m3_counterbore(FR_FRONT + 1.0, head_depth=FR_FRONT - 3.0), tf.mul(tf.T(uf - FR_FRONT, yy_, ww), tf.Ry(-90))))
+    for (yy_, ww) in D54.WINCH_KEYS:
+        c.append(D54.key_pocket(uf, yy_, ww, -1))
+    f = prim.diff(f, c)
+    for nm, yc, back in fingers(P):
+        if back > 0:                                                       # pad under the collar's finger
+            f = f + box(uf - FR_FRONT - back, uf - FR_FRONT + 0.1, yc - 7.0, yc + 7.0, FR_FLOOR - 0.1, 38.0)
+    # guide rib: the free drum cannot wander towards the collar's teeth (0.5 off the drum's face, near its rim)
+    yg = y["droot"] - Y0 - 0.5
+    f = f + _rail_poly([(uf - FR_FRONT + 0.1, FR_FLOOR - 0.1), (uf - FR_FRONT + 0.1, 49.0), (U_D + 26.5, 46.0), (U_D + 26.5, 38.0), (uf - FR_FRONT - 6.0, FR_FLOOR - 0.1)], yg - 6.0, yg)
+    k = [prim.place(FF.m3_insert(depth=7.0), tf.mul(tf.T(uf - FR_FRONT - back, yc, FIN_FOOT), tf.Ry(-90))) for nm, yc, back in fingers(P)]
+    for a in BUSH_SCREW_DEG:                                               # far bushing's screws
+        q = tf.apply(Md, np.array([[20.2 * math.cos(math.radians(a)), 20.2 * math.sin(math.radians(a)), y["far"][1]]]))[0]
+        k.append(prim.place(FF.m3_insert(depth=6.5, horizontal=True), tf.mul(tf.T(*q), tf.Rx(-90))))
+    return prim.tidy(prim.diff(f, k))
 
 
-FIN_T = 0.8                   # finger leaf thickness (PPA-CF): k about 4 to 5 N/mm
+def _ext_w(poly, w0, w1):
+    from shapely.geometry import Polygon
+    return prim.extrude(prim.shapely_cs(Polygon(poly)), w1 - w0, z=w0)
 
 
-def finger_profile(P):
-    """The finger's side profile in (world y, rail w relative to the drum axis): the base on the bar, the COLLAR leaf (a
-    cantilever strip 12.8 long, its riser beside the dog ring, its pad under the collar land common to both collar
-    positions) and the DRAG PAD leaf (strip 11.8 long from a riser under the dog ring flange, pad under the far flange
-    rim). Drawn installed with 0.1 mm of preload; the leaves (k about 4 and 5 N/mm) take 0.2 / 0.3 mm more when their
-    screws are tight: about 0.8 N on the collar, 1.5 N on the rim (base/physics/d51.py strength.finger)."""
-    from shapely.geometry import box as sbox
-    from shapely.ops import unary_union
-    y = N(P)["y"]
-    b0 = BAR_W[1]
-    land = (y["c_in"] - COLLAR_L + 3.0, y["c_out"] - 3.0)         # collar land common to in and out
-    yc = 0.5 * (land[0] + land[1])
-    top_c = -COLLAR_R + 0.1
-    strip_c = top_c - 3.2 - FIN_T
-    base = sbox(y["mid"][1] + 0.8, b0, y["fl_far"][1] + 2.0, b0 + 5.0)
-    riser_c = sbox(y["dtip"] + 0.5, b0 + 4.99, y["dtip"] + 3.5, strip_c + FIN_T)
-    leaf_c = sbox(yc - 4.0, strip_c, y["dtip"] + 3.5, strip_c + FIN_T)
-    pad_c = sbox(yc - 3.0, strip_c + FIN_T - 0.01, yc + 3.0, top_c)
-    top_d = -R_FL + 0.1
-    strip_d = top_d - 1.2 - FIN_T
-    yf = 0.5 * (y["fl_far"][0] + y["fl_far"][1])
-    riser_d = sbox(y["fl_near"][0] + 0.5, b0 + 4.99, y["fl_near"][1] - 0.5, strip_d + FIN_T)
-    leaf_d = sbox(y["fl_near"][0] + 0.5, strip_d, yf + 1.0, strip_d + FIN_T)
-    pad_d = sbox(yf - 0.9, strip_d + FIN_T - 0.01, yf + 0.9, top_d)
-    return unary_union([base, riser_c, leaf_c, pad_c, riser_d, leaf_d, pad_d])
+def fingers(P):
+    """The two rubbing fingers (the same print twice): (name, middle y in the rail frame, extra pad behind its foot)."""
+    y, Y0 = N(P)["y"], N(P)["Y0"]
+    land = 0.5 * (y["c_in"] - COLLAR_L + y["c_out"])                       # the collar's band that is there in both positions
+    return [("collar", land - Y0, R_FL - COLLAR_R + FIN_MORE), ("drum", 0.5 * (y["fl_far"][0] + y["fl_far"][1]) - Y0, 0.0)]
 
 
 def finger_solid(P):
-    """Finger and drag pad (PPA-CF, one print lying on its side: the leaves are 0.8 walls in the layer plane): base on
-    the frame bar (2 x M3 x 10 from below, tapped), the COLLAR leaf (its pad makes the collar lag the shaft, so the screw
-    moves it: BACKWARD in, FORWARD out; about 0.8 N) and the DRAG PAD leaf on the far flange rim (holds the free drum,
-    stops its overrun after landing; about 1.5 N). World solid."""
+    """Rubbing finger (TPU, lying on its side), local (d, y, w): d from its foot's back face towards the drum axis, y across,
+    w up as in the rail frame. A stiff foot and riser, a 3 mm bending strip, a rounded rubbing pad at the axis' height."""
     n = N(P)
-    W, Y0, wd = n["W"], n["Y0"], n["w_d"]
-    pr = finger_profile(P)
-    # profile (y, w_rel) -> extrude along u (U_D - 4 .. U_D + 4): build in a local (y, w) plane and map to the rail frame
-    s = prim.extrude(prim.shapely_cs(pr), 8.0, z=0.0)                       # local x = y, local y = w_rel, local z = u
-    M = np.array([[0, 0, 1, U_D - 4.0], [1, 0, 0, -Y0], [0, 1, 0, wd], [0, 0, 0, 1]], float)
-    f = prim.place(s, tf.mul(W, M))
-    for yy in FINGER_SCREWS:
-        p = tf.apply(W, np.array([[U_D, yy - Y0, wd + BAR_W[1]]]))[0]
-        f = f - prim.place(cyl(1.25, 6.0, z=-1.0), tf.mul(tf.T(*p), _rail_axis(n, "w")))
-    return f
+    reach = -(U_D - (n["u_block"] - FR_FRONT)) - R_FL                      # foot face to the drum's rim
+    from shapely.geometry import Point, box as sbox
+    from shapely.ops import unary_union
+    d1 = reach + FIN_PRESS
+    w_s = 41.0
+    pr = unary_union([sbox(0, FR_FLOOR + 0.6, 4.0, w_s), sbox(0, 35.2, d1 - 1.2, w_s), sbox(d1 - 1.2 - FIN_T, 35.2, d1 - 1.2, n["w_d"] + 3.0),
+                      Point(d1 - 2.7, n["w_d"]).buffer(2.7, 32)]).buffer(1.0, 16).buffer(-2.0, 16).buffer(1.0, 16)
+    f = _rail_poly(pr, -FIN_B / 2, FIN_B / 2)
+    return prim.tidy(f - prim.cylX(1.7, -1.0, 10.0, y=0.0, z=FIN_FOOT) - prim.cylX(3.2, 4.0, 60.0, y=0.0, z=FIN_FOOT))
+
+
+def finger_place(P, yc, back):
+    n = N(P)
+    M = tf.mul(tf.T(n["u_block"] - FR_FRONT - back, yc, 0.0), np.diag([-1.0, -1.0, 1.0, 1.0]))
+    return tf.mul(n["W"], M)
 
 
 # ------------------------------------------------------------------------------------------------ drive bracket (deck)
-BR_X = (-160.0, 54.46)        # foot from behind the idler to the SW_INDEX leg (the Jetson tray sits between, under it)
-BR_FOOT_X = (-160.0, -47.0)   # deck foot (y 41.5..55), clear of the bay (y 60) and of the Jetson tray (x -45.2)
+BR_FOOT_X = (-160.0, -47.0)   # deck foot, clear of the bay (y 60) and of the Jetson tray (x -45.2)
+BR_FOOT_Y0 = 38.0             # the foot reaches back to here (the motor plate's foot ends at y 37)
+BR_EAR = (-160.0, -116.5, 20.0)   # and to y 20 beside the motor plate's foot (x0, x1, y0)
+BR_FOOT_T = 8.0
+IDX_FREE = 26.7               # the SW_INDEX lever's nub (free) stands this far from the main axis: 0.7 off the cam's valleys, 1.8 pressed on its bumps
+IDX_Y = 23.7                  # front face of the tower the lever is screwed to
+
+
+def idx_place(P):
+    """SW_INDEX lever (the same print as the launcher's two) -> world: it stands upright in front of the cam (+x side), its
+    nub at the height of the main axis, its root screw 45 mm below."""
+    import launch_d54 as D54
+    M = np.eye(4)
+    M[:3, 0], M[:3, 1], M[:3, 2] = (0, 0, 1), (0, 1, 0), (-1, 0, 0)
+    M[:3, 3] = (IDX_FREE + D54.SW_H, IDX_Y - D54.SW_B - 0.2, -D54.SW_X)
+    return M
+
+
+def idx_deg(P, wiper):
+    """Lever angle (deg about its root, the sign of the joint) at a main shaft angle: how far the cam's bump pushes the nub."""
+    import drum as DR
+    import launch_d54 as D54
+    g = DR.G(P)
+    r = max(DR.idx_centre_r(g, a - wiper) for a in (-1.5, 0.0, 1.5)) - g["nub_r"] - 0.3
+    return -math.degrees(max(0.0, r - IDX_FREE) / D54.SW_X)
 
 
 def bracket_geom(P):
-    import drum as DR
-    from shapely.geometry import Point, Polygon
+    from shapely.geometry import Point, Polygon, LineString
     from shapely.ops import unary_union
+    import launch_d54 as D54
     n = N(P)
-    g = DR.G(P)
     dz = n["deck_z"]
     xi, zi = n["i"]
-    idx = [(float(x), -float(yy)) for (x, yy) in DR.idx_block_holes(g)]
-    ix = idx[0][0]
     f0, f1 = BR_FOOT_X
-    shapes = [Polygon([(f0, dz), (f1, dz), (f1, dz + 28.0), (f0, dz + 28.0)]),
-              Polygon([(f0 + 10.0, dz + 27.0), (f1 - 5.0, dz + 27.0), (xi + 10.0, zi), (xi - 10.0, zi)]),
-              Point(xi, zi).buffer(15.0, 64),
-              Polygon([(xi, zi - 12.0), (ix + 5.0, idx[1][1] - 6.0), (ix + 5.0, idx[0][1] + 6.0), (xi, zi + 12.0)])]
-    shapes += [Point(x, z).buffer(7.5, 48) for (x, z) in idx]
-    plate = unary_union(shapes).difference(Point(0.0, 0.0).buffer(24.0, 128)).buffer(0.4, 16).buffer(-0.4, 16)
-    return dict(plate=plate, idx=idx, ix=ix)
+    xr = IDX_FREE + D54.SW_H
+    tower = Polygon([(xr - 8.0, -54.0), (xr + 13.4, -54.0), (xr + 13.4, -1.5), (xr + 2.4, -1.5), (xr + 2.4, -20.0), (xr - 8.0, -33.0)])
+    leg = Polygon([(f0, dz), (f1, dz), (f1, dz + 26.0), (xi + 14.0, zi + 4.0), (xi - 14.0, zi + 4.0), (f0, dz + 26.0)])
+    arm = Polygon([(xi + 4.0, zi + 14.0), (xi - 4.0, zi - 14.0), (f1 - 2.0, dz + 30.0), (xr - 6.0, -54.0), (xr + 13.4, -54.0), (xr + 13.4, -34.0), (xr - 8.0, -30.0)])
+    plate = unary_union([leg, arm, tower, Point(xi, zi).buffer(19.0, 64)]).difference(Point(0.0, 0.0).buffer(24.0, 128))
+    plate = plate.buffer(3.0, 16).buffer(-6.0, 16).buffer(3.0, 16)
+    # windows, one strut between them
+    keep = unary_union([Point(xi, zi).buffer(19.0, 64), tower.buffer(3.0), Polygon([(f0 - 5, dz), (f1 + 5, dz), (f1 + 5, dz + 24.0), (f0 - 5, dz + 24.0)]),
+                        LineString([(xi, zi), (f1 - 12.0, dz + 20.0)]).buffer(6.0)])
+    win = plate.buffer(-11.0, 16).difference(keep).buffer(-4.0, 16).buffer(4.0, 16)
+    return dict(plate=plate.union(tower), win=win, tower=tower)
 
 
 def bracket_solid(P):
-    """Drive bracket (PLA, world): plate y 48.5..53.5 in front of the gears with the idler axle bore and boss, the two
-    SW_INDEX block bosses behind the plate (2 x M3 x 20 from the front, tapped into the block), an arm over the Jetson,
-    a deck foot in front of the bay (4 x M3 x 10 into deck inserts)."""
-    import drum as DR
-    from cad.lib import fasteners
+    """Drive bracket (PLA, one print lying on its front face, everything grows straight up from it): the plate in front of
+    the gears, the d20 post the idler turns on, the tower for the SW_INDEX lever, the foot (3 x M3 x 8 into the deck)."""
+    import launch_d54 as D54
+    from cad.lib import fasteners as FF
     n = N(P)
-    g = DR.G(P)
     b0, b1 = BR_Y
     dz = n["deck_z"]
     xi, zi = n["i"]
@@ -472,26 +489,28 @@ def bracket_solid(P):
 
     def ext_y(poly, y0, y1):
         return prim.place(prim.extrude(prim.shapely_cs(poly), y1 - y0, z=0.0), tf.mul(tf.T(0, y1, 0), tf.Rx(90)))
-    s = [ext_y(G_["plate"], b0, b1), cylY(14.0, b1 - 0.01, b1 + 5.5, x=xi, z=zi)]
-    for (x, z) in G_["idx"]:
-        s.append(cylY(4.5, g["brI2"][0], b1, x=x, z=z))
     f0, f1 = BR_FOOT_X
-    s.append(box(f0, f1, b0 - 7.0, b1 + 1.5, dz, dz + DECK_T))
-    s.append(box(f0, f1, b1 - 0.01, b1 + 1.5, dz, dz + 20.0))
+    s = [ext_y(G_["plate"].difference(G_["win"]), b0, b1), ext_y(G_["tower"], IDX_Y, b1),
+         cylY(POST_R, POST_Y, b0 + 0.5, x=xi, z=zi), cylY(POST_R + 4.0, b0 - 0.4, b0 + 0.5, x=xi, z=zi),
+         box(f0, f1, BR_FOOT_Y0, b1, dz, dz + BR_FOOT_T), box(BR_EAR[0], BR_EAR[1], BR_EAR[2], b1, dz, dz + BR_FOOT_T)]
+    for x, ye in ((f0 + 3.0, BR_EAR[2]), (BR_EAR[1] - 3.0, BR_EAR[2]), (f1 - 3.0, BR_FOOT_Y0), (-76.0, BR_FOOT_Y0)):                         # ribs from the foot up the plate
+        M = np.array([[0, 0, 1, x - 3.0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+        s.append(prim.place(prim.extrude(prim.poly_cs([(ye, dz + 1.0), (b0 + 0.5, dz + 1.0), (b0 + 0.5, dz + 24.0), (ye + 3.0, dz + BR_FOOT_T), (ye, dz + BR_FOOT_T)]), 6.0), M))
+    M = idx_place(P)
+    add, cut = D54.lever_host(7.0)
+    s += [prim.place(a, M) for a in add]
     b = prim.union(s)
-    b = b - cylY(8.0 + 0.05, b0 - 1.0, b1 + 7.0, x=xi, z=zi)                   # idler axle press bore d16.1
-    for (x, z) in G_["idx"]:
-        b = b - cylY(1.7, g["brI2"][0] - 1.0, b1 + 1.0, x=x, z=z)
+    c = [prim.place(q, M) for q in cut]
+    c.append(prim.place(FF.m3_insert(depth=8.0), tf.mul(tf.T(xi, POST_Y, zi), tf.Rx(90))))
     for (x, yy) in bracket_deck_holes(P):
-        b = b - fasteners.m3_counterbore(DECK_T + 1.0).translate((x, yy, dz + DECK_T))
-        b = b - prim.cyl(3.3, 30.0, x=x, y=yy, z=dz + DECK_T - 1.0)
-    return b
+        c.append(FF.m3_counterbore(BR_FOOT_T + 1.0, head_depth=5.0, horizontal=True).translate((x, yy, dz + BR_FOOT_T)))
+        c.append(prim.cyl(3.4, 30.0, x=x, y=yy, z=dz + BR_FOOT_T - 1.0))
+    return prim.tidy(prim.diff(b, c))
 
 
 def bracket_deck_holes(P):
-    b0, b1 = BR_Y
     f0, f1 = BR_FOOT_X
-    return [(f0 + 7.0, b0 - 3.5), (f0 + 7.0, b1 - 1.5), (f1 - 8.0, b0 - 3.5), (0.5 * (f0 + f1), b0 - 3.5)]
+    return [(-138.5, 28.0), (-96.0, 43.4), (-59.0, 43.4)]
 
 
 # ------------------------------------------------------------------------------------------------ Jetson on the deck
@@ -527,62 +546,6 @@ def jetson_deck_holes(P):
             (JET_X[1] - 8.0, JET_Y[1] - 8.0)]
 
 
-# ------------------------------------------------------------------------------------------------ end block (D51)
-EB_Y = (174.5, 184.0)          # end block plate: outboard of the rail's flange plates (y 174), the old strut plane
-SLEEVE_END_Y = 182.0           # D51 launch sleeve outer end (bushing y 174.5..182, thrust lip 182..184)
-FOOT_Y0 = 152.0                # deck foot and ribs on the inner side (D52: from y 152, the Jetson tray ends at 151)
-PAD_U = (100.0, 130.0)         # rail pad (the old aim lug bolting plate) and its 2 x M3 at u 107 / 123, w 41
-PAD_W = (32.0, 48.0)
-TOWER_XZ = ((14.0, -16.0), (40.0, 12.0))   # where the bar leaves the tower (world x, z box)
-
-
-def end_block_solid(P):
-    """End block and strut in one plate (world, y 174.5..184): the tower round the launch sleeve end (d20 bushing, thrust
-    lip at y 182, spigot clearance) on a deck foot (4 x M3 into deck inserts, foot and ribs inboard), a straight bar up to
-    the pad on the rail's outer wall (rail u 100..130, w 32..48; 2 x M3 x 20 into the wall pilots at the old aim lug
-    holes). Fixes the rail at the D51 pitch and carries the sleeve end."""
-    import launch as LA
-    from shapely.geometry import Polygon
-    from shapely.ops import unary_union
-    from cad.lib import fasteners
-    n = N(P)
-    dz = n["deck_z"]
-    ln = LA.L(P)
-    W = LA._rail_to_world(P, n["pitch"])
-    y_w = ln["Y0"] + ln["y_wall1"]
-    pad_r = [(PAD_U[0], PAD_W[0]), (PAD_U[1], PAD_W[0]), (PAD_U[1], PAD_W[1]), (PAD_U[0], PAD_W[1])]
-    pad_xz = [tuple(tf.apply(W, np.array([[u, 0.0, w]]))[0][[0, 2]]) for u, w in pad_r]
-    lo = TOWER_XZ
-    pu = tuple(tf.apply(W, np.array([[112.0, 0.0, 30.0]]))[0][[0, 2]])
-    a = np.array(pu)
-    bpt = np.array(((lo[0][0] + lo[1][0]) / 2, (lo[0][1] + lo[1][1]) / 2))
-    v = (a - bpt) / np.linalg.norm(a - bpt)
-    nrm = np.array((-v[1], v[0])) * 7.0
-    bar = Polygon([tuple(bpt + nrm), tuple(a + nrm), tuple(a - nrm), tuple(bpt - nrm)])
-    tower = Polygon([(-26.0, dz), (42.0, dz), (42.0, 14.0), (-26.0, 14.0)])
-    poly = unary_union([Polygon(pad_xz), bar, tower]).buffer(0.4, 16).buffer(-0.4, 16)
-    st = prim.place(prim.extrude(prim.shapely_cs(poly), EB_Y[1] - EB_Y[0], z=0.0), tf.mul(tf.T(0, EB_Y[1], 0), tf.Rx(90)))
-    pad3 = prim.place(prim.extrude(prim.shapely_cs(Polygon(pad_xz).buffer(-0.3, join_style=2)), EB_Y[0] + 1.0 - y_w, z=0.0),
-                      tf.mul(tf.T(0, EB_Y[0] + 1.0, 0), tf.Rx(90)))
-    s_ = [st, pad3, cylY(18.0, EB_Y[0], EB_Y[1]), box(-40.0, 50.0, FOOT_Y0, EB_Y[1], dz, dz + DECK_T)]
-    for x0 in (-26.0, 34.0):
-        s_.append(box(x0, x0 + 6.0, FOOT_Y0, EB_Y[0] + 0.01, dz, -60.0))
-    b = prim.union(s_)
-    b = b - cylY(10.0 + 0.35 / 2, EB_Y[0] - 1.0, SLEEVE_END_Y)
-    b = b - cylY(7.0, SLEEVE_END_Y - 1.0, EB_Y[1] + 1.0)
-    for uu in (107.0, 123.0):
-        p = tf.apply(W, np.array([[uu, 0.0, 41.0]]))[0]
-        b = b - cylY(1.7, y_w - 1.0, EB_Y[1] + 1.0, x=p[0], z=p[2])
-        b = b - cylY(3.2, EB_Y[1] - 4.0, EB_Y[1] + 1.0, x=p[0], z=p[2])
-    for (x, y) in end_block_deck_holes(P):
-        b = b - fasteners.m3_counterbore(DECK_T + 1.0).translate((x, y, dz + DECK_T))
-    return b
-
-
-def end_block_deck_holes(P):
-    return [(-33.0, FOOT_Y0 + 6.0), (-33.0, EB_Y[1] - 6.0), (45.0, FOOT_Y0 + 6.0), (45.0, EB_Y[1] - 6.0)]
-
-
 # ------------------------------------------------------------------------------------------------ module contract
 def _bed(solid, R=None, rz=0.0):
     import launch as LA
@@ -590,68 +553,53 @@ def _bed(solid, R=None, rz=0.0):
 
 
 def parts(P):
+    import launch_d54 as D54
     n = N(P)
-    Mi = n["Mi"]
-    I4 = tf.I4
+    W, Mi, I4 = n["W"], n["Mi"], tf.I4
     out = []
-    sh = shaft_solid(P)
-    out.append(Part("winch_shaft", sh, "PPA-CF", joint="winch_shaft", place=I4, print_tf=_bed(sh, tf.Rx(180)),
-                    color="#3a3f45", infill=1.0,
-                    notes="Drum shaft with the 2-start screw (d24, lead 36, 45 deg flanks): PPA-CF 100 percent, 5 walls, printed "
-                          "STANDING on its d24 far journal end with a brim (screw and shoulder cone need no support)"))
-    gr = gear_solid(P)
-    out.append(Part("winch_gear", gr, "PPA-CF", joint="winch_shaft", place=I4, print_tf=_bed(gr, I4), color="#d97a00",
-                    infill=1.0, notes="Drum gear 16T m2.5 face 12 on the shaft's D end (a drop of CA)"))
-    co = collar_solid(P)
-    out.append(Part("winch_collar", co, "PPA-CF", joint="winch_collar", place=I4, print_tf=_bed(co, I4), color="#ff4f00",
-                    infill=1.0, notes="Screw collar d46 x 18 with the internal 2-start thread and 6 dog teeth 5 tall: PPA-CF 100 "
-                                      "percent, printed on its plain face (thread axis vertical, no support)"))
-    dr = drum_solid(P)
-    out.append(Part("winch_drum", dr, "PPA-CF", joint="winch_drum", place=I4, print_tf=_bed(dr, tf.Rx(180)), color="#9aa4ae",
-                    infill=1.0, notes="Drum: core r 20 x 10 wide, far flange r 31.5, hub hex for the dog ring; printed on the far "
-                                      "flange. Light (about 14 g) so it spins up gently with the dart"))
-    dg = dog_ring_solid(P)
-    out.append(Part("winch_dog_ring", dg, "PPA-CF", joint="winch_drum", place=I4, print_tf=_bed(dg, tf.Rx(180)), color="#b8c2cc",
-                    infill=1.0, notes="Dog ring: near flange r 31.5 and 6 dog teeth 5 tall, on the drum's hub hex (CA); printed "
-                                      "on its flange face"))
-    out.append(Part("winch_line_pack", pack_solid(P), "bought", joint="winch_drum", place=I4, color="#f0f0f0",
-                    bought_ref=f"Dyneema braid 1 mm, {LINE_M:g} m (LINE)", notes="The line on the drum (drawn at the mid pack radius)"))
-    idl = idler_solid(P)
-    out.append(Part("winch_idler", idl, "PPA-CF", joint="winch_idler", place=I4, print_tf=_bed(idl, I4), color="#2563eb",
-                    infill=1.0, notes="Idler 76T m2.5 face 12, spoked; runs on the PPA-CF axle pin"))
-    ax = idler_axle_solid(P)
-    out.append(Part("winch_idler_axle", ax, "PPA-CF", place=Mi, print_tf=_bed(ax, tf.Rx(90)), color="#3a3f45", infill=1.0,
-                    notes="Idler axle pin d16 with a head: PPA-CF 100 percent, printed lying on its flat (layers along the pin), "
-                          "pressed into the drive bracket"))
-    bu = bushing_solid(P)
-    out.append(Part("winch_bushing", bu, "PPA-CF", place=n["Md"], print_tf=_bed(bu, tf.Rx(180)), color="#3a3f45", infill=1.0,
-                    notes="Far bushing ring: in the far cheek's d35 seat round the shaft's d24 far journal, 2 x M3 x 8"))
-    fr = frame_solid(P)
-    out.append(Part("winch_frame", fr, "PLA", print_tf=_bed(fr, tf.Ry(124.0)), color="#aab4be", infill=0.4,
-                    notes="Drum frame (one print, on the rear plate's block face, 5 walls): rear plate on the rail-rear block (4 x M3 x 20 "
-                          "from the block front), gear cheek and mid cheek bushings (the mid cheek is the collar's out-stop), far "
-                          "cheek with the bushing ring, the finger bar"))
+
+    def add(name, solid, mat, joint=None, place=I4, R=I4, rz=0.0, color="#9aa4ae", infill=1.0, **kw):
+        kw2 = dict(joint=joint) if joint else {}
+        out.append(Part(name, solid, mat, place=place, print_tf=None if mat == "bought" else _bed(solid, R, rz), color=color,
+                        **(dict(infill=infill) if mat != "bought" else {}), **kw2, **kw))
+    add("winch_shaft", shaft_solid(P), "PPA-CF", "winch_shaft", R=tf.Rx(180), color="#3a3f45",
+        notes="Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support")
+    add("winch_gear", gear_solid(P), "PPA-CF", "winch_shaft", R=tf.Rx(180), color="#d97a00",
+        notes="Winch gear, 16 teeth, on the shaft's six sided end; a bit of filament through its collar holds it")
+    add("winch_collar", collar_solid(P), "PPA-CF", "winch_collar", color="#ff4f00",
+        notes="Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it")
+    add("winch_drum", drum_solid(P), "PPA-CF", "winch_drum", R=tf.Rx(180), color="#9aa4ae",
+        notes="Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support")
+    add("winch_line_pack", pack_solid(P), "bought", "winch_drum", color="#f0f0f0",
+        bought_ref=f"Dyneema braid 1 mm, {LINE_M:g} m (LINE)", notes="The line on the drum (drawn at the mid pack radius)")
+    add("winch_idler", idler_solid(P), "PPA-CF", "winch_idler", color="#2563eb",
+        notes="Big winch gear, 76 teeth, between the main gear and the winch gear")
+    c = idler_cap_solid(P)
+    add("winch_idler_cap", c, "PLA", place=Mi, R=I4, color="#5a5f65", infill=1.0,
+        notes="Round cap that keeps the big winch gear on its post, 1 x M3 x 8")
+    add("winch_bushing", bushing_solid(P), "PPA-CF", place=n["Md"], R=tf.Rx(180), color="#3a3f45",
+        notes="Round bearing plate at the shaft's thick end, 2 x M3 x 8; take it off and the shaft comes out")
+    add("winch_frame", frame_solid(P), "PLA", place=W, R=tf.Ry(90), rz=45.0, color="#aab4be", infill=0.4,
+        notes="Winch frame: three walls on a floor. Bolts to the rear end of the rail (3 x M3 x 8 and two loose square blocks), "
+              "stands on a table on its floor; prints standing on its bolting face, no support")
     fi = finger_solid(P)
-    out.append(Part("winch_finger", fi, "PPA-CF", print_tf=_bed(fi, tf.Ry(124.0)), color="#e0b040", infill=1.0,
-                    notes="Finger and drag pad (one print lying on its side, the 0.8 leaves in the layer plane): 2 x M3 x 10 "
-                          "from under the frame bar; the collar leaf makes the collar lag (it screws in on BACKWARD, out on "
-                          "FORWARD), the pad leaf brakes the drum rim lightly"))
-    br = bracket_solid(P)
-    out.append(Part("winch_bracket", br, "PLA", print_tf=_bed(br, I4), color="#9aa4ae",
-                    notes="Drive bracket: idler axle bore and boss, the SW_INDEX block bosses, deck foot (4 x M3 x 10 into deck "
-                          "inserts); prints standing on its foot (the plate is a vertical wall, no support)"))
+    for nm, yc, back in fingers(P):
+        add(f"winch_finger_{nm}", fi, "TPU", place=finger_place(P, yc, back), R=tf.Rx(90), color="#e0b040",
+            notes="Soft rubbing finger, the same print twice, 1 x M3 x 8: " + (
+                "holds the collar back a little so that it screws along the shaft" if nm == "collar" else "a light brake on the drum, so the line does not overrun"))
+    add("winch_bracket", bracket_solid(P), "PLA", R=tf.Rx(-90), color="#9aa4ae", infill=0.4,
+        notes="Gear stand: the post for the big winch gear, the tower for the index contact lever, 3 x M3 x 8 into the deck; prints lying "
+              "on its front face, no support")
+    lv = D54.lever_solid(P)
+    M = idx_place(P)
+    add("winch_sw_index", lv, "PLA", "winch_idx_lever", place=tf.mul(tf.T(*(-M[:3, 3] * np.array([1.0, 0.0, 1.0]))), M), R=tf.Rx(90), color="#5fae5f",
+        notes="Contact lever felt by the main gear's six bumps: tells the computer how far the shaft has turned; the same print as the two on the launcher")
     jt = jetson_tray_solid(P)
-    out.append(Part("base_jetson_tray", jt, "PLA", print_tf=_bed(jt, I4), color="#c9d1d9",
-                    notes="Jetson tray on the deck front: ports at the deck edge, 4 x M3 x 10 into deck inserts, a strap "
-                          "round the kit"))
+    add("base_jetson_tray", jt, "PLA", color="#c9d1d9", infill=0.3,
+        notes="Jetson tray on the deck front: ports at the deck edge, 4 x M3 x 8 into the deck, a strap round the kit")
     out.append(Part("base_jetson", jetson_solid(P), "bought", color="#2b2f33",
                     bought_ref="NVIDIA Jetson Orin Nano developer kit (in hand)",
                     notes="Jetson Orin Nano on the deck front, ports outward (USB to the ESP32 in the bay, camera, capture)"))
-    eb = end_block_solid(P)
-    out.append(Part("launch_end_block", eb, "PLA", print_tf=_bed(eb, tf.Rx(-90), 153.5), color="#9aa4ae",
-                    notes=f"End block and strut in one plate on the rail's outer wall: the launch sleeve end bushing with the "
-                          f"thrust lip, the pad that fixes the rail at {n['pitch']:g} deg (2 x M3 x 20 into the old aim lug pilots), "
-                          f"4 x M3 x 10 into deck inserts"))
     return out
 
 
@@ -660,12 +608,14 @@ def joints(P):
     xd, zd = n["d"]
     xi, zi = n["i"]
     B = tf.Rx(-90)
+    q = idx_place(P)[:3, 3]
     return [
         Joint("winch_shaft", None, "rev", (xd, 0.0, zd), (0, 0, 1), base=B),
         Joint("winch_idler", None, "rev", (xi, 0.0, zi), (0, 0, 1), base=B),
         Joint("winch_drum", None, "rev", (xd, 0.0, zd), (0, 0, 1), base=B),
         Joint("winch_collar_slide", None, "slide", (0.0, 0.0, 0.0), (0, 1, 0), limits=(-TRAVEL - 0.01, 0.01)),
         Joint("winch_collar", "winch_collar_slide", "rev", (xd, 0.0, zd), (0, 0, 1), base=B),
+        Joint("winch_idx_lever", None, "rev", (float(q[0]), 0.0, float(q[2])), (0, -1, 0)),
     ]
 
 
@@ -743,37 +693,33 @@ def kin(P, S):
             th_d = th_c + p * round((th_d - th_c) / p)
     else:
         th_d = th_c
-    return {"winch_shaft": th_s, "winch_idler": th_i, "winch_collar_slide": slide, "winch_collar": th_c, "winch_drum": th_d}
+    return {"winch_shaft": th_s, "winch_idler": th_i, "winch_collar_slide": slide, "winch_collar": th_c, "winch_drum": th_d,
+            "winch_idx_lever": idx_deg(P, w)}
 
 
 def allowed(P):
     return [
-        Allow("winch_gear", "winch_shaft", "gear on the shaft's D flat", max_vol=3.0),
-        Allow("winch_dog_ring", "winch_drum", "dog ring on the hub hex", max_vol=2.0),
+        Allow("winch_gear", "winch_shaft", "gear on the shaft's six sided end", max_vol=1.0),
         Allow("winch_line_pack", "winch_drum", "the line wound on the core", max_vol=1.0),
-        Allow("winch_line_pack", "winch_dog_ring", "the line against the near flange", max_vol=1.0),
         Allow("winch_line_pack", "launch_line_*", "the line leaves the pack at the drum top", max_vol=2.0),
-        Allow("winch_finger", "winch_collar", "the collar leaf's pad preloaded on the collar (it makes the collar lag)", max_vol=4.0),
-        Allow("winch_finger", "winch_drum", "the drag pad preloaded on the far flange rim", max_vol=4.0),
-        Allow("winch_finger", "winch_frame", "finger base on the frame bar", max_vol=1.0),
-        Allow("winch_idler_axle", "winch_bracket", "axle pin pressed into the bracket", max_vol=2.0),
-        Allow("winch_idler_axle", "winch_idler", "idler on its axle pin", max_vol=1.0),
-        Allow("winch_bushing", "winch_frame", "bushing ring in the far cheek seat", max_vol=2.0),
-        Allow("winch_bushing", "winch_shaft", "far journal in the bushing", max_vol=1.0),
-        Allow("winch_shaft", "winch_frame", "journals in the cheek bushings", max_vol=1.0),
-        Allow("winch_shaft", "winch_drum", "drum hub on the d24 journal", max_vol=1.0),
-        Allow("winch_frame", "launch_rail_rear", "rear plate on the rail-rear block face", max_vol=1.0),
+        Allow("winch_finger_collar", "winch_collar", "soft finger drawn unbent: it presses on the collar", max_vol=420.0),
+        Allow("winch_finger_drum", "winch_drum", "soft finger drawn unbent: it presses on the drum's rim", max_vol=90.0),
+        Allow("winch_finger_*", "winch_line_pack", "soft finger drawn unbent beside the rim it rides on", max_vol=20.0),
+        Allow("winch_sw_index", "drum_coupler", "the nub rides on the bumps", max_vol=2.0),
+        Allow("winch_sw_index", "winch_bracket", "the lever's recess on the tower's boss", max_vol=1.0),
+        Allow("winch_frame", "launch_rail_rear", "bolting face on the rail's rear end", max_vol=1.0),
         Allow("base_jetson", "base_jetson_tray", "the kit in its tray", max_vol=1.0),
     ]
 
 
 def clearances(P):
-    return [Clearance("winch_collar", "winch_frame", 0.2, "collar 0.3 off the mid cheek at its out position"),
-            Clearance("drum_coupler", "winch_bracket", 0.4, "bus gear face 0.5 behind the bracket plate"),
-            Clearance("winch_idler", "winch_bracket", 0.3, "idler behind the bracket plate"),
-            Clearance("winch_drum", "winch_frame", 0.5, "drum between the cheeks"),
-            Clearance("winch_dog_ring", "winch_frame", 0.5, "dog ring between the cheeks"),
-            Clearance("launch_carriage_yoke", "winch_*", 1.0, "the cocked yoke short of the drum and its frame")]
+    return [Clearance("winch_collar", "winch_frame", 0.2, "collar 0.3 off the middle wall at its out position"),
+            Clearance("drum_coupler", "winch_bracket", 0.4, "main gear 0.5 behind the gear stand"),
+            Clearance("winch_idler", "winch_bracket", 0.2, "big winch gear on its post"),
+            Clearance("winch_drum", "winch_frame", 0.4, "drum between the walls, 0.5 off the guide rib"),
+            Clearance("winch_shaft", "winch_drum", 0.2, "drum runs on the shaft"),
+            Clearance("launch_carriage_yoke", "winch_*", 0.8, "the drawn yoke over the winch frame's front wall"),
+            Clearance("launch_carriage", "winch_frame", 0.5, "the drawn sled over the winch frame's front wall")]
 
 
 def meshes(P):
@@ -802,15 +748,16 @@ def audit_states(P):
 
 
 def grounded(P):
-    return ["winch_bracket", "winch_frame", "launch_end_block", "base_jetson_tray", "frame_*"]
+    return ["winch_bracket", "base_jetson_tray", "frame_*"]
 
 
 def deck_holes(P):
-    return [tuple(map(float, h)) for h in bracket_deck_holes(P) + end_block_deck_holes(P) + jetson_deck_holes(P)]
+    return [tuple(map(float, h)) for h in bracket_deck_holes(P) + jetson_deck_holes(P)]
 
 
 DROP = [
-    # selector drum (keep coupler hub, coupler, shear pin, shaft, end cap, SW_INDEX lever and block)
+    # selector drum (only the main gear and the main shaft stay); the old end cap and index contact
+    "drum_magnet_cap", "drum_index_block", "drum_index_lever",
     "drum_bracket_*", "drum_dog_post", "drum_drum_a", "drum_drum_b", "drum_fork", "drum_hand_lever", "drum_n20*",
     "drum_sw_lever_*", "drum_switch_block", "drum_axle", "drum_collar", "drum_gear_reel", "drum_idler", "drum_idler_gear",
     "drum_rail", "drum_reel_washer", "drum_dogring_launch",

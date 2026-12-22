@@ -97,7 +97,7 @@ def main(argv=None):
                 bd = float(np.degrees(np.arccos(np.clip(u1 @ u2 / (np.linalg.norm(u1) * np.linalg.norm(u2)), -1, 1))))
                 if bd < 0.05:
                     continue
-                where = "pusher hole" if k == 1 else ("lip roller" if "launch_muzzle_roller" in spans[2][1] else "tail")
+                where = "pusher hole" if k == 1 else ("sled nose" if "launch_carriage" in spans[2][1] else "tail")
                 st["at"][where] = max(st["at"].get(where, 0.0), bd)
                 if bd > st["bend_deg"]:
                     st["bend_deg"] = bd

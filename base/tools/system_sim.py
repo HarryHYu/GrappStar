@@ -211,8 +211,10 @@ class Base:
         rt = LA.release_table(P)
         self.rt_x, self.rt_y = -np.asarray(rt["theta"], float), np.asarray(rt["travel"], float)
         self.theta_rel = float(rt["theta_release"])
-        self.ur, self.wr, self.rp = MZ.U_R + n["u_c_home"], MZ.W_R, LN.R_PATH
-        self.roller_r = 7.0                                     # lip roller outer radius (top 62.3, bottom 48.3)
+        import launch_d54 as D54
+        s_n, w_n, r_n = D54.nose_axis()                         # D54: the sled's fixed round nose does the old lip roller's job
+        self.ur, self.wr, self.rp = s_n + n["u_c_home"], w_n, r_n
+        self.roller_r = D54.NOSE_R
         # where the line leaves the carriage toward the eye: the rear face of the yoke's centre spring post (D51i: the line runs
         # through it on the axis) or the pusher's rear face; the cock slack hangs between the eye and this point
         self.u_exit_back = n["u_c_home"] - n["pusher_t"]
@@ -1681,8 +1683,8 @@ def collide(M, B, D, enc, ts, say=print):
                 dmax = float(sd.max())
                 if dmax > tol:
                     store[n] = round(dmax, 2)
-        for ok in ("winch_drum", "winch_line_pack", "launch_muzzle_roller"):
-            if ok in lhits and lhits[ok] <= (40.0 if ok != "launch_muzzle_roller" else 0.8):
+        for ok in ("winch_drum", "winch_line_pack", "launch_carriage"):
+            if ok in lhits and lhits[ok] <= (40.0 if ok != "launch_carriage" else 0.8):
                 lhits.pop(ok)
         rows.append(dict(state=label, t=round(t, 3), dart_inside=hits, line_inside=lhits))
         if hits or lhits:

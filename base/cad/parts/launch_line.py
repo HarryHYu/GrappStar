@@ -58,6 +58,9 @@ def tie(n):
     """v34 simple tail tie in the rail frame (u, y, w) at HOME, from launch_dart_v34.json: the knot sits about 2 mm
     behind the tail face, off the axis (y -3.5, w -2.4 from the line axis), inside the pusher's d14 hole; the line runs
     straight back from it through the hole. Dart frame -> rail: u = u_tail_home + L - x, y = -y, w = w_dart - 0.4 + z."""
+    if n.get("d51"):                                 # D54: the v37 dart
+        import launch_d54 as D54
+        return D54.dart_tie(n["P"])
     import json
     J = json.load(open(os.path.join(_HERE, "launch_dart_v34.json")))
     T = J["TIE"]
@@ -184,7 +187,8 @@ def parts_line(n, bed, d51=False):
                                 notes="Printed top-hat thrust washer between fork plate and 693ZZ inner race"))
     # line: pusher -> top pulley, telescoped: N_A segments of the cocked length, spread evenly between the pulley
     # tangent and the pusher (segment k slides back by k/(N_A-1) of the carriage travel), so none passes either end
-    L_home = n["u_c_home"] - g["p_top_front"][0]
+    back = 15.0 if d51 else 0.0                      # D54: the yoke plate's rear face
+    L_home = n["u_c_home"] - back - g["p_top_front"][0]
     ls = L_home - n["stroke"] - 0.05
     for k in range(N_A):
         a0 = g["p_top_front"][0] + k * (L_home - ls) / (N_A - 1)
@@ -195,7 +199,7 @@ def parts_line(n, bed, d51=False):
                         + " (telescoped in the model)"))
     tk = tie(n)
     k = tk["knot"]
-    lp = seg((n["u_c_home"] - 0.01, g["y_line"], g["w_line"]), k) + prim.place(prim.cyl(tk["knot_r"] - 0.3, 2 * (tk["knot_r"] - 0.3), z=-(tk["knot_r"] - 0.3), seg=16), tf.T(*k))
+    lp = seg((n["u_c_home"] - back - 0.01, g["y_line"], g["w_line"]), k) + prim.place(prim.cyl(tk["knot_r"] - 0.3, 2 * (tk["knot_r"] - 0.3), z=-(tk["knot_r"] - 0.3), seg=16), tf.T(*k))
     out.append(Part("launch_line_p", lp, "bought", joint="launch_carriage", color="#f0f0f0",
                     notes="Tether from the tail knot (tied through the two tail holes) straight back through the pusher hole"))
     return out

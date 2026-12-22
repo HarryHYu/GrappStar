@@ -1,4 +1,4 @@
-# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 20 Dec 2026, current design = v37)
+# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = v37 round 4)
 
 Read this whole file first. It is everything known about the project from the cloud session (1-2 Nov 2026).
 Older full handover (v26, bench history, v26 source) is in `HANDOVER_v26_original.md`. Original caliper PDF with
@@ -218,6 +218,9 @@ or 0.25 where a side face is narrower), run on to the next corner, CUT INTO THE 
 kernel's own chamfer failed on most of them (faceted surfaces: tail cover 6 of 99, top cover 4 of 44). STL / 3MF / npz have them, the STEP
 files are the CAD solids without them (stepcheck37 allows for it). Exposed sharp edge length before -> after: frame 455 -> 160 mm, tail
 cover 134 -> 68, top cover 66 -> 20, lid 35 -> 5, arms 55 -> 13 each, leg 30 -> 39, nose 50 -> 50 (TPU); all parts 879 -> 371.
+Round 4: where neither chamfer reaches (a side face under 0.25), roundoff37.py rounds the print mesh r 0.5 by a local morphological
+opening (22 boxes on the frame, 5.1 mm3); edges37 now counts every face within 0.3 mm (not the faces' centres) and calls a side under
+0.015 mm2 a boolean's micro step: frame 123.3 -> 81.3 mm exposed, the review's five acute spots 48.8 -> 10.2 mm (sharpest left 101 deg).
 Results (out37, 20 Dec): check37 CLEAN at 1 deg (static, pods and leg, hard stops deploy +2.5 deg 40.6 mm3 / fold -3 deg 9.2 / leg rest
 +2 deg 98.1 / leg fold -2 deg 598, every assembly slide incl. the cell clamps, couplers and plugs, stop-spring zone, cradle belly rule);
 mass 252.5 g at 100 % (printed 119.5: PPA-CF 75.7, PETG 15.8, TPU 5.7, PLA 22.3), CG folded x 82.6, z +1.0; walls: every PPA-CF part
@@ -238,12 +241,22 @@ roots (Kt 1.71, in the layers, SF 13), tie block root 4.6 MPa across the layers 
 the screw heads, clamped on the tail block); edges 376.6 mm left (V37_PROGRESS lists each cluster and why); ALL STEP VALID; wire room
 OK; launcher_fit (D51, DART_DX -8) FITS, no dart overlap, rope clear (only base's own line model); flight nose first in every case (worst AoA 18.6 / 30.0); righting / tow sim loam 80/80, sand 20/20, poses 30/30, paths
 40/40, deploy worm 0.00 N m; retired37: no retired words, hardware matches (5 M3 x 8, 7 inserts, 2 nuts, 2 paperclips).
+Round 4 results (out37, 22 Dec, final): check37 CLEAN at 1 deg with every slide (stops deploy +2.5 deg 37.9 mm3 / fold -3 deg 9.2; drill
+leads at their fixed length 0.44 clear over the swing; LINE TIE: line 1.11 from the tail cover, strands r 4.48, window r 6.81);
+threader37: the line threader's whole turn clear, 0.20 least; mass 254.9 g, CG folded x 82.41, z +1.02 (printed 121.3); calc37 at 75 N:
+post 7.9 MPa peak across the layers (SF 2.5), shear 4.3 (SF 3.5), block root 3.0 (SF 6.6); walls: frame 1.97 mm3 (slivers), tail cover
+12.7 (by design), arms 0.47; edges (corrected scan) frame 81.3 mm, all but augers 239.1; ALL STEP VALID; wire room OK; launcher_fit
+FITS (no dart overlap, rope clear, rest 0.0 / 128 lowered 0.5); flight nose first in every case (worst AoA 18.6 / 30.2, range at 34 deg
+5.2 / 8.0 m); righting / tow sim with the job from the final CAD (hull 199.9 g, x 82.82): loam 80/80, sand 20/20, poses 30/30, paths
+40/40, deploy worm 0.00 N m; retired37 clean, hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. V37_PROGRESS.md "Round 4" has each item.
 Open: the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has no screwed hold-down, the remaining
 outer corners (V37_PROGRESS.md lists them by cluster), the auger's lock wire mouth is a 30 deg feather (PLA), the line on printed
-PPA-CF (polish the bar, watch the line).
+PPA-CF (polish the tunnel once, watch the line), the leg cheeks' D drive at the held righting peak (conservative SF 0.4; the bench check
+in run sheet section 9 decides; PPA-CF leg as the fallback), the threader is a small tool (two on the coupon, a paperclip as a spare).
 Tools: kedge_v37.py, check37.py, calc37.py, mass37.py, flight37.py, steps37.py, walls37.py, edges37.py, wires37.py, wireroom37.py,
 coupon37.py, pack37.py, pack37_fit.py (PLA fit plates T, U), stepcheck37.py, audit37.py, runsheet37.py, review37.js + views37.json,
-run_all37.sh, make_dist37.sh, edgefix37.py + merge_edges37.py + edges_fix37.json, sim_righting/v37_check/run37_shared.mjs + summarize37.py.
+run_all37.sh, make_dist37.sh, edgefix37.py + merge_edges37.py + edges_fix37.json, roundoff37.py (round 4), threader37.py (round 4:
+the line threading sweep), sim_righting/v37_check/run37_shared.mjs + summarize37.py + simjob37.py (round 4: the job from the final CAD).
 
 v36 (15 to 17 Dec 2026, dart-v1) = a new BUILD for the v35 layout (pods hinged at the front, pivot x 50, z 9.5, tips raked back; Harry:
 keep the layout, the tow goes into the stops and the axle, never into the deploy N20). Running handover: kedge/V36_PROGRESS.md; base side:

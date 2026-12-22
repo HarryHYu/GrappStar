@@ -450,3 +450,39 @@ MINOR
 - The righting / tow sim now takes its job from the final CAD (simjob37.py, in run_all37.sh before the sim): hull = the folded dart
   minus the pods and the leg (round 3 ran hull 199.2 g, CG x 82.9 from an earlier mass state; the final round 3 hull was 199.7 g, x 82.73).
 - Also found: poly_tube (the leads' and wires' meshes) re-merged float32 vertices and broke short tubes (not a volume): fixed.
+
+### Round 4 results (out37, 22 Dec, final)
+
+- check37 CLEAN at 1 deg with every slide: static none, swing none; stops deploy +1 deg 10.7 mm3, +2.5 deg 37.9, fold -3 deg 9.2, leg
+  rest +2 deg 93.5, leg fold -2 deg 585 (they catch); drill leads at their fixed length 0.44 clear at every degree (9.6 / 10.0 long,
+  chord 7.8 folded to 4.2); LINE TIE: the line 1.11 from the tail cover and 2.8 from deck 1, the strands inside r 4.48 and the window
+  r 6.81 at the pusher face (its hole r 7).
+- threader37: the threader turned 0 to 360 deg in 2 deg steps with the tail cover on: no contact, least clearance 0.20 (frame, 160 deg).
+- Mass 254.9 g at 100 % (printed 121.3: PPA-CF 76.5, PETG 15.8, TPU 7.2, PLA 21.9), CG folded x 82.41, z +1.02 (round 3: 254.5 g, x 82.33).
+- calc37 at 75 N: post 6.0 MPa nominal, 7.9 peak across the layers (SF 2.5 on 20), shear 4.3 (SF 3.5 on 15); line on the post 10.8 MPa,
+  D/d 4.8; block root 3.0 MPa peak (SF 6.6); bay floor 2.1; rails 0.6; deploy stop 200 N a pod (6.2 MPa peak); drill drive unchanged
+  (18 N a flat at the stall, the jam insert holds 0.23 N m against the 0.13 stall); leg cheek: see N2 / minor.
+- WALLS (walls37, ball 1.2): frame 1.97 mm3 (round 3 2.3; the same slivers: nose seat x 15, pad floor edge x 152 to 156; nothing at the
+  tie block or the round-offs), tail cover 12.7 (its 0.9 floor under the screw heads, by design), top cover 0.37, arms 0.47, augers
+  9.5 (by design), leg 0.02, everything else 0 to 0.06.
+- EDGES (edges37, corrected selection, see N8): frame 81.3 mm exposed (knife 1.1); the review's five spots, both sides, 10.2 mm left
+  (the same scan on the round 4 geometry before the round-offs: 48.8 mm; the frame 123.3), the sharpest of what is left there a 101 deg
+  turn (79 deg inside, at the front block's aft end); all parts but the auger threads 239.1 mm (before the round-offs 280.6). Left on
+  the frame: mostly 90 deg corners (the rail's 0.15 arm-clearance step x 48 to 67, the nose seat x 19 under the TPU nose), one 1.7 mm
+  135 deg spot at (25.1, 11.6, 15.4); tail cover 48.6 (the pad recess walls into the r 2.5 roll, 61 to 63 deg, as round 3).
+- ALL STEP VALID (the frame's STEP is the CAD solid without the mesh chamfers and round-offs: 0.02 % off the STL).
+- Wire room OK (min free / need 3.56).
+- LAUNCHER (base D51, DART_DX -8): FITS: no dart part meets any launcher part in any of 585 states; the rope clear of the yoke (line at y
+  1.5); only the rope against base's own line model (8.0 mm3, the same line twice); at HOME the dart rests on the cradle (0.0 mm3, 128 if
+  lowered 0.5).
+- Flight (D51): nose first in every case; worst AoA 18.6 / 30.2 deg at 1.5 / 0.25 N line drag (31.5 with the bought parts aft); range at
+  34 deg 5.2 / 8.0 m.
+- Righting / tow sim, job from the final CAD (hull 199.9 g, CG x 82.82, z -1.49, pods 24.9 g, leg 5.2 g, line at z -3.0): righted loam
+  80/80, sand 20/20, poses 30/30, fixed paths 40/40; deploy worm 0.00 N m, the stops take the tow (4.6 N m median in loam).
+- Pack: fit coupon plate 0 (PLA, 59.4 g, about 1.8 h, 27 pieces: + row J, gauge R, the insert wrench, two threaders, the former) and
+  0b (TPU rings), then plates A to E 121.4 g, about 10.5 h; run sheet KEDGE_v37_run_sheet.pdf (8 pages: the line threading step 4.13,
+  the lead length step 4.9, the nut gauges and the collar check, take-apart order, the leg cheek check). retired37: no retired words;
+  hardware 5 M3 x 8, 7 inserts (5 heat-set + 2 jam), 2 nuts, 4 paperclips, the run sheet's counts match the CAD.
+- Renders: out37/review c01 (tie block and mouths), c02 (section y 0 through the post), c24 (section z -3: the U round the post), c30
+  (the window from behind), c31 (section x 154: both legs of the U, the block's r 3 fillets), c32 (the threader's turn), c25 / c26 (the
+  leads folded / deployed), c27b (right drill: insert 2.5 off the gearbox face).

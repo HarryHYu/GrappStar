@@ -28,7 +28,7 @@ Rows:
 Also: the NUT GAUGES L and R (the drills: the M3 nut's distance from the gearbox face, 1 / 2 notches; their C slot passes the jam insert;
 L has the auger's hex pocket and the insert's round bore to try the nut and the insert in), the INSERT WRENCH (round 4, review N7: a
 split Ø4.1 bore squeezed round the insert's knurl with pliers, so the knurl is not crushed), two LINE THREADERS (round 4, review N1:
-curved needles on the tie tunnel's radius, the line's end taped in the tail's groove) and the paperclip FORMER (a Ø7 post: a paperclip
+curved needles on the tie tunnel's radius, the line's end taped along the thin tail strip) and the paperclip FORMER (a Ø7.8 post: a paperclip
 wrapped round it has the threader's radius), PLA.
 Pins (the male halves, nominal size): Ø9 D pin, Ø6 D pin, 12 x 10 plug, 1.2 test strip, hook."""
 import sys, os, json, math

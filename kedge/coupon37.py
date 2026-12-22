@@ -73,14 +73,14 @@ for k, c in enumerate([0.3, 0.4, 0.5]):                 # A: Ø9 journal (round)
     cuts += [cyly_(9.0 + c, W1 + 2, -1, x=x, z=7.0), tear_y_(6.0 + c, W1 + 2, -1, x=x + 11.0, z=6.0)] + notches(x + 5.5, W1, k + 1, 14.0)
     x += 22.0
 CHF, CROT, CTOP = P.get("LEG_CPL_HF", 2.8), P.get("LEG_CPL_ROT", 0.0), P.get("LEG_CPL_FLAT", 2.28)
-def six_cut(f, y0, y1, rot=CROT):                      # the slabs beyond the leg coupler's six drive flats, along y (round 4)
+def six_cut(f, y0, y1, degs=None):                     # the slabs beyond the leg coupler's six flats (or those at degs), along y
     cut = None
-    for i_ in range(6):
-        sl = Rot(0, -(rot + 60.0 * i_), 0) * bx(f, f + 6, y0, y1, -6, 6)
+    for a_ in ([CROT + 60.0 * i_ for i_ in range(6)] if degs is None else degs):
+        sl = Rot(0, -a_, 0) * bx(f, f + 6, y0, y1, -6, 6)
         cut = sl if cut is None else cut + sl
     return cut
 for k, g in enumerate([0.02, 0.03, 0.05]):              # B (round 4): the leg cheek's SIX-FLAT bore, horizontal, its D flat DOWN (the leg prints
-    hole = Pos(x, 0, 6.0) * (cyly_(6.10, W1 + 2, -1) - six_cut(CHF + g, -2, W1 + 3) - bx(-4, 4, -2, W1 + 3, -4, -(CTOP + g)))   # crown down)
+    hole = Pos(x, 0, 6.0) * (cyly_(6.10, W1 + 2, -1) - six_cut(CHF + g, -2, W1 + 3, P["LEG_DRIVE_DEG"]))   # crown down); round 5: four side flats
     cuts += [hole] + notches(x, W1, k + 1, 14.0)
     x += 10.0
 for k, d in enumerate([3.9, 4.0, 4.1]):                 # C: insert holes 6 deep, horizontal (from the front face)
@@ -267,10 +267,12 @@ for k, w in enumerate([0.9, 1.0, 1.1]):
 parts["coupon_wall_K_lead_grip"] = wallK
 # --- pins (nominal, like the real parts)
 parts["coupon_pin_D9"] = dz(9.0, 14.0, 0.0, flat=9.0 / 2 - 0.5)
-parts["coupon_pin_D6"] = Pos(0, 0, CTOP) * (cyly_(6.0, 14.0, 0.0) - six_cut(CHF, -1, 15) - bx(-4, 4, -1, 15, -4, -CTOP))   # round 4: the leg coupler's six-flat Ø6, lying on its D flat as it prints
+parts["coupon_pin_D6"] = Pos(0, 0, CTOP) * (cyly_(6.0, 14.0, 0.0) - six_cut(CHF, -1, 15))   # the leg coupler's six-flat Ø6, lying on a flat as it prints
 parts["coupon_plug_12x10"] = bx(-6, 6, -5, 5, 0, 8)
 parts["coupon_strip_1p2"] = bx(0, 40, 0, 6, 0, 1.2)
-parts["coupon_hook"] = bx(0, 12, 0, 1.2, 0, 8) + bx(0, 12, 0, 4.0, 8, 9.2)        # stem + toe 1.2 (the cover's hook, nominal)
+# the cover's hook, nominal (stem and toe 1.2), standing on its profile as the covers print (round 5: lying, its toe was a 2.8 overhang),
+# with a grip to hold it by
+parts["coupon_hook"] = bx(0, 8.1, 0, 1.2, 0, 12) + bx(8, 9.2, 0, 4.0, 0, 12) + bx(-4.0, 0.01, -4.8, 1.2, 0, 12)
 
 rep = {}
 for n, sol in parts.items():

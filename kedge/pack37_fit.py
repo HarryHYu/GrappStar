@@ -11,6 +11,8 @@ PLATES = {"T": ["frame", "tail_plate", "deck", "deck2", "leg_carrier", "cap_L", 
 PL = sys.argv[2] if len(sys.argv) > 2 else "T"
 NAMES = PLATES[PL]
 MS = {n: trimesh.load(f"{PK}/{n}.stl", force="mesh") for n in NAMES}
+if PL == "U":                                                 # round 5: the leg couplers are the smallest part and meant to give first: two spares
+    for k in ("leg_coupler_spare_1", "leg_coupler_spare_2"): MS[k] = MS["leg_coupler_L"]; NAMES = NAMES + [k]
 def place(names, bed=250.0, gap=8.0):
     out, x, y, row = {}, 0.0, 0.0, 0.0
     for n in sorted(names, key=lambda n: -MS[n].extents[1]):

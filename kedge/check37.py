@@ -195,8 +195,13 @@ if A.slides:
     for s_, sd in ((1, "L"), (-1, "R")):                          # round 3: the deploy couplers go in from outside along y, the covers and the lid on
         SL.append((f"coupler_{sd}", [f"coupler_{sd}"], [n for n in fixed_all if n not in ("cap_L", "cap_R")] + ["deploy_shaft"], (0, s_, 0), 25.0))
     for s_, sd in ((1, "L"), (-1, "R")):                          # v37: the leg couplers go in from outside through the plug hole, then the plugs
-        SL.append((f"leg_coupler_{sd}", [f"leg_coupler_{sd}"], [n for n in fixed_all if n not in (f"leg_plug_{sd}",)] + ["righting_leg"], (0, s_, 0), 9.0))
-        SL.append((f"leg_plug_{sd}", [f"leg_plug_{sd}"], [n for n in fixed_all if n not in (f"leg_plug_{sd}", "cap_L", "cap_R")], (0, s_, 0), 6.0))   # before the caps (it clears the skin after 4)
+        # round 5: the real way out, plug and coupler together on one screw: LEG_OUT straight out (the coupler leaves the cheek at 5.9),
+        # then up through the open top of the bore; in: the reverse. With the caps and the folded pods on (run sheet order)
+        LO = 6.6; REST = [n for n in fixed_all + dep_fams if n not in (f"leg_plug_{sd}",)] + ["righting_leg"]
+        SL.append((f"leg_coupler_{sd}_out", [f"leg_coupler_{sd}"], REST, (0, s_, 0), LO))
+        SL.append((f"leg_coupler_{sd}_up", [f"leg_coupler_{sd}"], REST, (0, 0, 1), 25.0, (0, s_ * LO, 0)))
+        SL.append((f"leg_plug_{sd}_out", [f"leg_plug_{sd}"], REST, (0, s_, 0), LO))
+        SL.append((f"leg_plug_{sd}_up", [f"leg_plug_{sd}"], REST, (0, 0, 1), 25.0, (0, s_ * LO, 0)))
     for s_ in (1, -1):
         cp = "cap_L" if s_ > 0 else "cap_R"
         SL.append((cp, [cp], [n for n in fixed_all if n != cp], (0, s_, 0), 15.0))

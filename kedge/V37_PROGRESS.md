@@ -554,3 +554,43 @@ bed with 10 mm to spare (pack37_fit.py asserts it) and use the real parts' orien
   cover off and the field method (4.12, 4.13), the six-flat couplers (4.18), the line pull test and the leg check (section 9).
 - Renders: out37/review/c33_leg_cheek_six_flats.png (sections across the cheek on its coupler), c31 (the teardrop tunnel), c32 (the
   paperclip half ring's turn).
+
+
+## Round 5 (22 Dec 2026, evening): independent review of round 4b, drill entry, small fixes
+
+Harry prints in PLA first; everything below is in the plates T, U and D he gets.
+
+LEG DRIVE (review S1 to S4). Measured on the frame's mesh: the plug bore is round (r 3.172) and open at its top, so a full Ø6 coupler
+passes it at any angle: the D flat on the coupler was a leftover. It was also harmful: 0.03 of play over its wide flat closed first, so
+with any print error it drove alone (the push the six flats were meant to end). Now:
+- the leg coupler is an even six-flat bar (flats at 2.75, at 30, 90, .. 330 deg), no D; both couplers are the same part; plates B and U
+  carry two spares.
+- the cheek's bore has only FOUR drive flats (30, 150, 210, 330): two opposite pairs, so pure couples whatever the print does; its top and
+  bottom are round (the bottom is where the stub's slot is).
+- assembly angle: the coupler fits the cheek in any of six turns, the leg is rocked until the socket meets the stub's flat; the stub's
+  flat only has to be about up (it needed +-4 deg by eye before).
+- legfe37 now takes a print error (dgap: extra gap per flat). At 0.305 N m a cheek, across the layers / shear, MPa:
+  nominal: D + six flats 9.9 / 11.4, new 11.8 / 11.8 (2.75), 10.8 / 10.8 (2.70); with the side flats 0.08 late (D first): 17.9 / 14.3; new with
+  one flat 0.08 early: 13.1 / 13.1. So the new drive is about the same when printed perfectly and clearly better when not.
+- the way in: the lobe ends the plug bore at |y| 24 (now 1 longer), so nothing goes in or out straight from the side: coupler and plug go
+  6 mm out, then UP through the bore's open top (straight walls 6.15 apart, was 4.3 with chamfers). check37 now sweeps exactly that, with
+  caps and pods on. The run sheet said "straight in" and "straight out": rewritten (4.18, 5.5).
+- the socket on the N20's stub stays the part that gives first (SF 0.91 frictionless / 1.45 with friction at the held righting peak, 2.7
+  against what the motor itself can push). The bench check now hangs 0.25 kg, not 0.5 (0.5 kg was right at the fuse).
+
+DRILL ENTRY (new, entry37.py, phys37/entry37.json; hand statics). The pods swing about a fixed hinge, so nothing pushes a drill along its
+axis but the dart's weight: 0.2 N per drill. The righting sim never modelled entry (its augers are simply "in"). The tips rake toward the
+rover, so a gentle line pull makes them dig like an anchor: 2 N gives 1.3 N a drill, 3 N 1.8 N; above about 5 N they start to skate. When
+the screws feed, the dart creeps about 107 mm toward the rover while the pods swing. So: the mission winds in slowly while the dart drills
+(base firmware and Jetson, separate job), and the yard test starts with entry (DART_PULLTEST.md test 1; run sheet section 9: one drill in the
+hand). If the drills do not bite at 150 g in a garden bed, the tip is changed before anything else is printed.
+
+SMALL FIXES
+- Lid: a sealed 0.15 mm slit inside it (found by slicing) is filled.
+- Coupon: 9 mm between pieces (the lock wire stubs' supports touched in the slicer); the cover's hook piece now stands on its L profile, as the
+  covers print, with a grip (it printed with a 2.8 overhang); row B's holes and the pin follow the new leg drive; row K is in the run sheet.
+- The TPU nose, clamps and plugs are tried in TPU (plate D), not in PLA: a PLA nose can crack at its snap.
+- Run sheet: brims named, print order says when to wait for Claude, leg steps, coupon rows J and K, putty note (the pocket holds about 3.6 g).
+- Viewer: the canvas was drawn at twice its size on high-resolution screens (a quarter visible); fits a phone now.
+- run_all37.sh waits for free memory before its two big steps; GRAPPSTAR_BASE_DIR points launcher_fit and flight37 at a frozen copy of base/
+  (this run: base at f9c0cde) while base/ is being redesigned.

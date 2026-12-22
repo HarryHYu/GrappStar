@@ -195,7 +195,8 @@ def main(res):
     nf = P7.get("LEG_CPL_NF", 1); hf = P7.get("LEG_CPL_HF", 2.8); rc = P7["LEG_CPL_D"] / 2
     w_f = math.sqrt(rc ** 2 - hf ** 2) if nf > 1 else math.sqrt(rc ** 2 - P7["LEG_CPL_FLAT"] ** 2)
     L_c = P7["CH_Y1"] - P7["CH_Y0"]
-    n_eff = (nf - 0.6) if nf > 1 else 1.0                                    # the stub slot takes about 0.6 of a flat's bearing (rot 0: two flats in part)
+    ndr = len(P7.get("LEG_DRIVE_DEG") or []) or None                         # round 5: only the four side flats drive (none meets the stub slot)
+    n_eff = ndr if ndr else ((nf - 0.6) if nf > 1 else 1.0)                  # (round 4: the stub slot took about 0.6 of a flat's bearing)
     p_c = lambda T_: (T_ / (n_eff * 2.0 / 3.0 * w_f)) / (L_c * w_f)
     seg = (rc ** 2 * (2 * math.acos(hf / rc) - math.sin(2 * math.acos(hf / rc))) / 2) if nf > 1 else 0.0
     d_eq = math.sqrt((math.pi * rc ** 2 - nf * seg) * 4 / math.pi) if nf > 1 else P7["LEG_CPL_D"] * 0.97
@@ -211,7 +212,7 @@ def main(res):
             SF_70pc=round(80 / p_s(T_70), 2), capacity_with_friction_Nm=round(cap_s / 1000, 2), SF_equal_with_friction=round(cap_s / T_eq, 2), SF_70pc_with_friction=round(cap_s / T_70, 2),
             note="THE LIMIT: the N20's stub (Ø3, D flat 0.5 deep) is what it is and its length is cut to %.1f; the socket is PPA-CF" % P7["LEG_STUB"]),
         "2 coupler torsion (six-flat Ø6, d_eq %.2f, the socket inside)" % d_eq: dict(tau_MPa_equal=round(tau_c(T_eq), 1), SF_equal_vs_18=round(18 / tau_c(T_eq), 2), SF_70pc=round(18 / tau_c(T_70), 2)),
-        "3 cheek bore bearing (%d flats, half width %.2f, %.1f long, PPA-CF leg)" % (nf, w_f, L_c): dict(mean_bearing_MPa_equal=round(p_c(T_eq), 1), SF_equal_vs_80=round(80 / p_c(T_eq), 2),
+        "3 cheek bore bearing (%d flats, half width %.2f, %.1f long, PPA-CF leg)" % (ndr or nf, w_f, L_c): dict(mean_bearing_MPa_equal=round(p_c(T_eq), 1), SF_equal_vs_80=round(80 / p_c(T_eq), 2),
             SF_70pc=round(80 / p_c(T_70), 2), SF_equal_if_PLA_40=round(40 / p_c(T_eq), 2)),
         "4 cheek ring (voxel FE, 99.5th percentile, leg crown down)": dict(across_layers_tension_MPa=ring_ten, across_layers_shear_MPa=ring_sh, in_layers_principal_MPa=ring_p1,
             SF_equal_vs_30=round(30 / max(ring_ten, ring_sh, 1e-9), 2), SF_70pc=round(30 / max(ring_ten, ring_sh, 1e-9) * T_eq / T_70, 2), SF_in_layers_vs_80=round(80 / max(ring_p1, 1e-9), 2),

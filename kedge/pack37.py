@@ -86,8 +86,11 @@ for p in J["parts"]:
                            + ("; NOTHING REACHES %d mm2 inside" % o["inside_unsupported_mm2"] if o["inside_unsupported_mm2"] > 5 else ""),
                            orient=p.get("orient", ""), brim_mm=8 if n in ("cover_top", "cover_belly", "frame") else (5 if n in ("righting_leg", "drill_leg_L_auger", "drill_leg_R_auger") else 0))
     if n in ("cover_top", "cover_belly"): rep["parts"][n]["supports"] = "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick"
+# round 5: the two leg couplers are the same shape and the part meant to give first (0.1 g): plate B carries two spares
+SPARE = {"B_PPA-CF_parts": {"leg_coupler_spare_1": "leg_coupler_L", "leg_coupler_spare_2": "leg_coupler_L"}}
 for pl, mat, names in PLATES:
-    placed = place(MS, names)
+    sp = SPARE.get(pl, {}); MS.update({k: MS[v] for k, v in sp.items()})
+    placed = place(MS, names + list(sp))
     sc = trimesh.Scene(); [sc.add_geometry(m, node_name=n, geom_name=n) for n, m in placed.items()]
     sc.export(f"{PK}/plate_{pl}.3mf")
     g = sum(rep["parts"][n]["grams"] for n in names); h = sum(rep["parts"][n]["est_hours"] for n in names)

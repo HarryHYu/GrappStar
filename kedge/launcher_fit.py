@@ -17,7 +17,7 @@ import trimesh
 import manifold3d as m3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.join(os.path.dirname(HERE), "base")
+BASE = os.environ.get("GRAPPSTAR_BASE_DIR") or os.path.join(os.path.dirname(HERE), "base")   # (env: a frozen copy while base/ is being edited)
 sys.path.insert(0, BASE)
 OUT = sys.argv[1]
 REF = sys.argv[2] if len(sys.argv) > 2 else None

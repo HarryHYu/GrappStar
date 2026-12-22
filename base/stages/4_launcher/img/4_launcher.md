@@ -91,7 +91,7 @@ Either works; the lower one saves 0.7 kg and 11 hours. (At 100 % the weakest pla
 
 ## A shot
 
-Where: outside on grass, or a hall. Free space in front: 10 m, 4 m wide, something soft behind it. Launcher on its board on the ground, the heavy crate on the rear of the board. Put the box with the blanket where the dummy should land (table below), then look at the real distance and move it.
+Where: outside on grass, or a hall. Free space in front: 15 m, 4 m wide, nobody in it. Launcher on its board on the ground, the heavy crate on the rear of the board. Put the box with the blanket where the dummy should land (table below), then look at the real distance and move it.
 
 1. Glasses on. Look round: nobody in front.
 2. Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.

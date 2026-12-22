@@ -4,7 +4,7 @@ Battery unplugged for every step in this section. Two documents, used in this or
 
 1. **Base electronics bay, on the bench** (7.2, `firmware/base/WIRING.md`): wire the ESP32, the BTS7960, the
    battery divider and the three contacts, run the meter checks, first power with the ESP32 on the Mac's USB. Then
-   `firmware/base/BENCH_TEST.md`. D51 has no drum motor, no DRV8833, no buck and no AS5600.
+   the first page of `firmware/base/README.md` and `firmware/base/BENCH_TEST.md` part 1.
 2. **The whole rover** (7.1, the system page): the XT60 Y harness, the fuses, the Jetson and video, and the first
    power-on of everything together (its part 4). Do this once the base is assembled and on the rover (order of
    work step 9), and again after any rewiring.

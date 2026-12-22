@@ -1,38 +1,34 @@
 # GrappStar base station protocol (contract C1)
 
-Firmware `base-2.0.0` (`firmware/base/grappstar_base`), the D51 fire-and-reel MVP (`base/spec/D51.md`, params
-`1.6.0-D51` as built into `params_gen.h`). This file is the contract the Jetson implements against. Section 10 lists
-what changed from the D50 drum firmware (`base-1.3.1`, kept in git history only: tag `archive/d50-final`).
+Firmware `base-3.0.0` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
+motor drive D53, launcher D54). This file is the contract the Jetson program is written against. Section 10 lists what
+changed from `base-2.0.0`.
 
-Nothing here has run on real hardware. Every reply and event below comes from the code and the PC simulation
-(`test/run_tests.sh`).
+Nothing here has run on real hardware yet. Every reply and event below comes from the code and its PC simulation
+(`test/run_tests.sh`). Numbers marked (params) come from `base/spec/params.py` and change with it.
 
 ## The mechanism in one paragraph
 
-One 12 V wiper motor (BTS7960 driver) does everything. FORWARD (`dir` 1, RPWM) turns the big gear through one-way
-clutch #1: it draws the launch carriage back to the cock stop (395 wiper deg from rest), and later runs on to the
-release (432.7) and resets to rest (one big gear turn is 553.8 wiper deg). BACKWARD (`dir` -1, LPWM) turns the spincast
-rotor (geared 1.25 times the wiper through a bevel pair: the spincast reel sits in line behind the rail, D51g): its
-pickup pin comes out and winds line onto the stationary spool, while the backstop
-(one-way clutch #2) holds the big gear, so a cocked launcher stays cocked. The rail is fixed at 34 deg. There is no
-de-cock: a cocked launcher is only emptied by a shot. Three contacts tell the firmware where things are: `SW_HOME`
-(carriage on its front stop), `SW_SEATED` (dart in the carriage, readable only with the carriage home) and `SW_INDEX`
-(a 6-land cam on the wiper shaft: the angle count).
+One 12 V wiper motor does everything. The driver board (BTS7960) turns it either way; a pair of gears passes the turning
+on to the **main shaft**, and every angle in this file is an angle of the main shaft. **FORWARD** (`dir` 1) turns the big
+gear through a one-way bearing: it draws the launch carriage back against the springs, and at 432.7 degrees the last
+tooth lets the carriage go: that is the shot. **BACKWARD** (`dir` -1) screws a collar into the line drum and winds line
+in, while a second one-way bearing holds the big gear where it is. Every change of direction has 36 degrees of play, in
+which only the collar moves. The rail is fixed at 34 degrees. **A drawn launcher can only be emptied by a shot.** Three
+contacts tell the firmware where things are: `SW_HOME` (carriage at the front), `SW_SEATED` (dart in the launcher,
+readable only while the carriage is at the front) and `SW_INDEX` (six bumps on the main gear: the angle count).
 
 ## 1. Link
 
-- The ESP32-S3 DevKitC-1 native USB port (USB CDC, the port labelled USB). On the Jetson it shows up as `/dev/ttyACM*`.
-  The baud rate is ignored.
-- Newline-terminated JSON objects, UTF-8, no spaces added by the base. At most 256 bytes per line in both directions
-  (the newline not counted). The base accepts `\n` or `\r` as the end of a line and ignores empty lines.
-- Lines that do not start with `{` (ROM boot text after a reset) must be ignored by the Jetson. Resync on the next
-  line that parses.
-- Jetson to base: one command object per line. Base to Jetson: replies, telemetry and events, interleaved, each a
-  whole line (the base never writes half a line).
-- Output buffering: the reply to a command is written first, then any events it raised. Events wait in a queue of
-  23 lines; when it is full the newest event is dropped and `status` field `ev_drops` counts it. Telemetry is never
-  queued: a telemetry line that does not fit the USB buffer is dropped. So read the port continuously.
-- `HELLO` (section 4) marks a restart of the base. Anything pending on the old session failed.
+- The ESP32-S3's own USB port (the socket labelled USB, not UART). On the Jetson it shows up as `/dev/ttyACM*`. The baud
+  rate does not matter.
+- One JSON object per line, UTF-8, at most 256 bytes per line in both directions (the newline not counted). The base
+  accepts `\n` or `\r` as the end of a line and ignores empty lines.
+- Lines that do not start with `{` (text from the chip's start-up) must be ignored.
+- Jetson to base: commands. Base to Jetson: replies, telemetry and events, mixed, each a whole line.
+- The reply to a command is written first, then the events it caused. Events wait in a queue of 23 lines; when it is full
+  the newest is dropped and `ev_drops` in `status` counts it. Telemetry is never queued. So read the port all the time.
+- `HELLO` marks a restart of the base. Everything still waiting for an answer has failed.
 
 ## 2. Commands and replies
 
@@ -44,361 +40,310 @@ Every command line gets exactly one reply line, in order:
 <- {"id":18,"ok":false,"err":"NOT_SEATED"}
 ```
 
-- `id`: echoed first. An integer (echoed as an integer, up to 2^53) or a string. Missing, `null` or a boolean gives
-  `"id":null`. A number that is not an exact integer (`1.5`) is refused with
-  `{"id":null,"ok":false,"err":"BAD_ID"}` (a `stop` or `estop` with such an id is still carried out). Keep string ids
-  under 24 bytes: a reply that would pass 256 bytes is rebuilt with only `id` (cut to 23), `ok`, `err` (and `token`
-  for `arm`); if even that does not fit: `{"id":null,"ok":false,"err":"REPLY_OVERFLOW"}`. Use unique increasing
-  integers.
-- Field order in a reply: `id`, then `val` from `get`, then `ok`, then `err` or the extra fields.
-- Not valid JSON: `BAD_JSON`. Over 256 bytes: `TOO_LONG`. No `cmd`: `NO_CMD`. Unknown `cmd`: `UNKNOWN_CMD` (also every
-  D50 command: `mode`, `aim`, `wrap`, `unwrap`, `tidy`, `decock`).
+- `id` comes back first: a whole number (up to 2^53) or a text. Missing, `null` or true/false gives `"id":null`. A number
+  like `1.5` is refused with `BAD_ID` (a `stop` or `estop` with such an id is still carried out). Keep text ids under 24
+  bytes: a reply that would pass 256 bytes is rebuilt with only `id` (cut to 23), `ok`, `err` (and `token` for `arm`); if
+  even that does not fit: `REPLY_OVERFLOW`. Best: whole numbers that count up.
+- Not valid JSON: `BAD_JSON`. Over 256 bytes: `TOO_LONG`. No `cmd`: `NO_CMD`. Unknown: `UNKNOWN_CMD`.
 - Unknown keys are ignored, a repeated key takes the last value, nested values are skipped.
-- Long actions (`cock`, `fire`, `reel`, `tow`, `retrieve`) reply `ok:true` as soon as they START. Completion is an
-  event (section 4). `jog` ends silently when its time runs out (watch `state`). A refusal replies `ok:false` with
-  `err` and nothing moves.
-- Before the motor starts the base writes a "moving" record to flash (about 20 ms): motion begins slightly after the
-  reply.
-- While an action runs, every other action is refused with `BUSY`. `ping`, `status`, `get`, `set`, `stop`, `estop` and
-  `clear` always answer (`set` and `cal` only after the first 60 ms: `BOOTING`).
+- Long actions (`cock`, `fire`, `reel`, `tow`, `retrieve`, `creep`) answer `ok:true` as soon as they START. How they end
+  is an event (section 4). `jog` ends without an event when its time is up. A refusal answers `ok:false` and nothing moves.
+- Before the motor starts, the base writes "moving" into its flash (about 20 ms), so motion begins a little after the reply.
+- While an action runs every other action is refused with `BUSY`. `ping`, `status`, `get`, `set`, `stop`, `estop` and
+  `clear` always answer.
 
-### Common refusals
-
-Checked by every action that moves the motor, in this order, after the argument checks (`BAD_ARG`):
+### Refusals every motor command can give, in this order
 
 | err | meaning |
 |---|---|
-| `FAULTED` | a fault is latched: `clear` first |
+| `BAD_ARG` | an argument is missing or out of range |
+| `FAULTED` | a fault is latched: look, then `clear` |
 | `BUSY` | another action runs |
-| `BOOTING` | the first 60 ms after start-up (the contacts are still settling) |
+| `BOOTING` | the first 60 ms after start-up |
 | `NO_POWER` | battery under 6 V (USB only) |
-| `HOLDING` | a tow holds the line (state `HOLD`): `cock`, `arm`, `fire` and `jog` are refused; `reel`, `tow`, `retrieve` and `stop` are accepted |
+| `CURRENT_SENSOR` | the motor stands still but the reading says it draws more than 2.5 A: the current wire is off or needs `cal current`. Without that reading nothing may run |
+| `HOLDING` | a tow holds the line (state `HOLD`): `cock`, `arm`, `fire`, `jog` and `creep` are refused; `reel`, `tow`, `retrieve` and `stop` are accepted |
 
 ### Command list
 
-| cmd | arguments | reply extras | what it does |
-|---|---|---|---|
-| `ping` | | `fw`, `t` | link check |
-| `status` | | `phase`, `ready`, `cock_known`, `taut`, `near_release`, `seated`, `edges`, `peak_a`, `tension_cal`, `fw`, `ev_drops`; `why` (fault text, cut to 32) when faulted | the launcher and the latch state |
-| `stop` | | | stops the motor at once. A running action ends with `ABORTED` `why:"stop"`. A held tow lets go of the hold (the worm still holds the line). Never refused |
-| `estop` | | | the same as `stop` (D51 has nothing to park), `why:"estop"` |
-| `clear` | | | clears a latched fault. `STILL_PRESENT` if the cause is still there (a lying contact, a low battery) |
-| `cock` | | | from rest: draws the carriage to the cock stop (`COCKED`), then the take-up winds the cock slack in (`READY`). Already drawn: only what is missing (the rest of the draw, or the take-up). Already `READY`: `COCKED` and `READY` at once. Refusals below |
-| `arm` | | `token` (six digits), `valid_ms` (3000) | the fire token. Needs `READY` |
-| `fire` | `token` (number or numeric string) | | runs on from the cock stop to the release (`FIRED`), then resets to rest (`RESET`). A wrong token burns the arm (`BAD_TOKEN`, then `NOT_ARMED`) |
-| `reel` | `duty` (0 to 1, default 1), `max_n` (N at the dart, default `limit_n`, at most 50), `until` (`stop`, `tension`, `seated`), `max_s` (5 to 600, `seated` only) | | winds line in (BACKWARD). Details below |
-| `tow` | `max_n`, `duty` | | `reel` with `until:"tension"`: holds at `max_n` (`LIMIT` `holding:true`, state `HOLD`) |
-| `retrieve` | `duty` (approach duty, default 0.3), `max_n` (default 20), `max_s` | | `reel` with `until:"seated"`: full duty down to 1.5 m of line, then the approach duty until `SW_SEATED` closes (`SEATED`) |
-| `jog` | `dir` (1 or -1), `ms` (default 300, at most 1500), `motor` (only `"wiper"`) | | deadman move. Details below |
-| `cal` | `what`: `current`, `free`, `factory`, `rest` (`force`), `seated` | | bench calibration and operator confirmations (section 7) |
-| `set` | `key`, `val` | | a setting (section 7) |
-| `get` | `key` | `val` | a setting, or `fw`, `params`, `require_seated`, `require_taut`, `vbat_wired`, `tension_cal`, `rail_deg`, `k_now`, `tow_cap_n` |
+| cmd | arguments | what it does |
+|---|---|---|
+| `ping` | | link check; answers `fw`, `t` (ms since start) |
+| `status` | | answers `phase`, `ready`, `cock_known`, `taut`, `seated`, `edges`, `peak_a`, `tension_cal`, `springs`, `fw`, `ev_drops`, and `why` (the fault text) when faulted |
+| `stop` | | stops the motor at once. A running action ends with `ABORTED` `why:"stop"`. A held tow lets go of the hold (the gearbox still holds the line). Never refused |
+| `estop` | | the same as `stop`, with `why:"estop"` |
+| `clear` | | clears a latched fault. `STILL_PRESENT` if the cause is still there |
+| `cock` | | draws the launcher in small steps, winding the loose line in after each one; ends with `COCKED` and `READY` |
+| `arm` | | answers `token` (six digits) and `valid_ms` (3000). Needs `READY` |
+| `fire` | `token` | the shot: `FIRED`, then `RESET`. A wrong token uses the arm up (`BAD_TOKEN`, then `NOT_ARMED`) |
+| `reel` | `duty` (0 to 1, default 1), `max_n` (default `limit_n`, at most 50), `until` (`stop`, `tension`, `seated`), `max_s` (5 to 600, only with `seated`) | winds line in |
+| `tow` | `max_n`, `duty` | `reel` with `until:"tension"`: pulls up to `max_n` and holds |
+| `retrieve` | `duty` (last part, default 0.3), `max_n` (default 20), `max_s` | `reel` with `until:"seated"`: brings the dart home into the launcher |
+| `creep` | `slack_m` (0 to 2), `max_n` (at most 12, default 6) | the gentle wind-in while the dart drills |
+| `jog` | `dir` (1 or -1), `ms` (default 300, at most 1500) | a short manual move |
+| `cal` | `what`: `current`, `free`, `factory`, `rest` (`force`), `seated` | calibration and what a person has seen (section 7) |
+| `set`, `get` | `key`, `val` | a setting (section 7) |
 
-`cock` refusals (after the common ones):
+### `cock`
+
+From rest it draws the carriage in about 25 steps of 17 degrees (about 10 mm each). After every step the motor runs
+backward and winds in the line the step made loose. Close to a minute in all; telemetry `step` counts. `COCKED` and
+`READY` come together at the end. If it was stopped half way, `cock` again carries on. Already `READY`: both events at
+once, nothing moves. **Treat the launcher as loaded from the moment `cock` is sent.**
 
 | err | when |
 |---|---|
-| `NOT_SEATED` | at rest without `SW_SEATED` closed (no dry fire). Bench only: `set require_seated false` |
-| `HOLDING` | a tow holds the line: `stop` first |
-| `NO_SENSOR` | `SW_HOME` (or `SW_SEATED` with `require_seated`) not fitted |
-| `SWITCH_DISAGREE` | the count says drawn but `SW_HOME` reads home: check by eye (`cal rest` if it really is at rest) |
+| `NOT_SEATED` | at rest and no dart in the launcher (no shot without a dart). Bench tests: `set require_seated false` |
+| `NO_SENSOR` | `SW_HOME` or `SW_SEATED` is not fitted |
+| `SWITCH_DISAGREE` | the count and `SW_HOME` do not agree: look at the carriage (`cal rest` if it really is at the front) |
 
-`arm` and `fire` refusals (after the common ones):
+### `arm` and `fire`
 
 | err | when |
 |---|---|
 | `NOT_COCKED` | not drawn |
-| `SWITCH_DISAGREE` | `SW_HOME` closed while the count says cocked |
-| `NOT_READY` | cocked but the take-up has not run (stopped or faulted): send `cock` again |
-| `NOT_TAUT` | only with the bench option `require_taut true`: the take-up never felt `takeup_n` |
-| `NOT_SEATED` | the dart was not seen in the carriage when the cock started (or the reading was lost by a restart while drawn): look, then `cal seated` |
-| `NOT_ARMED`, `TOKEN_EXPIRED`, `BAD_TOKEN` | `fire` only: no token, older than 3 s, or wrong |
+| `SWITCH_DISAGREE` | `SW_HOME` is closed although the count says drawn |
+| `NOT_READY` | drawn, but the line is not wound in (stopped or faulted): send `cock` again |
+| `NOT_TAUT` | only with `require_taut true`: the last take-up never felt the line |
+| `NOT_SEATED` | the dart was not seen when the cock started (or that was forgotten by a restart): look, then `cal seated` |
+| `NOT_ARMED`, `TOKEN_EXPIRED`, `BAD_TOKEN` | only `fire`: no token, older than 3 s, or wrong |
 
-#### `reel` in detail
+`fire` does not shoot at once: it draws the last 14 degrees to full draw, winds the line tight there, and then runs forward
+through the play to the release. **The shot comes about 9 to 15 s after the command** (up to 30 s when the count was far
+off, about a minute with one spring). `stop` works until the shot.
 
-- `duty` below 0.27 is raised to 0.27 (the current reading needs it).
-- `max_n` is the tension at the DART. Over 50 N is refused `BAD_ARG`. `max_n` 0 or below: `BAD_ARG`.
-- The close-tow cap (D51g, params `tension.tow_cap_m`): with the dart ahead and below, the line turns over the lip
-  roller and pushes the carriage back by T (1 - cos a), a = the rail angle plus the line's angle down to the dart. The
-  closer the dart, the bigger the push. At 40 N the carriage stays on its stop only with the dart beyond 1.6 m, at 50 N
-  beyond 2.4 m (params). The firmware fits that geometry to the two points and lowers `max_n` of a `tow` or a reel in
-  to the cap for the dart distance, estimated as `line_m` minus 0.3 m (the line inside the base); the cap follows
-  `line_m` down while the line comes in. `line_m` unknown: the dart counts as at the lip (about 10 N). With the
-  params of `1.6.0-D51`: about 13 N at 0.5 m of line out, 23 N at 1 m, 40 N at 1.9 m, 50 N from 2.7 m. `get tow_cap_n`
-  gives the cap now; a capped pull's `LIMIT` carries `"capped":true` and the capped `max_n`. `retrieve` is not capped
-  (its approach limit is 20 N).
-- The tension estimate (section 7) is averaged over 200 ms. A pull stops at `max_n` when the average reaches it, or the
-  raw estimate stays at or over it for 30 ms, or the raw estimate plus its rise rate times 60 ms reaches it (a stiff
-  line). The duty tapers over the last 30 percent of `max_n`.
-- `until:"stop"` (reel in): `LIMIT` `holding:false` at `max_n`, state back to `IDLE`. Ends with `stop`, or `ABORTED`
-  `why:"timeout"` after 240 s.
-- `until:"tension"` (the tow): starts at the minimum duty and speeds up only while the line is still slack (under
-  25 percent of `max_n`). At `max_n`: `LIMIT` `holding:true`, state `HOLD` (the worm holds the line, the motor is off).
-  A `tow` sent again while holding at the limit answers at once with `LIMIT` `why:"already at the limit"`. After the
-  rover makes slack, send `stop`, then `tow` again (a held estimate stays at the limit otherwise). While the launcher is
-  at rest, `SW_HOME` opening during a tow (the lip push beat the spring preload anyway) stops it: `LIMIT`
-  `why:"carriage pushed off its stop"`, holding.
-- `until:"seated"` (retrieve): needs the launcher at rest with `SW_HOME` closed (`NOT_AT_REST` otherwise; the dart flies
-  tail first back into the carriage only at HOME). Already seated: `SEATED` at once. Full duty while `line_m` is over
-  1.5 m, then the approach duty. Over `max_n` (default 20 N): `FAULT` `DART_STUCK` "final approach: tension over 20 N".
-  No `SW_SEATED` within `max_s`: `FAULT` `DART_STUCK` "final approach: no SW_SEATED in N s". Without `max_s` the limit is
-  the longer of 20 s and 10 s plus 1.5 times the time at the slowest line speed (v = 0.13 x duty - 0.01 m/s, at least
-  0.02) for the line above 1.5 m at full duty and the last 1.5 m at the approach duty; 600 s with `line_m` unknown.
-- `NEAR_RELEASE`: refused while drawn close to the release (a fire run that was stopped): a backward run would push the
-  pickup pin out, and the pin must be in at the shot. Fire, or stop and `cock` again.
+### `reel`, `tow`, `retrieve`
 
-#### `jog` in detail
+- `duty` below 0.27 is raised to 0.27 (below that the current reading is not good enough).
+- `max_n` is the pull at the DART. Over 50 N: `BAD_ARG`.
+- **Close-tow cap.** With the dart close, the line turns over the front of the launcher and pushes the carriage back. The
+  base lowers `max_n` so that this push stays under what the springs hold. With the present params and two or three
+  springs: 11 N with `line_m` unknown, 13 N at 0.5 m, 23 N at 1 m, 31 N at 1.5 m, 40 N from 2.3 m, 50 N from 3.9 m. With one
+  spring half of that. `get tow_cap_n` gives the present cap; `LIMIT` then carries `"capped":true`. `retrieve` is not capped (20 N).
+- A pull ends at `max_n` when the 200 ms average reaches it, or the raw value stays over it for 30 ms, or it rises so fast
+  that it will be there in 60 ms (a stiff line).
+- `until:"stop"`: at `max_n` `LIMIT` with `holding:false` and back to `IDLE`. After 240 s: `ABORTED` `why:"timeout"`.
+- `until:"tension"` (tow): slow start, faster only while the line is loose. At `max_n`: `LIMIT` with `holding:true`, state
+  `HOLD`: motor off, the gearbox holds the line. A `tow` that is already at its limit answers at once with `LIMIT`
+  `why:"already at the limit"`; if the line was loosened meanwhile, send `stop`, then `tow`. If the carriage is pushed
+  off its place, the tow stops: `why:"carriage pushed off its stop"`.
+- `until:"seated"` (retrieve): only with the launcher at rest (`NOT_AT_REST`). Full speed while `line_m` is over 1.5 m, then slow
+  until `SW_SEATED` closes (`SEATED`, `line_m` = 0). Over `max_n`: fault `DART_STUCK`. Without `max_s` the time limit
+  follows from `line_m`; 600 s when it is not known. 4 m take about 80 s in the simulation.
 
-- Deadman: the motor runs for `ms`, then stops by itself. Sending the same `jog` again before it ends extends it.
-- `dir` 1 (FORWARD) turns the big gear: allowed only at rest (from rest toward the first tooth) and while cocking short
-  of the cock stop. It stops by itself 15 deg before the cock stop (`ABORTED` `why:"would pass the cock stop"`).
-  Refused `WOULD_FIRE` when cocked, firing, or cocking with the count unknown. At rest it needs the dart seated like
-  `cock` (`NOT_SEATED`).
-- `dir` -1 (BACKWARD) winds the reel (line in). It stops by itself at 10 N (`ABORTED` `why:"tension limit"`).
-  `NEAR_RELEASE` as for `reel`.
+### `creep`: the gentle wind-in while the dart drills
+
+Why: the drills press harder into the ground when the line pulls a little (2 to 3 N), and the dart slides about 0.1 m
+toward the rover while its arms swing down.
+
+- `{"cmd":"creep","slack_m":1.0}` starts it. First it takes in up to `slack_m` of loose line (the first 4 cm slowly, in case
+  the line is tight already; it stops as soon as it feels about 3 N), then it winds 10 mm every 0.8 s, at most 0.15 m.
+- `{"cmd":"creep"}` without `slack_m` keeps it alive. Without one for 1.5 s it stops (`why:"host silent"`). When it has ended:
+  `NOT_RUNNING`; a late keep-alive never starts it again. `slack_m` while it runs: `BUSY`.
+- It ends by itself with the event `CREEP`: `length` (all wound), `tension` (two pulses in a row reached `max_n`, or one hard
+  pull of twice that or over 3 A), `host silent`, or `carriage off its stop`. `stop` always works.
+- Refused `NOT_AT_REST` unless the launcher is empty with the carriage at the front, and `DART_SEATED` while the dart is in the launcher.
+- The base cannot feel 3 N well (0.2 to 0.3 A), so length and time are the real limits. **All its numbers are guesses, to be set in
+  the yard test** (`kedge/DART_PULLTEST.md`); they stand together in `config.h` under `creep`.
+
+### `jog`
+
+- The motor runs for `ms`, then stops by itself. The same `jog` sent again before that extends it.
+- `dir` 1 is allowed only at rest, and only until the first tooth moves the carriage (`ABORTED` `why:"the carriage left its
+  stop: use cock"`). Drawn: `WOULD_FIRE`. It needs the dart seated like `cock`.
+- `dir` -1 winds line in. It stops at 10 N (`ABORTED` `why:"tension limit"`).
 
 ## 3. Telemetry
 
-`{"tel":{...}}` at 10 Hz, 20 Hz while the motor runs. Field order is fixed as below.
+`{"tel":{...}}` 10 times a second, 20 times while the motor runs. The order of the fields is fixed.
 
-| field | type | meaning |
-|---|---|---|
-| `state` | string | `IDLE`, `READY` (idle, cocked and taken up), `COCK`, `TAKE_UP`, `FIRE` (also the reset), `REEL`, `TOW`, `RETRIEVE`, `HOLD`, `JOG`, `FAULT` |
-| `phase` | string | `REST`, `COCKING` (partly drawn), `COCKED`, `FIRING`, `RESETTING` |
-| `cock_deg` | number \| null | big gear angle, wiper deg forward from rest (cock stop 395, release 432.7). Null while the count is unknown (a fresh build before its first draw, a restart while drawn). The count only errs ahead of the truth (up to about 36 deg) |
-| `wiper_deg` | number | wiper angle from the index cam, multi-turn, FORWARD positive |
-| `rpm` | number | wiper rpm, signed (measured between cam edges, else the nominal speed at the duty) |
-| `amps` | number | wiper current (A) |
-| `line_m` | number \| null | line out estimate: counts down while the reel winds. Null after a shot until `set line_m` or `SEATED`, and after a start-up without a saved record |
-| `tension_n` | number \| null | the tension estimate at the dart while the reel winds or holds (`TAKE_UP`, `REEL`, `TOW`, `HOLD`, `RETRIEVE`, backward `JOG`); null otherwise. There is no load cell in D51 |
-| `sw` | object | CLOSED contacts only, value 1 (absent = open): `H` `SW_HOME` (carriage on its front stop), `S` `SW_SEATED` (dart tail on the pusher; open whenever the carriage is drawn, seated or not), `I` `SW_INDEX` (on a cam land) |
-| `fault` | string \| null | latched fault code (section 6) |
-| `vbat` | number \| null | battery volts. About 0 with the battery unplugged. Null only when `vbat_wired` is false |
-
-Examples (simulation: at rest with the dart in, ready to fire, holding a tow):
+| field | meaning |
+|---|---|
+| `state` | `IDLE`, `READY` (idle, drawn, line wound in), `COCK`, `FIRE` (also the run back to rest), `REEL`, `TOW`, `RETRIEVE`, `CREEP`, `HOLD`, `JOG`, `FAULT` |
+| `phase` | `REST`, `COCKING` (partly drawn), `COCKED`, `FIRING`, `RESETTING` |
+| `cock_deg` | how far the big gear is drawn, degrees from rest (stops at 411, release at 432.7). `null` when not known. The count may run ahead of the truth (up to about 70 degrees), never behind |
+| `wiper_deg` | main shaft angle, counts on over many turns, FORWARD positive |
+| `rpm`, `amps` | main shaft speed (signed) and motor current |
+| `line_m` | line out, estimated. `null` after a shot until `set line_m` or `SEATED` |
+| `tension_n` | estimated pull at the dart while line is wound or held, else `null` |
+| `sw` | only the CLOSED contacts, value 1: `H` `SW_HOME`, `S` `SW_SEATED`, `I` `SW_INDEX` |
+| `fault` | latched fault code or `null` |
+| `vbat` | battery volts (about 0 with the battery unplugged; `null` only with `vbat_wired false`) |
+| `step` | only in `COCK` and `FIRE`: the number of the present step |
 
 ```
-{"tel":{"state":"IDLE","phase":"REST","cock_deg":null,"wiper_deg":0,"rpm":0,"amps":0,"line_m":0,"tension_n":null,"sw":{"H":1,"S":1},"fault":null,"vbat":12.4}}
-{"tel":{"state":"READY","phase":"COCKED","cock_deg":394.5,"wiper_deg":289.6,"rpm":0,"amps":0,"line_m":0,"tension_n":null,"sw":{"I":1},"fault":null,"vbat":12.4}}
-{"tel":{"state":"HOLD","phase":"REST","cock_deg":-14.2,"wiper_deg":-1499.5,"rpm":0,"amps":0,"line_m":3.15,"tension_n":30.4,"sw":{"H":1},"fault":null,"vbat":12.4}}
+{"tel":{"state":"IDLE","phase":"REST","cock_deg":null,"wiper_deg":0,"rpm":0,"amps":0,"line_m":null,"tension_n":null,"sw":{"H":1,"S":1},"fault":null,"vbat":12.4}}
+{"tel":{"state":"COCK","phase":"COCKING","cock_deg":149.9,"wiper_deg":124.7,"rpm":0,"amps":0,"line_m":null,"tension_n":null,"sw":{},"fault":null,"vbat":12.4,"step":9}}
+{"tel":{"state":"READY","phase":"COCKED","cock_deg":410.4,"wiper_deg":217,"rpm":0,"amps":0,"line_m":null,"tension_n":null,"sw":{"I":1},"fault":null,"vbat":12.3}}
+{"tel":{"state":"HOLD","phase":"REST","cock_deg":-25.6,"wiper_deg":-1436.8,"rpm":0,"amps":0,"line_m":3.63,"tension_n":29.4,"sw":{"H":1},"fault":null,"vbat":12.2}}
 ```
 
-Line length forms: normal (every field, unknown as `null`); lean (if the normal line passes 256 bytes: one decimal less,
-null fields left out, `"lean":true` at the end; an absent field means null); truncated (`state`, `phase`, `fault`,
-`"trunc":true`). The Jetson must accept all three.
+A line that would pass 256 bytes is sent with fewer decimals and without the `null` fields (`"lean":true`), and if that is still
+too long as `state`, `phase`, `fault`, `"trunc":true`. The Jetson must accept all three.
 
 ## 4. Events
 
-`{"evt":"NAME","t":<ms since boot>, ...}` (`HELLO` has no `t`). Ignore unknown events and unknown fields.
+`{"evt":"NAME","t":<ms since start>, ...}` (`HELLO` has no `t`). Ignore unknown events and fields.
 
 | evt | fields | when |
 |---|---|---|
-| `HELLO` | `fw` (`base-2.0.0`), `reset` (`POWERON`, `BROWNOUT`, `PANIC`, `WATCHDOG`, `SOFTWARE`, `USB`, `EXTERNAL`, `DEEPSLEEP`, `OTHER`), `pwm` (false: a PWM pin failed and the bridge stays disabled: do not run) | once at start-up. Treat it as a new session |
-| `BOOT` | `fw`, `record` (a saved state was found), `was_moving` (power was lost mid-motion), `phase`, `cock_known`, `ready`, `home`, `seated` | 60 ms after start-up, once the contacts settled (section 9) |
-| `COCKED` | `ok`, `cock_deg` (null when unknown), `seated` (the dart was seen in the carriage at the cock) | drawn to the cock stop (or already drawn) |
-| `READY` | `ok`, `taut` (the take-up felt `takeup_n`), `tension_n`; after a take-up run also `by` (`length` or `tension`) and `wound_m` | the take-up ended (or at once when already taken up). Fire only from `READY` |
-| `FIRED` | `cock_deg` (where the release was seen; null when the count was unknown) | `SW_HOME` closed during `fire`: the carriage was released. `line_m` becomes null |
-| `RESET` | `ok` | the big gear is back at rest after a shot |
-| `SEATED` | | `SW_SEATED` closed during `retrieve` (`line_m` set to 0), or at once when already seated |
-| `LIMIT` | `tension_n`, `max_n`, `why` (`tension limit`, `already at the limit`, `carriage pushed off its stop`), `capped` (only when the close-tow cap lowered `max_n`), `holding` | a reel reached `max_n` (holding for a tow) |
-| `STALL` | | the wiper stalled (right after the `FAULT` with code `STALL`) |
+| `HELLO` | `fw`, `reset` (`POWERON`, `BROWNOUT`, `PANIC`, `WATCHDOG`, `SOFTWARE`, `USB`, `EXTERNAL`, `DEEPSLEEP`, `OTHER`), `pwm` (false: the motor outputs could not be set up and stay off) | once at start-up |
+| `BOOT` | `fw`, `record`, `was_moving` (power was lost during a move), `phase`, `cock_known`, `ready`, `home`, `seated` | 60 ms after start-up (section 9) |
+| `COCKED` | `ok`, `cock_deg` (or null), `seated` (the dart was there when the cock started) | drawn |
+| `READY` | `ok`, `taut` (the last take-up felt the line), `steps` | right after `COCKED`: ready to `arm` |
+| `FIRED` | `cock_deg` (or null), `steps` | the carriage flew to the front: the shot. `line_m` becomes null |
+| `RESET` | `ok` | the big gear is back at rest |
+| `SEATED` | | the dart is home, `line_m` 0 |
+| `LIMIT` | `tension_n`, `max_n`, `why` (`tension limit`, `already at the limit`, `stalled at the limit`, `carriage pushed off its stop`), `capped`, `holding` | a pull reached its limit |
+| `CREEP` | `why`, `wound_m`, `tension_n` | the gentle wind-in ended |
+| `STALL` | | right after a `FAULT` with code `STALL` |
 | `FAULT` | `code`, `why` | a fault latched (section 6) |
-| `ABORTED` | `what` (the state that was running, or `HOST`), `why` (`stop`, `estop`, `timeout`, `would pass the cock stop`, `tension limit`, `host silent`) | an action ended without completing. A `stop` you sent yourself also gives one. The host watchdog sends two: the stopped state with `why:"stop"`, then `what:"HOST"` |
-| `OVERFLOW` | (no `t`) | an event did not fit 256 bytes (should never happen) |
+| `ABORTED` | `what` (the state that ran, or `HOST`), `why` | an action ended early, also by your own `stop`. The host watchdog sends two: the state with `why:"stop"`, then `what:"HOST"`, `why:"host silent"` |
+| `OVERFLOW` | | an event did not fit 256 bytes (should never happen) |
 
-Example (simulation): `cock` from rest: reply `{"id":2,"ok":true}`, about 6 s later
-`{"evt":"COCKED","t":6445,"ok":true,"cock_deg":394.5,"seated":true}`, about 6 s after that
-`{"evt":"READY","t":12025,"ok":true,"taut":true,"tension_n":3.1,"by":"tension","wound_m":0.243}`.
+## 5. The shot, step by step
 
-## 5. The shot cycle and the take-up
-
-Wiper deg forward from rest (params D51, the launch train of `base/spec/D51.md`):
-
-| angle | what happens |
+| main shaft degrees from rest | what happens |
 |---|---|
-| 0 | rest: the big gear tooth gap faces the rack, the carriage is on its front stop (`SW_HOME` closed) |
-| 9 | the first tooth takes the rack: the carriage starts back, `SW_HOME` opens. The count is re-zeroed here |
-| 335 to 395 | the last 60 deg of the draw at slow duty (140 of 255) |
-| 395 | the cock stop (`cock_stop_deg`, at most 30 deg short of the release) |
-| 432.7 | the relieved last tooth lets the rack go: the carriage flies forward and closes `SW_HOME` (the shot). The count is re-zeroed here too |
-| 528.8 | the reset stops here (25 deg before the next rest: never into the next draw) |
-| 553.8 | one big gear turn: the next rest |
+| 0 | rest: the gap in the big gear's teeth faces the carriage, `SW_HOME` closed |
+| about 9 | the first tooth has moved the carriage 4 mm: `SW_HOME` opens and sets the count |
+| 9 to 411 | the draw: 17 degrees forward, then backward until the line is tight, again and again. The last 70 degrees slowly |
+| 411 | `COCKED`, `READY` (97 percent of the draw) |
+| 424.8 to 432.7 | `fire`: full draw. The carriage stands on the flat top of the last tooth, the motor current falls: that is how the firmware knows it is there. Here it winds the line tight once more |
+| 432.7 | the last tooth lets go: the shot. `SW_HOME` closes and sets the count again |
+| 528.8 | the motor stops 25 degrees before the next rest |
 
-The take-up (D51.md state 3): the draw takes the dart back with the carriage, so about 0.241 m of line lies loose
-between the reel eye and the dart tail. After the cock stop the wiper runs BACKWARD at 30 percent: the backstop holds
-the big gear and the rotor winds the loose line in. The main stop is the wound length: `takeup_m` (0.26 m, about 1.3
-wiper turns with a full spool) of line counted from the end of the cock, from the index count and the spool radius
-(the full spool while the dart is seated). It stops earlier if the tension estimate reaches `takeup_n` (3 N): 3 N is
-only about 0.2 A above free running, so the current is a poor main signal. A stopped take-up carries on where it was
-at the next `cock`.
-
-The fire run starts from the cock stop, so the pickup pin is pulled in (22.4 deg of forward travel) long before the
-release.
-
-The angle count: `SW_INDEX` reads 6 lands per wiper turn (24 deg closed, 36 deg open). Both edges of a land are
-references. Between edges the count runs on a motor model (duty, battery voltage, current). A missing edge while
-driving (cam or contact broken) is `FAULT` `ANGLE_SENSOR`, or `STALL` if the current says the shaft stopped. The two
-`SW_HOME` edges re-zero the count, resolved at the next cam edge so the count can only run ahead of the truth: the
-launcher then stops early, never late.
+How the angle is known: the six bumps under `SW_INDEX` give two edges each, between them a model of the motor runs. In every
+step the firmware also feels in the motor current when the springs begin to pull, so the play does not add up. All errors go
+one way: the count runs ahead, so a draw ends early and never late. With one spring or rubber bands (`springs` 1 or 0) the pull
+is too small to feel: the firmware then counts with more margin, stops the draw earlier, and `fire` goes on in steps until `SW_HOME`
+says that the carriage flew.
 
 ## 6. Faults and safety
 
-### Interlocks (as the firmware applies them)
+### What the firmware never does
 
-- No dry fire: `cock` needs `SW_SEATED` closed at rest; the reading is latched for the draw (`SW_SEATED` cannot read a
-  drawn carriage). If `SW_SEATED` opens well before `SW_HOME` in the first part of a cock (the dart taken out at the
-  command), the latch is cleared and `arm` says `NOT_SEATED`.
-- Fire only from `READY` (cocked and taken up) with a fresh token from `arm`.
-- Never forward by jog past the cock stop, and never forward at all from `COCKED`.
-- No backward run close to the release (`NEAR_RELEASE`).
-- `SW_HOME` closed for 100 ms while the count says drawn (and no fire runs): `FAULT` `SWITCH_DISAGREE` "SW_HOME closed
-  while cocked". The spring cannot let go by itself (worm and backstop), so the contact is lying: trust the count.
-- A chattering `SW_HOME` at the start of a cock faults before its edge can set the count.
-- The tow cap at the dart is 50 N, lower with the dart close (the close-tow cap, section 2); the tow stops if the
-  carriage is pushed off its stop anyway.
-- Host watchdog: with `host_timeout_s` above 0, no line from the Jetson for that long while the motor runs is `stop`
-  plus `ABORTED` `what:"HOST"`.
+- No shot without: a dart seen at the start of the cock, `READY`, a fresh token, and `fire`. No other command can go past the
+  cock stop. A `jog` never draws the launcher.
+- `SW_HOME` closed for 0.1 s while the count says drawn: fault, the count is trusted. The spring cannot let go by itself,
+  so the contact is lying.
+- If the motor still pulls after the "shot", there was none (the contact lied): the launcher counts as still drawn.
+- Host watchdog: with `host_timeout_s` above 0, no line from the Jetson for that long while the motor runs means stop.
+  The Jetson program always sets it to 2.5 s.
+- If the part of the program that reads the USB port hangs for 2.5 s, the motor stops. If the control loop hangs for 0.6 s,
+  the board restarts and the motor is off.
 
-### Current protection (D8, D33)
+### Current limits
 
-| state | trip (30 ms over, ignored for 50 ms after a start) |
+| state | limit (30 ms over it, ignored for 50 ms after a start) |
 |---|---|
-| `COCK`, `FIRE` | `cock_trip_a` 6.5 A |
-| `TAKE_UP` | 3.0 A |
-| `REEL` (reel in) and the reset | `trip_a` 5.0 A |
-| `TOW` | `tow_trip_a` 6.5 A on the 200 ms average (the tension estimate is the real limit) |
-| `RETRIEVE` approach | 1 A above what `max_n` needs, at least 3 A |
-| `JOG` | 3.0 A (forward: 6.5 A) |
-| any state | 17 A hard trip (fuse 20 A) |
-
-A trip is `FAULT` `OVERCURRENT`. A shaft that stops with current flowing (no cam edge, current near the stall current
-for the duty) is `FAULT` `STALL`.
+| `COCK`, `FIRE` | `cock_trip_a` 8.0 A (params) |
+| take-ups | 3.0 A means "tight", not a fault |
+| `REEL`, run back to rest | `trip_a` 5.0 A |
+| `TOW` | `tow_trip_a` 6.5 A as a 200 ms average (the pull limit comes first) |
+| last part of `RETRIEVE` | 1 A more than `max_n` needs, at least 3 A |
+| `JOG` backward | 3.0 A |
+| always | 17 A |
 
 ### Fault codes
 
-| code | why (examples) |
+| code | why (texts) |
 |---|---|
 | `STALL` | "wiper stalled" |
-| `OVERCURRENT` | "wiper over 6.5 A", "wiper over 6.5 A (200 ms average)" |
+| `OVERCURRENT` | "wiper over 8.0 A", "wiper over 6.5 A (200 ms average)" |
+| `CURRENT_SENSOR` | "motor on but no current: check its wires" |
 | `ANGLE_SENSOR` | "SW_INDEX edge overdue (index cam or contact)", "SW_INDEX contact chattering" |
-| `SWITCH_DISAGREE` | "SW_HOME closed while cocked", "SW_HOME opened at the wrong angle", "SW_HOME contact chattering", "SW_HOME closed but the saved state is cocked" |
-| `BROWNOUT` | "battery sagged under load" (under `vbat_low` for 300 ms while the motor runs) |
-| `BAD_STATE` | "carriage not drawn (SW_HOME still closed): rack not engaged", "carriage slipped home while cocking", "no release seen (SW_HOME did not close)", "release at the wrong angle", "reset ended with the carriage off its stop", "cocking took too long", "take-up took too long", "fire cycle took too long" |
+| `SWITCH_DISAGREE` | "SW_HOME closed while cocking: look first", "SW_HOME closed while cocked", "SW_HOME contact chattering", "SW_HOME opened at the wrong angle", "spring felt but SW_HOME stays closed", "SW_HOME closed but the spring still pulls", "SW_HOME closed but the saved state is cocked" |
+| `BROWNOUT` | "battery sagged under load" (under `vbat_low` for 0.3 s while the motor runs) |
+| `BAD_STATE` | "carriage not drawn (SW_HOME still closed): rack not engaged", "no spring felt: wire, pin, gear, or set springs", "cocking made no progress", "cocking took too long", "no release seen (SW_HOME did not close)", "fire cycle took too long", "SW_HOME opened while resetting", "reset ended with the carriage off its stop", "cannot write to flash: position not safe" |
 | `DART_STUCK` | "final approach: tension over 20 N", "final approach: no SW_SEATED in N s" |
 
-### Fault response
-
-A fault stops the motor at once, cancels the token, and settles the phase on what the contacts and the count support:
-a fault during a fire run before the release leaves the launcher `COCKED` with `near_release` (no backward run; fire
-again to empty it); a fault with the count lost (`ANGLE_SENSOR`) leaves a drawn launcher `COCKED` with the angle
-unknown (`cock` only takes up, it never drives forward again; the only way on is a shot, which runs until `SW_HOME`
-closes). `clear` (when the cause is gone), then repeat the action.
+A fault stops the motor at once and uses up the token. What the launcher is afterwards follows from the contacts and the count:
+when in doubt it counts as drawn with the angle unknown. Then `cock` only winds the line in, it never draws further, and the
+way out is a shot. Look, `clear`, repeat the action.
 
 ## 7. Calibration and settings
 
-The tension law (D51.md section 8, physics D51):
+The pull is worked out from the motor current:
 
 ```
-T_dart = k_n_per_a x (25.5 / r_pack) x (I - free_a) + tension_offset_n
+T_dart = k_n_per_a x (29 / r_pack) x (I - free_a) + tension_offset_n
 ```
 
-`r_pack` (mm) is the spool pack radius from the line on the spool: 18 mm empty, 25.5 mm full (20 m). With `line_m`
-unknown the empty spool is assumed (the highest estimate: a tow stops early, never late), except while the dart is
-in the carriage (seated, or seated at the cock while drawn): then all the line is on the spool. `get k_now` gives `k_n_per_a x 25.5 / r_pack` at the present fill.
+`r_pack` is the radius of the line on the drum: 20 mm empty, 29 mm with all 12 m. With `line_m` unknown the empty drum counts (the
+highest estimate: a pull stops early). `get k_now` gives `k_n_per_a x 29 / r_pack` at the present fill.
 
-Settings (`set` / `get`; kept in flash unless noted; the motor and tension constants, the trips, the cock stop and the
-take-up settings are refused `BUSY` while the motor runs or a tow holds):
+Settings (`set` / `get`). Those set on the bench are kept in flash, all others follow the firmware. The motor numbers are refused
+with `BUSY` while the motor runs or a tow holds. An unknown key gives `BAD_KEY`, a value outside its range `OUT_OF_RANGE`.
 
 | key | default | range | meaning |
 |---|---|---|---|
-| `k_n_per_a` | params `tension.k_n_per_a` (11.7 in `1.6.0-D51`) | 0.1 to 200 | tension law slope (N per A at the full spool). Setting it (or the offset) marks the tension calibrated (`tension_cal`) |
-| `tension_offset_n` | params `tension.offset_n` (-1.5) | -50 to 50 | tension law offset (the rotor and drag disc) |
-| `free_a` | 1.5 | 0 to 10 | free running current |
-| `amps_per_volt` | 12.5 | 1 to 200 | BTS7960 IS scale |
-| `offset_a` | 0 | 0 to 5 | current zero |
-| `limit_n` | 40 | 1 to 50 | default `max_n` for `reel` and `tow` |
-| `line_m` | | 0 to 100 | line out (not a flash setting: the position record keeps it) |
-| `trip_a` | 5.0 | 3 to 19 | reel-in trip |
-| `cock_trip_a` | 6.5 | 3 to 19 | cock and fire trip |
-| `tow_trip_a` | 6.5 | 3 to 19 | tow trip (200 ms average) |
-| `vbat_low` | 9.9 | 6 to 12 | brownout threshold |
-| `cock_stop_deg` | 395 | 300 to 402.7 | the cock stop (at least 30 deg short of the release) |
-| `takeup_n` | 3.0 | 0.5 to 15 | take-up early stop (tension) |
-| `takeup_m` | 0.26 | 0.05 to 1.0 | take-up main stop (wound length) |
-| `host_timeout_s` | 0 | 0 to 600 | host watchdog (0 = off; not kept across a boot) |
-| `require_seated` | true | bool | `cock` needs `SW_SEATED` (not kept across a boot) |
-| `require_taut` | false | bool | `arm` also needs a take-up that felt `takeup_n` (bench option, not kept across a boot) |
-| `vbat_wired` | true | bool | the battery divider is fitted (not kept across a boot) |
+| `springs` | 3 | 0, 1, 2, 3 | how many launch springs are fitted (0 = rubber bands). Only at rest (`NOT_AT_REST`). Set it before the first cock and after every change |
+| `k_n_per_a` | 17.0 (params) | 0.1 to 200 | newtons per amp at the full drum. Setting it or the offset marks the pull as calibrated (`tension_cal`) |
+| `tension_offset_n` | -1.5 (params) | -50 to 50 | offset of that law |
+| `free_a` | 1.5 (params) | 0 to 10 | current of the motor running free |
+| `amps_per_volt` | 12.5 | 1 to 200 | scale of the driver board's current output |
+| `offset_a` | 0 | 0 to 5 | its zero |
+| `limit_n` | 40 | 1 to 50 | default `max_n` |
+| `line_m` | | 0 to 100 | line out |
+| `trip_a`, `cock_trip_a`, `tow_trip_a` | 5, 8, 6.5 | 3 to 19 | current limits |
+| `vbat_low` | 9.9 | 6 to 12 | low battery under load |
+| `cock_stop_deg` | 411 | 300 to 419.8 | where the draw stops |
+| `takeup_n` | 5.0 (params) | 0.5 to 15 | "the line is tight" in the take-ups |
+| `host_timeout_s` | 0 | 0 to 600 | host watchdog (0 = off; not kept) |
+| `require_seated` | true | | `cock` needs the dart (not kept) |
+| `require_taut` | false | | `arm` needs a take-up that felt the line (not kept) |
+| `vbat_wired` | true | | the battery divider is fitted (not kept) |
 
-`cal` actions:
+Only `get`: `fw`, `params`, `tension_cal`, `rail_deg`, `k_now`, `tow_cap_n`.
 
-| what | does |
+| `cal` what | does |
 |---|---|
-| `current` | motor stopped: the present IS reading becomes the zero (`offset_a`) |
-| `free` | during a slack reel in (running at least 0.8 s, not a tow or take-up): the present current becomes `free_a` |
-| `factory` | the bench settings back to the defaults; `tension_cal` false |
-| `rest` | the operator saw the launcher empty with the carriage home: phase `REST`, count unknown. `SWITCH_DISAGREE` if `SW_HOME` is open (`"force":true` when the contact is known broken) |
-| `seated` | while drawn: the operator saw the dart in the carriage and tied on (the latch lost by a restart) |
+| `current` | motor stopped: the present reading becomes zero amps |
+| `free` | while line is wound in without a load (at least 0.8 s): the present current becomes `free_a` |
+| `factory` | all bench settings back to the firmware's own |
+| `rest` | a person has seen that the launcher is empty and the carriage at the front. `SWITCH_DISAGREE` if `SW_HOME` is open (`"force":true` when that contact is known to be broken) |
+| `seated` | a person has seen the dart in the drawn launcher, tied on |
 
-CALIBRATION.md walks through all of them.
+CALIBRATION.md goes through them one by one.
 
-## 8. Typical mission (D51.md section 6)
+## 8. A mission
 
 ```
--> cock                       <- COCKED {seated:true}, READY {by, wound_m}
+-> cock                       <- COCKED {seated:true}, READY           about a minute
 -> arm                        <- token
--> fire {token}               <- FIRED, RESET
--> set line_m 4.8             (the landing estimate)
-   (the dart anchors itself)
--> tow max_n 15               <- LIMIT {holding:true}        the check pull
--> stop; tow max_n 40         <- LIMIT {holding:true}        each tow round (the rover makes slack in between)
+-> fire {token}               <- FIRED, RESET                          the shot after about 10 s
+-> set line_m 6.2             (where the dart landed)
+   (the dart rights itself; when it says "deploy + drills":)
+-> creep slack_m 1.0; creep, creep, ...   <- CREEP {why}
+   (the dart says it is anchored)
+-> tow max_n 15               <- LIMIT {holding:true}                  the check pull
+-> stop; tow max_n 40         <- LIMIT {holding:true}                  each tow round
 -> stop                       <- ABORTED {what:HOLD}
    (the dart releases)
--> retrieve duty 0.3 max_n 20 max_s N   <- SEATED
+-> retrieve                   <- SEATED
 ```
 
-In the PC simulation a cock takes about 6 s and the take-up about 6 s more; the fire cycle about 1.2 s; a retrieve of
-4 m about 50 s.
+## 9. Power loss
 
-## 9. Power loss and the saved state
+The gearbox and the one-way bearing hold everything where it stopped. The base writes "moving" into flash before every move and the
+final position after it. After a start it never moves by itself; `BOOT` says what is known:
 
-The worm self-locks and the backstop holds the big gear, so the mechanism stays where it stopped. The base keeps a
-position record in flash: at every motion start it is written with "moving" set (the motor starts only once that write
-is done), and again with the final state once the motor stopped. At the next start the base never moves by itself; the
-`BOOT` event says what is known:
-
-- `SW_HOME` closed: `REST`. The count comes back from an idle record at rest, else it is unknown until the next draw.
-  An idle record that says drawn while `SW_HOME` reads home: the contact is lying or the carriage was let down by hand:
-  the drawn state is kept and `FAULT` `SWITCH_DISAGREE` "SW_HOME closed but the saved state is cocked" (check by eye,
-  `cal rest` if it is really at rest).
-- `SW_HOME` open with an idle drawn record: `COCKING` or `COCKED` as saved, with the take-up flags.
-- Power lost during a fire run before the release: `COCKED`, count unknown, `near_release` set (fire to empty it).
-- `SW_HOME` open otherwise (a cut while cocking, no record): `COCKED` with the count unknown and the seated reading lost.
-  `cock` runs only the take-up; `arm` says `NOT_SEATED` until the operator looks and sends `cal seated`. Then fire.
-- `line_m` comes back from an idle record; otherwise null (send `set line_m`).
-
-Recovery after `BOOT`:
-
-| what the base reports | recovery |
+| what it finds | what it reports |
 |---|---|
-| phase `REST`, `H` and `S` closed | none |
-| phase `REST`, `S` open, line out | `retrieve` (after the dart releases) |
-| phase `COCKED` or `COCKING` | the only way out is a shot: `cock` (take-up), look at the dart, `cal seated` if asked, point the rover at a clear area at least 6 m long with the tether on, `arm`, `fire` |
-| `FAULT` `SWITCH_DISAGREE` at boot | look at the carriage: at rest, `cal rest` and `clear`; drawn, fix the contact and `clear` |
+| `SW_HOME` closed | `REST` |
+| `SW_HOME` closed, but the record says drawn | the drawn state is kept, fault `SWITCH_DISAGREE`: look at the carriage. Really at the front: `cal rest`, then `clear`. Drawn: repair the contact, `clear` |
+| `SW_HOME` open, stopped properly before | `COCKING` or `COCKED` as before, nothing lost |
+| `SW_HOME` open, power lost during a move, or no record | `COCKED`, angle unknown, dart not confirmed |
 
-## 10. Changes for the Jetson in base-2.0.0
+In the last case the only way out is a shot: `cock` (winds the line in), look at the dart, `cal seated`, point the launcher at a free
+area with the line tied on, `arm`, `fire`. It may take up to a minute until the shot.
 
-Against the D50 contract (`base-1.3.1`):
+## 10. Changes from `base-2.0.0`
 
-- Gone: `mode`, `aim`, `wrap`, `unwrap`, `tidy`, `decock` and `cal decock`, `cal cock_rest`, `cal drum`, the drum jogs
-  (`jog` `motor:"drum"`), the HX711 load cell, the AS5600. Gone telemetry fields: `mode`, `drum_deg`, `drum_pos`,
-  `pitch_deg`, `cock`, `wraps`. Gone events: `MODE`, `AIMED`, `WRAPPED`, `TIDIED`, `UNWRAPPED`. Gone errors with them
-  (`NOT_IN_LAUNCH`, `WRAPS_ON`, `BACKSTOP`, `LOADED_UNKNOWN`, `PHASE_UNKNOWN` and the rest).
-- New: `tow` and `retrieve` as their own commands (both are `reel` with `until` set); `cal rest` and `cal seated`;
-  `READY` (the take-up done, with `by` and `wound_m`), `COCKED` `seated`; telemetry `phase`, `cock_deg`, state `READY`
-  and `TAKE_UP`; `sw` keys `H`, `S`, `I` only; errors `NOT_READY`, `NOT_TAUT`, `NEAR_RELEASE`, `WOULD_FIRE`.
-- `tension_n` in telemetry is now the current estimate while the reel winds or holds (there is no load cell).
-- The tow cap at the dart is 50 N (was 70), and lower with the dart close: `LIMIT` `capped`, `get tow_cap_n` (D51g).
-- `estop` is the same as `stop`.
-- The rail is fixed at 34 deg (`get rail_deg`): the rover is placed so the target is at the landing range (about
-  4.3 m, physics D51g).
+- The cock runs in small steps with a take-up after each; the separate state `TAKE_UP`, the key `takeup_m`, the refusal and status
+  field `NEAR_RELEASE` / `near_release`, and `by`, `wound_m`, `tension_n` in `READY` are gone. New: `step` in telemetry, `steps` in `READY` and `FIRED`.
+- `fire` answers at once but shoots about 10 s later.
+- New: `creep`, state and event `CREEP`; `springs`; refusal and fault `CURRENT_SENSOR`; refusals `DART_SEATED`, `NOT_RUNNING`.
+- `cock_stop_deg` 411, `cock_trip_a` 8, 12 m of line on a drum of 20 to 29 mm.
+- Bench settings that were never set follow the firmware's params, also after an update.

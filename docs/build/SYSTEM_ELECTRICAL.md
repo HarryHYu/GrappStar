@@ -2,18 +2,17 @@
 
 Diagram: `system_electrical.svg` / `system_electrical.png` (source `system_electrical.dot`). The ESP32 pin
 table is owned by `firmware/base/WIRING.md` and `firmware/base/grappstar_base/pins.h`; this page shows how the
-whole rover is powered and connected. If this page and WIRING.md ever disagree on a pin, WIRING.md wins. The base is
-the D51 fire-and-reel MVP (firmware `base-2.0.0`): one wiper motor on one BTS7960, three contacts, no drum branch, no
-AS5600 and no load cell.
+whole rover is powered and connected. If this page and WIRING.md ever disagree on a pin, WIRING.md wins. The base has
+one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.0`).
 
 ## 1. What is on the rover
 
 | Block | Part | Powered from |
 |---|---|---|
 | Battery | Zeee 3S LiPo 5200 mAh, XT60 (9.9 V empty in use, 11.1 V nominal, 12.6 V full) | |
-| Wiper branch | XT60 lead #2 with the 20 A fuse, BTS7960 module, 12 V wiper motor (red and black only; never wire the green park wire, it may switch +12 V: tape it off). FORWARD cocks and fires, BACKWARD reels | LiPo |
+| Wiper branch | XT60 lead #2 with the 20 A fuse, BTS7960 module, 12 V wiper motor (red and black only; never wire the green park wire, it may switch +12 V: tape it off). FORWARD draws and fires, BACKWARD winds line in | LiPo |
 | Base brain | ESP32-S3 DevKitC-1 (any variant) | Jetson USB (the port marked USB, not UART) |
-| Sensors on the ESP32 | three printed contacts (M3 screw head on an M3 nut): SW_HOME, SW_SEATED, SW_INDEX (the 6-land cam on the wiper shaft: the angle count); the battery divider | ESP32 internal pull-ups |
+| Sensors on the ESP32 | three printed contacts (green levers, two screws that touch when pressed): SW_HOME, SW_SEATED on the rail, SW_INDEX on the gear stand (the six bumps of the main gear: the angle count); the battery divider | ESP32 internal pull-ups |
 | Jetson | Orin Nano Super dev kit | XT60 lead #1 (10 A fuse) to a 5.5 x 2.5 mm barrel pigtail |
 | Video in | Lockmaner RC832 5.8 GHz receiver, AV (yellow RCA) out to the DIGITNOW USB capture, which plugs into the Jetson | XT60 lead #1 branch (12 V class input) |
 | Rover camera | Razer Kiyo X | Jetson USB |
@@ -103,7 +102,8 @@ Jetson, battery out), and in step 8 expect only the RC832 and ESP32 LEDs. Multim
     Nothing moves until a command is sent.
 
 Emergency stop: send `estop`. If that does not stop it, pull lead #2's XT60 (or its 20 A fuse): that kills the
-motor and leaves the Jetson running. D51 has no de-cock: a cocked launcher stays cocked until a shot. Pull the main battery plug only if that is not enough.
+motor and leaves the Jetson running. A drawn launcher stays drawn until a shot, also with the power off. Pull the main battery plug
+only if that is not enough.
 
 Shut-down order (every time): `estop`, then `sudo shutdown now` on the Jetson and wait for its LED to go off, then
 unplug the battery.

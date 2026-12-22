@@ -25,7 +25,8 @@ struct WiperDrive {
   int outDir = 0, lastDir = 0;    // what the bridge gets
   float outDuty = 0;
   uint32_t stopT = 0, startT = 0, dutyT = 0;     // dutyT: the output duty last changed here (steady current after it)
-  float ampsRaw = 0, amps = 0, peakA = 0; int tripN = 0;
+  float ampsRaw = 0, amps = 0, zeroA = 0; int tripN = 0;
+  float inertA = 0;               // the part of the current that only speeds the shaft up (the logic works it out): no reason to trip
   bool overcurrent = false;       // latched until clearLatches()
 
   void want(int dir, int duty) { wantDir = dir; wantDuty = dir ? (duty < 0 ? 0 : duty > 255 ? 255 : duty) : 0; }
@@ -40,13 +41,14 @@ struct WiperDrive {
   // isVolts: IS pin volts. allowStart false: a stopped motor stays stopped this tick (a running one carries on)
   void tick(uint32_t now, uint32_t dt, float isVolts, void (*hw)(int, int), bool allowStart = true) {
     // current: the IS pin only reports while the high side conducts, so its average is I x duty. Scale back.
-    float a = isVolts * c.ampsPerVolt - c.offsetA; if (a < 0) a = 0;
+    float a = isVolts * c.ampsPerVolt;
+    if (!outDir) zeroA += (a - zeroA) * 0.1f;     // what the pin shows with the motor stopped, before the offset ("cal current")
+    a -= c.offsetA; if (a < 0) a = 0;
     if (outDir && outDuty > 0) a *= 255.f / (float)(outDuty < 16 ? 16 : outDuty);   // every driven sample (below duty 16 the floor makes it read low, inside the start blanking)
     ampsRaw = a;
     amps += (a - amps) * 0.3f;
     if (outDir) {
-      if (amps > peakA) peakA = amps;
-      bool over = (ampsRaw > c.tripA && now - startT >= c.ignoreMs) || ampsRaw > c.hardA;
+      bool over = (ampsRaw - inertA > c.tripA && now - startT >= c.ignoreMs) || ampsRaw > c.hardA;
       if (over) { if (++tripN >= c.tripSamples) overcurrent = true; } else tripN = 0;
     } else tripN = 0;
 
@@ -55,7 +57,7 @@ struct WiperDrive {
     }
     if (!outDir && wantDir && wantDuty > 0 && !overcurrent && allowStart &&
         (lastDir == 0 || wantDir == lastDir || now - stopT >= c.reverseGapMs)) {
-      outDir = lastDir = wantDir; outDuty = 0; startT = dutyT = now; peakA = 0;
+      outDir = lastDir = wantDir; outDuty = 0; startT = dutyT = now;
     }
     if (outDir) {
       float was = outDuty;

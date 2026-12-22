@@ -1,200 +1,127 @@
-# GrappStar base station firmware
+# GrappStar base station firmware (base-3.0.0)
 
-Firmware `base-2.0.0` for the ESP32-S3 DevKitC-1 in the base station: the D51 fire-and-reel MVP
-(`base/spec/D51.md`, params `1.6.0-D51` generated into `params_gen.h`). The D50 drum firmware (`base-1.3.1`) is in git
-history only (tag `archive/d50-final`).
+This is the program for the computer board in the base (ESP32-S3 DevKitC: a black board as long as a finger, with two USB
+sockets side by side). It runs the one wiper motor that draws the launcher, fires it and winds the line in, and it reads the
+three printed contacts, the motor current and the battery voltage. It fits the one-motor base (`base/spec/D51.md`, printed
+parts D54). It has passed its tests on a computer; it has not run a real base yet, so go one step at a time.
 
-Nothing in this folder has run on real hardware yet. The logic passes the PC tests (a simulation). Go slowly the first
-time and follow BENCH_TEST.md before the wiper motor goes into the base.
+## First flash and first look (one page, about 30 minutes)
+
+**The rule: battery unplugged whenever a wire or a plug moves. For this page the battery stays away altogether.**
+
+**A. Once, on the Mac** (skip it if you did it for the dart)
+
+1. Install Arduino IDE 2 (arduino.cc).
+2. Arduino IDE > Settings > Additional boards manager URLs, paste:
+   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+3. Tools > Board > Boards Manager: search `esp32`, install **esp32 by Espressif Systems** (3.3.x). No extra library is needed.
+
+**B. Flash**
+
+1. USB cable (one that carries data) into the socket marked **USB**, not the one marked UART.
+2. File > Open `firmware/base/grappstar_base/grappstar_base.ino`. The `.h` files open as tabs next to it.
+3. Tools > Board > esp32 > **ESP32S3 Dev Module**. Tools > **USB CDC On Boot: Enabled**. Tools > Port: the one that appeared
+   (`/dev/cu.usbmodem...`). Change nothing else.
+4. Click the arrow (Upload). You should see `Hard resetting via RTS pin`. No port, or an error: hold the BOOT button, tap RST,
+   let go of BOOT, upload again, then tap RST once.
+
+**C. First look, USB only.** Two short jumper wires stand in for the contacts: pin **21 to GND** (carriage at the front) and pin
+**41 to GND** (dart in the launcher). Pull the USB cable while you put them on.
+
+| Do | You should see | If not |
+|---|---|---|
+| Tools > Serial Monitor, line ending "Newline", tap RST | a line with `"evt":"BOOT"`, `"fw":"base-3.0.0"`, `"phase":"REST"`, then lines starting `{"tel":` running by ten times a second | nothing at all: wrong socket, or "USB CDC On Boot" was not Enabled. `"phase":"COCKED"`: the wire on pin 21 is off; the base takes that for a drawn launcher, on purpose |
+| type `{"id":1,"cmd":"ping"}`, Enter | `{"id":1,"ok":true,"fw":"base-3.0.0",...}` between the other lines (untick Autoscroll to read) | line ending is not "Newline". `BAD_JSON`: a typing mistake, use straight quotes |
+| look at `"sw"` | `{"H":1,"S":1}`: both contacts closed | |
+| pull the wire off pin 21, put it back | `H` goes away and comes back | wrong pin: count again from the print on the board |
+| the same with pin 41 | `S` goes and comes back | the same |
+| touch a wire from GND to pin 40 | `I` appears while it touches | the same |
+
+`vbat` and `amps` show nonsense on a bare board (about 9 and 8 were seen): those two pins hang in the air until the resistors of
+WIRING.md are fitted. Send no motor command to a board without those resistors.
+
+**D. Next:** wire it (WIRING.md, all with the battery unplugged), then BENCH_TEST.md: first power, which way the motor turns, stop,
+and the fault checks, with what you should see at each step. The numbers of your own motor come after that (CALIBRATION.md).
+
+## Flashing again later
+
+Battery unplugged, USB cable from the board to the Mac, Upload. The wiring can stay on. Your bench settings stay in the board.
+From a terminal: `arduino-cli compile -u -p <port> --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc firmware/base/grappstar_base`.
 
 ## What it does
 
-One 12 V wiper motor (BTS7960 driver) does everything, and the direction picks the job. Nothing shifts:
-
-| Wiper direction | What turns | Jobs |
+| Motor | What turns | Jobs |
 |---|---|---|
-| FORWARD (`dir` 1, RPWM) | the big gear, through one-way clutch #1 | cock (draw the carriage to the cock stop), fire (run on to the release), reset (back to rest) |
-| BACKWARD (`dir` -1, LPWM) | the spincast rotor (geared 1.25 times the wiper through a bevel pair; the reel sits in line behind the rail, D51g): its pickup pin comes out and winds line onto the stationary spool. The backstop (one-way clutch #2) holds the big gear | take-up after the cock, tow, reel in, retrieve (the dart flies tail first back into the carriage) |
+| FORWARD (`dir` 1) | the big gear, through a one-way bearing | draw the launcher (`cock`), let it go (`fire`), back to rest |
+| BACKWARD (`dir` -1) | the line drum, through a screw collar; a second one-way bearing holds the big gear | wind line in: between the draw steps, the tow, bringing the dart home |
 
-The rail is fixed at 34 deg: the rover is placed so the target is at the landing range (about 4.3 m, physics D51g).
-There is no de-cock: once cocked, only a shot empties the launcher.
+A shot: `cock` draws the carriage in about 25 small steps and winds the loose line in after each one (about a minute), then
+`READY`. `arm` gives a six-digit token that lives 3 seconds, `fire` with that token winds the line tight once more and lets go:
+the shot comes about 10 s after the command. After the landing: a gentle wind-in while the dart drills (`creep`), `tow` to
+pull the rover, `stop`, and `retrieve` to bring the dart home into the launcher.
 
-A shot: `cock` draws the carriage back (about 6 s, `COCKED`), then the take-up winds the loose line in (about 6 s,
-`READY`). `arm` gives a token, `fire` runs on to the release (`FIRED`) and resets (`RESET`). After the landing: `tow`
-pulls the anchored dart to a tension limit and holds (`LIMIT`, state `HOLD`), `stop`, the dart releases, `retrieve`
-reels it home into the carriage (`SEATED`).
+There is no way to let a drawn launcher down again: only a shot empties it. Treat it as loaded from the moment you send `cock`.
 
-Three printed contacts tell the firmware where things are:
+There is no force sensor. The pull on the line is worked out from the motor current, so it has to be calibrated once with a
+luggage scale (CALIBRATION.md). The operator page warns until that is done and refuses a tow.
 
-- `SW_HOME`: the carriage is on its front stop.
-- `SW_SEATED`: the dart tail presses the pusher (readable only with the carriage home).
-- `SW_INDEX`: a cam with 6 lands on the wiper shaft. It is the angle count (D51 has no AS5600).
+## Commands by hand
 
-The tension at the dart is estimated from the motor current (there is no load cell):
-`T = k_n_per_a x (25.5 / r_pack) x (I - free_a) + tension_offset_n`, with the spool pack radius from the line on the
-spool. CALIBRATION.md (f) calibrates it with a luggage scale. The mission refuses a tow until that is done.
+In the Serial Monitor, one line each. The `id` is any whole number; the answer carries the same one.
+
+```
+{"id":2,"cmd":"status"}
+{"id":3,"cmd":"jog","dir":-1,"ms":500}
+{"id":4,"cmd":"stop"}
+{"id":5,"cmd":"set","key":"springs","val":1}
+{"id":6,"cmd":"clear"}
+```
+
+`"ok":false` with an `"err"` means refused, nothing moved. A `FAULT` line says why the base stopped; fix the cause, then `clear`.
+Everything is in PROTOCOL.md. On the Jetson the same goes through `python3 -m grappstar base console` (stop the service first:
+`sudo systemctl stop grappstar`).
 
 ## Files
 
 | File | What |
 |---|---|
-| `grappstar_base/grappstar_base.ino` | the sketch: hardware glue (pins, USB, PWM, ADC, flash). Open this one in the Arduino IDE |
-| `grappstar_base/pins.h` | every GPIO pin |
-| `grappstar_base/config.h` | defaults: the shot angles, duties, trips, tension law, timings |
-| `grappstar_base/base_logic.h` | all the logic: commands, states, the take-up, the tension estimate, faults, telemetry |
-| `grappstar_base/drives.h` | wiper drive (soft start, reverse pause, current trip) |
-| `grappstar_base/sensors.h` | contact debounce and chatter, the index cam angle count |
-| `grappstar_base/persist.h` | what is saved in flash |
-| `grappstar_base/json_lite.h` | small JSON reader and writer |
-| `grappstar_base/params_gen.h` | GENERATED from `base/spec/params.py` (its D51 overlay). Do not edit |
-| `tools/gen_params.py` | makes `params_gen.h` |
-| `test/run_tests.sh` | builds and runs the PC tests |
-| `PROTOCOL.md` | every command, reply, event, setting and fault code |
-| `WIRING.md` | pin table, power, step by step build |
-| `BENCH_TEST.md` | first checks on the bench, before the motor goes into the base |
-| `CALIBRATION.md` | direction, current, coast, the take-up and the tension calibration |
-| `REPORT.md` | what was decided and why, test results, open questions |
+| `grappstar_base/grappstar_base.ino` | the sketch: pins, USB, PWM, analog inputs, flash. Open this one |
+| `grappstar_base/base_logic.h` | all the logic: commands, the steps of the draw, the shot, winding, faults |
+| `grappstar_base/config.h` | the default numbers, each with a word on where it comes from |
+| `grappstar_base/mech.h` | the angle count and the play of the collar |
+| `grappstar_base/drives.h`, `sensors.h`, `persist.h`, `pins.h`, `json_lite.h` | motor output and current trip, contacts, flash records, pin numbers, JSON |
+| `grappstar_base/params_gen.h` | GENERATED from `base/spec/params.py`: do not edit |
+| `PROTOCOL.md` | every command, answer, event, setting and fault |
+| `WIRING.md`, `BENCH_TEST.md`, `CALIBRATION.md` | build it, test it, teach it your motor: in this order |
+| `REPORT.md` | how it was tested, what is a guess, what is still open |
 
-## Arduino IDE setup (Mac)
+## When base/spec/params.py changes
 
-1. Install the Arduino IDE 2 from arduino.cc if you do not have it.
-2. Arduino IDE > Settings. In "Additional boards manager URLs" add
-   `https://espressif.github.io/arduino-esp32/package_esp32_index.json` (skip if it is already there).
-3. Tools > Board > Boards Manager. Search `esp32`. Install **esp32 by Espressif Systems**, version **3.3.12**.
-   The sketch compiles with this version (checked with arduino-cli 1.1.1). No extra library is needed (D51 has no
-   HX711 and no AS5600).
-4. File > Open: `firmware/base/grappstar_base/grappstar_base.ino`. All the `.h` files open as tabs next to it.
-5. In the Tools menu set exactly these:
-   - Board "ESP32S3 Dev Module"
-   - "USB CDC On Boot: Enabled" (the sketch refuses to compile otherwise, on purpose)
-   - "USB Mode: Hardware CDC and JTAG"
-   - Flash Size: 8MB (or the size of your module)
-   - Leave the rest at the defaults.
-6. Plug a USB cable into the DevKitC port labelled **USB** (the native USB port). This is the same port the Jetson
-   uses. Do not use the port labelled UART for this firmware.
-7. Tools > Port: pick the one called something like `/dev/cu.usbmodem...`.
-8. Click Upload (the arrow). If the upload cannot connect: hold the BOOT button, tap RESET, release BOOT, then Upload
-   again. After an upload done this way, tap RESET once.
-
-Coming from the D50 firmware: D51 keeps its records in a new flash namespace (`gsbase51`, records `GSB2` and `GST2`),
-so every bench value starts at its default. Calibrate again (CALIBRATION.md).
-
-Command line instead of the IDE (same settings): `arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc
-firmware/base/grappstar_base` from the repository folder. It reports about 366 kB of program (27 %) and about 32 kB of
-global variables (9 %), with no warnings. A compile only shows the code builds; it says nothing about the hardware.
-
-## First contact
-
-1. Battery unplugged. USB only. If the contacts are not wired yet, put a jumper from GPIO21 to GND (the carriage at
-   home) and one from GPIO41 to GND (a seated dart). WIRING.md section 5.
-2. Tools > Serial Monitor. At the bottom right set the line ending to **Newline**. The baud rate does not matter (USB).
-3. Tap RESET on the board. You should see a `HELLO` line, then a `BOOT` line, then telemetry lines:
-
-   ```
-   {"evt":"HELLO","fw":"base-2.0.0","reset":"POWERON","pwm":true}
-   {"evt":"BOOT","t":60,"fw":"base-2.0.0","record":false,"was_moving":false,"phase":"REST","cock_known":false,"ready":false,"home":true,"seated":true}
-   {"tel":{"state":"IDLE","phase":"REST","cock_deg":null,"wiper_deg":0,"rpm":0,"amps":0,"line_m":null,"tension_n":null,"sw":{"H":1,"S":1},"fault":null,"vbat":0}}
-   ```
-
-   The board waits only a short while for the Serial Monitor at start-up, so you may miss `HELLO`. That is fine.
-   With the voltage divider wired and USB only, `vbat` reads about 0: that is normal, and motor commands are refused
-   with `NO_POWER` until the battery is in. A BARE board (no divider on GPIO2, nothing on GPIO1) floats: it read
-   `vbat` about 9 and `amps` 7.8 on the real board (12 Dec 2026), so `NO_POWER` does NOT protect it. Wire the
-   divider before the motor driver, and send no motor command to a bare board. Without the GPIO21 jumper (`SW_HOME` open) the base boots `COCKED` with the count unknown: it treats an open
-   carriage contact as a drawn spring.
-4. Type this in the box at the top and press Enter:
-
-   ```
-   {"id":1,"cmd":"ping"}
-   ```
-
-   You should get `{"id":1,"ok":true,"fw":"base-2.0.0","t":...}` somewhere between the telemetry lines.
-5. Telemetry scrolls fast. Untick "Autoscroll" to read a line, tick it again to follow.
-6. Also try `{"id":2,"cmd":"status"}`.
-7. Telemetry `sw` lists the closed contacts with one letter each: `H` (`SW_HOME`), `S` (`SW_SEATED`), `I`
-   (`SW_INDEX`).
-
-In the first 60 ms after a start-up motor commands, `set` and `cal` are refused with `BOOTING`: send again.
-
-On the Jetson the same commands go through the GrappStar program instead of the Serial Monitor. Stop the service
-first (`sudo systemctl stop grappstar`), then run `python3 -m grappstar base console`: one connection, telemetry
-twice a second plus every event; type a JSON line, `key=value` words (`reel duty=0.3 until=stop`) or a bare `stop`,
-`estop` or `status`, and `quit` to end.
-
-Every command is one line of JSON with a `"cmd"`. The `"id"` is any whole number you like; the reply carries the same
-id. A few examples (all in PROTOCOL.md):
-
-```
-{"id":3,"cmd":"jog","dir":-1,"ms":500}
-{"id":4,"cmd":"stop"}
-{"id":5,"cmd":"get","key":"amps_per_volt"}
-{"id":6,"cmd":"set","key":"limit_n","val":30}
-{"id":7,"cmd":"clear"}
-```
-
-A refused command replies with `"ok":false` and an `"err"` code, and nothing moves.
-
-## PC tests
-
-The logic is plain C++ and runs on a computer against a simulated base (`test/sim.h`: the wiper, the launch train, the
-spincast reel, the line and the dart, the contacts, faults). On the Mac you need the command line tools once:
-`xcode-select --install` (gives `g++` and `python3`). Then, from the repository folder:
-
-```
-sh firmware/base/test/run_tests.sh
-```
-
-It tests the params generator, then builds `test_base` (the mission and fault tests) and runs it, again with 40 ms of
-wiper coast in the plant, then the fuzz test (random commands, faults and plant changes, checking that nothing unsafe
-ever happens). Look for `ALL PASS` and `fuzz: no invariant violated by the firmware itself`.
-
-`jetson/tools/basesim` runs the same logic and plant behind a C1 serial port, for the Jetson tests.
-
-## How spec numbers get into the firmware
-
-The shared numbers live in `base/spec/params.py`. After that file changes, run:
+One command, from the repository folder, then upload again:
 
 ```
 python3 firmware/base/tools/gen_params.py
 ```
 
-It runs `params.py` with its D51 overlay and rewrites `grappstar_base/params_gen.h`. Then upload again. Never edit
-`params_gen.h` by hand. If a value is missing, the firmware uses its own default from `config.h`, so the build never
-breaks.
+It rewrites `params_gen.h`, checks the numbers against each other and says `ERROR` if they cannot be right. A `WARNING` that the
+motor is not measured is normal until stage 2 of the base build (`base/stages/2_motor`) has given its numbers.
 
-Bench values (current scale, current zero, free current, the tension law, the trips, the take-up settings) are not in
-`params.py`. You set them over USB with `set` or learn them with `cal` (CALIBRATION.md). They are saved in flash and
-kept over a power cycle and over a new upload of the same firmware generation.
+## Tests on the computer
 
-## Safety summary
+```
+sh firmware/base/test/run_tests.sh
+```
 
-- No dry fire: `cock` needs the dart seated (`SW_SEATED` closed) at rest, and that reading counts while drawn. If the
-  dart is taken out right at the cock command, `arm` refuses (`NOT_SEATED`). After a restart while drawn the reading is
-  lost: the operator looks and confirms with `cal seated`.
-- Fire needs `READY` (cocked and taken up) and a fresh 6-digit token from `arm`, valid 3 s, used once.
-- There is no de-cock. A drawn launcher is emptied only by a shot: point the rover at a clear area at least 6 m long,
-  check the tether is tied to the dart, everyone behind the launcher.
-- The worm self-locks and the backstop holds the big gear, so the mechanism stays where it stopped when the power goes.
-  The position is saved in flash; after a power cut the base never moves by itself and only trusts what its contacts
-  can prove (PROTOCOL.md section 9). An open `SW_HOME` at boot counts as a drawn spring.
-- Never forward by jog past the cock stop, never forward from `COCKED`. No backward run close to the release
-  (`NEAR_RELEASE`): the pickup pin must be in at the shot.
-- `SW_HOME` closing while the count says drawn is a lying contact: `FAULT` `SWITCH_DISAGREE`, and nothing cocks or
-  fires on it.
-- The tow cap at the dart is 50 N, and lower with the dart close: the line's turn over the lip roller pushes the
-  carriage back, more the closer the dart (params `tension.tow_cap_m`: 40 N only beyond 1.6 m, 50 N beyond 2.4 m;
-  PROTOCOL.md section 2). The tow also stops
-  if the carriage is pushed off its stop.
-- `stop` and `estop`: the motor off now.
-- Soft start: the wiper ramps up over 300 ms. It always stops for 300 ms before it changes direction (the index cam
-  cannot tell the direction, so the coast must be over first).
-- Current trips per job (each for 30 ms, ignored for 50 ms after a start): cock and fire 6.5 A, take-up 3 A, reel in
-  5 A, tow 6.5 A on the 200 ms average (the tension estimate is the real tow limit), the retrieve approach about 3 A,
-  jogs 3 A; 17 A at any time. A shaft that stops with current flowing: `STALL`.
-- A missing index cam edge while driving: `ANGLE_SENSOR` (or `STALL`).
-- Battery below 9.9 V for 300 ms while the motor runs: `BROWNOUT`.
-- After a fault, fix the cause, then send `{"id":1,"cmd":"clear"}`.
+Two to three minutes. It runs the real logic against a simulated base: the whole mission, every refusal and fault, a power cut
+at every point, and random commands with broken contacts and wrong gears. Look for `ALL PASS` and
+`no invariant violated by the firmware itself`. On a Mac `xcode-select --install` once gives the compiler.
 
-And the rule that matters most: **battery unplugged whenever a wire or plug moves.** Plug the battery in last, and
-never pull a plug while the battery is in. The one exception: lead #2's XT60 is the physical motor kill switch and
-may be pulled at any time (motor dead, the ESP32 and the Jetson stay up).
+## Safety in short
+
+- No shot without all of these: dart seen in the launcher when the draw began, line wound in, a fresh token, the `fire` command.
+- Any doubt about the launcher counts as "drawn". After a power cut nothing moves by itself.
+- The motor stops when: the current is too high, the shaft stands still, a contact does not come when it must, the battery sags,
+  the Jetson has been silent for 2.5 s, or the board itself hangs.
+- The 20 A fuse plug in the motor's battery wire is the real emergency switch: pull it and the motor is dead while the computers
+  stay on. It is the only plug you may pull with the battery in.
+- The pull is limited: 50 N at most, less when the dart is close (PROTOCOL.md section 2).

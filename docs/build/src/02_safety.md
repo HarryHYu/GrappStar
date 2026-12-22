@@ -7,7 +7,7 @@ Read this before any hands-on step.
 - **Battery unplugged before you touch, add or move any wire.** On the dart that means the power loop plug out. The
   first XIAO died from wiring with the battery live.
 - Order for every power-up: USB cables in first, battery last. Power-down: battery out first. The base ESP32 may stay on
-  the Mac's USB while the battery goes in (firmware/base/WIRING.md Part D does this), but never plug the USB in
+  the Mac's USB while the battery goes in (firmware/base/WIRING.md Part C does this), but never plug the USB in
   while the battery is in. The dart: never USB and the power loop plug in at the same time.
 - Check for shorts with the meter on beep before the first power-on of anything you wired: red to black must not beep.
 - The 3S LiPo can deliver over 100 A into a short. Keep the 20 A and 10 A fuses in their leads. Never bypass them.
@@ -28,16 +28,17 @@ Read this before any hands-on step.
 
 ## Mechanical
 
-- The wiper motor is strong (about 15 N m) and self-locking. Hands out of the gears, the reel drive and the rail
-  while the battery is plugged in. The reel's lane shaft beside the rail and the three gears behind the reel turn
-  whenever the wiper turns: no guard in the MVP, so keep fingers and loose clothing away.
-- **Stopping (the same everywhere):** 1. send `estop` or `stop` (D51: both stop the wiper; there is nothing to park).
+- The wiper motor is strong (about 15 N m) and self-locking. Hands out of the gears, the winch and the rail
+  while the battery is plugged in. The main shaft, the hand crank end and the winch gears turn whenever the motor turns and have no
+  guard: keep fingers and loose clothing away, and take the hand crank off before the battery goes in.
+- **Stopping (the same everywhere):** 1. send `estop` or `stop` (both stop the motor).
   2. If anything still moves, pull lead #2's XT60: the wiper loses power, the Jetson stays up. Keep that plug within
   arm's reach whenever the base is powered; it is the physical kill switch. 3. Only then the main battery plug.
 - **Cutting power freezes stored energy, it does not release it.** The wiper worm self-locks and the big gear has a
   backstop, so a drawn spring and a line under tension stay loaded with the power off. The dart has its own battery.
-- **D51 cannot de-cock.** The backstop stops the big gear turning back, so a cocked carriage is emptied only by
-  firing it, tether tied on, area clear. If the firmware cannot fire (a fault you cannot clear), unload by hand:
+- **A drawn launcher cannot be let down again.** A one-way bearing stops the big gear turning back, so it is emptied only by
+  firing it, tether tied on, area clear. Count it as loaded from the moment `cock` is sent, and as able to go off by itself while
+  it is being drawn: a wrong setting or a worn part could let go early. So clear the area before `cock`, not before `fire`. If the firmware cannot fire (a fault you cannot clear), unload by hand:
   battery out (the worm and the backstop hold the spring where it is), safety glasses on, stand to the side, and
   unhook ONE spring at a time from its anchor pin with a hook tool (a bent coat-hanger wire or a long screwdriver
   through the hook), never with fingers in the hook. Then the carriage is slack and safe.
@@ -49,14 +50,13 @@ Read this before any hands-on step.
   hooks every session, cock only as part of a shot. The spring hooks have little margin at full draw (about 40 N
   each against the 38.4 N rating of the Century C-243, decision D30): stand beside the base, not behind or in front
   of the springs.
-- **Line under tension:** the worm holds the line and nothing at the base lets it off (a forward run would cock the
-  launcher, not pay line out). During any pull (hand test or tow) stand beside or behind the rover, never in line
-  with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart. Calibrate the
-  current-to-tension number (MEASURE_LIST G9) before any tow.
+- **Line under tension:** the motor's gearbox holds the line, also with the power off. During any pull (hand test or tow) stand beside or behind the rover, never in line
+  with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart.
+  Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow.
 - Chock or brake the rover during every shot and every tow. Strap the LiPo down under a cover on the rover.
 - **Picking up a landed dart:** send dart STOP, check it reads IDLE (an armed dart can start anchoring when moved),
   then pull its loop plug before you touch it.
-- The dart is about 250 g leaving the rail at about 7.6 m/s: about 7 J, like a hard-thrown cricket ball, with sharp
+- The dart is about 250 g leaving the rail at about 8 m/s: about 8 J, like a hard-thrown cricket ball, with sharp
   augers. From the first spring test on: safety glasses on, nobody in front of the rail or within 2 m to either side,
   and the area in front clear for 30 m.
 - Before every shot: look along the rail, call "firing" out loud, keep hands off the rail and carriage.

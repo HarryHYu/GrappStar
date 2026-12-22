@@ -1,129 +1,102 @@
-# Base station bench test (D51)
+# Base station bench test
 
-No-load checks BEFORE the wiper motor goes into the base, with firmware `base-2.0.0`. Nothing here has run on real
-hardware yet, so this is the first time the firmware meets the parts. Go one step at a time.
+Firmware `base-3.0.0`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
+checks). This page is in two parts: **Part 1** the electronics with the bare motor, before the launcher is built; **Part 2** the
+assembled base, from rubber bands to three springs. The geometry and the safety distances for Part 2 are in
+`docs/build/TEST_PLAN.md`.
 
-Each step says what to type, what you should see, and what to do if not. Keep `{"id":9,"cmd":"stop"}` ready to paste.
+**Rules for all of it**
 
-Two ways to send the commands:
+- Battery unplugged whenever a wire or plug moves. The one exception is the 20 A fuse plug in the motor's battery wire: it is
+  the emergency switch, pull it at any time.
+- The motor does not stop for a finger. Nothing near a turning shaft, no hand on it, sleeves and hair tied back.
+- Keep `{"id":9,"cmd":"stop"}` ready to paste.
 
-- On the bench: the Arduino Serial Monitor (line ending "Newline"), as in README.md "First contact".
-- On the Jetson: stop the service first (`sudo systemctl stop grappstar`), then run
-  `python3 -m grappstar base console`. It keeps one connection, prints telemetry twice a second plus every event, and
-  takes a typed JSON line, `key=value` words (for example `jog dir=-1 ms=500`) or a bare `stop`; `quit` ends it.
+Commands go into the Arduino Serial Monitor (line ending "Newline"), one line each. On the Jetson: `sudo systemctl stop grappstar`,
+then `python3 -m grappstar base console`, where `jog dir=-1 ms=500` or a bare `stop` is enough.
 
-Two rules for the whole test:
+## Part 1: electronics and bare motor
 
-- **Battery unplugged** before you touch any wire, jumper or plug. The one exception: lead #2's XT60 is the physical
-  motor kill switch and may be pulled at any time.
-- Never hold a turning shaft, and never put a hand near a spinning shaft.
+Set-up, battery unplugged: the motor on its board as in stage 2 of the base build (`base/stages/2_motor`, without the arm) or
+clamped to the bench. Three wires with a bare end stand in for the contacts: pin **21 to GND** and pin **41 to GND** joined all the
+time (carriage at the front, dart in place), a wire on pin **40** loose, to touch to GND by hand.
 
-## Set-up
+| Step | Do | You should see | If not |
+|---|---|---|---|
+| 1 | USB in, battery still out | telemetry with `"state":"IDLE"`, `"phase":"REST"`, `"sw":{"H":1,"S":1}`, `vbat` about 0, `amps` about 0 | `amps` of several A: the two resistors at pin 1 are missing or loose (WIRING.md section 4) |
+| 2 | `{"id":1,"cmd":"jog","dir":-1,"ms":500}` | refused: `"err":"NO_POWER"` | answered `ok`: the battery divider at pin 2 is wrong |
+| 3 | hands off, battery in, last | nothing moves; `vbat` within 0.3 V of the meter at the battery plug | moves, smells, gets hot: battery out at once |
+| 4 | `{"id":2,"cmd":"cal","what":"current"}` | `ok`, and `amps` 0 | `OUT_OF_RANGE`: over 5 A at rest, wiring of pin 1 |
+| 5 | the jog of step 2 again | the shaft turns for half a second; `wiper_deg` goes DOWN by about 30; `amps` about 1.5 to 3 while it turns. Note which way it turned | no movement: meter between M+ and M- during a jog. Fault `CURRENT_SENSOR`: motor wire open, or the wire to pin 1 |
+| 6 | the same with `"dir":1` | the shaft turns the other way, a little less far; `wiper_deg` goes UP | |
+| 7 | step 5 three or four times more | the base stops with `FAULT`, `ANGLE_SENSOR`, "SW_INDEX edge overdue". **That is right:** it has turned 100 degrees and no bump has pressed the contact on pin 40 | it never stops: battery out, report it |
+| 8 | touch the pin 40 wire to GND once, then `{"id":3,"cmd":"clear"}`, then step 5 | it runs again (every touch is good for another 100 degrees) | `I` must show in `sw` while you touch |
+| 9 | `{"id":4,"cmd":"jog","dir":-1,"ms":1500}` and at once `{"id":9,"cmd":"stop"}` | stops at once, `ABORTED`, `"why":"stop"` | battery out, report it |
+| 10 | the long jog again, and while it runs press the RST button on the board | the motor stops at once, stays off, and the board starts again with a `BOOT` line | the two 10 k resistors at R_EN and L_EN are missing: battery out |
+| 11 | battery out. Take one motor wire off its screw. Battery in, long jog | `FAULT` `CURRENT_SENSOR`, "motor on but no current" within half a second | battery out, report it |
+| 12 | battery out, motor wire back on | | |
 
-1. Battery unplugged. Clamp the wiper motor firmly in a vice or to the bench.
-2. Battery unplugged. Fit the printed outer coupler with the index cam on the wiper shaft, and the `SW_INDEX` contact
-   on its follower next to it (the same parts as in the base). D51 has no angle sensor: the cam is how the firmware
-   counts the shaft, and any motion longer than one cam gap stops with `FAULT` `ANGLE_SENSOR` if the contact never
-   changes. Nothing else on the shaft. A strip of tape on the coupler as a flag.
-3. Battery unplugged. `SW_HOME` and `SW_SEATED` loose on their wires. Put two jumper wires on:
-   - GPIO21 (`SW_HOME`) to GND: the carriage at home. Without it the base boots treating the launcher as drawn.
-   - GPIO41 (`SW_SEATED`) to GND: a seated dart (forward jogs at rest need it, like `cock`).
-4. Battery unplugged. Wired as in WIRING.md, and the Part B multimeter checks done. The 1 uF capacitor from GPIO1 to
-   GND fitted.
+After every fault: `clear`. Write down: the `amps` of step 5, which way `dir` -1 turned, and how warm the driver board got.
 
-## Step 1: USB only
+## Part 2: the assembled base
 
-Battery unplugged. Plug USB into the port labelled USB. Open the Serial Monitor.
+Do them in this order. Before every `cock`: line tied to the dart (or no dart at all, in B and the first draws of C), safety glasses on, the
+area in front clear, nobody within 2 m beside the launcher. **From the moment you send `cock` the launcher counts as loaded, and only a
+shot empties it.**
 
-- Type: `{"id":1,"cmd":"ping"}`
-- You should see: `{"id":1,"ok":true,"fw":"base-2.0.0","t":...}`, and telemetry with `"state":"IDLE"`,
-  `"phase":"REST"`, `"sw":{"H":1,"S":1}` (plus `"I":1` if the follower sits on a land) and `vbat` about 0.
-- If not: no output at all means wrong port or "USB CDC On Boot: Enabled" not set (README.md). Telemetry but no reply
-  means the line ending is not "Newline". `BAD_JSON` means a typo (straight quotes only). `BOOTING` means you sent it
-  in the first 60 ms after a start-up: send again.
-- Type: `{"id":2,"cmd":"status"}`. You should see `"phase":"REST"`, `"seated":true`, `"edges":0`.
+### A. No springs, no line
 
-## Step 2: contacts, one at a time
+| Step | Do | You should see | If not |
+|---|---|---|---|
+| 1 | Press each green lever by hand (battery out, USB in) | right lever on the rail: `H`; left lever: `S`; lever on the gear stand: `I`. With the carriage at the front `H` is on by itself | bend or clean the contact; the screws must part again by themselves |
+| 2 | Turn the hand crank (left end) counter-clockwise by one tooth or two and look at `I` | it comes and goes with the bumps of the main gear, 6 times per turn | the lever does not reach the bumps |
+| 3 | Turn on until the carriage is let go once and sits at the front again (`H` on). Pull the USB cable and plug it in again | `"phase":"REST"` | `COCKED`: `H` is not closed |
+| 4 | battery in, `{"id":1,"cmd":"set","key":"require_seated","val":false}`, then `{"id":2,"cmd":"jog","dir":1,"ms":500}` | the hand crank end turns **counter-clockwise** (seen from the left). That is FORWARD | it turns clockwise: battery out, swap the two motor wires at M+ and M- |
+| 5 | `{"id":3,"cmd":"jog","dir":-1,"ms":1000}` | after about a tenth of a turn the drum turns and would wind line; the big gear stands still | the big gear turns back: its one-way bearing sits the wrong way round |
 
-Motors-safe (battery unplugged is fine on the bench, USB stays in).
+### B. Rubber bands instead of springs, no dart, no line
 
-1. Take the GPIO21 jumper off: `H` disappears from `sw`. Put it back: `H` returns.
-2. The same with GPIO41: `S` goes and comes back.
-3. Turn the coupler slowly by hand, one full turn: `I` must appear and disappear 6 times (24 deg on, 36 deg off).
-   Fewer than 6, or flicker while still: adjust the follower or the contact gap.
+Two strong rubber bands from the anchors to the carriage, just enough to pull it to the front by themselves.
 
-Watch for a contact that flickers on its own when touched: printed contacts chatter. A chattering `SW_HOME` faults a
-cock, a chattering `SW_INDEX` faults any long motion.
+1. `{"id":1,"cmd":"set","key":"springs","val":0}`. The base then counts the angle and does not wait to feel a spring. (The setting
+   stays in the board. Forget it and the draw stops with "no spring felt": harmless, `set` it, `clear`, `cock` again.)
+2. `{"id":2,"cmd":"set","key":"require_seated","val":false}` (it goes back to true at every restart).
+3. `{"id":3,"cmd":"cock"}`. About 25 small steps forward and back, 80 seconds; `step` counts. At the end `COCKED` and `READY`
+   (`"taut":false`, there is no line).
+4. `{"id":4,"cmd":"arm"}` gives a `token`. Within 3 seconds: `{"id":5,"cmd":"fire","token":123456}` with your number (type it all but
+   the number beforehand). Up to a minute later the carriage flies to the front: `FIRED`, then `RESET`.
+5. Do it five times. Look at the gear teeth and the rack after each.
+6. Test the stop: `cock`, and in the middle `stop`. It stops; `cock` again carries on to `READY`. Then fire it empty.
+7. Test the power cut: in the middle of a `cock` pull the 20 A fuse plug AND the USB cable. Nothing may move. USB in, fuse in: `BOOT` with
+   `"phase":"COCKED"`, `"cock_known":false`. `cock` (it now only winds line), `cal seated`, `arm`, `fire`: it takes up to a minute
+   and empties the launcher.
 
-## Step 3: battery in, current zero
+### C. One spring, then two, then three
 
-1. Hands clear. Plug the battery in. Nothing moves. `vbat` reads the battery (within 0.2 V of a meter at the XT60).
-2. `{"id":3,"cmd":"cal","what":"current"}`. `amps` reads 0.0.
+For each: battery out, launcher empty, fit the spring, battery in, `set springs` 1, then 2, then 3, and `set require_seated false` while no
+dart is used.
 
-## Step 4: jog the wiper, and its direction
+| Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far (dart on the line) |
+|---|---|---|---|---|
+| 1 | about 60 s, 80 s without a line | about 3.5 | up to 30 s | 2 m |
+| 2 | about 60 s | about 4.5 | about 11 s | 4.4 m |
+| 3 | about 60 s | about 6 | about 11 s | 6 m |
 
-1. Type: `{"id":4,"cmd":"jog","dir":-1,"ms":500}` (BACKWARD, the winding way).
-2. You should see: the shaft turns for half a second, `wiper_deg` in telemetry goes down (negative), `amps` above 0
-   while it runs, and `status` `edges` grows. Note which way it turned, seen from the shaft end (CW or CCW): that is
-   BACKWARD. In the base it must wind line (CALIBRATION.md (a)).
-3. Type: `{"id":5,"cmd":"jog","dir":1,"ms":500}` (FORWARD, the cocking way).
-4. You should see: the shaft turns the other way, `wiper_deg` goes up.
+These numbers come from the simulation with a guessed motor: write your own beside them. Stop and send them if `peak_a` is
+over 7 with three springs, if the motor gets too hot to touch, or if anything creaks. A `FAULT` `OVERCURRENT` "wiper over 8.0 A"
+in a draw means something binds or the springs are stronger than planned: do not raise the limit.
 
-Keep forward jogs short on the bench: with `SW_HOME` jumpered closed, the firmware expects the carriage to leave home
-within about 220 deg of forward travel, and stops with `FAULT` `BAD_STATE` "carriage not drawn (SW_HOME still closed):
-rack not engaged" after that (`clear`). That is correct behaviour.
+After the first draw with a dart and line, look before you `arm`: the line from the drum to the dart must lie straight, not in loops.
+A loop at the shot can catch the dart.
 
-If the shaft does not turn at all: battery unplugged, check RPWM, LPWM, R_EN, L_EN and the motor wires (WIRING.md
-section 4). If it turns but `edges` stays 0: the index cam contact (Step 2).
+### D. Winding in
 
-## Step 5: coast after a stop
+| Step | Do | You should see |
+|---|---|---|
+| 1 | after a shot: `{"id":1,"cmd":"set","key":"line_m","val":5}` (your distance along the ground) | `ok` |
+| 2 | `{"id":2,"cmd":"creep","slack_m":0.5}` | the line comes in for a second and a half, then the base stops by itself: `CREEP`, `"why":"host silent"`. That is right: only the Jetson, which asks again all the time, keeps it going |
+| 3 | `{"id":3,"cmd":"retrieve"}`, walk beside the dart and keep it on its belly | it comes in, slows down for the last 1.5 m, slides into the launcher: `SEATED` |
+| 4 | the pull: CALIBRATION.md section 4, before the first tow | |
 
-Do CALIBRATION.md (c) here: film a 1 s backward jog in slow motion and count the coast after the motor stops. Pass:
-under 50 ms. Write the number down.
-
-## Step 6: fault test, the index cam
-
-1. Battery unplugged. Hold the `SW_INDEX` follower off the cam with a strip of tape (the contact stays open).
-2. Plug the battery in. Type: `{"id":6,"cmd":"jog","dir":-1,"ms":1500}`.
-3. You should see: the shaft turns for about one cam gap (well under a second), then stops with
-   `{"evt":"FAULT",...,"code":"ANGLE_SENSOR","why":"SW_INDEX edge overdue (index cam or contact)"}`.
-4. Battery unplugged, take the tape off, battery in, `{"id":7,"cmd":"clear"}`. The same jog runs the full 1.5 s again.
-5. If the motor ran the full 1.5 s in step 3: battery unplugged, do not go on, report it.
-
-## Step 7: fault test, stall (optional: skip if unsure)
-
-**Never hold the shaft with your hands or fingers.** A wiper motor is strong enough to hurt you. Only do this with a
-proper stop. Skip it if you do not have one: the PC tests check stall detection.
-
-1. Battery unplugged. Fix a solid arm to the coupler. Clamp a padded block to the bench so the arm hits it after about
-   a quarter turn BACKWARD.
-2. Plug the battery in. Stand clear. Type: `{"id":8,"cmd":"jog","dir":-1,"ms":1500}`.
-3. You should see: the arm hits the block, and within a fraction of a second the motor stops with
-   `FAULT` `OVERCURRENT` "wiper over 3.0 A" (the jog trip), or `STALL` followed by a `{"evt":"STALL",...}` line, or
-   `ANGLE_SENSOR` (no cam edge). Any of them is a correct stop.
-4. `{"id":9,"cmd":"status"}` shows `peak_a`. Write it down. `{"id":10,"cmd":"clear"}`. Battery unplugged before you
-   remove the arm.
-
-## Step 8: stop and estop
-
-- Type: `{"id":11,"cmd":"jog","dir":-1,"ms":1500}`, then at once `{"id":12,"cmd":"stop"}`.
-- You should see: the motor stops at once. `{"evt":"ABORTED",...,"what":"JOG","why":"stop"}`.
-- Same again with `{"id":13,"cmd":"estop"}`: `ABORTED` with `"why":"estop"`.
-- If the motor keeps running: unplug the battery. Report it.
-
-## Step 9: brownout (optional)
-
-This needs the battery below 12 V (check `vbat`). It raises the low-battery level for a moment so a normal battery
-looks low.
-
-1. Type: `{"id":14,"cmd":"set","key":"vbat_low","val":12}`
-2. Type: `{"id":15,"cmd":"jog","dir":-1,"ms":1500}`
-3. You should see: after about 0.3 s the motor stops with `FAULT` `BROWNOUT` "battery sagged under load".
-4. **Set it back first** (it is saved in flash): `{"id":16,"cmd":"set","key":"vbat_low","val":9.9}`. Check with
-   `{"id":17,"cmd":"get","key":"vbat_low"}`.
-5. Then `{"id":18,"cmd":"clear"}`. (Clearing before you set it back gives `STILL_PRESENT`.)
-
-## Done
-
-Battery unplugged. Write down: which way BACKWARD turns (CW or CCW from the shaft end), the coast time, the `peak_a`
-values, anything odd. Then build the base and go on with CALIBRATION.md.
+To pull line out by hand the drum must be free. It is free after a shot. After winding it is locked: `set require_seated false`, then
+`{"id":4,"cmd":"jog","dir":1,"ms":800}` frees it (still stiff: once more with `"ms":300`; not more, or the first tooth takes the carriage).

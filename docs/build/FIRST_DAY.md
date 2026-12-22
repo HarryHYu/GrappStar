@@ -1,52 +1,68 @@
 # First session back: what to do, in order
 
-Everything else waits until these are done. The measuring takes an afternoon; nothing has to be bought.
+One afternoon. Nothing has to be bought. The printer does the waiting: start a print, do the next thing, come back.
 
-## 1. Read (15 minutes)
+## 1. Read (10 minutes)
 
 - Build guide sections 1 (what the system is) and 2 (safety).
-- The rule for every wiring step: battery unplugged first.
+- The one rule for everything with wires: **battery unplugged before you touch, add or move a wire.** On the dart: the power loop plug
+  (the ON switch in the tail) out, and never in together with the USB cable.
 
-## 2. Measure (1 to 2 hours; caliper, kitchen scale, water bottles, phone camera)
+## 2. Start the first two prints (white or light PLA)
 
-Take a photo of every caliper reading and put them in a new folder `originals/measure_2026-11/` (create it).
-Write each number into `docs/build/MEASURE_RESULTS.md` (a fill-in sheet; print it).
+| Print | Time | What for |
+|---|---|---|
+| `base/stages/0_measuring_card/measuring_card.3mf` | about 1 hour | measures the open wiper gearbox from photos |
+| `kedge/pack_v37/plate_0_PLA_fit_coupon.3mf` | about 2 hours | finds the right clearances for the dart on your printer |
 
-1. Wiper motor (MEASURE_LIST A1 to A5, A8): output shaft diameter and flats, end thread and length, the mount hole
-   pattern (press the motor face onto paper), the housing size, the boss and hub.
-2. Launch springs (B1 to B3), safety glasses on while a loaded spring hangs: free length with a steel rule or
-   tape (the spring is longer than a caliper), then hang about 1, 2 and 3 kg of water bottles (weigh each load:
-   W1, W2, W3 in kg) from ONE spring and measure hook to hook each time (L1, L2, L3 in mm). Both springs.
-   `python3 base/physics/calib.py spring L0 W1:L1 W2:L2 W3:L3` gives the rate, the initial tension and the force
-   at full cock, for each spring. Enter the mean of the three springs' rate and initial tension; the STRONGEST
-   spring's force at full cock decides the spring anchor holes (MEASURE_LIST B4: over 38.4 N, hole set F).
-3. Small parts (group H): CSK20PP keyway depths, BTS7960 heatsink height and hole spacing.
-4. Count the parts box (group C): 8 mm steel rod (about 190 mm), 693ZZ left after the dart (the D51 base needs 2),
-   three Century C-243 springs, two CSK20PP, resistors (2 x 10 k, 1 k, 680 R, 100 k, 22 k), spare XT60s, and the coupon extras
-   (MEASURE_LIST C21).
-5. Update the design with the numbers (build guide section 14, "After you measure"): the easy way is to open
-   Claude Code in the repo, give it MEASURE_RESULTS.md and ask it to enter the numbers in params.py and re-run the
-   base pipeline and the physics. By hand: the commands are in that section.
+Next in the queue: `base/stages/1_fit_test/1a_fit_test_PLA.3mf` (3 hours, the same for the base), then
+`kedge/pack_v37/plate_0b_TPU_fit_coupon_rings.3mf` (TPU, half an hour).
 
-## 3. Buy
+## 3. While it prints: flash both boards (1 hour, USB cable only)
 
-- Nothing. The compact reel (D51h) dropped the 608: its stub runs in plain printed bushings.
+No battery anywhere. Each page has a table with what you should see at every step.
 
-## 4. Print first (test pieces only)
+1. The dart's board (thumbnail size, USB-C): `firmware/dart/README.md`, "First flash and first look", parts A to C.
+2. The base's board (finger length, two USB sockets): `firmware/base/README.md`, "First flash and first look", parts A to C.
 
-1. The dart fit coupon (`kedge/pack_v30/fit_coupon.stl`, 20 minutes). Check it against run sheet section 4.
-2. The base fit coupon (`base/pack/fit_coupon/coupon_plate_1.3mf`, PLA; checks in its COUPON.md; skip tile A, the 608
-   seats) and the two base risk coupon plates (`base/pack/coupons/risk_plate_1_PLA.3mf` PLA, `risk_plate_2_PPA-CF.3mf` PPA-CF: hardened
-   nozzle, dry spool) and the test sheet `COUPON_TEST.pdf` (test stage 0). Every check must pass before the big
-   base parts. The coupons need a few bought parts (C21) and one each of F693ZZ, 693ZZ and a CSK20PP.
-3. The dart plates A and B do not wait for the base coupon or the measurements: start them once the dart fit
-   coupon passes.
+If something does not look like the table: write down what you see, exactly, and send it. That is worth more than guessing.
 
-## 5. Do NOT do yet
+## 4. The measuring photos (15 minutes)
 
-- Do not print the big base parts until the coupons pass AND the measurements are in params.py and the pipeline
-  has been re-run (the motor adapter, can stay and wiper shaft coupler depend on them).
-- Do not connect the LiPo to anything new. No wiring with a battery plugged in, ever.
-- Do not fit the launch springs (they go on at test stage 5).
-- Do not fire anything. When the time comes: never without the tether tied on.
-- Do not plug the dart into the Mac with its power loop plug in.
+`base/stages/0_measuring_card/0_measuring_card.pdf`: open the wiper motor, lay it in the printed card, take four photos, send them.
+Two printed parts of the motor drive wait for these photos.
+
+## 5. The springs (15 minutes, safety glasses on)
+
+For each launch spring: its length from hook to hook with a ruler, unloaded (L0). Then hang it from a strong hook and hang about 1, 2 and 3 kg of
+water bottles on it, one after the other (weigh each load), and measure hook to hook each time. Send the numbers. Say how many
+springs you have: the base works with two, three shoot further.
+
+## 6. The fit tests (30 minutes, when the prints are done)
+
+- Dart: `kedge/pack_v37/KEDGE_v37_run_sheet.pdf` section 0. For every row write down the number of notches that fits best.
+- Base: `base/stages/1_fit_test/1_fit_test.pdf`. For every test write down one, two or three dots.
+
+Send both lists. The big parts are then made to fit your printer. Do not file anything: too tight is a result too.
+
+## 7. If there is time: the motor test
+
+Print `base/stages/2_motor/2a_shaft_and_arm.3mf` and `2b_motor_plate.3mf` (they do not depend on the photos) and read
+`base/stages/2_motor/2_motor.pdf`. The test itself needs parts 2c and 2d, which wait for the photos.
+
+## 8. Do NOT do yet
+
+- Do not print the big parts of the base or the dart in the expensive filament before the fit lists are worked in.
+- Do not connect the big battery to anything new. That comes with `firmware/base/WIRING.md` and its meter checks.
+- Do not fit the launch springs. The first draws are done with rubber bands (`firmware/base/BENCH_TEST.md` part 2).
+- Do not fire anything. When the time comes: never without the line tied on.
+
+## What comes after
+
+| Then | Where |
+|---|---|
+| Wire the base electronics, first power, bare motor | `firmware/base/WIRING.md`, `firmware/base/BENCH_TEST.md` part 1 |
+| Wire the dart, first power, each motor | `docs/build/ELECTRONICS_BUILD.md` section 4, `firmware/dart/BENCH_TEST.md` |
+| Teach the base its motor and the pull on the line | `firmware/base/CALIBRATION.md` |
+| Rubber bands, one spring, two, three; then the field | `firmware/base/BENCH_TEST.md` part 2, `docs/build/TEST_PLAN.md` |
+| How hard the dart holds in the lawn | `kedge/DART_PULLTEST.md` |

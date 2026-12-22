@@ -107,7 +107,8 @@ struct Cfg {
   float bumpDeg = P_D51_INDEX_BUMP_DEG;        // angular width of one bump (contact closed)
   float kSpeed0 = 1.25f;                       // a new board takes the motor as this much faster than params.py until the cam has shown the
                                                // real speed: an estimate that is too fast makes the count run ahead (safe), never behind
-  float spinMs = 30.0f;                        // the shaft's spin-up and run-down time constant at the first start (then learned)
+  float spinMs = 45.0f;                        // the shaft's spin-up and run-down time constant at the first start (then learned). GUESS: a wiper
+                                               // motor's rotor gives 25 to 60
 
   // ---- take-up: backward until the line is tight
   float takeupN = P_D51_TENSION_TAKEUP_N;      // the line is tight at this tension (about 0.3 A over free running)
@@ -146,7 +147,8 @@ struct Cfg {
   float creepPulseM = 0.010f;                  // line per pulse
   uint32_t creepPeriodMs = 800;                // one pulse in this time: 10 mm / 0.8 s = 12.5 mm/s on average
   float creepM = 0.15f;                        // at most this much line after the loose line is in
-  float creepFastFrac = 0.7f;                  // the first part of the loose line comes in at full speed (about 8 cm/s) ...
+  float creepFastFromM = 0.04f;                // the loose line starts slowly (it may be less than the Jetson thinks) ...
+  float creepFastFrac = 0.7f;                  // ... comes in at full speed (about 8 cm/s) up to this part of it ...
   int creepSlackDuty = 160;                    // ... the rest at this duty (about 5 cm/s); the pulses run at the slowest duty
   float creepSlackMaxM = 2.0f;                 // the most loose line a "creep" may take in first (slack_m)
   float creepTautN = 3.0f;                     // the loose line counts as in when the average tension reaches this

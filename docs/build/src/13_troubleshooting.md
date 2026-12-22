@@ -1,29 +1,33 @@
 # 13. Troubleshooting
 
-First move for any problem: send `stop` (or `estop`, the same in D51); if anything still moves, pull lead #2's XT60
-(section 2, Stopping). Then read the `fault` field in telemetry and `status` (`why`). Fault codes and refusals:
-`firmware/base/PROTOCOL.md` section 6.
+First move for any problem: send `stop` (or `estop`, the same thing). If anything still moves, pull the fused motor plug (lead #2;
+section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All fault texts and refusals:
+`firmware/base/PROTOCOL.md` sections 2 and 6.
 
 ## Base
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| No reply from the base on the Jetson | Charge-only USB cable; cable in the UART port; wrong serial device | Data cable in the port marked USB. On the Jetson, `ls -l /dev/grappstar-base` must show a link to ttyACM0 (jetson/README.md section 4) |
-| ESP32 resets when the wiper starts | Ground or USB power dip | Check the ESP32 GND wire to the BTS7960 GND; short USB cable; report BROWNOUT faults |
-| Wiper does nothing, no fault | R_EN / L_EN not wired, 20 A fuse blown | Battery unplugged, check the fuse and the two enable wires |
-| Wiper turns one way only | RPWM or LPWM loose | Re-seat the Dupont jumper |
-| 20 A fuse blows | Stall into a hard stop, short on the wiper leads | Find the bind by turning by hand; never fit a bigger fuse |
-| Wiper runs but nothing turns, after a jam | The coupler shear pin broke (the torque limiter, about 7 N m, decisions D26 and D51i) | Battery unplugged. Find and clear the jam first. Push the pieces of the old pin out of the coupler with a 3 mm rod, push a spare printed pin in until flush, then jog gently. Never replace it with a metal pin: it protects the printed gears |
-| Fault STALL or OVERCURRENT | Something binds, springs stronger than planned, a bevel set too deep | Battery unplugged, turn the train by hand, find the tight spot (the bevel pair needs a hair of backlash); redo the spring measurement |
-| Fault ANGLE_SENSOR | SW_INDEX does not see the coupler cam (contact gap, loose block) | Battery unplugged, ESP32 on USB only: turn the wiper shaft by hand and watch `I` in `sw` close 6 times per turn; reset the contact gap (MEASURE_LIST G12) |
-| Fault SWITCH_DISAGREE | SW_HOME does not match the count (contact gap, the carriage off its stop) | Look at the carriage. At rest and home: `cal` `rest`. Re-set the SW_HOME gap if it chatters |
-| `cock` refused NOT_SEATED | The dart tail is not on the pusher, or SW_SEATED gap | Seat the dart; check `S` in `sw`; bench only: `set require_seated false` |
-| `fire` refused NOT_READY | The take-up did not finish | Send `cock` again (it only runs what is missing) |
-| `LIMIT` with `why` "carriage pushed off its stop" during a close tow | The line turns over the lip roller and pushes the carriage back (the dart is near and low, decision D51d) | Expected inside about 1.6 m at 40 N: tow with a lower `max_n`, or drive the rover closer first |
-| The line catches or frays at the pusher hole | A rough hole mouth, or a knot near the drum | Smooth the hole mouths with fine paper; no knots between the drum and the dart tail |
-| The drum does not wind when reeling | The collar does not screw in: the finger leaf too loose, or the collar binds on the screw | Turn the shaft backward by hand: the collar must walk 5.5 mm into the drum's teeth. A loose finger: shim its base or reprint it; a stiff collar: ease the thread with fine paper |
-| The drum turns during a cock step, or loose loops at the drum after a shot | The drag pad leaf too light | Shim the finger base 0.2 mm; about 1.5 N at the rim (luggage scale on the line: about 0.5 N to pull line off the free drum) |
-| Base cocked and it must be emptied | D51 cannot de-cock (the backstop) | Fire it, tether tied on, area clear. If it cannot fire, the manual unload in section 2 (battery out, one spring at a time with a hook tool). Never hand-release the carriage |
+| No reply from the base on the Jetson | charge-only USB cable; cable in the socket marked UART; wrong serial device | data cable in the socket marked USB. On the Jetson `ls -l /dev/grappstar-base` must show a link to ttyACM0 (jetson/README.md section 4) |
+| Everything refused with `NO_POWER` | battery out, fuse blown, or the divider at pin 2 | meter at B+ and B-, then `vbat` in telemetry |
+| Everything refused with `CURRENT_SENSOR` | `amps` shows over 2.5 A while the motor stands: the wire or the resistors at pin 1 | WIRING.md section 4, then `cal current` |
+| ESP32 restarts when the motor starts | ground or USB power dip | the GND wire between ESP32 and BTS7960; short USB cable; look for `BROWNOUT` |
+| Motor does nothing, no fault or `CURRENT_SENSOR` "motor on but no current" | R_EN / L_EN not wired, a motor wire off, 20 A fuse blown | battery unplugged, check the fuse, the two enable wires, M+ and M- |
+| Motor turns one way only | RPWM or LPWM loose | push the jumper back on |
+| Motor turns the wrong way (FORWARD winds line) | motor wires swapped | battery unplugged, swap the two wires at M+ and M- |
+| 20 A fuse blows | stall into a hard stop, or a short in the motor wires | find what binds by turning the hand crank; never fit a bigger fuse |
+| Motor runs but nothing turns, after a jam | the filament pins broke: they are the fuse of the machine | battery unplugged. Clear the jam first. Push the pieces out with new filament, 1.75 mm. Never a metal pin |
+| `STALL` or `OVERCURRENT` in a draw | something binds, or springs stronger than planned | battery unplugged, turn the hand crank and feel for the tight spot. Do not raise the limit |
+| "no spring felt" in a draw | `springs` not set for what is fitted (rubber bands 0, one spring 1), a broken pin, a loose wire at pin 1; or a motor that is new to the board (its speed is not known yet) | look, `set springs`, `clear`, `cock`. All in order? `clear` and `cock` again, up to three times |
+| `ANGLE_SENSOR` | the lever on the gear stand does not follow the bumps of the main gear | battery unplugged, USB in: turn the hand crank, `I` must come and go 6 times per turn; bend or clean the contact |
+| `SWITCH_DISAGREE` | `SW_HOME` (right lever) does not agree with the count | look at the carriage. Really at the front: `cal rest`, `clear`. Drawn: repair the contact, `clear` |
+| `cock` refused `NOT_SEATED` | the dart does not press the left lever | push the dart right home, look for `S` in `sw`; on the bench only: `set require_seated false` |
+| `arm` refused `NOT_READY` | the draw was stopped half way | send `cock` again, it carries on |
+| `LIMIT` with "carriage pushed off its stop" in a tow | the dart is close: the line turns over the front of the launcher and pushes the carriage back | tow with a lower `max_n`, or drive the rover closer first |
+| The shot comes only after half a minute | after a power cut or with one spring the base looks for the release step by step | normal |
+| The drum does not wind | the collar does not screw in | turn the winch gear by hand: the collar must walk into the drum's teeth within a seventh of a turn. If not: the rubbing finger on the collar has no grip, or the coarse thread is stiff |
+| Loose loops at the drum after a shot | the drum's rubbing finger has no grip | set it again; the line should pull off the free drum with about the weight of 50 g |
+| The launcher is drawn and must be emptied | there is no way back, only a shot | line tied on, area clear: `cock`, look at the dart, `cal seated`, `arm`, `fire`. If it cannot fire: the manual unload in section 2. Never let the carriage go by hand |
 
 ## Rover and video
 
@@ -40,6 +44,7 @@ First move for any problem: send `stop` (or `estop`, the same in D51); if anythi
 |---|---|---|
 | Serial Monitor blank | Wrong port, monitor not at 115200, or the board needs a reset | Check Tools > Port, 115200 baud, press the XIAO reset button once (the sketch will not even compile with USB CDC On Boot disabled) |
 | No KEDGE WiFi | XIAO not powered or crashed | Loop plug in? 5 V at the XIAO? Press reset |
+| Warning `tail_up` after the anchor | the drills are not all the way in, so the tail still stands up | release, choose softer ground, anchor again; no pull on the line |
 | A motor turns the wrong way | Leads reversed | Loop plug out, swap that motor's two thin input wires at its driver (section 6, "Reverse a motor"); only if just one drill is wrong, swap that drill's motor leads |
-| Current trip during anchoring | Stall on a stone, or the trip set too low | Re-measure stall currents (section 14 F3) and update the tuning |
+| Current trip during anchoring | Stall on a stone, or the trip set too low | Re-measure the stall currents (firmware/dart/BENCH_TEST.md) and set them in `kedge_logic.h` |
 | INA219 or BNO085 not found | I2C wiring | `z` key scans; SDA and SCL must not be swapped |

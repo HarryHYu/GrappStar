@@ -390,7 +390,7 @@ void freshRig() {
   S = Sim(); S.rnd = seedNow; S.camOff = (seedNow * 37) % 60;
   if (seedNow % 4) {                       // 3 of 4 seeds: a mechanism and a motor as they may really come out
     S.playDeg = rd(34.5, 37.5); S.lockDeg = rd(0, 1); S.backDeg = rd(0, 0.7); S.dogMax = rd(0, 18.7); S.landDeg = rd(22.5, 25.5);
-    S.n0rpm *= rd(0.88, 1.12); S.stallNm *= rd(0.9, 1.15); S.stallA *= rd(0.9, 1.1); S.inertiaMs = rd(22, 42); S.noiseA = rd(0, 0.1);
+    S.n0rpm *= rd(0.88, 1.12); S.stallNm *= rd(0.9, 1.15); S.stallA *= rd(0.9, 1.1); S.inertiaMs = rd(20, 55); S.noiseA = rd(0, 0.1);
     S.vbat0 = rd(11, 12.6); S.looseAfterShot = rd(0, 0.6);
   }
   tunHas = false; logRing.clear(); tags.clear(); outSeen = 0; haveToken = false; idCounter = 0; pendingAdvance = 0;

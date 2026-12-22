@@ -74,6 +74,7 @@ struct Base {
   bool holdTow = false; int atLimitPulls = 0; float pullMinN = 1e9f, limitPullN = 0;
   // the gentle wind-in (creep)
   uint32_t creepUntil = 0, pulseT = 0; float creepSlackM = 0, creepDoneM = 0, creepAfterM = 0, pulseM = 0; bool creepTaut = false; int creepOver = 0;
+  float peakA = 0;                                // the highest current of the present or last action (status "peak_a")
   float woundM = 0;                               // line the drum wound in the present operation
   // arm token
   uint32_t token = 0, tokenT = 0; bool tokenLive = false, tokenExpired = false;
@@ -220,7 +221,7 @@ struct Base {
     if (io.save) io.save(s);
   }
   // at every operation start: "moving" in flash until the motor has stopped for good (one write for a whole cock)
-  void markMoving() { if (movingBits) return; movingBits = 1; persist(1); }
+  void markMoving() { if (movingBits) return; movingBits = 1; peakA = 0; persist(1); }
 
   // first tick after the switches settled: decide what is known (D51.md state 0). The base never moves by itself.
   void resolveBoot() {
@@ -315,7 +316,7 @@ struct Base {
     ampsAvg = w.running() ? ampsAvg + (w.amps - ampsAvg) * al : 0;
     vbat = io.vbat && c.vbatWired ? io.vbat() : NAN;
     float f = w.outDuty / 255.f * (isnan(vbatF) ? 12.4f : vbatF) / 12.6f;   // the part of the current that only speeds the shaft up
-    fSlow += (f - fSlow) * fminf(1.f, dt / (1.3f * spinMs)); inertA = fmaxf(f - fSlow, 0.f) * (c.stallA - c.freeA);
+    fSlow += (f - fSlow) * fminf(1.f, dt / (1.3f * spinMs)); w.inertA = inertA = fmaxf(f - fSlow, 0.f) * (c.stallA - c.freeA);
     // tension estimate (D51.md section 8): only while the drum winds (backward, collar in), not during the soft start
     bool winding = w.outDir == c.reelDir && m.dir == c.reelDir && m.clutch > 0.999f && now - w.startT > c.tensionIgnoreMs;
     float tc = winding ? pullA() * kNow() + c.tensOffsetN : 0; if (tc < 0) tc = 0;
@@ -359,11 +360,12 @@ struct Base {
   // cock or fire: there the forward run before always screwed the collar out
   void feelDrum() {
     if ((state == S_COCK || state == S_FIRE) && m.clutchKnown) return;
-    if (now - w.dutyT > 4 * spinMs + 40 && w.ampsRaw - inertA - c.freeA > c.loadOnA) { if (++onN >= 3) m.clutchIn(idx.deg); } else onN = 0;
+    float ia = w.ampsRaw - inertA - c.freeA;                 // (a clear pull counts at once, also while the duty still ramps up)
+    if ((now - w.dutyT > 4 * spinMs + 40 && ia > c.loadOnA) || (now - w.startT > c.tensionIgnoreMs && ia > 3 * c.loadOnA)) { if (++onN >= 3) m.clutchIn(idx.deg); } else onN = 0;
   }
   // How fast the shaft speeds up and runs down: while the duty ramps up in the play (nothing to drive) the shaft lags
   // behind it, and the current shows by how much. Learned in every step, so another motor needs no setting
-  float spinMs = 30, rampSum = 0; int rampN = 0; float riseA = 0;
+  float spinMs = 45, rampSum = 0; int rampN = 0; float riseA = 0;
   float freeFwd = 1.5f, freeSum = 0; int freeN = 0;   // the current in the play, just before the load comes (its zero)
   void learnSpin() {
     float ia = w.ampsRaw - freeFwd;
@@ -629,7 +631,7 @@ struct Base {
     if (!what) return "BAD_ARG";
     if (!strcmp(what, "current")) {
       if (moving() || now - w.stopT < 500) return "BUSY";
-      float off = w.c.offsetA + w.amps; if (off < 0 || off > 5) return "OUT_OF_RANGE";   // same range as set offset_a
+      float off = w.zeroA; if (off < 0 || off > 5) return "OUT_OF_RANGE";   // same range as set offset_a
       w.c.offsetA = off; w.amps = 0; touchTun(&w.c.offsetA); return nullptr;
     }
     if (!strcmp(what, "free")) {                              // free current from a slack reel-in or backward jog in progress
@@ -795,7 +797,7 @@ struct Base {
   void statusFields(JOut& r, bool full = true) {
     r.str("phase", PHASE_NAME[phase]); r.boolean("ready", ready()); r.boolean("cock_known", cockKnown); r.boolean("taut", taut);
     r.boolean("seated", seatedAtCock || closed(SW_SEATED)); r.integer("edges", (long)(idx.edges > 99999 ? 99999 : idx.edges));
-    r.num("peak_a", w.peakA, 1); r.boolean("tension_cal", tensionCal); r.integer("springs", (long)lroundf(c.springs)); r.str("fw", GB_FW_VERSION);
+    r.num("peak_a", peakA, 1); r.boolean("tension_cal", tensionCal); r.integer("springs", (long)lroundf(c.springs)); r.str("fw", GB_FW_VERSION);
     r.integer("ev_drops", (long)(evDrops > 99999 ? 99999 : evDrops));   // events lost (host not reading)
     if (fault && full) r.str("why", faultWhy);
   }
@@ -867,6 +869,7 @@ struct Base {
     readSensors(dt);
     if (bootPending) { if (now - bootT >= 60) resolveBoot(); return; }
     trackWiper();
+    if (w.running()) peakA = fmaxf(peakA, w.amps);
     watch(dt);
     switch (state) {
       case S_COCK: tickCock(); break;
@@ -949,7 +952,8 @@ struct Base {
     // tight: the current of takeup_n for 30 ms with the motor at a steady speed (it is only about 0.3 A), or a clear
     // pull at any time
     else if (!(in && steadyMs > 70 && w.ampsRaw - freeBack >= takeA())) rawOverT = now;
-    if (in && w.ampsRaw > c.takeupTripA + (steadyMs > 40 ? 0 : 2)) hardN++; else hardN = 0;
+    if ((in || steadyMs > 2 * spinMs) && w.ampsRaw > c.takeupTripA + (steadyMs > 40 ? 0 : 2)) hardN++; else hardN = 0;
+    if (hardN >= 2 && !in) m.clutchIn(idx.deg);            // the count of the collar is behind (a missed bump): the pull says it is in
     bool tight = hardN >= 2 || now - rawOverT >= c.rawHoldMs;
     if (!tight && mm < m.slack0 + (c.windMarginDeg + c.dogExtraDeg) * mmPerWind()) return false;
     w.halt(now, io.wiper); taut = tight; slackSure = true;
@@ -1066,12 +1070,12 @@ struct Base {
   void tickCreep() {
     if ((int32_t)(now - creepUntil) >= 0) { creepEnd("host silent"); return; }
     if (fitted(SW_HOME) && !closed(SW_HOME)) { creepEnd("carriage off its stop"); return; }
-    bool steady = w.running() && m.clutch > 0.999f && now - w.dutyT > 40;
-    if (!(steady && tRaw >= 2 * maxN) && !(w.running() && now - w.startT > c.tripBlankMs && w.ampsRaw > c.approachTripA)) rawOverT = now;
+    bool steady = w.running() && m.clutch > 0.999f && now - w.dutyT > 2 * spinMs;
+    if (!(tRaw >= 2 * maxN) && !(w.running() && now - w.startT > c.tripBlankMs && w.ampsRaw - inertA > c.approachTripA)) rawOverT = now;
     if (now - rawOverT >= c.rawHoldMs) { creepEnd("tension"); return; }        // a hard pull ends it at once
     if (!creepTaut) {                                // the loose line first
       if (!(steady && tCur >= c.creepTautN)) tautT = now;
-      if (now - tautT < 100 && woundM < creepSlackM) { w.want(c.reelDir, m.clutch > 0.999f && woundM < c.creepFastFrac * creepSlackM ? c.reelDuty : c.creepSlackDuty); return; }
+      if (now - tautT < 100 && woundM < creepSlackM) { w.want(c.reelDir, woundM > c.creepFastFromM && woundM < c.creepFastFrac * creepSlackM ? c.reelDuty : c.creepSlackDuty); return; }
       w.halt(now, io.wiper); creepTaut = true; pulseT = now; creepAfterM = woundM; return;
     }
     if (w.wantDir) {                                 // a pulse is running

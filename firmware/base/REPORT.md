@@ -36,7 +36,8 @@ fitted, `springs` left at 3) 145 of 300 stopped with a fault and 2 let go during
 
 **How far the launcher is really drawn at `READY`:** the base stops early on purpose, because its count runs ahead of the truth (so it never lets
 go by itself). In the simulation about 219 mm with 3 or 2 springs (211 to 227), about 187 mm with one (171 to 198), and more spread when
-the motor differs from the guess. The red safety bar fits from 220 mm on, so it often does not go in: BENCH_TEST.md part 2 says what to do then.
+the motor differs from the guess. The rail has two windows for the red safety bar (from 169 and from 209 mm on), so with 2 or 3 springs it went in every
+time, with one spring in most: BENCH_TEST.md part 2 says what to do when it does not.
 
 **So treat the launcher as loaded from the moment Cock is pressed, and set the number of springs first.**
 

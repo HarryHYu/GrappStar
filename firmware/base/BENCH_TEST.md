@@ -46,11 +46,12 @@ send `cock` the launcher counts as loaded, and only a shot empties it.**
 
 **The red safety bar**, for every draw with springs:
 
-- It goes from the left through the two windows at the rear of the rail, in front of the drawn yoke (the cross piece that the gear pulls back).
-- **It goes in only when the front edge of the yoke stands between the two lines on the left edge of the rail, with the word BAR between them.**
-  That is 220 to 241 mm back. The base stops a draw a little early on purpose, so that it never lets go by itself. So with two or three springs
-  the bar will often just not go in, and with one spring hardly ever. Do not force it, do not turn the crank for it.
-- **It does not go in: nobody goes near.** Look from the side, 2 m away and behind the front end, or with the zoom of a phone.
+- It goes from the left straight through both walls of the rail, in front of the drawn yoke (the cross piece that the gear pulls back). The rail
+  has two windows for it: **use the window just in front of the yoke, never one behind it.**
+- The base stops a draw a little early on purpose, so that it never lets go by itself: with two or three springs it is mostly the rear window
+  (yoke 209 mm back or more), with one spring the front window (169 mm or more).
+- **No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it. Look from the side, 2 m away
+  and behind the front end, or with the zoom of a phone.
 - **Bar in before anyone goes near a drawn launcher**, also just to look at the line. Whoever puts it in stands on the left, behind the front
   end, and touches nothing else.
 - **Bar out before `fire`**, then everybody behind the launcher.
@@ -135,7 +136,7 @@ Then `set require_seated true` again.
 
 A draw stops with `STALL` or `OVERCURRENT`, or the 20 A fuse blows. **The launcher is loaded, also half drawn: hands off the hand crank and
 the gears.** Near the end of a draw a small turn of the crank lets the carriage go. If anyone has to go near: red safety bar in
-first. It fits only with the yoke between the two BAR lines; if it does not, hands off the rail and the springs.
+first, into the window just in front of the yoke. No window is free in front of it: hands off the rail and the springs.
 
 1. Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. It carries on: `arm`, `fire`, now it is empty.
    (`arm` answers `NOT_SEATED` after a restart: look from 2 m away that the dart is in and tied on, then `cal seated`.)

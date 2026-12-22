@@ -746,7 +746,7 @@ On the Jetson, in `~/GrappStar/jetson`. One program on the base port at a time. 
 Cutting power does NOT release a drawn launcher or a tight line, and there is no way to let it down: a drawn launcher is emptied by
 firing it. **Before walking up:** `stop`, lead #2 out, `phase` REST and `H` closed, line loose, dart IDLE or its loop
 plug out. Never fire without the dart and the tether. Stand beside, never in line with, a towing line. **Red safety bar:** in
-before anyone goes near a drawn launcher (it does not go in: nobody goes near), out before `fire`; it stops the sled, not the dart, so nobody in front.
+before anyone goes near a drawn launcher (into the window just in front of the yoke; none is free: nobody goes near), out before `fire`; it stops the sled, not the dart, so nobody in front.
 
 ## Jetson
 

@@ -49,9 +49,8 @@ Read this before any hands-on step.
   There is no guard over the springs: nobody within 2 m beside the launcher while it is drawn, look at the loops of all springs every
   session, draw only as part of a shot. The springs are pulled a little over their rated load at full draw (40 N against 38 N): a spring that stays
   longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled**, from
-  the left through the two windows at the rear of the rail. It goes in only when the front edge of the sled's cross piece stands between the two
-  lines with the word BAR; the base often stops a few mm before that, with one spring about 3 cm before. It does not go in: nobody goes near. Out
-  again before `fire`. Nobody in front, also not with the bar in: it stops the sled, not the dart.
+  the left through both walls of the rail, into the window just in front of the sled's cross piece (there are two windows: never one behind it).
+  No window is free in front of it: nobody goes near. Out again before `fire`. Nobody in front, also not with the bar in: it stops the sled, not the dart.
 - **Never shoot an empty launcher with springs on.** Without a dart the rubber bumpers at the front would have to take 530 to 870 N; they are made for
   559 N. The base refuses it, but look yourself: dart or dummy in, tied to the line.
 - **Line under tension:** the motor's gearbox holds the line, also with the power off. During any pull (hand test or tow) stand beside or behind the rover, never in line

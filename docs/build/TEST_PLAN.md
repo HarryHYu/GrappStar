@@ -39,7 +39,7 @@ The base on its board on the grass with a heavy crate on it, not on the rover ye
 the base how many are in** (`set springs` 1, 2 or 3): with the wrong number it can stop half way, or let go by itself.
 
 Every shot the same way: dart in, tied to the rope (never an empty launcher with springs on, the bumpers would break); draw; look
-from 2 m away that the rope lies straight (closer only with the **red safety bar in**, and it does not always go in); **red safety bar out**; everybody
+from 2 m away that the rope lies straight (closer only with the **red safety bar in**, in the window just in front of the sled's cross piece); **red safety bar out**; everybody
 behind the launcher; fire. Nobody in front, also not with the bar in: it stops the sled, not the dart.
 
 | Step | Do | Good when |

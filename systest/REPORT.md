@@ -5,7 +5,7 @@ real kind of link; only the machines around them are models. Older reports (D50 
 
 | Part | What runs | Link |
 |---|---|---|
-| Base | the firmware logic that is compiled into the board (`firmware/base/grappstar_base/base_logic.h`, base-3.0.1) with a model of motor, springs, line and contacts (`firmware/base/test/sim.h`) | a serial line, like the USB cable |
+| Base | the firmware logic that is compiled into the board (`firmware/base/grappstar_base/base_logic.h`, base-3.0.2) with a model of motor, springs, line and contacts (`firmware/base/test/sim.h`) | a serial line, like the USB cable |
 | Dart | the unchanged dart firmware (`firmware/dart/kedge_dart`, v4.6) with a model of its motors, battery and motion sensor | HTTP, like over WiFi |
 | Jetson | the real mission program (`jetson/grappstar`), the camera pictures and the flight video are drawn by the computer | |
 
@@ -28,7 +28,7 @@ the logs of the three programs).
 
 ## Results
 
-**23 of 23 passed** (22 Dec 2026, base-3.0.1 and dart v4.6). In every one with a power cut, a drawn launcher starts again as drawn, never moves by
+**23 of 23 passed** (22 Dec 2026, base-3.0.2 and dart v4.6). In every one with a power cut, a drawn launcher starts again as drawn, never moves by
 itself, and a person confirms by eye that the dart is seated.
 
 | Scenario | What happens | Result |

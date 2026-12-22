@@ -77,9 +77,9 @@ Which file wins if this guide is older than it:
 | Gauge | Colour and total mm |
 |---|---|
 | 22 AWG | black 110, red 325 |
-| 24 AWG | black 120, orange 150 |
-| 26 AWG | black 665, orange 90, red 740, white 235 |
-| 28 AWG | black 635, blue 135, green 135, grey 245, orange 180, purple 265, red 290, red/white 290, yellow 135 |
+| 24 AWG | black 125, orange 150 |
+| 26 AWG | black 685, orange 95, red 735, white 235 |
+| 28 AWG | black 635, blue 120, green 135, grey 280, orange 180, purple 270, red 290, red/white 295, yellow 135 |
 <!-- DART_TOTALS_END -->
 
 The drill motor leads (43 to 46) must be silicone wire: they flex on every swing.
@@ -290,30 +290,30 @@ through the CAD, plus 10 percent and at least 25 mm. "Same pad" means a second w
 | 10 | INA219 VIN- | DRV#1 VM (marked VIN) | red | 26 AWG | 55 | motor rail 6.0 to 8.4 V |
 | 11 | DRV#1 VM (marked VIN) | DRV#2 VM (marked VIN) | red | 26 AWG | 50 | deck 2 neighbours |
 | 12 | BMS P- | MP1584 IN- | black | 22 AWG | 75 | main ground |
-| 13 | MP1584 OUT- | DRV#1 GND | black | 26 AWG | 65 | the MP1584's two minus pads are joined on the board (check: meter beeps IN- to OUT-) |
+| 13 | MP1584 OUT- | DRV#1 GND | black | 26 AWG | 70 | the MP1584's two minus pads are joined on the board (check: meter beeps IN- to OUT-) |
 | 14 | DRV#1 GND | DRV#2 GND | black | 26 AWG | 55 |  |
 | 15 | MP1584 OUT+ (5.04 V) | Schottky anode (diode stripe toward the XIAO) | orange | 24 AWG | 120 | set and check 5.04 V BEFORE connecting; 1N5817 or SS14 in heat shrink, at the XIAO end |
 | 16 | Schottky cathode (stripe) | XIAO 5V | orange | 24 AWG | 30 | keep it short: the diode sits on the XIAO's 5V pad |
-| 17 | MP1584 OUT- | XIAO GND | black | 24 AWG | 120 |  |
-| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 90 | down through deck 2's left window |
-| 19 | MP1584 OUT- | VTX GND | black | 26 AWG | 75 |  |
+| 17 | MP1584 OUT- | XIAO GND | black | 24 AWG | 125 |  |
+| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 95 | down through deck 2's left window |
+| 19 | MP1584 OUT- | VTX GND | black | 26 AWG | 85 |  |
 | 20 | VTX 5V in (same pad) | Camera + (red) | orange | 28 AWG | 115 | optional for the MVP: fit the camera, do not wire it yet; forward through the front bulkhead's right window, beside the carrier, through the camera hole |
 | 21 | VTX GND (same pad) | Camera - (black) | black | 28 AWG | 125 |  |
 | 22 | Camera video (yellow) | VTX video in | yellow | 28 AWG | 135 |  |
 | 23 | XIAO 3V3 | DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN) | red/white | 28 AWG | 115 | wakes the driver; meter check first (WIRING.md step B6) |
-| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 50 |  |
+| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 55 |  |
 | 25 | XIAO 3V3 | INA219 VCC | red/white | 28 AWG | 70 |  |
 | 26 | INA219 VCC | BNO085 VIN | red/white | 28 AWG | 55 | deck 1 neighbours |
 | 27 | XIAO GND | INA219 GND | black | 28 AWG | 75 |  |
 | 28 | INA219 GND | BNO085 GND | black | 28 AWG | 55 |  |
-| 29 | XIAO D4 | INA219 SDA | blue | 28 AWG | 80 | I2C SDA |
+| 29 | XIAO D4 | INA219 SDA | blue | 28 AWG | 65 | I2C SDA |
 | 30 | INA219 SDA | BNO085 SDA | blue | 28 AWG | 55 |  |
 | 31 | XIAO D5 | INA219 SCL | green | 28 AWG | 80 | I2C SCL |
 | 32 | INA219 SCL | BNO085 SCL | green | 28 AWG | 55 |  |
 | 33 | XIAO D0 | DRV#1 AIN1 | purple | 28 AWG | 100 | deploy (along deck 2's left edge) |
-| 34 | XIAO D1 | DRV#1 AIN2 | grey | 28 AWG | 90 | deploy (along deck 2's left edge) |
-| 35 | XIAO D2 | DRV#1 BIN1 | purple | 28 AWG | 100 | righting leg (along deck 2's left edge) |
-| 36 | XIAO D3 | DRV#1 BIN2 | grey | 28 AWG | 90 | righting leg (along deck 2's left edge) |
+| 34 | XIAO D1 | DRV#1 AIN2 | grey | 28 AWG | 100 | deploy (along deck 2's left edge) |
+| 35 | XIAO D2 | DRV#1 BIN1 | purple | 28 AWG | 105 | righting leg (along deck 2's left edge) |
+| 36 | XIAO D3 | DRV#1 BIN2 | grey | 28 AWG | 115 | righting leg (along deck 2's left edge) |
 | 37 | XIAO D8 | DRV#2 AIN1 (only AIN1: NO bridge to BIN1) | purple | 28 AWG | 65 | drills |
 | 38 | XIAO D9 | DRV#2 AIN2 (only AIN2: NO bridge to BIN2) | grey | 28 AWG | 65 | drills |
 | 39 | DRV#1 AOUT1 | Deploy N20 + (red) | red | 28 AWG | 110 | v37: over the front bulkhead, down the right channel, across and down the lead passage behind the holder, forward under the cradle's front wall to the end-cap tabs (never across the belly hooks) |
@@ -322,8 +322,8 @@ through the CAD, plus 10 percent and at least 25 mm. "Same pad" means a second w
 | 42 | DRV#1 BOUT2 | Leg N20 - (black) | black | 28 AWG | 190 |  |
 | 43 | DRV#2 AOUT1 | Drill motor RIGHT + (red) | red | 26 AWG | 155 | deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire) |
 | 44 | DRV#2 AOUT2 | Drill motor RIGHT - (black) | black | 26 AWG | 160 |  |
-| 45 | DRV#2 AOUT1 (same pad as the RIGHT red) | Drill motor LEFT - (black) SWAPPED | black | 26 AWG | 165 | reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35) |
-| 46 | DRV#2 AOUT2 (same pad as the RIGHT black) | Drill motor LEFT + (red) SWAPPED | red | 26 AWG | 180 |  |
+| 45 | DRV#2 AOUT1 (same pad as the RIGHT red) | Drill motor LEFT - (black) SWAPPED | black | 26 AWG | 170 | reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35) |
+| 46 | DRV#2 AOUT2 (same pad as the RIGHT black) | Drill motor LEFT + (red) SWAPPED | red | 26 AWG | 175 |  |
 | 47 | Capacitor + (long leg, 470 to 1000 uF) | XIAO 5V (the Schottky's cathode side) | orange | 28 AWG | 65 | solder it to the leg BEFORE the capacitor goes into its cup; out to the RIGHT past the rope block, hanging out of the tail; after the decks are in, up behind them to the XIAO. On the XIAO side of the Schottky: it holds the XIAO up through a cell-contact bounce |
 | 48 | Capacitor - (striped leg) | XIAO GND | black | 28 AWG | 65 | as 47 |
 <!-- DART_WIRES_END -->

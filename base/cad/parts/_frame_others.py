@@ -101,6 +101,8 @@ def deck_contacts(P, deck_z, tol=0.6):
     for (x, y, n) in holes:
         if U is not None and U.buffer(0.1).contains(Point(x, y)):
             hl.append((x, y))
+    if getattr(P, "BUILD", "") == "D51":          # D55: only the holes the modules name (a foot may keep spare ones)
+        hl = []
     for mn, m in asm.modules.items():
         if hasattr(m, "deck_holes"):
             try:

@@ -63,7 +63,7 @@ R_PKT = 27.0                         # pocket in the cover round the joint
 EAR_T = 2.4                          # cover thickness under the ear screw's head
 EAR_R = 8.0                          # lobe radius round an ear hole
 HEAD_D = 9.0                         # access hole for the ear screw's head
-BOLT_R, BOLT_N = 29.5, 6             # M3 x 8 through the plate into the cover (inserts)
+BOLT_R, BOLT_N = 29.5, 3             # M3 x 8 through the plate into the cover (inserts); D55: 3, a plate with the older 6 holes fits too
 BOLT_A0 = 0.0
 R_BODY = 37.5                        # cover body
 PIN_Y = (18.5, 23.0, 27.5)           # filament shear pins, world y
@@ -290,7 +290,7 @@ def plate_outline(P):
 
 def plate_solid(P):
     """Motor plate (PLA, one print lying on its back face): the plate, the deck foot and the two ribs that stand forward,
-    the d26 stub the main gear turns on, the front bearing of the motor shaft, six screw holes for the cover."""
+    the d26 stub the main gear turns on, the front bearing of the motor shaft, three screw holes for the cover."""
     m = cfg(P)
     dz = float(P.LAYOUT["deck_top_z"])
     y0, y1 = PLATE_Y
@@ -332,8 +332,21 @@ def _yz_to_world():
     return M
 
 
+DECK_SCREWS = (FOOT_SCREWS[0], FOOT_SCREWS[3])       # two of the four holes are enough on the deck (all four: on a board)
+
+
 def deck_holes(P):
-    return [tuple(map(float, q)) for q in FOOT_SCREWS]
+    return [tuple(map(float, q)) for q in DECK_SCREWS]
+
+
+def deck_extra(P):
+    """A low ridge on the deck along the left end of the plate's foot, WORLD; the one along its right end belongs to the
+    Jetson's rim (winch.deck_extra). Between the two the motor unit slides in from the right side of the machine."""
+    dz = float(P.LAYOUT["deck_top_z"])
+    g, h = 0.4, 3.0
+    r = box(FOOT_X[0] - g - 5.0, FOOT_X[0] - g, PLATE_Y[0] - 14.0, 14.0, dz - 0.01, dz + h)
+    lead = prim.place(box(0.0, 9.0, -9.0, 9.0, -1.0, h + 1.0), tf.mul(tf.T(FOOT_X[0] - g + 0.01, PLATE_Y[0] - 14.0 + 0.0, dz), tf.Rz(-150.0)))
+    return dict(add=[r - lead])
 
 
 # ------------------------------------------------------------------------------------------------ the bought motor (pictures only)
@@ -392,7 +405,7 @@ def parts(P):
     out = []
     cv = cover_solid(P)
     out.append(Part("motor_cover", cv, "PPA-CF", place=MM, print_tf=_bed(cv, tf.Rx(180)), color="#ff7a1a", infill=1.0,
-                    notes="Printed gearbox cover and motor mount: on the gearbox's own ear screws, six inserts on the front for the "
+                    notes="Printed gearbox cover and motor mount: on the gearbox's own ear screws, three inserts on the front for the "
                           "motor plate, plain bearing d20.5 for the shaft. FOLLOWS THE MOTOR: reprint when it is measured"))
     di = disc_solid(P)
     out.append(Part("motor_disc", di, "PPA-CF", joint="motor_wheel", print_tf=_bed(di), color="#2f6fd0", infill=1.0,
@@ -417,9 +430,10 @@ def parts(P):
                     bought_ref="12 V wiper motor (in hand), gearbox open, linkage out", notes="Drawn from photos (params MOTOR)"))
     out.append(Part("motor_wheel_pin", pin_solid(P), "bought", place=MM, color="#c0c6cc", bought_ref="(part of the wiper motor)"))
     out.append(Part("motor_white_wheel", wheel_solid(P), "bought", joint="motor_wheel", color="#f2f2ee", bought_ref="(part of the wiper motor)"))
-    out.append(Part("motor_disc_screws", screws_solid(P), "bought", joint="motor_wheel", color="#707880", bought_ref="4 x M3 x 8",
+    out.append(Part("motor_disc_screws", screws_solid(P), "bought", joint="motor_wheel", color="#707880", bought_ref="(the disc's four screws, drawn)",
                     notes="Into the white wheel (pilot holes 2.5 mm, 6 deep)"))
-    return out
+    from . import hardware
+    return hardware.dress(P, out)
 
 
 def joints(P):
@@ -531,6 +545,13 @@ def audit_states(P):
 
 def grounded(P):
     return ["motor_plate", "motor_cover", "motor_gearbox", "motor_wheel_pin"]
+
+
+def loose(P):
+    """Parts held with play on purpose (the audit counts them as touching up to this gap)."""
+    return [("motor_puck", "motor_disc", 0.45, "floating ring between the disc's and the shaft's dogs"),
+            ("motor_puck", "motor_shaft", 0.45, "floating ring between the disc's and the shaft's dogs"),
+            ("motor_shear_pins", "motor_pinion", 0.3, "filament in its hole")]
 
 
 def checks(P, asm=None):

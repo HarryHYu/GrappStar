@@ -897,10 +897,15 @@ def build(P):
     # ---- electronics bay + AS5600 (separate helper)
     if True:
         from . import _frame_ebay as EB
-        eparts, einfo = EB.build(P, C, info, parts)
+        if d53:                                                            # D55: the same boards, four screws
+            from . import _frame_ebay_d51 as EB51
+            eparts, einfo = EB51.build(P, C, info)
+        else:
+            eparts, einfo = EB.build(P, C, info, parts)
         parts += eparts
         info["ebay"] = einfo
         info["deck_holes"] += einfo.get("deck_holes", [])
+        info["deck_taps"] = einfo.get("deck_taps", [])
         a5 = einfo.get("as5600", {})
         if a5.get("cheek_inserts"):
             s5 = a5["side"]
@@ -928,6 +933,17 @@ def build(P):
         parts += kparts
         info["deck_holes"] += kholes
 
+    if d53:                                       # D55: the D51 build's deck has its own file
+        from . import _frame_deck_d51 as DK
+        from . import hardware
+        parts += DK.deck(P, C, info)
+        hardware.dress(P, parts)
+        for p in parts:
+            if p.joint is None:
+                p.place = C["to_world"] @ p.place
+        out = dict(parts=parts, info=info)
+        _CACHE[key] = out
+        return out
     # ---- deck: footprint = hull of everything standing on it, plus margin, as a rounded rectangle
     foot_pts = []
     for p in parts:

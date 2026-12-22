@@ -79,9 +79,12 @@ def m3_close(depth, horizontal=False, teardrop=False, teardrop_deg=90.0, extra=1
     return round_hole(M3_CLOSE_D, depth, horizontal, teardrop, teardrop_deg, extra)
 
 
-def m3_tap(depth, horizontal=False, teardrop=False, teardrop_deg=90.0, extra=1.0):
-    """M3 self-tapping pilot in PLA, d M3_TAP_D = 2.6, z = [-depth, extra]."""
-    return round_hole(M3_TAP_D, depth, horizontal, teardrop, teardrop_deg, extra)
+def m3_tap(depth, horizontal=False, teardrop=False, teardrop_deg=90.0, extra=1.0, chamfer=0.4):
+    """M3 screw straight into the plastic: d M3_TAP_D, z = [-depth, extra], a small lead at the mouth so the first thread
+    does not lift the edge."""
+    h = round_hole(M3_TAP_D, depth, horizontal, teardrop, teardrop_deg, extra)
+    r = (M3_TAP_D + _hx(horizontal)) / 2
+    return h + prim.cyl(r, chamfer + 0.01, z=-chamfer - 0.01, r2=r + chamfer) + prim.cyl(r + chamfer, extra, z=-0.001)
 
 
 def m3_counterbore(depth, head_depth=M3_HEAD_H + 0.2, horizontal=False, teardrop=False, teardrop_deg=90.0,

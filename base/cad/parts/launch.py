@@ -51,6 +51,11 @@ def _aim(fn, P, *a, default=()):
     return list(f(P, *a)) if f is not None else list(default)
 
 
+def deck_extra(P):
+    """D55: what the launcher wants printed on the deck (see _frame_deck_d51)."""
+    return D54.deck_extra(P) if getattr(P, "BUILD", "") == "D51" else {}
+
+
 def deck_holes(P):
     """Aim housing deck screws (world x, y), re-exported from launch_aim: cad-frame's _frame_others.deck_contacts
     reads module.deck_holes of the subsystem modules only (launch_aim is a helper module) and cuts an M3 heat-set
@@ -1909,6 +1914,10 @@ def checks(P, asm):
             if role == "hardstop" and d < ST.TRAVEL - 1e-6 and v > 1e-3:
                 fails.append(f"stop overshoot {d:.1f} mm: hard stop touched early ({v:.2f} mm3)")
     return fails
+
+
+def loose(P):
+    return D54.loose(P) if getattr(P, "BUILD", "") == "D51" else []
 
 
 def grounded(P):

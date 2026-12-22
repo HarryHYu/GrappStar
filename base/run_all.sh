@@ -118,6 +118,9 @@ step "bom" 0 "$PY" -m tools.bom "$OUT" ${ONLY[@]+"${ONLY[@]}"}
 if [ "$MODE" = d51 ]; then
   step "d51 print pack zip" 0 "$PY" -m tools.d51_pack "$OUT"
   step "tether check" 0 "$PY" -m tools.tether_check "$OUT"
+  # D55: every assembly move played backwards and a driver on every screw; what holds the machine down (few screws)
+  step "build order" 0 "$PY" -m tools.build_order "$OUT"
+  step "what holds it together" 0 "$PY" -m physics.holds
 fi
 if [ "${SERIAL:-0}" != 1 ]; then echo; echo "=== waiting for the audit"; audit_wait; fi
 step "guide" 0 "$PY" -m tools.guide "$OUT" ${ONLY[@]+"${ONLY[@]}"} --pack "$PACK"

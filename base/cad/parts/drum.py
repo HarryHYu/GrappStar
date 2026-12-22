@@ -469,9 +469,9 @@ def main_shaft_d53(g):
     af = g["hex_af"]
     rc = af / math.sqrt(3)
     h = rc - q["spig_r"]
-    b = prim.union([hexprism(af, h0, h1), hexprism(af, h1 - 0.01, h1 + h) ^ prim.cyl(rc, h, z=h1, r2=q["spig_r"]),
-                    cyl(q["spig_r"], h1 + h - 1.0, q["end"])])
-    return b - prim.chamfer_ring(rc, 6.0, 1.0, z=h0, top=False) - prim.chamfer_ring(q["spig_r"], 4.0, 1.0, z=q["end"] - 4.0)
+    env = prim.revolve_pts([(0.0, h0), (rc - 1.0, h0), (rc + 0.2, h0 + 1.2), (rc + 0.2, h1 - 0.2), (q["spig_r"], h1 + h), (0.0, h1 + h)])
+    b = (hexprism(af, h0 - 1.0, h1 + h + 1.0) ^ env.rotate((0, 0, 1.3))) + cyl(q["spig_r"] - 0.01, h1 + h - 1.0, q["end"])
+    return b - prim.chamfer_ring(q["spig_r"], 4.0, 1.0, z=q["end"] - 4.0)
 
 
 def reel_gear(g, c):

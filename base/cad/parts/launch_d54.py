@@ -52,7 +52,7 @@ DIA = 12.0                       # side of the square locating bosses (standing 
 DIA_H = 5.5
 W_LOC = 47.0
 DIA_U = ((-28.0, 12.0), (57.0, 93.0))            # locating bosses of the rear and the front piece
-SCR_U = ((-45.0, -9.0, 28.5), (42.5, 75.0, 109.0))   # M3 x 8, w 50 (behind it the shelf strip: 13 thick)
+SCR_U = ((-9.0,), (42.5, 109.0))  # M3 x 8, w 50, straight into the rail (13 thick there): the lugs carry the load, the screws only hold the plate on
 W_SCR = 50.0
 FLANGE_U = (U_REAR, U_REAR + 12.0)               # winch flange at the rear end
 FLANGE_W0, FLANGE_Y, FLANGE_W1 = 19.0, 50.0, 37.5   # it reaches out to |y| 50 below the yoke's lobes
@@ -129,7 +129,7 @@ def cyl_y(r, y0, y1, u=0.0, w=0.0, seg=None):
 def bolt(kind, p, d, **kw):
     """Hole from fasteners (axis +z, mouth at z 0) with its mouth at p and its axis pointing OUT along d (unit vector
     in the rail frame)."""
-    s = {"insert": FF.m3_insert, "clear": FF.m3_clear, "bore": FF.m3_counterbore}[kind](**kw)
+    s = {"insert": FF.m3_insert, "tap": FF.m3_tap, "clear": FF.m3_clear, "bore": FF.m3_counterbore}[kind](**kw)
     return prim.place(s, tf.mul(tf.T(*p), _z_to(d)))
 
 
@@ -192,14 +192,14 @@ def gear_room(n):
 
 
 def _rail_mounts(us, dia):
-    """Square locating bosses (added) and the M3 insert holes (cut) on both outer faces."""
+    """Square locating bosses (added) and the screw holes (cut) on both outer faces."""
     add, cut = [], []
     for sg in (1, -1):
         for u in dia:
             b = ext_y(diamond(u, W_LOC, DIA), sg * (Y1W - 1.0), sg * (Y1W + DIA_H))
             add.append(b)
         for u in us:
-            cut.append(bolt("insert", (u, sg * Y1W, W_SCR), (0, sg, 0), horizontal=True, depth=7.0))
+            cut.append(bolt("tap", (u, sg * Y1W, W_SCR), (0, sg, 0), horizontal=True, depth=7.5))
     return add, cut
 
 
@@ -335,9 +335,9 @@ def sw_root(P, nm):
 
 
 def lever_solid(P=None):
-    """Contact lever, the same print twice (it lies on its side; both sides are equal). Local x from the root screw to
-    the nub, z up, y across (0..8). Beam 1.6 thick; the contact screw (M3 x 8) goes down through the brass insert in the
-    block, the wire sits under its head."""
+    """Contact lever, the same print three times (it lies on its side; both sides are equal). Local x from the root screw to
+    the nub, z up, y across (0..8). Beam 1.6 thick; the contact screw (M3 x 8) goes straight down through the block, the
+    wire sits under its head."""
     t, z0 = 1.6, 3.9
     pf = [(-8.0, -7.0), (8.0, -7.0), (8.0, 7.0), (-8.0, 7.0)]
     s = [prim.poly_cs(pf), prim.poly_cs([(6.0, z0), (SW_X + 6.0, z0), (SW_X + 6.0, z0 + t), (6.0, z0 + t)]),
@@ -353,7 +353,7 @@ def lever_solid(P=None):
     for y0, d in ((0.0, 1.0), (SW_B, -1.0)):
         lv = lv - _frustum(kx / 2, kz / 2, kd, 0.0, y0, d)
     lv = lv - prim.cylY(FF.M3_CLEAR_D / 2, -1.0, SW_B + 1.0)
-    return prim.tidy(lv - bolt("insert", (SW_XC, SW_B / 2, z0 + 5.5), (0, 0, 1), depth=5.6, horizontal=True, screw_below=3.0))
+    return prim.tidy(lv - bolt("tap", (SW_XC, SW_B / 2, z0 + 5.5), (0, 0, 1), depth=9.0, horizontal=True))
 
 
 def _frustum(a, b, h, more, y0, d):
@@ -385,13 +385,13 @@ def _switch_host(P):
         a, b = kx / 2 - fits.SLIDE, kz / 2 - fits.SLIDE
         y0, y1 = sg * (Y1W - 0.5), sg * (Y1W + 0.2 + kd - 0.4)
         add.append(prim.place(_frustum(a, b, kd - 0.4, 0.7, 0.0, 1.0), tf.mul(tf.T(u, sg * (Y1W + 0.2), w), tf.I4 if sg > 0 else tf.Rz(180))))
-        cut.append(bolt("insert", (u, y1, w), (0, sg, 0), horizontal=True, depth=7.0))
+        cut.append(bolt("tap", (u, y1, w), (0, sg, 0), horizontal=True, depth=7.5))
         uc = u - SW_XC
         wt = _ledge_top(w)
         ye = sg * (Y1W + SW_LEDGE)
         add.append(ext_w([(uc - 6.0, y0), (uc - 6.0, ye), (uc + 6.0, ye), (uc + 6.0 + SW_LEDGE, sg * Y1W), (uc + 6.0 + SW_LEDGE, y0)],
                          wt - 9.0, wt))
-        cut.append(bolt("insert", (uc, sg * (Y1W + SW_B / 2), wt), (0, 0, 1), horizontal=True, depth=8.0))
+        cut.append(bolt("tap", (uc, sg * (Y1W + SW_B / 2), wt), (0, 0, 1), horizontal=True, depth=8.0))
     return add, cut
 
 
@@ -404,8 +404,8 @@ def lever_host(xw=8.0):
     wt = _ledge_top(0.0)
     add = [prim.place(_frustum(a, b, kd - 0.4, 0.7, 0.0, -1.0), tf.T(0, yf, 0)),
            prim.box(SW_XC - xw, SW_XC + xw, yf - SW_LEDGE, yf + 0.5, wt - 11.0, wt)]
-    cut = [prim.place(FF.m3_insert(depth=7.0), tf.mul(tf.T(0, yf - kd + 0.4, 0), tf.Rx(90))),
-           prim.place(FF.m3_insert(depth=8.0, horizontal=True), tf.T(SW_XC, SW_B / 2, wt))]
+    cut = [prim.place(FF.m3_tap(7.5), tf.mul(tf.T(0, yf - kd + 0.4, 0), tf.Rx(90))),
+           prim.place(FF.m3_tap(8.0, horizontal=True), tf.T(SW_XC, SW_B / 2, wt))]
     return add, cut
 
 
@@ -431,9 +431,16 @@ def deck_z(P):
     return float((getattr(P, "LAYOUT", None) or {}).get("deck_top_z", -165.0))
 
 
-FOOT_X, FOOT_Y1, FOOT_T = (-51.0, 48.0), 50.0, 8.0
-FOOT_SCREWS_X = (-43.0, -30.0, -8.0, 16.0, 40.0)      # the shot tips the launcher forward: two at the very back of each foot
-FOOT_RIBS_X = (-49.0, -36.5, -19.0, 4.0, 28.0, 46.0)
+# The feet: the rear end of each foot (a tab) goes under a bridge printed on the deck, the front edge drops behind a low
+# step on the deck, one M3 x 8 at the front holds it down. The shot tips the launcher forward: the bridges take that pull,
+# the step takes the push. In: nose a little up, slide back until it stops, lower the nose.
+FOOT_X, FOOT_Y1, FOOT_T = (-50.0, 48.0), 50.0, 8.0
+TAB_X1, TAB_H = -34.8, 13.0              # the tab ends here, its height
+FOOT_SCREWS_X = (40.0,)
+FOOT_RIBS = ((-34.8, 6.0, 20.0), (-12.0, 4.0, 15.0), (12.0, 4.0, 15.0), (30.0, 4.0, 15.0), (44.0, 4.0, 15.0))   # x, thick, high
+BRG_X, BRG_WALL, BRG_TOP = (-56.0, -36.0), (12.0, 5.6), 22.0      # bridge on the deck: x range, thickness of the inner wall (the plate
+                                         # pulls beside it) and of the outer one (flush with the deck's edge), height
+STEP_X, STEP_H = (48.4, 53.5), 3.0       # step in front of the feet
 
 
 def side_outline(P):
@@ -443,11 +450,13 @@ def side_outline(P):
     dz = deck_z(P)
     band = box(UP[0], WP[0], UP[1], WP[1])
     main, stub = Point(0, 0).buffer(24.0, 48), Point(n["cd"], 0).buffer(33.0, 48)
-    foot = Polygon([_w2r(P, x, z) for x, z in ((FOOT_X[0], dz), (FOOT_X[1], dz), (FOOT_X[1], dz + 16.0), (FOOT_X[0], dz + 16.0))])
+    foot = Polygon([_w2r(P, x, z) for x, z in ((TAB_X1, dz), (FOOT_X[1], dz), (FOOT_X[1], dz + 16.0), (TAB_X1, dz + 16.0))])
+    tab = Polygon([_w2r(P, x, z) for x, z in ((FOOT_X[0], dz), (0.0, dz), (0.0, dz + TAB_H), (FOOT_X[0], dz + TAB_H))])
     top = unary_union([band, main, stub]).convex_hull
     leg = unary_union([foot, main, stub]).convex_hull
     out = unary_union([top, leg]).buffer(4.0, 16).buffer(-8.0, 16).buffer(4.0, 16)
-    out = unary_union([out, foot])
+    out = unary_union([out, foot, tab])
+    out = out.buffer(1.5, 16).buffer(-1.5, 16).union(foot)         # a small round where the tab meets the leg
     # windows: inside the leg, with one diagonal
     inner = leg.buffer(-13.0, 16)
     a, b = _w2r(P, FOOT_X[1] - 8.0, dz + 8.0), _w2r(P, -14.0, -20.0)
@@ -471,11 +480,12 @@ def side_solid(P, side):
 
     def wbox(x0, x1, z0, z1):
         return prim.place(prim.box(x0, x1, min(y0w, y1w), max(y0w, y1w), z0, z1), iW)
-    s.append(wbox(FOOT_X[0], FOOT_X[1], dz, dz + FOOT_T))
-    for xc in FOOT_RIBS_X:                                  # ribs between the foot screws
-        pts = [(y0w, dz + 1.0), (y1w, dz + 1.0), (y1w, dz + FOOT_T), (y0w, dz + FOOT_T + 15.0)]
-        M = np.array([[0, 0, 1, xc - 2.0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
-        s.append(prim.place(prim.extrude(_cs(Polygon(pts)), 4.0), tf.mul(iW, M)))
+    e = 0.02                                                # a hair off the plate's own faces: clean edges in the mesh
+    s += [wbox(TAB_X1 - 1.0, FOOT_X[1] - e, dz + e, dz + FOOT_T), wbox(FOOT_X[0] + e, TAB_X1 + 3.0, dz + e, dz + TAB_H)]
+    for x0, th, hi in FOOT_RIBS:                            # ribs from the foot up the plate
+        pts = [(y0w, dz + 1.0), (y1w, dz + 1.0), (y1w, dz + FOOT_T), (y0w, dz + FOOT_T + hi)]
+        M = np.array([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+        s.append(prim.place(prim.extrude(_cs(Polygon(pts)), th), tf.mul(iW, M)))
     if sg > 0:                                           # longer bearings on the left
         s += [cyl_y(17.0, Y1W, YP + 4.0), cyl_y(16.0, Y1W, YP + 2.0, n["cd"], 0.0)]
     b = prim.union(s)
@@ -486,6 +496,11 @@ def side_solid(P, side):
     for ds in DIA_U:
         for u in ds:
             cut.append(ext_y(diamond(u, W_LOC, DIA + 2 * fits.SLIDE), sg * (Y1W - 1.0), sg * (YP + 1.0)))
+    # the tab's underside rises to the rear (2.5 deg), so the nose can come up while the tab is under the bridge
+    M = np.array([[1, 0, 0, 0], [0, 0, 1, n["Y0"] - 60.0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+    rise = (BRG_X[1] - 1.0 - FOOT_X[0]) * math.tan(math.radians(2.6))
+    wedge = [(BRG_X[1] - 1.0, dz - 0.01), (FOOT_X[0] - 1.0, dz - 0.01), (FOOT_X[0] - 1.0, dz + rise)]
+    cut.append(prim.place(prim.extrude(_cs(wedge), 120.0), tf.mul(iW, M)))
     for (x, y) in deck_holes(P, side):
         cut.append(prim.place(prim.place(FF.m3_counterbore(FOOT_T + 1.0, head_depth=5.0, horizontal=True), tf.T(x, y, dz + FOOT_T)), iW))
         cut.append(prim.place(prim.cyl(3.4, 40.0, x=x, y=y, z=dz + FOOT_T - 1.0), iW))
@@ -495,21 +510,44 @@ def side_solid(P, side):
         cut.append(cyl_y(SLEEVE_R1 - fits.STEEL + fits.RUN, -YP - 9, -Y1W + 1))
         h = STUB_SQ / 2 + fits.SLIDE
         cut.append(B(n["cd"] - h, n["cd"] + h, -YP - 1, -Y1W + 1, -h, h))
-        for (du, dw) in STUB_SCREWS:
-            cut.append(bolt("insert", (n["cd"] + du, -YP, dw), (0, -1, 0), depth=6.0))
     return prim.tidy(prim.diff(b, cut))
 
 
-STUB_SCREWS = ((0.0, 23.0), (0.0, -23.0), (23.0, 0.0), (-23.0, 0.0))
-
-
 def deck_holes(P, side=None):
-    """World (x, y) of the ten foot screws (cad-frame puts an insert in the deck under each)."""
+    """World (x, y) of the two foot screws (cad-frame puts an insert in the deck under each)."""
     n = L(P)
     out = []
     for sg in ((1.0,) if side == "l" else (-1.0,) if side == "r" else (1.0, -1.0)):
         out += [(x, n["Y0"] + sg * (YP + FOOT_Y1) / 2.0 + sg * 0.6) for x in FOOT_SCREWS_X]
     return out
+
+
+def deck_extra(P):
+    """What the launcher needs on the deck, WORLD: dict(add, cut, bolts). Two bridges for the tabs of the feet (the electronics
+    box puts its two tongues under them from behind), a low step in front of the feet, four rover bolts round the bridges'
+    inner walls (the pull goes straight into the rover plate)."""
+    n = L(P)
+    dz = deck_z(P)
+    Y0, f = n["Y0"], fits.LOOSE
+    add, cut = [], []
+    for sg in (1.0, -1.0):
+        ya, yb = Y1W - f, FOOT_Y1 + f                                      # the tunnel's inner and outer wall face
+        y = lambda a, b: sorted((Y0 + sg * a, Y0 + sg * b))
+        (i0, i1), (o0, o1), (t0, t1) = y(ya - BRG_WALL[0], yb + BRG_WALL[1]), y(ya, yb), y(Y1W, FOOT_Y1)
+        b = prim.box(BRG_X[0], BRG_X[1], i0, i1, dz - 0.01, dz + BRG_TOP)
+        b = b - prim.box(BRG_X[0] - 1, BRG_X[1] + 1, o0, o1, dz - 1, dz + TAB_H + 0.35)
+        for a, d in ((ya - BRG_WALL[0], -1.0), (yb + BRG_WALL[1], 1.0)):         # 45 deg shoulders on the outer top edges
+            yy = Y0 + sg * a
+            k = 5.0
+            tri = [(yy + 0.01 * d * sg, dz + BRG_TOP + 0.01), (yy - k * d * sg, dz + BRG_TOP + 0.01), (yy + 0.01 * d * sg, dz + BRG_TOP - k)]
+            M = np.array([[0, 0, 1, BRG_X[0] - 1], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+            b = b - prim.place(prim.extrude(_cs(tri), BRG_X[1] - BRG_X[0] + 2.0), M)
+        add.append(b)
+        st = prim.box(STEP_X[0], STEP_X[1], t0, t1, dz - 0.01, dz + STEP_H)
+        c = [(STEP_X[0] - 0.01, dz + STEP_H + 0.01), (STEP_X[0] - 0.01, dz + STEP_H - 1.2), (STEP_X[0] + 1.2, dz + STEP_H + 0.01)]
+        M = np.array([[1, 0, 0, 0], [0, 0, 1, t0 - 1], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+        add.append(st - prim.place(prim.extrude(_cs(c), t1 - t0 + 2.0), M))
+    return dict(add=add, cut=cut, bolts=[(x, Y0 + y) for x in (BRG_X[0] - 9.0, BRG_X[1] + 9.0) for y in (-19.0, 19.0)] + [(43.5, Y0 + 19.0), (43.5, Y0 - 66.0)])
 
 
 # ------------------------------------------------------------------------------------------------ gears, stub, sleeve
@@ -583,17 +621,20 @@ def sleeve_solid(P):
     return prim.tidy(prim.diff(b, c))
 
 
+STUB_KEEP_Y = 40.0               # a bit of filament goes through the stub here, outside the left plate (which ends at 38)
+
+
 def gear_stub_solid(P):
-    """Fixed axle of the big gear, local z = rail y, printed standing on its flange. The square takes the backstop's torque."""
+    """Fixed axle of the big gear, local z = rail y, printed standing on its flange. The square in the right plate takes the
+    backstop's torque; the flange on one side and a bit of filament on the other keep it in (nothing pulls on it)."""
     r0 = SLEEVE_R0 - fits.STEEL
     a = STUB_SQ / 2
+    ze = STUB_KEEP_Y + 4.0
     s = [prim.cyl(STUB_FL_R, 4.0, z=-YP - 4.0), prim.box(-a, a, -a, a, -YP - 0.01, -Y1W - 0.2),
-         prim.cyl(13.0, SPR2_Y[0] - 0.2 + Y1W + 0.3, z=-Y1W - 0.3), prim.cyl(r0, YP + 1.0 - SPR2_Y[0], z=SPR2_Y[0] - 1.0),
+         prim.cyl(13.0, SPR2_Y[0] - 0.2 + Y1W + 0.3, z=-Y1W - 0.3), prim.cyl(r0, ze - SPR2_Y[0] + 1.0, z=SPR2_Y[0] - 1.0),
          _inner_rib(SPR2_Y[0] - 1.0, SPR2_Y[1] - 0.4, 5.0)]
-    b = prim.union(s) - prim.chamfer_ring(r0, 10.0, 1.2, z=YP - 10.0)
-    for (du, dw) in STUB_SCREWS:
-        b = b - prim.cyl(1.7, 9.0, x=du, y=-dw, z=-YP - 5.0)
-    return prim.tidy(b)
+    b = prim.union(s) - prim.chamfer_ring(r0, 10.0, 1.2, z=ze - 10.0)
+    return prim.tidy(b - prim.cylX(1.1, -20.0, 20.0, y=0.0, z=STUB_KEEP_Y, seg=16))
 
 
 def spacer_solid(which):
@@ -900,8 +941,9 @@ def parts(P):
     for sd, R in (("l", tf.Rx(90)), ("r", tf.Rx(-90))):
         s = side_solid(P, sd)
         add(f"launch_side_{sd}", s, "PLA", "launch_rail", pr=bed_fit(s, R), color="#a9c8a2", infill=0.4,
-            notes=("Left" if sd == "l" else "Right") + " side plate of the launcher: stands on the deck (5 x M3 x 8), holds the "
-                  "gears' bearings and both rail pieces (6 x M3 x 8); prints lying on its flat inner face")
+            notes=("Left" if sd == "l" else "Right") + " side plate of the launcher: its foot goes under the bridge on the deck and "
+                  "takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its "
+                  "flat inner face")
     s = rail_rear_solid(P)
     add("launch_rail_rear", s, "PLA", "launch_rail", pr=bed(s, tf.Ry(-90)), color="#c9ccd1", infill=0.4,
         notes="Rear rail: a U channel with the sled's track; prints standing on its rear end, no support")
@@ -930,7 +972,7 @@ def parts(P):
               "the drive gear, the hex at the far end takes the hand crank; prints standing on the cup")
     s = gear_stub_solid(P)
     add("launch_gear_stub", s, "PPA-CF", "launch_rail", tf.mul(tf.T(n["cd"], 0, 0), Y), bed(s, tf.I4), "#3a3f45",
-        notes="Fixed axle of the big gear: the square sits in the right side plate, 4 x M3 x 8; prints standing on its flange")
+        notes="Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange")
     for wh, x, jt in (("drive", 0.0, "launch_rail"), ("big", n["cd"], "launch_rail")):
         s = spacer_solid(wh)
         add(f"launch_spacer_{wh}", s, "PLA", jt, tf.mul(tf.T(x, 0, 0), Y), bed(s, tf.Rx(180)), "#5a5f65",
@@ -974,7 +1016,8 @@ def parts(P):
     add("launch_dart", dart_solid(P), "bought", "launch_dart_rot",
         tf.mul(tf.T(-(n["u_tail_home"] + 76.0), 0, -n["w_dart"]), tf.T(n["u_tail_home"] + J["L"], 0, n["w_dart"] - 0.4), tf.Rz(180)),
         color="#e8e8e8", bought_ref="KEDGE v37 dart (made separately)", notes="The dart, folded, in its half pipe, tail on the pusher")
-    return out
+    from cad.parts import hardware
+    return hardware.dress(P, out)
 
 
 def joints(P):
@@ -1090,6 +1133,13 @@ def checks(P, asm):
     if (prim.place(yk, M) ^ bar).volume() < 50.0:
         fails.append("safety bar does not stop the carriage within 16 mm of the cock stop")
     return fails
+
+
+def loose(P):
+    """Parts held with play on purpose (the audit counts them as touching up to this gap)."""
+    return [("launch_winch_key_*", "launch_rail_rear", 0.3, "square block in its pocket"),
+            ("launch_pin_yoke_*", "launch_carriage_yoke", 0.3, "spring pin in its hole"),
+            ("launch_pin_gate_*", "launch_rail_front", 0.3, "spring pin in its hole")]
 
 
 def grounded(P):

@@ -87,23 +87,21 @@ def _tie_pair(xc, ya, yb):
     return c
 
 
-def bay_box(mvp=False):
-    """Open-top bay with walls, tabs, cradles, pockets, vents, wire exits and cable-tie anchors (bay frame). mvp (D54): only
-    the boards the D51 build uses, floor screws M3 x 8 in deep pockets, every insert hole deep enough for an M3 x 10."""
+def bay_box():
+    """Open-top bay with walls, tabs, cradles, pockets, vents, wire exits and cable-tie anchors (bay frame)."""
     outer = prim.box(0, L, 0, W, 0, H)
     inner = prim.box(WALL, L - WALL, WALL, W - WALL, FLOOR, H + 1)
     box = outer - inner
     adds, cuts = [], []
-    ins = dict(depth=9.0) if mvp else {}
     # corner bosses for the lid inserts
     for (x, y) in ((WALL, WALL), (L - WALL - 9, WALL), (WALL, W - WALL - 9), (L - WALL - 9, W - WALL - 9)):
         adds.append(prim.box(x, x + 9, y, y + 9, FLOOR - 0.01, H))
-        cuts.append(U.insert_hole(x + 4.5, y + 4.5, H, **ins))
+        cuts.append(U.insert_hole(x + 4.5, y + 4.5, H))
     # floor pads inside: M3 x 10 down into the deck inserts, head on the 6 mm pad
     tabs = []
     for (px_, py_) in PADS:
         adds.append(prim.box(px_ - 6, px_ + 6, py_ - 6, py_ + 6, FLOOR - 0.01, TAB_T))
-        cuts.append(U.clear_hole(px_, py_, -1, TAB_T + 1, **(dict(head_top=TAB_T + 0.01, head_h=TAB_T - 3.0) if mvp else {})))
+        cuts.append(U.clear_hole(px_, py_, -1, TAB_T + 1))
         tabs.append((px_, py_))
     # ESP32 cradle: pillar under the USB end between the two connectors, pillar + stop under the module overhang,
     # two insert posts for the hold-down clamp
@@ -114,7 +112,7 @@ def bay_box(mvp=False):
     adds.append(prim.box(ex + 4.5, ex + 21.0, ey + bl + 6.6, ey + bl + 9.0, FLOOR - 0.01, ESP_CLAMP_Z))
     for px in (ex - 5.0, ex + bw + 5.0):
         adds.append(prim.box(px - 4, px + 4, ey + bl + 0.0, ey + bl + 8.0, FLOOR - 0.01, ESP_CLAMP_Z))
-        cuts.append(U.insert_hole(px, ey + bl + 4.0, ESP_CLAMP_Z, **ins))
+        cuts.append(U.insert_hole(px, ey + bl + 4.0, ESP_CLAMP_Z))
     # USB opening for the native "USB" port only (the Jetson cable; it also flashes the board). The PCB edge either
     # side of it bears on the wall, so a cable pull cannot drag the board out. The UART port stays inside.
     ux = ex + BOARD["esp32"]["usb_x"][1]
@@ -123,17 +121,17 @@ def bay_box(mvp=False):
     # perfboard on the y = 0 wall (dividers, pull-downs, 3V3 and GND buses from WIRING.md): 2 bosses with inserts
     for (px_, pz_) in PERF_HOLES:
         adds.append(prim.box(px_ - 4, px_ + 4, WALL - 0.01, WALL + PERF_STAND, pz_ - 4, pz_ + 4))
-        cuts.append(prim.place(U.insert_hole(0, 0, 0.0, **(dict(depth=PERF_STAND + 1.2) if mvp else {})), tf.T(px_, WALL + PERF_STAND, pz_) @ tf.Rx(-90)))
+        cuts.append(prim.place(U.insert_hole(0, 0, 0.0), tf.T(px_, WALL + PERF_STAND, pz_) @ tf.Rx(-90)))
     # BTS7960 standoffs with inserts
     bx, by, _ = PLACE["bts7960"]
     for (hx, hy) in BOARD["bts7960"]["holes"]:
         adds.append(prim.cyl(4.0, BTS_Z - FLOOR + 0.01, bx + hx, by + hy, FLOOR - 0.01))
-        cuts.append(U.insert_hole(bx + hx, by + hy, BTS_Z, **ins))
+        cuts.append(U.insert_hole(bx + hx, by + hy, BTS_Z))
     # heatsink vents: slots in both long walls beside the heatsink, plus the lid grille
     for i in range(6):
         cuts.append(prim.box(L - WALL - 1, L + 1, by + 4 + i * 7.5, by + 8 + i * 7.5, FLOOR + 4.0, BTS_Z - 1.0))
     # small board pockets
-    for nm in () if mvp else ("mp1584", "drv8833", "hx711"):
+    for nm in ("mp1584", "drv8833", "hx711"):
         x, y, _ = PLACE[nm]
         sx, sy, _ = BOARD[nm]["pcb"]
         adds.append(prim.box(x - 2.5, x + sx + 2.5, y - 2.5, y + sy + 2.5, FLOOR - 0.01, FLOOR + 1.8))
@@ -163,7 +161,7 @@ def bay_box(mvp=False):
     return box, tabs
 
 
-def bay_lid(mvp=False):
+def bay_lid():
     """Lid: 4 mm plate with a lip, grille over the BTS7960 and the gaps round it, 4 x M3 x 6 into the corner bosses."""
     t = 4.0
     lid = prim.box(0, L, 0, W, H, H + t)
@@ -174,7 +172,7 @@ def bay_lid(mvp=False):
     lid = lid + lip
     cuts = []
     for (x, y) in ((WALL + 4.5, WALL + 4.5), (L - WALL - 4.5, WALL + 4.5), (WALL + 4.5, W - WALL - 4.5), (L - WALL - 4.5, W - WALL - 4.5)):
-        cuts.append(U.clear_hole(x, y, H - 1, H + t + 1, head_top=H + t + 0.01, head_h=1.2 if mvp else 2.0))
+        cuts.append(U.clear_hole(x, y, H - 1, H + t + 1, head_top=H + t + 0.01, head_h=2.0))
     bx, by, _ = PLACE["bts7960"]
     for i in range(10):                                   # over the board and the hot-air gaps beside it
         y_ = by - 4 + i * 6.0
@@ -367,14 +365,11 @@ def build(P, C, info, parts_so_far):
     asp, ainfo = as5600_parts(P, C, info) if C.get("as5600_frame", True) else ([], {})
     extra = [Part(nm, sol, "bought") for nm, sol, kw in asp]
     Mbay = place_bay(C, list(parts_so_far) + extra, fw.get("ebay"), info)
-    mvp = getattr(P, "BUILD", "") == "D51"
-    box, tabs = bay_box(mvp)
+    box, tabs = bay_box()
     deck_holes = [tuple(tf.apply(Mbay, [(x, y, 0)])[0][:2]) for x, y in tabs]
     out.append(Part("frame_ebay", box, "PLA", place=Mbay, print_tf=U.print_flat(box), color="#9aa4ae",
-                    notes="Electronics box: cradle for the ESP32 (USB slot in the wall), posts for the motor driver with vents, place for the fuse, "
-                          "wire exits; 4 x M3 x 8 down into the deck" if mvp else
-                    "electronics bay: ESP32-S3 cradle (USB slot), BTS7960 on standoffs with vents, DRV8833, MP1584, HX711 pockets, fuse cradle, wire exits with tie anchors"))
-    lid = bay_lid(mvp)
+                    notes="electronics bay: ESP32-S3 cradle (USB slot), BTS7960 on standoffs with vents, DRV8833, MP1584, HX711 pockets, fuse cradle, wire exits with tie anchors"))
+    lid = bay_lid()
     out.append(Part("frame_ebay_lid", lid, "PLA", place=Mbay, print_tf=U.print_flat(lid, tf.Rx(180)), color="#c9d1d9",
                     notes="bay lid: grille over the BTS7960, 4 x M3 into the corner bosses"))
     cl = esp_clamp()

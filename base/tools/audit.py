@@ -11,7 +11,7 @@ Checks
    exact manifold intersection volume. A pair may overlap only if an Allow covers it (and within its max_vol).
    Pairs whose relative pose does not change are computed once.
 4. Clearances: min gap of every Clearance pair over all states, fails below min_mm.
-5. Floating: in the rest state (first state) every part must touch (gap <= 0.2 mm) or overlap (allowed) another
+5. Floating (parts held with play on purpose: a module's loose(P)): in the rest state (first state) every part must touch (gap <= 0.2 mm) or overlap (allowed) another
    part; if a subsystem declares grounded(P), every part must connect to a grounded part.
 """
 from __future__ import annotations
@@ -962,28 +962,44 @@ def _run(asm, states, rep, names, NP, NB, bed, pool, log, lap, T, max_mm, cap):
             rep["warns"].append(f"Allow({al.a!r}, {al.b!r}) never matched an overlap: remove it or narrow it")
     # 5 floating (rest state = first state)
     adj = {n: set() for n in names}
+    # loose(P): parts that are held with play on purpose, [(pattern a, pattern b, largest gap, why)]: they count as touching
+    # up to that gap
+    loose = [(sub, q) for sub, mod in asm.modules.items() if hasattr(mod, "loose") for q in mod.loose(asm.P)]
+    lused = set()
+
+    def touch_gap(an, bn):
+        g = TOUCH_GAP
+        for sub, (pa, pb, gap, why) in loose:
+            if (fnmatchcase(an, pa) and fnmatchcase(bn, pb)) or (fnmatchcase(an, pb) and fnmatchcase(bn, pa)):
+                g = max(g, gap)
+                lused.add((sub, pa, pb))
+        return g
     fwork, fmeta = [], []
     W0 = [W(p, slice(0, 1)) for p in range(NP)]
     for a in range(NP - 1):
         for b in range(a + 1, NP):
-            if not (np.all(LO[a, 0] <= HI[b, 0] + TOUCH_GAP) and np.all(LO[b, 0] <= HI[a, 0] + TOUCH_GAP)):
-                continue
             an, bn = names[a], names[b]
+            tg = touch_gap(an, bn) if loose else TOUCH_GAP
+            if not (np.all(LO[a, 0] <= HI[b, 0] + tg) and np.all(LO[b, 0] <= HI[a, 0] + tg)):
+                continue
             if any(i == 0 for i, _ in hits.get((an, bn), [])):
                 adj[an].add(bn); adj[bn].add(an)
                 continue
             rel = _rel(W0[a], W0[b])
-            _, i, j, lb = _cull(a, b, rel, TOUCH_GAP)
+            _, i, j, lb = _cull(a, b, rel, tg)
             if not len(i):
                 continue
             srt = np.argsort(lb, kind="stable")
-            fwork.append((len(fmeta), a, b, rel[0], np.stack([i[srt], j[srt]], axis=1), lb[srt], 1.0, TOUCH_GAP))
-            fmeta.append((an, bn))
+            fwork.append((len(fmeta), a, b, rel[0], np.stack([i[srt], j[srt]], axis=1), lb[srt], 1.0, tg))
+            fmeta.append((an, bn, tg))
     for out in pool.imap(_w_gap, _batches(fwork, lambda it: vcost((None, it[1], it[2], None, it[4][:4])))):
         for q, g in out:
-            if g <= TOUCH_GAP:
-                an, bn = fmeta[q]
+            an, bn, tg = fmeta[q]
+            if g <= tg:
                 adj[an].add(bn); adj[bn].add(an)
+    for sub, (pa, pb, gap, why) in loose:
+        if (sub, pa, pb) not in lused:
+            rep["warns"].append(f"{sub}.loose({pa!r}, {pb!r}) names no pair of parts")
     grounded, declared = set(), False
     for sub, mod in asm.modules.items():
         if hasattr(mod, "grounded"):

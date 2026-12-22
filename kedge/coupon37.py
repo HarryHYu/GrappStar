@@ -29,6 +29,8 @@ Rows:
   K  grip   the drill leads' slot in the rail (round 4 review): an upright 2.0 wall with three 2.4 tall stadium slots 0.9 / 1.0 / 1.1
             wide (the dart has 1.0), standing as the rail prints: two real Ø1.1 silicone leads one above the other must pull through
             with a firm pull and stay put when the wire is waved
+  L  motor  the MOTOR GAUGE (round 6): the frame's pocket for the right-angle worm motors as a small open tower: the real motor drops in with
+            its back end down, its shaft sits in the middle of the two round slots, its top is level with the rim
 Also: the NUT GAUGES L and R (the drills: the M3 nut's distance from the gearbox face, 1 / 2 notches; their C slot passes the jam insert;
 L has the auger's hex pocket and the insert's round bore to try the nut and the insert in), the INSERT WRENCH (round 4, review N7: a
 split Ø4.1 bore squeezed round the insert's knurl with pliers, so the knurl is not crushed), two LINE THREADERS (round 4, review N1:
@@ -265,6 +267,16 @@ for k, w in enumerate([0.9, 1.0, 1.1]):
         wallK = wallK - c
     x += 8.0
 parts["coupon_wall_K_lead_grip"] = wallK
+# --- L the MOTOR GAUGE (round 6): the frame's own pocket for the right-angle worm motors, cut out as a small open tower: the pocket (12 x 10
+# + FIT pocket a side), the two floor ledges at the real height over the belly cover (the table), the shaft's round slots at the height where
+# the shaft must come out, the rim at the lid's height. It proves the motor's true shape (the CAD had it turned 90 deg up to round 5)
+MG_W, MG_L, MG_R = 1.6, 1.66, P["FIT"]["pocket"]                                             # wall, ledge (the room under the can), clearance
+mx, my = P["N20_CAN_D"] / 2 + MG_R, max(P["N20_CAN_W"], 9.94) / 2 + MG_R
+mh = MG_L + 33.04 - P["N20_SH"]; mt = MG_L + 0.2 + 33.04 + 0.05                               # the shaft's height with the motor standing on the ledges; the lid's underside
+mg = bx(-mx - MG_W, mx + MG_W, -my - MG_W, my + MG_W, 0, mt) - bx(-mx, mx, -my, my, MG_L, mt + 1) - bx(-mx, mx, -3.4, 3.4, -1, MG_L + 0.01)
+mg = mg - cyly_(4.6, 2 * my + 10, -my - 5, z=mh) - bx(-2.3, 2.3, -my - 5, my + 5, mh, mt + 1)
+mg = mg - extrude(Plane.YZ.offset(-mx - 5) * Pos(0, 0) * make_face(Polyline((-3.2, 7), (3.2, 7), (3.2, 20), (0, 23.2), (-3.2, 20), close=True)), 2 * mx + 10)   # windows to look in
+parts["coupon_motor_gauge"] = mg
 # --- pins (nominal, like the real parts)
 parts["coupon_pin_D9"] = dz(9.0, 14.0, 0.0, flat=9.0 / 2 - 0.5)
 parts["coupon_pin_D6"] = Pos(0, 0, CTOP) * (cyly_(6.0, 14.0, 0.0) - six_cut(CHF, -1, 15))   # the leg coupler's six-flat Ø6, lying on a flat as it prints

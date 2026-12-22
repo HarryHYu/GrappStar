@@ -15,8 +15,7 @@ The section texts live in docs/build/src/NN_*.md. Lines in them that start with 
   @exists <repo path>               a 'present' note, or the placeholder
   @ballistics                       range numbers from base/out/ballistics.json
   @csv <repo path>                  insert a CSV file as a table
-  @wiremap                          dart run sheet wire numbers -> new cut list numbers
-  @printlist base | dart            print tables from base/pack and kedge/pack_v30
+  @printlist base | dart            print tables from base/pack and kedge/pack_v37
   @assumed                          numbers still assumed in base/spec/params.py
   @status                           which source files exist right now
   @date                             build date and git commit
@@ -52,7 +51,7 @@ SOURCES = [
     ("base/out/d51/physics/d51_physics.json", "physics (D51)"),
     ("base/pack/fit_coupon/COUPON.md", "cad-infra (base fit coupon)"),
     ("base/pack/coupons/COUPON_TEST.md", "cad-infra (risk coupons)"),
-    ("kedge/pack_v30/KEDGE_v30_run_sheet.pdf", "dart v30 pack (done)"),
+    ("kedge/pack_v37/KEDGE_v37_run_sheet.pdf", "dart v37 pack"),
     ("firmware/base/WIRING.md", "fw-base"),
     ("firmware/base/README.md", "fw-base"),
     ("firmware/base/CALIBRATION.md", "fw-base"),
@@ -149,21 +148,17 @@ def _table(rows, header):
 
 
 def printlist_dart():
-    rep = os.path.join(ROOT, "kedge/pack_v30/print_report.json")
+    rep = os.path.join(ROOT, "kedge/pack_v37/print_report.json")
     if not os.path.exists(rep):
-        return placeholder("kedge/pack_v30/print_report.json", "dart v30 pack")
+        return placeholder("kedge/pack_v37/print_report.json", "dart v37 pack")
     d = json.load(open(rep))
-    rows = []
-    for name, p in d.get("parts", {}).items():
-        bb = " x ".join(f"{v:.0f}" for v in p.get("print_bbox", []))
-        rows.append((name, p.get("orient", ""), bb, p.get("volume_cm3", "")))
-    plates = sorted(glob.glob(os.path.join(ROOT, "kedge/pack_v30/*.3mf")))
-    s = "Dart plates (in `kedge/pack_v30/`, also inside `kedge/dist_v30/KEDGE_v30_build_pack.zip` under `print/`):\n\n"
-    s += "".join(f"- `{rel(p)}`\n" for p in plates)
-    s += "- `kedge/pack_v30/fit_coupon.stl` (print this first, 20 minutes)\n\n"
-    s += _table(rows, ["Dart part", "Print pose", "Size on bed mm", "Volume cm3"])
-    s += ("\nSettings: PLA, 0.4 nozzle, 0.16 mm layers, 4 walls, 40% gyroid infill, 5 top and bottom layers, "
-          "supports off, brim on for the augers and couplers. Hole compensation from the fit coupon (run sheet section 4).\n")
+    rows = [(n, p.get("material", ""), " x ".join(f"{v:.0f}" for v in p.get("size_mm", [])), p.get("grams", ""), p.get("supports", ""))
+            for n, p in d.get("parts", {}).items()]
+    plates = sorted(glob.glob(os.path.join(ROOT, "kedge/pack_v37/*.3mf")))
+    s = "Dart plates (in `kedge/pack_v37/`). Order: 0 and 0b (fit coupons), T, U and D (PLA fit test), then A to E:\n\n"
+    s += "".join(f"- `{rel(p)}`\n" for p in plates) + "\n"
+    s += _table(rows, ["Dart part", "Material", "Size on bed mm", "Grams", "Supports"])
+    s += "\nSettings and print poses: run sheet sections 1 and 2. Everything at 100 % infill.\n"
     return s
 
 
@@ -281,25 +276,6 @@ def d_csv(args, level):
     return f"\n*From `{path}`:*\n\n" + _table(rows[1:], rows[0])
 
 
-def d_wiremap(args, level):
-    """Run sheet (v29) wire number -> new dart wire number, from the new cut list's 'v29 #' column."""
-    new_p = os.path.join(ROOT, "firmware/dart/wiring/wire_cut_list.csv")
-    old_p = os.path.join(ROOT, "kedge/pack_v30/wire_cut_list.csv")
-    if not (os.path.exists(new_p) and os.path.exists(old_p)):
-        return placeholder("firmware/dart/wiring/wire_cut_list.csv", "fw-dart")
-    new = list(csv.DictReader(open(new_p, encoding="utf-8")))
-    old = list(csv.DictReader(open(old_p, encoding="utf-8")))
-    by_old = {}
-    for r in new:
-        for o in re.findall(r"\d+", r.get("v29 #", "") or ""):
-            by_old[o] = r["#"]
-    rows = []
-    for r in old:
-        n = by_old.get(r["#"], "REMOVED (no DRV#3)")
-        rows.append((r["#"], n, f"{r['from']} to {r['to']}"))
-    return _table(rows, ["Run sheet wire", "New wire", "Run sheet says"])
-
-
 def d_printlist(args, level):
     return printlist_base() if args[0] == "base" else printlist_dart()
 
@@ -337,7 +313,7 @@ def d_date(args, level):
     return f"\nBuilt {now.strftime('%Y-%m-%d %H:%M')} Sydney time from commit `{commit}`.\n"
 
 
-DIRECTIVES = {"include": d_include, "ballistics": d_ballistics, "exists": d_exists, "includeglob": d_includeglob, "imageglob": d_imageglob, "csv": d_csv, "wiremap": d_wiremap, "image": d_image, "printlist": d_printlist, "assumed": d_assumed,
+DIRECTIVES = {"include": d_include, "ballistics": d_ballistics, "exists": d_exists, "includeglob": d_includeglob, "imageglob": d_imageglob, "csv": d_csv, "image": d_image, "printlist": d_printlist, "assumed": d_assumed,
               "status": d_status, "date": d_date}
 
 
@@ -719,20 +695,23 @@ Never: the wiper's park switch wired; a plug pulled with the battery in.
     dart_pins = first_table_after("firmware/dart/WIRING.md", r"^Pin map")
     dart_md = f"""# Dart XIAO ESP32S3 wiring cheat sheet
 
-**Power loop plug out before any wire moves or USB goes in.** Pins from `firmware/dart/WIRING.md` (v4, DRV#3
-removed; that file wins if this page is older). Full wire list: `firmware/dart/wiring/wire_cut_list.csv`.
+**Power loop plug out before any wire moves or USB goes in.** Dart v37, firmware v4.4. Full wire list with lengths:
+`kedge/pack_v37/wire_cut_list.csv`. LEFT = your left when the nose points at you.
 
 {dart_pins or placeholder("firmware/dart/WIRING.md", "fw-dart")}
 
-Power: 2 x 18350 in series (2S, 6.0 to 8.4 V), OTOTEC BMS, JST-XH loop plug = ON switch, INA219 VIN+ then the motor
-rail to DRV#1 VM and DRV#2 VM (no buck for motors). MP1584 #1 at 5.04 V taps INA219 VIN+: OUT through a Schottky
-diode (stripe toward the XIAO) to XIAO 5V, and to the VTX and camera. Capacitor across MP1584 OUT (long leg OUT+).
+Power: 2 x 18350 in series (2S, 6.0 to 8.4 V), OTOTEC BMS, JST-XH loop plug = ON switch, then MP1584 IN+ and from that pad
+on to INA219 VIN+; INA219 VIN- is the motor rail to DRV#1 VIN and DRV#2 VIN (no buck for the motors). MP1584 at 5.04 V:
+OUT+ through a Schottky diode (stripe toward the XIAO) to XIAO 5V, and to the VTX and camera. Capacitor from XIAO 5V
+(long leg) to XIAO GND (striped leg).
 
-DRV8833: 3V3 only to the SLP / nSLEEP / EEP pad (check it does NOT beep to VM). DRV#2 channel A drives both drills
-(right drill leads swapped); channel B drives the foot. No bridge between pads.
+DRV8833 pads, parts side up, counted from the end with the two SQUARE pads. Logic row: GND, VMM, BIN1, BIN2, AIN2, AIN1,
+SLP, FLT. Motor row: GND, VIN, BOUT1, BOUT2, AOUT2, AOUT1, AISEN, BISEN. VIN is the motor supply; 3V3 goes only to SLP
+(or leave SLP empty). DRV#2 channel A drives both drills, the LEFT drill's leads swapped; channel B stays empty.
 
-Reverse a motor: swap its two input wires at the driver (drills D8 / D9, foot D6 / D7, deploy D0 / D1, kick
-D2 / D3). One drill wrong only: swap that drill's motor leads. VTX antenna on before any power.
+Directions: key 1, deploy shaft ANTICLOCKWISE seen from the left; key 2, leg shaft CLOCKWISE seen from the left; key 3, from the
+motor's back end: left drill ANTICLOCKWISE, right drill CLOCKWISE. Wrong: swap that motor's two leads. VTX antenna on
+before any power.
 """
     cmd_md = """# Commands cheat sheet
 
@@ -781,9 +760,8 @@ plug out. Never fire without the tether. Stand beside, never in line with, a tow
 | Key | Motor |
 |---|---|
 | 1 / ! | deploy pods down / up |
-| 2 / @ | kick out / back |
+| 2 / @ | righting leg out / back |
 | 3 / # | drills in / out |
-| 4 / $ | foot in / out |
 | space | STOP everything |
 | a / A | auto anchor now / arm auto-anchor on landing |
 | i / b / z | current / attitude / I2C scan |

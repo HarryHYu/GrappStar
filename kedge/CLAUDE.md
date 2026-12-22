@@ -48,12 +48,17 @@ Camera (analog Caddx Ant) in the blunt nose, 5.8 GHz VTX to the rover. Control o
 Motors
 - Kick/deploy/foot worm N20 (right-angle, self-locking, 12 V): body 12 x 10, worm box 10 x 12 (box 11.93 tall),
   33.04 long box+motor without shafts, 29.97 shaft tip to tip (biaxial output), 9.94 worm box width.
+  TRUE SHAPE (22 Dec 2026, read off the photos in measurements.pdf; up to v37 round 5 the CAD had the motor can turned 90 deg to the box and
+  the shaft 2 mm off, so NEITHER worm motor would have fitted): the box is 11.93 ACROSS THE SHAFT'S SIDE (x, the direction square to both
+  shaft and motor) x 9.94 ALONG THE SHAFT (y) x 18 long (z), the shaft axis 4.0 from the box's free end; the can Ø12 with its two flats
+  FACING ALONG THE SHAFT (y +-5.0), 15 long; back end: a Ø4 x 1.0 bump in the middle, two solder tabs at x +-3.65; the shafts stand on
+  Ø4 x 0.5 shoulders. Function n20_vertical() in kedge_v37.py; the coupon's motor gauge (row L) proves it on the real motor before anything else.
 - Drill motor (straight gearmotor, threaded shaft, Bringsmart type, 100 rpm 12 V): gearbox 11.95 tall, 12 x 10 body,
   24.27 face to back, shaft 2.84 dia (M3 thread), 56.03 long past the face.
 
 Boards (L x W x H)
 - XIAO ESP32S3 (plain, no Sense): 21.45 x 17.74, 22.75 incl USB-C lip, 4.49 thick board+USB, 13.01 with header pins.
-- DRV8833 carrier: 20.31 x 12.70, 7.19 with header body, 11.68 with pin tips. Modelled 3.5 thick with headers removed.
+- DRV8833 carrier (Pololu 2130 layout; pads in firmware/dart/WIRING.md "v37", motor supply pad marked VIN): 20.31 x 12.70, 7.19 with header body, 11.68 with pin tips. Modelled 3.5 thick with headers removed.
 - INA219: 25.69 x 20.32, bare PCB 1.58, 4.70 with JST, 10.07 with screw terminal (terminal to be removed).
 - BNO085: 25.72 x 22.77, 4.77 with JST.
 - MP1584 buck: 22.26 x 16.96 x 3.98.
@@ -431,7 +436,8 @@ out33/audit_sheet.png, out33/sections.png. Viewer data: pub33/.
 
 v32c (generator `kedge_v32.py`, out32; the base of v33):
 
-Coordinates: x along hull, nose tip x=0, tail x≈152. y across (+y = LEFT), z up. Ground z = -21 lying flat.
+Coordinates: x along hull, nose tip x=0, tail x≈152. y across (+y = "LEFT" in every file and document = the side on YOUR left when the NOSE
+POINTS AT YOU; from behind it is the other way round), z up. Ground z = -21 lying flat.
 v32 = Harry's anchoring layout (7 Nov 2026): drill motors inside the augers, kick leg on the centreline, tether on a tail boom.
 
 Key parameters (all in `out32/parts.json` "P"; harness way points in P.WIRE_PTS). Hull, nose, tray, boards as v31:

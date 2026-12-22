@@ -1,19 +1,21 @@
 # 4. Printing
 
 Printer: Bambu X2D (bed 256 x 256 x 260 mm). PLA for everything except loaded gears and keyed shafts, which are
-PPA-CF (the print list says which).
+PPA-CF (the print list says which). The dart's frame, leg and small load parts are PPA-CF, its covers PETG, its nose
+and clamps TPU, its drills PLA.
 
 Print settings (the 3MF files carry geometry only: set material and settings in Bambu Studio for each plate):
 
 | Plate | Material | Layer | Walls | Infill | Top / bottom | Hole compensation |
 |---|---|---|---|---|---|---|
-| Dart fit coupon, dart plates A and B | PLA | 0.16 mm | 4 | 40% gyroid | 5 / 5 | start at 0; adjust from the dart fit coupon (run sheet section 4) |
+| Dart, every plate (0, 0b, T, U, A to E) | by plate | 0.2 mm | 4 | **100 %** | solid | 0; the fit coupon tells which notch fits (run sheet section 1) |
 | Base fit coupon, risk plate 1 | PLA | 0.2 mm | 4 | 40% gyroid | 5 / 5 | 0 ("print as exported") |
 | Risk plate 2 | PPA-CF | 0.2 mm | 6 | 60% gyroid | 6 / 6 | 0 |
 | Base plates, PLA | PLA | 0.2 mm | 4 | 40% gyroid | 5 / 5 | 0, unless the coupons showed a fit off |
 | Base plates, PPA-CF | PPA-CF | 0.2 mm | 6 | 60% gyroid | 6 / 6 | 0, unless the coupons showed a fit off |
 
-Supports: none on the coupon plates and the dart plates. The base plates do need them: the D51 print sheet
+Supports: dart plates as the run sheet's print table says (tree, build plate only, under the frame and the leg; none on
+the coupons). The base plates do need them: the D51 print sheet
 (`base/out/d51/pack/PRINT_SHEET.pdf`) lists the parts that need supports; turn supports on in Bambu Studio for
 those (type tree, "On build plate only"). The two carriage stop flexures, the gears and every winch part printed in
 PPA-CF (the drum shaft with its screw, the collar, the drum, the dog ring, the idler pin, the finger, the bushing)
@@ -28,7 +30,7 @@ Dry the spool first (about 80 C for 8 hours in a filament dryer, or the printer'
 absorbs water and prints weak and stringy otherwise). Use the Bambu PPA-CF profile for temperatures. Print with the
 room ventilated, and wear a dust mask when sanding or trimming CF parts.
 
-Order: dart fit coupon first (20 minutes, checks your printer's hole sizes), then the base fit coupon
+Order: dart fit coupon first (about 3 hours, checks every fit and the motor pocket), then the base fit coupon
 (`base/pack/fit_coupon/coupon_plate_1.3mf`, PLA) and the two base risk coupon plates (below, test stage 0), then the dart plates, then the base once the coupons pass and the wiper and spring numbers
 are in (section 1, order of work).
 

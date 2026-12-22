@@ -14,10 +14,11 @@ timeout 7200 $PY check37.py out37 --step 1 --slides > out37.check.log 2>&1 || tr
 grep -q "CHECK CLEAN" out37.check.log || { echo "check37 not clean"; exit 1; }
 $PY threader37.py out37 > out37.threader.log 2>&1 || { tail -5 out37.threader.log; echo "line threader blocked"; exit 1; }; tail -1 out37.threader.log
 $PY mass37.py out37 > /dev/null; mkdir -p phys37; timeout 7200 $PY legfe37.py out37 phys37 > phys37/legfe37.log 2>&1 || { tail -5 phys37/legfe37.log; exit 1; }
-need 12; timeout 5400 $PY calc37.py > /dev/null; $PY steps37.py out37
+need 12; timeout 5400 $PY calc37.py > /dev/null; $PY steps37.py out37; $PY entry37.py out37 | head -1
 need 7; timeout 7200 $PY walls37.py out37 0.08 > out37.walls.log; timeout 6000 $PY edges37.py out37 > out37.edges.log
 timeout 3600 $PY stepcheck37.py out37 | tail -1
-$PY wires37.py out37 pack_v37; $PY wireroom37.py out37 pack_v37 | tail -1
+rm -f out37/wirepath.json; $PY wires37.py out37 pack_v37 | tail -1; $PY wirepath37.py out37 pack_v37 > out37/wirepath.log 2>&1 || { tail -1 out37/wirepath.log; exit 1; }; tail -1 out37/wirepath.log
+$PY wires37.py out37 pack_v37; $PY boards37.py out37 pack_v37; $PY wireroom37.py out37 pack_v37 | tail -1
 GRAPPSTAR_BUILD=D51 DART_DX=-8 LAUNCHER_FIT_JSON=out37/launcher_fit_dx-8.json timeout 5400 $PY launcher_fit.py out37 > out37.fit.log 2>&1 || true
 $PY -c "import json;r=json.load(open('out37/launcher_fit_dx-8.json'));print('launcher: dart overlaps', r['overlaps_new'], 'fails', list(r['fails']))"
 mkdir -p phys37; timeout 5400 $PY flight37.py > phys37/flight37.log 2>&1; cut -c1-160 phys37/flight37.log

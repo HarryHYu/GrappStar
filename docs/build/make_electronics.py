@@ -3,9 +3,10 @@
 
 Run from the repo folder:  kedge/.venv/bin/python docs/build/make_electronics.py  (or any python3 with reportlab and Pillow)
 Needs: graphviz `dot`, reportlab, Pillow, Liberation Sans (Linux) or Arial (macOS).
-Outputs: docs/build/electronics/{dart_v35,base_d51,rover}.png / .svg and docs/build/ELECTRONICS_BUILD.pdf.
+Outputs: docs/build/electronics/{dart_v37,base_d51,rover}.png / .svg and docs/build/ELECTRONICS_BUILD.pdf.
 The PDF uses the build guide's renderer (make_guide.build_pdf): plain black Arial-metric text, no names, no em dashes.
 """
+import csv
 import os
 import re
 import subprocess
@@ -16,7 +17,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 EL = os.path.join(HERE, "electronics")
 MD = os.path.join(HERE, "ELECTRONICS_BUILD.md")
 PDF = os.path.join(HERE, "ELECTRONICS_BUILD.pdf")
-DIAGRAMS = ("dart_v35", "base_d51", "rover")
+CUTS = os.path.join(ROOT, "kedge", "pack_v37", "wire_cut_list.csv")
+DIAGRAMS = ("dart_v37", "base_d51", "rover")
 
 sys.path.insert(0, HERE)
 import make_guide  # noqa: E402  (same folder: build_pdf and clean)
@@ -28,6 +30,27 @@ def render():
         subprocess.run(["dot", "-Tpng", "-Gdpi=110", src, "-o", os.path.join(EL, name + ".png")], check=True)
         subprocess.run(["dot", "-Tsvg", src, "-o", os.path.join(EL, name + ".svg")], check=True)
         print("rendered", os.path.relpath(src, ROOT))
+
+
+def fill_dart_tables():
+    """4.4 wiring table and 1.3 totals, straight from the dart's cut list, between their markers in the Markdown."""
+    rows = list(csv.DictReader(open(CUTS, encoding="utf-8")))
+    clean = lambda t: re.sub(r"\s+", " ", t.replace("|", "/")).strip()
+    tab = ["| # | From | To | Colour | Gauge | Cut mm | Note |", "|---|---|---|---|---|---|---|"]
+    tot = {}
+    for r in rows:
+        tab.append("| %s | %s | %s | %s | %s | %s | %s |" % (r["#"], clean(r["from"]), clean(r["to"]), r["colour"], r["gauge"], r["cut length mm"], clean(r["note"])))
+        g = tot.setdefault(r["gauge"], {})
+        g[r["colour"]] = g.get(r["colour"], 0) + int(r["cut length mm"])
+    totals = ["| Gauge | Colour and total mm |", "|---|---|"]
+    totals += ["| %s | %s |" % (g, ", ".join("%s %d" % c for c in sorted(tot[g].items()))) for g in sorted(tot)]
+    md = open(MD, encoding="utf-8").read()
+    for name, body in (("DART_WIRES", tab), ("DART_TOTALS", totals)):
+        a, b = "<!-- %s_BEGIN -->" % name, "<!-- %s_END -->" % name
+        assert md.count(a) == 1 and md.count(b) == 1, name
+        md = md[:md.index(a) + len(a)] + "\n" + "\n".join(body) + "\n" + md[md.index(b):]
+    open(MD, "w", encoding="utf-8").write(md)
+    print("tables: %d wires from %s" % (len(rows), os.path.relpath(CUTS, ROOT)))
 
 
 def lint(md):
@@ -44,9 +67,10 @@ def lint(md):
 
 def main():
     render()
+    fill_dart_tables()
     md = open(MD, encoding="utf-8").read()
     ok = lint(md)
-    md = make_guide.clean(md)
+    md = make_guide.clean(re.sub(r"<!-- DART_\w+ -->\n", "", md))
     # images: Markdown paths are relative to docs/build (so they show on GitHub); build_pdf wants repo paths
     md = re.sub(r"!\[([^\]]*)\]\((?!http)([^)]+)\)",
                 lambda m: f"![{m.group(1)}]({os.path.relpath(os.path.join(HERE, m.group(2)), ROOT)})", md)

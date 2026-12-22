@@ -18,6 +18,7 @@ cg = [(tot["mass_g"] * tot["cg_mm"][i] - sum(v[i + 1] for v in mov.values())) / 
 J = json.load(open(JOBF)); old = dict(mass=J["D"]["hull"]["mass"], cgX=J["D"]["hull"]["cgX"], cgUp=J["cgUp"], tieY=J["cfg"].get("tieY"))
 J["D"]["hull"]["mass"] = round(hull / 1000.0, 4); J["D"]["hull"]["cgX"] = round(cg[0], 2); J["cgUp"] = round(cg[2], 2)
 J["D"]["pod"]["mass"] = round(mov["drill_leg_L"][0] / 1000.0, 4); J["D"]["leg"]["mass"] = round(mov["righting_leg"][0] / 1000.0, 4)
+J["D"]["pod"].update(pivotX=float(P["DRILL_X"]), pivotY=float(P["DRILL_PIV_Z"]), stopDeg=float(P["DEPLOY_DEG"]), len=float(P["POD_TIP"]))   # round 6: the pods' axle and stops from the CAD too
 J["cfg"]["tieX"] = float(P["L"]) if "L" in P else J["cfg"]["tieX"]; J["cfg"]["tieY"] = float(P["TIE"]["line_z"])
 json.dump(J, open(JOBF, "w"))
 print("sim job: hull %.1f g (was %.1f), CG x %.2f (was %.2f), z %.2f (was %.2f), pods %.1f g, leg %.1f g, tie z %.1f; dart %.1f g, CG x %.2f"

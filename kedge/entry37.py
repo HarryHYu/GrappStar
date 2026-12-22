@@ -5,8 +5,8 @@ Frame: x aft from the nose tip, z up, belly at z -21. Run: python entry37.py [ou
 import json, math, sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out37"
 J = json.load(open(f"{OUT}/parts.json")); P = J["P"]; M = json.load(open(f"{OUT}/mass_props.json"))
-PX, PZ, TIP = P["DRILL_X"], P["DRILL_Z"] if "DRILL_Z" in P else 9.5, P.get("POD_TIP", 102.6); DEP = P["DEPLOY_DEG"]
-W = 0.2548 * 9.81; CG = (82.4, 1.0)                    # N, mm (mass_props totals)
+PX, PZ, TIP = P["DRILL_X"], P.get("DRILL_PIV_Z", 9.5), P.get("POD_TIP", 102.6); DEP = P["DEPLOY_DEG"]
+_t = M["totals"]["folded"]; W = _t["mass_g"] / 1000 * 9.81; CG = (_t["cg_mm"][0], _t["cg_mm"][2])   # N, mm
 NOSE = (22.0, -21.0); TAIL = (156.0, -21.0); LINE = (160.0, -3.0)   # belly contact points front / rear, line exit
 rot = lambda p, a: (p[0] * math.cos(a) + p[1] * math.sin(a), -p[0] * math.sin(a) + p[1] * math.cos(a))   # +a = tail UP in ground axes -> see below
 rows = []

@@ -122,7 +122,7 @@ function v36Hull(sim) {
   p = [];
   for (const X of [44, 152]) for (let k = 0; k <= 12; k++) { const yl = -13.15 + 26.3 * k / 12, zz = Math.sqrt(441 - yl * yl); p.push(lx(X), zz * MM, yl * MM, lx(X), -zz * MM, yl * MM); }
   hull(p);
-  const C = [[37.5, 9.5, 6.6], [50, 9.5, 5.4], [36.8, 9.5, 6.8], [42, 13.8, 2.6], [42, 4, 2.2]];
+  const pz = D.pod.pivotY, C = [[37.5, pz, 6.6], [50, pz, 5.4], [36.8, pz, 6.8], [42, pz + 4.3, 2.6], [42, pz - 5.5, 2.2]];   // cap + upper lobe, they follow the axle
   for (const sd of [-1, 1]) {
     p = [];
     for (const [cx, cz, r] of C) for (let i = 0; i < 16; i++) { const a = i / 16 * 2 * Math.PI, X = cx + r * Math.cos(a), Z = Math.max(cz + r * Math.sin(a), 2.7);

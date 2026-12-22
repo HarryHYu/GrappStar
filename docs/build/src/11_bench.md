@@ -14,5 +14,5 @@ Never move the USB plug with the battery in.
 
 ## 11.2 Dart
 
-The dart bench tests are in section 6 (`firmware/dart/BENCH_TEST.md` and the dart build order, steps 6, 7 and 11).
+The dart bench tests are in section 6 (`firmware/dart/BENCH_TEST.md` and the dart's order of work, steps 6 and 8).
 Foot check: key 4 turns the foot auger clockwise seen from the motor end, looking toward the tip.

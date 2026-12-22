@@ -131,7 +131,7 @@ if not A.noswing and P.get("LEADS"):
     def tmw(n, d): v, f = world(n, dep=d); return trimesh.Trimesh(v, f, process=False)
     for sd, L_ in P["LEADS"].items():
         arm = "drill_leg_" + sd
-        worst = dict(min_clear=99.0, at=None, chord_min=99.0, chord_max=0.0, bow_k_max=0.0, top_z_max=-99.0)
+        worst = dict(min_clear=99.0, at=None, min_to={}, chord_min=99.0, chord_max=0.0, bow_k_max=0.0, top_z_max=-99.0)
         obst_fixed = {n: trimesh.Trimesh(*FOLD[n], process=False) for n in ("frame", "hatch", "cover_top", "cap_" + sd) if n in FOLD}
         for d in list(np.arange(0, P["DEPLOY_DEG"] + 1e-6, max(A.step, 1.0))) + [P["DEPLOY_DEG"]]:
             Tm = T_of(arm, d)
@@ -146,9 +146,10 @@ if not A.noswing and P.get("LEADS"):
                 q = pts[2:-3]                                                                      # (its ends sit in the grip and in the hole)
                 for n, m in obs.items():
                     c = float((-signed_distance(m, q)).min()) - L_["r"]                        # trimesh: + inside, so clearance = -sd - r
+                    if c < worst["min_to"].get(n, 99.0): worst["min_to"][n] = round(c, 2)
                     if c < worst["min_clear"]: worst.update(min_clear=round(c, 2), at=f"d{d:.1f} {n}")
         worst["L0"] = [p["L0"] for p in L_["path"]]; worst["out_of_slot_mm"] = L_.get("out_of_slot")
-        worst["ok"] = bool(worst["min_clear"] >= 0.0)
+        worst["ok"] = bool(worst["min_clear"] >= 0.0 and worst["min_to"][arm + "_auger"] >= 0.2)   # it may lie on the slot's mouth, never on the turning auger
         rep["leads"][sd] = worst
 # hard stops: pods against the frame, leg against frame + nose + covers
 STOPP = ["frame"]
@@ -169,8 +170,8 @@ rep["stops_ok"] = bool(st["deploy_at"] == 0 and st["deploy_+2.5"] > 1 and st["fo
 if A.slides:
     LEADS_IN = tuple(n for n in PP if n.startswith("drill_lead_"))              # round 3: laid after the decks and the clamps (step 9)
     SL = [("cover_top", ["cover_top"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 125.0),
-          ("hatch", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (0, 0, 1), 30.0, (3.5, 0, 0)),
-          ("hatch_fwd", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 3.5),
+          ("hatch", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (0, 0, 1), 30.0, (4.0, 0, 0)),
+          ("hatch_fwd", ["hatch"], [n for n in fixed_all if n not in ("hatch", "cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 4.0),
           ("cover_belly", ["cover_belly"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")], (1, 0, 0), 145.0),
           ("deck", ["deck", "vtx", "bno085", "ina219"],
            [n for n in fixed_all if n not in ("deck", "deck2", "vtx", "bno085", "ina219", "mp1584", "drv8833_1", "drv8833_2", "xiao", "antenna", "xiao_antenna",

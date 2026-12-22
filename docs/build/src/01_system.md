@@ -31,9 +31,9 @@ Three parts:
   - Brain: an ESP32-S3 DevKitC on USB from the Jetson, a BTS7960 for the wiper, and three printed contact switches
     (an M3 screw head touching an M3 nut): SW_HOME (carriage home), SW_SEATED (dart in the carriage) and SW_INDEX (a
     6-bump cam on the coupler: the wiper angle).
-- **Dart (KEDGE).** 42 mm x 152 mm, its own XIAO ESP32S3, 2S 18350 pack, WiFi access point. After landing a kick
-  leg swings over the nose and plants a foot auger, then two drill pods swing down and screw in. A nose camera
-  sends analog video at 5.8 GHz.
+- **Dart (KEDGE v37).** 42 mm x 160 mm, about 255 g, its own XIAO ESP32S3, 2S 18350 pack, WiFi access point. After
+  landing a leg swings over the nose and rolls it upright, then two drill pods swing down, tips raked back toward the
+  rover, and screw in. The line is tied to the frame at the tail. A nose camera sends analog video at 5.8 GHz.
 
 How they talk: the Jetson talks to the base over USB serial (JSON lines, `firmware/base/PROTOCOL.md`) and to the dart
 over WiFi (HTTP at 192.168.4.1, `firmware/dart/API.md`). Video is analog 5.8 GHz into the USB capture.

@@ -87,8 +87,9 @@ Then set `require_seated` true again (or power-cycle) before stage 6.
 
 ## Stage 6. Dummy dart WITH the tether, first shots
 
-Never fire without the tether. Make the dummy: spare v35 hull halves, nose and tail taped shut with sand or nuts to
-250 g. Thread the line as in the assembly step "Thread the line" and tie it through the two tail holes. Measure the
+Never fire without the tether. Make the dummy: a v37 PLA fit-test dart (plates T and U)
+with the covers taped shut, filled with sand or nuts to 255 g. Thread the line round the post in its tail as in the run
+sheet and tie it. Measure the
 drum drag first (MEASURE_LIST G15).
 
 1. Load the dummy (SW_SEATED closed), `cock` (cock and take-up), fire. Walk out only after the approach checklist
@@ -129,7 +130,7 @@ Pass: holds at 35 to 45 N, the carriage stays home, the eye is unmarked. To slac
 
 ## Stage 8. The anchor in soil
 
-The real dart (v35), built and tested to its run sheet. Moist loam.
+The real dart (v37), built and tested to its run sheet. Moist loam.
 
 1. Place the dart on the soil by hand, tether tied, line slack. Send `/auto` from the operator page.
 2. When ANCHORED: standing beside the line, pull by hand with the luggage scale up to 50 N or until it moves (G7).

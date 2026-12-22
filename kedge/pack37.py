@@ -16,7 +16,7 @@ from trimesh.transformations import rotation_matrix as RM
 OUT, PK = sys.argv[1], sys.argv[2]; os.makedirs(PK, exist_ok=True)
 J = json.load(open(f"{OUT}/parts.json")); M = json.load(open(f"{OUT}/mass_props.json"))["parts"]
 X, Y = [1, 0, 0], [0, 1, 0]
-ORI = {"frame": None, "tail_plate": RM(-math.pi / 2, Y), "leg_carrier": None, "deck": None, "deck2": None, "hatch": None,
+ORI = {"frame": None, "tail_plate": RM(-math.pi / 2, Y), "leg_carrier": None, "deck": None, "deck2": None, "hatch": RM(math.pi, X),
        "cover_top": RM(math.pi / 2, Y), "cover_belly": RM(math.pi / 2, Y), "nose": RM(-math.pi / 2, Y),
        "cap_L": RM(-math.pi / 2, X), "cap_R": RM(math.pi / 2, X), "drill_leg_L": RM(math.pi / 2, X), "drill_leg_R": RM(-math.pi / 2, X),
        "drill_leg_L_auger": RM(-math.pi / 2, Y), "drill_leg_R_auger": RM(-math.pi / 2, Y), "coupler_L": RM(math.pi, X), "coupler_R": RM(math.pi, X),

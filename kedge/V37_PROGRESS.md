@@ -594,3 +594,40 @@ SMALL FIXES
 - Viewer: the canvas was drawn at twice its size on high-resolution screens (a quarter visible); fits a phone now.
 - run_all37.sh waits for free memory before its two big steps; GRAPPSTAR_BASE_DIR points launcher_fit and flight37 at a frozen copy of base/
   (this run: base at f9c0cde) while base/ is being redesigned.
+
+## Round 6 (22 Dec 2026, night): the worm motors' true shape, every wire threaded, higher pods
+
+FOUND: THE WORM MOTORS WOULD NOT HAVE FITTED (since v36). Measuring the photos in measurements.pdf again: the round can is flattened on the
+two sides ALONG the output shaft, and the shaft sits 4.0 from the end of an 18 long gear box, not in the middle of a 12 mm one. The CAD had
+the can turned 90 deg and the shaft 2 mm off. Harry's v36 PLA prints could not have held either motor (he had not tried them). True model:
+n20_vertical() in the generator, with the bump behind the can, the two solder tabs (cut to 2 mm, folded flat) and the shoulders at the shaft.
+- Deploy motor: pocket 12.6 x 10.5, rear wall = the contact bulkhead; it hangs on the couplers, two floor ledges carry it until then; the
+  frame's floor is open under its back end (its leads are laid in from below, the belly cover closes it).
+- Leg motor: the knuckle's own walls hold the gear box over 17 mm (they take the leg's torque); the holder (15 wide) carries it from below.
+- Room for the higher deploy motor: the lid is now a plain 1.2 plate (no hump), the leg's bridge has one 2.0 deep channel over it.
+- Pods' axle 1.5 higher (z 9.5 -> 11.0), deploy angle 46.75 -> 49.75 deg: the motor end stays 1.0 over flat ground, the tips go 46.5 deep.
+- Drill motors: the same bump: it is now the motor's stop, on a pad; 2.1 of room round it for the folded tabs.
+- COUPON ROW L, the motor gauge: the frame's pocket as a small tower. Do this one first: motor in, shaft up, no rocking.
+- Pod caps: insert hole at (38.5, 9.3), second peg at (34.1, 9.5): 2.3 of wall to the leg plug's groove (it broke into it with the higher axle).
+
+EVERY WIRE NOW HAS A PROVEN WAY (wirepath37.py). Before, the wire check only compared areas. The new tool threads all 47 wires through the CAD
+at their real thickness, all at once, and moves them until none overlaps. It showed that the wire windows in deck 1 sat under the boards. Now:
+one pair of long windows straight through both decks, a second pair in deck 2 behind DRV#2, wider bulkhead windows, a slot for the B+ wire.
+The cut list's lengths are measured along these ways (x 1.1 + 25 mm at least). The four worm motor leads are 28 AWG.
+
+ASSEMBLY OF THE ELECTRONICS: both decks are wired on the bench as one piece and slide in together; the last eight joints (8, 12, 39 to 42, 47,
+48) and the drill leads are on top of deck 2. Taking the decks out = undoing those.
+
+DRV8833 PADS: the wire list had an assumed pad order. Now the maker's (Pololu 2130, the photos show that board): firmware/dart/WIRING.md "v37".
+boards37.py draws both decks from above with every wire's number at its pad (in the run sheet).
+
+LEFT AND RIGHT: +y, called LEFT everywhere, is the side on your left when the NOSE POINTS AT YOU. No sheet said so; now they all do.
+
+SMALL: drill leads' slot 0.4 higher and 0.2 forward with a low hump of rail over it, and the leads leave it steeper (they brushed the folded
+auger's hub); the print mesh writer no longer opens a seam when it drops needle triangles; a 1 mm void behind the leg's bridge roof filled.
+Last pass (22 Dec, afternoon UTC): a feather edge between the leg's cheek pocket and the coupler bore taken off (it ran out to nothing at z 16);
+the lobe's front wall beside the open leg coupler groove cut down to the groove's floor (knife edge); the arm's axle hole is plain round with its flat (the
+teardrop roof was a leftover from printing it standing; its point came out through the thrust shoulder); edges_fix37.json built again from an empty list for the frame, top cover, lid and leg (it still held
+the positions from before the axle moved and cut little notches); merge_edges37.py has SKIP_ZONES (spots the chamfers only chew up), roundoff37.py
+rounds those instead, with a local fill for steps under 1.2 mm; its level set lookup is written out (9 min -> 1 min a build). check37 now gives
+the drill leads' clearance to each part and fails under 0.2 mm to the turning auger (0.34; they may lie on the slot's mouth).

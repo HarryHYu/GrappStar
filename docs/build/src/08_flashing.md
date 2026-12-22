@@ -1,7 +1,7 @@
 # 8. Flashing both ESP32s
 
 Rules for both boards: battery unplugged (dart: power loop plug out) before the USB cable goes in. Use a data USB
-cable. Flash the dart XIAO before it goes into the hull (run sheet section 5).
+cable. Flash the dart XIAO before it is soldered in.
 
 ## 8.1 Base: ESP32-S3 DevKitC-1-N8
 

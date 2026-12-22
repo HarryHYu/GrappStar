@@ -50,6 +50,8 @@ def main():
     J, PP, M = posed(out)
     ms, names = [], []
     for n in PP:
+        if n == "tow_line":                     # v37: the dart's own model of the tied line (base draws its own line)
+            continue
         z = np.load(os.path.join(out, n + ".npz"))
         v = np.asarray(z["v"], float)
         v = (np.c_[v, np.ones(len(v))] @ M(n).T)[:, :3]
@@ -70,7 +72,7 @@ def main():
     P = J["P"]
     lo, hi = U.bounding_box()[:3], U.bounding_box()[3:]
     info = dict(source=f"kedge/{os.path.basename(os.path.normpath(out))} parts.json + per-part npz, folded (every joint 0 deg)",
-                frame="nose tip x=0, x to the tail, y left, z up, hull axis y=z=0, belly z=-21, tail face x=152",
+                frame="nose tip x=0, x to the tail, y left, z up, hull axis y=z=0, belly z=-21, tail face x=L",
                 R_OUT=P["R_OUT"], NOSE_L=P["NOSE_L"], L=P["L"], NOSE_R0=P["NOSE_R0"], TIE=P.get("TIE"),
                 bbox_min=[round(float(x), 2) for x in lo], bbox_max=[round(float(x), 2) for x in hi],
                 components=len(ms), parts=names)

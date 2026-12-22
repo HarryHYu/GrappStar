@@ -77,7 +77,7 @@ Promise.all([fetch('parts.json').then(r=>r.json()),fetch('meshes.json').then(r=>
   J=j;P=J.P;
   $('#ttl').textContent='KEDGE dart '+(J.version||'');
   const isLeg=J.parts.some(p=>p.joint==='leg');if(isLeg){$('#klab').firstChild.textContent='Righting leg ';$('#phase').textContent=P.POD_DIR===1?'The righting leg swings out over the nose and back, then the pods swing down and back with the drills spinning: the drills rake back toward the tether.':'The righting leg swings out over the nose and back, then the pods swing down at the tail with the drills spinning.';}
-  $('#sub').textContent=(P.LAYOUT==='frame_v36'?`PPA-CF frame, PETG covers, TPU nose. ${P.L} long, 65 wide folded. `:`Ø${2*P.R_OUT} hull, 1.5 walls, ${P.L} long. `)+`${isLeg?'Righting leg':'Kick'} 0 to ${P.KICK_DEG}°, drills 0 to ${P.DEPLOY_DEG}°. Every mesh is the exact file that prints.`;
+  $('#sub').textContent=(P.LAYOUT==='frame_v36'?`PPA-CF frame, PETG covers, TPU nose. ${P.L} long, 65 wide folded. `:`Ø${2*P.R_OUT} hull, 1.5 walls, ${P.L} long. `)+`${isLeg?'Righting leg':'Kick'} 0 to ${P.KICK_DEG}°, drills 0 to ${P.DEPLOY_DEG}°. The shapes are the files that print, to 0.02 mm.`;
   $('#kick').max=P.KICK_DEG;$('#dep').max=Math.max(38,P.DEPLOY_DEG);
   const gp=new THREE.GridHelper(700,35,dark?0x3a3f46:0xb9bec6,dark?0x2a2e34:0xd5d8de);gp.rotation.x=Math.PI/2;gp.position.set(P.L/2,0,J.ground);
   const gs=new THREE.Mesh(new THREE.PlaneGeometry(700,450),new THREE.MeshStandardMaterial({color:dark?0x1b1e22:0xe2e5ea,side:THREE.DoubleSide,transparent:true,opacity:0.92}));

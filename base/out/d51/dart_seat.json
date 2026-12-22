@@ -1,0 +1,42 @@
+{
+ "on its seat": {
+  "overlap_mm3": 0.0,
+  "must_touch": false,
+  "ok": true
+ },
+ "back 0.1": {
+  "overlap_mm3": 12.22,
+  "must_touch": true,
+  "ok": true
+ },
+ "down 0.1": {
+  "overlap_mm3": 75.42,
+  "must_touch": true,
+  "ok": true
+ },
+ "left 0.4": {
+  "overlap_mm3": 78.47,
+  "must_touch": true,
+  "ok": true
+ },
+ "right 0.4": {
+  "overlap_mm3": 81.48,
+  "must_touch": true,
+  "ok": true
+ },
+ "up 1": {
+  "overlap_mm3": 0.0,
+  "must_touch": false,
+  "ok": true
+ },
+ "up 30": {
+  "overlap_mm3": 0.0,
+  "must_touch": false,
+  "ok": true
+ },
+ "mass": {
+  "dart_files_g": 254.7,
+  "params_g": 254.7
+ },
+ "faults": []
+}

@@ -1,0 +1,173 @@
+[
+ {
+  "move": "launcher onto the deck (nose up, back under the bridges, nose down)",
+  "ok": true,
+  "hits": []
+ },
+ {
+  "move": "winch onto the rail's rear end",
+  "ok": true,
+  "hits": []
+ },
+ {
+  "move": "electronics box in from the left, tongues under the bridges",
+  "ok": true,
+  "hits": []
+ },
+ {
+  "move": "lid of the box, in from the left",
+  "ok": true,
+  "hits": []
+ },
+ {
+  "move": "gear stand down onto the deck",
+  "ok": true,
+  "hits": []
+ },
+ {
+  "move": "big winch gear onto the post",
+  "ok": true,
+  "hits": []
+ },
+ {
+  "move": "motor unit in from the right",
+  "ok": true,
+  "hits": []
+ },
+ {
+  "move": "third contact lever onto the gear stand",
+  "ok": true,
+  "hits": []
+ },
+ {
+  "move": "Jetson into its rim",
+  "ok": true,
+  "hits": []
+ },
+ {
+  "move": "screw rail screw u -9 side 1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw rail screw u -9 side -1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw rail screw u 42.5 side 1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw rail screw u 42.5 side -1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw rail screw u 109 side 1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw rail screw u 109 side -1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw lever seated, foot",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw lever seated, contact",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw lever home, foot",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw lever home, contact",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw launcher foot y 184",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw launcher foot y 96",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw winch frame y -44.7",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw winch frame y 44.7",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw box tab",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw box lid",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw gear stand x -146",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw gear stand x -110",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw motor foot x -97",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw motor foot x -63",
+  "ok": true,
+  "free_mm": 93.6,
+  "then": "motor_pinion"
+ },
+ {
+  "move": "screw third lever, foot",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ }
+]

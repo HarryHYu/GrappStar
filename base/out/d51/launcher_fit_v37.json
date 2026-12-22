@@ -1,0 +1,170 @@
+{
+ "out": "out37",
+ "ref": "base/cad/parts/launch_dart_v30_solid.npz",
+ "states": 765,
+ "build": "D51",
+ "params_version": "1.8.0-D51",
+ "overlaps_new": {
+  "launch_sw_seated": [
+   0.387,
+   "re_cock",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ]
+ },
+ "overlaps_ref": {
+  "launch_sw_seated": [
+   0.469,
+   "re_cock",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ]
+ },
+ "overlaps_rope": {
+  "launch_line_a8": [
+   10.125,
+   "re_cock",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ],
+  "launch_line_p": [
+   33.995,
+   "launch_sweep",
+   {}
+  ],
+  "launch_line_a7": [
+   10.122,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a6": [
+   10.118,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a4": [
+   10.112,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a5": [
+   10.115,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a0": [
+   10.098,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a1": [
+   10.102,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a2": [
+   10.105,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a3": [
+   10.108,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ]
+ },
+ "rope_checks": {
+  "tie": {
+   "holes": [
+    [
+     160.0,
+     2.46,
+     -3.0
+    ],
+    [
+     160.0,
+     -0.86,
+     -3.0
+    ]
+   ],
+   "knot": [
+    163.5,
+    1.5,
+    -3.0
+   ],
+   "line_d": 1.2,
+   "knot_r": 2.0,
+   "u": {
+    "axis": [
+     156.0,
+     0.0,
+     -3.0
+    ],
+    "r": 4.4,
+    "bore": 3.0
+   },
+   "line_z": -3.0,
+   "line_y": 1.5
+  },
+  "ok": true
+ },
+ "fails": {},
+ "line_model_overlaps": {
+  "rope | launch_line_a8": 10.125,
+  "rope | launch_line_p": 33.995,
+  "rope | launch_line_a7": 10.122,
+  "rope | launch_line_a6": 10.118,
+  "rope | launch_line_a4": 10.112,
+  "rope | launch_line_a5": 10.115,
+  "rope | launch_line_a0": 10.098,
+  "rope | launch_line_a1": 10.102,
+  "rope | launch_line_a2": 10.105,
+  "rope | launch_line_a3": 10.108
+ },
+ "rest": {
+  "dart_vs_carriage_mm3": 0.0,
+  "dart_down_0p5_vs_carriage_mm3": 0.0
+ },
+ "seconds": 358
+}

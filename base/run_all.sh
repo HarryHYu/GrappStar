@@ -119,6 +119,7 @@ step "bom" 0 "$PY" -m tools.bom "$OUT" ${ONLY[@]+"${ONLY[@]}"}
 if [ "$MODE" = d51 ]; then
   step "d51 print pack zip" 0 "$PY" -m tools.d51_pack "$OUT"
   step "tether check" 0 "$PY" -m tools.tether_check "$OUT"
+  step "dart on its seat" 0 "$PY" -m tools.dart_seat "$OUT"
   # D55: every assembly move played backwards and a driver on every screw; what holds the machine down (few screws)
   step "build order" 0 "$PY" -m tools.build_order "$OUT"
   step "what holds it together" 0 "$PY" -m physics.holds

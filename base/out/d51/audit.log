@@ -1,91 +1,54 @@
-audit: 110 parts, 42482 states + 0 pair sub-states, 381 pairs to check exactly
-audit: exact pairs 9/381 (27 s)
-audit: exact pairs 37/381 (80 s)
-audit: exact pairs 41/381 (105 s)
-audit: exact pairs 63/381 (148 s)
-audit: exact pairs 107/381 (168 s)
-audit: exact pairs 155/381 (189 s)
-audit: exact pairs 169/381 (229 s)
-audit: exact pairs 173/381 (262 s)
-audit: exact pairs 176/381 (306 s)
-audit: exact pairs 255/381 (339 s)
-audit: exact pairs 323/381 (360 s)
-audit: exact pairs 362/381 (386 s)
-audit: exact pairs 364/381 (415 s)
-audit: exact pairs 367/381 (454 s)
-audit: exact pairs 368/381 (480 s)
-audit: exact pairs 370/381 (523 s)
-audit: clearance winch_collar / winch_frame 8940/28446 (20 s)
-audit: clearance winch_collar / winch_frame 20244/28446 (40 s)
-audit: clearance drum_coupler / winch_bracket 2520/22949 (20 s)
-audit: clearance drum_coupler / winch_bracket 5136/22949 (40 s)
-audit: clearance drum_coupler / winch_bracket 7680/22949 (60 s)
-audit: clearance drum_coupler / winch_bracket 10224/22949 (80 s)
-audit: clearance drum_coupler / winch_bracket 12876/22949 (100 s)
-audit: clearance drum_coupler / winch_bracket 15528/22949 (120 s)
-audit: clearance drum_coupler / winch_bracket 18168/22949 (140 s)
-audit: clearance drum_coupler / winch_bracket 20844/22949 (160 s)
-audit: clearance winch_idler / winch_bracket 4428/28412 (20 s)
-audit: clearance winch_idler / winch_bracket 8736/28412 (40 s)
-audit: clearance winch_idler / winch_bracket 12492/28412 (60 s)
-audit: clearance winch_idler / winch_bracket 16644/28412 (80 s)
-audit: clearance winch_idler / winch_bracket 20088/28412 (100 s)
-audit: clearance winch_idler / winch_bracket 24228/28412 (120 s)
-audit: clearance winch_idler / winch_bracket 27612/28412 (140 s)
-audit: clearance winch_dog_ring / winch_frame 36120/39161 (20 s)
-parts 110, states 42482, 1155.4 s
-  CLEARANCE ok   frame_motor_adapter / frame_wiper_shaft: min gap 5.0 mm (need 0.5) 
-  CLEARANCE ok   frame_cheek_r / frame_wiper_shaft: min gap 5.0 mm (need 0.5) 
+/home/user/grappstar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+audit: 92 parts, 1970 states + 31638 pair sub-states, 279 pairs to check exactly
+audit: exact pairs 36/279 (42 s)
+audit: exact pairs 44/279 (95 s)
+audit: exact pairs 46/279 (155 s)
+audit: exact pairs 54/279 (195 s)
+audit: exact pairs 66/279 (220 s)
+audit: exact pairs 139/279 (284 s)
+audit: exact pairs 192/279 (314 s)
+audit: exact pairs 264/279 (386 s)
+audit: exact pairs 265/279 (419 s)
+audit: exact pairs 266/279 (468 s)
+audit: exact pairs 268/279 (572 s)
+audit: exact pairs 269/279 (619 s)
+audit: clearance motor_pinion / motor_plate 1680/28620 (20 s)
+audit: clearance motor_pinion / motor_plate 3492/28620 (40 s)
+audit: clearance motor_pinion / motor_plate 4680/28620 (60 s)
+audit: clearance motor_pinion / motor_plate 6852/28620 (80 s)
+audit: clearance motor_pinion / motor_plate 8928/28620 (101 s)
+audit: clearance motor_pinion / motor_plate 10812/28620 (121 s)
+audit: clearance motor_pinion / motor_plate 12744/28620 (141 s)
+audit: clearance motor_pinion / motor_plate 15024/28620 (161 s)
+audit: clearance motor_pinion / motor_plate 17460/28620 (181 s)
+audit: clearance motor_pinion / motor_plate 20688/28620 (201 s)
+audit: clearance motor_pinion / motor_plate 24972/28620 (221 s)
+audit: clearance winch_collar / winch_frame 6072/20204 (20 s)
+audit: clearance winch_collar / winch_frame 12624/20204 (40 s)
+audit: clearance winch_collar / winch_frame 18624/20204 (60 s)
+audit: clearance drum_coupler / winch_bracket 3816/12574 (20 s)
+audit: clearance drum_coupler / winch_bracket 7572/12574 (40 s)
+audit: clearance drum_coupler / winch_bracket 10716/12574 (60 s)
+parts 92, states 33624, 1164.7 s
+  CLEARANCE ok   motor_pinion / motor_plate: min gap 0.5 mm (need 0.4) 
+  CLEARANCE ok   motor_gearbox / base_jetson: min gap 15.0 mm (need 5.0) 
   CLEARANCE ok   launch_rail_rear / launch_carriage: min gap 0.0 mm (need 0.0) 
-  CLEARANCE ok   launch_big_gear / launch_drive_gear: min gap 0.105 mm (need 0.0) 
+  CLEARANCE ok   launch_big_gear / launch_drive_gear: min gap 0.006 mm (need 0.0) 
+  CLEARANCE ok   launch_rail_front / launch_big_gear: min gap 0.793 mm (need 0.6) 
+  CLEARANCE ok   launch_rail_rear / launch_drive_gear: min gap 3.419 mm (need 0.6) 
+  CLEARANCE ok   launch_side_l / launch_carriage_yoke: min gap 2.8 mm (need 1.0) 
+  CLEARANCE ok   launch_rail_rear / launch_carriage_yoke: min gap 0.6 mm (need 0.4) 
   CLEARANCE ok   winch_collar / winch_frame: min gap 0.3 mm (need 0.2) 
   CLEARANCE ok   drum_coupler / winch_bracket: min gap 0.5 mm (need 0.4) 
-  CLEARANCE ok   winch_idler / winch_bracket: min gap 0.5 mm (need 0.3) 
-  CLEARANCE ok   winch_drum / winch_frame: min gap 5.0 mm (need 0.5) 
-  CLEARANCE ok   winch_dog_ring / winch_frame: min gap 5.0 mm (need 0.5) 
-  CLEARANCE ok   launch_carriage_yoke / winch_shaft: min gap 5.0 mm (need 1.0) 
-  gear meshes checked: 2, failing: 0
-  warn Allow('frame_wiper_shaft', 'frame_wiper_motor') never matched an overlap: remove it or narrow it
-  warn Allow('frame_cheek_*', 'frame_deck*') never matched an overlap: remove it or narrow it
-  warn Allow('frame_motor_adapter', 'frame_cheek_*') never matched an overlap: remove it or narrow it
-  warn Allow('frame_motor_adapter', 'frame_wiper_motor') never matched an overlap: remove it or narrow it
-  warn Allow('frame_deck*', 'frame_deck*') never matched an overlap: remove it or narrow it
-  warn Allow('frame_cheek_*', 'frame_cheek_*') never matched an overlap: remove it or narrow it
-  warn Allow('frame_motor_leg', 'frame_cheek_r') never matched an overlap: remove it or narrow it
-  warn Allow('frame_can_stay', 'frame_cheek_r') never matched an overlap: remove it or narrow it
-  warn Allow('frame_can_stay', 'frame_wiper_motor') never matched an overlap: remove it or narrow it
-  warn Allow('frame_pcb_*', 'frame_ebay*') never matched an overlap: remove it or narrow it
-  warn Allow('frame_fuse_20a', 'frame_ebay') never matched an overlap: remove it or narrow it
-  warn Allow('frame_ebay*', 'frame_ebay*') never matched an overlap: remove it or narrow it
-  warn Allow('frame_ebay', 'frame_deck*') never matched an overlap: remove it or narrow it
-  warn Allow('drum_shaft', 'drum_coupler') never matched an overlap: remove it or narrow it
-  warn Allow('drum_shear_pin', 'drum_coupler*') never matched an overlap: remove it or narrow it
-  warn Allow('drum_magnet_cap', 'drum_shaft') never matched an overlap: remove it or narrow it
-  warn Allow('launch_sprag', 'launch_drive_gear') never matched an overlap: remove it or narrow it
-  warn Allow('launch_backstop', 'launch_big_gear') never matched an overlap: remove it or narrow it
-  warn Allow('launch_gear_clip', 'launch_gear_stub') never matched an overlap: remove it or narrow it
-  warn Allow('launch_spring_*_hook_a', 'launch_anchor_pin_*') never matched an overlap: remove it or narrow it
-  warn Allow('launch_anchor_pin_*', 'launch_rail_front') never matched an overlap: remove it or narrow it
-  warn Allow('launch_spring_*_hook_c', 'launch_yoke_peg_*') never matched an overlap: remove it or narrow it
-  warn Allow('launch_seat_clip', 'launch_seat_plunger') never matched an overlap: remove it or narrow it
+  CLEARANCE ok   winch_idler / winch_bracket: min gap 0.2 mm (need 0.2) 
+  CLEARANCE ok   winch_drum / winch_frame: min gap 0.5 mm (need 0.4) 
+  CLEARANCE ok   winch_shaft / winch_drum: min gap 0.297 mm (need 0.2) 
+  CLEARANCE ok   launch_carriage_yoke / winch_frame: min gap 1.1 mm (need 0.8) 
+  CLEARANCE ok   launch_carriage / winch_frame: min gap 0.7 mm (need 0.5) 
+  gear meshes checked: 3, failing: 0
   warn Allow('launch_line_p', 'launch_carriage') never matched an overlap: remove it or narrow it
   warn Allow('launch_line_p', 'launch_dart') never matched an overlap: remove it or narrow it
-  warn Allow('launch_muzzle_roller_axle', 'launch_muzzle_roller_brg') never matched an overlap: remove it or narrow it
-  warn Allow('launch_muzzle_roller_axle', 'launch_muzzle_washer_*') never matched an overlap: remove it or narrow it
-  warn Allow('launch_line_*', 'launch_muzzle_roller') never matched an overlap: remove it or narrow it
-  warn Allow('winch_gear', 'winch_shaft') never matched an overlap: remove it or narrow it
-  warn Allow('winch_dog_ring', 'winch_drum') never matched an overlap: remove it or narrow it
-  warn Allow('winch_line_pack', 'winch_drum') never matched an overlap: remove it or narrow it
-  warn Allow('winch_line_pack', 'winch_dog_ring') never matched an overlap: remove it or narrow it
-  warn Allow('winch_finger', 'winch_frame') never matched an overlap: remove it or narrow it
-  warn Allow('winch_idler_axle', 'winch_bracket') never matched an overlap: remove it or narrow it
-  warn Allow('winch_idler_axle', 'winch_idler') never matched an overlap: remove it or narrow it
-  warn Allow('winch_bushing', 'winch_frame') never matched an overlap: remove it or narrow it
-  warn Allow('winch_bushing', 'winch_shaft') never matched an overlap: remove it or narrow it
-  warn Allow('winch_shaft', 'winch_frame') never matched an overlap: remove it or narrow it
-  warn Allow('winch_shaft', 'winch_drum') never matched an overlap: remove it or narrow it
-  warn Allow('winch_frame', 'launch_rail_rear') never matched an overlap: remove it or narrow it
-  warn Allow('base_jetson', 'base_jetson_tray') never matched an overlap: remove it or narrow it
   warn joint launch_spring_seg_0 is geared to launch_carriage (ratio 0.9) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
   warn joint launch_spring_seg_1 is geared to launch_carriage (ratio 0.7) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
   warn joint launch_spring_seg_2 is geared to launch_carriage (ratio 0.5) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
@@ -99,35 +62,28 @@ parts 110, states 42482, 1155.4 s
   warn joint launch_line_a5 is geared to launch_carriage (ratio 0.625) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
   warn joint launch_line_a6 is geared to launch_carriage (ratio 0.75) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
   warn joint launch_line_a7 is geared to launch_carriage (ratio 0.875) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
-  warn frame_motor_leg: overhang 205.2 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn frame_cheek_r: overhang 1084.5 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn frame_motor_adapter: overhang 5459.1 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn frame_can_stay: overhang 906.5 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn frame_ebay: overhang 878.6 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn drum_coupler: overhang 1986.2 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn drum_shaft: overhang 783.8 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_rail_rear: overhang 4241.6 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_rail_mid: overhang 2472.6 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_rail_front: overhang 7933.3 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_carriage: overhang 6453.4 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_carriage_yoke: overhang 1679.8 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_big_gear: overhang 639.2 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_drive_gear: overhang 2457.2 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_sleeve: overhang 591.2 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn frame_ebay: overhang 2190.4 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn frame_deck_1: overhang 523.2 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn frame_deck_2: overhang 456.0 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn motor_cover: overhang 180.3 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn motor_shaft: overhang 103.2 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn motor_shear_pins: 2 shells
+  warn motor_disc_screws: 4 shells
+  warn drum_coupler: overhang 1986.6 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_rail_rear: overhang 799.5 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_rail_front: overhang 882.7 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_carriage: overhang 2463.4 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_carriage_yoke: overhang 224.9 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_bumper_l: overhang 101.6 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_bumper_r: overhang 101.6 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_spring_l_hook_a: 2 shells
   warn launch_spring_l_hook_c: 2 shells
   warn launch_spring_r_hook_a: 2 shells
   warn launch_spring_r_hook_c: 2 shells
-  warn launch_spring_bridge: overhang 408.9 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_spring_m_hook_a: 2 shells
   warn launch_spring_m_hook_c: 2 shells
-  warn launch_stop_frame_l: overhang 541.0 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_stop_frame_r: overhang 541.0 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_dart: 17 shells
-  warn winch_idler_axle: overhang 114.9 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn winch_frame: overhang 833.9 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn winch_bracket: overhang 1267.6 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_end_block: overhang 137.1 mm2 steeper than 45 deg: needs supports or a better print_tf
-  allowed contacts: 79
+  warn launch_dart: 35 shells
+  warn winch_frame: overhang 1066.7 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn winch_bracket: overhang 116.5 mm2 steeper than 45 deg: needs supports or a better print_tf
+  allowed contacts: 80
 CLEAN
-EXIT 0

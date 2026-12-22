@@ -55,7 +55,7 @@ nothing.
 ## What you need
 
 - Luggage scale, 0 to 50 kg (reads in kg: N = kg x 9.8). A phone to film the scale and the dart.
-- The same Dyneema line the rover uses, a 2 m piece, tied round the printed post inside the tail as on the run sheet (steps 4.12, 4.13).
+- The same Dyneema line the rover uses, a 2 m piece, tied round the printed post inside the tail as on the run sheet (steps 4.18, 4.19).
 - The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 150 N on PPA-CF). On a PLA frame stop test 2 at 4 kg.
 - A tent peg or a stake to tie the far end of a guide line to, a tape measure, gloves.
 - The dart charged, the pods and leg fitted, WiFi on (the web page shows its pitch, the "b" key on Serial too).

@@ -27,7 +27,7 @@ def test_missing_include_gives_placeholder():
 
 def test_dart_printlist_lists_plates():
     out = mg.printlist_dart()
-    assert "plate_A_" in out and "plate_D_" in out and ".3mf" in out
+    assert "5_dart_real_frame_and_leg" in out and "3_dart_soft_parts_TPU" in out and ".3mf" in out
 
 
 def test_full_build_has_every_section_and_no_em_dash():

@@ -64,7 +64,7 @@ def threader(theta, tool="printed"):
 def to_mf(m):
     return mf.Manifold(mf.Mesh(vert_properties=np.asarray(m.vertices, np.float32), tri_verts=np.asarray(m.faces, np.uint32)))
 
-NEAR = [p["name"] for p in J["parts"] if p["name"] in ("frame", "tail_plate", "deck", "deck2", "bno085", "jst_loop", "jst_charge", "capacitor", "cover_top", "cover_belly", "inserts", "screws")]
+NEAR = [p["name"] for p in J["parts"] if p["name"] in ("frame", "tail_plate", "deck", "deck2", "bno085", "jst_loop", "jst_plug", "jst_charge", "capacitor", "cover_top", "cover_belly", "inserts", "screws")]
 MESH = {}
 for n in NEAR:
     d = np.load(os.path.join(OUT, n + ".npz")); MESH[n] = trimesh.Trimesh(d["v"] if "v" in d else d["vertices"], d["f"] if "f" in d else d["faces"], process=False)

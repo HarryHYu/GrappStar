@@ -4,8 +4,8 @@ This is the first dart print. It is one plate of small test pieces. You push the
 
 | File | Material | Settings | Time, weight |
 |---|---|---|---|
-| plate_0_PLA_fit_coupon.3mf | PLA | 0.2 mm layers, 100 % infill, tree supports, build plate only | about 3 h 35 min, 70 g |
-| plate_0b_TPU_fit_coupon_rings.3mf | TPU (the rubbery one) | 0.2 mm layers, 100 % infill, no supports, slow | about 15 min, 4 g |
+| 1_dart_fit_test_PLA.3mf | PLA | 0.2 mm layers, 100 % infill, tree supports, build plate only | about 3 h 35 min, 69 g |
+| 1_dart_fit_test_soft_pieces_TPU.3mf | TPU (the rubbery one) | 0.2 mm layers, 100 % infill, no supports, slow | about 15 min, 4 g |
 
 **How to read it.** Almost every test has three sizes. The size is the number of little notches cut in the edge: one is tight, two is what the dart uses now, three is loose. Write down 1, 2 or 3 for each letter. If none is good, write what is wrong (too tight at 3, too loose at 1). Do not file or sand anything: too tight is a result too.
 
@@ -44,11 +44,11 @@ Take one of the two right-angle motors (the shaft comes out of both sides of the
 1. **J.** Push the shaft of a right-angle motor into the three small holes (turn the flat side of the shaft to the flat side of the hole). **Good:** goes on by hand, no turning play, comes off by hand.
 2. **K.** Pull the two wires of a drill motor through the three upright slots, one wire above the other. **Good:** they come through with a firm pull and stay where they are when you wave them about.
 
-## H: things that must hold by themselves
+## H and M: things that must hold by themselves
 
 ![](../../out37/review/fit/H.jpg "110 mm")
 
-The shaft of a right-angle motor, the capacitor (the small round can with two legs) and the white two-pin socket. **Good:** pushes in by hand and does not fall out when you shake it. Three answers, one for each.
+**H.** The shaft of a right-angle motor, and the capacitor (the small round can with two legs). **Good:** pushes in by hand and does not fall out when you shake it. Two answers. **M.** The white two-pin socket, its pins first, until 1 mm of it still stands out. **Good:** goes in by hand and does not wobble. It may slide out again: in the dart the tail cover holds it.
 
 ## F, G and I: with the TPU pieces and a paperclip
 
@@ -70,7 +70,8 @@ The shaft of a right-angle motor, the capacitor (the small round can with two le
 | E  strip / hook |  |  |
 | F  nose rings |  |  |
 | G  paperclip (1 or 2) |  |  |
-| H  shaft / capacitor / socket |  |  |
+| H  shaft / capacitor |  |  |
+| M  white socket |  |  |
 | I  soft plugs |  |  |
 | J  thin shaft |  |  |
 | K  wires |  |  |

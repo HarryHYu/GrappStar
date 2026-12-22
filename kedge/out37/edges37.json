@@ -4,9 +4,9 @@
  "rule": "Every printed part's mesh edges whose two faces turn more than ANGLE (judged over 0.3 mm: the area-weighted normals of the faces",
  "parts": {
   "frame": {
-   "exposed_mm": 99.5,
-   "knife_mm": 1.7,
-   "joint_line_mm": 411.6,
+   "exposed_mm": 95.2,
+   "knife_mm": 1.8,
+   "joint_line_mm": 389.0,
    "bed_mm": 14.2,
    "clusters": [
     {
@@ -172,15 +172,6 @@
      "max_turn_deg": 115.0
     },
     {
-     "mm": 1.7,
-     "at": [
-      25.0,
-      11.6,
-      15.2
-     ],
-     "max_turn_deg": 135.0
-    },
-    {
      "mm": 1.6,
      "at": [
       19.8,
@@ -197,24 +188,6 @@
       3.8
      ],
      "max_turn_deg": 90.0
-    },
-    {
-     "mm": 1.5,
-     "at": [
-      25.1,
-      -11.5,
-      15.4
-     ],
-     "max_turn_deg": 135.0
-    },
-    {
-     "mm": 1.5,
-     "at": [
-      30.2,
-      25.9,
-      11.0
-     ],
-     "max_turn_deg": 111.0
     },
     {
      "mm": 1.5,
@@ -237,15 +210,6 @@
     {
      "mm": 1.4,
      "at": [
-      30.2,
-      -25.9,
-      11.1
-     ],
-     "max_turn_deg": 111.0
-    },
-    {
-     "mm": 1.4,
-     "at": [
       63.4,
       13.1,
       -2.9
@@ -264,11 +228,29 @@
     {
      "mm": 1.3,
      "at": [
+      30.2,
+      26.0,
+      11.0
+     ],
+     "max_turn_deg": 111.0
+    },
+    {
+     "mm": 1.3,
+     "at": [
       41.9,
       22.1,
       3.2
      ],
      "max_turn_deg": 127.0
+    },
+    {
+     "mm": 1.2,
+     "at": [
+      30.2,
+      -26.0,
+      11.0
+     ],
+     "max_turn_deg": 111.0
     },
     {
      "mm": 1.1,
@@ -278,6 +260,24 @@
       16.0
      ],
      "max_turn_deg": 92.0
+    },
+    {
+     "mm": 1.1,
+     "at": [
+      24.9,
+      13.2,
+      16.0
+     ],
+     "max_turn_deg": 92.0
+    },
+    {
+     "mm": 1.1,
+     "at": [
+      42.2,
+      -22.1,
+      3.3
+     ],
+     "max_turn_deg": 127.0
     }
    ],
    "knife_clusters": [
@@ -311,20 +311,20 @@
     {
      "mm": 0.2,
      "at": [
-      25.5,
+      25.4,
       -11.6,
       16.2
      ],
-     "max_turn_deg": 120.0
+     "max_turn_deg": 135.0
     },
     {
      "mm": 0.2,
      "at": [
-      25.5,
+      25.4,
       11.6,
       16.2
      ],
-     "max_turn_deg": 120.0
+     "max_turn_deg": 135.0
     },
     {
      "mm": 0.2,
@@ -383,10 +383,10 @@
    ]
   },
   "tail_plate": {
-   "exposed_mm": 48.6,
+   "exposed_mm": 45.5,
    "knife_mm": 0.0,
-   "joint_line_mm": 135.2,
-   "bed_mm": 181.2,
+   "joint_line_mm": 18.9,
+   "bed_mm": 213.4,
    "clusters": [
     {
      "mm": 5.2,
@@ -479,15 +479,6 @@
      "max_turn_deg": 62.0
     },
     {
-     "mm": 1.4,
-     "at": [
-      160.0,
-      0.5,
-      -9.4
-     ],
-     "max_turn_deg": 92.0
-    },
-    {
      "mm": 1.1,
      "at": [
       159.8,
@@ -526,15 +517,6 @@
     {
      "mm": 0.6,
      "at": [
-      156.4,
-      7.3,
-      -18.8
-     ],
-     "max_turn_deg": 82.0
-    },
-    {
-     "mm": 0.6,
-     "at": [
       159.9,
       16.6,
       0.3
@@ -542,49 +524,22 @@
      "max_turn_deg": 88.0
     },
     {
-     "mm": 0.5,
+     "mm": 0.3,
      "at": [
-      156.4,
-      -7.3,
-      -18.8
+      157.5,
+      -7.1,
+      -17.8
      ],
-     "max_turn_deg": 82.0
+     "max_turn_deg": 76.0
     },
     {
-     "mm": 0.1,
+     "mm": 0.3,
      "at": [
-      156.6,
-      -20.4,
-      -0.6
+      157.5,
+      7.1,
+      -17.8
      ],
-     "max_turn_deg": 92.0
-    },
-    {
-     "mm": 0.1,
-     "at": [
-      156.5,
-      -7.5,
-      -18.9
-     ],
-     "max_turn_deg": 69.0
-    },
-    {
-     "mm": 0.1,
-     "at": [
-      156.4,
-      -1.4,
-      -20.1
-     ],
-     "max_turn_deg": 73.0
-    },
-    {
-     "mm": 0.1,
-     "at": [
-      156.5,
-      7.5,
-      -18.9
-     ],
-     "max_turn_deg": 69.0
+     "max_turn_deg": 76.0
     },
     {
      "mm": 0.1,
@@ -594,60 +549,6 @@
       8.5
      ],
      "max_turn_deg": 96.0
-    },
-    {
-     "mm": 0.1,
-     "at": [
-      160.0,
-      -7.6,
-      -8.2
-     ],
-     "max_turn_deg": 90.0
-    },
-    {
-     "mm": 0.1,
-     "at": [
-      160.0,
-      -6.8,
-      -7.3
-     ],
-     "max_turn_deg": 90.0
-    },
-    {
-     "mm": 0.1,
-     "at": [
-      160.0,
-      -1.8,
-      -7.3
-     ],
-     "max_turn_deg": 90.0
-    },
-    {
-     "mm": 0.1,
-     "at": [
-      160.0,
-      7.0,
-      -9.9
-     ],
-     "max_turn_deg": 90.0
-    },
-    {
-     "mm": 0.1,
-     "at": [
-      160.0,
-      7.6,
-      -10.7
-     ],
-     "max_turn_deg": 90.0
-    },
-    {
-     "mm": 0.0,
-     "at": [
-      160.0,
-      -7.4,
-      -7.7
-     ],
-     "max_turn_deg": 90.0
     }
    ],
    "knife_clusters": []
@@ -977,19 +878,75 @@
    ]
   },
   "cap_L": {
-   "exposed_mm": 0.0,
+   "exposed_mm": 2.1,
    "knife_mm": 0.0,
-   "joint_line_mm": 0.0,
+   "joint_line_mm": 6.1,
    "bed_mm": 0.0,
-   "clusters": [],
+   "clusters": [
+    {
+     "mm": 1.6,
+     "at": [
+      31.3,
+      27.0,
+      11.7
+     ],
+     "max_turn_deg": 95.0
+    },
+    {
+     "mm": 0.3,
+     "at": [
+      31.0,
+      27.5,
+      11.7
+     ],
+     "max_turn_deg": 94.0
+    },
+    {
+     "mm": 0.2,
+     "at": [
+      36.6,
+      26.8,
+      16.8
+     ],
+     "max_turn_deg": 92.0
+    }
+   ],
    "knife_clusters": []
   },
   "cap_R": {
-   "exposed_mm": 0.0,
+   "exposed_mm": 1.4,
    "knife_mm": 0.0,
-   "joint_line_mm": 0.0,
+   "joint_line_mm": 6.0,
    "bed_mm": 0.0,
-   "clusters": [],
+   "clusters": [
+    {
+     "mm": 1.1,
+     "at": [
+      31.1,
+      -27.0,
+      11.5
+     ],
+     "max_turn_deg": 92.0
+    },
+    {
+     "mm": 0.3,
+     "at": [
+      31.0,
+      -27.5,
+      11.7
+     ],
+     "max_turn_deg": 94.0
+    },
+    {
+     "mm": 0.0,
+     "at": [
+      36.7,
+      -27.4,
+      17.3
+     ],
+     "max_turn_deg": 92.0
+    }
+   ],
    "knife_clusters": []
   },
   "leg_carrier": {
@@ -1920,7 +1877,7 @@
    "exposed_mm": 0.0,
    "knife_mm": 0.0,
    "joint_line_mm": 0.0,
-   "bed_mm": 13.1,
+   "bed_mm": 8.6,
    "clusters": [],
    "knife_clusters": []
   },
@@ -1928,7 +1885,7 @@
    "exposed_mm": 0.0,
    "knife_mm": 0.0,
    "joint_line_mm": 0.0,
-   "bed_mm": 13.1,
+   "bed_mm": 8.6,
    "clusters": [],
    "knife_clusters": []
   }

@@ -38,7 +38,7 @@ With fewer springs: about 4.4 m with two and 2.0 m with one.
 
 0. Get the files onto the Mac (Terminal; if macOS asks to install the command line developer tools for `git`, say Install and run the command again):
    `cd ~ && GIT_LFS_SKIP_SMUDGE=1 git clone -b dart-v1 https://github.com/HarryHYu/GrappStar.git` (skips the 145 MB photo PDF). `git pull` updates it.
-1. The two fit tests (dart plate 0, base stage 1) and the measuring card (base stage 0). Send the answers and the photos.
+1. The two fit tests (the dart's and the base's stage 1) and the measuring card (base stage 0). Send the answers and the photos.
 2. Flash both boards on USB, no battery (section 8).
 3. Dart: print, wire and build it by its run sheet (sections 6 and 7), then its bench test (section 11).
 4. Base stages 2 and 3 on the table: the motor with its test arm, then the winch turned by hand (section 5).

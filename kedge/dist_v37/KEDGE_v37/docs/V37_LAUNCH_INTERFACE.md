@@ -35,7 +35,7 @@ every feature in that area is flush or recessed:
 | line WINDOW 11.0 wide x 3.2 tall, a horizontal stadium (round 4: the line goes in at one mouth of the frame's U tunnel and out at the other), edges rounded r 0.4 outside / r 1.0 inside, 1.0 wider for the cover's inner 2.4 (threader room, not on the face); its farthest point from the axis is r 6.81 at the face (with the round), inside the pusher's Ø14 hole | y -5.5 to 5.5, z -4.6 to -1.4 | two Ø2.0 holes at y 0, z +0.2 and -5.0 |
 | two M3 x 8 heads in Ø6.2 counterbores, a cap head 0.1 under the face (round 3; 0.2 proud met base's seat-switch rod and the yoke in launcher_fit) | y +-14.85, z +3.4 (outside |y| 11; base's seat-switch rod tip at |y| 15, z +1 lands partly on the cover's face below the counterbore) | y +-3.0, z -14 |
 | deck 2's two tongue slots, through (round 3: deck 2's seat varies with the print) | y +-8.55 to +-11.15, z 7.7 to 9.3 | pockets |
-| JST plug openings (recessed headers, plugs about 3 below the face), open at the bottom into the r 6 roll | 2-pin y 1.6 to 7.0, z up to -9.6; 3-pin y -7.0 to -1.6, z up to -7.1 | beside the tie, higher |
+| JST plug opening (round 8: ONE opening for both plugs, no web), open at the bottom into the r 6 roll; the plug's back 0.2 inside the face (x 159.8), its wire loop up to 6 behind the face at y 3.7 to 5.2, z -15.5 to -11.5 | y -7.05 to 7.05; z up to -9.4 on the left (2-pin), -6.9 on the right (3-pin) | beside the tie, higher |
 
 ## 3. Tether exit (MOVED: the line is tied to the frame now)
 

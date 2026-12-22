@@ -117,9 +117,9 @@ bl = [
  ("p", "Every building step as a picture. Orange and yellow is what goes in now, the red arrow is the way it goes. **Left and right:** put the dart on its belly with the nose pointing at you. Its left is on your left. "
        "The step numbers are the same as in section 4 of the run sheet; look there for the small print."),
  ("t", [["Test build in PLA", "The real build"],
-        ["Plates T, U and D. No wires, no electronics. It shows whether everything slides together and swings.", "Plates A to E, after the test build is good. All steps, with the wiring."],
+        ["The files 3_dart_test_body, 3_dart_test_moving_parts and 3_dart_soft_parts. No wires, no electronics. It shows whether everything slides together and swings.", "The files 4, 5 and 6 (real parts), with the drills and the soft parts you already have. After the test build is good. All steps, with the wiring."],
         ["Do the steps marked test, twice: first without the two right-angle motors, so the drills and the leg swing by hand, then with all four motors (no wires).", "Do every step. 8, 10, 11 and 12 have no picture: they are soldering and switching on."]], [87, 87]),
- ("p", f"Test plates: T takes {hm(T['time_h'])}, U {hm(U['time_h'])}, D (the rubbery one) {hm(Dp['time_h'])}. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools from the fit test plate. No glue."),
+ ("p", f"Printing: the test body takes {hm(T['time_h'])}, the moving parts {hm(U['time_h'])}, the soft parts {hm(Dp['time_h'])}. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools from the fit test plate. No glue."),
  ("p", "**Before you start:** all supports out of the frame (also under the two long lips inside, scrape them smooth: the trays slide there), the brim of both covers cut flush, the groove round each drill arm's tube clean."),
  ("h", "0  Brass inserts first (test and real)"),
  ("p", "Melt five inserts into the frame: one on each side where the caps go, two at the tail beside the opening, one from below in the front block. Soldering iron at 220 C for PLA, 290 to 300 C for the black PPA-CF. Slowly, until level. "

@@ -114,8 +114,8 @@ them: find it, or the switch does nothing (no harm, just always on).
 
 ## Power-on check
 
-This is run sheet step 4.12: both decks in the frame, all joints made, **lid, covers and tail cover still off**, nothing on the motor
-shafts, the two drill motors on the table. (The two decks alone were powered once before that, on the bench supply:
+This is run sheet step 4.11: both decks in the frame, all joints made, **lid, covers and tail cover still off**, nothing on the motor
+shafts, the two drill motors not connected yet (they come with step 4.15). (The two decks alone were powered once before that, on the bench supply:
 `docs/build/ELECTRONICS_BUILD.md` section 4.8, part A.)
 
 1. **Battery unplugged.** Look over the joints. Nothing touches the motor shafts.

@@ -3,10 +3,11 @@ says): hours, grams, the slicer's own warnings -> PACK/slices.json. Fails on sup
 import sys, os, json, glob, re, subprocess, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "base"))
 from tools import stage_kit as K
+from platenames37 import FILES, path
 PK = sys.argv[1]; o = {}; bad = []
 SUP = {"0", "A", "B", "C", "E", "T", "U"}; BRIM = {"A": 8, "C": 8, "T": 8, "E": 5, "U": 5}
-for f in sorted(glob.glob(f"{PK}/plate_*.3mf")):
-    n = os.path.basename(f)[6:-4]; t = n.split("_")[0]
+for n in sorted(FILES):
+    f = path(PK, n); t = n.split("_")[0]
     mat = "PPA-CF" if "PPA" in n else "TPU" if "TPU" in n else "PLA"           # (PETG at the PLA speeds)
     cfg = dict(K.SLICE_CFG, **K.MATERIAL[mat]); cfg["fill_density"] = "100%"; cfg["fill_pattern"] = "rectilinear"
     if t in SUP: cfg.update(support_material=1, support_material_auto=1, support_material_buildplate_only=1, support_material_style="organic", support_material_threshold=40)

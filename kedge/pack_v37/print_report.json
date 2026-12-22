@@ -17,18 +17,18 @@
  "parts": {
   "frame": {
    "material": "PPA-CF",
-   "grams": 49.3,
-   "volume_cm3": 41.07,
+   "grams": 49.1,
+   "volume_cm3": 40.88,
    "size_mm": [
     141.0,
     52.6,
     41.6
    ],
-   "est_hours": 3.49,
+   "est_hours": 3.48,
    "bed_contact_mm2": 390.0,
-   "overhang_mm2": 3490.0,
+   "overhang_mm2": 3500.0,
    "plate_reachable_mm2": 2051.0,
-   "inside_bridges_mm2": 1408.0,
+   "inside_bridges_mm2": 1418.0,
    "inside_unsupported_mm2": 31.0,
    "inside_unsupported_at": [
     [
@@ -42,21 +42,21 @@
      8.6
     ]
    ],
-   "supports": "tree supports, BUILD PLATE ONLY, under 2051 mm2; inside: 1408 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside",
+   "supports": "tree supports, BUILD PLATE ONLY, under 2051 mm2; inside: 1418 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside",
    "orient": "belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces",
    "brim_mm": 8
   },
   "tail_plate": {
    "material": "PPA-CF",
-   "grams": 4.4,
-   "volume_cm3": 3.69,
+   "grams": 4.2,
+   "volume_cm3": 3.53,
    "size_mm": [
-    40.0,
+    38.2,
     42.0,
     4.0
    ],
-   "est_hours": 0.31,
-   "bed_contact_mm2": 937.0,
+   "est_hours": 0.3,
+   "bed_contact_mm2": 920.0,
    "overhang_mm2": 18.0,
    "plate_reachable_mm2": 18.0,
    "inside_bridges_mm2": 0.0,
@@ -149,7 +149,7 @@
   "cap_L": {
    "material": "PPA-CF",
    "grams": 0.8,
-   "volume_cm3": 0.67,
+   "volume_cm3": 0.64,
    "size_mm": [
     24.5,
     13.2,
@@ -157,19 +157,19 @@
    ],
    "est_hours": 0.08,
    "bed_contact_mm2": 176.0,
-   "overhang_mm2": 15.0,
+   "overhang_mm2": 16.0,
    "plate_reachable_mm2": 15.0,
-   "inside_bridges_mm2": 0.0,
+   "inside_bridges_mm2": 1.0,
    "inside_unsupported_mm2": 0.0,
    "inside_unsupported_at": [],
-   "supports": "none",
+   "supports": "none; inside: 1 mm2 of short bridges and ledges the printer spans",
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
    "brim_mm": 0
   },
   "cap_R": {
    "material": "PPA-CF",
    "grams": 0.8,
-   "volume_cm3": 0.67,
+   "volume_cm3": 0.64,
    "size_mm": [
     24.5,
     13.2,
@@ -177,12 +177,12 @@
    ],
    "est_hours": 0.08,
    "bed_contact_mm2": 176.0,
-   "overhang_mm2": 15.0,
+   "overhang_mm2": 16.0,
    "plate_reachable_mm2": 15.0,
-   "inside_bridges_mm2": 0.0,
+   "inside_bridges_mm2": 1.0,
    "inside_unsupported_mm2": 0.0,
    "inside_unsupported_at": [],
-   "supports": "none",
+   "supports": "none; inside: 1 mm2 of short bridges and ledges the printer spans",
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
    "brim_mm": 0
   },
@@ -269,7 +269,7 @@
   "deck2": {
    "material": "PPA-CF",
    "grams": 2.9,
-   "volume_cm3": 2.44,
+   "volume_cm3": 2.42,
    "size_mm": [
     99.1,
     21.7,
@@ -491,16 +491,16 @@
   "coupler_L": {
    "material": "PPA-CF",
    "grams": 1.5,
-   "volume_cm3": 1.28,
+   "volume_cm3": 1.26,
    "size_mm": [
     9.0,
     22.2,
     8.4
    ],
    "est_hours": 0.15,
-   "bed_contact_mm2": 83.0,
-   "overhang_mm2": 36.0,
-   "plate_reachable_mm2": 16.0,
+   "bed_contact_mm2": 73.0,
+   "overhang_mm2": 43.0,
+   "plate_reachable_mm2": 23.0,
    "inside_bridges_mm2": 21.0,
    "inside_unsupported_mm2": 0.0,
    "inside_unsupported_at": [],
@@ -511,16 +511,16 @@
   "coupler_R": {
    "material": "PPA-CF",
    "grams": 1.5,
-   "volume_cm3": 1.28,
+   "volume_cm3": 1.26,
    "size_mm": [
     9.0,
     22.2,
     8.4
    ],
    "est_hours": 0.15,
-   "bed_contact_mm2": 83.0,
-   "overhang_mm2": 36.0,
-   "plate_reachable_mm2": 16.0,
+   "bed_contact_mm2": 73.0,
+   "overhang_mm2": 43.0,
+   "plate_reachable_mm2": 23.0,
    "inside_bridges_mm2": 21.0,
    "inside_unsupported_mm2": 0.0,
    "inside_unsupported_at": [],
@@ -536,7 +536,7 @@
     "frame",
     "righting_leg"
    ],
-   "grams": 54.2,
+   "grams": 54.0,
    "est_hours": 3.9,
    "infill": "100 %"
   },
@@ -556,7 +556,7 @@
     "leg_coupler_L",
     "leg_coupler_R"
    ],
-   "grams": 26.8,
+   "grams": 26.6,
    "est_hours": 2.4,
    "infill": "100 %"
   },
@@ -613,6 +613,7 @@
     "coupon_bar_H_press",
     "coupon_bar_I_plug_bores",
     "coupon_bar_J_snug",
+    "coupon_bar_M_socket",
     "coupon_hook",
     "coupon_insert_wrench",
     "coupon_line_threader_1",
@@ -629,8 +630,8 @@
     "coupon_tray_rack_2",
     "coupon_wall_K_lead_grip"
    ],
-   "grams": 66.7,
-   "est_hours": 2.02,
+   "grams": 66.0,
+   "est_hours": 2.0,
    "infill": "100 %",
    "note": "print this FIRST: the fit coupon"
   },
@@ -648,11 +649,21 @@
    "est_hours": 0.56,
    "infill": "100 %",
    "note": "print this FIRST: the fit coupon"
+  },
+  "0c_PLA_socket_test": {
+   "material": "PLA",
+   "parts": [
+    "coupon_bar_M_socket"
+   ],
+   "grams": 1.2,
+   "est_hours": 0.18,
+   "infill": "100 %",
+   "note": "row M alone: only if plate 0 was printed before 23 Dec 2026"
   }
  },
  "totals": {
-  "grams": 120.7,
+  "grams": 120.3,
   "est_hours": 10.7,
-  "coupon_grams": 70.3
+  "coupon_grams": 70.8
  }
 }

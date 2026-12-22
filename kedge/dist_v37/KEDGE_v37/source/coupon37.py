@@ -21,7 +21,8 @@ Rows:
   G  wire   the lock wire: two bushing stubs LYING DOWN (as the arm prints) with the groove, radial play 0.10 / 0.15 a side (v37 round 3
             default 0.15), two hub rings (standing, as the auger prints) with the one-mouth hole and its tail slot
   H  press  0.00 / 0.05 / 0.10 under nominal: the deploy coupler's D socket (horizontal, on the real N20's stub), the capacitor's cup
-            (Ø8, on the real capacitor) and a JST-XH 2-pin header pocket (on the real header): it must hold by itself, go on by hand
+            (Ø8, on the real capacitor): it must hold by itself, go on by hand
+  M jst     0.10 / 0.20 / 0.30 over the size: the white 2-pin socket's pocket (5.75 x 7.4, 6.0 deep, its pins out through the window; round 8)
   I  grip   three TPU leg plugs (+ 0.10 / 0.15 / 0.20 over the frame's Ø6.35 D bore) and the PLA bore block (horizontal): it must stay
             in when shaken and come out with an M3 screw threaded in and pulled
   J  snug   the leg coupler's stub socket (round 4, review N2): three horizontal D holes (flat down, as the coupler prints) Ø3.1 with the
@@ -184,17 +185,29 @@ for k, play in enumerate([0.10, 0.15]):
         ring = ring - bx(-9.6, -8.6, -0.3 + 1.4 * j, 0.3 + 1.4 * j, 4.5, 6.01)
     parts["coupon_G_ring_%d" % (k + 1)] = ring
 # --- row H: PRESS (0.00 / 0.05 / 0.10 under nominal): the deploy coupler's Ø3 D socket on the N20 stub (horizontal, as the coupler prints
-# on its D flat: the crown unsupported), the capacitor's Ø8 cup (vertical, as the frame), a JST-XH 2-pin pocket (5.0 x 7.4, along x)
+# on its D flat: the crown unsupported), the capacitor's Ø8 cup (vertical, as the frame)
 cuts = []; x = 5.0; WH = 10.0
 for k, pr in enumerate([0.0, 0.05, 0.10]):
     cuts += [dy_(3.0 - pr, 7.0, WH - 7.0 + 0.01, x=x, z=3.0, flat=1.03 - pr / 2)] + notches(x, 0.6, k + 1, 9.0)
     cuts += [cylz(8.0 - pr, 5.0, 9.0 - 5.0 + 0.01, x=x + 10.0, y=5.0)]
-    cuts += [bx(x + 18.0 - 2.5 + pr / 2, x + 18.0 + 2.5 - pr / 2, WH - 5.75, WH + 0.01, 9.0 - 7.4 + pr / 2 - 0.6, 9.0 - 0.6 - pr / 2)]
-    x += 25.5
+    x += 17.5
 barH = bx(0, x - 2.0, 0, WH, 0, 9.0)
 for c in cuts:
     barH = barH - c
 parts["coupon_bar_H_press"] = barH
+# --- row M (round 8): the JST-XH 2-pin header's pocket as the frame has it (lying: 5.75 across, 7.4 up, 6.0 deep, 1.0 of the header stands out),
+# +0.10 / 0.20 / 0.30 on the size, the pin window behind it. A piece of its own, so it can be printed alone
+cuts = []; x = 1.5
+for k, g in enumerate([0.10, 0.20, 0.30]):
+    xc = x + 5.75 / 2; zc = 1.3 + 3.7
+    cuts += [bx(xc - 2.875 - g / 2, xc + 2.875 + g / 2, 1.6, 7.7, zc - 3.7 - g / 2, zc + 3.7 + g / 2), bx(xc - 2.075, xc + 2.075, -1, 1.7, zc - 2.9, zc + 2.9)]
+    cuts += [loft([Plane(origin=(xc, 7.2, zc), x_dir=(1, 0, 0), z_dir=(0, 1, 0)) * Rectangle(5.75 + g, 7.4 + g), Plane(origin=(xc, 7.7, zc), x_dir=(1, 0, 0), z_dir=(0, 1, 0)) * Rectangle(6.75 + g, 8.4 + g)])]
+    cuts += notches(xc, 7.6, k + 1, 10.0)
+    x += 5.75 + 2.6
+barM = bx(0, x - 1.1, 0, 7.6, 0, 10.0)
+for c in cuts:
+    barM = barM - c
+parts["coupon_bar_M_socket"] = barM
 # --- row I: the TPU leg plugs (+0.10 / 0.15 / 0.20 over the bore) and the PLA block with three of the frame's Ø6.35 D bores (horizontal)
 DB, FZ = 6.35, 2.33                                     # the bore and its flat (above the axis), as the frame's
 cuts = []; x = 5.5

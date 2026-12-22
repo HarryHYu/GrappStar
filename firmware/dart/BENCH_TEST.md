@@ -154,8 +154,8 @@ couplers sit as they should, **without breaking them. Do not hang more on a pod 
 Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ kg, both together ok / slipped.**
 
 - It holds: good.
-- It slips with less: stop here and send a photo of both couplers. They are the parts `coupler_L` and `coupler_R` on
-  plate B, 0.1 g each to print again.
+- It slips with less: stop here and send a photo of both couplers. They are the two round shafts (`coupler_L` and
+  `coupler_R`) in `4_dart_real_small_parts_PPA-CF`, 1.5 g each to print again.
 - Afterwards hold `!` until the pods stop by themselves.
 
 **What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they

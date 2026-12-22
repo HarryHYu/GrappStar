@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-23 08:46 Sydney time from commit `f885063`.
+Built 2026-12-23 10:34 Sydney time from commit `5492156`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -17,8 +17,8 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 ## Start here
 
-State of 22 December 2026. The dart is finished and ready for its test prints. The base is split into six small stages (0 to 5), each with its own
-files and its own sheet with pictures. Nothing has to be bought.
+State of 23 December 2026. The dart is finished and ready for its test prints. The base is split into six small stages (0 to 5), each with its own
+files and its own sheet with pictures. Nothing has to be bought. What every dart file looks like: `KEDGE_v37_what_is_in_each_file.pdf`.
 
 ### 1. Print these now, in this order
 
@@ -26,15 +26,24 @@ Everything at 0.2 mm layers and 100 % infill. While one prints, do something fro
 
 | | File | Material | Time | What it is for |
 |---|---|---|---|---|
-| 1 | `plate_0_PLA_fit_coupon.3mf` (dart) | PLA, tree supports, build plate only | 3 h 35 | the dart's fit test: which gaps your printer needs, and whether the motors fit |
-| 2 | `measuring_card.3mf` (base, stage 0) | PLA, light colour | 1 h | you lay the open wiper motor in it and take photos, that measures it |
-| 3 | `plate_E_PLA_augers.3mf` (dart) | PLA, tree supports, 5 mm brim | 1 h 20 | the two drills, for the garden test: does the tip bite? |
+| 1 | `1_dart_fit_test_PLA.3mf` | PLA, tree supports, build plate only | 3 h 35 | the dart's fit test: which gaps your printer needs, and whether the motors fit |
+| 2 | `measuring_card.3mf` (launcher base, stage 0) | PLA, light colour | 1 h | you lay the open wiper motor in it and take photos, that measures it |
+| 3 | `2_dart_drills_PLA.3mf` | PLA, tree supports, 5 mm brim | 1 h 20 | the two drills, for the garden test: does the tip bite? |
 | 4 | `1a_fit_test_PLA.3mf` (base, stage 1) | PLA | 4 h 15 | the base's fit test |
-| 5 | `plate_0b_TPU_fit_coupon_rings.3mf` (dart) | TPU | 20 min | the soft half of the dart's fit test |
+| 5 | `1_dart_fit_test_soft_pieces_TPU.3mf` | TPU | 20 min | the soft half of the dart's fit test |
 | 6 | `2a_shaft_and_arm.3mf`, `2b_motor_plate.3mf` (base, stage 2) | PLA | 4 h 10, 5 h | the motor test. **Only after the base's fit test (row 4) is good:** they use its gaps. They do not wait for the photos |
 
-Then the dart itself in PLA: `plate_T` (6 h 40), `plate_U` (2 h 30), and `plate_D` in TPU (40 min). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
+Then the dart itself in PLA: `3_dart_test_body_PLA` (6 h 40), `3_dart_test_moving_parts_PLA` (2 h 30), and `3_dart_soft_parts_TPU` (40 min). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
 fit test, print them straight away.** If not, send your answers first: the files are then made again to fit your printer.
+
+**Printed the dart's fit test before 23 December?** Then print `1_dart_fit_test_socket_piece_only_PLA.3mf` too (one tiny block, a few minutes): the holes for the white plug sockets were too small in the first version. Drills printed before that day are fine too: mark the left one (the thread that goes the unusual way) with a pen, the new ones carry one dimple for left and two for right.
+
+**Settings for the two big dart files.** The test body: tree supports, *on build plate only*, and an 8 mm brim on the frame and on both covers. The moving parts: tree supports, on build plate only, and a
+5 mm brim on the drills and on the leg. (In Bambu Studio: click the part, Others, Brim type "Outer brim only".)
+
+**Taking the supports off.** Pull sideways, in small pieces, never lever against a thin wall. The frame has supports inside too: along the whole long bay under the two long lips, in the front
+well and in the motor's pocket. Scrape the undersides of the two lips smooth with a small flat screwdriver, until a tray slides under them by hand. On the drill arms clean the underside of the
+tube and the groove round it (the paperclip runs there). Trim the brim of both covers flush with a sharp knife.
 
 ### 2. Do these, in this order
 
@@ -42,7 +51,7 @@ fit test, print them straight away.** If not, send your answers first: the files
 2. **Wiper motor photos**, sheet `0_measuring_card.pdf`. Two parts of the motor drive (2c, 2d) wait for them.
 3. **Springs**, safety glasses on: count them. Measure one from hook to hook, then hang 1, 2 and 3 kg of water bottles on it and measure each time.
 4. **Garden test**: one drill motor with its printed drill in your hand, as in `kedge/DART_PULLTEST.md` test 1a (the nut and the insert that hold the drill
-   on: run sheet step 4.19, with tools 1 to 3 from the fit test plate).
+   on: run sheet step 4.14, with tools 1 to 3 from the fit test plate).
 5. **Base fit test**, sheet `1_fit_test.pdf`.
 6. **Count your M3 x 8 screws.** The base needs 40 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. Inserts: 23 for the base (16 if you pull 7 out
    of the PLA test parts again), 7 for the dart, 6 for its fit test: that fits your 40. **Hold one insert to a ruler:** how wide, how long?
@@ -63,6 +72,7 @@ fit test, print them straight away.** If not, send your answers first: the files
 - **The dart you printed in PLA could not have held its two right-angle motors.** They were drawn turned by a quarter turn, with the shaft 2 mm off. I found
   it by measuring your photos again, and the makers' drawings of this motor say the same. The new frame is built round their true shape, and letter L of the fit test proves it before the long print.
 - The drills are held on by a bent paperclip, the rope runs round a printed post in the frame, the nose clicks on, there is no glue. Five screws in the whole dart.
+- The launcher's giant gear wheel is gone. Three small gears, held on both sides, carry the turn from the motor to the winch. If you kept older launcher files, throw them away.
 - The order of building the dart is new: you switch it on and test the motors while everything is still open. The lid, the covers and the tail go on after that.
 - The drills cannot be pushed into the ground by the dart itself, it is too light. A gentle pull on the rope (200 to 300 g) makes the tips dig in, so the
   base winds in slowly while the dart drills.
@@ -82,7 +92,7 @@ I guessed these because nobody has measured them. If one is wrong, only the part
 | The drill tip bites in your soil at 150 g | worked out by hand | only the two drills | garden test |
 | Size of the dart's small battery board | 40.8 x 8 x 2.1 mm, from the shop's page | its pocket in the frame | hold a ruler to it |
 | Size of the brass inserts | 4 mm wide, 5 mm long | all insert holes (one number each) | hold one to a ruler |
-| Where the thread stops on the drill motors | within 2.5 mm of the box | the nut's place | run sheet step 4.19 |
+| Where the thread stops on the drill motors | within 2.5 mm of the box | the nut's place | run sheet step 4.14 |
 | Plus and minus on the small 5 V board | drawn the usual way | nothing to print: follow the labels on the board | read them |
 | Free place on the rover | 24 x 28 cm, flat | the base's bottom plate | tape measure |
 
@@ -130,7 +140,7 @@ A mission: `cock` draws the springs in 24 small steps and winds in the slack aft
 turns upright and drills itself in while the base winds very gently; `tow` winds the rope up to the set pull (40 N, never over 50); the dart unscrews;
 `retrieve` winds it home, tail first into the launcher.
 
-Range with three springs, worked out from the design (rail at 34 degrees, on the rover): about 6.0 m with 0.5 N of brake on the free drum, leaving the rail at about 8.2 m/s; about 5.2 m with 1 N. Your own springs, motor and drum will change these numbers a little.
+Range with three springs, worked out from the design (rail at 34 degrees, on the rover): about 5.9 m with 0.5 N of brake on the free drum, leaving the rail at about 8.2 m/s; about 5.2 m with 1 N. Your own springs, motor and drum will change these numbers a little.
 
 With fewer springs: about 4.4 m with two and 2.0 m with one.
 
@@ -140,7 +150,7 @@ With fewer springs: about 4.4 m with two and 2.0 m with one.
 
 0. Get the files onto the Mac (Terminal; if macOS asks to install the command line developer tools for `git`, say Install and run the command again):
    `cd ~ && GIT_LFS_SKIP_SMUDGE=1 git clone -b dart-v1 https://github.com/HarryHYu/GrappStar.git` (skips the 145 MB photo PDF). `git pull` updates it.
-1. The two fit tests (dart plate 0, base stage 1) and the measuring card (base stage 0). Send the answers and the photos.
+1. The two fit tests (the dart's and the base's stage 1) and the measuring card (base stage 0). Send the answers and the photos.
 2. Flash both boards on USB, no battery (section 8).
 3. Dart: print, wire and build it by its run sheet (sections 6 and 7), then its bench test (section 11).
 4. Base stages 2 and 3 on the table: the motor with its test arm, then the winch turned by hand (section 5).
@@ -295,10 +305,12 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 | launch_winch_key_l | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | launch_winch_key_r | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | motor_plate | motor | PLA | 1 | 224.3 | 224.3 | Motor plate with its deck foot, ribs and the main gear's d26 stub, one print on its back face, no support |
-| winch_bracket | winch | PLA | 1 | 165.6 | 165.6 | Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
+| winch_bracket | winch | PLA | 1 | 259.4 | 259.4 | Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
 | winch_frame | winch | PLA | 1 | 129.6 | 129.6 | Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), stands on a table on its floor; prints standing on its bolting face, no support |
-| winch_idler | winch | PLA | 1 | 158.0 | 158.0 | Big winch gear, 76 teeth, between the main gear and the winch gear |
-| winch_idler_cap | winch | PLA | 1 | 0.9 | 0.9 | Loose ring in front of the big winch gear; a bit of filament through the post keeps both on |
+| winch_idler_1 | winch | PLA | 1 | 43.6 | 43.6 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
+| winch_idler_2 | winch | PLA | 1 | 43.6 | 43.6 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
+| winch_idler_3 | winch | PLA | 1 | 43.6 | 43.6 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
+| winch_idler_bar | winch | PLA | 1 | 25.6 | 25.6 | Bar over the ends of the three posts: holds them together and keeps the three gears on; two bits of filament keep it there |
 | winch_sw_index | winch | PLA | 1 | 4.7 | 4.7 | Contact lever felt by the main gear's six bumps: tells the computer how far the shaft has turned; the same print as the two on the launcher |
 | drum_shaft | drum | PPA-CF | 1 | 43.5 | 43.5 | Main shaft: a six sided bar (22 across) with a short round end that sits inside the launch sleeve; prints standing on its thick end with a brim |
 | launch_big_gear | launch | PPA-CF | 1 | 155.7 | 155.7 | Big gear m2.5: 27 of 40 teeth for the rack and a full ring of 40 for the small gear; the one-way bearing sits in its back |
@@ -317,10 +329,10 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 | motor_puck | motor | PPA-CF | 1 | 13.1 | 13.1 | Floating joint: loose between disc and shaft, takes up to 1.5 mm of offset |
 | motor_shaft | motor | PPA-CF | 1 | 30.8 | 30.8 | Shaft d20 with its flange; prints on the flange |
 | winch_bushing | winch | PPA-CF | 1 | 7.6 | 7.6 | Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out |
-| winch_collar | winch | PPA-CF | 1 | 28.7 | 28.7 | Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it |
+| winch_collar | winch | PPA-CF | 1 | 29.2 | 29.2 | Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it |
 | winch_drum | winch | PPA-CF | 1 | 40.8 | 40.8 | Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support |
-| winch_gear | winch | PPA-CF | 1 | 19.5 | 19.5 | Winch gear, 16 teeth, on the shaft's six sided end; a bit of filament through its collar holds it |
-| winch_shaft | winch | PPA-CF | 1 | 70.5 | 70.5 | Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support |
+| winch_gear | winch | PPA-CF | 1 | 30.0 | 30.0 | Winch gear, 20 teeth, on the shaft's six sided end; a bit of filament through its collar holds it |
+| winch_shaft | winch | PPA-CF | 1 | 69.9 | 69.9 | Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support |
 | launch_bumper_l | launch | TPU | 1 | 23.5 | 23.5 | Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear |
 | launch_bumper_r | launch | TPU | 1 | 23.5 | 23.5 | Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear |
 | winch_finger_collar | winch | TPU | 1 | 2.6 | 2.6 | Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: holds the collar back a little so that it screws along the shaft |
@@ -330,8 +342,8 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 
 | material | parts | mass g | filament m (1.75 mm) |
 |---|---|---|---|
-| PLA | 22 | 2838 | 951.5 |
-| PPA-CF | 21 | 849 | 282.3 |
+| PLA | 24 | 2929 | 982.1 |
+| PPA-CF | 21 | 859 | 285.8 |
 | TPU | 4 | 52 | 17.9 |
 
 #### Screws, inserts and the other things
@@ -395,28 +407,29 @@ The order of the first prints is in "Start here" at the front of this guide.
 
 ## Dart prints
 
-Dart plates (in `kedge/pack_v37/`). Order: 0 and 0b (fit coupons), T, U and D (PLA fit test), then A to E:
+The dart's print files (in `kedge/pack_v37/`; `KEDGE_v37_what_is_in_each_file.pdf` shows each one). The number is the order: 1 fit test, 2 drills, 3 test build in PLA, 4 to 6 the real dart:
 
-- `kedge/pack_v37/plate_0_PLA_fit_coupon.3mf`
-- `kedge/pack_v37/plate_0b_TPU_fit_coupon_rings.3mf`
-- `kedge/pack_v37/plate_A_PPA-CF_frame_leg.3mf`
-- `kedge/pack_v37/plate_B_PPA-CF_parts.3mf`
-- `kedge/pack_v37/plate_C_PETG_case.3mf`
-- `kedge/pack_v37/plate_D_TPU_nose_clamps_plugs.3mf`
-- `kedge/pack_v37/plate_E_PLA_augers.3mf`
-- `kedge/pack_v37/plate_T_PLA_fit_test.3mf`
-- `kedge/pack_v37/plate_U_PLA_fit_test.3mf`
+- `kedge/pack_v37/1_dart_fit_test_PLA.3mf`
+- `kedge/pack_v37/1_dart_fit_test_socket_piece_only_PLA.3mf`
+- `kedge/pack_v37/1_dart_fit_test_soft_pieces_TPU.3mf`
+- `kedge/pack_v37/2_dart_drills_PLA.3mf`
+- `kedge/pack_v37/3_dart_soft_parts_TPU.3mf`
+- `kedge/pack_v37/3_dart_test_body_PLA.3mf`
+- `kedge/pack_v37/3_dart_test_moving_parts_PLA.3mf`
+- `kedge/pack_v37/4_dart_real_small_parts_PPA-CF.3mf`
+- `kedge/pack_v37/5_dart_real_frame_and_leg_PPA-CF.3mf`
+- `kedge/pack_v37/6_dart_real_covers_PETG.3mf`
 
 | Dart part | Material | Size on bed mm | Grams | Supports |
 |---|---|---|---|---|
-| frame | PPA-CF | 141 x 53 x 42 | 49.3 | tree supports, BUILD PLATE ONLY, under 2051 mm2; inside: 1408 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside |
-| tail_plate | PPA-CF | 40 x 42 x 4 | 4.4 | none |
+| frame | PPA-CF | 141 x 53 x 42 | 49.1 | tree supports, BUILD PLATE ONLY, under 2051 mm2; inside: 1418 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside |
+| tail_plate | PPA-CF | 38 x 42 x 4 | 4.2 | none |
 | cover_top | PETG | 8 x 26 x 94 | 6.8 | none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick |
 | hatch | PETG | 25 x 22 x 2 | 0.6 | tree supports, BUILD PLATE ONLY, under 80 mm2 |
 | cover_belly | PETG | 8 x 26 x 136 | 8.2 | none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick |
 | nose | TPU | 36 x 41 x 20 | 6.5 | none; inside: 2 mm2 of short bridges and ledges the printer spans |
-| cap_L | PPA-CF | 24 x 13 x 5 | 0.8 | none |
-| cap_R | PPA-CF | 24 x 13 x 5 | 0.8 | none |
+| cap_L | PPA-CF | 24 x 13 x 5 | 0.8 | none; inside: 1 mm2 of short bridges and ledges the printer spans |
+| cap_R | PPA-CF | 24 x 13 x 5 | 0.8 | none; inside: 1 mm2 of short bridges and ledges the printer spans |
 | leg_carrier | PPA-CF | 19 x 15 x 26 | 2.7 | none |
 | deck | PPA-CF | 101 x 22 x 1 | 3.0 | none |
 | cell_pad_1 | TPU | 20 x 5 x 3 | 0.2 | none |
@@ -453,9 +466,9 @@ Each stage has its own folder in `base/stages` with its 3MF files and its sheet.
 | 2 motor | `2d_cover_and_disc.3mf` | PLA | 3 h 10 | 118 g | after the photos of the motor |
 | 2 motor | `2e_final_set.3mf` | PPA-CF | 6 h 55 | 180 g | when the PLA set of stage 2 fits |
 | 3 winch by hand | `3a_frame_and_crank.3mf` | PLA | 6 h | 201 g |  |
-| 3 winch by hand | `3b_winch_try.3mf` | PLA, brim 5 mm | 4 h 10 | 149 g | for the first tests of stage 3 |
+| 3 winch by hand | `3b_winch_try.3mf` | PLA, brim 5 mm | 4 h 10 | 148 g | for the first tests of stage 3 |
 | 3 winch by hand | `3c_soft_fingers.3mf` | TPU | 30 min | 5 g |  |
-| 3 winch by hand | `3d_winch_final.3mf` | PPA-CF, brim 5 mm | 6 h 20 | 163 g | when the PLA set of stage 3 works |
+| 3 winch by hand | `3d_winch_final.3mf` | PPA-CF, brim 5 mm | 6 h 40 | 173 g | when the PLA set of stage 3 works |
 | 4 launcher | `4a_deck_big.3mf` | PLA | 10 h 05 | 558 g |  |
 | 4 launcher | `4b_rails.3mf` | PLA, brim 5 mm | 18 h 05 | 557 g |  |
 | 4 launcher | `4c_deck_small_and_tools.3mf` | PLA | 10 h 50 | 498 g |  |
@@ -464,13 +477,13 @@ Each stage has its own folder in `base/stages` with its 3MF files and its sheet.
 | 4 launcher | `4f_moving_try.3mf` | PLA, brim 5 mm | 15 h 45 | 459 g | for the tests up to one spring |
 | 4 launcher | `4g_bumpers.3mf` | TPU | 3 h 50 | 49 g |  |
 | 4 launcher | `4h_moving_final.3mf` | PPA-CF, brim 5 mm | 19 h 15 | 444 g | before the second spring |
-| 5 all together | `5a_gear_stand.3mf` | PLA | 4 h 15 | 168 g |  |
-| 5 all together | `5b_big_winch_gear.3mf` | PLA | 5 h 25 | 177 g |  |
+| 5 all together | `5a_gear_stand.3mf` | PLA | 5 h 45 | 261 g |  |
+| 5 all together | `5b_three_gears.3mf` | PLA | 5 h | 174 g |  |
 | 5 all together | `5c_main_gear_lid.3mf` | PLA | 7 h 15 | 291 g |  |
 | 5 all together | `5d_box.3mf` | PLA | 5 h 30 | 173 g |  |
 | 5 all together | `5e_main_shaft.3mf` | PPA-CF, brim 5 mm | 1 h 35 | 42 g |  |
 
-All stages together: PLA 4.3 kg in 113 h, PPA-CF 875 g in 36 h, TPU 54 g in 4 h.
+All stages together: PLA 4.3 kg in 114 h, PPA-CF 885 g in 36 h, TPU 54 g in 4 h.
 
 To save plastic: the deck, the rails and the side plates of stage 4 may be printed with 30 % infill and more walls. That saves 0.7 kg and 11 hours. The table with the settings is on page 2 of the sheet of stage 4. Everything else stays at 100 %.
 
@@ -732,9 +745,9 @@ The winch pulls the line in and also has to let it go in an instant when the dar
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
 | 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 6 h, 201 g |
-| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 10 min, 149 g |
+| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 10 min, 148 g |
 | 3c_soft_fingers.3mf | TPU | A = the soft rubbing fingers (x2) | 0.2 mm, 100 % infill, no support | 30 min, 5 g |
-| 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 20 min, 163 g |
+| 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 40 min, 173 g |
 
 Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final parts. When everything works, print 3d (the same parts in PPA-CF, dry the filament first) and do tests 1 and 2 once more with them: these are the ones that stay in the machine.
 
@@ -966,26 +979,26 @@ Everything comes together. The motor now does what your hand did in stages 3 and
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 5a_gear_stand.3mf | PLA | A = the gear stand | 0.2 mm, 100 % infill, no support | 4 h 15 min, 168 g |
-| 5b_big_winch_gear.3mf | PLA | A = the small bar for the computer board; B = the contact levers (print them in green if you can) (x3); C = the big winch gear; D = the thin loose ring | 0.2 mm, 100 % infill, no support | 5 h 25 min, 177 g |
+| 5a_gear_stand.3mf | PLA | A = the gear stand | 0.2 mm, 100 % infill, no support | 5 h 45 min, 261 g |
+| 5b_three_gears.3mf | PLA | A = the small bar for the computer board; B = the contact levers (print them in green if you can) (x3); C = the three equal gears (x3); D = the long bar with three holes | 0.2 mm, 100 % infill, no support | 5 h, 174 g |
 | 5c_main_gear_lid.3mf | PLA | A = the main gear (two rings of teeth); B = the lid of the electronics box | 0.2 mm, 100 % infill, no support | 7 h 15 min, 291 g |
 | 5d_box.3mf | PLA | A = the electronics box | 0.2 mm, 100 % infill, no support | 5 h 30 min, 173 g |
 | 5e_main_shaft.3mf | PPA-CF | A = the main shaft (six sided) | 0.2 mm, 100 % infill, no support, brim 5 mm | 1 h 35 min, 42 g |
 
-| ![](../../base/stages/5_all_together/img/5a_gear_stand.jpg "33 mm") | ![](../../base/stages/5_all_together/img/5b_big_winch_gear.jpg "33 mm") | ![](../../base/stages/5_all_together/img/5c_main_gear_lid.jpg "33 mm") | ![](../../base/stages/5_all_together/img/5d_box.jpg "33 mm") | ![](../../base/stages/5_all_together/img/5e_main_shaft.jpg "33 mm") |
+| ![](../../base/stages/5_all_together/img/5a_gear_stand.jpg "33 mm") | ![](../../base/stages/5_all_together/img/5b_three_gears.jpg "33 mm") | ![](../../base/stages/5_all_together/img/5c_main_gear_lid.jpg "33 mm") | ![](../../base/stages/5_all_together/img/5d_box.jpg "33 mm") | ![](../../base/stages/5_all_together/img/5e_main_shaft.jpg "33 mm") |
 |---|---|---|---|---|
-| 5a_gear_stand | 5b_big_winch_gear | 5c_main_gear_lid | 5d_box | 5e_main_shaft |
+| 5a_gear_stand | 5b_three_gears | 5c_main_gear_lid | 5d_box | 5e_main_shaft |
 
 All of this stays at 100 % infill: the gear stand, the gears and the shaft carry the motor's full force, and the box, the lid and the levers have such thin walls that less infill would save only 26 g.
 
-### Gear stand and big winch gear
+### Gear stand and its three gears
 
 ![Seen from the right rear, the motor unit not in yet.](../../base/stages/5_all_together/img/stand.jpg "128 mm")
 
 1. 4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four 4 mm holes on the right half; the others are 3.4).
 2. Gear stand (1) into its place between the low ridges on the deck, 2 screws.
 3. Winch gear from stage 3 onto the six sided end of the winch's shaft, a bit of filament with two heads through the small hole in both (as in stage 4: 40 mm long, cut off 5 mm outside, both ends melted to a thick head).
-4. A little vaseline on the round post. Big winch gear (2) onto the post, then the thin ring (3), then a bit of filament with two heads through the end of the post. The gear turns freely and its teeth stand between the teeth of the small one.
+4. A little vaseline on the three round posts. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts, right up to the step, and a bit of filament with two heads through the end of the first and the last post. Turn one gear by hand: all three turn, and the winch gear with them.
 
 ### The contact levers
 
@@ -1003,8 +1016,8 @@ All of this stays at 100 % infill: the gear stand, the gears and the shaft carry
 1. Motor with its cover against the back of the motor plate, 3 screws (as in stage 2).
 2. Small gear onto the shaft. The two bits of filament do NOT go in yet: the small gear must slip on the shaft for test 1.
 3. Vaseline on the thick round stub of the motor plate. Main gear (6) onto it, the big ring of teeth towards the plate. Main shaft (7) into its six sided hole, thin end out.
-4. Stand the unit on the deck on the right of the launcher and slide it to the left between the two ridges. The main shaft goes into the cup of the launch sleeve, the teeth go between each other. If it stops, turn the big winch gear a little. Never push hard. 2 screws through the foot.
-5. Third lever (5): put its two wires and screws A and B in first. Push it in from the front, below the arm of the gear stand, then up beside the main gear and onto its lug, screw C from the motor's side.
+4. Stand the unit on the deck on the right of the launcher and slide it to the left between the two ridges. The main shaft goes into the cup of the launch sleeve, the teeth go between each other. If it stops, turn the three gears a little. Never push hard. 2 screws through the foot.
+5. Third lever (5): put its two wires and screws A and B in first. Push it in from the front, low over the place of the Jetson, then up under the main gear and onto its lug, screw C from the motor's side. It stands slanted, its point against the main gear from below.
 
 ### Test 1: by hand, no battery, no springs
 
@@ -1096,18 +1109,18 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
 
 ## Order of work
 
-1. Print the two coupon plates (0 in PLA, 0b in TPU) and find your notch numbers (the fit test sheet, short form in run sheet section 0). The motor gauge
-   first: it says whether the two right-angle motors fit. Plate 0 also has the small tools, among them the two tray racks for soldering.
-2. PLA fit test (plates T and U, plate D in TPU): put the whole dart together once without electronics.
+1. Print the two fit test files (`1_dart_fit_test_PLA`, `1_dart_fit_test_soft_pieces_TPU`) and find your notch numbers (the fit test sheet, short form in run sheet section 0). The motor gauge
+   first: it says whether the two right-angle motors fit. The same print also has the small tools, among them the two tray racks for soldering.
+2. The test build in PLA (`3_dart_test_body_PLA`, `3_dart_test_moving_parts_PLA`, `3_dart_soft_parts_TPU`): put the whole dart together once without electronics.
 3. Flash the bare XIAO (section 8.2 of this guide), set the MP1584 to 5.04 V, prepare the motors (electronics guide, steps D1 to D5).
 4. The frame: brass inserts (run sheet section 3), then contacts, both right-angle motors, cells, sockets, capacitor (its steps 4.1 to 4.7, electronics
    guide step D6).
 5. Wire both decks on the bench, held apart by the tray racks: the lower deck's own ends first, then the upper deck (run sheet step 4.8, electronics guide
    steps D7 to D10). Power them once on the bench supply (D11).
-6. Both decks slide in from the tail together, the last joints and the drill leads are made (4.9 to 4.11).
-7. **First power in the dart and the motor direction test (4.12), then the flat sides of the motor stubs (4.13): lid, covers and tail cover are still off**, nothing is on
-   the motor shafts.
-8. Then close it: couplers, lid, covers, line, tail cover, pods, leg, nose (4.14 to 4.22).
+6. Both decks slide in from the tail together and the last joints are made (4.9, 4.10).
+7. **First power in the dart and the direction test of the two right-angle motors (4.11), then the flat sides of the motor stubs (4.12): lid, covers and tail cover are still
+   off**, nothing is on the motor shafts. Then the two round shafts and the drills, their wires pulled in and soldered from above (4.13 to 4.15).
+8. Then close it: lid, covers, line, tail cover, leg, nose (4.16 to 4.22).
 9. The rest of `BENCH_TEST.md` (below), then the pull test of the line and the drill bite test (run sheet section 9).
 
 Power loop plug OUT before any wire moves, before USB goes in, and whenever the dart is not being tested.
@@ -1233,8 +1246,8 @@ them: find it, or the switch does nothing (no harm, just always on).
 
 #### Power-on check
 
-This is run sheet step 4.12: both decks in the frame, all joints made, **lid, covers and tail cover still off**, nothing on the motor
-shafts, the two drill motors on the table. (The two decks alone were powered once before that, on the bench supply:
+This is run sheet step 4.11: both decks in the frame, all joints made, **lid, covers and tail cover still off**, nothing on the motor
+shafts, the two drill motors not connected yet (they come with step 4.15). (The two decks alone were powered once before that, on the bench supply:
 `docs/build/ELECTRONICS_BUILD.md` section 4.8, part A.)
 
 1. **Battery unplugged.** Look over the joints. Nothing touches the motor shafts.
@@ -1284,27 +1297,27 @@ changing a sign in the firmware.
 | 1 | Front spring (B-, cell 1 base) | BMS B- | black | 22 AWG | 35 | solder to the spring tab before the cells go in; out the front bulkhead's left window to the BMS's front end | sprg > win_fL > bms_f |
 | 2 | BM strip tab (between the cells) | BMS BM | white | 26 AWG | 40 | solder before the cells go in; the tab sits 0.4 under the cell tops | mid > mid_s > bms_r |
 | 3 | Rear plate (B+, cell 2 button) | BMS B+ | red | 22 AWG | 70 | out the rear bulkhead's left window, forward beside cell 2 | plate > win_rL > bms_r |
-| 4 | BMS B- | Charge socket pin 1 (JST-XH 3-pin, right, tail face) | black | 26 AWG | 145 | balance charge; behind the rear bulkhead to the right header | bms_r > win_rL > sockR |
-| 5 | BMS BM | Charge socket pin 2 (JST-XH 3-pin, right, tail face) | white | 26 AWG | 195 |  | bms_r > win_rL > sockR |
+| 4 | BMS B- | Charge socket pin 1 (JST-XH 3-pin, right, tail face) | black | 26 AWG | 140 | balance charge; behind the rear bulkhead to the right header | bms_r > win_rL > sockR |
+| 5 | BMS BM | Charge socket pin 2 (JST-XH 3-pin, right, tail face) | white | 26 AWG | 190 |  | bms_r > win_rL > sockR |
 | 6 | BMS B+ | Charge socket pin 3 (JST-XH 3-pin, right, tail face) | red | 26 AWG | 195 |  | bms_r > win_rL > sockR |
-| 7 | BMS P+ | Power loop socket pin 1 (JST-XH 2-pin, left, tail face) | red | 22 AWG | 80 | the shorting plug is the ON switch | bms_r > win_rL > sockL |
+| 7 | BMS P+ | Power loop socket pin 1 (JST-XH 2-pin, left, tail face) | red | 22 AWG | 75 | the shorting plug is the ON switch | bms_r > win_rL > sockL |
 | 8 | Power loop socket pin 2 | MP1584 IN+ | red | 22 AWG | 175 | round behind the rear bulkhead to the right, forward beside the cells, up over the front bulkhead | sockL > corR_r > corR_f > over_bh_R > mp |
 | 9 | MP1584 IN+ (same pad) | INA219 VIN+ | red | 26 AWG | 105 | the buck taps before the shunt; back along the MP1584's right edge, across between the two boards to the LEFT and down the long window (round 7: 26 AWG, all the motors together take under 2 A) | mp > win_dL > ina |
 | 10 | INA219 VIN- | DRV#1 VM (marked VIN) | red | 26 AWG | 55 | motor rail 6.0 to 8.4 V | ina > win_dL > drv1 |
 | 11 | DRV#1 VM (marked VIN) | DRV#2 VM (marked VIN) | red | 26 AWG | 50 | deck 2 neighbours | drv1 > drv2 |
 | 12 | BMS P- | MP1584 IN- | black | 22 AWG | 75 | main ground | bms_f > win_fL > over_bh_L > mp |
-| 13 | MP1584 OUT- | DRV#1 GND | black | 26 AWG | 70 | the MP1584's two minus pads are joined on the board (check: meter beeps IN- to OUT-) | mp > drv1 |
+| 13 | MP1584 OUT- | DRV#1 GND | black | 26 AWG | 65 | the MP1584's two minus pads are joined on the board (check: meter beeps IN- to OUT-) | mp > drv1 |
 | 14 | DRV#1 GND | DRV#2 GND | black | 26 AWG | 55 |  | drv1 > drv2 |
 | 15 | MP1584 OUT+ (5.04 V) | Schottky anode (diode stripe toward the XIAO) | orange | 24 AWG | 120 | set and check 5.04 V BEFORE connecting; 1N5817 or SS14 in heat shrink, at the XIAO end | mp > xiao_5v |
 | 16 | Schottky cathode (stripe) | XIAO 5V | orange | 24 AWG | 30 | keep it short: the diode sits on the XIAO's 5V pad | xiao_5v > xiao_5v |
 | 17 | MP1584 OUT- | XIAO GND | black | 24 AWG | 125 |  | mp > xiao_5v |
-| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 95 | down through deck 2's left window | mp > win_dL > vtx |
-| 19 | MP1584 OUT- | VTX GND | black | 26 AWG | 85 |  | mp > win_dL > vtx |
+| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 85 | down through deck 2's left window | mp > win_dL > vtx |
+| 19 | MP1584 OUT- | VTX GND | black | 26 AWG | 75 |  | mp > win_dL > vtx |
 | 20 | VTX 5V in (same pad) | Camera + (red) | orange | 28 AWG | 115 | optional for the MVP: fit the camera, do not wire it yet; forward through the front bulkhead's right window, beside the carrier, through the camera hole | vtx > win_fR > side_fb_R > cam |
 | 21 | VTX GND (same pad) | Camera - (black) | black | 28 AWG | 125 |  | vtx > win_fR > side_fb_R > cam |
 | 22 | Camera video (yellow) | VTX video in | yellow | 28 AWG | 135 |  | vtx > win_fR > side_fb_R > cam |
-| 23 | XIAO 3V3 | DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN) | red/white | 28 AWG | 115 | wakes the driver; meter check first (WIRING.md step B6) | xiao > drv1 |
-| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 55 |  | drv1 > drv2 |
+| 23 | XIAO 3V3 | DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN) | red/white | 28 AWG | 100 | wakes the driver; meter check first (WIRING.md step B6) | xiao > drv1 |
+| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 85 |  | drv1 > drv2 |
 | 25 | XIAO 3V3 | INA219 VCC | red/white | 28 AWG | 70 |  | xiao > d2r_R > ina |
 | 26 | INA219 VCC | BNO085 VIN | red/white | 28 AWG | 55 | deck 1 neighbours | ina > bno |
 | 27 | XIAO GND | INA219 GND | black | 28 AWG | 75 |  | xiao > d2r_R > ina |
@@ -1314,19 +1327,19 @@ changing a sign in the firmware.
 | 31 | XIAO D5 | INA219 SCL | green | 28 AWG | 80 | I2C SCL | xiao > d2r_L > ina |
 | 32 | INA219 SCL | BNO085 SCL | green | 28 AWG | 55 |  | ina > bno |
 | 33 | XIAO D0 | DRV#1 AIN1 | purple | 28 AWG | 100 | deploy (along deck 2's left edge) | xiao > drv1 |
-| 34 | XIAO D1 | DRV#1 AIN2 | grey | 28 AWG | 100 | deploy (along deck 2's left edge) | xiao > drv1 |
-| 35 | XIAO D2 | DRV#1 BIN1 | purple | 28 AWG | 105 | righting leg (along deck 2's left edge) | xiao > drv1 |
-| 36 | XIAO D3 | DRV#1 BIN2 | grey | 28 AWG | 115 | righting leg (along deck 2's left edge) | xiao > drv1 |
+| 34 | XIAO D1 | DRV#1 AIN2 | grey | 28 AWG | 95 | deploy (along deck 2's left edge) | xiao > drv1 |
+| 35 | XIAO D2 | DRV#1 BIN1 | purple | 28 AWG | 95 | righting leg (along deck 2's left edge) | xiao > drv1 |
+| 36 | XIAO D3 | DRV#1 BIN2 | grey | 28 AWG | 105 | righting leg (along deck 2's left edge) | xiao > drv1 |
 | 37 | XIAO D8 | DRV#2 AIN1 (only AIN1: NO bridge to BIN1) | purple | 28 AWG | 65 | drills | xiao > drv2 |
 | 38 | XIAO D9 | DRV#2 AIN2 (only AIN2: NO bridge to BIN2) | grey | 28 AWG | 65 | drills | xiao > drv2 |
 | 39 | DRV#1 AOUT1 | Deploy N20 + (red) | red | 28 AWG | 110 | v37: over the front bulkhead, down the right channel, across and down the lead passage behind the holder, forward under the cradle's front wall to the end-cap tabs (never across the belly hooks) | drv1 > edge_fR > over_bh_R > chan_R > pass_x > pass_dn > deploy_tabs |
 | 40 | DRV#1 AOUT2 | Deploy N20 - (black) | black | 28 AWG | 125 |  | drv1 > edge_fR > over_bh_R > chan_R > pass_x > pass_dn > deploy_tabs |
 | 41 | DRV#1 BOUT1 | Leg N20 + (red) | red | 28 AWG | 180 | v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack). On deck 2: cross to the LEFT in front of the deck, back along the MP1584's left edge, across between the two boards to DRV#1 (six wires do not fit on the right) | drv1 > edge_fR > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs |
 | 42 | DRV#1 BOUT2 | Leg N20 - (black) | black | 28 AWG | 190 |  | drv1 > edge_fR > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs |
-| 43 | DRV#2 AOUT1 | Drill motor RIGHT + (red) | red | 26 AWG | 155 | deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire) | drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R |
-| 44 | DRV#2 AOUT2 | Drill motor RIGHT - (black) | black | 26 AWG | 160 |  | drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R |
-| 45 | DRV#2 AOUT1 (same pad as the RIGHT red) | Drill motor LEFT - (black)  SWAPPED | black | 26 AWG | 170 | reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35) | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
-| 46 | DRV#2 AOUT2 (same pad as the RIGHT black) | Drill motor LEFT + (red)  SWAPPED | red | 26 AWG | 175 |  | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
+| 43 | DRV#2 AOUT1 | Drill motor RIGHT + (red) | red | 28 AWG | 155 | deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire) | drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R |
+| 44 | DRV#2 AOUT2 | Drill motor RIGHT - (black) | black | 28 AWG | 160 |  | drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R |
+| 45 | DRV#2 AOUT1 (same pad as the RIGHT red) | Drill motor LEFT - (black)  SWAPPED | black | 28 AWG | 165 | reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35) | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
+| 46 | DRV#2 AOUT2 (same pad as the RIGHT black) | Drill motor LEFT + (red)  SWAPPED | red | 28 AWG | 175 |  | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
 | 47 | Capacitor + (long leg, 470 to 1000 uF) | XIAO 5V (the Schottky's cathode side) | orange | 28 AWG | 65 | solder it to the leg BEFORE the capacitor goes into its cup; out to the RIGHT past the rope block, hanging out of the tail; after the decks are in, up behind them to the XIAO. On the XIAO side of the Schottky: it holds the XIAO up through a cell-contact bounce | cap > tail_ch > tail_up > xiao_5v |
 | 48 | Capacitor - (striped leg) | XIAO GND | black | 28 AWG | 65 | as 47 | cap > tail_ch > tail_up > xiao_5v |
 
@@ -1351,8 +1364,9 @@ When to run each part:
 
 | Steps | When |
 |---|---|
-| **Open:** 0 to 2, the direction and the free current in 3, 4 and 5 (step 3.1, 4.1, 4.2 and 5.1), and 6 | run sheet step 4.12. Both decks are in the frame, the cells are in, all wires on. **Lid, covers and tail cover are still off**, nothing is on the motor shafts, the two drill motors lie on the table |
-| the flat sides of the motor stubs | run sheet step 4.13, straight after that, still open |
+| **Open:** 0 to 2, the direction and the free current in 3 and 5 (step 3.1 and 5.1), and 6 | run sheet step 4.11. Both decks are in the frame, the cells are in, both right-angle motors are connected. **Lid, covers and tail cover are still off**, nothing is on the motor shafts, the drill motors are not connected yet |
+| the flat sides of the motor stubs | run sheet step 4.12, straight after that, still open |
+| **Drills on, still open:** the direction and the free current in 4 (step 4.1 and 4.2) | run sheet step 4.15. The pods are on and their wires soldered; lid and covers still off |
 | **Closed:** the stalls and times in 3 to 5, the holding check 3b, then 7 to 10 | the whole dart is together, pods and leg on (run sheet step 4.22 done) |
 | 11, and 12 step 4 (camera picture) | after the Jetson, RC832 and capture card are set up (rover section) |
 
@@ -1399,7 +1413,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse).
 #### Step 0. Set up
 
 1. **Battery unplugged.** Wiring done and meter-checked (WIRING.md). Firmware flashed (README.md).
-2. Open dart: nothing touches the motor shafts, the two drill motors lie on the table, apart from each other. Closed dart: the leg and the
+2. Open dart: nothing touches the motor shafts. Closed dart: the leg and the
    pods free to swing, folded, nothing near the augers. Fingers clear.
 3. The u.FL antenna must be clicked onto the VTX before any power (a VTX without its antenna can burn out). Unplug USB.
    Then insert the power loop plug. Nothing moves, nothing gets warm in 30 s. If anything heats: pull the plug.
@@ -1491,8 +1505,8 @@ couplers sit as they should, **without breaking them. Do not hang more on a pod 
 Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ kg, both together ok / slipped.**
 
 - It holds: good.
-- It slips with less: stop here and send a photo of both couplers. They are the parts `coupler_L` and `coupler_R` on
-  plate B, 0.1 g each to print again.
+- It slips with less: stop here and send a photo of both couplers. They are the two round shafts (`coupler_L` and
+  `coupler_R`) in `4_dart_real_small_parts_PPA-CF`, about 1 g each to print again.
 - Afterwards hold `!` until the pods stop by themselves.
 
 **What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they
@@ -1501,9 +1515,8 @@ anchor like that: the worn side of the coupler only matters for folding.
 
 #### Step 4. Drills (DRV#2 A, both motors)
 
-1. **Open dart:** the two drill motors lie on the table, held down with a bit of tape, a dot of marker on each shaft. Hold
-   `drills in` (`3`) for 2 s. Look from each motor's back end along its shaft: the LEFT one turns anticlockwise, the RIGHT one clockwise. Wrong: WIRING.md "Drill direction check".
-   Look again on the closed dart (pods down first, the tips off the table): the screws turn the same way as their motors.
+1. **Drills on, lid still off,** the pods folded, hands clear. Hold `drills in` (`3`) for 2 s and watch the threads: on BOTH drills the ridges must seem to crawl
+   from the sharp tip toward the motor. (Seen from the motor end the LEFT one turns anticlockwise, the RIGHT one clockwise.) Wrong: WIRING.md "Drill direction check".
 2. **Drill pair free = ____ mA** (expect 60 to 70). Closed dart, pods down: press a printed stick or a
    pencil end lightly against one auger flight (never a cloth or fingers: cloth winds in and pulls fingers with it):
    current rises.
@@ -3149,8 +3162,8 @@ goes tight with a jerk, and the numbers come out wrong.
 4. Now the pull that counts. `stop`, free the drum, pull the line 30 cm loose again (hold it: it lets go with a jerk), set `line_m` again, then
    `{"id":7,"cmd":"tow","max_n":25}`. At `LIMIT` write down its `tension_n` and what the scale shows. The gearbox holds the line, so there is time.
 5. Step 4 three times, always from a loose line. Each time work out: scale in kg x 9.81 / `tension_n`. Take the middle one of the three.
-6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 17.0 x 0.89 = 15.1. `stop`, then
-   `{"id":8,"cmd":"set","key":"k_n_per_a","val":15.1}`.
+6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 18.9 x 0.89 = 16.8. `stop`, then
+   `{"id":8,"cmd":"set","key":"k_n_per_a","val":16.8}`.
 7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
 8. `stop`, free the drum, untie the scale, `set require_seated true`.
 
@@ -3372,7 +3385,7 @@ within 2 m beside the launcher, an adult with you. Nothing is ever shot without 
 | A2 | Base: do the parts fit | `base/stages/1_fit_test` | the table is filled in |
 | A3 | Base: how strong is the motor | `base/stages/2_motor` | it holds 3 kg on the test arm |
 | A4 | Base: the winch by hand | `base/stages/3_winch_by_hand` | the drum couples in and out ten times without a miss |
-| A5 | Dart: built and wired, all motors turn the right way | run sheet (first power at its step 4.12, before the lid and the covers go on), then `firmware/dart/BENCH_TEST.md` steps 0 to 7 | every step passed |
+| A5 | Dart: built and wired, all motors turn the right way | run sheet (first power at its step 4.11, before the lid and the covers go on), then `firmware/dart/BENCH_TEST.md` steps 0 to 7 | every step passed |
 | A6 | Base: the launcher by hand, one spring, then two or three, dummy dart | `base/stages/4_launcher` | five shots each in the range of the table, nothing cracked |
 | A7 | Base: with motor and electronics, dummy dart | `base/stages/5_all_together`, `firmware/base/BENCH_TEST.md` | all six tests passed |
 | A8 | Base: how hard it pulls | `firmware/base/CALIBRATION.md` section 4 | scale and screen agree within 3 N |
@@ -3445,31 +3458,31 @@ motor numbers are in there and the physics has run again, they change too.
 
 Range, motor and strength note of the base (physics, base/physics/d51.py), state D55
 
-Dart KEDGE v37, 254.8 g. Moving parts of the launcher 146 g, drum 41 g (all from the CAD).
+Dart KEDGE v37, 254.7 g. Moving parts of the launcher 147 g, drum 41 g (all from the CAD).
 
 | Springs | energy (J) | speed (m/s) | range (m) | flight (s) | highest point (m) | same speed by hand formula |
 |---|---|---|---|---|---|---|
-| 3 | 18.09 | 8.16 | 5.95 | 0.97 | 1.46 | 8.06 |
-| 2 | 12.06 | 6.83 | 4.37 | 0.85 | 1.17 | 6.83 |
-| 1 | 6.03 | 4.24 | 1.99 | 0.61 | 0.74 | 4.21 |
+| 3 | 18.09 | 8.15 | 5.94 | 0.97 | 1.46 | 8.05 |
+| 2 | 12.06 | 6.82 | 4.36 | 0.84 | 1.16 | 6.82 |
+| 1 | 6.03 | 4.24 | 1.99 | 0.61 | 0.74 | 4.2 |
 
 Rail at 34 deg, level ground, measured from under the main shaft. The finger on the drum pushes with 0.5 N, which is 0.42 N of drag on the line. More or less push (three springs, 34 deg):
-0.25 N: 6.38 m, 2.16 m of loose line after landing; 0.5 N: 5.95 m, 1.00 m of loose line after landing; 1 N: 5.19 m, 0.35 m of loose line after landing; 1.5 N: 4.53 m, 0.14 m of loose line after landing.
+0.25 N: 6.37 m, 2.16 m of loose line after landing; 0.5 N: 5.94 m, 1.00 m of loose line after landing; 1 N: 5.18 m, 0.35 m of loose line after landing; 1.5 N: 4.52 m, 0.14 m of loose line after landing.
 
 Cocking 3 springs: 4.6 N m at the main shaft, 2.33 N m at the motor's white wheel (2.75 without grease): 39 percent of the guessed 6 N m, about 5.57 A (trip 8 A). The filament pins break at 10.16 N m at the main shaft (2.21 times).
-Stopping the carriage, 3 springs: 5.47 J into the two TPU bumpers: 27.5 mm and 442 N if the TPU is soft, 19.6 mm and 559 N if hard (40 mm is all there is).
+Stopping the carriage, 3 springs: 5.5 J into the two TPU bumpers: 27.5 mm and 443 N if the TPU is soft, 19.6 mm and 561 N if hard (40 mm is all there is).
 Cocking 2 springs: 3.07 N m at the main shaft, 1.55 N m at the motor's white wheel (1.83 without grease): 26 percent of the guessed 6 N m, about 4.21 A (trip 8 A). The filament pins break at 10.16 N m at the main shaft (3.32 times).
-Stopping the carriage, 2 springs: 3.81 J into the two TPU bumpers: 23.1 mm and 330 N if the TPU is soft, 16.3 mm and 466 N if hard (40 mm is all there is).
+Stopping the carriage, 2 springs: 3.82 J into the two TPU bumpers: 23.1 mm and 331 N if the TPU is soft, 16.4 mm and 467 N if hard (40 mm is all there is).
 The dart is pushed with up to 25.4 g (50.2 ms stroke). The line is taut at the shot and pulls the drum round with at most 7.7 N.
 
-Winch: line 6.4 to 9.3 cm/s at free speed. A 50 N tow needs 0.48 N m at the white wheel (2.33 A) with a full drum. The most the drive can pull before the pins break or the motor stops: 153 N (full drum) to 222 N (empty).
-Tension law for the firmware: T_dart = 17.0 x (29 / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).
+Winch: line 5.1 to 7.5 cm/s at free speed. A 50 N tow needs 0.67 N m at the white wheel (2.68 A) with a full drum. The most the drive can pull before the pins break or the motor stops: 170 N (full drum) to 246 N (empty).
+Tension law for the firmware: T_dart = 18.9 x (29 / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).
 A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside 2.0 m and under 50 N inside 3.6 m (two springs).
 
 Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15, gear teeth 15, once 40):
-- 50 N tow and half as much again: drum torque 2.18 N m (line 75 N, full drum). Dogs 1.76 MPa (factor 17.0), screw 0.97 MPa (30.9), shaft 2.9 MPa (10.3), 16 teeth gear 11.9 MPa (2.1), 30 teeth ring 9.3 MPa (1.6), post of the big gear 2.65 MPa (5.7).
-- the pins break: drum torque 5.42 N m (line 187 N, full drum). Dogs 4.38 MPa (factor 6.8), screw 2.43 MPa (12.3), shaft 7.23 MPa (4.1), 16 teeth gear 29.6 MPa (2.0), 30 teeth ring 23.3 MPa (1.7), post of the big gear 6.61 MPa (2.3).
-- Launch sleeve's hex cup when the pins break: 5.2 MPa. Winch frame: its two screws pull with 133 N each at the tow, 331 N when the pins break (an M3 insert holds about 600 N or more in PLA); its walls 4.4 MPa.
+- 50 N tow and half as much again: drum torque 2.18 N m (line 75 N, full drum). Dogs 1.76 MPa (factor 17.0), screw 1.01 MPa (29.7), shaft 2.75 MPa (10.9), 20 teeth gear 8.5 MPa (2.9), row of 26 teeth 7.8 MPa (1.9), 30 teeth ring 7.5 MPa (2.0), post of a gear of the row 2.12 MPa (7.1).
+- the pins break: drum torque 6.78 N m (line 234 N, full drum). Dogs 5.47 MPa (factor 5.5), screw 3.13 MPa (9.6), shaft 8.58 MPa (3.5), 20 teeth gear 26.5 MPa (2.3), row of 26 teeth 24.2 MPa (1.7), 30 teeth ring 23.3 MPa (1.7), post of a gear of the row 6.61 MPa (2.3).
+- Launch sleeve's hex cup when the pins break: 5.2 MPa. Winch frame: its two screws pull with 79 N each at the tow, 248 N when the pins break (an M3 insert holds about 600 N or more in PLA); its walls 4.4 MPa.
 
 
 # 13. Troubleshooting
@@ -3526,7 +3539,7 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | Warning `tail_up` after the anchor | the drills are not all the way in, so the tail still stands up | release, choose softer ground, anchor again; no pull on the line |
 | A motor turns the wrong way | Leads reversed | Loop plug out, swap that motor's two wires at its driver (section 6: "Drill direction check", and the table of keys in the dart bench tests); if just one drill is wrong, swap only that drill's two wires |
 | Current trip during anchoring | Stall on a stone, or the trip set too low | Measure the stall currents again (firmware/dart/BENCH_TEST.md) and set them in `kedge_logic.h` |
-| A pod hangs a little low although it is folded | its printed coupler slipped on the motor shaft in a hard landing | hold `!` until the pods stop; still low: print `coupler_L` / `coupler_R` again (plate B). It can still anchor like that |
+| A pod hangs a little low although it is folded | its printed coupler slipped on the motor shaft in a hard landing | hold `!` until the pods stop; still low: print `coupler_L` / `coupler_R` again (they are in `4_dart_real_small_parts_PPA-CF`). It can still anchor like that |
 | INA219 or BNO085 not found | I2C wiring | `z` key scans; SDA and SCL must not be swapped |
 
 # 14. Measure list

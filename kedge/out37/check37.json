@@ -43,7 +43,14 @@
   "cap_L": {},
   "drill_leg_L": {},
   "cap_R": {},
-  "drill_leg_R": {}
+  "drill_leg_R": {},
+  "jst_plug": {},
+  "jst_loop": {},
+  "jst_charge": {},
+  "leg_handle_L_cap": {},
+  "leg_handle_L_countersunk": {},
+  "leg_handle_R_cap": {},
+  "leg_handle_R_countersunk": {}
  },
  "zones": {
   "folded_bbox": [
@@ -130,5 +137,5 @@
  },
  "stops_ok": true,
  "step_deg": 1.0,
- "seconds": 1327.5
+ "seconds": 1168.5
 }

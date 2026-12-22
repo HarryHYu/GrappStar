@@ -68,7 +68,7 @@ OWN = {("deploy_shaft", "n20_deploy"), ("leg_shaft", "n20_leg"), ("inserts", "fr
        ("drill_leg_L_shaft", "drill_leg_L_auger"), ("drill_leg_R_shaft", "drill_leg_R_auger"),
        ("coupler_L", "deploy_shaft"), ("coupler_R", "deploy_shaft"), ("leg_coupler_L", "leg_shaft"), ("leg_coupler_R", "leg_shaft"),
        ("cell_pad_1", "cell_1"), ("cell_pad_2", "cell_2"), ("frame", "leg_plug_L"), ("frame", "leg_plug_R"), ("leg_carrier", "screws"),
-       ("frame", "jst_loop"), ("frame", "jst_charge"), ("frame", "capacitor"),
+       ("frame", "capacitor"), ("jst_plug", "jst_loop"),                  # round 8: the sockets sit free in their pockets now (checked); the plug's pins in the socket
        ("deck", "cell_pad_1"), ("deck", "cell_pad_2"),                   # round 3: deck 1 rides over the TPU clamps going in (0.3, reported under zones)
        ("drill_lead_L_span", "drill_leg_L_lead"), ("drill_lead_R_span", "drill_leg_R_lead"), ("drill_lead_L_span", "drill_lead_L"), ("drill_lead_R_span", "drill_lead_R"),
        }                                                                   # (the leads' parts meet end to end)
@@ -210,7 +210,10 @@ if A.slides:
         fam = family(pod); cpl = "coupler_L" if s_ > 0 else "coupler_R"
         SL.append((pod, fam, [n for n in fixed_all if n not in (cp, "screws")] + [cpl, "deploy_shaft"], (0, s_, 0), 22.0))
     # round 7 (new order): the deploy couplers go in before the lid, the covers and the tail cover, so those must pass them, on and off
-    SL = [(t[0], t[1], list(t[2]) + (["coupler_L", "coupler_R", "deploy_shaft"] if t[0] in ("hatch", "hatch_fwd", "cover_top", "cover_belly", "tail_plate", "cover_top_leg_at_90") else []), *t[3:]) for t in SL]
+    # round 8: the pods too (their leads are pulled in and soldered from above, before the lid); the ON plug is out until the end
+    SL = [(t[0], t[1], [n for n in t[2] if n != "jst_plug"] + (["coupler_L", "coupler_R", "deploy_shaft"] + dep_fams if t[0] in ("hatch", "hatch_fwd", "cover_top", "cover_belly", "tail_plate", "cover_top_leg_at_90") else []), *t[3:]) for t in SL]
+    SL.append(("jst_plug", ["jst_plug"], [n for n in fixed_all if n not in ("jst_plug", "tow_line")] + dep_fams, (1, 0, 0), 12.0))
+    SL += [(n, [n], ["frame", "capacitor", "deck", "cell_2", "tow_line"] + [m for m in ("jst_loop", "jst_charge") if m != n], (1, 0, 0), 15.0) for n in ("jst_loop", "jst_charge")]   # in from behind
     MF = {n: to_mf(*FOLD[n]) for n in PP}
     FOLD["righting_leg@90"] = world("righting_leg", leg=90.0); MF["righting_leg@90"] = to_mf(*FOLD["righting_leg@90"])
     for sl in SL:
@@ -229,6 +232,25 @@ if A.slides:
                     v = float((ma ^ MF[b]).volume())
                     if v > 0.05 and v > worst.get(f"{a} | {b}", (0,))[0]: worst[f"{a} | {b}"] = (round(v, 2), round(float(t), 1))
         rep["slides"][tag] = worst
+    # round 8 (second review): the M3 x 8 that is the leg couplers' handle, any head, 4 turns in: out 6.0 with its coupler, then up, the caps and pods on
+    if "righting_leg" in PP:
+        for s_, sd in ((1, "L"), (-1, "R")):
+            for head, hd, hh in (("cap", 5.5, 3.0), ("countersunk", 5.6, 1.7)):
+                under = P["LEG_CPL_Y1"] + 6.0 - (hh if head == "countersunk" else 0.0)
+                cy = [trimesh.creation.cylinder(radius=1.5, height=8.0, sections=48), trimesh.creation.cylinder(radius=hd / 2, height=hh, sections=48)]
+                cy[1].apply_translation([0, 0, 4.0 + hh / 2 - (hh if head == "countersunk" else 0.0)])
+                scr = mf.Manifold()
+                for c_ in cy:
+                    c_.apply_transform(trimesh.transformations.rotation_matrix(-s_ * math.pi / 2, [1, 0, 0])); c_.apply_translation([P["LEG_X"], s_ * (P["LEG_CPL_Y1"] - 2.0 + 4.0), P["LEG_Z"]])
+                    scr = scr + to_mf(c_.vertices, c_.faces)
+                worst = {}
+                for dy, dz in [(d_, 0.0) for d_ in np.arange(0, 6.01, 0.25)] + [(6.0, h_) for h_ in np.arange(0.25, 20.0, 0.25)]:
+                    q_ = scr.translate((0.0, float(s_ * dy), float(dz)))
+                    for b in ("frame", "cap_" + sd, "drill_leg_" + sd, "hatch", "cover_top", "nose"):
+                        if b not in MF: continue
+                        v = float((q_ ^ MF[b]).volume())
+                        if v > 0.05 and v > worst.get(b, (0,))[0]: worst[b] = (round(v, 2), dy, dz)
+                rep["slides"][f"leg_handle_{sd}_{head}"] = worst
 # launcher zones (folded): stop springs, cradle belly rule, bbox
 allv = np.vstack([FOLD[n][0] for n in PP])
 rep["zones"]["folded_bbox"] = [round(float(x), 1) for x in allv.min(0)] + [round(float(x), 1) for x in allv.max(0)]

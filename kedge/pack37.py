@@ -14,6 +14,7 @@ import json, math, os, sys, glob
 import numpy as np, trimesh
 from trimesh.transformations import rotation_matrix as RM
 from cleanmesh import whole, write_3mf
+from platenames37 import path
 OUT, PK = sys.argv[1], sys.argv[2]; os.makedirs(PK, exist_ok=True)
 J = json.load(open(f"{OUT}/parts.json")); M = json.load(open(f"{OUT}/mass_props.json"))["parts"]
 X, Y = [1, 0, 0], [0, 1, 0]
@@ -93,7 +94,7 @@ GAPS = {"A": 20.0, "B": 11.0, "C": 20.0, "D": 9.0, "E": 14.0}
 for pl, mat, names in PLATES:
     sp = SPARE.get(pl, {}); MS.update({k: MS[v] for k, v in sp.items()})
     placed = place(MS, names + list(sp), bed=236.0, gap=GAPS[pl[0]])          # 22 Dec: room for both parts' brims and tree supports (6 let them touch in the slicer)
-    write_3mf({n: whole(m) for n, m in placed.items()}, f"{PK}/plate_{pl}.3mf")      # one closed mesh a part (cleanmesh.py)
+    write_3mf({n: whole(m) for n, m in placed.items()}, path(PK, pl))      # one closed mesh a part (cleanmesh.py)
     g = sum(rep["parts"][n]["grams"] for n in names); h = sum(rep["parts"][n]["est_hours"] for n in names)
     rep["plates"][pl] = dict(material=mat, parts=names, grams=round(g, 1), est_hours=round(h, 1), infill="100 %")
     print(f"{pl:22s} {mat:7s} {g:6.1f} g  ~{h:4.1f} h  {', '.join(names)}")
@@ -105,7 +106,7 @@ if os.path.isdir(CP):
                           ("0c_PLA_socket_test", "PLA", lambda n: "bar_M" in n)):       # round 8: row M alone, for whoever printed plate 0 before it had one
         names = [n for n in CM if keep(n)]
         placed = place(CM, names, bed=236.0, gap=12.0)                        # 22 Dec: 12 apart (5 let the lock wire stubs' supports touch in the slicer)
-        write_3mf({n: whole(m) for n, m in placed.items()}, f"{PK}/plate_{pl}.3mf")      # one closed mesh a part (cleanmesh.py)
+        write_3mf({n: whole(m) for n, m in placed.items()}, path(PK, pl))      # one closed mesh a part (cleanmesh.py)
         g = sum(m.volume for m in placed.values()) / 1000 * RHO[mat]; h = sum(m.volume for m in placed.values()) / RATE[mat] / 3600 + 0.15
         rep["plates"][pl] = dict(material=mat, parts=names, grams=round(g, 1), est_hours=round(h, 2), infill="100 %", note="print this FIRST: the fit coupon" if pl[:3] != "0c_" else "row M alone: only if plate 0 was printed before 23 Dec 2026")
         print(f"{pl:22s} {mat:7s} {g:6.1f} g  ~{h:4.2f} h  {len(names)} pieces")

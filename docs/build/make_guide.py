@@ -152,7 +152,7 @@ def printlist_dart():
     rows = [(n, p.get("material", ""), " x ".join(f"{v:.0f}" for v in p.get("size_mm", [])), p.get("grams", ""), p.get("supports", ""))
             for n, p in d.get("parts", {}).items()]
     plates = sorted(glob.glob(os.path.join(ROOT, "kedge/pack_v37/*.3mf")))
-    s = "Dart plates (in `kedge/pack_v37/`). Order: 0 and 0b (fit coupons), T, U and D (PLA fit test), then A to E:\n\n"
+    s = "The dart's print files (in `kedge/pack_v37/`; `KEDGE_v37_what_is_in_each_file.pdf` shows each one). The number is the order: 1 fit test, 2 drills, 3 test build in PLA, 4 to 6 the real dart:\n\n"
     s += "".join(f"- `{rel(p)}`\n" for p in plates) + "\n"
     s += _table(rows, ["Dart part", "Material", "Size on bed mm", "Grams", "Supports"])
     s += "\nSettings and print poses: run sheet sections 0 and 1. Everything at 100 % infill.\n"

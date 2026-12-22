@@ -1,4 +1,4 @@
-# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = v37 round 7)
+# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = v37 round 8)
 
 Read this whole file first. It is everything known about the project from the cloud session (1-2 Nov 2026).
 Older full handover (v26, bench history, v26 source) is in `HANDOVER_v26_original.md`. Original caliper PDF with
@@ -9,6 +9,7 @@ photos of every part is `measurements.pdf` (145 MB, look at it for SHAPES, not j
 ## 0. HOW HARRY WANTS YOU TO WORK
 
 - Very brief replies. Short and direct. He pushes back if long.
+- No plate letters, part codes or file codes with him (22 Dec 2026): say what the thing is in plain words, with a picture.
 - Never assume he read an earlier message (18 Dec 2026). Unless he quotes it or says he read it, explain the point again in plain words (within reason).
 - Don't ask him things he can't answer without reading your work. If there is work to do, he has said yes: do it.
 - No em dashes in ANY deliverable (docs, comments shown to him, PDFs).
@@ -301,6 +302,13 @@ nose first in every case at every speed; worst angle to the path 44 deg (1 sprin
 43 to 52 N in loam, 17 N in sand. Hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. Slices: 0 3 h 35, 0b 0.3 h, A 4.7, B 1.75, C 1.7, D 0.65, E 1.3, T 6.7, U 2.45 h.
 cleanmesh.py: every plate 3MF holds one closed mesh a part (before, five parts gave a non-manifold warning in the slicer); the pipeline stops if the slicer counts an open edge.
 NEW buildsheet37.py: KEDGE_v37_build_in_pictures.pdf, every building step as a picture (same step numbers as the run sheet), marked test / real.
+Round 8 (out37, 23 Dec Sydney, final; in full in V37_PROGRESS.md; where a number above differs, these win): a second independent review's findings. Plug sockets (JST-XH) at their
+true size (5.75 x 7.4 / 9.9 x 7.0) with one opening in the tail cover; deploy couplers are ONE part; a groove for the leg coupler's handle screw; one dimple = LEFT drill, two = RIGHT;
+board marks on the decks; build order: contacts, tabs, motors, cells, sockets, decks, first power, couplers, drills, lid, covers, line, tail cover, leg, nose.
+PRINT FILES HAVE PLAIN NAMES (platenames37.py; the letters 0, T, U, A to E above are the old names, never use them with Harry), filepics37.py draws a labelled picture of each.
+Results: check37 CLEAN at 1 deg with every slide; threader37 clear (0.246 / 0.069); all 47 wires at once OK, wire room 3.97; mass 254.3 g, CG folded x 82.46, z +1.31; ALL STEP VALID;
+walls frame 59.5 mm3 (two 1.1 walls outside the plug sockets, no load); edges frame 95.2 mm; launcher_fit on base D57 FITS; flight nose first at the 34 deg rail at every speed;
+righting / tow 170/170, deploy worm 0.00 N m; hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips.
 Open: the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has no screwed hold-down, the remaining
 outer corners (V37_PROGRESS.md lists them by cluster), the auger's lock wire mouth is a 30 deg feather (PLA), the line on printed
 PPA-CF (polish the tunnel once, watch the line), the leg couplers' D sockets on the N20's Ø3 stub (SF 0.9 frictionless / 1.45 with friction at the held

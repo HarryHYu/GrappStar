@@ -1,7 +1,7 @@
 # Start here
 
-State of 22 December 2026. The dart is finished and ready for its test prints. The base is split into six small stages (0 to 5), each with its own
-files and its own sheet with pictures. Nothing has to be bought.
+State of 23 December 2026. The dart is finished and ready for its test prints. The base is split into six small stages (0 to 5), each with its own
+files and its own sheet with pictures. Nothing has to be bought. What every dart file looks like: `KEDGE_v37_what_is_in_each_file.pdf`.
 
 ## 1. Print these now, in this order
 
@@ -9,19 +9,19 @@ Everything at 0.2 mm layers and 100 % infill. While one prints, do something fro
 
 | | File | Material | Time | What it is for |
 |---|---|---|---|---|
-| 1 | `plate_0_PLA_fit_coupon.3mf` (dart) | PLA, tree supports, build plate only | 3 h 35 | the dart's fit test: which gaps your printer needs, and whether the motors fit |
-| 2 | `measuring_card.3mf` (base, stage 0) | PLA, light colour | 1 h | you lay the open wiper motor in it and take photos, that measures it |
-| 3 | `plate_E_PLA_augers.3mf` (dart) | PLA, tree supports, 5 mm brim | 1 h 20 | the two drills, for the garden test: does the tip bite? |
+| 1 | `1_dart_fit_test_PLA.3mf` | PLA, tree supports, build plate only | 3 h 35 | the dart's fit test: which gaps your printer needs, and whether the motors fit |
+| 2 | `measuring_card.3mf` (launcher base, stage 0) | PLA, light colour | 1 h | you lay the open wiper motor in it and take photos, that measures it |
+| 3 | `2_dart_drills_PLA.3mf` | PLA, tree supports, 5 mm brim | 1 h 20 | the two drills, for the garden test: does the tip bite? |
 | 4 | `1a_fit_test_PLA.3mf` (base, stage 1) | PLA | 4 h 15 | the base's fit test |
-| 5 | `plate_0b_TPU_fit_coupon_rings.3mf` (dart) | TPU | 20 min | the soft half of the dart's fit test |
+| 5 | `1_dart_fit_test_soft_pieces_TPU.3mf` | TPU | 20 min | the soft half of the dart's fit test |
 | 6 | `2a_shaft_and_arm.3mf`, `2b_motor_plate.3mf` (base, stage 2) | PLA | 4 h 10, 5 h | the motor test. **Only after the base's fit test (row 4) is good:** they use its gaps. They do not wait for the photos |
 
-Then the dart itself in PLA: `plate_T` (6 h 40), `plate_U` (2 h 30), and `plate_D` in TPU (40 min). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
+Then the dart itself in PLA: `3_dart_test_body_PLA` (6 h 40), `3_dart_test_moving_parts_PLA` (2 h 30), and `3_dart_soft_parts_TPU` (40 min). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
 fit test, print them straight away.** If not, send your answers first: the files are then made again to fit your printer.
 
-**Printed plate 0 before 23 December?** Then print `plate_0c_PLA_socket_test.3mf` too (one tiny block, a few minutes): the holes for the white plug sockets were too small on the first plate 0.
+**Printed the dart's fit test before 23 December?** Then print `1_dart_fit_test_socket_piece_only_PLA.3mf` too (one tiny block, a few minutes): the holes for the white plug sockets were too small in the first version. Drills printed before that day are fine too: mark the left one (the thread that goes the unusual way) with a pen, the new ones carry one dimple for left and two for right.
 
-**Settings for the big dart plates.** `plate_T`: tree supports, *on build plate only*, and an 8 mm brim on the frame and on both covers. `plate_U`: tree supports, on build plate only, and a
+**Settings for the two big dart files.** The test body: tree supports, *on build plate only*, and an 8 mm brim on the frame and on both covers. The moving parts: tree supports, on build plate only, and a
 5 mm brim on the drills and on the leg. (In Bambu Studio: click the part, Others, Brim type "Outer brim only".)
 
 **Taking the supports off.** Pull sideways, in small pieces, never lever against a thin wall. The frame has supports inside too: along the whole long bay under the two long lips, in the front
@@ -55,6 +55,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - **The dart you printed in PLA could not have held its two right-angle motors.** They were drawn turned by a quarter turn, with the shaft 2 mm off. I found
   it by measuring your photos again, and the makers' drawings of this motor say the same. The new frame is built round their true shape, and letter L of the fit test proves it before the long print.
 - The drills are held on by a bent paperclip, the rope runs round a printed post in the frame, the nose clicks on, there is no glue. Five screws in the whole dart.
+- The launcher's giant gear wheel is gone. Three small gears, held on both sides, carry the turn from the motor to the winch. If you kept older launcher files, throw them away.
 - The order of building the dart is new: you switch it on and test the motors while everything is still open. The lid, the covers and the tail go on after that.
 - The drills cannot be pushed into the ground by the dart itself, it is too light. A gentle pull on the rope (200 to 300 g) makes the tips dig in, so the
   base winds in slowly while the dart drills.

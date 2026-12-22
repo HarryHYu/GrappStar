@@ -13,8 +13,9 @@ When to run each part:
 
 | Steps | When |
 |---|---|
-| **Open:** 0 to 2, the direction and the free current in 3, 4 and 5 (step 3.1, 4.1, 4.2 and 5.1), and 6 | run sheet step 4.12. Both decks are in the frame, the cells are in, all wires on. **Lid, covers and tail cover are still off**, nothing is on the motor shafts, the two drill motors lie on the table |
-| the flat sides of the motor stubs | run sheet step 4.13, straight after that, still open |
+| **Open:** 0 to 2, the direction and the free current in 3 and 5 (step 3.1 and 5.1), and 6 | run sheet step 4.11. Both decks are in the frame, the cells are in, both right-angle motors are connected. **Lid, covers and tail cover are still off**, nothing is on the motor shafts, the drill motors are not connected yet |
+| the flat sides of the motor stubs | run sheet step 4.12, straight after that, still open |
+| **Drills on, still open:** the direction and the free current in 4 (step 4.1 and 4.2) | run sheet step 4.15. The pods are on and their wires soldered; lid and covers still off |
 | **Closed:** the stalls and times in 3 to 5, the holding check 3b, then 7 to 10 | the whole dart is together, pods and leg on (run sheet step 4.22 done) |
 | 11, and 12 step 4 (camera picture) | after the Jetson, RC832 and capture card are set up (rover section) |
 
@@ -61,7 +62,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse).
 ## Step 0. Set up
 
 1. **Battery unplugged.** Wiring done and meter-checked (WIRING.md). Firmware flashed (README.md).
-2. Open dart: nothing touches the motor shafts, the two drill motors lie on the table, apart from each other. Closed dart: the leg and the
+2. Open dart: nothing touches the motor shafts. Closed dart: the leg and the
    pods free to swing, folded, nothing near the augers. Fingers clear.
 3. The u.FL antenna must be clicked onto the VTX before any power (a VTX without its antenna can burn out). Unplug USB.
    Then insert the power loop plug. Nothing moves, nothing gets warm in 30 s. If anything heats: pull the plug.
@@ -153,8 +154,8 @@ couplers sit as they should, **without breaking them. Do not hang more on a pod 
 Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ kg, both together ok / slipped.**
 
 - It holds: good.
-- It slips with less: stop here and send a photo of both couplers. They are the parts `coupler_L` and `coupler_R` on
-  plate B, 0.1 g each to print again.
+- It slips with less: stop here and send a photo of both couplers. They are the two round shafts (`coupler_L` and
+  `coupler_R`) in `4_dart_real_small_parts_PPA-CF`, 1.5 g each to print again.
 - Afterwards hold `!` until the pods stop by themselves.
 
 **What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they
@@ -163,9 +164,8 @@ anchor like that: the worn side of the coupler only matters for folding.
 
 ## Step 4. Drills (DRV#2 A, both motors)
 
-1. **Open dart:** the two drill motors lie on the table, held down with a bit of tape, a dot of marker on each shaft. Hold
-   `drills in` (`3`) for 2 s. Look from each motor's back end along its shaft: the LEFT one turns anticlockwise, the RIGHT one clockwise. Wrong: WIRING.md "Drill direction check".
-   Look again on the closed dart (pods down first, the tips off the table): the screws turn the same way as their motors.
+1. **Drills on, lid still off,** the pods folded, hands clear. Hold `drills in` (`3`) for 2 s and watch the threads: on BOTH drills the ridges must seem to crawl
+   from the sharp tip toward the motor. (Seen from the motor end the LEFT one turns anticlockwise, the RIGHT one clockwise.) Wrong: WIRING.md "Drill direction check".
 2. **Drill pair free = ____ mA** (expect 60 to 70). Closed dart, pods down: press a printed stick or a
    pencil end lightly against one auger flight (never a cloth or fingers: cloth winds in and pulls fingers with it):
    current rises.

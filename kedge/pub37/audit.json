@@ -29,10 +29,10 @@
   32.4,
   22.0
  ],
- "printed_cm3": 99.8,
- "printed_g_solid_PLA": 120.8,
+ "printed_cm3": 99.34,
+ "printed_g_solid_PLA": 120.3,
  "printed_g_by_material": {
-  "PPA-CF": 81.1,
+  "PPA-CF": 80.6,
   "PETG": 15.5,
   "TPU": 7.2,
   "PLA": 17.0
@@ -79,7 +79,14 @@
   "cap_L": {},
   "drill_leg_L": {},
   "cap_R": {},
-  "drill_leg_R": {}
+  "drill_leg_R": {},
+  "jst_plug": {},
+  "jst_loop": {},
+  "jst_charge": {},
+  "leg_handle_L_cap": {},
+  "leg_handle_L_countersunk": {},
+  "leg_handle_R_cap": {},
+  "leg_handle_R_countersunk": {}
  },
  "launcher_zones": {
   "folded_bbox": [
@@ -111,11 +118,11 @@
    "ok": true
   }
  },
- "mass_g": 254.4,
+ "mass_g": 254.3,
  "cg_folded_mm": [
-  82.42,
-  0.08,
-  1.32
+  82.46,
+  0.09,
+  1.31
  ],
  "note": "v37: check37.py (exact meshes: static, pods and leg at 1 deg, hard stops, insertion slides, launcher zones); printed_g_solid_PLA holds the printed mass (PPA-CF / PETG / TPU solid, PLA too: everything at 100 % infill)"
 }

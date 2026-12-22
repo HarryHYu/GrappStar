@@ -3,7 +3,7 @@
  "ref": "base/cad/parts/launch_dart_v30_solid.npz",
  "states": 765,
  "build": "D51",
- "params_version": "1.8.0-D51",
+ "params_version": "1.9.0-D51",
  "overlaps_new": {
   "launch_sw_seated": [
    3.32,
@@ -175,7 +175,7 @@
  },
  "rest": {
   "dart_vs_carriage_mm3": 0.0,
-  "dart_down_0p5_vs_carriage_mm3": 934.288
+  "dart_down_0p5_vs_carriage_mm3": 934.324
  },
- "seconds": 360
+ "seconds": 354
 }

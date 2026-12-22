@@ -5,6 +5,7 @@ import sys, os, json, math
 import numpy as np, trimesh
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "base"))
 from tools import stage_kit as K
+from platenames37 import FILES, path
 OUT, PK = sys.argv[1], sys.argv[2]
 IMG = os.path.join(OUT, "review", "fit"); os.makedirs(IMG, exist_ok=True)
 PR = json.load(open(f"{PK}/print_report.json"))["plates"]
@@ -13,7 +14,7 @@ for k_, v_ in json.load(open(f"{PK}/slices.json")).items():         # the real s
 GREY, ORANGE, BLUE, YEL, DARK, STEEL = "#c9ccd1", "#ef8f3a", "#4f8fd0", "#e0b040", "#5a5f66", "#8f979f"
 
 def plate(name):
-    s = trimesh.load(f"{PK}/plate_{name}.3mf"); o = {}
+    s = trimesh.load(path(PK, name)); o = {}
     for n in s.graph.nodes_geometry:
         T, g = s.graph[n]; m = s.geometry[g].copy(); m.apply_transform(T); o[n.replace("coupon_", "")] = m
     return o
@@ -106,8 +107,8 @@ bl = [
  ("p", "This is the first dart print. It is one plate of small test pieces. You push them together (and your real motors into them) and write down which size "
        "feels right. The big dart parts are then made to fit your printer, so they do not have to be printed twice."),
  ("t", [["File", "Material", "Settings", "Time, weight"],
-        ["plate_0_PLA_fit_coupon.3mf", "PLA", "0.2 mm layers, 100 % infill, tree supports, build plate only", "%s, %.0f g" % (tm(h0), g0)],
-        ["plate_0b_TPU_fit_coupon_rings.3mf", "TPU (the rubbery one)", "0.2 mm layers, 100 % infill, no supports, slow", "%s, %.0f g" % (tm(h1), g1)]], [62, 36, 46, 30]),
+        [FILES["0_PLA_fit_coupon"] + ".3mf", "PLA", "0.2 mm layers, 100 % infill, tree supports, build plate only", "%s, %.0f g" % (tm(h0), g0)],
+        [FILES["0b_TPU_fit_coupon_rings"] + ".3mf", "TPU (the rubbery one)", "0.2 mm layers, 100 % infill, no supports, slow", "%s, %.0f g" % (tm(h1), g1)]], [62, 36, 46, 30]),
  ("p", "**How to read it.** Almost every test has three sizes. The size is the number of little notches cut in the edge: one is tight, two is what the dart uses now, three "
        "is loose. Write down 1, 2 or 3 for each letter. If none is good, write what is wrong (too tight at 3, too loose at 1). Do not file or sand anything: too tight is a result too."),
  ("img", P0, 172, "The plate as it lies on the printer, seen from above. Orange pieces are the ones you push into the others. Keep the tools in a bag, they are used when the dart is built (names on the last page)."),

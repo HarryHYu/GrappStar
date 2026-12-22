@@ -90,7 +90,7 @@
    "to": "Charge socket pin 1 (JST-XH 3-pin, right, tail face)",
    "col": "black",
    "g": "26 AWG",
-   "len": 145,
+   "len": 140,
    "note": "balance charge; behind the rear bulkhead to the right header",
    "route": [
     "bms_r",
@@ -105,12 +105,12 @@
      -6.0
     ],
     [
-     149.0,
-     -4.3,
+     148.6,
+     -4.45,
      -14.75
     ]
    ],
-   "path_mm": 105.0
+   "path_mm": 103.9
   },
   {
    "n": 5,
@@ -118,7 +118,7 @@
    "to": "Charge socket pin 2 (JST-XH 3-pin, right, tail face)",
    "col": "white",
    "g": "26 AWG",
-   "len": 195,
+   "len": 190,
    "note": "",
    "route": [
     "bms_r",
@@ -133,12 +133,12 @@
      -6.5
     ],
     [
-     149.0,
-     -4.3,
+     148.6,
+     -4.45,
      -12.25
     ]
    ],
-   "path_mm": 150.5
+   "path_mm": 149.9
   },
   {
    "n": 6,
@@ -161,12 +161,12 @@
      -4.0
     ],
     [
-     149.0,
-     -4.3,
+     148.6,
+     -4.45,
      -9.75
     ]
    ],
-   "path_mm": 152.4
+   "path_mm": 151.1
   },
   {
    "n": 7,
@@ -174,7 +174,7 @@
    "to": "Power loop socket pin 1 (JST-XH 2-pin, left, tail face)",
    "col": "red",
    "g": "22 AWG",
-   "len": 80,
+   "len": 75,
    "note": "the shorting plug is the ON switch",
    "route": [
     "bms_r",
@@ -189,12 +189,12 @@
      -1.5
     ],
     [
-     149.0,
-     4.3,
+     148.6,
+     4.45,
      -14.75
     ]
    ],
-   "path_mm": 46.0
+   "path_mm": 44.5
   },
   {
    "n": 8,
@@ -214,8 +214,8 @@
    "way": "front",
    "pads": [
     [
-     149.0,
-     4.3,
+     148.6,
+     4.45,
      -12.25
     ],
     [
@@ -224,7 +224,7 @@
      10.6
     ]
    ],
-   "path_mm": 122.5
+   "path_mm": 121.2
   },
   {
    "n": 9,
@@ -280,7 +280,7 @@
      11.2
     ]
    ],
-   "path_mm": 26.1
+   "path_mm": 26.2
   },
   {
    "n": 11,
@@ -344,7 +344,7 @@
    "to": "DRV#1 GND",
    "col": "black",
    "g": "26 AWG",
-   "len": 70,
+   "len": 65,
    "note": "the MP1584's two minus pads are joined on the board (check: meter beeps IN- to OUT-)",
    "route": [
     "mp",
@@ -363,7 +363,7 @@
      11.2
     ]
    ],
-   "path_mm": 23.7
+   "path_mm": 21.7
   },
   {
    "n": 14,
@@ -390,7 +390,7 @@
      11.2
     ]
    ],
-   "path_mm": 23.2
+   "path_mm": 23.1
   },
   {
    "n": 15,
@@ -417,7 +417,7 @@
      10.6
     ]
    ],
-   "path_mm": 71.1
+   "path_mm": 70.8
   },
   {
    "n": 16,
@@ -458,7 +458,7 @@
      10.6
     ]
    ],
-   "path_mm": 75.8
+   "path_mm": 74.2
   },
   {
    "n": 18,
@@ -466,7 +466,7 @@
    "to": "VTX 5V in",
    "col": "orange",
    "g": "26 AWG",
-   "len": 95,
+   "len": 85,
    "note": "down through deck 2's left window",
    "route": [
     "mp",
@@ -486,7 +486,7 @@
      4.8
     ]
    ],
-   "path_mm": 47.7
+   "path_mm": 41.8
   },
   {
    "n": 19,
@@ -494,7 +494,7 @@
    "to": "VTX GND",
    "col": "black",
    "g": "26 AWG",
-   "len": 85,
+   "len": 75,
    "note": "",
    "route": [
     "mp",
@@ -514,7 +514,7 @@
      4.8
     ]
    ],
-   "path_mm": 38.8
+   "path_mm": 31.7
   },
   {
    "n": 20,
@@ -609,7 +609,7 @@
    "to": "DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN)",
    "col": "red/white",
    "g": "28 AWG",
-   "len": 115,
+   "len": 100,
    "note": "wakes the driver; meter check first (WIRING.md step B6)",
    "route": [
     "xiao",
@@ -628,7 +628,7 @@
      11.2
     ]
    ],
-   "path_mm": 80.6
+   "path_mm": 68.0
   },
   {
    "n": 24,
@@ -636,7 +636,7 @@
    "to": "DRV#2 SLP",
    "col": "red/white",
    "g": "28 AWG",
-   "len": 55,
+   "len": 85,
    "note": "",
    "route": [
     "drv1",
@@ -655,7 +655,7 @@
      11.2
     ]
    ],
-   "path_mm": 23.5
+   "path_mm": 53.6
   },
   {
    "n": 25,
@@ -902,7 +902,7 @@
      11.2
     ]
    ],
-   "path_mm": 64.9
+   "path_mm": 66.4
   },
   {
    "n": 34,
@@ -910,7 +910,7 @@
    "to": "DRV#1 AIN2",
    "col": "grey",
    "g": "28 AWG",
-   "len": 100,
+   "len": 95,
    "note": "deploy (along deck 2's left edge)",
    "route": [
     "xiao",
@@ -929,7 +929,7 @@
      11.2
     ]
    ],
-   "path_mm": 64.4
+   "path_mm": 62.7
   },
   {
    "n": 35,
@@ -937,7 +937,7 @@
    "to": "DRV#1 BIN1",
    "col": "purple",
    "g": "28 AWG",
-   "len": 105,
+   "len": 95,
    "note": "righting leg (along deck 2's left edge)",
    "route": [
     "xiao",
@@ -956,7 +956,7 @@
      11.2
     ]
    ],
-   "path_mm": 68.2
+   "path_mm": 60.0
   },
   {
    "n": 36,
@@ -964,7 +964,7 @@
    "to": "DRV#1 BIN2",
    "col": "grey",
    "g": "28 AWG",
-   "len": 115,
+   "len": 105,
    "note": "righting leg (along deck 2's left edge)",
    "route": [
     "xiao",
@@ -983,7 +983,7 @@
      11.2
     ]
    ],
-   "path_mm": 81.4
+   "path_mm": 71.9
   },
   {
    "n": 37,
@@ -1010,7 +1010,7 @@
      11.2
     ]
    ],
-   "path_mm": 32.6
+   "path_mm": 35.2
   },
   {
    "n": 38,
@@ -1037,7 +1037,7 @@
      11.2
     ]
    ],
-   "path_mm": 32.8
+   "path_mm": 32.7
   },
   {
    "n": 39,
@@ -1172,7 +1172,7 @@
    "fr": "DRV#2 AOUT1",
    "to": "Drill motor RIGHT + (red)",
    "col": "red",
-   "g": "26 AWG",
+   "g": "28 AWG",
    "len": 155,
    "note": "deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire)",
    "route": [
@@ -1214,7 +1214,7 @@
    "fr": "DRV#2 AOUT2",
    "to": "Drill motor RIGHT - (black)",
    "col": "black",
-   "g": "26 AWG",
+   "g": "28 AWG",
    "len": 160,
    "note": "",
    "route": [
@@ -1249,15 +1249,15 @@
      15.3
     ]
    ],
-   "path_mm": 96.7
+   "path_mm": 96.6
   },
   {
    "n": 45,
    "fr": "DRV#2 AOUT1 (same pad as the RIGHT red)",
    "to": "Drill motor LEFT - (black)  SWAPPED",
    "col": "black",
-   "g": "26 AWG",
-   "len": 170,
+   "g": "28 AWG",
+   "len": 165,
    "note": "reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)",
    "route": [
     "drv2",
@@ -1291,14 +1291,14 @@
      14.1
     ]
    ],
-   "path_mm": 104.9
+   "path_mm": 104.5
   },
   {
    "n": 46,
    "fr": "DRV#2 AOUT2 (same pad as the RIGHT black)",
    "to": "Drill motor LEFT + (red)  SWAPPED",
    "col": "red",
-   "g": "26 AWG",
+   "g": "28 AWG",
    "len": 175,
    "note": "",
    "route": [
@@ -1333,7 +1333,7 @@
      15.3
     ]
    ],
-   "path_mm": 112.0
+   "path_mm": 111.9
   },
   {
    "n": 47,

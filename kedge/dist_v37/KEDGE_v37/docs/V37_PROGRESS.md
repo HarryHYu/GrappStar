@@ -704,3 +704,28 @@ N20's stubs (9.3 mm engaged, flat 0.5 deep) hold 0.47 N m a side without frictio
 socket on its stub by up to 16 deg, where the drill tips meet the ground. It wears only the socket's FOLDING edge, the deploying edge stays, so the
 dart still anchors; new couplers are 0.1 g on plate B. No latch (the rule since v34) and no soft element in the axle (the tow goes through it).
 Bench step 3b now asks 0.45 N m a pod, never the old 2.1 N m on one pod (it would have broken the coupler).
+
+## Round 8 (22 Dec 2026, night): a second independent review, fixed
+
+- SOCKETS AT THE TAIL (the two JST-XH headers): JST's own drawing says 5.75 thick x 7.4 / 9.9 wide x 7.0 tall; the CAD had 5.0 thick and 5.75 deep, they would not have gone in.
+  Now a hand fit (0.2 on the size, FIT jst) with a lead-in, 6.0 deep in the frame, the side with the two slots toward the middle. ONE opening in the tail cover for both plugs
+  (no web between them to snap), with a 45 deg lip over each header's top rim; the plug's back 0.2 inside the pusher face. The two points beside the opening's foot are cut blunt.
+- DEPLOY COUPLERS: left and right are ONE part now (swapped, the old ones would have rubbed on the lid).
+- LEG COUPLERS: the M3 x 8 that serves as their handle has a head that hit the lobe's rim and the pod cap: a groove runs out through the lobe's face, the cap has one that is open at the top.
+- CAP BOSSES: the second one Ø4.0 and lower, 1.2 of wall round its pocket.
+- DRILLS: one dimple = LEFT, two = RIGHT in the hub's outside (the old printed ones are the same otherwise: mark them with a pen).
+- DECKS: a mark at each corner of each board, 0.3 deep (its place across the deck matters to 0.25).
+- BUILD ORDER: contacts and tabs first, motors before the cells, the sockets with the capacitor, first power and direction test before the lid, the drills and their wires before the lid goes on.
+  Run sheet, picture sheet, WIRING.md, BENCH_TEST.md, the electronics guide and the test plan follow it.
+- check37 has slides for the sockets, the plug and the handle screw; the plug is a part of the model (it stays in for the shot).
+- FILE NAMES (Harry: "i have no idea what plate this plate that"): every print file has a plain name with its print order in front (platenames37.py: 1_dart_fit_test_PLA,
+  2_dart_drills_PLA, 3_dart_test_body_PLA, 3_dart_test_moving_parts_PLA, 3_dart_soft_parts_TPU, 4_dart_real_small_parts_PPA-CF, 5_dart_real_frame_and_leg_PPA-CF,
+  6_dart_real_covers_PETG). The scripts keep the old short keys (T, U, A...) in slices.json and print_report.json. NEW filepics37.py: a labelled picture of each file
+  (pack_v37/pictures) and KEDGE_v37_what_is_in_each_file.pdf. No letters in anything Harry reads.
+- RESULTS (out37, 23 Dec Sydney, final): check37 CLEAN at 1 deg with every slide (stops deploy +2.5 deg 38.0 mm3, fold -3 deg 9.15, leg rest +2 deg 93.5, leg fold -2 deg 588.2);
+  threader37 clear (paperclip 0.246, printed 0.069); wirepath37 all 47 wires at once OK, wire room OK (3.97); drill leads 0.34 from the turning auger; mass 254.3 g, CG folded
+  x 82.46, z +1.31 (deployed x 80.3, z -3.3); belly steps all backward; ALL STEP VALID; walls: frame 59.5 mm3 (29.7 before; the new part is the two 1.1 walls outside the plug
+  sockets, held above and below, no load), tail cover 12.7 (by design), arms 0.42; edges: frame 95.2 mm, tail cover 45.5, top cover 9.0; calc37 as round 7; launcher_fit on the
+  base D57 row FITS (only the wanted touch, the seated lever 3.3 mm3); flight as round 7 (nose first at 34 deg at every speed; with ONE spring only on a rover tilted 13 deg nose up it can
+  come down sideways); righting / tow sim 170/170, deploy worm 0.00 N m, slides at 45 to 51 N in loam, 17 N in sand; hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips.
+  Slices: fit test 3.6 h, its soft pieces 0.3, socket piece 0.1, drills 1.3, test body 6.6, test moving parts 2.45, soft parts 0.65, real small parts 1.75, frame and leg 4.7, covers 1.65 h.

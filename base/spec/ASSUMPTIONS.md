@@ -44,10 +44,11 @@ You buy nothing. There is one screw (M3 x 8) and one insert (M3, 5 mm long) in t
 | 4 launcher | 14 | 8 |
 | 5 all together | 18 | 4 |
 | **The whole base** | **40** | **16** |
-| The dart | 5 | 7 to 9 |
+| The dart | 5 | 7 |
+| The dart's own fit test | 0 | 6 |
 | You have | not counted yet | 40 |
 
-So 15 inserts are left over. The base may never use more than 30: the build stops with an error if it does.
+So 11 inserts are left over. The base may never use more than 27: the build stops with an error if it does.
 <!-- hardware:end -->
 
 | What it is | Guess | How sure | If it is wrong | Check |
@@ -75,6 +76,7 @@ So 15 inserts are left over. The base may never use more than 30: the build stop
 | Height of that place over the ground | 15 cm | guess | on the floor the dart flies 10 cm less far, that is all | tape measure |
 | Thickness of the rover's plate, bolts | any M3 bolt that reaches through 8 mm of deck and the plate, with a nut under it | guess | wood screws or cable ties through the same holes | look |
 | Which way is forward | the launcher throws over the front edge of the rover | guess | turn the base, the holes are its own drill guide | look |
+| How slippery the floor is, for the tests without a board | friction 0.3, like wood on a smooth floor. Then 2 kg on the deck hold the launcher for one spring, 4 kg for two, 6 kg for three | fair, worked out in `base/physics/kick.py` | it slides a few cm back or its rear end hops: more weight | first shots, look from the side |
 | Does it tip the rover | no: a shot pushes back with 90 N for less than a tenth of a second, the line pulls with 50 N at most, 20 cm above the deck | fair | keep the pull under 30 N | first pulls by hand with a luggage scale |
 
 ## 6. The boards
@@ -113,6 +115,24 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 | 5 all together | 808 g | 42 g |  | 24 h, 5 plates |
 | **Everything** | **4.3 kg** | **873 g** | **54 g** | **152 h** |
 <!-- plates:end -->
+
+If you want to save plastic, these plates may be lighter. They carry little for their size, and the slicer still puts solid walls round every hole.
+
+<!-- light:begin -->
+| Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place at 30 % |
+|---|---|---|---|
+| 4a_deck_big | 558 g, 10 h 05 min | 6 walls: 297 g, 6 h 50 min | holds 2.0 times the load |
+| 4b_rails | 560 g, 18 h 05 min | 4 walls: 372 g, 13 h 25 min | holds 2.6 times the load |
+| 4c_deck_small_and_tools (only the small deck tile is lighter) | 499 g, 10 h 50 min | 6 walls: 441 g, 10 h 05 min | holds 2.1 times the load |
+| 4d_side_left | 213 g, 4 h 45 min | 4 walls: 124 g, 3 h 25 min | holds 2.8 times the load |
+| 4e_side_right | 199 g, 4 h 30 min | 4 walls: 117 g, 3 h 15 min | holds 2.8 times the load |
+
+Either works; the lower one saves 0.7 kg and 11 hours.
+<!-- light:end -->
+
+Everything else stays at 100 %: all PPA-CF and TPU parts, the gears, the sled, the yoke, axles, sleeve and pins, the motor plate, the gear stand (its post carries both gears when the filament fuse breaks), the winch
+frame, the red bar, the crank and the dummy (its weight counts). The electronics box and its lid have such thin walls that 30 % would save only 26 g. Not the pattern "gyroid": it saves the same plastic but prints longer
+than 100 %.
 
 ## 9. Numbers worked out from these guesses
 

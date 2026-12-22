@@ -251,7 +251,7 @@ def _slice_key(fn, cfg):
     return h.hexdigest()
 
 
-def slice_3mf(fn, material="PLA", infill="100 %", supports=False, brim=False, walls=None, keep=False):
+def slice_3mf(fn, material="PLA", infill="100 %", supports=False, brim=False, walls=None, keep=False, pattern="gyroid"):
     """Slice for real with PrusaSlicer. Returns dict(time_h, grams, notes)."""
     cfg = dict(SLICE_CFG, **MATERIAL[material])
     if walls:
@@ -259,7 +259,7 @@ def slice_3mf(fn, material="PLA", infill="100 %", supports=False, brim=False, wa
     p = float(re.sub(r"[^0-9.]", "", str(infill)) or 100)
     cfg["fill_density"] = f"{p:g}%"
     if p < 100:
-        cfg["fill_pattern"] = "gyroid"
+        cfg["fill_pattern"] = pattern
     if supports:
         cfg.update(support_material=1, support_material_auto=1, support_material_buildplate_only=0,
                    support_material_style="organic", support_material_threshold=40)

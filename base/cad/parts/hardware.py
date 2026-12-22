@@ -1,12 +1,12 @@
 """Screws and brass inserts of the D51 build (D55): ONE list, made from the same hole lists the parts are cut with.
 
-What is in hand: 40 brass inserts M3 x 4 x 5 (the dart needs 7 and 2 for its coupon, so the base may use HAVE_INSERTS_BASE = 30)
+What is in hand: 40 brass inserts M3 x 4 x 5 (the dart needs 7 and its fit test 6, so the base may use HAVE_INSERTS_BASE = 27)
 and M3 x 8 screws (number unknown). Nothing is bought.
 
     rows(P)      one dict per joint: stage, place (plain words), part (the part the screws hold), screws, inserts, into, why
     refs(P)      part name -> bought_ref for the parts list
     by_stage(P)  stage -> new screws and inserts
-    check(P)     list of faults: more than 30 inserts, a hole that is not where the list says
+    check(P)     list of faults: more than 27 inserts, a hole that is not where the list says
 
 An insert only where a joint is opened often or a screw is really pulled; everywhere else the screw goes straight into a
 2.6 mm hole in the plastic. This file is no subsystem (it has no parts/joints/kin)."""
@@ -21,7 +21,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-HAVE_INSERTS, DART_INSERTS, DART_COUPON_INSERTS, HAVE_INSERTS_BASE = 40, 7, 2, 30
+HAVE_INSERTS, DART_INSERTS, DART_COUPON_INSERTS, HAVE_INSERTS_BASE = 40, 7, 6, 27
 COUPON_INSERTS = 1                          # the fit test's screw block (it stays in it; its two screws are used again)
 STAGE_NAMES = {1: "1 fit test", 2: "2 motor", 3: "3 winch by hand", 4: "4 launcher", 5: "5 everything together"}
 

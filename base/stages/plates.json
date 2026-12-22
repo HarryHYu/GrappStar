@@ -456,6 +456,15 @@
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
+   "low": {
+    "time_h": 6.78,
+    "grams": 296.6,
+    "walls": 6,
+    "infill": "30 %",
+    "pattern": "cubic",
+    "only": null,
+    "sf": 2.0
+   },
    "items": [
     {
      "name": "frame_deck_1",
@@ -475,6 +484,15 @@
    "layer": "0.2 mm",
    "brim": true,
    "supports": false,
+   "low": {
+    "time_h": 13.41,
+    "grams": 372.1,
+    "walls": 4,
+    "infill": "30 %",
+    "pattern": "cubic",
+    "only": null,
+    "sf": 2.6
+   },
    "items": [
     {
      "name": "launch_rail_rear",
@@ -502,6 +520,17 @@
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
+   "low": {
+    "time_h": 10.08,
+    "grams": 440.7,
+    "walls": 6,
+    "infill": "30 %",
+    "pattern": "cubic",
+    "only": [
+     "frame_deck_2"
+    ],
+    "sf": 2.1
+   },
    "items": [
     {
      "name": "frame_deck_2",
@@ -570,6 +599,15 @@
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
+   "low": {
+    "time_h": 3.39,
+    "grams": 124.3,
+    "walls": 4,
+    "infill": "30 %",
+    "pattern": "cubic",
+    "only": null,
+    "sf": 2.8
+   },
    "items": [
     {
      "name": "launch_side_l",
@@ -589,6 +627,15 @@
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
+   "low": {
+    "time_h": 3.23,
+    "grams": 117.4,
+    "walls": 4,
+    "infill": "30 %",
+    "pattern": "cubic",
+    "only": null,
+    "sf": 2.8
+   },
    "items": [
     {
      "name": "launch_side_r",

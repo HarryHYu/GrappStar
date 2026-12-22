@@ -3,8 +3,9 @@
 python -m tools.step_export OUT [--only demo] [--state '{"t": 0}'] [--parts a,b] [--jobs 4] [--no-assembly]
 
 Each part mesh becomes planar faces (OCP): small coplanar groups of triangles are merged into one polygon face, the
-rest stay triangles; vertices and edges are shared, so the shell is closed without sewing (sewing like
-kedge/meshstep.py is the fallback). Writes OUT/step/<name>.step, OUT/step/assembly_rest.step (state = first
+rest stay triangles; vertices and edges are shared, so the shell is closed without sewing (a mesh simplified by 0.02 mm
+and sewing like kedge/meshstep.py are the fallbacks). A part of several bodies, or with closed cavities, becomes one
+solid for each body, with its cavities as inner shells. Writes OUT/step/<name>.step, OUT/step/assembly_rest.step (state = first
 timeline state, the rest state, unless --state is given) and OUT/step/step_report.json. Every file is read back
 with build123d and checked: each part file for a valid shape and its volume against the part; the assembly file for
 one named child per part, each child's volume against its own part (not only the total). An invalid file does not
@@ -43,6 +44,27 @@ def _clean(v, f, tol=1e-4):
     f = inv.reshape(-1)[np.asarray(f, np.int64)]
     ok = (f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])
     return v[idx], f[ok]
+
+
+SIMPLIFY = 0.02         # mm: last try before sewing, for a body whose tiny slivers no exact method can turn into faces
+
+
+def _clean_own(v, f, tol=1e-4):
+    """Like _clean, but only along edges: two surfaces that touch in a line keep their own points there."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    v, f = np.asarray(v, float), np.asarray(f, np.int64)
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+    e = e[np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1) < tol]
+    _, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(v),) * 2), directed=False)
+    _, idx = np.unique(lab, return_index=True)
+    f = lab[f]
+    return v[idx], f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+
+
+def _simplified(v, f):
+    from cad.lib import prim
+    return _clean_own(*prim.mesh_of(prim.from_mesh(v, f).simplify(SIMPLIFY)))
 
 
 def _facet_loops(v, f, fc, normal):
@@ -165,15 +187,89 @@ def _sewn(v, f, tol=1e-3):
     return fix.Solid(), len(f)
 
 
+def _bodies(v, f):
+    """The separate closed surfaces of a mesh, sorted into bodies: list of (outer (v, f), [cavity (v, f), ...]).
+
+    One shell must be ONE connected surface. A part made of several bodies (the dart: hull, motors, prongs, cells) or
+    with closed cavities is not valid as one shell, and sewing it loses volume."""
+    from manifold3d import Manifold, Mesh
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    v, f = np.asarray(v, float), np.asarray(f, np.int64)
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]]])       # the mesh's own topology: bodies that only touch stay apart
+    n, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(v),) * 2), directed=False)
+    if n == 1:
+        return [((v, f), [])]
+    outer, inner = [], []
+    for k in range(n):
+        t = f[lab[f[:, 0]] == k]
+        if not len(t):
+            continue
+        used, t = np.unique(t, return_inverse=True)
+        w, t = v[used], t.reshape(-1, 3)
+        a, b, c = w[t[:, 0]], w[t[:, 1]], w[t[:, 2]]
+        vol = float(np.einsum("ij,ij->i", a, np.cross(b, c)).sum() / 6.0)
+        if abs(vol) > 1e-3:                                # mm3: smaller ones are rounding crumbs of the mesh
+            (outer if vol > 0 else inner).append((abs(vol), w, t))
+    outer.sort(key=lambda o: o[0])                         # a cavity belongs to the smallest body round it
+    out = [((w, t), []) for _, w, t in outer]
+    solids = [Manifold(Mesh(w.astype(np.float32), t.astype(np.uint32))) for _, w, t in outer]
+    for vol, w, t in inner:
+        cav = Manifold(Mesh(w.astype(np.float32), t[:, ::-1].astype(np.uint32)))
+        for (_, holes), so in zip(out, solids):
+            if (cav ^ so).volume() > 0.5 * vol:
+                holes.append((w, t))
+                break
+        else:
+            raise RuntimeError(f"cavity of {vol:.2f} mm3 lies in no body")
+    return out
+
+
+def _with_cavities(solid, holes):
+    """A body with its closed cavities: the same solid with one more shell for each of them."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeSolid
+    from OCP.TopAbs import TopAbs_SHELL
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopoDS import TopoDS
+    ms = BRepBuilderAPI_MakeSolid(solid)
+    for w, t in holes:
+        raw, _ = _build(*_clean(w, t), merge=False)
+        ms.Add(TopoDS.Shell(TopExp_Explorer(raw, TopAbs_SHELL).Current()))
+    return ms.Solid()
+
+
 def mesh_to_solid(v, f):
-    """(vertices, faces) -> (build123d Solid of planar faces, method, face count). Tries merged facets, then plain
-    triangles, then sewing; the first valid one wins."""
+    """(vertices, faces) -> (build123d Solid or Compound of planar faces, method, face count): one solid for each body."""
+    from build123d import Compound, Solid
+    got = []
+    for (w, t), holes in _bodies(v, f):
+        s, method, n = _body_to_solid(w, t)
+        if holes:
+            s = Solid(_with_cavities(s.wrapped, holes))
+            n += sum(len(h[1]) for h in holes)
+        got.append((s, method, n))
+    worst = max((g[1] for g in got), key=METHODS.index)
+    return (got[0][0] if len(got) == 1 else Compound(children=[g[0] for g in got])), worst, sum(g[2] for g in got)
+
+
+METHODS = ("facets", "triangles", "simplified", "sewn")
+
+
+def _body_to_solid(v, f):
+    """One connected closed surface -> (Solid, method, face count). Tries merged facets, then plain triangles, then the
+    triangles of the mesh simplified by SIMPLIFY, then sewing; the first valid one wins."""
     from build123d import Solid
+    v0, f0 = v, f
     v, f = _clean(v, f)
     last = None
-    for method in ("facets", "triangles", "sewn"):
+    for method in METHODS:
         try:
-            raw, n = _sewn(v, f) if method == "sewn" else _build(v, f, merge=(method == "facets"))
+            if method == "sewn":
+                raw, n = _sewn(v, f)
+            elif method == "simplified":
+                raw, n = _build(*_simplified(v0, f0), merge=False)
+            else:
+                raw, n = _build(v, f, merge=(method == "facets"))
             s = Solid(raw)
             if s.volume < 0:
                 s = Solid(raw.Reversed())

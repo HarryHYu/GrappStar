@@ -3,7 +3,10 @@
     python -m physics.holds            (GRAPPSTAR_BUILD=D51)
 
 Cases: the carriage hits the bumpers (3 springs, hard TPU), the 50 N tow and half as much again, the filament fuse pins break.
-Every number comes from the CAD files, so a changed part changes this sheet. FAIL when a factor is under MIN_SF."""
+Every number comes from the CAD files, so a changed part changes this sheet. FAIL when a factor is under MIN_SF.
+
+LOW: some PLA parts may be printed with 30 % infill (4 or 6 walls, 5 closed layers top and bottom) instead of 100 %. The rows of those
+parts carry a second factor for that: only the walls and a tenth of the inside count."""
 from __future__ import annotations
 
 import json
@@ -22,6 +25,27 @@ INSERT_N = 600.0          # pull an M3 x 4 x 5 insert holds in printed PLA (publ
 TAP_N = 300.0             # pull an M3 screw holds straight in PLA, 5 mm of thread (by shear about 480; careful value)
 PLA_IN, PLA_Z = 40.0, 15.0     # MPa along the layers and across them, already careful values
 MIN_SF = 1.5
+SKIN, CORE = 1.0, 0.10                    # low infill: 5 closed layers top and bottom, share of the 30 % inside that is counted
+INSERT_LOW_N = 480.0      # an insert in a plate with 30 % infill: it pulls on the ring of 4 walls, that ring on the closed layers above
+LOW_INFILL, LOW_PATTERN = "30 %", "cubic"
+LOW = {"4a": dict(parts=("frame_deck_1",), walls=6), "4b": dict(parts=("launch_rail_rear", "launch_rail_front"), walls=4), "4c": dict(parts=("frame_deck_2",), walls=6),
+       "4d": dict(parts=("launch_side_l",), walls=4), "4e": dict(parts=("launch_side_r",), walls=4)}      # plate: what may be lighter on it, number of walls
+
+
+def wall(plate):
+    """What the walls of a light part surely have, mm (0.42 drawn a wall)."""
+    return 0.40 * LOW[plate]["walls"]
+
+
+def bend_share(b, h, wb, wh):
+    """Bending strength left when only a skin wb (at the two sides) and wh (on the pull and the push face) of b x h is solid."""
+    if b <= 2 * wb or h <= 2 * wh:
+        return 1.0
+    return 1.0 - (1.0 - CORE) * (b - 2 * wb) * (h - 2 * wh) ** 3 / (b * h ** 3)
+
+
+def area_share(a, b, wa, wb):
+    return 1.0 if a <= 2 * wa or b <= 2 * wb else 1.0 - (1.0 - CORE) * (a - 2 * wa) * (b - 2 * wb) / (a * b)
 
 
 def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
@@ -32,10 +56,11 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
     dz = D.deck_z(P)
     out = []
 
-    def add(case, what, load, mpa=None, allowed=None, newton=None, holds=None):
+    def add(case, what, load, mpa=None, allowed=None, newton=None, holds=None, plate=None, share=1.0):
+        """plate, share: this part may be printed with low infill; so much of its strength is left then."""
         sf = (allowed / max(mpa, 1e-6)) if mpa is not None else (holds / max(newton, 1e-6))
         out.append(dict(case=case, what=what, load=load, value=round(mpa if mpa is not None else newton, 1), unit="MPa" if mpa is not None else "N",
-                        allowed=allowed if mpa is not None else holds, sf=round(min(sf, 99.0), 1)))
+                        allowed=allowed if mpa is not None else holds, sf=round(min(sf, 99.0), 1), plate=plate, sf_low=round(min(sf * share, 99.0), 1) if plate else None))
     # ---- 1 the carriage runs into the bumpers: the force acts along the rail at the bumpers' height
     th = math.radians(D.pitch(P))
     c, s = math.cos(th), math.sin(th)
@@ -54,16 +79,24 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
     bw = D.BRG_X[1] - D.BRG_X[0]
     Mi, Mo = up * a * b ** 2 / L ** 2, up * a ** 2 * b / L ** 2
     Mr = 2 * up * a ** 2 * b ** 2 / L ** 3
-    add(k, "bridge on the deck, roof (along the layers)", f"{up:.0f} N a side", max(Mi, Mr) / (bw * tb ** 2 / 6), PLA_IN)
+    add(k, "bridge on the deck, roof (along the layers)", f"{up:.0f} N a side", max(Mi, Mr) / (bw * tb ** 2 / 6), PLA_IN, plate="4a/4c", share=bend_share(bw, tb, wall("4c"), SKIN))
     ti, to = D.BRG_WALL
-    add(k, "bridge, inner wall (across the layers)", f"{up * b / L:.0f} N", up * b / L / (bw * ti) + Mi / (bw * ti ** 2 / 6), PLA_Z)
-    add(k, "bridge, outer wall (across the layers)", f"{up * a / L:.0f} N", up * a / L / (bw * to) + Mo / (bw * to ** 2 / 6), PLA_Z)
+    add(k, "bridge, inner wall (across the layers)", f"{up * b / L:.0f} N", up * b / L / (bw * ti) + Mi / (bw * ti ** 2 / 6), PLA_Z, plate="4a/4c", share=bend_share(bw, ti, wall("4c"), wall("4c")))
+    add(k, "bridge, outer wall (across the layers)", f"{up * a / L:.0f} N", up * a / L / (bw * to) + Mo / (bw * to ** 2 / 6), PLA_Z, plate="4a/4c", share=bend_share(bw, to, wall("4c"), wall("4c")))
     lever = D.TAB_X1 - xt
     he = D.TAB_H - 0.6
-    add(k, "tab of the foot under the bridge (along the layers)", f"{up:.0f} N at {lever:.0f} mm", up * lever / ((D.FOOT_Y1 - D.Y1W) * he ** 2 / 6), PLA_IN)
-    add(k, "low step in front of the feet (shear between layers)", f"{F[0] / 2:.0f} N a side", F[0] / 2 / ((D.STEP_X[1] - D.STEP_X[0]) * (D.FOOT_Y1 - D.Y1W)), PLA_Z / 2)
+    add(k, "tab of the foot under the bridge (along the layers)", f"{up:.0f} N at {lever:.0f} mm", up * lever / ((D.FOOT_Y1 - D.Y1W) * he ** 2 / 6), PLA_IN, plate="4d/4e", share=bend_share(D.FOOT_Y1 - D.Y1W, he, SKIN, wall("4d")))
+    add(k, "low step in front of the feet (shear between layers)", f"{F[0] / 2:.0f} N a side", F[0] / 2 / ((D.STEP_X[1] - D.STEP_X[0]) * (D.FOOT_Y1 - D.Y1W)), PLA_Z / 2, plate="4a/4c",
+        share=area_share(D.STEP_X[1] - D.STEP_X[0], D.FOOT_Y1 - D.Y1W, wall("4c"), wall("4c")))
     nl = 2 * len(D.DIA_U[0])
-    add(k, "square lugs between rails and side plates (side pressure)", f"{stop_n / nl:.0f} N each", stop_n / nl / (D.DIA * (D.DIA_H - 0.6)), PLA_IN)
+    add(k, "square lugs between rails and side plates (side pressure)", f"{stop_n / nl:.0f} N each", stop_n / nl / (D.DIA * (D.DIA_H - 0.6)), PLA_IN, plate="4b", share=area_share(D.DIA, 2 * D.DIA_H, wall("4b"), SKIN))
+    ea = D.BUMP_Y - D.Y1W                                                                 # the bumper pushes this far from the wall
+    eb, eh = D.EAR_W[1] - D.EAR_W[0], 25.0                                                 # root of the ear, without the part the left lever needs
+    add(k, "ear of the front rail that catches the yoke (across the layers)", f"{stop_n / 2:.0f} N at {ea:.0f} mm", stop_n / 2 * ea / (eb * eh ** 2 / 6), PLA_Z,
+        plate="4b", share=bend_share(eb, eh, wall("4b"), wall("4b")))
+    T_back = 121.0 * 50.0                                                                  # the drawn springs on the big gear's teeth, N mm
+    add("3 springs drawn", "square hole of the gear axle in the right side plate (side pressure)", f"{T_back / 1000:.1f} N m", 3 * T_back / (D.PL_T * D.STUB_SQ ** 2), PLA_IN,
+        plate="4e", share=area_share(D.PL_T, 20.0, SKIN, wall("4e")))
     # the shot's kick backwards: springs push the carriage, the whole machine is pushed back
     # ---- 2 winch gears: tooth forces on the gear stand and on the motor unit (backward = the pulling direction)
     m0, i, d = np.zeros(2), np.array(W.N(P)["i"], float), np.array(W.N(P)["d"], float)
@@ -90,40 +123,43 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
                 if mom > 0:
                     arm = [abs(x - piv) for x in scr]
                     worst = max(worst, mom * max(arm) / sum(q * q for q in arm))
-            add(case, f"{nm}: pull on the hardest loaded deck screw", f"tooth force {Ft:.0f} N", newton=worst, holds=INSERT_N)
+            add(case, f"{nm}: pull on the hardest loaded deck screw", f"tooth force {Ft:.0f} N", newton=worst, holds=INSERT_N, plate="4a", share=INSERT_LOW_N / INSERT_N)
+        Fp = 2 * Ft / math.cos(math.radians(20.0))                                       # both teeth in line: worst case on the post of the gear stand
+        add(case, "post of the gear stand (across the layers)", f"{Fp:.0f} N", 32 * Fp * 9.0 / (math.pi * 20.0 ** 3), PLA_Z)
     arm = [abs(q[0] - MO.FOOT_X[0]) for q in MO.DECK_SCREWS]
     add("fuse pins break while cocking", "motor plate's foot: pull on the hardest loaded deck screw", f"{pins_main_nm} N m",
-        newton=pins_main_nm * 1000.0 * max(arm) / sum(q * q for q in arm), holds=INSERT_N)
+        newton=pins_main_nm * 1000.0 * max(arm) / sum(q * q for q in arm), holds=INSERT_N, plate="4a", share=INSERT_LOW_N / INSERT_N)
     # ---- 3 the backstop's torque in the axle's square, the deck screws in front of the launcher when the shot kicks back
     m_c = float(P.LAUNCH.get("carriage_mass_g", 146.0)) / 1000.0 + float(P.DART["mass_kg"])
     v = float(P.LAUNCH["flight"]["v_mps"]) if isinstance(P.LAUNCH.get("flight"), dict) and "v_mps" in P.LAUNCH["flight"] else 8.2
     F_back = m_c * v ** 2 / (2 * n["stroke"] / 1000.0) * 1.6                                # peak about 1.6 times the mean
     M = F_back * (c * (at[1] - dz) + s * (at[0] - D.FOOT_X[0]))
-    add("shot's kick backwards", "launcher's front screws", f"{F_back:.0f} N", newton=M / (D.FOOT_SCREWS_X[0] - D.FOOT_X[0]) / 2.0, holds=INSERT_N)
+    add("shot's kick backwards", "launcher's front screws", f"{F_back:.0f} N", newton=M / (D.FOOT_SCREWS_X[0] - D.FOOT_X[0]) / 2.0, holds=INSERT_N, plate="4a/4c", share=INSERT_LOW_N / INSERT_N)
     return out
+
+
+def inputs():
+    """The two loads that come from physics/d51.py (three springs)."""
+    fn = os.path.join(BASE, "out", "d51", "physics", "d51_physics.json")
+    if not os.path.exists(fn):
+        return {}
+    js = json.load(open(fn))
+    return dict(stop_n=js["stop"]["peak_force_n"], pins_main_nm=js["cock"]["shear_pin_nm"])
 
 
 def main():
     from tools.params import load_params
     P = load_params()
     od = os.path.join(BASE, "out", "d51", "physics")
-    kw = {}
-    fn = os.path.join(od, "d51_physics.json")
-    if os.path.exists(fn):
-        js = json.load(open(fn))
-        try:
-            c3 = [q for q in js["cases"] if q["n_springs"] == 3][0] if isinstance(js["cases"], list) else js["cases"]["3"]
-            kw = dict(stop_n=c3["stop"]["peak_force_n"], pins_main_nm=c3["cock"]["shear_pin_nm"])
-        except Exception:
-            pass
+    kw = inputs()
     r = rows(P, **kw)
     os.makedirs(od, exist_ok=True)
     json.dump(dict(inputs=kw, rows=r, insert_n=INSERT_N, tap_n=TAP_N), open(os.path.join(od, "holds.json"), "w"), indent=1)
     bad = 0
     for q in r:
-        ok = q["sf"] >= MIN_SF
+        ok = q["sf"] >= MIN_SF and (q["sf_low"] is None or q["sf_low"] >= MIN_SF)
         bad += not ok
-        print(f"  {'ok  ' if ok else 'FAIL'} {q['case']:30s} {q['what']:62s} {q['load']:22s} {q['value']:7.1f} {q['unit']} of {q['allowed']:g} (x{q['sf']})")
+        print(f"  {'ok  ' if ok else 'FAIL'} {q['case']:30s} {q['what']:62s} {q['load']:22s} {q['value']:7.1f} {q['unit']} of {q['allowed']:g} (x{q['sf']})" + (f"  30 % infill: x{q['sf_low']}" if q["plate"] else ""))
     print("HOLDS " + ("OK" if not bad else f"FAIL ({bad})"))
     return 1 if bad else 0
 

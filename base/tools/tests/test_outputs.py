@@ -197,13 +197,16 @@ def test_run_all_syntax():
 # ---------------------------------------------------------------------------------------------- review round 2
 def test_step_invalid_fails_the_exit_code(tmp_path, monkeypatch):
     """A part or assembly that reimports invalid makes main return 2 (the run still writes every file)."""
-    from build123d import export_step
+    from build123d import Solid, export_step
     from cad.lib import prim
     s = prim.box(0, 10, 0, 10, 0, 10) + prim.box(10, 20, 10, 20, 0, 10)          # touches itself along an edge
-    sol, _, _ = step_export.mesh_to_solid(*prim.mesh_of(s))
+    one_shell, _ = step_export._sewn(*step_export._clean(*prim.mesh_of(s)))      # both bodies sewn together: not a valid solid
     fn = str(tmp_path / "edge.step")
-    export_step(sol, fn)
+    export_step(Solid(one_shell), fn)
     assert not step_export.check_step(fn, s.volume())["ok"]
+    sol, _, _ = step_export.mesh_to_solid(*prim.mesh_of(s))                      # the exporter makes two solids of it
+    export_step(sol, fn)
+    assert step_export.check_step(fn, s.volume(), n_solids=2)["ok"]
     real = step_export.check_step
     monkeypatch.setattr(step_export, "check_step", lambda fn, v, *a, **k: dict(real(fn, v, *a, **k), ok=False))
     rc = step_export.main([str(tmp_path / "o"), "--only", "demo", "--parts", "demo_shaft_1", "--jobs", "1", "--no-assembly"])
@@ -462,3 +465,17 @@ def test_bom_totals_equal_pack_totals(out):
     with open(os.path.join(out, "BOM.csv")) as fh:
         csv_tot = {r["name_or_ref"]: float(r["mass_g_total"]) for r in csv.DictReader(fh) if r["section"] == "total"}
     assert csv_tot == {m: t["mass_g"] for m, t in b["totals"].items()}
+
+
+def test_step_of_a_part_with_two_bodies_and_a_cavity(tmp_path):
+    """One shell for each body and a cavity as an inner shell: the dart of the D51 base (35 surfaces) was an invalid STEP
+    with 43 % of its volume lost while the exporter put them all into one shell."""
+    from build123d import export_step
+    from cad.lib import prim
+    s = (prim.box(-10, 10, -10, 10, -10, 10) - prim.box(-4, 4, -4, 4, -4, 4)) + prim.box(35, 45, -5, 5, -5, 5)
+    sol, _, _ = step_export.mesh_to_solid(*prim.mesh_of(s))
+    assert sol.is_valid and len(sol.solids()) == 2
+    fn = str(tmp_path / "two.step")
+    export_step(sol, fn)
+    assert step_export.check_step(fn, s.volume(), n_solids=2)["ok"]
+    assert abs(s.volume() - (8000 - 512 + 1000)) < 0.5

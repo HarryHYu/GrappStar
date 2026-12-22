@@ -29,7 +29,7 @@ if BASE not in sys.path:
 from cad.lib import Part, Joint, Allow, Clearance, prim  # noqa: E402
 from tools.params import load_params  # noqa: E402
 
-SKIP_DEFAULT = {"demo", "sensors", "spincast", "winch", "motor"}     # show build (dart-v1): the sensors subsystem (AS5600, SW_GAP, SW_RAIL_LOW) is out
+SKIP_DEFAULT = {"demo", "sensors", "spincast", "winch", "motor", "hardware", "rig"}     # show build (dart-v1): the sensors subsystem (AS5600, SW_GAP, SW_RAIL_LOW) is out
 D51_NAMES = ["frame", "motor", "drum", "launch", "winch"]   # D51 MVP (params BUILD == "D51"), D52 reel: winch.drop() removes the D50 parts
 
 

@@ -30,7 +30,7 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | `arm` refused `NOT_READY` | the draw was stopped half way | send `cock` again, it carries on |
 | `LIMIT` with "carriage pushed off its stop" in a tow | the dart is close: the line turns over the front of the launcher and pushes the carriage back | tow with a lower `max_n`, or drive the rover closer first |
 | The shot comes only after half a minute | after a power cut or with one spring the base looks for the release step by step | normal |
-| The drum does not wind | the collar does not screw in | launcher empty, battery out, the two bits of filament out of the small gear, hand crank clockwise: the collar must walk into the drum's teeth within about a tenth of a turn of the crank. If not: the rubbing finger on the collar has no grip, or the coarse thread is stiff |
+| The drum does not wind | the collar does not screw in | launcher empty, battery out, the two bits of filament out of the small gear, hand crank clockwise: the collar must walk into the drum's teeth within a fifth to a quarter of a turn of the crank. If not: the rubbing finger on the collar has no grip, or the coarse thread is stiff |
 | Loose loops at the drum after a shot | the drum's rubbing finger has no grip | set it again; the line should pull off the free drum with about the weight of 50 g |
 | The launcher is drawn and must be emptied | there is no way back, only a shot | line tied on, area clear: `cock`, look at the dart from 2 m away, `cal seated`, red safety bar out if it was in, `arm`, `fire`. If it cannot fire: the manual unload in section 2. Never let the carriage go by hand |
 

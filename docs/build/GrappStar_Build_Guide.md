@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-23 08:22 Sydney time from commit `78c2565`.
+Built 2026-12-23 08:46 Sydney time from commit `f885063`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -359,7 +359,7 @@ Only one kind of screw: M3 x 8. Brass inserts M3 x 4 x 5. 40 screws and 16 inser
 | Pull springs, 165 mm long and 16 mm thick (Century C-243, Bunnings 0487961) | 1 to 3 | between the front rail and the yoke; the machine works with 1, 2 or 3 |
 | One-way bearing, 20 mm hole, 47 mm outside | 2 | one in the drive gear, one in the big gear |
 | Car wiper motor with its white wheel and its steel pin | 1 | behind the motor plate, printed cover instead of the steel one |
-| Filament 1.75 mm, plain PLA | about 0.5 m | keepers of pins and rings; two 30 mm bits are the fuse of the drive |
+| Filament 1.75 mm, plain PLA | about 1 m | two 40 mm bits are the fuse of the drive (new ones every 10 shots with three springs); 40 mm bits with two melted heads keep pins, axle and rings on |
 | Rope: Dyneema braid, 1 mm thick | 12 m | on the drum; the other end is tied into the dart |
 | Computer board ESP32-S3 DevKitC-1 | 1 | electronics box |
 | Motor driver BTS7960 (IBT-2, the one with the big heat sink) | 1 | electronics box |
@@ -884,7 +884,7 @@ Either works; the lower one saves 0.7 kg and 11 hours. (At 100 % the weakest pla
 3. Stop half way and let go of the crank: nothing moves. Turn the crank back: it turns free and the sled stays. (This is the backstop. It must never slip.)
 4. Turn on. After a little more than one full turn from the start the sled comes free. Without springs it just stays at the rear. Push it to the front by hand.
 5. Do this ten times. Then once more, slowly, with the red bar (18). At the rear end two lines are cut into the left edge of the rail, with the word BAR between them. When the front edge of the yoke stands between the lines, stop and push the bar from the left through the REAR window of the rail and out on the other side, right in front of the yoke. Pull at the yoke: it cannot come forward any more.
-6. Try the bar in the FRONT window too. It is for a draw that ends early, as the motor does it later with one spring. Rule: **the window just in front of the yoke, never one behind it.**
+6. Try the bar in the FRONT window too. It is for a draw that ends early, as the motor does it later with one spring. Rule: **the window just in front of the yoke, never one behind it. None free: no hand goes near.**
 
 ![Seen from the left and from above. The second line is still under the yoke: when the yoke's front edge reaches it, the sled flies.](../../base/stages/4_launcher/img/mark.jpg "62 mm")
 
@@ -3504,7 +3504,7 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | `arm` refused `NOT_READY` | the draw was stopped half way | send `cock` again, it carries on |
 | `LIMIT` with "carriage pushed off its stop" in a tow | the dart is close: the line turns over the front of the launcher and pushes the carriage back | tow with a lower `max_n`, or drive the rover closer first |
 | The shot comes only after half a minute | after a power cut or with one spring the base looks for the release step by step | normal |
-| The drum does not wind | the collar does not screw in | launcher empty, battery out, the two bits of filament out of the small gear, hand crank clockwise: the collar must walk into the drum's teeth within about a tenth of a turn of the crank. If not: the rubbing finger on the collar has no grip, or the coarse thread is stiff |
+| The drum does not wind | the collar does not screw in | launcher empty, battery out, the two bits of filament out of the small gear, hand crank clockwise: the collar must walk into the drum's teeth within a fifth to a quarter of a turn of the crank. If not: the rubbing finger on the collar has no grip, or the coarse thread is stiff |
 | Loose loops at the drum after a shot | the drum's rubbing finger has no grip | set it again; the line should pull off the free drum with about the weight of 50 g |
 | The launcher is drawn and must be emptied | there is no way back, only a shot | line tied on, area clear: `cock`, look at the dart from 2 m away, `cal seated`, red safety bar out if it was in, `arm`, `fire`. If it cannot fire: the manual unload in section 2. Never let the carriage go by hand |
 
@@ -3563,9 +3563,9 @@ Photo rule: for a caliper reading, take a photo with the caliper on the part and
 
 | Item | What it is | Used for |
 |---|---|---|
-| C1 M3 x 8 screws | count them: 40 for the base, 5 for the dart | everything |
+| C1 M3 x 8 screws | count them: 40 for the base (43 if the old screws of the wiper motor's cover are gone), 5 for the dart | everything |
 | C2 Two one-way bearings CSK20PP | steel rings, 47 mm outside, 20 mm hole | base, stages 1 and 4 |
-| C3 M3 brass inserts | count them: 16 for the base, 7 for the dart, 6 for its fit test | everything |
+| C3 M3 brass inserts | count them: 23 for the base (16 if the ones in the PLA try parts are pulled out and used again), 7 for the dart, 6 for its fit test. How wide and how long is one? | everything |
 | C7 Resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k; a 1 uF capacitor | small parts with coloured rings, meter each on ohms | base electronics |
 | C8 Fuse holder for a wire, with a 1 A fuse | | video receiver on the rover |
 | C9 Round power plug 5.5 x 2.5 mm with two wires | the same size as the plug of the Jetson's own supply | Jetson on the battery |

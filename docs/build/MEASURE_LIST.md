@@ -27,9 +27,9 @@ Photo rule: for a caliper reading, take a photo with the caliper on the part and
 
 | Item | What it is | Used for |
 |---|---|---|
-| C1 M3 x 8 screws | count them: 40 for the base, 5 for the dart | everything |
+| C1 M3 x 8 screws | count them: 40 for the base (43 if the old screws of the wiper motor's cover are gone), 5 for the dart | everything |
 | C2 Two one-way bearings CSK20PP | steel rings, 47 mm outside, 20 mm hole | base, stages 1 and 4 |
-| C3 M3 brass inserts | count them: 16 for the base, 7 for the dart, 6 for its fit test | everything |
+| C3 M3 brass inserts | count them: 23 for the base (16 if the ones in the PLA try parts are pulled out and used again), 7 for the dart, 6 for its fit test. How wide and how long is one? | everything |
 | C7 Resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k; a 1 uF capacitor | small parts with coloured rings, meter each on ohms | base electronics |
 | C8 Fuse holder for a wire, with a 1 A fuse | | video receiver on the rover |
 | C9 Round power plug 5.5 x 2.5 mm with two wires | the same size as the plug of the Jetson's own supply | Jetson on the battery |

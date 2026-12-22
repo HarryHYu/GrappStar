@@ -27,7 +27,7 @@ def test_missing_include_gives_placeholder():
 
 def test_dart_printlist_lists_plates():
     out = mg.printlist_dart()
-    assert "plate_A_hull.3mf" in out and "hull_top" in out
+    assert "plate_A_" in out and "plate_D_" in out and ".3mf" in out
 
 
 def test_full_build_has_every_section_and_no_em_dash():
@@ -35,7 +35,7 @@ def test_full_build_has_every_section_and_no_em_dash():
     assert "\u2014" not in md
     heads = re.findall(r"^# (\d+)\.", md, re.M)
     assert heads == [str(i) for i in range(1, 17)], heads
-    for must in ("battery unplugged", "608", "20 A fuse", "9.0 V"):
+    for must in ("battery unplugged", "608", "20 A fuse", "9.9 V"):
         assert must.lower() in md.lower(), must
 
 

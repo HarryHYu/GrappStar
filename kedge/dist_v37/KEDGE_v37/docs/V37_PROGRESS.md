@@ -370,3 +370,119 @@ EDGES and WALLS: see the results below.
   the run sheet's counts match the CAD.
 - Renders: out37/review c01 (tie block), c02 (section through the line, y 1.5), c24 (section z -3), c30 (the window from behind), c31
   (section x 152: the block's r 3 fillets into the bay floor), c27 / c27b (left / right drill: nut, jam insert, pocket).
+
+## Round 4 (coordinator review of round 3, 21 to 22 Dec): every item, what was done, checked on the meshes
+
+BLOCKING
+- N1 line threading (confirmed: round 3's line had to go 1.4 mm over the bar under deck 1, so it could not be threaded). Now the line runs
+  round a HORIZONTAL U TUNNEL round a VERTICAL POST printed in the frame's tie block (PPA-CF, no pin, no screw): tunnel centreline r 4.4,
+  bore Ø3.0, post Ø5.8, axis at (156, 0, -3.0); the two mouths are in the frame's aft face at y +-4.4, bell-mouthed r 1.2; the block is
+  x 148.4 to 156, |y| <= 8.0 (0.9 of wall outside the bells), z -7.6 to 0.1 (0.3 under deck 1), r 1.0 on its top and front edges and r 3
+  root fillets into the JST block (the bay floor, which runs into the rails and keel). The post meets the tunnel's floor and roof in the
+  bore's own r 1.5 round (roots r >= 1 everywhere on the load path). The tail cover's window is a horizontal stadium 11.0 x 3.2 (z -4.6
+  to -1.4), r 0.4 outside / r 1.0 inside, 1.0 wider for the cover's inner 2.4 (room for the threader's tail; the outer 1.6 keeps 11.0, r
+  6.81 at most at the face, inside the pusher's Ø14 hole). Through it you see both mouths. The bowline sits about 3.5 behind the tail
+  face; the loop runs free round the post, so the knot goes where the line pulls it (y 1.5, into base's yoke line bore, as rounds 1 to 3).
+  THREADING PROVED on the meshes (threader37.py, in run_all37.sh, fails the pipeline on any contact): the printed threader (fit coupon,
+  two of them: a 1.4 x 1.4 needle for 125 deg with a rounded tip, then a 0.8 x 1.4 tail strip for 55 deg, the line's end taped along its
+  outside; modelled as the strip + line + tape envelope, 2.07 x 1.5 with square corners) turned 0 to 360 deg round the post's axis in 2 deg
+  steps, with the tail cover ON, against the frame, tail cover, decks, BNO085, JST headers, capacitor, covers, inserts and screws: no
+  contact anywhere, least clearance 0.20 mm (to the frame at 160 deg). Render out37/review/c32_line_threader.png (sections at 0, 90, 180,
+  200 deg). The first sweep found the tail 0.03 from the window's ends where it leaves a mouth: the window was widened inside the cover
+  (above), and the bore went 2.8 -> 3.0. Coupon: the two threaders and a paperclip FORMER (a post that bends a standard paperclip into the
+  same half ring; no straight ends: a straight end cannot follow the turn). Run sheet step 4.13 (a) to (f): what you see, tape the line on,
+  tip into the left mouth, push it round with tweezers or a small screwdriver on its outer edge, take the tip at the right mouth, pull
+  through; no tension needed at any point, the dart lies on its belly.
+  POLISH: the first time, a strip of fine sandpaper (2 mm, grit out) taped to the threader is pulled through the same way and sawn with
+  both ends held together where the knot will sit: that is exactly where the line bears (the post side of the tunnel and the inner lip of
+  each mouth); the line bears nowhere else (check37 line_tie: 1.11 from the tail cover, 2.8 from deck 1).
+  STRENGTH (calc37, 75 N): the post as a half disc built in above and below, M = F h / 8: 6.0 MPa nominal, 7.9 MPa at its roots (Kt
+  1.31), ACROSS the layers: SF 2.5 on 20; shear at its two roots 4.3 MPa (SF 3.5 on 15 across the layers); the line on the post 10.8 MPa,
+  D/d 4.8 (Dyneema keeps about 70 %); the block's root on the bay floor 3.0 MPa peak (SF 6.6), the floor 2.1, the rails 0.6.
+  LAUNCHER: see the results below.
+SHOULD FIX
+- N2 leg backlash: the leg couplers' stub sockets are SNUG: round Ø3.10 (stub + 0.10), flat 1.03 from the axis (the stub's 1.00 + 0.03,
+  FIT snug); they still come off with the M3 x 8 pull (slide fit along the stub). Coupon row J: three D holes (flat gap 0.02 / 0.03 /
+  0.05) for the real leg N20 stub. The right coupler's pull hole is now the left's mirror (it was cut from the wrong end: a 0.1 skin over
+  the socket). Run sheet section 5: when the M3 stops (its tip on the stub's end, the head about 2.3 out from the skin), stop turning and
+  pull; turning on would jack against the N20.
+- N3 drill leads: the rail's lead slot is a vertical stadium 1.0 x 2.4 (x 60.65 to 61.65, z 13.1 to 15.5; ends at x 61.65 <= 61.8,
+  1.2+ of rail over it), the two Ø1.1 leads one above the other: 1.0 wide, it GRIPS them, so the outside span keeps the length it is
+  set to. That length is set once at step 4.9, before the covers (marked 20 mm from each solder joint, pulled back to the slot's outer
+  edge); the service loop is laid flat along deck 2's edge at the same step. The span is modelled at its FIXED length (a cubic from the
+  slot, leaving out and up, to the arm's hole along its axis, its handles solved for the length at every angle): 9.6 / 10.0 mm, an easy
+  curve folded (the longest reach, chord 7.8), bowing up and out as the pod deploys (chord 4.2 at 25 deg). check37: 0.44 clear of the
+  arm, auger, frame, lid, covers and cap at every degree. (First version: the length was set at the deployed angle, which is the short
+  reach; folded it would have pulled tight through the arm: found by check37, -0.42.) The lid's lead notch is 0.9 longer aft and the
+  leads rise at x 61.6 inside it (check37 found 0.48 mm3 of lead in the lid's rear tab). Step 4.17: the motor slides into its tube and the
+  arm slides along its leads; nothing is pushed through the slot blind.
+- N4: the drill motor sits 0.15 off its post again (POST_GAP); the hub's bore roof has a FLAT ring (r 7.0 to 8.15) square to the axis in
+  front of the gearbox, so the gearbox's corners (r 7.8) bear on a flat face, not on the 45 deg roof.
+- N5: take-apart order (run sheet section 5): power plug out, line, tail cover (it locks the covers), belly cover, leg couplers (M3
+  pull), lift the leg by hand (it turns free on the bare stubs), top cover off under it, leg down, holder screw out, the holder and
+  N20 drop out, leg off; then pods, decks.
+- N6 stale notes, all fixed: deck 2 (on the ledges, its tongues run through the cover), the lid (step 4.10, its lead notches), the cap
+  (either head), the top cover (its hooks stop behind the lid's rear tabs, the tail cover locks it), the belly cover (locked by the tail
+  cover), the frame's tie description, the tail cover's window; hardware.json: paperclips 4 (2 lock wires, 1 coupon row G, 1 spare
+  threader). retired37.py has patterns for each.
+- N7 the right drill's insert (gearbox side) sat 1.37 to 6.37 from the gearbox face: now 2.50 to 7.50 (the right auger's hex pocket
+  1.13 further out; nut gauge R, two notches, 7.50 thick, its slot passes the insert); the left drill is unchanged (gauge L, 6.37). Run
+  sheet step 4.17: run an insert down each shaft by hand first: the thread must reach within 2.5 of the face; a collar up to 3.2: the nut
+  1.5 turns further out (0.75, inside the pocket's 1.2 float). Coupon: the INSERT WRENCH (a block with a split Ø4.1 hole, squeezed with
+  pliers on the knurl).
+- N8 acute outer edges: the CAD chamfer failed on all five spots (faceted solid) and edgefix37's mesh chamfer cannot reach them (a side
+  face under 0.25 wide). New roundoff37.py: a local morphological OPENING of the print mesh with a ball r 0.5 in a 4.4 mm box round each
+  spot (erode by 0.5, dilate by 0.5 with exact distance transforms on a 0.05 grid; the cutter is everything more than 0.075 outside the
+  opened solid, so untouched faces stay exactly as they were): every convex edge there becomes r 0.5, fins under 1.0 go; it meets the
+  old faces at about 30 deg. 22 spots on the frame (the review's five, both sides, plus three the scan found next), 5.1 mm3 off. The
+  edge scan was also wrong at such spots: it judged a turn from the faces whose CENTRES lie within 0.3 mm, so beside a long facet a
+  0.001 mm2 sliver decided; now any face within 0.3 mm counts (weight its area up to the 0.3 ball's section) and a side with less than
+  0.015 mm2 (a step under 0.05) is a boolean's micro step, not a corner (edges37.py). Results below.
+MINOR
+- The nose putty model is trimmed to the nose's hollow (it overlapped the TPU by 8 mm3).
+- The 3-pin JST header: its top (z -7.3) is under the tie block's base (z -7.6) over its whole length now (y -6.8 to -1.8): the block is
+  its roof.
+- Leg cheek C (the stub exit slot over 2.1 of the cheek's 3.4): calc37, conservative (the round's reaction all on the closed 1.3 past
+  the slot, its 2.5 bridge sheared on two planes across the layers): driving at the motor's 0.21 N m stall SF 1.2; the sim's held
+  righting peak (0.61 N m, the worm holding) SF 0.4 (the same model gives v36's unslotted cheek 1.1); a hard landing far over (the same
+  D flat in every version since v34: that item stays open). Bench check added (run sheet section 9): 0.5 kg hung on the leg pad,
+  motor off, the slots must not open; if they do, print the leg in PPA-CF (same file).
+- The righting / tow sim now takes its job from the final CAD (simjob37.py, in run_all37.sh before the sim): hull = the folded dart
+  minus the pods and the leg (round 3 ran hull 199.2 g, CG x 82.9 from an earlier mass state; the final round 3 hull was 199.7 g, x 82.73).
+- Also found: poly_tube (the leads' and wires' meshes) re-merged float32 vertices and broke short tubes (not a volume): fixed.
+
+### Round 4 results (out37, 22 Dec, final)
+
+- check37 CLEAN at 1 deg with every slide: static none, swing none; stops deploy +1 deg 10.7 mm3, +2.5 deg 37.9, fold -3 deg 9.2, leg
+  rest +2 deg 93.5, leg fold -2 deg 585 (they catch); drill leads at their fixed length 0.44 clear at every degree (9.6 / 10.0 long,
+  chord 7.8 folded to 4.2); LINE TIE: the line 1.11 from the tail cover and 2.8 from deck 1, the strands inside r 4.48 and the window
+  r 6.81 at the pusher face (its hole r 7).
+- threader37: the threader turned 0 to 360 deg in 2 deg steps with the tail cover on: no contact, least clearance 0.20 (frame, 160 deg).
+- Mass 254.9 g at 100 % (printed 121.3: PPA-CF 76.5, PETG 15.8, TPU 7.2, PLA 21.9), CG folded x 82.41, z +1.02 (round 3: 254.5 g, x 82.33).
+- calc37 at 75 N: post 6.0 MPa nominal, 7.9 peak across the layers (SF 2.5 on 20), shear 4.3 (SF 3.5 on 15); line on the post 10.8 MPa,
+  D/d 4.8; block root 3.0 MPa peak (SF 6.6); bay floor 2.1; rails 0.6; deploy stop 200 N a pod (6.2 MPa peak); drill drive unchanged
+  (18 N a flat at the stall, the jam insert holds 0.23 N m against the 0.13 stall); leg cheek: see N2 / minor.
+- WALLS (walls37, ball 1.2): frame 1.97 mm3 (round 3 2.3; the same slivers: nose seat x 15, pad floor edge x 152 to 156; nothing at the
+  tie block or the round-offs), tail cover 12.7 (its 0.9 floor under the screw heads, by design), top cover 0.37, arms 0.47, augers
+  9.5 (by design), leg 0.02, everything else 0 to 0.06.
+- EDGES (edges37, corrected selection, see N8): frame 81.3 mm exposed (knife 1.1); the review's five spots, both sides, 10.2 mm left
+  (the same scan on the round 4 geometry before the round-offs: 48.8 mm; the frame 123.3), the sharpest of what is left there a 101 deg
+  turn (79 deg inside, at the front block's aft end); all parts but the auger threads 239.1 mm (before the round-offs 280.6). Left on
+  the frame: mostly 90 deg corners (the rail's 0.15 arm-clearance step x 48 to 67, the nose seat x 19 under the TPU nose), one 1.7 mm
+  135 deg spot at (25.1, 11.6, 15.4); tail cover 48.6 (the pad recess walls into the r 2.5 roll, 61 to 63 deg, as round 3).
+- ALL STEP VALID (the frame's STEP is the CAD solid without the mesh chamfers and round-offs: 0.02 % off the STL).
+- Wire room OK (min free / need 3.56).
+- LAUNCHER (base D51, DART_DX -8): FITS: no dart part meets any launcher part in any of 585 states; the rope clear of the yoke (line at y
+  1.5); only the rope against base's own line model (8.0 mm3, the same line twice); at HOME the dart rests on the cradle (0.0 mm3, 128 if
+  lowered 0.5).
+- Flight (D51): nose first in every case; worst AoA 18.6 / 30.2 deg at 1.5 / 0.25 N line drag (31.5 with the bought parts aft); range at
+  34 deg 5.2 / 8.0 m.
+- Righting / tow sim, job from the final CAD (hull 199.9 g, CG x 82.82, z -1.49, pods 24.9 g, leg 5.2 g, line at z -3.0): righted loam
+  80/80, sand 20/20, poses 30/30, fixed paths 40/40; deploy worm 0.00 N m, the stops take the tow (4.6 N m median in loam).
+- Pack: fit coupon plate 0 (PLA, 59.4 g, about 1.8 h, 27 pieces: + row J, gauge R, the insert wrench, two threaders, the former) and
+  0b (TPU rings), then plates A to E 121.4 g, about 10.5 h; run sheet KEDGE_v37_run_sheet.pdf (8 pages: the line threading step 4.13,
+  the lead length step 4.9, the nut gauges and the collar check, take-apart order, the leg cheek check). retired37: no retired words;
+  hardware 5 M3 x 8, 7 inserts (5 heat-set + 2 jam), 2 nuts, 4 paperclips, the run sheet's counts match the CAD.
+- Renders: out37/review c01 (tie block and mouths), c02 (section y 0 through the post), c24 (section z -3: the U round the post), c30
+  (the window from behind), c31 (section x 154: both legs of the U, the block's r 3 fillets), c32 (the threader's turn), c25 / c26 (the
+  leads folded / deployed), c27b (right drill: insert 2.5 off the gearbox face).

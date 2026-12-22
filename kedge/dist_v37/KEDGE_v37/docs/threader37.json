@@ -1,0 +1,29 @@
+{
+ "what": "v37 round 4 (review N1): PROVE that the tow line can be threaded from outside round the post in the frame's tie block.",
+ "r_centre": 4.4,
+ "needle_deg": 125.0,
+ "tail_deg": 55.0,
+ "needle_section": [
+  -0.72,
+  0.72,
+  0.72
+ ],
+ "tail_section": [
+  -1.02,
+  1.05,
+  0.75
+ ],
+ "bore": 3.0,
+ "window": [
+  11.0,
+  -4.6,
+  -1.4
+ ],
+ "overlaps": {},
+ "least_clearance_mm": 0.204,
+ "least_at": [
+  "frame",
+  160.0
+ ],
+ "ok": true
+}

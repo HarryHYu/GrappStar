@@ -52,7 +52,7 @@ P = dict(
     SLEEVE_BORE=16.3, SLEEVE_WALL=1.2, MOTOR_GB_L=9.0,
     FLIGHT_D=16.0, D_PITCH=12.0, D_CORE0=9.6, D_CORE1=6.0, D_TAPER=14.0, D_TAPER_F=14.0, D_TIP_R=0.3, D_TIP_FLIGHT_H=1.2, D_FLIGHT_GAP=1.2,   # 20 Dec 2026 (Harry): SHARP point (Ø0.6); the full thread now runs down to where the point starts (D_TAPER_F 22 -> 14) and on down the point to 1.2 from the tip, 1.2 high there: getting the tip into the dirt is the hard part, once the first turn bites the screw pulls the pod in (replaces the v36 blunt dome r 2.6)
     D_LOAD_DEG=45.0, D_LEAD_DEG=30.0, D_LAND=0.6, D_SPINE_BORE=3.1, D_SPINE_WALL=0.8, D_NECK=9.0,   # v37 round 3: spine bore Ø3.1, a clearance bore (v37 Ø2.6 self-tapped the shaft's thread)
-    NUT_AF=5.5, NUT_T=2.4, NUT_N=1, NUT_FLOAT=1.2, JAM_BORE=5.0, DTERM=1.2, POST_GAP=0.4,   # v37 round 3: ONE M3 nut on the shaft drives a hex pocket with 1.2 of float each way, a brass insert screwed on behind it jams it (no buying: Harry has 2 nuts); the motor 0.4 off its post
+    NUT_AF=5.5, NUT_T=2.4, NUT_N=1, NUT_FLOAT=1.2, JAM_BORE=5.0, DTERM=1.2, POST_GAP=0.15,   # v37 round 3: ONE M3 nut on the shaft drives a hex pocket with 1.2 of float each way, a brass insert screwed on behind it jams it (no buying: Harry has 2 nuts); round 4 (review N4): the motor 0.15 off its post (0.4 let it rattle about 1 mm with the hub's roof)
     # body
     WAIST=13.15, RAIL_T=2.0, RAIL_T_LO=1.5, Z_RS=-10.0, X_FB=44.0, X_TB=152.0, X_TP=156.0, X_TC=65.0, KEEL_Z=-19.6, KEEL_W=3.15, COVER_T=1.2,
     # rails 2.0 thick above z -10 (inner face |y| 11.15; local 1.5 pockets at the BNO085 and the BMS), 1.5 below (the cells leave no more room
@@ -65,7 +65,7 @@ P = dict(
     CELL_D=18.66, CELL_L=36.87, CELL_Z=-9.0,     # v37: cells and decks 0.2 up (keel 1.2 under the cells)
     CONTACT=3.6, MIDPLATE=0.3,
     LOCK_WIRE_D=1.0,                            # v37 round 2: the drill auger's lock wire (steel, a straightened paperclip)
-    TIE_X=153.6, TIE_Z=-3.0, TIE_Y=1.5, TIE_BAR_D=4.0, TIE_CH=1.6, TIE_SLOT=2.4, TIE_W=4.5, TIE_WIN=(3.2, -6.2, 0.2),   # v37 round 3: the line wraps a Ø4 PPA-CF bar across a 2.4 slot in the frame's tie block (bar centre x, z, y: 1.5 left as rounds 1-2, so the line runs into base's yoke line bore); 1.6 channel round it; block half width 4.5; the tail cover's window (width, z0, z1) inside the pusher's Ø14 hole
+    TIE_Z=-3.0, TIE_Y=0.0, TIE_R=4.4, TIE_BORE=3.0, TIE_W=8.0, TIE_MOUTH_R=1.2, TIE_WIN=(11.0, -4.6, -1.4), TIE_KNOT_Y=1.5,   # v37 round 4: the line runs round a HORIZONTAL U tunnel (centreline r 4.4, bore 3.0: room for the threader's tail and the taped line) round a printed post (Ø5.8) in the frame's tie block (|y| 8.0: 0.9 of wall outside the mouths' r 1.2 bells), its two mouths in the frame's aft face at y +-4.4; the tail cover's window (width, z0, z1) inside the pusher's Ø14 hole; the knot sits where the line pulls it (into base's yoke line bore, y about 1.5)
     CAP_D=8.0, CAP_L=12.0, BALLAST_G=14.6, BAL_RHO=9.0,
     RHO=dict(PPA=1.20, PETG=1.27, TPU=1.21, PLA=1.24),
 )
@@ -83,6 +83,7 @@ FIT = dict(
     snap=0.45,     # how deep the TPU nose's bead sits in the spigot's groove (= the nose's stretch going on)
     wire=0.15,     # radial play each side of the drill's lock wire in its ring channel (v37 round 3: 0.15, more than the hub's 0.2 radial play on the bushing over two sides, so a side load lands on the bushing, not the wire)
     grip=0.15,     # on the diameter, TPU parts pressed into PPA-CF (the leg plugs): they hold by the TPU's squeeze and pull out with a screw
+    snug=0.03,     # round 4 (review N2): the leg coupler's socket on the leg N20's stub: the D flat's gap (the round part +0.10 on the diameter); slides on, no turning play, pulls off
 )
 FIT.update(json.loads(os.environ.get("KOV_FIT", "{}")))                                  # (v37 round 2: KOV_FIT used to land in P, not in FIT)
 P["FIT"] = FIT
@@ -264,6 +265,14 @@ def _extra(sgn, joint, mass_g, material, explode, print_dir):
 # edgefix37.py (exact mesh booleans: the kernel's own chamfer fails on most of these edges, which sit on faceted surfaces). The STEP
 # keeps the CAD solid without them. EDGES_FIX=off builds without; refresh the list after a scan: merge_edges37.py OUT
 _FXP = os.environ.get("EDGES_FIX", os.path.join(os.path.dirname(os.path.abspath(__file__)), "edges_fix37.json"))
+# round 4 (review N8): the acute outer edges that neither the kernel's chamfer (faceted CAD) nor edgefix37's mesh chamfer (a side face
+# under 0.25 wide) can reach are rounded r 0.5 by a local opening of the print mesh (roundoff37.py), boxes 4.4 mm round these points
+# (the review's list, both sides): the lobe tops over the leg plug bores, the cheek pockets' lips, the front block's aft ends where
+# the horn's path cuts the skin, the flute's ends, the rail tops at the tail; then the lower lobes' aft corners, the frame's top beside
+# the leg's groove at x 40 and the lobes' outer top corners (the scan's next three)
+ROUND_SPOTS = {"frame": [p for s_ in (1, -1) for p in ((36.25, s_ * 13.6, 16.05), (36.25, s_ * 16.8, 16.05), (38.0, s_ * 13.2, 16.5), (40.6, s_ * 13.2, 16.5),
+                                                       (42.1, s_ * 20.3, 0.65), (42.1, s_ * 24.0, 0.65), (26.6, s_ * 6.5, 20.5), (152.2, s_ * 15.0, 14.3),
+                                                       (41.7, s_ * 19.4, -7.0), (39.9, s_ * 5.9, 21.1), (42.2, s_ * 25.7, 16.3))]}   # and three the scan found next
 EDGE_FIX = json.load(open(_FXP))["parts"] if _FXP != "off" and os.path.exists(_FXP) else {}
 EDGE_LOG = {}
 
@@ -315,6 +324,10 @@ def add(name, solid, group, color, pos=(0, 0, 0), axis=None, deg=(0, 0), note=""
         m, rep_ = edgefix37.mesh_chamfer(m, EDGE_FIX[name]); EDGE_LOG[name] = rep_
         print("  edge chamfers %-14s %d edges, %.1f mm (0.6: %d, 0.4: %d, 0.25: %d), left %d, %.1f mm3 off%s" % (name, rep_["edges"], rep_["mm"], rep_["at_0p6"],
               rep_["at_0p4"], rep_["at_0p25"], rep_["skipped"], rep_["removed_mm3"], ("  REJECTED " + rep_["rejected"]) if rep_.get("rejected") else ""), flush=True)
+    if printable and name in ROUND_SPOTS and os.environ.get("EDGES_FIX") != "off":       # round 4 (review N8): acute edges neither chamfer reaches
+        import roundoff37
+        m, rr_ = roundoff37.round_spots(m, ROUND_SPOTS[name], r=0.5, half=2.2, h=0.05); EDGE_LOG[name + "_roundoff"] = rr_
+        print("  round-off %-17s %d spots (r %.1f opening), %.2f mm3 off, watertight %s" % (name, len(ROUND_SPOTS[name]), rr_["r"], rr_["removed_mm3"], m.is_watertight), flush=True)
     m.export(os.path.join(OUT, name + ".stl"))
     if step and printable and DO_STEP:
         export_step(solid, os.path.join(OUT, name + ".step"))
@@ -363,7 +376,23 @@ NOSE_K = (R - P["NOSE_R0"]) / P["NOSE_L"]
 # v37 round 3 (review B2): the drill leads leave each rail by a stadium slot x 60.6..63.2, z 14.0..15.4 (two leads side by side), aft of
 # the arm head's sweep (r 10.64 from the pivot; the slot is 11.5+ out) with 1.66..2.6 to the folded hub (v37's z 12 holes: 0.53 to the arm
 # shoulder, 0.77 to the hub); a gap in the lid ledge and a notch in the lid's edge let them up from deck 2; the service slack stays inside
-LEAD_SLOT = (60.6, 63.2, 14.0, 15.4)
+LEAD_SLOT = (60.65, 61.65, 13.1, 15.5)   # round 4 (review N3): a VERTICAL stadium 1.0 x 2.4, the two leads one above the other, ending 0.35
+                                         # ahead of the top cover (round 3's ran 1.2 under it, a 0.14 sliver over it) with 1.2+ of rail over it;
+                                         # 1.0 wide it GRIPS the Ø1.1 silicone leads, so the outside span keeps the length it is set to
+def lead_bezier(a, ta, b, tb, k, n=41):
+    """the drill leads' free span (round 4): a cubic from the slot's mouth a (leaving along ta) to the arm hole's exit b (arriving
+    against tb, the hole's outward axis); handles k x the chord. Returns points and length"""
+    a, ta, b, tb = (np.asarray(v, float) for v in (a, ta, b, tb)); ch = float(np.linalg.norm(b - a))
+    c1, c2 = a + k * ch * ta, b + k * ch * tb
+    t = np.linspace(0, 1, n)[:, None]
+    pts = (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * c1 + 3 * (1 - t) * t ** 2 * c2 + t ** 3 * b
+    return pts, float(np.linalg.norm(np.diff(pts, axis=0), axis=1).sum())
+def lead_k_for(a, ta, b, tb, L0):
+    lo, hi = 0.0, 8.0
+    for _ in range(50):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if lead_bezier(a, ta, b, tb, m)[1] < L0 else (lo, m)
+    return (lo + hi) / 2
 def flute_radial_trim(sd, r_of_x, x0=14.8, x1=20.3, n=8, grow=0.3):
     """v37: where the far-rest flute's vertical wall cuts a thin ring (the frame's nose seat, the nose's rear shell), the ring ended in
     a knife edge (the wall meets the ring's cone at 40 to 50 deg). This cutter makes that end radial instead: the strip between the
@@ -475,10 +504,19 @@ X_NUT = (sum(X_NA) / 2 - NUT_LEN / 2, sum(X_NA) / 2 + NUT_LEN / 2)       # the n
 # shaft's right-hand thread: toward the gearbox. Its insert goes on the gearbox side; the left-hand auger's (the mirror) on the tip side.
 # Drilling OUT then relies on the jam's preload (calc37).
 X_JAM_TIP = (X_NUT[1], X_NUT[1] + JAM_L)                                # left-hand auger: the insert on the tip side of the nut
-X_JAM_GB = (X_NUT[0] - JAM_L, X_NUT[0])                                 # right-hand auger: on the gearbox side (in the roof cone / hex)
-X_JB = (X_NA[1], X_JAM_TIP[1] + P["NUT_FLOAT"] + 0.1)                   # the tip-side insert's round bore (Ø JAM_BORE), the same float
-assert X_JAM_GB[0] - P["NUT_FLOAT"] > XS + 0.1                          # (the gearbox-side insert clears the gearbox face at any float)
-NUT_SET = X_NUT[0] - XS                                                # gearbox face to the nut's face (the nut gauge)
+# round 4 (review N7): the right drill's insert starts 2.5 from the gearbox face (not 1.37), so a short plain collar on the shaft
+# cannot stop it: the right auger's nut sits RH_SHIFT further out and its hex runs RH_SHIFT longer (the float is kept both ways)
+JAM_GB_MIN = 2.5
+RH_SHIFT = max(0.0, JAM_GB_MIN - (X_NUT[0] - JAM_L - XS))
+X_NUT_R = (X_NUT[0] + RH_SHIFT, X_NUT[1] + RH_SHIFT)                   # right-hand auger: its nut
+X_JAM_GB = (X_NUT_R[0] - JAM_L, X_NUT_R[0])                             # right-hand auger: its insert on the gearbox side (in the roof cone / hex)
+X_NA_R = (X_NA[0], X_NA[1] + RH_SHIFT)                                  # right-hand auger: its hex
+X_JB = (X_NA[1], X_JAM_TIP[1] + P["NUT_FLOAT"] + 0.1)                   # the left auger's tip-side insert bore (Ø JAM_BORE), the same float
+assert X_JAM_GB[0] - XS >= JAM_GB_MIN - 1e-6 and X_NUT_R[0] - P["NUT_FLOAT"] >= X_NA_R[0] and X_NUT_R[1] + P["NUT_FLOAT"] <= X_NA_R[1]
+NUT_SET = X_NUT[0] - XS                                                # gearbox face to the nut's face (the nut gauge): left drill
+NUT_SET_R = X_NUT_R[0] - XS                                            # right drill
+R_FLAT = 7.0                                                           # round 4 (review N4): the hub's roof starts with a FLAT ring r 7.0..8.15
+                                                                       # 0.3 ahead of the gearbox face (its corners at r 7.8 stop on it, not on a cone)
 assert P["JAM_BORE"] - JAM_D >= 0.6 and P["NUT_AF"] + 0.35 > JAM_D + 1.0
 # v37 round 2, LOCK WIRE (the auger must not walk off its arm when the point bites and the screw pulls, or when the tow pulls a drill
 # outward): a Ø1.0 steel wire lies in a ring channel made of a 0.45 groove round the arm's bushing and a 0.5 groove in the hub's bore,
@@ -502,9 +540,11 @@ TIP = XT0 + P["D_TAPER"]
 XC0 = TIP - P["D_TAPER_F"]
 P["AUGER_L"] = round(TIP - S0, 2)
 P.update(POD_XS=XS, POD_S0=S0, POD_TIP=round(TIP, 2), HUB_D=HUB_D, SHAFT_END=SHAFT_END, D_HOLD=[round(XR, 2), round(XC0, 2)],
-         NUT_POCKET=[round(X_NA[0], 2), round(X_NA[1], 2)], NUT_AT=[round(X_NUT[0], 2), round(X_NUT[1], 2)], NUT_SET=round(NUT_SET, 2),
+         NUT_POCKET=dict(left_hand_auger=[round(X_NA[0], 2), round(X_NA[1], 2)], right_hand_auger=[round(X_NA_R[0], 2), round(X_NA_R[1], 2)]),
+         NUT_AT=dict(left_hand_auger=[round(X_NUT[0], 2), round(X_NUT[1], 2)], right_hand_auger=[round(X_NUT_R[0], 2), round(X_NUT_R[1], 2)]),
+         NUT_SET=round(NUT_SET, 2), NUT_SET_R=round(NUT_SET_R, 2),
          JAM_AT=dict(left_hand_auger=[round(X_JAM_TIP[0], 2), round(X_JAM_TIP[1], 2)], right_hand_auger=[round(X_JAM_GB[0], 2), round(X_JAM_GB[1], 2)]),
-         JAM_POCKET=[round(X_JB[0], 2), round(X_JB[1], 2)], JAM_D=JAM_D, JAM_SET_GB=round(X_JAM_GB[0] - XS, 2))
+         JAM_POCKET=[round(X_JB[0], 2), round(X_JB[1], 2)], JAM_D=JAM_D, JAM_SET_GB=round(X_JAM_GB[0] - XS, 2), HUB_FLAT_RING=[R_FLAT, round(R_BORE, 2), round(X_ROOF0 - XS, 2)])
 CAP_Y0, CAP_Y1 = P["CAP_Y"]
 CPL_OUT = CAP_Y0 + 1.6                                     # coupler outer end (|y|), in the cap's blind bore (floor 1.2 behind it)
 # v37 round 3 (review S5 + B2): the drill motor's leads leave the arm by one straight Ø2.8 hole from the terminal space (behind the can)
@@ -568,8 +608,8 @@ def build_arm(side):
     arm = arm - Solid.make_cylinder(ARM_LEAD_D / 2, (b_ - k_).length + 3.5, Plane(origin=tuple(k_), z_dir=tuple(d_)))
     arm = arm - Solid.make_cone(ARM_LEAD_D / 2 - 0.05, ARM_LEAD_D / 2 + 0.8, 0.85, Plane(origin=tuple(b_ - d_ * 0.2), z_dir=tuple(d_)))   # 45 deg mouth (round 3: 0.8, the 1.5 one thinned the shoulder's rim)
     # v37 (Harry's plate U: the motor could move back 1.2 mm): a Ø2 post on the end wall, between the terminals, stops the can's back;
-    # round 3 (review M5): the post sits POST_GAP (0.4) behind the can, more than the hub's 0.2 to the shoulder: a push on the auger
-    # lands on the shoulder, never on the motor (the floating nuts carry no thrust either)
+    # round 4 (review N4): the post sits POST_GAP (0.15) behind the can (round 3's 0.4 let the motor rattle about 1 mm with the hub's
+    # roof cone); forward, the gearbox's corners stop on the hub's flat ring 0.3 ahead (R_FLAT). The nut floats, so no thrust either way
     arm = arm + cylx(2.0, P["DTERM"] - P["POST_GAP"] + 0.01, BW1 - 0.01, y=1.2, z=-0.8)
     arm = arm - (cylx(BUSH_D + 2.0, LW_XB[1] - LW_XB[0], LW_XB[0]) - cylx(2 * LW_RB, LW_XB[1] - LW_XB[0] + 2, LW_XB[0] - 1))   # lock wire groove
     if side < 0:
@@ -629,7 +669,7 @@ def D_bore_y(d, y0, y1, flat=None):
     c = cyly(d, y1 - y0, y0)
     return c - bx(-d, d, y0 - 1, y1 + 1, d / 2 - 0.5 if flat is None else flat, d)
 PLUG_FLAT_Z = 16.78                                        # v37: the leg plug's flat top (1.2 thick there; v36 ran out to a feather under the skin)
-LEG_CPL_FLAT = 2.28                                        # v37: the leg coupler's D flat (v36 2.5): it passes 0.05 under the plug bore's flat (round 3:
+P["LEG_CPL_FLAT"] = LEG_CPL_FLAT = 2.28                                      # v37: the leg coupler's D flat (v36 2.5): it passes 0.05 under the plug bore's flat (round 3:
                                                            # 2.23 -> 2.28, so 1.18 of wall stays over its stub socket's flat; walls37)
 def build_leg():
     hw = P["LEG_W"] / 2
@@ -920,11 +960,11 @@ def safe_sub(body, cut, tag=""):
     return body
 
 def lead_slot(s):
-    """the drill leads' slot through one rail (stadium in x-z, along y), both mouths flared 0.5 x 45 deg"""
-    x0, x1, z0, z1 = LEAD_SLOT; h = z1 - z0; c = x1 - x0 - h; xc, zc = (x0 + x1) / 2, (z0 + z1) / 2
+    """the drill leads' slot through one rail (a vertical stadium in x-z, along y), both mouths flared 45 deg; the grip between them"""
+    x0, x1, z0, z1 = LEAD_SLOT; w = x1 - x0; c = z1 - z0 - w; xc, zc = (x0 + x1) / 2, (z0 + z1) / 2   # round 4: vertical stadium
     def slab(ya, yb, grow=0.0, taper=0.0):
-        pl = Plane(origin=(xc, ya, zc), x_dir=(1, 0, 0), z_dir=(0, 1 if yb > ya else -1, 0))
-        return extrude(pl * SlotCenterToCenter(c, h + 2 * grow), amount=abs(yb - ya), taper=taper)
+        pl = Plane(origin=(xc, ya, zc), x_dir=(0, 0, 1), z_dir=(0, 1 if yb > ya else -1, 0))
+        return extrude(pl * SlotCenterToCenter(c, w + 2 * grow), amount=abs(yb - ya), taper=taper)
     yi, yo = 10.0, WY + 1.0
     cut = slab(s * yi, s * yo)
     cut = cut + slab(s * (WY - 0.05), s * (WY - 0.75), grow=0.7, taper=45) + slab(s * (RYT + 0.03), s * (RYT + 0.53), grow=0.5, taper=45)   # (the rail's outside is at 13.0 here)
@@ -1153,9 +1193,8 @@ def build_frame():
     for xa, xb in (X_D1B, X_D2):
         for s in (1, -1):
             body = safe_sub(body, bx(xa - 1, xb + 1, s * 9.4, s * (RYT - 0.05), -9.0, -2.0), 'bx(xa - 1, xb + 1, s * 9.4, ')
-    # v37 deck 2: rides on ledges under its edges with lips over them (no grooves in the 2.0 rails), 0.2 / 0.3 clearance; a wedge seat
-    # at the front (the slot closes to 1.1 over the last 6 mm, and 0.05 each side) holds it firmly whatever the print; the tail cover's
-    # pockets take its tail tongues. Ledge and lip undersides at 45 deg or <= 0.8 overhang (no supports in the frame)
+    # v37 deck 2: rides on ledges under its edges with lips over them (no grooves in the 2.0 rails); a wedge seat at the front (round 3:
+    # 1.6 -> 1.1 over 2 mm) holds it firmly whatever the print; its tail tongues run through slots in the tail cover (round 3: open-ended). Ledge and lip undersides at 45 deg or <= 0.8 overhang (no supports in the frame)
     yo = RYT + 0.3
     for s in (1, -1):
         ledge = bx(D2_FRONT - 1.0, X_TP, s * D2_LEDGE_Y, s * yo, D2_ZLT - 1.2, D2_ZLT)          # 1.2 thick, 0.9 overhang (clears the VTX and BNO085 by 0.2)
@@ -1226,7 +1265,7 @@ D2_X = (D2_FRONT + 0.4, X_TP - 1.6)                          # deck 2 as seated 
 DECK1_Y = 11.0                                               # deck 1 half width (0.15 to the rail faces; its edges run under the rail lips)
 D1_LIP = (X_D1B[1], 129.2, 10.4)                             # deck 1 edge lips on the rails: x from, x to (the BNO pocket starts at 129.3), inner |y|
 D1_X = (X_D1B[0] - 0.1, X_TP - 0.3)                          # deck 1: tongue tip 0.2 short of the slot end, tail 0.3 short of the cover
-TONGUE_1 = {1: (5.6, 9.2), -1: (4.2, 7.8)}                   # deck 1's two tail tongues (|y|, per side) into pockets in the tail cover (round 3: the left one 1.4 further out, 1.2 clear of the line window's flare)
+TONGUE_1 = {1: (5.6, 9.2), -1: (5.6, 9.2)}                   # deck 1's two tail tongues (|y|, per side) into pockets in the tail cover (round 4: both 1.4 further out, clear of the line window's flare)
 TONGUE_2 = (DECK2_Y - 2.0, DECK2_Y)                          # deck 2's two tail tongues (|y|; round 3, review M6: 2.0 wide, v37 1.65)
 TONGUE_L = 1.5                                               # tongue length past the cover's inner face (deck 1's pockets 2.0 deep; deck 2's run through the cover)
 D1_UP = FIT["slide"]                                         # v37 round 3 (review S1): deck 1 slides in 0.3 under the rail lips; the TPU clamps then push it up 0.3 against them
@@ -1250,21 +1289,22 @@ DECK_SCREW_Y = 6.5                    # cap boss / insert stations (x, z) on the
 TP_SCREW_Y, TP_SCREW_Z = 14.85, 3.4                        # v37 round 3: tail cover screws into inserts in the tail blocks (v37 round 1-2: in the old tie bar's bosses)
 JST = {"jst_loop": (1.8, 6.8, -17.2, -9.8), "jst_charge": (-6.8, -1.8, -17.2, -7.3)}   # v37: both headers on their sides on the bay floor, inside the belly hooks' path (y0, y1, z0, z1); 1.2 to the hooks' channel (|y| 8.05) and 1.2 of floor over the belly cover
 JST_X = (150.25, X_TP)                                          # header body x (mating face at the tail cover)
-# v37 round 3 LINE TIE (Harry, 21 Dec: "why do we need a screw for the rope... printing ppacf is much stronger"; "design it elegantly,
-# like a tapered smooth way so the force doesn't go into a sharp corner"): the line wraps a Ø4 PPA-CF BAR printed across a 2.4 slot in
-# a TIE BLOCK on the frame's centre line at the tail, threaded from OUTSIDE at any time through a window in the tail cover (no screw,
-# nothing opened). In at the top of the slot, over the bar, round its front (a 1.6 channel guides the end round), under it and out; a
-# bowline behind the tail face (inside the launcher pusher's Ø14 hole). The bar spans the slot (its load goes in the layers into both
-# slot walls, root fillets r 0.4); the block stands on the JST block, flush with its front and aft faces, with r 3 fillets at its
-# sides, and the JST block is the bay floor from rail to rail on the keel (r 3 fillets at its front corners with the rails): the tow goes
-# bar -> block -> JST block -> rails and keel. The mouth's edges are rounded r 1.5. The tail cover carries no tow.
-TIE_X, TIE_ZB, TIE_YC = P["TIE_X"], P["TIE_Z"], P["TIE_Y"]       # bar centre
-TIE_RB = P["TIE_BAR_D"] / 2; TIE_RO = TIE_RB + P["TIE_CH"]        # bar radius; the channel's outer radius round it
-TIE_HS, TIE_W = P["TIE_SLOT"] / 2, P["TIE_W"]                     # slot half width; block half width
-TIE_TOP = DECK1 - 1.2 - 0.3                                       # block top 0.3 under deck 1 (deck 1 closes the slot's top)
-TIE_FW = 1.6                                                      # wall in front of the channel
-JST_BLK = (TIE_X - TIE_RO - TIE_FW, -7.3)                         # JST block front x (= the tie block's front), top z
-assert TIE_X + TIE_RB <= X_TP - 0.3 and TIE_ZB + TIE_RB + 1.2 <= DECK1 - 1.2 + 0.05
+# v37 round 4 LINE TIE (Harry, 21 Dec: "why do we need a screw for the rope... printing ppacf is much stronger"; "design it elegantly,
+# like a tapered smooth way so the force doesn't go into a sharp corner"; round 4 review N1: round 3's vertical U had 1.4 over the bar
+# under deck 1, so nothing could be threaded round it). The line runs round a HORIZONTAL U-shaped tunnel in a TIE BLOCK on the frame's
+# centre line at the tail: a half torus (centreline r 4.4 round a vertical axis in the frame's aft face, bore 2.8) whose two mouths open
+# in the aft face at y +-4.4, both bell-mouthed r 1.5. The material inside the U is a Ø6.0 POST joined to the block above and below over
+# the whole half-disc (its roots are the tunnel's own r 1.4 round). The tail cover's window (11.0 x 3.2, inside the launcher pusher's
+# Ø14 hole) shows both mouths: a curved threader (printed on the coupon plate, or a paperclip
+# bent on the coupon's former) is turned through the tunnel round the post's axis, its tip comes out of the other mouth in sight, and
+# pulls the line after it. Load path: line -> post -> block -> bay floor (JST block, r 3 fillets) -> rails and keel. No screw, no pin.
+TIE_YC, TIE_ZB, TIE_R = P["TIE_Y"], P["TIE_Z"], P["TIE_R"]       # the U's axis (in the aft face) and centreline radius
+TIE_RT = P["TIE_BORE"] / 2                                        # tunnel radius
+TIE_RP = TIE_R - TIE_RT                                           # the post's radius (the tunnel's inner wall)
+TIE_W = P["TIE_W"]                                                # block half width
+TIE_TOP = DECK1 - 1.2 - 0.3                                       # block top 0.3 under deck 1
+JST_BLK = (148.4, -7.3)                                           # JST block front x (= the tie block's front), top z
+assert TIE_ZB + TIE_RT + 1.2 <= TIE_TOP and X_TP - TIE_R - TIE_RT - 1.2 >= JST_BLK[0] and TIE_YC + TIE_R + TIE_RT + P["TIE_MOUTH_R"] + 0.8 <= TIE_W
 
 def flare_x(x_face, d, yc, zc, w, h, rr, rho, n=6):
     """cutter that rounds (radius rho) the edge where a rounded-rectangle opening (axis x, w across y, h along z, corner radius rr)
@@ -1283,13 +1323,10 @@ def flare_x(x_face, d, yc, zc, w, h, rr, rho, n=6):
     return sol + extrude(pl * RectangleRounded(w + 2 * rho, h + 2 * rho, rr + rho), amount=0.5)
 
 def tie_block():
-    """the tie block (added to the frame): x-z profile = front flush with the JST block's front up to the bar's height, then an arc
-    (r channel + 1.6 round the bar) up to the top, flat top 0.3 under deck 1, aft face at the tail cover; 0.3 down into the JST block.
-    Top and front edges r 1.0; r 3 fillets into the JST block's top at both sides"""
-    ro, zt, y0, y1 = TIE_RO + TIE_FW, TIE_TOP, TIE_YC - TIE_W, TIE_YC + TIE_W
-    blk = bx(JST_BLK[0], X_TP, y0, y1, JST_BLK[1] - 0.3, TIE_ZB) + bx(TIE_X, X_TP, y0, y1, TIE_ZB - 0.01, zt) + \
-        (cyly(2 * ro, 2 * TIE_W, y0, x=TIE_X, z=TIE_ZB) & bx(JST_BLK[0] - 1, TIE_X + 0.01, y0 - 1, y1 + 1, TIE_ZB - 0.01, zt))
-    blk = blk.clean() if hasattr(blk, "clean") else blk
+    """the tie block (added to the frame): x JST_BLK[0]..X_TP, |y - TIE_YC| <= TIE_W, from 0.3 into the JST block up to 0.3 under deck 1;
+    top and front edges r 1.0; r 3 fillets into the JST block's top at both sides (its front and aft faces run flush with the JST block's)"""
+    zt, y0, y1 = TIE_TOP, TIE_YC - TIE_W, TIE_YC + TIE_W
+    blk = bx(JST_BLK[0], X_TP, y0, y1, JST_BLK[1] - 0.3, zt)
     ed = [e for e in blk.edges() if e.center().X < X_TP - 0.05 and e.center().Z > JST_BLK[1] + 0.05 and
           (abs(abs(e.center().Y - TIE_YC) - TIE_W) < 1e-3 or abs(e.center().Z - zt) < 1e-3)]
     blk = safe_fillet(blk, ed, 1.0, "tie block top and front edges")
@@ -1300,23 +1337,22 @@ def tie_block():
         blk = blk + prism_yz(prof_f, JST_BLK[0], X_TP)
     return blk
 
+def tie_tunnel_section(r_c, rt, zc, grow=0.0):
+    """the tunnel's section in its radial plane: a circle (r rt + grow) centred at radius r_c, height zc"""
+    return Pos(r_c, zc) * Circle(rt + grow)                                  # (round: a 3.0 arch prints; a teardrop roof made the post taller to bend)
+
 def tie_cuts():
-    """the slot (|y - TIE_YC| <= TIE_HS): the channel round the bar's front and bottom (r TIE_RO), open above the bar to the block top and
-    open aft full height; minus the bar (r TIE_RB). Its edges r 0.4 (the bar's roots, the channel's corners); the mouth at the aft face
-    rounded r 1.5"""
-    zf, zt = TIE_ZB - TIE_RO, TIE_TOP + 1.0
-    U = [(X_TP + 1.0, zt), (TIE_X - TIE_RO, zt), (TIE_X - TIE_RO, TIE_ZB)] + \
-        [(TIE_X + TIE_RO * math.cos(a), TIE_ZB + TIE_RO * math.sin(a)) for a in np.linspace(math.pi, 1.5 * math.pi, 16)][1:] + [(X_TP + 1.0, zf)]
-    cut = prism_xz(U, TIE_YC - TIE_HS, TIE_YC + TIE_HS) - cyly(2 * TIE_RB, 2 * TIE_HS + 2, TIE_YC - TIE_HS - 1, x=TIE_X, z=TIE_ZB)
-    ed = [e for e in cut.edges() if abs(abs(e.center().Y - TIE_YC) - TIE_HS) < 1e-3 and e.center().X < X_TP - 0.05 and e.center().Z < TIE_TOP - 0.05]
-    c2 = safe_fillet(cut, ed, 0.4, "tie slot edges (bar roots, channel corners)")
-    if c2 is cut:
-        ed = [e for e in cut.edges() if abs(abs(e.center().Y - TIE_YC) - TIE_HS) < 1e-3 and math.hypot(e.center().X - TIE_X, e.center().Z - TIE_ZB) < TIE_RB + 0.1]
-        c2 = safe_fillet(cut, ed, 0.4, "tie bar roots")
-    out = c2
-    h = zt + 1.0 - zf
-    fl = flare_x(X_TP, -1, TIE_YC, (zf + zt + 1.0) / 2, 2 * TIE_HS, h, 0.4, 1.5)
-    if fl is not None: out = out + (fl - bx(X_TP - 2.0, X_TP + 1.0, TIE_YC - TIE_HS + 0.01, TIE_YC + TIE_HS - 0.01, TIE_ZB - TIE_RB - 0.3, TIE_ZB + TIE_RB + 0.3))   # (the bar stays whole)
+    """the U tunnel: the round section revolved 180 deg round the vertical axis at (X_TP, TIE_YC), the half ahead of the aft face,
+    run 1.0 straight out past the face at both ends; the two mouths bell-mouthed r 1.2 in the aft face"""
+    sec = Plane.XZ * tie_tunnel_section(TIE_R, TIE_RT, TIE_ZB)
+    tor = _bd.revolve(sec, axis=Axis.Z, revolution_arc=180)                 # angles 0..180 (from +x through +y)
+    tor = Pos(X_TP, TIE_YC, 0) * Rot(0, 0, 90) * tor                         # now from +y through -x to -y: the half at x < X_TP
+    out = tor
+    for s in (1, -1):
+        ends = Plane(origin=(X_TP - 0.01, TIE_YC + s * TIE_R, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * tie_tunnel_section(0.0, TIE_RT, TIE_ZB)
+        out = out + extrude(ends, amount=1.0)
+        fl = flare_x(X_TP, -1, TIE_YC + s * TIE_R, TIE_ZB, 2 * TIE_RT, 2 * TIE_RT, TIE_RT - 0.01, P["TIE_MOUTH_R"])
+        if fl is not None: out = out + fl
     return out
 
 TB_EXT_X, TB_EXT_Z = 146.0, (0.0, 7.0)                            # the tail blocks run forward to x 146.0 round the tail cover's inserts (bottom 45 deg from z 0)
@@ -1351,7 +1387,7 @@ print("frame ...", flush=True)
 frame = build_frame()
 add("frame", frame, "hull", "#555d6b", material="PPA-CF", print_dir="z", explode=(0, 0, 0),
     orient="belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces",
-    note="One-piece PPA-CF frame: two flat side rails (|y| %.2f..%.2f, 2.0 thick; 1.5 below z -10: the flanks between the pods) with hook lips for the covers and the drill lead slots, a keel with 45 deg chamfers and four cell saddles, the front block (righting-leg knuckle, side pockets, coupler bores, far-rest flute, the camera tube and the nose seat), two LOBES (deploy stop faces about 11 to 18.5 from the pivot for the arm horns, fold stops, cap seats with heat-set inserts), the deploy N20 cradle with U-slot journals (inner axle bearing), contact bulkheads, the JST block (bay floor) with the TIE BLOCK on it (the line wraps its Ø4 bar, threaded from outside through the tail cover's window), tail blocks with the tail cover's inserts" % (RYT, WY))
+    note="One-piece PPA-CF frame: two flat side rails (|y| %.2f..%.2f, 2.0 thick; 1.5 below z -10: the flanks between the pods) with hook lips for the covers and the drill lead slots, a keel with 45 deg chamfers and four cell saddles, the front block (righting-leg knuckle, side pockets, coupler bores, far-rest flute, the camera tube and the nose seat), two LOBES (deploy stop faces about 11 to 18.5 from the pivot for the arm horns, fold stops, cap seats with heat-set inserts), the deploy N20 cradle with U-slot journals (inner axle bearing), contact bulkheads, the JST block (bay floor) with the TIE BLOCK on it (round 4: the line runs round a Ø%.1f post through a U tunnel, bore %.1f, threaded from outside through the tail cover's window), tail blocks with the tail cover's inserts" % (RYT, WY, 2 * TIE_RP, P["TIE_BORE"]))
 
 # ================================================================== TAIL COVER (PPA-CF): pusher face, the line's guide holes, USB-C window; two screws
 def hole_round(x_face, d, y, z, rh, rho, n=16):
@@ -1374,12 +1410,15 @@ def build_tail_plate():
             return extrude(pl_ * RectangleRounded(w + 2 * d, h + 2 * d, rr + d), amount=d + 0.01, taper=45)
         except Exception as e:
             print("  opening chamfer skipped", str(e)[:40]); return None
-    w_, z0_, z1_ = P["TIE_WIN"]                                                           # round 3: the window the line threads through to the
-    win_c = (z0_ + z1_) / 2                                                               # frame's tie bar (a stadium inside the pusher's Ø14 hole;
-    tp = tp - (Pos(X_TP - 1, TIE_YC, win_c) * extrude(Plane.YZ * RectangleRounded(w_, z1_ - z0_, w_ / 2 - 0.01), amount=L - X_TP + 2))   # the line
-    for x_, d_, rho_ in ((L, -1, 0.5), (X_TP, 1, 1.0)):                                   # never touches it: edges rounded anyway)
-        fl_ = flare_x(x_, d_, TIE_YC, win_c, w_, z1_ - z0_, w_ / 2 - 0.01, rho_)
+    w_, z0_, z1_ = P["TIE_WIN"]                                                           # round 3 (round 4: a horizontal stadium): the window the line
+    win_c = (z0_ + z1_) / 2                                                               # threads through to the tunnel mouths (inside the pusher's Ø14 hole;
+    tp = tp - (Pos(X_TP - 1, TIE_YC, win_c) * extrude(Plane.YZ * RectangleRounded(w_, z1_ - z0_, (z1_ - z0_) / 2 - 0.01), amount=L - X_TP + 2))   # the line
+    for x_, d_, rho_ in ((L, -1, 0.4), (X_TP, 1, 1.0)):                                   # never touches it: edges rounded anyway)
+        fl_ = flare_x(x_, d_, TIE_YC, win_c, w_, z1_ - z0_, (z1_ - z0_) / 2 - 0.01, rho_)
         if fl_ is not None: tp = tp - fl_
+    # round 4 (threader37): the line threader's tail passes 0.03 from the window's ends where it leaves a mouth (x 156.8, |y| 5.45):
+    # the window is 1.0 wider for the cover's first 2.4 (inside the cover only; the outer 1.6 keeps the 11.0 inside the pusher's hole)
+    tp = tp - (Pos(X_TP - 0.01, TIE_YC, win_c) * extrude(Plane.YZ * RectangleRounded(w_ + 1.0, z1_ - z0_, (z1_ - z0_) / 2 - 0.01), amount=2.4))
     tp = tp - (Pos(X_TP - 1, 0, ZU) * extrude(Plane.YZ * RectangleRounded(9.6, 3.9, 1.2), amount=10))   # USB-C window
     for s in (1, -1):                                                                     # two M3 x 8, heads under the pusher face
         tp = tp - cylx(P["SCREW_CLR"], 10, X_TP - 2, y=s * TP_SCREW_Y, z=TP_SCREW_Z)
@@ -1463,7 +1502,8 @@ def build_hatch():
     """deploy lid (PETG): the floor between the rails under the folded leg's bridge, with the hump over the deploy worm box; it rests on
     ledges on the rails, its front tongues slide into the front block, its two rear tabs sit under the top cover's front end (locked when
     the cover slides on). Over the Ø9 couplers (x 46.5..53.5) the plate steps up 0.45 (the leg's bridge has a relief there). It goes on
-    after the deploy N20 and the couplers; it carries nothing"""
+    at run sheet step 10, after the deploy N20 and the drill leads (they pass its two edge notches), before the covers (the couplers go
+    in later through the rails); it carries nothing"""
     x0, x1 = X_FB + 0.15, X_TC - 3.0
     zb = LID_Z - 1.15
     fl = LEGFILL & bx(x0, x1, -LID_Y, LID_Y, zb, 30)
@@ -1478,7 +1518,7 @@ def build_hatch():
     for c in LEGCUT:
         sh = sh - c
     for s in (1, -1):                                                                        # round 3 (B2): a notch in the lid's edge at the drill
-        sh = sh - bx(LEAD_SLOT[0] - 0.2 - 3.5, LEAD_SLOT[1] + 0.2, s * 9.6, s * (LID_Y + 1), zb - 1, 30)   # lead slot: the leads come up past it (3.5 longer: the lid drops in 3.5 back)
+        sh = sh - bx(LEAD_SLOT[0] - 0.2 - 3.5, LEAD_SLOT[1] + 0.9, s * 9.6, s * (LID_Y + 1), zb - 1, 30)   # lead slot: the leads come up past it (3.5 longer: the lid drops in 3.5 back; round 4: 0.9 aft, the leads rise at x 61.6)
     for s in (1, -1):                                                                        # v37: the front corners, where the leg's cheeks left 0.4
         sh = sh - bx(x0 - 1, 46.0, s * 7.6, s * (LID_Y + 1), zb - 1, 30)                       # of lid, are cut back (the frame fills under them)
     sh = sh - bx(DX - P["N20_BOXH"] / 2 - 0.25, DX + P["N20_BOXH"] / 2 + 0.25, -P["N20_BOXW"] / 2 - 0.25, P["N20_BOXW"] / 2 + 0.25, -5, DZ + P["N20_BOX"] / 2 + 0.05)   # v37: hump 0.05 over the worm box (it holds the motor down)
@@ -1631,19 +1671,19 @@ print("tail plate, covers, nose, caps, carrier, deck ...", flush=True)
 tplate = build_tail_plate()
 add("tail_plate", tplate, "hull", "#5f6876", material="PPA-CF", print_dir="x", explode=(25, 0, -45),
     orient="flat on its inner face (x 156), the pusher face up: plain plate, no supports",
-    note="Tail cover (PPA-CF, v37 round 3): the flat launcher pusher face; a plain 4 mm cover held by two M3 x 8 into inserts in the frame's tail blocks (heads in counterbores 0.1 under the face; easy on and off). A %.1f wide window (z %.1f to %.1f, inside the pusher's Ø14 hole, edges rounded) shows the FRAME's tie bar behind it: the line is threaded and tied from outside and never touches the cover, which carries no tow. Also the XIAO USB-C window and the openings for the two JST plugs (a 0.5 lip holds the headers in); it closes the cover slides and keeps deck 1 by its tail tongues" % tuple(P["TIE_WIN"]))
+    note="Tail cover (PPA-CF, v37 round 3, window round 4): the flat launcher pusher face; a plain 4 mm cover held by two M3 x 8 into inserts in the frame's tail blocks (heads in counterbores 0.1 under the face; easy on and off). A %.1f wide window (z %.1f to %.1f, inside the pusher's Ø14 hole, edges rounded) shows the two mouths of the FRAME's line tunnel behind it (round 4: a U round a printed post): the line is threaded and tied from outside and never touches the cover, which carries no tow. Also the XIAO USB-C window and the openings for the two JST plugs (a 0.5 lip holds the headers in); it closes the cover slides and keeps deck 1 by its tail tongues" % tuple(P["TIE_WIN"]))
 ctop = build_cover(True)
 add("cover_top", ctop, "hull", "#a9c7e8", material="PETG", print_dir="x", explode=(0, 0, 40),
     orient="standing on its tail end (layers across x: the section is prismatic, no supports), translucent PETG",
-    note="Top cover (PETG, not structural): the crown between the rails with the righting leg's groove and its floor, two hook stems with toes that run under the rails' top lips (captured, free to slide along x); slides on from the tail, stops on the front block, locked by the tail plate")
+    note="Top cover (PETG, not structural): the crown between the rails with the righting leg's groove and its floor, two hook stems with toes that run under the rails' top lips (captured, free to slide along x); slides on from the tail until its hooks reach the deploy lid's rear tabs (the lid's tongues are under the front block's roof), locked by the tail cover")
 hatch = build_hatch()
 add("hatch", hatch, "hull", "#a9c7e8", material="PETG", print_dir="z", explode=(0, 0, 52),
     orient="flat underside on the bed (the tabs and the hump rise from it; the hump's ceiling bridges 10 mm), PETG",
-    note="Deploy lid (PETG, v37): the cover over the deploy N20 (the leg bridge's floor, the hump 0.05 over the worm box holds the motor down); goes on after the deploy N20 and the couplers: slides forward so its two front tongues (2.05 x 1.6, flat on the bed: v36's 1.75 x 1.2 tabs snapped under supports) go under the front block's roof, its two rear tabs (3 x 5) sit under the top cover's front end. No screw (no frame within reach for an insert); the motor itself is held by its shaft in both couplers")
+    note="Deploy lid (PETG, v37): the cover over the deploy N20 (the leg bridge's floor, the hump 0.05 over the worm box holds the motor down); goes on at run sheet step 10, after the deploy N20 and the drill leads (they pass its two edge notches), before the covers: slides forward so its two front tongues (2.05 x 1.6, flat on the bed: v36's 1.75 x 1.2 tabs snapped under supports) go under the front block's roof, its two rear tabs (3 x 5) sit under the top cover's front end. No screw (no frame within reach for an insert); the motor itself is held by its shaft in both couplers")
 cbot = build_cover(False)
 add("cover_belly", cbot, "hull", "#a9c7e8", material="PETG", print_dir="x", explode=(0, 0, -40),
     orient="standing on its tail end (prismatic, no supports), translucent PETG",
-    note="Belly cover (PETG, not structural): the launcher running surface x %.0f..%.0f (one smooth arc |y| <= %.1f), resting on the keel flat, hooked over the rails' bottom lips; slides on from the tail, stops on the nose bulkhead lip, locked by the tail plate" % (X_NOSE + 0.15, X_TP, WY))
+    note="Belly cover (PETG, not structural): the launcher running surface x %.0f..%.0f (one smooth arc |y| <= %.1f), resting on the keel flat, hooked over the rails' bottom lips; slides on from the tail, stops on the nose bulkhead lip, locked by the tail cover" % (X_NOSE + 0.15, X_TP, WY))
 nose = build_nose()
 add("nose", nose, "hull", "#f0a04b", material="TPU", print_dir="x", explode=(-40, 0, 0),
     orient="tip down on the bed (flat Ø22), TPU 95A",
@@ -1651,7 +1691,7 @@ add("nose", nose, "hull", "#f0a04b", material="TPU", print_dir="x", explode=(-40
 for nm, s in (("cap_L", 1), ("cap_R", -1)):
     add(nm, build_cap(s), "legs", "#555d6b", material="PPA-CF", print_dir="y", explode=(0, s * 24, 0),
         orient="outer face down (layers in x-z: the bearing load is in the layer plane)",
-        note="Pod cap (PPA-CF): the outer axle bearing (blind Ø%.1f bore on the coupler's Ø8 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one countersunk M3 x 8 (flush) into a heat-set insert only clamps it. Undo it to slide the pod off (no glue on the arm heads)" % (P["CPL_END_D"] + FIT["run"]))
+        note="Pod cap (PPA-CF): the outer axle bearing (blind Ø%.1f bore on the coupler's Ø8 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it (its seat takes a countersunk head, 0.45 under the face, or a cap head, 1.75 proud). Undo it to slide the pod off (no glue on the arm heads)" % (P["CPL_END_D"] + FIT["run"]))
 carrier = build_carrier()
 add("leg_carrier", carrier, "hull", "#5f6876", material="PPA-CF", print_dir="z", explode=(0, 0, -24),
     orient="flat bottom on the bed (layers in x-y)",
@@ -1667,7 +1707,7 @@ for i_, (xm, s) in enumerate(CELL_PADS):
 deck2 = build_deck2()
 add("deck2", deck2, "hull", "#5f6876", material="PPA-CF", print_dir="z", explode=(0, 0, 36),
     orient="flat on the bed (layers in x-y)",
-    note="Deck 2 (PPA-CF plate 1.2, 21.7 wide, v37): rides on the rails' ledges under their lips (0.2 / 0.3 clearance, no grooves); pushed in from the tail it jams in the front wedge seat (firm, whatever the print) and its two tail tongues go into the tail cover's pockets. MP1584, two DRV8833 (flat), XIAO (USB-C at the tail cover's window)")
+    note="Deck 2 (PPA-CF plate 1.2, 21.7 wide, v37): rides on the rails' ledges under their lips (no grooves); pushed in from the tail it jams in the front wedge seat (firm, whatever the print), 1.6 short of the tail cover, and its two tail tongues run through slots in the cover (open-ended: the cover never pushes it). MP1584, two DRV8833 (flat), XIAO (USB-C at the tail cover's window)")
 
 # ================================================================== RIGHTING LEG part + its couplers and plugs
 add("righting_leg", LEG_BODY, "legs", "#e07b39", pos=(LX, 0, LZ), axis="y", deg=(0, P["LEG_DEG"]), sgn=-1, joint="leg", material="PLA",
@@ -1684,8 +1724,8 @@ P.update(LEG_CPL_Y1=LEG_CPL_Y1, LEG_PLUG_Y0=LEG_PLUG_Y0)
 for nm, s in (("leg_coupler_L", 1), ("leg_coupler_R", -1)):
     y0, y1 = sorted((s * (KN_Y + 0.15), s * LEG_CPL_Y1))
     c = cyly(P["LEG_CPL_D"], y1 - y0, y0) - bx(-4, 4, y0 - 1, y1 + 1, LEG_CPL_FLAT, 4)
-    sock = D_bore_y(P["SHAFT_D"] + FIT["key"], *sorted((s * (KN_Y + 0.1), s * (P["LEG_STUB"] + 0.4))), flat=1.03 + 0.07)   # blind, 0.4 past the stub (0.07 over the stub's flat)
-    pull = cyly(2.5, LEG_CPL_Y1 - P["LEG_STUB"], *[P["LEG_STUB"] + 0.3 if s > 0 else -LEG_CPL_Y1 - 0.5])   # M3 pull hole (self-taps 1.35 deep)
+    sock = D_bore_y(P["SHAFT_D"] + 0.10, *sorted((s * (KN_Y + 0.1), s * (P["LEG_STUB"] + 0.4))), flat=1.00 + FIT["snug"])   # blind, 0.4 past the stub; round 4 (review N2): SNUG (flat 0.03 over the stub's flat at 1.00, round +0.10): about 1.5 deg of play, was 5
+    pull = cyly(2.5, LEG_CPL_Y1 - P["LEG_STUB"] + 0.01, *sorted((s * (P["LEG_STUB"] + 0.3), s * (LEG_CPL_Y1 + 0.31)))[:1])   # M3 pull hole into the socket on BOTH sides (round 4: the right one left a 0.1 skin)
     c = c - sock - pull
     c = safe_fillet(c, c.edges().group_by(Axis.Y)[-1 if s > 0 else 0], 0.4, "leg cpl")
     add(nm, c, "legs", "#444", parent="righting_leg", material="PPA-CF", print_dir="y", orient="lying on its D flat, PPA-CF",
@@ -1724,15 +1764,18 @@ def taper_auger(lefthand):
     z0 = XE0 + (XR - XE0) * math.acos(2 * (rf - 0.5 - rc0) / (hr - rc0) - 1) / math.pi + P["D_LAND"]
     fl = buttress_flight(z0, zf1, P["D_PITCH"], r_body, r_out, P["D_LOAD_DEG"], P["D_LEAD_DEG"], P["D_LAND"], lefthand=lefthand)
     cav = revolve([(0.0, S0 - 1.0), (R_BORE, S0 - 1.0), (R_BORE, LW_XH[0]), (LW_RH, LW_XH[0]), (LW_RH, LW_XH[1]), (R_BORE, LW_XH[1]),   # (lock wire groove)
-                   (R_BORE, X_ROOF0), (P["D_SPINE_BORE"] / 2, X_ROOF0 + R_BORE - P["D_SPINE_BORE"] / 2),
+                   (R_BORE, X_ROOF0), (R_FLAT, X_ROOF0), (R_FLAT, X_ROOF0 + R_BORE - R_FLAT), (P["D_SPINE_BORE"] / 2, X_ROOF0 + R_BORE - P["D_SPINE_BORE"] / 2),
                    (P["D_SPINE_BORE"] / 2, SPINE_END), (0.0, SPINE_END + P["D_SPINE_BORE"] / 2)], 72)
-    hexp = m3.CrossSection.circle(HEX_R, 6).extrude(X_NA[1] - X_NA[0] + 0.5).translate([0, 0, X_NA[0] - 0.5])
-    rj = P["JAM_BORE"] / 2                                   # round 3: the hex ends in a 45 deg cone (no flat ceiling as printed, point up)
-    hexp = hexp + (m3.CrossSection.circle(HEX_R, 6).extrude(HEX_R - rj + 0.01).translate([0, 0, X_NA[1] - 0.005]) ^
-                   revolve([(0.0, X_NA[1] - 0.01), (HEX_R + 0.02, X_NA[1] - 0.01), (rj - 0.01, X_NA[1] + HEX_R - rj + 0.01), (0.0, X_NA[1] + HEX_R - rj + 0.01)], 48))
-    jam = revolve([(0.0, X_JB[0] - 0.5), (rj, X_JB[0] - 0.5), (rj, X_JB[1]), (P["D_SPINE_BORE"] / 2 - 0.01, X_JB[1] + rj - P["D_SPINE_BORE"] / 2 + 0.01),
-                   (0.0, X_JB[1] + rj - P["D_SPINE_BORE"] / 2 + 0.01)], 48)   # the jam insert's round bore, 45 deg cone into the spine bore
-    au = (body + fl) - cav - hexp - jam - lock_wire_hole(right=not lefthand)
+    xna = X_NA if lefthand else X_NA_R                       # round 4: the right-hand auger's hex is RH_SHIFT longer (its insert sits behind the nut)
+    hexp = m3.CrossSection.circle(HEX_R, 6).extrude(xna[1] - xna[0] + 0.5).translate([0, 0, xna[0] - 0.5])
+    rj = P["JAM_BORE"] / 2 if lefthand else P["D_SPINE_BORE"] / 2 + 0.01   # round 3: the hex ends in a 45 deg cone (no flat ceiling as printed, point up)
+    hexp = hexp + (m3.CrossSection.circle(HEX_R, 6).extrude(HEX_R - rj + 0.01).translate([0, 0, xna[1] - 0.005]) ^
+                   revolve([(0.0, xna[1] - 0.01), (HEX_R + 0.02, xna[1] - 0.01), (rj - 0.01, xna[1] + HEX_R - rj + 0.01), (0.0, xna[1] + HEX_R - rj + 0.01)], 48))
+    au = (body + fl) - cav - hexp - lock_wire_hole(right=not lefthand)
+    if lefthand:                                             # the left auger's insert sits past the nut, in a round bore
+        jam = revolve([(0.0, X_JB[0] - 0.5), (P["JAM_BORE"] / 2, X_JB[0] - 0.5), (P["JAM_BORE"] / 2, X_JB[1]), (P["D_SPINE_BORE"] / 2 - 0.01, X_JB[1] + P["JAM_BORE"] / 2 - P["D_SPINE_BORE"] / 2 + 0.01),
+                       (0.0, X_JB[1] + P["JAM_BORE"] / 2 - P["D_SPINE_BORE"] / 2 + 0.01)], 48)   # the jam insert's round bore, 45 deg cone into the spine bore
+        au = au - jam
     assert str(au.status()).endswith("NoError"), au.status()
     m = tm_of(au); m.apply_transform(Z2X); return m
 
@@ -1799,7 +1842,7 @@ def poly_tube(pts, r, sections=12):
         for m_ in (c, sph) if M is not None else (c, sph, trimesh.creation.icosphere(subdivisions=1, radius=r).apply_translation(a_)):
             mm = m3.Manifold(m3.Mesh(vert_properties=np.asarray(m_.vertices, np.float32), tri_verts=np.asarray(m_.faces, np.uint32)))
             M = mm if M is None else M + mm
-    o = M.to_mesh(); return trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=True)
+    o = M.to_mesh(); return trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=False)   # round 4: process=True merged float32 vertices and broke short tubes (not a volume)
 
 def drill(prefix, side, color):
     arm = build_arm(side)
@@ -1818,12 +1861,13 @@ def drill(prefix, side, color):
     add(prefix + "_motor", can + gbx, "electronics", "#6c757d", parent=prefix, printable=False, note="Drill gearmotor 12 x 10, gearbox 11.95, 24.27 face to back (measured)")
     add(prefix + "_shaft", cylx(P["DSHAFT_D"], P["DSHAFT_L"], XS), "electronics", "#d0d4d8", parent=prefix, printable=False, note="M3 threaded motor shaft Ø2.84 x 56.03: the auger's steel spine")
     nut = trimesh.creation.cylinder(radius=P["NUT_AF"] / math.sqrt(3), height=P["NUT_T"], sections=6); nut.apply_transform(RM(math.pi / 2, [0, 1, 0]))
-    nut.apply_transform(TM([sum(X_NUT) / 2, 0, 0]))                                       # round 3: one nut, centred in the hex
+    xn_ = X_NUT_R if want_right else X_NUT
+    nut.apply_transform(TM([sum(xn_) / 2, 0, 0]))                                         # round 3: one nut, centred in the hex
     xj_ = X_JAM_GB if want_right else X_JAM_TIP                                           # and the brass insert jammed against it (side per hand)
     jam = tcylx(JAM_D, JAM_L - 0.02, xj_[0] + 0.01)
-    nut = tD(tU([nut, jam]), [tcylx(2.9, 16, min(xj_[0], X_NUT[0]) - 1)])
+    nut = tD(tU([nut, jam]), [tcylx(2.9, 16, min(xj_[0], xn_[0]) - 1)])
     add(prefix + "_nut", nut, "electronics", "#777", parent=prefix, printable=False, mass_g=0.5,
-        note="One M3 nut on the motor's threaded shaft (round 3), %.1f from the gearbox face (the nut gauge), with an M3 x 4 x 5 brass insert tightened against it as a jam nut (not heat-set; pliers on its knurl, a 5.5 spanner on the nut), on its %s side so drilling in pushes the nut into it. The nut drives the auger's hex pocket with %.1f of float each way; the insert floats free and only locks the nut (no thrust through the gearbox)" % (NUT_SET, "gearbox" if want_right else "tip", P["NUT_FLOAT"]))
+        note="One M3 nut on the motor's threaded shaft (round 3), %.1f from the gearbox face (the nut gauge, %s side), with an M3 x 4 x 5 brass insert tightened against it as a jam nut (not heat-set; the coupon's insert wrench on its knurl, a 5.5 spanner on the nut), on its %s side so drilling in pushes the nut into it. The nut drives the auger's hex pocket with %.1f of float each way; the insert floats free and only locks the nut (no thrust through the gearbox)" % (NUT_SET_R if want_right else NUT_SET, "R" if want_right else "L", "gearbox" if want_right else "tip", P["NUT_FLOAT"]))
     add(prefix + "_wire", lock_wire_mesh(right=want_right), "electronics", "#9aa0a6", parent=prefix, printable=False, mass_g=0.3,
         note="Lock wire (v37 round 2, round 3 per hand): Ø%.1f steel (a standard paperclip, 0.9 to 1.0; jumbo clips 1.2+ do not fit), pre-curved on a Ø15 rod, tip rounded, pushed in through the one hole near the auger's base, about 300 deg round the channel AGAINST the drilling rotation (the drag pushes it in), its tail bent 30 deg into the tail slot (under the hub's outside). It keeps the auger on the arm when the screw pulls (more than 100 N), the auger still turns freely. Out: lift the tail, pull it with pliers" % LW_D)
     # round 3 (review B2): the motor leads as fitted (two Ø1.1 silicone leads): inside the arm (hole -> terminals), the free span from the
@@ -1835,30 +1879,36 @@ def drill(prefix, side, color):
     e_ /= np.linalg.norm(e_)                                                               # (across the hole, no x part: clear of the motor)
     sy = 1 if side > 0 else -1
     arm_pts, span_pts, frm_pts, wpts = [], [], [], []
+    xk = sum(LEAD_SLOT[:2]) / 2; zk = sum(LEAD_SLOT[2:]) / 2
+    def arm_world(p, th, vec=False):                                                      # pod-local (left frame) -> world, deploy angle th
+        x, y, z = p; xw, zw = x * math.cos(th) + z * math.sin(th), -x * math.sin(th) + z * math.cos(th)
+        return np.array([xw, sy * y, zw]) if vec else np.array([DX + xw, sy * (Y_C + y), DZ + zw])
+    t_a = np.array([0.0, sy * 0.5, 0.866])                                                  # leaving the grip: out and up (60 deg)
     for k_ in (-1, 1):
         ex_ = b_ + 1.2 * d_ + 0.6 * k_ * e_
         loc = [ex_, b_ + 0.6 * k_ * e_, kk_ + 0.6 * k_ * e_, a_ + 0.6 * k_ * e_, np.array([10.6, -3.5 + 0.7 * k_, 1.2])]
         arm_pts.append([np.array([p[0], sy * p[1], p[2]]) for p in loc])
-        xk = sum(LEAD_SLOT[:2]) / 2 + 0.6 * k_
-        ew = np.array([DX + ex_[0], sy * (Y_C + ex_[1]), DZ + ex_[2]])
-        wa_ = ex_ + np.array([0.0, 0.0, 1.8])                                               # 1.8 above the hole's exit (arm frame): the lead
-        wa = np.array([DX + wa_[0], sy * (Y_C + wa_[1]), DZ + wa_[2]])                       # rises out of the hole, then runs to the slot; out of
-        wf = np.array([xk, sy * 15.0, 17.2])                                                 # the slot it rises along the rail (chosen for the least
-        span_pts.append([np.array([xk, sy * 13.7, 14.7]), wf, wa, ew])                       # length change over the swing: 3 mm, and 0.9 clear)
-        wpts.append((np.array([xk, sy * 13.7, 14.7]), wf, np.array([wa_[0], sy * wa_[1], wa_[2]]), np.array([ex_[0], sy * ex_[1], ex_[2]])))
+        zl = zk + 0.6 * k_                                                                  # the two leads one above the other in the slot
+        a_w = np.array([xk, sy * (WY + 0.3), zl])
+        b0, t0 = arm_world(ex_, 0.0), arm_world(d_, 0.0, vec=True)                         # folded is the LONGEST chord (7.6; deployed 4.9, 4.5 at 25 deg):
+        pts0, L0 = lead_bezier(a_w, t_a, b0, t0, 0.45)                                     # the fixed length is an easy curve folded; deploying, the slack
+                                                                                           # bows up and out (check37 solves that shape at every angle)
+        span_pts.append([a_w - np.array([0, sy * 0.6, 0])] + list(pts0))
+        wpts.append(dict(A=[float(v) for v in a_w], tA=[float(v) for v in t_a], B_local=[float(ex_[0]), float(sy * ex_[1]), float(ex_[2])],
+                         tB_local=[float(d_[0]), float(sy * d_[1]), float(d_[2])], L0=round(L0, 2)))
         yi, yd = 9.85 + 0.6 * k_, 7.65 + 0.55 * k_
         frm_pts.append([np.array(p) * np.array([1, sy, 1]) for p in ([101.0, yd, 9.75], [84.2, yd, 9.75], [83.2, yi, 11.3], [100.0, yi, 11.3], [100.8, yi, 11.9],
-                                                                      [100.0, yi, 12.45], [63.6, yi, 12.45], [xk, 10.3, 14.4], [xk, 13.7, 14.7])])
+                                                                      [100.0, yi, 12.45], [61.6, yi, 12.45], [xk, 10.3, zl], [xk, WY - 0.2, zl])])   # round 4: up inside the lid's notch
     add(prefix + "_lead", tU([poly_tube(p, 0.55) for p in arm_pts]), "electronics", "#c0392b", parent=prefix, printable=False, step=False, mass_g=0.0,
         note="Drill motor leads inside the arm (2 x 26 AWG silicone, Ø1.1): from the motor's terminals behind the can up the Ø2.8 lead hole to the shoulder's top")
     span_name = "drill_lead_%s_span" % ("L" if side > 0 else "R")
     add(span_name, tU([poly_tube(p, 0.55) for p in span_pts]), "electronics", "#c0392b", printable=False, step=False, mass_g=0.0, flex="lead",
-        note="Drill motor leads, the free span from the rail's lead slot (x %.1f..%.1f, z %.1f..%.1f) to the arm's lead hole, as laid with the pod folded (it straightens when the pod swings down; check37 checks it taut at every angle)" % LEAD_SLOT)
+        note="Drill motor leads, the free span from the rail's lead slot (x %.1f..%.1f, z %.1f..%.1f: it grips them) to the arm's lead hole, as it lies with the pod folded: a fixed length (set at step 9), an easy curve folded (the longest reach), bowed up and out as the pod deploys (check37 solves that shape at every angle)" % LEAD_SLOT)
     add("drill_lead_%s" % ("L" if side > 0 else "R"), tU([poly_tube(p, 0.55) for p in frm_pts]), "electronics", "#c0392b", printable=False, step=False, mass_g=0.0,
         note="Drill motor leads inside the bay: from DRV#2 forward on deck 2, a service loop aft beside the boards (about 34 mm: pull it out through the slot to take the pod off without cutting), up past the lid's notch and out of the rail's lead slot")
-    L_span = [float(sum(np.linalg.norm(q - p) for p, q in zip(pp[:-1], pp[1:]))) for pp in span_pts]
-    P.setdefault("LEADS", {})["L" if side > 0 else "R"] = dict(path=[dict(A=[float(v) for v in w[0]], Wf=[float(v) for v in w[1]], Wa_local=[float(v) for v in w[2]],
-        B_local=[float(v) for v in w[3]]) for w in wpts], span_len=[round(v, 2) for v in L_span], r=0.55)
+    in_arm = [float(sum(np.linalg.norm(q - p) for p, q in zip(pp[:-1], pp[1:]))) for pp in arm_pts]
+    P.setdefault("LEADS", {})["L" if side > 0 else "R"] = dict(path=wpts, r=0.55, in_arm_len=[round(v, 1) for v in in_arm],
+        out_of_slot=[round(w["L0"] + v + 0.6, 0) for w, v in zip(wpts, in_arm)])
 
 print("drills ...", flush=True)
 drill("drill_leg_L", +1, "#d9534f")
@@ -1917,8 +1967,8 @@ spr = cylx(9.0, 3.0, X_C1[0] - 3.6 + 0.3, z=cz)
 hw("contacts_front_spring", spr, "#c0c0c0", "battery spring (B-) on the front contact bulkhead: its Ø9 plate drops into the bulkhead's U rim (no glue)")
 hw("contacts_mid_strip", cylx(9.0, 0.3, X_MID[0], z=cz) + bx(X_MID[0], X_MID[1], -1.5, 1.5, cz + 4.3, cz + 8.8), "#c0c0c0", "BM tap strip between the cells (clamped between them; its tab 0.4 under the cell tops)")
 hw("contacts_rear_plate", cylx(9.0, 0.8, X_C2[1] + 0.1, z=cz), "#c0c0c0", "rigid contact plate (B+) on the rear bulkhead: drops into the bulkhead's U rim (no glue)")
-for nm, txt in (("jst_loop", "JST-XH 2-pin power loop socket (shorting plug = ON), recessed behind the tail plate's opening (the plug sits 0.5 below the pusher face)"),
-                ("jst_charge", "JST-XH 3-pin charge socket, recessed behind the tail plate's opening (bench only)")):
+for nm, txt in (("jst_loop", "JST-XH 2-pin power loop socket (shorting plug = ON), recessed behind the tail cover's opening (the plug sits 0.5 below the pusher face)"),
+                ("jst_charge", "JST-XH 3-pin charge socket, recessed behind the tail cover's opening (bench only)")):
     y0, y1, z0, z1 = JST[nm]
     hw(nm, bx(JST_X[0], X_TP - 0.2, y0, y1, z0, z1), "#f5f5f5", txt)
 hw("antenna", cylx(3.0, 22, 102.0, y=-7.95, z=10.8), "#222222", "VTX u.FL 5.8 GHz antenna under the PETG top cover (keep it out of the carbon frame's shadow; optional for the MVP)")
@@ -1926,19 +1976,20 @@ hw("xiao_antenna", bx(134.0, 154.0, 9.0, 9.3, 9.4, 13.0), "#c8a000", "XIAO 2.4 G
 hw("capacitor", cylz(P["CAP_D"], P["CAP_L"], -14.0, x=CAP_X, y=0.0), "#334488",
    "470 to 1000 uF electrolytic in the tail bay, on the XIAO side of the Schottky (diode cathode to GND): rides the XIAO through a cell-contact bounce at landing")
 TIE_KX = L + 3.5                                                    # the bowline's knot as tied (3.5 behind the tail face, in the pusher's hole)
-TIE_RC = TIE_RB + 0.6 + 0.05                                        # the line's centre round the bar (0.05 off it in the model)
-_phu = math.acos(TIE_RC / (TIE_KX - TIE_X))                         # tangent points of the two strands on the bar (from the knot)
-TIE_TU = (TIE_X + TIE_RC * math.cos(_phu), TIE_ZB + TIE_RC * math.sin(_phu))
-def _strand_z(x, up):                                               # the strand's z where it crosses x (straight from the bar to the knot)
-    zt_ = TIE_TU[1] if up else 2 * TIE_ZB - TIE_TU[1]
-    return zt_ + (TIE_ZB - zt_) * (x - TIE_TU[0]) / (TIE_KX - TIE_TU[0])
+TIE_KY = P["TIE_KNOT_Y"]                                            # (the loop runs free in the tunnel: the knot sits where the line pulls it)
+TIE_RL = TIE_RP + 0.6 + 0.05                                        # the line's centre round the post (0.05 off it in the model)
+def _strand_yz(x, side):                                            # a strand's (y, z) where it crosses x (straight from its mouth to the knot)
+    y0 = TIE_YC + side * TIE_RL
+    return (y0 + (TIE_KY - y0) * (x - X_TP) / (TIE_KX - X_TP), TIE_ZB)
 def line_mesh():
-    """the tow line (Ø1.2) as tied (round 3): from the knot behind the tail face in through the cover's window, over the frame's tie bar,
-    round its front, under it and back out to the knot (a bowline). For the collision check and the view"""
+    """the tow line (Ø1.2) as tied (round 4): from the knot behind the tail face in through the cover's window into one mouth, round the
+    post (tight on its inner wall), out of the other mouth and back to the knot (a bowline). For the collision check and the view"""
     r_ = 0.6
-    pts = [(TIE_KX, TIE_ZB + 0.9)] + [(TIE_X + TIE_RC * math.cos(a), TIE_ZB + TIE_RC * math.sin(a)) for a in np.linspace(_phu, 2 * math.pi - _phu, 40)] + [(TIE_KX, TIE_ZB - 0.9)]
-    m = poly_tube([(x, TIE_YC, z) for x, z in pts], r_, sections=16)
-    kn = trimesh.creation.icosphere(subdivisions=2, radius=2.0); kn.apply_translation((TIE_KX, TIE_YC, TIE_ZB))
+    pts = [(TIE_KX, TIE_KY + 0.9, TIE_ZB), (X_TP + 0.3, TIE_YC + TIE_RL, TIE_ZB)]
+    pts += [(X_TP + TIE_RL * math.cos(a), TIE_YC + TIE_RL * math.sin(a), TIE_ZB) for a in np.linspace(math.pi / 2, 1.5 * math.pi, 41)]
+    pts += [(X_TP + 0.3, TIE_YC - TIE_RL, TIE_ZB), (TIE_KX, TIE_KY - 0.9, TIE_ZB)]
+    m = poly_tube(pts, r_, sections=16)
+    kn = trimesh.creation.icosphere(subdivisions=2, radius=2.0); kn.apply_translation((TIE_KX, TIE_KY, TIE_ZB))
     return trimesh.boolean.union([m, kn], engine="manifold")
 
 INS = []
@@ -1966,21 +2017,23 @@ for s in (1, -1):
 SCR.append(screw_along((HOLD_SCREW[0], HOLD_SCREW[1], KZ + 3.2), (0, 0, 1), 8.0, head="cap"))   # v37: holds the leg N20 holder up in its well
 hw("screws", union_all(SCR), "#8a9099", "M3 x 8 screws, 5 (round 3, Harry: no buying; nothing else): every seat takes a cap head or a countersunk one (2 pod caps: a countersunk head sits 0.45 under the face, a cap head 1.75 proud, as modelled; 2 for the tail cover; 1 up through the leg N20 holder's foot); each into a brass heat-set insert; none carries the tow, the stops or the launch push")
 hw("inserts", union_all(INS), "#c9a227", "M3 x 4 x 5 brass heat-set inserts in the frame (5 long; holes Ø4.0 x 6 deep as base's): 2 for the caps, 2 for the tail cover (in the tail blocks), 1 for the holder = 5 (two more are used as the drills' jam nuts, not heat-set)")
-HARDWARE = {"M3 x 8 screw": len(SCR), "M3 x 4 x 5 insert": len(INS) + 2, "M3 nut": 2, "paperclip": 2}   # round 3: everything bought that holds the dart together
+HARDWARE = {"M3 x 8 screw": len(SCR), "M3 x 4 x 5 insert": len(INS) + 2, "M3 nut": 2, "paperclip": 4}   # round 3: everything bought that holds the dart together; round 4: paperclips 2 lock wires + 1 coupon row G + 1 for the line (bent on the coupon former; the printed threader does the same)
 bp_v = P["BALLAST_G"] / P["BAL_RHO"] * 1000
 ball = (Solid.make_cone(nose_ri(6.0), nose_ri(14.8), 8.8, Plane.YZ.offset(6.0)) & bx(6, 14.8, -30, 30, -30, -9.8)) - rrect_x(P["CAM_W"] + 2 * CLR + 2.8, P["CAM_H"] + 2 * CLR + 2.8, 12, 4, z=P["CAM_Z"], r=1.5)
+ball = ball - nose                                                                         # round 4 (review): only the nose's hollow (it overlapped the TPU by 8 mm3)
 hw("ballast", ball, "#7a6a55", "OPTIONAL nose putty (%.1f g at %g g/cm3 fills %.2f cm3): the lower TPU nose hollow under the camera, pressed in before the nose goes on" % (P["BALLAST_G"], P["BAL_RHO"], bp_v / 1000), mass_g=0.0)
 
 P.update(LAY={k: [round(float(c), 2) for c in v] for k, v in LAY.items()}, DECK1=DECK1, DECK2=DECK2, ZU=round(ZU, 2),
          CAP_HOLES=CAP_HOLES, CAP_PINS=CAP_PINS, TP_SCREW=[TP_SCREW_Y, TP_SCREW_Z], RING_XS=RING_XS, JST=JST, JST_X=JST_X, CAP_X=CAP_X,
-         LINE_TIE=dict(bar_x=TIE_X, bar_z=TIE_ZB, bar_d=P["TIE_BAR_D"], slot=P["TIE_SLOT"], channel=P["TIE_CH"], block=[round(JST_BLK[0], 2), X_TP, -TIE_W, TIE_W, JST_BLK[1], TIE_TOP],
-                       window=list(P["TIE_WIN"]), mouth_r=1.5, root_fillet=3.0, bar_root_fillet=0.4), HARDWARE=HARDWARE, LEAD_SLOT=list(LEAD_SLOT),
+         LINE_TIE=dict(axis=[X_TP, TIE_YC, TIE_ZB], r_centre=TIE_R, bore=P["TIE_BORE"], post_d=round(2 * TIE_RP, 2), mouths_y=[TIE_YC - TIE_R, TIE_YC + TIE_R],
+                       block=[round(JST_BLK[0], 2), X_TP, TIE_YC - TIE_W, TIE_YC + TIE_W, JST_BLK[1], round(TIE_TOP, 2)], window=list(P["TIE_WIN"]), mouth_r=P["TIE_MOUTH_R"],
+                       root_fillet=3.0, post_root_r=TIE_RT), HARDWARE=HARDWARE, LEAD_SLOT=list(LEAD_SLOT),
          D1_UP=D1_UP, D2_WEDGE=D2_WEDGE, CAM_TUBE_X0=CAM_TUBE_X0,
          CPL_OUT=CPL_OUT)
-P["TIE"] = dict(holes=[[L, TIE_YC, round(_strand_z(L, True), 2)], [L, TIE_YC, round(_strand_z(L, False), 2)]], knot=[round(TIE_KX, 2), TIE_YC, TIE_ZB],
-                line_d=1.2, knot_r=2.0, bar=dict(x=TIE_X, z=TIE_ZB, d=P["TIE_BAR_D"]), line_z=TIE_ZB, line_y=TIE_YC)
+P["TIE"] = dict(holes=[[L, round(_strand_yz(L, s_)[0], 2), TIE_ZB] for s_ in (1, -1)], knot=[round(TIE_KX, 2), TIE_KY, TIE_ZB],
+                line_d=1.2, knot_r=2.0, u=dict(axis=[X_TP, TIE_YC, TIE_ZB], r=TIE_R, bore=P["TIE_BORE"]), line_z=TIE_ZB, line_y=TIE_KY)
 add("tow_line", line_mesh(), "electronics", "#e9c46a", printable=False, step=False,
-    note="Tow line Ø1.2 (v37 round 3): tied round the FRAME's tie bar (Ø%.0f PPA-CF across a slot in the tie block at x %.1f, z %.1f): in through the tail cover's window, over the bar, round its front, under it, back out, and a bowline with a stopper about 3 mm behind the tail face (inside the pusher's Ø14 hole). Threaded from outside at any time; the cover never touches it" % (P["TIE_BAR_D"], TIE_X, TIE_ZB))
+    note="Tow line Ø1.2 (v37 round 4): round the post in the FRAME's tie block: in through the tail cover's window into one mouth of the U tunnel (r %.1f, bore %.1f, z %.1f), round the post, out of the other mouth, and a bowline with a stopper about 3 mm behind the tail face (inside the pusher's Ø14 hole). Threaded from outside at any time with the curved threader; the cover never touches it" % (TIE_R, P["TIE_BORE"], TIE_ZB))
 P["EDGE_FIX"] = EDGE_LOG
 json.dump(dict(version=os.environ.get("KV", "v36"), P=P, ground=GROUND, parts=parts), open(os.path.join(OUT, "parts.json"), "w"), indent=1)
 print("parts:", len(parts), "L =", L, "t =", round(time.time() - T0), "s")

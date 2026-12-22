@@ -109,32 +109,46 @@ if not A.noswing:
         for a in leg_fam:
             for b in fixed_all + dep_fams:
                 rec("swing", a, b, f"k{k:.0f}", ov(M[a], FOLD[b]))
-# round 3: the drill leads' free spans over the deploy swing. Each lead: A (the slot's mouth) -> Wf (1 out, frame) -> Wa (2.5 above the
-# arm's hole, moves with the arm) -> B (the hole's exit). The segment Wf -> Wa is the free part: it must clear the arm, auger, frame,
-# lid, covers and cap at every angle; its total length changes with the angle (the difference slides through the slot to the service loop)
+# round 4 (review N3): the drill leads' free spans over the deploy swing. The rail's slot grips the leads, so each span has a FIXED
+# length L0 (set at assembly): a cubic from the slot's mouth A (leaving out and up) to the arm hole's exit B (arriving along the hole's
+# axis), its handles grown until the length is L0 at that angle (the slack bows up and out). It must clear the arm, auger, frame, lid,
+# covers and cap at every angle with its own radius
+def lead_bezier(a, ta, b, tb, k, n=41):
+    a, ta, b, tb = (np.asarray(v, float) for v in (a, ta, b, tb)); ch = float(np.linalg.norm(b - a))
+    c1, c2 = a + k * ch * ta, b + k * ch * tb
+    t = np.linspace(0, 1, n)[:, None]
+    pts = (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * c1 + 3 * (1 - t) * t ** 2 * c2 + t ** 3 * b
+    return pts, float(np.linalg.norm(np.diff(pts, axis=0), axis=1).sum())
+def lead_k_for(a, ta, b, tb, L0):
+    lo, hi = 0.0, 8.0
+    for _ in range(50):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if lead_bezier(a, ta, b, tb, m)[1] < L0 else (lo, m)
+    return (lo + hi) / 2
 rep["leads"] = {}
 if not A.noswing and P.get("LEADS"):
     from trimesh.proximity import signed_distance
     def tmw(n, d): v, f = world(n, dep=d); return trimesh.Trimesh(v, f, process=False)
     for sd, L_ in P["LEADS"].items():
         arm = "drill_leg_" + sd
-        worst = dict(min_clear=99.0, at=None, len_min=99.0, len_max=0.0)
+        worst = dict(min_clear=99.0, at=None, chord_min=99.0, chord_max=0.0, bow_k_max=0.0, top_z_max=-99.0)
         obst_fixed = {n: trimesh.Trimesh(*FOLD[n], process=False) for n in ("frame", "hatch", "cover_top", "cap_" + sd) if n in FOLD}
         for d in list(np.arange(0, P["DEPLOY_DEG"] + 1e-6, max(A.step, 1.0))) + [P["DEPLOY_DEG"]]:
             Tm = T_of(arm, d)
             obs = dict(obst_fixed); obs[arm] = tmw(arm, d); obs[arm + "_auger"] = tmw(arm + "_auger", d)
             for pth in L_["path"]:
-                a_, wf = np.array(pth["A"]), np.array(pth["Wf"])
-                wa = (Tm @ np.r_[pth["Wa_local"], 1.0])[:3]; b_ = (Tm @ np.r_[pth["B_local"], 1.0])[:3]
-                ln = float(np.linalg.norm(wf - a_) + np.linalg.norm(wa - wf) + np.linalg.norm(b_ - wa))
-                worst["len_min"] = min(worst["len_min"], round(ln, 2)); worst["len_max"] = max(worst["len_max"], round(ln, 2))
-                ts = np.linspace(0.06, 0.94, 23)
-                pts = np.vstack([wf[None] + ts[:, None] * (wa - wf)[None], wa[None] + np.linspace(0.0, 0.6, 7)[:, None] * (b_ - wa)[None]])
+                a_, ta = np.array(pth["A"]), np.array(pth["tA"])
+                b_ = (Tm @ np.r_[pth["B_local"], 1.0])[:3]; tb = Tm[:3, :3] @ np.array(pth["tB_local"])
+                k = lead_k_for(a_, ta, b_, tb, pth["L0"]); pts, _ = lead_bezier(a_, ta, b_, tb, k)
+                ch = float(np.linalg.norm(b_ - a_))
+                worst.update(chord_min=min(worst["chord_min"], round(ch, 2)), chord_max=max(worst["chord_max"], round(ch, 2)),
+                             bow_k_max=max(worst["bow_k_max"], round(k, 2)), top_z_max=max(worst["top_z_max"], round(float(pts[:, 2].max()), 2)))
+                q = pts[2:-3]                                                                      # (its ends sit in the grip and in the hole)
                 for n, m in obs.items():
-                    c = float((-signed_distance(m, pts)).min()) - L_["r"]               # trimesh: + inside, so clearance = -sd - r
+                    c = float((-signed_distance(m, q)).min()) - L_["r"]                        # trimesh: + inside, so clearance = -sd - r
                     if c < worst["min_clear"]: worst.update(min_clear=round(c, 2), at=f"d{d:.1f} {n}")
-        worst["span_len_as_drawn"] = L_["span_len"]; worst["slides_through_slot_mm"] = round(worst["len_max"] - worst["len_min"], 2)
-        worst["ok"] = bool(worst["min_clear"] >= 0.0 and worst["slides_through_slot_mm"] <= 6.0)
+        worst["L0"] = [p["L0"] for p in L_["path"]]; worst["out_of_slot_mm"] = L_.get("out_of_slot")
+        worst["ok"] = bool(worst["min_clear"] >= 0.0)
         rep["leads"][sd] = worst
 # hard stops: pods against the frame, leg against frame + nose + covers
 STOPP = ["frame"]

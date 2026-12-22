@@ -30,14 +30,14 @@
  "coupler_L": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 1.28,
+  "volume_cm3": 1.278,
   "stl_diff_pct": 0.08,
   "chamfers_mm3": 0.0
  },
  "coupler_R": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 1.28,
+  "volume_cm3": 1.278,
   "stl_diff_pct": 0.08,
   "chamfers_mm3": 0.0
  },
@@ -58,7 +58,7 @@
  "deck": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 2.552,
+  "volume_cm3": 2.543,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
@@ -100,35 +100,35 @@
  "frame": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 41.412,
+  "volume_cm3": 41.203,
   "stl_diff_pct": 0.02,
   "chamfers_mm3": 121.9
  },
  "hatch": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 0.523,
+  "volume_cm3": 0.495,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 8.71
  },
  "leg_carrier": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 2.237,
+  "volume_cm3": 2.231,
   "stl_diff_pct": 0.03,
   "chamfers_mm3": 0.0
  },
  "leg_coupler_L": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 0.12,
+  "volume_cm3": 0.119,
   "stl_diff_pct": 0.01,
   "chamfers_mm3": 0.0
  },
  "leg_coupler_R": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 0.12,
+  "volume_cm3": 0.119,
   "stl_diff_pct": 0.01,
   "chamfers_mm3": 0.0
  },
@@ -163,7 +163,7 @@
  "tail_plate": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 3.72,
+  "volume_cm3": 3.725,
   "stl_diff_pct": 0.09,
   "chamfers_mm3": 35.94
  },

@@ -453,23 +453,23 @@
   },
   "LAY": {
    "vtx": [
-    59.6,
+    59.2,
     0.0,
     1.6
    ],
    "ina219": [
-    103.05,
+    102.2,
     0.0,
     1.6
    ],
    "bno085": [
-    129.94,
+    128.64,
     0.0,
     1.6
    ],
    "mp1584": [
     59.6,
-    0.0,
+    0.5,
     9.2
    ],
    "drv8833_1": [
@@ -1039,7 +1039,7 @@
     52.6,
     41.6
    ],
-   "volume_cm3": 41.41,
+   "volume_cm3": 41.2,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1135,7 +1135,7 @@
     0,
     0
    ],
-   "note": "Deploy lid (PETG, v37): the cover over the deploy N20 (the leg bridge's floor; a plain plate 1.2 thick, 0.05 over the worm box: it holds the motor down); goes on at run sheet step 10, after the deploy N20 and the drill leads (they pass its two edge notches), before the covers: slides forward so its two front tongues (2.05 x 1.6, flat on the bed) go under the front block's roof, its two rear tabs (3 x 5 x 2.4) sit under the top cover's front end. No screw (no frame within reach for an insert); the motor itself is held by its shaft in both couplers",
+   "note": "Deploy lid (PETG, v37): the cover over the deploy N20 (the leg bridge's floor; a plain plate 1.2 thick, 0.15 over the two deploy couplers: it keeps them down in their journals, 0.25 over the worm box); goes on after the first power-up and the deploy couplers, after the deploy N20 and the drill leads (they pass its two edge notches), before the covers: slides forward so its two front tongues (2.05 x 1.6, flat on the bed) go under the front block's roof, its two rear tabs (3 x 5 x 2.4) sit under the top cover's front end. No screw (no frame within reach for an insert); the motor itself is held by its shaft in both couplers",
    "parent": null,
    "printable": true,
    "orient": "upside down: its flat top on the bed (tongues and rear tabs too); only the half step behind the motor hangs 1.2 over it, PETG",
@@ -1144,7 +1144,7 @@
     21.9,
     2.4
    ],
-   "volume_cm3": 0.52,
+   "volume_cm3": 0.49,
    "watertight": true,
    "nsolids": 1,
    "material": "PETG",
@@ -1319,7 +1319,7 @@
     15.0,
     26.5
    ],
-   "volume_cm3": 2.24,
+   "volume_cm3": 2.23,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1345,7 +1345,7 @@
     0,
     0
    ],
-   "note": "Deck 1 (PPA-CF plate 1.2, v37): over the cells with the VTX, BNO085 (flat) and INA219; slides in from the tail 0.3 under the rail lips (x 58.6..129.2), riding over the two TPU cell clamps, front tongue into the front bulkhead's slot (the stop), two tail tongues into the tail cover's pockets. No click, no hook: the clamps push it up 0.3 against the lips",
+   "note": "Deck 1 (PPA-CF plate 1.2, v37): over the cells with the VTX, BNO085 (flat) and INA219; slides in from the tail 0.3 under the rail lips (x 58.6..127.9), riding over the two TPU cell clamps, front tongue into the front bulkhead's slot (the stop), two tail tongues into the tail cover's pockets. No click, no hook: the clamps push it up 0.3 against the lips",
    "parent": null,
    "printable": true,
    "orient": "flat on the bed (layers in x-y)",
@@ -1354,7 +1354,7 @@
     22.0,
     1.2
    ],
-   "volume_cm3": 2.55,
+   "volume_cm3": 2.54,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",

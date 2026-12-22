@@ -29,7 +29,7 @@ def at(m, x=0, y=0, z=0, rx=0, ry=0, rz=0):
 LET = {"bar_A_B_C": "A B C", "bar_B_C_vertical": "B C", "pin_D9": "pin A B", "pin_D6": "pin A B", "bar_D_well": "D", "bar_D_can_tube": "D", "plug_12x10": "D",
        "bar_E_tray": "E", "bar_E_hook": "E", "strip_1p2": "E", "hook": "E", "F_spigot_1": "F", "F_spigot_2": "F", "F_spigot_3": "F", "G_stub_1": "G", "G_stub_2": "G",
        "G_ring_1": "G", "G_ring_2": "G", "bar_H_press": "H", "bar_I_plug_bores": "I", "bar_J_snug": "J", "wall_K_lead_grip": "K", "motor_gauge": "L",
-       "nut_gauge_L": "tool 1", "nut_gauge_R": "tool 2", "insert_wrench": "tool 3", "paperclip_former": "tool 4", "line_threader_1": "tool 5", "line_threader_2": "tool 5"}
+       "nut_gauge_L": "tool 1", "nut_gauge_R": "tool 2", "insert_wrench": "tool 3", "paperclip_former": "tool 4", "line_threader_1": "tool 5", "line_threader_2": "tool 5", "tray_rack_1": "tool 6", "tray_rack_2": "tool 6"}
 MALE = ("pin_D9", "pin_D6", "plug_12x10", "strip_1p2", "hook")
 
 def plate_shot(name, fn, letters, w):
@@ -58,7 +58,7 @@ def shot(fn, ms, a, dist, az, el, marks=(), w=1100, h=760, size=30):
     if marks: K.label_view(v, marks, size=size)
     return K.trim(f"{IMG}/{fn}")
 
-# L: the right-angle motor over the gauge (the dart's own deploy motor, its long axis along z, shaft up)
+# L: the right-angle motor over the gauge (the dart's own deploy motor, its long axis along z, box end up)
 def rod(d, l, c, axis):                                             # a round rod of length l centred at c along x / y / z
     m = trimesh.creation.cylinder(radius=d / 2, height=l, sections=48)
     if axis != "z": m.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, [1, 0, 0] if axis == "y" else [0, 1, 0]))
@@ -109,18 +109,19 @@ bl = [
         ["plate_0b_TPU_fit_coupon_rings.3mf", "TPU (the rubbery one)", "0.2 mm layers, 100 % infill, no supports, slow", "%s, %.0f g" % (tm(h1), g1)]], [62, 36, 46, 30]),
  ("p", "**How to read it.** Almost every test has three sizes. The size is the number of little notches cut in the edge: one is tight, two is what the dart uses now, three "
        "is loose. Write down 1, 2 or 3 for each letter. If none is good, write what is wrong (too tight at 3, too loose at 1). Do not file or sand anything: too tight is a result too."),
- ("img", P0, 172, "The plate as it lies on the printer, seen from above. Orange pieces are the ones you push into the others. Keep the five tools in a bag, they are used when the dart is built."),
+ ("img", P0, 172, "The plate as it lies on the printer, seen from above. Orange pieces are the ones you push into the others. Keep the tools in a bag, they are used when the dart is built (names on the last page)."),
  ("pb",),
  ("h", "L. Do this one first: does the motor fit?"),
  ("img", f"{IMG}/L.jpg", 56, None),
- ("p", "Take one of the two right-angle motors (the shaft comes out of both sides of the box). Drop it into the blue tower, round end down, shaft up. **Good:** it goes in by hand, stands on the "
-       "bottom without rocking, the shaft sits in the middle of the two round slots and the top of the motor is level with the rim. If the wires on its back end keep it up, say so and say by how "
-       "much. Please send one photo from the front. This matters most: the big black frame has exactly this pocket."),
+ ("p", "Take one of the two right-angle motors (the shaft comes out of both sides of the box). **First** clean its round end: take the old wires off, cut the two metal tabs to about 2 mm and bend them flat, "
+       "pointing outward, away from the little round bump. Then drop it into the blue tower, round end down, box end up. **Good:** it goes in by hand and hangs by its shaft: the two little round collars at the shaft's "
+       "roots lie in the two notches, a strip of paper still slides under the round end, and the top of the box is just under the rim. If it does not hang (it stands on its round end), or sticks out at the top, say which and by "
+       "how much. Please send one photo from the front. This matters most: the big black frame has exactly this pocket."),
  ("h", "A, B and C: the pins and the brass inserts"),
  ("img", f"{IMG}/AB.jpg", 140, None),
  ("n", ["**A.** The thick orange pin in the three big round holes, the six sided pin in the three holes with a pointed roof. **Good:** turns easily, no wobble you can feel.",
         "**B.** The thick pin in the three big holes with one flat side (short plate), the six sided pin in the three six sided holes. **Good:** slides in by hand and cannot turn.",
-        "**C.** Melt a brass insert into each of the three small holes of the long bar and of the short plate (soldering iron at about 220 C for this PLA, slowly, until it is level). Then drive an M3 x 8 screw in. "
+        "**C.** First hold one brass insert to a ruler: how wide across, how long? Write both down (I assumed 4 mm wide, 5 mm long). Then melt an insert into each of the three small holes of the long bar and of the short plate (soldering iron at about 220 C for this PLA, slowly, until it is level). Then drive an M3 x 8 screw in. "
         "**Good:** the insert sits straight and does not turn with the screw."]),
  ("h", "D: the block and a drill motor"),
  ("img", f"{IMG}/D.jpg", 150, None),
@@ -134,7 +135,7 @@ bl = [
         "**K.** Pull the two wires of a drill motor through the three upright slots, one wire above the other. **Good:** they come through with a firm pull and stay where they are when you wave them about."]),
  ("h", "H: things that must hold by themselves"),
  ("img", f"{IMG}/H.jpg", 110, None),
- ("p", "The motor shaft, the capacitor (the small round can with two legs) and the white two-pin socket. **Good:** pushes in by hand and does not fall out when you shake it. Three answers, one for each."),
+ ("p", "The shaft of a right-angle motor, the capacitor (the small round can with two legs) and the white two-pin socket. **Good:** pushes in by hand and does not fall out when you shake it. Three answers, one for each."),
  ("h", "F, G and I: with the TPU pieces and a paperclip"),
  ("img", f"{IMG}/FG.jpg", 150, None),
  ("n", ["**F.** Push each soft ring over the hard ring with the same number of notches. **Good:** it clicks, holds when you pull a little, comes off with a firm pull. This is how the nose stays on.",
@@ -143,9 +144,15 @@ bl = [
         "**I.** Push the three small soft plugs into the three holes of block I (same notches, flat side to flat side). **Good:** stays in when shaken; screw an M3 screw a few turns into it and it pulls out."]),
  ("h", "Your answers"),
  ("t", [["Test", "Best size (1, 2 or 3 notches)", "Anything odd"]] + [[t, "", ""] for t in (
-        "L  motor in the tower (yes / no)", "A  thick pin / six sided pin", "B  thick pin / six sided pin", "C  long bar / short plate", "D  block / drill motor", "E  strip / hook",
+        "L  motor in the tower (yes / no)", "A  thick pin / six sided pin", "B  thick pin / six sided pin", "C  long bar / short plate; insert: width, length", "D  block / drill motor", "E  strip / hook",
         "F  nose rings", "G  paperclip (1 or 2)", "H  shaft / capacitor / socket", "I  soft plugs", "J  thin shaft", "K  wires")], [62, 56, 56]),
  ("p", "Send a photo of this table, or just type the letters and numbers. If you only have ten minutes: do L, A, B, D and J."),
+ ("h", "The tools on this plate (keep them)"),
+ ("n", ["**Tools 1 and 2, nut gauges** (flat blocks with a slot, one notch and two notches): they set how far the nut sits on each drill motor's long thread.",
+        "**Tool 3, insert wrench** (small block with a split hole): slips over a brass insert so pliers can turn it.",
+        "**Tool 4, paperclip post** (a round post on a square foot): bend a paperclip round it to make the half ring that pulls the rope through the frame.",
+        "**Tool 5, two curved needles**: spares for that paperclip.",
+        "**Tool 6, two tray racks** (open square frames): they hold the two electronics trays one above the other while you solder."]),
 ]
 K.sheet(f"{PK}/KEDGE_v37_fit_test_sheet.pdf", "The dart's fit test (print this first)", bl)
 print("wrote", f"{PK}/KEDGE_v37_fit_test_sheet.pdf")

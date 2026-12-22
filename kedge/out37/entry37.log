@@ -1,6 +1,6 @@
 {'tips_touch_at_deg': 18.2, 'deployed_deg': 49.75, 'dart_slides_aft_mm': 109, 'pitch_mm': 12, 'rpm': 100, 'feed_time_s': 5.5, 'point_goes_in_before_any_screwing_mm': {'loose garden bed 0.1 MPa': {'pull 0 N': 2.7, 'pull 2 N': 9.3, 'pull 5 N': 13.6}, 'moist loam 0.4 MPa': {'pull 0 N': 0.6, 'pull 2 N': 3.9, 'pull 5 N': 6.0}, 'lawn 1.0 MPa': {'pull 0 N': 0, 'pull 2 N': 1.9, 'pull 5 N': 3.2}}}
 {'pods_deg': 18.18, 'pull_N': 0, 'tail_up_deg': 0.0, 'drill_below_level_deg': 18.2, 'tips_down_N_each': 0.6, 'push_along_drill_N_each': 0.19, 'across_N_each': 0.57, 'nose_lifts': False}
-{'pods_deg': 18.18, 'pull_N': 1, 'tail_up_deg': 0.0, 'drill_below_level_deg': 18.2, 'tips_down_N_each': 0.62, 'push_along_drill_N_each': 0.66, 'across_N_each': 0.43, 'nose_lifts': False}
+{'pods_deg': 18.18, 'pull_N': 1, 'tail_up_deg': 0.0, 'drill_below_level_deg': 18.2, 'tips_down_N_each': 0.61, 'push_along_drill_N_each': 0.66, 'across_N_each': 0.43, 'nose_lifts': False}
 {'pods_deg': 18.18, 'pull_N': 2, 'tail_up_deg': 0.0, 'drill_below_level_deg': 18.2, 'tips_down_N_each': 0.63, 'push_along_drill_N_each': 1.14, 'across_N_each': 0.29, 'nose_lifts': False}
 {'pods_deg': 18.18, 'pull_N': 3, 'tail_up_deg': 0.0, 'drill_below_level_deg': 18.2, 'tips_down_N_each': 0.64, 'push_along_drill_N_each': 1.62, 'across_N_each': 0.15, 'nose_lifts': False}
 {'pods_deg': 18.18, 'pull_N': 5, 'tail_up_deg': 0.0, 'drill_below_level_deg': 18.2, 'tips_down_N_each': 0.67, 'push_along_drill_N_each': 2.57, 'across_N_each': -0.14, 'nose_lifts': False}
@@ -13,7 +13,7 @@
 {'pods_deg': 35, 'pull_N': 1, 'tail_up_deg': 13.5, 'drill_below_level_deg': 21.5, 'tips_down_N_each': 0.74, 'push_along_drill_N_each': 0.73, 'across_N_each': 0.5, 'nose_lifts': False}
 {'pods_deg': 35, 'pull_N': 2, 'tail_up_deg': 13.5, 'drill_below_level_deg': 21.5, 'tips_down_N_each': 0.89, 'push_along_drill_N_each': 1.25, 'across_N_each': 0.46, 'nose_lifts': False}
 {'pods_deg': 35, 'pull_N': 3, 'tail_up_deg': 13.5, 'drill_below_level_deg': 21.5, 'tips_down_N_each': 1.05, 'push_along_drill_N_each': 1.77, 'across_N_each': 0.43, 'nose_lifts': False}
-{'pods_deg': 35, 'pull_N': 5, 'tail_up_deg': 13.5, 'drill_below_level_deg': 21.5, 'tips_down_N_each': 0.99, 'push_along_drill_N_each': 2.68, 'across_N_each': 0.01, 'nose_lifts': True}
+{'pods_deg': 35, 'pull_N': 5, 'tail_up_deg': 13.5, 'drill_below_level_deg': 21.5, 'tips_down_N_each': 0.99, 'push_along_drill_N_each': 2.67, 'across_N_each': 0.01, 'nose_lifts': True}
 {'pods_deg': 49.75, 'pull_N': 0, 'tail_up_deg': 26.2, 'drill_below_level_deg': 23.6, 'tips_down_N_each': 0.53, 'push_along_drill_N_each': 0.21, 'across_N_each': 0.48, 'nose_lifts': False}
 {'pods_deg': 49.75, 'pull_N': 1, 'tail_up_deg': 26.2, 'drill_below_level_deg': 23.6, 'tips_down_N_each': 0.83, 'push_along_drill_N_each': 0.79, 'across_N_each': 0.57, 'nose_lifts': False}
 {'pods_deg': 49.75, 'pull_N': 2, 'tail_up_deg': 26.2, 'drill_below_level_deg': 23.6, 'tips_down_N_each': 1.14, 'push_along_drill_N_each': 1.37, 'across_N_each': 0.65, 'nose_lifts': False}

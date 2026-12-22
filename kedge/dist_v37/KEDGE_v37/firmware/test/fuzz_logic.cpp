@@ -1,4 +1,4 @@
-// Deterministic randomized property test (fuzz) of the KEDGE dart logic (kedge_logic.h v4.5, dart v37).
+// Deterministic randomized property test (fuzz) of the KEDGE dart logic (kedge_logic.h v4.6, dart v37).
 //
 //   cd firmware/dart/test
 //   g++ -std=c++17 -O2 -Wall -Wextra -I../kedge_dart -o fuzz_logic fuzz_logic.cpp
@@ -78,13 +78,38 @@ struct Plant {
   // v4.1 soil (dart-physics 7 Nov): past soilAt the pods only move for soilBurst ms after each (re)start of the deploy
   // motor and only with the drills cutting; otherwise they stall in the soil (the firmware must mill them down)
   double soilAt = -1, soilBurst = 300, deployOnT = 0, tNow = 0;
-  bool soilStuck() const { return up == 0 && soilAt >= 0 && deploy >= soilAt && deploy < deployEnd && (tNow - deployOnT > soilBurst || !(hwDir[DRILLS] > 0 && hwDuty[DRILLS] > 0)); }   // belly down only
-  // v37 ground (kedge/entry37.py), in about 60 % of the episodes: from 17.3 of the 46.75 deg the tips carry the tail; the
+  bool soilStuck() const { return up == 0 && soilAt >= 0 && ((pushes(0) && pod(0) >= soilAt && pod(0) < deployEnd) || (pushes(1) && pod(1) >= soilAt && pod(1) < deployEnd)) && (tNow - deployOnT > soilBurst || !(hwDir[DRILLS] > 0 && hwDuty[DRILLS] > 0)); }   // belly down only
+  // slipped couplers (v37, the tail slap of a hard landing), in about 40 % of the episodes: each pod can sit anywhere
+  // between the motor's own position (the motor pushes it down from there) and gap[i] further down (the motor pulls it up
+  // from there); see test_logic.cpp. `deploy` is the motor's position, pod(i) where the pods are
+  double gap[2] = {0, 0}, podF[2] = {0, 0};
+  double pod(int i) const { return podF[i] < deploy ? deploy : podF[i] > deploy + gap[i] ? deploy + gap[i] : podF[i]; }
+  double lowest() const { return fmax(pod(0), pod(1)); }
+  double highest() const { return fmin(pod(0), pod(1)); }
+  bool pushes(int i) const { return pod(i) <= deploy + 1e-6; }
+  bool pulls(int i) const { return pod(i) >= deploy + gap[i] - 1e-6; }
+  bool atDown() const { return (pushes(0) && pod(0) >= deployEnd) || (pushes(1) && pod(1) >= deployEnd); }
+  bool atFold() const { return (pulls(0) && pod(0) <= 1e-6) || (pulls(1) && pod(1) <= 1e-6); }
+  void settlePods(double dt) {                         // where the pods sit in their play
+    for (int i = 0; i < 2; i++) {
+      podF[i] = pod(i); if (gap[i] <= 0 || up == 1) continue;
+      double lo = fmax(deploy, 0), hi = fmin(deploy + gap[i], deployEnd);
+      if (up == 2) { podF[i] = fmax(lo, podF[i] - 4 * dt); continue; }   // upside down they fall shut
+      for (int k = 0; k < (int)(4 * dt); k++) {
+        double t = tipAt(podF[i]);
+        if (tail && t > tipIn && podF[i] - 1 >= lo) podF[i] -= 1;        // the tail's weight pushes the pod back
+        else if ((!tail || t < tipIn) && podF[i] + 1 <= hi) podF[i] += 1; else break;
+      }
+    }
+  }
+  // v37 ground (kedge/entry37.py), in about 60 % of the episodes: from 18.2 of the 49.75 deg the tips carry the tail; the
   // deploy worm then draws tailMa and turns at tailRate, until the drills (once they bite) have pulled the tail down
   bool tail = false; float tailMa = 112, tailRate = 0.45f, sinkRate = 8; double bite = 0, tipIn = 0, tailOffset = 0;
-  double tipBelow() const { return 102.6 * sin(46.75 * deploy / deployEnd * 0.0174533) - 30.5; }   // mm under the belly plane
+  double tipAt(double p) const { return 102.6 * sin(49.75 * p / deployEnd * 0.0174533) - 32; }   // mm under the belly plane
+  double tipBelow() const { return tipAt(lowest()); }
+  bool carrying() const { return tailMm() > 0 && ((pushes(0) && tipAt(pod(0)) > tipIn) || (pushes(1) && tipAt(pod(1)) > tipIn)); }
   double tailMm() const { double l = tipBelow() - tipIn; return tail && up == 0 && l > 0 ? l : 0; }
-  double tailDeg() const { return 0.548 * tailMm(); }
+  double tailDeg() const { return 0.566 * tailMm(); }
   int openWire = -1; bool drillJam = false, inaDead = false, shortOn = false, kickStrip = false;   // strip: gear slips
   double kickJamFwd = -1, kickJamBack = -1, deployJamFwd = -1; float sagV = 0; double burstFail = 0;
   // state
@@ -99,8 +124,8 @@ struct Plant {
     if (m == KICK && kickStrip) return false;          // a stripped gear spins free and never reaches a stop
     switch (m) {
       case KICK: return d > 0 ? (kick >= legEnd || (kickJamFwd >= 0 && kick >= kickJamFwd) || (legCant && lifting())) : d < 0 ? (kick <= 0 || (kickJamBack >= 0 && kick <= kickJamBack)) : false;
-      case DEPLOY: return d > 0 ? (deploy >= deployEnd || soilStuck() || (deployJamFwd >= 0 && deploy >= deployJamFwd) || (rollStuck && rolling() && deploy >= rollFrom + 80)) : d < 0 ? deploy <= 0 : false;
-      case DRILLS: return d > 0 ? (deploy >= drillTouch && drillDepth >= drillFull) : d < 0 ? drillJam : false;
+      case DEPLOY: return d > 0 ? (atDown() || soilStuck() || (deployJamFwd >= 0 && deploy >= deployJamFwd) || (rollStuck && rolling() && pod(0) >= rollFrom + 80)) : d < 0 ? atFold() : false;
+      case DRILLS: return d > 0 ? (lowest() >= drillTouch && drillDepth >= drillFull) : d < 0 ? drillJam : false;
       case FOOT: return false;
     }
     return false;
@@ -112,12 +137,12 @@ struct Plant {
     if (m == KICK && kickStrip) return kFree;
     switch (m) {
       case KICK: return (d > 0 && lifting()) ? kPush : kFree;
-      case DEPLOY: return (d > 0 && rolling()) ? dPush : (d > 0 && tailMm() > 0) ? tailMa : dFree;
+      case DEPLOY: return (d > 0 && rolling()) ? dPush : (d > 0 && carrying()) ? tailMa : dFree;
       case DRILLS: {
-        bool soil = deploy >= drillTouch;
+        bool soil = lowest() >= drillTouch;
         if (d > 0 && soil) {
           float c = drFree + (drDig - drFree) * (float)fmin(1.0, 0.35 + drillDepth / 400.0);
-          if (!hwOn(DEPLOY) && deploy < deployEnd) c *= 1 + cDrill;      // the pods stop pushing: cut load changes
+          if (!hwOn(DEPLOY) && lowest() < deployEnd) c *= 1 + cDrill;      // the pods stop pushing: cut load changes
           return c;
         }
         if (d < 0 && soil && drillDepth > 0) return 0.6f * drDig;
@@ -143,10 +168,10 @@ struct Plant {
     for (int m = 0; m < NMOT; m++) {
       if (!hwOn(m) || m == openWire || m == FOOT) continue;
       int d = hwDir[m];
-      if (m == DEPLOY && d > 0 && up == 1 && rollFrom < 0) rollFrom = deploy;   // the pods meet the ground and push
+      if (m == DEPLOY && d > 0 && up == 1 && rollFrom < 0 && pushes(0)) rollFrom = pod(0);   // the pods meet the ground and push
       if (stalledDir(m, d) || (m == KICK && kickStrip)) continue;
       double v = rate[m] * (hwDuty[m] / 255.0) * (railNow / 7.6) * dt;
-      if (m == DEPLOY && d > 0 && tailMm() > 0) v *= tailRate;
+      if (m == DEPLOY && d > 0 && carrying()) v *= tailRate;
       if (m == DRILLS && tail) {
         if (d < 0) tipIn = fmax(0.0, tipIn - sinkRate * v / 1000);
         else if (tailMm() > 0) { if (bite > 0) bite -= dt; else tipIn += sinkRate * v / 1000; }
@@ -159,15 +184,16 @@ struct Plant {
           break;
         case DEPLOY:
           if (d > 0) { double lim = deployEnd; if (deployJamFwd >= 0 && deployJamFwd < lim) lim = deployJamFwd; if (deploy < lim) deploy = fmin(deploy + v, lim); }
-          else { if (deploy > 0) deploy = fmax(deploy - v, 0.0); rollFrom = -1; }   // pods lifting: a roll part way falls back
-          if (deploy < drillTouch) drillDepth = 0;     // augers lifted out of the soil
-          if (rolling() && !rollStuck && deploy - rollFrom >= rollSpan) { up = 0; rollFrom = -1; }   // rolled onto its belly
+          else { double lo = -fmin(gap[0], gap[1]); if (deploy > lo) deploy = fmax(deploy - v, lo); rollFrom = -1; }   // pods lifting: a roll part way falls back
+          if (lowest() < drillTouch) drillDepth = 0;   // augers lifted out of the soil
+          if (rolling() && !rollStuck && pod(0) - rollFrom >= rollSpan) { up = 0; rollFrom = -1; }   // rolled onto its belly
           break;
         case DRILLS:
-          if (deploy >= drillTouch) drillDepth = d > 0 ? fmin(drillDepth + v, drillFull) : fmax(drillDepth - 1.2 * v, 0.0);
+          if (lowest() >= drillTouch) drillDepth = d > 0 ? fmin(drillDepth + v, drillFull) : fmax(drillDepth - 1.2 * v, 0.0);
           break;
       }
     }
+    settlePods(dt);
   }
 };
 
@@ -181,6 +207,7 @@ struct ImuProg {
 };
 
 // ------------------------------------------------------------------------------------------------------- globals
+static bool SLIP = !getenv("NOSLIP");                  // NOSLIP=1: the plant without slipped couplers
 static Kedge K; static Plant P; static Rng R; static ImuProg IMU;
 static uint32_t ET = 0, BASE = 0;                      // episode time (ms) and the dart clock at episode start
 static inline uint32_t NOWA() { return BASE + ET; }
@@ -518,7 +545,7 @@ static void checkAll(bool afterStop) {
       if (!T.stallFlag[m] && T.stallGood[m] && covered && ET - T.stallT0[m] > limit + 15) {   // one jittered tick + the sample boundary, as invariant 2 (seed 5 ep 6167: 3007 ms)
         T.stallFlag[m] = true;
         const char* where = m == KICK ? (d > 0 ? (P.kick >= P.legEnd ? "leg far stop" : P.legCant && P.lifting() ? "leg cannot lift the dart" : "jammed going out") : (P.kick <= 0 ? "leg fold stop" : "jammed going back"))
-                          : m == DEPLOY ? (d > 0 ? (P.deploy >= P.deployEnd ? "pods-down stop" : P.rollStuck && P.rolling() ? "pods cannot roll the dart" : "jammed going down") : "pods-up stop")
+                          : m == DEPLOY ? (d > 0 ? (P.atDown() ? "pods-down stop" : P.rollStuck && P.rolling() ? "pods cannot roll the dart" : "jammed going down") : "pods-up stop")
                           : m == DRILLS ? (d > 0 ? "full depth / stone" : "jammed unscrewing") : (d > 0 ? "full depth / stone" : "jammed unscrewing");
         // relative to the step now running: was the worm already stalled when it began, or how soon after
         int32_t into = (int32_t)(T.stallT0[m] - T.seqChangeT);
@@ -864,14 +891,14 @@ static void scriptStep() {
       // one 0.55 s cycle, so from about 50 %) is taken as the down stop, so there the pods must be at least 50 % out
       // (with the pods travel unknown, after hand moves, the first stall is the stop: any soil stall then ends the step)
       // v4.2: the deploy guard (drill pair alone over 67 % of its stall) ends the pods where they are: depth_limited
-      { bool podsOut = P.deploy >= P.deployEnd || (P.soilAt >= 0 && (P.deploy >= 0.5 * P.deployEnd || !K.deployKnown)) || (K.warn & Kedge::W_DEPTH_LIMIT);
+      { bool podsOut = P.highest() >= P.deployEnd || (P.soilAt >= 0 && (P.highest() >= 0.5 * P.deployEnd || !K.deployKnown)) || (K.warn & Kedge::W_DEPTH_LIMIT);
         if (K.warn & Kedge::W_DEPTH_LIMIT) ST.depthLimited++;
       if (K.seq == DONE && !K.fault && P.up == 0 && P.kick <= 0.03 * P.legEnd && podsOut) {   // leg folded (the firmware's "folded" band is 2 % of its swing estimate)
-        T.podsAtAnchor = P.deploy; ST.nomAnch++; if (T.startUp) ST.nomRighted++; SS = S_GAP; RAND_MODE = M_GAP; NEXT_RAND = ET + R.i(100, 1000); NEXT_SCRIPT = ET + R.i(300, 3000);
+        T.podsAtAnchor = P.highest(); ST.nomAnch++; if (T.startUp) ST.nomRighted++; SS = S_GAP; RAND_MODE = M_GAP; NEXT_RAND = ET + R.i(100, 1000); NEXT_SCRIPT = ET + R.i(300, 3000);
       } else {
         violate(10, std::string("auto ended in '") + seqName(K.seq) + "' fault " + (K.fault ? faultName(K.fault) : "none") + (K.seq == DONE ? (P.up ? ", not belly down" : P.kick > 0.03 * P.legEnd ? ", leg not folded" : ", pods not out") : ""),
                 "nominal /auto ended with seq '%s' fault '%s': rest %d (started %d), leg %.0f of %.0f, pods %.0f of %.0f, last event '%s'",
-                seqName(K.seq), faultName(K.fault), P.up, T.startUp, P.kick, P.legEnd, P.deploy, P.deployEnd, K.lastEvent);
+                seqName(K.seq), faultName(K.fault), P.up, T.startUp, P.kick, P.legEnd, P.highest(), P.deployEnd, K.lastEvent);
         toTail();
       } }
       break;
@@ -883,12 +910,13 @@ static void scriptStep() {
     case S_REL:
       if (K.releasing() && ET - SS_T0 < 40000) { NEXT_SCRIPT = ET + 100; break; }
       CHECKS[10]++;
-      if (K.seq == RELEASED && !K.fault && P.kick <= 0.03 * P.legEnd && P.deploy <= 0) ST.nomRel++;
+      { bool podsUp = P.highest() <= 1e-6 && P.lowest() <= fabs(P.gap[0] - P.gap[1]) + 1e-6;   // folded; a coupler that slipped more than the other leaves its pod hanging
+      if (K.seq == RELEASED && !K.fault && P.kick <= 0.03 * P.legEnd && podsUp) ST.nomRel++;
       // the other side of the 50 % limit above: pods taken as fully out in soil when they were not come back too early for the
       // release's 60 % rule and it reports PODS_JAM although they are up (documented in API.md; seed 10 episode 384)
-      else if (K.fault == F_PODS_JAM && P.soilAt >= 0 && T.podsAtAnchor < 0.85 * P.deployEnd && P.deploy <= 0) ST.nomRelJam++;   // leg: within the firmware's 2 % "folded" band
+      else if (K.fault == F_PODS_JAM && P.soilAt >= 0 && T.podsAtAnchor < 0.85 * P.deployEnd && podsUp) ST.nomRelJam++;   // leg: within the firmware's 2 % "folded" band
       else violate(10, std::string("release ended in '") + seqName(K.seq) + "' fault " + (K.fault ? faultName(K.fault) : "none") + (K.seq == RELEASED ? ", legs not stowed" : ""),
-                   "nominal /release ended with seq '%s' fault '%s': kick %.0f, pods %.0f, last event '%s'", seqName(K.seq), faultName(K.fault), P.kick, P.deploy, K.lastEvent);
+                   "nominal /release ended with seq '%s' fault '%s': kick %.0f, pods %.0f, last event '%s'", seqName(K.seq), faultName(K.fault), P.kick, P.lowest(), K.lastEvent); }
       toTail(); break;
     case S_TAIL: SS = S_END; break;
   }
@@ -933,7 +961,9 @@ static void runEpisode(uint64_t seed, int ep) {
   randomPlant(NOMINAL_EP);
   { Rng q; q.s = seed * 0xD6E8FEB86659FD93ull ^ ((uint64_t)(ep + 1) * 0x9E3779B97F4A7C15ull); q.next(); q.next();   // its own stream: the older episodes stay the same
     P.tail = q.p(0.6); P.tailMa = (float)q.r(95, 122); P.tailRate = (float)q.r(0.38, 0.6); P.sinkRate = (float)q.r(5, 15);
-    double u = q.u(); P.bite = u < 0.6 ? 0 : u < 0.8 ? q.r(0, 15000) : 1e12; }
+    double u = q.u(); P.bite = u < 0.6 ? 0 : u < 0.8 ? q.r(0, 15000) : 1e12;
+    if (q.p(0.4) && SLIP) { double g = q.r(3, 18), h = q.r(3, 18); int k = q.i(0, 3); P.gap[0] = (k != 1 ? g : 0) * P.deployEnd / 49.75; P.gap[1] = (k == 0 ? g : k != 2 ? h : 0) * P.deployEnd / 49.75;   // one or both, equal or not
+      for (int i = 0; i < 2; i++) P.podF[i] = P.deploy + P.gap[i]; } }
   K.io = {setM, readCurrent, readRail, logCb, nullptr};
   T.bno = NOMINAL_EP ? true : !R.p(0.05);
   K.imuOk = T.bno;

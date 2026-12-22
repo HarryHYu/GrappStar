@@ -12,7 +12,7 @@ Rows:
   B  key    the arm head's D bore on the Ø9 D pin (vertical, as the arm prints): + 0.1 / 0.2 / 0.3, slides on by hand, no turning
             play; and (round 4) the leg cheek's SIX-FLAT bore on the six-flat Ø6 pin (horizontal, as the leg prints): the flats 0.02 /
             0.03 / 0.05 over the pin's, round + 0.10: slides on by hand, no turning play (snug, like the stub sockets)
-  C  insert heat-set insert holes Ø3.9 / 4.0 / 4.1 x 6, HORIZONTAL (four of the five are: caps, tail cover) and one
+  C  insert heat-set insert holes Ø3.8 / 4.0 / 4.5 x 6 (round 7: his 'M3 x 4 x 5' may be 4 wide and 5 long or 5 wide and 4 long), HORIZONTAL (four of the five are: caps, tail cover) and one
             vertical set (the holder's)
   D  pocket the holder's 12 x 10 well (+ 0.2 / 0.3 / 0.4 a side, vertical) and the drill can's D tube LYING DOWN with its round top
             bridged as on the arm (+ 0.1 / 0.15 / 0.25 a side): the real motor slides in by hand, no play
@@ -85,7 +85,7 @@ for k, g in enumerate([0.02, 0.03, 0.05]):              # B (round 4): the leg c
     hole = Pos(x, 0, 6.0) * (cyly_(6.10, W1 + 2, -1) - six_cut(CHF + g, -2, W1 + 3, P["LEG_DRIVE_DEG"]))   # crown down); round 5: four side flats
     cuts += [hole] + notches(x, W1, k + 1, 14.0)
     x += 10.0
-for k, d in enumerate([3.9, 4.0, 4.1]):                 # C: insert holes 6 deep, horizontal (from the front face)
+for k, d in enumerate([3.8, 4.0, 4.5]):                 # C: insert holes 6 deep, horizontal (from the front face)
     cuts += [cyly_(d, 6.0, -0.01, x=x, z=6.0)] + notches(x, W1, k + 1, 14.0)
     x += 7.0
 bar1 = bx(0, x, 0, W1, 0, 14.0)
@@ -97,7 +97,7 @@ cuts = []; x = 7.0
 for k, c in enumerate([0.1, 0.2, 0.3]):
     cuts += [dz(9.0 + c, T + 2, -1, x=x, y=6.5, flat=(9.0 / 2 - 0.5) + c / 2)] + notches(x, 14.0, k + 1, T)
     x += 12.0
-for k, d in enumerate([3.9, 4.0, 4.1]):
+for k, d in enumerate([3.8, 4.0, 4.5]):
     cuts += [cylz(d, 6.0, T - 6.0 + 0.01, x=x, y=7.0)] + notches(x, 14.0, k + 1, T)
     x += 7.0
 bar1v = bx(0, x - 2.0, 0, 14, 0, T)
@@ -267,16 +267,29 @@ for k, w in enumerate([0.9, 1.0, 1.1]):
         wallK = wallK - c
     x += 8.0
 parts["coupon_wall_K_lead_grip"] = wallK
-# --- L the MOTOR GAUGE (round 6): the frame's own pocket for the right-angle worm motors, cut out as a small open tower: the pocket (12 x 10
-# + FIT pocket a side), the two floor ledges at the real height over the belly cover (the table), the shaft's round slots at the height where
-# the shaft must come out, the rim at the lid's height. It proves the motor's true shape (the CAD had it turned 90 deg up to round 5)
-MG_W, MG_L, MG_R = 1.6, 1.66, P["FIT"]["pocket"]                                             # wall, ledge (the room under the can), clearance
+# --- L the MOTOR GAUGE (round 6; round 7: it holds the motor as the dart does): the frame's own pocket for the right-angle worm motors, cut
+# out as a small open tower. The motor HANGS on the two round collars at the roots of its shafts (Ø4 x 0.5), in two U notches at the shaft's
+# height (in the dart the couplers hold it there), over the two floor ledges at their real distance (DM_GAP under the can: a strip of paper
+# must pass), the table is the belly cover, the rim the lid's pocket. So it proves the outside shape AND the shaft's place in the motor
+# (makers' sheets: 3.96 +-0.1 or 4.0 from the box end; box and motor 33.1 +-0.2 without the bump), which no photo can
+MG_W, MG_R = 1.6, P["FIT"]["pocket"]                                                        # wall, clearance
+MG_B = P["N20_L"] - P["N20_SH"]; mh = 1.75 + MG_B                                            # shaft to can back; the shaft's height (1.75: can back to belly cover)
+MG_L = 1.75 - 0.3; mt = mh + P["N20_SH"] + 0.25                                              # the ledges (0.3 under the can), the lid's pocket (0.25 over the box)
 mx, my = P["N20_CAN_D"] / 2 + MG_R, max(P["N20_CAN_W"], 9.94) / 2 + MG_R
-mh = MG_L + 33.04 - P["N20_SH"]; mt = MG_L + 0.2 + 33.04 + 0.05                               # the shaft's height with the motor standing on the ledges; the lid's underside
 mg = bx(-mx - MG_W, mx + MG_W, -my - MG_W, my + MG_W, 0, mt) - bx(-mx, mx, -my, my, MG_L, mt + 1) - bx(-mx, mx, -3.4, 3.4, -1, MG_L + 0.01)
-mg = mg - cyly_(4.6, 2 * my + 10, -my - 5, z=mh) - bx(-2.3, 2.3, -my - 5, my + 5, mh, mt + 1)
+for s_ in (1, -1):                                                                           # a pad 0.2 thick on each side wall takes the collar (0.13 off the box's side)
+    mg = mg + bx(-3.6, 3.6, *sorted((s_ * (9.94 / 2 + 0.13), s_ * (my + 0.1))), mh - 5.0, mt)
+mg = mg - cyly_(4.3, 2 * my + 10, -my - 5, z=mh + 0.15) - bx(-2.15, 2.15, -my - 5, my + 5, mh + 0.15, mt + 1)    # (the notch's floor 2.0 under the shaft's axis: the collar's radius)
 mg = mg - extrude(Plane.YZ.offset(-mx - 5) * Pos(0, 0) * make_face(Polyline((-3.2, 7), (3.2, 7), (3.2, 20), (0, 23.2), (-3.2, 20), close=True)), 2 * mx + 10)   # windows to look in
 parts["coupon_motor_gauge"] = mg
+# --- TRAY RACKS (round 7, two alike): an open frame 10 long that holds deck 1 on its floor and deck 2 on two ledges, as far apart as in the
+# dart, so both hands are free for the wires that run between the decks. A plain outline pulled along x: prints on its end face, no supports
+RK_IN, RK_L, RK_W = 11.7, 9.7, 2.4                                                            # half width inside (the BNO085 is 22.8 wide), ledges' inner edge, wall
+RK_Z = P["DECK2"] - P["DECK1"]                                                                 # deck to deck
+rk = bx(-RK_IN - RK_W, RK_IN + RK_W, 0, 2.4 + RK_Z + 3.2, 0, 10.0) - bx(-RK_IN, RK_IN, 2.4, 2.4 + RK_Z + 5, -1, 11)
+for s_ in (1, -1):
+    rk = rk + bx(*sorted((s_ * RK_L, s_ * (RK_IN + 0.1))), 2.4 + RK_Z - 1.2, 2.4 + RK_Z, 0, 10.0)      # (6.4 of air under the ledges' level: over every board of deck 1)
+for k in (1, 2): parts["coupon_tray_rack_%d" % k] = rk
 # --- pins (nominal, like the real parts)
 parts["coupon_pin_D9"] = dz(9.0, 14.0, 0.0, flat=9.0 / 2 - 0.5)
 parts["coupon_pin_D6"] = Pos(0, 0, CTOP) * (cyly_(6.0, 14.0, 0.0) - six_cut(CHF, -1, 15))   # the leg coupler's six-flat Ø6, lying on a flat as it prints

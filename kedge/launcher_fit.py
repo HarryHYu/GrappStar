@@ -237,7 +237,7 @@ def main():
                     k = worst[key].get(n)
                     if k is None or v > k[0]:
                         worst[key][n] = (round(v, 3), S.get("phase"), {kk: S[kk] for kk in ("aim_deg", "launch_travel", "launch_dart_fly", "dart_flight", "dart_return") if kk in S})
-    fails = {}; line_model = {}; rope_fail = {}
+    fails = {}; line_model = {}; rope_fail = {}; wanted = {}
     for n, (v, ph, st) in worst.get("rope", {}).items():
         if n.startswith("launch_line"):
             line_model["rope | " + n] = v; continue
@@ -248,13 +248,19 @@ def main():
             line_model[n] = v; continue            # carries the line on its eye: base moves the line end (notes), not a clash
 
         ref = worst["ref"].get(n, (0.0,))[0]
+        al = [x for x in A.allowed if {x.a, x.b} == {n, "launch_dart"} and getattr(x, "max_vol", None)]
+        if al and v <= al[0].max_vol:              # base's own rule: a wanted touch (the dart's pod presses the seated lever's nub), and how much of it
+            wanted[n] = dict(mm3=v, max_mm3=al[0].max_vol, why=al[0].why if hasattr(al[0], "why") else str(al[0])); continue
         if v > ref + 0.5:
             fails[n] = dict(new_mm3=v, ref_mm3=ref, phase=ph, state=st)
     # rest contact at HOME: dart to cradle (carriage) and pusher
     S0 = dict(aim_deg=6.02, cock=0.0, phase="launch_sweep")
     W = A.world(S0)
     d0 = prim.place(darts["new"], W["launch_dart"])
+    # base D54 on: the half pipe the dart lies in is on its own part, launch_carriage_yoke (tools/dart_seat.py checks it in every direction)
     car = A.posed("launch_carriage", S0, W)
+    try: car = car + A.posed("launch_carriage_yoke", S0, W)
+    except Exception as e: print("rest check: no launch_carriage_yoke in this base (%r)" % e)
     rest = dict(dart_vs_carriage_mm3=round((d0 ^ car).volume(), 3),
                 dart_down_0p5_vs_carriage_mm3=round((d0.translate((0, 0, -0.5)) ^ car).volume(), 3))
     if rope is not None:
@@ -264,7 +270,7 @@ def main():
     rep = dict(out=OUT, ref=REF or "base/cad/parts/launch_dart_v30_solid.npz", states=len(states),
                build=getattr(P, "BUILD", "D50"), params_version=getattr(P, "VERSION", ""),
                overlaps_new=worst["new"], overlaps_ref=worst["ref"], overlaps_rope=worst.get("rope"), rope_checks=rc if rope is not None else None,
-               fails=fails, line_model_overlaps=line_model, rest=rest, seconds=round(time.time() - t0))
+               fails=fails, wanted_contacts=wanted, line_model_overlaps=line_model, rest=rest, seconds=round(time.time() - t0))
     # D51: LAUNCHER_FIT_JSON (env) writes the report elsewhere (base/out/d51), so the dart's own out folder keeps its file
     json.dump(rep, open(os.environ.get("LAUNCHER_FIT_JSON") or os.path.join(OUT, "launcher_fit.json"), "w"), indent=1, default=str)
     print(json.dumps(rep, indent=1, default=str))

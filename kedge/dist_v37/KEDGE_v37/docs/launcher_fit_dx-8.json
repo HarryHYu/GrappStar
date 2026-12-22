@@ -1,19 +1,120 @@
 {
  "out": "out37",
  "ref": "base/cad/parts/launch_dart_v30_solid.npz",
- "states": 585,
+ "states": 765,
  "build": "D51",
- "params_version": "1.7.0-D51",
- "overlaps_new": {},
- "overlaps_ref": {},
- "overlaps_rope": {
-  "launch_line_p": [
-   7.964,
-   "approach",
+ "params_version": "1.8.0-D51",
+ "overlaps_new": {
+  "launch_sw_seated": [
+   3.32,
+   "re_cock",
    {
     "aim_deg": 34.0,
     "dart_flight": 1.0,
-    "dart_return": 0.9985642999999995
+    "dart_return": 1.0
+   }
+  ]
+ },
+ "overlaps_ref": {
+  "launch_sw_seated": [
+   0.469,
+   "re_cock",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ]
+ },
+ "overlaps_rope": {
+  "launch_line_a8": [
+   4.125,
+   "re_cock",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ],
+  "launch_line_p": [
+   11.025,
+   "re_take_up",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ],
+  "launch_line_a7": [
+   4.122,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a5": [
+   4.115,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a6": [
+   4.118,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a0": [
+   4.098,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a1": [
+   4.102,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a2": [
+   4.105,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a3": [
+   4.108,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
+   }
+  ],
+  "launch_line_a4": [
+   4.112,
+   "fire",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 0.0013999999999985036,
+    "dart_return": 0.0
    }
   ]
  },
@@ -53,12 +154,28 @@
   "ok": true
  },
  "fails": {},
+ "wanted_contacts": {
+  "launch_sw_seated": {
+   "mm3": 3.32,
+   "max_mm3": 6.0,
+   "why": "the dart's pod presses the nub"
+  }
+ },
  "line_model_overlaps": {
-  "rope | launch_line_p": 7.964
+  "rope | launch_line_a8": 4.125,
+  "rope | launch_line_p": 11.025,
+  "rope | launch_line_a7": 4.122,
+  "rope | launch_line_a5": 4.115,
+  "rope | launch_line_a6": 4.118,
+  "rope | launch_line_a0": 4.098,
+  "rope | launch_line_a1": 4.102,
+  "rope | launch_line_a2": 4.105,
+  "rope | launch_line_a3": 4.108,
+  "rope | launch_line_a4": 4.112
  },
  "rest": {
   "dart_vs_carriage_mm3": 0.0,
-  "dart_down_0p5_vs_carriage_mm3": 130.986
+  "dart_down_0p5_vs_carriage_mm3": 934.288
  },
- "seconds": 269
+ "seconds": 360
 }

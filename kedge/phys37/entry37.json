@@ -21,7 +21,7 @@
    "pull_N": 1,
    "tail_up_deg": 0.0,
    "drill_below_level_deg": 18.2,
-   "tips_down_N_each": 0.62,
+   "tips_down_N_each": 0.61,
    "push_along_drill_N_each": 0.66,
    "across_N_each": 0.43,
    "nose_lifts": false
@@ -152,7 +152,7 @@
    "tail_up_deg": 13.5,
    "drill_below_level_deg": 21.5,
    "tips_down_N_each": 0.99,
-   "push_along_drill_N_each": 2.68,
+   "push_along_drill_N_each": 2.67,
    "across_N_each": 0.01,
    "nose_lifts": true
   },

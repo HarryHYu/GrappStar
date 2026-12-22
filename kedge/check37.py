@@ -193,7 +193,7 @@ if A.slides:
     SL.append(("leg_n20_down", ["leg_carrier", "n20_leg", "leg_shaft"], [n for n in fixed_all if n not in ("leg_carrier", "n20_leg", "cover_belly") + LEGOUT] + ["righting_leg"], (0, 0, -1), 40.0))
     SL.append(("leg_up", ["righting_leg"], [n for n in fixed_all if n not in ("leg_carrier", "n20_leg", "cover_belly") + LEGOUT], (0, 0, 1), 40.0))
     SL.append(("cover_top_leg_at_90", ["cover_top"], [n for n in fixed_all if n not in ("cover_top", "cover_belly", "tail_plate")] + ["righting_leg@90"], (1, 0, 0), 125.0))
-    for s_, sd in ((1, "L"), (-1, "R")):                          # round 3: the deploy couplers go in from outside along y, the covers and the lid on
+    for s_, sd in ((1, "L"), (-1, "R")):                          # round 3: the deploy couplers go in from outside along y (checked with the covers and the lid on: the stricter case)
         SL.append((f"coupler_{sd}", [f"coupler_{sd}"], [n for n in fixed_all if n not in ("cap_L", "cap_R")] + ["deploy_shaft"], (0, s_, 0), 25.0))
     for s_, sd in ((1, "L"), (-1, "R")):                          # v37: the leg couplers go in from outside through the plug hole, then the plugs
         # round 5: the real way out, plug and coupler together on one screw: LEG_OUT straight out (the coupler leaves the cheek at 5.9),
@@ -209,6 +209,8 @@ if A.slides:
         pod = "drill_leg_L" if s_ > 0 else "drill_leg_R"          # the pod goes on before its cap: head slid onto the coupler along y
         fam = family(pod); cpl = "coupler_L" if s_ > 0 else "coupler_R"
         SL.append((pod, fam, [n for n in fixed_all if n not in (cp, "screws")] + [cpl, "deploy_shaft"], (0, s_, 0), 22.0))
+    # round 7 (new order): the deploy couplers go in before the lid, the covers and the tail cover, so those must pass them, on and off
+    SL = [(t[0], t[1], list(t[2]) + (["coupler_L", "coupler_R", "deploy_shaft"] if t[0] in ("hatch", "hatch_fwd", "cover_top", "cover_belly", "tail_plate", "cover_top_leg_at_90") else []), *t[3:]) for t in SL]
     MF = {n: to_mf(*FOLD[n]) for n in PP}
     FOLD["righting_leg@90"] = world("righting_leg", leg=90.0); MF["righting_leg@90"] = to_mf(*FOLD["righting_leg@90"])
     for sl in SL:

@@ -1,4 +1,4 @@
-// KEDGE dart firmware v4.5 for the v37 dart (also runs v35 and v36)  (Seeed XIAO ESP32S3)
+// KEDGE dart firmware v4.6 for the v37 dart (also runs v35 and v36)  (Seeed XIAO ESP32S3)
 // Control logic lives in kedge_logic.h (unit-tested on a PC: ../test/test_logic.cpp). This file is the hardware glue.
 // Full API: ../API.md. Wiring: ../WIRING.md. First flash and tests: ../BENCH_TEST.md.
 //
@@ -9,7 +9,8 @@
 // pair stall). v4.3 rights itself first (belly up: leg flip; on a flank: pods out, drills off); keys 4 / $ refused.
 // v4.5 (22 Dec 2026, dart v37): the drills are at full speed before their tips touch the ground, and after the pods they
 // run on until the tail is back down (5 to 25 s); a tail left in the air ends with the warning tail_up. A pods stall in
-// the soil is told from the end stop by the time the pods need with the tail on their tips. See kedge_logic.h.
+// the soil is told from the end stop by the time the pods need with the tail on their tips. v4.6 (22 Dec 2026): the count
+// survives pods that slipped on their motor in a hard landing; waits up to 4 s for the attitude sensor. See kedge_logic.h.
 //
 // Keyboard control, two ways:
 //   1. USB:  Arduino Serial Monitor, 115200 baud, "No line ending". Type a key, press Enter (each press runs 1.5 s).
@@ -177,7 +178,7 @@ void scanI2C() {
   say(String(n) + " device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).");
 }
 void help() {
-  say("KEDGE v4.5 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out");
+  say("KEDGE v4.6 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out");
   say("space/s STOP  +/- speed  i current  b attitude  z I2C scan  p status  f flight log  a auto-anchor  r release  A arm");
 }
 
@@ -250,7 +251,7 @@ int resetFault() {
 
 const char PAGE[] PROGMEM = R"HTML(<!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
 <title>KEDGE</title><style>body{font:15px Arial;margin:16px;background:#111;color:#eee}button{font:15px Arial;padding:14px;margin:4px;min-width:120px;touch-action:none;user-select:none;-webkit-user-select:none}
-#s{font:13px monospace;white-space:pre-wrap;background:#222;padding:8px}pre{background:#222;padding:8px;height:30vh;overflow:auto}a{color:#8cf}</style></head><body><h3>KEDGE dart v4.5 (v37)</h3>
+#s{font:13px monospace;white-space:pre-wrap;background:#222;padding:8px}pre{background:#222;padding:8px;height:30vh;overflow:auto}a{color:#8cf}</style></head><body><h3>KEDGE dart v4.6 (v37)</h3>
 <p>Hold a key or button to run, release to stop. 1/! pods  2/@ leg  3/# drills  space STOP  a auto  r release  A arm. <a href=/flightlog download=flightlog.json>flight log</a></p>
 <div id=b></div><div id=s></div><pre id=o></pre><script>
 const o=document.getElementById('o'),S=document.getElementById('s');const held=new Map();

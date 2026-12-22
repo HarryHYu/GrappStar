@@ -770,9 +770,12 @@ KN_X = (LX - P["N20_BOXH"] / 2 - FIT["box"], LX + P["N20_BOXH"] / 2 + FIT["box"]
 KN_Y = P["N20_BOXW"] / 2 + FIT["box"]
 KN_YC = KN_Y                                                # round 6: the can is 10 along the shaft, as the box
 LEG_CPL_YA = P["LEG_CPL_YA"] = P["N20_BOXW"] / 2 + P["N20_SHLD"][1] + 0.15      # leg couplers' inner end (round 6: off the Ø4 shoulder)
-KN_TOP = LZ + P["N20_SH"] + 0.2                             # round 6: the box ends 4.0 over the shaft (v37: 6.0): 2 mm more roof
+KN_TOP = LZ + P["N20_SH"] + 0.3                             # round 6: the box ends 4.0 over the shaft (v37: 6.0): 2 mm more roof
 KN_BOT = LZ - (P["N20_GB"] - P["N20_SH"])                   # where the box ends and the can begins (z 0.5)
 DM_END = DZ - (P["N20_L"] - P["N20_SH"])                    # the deploy N20's can ends here (z -18.04), its bump 1.0 lower
+DM_GAP = 0.3                                                # round 7: the ledges this far under the can (makers' sheets of this motor: shaft to box end
+                                                            # 3.96 +-0.1 / 4.0, box 18.0 +-0.1, box and motor 33.1 +-0.2 WITHOUT the back bump: Harry's 33.04)
+LID_POCK = 0.2                                              # round 7: a pocket this deep in the lid's underside over the worm box: 0.25 over it (was 0.05)
 DM_WY = 3.4                                                 # half width of the window under it (bump, tabs, the leads beside the bump)
 def w_flute(x):
     """half width of the far-rest flute: the leg's swept half width (sampled over 90..179.5 deg: the blade 4.25, the bridge 11.2, a cosine
@@ -967,15 +970,19 @@ def rail_profile(s):
     return [(s * y, z) for y, z in pts]
 
 BMS_DX = 3.4                                                  # v37: the BMS 3.4 mm aft (the pod sweep thins the rail's outside to 1.0 at x 63..65.6)
-RAIL_POCKETS = [(129.3, X_TP + 1.0, 0.9, 7.05, (1, -1), "BNO085 (22.77 wide, at the tail end of deck 1: it slides in from the tail)"),
+RAIL_POCKETS = [(128.0, X_TP + 1.0, 0.9, 7.05, (1, -1), "BNO085 (22.77 wide, at the tail end of deck 1: it slides in from the tail)"),
                 (X_C1[0] + 0.2 + BMS_DX, X_C1[0] + 0.8 + BMS_DX + 40.8 + 0.6, -8.5, 0.5, (1,), "BMS stick on edge (left)", WY - 1.2)]   # v37: rail 1.2 here, the BMS 0.47 off cell 1
 
 BOARD = {"xiao": (22.75, 17.74, 4.49), "drv8833_1": (20.31, 12.70, 3.5), "drv8833_2": (20.31, 12.70, 3.5),
          "ina219": (25.69, 20.32, 4.70), "bno085": (25.72, 22.77, 4.77), "mp1584": (22.26, 16.96, 3.98),
          "vtx": (42.25, 19.91, 6.01), "bms_2s": (40.8, 2.1, 8.0)}      # (x, y, z) as mounted
-LAY = {"vtx": (X_D1B[1] + 1.0, 0.0, DECK1), "ina219": (X_D1B[1] + 1.0 + 42.25 + 1.2, 0.0, DECK1),
-       "bno085": (X_D1B[1] + 1.0 + 42.25 + 1.2 + 25.69 + 1.2, 0.0, DECK1),
-       "mp1584": (X_D1B[1] + 1.0, 0.0, DECK2), "drv8833_1": (X_D1B[1] + 1.0 + 22.26 + 1.2, 0.0, DECK2),
+# round 7: deck 1's boards 0.75 apart (were 1.2) from 0.6 behind the bulkhead: the BNO085 ends at x 154.4, so 1.6 is free behind it for the
+# capacitor's two wires (47, 48), which come up at the tail AFTER the decks are in; the MP1584 0.5 to the left: 2.9 to 3.2 beside it on the right,
+# where the wires that come over the front bulkhead lie (39 to 42, 43, 44)
+B1G = 0.75
+LAY = {"vtx": (X_D1B[1] + 0.6, 0.0, DECK1), "ina219": (X_D1B[1] + 0.6 + 42.25 + B1G, 0.0, DECK1),
+       "bno085": (X_D1B[1] + 0.6 + 42.25 + B1G + 25.69 + B1G, 0.0, DECK1),
+       "mp1584": (X_D1B[1] + 1.0, 0.5, DECK2), "drv8833_1": (X_D1B[1] + 1.0 + 22.26 + 1.2, 0.0, DECK2),
        "drv8833_2": (X_D1B[1] + 1.0 + 22.26 + 1.2 + 20.31 + 1.2, 0.0, DECK2), "bms_2s": (X_C1[0] + 0.8 + BMS_DX, 10.85, -7.8),
        "xiao": (X_TP - 0.7 - 22.75, 0.0, DECK2)}
 XU = X_TP; ZU = DECK2 + 1.0 + 3.26 / 2
@@ -1117,13 +1124,13 @@ def build_frame():
     body = body + tube
     # --- deploy N20 cradle (box rests on the front / back walls), U-slot journals each side (r 6.0 round the Ø9.2 bore), webs to the rails
     # round 6: the pocket is 12.6 wide in x and 10.5 in y (the motor's true shape), open at the bottom under the motor's back end; its rear
-    # wall is the contact bulkhead. The motor hangs on the couplers; two ledges (|y| > DM_WY, 0.2 under the can) carry it until they are in
+    # wall is the contact bulkhead. The motor hangs on the couplers; two ledges (|y| > DM_WY, DM_GAP under the can) carry it until they are in
     crt = 3.3                                                                              # top of the cradle's walls
     dc = bx(*X_DCR, -7.5, 7.5, KZ, crt) - bx(*X_DPK, -N20_RY - FIT["pocket"], N20_RY + FIT["pocket"], -30, 20)
     for s in (1, -1):
-        dc = dc + bx(X_DPK[0] - 0.1, X_DPK[1] + 0.1, s * DM_WY, s * (N20_RY + FIT["pocket"] + 0.1), KZ, DM_END - 0.2)
+        dc = dc + bx(X_DPK[0] - 0.1, X_DPK[1] + 0.1, s * DM_WY, s * (N20_RY + FIT["pocket"] + 0.1), KZ, DM_END - DM_GAP)
         ring = cyly(2 * 6.0, RYT - 6.25 + 0.3, *[6.25 if s > 0 else -RYT - 0.3], x=DX, z=DZ) & bx(0, 100, -20, 20, -30, DZ + 2.7)
-        web = bx(DX - 6.0, DX + 6.0, s * 6.25, s * (RYT + 0.3), crt - 0.1, DZ)
+        web = bx(DX - 6.0, DX + 6.0, s * 6.25, s * (RYT + 0.3), crt - 0.1, DZ) - bx(DX - 7.0, DX + 7.0, s * 7.5, s * RYT, crt - 1.0, crt + 1.5)   # round 7: 1.6 higher over the wire channel (7 wires pass over the bulkhead here)
         dc = dc + ring + web
     # (v37: no side notch: the deploy N20's leads go forward under the cradle's front wall into the lead passage, clear of the belly hooks)
     body = body + dc
@@ -1197,7 +1204,7 @@ def build_frame():
         for xa_, xb_ in ((X_NOSE, X_FB + 0.5), (X_TB - 0.5, X_TP + 0.5)):                        # the side skin's tip at the belly cover's edge (52 deg):
             body = safe_sub(body, prism_yz([(s * (WY - 0.05), -15.3), (s * (WY - 0.05), -21.5), (s * (WY + 6.15), -21.5)], xa_, xb_), 'side skin tip at the belly joint: 45 deg')
     body = safe_sub(body, bx(*KN_X, -KN_Y, KN_Y, -5, KN_TOP), 'bx(*KN_X, -KN_Y, KN_Y, -5, KN_')
-    body = safe_sub(body, bx(*X_DPK, -N20_RY - FIT["pocket"], N20_RY + FIT["pocket"], DM_END - 0.2, 20.0), 'deploy N20 pocket')
+    body = safe_sub(body, bx(*X_DPK, -N20_RY - FIT["pocket"], N20_RY + FIT["pocket"], DM_END - DM_GAP, 20.0), 'deploy N20 pocket')
     for s in (1, -1):
         ya, yb = sorted((s * (KN_Y - 0.1), s * (P["PK_Y1"] + 0.5)))
         body = safe_sub(body, tear_y(P["LEG_CPL_D"] + FIT["run"], yb - ya, ya, x=LX, z=LZ), 'leg coupler bore (teardrop: prints belly down)')
@@ -1281,7 +1288,7 @@ def build_frame():
         side = Plane.XY.offset(D2_ZLT - 0.1) * Polygon((xw1, s * RYT), (xw0, s * (DECK2_Y + 0.05)), (xw0, s * yo), (xw1, s * yo), align=None)
         body = body + extrude(side, amount=D2_ZLB - D2_ZLT + 0.2)                                                              # wedge: sides close in
         body = body + bx(D2_FRONT - 1.3, D2_FRONT, s * 8.6, s * yo, D2_ZLT - 1.0, D2_ZLB + 1.2)                               # front stop
-    # v37 deck 1: its edges run under lips on the rails (x 58.7..129.2, the VTX and INA219 leave the deck's edges free); the TPU cell
+    # v37 deck 1: its edges run under lips on the rails (x 58.7..127.9, the VTX and INA219 leave the deck's edges free); the TPU cell
     # clamps push it up against them (the reaction stays near the rails, so the deck does not bow up under the VTX)
     for s in (1, -1):
         body = body + bx(D1_LIP[0], D1_LIP[1], s * D1_LIP[2], s * yo, DECK1 + D1_UP, DECK1 + D1_UP + 1.2)
@@ -1315,10 +1322,10 @@ def build_frame():
     # front block behind the holder (|y| < 2.2) and across into the right channel above the hooks. Round 6: under the deploy N20 and from
     # there to the passage the frame's floor is OPEN (the motor's back end needs the room): the leads are laid in from below, the belly
     # cover closes it
-    body = safe_sub(body, bx(X_LCR[1] + sl - 0.01, 42.5, -2.2, 2.2, KZ - 1, zh + 4.7), 'lead passage: up behind the holder (2.7 x 4.4, four 28 AWG)')
+    body = safe_sub(body, bx(X_LCR[1] + sl - 0.01, 42.5, -2.2, 2.2, KZ - 1, zh + 6.1), 'lead passage: up behind the holder (2.7 x 5.8, four 28 AWG)')
     body = safe_sub(body, bx(42.4, X_DPK[0] + 0.1, -2.2, 2.2, KZ - 1, -15.9), 'lead passage: forward from under the deploy N20 (open below)')
     body = safe_sub(body, bx(*X_DPK, -DM_WY, DM_WY, KZ - 1, DM_END), 'window under the deploy N20 (its bump, tabs and leads)')
-    body = safe_sub(body, bx(X_LCR[1] + sl - 0.01, 42.5, -9.1, 2.2, zh + 1.2, zh + 4.7), 'lead passage: across to the right channel (2.7 x 3.5)')
+    body = safe_sub(body, bx(X_LCR[1] + sl - 0.01, 42.5, -9.1, 2.2, zh + 1.2, zh + 6.1), 'lead passage: across to the right channel (2.7 x 4.9; round 7: 1.4 higher)')
     for s in (1, -1):                                                                      # the holder well meets the belly hooks' channel below their top
         ya, yb = sorted((s * (HOLD_W + sl - 0.01), s * (P["HOOK_B"][0] - FIT["slide"] + 0.01)))
         body = safe_sub(body, bx(X_LCR[0] - sl, X_LCR[1] + sl, ya, yb, KZ - 1, zh + 0.1), 'holder well into the hook channel (no 0.25 sliver)')
@@ -1344,9 +1351,11 @@ D2_WEDGE = 2.0                                               # v37 round 3 (revi
 D2_ZLT, D2_ZLB = DECK2 - 1.2 - 0.1, DECK2 + 0.3              # ledge top 0.1 under the deck, lip underside 0.3 over it
 D2_X = (D2_FRONT + 0.4, X_TP - 1.6)                          # deck 2 as seated (the wedge holds a 1.2 deck at x 58.4; tail 1.6 short of the cover: round 3, the cover never pushes it)
 DECK1_Y = 11.0                                               # deck 1 half width (0.15 to the rail faces; its edges run under the rail lips)
-D1_LIP = (X_D1B[1], 129.2, 10.4)                             # deck 1 edge lips on the rails: x from, x to (the BNO pocket starts at 129.3), inner |y|
+D1_LIP = (X_D1B[1], 127.9, 10.4)                             # deck 1 edge lips on the rails: x from, x to (the BNO pocket starts at 128.0), inner |y|
 D1_X = (X_D1B[0] - 0.1, X_TP - 0.3)                          # deck 1: tongue tip 0.2 short of the slot end, tail 0.3 short of the cover
-TONGUE_1 = {1: (5.6, 9.2), -1: (5.6, 9.2)}                   # deck 1's two tail tongues (|y|, per side) into pockets in the tail cover (round 4: both 1.4 further out, clear of the line window's flare)
+TONGUE_1 = {1: (5.6, 9.2), -1: (5.6, 8.0)}                   # deck 1's two tail tongues (|y|, per side) into pockets in the tail cover (round 4: both 1.4 further out, clear of the line window's flare)
+                                                             # round 7: the right one 1.2 narrower: the capacitor's wires come up beside it
+D1_NOTCH = (154.0, 8.0)                                      # round 7: deck 1's right tail corner ends here (x from, |y| from): the way up for wires 47 and 48
 TONGUE_2 = (DECK2_Y - 2.0, DECK2_Y)                          # deck 2's two tail tongues (|y|; round 3, review M6: 2.0 wide, v37 1.65)
 TONGUE_L = 1.5                                               # tongue length past the cover's inner face (deck 1's pockets 2.0 deep; deck 2's run through the cover)
 D1_UP = FIT["slide"]                                         # v37 round 3 (review S1): deck 1 slides in 0.3 under the rail lips; the TPU clamps then push it up 0.3 against them
@@ -1585,17 +1594,18 @@ def build_cover(top):
     return sh
 
 def build_hatch():
-    """deploy lid (PETG): the floor between the rails under the folded leg's bridge, over the deploy N20 (0.05: it holds the motor down). It
+    """deploy lid (PETG): the floor between the rails under the folded leg's bridge, over the deploy N20 (0.25: a pocket over the worm box). It
     rests on ledges on the rails, its two front tongues slide under the front block's roof, its two rear tabs sit under the top cover's front
     end (locked when the cover slides on). Round 6: a plain plate 1.2 thick, its rear half a step lower under the leg's blade (v37: 0.45 steps
-    over the couplers and a hump over the worm box). It goes on after the deploy N20 and the drill leads (they pass its two edge notches),
-    before the covers (the couplers go in later through the rails); it carries nothing"""
+    over the couplers and a hump over the worm box). It goes on after the drill leads (they pass its two edge notches), the first power-up and
+    the deploy couplers (round 7: 0.15 over their flats, it keeps them down in their open journals), before the covers; it carries nothing"""
     x0, x1 = X_FB + 0.15, X_TC - 3.0
     prof = [(x0, LID_ZB), (LID_X1, LID_ZB), (LID_X1 + 2.0, LID_ZB2), (x1, LID_ZB2), (x1, 17.5), (x0, 17.5)]    # its top is cut by the leg's sweep below
     sh = prism_xz(prof, -LID_Y, LID_Y)
     for s in (1, -1):                                                                        # v37: two front tongues 2.05 x 1.6 (beside the worm box,
         sh = sh + bx(LID_TX, x0 + 0.6, s * LID_TG[0], s * LID_TG[1], LID_Z - LID_TG[2], LID_Z)   # inside the leg's cheeks), flat on the bed with the top
         sh = sh + (bx(x1 - 0.01, X_TC, s * 6.0, s * LID_Y, LID_ZB2, LID_Z) & cylx(2 * RIN, 10, x1 - 1))   # rear tabs (under the top cover)
+    sh = sh - bx(X_DPK[0] - 4.2, X_DPK[1] + 0.2, -N20_RY - 0.5, N20_RY + 0.5, LID_ZB - 1, LID_ZB + LID_POCK)   # round 7: the pocket over the worm box (4.0 longer: the lid goes on 4 back)
     for c in LEGCUT:
         sh = sh - c
     for s in (1, -1):                                                                        # round 3 (B2): a notch in the lid's edge at the drill
@@ -1678,7 +1688,7 @@ def build_carrier():
     # round 6 (the motor as it really is: Ø12 across x with flats at y +-5, its box and can the same size, so nothing rests on the holder's
     # top): the can stands on the holder's FLOOR, 0.15 under it, its bump and tabs over a slot; up to z 0.35 four corner walls wrap the
     # round can (x), two 2.2 side plates run on up beside the gear box (y); front and back are open (there the round can leaves 0.2)
-    pk = FIT["pocket"]; zf = LZ - (P["N20_L"] - P["N20_SH"]) - 0.15; yp = N20_RY + pk; zg = KN_BOT - 0.15
+    pk = FIT["pocket"]; zf = LZ - (P["N20_L"] - P["N20_SH"]) - 0.20; yp = N20_RY + pk; zg = KN_BOT - 0.15
     lc = bx(X_LCR[0], X_LCR[1], -HOLD_W, HOLD_W, KZ, HOLD_ZT) - bx(X_LCR[0] - 1, X_LCR[1] + 1, -yp, yp, zg, 30)
     lc = lc - (cylz(P["N20_CAN_D"] + 2 * pk, zg - zf + 0.02, zf, x=LX) & bx(0, 100, -yp, yp, -40, 40)) - bx(X_LCR[0] - 1, X_LCR[1] + 1, -2.9, 2.9, zf, zg + 0.01)
     lc = lc - bx(LX - 5.4, X_LCR[1] + 1, -2.2, 2.2, zf - 2.3, zf + 0.01)                    # under the can: bump, tabs, and the leads out of the back (into the lead passage)
@@ -1701,7 +1711,7 @@ def build_carrier():
 
 # ================================================================== DECK (PPA-CF): board deck over the cells (clamps them), deck 2 on posts
 def build_deck():
-    """v37 deck 1 (PPA-CF plate 1.2): over the cells, between the rails; slides in from the tail under the rail lips (x 58.7..129.2),
+    """v37 deck 1 (PPA-CF plate 1.2): over the cells, between the rails; slides in from the tail under the rail lips (x 58.7..127.9),
     its front tongue into the front bulkhead's slot (the stop), its two tail tongues into the tail cover's pockets (no click, no hook).
     The two TPU cell clamps bear on its underside next to the rails: they push the cells down into the keel and the deck up against the lips"""
     x0, x1 = X_D1B[1] + 0.4, D1_X[1]
@@ -1711,6 +1721,7 @@ def build_deck():
     for s in (1, -1):
         tg = bx(x1 - 0.01, X_TP + TONGUE_L, s * TONGUE_1[s][0], s * TONGUE_1[s][1], DECK1 - 1.2, DECK1)
         d1 = d1 + safe_chamfer(tg, [e for e in tg.edges() if abs(e.center().X - (X_TP + TONGUE_L)) < 1e-3 and abs(e.position_at(0).Y - e.position_at(1).Y) > 1], 0.4, "deck 1 tongue tip")
+    d1 = d1 - bx(D1_NOTCH[0], X_TP + 5, -30, -D1_NOTCH[1], -5, 5)                             # round 7: the right tail corner (wires 47, 48)
     for s in (1, -1):
         d1 = d1 - deck_window(DECK_WIN, s, -5, 5)                                         # wire windows (round 5: none under a board)
     return d1
@@ -1760,7 +1771,7 @@ add("cover_top", ctop, "hull", "#a9c7e8", material="PETG", print_dir="x", explod
 hatch = build_hatch()
 add("hatch", hatch, "hull", "#a9c7e8", material="PETG", print_dir="z", explode=(0, 0, 52),
     orient="upside down: its flat top on the bed (tongues and rear tabs too); only the half step behind the motor hangs 1.2 over it, PETG",
-    note="Deploy lid (PETG, v37): the cover over the deploy N20 (the leg bridge's floor; a plain plate 1.2 thick, 0.05 over the worm box: it holds the motor down); goes on at run sheet step 10, after the deploy N20 and the drill leads (they pass its two edge notches), before the covers: slides forward so its two front tongues (2.05 x 1.6, flat on the bed) go under the front block's roof, its two rear tabs (3 x 5 x 2.4) sit under the top cover's front end. No screw (no frame within reach for an insert); the motor itself is held by its shaft in both couplers")
+    note="Deploy lid (PETG, v37): the cover over the deploy N20 (the leg bridge's floor; a plain plate 1.2 thick, 0.15 over the two deploy couplers: it keeps them down in their journals, 0.25 over the worm box); goes on after the first power-up and the deploy couplers, after the deploy N20 and the drill leads (they pass its two edge notches), before the covers: slides forward so its two front tongues (2.05 x 1.6, flat on the bed) go under the front block's roof, its two rear tabs (3 x 5 x 2.4) sit under the top cover's front end. No screw (no frame within reach for an insert); the motor itself is held by its shaft in both couplers")
 cbot = build_cover(False)
 add("cover_belly", cbot, "hull", "#a9c7e8", material="PETG", print_dir="x", explode=(0, 0, -40),
     orient="standing on its tail end (prismatic, no supports), translucent PETG",
@@ -1808,6 +1819,7 @@ for nm, s in (("leg_coupler_L", 1), ("leg_coupler_R", -1)):
     sock = D_bore_y(P["SHAFT_D"] + 0.10, *sorted((s * (LEG_CPL_YA - 0.05), s * (P["LEG_STUB"] + 0.4))), flat=1.00 + FIT["snug"])   # blind, 0.4 past the stub; round 4 (review N2): SNUG (flat 0.03 over the stub's flat at 1.00, round +0.10): about 1.5 deg of play, was 5
     pull = cyly(2.5, LEG_CPL_Y1 - P["LEG_STUB"] + 0.01, *sorted((s * (P["LEG_STUB"] + 0.3), s * (LEG_CPL_Y1 + 0.31)))[:1])   # M3 pull hole into the socket on BOTH sides (round 4: the right one left a 0.1 skin)
     c = c - sock - pull
+    c = c - Solid.make_cone(P["SHAFT_D"] / 2 + 0.43, P["SHAFT_D"] / 2 + 0.03, 0.31, Plane(origin=(0, s * (LEG_CPL_YA - 0.01), 0), z_dir=(0, s, 0)))   # round 7: lead-in at the socket's mouth, 0.4 wide, 0.3 deep
     yi_ = s * LEG_CPL_YA                                                                  # round 4: a 45 deg lead-in on the inner end (it goes in first;
     cone_ = Solid.make_cone(2.65, 3.06, 0.41, Plane(origin=(0, yi_ - s * 0.01, 0), z_dir=(0, s, 0)))   # the six-flat ends took no kernel fillet or chamfer)
     c = c - (cyly(9.0, 0.4, min(yi_ - s * 0.02, yi_ + s * 0.38)) - cone_)
@@ -1980,8 +1992,9 @@ def drill(prefix, side, color):
         wpts.append(dict(A=[float(v) for v in a_w], tA=[float(v) for v in t_a], B_local=[float(ex_[0]), float(sy * ex_[1]), float(ex_[2])],
                          tB_local=[float(d_[0]), float(sy * d_[1]), float(d_[2])], L0=round(L0, 2)))
         yi, yd = 9.85 + 0.6 * k_, 7.65 + 0.55 * k_
+        yn_, zn_ = 10.225 + 0.225 * k_, 11.875 + 0.575 * k_                                   # round 7: beside the MP1584 (0.5 to the left now) one a little over the other
         frm_pts.append([np.array(p) * np.array([1, sy, 1]) for p in ([101.0, yd, 9.75], [84.2, yd, 9.75], [83.2, yi, 11.3], [100.0, yi, 11.3], [100.8, yi, 11.9],
-                                                                      [100.0, yi, 12.45], [61.6, yi, 12.45], [xk, 10.3, zl], [xk, WY - 0.2, zl])])   # round 4: up inside the lid's notch
+                                                                      [100.0, yi, 12.45], [84.4, yi, 12.45], [82.9, yn_, zn_], [61.6, yn_, zn_], [xk, 10.3, zl], [xk, WY - 0.2, zl])])   # round 4: up inside the lid's notch
     add(prefix + "_lead", tU([poly_tube(p, 0.55) for p in arm_pts]), "electronics", "#c0392b", parent=prefix, printable=False, step=False, mass_g=0.0,
         note="Drill motor leads inside the arm (2 x 26 AWG silicone, Ø1.1): from the motor's terminals behind the can up the Ø2.8 lead hole to the shoulder's top")
     span_name = "drill_lead_%s_span" % ("L" if side > 0 else "R")
@@ -2015,6 +2028,7 @@ def coupler(s):
     c = c - ((cyly(12.0, 6.0, s * 5.0 if s > 0 else -11.0) - cyly(2 * 3.9, 8.0, 4.0 if s > 0 else -12.0)) & prism_xz(sec, -12.0, 12.0))
     yi = s * CPL_YA; dep = P["STUB_TRIM"] - abs(yi) + 0.5
     c = c - D_bore(P["SHAFT_D"] - FIT["press"], dep, yi if s > 0 else yi - dep, flat=1.03 - FIT["press"] / 2)
+    c = c - Solid.make_cone(P["SHAFT_D"] / 2 + 0.52, P["SHAFT_D"] / 2 - 0.10, 0.62, Plane(origin=(0, yi - s * 0.02, 0), z_dir=(0, s, 0)))   # round 7: 0.5 x 45 deg lead-in at the mouth (the motor lies up to 0.3 low until the couplers lift it)
     c = safe_fillet(c, c.edges().group_by(Axis.Y)[-1 if s > 0 else 0], 0.5, "cpl outer")
     return c
 for nm, s in (("coupler_L", 1), ("coupler_R", -1)):

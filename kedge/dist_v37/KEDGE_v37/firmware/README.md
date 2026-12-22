@@ -1,4 +1,4 @@
-# KEDGE dart firmware v4.5 (dart v37, also runs v35 and v36)
+# KEDGE dart firmware v4.6 (dart v37, also runs v35 and v36)
 
 This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
 socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
@@ -29,20 +29,21 @@ the flight, and takes commands over WiFi.
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.5 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
+| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.6 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
 | type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
 | type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
 | type `4`, Enter | `refused: no foot on this dart` | |
 
 Nothing can move on USB alone: the motors get power only from the battery side.
 
-**D. First look on its own power** (wired and meter-checked, WIRING.md)
+**D. First look on its own power** (wired and meter-checked, WIRING.md; run sheet step 4.12: the lid and all covers are still off)
 
-1. Pull the USB cable. Video antenna clicked on. Hands away from the drills. Put the power loop plug in.
+1. Pull the USB cable. Video antenna clicked on. Hands away from the motors. Put the power loop plug in, a finger on its white socket.
    You should see: nothing moves, nothing gets warm in 30 seconds. Anything hot or smelling: plug out at once.
 2. On the phone or Mac join WiFi `KEDGE`, password `grappstar` ("no internet" is normal). Open `http://192.168.4.1`.
    You should see: `IDLE`, `INA219 ok`, `BNO085 ok`, a rail of 7 to 8.4 V, `battery ok`.
-3. Hold a button on the page: that motor runs. Let go: it stops at once. The big STOP button stops everything.
+3. Hold a button on the page: that motor runs (keep a finger on top of the deploy motor, the lid is not on yet). Let go: it stops at
+   once. The big STOP button stops everything.
 4. Go on with BENCH_TEST.md, step 1. It says which way every motor must turn and which numbers to write down.
 
 The board gets warm after a while with its WiFi on. That is normal; pull the plug when you are not using it.
@@ -74,8 +75,8 @@ arduino-cli lib install "Adafruit BNO08x"
 arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all firmware/dart/kedge_dart
 ```
 
-v4.5, 22 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,026,295 B flash (30 %),
-70,900 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
+v4.6, 22 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,026,579 B flash (30 %),
+70,916 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
 refuses to compile, on purpose).
 
 ## Driving it
@@ -111,6 +112,8 @@ refuses to compile, on purpose).
   that the drills can still be backed out in firmer loam.
 - v4.5: the drills are at full speed before their tips touch the ground, they run on until the tail is back down, and an
   anchor with the tail still up says so (`tail_up`).
+- v4.6: a pod that slipped on its motor in a hard landing (it hangs a little low) no longer spoils the count. `/auto`
+  waits up to 4 s for a silent tilt sensor before it decides.
 - **Power on with the leg and the pods folded** (drive them to stall toward fold with `@` and `!` before loading the
   dart). The firmware counts their travel from power-on to tell a jam from the fold stop.
 

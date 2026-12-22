@@ -189,7 +189,7 @@ def main(res):
     # the layers, 30 across (interlaminar shear 0.6 x 30 for the coupler's torsion, as the deploy couplers), PLA 40 / 15
     T_eq, T_70, T_land = 305.0, 427.0, 950.0
     sh_r, sh_e = P7["SHAFT_D"] / 2, 1.00; w_s = math.sqrt(sh_r ** 2 - sh_e ** 2)
-    KN_Y7 = P7.get("N20_BOXW", 9.94) / 2 + P7["FIT"]["box"]; L_s = P7["LEG_STUB"] - P7.get("LEG_CPL_YA", KN_Y7 + 0.15)
+    KN_Y7 = P7.get("N20_BOXW", 9.94) / 2 + P7["FIT"]["box"]; L_s = P7["LEG_STUB"] - P7.get("LEG_CPL_YA", KN_Y7 + 0.15) - 0.3    # (round 7: 0.3 of it is the lead-in at the socket's mouth)
     p_s = lambda T_: 1.5 * T_ / (L_s * w_s ** 2)
     cap_s = 80.0 * L_s * w_s * (w_s / 2 + 0.25 * (sh_e + sh_r))
     nf = P7.get("LEG_CPL_NF", 1); hf = P7.get("LEG_CPL_HF", 2.8); rc = P7["LEG_CPL_D"] / 2

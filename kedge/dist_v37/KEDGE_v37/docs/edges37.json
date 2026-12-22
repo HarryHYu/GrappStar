@@ -386,7 +386,7 @@
    "exposed_mm": 48.6,
    "knife_mm": 0.0,
    "joint_line_mm": 135.2,
-   "bed_mm": 183.6,
+   "bed_mm": 181.2,
    "clusters": [
     {
      "mm": 5.2,
@@ -1004,7 +1004,7 @@
    "exposed_mm": 0.0,
    "knife_mm": 0.0,
    "joint_line_mm": 0.0,
-   "bed_mm": 276.6,
+   "bed_mm": 277.8,
    "clusters": [],
    "knife_clusters": []
   },

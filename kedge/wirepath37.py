@@ -2,11 +2,11 @@
 and motors, at the wire's own outside diameter, all of them together. wireroom37 only
 compares areas at x stations: it could not see that deck 1's slots sat under the boards or that a drawn route ran through a cell.
   python3 wirepath37.py OUT PACK [--only 8,12]   -> OUT/wirepath.json, exit 1 if a wire does not get through
-The wires share the space by negotiation (as circuit board routers do): first each takes its best way even through other wires, then the
-price of a shared spot rises pass by pass until no two wires need the same one.
-How: all parts (dart folded) go into a 0.35 mm grid (parity fill along x), the distance to the nearest part is taken at every point, and a
+The wires are laid one after the other along the walls, each past the ones already there; a wire that finds no way left is laid first the next time.
+How: all parts (dart folded) go into a 0.25 mm grid (parity fill along x), the distance to the nearest part is taken at every point, and a
 shortest path search (it likes room) runs from pad to pad through points where the wire fits (its insulation may squash 0.1 a side).
 Wire outside diameters are silicone wire's (the thick case): 22 AWG 1.7, 24 AWG 1.6, 26 AWG 1.3, 28 AWG 1.2.
+Round 7: each wire only through the places a hand can lay it in the run sheet's order (way(), from wires37.py's WAY).
 'near' = how far the wire's end stands from the pad's centre (a joint lies flat on the board: up to about 2 is a soldered end)."""
 import sys, os, json, math, ctypes, subprocess, tempfile, hashlib
 import numpy as np
@@ -56,8 +56,9 @@ def lib():
 C = lib(); C.route.restype = ctypes.c_int64
 ptr = lambda a, t: a.ctypes.data_as(ctypes.POINTER(t))
 OD = {"22 AWG": 1.7, "24 AWG": 1.6, "26 AWG": 1.3, "28 AWG": 1.2}
-SQ, H = 0.10, 0.35
-ORG = np.array([15.0, -14.0, -21.0]); NG = np.array([416, 81, 121], np.int64)          # x 15..160.3, |y| <= 14, z -21..21
+SQ, H = 0.10, float(os.environ.get("WP_H", "0.25"))                                              # (round 7: 0.25; the 0.35 grid lost a wire's width beside the MP1584)
+ZW, ZC = 13.3, 15.3                                                                                 # no wire's middle higher than this over the decks (the boards end at 12.7 to 13.7)
+ORG = np.array([15.0, -14.0, -21.0]); NG = np.ceil(np.array([145.6, 28.35, 42.35]) / H).astype(np.int64)          # x 15..160.3, |y| <= 14, z -21..21
 SKIP = {"screws", "ballast", "tow_line", "antenna"}                                       # (the VTX antenna's cable is flexible: it goes last)
 
 # the boards are whole boxes in the CAD (safe for the fit checks). For the wires the real shape counts: free above the rows of pads and
@@ -85,25 +86,50 @@ class Bay:
         v = np.ascontiguousarray(v + 1e-4 * np.array([1.0, 1.37, 1.71])); f = np.ascontiguousarray(f.astype(np.int64)); o = ORG.copy()
         C.fill(ptr(v, ctypes.c_double), ptr(f, ctypes.c_int64), ctypes.c_int64(len(f)), ptr(o, ctypes.c_double), ctypes.c_double(H), ptr(NG, ctypes.c_int64), ptr(self.g, ctypes.c_uint8), ctypes.c_uint8(i))
     def dist(self): self.d = (ndimage.distance_transform_edt(self.g == 0, sampling=H) - H / 2).astype(np.float32)
+    def way(self, w):
+        """the free-space map this wire may use: closed where a hand cannot lay it (its "way" in wires37.py; the decks slide in from the tail
+        already wired, deck 2 from x 58.4, deck 1 from 59.0, both ending at 154.0 to 154.4 beside the tail cover's gap)"""
+        if not hasattr(self, "_w"): self._w = {}
+        k = w.get("way", "bench")
+        k0 = k; k = k0 + ("_L" if w["n"] in (45, 46, 41, 42) else "_R" if w["n"] in (43, 44, 39, 40) else "")
+        if k not in self._w:
+            key, k = k, k0; d = self.d.copy(); x, y, z = (ORG[i] + H * np.arange(NG[i]) for i in range(3)); u = self.J["P"]["DECK1"] - 1.2; t = self.J["P"]["DECK2"]
+            dk = (x > 58.4); mid = (z > u - 0.1) & (z < t)                                           # inside the decks' length; from deck 1's underside to deck 2's top
+            def shut(a, b): d[np.ix_(a, np.ones(len(y), bool), b)] = -1.0
+            if k == "low": shut(dk, z > u - 0.1)
+            elif k == "front": shut(dk, mid)
+            elif k == "tail": shut(x < 153.9, mid); shut(x < 100.0, z > -30)
+            elif k == "drill": shut(x > 0, z < t)
+            elif k == "bench": shut(x < 58.9, z > -30); shut(x > 154.2, z > -30); shut(x > 0, z < u)
+            elif k == "cam": shut(dk, z < u); shut(dk, z > t - 1.2)
+            if k != "low" and k != "cam":                                                          # under the top cover's hooks (it slides on over them); between the hooks up to ZC
+                d[np.ix_(x > 63.0, np.abs(y) > 7.4, z > ZW)] = -1.0; shut(x > 63.0, z > ZC)
+            if k in ("front", "drill"):                                                           # past the MP1584 each pair stays on its own side
+                s_ = -1 if w["n"] in (39, 40, 43, 44) else 1                       # (six strands do not fit on one side: the leg motor's two cross in front of deck 2 to the left)
+                if w["n"] not in (8, 12): d[np.ix_((x > 59.6) & (x < 82.0), y * s_ < 5.0, z > t)] = -1.0
+            self._w[key] = d; k = key
+        return self._w[k]
     def pt(self, i): return ORG + H * np.array(np.unravel_index(i, tuple(NG)))
-    def ends(self, p, r, tol):
+    def ends(self, p, r, tol, d=None):
         """cells near the pad where the wire fits (within tol of the nearest one); and how near the nearest is"""
         lo = np.maximum(np.floor((np.array(p) - 4 - ORG) / H).astype(int), 0); hi = np.minimum(np.ceil((np.array(p) + 4 - ORG) / H).astype(int) + 1, NG)
         I = np.stack(np.meshgrid(*[np.arange(a, b) for a, b in zip(lo, hi)], indexing="ij"), -1).reshape(-1, 3)
-        dd = np.linalg.norm(ORG + H * I - np.array(p), axis=1); ok = self.d[I[:, 0], I[:, 1], I[:, 2]] >= r; I, dd = I[ok], dd[ok]
+        dd = np.linalg.norm(ORG + H * I - np.array(p), axis=1); ok = (self.d if d is None else d)[I[:, 0], I[:, 1], I[:, 2]] >= r; I, dd = I[ok], dd[ok]
         if not len(I): return np.zeros(0, np.int64), 99.0
         k = dd <= dd.min() + tol
         return np.ravel_multi_index(I[k].T, tuple(NG)).astype(np.int64), float(dd.min())
-    def route(self, pts, od, soft=None):
+    def route(self, pts, od, soft=None, d=None, hug=False):
         """pad to pad (through any via points given between them); soft = the extra price of each cell (other wires)"""
-        r = od / 2 - SQ; path = []; near = []
+        r = od / 2 - SQ; path = []; near = []; d = self.d if d is None else d
+        # hug (round 7): among other wires lie along the walls, as a hand lays them (a wire down the middle of a gap wastes both sides of it)
+        if hug: soft = (np.clip(self.d.ravel() - r, 0, 1.2) * 0.35).astype(np.float32) + (0 if soft is None else soft)
         sp = ptr(soft, ctypes.c_float) if soft is not None else ctypes.POINTER(ctypes.c_float)()
         for a, b in zip(pts[:-1], pts[1:]):
-            s, na = self.ends(a, r, 0.3); t, nb = self.ends(b, r, 0.3); near += [na, nb]
+            s, na = self.ends(a, r, 0.3, d); t, nb = self.ends(b, r, 0.3, d); near += [na, nb]
             if path: s = np.array([path[-1]], np.int64)
             if not len(s) or not len(t): return None, near
             buf = np.zeros(20000, np.int64)
-            n = C.route(ptr(self.d, ctypes.c_float), sp, ptr(NG, ctypes.c_int64), ctypes.c_float(r), ctypes.c_float(0.5), ctypes.c_float(1.5), ptr(s, ctypes.c_int64), ctypes.c_int64(len(s)),
+            n = C.route(ptr(d, ctypes.c_float), sp, ptr(NG, ctypes.c_int64), ctypes.c_float(r), ctypes.c_float(0.02 if hug else 0.5), ctypes.c_float(1.5), ptr(s, ctypes.c_int64), ctypes.c_int64(len(s)),
                         ptr(t, ctypes.c_int64), ctypes.c_int64(len(t)), ptr(buf, ctypes.c_int64), ctypes.c_int64(len(buf)))
             if n == 0: return None, near
             path += list(buf[:n][::-1])
@@ -134,32 +160,36 @@ if __name__ == "__main__":
     # each wire alone first (the parts only): is there a way at all
     alone = {}
     for w in W:
-        I, near = B.route(w["pads"], OD[w["g"]]); alone[w["n"]] = None if I is None else smooth_len(xyz(I))
+        I, near = B.route(w["pads"], OD[w["g"]], d=B.way(w)); alone[w["n"]] = None if I is None else smooth_len(xyz(I))
         if I is None: print("wire %2d %-42s %-36s NO WAY even alone" % (w["n"], w["fr"][:42], w["to"][:36]), [round(k, 1) for k in near])
-    N = int(np.prod(NG)); cnt = [np.zeros(N, np.float32) for _ in CLS]; hist = np.zeros(N, np.float32); st = {}; PI = {}; NR = {}
-    go = [w for w in order if alone[w["n"]] is not None]; dead = [w["n"] for w in order if alone[w["n"]] is None]; pres = 0.6
+    # round 7: laid one after the other, as a hand does: each wire takes the best way that is left, along the walls (hug) and off the pads of the
+    # wires still to come; when one finds none, it goes to the front of the queue and all start again (the wires that need the narrow places
+    # end up laid first). Up to round 6 all were pushed about at once (negotiation): with each wire kept to its real way that did not settle
+    N = int(np.prod(NG)); go = [w for w in order if alone[w["n"]] is not None]; dead = [w["n"] for w in order if alone[w["n"]] is None]; byn = {w["n"]: w for w in go}
+    padc = np.zeros(N, np.float32); X_ = {}
+    for w in go:                                                                              # dearer near any pad (within 1.8), so nobody lies across one
+        for e_ in (w["pads"][0], w["pads"][-1]):
+            lo_ = np.maximum(((np.array(e_) - 3.0 - ORG) / H).astype(int), 0); hi_ = np.minimum(((np.array(e_) + 3.0 - ORG) / H).astype(int) + 1, NG)
+            g_ = np.stack(np.meshgrid(*[np.arange(a, b) for a, b in zip(lo_, hi_)], indexing="ij"), -1).reshape(-1, 3); r_ = np.linalg.norm(ORG + H * g_ - np.array(e_), axis=1); i_ = np.ravel_multi_index(g_.T, tuple(NG))
+            padc[i_[r_ < 1.8]] = 3.0; X_.setdefault(w["n"], []).append(i_[r_ < 2.4])
+    que = [n for n in (39, 40, 41, 42, 8, 43, 44, 45, 46, 12, 20, 21, 22, 9) if n in byn] + [w["n"] for w in go if w["n"] not in (39, 40, 41, 42, 8, 43, 44, 45, 46, 12, 20, 21, 22, 9)]
     for it in range(int(os.environ.get("PASSES", "60"))):
-        for w in go:
-            n, k = w["n"], CLS.index(OD[w["g"]])
-            if it and n not in redo: continue
-            if n in st:
-                for q in range(len(CLS)): cnt[q][st[n][q]] -= 1
-            PI[n], NR[n] = B.route(w["pads"], OD[w["g"]], pres * cnt[k] + hist)
-            st[n] = stamp(xyz(PI[n]), OD[w["g"]])
-            for q in range(len(CLS)): cnt[q][st[n][q]] += 1
-        bad = []; redo = set()
-        for w in go:
-            n, k = w["n"], CLS.index(OD[w["g"]]); P = xyz(PI[n]); m = PI[n][middle(P)]; own = np.isin(m, st[n][k]).astype(int); c = m[(cnt[k][m] - own) > 0.5]
-            if len(c): bad.append(n); hist[np.unique(c)] += 0.6
-        redo = set(bad); pres *= 1.25
-        key = (len(bad), sum(smooth_len(xyz(PI[w["n"]])) for w in go))
+        full = [np.zeros(N, bool) for _ in CLS]; PI = {}; NR = {}; bad = []
+        for n in que:
+            w = byn[n]; k = CLS.index(OD[w["g"]]); m = full[k].copy()
+            for i_ in X_[n]: m[i_] = False                                                    # (joints share pads: the last 2.4 mm are free)
+            D1 = np.where(m.reshape(tuple(NG)), np.float32(-1.0), B.way(w)); I, nr = B.route(w["pads"], OD[w["g"]], padc, D1, True)
+            if I is None: bad.append(n); continue
+            PI[n], NR[n] = I, nr
+            for q, S_ in enumerate(stamp(xyz(I), OD[w["g"]])): full[q][S_] = True
+        key = (len(bad), sum(smooth_len(xyz(I)) for I in PI.values()))
         if best is None or key < best[0]:
-            best = (key, [dict(n=w["n"], ok=w["n"] not in bad, length=round(smooth_len(xyz(PI[w["n"]])), 1), alone=round(alone[w["n"]], 1), cut=w["len"], slack=round(w["len"] - 20 - smooth_len(xyz(PI[w["n"]])), 1),
-                               near=[round(k, 1) for k in NR[w["n"]]], path=[[round(float(t), 1) for t in q] for q in xyz(PI[w["n"]])[::4]]) for w in go]
-                    + [dict(n=n, ok=False, near=[]) for n in dead], sorted(bad + dead))
-        print("pass %d: %d of %d clear of each other, still sharing %s" % (it + 1, len(W) - len(bad) - len(dead), len(W), sorted(bad)), flush=True)
+            best = (key, [dict(n=n, ok=True, length=round(smooth_len(xyz(PI[n])), 1), alone=round(alone[n], 1), cut=byn[n]["len"], slack=round(byn[n]["len"] - 20 - smooth_len(xyz(PI[n])), 1),
+                               near=[round(k, 1) for k in NR[n]], path=[[round(float(t), 1) for t in q] for q in xyz(PI[n])[::4]]) for n in PI]
+                    + [dict(n=n, ok=False, near=[]) for n in dead + bad], sorted(bad + dead))
+        print("round %d: %d of %d laid, no way left for %s" % (it + 1, len(PI), len(W), bad), flush=True)
         if not bad: break
-        if it % 6 == 5: redo = {w["n"] for w in go}                                       # now and then everybody moves
+        que = bad + [n for n in que if n not in bad]
     _, rows, bad = best; inf = {w["n"]: w for w in W}
     for r in sorted(rows, key=lambda r: r["n"]):
         w = inf[r["n"]]; print("wire %2d %-40s %-34s " % (w["n"], w["fr"][:40], w["to"][:34]) + ("%4.0f mm (alone %4.0f), cut %3d, ends %s" % (r["length"], r["alone"], r["cut"], r["near"]) if r["ok"] else "NO ROOM %s" % r["near"]))

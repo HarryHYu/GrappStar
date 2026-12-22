@@ -642,3 +642,63 @@ deg); righting / tow sim: loam 80/80, sand 20/20, poses 30/30, paths 40/40, depl
 Plates sliced for real (sliceall37.py: tree supports, build plate only, 100 %): 0 3.5 h, 0b 0.3, A 4.7, B 1.7, C 1.7, D 0.6, E 1.3 (A to E 139 g with supports,
 10.1 h), T 6.7 h, U 2.4 h; parts now 9 to 20 mm apart (brims and supports of neighbours touched at 6). NEW fitsheet37.py: KEDGE_v37_fit_test_sheet.pdf, the
 fit test with pictures and a table for the answers (read this one first, the run sheet's section 0 is the short form).
+
+## Round 7 (22 Dec 2026, evening): what an independent review found, fixed
+
+An independent reader checked round 6 (parts, order, wires, sheets). What was wrong and what was done:
+- CAPACITOR WIRES 47, 48 could not be laid: they ran between the decks, which slide in already wired. Now: soldered to the capacitor's legs before it goes
+  into its cup, out to the RIGHT past the rope block, hanging out of the tail, and after the decks are in up behind both decks to the XIAO. For that the BNO085
+  sits 1.3 further forward (deck 1's boards 0.75 apart, were 1.2), deck 1's right rear corner is cut away, its right tail tongue is 1.2 narrower.
+- wirepath37.py let some wires take ways no hand can reach. Each wire now has its "way" in the order of the build (wires37.py WAY: low, front, tail, drill,
+  bench, cam) and the search is new: the wires are laid one after the other along the walls (as a hand does); one that finds no way goes first in the next round.
+  What it showed and what changed: the deploy pocket's side ribs 1.6 higher over the bulkhead; the lead tunnel behind the leg motor 1.4 taller; the MP1584 0.5 to the
+  left; six wires do not fit on one side of it, so the leg motor's two (41, 42) go along its LEFT edge; the motor supply (9, 10, 11, 13, 14) in 26 AWG
+  (all motors together under 2 A); 13 from OUT- (the board's two minus pads are joined: meter check); grid 0.25.
+- WORM MOTORS, makers' sheets found (Bambu LA009, CHIHAI GW12T-N20VA; the same motor): box 12 x 10 x 18 +-0.1, shaft 3.96 +-0.1 / 4.0 from the box's end, box and motor
+  33.1 +-0.2 without the bump on the back, collars 4 x 0.5, shaft 3 (0 / -0.05), flat 2.5, stubs 10 +-0.3. The CAD's shape is right (33.04 is without the bump). For the
+  spread: a 0.2 pocket in the lid over the box (0.25 free), the pocket's floor ledges 0.3 under the can, the leg holder's floor 0.2, the leg pocket's roof 0.3.
+- COUPLERS: every socket got a funnel at its mouth (deploy 0.5 x 45 deg, leg 0.4 over 0.3), so it finds the shaft.
+- NEW ORDER: first power, direction test, stub flats and the deploy couplers come BEFORE the lid, covers, line and tail cover. All is open and seen while it is
+  tested, USB goes straight in, the couplers go on in plain sight. check37's slides follow it (lid, covers and tail cover past the couplers).
+- FIT TEST: row L holds the motor as the dart does (it hangs on its shaft's two collars, a strip of paper passes under it), so it proves the shaft's place too; row C
+  3.8 / 4.0 / 4.5 and asks for the insert's width and length (his "M3 x 4 x 5" may be 5 wide and 4 long); new tool 6, two TRAY RACKS that hold both decks at
+  their distance while you solder.
+- TEXT: tabs and wires at most 1.5 off the motor's back, the wire leaving toward the bump; the deploy leads' way step by step; deck 1's ends soldered first;
+  taking apart now has the lid, the couplers and the deploy motor; how to cut the leg motor's shaft; the slicer's real grams for plates T and U.
+- calc37: the leg couplers' socket counted 0.3 shorter (the funnel). launcher_fit.py: the rest check looks at the half pipe again (it moved to its own part in base D54).
+Left as it is: the auger's 0.6 wall at the lock wire's groove (PLA, 6 times the pull), the covers need their brim, soil doubts (garden test).
+
+RESULTS (out37, 22 Dec 2026, evening, final): check37 CLEAN at 1 deg with every slide in the new order (stops deploy +2.5 deg 38.0 mm3, fold -3 deg 9.2, leg rest +2 deg 93.5,
+leg fold -2 deg 588); threader37 clear (paperclip 0.25, printed 0.07); wirepath37 all 47 wires at once OK, wire room OK (3.77); drill leads 0.34 from the turning auger;
+mass 254.4 g, CG folded x 82.42, z +1.32 (deployed x 80.26, z -3.29); calc37 at 75 N as round 6; the leg couplers' socket on the N20 stub, the part that gives first, now
+0.78 frictionless / 1.24 with friction at the held righting peak (was 0.85 / 1.35: the funnel at its mouth costs 0.3 of its 3.9 length); walls: frame 29.7 mm3 (the two
+motor ledges by design, slivers), tail cover 12.7 (by design), arms 0.42; edges as round 6 (frame 99.5 mm); ALL STEP VALID; launcher_fit on the present base (D56) FITS: the
+only touch is the wanted one, the left pod on the seated lever's nub (3.3 of 6.0 mm3 allowed); it lies on the half pipe (0.0, lowered by 0.5: 934 mm3).
+FLIGHT (flight37 now flies the present base's 4.24 / 6.83 / 8.16 m/s with 1 / 2 / 3 springs and the old 9.42, tip-off up to 11.9 deg and 2 rad/s): at the base's 34 deg rail
+nose first in every case at every speed; worst angle to the path 44 deg (1 spring, 0.25 N line drag), 31 deg (3 springs). Only with ONE spring on a rover tilted
+13 deg nose up (rail 47 deg) it can come down sideways (2 m shot). Righting / tow sim: loam 80/80, sand 20/20, poses 30/30, paths 40/40, deploy worm 0.00 N m, slides at
+43 to 52 N in loam, 17 N in sand. Hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. Slices: 0 3 h 35, 0b 0.3 h, A 4.7, B 1.75, C 1.7, D 0.65, E 1.3, T 6.7, U 2.45 h.
+NEW buildsheet37.py: KEDGE_v37_build_in_pictures.pdf, every building step as a picture (same step numbers as the run sheet), marked test / real.
+
+GUESSES in v37 (nothing here was measured on the real part; each is checked by the step named):
+- worm motors: shape read from the photos in measurements.pdf (box 11.93 x 9.94 x 18, shaft 4.0 from the box end, can flats along the shaft, bump, tabs), two makers' sheets agree: fit test L.
+- brass inserts: 4 wide, 5 long (holes 4.0 x 6): fit test C.
+- N20 stub's D flat 0.5 deep on Ø3 (the usual one): fit test J and H.
+- drill motors: the shaft's thread reaches to within 2.5 mm of the gearbox face (up to 3.2 is allowed for): run sheet 4.19; the bump on the back end as on the worm motors.
+- battery board OTOTEC 40.8 x 8 x 2.1 (the shop's page): lay it in its corridor before the cells go in.
+- JST-XH sockets 2 and 3 pin, capacitor Ø8 x 12: data sheet sizes; fit test H.
+- MP1584 plus / minus corners: the picture is a guess, the labels on the board win. DRV8833: Pololu 2130 pad order, the board's own labels win.
+- wires: silicone Ø1.1 (28 AWG), Ø1.3 (26), Ø1.6 (24), Ø1.7 (22): fit test K for the drill leads.
+- part weights of the bought parts from data sheets: put the finished dart on a kitchen scale (254.7 g expected; 10 g more = 2 % less distance).
+- PPA-CF as printed: 60 / 30 MPa along / across the layers for one strong pull; a line pull test at 150 N proves the post and the frame.
+- soil: the drill tip bites at 150 g; about 49 N holding in loam, 17 N in dry sand (simulation): DART_PULLTEST.md tests 1 and 2.
+- tip-off at launch (11.9 deg a second plus) from the launcher's simulation, not filmed yet.
+
+HARD LANDING, the pods' drive (22 Dec, by hand; was not written down before): nose down at 36 deg and 8.2 m/s the nose impact leaves the
+folded pods nearly unloaded (pivot and hull turn together, 6 rad/s apart), the TAIL SLAP after it (tail about 6.5 m/s) stops the hull's turn
+by about 63 rad/s while the pods want to keep swinging down: 0.16 J and 5 mN m s a pod, about 1.0 N m a pod over 5 ms (hard ground), 0.3 to
+0.5 over 10 to 15 ms (lawn); fits the old simulation's 0.88 N m median / 2.1 N m worst for both. The Ø9 couplers' D sockets on the deploy
+N20's stubs (9.3 mm engaged, flat 0.5 deep) hold 0.47 N m a side without friction, 0.98 with: a median landing holds, the hardest can turn a
+socket on its stub by up to 16 deg, where the drill tips meet the ground. It wears only the socket's FOLDING edge, the deploying edge stays, so the
+dart still anchors; new couplers are 0.1 g on plate B. No latch (the rule since v34) and no soft element in the axle (the tow goes through it).
+Bench step 3b now asks 0.45 N m a pod, never the old 2.1 N m on one pod (it would have broken the coupler).

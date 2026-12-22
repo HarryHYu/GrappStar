@@ -1,4 +1,4 @@
-# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = v37 round 6)
+# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = v37 round 7)
 
 Read this whole file first. It is everything known about the project from the cloud session (1-2 Nov 2026).
 Older full handover (v26, bench history, v26 source) is in `HANDOVER_v26_original.md`. Original caliper PDF with
@@ -53,6 +53,7 @@ Motors
   shaft and motor) x 9.94 ALONG THE SHAFT (y) x 18 long (z), the shaft axis 4.0 from the box's free end; the can Ø12 with its two flats
   FACING ALONG THE SHAFT (y +-5.0), 15 long; back end: a Ø4 x 1.0 bump in the middle, two solder tabs at x +-3.65; the shafts stand on
   Ø4 x 0.5 shoulders. Function n20_vertical() in kedge_v37.py; the coupon's motor gauge (row L) proves it on the real motor before anything else.
+  Two makers' sheets of this motor agree (Bambu LA009, CHIHAI GW12T-N20VA: box 18.0, shaft 3.96 +-0.1 / 4.0 from the box end, box + motor 33.1 +-0.2 WITHOUT the bump).
 - Drill motor (straight gearmotor, threaded shaft, Bringsmart type, 100 rpm 12 V): gearbox 11.95 tall, 12 x 10 body,
   24.27 face to back, shaft 2.84 dia (M3 thread), 56.03 long past the face.
 
@@ -283,6 +284,22 @@ deg); righting / tow sim: loam 80/80, sand 20/20, poses 30/30, paths 40/40, depl
 Plates sliced for real (sliceall37.py: tree supports, build plate only, 100 %): 0 3.5 h, 0b 0.3, A 4.7, B 1.7, C 1.7, D 0.6, E 1.3 (A to E 139 g with supports,
 10.1 h), T 6.7 h, U 2.4 h; parts now 9 to 20 mm apart (brims and supports of neighbours touched at 6). NEW fitsheet37.py: KEDGE_v37_fit_test_sheet.pdf, the
 fit test with pictures and a table for the answers (read this one first, the run sheet's section 0 is the short form).
+Round 7 (out37, 22 Dec evening, final; in full in V37_PROGRESS.md; where a number above differs, these win): an independent review's findings. The capacitor's
+wires (47, 48) come up behind both decks (deck 1's right rear corner cut away, BNO085 1.3 forward, MP1584 0.5 left); each wire has a WAY a hand can lay in the build order
+(wires37.py WAY) and wirepath37.py lays them one after the other along the walls; motor supply in 26 AWG, 13 from OUT-, the leg motor's leads along the MP1584's LEFT edge;
+lead tunnel 1.4 taller; funnels at every coupler socket; motor pockets with room for the makers' tolerances. NEW BUILD ORDER: power, direction test, stub flats and deploy
+couplers BEFORE the lid, covers, line and tail cover. Coupon: row L holds the motor on its shaft's collars, row C 3.8 / 4.0 / 4.5, tool 6 = two tray racks.
+Results: check37 CLEAN at 1 deg with every slide in the new order (stops deploy +2.5 deg 38.0 mm3, fold -3 deg 9.2, leg rest +2 deg 93.5,
+leg fold -2 deg 588); threader37 clear (paperclip 0.25, printed 0.07); wirepath37 all 47 wires at once OK, wire room OK (3.77); drill leads 0.34 from the turning auger;
+mass 254.4 g, CG folded x 82.42, z +1.32 (deployed x 80.26, z -3.29); calc37 at 75 N as round 6; the leg couplers' socket on the N20 stub, the part that gives first, now
+0.78 frictionless / 1.24 with friction at the held righting peak (was 0.85 / 1.35: the funnel at its mouth costs 0.3 of its 3.9 length); walls: frame 29.7 mm3 (the two
+motor ledges by design, slivers), tail cover 12.7 (by design), arms 0.42; edges as round 6 (frame 99.5 mm); ALL STEP VALID; launcher_fit on the present base (D56) FITS: the
+only touch is the wanted one, the left pod on the seated lever's nub (3.3 of 6.0 mm3 allowed); it lies on the half pipe (0.0, lowered by 0.5: 934 mm3).
+FLIGHT (flight37 now flies the present base's 4.24 / 6.83 / 8.16 m/s with 1 / 2 / 3 springs and the old 9.42, tip-off up to 11.9 deg and 2 rad/s): at the base's 34 deg rail
+nose first in every case at every speed; worst angle to the path 44 deg (1 spring, 0.25 N line drag), 31 deg (3 springs). Only with ONE spring on a rover tilted
+13 deg nose up (rail 47 deg) it can come down sideways (2 m shot). Righting / tow sim: loam 80/80, sand 20/20, poses 30/30, paths 40/40, deploy worm 0.00 N m, slides at
+43 to 52 N in loam, 17 N in sand. Hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. Slices: 0 3 h 35, 0b 0.3 h, A 4.7, B 1.75, C 1.7, D 0.65, E 1.3, T 6.7, U 2.45 h.
+NEW buildsheet37.py: KEDGE_v37_build_in_pictures.pdf, every building step as a picture (same step numbers as the run sheet), marked test / real.
 Open: the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has no screwed hold-down, the remaining
 outer corners (V37_PROGRESS.md lists them by cluster), the auger's lock wire mouth is a 30 deg feather (PLA), the line on printed
 PPA-CF (polish the tunnel once, watch the line), the leg couplers' D sockets on the N20's Ø3 stub (SF 0.9 frictionless / 1.45 with friction at the held
@@ -577,7 +594,7 @@ Outputs:
   step_check.json, wire list, wiring.png, barrel files, run sheet and engineering report PDFs, assembly STEP). `dist_v31/` zips.
 - `out29/ out30/ pack_v29/ pack_v30/ dist_v29/ dist_v30/` : the previous versions.
 - Firmware lives in `../firmware/dart` (v4, WIRING.md, BENCH_TEST.md); `fw/` here is the old v3 copy.
-- `pub/` files for the claude.ai viewer artifact (https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f, now showing v36 from pub36).
+- `pub/` files for the claude.ai viewer artifact (https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f, now showing v37 from pub37).
 
 Environment: build123d 0.13.0, cadquery-ocp, trimesh 5.2.0, manifold3d 3.5.4, numpy, scipy, shapely 2.2, reportlab, ezdxf,
 lib3mf, matplotlib, playwright (+ chromium), node 22, graphviz. See `requirements.txt` and `setup_mac.sh`.

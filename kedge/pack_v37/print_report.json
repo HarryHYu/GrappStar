@@ -17,18 +17,18 @@
  "parts": {
   "frame": {
    "material": "PPA-CF",
-   "grams": 49.5,
-   "volume_cm3": 41.28,
+   "grams": 49.3,
+   "volume_cm3": 41.07,
    "size_mm": [
     141.0,
     52.6,
     41.6
    ],
-   "est_hours": 3.51,
+   "est_hours": 3.49,
    "bed_contact_mm2": 390.0,
-   "overhang_mm2": 3489.0,
+   "overhang_mm2": 3490.0,
    "plate_reachable_mm2": 2051.0,
-   "inside_bridges_mm2": 1407.0,
+   "inside_bridges_mm2": 1408.0,
    "inside_unsupported_mm2": 31.0,
    "inside_unsupported_at": [
     [
@@ -42,23 +42,23 @@
      8.6
     ]
    ],
-   "supports": "tree supports, BUILD PLATE ONLY, under 2051 mm2; inside: 1407 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside",
+   "supports": "tree supports, BUILD PLATE ONLY, under 2051 mm2; inside: 1408 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside",
    "orient": "belly down on the keel flat (z -20), 100 % infill: layers in x-y, so the tow (x), the rail and keel bending and the bridge spans (y) run in the layers; stop faces 53 deg (deploy) and 60 deg (fold) print without support; tree supports only under the lobes' lower faces",
    "brim_mm": 8
   },
   "tail_plate": {
    "material": "PPA-CF",
    "grams": 4.4,
-   "volume_cm3": 3.68,
+   "volume_cm3": 3.69,
    "size_mm": [
     40.0,
     42.0,
     4.0
    ],
    "est_hours": 0.31,
-   "bed_contact_mm2": 934.0,
-   "overhang_mm2": 21.0,
-   "plate_reachable_mm2": 21.0,
+   "bed_contact_mm2": 937.0,
+   "overhang_mm2": 18.0,
+   "plate_reachable_mm2": 18.0,
    "inside_bridges_mm2": 0.0,
    "inside_unsupported_mm2": 0.0,
    "inside_unsupported_at": [],
@@ -88,8 +88,8 @@
   },
   "hatch": {
    "material": "PETG",
-   "grams": 0.7,
-   "volume_cm3": 0.51,
+   "grams": 0.6,
+   "volume_cm3": 0.49,
    "size_mm": [
     24.6,
     21.9,
@@ -189,7 +189,7 @@
   "leg_carrier": {
    "material": "PPA-CF",
    "grams": 2.7,
-   "volume_cm3": 2.24,
+   "volume_cm3": 2.23,
    "size_mm": [
     19.2,
     15.0,
@@ -208,15 +208,15 @@
   },
   "deck": {
    "material": "PPA-CF",
-   "grams": 3.1,
-   "volume_cm3": 2.55,
+   "grams": 3.0,
+   "volume_cm3": 2.54,
    "size_mm": [
     101.0,
     22.0,
     1.2
    ],
    "est_hours": 0.21,
-   "bed_contact_mm2": 2118.0,
+   "bed_contact_mm2": 2111.0,
    "overhang_mm2": 0.0,
    "plate_reachable_mm2": 0.0,
    "inside_bridges_mm2": 0.0,
@@ -499,12 +499,12 @@
    ],
    "est_hours": 0.15,
    "bed_contact_mm2": 83.0,
-   "overhang_mm2": 37.0,
+   "overhang_mm2": 36.0,
    "plate_reachable_mm2": 16.0,
-   "inside_bridges_mm2": 22.0,
+   "inside_bridges_mm2": 21.0,
    "inside_unsupported_mm2": 0.0,
    "inside_unsupported_at": [],
-   "supports": "none; inside: 22 mm2 of short bridges and ledges the printer spans",
+   "supports": "none; inside: 21 mm2 of short bridges and ledges the printer spans",
    "orient": "lying on its D flat (layers along the axle), PPA-CF",
    "brim_mm": 0
   },
@@ -519,12 +519,12 @@
    ],
    "est_hours": 0.15,
    "bed_contact_mm2": 83.0,
-   "overhang_mm2": 37.0,
+   "overhang_mm2": 36.0,
    "plate_reachable_mm2": 16.0,
-   "inside_bridges_mm2": 22.0,
+   "inside_bridges_mm2": 21.0,
    "inside_unsupported_mm2": 0.0,
    "inside_unsupported_at": [],
-   "supports": "none; inside: 22 mm2 of short bridges and ledges the printer spans",
+   "supports": "none; inside: 21 mm2 of short bridges and ledges the printer spans",
    "orient": "lying on its D flat (layers along the axle), PPA-CF",
    "brim_mm": 0
   }
@@ -536,7 +536,7 @@
     "frame",
     "righting_leg"
    ],
-   "grams": 54.4,
+   "grams": 54.2,
    "est_hours": 3.9,
    "infill": "100 %"
   },
@@ -556,7 +556,7 @@
     "leg_coupler_L",
     "leg_coupler_R"
    ],
-   "grams": 26.9,
+   "grams": 26.8,
    "est_hours": 2.4,
    "infill": "100 %"
   },
@@ -567,7 +567,7 @@
     "cover_top",
     "hatch"
    ],
-   "grams": 15.7,
+   "grams": 15.6,
    "est_hours": 1.9,
    "infill": "100 %"
   },
@@ -625,10 +625,12 @@
     "coupon_pin_D9",
     "coupon_plug_12x10",
     "coupon_strip_1p2",
+    "coupon_tray_rack_1",
+    "coupon_tray_rack_2",
     "coupon_wall_K_lead_grip"
    ],
-   "grams": 63.6,
-   "est_hours": 1.93,
+   "grams": 66.7,
+   "est_hours": 2.02,
    "infill": "100 %",
    "note": "print this FIRST: the fit coupon"
   },
@@ -649,8 +651,8 @@
   }
  },
  "totals": {
-  "grams": 121.1,
+  "grams": 120.7,
   "est_hours": 10.7,
-  "coupon_grams": 67.2
+  "coupon_grams": 70.3
  }
 }

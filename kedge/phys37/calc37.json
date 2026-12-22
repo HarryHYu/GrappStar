@@ -15,37 +15,37 @@
   "v36": {
    "wedge_3to4deg_mm3": 10.81,
    "overlap_at_4deg_mm3": 37.76,
-   "lever_eff_mm": 14.45,
+   "lever_eff_mm": 14.4,
    "lever_range_mm": [
-    8.5,
-    17.7
+    8.4,
+    17.6
    ],
    "radius_range_mm": [
-    11.1,
-    18.4
+    9.6,
+    18.3
    ],
    "contact_area_mm2": 48.2,
    "Int_t_dA_mm3": 619.5,
-   "t_max_mm": 17.79,
+   "t_max_mm": 17.78,
    "patch_x": [
     38.3,
-    44.5
+    44.8
    ],
    "patch_y": [
     13.5,
     19.0
    ],
    "patch_z": [
-    -5.1,
+    -5.2,
     3.0
    ]
   },
   "v37": {
    "wedge_3to4deg_mm3": 9.99,
    "overlap_at_4deg_mm3": 33.87,
-   "lever_eff_mm": 14.7,
+   "lever_eff_mm": 14.65,
    "lever_range_mm": [
-    8.7,
+    8.6,
     17.6
    ],
    "radius_range_mm": [
@@ -54,7 +54,7 @@
    ],
    "contact_area_mm2": 39.1,
    "Int_t_dA_mm3": 572.6,
-   "t_max_mm": 17.76,
+   "t_max_mm": 17.77,
    "patch_x": [
     38.3,
     42.7
@@ -64,7 +64,7 @@
     18.8
    ],
    "patch_z": [
-    -4.0,
+    -3.7,
     2.6
    ]
   }
@@ -78,42 +78,42 @@
    "55N": {
     "stop_N": 147.0,
     "stop_vec_N": [
-     117.2,
-     -88.3
+     117.6,
+     -88.6
     ],
     "pivot_reaction_on_axle_N": [
-     103.7,
-     -107.0
+     104.1,
+     -107.3
     ],
     "pivot_reaction_N": 149.0,
     "mean_pressure_MPa": 3.0,
     "peak_pressure_MPa": 4.2
    },
    "75N": {
-    "stop_N": 200.0,
+    "stop_N": 201.0,
     "stop_vec_N": [
-     159.8,
-     -120.4
+     160.3,
+     -120.8
     ],
     "pivot_reaction_on_axle_N": [
-     141.4,
-     -145.9
+     141.9,
+     -146.3
     ],
-    "pivot_reaction_N": 203.0,
-    "mean_pressure_MPa": 4.1,
-    "peak_pressure_MPa": 5.7
+    "pivot_reaction_N": 204.0,
+    "mean_pressure_MPa": 4.2,
+    "peak_pressure_MPa": 5.8
    }
   },
   "v37": {
    "55N": {
-    "stop_N": 144.0,
+    "stop_N": 145.0,
     "stop_vec_N": [
-     115.2,
-     -86.8
+     115.6,
+     -87.1
     ],
     "pivot_reaction_on_axle_N": [
-     101.7,
-     -105.5
+     102.1,
+     -105.8
     ],
     "pivot_reaction_N": 147.0,
     "mean_pressure_MPa": 3.7,
@@ -122,12 +122,12 @@
    "75N": {
     "stop_N": 197.0,
     "stop_vec_N": [
-     157.1,
-     -118.4
+     157.6,
+     -118.8
     ],
     "pivot_reaction_on_axle_N": [
-     138.7,
-     -143.9
+     139.2,
+     -144.3
     ],
     "pivot_reaction_N": 200.0,
     "mean_pressure_MPa": 5.0,
@@ -137,8 +137,8 @@
  },
  "stresses_75N_and_landing": {
   "arm horn root bending (in layers)": {
-   "M_Nmm": 1418,
-   "sigma_MPa": 29.0,
+   "M_Nmm": 1409,
+   "sigma_MPa": 28.8,
    "SF": 2.8
   },
   "stop face contact, arm and lobe (compression)": {
@@ -154,8 +154,8 @@
   "coupler bending, held both sides (in layers)": {
    "R_axle_N": 200,
    "inner_journal_N": 99,
-   "cap_bore_N": 101,
-   "M_max_Nmm": 433,
+   "cap_bore_N": 102,
+   "M_max_Nmm": 435,
    "sigma_MPa": 6.1,
    "SF": 13.2
   },
@@ -267,13 +267,13 @@
   },
   "leg drive chain at the held righting peak (round 4): per link, equal share and 70 % on one cheek": {
    "links": {
-    "1 coupler socket on the steel stub (PPA-CF, 3.88 engaged)": {
-     "mean_bearing_MPa_equal": 94.3,
-     "SF_equal": 0.85,
-     "SF_70pc": 0.61,
-     "capacity_with_friction_Nm": 0.41,
-     "SF_equal_with_friction": 1.35,
-     "SF_70pc_with_friction": 0.96,
+    "1 coupler socket on the steel stub (PPA-CF, 3.58 engaged)": {
+     "mean_bearing_MPa_equal": 102.2,
+     "SF_equal": 0.78,
+     "SF_70pc": 0.56,
+     "capacity_with_friction_Nm": 0.38,
+     "SF_equal_with_friction": 1.24,
+     "SF_70pc_with_friction": 0.89,
      "note": "THE LIMIT: the N20's stub (\u00d83, D flat 0.5 deep) is what it is and its length is cut to 9.5; the socket is PPA-CF"
     },
     "2 coupler torsion (six-flat \u00d86, d_eq 5.74, the socket inside)": {
@@ -299,7 +299,7 @@
      "note": "the old single D flat: 37 MPa across the layers (FE), the cheek bent by the flat-up / round-down pair"
     }
    },
-   "hard_landing_1p9Nm": "the coupler's socket on the steel stub gives first (about 0.41 N m a side with friction, 0.19 without, against 0.95 a side): a 0.1 g PPA-CF coupler to reprint (plate B); then the stub, the gearbox and the cheek see no more than that (the cheek ring at that torque 16 MPa across the layers of 30, the coupler 12 MPa of 18)",
+   "hard_landing_1p9Nm": "the coupler's socket on the steel stub gives first (about 0.38 N m a side with friction, 0.18 without, against 0.95 a side): a 0.1 g PPA-CF coupler to reprint (plate B); then the stub, the gearbox and the cheek see no more than that (the cheek ring at that torque 15 MPa across the layers of 30, the coupler 11 MPa of 18)",
    "bench": "run sheet section 9: the leg check with 0.5 kg on the pad (about 0.6 N m)"
   },
   "rails, tow tension": {

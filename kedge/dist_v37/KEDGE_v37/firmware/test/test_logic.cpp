@@ -1,4 +1,4 @@
-// PC tests of the KEDGE dart logic (kedge_logic.h v4.5, dart v37) against a simple plant model.
+// PC tests of the KEDGE dart logic (kedge_logic.h v4.6, dart v37) against a simple plant model.
 //   cd firmware/dart/test && ./run_tests.sh       (or: g++ -std=c++17 -O1 -Wall -I../kedge_dart -o test_logic test_logic.cpp && ./test_logic)
 // Writes out/status_*.json and out/flightlog_*.json for the JSON check in run_tests.sh.
 #include "kedge_logic.h"
@@ -13,7 +13,7 @@ using namespace kedge;
 
 // ------------------------------------------------------------------------------------------------- plant model
 // v34 dart (firmware v4.3). Positions are "ms of travel". Leg (the KICK channel): 0 = folded (groove floor, stall),
-// legEnd = 3800 = its far stop, the bed in the nose top (stall). Deploy 0 = folded, 1400 = pods fully down (stall at
+// legEnd = 3800 = its far stop, the bed in the nose top (stall). Deploy 0 = folded, 1550 = pods fully down (stall at
 // both ends). Currents in mA at 2S. No foot: the foot channel is not wired (draws nothing; any drive is counted).
 // Attitude: tilt (deg off belly down) and side (+1 / -1: which flank is down) give the BNO085 gravity (roll about the
 // nose axis), the way the study sim (kedge/sim_righting) sees v34 rest and move:
@@ -23,14 +23,27 @@ using namespace kedge;
 //   on a flank (tilt 15 or more): the pods going down roll it: the tilt falls to 0 over rollSpan of pod travel
 //     (rollStuck: it does not roll, the pods stall at contact).
 //   belly down, or on a flank: the leg swings in air to its far stop.
-// Ground (v37, kedge/entry37.py; ground = true): belly down on the soil the tips touch at 17.3 of the 46.75 deg; from
-//   there they carry the tail (up to 24 deg), the deploy worm draws 112 mA and turns at 45 %, until the drills, once
+// Ground (v37, kedge/entry37.py; ground = true): belly down on the soil the tips touch at 18.2 of the 49.75 deg; from
+//   there they carry the tail (up to 26 deg), the deploy worm draws 112 mA and turns at 45 %, until the drills, once
 //   they bite, have pulled the tail back down.
+// Slipped couplers (v37, the tail slap of a hard landing, slap()): each pod sits on the motor's stub in a printed D hole.
+//   A pod that was slapped down has opened the hole on the side that FOLDS it: from then on it can sit anywhere between
+//   the motor's own angle (the motor pushes it down with the good edge) and gap[i] further down (the motor only pulls it
+//   up from there). Belly down it hangs at the far end until its tip touches; the tail's weight pushes it back.
 static uint32_t nowRef = 0;                    // the test clock, for the plant
 struct Plant {
   int mdir[4] = {0, 0, 0, 0}, duty[4] = {0, 0, 0, 0};
   double kick = 0, deploy = 0;
-  uint32_t legEnd = 3800, deployEnd = 1400;
+  uint32_t legEnd = 3800, deployEnd = 1550;
+  double gap[2] = {0, 0}, podF[2] = {0, 0};      // left, right: play after a slip (ms of travel), and where the pod is in it
+  double pod(int i) const { return podF[i] < deploy ? deploy : podF[i] > deploy + gap[i] ? deploy + gap[i] : podF[i]; }
+  double lowest() const { return fmax(pod(0), pod(1)); }
+  double highest() const { return fmin(pod(0), pod(1)); }
+  void slap(double degL, double degR) { double g[2] = {degL, degR}; for (int i = 0; i < 2; i++) { gap[i] = g[i] * deployEnd / 49.75; podF[i] = deploy + gap[i]; } }
+  int lowSide() const { return side > 0 ? 0 : 1; }   // the pod a flank rests on
+  // the motor pushes pod i down (good edge) / pulls it up (worn edge)
+  bool pushes(int i) const { return pod(i) <= deploy + 0.01; }
+  bool pulls(int i) const { return pod(i) >= deploy + gap[i] - 0.01; }
   double tilt = 0, invRest = 175, flipTo = 40, legLiftAt = 400, legOverAt = 2400, rollSpan = 600, rollFrom = -1, flankRest = 0;
   int side = 1, flipSide = -1; bool inv = false, flipFails = false, rollStuck = false;
   double sagTo = 0;                              // pods stopped part way through a roll: the hold sags back to this tilt (coupler play)
@@ -41,17 +54,22 @@ struct Plant {
   double deployJamBackAt = -1;                  // going up, the pods jam here (stall current)
   double soilAt = -1; uint32_t deployOnT = 0;  // v4.1 soil: past soilAt the pods move only for 300 ms after each (re)start, with the drills cutting
   bool drillHeavy = false;                      // drills near their stall while the pods push in soil (560 mA)
-  bool soilStuck(uint32_t now) const { return !inv && flankRest == 0 && soilAt >= 0 && deploy >= soilAt && deploy < deployEnd && (now - deployOnT > 300 || mdir[DRILLS] <= 0); }
+  bool soilStuck(uint32_t now) const { return !inv && flankRest == 0 && soilAt >= 0 && ((pushes(0) && pod(0) >= soilAt && pod(0) < deployEnd) || (pushes(1) && pod(1) >= soilAt && pod(1) < deployEnd)) && (now - deployOnT > 300 || mdir[DRILLS] <= 0); }
+  bool atDown() const { return (pushes(0) && pod(0) >= deployEnd) || (pushes(1) && pod(1) >= deployEnd); }
+  bool atFold() const { return (pulls(0) && pod(0) <= 0) || (pulls(1) && pod(1) <= 0); }
+  bool jamBack() const { return deployJamBackAt >= 0 && ((pulls(0) && pod(0) <= deployJamBackAt) || (pulls(1) && pod(1) <= deployJamBackAt)); }
   double kickJamBackAt = -1;                    // coming back, the leg jams here and draws stall current
   bool ground = false; double depth = 0, sink = 8; uint32_t biteAt = 0;   // ground: mm the tips are in, mm/s they go in, when they bite (clock)
   uint32_t drillsOnT = 0; int spinAtTouch = -1;  // ms the drills had been turning when the tips touched
-  double tipBelow() const { return 102.6 * sin(46.75 * deploy / deployEnd * 3.14159265 / 180) - 30.5; }   // tips under the belly plane, mm
+  double tipAt(double p) const { return 102.6 * sin(49.75 * p / deployEnd * 3.14159265 / 180) - 32; }   // that pod's tip under the belly plane, mm
+  double tipBelow() const { return tipAt(lowest()); }
+  bool carrying() const { return tailLift() > 0 && ((pushes(0) && tipAt(pod(0)) > depth) || (pushes(1) && tipAt(pod(1)) > depth)); }
   double tailLift() const { double l = tipBelow() - depth; return ground && !inv && flankRest == 0 && l > 0 ? l : 0; }
-  double tailDeg() const { return 24.2 / 44.2 * tailLift(); }
+  double tailDeg() const { return 26.2 / 46.3 * tailLift(); }
   void pose(double t, int sd) { tilt = t; side = sd; inv = t >= 110; flankRest = (!inv && t >= 15) ? t : 0; if (inv) invRest = t; rollFrom = -1; }
   bool flank() const { return !inv && flankRest > 0; }
   bool lifting() const { return inv && kick >= legLiftAt; }
-  bool rollBlocked() const { return rollStuck && flank() && rollFrom >= 0 && deploy >= rollFrom + 100; }
+  bool rollBlocked() const { return rollStuck && flank() && rollFrom >= 0 && pod(lowSide()) >= rollFrom + 100; }
   float motorMa(int m) const {
     int d = mdir[m]; if (!d || m == open) return 0;
     switch (m) {
@@ -62,13 +80,12 @@ struct Plant {
       case FOOT: return 0;                       // v34: nothing on DRV#2 B
       case DEPLOY:
         if (d > 0 && (soilStuck(nowRef) || rollBlocked())) return 185;
-        if (d > 0) return deploy < deployEnd ? (flank() && rollFrom >= 0 ? 70 : tailLift() > 0 ? 112 : 30) : 185;
-        if (deployJamBackAt >= 0 && deploy <= deployJamBackAt) return 185;
-        return deploy > 0 ? 30 : 185;
+        if (d > 0) return !atDown() ? (flank() && rollFrom >= 0 ? 70 : carrying() ? 112 : 30) : 185;
+        return jamBack() || atFold() ? 185 : 30;
       case DRILLS:
         // digging once the augers are in the soil; slightly less while the pods pause (the auger keeps cutting)
-        if (d > 0 && drillHeavy && deploy > 200) return 520;
-        if (d > 0) return drillStallFwd ? 700 : deploy > 200 ? ((mdir[DEPLOY] > 0 || deploy >= deployEnd) ? 420 : drillPaused) : (mdir[DEPLOY] > 0 ? 300 : 140);
+        if (d > 0 && drillHeavy && lowest() > 200) return 520;
+        if (d > 0) return drillStallFwd ? 700 : lowest() > 200 ? ((mdir[DEPLOY] > 0 || lowest() >= deployEnd) ? 420 : drillPaused) : (mdir[DEPLOY] > 0 ? 300 : 140);
         return drillJam ? 750 : 200;
     }
     return 0;
@@ -79,21 +96,30 @@ struct Plant {
     if (mdir[KICK] < 0 && kick > 0 && !kickNoStow && !(kickJamBackAt >= 0 && kick <= kickJamBackAt) && open != KICK) kick -= dt;
     if (kick < 0) kick = 0;
     if (kickNoStow && mdir[KICK] < 0 && kick > 2000) kick -= dt;   // jams half way back
-    if (mdir[DEPLOY] > 0 && flank() && rollFrom < 0) rollFrom = deploy;   // the pods meet the ground and push
-    if (mdir[DEPLOY] > 0 && deploy < deployEnd && !soilStuck(nowRef) && !rollBlocked() && open != DEPLOY) deploy += dt * (tailLift() > 0 ? 0.45 : 1.0);
+    if (mdir[DEPLOY] > 0 && flank() && rollFrom < 0 && pushes(lowSide())) rollFrom = pod(lowSide());   // the pods meet the ground and push
+    if (mdir[DEPLOY] > 0 && !atDown() && !soilStuck(nowRef) && !rollBlocked() && open != DEPLOY) deploy += dt * (carrying() ? 0.45 : 1.0);
     if (mdir[DRILLS] <= 0) drillsOnT = nowRef;
     if (ground && spinAtTouch < 0 && tipBelow() > 0) spinAtTouch = (int)(nowRef - drillsOnT);
     if (ground && mdir[DRILLS] > 0 && tailLift() > 0 && nowRef >= biteAt) depth += sink * dt / 1000.0;
     if (ground && mdir[DRILLS] < 0 && depth > 0) depth -= sink * dt / 1000.0;
-    if (mdir[DEPLOY] < 0 && deploy > 0 && !(deployJamBackAt >= 0 && deploy <= deployJamBackAt) && open != DEPLOY) deploy -= dt;
-    if (deploy < 0) deploy = 0;
+    if (mdir[DEPLOY] < 0 && !atFold() && !jamBack() && open != DEPLOY) deploy -= dt;
+    if (deploy < -fmin(gap[0], gap[1])) deploy = -fmin(gap[0], gap[1]);
+    for (int i = 0; i < 2; i++) {                // where the pods sit in their play
+      podF[i] = pod(i); double lo = fmax(deploy, 0), hi = fmin(deploy + gap[i], deployEnd);
+      if (inv) podF[i] = fmax(lo, podF[i] - 4.0 * dt);                    // upside down they fall shut
+      else if (!flank()) for (uint32_t k = 0; k < 4 * dt; k++) {
+        double t = tipAt(podF[i]);
+        if (ground && t > depth && podF[i] - 1 >= lo) podF[i] -= 1;       // the tail's weight pushes the pod back
+        else if ((!ground || t < depth) && podF[i] + 1 <= hi) podF[i] += 1; else break;
+      }
+    }
     // attitude
     if (inv) {
       if (lifting() && kick >= legOverAt && !flipFails) { inv = false; tilt = flankRest = flipTo; side = flipSide; rollFrom = -1; if (flipTo < 15) flankRest = 0; }
       else tilt = kick <= legLiftAt ? invRest : invRest - (invRest - 90) * (kick - legLiftAt) / (legOverAt - legLiftAt);
     } else if (flank() && rollFrom >= 0 && !rollStuck) {
       if (mdir[DEPLOY] || sagTo <= 0) {
-        double f = 1 - (deploy - rollFrom) / rollSpan; f = f < 0 ? 0 : f > 1 ? 1 : f;
+        double f = 1 - (pod(lowSide()) - rollFrom) / rollSpan; f = f < 0 ? 0 : f > 1 ? 1 : f;
         tilt = flankRest * f;
         if (tilt < 5) { tilt = 0; flankRest = 0; rollFrom = -1; }   // on its belly: it stays there
       } else if (tilt < sagTo) tilt = sagTo;     // pods held part way: the hold sags back
@@ -223,7 +249,7 @@ int main() {
     uint32_t td = when("deploy with"), tp = when("pods down"), ta = when("anchored, holding");
     CHECK(logged("upright (tilt 0 deg)") && td - tA < 50 && !logged("righting"), "belly down (tilt under 15 deg): no righting, the pods start at once");
     CHECK(!legMoved && P.kick == 0 && FOOT_DRIVEN == 0, "the leg stays folded and the foot is never driven");
-    CHECK(tp >= 1400 + td && tp < td + 4000, "deploy stops on its own stall although the drills draw more");
+    CHECK(tp >= 1550 + td && tp < td + 4000, "deploy stops on its own stall although the drills draw more");
     CHECK(ta > tp && ta >= tp + 4900 && ta < tp + 5600, "tail down all the time: the drills finish 5 s after the pods stop");
     CHECK(allOff(), "everything off at the end");
     CHECK(phases() == "IDLE>ANCHORING>ANCHORED", "phases IDLE > ANCHORING > ANCHORED");
@@ -250,7 +276,7 @@ int main() {
     runWatch(20000);
     dumpLog();
     uint32_t td = when("release: done");
-    CHECK(td >= t0 + 6000 + 1400 && td < t0 + 6000 + 3500, "pods stop on the stowed-end stall, then the release is done");
+    CHECK(td >= t0 + 6000 + 1550 && td < t0 + 6000 + 3500, "pods stop on the stowed-end stall, then the release is done");
     CHECK(!logged("leg folding") && FOOT_DRIVEN == 0, "no leg step (the anchor left it folded) and no foot step");
     CHECK(K.seq == RELEASED && allOff() && P.kick == 0 && P.deploy == 0, "released: legs stowed, all motors off");
     CHECK(phases() == "RELEASING>IDLE", "phases RELEASING > IDLE");
@@ -281,13 +307,13 @@ int main() {
     P.kick = 0; K.key('@', 1500, NOW); run(700);
     CHECK(P.mdir[KICK] == 0 && logged("stalled: leg"), "stall threshold scales with speed (leg stall still caught at speed 155 in the plant)");
     K.startAuto(NOW); run(10); CHECK(K.duty() == 255, "sequences always run at full duty"); }
-  { fresh(); P.deploy = 1400; K.key('1', 5000, NOW); K.key('3', 5000, NOW); run(1300);
+  { fresh(); P.deploy = 1550; K.key('1', 5000, NOW); K.key('3', 5000, NOW); run(1300);
     CHECK(P.mdir[DEPLOY] == 0 && logged("stalled"), "two manual motors: one stalled (deploy in its end + drills working) is caught"); }
   { fresh(); for (int i = 0; i < 20; i++) { K.key('@', 350, NOW); run(150); }   // leg already folded: held into the stop
     CHECK(P.mdir[KICK] == 0 && logged("stalled: leg"), "held key into an end stop: stall stops it although repeats keep coming");
     run(600); CHECK(K.key('@', 350, NOW) == nullptr, "after the key is released it may be tried again");
     run(100); K.stop(NOW, false); CHECK(K.key('2', 350, NOW) == nullptr && P.mdir[KICK] == 1, "after a stop the other direction is never locked"); }
-  { fresh(); P.deploy = 1400; K.key('1', 1500, NOW); run(600); CHECK(P.mdir[DEPLOY] == 0 && logged("stalled: deploy"), "deploy driven into its end: stall stop"); }
+  { fresh(); P.deploy = 1550; K.key('1', 1500, NOW); run(600); CHECK(P.mdir[DEPLOY] == 0 && logged("stalled: deploy"), "deploy driven into its end: stall stop"); }
   { fresh(); K.key('3', 1500, NOW); K.key('2', 1500, NOW); run(100); K.linkLost(NOW); CHECK(allOff() && logged("WiFi client lost"), "WiFi client lost: manual motors stop at once"); }
   { fresh(); K.startAuto(NOW); run(700); K.linkLost(NOW); CHECK(K.seq == D_DEPLOY && K.dir[DEPLOY] == 1, "WiFi lost during auto: the sequence carries on"); }
   { fresh(); CHECK(std::string(K.key('x', 100, NOW)) == "unknown key", "unknown key refused"); }
@@ -447,7 +473,7 @@ int main() {
     CHECK(P.mdir[KICK] == 0 && logged("stalled: leg") && when("stalled: leg") < 1500, "1 failed current read in 3: a stalled leg still stops within 1.5 s"); (void)n; }
   { fresh(); K.key('2', 5000, NOW); K.key('3', 5000, NOW); P.kick = P.legEnd; run(1500);
     CHECK(P.mdir[KICK] == 0 && P.mdir[DRILLS] == 1, "manual leg + drills in air: the leg stalled at its far stop is stopped, the drills keep running");
-    fresh(); P.kick = 0; P.deploy = 1400; K.key('@', 5000, NOW); K.key('!', 5000, NOW); run(1300);
+    fresh(); P.kick = 0; P.deploy = 1550; K.key('@', 5000, NOW); K.key('!', 5000, NOW); run(1300);
     CHECK(P.mdir[KICK] == 0 && P.mdir[DEPLOY] == -1, "manual leg + pods: the leg stalled at its fold stop is stopped, the pods keep running"); }
   { fresh(); K.key('2', 5000, NOW); K.key('3', 5000, NOW); run(2000);
     CHECK(P.mdir[KICK] == 1 && P.mdir[DRILLS] == 1, "manual leg + drills both working (no stall): both keep running"); }
@@ -466,7 +492,7 @@ int main() {
   // ===================================================================================================== review round 3 regressions
   section("review round 3 regressions");
   { fresh(); P.drillPaused = 336; K.startAuto(NOW); run(25000);   // drills drop 20 % (84 mA) whenever the pods pause
-    CHECK(K.seq == DONE && P.deploy >= 1400, "drill current drops 20 % while the pods pause: pods still go fully down"); }
+    CHECK(K.seq == DONE && P.deploy >= 1550, "drill current drops 20 % while the pods pause: pods still go fully down"); }
   { fresh(); P.kick = 0; for (int i = 0; i < 50; i++) { K.key('@', 500, NOW); run(560); }
     CHECK(P.mdir[KICK] == 0 && logged("stalled: leg"), "ms=500 repeats every 560 ms into an end stop: stall stop holds (window = ms + 250)");
     fresh(); for (int i = 0; i < 40; i++) { K.key('3', 500, NOW); run(560); } CHECK(P.mdir[DRILLS] == 0 && NOW > 8000, "...and the 8 s hold cap holds"); }
@@ -498,7 +524,7 @@ int main() {
   { fresh(); K.startAuto(NOW); run(20000); K.startRelease(NOW);
     K.io.current_mA = []() { return (NOW == 23000) ? NAN : P.total(); }; run(25000);
     CHECK(K.seq == RELEASED && K.fault == F_NONE, "one failed current read at a step end does not abort the release"); }
-  { fresh(); P.deploy = 1400; for (int i = 0; i < 100; i++) { K.key('1', 350, NOW); K.key('!', 350, NOW); run(150); }
+  { fresh(); P.deploy = 1550; for (int i = 0; i < 100; i++) { K.key('1', 350, NOW); K.key('!', 350, NOW); run(150); }
     int on = 0; for (int i = 0; i < 20; i++) { K.key('1', 350, NOW); K.key('!', 350, NOW); run(150); if (P.mdir[DEPLOY]) on++; }
     CHECK(on == 0 && logged("both directions held"), "both directions of one motor held: stopped and kept off"); }
   { fresh(); K.key('-', 0, NOW); for (int i = 0; i < 8; i++) K.key('-', 0, NOW); K.key('2', 1500, NOW); run(1200);   // speed 50
@@ -578,7 +604,7 @@ int main() {
   { fresh(); K.startAuto(NOW); run(1000); for (int i = 0; i < 3; i++) { K.key('1', 350, NOW); run(150); }   // phone holds 1 during /auto (refused busy)
     K.stop(NOW); K.key('1', 350, NOW); run(100); CHECK(P.mdir[DEPLOY] == 0, "STOP of a sequence locks a key that was held (refused) during it"); }
   { fresh(); K.startAuto(NOW); while (K.seq != D_DEPLOY) run(5); run(700); K.stop(NOW); run(500); P.deploy = 1000; K.startAuto(NOW); run(25000);
-    CHECK(K.seq == DONE && P.deploy >= 1400, "retry after an abort with the pods half down: pods go fully down (no false 'already down')"); }
+    CHECK(K.seq == DONE && P.deploy >= 1550, "retry after an abort with the pods half down: pods go fully down (no false 'already down')"); }
   { fresh(); ACC = [](uint32_t t) { if (t < 3000) return 1.0f; if (t < 3040) return 8.0f; if (t < 11500) return 0.4f; if (t < 11515) return 6.0f; return 1.0f; };
     K.arm(true, false, NOW); run(9500); K.stop(NOW); run(4000);
     CHECK(K.log.frozen && K.log.at(0).t <= K.flight.tLaunch - 1980, "stop 6.5 s into a long flight: the frozen log still starts 2 s before launch"); }
@@ -634,7 +660,7 @@ int main() {
   // review round 13 (whole logic)
   for (double at : {1300.0, 1000.0, 700.0}) {   // pods jam on the way up before 60 % of the way (the last 40 % is a documented limit)
     fresh(); K.startAuto(NOW); run(20000); P.deployJamBackAt = at; K.startRelease(NOW); run(30000);
-    char m[120]; snprintf(m, sizeof m, "pods jam at %.0f of 1400 on the way up: PODS_JAM, not 'legs stowed'", at);
+    char m[120]; snprintf(m, sizeof m, "pods jam at %.0f of 1550 on the way up: PODS_JAM, not 'legs stowed'", at);
     CHECK(std::string(faultName(K.fault)) == "PODS_JAM" && K.seq != RELEASED && allOff(), m); }
   { fresh(); K.startAuto(NOW); run(20000); K.startRelease(NOW); run(30000); CHECK(K.seq == RELEASED && K.fault == F_NONE, "a normal release still ends released (no false PODS_JAM)"); }
   { fresh(); K.deployPos = 900; for (int i = 0; i < 6; i++) { K.key('!', 350, NOW); run(150); } run(700);   // wrongly counted as out: held up by hand to the stop
@@ -701,8 +727,13 @@ int main() {
     CHECK(K.orient(NOW) == O_INVERTED && !r && K.seq == RT_LEG_OUT && P.mdir[KICK] > 0, "upside down: /auto accepted, righting starts with a leg flip"); }
   { fresh(); setGrav(-9.81f * 0.866f, 0, 9.81f * 0.5f); run(500);   // nose buried at 60 deg
     CHECK(K.orient(NOW) == O_UPRIGHT && !K.startAuto(NOW) && K.seq == RT_PODS, "nose down 60 deg (buried nose): orient upright (tilt-only), /auto runs; tilt over 15 deg: righting first"); }
-  { fresh(); K.imuOk = false; setGrav(0, 0, -9.81f); run(500);
-    CHECK(K.orient(NOW) == O_UNKNOWN && !K.startAuto(NOW) && K.seq == D_DEPLOY && logged("attitude unknown, no righting"), "BNO085 silent: orientation unknown, /auto not blocked, no righting"); }
+  { fresh(); K.imuOk = false; IMU_ON = false; run(500);
+    CHECK(K.orient(NOW) == O_UNKNOWN && !K.startAuto(NOW) && K.seq == D_DEPLOY && logged("attitude unknown, no righting"), "no BNO085 since power-on: orientation unknown, /auto not blocked, no righting, no wait"); }
+  { fresh(); P.pose(175, 1); run(500); IMU_ON = false; K.imuOk = false; run(1200); uint32_t t0 = NOW; bool r = !K.startAuto(NOW); bool still = r && K.seq == RT_SETTLE && allOff();
+    run(900); IMU_ON = true; K.imuOk = true; for (int i = 0; i < 5000 && K.seq == RT_SETTLE; i += 5) run(5);
+    CHECK(still && K.seq == RT_LEG_OUT && NOW - t0 < 2500, "BNO085 silent just after the landing, back 1 s later: /auto waits for it and rights the dart"); }
+  { fresh(); P.pose(175, 1); run(500); IMU_ON = false; K.imuOk = false; run(1200); uint32_t t0 = NOW; K.startAuto(NOW); for (int i = 0; i < 9000 && K.seq == RT_SETTLE; i += 5) run(5);
+    CHECK(K.seq == D_DEPLOY && NOW - t0 >= 3900 && NOW - t0 < 4200 && logged("attitude unknown, no righting"), "...silent for good: 4 s later it anchors as it lies"); }
   { fresh(); K.tu.imuUpAxis = -1; setGrav(-9.81f, 0, 0); run(500);   // a board mounted with chip -x up (BENCH_TEST step 7)
     CHECK(K.orient(NOW) == O_UPRIGHT, "imuUpAxis -1: chip -x up reads upright"); }
   { fresh(); uint32_t t0 = 2000;   // lands on its back after an impact (v4.3: auto on landing rights it)
@@ -728,8 +759,8 @@ int main() {
   { fresh(); P.railV = 0.0f; run(200); CHECK(K.batt == B_NONE, "rail 0 V (plug out, USB only): batt none"); }
   // anchoring in soil (dart-physics 7 Nov): milling deploy, drill relax, release rocking, soil reading
   { fresh(); P.soilAt = 600; K.startAuto(NOW); run(40000);
-    printf("     soil from 600 of 1400: pods ended at %.0f, events: milling %d\n", P.deploy, (int)logged("milling"));
-    CHECK(K.seq == DONE && P.deploy >= P.deployEnd && logged("pods in soil, milling"), "pods stalled in soil at 600 of 1400: milled down to the stop (not taken as down)"); }
+    printf("     soil from 600 of 1550: pods ended at %.0f, events: milling %d\n", P.deploy, (int)logged("milling"));
+    CHECK(K.seq == DONE && P.deploy >= P.deployEnd && logged("pods in soil, milling"), "pods stalled in soil at 600 of 1550: milled down to the stop (not taken as down)"); }
   { fresh(); K.startAuto(NOW); run(25000);
     CHECK(K.seq == DONE && !logged("milling"), "no soil resistance: no milling, anchors as before");
     std::string st = statusJson(); CHECK(K.soilMa > 300 && st.find("\"soil_mA\":") != std::string::npos, "soil_mA: the drills' current in soil is reported (about 380 mA here)"); }
@@ -782,8 +813,8 @@ int main() {
   section("v4.5 (dart v37): the tips lift the tail, the screws pull it down again");
   { fresh(); P.ground = true; K.startAuto(NOW); uint32_t t0 = NOW; double up = 0; while (K.seq != D_AFTER && NOW < 20000) { run(5); up = std::max(up, P.tailDeg()); }
     uint32_t tp = NOW - t0; double at = P.deploy; run(30000); uint32_t ta = when("anchored, holding"); dumpLog();
-    printf("     pods down after %u ms at %.0f of 1400, tail up to %.0f deg, anchored after %u ms, %.0f mm deep, drills on %d ms before the tips touched\n", tp, at, up, ta - t0, P.depth, P.spinAtTouch);
-    CHECK(at >= P.deployEnd && tp < 4500 && !logged("milling"), "tail lift (112 mA) is not a stall: the pods go on to their real stop");
+    printf("     pods down after %u ms at %.0f of 1550, tail up to %.0f deg, anchored after %u ms, %.0f mm deep, drills on %d ms before the tips touched\n", tp, at, up, ta - t0, P.depth, P.spinAtTouch);
+    CHECK(at >= P.deployEnd && tp < 5200 && !logged("milling"), "tail lift (112 mA) is not a stall: the pods go on to their real stop");
     CHECK(K.seq == DONE && K.warn == 0 && P.tailDeg() < 5 && P.depth > 35 && ta - t0 < 12000, "the drills run on until the tail is down again, then stop: anchored, no warning");
     CHECK(P.spinAtTouch >= 300, "the drills turn at least 0.3 s before the tips touch the ground"); }
   for (double slow : {700.0, 1000.0, 2500.0, 4000.0}) {   // the swing time is a guess: fast and slow pods
@@ -791,7 +822,7 @@ int main() {
     char m[140]; snprintf(m, sizeof m, "pods swing in %.0f ms (measured): pods fully down, drills spinning first (%d ms), anchored without a warning", slow, P.spinAtTouch);
     CHECK(K.seq == DONE && K.warn == 0 && P.deploy >= P.deployEnd && P.spinAtTouch >= 250 && P.depth > 35, m); }
   { fresh(); P.ground = true; P.soilAt = 950; P.sink = 4; K.startAuto(NOW); double at = -1; while (K.seq != DONE && NOW < 60000) { run(5); if (K.seq == D_AFTER && at < 0) at = P.deploy; }
-    printf("     soil stall from 950 of 1400 with the tail up: pods ended at %.0f\n", at);
+    printf("     soil stall from 950 of 1550 with the tail up: pods ended at %.0f\n", at);
     CHECK(at >= P.deployEnd && logged("milling") && K.seq == DONE, "a soil stall at 68 % of the real swing (100 % by the clock) is milled, not taken for the end stop"); }
   { fresh(); P.ground = true; P.biteAt = 15000; K.startAuto(NOW); run(60000);
     CHECK(K.seq == DONE && K.warn == 0 && P.tailDeg() < 5, "drills that bite only after 15 s (the rover's line pull arrives): still drilled in, no warning"); }
@@ -812,9 +843,57 @@ int main() {
   { fresh(); P.ground = true; K.startAuto(NOW); run(30000); K.startRelease(NOW); run(40000);
     CHECK(K.seq == RELEASED && K.fault == F_NONE && P.deploy == 0 && P.depth <= 0, "release after it: screws out, pods up, released"); }
 
+  // ===================================================================================================== v4.6
+  section("v4.6 (dart v37): the pods slipped on their motor at a hard landing (0, 8 or 16 deg, one side or both)");
+  {
+    struct G { double l, r; }; struct Po { double t; int s; }; struct So { bool g; double soil; uint32_t bite; };
+    const G gs[] = {{0, 0}, {8, 8}, {16, 16}, {16, 0}, {0, 16}, {8, 16}};
+    const Po po[] = {{0, 1}, {40, 1}, {40, -1}, {175, 1}};                                          // belly, either flank, back
+    const So so[] = {{false, -1, 0}, {true, -1, 0}, {true, -1, 12000}, {true, 24, 0}, {true, 32, 0}, {true, 40, 0}};   // air, soft, late bite, pods held by soil from 24 / 32 / 40 deg
+    auto deg = [](double p) { return p * 49.75 / P.deployEnd; };
+    // handFold: the operator folds them with ! first. Then the anchor and the release, twice without a power cycle
+    for (int handFold = 0; handFold < 2; handFold++) for (auto& g : gs) {
+      int n = 0, bad = 0; double low1 = 99, low2 = 99, tail = 0;
+      for (auto& p : po) for (auto& so1 : so) {
+        fresh(); P.ground = so1.g; P.biteAt = so1.bite; if (so1.soil > 0) P.soilAt = so1.soil / 49.75 * P.deployEnd;
+        if (p.t) P.pose(p.t, p.s);
+        P.slap(g.l, g.r); run(1500);
+        if (handFold) { for (int i = 0; i < 100 && !logged("stalled: deploy"); i++) { K.key('!', 1500, NOW); run(50); } run(1000); }
+        for (int shot = 1; shot <= 2; shot++) {
+          if (shot == 2) { P.depth = 0; if (p.t) P.pose(p.t, p.s); if (so1.bite) P.biteAt = NOW + so1.bite; run(2500); }
+          n++;
+          uint32_t t = NOW; bool ok = !K.startAuto(NOW); while (K.seqRunning() && NOW - t < 60000) run(5);
+          ok = ok && K.seq == DONE && K.fault == F_NONE; double end = deg(P.highest()); tail = fmax(tail, P.tailDeg());
+          if (shot == 1) low1 = fmin(low1, end); else low2 = fmin(low2, end);
+          run(2000); t = NOW; ok = ok && !K.startRelease(NOW); while (K.seqRunning() && NOW - t < 60000) run(5);
+          ok = ok && K.seq == RELEASED && K.fault == F_NONE && deg(P.highest()) < 0.6 && deg(P.lowest()) < fabs(g.l - g.r) + 0.6;   // folded; only a one-sided slip leaves that pod hanging
+          if (!ok) { bad++; break; }
+        }
+      }
+      char m[200]; snprintf(m, sizeof m, "slip %.0f / %.0f deg%s: %d anchors and releases in 4 poses and 6 soils, pods down to at least %.0f deg (second shot %.0f), tail %.1f", g.l, g.r, handFold ? ", folded by hand first" : "", n, low1, low2, tail);
+      // folding first costs up to the slip itself in soil that holds the pods (48 of 49.75 deg asks 85 % by the count): why /auto does not do it
+      bool both = fmin(g.l, g.r) > 0; double need = handFold && both ? 33 : 43;
+      CHECK(!bad && low1 >= need && low2 >= (both ? 33 : 43) && tail < 5, m);
+    }
+  }
+  // in soil that does not hold the pods to the end, the release measures the slip and the next anchor counts from there
+  { fresh(); P.ground = true; P.slap(16, 16); run(1500); K.startAuto(NOW); run(30000); K.startRelease(NOW); run(20000);
+    CHECK(K.seq == RELEASED && P.deploy < -400 && K.podsPlay > 380 && K.podsPlay < 540 && K.deployPos == -K.podsPlay, "release after a 16 deg slip: the motor stops 16 deg behind its old zero and the count says so");
+    P.depth = 0; P.soilAt = 24 / 49.75 * P.deployEnd; run(1000); K.startAuto(NOW); run(40000);
+    CHECK(K.seq == DONE && P.highest() * 49.75 / P.deployEnd > 43, "...so soil that holds the pods at 24 deg in the next shot is not taken for the down stop"); }
+  { fresh(); P.slap(16, 16); run(500); K.key('!', 5000, NOW); run(3000);
+    CHECK(logged("stalled: deploy") && P.lowest() <= 0 && P.deploy < -400, "both slipped, ! held: the pods come fully up"); }
+  { fresh(); P.slap(16, 0); run(500); K.key('!', 5000, NOW); run(3000);
+    CHECK(logged("stalled: deploy") && P.pod(0) > 400 && P.pod(1) <= 0, "one slipped, ! held: the good pod stops the motor, the other one stays hanging 16 deg (new couplers)"); }
+  { fresh(); P.pose(40, 1); P.slap(16, 16); P.rollStuck = true; run(500); K.startAuto(NOW); run(3500); while (K.seq == RT_PODS || K.seq == RT_PODS_BACK || K.seq == RT_SETTLE) run(5);
+    CHECK(K.fault == F_NONE && P.deploy < -400 && K.podsPlay > 300, "a pod roll that failed: folding measures the slip too"); }
+  // the tilt at the start is a slope only while the pods are folded
+  for (double tl : {30.0, 90.0}) { fresh(); P.ground = true; P.biteAt = 12000; P.pose(tl, 1); P.rollSpan = 800; run(1500); K.startAuto(NOW); run(40000);
+    char m[160]; snprintf(m, sizeof m, "after a pod roll from %.0f deg the pods hold the tail up: not read as a slope, the drills go on until it is down (%.0f mm in)", tl, P.depth); CHECK(K.seq == DONE && P.depth >= 41, m); }
+
   // ===================================================================================================== v4.3 (dart v34)
   section("v4.3 (dart v34): righting first, then pods + drills; no foot, no kick");
-  CHECK(std::string(FW_VERSION) == "kedge-dart-v4.5", "fw version kedge-dart-v4.5");
+  CHECK(std::string(FW_VERSION) == "kedge-dart-v4.6", "fw version kedge-dart-v4.6");
   { Tuning t; CHECK(t.rightedMaxDeg == 15 && t.rightTries == 6 && t.legOverDeg == 60 && t.legOverMs == 600 && t.rollLevelDeg == 10 && t.rightInvDeg == 110,
           "righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg"); }
   // runs an /auto to its end and records what moved when

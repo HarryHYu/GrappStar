@@ -204,7 +204,8 @@ std::string cmd(const std::string& line) {
       const char* what = nullptr;
       if (!strcmp(c, "cal") && in.str("what", &what) && !strcmp(what, "seated")) tags.insert("seated_by_hand");
       if (!strcmp(c, "cal") && in.str("what", &what) && !strcmp(what, "rest")) tags.insert("rest_by_hand");
-      if (!strcmp(c, "set") && in.str("key", &key) && (!strcmp(key, "require_seated") || !strcmp(key, "require_taut"))) tags.insert("interlock_changed");
+      // (require_seated is no excuse: with springs on, and here there are always three, no shot goes without a dart)
+      if (!strcmp(c, "set") && in.str("key", &key) && !strcmp(key, "require_taut")) tags.insert("interlock_changed");
     }
   }
   lastReply = r;

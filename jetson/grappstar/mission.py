@@ -1,7 +1,7 @@
 """GrappStar mission: the whole shot from preflight back to a seated dart, with operator confirmations and fault
 handling.
 
-The base (base/spec/D51.md v3, firmware/base/PROTOCOL.md, fw base-3.0.1): one wiper motor, the direction picks the job;
+The base (base/spec/D51.md v3, firmware/base/PROTOCOL.md, fw base-3.0.2): one wiper motor, the direction picks the job;
 the rail is fixed at 34 deg. There is no aim, and a drawn spring can only be emptied by a shot.
   PREFLIGHT       base link, no fault, dart seated (or the launcher already READY), battery, dart reachable, videos,
                   a target
@@ -452,8 +452,8 @@ class Mission:
                 if is_fault:
                     msg += ". The base is in FAULT: check it, then Retry clears the fault."
                 if name in DRAWN_STEPS:
-                    msg += (" The launcher may be drawn: keep clear of the rail. Retry finishes the cock (or fires); a "
-                            "drawn spring can only be emptied by a shot.")
+                    msg += (" The launcher may be drawn: keep clear of the rail, nobody goes near unless the red safety "
+                            "bar is in. Retry finishes the cock (or fires); a drawn spring can only be emptied by a shot.")
                 if isinstance(e, BaseError) and e.err == "NOT_TAUT":
                     msg += (" The base never felt the line go tight: check the tether is tied to the dart and wound on "
                             "the drum, then Retry.")
@@ -535,8 +535,8 @@ class Mission:
     def fire_clear(self) -> None:
         """Empty a drawn launcher: finish the cock and fire into a clear area, tether on."""
         self.ask(f"The launcher is DRAWN and can only be emptied by a shot. Point the rover at a clear area at least "
-                 f"{self.clear_m()} m long, check the tether is tied to the dart, everyone behind the launcher. Fire it "
-                 "now?", ["Fire into a clear area", "Abort"], danger=True)
+                 f"{self.clear_m()} m long. Look from 2 m away that the tether is tied to the dart. Red bar out, everyone "
+                 "behind the launcher. Fire it now?", ["Fire into a clear area", "Abort"], danger=True)
         self.cock()
         try:
             st = self.base.status(timeout=1.0)
@@ -544,7 +544,7 @@ class Mission:
             st = {}
         if st.get("seated") is False:
             self.ask("The base lost the seated reading (a restart while drawn). Is the dart in the carriage and tied "
-                     "on? Look at it.", ["Dart is in and tied on", "Abort"], danger=True)
+                     "on? Look from 2 m away, or with the red safety bar in.", ["Dart is in and tied on", "Abort"], danger=True)
             self.go.cal_seated()
         self.shot.setdefault("range_m", self.expected_range())
         self.fire()
@@ -803,10 +803,11 @@ class Mission:
             # a restart while drawn (or the dart taken out at the cock) loses the seated reading: arm would refuse
             # NOT_SEATED. Only the operator can see the dart in the drawn carriage.
             self.ask("The base lost the seated reading (a restart while drawn). Is the dart in the carriage and tied "
-                     "on? Look at it.", ["Dart is in and tied on", "Abort"], danger=True)
+                     "on? Look from 2 m away, or with the red safety bar in.", ["Dart is in and tied on", "Abort"], danger=True)
             self.go.cal_seated()
-        self.ask(f"FIRE (fixed {self.cfg.rail_deg:.0f} deg rail, about {self.expected_range():.1f} m)? Area clear, "
-                 "tether on, line free, everyone behind the launcher?", ["Fire", "Abort"], danger=True)
+        self.ask(f"FIRE (fixed {self.cfg.rail_deg:.0f} deg rail, about {self.expected_range():.1f} m)? Look at the line from 2 m "
+                 "away, go near only with the red safety bar in. Now: RED BAR OUT, area clear, tether on, line free, "
+                 "everyone behind the launcher?", ["Fire", "Abort"], danger=True)
         self.ask("Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot comes "
                  "after about 10 seconds, sometimes up to half a minute. STOP works until then.",
                  ["FIRE NOW", "Abort"], danger=True)

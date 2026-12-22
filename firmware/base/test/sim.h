@@ -110,9 +110,9 @@ struct Sim {
   }
   double tension() const {         // dart side, N
     if (dartIn) return slack < 0 ? -slack * seatK : 0;
+    if (!looseEnd && anchorTautAt >= 0 && lineOut < anchorTautAt) return (anchorTautAt - lineOut) * anchorK;   // (loose line is part of the slack in front of the anchor)
     if (looseEnd || loose > 0) return 0;
     if (lineOut < 0) return -lineOut * seatK;                 // jammed against a drawn carriage
-    if (anchorTautAt >= 0 && lineOut < anchorTautAt) return (anchorTautAt - lineOut) * anchorK;
     if (anchorTautAt >= 0) return 0;
     if (snagAt >= 0 && lineOut < snagAt) return (snagAt - lineOut) * anchorK + dragN;
     return lineOut > 0 ? dragN : 0;

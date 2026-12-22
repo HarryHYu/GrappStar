@@ -1,5 +1,5 @@
 """Simulated base station that speaks contract C1 like the real firmware (firmware/base/grappstar_base/base_logic.h,
-fw "base-3.0.1", base/spec/D51.md v3): one wiper motor, FORWARD cocks and fires, BACKWARD winds line on the winch drum.
+fw "base-3.0.2", base/spec/D51.md v3): one wiper motor, FORWARD cocks and fires, BACKWARD winds line on the winch drum.
 
 Run it in-process (connected to BaseClient through a pipe) or on a pseudo terminal so the real client (or a terminal
 program) can open it like the USB port:
@@ -34,7 +34,7 @@ from typing import Any, Callable, Dict, Optional
 
 from .base import MAX_LINE, PipeEnd, pipe_pair
 
-FW = "base-3.0.1"
+FW = "base-3.0.2"
 
 
 _PARAMS_GEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "firmware", "base",
@@ -289,7 +289,7 @@ class MockBase:
         return self.world.dart == "seated" and self.home_closed()
 
     def seated_ok(self) -> bool:
-        return self.seat_contact() or (self.phase in ("COCKING", "COCKED") and self.seated_at_cock)
+        return self.seated_at_cock if self.phase in ("COCKING", "COCKED", "FIRING") else self.seat_contact()
 
     def ready(self) -> bool:
         return self.phase == "COCKED" and self.taken_up
@@ -895,8 +895,9 @@ class MockBase:
         if self.phase == "REST":
             if not self.home_closed():
                 return "SWITCH_DISAGREE"
-            if self.require_seated and not self.seat_contact():
-                return "NOT_SEATED"
+            e = None if self.seat_contact() else self._no_dart()
+            if e:
+                return e
             self.seated_at_cock = self.seat_contact()
             self.slack_cock = 0.0
             self._begin_cock(1)
@@ -935,9 +936,13 @@ class MockBase:
             return "NOT_READY"
         if self.require_taut and not self.taut:
             return "NOT_TAUT"
-        if self.require_seated and not self.seated_at_cock:
-            return "NOT_SEATED"
-        return None
+        return None if self.seated_at_cock else self._no_dart()
+
+    def _no_dart(self) -> Optional[str]:
+        """No dart seen: only rubber bands (springs 0) may be let go empty, and only with require_seated off."""
+        if not self.require_seated and self.settings["springs"] < 1:
+            return None
+        return "NOT_SEATED" if self.require_seated else "SPRINGS_NEED_DART"
 
     def _c_arm(self, m: dict, x: dict) -> Optional[str]:
         e = self._fire_check()

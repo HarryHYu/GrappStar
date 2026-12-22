@@ -3,7 +3,7 @@
 Diagram: `system_electrical.svg` / `system_electrical.png` (source `system_electrical.dot`). The ESP32 pin
 table is owned by `firmware/base/WIRING.md` and `firmware/base/grappstar_base/pins.h`; this page shows how the
 whole rover is powered and connected. If this page and WIRING.md ever disagree on a pin, WIRING.md wins. The base has
-one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.1`).
+one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.2`).
 
 ## 1. What is on the rover
 

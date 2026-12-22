@@ -1,4 +1,4 @@
-"""Cross-check for the base (base-3.0.1): the mock follows the real firmware logic (refusal probes against basesim), the
+"""Cross-check for the base (base-3.0.2): the mock follows the real firmware logic (refusal probes against basesim), the
 seated latch, and the mission helpers that read the contacts and limits."""
 import os
 import threading
@@ -41,10 +41,10 @@ def pair():
     mb.stop()
 
 
-# ------------------------------------------------------------------ the mock follows base-3.0.1
+# ------------------------------------------------------------------ the mock follows base-3.0.2
 def test_mock_version_params_and_d51_settings(pair):
     mb, c = pair
-    assert FW == "base-3.0.1" and c.get("fw")["val"] == FW
+    assert FW == "base-3.0.2" and c.get("fw")["val"] == FW
     assert c.get("params")["val"] == PARAMS_VERSION and "D51" in PARAMS_VERSION
     # the mock's spec numbers come from params_gen.h (the firmware build), which the generator writes from params.py
     from grappstar.campose import load_params
@@ -76,6 +76,9 @@ def test_mock_seated_contact_at_home_and_the_cock_latch(pair):
     with mb.lock:
         mb.seated_at_cock = False                               # a restart while drawn loses the reading
     assert err_of(c.arm) == "NOT_SEATED"
+    c.set("require_seated", False)
+    assert err_of(c.arm) == "SPRINGS_NEED_DART"
+    c.set("require_seated", True)
     assert c.cal("seated")["ok"] and c.arm()                    # the operator confirms it by eye
 
 
@@ -123,6 +126,9 @@ def test_mock_refusals_match_basesim():
         dart("unload")
         time.sleep(0.4)
         res["no dart cock"] = ans(c, "cock")
+        c.cmd("set", key="require_seated", val=False, check=False)
+        res["no dart cock, require_seated off"] = ans(c, "cock")
+        c.cmd("set", key="require_seated", val=True, check=False)
         dart("load")
         time.sleep(0.4)
         res["READY ok"] = go(c, "cock", "READY", 100).get("ok")
@@ -170,7 +176,8 @@ def test_mock_refusals_match_basesim():
     assert all(isinstance(a, (int, float)) for a in caps_real)
     assert caps_mock == pytest.approx(caps_real, abs=0.15), (caps_mock, caps_real)
     assert r_mock == r_real
-    assert r_real["no dart cock"] == "NOT_SEATED" and r_real["COCKED jog +1"] == "WOULD_FIRE"
+    assert r_real["no dart cock"] == "NOT_SEATED" and r_real["no dart cock, require_seated off"] == "SPRINGS_NEED_DART"
+    assert r_real["COCKED jog +1"] == "WOULD_FIRE"
     assert r_real["seated retrieve events"] == ["SEATED"] and r_real["READY cock events"] == ["COCKED", "READY"]
 
 

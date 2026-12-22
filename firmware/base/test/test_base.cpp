@@ -175,7 +175,7 @@ static void testPersist() {
 static void testProtocolBasics() {
   T("protocol: one reply per command, errors, removed D50 commands");
   Rig R;
-  CHECK(R.cmd("{\"id\":17,\"cmd\":\"ping\"}").find("{\"id\":17,\"ok\":true,\"fw\":\"base-3.0.1\"") == 0, "ping reply: id, ok, fw base-3.0.1");
+  CHECK(R.cmd("{\"id\":17,\"cmd\":\"ping\"}").find("{\"id\":17,\"ok\":true,\"fw\":\"base-3.0.2\"") == 0, "ping reply: id, ok, fw base-3.0.2");
   CHECK(R.cmd("garbage") == "{\"id\":null,\"ok\":false,\"err\":\"BAD_JSON\"}", "bad json");
   std::string longl = "{\"id\":1,\"cmd\":\"ping\",\"x\":\"" + std::string(260, 'a') + "\"}";
   CHECK(R.err(longl) == "TOO_LONG", "line over 256 bytes");
@@ -312,6 +312,13 @@ static void testStiff() {
   { Rig R; R.ok("{\"id\":1,\"cmd\":\"cock\"}"); R.untilSeg(4, 1); S.extraLoadNm = 2; R.waitRest(60000);   // something starts to rub in the middle of the cock
     CHECK(R.B.fault == gb::F_BAD_STATE && S.maxSlack < 0.040 && !S.shots, ("rubbing: a fault after a few steps " + R.lastEvt("FAULT")).c_str());
     S.extraLoadNm = 0; CHECK(R.ok("{\"id\":2,\"cmd\":\"clear\"}") && R.cockReady() && S.slack < 0.003 && R.fire() && S.slackAtShot < 0.003, "cause removed, clear, cock again: all of the line is wound in and it fires"); }
+  { int ready = 0, bad = 0; double most = 0;               // rubs right at the edge of what a zero may be, and the drum's dogs meet late: "tight" when the count says all is in
+    for (double k = 0.88; k < 1.12; k += 0.02) for (double nm = 1.7; nm < 2.45; nm += 0.1) {
+      Rig R; S.dogMax = 18.7; S.noiseA = 0.03; S.inertiaMs = 20; S.stallA *= k; S.extraLoadNm = nm;
+      if (!R.cockReady()) continue;
+      ready++; most = fmax(most, S.slack); if (S.slack > 0.008) bad++; }
+    printf("    1.7 to 2.4 N m of friction, a weaker or stronger motor: %d of 96 READY, %d with loose line (most %.0f mm)\n", ready, bad, most * 1000);
+    CHECK(!bad && ready > 10, "friction the base cannot tell from a tight line: a fault, or all of the line in; never READY with loose line"); }
 }
 
 // the index cam may sit in any place on the shaft: in some every step passes only one edge, and the speed of the shaft
@@ -392,8 +399,26 @@ static void testCockRefusals() {
   { Rig R; S.vbatOverride = 0.3; R.run(50); CHECK(R.err("{\"id\":1,\"cmd\":\"cock\"}") == "NO_POWER", "battery unplugged"); }
   { Rig R; R.B.state = gb::S_FAULT; CHECK(R.err("{\"id\":1,\"cmd\":\"cock\"}") == "FAULTED", "faulted"); }
   { Rig R; R.ok("{\"id\":1,\"cmd\":\"cock\"}"); R.run(100); CHECK(R.err("{\"id\":2,\"cmd\":\"cock\"}") == "BUSY", "busy"); }
-  { Rig R; R.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"require_seated\",\"val\":false}"); S.dartIn = false; R.run(50);
-    CHECK(R.ok("{\"id\":2,\"cmd\":\"cock\"}"), "bench: require_seated false lets it cock without the dart"); }
+  { Rig R; const std::string off = "{\"id\":1,\"cmd\":\"set\",\"key\":\"require_seated\",\"val\":false}", cock = "{\"id\":2,\"cmd\":\"cock\"}";
+    auto springs = [&](int n) { return R.ok("{\"id\":3,\"cmd\":\"set\",\"key\":\"springs\",\"val\":" + std::to_string(n) + "}"); };
+    S.dartIn = false; S.looseEnd = true; R.ok(off); R.run(50);
+    for (int n = P_PHYS_SPRINGS; n >= 1; n--) CHECK(springs(n) && R.err(cock) == "SPRINGS_NEED_DART" && R.B.phase == gb::PH_REST, "springs on, no dart: require_seated false does not let it cock");
+    CHECK(R.ok("{\"id\":4,\"cmd\":\"jog\",\"dir\":1,\"ms\":300}"), "the jog that frees the drum still works"); R.run(1000);
+    R.ok("{\"id\":5,\"cmd\":\"set\",\"key\":\"require_seated\",\"val\":true}");
+    CHECK(springs(0) && R.err(cock) == "NOT_SEATED", "rubber bands, require_seated on: NOT_SEATED");
+    R.ok(off); S.setSprings(0.15); CHECK(R.cockReady() && R.fire(), "rubber bands, require_seated off: cocks and shoots without the dart");
+    CHECK(springs(1) && R.err(cock) == "SPRINGS_NEED_DART", "the first spring goes on and require_seated was forgotten: refused");
+    S.dartIn = true; S.looseEnd = false; S.lineOut = S.loose = S.slack = 0; R.run(50); CHECK(R.ok(cock), "with the dart in it cocks"); }
+  { Rig R; CHECK(R.cockReady(), "drawn with a dart, then a restart"); Rig N(false);     // the restart forgets the dart
+    auto need = [&](bool v) { return N.ok(std::string("{\"id\":1,\"cmd\":\"set\",\"key\":\"require_seated\",\"val\":") + (v ? "true}" : "false}")); };
+    CHECK(N.B.phase == gb::PH_COCKED && N.cockReady() && N.err("{\"id\":2,\"cmd\":\"arm\"}") == "NOT_SEATED", "arm: NOT_SEATED");
+    CHECK(need(false) && N.err("{\"id\":3,\"cmd\":\"arm\"}") == "SPRINGS_NEED_DART", "require_seated false does not help with springs on");
+    CHECK(N.ok("{\"id\":4,\"cmd\":\"cal\",\"what\":\"seated\"}") && N.fire(), "somebody looked (cal seated): it can be emptied"); }
+  for (int dart : {0, 1}) { Rig R; S.swStuckClosed = 1 << gb::SW_SEATED; S.dartIn = dart; S.looseEnd = !dart; R.run(50);    // the left lever never lets go
+    CHECK(R.cockReady() && R.lastEvt("COCKED").find("\"seated\":false") != std::string::npos && R.cmd("{\"id\":2,\"cmd\":\"status\"}").find("\"seated\":false") != std::string::npos,
+          "a stuck left lever still closed with the launcher drawn: it proves nothing");
+    CHECK(R.err("{\"id\":3,\"cmd\":\"arm\"}") == "NOT_SEATED", "no shot on the word of a stuck contact");
+    if (dart) CHECK(R.ok("{\"id\":4,\"cmd\":\"cal\",\"what\":\"seated\"}") && R.fire(), "somebody looked: it goes"); }
   { Rig R; S.swStuckOpen = 1; R.run(60); CHECK(R.err("{\"id\":1,\"cmd\":\"cock\"}") == "SWITCH_DISAGREE", "at rest with SW_HOME open"); }
   { Rig R; S.isIdleV = 0.4; R.run(700); CHECK(R.err("{\"id\":1,\"cmd\":\"cock\"}") == "CURRENT_SENSOR" && R.err("{\"id\":2,\"cmd\":\"reel\"}") == "CURRENT_SENSOR",
       "a stopped motor that seems to draw 5 A (current wire off): nothing starts");
@@ -447,7 +472,7 @@ static void testFireRefusals() {
   CHECK(Q.err("{\"id\":3,\"cmd\":\"arm\"}") == "NOT_READY", "NOT_READY");
   double ph = S.cockPh; CHECK(Q.cockReady() && fabs(S.cockPh - ph) < 0.5, "cock again runs only the take-up");
   CHECK(S.slack < 0.001 && S.slack > -0.01, "the resumed take-up wound the rest of the loose line");
-  { Rig N; S.dartIn = false; S.lineOut = 0.0; S.looseEnd = true; N.run(50); N.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"require_seated\",\"val\":false}");
+  { Rig N; S.dartIn = false; S.lineOut = 0.0; S.looseEnd = true; S.setSprings(0.15); N.run(50); N.ok("{\"id\":0,\"cmd\":\"set\",\"key\":\"springs\",\"val\":0}"); N.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"require_seated\",\"val\":false}");
     CHECK(N.cockReady(), "no dart on the line: READY by length");
     CHECK(N.lastEvt("READY").find("\"taut\":false") != std::string::npos, N.lastEvt("READY").c_str());
     CHECK(N.cmd("{\"id\":2,\"cmd\":\"arm\"}").find("token") != std::string::npos, "require_taut is off by default (the take-up stops by length)");

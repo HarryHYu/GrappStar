@@ -1,6 +1,6 @@
 # Base station calibration
 
-Firmware `base-3.0.1`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
+Firmware `base-3.0.2`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
 motor, the rest in the assembled base. In this order, because each one uses the ones before.
 
 - Commands go into the Arduino Serial Monitor (line ending "Newline"), or on the Jetson into `python3 -m grappstar base console`
@@ -77,7 +77,7 @@ goes tight with a jerk, and the numbers come out wrong.
 6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 17.0 x 0.89 = 15.1. `stop`, then
    `{"id":8,"cmd":"set","key":"k_n_per_a","val":15.1}`.
 7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
-8. `stop`, free the drum, untie the scale.
+8. `stop`, free the drum, untie the scale, `set require_seated true`.
 
 `tension_offset_n` stays as it is.
 

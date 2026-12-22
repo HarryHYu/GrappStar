@@ -39,15 +39,21 @@ Read this before any hands-on step.
 - **A drawn launcher cannot be let down again.** A one-way bearing stops the big gear turning back, so it is emptied only by
   firing it, tether tied on, area clear. Count it as loaded from the moment `cock` is sent, and as able to go off by itself while
   it is being drawn: a wrong setting or a worn part could let go early. So clear the area before `cock`, not before `fire`. If the firmware cannot fire (a fault you cannot clear), unload by hand:
-  battery out (the gears hold the springs where they are), red safety bar in, safety glasses on, and shoot it with the hand crank as
+  battery out (the gears hold the springs where they are), red safety bar in if it goes in, safety glasses on, and shoot it with the hand crank as
   the last page of the sheet of base stage 5 says. Never take a spring off a drawn launcher.
 - **Before you walk up to the base or the dart** (to measure a range, fetch the dart, or touch anything): `stop`;
   lead #2 out; telemetry shows `phase` `REST` and `H` (SW_HOME) closed in `sw`; the line is slack (no tension); the
   dart reads IDLE on the operator page, or its loop plug is out.
+  A look at the line of a drawn launcher: from 2 m away, at the side and behind the front end, or with the zoom of a phone.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
   There is no guard over the springs: nobody within 2 m beside the launcher while it is drawn, look at the loops of all springs every
   session, draw only as part of a shot. The springs are pulled a little over their rated load at full draw (40 N against 38 N): a spring that stays
-  longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled.**
+  longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled**, from
+  the left through the two windows at the rear of the rail. It goes in only when the front edge of the sled's cross piece stands between the two
+  lines with the word BAR; the base often stops a few mm before that, with one spring about 3 cm before. It does not go in: nobody goes near. Out
+  again before `fire`. Nobody in front, also not with the bar in: it stops the sled, not the dart.
+- **Never shoot an empty launcher with springs on.** Without a dart the rubber bumpers at the front would have to take 530 to 870 N; they are made for
+  559 N. The base refuses it, but look yourself: dart or dummy in, tied to the line.
 - **Line under tension:** the motor's gearbox holds the line, also with the power off. During any pull (hand test or tow) stand beside or behind the rover, never in line
   with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart.
   Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow.

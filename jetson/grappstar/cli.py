@@ -229,7 +229,7 @@ def cmd_base(a) -> int:
             # bench test: one connection, confirm, arm, fire at once with the token, print FIRED and RESET
             t = c.wait_tel(lambda t: True, 3.0)
             print(f"state {t.get('state')}  phase {t.get('phase')}  (fire needs READY: run  base cock  first)")
-            if input("Area clear, line free, nobody in front of the rail? Type FIRE to confirm: ").strip() != "FIRE":
+            if input("Red bar out, area clear, line free, nobody in front of the rail? Type FIRE to confirm: ").strip() != "FIRE":
                 print("not fired")
                 return 1
             m = c.event_mark()

@@ -16,7 +16,7 @@
 | Decision D51, D53 ... | Numbered design decisions in `base/spec/DECISIONS.md`; the higher number wins |
 | Drum | Winds the rope, behind the rail; free (only lightly braked) when the collar is out |
 | estop | Emergency stop command: motor off |
-| Fuse filament | Two bits of plain 1.75 mm PLA filament through the small gear on the motor: they break before a gear or shaft does |
+| Fuse filament | Two bits of plain 1.75 mm PLA filament, 40 mm long, through the small gear on the motor: they break before a gear or shaft does |
 | Fuse | Thin link that melts and cuts the power if the current is far too high |
 | Heat-set insert | Brass M3 thread pressed into a printed hole with a hot soldering iron |
 | Hole compensation | Bambu Studio setting that makes printed holes slightly bigger or smaller |

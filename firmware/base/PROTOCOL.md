@@ -1,6 +1,6 @@
 # GrappStar base station protocol (contract C1)
 
-Firmware `base-3.0.1` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
+Firmware `base-3.0.2` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
 motor drive D53, launcher D54). This file is the contract the Jetson program is written against. Section 10 lists what
 changed from `base-2.0.0`.
 
@@ -93,7 +93,8 @@ once, nothing moves. **Treat the launcher as loaded from the moment `cock` is se
 
 | err | when |
 |---|---|
-| `NOT_SEATED` | at rest and no dart in the launcher (no shot without a dart). Bench tests: `set require_seated false` |
+| `NOT_SEATED` | at rest and no dart in the launcher (no shot without a dart). Only with rubber bands, `springs` 0: `set require_seated false` |
+| `SPRINGS_NEED_DART` | the same with `require_seated` off, but `springs` is 1 or more: an empty shot would break the bumpers |
 | `NO_SENSOR` | `SW_HOME` or `SW_SEATED` is not fitted |
 | `SWITCH_DISAGREE` | the count and `SW_HOME` do not agree: look at the carriage (`cal rest` if it really is at the front) |
 
@@ -105,7 +106,8 @@ once, nothing moves. **Treat the launcher as loaded from the moment `cock` is se
 | `SWITCH_DISAGREE` | `SW_HOME` is closed although the count says drawn |
 | `NOT_READY` | drawn, but the line is not wound in (stopped or faulted): send `cock` again |
 | `NOT_TAUT` | only with `require_taut true`: the last take-up never felt the line |
-| `NOT_SEATED` | the dart was not seen when the cock started (or that was forgotten by a restart): look, then `cal seated` |
+| `NOT_SEATED` | the dart was not seen when the cock started, or that was forgotten by a restart, or `SW_SEATED` is still closed at the end of the draw (a stuck lever): look at the dart (from 2 m away, or close up with the red safety bar in), then `cal seated` |
+| `SPRINGS_NEED_DART` | the same with `require_seated` off, but `springs` is 1 or more: look, then `cal seated` |
 | `NOT_ARMED`, `TOKEN_EXPIRED`, `BAD_TOKEN` | only `fire`: no token, older than 3 s, or wrong |
 
 `fire` does not shoot at once: it draws the last 14 degrees to full draw, winds the line tight there, and then runs forward
@@ -284,7 +286,7 @@ with `BUSY` while the motor runs or a tow holds. An unknown key gives `BAD_KEY`,
 
 | key | default | range | meaning |
 |---|---|---|---|
-| `springs` | 3 | 0, 1, 2, 3 | how many launch springs are fitted (0 = rubber bands). Only at rest (`NOT_AT_REST`). Set it before the first cock and after every change |
+| `springs` | 3 | 0, 1, 2, 3 | how many launch springs are fitted (0 = rubber bands). With 1 or more no shot goes without a dart. Only at rest (`NOT_AT_REST`). Set it before the first cock and after every change |
 | `k_n_per_a` | 17.0 (params) | 0.1 to 200 | newtons per amp at the full drum. Setting it or the offset marks the pull as calibrated (`tension_cal`) |
 | `tension_offset_n` | -1.5 (params) | -50 to 50 | offset of that law |
 | `free_a` | 1.5 (params) | 0 to 10 | current of the motor running free, in the assembled base. Counts at once, no restart |
@@ -297,7 +299,7 @@ with `BUSY` while the motor runs or a tow holds. An unknown key gives `BAD_KEY`,
 | `cock_stop_deg` | 411 | 300 to 419.8 | where the draw stops |
 | `takeup_n` | 5.0 (params) | 0.5 to 15 | "the line is tight" in the take-ups |
 | `host_timeout_s` | 0 | 0 to 600 | host watchdog (0 = off; not kept) |
-| `require_seated` | true | | `cock` needs the dart (not kept) |
+| `require_seated` | true | | `cock`, `arm` and a forward `jog` need the dart (not kept). `false` lets `cock` and `arm` go without one only with `springs` 0 |
 | `require_taut` | false | | `arm` needs a take-up that felt the line (not kept) |
 | `vbat_wired` | true | | the battery divider is fitted (not kept) |
 
@@ -346,6 +348,11 @@ In the last case the only way out is a shot: `cock` (winds the line in), look at
 area with the line tied on, `arm`, `fire`. It may take up to two minutes until the shot.
 
 ## 10. Changes
+
+`base-3.0.2`: with `springs` 1 or more a shot always needs a dart, also with `require_seated` off (new refusal `SPRINGS_NEED_DART`). A `SW_SEATED`
+that is still closed at the end of the draw is stuck and no longer counts as a dart. `seated` in `status` is the reading of the draw while drawn.
+A mechanism that rubs so hard that the base cannot tell it from a tight line now always ends in the fault "line stays loose", never in `READY`
+with loose line.
 
 `base-3.0.1`: works in a stiffer mechanism. The friction of the assembled base is learned in every run and by `cal free`, which now counts at
 once; loose line is never carried on to the shot (new fault "line stays loose"); the real width of the cam's bumps is learned while line is wound

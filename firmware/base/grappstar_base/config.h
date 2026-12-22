@@ -178,7 +178,7 @@ struct Cfg {
   uint32_t jogMaxMs = 1500;
   float hostTimeoutS = 0;                      // 0 = off. Else: no line from the Jetson for this long while the motor runs = stop
   uint32_t telSlowMs = 100, telFastMs = 50;    // 10 Hz idle, 20 Hz while the motor runs
-  bool requireSeated = true;                   // cock and fire need the dart seated (no dry fire)
+  bool requireSeated = true;                   // cock and fire need the dart seated (false counts only with springs 0: rubber bands)
   bool requireTaut = false;                    // true: arm and fire also need the take-up to have felt takeup_n (bench option)
 };
 

@@ -30,7 +30,7 @@ def test_happy_path(rig, tmp_path):
     assert m.shot["check"]["held"]
     # two FIRE confirmations, both danger
     fire = [a for a in rig.answers if "FIRE" in a[0]]
-    assert len(fire) == 2
+    assert len(fire) == 2 and "RED BAR OUT" in fire[0][0]
     # the fixed rail: the shot pitch is the rail angle, the range the measured one of the harness
     assert m.shot["pitch_deg"] == 34 and m.shot["expected_range_m"] == 3.8
     assert "dart" in m.shot["landing_sources"]

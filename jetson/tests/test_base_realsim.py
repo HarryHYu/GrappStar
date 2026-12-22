@@ -1,4 +1,4 @@
-"""BaseClient against the REAL base firmware (firmware/base base_logic.h, fw base-3.0.1, + its physics model
+"""BaseClient against the REAL base firmware (firmware/base base_logic.h, fw base-3.0.2, + its physics model
 test/sim.h) via basesim, following the one sequence: cock (small steps, COCKED, READY), arm, fire (FIRED, RESET), the
 gentle wind-in, tow (LIMIT holding), stop, the dart lets go, retrieve (SEATED).
 

@@ -14,7 +14,7 @@ All public methods are thread safe.
   b = BaseClient("/dev/grappstar-base"); b.start()
   b.cock(); b.wait_event("READY", timeout=130)
 
-The contract is firmware/base/PROTOCOL.md (fw "base-3.0.1", base/spec/D51.md v3: one wiper motor, FORWARD cocks and
+The contract is firmware/base/PROTOCOL.md (fw "base-3.0.2", base/spec/D51.md v3: one wiper motor, FORWARD cocks and
 fires, BACKWARD winds the line on the winch drum; fixed rail). A shot is: cock (about a minute of small steps, each
 followed by a take-up of the loose line; then COCKED and READY), arm (token), fire (a few more small steps, FIRED at
 the release, then RESET). While the dart drills: creep (a gentle wind-in). After that: tow (LIMIT, holding), stop, the
@@ -50,7 +50,7 @@ FAULTS = ("STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT",
 # reply error codes (base_logic.h)
 ERRORS = ("TOO_LONG", "BAD_JSON", "NO_CMD", "UNKNOWN_CMD", "BAD_ARG", "BAD_KEY", "BAD_ID", "REPLY_OVERFLOW", "FAULTED",
           "BUSY", "BOOTING", "NO_POWER", "CURRENT_SENSOR", "HOLDING", "SWITCH_DISAGREE", "NO_SENSOR", "NOT_SEATED",
-          "NOT_COCKED", "NOT_READY", "NOT_TAUT", "NOT_ARMED", "TOKEN_EXPIRED", "BAD_TOKEN", "NOT_AT_REST",
+          "SPRINGS_NEED_DART", "NOT_COCKED", "NOT_READY", "NOT_TAUT", "NOT_ARMED", "TOKEN_EXPIRED", "BAD_TOKEN", "NOT_AT_REST",
           "WOULD_FIRE", "DART_SEATED", "OUT_OF_RANGE", "NOT_RUNNING", "STILL_PRESENT")
 TOW_LIMIT_MAX_N = 50.0  # most a tow may pull at the dart (the firmware caps it lower with the dart close)
 # telemetry "sw": closed contacts only (absent = open), one-letter keys (PROTOCOL.md section 3)

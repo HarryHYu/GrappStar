@@ -1,4 +1,4 @@
-"""BaseClient against MockBase. The mock follows the real firmware (base_logic.h, fw base-3.0.1, base/spec/D51.md v3):
+"""BaseClient against MockBase. The mock follows the real firmware (base_logic.h, fw base-3.0.2, base/spec/D51.md v3):
 one wiper motor, FORWARD cocks and fires in small steps, BACKWARD winds line on the winch drum.
 
 The last test runs the same scripted shot (cock, fire, tow, release, retrieve) against basesim (the real firmware logic,
@@ -85,7 +85,7 @@ def shoot(mb, c):
 def test_ping_status_and_telemetry(pair):
     mb, c = pair
     r = c.ping()
-    assert r["ok"] and r["fw"] == FW == "base-3.0.1" and isinstance(r["t"], int)
+    assert r["ok"] and r["fw"] == FW == "base-3.0.2" and isinstance(r["t"], int)
     assert any(e["evt"] == "HELLO" and e["fw"] == FW for e in c.events())
     boot = next(e for e in c.events() if e["evt"] == "BOOT")
     assert boot["fw"] == FW and boot["phase"] == "REST" and boot["home"] is True and boot["seated"] is True
@@ -210,13 +210,16 @@ def test_shot_cock_fire_tow_release_retrieve(pair):
 
 
 def test_cock_without_a_line_and_require_taut(pair):
-    """Nothing on the line (bench, require_seated off): the take-ups end by length, and require_taut then refuses."""
+    """Nothing on the line (rubber bands, require_seated off): the take-ups end by length, and require_taut then refuses.
+    With springs on a dart is needed, whatever require_seated says."""
     mb, c = pair
     assert c.get("require_taut")["val"] is False
     with mb.lock:
         mb.world.dart = "free"                          # nothing in the carriage: the tension never rises
     assert err_of(c.cock) == "NOT_SEATED"
     c.set("require_seated", False)
+    assert c.get("springs")["val"] == 3 and err_of(c.cock) == "SPRINGS_NEED_DART"
+    c.set("springs", 0)
     assert cock_ready(c)["taut"] is False
     assert isinstance(c.arm(), int)                     # READY is enough by default
     c.stop()

@@ -1,6 +1,6 @@
 # Base station bench test
 
-Firmware `base-3.0.1`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
+Firmware `base-3.0.2`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
 checks). This page is in two parts: **Part 1** the electronics with the bare motor, before the launcher is built; **Part 2** the
 assembled base, from rubber bands to three springs. The geometry and the safety distances for Part 2 are in
 `docs/build/TEST_PLAN.md`.
@@ -40,9 +40,21 @@ After every fault: `clear`. Write down: the `amps` of step 5, which way `dir` -1
 
 ## Part 2: the assembled base
 
-Do them in this order. Before every `cock`: line tied to the dart (or no dart at all, in B and the first draws of C), safety glasses on, the
-area in front clear, nobody within 2 m beside the launcher. **From the moment you send `cock` the launcher counts as loaded, and only a
-shot empties it.**
+Do them in this order. Before every `cock`: safety glasses on, the area in front clear, nobody within 2 m beside the launcher, and the dart
+or the dummy lies in the launcher, tied to the line. Only with the rubber bands of part B the launcher stays empty. **From the moment you
+send `cock` the launcher counts as loaded, and only a shot empties it.**
+
+**The red safety bar**, for every draw with springs:
+
+- It goes from the left through the two windows at the rear of the rail, in front of the drawn yoke (the cross piece that the gear pulls back).
+- **It goes in only when the front edge of the yoke stands between the two lines on the left edge of the rail, with the word BAR between them.**
+  That is 220 to 241 mm back. The base stops a draw a little early on purpose, so that it never lets go by itself. So with two or three springs
+  the bar will often just not go in, and with one spring hardly ever. Do not force it, do not turn the crank for it.
+- **It does not go in: nobody goes near.** Look from the side, 2 m away and behind the front end, or with the zoom of a phone.
+- **Bar in before anyone goes near a drawn launcher**, also just to look at the line. Whoever puts it in stands on the left, behind the front
+  end, and touches nothing else.
+- **Bar out before `fire`**, then everybody behind the launcher.
+- **Nobody in front, also not with the bar in:** it stops the carriage, not the dart.
 
 ### A. No springs, no line
 
@@ -62,8 +74,8 @@ feels like a tight line, and the first draw may stop with "line stays loose" or 
 Two strong rubber bands from the anchors to the carriage, just enough to pull it to the front by themselves.
 
 1. `{"id":1,"cmd":"set","key":"springs","val":0}`. The base then counts the angle and does not wait to feel a spring. (The setting
-   stays in the board. Forget it and the draw stops with "no spring felt": harmless, `set` it, `clear`, `cock` again.)
-2. `{"id":2,"cmd":"set","key":"require_seated","val":false}` (it goes back to true at every restart).
+   stays in the board. Forget it and step 3 is refused: `SPRINGS_NEED_DART`.)
+2. `{"id":2,"cmd":"set","key":"require_seated","val":false}`: the launcher may be empty. Only rubber bands allow that. (It goes back to true at every restart.)
 3. `{"id":3,"cmd":"cock"}`. About 24 small steps forward and back, about 80 seconds without a line; `step` counts. At the end `COCKED` and `READY`
    (`"taut":false`, there is no line).
 4. `{"id":4,"cmd":"arm"}` gives a `token`. Within 3 seconds: `{"id":5,"cmd":"fire","token":123456}` with your number (type it all but
@@ -74,24 +86,37 @@ Two strong rubber bands from the anchors to the carriage, just enough to pull it
 7. Test the power cut: in the middle of a `cock` pull the 20 A fuse plug AND the USB cable. Nothing may move. USB in, fuse in: `BOOT` with
    `"phase":"COCKED"`, `"cock_known":false`. `cock` (it now only winds line), `cal seated`, `arm`, `fire`: it takes up to two minutes
    and empties the launcher.
+8. Part B is over: `{"id":6,"cmd":"set","key":"require_seated","val":true}`. From now on nothing flies without a dart.
 
 ### C. One spring, then two, then three
 
-For each: battery out, launcher empty, fit the spring, battery in, `set springs` 1, then 2, then 3, and `set require_seated false` while no
-dart is used.
+**Never shoot an empty launcher with springs on.** A dart takes the energy of the springs away with it. Without one, the rubber bumpers at the
+front have to stop the carriage alone: 530 to 750 N with two springs, 870 N with three, and they are made for 559 N. Something breaks. The base
+refuses it (`cock` and `arm` answer `NOT_SEATED`, or `SPRINGS_NEED_DART` when `require_seated` is off), but only if it knows about the
+springs and the left lever is not stuck. So look yourself, every time: the dart or the dummy lies in the launcher, tied to the line.
 
-| Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far (dart on the line) |
+For each: battery out, launcher empty, carriage at the front, fit the spring, battery in, and tell the base:
+`{"id":1,"cmd":"set","key":"springs","val":1}`, later 2, then 3. The dummy first, the real dart when the dummy flies well.
+
+For every shot:
+
+1. The left lever: `S` is off in `sw` while the launcher is empty. Dart or dummy in, tied to the line: `S` comes on. `S` always on: the lever is
+   stuck, bend it free before anything else.
+2. `cock`, wait for `READY`.
+3. Look at the line, from 2 m away, or close up only with the **red safety bar in**: from the drum to the dart it must lie straight, not in
+   loops. A loop at the shot can catch the dart.
+4. **Red safety bar out**, if it was in. Everybody behind the launcher, nobody in front.
+5. `arm`, `fire` with the number. After the shot wait for `RESET` before anyone goes near.
+
+| Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far |
 |---|---|---|---|---|
-| 1 | about 60 s, 80 s without a line | about 3.5 | about 20 s, up to two minutes | 2 m |
+| 1 | about 60 s | about 3.5 | about 20 s, up to two minutes | 2 m |
 | 2 | about 60 s | about 4.5 | about 11 s | 4.4 m |
 | 3 | about 60 s | about 6 | about 11 s | 6 m |
 
 These numbers come from the simulation with a guessed motor: write your own beside them. Stop and send them if `peak_a` is
 over 7 with three springs, if the motor gets too hot to touch, or if anything creaks. A `FAULT` `OVERCURRENT` "wiper over 8.0 A"
 in a draw means something binds or the springs are stronger than planned: do not raise the limit.
-
-After the first draw with a dart and line, look before you `arm`: the line from the drum to the dart must lie straight, not in loops.
-A loop at the shot can catch the dart.
 
 ### D. Winding in
 
@@ -104,16 +129,22 @@ A loop at the shot can catch the dart.
 
 To pull line out by hand the drum must be free. It is free after a shot. After winding it is locked: `set require_seated false`, then
 `{"id":4,"cmd":"jog","dir":1,"ms":800}` frees it (still stiff: once more with `"ms":300`; not more, or the first tooth takes the carriage).
+Then `set require_seated true` again.
 
 ## When something binds
 
 A draw stops with `STALL` or `OVERCURRENT`, or the 20 A fuse blows. **The launcher is loaded, also half drawn: hands off the hand crank and
-the gears.** Near the end of a draw a small turn of the crank lets the carriage go.
+the gears.** Near the end of a draw a small turn of the crank lets the carriage go. If anyone has to go near: red safety bar in
+first. It fits only with the yoke between the two BAR lines; if it does not, hands off the rail and the springs.
 
-1. Area clear, line tied on (or no dart). `clear`, `cock`. It carries on: `arm`, `fire`, now it is empty.
+1. Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. It carries on: `arm`, `fire`, now it is empty.
+   (`arm` answers `NOT_SEATED` after a restart: look from 2 m away that the dart is in and tied on, then `cal seated`.)
 2. It stops at the same place again: battery out, and empty it by hand as the last page of the stage 5 sheet says
    (`base/stages/5_all_together`, "It is drawn and the motor does not run any more").
 3. Only now look for the cause: carriage at the front, battery out, springs off, and the two bits of filament out of the small gear, or
    the motor holds everything. Hand crank on the left end: counter-clockwise turns the launcher, clockwise the winch. Feel for the
    tight spot.
-4. Two new bits of plain 1.75 mm filament, 30 mm long, crank off, battery in. Do not raise the current limit, never fit a bigger fuse.
+4. Two new bits of plain 1.75 mm filament, **40 mm long**, straight through the small gear. It has three pairs of holes: use the two pairs nearest
+   the teeth. Melt one end of each to a head, leave the other end sticking out about 4 mm. Shorter ones disappear inside the gear (it is 33.6 mm
+   thick there), and pliers could not get them out again: with a dead motor that is the only way to empty a drawn launcher. Crank off, battery
+   in. Do not raise the current limit, never fit a bigger fuse.

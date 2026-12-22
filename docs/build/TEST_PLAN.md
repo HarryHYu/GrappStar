@@ -38,6 +38,10 @@ Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, neve
 The base on its board on the grass with a heavy crate on it, not on the rover yet. Dart batteries charged. **Every time you change the springs, tell
 the base how many are in** (`set springs` 1, 2 or 3): with the wrong number it can stop half way, or let go by itself.
 
+Every shot the same way: dart in, tied to the rope (never an empty launcher with springs on, the bumpers would break); draw; look
+from 2 m away that the rope lies straight (closer only with the **red safety bar in**, and it does not always go in); **red safety bar out**; everybody
+behind the launcher; fire. Nobody in front, also not with the bar in: it stops the sled, not the dart.
+
 | Step | Do | Good when |
 |---|---|---|
 | C1 | Dart with its plug OUT (no power), one spring, on the rope, over soft grass. Film from the side. 3 shots | flies nose first, the rope runs out without loops, about 2 m, nothing broken: look at nose, leg, arms, tail cover, rope |

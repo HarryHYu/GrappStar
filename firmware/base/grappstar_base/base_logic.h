@@ -20,7 +20,7 @@
 
 namespace gb {
 
-#define GB_FW_VERSION "base-3.0.1"
+#define GB_FW_VERSION "base-3.0.2"
 
 enum Fault { F_NONE, F_STALL, F_OVERCURRENT, F_ANGLE_SENSOR, F_SWITCH_DISAGREE, F_BROWNOUT, F_BAD_STATE, F_DART_STUCK, F_CURRENT_SENSOR };
 static const char* const FAULT_NAME[] = {nullptr, "STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT",
@@ -502,7 +502,7 @@ struct Base {
     bool home = closed(SW_HOME);
     if (phase == PH_REST) {
       if (!home) return "SWITCH_DISAGREE";                    // at rest the carriage is home
-      if (c.requireSeated && !closed(SW_SEATED)) return fitted(SW_SEATED) ? "NOT_SEATED" : "NO_SENSOR";   // no dry fire
+      if (!closed(SW_SEATED)) if (const char* e = noDart()) return e;
       seatedAtCock = closed(SW_SEATED); m.setSlack(0); lostMm = 0; if (weak()) applySprings();
       beginCock(c.cockDir); return nullptr;
     }
@@ -530,8 +530,15 @@ struct Base {
     if (closed(SW_HOME)) return "SWITCH_DISAGREE";
     if (!takenUp) return "NOT_READY";                         // the slack must be wound in first (cock does it)
     if (c.requireTaut && !taut) return "NOT_TAUT";            // the take-up never felt the line: no tether, or slack elsewhere
-    if (c.requireSeated && !seatedAtCock) return fitted(SW_SEATED) ? "NOT_SEATED" : "NO_SENSOR";
+    if (!seatedAtCock) if (const char* e = noDart()) return e;
     return nullptr;
+  }
+  // no dart seen: why cock and fire refuse (nullptr = they may go on). Only the rubber bands (springs 0) may be let go empty, and
+  // only with require_seated off: with springs on, the bumpers would have to take all of the springs' energy
+  const char* noDart() const {
+    if (!c.requireSeated && c.springs < 1) return nullptr;
+    if (!fitted(SW_SEATED)) return "NO_SENSOR";
+    return c.requireSeated ? "NOT_SEATED" : "SPRINGS_NEED_DART";
   }
   const char* cmdArm(uint32_t* tok) {
     if (const char* e = fireCheck()) return e;
@@ -650,7 +657,7 @@ struct Base {
       if (phase != PH_REST) return "WOULD_FIRE";
       if (!fitted(SW_HOME)) return "NO_SENSOR";
       if (!closed(SW_HOME)) return "SWITCH_DISAGREE";
-      if (c.requireSeated && !closed(SW_SEATED)) return fitted(SW_SEATED) ? "NOT_SEATED" : "NO_SENSOR";   // a draw needs the dart
+      if (c.requireSeated && !closed(SW_SEATED)) return fitted(SW_SEATED) ? "NOT_SEATED" : "NO_SENSOR";   // it could begin a draw
       seatedAtCock = closed(SW_SEATED); takenUp = false; taut = false; m.setSlack(0); segCock0 = m.cock;
       startWiper(dd, dutyFor(c.playDps), c.cockTripA);
     } else startWiper(dd, dutyFor(c.jogDps), c.jogTripA + fmaxf(c.freeA - P_MAIN_FREE_A, 0.f));            // backward: the drum winds (line in)
@@ -828,7 +835,7 @@ struct Base {
   }
   void statusFields(JOut& r, bool full = true) {
     r.str("phase", PHASE_NAME[phase]); r.boolean("ready", ready()); r.boolean("cock_known", cockKnown); r.boolean("taut", taut);
-    r.boolean("seated", seatedAtCock || closed(SW_SEATED)); r.integer("edges", (long)(idx.edges > 99999 ? 99999 : idx.edges));
+    r.boolean("seated", drawn() ? seatedAtCock : closed(SW_SEATED)); r.integer("edges", (long)(idx.edges > 99999 ? 99999 : idx.edges));
     r.num("peak_a", peakA, 1); r.boolean("tension_cal", tensionCal); r.integer("springs", (long)lroundf(c.springs)); r.str("fw", GB_FW_VERSION);
     r.integer("ev_drops", (long)(evDrops > 99999 ? 99999 : evDrops));   // events lost (host not reading)
     if (fault && full) r.str("why", faultWhy);
@@ -975,6 +982,7 @@ struct Base {
   // ---- the take-up: true when the line is tight, or enough of it is wound
   float lostMm = 0;                                          // loose line that the take-ups of this cock did not wind in
   int hardN = 0, zeroN = 0; float freeBack = 1.5f, zeroSum = 0;   // freeBack: the current while the line is still loose
+  bool rubs = false;                                         // that current was much higher than freeBack may go: rubbing alone looks like a tight line
   float takeA() const { return fminf(fmaxf((c.takeupN - c.tensOffsetN) / kNow(), 0.2f), 1.5f); }   // (a wrong calibration cannot switch it off)
   bool takeUp() {
     // slow where the line should come tight (after a restart from the start: the collar may be in)
@@ -983,7 +991,7 @@ struct Base {
     if (!segRuns()) { rawOverT = now; hardN = zeroN = 0; zeroSum = 0; return false; }
     bool in = m.clutch > 0.999f; uint32_t steadyMs = now - w.dutyT;
     // the first 60 percent are loose for sure: that current is the zero of this motor today (free_a is only a setting)
-    if (slackSure && mm < 0.6f * m.slack0) { if (steadyMs > 4 * spinMs) { zeroSum += w.ampsRaw; if (++zeroN >= 5) freeBack = zeroOk(zeroSum / zeroN); } rawOverT = now; }
+    if (slackSure && mm < 0.6f * m.slack0) { if (steadyMs > 4 * spinMs) { zeroSum += w.ampsRaw; if (++zeroN >= 5) { freeBack = zeroOk(zeroSum / zeroN); rubs = zeroSum / zeroN > freeBack + 0.7f * takeA(); } } rawOverT = now; }
     // tight: the current of takeup_n for 30 ms with the motor at a steady speed (it is only about 0.3 A), or a clear
     // pull at any time
     else if (!(in && steadyMs > 70 && w.ampsRaw - freeBack >= takeA())) rawOverT = now;
@@ -993,7 +1001,7 @@ struct Base {
     if (!tight && mm < m.slack0 + (c.windMarginDeg + c.dogExtraDeg) * mmPerWind()) return false;
     w.halt(now, io.wiper); taut = tight;
     float rest = fmaxf(m.slack0 - mm, 0); m.slackMm = tight ? fminf(rest, 5.f) : 0;   // tight early: the rest may still hang somewhere, the next take-up looks for it
-    if (tight && slackSure) lostMm += rest - m.slackMm;
+    if (tight && slackSure) lostMm += rubs && hardN < 2 ? m.slack0 : rest - m.slackMm;   // (something rubs hard: that "tight" says nothing)
     slackSure = true;
     // step after step ends "tight" before its loose line is in: the current reads high (something rubs), or the line is
     // caught. Never READY so
@@ -1020,6 +1028,7 @@ struct Base {
       dirty = true; startSeg(c.reelDir);
     } else if (takeUp()) {
       if (phase != PH_COCKED) { startSeg(c.cockDir); return; }
+      if (closed(SW_SEATED)) seatedAtCock = false;            // the dart is far behind its lever now: a stuck contact proves nothing
       takenUp = true; state = S_IDLE; stT = now; dirty = true; evCocked(); evReady();
     }
   }

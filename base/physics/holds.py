@@ -50,7 +50,7 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
     a = D.Y1W + D.PL_T / 2 - (D.Y1W - 0.4)                                               # the plate pulls this far from the inner wall
     L = D.FOOT_Y1 + 0.4 - (D.Y1W - 0.4)
     b = L - a
-    tb = D.BRG_TOP - D.TAB_H - 0.35
+    tb = D.BRG_TOP - D.TAB_H - D.BRG_GAP
     bw = D.BRG_X[1] - D.BRG_X[0]
     Mi, Mo = up * a * b ** 2 / L ** 2, up * a ** 2 * b / L ** 2
     Mr = 2 * up * a ** 2 * b ** 2 / L ** 3

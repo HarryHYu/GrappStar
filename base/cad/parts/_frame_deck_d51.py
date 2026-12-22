@@ -106,7 +106,7 @@ def deck(P, C, info):
                 nr += 1
                 cuts.append(U.clear_hole(x, y, -t - 1, 1, head_top=0.01, head_h=5.0))
         sol = prim.diff(prim.union(s), cuts)
-        parts.append(Part(f"frame_deck_{k + 1}", sol, "PLA", print_tf=U.print_flat(sol), color="#80888f", infill=0.4,
+        parts.append(Part(f"frame_deck_{k + 1}", sol, "PLA", print_tf=U.print_flat(sol), color="#80888f", infill=1.0,
                           notes=("deck, motor side" if k == 0 else "deck, left side") + f": {nr} holes for M3 bolts into the rover (it is its own drill "
                           "template); the bridges on it hold the launcher's feet down, the low ridges place the other parts"))
     for (x, y) in ins + taps:

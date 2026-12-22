@@ -44,6 +44,7 @@ class Item:
     note: str = ""
     support: bool = False            # the part is meant to be printed with supports
     brim: bool = False
+    model: tuple = ()                # the parts of the assembly these copies are (empty: the part of the same name, if any)
 
 
 @dataclass
@@ -55,6 +56,7 @@ class Plate:
     infill: str = "100 %"
     layer: str = "0.2 mm"
     placed: list = field(default_factory=list)
+    nest: bool = False               # pack by the parts' real outlines (small parts into the corners of a diagonal one)
 
 
 def posed(it):
@@ -64,8 +66,67 @@ def posed(it):
     return s.translate((-lo[0], -lo[1], -lo[2]))
 
 
+def nest(plate, bed=BED, margin=MARGIN, gap=GAP):
+    """Pack by outlines on a 1 mm grid: biggest box first, each one turned by 0, 90, 180 or 270 deg, at the free place
+    nearest to the front left corner. Raises when they do not fit."""
+    from PIL import Image, ImageDraw
+    from scipy.signal import fftconvolve
+    from scipy.ndimage import binary_dilation
+    n = int(bed - 2 * margin)
+    yy, xx = np.mgrid[-gap:gap + 1, -gap:gap + 1]
+    disk = xx ** 2 + yy ** 2 <= gap ** 2 + 0.1
+
+    def mask(s):
+        lo, hi = prim.bbox(s)
+        w, h = int(math.ceil(hi[0])) + 1, int(math.ceil(hi[1])) + 1
+        k = 4
+        im = Image.new("L", (w * k, h * k), 0)
+        d = ImageDraw.Draw(im)
+        polys = [np.asarray(p, float) for p in s.project().to_polygons()]
+        area = lambda p: 0.5 * float(np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1]))
+        for p in sorted(polys, key=lambda q: -abs(area(q))):
+            d.polygon([tuple(q * k) for q in p], fill=255 if area(p) > 0 else 0)
+        a = np.asarray(im).reshape(h, k, w, k).max(axis=(1, 3)) > 0
+        return a
+    jobs = [(it, c, posed(it)) for it in plate.items for c in range(it.qty)]
+    jobs.sort(key=lambda j: -float(mask(j[2]).size))
+    busy = np.zeros((n, n), bool)
+    out = []
+    for it, c, s in jobs:
+        best = None
+        for q in range(4):
+            r = s.rotate((0, 0, 90.0 * q))
+            lo, _ = prim.bbox(r)
+            r = r.translate((-lo[0], -lo[1], 0))
+            m = mask(r)
+            if m.shape[0] > n or m.shape[1] > n:
+                continue
+            hit = fftconvolve(busy.astype(float), m[::-1, ::-1].astype(float), mode="valid") > 0.5
+            free = np.argwhere(~hit)
+            if len(free):
+                i = int(np.argmin(np.maximum(free[:, 0] + m.shape[0], free[:, 1] + m.shape[1]) * 1000 + free.sum(axis=1)))
+                y, x = free[i]
+                cost = (max(y + m.shape[0], x + m.shape[1]), y + x)
+                if best is None or cost < best[0]:
+                    best = (cost, r, m, x, y)
+        if best is None:
+            raise ValueError(f"plate {plate.name}: no room for {it.name}")
+        _, r, m, x, y = best
+        blk = np.zeros((n, n), bool)
+        blk[y:y + m.shape[0], x:x + m.shape[1]] = m
+        busy |= binary_dilation(blk, structure=disk)
+        out.append((it.name if it.qty == 1 else f"{it.name}_{c + 1}", it, r, float(x), float(y)))
+    lo = np.array([min(x for *_, x, y in out), min(y for *_, x, y in out)])
+    hi = np.array([max(x + prim.bbox(r)[1][0] for _, _, r, x, y in out), max(y + prim.bbox(r)[1][1] for _, _, r, x, y in out)])
+    off = (bed - (hi - lo)) / 2 - lo
+    plate.placed = sorted([(nm, it, r.translate((x + off[0], y + off[1], 0))) for nm, it, r, x, y in out], key=lambda t: t[0])
+    return plate
+
+
 def arrange(plate, bed=BED, margin=MARGIN, gap=GAP):
     """Pack the parts on one bed (rectangles, 90 deg turns allowed). Raises when they do not fit."""
+    if plate.nest:
+        return nest(plate, bed, margin, gap)
     import rectpack
     S, rects = 100.0, []
     for it in plate.items:
@@ -178,6 +239,18 @@ MATERIAL = {"PLA": dict(filament_density=1.24, temperature=215, first_layer_temp
                         filament_max_volumetric_speed=3.2)}
 
 
+def _slice_key(fn, cfg):
+    """What decides the answer of the slicer: the meshes in the 3MF and the settings."""
+    import hashlib
+    import zipfile
+    h = hashlib.sha256(json.dumps(cfg, sort_keys=True, default=str).encode())
+    with zipfile.ZipFile(fn) as z:
+        for n in sorted(z.namelist()):
+            if n.endswith(".model"):
+                h.update(re.sub(rb"[0-9a-fA-F]{8}-[0-9a-fA-F-]{27}|<metadata[^>]*>[^<]*</metadata>", b"", z.read(n)))
+    return h.hexdigest()
+
+
 def slice_3mf(fn, material="PLA", infill="100 %", supports=False, brim=False, walls=None, keep=False):
     """Slice for real with PrusaSlicer. Returns dict(time_h, grams, notes)."""
     cfg = dict(SLICE_CFG, **MATERIAL[material])
@@ -192,6 +265,10 @@ def slice_3mf(fn, material="PLA", infill="100 %", supports=False, brim=False, wa
                    support_material_style="organic", support_material_threshold=40)
     if brim:
         cfg.update(brim_width=5, brim_type="outer_only")
+    key, cf = _slice_key(fn, cfg), os.path.join(tempfile.gettempdir(), "grappstar_slices.json")      # same plate, same settings: same answer
+    known = json.load(open(cf)) if os.path.exists(cf) else {}
+    if key in known and not keep:
+        return known[key]
     with tempfile.TemporaryDirectory() as d:
         ini = os.path.join(d, "c.ini")
         with open(ini, "w") as fh:
@@ -224,7 +301,10 @@ def slice_3mf(fn, material="PLA", infill="100 %", supports=False, brim=False, wa
             else:
                 cur = x
         warn = [w for w in warn if "stability issues" not in w and not re.match(r"^(Low bed|Thin frag|Floating|Loose|Collaps|Long br)", w)]
-    return dict(ok=True, time_h=round(h, 2), grams=round(grams, 1), supports_used="Support material" in types, warnings=warn[:6], remarks=remarks)
+    known[key] = dict(ok=True, time_h=round(h, 2), grams=round(grams, 1), supports_used="Support material" in types, warnings=warn[:6], remarks=remarks)
+    with open(cf, "w") as fh:
+        json.dump(known, fh)
+    return known[key]
 
 
 # ------------------------------------------------------------------------------------------------ pictures
@@ -374,7 +454,7 @@ def sheet(fn, title, blocks):
             n = len(b[1])
             w = b[2] / n - 2
             x = [Table([[pack.pdf_image(q[0], w) for q in b[1]], [Paragraph(esc(q[1]), cap) for q in b[1]]], colWidths=[(w + 2) * mm] * n,
-                       style=TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 1), ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("VALIGN", (0, 0), (-1, -1), "TOP")]))]
+                       style=TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 1), ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("NOSPLIT", (0, 0), (-1, -1))]))]
         elif k == "t":
             x = [tbl(b[1], b[2], 9.5), Spacer(1, 7)]
         elif k == "box":

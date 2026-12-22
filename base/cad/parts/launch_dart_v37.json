@@ -2,9 +2,9 @@
  "source": "kedge/out37 parts.json + per-part npz, folded (every joint 0 deg)",
  "frame": "nose tip x=0, x to the tail, y left, z up, hull axis y=z=0, belly z=-21, tail face x=L",
  "POD": {
-  "z0": 0.15,
+  "z0": 1.65,
   "y1": 32.35,
-  "z_lever": 1.6,
+  "z_lever": 3.1,
   "x0": 57.0,
   "x1": 88.3
  },

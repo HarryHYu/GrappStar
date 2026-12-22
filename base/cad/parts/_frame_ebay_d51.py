@@ -171,12 +171,12 @@ def build(P, C, info):
     M = E.place_bay(C, [], C["fw"].get("ebay"), info)
     col, light = "#9aa4ae", "#c9d1d9"
     box, lid, cl = box_solid(), lid_solid(), clamp_solid()
-    out = [Part("frame_ebay", box, "PLA", place=M, print_tf=U.print_flat(box), color=col,
+    out = [Part("frame_ebay", box, "PLA", place=M, print_tf=U.print_flat(box), infill=1.0, color=col,
                 notes="electronics box: places for the ESP32 (USB slot in the rear wall), the motor driver with air slots, the fuse and the small "
                       "board; two tongues go under the bridges on the deck, one M3 x 8 through the tab on its left into the deck"),
-           Part("frame_ebay_lid", lid, "PLA", place=M, print_tf=U.print_flat(lid), color=light,
+           Part("frame_ebay_lid", lid, "PLA", place=M, print_tf=U.print_flat(lid), infill=1.0, color=light,
                 notes="lid of the electronics box: slides in from the left in its two grooves, one M3 x 8 at its left end"),
-           Part("frame_ebay_esp_clamp", cl, "PLA", place=M, print_tf=U.print_flat(cl), color=light,
+           Part("frame_ebay_esp_clamp", cl, "PLA", place=M, print_tf=U.print_flat(cl), infill=1.0, color=light,
                 notes="bar over the ESP32: one end in the slot, one M3 x 8 at the other")]
     refs = dict(frame_pcb_esp32="ESP32-S3 board", frame_pcb_bts7960="BTS7960 43 A motor driver module (IBT-2)",
                 frame_perfboard="perfboard 55 x 31 (dividers, pull-downs, 3V3 and GND)", frame_fuse_20a="inline fuse holder with a 20 A fuse")

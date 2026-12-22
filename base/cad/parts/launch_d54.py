@@ -281,7 +281,7 @@ def rail_front_solid(P):
     add2, cut2 = _switch_host(P)
     us, _, ws = sw_root(P, "seated")                    # room for the seat lever in the left ear's gusset
     wl, un = _ledge_top(ws), SW_U["seated"] - 7.5
-    cut2.append(ext_y([(us - 8.5, wl), (us - 8.5, 80.0), (un, 80.0), (un, wl + 5.0), (un + 5.0, wl)], Y1W, Y1W + SW_B + 1.7))
+    cut2.append(ext_y([(us - 8.5, wl), (us - 8.5, 80.0), (un + wl - 75.0, 80.0), (un + 5.0, wl)], Y1W, Y1W + SW_B + 1.7))     # 45 deg roof as printed
     r = prim.union(s + add2)
     cut += cut2 + [_fork_cut(gate_pin_u(P), ug0, ug1, -1), gear_room(n), lead_in(U_SPLIT + 0.2, -1), lead_in(ug1, 1),
                    B(ug0 - 1, ug1 + 1, 0.1 - Y_SHELF, Y_SHELF - 0.1, 45.4, W_SHELF[0])]
@@ -438,6 +438,7 @@ FOOT_X, FOOT_Y1, FOOT_T = (-50.0, 48.0), 50.0, 8.0
 TAB_X1, TAB_H = -34.8, 13.0              # the tab ends here, its height
 FOOT_SCREWS_X = (40.0,)
 FOOT_RIBS = ((-34.8, 6.0, 20.0), (-12.0, 4.0, 15.0), (12.0, 4.0, 15.0), (30.0, 4.0, 15.0), (44.0, 4.0, 15.0))   # x, thick, high
+BRG_GAP = 0.5                            # over the tab: the tunnel's ceiling is a 22 mm bridge and may sag a little in the print
 BRG_X, BRG_WALL, BRG_TOP = (-56.0, -36.0), (12.0, 5.6), 22.0      # bridge on the deck: x range, thickness of the inner wall (the plate
                                          # pulls beside it) and of the outer one (flush with the deck's edge), height
 STEP_X, STEP_H = (48.4, 53.5), 3.0       # step in front of the feet
@@ -535,7 +536,7 @@ def deck_extra(P):
         y = lambda a, b: sorted((Y0 + sg * a, Y0 + sg * b))
         (i0, i1), (o0, o1), (t0, t1) = y(ya - BRG_WALL[0], yb + BRG_WALL[1]), y(ya, yb), y(Y1W, FOOT_Y1)
         b = prim.box(BRG_X[0], BRG_X[1], i0, i1, dz - 0.01, dz + BRG_TOP)
-        b = b - prim.box(BRG_X[0] - 1, BRG_X[1] + 1, o0, o1, dz - 1, dz + TAB_H + 0.35)
+        b = b - prim.box(BRG_X[0] - 1, BRG_X[1] + 1, o0, o1, dz - 1, dz + TAB_H + BRG_GAP)
         for a, d in ((ya - BRG_WALL[0], -1.0), (yb + BRG_WALL[1], 1.0)):         # 45 deg shoulders on the outer top edges
             yy = Y0 + sg * a
             k = 5.0
@@ -576,7 +577,7 @@ def big_gear_solid(P):
     ys0, ys1 = n["y_sec"]
     yf0, yf1 = n["y_full"]
     cs = G.sector_gear_2d(m, n["z_big"], n["n_present"], first_tooth_angle=n["fta"])
-    g = prim.extrude(cs, yf0 - ys0 + 0.01, z=ys0) + G.spur(m, n["z_big"], yf1 - yf0).translate((0, 0, yf0))
+    g = prim.extrude(cs, yf0 - ys0, z=ys0) + G.spur(m, n["z_big"], yf1 - yf0).translate((0, 0, yf0))
     hub0 = SPR2_Y[0] - 0.5
     g = g + prim.cyl(28.0, yf1 - hub0, z=hub0)
     g = g - prim.tube(40.0, 31.0, 40.0, z=yf1 - 5.0 - 40.0)                                   # light pocket, web 5
@@ -603,6 +604,16 @@ def sprag_solid(P):
     return s
 
 
+def _cup(r, play, z0, z1):
+    """The six sided hole (corner radius r) turned through 0..play deg, with clean arcs at the corners."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    pt = lambda a: (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
+    hx = [Polygon([pt(60 * k + a) for k in range(6)]) for a in np.linspace(0.0, play, int(math.ceil(play)) + 1)]
+    fan = [Polygon([(0.0, 0.0)] + [pt(60 * k + a) for a in np.linspace(0.0, play, 13)]) for k in range(6)]
+    return prim.extrude(prim.shapely_cs(unary_union(hx + fan).buffer(0.05).buffer(-0.05).simplify(0.004)), z1 - z0, z=z0)
+
+
 def sleeve_solid(P):
     """Launch sleeve, local z = rail y, printed standing on its hex ring; every step gets smaller upwards."""
     import launch as LA
@@ -615,7 +626,7 @@ def sleeve_solid(P):
     b = prim.union(s)
     play = float(((getattr(P, "D51", None) or {}).get("cock_steps") or {}).get("play_deg", 36.0))
     hexr = (22.0 + fits.HOLE_SLIDE) / math.sqrt(3.0)
-    c = [LA._hex_sweep(22.0 + fits.HOLE_SLIDE, y0 - 1.0, y1, play), prim.cyl(hexr, hexr - 6.0, z=y1 - 0.01, r2=6.0),
+    c = [_cup(hexr, play, y0 - 1.0, y1), prim.cyl(hexr - 0.03, hexr - 6.0, z=y1 - 0.01, r2=6.0),
          prim.cyl(6.0 + fits.RUN, 24.0, z=y1), prim.cyl(6.0 + fits.RUN, 6.2, z=y1 + 24.0 - 0.01, r2=0.2),
          prim.chamfer_ring(af / 2 + 0.9, h1 - h0, 1.0, z=h0)]
     return prim.tidy(prim.diff(b, c))
@@ -814,6 +825,8 @@ def _fork_cut(u_pin, u0, u1, up):
             c.append(B(u0 - 1.0, u1 + 1.0, sg * (y - WIN_Y), sg * (y + WIN_Y), WIN_BOT, 120.0))
         c.append(_pin_hole(u_pin, PIN_W, 39.5, WING_Y, sg, up))
         c.append(prim.cyl(1.05, 40.0, x=u_pin, y=sg * KEEP_Y, z=PIN_W - 20.0, seg=16))     # the bit of filament
+        k, yk = 1.03 / math.sqrt(2), sg * KEEP_Y                                           # its pointed roof as printed
+        c.append(ext_w([(u_pin, yk), (u_pin + up * k, yk - k), (u_pin + up * 2 * k, yk), (u_pin + up * k, yk + k)], PIN_W - 20.0, PIN_W + 20.0))
     return prim.union(c)
 
 
@@ -940,15 +953,15 @@ def parts(P):
         out.append(Part(name, s, mat, joint=joint, place=place, print_tf=pr, color=color, infill=infill, **kw))
     for sd, R in (("l", tf.Rx(90)), ("r", tf.Rx(-90))):
         s = side_solid(P, sd)
-        add(f"launch_side_{sd}", s, "PLA", "launch_rail", pr=bed_fit(s, R), color="#a9c8a2", infill=0.4,
+        add(f"launch_side_{sd}", s, "PLA", "launch_rail", pr=bed_fit(s, R), color="#a9c8a2", infill=1.0,
             notes=("Left" if sd == "l" else "Right") + " side plate of the launcher: its foot goes under the bridge on the deck and "
                   "takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its "
                   "flat inner face")
     s = rail_rear_solid(P)
-    add("launch_rail_rear", s, "PLA", "launch_rail", pr=bed(s, tf.Ry(-90)), color="#c9ccd1", infill=0.4,
+    add("launch_rail_rear", s, "PLA", "launch_rail", pr=bed(s, tf.Ry(-90)), color="#c9ccd1", infill=1.0,
         notes="Rear rail: a U channel with the sled's track; prints standing on its rear end, no support")
     s = rail_front_solid(P)
-    add("launch_rail_front", s, "PLA", "launch_rail", pr=bed(s, tf.Ry(90)), color="#b0b8c4", infill=0.4,
+    add("launch_rail_front", s, "PLA", "launch_rail", pr=bed(s, tf.Ry(90)), color="#b0b8c4", infill=1.0,
         notes="Front rail: the same channel with the two stop ears and the gate the springs hook onto; prints standing on its front end")
     s = sled_solid(P)
     add("launch_carriage", s, "PPA-CF", "launch_carriage", car, bed(s, tf.Rx(90), rz=45.0), "#4c86c6",
@@ -1172,25 +1185,76 @@ def line_path(P, S):
 
 
 # ------------------------------------------------------------------------------------------------ tools for the test stages
+CRANK_R = 110.0                # arm of the hand crank: the hand clears the deck (165 below the axis) and the safety bar's grip
+CRANK_T = 12.0
+CRANK_Y = 82.0                 # rail y of the crank's inner face on the launcher: outside the spring pins (79.4)
+CRANK_PIN_Z = 6.0              # a bit of filament goes through hub and hex here and keeps the crank on
+
+
 def crank_solid(P=None):
-    """Hand crank for the launch sleeve's hex end (PLA, prints flat): 200 mm arm, handle on the far side."""
+    """Hand crank (PLA, prints flat, handle up): fits the winch's hex end and, with the extension, the launch sleeve's."""
     af = HAND_HEX[2] + 2 * fits.SLIDE
     from shapely.geometry import Point, LineString
     from shapely.ops import unary_union
-    a = unary_union([Point(0, 0).buffer(20.0, 64), LineString([(0, 0), (180.0, 0)]).buffer(9.0, 32), Point(180.0, 0).buffer(13.0, 48)])
-    c = prim.extrude(_cs(a.buffer(-6.0, 16).buffer(12.0, 16).buffer(-6.0, 16)), 12.0)
+    r = CRANK_R
+    a = unary_union([Point(0, 0).buffer(20.0, 64), LineString([(0, 0), (r, 0)]).buffer(9.0, 32), Point(r, 0).buffer(13.0, 48)])
+    c = prim.extrude(_cs(a.buffer(-6.0, 16).buffer(12.0, 16).buffer(-6.0, 16)), CRANK_T)
     rc = af / math.sqrt(3)
-    c = c + prim.cyl(11.0, 72.0, x=180.0) + prim.cyl(11.0, 3.0, x=180.0, z=72.0 - 0.01, r2=8.0)
-    return c - _LA()._hex_prism(af, -1.0, 13.0) - prim.cyl(rc + 0.8, 0.81, z=-0.01, r2=rc + 0.05) - prim.cyl(4.0, 90.0, x=180.0, z=3.0)
+    c = c + prim.cyl(11.0, 72.0, x=r) + prim.cyl(11.0, 3.0, x=r, z=72.0 - 0.01, r2=8.0)
+    c = c - _LA()._hex_prism(af, -1.0, CRANK_T + 1.0) - prim.cyl(rc + 0.8, 0.81, z=-0.01, r2=rc + 0.05) - prim.cyl(4.0, 90.0, x=r, z=3.0)
+    return c - prim.cylY(0.95, -30.0, 30.0, x=0.0, z=CRANK_PIN_Z)
+
+
+def crank_ext_solid(P=None):
+    """Extension between the launch sleeve's hex and the hand crank (PLA, stands on its cup). Local z = rail y: a cup on
+    the sleeve's hex, a round body, a shoulder at CRANK_Y, the same hex again for the crank."""
+    LA = _LA()
+    h0, h1, af = HAND_HEX
+    ai = af + 2 * fits.SLIDE
+    z0, zc = h0 + 0.4, h1 + 0.6
+    rc = ai / math.sqrt(3)
+    b = prim.cyl(14.5, CRANK_Y - z0, z=z0) + LA._hex_prism(af, CRANK_Y - 1.0, CRANK_Y + CRANK_T)
+    b = b - LA._hex_prism(ai, z0 - 1.0, zc) - (LA._hex_prism(ai, zc - 0.01, zc + 12.0) ^ prim.cyl(rc + 0.05, rc - 2.0, z=zc - 0.02, r2=2.0).rotate((0, 0, 1.3)))
+    b = b - prim.cyl(rc + 0.8, 0.81, z=z0 - 0.01, r2=rc + 0.05).rotate((0, 0, 1.3)) - prim.chamfer_ring(af / 2 + 0.95, CRANK_T, 1.0, z=CRANK_Y).rotate((0, 0, 1.3))
+    return b - prim.cylY(0.95, -30.0, 30.0, x=0.0, z=CRANK_Y + CRANK_PIN_Z)
+
+
+def crank_place(P, th=0.0):
+    """Crank on the launcher -> rail frame, turned by th degrees round the main axis (0: arm along +u)."""
+    return tf.mul(tf.Ry(th), np.array([[1, 0, 0, 0], [0, 0, 1, CRANK_Y], [0, -1, 0, 0], [0, 0, 0, 1]], float))
+
+
+def ext_place(P, th=0.0):
+    return tf.mul(tf.Ry(th), np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]], float))
+
+
+DUMMY_G = 255.0
 
 
 def dummy_dart_solid(P=None):
-    """Dummy dart for the first shots: the real dart's length, belly, tail face, pods' width and mass (PLA, solid), with
-    the line's two holes in the tail. Prints standing on its tail face."""
+    """Dummy dart for the first shots (PLA, solid, standing on its tail face): the real dart's length, belly, tail face, the
+    pods' width and height, and its mass (the flat top is cut where the mass comes out right). A hole in the tail where the
+    real line goes in, and a window from the top for the knot."""
     J = dart_info(P)
-    z = J["POD"]["z0"] + 9.4
-    b = prim.cylX(21.0, 26.0, 160.0) + prim.place(prim.cyl(9.0, 26.0, r2=21.0), tf.Ry(90))
+    R_, z = J["R_OUT"], J["POD"]["z0"] + 9.35 + 0.05
+    b0 = prim.cylX(R_, 26.0, J["L"]) + prim.place(prim.cyl(9.0, 26.0, r2=R_), tf.Ry(90))
+    pods = []
     for sg in (1, -1):
-        b = b + prim.cylX(9.35, 57.0, 88.3, y=sg * 23.0, z=z) + prim.place(prim.cyl(9.35, 9.0, r2=0.5), tf.mul(tf.T(57.01, sg * 23.0, z), tf.Ry(-90)))
-        b = b + prim.place(prim.cyl(9.35, 9.0, r2=0.5), tf.mul(tf.T(88.29, sg * 23.0, z), tf.Ry(90)))
-    return b
+        pods += [prim.cylX(9.35, 57.0, 88.3, y=sg * 23.0, z=z), prim.place(prim.cyl(9.35, 9.0, r2=0.5), tf.mul(tf.T(57.01, sg * 23.0, z), tf.Ry(-90))),
+                 (prim.cylX(9.35, 88.2, 88.3, y=sg * 23.0, z=z) + prim.cylX(1.0, 108.5, 109.0, y=sg * 14.0, z=6.5)).hull()]      # grows out of the body: printable
+    ly, lz = J["TIE"]["line_y"], J["TIE"]["line_z"]
+    win = prim.box(130.0, 142.0, ly - 7.0, ly + 7.0, lz - 5.0, 40.0)
+    win = win + prim.place(prim.box(-7.0 / math.sqrt(2) - 0.01, 7.0 / math.sqrt(2), -7.0 / math.sqrt(2), 7.0 / math.sqrt(2), lz - 5.0, 40.0), tf.mul(tf.T(130.0, ly, 0.0), tf.Rz(45.0)))
+    cut = win + prim.cylX(1.7, 135.0, J["L"] + 1.0, y=ly, z=lz)
+
+    def make(top):
+        flat = prim.box(-1.0, 141.0, -40, 40, top, 60.0) + prim.place(prim.box(0, 40.0, -40, 40, 0, 40.0), tf.mul(tf.T(141.0 - 0.01, 0, top), tf.Ry(-45)))
+        return prim.diff((b0 - flat) + prim.union(pods), [cut])
+    lo, hi = 2.0, 20.9
+    for _ in range(18):
+        m = 0.5 * (lo + hi)
+        if make(m).volume() / 1000.0 * 1.24 > DUMMY_G:
+            hi = m
+        else:
+            lo = m
+    return prim.tidy(make(0.5 * (lo + hi)))

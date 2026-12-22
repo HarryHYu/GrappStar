@@ -113,7 +113,8 @@ if [ "${SERIAL:-0}" = 1 ]; then audit_wait; fi
 optional render "$OUT" ${ONLY[@]+"${ONLY[@]}"}
 optional sim "$OUT" ${ONLY[@]+"${ONLY[@]}"}
 optional steps "$OUT" ${ONLY[@]+"${ONLY[@]}"} --shots
-step "pack" 0 "$PY" -m tools.pack "$OUT" "$PACK" ${ONLY[@]+"${ONLY[@]}"}
+STAGES=(); [ "$MODE" = d51 ] && STAGES=(--stages stages)     # D51: the plates are the ones of the test stages
+step "pack" 0 "$PY" -m tools.pack "$OUT" "$PACK" ${ONLY[@]+"${ONLY[@]}"} ${STAGES[@]+"${STAGES[@]}"}
 step "bom" 0 "$PY" -m tools.bom "$OUT" ${ONLY[@]+"${ONLY[@]}"}
 if [ "$MODE" = d51 ]; then
   step "d51 print pack zip" 0 "$PY" -m tools.d51_pack "$OUT"
@@ -121,6 +122,7 @@ if [ "$MODE" = d51 ]; then
   # D55: every assembly move played backwards and a driver on every screw; what holds the machine down (few screws)
   step "build order" 0 "$PY" -m tools.build_order "$OUT"
   step "what holds it together" 0 "$PY" -m physics.holds
+  step "assumptions page up to date" 0 "$PY" -m tools.assumptions --check
 fi
 if [ "${SERIAL:-0}" != 1 ]; then echo; echo "=== waiting for the audit"; audit_wait; fi
 step "guide" 0 "$PY" -m tools.guide "$OUT" ${ONLY[@]+"${ONLY[@]}"} --pack "$PACK"

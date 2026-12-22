@@ -1,0 +1,126 @@
+# What the base assumes
+
+One page with every number that was guessed and not measured. Each line says what it is, what was guessed, how sure the guess is,
+what happens if it is wrong, and how to check it in about a minute. Sorted by how much it matters. When you have a number, write
+it in the last column or just send it: one table is changed (`base/spec/params.py`) and all the parts that depend on it are made
+again.
+
+**How sure:** *sure* = from a data sheet or measured by you. *fair* = from photos or from parts of the same kind. *guess* = nobody knows yet.
+
+## 1. The wiper motor
+
+Only four parts touch your motor: the printed cover, the drive disc, the loose ring and the shaft (stage 2). Everything else stays as it is,
+whatever comes out here.
+
+| What it is | Guess | How sure | If it is wrong | Check |
+|---|---|---|---|---|
+| Size of the round silver gearbox, where its screw ears and the pin of the white wheel are | 71.4 mm across, three ears, holes 3.2 mm | guess, read from the background of a photo | the cover does not fit | stage 0: two photos with the printed card, a script does the rest |
+| How deep the white wheel lies under the rim | 7.0 mm | guess | the disc rubs or does not reach | stage 0, three depths with the caliper |
+| Is the bent steel pin still on the wheel, off its middle | yes, 5.5 mm thick, 13.7 mm from the middle | fair | without it four screws in the nylon carry the pull. They can: 17 times what is needed | look |
+| Strength of the wheel when it is held still | 6 N m at 12 V (range 4.5 to 12) | guess | three springs need 2.4 to 2.8 N m, two springs 1.6 to 1.9. Weaker than 3.5: use two springs, and another pair of gears (14 and 46 teeth instead of 16 and 44) takes 16 % off | stage 2: arm on a kitchen scale, 3 kg must hold |
+| Speed of the wheel | 45 turns a minute | guess | the draw takes longer or shorter than a minute, nothing else | stage 2: count the turns in 30 s |
+| Current when held still, and when running free | 12 A and 1.5 A | guess | the program stops the draw too early (it stops at 8 A) | the screen shows it, firmware/base/CALIBRATION.md |
+| The gearbox holds still when the motor is off | yes | fair, all wiper motors do | the line would pull itself out; the drawn sled is safe either way, it has its own one-way bearing | stage 2: try to turn the shaft by hand |
+
+## 2. The springs
+
+| What it is | Guess | How sure | If it is wrong | Check |
+|---|---|---|---|---|
+| How many you have | 2 for certain, a 3rd perhaps | fair | with 2 the dart flies 4.4 m instead of 6.0, with 1 it flies 2.0 m. All parts are the same | count |
+| How hard they are | 7 N to open them, then 12.5 N for every 10 cm | guess, from the size of the wire | 10 % harder: about 5 % more speed, 10 % more distance, 10 % more load. There is room for 40 % more | hang 1, 2 and 3 kg on one spring, measure its length each time |
+| Length without load, thickness | 165 mm, 16 mm | sure, from the shop's page | the pins sit 1 or 2 mm off, no harm up to 5 mm | tape measure |
+| How far they may be pulled | 265 mm. The maker allows 302 mm and 38 N; the design uses 40 N | sure | 4 % over the maker's load. They get tired after some thousand shots, not after a hundred | look for a spring that stays longer |
+
+## 3. Screws, inserts, bearings
+
+You buy nothing. There is one screw (M3 x 8) and one insert (M3, 5 mm long) in the whole base.
+
+<!-- hardware:begin -->
+| Stage | New screws M3 x 8 | New brass inserts |
+|---|---|---|
+| 1 fit test | 0 | 1 |
+| 2 motor | 7 | 3 |
+| 3 winch by hand | 1 | 0 |
+| 4 launcher | 14 | 8 |
+| 5 all together | 18 | 4 |
+| **The whole base** | **40** | **16** |
+| The dart | 5 | 7 to 9 |
+| You have | not counted yet | 40 |
+
+So 15 inserts are left over. The base may never use more than 30: the build stops with an error if it does.
+<!-- hardware:end -->
+
+| What it is | Guess | How sure | If it is wrong | Check |
+|---|---|---|---|---|
+| Number of M3 x 8 screws you have | enough | guess | the places marked "no load" work with a cable tie or a drop of glue for the start | count, stage 1 asks for it |
+| M3 screws hold straight in printed plastic, in a 2.6 mm hole | 300 N each, about 30 kg | fair | the hole becomes 2.5 or 2.7 mm | stage 1, test 6 |
+| The one-way bearings: 47 mm outside, 20 mm hole, 14 mm wide, a slot 6 mm wide outside (1.5 deep) and inside (2.8 deep) | as said | fair, from the data sheet of the type with two slots | the bearing does not go in | stage 1, tests 4 and 5 |
+| What a one-way bearing carries | far more than here (4.6 of about 80 N m) | sure | | |
+
+## 4. The dart and its line
+
+| What it is | Guess | How sure | If it is wrong | Check |
+|---|---|---|---|---|
+| Mass of the dart, ready to fly | 254.7 g | fair, from the drawing of the dart (v37) | 10 g more: 2 % less distance | kitchen scale |
+| The line | braided, 1 mm thick, holds 60 kg | fair | thicker than 1.5 mm: 12 m do not fit on the drum | caliper; weigh a loop with a luggage scale |
+| How easily the free drum turns | the line starts to pull off at about 60 g | guess, depends on the two soft fingers | too easy: loops of loose line after the landing. Too hard: 1 N more costs 2 m of distance | stage 3, test 2 |
+| How much line lies loose after a shot | 1 m with three springs | guess | the winch needs some seconds more | look after the first shots |
+| What pulls the dart out of the ground | unknown. The base pulls 50 N at most (5 kg) | guess | the dart comes out sooner: less pulling force | pull test of the dart |
+
+## 5. The rover
+
+| What it is | Guess | How sure | If it is wrong | Check |
+|---|---|---|---|---|
+| Free flat place on it | 24 cm long and 28 cm wide for the base, 8 cm more behind for the drum, and nothing high in the 18 cm in front of it, where the rail sticks out | guess | the deck gets another outline | tape measure |
+| Height of that place over the ground | 15 cm | guess | on the floor the dart flies 10 cm less far, that is all | tape measure |
+| Thickness of the rover's plate, bolts | any M3 bolt that reaches through 8 mm of deck and the plate, with a nut under it | guess | wood screws or cable ties through the same holes | look |
+| Which way is forward | the launcher throws over the front edge of the rover | guess | turn the base, the holes are its own drill guide | look |
+| Does it tip the rover | no: a shot pushes back with 90 N for less than a tenth of a second, the line pulls with 50 N at most, 20 cm above the deck | fair | keep the pull under 30 N | first pulls by hand with a luggage scale |
+
+## 6. The boards
+
+| What it is | Guess | How sure | If it is wrong | Check |
+|---|---|---|---|---|
+| Computer board (ESP32-S3 DevKitC) | 63 x 25.4 mm | sure, maker's drawing | a new box | caliper |
+| Motor driver (BTS7960, with the big heat sink) | 50 x 50 mm, holes 40 x 40 mm apart, heat sink 22 mm high | fair, many makers | a new box | caliper |
+| Small board with the resistors | 55 x 31 x 1.6 mm | guess, you cut it | file it to fit, or a cable tie | caliper |
+| Jetson | 103 x 90.5 mm, 35 mm high | fair, maker's drawing | the rim on the deck is made wider | caliper |
+| The motor driver's own current signal | 1 A in 8500, with your 680 ohm resistor | guess, differs from board to board | the pull on the screen is wrong | firmware/base/CALIBRATION.md, 2 |
+| Battery | 3 cells, 5200 mAh, a 20 A fuse in the motor wire | sure | | |
+
+## 7. The printing
+
+| What it is | Guess | How sure | If it is wrong | Check |
+|---|---|---|---|---|
+| Gaps between parts | 0.20 mm a side where something slides, 0.25 where it turns, 0.15 round steel | guess for your printer | everything too tight or too loose. ONE table (`base/cad/lib/fits.py`) is changed and all parts are made again | stage 1: the whole test is about this |
+| Strength of PPA-CF along the layers, across them | 60 and 30 N per mm2 for one strong pull; 25 and 15 for many | fair, half of the data sheet | wet filament loses a third: dry it | stage 2, arm test; look for white lines |
+| Strength of PLA along the layers, across them | 40 and 15 N per mm2 | fair | the loads on PLA parts stay under half of it | look for white lines round the two bridges on the deck |
+| Strength of the bits of filament that act as a fuse | two of them break between 2.7 and 3.9 N m on the motor shaft; three springs need 1.8 | guess | too weak: they break while drawing. Then put in the third one, there is a hole for it | stage 2, last test |
+| TPU for the bumpers and the soft fingers | about as hard as a car tyre (95 A) | fair | softer: the sled hits harder | press it with a finger nail |
+| Friction of the sled in the rail | 0.30 | guess | 0.20 or 0.40 hardly changes the speed | stage 4, test 1: it falls by its own weight |
+
+## 8. What it costs in filament and time
+
+Everything is printed with 100 % infill. The times come from a slicer with careful speeds; your printer is probably faster.
+
+<!-- plates:begin -->
+| Stage | PLA | PPA-CF | TPU | Time on the printer |
+|---|---|---|---|---|
+| 1 fit test | 114 g | 46 g |  | 6 h, 2 plates |
+| 2 motor | 493 g | 178 g |  | 19 h, 5 plates |
+| 3 winch by hand | 350 g | 163 g | 5 g | 17 h, 4 plates |
+| 4 launcher | 2488 g | 444 g | 49 g | 87 h, 8 plates |
+| 5 all together | 808 g | 42 g |  | 24 h, 5 plates |
+| **Everything** | **4.3 kg** | **873 g** | **54 g** | **152 h** |
+<!-- plates:end -->
+
+## 9. Numbers worked out from these guesses
+
+| | 1 spring | 2 springs | 3 springs |
+|---|---|---|---|
+| Energy in the springs, drawn | 6 J | 12 J | 18 J |
+| Speed of the dart | 4.2 m/s | 6.8 m/s | 8.2 m/s |
+| Distance from the rover (deck 15 cm over the ground), line on | 2.0 m | 4.4 m | 6.0 m |
+| Distance without the line | 2.3 m | 5.0 m | 6.8 m |
+| Motor needs, at the white wheel | 0.8 N m | 1.6 to 1.9 N m | 2.4 to 2.8 N m |
+| Force on the hand crank | 14 N | 28 N | 42 N |

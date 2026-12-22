@@ -169,56 +169,46 @@ FRAME = dict(key="frame", title="Frame and electronics", phase="load", parts=["f
              note="")
 
 
-# D51 MVP (params BUILD == "D51"): one wiper, the direction picks cock or reel
+# D51 (params BUILD == "D51"): one wiper motor, its direction picks the job. Parts as of D53 to D55.
 MECHS_D51 = [
-    dict(key="power", title="Motor and torque limiter", phase="cock",
-         parts=["frame_wiper_motor", "frame_wiper_shaft", "frame_motor_adapter", "frame_motor_leg", "frame_can_stay",
-                "drum_coupler_hub", "drum_coupler", "drum_shear_pin", "drum_shaft", "drum_magnet_cap",
-                "drum_index_block", "drum_index_lever"],
-         job="The one actuator: a 12 V car wiper motor with a self-locking worm. FORWARD cocks and fires, BACKWARD reels.",
-         drive="BTS7960: RPWM GPIO4 = FORWARD, LPWM GPIO5 = BACKWARD.", when="Every phase that moves something.",
-         how="Coupler hub on the wiper shaft, printed shear pin (d4.8, about 7 N m), outer coupler with the 50T gear that always "
-             "turns the reel and the 6-bump SW_INDEX cam; the hex main shaft drives the launch sleeve through the hex ring "
-             "printed on the sleeve.",
-         note="Nothing shifts: the direction alone picks the job."),
-    dict(key="launch", title="Launch drive: cock and fire (FORWARD)", phase="cock",
-         parts=["launch_sleeve", "launch_sprag", "launch_drive_gear", "launch_drive_washer", "launch_big_gear",
-                "launch_backstop", "launch_gear_stub", "launch_gear_washer", "launch_gear_clip", "launch_carriage*",
-                "launch_yoke_peg_*", "launch_spring_*", "launch_anchor_pin_*", "launch_stop_*", "launch_seat_*"],
-         job="One big gear turn: the rack draws the carriage back 241 mm against three springs (two beside the rail, one on "
-             "the centreline over the dart, from a post on the yoke to a bridge over the front anchor posts), the cut last tooth lets go "
-             "(the shot) and the gear runs on to rest.",
-         drive="Wiper FORWARD through sprag #1 in the drive gear.",
-         when="cock (stops at 411 deg, before the 432.7 deg release), fire (three stages, on to 553.8 deg).",
-         how="Sprag #1 locks on FORWARD turns and freewheels BACKWARD. Sprag #2 is a backstop in the big gear hub on a fixed "
-             "stub: the big gear can only turn forward, so the spring never back-drives it when the motor turns backward.",
-         note="No de-cock: a cocked launcher is emptied by firing it, tether attached."),
-    dict(key="reel", title="Self-clutching winch drum (D52)", phase="tow",
+    dict(key="power", title="Motor, white wheel and the drive", phase="cock",
+         parts=["motor_*", "drum_coupler", "drum_shaft"],
+         job="The one motor: a 12 V car wiper motor with a worm that holds by itself. FORWARD draws and shoots, BACKWARD winds the line.",
+         drive="Motor driver BTS7960: pin 4 = FORWARD, pin 5 = BACKWARD.", when="Every phase that moves something.",
+         how="Only the white wheel in the open gearbox turns, so the drive starts there: a printed cover sits where the steel cover was, "
+             "a disc is screwed onto the wheel, a loose ring with two pairs of claws lets the wheel sit a little off centre, and "
+             "a 20 mm printed shaft comes out. A small gear (16 teeth) on it turns the main gear (44 teeth) on the main shaft.",
+         note="Two bits of 1.75 mm filament hold the small gear on its shaft. If anything jams they break first, at about twice what the draw needs."),
+    dict(key="launch", title="Launcher: draw and shoot (FORWARD)", phase="cock",
+         parts=["launch_sleeve", "launch_sprag", "launch_drive_gear", "launch_spacer_*", "launch_big_gear", "launch_backstop", "launch_gear_stub",
+                "launch_carriage*", "launch_pin_*", "launch_spring_*", "launch_bumper_*"],
+         job="The big gear draws the sled back by 241 mm against one, two or three springs. Where its teeth end, the sled is free and throws the dart.",
+         drive="Main shaft FORWARD, through the one-way bearing in the drive gear.",
+         when="Draw (stops at 411 deg of the main shaft), shot (the last tooth lets go between 425 and 433 deg).",
+         how="The one-way bearing in the drive gear grips on forward turns and slips on backward ones. A second one in the big gear, on a "
+             "fixed axle, lets that gear turn forward only: the drawn sled cannot pull it back. Two soft bumpers catch the yoke at the front.",
+         note="There is no way back from a drawn launcher: it is emptied by a shot. A red bar through both walls of the rail blocks the sled while hands are near."),
+    dict(key="reel", title="Winch with the collar on a screw", phase="tow",
          parts=["winch_*"],
-         job="A drum behind the rail's rear end, its shaft along the wiper shaft: the line leaves the TOP of the drum "
-             "tangentially on the line axis, straight to the pusher hole. BACKWARD the drum winds; FORWARD it is free, so "
-             "at the shot it spins up with the dart on a taut line, with a light drag pad on its rim.",
-         drive="Coupler bus gear 30T, idler 76T on a PPA-CF pin in the drive bracket, drum gear 16T: drum 1.875 x wiper, "
-               "spur gears only.",
-         when="every take-up (cock steps, the fire's stage 2), tow, reel in, the final approach.",
-         how="A screw collar on the drum shaft (2 starts, lead 36, 45 deg flanks) is held back by a light finger, so the "
-             "turning screw moves it: BACKWARD into the drum's 6 dog teeth (the line's pull drives it deeper), FORWARD out "
-             "against the mid cheek in 29 wiper deg. The sleeve's 36 deg of play makes every forward run free the drum "
-             "before the launcher moves. The worm holds the tow.",
-         note="No pulley anywhere on the line: drum top, pusher hole and tail knot are on one straight line."),
-    dict(key="rail", title="Rail, fixed at 34 deg", phase="flight",
-         parts=["launch_rail_*", "launch_end_block", "launch_muzzle_*", "launch_line_*", "launch_dart"],
-         job="Carries the carriage and the dart; the end block holds it at 34 deg (no aim).",
+         job="Winds the line on BACKWARD turns and lets it run freely on FORWARD ones, so the drum spins up with the dart.",
+         drive="Second ring of teeth on the main gear (30), big winch gear (76), 16 teeth on the winch shaft: 1.875 turns of the drum for one of the main shaft.",
+         when="Slack after every step of the draw, tow, reel in, the last bit into the launcher.",
+         how="A collar sits on a coarse screw on the winch shaft; a soft finger brakes it, so the turning screw moves it: BACKWARD into the "
+             "drum's six teeth (the pull of the line only drives it deeper), FORWARD out again. A second soft finger brakes "
+             "the free drum lightly, so no loose loops form.",
+         note="No pulley on the line: top of the drum, hole in the yoke and tail of the dart are on one straight line."),
+    dict(key="rail", title="Rail and side plates", phase="flight",
+         parts=["launch_rail_*", "launch_side_*", "launch_winch_key_*", "launch_line_*", "launch_dart"],
+         job="Carries the sled and the dart at a fixed 34 deg.",
          drive="None (fixed).", when="Always.",
-         how="The rail pivots on the launch sleeve; the end block carries the sleeve end and, with its pad screwed to the "
-             "rail wall, fixes the pitch; the winch drum hangs on the rail's rear end, so the line runs straight from the "
-             "drum top through the pusher hole to the dart tail.",
-         note="Range about 6.8 m with the 1.5 N drag pad (physics, 3 springs, 18 J)."),
-    dict(key="sensors", title="Switches", phase="approach",
-         parts=["launch_sw_*", "drum_index_*", "launch_seat_*"],
-         job="SW_HOME (carriage home), SW_SEATED (dart seated), SW_INDEX (wiper angle, 6 per turn).",
-         drive="Printed contacts (M3 screw head on an M3 nut), ESP32 pull-ups.", when="Every move.",
-         how="SW_HOME opening = cock reference; SW_SEATED stops the reload; SW_INDEX counts the angle.", note=""),
+         how="The rail is two prints between two flat side plates: square lugs in square holes take the load, six screws only hold them "
+             "together. The feet of the side plates hook under two bridges on the deck, one screw at the front of each.",
+         note="Distance on flat ground, with the line on, launcher on the ground: about 1.9 m with one spring, 4.3 m with two, 5.8 m with three."),
+    dict(key="sensors", title="Contact levers", phase="approach",
+         parts=["launch_sw_*", "winch_sw_*"],
+         job="Three printed levers with two screws as contact: sled at the front, dart lying in the launcher, and six clicks per turn of the main gear.",
+         drive="The moving part presses them.", when="Every move.",
+         how="Pins 21 (sled), 41 (dart), 40 (clicks), each against GND. Together with the motor current they tell the program where everything is.", note=""),
 ]
 
 
@@ -240,8 +230,8 @@ def groups(names) -> list:
         out.append({**m, "parts": ps})
     fr = FRAME
     if mechs is MECHS_D51:
-        fr = dict(FRAME, how="Two deck tiles bolt to the rover. The motor plate and leg hold the wiper; the electronics bay "
-                             "(under the rail) holds the ESP32-S3 and the BTS7960 driver.")
+        fr = dict(FRAME, how="Two deck tiles hook together and are screwed to the rover. On them: the launcher's feet, the motor plate, the gear stand, "
+                             "the electronics box (computer board ESP32-S3, motor driver, 20 A fuse) and the rim for the Jetson.")
     out.append({**fr, "parts": [n for n in names if n not in claimed]})
     return out
 
@@ -281,7 +271,7 @@ def shots(out: str) -> list:
     os.makedirs(sd, exist_ok=True)
     url = "file://" + os.path.abspath(os.path.join(out, "sim.html"))
     job, files = [], []
-    for m in MECHS + [FRAME]:
+    for m in groups([p["name"] for p in json.load(open(os.path.join(out, "asm.json")))["parts"]]):
         p = ph.get(m["phase"]) or {}
         t = 0.5 * (p.get("t0", 0.0) + p.get("t1", 0.0))
         f = os.path.join(sd, f"mech_{m['key']}.png")

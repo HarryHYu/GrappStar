@@ -607,7 +607,7 @@ def parts(P):
         notes="Loose ring in front of the big winch gear; a bit of filament through the post keeps both on")
     add("winch_bushing", bushing_solid(P), "PPA-CF", place=tf.mul(W, tf.T(U_D, -n["Y0"], n["w_d"]), tf.Rx(-90)), R=tf.Rx(180), color="#3a3f45",
         notes="Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out")
-    add("winch_frame", frame_solid(P), "PLA", place=W, R=tf.Ry(90), rz=45.0, color="#aab4be", infill=0.4,
+    add("winch_frame", frame_solid(P), "PLA", place=W, R=tf.Ry(90), rz=45.0, color="#aab4be", infill=1.0,
         notes="Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), "
               "stands on a table on its floor; prints standing on its bolting face, no support")
     fi = finger_solid(P)
@@ -615,7 +615,7 @@ def parts(P):
         add(f"winch_finger_{nm}", fi, "TPU", place=finger_place(P, yc, back), R=tf.Rx(90), color="#e0b040",
             notes="Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: " + (
                 "holds the collar back a little so that it screws along the shaft" if nm == "collar" else "a light brake on the drum, so the line does not overrun"))
-    add("winch_bracket", bracket_solid(P), "PLA", R=tf.Rx(-90), color="#9aa4ae", infill=0.4,
+    add("winch_bracket", bracket_solid(P), "PLA", R=tf.Rx(-90), color="#9aa4ae", infill=1.0,
         notes="Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying "
               "on its front face, no support")
     lv = D54.lever_solid(P)

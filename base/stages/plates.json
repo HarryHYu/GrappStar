@@ -1,0 +1,895 @@
+{
+ "1": {
+  "1a_fit_test_PLA": {
+   "material": "PLA",
+   "time_h": 3.86,
+   "grams": 113.5,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": true,
+   "supports": false,
+   "items": [
+    {
+     "name": "holes",
+     "qty": 1,
+     "volume_mm3": 19410.0,
+     "model": [
+      "holes"
+     ]
+    },
+    {
+     "name": "seats",
+     "qty": 1,
+     "volume_mm3": 9619.9,
+     "model": [
+      "seats"
+     ]
+    },
+    {
+     "name": "plug",
+     "qty": 1,
+     "volume_mm3": 10703.3,
+     "model": [
+      "plug"
+     ]
+    },
+    {
+     "name": "stub",
+     "qty": 1,
+     "volume_mm3": 8889.1,
+     "model": [
+      "stub"
+     ]
+    },
+    {
+     "name": "block",
+     "qty": 1,
+     "volume_mm3": 11583.1,
+     "model": [
+      "block"
+     ]
+    },
+    {
+     "name": "strap",
+     "qty": 1,
+     "volume_mm3": 6427.5,
+     "model": [
+      "strap"
+     ]
+    },
+    {
+     "name": "track",
+     "qty": 1,
+     "volume_mm3": 14230.8,
+     "model": [
+      "track"
+     ]
+    },
+    {
+     "name": "runner",
+     "qty": 1,
+     "volume_mm3": 7910.9,
+     "model": [
+      "runner"
+     ]
+    }
+   ]
+  },
+  "1b_fit_test_PPACF": {
+   "material": "PPA-CF",
+   "time_h": 2.03,
+   "grams": 45.8,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": true,
+   "supports": false,
+   "items": [
+    {
+     "name": "seats",
+     "qty": 1,
+     "volume_mm3": 9619.9,
+     "model": [
+      "seats"
+     ]
+    },
+    {
+     "name": "plug",
+     "qty": 1,
+     "volume_mm3": 10703.3,
+     "model": [
+      "plug"
+     ]
+    },
+    {
+     "name": "stub",
+     "qty": 1,
+     "volume_mm3": 8889.1,
+     "model": [
+      "stub"
+     ]
+    },
+    {
+     "name": "runner",
+     "qty": 1,
+     "volume_mm3": 7910.9,
+     "model": [
+      "runner"
+     ]
+    }
+   ]
+  }
+ },
+ "2": {
+  "2a_shaft_and_arm": {
+   "material": "PLA",
+   "time_h": 3.97,
+   "grams": 146.5,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "motor_shaft",
+     "qty": 1,
+     "volume_mm3": 24508.3,
+     "model": [
+      "motor_shaft"
+     ]
+    },
+    {
+     "name": "motor_puck",
+     "qty": 1,
+     "volume_mm3": 10464.3,
+     "model": [
+      "motor_puck"
+     ]
+    },
+    {
+     "name": "motor_pinion",
+     "qty": 1,
+     "volume_mm3": 19465.4,
+     "model": [
+      "motor_pinion"
+     ]
+    },
+    {
+     "name": "test_arm",
+     "qty": 1,
+     "volume_mm3": 60365.7,
+     "model": [
+      "test_arm"
+     ]
+    },
+    {
+     "name": "drill_guide",
+     "qty": 1,
+     "volume_mm3": 1371.4,
+     "model": [
+      "drill_guide"
+     ]
+    },
+    {
+     "name": "ring_04",
+     "qty": 1,
+     "volume_mm3": 243.8,
+     "model": [
+      "ring_04"
+     ]
+    },
+    {
+     "name": "ring_08",
+     "qty": 1,
+     "volume_mm3": 487.7,
+     "model": [
+      "ring_08"
+     ]
+    }
+   ]
+  },
+  "2b_motor_plate": {
+   "material": "PLA",
+   "time_h": 5.01,
+   "grams": 226.3,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "motor_plate",
+     "qty": 1,
+     "volume_mm3": 180895.2,
+     "model": [
+      "motor_plate"
+     ]
+    }
+   ]
+  },
+  "2c_check_sheet": {
+   "material": "PLA",
+   "time_h": 0.17,
+   "grams": 4.8,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "check_sheet",
+     "qty": 1,
+     "volume_mm3": 3821.6,
+     "model": [
+      "check_sheet"
+     ]
+    }
+   ]
+  },
+  "2d_cover_and_disc": {
+   "material": "PLA",
+   "time_h": 3.07,
+   "grams": 115.5,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "motor_cover",
+     "qty": 1,
+     "volume_mm3": 76022.8,
+     "model": [
+      "motor_cover"
+     ]
+    },
+    {
+     "name": "motor_disc",
+     "qty": 1,
+     "volume_mm3": 16065.7,
+     "model": [
+      "motor_disc"
+     ]
+    }
+   ]
+  },
+  "2e_final_set": {
+   "material": "PPA-CF",
+   "time_h": 6.77,
+   "grams": 177.9,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "motor_cover",
+     "qty": 1,
+     "volume_mm3": 76022.8,
+     "model": [
+      "motor_cover"
+     ]
+    },
+    {
+     "name": "motor_disc",
+     "qty": 1,
+     "volume_mm3": 16065.7,
+     "model": [
+      "motor_disc"
+     ]
+    },
+    {
+     "name": "motor_puck",
+     "qty": 1,
+     "volume_mm3": 10464.3,
+     "model": [
+      "motor_puck"
+     ]
+    },
+    {
+     "name": "motor_shaft",
+     "qty": 1,
+     "volume_mm3": 24508.3,
+     "model": [
+      "motor_shaft"
+     ]
+    },
+    {
+     "name": "motor_pinion",
+     "qty": 1,
+     "volume_mm3": 19465.4,
+     "model": [
+      "motor_pinion"
+     ]
+    }
+   ]
+  }
+ },
+ "3": {
+  "3a_frame_and_crank": {
+   "material": "PLA",
+   "time_h": 5.94,
+   "grams": 200.9,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "winch_frame",
+     "qty": 1,
+     "volume_mm3": 104539.8,
+     "model": [
+      "winch_frame"
+     ]
+    },
+    {
+     "name": "hand_crank",
+     "qty": 1,
+     "volume_mm3": 55298.4,
+     "model": [
+      "hand_crank"
+     ]
+    }
+   ]
+  },
+  "3b_winch_try": {
+   "material": "PLA",
+   "time_h": 4.13,
+   "grams": 148.6,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": true,
+   "supports": false,
+   "items": [
+    {
+     "name": "winch_shaft",
+     "qty": 1,
+     "volume_mm3": 56421.8,
+     "model": [
+      "winch_shaft"
+     ]
+    },
+    {
+     "name": "winch_collar",
+     "qty": 1,
+     "volume_mm3": 22948.7,
+     "model": [
+      "winch_collar"
+     ]
+    },
+    {
+     "name": "winch_drum",
+     "qty": 1,
+     "volume_mm3": 32623.0,
+     "model": [
+      "winch_drum"
+     ]
+    },
+    {
+     "name": "winch_bushing",
+     "qty": 1,
+     "volume_mm3": 6109.4,
+     "model": [
+      "winch_bushing"
+     ]
+    }
+   ]
+  },
+  "3c_soft_fingers": {
+   "material": "TPU",
+   "time_h": 0.46,
+   "grams": 5.4,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "soft_finger",
+     "qty": 2,
+     "volume_mm3": 2164.6,
+     "model": [
+      "winch_finger_drum",
+      "winch_finger_collar"
+     ]
+    }
+   ]
+  },
+  "3d_winch_final": {
+   "material": "PPA-CF",
+   "time_h": 6.3,
+   "grams": 163.2,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": true,
+   "supports": false,
+   "items": [
+    {
+     "name": "winch_shaft",
+     "qty": 1,
+     "volume_mm3": 56421.8,
+     "model": [
+      "winch_shaft"
+     ]
+    },
+    {
+     "name": "winch_collar",
+     "qty": 1,
+     "volume_mm3": 22948.7,
+     "model": [
+      "winch_collar"
+     ]
+    },
+    {
+     "name": "winch_drum",
+     "qty": 1,
+     "volume_mm3": 32623.0,
+     "model": [
+      "winch_drum"
+     ]
+    },
+    {
+     "name": "winch_bushing",
+     "qty": 1,
+     "volume_mm3": 6109.4,
+     "model": [
+      "winch_bushing"
+     ]
+    },
+    {
+     "name": "winch_gear",
+     "qty": 1,
+     "volume_mm3": 15577.5,
+     "model": [
+      "winch_gear"
+     ]
+    }
+   ]
+  }
+ },
+ "4": {
+  "4a_deck_big": {
+   "material": "PLA",
+   "time_h": 10.05,
+   "grams": 558.2,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "frame_deck_1",
+     "qty": 1,
+     "volume_mm3": 449601.5,
+     "model": [
+      "frame_deck_1"
+     ]
+    }
+   ]
+  },
+  "4b_rails": {
+   "material": "PLA",
+   "time_h": 18.06,
+   "grams": 560.4,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": true,
+   "supports": false,
+   "items": [
+    {
+     "name": "launch_rail_rear",
+     "qty": 1,
+     "volume_mm3": 178226.1,
+     "model": [
+      "launch_rail_rear"
+     ]
+    },
+    {
+     "name": "launch_rail_front",
+     "qty": 1,
+     "volume_mm3": 264968.5,
+     "model": [
+      "launch_rail_front"
+     ]
+    }
+   ]
+  },
+  "4c_deck_small_and_tools": {
+   "material": "PLA",
+   "time_h": 10.83,
+   "grams": 498.7,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "frame_deck_2",
+     "qty": 1,
+     "volume_mm3": 111713.6,
+     "model": [
+      "frame_deck_2"
+     ]
+    },
+    {
+     "name": "launch_spacer_big",
+     "qty": 1,
+     "volume_mm3": 10742.4,
+     "model": [
+      "launch_spacer_big"
+     ]
+    },
+    {
+     "name": "launch_spacer_drive",
+     "qty": 1,
+     "volume_mm3": 11878.5,
+     "model": [
+      "launch_spacer_drive"
+     ]
+    },
+    {
+     "name": "square_block",
+     "qty": 2,
+     "volume_mm3": 1496.4,
+     "model": [
+      "launch_winch_key_l",
+      "launch_winch_key_r"
+     ]
+    },
+    {
+     "name": "safety_bar",
+     "qty": 1,
+     "volume_mm3": 35317.1,
+     "model": [
+      "safety_bar"
+     ]
+    },
+    {
+     "name": "crank_extension",
+     "qty": 1,
+     "volume_mm3": 21503.1,
+     "model": [
+      "crank_extension"
+     ]
+    },
+    {
+     "name": "dummy_dart",
+     "qty": 1,
+     "volume_mm3": 205645.2,
+     "model": [
+      "dummy_dart"
+     ]
+    }
+   ]
+  },
+  "4d_side_left": {
+   "material": "PLA",
+   "time_h": 4.73,
+   "grams": 212.9,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "launch_side_l",
+     "qty": 1,
+     "volume_mm3": 170223.9,
+     "model": [
+      "launch_side_l"
+     ]
+    }
+   ]
+  },
+  "4e_side_right": {
+   "material": "PLA",
+   "time_h": 4.48,
+   "grams": 198.8,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "launch_side_r",
+     "qty": 1,
+     "volume_mm3": 158877.4,
+     "model": [
+      "launch_side_r"
+     ]
+    }
+   ]
+  },
+  "4f_moving_try": {
+   "material": "PLA",
+   "time_h": 15.74,
+   "grams": 458.7,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": true,
+   "supports": false,
+   "items": [
+    {
+     "name": "launch_carriage",
+     "qty": 1,
+     "volume_mm3": 51961.9,
+     "model": [
+      "launch_carriage"
+     ]
+    },
+    {
+     "name": "launch_carriage_yoke",
+     "qty": 1,
+     "volume_mm3": 61602.0,
+     "model": [
+      "launch_carriage_yoke"
+     ]
+    },
+    {
+     "name": "launch_big_gear",
+     "qty": 1,
+     "volume_mm3": 124562.3,
+     "model": [
+      "launch_big_gear"
+     ]
+    },
+    {
+     "name": "launch_drive_gear",
+     "qty": 1,
+     "volume_mm3": 21702.6,
+     "model": [
+      "launch_drive_gear"
+     ]
+    },
+    {
+     "name": "launch_sleeve",
+     "qty": 1,
+     "volume_mm3": 49149.1,
+     "model": [
+      "launch_sleeve"
+     ]
+    },
+    {
+     "name": "launch_gear_stub",
+     "qty": 1,
+     "volume_mm3": 44838.0,
+     "model": [
+      "launch_gear_stub"
+     ]
+    },
+    {
+     "name": "spring_pin",
+     "qty": 4,
+     "volume_mm3": 2032.5,
+     "model": [
+      "launch_pin_yoke_l",
+      "launch_pin_yoke_r",
+      "launch_pin_gate_l",
+      "launch_pin_gate_r"
+     ]
+    }
+   ]
+  },
+  "4g_bumpers": {
+   "material": "TPU",
+   "time_h": 3.83,
+   "grams": 48.7,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "bumper",
+     "qty": 2,
+     "volume_mm3": 19414.7,
+     "model": [
+      "launch_bumper_l",
+      "launch_bumper_r"
+     ]
+    }
+   ]
+  },
+  "4h_moving_final": {
+   "material": "PPA-CF",
+   "time_h": 19.19,
+   "grams": 443.9,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": true,
+   "supports": false,
+   "items": [
+    {
+     "name": "launch_carriage",
+     "qty": 1,
+     "volume_mm3": 51961.9,
+     "model": [
+      "launch_carriage"
+     ]
+    },
+    {
+     "name": "launch_carriage_yoke",
+     "qty": 1,
+     "volume_mm3": 61602.0,
+     "model": [
+      "launch_carriage_yoke"
+     ]
+    },
+    {
+     "name": "launch_big_gear",
+     "qty": 1,
+     "volume_mm3": 124562.3,
+     "model": [
+      "launch_big_gear"
+     ]
+    },
+    {
+     "name": "launch_drive_gear",
+     "qty": 1,
+     "volume_mm3": 21702.6,
+     "model": [
+      "launch_drive_gear"
+     ]
+    },
+    {
+     "name": "launch_sleeve",
+     "qty": 1,
+     "volume_mm3": 49149.1,
+     "model": [
+      "launch_sleeve"
+     ]
+    },
+    {
+     "name": "launch_gear_stub",
+     "qty": 1,
+     "volume_mm3": 44838.0,
+     "model": [
+      "launch_gear_stub"
+     ]
+    },
+    {
+     "name": "spring_pin",
+     "qty": 4,
+     "volume_mm3": 2032.5,
+     "model": [
+      "launch_pin_yoke_l",
+      "launch_pin_yoke_r",
+      "launch_pin_gate_l",
+      "launch_pin_gate_r"
+     ]
+    }
+   ]
+  }
+ },
+ "5": {
+  "5a_gear_stand": {
+   "material": "PLA",
+   "time_h": 4.17,
+   "grams": 167.3,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "winch_bracket",
+     "qty": 1,
+     "volume_mm3": 133394.1,
+     "model": [
+      "winch_bracket"
+     ]
+    }
+   ]
+  },
+  "5b_big_winch_gear": {
+   "material": "PLA",
+   "time_h": 5.36,
+   "grams": 177.0,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "winch_idler",
+     "qty": 1,
+     "volume_mm3": 127431.6,
+     "model": [
+      "winch_idler"
+     ]
+    },
+    {
+     "name": "winch_idler_cap",
+     "qty": 1,
+     "volume_mm3": 706.2,
+     "model": [
+      "winch_idler_cap"
+     ]
+    },
+    {
+     "name": "lever",
+     "qty": 3,
+     "volume_mm3": 3806.4,
+     "model": [
+      "launch_sw_home",
+      "launch_sw_seated",
+      "winch_sw_index"
+     ]
+    },
+    {
+     "name": "frame_ebay_esp_clamp",
+     "qty": 1,
+     "volume_mm3": 1308.1,
+     "model": [
+      "frame_ebay_esp_clamp"
+     ]
+    }
+   ]
+  },
+  "5c_main_gear_lid": {
+   "material": "PLA",
+   "time_h": 7.18,
+   "grams": 291.1,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "drum_coupler",
+     "qty": 1,
+     "volume_mm3": 187949.9,
+     "model": [
+      "drum_coupler"
+     ]
+    },
+    {
+     "name": "frame_ebay_lid",
+     "qty": 1,
+     "volume_mm3": 44575.4,
+     "model": [
+      "frame_ebay_lid"
+     ]
+    }
+   ]
+  },
+  "5d_box": {
+   "material": "PLA",
+   "time_h": 5.47,
+   "grams": 172.9,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": false,
+   "supports": false,
+   "items": [
+    {
+     "name": "frame_ebay",
+     "qty": 1,
+     "volume_mm3": 139551.6,
+     "model": [
+      "frame_ebay"
+     ]
+    }
+   ]
+  },
+  "5e_main_shaft": {
+   "material": "PPA-CF",
+   "time_h": 1.57,
+   "grams": 41.9,
+   "infill": "100 %",
+   "layer": "0.2 mm",
+   "brim": true,
+   "supports": false,
+   "items": [
+    {
+     "name": "drum_shaft",
+     "qty": 1,
+     "volume_mm3": 34771.2,
+     "model": [
+      "drum_shaft"
+     ]
+    }
+   ]
+  }
+ }
+}

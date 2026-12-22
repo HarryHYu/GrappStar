@@ -87,6 +87,15 @@ SETTINGS = {
 }
 
 
+# the test stages' plates (tools.stages): everything solid, nothing with supports
+STAGE_SETTINGS = {
+    "PLA": ["0.4 mm nozzle, 0.2 mm layers, 100 % infill, no supports", "Nozzle 220 C, bed 55 to 60 C, textured plate", "Brim 5 mm where the plate table says so"],
+    "PPA-CF": ["Hardened steel nozzle, never a brass one. 0.2 mm layers, 100 % infill, no supports", "Dry the filament first (80 C for 8 h or more) and print from a dry box",
+               "Enclosure closed", "Nozzle and bed temperature as on the spool label (about 300 C and 100 C)", "Brim 5 mm where the plate table says so"],
+    "TPU": ["0.2 mm layers, 100 % infill, no supports", "Slowly, from an outside spool, not through the AMS", "Nozzle 220 to 230 C, bed 35 to 45 C"],
+}
+
+
 # ---------------------------------------------------------------------------------------------- shared helpers
 def clean(s) -> str:
     """Text for the outputs: no em or en dashes. An em dash or horizontal bar (and a spaced en or figure dash) becomes
@@ -496,9 +505,15 @@ ESTIMATE_NOTE = ("Masses and times are rough estimates: walls and infill per mat
                  "volume at a typical print rate plus {:g} s per 0.2 mm layer, the layer time counted once per plate.")
 
 
+STAGE_NOTE = ("The plates are the ones of the test stages in base/stages: print them in the order of the stage sheets (1 to 5). Time and "
+              "weight of a plate come from the slicer. The parts table lists the finished machine: volume, and mass at 100 % infill; its times "
+              "are rough estimates for one part alone.")
+
+
 def sheet_md(rep):
+    head = (STAGE_NOTE if rep.get("stages") else ESTIMATE_NOTE.format(LAYER_S))
     L = ["# Print sheet", "", f"Generated {rep['created']}. Bed {rep['bed'][0]:g} x {rep['bed'][1]:g} x {rep['bed'][2]:g} mm "
-         f"(Bambu X2D). " + ESTIMATE_NOTE.format(LAYER_S), ""]
+         f"(Bambu X2D). " + head, ""]
     if rep["errors"]:
         L += ["## Errors", ""] + [f"- {clean(e)}" for e in rep["errors"]] + [""]
     if rep["warnings"]:
@@ -513,7 +528,9 @@ def sheet_md(rep):
         L.append(f"- **{r['name']}**: {clean(r['orientation'])}" + (" 100 % infill." if r.get("infill", 0) >= 0.99 else "")
                  + (f" {clean(r['notes'])}" if r["notes"] else ""))
     L += ["", "## Plates", "", "| plate | material | objects | mass g | time h |", "|---|---|---|---|---|"]
-    for pl in rep["plates"]:
+    for pl in rep["plates"] if rep.get("stages") else []:
+        L.append(f"| {pl['file']} | {pl['material']}{', brim' if pl.get('brim') else ''} | {', '.join(pl['objects'])} | {pl['mass_g']:.0f} | {pl['time_h']:.1f} |")
+    for pl in rep["plates"] if not rep.get("stages") else []:
         L.append(f"| {pl['file']} | {pl['material']} | {len(pl['items'])}: {', '.join(pl['objects'])} | "
                  f"{pl['mass_g']:.0f} | {pl['time_h']:.1f} |")
     L += ["", "## Totals on the plates", ""]
@@ -528,7 +545,7 @@ def sheet_md(rep):
     L += ["", "## Recommended settings", ""]
     for mat in materials_of(rep):
         L.append(f"### {mat}")
-        L += [f"- {s}" for s in SETTINGS.get(mat, ["Use the filament maker's profile"])]
+        L += [f"- {s}" for s in (STAGE_SETTINGS if rep.get("stages") else SETTINGS).get(mat, ["Use the filament maker's profile"])]
         L.append("")
     return "\n".join(L) + "\n"
 
@@ -543,7 +560,7 @@ def sheet_pdf(fn, rep, pack_dir):
     st, P, tbl, note = pdf_kit()
     S = [P("Print sheet", "H1"),
          P(f"Generated {rep['created']}. Bed {rep['bed'][0]:g} x {rep['bed'][1]:g} x {rep['bed'][2]:g} mm (Bambu X2D). "
-           + ESTIMATE_NOTE.format(LAYER_S))]
+           + (STAGE_NOTE if rep.get("stages") else ESTIMATE_NOTE.format(LAYER_S)))]
     if rep["errors"]:
         S.append(P("Errors", "H2"))
         S += [P(e) for e in rep["errors"]]
@@ -563,8 +580,9 @@ def sheet_pdf(fn, rep, pack_dir):
     S.append(P("Plates", "H2"))
     rows = [["plate", "material", "objects", "mass g", "time h"]]
     for pl in rep["plates"]:
-        rows.append([pl["file"], pl["material"], len(pl["items"]), f"{pl['mass_g']:.0f}", f"{pl['time_h']:.1f}"])
-    S.append(tbl(rows, [60, 25, 20, 25, 25]))
+        rows.append([pl["file"], pl["material"] + (", brim" if pl.get("brim") else ""), ", ".join(pl["objects"]) if rep.get("stages") else len(pl["items"]),
+                     f"{pl['mass_g']:.0f}", f"{pl['time_h']:.1f}"])
+    S.append(tbl(rows, [62, 22, 68, 14, 14] if rep.get("stages") else [60, 25, 20, 25, 25]))
     S.append(P("Totals on the plates", "H2"))
     rows = [["material", "objects", "plates", "mass g", "filament m", "time h"]]
     for mat, t in rep["totals"].items():
@@ -579,12 +597,12 @@ def sheet_pdf(fn, rep, pack_dir):
     S.append(P("Recommended settings", "H2"))
     for mat in materials_of(rep):
         S.append(P(mat, "H3"))
-        S += [P("- " + s) for s in SETTINGS.get(mat, ["Use the filament maker's profile"])]
-    for pl in rep["plates"]:
+        S += [P("- " + s) for s in (STAGE_SETTINGS if rep.get("stages") else SETTINGS).get(mat, ["Use the filament maker's profile"])]
+    for pl in rep["plates"] if not rep.get("stages") else []:
         S.append(PageBreak())
         S.append(P(f"{pl['file']}", "H2"))
         S.append(P(f"{pl['material']}, {len(pl['items'])} objects, about {pl['mass_g']:.0f} g and {pl['time_h']:.1f} h."))
-        png = os.path.join(pack_dir, "plates", pl["png"])
+        png = os.path.join(pack_dir, "plates", pl["png"] or "-")
         if os.path.exists(png):
             S.append(pdf_image(png, 160, 200))
     if note:
@@ -612,7 +630,45 @@ def _round_totals(tot, keep_parts):
             t.pop("parts")
 
 
-def run(out, pack_dir, only=None, spacing=5.0, margin=5.0, log=print) -> dict:
+def stage_plates(rep, stages_dir):
+    """The plates of the test stages (stages/*/*.3mf, made and sliced by tools.stages) instead of plates made here: one set of
+    files, no second one that differs. Checked against the model: every printed part must be on a plate, in its material, in
+    the right number, and with the volume the model has now (otherwise the plate is older than the model)."""
+    d = load_json(os.path.join(stages_dir, "plates.json"))
+    if not d:
+        rep["errors"].append(f"no {stages_dir}/plates.json: run python -m tools.stages 1 2 3 4 5")
+        return
+    have = {}
+    for k in sorted(d):
+        for name, q in d[k].items():
+            fn = sorted(glob.glob(os.path.join(stages_dir, f"{k}_*", name + ".3mf")))
+            if not fn:
+                rep["errors"].append(f"{name}.3mf is in plates.json but not in the stage's folder")
+                continue
+            objs = [i["name"] + (f" x{i['qty']}" if i["qty"] > 1 else "") for i in q["items"]]
+            n = sum(i["qty"] for i in q["items"])
+            m = count_3mf_items(fn[0])
+            if m != n:
+                rep["errors"].append(f"{name}.3mf holds {m} objects, expected {n}")
+            rep["plates"].append(dict(file=os.path.relpath(fn[0], stages_dir), png=None, stage=k, material=q["material"], items=q["items"],
+                                      objects=objs, build_items=m, solo=False, mass_g=q["grams"], time_h=q["time_h"], brim=q.get("brim", False)))
+            t = _add(rep["totals"], q["material"], q["grams"], q["time_h"], n)
+            t["plates"] += 1
+            for i in q["items"]:
+                for part in i["model"]:
+                    have.setdefault(part, []).append((q["material"], i["volume_mm3"], name))
+    for r in rep["parts"]:
+        r["infill"], r["walls"] = 1.0, None
+        r["supports"] = "no" + (" (short bridges only, sliced and looked at)" if (r["overhang_mm2"] or 0) > SUPPORT_MM2 else "")
+        hits = [h for h in have.get(r["name"], []) if h[0] == r["material"]]
+        if not hits:
+            rep["errors"].append(f"{r['name']} ({r['material']}) is on no stage plate")
+        for mat, v, name in hits:
+            if abs(v / 1000.0 - r["volume_cm3"]) > 0.02 + 0.002 * r["volume_cm3"]:
+                rep["errors"].append(f"{name}.3mf is older than the model: {r['name']} has {v / 1000.0:.2f} cm3 there and {r['volume_cm3']:.2f} now")
+
+
+def run(out, pack_dir, only=None, spacing=5.0, margin=5.0, log=print, stages=None) -> dict:
     from tools.params import load_params
     P = load_params()
     bed = tuple(getattr(P, "BED", BED))
@@ -664,8 +720,11 @@ def run(out, pack_dir, only=None, spacing=5.0, margin=5.0, log=print) -> dict:
                                  overhang_mm2=oh, supports=sup, orientation=orient, notes=clean(p.get("notes", "")),
                                  watertight=wt, stl=f"stl/{name}.stl"))
     rep["parts"].sort(key=lambda r: (MAT_ORDER.index(r["material"]) if r["material"] in MAT_ORDER else 99, -r["volume_cm3"]))
-    plates, errs = pack_plates(rep["parts"], bed, spacing, margin, rep["warnings"])
+    plates, errs = pack_plates(rep["parts"], bed, spacing, margin, rep["warnings"]) if not stages else ([], [])
     rep["errors"] += errs
+    if stages:
+        rep["stages"] = os.path.relpath(stages, BASE)
+        stage_plates(rep, stages)
     byname = {r["name"]: r for r in rep["parts"]}
     qty_of = {n: r["qty"] for n, r in byname.items()}
     placed = {n: 0 for n in byname}
@@ -690,7 +749,7 @@ def run(out, pack_dir, only=None, spacing=5.0, margin=5.0, log=print) -> dict:
                                   objects=names, build_items=n, solo=bool(pl.get("solo")), mass_g=round(sum(masses), 1),
                                   time_h=round(th, 2)))
     for r in rep["parts"]:
-        miss = r["qty"] - placed[r["name"]]
+        miss = 0 if stages else r["qty"] - placed[r["name"]]
         if miss > 0:
             _add(rep["unplaced_totals"], r["material"], r["mass_g"] * miss, r["time_h"] * miss, miss, r["name"])
     _round_totals(rep["totals"], False)
@@ -722,8 +781,9 @@ def main(argv=None):
     ap.add_argument("--only", default="")
     ap.add_argument("--spacing", type=float, default=5.0)
     ap.add_argument("--margin", type=float, default=5.0)
+    ap.add_argument("--stages", default="", help="take the plates of the test stages (folder with plates.json) instead of making plates")
     a = ap.parse_args(argv)
-    rep = run(a.out, a.pack, a.only, a.spacing, a.margin)
+    rep = run(a.out, a.pack, a.only, a.spacing, a.margin, stages=a.stages or None)
     return 2 if rep["errors"] else 0
 
 

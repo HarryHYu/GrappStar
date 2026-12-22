@@ -45,30 +45,35 @@ SAFETY = [
 
 
 D51_SUMMARY = [
-    "One 12 V wiper motor drives everything; nothing shifts. Its direction picks the job.",
-    "FORWARD (BTS7960 RPWM, GPIO4): sprag #1 in the 26T drive gear locks and turns the big gear. The rack draws the "
-    "carriage back 241 mm against three Century C-243 springs (the third on the centreline over the dart). The cock "
-    "stops at 411 deg of drive (READY); the big gear's cut last tooth lets go at 432.7 deg (the shot) and the gear runs "
-    "on to rest at 553.8 deg. The sleeve's hex ring has 36 deg of play on the shaft: every forward run after a backward "
-    "one turns the reel side first.",
-    "BACKWARD (LPWM, GPIO5): sprag #1 freewheels and sprag #2, a backstop in the big gear hub on a fixed stub, holds "
-    "the big gear, so the carriage stays where it is. The D52 WINCH DRUM hangs behind the rail's rear end, its shaft "
-    "along the wiper shaft: the coupler's 30T gear drives an idler 76T and the drum gear 16T (drum 1.875 x wiper). A "
-    "screw collar on the drum shaft (2 starts, lead 36, 45 deg flanks) is held back by a light finger, so the screw moves "
-    "it: BACKWARD it screws into the drum's 6 dog teeth and the drum winds; FORWARD it screws out in 29 deg and the drum "
-    "is free, with a light drag pad on its rim.",
-    "Stopped: the self-locking worm holds the cock and the tow. There is no de-cock: a cocked launcher is emptied by "
-    "firing it with the tether tied on.",
-    "Mission: cock in 24 steps of 17 deg, each followed by a take-up (backward) that winds the 10 mm the step left "
-    "slack; FIRE in three stages: forward to the plateau (428.5), a take-up at full draw, then forward through the play "
-    "to the release, so the line is taut at the shot and the free drum spins up with the dart (8 N peak, no snatch); "
-    "flight, anchor, tow (40 N default, cap 50 N at the dart), release, reel in, final approach until SW_SEATED, cock "
-    "again. The rail is fixed at 34 deg by the end block: about 6.8 m with the 1.5 N drag pad.",
-    "Line: it leaves the TOP of the drum tangentially ON the line axis, then STRAIGHT along the rail through the yoke "
-    "post hole and the pusher hole to the dart's tail tie: no pulley and no bend; only the lip roller at the carriage "
-    "front carries the line down to a dart on the ground. Contacts: SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 "
-    "(6 per wiper turn). The Jetson Orin Nano sits on the deck front, its ports at the front edge.",
-    "Full spec: base/spec/D51.md. Decisions D51 to D52 in base/spec/DECISIONS.md.",
+    "One 12 V car wiper motor does everything. Only its white wheel turns: a printed cover replaces the steel one, a disc "
+    "on the wheel and a loose ring take a printed shaft along, and a small gear (16 teeth) on that shaft turns the main "
+    "gear (44 teeth). Two bits of plain 1.75 mm filament through the small gear are the fuse of the drive.",
+    "FORWARD (counter-clockwise, looked at from the left): the main shaft takes the launch sleeve along after 36 deg of play. "
+    "The one-way bearing in the drive gear grips and turns the big gear, whose teeth draw the sled back by 241 mm against one, two or three "
+    "springs. The draw stops at 411 deg of the main shaft. After 425 to 433 deg the big gear's gap without teeth comes round: the sled is free and shoots.",
+    "BACKWARD: the launcher stays where it is, held by the one-way bearing in the big gear (the backstop). The main gear "
+    "also turns the winch: big winch gear (76 teeth), then the 16 teeth on the winch shaft. A collar on a coarse screw walks "
+    "into the drum's six teeth when the shaft turns this way and the drum winds; turned the other way it walks out in "
+    "less than a tenth of a turn of the main shaft and the drum is free. Two soft fingers brake collar and drum a little.",
+    "Stopped, the worm in the motor holds everything. There is no way back from a drawn launcher: it is emptied by a shot. "
+    "Without power: pull the two bits of filament out of the small gear and turn on with the hand crank (stage 5 sheet, last page).",
+    "The line leaves the top of the drum and runs straight along the rail, through the yoke, to the hole in the dart's tail. "
+    "During the draw the motor takes up the slack after every step, and once more at full draw, so the line is not loose at the shot.",
+    "Three contact levers with a screw as contact: sled at the front (right lever), dart lying in the launcher (left lever), "
+    "six clicks per turn of the main gear (lever at the gear stand). The rail is fixed at 34 deg. The Jetson lies on the front of the deck.",
+    "Print and test it with the stage sheets in base/stages. This book is the reference: all parts, the complete order of "
+    "assembly and the result of the collision check. Guessed numbers: base/spec/ASSUMPTIONS.md. Full spec: base/spec/D51.md.",
+]
+D51_SAFETY = [
+    "Springs store up to 18 J, like a hammer blow. Safety glasses for everybody from the first spring on. Nobody in front, nobody within 2 m beside it.",
+    "Springs go on and come off only with the sled at the front.",
+    "Red safety bar through both walls of the rail, in front of the drawn yoke, before a hand comes near.",
+    "Drawn means loaded: only a shot empties it, with a dart or the dummy in it. Never shoot empty with springs on.",
+    "Battery unplugged whenever a hand, a wire or a tool is in the machine. The 20 A fuse plug is the emergency switch.",
+    "Keep hands, hair and loose cloth away from the gears and the drum while the motor can run. Never wind the line round a hand.",
+    "The bits of filament in the small gear are a fuse: always plain 1.75 mm PLA, never a screw or a nail.",
+    "Let hot printed parts and the nozzle cool. Print PPA-CF with the enclosure closed.",
+    "Charge LiPo batteries on something that cannot burn and never leave them charging alone.",
 ]
 
 
@@ -198,25 +203,18 @@ def run(out, only=None, title=None, pack_dir=None, log=print) -> str:
     S.append(PageBreak())
     # safety
     S.append(Pp("1. Safety", "H2"))
-    safety = SAFETY
-    if getattr(P, "BUILD", "") == "D51":           # D51: the backstop means a cocked launcher is emptied only by firing it
-        safety = [x if not x.startswith("Release the spring") else
-                  "D51 cannot de-cock: a cocked launcher is emptied only by firing it with the tether tied on. Work on "
-                  "the launcher only with the carriage home (SW_HOME closed) or the springs unhooked. No spring guard: "
-                  "nobody within 1 m beside the rail while it is cocked, and check all six spring hooks every session."
-                  for x in SAFETY]
+    safety = D51_SAFETY if getattr(P, "BUILD", "") == "D51" else SAFETY
     S += [Pp("- " + s) for s in safety]
     d51 = getattr(P, "BUILD", "") == "D51"
     if d51:                                        # D51 build sheet: the machine in one page instead of the D50 coupons
         S.append(Pp("2. The D51 base in one page", "H2"))
         for t in D51_SUMMARY:
             S.append(Pp(t))
-        try:                                       # how the in-line reel works (labelled sections, drawn from the CAD)
-            from tools import reel_figure
-            fig = reel_figure.make(out)
-            S += [PageBreak(), Pp("How the reel works", "H3"), pdf_image(fig, 178, 235)]
-        except Exception as e:                     # noqa: BLE001
-            print(f"WARNING: no reel figure: {type(e).__name__}: {e}")
+        for f, cap in (("5_all_together/img/unit.jpg", "The motor unit, pulled apart."), ("3_winch_by_hand/img/explode.jpg", "The winch, pulled apart."),
+                       ("4_launcher/img/explode.jpg", "The launcher without the deck.")):       # pictures of the stage sheets
+            f = os.path.join(BASE, "stages", f)
+            if os.path.exists(f):
+                S.append(KeepTogether([pdf_image(f, 165, 105), Pp(cap, "SM")]))
     else:
         # first print: the day-one risk coupons (base/pack/coupons/COUPON_TEST.md, written by tools.risk_coupon)
         S.append(Pp("2. First print: test coupons", "H2"))
@@ -239,7 +237,7 @@ def run(out, only=None, title=None, pack_dir=None, log=print) -> str:
     # print list
     S.append(Pp("4. Print list", "H2"))
     if pr:
-        S.append(Pp(f"{len(pr['parts'])} printed parts on {len(pr['plates'])} plates. The 3MF plates and STL files are in the print pack."))
+        S.append(Pp(f"{len(pr['parts'])} printed parts on {len(pr['plates'])} plates. " + ("The plates are the ones of the test stages (base/stages)." if d51 else "The 3MF plates and STL files are in the print pack.")))
         if d51:
             S.append(Pp("; ".join(f"{m}: {t['count']} objects on {t['plates']} plates, about {t['mass_g']:.0f} g, "
                                   f"{t['time_h']:.1f} h" for m, t in (pr.get("totals") or {}).items()) + "."))

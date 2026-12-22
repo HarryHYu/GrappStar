@@ -416,6 +416,39 @@ def trim(fn, pad=14, thr=246):
     return fn
 
 
+def sheet_md(fn, title, blocks):
+    """The same sheet as Markdown, beside its pictures (<stage>/img/<stage>.md): docs/build/make_guide.py puts these files into
+    the build guide, so the guide and the printed sheets cannot say different things. A picture's title is its width on paper."""
+    from tools import pack
+    d = os.path.join(os.path.dirname(fn), "img")
+    out = [f"# {title}"]
+    pic = lambda path, w, cap: f'![{cap}]({os.path.relpath(path, d)} "{w:.0f} mm")'
+    cell = lambda c: str(c).replace("|", "/").replace("\n", " ")
+    row = lambda r: "| " + " | ".join(cell(c) for c in r) + " |"
+    for b in blocks:
+        k = b[0]
+        if k == "h":
+            out.append("## " + b[1])
+        elif k == "p":
+            out.append(b[1])
+        elif k == "box":
+            out.append("> " + b[1])
+        elif k == "n":
+            out.append("\n".join(f"{i + 1}. {t}" for i, t in enumerate(b[1])))
+        elif k == "b":
+            out.append("\n".join(f"- {t}" for t in b[1]))
+        elif k == "img":
+            out.append(pic(b[1], b[2], (b[3] if len(b) > 3 else "") or ""))
+        elif k == "imgs":
+            w = b[2] / len(b[1]) - 2
+            out.append("\n".join([row([pic(q[0], w, "") for q in b[1]]), "|" + "---|" * len(b[1]), row([q[1] for q in b[1]])]))
+        elif k == "t":
+            out.append("\n".join([row(b[1][0]), "|" + "---|" * len(b[1][0])] + [row(r) for r in b[1][1:]]))
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, os.path.splitext(os.path.basename(fn))[0] + ".md"), "w", encoding="utf-8") as f:
+        f.write(pack.clean("\n\n".join(out)) + "\n")
+
+
 def sheet(fn, title, blocks):
     """Plain black PDF. blocks: ("h", text) heading, ("p", text), ("n", [texts]) numbered, ("b", [texts]) bullets,
     ("img", path, width mm[, caption]), ("t", rows, widths) table, ("pb",) page break, ("box", text) framed warning."""
@@ -424,6 +457,7 @@ def sheet(fn, title, blocks):
     from reportlab.lib.units import mm
     from reportlab.platypus import KeepTogether, PageBreak, Paragraph, Spacer, Table, TableStyle
     from tools import pack
+    sheet_md(fn, title, blocks)
     st, P, tbl, _ = pack.pdf_kit()
     reg, bold, _ = pack.fonts()
     st["B"] = ParagraphStyle("b2", fontName=reg, fontSize=11, leading=15.5, spaceAfter=4)
@@ -470,7 +504,7 @@ def sheet(fn, title, blocks):
             hold = []
         else:
             el += x
-    doc = pack.doc_template(fn, title, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=15 * mm, bottomMargin=14 * mm)
+    doc = pack.doc_template(fn, title, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=15 * mm, bottomMargin=14 * mm, invariant=1)
 
     def foot(c, d):
         c.setFont(reg, 8.5)

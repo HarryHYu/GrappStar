@@ -20,10 +20,16 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [BASE, os.path.join(BASE, "cad", "parts")]
 ZIP = "grappstar_d51_print_pack.zip"
 OTHER = [
-    ("Pull springs of about 245 mm (Century C-243 or the like)", "1 to 3", "between the front rail and the yoke; the machine works with 1, 2 or 3"),
+    ("Pull springs, 165 mm long and 16 mm thick (Century C-243, Bunnings 0487961)", "1 to 3", "between the front rail and the yoke; the machine works with 1, 2 or 3"),
     ("One-way bearing, 20 mm hole, 47 mm outside", "2", "one in the drive gear, one in the big gear"),
     ("Car wiper motor with its white wheel and its steel pin", "1", "behind the motor plate, printed cover instead of the steel one"),
     ("Filament 1.75 mm, plain PLA", "about 0.5 m", "keepers of pins and rings; two 30 mm bits are the fuse of the drive"),
+    ("Rope: Dyneema braid, 1 mm thick", "12 m", "on the drum; the other end is tied into the dart"),
+    ("Computer board ESP32-S3 DevKitC-1", "1", "electronics box"),
+    ("Motor driver BTS7960 (IBT-2, the one with the big heat sink)", "1", "electronics box"),
+    ("Fuse holder for a wire with a 20 A fuse", "1", "electronics box"),
+    ("Piece of hole board, 55 x 31 mm, with the resistors", "1", "electronics box (firmware/base/WIRING.md)"),
+    ("Thin wire", "about 3 m", "six wires for the three contact levers"),
     ("Cable ties", "2", "fuse holder in the box, strap of the Jetson"),
 ]
 
@@ -67,7 +73,7 @@ def main(argv=None):
     bom = os.path.join(out, "BOM.md")
     mark = "## Screws, inserts and the other things"
     if os.path.exists(bom):
-        txt = open(bom).read().split("\n" + mark)[0]
+        txt = open(bom).read().split("\n" + mark)[0].split("\n## Bought parts")[0]        # the model's list names drawn pieces (a spring is seven)
         t = HW.totals(P)
         rows = [f"| {r['stage']} | {r['place']} | {r['screws']} | {r['inserts'] or ''} | {r['into']} |" for r in HW.rows(P)]
         rows.append(f"| 1 | screw block of the fit test (its screws are used again) |  | {HW.COUPON_INSERTS} | |")

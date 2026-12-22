@@ -23,12 +23,14 @@ from __future__ import annotations
 
 import argparse
 import glob
+import io
 import json
 import math
 import os
 import re
 import sys
 import time
+import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -424,8 +426,15 @@ def write_3mf(fn, meshes):
     for nm, m in meshes:
         sc.add_geometry(m, node_name=nm, geom_name=nm)
     data = trimesh.exchange.threemf.export_3MF(sc)
-    with open(fn, "wb") as fh:
-        fh.write(data)
+    # trimesh gives every object and build item a new random UUID: replace them by numbered ones, so a plate that did not
+    # change is the same file (nothing refers to them)
+    n = iter(range(10 ** 6))
+    with zipfile.ZipFile(io.BytesIO(data)) as src, zipfile.ZipFile(fn, "w", zipfile.ZIP_DEFLATED) as dst:
+        for i in src.infolist():
+            b = src.read(i)
+            if i.filename.endswith(".model"):
+                b = re.sub(rb'UUID="[0-9a-fA-F-]{36}"', lambda m: b'UUID="%s"' % str(uuid.uuid5(uuid.NAMESPACE_OID, f"plate object {next(n)}")).encode(), b)
+            dst.writestr(zipfile.ZipInfo(i.filename, (1980, 1, 1, 0, 0, 0)), b, zipfile.ZIP_DEFLATED)
 
 
 def count_3mf_items(fn) -> int:

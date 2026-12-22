@@ -908,7 +908,7 @@ def _rod(a, b, r):
 
 
 def main(argv=None):
-    """stages.py 3 4: these stages.  FAST=1: keep the plates that are already written and sliced (only for work on the texts)."""
+    """stages.py 3 4: these stages (every plate is written, checked and sliced again, also when only a text changed)."""
     a = argv or sys.argv[1:]
     fn = os.path.join(STAGES, "plates.json")                  # what is on every plate, time, weight: read by tools/assumptions.py and tools/pack.py
     for k in a:

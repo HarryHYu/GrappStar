@@ -9,8 +9,9 @@ D bore and the holder's well stay vertical. Plus a PRESS row (the 0.05 press fit
 Rows:
   A  run    the pod axle journal (Ø9 + 0.3 / 0.4 / 0.5, horizontal, round as the frame's) and the leg coupler bore (Ø6 + the same,
             horizontal teardrop as the frame's): the Ø9 and Ø6 D pins must turn freely, no wobble
-  B  key    the arm head's D bore on the Ø9 D pin (vertical, as the arm prints) and the leg cheek's D bore on the Ø6 D pin (horizontal,
-            as the leg prints): + 0.1 / 0.2 / 0.3, slides on by hand, no turning play
+  B  key    the arm head's D bore on the Ø9 D pin (vertical, as the arm prints): + 0.1 / 0.2 / 0.3, slides on by hand, no turning
+            play; and (round 4) the leg cheek's SIX-FLAT bore on the six-flat Ø6 pin (horizontal, as the leg prints): the flats 0.02 /
+            0.03 / 0.05 over the pin's, round + 0.10: slides on by hand, no turning play (snug, like the stub sockets)
   C  insert heat-set insert holes Ø3.9 / 4.0 / 4.1 x 6, HORIZONTAL (four of the five are: caps, tail cover) and one
             vertical set (the holder's)
   D  pocket the holder's 12 x 10 well (+ 0.2 / 0.3 / 0.4 a side, vertical) and the drill can's D tube LYING DOWN with its round top
@@ -25,10 +26,13 @@ Rows:
             in when shaken and come out with an M3 screw threaded in and pulled
   J  snug   the leg coupler's stub socket (round 4, review N2): three horizontal D holes (flat down, as the coupler prints) Ø3.1 with the
             flat 0.02 / 0.03 / 0.05 over the N20 stub's: it slides on by hand, no turning play you can feel, and pulls off
+  K  grip   the drill leads' slot in the rail (round 4 review): an upright 2.0 wall with three 2.4 tall stadium slots 0.9 / 1.0 / 1.1
+            wide (the dart has 1.0), standing as the rail prints: two real Ø1.1 silicone leads one above the other must pull through
+            with a firm pull and stay put when the wire is waved
 Also: the NUT GAUGES L and R (the drills: the M3 nut's distance from the gearbox face, 1 / 2 notches; their C slot passes the jam insert;
 L has the auger's hex pocket and the insert's round bore to try the nut and the insert in), the INSERT WRENCH (round 4, review N7: a
 split Ø4.1 bore squeezed round the insert's knurl with pliers, so the knurl is not crushed), two LINE THREADERS (round 4, review N1:
-curved needles on the tie tunnel's radius, the line's end taped along the thin tail strip) and the paperclip FORMER (a Ø7.8 post: a paperclip
+curved needles on the tie tunnel's radius, the line's end taped along the thin tail strip) and the paperclip FORMER (a Ø6.6 post: a paperclip
 wrapped round it has the threader's radius), PLA.
 Pins (the male halves, nominal size): Ø9 D pin, Ø6 D pin, 12 x 10 plug, 1.2 test strip, hook."""
 import sys, os, json, math
@@ -68,8 +72,16 @@ cuts = []; x = 6.5
 for k, c in enumerate([0.3, 0.4, 0.5]):                 # A: Ø9 journal (round) and Ø6 leg coupler bore (teardrop), horizontal
     cuts += [cyly_(9.0 + c, W1 + 2, -1, x=x, z=7.0), tear_y_(6.0 + c, W1 + 2, -1, x=x + 11.0, z=6.0)] + notches(x + 5.5, W1, k + 1, 14.0)
     x += 22.0
-for k, c in enumerate([0.1, 0.2, 0.3]):                 # B: the leg cheek's D bore, horizontal (flat up as the leg prints crown down)
-    cuts += [dy_(6.0 + c, W1 + 2, -1, x=x, z=6.0, flat=1.9 + c / 2)] + notches(x, W1, k + 1, 14.0)
+CHF, CROT, CTOP = P.get("LEG_CPL_HF", 2.8), P.get("LEG_CPL_ROT", 0.0), P.get("LEG_CPL_FLAT", 2.28)
+def six_cut(f, y0, y1, rot=CROT):                      # the slabs beyond the leg coupler's six drive flats, along y (round 4)
+    cut = None
+    for i_ in range(6):
+        sl = Rot(0, -(rot + 60.0 * i_), 0) * bx(f, f + 6, y0, y1, -6, 6)
+        cut = sl if cut is None else cut + sl
+    return cut
+for k, g in enumerate([0.02, 0.03, 0.05]):              # B (round 4): the leg cheek's SIX-FLAT bore, horizontal, its D flat DOWN (the leg prints
+    hole = Pos(x, 0, 6.0) * (cyly_(6.10, W1 + 2, -1) - six_cut(CHF + g, -2, W1 + 3) - bx(-4, 4, -2, W1 + 3, -4, -(CTOP + g)))   # crown down)
+    cuts += [hole] + notches(x, W1, k + 1, 14.0)
     x += 10.0
 for k, d in enumerate([3.9, 4.0, 4.1]):                 # C: insert holes 6 deep, horizontal (from the front face)
     cuts += [cyly_(d, 6.0, -0.01, x=x, z=6.0)] + notches(x, W1, k + 1, 14.0)
@@ -225,8 +237,9 @@ for k in range(2):
     nd = nd + Pos(RC * math.cos(math.radians(125)), RC * math.sin(math.radians(125)), 0) * Cylinder(0.7, 1.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
     tl = extrude(Polygon(*sector(RC - 1.0, RC - 0.2, -55.0, 0.5), align=None), amount=1.4)
     parts["coupon_line_threader_%d" % (k + 1)] = Pos(ox, 0, 0) * (nd + tl)
-# --- the paperclip FORMER: a paperclip (Ø1.0) wrapped round the post (Ø 2 x r_centre - 1.0) has the threader's centreline radius
-parts["coupon_paperclip_former"] = bx(-7, 7, -7, 7, 0, 2.0) + cylz(2 * RC - 1.0, 9.0, 1.99)
+# --- the paperclip FORMER: a paperclip (Ø1.0) wrapped round the post (Ø 2 (r_centre - 0.6) - 1.0) is a ring 0.6 inside the tunnel's
+# centreline, so with the line taped along its outside the pair rides in the middle of the bore (threader37 sweeps it)
+parts["coupon_paperclip_former"] = bx(-7, 7, -7, 7, 0, 2.0) + cylz(2 * (RC - 0.6) - 1.0, 9.0, 1.99)   # round 4: the ring 0.6 inside the tunnel's centreline (the taped line rides outside it)
 # --- J snug (round 4, review N2): the leg coupler's stub socket, Ø SHAFT + 0.10, horizontal, its D flat DOWN (as the coupler prints on
 # its own D flat), the flat 0.02 / 0.03 / 0.05 over the stub's (1.00 from the axis)
 cuts = []; x = 5.5
@@ -239,9 +252,22 @@ barJ = bx(0, x - 2.5, 0, W1, 0, 8.0)
 for c in cuts:
     barJ = barJ - c
 parts["coupon_bar_J_snug"] = barJ
+# --- K lead grip (round 4 review): the rail's drill lead slot, an upright stadium 2.4 tall through a 2.0 wall, the wall standing as
+# the frame's rail prints (the frame prints belly down), widths 0.9 / 1.0 / 1.1 (the dart has 1.0), mouths flared 45 deg as in the rail
+LS_H = P.get("LEAD_SLOT", [60.65, 61.65, 13.1, 15.5]); LS_H = LS_H[3] - LS_H[2]
+wallK = bx(0, 26.0, -3.0, 5.0, 0, 1.2) + bx(0, 26.0, 0, 2.0, 0, 9.0)
+x = 5.0
+for k, w in enumerate([0.9, 1.0, 1.1]):
+    for (y0, zd, grow, amt) in ((-0.01, (0, 1, 0), 0.0, 2.02), (-0.01, (0, 1, 0), 0.7, 0.71), (2.01, (0, -1, 0), 0.5, 0.51)):
+        pl_ = Plane(origin=(x, y0, 5.5), x_dir=(0, 0, 1), z_dir=zd)
+        wallK = wallK - extrude(pl_ * SlotCenterToCenter(LS_H - w, w + 2 * grow), amount=amt, taper=45 if grow else 0)
+    for c in notches(x, 2.0, k + 1, 9.0):
+        wallK = wallK - c
+    x += 8.0
+parts["coupon_wall_K_lead_grip"] = wallK
 # --- pins (nominal, like the real parts)
 parts["coupon_pin_D9"] = dz(9.0, 14.0, 0.0, flat=9.0 / 2 - 0.5)
-parts["coupon_pin_D6"] = dz(6.0, 14.0, 0.0, flat=1.9)
+parts["coupon_pin_D6"] = Pos(0, 0, CTOP) * (cyly_(6.0, 14.0, 0.0) - six_cut(CHF, -1, 15) - bx(-4, 4, -1, 15, -4, -CTOP))   # round 4: the leg coupler's six-flat Ø6, lying on its D flat as it prints
 parts["coupon_plug_12x10"] = bx(-6, 6, -5, 5, 0, 8)
 parts["coupon_strip_1p2"] = bx(0, 40, 0, 6, 0, 1.2)
 parts["coupon_hook"] = bx(0, 12, 0, 1.2, 0, 8) + bx(0, 12, 0, 4.0, 8, 9.2)        # stem + toe 1.2 (the cover's hook, nominal)

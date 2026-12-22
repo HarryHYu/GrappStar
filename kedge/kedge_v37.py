@@ -632,7 +632,7 @@ def ch_under(x):
 def leg_under_g(x):
     c = ch_under(x)
     return leg_under(x) if c is None else max(leg_under(x), c)
-TINE_C = (11.0, 3.0, 3.0)
+TINE_C = (11.0, 3.0, 3.0); P["TINE_C"] = list(TINE_C)
 REL_X, REL_U = (12.9, 13.6, 20.8, 21.8), 1.25                 # bridge underside relief (leg frame x, raised underside U) over the deploy couplers
 REL_PTS = [(REL_X[0], U0), (REL_X[1], REL_U), (REL_X[2], REL_U), (REL_X[3], U0)]
 def section_yz(y0, y1, zb, n=24, zt_off=0.0, grow=0.0):
@@ -671,6 +671,19 @@ def D_bore_y(d, y0, y1, flat=None):
 PLUG_FLAT_Z = 16.78                                        # v37: the leg plug's flat top (1.2 thick there; v36 ran out to a feather under the skin)
 P["LEG_CPL_FLAT"] = LEG_CPL_FLAT = 2.28                                      # v37: the leg coupler's D flat (v36 2.5): it passes 0.05 under the plug bore's flat (round 3:
                                                            # 2.23 -> 2.28, so 1.18 of wall stays over its stub socket's flat; walls37)
+# round 4 (coordinator: the leg cheek at the righting peak): the D flat alone drove the cheek by a diametral pair (flat up, round down)
+# that bent the cheek's ring: 37 MPa across the layers at the held 0.61 N m (voxel FE, legfe37.py). SIX FLATS at 2.80 round the Ø6
+# (plus the D flat on top at 2.28, which the frame's plug bore needs) share the torque as a balanced ring of contacts: 12 MPa, and the
+# leg is PPA-CF (allowables 80 / 30). The arcs between the flats still run in the knuckle wall's round bore and pass the plug bore
+LEG_CPL_NF, LEG_CPL_HF, LEG_CPL_ROT = 6, 2.80, 0.0
+P.update(LEG_CPL_NF=LEG_CPL_NF, LEG_CPL_HF=LEG_CPL_HF, LEG_CPL_ROT=LEG_CPL_ROT)
+def cpl_flats(f, y0, y1, rot=None):
+    """the slabs beyond the leg coupler's six drive flats (f from the axis), along y from y0 to y1 (a cutter)"""
+    rot = LEG_CPL_ROT if rot is None else rot; cut = None
+    for i_ in range(LEG_CPL_NF):
+        sl = Rot(0, -(rot + 360.0 * i_ / LEG_CPL_NF), 0) * bx(f, f + 6, y0, y1, -6, 6)
+        cut = sl if cut is None else cut + sl
+    return cut
 def build_leg():
     hw = P["LEG_W"] / 2
     blade = prism_x(section_yz(-P["LEG_FLARE"] / 2 - 0.5, P["LEG_FLARE"] / 2 + 0.5, U0), BR_X0, LEG_PX0 + 0.6) & blade_plan(0.0, BR_X0 - 1, LEG_PX0 + 0.6)
@@ -702,7 +715,8 @@ def build_leg():
     body = body + pad
     for s in (1, -1):
         ya, yb = sorted((s * P["CH_Y0"], s * P["CH_Y1"]))
-        body = body - D_bore_y(P["LEG_CPL_D"] + FIT["key"], ya - 1, yb + 1, flat=LEG_CPL_FLAT + FIT["key"] / 2)
+        # round 4: the six-flat drive bore, SNUG (flats 0.03 over the coupler's, round + 0.10): no backlash at the pad (the key fit gave +-2.9 deg)
+        body = body - (D_bore_y(P["LEG_CPL_D"] + 0.10, ya - 1, yb + 1, flat=LEG_CPL_FLAT + FIT["snug"]) - cpl_flats(LEG_CPL_HF + FIT["snug"], ya - 2, yb + 2))
         # v37 round 3 (review B1): a 3.5 slot from the cheek's bore down (the leg folded), as deep as the stub: with the couplers out and
         # the holder down, the leg N20's stubs drop out of the cheeks through it (the coupler, Ø6, spans it in use; its D flat is on top)
         body = body - bx(-1.75, 1.75, *sorted((s * (P["CH_Y0"] - 0.5), s * (P["LEG_STUB"] + 0.4))), -P["LEG_CHEEK_R"] - 2.0, 0.0)
@@ -1338,19 +1352,24 @@ def tie_block():
     return blk
 
 def tie_tunnel_section(r_c, rt, zc, grow=0.0):
-    """the tunnel's section in its radial plane: a circle (r rt + grow) centred at radius r_c, height zc"""
-    return Pos(r_c, zc) * Circle(rt + grow)                                  # (round: a 3.0 arch prints; a teardrop roof made the post taller to bend)
+    """the tunnel's section in its radial plane: a circle (r rt + grow) centred at radius r_c, height zc, with a 45 deg TEARDROP roof
+    (round 4 review: the frame prints belly down, so the 180 deg crown would print unsupported), its peak cut flat 1.2 under the tie
+    block's top. The line bears only on the post side, below the roof: that stays round"""
+    r = rt + grow; c45 = r * math.sqrt(0.5); hp = r * math.sqrt(2.0)
+    ht = min(hp, TIE_TOP - 1.2 - zc); hw = max(hp - ht, 0.05)
+    roof = Polygon((-c45, c45), (c45, c45), (hw, ht), (-hw, ht), align=None)
+    return Pos(r_c, zc) * (Circle(r) + roof)
 
 def tie_cuts():
-    """the U tunnel: the round section revolved 180 deg round the vertical axis at (X_TP, TIE_YC), the half ahead of the aft face,
+    """the U tunnel: the teardrop section revolved 180 deg round the vertical axis at (X_TP, TIE_YC), the half ahead of the aft face,
     run 1.0 straight out past the face at both ends; the two mouths bell-mouthed r 1.2 in the aft face"""
     sec = Plane.XZ * tie_tunnel_section(TIE_R, TIE_RT, TIE_ZB)
     tor = _bd.revolve(sec, axis=Axis.Z, revolution_arc=180)                 # angles 0..180 (from +x through +y)
     tor = Pos(X_TP, TIE_YC, 0) * Rot(0, 0, 90) * tor                         # now from +y through -x to -y: the half at x < X_TP
     out = tor
     for s in (1, -1):
-        ends = Plane(origin=(X_TP - 0.01, TIE_YC + s * TIE_R, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * tie_tunnel_section(0.0, TIE_RT, TIE_ZB)
-        out = out + extrude(ends, amount=1.0)
+        ends = Plane(origin=(X_TP - 0.3, TIE_YC + s * TIE_R, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * tie_tunnel_section(0.0, TIE_RT, TIE_ZB)
+        out = out + extrude(ends, amount=1.3)                                 # (0.3 into the bend: a coincident teardrop face failed the union)
         fl = flare_x(X_TP, -1, TIE_YC + s * TIE_R, TIE_ZB, 2 * TIE_RT, 2 * TIE_RT, TIE_RT - 0.01, P["TIE_MOUTH_R"])
         if fl is not None: out = out + fl
     return out
@@ -1710,10 +1729,10 @@ add("deck2", deck2, "hull", "#5f6876", material="PPA-CF", print_dir="z", explode
     note="Deck 2 (PPA-CF plate 1.2, 21.7 wide, v37): rides on the rails' ledges under their lips (no grooves); pushed in from the tail it jams in the front wedge seat (firm, whatever the print), 1.6 short of the tail cover, and its two tail tongues run through slots in the cover (open-ended: the cover never pushes it). MP1584, two DRV8833 (flat), XIAO (USB-C at the tail cover's window)")
 
 # ================================================================== RIGHTING LEG part + its couplers and plugs
-add("righting_leg", LEG_BODY, "legs", "#e07b39", pos=(LX, 0, LZ), axis="y", deg=(0, P["LEG_DEG"]), sgn=-1, joint="leg", material="PLA",
+add("righting_leg", LEG_BODY, "legs", "#e07b39", pos=(LX, 0, LZ), axis="y", deg=(0, P["LEG_DEG"]), sgn=-1, joint="leg", material="PPA-CF",
     print_dir="z", explode=(0, 0, 68),
-    orient="upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch",
-    note="Righting leg (PLA, v35 mechanism, 10 mm longer: the pad now rests on the tail end, x %.1f..%.1f): blade flush in the top cover's groove, cheeks on the two Ø6 couplers in the front block's side pockets, bridge over the knuckle and the deploy worm box" % (P["PAD_X0"], P["PAD_X1"]))
+    orient="upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch only (2 mm thick there: snap the supports off sideways, not up)",
+    note="Righting leg (PPA-CF since round 4: its cheeks carry the held righting torque through six-flat bores; v35 mechanism, 10 mm longer: the pad now rests on the tail end, x %.1f..%.1f): blade flush in the top cover's groove, cheeks on the two Ø6 couplers in the front block's side pockets, bridge over the knuckle and the deploy worm box" % (P["PAD_X0"], P["PAD_X1"]))
 # v37 round 3 (review B1: the plugs were solid 0.05 presses with the puller hole where the plug has no material, so the leg, its
 # couplers and its N20 were trapped). Now: the coupler is a KEY fit on the stub (it slides off by hand; the D flat drives), its socket
 # is blind (stubs trimmed to 10.0) and its outer end has a Ø2.5 pull hole; the plug is TPU (FIT grip), with a Ø2.5 hole on the same
@@ -1723,13 +1742,15 @@ LEG_PLUG_Y0 = LEG_CPL_Y1 + 0.1
 P.update(LEG_CPL_Y1=LEG_CPL_Y1, LEG_PLUG_Y0=LEG_PLUG_Y0)
 for nm, s in (("leg_coupler_L", 1), ("leg_coupler_R", -1)):
     y0, y1 = sorted((s * (KN_Y + 0.15), s * LEG_CPL_Y1))
-    c = cyly(P["LEG_CPL_D"], y1 - y0, y0) - bx(-4, 4, y0 - 1, y1 + 1, LEG_CPL_FLAT, 4)
+    c = cyly(P["LEG_CPL_D"], y1 - y0, y0) - bx(-4, 4, y0 - 1, y1 + 1, LEG_CPL_FLAT, 4) - cpl_flats(LEG_CPL_HF, y0 - 1, y1 + 1)   # round 4: six drive flats
     sock = D_bore_y(P["SHAFT_D"] + 0.10, *sorted((s * (KN_Y + 0.1), s * (P["LEG_STUB"] + 0.4))), flat=1.00 + FIT["snug"])   # blind, 0.4 past the stub; round 4 (review N2): SNUG (flat 0.03 over the stub's flat at 1.00, round +0.10): about 1.5 deg of play, was 5
     pull = cyly(2.5, LEG_CPL_Y1 - P["LEG_STUB"] + 0.01, *sorted((s * (P["LEG_STUB"] + 0.3), s * (LEG_CPL_Y1 + 0.31)))[:1])   # M3 pull hole into the socket on BOTH sides (round 4: the right one left a 0.1 skin)
     c = c - sock - pull
-    c = safe_fillet(c, c.edges().group_by(Axis.Y)[-1 if s > 0 else 0], 0.4, "leg cpl")
+    yi_ = s * (KN_Y + 0.15)                                                               # round 4: a 45 deg lead-in on the inner end (it goes in first;
+    cone_ = Solid.make_cone(2.65, 3.06, 0.41, Plane(origin=(0, yi_ - s * 0.01, 0), z_dir=(0, s, 0)))   # the six-flat ends took no kernel fillet or chamfer)
+    c = c - (cyly(9.0, 0.4, min(yi_ - s * 0.02, yi_ + s * 0.38)) - cone_)
     add(nm, c, "legs", "#444", parent="righting_leg", material="PPA-CF", print_dir="y", orient="lying on its D flat, PPA-CF",
-        note="Ø6 D leg coupler (PPA-CF, v37 round 3): slides onto the leg N20's stub (key fit, the D flat drives; blind socket, stubs trimmed to %.1f)" % P["LEG_STUB"] + ", through the knuckle wall's bore and the leg cheek's D bore; a Ø2.5 pull hole in its outer end. The TPU plug outside keeps it in")
+        note="Ø6 leg coupler (PPA-CF, v37 round 4): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to %.1f; the stub's D flat drives it), six drive flats at %.2f round its outside plus the D flat on top: snug in the leg cheek's six-flat bore (the flats share the torque; no backlash), its round arcs run in the knuckle wall's bore and pass the plug bore; a Ø2.5 pull hole in its outer end. The TPU plug outside keeps it in. At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor" % (P["LEG_STUB"], LEG_CPL_HF))
 for nm, s in (("leg_plug_L", 1), ("leg_plug_R", -1)):
     ya, yb = sorted((s * LEG_PLUG_Y0, s * (R + 1)))
     dp, fz = P["LEG_PLUG_D"] - FIT["press"] + FIT["grip"], PLUG_FLAT_Z - 0.08                   # TPU: 0.15 over the bore; its flat 0.13 under the bore's
@@ -2019,7 +2040,7 @@ hw("screws", union_all(SCR), "#8a9099", "M3 x 8 screws, 5 (round 3, Harry: no bu
 hw("inserts", union_all(INS), "#c9a227", "M3 x 4 x 5 brass heat-set inserts in the frame (5 long; holes Ø4.0 x 6 deep as base's): 2 for the caps, 2 for the tail cover (in the tail blocks), 1 for the holder = 5 (two more are used as the drills' jam nuts, not heat-set)")
 HARDWARE = {"M3 x 8 screw": len(SCR), "M3 x 4 x 5 insert": len(INS) + 2, "M3 nut": 2, "paperclip": 4}   # round 3: everything bought that holds the dart together; round 4: paperclips 2 lock wires + 1 coupon row G + 1 for the line (bent on the coupon former; the printed threader does the same)
 bp_v = P["BALLAST_G"] / P["BAL_RHO"] * 1000
-ball = (Solid.make_cone(nose_ri(6.0), nose_ri(14.8), 8.8, Plane.YZ.offset(6.0)) & bx(6, 14.8, -30, 30, -30, -9.8)) - rrect_x(P["CAM_W"] + 2 * CLR + 2.8, P["CAM_H"] + 2 * CLR + 2.8, 12, 4, z=P["CAM_Z"], r=1.5)
+ball = (Solid.make_cone(nose_ri(6.0) - 0.15, nose_ri(14.8) - 0.15, 8.8, Plane.YZ.offset(6.0)) & bx(6, 14.8, -30, 30, -30, -9.8))   # round 4: 0.15 inside the nose's hollow (the shared face overlapped 2 mm3 as meshes) - rrect_x(P["CAM_W"] + 2 * CLR + 2.8, P["CAM_H"] + 2 * CLR + 2.8, 12, 4, z=P["CAM_Z"], r=1.5)
 ball = ball - nose                                                                         # round 4 (review): only the nose's hollow (it overlapped the TPU by 8 mm3)
 hw("ballast", ball, "#7a6a55", "OPTIONAL nose putty (%.1f g at %g g/cm3 fills %.2f cm3): the lower TPU nose hollow under the camera, pressed in before the nose goes on" % (P["BALLAST_G"], P["BAL_RHO"], bp_v / 1000), mass_g=0.0)
 

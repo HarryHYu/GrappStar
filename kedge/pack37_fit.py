@@ -25,5 +25,8 @@ sc = trimesh.Scene(); [sc.add_geometry(m, node_name=n, geom_name=n) for n, m in 
 sc.export(f"{PK}/plate_{PL}_PLA_fit_test.3mf")
 ext = trimesh.util.concatenate(list(pl.values())).bounds
 vol = sum(m.volume for m in pl.values()) / 1000
+fp_ = ext[1] - ext[0]
+assert fp_[0] <= 236 and fp_[1] <= 236, ("PLA fit plate %s does not fit a 256 bed with 10 mm margin" % PL, fp_)    # round 4 review: Harry's 256 bed
+json.dump(dict(plate=PL, parts=sorted(pl), footprint_mm=[round(float(v), 1) for v in fp_], grams_PLA=round(vol * 1.24, 1)), open(f"{PK}/plate_{PL}_PLA_fit_test.json", "w"), indent=1)
 print("parts", len(pl), "plate footprint %.0f x %.0f, height %.0f mm" % tuple(ext[1] - ext[0]), "solid volume %.1f cm3 = %.0f g PLA if solid" % (vol, vol * 1.24))
 for n, m in pl.items(): print(f"  {n:12s} {m.extents.round(1)}")

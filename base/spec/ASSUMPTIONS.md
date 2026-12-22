@@ -114,10 +114,10 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 |---|---|---|---|---|
 | 1 fit test | 123 g | 46 g |  | 6 h, 2 plates |
 | 2 motor | 494 g | 180 g |  | 19 h, 5 plates |
-| 3 winch by hand | 350 g | 163 g | 5 g | 17 h, 4 plates |
+| 3 winch by hand | 349 g | 173 g | 5 g | 17 h, 4 plates |
 | 4 launcher | 2484 g | 444 g | 49 g | 87 h, 8 plates |
-| 5 all together | 808 g | 42 g |  | 24 h, 5 plates |
-| **Everything** | **4.3 kg** | **875 g** | **54 g** | **153 h** |
+| 5 all together | 899 g | 42 g |  | 25 h, 5 plates |
+| **Everything** | **4.3 kg** | **885 g** | **54 g** | **154 h** |
 <!-- plates:end -->
 
 If you want to save plastic, these plates may be lighter. They carry little for their size, and the slicer still puts solid walls round every hole.

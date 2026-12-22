@@ -1,14 +1,14 @@
 {
  "inputs": {
-  "stop_n": 559.0,
+  "stop_n": 561.0,
   "pins_main_nm": 10.16
  },
  "rows": [
   {
-   "case": "559 N stop",
+   "case": "561 N stop",
    "what": "bridge on the deck, roof (along the layers)",
-   "load": "659 N a side",
-   "value": 7.8,
+   "load": "662 N a side",
+   "value": 7.9,
    "unit": "MPa",
    "allowed": 40.0,
    "sf": 5.1,
@@ -16,9 +16,9 @@
    "sf_low": 3.5
   },
   {
-   "case": "559 N stop",
+   "case": "561 N stop",
    "what": "bridge, inner wall (across the layers)",
-   "load": "532 N",
+   "load": "534 N",
    "value": 6.2,
    "unit": "MPa",
    "allowed": 15.0,
@@ -27,9 +27,9 @@
    "sf_low": 2.1
   },
   {
-   "case": "559 N stop",
+   "case": "561 N stop",
    "what": "bridge, outer wall (across the layers)",
-   "load": "127 N",
+   "load": "128 N",
    "value": 5.5,
    "unit": "MPa",
    "allowed": 15.0,
@@ -38,9 +38,9 @@
    "sf_low": 2.7
   },
   {
-   "case": "559 N stop",
+   "case": "561 N stop",
    "what": "tab of the foot under the bridge (along the layers)",
-   "load": "659 N at 8 mm",
+   "load": "662 N at 8 mm",
    "value": 9.6,
    "unit": "MPa",
    "allowed": 40.0,
@@ -49,9 +49,9 @@
    "sf_low": 2.8
   },
   {
-   "case": "559 N stop",
+   "case": "561 N stop",
    "what": "low step in front of the feet (shear between layers)",
-   "load": "232 N a side",
+   "load": "233 N a side",
    "value": 2.1,
    "unit": "MPa",
    "allowed": 7.5,
@@ -60,7 +60,7 @@
    "sf_low": 3.5
   },
   {
-   "case": "559 N stop",
+   "case": "561 N stop",
    "what": "square lugs between rails and side plates (side pressure)",
    "load": "140 N each",
    "value": 2.4,
@@ -71,7 +71,7 @@
    "sf_low": 7.7
   },
   {
-   "case": "559 N stop",
+   "case": "561 N stop",
    "what": "ear of the front rail that catches the yoke (across the layers)",
    "load": "280 N at 25 mm",
    "value": 2.7,
@@ -117,33 +117,44 @@
   {
    "case": "75 N tow",
    "what": "gear stand: pull on the hardest loaded deck screw",
-   "load": "tooth force 109 N",
-   "value": 0.0,
+   "load": "tooth force 87 N",
+   "value": 32.3,
    "unit": "N",
    "allowed": 600.0,
-   "sf": 99.0,
+   "sf": 18.6,
    "plate": "4a",
-   "sf_low": 99.0
+   "sf_low": 14.9
   },
   {
    "case": "75 N tow",
    "what": "motor plate's foot: pull on the hardest loaded deck screw",
-   "load": "tooth force 109 N",
-   "value": 96.6,
+   "load": "tooth force 87 N",
+   "value": 80.1,
    "unit": "N",
    "allowed": 600.0,
-   "sf": 6.2,
+   "sf": 7.5,
    "plate": "4a",
-   "sf_low": 5.0
+   "sf_low": 6.0
   },
   {
    "case": "75 N tow",
-   "what": "post of the gear stand (across the layers)",
-   "load": "231 N",
-   "value": 2.6,
+   "what": "one post of the gear stand, without the bar (across the layers)",
+   "load": "174 N",
+   "value": 2.0,
    "unit": "MPa",
    "allowed": 15.0,
-   "sf": 5.7,
+   "sf": 7.5,
+   "plate": null,
+   "sf_low": null
+  },
+  {
+   "case": "75 N tow",
+   "what": "gear stand's arm out to the rear post (along the layers)",
+   "load": "133 N at 42 mm",
+   "value": 2.6,
+   "unit": "MPa",
+   "allowed": 40.0,
+   "sf": 15.3,
    "plate": null,
    "sf_low": null
   },
@@ -151,32 +162,43 @@
    "case": "fuse pins break",
    "what": "gear stand: pull on the hardest loaded deck screw",
    "load": "tooth force 271 N",
-   "value": 0.0,
+   "value": 100.6,
    "unit": "N",
    "allowed": 600.0,
-   "sf": 99.0,
+   "sf": 6.0,
    "plate": "4a",
-   "sf_low": 99.0
+   "sf_low": 4.8
   },
   {
    "case": "fuse pins break",
    "what": "motor plate's foot: pull on the hardest loaded deck screw",
    "load": "tooth force 271 N",
-   "value": 240.9,
+   "value": 249.8,
    "unit": "N",
    "allowed": 600.0,
-   "sf": 2.5,
+   "sf": 2.4,
    "plate": "4a",
-   "sf_low": 2.0
+   "sf_low": 1.9
   },
   {
    "case": "fuse pins break",
-   "what": "post of the gear stand (across the layers)",
-   "load": "577 N",
-   "value": 6.6,
+   "what": "one post of the gear stand, without the bar (across the layers)",
+   "load": "542 N",
+   "value": 6.2,
    "unit": "MPa",
    "allowed": 15.0,
-   "sf": 2.3,
+   "sf": 2.4,
+   "plate": null,
+   "sf_low": null
+  },
+  {
+   "case": "fuse pins break",
+   "what": "gear stand's arm out to the rear post (along the layers)",
+   "load": "415 N at 42 mm",
+   "value": 8.2,
+   "unit": "MPa",
+   "allowed": 40.0,
+   "sf": 4.9,
    "plate": null,
    "sf_low": null
   },

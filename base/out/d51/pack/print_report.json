@@ -1,5 +1,5 @@
 {
- "created": "2026-12-22 21:16",
+ "created": "2026-12-22 22:38",
  "bed": [
   256.0,
   256.0,
@@ -53,6 +53,29 @@
    "notes": "Front rail: the same channel with the two stop ears and the gate the springs hook onto; prints standing on its front end",
    "watertight": true,
    "stl": "stl/launch_rail_front.stl"
+  },
+  {
+   "name": "winch_bracket",
+   "subsystem": "winch",
+   "material": "PLA",
+   "qty": 1,
+   "dims": [
+    215.88,
+    217.98,
+    42.8
+   ],
+   "volume_cm3": 209.19,
+   "mass_g": 259.4,
+   "model_mass_g": 259.39,
+   "walls": null,
+   "infill": 1.0,
+   "time_h": 6.75,
+   "overhang_mm2": 128.0,
+   "supports": "no (short bridges only, sliced and looked at)",
+   "orientation": "Rotated: the part's -y axis points up.",
+   "notes": "Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support",
+   "watertight": true,
+   "stl": "stl/winch_bracket.stl"
   },
   {
    "name": "drum_coupler",
@@ -193,52 +216,6 @@
    "stl": "stl/frame_ebay.stl"
   },
   {
-   "name": "winch_bracket",
-   "subsystem": "winch",
-   "material": "PLA",
-   "qty": 1,
-   "dims": [
-    230.9,
-    163.5,
-    42.8
-   ],
-   "volume_cm3": 133.56,
-   "mass_g": 165.6,
-   "model_mass_g": 165.61,
-   "walls": null,
-   "infill": 1.0,
-   "time_h": 4.42,
-   "overhang_mm2": 114.9,
-   "supports": "no (short bridges only, sliced and looked at)",
-   "orientation": "Rotated: the part's -y axis points up.",
-   "notes": "Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support",
-   "watertight": true,
-   "stl": "stl/winch_bracket.stl"
-  },
-  {
-   "name": "winch_idler",
-   "subsystem": "winch",
-   "material": "PLA",
-   "qty": 1,
-   "dims": [
-    195.0,
-    195.0,
-    12.0
-   ],
-   "volume_cm3": 127.43,
-   "mass_g": 158.0,
-   "model_mass_g": 158.02,
-   "walls": null,
-   "infill": 1.0,
-   "time_h": 4.02,
-   "overhang_mm2": 0.0,
-   "supports": "no",
-   "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Big winch gear, 76 teeth, between the main gear and the winch gear",
-   "watertight": true,
-   "stl": "stl/winch_idler.stl"
-  },
-  {
    "name": "frame_deck_2",
    "subsystem": "frame",
    "material": "PLA",
@@ -306,6 +283,98 @@
    "notes": "lid of the electronics box: slides in from the left in its two grooves, one M3 x 8 at its left end",
    "watertight": true,
    "stl": "stl/frame_ebay_lid.stl"
+  },
+  {
+   "name": "winch_idler_1",
+   "subsystem": "winch",
+   "material": "PLA",
+   "qty": 1,
+   "dims": [
+    70.0,
+    69.67,
+    12.0
+   ],
+   "volume_cm3": 35.16,
+   "mass_g": 43.6,
+   "model_mass_g": 43.6,
+   "walls": null,
+   "infill": 1.0,
+   "time_h": 1.17,
+   "overhang_mm2": 0.1,
+   "supports": "no",
+   "orientation": "As modelled, bottom face on the bed.",
+   "notes": "One of three equal gears, 26 teeth, in a row between the main gear and the winch gear",
+   "watertight": true,
+   "stl": "stl/winch_idler_1.stl"
+  },
+  {
+   "name": "winch_idler_2",
+   "subsystem": "winch",
+   "material": "PLA",
+   "qty": 1,
+   "dims": [
+    70.0,
+    69.67,
+    12.0
+   ],
+   "volume_cm3": 35.16,
+   "mass_g": 43.6,
+   "model_mass_g": 43.6,
+   "walls": null,
+   "infill": 1.0,
+   "time_h": 1.17,
+   "overhang_mm2": 0.1,
+   "supports": "no",
+   "orientation": "As modelled, bottom face on the bed.",
+   "notes": "One of three equal gears, 26 teeth, in a row between the main gear and the winch gear",
+   "watertight": true,
+   "stl": "stl/winch_idler_2.stl"
+  },
+  {
+   "name": "winch_idler_3",
+   "subsystem": "winch",
+   "material": "PLA",
+   "qty": 1,
+   "dims": [
+    70.0,
+    69.67,
+    12.0
+   ],
+   "volume_cm3": 35.16,
+   "mass_g": 43.6,
+   "model_mass_g": 43.6,
+   "walls": null,
+   "infill": 1.0,
+   "time_h": 1.17,
+   "overhang_mm2": 0.1,
+   "supports": "no",
+   "orientation": "As modelled, bottom face on the bed.",
+   "notes": "One of three equal gears, 26 teeth, in a row between the main gear and the winch gear",
+   "watertight": true,
+   "stl": "stl/winch_idler_3.stl"
+  },
+  {
+   "name": "winch_idler_bar",
+   "subsystem": "winch",
+   "material": "PLA",
+   "qty": 1,
+   "dims": [
+    158.22,
+    53.13,
+    5.0
+   ],
+   "volume_cm3": 20.64,
+   "mass_g": 25.6,
+   "model_mass_g": 25.59,
+   "walls": null,
+   "infill": 1.0,
+   "time_h": 0.67,
+   "overhang_mm2": 0.0,
+   "supports": "no",
+   "orientation": "Rotated: the part's -y axis points up.",
+   "notes": "Bar over the ends of the three posts: holds them together and keeps the three gears on; two bits of filament keep it there",
+   "watertight": true,
+   "stl": "stl/winch_idler_bar.stl"
   },
   {
    "name": "launch_spacer_drive",
@@ -492,29 +561,6 @@
    "stl": "stl/frame_ebay_esp_clamp.stl"
   },
   {
-   "name": "winch_idler_cap",
-   "subsystem": "winch",
-   "material": "PLA",
-   "qty": 1,
-   "dims": [
-    28.0,
-    28.0,
-    2.5
-   ],
-   "volume_cm3": 0.71,
-   "mass_g": 0.9,
-   "model_mass_g": 0.88,
-   "walls": null,
-   "infill": 1.0,
-   "time_h": 0.04,
-   "overhang_mm2": 0.0,
-   "supports": "no",
-   "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Loose ring in front of the big winch gear; a bit of filament through the post keeps both on",
-   "watertight": true,
-   "stl": "stl/winch_idler_cap.stl"
-  },
-  {
    "name": "launch_big_gear",
    "subsystem": "launch",
    "material": "PPA-CF",
@@ -593,13 +639,13 @@
     33.99,
     137.5
    ],
-   "volume_cm3": 56.41,
-   "mass_g": 70.5,
-   "model_mass_g": 70.51,
+   "volume_cm3": 55.91,
+   "mass_g": 69.9,
+   "model_mass_g": 69.89,
    "walls": null,
    "infill": 1.0,
-   "time_h": 4.09,
-   "overhang_mm2": 50.6,
+   "time_h": 4.06,
+   "overhang_mm2": 50.3,
    "supports": "no",
    "orientation": "Rotated: the part's -z axis points up.",
    "notes": "Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support",
@@ -745,6 +791,29 @@
    "stl": "stl/motor_shaft.stl"
   },
   {
+   "name": "winch_gear",
+   "subsystem": "winch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "dims": [
+    55.0,
+    55.0,
+    21.0
+   ],
+   "volume_cm3": 23.97,
+   "mass_g": 30.0,
+   "model_mass_g": 29.96,
+   "walls": null,
+   "infill": 1.0,
+   "time_h": 1.48,
+   "overhang_mm2": 17.4,
+   "supports": "no",
+   "orientation": "Rotated: the part's -z axis points up.",
+   "notes": "Winch gear, 20 teeth, on the shaft's six sided end; a bit of filament through its collar holds it",
+   "watertight": true,
+   "stl": "stl/winch_gear.stl"
+  },
+  {
    "name": "winch_collar",
    "subsystem": "winch",
    "material": "PPA-CF",
@@ -754,12 +823,12 @@
     46.0,
     23.0
    ],
-   "volume_cm3": 22.95,
-   "mass_g": 28.7,
-   "model_mass_g": 28.69,
+   "volume_cm3": 23.35,
+   "mass_g": 29.2,
+   "model_mass_g": 29.19,
    "walls": null,
    "infill": 1.0,
-   "time_h": 1.43,
+   "time_h": 1.46,
    "overhang_mm2": 0.0,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
@@ -835,29 +904,6 @@
    "notes": "Drive disc on the white wheel: slot for the wheel's crank pin, 4 x M3 x 8 into the nylon, two dogs. FOLLOWS THE MOTOR: reprint when it is measured",
    "watertight": true,
    "stl": "stl/motor_disc.stl"
-  },
-  {
-   "name": "winch_gear",
-   "subsystem": "winch",
-   "material": "PPA-CF",
-   "qty": 1,
-   "dims": [
-    45.0,
-    45.0,
-    21.0
-   ],
-   "volume_cm3": 15.57,
-   "mass_g": 19.5,
-   "model_mass_g": 19.46,
-   "walls": null,
-   "infill": 1.0,
-   "time_h": 1.01,
-   "overhang_mm2": 17.4,
-   "supports": "no",
-   "orientation": "Rotated: the part's -z axis points up.",
-   "notes": "Winch gear, 16 teeth, on the shaft's six sided end; a bit of filament through its collar holds it",
-   "watertight": true,
-   "stl": "stl/winch_gear.stl"
   },
   {
    "name": "motor_puck",
@@ -1499,7 +1545,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 56410.2,
+     "volume_mm3": 55908.7,
      "model": [
       "winch_shaft"
      ]
@@ -1507,7 +1553,7 @@
     {
      "name": "winch_collar",
      "qty": 1,
-     "volume_mm3": 22948.7,
+     "volume_mm3": 23348.7,
      "model": [
       "winch_collar"
      ]
@@ -1537,8 +1583,8 @@
    ],
    "build_items": 4,
    "solo": false,
-   "mass_g": 148.6,
-   "time_h": 4.13,
+   "mass_g": 148.5,
+   "time_h": 4.12,
    "brim": true
   },
   {
@@ -1575,7 +1621,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 56410.2,
+     "volume_mm3": 55908.7,
      "model": [
       "winch_shaft"
      ]
@@ -1583,7 +1629,7 @@
     {
      "name": "winch_collar",
      "qty": 1,
-     "volume_mm3": 22948.7,
+     "volume_mm3": 23348.7,
      "model": [
       "winch_collar"
      ]
@@ -1607,7 +1653,7 @@
     {
      "name": "winch_gear",
      "qty": 1,
-     "volume_mm3": 15570.8,
+     "volume_mm3": 23965.9,
      "model": [
       "winch_gear"
      ]
@@ -1622,8 +1668,8 @@
    ],
    "build_items": 5,
    "solo": false,
-   "mass_g": 163.2,
-   "time_h": 6.3,
+   "mass_g": 173.2,
+   "time_h": 6.62,
    "brim": true
   },
   {
@@ -2006,7 +2052,7 @@
     {
      "name": "winch_bracket",
      "qty": 1,
-     "volume_mm3": 133557.7,
+     "volume_mm3": 209187.4,
      "model": [
       "winch_bracket"
      ]
@@ -2017,30 +2063,32 @@
    ],
    "build_items": 1,
    "solo": false,
-   "mass_g": 167.5,
-   "time_h": 4.18,
+   "mass_g": 261.0,
+   "time_h": 5.75,
    "brim": false
   },
   {
-   "file": "5_all_together/5b_big_winch_gear.3mf",
+   "file": "5_all_together/5b_three_gears.3mf",
    "png": null,
    "stage": "5",
    "material": "PLA",
    "items": [
     {
      "name": "winch_idler",
-     "qty": 1,
-     "volume_mm3": 127431.6,
+     "qty": 3,
+     "volume_mm3": 35159.8,
      "model": [
-      "winch_idler"
+      "winch_idler_1",
+      "winch_idler_2",
+      "winch_idler_3"
      ]
     },
     {
-     "name": "winch_idler_cap",
+     "name": "winch_idler_bar",
      "qty": 1,
-     "volume_mm3": 706.2,
+     "volume_mm3": 20637.8,
      "model": [
-      "winch_idler_cap"
+      "winch_idler_bar"
      ]
     },
     {
@@ -2063,15 +2111,15 @@
     }
    ],
    "objects": [
-    "winch_idler",
-    "winch_idler_cap",
+    "winch_idler x3",
+    "winch_idler_bar",
     "lever x3",
     "frame_ebay_esp_clamp"
    ],
-   "build_items": 6,
+   "build_items": 8,
    "solo": false,
-   "mass_g": 177.0,
-   "time_h": 5.36,
+   "mass_g": 173.7,
+   "time_h": 4.93,
    "brim": false
   },
   {
@@ -2160,16 +2208,16 @@
  "warnings": [],
  "totals": {
   "PLA": {
-   "mass_g": 4259.1,
-   "filament_m": 1428.01,
-   "time_h": 112.68,
-   "count": 59,
+   "mass_g": 4349.2,
+   "filament_m": 1458.22,
+   "time_h": 113.81,
+   "count": 61,
    "plates": 17
   },
   "PPA-CF": {
-   "mass_g": 875.3,
-   "filament_m": 291.13,
-   "time_h": 35.94,
+   "mass_g": 885.3,
+   "filament_m": 294.45,
+   "time_h": 36.26,
    "count": 25,
    "plates": 5
   },

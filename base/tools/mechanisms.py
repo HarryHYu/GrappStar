@@ -191,7 +191,7 @@ MECHS_D51 = [
     dict(key="reel", title="Winch with the collar on a screw", phase="tow",
          parts=["winch_*"],
          job="Winds the line on BACKWARD turns and lets it run freely on FORWARD ones, so the drum spins up with the dart.",
-         drive="Second ring of teeth on the main gear (30), big winch gear (76), 16 teeth on the winch shaft: 1.875 turns of the drum for one of the main shaft.",
+         drive="Second ring of teeth on the main gear (30), three equal gears in a row (26 each), 20 teeth on the winch shaft: 1.5 turns of the drum for one of the main shaft.",
          when="Slack after every step of the draw, tow, reel in, the last bit into the launcher.",
          how="A collar sits on a coarse screw on the winch shaft; a soft finger brakes it, so the turning screw moves it: BACKWARD into the "
              "drum's six teeth (the pull of the line only drives it deeper), FORWARD out again. A second soft finger brakes "

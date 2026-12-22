@@ -373,37 +373,37 @@ def page_reel_drive(K):
     bwd = [seg(5.0, 120, lambda u: K.state(-360.0 * u, clutch=min(1.0, 360.0 * u / cd),
                                            drum=5.0 - R * max(0.0, 360.0 * u - cd)), "Motor backward: winding",
                "Running backward, the collar screws into the drum's teeth in the first 29 degrees, then the drum winds. "
-               "Follow the turn: the ring with 30 teeth on the main gear, the big winch gear with 76, the small one with 16 on the "
-               "winch shaft. The drum turns 1.875 times for each turn of the main shaft.", -1)]
-    parts = ["motor_gearbox", "motor_cover", "motor_plate", "motor_pinion", "drum_coupler", "drum_shaft", "winch_idler",
-             "winch_idler_cap", "winch_bracket", "launch_rail_rear"] + WINCH
-    ghost = {"motor_gearbox": 0.16, "motor_cover": 0.2, "motor_plate": 0.1, "winch_frame": 0.14, "winch_bracket": 0.14, "drum_shaft": 0.3,
+               "Follow the turn: the ring with 30 teeth on the main gear, three equal gears with 26 in a row, the gear with 20 on the "
+               "winch shaft. The drum turns 1.5 times for each turn of the main shaft.", -1)]
+    parts = ["motor_gearbox", "motor_cover", "motor_plate", "motor_pinion", "drum_coupler", "drum_shaft", "winch_idler_1", "winch_idler_2",
+             "winch_idler_3", "winch_idler_bar", "winch_bracket", "launch_rail_rear"] + WINCH
+    ghost = {"motor_gearbox": 0.16, "motor_cover": 0.2, "motor_plate": 0.1, "winch_frame": 0.14, "winch_bracket": 0.14, "winch_idler_bar": 0.35, "drum_shaft": 0.3,
              "launch_rail_rear": 0.07, "winch_line_pack": 0.6}
-    colors = {"drum_coupler": "#334155", "winch_idler": "#2563eb", "winch_gear": "#7c3aed", "winch_shaft": "#475569",
+    colors = {"drum_coupler": "#334155", "winch_idler_1": "#2563eb", "winch_idler_2": "#3b82f6", "winch_idler_3": "#2563eb", "winch_gear": "#7c3aed", "winch_shaft": "#475569",
               "winch_collar": "#ea580c", "winch_drum": "#94a3b8", "winch_line_pack": "#fdba74", "motor_pinion": "#a78bfa"}
     return dict(
         name="reel_drive", title="Winch Gears", heading="The gears to the winch",
-        desc="Three plain gears carry the turn back to the winch drum behind the rail.",
-        lead="Three plain gears carry the turn of the main gear about 23 cm back to the winch drum. No corner to turn: all "
+        desc="A row of plain gears carries the turn back to the winch drum behind the rail.",
+        lead="A row of three equal gears carries the turn of the main gear about 24 cm back to the winch drum. No corner to turn: all "
              "shafts lie the same way.",
         parts=parts, ghost=ghost, colors=colors,
         labels=[
             dict(t="Motor", sub="turns the main gear", a=dict(part="motor_gearbox"), d=[150, -150]),
             dict(t="1. Main gear", sub="its small ring, 30 teeth", a=dict(part="drum_coupler", off=[0, 4, 30]), d=[190, -60]),
-            dict(t="2. Big winch gear, 76 teeth", sub="passes the turn on", a=dict(part="winch_idler"), d=[110, 170]),
-            dict(t="3. Winch gear, 16 teeth", a=dict(part="winch_gear"), d=[-230, 120]),
+            dict(t="2. Three equal gears, 26 teeth", sub="pass the turn on", a=dict(part="winch_idler_2"), d=[110, 170]),
+            dict(t="3. Winch gear, 20 teeth", a=dict(part="winch_gear"), d=[-230, 120]),
             dict(t="Winch shaft", sub="with the coarse screw", a=dict(part="winch_shaft", off=[0, 30, 0]), d=[-200, -60]),
             dict(t="Collar", sub="the clutch", a=dict(part="winch_collar"), d=[-120, -170], c="red"),
             dict(t="Winch drum", sub="the line leaves its top", a=dict(part="winch_drum"), d=[-60, -210]),
         ],
-        arrows=[dict(joint="drum_main", r=44, along=44, c=C_ARROW), dict(joint="winch_idler", r=70, along=42, c=C_ARROW),
-                dict(joint="winch_shaft", r=24, along=-50, c=C_ARROW), dict(joint="winch_drum", r=36, along=95, c=C_ARROW)],
-        cam=dict(az=-140, el=20, fit=["drum_coupler", "winch_idler", "winch_drum", "winch_frame"], margin=0.84),
+        arrows=[dict(joint="drum_main", r=44, along=44, c=C_ARROW), *[dict(joint=f"winch_idler_{k}", r=26, along=42, c=C_ARROW) for k in (1, 2, 3)],
+                dict(joint="winch_shaft", r=31, along=24, c=C_ARROW), dict(joint="winch_drum", r=36, along=95, c=C_ARROW)],
+        cam=dict(az=-140, el=20, fit=["drum_coupler", "winch_idler_1", "winch_idler_3", "winch_drum", "winch_frame"], margin=0.84),
         modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd)),
-        info="""<h3>Why the big gear in the middle?</h3><p>The drum must turn the same way as the main shaft, so that backward winds and
-forward lets go. One pair of gears reverses the turn; the gear in the middle reverses it again. It is big (76 teeth)
-only to bridge the 24 cm to the drum; its size does not change the speed, which is 30 / 16 = 1.875
-turns of the drum for one of the main shaft.</p>""",
+        info="""<h3>Why three gears in a row?</h3><p>They only bridge the 24 cm to the drum; they do not change the speed, which is
+30 / 20 = 1.5 turns of the drum for one of the main shaft. One big wheel would do the same, but a wheel 20 cm across on a short post
+wobbles and breaks. Small ones sit between a wall and a bar, held on both sides. There are three because the drum must turn the same
+way as the main shaft: each meeting of two gears reverses the turn, and four meetings cancel out.</p>""",
     )
 
 
@@ -446,13 +446,13 @@ def page_reel(K):
                  "The dart pulls the line straight off the top of the drum. The line was tight, so the drum starts "
                  "turning at once and spins up with the dart (about 2700 turns a minute, 8 N on the line at the start); the soft finger "
                  "stops it once the dart lands.", 0, {"cl": "FREE"})]
-    parts = WINCH + ["winch_idler", "launch_rail_rear"]
+    parts = WINCH + ["winch_idler_3", "launch_rail_rear"]
     top = K.drum_top
     return dict(
         name="reel", title="Winch Drum", heading="The winch drum, cut open",
         desc="Cut open: a collar on a coarse screw moves into the drum's teeth to wind, and out so the free drum lets the line go.",
         lead="The line leaves the top of the drum, straight toward the dart. Backward the drum winds; forward it is free.",
-        parts=parts, ghost={"winch_frame": 0.14, "winch_idler": 0.05, "launch_rail_rear": 0.06},
+        parts=parts, ghost={"winch_frame": 0.14, "winch_idler_3": 0.05, "launch_rail_rear": 0.06},
         colors={"winch_drum": "#94a3b8", "winch_line_pack": "#fdba74", "winch_collar": "#ea580c",
                 "winch_shaft": "#475569", "winch_finger_collar": "#f59e0b", "winch_finger_drum": "#f59e0b", "winch_gear": "#7c3aed", "winch_bushing": "#334155"},
         clip=dict(parts=["winch_drum", "winch_collar", "winch_frame", "winch_line_pack", "winch_bushing"],
@@ -463,7 +463,7 @@ def page_reel(K):
             dict(t="Line on the drum", a=dict(part="winch_line_pack", off=[0, 0, -22]), d=[-220, -150]),
             dict(t="Collar", sub="screws in or out", a=dict(part="winch_collar", off=[0, 0, -20]), d=[60, 200], c="red"),
             dict(t="Teeth", sub="6 on the drum, 6 on the collar", a=dict(part="winch_drum", off=[0, -12, -19]), d=[150, -170]),
-            dict(t="Coarse screw", sub="36 mm for one turn", a=dict(part="winch_shaft", off=[0, -30, 0]), d=[200, 120]),
+            dict(t="Coarse screw", sub="45 mm for one turn", a=dict(part="winch_shaft", off=[0, -30, 0]), d=[200, 120]),
             dict(t="Two soft fingers", sub="on collar and drum", a=dict(part="winch_finger_collar"), d=[220, 20]),
             dict(t="Line leaves the top", sub="straight to the dart", a=dict(world=[float(x) for x in top]), d=[150, -60]),
         ],
@@ -493,7 +493,7 @@ def page_clutch(K):
         return K.state(w, clutch=max(0.0, 1.0 - w / cd), drum=0.0, line_out_m=1.0)
     bwd = [seg(3.0, 70, lambda u: wind(u * cd / 300.0), "BACKWARD: the collar screws in",
                "The shaft turns backward. A soft finger rubs on the collar, so the collar lags behind the shaft, and the "
-               "coarse screw (36 mm for one turn) moves it 5.5 mm toward the drum: its six teeth slide "
+               "coarse screw (45 mm for one turn) moves it 5.5 mm toward the drum: its six teeth slide "
                "into the six gaps of the drum's teeth (the slanted tips find the gaps).", -1, {"cl": "LOCKED"}),
            seg(5.0, 120, lambda u: wind(cd / 300.0 + (1.0 - cd / 300.0) * u), "The drum winds",
                "Collar and drum turn with the shaft: the drum winds line in. The line pulls back on the drum, which pushes "
@@ -527,7 +527,7 @@ def page_clutch(K):
                   normal=[1, 0, 0], point=[float(K.drum_c[0]) + 0.01, float(K.drum_c[1]), float(K.drum_c[2])]),
         line=dict(color="#f97316", r=0.9, px=2.4),
         labels=[
-            dict(t="Coarse screw on the winch shaft", sub="36 mm for one turn", a=dict(part="winch_shaft", off=[0, -30, 0]), d=[-210, 150]),
+            dict(t="Coarse screw on the winch shaft", sub="45 mm for one turn", a=dict(part="winch_shaft", off=[0, -30, 0]), d=[-210, 150]),
             dict(t="Collar", sub="the clutch", a=dict(part="winch_collar", off=[0, 0, -20]), d=[-150, -170], c="red"),
             dict(t="Teeth", sub="6 and 6, 5 mm tall", a=dict(part="winch_drum", off=[0, -12, -19]), d=[60, -200], c="blue"),
             dict(t="Drum", a=dict(part="winch_drum", off=[0, 4, -30]), d=[190, -120]),
@@ -535,7 +535,7 @@ def page_clutch(K):
             dict(t="Middle wall", sub="the collar's stop", a=dict(part="winch_frame"), d=[-240, 20], m=1),
         ],
         tags=[dict(id="cl", a=dict(part="winch_collar"), d=[-150, -130])],
-        arrows=[dict(joint="winch_shaft", r=16, along=-40, c=C_ARROW), dict(joint="winch_drum", r=36, along=95, c=C_ARROW),
+        arrows=[dict(joint="winch_shaft", r=20, along=72, c=C_ARROW), dict(joint="winch_drum", r=36, along=95, c=C_ARROW),
                 dict(kind="slide", joint="winch_collar_slide", a=dict(part="winch_collar"), len=20, off=[0, 0, 30], c=C_ARROW)],
         cam=dict(az=-160, el=20, fit=["winch_collar", "winch_drum"], margin=0.72),
         modes=dict(bwd=dict(label="Motor backward", segs=bwd), fwd=dict(label="Motor forward", segs=fwd),
@@ -619,7 +619,7 @@ def page_chain(K):
                                            drum=5.0 - K.ratio_drum * max(0.0, 360.0 * u - K.clutch_deg)),
                "Backward: the winch",
                "The launcher holds still: bearing 1 slips and the backstop holds the big gear, so the sled stays "
-               "drawn. The three winch gears spin, the collar goes into the drum's teeth and the drum winds the line.", -1)]
+               "drawn. The winch gears spin, the collar goes into the drum's teeth and the drum winds the line.", -1)]
     parts = None            # every part
     colors, legend = {}, []
     for key, label, col, _ in MECH_GROUPS:
@@ -639,7 +639,7 @@ def page_chain(K):
             dict(t="Yoke on the sled", a=dict(part="launch_carriage_yoke"), d=[-210, -110]),
             dict(t="Springs", a=dict(part="launch_spring_r_2"), d=[140, -120]),
             dict(t="Soft rings", a=dict(part="launch_bumper_r"), d=[170, -40], m=1),
-            dict(t="Winch gears", sub="30, 76 and 16 teeth", a=dict(part="winch_idler"), d=[190, 110]),
+            dict(t="Winch gears", sub="three equal ones in a row", a=dict(part="winch_idler_2"), d=[190, 110]),
             dict(t="Winch drum", a=dict(part="winch_drum"), d=[-150, 60]),
             dict(t="Jetson", a=dict(part="base_jetson"), d=[160, 170], m=1),
             dict(t="Electronics box", a=dict(part="frame_ebay"), d=[200, 150], m=1),
@@ -647,7 +647,7 @@ def page_chain(K):
         ],
         arrows=[dict(joint="drum_main", r=44, along=44, c=C_ARROW), dict(joint="launch_drive", r=40, along=-22, c=C_ARROW),
                 dict(joint="launch_big_gear", r=60, along=-22, c=C_ARROW), dict(joint="winch_drum", r=36, along=95, c=C_ARROW),
-                dict(joint="winch_idler", r=70, along=42, c=C_ARROW),
+                *[dict(joint=f"winch_idler_{k}", r=26, along=42, c=C_ARROW) for k in (1, 2, 3)],
                 dict(kind="slide", joint="launch_carriage", a=dict(part="launch_carriage_yoke"), len=70, off=[0, -70, 0], c=C_ARROW)],
         cam=dict(az=-150, el=28, fit=None, margin=0.64, shift=[0, 0, -10]),
         modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd),
@@ -1393,10 +1393,10 @@ BASE_PLAIN = [
     ("launch_winch_key_*", "cock", "Square block", "Sits half in the rail and half in the winch frame and takes the load off the two screws."),
     ("launch_dart", "cock", "The dart (KEDGE v37)", "The dart, folded, lying on the sled with its flat tail against the yoke. Open the DART tab to see its own parts."),
     ("launch_line", "reel", "The line (on the rail)", "The 1 mm braided line: from the top of the winch drum straight along the rail, through the yoke, to the dart's tail."),
-    ("winch_bracket", "reeldrive", "Gear stand", "Stands on the deck and carries the big winch gear on a thick post, and the click lever."),
-    ("winch_idler", "reeldrive", "Big winch gear, 76 teeth", "Between the main gear and the winch gear, so the drum turns the same way as the main shaft. Its size only bridges the distance."),
-    ("winch_idler_cap", "reeldrive", "Thin loose ring", "Keeps the big winch gear on its post, with a bit of filament through the end of the post."),
-    ("winch_gear", "reeldrive", "Winch gear, 16 teeth", "On the six sided end of the winch shaft. It turns 1.875 times for each turn of the main shaft."),
+    ("winch_bracket", "reeldrive", "Gear stand", "Stands on the deck and carries the three equal gears on thick posts, and the click lever."),
+    *[(f"winch_idler_{k}", "reeldrive", f"Row gear {k} of 3, 26 teeth", "One of three equal gears that bridge the distance to the winch. With three of them the drum turns the same way as the main shaft.") for k in (1, 2, 3)],
+    ("winch_idler_bar", "reeldrive", "Long bar with three holes", "Holds the free ends of the three posts, so every gear is held on both sides. Two bits of filament keep it on."),
+    ("winch_gear", "reeldrive", "Winch gear, 20 teeth", "On the six sided end of the winch shaft. It turns 1.5 times for each turn of the main shaft."),
     ("winch_shaft", "reel", "Winch shaft with the coarse screw", "A thick printed shaft with a very steep thread under the collar."),
     ("winch_collar", "reel", "Collar with six teeth", "Runs on the coarse screw. A soft finger holds it back a little, so backward it moves into the drum's teeth (wind) and forward out of them (the drum is free)."),
     ("winch_drum", "reel", "Winch drum", "Holds 12 m of line in a narrow groove. The six teeth for the collar are part of it."),
@@ -1474,7 +1474,7 @@ DART_PLAIN = [
 SUBSYS_GROUP = {"frame": "frame", "motor": "motor", "drum": "motor", "launch": "cock", "winch": "reel"}
 # gear pairs that mesh (besides Assembly.meshes): shown as "meshes with"
 MESH_PAIRS = [("launch_drive_gear", "launch_big_gear"), ("launch_big_gear", "launch_carriage"),
-              ("motor_pinion", "drum_coupler"), ("drum_coupler", "winch_idler"), ("winch_idler", "winch_gear"), ("winch_collar", "winch_drum")]
+              ("motor_pinion", "drum_coupler"), ("drum_coupler", "winch_idler_1"), ("winch_idler_1", "winch_idler_2"), ("winch_idler_2", "winch_idler_3"), ("winch_idler_3", "winch_gear"), ("winch_collar", "winch_drum")]
 
 
 def _plain(table, item_id, note, default_group):

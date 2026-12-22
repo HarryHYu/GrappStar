@@ -53,7 +53,8 @@ CADV.boot(function () {
     [...list.children].forEach((b, j) => { b.classList.toggle('on', j === cur); b.classList.toggle('done', j < cur); });
     $('#prev').disabled = cur === 0; $('#next').disabled = cur === STEPS.length - 1;
     const shown = STEPS.slice(0, cur + 1).flatMap(s => s.parts);
-    V.show(shown); userCam = false;
+    V.show(shown.length ? shown : V.list.map(r => r.p.name)); userCam = false;            // nothing fitted yet: the finished machine
+    V.showLine(!shown.length || shown.some(n => n.startsWith('launch_line')) || !V.list.some(r => r.p.name.startsWith('launch_line')));
     const ghost = $('#ghost').checked;
     V.highlight(st.parts, ghost);
   }
@@ -99,7 +100,8 @@ CADV.boot(function () {
       for (const n of st.parts) { const o = st.off[n]; V.setOffset(n, [o[0] * (1 - e), o[1] * (1 - e), o[2] * (1 - e)]); }
       V.sample(0);
       if (!userCam) {
-        const shown = STEPS.slice(0, cur + 1).flatMap(s => s.parts);
+        let shown = STEPS.slice(0, cur + 1).flatMap(s => s.parts);
+        if (!shown.length) shown = V.list.map(r => r.p.name);
         for (const r of V.list) r.off.set(0, 0, 0);
         V.sample(0);
         const box = V.bbox(shown);

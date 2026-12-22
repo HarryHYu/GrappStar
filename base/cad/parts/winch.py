@@ -10,8 +10,9 @@
   finger, the same print, rubs on the drum's flange and stops it running on after the shot.
 - The FRAME stands alone: three walls on a floor, one print. On the bench it stands on its floor; on the machine it bolts to
   the rail's rear end (2 x M3 x 8, two loose square blocks take the load).
-- The DRIVE: main gear's 30T ring -> big winch gear 76T on the gear stand's post -> winch gear 16T: the drum turns 1.875 x
-  the main shaft, in the same sense (backward winds).
+- The DRIVE (D57): main gear's 30T ring -> three equal 26T gears in a straight row on the gear stand's three posts -> winch gear
+  20T: the drum turns 1.5 x the main shaft, in the same sense (backward winds). A printed bar joins the free ends of the posts,
+  so every gear is held on both sides. (Until D56 one wheel of 76 teeth, 195 across, on a short post: it could wobble 2 mm.)
 - NO SLACK AT THE SHOT: the launch sleeve's six sided cup has PLAY_DEG of play on the main shaft, so every forward run
   first turns the shaft PLAY_DEG with the big gear standing (the collar screws out in CLUTCH_DEG), and the shot is three
   runs: forward to full draw, a last take-up there, forward through the play to the release.
@@ -41,9 +42,10 @@ cylY, cylX, box, cyl = prim.cylY, prim.cylX, prim.box, prim.cyl
 # ------------------------------------------------------------------------------------------------ design numbers
 DECK_T = 6.0                  # foot flange thickness on the deck
 M_G = 2.5                     # spur module of the reel drive (fat teeth)
-Z_BUS, Z_IDLER, Z_DRUM = 30, 76, 16
-RATIO = Z_BUS / Z_DRUM        # drum turns per wiper turn (1.875), same sense as the wiper (two meshes)
-GEAR_Y = (36.0, 48.0)         # idler and drum gear face 12 (the coupler's bus gear is y 40..48, face 8)
+Z_BUS, Z_IDLER, Z_DRUM = 30, 26, 20
+N_IDLER = 3                   # equal gears in a row (an odd number, so the drum turns like the main shaft)
+RATIO = Z_BUS / Z_DRUM        # drum turns per main shaft turn (1.5), same sense (four meshes)
+GEAR_Y = (36.0, 48.0)         # face 12 of the gears in the row and of the winch gear
 BR_Y = (48.5, 56.5)           # drive bracket plate, 0.5 in front of the gears
 U_D = -236.0                  # drum centre, rail u: the flanges stay behind the cocked yoke
 R0, WG = 20.0, 10.0           # core radius, groove width
@@ -57,9 +59,9 @@ DOG_N, DOG_H, DOG_DEG = 6, 5.0, 25.0     # 6 chunky dog teeth, 5 tall, 25 deg wi
 DOG_R = (16.8, 21.8)
 TRAVEL, ENGAGE = 5.5, 4.5     # collar travel; dog overlap when in
 COLLAR_L, COLLAR_R = 18.0, 23.0
-LEAD, STARTS = 36.0, 2        # 2-start right-hand thread, lead 36 (pitch 18), 45 deg flanks
+LEAD, STARTS = 45.0, 2        # 2-start right-hand thread, lead 45 (pitch 22.5), 45 deg flanks (D57: 36 x 1.875 / 1.5, so the collar still needs 29.3 deg of the main shaft)
 R_MAJ, R_MIN = 13.0, 10.0     # thread d26 / d20
-CREST_W = 6.0                 # thread crest width (root width 12, root gap 6 at pitch 18)
+CREST_W = 6.0                 # thread crest width (root width 12, root gap 10.5 at pitch 22.5)
 THREAD_CR, THREAD_CN = 0.4, 0.3   # collar thread: radial clearance at crest and root, normal flank clearance
 CLUTCH_DEG = TRAVEL / LEAD * 360.0 / RATIO   # main shaft deg to screw the collar fully in or out (29.3)
 PLAY_DEG = 36.0               # lost motion in the launch sleeve hex ring (params cock_steps.play_deg)
@@ -125,9 +127,10 @@ def N(P):
     n["d"] = (float(dw[0]), float(dw[2]))                                  # drum axis, world (x, z)
     n["Md"] = tf.mul(tf.T(n["d"][0], 0.0, n["d"][1]), tf.Rx(-90))         # drum frame -> world
     n["y"] = Y_(P)
-    # idler on the bus gear and the drum gear: two-circle intersection, the higher one
+    # the row of equal gears: a straight line from the main axis, its last gear on the drum gear (two-circle intersection, the higher one)
     from cad.lib import gears
-    a = gears.center_distance(M_G, Z_BUS, Z_IDLER)
+    c1, c2 = gears.center_distance(M_G, Z_BUS, Z_IDLER), gears.center_distance(M_G, Z_IDLER, Z_IDLER)
+    a = c1 + (N_IDLER - 1) * c2
     b = gears.center_distance(M_G, Z_IDLER, Z_DRUM)
     D = np.array(n["d"])
     dd = float(np.linalg.norm(D))
@@ -137,9 +140,7 @@ def N(P):
     h = math.sqrt(max(0.0, a * a - xa * xa))
     cands = [xa * e + s * h * nn for s in (1, -1)]
     I = max(cands, key=lambda p: p[1])
-    n["i"] = (float(I[0]), float(I[1]))
-    n["Mi"] = tf.mul(tf.T(n["i"][0], 0.0, n["i"][1]), tf.Rx(-90))
-    n["cd_bi"], n["cd_id"] = a, b
+    n["row"] = [(float(I[0] / a * q), float(I[1] / a * q)) for q in (c1 + k * c2 for k in range(N_IDLER))]      # gear centres, world (x, z)
     n["u_block"] = -178.0                                                  # rail rear face (launch_d54.U_REAR)
     _N[key] = n
     return n
@@ -256,37 +257,32 @@ def pack_solid(P, r_pack=None):
 
 
 def idler_solid(P):
-    """Idler 76T m2.5 face 12 (PLA is enough, D55): full-face rim and hub, a 6 mm spoked web (light), bore on the drive
-    bracket's d20 post; prints web down."""
+    """One of the three equal gears between the main gear and the winch gear: 26T m2.5, face 12, solid, bore on a post of the
+    gear stand; both of its sides run on a flat ring of the stand and on the bar."""
     from cad.lib import gears
-    from shapely.geometry import Point, Polygon
-    g = gears.spur_gear(M_G, Z_IDLER, GEAR_Y[1] - GEAR_Y[0])
-    rr = M_G * Z_IDLER / 2 - 1.25 * M_G - 5.0
-    win = []
-    for k in range(6):
-        a = math.radians(30.0 + 60.0 * k)
-        ring = Point(0, 0).buffer(rr, 96).difference(Point(0, 0).buffer(20.0, 64))
-        sector = Polygon([(0, 0), (200 * math.cos(a - 0.36), 200 * math.sin(a - 0.36)),
-                          (200 * math.cos(a + 0.36), 200 * math.sin(a + 0.36))])
-        win.append(prim.extrude(prim.shapely_cs(ring.intersection(sector).buffer(-3.0, 16)), 20, z=-2))
-    face = GEAR_Y[1] - GEAR_Y[0]
-    web = prim.tube(rr + 0.5, 20.5, face - IDLER_WEB + 0.01, z=IDLER_WEB)     # leaves the web z 0..6 (y 36..42)
-    g = g - prim.union(win) - web - cyl(POST_R + fits.RUN, 20, z=-2)
-    return g.translate((0, 0, GEAR_Y[0]))
+    g = gears.spur_gear(M_G, Z_IDLER, GEAR_Y[1] - GEAR_Y[0]) - cyl(POST_R + fits.RUN, 20, z=-2)
+    r, h = POST_R + fits.RUN, GEAR_Y[1] - GEAR_Y[0]
+    g = g - cyl(r + 0.7, 0.71, z=-0.01, r2=r) - cyl(r, 0.71, z=h - 0.7, r2=r + 0.7)          # 0.7 x 45 deg at both ends of the bore
+    return prim.tidy(g.translate((0, 0, GEAR_Y[0])))
 
 
-IDLER_WEB = 6.0               # idler web thickness at the motor side (rim and hub keep the full face)
+POST_R = 10.0                 # the gear stand's three posts the row of gears turns on
+POST_NECK = 7.0               # their ends are thinner: the bar sits against the step
+BAR_Y = (GEAR_Y[0] - 5.4, GEAR_Y[0] - 0.4)       # the bar that joins the free ends of the posts, 0.4 in front of the gears
+POST_PIN_Y = BAR_Y[0] - 1.8   # a bit of filament through the end of the first and the last post keeps the bar on (its melted heads are about d 3)
+POST_Y = POST_PIN_Y - 3.8     # the posts' ends
+BAR_W = 30.0
 
 
-POST_R = 10.0                 # the drive bracket's post the idler turns on
-WASH_Y = (GEAR_Y[0] - 2.9, GEAR_Y[0] - 0.4)      # loose ring in front of the idler
-POST_PIN_Y = WASH_Y[0] - 1.8  # a bit of filament goes through the post here and keeps ring and idler on (its melted heads, about d 3, stay clear of the ring)
-POST_Y = POST_PIN_Y - 3.8     # the post's end
-
-
-def idler_cap_solid(P):
-    """Loose ring on the end of the gear stand's post, between the idler and the bit of filament through the post."""
-    return prim.tube(14.0, POST_R + 0.3, WASH_Y[1] - WASH_Y[0], z=WASH_Y[0])
+def bar_solid(P):
+    """Bar over the ends of the three posts (world): the posts cannot bend away from each other, the gears cannot come off."""
+    from shapely.geometry import LineString, Point
+    row = N(P)["row"]
+    poly = LineString([row[0], row[-1]]).buffer(BAR_W / 2, 32)
+    b = prim.place(prim.extrude(prim.shapely_cs(poly), BAR_Y[1] - BAR_Y[0], z=0.0), tf.mul(tf.T(0, BAR_Y[1], 0), tf.Rx(90)))
+    for x, z in row:
+        b = b - cylY(POST_NECK + fits.SLIDE, BAR_Y[0] - 1, BAR_Y[1] + 1, x=x, z=z)
+    return prim.tidy(b)
 
 
 def bushing_solid(P):
@@ -453,14 +449,25 @@ IDX_FREE = 26.7               # the SW_INDEX lever's nub (free) stands this far 
 IDX_Y = 23.7                  # front face of the tower the lever is screwed to
 
 
+IDX_TURN = 60.0               # D57: the lever sits one bump (60 deg) further round the main axis, below it: the stand stays inside the print bed
+
+
+def _idx(q):
+    """(x, z) of the lever drawn upright in front of the main axis -> its real place, IDX_TURN round the axis (downwards)."""
+    a = math.radians(IDX_TURN)
+    c, s_ = math.cos(a), math.sin(a)
+    return [(x * c + z * s_, -x * s_ + z * c) for x, z in q]
+
+
 def idx_place(P):
-    """SW_INDEX lever (the same print as the launcher's two) -> world: it stands upright in front of the cam (+x side), its
-    nub at the height of the main axis, its root screw 45 mm below."""
+    """SW_INDEX lever (the same print as the launcher's two) -> world: drawn upright in front of the cam (+x side), its nub at the
+    height of the main axis, its root screw 45 mm below, then all of it turned IDX_TURN down round the main axis (one bump of
+    the cam: it clicks at the same shaft angles)."""
     import launch_d54 as D54
     M = np.eye(4)
     M[:3, 0], M[:3, 1], M[:3, 2] = (0, 0, 1), (0, 1, 0), (-1, 0, 0)
     M[:3, 3] = (IDX_FREE + D54.SW_H, IDX_Y - D54.SW_B - 0.2, -D54.SW_X)
-    return M
+    return tf.mul(tf.Ry(IDX_TURN), M)
 
 
 def idx_deg(P, wiper):
@@ -478,39 +485,41 @@ def bracket_geom(P):
     import launch_d54 as D54
     n = N(P)
     dz = n["deck_z"]
-    xi, zi = n["i"]
+    row = [np.array(q) for q in n["row"]]
     f0, f1 = BR_FOOT_X
     xr = IDX_FREE + D54.SW_H
-    tower = Polygon([(xr - 8.0, -54.0), (xr + 13.4, -54.0), (xr + 13.4, -1.5), (xr + 2.4, -1.5), (xr + 2.4, -20.0), (xr - 8.0, -33.0)])
-    leg = Polygon([(f0, dz), (f1, dz), (f1, dz + 26.0), (xi + 14.0, zi + 4.0), (xi - 14.0, zi + 4.0), (f0, dz + 26.0)])
-    arm = Polygon([(xi + 4.0, zi + 14.0), (xi - 4.0, zi - 14.0), (f1 - 2.0, dz + 30.0), (xr - 6.0, -54.0), (xr + 13.4, -54.0), (xr + 13.4, -34.0), (xr - 8.0, -30.0)])
-    plate = unary_union([leg, arm, tower, Point(xi, zi).buffer(19.0, 64)]).difference(Point(0.0, 0.0).buffer(24.0, 128))
+    tower = Polygon(_idx([(xr - 8.0, -54.0), (xr + 13.4, -54.0), (xr + 13.4, -1.5), (xr + 2.4, -1.5), (xr + 2.4, -20.0), (xr - 8.0, -33.0)]))
+    beam = LineString([row[0], row[-1]]).buffer(20.0, 32)                                          # along the three posts
+    legs = Polygon([(f0, dz), (f1, dz), (f1, dz + 26.0), (row[0][0] + 14.0, row[0][1] - 4.0), (row[2][0] + 6.0, row[2][1] - 12.0), (f0 + 8.0, dz + 78.0), (f0, dz + 26.0)])
+    tx, tz = tower.centroid.x, tower.centroid.y
+    arm = unary_union([tower.buffer(4.0), LineString([row[0], (tx, tz)]).buffer(11.0), LineString([(f1 - 11.0, dz + 20.0), (tx, tz)]).buffer(11.0)])
+    plate = unary_union([legs, beam, arm]).difference(Point(0.0, 0.0).buffer(24.0, 128))
     plate = plate.buffer(3.0, 16).buffer(-6.0, 16).buffer(3.0, 16)
-    # windows, one strut between them
-    keep = unary_union([Point(xi, zi).buffer(19.0, 64), tower.buffer(3.0), Polygon([(f0 - 5, dz), (f1 + 5, dz), (f1 + 5, dz + 24.0), (f0 - 5, dz + 24.0)]),
-                        LineString([(xi, zi), (f1 - 12.0, dz + 20.0)]).buffer(6.0)])
-    win = plate.buffer(-11.0, 16).difference(keep).buffer(-4.0, 16).buffer(4.0, 16)
+    # windows, struts between them from the foot up to the posts
+    keep = unary_union([beam, tower.buffer(5.0), Polygon([(f0 - 5, dz), (f1 + 5, dz), (f1 + 5, dz + 24.0), (f0 - 5, dz + 24.0)]),
+                        LineString([row[1], (f1 - 14.0, dz + 20.0)]).buffer(7.0), LineString([row[1], (f0 + 12.0, dz + 20.0)]).buffer(7.0)])
+    win = plate.buffer(-12.0, 16).difference(keep).buffer(-6.0, 16).buffer(6.0, 16)
+    win = unary_union([q for q in getattr(win, "geoms", [win]) if q.area > 400.0])
     return dict(plate=plate.union(tower), win=win, tower=tower)
 
 
 def bracket_solid(P):
-    """Drive bracket (PLA, one print lying on its front face, everything grows straight up from it): the plate in front of
-    the gears, the d20 post the idler turns on, the tower for the SW_INDEX lever, the foot (2 x M3 x 8 into the deck, one on
-    each side of the post)."""
+    """Gear stand (PLA, one print lying on its front face, everything grows straight up from it): the plate in front of
+    the gears, the three d20 posts of the row of gears, the tower for the SW_INDEX lever, the foot (2 x M3 x 8 into the deck)."""
     import launch_d54 as D54
     from cad.lib import fasteners as FF
     n = N(P)
     b0, b1 = BR_Y
     dz = n["deck_z"]
-    xi, zi = n["i"]
     G_ = bracket_geom(P)
 
     def ext_y(poly, y0, y1):
         return prim.place(prim.extrude(prim.shapely_cs(poly), y1 - y0, z=0.0), tf.mul(tf.T(0, y1, 0), tf.Rx(90)))
     f0, f1 = BR_FOOT_X
     s = [ext_y(G_["plate"].difference(G_["win"]), b0, b1), ext_y(G_["tower"], IDX_Y, b1),
-         cylY(POST_R, POST_Y, b0 + 0.5, x=xi, z=zi), cylY(POST_R + 4.0, b0 - 0.3, b0 + 0.5, x=xi, z=zi),
          box(f0, f1, BR_FOOT_Y0, b1, dz, dz + BR_FOOT_T), box(BR_EAR[0], BR_EAR[1], BR_EAR[2], b1, dz, dz + BR_FOOT_T)]
+    for x, z in n["row"]:
+        s += [cylY(POST_R, BAR_Y[1], b0 + 0.5, x=x, z=z), cylY(POST_NECK, POST_Y, BAR_Y[1] + 0.5, x=x, z=z), cylY(POST_R + 5.0, b0 - 0.3, b0 + 0.5, x=x, z=z)]
     for x, ye in ((f0 + 3.0, BR_EAR[2]), (BR_EAR[1] - 3.0, BR_EAR[2]), (f1 - 3.0, BR_FOOT_Y0), (-76.0, BR_FOOT_Y0)):                         # ribs from the foot up the plate
         M = np.array([[0, 0, 1, x - 3.0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
         s.append(prim.place(prim.extrude(prim.poly_cs([(ye, dz + 1.0), (b0 + 0.5, dz + 1.0), (b0 + 0.5, dz + 24.0), (ye + 3.0, dz + BR_FOOT_T), (ye, dz + BR_FOOT_T)]), 6.0), M))
@@ -519,7 +528,10 @@ def bracket_solid(P):
     s += [prim.place(a, M) for a in add]
     b = prim.union(s)
     c = [prim.place(q, M) for q in cut]
-    c += [prim.cylX(fits.FIL_D / 2, xi - 20.0, xi + 20.0, y=POST_PIN_Y, z=zi, seg=16), prim.place(prim.chamfer_ring(POST_R + 0.01, 1.0, 1.0, z=0.0, top=True), tf.mul(tf.T(xi, POST_Y, zi), tf.Rx(90)))]
+    for k, (x, z) in enumerate(n["row"]):
+        c.append(prim.place(prim.chamfer_ring(POST_NECK + 0.01, 0.0, 1.0, z=0.0, top=True), tf.mul(tf.T(x, POST_Y, z), tf.Rx(90))))
+        if k in (0, N_IDLER - 1):
+            c.append(prim.cylX(fits.FIL_D / 2, x - 20.0, x + 20.0, y=POST_PIN_Y, z=z, seg=16))
     for (x, yy) in bracket_deck_holes(P):
         c.append(FF.m3_counterbore(BR_FOOT_T + 1.0, head_depth=5.0, horizontal=True).translate((x, yy, dz + BR_FOOT_T)))
         c.append(prim.cyl(3.4, 30.0, x=x, y=yy, z=dz + BR_FOOT_T - 1.0))
@@ -583,7 +595,7 @@ def _bed(solid, R=None, rz=0.0):
 def parts(P):
     import launch_d54 as D54
     n = N(P)
-    W, Mi, I4 = n["W"], n["Mi"], tf.I4
+    W, I4 = n["W"], tf.I4
     out = []
 
     def add(name, solid, mat, joint=None, place=I4, R=I4, rz=0.0, color="#9aa4ae", infill=1.0, **kw):
@@ -593,18 +605,19 @@ def parts(P):
     add("winch_shaft", shaft_solid(P), "PPA-CF", "winch_shaft", R=tf.Rx(180), color="#3a3f45",
         notes="Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support")
     add("winch_gear", gear_solid(P), "PPA-CF", "winch_shaft", R=tf.Rx(180), color="#d97a00",
-        notes="Winch gear, 16 teeth, on the shaft's six sided end; a bit of filament through its collar holds it")
+        notes="Winch gear, 20 teeth, on the shaft's six sided end; a bit of filament through its collar holds it")
     add("winch_collar", collar_solid(P), "PPA-CF", "winch_collar", color="#ff4f00",
         notes="Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it")
     add("winch_drum", drum_solid(P), "PPA-CF", "winch_drum", R=tf.Rx(180), color="#9aa4ae",
         notes="Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support")
     add("winch_line_pack", pack_solid(P), "bought", "winch_drum", color="#f0f0f0",
         bought_ref=f"Dyneema braid 1 mm, {LINE_M:g} m (LINE)", notes="The line on the drum (drawn at the mid pack radius)")
-    add("winch_idler", idler_solid(P), "PLA", "winch_idler", color="#2563eb",
-        notes="Big winch gear, 76 teeth, between the main gear and the winch gear")
-    c = idler_cap_solid(P)
-    add("winch_idler_cap", c, "PLA", place=Mi, R=I4, color="#5a5f65", infill=1.0,
-        notes="Loose ring in front of the big winch gear; a bit of filament through the post keeps both on")
+    ig = idler_solid(P)
+    for k in range(N_IDLER):
+        add(f"winch_idler_{k + 1}", ig, "PLA", f"winch_idler_{k + 1}", color="#2563eb",
+            notes="One of three equal gears, 26 teeth, in a row between the main gear and the winch gear")
+    add("winch_idler_bar", bar_solid(P), "PLA", R=tf.Rx(-90), color="#5a5f65",
+        notes="Bar over the ends of the three posts: holds them together and keeps the three gears on; two bits of filament keep it there")
     add("winch_bushing", bushing_solid(P), "PPA-CF", place=tf.mul(W, tf.T(U_D, -n["Y0"], n["w_d"]), tf.Rx(-90)), R=tf.Rx(180), color="#3a3f45",
         notes="Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out")
     add("winch_frame", frame_solid(P), "PLA", place=W, R=tf.Ry(90), rz=45.0, color="#aab4be", infill=1.0,
@@ -615,8 +628,8 @@ def parts(P):
         add(f"winch_finger_{nm}", fi, "TPU", place=finger_place(P, yc, back), R=tf.Rx(90), color="#e0b040",
             notes="Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: " + (
                 "holds the collar back a little so that it screws along the shaft" if nm == "collar" else "a light brake on the drum, so the line does not overrun"))
-    add("winch_bracket", bracket_solid(P), "PLA", R=tf.Rx(-90), color="#9aa4ae", infill=1.0,
-        notes="Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying "
+    add("winch_bracket", bracket_solid(P), "PLA", R=tf.Rx(-90), rz=-46.0, color="#9aa4ae", infill=1.0,
+        notes="Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying "
               "on its front face, no support")
     lv = D54.lever_solid(P)
     M = idx_place(P)
@@ -632,12 +645,11 @@ def parts(P):
 def joints(P):
     n = N(P)
     xd, zd = n["d"]
-    xi, zi = n["i"]
     B = tf.Rx(-90)
     q = idx_place(P)[:3, 3]
     return [
         Joint("winch_shaft", None, "rev", (xd, 0.0, zd), (0, 0, 1), base=B),
-        Joint("winch_idler", None, "rev", (xi, 0.0, zi), (0, 0, 1), base=B),
+        *[Joint(f"winch_idler_{k + 1}", None, "rev", (x, 0.0, z), (0, 0, 1), base=B) for k, (x, z) in enumerate(n["row"])],
         Joint("winch_drum", None, "rev", (xd, 0.0, zd), (0, 0, 1), base=B),
         Joint("winch_collar_slide", None, "slide", (0.0, 0.0, 0.0), (0, 1, 0), limits=(-TRAVEL - 0.01, 0.01)),
         Joint("winch_collar", "winch_collar_slide", "rev", (xd, 0.0, zd), (0, 0, 1), base=B),
@@ -664,8 +676,8 @@ def _scan(fixed, moving, M_of, period, step=0.2):
 
 
 def phases(P):
-    """Joint offsets (deg about world +y) at wiper 0 that put the teeth in the gaps: the idler on the coupler's bus gear,
-    the drum gear on the idler (0.25 deg scans)."""
+    """Joint offsets (deg about world +y) at wiper 0 that put the teeth in the gaps: the first gear of the row on the main
+    gear's 30T ring, each next one on the one before it, the winch gear on the last (0.25 deg scans)."""
     key = id(P)
     if key in _PHASE:
         return _PHASE[key]
@@ -675,9 +687,11 @@ def phases(P):
     cp_ = prim.place(DR.coupler(g, P), tf.mul(tf.T(*g["main_origin"]), tf.Rx(-90)))
     cp_ = cp_ ^ box(-60, 60, g["bus_s"][0] - 0.5, g["bus_s"][1] + 0.5, -80, 80)
     idl = idler_solid(P)
-    xi, zi = n["i"]
-    phi_i = _scan(cp_, idl, lambda a: tf.mul(tf.T(xi, 0, zi), tf.Rx(-90), tf.Rz(a)), 360.0 / Z_IDLER)
-    ip = prim.place(idl, tf.mul(tf.T(xi, 0, zi), tf.Rx(-90), tf.Rz(phi_i)))
+    ip, phi_i = cp_, []
+    for xi, zi in n["row"]:
+        at = lambda a: tf.mul(tf.T(xi, 0, zi), tf.Rx(-90), tf.Rz(a))
+        phi_i.append(_scan(ip, idl, at, 360.0 / Z_IDLER))
+        ip = prim.place(idl, at(phi_i[-1]))
     gr = gear_solid(P)
     xd, zd = n["d"]
     phi_s = _scan(ip, gr, lambda a: tf.mul(tf.T(xd, 0, zd), tf.Rx(-90), tf.Rz(a)), 360.0 / Z_DRUM)
@@ -708,7 +722,7 @@ def kin(P, S):
         import drum as DR
         w = float(DR.kin(P, S).get("drum_main", 0.0))
     th_s = RATIO * w + ph["s"]
-    th_i = -Z_BUS / Z_IDLER * w + ph["i"]
+    th_i = {f"winch_idler_{k + 1}": (-1.0) ** (k + 1) * Z_BUS / Z_IDLER * w + a for k, a in enumerate(ph["i"])}
     cl = float(np.clip(_f(S, "clutch", 1.0), 0.0, 1.0))
     slide = -(1.0 - cl) * TRAVEL
     th_c = th_s + 360.0 * slide / LEAD
@@ -719,7 +733,7 @@ def kin(P, S):
             th_d = th_c + p * round((th_d - th_c) / p)
     else:
         th_d = th_c
-    return {"winch_shaft": th_s, "winch_idler": th_i, "winch_collar_slide": slide, "winch_collar": th_c, "winch_drum": th_d,
+    return {"winch_shaft": th_s, **th_i, "winch_collar_slide": slide, "winch_collar": th_c, "winch_drum": th_d,
             "winch_idx_lever": idx_deg(P, w)}
 
 
@@ -736,7 +750,8 @@ def allowed(P):
 def clearances(P):
     return [Clearance("winch_collar", "winch_frame", 0.2, "collar 0.3 off the middle wall at its out position"),
             Clearance("drum_coupler", "winch_bracket", 0.4, "main gear 0.5 behind the gear stand"),
-            Clearance("winch_idler", "winch_bracket", 0.2, "big winch gear on its post"),
+            Clearance("winch_idler_[123]", "winch_bracket", 0.2, "gears of the row on their posts"),
+            Clearance("winch_idler_[123]", "winch_idler_bar", 0.3, "gears of the row behind the bar"),
             Clearance("winch_drum", "winch_frame", 0.4, "drum between the walls, 0.5 off the guide rib"),
             Clearance("winch_shaft", "winch_drum", 0.2, "drum runs on the shaft"),
             Clearance("launch_carriage_yoke", "winch_*", 0.8, "the drawn yoke over the winch frame's front wall"),
@@ -747,16 +762,17 @@ def meshes(P):
     import drum as DR
     g = DR.G(P)
     fz = GEAR_Y[1] - GEAR_Y[0]
-    return [Mesh("drum_coupler", "winch_idler", M_G, Z_BUS, Z_IDLER, face_a=g["bus_s"][1] - g["bus_s"][0],
-                 frame_a=tf.T(0, 0, g["bus_s"][0]), face_b=fz, frame_b=tf.T(0, 0, GEAR_Y[0]),
-                 why="main gear's 30T ring to the big winch gear 76T"),
-            Mesh("winch_idler", "winch_gear", M_G, Z_IDLER, Z_DRUM, face_a=fz, face_b=fz, frame_a=tf.T(0, 0, GEAR_Y[0]),
-                 frame_b=tf.T(0, 0, GEAR_Y[0]), why="big winch gear 76T to the winch gear 16T")]
+    F = tf.T(0, 0, GEAR_Y[0])
+    row = [f"winch_idler_{k + 1}" for k in range(N_IDLER)]
+    return [Mesh("drum_coupler", row[0], M_G, Z_BUS, Z_IDLER, face_a=g["bus_s"][1] - g["bus_s"][0],
+                 frame_a=tf.T(0, 0, g["bus_s"][0]), face_b=fz, frame_b=F, why="main gear's 30T ring to the first gear of the row"),
+            *[Mesh(a, b, M_G, Z_IDLER, Z_IDLER, face_a=fz, face_b=fz, frame_a=F, frame_b=F, why="equal gears of the row") for a, b in zip(row, row[1:])],
+            Mesh(row[-1], "winch_gear", M_G, Z_IDLER, Z_DRUM, face_a=fz, face_b=fz, frame_a=F, frame_b=F, why="last gear of the row to the winch gear 20T")]
 
 
 def audit_states(P):
     out = []
-    for w in np.arange(0.0, 2.0 * 360.0 / Z_BUS, 0.5):               # both meshes over at least one pitch
+    for w in np.arange(0.0, 2.0 * 360.0 / Z_BUS, 0.5):               # all meshes over at least one pitch
         out.append(dict(phase="winch_mesh", wiper_deg=float(w), clutch=1.0))
     for c in np.linspace(0.0, 1.0, 12):                              # the collar along its thread (backward: drum still)
         w = -CLUTCH_DEG * c
@@ -776,7 +792,7 @@ def checks(P, asm=None):
 
 def loose(P):
     """Parts held with play on purpose (the audit counts them as touching up to this gap)."""
-    return [("winch_idler_cap", "winch_bracket", 0.45, "loose ring on the post")]
+    return [("winch_idler_[123]", "winch_bracket", 0.35, "gears that turn on their posts")]
 
 
 def grounded(P):

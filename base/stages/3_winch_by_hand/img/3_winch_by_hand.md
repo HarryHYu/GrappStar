@@ -9,9 +9,9 @@ The winch pulls the line in and also has to let it go in an instant when the dar
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
 | 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 6 h, 201 g |
-| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 10 min, 149 g |
+| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 10 min, 148 g |
 | 3c_soft_fingers.3mf | TPU | A = the soft rubbing fingers (x2) | 0.2 mm, 100 % infill, no support | 30 min, 5 g |
-| 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 20 min, 163 g |
+| 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 40 min, 173 g |
 
 Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final parts. When everything works, print 3d (the same parts in PPA-CF, dry the filament first) and do tests 1 and 2 once more with them: these are the ones that stay in the machine.
 

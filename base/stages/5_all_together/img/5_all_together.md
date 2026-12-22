@@ -23,26 +23,26 @@ Everything comes together. The motor now does what your hand did in stages 3 and
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 5a_gear_stand.3mf | PLA | A = the gear stand | 0.2 mm, 100 % infill, no support | 4 h 15 min, 168 g |
-| 5b_big_winch_gear.3mf | PLA | A = the small bar for the computer board; B = the contact levers (print them in green if you can) (x3); C = the big winch gear; D = the thin loose ring | 0.2 mm, 100 % infill, no support | 5 h 25 min, 177 g |
+| 5a_gear_stand.3mf | PLA | A = the gear stand | 0.2 mm, 100 % infill, no support | 5 h 45 min, 261 g |
+| 5b_three_gears.3mf | PLA | A = the small bar for the computer board; B = the contact levers (print them in green if you can) (x3); C = the three equal gears (x3); D = the long bar with three holes | 0.2 mm, 100 % infill, no support | 5 h, 174 g |
 | 5c_main_gear_lid.3mf | PLA | A = the main gear (two rings of teeth); B = the lid of the electronics box | 0.2 mm, 100 % infill, no support | 7 h 15 min, 291 g |
 | 5d_box.3mf | PLA | A = the electronics box | 0.2 mm, 100 % infill, no support | 5 h 30 min, 173 g |
 | 5e_main_shaft.3mf | PPA-CF | A = the main shaft (six sided) | 0.2 mm, 100 % infill, no support, brim 5 mm | 1 h 35 min, 42 g |
 
-| ![](5a_gear_stand.jpg "33 mm") | ![](5b_big_winch_gear.jpg "33 mm") | ![](5c_main_gear_lid.jpg "33 mm") | ![](5d_box.jpg "33 mm") | ![](5e_main_shaft.jpg "33 mm") |
+| ![](5a_gear_stand.jpg "33 mm") | ![](5b_three_gears.jpg "33 mm") | ![](5c_main_gear_lid.jpg "33 mm") | ![](5d_box.jpg "33 mm") | ![](5e_main_shaft.jpg "33 mm") |
 |---|---|---|---|---|
-| 5a_gear_stand | 5b_big_winch_gear | 5c_main_gear_lid | 5d_box | 5e_main_shaft |
+| 5a_gear_stand | 5b_three_gears | 5c_main_gear_lid | 5d_box | 5e_main_shaft |
 
 All of this stays at 100 % infill: the gear stand, the gears and the shaft carry the motor's full force, and the box, the lid and the levers have such thin walls that less infill would save only 26 g.
 
-## Gear stand and big winch gear
+## Gear stand and its three gears
 
 ![Seen from the right rear, the motor unit not in yet.](stand.jpg "128 mm")
 
 1. 4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four 4 mm holes on the right half; the others are 3.4).
 2. Gear stand (1) into its place between the low ridges on the deck, 2 screws.
 3. Winch gear from stage 3 onto the six sided end of the winch's shaft, a bit of filament with two heads through the small hole in both (as in stage 4: 40 mm long, cut off 5 mm outside, both ends melted to a thick head).
-4. A little vaseline on the round post. Big winch gear (2) onto the post, then the thin ring (3), then a bit of filament with two heads through the end of the post. The gear turns freely and its teeth stand between the teeth of the small one.
+4. A little vaseline on the three round posts. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts, right up to the step, and a bit of filament with two heads through the end of the first and the last post. Turn one gear by hand: all three turn, and the winch gear with them.
 
 ## The contact levers
 
@@ -60,8 +60,8 @@ All of this stays at 100 % infill: the gear stand, the gears and the shaft carry
 1. Motor with its cover against the back of the motor plate, 3 screws (as in stage 2).
 2. Small gear onto the shaft. The two bits of filament do NOT go in yet: the small gear must slip on the shaft for test 1.
 3. Vaseline on the thick round stub of the motor plate. Main gear (6) onto it, the big ring of teeth towards the plate. Main shaft (7) into its six sided hole, thin end out.
-4. Stand the unit on the deck on the right of the launcher and slide it to the left between the two ridges. The main shaft goes into the cup of the launch sleeve, the teeth go between each other. If it stops, turn the big winch gear a little. Never push hard. 2 screws through the foot.
-5. Third lever (5): put its two wires and screws A and B in first. Push it in from the front, below the arm of the gear stand, then up beside the main gear and onto its lug, screw C from the motor's side.
+4. Stand the unit on the deck on the right of the launcher and slide it to the left between the two ridges. The main shaft goes into the cup of the launch sleeve, the teeth go between each other. If it stops, turn the three gears a little. Never push hard. 2 screws through the foot.
+5. Third lever (5): put its two wires and screws A and B in first. Push it in from the front, low over the place of the Jetson, then up under the main gear and onto its lug, screw C from the motor's side. It stands slanted, its point against the main gear from below.
 
 ## Test 1: by hand, no battery, no springs
 

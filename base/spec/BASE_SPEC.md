@@ -255,16 +255,16 @@ frame, drum, launch, winch; outputs in base/out/d51).
 
 - Concept: ONE wiper motor, nothing shifts. FORWARD: sprag #1 in the drive gear drives the D50 launch train (cock to
   411 drive deg, full draw 424.8, release 432.7, rest 553.8; the sleeve's hex ring has 36 deg of play on the shaft).
-  BACKWARD: the D52 winch drum winds (1.875 x wiper); sprag #1 freewheels and sprag #2, a backstop in the big gear hub
+  BACKWARD: the D52 winch drum winds (1.5 x the main shaft since D57); sprag #1 freewheels and sprag #2, a backstop in the big gear hub
   on a fixed stub, keeps a cocked carriage cocked. Stopped: the self-locking worm holds the cock and the tow.
 - Winch drum (D52): behind the rail's rear end, its shaft along world y, centre at rail (u -236, w 57.7), 24.5 under
   the line axis (rail y -3.5, w 82.2: parallel to the dart axis through the v35 tail knot), so the line leaves the TOP
   of the drum tangentially on the line axis. Drum core r 20, groove 10, 12 m of 1 mm line to about r 29, flanges
-  r 31.5. Clutch: a screw collar on a 2-start right-hand screw (lead 36, 45 deg flanks, d24) on the PPA-CF drum
+  r 31.5. Clutch: a screw collar on a 2-start right-hand screw (lead 45 since D57, 45 deg flanks, d24) on the PPA-CF drum
   shaft, 6 dog teeth 5 tall; a light finger makes it lag: BACKWARD it screws into the drum's teeth, FORWARD out; a
   light drag pad on the far flange rim. The winch frame bolts to the mount block on the rail rear (4 x M3 x 20).
-- Winch drive (spur gears only): coupler bus gear 30T m2.5 -> idler 76T on a PPA-CF pin in the drive bracket -> drum
-  gear 16T.
+- Winch drive (spur gears only): coupler bus gear 30T m2.5 -> three equal 26T gears in a row on the gear stand's posts -> drum
+  gear 20T (D57; one 76T idler and a 16T gear before).
 - Rail: fixed at 34 deg by the end block. Three springs (D51i). Range 6.80 m at 34 deg with the 1.5 N drag pad and
   KEDGE v35; peak line tension in the stroke 8.3 N (the drum spinning up); physics base/out/d51/physics.
 - Line: from the top of the drum STRAIGHT through the yoke post hole and the pusher hole to the v35 tail tie. No

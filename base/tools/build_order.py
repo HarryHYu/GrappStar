@@ -79,7 +79,7 @@ def moves(P):
     launcher = ["launch_side_*", "launch_rail_*", "launch_big_gear", "launch_backstop", "launch_drive_gear", "launch_sprag", "launch_gear_stub",
                 "launch_sleeve", "launch_spacer_*", "launch_sw_*", "launch_carriage*"]
     winch = ["winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "winch_gear", "winch_line_pack"]
-    stand = ["winch_bracket", "winch_idler", "winch_idler_cap"]
+    stand = ["winch_bracket", "winch_idler_*"]
     motor = ["motor_*", "drum_coupler", "drum_shaft"]
     box = ["frame_ebay", "frame_ebay_lid"]
     rail = np.array([math.cos(math.radians(D.pitch(P))), 0.0, math.sin(math.radians(D.pitch(P)))])
@@ -94,9 +94,9 @@ def moves(P):
         ("lid of the box, in from the left", ["frame_ebay_lid"], deck + launcher + winch + ["frame_ebay", "frame_p*", "frame_f*"],
          [(Z, (0, 0, 1), 0.0, (0, 140.0, 0))], 2.0),
         ("gear stand down onto the deck", ["winch_bracket"], deck + launcher + winch + box, [(Z, (0, 0, 1), 0.0, (0, 0, 4.0)), (Z, (0, 0, 1), 0.0, (0, -90.0, 0))], 2.0),
-        ("big winch gear onto the post", ["winch_idler", "winch_idler_cap"], deck + launcher + winch + box + ["winch_bracket"], [(Z, (0, 0, 1), 0.0, (0, -60.0, 0))], 1.0),
+        ("three gears and the bar onto the posts", ["winch_idler_*"], deck + launcher + winch + box + ["winch_bracket"], [(Z, (0, 0, 1), 0.0, (0, -60.0, 0))], 1.0),
         ("motor unit in from the right", motor, deck + launcher + winch + box + stand, [(Z, (0, 0, 1), 0.0, (0, -100.0, 0))], 1.0),
-        ("third contact lever onto the gear stand", ["winch_sw_index"], deck + launcher + winch + box + stand + motor, [(Z, (0, 0, 1), 0.0, (0, -1.3, 0)), (Z, (0, 0, 1), 0.0, (0, 0, -52.0)), (Z, (0, 0, 1), 0.0, (80.0, 0, 0))], 0.65),
+        ("third contact lever onto the gear stand", ["winch_sw_index"], deck + launcher + winch + box + stand + motor, [(Z, (0, 0, 1), 0.0, (0, -1.3, 0)), (Z, (0, 0, 1), 0.0, (-20.8, 0, -12.0)), (Z, (0, 0, 1), 0.0, (30.0, 0, -52.0)), (Z, (0, 0, 1), 0.0, (100.0, 0, 0))], 0.65),
         ("Jetson into its rim", ["base_jetson"], deck + launcher + winch + box + stand + motor + ["winch_sw_index"], [(Z, (0, 0, 1), 0.0, (0, 0, 4.0)), (Z, (0, 0, 1), 0.0, (120.0, 0, 0))], 2.0),
     ]
     return out
@@ -120,7 +120,7 @@ def screws(P):
     winch = ["winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "winch_gear", "winch_line_pack", "winch_finger_*"]
     box = ["frame_ebay", "frame_ebay_lid"]
     motor = ["motor_*", "drum_coupler", "drum_shaft"]
-    allp = deck + launcher + sled + winch + box + ["winch_bracket", "winch_idler", "winch_idler_cap"] + motor
+    allp = deck + launcher + sled + winch + box + ["winch_bracket", "winch_idler_*"] + motor
     out = []
     for us in D.SCR_U:
         for u in us:

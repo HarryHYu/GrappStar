@@ -149,8 +149,8 @@ class MissionConfig:
     cock_timeout_s: float = 130.0   # READY after about a minute; the firmware gives up after 120 s
     fire_timeout_s: float = 130.0   # FIRED after about 10 s, up to 30 s (one spring: a minute); the firmware gives up after 120 s
     reset_timeout_s: float = 30.0   # RESET after FIRED
-    check_timeout_s: float = 120.0  # the check pull first winds in whatever line is loose, about 2.6 cm/s
-    tow_timeout_s: float = 150.0    # one tow round: the slack the rover made, about 5 cm/s
+    check_timeout_s: float = 120.0  # the check pull first winds in whatever line is loose, about 2.1 cm/s
+    tow_timeout_s: float = 150.0    # one tow round: the slack the rover made, about 4 cm/s
     # the gentle wind-in while the drills go in (every number here is a guess for the yard test)
     drag_in: bool = True            # the switch on the operator page; the dart also anchors without it
     drag_in_slack_m: float = 0.0    # loose line after a landing; 0 = from the base physics (about 1 m). Too much drags the dart along

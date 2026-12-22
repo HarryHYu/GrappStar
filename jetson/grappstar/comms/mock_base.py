@@ -100,7 +100,7 @@ SLOW_ZONE_DEG = 70.0
 TOKEN_S = 3.0
 JOG_MAX_MS = 1500
 # ---- winch drum: turns per main shaft turn, line wound at the pack radius
-ROTOR_RATIO = _p("P_D51_REEL_ROTOR_RATIO", 1.875)
+ROTOR_RATIO = _p("P_D51_REEL_ROTOR_RATIO", 1.5)
 R_EMPTY = _p("P_D51_REEL_SPOOL_R_EMPTY", 20.0) / 1000.0
 R_FULL = _p("P_D51_REEL_SPOOL_R_FULL", 29.0) / 1000.0
 LINE_TOTAL_M = _p("P_D51_REEL_LINE_M", 12.0)

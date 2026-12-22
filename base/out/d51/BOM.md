@@ -21,10 +21,12 @@
 | launch_winch_key_l | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | launch_winch_key_r | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | motor_plate | motor | PLA | 1 | 224.3 | 224.3 | Motor plate with its deck foot, ribs and the main gear's d26 stub, one print on its back face, no support |
-| winch_bracket | winch | PLA | 1 | 165.6 | 165.6 | Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
+| winch_bracket | winch | PLA | 1 | 259.4 | 259.4 | Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
 | winch_frame | winch | PLA | 1 | 129.6 | 129.6 | Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), stands on a table on its floor; prints standing on its bolting face, no support |
-| winch_idler | winch | PLA | 1 | 158.0 | 158.0 | Big winch gear, 76 teeth, between the main gear and the winch gear |
-| winch_idler_cap | winch | PLA | 1 | 0.9 | 0.9 | Loose ring in front of the big winch gear; a bit of filament through the post keeps both on |
+| winch_idler_1 | winch | PLA | 1 | 43.6 | 43.6 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
+| winch_idler_2 | winch | PLA | 1 | 43.6 | 43.6 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
+| winch_idler_3 | winch | PLA | 1 | 43.6 | 43.6 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
+| winch_idler_bar | winch | PLA | 1 | 25.6 | 25.6 | Bar over the ends of the three posts: holds them together and keeps the three gears on; two bits of filament keep it there |
 | winch_sw_index | winch | PLA | 1 | 4.7 | 4.7 | Contact lever felt by the main gear's six bumps: tells the computer how far the shaft has turned; the same print as the two on the launcher |
 | drum_shaft | drum | PPA-CF | 1 | 43.5 | 43.5 | Main shaft: a six sided bar (22 across) with a short round end that sits inside the launch sleeve; prints standing on its thick end with a brim |
 | launch_big_gear | launch | PPA-CF | 1 | 155.7 | 155.7 | Big gear m2.5: 27 of 40 teeth for the rack and a full ring of 40 for the small gear; the one-way bearing sits in its back |
@@ -43,10 +45,10 @@
 | motor_puck | motor | PPA-CF | 1 | 13.1 | 13.1 | Floating joint: loose between disc and shaft, takes up to 1.5 mm of offset |
 | motor_shaft | motor | PPA-CF | 1 | 30.8 | 30.8 | Shaft d20 with its flange; prints on the flange |
 | winch_bushing | winch | PPA-CF | 1 | 7.6 | 7.6 | Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out |
-| winch_collar | winch | PPA-CF | 1 | 28.7 | 28.7 | Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it |
+| winch_collar | winch | PPA-CF | 1 | 29.2 | 29.2 | Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it |
 | winch_drum | winch | PPA-CF | 1 | 40.8 | 40.8 | Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support |
-| winch_gear | winch | PPA-CF | 1 | 19.5 | 19.5 | Winch gear, 16 teeth, on the shaft's six sided end; a bit of filament through its collar holds it |
-| winch_shaft | winch | PPA-CF | 1 | 70.5 | 70.5 | Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support |
+| winch_gear | winch | PPA-CF | 1 | 30.0 | 30.0 | Winch gear, 20 teeth, on the shaft's six sided end; a bit of filament through its collar holds it |
+| winch_shaft | winch | PPA-CF | 1 | 69.9 | 69.9 | Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support |
 | launch_bumper_l | launch | TPU | 1 | 23.5 | 23.5 | Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear |
 | launch_bumper_r | launch | TPU | 1 | 23.5 | 23.5 | Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear |
 | winch_finger_collar | winch | TPU | 1 | 2.6 | 2.6 | Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: holds the collar back a little so that it screws along the shaft |
@@ -56,8 +58,8 @@
 
 | material | parts | mass g | filament m (1.75 mm) |
 |---|---|---|---|
-| PLA | 22 | 2838 | 951.5 |
-| PPA-CF | 21 | 849 | 282.3 |
+| PLA | 24 | 2929 | 982.1 |
+| PPA-CF | 21 | 859 | 285.8 |
 | TPU | 4 | 52 | 17.9 |
 
 ## Screws, inserts and the other things

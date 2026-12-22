@@ -77,15 +77,16 @@ I_FREE = MOTOR["free_a"]
 N0_MAIN = MOTOR["n0_rpm"] / MOTOR["ratio"]            # rpm of the main shaft, free
 STALL_MAIN = MOTOR["stall_nm"] * GAIN_MAIN
 # ---- the winch (cad/parts/winch.py, params D51 reel)
-RATIO = 30.0 / 16.0       # drum turns per main shaft turn (30T, 76T, 16T)
+RATIO = 30.0 / 20.0       # drum turns per main shaft turn (30T, three equal 26T in a row, 20T: D57)
+RP_DRUM = 25.0            # pitch radius of the winch gear (20T m2.5), mm
 R_EMPTY, R_FULL = 0.020, 0.029      # core r 20, 12 m of 1 mm line in the 10 mm groove to r 29
 R_FL = 0.0315             # flange rim radius (the finger rubs here)
 R_HUB = 0.01325           # drum hub on the d26 journal
 LINE_M, LINE_A = 12.0, 1.15e-6      # line on the drum, packed area per m of line (m2)
 I_DRUM, M_DRUM = CAD["drum_i"], CAD["drum_kg"]
 MU_PAD, MU_HUB = 0.60, 0.25         # TPU finger on PPA-CF, PPA-CF on PPA-CF
-# drive: two spur meshes 0.97 x 0.97, the big gear on its post 0.97, the winch shaft bearings 0.98
-ETA_MESH = 0.97 * 0.97 * 0.97 * 0.98
+# drive: four spur meshes 0.97 each, three gears on their posts 0.97 each, the winch shaft bearings 0.98
+ETA_MESH = 0.97 ** 4 * 0.97 ** 3 * 0.98
 MU_NOSE = 0.10                      # Dyneema on the sled's printed round nose
 GAIN_ROLLER = math.exp(MU_NOSE * math.radians(50.0))   # the line bends about 50 deg over the nose in a tow: about 1.09
 GAIN_HUB = 1.0 + MU_HUB * R_HUB / R_FULL     # the free drum's hub friction grows with the line pull
@@ -185,7 +186,7 @@ def strength(T_line):
     """Stresses (MPa) in the winch for a drum torque from the line pull T_line at the full drum, and at the shear pin
     break (the most the drive can put in)."""
     out = {}
-    cases = dict(tow_75n=75.0 * R_FULL, pin_slip=min(SHEAR_PIN_NM, 1.2 * STALL_MAIN) * 16.0 / 30.0)
+    cases = dict(tow_75n=75.0 * R_FULL, pin_slip=min(SHEAR_PIN_NM, 1.2 * STALL_MAIN) / RATIO)
     allow = dict(ppa_xy=80.0, ppa_z=30.0, pla_xy=40.0, pla_z=15.0, gear_ppa=25.0, gear_pla=15.0)
     for k, Td in cases.items():
         Td_nmm = Td * 1000.0
@@ -195,28 +196,28 @@ def strength(T_line):
                    shear_mpa=round(F_dog / (5.0 * 8.4), 2), bend_mpa=round(F_dog * 2.75 / (5.0 * 8.4 ** 2 / 6.0), 2))
         dog["sf"] = round(allow["ppa_z"] / max(dog["bend_mpa"], dog["bearing_mpa"]), 1)
         rt = 11.5                                          # mean thread radius (d26 / d20)
-        lam = math.atan(36.0 / (2 * math.pi * rt))
+        lam = math.atan(45.0 / (2 * math.pi * rt))
         phi = math.atan(0.25 / math.cos(math.radians(45.0)))
         F_ax = Td_nmm / (rt * math.tan(lam + phi))
-        helix = 2 * 0.5 * 2 * math.pi * rt               # 2 starts x half a turn in the 18 mm collar
+        helix = 2 * (18.0 / 45.0) * 2 * math.pi * rt     # 2 starts x 0.4 turn in the 18 mm collar
         thr = dict(axial_n=round(F_ax, 0), flank_mpa=round(F_ax / (helix * 2.6), 2), ridge_shear_mpa=round(F_ax / (helix * 12.0), 2))
         thr["sf"] = round(allow["ppa_z"] / thr["flank_mpa"], 1)
         d = 19.8
         tau = 16 * Td_nmm / (math.pi * d ** 3)
-        F_g = Td_nmm / 20.0 / math.cos(math.radians(20.0))   # drum gear (pitch r 20) tooth force
+        F_g = Td_nmm / RP_DRUM / math.cos(math.radians(20.0))   # winch gear tooth force
         M_b = F_g * 10.0                                      # gear centre 10 from the gear cheek bushing
         sig = 32 * M_b / (math.pi * d ** 3)
         vm = math.sqrt(sig ** 2 + 3 * tau ** 2)
         sh = dict(torsion_mpa=round(tau, 2), bend_mpa=round(sig, 2), von_mises_mpa=round(vm, 2),
                   sf=round(allow["ppa_z"] / vm, 1), note="d19.8 at the gear wall; printed standing: bending across layers")
-        Ft = Td_nmm / 20.0
+        Ft = Td_nmm / RP_DRUM
         gears_ = {}
-        for nm, z, b in (("drum_gear_16t", 16, 12.0), ("idler_76t", 76, 12.0), ("bus_30t", 30, 12.0)):
+        for nm, z, b in (("drum_gear_20t", 20, 12.0), ("row_26t", 26, 12.0), ("bus_30t", 30, 12.0)):
             s_ = Ft / (b * 2.5 * lewis_y(z))
-            pla = nm != "drum_gear_16t"                                # the two big gears are PLA (D55)
+            pla = nm != "drum_gear_20t"                                # the row and the main gear are PLA (D55, D57)
             al = (allow["gear_pla"] if pla else allow["gear_ppa"]) if k == "tow_75n" else (40.0 if pla else 60.0)   # pins breaking happens once: strength, not life
             gears_[nm] = dict(lewis_mpa=round(s_, 1), sf=round(al / s_, 1))
-        F_pin = 2 * Ft / math.cos(math.radians(20.0))        # worst case: both mesh forces in line on the idler pin
+        F_pin = 2 * Ft / math.cos(math.radians(20.0))        # a gear of the row pushes its post with both tooth forces; the bar over the post's end is left out
         pin = dict(force_n=round(F_pin, 0), bend_mpa=round(32 * F_pin * 9.0 / (math.pi * 20.0 ** 3), 2),
                    shear_mpa=round(F_pin / (math.pi * 10.0 ** 2), 2))
         pin["sf"] = round(allow["pla_z"] / pin["bend_mpa"], 1)            # d20 post of the gear stand, printed standing
@@ -237,17 +238,17 @@ def strength(T_line):
     for key in ("tow_75n", "pin_slip"):
         F = out[key]["line_n_full"]
         Dv = np.array([W.U_D, n["w_d"]])
-        ix, iz = n["i"][0] - n["d"][0], n["i"][1] - n["d"][1]
-        e = np.array([ix * c_ + iz * s_a, -ix * s_a + iz * c_])       # from the winch shaft to the big gear, rail frame
+        ix, iz = n["row"][-1][0] - n["d"][0], n["row"][-1][1] - n["d"][1]
+        e = np.array([ix * c_ + iz * s_a, -ix * s_a + iz * c_])       # from the winch shaft to the last gear of the row, rail frame
         e = e / np.linalg.norm(e)
-        Ft = F * R_FULL * 1000.0 / 20.0
+        Ft = F * R_FULL * 1000.0 / RP_DRUM
         tg = np.array([-e[1], e[0]])                                   # the tooth force turns the shaft against the line's pull
         # line pulls +u at the top: moment (clockwise in u, w) -F r; the tooth force must give the opposite sense
         Fg = Ft * tg if (e[0] * tg[1] - e[1] * tg[0]) > 0 else -Ft * tg
         Fg = Fg - Ft * math.tan(math.radians(20.0)) * e                # teeth push each other apart
         P0 = np.array([-178.0, 53.0])
         mom = lambda pnt, f: (pnt[0] - P0[0]) * f[1] - (pnt[1] - P0[1]) * f[0]
-        M = mom(Dv + np.array([0.0, R_FULL * 1000.0]), np.array([F, 0.0])) + mom(Dv + 20.0 * e, Fg)
+        M = mom(Dv + np.array([0.0, R_FULL * 1000.0]), np.array([F, 0.0])) + mom(Dv + RP_DRUM * e, Fg)
         S = max(0.0, -M) / (2 * 24.5)                             # negative: the lower edge opens; the screws sit 24.5 below the upper one
         out[key]["frame"] = dict(line_pull_n=F, moment_nm=round(M / 1000.0, 2), screw_n=round(S, 0), gear_force_n=round(float(np.linalg.norm(Fg)), 0),
                                  wall_mpa=round(max(F, float(np.linalg.norm(Fg))) * 36.0 / (7.0 * 45.0 ** 2 / 6.0), 1))
@@ -354,7 +355,7 @@ def main(argv=None):
     def tow(T_dart, r):
         T_d = T_dart * GAIN_ROLLER
         tau_d = T_d * r
-        tau_w = tau_d / RATIO / ETA_MESH                 # drum torque x (16 / 30) / efficiency
+        tau_w = tau_d / RATIO / ETA_MESH                 # drum torque x (20 / 30) / efficiency
         return dict(T_drum_n=round(T_d, 1), drum_nm=round(tau_d, 2), wiper_nm=round(tau_w, 2), wheel_nm=round(tau_w / GAIN_MAIN, 2),
                     current_a=round(I_FREE + tau_w / KT, 2))
     k_full = KT * ETA_MESH / (RATIO * R_FULL) / GAIN_ROLLER
@@ -456,8 +457,8 @@ def main(argv=None):
     A("Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15, gear teeth 15, once 40):")
     for nm, c in (("50 N tow and half as much again", st["tow_75n"]), ("the pins break", st["pin_slip"])):
         A(f"- {nm}: drum torque {c['drum_torque_nm']} N m (line {c['line_n_full']:.0f} N, full drum). Dogs {c['dogs']['bend_mpa']} MPa (factor {c['dogs']['sf']}), screw "
-          f"{c['screw']['flank_mpa']} MPa ({c['screw']['sf']}), shaft {c['shaft']['von_mises_mpa']} MPa ({c['shaft']['sf']}), 16 teeth gear {c['gears']['drum_gear_16t']['lewis_mpa']} MPa "
-          f"({c['gears']['drum_gear_16t']['sf']}), 30 teeth ring {c['gears']['bus_30t']['lewis_mpa']} MPa ({c['gears']['bus_30t']['sf']}), post of the big gear {c['idler_pin']['bend_mpa']} MPa ({c['idler_pin']['sf']}).")
+          f"{c['screw']['flank_mpa']} MPa ({c['screw']['sf']}), shaft {c['shaft']['von_mises_mpa']} MPa ({c['shaft']['sf']}), 20 teeth gear {c['gears']['drum_gear_20t']['lewis_mpa']} MPa "
+          f"({c['gears']['drum_gear_20t']['sf']}), row of 26 teeth {c['gears']['row_26t']['lewis_mpa']} MPa ({c['gears']['row_26t']['sf']}), 30 teeth ring {c['gears']['bus_30t']['lewis_mpa']} MPa ({c['gears']['bus_30t']['sf']}), post of a gear of the row {c['idler_pin']['bend_mpa']} MPa ({c['idler_pin']['sf']}).")
     A(f"- Launch sleeve's hex cup when the pins break: {st['sleeve_hex']['contact_mpa']} MPa. Winch frame: its two screws pull with {st['tow_75n']['frame']['screw_n']:.0f} N each at the tow, {st['pin_slip']['frame']['screw_n']:.0f} N when the pins break "
       f"(an M3 insert holds about 600 N or more in PLA); its walls {st['pin_slip']['frame']['wall_mpa']} MPa.")
     open(os.path.join(a.out, "RANGE_NOTE.md"), "w").write("\n".join(L) + "\n")

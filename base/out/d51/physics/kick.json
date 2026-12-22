@@ -16,17 +16,17 @@
       "front right": 0.3,
       "front left": 1.5
      },
-     "slide_mm": 12.8,
+     "slide_mm": 12.9,
      "tilt_when_the_dart_leaves_deg": 0.01
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 19.9,
-      "rear left": 19.9,
+      "rear right": 20.1,
+      "rear left": 20.2,
       "front right": 2.4,
       "front left": 1.6
      },
-     "slide_mm": -19.0,
+     "slide_mm": -19.1,
      "tilt_when_the_dart_leaves_deg": 0.0
     },
     "ok": true
@@ -40,21 +40,21 @@
     "shot": {
      "hop_mm": {
       "rear right": 2.7,
-      "rear left": 2.0,
+      "rear left": 2.1,
       "front right": 0.7,
       "front left": 0.3
      },
-     "slide_mm": 9.7,
+     "slide_mm": 9.9,
      "tilt_when_the_dart_leaves_deg": 0.01
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 46.8,
-      "rear left": 47.4,
+      "rear right": 47.3,
+      "rear left": 47.9,
       "front right": 5.7,
       "front left": 6.1
      },
-     "slide_mm": -55.8,
+     "slide_mm": -56.0,
      "tilt_when_the_dart_leaves_deg": 0.01
     },
     "ok": true
@@ -67,22 +67,22 @@
     "crank_over_the_top_needs_kg": 11.3,
     "shot": {
      "hop_mm": {
-      "rear right": 11.3,
-      "rear left": 11.2,
+      "rear right": 11.4,
+      "rear left": 11.3,
       "front right": 0.4,
-      "front left": 0.5
+      "front left": 0.6
      },
-     "slide_mm": 7.7,
+     "slide_mm": 7.9,
      "tilt_when_the_dart_leaves_deg": 0.04
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 85.0,
-      "rear left": 86.1,
-      "front right": 10.3,
+      "rear right": 85.8,
+      "rear left": 87.0,
+      "front right": 10.4,
       "front left": 11.9
      },
-     "slide_mm": -83.8,
+     "slide_mm": -83.7,
      "tilt_when_the_dart_leaves_deg": 0.04
     },
     "ok": true
@@ -90,33 +90,33 @@
   ]
  },
  "stage 5": {
-  "mass_kg": 5.07,
-  "centre_x_mm": -52,
+  "mass_kg": 5.18,
+  "centre_x_mm": -54,
   "rows": [
    {
     "springs": 1,
     "weight_kg": 0,
     "crank_n": 13.9,
     "crank_needs_kg": 0.0,
-    "crank_over_the_top_needs_kg": 0.6,
+    "crank_over_the_top_needs_kg": 0.4,
     "shot": {
      "hop_mm": {
-      "rear right": 4.0,
-      "rear left": 3.9,
+      "rear right": 3.7,
+      "rear left": 3.7,
       "front right": 0.1,
       "front left": 0.8
      },
-     "slide_mm": 9.3,
+     "slide_mm": 8.9,
      "tilt_when_the_dart_leaves_deg": 0.0
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 4.0,
-      "rear left": 3.9,
+      "rear right": 3.7,
+      "rear left": 3.7,
       "front right": 0.1,
       "front left": 0.8
      },
-     "slide_mm": 9.3,
+     "slide_mm": 8.9,
      "tilt_when_the_dart_leaves_deg": 0.0
     },
     "ok": true
@@ -126,26 +126,26 @@
     "weight_kg": 0,
     "crank_n": 27.9,
     "crank_needs_kg": 0.0,
-    "crank_over_the_top_needs_kg": 4.6,
+    "crank_over_the_top_needs_kg": 4.5,
     "shot": {
      "hop_mm": {
-      "rear right": 11.1,
-      "rear left": 12.9,
-      "front right": 0.7,
+      "rear right": 10.4,
+      "rear left": 12.4,
+      "front right": 0.3,
       "front left": 4.1
      },
-     "slide_mm": 1.2,
-     "tilt_when_the_dart_leaves_deg": 0.02
+     "slide_mm": 4.1,
+     "tilt_when_the_dart_leaves_deg": 0.03
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 11.1,
-      "rear left": 12.9,
-      "front right": 0.7,
+      "rear right": 10.4,
+      "rear left": 12.4,
+      "front right": 0.3,
       "front left": 4.1
      },
-     "slide_mm": 1.2,
-     "tilt_when_the_dart_leaves_deg": 0.02
+     "slide_mm": 4.1,
+     "tilt_when_the_dart_leaves_deg": 0.03
     },
     "ok": true
    },
@@ -154,25 +154,25 @@
     "weight_kg": 0,
     "crank_n": 41.8,
     "crank_needs_kg": 0.0,
-    "crank_over_the_top_needs_kg": 8.6,
+    "crank_over_the_top_needs_kg": 8.5,
     "shot": {
      "hop_mm": {
-      "rear right": 17.8,
-      "rear left": 23.4,
-      "front right": 0.8,
-      "front left": 8.6
+      "rear right": 16.4,
+      "rear left": 22.3,
+      "front right": 1.4,
+      "front left": 8.5
      },
-     "slide_mm": 2.0,
+     "slide_mm": 2.3,
      "tilt_when_the_dart_leaves_deg": 0.02
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 17.8,
-      "rear left": 23.4,
-      "front right": 0.8,
-      "front left": 8.6
+      "rear right": 16.4,
+      "rear left": 22.3,
+      "front right": 1.4,
+      "front left": 8.5
      },
-     "slide_mm": 2.0,
+     "slide_mm": 2.3,
      "tilt_when_the_dart_leaves_deg": 0.02
     },
     "ok": true

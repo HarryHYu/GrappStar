@@ -52,7 +52,7 @@ D51_SUMMARY = [
     "The one-way bearing in the drive gear grips and turns the big gear, whose teeth draw the sled back by 241 mm against one, two or three "
     "springs. The draw stops at 411 deg of the main shaft. After 425 to 433 deg the big gear's gap without teeth comes round: the sled is free and shoots.",
     "BACKWARD: the launcher stays where it is, held by the one-way bearing in the big gear (the backstop). The main gear "
-    "also turns the winch: big winch gear (76 teeth), then the 16 teeth on the winch shaft. A collar on a coarse screw walks "
+    "also turns the winch: three equal gears in a row (26 teeth), then the 20 teeth on the winch shaft. A collar on a coarse screw walks "
     "into the drum's six teeth when the shaft turns this way and the drum winds; turned the other way it walks out in "
     "less than a tenth of a turn of the main shaft and the drum is free. Two soft fingers brake collar and drum a little.",
     "Stopped, the worm in the motor holds everything. There is no way back from a drawn launcher: it is emptied by a shot. "

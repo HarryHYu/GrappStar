@@ -769,7 +769,7 @@ The pins and resistors here are the ones of `firmware/base/WIRING.md`. If the tw
 | Small hole board | 1 | for the resistors. It slides into two grooves of the printed box |
 | Female jumper wires | 6 | ESP32 header to BTS7960 header |
 | Thin wire (26 AWG) | about 3 m | two wires of about 40 cm for each contact, and the wires of the hole board |
-| Printed contacts: three green levers | 3 | plate `5b_big_winch_gear`. Each has two M3 x 8 screws as contacts and one that holds it |
+| Printed contacts: three green levers | 3 | plate `5b_three_gears`. Each has two M3 x 8 screws as contacts and one that holds it |
 | USB data cable | 1 | into the socket marked **USB**, not UART |
 
 ### 5.3 Pin map (as in `firmware/base/grappstar_base/pins.h`)

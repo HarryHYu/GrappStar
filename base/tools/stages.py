@@ -777,13 +777,13 @@ def stage5():
     lever = K.Item("lever", parts["launch_sw_home"].solid, parts["launch_sw_home"].print_tf, 3, model=("launch_sw_home", "launch_sw_seated", "winch_sw_index"))
     plates = [
         K.Plate("5a_gear_stand", "PLA", [it("winch_bracket")]),
-        K.Plate("5b_big_winch_gear", "PLA", [it("winch_idler"), it("winch_idler_cap"), lever, it("frame_ebay_esp_clamp")], nest=True),
+        K.Plate("5b_three_gears", "PLA", [K.Item("winch_idler", parts["winch_idler_1"].solid, parts["winch_idler_1"].print_tf, 3, model=("winch_idler_1", "winch_idler_2", "winch_idler_3")), it("winch_idler_bar"), lever, it("frame_ebay_esp_clamp")], nest=True),
         K.Plate("5c_main_gear_lid", "PLA", [it("drum_coupler"), it("frame_ebay_lid")]),
         K.Plate("5d_box", "PLA", [it("frame_ebay")]),
         K.Plate("5e_main_shaft", "PPA-CF", [it("drum_shaft", brim=True)]),
     ]
     res = _build(d, plates)
-    words = dict(winch_bracket="the gear stand", winch_idler="the big winch gear", winch_idler_cap="the thin loose ring", lever="the contact levers (print them in green if you can)",
+    words = dict(winch_bracket="the gear stand", winch_idler="the three equal gears", winch_idler_bar="the long bar with three holes", lever="the contact levers (print them in green if you can)",
                  frame_ebay_esp_clamp="the small bar for the computer board", drum_coupler="the main gear (two rings of teeth)", frame_ebay_lid="the lid of the electronics box", frame_ebay="the electronics box",
                  drum_shaft="the main shaft (six sided)")
     _stage5_pictures(P, img)
@@ -808,13 +808,13 @@ def stage5():
         ("t", _plate_rows(res, words), [43, 18, 55, 32, 26]),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates], 174),
         ("p", "All of this stays at 100 % infill: the gear stand, the gears and the shaft carry the motor's full force, and the box, the lid and the levers have such thin walls that less infill would save only 26 g."),
-        ("h", "Gear stand and big winch gear"),
+        ("h", "Gear stand and its three gears"),
         ("img", img("stand.jpg"), 128, "Seen from the right rear, the motor unit not in yet."),
         ("n", [f"4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four {fits.M3_INSERT_D:g} mm holes on the right half; the others are 3.4).",
                "Gear stand (1) into its place between the low ridges on the deck, 2 screws.",
                "Winch gear from stage 3 onto the six sided end of the winch's shaft, a bit of filament with two heads through the small hole in both (as in stage 4: 40 mm long, cut off 5 mm outside, both ends melted to a thick head).",
-               "A little vaseline on the round post. Big winch gear (2) onto the post, then the thin ring (3), then a bit of filament with two heads through the end of the post. The gear turns freely and its teeth "
-               "stand between the teeth of the small one."]),
+               "A little vaseline on the three round posts. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts, right up to the step, and a bit of filament with "
+               "two heads through the end of the first and the last post. Turn one gear by hand: all three turn, and the winch gear with them."]),
         ("h", "The contact levers"),
         ("img", img("lever.jpg"), 104, "The left lever. The right one is the same, on the other wall."),
         ("n", ["Take the bare end of a thin wire (about 40 cm long), wind it once round screw A and turn the screw right down into the step on the wall. The wire must be caught under the head.",
@@ -827,8 +827,8 @@ def stage5():
                "Small gear onto the shaft. The two bits of filament do NOT go in yet: the small gear must slip on the shaft for test 1.",
                "Vaseline on the thick round stub of the motor plate. Main gear (6) onto it, the big ring of teeth towards the plate. Main shaft (7) into its six sided hole, thin end out.",
                "Stand the unit on the deck on the right of the launcher and slide it to the left between the two ridges. The main shaft goes into the cup of the launch sleeve, the teeth go between each other. If it stops, "
-               "turn the big winch gear a little. Never push hard. 2 screws through the foot.",
-               "Third lever (5): put its two wires and screws A and B in first. Push it in from the front, below the arm of the gear stand, then up beside the main gear and onto its lug, screw C from the motor's side."]),
+               "turn the three gears a little. Never push hard. 2 screws through the foot.",
+               "Third lever (5): put its two wires and screws A and B in first. Push it in from the front, low over the place of the Jetson, then up under the main gear and onto its lug, screw C from the motor's side. It stands slanted, its point against the main gear from below."]),
         ("h", "Test 1: by hand, no battery, no springs"),
         ("img", img("left.jpg"), 112, "From the left rear: the crank with its extension goes on the six sided end."),
         ("n", ["Crank with the extension on. Counter-clockwise, seen from the left: the sled goes back as in stage 4, but now all gears turn along, and the drum stands still and free. Nothing may scrape. "
@@ -880,7 +880,7 @@ def stage5():
 
 
 def _stage5_pictures(P, img):
-    from cad.parts import launch_d54 as D
+    from cad.parts import launch_d54 as D, winch as W
     col = {n: p.color for n, p in asm(P).parts.items()}
     col["motor_shear_pins"] = "#ff3030"
     F = placed(P, ["*"], dict(cock=0.0))
@@ -897,18 +897,18 @@ def _stage5_pictures(P, img):
                       ("6  main gear", (560, 60), c("drum_coupler", (0.5, 0.9, 0.95))), ("7  main shaft", (250, 700), c("drum_shaft"))], size=26)
     # 2 the gear stand side
     g = {k: v for k, v in M.items() if not k.startswith(("motor", "drum_", "frame_ebay", "frame_pcb", "frame_perf", "frame_fuse", "base_jetson"))}
-    o2 = dict(winch_idler=(0, -150, 0), winch_idler_cap=(0, -190, 0), winch_gear=(0, -60, 0))
+    o2 = dict(**{f"winch_idler_{k}": (0, -95, 0) for k in (1, 2, 3)}, winch_idler_bar=(0, -165, 0), winch_gear=(0, -60, 0))
     vg = K.view(img("stand.jpg"), (-100, 20, -70), 950, -132, 26, w=1500, h=900, fov=25)
     K.shots([(k, v.translate(o2.get(k, (0, 0, 0))), col[k]) for k, v in g.items()], [vg])
     c = lambda k, f=(0.5, 0.5, 0.5): crop(k, f, o2.get(k, (0, 0, 0)))
-    K.label_view(vg, [("1  gear stand", (650, 60), [q - d for q, d in zip(crop("winch_idler", (0.5, 0.0, 0.5)), (0, 6, 0))]), ("2  big winch gear", (1330, 120), c("winch_idler", (0.8, 0.0, 0.9))), ("3  thin ring", (1330, 480), c("winch_idler_cap", (0.9, 0.5, 0.8))),
+    K.label_view(vg, [("1  gear stand", (650, 60), [q + d for q, d in zip(crop("winch_idler_2", (0.5, 0.0, 0.5)), (0, -11, 0))]), ("2  three equal gears", (1250, 120), c("winch_idler_1", (0.7, 0.0, 0.9))), ("3  long bar", (1250, 640), c("winch_idler_bar", (0.9, 0.0, 0.6))),
                       ("winch gear (stage 3)", (190, 800), c("winch_gear", (0.5, 0, 0.5)))], size=26)
     # 3 everything in its place, from the right and from the left
     va = K.view(img("right.jpg"), (-50, 70, -50), 1150, -62, 24, w=1500, h=950, fov=25)
     vl = K.view(img("left.jpg"), (-80, 130, -60), 1100, 140, 34, w=1500, h=950, fov=25)
     K.shots([(k, v, col[k]) for k, v in M.items() if k != "frame_ebay_lid"], [va, vl])
-    K.label_view(va, [("motor unit", (150, 780), crop("motor_gearbox", (0.75, 0.0, 0.45))), ("Jetson, in its rim", (1250, 850), crop("base_jetson", (0.9, 0.2, 1.0))), ("5  lever for the bumps", (1300, 420), crop("winch_sw_index", (0.9, 0.0, 0.3))),
-                      ("4  right lever", (1200, 100), crop("launch_sw_home", (0.5, 0.0, 0.5))), ("big winch gear", (160, 200), crop("winch_idler", (0.1, 0.0, 0.7)))], size=26)
+    K.label_view(va, [("motor unit", (150, 780), crop("motor_gearbox", (0.75, 0.0, 0.45))), ("Jetson, in its rim", (1250, 850), crop("base_jetson", (0.9, 0.2, 1.0))), ("5  lever for the bumps", (1300, 430), tf.apply(W.idx_place(P), [[0, 0, 2]])[0]),
+                      ("4  right lever", (1330, 270), crop("launch_sw_home", (0.5, 0.0, 0.5))), ("three gears", (160, 200), crop("winch_idler_3", (0.3, 0.0, 0.8)))], size=26)
     K.label_view(vl, [("electronics box, lid off", (1250, 860), crop("frame_ebay", (0.1, 0.9, 0.3))), ("drum", (1300, 300), crop("winch_drum", (0.2, 0.5, 0.9))), ("4  left lever", (160, 120), crop("launch_sw_seated", (0.5, 1.0, 0.5))),
                       ("six sided end for the crank", (170, 860), crop("launch_sleeve", (0.5, 1.0, 0.5)))], size=26)
     # 4 the box from above

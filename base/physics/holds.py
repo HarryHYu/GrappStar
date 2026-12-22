@@ -106,33 +106,38 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
         plate="4b", share=area_share(D.Y1W - D.Y0W, web, wall("4b"), SKIN))
     # the shot's kick backwards: springs push the carriage, the whole machine is pushed back
     # ---- 2 winch gears: tooth forces on the gear stand and on the motor unit (backward = the pulling direction)
-    m0, i, d = np.zeros(2), np.array(W.N(P)["i"], float), np.array(W.N(P)["d"], float)
+    m0, d = np.zeros(2), np.array(W.N(P)["d"], float)
+    cs = [m0] + [np.array(q, float) for q in W.N(P)["row"]] + [d]                          # centres: main axis, the row, the winch shaft
     r_i = W.M_G * W.Z_IDLER / 2
     rot = lambda v: np.array([-v[1], v[0]])
     crs = lambda r, f: r[0] * f[1] - r[1] * f[0]
-    e1, e2 = (i - m0) / np.linalg.norm(i - m0), (d - i) / np.linalg.norm(d - i)
     ta = math.tan(math.radians(20.0))
     T_tow = tow_n * W.R_FULL * W.Z_BUS / W.Z_DRUM                                         # N mm at the main shaft
     for case, T in (("75 N tow", T_tow), ("fuse pins break", pins_main_nm * 1000.0)):
         Ft = T / (W.M_G * W.Z_BUS / 2)
-        # backward: the main gear turns x to z (seen from the right counter-clockwise), its teeth at the idler move down
-        f1 = Ft * rot(e1)
-        f1 = f1 if f1[1] < 0 else -f1
-        f2 = rot(e2)
-        f2 = f2 * (-crs(-e1 * r_i, f1) / crs(e2 * r_i, f2))
-        FI = f1 + f2 + ta * Ft * e1 - ta * Ft * e2
-        FM = -f1 - ta * Ft * e1
-        for nm, Fv, pt, foot, scr in (("gear stand", FI, i, W.BR_FOOT_X, [q[0] for q in W.bracket_deck_holes(P)]),
-                                      ("motor plate's foot", FM, m0 + e1 * W.M_G * W.Z_BUS / 2, MO.FOOT_X, [q[0] for q in MO.DECK_SCREWS])):
+        # backward: the main gear turns x to z (seen from the right counter-clockwise), its teeth at the first gear move down
+        e = [(b - a) / np.linalg.norm(b - a) for a, b in zip(cs, cs[1:])]
+        t = Ft * rot(e[0])
+        t = t if t[1] < 0 else -t
+        FM, posts = -t - ta * Ft * e[0], []
+        for k in range(W.N_IDLER):                                                        # t: tooth force on gear k from the one before it
+            o = rot(e[k + 1])
+            o = o * (-crs(-e[k] * r_i, t) / crs(e[k + 1] * r_i, o))                       # the next gear's tooth force on it, from its torque
+            posts.append((cs[k + 1], t + o + ta * Ft * e[k] - ta * Ft * e[k + 1]))
+            t = -o
+        for nm, loads, foot, scr in (("gear stand", posts, W.BR_FOOT_X, [q[0] for q in W.bracket_deck_holes(P)]),
+                                     ("motor plate's foot", [(m0 + e[0] * W.M_G * W.Z_BUS / 2, FM)], MO.FOOT_X, [q[0] for q in MO.DECK_SCREWS])):
             worst = 0.0
             for piv, sg in ((foot[1], 1.0), (foot[0], -1.0)):
-                mom = sg * (Fv[0] * (pt[1] - dz) - Fv[1] * (pt[0] - piv))
+                mom = sg * sum(Fv[0] * (pt[1] - dz) - Fv[1] * (pt[0] - piv) for pt, Fv in loads)
                 if mom > 0:
                     arm = [abs(x - piv) for x in scr]
                     worst = max(worst, mom * max(arm) / sum(q * q for q in arm))
             add(case, f"{nm}: pull on the hardest loaded deck screw", f"tooth force {Ft:.0f} N", newton=worst, holds=INSERT_N, plate="4a", share=INSERT_LOW_N / INSERT_N)
-        Fp = 2 * Ft / math.cos(math.radians(20.0))                                       # both teeth in line: worst case on the post of the gear stand
-        add(case, "post of the gear stand (across the layers)", f"{Fp:.0f} N", 32 * Fp * 9.0 / (math.pi * 20.0 ** 3), PLA_Z)
+        Fp = max(float(np.linalg.norm(f)) for _, f in posts)
+        add(case, "one post of the gear stand, without the bar (across the layers)", f"{Fp:.0f} N", 32 * Fp * 9.0 / (math.pi * 20.0 ** 3), PLA_Z)
+        Fr, tb, hb = float(np.linalg.norm(posts[-1][1])), W.BR_Y[1] - W.BR_Y[0], 40.0
+        add(case, "gear stand's arm out to the rear post (along the layers)", f"{Fr:.0f} N at 42 mm", Fr * 42.0 / (tb * hb ** 2 / 6), PLA_IN)
     arm = [abs(q[0] - MO.FOOT_X[0]) for q in MO.DECK_SCREWS]
     add("fuse pins break while cocking", "motor plate's foot: pull on the hardest loaded deck screw", f"{pins_main_nm} N m",
         newton=pins_main_nm * 1000.0 * max(arm) / sum(q * q for q in arm), holds=INSERT_N, plate="4a", share=INSERT_LOW_N / INSERT_N)

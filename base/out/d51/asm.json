@@ -1,6 +1,6 @@
 {
  "version": 1,
- "created": "2026-12-22 21:16",
+ "created": "2026-12-22 23:16",
  "subsystems": [
   "frame",
   "motor",
@@ -5159,8 +5159,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 56410.18,
-   "mass_g": 70.51,
+   "volume_mm3": 55908.67,
+   "mass_g": 69.89,
    "bbox": [
     [
      -17.0,
@@ -5234,21 +5234,21 @@
     ]
    ],
    "color": "#d97a00",
-   "notes": "Winch gear, 16 teeth, on the shaft's six sided end; a bit of filament through its collar holds it",
+   "notes": "Winch gear, 20 teeth, on the shaft's six sided end; a bit of filament through its collar holds it",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 15570.8,
-   "mass_g": 19.46,
+   "volume_mm3": 23965.87,
+   "mass_g": 29.96,
    "bbox": [
     [
-     -22.5,
-     -22.5,
+     -27.5,
+     -27.5,
      27.0
     ],
     [
-     22.5,
-     22.5,
+     27.5,
+     27.5,
      48.0
     ]
    ],
@@ -5317,8 +5317,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 22948.65,
-   "mass_g": 28.69,
+   "volume_mm3": 23348.74,
+   "mass_g": 29.19,
    "bbox": [
     [
      -23.0,
@@ -5467,11 +5467,11 @@
    "step": null
   },
   {
-   "name": "winch_idler",
+   "name": "winch_idler_1",
    "subsystem": "winch",
    "material": "PLA",
    "qty": 1,
-   "joint": "winch_idler",
+   "joint": "winch_idler_1",
    "place": [
     [
      1.0,
@@ -5525,50 +5525,50 @@
     ]
    ],
    "color": "#2563eb",
-   "notes": "Big winch gear, 76 teeth, between the main gear and the winch gear",
+   "notes": "One of three equal gears, 26 teeth, in a row between the main gear and the winch gear",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 127431.61,
-   "mass_g": 158.02,
+   "volume_mm3": 35159.78,
+   "mass_g": 43.6,
    "bbox": [
     [
-     -97.5,
-     -97.5,
+     -35.0,
+     -34.835,
      36.0
     ],
     [
-     97.5,
-     97.5,
+     35.0,
+     34.835,
      48.0
     ]
    ],
    "step": null
   },
   {
-   "name": "winch_idler_cap",
+   "name": "winch_idler_2",
    "subsystem": "winch",
    "material": "PLA",
    "qty": 1,
-   "joint": null,
+   "joint": "winch_idler_2",
    "place": [
     [
      1.0,
      0.0,
      0.0,
-     -130.762112
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
     ],
     [
      0.0,
      0.0,
      1.0,
      0.0
-    ],
-    [
-     0.0,
-     -1.0,
-     0.0,
-     -22.300055
     ],
     [
      0.0,
@@ -5582,7 +5582,7 @@
      1.0,
      0.0,
      0.0,
-     -0.001599
+     0.0
     ],
     [
      0.0,
@@ -5594,7 +5594,165 @@
      0.0,
      0.0,
      1.0,
-     -33.1
+     -36.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#2563eb",
+   "notes": "One of three equal gears, 26 teeth, in a row between the main gear and the winch gear",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 35159.78,
+   "mass_g": 43.6,
+   "bbox": [
+    [
+     -35.0,
+     -34.835,
+     36.0
+    ],
+    [
+     35.0,
+     34.835,
+     48.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "winch_idler_3",
+   "subsystem": "winch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": "winch_idler_3",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -36.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#2563eb",
+   "notes": "One of three equal gears, 26 teeth, in a row between the main gear and the winch gear",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 35159.78,
+   "mass_g": 43.6,
+   "bbox": [
+    [
+     -35.0,
+     -34.835,
+     36.0
+    ],
+    [
+     35.0,
+     34.835,
+     48.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "winch_idler_bar",
+   "subsystem": "winch",
+   "material": "PLA",
+   "qty": 1,
+   "joint": null,
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     133.150324
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     24.022527
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     35.599998
     ],
     [
      0.0,
@@ -5604,22 +5762,22 @@
     ]
    ],
    "color": "#5a5f65",
-   "notes": "Loose ring in front of the big winch gear; a bit of filament through the post keeps both on",
+   "notes": "Bar over the ends of the three posts: holds them together and keeps the three gears on; two bits of filament keep it there",
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 706.15,
-   "mass_g": 0.88,
+   "volume_mm3": 20637.82,
+   "mass_g": 25.59,
    "bbox": [
     [
-     -13.997,
-     -13.999,
-     33.1
+     -212.263,
+     30.6,
+     -50.588
     ],
     [
-     14.0,
-     13.999,
-     35.6
+     -54.038,
+     35.6,
+     2.542
     ]
    ],
    "step": null
@@ -5974,16 +6132,16 @@
    ],
    "print_tf": [
     [
-     1.0,
+     0.694658,
      0.0,
-     0.0,
-     44.549999
+     0.71934,
+     121.897214
     ],
     [
+     -0.71934,
      0.0,
-     0.0,
-     1.0,
-     83.25
+     0.694658,
+     -28.182766
     ],
     [
      0.0,
@@ -5999,22 +6157,22 @@
     ]
    ],
    "color": "#9aa4ae",
-   "notes": "Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support",
+   "notes": "Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support",
    "bought_ref": "2 x M3x8 screw; 2 x M3 heat-set insert",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 133557.68,
-   "mass_g": 165.61,
+   "volume_mm3": 209187.44,
+   "mass_g": 259.39,
    "bbox": [
     [
-     -160.0,
+     -217.262,
      13.7,
      -165.0
     ],
     [
-     70.9,
+     38.146,
      56.5,
-     -1.5
+     7.541
     ]
    ],
    "step": null
@@ -6027,9 +6185,9 @@
    "joint": "winch_idx_lever",
    "place": [
     [
+     0.866025,
      0.0,
-     0.0,
-     -1.0,
+     -0.5,
      0.0
     ],
     [
@@ -6039,9 +6197,9 @@
      15.5
     ],
     [
-     1.0,
+     0.5,
      0.0,
-     0.0,
+     0.866025,
      0.0
     ],
     [
@@ -7152,13 +7310,99 @@
    "gear": null
   },
   {
-   "name": "winch_idler",
+   "name": "winch_idler_1",
    "parent": null,
    "kind": "rev",
    "origin": [
-    -130.76211245519323,
+    -69.03544032131092,
     0.0,
-    -22.300054848708303
+    -12.455138684202506
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "winch_idler_2",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    -133.1503218171542,
+    0.0,
+    -24.0225269276208
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "base": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "limits": null,
+   "gear": null
+  },
+  {
+   "name": "winch_idler_3",
+   "parent": null,
+   "kind": "rev",
+   "origin": [
+    -197.2652033129975,
+    0.0,
+    -35.589915171039095
    ],
    "axis": [
     0.0,
@@ -7306,9 +7550,9 @@
    "parent": null,
    "kind": "rev",
    "origin": [
-    57.5,
+    -10.22114317029973,
     0.0,
-    -45.0
+    -72.29646071760523
    ],
    "axis": [
     0.0,
@@ -7542,13 +7786,13 @@
    "label": "winch 131",
    "seq": 12,
    "warnings": [
-    "winch_gear, winch_shaft rest only on parts placed later (by 'Gear stand and big winch gear')"
+    "winch_gear, winch_shaft rest only on parts placed later (by 'Gear stand and its three gears')"
    ],
    "heading": "Step 13 (winch 131): Drum, collar and shaft"
   },
   {
    "title": "Try the winch by hand",
-   "text": "Hold it so that the winch gear is on your left. Turn the gear: one way the collar walks into the drum's teeth and winds it, the other way it walks out again and the drum stands still, free to spin. It takes about 55 degrees of the gear, about a seventh of a turn, each way.",
+   "text": "Hold it so that the winch gear is on your left. Turn the gear: one way the collar walks into the drum's teeth and winds it, the other way it walks out again and the drum stands still, free to spin. It takes about 44 degrees of the gear, about a seventh of a turn, each way.",
    "parts": [],
    "handle": [],
    "subsystem": "winch",
@@ -7574,18 +7818,18 @@
    "band": "winch",
    "label": "winch 133",
    "seq": 14,
-   "warnings": [
-    "launch_winch_key_l, launch_winch_key_r touch nothing in the rest state"
-   ],
+   "warnings": [],
    "heading": "Step 15 (winch 133): Winch onto the rail's rear end"
   },
   {
-   "title": "Gear stand and big winch gear",
-   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. Big winch gear onto the round post from the motor side, then the loose ring, then a bit of filament through the end of the post, both ends melted to a head. The gear must turn freely and mesh with the winch gear.",
+   "title": "Gear stand and its three gears",
+   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. The three equal gears onto the three posts from the motor side, then the long bar over the ends of the posts, then a bit of filament through the end of the first and the last post, both ends melted to a head. The gears must turn freely and mesh with the winch gear.",
    "parts": [
     "winch_bracket",
-    "winch_idler",
-    "winch_idler_cap"
+    "winch_idler_1",
+    "winch_idler_2",
+    "winch_idler_3",
+    "winch_idler_bar"
    ],
    "handle": [],
    "subsystem": "winch",
@@ -7594,10 +7838,8 @@
    "band": "winch",
    "label": "winch 134",
    "seq": 15,
-   "warnings": [
-    "winch_idler_cap touches nothing in the rest state"
-   ],
-   "heading": "Step 16 (winch 134): Gear stand and big winch gear"
+   "warnings": [],
+   "heading": "Step 16 (winch 134): Gear stand and its three gears"
   },
   {
    "title": "Drive disc and new cover on the wiper motor",
@@ -7619,10 +7861,7 @@
    "band": "motor",
    "label": "motor 140",
    "seq": 16,
-   "warnings": [
-    "motor_puck touches nothing in the rest state",
-    "motor_shaft rest only on parts placed later (by 'Motor plate, small gear, main gear')"
-   ],
+   "warnings": [],
    "heading": "Step 17 (motor 140): Drive disc and new cover on the wiper motor"
   },
   {
@@ -7642,14 +7881,12 @@
    "band": "motor",
    "label": "motor 141",
    "seq": 17,
-   "warnings": [
-    "motor_shear_pins touches nothing in the rest state"
-   ],
+   "warnings": [],
    "heading": "Step 18 (motor 141): Motor plate, small gear, main gear"
   },
   {
    "title": "Motor unit into the machine",
-   "text": "Stand it on the deck on the right of the launcher and slide it to the left between the two ridges: the main shaft goes into the cup of the launch sleeve, the main gear's second ring of teeth between the teeth of the big winch gear. If it stops, turn the big winch gear a little; do not push hard. 2 x M3 x 8 through the foot. The cup has 36 degrees of play on the shaft: that is on purpose, it gives the winch time to let go of the drum before the carriage moves.",
+   "text": "Stand it on the deck on the right of the launcher and slide it to the left between the two ridges: the main shaft goes into the cup of the launch sleeve, the main gear's second ring of teeth between the teeth of the first of the three gears. If it stops, turn the three gears a little; do not push hard. 2 x M3 x 8 through the foot. The cup has 36 degrees of play on the shaft: that is on purpose, it gives the winch time to let go of the drum before the carriage moves.",
    "parts": [],
    "handle": [],
    "subsystem": "winch",
@@ -7663,7 +7900,7 @@
   },
   {
    "title": "Third contact",
-   "text": "The third green lever feels the six bumps on the main gear. Put its two contact screws and wires in first, as on the rail. Push it in from the front below the stand's arm, then up beside the main gear and onto its square lug, 1 x M3 x 8 at its root from the motor side.",
+   "text": "The third green lever feels the six bumps on the main gear. Put its two contact screws and wires in first, as on the rail. Push it in from the front, low over the place of the Jetson, then up under the main gear and onto its square lug, 1 x M3 x 8 at its root from the motor side.",
    "parts": [
     "winch_sw_index"
    ],
@@ -7778,9 +8015,7 @@
    "band": "test_stage_only",
    "label": "test_stage_only 999",
    "seq": 23,
-   "warnings": [
-    "launch_pin_gate_l, launch_pin_gate_r, launch_pin_yoke_l, launch_pin_yoke_r, launch_spring_l_0, launch_spring_l_1, launch_spring_l_2, launch_spring_l_3, launch_spring_l_4, launch_spring_l_hook_a, launch_spring_l_hook_c, launch_spring_m_0, launch_spring_m_1, launch_spring_m_2, launch_spring_m_3, launch_spring_m_4, launch_spring_m_hook_a, launch_spring_m_hook_c, launch_spring_r_0, launch_spring_r_1, launch_spring_r_2, launch_spring_r_3, launch_spring_r_4, launch_spring_r_hook_a, launch_spring_r_hook_c rest only on parts placed later"
-   ],
+   "warnings": [],
    "heading": "Step 24 (test_stage_only 999): Springs (only at the test that needs them)"
   }
  ],
@@ -7965,7 +8200,7 @@
     130,
     139,
     "all",
-    "winch on the bench, onto the rail's rear end, gear stand and big winch gear"
+    "winch on the bench, onto the rail's rear end, gear stand and its three gears"
    ],
    "motor": [
     140,
@@ -8040,7 +8275,7 @@
   },
   "BUILD": "D51",
   "D51": {
-   "version": "1.8.0",
+   "version": "1.9.0",
    "rail_deg": 34.0,
    "shot": {
     "cycle_deg": 553.8,
@@ -8058,7 +8293,7 @@
    },
    "reel": {
     "kind": "winch",
-    "rotor_ratio": 1.875,
+    "rotor_ratio": 1.5,
     "spool_r_empty": 20.0,
     "spool_r_full": 29.0,
     "line_m": 12.0,
@@ -8074,11 +8309,12 @@
     "train": {
      "module": 2.5,
      "bus": 30,
-     "idler": 76,
-     "drum": 16,
+     "idler": 26,
+     "idlers": 3,
+     "drum": 20,
      "face": 12.0,
      "face_bus": 8.0,
-     "note": "coupler bus gear 30T m2.5 (y 40..48) -> idler 76T on a PPA-CF pin in the drive bracket -> drum gear 16T on the drum shaft: drum = 30/16 = 1.875 x wiper, same sense (FORWARD pays out, BACKWARD winds)"
+     "note": "D57: main gear's ring 30T m2.5 -> three equal 26T gears in a row on the gear stand's three posts, a bar over the posts' ends -> winch gear 20T: drum = 30/20 = 1.5 x the main shaft, same sense (FORWARD pays out, BACKWARD winds)"
     },
     "drum": {
      "core_r": 20.0,
@@ -8090,7 +8326,7 @@
      "note": "D54: one print, both flanges and the 6 teeth on it; mass and inertia from the CAD (winch.py, PPA-CF 1.25 g/cm3, 100 percent); line pack 12 m, packing 1.15 mm2 per mm of line"
     },
     "clutch": {
-     "thread": "2-start right hand, lead 36, 45 deg flanks, d26 / d20 on the PPA-CF drum shaft",
+     "thread": "2-start right hand, lead 45, 45 deg flanks, d26 / d20 on the PPA-CF drum shaft",
      "travel_mm": 5.5,
      "engage_mm": 4.5,
      "dogs": 6,
@@ -8105,7 +8341,7 @@
     "note": "D52 winch drum (DECISIONS D52): the screw collar on the drum shaft clutches the drum on BACKWARD and frees it on FORWARD; a light rubbing finger on the drum's flange. rotor_ratio = drum turns per main shaft turn (wiper_deg in this file always means the MAIN SHAFT; the white wheel turns MOTOR ratio 2.75 times as far, the other way round)"
    },
    "tension": {
-    "k_n_per_a": 17.0,
+    "k_n_per_a": 18.9,
     "offset_n": -1.5,
     "takeup_n": 5.0,
     "approach_n": 20.0,
@@ -8116,7 +8352,7 @@
      "n50": 3.6,
      "note": "the carriage stays on its front stop only above these dart distances at 40 / 50 N: the line's turn over the sled's nose pushes it. D54: worked out with TWO springs (preload 19.9 N, 0.9 margin), so it holds with three too; d51_physics.json tow_push"
     },
-    "note": "T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL drum (r 29): D54: main shaft 1.13 N m/A (the guessed motor through 2.75:1), winch drive 0.894, drum 1.875, line over the sled's smooth nose 1.09 (no roller); the two rubbing fingers are inside I_free; base/physics/d51.py. The motor numbers are guesses: calibrate with the luggage scale (MEASURE G9). takeup_n 5 N is only about 0.3 A above free running: with a weak motor raise it, not lower it"
+    "note": "T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL drum (r 29): D54: main shaft 1.13 N m/A (the guessed motor through 2.75:1), winch drive 0.79, drum 1.5, line over the sled's smooth nose 1.09 (no roller); the two rubbing fingers are inside I_free; base/physics/d51.py. The motor numbers are guesses: calibrate with the luggage scale (MEASURE G9). takeup_n 5 N is only about 0.3 A above free running: with a weak motor raise it, not lower it"
    },
    "trips_a": {
     "cock": 8.0,
@@ -8159,7 +8395,7 @@
     "n_steps": 24,
     "t_fwd_s": 1.0,
     "t_back_s": 0.9,
-    "note": "mm_per_deg: carriage travel per forward sleeve deg (rack on the r 50 pitch circle, 26/40: release table, linear to full draw); play_deg: the sleeve's hex ring lost motion (launch.py); clutch_deg: the collar's 5.5 mm travel on the lead 36 screw at 1.875; play_duty: PWM through the last 10 deg of the play (soft take-up of the play: no knock on the fuse pins); t_fwd_s / t_back_s include the 300 ms reversal gap; the main shaft turns about 16 rpm (guessed motor through 2.75:1), so 48 reversals take about 46 s for the whole cock"
+    "note": "mm_per_deg: carriage travel per forward sleeve deg (rack on the r 50 pitch circle, 26/40: release table, linear to full draw); play_deg: the sleeve's hex ring lost motion (launch.py); clutch_deg: the collar's 5.5 mm travel on the lead 45 screw at 1.5; play_duty: PWM through the last 10 deg of the play (soft take-up of the play: no knock on the fuse pins); t_fwd_s / t_back_s include the 300 ms reversal gap; the main shaft turns about 16 rpm (guessed motor through 2.75:1), so 48 reversals take about 46 s for the whole cock"
    },
    "spring_guard": false,
    "footprint": {
@@ -8622,12 +8858,12 @@
      ],
      "note": "D54 winch shaft (world y): winch gear 27..48, gear wall 49..56, middle wall 84..91, screw 92..115.5 under the collar, drum 115.5..146 (line plane y 138.5), shoulder 146.5..154.5, far wall 155.5..162.5"
     },
-    "winch_idler": {
+    "winch_idler_1": {
      "owner": "winch",
      "origin": [
-      -130.7621580571529,
+      -69.03527061564985,
       0.0,
-      -22.299787448228397
+      -12.456079279773148
      ],
      "axis": [
       0,
@@ -8638,7 +8874,43 @@
       36.0,
       48.0
      ],
-     "note": "big winch gear 76T m2.5 between the main gear's 30T ring and the winch gear 16T, on the gear stand's d20 post"
+     "note": "one of three equal gears 26T m2.5 in a straight row from the main axis, on the gear stand's d20 posts (D57)"
+    },
+    "winch_idler_2": {
+     "owner": "winch",
+     "origin": [
+      -133.14999450174517,
+      0.0,
+      -24.024341077025046
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "y": [
+      36.0,
+      48.0
+     ],
+     "note": "one of three equal gears 26T m2.5 in a straight row from the main axis, on the gear stand's d20 posts (D57)"
+    },
+    "winch_idler_3": {
+     "owner": "winch",
+     "origin": [
+      -197.2647183878405,
+      0.0,
+      -35.59260287427694
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "y": [
+      36.0,
+      48.0
+     ],
+     "note": "one of three equal gears 26T m2.5 in a straight row from the main axis, on the gear stand's d20 posts (D57)"
     }
    },
    "stack": [
@@ -8671,7 +8943,7 @@
       48.5,
       56.5
      ],
-     "part": "gear stand plate (its post and the index tower reach back to y 35.6 and 15.5)",
+     "part": "gear stand plate (its three posts and the index tower reach back to y 25 and 15.5)",
      "owner": "winch"
     },
     {
@@ -8813,7 +9085,7 @@
    "owner": "winch",
    "winch": {
     "kind": "winch",
-    "rotor_ratio": 1.875,
+    "rotor_ratio": 1.5,
     "spool_r_empty": 20.0,
     "spool_r_full": 29.0,
     "line_m": 12.0,
@@ -8829,11 +9101,12 @@
     "train": {
      "module": 2.5,
      "bus": 30,
-     "idler": 76,
-     "drum": 16,
+     "idler": 26,
+     "idlers": 3,
+     "drum": 20,
      "face": 12.0,
      "face_bus": 8.0,
-     "note": "coupler bus gear 30T m2.5 (y 40..48) -> idler 76T on a PPA-CF pin in the drive bracket -> drum gear 16T on the drum shaft: drum = 30/16 = 1.875 x wiper, same sense (FORWARD pays out, BACKWARD winds)"
+     "note": "D57: main gear's ring 30T m2.5 -> three equal 26T gears in a row on the gear stand's three posts, a bar over the posts' ends -> winch gear 20T: drum = 30/20 = 1.5 x the main shaft, same sense (FORWARD pays out, BACKWARD winds)"
     },
     "drum": {
      "core_r": 20.0,
@@ -8845,7 +9118,7 @@
      "note": "D54: one print, both flanges and the 6 teeth on it; mass and inertia from the CAD (winch.py, PPA-CF 1.25 g/cm3, 100 percent); line pack 12 m, packing 1.15 mm2 per mm of line"
     },
     "clutch": {
-     "thread": "2-start right hand, lead 36, 45 deg flanks, d26 / d20 on the PPA-CF drum shaft",
+     "thread": "2-start right hand, lead 45, 45 deg flanks, d26 / d20 on the PPA-CF drum shaft",
      "travel_mm": 5.5,
      "engage_mm": 4.5,
      "dogs": 6,
@@ -9120,19 +9393,19 @@
      "wiper_deg": 23.795,
      "sleeve_deg": 17.125,
      "clutch": 1.0,
-     "winch_deg": -15.384,
+     "winch_deg": -24.307,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 1 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 1 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 10.5552,
-     "sleeve_deg": 10.5552,
+     "wiper_deg": 7.9952,
+     "sleeve_deg": 7.9952,
      "clutch": 1.0,
-     "winch_deg": -40.209,
+     "winch_deg": -48.007,
      "slack_mm": 0.0,
      "line_out_m": -0.0097,
      "dir": -1.0
@@ -9143,10 +9416,10 @@
     0.25,
     "Cock step 2 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 39.8852,
-     "sleeve_deg": 10.5552,
+     "wiper_deg": 37.3252,
+     "sleeve_deg": 7.9952,
      "clutch": 0.0,
-     "winch_deg": -40.209,
+     "winch_deg": -48.007,
      "dir": 1.0
     }
    ],
@@ -9155,10 +9428,10 @@
     0.75,
     "Cock step 2 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 63.6802,
-     "sleeve_deg": 27.6802,
+     "wiper_deg": 61.1202,
+     "sleeve_deg": 25.1202,
      "clutch": 0.0,
-     "winch_deg": -40.209,
+     "winch_deg": -48.007,
      "cock": 0.0806174838432903,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9169,22 +9442,22 @@
     0.27,
     "Take-up 2 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 34.3502,
-     "sleeve_deg": 27.6802,
+     "wiper_deg": 31.7902,
+     "sleeve_deg": 25.1202,
      "clutch": 1.0,
-     "winch_deg": -55.593,
+     "winch_deg": -72.315,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 2 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 2 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 21.1125,
-     "sleeve_deg": 21.1125,
+     "wiper_deg": 15.9931,
+     "sleeve_deg": 15.9931,
      "clutch": 1.0,
-     "winch_deg": -80.414,
+     "winch_deg": -96.01,
      "slack_mm": 0.0,
      "line_out_m": -0.0194,
      "dir": -1.0
@@ -9195,10 +9468,10 @@
     0.25,
     "Cock step 3 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 50.4425,
-     "sleeve_deg": 21.1125,
+     "wiper_deg": 45.3231,
+     "sleeve_deg": 15.9931,
      "clutch": 0.0,
-     "winch_deg": -80.414,
+     "winch_deg": -96.01,
      "dir": 1.0
     }
    ],
@@ -9207,10 +9480,10 @@
     0.75,
     "Cock step 3 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 74.2375,
-     "sleeve_deg": 38.2375,
+     "wiper_deg": 69.1181,
+     "sleeve_deg": 33.1181,
      "clutch": 0.0,
-     "winch_deg": -80.414,
+     "winch_deg": -96.01,
      "cock": 0.12092622576493545,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9221,22 +9494,22 @@
     0.27,
     "Take-up 3 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 44.9075,
-     "sleeve_deg": 38.2375,
+     "wiper_deg": 39.7881,
+     "sleeve_deg": 33.1181,
      "clutch": 1.0,
-     "winch_deg": -95.798,
+     "winch_deg": -120.318,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 3 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 3 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 31.672,
-     "sleeve_deg": 31.672,
+     "wiper_deg": 23.9938,
+     "sleeve_deg": 23.9938,
      "clutch": 1.0,
-     "winch_deg": -120.615,
+     "winch_deg": -144.009,
      "slack_mm": 0.0,
      "line_out_m": -0.0291,
      "dir": -1.0
@@ -9247,10 +9520,10 @@
     0.25,
     "Cock step 4 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 61.002,
-     "sleeve_deg": 31.672,
+     "wiper_deg": 53.3238,
+     "sleeve_deg": 23.9938,
      "clutch": 0.0,
-     "winch_deg": -120.615,
+     "winch_deg": -144.009,
      "dir": 1.0
     }
    ],
@@ -9259,10 +9532,10 @@
     0.75,
     "Cock step 4 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 84.797,
-     "sleeve_deg": 48.797,
+     "wiper_deg": 77.1188,
+     "sleeve_deg": 41.1188,
      "clutch": 0.0,
-     "winch_deg": -120.615,
+     "winch_deg": -144.009,
      "cock": 0.1612349676865806,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9273,22 +9546,22 @@
     0.27,
     "Take-up 4 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 55.467,
-     "sleeve_deg": 48.797,
+     "wiper_deg": 47.7888,
+     "sleeve_deg": 41.1188,
      "clutch": 1.0,
-     "winch_deg": -135.999,
+     "winch_deg": -168.317,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 4 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 4 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 42.2337,
-     "sleeve_deg": 42.2337,
+     "wiper_deg": 31.9971,
+     "sleeve_deg": 31.9971,
      "clutch": 1.0,
-     "winch_deg": -160.812,
+     "winch_deg": -192.004,
      "slack_mm": 0.0,
      "line_out_m": -0.0388,
      "dir": -1.0
@@ -9299,10 +9572,10 @@
     0.25,
     "Cock step 5 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 71.5637,
-     "sleeve_deg": 42.2337,
+     "wiper_deg": 61.3271,
+     "sleeve_deg": 31.9971,
      "clutch": 0.0,
-     "winch_deg": -160.812,
+     "winch_deg": -192.004,
      "dir": 1.0
     }
    ],
@@ -9311,10 +9584,10 @@
     0.75,
     "Cock step 5 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 95.3587,
-     "sleeve_deg": 59.3587,
+     "wiper_deg": 85.1221,
+     "sleeve_deg": 49.1221,
      "clutch": 0.0,
-     "winch_deg": -160.812,
+     "winch_deg": -192.004,
      "cock": 0.20154370960822576,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9325,22 +9598,22 @@
     0.27,
     "Take-up 5 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 66.0287,
-     "sleeve_deg": 59.3587,
+     "wiper_deg": 55.7921,
+     "sleeve_deg": 49.1221,
      "clutch": 1.0,
-     "winch_deg": -176.196,
+     "winch_deg": -216.312,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 5 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 5 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 52.7975,
-     "sleeve_deg": 52.7975,
+     "wiper_deg": 40.0031,
+     "sleeve_deg": 40.0031,
      "clutch": 1.0,
-     "winch_deg": -201.005,
+     "winch_deg": -239.995,
      "slack_mm": 0.0,
      "line_out_m": -0.0485,
      "dir": -1.0
@@ -9351,10 +9624,10 @@
     0.25,
     "Cock step 6 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 82.1275,
-     "sleeve_deg": 52.7975,
+     "wiper_deg": 69.3331,
+     "sleeve_deg": 40.0031,
      "clutch": 0.0,
-     "winch_deg": -201.005,
+     "winch_deg": -239.995,
      "dir": 1.0
     }
    ],
@@ -9363,10 +9636,10 @@
     0.75,
     "Cock step 6 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 105.9225,
-     "sleeve_deg": 69.9225,
+     "wiper_deg": 93.1281,
+     "sleeve_deg": 57.1281,
      "clutch": 0.0,
-     "winch_deg": -201.005,
+     "winch_deg": -239.995,
      "cock": 0.2418524515298709,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9377,22 +9650,22 @@
     0.27,
     "Take-up 6 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 76.5925,
-     "sleeve_deg": 69.9225,
+     "wiper_deg": 63.7981,
+     "sleeve_deg": 57.1281,
      "clutch": 1.0,
-     "winch_deg": -216.389,
+     "winch_deg": -264.303,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 6 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 6 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 63.3635,
-     "sleeve_deg": 63.3635,
+     "wiper_deg": 48.0119,
+     "sleeve_deg": 48.0119,
      "clutch": 1.0,
-     "winch_deg": -241.193,
+     "winch_deg": -287.982,
      "slack_mm": 0.0,
      "line_out_m": -0.0583,
      "dir": -1.0
@@ -9403,10 +9676,10 @@
     0.25,
     "Cock step 7 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 92.6935,
-     "sleeve_deg": 63.3635,
+     "wiper_deg": 77.3419,
+     "sleeve_deg": 48.0119,
      "clutch": 0.0,
-     "winch_deg": -241.193,
+     "winch_deg": -287.982,
      "dir": 1.0
     }
    ],
@@ -9415,10 +9688,10 @@
     0.75,
     "Cock step 7 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 116.4885,
-     "sleeve_deg": 80.4885,
+     "wiper_deg": 101.1369,
+     "sleeve_deg": 65.1369,
      "clutch": 0.0,
-     "winch_deg": -241.193,
+     "winch_deg": -287.982,
      "cock": 0.282161193451516,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9429,22 +9702,22 @@
     0.27,
     "Take-up 7 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 87.1585,
-     "sleeve_deg": 80.4885,
+     "wiper_deg": 71.8069,
+     "sleeve_deg": 65.1369,
      "clutch": 1.0,
-     "winch_deg": -256.578,
+     "winch_deg": -312.29,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 7 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 7 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 73.9316,
-     "sleeve_deg": 73.9316,
+     "wiper_deg": 56.0233,
+     "sleeve_deg": 56.0233,
      "clutch": 1.0,
-     "winch_deg": -281.378,
+     "winch_deg": -335.965,
      "slack_mm": 0.0,
      "line_out_m": -0.068,
      "dir": -1.0
@@ -9455,10 +9728,10 @@
     0.25,
     "Cock step 8 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 103.2616,
-     "sleeve_deg": 73.9316,
+     "wiper_deg": 85.3533,
+     "sleeve_deg": 56.0233,
      "clutch": 0.0,
-     "winch_deg": -281.378,
+     "winch_deg": -335.965,
      "dir": 1.0
     }
    ],
@@ -9467,10 +9740,10 @@
     0.75,
     "Cock step 8 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 127.0566,
-     "sleeve_deg": 91.0566,
+     "wiper_deg": 109.1483,
+     "sleeve_deg": 73.1483,
      "clutch": 0.0,
-     "winch_deg": -281.378,
+     "winch_deg": -335.965,
      "cock": 0.3224699353731612,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9481,22 +9754,22 @@
     0.27,
     "Take-up 8 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 97.7266,
-     "sleeve_deg": 91.0566,
+     "wiper_deg": 79.8183,
+     "sleeve_deg": 73.1483,
      "clutch": 1.0,
-     "winch_deg": -296.763,
+     "winch_deg": -360.273,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 8 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 8 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 84.5019,
-     "sleeve_deg": 84.5019,
+     "wiper_deg": 64.0374,
+     "sleeve_deg": 64.0374,
      "clutch": 1.0,
-     "winch_deg": -321.559,
+     "winch_deg": -383.944,
      "slack_mm": 0.0,
      "line_out_m": -0.0777,
      "dir": -1.0
@@ -9507,10 +9780,10 @@
     0.25,
     "Cock step 9 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 113.8319,
-     "sleeve_deg": 84.5019,
+     "wiper_deg": 93.3674,
+     "sleeve_deg": 64.0374,
      "clutch": 0.0,
-     "winch_deg": -321.559,
+     "winch_deg": -383.944,
      "dir": 1.0
     }
    ],
@@ -9519,10 +9792,10 @@
     0.75,
     "Cock step 9 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 137.6269,
-     "sleeve_deg": 101.6269,
+     "wiper_deg": 117.1624,
+     "sleeve_deg": 81.1624,
      "clutch": 0.0,
-     "winch_deg": -321.559,
+     "winch_deg": -383.944,
      "cock": 0.36277867729480634,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9533,22 +9806,22 @@
     0.27,
     "Take-up 9 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 108.2969,
-     "sleeve_deg": 101.6269,
+     "wiper_deg": 87.8324,
+     "sleeve_deg": 81.1624,
      "clutch": 1.0,
-     "winch_deg": -336.943,
+     "winch_deg": -408.251,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 9 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 9 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 95.0744,
-     "sleeve_deg": 95.0744,
+     "wiper_deg": 72.0543,
+     "sleeve_deg": 72.0543,
      "clutch": 1.0,
-     "winch_deg": -361.735,
+     "winch_deg": -431.919,
      "slack_mm": 0.0,
      "line_out_m": -0.0874,
      "dir": -1.0
@@ -9559,10 +9832,10 @@
     0.25,
     "Cock step 10 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 124.4044,
-     "sleeve_deg": 95.0744,
+     "wiper_deg": 101.3843,
+     "sleeve_deg": 72.0543,
      "clutch": 0.0,
-     "winch_deg": -361.735,
+     "winch_deg": -431.919,
      "dir": 1.0
     }
    ],
@@ -9571,10 +9844,10 @@
     0.75,
     "Cock step 10 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 148.1994,
-     "sleeve_deg": 112.1994,
+     "wiper_deg": 125.1793,
+     "sleeve_deg": 89.1793,
      "clutch": 0.0,
-     "winch_deg": -361.735,
+     "winch_deg": -431.919,
      "cock": 0.4030874192164515,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9585,22 +9858,22 @@
     0.27,
     "Take-up 10 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 118.8694,
-     "sleeve_deg": 112.1994,
+     "wiper_deg": 95.8493,
+     "sleeve_deg": 89.1793,
      "clutch": 1.0,
-     "winch_deg": -377.12,
+     "winch_deg": -456.226,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 10 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 10 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 105.649,
-     "sleeve_deg": 105.649,
+     "wiper_deg": 80.0738,
+     "sleeve_deg": 80.0738,
      "clutch": 1.0,
-     "winch_deg": -401.908,
+     "winch_deg": -479.889,
      "slack_mm": 0.0,
      "line_out_m": -0.0971,
      "dir": -1.0
@@ -9611,10 +9884,10 @@
     0.25,
     "Cock step 11 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 134.979,
-     "sleeve_deg": 105.649,
+     "wiper_deg": 109.4038,
+     "sleeve_deg": 80.0738,
      "clutch": 0.0,
-     "winch_deg": -401.908,
+     "winch_deg": -479.889,
      "dir": 1.0
     }
    ],
@@ -9623,10 +9896,10 @@
     0.75,
     "Cock step 11 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 158.774,
-     "sleeve_deg": 122.774,
+     "wiper_deg": 133.1988,
+     "sleeve_deg": 97.1988,
      "clutch": 0.0,
-     "winch_deg": -401.908,
+     "winch_deg": -479.889,
      "cock": 0.44339616113809666,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9637,22 +9910,22 @@
     0.27,
     "Take-up 11 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 129.444,
-     "sleeve_deg": 122.774,
+     "wiper_deg": 103.8688,
+     "sleeve_deg": 97.1988,
      "clutch": 1.0,
-     "winch_deg": -417.292,
+     "winch_deg": -504.197,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 11 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 11 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 116.2258,
-     "sleeve_deg": 116.2258,
+     "wiper_deg": 88.096,
+     "sleeve_deg": 88.096,
      "clutch": 1.0,
-     "winch_deg": -442.077,
+     "winch_deg": -527.856,
      "slack_mm": 0.0,
      "line_out_m": -0.1068,
      "dir": -1.0
@@ -9663,10 +9936,10 @@
     0.25,
     "Cock step 12 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 145.5558,
-     "sleeve_deg": 116.2258,
+     "wiper_deg": 117.426,
+     "sleeve_deg": 88.096,
      "clutch": 0.0,
-     "winch_deg": -442.077,
+     "winch_deg": -527.856,
      "dir": 1.0
     }
    ],
@@ -9675,10 +9948,10 @@
     0.75,
     "Cock step 12 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 169.3508,
-     "sleeve_deg": 133.3508,
+     "wiper_deg": 141.221,
+     "sleeve_deg": 105.221,
      "clutch": 0.0,
-     "winch_deg": -442.077,
+     "winch_deg": -527.856,
      "cock": 0.4837049030597418,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9689,22 +9962,22 @@
     0.27,
     "Take-up 12 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 140.0208,
-     "sleeve_deg": 133.3508,
+     "wiper_deg": 111.891,
+     "sleeve_deg": 105.221,
      "clutch": 1.0,
-     "winch_deg": -457.461,
+     "winch_deg": -552.164,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 12 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 12 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 126.8047,
-     "sleeve_deg": 126.8047,
+     "wiper_deg": 96.1209,
+     "sleeve_deg": 96.1209,
      "clutch": 1.0,
-     "winch_deg": -482.241,
+     "winch_deg": -575.819,
      "slack_mm": 0.0,
      "line_out_m": -0.1165,
      "dir": -1.0
@@ -9715,10 +9988,10 @@
     0.25,
     "Cock step 13 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 156.1347,
-     "sleeve_deg": 126.8047,
+     "wiper_deg": 125.4509,
+     "sleeve_deg": 96.1209,
      "clutch": 0.0,
-     "winch_deg": -482.241,
+     "winch_deg": -575.819,
      "dir": 1.0
     }
    ],
@@ -9727,10 +10000,10 @@
     0.75,
     "Cock step 13 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 179.9297,
-     "sleeve_deg": 143.9297,
+     "wiper_deg": 149.2459,
+     "sleeve_deg": 113.2459,
      "clutch": 0.0,
-     "winch_deg": -482.241,
+     "winch_deg": -575.819,
      "cock": 0.5240136449813869,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9741,22 +10014,22 @@
     0.27,
     "Take-up 13 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 150.5997,
-     "sleeve_deg": 143.9297,
+     "wiper_deg": 119.9159,
+     "sleeve_deg": 113.2459,
      "clutch": 1.0,
-     "winch_deg": -497.626,
+     "winch_deg": -600.126,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 13 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 13 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 137.3858,
-     "sleeve_deg": 137.3858,
+     "wiper_deg": 104.1485,
+     "sleeve_deg": 104.1485,
      "clutch": 1.0,
-     "winch_deg": -522.402,
+     "winch_deg": -623.777,
      "slack_mm": 0.0,
      "line_out_m": -0.1262,
      "dir": -1.0
@@ -9767,10 +10040,10 @@
     0.25,
     "Cock step 14 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 166.7158,
-     "sleeve_deg": 137.3858,
+     "wiper_deg": 133.4785,
+     "sleeve_deg": 104.1485,
      "clutch": 0.0,
-     "winch_deg": -522.402,
+     "winch_deg": -623.777,
      "dir": 1.0
     }
    ],
@@ -9779,10 +10052,10 @@
     0.75,
     "Cock step 14 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 190.5108,
-     "sleeve_deg": 154.5108,
+     "wiper_deg": 157.2735,
+     "sleeve_deg": 121.2735,
      "clutch": 0.0,
-     "winch_deg": -522.402,
+     "winch_deg": -623.777,
      "cock": 0.564322386903032,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9793,22 +10066,22 @@
     0.27,
     "Take-up 14 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 161.1808,
-     "sleeve_deg": 154.5108,
+     "wiper_deg": 127.9435,
+     "sleeve_deg": 121.2735,
      "clutch": 1.0,
-     "winch_deg": -537.786,
+     "winch_deg": -648.085,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 14 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 14 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 147.969,
-     "sleeve_deg": 147.969,
+     "wiper_deg": 112.1788,
+     "sleeve_deg": 112.1788,
      "clutch": 1.0,
-     "winch_deg": -562.558,
+     "winch_deg": -671.732,
      "slack_mm": 0.0,
      "line_out_m": -0.1359,
      "dir": -1.0
@@ -9819,10 +10092,10 @@
     0.25,
     "Cock step 15 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 177.299,
-     "sleeve_deg": 147.969,
+     "wiper_deg": 141.5088,
+     "sleeve_deg": 112.1788,
      "clutch": 0.0,
-     "winch_deg": -562.558,
+     "winch_deg": -671.732,
      "dir": 1.0
     }
    ],
@@ -9831,10 +10104,10 @@
     0.75,
     "Cock step 15 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 201.094,
-     "sleeve_deg": 165.094,
+     "wiper_deg": 165.3038,
+     "sleeve_deg": 129.3038,
      "clutch": 0.0,
-     "winch_deg": -562.558,
+     "winch_deg": -671.732,
      "cock": 0.6046311288246772,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9845,22 +10118,22 @@
     0.27,
     "Take-up 15 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 171.764,
-     "sleeve_deg": 165.094,
+     "wiper_deg": 135.9738,
+     "sleeve_deg": 129.3038,
      "clutch": 1.0,
-     "winch_deg": -577.942,
+     "winch_deg": -696.039,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 15 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 15 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 158.5544,
-     "sleeve_deg": 158.5544,
+     "wiper_deg": 120.2118,
+     "sleeve_deg": 120.2118,
      "clutch": 1.0,
-     "winch_deg": -602.71,
+     "winch_deg": -719.682,
      "slack_mm": 0.0,
      "line_out_m": -0.1456,
      "dir": -1.0
@@ -9871,10 +10144,10 @@
     0.25,
     "Cock step 16 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 187.8844,
-     "sleeve_deg": 158.5544,
+     "wiper_deg": 149.5418,
+     "sleeve_deg": 120.2118,
      "clutch": 0.0,
-     "winch_deg": -602.71,
+     "winch_deg": -719.682,
      "dir": 1.0
     }
    ],
@@ -9883,10 +10156,10 @@
     0.75,
     "Cock step 16 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 211.6794,
-     "sleeve_deg": 175.6794,
+     "wiper_deg": 173.3368,
+     "sleeve_deg": 137.3368,
      "clutch": 0.0,
-     "winch_deg": -602.71,
+     "winch_deg": -719.682,
      "cock": 0.6449398707463224,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9897,22 +10170,22 @@
     0.27,
     "Take-up 16 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 182.3494,
-     "sleeve_deg": 175.6794,
+     "wiper_deg": 144.0068,
+     "sleeve_deg": 137.3368,
      "clutch": 1.0,
-     "winch_deg": -618.095,
+     "winch_deg": -743.99,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 16 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 16 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 169.1419,
-     "sleeve_deg": 169.1419,
+     "wiper_deg": 128.2474,
+     "sleeve_deg": 128.2474,
      "clutch": 1.0,
-     "winch_deg": -642.859,
+     "winch_deg": -767.629,
      "slack_mm": 0.0,
      "line_out_m": -0.1554,
      "dir": -1.0
@@ -9923,10 +10196,10 @@
     0.25,
     "Cock step 17 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 198.4719,
-     "sleeve_deg": 169.1419,
+     "wiper_deg": 157.5774,
+     "sleeve_deg": 128.2474,
      "clutch": 0.0,
-     "winch_deg": -642.859,
+     "winch_deg": -767.629,
      "dir": 1.0
     }
    ],
@@ -9935,10 +10208,10 @@
     0.75,
     "Cock step 17 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 222.2669,
-     "sleeve_deg": 186.2669,
+     "wiper_deg": 181.3724,
+     "sleeve_deg": 145.3724,
      "clutch": 0.0,
-     "winch_deg": -642.859,
+     "winch_deg": -767.629,
      "cock": 0.6852486126679675,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -9949,22 +10222,22 @@
     0.27,
     "Take-up 17 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 192.9369,
-     "sleeve_deg": 186.2669,
+     "wiper_deg": 152.0424,
+     "sleeve_deg": 145.3724,
      "clutch": 1.0,
-     "winch_deg": -658.243,
+     "winch_deg": -791.936,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 17 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 17 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 179.7316,
-     "sleeve_deg": 179.7316,
+     "wiper_deg": 136.2858,
+     "sleeve_deg": 136.2858,
      "clutch": 1.0,
-     "winch_deg": -683.003,
+     "winch_deg": -815.571,
      "slack_mm": 0.0,
      "line_out_m": -0.1651,
      "dir": -1.0
@@ -9975,10 +10248,10 @@
     0.25,
     "Cock step 18 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 209.0616,
-     "sleeve_deg": 179.7316,
+     "wiper_deg": 165.6158,
+     "sleeve_deg": 136.2858,
      "clutch": 0.0,
-     "winch_deg": -683.003,
+     "winch_deg": -815.571,
      "dir": 1.0
     }
    ],
@@ -9987,10 +10260,10 @@
     0.75,
     "Cock step 18 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 232.8566,
-     "sleeve_deg": 196.8566,
+     "wiper_deg": 189.4108,
+     "sleeve_deg": 153.4108,
      "clutch": 0.0,
-     "winch_deg": -683.003,
+     "winch_deg": -815.571,
      "cock": 0.7255573545896127,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10001,22 +10274,22 @@
     0.27,
     "Take-up 18 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 203.5266,
-     "sleeve_deg": 196.8566,
+     "wiper_deg": 160.0808,
+     "sleeve_deg": 153.4108,
      "clutch": 1.0,
-     "winch_deg": -698.388,
+     "winch_deg": -839.879,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 18 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 18 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 190.3234,
-     "sleeve_deg": 190.3234,
+     "wiper_deg": 144.3268,
+     "sleeve_deg": 144.3268,
      "clutch": 1.0,
-     "winch_deg": -723.144,
+     "winch_deg": -863.51,
      "slack_mm": 0.0,
      "line_out_m": -0.1748,
      "dir": -1.0
@@ -10027,10 +10300,10 @@
     0.25,
     "Cock step 19 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 219.6534,
-     "sleeve_deg": 190.3234,
+     "wiper_deg": 173.6568,
+     "sleeve_deg": 144.3268,
      "clutch": 0.0,
-     "winch_deg": -723.144,
+     "winch_deg": -863.51,
      "dir": 1.0
     }
    ],
@@ -10039,10 +10312,10 @@
     0.75,
     "Cock step 19 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 243.4484,
-     "sleeve_deg": 207.4484,
+     "wiper_deg": 197.4518,
+     "sleeve_deg": 161.4518,
      "clutch": 0.0,
-     "winch_deg": -723.144,
+     "winch_deg": -863.51,
      "cock": 0.7658660965112579,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10053,22 +10326,22 @@
     0.27,
     "Take-up 19 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 214.1184,
-     "sleeve_deg": 207.4484,
+     "wiper_deg": 168.1218,
+     "sleeve_deg": 161.4518,
      "clutch": 1.0,
-     "winch_deg": -738.528,
+     "winch_deg": -887.817,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 19 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 19 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 200.9174,
-     "sleeve_deg": 200.9174,
+     "wiper_deg": 152.3705,
+     "sleeve_deg": 152.3705,
      "clutch": 1.0,
-     "winch_deg": -763.28,
+     "winch_deg": -911.444,
      "slack_mm": 0.0,
      "line_out_m": -0.1845,
      "dir": -1.0
@@ -10079,10 +10352,10 @@
     0.25,
     "Cock step 20 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 230.2474,
-     "sleeve_deg": 200.9174,
+     "wiper_deg": 181.7005,
+     "sleeve_deg": 152.3705,
      "clutch": 0.0,
-     "winch_deg": -763.28,
+     "winch_deg": -911.444,
      "dir": 1.0
     }
    ],
@@ -10091,10 +10364,10 @@
     0.75,
     "Cock step 20 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 254.0424,
-     "sleeve_deg": 218.0424,
+     "wiper_deg": 205.4955,
+     "sleeve_deg": 169.4955,
      "clutch": 0.0,
-     "winch_deg": -763.28,
+     "winch_deg": -911.444,
      "cock": 0.806174838432903,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10105,22 +10378,22 @@
     0.27,
     "Take-up 20 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 224.7124,
-     "sleeve_deg": 218.0424,
+     "wiper_deg": 176.1655,
+     "sleeve_deg": 169.4955,
      "clutch": 1.0,
-     "winch_deg": -778.664,
+     "winch_deg": -935.752,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 20 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 20 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 211.5135,
-     "sleeve_deg": 211.5135,
+     "wiper_deg": 160.4169,
+     "sleeve_deg": 160.4169,
      "clutch": 1.0,
-     "winch_deg": -803.412,
+     "winch_deg": -959.375,
      "slack_mm": 0.0,
      "line_out_m": -0.1942,
      "dir": -1.0
@@ -10131,10 +10404,10 @@
     0.25,
     "Cock step 21 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 240.8435,
-     "sleeve_deg": 211.5135,
+     "wiper_deg": 189.7469,
+     "sleeve_deg": 160.4169,
      "clutch": 0.0,
-     "winch_deg": -803.412,
+     "winch_deg": -959.375,
      "dir": 1.0
     }
    ],
@@ -10143,10 +10416,10 @@
     0.75,
     "Cock step 21 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 264.6385,
-     "sleeve_deg": 228.6385,
+     "wiper_deg": 213.5419,
+     "sleeve_deg": 177.5419,
      "clutch": 0.0,
-     "winch_deg": -803.412,
+     "winch_deg": -959.375,
      "cock": 0.8464835803545482,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10157,22 +10430,22 @@
     0.27,
     "Take-up 21 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 235.3085,
-     "sleeve_deg": 228.6385,
+     "wiper_deg": 184.2119,
+     "sleeve_deg": 177.5419,
      "clutch": 1.0,
-     "winch_deg": -818.797,
+     "winch_deg": -983.682,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 21 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 21 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 222.1117,
-     "sleeve_deg": 222.1117,
+     "wiper_deg": 168.4659,
+     "sleeve_deg": 168.4659,
      "clutch": 1.0,
-     "winch_deg": -843.541,
+     "winch_deg": -1007.301,
      "slack_mm": 0.0,
      "line_out_m": -0.2039,
      "dir": -1.0
@@ -10183,10 +10456,10 @@
     0.25,
     "Cock step 22 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 251.4417,
-     "sleeve_deg": 222.1117,
+     "wiper_deg": 197.7959,
+     "sleeve_deg": 168.4659,
      "clutch": 0.0,
-     "winch_deg": -843.541,
+     "winch_deg": -1007.301,
      "dir": 1.0
     }
    ],
@@ -10195,10 +10468,10 @@
     0.75,
     "Cock step 22 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 275.2367,
-     "sleeve_deg": 239.2367,
+     "wiper_deg": 221.5909,
+     "sleeve_deg": 185.5909,
      "clutch": 0.0,
-     "winch_deg": -843.541,
+     "winch_deg": -1007.301,
      "cock": 0.8867923222761933,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10209,22 +10482,22 @@
     0.27,
     "Take-up 22 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 245.9067,
-     "sleeve_deg": 239.2367,
+     "wiper_deg": 192.2609,
+     "sleeve_deg": 185.5909,
      "clutch": 1.0,
-     "winch_deg": -858.925,
+     "winch_deg": -1031.609,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 22 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 22 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 232.7121,
-     "sleeve_deg": 232.7121,
+     "wiper_deg": 176.5176,
+     "sleeve_deg": 176.5176,
      "clutch": 1.0,
-     "winch_deg": -883.665,
+     "winch_deg": -1055.224,
      "slack_mm": 0.0,
      "line_out_m": -0.2136,
      "dir": -1.0
@@ -10235,10 +10508,10 @@
     0.25,
     "Cock step 23 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 262.0421,
-     "sleeve_deg": 232.7121,
+     "wiper_deg": 205.8476,
+     "sleeve_deg": 176.5176,
      "clutch": 0.0,
-     "winch_deg": -883.665,
+     "winch_deg": -1055.224,
      "dir": 1.0
     }
    ],
@@ -10247,10 +10520,10 @@
     0.75,
     "Cock step 23 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 285.8371,
-     "sleeve_deg": 249.8371,
+     "wiper_deg": 229.6426,
+     "sleeve_deg": 193.6426,
      "clutch": 0.0,
-     "winch_deg": -883.665,
+     "winch_deg": -1055.224,
      "cock": 0.9271010641978384,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10261,22 +10534,22 @@
     0.27,
     "Take-up 23 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 256.5071,
-     "sleeve_deg": 249.8371,
+     "wiper_deg": 200.3126,
+     "sleeve_deg": 193.6426,
      "clutch": 1.0,
-     "winch_deg": -899.049,
+     "winch_deg": -1079.531,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 23 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 23 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 243.3146,
-     "sleeve_deg": 243.3146,
+     "wiper_deg": 184.572,
+     "sleeve_deg": 184.572,
      "clutch": 1.0,
-     "winch_deg": -923.785,
+     "winch_deg": -1103.142,
      "slack_mm": 0.0,
      "line_out_m": -0.2233,
      "dir": -1.0
@@ -10287,10 +10560,10 @@
     0.25,
     "Cock step 24 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 272.6446,
-     "sleeve_deg": 243.3146,
+     "wiper_deg": 213.902,
+     "sleeve_deg": 184.572,
      "clutch": 0.0,
-     "winch_deg": -923.785,
+     "winch_deg": -1103.142,
      "dir": 1.0
     }
    ],
@@ -10299,10 +10572,10 @@
     0.75,
     "Cock step 24 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands): the cock stop, short of the release.",
     {
-     "wiper_deg": 296.4396,
-     "sleeve_deg": 260.4396,
+     "wiper_deg": 237.697,
+     "sleeve_deg": 201.697,
      "clutch": 0.0,
-     "winch_deg": -923.785,
+     "winch_deg": -1103.142,
      "cock": 0.9674098061194836,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10313,22 +10586,22 @@
     0.27,
     "Take-up 24 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 267.1096,
-     "sleeve_deg": 260.4396,
+     "wiper_deg": 208.367,
+     "sleeve_deg": 201.697,
      "clutch": 1.0,
-     "winch_deg": -939.169,
+     "winch_deg": -1127.449,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 24 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N): COCKED (READY), the line straight.",
+    "Take-up 24 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N): COCKED (READY), the line straight.",
     {
-     "wiper_deg": 253.9193,
-     "sleeve_deg": 253.9193,
+     "wiper_deg": 192.6291,
+     "sleeve_deg": 192.6291,
      "clutch": 1.0,
-     "winch_deg": -963.901,
+     "winch_deg": -1151.056,
      "slack_mm": 0.0,
      "line_out_m": -0.233,
      "dir": -1.0
@@ -10339,10 +10612,10 @@
     0.12,
     "FIRE, stage 1: motor FORWARD: the collar screws out of the drum's dogs (the sleeve stands: the play).",
     {
-     "wiper_deg": 283.2493,
-     "sleeve_deg": 253.9193,
+     "wiper_deg": 221.9591,
+     "sleeve_deg": 192.6291,
      "clutch": 0.0,
-     "winch_deg": -963.901,
+     "winch_deg": -1151.056,
      "dir": 1.0
     }
    ],
@@ -10351,10 +10624,10 @@
     0.4,
     "FIRE, stage 1: the big gear draws the carriage from the cock stop (411) to full draw (424.8) and on to the plateau middle (428.5; the release is at 432.7): 8 mm of line goes slack.",
     {
-     "wiper_deg": 307.4193,
-     "sleeve_deg": 271.4193,
+     "wiper_deg": 246.1291,
+     "sleeve_deg": 210.1291,
      "clutch": 0.0,
-     "winch_deg": -963.901,
+     "winch_deg": -1151.056,
      "cock": 0.5773252068777561,
      "slack_mm": 7.8246000000000056,
      "dir": 1.0
@@ -10365,22 +10638,22 @@
     0.2,
     "FIRE, stage 2: motor BACKWARD at full draw (the backstop holds it): the collar screws into the drum's dogs.",
     {
-     "wiper_deg": 278.0893,
-     "sleeve_deg": 271.4193,
+     "wiper_deg": 216.7991,
+     "sleeve_deg": 210.1291,
      "clutch": 1.0,
-     "winch_deg": -978.583,
+     "winch_deg": -1174.801,
      "dir": -1.0
     }
    ],
    [
     "fire_take_up",
     0.5,
-    "FIRE, stage 2: the drum winds the 8 mm (11 deg, to 5 N): the line is taut through the pusher hole.",
+    "FIRE, stage 2: the drum winds the 8 mm (13 deg, to 5 N): the line is taut through the pusher hole.",
     {
-     "wiper_deg": 266.8789,
-     "sleeve_deg": 266.8789,
+     "wiper_deg": 203.5361,
+     "sleeve_deg": 203.5361,
      "clutch": 1.0,
-     "winch_deg": -999.602,
+     "winch_deg": -1194.696,
      "slack_mm": 0.0,
      "line_out_m": -0.2409,
      "dir": -1.0
@@ -10391,10 +10664,10 @@
     0.12,
     "FIRE, stage 3: motor FORWARD: the collar screws out in 29 deg (the sleeve stands: the play); the rubbing finger holds the free drum, the line stays taut.",
     {
-     "wiper_deg": 296.2089,
-     "sleeve_deg": 266.8789,
+     "wiper_deg": 232.8661,
+     "sleeve_deg": 203.5361,
      "clutch": 0.0,
-     "winch_deg": -999.602,
+     "winch_deg": -1194.696,
      "dir": 1.0
     }
    ],
@@ -10403,10 +10676,10 @@
     0.6,
     "The play ends, the big gear turns on: the relieved tooth lets go at 432.7: the carriage throws the dart and the free drum spins up with it on the taut line; the big gear runs on to rest.",
     {
-     "wiper_deg": 428.1789,
-     "sleeve_deg": 392.1789,
+     "wiper_deg": 364.8361,
+     "sleeve_deg": 328.8361,
      "clutch": 0.0,
-     "winch_deg": -524.482,
+     "winch_deg": -719.575,
      "cock": 0.0,
      "line_out_m": 0.0,
      "dart_flight": 0.05,
@@ -10421,7 +10694,7 @@
      "dart_flight": 1.0,
      "line_out_m": 4.6,
      "fired": 1,
-     "winch_deg": -278.017,
+     "winch_deg": -473.11,
      "dir": 0.0
     }
    ],
@@ -10438,10 +10711,10 @@
     0.2,
     "Motor BACKWARD: the collar screws into the drum's dogs (their chamfered tips find the gaps; the rubbing finger holds the drum).",
     {
-     "wiper_deg": 398.8489,
-     "sleeve_deg": 392.1789,
+     "wiper_deg": 335.5061,
+     "sleeve_deg": 328.8361,
      "clutch": 1.0,
-     "winch_deg": -272.158,
+     "winch_deg": -456.741,
      "dir": -1.0
     }
    ],
@@ -10450,10 +10723,10 @@
     6.0,
     "Motor BACKWARD: the drum winds: the rover winches toward the anchored dart; the worm holds the load when stopped.",
     {
-     "wiper_deg": -3006.3967,
-     "sleeve_deg": -3006.3967,
+     "wiper_deg": -3921.0509,
+     "sleeve_deg": -3921.0509,
      "clutch": 1.0,
-     "winch_deg": -6656.994,
+     "winch_deg": -6841.576,
      "line_out_m": 1.6,
      "dir": -1.0
     }
@@ -10472,10 +10745,10 @@
     3.0,
     "Motor BACKWARD: the dart is reeled in until about 0.4 m remain.",
     {
-     "wiper_deg": -4300.8218,
-     "sleeve_deg": -4300.8218,
+     "wiper_deg": -5539.0822,
+     "sleeve_deg": -5539.0822,
      "clutch": 1.0,
-     "winch_deg": -9084.041,
+     "winch_deg": -9268.623,
      "line_out_m": 0.4,
      "dir": -1.0,
      "dart_return": 0.6
@@ -10486,10 +10759,10 @@
     4.0,
     "Motor BACKWARD, slow: the line pulls the dart over the sled's nose into the cradle and tail first into the carriage until SW_SEATED.",
     {
-     "wiper_deg": -4724.5992,
-     "sleeve_deg": -4724.5992,
+     "wiper_deg": -6068.804,
+     "sleeve_deg": -6068.804,
      "clutch": 1.0,
-     "winch_deg": -9878.624,
+     "winch_deg": -10063.206,
      "line_out_m": 0.0,
      "dir": -1.0,
      "dart_return": 1.0
@@ -10500,10 +10773,10 @@
     0.25,
     "Cock step 1 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4695.2692,
-     "sleeve_deg": -4724.5992,
+     "wiper_deg": -6039.474,
+     "sleeve_deg": -6068.804,
      "clutch": 0.0,
-     "winch_deg": -9878.624,
+     "winch_deg": -10063.206,
      "dir": 1.0
     }
    ],
@@ -10512,10 +10785,10 @@
     0.75,
     "Cock step 1 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4671.4742,
-     "sleeve_deg": -4707.4742,
+     "wiper_deg": -6015.679,
+     "sleeve_deg": -6051.679,
      "clutch": 0.0,
-     "winch_deg": -9878.624,
+     "winch_deg": -10063.206,
      "cock": 0.04030874192164515,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10526,22 +10799,22 @@
     0.27,
     "Take-up 1 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4700.8042,
-     "sleeve_deg": -4707.4742,
+     "wiper_deg": -6045.009,
+     "sleeve_deg": -6051.679,
      "clutch": 1.0,
-     "winch_deg": -9894.008,
+     "winch_deg": -10087.514,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 1 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 1 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4714.0441,
-     "sleeve_deg": -4714.0441,
+     "wiper_deg": -6060.8088,
+     "sleeve_deg": -6060.8088,
      "clutch": 1.0,
-     "winch_deg": -9918.833,
+     "winch_deg": -10111.213,
      "slack_mm": 0.0,
      "line_out_m": -0.0097,
      "dir": -1.0
@@ -10552,10 +10825,10 @@
     0.25,
     "Cock step 2 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4684.7141,
-     "sleeve_deg": -4714.0441,
+     "wiper_deg": -6031.4788,
+     "sleeve_deg": -6060.8088,
      "clutch": 0.0,
-     "winch_deg": -9918.833,
+     "winch_deg": -10111.213,
      "dir": 1.0
     }
    ],
@@ -10564,10 +10837,10 @@
     0.75,
     "Cock step 2 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4660.9191,
-     "sleeve_deg": -4696.9191,
+     "wiper_deg": -6007.6838,
+     "sleeve_deg": -6043.6838,
      "clutch": 0.0,
-     "winch_deg": -9918.833,
+     "winch_deg": -10111.213,
      "cock": 0.0806174838432903,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10578,22 +10851,22 @@
     0.27,
     "Take-up 2 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4690.2491,
-     "sleeve_deg": -4696.9191,
+     "wiper_deg": -6037.0138,
+     "sleeve_deg": -6043.6838,
      "clutch": 1.0,
-     "winch_deg": -9934.217,
+     "winch_deg": -10135.521,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 2 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 2 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4703.4867,
-     "sleeve_deg": -4703.4867,
+     "wiper_deg": -6052.8109,
+     "sleeve_deg": -6052.8109,
      "clutch": 1.0,
-     "winch_deg": -9959.038,
+     "winch_deg": -10159.216,
      "slack_mm": 0.0,
      "line_out_m": -0.0194,
      "dir": -1.0
@@ -10604,10 +10877,10 @@
     0.25,
     "Cock step 3 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4674.1567,
-     "sleeve_deg": -4703.4867,
+     "wiper_deg": -6023.4809,
+     "sleeve_deg": -6052.8109,
      "clutch": 0.0,
-     "winch_deg": -9959.038,
+     "winch_deg": -10159.216,
      "dir": 1.0
     }
    ],
@@ -10616,10 +10889,10 @@
     0.75,
     "Cock step 3 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4650.3617,
-     "sleeve_deg": -4686.3617,
+     "wiper_deg": -5999.6859,
+     "sleeve_deg": -6035.6859,
      "clutch": 0.0,
-     "winch_deg": -9959.038,
+     "winch_deg": -10159.216,
      "cock": 0.12092622576493545,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10630,22 +10903,22 @@
     0.27,
     "Take-up 3 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4679.6917,
-     "sleeve_deg": -4686.3617,
+     "wiper_deg": -6029.0159,
+     "sleeve_deg": -6035.6859,
      "clutch": 1.0,
-     "winch_deg": -9974.422,
+     "winch_deg": -10183.524,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 3 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 3 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4692.9272,
-     "sleeve_deg": -4692.9272,
+     "wiper_deg": -6044.8103,
+     "sleeve_deg": -6044.8103,
      "clutch": 1.0,
-     "winch_deg": -9999.239,
+     "winch_deg": -10207.215,
      "slack_mm": 0.0,
      "line_out_m": -0.0291,
      "dir": -1.0
@@ -10656,10 +10929,10 @@
     0.25,
     "Cock step 4 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4663.5972,
-     "sleeve_deg": -4692.9272,
+     "wiper_deg": -6015.4803,
+     "sleeve_deg": -6044.8103,
      "clutch": 0.0,
-     "winch_deg": -9999.239,
+     "winch_deg": -10207.215,
      "dir": 1.0
     }
    ],
@@ -10668,10 +10941,10 @@
     0.75,
     "Cock step 4 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4639.8022,
-     "sleeve_deg": -4675.8022,
+     "wiper_deg": -5991.6853,
+     "sleeve_deg": -6027.6853,
      "clutch": 0.0,
-     "winch_deg": -9999.239,
+     "winch_deg": -10207.215,
      "cock": 0.1612349676865806,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10682,22 +10955,22 @@
     0.27,
     "Take-up 4 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4669.1322,
-     "sleeve_deg": -4675.8022,
+     "wiper_deg": -6021.0153,
+     "sleeve_deg": -6027.6853,
      "clutch": 1.0,
-     "winch_deg": -10014.623,
+     "winch_deg": -10231.523,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 4 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 4 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4682.3656,
-     "sleeve_deg": -4682.3656,
+     "wiper_deg": -6036.807,
+     "sleeve_deg": -6036.807,
      "clutch": 1.0,
-     "winch_deg": -10039.435,
+     "winch_deg": -10255.21,
      "slack_mm": 0.0,
      "line_out_m": -0.0388,
      "dir": -1.0
@@ -10708,10 +10981,10 @@
     0.25,
     "Cock step 5 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4653.0356,
-     "sleeve_deg": -4682.3656,
+     "wiper_deg": -6007.477,
+     "sleeve_deg": -6036.807,
      "clutch": 0.0,
-     "winch_deg": -10039.435,
+     "winch_deg": -10255.21,
      "dir": 1.0
     }
    ],
@@ -10720,10 +10993,10 @@
     0.75,
     "Cock step 5 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4629.2406,
-     "sleeve_deg": -4665.2406,
+     "wiper_deg": -5983.682,
+     "sleeve_deg": -6019.682,
      "clutch": 0.0,
-     "winch_deg": -10039.435,
+     "winch_deg": -10255.21,
      "cock": 0.20154370960822576,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10734,22 +11007,22 @@
     0.27,
     "Take-up 5 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4658.5706,
-     "sleeve_deg": -4665.2406,
+     "wiper_deg": -6013.012,
+     "sleeve_deg": -6019.682,
      "clutch": 1.0,
-     "winch_deg": -10054.82,
+     "winch_deg": -10279.518,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 5 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 5 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4671.8017,
-     "sleeve_deg": -4671.8017,
+     "wiper_deg": -6028.8009,
+     "sleeve_deg": -6028.8009,
      "clutch": 1.0,
-     "winch_deg": -10079.628,
+     "winch_deg": -10303.201,
      "slack_mm": 0.0,
      "line_out_m": -0.0485,
      "dir": -1.0
@@ -10760,10 +11033,10 @@
     0.25,
     "Cock step 6 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4642.4717,
-     "sleeve_deg": -4671.8017,
+     "wiper_deg": -5999.4709,
+     "sleeve_deg": -6028.8009,
      "clutch": 0.0,
-     "winch_deg": -10079.628,
+     "winch_deg": -10303.201,
      "dir": 1.0
     }
    ],
@@ -10772,10 +11045,10 @@
     0.75,
     "Cock step 6 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4618.6767,
-     "sleeve_deg": -4654.6767,
+     "wiper_deg": -5975.6759,
+     "sleeve_deg": -6011.6759,
      "clutch": 0.0,
-     "winch_deg": -10079.628,
+     "winch_deg": -10303.201,
      "cock": 0.2418524515298709,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10786,22 +11059,22 @@
     0.27,
     "Take-up 6 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4648.0067,
-     "sleeve_deg": -4654.6767,
+     "wiper_deg": -6005.0059,
+     "sleeve_deg": -6011.6759,
      "clutch": 1.0,
-     "winch_deg": -10095.013,
+     "winch_deg": -10327.509,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 6 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 6 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4661.2358,
-     "sleeve_deg": -4661.2358,
+     "wiper_deg": -6020.7922,
+     "sleeve_deg": -6020.7922,
      "clutch": 1.0,
-     "winch_deg": -10119.817,
+     "winch_deg": -10351.188,
      "slack_mm": 0.0,
      "line_out_m": -0.0583,
      "dir": -1.0
@@ -10812,10 +11085,10 @@
     0.25,
     "Cock step 7 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4631.9058,
-     "sleeve_deg": -4661.2358,
+     "wiper_deg": -5991.4622,
+     "sleeve_deg": -6020.7922,
      "clutch": 0.0,
-     "winch_deg": -10119.817,
+     "winch_deg": -10351.188,
      "dir": 1.0
     }
    ],
@@ -10824,10 +11097,10 @@
     0.75,
     "Cock step 7 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4608.1108,
-     "sleeve_deg": -4644.1108,
+     "wiper_deg": -5967.6672,
+     "sleeve_deg": -6003.6672,
      "clutch": 0.0,
-     "winch_deg": -10119.817,
+     "winch_deg": -10351.188,
      "cock": 0.282161193451516,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10838,22 +11111,22 @@
     0.27,
     "Take-up 7 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4637.4408,
-     "sleeve_deg": -4644.1108,
+     "wiper_deg": -5996.9972,
+     "sleeve_deg": -6003.6672,
      "clutch": 1.0,
-     "winch_deg": -10135.201,
+     "winch_deg": -10375.496,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 7 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 7 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4650.6676,
-     "sleeve_deg": -4650.6676,
+     "wiper_deg": -6012.7808,
+     "sleeve_deg": -6012.7808,
      "clutch": 1.0,
-     "winch_deg": -10160.002,
+     "winch_deg": -10399.171,
      "slack_mm": 0.0,
      "line_out_m": -0.068,
      "dir": -1.0
@@ -10864,10 +11137,10 @@
     0.25,
     "Cock step 8 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4621.3376,
-     "sleeve_deg": -4650.6676,
+     "wiper_deg": -5983.4508,
+     "sleeve_deg": -6012.7808,
      "clutch": 0.0,
-     "winch_deg": -10160.002,
+     "winch_deg": -10399.171,
      "dir": 1.0
     }
    ],
@@ -10876,10 +11149,10 @@
     0.75,
     "Cock step 8 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4597.5426,
-     "sleeve_deg": -4633.5426,
+     "wiper_deg": -5959.6558,
+     "sleeve_deg": -5995.6558,
      "clutch": 0.0,
-     "winch_deg": -10160.002,
+     "winch_deg": -10399.171,
      "cock": 0.3224699353731612,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10890,22 +11163,22 @@
     0.27,
     "Take-up 8 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4626.8726,
-     "sleeve_deg": -4633.5426,
+     "wiper_deg": -5988.9858,
+     "sleeve_deg": -5995.6558,
      "clutch": 1.0,
-     "winch_deg": -10175.386,
+     "winch_deg": -10423.479,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 8 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 8 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4640.0973,
-     "sleeve_deg": -4640.0973,
+     "wiper_deg": -6004.7666,
+     "sleeve_deg": -6004.7666,
      "clutch": 1.0,
-     "winch_deg": -10200.182,
+     "winch_deg": -10447.15,
      "slack_mm": 0.0,
      "line_out_m": -0.0777,
      "dir": -1.0
@@ -10916,10 +11189,10 @@
     0.25,
     "Cock step 9 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4610.7673,
-     "sleeve_deg": -4640.0973,
+     "wiper_deg": -5975.4366,
+     "sleeve_deg": -6004.7666,
      "clutch": 0.0,
-     "winch_deg": -10200.182,
+     "winch_deg": -10447.15,
      "dir": 1.0
     }
    ],
@@ -10928,10 +11201,10 @@
     0.75,
     "Cock step 9 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4586.9723,
-     "sleeve_deg": -4622.9723,
+     "wiper_deg": -5951.6416,
+     "sleeve_deg": -5987.6416,
      "clutch": 0.0,
-     "winch_deg": -10200.182,
+     "winch_deg": -10447.15,
      "cock": 0.36277867729480634,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10942,22 +11215,22 @@
     0.27,
     "Take-up 9 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4616.3023,
-     "sleeve_deg": -4622.9723,
+     "wiper_deg": -5980.9716,
+     "sleeve_deg": -5987.6416,
      "clutch": 1.0,
-     "winch_deg": -10215.567,
+     "winch_deg": -10471.457,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 9 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 9 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4629.5248,
-     "sleeve_deg": -4629.5248,
+     "wiper_deg": -5996.7498,
+     "sleeve_deg": -5996.7498,
      "clutch": 1.0,
-     "winch_deg": -10240.359,
+     "winch_deg": -10495.125,
      "slack_mm": 0.0,
      "line_out_m": -0.0874,
      "dir": -1.0
@@ -10968,10 +11241,10 @@
     0.25,
     "Cock step 10 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4600.1948,
-     "sleeve_deg": -4629.5248,
+     "wiper_deg": -5967.4198,
+     "sleeve_deg": -5996.7498,
      "clutch": 0.0,
-     "winch_deg": -10240.359,
+     "winch_deg": -10495.125,
      "dir": 1.0
     }
    ],
@@ -10980,10 +11253,10 @@
     0.75,
     "Cock step 10 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4576.3998,
-     "sleeve_deg": -4612.3998,
+     "wiper_deg": -5943.6248,
+     "sleeve_deg": -5979.6248,
      "clutch": 0.0,
-     "winch_deg": -10240.359,
+     "winch_deg": -10495.125,
      "cock": 0.4030874192164515,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -10994,22 +11267,22 @@
     0.27,
     "Take-up 10 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4605.7298,
-     "sleeve_deg": -4612.3998,
+     "wiper_deg": -5972.9548,
+     "sleeve_deg": -5979.6248,
      "clutch": 1.0,
-     "winch_deg": -10255.743,
+     "winch_deg": -10519.432,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 10 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 10 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4618.9502,
-     "sleeve_deg": -4618.9502,
+     "wiper_deg": -5988.7303,
+     "sleeve_deg": -5988.7303,
      "clutch": 1.0,
-     "winch_deg": -10280.532,
+     "winch_deg": -10543.095,
      "slack_mm": 0.0,
      "line_out_m": -0.0971,
      "dir": -1.0
@@ -11020,10 +11293,10 @@
     0.25,
     "Cock step 11 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4589.6202,
-     "sleeve_deg": -4618.9502,
+     "wiper_deg": -5959.4003,
+     "sleeve_deg": -5988.7303,
      "clutch": 0.0,
-     "winch_deg": -10280.532,
+     "winch_deg": -10543.095,
      "dir": 1.0
     }
    ],
@@ -11032,10 +11305,10 @@
     0.75,
     "Cock step 11 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4565.8252,
-     "sleeve_deg": -4601.8252,
+     "wiper_deg": -5935.6053,
+     "sleeve_deg": -5971.6053,
      "clutch": 0.0,
-     "winch_deg": -10280.532,
+     "winch_deg": -10543.095,
      "cock": 0.44339616113809666,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11046,22 +11319,22 @@
     0.27,
     "Take-up 11 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4595.1552,
-     "sleeve_deg": -4601.8252,
+     "wiper_deg": -5964.9353,
+     "sleeve_deg": -5971.6053,
      "clutch": 1.0,
-     "winch_deg": -10295.916,
+     "winch_deg": -10567.403,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 11 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 11 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4608.3734,
-     "sleeve_deg": -4608.3734,
+     "wiper_deg": -5980.708,
+     "sleeve_deg": -5980.708,
      "clutch": 1.0,
-     "winch_deg": -10320.7,
+     "winch_deg": -10591.062,
      "slack_mm": 0.0,
      "line_out_m": -0.1068,
      "dir": -1.0
@@ -11072,10 +11345,10 @@
     0.25,
     "Cock step 12 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4579.0434,
-     "sleeve_deg": -4608.3734,
+     "wiper_deg": -5951.378,
+     "sleeve_deg": -5980.708,
      "clutch": 0.0,
-     "winch_deg": -10320.7,
+     "winch_deg": -10591.062,
      "dir": 1.0
     }
    ],
@@ -11084,10 +11357,10 @@
     0.75,
     "Cock step 12 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4555.2484,
-     "sleeve_deg": -4591.2484,
+     "wiper_deg": -5927.583,
+     "sleeve_deg": -5963.583,
      "clutch": 0.0,
-     "winch_deg": -10320.7,
+     "winch_deg": -10591.062,
      "cock": 0.4837049030597418,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11098,22 +11371,22 @@
     0.27,
     "Take-up 12 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4584.5784,
-     "sleeve_deg": -4591.2484,
+     "wiper_deg": -5956.913,
+     "sleeve_deg": -5963.583,
      "clutch": 1.0,
-     "winch_deg": -10336.085,
+     "winch_deg": -10615.37,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 12 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 12 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4597.7945,
-     "sleeve_deg": -4597.7945,
+     "wiper_deg": -5972.6831,
+     "sleeve_deg": -5972.6831,
      "clutch": 1.0,
-     "winch_deg": -10360.865,
+     "winch_deg": -10639.025,
      "slack_mm": 0.0,
      "line_out_m": -0.1165,
      "dir": -1.0
@@ -11124,10 +11397,10 @@
     0.25,
     "Cock step 13 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4568.4645,
-     "sleeve_deg": -4597.7945,
+     "wiper_deg": -5943.3531,
+     "sleeve_deg": -5972.6831,
      "clutch": 0.0,
-     "winch_deg": -10360.865,
+     "winch_deg": -10639.025,
      "dir": 1.0
     }
    ],
@@ -11136,10 +11409,10 @@
     0.75,
     "Cock step 13 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4544.6695,
-     "sleeve_deg": -4580.6695,
+     "wiper_deg": -5919.5581,
+     "sleeve_deg": -5955.5581,
      "clutch": 0.0,
-     "winch_deg": -10360.865,
+     "winch_deg": -10639.025,
      "cock": 0.5240136449813869,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11150,22 +11423,22 @@
     0.27,
     "Take-up 13 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4573.9995,
-     "sleeve_deg": -4580.6695,
+     "wiper_deg": -5948.8881,
+     "sleeve_deg": -5955.5581,
      "clutch": 1.0,
-     "winch_deg": -10376.249,
+     "winch_deg": -10663.332,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 13 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 13 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4587.2134,
-     "sleeve_deg": -4587.2134,
+     "wiper_deg": -5964.6555,
+     "sleeve_deg": -5964.6555,
      "clutch": 1.0,
-     "winch_deg": -10401.025,
+     "winch_deg": -10686.983,
      "slack_mm": 0.0,
      "line_out_m": -0.1262,
      "dir": -1.0
@@ -11176,10 +11449,10 @@
     0.25,
     "Cock step 14 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4557.8834,
-     "sleeve_deg": -4587.2134,
+     "wiper_deg": -5935.3255,
+     "sleeve_deg": -5964.6555,
      "clutch": 0.0,
-     "winch_deg": -10401.025,
+     "winch_deg": -10686.983,
      "dir": 1.0
     }
    ],
@@ -11188,10 +11461,10 @@
     0.75,
     "Cock step 14 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4534.0884,
-     "sleeve_deg": -4570.0884,
+     "wiper_deg": -5911.5305,
+     "sleeve_deg": -5947.5305,
      "clutch": 0.0,
-     "winch_deg": -10401.025,
+     "winch_deg": -10686.983,
      "cock": 0.564322386903032,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11202,22 +11475,22 @@
     0.27,
     "Take-up 14 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4563.4184,
-     "sleeve_deg": -4570.0884,
+     "wiper_deg": -5940.8605,
+     "sleeve_deg": -5947.5305,
      "clutch": 1.0,
-     "winch_deg": -10416.41,
+     "winch_deg": -10711.291,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 14 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 14 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4576.6302,
-     "sleeve_deg": -4576.6302,
+     "wiper_deg": -5956.6253,
+     "sleeve_deg": -5956.6253,
      "clutch": 1.0,
-     "winch_deg": -10441.182,
+     "winch_deg": -10734.938,
      "slack_mm": 0.0,
      "line_out_m": -0.1359,
      "dir": -1.0
@@ -11228,10 +11501,10 @@
     0.25,
     "Cock step 15 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4547.3002,
-     "sleeve_deg": -4576.6302,
+     "wiper_deg": -5927.2953,
+     "sleeve_deg": -5956.6253,
      "clutch": 0.0,
-     "winch_deg": -10441.182,
+     "winch_deg": -10734.938,
      "dir": 1.0
     }
    ],
@@ -11240,10 +11513,10 @@
     0.75,
     "Cock step 15 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4523.5052,
-     "sleeve_deg": -4559.5052,
+     "wiper_deg": -5903.5003,
+     "sleeve_deg": -5939.5003,
      "clutch": 0.0,
-     "winch_deg": -10441.182,
+     "winch_deg": -10734.938,
      "cock": 0.6046311288246772,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11254,22 +11527,22 @@
     0.27,
     "Take-up 15 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4552.8352,
-     "sleeve_deg": -4559.5052,
+     "wiper_deg": -5932.8303,
+     "sleeve_deg": -5939.5003,
      "clutch": 1.0,
-     "winch_deg": -10456.566,
+     "winch_deg": -10759.245,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 15 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 15 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4566.0448,
-     "sleeve_deg": -4566.0448,
+     "wiper_deg": -5948.5923,
+     "sleeve_deg": -5948.5923,
      "clutch": 1.0,
-     "winch_deg": -10481.334,
+     "winch_deg": -10782.888,
      "slack_mm": 0.0,
      "line_out_m": -0.1456,
      "dir": -1.0
@@ -11280,10 +11553,10 @@
     0.25,
     "Cock step 16 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4536.7148,
-     "sleeve_deg": -4566.0448,
+     "wiper_deg": -5919.2623,
+     "sleeve_deg": -5948.5923,
      "clutch": 0.0,
-     "winch_deg": -10481.334,
+     "winch_deg": -10782.888,
      "dir": 1.0
     }
    ],
@@ -11292,10 +11565,10 @@
     0.75,
     "Cock step 16 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4512.9198,
-     "sleeve_deg": -4548.9198,
+     "wiper_deg": -5895.4673,
+     "sleeve_deg": -5931.4673,
      "clutch": 0.0,
-     "winch_deg": -10481.334,
+     "winch_deg": -10782.888,
      "cock": 0.6449398707463224,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11306,22 +11579,22 @@
     0.27,
     "Take-up 16 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4542.2498,
-     "sleeve_deg": -4548.9198,
+     "wiper_deg": -5924.7973,
+     "sleeve_deg": -5931.4673,
      "clutch": 1.0,
-     "winch_deg": -10496.718,
+     "winch_deg": -10807.196,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 16 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 16 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4555.4573,
-     "sleeve_deg": -4555.4573,
+     "wiper_deg": -5940.5566,
+     "sleeve_deg": -5940.5566,
      "clutch": 1.0,
-     "winch_deg": -10521.482,
+     "winch_deg": -10830.835,
      "slack_mm": 0.0,
      "line_out_m": -0.1554,
      "dir": -1.0
@@ -11332,10 +11605,10 @@
     0.25,
     "Cock step 17 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4526.1273,
-     "sleeve_deg": -4555.4573,
+     "wiper_deg": -5911.2266,
+     "sleeve_deg": -5940.5566,
      "clutch": 0.0,
-     "winch_deg": -10521.482,
+     "winch_deg": -10830.835,
      "dir": 1.0
     }
    ],
@@ -11344,10 +11617,10 @@
     0.75,
     "Cock step 17 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4502.3323,
-     "sleeve_deg": -4538.3323,
+     "wiper_deg": -5887.4316,
+     "sleeve_deg": -5923.4316,
      "clutch": 0.0,
-     "winch_deg": -10521.482,
+     "winch_deg": -10830.835,
      "cock": 0.6852486126679675,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11358,22 +11631,22 @@
     0.27,
     "Take-up 17 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4531.6623,
-     "sleeve_deg": -4538.3323,
+     "wiper_deg": -5916.7616,
+     "sleeve_deg": -5923.4316,
      "clutch": 1.0,
-     "winch_deg": -10536.867,
+     "winch_deg": -10855.142,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 17 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 17 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4544.8676,
-     "sleeve_deg": -4544.8676,
+     "wiper_deg": -5932.5183,
+     "sleeve_deg": -5932.5183,
      "clutch": 1.0,
-     "winch_deg": -10561.627,
+     "winch_deg": -10878.777,
      "slack_mm": 0.0,
      "line_out_m": -0.1651,
      "dir": -1.0
@@ -11384,10 +11657,10 @@
     0.25,
     "Cock step 18 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4515.5376,
-     "sleeve_deg": -4544.8676,
+     "wiper_deg": -5903.1883,
+     "sleeve_deg": -5932.5183,
      "clutch": 0.0,
-     "winch_deg": -10561.627,
+     "winch_deg": -10878.777,
      "dir": 1.0
     }
    ],
@@ -11396,10 +11669,10 @@
     0.75,
     "Cock step 18 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4491.7426,
-     "sleeve_deg": -4527.7426,
+     "wiper_deg": -5879.3933,
+     "sleeve_deg": -5915.3933,
      "clutch": 0.0,
-     "winch_deg": -10561.627,
+     "winch_deg": -10878.777,
      "cock": 0.7255573545896127,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11410,22 +11683,22 @@
     0.27,
     "Take-up 18 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4521.0726,
-     "sleeve_deg": -4527.7426,
+     "wiper_deg": -5908.7233,
+     "sleeve_deg": -5915.3933,
      "clutch": 1.0,
-     "winch_deg": -10577.011,
+     "winch_deg": -10903.085,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 18 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 18 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4534.2758,
-     "sleeve_deg": -4534.2758,
+     "wiper_deg": -5924.4773,
+     "sleeve_deg": -5924.4773,
      "clutch": 1.0,
-     "winch_deg": -10601.767,
+     "winch_deg": -10926.716,
      "slack_mm": 0.0,
      "line_out_m": -0.1748,
      "dir": -1.0
@@ -11436,10 +11709,10 @@
     0.25,
     "Cock step 19 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4504.9458,
-     "sleeve_deg": -4534.2758,
+     "wiper_deg": -5895.1473,
+     "sleeve_deg": -5924.4773,
      "clutch": 0.0,
-     "winch_deg": -10601.767,
+     "winch_deg": -10926.716,
      "dir": 1.0
     }
    ],
@@ -11448,10 +11721,10 @@
     0.75,
     "Cock step 19 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4481.1508,
-     "sleeve_deg": -4517.1508,
+     "wiper_deg": -5871.3523,
+     "sleeve_deg": -5907.3523,
      "clutch": 0.0,
-     "winch_deg": -10601.767,
+     "winch_deg": -10926.716,
      "cock": 0.7658660965112579,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11462,22 +11735,22 @@
     0.27,
     "Take-up 19 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4510.4808,
-     "sleeve_deg": -4517.1508,
+     "wiper_deg": -5900.6823,
+     "sleeve_deg": -5907.3523,
      "clutch": 1.0,
-     "winch_deg": -10617.152,
+     "winch_deg": -10951.023,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 19 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 19 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4523.6819,
-     "sleeve_deg": -4523.6819,
+     "wiper_deg": -5916.4336,
+     "sleeve_deg": -5916.4336,
      "clutch": 1.0,
-     "winch_deg": -10641.903,
+     "winch_deg": -10974.65,
      "slack_mm": 0.0,
      "line_out_m": -0.1845,
      "dir": -1.0
@@ -11488,10 +11761,10 @@
     0.25,
     "Cock step 20 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4494.3519,
-     "sleeve_deg": -4523.6819,
+     "wiper_deg": -5887.1036,
+     "sleeve_deg": -5916.4336,
      "clutch": 0.0,
-     "winch_deg": -10641.903,
+     "winch_deg": -10974.65,
      "dir": 1.0
     }
    ],
@@ -11500,10 +11773,10 @@
     0.75,
     "Cock step 20 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4470.5569,
-     "sleeve_deg": -4506.5569,
+     "wiper_deg": -5863.3086,
+     "sleeve_deg": -5899.3086,
      "clutch": 0.0,
-     "winch_deg": -10641.903,
+     "winch_deg": -10974.65,
      "cock": 0.806174838432903,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11514,22 +11787,22 @@
     0.27,
     "Take-up 20 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4499.8869,
-     "sleeve_deg": -4506.5569,
+     "wiper_deg": -5892.6386,
+     "sleeve_deg": -5899.3086,
      "clutch": 1.0,
-     "winch_deg": -10657.288,
+     "winch_deg": -10998.958,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 20 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 20 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4513.0858,
-     "sleeve_deg": -4513.0858,
+     "wiper_deg": -5908.3872,
+     "sleeve_deg": -5908.3872,
      "clutch": 1.0,
-     "winch_deg": -10682.036,
+     "winch_deg": -11022.581,
      "slack_mm": 0.0,
      "line_out_m": -0.1942,
      "dir": -1.0
@@ -11540,10 +11813,10 @@
     0.25,
     "Cock step 21 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4483.7558,
-     "sleeve_deg": -4513.0858,
+     "wiper_deg": -5879.0572,
+     "sleeve_deg": -5908.3872,
      "clutch": 0.0,
-     "winch_deg": -10682.036,
+     "winch_deg": -11022.581,
      "dir": 1.0
     }
    ],
@@ -11552,10 +11825,10 @@
     0.75,
     "Cock step 21 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4459.9608,
-     "sleeve_deg": -4495.9608,
+     "wiper_deg": -5855.2622,
+     "sleeve_deg": -5891.2622,
      "clutch": 0.0,
-     "winch_deg": -10682.036,
+     "winch_deg": -11022.581,
      "cock": 0.8464835803545482,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11566,22 +11839,22 @@
     0.27,
     "Take-up 21 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4489.2908,
-     "sleeve_deg": -4495.9608,
+     "wiper_deg": -5884.5922,
+     "sleeve_deg": -5891.2622,
      "clutch": 1.0,
-     "winch_deg": -10697.42,
+     "winch_deg": -11046.888,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 21 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 21 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4502.4875,
-     "sleeve_deg": -4502.4875,
+     "wiper_deg": -5900.3381,
+     "sleeve_deg": -5900.3381,
      "clutch": 1.0,
-     "winch_deg": -10722.164,
+     "winch_deg": -11070.507,
      "slack_mm": 0.0,
      "line_out_m": -0.2039,
      "dir": -1.0
@@ -11592,10 +11865,10 @@
     0.25,
     "Cock step 22 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4473.1575,
-     "sleeve_deg": -4502.4875,
+     "wiper_deg": -5871.0081,
+     "sleeve_deg": -5900.3381,
      "clutch": 0.0,
-     "winch_deg": -10722.164,
+     "winch_deg": -11070.507,
      "dir": 1.0
     }
    ],
@@ -11604,10 +11877,10 @@
     0.75,
     "Cock step 22 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4449.3625,
-     "sleeve_deg": -4485.3625,
+     "wiper_deg": -5847.2131,
+     "sleeve_deg": -5883.2131,
      "clutch": 0.0,
-     "winch_deg": -10722.164,
+     "winch_deg": -11070.507,
      "cock": 0.8867923222761933,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11618,22 +11891,22 @@
     0.27,
     "Take-up 22 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4478.6925,
-     "sleeve_deg": -4485.3625,
+     "wiper_deg": -5876.5431,
+     "sleeve_deg": -5883.2131,
      "clutch": 1.0,
-     "winch_deg": -10737.548,
+     "winch_deg": -11094.815,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 22 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 22 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4491.8871,
-     "sleeve_deg": -4491.8871,
+     "wiper_deg": -5892.2864,
+     "sleeve_deg": -5892.2864,
      "clutch": 1.0,
-     "winch_deg": -10762.288,
+     "winch_deg": -11118.43,
      "slack_mm": 0.0,
      "line_out_m": -0.2136,
      "dir": -1.0
@@ -11644,10 +11917,10 @@
     0.25,
     "Cock step 23 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4462.5571,
-     "sleeve_deg": -4491.8871,
+     "wiper_deg": -5862.9564,
+     "sleeve_deg": -5892.2864,
      "clutch": 0.0,
-     "winch_deg": -10762.288,
+     "winch_deg": -11118.43,
      "dir": 1.0
     }
    ],
@@ -11656,10 +11929,10 @@
     0.75,
     "Cock step 23 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": -4438.7621,
-     "sleeve_deg": -4474.7621,
+     "wiper_deg": -5839.1614,
+     "sleeve_deg": -5875.1614,
      "clutch": 0.0,
-     "winch_deg": -10762.288,
+     "winch_deg": -11118.43,
      "cock": 0.9271010641978384,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11670,22 +11943,22 @@
     0.27,
     "Take-up 23 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4468.0921,
-     "sleeve_deg": -4474.7621,
+     "wiper_deg": -5868.4914,
+     "sleeve_deg": -5875.1614,
      "clutch": 1.0,
-     "winch_deg": -10777.673,
+     "winch_deg": -11142.737,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 23 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 23 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": -4481.2846,
-     "sleeve_deg": -4481.2846,
+     "wiper_deg": -5884.232,
+     "sleeve_deg": -5884.232,
      "clutch": 1.0,
-     "winch_deg": -10802.409,
+     "winch_deg": -11166.348,
      "slack_mm": 0.0,
      "line_out_m": -0.2233,
      "dir": -1.0
@@ -11696,10 +11969,10 @@
     0.25,
     "Cock step 24 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": -4451.9546,
-     "sleeve_deg": -4481.2846,
+     "wiper_deg": -5854.902,
+     "sleeve_deg": -5884.232,
      "clutch": 0.0,
-     "winch_deg": -10802.409,
+     "winch_deg": -11166.348,
      "dir": 1.0
     }
    ],
@@ -11708,10 +11981,10 @@
     0.75,
     "Cock step 24 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands): the cock stop, short of the release.",
     {
-     "wiper_deg": -4428.1596,
-     "sleeve_deg": -4464.1596,
+     "wiper_deg": -5831.107,
+     "sleeve_deg": -5867.107,
      "clutch": 0.0,
-     "winch_deg": -10802.409,
+     "winch_deg": -11166.348,
      "cock": 0.9674098061194836,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11722,29 +11995,29 @@
     0.27,
     "Take-up 24 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": -4457.4896,
-     "sleeve_deg": -4464.1596,
+     "wiper_deg": -5860.437,
+     "sleeve_deg": -5867.107,
      "clutch": 1.0,
-     "winch_deg": -10817.793,
+     "winch_deg": -11190.656,
      "dir": -1.0
     }
    ],
    [
     "re_take_up",
     0.63,
-    "Take-up 24 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N): COCKED (READY), the line straight.",
+    "Take-up 24 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N): COCKED (READY), the line straight.",
     {
-     "wiper_deg": -4470.6799,
-     "sleeve_deg": -4470.6799,
+     "wiper_deg": -5876.1749,
+     "sleeve_deg": -5876.1749,
      "clutch": 1.0,
-     "winch_deg": -10842.525,
+     "winch_deg": -11214.262,
      "slack_mm": 0.0,
      "line_out_m": -0.233,
      "dir": -1.0
     }
    ]
   ],
-  "VERSION": "1.8.0-D51",
+  "VERSION": "1.9.0-D51",
   "WIPER": {
    "measured": false,
    "n0_rpm": 45.0,
@@ -11793,7 +12066,7 @@
    }
   },
   "WIPER_RPM": 45.0,
-  "_A": 132.65,
+  "_A": 200.45000000000002,
   "_AX": {
    "rail_u": -236.0,
    "rail_y": -1.5,
@@ -11802,7 +12075,7 @@
    "eye_u": -236.0,
    "note": "D54: the drum centre R_MID (24.5) under the line axis (rail y -1.5, w 81.6, where the v37 tail tie holes put the knot), 58 behind the rail's rear end"
   },
-  "_B": 115.15,
+  "_B": 57.65,
   "_CAP_DEG": 255.0,
   "_CAP_R": 72.1,
   "_CAP_X": -18.661,
@@ -11820,7 +12093,7 @@
    "n_steps": 24,
    "t_fwd_s": 1.0,
    "t_back_s": 0.9,
-   "note": "mm_per_deg: carriage travel per forward sleeve deg (rack on the r 50 pitch circle, 26/40: release table, linear to full draw); play_deg: the sleeve's hex ring lost motion (launch.py); clutch_deg: the collar's 5.5 mm travel on the lead 36 screw at 1.875; play_duty: PWM through the last 10 deg of the play (soft take-up of the play: no knock on the fuse pins); t_fwd_s / t_back_s include the 300 ms reversal gap; the main shaft turns about 16 rpm (guessed motor through 2.75:1), so 48 reversals take about 46 s for the whole cock"
+   "note": "mm_per_deg: carriage travel per forward sleeve deg (rack on the r 50 pitch circle, 26/40: release table, linear to full draw); play_deg: the sleeve's hex ring lost motion (launch.py); clutch_deg: the collar's 5.5 mm travel on the lead 45 screw at 1.5; play_duty: PWM through the last 10 deg of the play (soft take-up of the play: no knock on the fuse pins); t_fwd_s / t_back_s include the 300 ms reversal gap; the main shaft turns about 16 rpm (guessed motor through 2.75:1), so 48 reversals take about 46 s for the whole cock"
   },
   "_CLD": 29.33,
   "_COCK1": [
@@ -11858,19 +12131,19 @@
      "wiper_deg": 23.795,
      "sleeve_deg": 17.125,
      "clutch": 1.0,
-     "winch_deg": -15.384,
+     "winch_deg": -24.307,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 1 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 1 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 10.5552,
-     "sleeve_deg": 10.5552,
+     "wiper_deg": 7.9952,
+     "sleeve_deg": 7.9952,
      "clutch": 1.0,
-     "winch_deg": -40.209,
+     "winch_deg": -48.007,
      "slack_mm": 0.0,
      "line_out_m": -0.0097,
      "dir": -1.0
@@ -11881,10 +12154,10 @@
     0.25,
     "Cock step 2 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 39.8852,
-     "sleeve_deg": 10.5552,
+     "wiper_deg": 37.3252,
+     "sleeve_deg": 7.9952,
      "clutch": 0.0,
-     "winch_deg": -40.209,
+     "winch_deg": -48.007,
      "dir": 1.0
     }
    ],
@@ -11893,10 +12166,10 @@
     0.75,
     "Cock step 2 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 63.6802,
-     "sleeve_deg": 27.6802,
+     "wiper_deg": 61.1202,
+     "sleeve_deg": 25.1202,
      "clutch": 0.0,
-     "winch_deg": -40.209,
+     "winch_deg": -48.007,
      "cock": 0.0806174838432903,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11907,22 +12180,22 @@
     0.27,
     "Take-up 2 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 34.3502,
-     "sleeve_deg": 27.6802,
+     "wiper_deg": 31.7902,
+     "sleeve_deg": 25.1202,
      "clutch": 1.0,
-     "winch_deg": -55.593,
+     "winch_deg": -72.315,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 2 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 2 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 21.1125,
-     "sleeve_deg": 21.1125,
+     "wiper_deg": 15.9931,
+     "sleeve_deg": 15.9931,
      "clutch": 1.0,
-     "winch_deg": -80.414,
+     "winch_deg": -96.01,
      "slack_mm": 0.0,
      "line_out_m": -0.0194,
      "dir": -1.0
@@ -11933,10 +12206,10 @@
     0.25,
     "Cock step 3 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 50.4425,
-     "sleeve_deg": 21.1125,
+     "wiper_deg": 45.3231,
+     "sleeve_deg": 15.9931,
      "clutch": 0.0,
-     "winch_deg": -80.414,
+     "winch_deg": -96.01,
      "dir": 1.0
     }
    ],
@@ -11945,10 +12218,10 @@
     0.75,
     "Cock step 3 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 74.2375,
-     "sleeve_deg": 38.2375,
+     "wiper_deg": 69.1181,
+     "sleeve_deg": 33.1181,
      "clutch": 0.0,
-     "winch_deg": -80.414,
+     "winch_deg": -96.01,
      "cock": 0.12092622576493545,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -11959,22 +12232,22 @@
     0.27,
     "Take-up 3 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 44.9075,
-     "sleeve_deg": 38.2375,
+     "wiper_deg": 39.7881,
+     "sleeve_deg": 33.1181,
      "clutch": 1.0,
-     "winch_deg": -95.798,
+     "winch_deg": -120.318,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 3 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 3 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 31.672,
-     "sleeve_deg": 31.672,
+     "wiper_deg": 23.9938,
+     "sleeve_deg": 23.9938,
      "clutch": 1.0,
-     "winch_deg": -120.615,
+     "winch_deg": -144.009,
      "slack_mm": 0.0,
      "line_out_m": -0.0291,
      "dir": -1.0
@@ -11985,10 +12258,10 @@
     0.25,
     "Cock step 4 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 61.002,
-     "sleeve_deg": 31.672,
+     "wiper_deg": 53.3238,
+     "sleeve_deg": 23.9938,
      "clutch": 0.0,
-     "winch_deg": -120.615,
+     "winch_deg": -144.009,
      "dir": 1.0
     }
    ],
@@ -11997,10 +12270,10 @@
     0.75,
     "Cock step 4 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 84.797,
-     "sleeve_deg": 48.797,
+     "wiper_deg": 77.1188,
+     "sleeve_deg": 41.1188,
      "clutch": 0.0,
-     "winch_deg": -120.615,
+     "winch_deg": -144.009,
      "cock": 0.1612349676865806,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12011,22 +12284,22 @@
     0.27,
     "Take-up 4 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 55.467,
-     "sleeve_deg": 48.797,
+     "wiper_deg": 47.7888,
+     "sleeve_deg": 41.1188,
      "clutch": 1.0,
-     "winch_deg": -135.999,
+     "winch_deg": -168.317,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 4 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 4 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 42.2337,
-     "sleeve_deg": 42.2337,
+     "wiper_deg": 31.9971,
+     "sleeve_deg": 31.9971,
      "clutch": 1.0,
-     "winch_deg": -160.812,
+     "winch_deg": -192.004,
      "slack_mm": 0.0,
      "line_out_m": -0.0388,
      "dir": -1.0
@@ -12037,10 +12310,10 @@
     0.25,
     "Cock step 5 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 71.5637,
-     "sleeve_deg": 42.2337,
+     "wiper_deg": 61.3271,
+     "sleeve_deg": 31.9971,
      "clutch": 0.0,
-     "winch_deg": -160.812,
+     "winch_deg": -192.004,
      "dir": 1.0
     }
    ],
@@ -12049,10 +12322,10 @@
     0.75,
     "Cock step 5 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 95.3587,
-     "sleeve_deg": 59.3587,
+     "wiper_deg": 85.1221,
+     "sleeve_deg": 49.1221,
      "clutch": 0.0,
-     "winch_deg": -160.812,
+     "winch_deg": -192.004,
      "cock": 0.20154370960822576,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12063,22 +12336,22 @@
     0.27,
     "Take-up 5 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 66.0287,
-     "sleeve_deg": 59.3587,
+     "wiper_deg": 55.7921,
+     "sleeve_deg": 49.1221,
      "clutch": 1.0,
-     "winch_deg": -176.196,
+     "winch_deg": -216.312,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 5 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 5 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 52.7975,
-     "sleeve_deg": 52.7975,
+     "wiper_deg": 40.0031,
+     "sleeve_deg": 40.0031,
      "clutch": 1.0,
-     "winch_deg": -201.005,
+     "winch_deg": -239.995,
      "slack_mm": 0.0,
      "line_out_m": -0.0485,
      "dir": -1.0
@@ -12089,10 +12362,10 @@
     0.25,
     "Cock step 6 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 82.1275,
-     "sleeve_deg": 52.7975,
+     "wiper_deg": 69.3331,
+     "sleeve_deg": 40.0031,
      "clutch": 0.0,
-     "winch_deg": -201.005,
+     "winch_deg": -239.995,
      "dir": 1.0
     }
    ],
@@ -12101,10 +12374,10 @@
     0.75,
     "Cock step 6 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 105.9225,
-     "sleeve_deg": 69.9225,
+     "wiper_deg": 93.1281,
+     "sleeve_deg": 57.1281,
      "clutch": 0.0,
-     "winch_deg": -201.005,
+     "winch_deg": -239.995,
      "cock": 0.2418524515298709,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12115,22 +12388,22 @@
     0.27,
     "Take-up 6 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 76.5925,
-     "sleeve_deg": 69.9225,
+     "wiper_deg": 63.7981,
+     "sleeve_deg": 57.1281,
      "clutch": 1.0,
-     "winch_deg": -216.389,
+     "winch_deg": -264.303,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 6 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 6 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 63.3635,
-     "sleeve_deg": 63.3635,
+     "wiper_deg": 48.0119,
+     "sleeve_deg": 48.0119,
      "clutch": 1.0,
-     "winch_deg": -241.193,
+     "winch_deg": -287.982,
      "slack_mm": 0.0,
      "line_out_m": -0.0583,
      "dir": -1.0
@@ -12141,10 +12414,10 @@
     0.25,
     "Cock step 7 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 92.6935,
-     "sleeve_deg": 63.3635,
+     "wiper_deg": 77.3419,
+     "sleeve_deg": 48.0119,
      "clutch": 0.0,
-     "winch_deg": -241.193,
+     "winch_deg": -287.982,
      "dir": 1.0
     }
    ],
@@ -12153,10 +12426,10 @@
     0.75,
     "Cock step 7 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 116.4885,
-     "sleeve_deg": 80.4885,
+     "wiper_deg": 101.1369,
+     "sleeve_deg": 65.1369,
      "clutch": 0.0,
-     "winch_deg": -241.193,
+     "winch_deg": -287.982,
      "cock": 0.282161193451516,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12167,22 +12440,22 @@
     0.27,
     "Take-up 7 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 87.1585,
-     "sleeve_deg": 80.4885,
+     "wiper_deg": 71.8069,
+     "sleeve_deg": 65.1369,
      "clutch": 1.0,
-     "winch_deg": -256.578,
+     "winch_deg": -312.29,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 7 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 7 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 73.9316,
-     "sleeve_deg": 73.9316,
+     "wiper_deg": 56.0233,
+     "sleeve_deg": 56.0233,
      "clutch": 1.0,
-     "winch_deg": -281.378,
+     "winch_deg": -335.965,
      "slack_mm": 0.0,
      "line_out_m": -0.068,
      "dir": -1.0
@@ -12193,10 +12466,10 @@
     0.25,
     "Cock step 8 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 103.2616,
-     "sleeve_deg": 73.9316,
+     "wiper_deg": 85.3533,
+     "sleeve_deg": 56.0233,
      "clutch": 0.0,
-     "winch_deg": -281.378,
+     "winch_deg": -335.965,
      "dir": 1.0
     }
    ],
@@ -12205,10 +12478,10 @@
     0.75,
     "Cock step 8 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 127.0566,
-     "sleeve_deg": 91.0566,
+     "wiper_deg": 109.1483,
+     "sleeve_deg": 73.1483,
      "clutch": 0.0,
-     "winch_deg": -281.378,
+     "winch_deg": -335.965,
      "cock": 0.3224699353731612,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12219,22 +12492,22 @@
     0.27,
     "Take-up 8 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 97.7266,
-     "sleeve_deg": 91.0566,
+     "wiper_deg": 79.8183,
+     "sleeve_deg": 73.1483,
      "clutch": 1.0,
-     "winch_deg": -296.763,
+     "winch_deg": -360.273,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 8 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 8 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 84.5019,
-     "sleeve_deg": 84.5019,
+     "wiper_deg": 64.0374,
+     "sleeve_deg": 64.0374,
      "clutch": 1.0,
-     "winch_deg": -321.559,
+     "winch_deg": -383.944,
      "slack_mm": 0.0,
      "line_out_m": -0.0777,
      "dir": -1.0
@@ -12245,10 +12518,10 @@
     0.25,
     "Cock step 9 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 113.8319,
-     "sleeve_deg": 84.5019,
+     "wiper_deg": 93.3674,
+     "sleeve_deg": 64.0374,
      "clutch": 0.0,
-     "winch_deg": -321.559,
+     "winch_deg": -383.944,
      "dir": 1.0
     }
    ],
@@ -12257,10 +12530,10 @@
     0.75,
     "Cock step 9 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 137.6269,
-     "sleeve_deg": 101.6269,
+     "wiper_deg": 117.1624,
+     "sleeve_deg": 81.1624,
      "clutch": 0.0,
-     "winch_deg": -321.559,
+     "winch_deg": -383.944,
      "cock": 0.36277867729480634,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12271,22 +12544,22 @@
     0.27,
     "Take-up 9 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 108.2969,
-     "sleeve_deg": 101.6269,
+     "wiper_deg": 87.8324,
+     "sleeve_deg": 81.1624,
      "clutch": 1.0,
-     "winch_deg": -336.943,
+     "winch_deg": -408.251,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 9 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 9 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 95.0744,
-     "sleeve_deg": 95.0744,
+     "wiper_deg": 72.0543,
+     "sleeve_deg": 72.0543,
      "clutch": 1.0,
-     "winch_deg": -361.735,
+     "winch_deg": -431.919,
      "slack_mm": 0.0,
      "line_out_m": -0.0874,
      "dir": -1.0
@@ -12297,10 +12570,10 @@
     0.25,
     "Cock step 10 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 124.4044,
-     "sleeve_deg": 95.0744,
+     "wiper_deg": 101.3843,
+     "sleeve_deg": 72.0543,
      "clutch": 0.0,
-     "winch_deg": -361.735,
+     "winch_deg": -431.919,
      "dir": 1.0
     }
    ],
@@ -12309,10 +12582,10 @@
     0.75,
     "Cock step 10 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 148.1994,
-     "sleeve_deg": 112.1994,
+     "wiper_deg": 125.1793,
+     "sleeve_deg": 89.1793,
      "clutch": 0.0,
-     "winch_deg": -361.735,
+     "winch_deg": -431.919,
      "cock": 0.4030874192164515,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12323,22 +12596,22 @@
     0.27,
     "Take-up 10 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 118.8694,
-     "sleeve_deg": 112.1994,
+     "wiper_deg": 95.8493,
+     "sleeve_deg": 89.1793,
      "clutch": 1.0,
-     "winch_deg": -377.12,
+     "winch_deg": -456.226,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 10 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 10 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 105.649,
-     "sleeve_deg": 105.649,
+     "wiper_deg": 80.0738,
+     "sleeve_deg": 80.0738,
      "clutch": 1.0,
-     "winch_deg": -401.908,
+     "winch_deg": -479.889,
      "slack_mm": 0.0,
      "line_out_m": -0.0971,
      "dir": -1.0
@@ -12349,10 +12622,10 @@
     0.25,
     "Cock step 11 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 134.979,
-     "sleeve_deg": 105.649,
+     "wiper_deg": 109.4038,
+     "sleeve_deg": 80.0738,
      "clutch": 0.0,
-     "winch_deg": -401.908,
+     "winch_deg": -479.889,
      "dir": 1.0
     }
    ],
@@ -12361,10 +12634,10 @@
     0.75,
     "Cock step 11 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 158.774,
-     "sleeve_deg": 122.774,
+     "wiper_deg": 133.1988,
+     "sleeve_deg": 97.1988,
      "clutch": 0.0,
-     "winch_deg": -401.908,
+     "winch_deg": -479.889,
      "cock": 0.44339616113809666,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12375,22 +12648,22 @@
     0.27,
     "Take-up 11 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 129.444,
-     "sleeve_deg": 122.774,
+     "wiper_deg": 103.8688,
+     "sleeve_deg": 97.1988,
      "clutch": 1.0,
-     "winch_deg": -417.292,
+     "winch_deg": -504.197,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 11 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 11 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 116.2258,
-     "sleeve_deg": 116.2258,
+     "wiper_deg": 88.096,
+     "sleeve_deg": 88.096,
      "clutch": 1.0,
-     "winch_deg": -442.077,
+     "winch_deg": -527.856,
      "slack_mm": 0.0,
      "line_out_m": -0.1068,
      "dir": -1.0
@@ -12401,10 +12674,10 @@
     0.25,
     "Cock step 12 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 145.5558,
-     "sleeve_deg": 116.2258,
+     "wiper_deg": 117.426,
+     "sleeve_deg": 88.096,
      "clutch": 0.0,
-     "winch_deg": -442.077,
+     "winch_deg": -527.856,
      "dir": 1.0
     }
    ],
@@ -12413,10 +12686,10 @@
     0.75,
     "Cock step 12 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 169.3508,
-     "sleeve_deg": 133.3508,
+     "wiper_deg": 141.221,
+     "sleeve_deg": 105.221,
      "clutch": 0.0,
-     "winch_deg": -442.077,
+     "winch_deg": -527.856,
      "cock": 0.4837049030597418,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12427,22 +12700,22 @@
     0.27,
     "Take-up 12 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 140.0208,
-     "sleeve_deg": 133.3508,
+     "wiper_deg": 111.891,
+     "sleeve_deg": 105.221,
      "clutch": 1.0,
-     "winch_deg": -457.461,
+     "winch_deg": -552.164,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 12 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 12 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 126.8047,
-     "sleeve_deg": 126.8047,
+     "wiper_deg": 96.1209,
+     "sleeve_deg": 96.1209,
      "clutch": 1.0,
-     "winch_deg": -482.241,
+     "winch_deg": -575.819,
      "slack_mm": 0.0,
      "line_out_m": -0.1165,
      "dir": -1.0
@@ -12453,10 +12726,10 @@
     0.25,
     "Cock step 13 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 156.1347,
-     "sleeve_deg": 126.8047,
+     "wiper_deg": 125.4509,
+     "sleeve_deg": 96.1209,
      "clutch": 0.0,
-     "winch_deg": -482.241,
+     "winch_deg": -575.819,
      "dir": 1.0
     }
    ],
@@ -12465,10 +12738,10 @@
     0.75,
     "Cock step 13 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 179.9297,
-     "sleeve_deg": 143.9297,
+     "wiper_deg": 149.2459,
+     "sleeve_deg": 113.2459,
      "clutch": 0.0,
-     "winch_deg": -482.241,
+     "winch_deg": -575.819,
      "cock": 0.5240136449813869,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12479,22 +12752,22 @@
     0.27,
     "Take-up 13 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 150.5997,
-     "sleeve_deg": 143.9297,
+     "wiper_deg": 119.9159,
+     "sleeve_deg": 113.2459,
      "clutch": 1.0,
-     "winch_deg": -497.626,
+     "winch_deg": -600.126,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 13 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 13 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 137.3858,
-     "sleeve_deg": 137.3858,
+     "wiper_deg": 104.1485,
+     "sleeve_deg": 104.1485,
      "clutch": 1.0,
-     "winch_deg": -522.402,
+     "winch_deg": -623.777,
      "slack_mm": 0.0,
      "line_out_m": -0.1262,
      "dir": -1.0
@@ -12505,10 +12778,10 @@
     0.25,
     "Cock step 14 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 166.7158,
-     "sleeve_deg": 137.3858,
+     "wiper_deg": 133.4785,
+     "sleeve_deg": 104.1485,
      "clutch": 0.0,
-     "winch_deg": -522.402,
+     "winch_deg": -623.777,
      "dir": 1.0
     }
    ],
@@ -12517,10 +12790,10 @@
     0.75,
     "Cock step 14 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 190.5108,
-     "sleeve_deg": 154.5108,
+     "wiper_deg": 157.2735,
+     "sleeve_deg": 121.2735,
      "clutch": 0.0,
-     "winch_deg": -522.402,
+     "winch_deg": -623.777,
      "cock": 0.564322386903032,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12531,22 +12804,22 @@
     0.27,
     "Take-up 14 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 161.1808,
-     "sleeve_deg": 154.5108,
+     "wiper_deg": 127.9435,
+     "sleeve_deg": 121.2735,
      "clutch": 1.0,
-     "winch_deg": -537.786,
+     "winch_deg": -648.085,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 14 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 14 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 147.969,
-     "sleeve_deg": 147.969,
+     "wiper_deg": 112.1788,
+     "sleeve_deg": 112.1788,
      "clutch": 1.0,
-     "winch_deg": -562.558,
+     "winch_deg": -671.732,
      "slack_mm": 0.0,
      "line_out_m": -0.1359,
      "dir": -1.0
@@ -12557,10 +12830,10 @@
     0.25,
     "Cock step 15 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 177.299,
-     "sleeve_deg": 147.969,
+     "wiper_deg": 141.5088,
+     "sleeve_deg": 112.1788,
      "clutch": 0.0,
-     "winch_deg": -562.558,
+     "winch_deg": -671.732,
      "dir": 1.0
     }
    ],
@@ -12569,10 +12842,10 @@
     0.75,
     "Cock step 15 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 201.094,
-     "sleeve_deg": 165.094,
+     "wiper_deg": 165.3038,
+     "sleeve_deg": 129.3038,
      "clutch": 0.0,
-     "winch_deg": -562.558,
+     "winch_deg": -671.732,
      "cock": 0.6046311288246772,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12583,22 +12856,22 @@
     0.27,
     "Take-up 15 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 171.764,
-     "sleeve_deg": 165.094,
+     "wiper_deg": 135.9738,
+     "sleeve_deg": 129.3038,
      "clutch": 1.0,
-     "winch_deg": -577.942,
+     "winch_deg": -696.039,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 15 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 15 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 158.5544,
-     "sleeve_deg": 158.5544,
+     "wiper_deg": 120.2118,
+     "sleeve_deg": 120.2118,
      "clutch": 1.0,
-     "winch_deg": -602.71,
+     "winch_deg": -719.682,
      "slack_mm": 0.0,
      "line_out_m": -0.1456,
      "dir": -1.0
@@ -12609,10 +12882,10 @@
     0.25,
     "Cock step 16 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 187.8844,
-     "sleeve_deg": 158.5544,
+     "wiper_deg": 149.5418,
+     "sleeve_deg": 120.2118,
      "clutch": 0.0,
-     "winch_deg": -602.71,
+     "winch_deg": -719.682,
      "dir": 1.0
     }
    ],
@@ -12621,10 +12894,10 @@
     0.75,
     "Cock step 16 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 211.6794,
-     "sleeve_deg": 175.6794,
+     "wiper_deg": 173.3368,
+     "sleeve_deg": 137.3368,
      "clutch": 0.0,
-     "winch_deg": -602.71,
+     "winch_deg": -719.682,
      "cock": 0.6449398707463224,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12635,22 +12908,22 @@
     0.27,
     "Take-up 16 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 182.3494,
-     "sleeve_deg": 175.6794,
+     "wiper_deg": 144.0068,
+     "sleeve_deg": 137.3368,
      "clutch": 1.0,
-     "winch_deg": -618.095,
+     "winch_deg": -743.99,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 16 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 16 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 169.1419,
-     "sleeve_deg": 169.1419,
+     "wiper_deg": 128.2474,
+     "sleeve_deg": 128.2474,
      "clutch": 1.0,
-     "winch_deg": -642.859,
+     "winch_deg": -767.629,
      "slack_mm": 0.0,
      "line_out_m": -0.1554,
      "dir": -1.0
@@ -12661,10 +12934,10 @@
     0.25,
     "Cock step 17 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 198.4719,
-     "sleeve_deg": 169.1419,
+     "wiper_deg": 157.5774,
+     "sleeve_deg": 128.2474,
      "clutch": 0.0,
-     "winch_deg": -642.859,
+     "winch_deg": -767.629,
      "dir": 1.0
     }
    ],
@@ -12673,10 +12946,10 @@
     0.75,
     "Cock step 17 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 222.2669,
-     "sleeve_deg": 186.2669,
+     "wiper_deg": 181.3724,
+     "sleeve_deg": 145.3724,
      "clutch": 0.0,
-     "winch_deg": -642.859,
+     "winch_deg": -767.629,
      "cock": 0.6852486126679675,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12687,22 +12960,22 @@
     0.27,
     "Take-up 17 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 192.9369,
-     "sleeve_deg": 186.2669,
+     "wiper_deg": 152.0424,
+     "sleeve_deg": 145.3724,
      "clutch": 1.0,
-     "winch_deg": -658.243,
+     "winch_deg": -791.936,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 17 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 17 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 179.7316,
-     "sleeve_deg": 179.7316,
+     "wiper_deg": 136.2858,
+     "sleeve_deg": 136.2858,
      "clutch": 1.0,
-     "winch_deg": -683.003,
+     "winch_deg": -815.571,
      "slack_mm": 0.0,
      "line_out_m": -0.1651,
      "dir": -1.0
@@ -12713,10 +12986,10 @@
     0.25,
     "Cock step 18 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 209.0616,
-     "sleeve_deg": 179.7316,
+     "wiper_deg": 165.6158,
+     "sleeve_deg": 136.2858,
      "clutch": 0.0,
-     "winch_deg": -683.003,
+     "winch_deg": -815.571,
      "dir": 1.0
     }
    ],
@@ -12725,10 +12998,10 @@
     0.75,
     "Cock step 18 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 232.8566,
-     "sleeve_deg": 196.8566,
+     "wiper_deg": 189.4108,
+     "sleeve_deg": 153.4108,
      "clutch": 0.0,
-     "winch_deg": -683.003,
+     "winch_deg": -815.571,
      "cock": 0.7255573545896127,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12739,22 +13012,22 @@
     0.27,
     "Take-up 18 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 203.5266,
-     "sleeve_deg": 196.8566,
+     "wiper_deg": 160.0808,
+     "sleeve_deg": 153.4108,
      "clutch": 1.0,
-     "winch_deg": -698.388,
+     "winch_deg": -839.879,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 18 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 18 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 190.3234,
-     "sleeve_deg": 190.3234,
+     "wiper_deg": 144.3268,
+     "sleeve_deg": 144.3268,
      "clutch": 1.0,
-     "winch_deg": -723.144,
+     "winch_deg": -863.51,
      "slack_mm": 0.0,
      "line_out_m": -0.1748,
      "dir": -1.0
@@ -12765,10 +13038,10 @@
     0.25,
     "Cock step 19 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 219.6534,
-     "sleeve_deg": 190.3234,
+     "wiper_deg": 173.6568,
+     "sleeve_deg": 144.3268,
      "clutch": 0.0,
-     "winch_deg": -723.144,
+     "winch_deg": -863.51,
      "dir": 1.0
     }
    ],
@@ -12777,10 +13050,10 @@
     0.75,
     "Cock step 19 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 243.4484,
-     "sleeve_deg": 207.4484,
+     "wiper_deg": 197.4518,
+     "sleeve_deg": 161.4518,
      "clutch": 0.0,
-     "winch_deg": -723.144,
+     "winch_deg": -863.51,
      "cock": 0.7658660965112579,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12791,22 +13064,22 @@
     0.27,
     "Take-up 19 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 214.1184,
-     "sleeve_deg": 207.4484,
+     "wiper_deg": 168.1218,
+     "sleeve_deg": 161.4518,
      "clutch": 1.0,
-     "winch_deg": -738.528,
+     "winch_deg": -887.817,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 19 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 19 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 200.9174,
-     "sleeve_deg": 200.9174,
+     "wiper_deg": 152.3705,
+     "sleeve_deg": 152.3705,
      "clutch": 1.0,
-     "winch_deg": -763.28,
+     "winch_deg": -911.444,
      "slack_mm": 0.0,
      "line_out_m": -0.1845,
      "dir": -1.0
@@ -12817,10 +13090,10 @@
     0.25,
     "Cock step 20 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 230.2474,
-     "sleeve_deg": 200.9174,
+     "wiper_deg": 181.7005,
+     "sleeve_deg": 152.3705,
      "clutch": 0.0,
-     "winch_deg": -763.28,
+     "winch_deg": -911.444,
      "dir": 1.0
     }
    ],
@@ -12829,10 +13102,10 @@
     0.75,
     "Cock step 20 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 254.0424,
-     "sleeve_deg": 218.0424,
+     "wiper_deg": 205.4955,
+     "sleeve_deg": 169.4955,
      "clutch": 0.0,
-     "winch_deg": -763.28,
+     "winch_deg": -911.444,
      "cock": 0.806174838432903,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12843,22 +13116,22 @@
     0.27,
     "Take-up 20 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 224.7124,
-     "sleeve_deg": 218.0424,
+     "wiper_deg": 176.1655,
+     "sleeve_deg": 169.4955,
      "clutch": 1.0,
-     "winch_deg": -778.664,
+     "winch_deg": -935.752,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 20 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 20 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 211.5135,
-     "sleeve_deg": 211.5135,
+     "wiper_deg": 160.4169,
+     "sleeve_deg": 160.4169,
      "clutch": 1.0,
-     "winch_deg": -803.412,
+     "winch_deg": -959.375,
      "slack_mm": 0.0,
      "line_out_m": -0.1942,
      "dir": -1.0
@@ -12869,10 +13142,10 @@
     0.25,
     "Cock step 21 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 240.8435,
-     "sleeve_deg": 211.5135,
+     "wiper_deg": 189.7469,
+     "sleeve_deg": 160.4169,
      "clutch": 0.0,
-     "winch_deg": -803.412,
+     "winch_deg": -959.375,
      "dir": 1.0
     }
    ],
@@ -12881,10 +13154,10 @@
     0.75,
     "Cock step 21 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 264.6385,
-     "sleeve_deg": 228.6385,
+     "wiper_deg": 213.5419,
+     "sleeve_deg": 177.5419,
      "clutch": 0.0,
-     "winch_deg": -803.412,
+     "winch_deg": -959.375,
      "cock": 0.8464835803545482,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12895,22 +13168,22 @@
     0.27,
     "Take-up 21 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 235.3085,
-     "sleeve_deg": 228.6385,
+     "wiper_deg": 184.2119,
+     "sleeve_deg": 177.5419,
      "clutch": 1.0,
-     "winch_deg": -818.797,
+     "winch_deg": -983.682,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 21 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 21 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 222.1117,
-     "sleeve_deg": 222.1117,
+     "wiper_deg": 168.4659,
+     "sleeve_deg": 168.4659,
      "clutch": 1.0,
-     "winch_deg": -843.541,
+     "winch_deg": -1007.301,
      "slack_mm": 0.0,
      "line_out_m": -0.2039,
      "dir": -1.0
@@ -12921,10 +13194,10 @@
     0.25,
     "Cock step 22 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 251.4417,
-     "sleeve_deg": 222.1117,
+     "wiper_deg": 197.7959,
+     "sleeve_deg": 168.4659,
      "clutch": 0.0,
-     "winch_deg": -843.541,
+     "winch_deg": -1007.301,
      "dir": 1.0
     }
    ],
@@ -12933,10 +13206,10 @@
     0.75,
     "Cock step 22 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 275.2367,
-     "sleeve_deg": 239.2367,
+     "wiper_deg": 221.5909,
+     "sleeve_deg": 185.5909,
      "clutch": 0.0,
-     "winch_deg": -843.541,
+     "winch_deg": -1007.301,
      "cock": 0.8867923222761933,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12947,22 +13220,22 @@
     0.27,
     "Take-up 22 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 245.9067,
-     "sleeve_deg": 239.2367,
+     "wiper_deg": 192.2609,
+     "sleeve_deg": 185.5909,
      "clutch": 1.0,
-     "winch_deg": -858.925,
+     "winch_deg": -1031.609,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 22 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 22 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 232.7121,
-     "sleeve_deg": 232.7121,
+     "wiper_deg": 176.5176,
+     "sleeve_deg": 176.5176,
      "clutch": 1.0,
-     "winch_deg": -883.665,
+     "winch_deg": -1055.224,
      "slack_mm": 0.0,
      "line_out_m": -0.2136,
      "dir": -1.0
@@ -12973,10 +13246,10 @@
     0.25,
     "Cock step 23 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 262.0421,
-     "sleeve_deg": 232.7121,
+     "wiper_deg": 205.8476,
+     "sleeve_deg": 176.5176,
      "clutch": 0.0,
-     "winch_deg": -883.665,
+     "winch_deg": -1055.224,
      "dir": 1.0
     }
    ],
@@ -12985,10 +13258,10 @@
     0.75,
     "Cock step 23 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands).",
     {
-     "wiper_deg": 285.8371,
-     "sleeve_deg": 249.8371,
+     "wiper_deg": 229.6426,
+     "sleeve_deg": 193.6426,
      "clutch": 0.0,
-     "winch_deg": -883.665,
+     "winch_deg": -1055.224,
      "cock": 0.9271010641978384,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -12999,22 +13272,22 @@
     0.27,
     "Take-up 23 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 256.5071,
-     "sleeve_deg": 249.8371,
+     "wiper_deg": 200.3126,
+     "sleeve_deg": 193.6426,
      "clutch": 1.0,
-     "winch_deg": -899.049,
+     "winch_deg": -1079.531,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 23 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N).",
+    "Take-up 23 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N).",
     {
-     "wiper_deg": 243.3146,
-     "sleeve_deg": 243.3146,
+     "wiper_deg": 184.572,
+     "sleeve_deg": 184.572,
      "clutch": 1.0,
-     "winch_deg": -923.785,
+     "winch_deg": -1103.142,
      "slack_mm": 0.0,
      "line_out_m": -0.2233,
      "dir": -1.0
@@ -13025,10 +13298,10 @@
     0.25,
     "Cock step 24 of 24: motor FORWARD; the finger holds the winch collar, so the screw draws it out of the drum's dogs in 29 deg (the sleeve stands: the hex ring's play).",
     {
-     "wiper_deg": 272.6446,
-     "sleeve_deg": 243.3146,
+     "wiper_deg": 213.902,
+     "sleeve_deg": 184.572,
      "clutch": 0.0,
-     "winch_deg": -923.785,
+     "winch_deg": -1103.142,
      "dir": 1.0
     }
    ],
@@ -13037,10 +13310,10 @@
     0.75,
     "Cock step 24 of 24: the play ends at 36 deg, then sprag #1 drives the big gear 17 deg and the carriage draws 10 mm; that much line goes slack between the drum and the yoke (the drum stands): the cock stop, short of the release.",
     {
-     "wiper_deg": 296.4396,
-     "sleeve_deg": 260.4396,
+     "wiper_deg": 237.697,
+     "sleeve_deg": 201.697,
      "clutch": 0.0,
-     "winch_deg": -923.785,
+     "winch_deg": -1103.142,
      "cock": 0.9674098061194836,
      "slack_mm": 9.709874999999998,
      "dir": 1.0
@@ -13051,22 +13324,22 @@
     0.27,
     "Take-up 24 of 24: motor BACKWARD, the backstop holds the cock, sprag #1 freewheels; the collar screws into the drum's dogs in 29 deg (the drum stands).",
     {
-     "wiper_deg": 267.1096,
-     "sleeve_deg": 260.4396,
+     "wiper_deg": 208.367,
+     "sleeve_deg": 201.697,
      "clutch": 1.0,
-     "winch_deg": -939.169,
+     "winch_deg": -1127.449,
      "dir": -1.0
     }
    ],
    [
     "take_up",
     0.63,
-    "Take-up 24 of 24: the drum winds the 10 mm back (13 deg; stops early at 5 N): COCKED (READY), the line straight.",
+    "Take-up 24 of 24: the drum winds the 10 mm back (16 deg; stops early at 5 N): COCKED (READY), the line straight.",
     {
-     "wiper_deg": 253.9193,
-     "sleeve_deg": 253.9193,
+     "wiper_deg": 192.6291,
+     "sleeve_deg": 192.6291,
      "clutch": 1.0,
-     "winch_deg": -963.901,
+     "winch_deg": -1151.056,
      "slack_mm": 0.0,
      "line_out_m": -0.233,
      "dir": -1.0
@@ -13083,10 +13356,10 @@
     0.12,
     "FIRE, stage 1: motor FORWARD: the collar screws out of the drum's dogs (the sleeve stands: the play).",
     {
-     "wiper_deg": 283.2493,
-     "sleeve_deg": 253.9193,
+     "wiper_deg": 221.9591,
+     "sleeve_deg": 192.6291,
      "clutch": 0.0,
-     "winch_deg": -963.901,
+     "winch_deg": -1151.056,
      "dir": 1.0
     }
    ],
@@ -13095,10 +13368,10 @@
     0.4,
     "FIRE, stage 1: the big gear draws the carriage from the cock stop (411) to full draw (424.8) and on to the plateau middle (428.5; the release is at 432.7): 8 mm of line goes slack.",
     {
-     "wiper_deg": 307.4193,
-     "sleeve_deg": 271.4193,
+     "wiper_deg": 246.1291,
+     "sleeve_deg": 210.1291,
      "clutch": 0.0,
-     "winch_deg": -963.901,
+     "winch_deg": -1151.056,
      "cock": 0.5773252068777561,
      "slack_mm": 7.8246000000000056,
      "dir": 1.0
@@ -13109,22 +13382,22 @@
     0.2,
     "FIRE, stage 2: motor BACKWARD at full draw (the backstop holds it): the collar screws into the drum's dogs.",
     {
-     "wiper_deg": 278.0893,
-     "sleeve_deg": 271.4193,
+     "wiper_deg": 216.7991,
+     "sleeve_deg": 210.1291,
      "clutch": 1.0,
-     "winch_deg": -978.583,
+     "winch_deg": -1174.801,
      "dir": -1.0
     }
    ],
    [
     "fire_take_up",
     0.5,
-    "FIRE, stage 2: the drum winds the 8 mm (11 deg, to 5 N): the line is taut through the pusher hole.",
+    "FIRE, stage 2: the drum winds the 8 mm (13 deg, to 5 N): the line is taut through the pusher hole.",
     {
-     "wiper_deg": 266.8789,
-     "sleeve_deg": 266.8789,
+     "wiper_deg": 203.5361,
+     "sleeve_deg": 203.5361,
      "clutch": 1.0,
-     "winch_deg": -999.602,
+     "winch_deg": -1194.696,
      "slack_mm": 0.0,
      "line_out_m": -0.2409,
      "dir": -1.0
@@ -13135,10 +13408,10 @@
     0.12,
     "FIRE, stage 3: motor FORWARD: the collar screws out in 29 deg (the sleeve stands: the play); the rubbing finger holds the free drum, the line stays taut.",
     {
-     "wiper_deg": 296.2089,
-     "sleeve_deg": 266.8789,
+     "wiper_deg": 232.8661,
+     "sleeve_deg": 203.5361,
      "clutch": 0.0,
-     "winch_deg": -999.602,
+     "winch_deg": -1194.696,
      "dir": 1.0
     }
    ],
@@ -13147,10 +13420,10 @@
     0.6,
     "The play ends, the big gear turns on: the relieved tooth lets go at 432.7: the carriage throws the dart and the free drum spins up with it on the taut line; the big gear runs on to rest.",
     {
-     "wiper_deg": 428.1789,
-     "sleeve_deg": 392.1789,
+     "wiper_deg": 364.8361,
+     "sleeve_deg": 328.8361,
      "clutch": 0.0,
-     "winch_deg": -524.482,
+     "winch_deg": -719.575,
      "cock": 0.0,
      "line_out_m": 0.0,
      "dart_flight": 0.05,
@@ -13166,25 +13439,32 @@
     "dart_flight": 1.0,
     "line_out_m": 4.6,
     "fired": 1,
-    "winch_deg": -278.017,
+    "winch_deg": -473.11,
     "dir": 0.0
    }
   ],
   "_FS": 428.5,
   "_FULL": 424.8,
-  "_H": 24.670709711781758,
+  "_H": 35.38834746712189,
   "_I1": [
-   -113.56600480081894,
-   -68.54768452384347
+   -172.5980811632774,
+   -101.93186390307352
   ],
   "_I2": [
-   -130.7621580571529,
-   -22.299787448228397
+   -197.2647183878405,
+   -35.59260287427694
   ],
+  "_IL": [
+   -197.2647183878405,
+   -35.59260287427694
+  ],
+  "_K": 2,
+  "_NI": 3,
   "_PLAY": 36.0,
+  "_Q": 1.0,
   "_R": {
    "kind": "winch",
-   "rotor_ratio": 1.875,
+   "rotor_ratio": 1.5,
    "spool_r_empty": 20.0,
    "spool_r_full": 29.0,
    "line_m": 12.0,
@@ -13200,11 +13480,12 @@
    "train": {
     "module": 2.5,
     "bus": 30,
-    "idler": 76,
-    "drum": 16,
+    "idler": 26,
+    "idlers": 3,
+    "drum": 20,
     "face": 12.0,
     "face_bus": 8.0,
-    "note": "coupler bus gear 30T m2.5 (y 40..48) -> idler 76T on a PPA-CF pin in the drive bracket -> drum gear 16T on the drum shaft: drum = 30/16 = 1.875 x wiper, same sense (FORWARD pays out, BACKWARD winds)"
+    "note": "D57: main gear's ring 30T m2.5 -> three equal 26T gears in a row on the gear stand's three posts, a bar over the posts' ends -> winch gear 20T: drum = 30/20 = 1.5 x the main shaft, same sense (FORWARD pays out, BACKWARD winds)"
    },
    "drum": {
     "core_r": 20.0,
@@ -13216,7 +13497,7 @@
     "note": "D54: one print, both flanges and the 6 teeth on it; mass and inertia from the CAD (winch.py, PPA-CF 1.25 g/cm3, 100 percent); line pack 12 m, packing 1.15 mm2 per mm of line"
    },
    "clutch": {
-    "thread": "2-start right hand, lead 36, 45 deg flanks, d26 / d20 on the PPA-CF drum shaft",
+    "thread": "2-start right hand, lead 45, 45 deg flanks, d26 / d20 on the PPA-CF drum shaft",
     "travel_mm": 5.5,
     "engage_mm": 4.5,
     "dogs": 6,
@@ -13232,17 +13513,17 @@
   },
   "_REL": 432.7,
   "_REST": 553.8,
-  "_RT": 1.875,
+  "_RT": 1.5,
   "_TB": [
    [
     "tow_clutch",
     0.2,
     "Motor BACKWARD: the collar screws into the drum's dogs (their chamfered tips find the gaps; the rubbing finger holds the drum).",
     {
-     "wiper_deg": 398.8489,
-     "sleeve_deg": 392.1789,
+     "wiper_deg": 335.5061,
+     "sleeve_deg": 328.8361,
      "clutch": 1.0,
-     "winch_deg": -272.158,
+     "winch_deg": -456.741,
      "dir": -1.0
     }
    ],
@@ -13251,10 +13532,10 @@
     6.0,
     "Motor BACKWARD: the drum winds: the rover winches toward the anchored dart; the worm holds the load when stopped.",
     {
-     "wiper_deg": -3006.3967,
-     "sleeve_deg": -3006.3967,
+     "wiper_deg": -3921.0509,
+     "sleeve_deg": -3921.0509,
      "clutch": 1.0,
-     "winch_deg": -6656.994,
+     "winch_deg": -6841.576,
      "line_out_m": 1.6,
      "dir": -1.0
     }
@@ -13264,10 +13545,10 @@
     3.0,
     "Motor BACKWARD: the dart is reeled in until about 0.4 m remain.",
     {
-     "wiper_deg": -4300.8218,
-     "sleeve_deg": -4300.8218,
+     "wiper_deg": -5539.0822,
+     "sleeve_deg": -5539.0822,
      "clutch": 1.0,
-     "winch_deg": -9084.041,
+     "winch_deg": -9268.623,
      "line_out_m": 0.4,
      "dir": -1.0,
      "dart_return": 0.6
@@ -13278,22 +13559,31 @@
     4.0,
     "Motor BACKWARD, slow: the line pulls the dart over the sled's nose into the cradle and tail first into the carriage until SW_SEATED.",
     {
-     "wiper_deg": -4724.5992,
-     "sleeve_deg": -4724.5992,
+     "wiper_deg": -6068.804,
+     "sleeve_deg": -6068.804,
      "clutch": 1.0,
-     "winch_deg": -9878.624,
+     "winch_deg": -10063.206,
      "line_out_m": 0.0,
      "dir": -1.0,
      "dart_return": 1.0
     }
    ]
   ],
-  "_WF": -4724.599234399064,
-  "_XA": 130.33563818970237,
+  "_TR": {
+   "module": 2.5,
+   "bus": 30,
+   "idler": 26,
+   "idlers": 3,
+   "drum": 20,
+   "face": 12.0,
+   "face_bus": 8.0,
+   "note": "D57: main gear's ring 30T m2.5 -> three equal 26T gears in a row on the gear stand's three posts, a bar over the posts' ends -> winch gear 20T: drum = 30/20 = 1.5 x the main shaft, same sense (FORWARD pays out, BACKWARD winds)"
+  },
+  "_WF": -6068.804042998829,
+  "_XA": 197.3014631561212,
   "_XD": -227.58837384020418,
-  "_XI": -130.7621580571529,
   "_ZD": -84.62318945047787,
-  "_ZI": -22.299787448228397
+  "_ZI": 26
  },
  "errors": [],
  "steps_authored": [
@@ -13430,7 +13720,7 @@
   {
    "stage": 132,
    "title": "Try the winch by hand",
-   "text": "Hold it so that the winch gear is on your left. Turn the gear: one way the collar walks into the drum's teeth and winds it, the other way it walks out again and the drum stands still, free to spin. It takes about 55 degrees of the gear, about a seventh of a turn, each way.",
+   "text": "Hold it so that the winch gear is on your left. Turn the gear: one way the collar walks into the drum's teeth and winds it, the other way it walks out again and the drum stands still, free to spin. It takes about 44 degrees of the gear, about a seventh of a turn, each way.",
    "parts": [],
    "subsystem": "winch"
   },
@@ -13446,12 +13736,14 @@
   },
   {
    "stage": 134,
-   "title": "Gear stand and big winch gear",
-   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. Big winch gear onto the round post from the motor side, then the loose ring, then a bit of filament through the end of the post, both ends melted to a head. The gear must turn freely and mesh with the winch gear.",
+   "title": "Gear stand and its three gears",
+   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. The three equal gears onto the three posts from the motor side, then the long bar over the ends of the posts, then a bit of filament through the end of the first and the last post, both ends melted to a head. The gears must turn freely and mesh with the winch gear.",
    "parts": [
     "winch_bracket",
-    "winch_idler",
-    "winch_idler_cap"
+    "winch_idler_1",
+    "winch_idler_2",
+    "winch_idler_3",
+    "winch_idler_bar"
    ],
    "subsystem": "winch"
   },
@@ -13487,14 +13779,14 @@
   {
    "stage": 142,
    "title": "Motor unit into the machine",
-   "text": "Stand it on the deck on the right of the launcher and slide it to the left between the two ridges: the main shaft goes into the cup of the launch sleeve, the main gear's second ring of teeth between the teeth of the big winch gear. If it stops, turn the big winch gear a little; do not push hard. 2 x M3 x 8 through the foot. The cup has 36 degrees of play on the shaft: that is on purpose, it gives the winch time to let go of the drum before the carriage moves.",
+   "text": "Stand it on the deck on the right of the launcher and slide it to the left between the two ridges: the main shaft goes into the cup of the launch sleeve, the main gear's second ring of teeth between the teeth of the first of the three gears. If it stops, turn the three gears a little; do not push hard. 2 x M3 x 8 through the foot. The cup has 36 degrees of play on the shaft: that is on purpose, it gives the winch time to let go of the drum before the carriage moves.",
    "parts": [],
    "subsystem": "winch"
   },
   {
    "stage": 143,
    "title": "Third contact",
-   "text": "The third green lever feels the six bumps on the main gear. Put its two contact screws and wires in first, as on the rail. Push it in from the front below the stand's arm, then up beside the main gear and onto its square lug, 1 x M3 x 8 at its root from the motor side.",
+   "text": "The third green lever feels the six bumps on the main gear. Put its two contact screws and wires in first, as on the rail. Push it in from the front, low over the place of the Jetson, then up under the main gear and onto its square lug, 1 x M3 x 8 at its root from the motor side.",
    "parts": [
     "winch_sw_index"
    ],

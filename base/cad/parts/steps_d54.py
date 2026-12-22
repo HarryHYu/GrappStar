@@ -7,7 +7,7 @@ screw. The separate test stages (base/stages/*, tools/stages.py) use the same na
 from __future__ import annotations
 
 
-def build_steps(P, play=36.0, clutch=29.3, ratio=1.875):
+def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
     import launch_line as LN
     from cad.parts import hardware as HW
     t = HW.totals(P)
@@ -99,11 +99,11 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.875):
                   "M3 x 8 from behind, one near each edge. The blocks carry the load, the screws only hold it together. Look along the rail: the "
                   "line leaves the TOP of the drum and points straight at the hole in the yoke.",
              parts=["launch_winch_key_l", "launch_winch_key_r"]),
-        dict(stage=134, title="Gear stand and big winch gear",
-             text="Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. Big winch gear onto the round post from the "
-                  "motor side, then the loose ring, then a bit of filament through the end of the post, both ends melted to a head. The gear must turn freely "
+        dict(stage=134, title="Gear stand and its three gears",
+             text="Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. The three equal gears onto the three posts from the "
+                  "motor side, then the long bar over the ends of the posts, then a bit of filament through the end of the first and the last post, both ends melted to a head. The gears must turn freely "
                   "and mesh with the winch gear.",
-             parts=["winch_bracket", "winch_idler", "winch_idler_cap"]),
+             parts=["winch_bracket", "winch_idler_1", "winch_idler_2", "winch_idler_3", "winch_idler_bar"]),
         dict(stage=140, title="Drive disc and new cover on the wiper motor",
              text="Battery unplugged. Exactly as in test stage 2: drive disc on the white wheel (the wheel's off-centre pin in the slot, "
                   "4 x M3 x 8 into 2.5 mm holes), grease, the loose ring on it, the shaft on the ring, then the new cover on the gearbox's own screws.",
@@ -115,13 +115,13 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.875):
              parts=["motor_plate", "motor_pinion", "motor_shear_pins", "drum_coupler", "drum_shaft"]),
         dict(stage=142, title="Motor unit into the machine",
              text="Stand it on the deck on the right of the launcher and slide it to the left between the two ridges: the main shaft goes into the "
-                  "cup of the launch sleeve, the main gear's second ring of teeth between the teeth of the big winch gear. If it stops, turn "
-                  f"the big winch gear a little; do not push hard. 2 x M3 x 8 through the foot. The cup has {play:g} degrees of play on the shaft: "
+                  "cup of the launch sleeve, the main gear's second ring of teeth between the teeth of the first of the three gears. If it stops, turn "
+                  f"the three gears a little; do not push hard. 2 x M3 x 8 through the foot. The cup has {play:g} degrees of play on the shaft: "
                   "that is on purpose, it gives the winch time to let go of the drum before the carriage moves.",
              parts=[]),
         dict(stage=143, title="Third contact",
              text="The third green lever feels the six bumps on the main gear. Put its two contact screws and wires in first, as on the rail. Push it in "
-                  "from the front below the stand's arm, then up beside the main gear and onto its square lug, 1 x M3 x 8 at its root from the "
+                  "from the front, low over the place of the Jetson, then up under the main gear and onto its square lug, 1 x M3 x 8 at its root from the "
                   "motor side.",
              parts=["winch_sw_index"]),
         dict(stage=150, title="Line to the dart",

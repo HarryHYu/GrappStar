@@ -10,7 +10,7 @@ Sources (nothing hard coded that the APIs give):
 - Base: tools.assembly (cad/parts frame, drum, launch, winch) for the parts, meshes, joints and kin(); the mission
   order and the state keys from the D51 TIMELINE in spec/params.py (tools.timeline phase names), driven at real-time
   motor speeds (wiper 45 rpm no load, 15 N m stall: base/physics common.Wiper) with the line counted on the D52 winch
-  drum (1.875 x wiper, pack radius from the fill; the sleeve's 36 deg of play, the collar in after 29.3 backward deg,
+  drum (1.5 x wiper, pack radius from the fill; the sleeve's 36 deg of play, the collar in after 29.3 backward deg,
   out after 29.3 forward deg; the fire in three stages). The tether: winch.line_head at the drum top, then straight
   along the line axis to the pusher hole, over the muzzle lip roller when the dart is ahead and below (launch line
   rules), and render/motion/rope.py for the free line (the drag pad's payout drag).
@@ -1767,7 +1767,7 @@ def write_notes(out, M, B, D, chk, fx, src):
     A("")
     A("- Base: the D51 Assembly (frame, drum, launch, winch) for parts, meshes, joints and kin(); the mission order and "
       "state keys from the D51 TIMELINE, driven at real-time motor speeds (wiper 45 rpm no load, 15 N m stall; the D52 winch "
-      "drum 1.875 x wiper, the collar in or out in 29.3 wiper deg, the sleeve's 36 deg of play; line counted on the drum pack "
+      "drum 1.5 x wiper, the collar in or out in 29.3 wiper deg, the sleeve's 36 deg of play; line counted on the drum pack "
       "radius). The rover is not modelled: during the tow the whole base slides along x.")
     A("- Dart: kedge/out35 parts and meshes; leg, pods, deploy axle and augers posed with the parts.json joints (world = T(pos) "
       "RotY(sgn deg) local).")

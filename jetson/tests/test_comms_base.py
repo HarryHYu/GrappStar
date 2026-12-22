@@ -1,4 +1,4 @@
-"""BaseClient against MockBase. The mock follows the real firmware (base_logic.h, fw base-3.0.0, base/spec/D51.md v3):
+"""BaseClient against MockBase. The mock follows the real firmware (base_logic.h, fw base-3.0.1, base/spec/D51.md v3):
 one wiper motor, FORWARD cocks and fires in small steps, BACKWARD winds line on the winch drum.
 
 The last test runs the same scripted shot (cock, fire, tow, release, retrieve) against basesim (the real firmware logic,
@@ -85,7 +85,7 @@ def shoot(mb, c):
 def test_ping_status_and_telemetry(pair):
     mb, c = pair
     r = c.ping()
-    assert r["ok"] and r["fw"] == FW == "base-3.0.0" and isinstance(r["t"], int)
+    assert r["ok"] and r["fw"] == FW == "base-3.0.1" and isinstance(r["t"], int)
     assert any(e["evt"] == "HELLO" and e["fw"] == FW for e in c.events())
     boot = next(e for e in c.events() if e["evt"] == "BOOT")
     assert boot["fw"] == FW and boot["phase"] == "REST" and boot["home"] is True and boot["seated"] is True

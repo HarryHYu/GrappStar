@@ -1,4 +1,4 @@
-"""Cross-check for the base (base-3.0.0): the mock follows the real firmware logic (refusal probes against basesim), the
+"""Cross-check for the base (base-3.0.1): the mock follows the real firmware logic (refusal probes against basesim), the
 seated latch, and the mission helpers that read the contacts and limits."""
 import os
 import threading
@@ -41,10 +41,10 @@ def pair():
     mb.stop()
 
 
-# ------------------------------------------------------------------ the mock follows base-3.0.0
+# ------------------------------------------------------------------ the mock follows base-3.0.1
 def test_mock_version_params_and_d51_settings(pair):
     mb, c = pair
-    assert FW == "base-3.0.0" and c.get("fw")["val"] == FW
+    assert FW == "base-3.0.1" and c.get("fw")["val"] == FW
     assert c.get("params")["val"] == PARAMS_VERSION and "D51" in PARAMS_VERSION
     # the mock's spec numbers come from params_gen.h (the firmware build), which the generator writes from params.py
     from grappstar.campose import load_params

@@ -1,4 +1,4 @@
-"""Simulated KEDGE dart HTTP API, faithful to firmware kedge-dart-v4.5 for the v37 dart (firmware/dart/API.md, contract C2).
+"""Simulated KEDGE dart HTTP API, faithful to firmware kedge-dart-v4.6 for the v37 dart (firmware/dart/API.md, contract C2).
 
   python3 -m grappstar mockdart --port 8780      # then: python3 -m grappstar dart --host 127.0.0.1:8780 status
 
@@ -23,7 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Callable, Optional
 from urllib.parse import parse_qs, urlparse
 
-# firmware v4.5 seq names and motors per step (deploy, kick = the righting leg, drills; foot is always 0)
+# firmware v4.6 seq names and motors per step (deploy, kick = the righting leg, drills; foot is always 0)
 ANCHOR_SEQ = [(0.0, "deploy + drills"), (2.0, "drills finishing")]     # belly down: no righting. Then "anchored" (drill_s)
 RIGHT_LEG = [(0.0, "righting: leg out"), (1.0, "righting: leg folding"), (1.8, "righting: settling"),   # belly up: leg flip,
              (2.0, "righting: pods out, drills off"), (2.6, "righting: settling")]                       # lands on a flank, pods roll
@@ -267,7 +267,7 @@ class MockDart:
             ph = self.phase
             mot = SEQ_MOTORS.get(self.seq, (0, 0, 0)) if self.seq_t0 is not None else (0, 0, 0)
             tilt = {"upright": 0, "leaning": 38, "side": 90, "inverted": 175, "nose_down": 30, "nose_up": 20}.get(self.orient, 0)
-            return {"fw": "kedge-dart-v4.5-mock", "t_ms": self.millis(), "phase": ph, "fault": self.fault,
+            return {"fw": "kedge-dart-v4.6-mock", "t_ms": self.millis(), "phase": ph, "fault": self.fault,
                     "rail_V": self.rail_V, "current_mA": self.current_mA, "peak_mA": self.peak_mA, "speed": 255,
                     "motors": {"deploy": mot[0], "kick": mot[1], "drills": mot[2], "foot": 0}, "seq": self.seq,
                     "armed": self.armed, "auto_on_landing": self.auto_on_landing, "landed": self.landed,

@@ -1,0 +1,22 @@
+{
+ "plate": "T",
+ "parts": [
+  "cap_L",
+  "cap_R",
+  "cover_belly",
+  "cover_top",
+  "deck",
+  "deck2",
+  "frame",
+  "hatch",
+  "leg_carrier",
+  "nose",
+  "tail_plate"
+ ],
+ "footprint_mm": [
+  209.8,
+  131.7,
+  135.7
+ ],
+ "grams_PLA": 88.0
+}

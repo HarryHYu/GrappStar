@@ -1,1 +1,1 @@
-threader sweep 0..360 deg: CLEAR | least clearance 0.204 to frame at 160 deg
+threader sweep 0..360 deg (cover on): CLEAR | least clearance: paperclip 0.246 to frame at 340 deg, printed 0.069 to frame at 150 deg

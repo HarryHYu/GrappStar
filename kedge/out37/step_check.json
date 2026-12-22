@@ -100,9 +100,9 @@
  "frame": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 41.154,
+  "volume_cm3": 41.149,
   "stl_diff_pct": 0.02,
-  "chamfers_mm3": 132.35
+  "chamfers_mm3": 132.31
  },
  "hatch": {
   "valid": true,
@@ -121,15 +121,15 @@
  "leg_coupler_L": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 0.129,
-  "stl_diff_pct": 0.08,
+  "volume_cm3": 0.121,
+  "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
  "leg_coupler_R": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 0.129,
-  "stl_diff_pct": 0.08,
+  "volume_cm3": 0.121,
+  "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
  "leg_plug_L": {
@@ -156,7 +156,7 @@
  "righting_leg": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 4.028,
+  "volume_cm3": 4.043,
   "stl_diff_pct": 0.01,
   "chamfers_mm3": 78.16
  },

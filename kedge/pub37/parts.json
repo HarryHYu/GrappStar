@@ -302,7 +302,15 @@
    8.15,
    0.3
   ],
+  "TINE_C": [
+   11.0,
+   3.0,
+   3.0
+  ],
   "LEG_CPL_FLAT": 2.28,
+  "LEG_CPL_NF": 6,
+  "LEG_CPL_HF": 2.8,
+  "LEG_CPL_ROT": 0.0,
   "LOBE_SKIRT_R": 2.0,
   "LEG_CPL_Y1": 11.75,
   "LEG_PLUG_Y0": 11.85,
@@ -596,14 +604,14 @@
   },
   "EDGE_FIX": {
    "frame": {
-    "edges": 1300,
-    "mm": 692.1,
-    "at_0p6": 1068,
+    "edges": 1317,
+    "mm": 691.8,
+    "at_0p6": 1083,
     "at_0p4": 115,
-    "at_0p25": 117,
-    "skipped": 442,
-    "expected_mm3": 119.56,
-    "removed_mm3": 127.23,
+    "at_0p25": 119,
+    "skipped": 444,
+    "expected_mm3": 119.5,
+    "removed_mm3": 127.2,
     "pass2_edges": 0,
     "extended": 881
    },
@@ -654,8 +662,8 @@
        20.3,
        0.65
       ],
-      "removed_mm3": 0.082,
-      "voxel_estimate_mm3": 0.125
+      "removed_mm3": 0.081,
+      "voxel_estimate_mm3": 0.126
      },
      {
       "at": [
@@ -672,8 +680,8 @@
        6.5,
        20.5
       ],
-      "removed_mm3": 0.141,
-      "voxel_estimate_mm3": 0.207
+      "removed_mm3": 0.138,
+      "voxel_estimate_mm3": 0.204
      },
      {
       "at": [
@@ -681,8 +689,8 @@
        15.0,
        14.3
       ],
-      "removed_mm3": 0.909,
-      "voxel_estimate_mm3": 1.276
+      "removed_mm3": 0.914,
+      "voxel_estimate_mm3": 1.28
      },
      {
       "at": [
@@ -699,8 +707,8 @@
        5.9,
        21.1
       ],
-      "removed_mm3": 0.253,
-      "voxel_estimate_mm3": 0.364
+      "removed_mm3": 0.25,
+      "voxel_estimate_mm3": 0.362
      },
      {
       "at": [
@@ -718,7 +726,7 @@
        16.05
       ],
       "removed_mm3": 0.103,
-      "voxel_estimate_mm3": 0.151
+      "voxel_estimate_mm3": 0.152
      },
      {
       "at": [
@@ -753,8 +761,8 @@
        -20.3,
        0.65
       ],
-      "removed_mm3": 0.082,
-      "voxel_estimate_mm3": 0.125
+      "removed_mm3": 0.081,
+      "voxel_estimate_mm3": 0.126
      },
      {
       "at": [
@@ -771,8 +779,8 @@
        -6.5,
        20.5
       ],
-      "removed_mm3": 0.158,
-      "voxel_estimate_mm3": 0.242
+      "removed_mm3": 0.156,
+      "voxel_estimate_mm3": 0.239
      },
      {
       "at": [
@@ -798,8 +806,8 @@
        -5.9,
        21.1
       ],
-      "removed_mm3": 0.253,
-      "voxel_estimate_mm3": 0.364
+      "removed_mm3": 0.25,
+      "voxel_estimate_mm3": 0.362
      },
      {
       "at": [
@@ -811,7 +819,7 @@
       "voxel_estimate_mm3": 0.303
      }
     ],
-    "removed_mm3": 5.123
+    "removed_mm3": 5.115
    },
    "tail_plate": {
     "edges": 482,
@@ -1371,21 +1379,21 @@
     0,
     178.0
    ],
-   "note": "Righting leg (PLA, v35 mechanism, 10 mm longer: the pad now rests on the tail end, x 153.6..157.9): blade flush in the top cover's groove, cheeks on the two \u00d86 couplers in the front block's side pockets, bridge over the knuckle and the deploy worm box",
+   "note": "Righting leg (PPA-CF since round 4: its cheeks carry the held righting torque through six-flat bores; v35 mechanism, 10 mm longer: the pad now rests on the tail end, x 153.6..157.9): blade flush in the top cover's groove, cheeks on the two \u00d86 couplers in the front block's side pockets, bridge over the knuckle and the deploy worm box",
    "parent": null,
    "printable": true,
-   "orient": "upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch",
+   "orient": "upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch only (2 mm thick there: snap the supports off sideways, not up)",
    "dims": [
     130.5,
     36.4,
     12.1
    ],
-   "volume_cm3": 4.03,
+   "volume_cm3": 4.04,
    "watertight": true,
    "nsolids": 1,
    "sgn": -1,
    "joint": "leg",
-   "material": "PLA",
+   "material": "PPA-CF",
    "explode": [
     0.0,
     0.0,
@@ -1408,16 +1416,16 @@
     0,
     0
    ],
-   "note": "\u00d86 D leg coupler (PPA-CF, v37 round 3): slides onto the leg N20's stub (key fit, the D flat drives; blind socket, stubs trimmed to 9.5), through the knuckle wall's bore and the leg cheek's D bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in",
+   "note": "\u00d86 leg coupler (PPA-CF, v37 round 4): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to 9.5; the stub's D flat drives it), six drive flats at 2.80 round its outside plus the D flat on top: snug in the leg cheek's six-flat bore (the flats share the torque; no backlash), its round arcs run in the knuckle wall's bore and pass the plug bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in. At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor",
    "parent": "righting_leg",
    "printable": true,
    "orient": "lying on its D flat, PPA-CF",
    "dims": [
-    6.0,
+    5.6,
     6.4,
     5.3
    ],
-   "volume_cm3": 0.13,
+   "volume_cm3": 0.12,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1438,16 +1446,16 @@
     0,
     0
    ],
-   "note": "\u00d86 D leg coupler (PPA-CF, v37 round 3): slides onto the leg N20's stub (key fit, the D flat drives; blind socket, stubs trimmed to 9.5), through the knuckle wall's bore and the leg cheek's D bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in",
+   "note": "\u00d86 leg coupler (PPA-CF, v37 round 4): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to 9.5; the stub's D flat drives it), six drive flats at 2.80 round its outside plus the D flat on top: snug in the leg cheek's six-flat bore (the flats share the torque; no backlash), its round arcs run in the knuckle wall's bore and pass the plug bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in. At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor",
    "parent": "righting_leg",
    "printable": true,
    "orient": "lying on its D flat, PPA-CF",
    "dims": [
-    6.0,
+    5.6,
     6.4,
     5.3
    ],
-   "volume_cm3": 0.13,
+   "volume_cm3": 0.12,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -2868,10 +2876,10 @@
    "orient": null,
    "dims": [
     8.8,
-    27.0,
-    6.9
+    26.7,
+    6.8
    ],
-   "volume_cm3": 0.42,
+   "volume_cm3": 0.4,
    "watertight": true,
    "nsolids": 1,
    "mass_g": 0.0

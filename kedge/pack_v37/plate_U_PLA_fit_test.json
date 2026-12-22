@@ -1,0 +1,20 @@
+{
+ "plate": "U",
+ "parts": [
+  "coupler_L",
+  "coupler_R",
+  "drill_leg_L",
+  "drill_leg_L_auger",
+  "drill_leg_R",
+  "drill_leg_R_auger",
+  "leg_coupler_L",
+  "leg_coupler_R",
+  "righting_leg"
+ ],
+ "footprint_mm": [
+  214.6,
+  67.0,
+  93.9
+ ],
+ "grams_PLA": 34.9
+}

@@ -25,7 +25,7 @@ mkdir -p phys37; timeout 5400 $PY flight37.py > phys37/flight37.log 2>&1; cut -c
 (cd sim_righting/v37_check && ../../$PY simjob37.py ../../out37 F37_rigid_tie.job && timeout 7200 node run37_shared.mjs "$(cat F37_rigid_tie.job)" > res/F37.log 2>&1 && python3 summarize37.py v37_righting_tow.json res/F37_rigid_tie.json | tail -5)
 rm -rf pack_v37/*.stl pack_v37/*.3mf pack_v37/coupon; $PY coupon37.py out37 pack_v37/coupon; $PY pack37.py out37 pack_v37
 $PY pack37_fit.py pack_v37 T > /dev/null; $PY pack37_fit.py pack_v37 U > /dev/null
-$PY sliceall37.py pack_v37 || exit 1; $PY fitsheet37.py out37 pack_v37 | tail -1; $PY buildsheet37.py out37 pack_v37 | tail -1
+$PY cleanmesh.py pack_v37/plate_*.3mf || exit 1; $PY sliceall37.py pack_v37 || exit 1; $PY fitsheet37.py out37 pack_v37 | tail -1; $PY buildsheet37.py out37 pack_v37 | tail -1
 $PY audit37.py out37; $PY runsheet37.py out37 pack_v37; $PY retired37.py out37 pack_v37 || exit 1; ./mkpub.sh out37 pub37 > /dev/null
 timeout 2400 node shots.js out37 > /dev/null
 $PY sheet.py out37; rm -f out37/_c*.png out37/_s*.png out37/_shots.json

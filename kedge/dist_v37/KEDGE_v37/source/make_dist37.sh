@@ -11,7 +11,7 @@ cp $P/KEDGE_v37_run_sheet.pdf $P/KEDGE_v37_fit_test_sheet.pdf $P/KEDGE_v37_build
    $OUT/mass_props.json $OUT/threader37.json $OUT/wireroom.json $OUT/step_check.json $OUT/steps37.json $OUT/walls37.json $OUT/edges37.json $P/coupon/coupon37.json $OUT/launcher_fit_dx-8.json \
    phys37/calc37.json phys37/legfe37.json phys37/flight37.json sim_righting/v37_check/v37_righting_tow.json V37_PROGRESS.md V37_LAUNCH_INTERFACE.md V36_TEST_NOTES.md DART_PULLTEST.md $D/docs/
 cp kedge_v37.py check37.py calc37.py mass37.py mass34.py flight35.py flight37.py steps37.py walls37.py edges37.py wires37.py wireroom37.py pack37.py pack37_fit.py \
-   coupon37.py stepcheck37.py audit37.py runsheet37.py fitsheet37.py buildsheet37.py wirepath37.py boards37.py entry37.py sliceall37.py review37.js views37.json run_all37.sh make_dist37.sh launcher_fit.py meshes.py viewer.html shots.js sheet.py \
+   coupon37.py stepcheck37.py audit37.py runsheet37.py fitsheet37.py buildsheet37.py cleanmesh.py wirepath37.py boards37.py entry37.py sliceall37.py review37.js views37.json run_all37.sh make_dist37.sh launcher_fit.py meshes.py viewer.html shots.js sheet.py \
    mkpub.sh dart_model.py requirements.txt edgefix37.py merge_edges37.py edges_fix37.json lockwire37.py retired37.py threader37.py roundoff37.py legfe37.py $D/source/ 2>/dev/null || true
 cp sim_righting/v37_check/run37_shared.mjs sim_righting/v37_check/summarize37.py sim_righting/v37_check/F37_rigid_tie.job $D/source/
 mkdir -p $D/print/coupon && cp $P/coupon/*.stl $D/print/coupon/

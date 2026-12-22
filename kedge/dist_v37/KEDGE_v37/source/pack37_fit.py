@@ -3,6 +3,7 @@ to check sizes and fits (motors, cells, boards, covers sliding on, tail plate) b
 Same orientations as the real pack (pack_v37/*.stl). Not for flying: PLA is weaker and fits may differ slightly from PPA-CF.
   python3 pack37_fit.py PACK [T|U]   (T: frame, case; U: moving parts; the TPU nose, cell clamps and leg plugs stay TPU)"""
 import sys, json, trimesh
+from cleanmesh import whole, write_3mf
 PK = sys.argv[1] if len(sys.argv) > 1 else "pack_v37"
 PLATES = {"T": ["frame", "tail_plate", "deck", "deck2", "leg_carrier", "cap_L", "cap_R", "cover_top", "cover_belly", "hatch"],     # 22 Dec: the nose is printed in TPU (plate D): its snap needs the stretch
           # U: the moving parts (drill arms and augers, axle couplers, righting leg and its couplers and plugs)
@@ -23,8 +24,7 @@ def place(names, bed=250.0, gap=8.0):
     assert y + row <= bed + 1, ("plate overflow", y + row)
     return out
 pl = place(NAMES, bed=236.0, gap={"T": 18.0, "U": 12.0}[PL])           # 22 Dec: room for the 8 / 5 mm brims
-sc = trimesh.Scene(); [sc.add_geometry(m, node_name=n, geom_name=n) for n, m in pl.items()]
-sc.export(f"{PK}/plate_{PL}_PLA_fit_test.3mf")
+write_3mf({n: whole(m) for n, m in pl.items()}, f"{PK}/plate_{PL}_PLA_fit_test.3mf")
 ext = trimesh.util.concatenate(list(pl.values())).bounds
 vol = sum(m.volume for m in pl.values()) / 1000
 fp_ = ext[1] - ext[0]

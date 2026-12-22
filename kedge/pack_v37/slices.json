@@ -6,25 +6,25 @@
   "errors": []
  },
  "0b_TPU_fit_coupon_rings": {
-  "time_h": 0.29,
+  "time_h": 0.28,
   "grams": 3.5,
   "supports": false,
   "errors": []
  },
  "A_PPA-CF_frame_leg": {
-  "time_h": 4.72,
-  "grams": 68.3,
+  "time_h": 4.71,
+  "grams": 68.4,
   "supports": true,
   "errors": []
  },
  "B_PPA-CF_parts": {
-  "time_h": 1.75,
+  "time_h": 1.74,
   "grams": 28.6,
   "supports": true,
   "errors": []
  },
  "C_PETG_case": {
-  "time_h": 1.66,
+  "time_h": 1.64,
   "grams": 15.6,
   "supports": true,
   "errors": []
@@ -42,7 +42,7 @@
   "errors": []
  },
  "T_PLA_fit_test": {
-  "time_h": 6.66,
+  "time_h": 6.65,
   "grams": 97.6,
   "supports": true,
   "errors": []

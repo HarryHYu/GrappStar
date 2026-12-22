@@ -678,6 +678,8 @@ FLIGHT (flight37 now flies the present base's 4.24 / 6.83 / 8.16 m/s with 1 / 2 
 nose first in every case at every speed; worst angle to the path 44 deg (1 spring, 0.25 N line drag), 31 deg (3 springs). Only with ONE spring on a rover tilted
 13 deg nose up (rail 47 deg) it can come down sideways (2 m shot). Righting / tow sim: loam 80/80, sand 20/20, poses 30/30, paths 40/40, deploy worm 0.00 N m, slides at
 43 to 52 N in loam, 17 N in sand. Hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. Slices: 0 3 h 35, 0b 0.3 h, A 4.7, B 1.75, C 1.7, D 0.65, E 1.3, T 6.7, U 2.45 h.
+PLATE FILES (22 Dec, late): the frame, tail cover, leg, top cover and lid gave a non-manifold warning in the slicer (slivers under a micrometre from the cut chamfers, corners merged on
+the way through STL); cleanmesh.py now writes every plate with one closed mesh a part, the slicer counts 0 open edges on all nine plates, same grams and hours.
 NEW buildsheet37.py: KEDGE_v37_build_in_pictures.pdf, every building step as a picture (same step numbers as the run sheet), marked test / real.
 
 GUESSES in v37 (nothing here was measured on the real part; each is checked by the step named):

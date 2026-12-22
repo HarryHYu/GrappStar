@@ -1,9 +1,7 @@
 # basesim: the real base firmware logic + its physics model (sim.h) behind a C1 JSON-lines port.
-#   make                      build with the firmware in ../../../firmware/base (or the fallback extract)
+#   make                      build with the firmware in ../../../firmware/base
 #   make FW=/path/to/firmware/base
-FW_DEFAULT  := ../../../firmware/base
-FW_FALLBACK := /tmp/claude-0/basesim/firmware/base
-FW ?= $(if $(wildcard $(FW_DEFAULT)/grappstar_base/base_logic.h),$(if $(wildcard $(FW_DEFAULT)/test/sim.h),$(FW_DEFAULT),$(FW_FALLBACK)),$(FW_FALLBACK))
+FW ?= ../../../firmware/base
 
 CXX      ?= g++
 CXXFLAGS ?= -O2 -g -Wall -Wno-unused-parameter -Wno-misleading-indentation -Wno-unused-variable

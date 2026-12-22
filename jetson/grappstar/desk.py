@@ -190,8 +190,9 @@ class Desk:
             self.button(row, txt, name, conf)
         row2 = tk.Frame(right, bg=PANEL)
         row2.grid(row=6, column=0, sticky="ew")
-        for txt, name, conf in (("Cock", "cock", "Cock: the launcher draws the spring and winds the slack in. "
-                                                 "It stays drawn until a shot (no de-cock)."),
+        for txt, name, conf in (("Cock", "cock", "Cock: about a minute of small moves. Treat it as LOADED from "
+                                                 "the first move on: the spring stays drawn until a shot. "
+                                                 "Everyone clear of the rail?"),
                                 ("Retrieve", "retrieve", "Retrieve: the base reels the dart home. Keep clear of the line."),
                                 ("Recover dart", "recover", "Recover the dart now? It releases if needed and the base reels it home."),
                                 ("Clear fault", "clear", None)):
@@ -355,6 +356,10 @@ class Desk:
             return
         self.mode.configure(text="SIMULATOR (nothing real moves)" if st.get("sim") else "HARDWARE",
                             fg=WARN if st.get("sim") else GOOD)
+        launcher = (st.get("base") or {}).get("launcher")
+        if launcher in ("LOADED", "NOT_KNOWN_SAFE"):
+            self.mode.configure(fg=BAD, text="LAUNCHER LOADED: hands off the rail" if launcher == "LOADED" else
+                                "Launcher state not known: treat it as LOADED")
         cams = st.get("cams", {})
         for cam, lab, name in (("rover", self.lab_rover, "Rover camera (click to set the target)"),
                                ("dart", self.lab_dart, "Dart camera")):
@@ -395,7 +400,7 @@ class Desk:
         t = st.get("target") or {}
         if t.get("range_m") is not None:
             self.target.configure(text=f"{t['range_m']:.2f} m, bearing {t.get('bearing_deg', 0):.0f} deg.  "
-                                       f"{t.get('msg') or t.get('advice') or ''}")
+                                       f"{t.get('move') or ('the rover stands right' if t.get('in_place') else t.get('msg') or '')}")
         else:
             self.target.configure(text="no target: click the rover picture or type a range")
 

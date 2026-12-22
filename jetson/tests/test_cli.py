@@ -1,12 +1,9 @@
 import json
+import time
+
+import pytest
 
 from grappstar import cli
-
-
-def test_solve(capsys):
-    assert cli.main(["solve", "3.5", "--drag", "0.75"]) in (0, 1)
-    out = json.loads(capsys.readouterr().out)
-    assert "pitch_deg" in out and "range_min_m" in out
 
 
 def test_selftest():
@@ -20,7 +17,7 @@ def test_base_via_pty(capsys):
         assert cli.main(["base", "ping", "--port", mb.pty_path]) == 0
         assert '"ok": true' in capsys.readouterr().out
         assert cli.main(["base", "cmd", '{"cmd": "get", "key": "fw"}', "--port", mb.pty_path]) == 0
-        assert "base-2.0.0" in capsys.readouterr().out
+        assert "base-3.0.0" in capsys.readouterr().out
     finally:
         mb.stop()
 
@@ -42,16 +39,18 @@ def test_calibrate_default(tmp_path):
     assert json.loads(out.read_text())["height_m"] == 0.5
 
 
-def test_settings_json_defaults(tmp_path, monkeypatch):
+def test_settings_json_defaults(tmp_path, monkeypatch, capsys):
     import json as _j
     p = tmp_path / "settings.json"
-    p.write_text(_j.dumps({"imu_axes": "y,-x,z", "tow_limit": 25}))
+    p.write_text(_j.dumps({"imu_axes": "y,-x,z", "tow_limit": 25, "range-m": 5.5, "drag": 0.25}))
     monkeypatch.setattr(cli, "SETTINGS", str(p))
     seen = {}
     monkeypatch.setattr(cli, "cmd_serve", lambda a: seen.update(vars(a)) or 0)
     assert cli.main(["serve", "--sim", "--tow-limit", "30"]) == 0
     assert seen["imu_axes"] == "y,-x,z"      # from the file
     assert seen["tow_limit"] == 30.0          # the command line wins
+    assert seen["range_m"] == 5.5
+    assert "drag" not in seen and 'unknown setting "drag"' in capsys.readouterr().out    # an option of the old launcher
 
 
 def test_base_fire_one_connection(monkeypatch, capsys):
@@ -62,7 +61,7 @@ def test_base_fire_one_connection(monkeypatch, capsys):
         import time; time.sleep(0.5)                 # past the base's BOOTING window
         assert cli.main(["base", "cock", "--port", port]) == 0
         t0 = time.time()
-        while not (mb.state == "IDLE" and mb.ready()) and time.time() - t0 < 20:   # draw and take-up: about 10 s base time
+        while not (mb.state == "IDLE" and mb.ready()) and time.time() - t0 < 20:
             time.sleep(0.05)
         assert mb.ready()
         monkeypatch.setattr("builtins.input", lambda prompt="": "nope")
@@ -77,12 +76,66 @@ def test_base_fire_one_connection(monkeypatch, capsys):
         mb.stop()
 
 
-def test_one_drag_default_everywhere():
-    """r2_C2 #1: the LIGHT 0.25 N clutch column (D49, D50) is the default in the CLI, the mission and the settings example."""
+def test_settings_example_fits_the_options():
+    """Every key of settings.example.json is an option of serve, with the default the options have."""
     import os
-    from grappstar import mission
+    from grappstar.mission import MissionConfig
     ex = json.load(open(os.path.join(os.path.dirname(os.path.dirname(__file__)), "settings.example.json")))
-    assert cli.DEFAULT_DRAG_N == mission.DEFAULT_DRAG_N == mission.MissionConfig().drag_n == ex["drag"] == 0.25
+    seen = {}
+    import unittest.mock as um
+    with um.patch.object(cli, "cmd_serve", lambda a: seen.update(vars(a)) or 0), um.patch.object(cli, "SETTINGS", "/none"):
+        assert cli.main(["serve", "--sim"]) == 0
+    assert set(ex) <= set(seen), set(ex) - set(seen)
+    assert ex["range_m"] == seen["range_m"] == MissionConfig().range_m == 0
+    assert ex["tow_limit"] == seen["tow_limit"] == MissionConfig().tow_limit_n
+    assert cli.HOST_TIMEOUT_S == MissionConfig().host_timeout_s
+
+
+def test_serve_refuses_bad_limits(capsys, monkeypatch):
+    monkeypatch.setattr(cli, "SETTINGS", "/none")
+    assert cli.main(["serve", "--sim", "--tow-limit", "51"]) == 2
+    assert cli.main(["serve", "--sim", "--range-m", "0.5"]) == 2
+
+
+@pytest.mark.parametrize("what,done", [("cock", "READY"), ("retrieve", "SEATED")])
+def test_base_motion_commands_stay_until_the_motor_rests(what, done, capsys):
+    """The base stops its motor when the host goes silent: a program that sent cock and left would stop it half way."""
+    from grappstar.comms.mock_base import serve_pty
+    mb = serve_pty(time_scale=20)
+    try:
+        time.sleep(0.5)
+        if what == "retrieve":
+            with mb.lock:
+                mb.world.dart, mb.line_m, mb.line_est = "free", 1.0, 1.0
+        assert cli.main(["base", what, "--port", mb.pty_path]) == 0
+        out = capsys.readouterr().out
+        assert done in out and "ABORTED" not in out, out
+        assert mb.state == "IDLE" and (mb.ready() if what == "cock" else mb.world.dart == "seated")
+    finally:
+        mb.stop()
+
+
+def test_ctrl_c_stops_the_motor(monkeypatch, capsys):
+    from grappstar.comms.mock_base import serve_pty
+    mb = serve_pty(time_scale=5)
+    real, n = time.sleep, []
+
+    def sleep(s):
+        real(s)
+        if s == 0.1 and mb.state == "COCK":                       # follow_motion's loop
+            n.append(s)
+            if len(n) == 5:
+                raise KeyboardInterrupt
+    try:
+        real(1.0)
+        monkeypatch.setattr(cli.time, "sleep", sleep)
+        assert cli.main(["base", "cock", "--port", mb.pty_path]) == 1
+        monkeypatch.undo()
+        assert "stopped" in capsys.readouterr().out
+        real(0.3)
+        assert mb.state == "IDLE" and mb.phase == "COCKING"
+    finally:
+        mb.stop()
 
 
 def test_console_line_parsing():
@@ -116,7 +169,7 @@ def test_base_console_one_connection_shows_tel_and_sends_commands():
         time.sleep(1.5)
         text = out.getvalue()
         assert "TEL state=" in text and "REPLY" in text and "ERROR" in text
-        assert '"val": "base-2.0.0"' in text
+        assert '"val": "base-3.0.0"' in text
         assert "EVENT" in text or '"ok": true' in text
         assert text.count("REPLY") == 3                # "stop" after quit is never sent
     finally:

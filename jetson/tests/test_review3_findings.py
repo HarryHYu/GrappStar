@@ -56,7 +56,7 @@ def test_tow_rounds_with_slack_do_not_fail(tmp_path):
 # ------------------------------------------------------------------ F3: STOP while cocking: the drawn warning
 @needs_basesim
 def test_stop_while_cocking_warns_the_launcher_is_drawn(tmp_path):
-    """STOP during COCK leaves the spring part drawn (phase COCKING). D51 has no de-cock: the end-of-mission error must
+    """STOP during COCK leaves the spring part drawn (phase COCKING): the end-of-mission error must
     say the launcher is drawn and that only a shot into a clear area empties it."""
     r = RS.RealRig(tmp_path)
     try:
@@ -71,7 +71,7 @@ def test_stop_while_cocking_warns_the_launcher_is_drawn(tmp_path):
         r.m.thread.join(20)
         assert r.base.status()["phase"] == "COCKING"
         assert r.m.state == "ABORTED"
-        assert "DRAWN" in r.m.error and "no de-cock" in r.m.error, r.m.error
+        assert "DRAWN" in r.m.error and "only be emptied by a shot" in r.m.error, r.m.error
     finally:
         r.close()
 

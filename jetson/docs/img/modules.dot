@@ -8,11 +8,11 @@ digraph modules {
   browser  [style=rounded, label="operator browser\n(phone or laptop)"];
   cli      [label="__main__.py, cli.py\npython3 -m grappstar <command>"];
   server   [label="ui/server.py (port 8080)\nui/static: index.html, app.js, style.css"];
-  tools    [label="offline commands\nreplay.py, learn.py, selftest.py,\nvision/calibrate.py, solve"];
+  tools    [label="offline commands\nreplay.py, learn.py, selftest.py,\nvision/calibrate.py"];
   app      [style=bold, label="app.py: App\nowns base and dart links, both cameras,\nthe target, the mission, the results"];
-  mission  [style=bold, label="mission.py: Mission\nthe step machine, operator prompts,\nfault handling (Retry, Skip, Abort)"];
+  mission  [style=bold, label="mission.py: Mission\nthe steps, operator prompts,\nfault handling, the gentle wind-in"];
   campose  [label="campose.py\nrover camera pose\n+ vision/target.py"];
-  ballistics [label="ballistics.py\npitch for a range (C3)"];
+  ballistics [label="ballistics.py\nwhere the dart lands"];
   jlog     [label="jlog.py\nJSONL logs"];
   rover    [label="rover.py\ntow assist hook"];
   analysis [label="analysis.py\nrun_post_flight"];
@@ -41,7 +41,7 @@ digraph modules {
   hw_base [style=rounded, label="base ESP32-S3\nUSB serial, JSON lines"];
   hw_dart [style=rounded, label="dart XIAO ESP32S3\nWiFi AP KEDGE, HTTP"];
   hw_cam  [style=rounded, label="cameras (V4L2)\n/dev/grappstar-dartcam\n/dev/grappstar-rovercam"];
-  files   [shape=note, label="settings.json, calib/*.json,\nbase/out/ballistics.json,\nbase/spec/params.py, runs/"];
+  files   [shape=note, label="settings.json, calib/*.json,\nbase/out/d51/physics,\nbase/spec/params.py, runs/"];
 
   { rank=same; browser; cli; }
   { rank=same; server; tools; }

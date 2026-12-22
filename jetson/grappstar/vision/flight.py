@@ -30,10 +30,10 @@ How it works
    positive, which equals the camera roll for a pinhole camera); pitch = atan(d / f), d = signed distance of the
    image centre from the horizon (positive when the centre is in the sky). sky_ratio = sky fraction.
 6. Trajectory: launch pitch (IMU rail attitude, else horizon on the rail, else solved from the flight time),
-   muzzle speed (IMU launch impulse, else fused from the flight time, the horizon track and the C3 table speed),
-   integrated with a ballistic model with simple drag fitted to the C3 table. x downrange along the launch
-   heading, y left, z up, origin on the ground under the rail pivot (the C3 range reference); the free flight
-   starts at the rail exit (H_EXIT 0.42 m up, X_EXIT 0.10 m ahead). range_m is from the pivot ground point.
+   muzzle speed (IMU launch impulse, else fused from the flight time, the horizon track and the speed of the
+   launcher table, ballistics.py), integrated with a ballistic model with simple drag fitted to that table. x downrange along the launch
+   heading, y left, z up, origin on the ground under the rail pivot (the table's range reference); the free flight
+   starts at the rail exit (H_EXIT 0.48 m up). range_m is from the pivot ground point.
 
 Conventions (shared with sim.flight_video): body x forward along the dart nose, y left, z up when the dart sits
 level. Quaternion = world from body. World: X downrange, Y left, Z up. yaw about Z (positive = nose left),
@@ -60,19 +60,21 @@ from ..video.frame import Frame, ensure_bgr
 G = 9.81
 BAD_BELOW = 0.4
 SMALL_W = 160
-DEFAULT_V0 = 7.0         # m/s, fallback only (no C3 table): physics v1.2 muzzle speed is about 7.0 to 7.4
-DEFAULT_PITCH = 35.0
-# Launcher model (D50 real launcher). Fitted to base/out/ballistics.json, LIGHT 0.25 N column: free flight from the
-# rail exit H_EXIT above the ground, X_EXIT ahead of the ground point under the pivot (the C3 range reference), with
-# quadratic air drag DRAG_K v^2 plus a constant line drag DRAG_C. Range within 0.8 percent and flight time within
-# 1.3 percent of the table at 6..47 deg (tests/test_realistic_flight.py). sim.flight_video uses the same numbers.
+DEFAULT_V0 = 8.2         # m/s, only without a launcher table
+DEFAULT_PITCH = 34.0     # the fixed rail
+# Launcher model, fitted to the base physics table (base/out/d51/physics/d51_physics.json, two and three springs): free flight
+# from the rail exit H_EXIT above the ground, X_EXIT ahead of the ground point under the pivot (the table's range
+# reference), with quadratic air drag DRAG_K v^2, a constant line drag DRAG_C along the path and the line's small pull
+# down LINE_DOWN. Range and flight time within 0.5 percent of the table at 26..42 deg
+# (tests/test_realistic_flight.py). sim.flight_video uses the same numbers.
 STROKE_M = 0.241         # spring stroke (params LAUNCH.stroke)
-H_EXIT = 0.42            # m, camera height at the rail exit
-X_EXIT = 0.10            # m, rail exit ahead of the pivot ground point
+H_EXIT = 0.48            # m, height at the rail exit
+X_EXIT = 0.0             # m, rail exit ahead of the ground point the range is measured from
 RAIL_H = H_EXIT          # older name: the height the model flight starts from
-STROKE_S = 2 * STROKE_M / 6.9   # s, stroke time at the table speed (about 0.07 s)
-DRAG_K = 0.015
-DRAG_C = 0.4
+STROKE_S = 2 * STROKE_M / 8.16   # s, stroke time at the table speed (about 0.05 s)
+DRAG_K = 0.0093
+DRAG_C = 0.963
+LINE_DOWN = 0.36
 IMPACT_G = 3.5           # g: firmware landing impact threshold (was 6 g)
 SAT_NEAR = 75.0          # m/s^2: the BNO085 accelerometer saturates near 78 m/s^2 (firmware/dart/API.md)
 PHASES = ("ON_RAIL", "LAUNCH", "FLIGHT", "IMPACT", "LANDED")
@@ -348,7 +350,7 @@ def detect_horizon(img: np.ndarray, hfov_deg: float = 100.0, lens: str = "pinhol
 # ------------------------------------------------------------------ ballistics
 
 def ballistic(v0: float, pitch_deg: float, h0: float = RAIL_H, dt: float = 0.005,
-              drag_k: float = DRAG_K, drag_c: float = DRAG_C):
+              drag_k: float = DRAG_K, drag_c: float = DRAG_C, line_down: float = LINE_DOWN):
     """Flight from the rail end with simple drag until z = 0. Returns (t, x, z) arrays."""
     p = math.radians(pitch_deg)
     vx, vz = v0 * math.cos(p), v0 * math.sin(p)
@@ -357,7 +359,7 @@ def ballistic(v0: float, pitch_deg: float, h0: float = RAIL_H, dt: float = 0.005
     while t < 10.0:
         sp = math.hypot(vx, vz) or 1e-6
         dec = drag_k * sp * sp + drag_c
-        ax, az = -dec * vx / sp, -G - dec * vz / sp
+        ax, az = -dec * vx / sp, -G - line_down - dec * vz / sp
         xn, zn = x + vx * dt + 0.5 * ax * dt * dt, z + vz * dt + 0.5 * az * dt * dt
         vx, vz = vx + ax * dt, vz + az * dt
         if zn <= 0 and t > 0:
@@ -838,13 +840,13 @@ def _bgr_frame(f):
 def analyze_flight(frames: Sequence, flightlog: Optional[dict] = None, clock_offset_s: Optional[float] = None,
                    hfov_deg: float = 100.0, v0_default: Optional[float] = None, h0: float = RAIL_H,
                    lens: str = "pinhole",
-                   ballistics=None, drag_n: float = 0.25, aim_pitch_deg: Optional[float] = None,
+                   ballistics=None, aim_pitch_deg: Optional[float] = None,
                    calibrate_range: bool = True, video_latency_s: float = 0.0) -> FlightResult:
     """Analyse a dart flight video (list of Frame) with an optional C2 flightlog. Never raises on bad input.
 
-    ballistics: a grappstar.ballistics.Ballistics (C3 table) used as the prior for the muzzle speed and to
+    ballistics: a grappstar.ballistics.Ballistics (the launcher table) used as the prior for the muzzle speed and to
     calibrate the range (the table is the launcher model; the simple drag model here only interpolates around it).
-    drag_n: the clutch drag column (LIGHT 0.25 N at launch, D49, D50). aim_pitch_deg: the commanded rail pitch (a strong
+    aim_pitch_deg: the rail angle (a strong
     prior for the video-only path). calibrate_range=False keeps the simple drag model's range (no scaling to the
     table): for a simulator world that does not follow the table.
     video_latency_s: how much later a frame's time stamp is than the moment it shows (capture chain delay). With a
@@ -1026,7 +1028,7 @@ def analyze_flight(frames: Sequence, flightlog: Optional[dict] = None, clock_off
         bal = _table(ballistics)
         if v0_default is None:      # the fallback speed comes from the C3 table when there is one
             try:
-                v0_default = float(np.median([r["v_muzzle"] for r in bal.rows if r.get("v_muzzle")])) if bal else None
+                v0_default = float(np.median(bal.speeds)) if bal else None
             except Exception:
                 v0_default = None
             v0_default = v0_default or DEFAULT_V0
@@ -1034,7 +1036,7 @@ def analyze_flight(frames: Sequence, flightlog: Optional[dict] = None, clock_off
         def v_tab(p):
             if bal is None or p is None or not (bal.pitch_min - 3 <= p <= bal.pitch_max + 3):
                 return None
-            v = bal.at_pitch(p, drag_n).get("v_muzzle")
+            v = bal.at_pitch(p).get("v_muzzle")
             return float(v) if v and v > 0 else None
 
         def tf(v, p):
@@ -1160,7 +1162,7 @@ def analyze_flight(frames: Sequence, flightlog: Optional[dict] = None, clock_off
         scale = 1.0
         vp = v_tab(pitch)
         if calibrate_range and vp is not None and bal.pitch_min - 1e-6 <= pitch <= bal.pitch_max + 1e-6:
-            r_tab = float(bal.at_pitch(pitch, drag_n)["range_m"])
+            r_tab = float(bal.at_pitch(pitch)["range_m"])
             r_mod = model_range(vp)
             if r_mod > 0.1:
                 scale = float(min(1.4, max(0.6, r_tab / r_mod)))

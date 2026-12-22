@@ -77,15 +77,14 @@ def _save_png(path: str, img) -> Optional[str]:
 def run_post_flight(frames: List[Any], flightlog: Optional[dict], outdir: Optional[str], t_fire: Optional[float] = None,
                     terrain_model=None, do_mosaic: bool = True, log=None,
                     clock_offset_s: Optional[float] = None, aim_pitch_deg: Optional[float] = None,
-                    drag_n: Optional[float] = None, ballistics: Any = "auto",
+                    ballistics: Any = "auto",
                     calibrate_range: bool = True, hfov_deg: float = 100.0,
                     lens: str = "pinhole", dart_lens=None, video_latency_s: float = 0.0) -> Dict[str, Any]:
     """Returns {"flight": dict|None, "terrain": dict, "mosaic": dict|None, "files": {...}, "errors": [...]}.
 
-    aim_pitch_deg: the commanded rail pitch of this shot; drag_n: the launch clutch drag (default LIGHT 0.25 N, D49, D50);
-    ballistics: a Ballistics table, None for none, or "auto" (base/out/ballistics.json, else the placeholder;
-    a placeholder table is not used as a prior). They make the video-only range usable (review R1-C #6).
-    calibrate_range=False: no scaling of the range to the C3 table (simulator worlds with their own physics).
+    aim_pitch_deg: the rail angle of this shot; ballistics: the launcher table (ballistics.Ballistics), None for none,
+    or "auto" (Ballistics.load()). They make the video-only range usable (review R1-C #6).
+    calibrate_range=False: no scaling of the range to the table (simulator worlds with their own physics).
     hfov_deg, lens: the dart camera's horizontal field of view and lens model ("pinhole" as in the simulator, or
     "fisheye" for the Caddx Ant, about 150 deg diagonal: measure its horizontal FOV and set both).
     dart_lens: a vision.lens.DartLens (the measured or default Caddx Ant model). When given, every frame is first
@@ -126,13 +125,10 @@ def run_post_flight(frames: List[Any], flightlog: Optional[dict], outdir: Option
             bal = None
             try:
                 from .ballistics import Ballistics
-                b = Ballistics.load()
-                bal = None if b.placeholder else b
+                bal = Ballistics.load()
             except Exception as e:
                 note(f"no ballistics table for the flight prior: {e}")
-        from .ballistics import LIGHT_DRAG_N
         fres = flight.analyze_flight(frames, flightlog, clock_offset_s=clock_offset_s, ballistics=bal,
-                                     drag_n=LIGHT_DRAG_N if drag_n is None else float(drag_n),
                                      aim_pitch_deg=aim_pitch_deg, calibrate_range=calibrate_range,
                                      hfov_deg=hfov_deg, lens=lens, video_latency_s=video_latency_s)
         out["flight"] = fres.to_dict()

@@ -1,5 +1,5 @@
-"""Cross-check for the D51 base (base-2.0.0): the mock follows the real firmware logic (refusal probes against basesim),
-the take-up by wound length, the seated latch, and the mission helpers that read the D51 contacts and limits."""
+"""Cross-check for the base (base-3.0.0): the mock follows the real firmware logic (refusal probes against basesim), the
+seated latch, and the mission helpers that read the contacts and limits."""
 import os
 import threading
 import time
@@ -11,7 +11,7 @@ from grappstar.comms.dart import Dart
 from grappstar.comms.mock_base import (COCK_STOP_DEG, FACTORY, FW, LIMIT_MAX_N, LIMIT_N, PARAMS_VERSION, RELEASE_DEG,
                                        connected_pair)
 from grappstar.jlog import JLog
-from grappstar.mission import Mission, MissionConfig, approach_max_s, dart_seated, params_default_k
+from grappstar.mission import Mission, MissionConfig, dart_seated
 
 SCALE = 20.0
 
@@ -41,21 +41,22 @@ def pair():
     mb.stop()
 
 
-# ------------------------------------------------------------------ the mock follows base-2.0.0
+# ------------------------------------------------------------------ the mock follows base-3.0.0
 def test_mock_version_params_and_d51_settings(pair):
     mb, c = pair
-    assert FW == "base-2.0.0" and c.get("fw")["val"] == FW
+    assert FW == "base-3.0.0" and c.get("fw")["val"] == FW
     assert c.get("params")["val"] == PARAMS_VERSION and "D51" in PARAMS_VERSION
-    # the spec numbers come from params_gen.h (the firmware build), the Jetson's k default from params.py: they agree
-    assert c.get("k_n_per_a")["val"] == pytest.approx(params_default_k()) == FACTORY["k_n_per_a"]   # D51.tension.k_n_per_a
+    # the mock's spec numbers come from params_gen.h (the firmware build), which the generator writes from params.py
+    from grappstar.campose import load_params
+    assert c.get("k_n_per_a")["val"] == FACTORY["k_n_per_a"] == pytest.approx(load_params().D51["tension"]["k_n_per_a"], abs=0.01)
     assert c.get("tension_offset_n")["val"] == FACTORY["tension_offset_n"]
     assert LIMIT_MAX_N == TOW_LIMIT_MAX_N == 50     # the tow cap at the dart (D51.md section 8; the client checks it too)
     assert c.get("limit_n")["val"] == LIMIT_N and err_of(c.set, "limit_n", TOW_LIMIT_MAX_N + 1) == "OUT_OF_RANGE"
     assert c.get("cock_stop_deg")["val"] == COCK_STOP_DEG
-    assert err_of(c.set, "cock_stop_deg", RELEASE_DEG - 10) == "OUT_OF_RANGE"   # at least 30 deg short of the release
-    assert c.get("takeup_n")["val"] == 3 and c.get("takeup_m")["val"] == 0.26
+    assert err_of(c.set, "cock_stop_deg", RELEASE_DEG - 10) == "OUT_OF_RANGE" 
+    assert c.get("takeup_n")["val"] == FACTORY["takeup_n"]
     assert c.get("require_seated")["val"] is True and c.get("require_taut")["val"] is False
-    for gone in ("gap_close_deg", "aim_home_deg", "drum_deg", "wraps"):
+    for gone in ("gap_close_deg", "aim_home_deg", "drum_deg", "wraps", "takeup_m"):
         assert err_of(c.get, gone) == "BAD_KEY"
 
 
@@ -66,8 +67,8 @@ def test_mock_seated_contact_at_home_and_the_cock_latch(pair):
     assert t["sw"].get("S") == 1 and dart_seated(t) is True
     m = c.event_mark()
     c.cock()
-    assert c.wait_event("COCKED", W(15), since=m)["seated"] is True
-    c.wait_event("READY", W(20), since=m)
+    assert c.wait_event("COCKED", W(90), since=m)["seated"] is True
+    c.wait_event("READY", W(5), since=m)
     t = c.wait_tel(lambda t: t["state"] == "READY", 2)
     assert "S" not in t["sw"] and "H" not in t["sw"] and dart_seated(t) is None
     assert c.status()["seated"] is True and c.arm()            # the dart seated at the cock still counts
@@ -109,7 +110,10 @@ def test_mock_refusals_match_basesim():
         res["REST retrieve max_s 2"] = ans(c, "retrieve", max_s=2)
         res["REST reel until x"] = ans(c, "reel", until="x")
         res["REST jog dir 0"] = ans(c, "jog", dir=0)
-        res["set takeup_m 2"] = ans(c, "set", key="takeup_m", val=2)
+        res["set takeup_n 200"] = ans(c, "set", key="takeup_n", val=200)
+        res["creep slack 2"] = ans(c, "creep", slack_m=2)
+        res["creep alone"] = ans(c, "creep")
+        res["creep seated"] = ans(c, "creep", slack_m=0.1)
         res["set limit_n 51"] = ans(c, "set", key="limit_n", val=51)
         res["get drum_deg"] = ans(c, "get", key="drum_deg")
         res["cal seated at rest"] = ans(c, "cal", what="seated")
@@ -121,10 +125,10 @@ def test_mock_refusals_match_basesim():
         res["no dart cock"] = ans(c, "cock")
         dart("load")
         time.sleep(0.4)
-        e = go(c, "cock", "READY", 40)
-        res["READY by"] = e.get("by")
+        res["READY ok"] = go(c, "cock", "READY", 100).get("ok")
         time.sleep(0.4)
         res["COCKED retrieve"] = ans(c, "retrieve")
+        res["COCKED creep"] = ans(c, "creep", slack_m=0.1)
         res["COCKED jog +1"] = ans(c, "jog", dir=1, ms=200)
         res["COCKED cal rest"] = ans(c, "cal", what="rest")
         res["COCKED set k busy?"] = ans(c, "set", key="k_n_per_a", val=c.cmd("get", key="k_n_per_a", check=False).get("val"))
@@ -135,10 +139,10 @@ def test_mock_refusals_match_basesim():
         tok = c.cmd("arm")["token"]
         res["bad token"] = ans(c, "fire", token=tok + 1 if tok < 999999 else tok - 1)
         res["after bad token"] = ans(c, "fire", token=tok)
-        for k in ("fw", "params", "require_taut", "takeup_m", "takeup_n", "k_n_per_a", "limit_n", "cock_stop_deg"):
+        for k in ("fw", "params", "require_taut", "takeup_n", "k_n_per_a", "limit_n", "cock_stop_deg"):
             res["get " + k] = c.cmd("get", key=k, check=False).get("val")
-        caps = []                                     # the close-tow cap at a few line_m (D51g), compared with a tolerance
-        for line in (0.6, 1.2, 1.9, 2.4, 3.5):
+        caps = []                                     # the close-tow cap at a few line_m, compared with a tolerance
+        for line in (0.4, 0.8, 1.0, 1.3, 3.5):
             c.cmd("stop", check=False)
             c.cmd("set", key="line_m", val=line, check=False)
             caps.append(c.cmd("get", key="tow_cap_n", check=False).get("val"))
@@ -182,22 +186,22 @@ class FakeDart:
 
 
 def test_recover_fires_a_drawn_launcher_into_a_clear_area(tmp_path):
-    """D51 has no de-cock: Recover dart with the launcher drawn offers only a shot into a clear area (tether on),
+    """Recover dart with the launcher part drawn (STOP during the cock) offers only a shot into a clear area (tether on),
     then retrieves the dart into the carriage."""
     mb, c = connected_pair(time_scale=SCALE)
     try:
         c.wait_tel(lambda t: True, 2)
         m0 = c.event_mark()
         c.cock()
-        c.wait_tel(lambda t: t["state"] == "TAKE_UP", W(15))
-        c.stop()                                                   # left drawn, not taken up
+        c.wait_tel(lambda t: t["state"] == "COCK" and (t.get("cock_deg") or 0) > 150, W(60))
+        c.stop()                                                   # left part drawn
         c.wait_event("ABORTED", W(2), since=m0, fail_on_abort=False)
 
         def landed():
             with mb.lock:
                 mb.world.dart = "free"
         mb.world.on_fire = lambda: threading.Timer(0.2, landed).start()
-        cfg = MissionConfig(host_timeout_s=0, reset_timeout_s=5, cock_timeout_s=30)
+        cfg = MissionConfig(reset_timeout_s=5)
         m = Mission(c, FakeDart(), {}, None, JLog(str(tmp_path / "m.jsonl")), cfg=cfg, analyse=lambda *a, **k: {})
         m.start(recover=True)
         seen = []
@@ -217,14 +221,6 @@ def test_recover_fires_a_drawn_launcher_into_a_clear_area(tmp_path):
     finally:
         c.close()
         mb.stop()
-
-
-def test_approach_default():
-    """The retrieve time limit as base-2.0.0 cmdReel computes it."""
-    assert approach_max_s(None, 0.3) == 600.0
-    assert approach_max_s(0.0, 0.3) == 20.0 and approach_max_s(0.5, 0.3) > 20.0
-    v = max(0.02, 0.13 * 0.3 - 0.01)
-    assert approach_max_s(4.0, 0.3) == pytest.approx(10 + 1.5 * 2.5 / 0.12 + 1.5 * 1.5 / v, abs=0.06)
 
 
 def test_dart_seated_reads_only_at_home():
@@ -273,7 +269,8 @@ def test_page_has_no_d50_controls():
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "grappstar", "ui", "static",
                      "index.html")
     html = open(p, encoding="utf-8").read()
-    assert "under the rail pivot" in html and "D29" in html
+    assert "under the front of the rail" in html
+    assert "D51" not in html and "D29" not in html              # no document numbers on the page
     for gone in ("aim", "wrap", "unwrap", "tidy", "decock", "mode"):
         assert f'data-action="{gone}"' not in html
     assert 'data-action="cock"' in html and 'data-action="retrieve"' in html

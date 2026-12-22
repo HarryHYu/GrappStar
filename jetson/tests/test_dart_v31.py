@@ -170,7 +170,7 @@ def test_landing_zone_hands_lens_and_delay_to_the_analysis(tmp_path):
         r.md.land()
         r.m.ask = lambda text, choices, **kw: choices[0]
         assert r.m.landing_zone() == "anchor"
-        assert got["dart_lens"] is lens and got["video_latency_s"] == 0.07 and got["aim_pitch_deg"] == 30.0
+        assert got["dart_lens"] is lens and got["video_latency_s"] == 0.07 and got["aim_pitch_deg"] == cfg.rail_deg
     finally:
         r.close()
 

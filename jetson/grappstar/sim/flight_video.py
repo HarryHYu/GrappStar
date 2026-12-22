@@ -10,7 +10,7 @@ What it simulates
   around the landing point, plus a 1.2 m high resolution (2 mm/px) detail patch so the close-up after landing
   shows the landing texture (from sim.terrain_textures when it is available, else a built-in generator).
 - The rover rail at world (0, 0, h0) aiming downrange (+X) at 25 to 45 deg pitch, a spring stroke of 60 ms to
-  about 10 m/s, a ballistic flight with simple drag (quadratic air drag plus a constant tether drag), a nose
+  about 9 m/s, a ballistic flight with simple drag (quadratic air drag plus a constant tether drag), a nose
   first impact with shake, then the dart resting nose down in the ground.
 - A pinhole camera on the dart axis (HFOV `hfov_deg`, default 100 deg; the real Caddx Ant is about 150 deg
   diagonal with fisheye distortion, a moderate pinhole is used here for simplicity). The ground is rendered with
@@ -64,18 +64,10 @@ except Exception:  # pragma: no cover - the video package always ships frame.py
         quality: Optional[float] = None
         bad: bool = False
 
-G = 9.81
-# Real launcher (D50, base/out/ballistics.json, LIGHT 0.25 N column). The flight model below (exit height,
-# exit point ahead of the pivot, quadratic air drag plus a constant line drag) was fitted to the base physics table:
-# range within 0.8 percent and flight time within 1.3 percent at every pitch 6..47 deg (tests/test_realistic_flight.py
-# checks it against the table). The same constants are the analysis model in vision/flight.py.
-STROKE_M = 0.241         # spring stroke (params LAUNCH.stroke 240.9 mm)
-H_EXIT = 0.42            # camera height where the dart leaves the rail (m)
-X_EXIT = 0.10            # rail exit ahead of the ground point under the pivot (m), the C3 range reference
-DRAG_K = 0.015           # quadratic air drag, a = DRAG_K * v^2 (1/m)
-DRAG_C = 0.4             # tether payout drag, constant deceleration (m/s^2): about 0.11 N on 0.279 kg after gain
+from grappstar.vision.flight import DRAG_C, DRAG_K, G, H_EXIT, LINE_DOWN, STROKE_M, X_EXIT
+
+# the launcher model (exit height, stroke, drag) is the one the analysis uses, fitted to the base physics
 V_SPREAD = 0.03          # shot to shot muzzle speed spread (sd, fraction), an assumption until real shots are timed
-STROKE_S = 2 * STROKE_M / 6.9    # stroke duration at the table speed (about 0.07 s); per shot it is 2 * STROKE_M / v0
 RAIL_H = H_EXIT - STROKE_M * math.sin(math.radians(34.0))   # camera height at the stroke start at 34 deg (legacy name)
 IMPACT_PULSE_S = 0.05    # nose deceleration half sine
 SETTLE_S = 0.25          # impact to still
@@ -391,6 +383,7 @@ def _simulate(rng, pitch, yaw, v0, roll0, t_launch, dt=0.001, drag_k=DRAG_K, dra
         else:
             sp = np.linalg.norm(v)
             drag = -(drag_k * sp * sp + drag_c) * v / max(sp, 1e-6)
+            drag[2] -= LINE_DOWN
             a = np.array([0, 0, -G]) + drag
             f = drag
         ts.append(t)
@@ -682,15 +675,9 @@ def _normalize_class(cls: str) -> str:
 
 
 def table_speed(pitch: float) -> float:
-    """Muzzle speed of the real launcher at this pitch (base/out/ballistics.json), 6.9 m/s without a table."""
-    try:
-        from grappstar.ballistics import Ballistics
-        b = Ballistics.load()
-        if not b.placeholder:
-            return float(b.at_pitch(pitch).get("v_muzzle") or 6.9)
-    except Exception:
-        pass
-    return 6.9
+    """Muzzle speed of the real launcher at this rail angle (ballistics.py)."""
+    from grappstar.ballistics import Ballistics
+    return float(Ballistics.load().at_pitch(pitch)["v_muzzle"])
 
 
 PROFILES = ("pinhole", "caddx")
@@ -706,8 +693,8 @@ def render_flight(seed: int = 0, fps: Optional[float] = None, landing_class: str
                   drag_k: float = DRAG_K, drag_c: float = DRAG_C):
     """Render a full synthetic dart flight. See the module docstring for conventions and truth keys.
 
-    Launch (both profiles): the real launcher by default: pitch 8..47 deg, muzzle speed from the C3 table at that
-    pitch with a 3 percent spread, exit 0.42 m above the ground, drag fitted to the table.
+    Launch (both profiles): the real launcher by default: pitch 8..47 deg, muzzle speed from the launcher table at that
+    pitch with a 3 percent spread, exit 0.48 m above the ground, drag fitted to the table.
 
     profile "pinhole": the older clean camera (pinhole hfov_deg, square pixels, Gaussian noise, no interlace).
     profile "caddx": the real chain: equidistant fisheye of lens_hfov_deg (default vision.lens.DEFAULT_HFOV_DEG)

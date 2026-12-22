@@ -1,5 +1,5 @@
-"""BaseClient against MockBase. The mock follows the real D51 firmware (base_logic.h, fw base-2.0.0, base/spec/D51.md):
-one wiper, FORWARD cocks and fires, BACKWARD winds the spincast reel; fixed rail, no drum, no aim.
+"""BaseClient against MockBase. The mock follows the real firmware (base_logic.h, fw base-3.0.0, base/spec/D51.md v3):
+one wiper motor, FORWARD cocks and fires in small steps, BACKWARD winds line on the winch drum.
 
 The last test runs the same scripted shot (cock, fire, tow, release, retrieve) against basesim (the real firmware logic,
 jetson/tools/basesim) and against the mock and compares the event names and the final telemetry; it is skipped when
@@ -7,20 +7,22 @@ basesim cannot be built.
 """
 import json
 import os
+import re
 import threading
 import time
 
 import pytest
 
 from grappstar.comms.base import BaseClient, BaseDisconnected, BaseError, BaseTimeout, pipe_pair, tel_seated, \
-    tel_carriage_home, TOW_LIMIT_MAX_N, tow_cap_n
-from grappstar.comms.mock_base import MockBase, connected_pair, serve_pty, World, SW_KEYS, FW, COCK_STOP_DEG, \
-    RELEASE_DEG, FACTORY, TOW_CAP_M40, TOW_CAP_M50, RAIL_DEG
+    tel_carriage_home, TOW_LIMIT_MAX_N, STATES, PHASES, FAULTS, ERRORS, EVENTS
+from grappstar.comms import mock_base
+from grappstar.comms.mock_base import MockBase, connected_pair, serve_pty, SW_KEYS, FW, COCK_STOP_DEG, \
+    RELEASE_DEG, FACTORY, tow_cap_n
 
 SCALE = 20.0
 TEL_KEYS = ("state", "phase", "cock_deg", "wiper_deg", "rpm", "amps", "line_m", "tension_n", "sw", "fault", "vbat")
-STATUS_KEYS = ["phase", "ready", "cock_known", "taut", "near_release", "seated", "edges", "peak_a", "tension_cal",
-               "fw", "ev_drops"]
+STATUS_KEYS = ["phase", "ready", "cock_known", "taut", "seated", "edges", "peak_a", "tension_cal",
+               "springs", "fw", "ev_drops"]
 
 
 def W(sim_s, scale=SCALE):
@@ -62,18 +64,18 @@ def names_since(c, mark):
 def cock_ready(c):
     m = c.event_mark()
     c.cock()
-    e = c.wait_event("READY", W(30), since=m)
+    e = c.wait_event("READY", W(80), since=m)
     c.wait_tel(lambda t: t["state"] == "READY", W(2))
     return e
 
 
 def shoot(mb, c):
-    """cock, arm, fire; the dart lands free at the default 4.2 m."""
+    """cock, arm, fire; the dart lands free at the default range."""
     cock_ready(c)
     tok = c.arm()
     m = c.event_mark()
     c.fire(tok)
-    c.wait_event("RESET", W(10), since=m)
+    c.wait_event("RESET", W(20), since=m)
     c.wait_tel(lambda t: t["state"] == "IDLE" and t["phase"] == "REST", W(2))
     with mb.lock:
         mb.world.dart = "free"
@@ -83,7 +85,7 @@ def shoot(mb, c):
 def test_ping_status_and_telemetry(pair):
     mb, c = pair
     r = c.ping()
-    assert r["ok"] and r["fw"] == FW == "base-2.0.0" and isinstance(r["t"], int)
+    assert r["ok"] and r["fw"] == FW == "base-3.0.0" and isinstance(r["t"], int)
     assert any(e["evt"] == "HELLO" and e["fw"] == FW for e in c.events())
     boot = next(e for e in c.events() if e["evt"] == "BOOT")
     assert boot["fw"] == FW and boot["phase"] == "REST" and boot["home"] is True and boot["seated"] is True
@@ -148,24 +150,44 @@ def test_id_null_reply_goes_to_the_waiting_command(pair):
 
 
 # ---------------------------------------------------------------- the shot (D51.md section 6)
-def test_d51_shot_cock_fire_tow_release_retrieve(pair):
+def test_names_match_the_mock_and_the_firmware():
+    """The client's lists of states, phases, faults, errors and events are the ones the firmware source uses."""
+    assert (STATES, PHASES, FAULTS) == (mock_base.STATES, mock_base.PHASES, mock_base.FAULTS)
+    path = os.path.join(os.path.dirname(__file__), "..", "..", "firmware", "base", "grappstar_base", "base_logic.h")
+    src = open(path, encoding="utf-8").read()
+    row = lambda name: tuple(re.findall(r'"([A-Z_]+)"', re.search(name + r"\[\] = \{(.*?)\};", src, re.S).group(1)))
+    assert set(row("STATE_NAME")) | {"READY"} == set(STATES)
+    assert row("PHASE_NAME") == PHASES and row("FAULT_NAME") == FAULTS
+    assert f'"{FW}"' in src
+    # every reply error in the source is known to the client, and the other way round
+    errs = set(re.findall(r'(?:return|\?|:|err =) ?"([A-Z][A-Z_]{3,})"', src)) | set(re.findall(r'\\"err\\":\\"([A-Z_]+)', src))
+    errs |= set(re.findall(r'r\.str\("err", "([A-Z_]+)"\)', src))
+    assert errs - set(row("STATE_NAME")) - {"READY"} == set(ERRORS)
+    evts = set(re.findall(r'evBegin\(o, "([A-Z]+)"\)', src)) | set(re.findall(r'evSimple\("([A-Z]+)"\)', src))
+    assert evts | {"HELLO", "OVERFLOW"} == set(EVENTS)
+
+
+def test_shot_cock_fire_tow_release_retrieve(pair):
     mb, c = pair
+    steps = []
+    c.add_tel_callback(lambda t: steps.append(t.get("step")) if t["state"] == "COCK" else None)
     m = c.event_mark()
     c.cock()
-    e = c.wait_event("COCKED", W(15), since=m)
-    assert e["ok"] is True and e["cock_deg"] == pytest.approx(COCK_STOP_DEG, abs=2) and e["seated"] is True
-    assert c.wait_tel(lambda t: t["state"] == "TAKE_UP", W(2))["phase"] == "COCKED"
-    r = c.wait_event("READY", W(20), since=m)
-    assert r["ok"] is True and r["by"] in ("length", "tension") and 0 < r["wound_m"] <= 0.27
+    r = c.wait_event("READY", W(80), since=m)
+    e = c.events(m)[0]
+    assert e["evt"] == "COCKED" and e["ok"] is True and e["seated"] is True
+    assert e["cock_deg"] == pytest.approx(COCK_STOP_DEG, abs=3)
+    assert r["ok"] is True and r["taut"] is True and 20 <= r["steps"] <= 28
+    assert steps == sorted(steps) and steps[-1] >= 20            # telemetry counts the steps
     t = c.wait_tel(lambda t: t["state"] == "READY", W(2))
-    assert t["phase"] == "COCKED" and not tel_carriage_home(t) and c.status()["ready"] is True
+    assert "step" not in t and t["phase"] == "COCKED" and not tel_carriage_home(t) and c.status()["ready"] is True
     tok = c.arm()
     assert 100000 <= tok <= 999999
     m = c.event_mark()
     c.fire(tok)
-    f = c.wait_event("FIRED", W(5), since=m)
-    assert f["cock_deg"] == pytest.approx(RELEASE_DEG, abs=3)
-    c.wait_event("RESET", W(10), since=m)
+    f = c.wait_event("FIRED", W(15), since=m)
+    assert f["cock_deg"] == pytest.approx(RELEASE_DEG, abs=3) and f["steps"] >= 2
+    c.wait_event("RESET", W(20), since=m)
     t = c.wait_tel(lambda t: t["state"] == "IDLE" and t["phase"] == "REST", W(2))
     assert t["line_m"] is None and tel_carriage_home(t) and not tel_seated(t)
     # landed and anchored 0.3 m of slack out: tow holds at its limit
@@ -181,23 +203,21 @@ def test_d51_shot_cock_fire_tow_release_retrieve(pair):
     # the dart lets go: retrieve brings it home tail first into the carriage
     with mb.lock:
         mb.world.dart = "free"
-    e = run(c, "retrieve", "SEATED", 120, max_s=120)
+    e = run(c, "retrieve", "SEATED", 250, max_s=250)
     t = c.wait_tel(lambda t: tel_seated(t), W(2))
     assert t["line_m"] == 0 and t["phase"] == "REST"
     assert names_since(c, 0).count("FIRED") == 1
 
 
-def test_take_up_by_length_and_require_taut(pair):
-    """D51.md state 3: the take-up stops by wound length (0.26 m); 3 N only stops it early. require_taut is a bench
-    option (off by default)."""
+def test_cock_without_a_line_and_require_taut(pair):
+    """Nothing on the line (bench, require_seated off): the take-ups end by length, and require_taut then refuses."""
     mb, c = pair
-    assert c.get("require_taut")["val"] is False and c.get("takeup_m")["val"] == 0.26
+    assert c.get("require_taut")["val"] is False
     with mb.lock:
-        mb.world.dart = "free"                          # nothing on the line: the tension never rises
+        mb.world.dart = "free"                          # nothing in the carriage: the tension never rises
     assert err_of(c.cock) == "NOT_SEATED"
     c.set("require_seated", False)
-    r = cock_ready(c)
-    assert r["by"] == "length" and r["taut"] is False and r["wound_m"] >= 0.26
+    assert cock_ready(c)["taut"] is False
     assert isinstance(c.arm(), int)                     # READY is enough by default
     c.stop()
     c.set("require_taut", True)
@@ -205,23 +225,96 @@ def test_take_up_by_length_and_require_taut(pair):
     c.set("require_taut", False)
 
 
-def test_stopped_take_up_is_not_ready_and_cock_finishes_it(pair):
+def test_stopped_cock_is_not_ready_and_cock_finishes_it(pair):
     mb, c = pair
     m = c.event_mark()
     c.cock()
-    c.wait_tel(lambda t: t["state"] == "TAKE_UP", W(15))
+    c.wait_tel(lambda t: t["phase"] == "COCKING" and t.get("step", 0) >= 4, W(30))
     c.stop()
-    assert c.wait_event("ABORTED", W(2), since=m, fail_on_abort=False)["what"] == "TAKE_UP"
-    assert c.status()["phase"] == "COCKED" and c.status()["ready"] is False
-    assert err_of(c.arm) == "NOT_READY"
-    assert err_of(c.jog, 1) == "WOULD_FIRE"
+    assert c.wait_event("ABORTED", W(2), since=m, fail_on_abort=False)["what"] == "COCK"
+    s = c.status()
+    assert s["phase"] == "COCKING" and s["ready"] is False
+    assert err_of(c.arm) == "NOT_COCKED"
+    assert err_of(c.jog, 1) == "WOULD_FIRE" and err_of(c.reel) == "NOT_AT_REST" and err_of(c.retrieve) == "NOT_AT_REST"
+    before = c.wait_tel(lambda t: t["state"] == "IDLE", W(2))["cock_deg"]
     m = c.event_mark()
-    c.cock()                                            # only the take-up runs (no forward drive when drawn)
-    c.wait_event("READY", W(20), since=m)
-    assert names_since(c, m) == ["COCKED", "READY"]
+    c.cock()                                            # carries on where it stopped
+    e = c.wait_event("READY", W(80), since=m)
+    assert e["steps"] < 24 and before > 40 and names_since(c, m) == ["COCKED", "READY"]
     m = c.event_mark()
     c.cock()                                            # already READY: COCKED and READY at once
     assert names_since(c, m) == ["COCKED", "READY"]
+
+
+# ---------------------------------------------------------------- the gentle wind-in while the dart drills
+def keep(c, sim_s, every=0.5):
+    """Send the keep-alive every few tenths of a simulated second. Stops early when the base says it has ended."""
+    t_end = time.time() + sim_s / SCALE
+    while time.time() < t_end:
+        r = c.cmd("creep", check=False)
+        if not r["ok"]:
+            return r["err"]
+        time.sleep(every / SCALE)
+    return None
+
+
+def test_creep_ends_by_length(pair):
+    mb, c = pair
+    assert err_of(c.creep, 0.5) == "DART_SEATED"         # nothing to pull: the dart is in the carriage
+    shoot(mb, c)
+    with mb.lock:
+        mb.world.loose_m = 0.3
+    assert err_of(c.creep) == "NOT_RUNNING"             # a keep-alive never starts it
+    assert err_of(c.creep, 2.5) == "BAD_ARG" and err_of(c.creep, 0.5, 13) == "BAD_ARG"
+    c.set("line_m", 7.0)
+    m = c.event_mark()
+    c.creep(0.3)
+    assert err_of(c.creep, 0.3) == "BUSY" and err_of(c.tow) == "BUSY"
+    assert c.wait_tel(lambda t: t["state"] == "CREEP", W(2))["phase"] == "REST"
+    assert keep(c, 60) == "NOT_RUNNING"
+    e = c.wait_event("CREEP", W(2), since=m)
+    assert e["why"] == "length" and 0.4 < e["wound_m"] < 0.5   # the loose 0.3 m and 0.15 m more, never beyond
+    assert c.wait_tel(lambda t: t["state"] == "IDLE", W(2))["line_m"] == pytest.approx(7.0 - e["wound_m"], abs=0.02)
+
+
+def test_creep_ends_when_the_line_holds(pair):
+    mb, c = pair
+    shoot(mb, c)
+    with mb.lock:
+        mb.world.dart, mb.world.slack_m = "anchored", 0.1
+    m = c.event_mark()
+    c.creep(0.4, max_n=5)
+    assert keep(c, 60) == "NOT_RUNNING"
+    e = c.wait_event("CREEP", W(2), since=m)
+    assert e["why"] == "tension" and 0.1 < e["wound_m"] < 0.16 and e["tension_n"] >= 5
+
+
+def test_creep_stops_without_the_host_and_by_stop(pair):
+    mb, c = pair
+    shoot(mb, c)
+    mb.creep_hold_s = 1.5                               # base time (the mock counts host silence in real time)
+    m = c.event_mark()
+    c.creep(0.5)
+    e = c.wait_event("CREEP", W(4), since=m)            # nobody keeps it alive: over after 1.5 s
+    assert e["why"] == "host silent" and e["wound_m"] < 0.12
+    c.creep(0.5)
+    m = c.event_mark()
+    c.stop()
+    assert c.wait_event("ABORTED", W(2), since=m, fail_on_abort=False)["what"] == "CREEP"
+    assert err_of(c.creep) == "NOT_RUNNING"
+
+
+def test_creep_never_runs_while_drawn_or_holding(pair):
+    mb, c = pair
+    cock_ready(c)
+    assert err_of(c.creep, 0.3) == "NOT_AT_REST"
+    c.fire(c.arm())
+    assert err_of(c.creep, 0.3) == "BUSY"
+    c.wait_event("RESET", W(20))
+    with mb.lock:
+        mb.world.dart, mb.world.slack_m = "anchored", 0.1
+    run(c, "tow", "LIMIT", 60, max_n=20)
+    assert err_of(c.creep, 0.3) == "HOLDING"
 
 
 def test_arm_and_fire_refusals_and_token(pair):
@@ -238,7 +331,7 @@ def test_arm_and_fire_refusals_and_token(pair):
     tok = c.arm()
     assert err_of(c.fire, "x") == "BAD_ARG"
     assert c.fire(str(tok))["ok"]                       # a numeric string token works
-    c.wait_event("RESET", W(10))
+    c.wait_event("RESET", W(20))
 
 
 def test_reel_tow_and_retrieve_refusals(pair):
@@ -250,10 +343,8 @@ def test_reel_tow_and_retrieve_refusals(pair):
     m = c.event_mark()
     assert c.retrieve()["ok"] and names_since(c, m) == ["SEATED"]   # already seated
     cock_ready(c)
-    assert err_of(c.retrieve) == "NOT_AT_REST"           # the dart seats into the carriage at HOME only
-    with mb.lock:
-        mb.near_release = True
-    assert err_of(c.reel) == "NEAR_RELEASE" and err_of(c.jog, -1) == "NEAR_RELEASE"
+    for cmd in (c.retrieve, c.reel, c.tow):              # drawn: the dart sits in the carriage, nothing to pull
+        assert err_of(cmd) == "NOT_AT_REST"
 
 
 def test_reel_until_stop_limit_does_not_hold_and_tow_holds(pair):
@@ -272,22 +363,22 @@ def test_reel_until_stop_limit_does_not_hold_and_tow_holds(pair):
 
 
 def test_close_tow_is_capped(pair):
-    """D51g (params tension.tow_cap_m): with the dart close, the line's turn over the lip roller would push the carriage
-    off its stop, so a tow or reel in is capped by the line out (40 N only beyond 1.6 m, 50 N beyond 2.4 m)."""
+    """With the dart close, the line's turn over the front of the launcher would push the carriage off its stop, so a
+    tow or reel in is capped by the line out (40 N only from about 2.3 m, 50 N from about 4 m)."""
     mb, c = pair
-    cap = lambda line: tow_cap_n(line, TOW_CAP_M40, TOW_CAP_M50, RAIL_DEG)
-    assert cap(TOW_CAP_M40 + 0.3) == pytest.approx(40, abs=0.5) and cap(TOW_CAP_M50 + 0.3) == pytest.approx(50, abs=0.5)
-    assert cap(None) < cap(0.8) < cap(1.5) < 40 and cap(6.0) == 50
+    cap = tow_cap_n
+    assert cap(2.3) == pytest.approx(40, abs=1) and cap(4.0) == pytest.approx(50, abs=0.5)
+    assert cap(None) < cap(0.5) < cap(0.9) < 40 and cap(6.0) == 50
     shoot(mb, c)
     with mb.lock:
         mb.world.dart, mb.world.slack_m = "anchored", 0.1
-    c.set("line_m", 1.0)
-    assert c.get("tow_cap_n")["val"] == pytest.approx(cap(1.0), abs=0.11)
+    c.set("line_m", 0.9)
+    assert c.get("tow_cap_n")["val"] == pytest.approx(cap(0.9), abs=0.11)
     e = run(c, "tow", "LIMIT", 60, max_n=45)
     # the cap follows line_m down while the slack comes in
-    assert e["capped"] is True and cap(0.8) <= e["max_n"] <= cap(1.0) + 0.1 and e["holding"] is True
+    assert e["capped"] is True and cap(0.6) <= e["max_n"] <= cap(0.9) + 0.1 and e["holding"] is True
     c.stop()
-    c.set("line_m", 4.0)
+    c.set("line_m", 6.0)
     e = run(c, "tow", "LIMIT", 60, max_n=45)
     assert "capped" not in e and e["max_n"] == 45
 
@@ -321,7 +412,6 @@ def test_stop_during_retrieve_raises_aborted_in_wait(pair):
 
 def test_jog(pair):
     mb, c = pair
-    m = c.event_mark()
     assert c.jog(1, ms=200)["ok"]                       # forward at rest: toward the first tooth
     time.sleep(W(0.4) - 0.9)
     rest(c)
@@ -331,9 +421,19 @@ def test_jog(pair):
     with pytest.raises(ValueError):
         c.jog(0)
     assert err_of(c.cmd, "jog", dir=0) == "BAD_ARG"
+    # forward ends by itself where the carriage leaves its stop: a jog never draws the spring
+    m = c.event_mark()
+    while c.cmd("jog", dir=1, ms=1500, check=False)["ok"]:
+        time.sleep(0.02)
+    e = c.wait_event("ABORTED", W(3), since=m, fail_on_abort=False, pred=lambda e: e["what"] == "JOG")
+    assert "use cock" in e["why"]
+    t = c.wait_tel(lambda t: t["state"] == "IDLE", W(2))
+    assert t["phase"] == "COCKING" and t["cock_deg"] < 15
+    assert err_of(c.jog, 1) == "WOULD_FIRE"
     cock_ready(c)
     assert err_of(c.jog, 1) == "WOULD_FIRE"             # never forward from COCKED
     # backward against the seated dart: stops at the jog tension (10 N)
+    m = c.event_mark()
     c.jog(-1, ms=1500)
     e = c.wait_event("ABORTED", W(3), since=m, fail_on_abort=False, pred=lambda e: e["what"] == "JOG")
     assert e["why"] == "tension limit"
@@ -345,7 +445,7 @@ def test_faults_clear_and_estop(pair):
     m = c.event_mark()
     c.cock()
     with pytest.raises(BaseError) as ei:
-        c.wait_event("READY", W(20), since=m)
+        c.wait_event("READY", W(80), since=m)
     assert ei.value.err == "STALL"
     t = c.wait_tel(lambda t: t["state"] == "FAULT", W(2), fail_on_fault=False)
     assert t["fault"] == "STALL" and "STALL" in names_since(c, m)
@@ -372,8 +472,22 @@ def test_fault_while_firing_keeps_the_launcher_cocked(pair):
         c.wait_event("FIRED", W(5), since=m)
     c.clear()
     s = c.status()
-    assert s["phase"] == "COCKED" and s["near_release"] is True
-    assert err_of(c.reel) == "NEAR_RELEASE"            # no backward run this close to the release (pickup pin)
+    assert s["phase"] == "COCKED" and s["cock_known"] is False   # the angle count is lost: drawn, take up first
+    assert err_of(c.arm) == "NOT_READY" and err_of(c.reel) == "NOT_AT_REST"
+    m = c.event_mark()
+    c.cock()                                            # only the take-up: no forward drive any more
+    c.wait_event("READY", W(20), since=m)
+    assert isinstance(c.arm(), int)
+
+
+def test_current_wire_off_refuses_every_motion(pair):
+    """A stopped motor that seems to draw current: the current wire is loose, no trip would work."""
+    mb, c = pair
+    mb.idle_amps = 9.0
+    for cmd in (c.cock, c.tow, lambda: c.jog(-1), c.arm):
+        assert err_of(cmd) == "CURRENT_SENSOR"
+    mb.idle_amps = 0.0
+    assert c.jog(-1, ms=100)["ok"]
 
 
 def test_settings_and_cal(pair):
@@ -383,15 +497,15 @@ def test_settings_and_cal(pair):
     assert err_of(c.set, "limit_n", 60) == "OUT_OF_RANGE"
     assert err_of(c.set, "drum_deg", 1) == "BAD_KEY"
     assert err_of(c.get, "aim_deg") == "BAD_KEY"
-    assert c.set("takeup_m", 0.3)["ok"] and err_of(c.set, "takeup_m", 2) == "OUT_OF_RANGE"
+    assert err_of(c.set, "takeup_m", 0.3) == "BAD_KEY" and err_of(c.set, "cock_stop_deg", 420) == "OUT_OF_RANGE"
     assert c.get("tension_cal")["val"] is False
     c.set("k_n_per_a", 13.0)
     assert c.get("tension_cal")["val"] is True
-    assert c.cal("factory")["ok"] and c.get("k_n_per_a")["val"] == FACTORY["k_n_per_a"] and c.get("takeup_m")["val"] == 0.26
+    assert c.cal("factory")["ok"] and c.get("k_n_per_a")["val"] == FACTORY["k_n_per_a"]
     c.cock()
     assert err_of(c.set, "k_n_per_a", 12) == "BUSY"     # never under a running motor
     assert err_of(c.cal, "rest") == "BUSY"
-    c.wait_event("READY", W(30))
+    c.wait_event("READY", W(80))
     assert err_of(c.cal, "rest") == "SWITCH_DISAGREE"   # drawn: SW_HOME open
     assert c.cal("seated")["ok"]
 
@@ -426,12 +540,39 @@ def test_host_watchdog_stops_a_retrieve(pair):
     shoot(mb, c)
     with mb.lock:
         mb.line_m = 30.0
-    c.set("host_timeout_s", 2)
+    c.set("host_timeout_s", 2 / SCALE)                  # real time in the mock
     m = c.event_mark()
     c.cmd("retrieve")
     e = c.wait_event("ABORTED", W(4), since=m, fail_on_abort=False, pred=lambda e: e["what"] == "HOST")
     assert e["why"] == "host silent"
     assert [(x["what"], x["why"]) for x in c.events(m)] == [("RETRIEVE", "stop"), ("HOST", "host silent")]
+
+
+def test_client_keepalive_sets_the_watchdog_and_survives_a_restart():
+    """BaseClient(keepalive_s): the base's host watchdog is set by itself at every (re)connect and base restart, and the
+    pings keep it quiet; when the program stalls (or is killed), the motor stops."""
+    a, b = pipe_pair()
+    mb = MockBase(a, time_scale=1.0).start()
+    c = BaseClient(b, reconnect_s=0.05, keepalive_s=1.2).start()
+    try:
+        assert c.wait_connected(2)
+        until = lambda f, s=3.0: any(f() or time.sleep(0.02) for _ in range(int(s / 0.02)))
+        assert until(lambda: mb.settings["host_timeout_s"] == 1.2)
+        with mb.lock:
+            mb.world.dart, mb.line_m = "free", 30.0
+        m = c.event_mark()
+        c.retrieve()
+        time.sleep(2.0)
+        assert c.tel["state"] == "RETRIEVE"            # the pings alone keep it running
+        # the base restarts without a link drop: the setting is back to 0 and is set again
+        mb.settings["host_timeout_s"] = 0.0
+        mb._send({"evt": "HELLO", "fw": FW, "reset": "WATCHDOG"})
+        assert until(lambda: mb.settings["host_timeout_s"] == 1.2)
+        # the program dies (no goodbye): the motor stops
+        c._stop.set()
+        assert until(lambda: mb.state == "IDLE", 4.0)
+    finally:
+        c.close(); mb.stop()
 
 
 def test_timeout_when_no_reply(pair):
@@ -541,16 +682,16 @@ def _shot_script(c, scale, scenario):
         c.cmd(name, **a)
         return c.wait_event(evt, w(sim_s), since=m, fail_on_abort=evt != "ABORTED")
 
-    act("cock", "READY", 40)
+    act("cock", "READY", 130)
     tok = c.cmd("arm")["token"]
-    act("fire", "RESET", 20, token=tok)
+    act("fire", "RESET", 40, token=tok)
     c.wait_tel(lambda t: t["state"] == "IDLE", w(2))
     c.cmd("set", key="line_m", val=4.0)
     scenario("anchor")
     act("tow", "LIMIT", 60, max_n=20)
     act("stop", "ABORTED", 2)
     scenario("free")
-    act("retrieve", "SEATED", 120, max_s=120)
+    act("retrieve", "SEATED", 150, max_s=150)
     c.wait_tel(lambda t: t["state"] == "IDLE", w(2))
     time.sleep(0.3)
     return [e["evt"] for e in c.events(mark)], c.tel
@@ -572,6 +713,7 @@ def test_shot_sequence_mock_matches_basesim():
     finally:
         real.close()
     mb, c = connected_pair(time_scale=CMP_SPEED)
+    mb.world.flight = lambda t: 4.0 * min(1.0, t)
     try:
         c.wait_tel(lambda t: True, 2)
 

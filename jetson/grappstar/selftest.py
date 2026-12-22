@@ -40,8 +40,8 @@ def run(verbose: bool = True) -> int:
             c.ping()
             m = c.event_mark()
             c.cock()
-            c.wait_event("READY", 10, since=m)
-            return "mock base (D51): ping, cock and take-up (READY) ok"
+            c.wait_event("READY", 20, since=m)
+            return "mock base: ping, cock (READY) ok"
         finally:
             c.close(); mb.stop()
 
@@ -60,13 +60,10 @@ def run(verbose: bool = True) -> int:
     def ballistics():
         from .ballistics import Ballistics
         b = Ballistics.load()
-        probe = b.solve(1.0)
-        r = round((probe.range_min_m + probe.range_max_m) / 2, 2)
-        s = b.solve(r)
-        if not s.reachable:
-            raise RuntimeError(s.note)
-        return (f"reach {probe.range_min_m} to {probe.range_max_m} m; {r} m -> pitch {s.pitch_deg} deg "
-                f"({os.path.basename(b.source)}{', PLACEHOLDER' if b.placeholder else ''})")
+        s = b.at_pitch()
+        if not 2 < s["range_m"] < 12:
+            raise RuntimeError(f"odd range {s['range_m']}")
+        return f"34 deg: {s['v_muzzle']:.1f} m/s, lands {s['range_m']:.1f} m out ({os.path.basename(b.source)})"
 
     def terrain():
         from .sim.terrain_textures import texture
@@ -117,7 +114,7 @@ def run(verbose: bool = True) -> int:
             srv.shutdown()
 
     for name, fn in (("versions", versions), ("mock base C1", base), ("mock dart C2", dart),
-                     ("ballistics C3", ballistics), ("terrain", terrain), ("targeting", target),
+                     ("shot table", ballistics), ("terrain", terrain), ("targeting", target),
                      ("flight analysis", flight), ("web page", ui)):
         _check(name, fn, results, verbose)
     bad = [n for n, ok in results if not ok]

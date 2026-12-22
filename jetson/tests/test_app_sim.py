@@ -38,12 +38,14 @@ def test_targeting_actions(app):
     r = app.action("target_auto", {})
     assert r["ok"], r
     t = r["target"]
-    assert abs(t["range_m"] - 3.6) < 0.4 and abs(t["bearing_deg"] - 5.0) < 1.5
-    assert t["solution"]["reachable"]
+    assert abs(t["range_m"] - 5.8) < 0.5 and abs(t["bearing_deg"] - 5.0) < 1.5
+    assert t["move"] and not t["in_place"]                 # 5 degrees off: the page says how to turn the rover
     r = app.action("target_click", {"u": 0.5, "v": 0.05})
     assert not r["ok"]                     # sky: above the horizon
     r = app.action("target_range", {"range_m": 3.8, "bearing_deg": 0})
-    assert r["ok"] and app.target["pitch_deg"] is not None
+    assert r["ok"] and not app.target["in_place"]          # too close: the launcher always shoots the same distance
+    r = app.action("target_range", {"range_m": app.status()["config"]["expected_m"], "bearing_deg": 0})
+    assert r["ok"] and app.target["in_place"] and not app.target["move"]
     assert not app.action("set", {"key": "tow_limit_n", "val": 500})["ok"]
     assert app.action("set", {"key": "tow_limit_n", "val": 35})["ok"]
     assert app.action("nonsense", {})["ok"] is False

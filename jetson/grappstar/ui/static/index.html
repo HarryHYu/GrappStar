@@ -70,18 +70,21 @@
   <section class="panel" id="settings">
     <h2>Target and settings</h2>
     <div class="row">
-      <label>Range m from the ground under the rail pivot <input id="in-tr-range" type="number" inputmode="decimal" min="0.5" max="50" step="0.1" placeholder="m"></label>
+      <label>Range m from the ground under the front of the rail <input id="in-tr-range" type="number" inputmode="decimal" min="0.5" max="50" step="0.1" placeholder="m"></label>
       <label>Bearing deg <input id="in-tr-bearing" type="number" inputmode="decimal" min="-90" max="90" step="1" value="0"></label>
       <button id="btn-target-range">Enter range</button>
     </div>
-    <div class="hint">Measure a typed range from the ground point under the rail pivot (the launcher's main axis), not from the camera or the rover nose (D29); a tapped target gets the camera offset added by itself. Bearing: + is right of the rover nose, - is left.</div>
+    <div class="hint">Measure a typed range from the point on the ground under the front of the rail, not from the camera or the rover nose; a tapped target gets the camera offset added by itself. Bearing: + is right of the rover nose, - is left.</div>
     <div class="row">
       <label>Tow limit N at the dart (1 to 50) <input id="in-tow" type="number" inputmode="decimal" min="1" max="50" step="1" data-key="tow_limit_n"></label>
       <button data-set="tow_limit_n">Set tow limit</button>
     </div>
     <div class="row">
-      <label>Drag N (0.5 to 1.0, ballistics table) <input id="in-drag" type="number" inputmode="decimal" min="0.5" max="1" step="0.05" data-key="drag_n"></label>
-      <button data-set="drag_n">Set drag</button>
+      <label>Landing distance m, measured (0 = computed) <input id="in-range" type="number" inputmode="decimal" min="0" max="12" step="0.1" data-key="range_m"></label>
+      <button data-set="range_m">Set distance</button>
+    </div>
+    <div class="row">
+      <label><input id="in-dragin" type="checkbox" checked> Wind the line in gently while the dart drills in</label>
     </div>
     <div id="cfg-info" class="hint"></div>
     <div id="cfg-warn" class="warnbox hidden"></div>
@@ -126,7 +129,7 @@
     <div class="group">
       <h3>Base</h3>
       <div class="row">
-        <button data-action="cock" data-confirm="Cock: the launcher draws the spring and winds the slack in. It stays drawn until a shot (D51 has no de-cock). Continue?">Cock</button>
+        <button data-action="cock" data-confirm="Cock: about a minute of small moves. Treat it as LOADED from the first move on: the spring stays drawn until a shot. STOP works at any time. Everyone clear of the rail?">Cock</button>
         <button data-action="retrieve" data-confirm="Retrieve: the base reels the dart home into the carriage (launcher at rest). Keep clear of the line.">Retrieve</button>
         <button data-action="clear">Clear fault</button>
         <button data-action="recover" class="warn" data-confirm="Recover the dart now? The dart releases if needed and the base reels it home into the carriage. A drawn launcher is offered a shot into a clear area. Keep clear of the line.">Recover dart</button>
@@ -137,8 +140,8 @@
     <div class="group">
       <h3>Jog (hold to run)</h3>
       <div class="row">
-        <button class="hold" data-jog="wiper" data-dir="-1">Wiper back (reel in)</button>
-        <button class="hold" data-jog="wiper" data-dir="1">Wiper fwd (draw)</button>
+        <button class="hold" data-jog="wiper" data-dir="-1">Motor back (reel in)</button>
+        <button class="hold" data-jog="wiper" data-dir="1">Motor forward (to the first tooth only)</button>
       </div>
     </div>
     <div class="group">

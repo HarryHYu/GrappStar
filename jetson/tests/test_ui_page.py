@@ -57,16 +57,17 @@ def test_settings_keys_match_status_config_and_set(tmp_path):
     """The settings inputs use the keys App.status()['config'] reports and App.act_set accepts."""
     from grappstar.app import App, AppConfig
     keys = set(re.findall(r'data-set="([a-z_]+)"', HTML))
-    assert keys == set(re.findall(r'data-key="([a-z_]+)"', HTML)) == {"tow_limit_n", "drag_n"}
+    assert keys == set(re.findall(r'data-key="([a-z_]+)"', HTML)) == {"tow_limit_n", "range_m"}
     app = App(AppConfig(runs_dir=str(tmp_path)))
     for k in keys:
-        r = app.act_set(key=k, val=12.0 if k == "tow_limit_n" else 0.25)
+        r = app.act_set(key=k, val=12.0 if k == "tow_limit_n" else 5.5)
         assert r["ok"], r
-    assert app.cfg.mission.tow_limit_n == 12.0 and app.cfg.mission.drag_n == 0.25
+    assert app.cfg.mission.tow_limit_n == 12.0 and app.cfg.mission.range_m == 5.5
+    assert app.act_set(key="drag_in", val=False)["ok"] and app.cfg.mission.drag_in is False
     assert not app.act_set(key="tow_limit_n", val=500)["ok"]
     r = app.act_target_range(range_m=4.0, bearing_deg=-3)
     assert r["ok"] and r["target"]["source"] == "manual" and r["target"]["bearing_deg"] == -3.0
-    assert "solution" in r["target"]
+    assert r["target"]["in_place"] is False and "closer" not in r["target"]["move"] and "left" in r["target"]["move"]
 
 
 def test_status_fields_used_by_page_exist():
@@ -74,7 +75,7 @@ def test_status_fields_used_by_page_exist():
     import inspect
     from grappstar import app as app_mod, mission as mission_mod
     src = inspect.getsource(app_mod.App.status) + inspect.getsource(mission_mod.Mission.status)
-    for field in ("results", "target", "config", "cams", "mission", "log", "tow_limit_n", "drag_n", "placeholder",
+    for field in ("results", "target", "config", "cams", "mission", "log", "tow_limit_n", "range_m", "drag_in", "expected_m",
                   "cam_uncalibrated", "files", "prompt", "history", "steps", "step", "error", "reshoots", "shot"):
         assert f'"{field}"' in src, field
         assert re.search(r"\b" + field + r"\b", JS), f"page does not read {field}"

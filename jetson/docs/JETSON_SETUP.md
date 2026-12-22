@@ -12,12 +12,8 @@ How to read this guide:
 - `jetson/docs/CODE_GUIDE.md` explains how the code works inside.
 - Commands in boxes run in a terminal on the Jetson unless the line says "on the Mac".
 
-**Base station status (8 Dec 2026).** The base is being simplified to the "D51 MVP": one wiper motor that only
-cocks, fires and reels, at a fixed 34 degree rail angle, with no aiming and no selector drum. Its mechanism spec is in
-`base/spec/D51.md`; the new base firmware and the matching Jetson code are being written right now by another work
-stream. Everything below describes the Jetson code as it is on branch `dart-v1` today (written for the D50 base:
-USB serial, aim, drum, capstan wraps). Setting up the Jetson itself (sections 1 to 11) does not depend on that.
-Section 13 lists what D51 changes for the Jetson.
+It fits base firmware `base-3.0.0` and dart firmware `kedge-dart-v4.5`. If `base status` or the dart's page shows another version, flash the
+boards first (firmware/base/README.md, firmware/dart/README.md): Jetson code and firmware of the same commit belong together.
 
 ## Contents
 
@@ -33,9 +29,8 @@ Section 13 lists what D51 changes for the Jetson.
 10. The operator page
 11. Logs
 12. Updating the code
-13. D51 MVP base: what changes for the Jetson
-14. Troubleshooting
-15. Assumptions still to check
+13. Troubleshooting
+14. Assumptions still to check
 
 ---
 
@@ -54,7 +49,7 @@ Section 13 lists what D51 changes for the Jetson.
 | Lockmaner RC832 5.8 GHz receiver, DIGITNOW USB AV capture dongle, RCA video cable | dart video | |
 | KEDGE dart (Caddx Ant camera, Zeus nano VTX, XIAO ESP32S3) | the dart | |
 | Phone or laptop | operator page | |
-| Optional: a second USB WiFi adapter with Linux AP (hotspot) mode | operator hotspot, or the D51 base AP (section 13) | |
+| Optional: a second USB WiFi adapter with Linux AP (hotspot) mode | operator hotspot | |
 | Printed 9 x 6 checkerboard, 25 mm squares | camera calibration (README section 7) | |
 
 Two lessons from August that this guide works around:
@@ -223,7 +218,7 @@ access point there is no internet through it.
 
 ### 5.2 The links and how each one is reached
 
-| Link | Today (branch `dart-v1`, D50 base) | Address | Software |
+| Link | How | Address | Software |
 |---|---|---|---|
 | Jetson to base station | **USB cable** to the ESP32-S3 DevKitC-1 native USB port | `/dev/grappstar-base` (a udev name for `/dev/ttyACM0`) | `comms/base.py`, JSON lines (contract C1) |
 | Jetson to dart | **WiFi**: the dart's XIAO ESP32S3 is an access point | SSID `KEDGE`, password `grappstar`, dart at `http://192.168.4.1` | `comms/dart.py`, HTTP GET (contract C2) |
@@ -231,10 +226,7 @@ access point there is no internet through it.
 | Rover camera | USB | `/dev/grappstar-rovercam` | `video/` |
 | Operator to Jetson | WiFi (options A, B, C below) | `http://<Jetson address>:8080` | `ui/server.py` |
 
-The base has no WiFi in the D50 firmware: it is reached only over USB. If the D51 base gets its own access point
-(as the older single-motor ground station sketch `kedge/fw/gs` did, SSID `GRAPPSTAR-GS` on `192.168.5.1`), the Jetson
-needs a second WiFi radio for it, because one radio joins only one access point at a time. Section 13 says what
-landed.
+The base has no WiFi: it is reached only over USB.
 
 ### 5.3 Join the dart access point (KEDGE)
 
@@ -349,8 +341,9 @@ nano settings.json            # Ctrl+O Enter saves, Ctrl+X quits
 | `rover_cam`, `dart_cam` | `/dev/grappstar-rovercam`, `/dev/grappstar-dartcam` | camera devices (`/dev/video0` works too) |
 | `fourcc`, `rover_fourcc` | `YUYV`, `MJPG` | capture formats of the dart dongle and the rover camera |
 | `rover_size`, `dart_size` | `1280x720`, `720x480` | capture sizes |
-| `tow_limit` | 40 | tow tension limit at the dart, N (1 to 55) |
-| `drag` | 0.25 | payout brake setting for the ballistics table, N |
+| `tow_limit` | 40 | pull limit at the dart, N (1 to 50) |
+| `range_m` | 0 | how far out the dart lands, measured with a tape, m; 0 = computed |
+| `no_drag_in` | false | true switches the gentle wind-in while the dart drills off |
 | `imu_axes` | `x,y,z` | how the dart's BNO085 sits in the hull (README section 6) |
 | `deck_height` | 0.15 | base deck height above the ground on the rover, m (MEASURE) |
 | `dart_cam_calib` | `calib/dartcam.json` | dart lens calibration (README section 7b) |
@@ -491,7 +484,7 @@ It prints `GrappStar operator page: http://0.0.0.0:8080/ (SIMULATOR)`. Open the 
 Everything is simulated: a base that behaves like the firmware, a dart HTTP server on the Jetson itself, a rover
 camera view with an orange marker, and a pre-rendered dart flight video. Both views move and the base and dart
 panels update. Run a dry mission (README section 8): tap the orange marker (or press Auto target), Preflight, Start
-mission, answer each prompt. The simulator runs in real time, so the drum moves and wraps take as long as on the real
+mission, answer each prompt. The simulator runs in real time, so a draw takes about a minute as on the real
 base (a whole mission is several minutes). `Ctrl+C` stops it. Options: `--sim-landing sand_dust` (or `bedrock`,
 `loose_soil`, `vegetation`, `water_void`) to see a NO GO verdict, `--sim-seed 3` for another flight.
 
@@ -506,11 +499,11 @@ python3 -m grappstar serve
 
 It prints `settings from .../settings.json`, then the page address with `(hardware)`. Nothing crashes when a device
 is missing: its link shows red on the page and the software keeps retrying. Look at the first lines it prints: they
-say which ballistics table, rover camera pose and dart lens it uses, and warn about anything uncalibrated (also in
+say which shot table, rover camera pose and dart lens it uses, and warn about anything uncalibrated (also in
 `runs/system.jsonl`).
 
 Before the first real launch work through README section 9 (first real mission checklist): stop rule, tow limit,
-calibrated tension constants, clear area.
+the calibrated pull, clear area.
 
 ### 9.4 Start the page at boot (optional)
 
@@ -529,18 +522,20 @@ want the same port and devices. `sudo systemctl stop grappstar` stops it until t
 
 README section 8 has the full tour. The essentials:
 
-- **STOP** (wiper off now) and **ESTOP** (wiper off, drum to neutral when safe) are always at the top. Keyboard: `Esc`
+- **STOP** and **ESTOP** (both: motor off now) are always at the top. Keyboard: `Esc`
   is STOP anywhere on the page, `Space` too when you are not typing; holding STOP for 1 s is ESTOP. Know where they
   are before you press anything else.
 - Link lights at the top: base, dart, rover camera, dart camera.
 - **Mission** panel: the steps, Preflight, Start mission, and the prompt box. The mission stops and asks before every
   big move; after "Base may move" the base is live.
-- **Rover view**: tap the target (or Auto target for an orange marker). The target panel shows range, bearing and the
-  ballistic solution.
+- **Rover view**: tap the target (or Auto target for an orange marker). The target panel shows distance and direction, and
+  how far to turn and drive the rover: the launcher always shoots the same distance.
 - **Landing zone, Mosaic, Flight**: results after a shot (verdict GO, NO GO or UNSURE with reasons, the aerial map,
   the flight analysis).
-- **Manual** (folded): jog the motors, dart keys, decock, unwrap, record.
-- A red **LAUNCHER LOADED** banner means the spring is drawn: hands off, press Decock before touching the launcher.
+- **Target and settings**: the tow limit, the measured landing distance, and the switch for the gentle wind-in while the dart drills.
+- **Manual** (folded): cock, retrieve, clear a fault, recover the dart, jog the motor, dart keys, record.
+- A red **LAUNCHER LOADED** banner means the launcher is drawn: hands off. It cannot be let down again, only a shot empties it:
+  **Recover dart** offers one into a clear area.
 
 Security: every button press carries a session token the server writes into the page, so other web sites cannot press
 buttons. Anyone on the same WiFi can still open the page. For a password start `serve --token <word>` and open
@@ -552,7 +547,7 @@ buttons. Anyone on the same WiFi can still open the page. For a password start `
 |---|---|
 | The terminal running `serve` (or `journalctl -u grappstar -f` for the service) | human lines: steps, warnings, errors, the run folder of each mission |
 | Page, Log panel | the last lines of the current mission (or the system log) |
-| `jetson/runs/system.jsonl` | app start-up and anything outside a mission (lens, camera pose, ballistics table, warnings) |
+| `jetson/runs/system.jsonl` | app start-up and anything outside a mission (lens, camera pose, shot table, warnings) |
 | `jetson/runs/<YYYYMMDD-HHMMSS>/mission.jsonl` | one mission: every step, prompt and answer, every base line sent and received, every dart status, results |
 | `jetson/runs/<run>/dart_shot0.avi` and `rover_shot0.avi` | the videos of shot 0 (1, 2 for reshoots), each with `.frames.jsonl` time stamps |
 | `jetson/runs/<run>/flightlog_shot0.json` | the dart's IMU flight log |
@@ -592,28 +587,7 @@ sudo systemctl start grappstar        # or: python3 -m grappstar serve
 - If the firmware on the base or the dart changed in the same update, flash it too (firmware/base/README.md,
   firmware/dart/README.md): the Jetson code follows the firmware protocol of the same commit.
 
-## 13. D51 MVP base: what changes for the Jetson
-
-Status on 8 Dec 2026: `base/spec/D51.md` (v1.1) is in the repository; the D51 base firmware is being written; **no
-Jetson code has changed for D51 yet**. D51 in short: one wiper motor whose direction picks the job (FORWARD cocks and
-fires, BACKWARD reels through a spincast reel), a backstop that keeps a cocked spring cocked while the reel runs, a
-rail fixed at 34 degrees (best range about 3.5 m), no selector drum, no aim, no capstan unit. The base sequence is:
-cock (with a take-up of the slack), arm and fire, flight, anchor, tow to the limit (default 40 N, cap 50 N at the
-dart), release, reel in to about 1.5 m, slow approach until the dart is seated (CODE_GUIDE.md section 12 has the
-diagram).
-
-| Today (D50 code on the Jetson) | With D51 |
-|---|---|
-| Mission steps LAUNCH_MODE, AIM, RAIL_LOW, BASE_NEUTRAL, WRAP, TIDY, FLY_IN, UNWRAP, LAUNCH_READY | gone: there is no drum and no aim. Base commands `mode`, `aim`, `wrap`, `tidy`, `unwrap`, `decock` no longer exist |
-| Decock button for a loaded launcher | no decock exists: a cocked launcher is emptied only by firing it with the tether attached |
-| Range chosen by the rail pitch from the ballistics table | fixed angle: the range is set by where the rover stands (about 3.5 m) |
-| Tow limit up to 55 N | cap 50 N at the dart |
-| Base reached over USB serial (`/dev/grappstar-base`) | unchanged: the same ESP32-S3 DevKitC-1 on USB serial (D51.md changes no link; the provisional D51 wiring in `docs/build/ELECTRONICS_BUILD.md` says "the base has no WiFi link"). Should the new PROTOCOL.md add a base access point, the Jetson needs a second WiFi radio (section 5.2) |
-
-Until the Jetson code is updated, use it with the D50 base or in the simulator only. Sections 1 to 11 of this guide
-(flashing, network, install, cameras, page, logs) stay the same for D51.
-
-## 14. Troubleshooting
+## 13. Troubleshooting
 
 | Problem | Likely cause | Fix |
 |---|---|---|
@@ -642,7 +616,7 @@ Until the Jetson code is updated, use it with the D50 base or in the simulator o
 
 README section 10 has more serial and camera cases.
 
-## 15. Assumptions still to check
+## 14. Assumptions still to check
 
 - NVIDIA's flashing steps, firmware update path and power mode names (sections 3 and 4): follow NVIDIA's current
   Getting Started Guide if they differ.
@@ -652,4 +626,4 @@ README section 10 has more serial and camera cases.
 - USB IDs: Kiyo X 1532:0e06 (verified), capture dongle 534d:0021 (verified 13 Dec; sections 8.1, 8.2).
 - RC832 supply voltage, NTSC mode on the Caddx Ant (section 8.1).
 - How well option A (operator on KEDGE) carries the video (section 5.4).
-- Everything D51 (section 13).
+- The whole launcher and winch: base and dart have only run in simulation so far.

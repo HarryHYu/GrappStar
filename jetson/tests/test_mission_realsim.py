@@ -1,4 +1,4 @@
-"""The whole D51 mission against the REAL base firmware logic (jetson/tools/basesim: base_logic.h + sim.h) and the
+"""The whole mission against the REAL base firmware logic (jetson/tools/basesim: base_logic.h + sim.h) and the
 mock dart (API v4). Skipped when basesim cannot be built. Speed 8x real time; about a minute per run.
 """
 import os
@@ -30,23 +30,24 @@ class Rover(RoverDrive):
 
 class RealRig:
     def __init__(self, tmp_path, verdict="GO", line_out=3.8, slack=0.3):
-        self.proc, self.base = start_basesim(speed=SPEED, flight=line_out)    # the shot puts line_out of line out
+        self.proc, self.base = start_basesim(speed=SPEED, flight=line_out, creep_hold=1.5 * SPEED)    # the shot puts line_out of line out
         if (self.base.tel or {}).get("fault"):
             self.base.cmd("clear", check=False)
         # a calibrated bench (CALIBRATION.md (f)): the firmware defaults match the simulated motor and reel, and setting
-        # k_n_per_a marks the tension calibrated (tension_cal), which the mission needs before a tow (no load cell)
+        # k_n_per_a marks the tension calibrated (tension_cal), which the mission needs before a tow
         self.base.cmd("set", key="k_n_per_a", val=self.base.cmd("get", key="k_n_per_a")["val"])
+        self.base.transport.sim("set looseAfterShot 0.3")
         self.md = MockDart(time_scale=SPEED).start()
+        self.md.drill_s = 60.0                     # time for the gentle wind-in
         self.dart = Dart(self.md.host, timeout=0.5)
         self.line_out, self.slack, self.verdict = line_out, slack, verdict
         self.base.add_evt_callback(self._evt)
         self._stop = threading.Event()
         threading.Thread(target=self._sync, daemon=True).start()
-        cfg = MissionConfig(settle_s=0.1, still_s=0.3, host_timeout_s=0)   # sim runs 8x fast
+        cfg = MissionConfig(settle_s=0.1, still_s=0.3)   # sim runs 8x fast
         self.log = JLog(str(tmp_path / "mission.jsonl"))
         bal = Ballistics.load()
-        probe = bal.solve(1.0)
-        rng = round((probe.range_min_m + probe.range_max_m) / 2, 2)
+        rng = round(bal.at_pitch()["range_m"], 2)
         self.m = Mission(self.base, self.dart, {}, bal, self.log, cfg=cfg, rover=Rover(),
                          get_target=lambda: {"range_m": rng, "bearing_deg": 0.0}, run_dir=str(tmp_path),
                          analyse=self._analyse)
@@ -95,7 +96,7 @@ def test_full_mission_against_real_base_firmware(tmp_path):
     r = RealRig(tmp_path)
     try:
         r.m.start()
-        r.m.thread.join(240)
+        r.m.thread.join(280)
         steps = [h["state"] for h in r.m.history]
         assert not r.m.thread.is_alive(), f"hung at {r.m.step}: {r.answers[-3:]}"
         assert r.m.state == "DONE", (r.m.error, steps, r.answers[-4:])
@@ -106,6 +107,7 @@ def test_full_mission_against_real_base_firmware(tmp_path):
         assert r.base.status()["phase"] == "REST"
         failed = [a for a in r.answers if "failed" in a[1]]
         assert not failed, failed
+        assert r.m.shot["drag_in_end"] in ("length", "tension") and 0.25 < r.m.shot["drag_in_m"] < 1.25, r.m.shot
     finally:
         r.close()
 

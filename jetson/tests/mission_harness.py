@@ -2,7 +2,7 @@
 import threading
 import time
 
-from grappstar.ballistics import Ballistics, make_placeholder
+from grappstar.ballistics import Ballistics
 from grappstar.comms.base import BaseClient, pipe_pair
 from grappstar.comms.dart import Dart
 from grappstar.comms.mock_base import MockBase, World
@@ -34,16 +34,20 @@ class FakeCam:
 
 
 class Rig:
+    """flight: 3.8 m (shorter than the real 6 m: quicker tests), told to the mission as the measured distance."""
+
     def __init__(self, tmp_path, verdict="GO", flight_s=1.1, cfg=None, rover=None, anchor_holds=True,
-                 cams=None, target=(3.6, 3.0)):
+                 cams=None, target=(3.6, 3.0), loose_m=0.2, drill_s=3.4):
         self.world = World()
+        self.loose_m = loose_m             # line lying loose after the landing
         a, b = pipe_pair()
         self.mb = MockBase(a, time_scale=SCALE, world=self.world).start()
-        self.mb.tension_cal = True    # a bench-calibrated base (D51 has no load cell: the tow needs the calibration)
+        self.mb.tension_cal = True    # a bench-calibrated base (the tow needs the calibration)
         self.base = BaseClient(b, reconnect_s=0.05).start()
         self.base.wait_connected(2)
         self.base.wait_tel(lambda t: True, 2)
         self.md = MockDart(time_scale=SCALE).start()
+        self.md.drill_s = drill_s
         self.dart = Dart(self.md.host, timeout=0.5, retries=1)
         self.flight_s = flight_s
         self.anchor_holds = anchor_holds
@@ -54,7 +58,7 @@ class Rig:
         self.analyse_calls = 0
         c = cfg or MissionConfig()
         c.settle_s = 0.1
-        c.host_timeout_s = 0          # the mock runs 20x fast: a 1.5 s watchdog would be 75 ms of wall time
+        c.range_m = c.range_m or 3.8
         c.still_s = 0.3
         c.anchor_timeout_s = 10
         c.release_timeout_s = 10
@@ -77,6 +81,7 @@ class Rig:
     def _land(self):
         self.md.land()
         self.world.dart = "free"
+        self.world.loose_m = self.loose_m
 
     def _sync(self):
         last = None
@@ -84,7 +89,8 @@ class Rig:
             ph = self.md.phase
             if ph != last:
                 if ph == "ANCHORED" and self.anchor_holds:
-                    self.world.dart = "anchored"; self.world.slack_m = 0.2
+                    self.world.dart = "anchored"
+                    self.world.slack_m = max(0.0, self.world.loose_m)
                 elif ph in ("RELEASING", "IDLE", "FAULT") and self.world.dart == "anchored":
                     self.world.dart = "free"
                 last = ph
@@ -138,5 +144,5 @@ class ScriptRover(RoverDrive):
             return "done"
         with self.rig.mb.lock:
             self.rig.world.slack_m += 0.3   # rover drove 0.3 m toward the dart: the held line goes slack
-            self.rig.mb.tension = 1.0       # (with a load cell the base winds again by itself, like the firmware)
+            self.rig.mb.tension = 1.0
         return "slack"

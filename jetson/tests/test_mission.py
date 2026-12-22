@@ -2,11 +2,13 @@ import json
 
 import pytest
 
+from grappstar.ballistics import Ballistics
+
 from grappstar import jlog
 from grappstar.mission import MissionConfig
 from mission_harness import Rig, FakeCam
 
-# D51.md section 6: the one sequence (fixed rail, no drum)
+# the one sequence (fixed rail)
 HAPPY = ["PREFLIGHT", "AIM", "COCK", "ARM", "FIRE", "FLIGHT", "LANDING_ZONE", "ANCHOR", "CHECK", "TOW", "RELEASE",
          "RETRIEVE", "DONE"]
 
@@ -29,8 +31,8 @@ def test_happy_path(rig, tmp_path):
     # two FIRE confirmations, both danger
     fire = [a for a in rig.answers if "FIRE" in a[0]]
     assert len(fire) == 2
-    # the fixed rail (D51): the shot pitch is the rail angle, the range the physics value
-    assert m.shot["pitch_deg"] == 34 and 3.5 < m.shot["expected_range_m"] < 8.0
+    # the fixed rail: the shot pitch is the rail angle, the range the measured one of the harness
+    assert m.shot["pitch_deg"] == 34 and m.shot["expected_range_m"] == 3.8
     assert "dart" in m.shot["landing_sources"]
     # log is valid JSONL with steps, prompts, base traffic
     kinds = {r["kind"] for r in jlog.read(str(tmp_path / "mission.jsonl"))}
@@ -69,7 +71,7 @@ def test_abort_at_fire_confirmation(rig):
     assert m.state == "ABORTED"
     assert not m.shot.get("fire_sent")                                   # never fired
     assert not any(e.get("evt") == "FIRED" for e in rig.base.events(0))
-    assert "DRAWN" in m.error and "no de-cock" in m.error                 # the operator is told it stays drawn
+    assert "DRAWN" in m.error and "only be emptied by a shot" in m.error                 # the operator is told it stays drawn
 
 
 def test_stop_during_flight_wait(tmp_path):
@@ -116,7 +118,7 @@ def test_preflight_dart_unreachable_then_retry(tmp_path):
 
 
 def test_far_target_tells_the_rover_to_drive_closer(tmp_path):
-    """D51: the rail is fixed, so a far target is reached by driving the rover, never by aiming."""
+    """The rail is fixed, so a far target is reached by driving the rover, never by aiming."""
     r = Rig(tmp_path, target=(40.0, 0.0))
     r.policy["Rover in place"] = "Abort"
     try:
@@ -303,9 +305,9 @@ def test_dart_reboot_at_impact_counts_as_landing(tmp_path):
         r.close()
 
 
-def test_tow_refused_without_load_cell_and_factory_constants(tmp_path):
+def test_tow_refused_with_an_uncalibrated_pull(tmp_path):
     r = Rig(tmp_path)
-    r.mb.tension_cal = False                     # D51: no load cell; k_n_per_a still the factory value
+    r.mb.tension_cal = False                     # k_n_per_a is still the factory value
     r.policy["TOW refused"] = "Release the dart"
     try:
         m = r.run(120)
@@ -331,9 +333,10 @@ def test_line_out_uses_video_range_only_with_imu(tmp_path):
     m.tell_line_out({"flight": {"range_m": 9.2, "source": "video"}})
     assert sent["line_m"] == 4.6
     m.tell_line_out({"flight": {"range_m": 4.2, "source": "video+imu"}})
-    assert abs(sent["line_m"] - (4.2 * 1.05 + 0.3)) < 0.01
+    loose = Ballistics.load().at_pitch()["overrun_m"]          # the line the drum still gives off after the landing
+    assert loose > 0.5 and abs(sent["line_m"] - (4.2 * 1.05 + 0.3 + loose)) < 0.01
     m.tell_line_out({"flight": {"range_m": 12.0, "source": "imu"}})
-    assert sent["line_m"] <= 4.9 * 1.1 + 0.5
+    assert sent["line_m"] <= 4.9 * 1.1 * 1.05 + 0.3 + loose + 0.01
 
 
 def test_estop_is_not_followed_by_a_mission_stop(tmp_path):
@@ -359,23 +362,28 @@ def test_estop_is_not_followed_by_a_mission_stop(tmp_path):
 
 
 def test_tow_max_n_follows_the_close_tow_cap(tmp_path):
-    """D51g: the mission caps its check pull and tow rounds like the firmware (params tension.tow_cap_m), so its log
-    and numbers say what the base will really pull."""
-    from grappstar.comms.base import tow_cap_n
-    from grappstar.mission import Mission, params_tow_cap_m
+    """The mission asks the base for its own cap (get tow_cap_n), so its log and numbers say what the base will really
+    pull. No answer: the wanted value goes out and the firmware caps it."""
+    from grappstar.comms.base import BaseTimeout
+    from grappstar.mission import Mission
+    cap = {"val": 22.4}
 
     class B:
-        tel = {"line_m": 1.0}
+        tel = {"line_m": 0.5}
+
+        def get(self, key):
+            assert key == "tow_cap_n"
+            if cap["val"] is None:
+                raise BaseTimeout("no reply")
+            return {"val": cap["val"]}
     infos = []
     log = type("L", (), {"info": lambda self, m, **k: infos.append(m), "warn": lambda *a, **k: None,
                          "write": lambda *a, **k: None})()
     m = Mission(B(), None, {}, None, log, analyse=lambda *a, **k: {})
-    m40, m50 = params_tow_cap_m()
-    assert (m40, m50) == (1.6, 2.4)
-    n = m.tow_max_n(40)
-    assert n == round(tow_cap_n(1.0, m40, m50, m.cfg.rail_deg), 1) < 40 and m.shot["tow_capped_n"] == n
+    assert m.tow_max_n(40) == 22.4 == m.shot["tow_capped_n"]
     assert any("capped" in i for i in infos)
-    B.tel = {"line_m": 4.8}
+    assert m.tow_max_n(15) == 15
+    cap["val"] = 50.0
     assert m.tow_max_n(40) == 40 and m.tow_max_n(60) == 50
-    B.tel = {"line_m": None}
-    assert m.tow_max_n(15) < 15                     # line unknown: the dart counts as at the lip
+    cap["val"] = None
+    assert m.tow_max_n(40) == 40

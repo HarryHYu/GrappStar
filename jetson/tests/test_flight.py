@@ -169,37 +169,29 @@ def test_empty_and_bad_inputs():
     assert r.t_launch is None or r.source == "video+imu"
 
 
-# ---------------------------------------------------------------- real launcher speeds (review R1-C #6)
-# The real launcher (base/out/ballistics.json, physics model) gives about 7.4 m/s and 6..47 deg, flights of
-# 0.4 to 1.1 s. Video-only range must stay within 15 percent across 6 to 8 m/s. The sim's world uses its own
-# drag model, so the C3 prior here is a table made from the sim physics at the REAL table's muzzle speed: the
-# "launcher" the video sees and the table agree on the model, and the true speed is off the table by up to 20 %.
+# ---------------------------------------------------------------- the real launcher's shot (review R1-C #6)
+# The real launcher (base/out/d51/physics/d51_physics.json) gives about 8.2 m/s at the fixed 34 deg rail: 6 m, flight
+# about 1 s. Video-only range must stay within 15 percent of the truth for 6 percent speed scatter and for a rover
+# standing on a slope (rail 28 to 40 deg). The prior here is a table made from the sim's own drag model at the real
+# muzzle speed: the "launcher" the video sees and the table agree on the model.
 
-import os
+import json
 import grappstar.vision.flight as FL
 from grappstar.ballistics import REPO_TABLE, Ballistics
 
 REAL_TOL = 0.15
-
-
-def _real_v_muzzle():
-    if not os.path.exists(REPO_TABLE):
-        pytest.skip("no base/out/ballistics.json")
-    with open(REPO_TABLE) as f:
-        d = json.load(f)
-    return float(np.median([r["v_muzzle"] for r in d["table"]])), float(d["pitch_min"]), float(d["pitch_max"])
+V_NOM = Ballistics(json.load(open(REPO_TABLE))).at_pitch()["v_muzzle"]
 
 
 def _sim_table(v, p_lo=6, p_hi=47):
-    """C3 style table from the launcher model (the simulator's physics: exit H_EXIT, X_EXIT ahead of the pivot)."""
+    """Shot table from the launcher model (the simulator's physics: exit H_EXIT, X_EXIT ahead of the pivot)."""
     rows = []
     for p in range(int(p_lo), int(p_hi) + 1):
         ts, xs, zs = FL.ballistic(v, p, FL.H_EXIT, dt=0.001)
         r = float(xs[-1] + FL.X_EXIT)
-        rows.append({"pitch_deg": float(p), "v_muzzle": v, "range_m": [r] * 3, "t_flight_s": [float(ts[-1])] * 3,
-                     "apex_m": [float(zs.max())] * 3})
-    return Ballistics({"version": 1, "pitch_min": p_lo, "pitch_max": p_hi, "drag_n": [0.25, 0.5, 0.75],
-                       "table": rows}, source="sim_table")
+        rows.append({"pitch_deg": float(p), "v_muzzle": [v], "range_m": [r], "t_flight_s": [float(ts[-1])],
+                     "apex_m": [float(zs.max())]})
+    return Ballistics({"pads_n": [0.5], "table": rows}, source="sim_table")
 
 
 _real_cache = {}
@@ -213,12 +205,12 @@ def real_sim(seed, pitch, v):
 
 
 @pytest.mark.parametrize("pitch,speed,seed", [
-    (8, "lo", 0), (8, "nom", 1), (8, "hi", 2),
-    (20, "lo", 3), (20, "nom", 4), (20, "hi", 5),
+    (34, "lo", 0), (34, "nom", 1), (34, "hi", 2),
+    (28, "lo", 3), (28, "nom", 4), (28, "hi", 5),
     (40, "lo", 6), (40, "nom", 7), (40, "hi", 8),
 ])
 def test_video_only_range_at_real_speed_with_aim(pitch, speed, seed):
-    v_nom, _, _ = _real_v_muzzle()
+    v_nom = V_NOM
     # dart-physics: shot to shot scatter about 2 percent; 6 percent off the table is a launcher clearly unlike its
     # model (bigger systematic errors are what `learn flight` table_scale corrects)
     v = {"lo": 0.94 * v_nom, "nom": v_nom, "hi": 1.06 * v_nom}[speed]
@@ -232,19 +224,19 @@ def test_video_only_range_at_real_speed_with_aim(pitch, speed, seed):
     assert 0.6 * v_nom - 1e-6 <= r.v0 <= 1.4 * v_nom + 1e-6          # searched only in the band around C3
 
 
-@pytest.mark.parametrize("pitch,v,seed", [(8, 6.5, 11), (20, 7.3, 12), (40, 7.0, 13)])
+@pytest.mark.parametrize("pitch,v,seed", [(28, 8.7, 11), (34, 9.4, 12), (40, 9.1, 13)])
 def test_video_only_range_at_real_speed_without_aim(pitch, v, seed):
     """No commanded pitch: the pitch comes from the horizon on the rail or the flight time."""
-    v_nom, _, _ = _real_v_muzzle()
+    v_nom = V_NOM
     frames, truth = real_sim(seed, pitch, v)
     r = analyze_flight(frames, None, ballistics=_sim_table(v_nom))
     err = (r.range_m - truth["range_pivot_m"]) / truth["range_pivot_m"]
     assert abs(err) < REAL_TOL, (r.range_m, truth["range_pivot_m"], r.v0, r.launch_pitch_deg, r.notes)
 
 
-@pytest.mark.parametrize("pitch,v,seed", [(8, 6.5, 0), (40, 7.3, 7)])
+@pytest.mark.parametrize("pitch,v,seed", [(34, 8.6, 0), (40, 9.4, 7)])
 def test_imu_range_at_real_speed(pitch, v, seed):
-    v_nom, _, _ = _real_v_muzzle()
+    v_nom = V_NOM
     frames, truth = real_sim(seed, pitch, v)
     r = analyze_flight(frames, truth["flightlog"], ballistics=_sim_table(v_nom))
     assert r.source == "video+imu"
@@ -252,18 +244,9 @@ def test_imu_range_at_real_speed(pitch, v, seed):
     assert abs(r.v0 - v) < 0.5
 
 
-def test_old_estimator_failure_case_is_fixed():
-    """The review's case: pitch 10, 7.7 m/s, true range 3.8 m; the old video-only estimate was 4.7 to 6.8 m."""
-    v_nom, _, _ = _real_v_muzzle()
-    for seed in (0, 1):
-        frames, truth = real_sim(seed, 10, 7.7)
-        r = analyze_flight(frames, None, ballistics=_sim_table(v_nom), aim_pitch_deg=10)
-        assert abs(r.range_m - truth["range_pivot_m"]) < REAL_TOL * truth["range_pivot_m"], (seed, r.range_m, truth["range_pivot_m"])
-
-
 def test_range_calibrated_to_table():
-    """The range follows the C3 table at the table speed (the simple drag model only interpolates around it)."""
-    v_nom, _, _ = _real_v_muzzle()
+    """The range follows the shot table at the table speed (the simple drag model only interpolates around it)."""
+    v_nom = V_NOM
     tab = _sim_table(v_nom)
     rows = [dict(r, range_m=[x * 0.8 for x in r["range_m"]]) for r in tab.data["table"]]
     short = Ballistics(dict(tab.data, table=rows))
@@ -298,15 +281,15 @@ def test_fuse_speed_recovers_model_speed():
 
 def test_run_post_flight_passes_aim_and_table(tmp_path):
     from grappstar import analysis
-    v_nom, _, _ = _real_v_muzzle()
-    frames, truth = real_sim(4, 20, v_nom)
-    res = analysis.run_post_flight(frames, None, None, do_mosaic=False, aim_pitch_deg=20,
+    v_nom = V_NOM
+    frames, truth = real_sim(4, 34, v_nom)
+    res = analysis.run_post_flight(frames, None, None, do_mosaic=False, aim_pitch_deg=34,
                                    ballistics=_sim_table(v_nom))
     fl = res["flight"]
-    assert fl["launch_pitch_deg"] == pytest.approx(20.0)
+    assert fl["launch_pitch_deg"] == pytest.approx(34.0)
     assert abs(fl["range_m"] - truth["range_pivot_m"]) < REAL_TOL * truth["range_pivot_m"]
     # auto: the repo table (real launcher) is loaded and used as the prior
-    res = analysis.run_post_flight(frames, None, None, do_mosaic=False, aim_pitch_deg=20)
+    res = analysis.run_post_flight(frames, None, None, do_mosaic=False, aim_pitch_deg=34)
     assert any("table" in n for n in res["flight"]["notes"])
 
 
@@ -321,14 +304,14 @@ def test_fuse_speed_matches_analyze_flight_model():
 
 
 def test_video_speed_stays_in_table_band_and_default_from_table():
-    """A flight time that would need a 2 or 30 m/s launcher cannot give one when there is a C3 table."""
-    v_nom, _, _ = _real_v_muzzle()
+    """A flight time that would need a 2 or 30 m/s launcher cannot give one when there is a shot table."""
+    v_nom = V_NOM
     tab = _sim_table(v_nom)
     RAIL_H = FL.H_EXIT
     for T in (0.05, 3.0):
         v, _ = FL.fuse_speed(20.0, RAIL_H, T_obs=T, v_prior=v_nom, lo=0.6 * v_nom, hi=1.4 * v_nom)
         assert 0.6 * v_nom - 1e-6 <= v <= 1.4 * v_nom + 1e-6
-    assert FL.DEFAULT_V0 < 8.0
+    assert FL.DEFAULT_V0 == pytest.approx(v_nom, rel=0.02)
     frames, truth = real_sim(4, 20, v_nom)
     r = analyze_flight(frames, None, ballistics=tab, aim_pitch_deg=20)
     assert 0.6 * v_nom <= r.v0 <= 1.4 * v_nom
@@ -339,8 +322,8 @@ def test_video_speed_stays_in_table_band_and_default_from_table():
 @pytest.mark.parametrize("seed", [21, 24, 26, 28])
 def test_imu_offset_from_launch_only_low_pitch(seed):
     """The late video impact must not drag the clock offset (it made the IMU range 8 to 18 percent short)."""
-    v_nom, _, _ = _real_v_muzzle()
-    frames, truth = real_sim(seed, 6, 6.5)
+    v_nom = V_NOM
+    frames, truth = real_sim(seed, 6, 0.95 * v_nom)
     r = analyze_flight(frames, truth["flightlog"], ballistics=_sim_table(v_nom))
     assert abs(r.clock_offset_s - truth["clock_offset_s"]) < 0.035
     assert abs(r.range_m - truth["range_pivot_m"]) < 0.10 * truth["range_pivot_m"], (r.range_m, truth["range_pivot_m"], r.notes)
@@ -407,7 +390,7 @@ def test_irregular_sampling_v0():
         del s[push[1]]
     ev = imu_events(fl)
     a, b = (ev0["v0"] or ev0["v0_min"]), (ev["v0"] or ev["v0_min"])
-    assert b == pytest.approx(a, rel=0.25)
+    assert b == pytest.approx(a, rel=0.3)        # one of about four samples of a 50 ms push is gone
 
 
 def test_no_t_launch_ms_impact_after_free_fall_is_not_a_launch():

@@ -13,16 +13,15 @@ const ESTOP_HOLD_MS = 1000;
 
 // Default mission steps (used when status.mission.steps is not provided by the App).
 const DEFAULT_STEPS = [   // used only until the first status arrives (status.mission.steps is the truth)
-  "PREFLIGHT", "LAUNCH_MODE", "AIM", "COCK", "ARM", "FIRE", "FLIGHT", "LANDING_ZONE", "BASE_NEUTRAL", "WRAP",
-  "ANCHOR", "TIDY", "FLY_IN", "CHECK", "TOW", "RELEASE", "RETRIEVE", "UNWRAP", "FINAL_APPROACH", "LAUNCH_READY", "DONE",
+  "PREFLIGHT", "AIM", "COCK", "ARM", "FIRE", "FLIGHT", "LANDING_ZONE", "ANCHOR", "CHECK", "TOW", "RELEASE", "RETRIEVE", "DONE",
 ];
 // [key, label]; "seated" comes from the App (telemetry sw letter S)
-const BASE_FIELDS = [["state", "State"], ["launcher", "Launcher"], ["phase", "Shot phase"], ["cock_deg", "Cock deg"],
+const BASE_FIELDS = [["state", "State"], ["launcher", "Launcher"], ["phase", "Shot phase"], ["step", "Cock step"], ["cock_deg", "Cock deg"],
   ["line_m", "Line out m"], ["tension_n", "Tension N"], ["amps", "Current A"],
   ["vbat", "Battery V"], ["seated", "Dart seated"], ["fault", "Fault"]];
 const DART_FIELDS = [["phase", "Phase"], ["seq", "Sequence"], ["rail_V", "Battery V"], ["current_mA", "Current mA"],
   ["armed", "Armed"], ["landed", "Landed"], ["event", "Last event"]];
-// dart firmware v4.4 (v35): 2/@ drive the righting leg (the old kick channel); no foot (the dart refuses 4/$)
+// dart keys: 2/@ drive the righting leg (the old kick channel); no foot (the dart refuses 4/$)
 const DART_KEYS = [["1", "pods down"], ["!", "pods up"], ["2", "leg out"], ["@", "leg back"],
   ["3", "drills in"], ["#", "drills out"]];
 // Choices that never need the "Are you sure" dialog, even in a danger prompt.
@@ -157,7 +156,7 @@ document.querySelectorAll("button[data-set]").forEach((b) => {
     const key = b.getAttribute("data-set");
     const inp = document.querySelector('input[data-key="' + key + '"]');
     const v = parseFloat(inp.value);
-    if (!isFinite(v) || v <= 0) return toast("Enter a number for " + words(key), true);
+    if (!isFinite(v) || v < 0) return toast("Enter a number for " + words(key), true);
     const lo = parseFloat(inp.min), hi = parseFloat(inp.max);
     if ((isFinite(lo) && v < lo) || (isFinite(hi) && v > hi)) {
       return toast(words(key) + " must be " + inp.min + " to " + inp.max, true);
@@ -166,20 +165,20 @@ document.querySelectorAll("button[data-set]").forEach((b) => {
     if (r.ok) delete inp.dataset.dirty;
   });
 });
+$("in-dragin").addEventListener("change", async (e) => {
+  const r = await action("set", { key: "drag_in", val: e.target.checked });
+  if (!r.ok) e.target.checked = !e.target.checked;
+});
 function renderConfig(cfg) {
   cfg = cfg || {};
   for (const inp of document.querySelectorAll("input[data-key]")) {
     const v = cfg[inp.dataset.key];
     if (typeof v === "number" && !inp.dataset.dirty && document.activeElement !== inp) inp.value = String(v);
   }
-  if (Array.isArray(cfg.drag_range) && cfg.drag_range.length === 2) {   // the ballistics table's drag columns
-    $("in-drag").min = String(cfg.drag_range[0]);
-    $("in-drag").max = String(cfg.drag_range[1]);
-  }
-  $("cfg-info").textContent = "Now: tow limit " + fmt(cfg.tow_limit_n) + " N, drag " + fmt(cfg.drag_n) +
-    " N. Ballistics table " + fmt(cfg.ballistics) + ".";
+  if (typeof cfg.drag_in === "boolean" && document.activeElement !== $("in-dragin")) $("in-dragin").checked = cfg.drag_in;
+  $("cfg-info").textContent = "Now: tow limit " + fmt(cfg.tow_limit_n) + " N, the shot lands about " + num(cfg.expected_m, 1) +
+    " m out (" + (cfg.range_m ? "measured" : "computed for " + num(cfg.springs, 0) + " springs, not measured yet") + ").";
   const warn = [];
-  if (cfg.placeholder) warn.push("Ballistics table is a PLACEHOLDER, not measured on this launcher.");
   if (cfg.cam_uncalibrated) warn.push("Rover camera NOT calibrated: ranges from the video are rough guesses.");
   $("cfg-warn").textContent = warn.join(" ");
   $("cfg-warn").classList.toggle("hidden", !warn.length);
@@ -332,17 +331,8 @@ function renderTarget(t) {
     rng += " (" + t.range_lo_m.toFixed(1) + " to " + t.range_hi_m.toFixed(1) + ")";
   }
   box.appendChild(el("div", {}, rng + ", bearing " + (b >= 0 ? "+" : "") + b.toFixed(1) + " deg"));
-  const turn = Math.abs(b) < 1 ? "Facing target (within 1 deg)" :
-    "Turn rover " + Math.abs(b).toFixed(0) + " deg " + (b > 0 ? "RIGHT" : "LEFT");
-  box.appendChild(el("div", { class: "turn" }, turn));
-  const s = t.solution;
-  if (s) {
-    const reach = s.reachable;
-    box.appendChild(el("div", { class: reach ? "yes" : "no" },
-      (reach ? "Reachable" : "NOT reachable") +
-      (typeof s.pitch_deg === "number" ? ", pitch " + s.pitch_deg.toFixed(1) + " deg" : "") +
-      (typeof s.line_out_m === "number" ? ", line " + s.line_out_m.toFixed(1) + " m" : "") +
-      (s.note ? " (" + s.note + ")" : "")));
+  if (typeof t.in_place === "boolean") {
+    box.appendChild(el("div", { class: t.in_place ? "yes" : "no" }, t.in_place ? "The rover stands right for this target" : t.move));
   }
   if (t.uncalibrated) box.appendChild(el("div", { class: "src" }, "Camera not calibrated: range is a rough guess"));
 }
@@ -509,7 +499,7 @@ function renderMission(m) {
     li.classList.toggle("done", (S !== cur || m.state === "DONE") && done.has(S));
   });
   const running = m.state === "RUNNING";
-  // the dart is out, or the launcher left drawn (D51: no de-cock, only a shot empties it), after an abort or failure:
+  // the dart is out, or the launcher left drawn (only a shot empties it), after an abort or failure:
   // offer the recovery right in the mission panel
   const base = (status && status.base) || {};
   const line = pick(base, "line_m");
@@ -633,10 +623,10 @@ function showLauncher(st) {
   const box = $("loaded");
   if (!box) return;
   if (L === "LOADED") {
-    $("loaded-text").textContent = "LAUNCHER LOADED: the spring is drawn. Hands off the rail. D51 has no de-cock: empty it only by a shot with the tether on (Recover dart).";
+    $("loaded-text").textContent = "LAUNCHER LOADED: the spring is drawn. Hands off the rail. Only a shot can empty it, with the tether on (Recover dart).";
     box.className = "banner danger";
   } else if (L === "NOT_KNOWN_SAFE") {
-    $("loaded-text").textContent = "Launcher state NOT KNOWN SAFE. Treat it as loaded.";
+    $("loaded-text").textContent = "No fresh data from the base: launcher state NOT KNOWN SAFE. Treat it as loaded.";
     box.className = "banner warn";
   } else {
     box.className = "banner hidden";

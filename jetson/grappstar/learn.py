@@ -50,21 +50,6 @@ def latency_setting() -> float:
     return float(settings().get("dart_video_latency_s", 0.06))
 
 
-def shot_pitch(folder: str) -> Optional[float]:
-    """The commanded pitch of the last aim in a run (mission.jsonl 'aimed at X deg')."""
-    import re
-    p = os.path.join(folder, "mission.jsonl")
-    if not os.path.exists(p):
-        return None
-    from . import jlog
-    pitch = None
-    for r in jlog.read(p):
-        m = re.search(r"aimed at ([-0-9.]+) deg", str(r.get("msg") or ""))
-        if m:
-            pitch = float(m.group(1))
-    return pitch
-
-
 def shots(folders: Sequence[str]):
     """(folder, shot number, video path, flightlog dict or None) for every recorded shot."""
     from .replay import find_shot
@@ -173,12 +158,12 @@ def flight_tune(tape_csv: str, write: bool = True, out: Optional[str] = None) ->
     """Compare the analysis with tape-measured ranges and measure the video timing on real shots.
 
     Writes jetson/calib/flight_tuning.json (merging with what is there):
-    - table_scale: median of tape range / C3 table range at the commanded pitch. The aim solver and the range
-      estimate both use it (ballistics.site_table_scale). Also tell dart-physics if it is far from 1.
+    - table_scale: median of tape range / computed range. The expected landing distance and the range estimate both use
+      it (ballistics.site_table_scale).
     - VID_T_LATE: 90th percentile of how late the video impact is against the IMU impact (+10 ms), so the video
       only path allows for the real crash and skid.
     - VID_IMPACT_LATE_TYP: the median of that lateness."""
-    from .ballistics import Ballistics
+    from .ballistics import RAIL_DEG, Ballistics
     from .replay import load_frames
     from .vision import flight
     from .vision.lens import rectify_frames
@@ -195,15 +180,11 @@ def flight_tune(tape_csv: str, write: bool = True, out: Optional[str] = None) ->
         fl = next((fl for f, k, v, fl in shots([r["folder"]]) if k == r["shot"]), None)
         frames = load_frames(vid)
         lens = dart_lens_from_settings((frames[0].img.shape[1], frames[0].img.shape[0])) if frames else None
-        pitch = shot_pitch(r["folder"])
-        row = {"folder": r["folder"], "shot": r["shot"], "tape_m": r["range_m"], "pitch": pitch}
-        if pitch is not None:
-            tab = bal.at_pitch(pitch).get("range_m")
-            if tab:
-                row["table_m"] = round(tab / bal.range_scale, 3)
-                scales.append(r["range_m"] / row["table_m"])
+        table_m = bal.at_pitch(RAIL_DEG)["range_m"] / bal.range_scale
+        row = {"folder": r["folder"], "shot": r["shot"], "tape_m": r["range_m"], "table_m": round(table_m, 3)}
+        scales.append(r["range_m"] / table_m)
         for name, use_fl in (("imu", fl), ("video", None)):
-            res = run_post_flight(frames, use_fl, None, aim_pitch_deg=pitch, dart_lens=lens,
+            res = run_post_flight(frames, use_fl, None, aim_pitch_deg=RAIL_DEG, dart_lens=lens,
                                   clock_offset_s=(fl or {}).get("clock_offset_s") if use_fl else None,
                                   video_latency_s=latency_setting(), do_mosaic=False)
             fr = res.get("flight") or {}
@@ -226,12 +207,12 @@ def flight_tune(tape_csv: str, write: bool = True, out: Optional[str] = None) ->
         out_d["VID_T_LATE"] = round(max(0.05, p90 + 0.01), 3)
         out_d["VID_IMPACT_LATE_TYP"] = round(max(0.0, statistics.median(late)), 3)
     if not out_d:
-        print("not enough shots (3 or more with a commanded pitch and a flight log): nothing written")
+        print("not enough shots (3 or more): nothing written")
         return {"rows": report}
     print("learned:", json.dumps(out_d))
     if out_d.get("table_scale") and abs(out_d["table_scale"] - 1) > 0.1:
-        print("NOTE: the real ranges differ from the C3 table by more than 10 percent: tell dart-physics / the base "
-              "physics model (base/out/ballistics.json), and check the brake and the springs")
+        print("NOTE: the real ranges differ from the computed ones by more than 10 percent: check the springs and the "
+              "drag pad on the line drum, and tell the base physics model")
     if write:
         path = out or os.path.join(CALIB, "flight_tuning.json")
         os.makedirs(os.path.dirname(path), exist_ok=True)

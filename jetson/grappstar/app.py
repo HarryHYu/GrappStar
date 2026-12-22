@@ -18,7 +18,7 @@ from .ballistics import Ballistics
 from .comms.base import BaseClient, BaseDisconnected, BaseError, BaseTimeout
 from .comms.dart import Dart, DartError, DartPoller
 from .jlog import JLog
-from .mission import STEPS, Mission, MissionConfig, dart_seated
+from .mission import STEPS, Mission, MissionConfig, dart_seated, placement
 from .rover import OperatorRover, RoverDrive
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -79,7 +79,7 @@ class App:
         self.mlog: Optional[JLog] = None
         self.run_dir: Optional[str] = None
         self.sim = None
-        self.bal = Ballistics.load(self.cfg.ballistics_path)
+        self.bal0 = Ballistics.load(self.cfg.ballistics_path)
         self.target: Optional[dict] = None
         self.results: Dict[str, Any] = {}
         self.files: Dict[str, str] = {}
@@ -88,16 +88,23 @@ class App:
         self.cam_model = None
         self.terrain_model = None
 
+    @property
+    def bal(self) -> Ballistics:
+        """The shot table for the springs the base is set to ("set springs")."""
+        return self.bal0.with_springs(getattr(getattr(self, "base", None), "springs", None))
+
     # ------------------------------------------------ setup
     def start(self) -> "App":
         c = self.cfg
         if c.sim:
             from .sim.world import SimWorld
             self.sim = SimWorld(seed=c.sim_seed, landing_class=c.sim_landing, time_scale=c.sim_time_scale)
-            self.base = self.sim.base_client()
+            self.base = self.sim.base_client(keepalive_s=c.mission.host_timeout_s)
             self.dart = Dart(self.sim.dart_host, timeout=1.0)
         else:
-            self.base = BaseClient(c.base_port)
+            # the client itself sets and feeds the base's host watchdog, in and outside missions: a stalled program
+            # or a dead Jetson stops the motor by itself
+            self.base = BaseClient(c.base_port, keepalive_s=c.mission.host_timeout_s)
             self.dart = Dart(c.dart_host, timeout=1.0)
         self.base.on_line = self._base_line
         self.base.start()
@@ -113,7 +120,7 @@ class App:
                 self.terrain_model = OnnxTerrainModel(c.terrain_model)
             except Exception as e:
                 self.syslog.warn(f"terrain model not loaded: {e}")
-        self.syslog.info(f"app started ({'SIMULATOR' if c.sim else 'hardware'}), ballistics {self.bal.source}")
+        self.syslog.info(f"app started ({'SIMULATOR' if c.sim else 'hardware'}), shot table {self.bal0.source}")
         return self
 
     def _load_dart_lens(self) -> None:
@@ -212,19 +219,22 @@ class App:
             except Exception:
                 pass
 
-    @staticmethod
-    def launcher_state(tel: dict, phase) -> str:
-        """LOADED (spring drawn: D51 has no de-cock, empty it only by a shot), REST, or UNKNOWN (no data). D51
-        telemetry carries the phase itself; the carriage contact H open counts as LOADED whatever the phase says."""
+    def launcher_state(self, tel: dict, phase) -> str:
+        """LOADED (the spring is drawn, or may be: from the first move of a cock until the shot), REST, NOT_KNOWN_SAFE
+        (no base data and no reading that says it is at rest) or UNKNOWN (never any data). The carriage contact H open
+        counts as LOADED whatever the phase says. A reading older than 3 s says nothing about now: a base that was at
+        rest stays REST only while it answers."""
         if not tel and phase is None:
             return "UNKNOWN"
         phase = tel.get("phase", phase)
         home = bool((tel.get("sw") or {}).get("H"))
-        if phase in ("COCKING", "COCKED", "FIRING") or (tel and not home and phase != "RESETTING"):
+        if (phase in ("COCKING", "COCKED", "FIRING") or tel.get("state") == "COCK"
+                or (tel and not home and phase != "RESETTING")):
             return "LOADED"
         if phase is None:
             return "UNKNOWN"
-        return "REST"
+        stale = self.base.tel_t > 0 and time.time() - self.base.tel_t > 3.0
+        return "NOT_KNOWN_SAFE" if stale or not self.base.connected else "REST"
 
     def _base_line(self, direction: str, obj: dict) -> None:
         lg = self.mlog
@@ -253,9 +263,8 @@ class App:
                         "files": sorted(self.files)},
             "target": self.target,
             "log": log_tail,
-            "config": {"drag_n": self.cfg.mission.drag_n, "tow_limit_n": self.cfg.mission.tow_limit_n,
-                       "drag_range": [self.bal.drag[0], self.bal.drag[-1]],
-                       "ballistics": os.path.basename(self.bal.source), "placeholder": self.bal.placeholder,
+            "config": {"tow_limit_n": self.cfg.mission.tow_limit_n, "range_m": self.cfg.mission.range_m,
+                       "expected_m": round(self._expected_m(), 2), "springs": self.bal.springs, "drag_in": bool(self.cfg.mission.drag_in),
                        "cam_uncalibrated": bool(getattr(self.cam_model, "uncalibrated", True))},
         }
 
@@ -309,7 +318,7 @@ class App:
         def analyse(frames, fl, outdir, **kw):
             from .analysis import run_post_flight
             return run_post_flight(frames, fl, outdir, terrain_model=tm, **kw)
-        return Mission(self.base, self.dart, self.cams, self.bal, self.mlog, cfg=self.cfg.mission, rover=self.rover,
+        return Mission(self.base, self.dart, self.cams, self.bal0, self.mlog, cfg=self.cfg.mission, rover=self.rover,
                        get_target=lambda: self.target, run_dir=d, analyse=analyse, on_results=self._on_results)
 
     def act_start(self) -> dict:
@@ -323,8 +332,7 @@ class App:
 
     def act_recover(self) -> dict:
         """Bring the dart home after an aborted mission (review r2_H #4): release if anchored, fire a drawn launcher
-        into a clear area (D51 has no de-cock), retrieve into the carriage. Same prompts and fault handling as a
-        mission."""
+        into a clear area, retrieve into the carriage. Same prompts and fault handling as a mission."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
         self.mission = self._make_mission()
@@ -335,7 +343,7 @@ class App:
         """Run only the preflight checks (no motion)."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
-        m = Mission(self.base, self.dart, self.cams, self.bal, self.mlog or self.syslog, cfg=self.cfg.mission,
+        m = Mission(self.base, self.dart, self.cams, self.bal0, self.mlog or self.syslog, cfg=self.cfg.mission,
                     get_target=lambda: self.target, analyse=lambda *a, **k: {})
         m.ask = lambda text, choices, **k: choices[0]   # warnings are reported, not asked
         try:
@@ -378,11 +386,11 @@ class App:
         return {"ok": True, "msg": "fault cleared"}
 
     def act_cock(self) -> dict:
-        """Cock and take up (base cock): COCKED, then READY. The spring stays drawn until a shot (no de-cock)."""
+        """Cock (base cock): about a minute of small moves, then COCKED and READY. The spring stays drawn until a shot."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
         self.base.cock()
-        return {"ok": True, "msg": "cocking: COCKED, then READY after the take-up"}
+        return {"ok": True, "msg": "cocking: about a minute of small moves, then READY. Treat it as loaded from now on"}
 
     def act_retrieve(self) -> dict:
         """Reel the dart home into the carriage (base retrieve; needs the launcher at rest)."""
@@ -392,11 +400,11 @@ class App:
         return {"ok": True, "msg": "retrieving: full speed to 1.5 m, then slowly into the carriage (SEATED)"}
 
     def act_jog(self, dir: int, ms: int = 300, motor: str = "wiper") -> dict:
-        """Wiper jog (deadman). D51 has only the wiper: 1 draws the carriage (refused when cocked), -1 reels in."""
+        """Motor jog (deadman). -1 reels in; 1 turns forward only until the carriage leaves its stop (then cock)."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
         if motor not in ("wiper", None):
-            return {"ok": False, "msg": "D51 has only the wiper"}
+            return {"ok": False, "msg": "there is only the wiper motor"}
         self.base.jog(int(dir), min(int(ms), 1500))
         return {"ok": True, "msg": "jog"}
 
@@ -411,20 +419,21 @@ class App:
         return {"ok": ok, "msg": "dart stop" if ok else "dart not answering"}
 
     def act_set(self, key: str, val: Any) -> dict:
-        """Mission settings from the page only (review r2_H #1): drag_n, tow_limit_n (max 50 N at the dart, D51), check_n,
-        retrieve_limit_n. Base tuning and calibration stay on the CLI (python3 -m grappstar base cmd ...)."""
-        # D51: the tow cap at the dart is 50 N (the muzzle push on the carriage stays under the spring preload; the
-        # firmware refuses more with BAD_ARG)
-        limits = {"tow_limit_n": (1, 50), "check_n": (1, 50), "retrieve_limit_n": (1, 50)}
-        if key not in ("drag_n",) + tuple(limits):
+        """Mission settings from the page only (review r2_H #1): tow_limit_n (max 50 N at the dart; the firmware refuses
+        more), check_n, retrieve_limit_n, range_m (how far out the dart lands, measured; 0 = computed) and the drag_in
+        switch. Base tuning and calibration stay on the CLI (python3 -m grappstar base cmd ...)."""
+        limits = {"tow_limit_n": (1, 50), "check_n": (1, 50), "retrieve_limit_n": (1, 50), "range_m": (0, 12)}
+        if key == "drag_in":                # allowed at any time: switching it off ends a running wind-in
+            self.cfg.mission.drag_in = val in (True, 1, "1", "true", "on")
+            return {"ok": True, "msg": f"gentle wind-in while drilling: {'on' if self.cfg.mission.drag_in else 'off'}"}
+        if key not in limits:
             return {"ok": False, "msg": f"unknown setting {key} (base settings: use the CLI)"}
         if self._busy() and key != "tow_limit_n":
             return {"ok": False, "msg": "mission running"}
         v = float(val)
-        if key in limits and not (limits[key][0] <= v <= limits[key][1]):
-            return {"ok": False, "msg": f"{key} must be {limits[key][0]} to {limits[key][1]} N"}
-        if key == "drag_n" and not (self.bal.drag[0] <= v <= self.bal.drag[-1]):
-            return {"ok": False, "msg": f"drag must be {self.bal.drag[0]} to {self.bal.drag[-1]} N (ballistics table)"}
+        if not (limits[key][0] <= v <= limits[key][1]) or (key == "range_m" and 0 < v < 1):
+            return {"ok": False, "msg": "range_m must be 0 (computed) or 1 to 12 m" if key == "range_m" else
+                    f"{key} must be {limits[key][0]} to {limits[key][1]} N"}
         setattr(self.cfg.mission, key, v)
         if self.target:
             self._update_solution()
@@ -463,13 +472,16 @@ class App:
         self._update_solution()
         return self.target
 
+    def _expected_m(self) -> float:
+        """How far out the dart lands: the measured distance when it was entered, else the computed one."""
+        return float(self.cfg.mission.range_m or self.bal.at_pitch(self.cfg.mission.rail_deg)["range_m"])
+
     def _update_solution(self) -> None:
+        """How to place the rover for this target (the rail is fixed: there is nothing to aim)."""
         t = self.target
         if t and t.get("range_m"):
-            s = self.bal.solve(t["range_m"], self.cfg.mission.drag_n)
-            t["solution"] = s.to_dict()
-            t["reachable"] = s.reachable
-            t["pitch_deg"] = s.pitch_deg
+            t["move"] = placement(t, self._expected_m(), self.cfg.mission.range_tol_m)
+            t["in_place"] = not t["move"]
 
     def act_target_click(self, u: float, v: float, cam: str = "rover") -> dict:
         if cam != "rover":
@@ -501,11 +513,6 @@ class App:
         self._update_solution()
         return {"ok": True, "msg": self.target["msg"], "target": self.target}
 
-    def _last_shot_pitch(self):
-        """The rail pitch of the last shot (D51: the fixed rail angle)."""
-        shot = getattr(self.mission, "shot", None) or {}
-        return shot.get("pitch_actual") or shot.get("pitch_deg")
-
     def act_analyse(self) -> dict:
         """Re-run the landing analysis on the dart video buffer (manual use)."""
         from .analysis import run_post_flight
@@ -520,8 +527,8 @@ class App:
         d = self.run_dir or self._new_run()
         m = self.cfg.mission
         res = run_post_flight(frames, fl, d, terrain_model=self.terrain_model, clock_offset_s=self.dart.clock_offset(),
-                              dart_lens=m.dart_lens, video_latency_s=m.video_latency_s, drag_n=m.drag_n,
-                              aim_pitch_deg=self._last_shot_pitch())
+                              dart_lens=m.dart_lens, video_latency_s=m.video_latency_s, aim_pitch_deg=m.rail_deg,
+                              ballistics=self.bal.with_range(m.range_m, m.rail_deg) if m.range_m else self.bal)
         self._on_results(res)
         tr = res.get("terrain") or {}
         return {"ok": True, "msg": f"{tr.get('cls')} {tr.get('score')} {tr.get('verdict')}"}

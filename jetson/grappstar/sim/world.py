@@ -98,17 +98,22 @@ class _LoopSource:
 
 class SimWorld:
     def __init__(self, seed: int = 0, landing_class: str = "hard_ground", time_scale: float = 1.0,
-                 dart_size=(720, 480), rover_size=(640, 360), target=(3.6, 5.0), fps: float = 25.0,
+                 dart_size=(720, 480), rover_size=(640, 360), target=None, fps: float = 25.0,
                  anchor_holds: bool = True):
+        from ..ballistics import Ballistics
         self.seed, self.time_scale, self.fps = seed, time_scale, fps
+        shot = Ballistics.load().at_pitch()             # the physics: where it lands, and the line that runs off the drum after
+        self.loose_after = shot["overrun_m"]
+        target = target or (round(shot["range_m"], 1), 5.0)
         self.anchor_holds = anchor_holds
         self.world = World()
         self.world.on_fire = self._on_fire
         a, b = pipe_pair()
         self.mock_base = MockBase(a, time_scale=time_scale, world=self.world).start()
-        self.mock_base.tension_cal = True   # a bench-calibrated base: D51 has no load cell, the tow needs it
+        self.mock_base.tension_cal = True   # a bench-calibrated base: the tow needs it
         self.base_end = b
         self.mock_dart = MockDart(time_scale=time_scale).start()
+        self.mock_dart.drill_s = 20.0       # drilling in takes a while: time for the gentle wind-in
         self.dart_host = self.mock_dart.host
         self.t_fire: Optional[float] = None
         self.target = target
@@ -126,21 +131,14 @@ class SimWorld:
         self._stop = threading.Event()
         threading.Thread(target=self._sync, name="sim-sync", daemon=True).start()
 
-    def _v0_for(self, pitch: float) -> float:
-        try:
-            from ..ballistics import Ballistics
-            return float(Ballistics.load().at_pitch(pitch).get("v_muzzle") or 7.1)
-        except Exception:
-            return 7.1
-
     def _prerender(self, pitch: float = 34.0) -> None:
-        """Render the dart flight for the launch pitch (D51: the fixed 34 deg rail)."""
-        from .flight_video import render_flight
+        """Render the dart flight for the fixed 34 deg rail."""
+        from .flight_video import render_flight, table_speed
         self._rendering = True
         try:
             frames, truth = render_flight(seed=self.seed, fps=self.fps, landing_class=self.landing_class,
                                           size=self.dart_size, dropouts=True, landed_s=3.0,
-                                          pitch_deg=pitch, v0=self._v0_for(pitch), rest="flat")
+                                          pitch_deg=pitch, v0=table_speed(pitch), rest="flat")
         finally:
             self._rendering = False
         if self.t_fire is not None and self._ready.is_set():
@@ -184,6 +182,7 @@ class SimWorld:
     def _on_land(self) -> None:
         self.mock_dart.land()
         self.world.dart = "free"
+        self.world.loose_m = self.loose_after   # line that runs off the drum after the landing
 
     def _rearm_video(self) -> None:
         """After the dart is home again, show the rail view for the next shot."""
@@ -203,25 +202,16 @@ class SimWorld:
             self._stop.wait(0.05)
 
     def _sync_once(self) -> None:
-        last = self._sync_last
-        if True:
-            ph = self.mock_dart.phase
-            if ph != last:
-                if ph == "ANCHORED" and self.anchor_holds:
-                    self.world.dart = "anchored"
-                    self.world.slack_m = 0.3
-                elif ph in ("RELEASING", "IDLE", "FAULT") and self.world.dart == "anchored":
-                    self.world.dart = "free"
-                self._sync_last = ph
-            # D51: the rail is fixed, so the rendered pitch only changes if the mock reports another rail angle
-            mb = self.mock_base
-            tgt = getattr(mb, "rail_deg", 34.0)
-            if (self._ready.is_set() and not self._rendering and self.t_fire is None and self.rendered_pitch is not None
-                    and tgt is not None and abs(tgt - self.rendered_pitch) > 1.0):
-                self._rendering = True
-                threading.Thread(target=self._prerender, args=(float(tgt),), name="sim-render", daemon=True).start()
-            if self.t_fire is not None and self.world.dart == "seated" and time.time() - self.t_fire > 5.0:
-                self._rearm_video()
+        ph = self.mock_dart.phase
+        if ph != self._sync_last:
+            if ph == "ANCHORED" and self.anchor_holds:
+                self.world.dart = "anchored"
+                self.world.slack_m = max(0.0, self.world.loose_m)   # what the wind-in has left loose
+            elif ph in ("RELEASING", "IDLE", "FAULT") and self.world.dart == "anchored":
+                self.world.dart = "free"
+            self._sync_last = ph
+        if self.t_fire is not None and self.world.dart == "seated" and time.time() - self.t_fire > 5.0:
+            self._rearm_video()
 
     def rover_advance(self, m: float) -> None:
         """The rover drove m metres toward the dart: slack appears in the line."""
@@ -256,8 +246,8 @@ class SimWorld:
     def rover_source(self):
         return _LoopSource(lambda: self._jitter(self._rover_img), 15.0, "sim-rovercam")
 
-    def base_client(self) -> BaseClient:
-        return BaseClient(self.base_end, reconnect_s=0.1)
+    def base_client(self, keepalive_s: float = 0.0) -> BaseClient:
+        return BaseClient(self.base_end, reconnect_s=0.1, keepalive_s=keepalive_s)
 
     def close(self) -> None:
         self._stop.set()

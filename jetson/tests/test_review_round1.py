@@ -261,6 +261,9 @@ def test_cli_base_reel_is_bounded(monkeypatch):
             sent.append((name, kw))
             return {"ok": True}
 
+        def event_mark(self):
+            return 0
+
         def close(self):
             pass
     monkeypatch.setattr(cli, "_base_client", lambda a: C())

@@ -1,6 +1,5 @@
-"""Simulated D51 base station that speaks contract C1 like the real firmware (firmware/base/grappstar_base/base_logic.h,
-fw "base-2.0.0", base/spec/D51.md): one wiper, FORWARD cocks and fires, BACKWARD winds the spincast reel. Fixed rail,
-no drum, no aim, no load cell.
+"""Simulated base station that speaks contract C1 like the real firmware (firmware/base/grappstar_base/base_logic.h,
+fw "base-3.0.0", base/spec/D51.md v3): one wiper motor, FORWARD cocks and fires, BACKWARD winds line on the winch drum.
 
 Run it in-process (connected to BaseClient through a pipe) or on a pseudo terminal so the real client (or a terminal
 program) can open it like the USB port:
@@ -10,13 +9,15 @@ program) can open it like the USB port:
 Commands, refusals, events, telemetry keys, states and phases follow base_logic.h. jetson/tools/basesim runs the real
 firmware logic for comparison. The mechanics are simplified:
 
-- Launch (FORWARD): "cock" draws the carriage to the cock stop (395 wiper deg from rest; SW_HOME opens at 9), then
-  the take-up winds the cock slack in (BACKWARD at 30 percent until takeup_m, 0.26 m, of line is wound since the cock
-  ended, or earlier when the tension reaches takeup_n, 3 N): COCKED {seated}, then READY {taut, by, wound_m}. "fire" runs on to the release (432.7: FIRED, the World's dart flies) and resets to rest (RESET).
-- Reel (BACKWARD, the rotor at 1.25 x the wiper winds at the spool pack radius): "reel" until stop (LIMIT, not
-  holding, at max_n), "tow" / reel until tension (LIMIT holding, state HOLD), "retrieve" / reel until seated (full duty
-  down to 1.5 m of line, then 30 percent until the dart seats in the carriage: SEATED; FAULT DART_STUCK over max_n,
-  default 20 N, or after max_s). The tension comes from the attached World (dart seated, flying, free, anchored).
+- Launch: "cock" draws the carriage in 24 steps of 17.125 deg (forward through 36 deg of play, then the draw), each
+  followed by a take-up (backward: the clutch, then the loose line). COCKED {seated} and READY {taut, steps} come
+  together at the end, about a minute later. "fire" draws on to full draw, takes up once more and runs to the release
+  (FIRED, the World's dart flies), then turns to rest (RESET).
+- Winding: "reel" until stop (LIMIT, not holding, at max_n), "tow" / reel until tension (LIMIT holding, state HOLD),
+  "retrieve" / reel until seated (full duty down to 1.5 m of line, then 30 percent until the dart seats in the
+  carriage: SEATED; FAULT DART_STUCK over max_n, default 20 N, or after max_s), "creep" (the gentle wind-in while the
+  dart drills: the loose line, then short pulses; ends by length, tension or 1.5 s without a keep-alive). The tension
+  comes from the attached World (dart seated, flying, free, anchored).
 - Faults: inject_fault(code) or arm one with fail_next[cmd] = code (raised part way through that command's motion).
 
 Times run on a scaled clock (time_scale) so tests can go faster than real life.
@@ -31,9 +32,9 @@ import threading
 import time
 from typing import Any, Callable, Dict, Optional
 
-from .base import MAX_LINE, PipeEnd, pipe_pair, tow_cap_n
+from .base import MAX_LINE, PipeEnd, pipe_pair
 
-FW = "base-2.0.0"
+FW = "base-3.0.0"
 
 
 _PARAMS_GEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "firmware", "base",
@@ -71,85 +72,110 @@ def _p(name: str, default: float) -> float:
     return float(v) if isinstance(v, (int, float)) else default
 
 
-PARAMS_VERSION = str(_P.get("P_VERSION", "1.6.0-D51"))
+PARAMS_VERSION = str(_P.get("P_VERSION", "1.7.0-D51"))
 
-STATES = ("IDLE", "READY", "COCK", "TAKE_UP", "FIRE", "REEL", "TOW", "RETRIEVE", "HOLD", "JOG", "FAULT")
+STATES = ("IDLE", "READY", "COCK", "FIRE", "REEL", "TOW", "RETRIEVE", "CREEP", "HOLD", "JOG", "FAULT")
 PHASES = ("REST", "COCKING", "COCKED", "FIRING", "RESETTING")
-FAULTS = ("STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT", "BAD_STATE", "DART_STUCK")
+FAULTS = ("STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT", "BAD_STATE", "DART_STUCK",
+          "CURRENT_SENSOR")
 SW_KEYS = {"H": "SW_HOME", "S": "SW_SEATED", "I": "SW_INDEX"}
-# ---- wiper (45 rpm free = 270 deg/s at full duty)
-N0_DPS = 270.0
-# ---- shot cycle (wiper deg forward from rest, one big gear turn per shot; params D51 via params_gen.h)
+# ---- the main shaft (all angles are main shaft degrees)
+N0_RPM = _p("P_MAIN_N0_RPM", 16.364)
+N0_DPS = N0_RPM * 6.0
+PLAY_DPS, DRAW_DPS, SLOW_DPS, WIND_DPS, RESET_DPS, JOG_DPS, TOW_DPS = 55.0, 130.0, 40.0, 80.0, 200.0, 140.0, 25.0
+TURN_S = 0.45                   # a change of direction: run-down, 300 ms pause, soft start
+# ---- shot cycle (big gear angle, one turn per shot; params D51 via params_gen.h)
 CYCLE_DEG = _p("P_D51_SHOT_CYCLE_DEG", 553.8)
 HOME_OPEN_DEG = _p("P_D51_SHOT_HOME_OPEN_DEG", 9.0)
-COCK_STOP_DEG = _p("P_D51_SHOT_COCK_STOP_DEG", 395.0)
+COCK_STOP_DEG = _p("P_D51_SHOT_COCK_STOP_DEG", 411.0)
+FULL_DRAW_DEG = _p("P_D51_SHOT_FULL_DRAW_DEG", 424.8)
+FIRE_STOP_DEG = _p("P_D51_SHOT_FIRE_STOP_DEG", 428.5)
 RELEASE_DEG = _p("P_D51_SHOT_RELEASE_DEG", 432.7)
+STEP_DEG = _p("P_D51_COCK_STEPS_STEP_DEG", 17.125)
+MM_PER_DEG = _p("P_D51_COCK_STEPS_MM_PER_DEG", 0.567)
+PLAY_DEG = _p("P_D51_COCK_STEPS_PLAY_DEG", 36.0)
+CLUTCH_DEG = _p("P_D51_COCK_STEPS_CLUTCH_DEG", 29.33)
 REST_EARLY_DEG = 25.0           # the reset stops this far before the rest
-COCK_SLOW_DEG = 60.0
-STROKE_M = 0.2409               # carriage travel from the first tooth to the release
+SLOW_ZONE_DEG = 70.0
 TOKEN_S = 3.0
 JOG_MAX_MS = 1500
-# ---- reel: rotor turns per wiper turn, line wound at the spool pack radius (params D51: 1.25, 18 mm empty, 25.5 mm
-# full, 20 m)
-ROTOR_RATIO = _p("P_D51_REEL_ROTOR_RATIO", 1.25)
-R_EMPTY = _p("P_D51_REEL_SPOOL_R_EMPTY", 18.0) / 1000.0
-R_FULL = _p("P_D51_REEL_SPOOL_R_FULL", 25.5) / 1000.0
-LINE_TOTAL_M = _p("P_D51_REEL_LINE_M", 20.0)
-TAKEUP_DUTY, TAKEUP_M = 77 / 255.0, 0.26
+# ---- winch drum: turns per main shaft turn, line wound at the pack radius
+ROTOR_RATIO = _p("P_D51_REEL_ROTOR_RATIO", 1.875)
+R_EMPTY = _p("P_D51_REEL_SPOOL_R_EMPTY", 20.0) / 1000.0
+R_FULL = _p("P_D51_REEL_SPOOL_R_FULL", 29.0) / 1000.0
+LINE_TOTAL_M = _p("P_D51_REEL_LINE_M", 12.0)
 APPROACH_DUTY, SEAT_SLOW_M = 77 / 255.0, 1.5
 LINE_K = 400.0                  # N per metre once an anchored line is taut
 SEAT_K = 3000.0                 # N per metre once the dart presses the pusher
 LIMIT_N = _p("P_D51_TENSION_TOW_LIMIT_N", 40.0)
 LIMIT_MAX_N = _p("P_D51_TENSION_TOW_LIMIT_MAX_N", 50.0)
 APPROACH_N = _p("P_D51_TENSION_APPROACH_N", 20.0)
-TAKEUP_N = _p("P_D51_TENSION_TAKEUP_N", 3.0)
+TAKEUP_N = _p("P_D51_TENSION_TAKEUP_N", 5.0)
 JOG_MAX_N = 10.0
-K_N_PER_A = _p("P_D51_TENSION_K_N_PER_A", 13.2)
-TOW_CAP_M40 = _p("P_D51_TENSION_TOW_CAP_M_N40", 1.6)   # D51g close-tow cap: 40 N only with the dart beyond this
-TOW_CAP_M50 = _p("P_D51_TENSION_TOW_CAP_M_N50", 2.4)   # ... 50 N beyond this
+K_N_PER_A = _p("P_D51_TENSION_K_N_PER_A", 17.0)
 RAIL_DEG = _p("P_D51_RAIL_DEG", 34.0)
 TENSION_OFFSET_N = _p("P_D51_TENSION_OFFSET_N", -1.5)
+LIP_DROP_M, TOW_PUSH_MAX_N, LINE_IN_BASE_M = _p("P_PHYS_LIP_DROP_M", 0.566), _p("P_PHYS_TOW_PUSH_MAX_N", 17.93), 0.3
+LINE_GAIN, SPRINGS, TOW_PUSH_SPRINGS = _p("P_PHYS_LINE_GAIN", 1.091), int(_p("P_PHYS_SPRINGS", 3)), _p("P_PHYS_TOW_PUSH_SPRINGS", 2)
 TENSION_IGNORE_S = 0.08
-REEL_MIN_DUTY = 70 / 255.0
+REEL_MIN_DUTY, TOW_FULL_SPEED_N, TOW_FULL_SPEED_M = 70 / 255.0, 55.0, 4.0
 REEL_MAX_S = 240.0
-MPS_PER_DUTY, MPS_OFF = 0.13, 0.01   # config.h: slowest line speed = 0.13 x duty - 0.01 m/s
-APPROACH_MIN_S, APPROACH_UNKNOWN_S = 20.0, 600.0
+APPROACH_MIN_S, APPROACH_UNKNOWN_S, LINE_ERR_M = 20.0, 600.0, 1.0
+# ---- the gentle wind-in (config.h creep*)
+CREEP_PULSE_M, CREEP_PERIOD_S, CREEP_M, CREEP_SLACK_MAX_M = 0.010, 0.8, 0.15, 2.0
+CREEP_TAUT_N, CREEP_MAX_N, CREEP_MAX_N_CAP, CREEP_HOLD_S = 3.0, 6.0, 12.0, 1.5
+CREEP_SLACK_DUTY, CREEP_FAST_FROM_M, CREEP_FAST_FRAC = 160 / 255.0, 0.04, 0.6
 # ---- power, protocol
 VBAT_PRESENT, VBAT_LOW = 6.0, 9.9
 TEL_SLOW_S, TEL_FAST_S = 0.10, 0.05
 FACTORY = dict(limit_n=LIMIT_N, k_n_per_a=K_N_PER_A, tension_offset_n=TENSION_OFFSET_N,
-               free_a=_p("P_WIPER_FREE_A", 1.5), amps_per_volt=12.5, offset_a=0.0,
-               trip_a=_p("P_D51_TRIPS_A_REEL_IN", 5.0), cock_trip_a=_p("P_D51_TRIPS_A_COCK", 6.5),
+               free_a=_p("P_MAIN_FREE_A", 1.5), amps_per_volt=12.5, offset_a=0.0,
+               trip_a=_p("P_D51_TRIPS_A_REEL_IN", 5.0), cock_trip_a=_p("P_D51_TRIPS_A_COCK", 8.0),
                tow_trip_a=_p("P_D51_TRIPS_A_TOW", 6.5), vbat_low=VBAT_LOW, cock_stop_deg=COCK_STOP_DEG,
-               takeup_n=TAKEUP_N, takeup_m=TAKEUP_M)
+               takeup_n=TAKEUP_N, springs=SPRINGS)
 KEY_RANGES = dict(limit_n=(1, LIMIT_MAX_N), k_n_per_a=(0.1, 200), tension_offset_n=(-50, 50), free_a=(0, 10),
                   amps_per_volt=(1, 200), offset_a=(0, 5), line_m=(0, 100), trip_a=(3, 19), cock_trip_a=(3, 19),
-                  tow_trip_a=(3, 19), vbat_low=(6, 12), cock_stop_deg=(300, RELEASE_DEG - 30), takeup_n=(0.5, 15),
-                  takeup_m=(0.05, 1.0), host_timeout_s=(0, 600))
+                  tow_trip_a=(3, 19), vbat_low=(6, 12), cock_stop_deg=(300, FULL_DRAW_DEG - 5), takeup_n=(0.5, 15), springs=(0, SPRINGS),
+                  host_timeout_s=(0, 600))
 LIVE_KEYS = ("k_n_per_a", "tension_offset_n", "free_a", "amps_per_volt", "offset_a", "trip_a", "cock_trip_a",
-             "tow_trip_a", "cock_stop_deg", "takeup_n", "takeup_m")
+             "tow_trip_a", "cock_stop_deg", "takeup_n", "springs")
+
+
+def tow_cap_n(line_m: Optional[float], springs: float = SPRINGS) -> float:
+    """The close-tow cap at the dart (base_logic.h towCapN): the line's turn over the sled's nose pushes the
+    carriage back by T (LINE_GAIN - cos(rail + atan(drop / d))) for a dart d metres ahead; two springs hold
+    TOW_PUSH_MAX_N of that, one half. line_m unknown (None): the dart counts as at the nose (the lowest cap)."""
+    d = max(0.0, float(line_m) - LINE_IN_BASE_M) if line_m is not None else 0.0
+    push = LINE_GAIN - math.cos(math.radians(RAIL_DEG) + math.atan(LIP_DROP_M / max(d, 0.01)))
+    held = TOW_PUSH_MAX_N * min(1.0, max(1.0, springs) / TOW_PUSH_SPRINGS)
+    return min(held / max(push, 1e-3), LIMIT_MAX_N)
 
 
 def r_pack(line_out_m: Optional[float]) -> float:
-    """Spool pack radius (m) with line_out_m off the spool (None: the empty spool, as the firmware assumes)."""
+    """Pack radius (m) with line_out_m off the drum (None: the empty drum, as the firmware assumes)."""
     on = 0.0 if line_out_m is None else min(max(LINE_TOTAL_M - line_out_m, 0.0), LINE_TOTAL_M)
     return math.sqrt(R_EMPTY ** 2 + (R_FULL ** 2 - R_EMPTY ** 2) * on / LINE_TOTAL_M)
 
 
-def line_mps(duty: float, line_out_m: Optional[float] = 3.0) -> float:
-    """Line speed winding a light load at a duty."""
-    return duty * N0_DPS * ROTOR_RATIO / 360.0 * 2 * math.pi * r_pack(line_out_m)
+def m_per_deg(line_out_m: Optional[float]) -> float:
+    """Line (m) wound per main shaft degree."""
+    return ROTOR_RATIO * 2 * math.pi * r_pack(line_out_m) / 360.0
+
+
+def slow_mps(duty: float) -> float:
+    """The slowest line speed the firmware reckons with at a duty (base_logic.h lineMps)."""
+    return max(0.02, 0.75 * N0_RPM / 60.0 * ROTOR_RATIO * 2 * math.pi * R_EMPTY * duty)
 
 
 def approach_s(line_m: Optional[float], duty: float = APPROACH_DUTY) -> float:
     """retrieve time limit (base_logic.h cmdReel): the longer of 20 s and 10 + 1.5 x (the fast part at full duty plus
-    the last 1.5 m at the approach duty) at the slowest line speed; 600 s with line_m unknown."""
+    the last 1.5 m at the approach duty) at the slowest line speed, for 1 m more than line_m (an estimate); 600 s with line_m unknown."""
     if line_m is None:
         return APPROACH_UNKNOWN_S
-    v_fast = max(0.02, MPS_PER_DUTY * 1.0 - MPS_OFF)
-    v = max(0.02, MPS_PER_DUTY * max(duty, REEL_MIN_DUTY) - MPS_OFF)
+    line_m += LINE_ERR_M
     fast = max(0.0, line_m - SEAT_SLOW_M)
-    return min(600.0, max(APPROACH_MIN_S, 10.0 + 1.5 * fast / v_fast + 1.5 * min(line_m, SEAT_SLOW_M) / v))
+    return min(600.0, max(APPROACH_MIN_S, 10.0 + 1.5 * fast / slow_mps(1.0)
+                          + 1.5 * min(line_m, SEAT_SLOW_M) / slow_mps(max(duty, REEL_MIN_DUTY))))
 
 
 def _n(v: Optional[float], dec: int):
@@ -168,33 +194,33 @@ class World:
 
     dart: "seated" (in the carriage), "flying", "free" (on the ground, not anchored), "anchored".
     slack_m: line that must come in before the line goes taut (anchored dart).
+    loose_m: loose line on the ground of a landed ("free") dart: comes in before the dart moves.
     """
 
     def __init__(self):
         self.dart = "seated"
         self.slack_m = 0.3
+        self.loose_m = 0.0
         self.flight: Optional[Callable[[float], float]] = None   # t since fire -> line out (m); None = default
         self.on_fire: Optional[Callable[[], None]] = None
         self.drag_free_n = 2.0      # pull needed to drag a free dart home
 
     def default_flight(self, t: float) -> float:
-        """Line out after fire: the dart lands at about 4.2 m (34 deg rail) after about 1 s."""
-        return min(4.2, 7.0 * t * (1.0 - 0.25 * t)) if t < 1.0 else 4.2
+        """Line out after fire: the dart lands at about the physics range (about 6 m, 34 deg rail) after about 1 s."""
+        r, tf = _p("P_PHYS_RANGE_M", 5.953), _p("P_PHYS_T_FLIGHT_S", 0.974)
+        return r * min(1.0, max(0.0, t) / tf)
 
 
 class MockBase:
-    def __init__(self, transport: Any = None, time_scale: float = 1.0, load_cell: bool = False,
-                 world: Optional[World] = None, seed: int = 0, tel_hz: float = 10.0, fresh: bool = False,
-                 seat_ends_any_reel: bool = False, drum_at: str = ""):
-        """fresh=True: a new build with no flash record (the rest position in the gap unknown). load_cell, drum_at
-        and seat_ends_any_reel are accepted for older callers and ignored (D51 has no load cell and no drum)."""
+    def __init__(self, transport: Any = None, time_scale: float = 1.0, world: Optional[World] = None, seed: int = 0,
+                 tel_hz: float = 10.0, fresh: bool = False):
+        """fresh=True: a new build with no flash record (the rest position in the gap unknown)."""
         if transport is None:
             transport, self.client_end = pipe_pair()
         else:
             self.client_end = None
         self.tr = transport
         self.scale = float(time_scale)
-        self.load_cell = False
         self.world = world or World()
         self.rng = random.Random(seed)
         self.tel_hz = tel_hz
@@ -209,13 +235,12 @@ class MockBase:
         self.phase = "REST"
         self.cock_deg = 0.0                 # truth: launch train angle inside the shot cycle
         self.cock_known = not fresh
-        self.phase_hint = -1.0              # (kept for older tests)
         self.taken_up = False
         self.taut = False
-        self.near_release = False
         self.seated_at_cock = False         # seatedAtCock: SW_SEATED read as the cock started (counts while drawn)
-        self.slack_cock = 0.0               # line slack made by the cock (m)
-        self.tu_wound_m = 0.0               # line wound since the cock ended (the take-up counts from there)
+        self.slack_cock = 0.0               # loose line made by the draw and not wound in yet (m)
+        self.steps = 0                      # steps of the running (or last) cock or fire
+        self.idle_amps = 0.0                # test hook: what the current sensor reads with the motor off
         self.token: Optional[int] = None
         self.token_t = 0.0
         self.token_expired = False
@@ -231,9 +256,10 @@ class MockBase:
         self.vbat0 = 12.4
         self.vbat = 12.4
         self.require_seated = True
-        self.require_taut = False           # bench option (the take-up stops by wound length)
+        self.require_taut = False           # bench option
         self.vbat_wired = True
         self.settings: Dict[str, float] = dict(FACTORY, host_timeout_s=0.0)
+        self.creep_hold_s = CREEP_HOLD_S * max(1.0, time_scale)     # both host watchdogs run in real time: the client does
         self.ev_drops = 0
         self.tension_cal = False
         self.hold_tow = False
@@ -288,7 +314,7 @@ class MockBase:
         return "READY" if self.state == "IDLE" and self.ready() else self.state
 
     def cock_stop(self) -> float:
-        return min(self.settings["cock_stop_deg"], RELEASE_DEG - 30.0)
+        return min(self.settings["cock_stop_deg"], FULL_DRAW_DEG - 5.0)
 
     def k_now(self) -> float:
         if self.line_known:
@@ -367,7 +393,7 @@ class MockBase:
     # ------------------------------------------------ telemetry and events
     def telemetry(self, lean: bool = False) -> dict:
         d1, d2 = (0, 1) if lean else (1, 2)
-        winding = self.state in ("TOW", "HOLD", "REEL", "RETRIEVE", "TAKE_UP") or (
+        winding = self.state in ("TOW", "HOLD", "REEL", "RETRIEVE", "CREEP") or (
             self.state == "JOG" and self.op.get("dir") == -1)
         tel: Dict[str, Any] = {
             "state": self.state_name(), "phase": self.phase,
@@ -376,6 +402,8 @@ class MockBase:
             "line_m": _n(self.line_est, d2) if self.line_known else None,
             "tension_n": _n(self.tension, d1) if winding else None,
             "sw": self.sw(), "fault": self.fault, "vbat": _n(self.vbat, 1) if self.vbat_wired else None}
+        if self.state in ("COCK", "FIRE"):
+            tel["step"] = self.steps
         if lean:
             tel = {k: v for k, v in tel.items() if v is not None}
             tel["lean"] = True
@@ -401,19 +429,25 @@ class MockBase:
     # ------------------------------------------------ faults
     def _settle_phase(self) -> None:
         if self.phase == "FIRING":
-            self.phase, self.near_release = "COCKED", True
+            self.phase = "COCKED"
         elif self.phase == "RESETTING":
             self.phase = "REST"
-        if self.phase == "COCKING" and self.cock_deg >= self.cock_stop() - 1:
+        if self.phase == "COCKING" and self.cock_deg >= self.cock_stop() - 0.5 * STEP_DEG:
             self.phase = "COCKED"
-        if self.phase == "REST":
-            self.near_release = False
+        if self.drawn() and self.slack_cock > 0.0015:
+            self.taken_up = False                  # stopped with loose line: "cock" winds it in first
 
-    def raise_fault(self, code: str, drum_to_neutral: bool = True, why: Optional[str] = None) -> None:
+    def raise_fault(self, code: str, why: Optional[str] = None) -> None:
         if self.state == "FAULT":
             return
         self.fault, self.fault_why = code, why or f"injected {code}"
+        if self.phase == "RESETTING" and code in ("STALL", "OVERCURRENT", "SWITCH_DISAGREE"):
+            self.phase, self.cock_known, self.taken_up = "COCKED", False, False   # treated as still drawn
         self._settle_phase()
+        if code == "ANGLE_SENSOR":                 # the count is lost: a drawn launcher counts as cocked, not taken up
+            self.cock_known = False
+            if self.drawn():
+                self.phase, self.taken_up = "COCKED", False
         self.token = None
         self.evt("FAULT", code=code, why=self.fault_why)
         if code == "STALL":
@@ -442,7 +476,7 @@ class MockBase:
         self._world_step(dt)
         if self.token is not None and self.sim_t - self.token_t > TOKEN_S:
             self.token, self.token_expired = None, True
-        hto = self.settings.get("host_timeout_s", 0.0)
+        hto = self.settings.get("host_timeout_s", 0.0) * max(1.0, self.scale)
         if hto > 0 and self.moving() and self.sim_t - self.last_rx_t > hto:
             self._cmd_stop(False)
             self.evt("ABORTED", what="HOST", why="host silent")
@@ -450,12 +484,12 @@ class MockBase:
         st = self.state
         if st == "COCK":
             self._cock_step(dt)
-        elif st == "TAKE_UP":
-            self._takeup_step(dt)
         elif st == "FIRE":
             self._fire_step(dt)
         elif st in ("REEL", "TOW", "RETRIEVE"):
             self._reel_step(dt)
+        elif st == "CREEP":
+            self._creep_step(dt)
         elif st == "JOG":
             self._jog_step(dt)
         if self.state in ("IDLE", "HOLD", "FAULT"):
@@ -482,8 +516,8 @@ class MockBase:
             return True
         return False
 
-    def _wiper(self, direction: int, duty: float, dt: float, load_a: float = 0.0) -> float:
-        dps = N0_DPS * duty * (0.7 if load_a > 2.0 else 1.0)
+    def _shaft(self, direction: int, dps: float, dt: float, load_a: float = 0.0) -> float:
+        """The main shaft turns at dps for dt: returns the angle."""
         self.wiper_deg += direction * dps * dt
         self.rpm = direction * dps / 6.0
         self.amps = self.settings["free_a"] + load_a
@@ -495,67 +529,109 @@ class MockBase:
         self.state, self.op = "IDLE", {}
         self.rpm = self.amps = 0.0
 
-    # ---- launch
+    # ---- launch: cock and fire run in steps, forward (the play, then the big gear) and backward (the clutch, then the line)
+    def _start_seg(self, d: int) -> None:
+        self.op.update(seg=d, run=0.0, pause=TURN_S, cock0=self.cock_deg, slack0=self.slack_cock, wound=0.0)
+        self.steps += d == 1
+
+    def _paused(self, dt: float) -> bool:
+        """The motor stands still while it changes direction."""
+        if self.op["pause"] <= 0:
+            return False
+        self.op["pause"] -= dt
+        self.op["t"] = self.op.get("t", 0.0) + dt
+        self.rpm = self.amps = 0.0
+        return True
+
+    def _forward(self, dt: float) -> None:
+        if self._paused(dt):
+            return
+        o = self.op
+        play = o["run"] < PLAY_DEG
+        slow = self.phase == "FIRING" or self.cock_deg > self.cock_stop() - SLOW_ZONE_DEG
+        load = 0.0 if play or self.cock_deg < HOME_OPEN_DEG else 1.0 + 3.0 * min(1.0, self.cock_deg / FULL_DRAW_DEG)
+        d = self._shaft(1, PLAY_DPS if play else SLOW_DPS if slow else DRAW_DPS, dt, load)
+        o["run"] += d
+        if play:
+            return
+        before = self.cock_deg
+        self.cock_deg += d
+        if before < HOME_OPEN_DEG <= self.cock_deg and self.phase == "REST":
+            self.phase, self.cock_known, o["cock0"] = "COCKING", True, 0.0
+        if self.drawn():
+            self.slack_cock += max(0.0, min(self.cock_deg, FULL_DRAW_DEG) - min(max(before, 0.0), FULL_DRAW_DEG)) \
+                * MM_PER_DEG / 1000.0
+
+    def _take_up(self, dt: float) -> bool:
+        """Wind the loose line in: True when the line is tight, or enough of it is wound (nothing on the line)."""
+        if self._paused(dt):
+            return False
+        o = self.op
+        d = self._shaft(-1, WIND_DPS if self.slack_cock > 0.0025 else REEL_MIN_DUTY * N0_DPS, dt)
+        o["run"] += d
+        if o["run"] <= CLUTCH_DEG:
+            return False
+        line = d * m_per_deg(self.line_m)
+        o["wound"] += line
+        self.slack_cock -= line
+        self.tension = max(0.0, -self.slack_cock * SEAT_K) if self.world.dart == "seated" else 0.0
+        self.taut = self.tension >= self.settings["takeup_n"]
+        if not self.taut and o["wound"] < o["slack0"] + 22.0 * m_per_deg(self.line_m):
+            return False
+        self.slack_cock = 0.0
+        return True
+
     def _cock_step(self, dt: float) -> None:
         if self._maybe_fail("cock"):
             return
-        duty = 140 / 255.0 if self.cock_deg >= self.cock_stop() - COCK_SLOW_DEG else 1.0
-        before = self.cock_deg
-        self.cock_deg += self._wiper(1, duty, dt, load_a=2.0 + 1.2 * max(0.0, self.cock_deg) / RELEASE_DEG)
-        if before < HOME_OPEN_DEG <= self.cock_deg:
-            self.phase, self.cock_known = "COCKING", True
-        if self.world.dart == "seated":
-            self.slack_cock = STROKE_M * max(0.0, self.cock_deg - HOME_OPEN_DEG) / (RELEASE_DEG - HOME_OPEN_DEG)
-        if self.cock_deg >= self.cock_stop() - 1.0:
-            self.phase = "COCKED"
-            self.evt("COCKED", ok=True, cock_deg=_n(self.cock_deg, 1), seated=self.seated_at_cock)
-            self.tu_wound_m = 0.0
-            self._start_takeup()
-
-    def _start_takeup(self) -> None:
-        self.state, self.op = "TAKE_UP", {"wound": 0.0, "t": 0.0}
-        self.taut = False
-
-    def _takeup_step(self, dt: float) -> None:
-        if self._maybe_fail("cock"):
-            return
-        d = self._wiper(-1, TAKEUP_DUTY, dt)
-        self.op["wound"] += d
-        line = d * ROTOR_RATIO / 360.0 * 2 * math.pi * r_pack(self.line_m)
-        self.tu_wound_m += line
-        if self.world.dart == "seated":
-            self.slack_cock -= line
-            self.tension = max(0.0, -self.slack_cock * SEAT_K)
-        else:
-            self.tension = self.world.drag_free_n if self.world.dart == "free" else 0.0
-        if self.op["t"] > TENSION_IGNORE_S and self.tension >= self.settings["takeup_n"]:
-            self.taut = True
-        if self.taut or self.tu_wound_m >= self.settings["takeup_m"]:
+        if self.op["seg"] == 1:
+            self._forward(dt)
+            if self.phase == "REST" or self.cock_deg < min(self.op["cock0"] + STEP_DEG, self.cock_stop()):
+                return
+            if self.cock_deg >= self.cock_stop() - 0.5 * STEP_DEG:
+                self.phase = "COCKED"
+            self._start_seg(-1)
+        elif self._take_up(dt):
+            if self.phase != "COCKED":
+                self._start_seg(1)
+                return
             self.taken_up = True
             self._end_motion()
-            self.evt("READY", ok=True, taut=self.taut, tension_n=_n(self.tension, 1),
-                     by="tension" if self.taut else "length", wound_m=_n(self.tu_wound_m, 3))
+            self._ev_cocked()
+            self._ev_ready()
+
+    def _ev_cocked(self) -> None:
+        self.evt("COCKED", ok=True, cock_deg=_n(self.cock_deg, 1) if self.cock_known else None,
+                 seated=self.seated_at_cock)
+
+    def _ev_ready(self) -> None:
+        self.evt("READY", ok=True, taut=self.taut, **({"steps": self.steps} if self.steps else {}))
 
     def _fire_step(self, dt: float) -> None:
+        o = self.op
         if self.phase == "FIRING":
             if self._maybe_fail("fire"):
                 return
-            before = self.cock_deg
-            self.cock_deg += self._wiper(1, 1.0, dt, load_a=3.0)
-            if before < RELEASE_DEG <= self.cock_deg:
+            if o["seg"] == -1:
+                if self._take_up(dt):
+                    self._start_seg(1)
+                return
+            self._forward(dt)
+            if self.cock_deg >= RELEASE_DEG:
                 self.phase = "RESETTING"
-                self.evt("FIRED", cock_deg=_n(self.cock_deg, 1) if self.cock_known else None)
-                self.cock_known = True
-                self.taken_up = self.taut = self.seated_at_cock = self.near_release = False
-                self.tu_wound_m = 0.0
-                self.line_known = False
-                self.t_fire = self.sim_t
+                self.evt("FIRED", cock_deg=_n(self.cock_deg, 1) if self.cock_known else None, steps=self.steps)
+                self.cock_deg, self.cock_known = RELEASE_DEG, True
+                self.taken_up = self.taut = self.seated_at_cock = False
+                self.slack_cock, self.line_known, self.t_fire = 0.0, False, self.sim_t
                 if self.world.dart == "seated":
                     self.world.dart = "flying"
                     if self.world.on_fire:
                         self.world.on_fire()
+            elif not o.get("plateau") and (self.cock_deg >= FIRE_STOP_DEG - 1 or self.cock_deg - o["cock0"] >= STEP_DEG):
+                o["plateau"] = self.cock_deg >= FIRE_STOP_DEG - 1
+                self._start_seg(-1)
         elif self.phase == "RESETTING":
-            self.cock_deg += self._wiper(1, 200 / 255.0, dt, load_a=0.5)
+            self.cock_deg += self._shaft(1, min(RESET_DPS, N0_DPS), dt, load_a=0.5)
             if self.cock_deg >= CYCLE_DEG - REST_EARLY_DEG:
                 self.cock_deg -= CYCLE_DEG
                 self.phase = "REST"
@@ -567,7 +643,7 @@ class MockBase:
         w = self.world
         if w.dart == "seated":
             self.slack_cock -= wound_m
-            return max(0.0, -self.slack_cock * SEAT_K) if self.drawn() else max(0.0, -self.slack_cock * SEAT_K)
+            return max(0.0, -self.slack_cock * SEAT_K)
         if w.dart == "anchored":
             w.slack_m -= wound_m
             return max(0.0, -w.slack_m * LINE_K)
@@ -578,7 +654,8 @@ class MockBase:
                     w.dart, self.slack_cock = "seated", 0.0
                     return 0.0
                 return 60.0                      # jammed at a drawn carriage
-            return w.drag_free_n
+            w.loose_m -= wound_m
+            return w.drag_free_n if w.loose_m <= 0.0 else 0.0
         return 0.0
 
     def _reel_step(self, dt: float) -> None:
@@ -592,17 +669,14 @@ class MockBase:
             if o["t"] > o["max_s"]:
                 self.raise_fault("DART_STUCK", why=f"final approach: no SW_SEATED in {int(o['max_s'])} s")
                 return
-        elif self.state == "TOW":
-            duty = REEL_MIN_DUTY if self.tension > 0.25 * o["max_n"] else o["duty"]
         else:
             duty = o["duty"]
         if self.state != "RETRIEVE" and o["max_n"] > self.tow_cap():
             o["max_n"], o["capped"] = self.tow_cap(), True       # the dart came closer: the cap follows line_m
-        d = self._wiper(-1, duty, dt, load_a=self.tension / max(self.k_now(), 0.1))
-        wound = d * ROTOR_RATIO / 360.0 * 2 * math.pi * r_pack(self.line_m)
-        if self.line_known and self.world.dart != "seated":
-            self.line_est = max(0.0, self.line_est - wound)
-        self.tension = self._tension_after(wound)
+        if self.state == "TOW":                    # a low limit, a short line: the loose line comes in slower
+            k = min(1.0, self.line_est / TOW_FULL_SPEED_M) if self.line_known else 1.0
+            duty = min(duty, max(0.35, k * o["max_n"] / TOW_FULL_SPEED_N))
+        self.tension = self._wind(TOW_DPS if self.tension > 0.25 * o["max_n"] else duty * N0_DPS, dt)
         if o["t"] > TENSION_IGNORE_S and self.tension >= o["max_n"]:
             if self.state == "RETRIEVE":
                 self.raise_fault("DART_STUCK", why=f"final approach: tension over {o['max_n']:.0f} N")
@@ -614,9 +688,60 @@ class MockBase:
             self._end_motion()
             self.evt("ABORTED", what=what, why="timeout")
 
+    def _wind(self, dps: float, dt: float) -> float:
+        """The drum winds line in at a shaft speed (first the clutch screws in): returns the new line tension."""
+        o = self.op
+        o["run"] = o.get("run", 0.0) + self._shaft(-1, dps, dt, load_a=self.tension / max(self.k_now(), 0.1))
+        if o["run"] <= CLUTCH_DEG:
+            return self.tension
+        wound = dps * dt * m_per_deg(self.line_m)
+        o["wound"] = o.get("wound", 0.0) + wound
+        if self.line_known and self.world.dart != "seated":
+            self.line_est = max(0.0, self.line_est - wound)
+        return self._tension_after(wound)
+
     def tow_cap(self) -> float:
-        """The close-tow cap at the dart for the present line_m estimate (base_logic.h towCapN)."""
-        return tow_cap_n(self.line_est if self.line_known else None, TOW_CAP_M40, TOW_CAP_M50, RAIL_DEG, LIMIT_MAX_N)
+        """The close-tow cap at the dart for the present line_m estimate."""
+        return tow_cap_n(self.line_est if self.line_known else None, self.settings["springs"])
+
+    # ---- the gentle wind-in while the dart drills (base_logic.h tickCreep)
+    def _creep_end(self, why: str) -> None:
+        wound, n = self.op.get("wound", 0.0), self.tension
+        self._end_motion()
+        self.evt("CREEP", why=why, wound_m=_n(wound, 3), tension_n=_n(n, 1))
+
+    def _creep_step(self, dt: float) -> None:
+        if self._maybe_fail("creep"):
+            return
+        o = self.op
+        if self.sim_t >= o["until"]:
+            return self._creep_end("host silent")
+        if not self.home_closed():
+            return self._creep_end("carriage off its stop")
+        if o["wind"]:
+            fast = o["wound"] > CREEP_FAST_FROM_M
+            self.tension = self._wind((REEL_MIN_DUTY if o["taut"] else 1.0 if fast else CREEP_SLACK_DUTY) * N0_DPS, dt)
+            if self.tension >= 2 * o["max_n"]:
+                return self._creep_end("tension")
+        if not o["taut"]:                          # the part of the loose line that is loose for sure
+            felt = self.tension >= CREEP_TAUT_N
+            if felt or o["wound"] >= CREEP_FAST_FRAC * o["slack"]:
+                o.update(taut=True, wind=False, after=o["wound"] if felt else max(o["wound"], o["slack"]), pulse_t=self.sim_t)
+            return
+        if o["wind"]:                              # a pulse is running
+            if o["wound"] - o["pulse_m"] < CREEP_PULSE_M and self.sim_t - o["pulse_t"] < 0.75 * CREEP_PERIOD_S:
+                return
+            o["wind"] = False
+            o["over"] = o["over"] + 1 if self.tension >= o["max_n"] else 0
+            if o["over"] >= 2:
+                self._creep_end("tension")
+            return
+        self.rpm = self.amps = 0.0
+        if self.sim_t - o["pulse_t"] < CREEP_PERIOD_S:
+            return
+        if o["wound"] - o["after"] > CREEP_M - 0.5 * CREEP_PULSE_M:
+            return self._creep_end("length")
+        o.update(pulse_t=self.sim_t, pulse_m=o["wound"], wind=True)
 
     def _enter_limit(self, why: str, tow: bool) -> None:
         extra = {"capped": True} if self.op.get("capped") else {}
@@ -628,17 +753,14 @@ class MockBase:
 
     def _jog_step(self, dt: float) -> None:
         o = self.op
-        if o["dir"] == 1:
-            self.cock_deg += self._wiper(1, 150 / 255.0, dt, load_a=2.0)
-            if self.phase == "REST" and self.cock_deg >= HOME_OPEN_DEG:
-                self.phase, self.cock_known = "COCKING", True
-            if self.phase == "COCKING" and self.cock_deg >= self.cock_stop() - 15.0:
+        if o["dir"] == 1:                          # only as far as the first tooth
+            self._forward(dt)
+            if self.phase == "COCKING":
                 self._end_motion()
-                self.evt("ABORTED", what="JOG", why="would pass the cock stop")
+                self.evt("ABORTED", what="JOG", why="the carriage left its stop: use cock")
                 return
         else:
-            d = self._wiper(-1, 150 / 255.0, dt)
-            self.tension = self._tension_after(d * ROTOR_RATIO / 360.0 * 2 * math.pi * r_pack(self.line_m))
+            self.tension = self._wind(min(JOG_DPS, N0_DPS), dt)
             if o["t"] > TENSION_IGNORE_S and self.tension >= JOG_MAX_N:
                 self._end_motion()
                 self.evt("ABORTED", what="JOG", why="tension limit")
@@ -704,6 +826,8 @@ class MockBase:
             return "BOOTING"
         if self.vbat_wired and self.vbat < VBAT_PRESENT:
             return "NO_POWER"
+        if self.idle_amps > 2.5:
+            return "CURRENT_SENSOR"
         return None
 
     @staticmethod
@@ -721,7 +845,7 @@ class MockBase:
                 "arm": self._c_arm, "fire": self._c_fire, "reel": self._c_reel,
                 "tow": lambda m, x: self._c_reel(dict(m, until="tension"), x),
                 "retrieve": lambda m, x: self._c_reel(dict(m, until="seated"), x),
-                "jog": self._c_jog, "cal": self._c_cal, "set": self._c_set, "get": self._c_get}
+                "creep": self._c_creep, "jog": self._c_jog, "cal": self._c_cal, "set": self._c_set, "get": self._c_get}
 
     def handle(self, m: dict, extra: Optional[dict] = None) -> Optional[str]:
         """Run one command. Returns an error code or None; reply fields go into extra."""
@@ -735,8 +859,9 @@ class MockBase:
 
     def _c_status(self, m: dict, x: dict) -> Optional[str]:
         x.update(phase=self.phase, ready=self.ready(), cock_known=self.cock_known, taut=self.taut,
-                 near_release=self.near_release, seated=self.seated_ok(), edges=self.edges,
-                 peak_a=_n(self.peak_a, 1), tension_cal=self.tension_cal, fw=FW, ev_drops=self.ev_drops)
+                 seated=self.seated_ok(), edges=self.edges,
+                 peak_a=_n(self.peak_a, 1), tension_cal=self.tension_cal,
+                 springs=int(self.settings["springs"]), fw=FW, ev_drops=self.ev_drops)
         if self.fault:
             x["why"] = self.fault_why[:32]
         return None
@@ -772,28 +897,28 @@ class MockBase:
             if self.require_seated and not self.seat_contact():
                 return "NOT_SEATED"
             self.seated_at_cock = self.seat_contact()
-            self.taken_up = self.taut = self.near_release = False
-            self.slack_cock = self.tu_wound_m = 0.0
-            self.state, self.op = "COCK", {"t": 0.0}
+            self.slack_cock = 0.0
+            self._begin_cock(1)
             return None
-        if self.phase == "COCKING" and self.cock_known and self.cock_deg < self.cock_stop() - 1:
-            self.taken_up = self.taut = False
-            self.tu_wound_m = 0.0
-            self.state, self.op = "COCK", {"t": 0.0}
+        if self.home_closed():
+            return "SWITCH_DISAGREE"
+        if self.phase == "COCKING" and self.cock_known and self.cock_deg < self.cock_stop() - 0.5 * STEP_DEG:
+            self._begin_cock(-1 if self.slack_cock > 0.0015 else 1)
             return None
         self.phase = "COCKED"
-        cocked = dict(ok=True, cock_deg=_n(self.cock_deg, 1) if self.cock_known else None, seated=self.seated_at_cock)
         if self.taken_up:
-            self.evt("COCKED", **cocked)
-            self.evt("READY", ok=True, taut=self.taut, tension_n=_n(self.tension, 1))
+            self.steps = 0
+            self._ev_cocked()
+            self._ev_ready()
             return None
-        self.evt("COCKED", **cocked)
-        if self.near_release:
-            self.taken_up, self.taut = True, False
-            self.evt("READY", ok=True, taut=False, tension_n=_n(self.tension, 1))
-            return None
-        self._start_takeup()
+        self._begin_cock(-1)
         return None
+
+    def _begin_cock(self, d: int) -> None:
+        self.taken_up = self.taut = False
+        self.steps = 0
+        self.state, self.op = "COCK", {"t": 0.0}
+        self._start_seg(d)
 
     def _fire_check(self) -> Optional[str]:
         e = self._idle_check()
@@ -844,7 +969,9 @@ class MockBase:
         e = self._fire_check()
         if e:
             return e
-        self.phase, self.state, self.op = "FIRING", "FIRE", {"t": 0.0}
+        self.steps = 0
+        self.phase, self.state, self.op = "FIRING", "FIRE", {"t": 0.0, "plateau": self.cock_deg >= FIRE_STOP_DEG - 1}
+        self._start_seg(1)
         return None
 
     def _c_reel(self, m: dict, x: dict) -> Optional[str]:
@@ -856,8 +983,6 @@ class MockBase:
             until = "stop"
         if until not in ("stop", "tension", "seated"):
             return "BAD_ARG"
-        if self.drawn() and self.near_release:
-            return "NEAR_RELEASE"
         duty = self._num(m, "duty")
         if duty is None:
             duty = APPROACH_DUTY if until == "seated" else 1.0
@@ -872,9 +997,9 @@ class MockBase:
         if "max_s" in m and (max_s is None or not (5 <= max_s <= 600)):
             return "BAD_ARG"
         duty = max(duty, REEL_MIN_DUTY)
+        if self.phase != "REST":
+            return "NOT_AT_REST"
         if until == "seated":
-            if self.phase != "REST" or not self.home_closed():
-                return "NOT_AT_REST"
             if self.seat_contact():
                 if self.state == "HOLD":
                     self.state = "IDLE"
@@ -882,6 +1007,7 @@ class MockBase:
                 self.evt("SEATED")
                 return None
             ms = max_s if max_s is not None else approach_s(self.line_est if self.line_known else None, duty)
+            self.tension = 0.0                     # nothing is measured until the drum has clutched in
             self.state, self.op = "RETRIEVE", {"t": 0.0, "max_n": max_n, "approach_duty": duty, "max_s": ms}
             return None
         capped = max_n > self.tow_cap()            # a close tow never lifts the carriage (D51g)
@@ -891,8 +1017,38 @@ class MockBase:
             self.op = {"max_n": max_n, "capped": capped}
             self._enter_limit("already at the limit", True)
             return None
+        self.tension = 0.0
         self.state = "TOW" if until == "tension" else "REEL"
         self.op = {"t": 0.0, "max_n": max_n, "duty": duty, "capped": capped}
+        return None
+
+    def _c_creep(self, m: dict, x: dict) -> Optional[str]:
+        slack, max_n = self._num(m, "slack_m"), self._num(m, "max_n")
+        if slack is not None and not (0 <= slack <= CREEP_SLACK_MAX_M):
+            return "BAD_ARG"
+        if max_n is not None and not (0 < max_n <= CREEP_MAX_N_CAP):
+            return "BAD_ARG"
+        if self.state == "CREEP":
+            if slack is not None:
+                return "BUSY"
+            self.op["until"] = self.sim_t + self.creep_hold_s
+            self.op["max_n"] = self.op["max_n"] if max_n is None else max_n
+            return None
+        e = self._idle_check()
+        if e:
+            return e
+        if self.state == "HOLD":
+            return "HOLDING"
+        if slack is None:
+            return "NOT_RUNNING"
+        if self.phase != "REST":
+            return "NOT_AT_REST"
+        if self.seat_contact():
+            return "DART_SEATED"
+        self.token, self.tension, self.state = None, 0.0, "CREEP"
+        self.op = {"t": 0.0, "until": self.sim_t + self.creep_hold_s, "max_n": CREEP_MAX_N if max_n is None else max_n,
+                   "slack": slack, "taut": slack < 0.005, "wind": True, "wound": 0.0, "after": 0.0, "over": 0,
+                   "pulse_t": self.sim_t, "pulse_m": 0.0}
         return None
 
     def _c_jog(self, m: dict, x: dict) -> Optional[str]:
@@ -914,16 +1070,18 @@ class MockBase:
             return "HOLDING"
         self.token = None
         if d == 1:
-            if self.phase in ("COCKED", "FIRING") or (self.phase == "COCKING" and self.cock_deg >= self.cock_stop() - 15):
+            if self.phase != "REST":
                 return "WOULD_FIRE"
-            if self.phase == "REST" and self.require_seated and not self.seat_contact():
+            if self.require_seated and not self.seat_contact():
                 return "NOT_SEATED"
-            if self.phase == "REST":
-                self.seated_at_cock = self.seat_contact()
+            self.seated_at_cock = self.seat_contact()
             self.taken_up = self.taut = False
-        elif self.drawn() and self.near_release:
-            return "NEAR_RELEASE"
+            self.slack_cock = 0.0
         self.state, self.op = "JOG", {"dir": d, "until": self.sim_t + ms / 1000.0, "t": 0.0}
+        if d == 1:
+            self._start_seg(1)
+        else:
+            self.tension = 0.0
         return None
 
     def _c_cal(self, m: dict, x: dict) -> Optional[str]:
@@ -935,7 +1093,7 @@ class MockBase:
         if w == "current":
             return "BUSY" if self.moving() else None
         if w == "free":
-            if not self.moving() or self.state not in ("REEL", "RETRIEVE", "JOG"):
+            if not self.moving() or self.state not in ("REEL", "JOG"):
                 return "NOT_RUNNING" if not self.moving() else "BUSY"
             self.settings["free_a"] = self.amps
             return None
@@ -950,8 +1108,9 @@ class MockBase:
                 return "BUSY"
             if not self.home_closed() and m.get("force") is not True:
                 return "SWITCH_DISAGREE"
+            self.line_known = self.line_known and self.phase == "REST"
             self.phase, self.cock_deg, self.cock_known = "REST", 0.0, False
-            self.taken_up = self.taut = self.seated_at_cock = self.near_release = False
+            self.taken_up = self.taut = self.seated_at_cock = False
             return None
         if w == "seated":
             if self.moving() or self.state == "HOLD":
@@ -985,6 +1144,11 @@ class MockBase:
         if k == "line_m":
             self.line_est, self.line_known = float(v), True
             return None
+        if k == "springs":
+            if v != int(v):
+                return "OUT_OF_RANGE"
+            if self.phase != "REST":
+                return "NOT_AT_REST"
         self.settings[k] = float(v)
         if k in ("k_n_per_a", "tension_offset_n"):
             self.tension_cal = True

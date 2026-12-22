@@ -43,7 +43,7 @@ def find_basesim(build: bool = True) -> Optional[str]:
 
 def scenario_args(speed: float = 1.0, dart_out: Optional[float] = None, no_dart: bool = False,
                   anchor_taut_at: Optional[float] = None, snag_at: Optional[float] = None,
-                  flight: Optional[float] = None, pty: bool = False) -> list:
+                  flight: Optional[float] = None, creep_hold: Optional[float] = None, pty: bool = False) -> list:
     """basesim options (README.md). Default scenario: a dart in the carriage, a free dart after the shot."""
     a = ["--speed", str(speed)]
     if no_dart:
@@ -56,6 +56,8 @@ def scenario_args(speed: float = 1.0, dart_out: Optional[float] = None, no_dart:
         a += ["--snag-at", str(snag_at)]
     if flight is not None:
         a += ["--flight", str(flight)]
+    if creep_hold is not None:
+        a += ["--creep-hold", str(creep_hold)]
     if pty:
         a.append("--pty")
     return a

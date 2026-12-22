@@ -19,7 +19,7 @@ class FakeBase:
         self.session = 0
         self.connected = True
         self.sent = []                  # command names, in order
-        self.vals = {"host_timeout_s": 0}
+        self.vals = {}
         self.in_wait_tel = threading.Event()
         self.raise_on = {}              # cmd name -> exception to raise
         self._evs = []
@@ -120,10 +120,10 @@ def _operator(m, answers, stop):
 
 # ------------------------------------------------------------------ R4-1: a fault in a drawn step: ask, then the warning
 def test_fault_while_cocking_asks_and_warns_the_launcher_is_drawn(tmp_path):
-    """A fault during COCK leaves the spring part drawn. _do must ask Retry / Abort with the drawn warning (no de-cock
-    in D51), and an Abort ends ABORTED (not FAILED) with the drawn message in the error."""
+    """A fault during COCK leaves the spring part drawn. _do must ask Retry / Abort with the drawn warning
+    (only a shot empties it), and an Abort ends ABORTED (not FAILED) with the drawn message in the error."""
     base = FakeBase({"state": "FAULT", "phase": "COCKING", "fault": "STALL", "sw": {}})
-    m = _mission(tmp_path, base, host_timeout_s=0)
+    m = _mission(tmp_path, base)
 
     def cock():
         raise BaseError("cock", "STALL")
@@ -145,7 +145,7 @@ def test_fault_while_cocking_asks_and_warns_the_launcher_is_drawn(tmp_path):
     m.thread.join(10)
     stop.set()
     assert m.state == "ABORTED", f"{m.state}: {m.error}"
-    assert texts and "no de-cock" in texts[0], texts
+    assert texts and "only be emptied by a shot" in texts[0], texts
     assert "DRAWN" in m.error and "shot into a clear area" in m.error, m.error
     assert "cock" not in base.sent and "decock" not in base.sent
 
@@ -156,7 +156,7 @@ def test_stop_during_base_idle_wait_sends_no_motion(tmp_path):
     (act_stop: mission.abort, then base stop) itself makes the base IDLE, which ends that wait: the mission thread
     must not send the motion after STOP."""
     base = FakeBase({"state": "FIRE", "phase": "RESETTING", "sw": {}})   # the reset still running
-    m = _mission(tmp_path, base, host_timeout_s=0)
+    m = _mission(tmp_path, base)
 
     def seq():
         m.base_idle(timeout=5)
@@ -174,32 +174,12 @@ def test_stop_during_base_idle_wait_sends_no_motion(tmp_path):
     assert "cock" not in after, f"motion command after STOP: {after}"
 
 
-# ------------------------------------------------------------------ R4-3: host_timeout_s restore keeps a leaked value
-def test_host_timeout_not_left_on_after_a_crashed_mission(tmp_path):
-    """The keep-alive restores whatever host_timeout_s it read at start. If an earlier mission never restored it (the
-    App crashed or was killed, which is exactly what the watchdog is for), the next mission reads the mission value
-    1.5 and puts 1.5 back: from then on every manual move from the page longer than 1.5 s (cock, retrieve, jog) is
-    ABORTED "host silent", because nothing pings the base outside a mission. The value is not in NVS, so it lasts
-    until the base is power cycled."""
-    base = FakeBase({"state": "IDLE", "phase": "REST", "sw": {"H": 1, "S": 1}})
-    crashed = _mission(tmp_path, base, host_timeout_s=1.5)
-    crashed._keepalive_start()          # mission 1: the process dies here (no _keepalive_stop)
-    crashed._ka_stop.set()
-    assert base.vals["host_timeout_s"] == 1.5
-    m = _mission(tmp_path, base, host_timeout_s=1.5)
-    m._sequence = lambda: None          # mission 2 after the App restart, ends normally
-    m.start()
-    m.thread.join(5)
-    assert base.vals["host_timeout_s"] in (0, None), \
-        f"host watchdog left at {base.vals['host_timeout_s']} s with no keep-alive running"
-
-
 # ------------------------------------------------------------------ R4-4: recover with everything already home
 def test_recover_with_the_dart_seated_at_rest_moves_nothing(tmp_path):
     """Recover with the dart seated and the launcher at rest: nothing to release, fire or retrieve. It must end DONE
     without any motion command."""
     base = FakeBase({"state": "IDLE", "phase": "REST", "sw": {"H": 1, "S": 1}, "line_m": 0})
-    m = _mission(tmp_path, base, host_timeout_s=0)
+    m = _mission(tmp_path, base)
     stop = threading.Event()
     _operator(m, ["Base may move", "Abort"], stop)
     m.start(recover=True)

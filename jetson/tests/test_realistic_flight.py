@@ -14,17 +14,18 @@ from grappstar.vision import flight as FL
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
-def test_launcher_model_matches_the_c3_table():
-    """The sim and the analysis fly the same model: exit 0.42 m, 0.10 m ahead of the pivot, drag fitted to the
-    base physics table (LIGHT 0.25 N column). Within 1 percent of its range and 1.5 percent of its flight time."""
-    if not os.path.exists(REPO_TABLE):
-        pytest.skip("no base/out/ballistics.json")
-    d = json.load(open(REPO_TABLE))
-    for r in d["table"]:
-        ts, xs, zs = FL.ballistic(r["v_muzzle"], r["pitch_deg"], FL.H_EXIT, dt=0.0005)
+def test_launcher_model_matches_the_base_physics():
+    """The sim and the analysis fly the same model: exit 0.48 m up, line drag fitted to the base
+    physics (three and two springs). Within 1.5 percent of its range and flight time, 4 percent of its apex."""
+    from grappstar.ballistics import Ballistics
+    b3 = Ballistics(json.load(open(REPO_TABLE)))
+    for bal, r in [(b, r) for b in (b3, b3.with_springs(2)) for r in b.rows]:
+        w = bal.at_pitch(r["pitch_deg"])
+        ts, xs, zs = FL.ballistic(w["v_muzzle"], r["pitch_deg"], FL.H_EXIT, dt=0.0005)
         rng = xs[-1] + FL.X_EXIT
-        assert abs(rng / r["range_m"][0] - 1) < 0.01, (r["pitch_deg"], rng, r["range_m"][0])
-        assert abs(ts[-1] / r["t_flight_s"][0] - 1) < 0.015, (r["pitch_deg"], ts[-1], r["t_flight_s"][0])
+        assert abs(rng / w["range_m"] - 1) < 0.015, (r["pitch_deg"], rng, w)
+        assert abs(ts[-1] / w["t_flight_s"] - 1) < 0.015, (r["pitch_deg"], ts[-1], w)
+        assert abs(zs.max() / w["apex_m"] - 1) < 0.04, (r["pitch_deg"], zs.max(), w)
     from grappstar.sim import flight_video as SV
     assert (SV.H_EXIT, SV.X_EXIT, SV.DRAG_K, SV.DRAG_C) == (FL.H_EXIT, FL.X_EXIT, FL.DRAG_K, FL.DRAG_C)
 
@@ -65,7 +66,7 @@ def realistic_rows():
 def test_realistic_range_accuracy(realistic_rows):
     """README section 13: with the IMU flight log the range is within a few percent; video only (commanded pitch
     known) it is a rougher fallback. The full 48 flight run (eval_realistic --n 48) gave IMU median 1.2 percent,
-    90th percentile 3.2 percent, max 4.2; video only median 4.4 percent, 90th percentile 18."""
+    90th percentile 2.1 percent, max 5.2; video only median 5.8 percent, 90th percentile 21."""
     rows = [r for r in realistic_rows if "error" not in r]
     assert len(rows) == len(realistic_rows), [r for r in realistic_rows if "error" in r]
     imu = sorted(abs(r["imu_err"]) for r in rows)
@@ -94,23 +95,3 @@ def test_realistic_aerial_map_marks_the_landing(realistic_rows):
     assert all(e is not None for e in errs)
     errs.sort()
     assert errs[len(errs) // 2] < 0.15 and errs[int(0.9 * len(errs))] < 0.35, errs
-
-
-def test_aim_solver_matches_the_base_rules_on_the_real_table():
-    """base/spec/params.py: LIGHT payout brake 0.25 N is the drag column used, the whole 6..47 deg window, and the
-    higher pitch when two solutions exist (AIM.solver, D29)."""
-    from grappstar.ballistics import Ballistics, LIGHT_DRAG_N
-    from grappstar.campose import load_params
-    from grappstar.mission import DEFAULT_DRAG_N
-    params = load_params()
-    if params is None or not os.path.exists(REPO_TABLE):
-        pytest.skip("no base params or table")
-    assert LIGHT_DRAG_N == DEFAULT_DRAG_N == params.REEL["clutch"]["LIGHT_line_n"] == 0.25
-    assert "prefer the higher pitch" in params.AIM["solver"]
-    bal = Ballistics(json.load(open(REPO_TABLE)), source=REPO_TABLE)
-    assert (bal.pitch_min, bal.pitch_max) == (params.AIM["pitch_min"], params.AIM["pitch_max"])
-    s = bal.solve(4.75)                     # reachable at about 36 deg and about 45.6 deg
-    assert s.reachable and s.pitch_deg > 41.0 and "high branch" in s.note
-    assert bal.solve(4.75, low=True).pitch_deg < 41.0
-    row = next(r for r in bal.data["table"] if r["pitch_deg"] == 33.5)
-    assert bal.at_pitch(33.5)["range_m"] == pytest.approx(row["range_m"][0])     # first column = 0.25 N

@@ -4,14 +4,14 @@ The dart is a WiFi access point "KEDGE" at 192.168.4.1. Endpoints:
   GET /status                 JSON: rail_V, current_mA, roll, pitch, seq, armed, landed, event, phase (C2 adds phase)
   GET /key?c=<key>&ms=<run>   run a motor key for ms (hold-to-run: repeat every 150 ms, each repeat 350 ms)
   GET /stop                   all motors off
-  GET /auto                   auto-anchor sequence (fw v4.3, dart v34: righting first if it is not belly down, then the pods
+  GET /auto                   auto-anchor sequence (righting first if it is not belly down, then the pods
                               down with the drills; NOT_UPRIGHT fault when 6 righting moves do not right it)
   GET /release                release sequence: drills out, pods up (and the righting leg to its fold stop if it was out)
   GET /arm?on=1&auto=0        arm the landing detector (auto=0: log only)
   GET /flightlog              {"hz", "t_launch_ms", "t_land_ms", "samples": [[t_ms, qw, qx, qy, qz, ax, ay, az], ...]}
 
-Keys (fw v4.3): 1/! pods down/up, 2/@ righting leg out/fold (the old kick channel), 3/# drills in/out, A arm auto-anchor on
-landing. v34 has no foot: 4/$ are refused "no foot on v34".
+Keys (fw v4.5): 1/! pods down/up, 2/@ righting leg out/fold (the old kick channel), 3/# drills in/out, A arm auto-anchor on
+landing. No foot: 4/$ are refused "no foot on this dart".
 
 Older firmware (no phase field) still works: phase is derived from seq, armed and landed.
 """
@@ -212,7 +212,7 @@ class Dart:
         return self.status()
 
     def auto(self, force: bool = False) -> str:
-        """Start the anchor sequence. force=True (/auto?force=1; fw v4.3: no righting, anchor as it lies) is for when the
+        """Start the anchor sequence. force=True (/auto?force=1: no righting, anchor as it lies) is for when the
         video shows it lying belly down but its IMU says otherwise (or after a NOT_UPRIGHT fault)."""
         self._log("dart_tx", {"auto": True, "force": force})
         return self._get("/auto?force=1" if force else "/auto", retries=0)   # never send twice blindly
@@ -323,12 +323,14 @@ class Dart:
 
     def wait_phase(self, phases, timeout: float, poll: float = 0.2, fail: tuple = ("FAULT",),
                    cancel: Optional[threading.Event] = None, log: Optional[Callable[[str], None]] = None,
-                   want_seq: Optional[str] = None, gap_s: float = WIFI_GAP_S) -> dict:
+                   want_seq: Optional[str] = None, gap_s: float = WIFI_GAP_S,
+                   on_poll: Optional[Callable[[Optional[dict]], None]] = None) -> dict:
         """Poll /status until phase is in phases (and seq == want_seq if given). Raises DartError on a fail phase,
         on seq "aborted" (a /stop ended the sequence), or on timeout. WiFi gaps are ridden out: only no answer at
         all for gap_s seconds raises (a time limit, not a count: one missed poll can take 2 s of timeouts).
         v4 asks for at most 5 Hz polling in total: the status is read through status_cached(), so with the App's
-        DartPoller running no extra GETs are sent (fw-10)."""
+        DartPoller running no extra GETs are sent (fw-10).
+        on_poll is called with every status read here, and with None when a poll got no answer."""
         if isinstance(phases, str):
             phases = (phases,)
         t0 = time.time()
@@ -342,10 +344,14 @@ class Dart:
                 s = self.status_cached(max(0.3, poll), newer_than=t0)
                 last_ok = time.time()
             except DartError:
+                if on_poll:
+                    on_poll(None)
                 if time.time() - last_ok > gap_s:
                     raise DartError(f"dart not answering for {gap_s:.0f} s (WiFi lost?): {self.last_error}")
                 time.sleep(poll)
                 continue
+            if on_poll:
+                on_poll(s)
             if log and s.get("event") != last_ev:
                 last_ev = s.get("event")
                 log(f"dart {s['phase']}: {last_ev}")

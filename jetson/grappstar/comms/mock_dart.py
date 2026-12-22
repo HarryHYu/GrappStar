@@ -1,11 +1,11 @@
-"""Simulated KEDGE dart HTTP API, faithful to firmware kedge-dart-v4.3 for the v34 dart (firmware/dart/API.md, contract C2).
+"""Simulated KEDGE dart HTTP API, faithful to firmware kedge-dart-v4.5 for the v37 dart (firmware/dart/API.md, contract C2).
 
   python3 -m grappstar mockdart --port 8780      # then: python3 -m grappstar dart --host 127.0.0.1:8780 status
 
 Phases (priority as in API.md): FAULT > RELEASING > ANCHORING > FLIGHT > ANCHORED > LANDED > ARMED > IDLE.
 World events from the simulator or tests: launch() (only counted while armed, like the real detector), land().
-v4.3 (v34 dart): no foot, no kick. The kick channel drives the righting leg (motors.kick), motors.foot is always 0 and keys
-4 / $ are refused "no foot on v34". /auto rights the dart first when orient is not upright (belly up: leg flip; on a flank,
+No foot, no kick. The kick channel drives the righting leg (motors.kick), motors.foot is always 0 and keys
+4 / $ are refused "no foot on this dart". /auto rights the dart first when orient is not upright (belly up: leg flip; on a flank,
 leaning or nose steep: the pods roll it, drills off; seq "righting: ..."), then pods down with the drills, drills finishing,
 anchored. /auto?force=1 skips the righting. No "not upright" refusals.
 Refusals are HTTP 409 with "refused: <reason>". Test hooks: fail_anchor (NO_CURRENT in the pods step), cannot_right (the
@@ -23,8 +23,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Callable, Optional
 from urllib.parse import parse_qs, urlparse
 
-# firmware v4.3 seq names and motors per step (deploy, kick = the righting leg, drills; foot is always 0)
-ANCHOR_SEQ = [(0.0, "deploy + drills"), (2.0, "drills finishing"), (3.4, "anchored")]          # belly down: no righting
+# firmware v4.5 seq names and motors per step (deploy, kick = the righting leg, drills; foot is always 0)
+ANCHOR_SEQ = [(0.0, "deploy + drills"), (2.0, "drills finishing")]     # belly down: no righting. Then "anchored" (drill_s)
 RIGHT_LEG = [(0.0, "righting: leg out"), (1.0, "righting: leg folding"), (1.8, "righting: settling"),   # belly up: leg flip,
              (2.0, "righting: pods out, drills off"), (2.6, "righting: settling")]                       # lands on a flank, pods roll
 RIGHT_PODS = [(0.0, "righting: pods out, drills off"), (0.6, "righting: settling")]           # on a flank / leaning: pods roll
@@ -96,8 +96,9 @@ class MockDart:
         self.fail_anchor = False
         self.cannot_right = False
         self.warn_pods_limit = False
+        self.drill_s = 3.4           # from the start of the drilling to anchored (dart time; the real one takes 8 to 28 s)
         self.warnings: list = []
-        self.anchor_plan: list = ANCHOR_SEQ
+        self.anchor_plan: list = []
         self.righting = False
         self.seq_log: list = []      # every seq the mock went through (tests: the client polls too slowly to see them all)
         self.fail_release = False
@@ -110,7 +111,7 @@ class MockDart:
         self.t_land_wall: Optional[float] = None
         self.rail_V = 7.62
         self.ina_ok = True
-        self.orient = "upright"      # API v4.1: upright, leaning, side, inverted, nose_down, nose_up, unknown (v4.3: righted)
+        self.orient = "upright"      # API v4.1: upright, leaning, side, inverted, nose_down, nose_up, unknown (righted by /auto)
         self.batt = "ok"             # API v4.1: ok, low, critical, none, unknown
         self.moving = False          # API v4.1: the anchor moving under the tow (only while ANCHORED)
         self.flightlog_provider: Optional[Callable[[], dict]] = None
@@ -200,7 +201,7 @@ class MockDart:
             self._flightlog = (self.flightlog_provider() if self.flightlog_provider else
                                synth_flightlog(t_launch_ms=t_l, flight_s=max(0.3, (self.t_land_ms - t_l) / 1000.0)))
             if self.auto_on_landing:
-                self._start_seq("anchor")         # v4.3: on its side or back too (the auto rights it first)
+                self._start_seq("anchor")         # on its side or back too (the auto rights it first)
 
     def _start_seq(self, kind: str, force: bool = False) -> None:
         self.seq_kind = kind
@@ -209,10 +210,10 @@ class MockDart:
         self.peak_mA = 0
         if kind == "anchor":
             self.warnings = []
-            # v4.3: tilt 15 deg or more is righted first (belly up: leg flip then pods; a flank: pods); force skips it
+            # tilt 15 deg or more is righted first (belly up: leg flip then pods; a flank: pods); force skips it
             pre = [] if force or self.orient in ("upright", "unknown") else (RIGHT_LEG if self.orient == "inverted" else RIGHT_PODS)
             off = (pre[-1][0] + 0.4) if pre else 0.0
-            self.anchor_plan = pre + [(t + off, n) for t, n in ANCHOR_SEQ]
+            self.anchor_plan = pre + [(t + off, n) for t, n in ANCHOR_SEQ] + [(off + self.drill_s, "anchored")]
             self.righting = bool(pre)
             if pre and self.cannot_right:
                 self.anchor_plan = pre                 # it never gets upright: NOT_UPRIGHT after the moves
@@ -266,7 +267,7 @@ class MockDart:
             ph = self.phase
             mot = SEQ_MOTORS.get(self.seq, (0, 0, 0)) if self.seq_t0 is not None else (0, 0, 0)
             tilt = {"upright": 0, "leaning": 38, "side": 90, "inverted": 175, "nose_down": 30, "nose_up": 20}.get(self.orient, 0)
-            return {"fw": "kedge-dart-v4.3-mock", "t_ms": self.millis(), "phase": ph, "fault": self.fault,
+            return {"fw": "kedge-dart-v4.5-mock", "t_ms": self.millis(), "phase": ph, "fault": self.fault,
                     "rail_V": self.rail_V, "current_mA": self.current_mA, "peak_mA": self.peak_mA, "speed": 255,
                     "motors": {"deploy": mot[0], "kick": mot[1], "drills": mot[2], "foot": 0}, "seq": self.seq,
                     "armed": self.armed, "auto_on_landing": self.auto_on_landing, "landed": self.landed,
@@ -313,7 +314,7 @@ class MockDart:
                 c = q.get("c", [""])[0]
                 ms = int(q.get("ms", ["350"])[0] or 0)
                 if c in ("4", "$"):
-                    code, body = refuse("no foot on v34")
+                    code, body = refuse("no foot on this dart")
                 elif c in RUN_KEYS:
                     if ph == "FLIGHT":
                         code, body = refuse("in flight")

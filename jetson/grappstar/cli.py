@@ -3,14 +3,14 @@
   serve       operator web page (http://<jetson>:8080); --sim runs everything simulated
   cameras     list cameras and their formats
   snap        save frames from a camera (for calibration images)
-  base        talk to the base: status | ping | monitor | console | cmd '<json>' | mode X | aim DEG | stop | estop | clear
+  base        talk to the base: status | ping | monitor | console | cock | fire | tow | retrieve | reel DUTY SECONDS |
+              stop | estop | clear | cmd '<json>'
   dart        talk to the dart: status | key C --hold S | stop | auto | release | flightlog
   mockbase    run the simulated base on a pseudo terminal (--pty) for testing the client
   mockdart    run the simulated dart HTTP API
   calibrate   rover camera: intrinsics | ground | mount | marker | default (writes calib/rovercam.json)
   replay      re-run the flight and landing analysis on a recorded run folder
   learn       re-learn the vision thresholds on your own footage: extract | latency | flight | terrain
-  solve       ballistics: pitch for a range
   selftest    checks that need no hardware
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ JETSON_DIR = os.path.dirname(HERE)
 DEFAULT_CALIB = os.path.join(JETSON_DIR, "calib", "rovercam.json")
 SETTINGS = os.path.join(JETSON_DIR, "settings.json")
 DEFAULT_DART_CALIB = os.path.join(JETSON_DIR, "calib", "dartcam.json")
-DEFAULT_DRAG_N = 0.25  # same value as grappstar.mission.DEFAULT_DRAG_N (kept here so --help needs no imports)
+HOST_TIMEOUT_S = 2.5   # the base stops its motor when this program has been silent for so long (same as the page's)
 
 
 def _size(s: str):
@@ -47,11 +47,15 @@ def cmd_serve(a) -> int:
                     dart_aspect=a.dart_aspect, dart_video_latency_s=a.dart_video_latency_s)
     if a.runs:
         cfg.runs_dir = a.runs
-    if not 1.0 <= a.tow_limit <= 55.0:
-        print(f"--tow-limit {a.tow_limit}: must be 1 to 55 N (tension at the dart, firmware cap 55 N, D46)")
+    if not 1.0 <= a.tow_limit <= 50.0:
+        print(f"--tow-limit {a.tow_limit}: must be 1 to 50 N (pull at the dart; the base refuses more)")
+        return 2
+    if a.range_m and not 1.0 <= a.range_m <= 12.0:
+        print(f"--range-m {a.range_m}: must be 1 to 12 m, or 0 for the computed distance")
         return 2
     cfg.mission.tow_limit_n = a.tow_limit
-    cfg.mission.drag_n = a.drag
+    cfg.mission.range_m = a.range_m
+    cfg.mission.drag_in = not a.no_drag_in
     cfg.mission.imu_axes = a.imu_axes
     app = App(cfg).start()
     print(f"GrappStar operator page: http://0.0.0.0:{a.port}/  ({'SIMULATOR' if a.sim else 'hardware'})")
@@ -112,7 +116,7 @@ def cmd_snap(a) -> int:
 
 def _base_client(a):
     from .comms.base import BaseClient
-    c = BaseClient(a.port).start()
+    c = BaseClient(a.port, keepalive_s=HOST_TIMEOUT_S).start()
     if not c.wait_connected(3.0):
         print(f"cannot open {a.port}: {c.last_error or 'no link'}")
         print("check: ls -l /dev/grappstar-base /dev/ttyACM*; are you in the dialout group?")
@@ -181,8 +185,37 @@ def base_console(c, inp, out, tel_every: float = 0.5) -> int:
     return 0
 
 
+def follow_motion(c, mark: int) -> int:
+    """Stay connected until the motor rests: this program keeps the base's host watchdog fed, so leaving early would
+    stop the motion. Prints the events; Ctrl+C stops the motor. Returns 0 when it ended without FAULT or ABORTED."""
+    bad, seen = False, mark
+
+    def show():
+        nonlocal bad, seen
+        for e in c.events(seen):
+            seen = e["_seq"]
+            bad = bad or e.get("evt") in ("FAULT", "ABORTED") or e.get("ok") is False
+            print("EVENT", json.dumps({k: v for k, v in e.items() if k[0] != "_"}), flush=True)
+    t0 = time.time()
+    try:
+        while True:
+            time.sleep(0.1)
+            show()
+            if not c.connected:
+                print("link lost: the base stops the motor by itself")
+                return 1
+            if time.time() - t0 > 0.5 and c.tel_t > t0 + 0.3 and (c.tel or {}).get("state") in (
+                    "IDLE", "READY", "HOLD", "FAULT"):
+                show()
+                return 1 if bad else 0
+    except KeyboardInterrupt:
+        r = c.cmd("stop", check=False, timeout=1.0)
+        print("stopped" if r.get("ok") else f"stop: {r}")
+        return 1
+
+
 def cmd_base(a) -> int:
-    from .comms.base import BaseError, BaseTimeout
+    from .comms.base import BaseTimeout
     c = _base_client(a)
     try:
         if a.what == "console":
@@ -208,14 +241,9 @@ def cmd_base(a) -> int:
             print(json.dumps(r))
             if not r.get("ok"):
                 return 1
-            for name in ("FIRED", "RESET"):
-                try:
-                    e = c.wait_event(name, 40.0, since=m, fail_on_not_ok=False)
-                    print(name, json.dumps({k: v for k, v in e.items() if not k.startswith("_")}))
-                except Exception as e:
-                    print(f"no {name}: {e}")
-                    return 1
-            return 0
+            print("the shot comes after about 10 seconds, sometimes up to half a minute (Ctrl+C stops it)")
+            return follow_motion(c, m)
+        m = c.event_mark()
         if a.what == "cmd":
             obj = json.loads(a.args[0])
             name = obj.pop("cmd")
@@ -245,6 +273,8 @@ def cmd_base(a) -> int:
         else:
             r = c.cmd(a.what, check=False, timeout=a.timeout)
         print(json.dumps(r, indent=1))
+        if r.get("ok") and a.what in ("cock", "tow", "retrieve", "cmd"):
+            return follow_motion(c, m)          # returns at once when nothing moves
         return 0 if r.get("ok") else 1
     except BaseTimeout as e:
         print("timeout:", e)
@@ -267,11 +297,11 @@ def cmd_dart(a) -> int:
         elif a.what == "stop":
             print(d.stop())
         elif a.what == "auto":
-            d.auto()                         # fw v4.3: righting first if needed, then the anchor (dart limit 240 s)
+            d.auto()                         # righting first if needed, then the anchor (dart limit 240 s)
             print(d.wait_phase(("ANCHORED",), 260, log=print)["phase"])
         elif a.what == "release":
             d.release()
-            s = d.wait_phase(("IDLE",), 90, log=print, want_seq="released")   # a /stop gives IDLE + "aborted"
+            s = d.wait_phase(("IDLE",), 190, log=print, want_seq="released")   # a /stop gives IDLE + "aborted"
             print("released" if s.get("seq") == "released" else s["phase"])
         elif a.what == "flightlog":
             fl = d.flightlog()
@@ -360,17 +390,6 @@ def cmd_replay(a) -> int:
     return 0
 
 
-def cmd_solve(a) -> int:
-    from .ballistics import Ballistics
-    b = Ballistics.load(a.table)
-    try:
-        s = b.solve(a.range, a.drag, low=True) if a.low else b.solve(a.range, a.drag)
-    except TypeError:                          # older ballistics without the low flag
-        s = b.solve(a.range, a.drag, lob=not a.low)
-    print(json.dumps(s.to_dict(), indent=1))
-    return 0 if s.reachable else 1
-
-
 def cmd_selftest(a) -> int:
     from .selftest import run
     return run(verbose=True)
@@ -397,9 +416,12 @@ def main(argv=None) -> int:
     s.add_argument("--token", help="require this token to open the page")
     s.add_argument("--calib", default=DEFAULT_CALIB)
     s.add_argument("--model", help="ONNX terrain classifier (optional)")
-    s.add_argument("--ballistics", help="ballistics.json (default base/out/ballistics.json, else placeholder)")
+    s.add_argument("--ballistics", help="shot table (default base/out/d51/physics/d51_physics.json)")
     s.add_argument("--tow-limit", type=float, default=40.0, help="tow tension limit, N")
-    s.add_argument("--drag", type=float, default=DEFAULT_DRAG_N, help="payout brake setting, N (C3 column, LIGHT 0.25)")
+    s.add_argument("--range-m", type=float, default=0.0,
+                   help="how far out the dart lands, measured with a tape, m (0 = the computed distance)")
+    s.add_argument("--no-drag-in", action="store_true",
+                   help="no gentle wind-in of the line while the dart drills (also a switch on the page)")
     s.add_argument("--runs", help="folder for run logs (default jetson/runs)")
     s.add_argument("--deck-height", type=float, default=0.15,
                    help="base deck top above the ground on the rover, m (measure it: sets the camera height)")
@@ -429,8 +451,9 @@ def main(argv=None) -> int:
     s = sub.add_parser("base", help="talk to the base")
     s.add_argument("what", choices=["status", "ping", "monitor", "console", "cmd", "stop", "estop", "clear", "cock",
                                     "reel", "tow", "retrieve", "fire"],
-                   help="cock: draw and take up (COCKED, READY); fire: confirm, then arm and fire on one connection "
-                        "(the token lives 3 s); reel: duty and seconds, then stop; tow: until --max-n")
+                   help="cock: about a minute of small moves, then READY; fire: confirm, then arm and fire on one "
+                        "connection (the token lives 3 s); reel: duty and seconds, then stop; tow: until --max-n. "
+                        "cock, fire, tow and retrieve stay connected until the motor rests, Ctrl+C stops it")
     s.add_argument("args", nargs="*")
     s.add_argument("--port", "--base", dest="port", default="/dev/grappstar-base")
     s.add_argument("--timeout", type=float, default=2.0)
@@ -459,12 +482,6 @@ def main(argv=None) -> int:
     s.add_argument("--out")
     s.add_argument("--shot", type=int, default=None)
 
-    s = sub.add_parser("solve", help="pitch for a range")
-    s.add_argument("range", type=float)
-    s.add_argument("--drag", type=float, default=DEFAULT_DRAG_N)
-    s.add_argument("--low", action="store_true", help="the flatter low branch (default: the higher pitch, D29)")
-    s.add_argument("--table")
-
     sub.add_parser("selftest", help="no-hardware checks")
 
     sub.add_parser("learn", help="re-learn the vision thresholds on your own footage (learn --help)",
@@ -487,11 +504,15 @@ def main(argv=None) -> int:
     if argv and argv[0] == "serve" and os.path.exists(SETTINGS):
         try:
             with open(SETTINGS) as f:
-                sub.choices["serve"].set_defaults(**{k.replace("-", "_"): v for k, v in json.load(f).items()})
+                site = {k.replace("-", "_"): v for k, v in json.load(f).items()}
+            known = {x.dest for x in sub.choices["serve"]._actions}
+            for k in sorted(set(site) - known):             # a typo or an option that no longer exists (drag)
+                print(f"WARNING: {SETTINGS}: unknown setting \"{k}\" ignored")
+            sub.choices["serve"].set_defaults(**{k: v for k, v in site.items() if k in known})
             print(f"settings from {SETTINGS}")
         except Exception as e:
             print(f"WARNING: {SETTINGS} ignored: {e}")
     a = ap.parse_args(argv)
     return {"serve": cmd_serve, "cameras": cmd_cameras, "snap": cmd_snap, "base": cmd_base, "dart": cmd_dart,
-            "mockbase": cmd_mockbase, "mockdart": cmd_mockdart, "replay": cmd_replay, "solve": cmd_solve,
+            "mockbase": cmd_mockbase, "mockdart": cmd_mockdart, "replay": cmd_replay,
             "selftest": cmd_selftest}[a.cmd](a)

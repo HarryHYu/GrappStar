@@ -12,14 +12,17 @@ All public methods are thread safe.
 
   from grappstar.comms.base import BaseClient
   b = BaseClient("/dev/grappstar-base"); b.start()
-  b.cock(); b.wait_event("READY", timeout=40)
+  b.cock(); b.wait_event("READY", timeout=130)
 
-The contract is firmware/base/PROTOCOL.md (fw "base-2.0.0", the D51 fire-and-reel MVP: one wiper, FORWARD cocks and
-fires, BACKWARD winds the spincast reel; fixed 34 deg rail, no drum, no aim). A shot is: cock (COCKED, then READY
-once the take-up has wound the cock slack in), arm (token), fire (FIRED, then RESET). After the landing: tow (LIMIT,
-holding), stop, the dart releases, retrieve (SEATED). In wait_event a FAULT, an ABORTED, an awaited event with
-"ok": false, and a HELLO (the base restarted) raise BaseError. A HELLO also fails every command still waiting for
-its reply.
+The contract is firmware/base/PROTOCOL.md (fw "base-3.0.0", base/spec/D51.md v3: one wiper motor, FORWARD cocks and
+fires, BACKWARD winds the line on the winch drum; fixed rail). A shot is: cock (about a minute of small steps, each
+followed by a take-up of the loose line; then COCKED and READY), arm (token), fire (a few more small steps, FIRED at
+the release, then RESET). While the dart drills: creep (a gentle wind-in). After that: tow (LIMIT, holding), stop, the
+dart releases, retrieve (SEATED). In wait_event a FAULT, an ABORTED, an awaited event with "ok": false, and a HELLO
+(the base restarted) raise BaseError. A HELLO also fails every command still waiting for its reply.
+
+keepalive_s: with it, the client sets the base's host_timeout_s at every (re)connect and sends a line at least every
+0.4 s, so a stalled program, a pulled cable or a stopped Jetson stops the motor by itself within that time.
 """
 from __future__ import annotations
 
@@ -36,58 +39,23 @@ log = logging.getLogger("grappstar.base")
 MAX_LINE = 256          # C1: at most 256 bytes per line
 DEFAULT_TIMEOUT = 1.0   # seconds to wait for a reply
 
-# telemetry "state": IDLE shows READY when the launcher is cocked and the cock slack is taken up
-STATES = ("IDLE", "READY", "COCK", "TAKE_UP", "FIRE", "REEL", "TOW", "RETRIEVE", "HOLD", "JOG", "FAULT")
+# telemetry "state": IDLE shows READY when the launcher is cocked and the loose line is wound in
+STATES = ("IDLE", "READY", "COCK", "FIRE", "REEL", "TOW", "RETRIEVE", "CREEP", "HOLD", "JOG", "FAULT")
 REST_STATES = ("IDLE", "READY", "HOLD", "FAULT")
 PHASES = ("REST", "COCKING", "COCKED", "FIRING", "RESETTING")
-EVENTS = ("HELLO", "BOOT", "COCKED", "READY", "FIRED", "RESET", "SEATED", "STALL", "LIMIT", "ABORTED", "FAULT",
-          "OVERFLOW")
-FAULTS = ("STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT", "BAD_STATE", "DART_STUCK")
+EVENTS = ("HELLO", "BOOT", "COCKED", "READY", "FIRED", "RESET", "SEATED", "STALL", "LIMIT", "CREEP", "ABORTED",
+          "FAULT", "OVERFLOW")
+FAULTS = ("STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT", "BAD_STATE", "DART_STUCK",
+          "CURRENT_SENSOR")
 # reply error codes (base_logic.h)
 ERRORS = ("TOO_LONG", "BAD_JSON", "NO_CMD", "UNKNOWN_CMD", "BAD_ARG", "BAD_KEY", "BAD_ID", "REPLY_OVERFLOW", "FAULTED",
-          "BUSY", "BOOTING", "NO_POWER", "HOLDING", "SWITCH_DISAGREE", "NO_SENSOR", "NOT_SEATED", "NOT_COCKED",
-          "NOT_READY", "NOT_TAUT", "NOT_ARMED", "TOKEN_EXPIRED", "BAD_TOKEN", "NOT_AT_REST", "NEAR_RELEASE",
-          "WOULD_FIRE", "OUT_OF_RANGE", "NOT_RUNNING", "STILL_PRESENT")
-TOW_LIMIT_MAX_N = 50.0  # tow cap at the dart (D51: the muzzle push on the carriage stays under the spring preload)
+          "BUSY", "BOOTING", "NO_POWER", "CURRENT_SENSOR", "HOLDING", "SWITCH_DISAGREE", "NO_SENSOR", "NOT_SEATED",
+          "NOT_COCKED", "NOT_READY", "NOT_TAUT", "NOT_ARMED", "TOKEN_EXPIRED", "BAD_TOKEN", "NOT_AT_REST",
+          "WOULD_FIRE", "DART_SEATED", "OUT_OF_RANGE", "NOT_RUNNING", "STILL_PRESENT")
+TOW_LIMIT_MAX_N = 50.0  # most a tow may pull at the dart (the firmware caps it lower with the dart close)
 # telemetry "sw": closed contacts only (absent = open), one-letter keys (PROTOCOL.md section 3)
 SW_KEYS = {"H": "SW_HOME", "S": "SW_SEATED", "I": "SW_INDEX"}
 SW_BY_NAME = {v: k for k, v in SW_KEYS.items()}
-LINE_IN_BASE_M = 0.3    # line inside the base (reel eye, rail, lip roller): dart distance = line_m minus this
-
-
-def tow_cap_n(line_m: Optional[float], m40: float = 1.6, m50: float = 2.4, rail_deg: float = 34.0,
-              max_n: float = TOW_LIMIT_MAX_N, line_in_base_m: float = LINE_IN_BASE_M) -> float:
-    """The close-tow cap at the dart (D51g, params tension.tow_cap_m), as the firmware computes it: the line's turn
-    over the lip roller pushes the carriage back by T (1 - cos(rail + atan(h / d))) for a dart at d metres. h and the
-    push limit F are fitted to the two params points (40 N at m40, 50 N at m50); the cap is F / (1 - cos(...)), at
-    most max_n. line_m unknown (None): the dart counts as at the lip (the lowest cap)."""
-    import math
-
-    def push(d: float, h: float) -> float:
-        return 1.0 - math.cos(math.radians(rail_deg) + math.atan(h / max(d, 0.01)))
-
-    def f(h: float) -> float:
-        return 40.0 * push(m40, h) - 50.0 * push(m50, h)
-    lo, hi = 0.001, None
-    if m40 > 0 and m50 > m40 and f(lo) < 0:
-        h = 0.05
-        while h <= 3.0 + 1e-9:
-            if f(h) >= 0:
-                hi = h
-                break
-            lo = h
-            h += 0.05
-    if hi is None:
-        hd, F = 0.0, 40.0 * push(m40, 0.0)
-    else:
-        for _ in range(60):
-            mid = 0.5 * (lo + hi)
-            lo, hi = (mid, hi) if f(mid) < 0 else (lo, mid)
-        hd = 0.5 * (lo + hi)
-        F = 40.0 * push(m40, hd)
-    d = max(0.0, float(line_m) - line_in_base_m) if line_m is not None else 0.0
-    p = push(d, hd)
-    return min(max_n, F / p) if p > 1e-4 else max_n
 
 
 def tel_contact(tel: Optional[dict], name: str) -> bool:
@@ -107,7 +75,7 @@ def tel_carriage_home(tel: Optional[dict]) -> bool:
 
 
 class BaseError(Exception):
-    """The base answered ok: false. .err holds the code (for example NOT_IN_LAUNCH)."""
+    """The base answered ok: false. .err holds the code (for example NOT_SEATED)."""
 
     def __init__(self, cmd: str, err: str, reply: Optional[dict] = None):
         super().__init__(f"base refused {cmd}: {err}")
@@ -253,7 +221,8 @@ class BaseClient:
 
     def __init__(self, port: Any = "/dev/grappstar-base", baud: int = 115200, timeout: float = DEFAULT_TIMEOUT,
                  on_tel: Optional[Callable[[dict], None]] = None, on_evt: Optional[Callable[[dict], None]] = None,
-                 on_line: Optional[Callable[[str, dict], None]] = None, reconnect_s: float = 1.0):
+                 on_line: Optional[Callable[[str, dict], None]] = None, reconnect_s: float = 1.0,
+                 keepalive_s: float = 0.0):
         self.transport = SerialTransport(port, baud) if isinstance(port, str) else port
         self.port_name = port if isinstance(port, str) else type(port).__name__
         self.timeout = timeout
@@ -277,6 +246,11 @@ class BaseClient:
         self.errors = 0                 # bad lines seen
         self.reconnects = 0
         self.last_error = ""
+        self.springs: Optional[int] = None   # launch springs fitted, as the base has it set (from its status)
+        self.keepalive_s = float(keepalive_s)
+        self._hellos = 0                # restarts of the base seen on this link
+        self._ka_for = -1               # session + _hellos the watchdog was last set for
+        self._ka_thread: Optional[threading.Thread] = None
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
 
@@ -285,7 +259,32 @@ class BaseClient:
         if self._thread is None:
             self._thread = threading.Thread(target=self._run, name="base-reader", daemon=True)
             self._thread.start()
+            if self.keepalive_s > 0:
+                self._ka_thread = threading.Thread(target=self._keepalive, name="base-keepalive", daemon=True)
+                self._ka_thread.start()
         return self
+
+    def _keepalive(self) -> None:
+        """The host watchdog on the base: set it after every (re)connect and every restart of the base, then send a
+        line every 0.4 s on a fixed schedule (a slow reply must not stretch the gap). The setting is left on when
+        this program ends: a motor still running then stops by itself."""
+        nxt = time.monotonic()
+        while True:
+            nxt = max(nxt + 0.4, time.monotonic())
+            if self._stop.wait(max(0.0, nxt - time.monotonic())):
+                return
+            if not self.connected:
+                continue
+            try:
+                n = self.session + self._hellos
+                if self._ka_for == n:
+                    self.cmd("ping", timeout=0.35)
+                else:
+                    self.cmd("set", timeout=0.35, key="host_timeout_s", val=self.keepalive_s)
+                    self._ka_for = n
+                    self.status(timeout=0.35)
+            except (BaseError, BaseTimeout, BaseDisconnected):
+                pass
 
     def close(self) -> None:
         self._stop.set()
@@ -375,6 +374,7 @@ class BaseClient:
         if obj.get("evt") == "HELLO":
             # the base restarted: every command still waiting for a reply failed (PROTOCOL.md section 4)
             with self._cv:
+                self._hellos += 1
                 for k in list(self._pending):
                     if self._pending[k] is None:
                         self._pending[k] = {"id": k, "ok": False, "err": "BASE_RESET", "_reset": True}
@@ -469,28 +469,35 @@ class BaseClient:
 
     # thin helpers, one per C1 command
     def ping(self, **kw) -> dict: return self.cmd("ping", **kw)
-    def status(self, **kw) -> dict: return self.cmd("status", **kw)
+    def status(self, **kw) -> dict:
+        r = self.cmd("status", **kw)
+        self.springs = r.get("springs", self.springs)
+        return r
+
     def stop(self, **kw) -> dict: return self.cmd("stop", **kw)
     def estop(self, **kw) -> dict: return self.cmd("estop", **kw)
     def clear(self, **kw) -> dict: return self.cmd("clear", **kw)
     def cock(self, **kw) -> dict:
-        """Draw the launch spring to the cock stop, then wind the cock slack in (take-up: takeup_m, 0.26 m, of line, or
-        earlier when the tension estimate reaches takeup_n, 3 N). Events COCKED {seated}, then READY {taut, by,
-        wound_m}. Needs the dart seated (SW_SEATED) at rest. Already drawn: only what is missing (the take-up); already
-        READY: COCKED and READY at once. There is no de-cock in D51: a cocked launcher is emptied only by a shot."""
+        """Draw the launch spring to the cock stop in about 24 small steps, each followed by a take-up of the line the
+        step made loose (about a minute in all; telemetry "step" counts). Events COCKED {seated}, then READY {taut,
+        steps}. Needs the dart seated (SW_SEATED) at rest. Already drawn: only what is missing; already READY: COCKED
+        and READY at once. There is no de-cock: a cocked launcher is emptied only by a shot. Treat the launcher as
+        loaded from the moment this is sent."""
         return self.cmd("cock", **kw)
 
     def arm(self, **kw) -> Any:
         """Returns the fire token (a six digit int, valid_ms 3000). Needs READY (cocked and taken up) and the dart
         seated when the cock started (NOT_SEATED); with the bench option require_taut also a take-up that felt
-        takeup_n (NOT_TAUT)."""
+        the line (NOT_TAUT)."""
         r = self.cmd("arm", **kw)
         if "token" not in r:
             raise BaseError("arm", "NO_TOKEN", r)
         return r["token"]
 
     def fire(self, token: Any, **kw) -> dict:
-        """Fire with the token from arm (single use; a wrong token burns it). FIRED at the release, RESET at rest."""
+        """Fire with the token from arm (single use; a wrong token burns it). The base first draws the last bit in
+        small steps: the release (FIRED {cock_deg, steps}) comes about 10 s later, up to half a minute, more than a
+        minute after a restart with the launcher drawn. stop works until then. RESET at rest."""
         return self.cmd("fire", token=token, **kw)
 
     def cal_rest(self, force: bool = False, **kw) -> dict:
@@ -505,7 +512,7 @@ class BaseClient:
 
     def reel(self, duty: float = 1.0, max_n: Optional[float] = None, until: str = "stop",
              max_s: Optional[float] = None, **kw) -> dict:
-        """Wind the reel (wiper BACKWARD). duty 0 < d <= 1 (floor 0.27). max_n: the tension at the DART, at most
+        """Wind line in (wiper BACKWARD; the launcher must be at rest: NOT_AT_REST). duty 0 < d <= 1 (floor 0.27). max_n: the tension at the DART, at most
         50 N (BAD_ARG above). until: stop (reel in, LIMIT not holding at max_n), tension (the tow: HOLD at max_n),
         seated (retrieve: full duty to 1.5 m, then the approach until SEATED; DART_STUCK over max_n, default 20 N, or
         after max_s 5..600). Ends: SEATED, LIMIT, ABORTED (stop, timeout, host watchdog), FAULT."""
@@ -529,15 +536,28 @@ class BaseClient:
         """Reel the dart home and into the carriage (needs the launcher at rest): SEATED, or FAULT DART_STUCK."""
         return self.reel(duty, max_n=max_n, until="seated", max_s=max_s, **kw)
 
+    def creep(self, slack_m: Optional[float] = None, max_n: Optional[float] = None, **kw) -> dict:
+        """The gentle wind-in while the dart drills. creep(slack_m=0.6) starts it: up to slack_m of loose line at about
+        3 cm/s, then short pulses of about 10 mm, 12.5 mm/s on average, at most 0.15 m. creep() without slack_m
+        keeps it alive: the base stops by itself 1.5 s after the last one, and NOT_RUNNING says it has ended. Event
+        CREEP {why: length | tension | host silent | carriage off its stop, wound_m, tension_n}. stop() ends it."""
+        args = {k: v for k, v in (("slack_m", slack_m), ("max_n", max_n)) if v is not None}
+        return self.cmd("creep", **args, **kw)
+
     def jog(self, direction: int, ms: int = 300, **kw) -> dict:
-        """Deadman jog of the wiper: send it again before it ends to keep it running. 1 = FORWARD (draws the launch
-        carriage, stops short of the cock stop, refused when cocked), -1 = BACKWARD (winds the reel, stops at 10 N)."""
+        """Deadman jog of the wiper: send it again before it ends to keep it running. 1 = FORWARD (only at rest, and only
+        until the carriage leaves its stop: cock does the rest), -1 = BACKWARD (line in, stops at 10 N)."""
         if direction not in (1, -1):
             raise ValueError("jog: dir 1|-1")
         return self.cmd("jog", dir=direction, ms=int(ms), **kw)
 
     def cal(self, what: str, **kw) -> dict: return self.cmd("cal", what=what, **kw)
-    def set(self, key: str, val: Any, **kw) -> dict: return self.cmd("set", key=key, val=val, **kw)
+    def set(self, key: str, val: Any, **kw) -> dict:
+        r = self.cmd("set", key=key, val=val, **kw)
+        if key == "springs" and r.get("ok"):
+            self.springs = int(val)
+        return r
+
     def get(self, key: str, **kw) -> dict: return self.cmd("get", key=key, **kw)
 
     def safe_stop(self) -> bool:
@@ -566,8 +586,8 @@ class BaseClient:
                    session: Optional[int] = None) -> dict:
         """Wait for an event named in names (str or tuple) newer than since.
 
-        Raises BaseError for: a FAULT event (err = fault code), an awaited event with "ok": false (err = its err, for
-        example MODE DRUM_HELD or AIMED AIM_MISS; the event is in .reply), an ABORTED event (err "ABORTED", the
+        Raises BaseError for: a FAULT event (err = fault code), an awaited event with "ok": false (err = its err;
+        the event is in .reply), an ABORTED event (err "ABORTED", the
         motion was stopped, timed out or the host watchdog fired) and a HELLO (err "BASE_RESET": the base
         restarted). FAULT, ok false and ABORTED can be switched off; an event named in names is returned.
         """

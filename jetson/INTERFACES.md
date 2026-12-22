@@ -16,7 +16,7 @@ flightlog alignment all use it, so they line up when replayed.
 | `grappstar/sim/terrain_textures.py` | procedural terrain textures per class |
 | `grappstar/vision/flight.py`, `mosaic.py` | flight analysis, aerial map |
 | `grappstar/vision/terrain.py`, `target.py` | landing zone verdict, rover targeting |
-| `grappstar/ballistics.py`, `grappstar/data/ballistics_placeholder.json` | contract C3 |
+| `grappstar/ballistics.py` | the shot table |
 | `grappstar/mission.py`, `app.py`, `rover.py`, `jlog.py`, `cli.py`, `__main__.py` | mission and glue (defaults in `mission.MissionConfig`, `app.AppConfig`, `cli.py`) |
 | `grappstar/ui/` | operator web page |
 | `setup/`, `README.md`, `requirements.txt` | install and bring-up |
@@ -62,14 +62,14 @@ class FrameSource:           # duck-typed
 
 ## vision
 
-- `vision.flight.analyze_flight(frames, flightlog=None, clock_offset_s=None, ballistics=None, drag_n=0.25,
+- `vision.flight.analyze_flight(frames, flightlog=None, clock_offset_s=None, ballistics=None,
   aim_pitch_deg=None, calibrate_range=True, video_latency_s=0.0) -> FlightResult` (`.phases` list of `(name, t0, t1)` with names
   ON_RAIL, LAUNCH, FLIGHT, IMPACT, LANDED; `.t_launch`, `.t_impact`, `.t_landed`, `.attitude` list of
   `(t, roll, pitch, yaw)` deg, `.horizon` list of per-frame `(t, angle_deg, sky_ratio)`, `.trajectory` list of
   `(t, x, y, z)` m, `.range_m`, `.v0`, `.launch_pitch_deg`, `.range_scale`, `.launch_fit_t`, `.notes`, `.to_dict()`),
   `landing_frames(frames, result, n=15) -> list[Frame]`.
 - `analysis.run_post_flight(frames, flightlog, outdir, t_fire=, terrain_model=, log=, clock_offset_s=,
-  aim_pitch_deg=None, drag_n=None, ballistics='auto', calibrate_range=True, dart_lens=None, video_latency_s=0.0)
+  aim_pitch_deg=None, ballistics='auto', calibrate_range=True, dart_lens=None, video_latency_s=0.0)
   -> dict(flight, terrain, mosaic, rest_tilt, lens, files, errors)`; the IMU tilt cue is the roll-invariant rest tilt
   (`analysis.rest_tilt`). With `dart_lens` every frame is first rectified to the canonical 100 deg pinhole view.
 - `vision.lens.DartLens` (`equidistant(hfov_deg, size, aspect)`, `pinhole(...)`, `load(path)`, `from_settings(calib,
@@ -91,15 +91,13 @@ class FrameSource:           # duck-typed
   ground_xy)` and `campose.target_info_pivot(model, u, v, image_size)` give range and bearing from the pivot and the
   launch line.
 
-## ballistics (C3)
+## ballistics
 
-`Ballistics.load(path=None)` (default: `base/out/ballistics.json` if it exists, else the placeholder);
-`.solve(range_m, drag_n=0.25, lob=None, line_margin=1.10, low=False) -> Solution(reachable, pitch_deg, t_flight_s,
-line_out_m, apex_m, v_muzzle, note)`. Default drag is the LIGHT clutch 0.5 N (D24); lob=None/True the high branch,
-lob=False or low=True the low branch; the placeholder uses the real window 6..47 deg. range_m is from the ground point under the rail pivot (D29); the App adds the camera's offset ahead of the
-pivot: the App converts camera targets to the pivot with campose.target_info_pivot (forward 0.15 m and sideways
-0.19 m). lob=None
-prefers the higher pitch when two solutions exist (D29).
+`Ballistics.load(path=None)` reads `base/out/d51/physics/d51_physics.json` (built-in numbers when it is missing).
+`.at_pitch(34) -> dict(range_m, v_muzzle, t_flight_s, apex_m, overrun_m)`: `overrun_m` is the loose line after the landing.
+`.with_springs(n)` = the table for n springs (the base reports how many it is set to), `.with_range(m)` = scaled to a measured
+landing distance. Distances are from the ground under the front of the rail; the App converts camera targets with
+`campose.target_info_pivot`.
 
 ## app (what the UI talks to)
 
@@ -107,11 +105,11 @@ prefers the higher pitch when two solutions exist (D29).
 
 - `app.status() -> dict`: JSON-serialisable snapshot: `base` (latest telemetry + link), `dart` (latest /status +
   link), `mission` (state, step, history, prompt or null, last error), `cams` (per camera status), `results`
-  (flight, terrain, mosaic dicts or null), `target` (range_m, bearing_deg, solution or null), `t`.
-- `app.action(name, args: dict) -> dict(ok: bool, msg: str, ...)`. Names: `preflight`, `start` (run the whole mission
-  with operator confirmations), `answer` {prompt_id, choice}, `target_click` {cam, u, v} (u, v in 0..1 of the image),
-  `target_auto`, `aim` {deg} or {range_m}, `stop`, `estop`, `clear`, `abort`, `neutral`, `jog` {motor, dir, ms},
-  `dart_key` {c, ms}, `dart_stop`, `record` {on}.
+  (flight, terrain, mosaic dicts or null), `target` (range_m, bearing_deg, move = how to place the rover, in_place), `t`.
+- `app.action(name, args: dict) -> dict(ok: bool, msg: str, ...)`. Names: `preflight`, `start` (the whole mission with operator
+  confirmations), `recover`, `abort`, `answer` {prompt_id, choice, text}, `stop`, `estop`, `clear`, `target_click` {cam, u, v}
+  (u, v in 0..1 of the image), `target_auto`, `target_range` {range_m, bearing_deg}, `cock`, `retrieve`, `jog` {dir, ms},
+  `dart_key` {c, ms}, `dart_stop`, `set` {key, val}, `record` {on}, `analyse`.
 - `app.camera(name) -> Camera or None` (for `/stream/<name>.mjpg` and `/snapshot/<name>.jpg`).
 - `app.artifact(name) -> Optional[path]`: `landing.png`, `mosaic.png`, `flight.json`, `mission.jsonl`.
 

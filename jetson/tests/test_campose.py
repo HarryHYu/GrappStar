@@ -98,22 +98,6 @@ def test_target_info_pivot_moves_range_bearing_and_advice(tmp_path):
     assert campose.target_info_pivot(m, 640, 0)["range_m"] is None
 
 
-def test_ballistics_with_pivot_range_prefers_high_pitch(tmp_path):
-    """D29 end to end: camera range + offsets -> pivot range -> the higher of two solutions."""
-    from grappstar.ballistics import Ballistics
-    p = tmp_path / "params.py"
-    p.write_text(V1_PARAMS)
-    m = campose.camera_model(None, params_path=str(p))
-    rows = [{"pitch_deg": float(a), "v_muzzle": 7.4, "range_m": [r, r, r], "t_flight_s": [0.4 + a / 60] * 3,
-             "apex_m": [a / 30] * 3} for a, r in ((6, 2.7), (20, 4.0), (38, 4.95), (47, 4.7))]
-    b = Ballistics({"version": 1, "pitch_min": 6, "pitch_max": 47, "drag_n": [0.25, 0.5, 0.75], "table": rows})
-    t = campose.pivot_target(m, (-0.19, 4.65))          # on the line, 4.80 m from the pivot
-    assert t["range_m"] == pytest.approx(4.80)
-    s = b.solve(t["range_m"])
-    assert s.reachable and s.pitch_deg > 38          # high branch
-    assert b.solve(4.65).pitch_deg != s.pitch_deg     # the camera range alone would aim elsewhere
-
-
 def test_measured_lens_used_before_the_mount_step(tmp_path):
     """calibrate intrinsics alone: the app uses the measured lens, and still says the ranges are rough."""
     import json

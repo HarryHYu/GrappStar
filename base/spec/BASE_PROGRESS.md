@@ -23,11 +23,16 @@ See DECISIONS.md D53 on.
 
 ## Status
 
-- [ ] measuring card and photo script
-- [ ] motor coupling (cover, drive disc, floating joint, pinion, motor plate)
-- [ ] dart v37 match
+- [x] stage 0: measuring card and photo script (base/stages/0_measuring_card, tools/measure_photo.py)
+- [x] motor coupling modelled (cad/parts/motor.py, physics/motor_chain.py) and stage 2 plates and sheet (base/stages/2_motor)
+- [ ] launcher rebuilt simple and matched to dart v37 (cad/parts/launch_d53.py)
+- [ ] winch: stands on its own, no glue, no press fits
 - [ ] part review against the dart lessons, hardware design-outs
 - [ ] ASSUMPTIONS.md
-- [ ] stages 0 to 5: plates, build sheets
+- [ ] stage 1 coupon, stages 3 to 5: plates, build sheets
 - [ ] safety text and the carriage block
+- [ ] physics rerun, params keys, docs
 - [ ] full pipeline, launcher fit, renders looked at
+
+How to rebuild a stage: `cd base; GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.stages 2`. After the photos of stage 0:
+`tools/measure_photo.py solve ... --write` writes spec/motor_measured.json, then stage 2 again: cover, disc and check sheet follow.

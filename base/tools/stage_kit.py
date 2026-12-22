@@ -251,6 +251,26 @@ def view(out, at, dist, az, el, w=1100, h=850, fov=25, clip=None, **kw):
     return v
 
 
+def project(v, pts):
+    """Pixel positions of 3D points in the picture of view v (perspective, fov = vertical angle)."""
+    pos, at = np.array(v["pos"], float), np.array(v["at"], float)
+    f = (at - pos) / np.linalg.norm(at - pos)
+    up = np.array(v.get("up", [0, 0, 1]), float)
+    r = np.cross(f, up)
+    r /= np.linalg.norm(r)
+    u = np.cross(r, f)
+    q = np.asarray(pts, float).reshape(-1, 3) - pos
+    k = v["h"] / 2 / math.tan(math.radians(v["fov"]) / 2)
+    z = q @ f
+    return [(v["w"] / 2 + k * a / c, v["h"] / 2 - k * b / c) for a, b, c in zip(q @ r, q @ u, z)]
+
+
+def label_view(v, marks, size=26):
+    """Labels on a picture made with view v: marks = [(text, (x, y) of the text in pixels, (X, Y, Z) place in the model)]."""
+    ps = project(v, [m[2] for m in marks])
+    label_image(v["out"], [(m[0], m[1], p) for m, p in zip(marks, ps)], size=size)
+
+
 def label_image(fn, marks, title=None, out=None, size=26):
     """Write numbers or words on a picture with a thin line to the place: marks = [(text, (x, y) text, (x, y) place)]."""
     from PIL import Image, ImageDraw, ImageFont
@@ -289,6 +309,20 @@ def plate_picture(plate, fn, w=900):
 
 
 # ------------------------------------------------------------------------------------------------ build sheets
+def trim(fn, pad=14, thr=246):
+    """Cut the empty white border off a picture (in place)."""
+    from PIL import Image
+    im = Image.open(fn).convert("RGB")
+    a = np.asarray(im).min(axis=2) < thr
+    ys, xs = np.where(a.any(axis=1))[0], np.where(a.any(axis=0))[0]
+    if len(ys) == 0:
+        return fn
+    b = (max(0, xs[0] - pad), max(0, ys[0] - pad), min(im.width, xs[-1] + pad), min(im.height, ys[-1] + pad))
+    if b != (0, 0, im.width, im.height):
+        im.crop(b).save(fn, quality=88)
+    return fn
+
+
 def sheet(fn, title, blocks):
     """Plain black PDF. blocks: ("h", text) heading, ("p", text), ("n", [texts]) numbered, ("b", [texts]) bullets,
     ("img", path, width mm[, caption]), ("t", rows, widths) table, ("pb",) page break, ("box", text) framed warning."""
@@ -318,6 +352,7 @@ def sheet(fn, title, blocks):
         elif k in ("n", "b"):
             x = [Paragraph(esc(t), li, bulletText=(f"{i + 1}." if k == "n" else "-")) for i, t in enumerate(b[1])]
         elif k == "img":
+            trim(b[1])
             x = [KeepTogether([pack.pdf_image(b[1], b[2], b[4] if len(b) > 4 else None)] + ([Paragraph(esc(b[3]), cap)] if len(b) > 3 and b[3] else [Spacer(1, 6)]))]
         elif k == "imgs":                                    # pictures side by side: (path, caption) list, total width
             n = len(b[1])

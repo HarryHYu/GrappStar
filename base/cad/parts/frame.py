@@ -512,6 +512,9 @@ def build(P):
         return _CACHE[key]
     C = cfg(P)
     fw, lay, w = C["fw"], C["layout"], C["wiper"]
+    d53 = getattr(P, "BUILD", "") == "D51" and bool(getattr(P, "MOTOR", None))     # D53: the motor end is cad.parts.motor
+    if d53:
+        C["sides"], C["as5600_frame"] = (), False
     tc, g = fw["cheek_t"], fw["cheek_gap"]
     ms = fw["motor_side"]
     parts, info = [], dict(cfg=C, supports=[], deck_holes=[], rover_holes=[], feet=[], warnings=[])
@@ -560,14 +563,14 @@ def build(P):
             poly = unary_union([poly, sbox(mo[0] - fw["plate_back"], 0.0, mo[0] + fw["plate_front"], top)])
             poly = carve_plate(poly, C, s, info, (mo[0], mo[2]))
         outlines[s] = poly
-    xs = [outlines[s].bounds[0] for s in C["sides"]] + [outlines[s].bounds[2] for s in C["sides"]]
+    xs = [outlines[s].bounds[0] for s in C["sides"]] + [outlines[s].bounds[2] for s in C["sides"]] or [0.0]
     x0c, x1c = min(xs), max(xs)
     info["cheek_x"] = (x0c, x1c)
 
     # ---- cheek solids
     cheek_world = {}
     v1_motor = None
-    if C["v1"] and C["main"] in lay:
+    if C["v1"] and C["main"] in lay and not d53:
         v1_motor = motor_support_v1(P, C, info, lay[C["main"]]["origin"])
         parts += v1_motor["parts"]
     for s in C["sides"]:
@@ -782,7 +785,7 @@ def build(P):
         info.setdefault("pedestals", []).append(dict(shaft=n, parts=[p.name for p in pp]))
 
     # ---- wiper motor, shaft, adapter
-    if C["main"] in lay:
+    if C["main"] in lay and not d53:
         mo = lay[C["main"]]["origin"]
         yo = C["y_out"][ms]
         tbs = [sp["block"]["tb"] for sp in info["supports"] if sp["side"] == ms]
@@ -1105,7 +1108,7 @@ def joints(P):
     C = cfg(P)
     js = []
 
-    if C["main"] in C["layout"]:
+    if C["main"] in C["layout"] and not _d53(P):
         ms = C["fw"]["motor_side"]
         mo = C["layout"][C["main"]]["origin_w"]
         js.append(Joint("frame_wiper", None, "rev", origin=mo, axis=(0, -ms, 0)))
@@ -1113,6 +1116,8 @@ def joints(P):
 
 
 def kin(P, S):
+    if _d53(P):
+        return {}
     # wiper_deg: + = motor forward. The motor shaft points into the frame along -motor_side * Y.
     out = {"frame_wiper": float(S.get("wiper_deg", 0.0))}
     try:                       # the wiper output IS cad-drum's main shaft: follow its value in every state it derives
@@ -1142,8 +1147,14 @@ def _shaft_part(P):
 _parts_plain = parts
 
 
+def _d53(P):
+    return getattr(P, "BUILD", "") == "D51" and bool(getattr(P, "MOTOR", None))
+
+
 def parts(P):  # noqa: F811  (adds the moving shaft stub to the static list)
     lst = list(_parts_plain(P))
+    if _d53(P):
+        return lst
     if cfg(P)["main"] in cfg(P)["layout"] and not any(p.name == "frame_wiper_shaft" for p in lst):
         lst.append(_shaft_part(P))
 
@@ -1183,6 +1194,8 @@ def grounded(P):
 
 
 def clearances(P):
+    if _d53(P):
+        return []
     return [Clearance("frame_wiper_shaft", "frame_motor_adapter", 0.5, "shaft turns free in the adapter"),
             Clearance("frame_wiper_shaft", "frame_cheek_*", 0.5, "shaft turns free in the cheek hole")]
 
@@ -1191,8 +1204,8 @@ def checks(P, asm=None):
     B = build(P)
     info = B["info"]
     C = info["cfg"]
-    fails = list(MOT.adapter_checks(C["wiper"]))
-    if C["v1"]:
+    fails = [] if _d53(P) else list(MOT.adapter_checks(C["wiper"]))
+    if C["v1"] and not _d53(P):
         ms = C["fw"]["motor_side"]
         if abs(float(C["wiper"]["boss_face_y"]) - C["y_out"][ms]) > 1e-6:
             fails.append(f"params WIPER boss_face_y {C['wiper']['boss_face_y']} is not the motor plate's rear face "
@@ -1206,7 +1219,7 @@ def checks(P, asm=None):
     for p in (B["parts"] if C["v1"] else []):
         if p.printed and not U.stl_ok(p.solid):
             fails.append(f"{p.name}: not watertight as an STL after vertex merge")
-    if info["cfg"]["v1"]:
+    if info["cfg"]["v1"] and not _d53(P):
         both = set(info.get("plate_rim_ok", [])) & set(info.get("puck_rim_ok", range(MOT.RIM_N)))
         if len(both) < 4:
             fails.append(f"only {len(both)} puck rim screws have both plate and lip material (need 4)")

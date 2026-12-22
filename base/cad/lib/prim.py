@@ -157,6 +157,20 @@ def clean(solid, tol=1e-4):
     return solid.simplify(tol)
 
 
+def tidy(solid, tol=1e-3, vmin=0.05):
+    """Clean, then drop zero-thickness flaps and crumbs (closed bodies under vmin mm3 that booleans of touching faces
+    leave behind, which only show once an STL loader merges coincident vertices)."""
+    tm = to_trimesh(clean(solid, tol))
+    tm.merge_vertices()
+    keep = [c for c in tm.split(only_watertight=False) if abs(c.volume) > vmin]
+    if not keep:
+        return solid
+    s = from_trimesh(keep[0])
+    for c in keep[1:]:
+        s = s + from_trimesh(c)
+    return s
+
+
 def mesh_of(solid):
     """Manifold -> (vertices (N, 3) float64, faces (M, 3) int64)."""
     m = solid.to_mesh()

@@ -495,6 +495,38 @@ D51 = dict(
     spring_guard=False,
     footprint=dict(x=(-187.5, 60.4), y=(-83.0, 190.0)),       # D51 compact deck (one tile long, two wide)
 )
+# ------------------------------------------------------------------------------------------------ D53: the real wiper motor
+# D53 (22 Dec 2026): the wiper's own output shaft does not turn any more (Harry took the oscillating linkage out); the
+# white worm wheel inside the opened gearbox does. A printed cover replaces the steel one, a disc on the wheel drives a
+# printed shaft through a floating joint, and a 16T pinion on that shaft drives a 44T gear on the main shaft (2.75 : 1).
+# Every number of the motor is a guess from photos until spec/motor_measured.json exists (tools/measure_photo.py solve
+# --write spec/motor_measured.json): its keys then replace the ones here and only motor_cover and motor_disc change.
+# Frame: seen from above into the open gearbox, origin on the wheel's centre pin, z = 0 on the gearbox rim, +z out.
+MOTOR = dict(
+    measured=False, source="photos in the background of measurements.pdf",
+    rim_d=71.4, rim_dx=-2.8, rim_dy=-1.5,             # gearbox rim circle and its centre from the wheel pin
+    ears=[(-40.0, -3.1, 3.2), (23.1, -28.3, 3.2), (5.6, 34.8, 3.2)],     # screw ears: x, y, hole d (two seen, the third guessed)
+    wheel_d=55.0, wheel_below_rim=7.0,                # white wheel: outside diameter, its flat face below the rim
+    pin_d=6.0, pin_below_rim=3.0,                     # steel pin the wheel turns on
+    hub_d=0.0, hub_h=0.0,                             # raised ring of the wheel round that pin (0 = flat)
+    crank=True, crank_d=5.5, crank_r=13.7, crank_below_rim=-1.6,         # off-centre steel pin on the wheel (if still there)
+    can_d=38.0, can_dir_deg=-117.1, can_offset=24.7, can_len=100.0,      # motor can: axis direction and offset from the pin
+    box_depth=24.0,                                   # gearbox depth below the rim (picture only)
+    stall_nm=6.0, stall_range_nm=(4.5, 12.0),         # torque of the white wheel when held still: assumed, tested at stage 2
+    n0_rpm=45.0, stall_a=12.0, free_a=1.5,            # speed of the wheel, currents (assumed)
+    z_pinion=16, z_main=44, module=2.5, ratio=44.0 / 16.0,     # the drive from the motor unit to the main shaft
+    shear_pins=2, shear_pin_nm=1.7,                   # pieces of 1.75 mm filament through pinion and shaft; torque each
+)
+_mj = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "motor_measured.json")
+if _os.path.exists(_mj):
+    import json as _json
+    with open(_mj) as _f:
+        _d = _json.load(_f)
+    MOTOR.update({k: v for k, v in _d.items() if k in MOTOR})
+    MOTOR["measured"], MOTOR["source"] = True, str(_d.get("source", "motor_measured.json"))
+    if "crank_d" not in _d and "crank" not in _d:
+        MOTOR["crank"] = False                        # measured photos without a crank pin: the disc gets screws only
+
 D51["angles"] = dict(release=D51["shot"]["release_deg"], rest=D51["shot"]["cycle_deg"], cock_stop=D51["shot"]["cock_stop_deg"])
 
 if BUILD == "D51":
@@ -516,7 +548,7 @@ if BUILD == "D51":
                                              "screw 98..121.5 under the collar, dog ring 121.5..131.5, groove 131.5..141.5 (the "
                                              "line plane y 136.5), far flange 141.5..144, shoulder 144.5..153.5, far cheek "
                                              "154.5..160.5")
-    _A, _B = 2.5 * (30 + 76) / 2.0 + 0.1, 2.5 * (76 + 16) / 2.0 + 0.1
+    _A, _B = 2.5 * (30 + 76) / 2.0 + 0.15, 2.5 * (76 + 16) / 2.0 + 0.15
     _DD = math.hypot(_XD, _ZD)
     _XA = (_A * _A - _B * _B + _DD * _DD) / (2 * _DD)
     _H = math.sqrt(_A * _A - _XA * _XA)

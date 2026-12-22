@@ -111,6 +111,10 @@ def G(P=None):
         g["spig_end"], g["cap_s"] = 188.3, (185.0, 191.5)    # D51 compact: sleeve to y 182, end cap 10 mm further in
         g["shear_d"] = 4.8                                    # D51i: three springs cock at 4.6 N m: pin d4.8, about 7 N m
         g["bus_m"], g["bus_z"] = 2.5, 30                      # D52: bus gear 30T m2.5 (same pitch r 37.5) drives the winch idler
+    g["d53"] = g["d51"] and bool(getattr(P, "MOTOR", None))
+    if g["d53"]:                                    # D53: the main gear (see main_gear); the index cam sits right on the 44T
+        g["idx_s"], g["idx_block_s0"] = (17.0, 22.0), 15.5
+        g["cpl_s"], g["bus_s"] = (2.0, 62.0), (36.0, 48.0)      # bus gear as wide as the idler
     d = getattr(P, "DRUM", None) if P is not None else None
     if isinstance(d, dict):
         if isinstance(d.get("geom"), dict):
@@ -137,7 +141,8 @@ def G(P=None):
             g["cap_xy"] = (float(co[0]) - ox, -(float(co[2]) - oz))
         if lay.get("deck_top_z") is not None:
             g["deck_y"] = -(float(lay["deck_top_z"]) - oz)
-    _hub_on_wiper(g, P)
+    if not g["d53"]:
+        _hub_on_wiper(g, P)
     c = K.cfg(P)
     dx, dy = g["drum_xy"]
     g["phi_pin"] = math.degrees(math.atan2(-dy, -dx))
@@ -321,7 +326,52 @@ def coupler_hub(g, P):
     return prim.diff(body, cut)
 
 
+def main_gear(g, P):
+    """D53 main gear (PPA-CF, part name drum_coupler): one print, standing on the 44T gear's face, every step above it
+    carried by a 45 deg cone (no support). From the motor plate outwards: 44T m2.5 (y 2..14, driven by the motor unit's
+    16T pinion), the SW_INDEX cam (y 17..22), the 30T m2.5 bus gear (y 36..48, drives the winch idler), the hex socket for
+    the main shaft. It turns on the motor plate's d26 stub (bore d26.5, 25 long)."""
+    from cad.parts import motor as MO
+    b0, b1 = g["bus_s"]
+    f0, f1, fd = g["rsl_flange"]
+    j0, j1, jd = g["rsl_journal"]
+    i0, i1 = g["idx_s"]
+    y0, y1 = MO.GEAR_Y
+    rb, rm = g["idx_r0"], g["cpl_rmax"]
+    r0 = g["cpl_od"] / 2
+    gear = gears.spur_gear(MO.MOD, MO.Z2, y1 - y0).translate((0, 0, y0))
+    ri = MO.MOD * MO.Z2 / 2 - 1.25 * MO.MOD - 5.5                     # rim inside radius
+    pocket = prim.tube(ri, r0 + 5.0, 20.0, z=y0 + 6.5)                # web 6.5, open upwards
+    pocket = pocket + prim.cyl(r0 + 5.0, 3.0, z=y0 + 6.5, r2=r0 + 2.0) - prim.cyl(r0 + 5.0, 3.0, z=y0 + 6.5, r2=r0 + 2.0)
+    gear = gear - pocket
+    rt = g["bus_m"] * (g["bus_z"] / 2.0 + 1.0)                        # bus gear tip and root radius
+    rr = g["bus_m"] * (g["bus_z"] / 2.0 - 1.25) - 0.4
+    c1 = (i0 - 2.9) - (rb - r0)                                       # cone under the cam
+    c4 = b0 - (rt - rr) - 0.1                                         # from here the bus teeth grow out at 45 deg
+    c3 = min(c4, i1 + (rr - rb))                                      # cone from the cam's valleys up to the bus gear's root
+    if c3 - i1 < 0.9 * (rr - rb) or c1 < y0 + 4.0:
+        raise ValueError(f"main gear: no room for the cones round the cam (c1 {c1:.1f}, c3 {c3:.1f}, c4 {c4:.1f})")
+    body = prim.union([gear, cyl(r0, y0, c1 + 0.01), prim.cyl(r0, rb - r0, z=c1, r2=rb), cyl(rb, i0 - 2.91, i1 + 0.01),
+                       prim.cyl(rb - 0.03, c3 - i1, z=i1 - 0.02, r2=rr - 0.03), cyl(rr, c3 - 0.05, b1),
+                       cyl(fd / 2, b1 - 0.01, f1), cyl(jd / 2, f1 - 0.01, j1)])
+    bus = gears.spur_gear(g["bus_m"], g["bus_z"], b1 - c4 + 0.5).translate((0, 0, c4 - 0.5))
+    bus = bus ^ (prim.cyl(rr - 0.5, rt - rr + 1.0, z=c4 - 0.5, r2=rt + 0.5) + cyl(rt + 1.0, c4 + rt - rr + 0.49, b1 + 1.0))
+    cam = shp_extrude(idx_band_poly(g), i0 - 2.8, i1)                 # its bumps grow out of the hub at 45 deg as well
+    cam = cam ^ (prim.cyl(rb - 0.1, rm - rb + 0.5, z=i0 - 2.85, r2=rm + 0.4) + cyl(rm + 1.0, i0 + 0.03, i1 + 1.0))
+    body = prim.union([body, bus, cam])
+    rs = MO.STUB_R + fits.RUN
+    e = MO.STUB_Y + 0.6
+    body = prim.diff(body, [cyl(rs, y0 - 1, e), prim.cyl(rs, 4.0, z=e - 0.001, r2=rs - 4.0),
+                            prim.cyl(rs + 1.2, 1.2, z=y0 - 0.01, r2=rs),
+                            hexprism(g["hex_af"] + fits.HOLE_SLIDE, g["sock_s"], j1 + 1)])
+    return prim.tidy(body)
+
+
 def coupler(g, P):
+    return main_gear(g, P) if g.get("d53") else coupler_d50(g, P)
+
+
+def coupler_d50(g, P):
     """Outer coupler (PPA-CF): runs on the hub, driven only through the shear pin (D8 torque limiter, about 5 N m),
     carries the take-up bus gear (D15, after the limiter) and the hex socket for the main shaft."""
     s0, s1 = g["cpl_s"]
@@ -399,8 +449,11 @@ def main_shaft(g):
     h0, h1 = g["hex_s"]
     e = g["spig_end"] if g.get("d51") else max(g["spig_end"], SHOW_SPIG_END)
     sh = prim.union([hexprism(g["hex_af"], h0, h1), cyl(g["spig_d"] / 2, h1 - 0.5, e)])
-    sh = sh - cyl(4.8, h0 - 1, h0 + 5.0)                                # room for the wiper shaft thread end (to s 32)
+    if not g.get("d53"):
+        sh = sh - cyl(4.8, h0 - 1, h0 + 5.0)                            # room for the wiper shaft thread end (to s 32)
     sh = sh - prim.box(g["spig_d"] / 2 - 1.0, 20, -20, 20, g["cap_s"][0] - 0.5, e + 1)      # flat for the cap screw
+    if g.get("d53"):         # flat along the spigot's print underside: the support never touches the running surface
+        sh = sh - prim.box(-20, 20, -20, -4.3, h1, e + 1)
     return sh
 
 
@@ -883,11 +936,11 @@ def index_block(g):
     """SW_INDEX block beside the coupler cam (+x), its far face on the idler post 2 strut (2 x M3 x 12 through the
     post, tapped into the block)."""
     i0, i1 = g["idx_s"]
-    s0, s1 = g["cheek_face_s"] + 0.5, g["brI2"][0]
+    s0, s1 = g.get("idx_block_s0", g["cheek_face_s"] + 0.5), g["brI2"][0]
     b, cuts = contact_block(g, 0.0, 0.0, g["idx_r0"], g["idx_bump"], [g["idx_s"]], -12.0, g["sw_L"] + 20.0, s0, s1)
     for (x, y) in idx_block_holes(g):
         cuts.append(cyl(1.25, s1 - 9.0, s1 + 1, x, y, seg=24))
-    cuts.append(cyl(g["bus_m"] * (g["bus_z"] / 2.0 + 1.0) + 0.8, g["bus_s"][0] - 0.5, s1 + 1))   # 0.8 clear of the bus gear tips
+    cuts.append(cyl(g["bus_m"] * (g["bus_z"] / 2.0 + 1.0) + 0.8, g["bus_s"][0] - (7.0 if g.get("d53") else 0.5), s1 + 1))   # 0.8 clear of the bus gear tips
     return prim.place(prim.diff(b, cuts), idx_R(g))
 
 
@@ -1032,13 +1085,18 @@ def parts(P):
         out.append(Part(name, solid, mat, joint=joint, print_tf=None if mat == "bought" else bed(solid, I if R is None else R),
                         color=COL.get(color, color), notes=notes, **kw))
 
-    add("drum_coupler_hub", coupler_hub(g, P), "PPA-CF", "drum_main", color="ppa",
-        notes="Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole")
-    tq = 30.0 * math.pi * (g["shear_d"] / 2) ** 2 * 13.0 / 1000.0          # PLA 30 MPa in single shear at r 13
-    add("drum_coupler", coupler(g, P), "PPA-CF", "drum_main", color="ppa",
+    if g.get("d53"):
+        add("drum_coupler", main_gear(g, P), "PPA-CF", "drum_main", color="ppa", infill=1.0,
+            notes="Main gear, one print on its big gear: 44T m2.5 from the motor unit, SW_INDEX cam, 30T m2.5 to the winch, hex "
+                  "socket for the main shaft; turns on the motor plate's stub")
+    else:
+        add("drum_coupler_hub", coupler_hub(g, P), "PPA-CF", "drum_main", color="ppa",
+            notes="Coupler hub on the wiper shaft (bore parametric: WIPER), M8 nut inside, shear pin hole")
+        tq = 30.0 * math.pi * (g["shear_d"] / 2) ** 2 * 13.0 / 1000.0      # PLA 30 MPa in single shear at r 13
+        add("drum_coupler", coupler(g, P), "PPA-CF", "drum_main", color="ppa",
         notes=f"Coupler: {tq:.0f} N m shear pin limiter (D8), bus gear 50T m1.5 (D25), SW_INDEX cam, REEL journal, hex socket; prints hub end down, tree support under the bus gear ring")
-    add("drum_shear_pin", shear_pin(g), "PLA", "drum_main", R=tf.Ry(180), color="sw", qty=6,
-        infill=1.0, notes=f"Torque limiter shear pin d{g['shear_d']:g} (about {tq:.0f} N m), prints lying; print 6, 5 are spares")
+        add("drum_shear_pin", shear_pin(g), "PLA", "drum_main", R=tf.Ry(180), color="sw", qty=6,
+            infill=1.0, notes=f"Torque limiter shear pin d{g['shear_d']:g} (about {tq:.0f} N m), prints lying; print 6, 5 are spares")
     add("drum_shaft", main_shaft(g), "PPA-CF", "drum_main", R=tf.Rx(90) @ tf.Ry(90), color="ppa",
         infill=1.0, notes=("Main shaft: hex 22 AF through the D51 sleeve's hex ring, d12 spigot through the launch sleeve, end cap; "
                            "prints on a hex flat (support under the spigot)") if g.get("d51") else

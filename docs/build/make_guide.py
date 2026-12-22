@@ -766,7 +766,9 @@ plug out. Never fire without the tether. Stand beside, never in line with, a tow
 | a / A | auto anchor now / arm auto-anchor on landing |
 | i / b / z | current / attitude / I2C scan |
 """
-    for name, md, title in (("Wiring_Cheat_Sheet_Base.pdf", base_md, "Base ESP32-S3 wiring"),
+    start_md = open(os.path.join(HERE, "START_HERE.md"), encoding="utf-8").read()
+    for name, md, title in (("START_HERE.pdf", start_md, "GrappStar: start here"),
+                            ("Wiring_Cheat_Sheet_Base.pdf", base_md, "Base ESP32-S3 wiring"),
                             ("Wiring_Cheat_Sheet_Dart.pdf", dart_md, "Dart XIAO wiring"),
                             ("Commands_Cheat_Sheet.pdf", cmd_md, "Commands")):
         out = os.path.join(HERE, name)

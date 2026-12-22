@@ -11,4 +11,4 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 @@toc
 
-@include docs/build/FIRST_DAY.md
+@include docs/build/START_HERE.md

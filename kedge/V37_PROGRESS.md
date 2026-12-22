@@ -642,3 +642,16 @@ deg); righting / tow sim: loam 80/80, sand 20/20, poses 30/30, paths 40/40, depl
 Plates sliced for real (sliceall37.py: tree supports, build plate only, 100 %): 0 3.5 h, 0b 0.3, A 4.7, B 1.7, C 1.7, D 0.6, E 1.3 (A to E 139 g with supports,
 10.1 h), T 6.7 h, U 2.4 h; parts now 9 to 20 mm apart (brims and supports of neighbours touched at 6). NEW fitsheet37.py: KEDGE_v37_fit_test_sheet.pdf, the
 fit test with pictures and a table for the answers (read this one first, the run sheet's section 0 is the short form).
+
+GUESSES in v37 (nothing here was measured on the real part; each is checked by the step named):
+- worm motors: shape read from the photos in measurements.pdf (box 11.93 x 9.94 x 18, shaft 4.0 from the box end, can flats along the shaft, bump, tabs): fit test L.
+- N20 stub's D flat 0.5 deep on Ø3 (the usual one): fit test J and H.
+- drill motors: the shaft's thread reaches to within 2.5 mm of the gearbox face (up to 3.2 is allowed for): run sheet 4.19; the bump on the back end as on the worm motors.
+- battery board OTOTEC 40.8 x 8 x 2.1 (the shop's page): lay it in its corridor before the cells go in.
+- JST-XH sockets 2 and 3 pin, capacitor Ø8 x 12: data sheet sizes; fit test H.
+- MP1584 plus / minus corners: the picture is a guess, the labels on the board win. DRV8833: Pololu 2130 pad order, the board's own labels win.
+- wires: silicone Ø1.1 (28 AWG), Ø1.3 (26), Ø1.6 (24), Ø1.7 (22): fit test K for the drill leads.
+- part weights of the bought parts from data sheets: put the finished dart on a kitchen scale (254.7 g expected; 10 g more = 2 % less distance).
+- PPA-CF as printed: 60 / 30 MPa along / across the layers for one strong pull; a line pull test at 150 N proves the post and the frame.
+- soil: the drill tip bites at 150 g; about 49 N holding in loam, 17 N in dry sand (simulation): DART_PULLTEST.md tests 1 and 2.
+- tip-off at launch (11.9 deg a second plus) from the launcher's simulation, not filmed yet.

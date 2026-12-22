@@ -12,7 +12,7 @@ list, datasheet). Dart viewer https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f.
 
 ## Start here
 
-0. **`docs/build/FIRST_DAY.md`**: the first session back, in order (read, measure, buy, print the test coupons).
+0. **`docs/build/START_HERE.md`**: what to print first, what to test, what to send back (also as START_HERE.pdf).
 1. **`docs/build/MEASURE_LIST.md`**: the few numbers nobody could know yet (the wiper motor, a hang test of both
    springs). Put them in `base/spec/params.py`, then rerun the base pipeline and the physics (the commands are at
    the end of the list): the motor adapter, coupler and spring anchors regenerate, and so does the ballistics table

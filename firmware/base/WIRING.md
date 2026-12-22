@@ -77,8 +77,9 @@ ESP32 power: USB from the Jetson (from the Mac on the bench)
   Set it with `{"id":1,"cmd":"set","key":"amps_per_volt","val":54.5}` (your number), then calibrate it
   (CALIBRATION.md).
 - **Which way is FORWARD.** FORWARD must turn the hand crank end (left side of the launcher) counter-clockwise. The motor sits
-  behind a pair of gears, so its own shaft then turns clockwise. You see it in BENCH_TEST.md part 2, A4. If it is the other way
-  round: battery unplugged, swap the two motor wires at M+ and M-.
+  behind a pair of gears, so its own shaft then turns clockwise. You see it on the bare motor in BENCH_TEST.md
+  part 1, steps 5 and 6: FORWARD is clockwise when you look at the end of the motor's shaft. If it is the other way round:
+  battery unplugged, swap the two motor wires at M+ and M-.
 
 ## 5. Contact switches
 

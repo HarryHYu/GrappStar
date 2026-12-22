@@ -43,7 +43,8 @@ wide the printed bumps really press the `SW_INDEX` lever. No springs needed. Car
 2. `{"id":1,"cmd":"set","key":"line_m","val":6}` (only so that the pull limit does not end the run early).
 3. `{"id":2,"cmd":"reel","duty":1.0,"max_n":50}`. The line comes in, 9 cm a second: you have about 20 seconds. Count to three,
    `{"id":3,"cmd":"cal","what":"free"}`, count to three again, `{"id":4,"cmd":"stop"}`. Stop before the end of the line reaches the launcher.
-4. `{"id":5,"cmd":"get","key":"free_a"}`: 1.5 to 2.5 is fine. Over 3: something rubs. Turn the hand crank and look for it before you go on.
+4. `{"id":5,"cmd":"get","key":"free_a"}`: 1.5 to 2.5 is fine. Over 3: something rubs. Look for it before you go on (BENCH_TEST.md,
+   "When something binds", steps 3 and 4).
 5. Pull the line out again (BENCH_TEST.md, end of part 2) and set `line_m` back to 0.
 
 If the reel ends by itself with `LIMIT`, it rubs a lot: look for it. Nothing found: `set free_a` 2.5 and once more from step 3.

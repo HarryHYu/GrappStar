@@ -524,6 +524,31 @@ static void testRebound() {
   CHECK(R.fire() && R.evt("RESET") && R.B.fault == 0, "a 0.3 s rebound does not fault");
 }
 
+// BENCH_TEST.md part 2, steps A4 and A5, as written there: untaught friction, any play, collar in or out
+static void testBenchSteps() {
+  T("bench test part 2, A4 and A5: direction and winding seen, carriage stays at the front");
+  int left = 0, noForward = 0, noWind = 0, noBump = 0, faults = 0;
+  for (int lead = 0; lead <= 36; lead += 9) for (double load : {0.0, 0.8, 1.6, 2.0}) for (int collar = 0; collar < 2; collar++) {
+    Rig R; S.extraLoadNm = load; S.dartIn = false; S.looseEnd = true; S.lead = lead; S.clutch = collar; S.lineOut = 3; S.onSpool -= 3; S.loose = 3;
+    R.ok("{\"id\":1,\"cmd\":\"set\",\"key\":\"require_seated\",\"val\":false}");
+    R.ok("{\"id\":2,\"cmd\":\"jog\",\"dir\":-1,\"ms\":300}"); R.run(1500);
+    double w = S.wiperDeg; R.ok("{\"id\":3,\"cmd\":\"jog\",\"dir\":1,\"ms\":500}"); R.run(1500);
+    if (S.wiperDeg - w < 10) noForward++;
+    if (R.B.phase != gb::PH_REST) left++;
+    R.ok("{\"id\":4,\"cmd\":\"set\",\"key\":\"line_m\",\"val\":6}");
+    double on = S.onSpool; bool sawOn = false, sawOff = false; R.ok("{\"id\":5,\"cmd\":\"reel\",\"duty\":0.5,\"max_n\":50}");
+    for (int i = 0; i < 60; i++) { R.run(50); (R.tel().find("\"I\":1") != std::string::npos ? sawOn : sawOff) = true; }
+    if (S.onSpool - on < 0.03) noWind++;
+    if (!sawOn || !sawOff) noBump++;
+    R.ok("{\"id\":6,\"cmd\":\"stop\"}"); R.run(300);
+    if (R.B.fault) faults++;
+  }
+  CHECK(!noForward, "the forward jog turns the gear at least 10 degrees");
+  CHECK(!left, "the carriage does not leave its stop");
+  CHECK(!noWind, "the drum winds");
+  CHECK(!noBump, "SW_INDEX comes and goes");
+  CHECK(!faults, "no fault");
+}
 static void testJog() {
   T("jog: deadman, forward only up to the first tooth, backward winds");
   Rig R;
@@ -930,12 +955,12 @@ static void testTelemetryRate() {
 int main(int argc, char** argv) {
   if (argc > 1) { std::string w = argv[1];
     if (w == "cock") testCock(); else if (w == "springs") testFewSprings(); else if (w == "stiff") testStiff(); else if (w == "chatter") testChatterAtRest(); else if (w == "cam") { testCamPlaces(); testBumpWidth(); } else if (w == "fire") testFire(); else if (w == "tow") testTow(); else if (w == "retrieve") testRetrieve();
-    else if (w == "power") testPowerLoss(); else if (w == "faults") testFaults(); else if (w == "jog") testJog(); else if (w == "mission") testFullMission();
+    else if (w == "power") testPowerLoss(); else if (w == "faults") testFaults(); else if (w == "jog") { testJog(); testBenchSteps(); } else if (w == "mission") testFullMission();
     else if (w == "reel") testReel(); else if (w == "trips") testTowTrips(); else if (w == "cap") testTowCap(); else if (w == "idx") testIndexAngle(); else if (w == "stop") testStop(); else if (w == "creep") testCreep(); else if (w == "spread") testCockSpread(); else if (w == "wrap") testMillisWrap(); else if (w == "accident") testFireAccidents(); else if (w == "refuse") testFireRefusals(); else if (w == "stopfire") testStoppedFire();
     printf("%d passed, %d failed\n", pass, fail); return fail ? 1 : 0; }
   testJson(); testSwitches(); testIndexAngle(); testWiperDrive(); testPersist();
   testProtocolBasics(); testTelemetryWorstCase(); testBooting(); testCock(); testCockSpread(); testFewSprings(); testStiff(); testChatterAtRest(); testCamPlaces(); testBumpWidth(); testCockRefusals(); testFire(); testFireRefusals(); testFireAccidents(); testStoppedFire(); testNoRelease();
-  testRebound(); testJog(); testCreep(); testTow(); testTowTrips(); testTowCap(); testReel(); testRetrieve(); testTension(); testFaults(); testStop(); testHostTimeout();
+  testRebound(); testJog(); testBenchSteps(); testCreep(); testTow(); testTowTrips(); testTowCap(); testReel(); testRetrieve(); testTension(); testFaults(); testStop(); testHostTimeout();
   testPowerLoss(); testMillisWrap(); testSaveGate(); testFullMission(); testTelemetryRate();
   printf("\n%d checks, %d passed, %d failed: %s\n", pass + fail, pass, fail, fail ? "FAILURES" : "ALL PASS");
   return fail ? 1 : 0;

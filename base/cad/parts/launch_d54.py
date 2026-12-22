@@ -55,8 +55,8 @@ DIA_U = ((-28.0, 12.0), (57.0, 93.0))            # locating bosses of the rear a
 SCR_U = ((-45.0, -9.0, 28.5), (42.5, 75.0, 109.0))   # M3 x 8, w 50 (behind it the shelf strip: 13 thick)
 W_SCR = 50.0
 FLANGE_U = (U_REAR, U_REAR + 12.0)               # winch flange at the rear end
-FLANGE_W0, FLANGE_Y, FLANGE_W1 = 19.0, 44.5, 37.5   # it reaches out to |y| 44.5 below the yoke's lobes
-WINCH_SCREWS = ((-37.0, 28.5), (37.0, 28.5), (0.0, 44.0))   # (y, w) inserts in the rear face
+FLANGE_W0, FLANGE_Y, FLANGE_W1 = 19.0, 50.0, 37.5   # it reaches out to |y| 50 below the yoke's lobes
+WINCH_SCREWS = ((-44.7, 28.5), (44.7, 28.5))    # (y, w) inserts in the rear face: a screwdriver reaches both with the winch built
 WINCH_KEYS, KEY_A, KEY_T = ((-21.0, 33.0), (21.0, 33.0)), 13.0, 9.0      # two loose square blocks between winch and rail (y, w), side, length
 SAFE_U, SAFE_W = (-150.0, -129.0), (36.4, 46.4)  # window for the safety bar
 # yoke
@@ -431,8 +431,9 @@ def deck_z(P):
     return float((getattr(P, "LAYOUT", None) or {}).get("deck_top_z", -165.0))
 
 
-FOOT_X, FOOT_Y1, FOOT_T = (-42.0, 44.0), 50.0, 8.0
-FOOT_SCREWS_X = (-30.0, 1.0, 32.0)
+FOOT_X, FOOT_Y1, FOOT_T = (-51.0, 48.0), 50.0, 8.0
+FOOT_SCREWS_X = (-43.0, -30.0, -8.0, 16.0, 40.0)      # the shot tips the launcher forward: two at the very back of each foot
+FOOT_RIBS_X = (-49.0, -36.5, -19.0, 4.0, 28.0, 46.0)
 
 
 def side_outline(P):
@@ -452,7 +453,7 @@ def side_outline(P):
     a, b = _w2r(P, FOOT_X[1] - 8.0, dz + 8.0), _w2r(P, -14.0, -20.0)
     from shapely.geometry import LineString
     keep = unary_union([main.buffer(6.0), stub.buffer(5.0), band.buffer(4.0), LineString([a, b]).buffer(5.0),
-                        Polygon([_w2r(P, x, z) for x, z in ((-60, dz), (60, dz), (60, dz + 20.0), (-60, dz + 20.0))])])
+                        Polygon([_w2r(P, x, z) for x, z in ((-70, dz), (70, dz), (70, dz + 20.0), (-70, dz + 20.0))])])
     win = inner.difference(keep).buffer(-3.0, 16).buffer(3.0, 16)
     return out.difference(win)
 
@@ -471,10 +472,10 @@ def side_solid(P, side):
     def wbox(x0, x1, z0, z1):
         return prim.place(prim.box(x0, x1, min(y0w, y1w), max(y0w, y1w), z0, z1), iW)
     s.append(wbox(FOOT_X[0], FOOT_X[1], dz, dz + FOOT_T))
-    for xc in (FOOT_X[0] + 3.0, -14.5, 16.5, FOOT_X[1] - 3.0):                    # ribs between the foot screws
-        pts = [(y0w, dz + 1.0), (y1w, dz + 1.0), (y1w, dz + FOOT_T), (y0w, dz + FOOT_T + 10.0)]
-        M = np.array([[0, 0, 1, xc - 3.0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
-        s.append(prim.place(prim.extrude(_cs(Polygon(pts)), 6.0), tf.mul(iW, M)))
+    for xc in FOOT_RIBS_X:                                  # ribs between the foot screws
+        pts = [(y0w, dz + 1.0), (y1w, dz + 1.0), (y1w, dz + FOOT_T), (y0w, dz + FOOT_T + 15.0)]
+        M = np.array([[0, 0, 1, xc - 2.0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+        s.append(prim.place(prim.extrude(_cs(Polygon(pts)), 4.0), tf.mul(iW, M)))
     if sg > 0:                                           # longer bearings on the left
         s += [cyl_y(17.0, Y1W, YP + 4.0), cyl_y(16.0, Y1W, YP + 2.0, n["cd"], 0.0)]
     b = prim.union(s)
@@ -503,7 +504,7 @@ STUB_SCREWS = ((0.0, 23.0), (0.0, -23.0), (23.0, 0.0), (-23.0, 0.0))
 
 
 def deck_holes(P, side=None):
-    """World (x, y) of the six foot screws (cad-frame puts an insert in the deck under each)."""
+    """World (x, y) of the ten foot screws (cad-frame puts an insert in the deck under each)."""
     n = L(P)
     out = []
     for sg in ((1.0,) if side == "l" else (-1.0,) if side == "r" else (1.0, -1.0)):
@@ -899,7 +900,7 @@ def parts(P):
     for sd, R in (("l", tf.Rx(90)), ("r", tf.Rx(-90))):
         s = side_solid(P, sd)
         add(f"launch_side_{sd}", s, "PLA", "launch_rail", pr=bed_fit(s, R), color="#a9c8a2", infill=0.4,
-            notes=("Left" if sd == "l" else "Right") + " side plate of the launcher: stands on the deck (3 x M3 x 8), holds the "
+            notes=("Left" if sd == "l" else "Right") + " side plate of the launcher: stands on the deck (5 x M3 x 8), holds the "
                   "gears' bearings and both rail pieces (6 x M3 x 8); prints lying on its flat inner face")
     s = rail_rear_solid(P)
     add("launch_rail_rear", s, "PLA", "launch_rail", pr=bed(s, tf.Ry(-90)), color="#c9ccd1", infill=0.4,

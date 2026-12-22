@@ -493,7 +493,7 @@ D51 = dict(
                          "last 10 deg of the play (soft take-up of the play: no knock on the shear pin); t_fwd_s / t_back_s "
                          "include the 300 ms reversal gap; 48 reversals, about 28 s for the whole cock"),
     spring_guard=False,
-    footprint=dict(x=(-185.5, 53.3), y=(-83.0, 196.0)),       # D54 deck: 239 long (one tile), two tiles wide
+    footprint=dict(x=(-185.5, 53.5), y=(-83.0, 196.0)),       # D54 deck: 239 long (one tile), two tiles wide
 )
 # ------------------------------------------------------------------------------------------------ D53: the real wiper motor
 # D53 (22 Dec 2026): the wiper's own output shaft does not turn any more (Harry took the oscillating linkage out); the
@@ -572,8 +572,8 @@ if BUILD == "D51":
                                       "and preload: 265 mm full, D30)")
     LINE = dict(LINE, length_m=12.0)      # D51 compact: 12 m on the winch drum (the rover winches about 4 m)
     B608 = dict(B608, qty_buying=0)      # D51 compact: no 608 (the drum shaft runs in printed bushings)
-    DART = dict(DART, mass_kg=0.2496, version="v35", folded_bbox=dict(x=(0.0, 152.0), y=(-40.5, 40.5), z=(-21.0, 21.3)),
-                tether="tail face, two d2.0 holes, tied to itself (v34/v35 tail tie)")
+    DART = dict(DART, mass_kg=0.2548, version="v37", folded_bbox=dict(x=(0.0, 160.0), y=(-32.4, 32.4), z=(-21.0, 22.0)),
+                tether="a window in the tail face; the line runs round a post in the frame and is tied to itself (v37)")
     AIM = dict(AIM, pitch_min=D51["pitch_deg"], pitch_max=D51["pitch_deg"], fixed=True,
                note="D51: no aim train; the rail angle D51 pitch_deg is cut into the launcher's two side plates (D54)")
     LAUNCH = dict(LAUNCH, spring_guard=False, fixed_pitch=D51["pitch_deg"],

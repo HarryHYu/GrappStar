@@ -293,8 +293,8 @@ def idler_cap_solid(P):
 
 
 def bushing_solid(P):
-    """Far bushing ring (PPA-CF): OD 34.8 in the far cheek's d35 bore (the shaft's d34 shoulder passes it when the
-    shaft goes in), ID 24.4 on the far journal, flange with 2 x M3 x 8 into the cheek."""
+    """Far bearing plate (PPA-CF): it fills the far wall's d35 bore (the shaft's d34 shoulder passes it when the shaft goes
+    in) and carries the d26 end of the shaft; its flange takes 2 x M3 x 8 into the wall."""
     y = N(P)["y"]
     f0, f1 = y["far"]
     b = cyl(17.5 - fits.SLIDE, f1 - f0, z=f0) + cyl(24.0, 3.0, z=f1)
@@ -331,9 +331,10 @@ def _rail_axis(n, d):
 # The frame is modelled in the RAIL frame (u, y, w); its front face u -178 bolts to the rail's rear end (and is the print bed).
 FR_W0, FR_FLOOR = 19.0, 24.0  # underside (it stands on a table like that) and top of the floor
 FR_FRONT = 8.0                # front wall thickness
-FR_YP = 44.5                  # the front wall reaches this far to the left (+y)
+FR_LUG = 14.0                 # and is this thick on the left, where no wall stands behind its screw
+FR_YP = 50.0                  # the front wall reaches this far to the left (+y) and right, like the rail's flange
 CH_T = 7.0                    # cheeks
-FIN_FOOT = 31.0               # w of the rubbing fingers' screws
+FIN_FOOT = 30.0               # w of the rubbing fingers' screws
 FIN_B = 8.0                   # finger width
 FIN_T = 2.0                   # its bending part
 FIN_PRESS = 3.0               # how far the free finger would reach into the drum's rim
@@ -358,7 +359,7 @@ def frame_solid(P):
     ch = _cheeks(P)
     u1 = U_D - 16.0
     y0, y1 = ch["gear"][0], ch["far"][1]
-    s = [box(uf - FR_FRONT, uf, y0, FR_YP, FR_W0, 30.0), box(uf - FR_FRONT, uf, -45.0, FR_YP, FR_W0, 37.5),
+    s = [box(uf - FR_FRONT, uf, y0, FR_YP, FR_W0, 30.0), box(uf - FR_FRONT, uf, -FR_YP, FR_YP, FR_W0, 37.5), box(uf - FR_LUG, uf, 18.0, FR_YP, FR_W0, 37.5),
          box(uf - FR_FRONT, uf, -28.0, 28.0, FR_W0, 52.4), box(u1, uf, y0, y1, FR_W0, FR_FLOOR)]
     prof = Polygon([(uf, FR_W0), (uf, 30.0), (uf - 13.0, 40.5), (U_D + 12.0, wd + 13.5), (U_D, wd + 16.0), (U_D - 13.0, wd + 11.0), (u1, wd), (u1, FR_W0)])
     prof = prof.union(Point(U_D, wd).buffer(17.0, 64)).intersection(Polygon([(uf, 0), (uf, 200), (u1, 200), (u1, 0)]))
@@ -377,13 +378,14 @@ def frame_solid(P):
     ym, h = 0.5 * (yy[0] + yy[1]), 0.5 * (yy[1] - yy[0])
     c.append(_ext_w([(uf - 20.0, yy[0]), (u1 + 22.0, yy[0]), (u1 + 22.0 - h, ym), (u1 + 22.0, yy[1]), (uf - 20.0, yy[1])], FR_W0 - 1, FR_FLOOR + 1))
     for (yy_, ww) in D54.WINCH_SCREWS:
-        c.append(prim.place(FF.m3_counterbore(FR_FRONT + 1.0, head_depth=FR_FRONT - 3.0), tf.mul(tf.T(uf - FR_FRONT, yy_, ww), tf.Ry(-90))))
+        t_ = FR_LUG if yy_ > 0 else FR_FRONT
+        c.append(prim.place(FF.m3_counterbore(t_ + 1.0, head_depth=t_ - 3.0), tf.mul(tf.T(uf - t_, yy_, ww), tf.Ry(-90))))
     for (yy_, ww) in D54.WINCH_KEYS:
         c.append(D54.key_pocket(uf, yy_, ww, -1))
     f = prim.diff(f, c)
     for nm, yc, back in fingers(P):
         if back > 0:                                                       # pad under the collar's finger
-            f = f + box(uf - FR_FRONT - back, uf - FR_FRONT + 0.1, yc - 7.0, yc + 7.0, FR_FLOOR - 0.1, 38.0)
+            f = f + box(uf - FR_FRONT - back, uf - FR_FRONT + 0.1, yc - 4.2, yc + 6.0, FR_FLOOR - 0.1, 37.0)
     # guide rib: the free drum cannot wander towards the collar's teeth (0.5 off the drum's face, near its rim)
     yg = y["droot"] - Y0 - 0.5
     f = f + _rail_poly([(uf - FR_FRONT + 0.1, FR_FLOOR - 0.1), (uf - FR_FRONT + 0.1, 49.0), (U_D + 26.5, 46.0), (U_D + 26.5, 38.0), (uf - FR_FRONT - 6.0, FR_FLOOR - 0.1)], yg - 6.0, yg)
@@ -516,28 +518,31 @@ def bracket_deck_holes(P):
 # ------------------------------------------------------------------------------------------------ Jetson on the deck
 JET = (103.0, 90.5, 35.0)     # Orin Nano developer kit envelope with its fan (y long side x x short side, height)
 JET_X = (-43.2, 47.3)         # short side along x, the port edge 13 mm from the deck front (rover bolts in front of it)
+JET_FLOOR = 6.2               # tray floor
 JET_Y = (-55.0, 48.0)         # on the motor side of the deck front, under the motor plate (its edge 27 above)
 
 
 def jetson_tray_solid(P):
-    """Jetson tray (PLA): 3 mm floor with a 10 mm rim, open at the port edge (+x) so every plug stays reachable from the
-    deck front, cable slot in the +y rim towards the bay's USB; 4 x M3 x 10 into deck inserts."""
+    """Jetson tray (PLA): 6 mm floor (the screw heads sink into it) with a 10 mm rim, open at the port edge (+x) so every
+    plug stays reachable from the deck front, cable slot in the +y rim towards the electronics box; 4 x M3 x 8 into the deck."""
     from cad.lib import fasteners
     dz = N(P)["deck_z"]
     x0, x1 = JET_X[0] - 2.0, JET_X[1] + 2.0
     y0, y1 = JET_Y[0] - 2.0, JET_Y[1] + 2.0
-    t = box(x0, x1, y0, y1, dz, dz + 3.0) + box(x0, x1, y0, y1, dz, dz + 13.0)
-    t = t - box(x0 + 2.0, x1 + 1.0, y0 + 2.0, y1 - 2.0, dz + 3.0, dz + 14.0)    # the port edge stays open
-    t = t - box(-40.0, -15.0, y1 - 3.0, y1 + 1.0, dz + 3.0, dz + 14.0)           # USB cable out to the bay (+y)
+    f = JET_FLOOR
+    t = box(x0, x1, y0, y1, dz, dz + f + 10.0)
+    t = t - box(x0 + 2.0, x1 + 1.0, y0 + 2.0, y1 - 2.0, dz + f, dz + f + 11.0)    # the port edge stays open
+    t = t - box(-40.0, -15.0, y1 - 3.0, y1 + 1.0, dz + f, dz + f + 11.0)           # USB cable out to the bay (+y)
     for (x, yy) in jetson_deck_holes(P):
-        t = t - fasteners.m3_counterbore(4.0).translate((x, yy, dz + 3.0))
+        t = t - fasteners.m3_counterbore(f + 1.0, head_depth=f - 2.8).translate((x, yy, dz + f))
     return t
 
 
 def jetson_solid(P):
     dz = N(P)["deck_z"]
-    j = box(JET_X[0], JET_X[1], JET_Y[0], JET_Y[1], dz + 3.0, dz + 3.0 + 22.0)
-    j = j + box(JET_X[0] + 8.0, JET_X[1] - 8.0, JET_Y[0] + 10.0, JET_Y[1] - 10.0, dz + 3.0 + 21.99, dz + 3.0 + JET[2])
+    f = JET_FLOOR
+    j = box(JET_X[0], JET_X[1], JET_Y[0], JET_Y[1], dz + f, dz + f + 22.0)
+    j = j + box(JET_X[0] + 8.0, JET_X[1] - 8.0, JET_Y[0] + 10.0, JET_Y[1] - 10.0, dz + f + 21.99, dz + f + JET[2])
     return j
 
 
@@ -580,7 +585,7 @@ def parts(P):
     add("winch_bushing", bushing_solid(P), "PPA-CF", place=n["Md"], R=tf.Rx(180), color="#3a3f45",
         notes="Round bearing plate at the shaft's thick end, 2 x M3 x 8; take it off and the shaft comes out")
     add("winch_frame", frame_solid(P), "PLA", place=W, R=tf.Ry(90), rz=45.0, color="#aab4be", infill=0.4,
-        notes="Winch frame: three walls on a floor. Bolts to the rear end of the rail (3 x M3 x 8 and two loose square blocks), "
+        notes="Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), "
               "stands on a table on its floor; prints standing on its bolting face, no support")
     fi = finger_solid(P)
     for nm, yc, back in fingers(P):

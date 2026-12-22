@@ -1,23 +1,19 @@
 #!/bin/sh
-# Every scenario in N parallel shards (default 3). Logs: systest/runs<suffix>/shard<i>.log, results<_shard i>.json.
-#   systest/batch.sh [N]                 on this checkout
-#   PREVIEW=1 systest/batch.sh [N]       on base-v1 + the owners' branches (preview.sh's worktree, rebuilt first)
+# Every scenario in N parallel parts (default 2; each needs about 0.5 GB of memory). Stop them with stop_all.sh.
+#   systest/batch.sh [N]        logs: systest/runs/shard<i>.log, results: systest/runs/results_shard<i>.json
+# PY=/path/to/python picks the Python (needs numpy, opencv, pyserial).
 cd "$(dirname "$0")/.."
-N=${1:-3}
-if [ -n "$PREVIEW" ]; then
-  WT=${PREVIEW_DIR:-/tmp/grappstar_preview}
-  git fetch -q origin base-v1 w/fw-base w/fw-dart w/jetson
-  rm -rf "$WT"; git worktree prune; git worktree add -q --detach "$WT" origin/base-v1
-  ( cd "$WT" && git checkout -q origin/w/fw-base -- firmware/base && git checkout -q origin/w/fw-dart -- firmware/dart && git checkout -q origin/w/jetson -- jetson )
-  export SYSTEST_ROOT="$WT" SYSTEST_RUNS="$(pwd)/systest/runs_preview"
-  echo "preview: base-v1 $(git rev-parse --short origin/base-v1), fw-base $(git rev-parse --short origin/w/fw-base), fw-dart $(git rev-parse --short origin/w/fw-dart), jetson $(git rev-parse --short origin/w/jetson)" > "$SYSTEST_RUNS.version"
-fi
+N=${1:-2}; PY=${PY:-python3}
 OUT=${SYSTEST_RUNS:-systest/runs}; mkdir -p "$OUT"
-python3 systest/harness.py --scenario nominal --list >/dev/null    # import check
-python3 -c "import sys; sys.argv=['x']; sys.path.insert(0,'systest'); import harness; harness.build()"
+"$PY" -c "import sys; sys.path.insert(0,'systest'); import harness; harness.build()" || exit 2
+: > "$OUT/pids"
 i=0; while [ $i -lt $N ]; do
-  python3 systest/harness.py --scenario all --shard $i/$N > "$OUT/shard$i.log" 2>&1 &
+  "$PY" systest/harness.py --scenario all --shard $i/$N > "$OUT/shard$i.log" 2>&1 &
+  echo $! >> "$OUT/pids"
   i=$((i+1)); sleep 5
 done
 wait
-grep -h -E "^  (PASS|FAIL) " "$OUT"/shard*.log | sort -k2
+rm -f "$OUT/pids"
+RES=$(grep -h -E "^  (PASS|FAIL) " "$OUT"/shard*.log | sort -k2); echo "$RES"
+echo "$(echo "$RES" | grep -c PASS) passed, $(echo "$RES" | grep -c FAIL) failed"
+! echo "$RES" | grep -q FAIL && echo "$RES" | grep -q PASS      # exit code: 0 only when all passed

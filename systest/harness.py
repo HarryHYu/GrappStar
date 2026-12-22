@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """GrappStar end-to-end system test: the REAL code of all three parts talking to each other, no hardware.
 
-  base    systest/build/base_shim: the D51 firmware/base/grappstar_base/base_logic.h + firmware/base/test/sim.h plant (one
-          wiper, launch train, spincast reel, line, dart), C1 over a pty
+  base    systest/build/base_shim: firmware/base/grappstar_base/base_logic.h + the firmware/base/test/sim.h plant (one
+          wiper motor, launch train, self-clutching winch, line, dart), C1 over a pty
   dart    firmware/dart/sim/kedge_sim: the real kedge_dart.ino on stub Arduino headers, C2 over HTTP on 127.0.0.1
   jetson  jetson/grappstar App (comms/base.py over the pty, comms/dart.py over HTTP, mission.py, vision, analysis) with
           synthetic camera sources (jetson/grappstar/sim: rendered dart flight, rover view with an orange cone)
@@ -22,8 +22,10 @@ Results: systest/runs/<scenario>/{timeline.jsonl, summary.json, base.log, dart.l
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import os
+import re
 import shutil
 import signal
 import socket
@@ -36,10 +38,10 @@ import urllib.request
 from typing import Any, Callable, Dict, List, Optional
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.environ.get("SYSTEST_ROOT") or os.path.dirname(HERE)   # SYSTEST_ROOT: test another checkout (preview of branches)
+ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "jetson"))
 
-SHIM = os.path.join(ROOT if os.environ.get("SYSTEST_ROOT") else HERE, "systest" if os.environ.get("SYSTEST_ROOT") else "", "build", "base_shim")
+SHIM = os.path.join(HERE, "build", "base_shim")
 DART_SIM = os.path.join(ROOT, "firmware", "dart", "sim", "kedge_sim")
 RUNS = os.environ.get("SYSTEST_RUNS") or os.path.join(HERE, "runs")
 
@@ -290,16 +292,16 @@ class Rig:
         sc = self.sc
         self.base = BaseProc(self.dir, self.speed, sc.hello_delay)
         self.base.start(fresh=True)
-        t0 = time.time()                       # wait for BOOT (60 ms): earlier cal/set lines are lost (FINDINGS F1)
+        t0 = time.time()                       # wait for BOOT (60 ms): earlier cal/set lines are lost
         while time.time() - t0 < 8:          # setup() about 2.1 s, then BOOT 60 ms after the first tick
             g = self.base.get()
             if g.get("state") not in (None, "OFF") and g.get("t", 0) >= self.base.hello_delay + 150:
                 break
             time.sleep(0.02)
-        # a new build on the bench (BENCH_TEST / CALIBRATION): D51 boots at REST with SW_HOME closed (no cal needed)
-        if sc.calibrated:   # CALIBRATION.md (f) done on the bench: the firmware defaults (params D51, k 13.2, offset -1.5)
-            # match the plant model; setting k_n_per_a marks the tension calibrated (tension_cal), as a bench would
-            self.base.cmd({"id": 0, "cmd": "set", "key": "k_n_per_a", "val": self.base.cmd({"id": 0, "cmd": "get", "key": "k_n_per_a"}).get("val", 13.2)})
+        # a new build on the bench (BENCH_TEST / CALIBRATION): it boots at REST with SW_HOME closed (no cal needed)
+        if sc.calibrated:   # the pull calibration done on the bench: the firmware defaults match the plant model; setting
+            # k_n_per_a marks the pull calibrated (tension_cal), as a bench would
+            self.base.cmd({"id": 0, "cmd": "set", "key": "k_n_per_a", "val": self.base.cmd({"id": 0, "cmd": "get", "key": "k_n_per_a"})["val"]})
         for k, v in sc.base_setup.items():
             self.base.cmd({"id": 0, "cmd": "set", "key": k, "val": v})
         if sc.slip_n:
@@ -313,7 +315,7 @@ class Rig:
         from grappstar.app import App, AppConfig
         from grappstar.sim.world import default_rover_model, render_rover_view
         self.video = DartVideo(landing_class=sc.landing_class)
-        self.video.render(30.0, 7.5)           # provisional rail view (re-rendered for the solution before the start)
+        self.video.render(34.0, 9.2)           # provisional rail view (re-rendered for the solution before the start)
         cfg = AppConfig(sim=False, base_port=self.base.link, dart_host=self.dart.host,
                         runs_dir=os.path.join(self.dir, "jetson"), calib_path=os.path.join(self.dir, "nocalib.json"))
         for k, v in sc.mission_cfg.items():
@@ -342,7 +344,8 @@ class Rig:
         if e2.get("evt") == "LIMIT" and e2.get("holding"):
             g = self.base.get()                       # dart-side truth when the firmware says it holds at the limit
             self.limit_samples.append({"fw": e2.get("tension_n"), "plant_dart": round(float(g.get("tension") or 0), 1),
-                                       "max_n": e2.get("max_n"), "step": self.step(), "why": e2.get("why"),
+                                       "max_n": e2.get("max_n"), "step": self.step(), "why": e2.get("why"), "t": e2.get("t"),
+                                       "line": float(g.get("lineOut") or 0),
                                        "line_known": (self.app.base.tel or {}).get("line_m") is not None})
         e2["_step"] = self.step()
         self.events.append(dict(e2, _wall=time.time()))
@@ -363,12 +366,14 @@ class Rig:
                     key = f"{step}:{k}"
                     self.plant_max[key] = max(self.plant_max.get(key, 0.0), v)
                     self.plant_max[k] = max(self.plant_max.get(k, 0.0), v)
+                if p.get("state") == "CREEP":
+                    self.plant_max["creep:tension"] = max(self.plant_max.get("creep:tension", 0.0), float(p.get("tension") or 0))
                 self.plant_max["dryFires"] = max(self.plant_max.get("dryFires", 0), p.get("dryFires", 0))
                 if step != last_step:
                     p = dict(p, tel_line_m=(self.app.base.tel or {}).get("line_m"))
                     self.step_plant[step] = p
                     self.note("plant", step=step, **{k: p.get(k) for k in ("state", "phase", "cockPh", "lineOut",
-                                                                           "tension", "seated", "home", "pin")})
+                                                                           "tension", "seated", "home", "loose")})
                     last_step = step
                 if p.get("seated") and not getattr(self, "_was_seated", True) and self.fired_seen:
                     self.seat_rec = {k: p.get(k) for k in ("state", "phase", "home")}
@@ -376,16 +381,16 @@ class Rig:
                     self.note("info", msg=f"dart seated: {self.seat_rec}")
                 self._was_seated = bool(p.get("seated"))
                 if not anchored and self.dart_d is not None and p.get("lineOut") is not None:
-                    self.dart_d = min(self.dart_d, float(p["lineOut"]))   # a free dart is tugged along by a short line
+                    self.dart_d = min(self.dart_d, float(p["lineOut"]) - float(p.get("loose") or 0))   # a free dart is tugged along
                 if p.get("shots", 0) > last_shots:
                     last_shots = p["shots"]
                     rr = (self.video.truth or {}).get("range_m")      # the dart lands where the rendered flight shows it
                     if rr:
-                        self.base.set(lineOut=round(rr * 1.05 + 0.3, 3))
-                        self.landing_line = round(rr * 1.05 + 0.3, 3)
-                        p["lineOut"] = round(rr * 1.05 + 0.3, 3)
+                        self.landing_line = round(rr * 1.05 + 0.3 + self.sc.landing_slack, 3)
+                        self.base.set(lineOut=self.landing_line, loose=self.sc.landing_slack)
+                        p["lineOut"] = self.landing_line
                         self.note("info", msg=f"fixed rail shot: range {rr:.2f} m, line out {p['lineOut']} m")
-                    self.dart_d = float(p.get("lineOut") or 0) - self.sc.landing_slack   # landing slack on the dart side
+                    self.dart_d = float(p.get("lineOut") or 0) - self.sc.landing_slack   # the loose line after the landing
                     self.dart_d0 = self.dart_d
                     self.fired_seen = last_shots
                     self.video.t_fire = time.time()
@@ -460,7 +465,7 @@ class Rig:
             if time.time() - t0 > 10:
                 raise RuntimeError("base link never came up")
             time.sleep(0.1)
-        app.base.set("line_m", 0)   # the operator tells a new build that the line is fully in (see FINDINGS F2)
+        app.base.set("line_m", 0)   # the operator tells a new build that the line is fully in
         # target: the orange cone on the rover view (vision), else typed range
         r = None
         for _ in range(30):
@@ -471,15 +476,15 @@ class Rig:
         self.note("info", msg=f"target: {r}")
         if not (r or {}).get("ok"):
             app.action("target_range", {"range_m": self.sc.target[0], "bearing_deg": 0})
-        # D51: the fixed 34 deg rail lands about the physics range (base/out/d51/physics, mission.d51_range); the
-        # operator places the rover so the target is there. The dart lands at the physics range.
-        from grappstar.mission import d51_range
+        # the fixed 34 deg rail lands the dart at the physics range (base/out/d51/physics); the operator places the rover so
+        # the target is there
         rail = app.cfg.mission.rail_deg
-        r_tab = app.cfg.mission.range_m or d51_range()
-        self.solution = {"pitch_deg": rail, "range_m": r_tab, "note": "fixed rail (D51)"}
-        self.base.set(lineOutAfterShot=round(r_tab * 1.05 + 0.3, 2))
+        shot = app.bal.at_pitch(rail)
+        r_tab = app.cfg.mission.range_m or shot["range_m"]
+        self.solution = {"pitch_deg": rail, "range_m": r_tab, "note": "fixed rail"}
+        self.base.set(lineOutAfterShot=round(r_tab * 1.05 + 0.3 + self.sc.landing_slack, 2))
         # render the flight so it lands at the physics range: scale the muzzle speed until the rendered range matches
-        v0 = 7.1
+        v0 = shot["v_muzzle"]
         for _ in range(4):
             self.video.render(rail, v0)
             r_vid = (self.video.truth or {}).get("range_m")
@@ -612,6 +617,7 @@ class ScriptRover:
             return "done"
         p = r.base.get()
         if float(p.get("anchorTautAt", -1)) >= 0:
+            time.sleep(0.3)                               # (the rover does not start in the same moment)
             r.anchor_at(float(p["anchorTautAt"]) - 0.6)   # rover 0.6 m closer: slack
         return "slack"
 
@@ -620,7 +626,7 @@ class ScriptRover:
 class Scenario:
     def __init__(self, name: str, desc: str, **kw):
         self.name, self.desc = name, desc
-        self.target = kw.get("target", (4.2, 0.0))       # D51: the target where the fixed rail lands (rover placed)
+        self.target = kw.get("target", (5.95, 0.0))      # the target where the fixed rail lands (three springs, base/out/d51/physics)
         self.landing_class = kw.get("landing_class", "hard_ground")
         self.base_setup = kw.get("base_setup", {})       # C1 "set" keys before the mission (bench)
         self.plant_setup = kw.get("plant_setup", {})     # plant knobs (base_shim set)
@@ -630,7 +636,7 @@ class Scenario:
         self.anchor_holds = kw.get("anchor_holds", True)
         self.calibrated = kw.get("calibrated", True)     # CALIBRATION.md (f) done: tension_cal set
         self.hello_delay = kw.get("hello_delay", 2100)   # ms from power on to HELLO (the sketch's setup())
-        self.landing_slack = kw.get("landing_slack", 0.9)   # line lying slack on the dart side after the landing
+        self.landing_slack = kw.get("landing_slack", 1.0)   # loose line after the landing (physics: the drum overruns)
         self.line_ea_n = kw.get("line_ea_n", 20000.0)    # 1 mm Dyneema: about 3.5 % at 667 N
         self.slip_n = kw.get("slip_n", 0.0)              # the anchor (or a dragging dart) slides above this tension
         self.stiff = kw.get("stiff", False)              # strict line: 1 mm Dyneema stiffness (else the sim.h 40 N/m)
@@ -695,13 +701,29 @@ def c_steps(*names):
     return f
 
 
-def c_take_up(rig, res):
-    """D51.md state 3: READY came after the take-up, and the plant line was straight at the shot (at most the last few
-    cm of the draw loose: the count only errs ahead)."""
+def c_line_tight(rig, res):
+    """READY at the end of the cock, and the plant line was tight at the shot (a loop of loose line would whip)."""
     rd = [e for e in rig.events if e.get("evt") == "READY"]
     sa = res["plant"].get("slackAtShot")
-    ok = bool(rd) and isinstance(sa, (int, float)) and sa < 0.06
-    return ok, f"READY {[(e.get('by'), e.get('wound_m'), e.get('taut')) for e in rd][:3]}, plant slack at the shot {sa} m"
+    ok = bool(rd) and isinstance(sa, (int, float)) and sa < 0.02
+    return ok, f"READY {[(e.get('ok'), e.get('taut'), e.get('steps')) for e in rd][:3]}, plant slack at the shot {sa} m"
+
+
+def c_drag_in(rig, res):
+    """The gentle wind-in: only while the dart said deploy + drills or drills finishing, one run per anchor try, ended by
+    itself or by the dart, never pulled hard."""
+    ev = [e for e in rig.events if e.get("evt") == "CREEP" or (e.get("evt") == "ABORTED" and e.get("what") == "CREEP")]
+    shot = res["shot"] or {}
+    end, wound = shot.get("drag_in_end"), shot.get("drag_in_m")
+    pk = rig.plant_max.get("creep:tension", 0)
+    ok = (len(ev) == res["steps"].count("ANCHOR") and end is not None and all(e["_step"] == "ANCHOR" for e in ev)
+          and isinstance(wound, (int, float)) and 0.05 < wound < 1.3 and pk < 35)
+    return ok, f"{len(ev)} runs, {wound} m, ended: {end}, peak {pk} N"
+
+
+def c_no_drag_in(rig, res):
+    n = [t for t in c1_tokens(rig) if t == "creep"]
+    return not n and "drag_in_m" not in (res["shot"] or {}), f"creep commands {len(n)}"
 
 
 def c_fired(rig, res):
@@ -728,23 +750,38 @@ def c_tow_limit(rig, res):
     keys = [k for k in rig.plant_max if k.endswith(":tension") and k.split(":")[0] in ("CHECK", "TOW", "RELEASE", "ANCHOR")]
     mx = max([rig.plant_max[k] for k in keys] or [0.0])
     worst = max(keys, key=lambda k: rig.plant_max[k]) if keys else "-"
+    if rig.sc.stiff and rig.sc.target[0] < 3.5:       # a very short, stiff line: the shaft's run-down adds up to 18 N (firmware/base/REPORT.md)
+        return mx <= lim + 18, f"max dart-side tension {mx:.1f} N (at {worst}), limit {lim} N (+18 N on a very short line)"
     return mx <= lim * 1.15, f"max dart-side tension {mx:.1f} N (at {worst}), limit {lim} N (+15 %)"
 
 
+def held(rig, t) -> Optional[float]:
+    """What the line really holds after the pull that ended with the LIMIT at board time t: the motor shaft has run down (base.log)."""
+    for ln in open(os.path.join(rig.dir, "base.log"), errors="replace"):
+        m = re.match(r"\[ *(\d+)\] HELD ([-\d.]+)", ln)
+        if m and t <= int(m.group(1)) <= t + 1000:
+            return float(m.group(2))
+    return None
+
+
 def c_limit_dart_side(rig, res):
-    """The firmware's LIMIT / HOLD tension estimate against the plant's dart-side tension (the tension law, D51.md): it
-    never reads low (the tow would pull more than it reports); with line_m known it is within 20 percent; with line_m
-    unknown (after a reset mid-tow) it assumes the empty spool and may read up to 25.5 / 18 = 1.42 times high (safe)."""
-    smp = [x for x in rig.limit_samples if x.get("fw") is not None and x["plant_dart"] > 3 and "already" not in str(x.get("why"))]
+    """The firmware's LIMIT / HOLD tension estimate against the plant's dart-side tension: it never reads low (the tow
+    would pull more than it reports); with line_m known it is within 20 percent; with line_m unknown (after a reset
+    mid-tow) it assumes the empty drum and may read high by the ratio of full to empty drum radius (safe). On a very short,
+    stiff line the shaft's run-down adds more than the firmware can know: 18 N are allowed there (firmware/base/REPORT.md)."""
+    hi = 1.03 * float(res["plant"].get("packRange") or 1.42)
+    smp = [dict(x, plant_dart=held(rig, x.get("t") or 0)) for x in rig.limit_samples
+           if x.get("fw") is not None and "already" not in str(x.get("why"))]
+    smp = [x for x in smp if x["plant_dart"] is not None and x["plant_dart"] > 3]
     if not smp:
         return True, "no holding LIMIT to compare"
 
     def bad(x):
         fw, pl = float(x["fw"]), x["plant_dart"]
-        tol = max(5.0, 0.2 * pl)
+        tol = max(18.0 if rig.sc.stiff and x["line"] < 4.5 else 5.0, 0.2 * pl)
         if fw < pl - tol:
             return True
-        return fw > (pl + tol if x.get("line_known", True) else 1.45 * pl + 5.0)
+        return fw > (pl + tol if x.get("line_known", True) else hi * pl + 5.0)
     b = [x for x in smp if bad(x)]
     return not b, f"firmware vs plant at LIMIT (line known): {[(x['fw'], x['plant_dart'], x.get('line_known')) for x in smp][:6]}"
 
@@ -806,10 +843,6 @@ def c_no_dry(rig, res):
         f"dry fires (released with no dart in the carriage): {res['plant'].get('dryFires')}"
 
 
-def c_no_pin_catch(rig, res):
-    return res["plant"].get("pinCatches", 0) == 0, f"shots with the pickup pin out: {res['plant'].get('pinCatches')}"
-
-
 def c_no_fault_left(rig, res):
     return not res["final_tel"].get("fault"), f"fault {res['final_tel'].get('fault')}"
 
@@ -827,16 +860,16 @@ def _mission_log(rig) -> List[str]:
 
 
 def nominal_checks():
-    return [("mission DONE", c_done), ("take-up before the shot, line straight (D51.md state 3)", c_take_up),
+    return [("mission DONE", c_done), ("READY, and the line tight at the shot", c_line_tight),
             ("fired", c_fired), ("landed (dart)", c_landed), ("anchored (dart)", c_anchored),
+            ("gentle wind-in while the drills go in", c_drag_in),
             ("tow pulled", c_tow_pulled), ("tow limit respected", c_tow_limit),
             ("LIMIT estimate against the plant tension", c_limit_dart_side),
             ("landing estimate (informational)", c_landing_estimate),
             ("tow rounds take up the rover's slack (F22)", c_tow_takes_slack),
             ("dart released", c_released), ("retrieved into the carriage", c_retrieved),
             ("seated", c_seated), ("launcher at rest, no fault", c_rest), ("no dry fire", c_no_dry),
-            ("no shot with the pickup pin out", c_no_pin_catch),
-            ("C1 command order = D51.md section 6", c_c1_sequence)]
+            ("C1 command order", c_c1_sequence)]
 
 
 def c_no_fault(rig, res):
@@ -849,11 +882,10 @@ def c_no_retry(rig, res):
     return not bad, f"failure prompts / retries: {[p['text'][:60] for p in bad]}"
 
 
-import re as _re
 
-# D51.md section 6: cock (take-up), arm, fire, the landing estimate, the dart anchors, the check pull and the tow rounds
+# cock, arm, fire, the landing estimate, the dart anchors (with the gentle wind-in), the check pull and the tow rounds
 # (reel until tension), stop, the dart releases, retrieve (reel until seated)
-C1_SEQ = r"^cock > arm > fire > set line_m > dart auto > reel tension > stop > dart release > (stop > )?reel seated$"
+C1_SEQ = r"^cock > arm > fire > set line_m > dart auto > (creep > )?reel tension > stop > dart release > (stop > )?reel seated$"
 
 
 def c1_tokens(rig) -> List[str]:
@@ -894,7 +926,7 @@ def c1_tokens(rig) -> List[str]:
 
 
 def c_c1_sequence(rig, res):
-    """D51.md section 6: the one command sequence. `stop` counts only right before or after `dart release` (stop,
+    """The one command sequence. `stop` counts only right before or after `dart release` (stop,
     then release); repeated tow rounds (stop, tow) collapse into one."""
     toks = c1_tokens(rig)
     keep = []
@@ -910,7 +942,7 @@ def c_c1_sequence(rig, res):
         if a is not None:
             keep = keep[a:]
     seq = " > ".join(keep)
-    ok = bool(_re.match(C1_SEQ, seq))
+    ok = bool(re.match(C1_SEQ, seq))
     if not ok and (rig.sc.triggers or rig.sc.expect_faults):
         return True, "(fault scenario: recovery commands allowed, order not judged) " + seq
     return ok, seq
@@ -930,7 +962,7 @@ def at_step(name, delay=0.0):
 
 
 def plant_state(state, step=None, delay=0.0):
-    """The firmware state (base_shim get: IDLE COCK TAKE_UP FIRE REEL TOW RETRIEVE HOLD JOG FAULT)."""
+    """The firmware state (base_shim get: IDLE COCK FIRE REEL TOW RETRIEVE CREEP HOLD JOG FAULT)."""
     st = {}
     states = (state,) if isinstance(state, str) else tuple(state)
 
@@ -973,10 +1005,14 @@ def sc(s: Scenario):
     return s
 
 
-sc(Scenario("nominal", "whole D51 mission: cock and take-up, fire, land, anchor, check, tow, release, retrieve, seated",
+sc(Scenario("nominal", "whole mission: cock, fire, land, anchor with the gentle wind-in, check, tow, release, retrieve, seated",
             stiff=True))
 
-sc(Scenario("nominal_uncal", "whole mission with the tension not calibrated (CALIBRATION.md (f) not done): the Jetson must "
+sc(Scenario("no_drag_in", "whole mission with the gentle wind-in switched off: the dart anchors without it",
+            mission_cfg={"drag_in": False},
+            checks=[c for c in nominal_checks() if c[1] is not c_drag_in] + [("no wind-in was sent", c_no_drag_in)]))
+
+sc(Scenario("nominal_uncal", "whole mission with the pull not calibrated (CALIBRATION.md not done): the Jetson must "
             "refuse the tow (F5) and bring the dart home", calibrated=False, expect_faults=True,
             policy={"TOW refused": "Release the dart"},
             checks=[("TOW refused without calibration", lambda r, res: (any("refused" in p["text"] and "TOW" in p["text"] for p in res["prompts"]),
@@ -984,10 +1020,10 @@ sc(Scenario("nominal_uncal", "whole mission with the tension not calibrated (CAL
                     ("never pulled over the limit", c_tow_limit), ("mission DONE", c_done), ("dart released", c_released),
                     ("seated", c_seated), ("launcher at rest, no fault", c_rest), ("no dry fire", c_no_dry)]))
 
-sc(Scenario("tow_stiff", "short stiff tow: 3 m of 1 mm Dyneema (EA 20 kN, about 7 kN/m): does the tow stop within the limit?",
-            stiff=True, landing_slack=1.5))
+sc(Scenario("tow_stiff", "short stiff tow: about 3 m of 1 mm Dyneema (EA 20 kN, about 7 kN/m): does the tow stop within 18 N of the limit?",
+            stiff=True, landing_slack=0.4, target=(3.0, 0.0), mission_cfg={"range_m": 3.0}))
 
-sc(Scenario("stall_cock", "the wiper stalls while cocking (STALL), load removed, Retry: the cock finishes, no dry fire",
+sc(Scenario("stall_cock", "the motor stalls while cocking (STALL), load removed, Retry: the cock finishes, no dry fire",
             triggers=[("stall load", plant_state("COCK", delay=0.6), lambda r: r.base.set(extraLoadNm=20)),
                       ("load removed", on_evt("FAULT", after=0.3), lambda r: r.base.set(extraLoadNm=0))],
             extra_checks=[("STALL or OVERCURRENT raised", lambda r, res: (any(e.get("code") in ("STALL", "OVERCURRENT") for e in r.events),
@@ -999,16 +1035,28 @@ def c_reset_seen(rig, res):
         f"kills {getattr(rig.base, 'kills', 0)}"
 
 
-POWER_STATES = [("COCK", "COCK"), ("COCK", "TAKE_UP"), ("CHECK", "TOW"), ("TOW", "HOLD"), ("RETRIEVE", "RETRIEVE")]
-for _step, _pst in POWER_STATES:
-    sc(Scenario(f"power_{_pst.lower()}", f"power loss in {_step} (base state {_pst}): kill, restart, the mission recovers "
-                "(a drawn launcher boots COCKED: only the take-up and a shot; the seated reading is confirmed by eye)",
-                triggers=[(f"kill base in {_pst}", plant_state(_pst, step=_step, delay=1.0) if _pst != "HOLD" else
-                           (lambda r: r.step() == "TOW" and r.plant_last.get("state") in ("TOW", "HOLD") and float(r.plant_last.get("tension") or 0) > 10),
-                           lambda r: r.restart_base(2.0))],
-                retry_max=4,
+def in_state(state, step, pred=lambda p: True, delay=0.0):
+    f = plant_state(state, step=step, delay=delay)
+    return lambda r: f(r) and pred(r.plant_last)
+
+
+POWER_CUTS = {   # name: (what, when)
+    "power_cock": ("early in the cock", in_state("COCK", "COCK", delay=1.0)),
+    "power_cock_late": ("late in the cock (spring over half drawn)", in_state("COCK", "COCK", lambda p: float(p.get("cockPh") or 0) > 250)),
+    "power_fire": ("between the fire command and the shot", in_state("FIRE", "FIRE", delay=0.5)),
+    "power_creep": ("in the gentle wind-in", in_state("CREEP", "ANCHOR", delay=1.0)),
+    "power_tow": ("in the check pull", in_state("TOW", "CHECK", delay=1.0)),
+    "power_hold": ("while the tow holds", in_state(("TOW", "HOLD"), "TOW", lambda p: float(p.get("tension") or 0) > 10)),
+    "power_retrieve": ("in the retrieve", in_state("RETRIEVE", "RETRIEVE", delay=1.0)),
+}
+for _name, (_what, _when) in POWER_CUTS.items():
+    sc(Scenario(_name, f"power loss {_what}: kill, restart, the mission recovers (a drawn launcher boots as drawn and never "
+                "moves by itself; the seated reading is confirmed by eye)",
+                triggers=[(f"kill the base {_what}", _when, lambda r: r.restart_base(2.0))],
+                retry_max=4, timeout_s=600,
                 checks=[("mission DONE after the power loss", c_done), ("no dry fire", c_no_dry),
-                        ("no shot with the pickup pin out", c_no_pin_catch), ("seated", c_seated),
+                        ("the line was tight at the shot", lambda r, res: ((res["plant"].get("slackAtShot") or 0) < 0.04, res["plant"].get("slackAtShot"))),
+                        ("seated", c_seated),
                         ("launcher at rest, no fault", c_rest), ("tow limit respected", c_tow_limit),
                         ("base restarted and the Jetson saw it", c_reset_seen)]))
 
@@ -1083,15 +1131,23 @@ def inject_garbage(rig):
 
 
 sc(Scenario("serial_garbage", "malformed and wrong lines on the serial link (boot text, bad JSON, a stale reply, split, bad UTF-8, unknown event, 300 bytes) during COCK and TOW",
-            triggers=[("garbage in COCK", plant_state(("COCK", "TAKE_UP"), delay=1.0), inject_garbage),
+            triggers=[("garbage in COCK", plant_state("COCK", delay=1.0), inject_garbage),
                       ("garbage in TOW", lambda r: r.step() == "TOW" and r.plant_last.get("state") in ("TOW", "HOLD"), inject_garbage)]))
+
+
+def silence_dart(rig):
+    """Freeze the dart simulator process (as if the WiFi were gone); the harness's own calls wait too."""
+    p = rig.dart.proc
+    p.send_signal(signal.SIGSTOP)
+    threading.Timer(2.5, lambda: setattr(rig, "silent_state", rig.base.get().get("state"))).start()
+    threading.Timer(6.0, lambda: p.send_signal(signal.SIGCONT)).start()
 
 
 def nogo_policy(rig, text, choices):
     if "Retrieve and reshoot" in choices and rig.video.landing_class != "hard_ground":
         rig.video.landing_class = "hard_ground"     # the operator picks a better target for the second shot
         sol = rig.solution
-        threading.Thread(target=rig.video.render, args=(sol["pitch_deg"], sol.get("v_muzzle") or 7.1), daemon=True).start()
+        threading.Thread(target=rig.video.render, args=(sol["pitch_deg"], sol["v_muzzle"]), daemon=True).start()
         return "Retrieve and reshoot"
     return "Anchor" if "Anchor" in choices else "Anchor anyway"
 
@@ -1103,23 +1159,25 @@ sc(Scenario("nogo_reshoot", "first landing on water (NO GO): retrieve the free d
 sc(Scenario("dart_wifi_drop", "the dart's WiFi station drops right after landing",
             triggers=[("wifi drop", lambda r: "LANDED" in r.dart_phases, lambda r: r.dart.get("/sim/disconnect"))]))
 
+sc(Scenario("dart_silent_drilling", "the dart stops answering for 6 s while its drills go in: the gentle wind-in ends within "
+            "about 2 s, is not started again, and the mission goes on when the dart answers",
+            triggers=[("dart silent", lambda r: r.plant_last.get("state") == "CREEP" and r.step() == "ANCHOR", silence_dart)],
+            extra_checks=[("the wind-in ended while the dart was silent", lambda r, res: (
+                getattr(r, "silent_state", None) not in (None, "CREEP"), f"base state 2.5 s into the silence: {getattr(r, 'silent_state', None)}"))]))
+
 sc(Scenario("brownout_tow", "battery sags under 9.9 V while towing: BROWNOUT, the worm holds the line, battery back, Retry",
             triggers=[("sag", plant_state("TOW", step="TOW", delay=0.5),
                        lambda r: (r.base.set(vbatOverride=9.0), later(3.0, lambda r2: r2.base.set(vbatOverride=-1))(r)))],
             extra_checks=[("BROWNOUT raised", lambda r, res: (any(e.get("code") == "BROWNOUT" for e in r.events),
                                                               [e.get("code") for e in r.events if e.get("evt") == "FAULT"]))]))
 
-sc(Scenario("coast_40ms", "the wiper coasts 40 ms after every stop (inertia): the count and the take-up still hold",
+sc(Scenario("coast_40ms", "the motor coasts 40 ms after every stop (inertia): the count still holds",
             plant_setup={"inertiaMs": 40}))
 
 
 # ====================================================================================================== main
 def build() -> None:
     src = os.path.join(HERE, "base_shim.cpp")
-    if os.environ.get("SYSTEST_ROOT"):          # the shim includes ../firmware/base relative to itself: copy it into the tree
-        os.makedirs(os.path.join(ROOT, "systest"), exist_ok=True)
-        shutil.copy(src, os.path.join(ROOT, "systest", "base_shim.cpp"))
-        src = os.path.join(ROOT, "systest", "base_shim.cpp")
     hdrs = [os.path.join(ROOT, "firmware", "base", "grappstar_base", f) for f in os.listdir(os.path.join(ROOT, "firmware", "base", "grappstar_base"))]
     hdrs.append(os.path.join(ROOT, "firmware", "base", "test", "sim.h"))
     if not os.path.exists(SHIM) or any(os.path.getmtime(h) > os.path.getmtime(SHIM) for h in hdrs + [src]):
@@ -1142,6 +1200,7 @@ def main() -> int:
         for s in SCENARIOS.values():
             print(f"{s.name:20s} {s.desc}")
         return 0
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))        # stop_all.sh: ends through rig.close(), which stops the simulators
     build()
     names = list(SCENARIOS) if a.scenario == "all" else a.scenario.split(",")
     tag = ""
@@ -1160,6 +1219,8 @@ def main() -> int:
             res = {"scenario": n, "pass": False, "error": f"harness: {type(e).__name__}: {e}", "checks": []}
         finally:
             rig.close()
+        rig = None
+        gc.collect()                       # the pictures of a run are several hundred MB
         results.append(res)
         print(f"=== {n}: {'PASS' if res.get('pass') else 'FAIL'} ({res.get('mission_state')}, {res.get('duration_s')} s)")
         for c in res.get("checks", []):

@@ -1,6 +1,6 @@
-// GrappStar system test: the REAL D51 base firmware logic (firmware/base/grappstar_base/base_logic.h, the same header
+// GrappStar system test: the REAL base firmware logic (firmware/base/grappstar_base/base_logic.h, the same header
 // the ESP32 sketch and the host tests compile) running against the firmware tests' plant model (firmware/base/test/sim.h:
-// one wiper, the launch train, the spincast reel, the line and the dart), with the sketch's USB serial replaced by a
+// one wiper motor, the launch train, the self-clutching winch, the line and the dart), with the sketch's USB serial replaced by a
 // pseudo-terminal. The Jetson code opens the pty exactly like /dev/ttyACM0, so it speaks contract C1 over a real serial
 // device.
 //
@@ -50,7 +50,7 @@ static std::deque<std::string> evq;                  // the sketch's event ring
 static uint64_t evDrops = 0, telDrops = 0, linesIn = 0, linesOut = 0;
 static bool nvsPending = false; static gb::Saved nvsBuf; static uint32_t nvsT = 0;
 static uint32_t bootCount = 0;
-static int dryTotal = 0, pinTotal = 0; static double peakTension = 0, peakAmps = 0; static bool plantGeomSet = false;
+static int dryTotal = 0; static double peakTension = 0, peakAmps = 0; static bool plantGeomSet = false;
 static FILE* lgf = stdout;
 
 // ------------------------------------------------------------------------------------------------ files
@@ -67,27 +67,30 @@ static void writeFile(const std::string& p, const void* buf, size_t n) {
 
 // plant truth that a power cut does not change (the worm self-locks, the backstop holds the cock): saved so a killed
 // process can resume
+static const uint32_t PLANT_MAGIC = 0x504c4e36;   // "PLN6": the self-clutching winch
 struct Plant {
-  uint32_t magic = 0x504c4e35;   // "PLN5" (D51)
-  double wiperDeg, cockPh, pin, slack, lineOut, onSpool, anchorTautAt, anchorK, snagAt, dragN, lineOutAfterShot;
+  uint32_t magic = PLANT_MAGIC;
+  double wiperDeg, cockPh, lead, clutch, dogGap, loose, looseAfterShot, slack, lineOut, onSpool, anchorTautAt, anchorK, snagAt, dragN, lineOutAfterShot;
   double extraLoadNm, vbatOverride, slackAtShot;
-  int fired, shots, dartIn, looseEnd, searBroken, camBroken, dryFires, pinCatches;
+  int fired, shots, dartIn, looseEnd, searBroken, camBroken, dryFires;
 };
 static void savePlant() {
-  Plant p; p.wiperDeg = S.wiperDeg; p.cockPh = S.cockPh; p.pin = S.pin; p.slack = S.slack; p.lineOut = S.lineOut;
+  Plant p; p.wiperDeg = S.wiperDeg; p.cockPh = S.cockPh; p.lead = S.lead; p.clutch = S.clutch; p.dogGap = S.dogGap;
+  p.loose = S.loose; p.looseAfterShot = S.looseAfterShot; p.slack = S.slack; p.lineOut = S.lineOut;
   p.onSpool = S.onSpool; p.anchorTautAt = S.anchorTautAt; p.anchorK = S.anchorK; p.snagAt = S.snagAt; p.dragN = S.dragN;
   p.lineOutAfterShot = S.lineOutAfterShot; p.extraLoadNm = S.extraLoadNm; p.vbatOverride = S.vbatOverride;
   p.slackAtShot = S.slackAtShot; p.fired = S.fired; p.shots = S.shots; p.dartIn = S.dartIn; p.looseEnd = S.looseEnd;
-  p.searBroken = S.searBroken; p.camBroken = S.camBroken; p.dryFires = dryTotal; p.pinCatches = pinTotal;
+  p.searBroken = S.searBroken; p.camBroken = S.camBroken; p.dryFires = dryTotal;
   writeFile(sp("plant.bin"), &p, sizeof p);
 }
 static bool loadPlant() {
-  Plant p; if (!readFile(sp("plant.bin"), &p, sizeof p) || p.magic != 0x504c4e35) return false;
-  S.wiperDeg = p.wiperDeg; S.cockPh = p.cockPh; S.pin = p.pin; S.slack = p.slack; S.lineOut = p.lineOut;
+  Plant p; if (!readFile(sp("plant.bin"), &p, sizeof p) || p.magic != PLANT_MAGIC) return false;
+  S.wiperDeg = p.wiperDeg; S.cockPh = p.cockPh; S.lead = p.lead; S.clutch = p.clutch; S.dogGap = p.dogGap;
+  S.loose = p.loose; S.looseAfterShot = p.looseAfterShot; S.slack = p.slack; S.lineOut = p.lineOut;
   S.onSpool = p.onSpool; S.anchorTautAt = p.anchorTautAt; S.anchorK = p.anchorK; S.snagAt = p.snagAt; S.dragN = p.dragN;
   S.lineOutAfterShot = p.lineOutAfterShot; S.extraLoadNm = p.extraLoadNm; S.vbatOverride = p.vbatOverride;
   S.slackAtShot = p.slackAtShot; S.fired = p.fired; S.shots = p.shots; S.dartIn = p.dartIn; S.looseEnd = p.looseEnd;
-  S.searBroken = p.searBroken; S.camBroken = p.camBroken; dryTotal = p.dryFires; pinTotal = p.pinCatches;
+  S.searBroken = p.searBroken; S.camBroken = p.camBroken; dryTotal = p.dryFires;
   return true;
 }
 
@@ -212,11 +215,12 @@ static void plantExtra() {
 }
 
 static void tickOnce() {
+  double v0 = S.vel;
   S.step(5);
+  if (v0 < 0 && S.vel == 0) fprintf(lgf, "[%8u] HELD %.1f\n", (unsigned)S.t, S.tension());   // the winding shaft has come to rest: what the line holds now
   plantExtra();
   if (powered && !running && (int32_t)(S.t - setupEnd) >= 0) finishSetup();
   if (S.dryFires) { dryTotal += S.dryFires; S.dryFires = 0; }
-  if (S.pinCatches) { pinTotal += S.pinCatches; S.pinCatches = 0; }
   peakTension = fmax(peakTension, S.tension()); peakAmps = fmax(peakAmps, S.amps);
   if (!running) return;
   B->tick(S.t);
@@ -232,6 +236,8 @@ static double num(const char* v) { return atof(v); }
 static bool setKnob(const std::string& k, const char* v) {
   if (k == "lineOut") S.lineOut = num(v);
   else if (k == "lineOutAfterShot") S.lineOutAfterShot = num(v);
+  else if (k == "loose") S.loose = num(v);
+  else if (k == "looseAfterShot") S.looseAfterShot = num(v);
   else if (k == "anchorTautAt") S.anchorTautAt = num(v);
   else if (k == "anchorK") S.anchorK = num(v);
   else if (k == "snagAt") S.snagAt = num(v);
@@ -261,13 +267,13 @@ static std::string getJson() {
   snprintf(b, sizeof b,
            "{\"t\":%u,\"powered\":%s,\"boots\":%u,\"state\":\"%s\",\"phase\":\"%s\",\"fault\":%d,\"shots\":%d,\"fired\":%s,"
            "\"lineOut\":%.3f,\"onSpool\":%.3f,\"tension\":%.2f,\"seated\":%s,\"home\":%s,\"dartIn\":%s,\"wiperDeg\":%.1f,"
-           "\"cockPh\":%.1f,\"pin\":%.2f,\"anchorTautAt\":%.3f,\"snagAt\":%.3f,\"slack\":%.3f,\"slackAtShot\":%.3f,"
-           "\"amps\":%.2f,\"wDir\":%d,\"wDuty\":%d,\"dryFires\":%d,\"pinCatches\":%d,\"evDrops\":%llu,\"linesIn\":%llu,"
+           "\"cockPh\":%.1f,\"loose\":%.3f,\"packRange\":%.2f,\"anchorTautAt\":%.3f,\"snagAt\":%.3f,\"slack\":%.3f,\"slackAtShot\":%.4f,"
+           "\"amps\":%.2f,\"wDir\":%d,\"wDuty\":%d,\"dryFires\":%d,\"evDrops\":%llu,\"linesIn\":%llu,"
            "\"linesOut\":%llu,\"evq\":%zu,\"pty\":%s,\"saves\":%d,\"peakTension\":%.2f,\"peakAmps\":%.2f,\"telDrops\":%llu}",
            (unsigned)S.t, powered ? "true" : "false", bootCount, st, running ? gb::PHASE_NAME[B->phase] : "OFF",
            running ? B->fault : -1, S.shots, S.fired ? "true" : "false", S.lineOut, S.onSpool, S.tension(),
            S.seated() ? "true" : "false", S.carriageHome() ? "true" : "false", S.dartIn ? "true" : "false", S.wiperDeg,
-           S.cockPh, S.pin, S.anchorTautAt, S.snagAt, S.slack, S.slackAtShot, S.amps, S.wDir, S.wDuty, dryTotal, pinTotal,
+           S.cockPh, S.loose, S.c.spoolRFull / S.c.spoolREmpty, S.anchorTautAt, S.snagAt, S.slack, S.slackAtShot, S.amps, S.wDir, S.wDuty, dryTotal,
            (unsigned long long)evDrops, (unsigned long long)linesIn, (unsigned long long)linesOut, evq.size(),
            masterFd >= 0 ? "true" : "false", S.saves, peakTension, peakAmps, (unsigned long long)telDrops);
   return b;

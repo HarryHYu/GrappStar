@@ -94,6 +94,12 @@ def _P():
     return load_params()
 
 
+BRIDGES = {      # parts with short bridges the slicer remarks on, looked at layer by layer (floating islands are checked for every part)
+    "launch_carriage": "the upper edge strip spans 13 mm from bar to bar of the lattice, nothing runs on that side",
+    "runner": "the same strip as on the sled",
+}
+
+
 def _build(d, plates, prefix=""):
     """Check every part, write, slice and picture every plate. Returns {plate name: dict(slice, numbers, plate)}."""
     out = {}
@@ -106,6 +112,11 @@ def _build(d, plates, prefix=""):
         sup, brim = any(i.support for i in pl.items), any(i.brim for i in pl.items)
         sl = K.slice_3mf(fn, pl.material, pl.infill, supports=sup, brim=brim)
         assert sl["ok"] and not sl["warnings"], (pl.name, sl)
+        for nm, rs in sl["remarks"].items():                # the slicer's remarks: each kind is only accepted with a reason
+            for r in rs:
+                ok = (r in ("Low bed adhesion", "Thin fragile part") and brim) or (r == "Floating bridge anchors" and nm in BRIDGES)
+                print(f"    slicer about {nm}: {r}" + (" (accepted: " + (BRIDGES[nm] if r == "Floating bridge anchors" else "brim") + ")" if ok else ""))
+                assert ok, (pl.name, nm, r)
         num = K.plate_picture(pl, os.path.join(d, "img", pl.name + ".jpg"))
         out[pl.name] = dict(slice=sl, numbers=num, plate=pl, support=sup, brim=brim)
         print(f"  {pl.name}: {sl['time_h']} h, {sl['grams']} g, supports {sup}")
@@ -122,6 +133,77 @@ def _plate_rows(res, words):
                      f"0.2 mm, {pl.infill} infill, " + ("tree support" if r["support"] else "no support") + (", brim 5 mm" if r["brim"] else ""),
                      f"{hm(r['slice']['time_h'])}, {r['slice']['grams']:.0f} g"])
     return rows
+
+
+# ------------------------------------------------------------------------------------------------ stage 1: the fit coupon
+def stage1():
+    from cad.parts import coupon_base as C
+    P = _P()
+    d = dirs("1_fit_test")
+    img = lambda n: os.path.join(d, "img", n)
+    I = tf.I4
+    it = lambda n, s, R=I, q=1, **kw: K.Item(n, s, R, q, **kw)
+    plug, stub, holes, seats = C.plug_solid(), C.stub_solid(), C.hole_bar_solid(), C.seats_solid()
+    block, strap, track, runner = C.screw_block_solid(), C.screw_strap_solid(), C.track_solid(P), C.runner_solid(P)
+    plates = [
+        K.Plate("1a_fit_test_PLA", "PLA", [it("holes", holes), it("seats", seats), it("plug", plug), it("stub", stub), it("block", block), it("strap", strap),
+                                           it("track", track, C.R_TRACK), it("runner", runner, C.R_RUNNER, brim=True)], infill="20 %"),
+        K.Plate("1b_fit_test_PPACF", "PPA-CF", [it("seats", seats), it("plug", plug), it("stub", stub), it("runner", runner, C.R_RUNNER, brim=True)], infill="40 %"),
+    ]
+    res = _build(d, plates)
+    words = dict(holes="the bar with round and six sided holes", seats="the three thin rings", plug="the plug with a six sided end",
+                 stub="the short plug with a rib", block="the block with a square lug", strap="the strap with a square hole",
+                 track="a short piece of the rail", runner="a short piece of the sled with teeth")
+    # pictures: what goes into what
+    from cad.lib import bearings as BR
+    brg = prim.tube(23.5, 10.0, 14.0) - prim.box(23.5 - BR.CSK20_OKEY_D, 25, -3, 3, -1, 15) - prim.box(5, 10 + BR.CSK20_IKEY_D, -3, 3, -1, 15)
+    ms = [("holes", holes, "#c9ccd1"), ("plug", prim.place(plug, tf.mul(tf.T(0, 14.0, 52), tf.Rx(180))), "#d98a3a"),
+          ("seats", seats.translate((150, 0, 0)), "#c9ccd1"), ("brg", brg.translate((150, 0, 26)), "#777c84"),
+          ("stub", prim.place(stub, tf.mul(tf.T(150, 0, 82), tf.Rx(180))), "#d98a3a"),
+          ("track", prim.place(track, tf.mul(tf.T(255, 0, 0), tf.T(0, 0, -20))), "#c9ccd1"),
+          ("runner", prim.place(runner, tf.mul(tf.T(285, 0, 0), tf.T(0, 0, -20))), "#4c86c6")]
+    vw = K.view(img("tests.jpg"), (140, 0, 10), 900, -62, 34, w=1500, h=820, fov=24)
+    K.shots(ms, [vw])
+    K.label_view(vw, [("1 and 2: plug in the holes", (260, 60), (0, 14, 45)), ("4 and 5: bearing and rings", (800, 60), (150, 0, 60)),
+                      ("7: sled in the rail", (1290, 60), (300, 0, 40))])
+    bl = [
+        ("p", "This small print shows how exact your printer really prints, before the big parts are made. Every joint of the base is on it, most "
+              "of them in three sizes: one dot is tight, two dots is what the base uses now, three dots is loose. You only push things "
+              "together and write down which one feels right."),
+        ("h", "Print"),
+        ("t", _plate_rows(res, words), [43, 18, 55, 32, 26]),
+        ("p", "Print 1a now, with the PLA profile you want to use for the big parts. 1b is the same test for the black PPA-CF: print it before the first real "
+              "PPA-CF part (dry the filament first: 70 C for 8 hours, or what the bag says; hardened nozzle). The parts of 1a and 1b can be mixed: the "
+              "machine has PPA-CF shafts in PLA holes."),
+        ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates], 150),
+        ("h", "You need as well"),
+        ("b", ["One of the two one-way bearings (the steel ring 47 mm wide, 20 mm hole).", "2 screws M3 x 8 and 2 brass inserts M3.",
+               "A short piece of 1.75 mm filament.", "Nothing else, no glue. Do not file anything: a tight fit is a result too."]),
+        ("h", "Test"),
+        ("img", img("tests.jpg"), 165),
+        ("n", [
+            "**Round holes.** Push the round part of the plug into the three round holes. It should turn easily with two fingers and wobble as little as possible.",
+            "**Six sided holes.** The end of the plug should slide in by hand without force and turn the bar without much play.",
+            "**Small holes.** A piece of 1.75 filament should go through by hand and not fall out by itself.",
+            "**Bearing, outside.** First look: the steel ring should have a slot on its outside and one in its hole. If one of them is missing, stop and send a photo. "
+            "Then push the bearing into the three rings, the rib of the ring in the slot. It should go in by hand and come out again by hand.",
+            "**Bearing, inside.** Push the short plug with the rib into the bearing's hole. Then hold the ring and turn the plug: one way it turns, the other way it grips. "
+            "It has to grip at once and hold as hard as you can twist it by hand.",
+            "**Screws.** Melt the 2 inserts into the block (soldering iron 220 C, slowly, level with the surface). Put the strap on it, the square lug in the square hole, and "
+            "drive in 2 screws M3 x 8. The heads must disappear in the strap and the strap must sit tight. Count your M3 x 8 screws: the whole base needs about 85, the dart 5.",
+            "**Rail and sled.** Push the piece with the teeth through the piece of rail, teeth down. It must fall through by its own weight.",
+        ]),
+        ("h", "Write down and send"),
+        ("t", [["Test", "one dot", "two dots", "three dots", "best one"],
+               ["1  round holes", "", "", "", ""], ["2  six sided holes", "", "", "", ""], ["3  small holes for filament", "", "", "", ""],
+               ["4  bearing in the rings", "", "", "", ""], ["5  plug in the bearing", "fits / too tight / too loose", "", "", ""],
+               ["6  screws and lug", "fits / too tight / too loose", "", "", ""], ["7  sled in the rail", "falls / slides / sticks", "", "", ""],
+               ["Number of M3 x 8 screws you have", "", "", "", ""]], [58, 44, 24, 24, 24]),
+        ("p", "**Passed** when two dots is right everywhere, or when one dot also works. Then print the next stage. If another size is better, one table is changed and "
+              "all parts are made again with it, so please do not print the big parts before that."),
+    ]
+    K.sheet(os.path.join(d, "1_fit_test.pdf"), "Stage 1: the fit test", bl)
+    return res
 
 
 def stage2():

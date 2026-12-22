@@ -1,30 +1,26 @@
-"""D51 build, revision D52: the SELF-CLUTCHING DRUM reel and the base integration (subsystem "winch").
+"""D51 build: the winch (a drum that clutches itself) and the parts that tie the machine together (subsystem "winch"), state D54.
 
-D52 (base/spec/D51.md v3.0, DECISIONS D52): the spincast reel is replaced by a plain winch drum that clutches itself.
-- The DRUM spins on its own shaft, axis along world y (parallel to the wiper shaft), behind the rail's rear end. Its
-  centre sits R_MID under the LINE AXIS (rail y -3.5, w 82.2: parallel to the dart axis through the v35 tail knot), so
-  the line leaves the TOP of the drum tangentially ON the line axis and runs dead straight through the yoke post hole and
-  the pusher hole to the knot: no pulley, no bend. A narrow deep groove (10 wide, core r 20, 12 m to about r 29) keeps
-  the small shifts from the pack radius and the line's sideways position to a few deg (the line check reports them).
-- The CLUTCH: a thick SCREW COLLAR runs on a coarse 2-start right-hand thread (lead 36, 45 deg flanks) on the drum shaft,
-  on the motor side of the drum. A light printed FINGER rubs the collar, so it lags the shaft and screws itself along
-  the thread: motor BACKWARD drives it INTO the drum's 6 chunky dog teeth (wind, tow: the line pull drives it deeper,
-  never out), motor FORWARD screws it OUT, so the drum is free for the shot. A second leaf of the same part rubs the
-  drum flange rim: the light DRAG PAD that stops overrun after the shot.
-- The DRIVE: plain spur gears m2.5, parallel axes: the coupler's bus gear 30T -> idler 76T -> drum gear 16T: the drum
-  turns 1.875 x the wiper, in the wiper's sense (backward winds).
-- NO SLACK AT THE SHOT: the launch sleeve's hex ring has PLAY_DEG of lost motion on the shaft hex (launch.py), so every
-  forward run first turns the shaft up to PLAY_DEG with the big gear standing (the collar screws fully out in 29.3), and
-  the fire is three stages: forward to the full-draw plateau, a last take-up there, then forward through the lost motion
-  and the rest of the plateau to the release: the line is taut through the pusher hole when the dart goes, and the free
-  drum spins up with it (no snatch).
-Also here: the D51 end block (deck feet, the sleeve end bushing, the pad that fixes the rail), the drive bracket (deck
-foot, the idler axle, the SW_INDEX block bosses), the Jetson Orin Nano tray on the deck front, drop(P) (the D50 parts
-D51 leaves out) and the whole D51 build order.
+- The DRUM turns on its own shaft, axis along world y, behind the rail's rear end. Its centre sits R_MID under the LINE AXIS
+  (rail y -1.5, w 81.6: the axis through the v37 dart's tail knot), so the line leaves the TOP of the drum on that axis and
+  runs straight through the hole in the yoke to the knot: no pulley, no bend. A narrow deep groove (10 wide, core r 20,
+  12 m to about r 29) keeps the line's sideways place within a few deg (tools/tether_check.py).
+- The CLUTCH: a big SCREW COLLAR on a coarse 2-start right-hand thread (lead 36, 45 deg flanks) on the shaft, beside the
+  drum. A soft FINGER rubs on it, so it lags the shaft and screws itself along: motor BACKWARD drives it into the drum's 6
+  big teeth (wind, tow: the pull drives it deeper), FORWARD screws it out, so the drum is free for the shot. A second
+  finger, the same print, rubs on the drum's flange and stops it running on after the shot.
+- The FRAME stands alone: three walls on a floor, one print. On the bench it stands on its floor; on the machine it bolts to
+  the rail's rear end (2 x M3 x 8, two loose square blocks take the load).
+- The DRIVE: main gear's 30T ring -> big winch gear 76T on the gear stand's post -> winch gear 16T: the drum turns 1.875 x
+  the main shaft, in the same sense (backward winds).
+- NO SLACK AT THE SHOT: the launch sleeve's six sided cup has PLAY_DEG of play on the main shaft, so every forward run
+  first turns the shaft PLAY_DEG with the big gear standing (the collar screws out in CLUTCH_DEG), and the shot is three
+  runs: forward to full draw, a last take-up there, forward through the play to the release.
+Also here: the gear stand (deck foot, post, tower for the third contact lever), the Jetson tray, drop(P) (the D50 parts this
+build leaves out) and the whole build order (steps_d54.py).
 
 Frames: world (x forward, y left, z up, origin on the main axis); rail (u, y, w) as launch.py. DRUM frame: origin on the
-drum axis at world y 0, local z = world +y, local x = world x, local y = world -z (Rx(-90) from world); every drum-axis
-part is modelled in it (its joint turns it about world +y).
+drum axis at world y 0, local z = world +y, local x = world x, local y = world -z (Rx(-90) from world); every part on the
+drum axis is modelled in it (its joint turns it about world +y).
 """
 from __future__ import annotations
 
@@ -65,7 +61,7 @@ LEAD, STARTS = 36.0, 2        # 2-start right-hand thread, lead 36 (pitch 18), 4
 R_MAJ, R_MIN = 13.0, 10.0     # thread d26 / d20
 CREST_W = 6.0                 # thread crest width (root width 12, root gap 6 at pitch 18)
 THREAD_CR, THREAD_CN = 0.4, 0.3   # collar thread: radial clearance at crest and root, normal flank clearance
-CLUTCH_DEG = TRAVEL / LEAD * 360.0 / RATIO   # wiper deg to screw the collar fully in or out (29.3)
+CLUTCH_DEG = TRAVEL / LEAD * 360.0 / RATIO   # main shaft deg to screw the collar fully in or out (29.3)
 PLAY_DEG = 36.0               # lost motion in the launch sleeve hex ring (params cock_steps.play_deg)
 SHAFT_R = 9.9                 # d19.8 journals
 FAR_R = 13.0                  # d26 far journal
@@ -733,9 +729,9 @@ def meshes(P):
     fz = GEAR_Y[1] - GEAR_Y[0]
     return [Mesh("drum_coupler", "winch_idler", M_G, Z_BUS, Z_IDLER, face_a=g["bus_s"][1] - g["bus_s"][0],
                  frame_a=tf.T(0, 0, g["bus_s"][0]), face_b=fz, frame_b=tf.T(0, 0, GEAR_Y[0]),
-                 why="D52: coupler bus gear 30T m2.5 to the idler 76T"),
+                 why="main gear's 30T ring to the big winch gear 76T"),
             Mesh("winch_idler", "winch_gear", M_G, Z_IDLER, Z_DRUM, face_a=fz, face_b=fz, frame_a=tf.T(0, 0, GEAR_Y[0]),
-                 frame_b=tf.T(0, 0, GEAR_Y[0]), why="D52: idler 76T to the drum gear 16T")]
+                 frame_b=tf.T(0, 0, GEAR_Y[0]), why="big winch gear 76T to the winch gear 16T")]
 
 
 def audit_states(P):
@@ -785,7 +781,7 @@ def line_head(P, S):
     """Tether start, WORLD: ([(points, allowed)], tangent point). The line leaves the TOP of the drum tangentially: the
     tangent point sits at the pack radius over the drum axis (rail w = w_d + r_pack) and, on the narrow groove, at the
     line's sideways place (S key line_y_mm, default 0: the mid groove). At the mid pack radius it is exactly on the line
-    axis; empty or full, the line runs from there straight to the yoke post hole (the line check measures the angle)."""
+    axis; empty or full, the line runs from there straight to the hole in the yoke (the line check measures the angle)."""
     import launch as LA
     n = N(P)
     W = n["W"]
@@ -798,164 +794,6 @@ def line_head(P, S):
 
 
 def steps(P):
-    """The whole D51 build order (D52 reel), plain language, hardware per step, sorted by stage."""
-    return sorted(_steps(P), key=lambda d: d["stage"])
-
-
-def _steps(P):
-    n = N(P)
-    import launch_line as LN
-    deck = ["frame_deck_1", "frame_deck_2"]
-    pull = [f"launch_spring_{sd}_{i}" for sd in "lrm" for i in range(5)]
-    return [
-        dict(stage=100, title="Print the parts",
-             text="PLA unless named, 0.2 mm layers, 5 walls on loaded parts. PPA-CF at 100 percent infill, 5 walls, hardened "
-                  "nozzle, dry spool: the drum shaft (STANDING on its d24 far journal end with an 8 mm brim: the 45 deg screw "
-                  "and the cone under the shoulder need no support), the screw collar and the dog ring (on their flat "
-                  "faces), the drum (on its far flange), the drum gear, the idler, the idler axle pin and the finger (both "
-                  "lying on their sides), the far bushing ring, the coupler hub, coupler, main shaft, motor puck, big gear, "
-                  "gear stub, drive gear, launch sleeve, SW_SEATED plunger and pushrod, the three yoke pegs. Use each part's "
-                  "orientation from the print sheet; the stop springs at 100 percent infill; the shear pin (d4.8, about "
-                  "7 N m) lies down (D44: print 6, break 3 on a torque arm first). Bought, all in hand: wiper motor, 2 x "
-                  "CSK20PP, 3 x Century C-243 springs, 1 x 693ZZ (lip roller), 8 mm steel rod (2 anchor pins, the bridge pin "
-                  "14 long), M3 screws, nuts and heat-set inserts, 12 m of Dyneema 1 mm, the Jetson Orin Nano kit.",
-             parts=[]),
-        dict(stage=101, title="Heat-set inserts",
-             text="Insert tip, about 220 C for PLA, 280 C for the PPA-CF puck. Press every M3 x 4 x 5 insert flush: the "
-                  "two deck tiles, the motor plate (leg bridge, can stay), the puck rear lip, the electronics bay bosses.",
-             parts=deck + ["frame_cheek_r", "frame_motor_adapter", "frame_ebay"]),
-        dict(stage=102, title="Deck on the rover",
-             text="Slide the two tiles together on the dovetails. Lay the deck on the rover plate, launch direction forward, "
-                  "mark the perimeter holes, drill 3.4 mm, then M3 x 25 down through every perimeter hole with a washer and "
-                  "nyloc under the plate. Do this first: some rover bolts sit under the feet that come next.", parts=deck),
-        dict(stage=110, title="Motor leg and motor plate",
-             text="Stand the leg on the deck (4 x M3 x 10 into the inserts). Hold the motor plate upright with its bridge on "
-                  "the top of the leg: 2 x M3 x 12 along y through the leg into the bridge inserts.",
-             parts=["frame_motor_leg", "frame_cheek_r"]),
-        dict(stage=111, title="Wiper motor on the puck",
-             text="Battery unplugged. M6 bolts through the puck slots into the motor bosses, shaft centred in the bore, "
-                  "tighten. Feed the puck into the plate window from behind until the lip sits on the plate's rear face; "
-                  "M3 x 12 from the front into the lip inserts. Can stay: post on the plate's rear face (2 x M3 x 12), "
-                  "cable tie round the can.",
-             parts=["frame_motor_adapter", "frame_wiper_motor", "frame_wiper_shaft", "frame_can_stay"]),
-        dict(stage=120, title="Coupler and shear pin",
-             text="Coupler hub onto the wiper shaft flats, M8 nut on the thread inside the hub. Slide the outer coupler "
-                  "over the hub and push one printed shear pin through both (the torque limiter, d4.8, about 7 N m). The 30T "
-                  "gear on the coupler drives the reel; its 6-bump cam is the SW_INDEX encoder.",
-             parts=["drum_coupler_hub", "drum_coupler", "drum_shear_pin"]),
-        dict(stage=121, title="Drive bracket, idler and SW_INDEX",
-             text="Idler (76T) on its axle pin, head behind the idler; press the pin into the drive bracket's bore from "
-                  "behind until the head meets the idler and the idler still turns freely, a drop of CA on the pin's far end. "
-                  "Set the bracket on the deck in front of the bay and slide it back: the idler meshes with the coupler's 30T "
-                  "gear. 4 x M3 x 10 down through the foot into the deck inserts. SW_INDEX: index lever on the block's pivot, "
-                  "M3 nut in the block's trap with a stripped wire end under it; block against the two bosses behind the "
-                  "plate, 2 x M3 x 20 from the front of the plate into the block. The lever nub rides the coupler cam: 6 "
-                  "closures per turn.",
-             parts=["winch_bracket", "winch_idler", "winch_idler_axle", "drum_index_block", "drum_index_lever"]),
-        dict(stage=130, title="Rail bench 1: join the rail",
-             text="Rear, mid and front rail pieces in a line on a flat table: 2 x M3 x 20 with nuts through each flange "
-                  "pair, tighten evenly, file any step in the track. Splice straps on the wall tops across the front joint "
-                  "(4 x M3 x 10 self tap each).",
-             parts=["launch_rail_rear", "launch_rail_mid", "launch_rail_front", "launch_rail_splice_l", "launch_rail_splice_r"]),
-        dict(stage=131, title="Rail bench 2: big gear and the backstop",
-             text="Press sprag #2 (CSK20PP) into the big gear seat from the sector side, outer keyway on the rib, up to the "
-                  "lip. Check the sense: hold the gear and turn the sprag's inner race; it must turn freely ONE way only. "
-                  "The big gear must be free in the COCK sense (the sector teeth move toward the rack's rear end) and lock "
-                  "the other way; if not, press the sprag out and turn it over. Hold the gear between the cheeks, sector "
-                  "side right, the spacer washer on its left; push the stub in from the RIGHT cheek, rib through the cheek "
-                  "slot and into the sprag's inner keyway, D flat into the left cheek's D hole; C clip in the groove.",
-             parts=["launch_big_gear", "launch_backstop", "launch_gear_stub", "launch_gear_washer", "launch_gear_clip"]),
-        dict(stage=132, title="Rail bench 3: drive gear, sprag #1, sleeve",
-             text="Slide sprag #1 into the drive gear (outer keyway on the gear's rib). Check: seen from "
-                  "the collar side (the motor side), the inner race turns freely counter-clockwise (BACKWARD) and locks "
-                  "clockwise (FORWARD = cock). Hold the drive gear between the cheeks (collar right, spacer washer left) "
-                  "meshing the big gear's full ring; turn the cheek bores so their slots point down and push the sleeve in "
-                  "from the motor side, ribs through the slots, the long rib into the sprag. The sleeve's hex ring is "
-                  f"deliberately loose on the shaft hex ({PLAY_DEG:g} deg of play): every forward run frees the drum first.",
-             parts=["launch_drive_gear", "launch_sprag", "launch_sleeve", "launch_drive_washer"]),
-        dict(stage=133, title="Rail bench 4: carriage and lip roller",
-             text="Turn the big gear so its toothless gap faces the rack (the backstop lets it turn forward only). Slide the "
-                  "carriage body into the track from the FRONT, rack down, to the stop position. Yoke: pushrod into the "
-                  "block from the rear, plunger pin up from below, head cap on top; yoke onto the carriage rear (key plates "
-                  "in the web slots), 1 x M3 x 10 per side. Press a printed peg into each inner peg hole from below (the third "
-                  "peg goes across the fork on top of the yoke's centre post with its spring, test stage 5). "
-                  "Lip roller: 693ZZ in the roller, a printed thrust washer each side, into the carriage front fork, "
-                  "M3 x 16 and nyloc; it must spin.",
-             parts=["launch_carriage", "launch_carriage_yoke", "launch_seat_plunger", "launch_seat_pushrod", "launch_seat_clip",
-                    "launch_yoke_peg_l", "launch_yoke_peg_r", "launch_muzzle_roller", "launch_muzzle_roller_brg",
-                    "launch_muzzle_roller_axle", "launch_muzzle_washer_l", "launch_muzzle_washer_r"]),
-        dict(stage=134, title="Rail bench 5: stops and contacts",
-             text="Each side, before any spring: stop frame on from the outboard side, 2 x M3 x 12 through the rear foot "
-                  "into the rail wall, 2 x M3 x 16 down through the front foot. Stop spring on its ledges, drawn onto the "
-                  "front wall with 2 x M3 x 20 (preload as the print sheet says). Spring bridge over the front anchor posts: "
-                  "legs outside the posts, 2 x M3 x 12 per leg into the post faces (its pin goes in with the spring). "
-                  "SW_HOME (right lip) and SW_SEATED (left lip): nut in the "
-                  "wall slot with a wire under it, M3 x 6 up into the lever boss, lever root M3 x 10 self tap; gap: down "
-                  "to touch, back ONE turn. Carriage on its stop: SW_HOME reads closed; 2 mm back it reads open.",
-             parts=["launch_stop_frame_l", "launch_stop_frame_r", "launch_stop_spring_l", "launch_stop_spring_r",
-                    "launch_spring_bridge",
-                    "launch_sw_home", "launch_sw_home_screw", "launch_sw_home_nut", "launch_sw_seated",
-                    "launch_sw_seated_screw", "launch_sw_seated_nut"]),
-        dict(stage=135, title="Drum bench: dog ring and line",
-             text="Press the dog ring onto the drum's hub hex, dog teeth outward, a few drops of CA. Tie the Dyneema through "
-                  "the hole in the drum core (stopper knot in the pocket inside) and wind 2 m into the groove by hand, the "
-                  "turns side by side.",
-             parts=["winch_drum", "winch_dog_ring", "winch_line_pack"]),
-        dict(stage=136, title="Drum frame on the rail's rear end, shaft and collar",
-             text="Hold the drum frame's rear plate against the block on the rail's rear end, cheeks backward: 4 x M3 x 20 "
-                  "from the block's front face (inside the channel) into the plate. Hold the drum (dog teeth towards the "
-                  "motor side) and the collar (its teeth towards the drum) between the mid and far cheeks. Push the shaft in "
-                  "gear end first through the far cheek's big bore, the drum hub and the collar (turn the shaft: the collar "
-                  "screws on), on through the mid cheek and the gear cheek bushings. Slide the bushing ring over the far "
-                  "journal into the far cheek, 2 x M3 x 8. Finger from below the frame bar, 2 x M3 x 10: its long leaf presses "
-                  "on the collar, its short leaf on the drum's far flange rim. Check by hand: turn the shaft one way and the "
-                  "collar walks into the drum's teeth and drives it; the other way it walks out to the mid cheek and the drum "
-                  "stands. Sight along the rail: the line leaves the top of the drum straight towards the pusher hole.",
-             parts=["winch_frame", "winch_collar", "winch_shaft", "winch_bushing", "winch_finger"]),
-        dict(stage=138, title="Rail bench 7: time the big gear (fingers clear)",
-             text="No springs yet. Hold the carriage on its stop and turn the drive gear FORWARD until the first tooth after "
-                  "the gap touches the rearmost rack tooth: that is the shot start. Turning on draws the carriage back; at "
-                  "full draw the cut last tooth lets go (push it home by hand). Turning the drive gear backward does "
-                  "nothing (sprag #1 freewheels, the backstop holds the big gear). Never put a hand in front of the carriage.",
-             parts=[]),
-        dict(stage=140, title="Rail onto the base: shaft and end block",
-             text="Slide the main shaft's spigot into the launch sleeve bore from the motor side, hex through the sleeve's hex "
-                  "ring, and push the hex end into the coupler socket. Swing the rail to its angle and slide the end block "
-                  "onto the sleeve end from outside: the sleeve end enters its bushing and the pad meets the left rail wall. "
-                  "2 x M3 x 20 through the pad into the wall pilots, 4 x M3 x 10 down through the foot into the deck inserts. "
-                  f"Push the end cap onto the spigot end outside the block, M3 x 6 onto the flat. The rail now sits at "
-                  f"{n['pitch']:g} deg.",
-             parts=["drum_shaft", "launch_end_block", "drum_magnet_cap"]),
-        dict(stage=145, title="Drum gear: the spur drive",
-             text="Drum gear (16T) onto the shaft's D end, in mesh with the idler, a drop of CA. Turn the wiper shaft by "
-                  f"hand: BACKWARD, the collar screws into the drum's teeth within {CLUTCH_DEG:.0f} deg of the wiper and the "
-                  f"drum winds ({RATIO:g} turns per wiper turn); FORWARD, the collar backs out against the mid cheek and the "
-                  f"drum stands; the launch sleeve only starts {PLAY_DEG:g} deg into every forward turn (the hex ring's play).",
-             parts=["winch_gear"]),
-        dict(stage=150, title="Thread the line",
-             text="The line leaves the top of the drum. Lead it straight forward along the rail axis, through the hole in "
-                  "the yoke's centre post and the pusher hole right in front of it, through the two holes in the dart's tail "
-                  "face and tie it to itself behind the tail (bowline and stopper). Wind the rest of the 12 m on later with a "
-                  "slow BACKWARD wiper run, the line held taut by hand in front of the rail (the turns side by side in the "
-                  "groove). Never fire without the tether (D11).",
-             parts=["launch_line_p"] + [f"launch_line_a{k}" for k in range(LN.N_A)] + ["launch_dart"]),
-        dict(stage=160, title="Electronics bay, Jetson and wiring",
-             text="Battery unplugged before any wire moves. ESP32-S3 DevKitC-1 in its cradle (clamp, 2 x M3 x 8), BTS7960 on "
-                  "its standoffs, perfboard with the dividers, fuse. Wire: BTS7960 RPWM GPIO4 (FORWARD: cock and fire), "
-                  "LPWM GPIO5 (BACKWARD: reel), R_EN GPIO6, L_EN GPIO7, IS to GPIO1 (1 k / 680 R), VBAT GPIO2 (100 k / 22 k); "
-                  "SW_HOME GPIO21, SW_SEATED GPIO41, SW_INDEX GPIO40 (contacts to GND, internal pull-ups). Wiper red to "
-                  "M+, black to M-; never wire the wiper's park switch. Lid on, tilted in from the front under the rail "
-                  "(4 x M3 x 6). Jetson tray on the deck front (4 x M3 x 10), the kit in it with its ports at the deck edge, "
-                  "a strap round it; USB from the bay's front wall to the Jetson, camera and capture into the Jetson's front "
-                  "ports, the barrel lead from the LiPo along the deck edge.",
-             parts=["frame_ebay", "frame_ebay_lid", "frame_ebay_esp_clamp", "frame_pcb_esp32", "frame_pcb_bts7960",
-                    "frame_perfboard", "frame_fuse_20a", "base_jetson_tray", "base_jetson"]),
-        dict(stage=999, title="Springs (test stage 5)",
-             text="Only at the test stage, carriage on its stop, nobody in front: hook each outer spring on its anchor pin "
-                  "(8 mm rod through post and strap) and on its yoke peg, then the centre spring over the dart: hold each "
-                  "hook in its fork and slide the pin across (bridge: the 8 mm rod 14 long; yoke post: the printed peg). Three springs, 18 J: safety "
-                  "glasses; nobody beside or in front of the rail while cocked; check all six hooks before each session.",
-             parts=["launch_anchor_pin_l", "launch_anchor_pin_r", "launch_spring_l_hook_a", "launch_spring_r_hook_a",
-                    "launch_spring_l_hook_c", "launch_spring_r_hook_c", "launch_anchor_pin_m", "launch_yoke_peg_m",
-                    "launch_spring_m_hook_a", "launch_spring_m_hook_c"] + pull),
-    ]
+    """The whole D51 build order in plain words (steps_d54.py), sorted by stage."""
+    import steps_d54
+    return sorted(steps_d54.build_steps(P, PLAY_DEG, CLUTCH_DEG, RATIO), key=lambda d: d["stage"])

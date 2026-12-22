@@ -1,0 +1,126 @@
+"""Stage 1: the fit coupon of the base. Small pieces that try every kind of joint of the base in three sizes, on the real
+printer and with the real bearing, before the big parts are printed. Not an assembly module.
+
+Every row has the sizes tight, planned, loose, marked with one, two, three dots. The planned one is what the fit table
+(cad/lib/fits.py) uses; when another one is better, only that table changes."""
+from __future__ import annotations
+
+import math
+import os
+import sys
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+from cad.lib import prim, tf, fits, fasteners as FF
+from cad.lib import bearings as BR
+
+cyl, box = prim.cyl, prim.box
+RUNS = (fits.RUN - 0.10, fits.RUN, fits.RUN + 0.10)                  # a side: round shaft turning in a hole
+SLIDES = (fits.SLIDE - 0.10, fits.SLIDE, fits.SLIDE + 0.10)          # a side: six sided end in its hole
+SEATS = (fits.STEEL - 0.08, fits.STEEL, fits.STEEL + 0.10)           # a side: the steel bearing in a printed seat
+PINS = (1.9, 2.1, 2.3)                                               # holes for a bit of 1.75 filament
+HEX = 17.0
+T = 8.0                              # strap (as thick as a side plate)
+T_BAR = 6.0                          # bar with the holes
+
+
+def _dots(k, x, y, z, up=True):
+    """k small round dents (1.2 deep) that count the size."""
+    return prim.union([cyl(1.1, 2.4, x=x + (i - (k - 1) / 2) * 3.6, y=y, z=z - 1.2, seg=24) for i in range(k)])
+
+
+def plug_solid():
+    """Handle, a d20 shaft, a 17 mm six sided end. Prints standing on the handle."""
+    import launch as LA
+    s = cyl(15.0, 5.0) + cyl(10.0, 15.0, z=4.99) + LA._hex_prism(HEX, 19.98, 30.0)
+    s = s - prim.chamfer_ring(HEX / 2 + 0.9, 10.0, 1.0, z=20.0) - prim.chamfer_ring(15.0, 5.0, 0.8, z=0.0, top=False)
+    return prim.tidy(s)
+
+
+def stub_solid():
+    """Handle and the seat of the one-way bearing's inner ring with its rib, exactly as on the launch sleeve."""
+    r = 10.0 - fits.STEEL
+    w = BR.CSK20_IKEY_W / 2 - fits.KEY
+    s = cyl(15.0, 5.0) + cyl(r, 17.0, z=4.99) + box(5.0, 12.6, -w, w, 4.99, 18.0)
+    return prim.tidy(s - prim.chamfer_ring(15.0, 5.0, 0.8, z=0.0, top=False))
+
+
+def hole_bar_solid():
+    """Bar with three round holes, three six sided holes and three small pin holes."""
+    import launch as LA
+    p = 27.0
+    b = prim.extrude(_rr(3 * p + 3.0, 60.0, 4.0), T_BAR)
+    c = []
+    for i in range(3):
+        x = (i - 1) * p
+        c.append(cyl(10.0 + RUNS[i], T_BAR + 2, x=x, y=14.0, z=-1))
+        c.append(LA._hex_prism(HEX + 2 * SLIDES[i], -1.0, T_BAR + 1).translate((x, -13.5, 0)))
+        c.append(cyl(PINS[i] / 2, T_BAR + 2, x=x + 9.0, y=0.3, z=-1, seg=24))
+        c.append(_dots(i + 1, x - 2.0, 0.3, T_BAR))
+    return prim.tidy(prim.diff(b, c))
+
+
+def _rr(w, h, r):
+    from shapely.geometry import box as sbox
+    return prim.shapely_cs(sbox(-w / 2 + r, -h / 2 + r, w / 2 - r, h / 2 - r).buffer(r, 16))
+
+
+def seats_solid():
+    """Three thin rings in a row: the seat of the one-way bearing with its rib, in three sizes."""
+    p, h, wall = 52.0, 6.0, 2.4
+    s, c = [], []
+    for i in range(3):
+        R = 23.5 + SEATS[i]
+        x = (i - 1) * p
+        s.append(cyl(R + wall, h, x=x))
+        c.append(cyl(R, h + 2, x=x, z=-1) - _rib(R).translate((x, 0, 0)))
+        s.append(box(x - 9.0, x + 9.0, -R - wall - 8.0, -R - 0.8, 0, h))
+        c.append(_dots(i + 1, x, -R - wall - 3.6, h))
+    return prim.tidy(prim.diff(prim.union(s), c))
+
+
+def _rib(R):
+    w = BR.CSK20_OKEY_W / 2 - fits.KEY
+    return box(BR.CSK20_OD / 2 - (BR.CSK20_OKEY_D - 0.2), R + 0.3, -w, w, -2.0, 12.0)
+
+
+def screw_block_solid():
+    """Block with two brass insert holes and a rib like the lugs of the side plates (a square standing on its corner)."""
+    b = prim.extrude(_rr(56.0, 18.0, 3.0), 11.0)
+    b = b + _diamond(12.0, 5.0).translate((0, 0, 10.99))
+    for x in (-20.0, 20.0):
+        b = b - FF.m3_insert(depth=8.0).translate((x, 0, 11.0))
+    return prim.tidy(b)
+
+
+def screw_strap_solid():
+    """Strap with two countersunk screw places (8 thick, head 5 deep) and the square hole for the lug."""
+    b = prim.extrude(_rr(56.0, 18.0, 3.0), T)
+    for x in (-20.0, 20.0):
+        b = b - FF.m3_counterbore(T + 1.0, head_depth=5.0).translate((x, 0, T))
+    return prim.tidy(b - _diamond(12.0 + 2 * fits.SLIDE, T + 2).translate((0, 0, -1)))
+
+
+def _diamond(a, h):
+    from shapely.geometry import box as sbox
+    from shapely.affinity import rotate
+    return prim.extrude(prim.shapely_cs(rotate(sbox(-a / 2, -a / 2, a / 2, a / 2), 45)), h)
+
+
+def track_solid(P):
+    """18 mm of the real rear rail: the track the carriage slides in. Prints standing, like the rail."""
+    import launch_d54 as D
+    s = D.rail_rear_solid(P) ^ box(-118.0, -100.0, -60, 60, 0, 90)
+    return prim.tidy(s.translate((118.0, 0, 0)))
+
+
+def runner_solid(P):
+    """45 mm of the real sled with its teeth. Prints on its long edge, like the sled."""
+    import launch_d54 as D
+    s = D.sled_solid(P) ^ box(40.0, 85.0, -60, 60, 0, 90)
+    return prim.tidy(s.translate((-40.0, 0, 0)))
+
+
+R_TRACK, R_RUNNER = tf.Ry(-90), tf.mul(tf.Rz(0), tf.Rx(90))

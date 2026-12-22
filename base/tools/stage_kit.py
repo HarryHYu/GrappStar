@@ -173,7 +173,9 @@ SLICE_CFG = dict(nozzle_diameter=0.4, filament_diameter=1.75, bed_shape="0x0,256
 MATERIAL = {"PLA": dict(filament_density=1.24, temperature=215, first_layer_temperature=220, bed_temperature=60,
                         filament_max_volumetric_speed=16),
             "PPA-CF": dict(filament_density=1.20, temperature=290, first_layer_temperature=290, bed_temperature=100,
-                           filament_max_volumetric_speed=8)}
+                           filament_max_volumetric_speed=8),
+            "TPU": dict(filament_density=1.22, temperature=230, first_layer_temperature=230, bed_temperature=40,
+                        filament_max_volumetric_speed=3.2)}
 
 
 def slice_3mf(fn, material="PLA", infill="100 %", supports=False, brim=False, walls=None, keep=False):
@@ -211,7 +213,18 @@ def slice_3mf(fn, material="PLA", infill="100 %", supports=False, brim=False, wa
                     grams = max(grams, float(ln.split("=")[1].split(",")[0]))
     h = sum(float(a) * f for a, f in ((m, {"d": 24, "h": 1, "m": 1 / 60, "s": 1 / 3600}[u]) for m, u in re.findall(r"(\d+)([dhms])", t or "")))
     warn = [x.strip() for x in log.splitlines() if "=>" not in x and re.search(r"warn|floating|stability|loose|empty layer|outside|error|overhang|collaps", x, re.I)]
-    return dict(ok=True, time_h=round(h, 2), grams=round(grams, 1), supports_used="Support material" in types, warnings=warn[:6])
+    # PrusaSlicer's stability remarks come as a block "part name / remark, remark": {part: [remarks]}
+    remarks, m = {}, re.search(r"stability issues:\s*(.*?)\n\s*Consider", log, re.S)
+    if m:
+        ln = [x.strip() for x in m.group(1).splitlines() if x.strip()]
+        cur = None
+        for x in ln:
+            if re.match(r"^(Low bed|Thin frag|Floating|Loose|Collaps|Long br)", x):
+                remarks.setdefault(cur or "all", []).extend(y.strip() for y in x.split(","))
+            else:
+                cur = x
+        warn = [w for w in warn if "stability issues" not in w and not re.match(r"^(Low bed|Thin frag|Floating|Loose|Collaps|Long br)", w)]
+    return dict(ok=True, time_h=round(h, 2), grams=round(grams, 1), supports_used="Support material" in types, warnings=warn[:6], remarks=remarks)
 
 
 # ------------------------------------------------------------------------------------------------ pictures
@@ -289,7 +302,7 @@ def label_image(fn, marks, title=None, out=None, size=26):
 
 def plate_picture(plate, fn, w=900):
     """Top view of the plate as it sits on the bed (front of the printer at the bottom), names next to the parts."""
-    cols = {"PLA": "#c9ccd1", "PPA-CF": "#5a5f66"}
+    cols = {"PLA": "#c9ccd1", "PPA-CF": "#5a5f66", "TPU": "#e0b040"}
     k = w / BED
     ms = [("bed", prim.box(0, BED, 0, BED, -1.2, -0.05), "#f2efe6", dict(edges=False))]
     ms += [(nm, s, cols.get(plate.material, "#bbbbbb")) for nm, _, s in plate.placed]

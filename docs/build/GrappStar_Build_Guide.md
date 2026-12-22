@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-23 06:49 Sydney time from commit `3a933bd`.
+Built 2026-12-23 08:22 Sydney time from commit `78c2565`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -26,14 +26,14 @@ Everything at 0.2 mm layers and 100 % infill. While one prints, do something fro
 
 | | File | Material | Time | What it is for |
 |---|---|---|---|---|
-| 1 | `plate_0_PLA_fit_coupon.3mf` (dart) | PLA, tree supports, build plate only | 3 h 30 | the dart's fit test: which gaps your printer needs, and whether the motors fit |
+| 1 | `plate_0_PLA_fit_coupon.3mf` (dart) | PLA, tree supports, build plate only | 3 h 35 | the dart's fit test: which gaps your printer needs, and whether the motors fit |
 | 2 | `measuring_card.3mf` (base, stage 0) | PLA, light colour | 1 h | you lay the open wiper motor in it and take photos, that measures it |
 | 3 | `plate_E_PLA_augers.3mf` (dart) | PLA, tree supports, 5 mm brim | 1 h 20 | the two drills, for the garden test: does the tip bite? |
-| 4 | `1a_fit_test_PLA.3mf` (base, stage 1) | PLA | 3 h 50 | the base's fit test |
+| 4 | `1a_fit_test_PLA.3mf` (base, stage 1) | PLA | 4 h 15 | the base's fit test |
 | 5 | `plate_0b_TPU_fit_coupon_rings.3mf` (dart) | TPU | 20 min | the soft half of the dart's fit test |
-| 6 | `2a_shaft_and_arm.3mf`, `2b_motor_plate.3mf` (base, stage 2) | PLA | 4 h, 5 h | the motor test; these two do not depend on the photos |
+| 6 | `2a_shaft_and_arm.3mf`, `2b_motor_plate.3mf` (base, stage 2) | PLA | 4 h 10, 5 h | the motor test. **Only after the base's fit test (row 4) is good:** they use its gaps. They do not wait for the photos |
 
-Then the dart itself in PLA: `plate_T` (6 h 40), `plate_U` (2 h 30), and `plate_D` in TPU (40 min). **If "two notches" was fine in every row of the dart's
+Then the dart itself in PLA: `plate_T` (6 h 40), `plate_U` (2 h 30), and `plate_D` in TPU (40 min). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
 fit test, print them straight away.** If not, send your answers first: the files are then made again to fit your printer.
 
 ### 2. Do these, in this order
@@ -44,7 +44,8 @@ fit test, print them straight away.** If not, send your answers first: the files
 4. **Garden test**: one drill motor with its printed drill in your hand, as in `kedge/DART_PULLTEST.md` test 1a (the nut and the insert that hold the drill
    on: run sheet step 4.19, with tools 1 to 3 from the fit test plate).
 5. **Base fit test**, sheet `1_fit_test.pdf`.
-6. **Count your M3 x 8 screws.** The base needs 40, the dart 5. Inserts are fine: 16 for the base, 7 for the dart, 6 for its fit test; you have 40.
+6. **Count your M3 x 8 screws.** The base needs 40 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. Inserts: 23 for the base (16 if you pull 7 out
+   of the PLA test parts again), 7 for the dart, 6 for its fit test: that fits your 40. **Hold one insert to a ruler:** how wide, how long?
 7. If there is time, flash both small boards on the USB cable, no battery: `firmware/dart/README.md` and `firmware/base/README.md`, parts A to C.
    The dart's board got very hot on USB last time: if it gets too hot to touch within a minute with nothing connected, unplug it and use the spare.
 
@@ -80,6 +81,7 @@ I guessed these because nobody has measured them. If one is wrong, only the part
 | Number and strength of the springs | 2 or 3, 12.5 N per 10 cm | distance only: about 2, 4.4 or 6 m with 1, 2 or 3 springs | section 2, step 3 |
 | The drill tip bites in your soil at 150 g | worked out by hand | only the two drills | garden test |
 | Size of the dart's small battery board | 40.8 x 8 x 2.1 mm, from the shop's page | its pocket in the frame | hold a ruler to it |
+| Size of the brass inserts | 4 mm wide, 5 mm long | all insert holes (one number each) | hold one to a ruler |
 | Where the thread stops on the drill motors | within 2.5 mm of the box | the nut's place | run sheet step 4.19 |
 | Plus and minus on the small 5 V board | drawn the usual way | nothing to print: follow the labels on the board | read them |
 | Free place on the rover | 24 x 28 cm, flat | the base's bottom plate | tape measure |
@@ -90,7 +92,7 @@ All the base's guesses: `base/spec/ASSUMPTIONS.md`. All the dart's: the end of `
 
 | What | Where |
 |---|---|
-| Dart: print files, fit test sheet, run sheet (build it step by step) | `kedge/pack_v37` |
+| Dart: print files, fit test sheet, building steps in pictures, run sheet (the same steps with all the details) | `kedge/pack_v37` |
 | Base: print files and sheets, one folder for each stage | `base/stages` |
 | Wiring, with every wire's length and a picture of the pads | `docs/build/ELECTRONICS_BUILD.pdf` |
 | Dart in 3D: turn it, take it apart, cut it open | https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f |
@@ -191,15 +193,20 @@ Read this before any hands-on step.
 - **A drawn launcher cannot be let down again.** A one-way bearing stops the big gear turning back, so it is emptied only by
   firing it, tether tied on, area clear. Count it as loaded from the moment `cock` is sent, and as able to go off by itself while
   it is being drawn: a wrong setting or a worn part could let go early. So clear the area before `cock`, not before `fire`. If the firmware cannot fire (a fault you cannot clear), unload by hand:
-  battery out (the gears hold the springs where they are), red safety bar in, safety glasses on, and shoot it with the hand crank as
+  battery out (the gears hold the springs where they are), red safety bar in if it goes in, safety glasses on, and shoot it with the hand crank as
   the last page of the sheet of base stage 5 says. Never take a spring off a drawn launcher.
 - **Before you walk up to the base or the dart** (to measure a range, fetch the dart, or touch anything): `stop`;
   lead #2 out; telemetry shows `phase` `REST` and `H` (SW_HOME) closed in `sw`; the line is slack (no tension); the
   dart reads IDLE on the operator page, or its loop plug is out.
+  A look at the line of a drawn launcher: from 2 m away, at the side and behind the front end, or with the zoom of a phone.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
   There is no guard over the springs: nobody within 2 m beside the launcher while it is drawn, look at the loops of all springs every
   session, draw only as part of a shot. The springs are pulled a little over their rated load at full draw (40 N against 38 N): a spring that stays
-  longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled.**
+  longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled**, from
+  the left through both walls of the rail, into the window just in front of the sled's cross piece (there are two windows: never one behind it).
+  No window is free in front of it: nobody goes near. Out again before `fire`. Nobody in front, also not with the bar in: it stops the sled, not the dart.
+- **Never shoot an empty launcher with springs on.** Without a dart the rubber bumpers at the front would have to take 530 to 870 N; they are made for
+  559 N. The base refuses it, but look yourself: dart or dummy in, tied to the line.
 - **Line under tension:** the motor's gearbox holds the line, also with the power off. During any pull (hand test or tow) stand beside or behind the rover, never in line
   with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart.
   Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow.
@@ -229,8 +236,8 @@ Nothing has to be bought. Everything below is in the box already; section 14 gro
 | Pull springs (Century C-243) | 1 to 3 | 165 mm long, 16 mm thick, a loop at each end. They throw the dart. The base works with one, two or three |
 | One-way bearings CSK20PP | 2 | heavy steel rings, 47 mm outside, 20 mm hole. They turn freely one way and grip the other way |
 | Rope: Dyneema braid, 1 mm | 12 m | thin and very strong (150 lb) |
-| M3 x 8 screws | 40 | the only screw in the base |
-| Brass inserts M3 x 4 x 5 | 16 | small brass rings with a thread inside, melted into the plastic |
+| M3 x 8 screws | 40 | the only screw in the base (3 more if the old screws of the motor's cover are gone) |
+| Brass inserts M3 x 4 x 5 | 16, or 23 | small brass rings with a thread inside, melted into the plastic. 16 when you pull 7 of them out of the PLA test parts and use them again |
 | Computer board ESP32-S3 DevKitC-1 | 1 | the base's small computer, on the USB cable to the Jetson |
 | Motor driver BTS7960 | 1 | the board with the big black heat sink: drives the wiper motor both ways |
 | Resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k, a 1 uF capacitor | 1 set | on a piece of hole board, 55 x 31 mm (`firmware/base/WIRING.md`) |
@@ -278,7 +285,7 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 | frame_ebay_esp_clamp | frame | PLA | 1 | 1.6 | 1.6 | bar over the ESP32: one end in the slot, one M3 x 8 at the other |
 | frame_ebay_lid | frame | PLA | 1 | 55.3 | 55.3 | lid of the electronics box: slides in from the left in its two grooves, one M3 x 8 at its left end |
 | launch_rail_front | launch | PLA | 1 | 328.6 | 328.6 | Front rail: the same channel with the two stop ears and the gate the springs hook onto; prints standing on its front end |
-| launch_rail_rear | launch | PLA | 1 | 221.0 | 221.0 | Rear rail: a U channel with the sled's track; prints standing on its rear end, no support |
+| launch_rail_rear | launch | PLA | 1 | 217.8 | 217.8 | Rear rail: a U channel with the sled's track; prints standing on its rear end, no support |
 | launch_side_l | launch | PLA | 1 | 211.1 | 211.1 | Left side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face |
 | launch_side_r | launch | PLA | 1 | 197.0 | 197.0 | Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face |
 | launch_spacer_big | launch | PLA | 1 | 13.3 | 13.3 | Loose ring between the big gear and the left side plate |
@@ -288,7 +295,7 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 | launch_winch_key_l | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | launch_winch_key_r | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | motor_plate | motor | PLA | 1 | 224.3 | 224.3 | Motor plate with its deck foot, ribs and the main gear's d26 stub, one print on its back face, no support |
-| winch_bracket | winch | PLA | 1 | 165.4 | 165.4 | Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
+| winch_bracket | winch | PLA | 1 | 165.6 | 165.6 | Gear stand: the post for the big winch gear, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
 | winch_frame | winch | PLA | 1 | 129.6 | 129.6 | Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), stands on a table on its floor; prints standing on its bolting face, no support |
 | winch_idler | winch | PLA | 1 | 158.0 | 158.0 | Big winch gear, 76 teeth, between the main gear and the winch gear |
 | winch_idler_cap | winch | PLA | 1 | 0.9 | 0.9 | Loose ring in front of the big winch gear; a bit of filament through the post keeps both on |
@@ -298,17 +305,17 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 | launch_carriage | launch | PPA-CF | 1 | 65.0 | 65.0 | Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge |
 | launch_carriage_yoke | launch | PPA-CF | 1 | 77.0 | 77.0 | Yoke: pushes the dart, carries the springs and the dart's half pipe, its lobes hit the bumpers; on the sled with a tongue and 4 x M3 x 8 from below; prints standing on its flat rear face |
 | launch_drive_gear | launch | PPA-CF | 1 | 27.1 | 27.1 | Small drive gear, 26 teeth, with the other one-way bearing |
-| launch_gear_stub | launch | PPA-CF | 1 | 56.0 | 56.0 | Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange |
-| launch_pin_gate_l | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament |
-| launch_pin_gate_r | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the front rail's gate, kept in by 25 mm of 1.75 filament |
-| launch_pin_yoke_l | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the yoke, kept in by 25 mm of 1.75 filament |
-| launch_pin_yoke_r | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the yoke, kept in by 25 mm of 1.75 filament |
+| launch_gear_stub | launch | PPA-CF | 1 | 56.1 | 56.1 | Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange |
+| launch_pin_gate_l | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head |
+| launch_pin_gate_r | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head |
+| launch_pin_yoke_l | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head |
+| launch_pin_yoke_r | launch | PPA-CF | 1 | 2.5 | 2.5 | Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head |
 | launch_sleeve | launch | PPA-CF | 1 | 61.4 | 61.4 | Launch sleeve: its hex cup sits loose on the main shaft (36 deg of play on purpose), its key drives the bearing in the drive gear, the hex at the far end takes the hand crank; prints standing on the cup |
-| motor_cover | motor | PPA-CF | 1 | 95.0 | 95.0 | Printed gearbox cover and motor mount: on the gearbox's own ear screws, three inserts on the front for the motor plate, plain bearing d20.5 for the shaft. FOLLOWS THE MOTOR: reprint when it is measured |
+| motor_cover | motor | PPA-CF | 1 | 97.6 | 97.6 | Printed gearbox cover and motor mount: on the gearbox's own ear screws, three inserts on the front for the motor plate, plain bearing d20.5 for the shaft. FOLLOWS THE MOTOR: reprint when it is measured |
 | motor_disc | motor | PPA-CF | 1 | 20.1 | 20.1 | Drive disc on the white wheel: slot for the wheel's crank pin, 4 x M3 x 8 into the nylon, two dogs. FOLLOWS THE MOTOR: reprint when it is measured |
 | motor_pinion | motor | PPA-CF | 1 | 24.3 | 24.3 | Pinion 16T m2.5, prints gear down; held by the filament pins |
 | motor_puck | motor | PPA-CF | 1 | 13.1 | 13.1 | Floating joint: loose between disc and shaft, takes up to 1.5 mm of offset |
-| motor_shaft | motor | PPA-CF | 1 | 30.6 | 30.6 | Shaft d20 with its flange; prints on the flange |
+| motor_shaft | motor | PPA-CF | 1 | 30.8 | 30.8 | Shaft d20 with its flange; prints on the flange |
 | winch_bushing | winch | PPA-CF | 1 | 7.6 | 7.6 | Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out |
 | winch_collar | winch | PPA-CF | 1 | 28.7 | 28.7 | Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it |
 | winch_drum | winch | PPA-CF | 1 | 40.8 | 40.8 | Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support |
@@ -323,13 +330,13 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 
 | material | parts | mass g | filament m (1.75 mm) |
 |---|---|---|---|
-| PLA | 22 | 2841 | 952.5 |
-| PPA-CF | 21 | 846 | 281.3 |
+| PLA | 22 | 2838 | 951.5 |
+| PPA-CF | 21 | 849 | 282.3 |
 | TPU | 4 | 52 | 17.9 |
 
 #### Screws, inserts and the other things
 
-Only one kind of screw: M3 x 8. Brass inserts M3 x 4 x 5. 40 screws and 16 inserts in all (the base may use 27 of the 40 inserts).
+Only one kind of screw: M3 x 8. Brass inserts M3 x 4 x 5. 40 screws and 16 inserts in all (23 if the inserts of the two PLA try parts are not pulled out and used again: cover 3, yoke 4; the base may use 27 of the 40 inserts). Three more screws if the old ones of the motor's cover are gone.
 
 | stage | place | screws | inserts | the screw goes into |
 |---|---|---|---|---|
@@ -345,7 +352,7 @@ Only one kind of screw: M3 x 8. Brass inserts M3 x 4 x 5. 40 screws and 16 inser
 | 5 | gear stand | 2 | 2 | insert in the deck |
 | 5 | third contact lever, on the gear stand | 3 |  | plastic |
 | 5 | electronics box: tab on the deck 1, lid 1, bar over the ESP32 1, motor driver 2 | 5 |  | plastic |
-| 1 | screw block of the fit test (its screws are used again) |  | 1 | |
+| 1 | small bar with three holes of the fit test |  | 1 | |
 
 | other things | count | where |
 |---|---|---|
@@ -402,16 +409,16 @@ Dart plates (in `kedge/pack_v37/`). Order: 0 and 0b (fit coupons), T, U and D (P
 
 | Dart part | Material | Size on bed mm | Grams | Supports |
 |---|---|---|---|---|
-| frame | PPA-CF | 141 x 53 x 42 | 49.5 | tree supports, BUILD PLATE ONLY, under 2051 mm2; inside: 1407 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside |
+| frame | PPA-CF | 141 x 53 x 42 | 49.3 | tree supports, BUILD PLATE ONLY, under 2051 mm2; inside: 1408 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside |
 | tail_plate | PPA-CF | 40 x 42 x 4 | 4.4 | none |
 | cover_top | PETG | 8 x 26 x 94 | 6.8 | none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick |
-| hatch | PETG | 25 x 22 x 2 | 0.7 | tree supports, BUILD PLATE ONLY, under 80 mm2 |
+| hatch | PETG | 25 x 22 x 2 | 0.6 | tree supports, BUILD PLATE ONLY, under 80 mm2 |
 | cover_belly | PETG | 8 x 26 x 136 | 8.2 | none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick |
 | nose | TPU | 36 x 41 x 20 | 6.5 | none; inside: 2 mm2 of short bridges and ledges the printer spans |
 | cap_L | PPA-CF | 24 x 13 x 5 | 0.8 | none |
 | cap_R | PPA-CF | 24 x 13 x 5 | 0.8 | none |
 | leg_carrier | PPA-CF | 19 x 15 x 26 | 2.7 | none |
-| deck | PPA-CF | 101 x 22 x 1 | 3.1 | none |
+| deck | PPA-CF | 101 x 22 x 1 | 3.0 | none |
 | cell_pad_1 | TPU | 20 x 5 x 3 | 0.2 | none |
 | cell_pad_2 | TPU | 20 x 5 x 3 | 0.2 | none |
 | deck2 | PPA-CF | 99 x 22 x 1 | 2.9 | none |
@@ -424,8 +431,8 @@ Dart plates (in `kedge/pack_v37/`). Order: 0 and 0b (fit coupons), T, U and D (P
 | drill_leg_L_auger | PLA | 19 x 19 x 94 | 8.5 | tree supports, BUILD PLATE ONLY, under 55 mm2; inside: 29 mm2 of short bridges and ledges the printer spans |
 | drill_leg_R | PPA-CF | 34 x 27 x 19 | 4.5 | tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 162 mm2 of short bridges and ledges the printer spans |
 | drill_leg_R_auger | PLA | 19 x 19 x 94 | 8.5 | tree supports, BUILD PLATE ONLY, under 55 mm2; inside: 29 mm2 of short bridges and ledges the printer spans |
-| coupler_L | PPA-CF | 9 x 22 x 8 | 1.5 | none; inside: 22 mm2 of short bridges and ledges the printer spans |
-| coupler_R | PPA-CF | 9 x 22 x 8 | 1.5 | none; inside: 22 mm2 of short bridges and ledges the printer spans |
+| coupler_L | PPA-CF | 9 x 22 x 8 | 1.5 | none; inside: 21 mm2 of short bridges and ledges the printer spans |
+| coupler_R | PPA-CF | 9 x 22 x 8 | 1.5 | none; inside: 21 mm2 of short bridges and ledges the printer spans |
 
 Settings and print poses: run sheet sections 0 and 1. Everything at 100 % infill.
 
@@ -438,32 +445,32 @@ Each stage has its own folder in `base/stages` with its 3MF files and its sheet.
 | Stage | File | Material | Time | Weight | When |
 |---|---|---|---|---|---|
 | 0 measuring card | `measuring_card.3mf` | PLA, light colour | 1 h |  |  |
-| 1 fit test | `1a_fit_test_PLA.3mf` | PLA, brim 5 mm | 3 h 55 | 114 g |  |
+| 1 fit test | `1a_fit_test_PLA.3mf` | PLA, brim 5 mm | 4 h 15 | 123 g |  |
 | 1 fit test | `1b_fit_test_PPACF.3mf` | PPA-CF, brim 5 mm | 2 h 05 | 46 g | a few small pieces: the first print in PPA-CF |
-| 2 motor | `2a_shaft_and_arm.3mf` | PLA | 4 h | 146 g |  |
+| 2 motor | `2a_shaft_and_arm.3mf` | PLA | 4 h 10 | 145 g |  |
 | 2 motor | `2b_motor_plate.3mf` | PLA | 5 h 05 | 226 g |  |
-| 2 motor | `2c_check_sheet.3mf` | PLA | 15 min | 5 g | after the photos of the motor |
-| 2 motor | `2d_cover_and_disc.3mf` | PLA | 3 h 05 | 116 g | after the photos of the motor |
-| 2 motor | `2e_final_set.3mf` | PPA-CF | 6 h 50 | 178 g | when the PLA set of stage 2 fits |
+| 2 motor | `2c_check_sheet.3mf` | PLA | 10 min | 4 g | after the photos of the motor |
+| 2 motor | `2d_cover_and_disc.3mf` | PLA | 3 h 10 | 118 g | after the photos of the motor |
+| 2 motor | `2e_final_set.3mf` | PPA-CF | 6 h 55 | 180 g | when the PLA set of stage 2 fits |
 | 3 winch by hand | `3a_frame_and_crank.3mf` | PLA | 6 h | 201 g |  |
 | 3 winch by hand | `3b_winch_try.3mf` | PLA, brim 5 mm | 4 h 10 | 149 g | for the first tests of stage 3 |
 | 3 winch by hand | `3c_soft_fingers.3mf` | TPU | 30 min | 5 g |  |
 | 3 winch by hand | `3d_winch_final.3mf` | PPA-CF, brim 5 mm | 6 h 20 | 163 g | when the PLA set of stage 3 works |
 | 4 launcher | `4a_deck_big.3mf` | PLA | 10 h 05 | 558 g |  |
-| 4 launcher | `4b_rails.3mf` | PLA, brim 5 mm | 18 h 05 | 560 g |  |
-| 4 launcher | `4c_deck_small_and_tools.3mf` | PLA | 10 h 50 | 499 g |  |
+| 4 launcher | `4b_rails.3mf` | PLA, brim 5 mm | 18 h 05 | 557 g |  |
+| 4 launcher | `4c_deck_small_and_tools.3mf` | PLA | 10 h 50 | 498 g |  |
 | 4 launcher | `4d_side_left.3mf` | PLA | 4 h 45 | 213 g |  |
 | 4 launcher | `4e_side_right.3mf` | PLA | 4 h 30 | 199 g |  |
 | 4 launcher | `4f_moving_try.3mf` | PLA, brim 5 mm | 15 h 45 | 459 g | for the tests up to one spring |
 | 4 launcher | `4g_bumpers.3mf` | TPU | 3 h 50 | 49 g |  |
 | 4 launcher | `4h_moving_final.3mf` | PPA-CF, brim 5 mm | 19 h 15 | 444 g | before the second spring |
-| 5 all together | `5a_gear_stand.3mf` | PLA | 4 h 15 | 167 g |  |
+| 5 all together | `5a_gear_stand.3mf` | PLA | 4 h 15 | 168 g |  |
 | 5 all together | `5b_big_winch_gear.3mf` | PLA | 5 h 25 | 177 g |  |
 | 5 all together | `5c_main_gear_lid.3mf` | PLA | 7 h 15 | 291 g |  |
 | 5 all together | `5d_box.3mf` | PLA | 5 h 30 | 173 g |  |
 | 5 all together | `5e_main_shaft.3mf` | PPA-CF, brim 5 mm | 1 h 35 | 42 g |  |
 
-All stages together: PLA 4.3 kg in 112 h, PPA-CF 873 g in 36 h, TPU 54 g in 4 h.
+All stages together: PLA 4.3 kg in 113 h, PPA-CF 875 g in 36 h, TPU 54 g in 4 h.
 
 To save plastic: the deck, the rails and the side plates of stage 4 may be printed with 30 % infill and more walls. That saves 0.7 kg and 11 hours. The table with the settings is on page 2 of the sheet of stage 4. Everything else stays at 100 %.
 
@@ -517,7 +524,7 @@ No time to print? measuring_card_paper.pdf has the same dots for a normal paper 
 ### Get the motor ready
 
 1. Unplug the motor from everything.
-2. Take off the flat round steel cover (the small screws round its edge). Keep the cover and the screws.
+2. Take off the flat round steel cover, if it is still on. Keep it, and the small screws that held it, if you still have them.
 3. Wipe the grease off the top edge of the gearbox and off the top of the white wheel, so the edges can be seen. Leave the grease in the teeth.
 4. Lay the card on a table that has another colour than the card: a white card on a dark table, a dark card on white paper.
 5. Lay the motor in the big opening of the card, open side up, with the long round can pointing out through the open end. The motor may not cover the four big holes in the corners.
@@ -533,7 +540,7 @@ Normal camera (1x), no zoom, no flash, about 40 cm away. The whole card must be 
 1. From straight above.
 2. From the left side, leaning about half way down.
 3. From the front (the closed end of the card), about half way down.
-4. Now lay the steel cover (inside facing up) and its screws in the opening. One photo from straight above.
+4. Now lay the steel cover (inside facing up) and its screws, if there are any, in the opening. One photo from straight above.
 5. Hold the white wheel with two fingers and try to lift it straight up, turning it a little. If it comes out easily, lay it upside down in the opening and take one photo from straight above, then put it back. If it does not come out easily, leave it in.
 
 The pictures above are drawn by a computer to show the idea. Your motor will look a bit different.
@@ -546,10 +553,12 @@ The pictures above are drawn by a computer to show the idea. Your motor will loo
 
 ### Send back
 
-- The photos (as they come from the phone, not screenshots).
-- The two counts from the small test.
+- The photos (as they come from the phone, not screenshots) and the two counts from the small test.
 - Did the wheel lift out easily: yes or no.
-- Does anything stick up from the wheel besides the pin in its middle? If yes, does it wobble or is it firm?
+- Is the top of the white wheel flat, or does its middle or its edge stand up? Does a second pin stick up from it, and is that firm or loose?
+- **The screws of the steel cover:** do you still have them? How many, and how long is the thread?
+- **The two or three holes round the gearbox's edge:** hold one of your M3 x 8 screws to them. Does it screw in, drop through, or not go in? And how thick is the metal there? (Without the old screws the new cover is held by three of your M3 x 8, from above or from below. The answer decides which.)
+- If you have a caliper: lay a ruler across the open gearbox and measure from the ruler's lower edge down to the flat top of the white wheel, and to its middle if that stands up. The photos give the same depths; two ways are better than one.
 
 Then the cover and the disc that touch your motor are made to fit, and stage 2 can be printed.
 
@@ -565,7 +574,7 @@ This small print shows how exact your printer really prints, before the big part
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 1a_fit_test_PLA.3mf | PLA | A = the block with a square lug; B = the bar with round and six sided holes; C = the plug with a six sided end; D = a short piece of the sled with teeth; E = the three thin rings; F = the strap with a square hole; G = the short plug with a rib; H = a short piece of the rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 3 h 55 min, 114 g |
+| 1a_fit_test_PLA.3mf | PLA | A = the block with a square lug; B = the bar with round and six sided holes; C = the small bar with three wide holes; D = the plug with a six sided end; E = a short piece of the sled with teeth; F = the three thin rings; G = the strap with a square hole; H = the short plug with a rib; I = a short piece of the rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 123 g |
 | 1b_fit_test_PPACF.3mf | PPA-CF | A = the plug with a six sided end; B = a short piece of the sled with teeth; C = the three thin rings; D = the short plug with a rib | 0.2 mm, 100 % infill, no support, brim 5 mm | 2 h 5 min, 46 g |
 
 Print 1a now, with the PLA profile you want to use for the big parts. 1b is the same test for the black PPA-CF: print it before the first real PPA-CF part (dry the filament first: 70 C for 8 hours, or what the bag says; hardened nozzle). The parts of 1a and 1b can be mixed: the machine has PPA-CF shafts in PLA holes.
@@ -579,7 +588,7 @@ Print 1a now, with the PLA profile you want to use for the big parts. 1b is the 
 - One of the two one-way bearings (the steel ring 47 mm wide, 20 mm hole).
 - 2 screws M3 x 8 and 1 brass insert M3.
 - A short piece of 1.75 mm filament.
-- Tools: soldering iron, the key or screwdriver for the M3 screws.
+- Tools: soldering iron, the key or screwdriver for the M3 screws, a caliper or a ruler.
 - Nothing else, no glue. Do not file anything: a tight fit is a result too.
 
 ### Test
@@ -591,9 +600,10 @@ Print 1a now, with the PLA profile you want to use for the big parts. 1b is the 
 3. **Small holes.** A piece of 1.75 filament should go through by hand and not fall out by itself.
 4. **Bearing, outside.** First look: the steel ring should have a slot on its outside and one in its hole. If one of them is missing, stop and send a photo. Then push the bearing into the three rings, the rib of the ring in the slot. It should go in by hand and come out again by hand.
 5. **Bearing, inside.** Push the short plug with the rib into the bearing's hole. Then hold the ring and turn the plug: one way it turns, the other way it grips. It has to grip at once and hold as hard as you can twist it by hand.
-6. **Screws.** Melt the insert into the wider hole of the block (soldering iron 220 C, slowly, level with the surface). The narrow hole stays empty: there the screw cuts its own thread in the plastic, like at most places of the base. Put the strap on, the square lug in the square hole, and drive in 2 screws M3 x 8, slowly, only until the head touches. The heads must disappear in the strap and the strap must sit tight. Then take the screw in the plastic out and put it in again three times: it must still hold.
-7. **Count your M3 x 8 screws.** The whole base needs 40, the dart 5. Of your 40 brass inserts the base uses 16, the dart 7 to 9.
+6. **Brass insert.** First measure one: how thick outside, how long. Then stand it, cold, on the three holes of the small bar. The right hole is the widest one it does NOT drop into. Melt it into that hole (soldering iron 220 C, slowly, straight, level with the surface), let it cool and turn a screw in: the insert must not turn along or come up.
+7. **Screws in plastic.** The two holes of the block are narrow on purpose: the screw cuts its own thread, like at most places of the base. Put the strap on, the square lug in the square hole, and drive in 2 screws M3 x 8, slowly, only until the head touches. The heads must disappear in the strap and the strap must sit tight. Take one screw out and put it in again three times: it must still hold.
 8. **Rail and sled.** Push the piece with the teeth through the piece of rail, teeth down. It must fall through by its own weight.
+9. **Count your M3 x 8 screws and your inserts.** The base needs 40 screws (3 more if the old screws of the motor's cover are gone), the dart 5. Inserts: the base 23, or only 16 when you pull 7 of them out of the PLA test parts and use them again; the dart 7, and 6 for its fit test.
 
 ### Write down and send
 
@@ -604,10 +614,12 @@ Print 1a now, with the PLA profile you want to use for the big parts. 1b is the 
 | 3  small holes for filament |  |  |  |  |
 | 4  bearing in the rings |  |  |  |  |
 | 5  plug in the bearing | fits / too tight / too loose |  |  |  |
-| 6  square lug in the strap | fits / too tight / too loose |  |  |  |
-| 6  screw straight in plastic | holds / slips / will not go in |  |  |  |
+| 6  brass insert, cold | drops in / stands on it |  |  |  |
+| 6  the insert: thick, long | ... mm thick, ... mm long |  |  |  |
+| 7  square lug in the strap | fits / too tight / too loose |  |  |  |
+| 7  screw straight in plastic | holds / slips / will not go in |  |  |  |
 | 8  sled in the rail | falls / slides / sticks |  |  |  |
-| Number of M3 x 8 screws you have |  |  |  |  |
+| 9  M3 x 8 screws, inserts you have | ... screws, ... inserts |  |  |  |
 
 **Passed** when two dots is right everywhere, or when one dot also works. Then print the next stage. If another size is better, one table is changed and all parts are made again with it, so please do not print the big parts before that.
 
@@ -625,15 +637,15 @@ This stage joins your wiper motor to the printed parts through the white wheel, 
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 2a_shaft_and_arm.3mf | PLA | A = the drill guide; B = the small gear; C = the loose ring between disc and shaft; D = the shaft with the flat round foot; E = thin ring 0.4 mm; F = thin ring 0.8 mm; G = the test arm | 0.2 mm, 100 % infill, no support | 4 h, 146 g |
+| 2a_shaft_and_arm.3mf | PLA | A = the drill guide; B = the small gear; C = the loose ring between disc and shaft; D = the shaft with the flat round foot; E = thin ring 0.4 mm; F = thin ring 0.8 mm; G = the test arm | 0.2 mm, 100 % infill, no support | 4 h 10 min, 145 g |
 | 2b_motor_plate.3mf | PLA | A = the motor plate | 0.2 mm, 100 % infill, no support | 5 h 5 min, 226 g |
-| 2c_check_sheet.3mf | PLA | A = the check sheet | 0.2 mm, 100 % infill, no support | 15 min, 5 g |
-| 2d_cover_and_disc.3mf | PLA | A = the new cover; B = the drive disc | 0.2 mm, 100 % infill, no support | 3 h 5 min, 116 g |
-| 2e_final_set.3mf | PPA-CF | A = the new cover; B = the drive disc; C = the small gear; D = the loose ring between disc and shaft; E = the shaft with the flat round foot | 0.2 mm, 100 % infill, no support | 6 h 50 min, 178 g |
+| 2c_check_sheet.3mf | PLA | A = the check sheet | 0.2 mm, 100 % infill, no support | 10 min, 4 g |
+| 2d_cover_and_disc.3mf | PLA | A = the new cover; B = the drive disc | 0.2 mm, 100 % infill, no support | 3 h 10 min, 118 g |
+| 2e_final_set.3mf | PPA-CF | A = the new cover; B = the drive disc; C = the small gear; D = the loose ring between disc and shaft; E = the shaft with the flat round foot | 0.2 mm, 100 % infill, no support | 6 h 55 min, 180 g |
 
-2c, 2d and 2e are still drawn from guesses. Wait with them until the photos of stage 0 have been worked in; 2a and 2b do not depend on the photos and can be printed now.
+Print 2a and 2b when stage 1 has passed (they use its gaps); they do not depend on the photos of stage 0. **2c, 2d and 2e are still drawn from guesses: wait with them until the photos have been worked in.**
 
-Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e (the same parts in PPA-CF) and swap them in. 2e: dry the filament first (70 C for 8 hours, or what the bag says).
+Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e (the same parts in PPA-CF) and swap them in. 2e: dry the filament first (70 C for 8 hours, or what the bag says). Take the 3 brass inserts out of the PLA cover for it: a screw half way in, the hot iron on the brass, pull the screw with pliers.
 
 | ![](../../base/stages/2_motor/img/2a_shaft_and_arm.jpg "56 mm") | ![](../../base/stages/2_motor/img/2b_motor_plate.jpg "56 mm") | ![](../../base/stages/2_motor/img/2c_check_sheet.jpg "56 mm") |
 |---|---|---|
@@ -647,23 +659,24 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 
 - 3 screws M3 x 8 (4 more if the disc is screwed on as well) and 3 brass inserts M3.
 - The small screws that held the steel cover.
-- A few short pieces of PLA filament (1.75 mm), cut 37 mm long.
+- Pieces of plain PLA filament (1.75 mm), cut 40 mm long.
 - A wooden board about 40 x 20 cm (a shelf, a chopping board) and 4 wood screws 3 mm thick; or two screw clamps that hold the foot of the plate on the edge of a table.
 - A kitchen scale, some books, the 12 V battery with its fuse, vaseline or the old grease.
 - Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit.
 
 ### Put it together
 
-1. **Check sheet first.** Lay the thin sheet on the open gearbox, the word UP on top, its small notch at the long can. All screw holes must line up and the white wheel must be free inside the big hole. If not, stop and send a photo from straight above.
+1. **Check sheet first.** Lay the thin sheet on the open gearbox, the word UP on top, its small notch at the long can. All screw holes must line up. Look from straight above: the white wheel shows in the big hole with the same narrow gap all round (about 1 mm). If not, stop and send a photo from straight above.
 2. Melt the 3 inserts into the front face of the new cover (1), the face without the big round hollow. Iron at about 220 C for PLA, 280 C for PPA-CF. They sit flush with the face.
 3. Grease the teeth of the white wheel and the worm again.
 4. Put the drive disc (2) on the white wheel. The pin in the middle of the wheel goes into the middle hole, the second pin of the wheel goes into the slot beside it. The disc must lie flat on the wheel.
-5. If the second pin is loose, or if you want to be sure: push the drill guide into one of the four screw holes of the disc and drill 6 mm deep with a 2.5 mm drill (tape round the drill as a mark). Screw in an M3 x 8. Do the other three the same way. Clean out all the chips.
+5. If the second pin is loose, or if you want to be sure: push the drill guide into one of the four screw holes of the disc and drill with a 2.5 mm drill through it into the white wheel. Tape round the drill 20 mm from its tip: stop when the tape touches the guide, the hole in the wheel is then 6 mm deep. Screw in an M3 x 8. Do the other three the same way. Clean out all the chips.
 6. Lay the loose ring (3) on the disc: the two blocks of the disc go into its two slots. Then the shaft (4), its two slots over the two blocks of the ring. A little vaseline on all the faces that slide.
-7. Slide the new cover over the shaft down onto the gearbox and put the old cover screws back. Turn the shaft by hand while you tighten them: it must stay as easy as before.
-8. Pull the shaft up and push it down. It should move between 0.3 and 1.2 mm. More: take the cover off and put a thin ring on the shaft (0.4 or 0.8 mm). None at all: write that down, the cover then has to be a little thicker.
-9. Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down with the long can pointing away to the side. 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)
-10. Screw the foot of the plate onto the board with the 4 wood screws, about in the middle of the board.
+7. Slide the new cover over the shaft down onto the gearbox. It must lie on the gearbox's edge all round without being pressed. If it stands off, something under it is too high: stop and send a photo. Then put the old cover screws back, a little at a time, all round.
+8. You cannot turn the shaft by hand now: the motor's gearbox holds it, and that is right. But it must still wobble a little, and move up and down when you pull and push it: between 0.3 and 1 mm. More: take the cover off and put a thin ring on the shaft (0.4 or 0.8 mm). Nothing moves: do not switch on, loosen the screws and write it down, the cover then has to be thicker.
+9. Hands away, battery on for ONE second: the shaft turns evenly. It stops or grinds: battery off, cover off, look.
+10. Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down with the long can pointing away to the side. 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)
+11. Screw the foot of the plate onto the board with the 4 wood screws, about in the middle of the board.
 
 ![Cut through the middle: the wheel (white) turns the disc (blue), the ring (yellow) and the shaft (dark).](../../base/stages/2_motor/img/section.jpg "96 mm")
 
@@ -679,12 +692,11 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 
 ![The arm is level when it touches the scale.](../../base/stages/2_motor/img/test.jpg "96 mm")
 
-1. Test 1 showed which way the shaft turns with which wires. Choose the wires so that the arm will turn DOWN onto the scale on the side shown in the picture (the other way it bumps into the thick pin of the plate).
-2. Slide the test arm onto the shaft and push THREE pieces of filament through the holes of its round part and the shaft.
-3. Touch the battery for a blink, again and again, until the arm points to the scale's side and is about level.
-4. Build up books and the kitchen scale on the board until the scale is just under the end of the arm. A few centimetres above or below level make no difference.
-5. Set the scale to zero. Hands away. Connect the battery for ONE to TWO seconds, read the scale, disconnect. The motor stops against the scale; more than two seconds makes it hot.
-6. Do this three times with a minute between. Write down the highest number each time.
+1. Test 1 showed which way the shaft turns with which wires. Choose the wires so that the arm will turn DOWN onto the scale on the side shown in the picture (on the other side is the thick pin of the plate).
+2. Battery off. Hold the arm so that it points to the scale's side, a little above level, and slide it onto the shaft. Its round part has holes all round at three heights: turn it a little to and fro until you can look straight through at each height (that happens every 30 degrees). Push THREE pieces of filament through, one at each height.
+3. Build up books and the kitchen scale on the board until the scale is just under the end of the arm. A few centimetres above or below level make no difference.
+4. Set the scale to zero. Hands away. Connect the battery for ONE to TWO seconds, read the scale, disconnect. The motor stops against the scale; more than two seconds makes it hot.
+5. Do this three times with a minute between. Write down the highest number each time.
 
 | The scale shows | What it means |
 |---|---|
@@ -692,7 +704,7 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 | 1.8 to 2.6 kg | Good for two springs. For three, the small gear has to be changed first (send the number). |
 | less than 1.8 kg | Send the number. The small gear gets fewer teeth: slower, but stronger. |
 
-The filament is the fuse of the whole machine: if something jams, it snaps before a gear or the motor breaks. Push the old pieces out with a new one. In normal use there are two pieces, not three.
+The filament is the fuse of the whole machine: if something jams, it snaps before a gear or the motor breaks. Push the old pieces out with a new one. In normal use there are two pieces, not three, and always plain PLA.
 
 ### Test 3: does it hold
 
@@ -750,7 +762,7 @@ Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final pa
 
 ### Test 1: in and out
 
-Look at the crank from its side. Turn it counter-clockwise: after at most 0.15 of a turn (about a seventh) the collar has walked into the drum and the drum turns along. Turn it clockwise: after the same bit of turning the collar has walked out and the drum stands still. Do it 30 times, slowly and fast. It must work every time.
+Look at the crank from its side. Turn it counter-clockwise: after a seventh of a turn, at most 0.3 of a turn when two teeth meet tip on tip, the collar has walked into the drum and the drum turns along. Turn it clockwise: after about a seventh of a turn the collar has walked out and the drum stands still. Do it 30 times, slowly and fast. It must work every time.
 
 ### Test 2: the free drum
 
@@ -771,7 +783,7 @@ Wind 5 m of line on with the crank, holding the line lightly tight with the glov
 
 ![The line leaves the TOP of the drum and runs over the board.](../../base/stages/3_winch_by_hand/img/bench.jpg "90 mm")
 
-Lay the board flat on the table and screw the frame with its front wall to the end of the board: 2 wood screws through the two holes in the front wall. The side with the crank must be level with the side of the board and of the table, so that the crank can swing past them. Weigh the board down with books. Lead the line over the far end of the board (stick a piece of tape on the edge) and tie it to the full 2 litre bottle on the floor. Lift it half a metre with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend. **Keep your feet away from under the bottle and never let the crank go while the bottle hangs: it spins back.** (Later the motor holds it.)
+Lay the board flat on the table and screw the frame with its front wall to the end of the board: 2 wood screws through the two holes in the front wall. The side with the crank must be level with the side of the board and of the table, so that the crank can swing past them. Weigh the board down with books. Lead the line over the far end of the board (stick a piece of tape on the edge) and tie it to the full 2 litre bottle on the floor. Lift it 20 cm with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend. **Keep your feet away from under the bottle and never let the crank go while the bottle hangs: it spins back.** (Later the motor holds it.)
 
 ### Send back
 
@@ -795,7 +807,7 @@ Files: `base/stages/4_launcher`. The same text to print: `4_launcher.pdf` in tha
 
 The launcher throws the dart. Two or three long springs pull a sled forward along a rail; a yoke on the sled pushes the dart. To draw the springs, a gear pulls the sled back tooth by tooth. The gear has a gap without teeth: when the gap comes round, the sled is free and shoots forward by itself. In this stage you turn that gear by hand with the crank. No motor, no electronics. **Left, right, front and rear** are always meant as you see them when you stand behind the launcher and look the way the dart flies; the crank is on the left.
 
-> **Springs hurt.** Three springs hold about as much energy as a hammer blow. Safety glasses on, always, for everybody in the room, from the moment the first spring is on. Nobody and nothing in front of the launcher, ever. Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Red safety bar in before any hand comes near. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. An adult is with you for every shot.
+> **Springs hurt.** Three springs hold about as much energy as a hammer blow. Safety glasses on, always, for everybody in the room, from the moment the first spring is on. Nobody and nothing in front of the launcher, ever, **also not when the red bar is in**: it goes in only for the last part of the draw, and it stops the sled, not the dart. Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. An adult is with you for every shot.
 
 ![Finished, with one spring on, the crank on its extension and the winch from stage 3 on the rear end.](../../base/stages/4_launcher/img/ready.jpg "96 mm")
 
@@ -814,23 +826,23 @@ The launcher throws the dart. Two or three long springs pull a sled forward alon
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
 | 4a_deck_big.3mf | PLA | A = the big deck tile | 0.2 mm, 100 % infill, no support | 10 h 5 min, 558 g |
-| 4b_rails.3mf | PLA | A = the front rail (with the two ears); B = the rear rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 18 h 5 min, 560 g |
-| 4c_deck_small_and_tools.3mf | PLA | A = the extension for the hand crank; B = the dummy dart; C = the small deck tile; D = the plain loose ring; E = the loose ring with a nose; F = the safety bar (print it in red if you can); G = the square blocks (x2) | 0.2 mm, 100 % infill, no support | 10 h 50 min, 499 g |
+| 4b_rails.3mf | PLA | A = the front rail (with the two ears); B = the rear rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 18 h 5 min, 557 g |
+| 4c_deck_small_and_tools.3mf | PLA | A = the extension for the hand crank; B = the dummy dart; C = the small deck tile; D = the plain loose ring; E = the loose ring with a nose; F = the safety bar (print it in red if you can); G = the square blocks (x2) | 0.2 mm, 100 % infill, no support | 10 h 50 min, 498 g |
 | 4d_side_left.3mf | PLA | A = the left side plate | 0.2 mm, 100 % infill, no support | 4 h 45 min, 213 g |
 | 4e_side_right.3mf | PLA | A = the right side plate | 0.2 mm, 100 % infill, no support | 4 h 30 min, 199 g |
 | 4f_moving_try.3mf | PLA | A = the big gear; B = the sled (long, with teeth); C = the yoke (the wide fork); D = the drive gear; E = the gear axle (with the square); F = the launch sleeve (with the six sided cup); G = the spring pins (x4) | 0.2 mm, 100 % infill, no support, brim 5 mm | 15 h 45 min, 459 g |
 | 4g_bumpers.3mf | TPU | A = the soft bumpers (x2) | 0.2 mm, 100 % infill, no support | 3 h 50 min, 49 g |
 | 4h_moving_final.3mf | PPA-CF | the same parts as on 4f, with the same letters | 0.2 mm, 100 % infill, no support, brim 5 mm | 19 h 15 min, 444 g |
 
-Order: 4a to 4g first. With the PLA parts of 4f do everything up to and including the shots with ONE spring. Then print 4h (the same parts in PPA-CF, dry the filament first), swap them in (take the launcher apart in the reverse order of the steps) and go on with two springs. Do not use the PLA parts with two or three springs.
+Order: 4a to 4g first. With the PLA parts of 4f do everything up to and including the shots with ONE spring. Then print 4h (the same parts in PPA-CF, dry the filament first), swap them in (take the launcher apart in the reverse order of the steps) and go on with two springs. Do not use the PLA parts with two or three springs. The new yoke needs 4 brass inserts: pull them out of the PLA yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers) or take new ones.
 
 ### Save plastic, if you like
 
 | Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place, 30 % |
 |---|---|---|---|
 | 4a_deck_big | 558 g, 10 h 5 min | 6 walls: 297 g, 6 h 50 min | holds 2.0 times the load |
-| 4b_rails | 560 g, 18 h 5 min | 4 walls: 372 g, 13 h 25 min | holds 2.6 times the load |
-| 4c_deck_small_and_tools (only the small deck tile is lighter) | 499 g, 10 h 50 min | 6 walls: 441 g, 10 h 5 min | holds 2.1 times the load |
+| 4b_rails | 557 g, 18 h 5 min | 4 walls: 372 g, 13 h 35 min | holds 2.6 times the load |
+| 4c_deck_small_and_tools (only the small deck tile is lighter) | 498 g, 10 h 50 min | 6 walls: 440 g, 10 h 5 min | holds 2.1 times the load |
 | 4d_side_left | 213 g, 4 h 45 min | 4 walls: 124 g, 3 h 25 min | holds 2.8 times the load |
 | 4e_side_right | 199 g, 4 h 30 min | 4 walls: 117 g, 3 h 15 min | holds 2.8 times the load |
 
@@ -848,16 +860,18 @@ Either works; the lower one saves 0.7 kg and 11 hours. (At 100 % the weakest pla
 
 ![The launcher without the deck. The numbers are used in the steps.](../../base/stages/4_launcher/img/explode.jpg "170 mm")
 
+**Bits of filament** keep several parts on. Always the same way: cut 40 mm of 1.75 filament, push it through the hole, cut it off 5 mm outside on both sides and touch each end with the hot soldering iron until it is a thick round head. Now it cannot fall out. To take it out, cut one head off.
+
 1. **Inserts.** 2 into the deck (the two 4 mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the underside of the yoke (12). Iron at about 220 C for PLA, 280 C for PPA-CF; slowly, straight, level with the surface.
 2. **Bearings into the gears.** Push one bearing into the big gear (4) and the other into the drive gear (6), the rib in the gear's seat into the slot on the bearing's outside. Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.
 3. **Rails.** Lay the right side plate (1) down, inner face up. Lay the rear rail (2) on it, then the front rail (3): the square lugs drop into the square holes. Hold them, turn it all over, 3 screws from outside. Turn each screw slowly and stop when the head touches: it cuts its thread in the plastic.
 4. **Big gear.** Hold it in the slot under the rail, bearing towards the right side plate. Push the gear axle (5) in from outside: its square goes into the plate, its rib into the slot in the bearing. Seen from the left, the gear must now turn clockwise only.
 5. **Drive gear.** Hold it in the slot next to it, bearing towards the right side plate, and push the launch sleeve (7) in from outside, its rib in the slot of the bearing, until the cup is close to the plate. Turn the big gear until its long gap without teeth looks up into the rail.
-6. **Left side.** Plain ring (8) onto the axle, ring with the nose (9) onto the sleeve, nose first. Left side plate (10) over both ends, 3 screws. Push a 25 mm piece of filament through the small hole in the axle's end. The sleeve must turn freely one way and take the gears along the other way. If it is stiff, loosen all 6 screws and tighten them evenly.
+6. **Left side.** Plain ring (8) onto the axle, ring with the nose (9) onto the sleeve, nose first. Left side plate (10) over both ends, 3 screws. A bit of filament with two heads through the small hole in the axle's end. The sleeve must turn freely one way and take the gears along the other way. If it is stiff, loosen all 6 screws and tighten them evenly.
 7. **Sled.** Yoke (12) onto the sled (11), its tongue into the slot, 4 screws from below. A thin film of vaseline on the sled's two running strips. Slide it into the rail from the REAR end, round nose first, teeth down, all the way to the front. Then press the two soft bumpers (13) onto the pegs of the two ears of the front rail.
 8. **Winch.** The two square blocks (14) into the pockets in the rail's rear end, the winch over them, 2 screws from behind. From now on the sled cannot slide out at the back.
 9. **Deck.** Slide the two deck tiles together from above. Screw them to the board, the four holes round the two bridges first. Lift the launcher's nose a finger's width, slide both feet back under the two bridges until they stop, lower the nose: the feet drop behind the two low steps. 1 screw at the front of each foot.
-10. **Crank.** Extension (15) onto the six sided end on the left, crank (16) onto the extension, a 45 mm piece of filament through the small hole in both.
+10. **Crank.** Extension (15) onto the six sided end on the left, crank (16) onto the extension, a 50 mm piece of filament through the small hole in both, a head on one end only: the crank comes off again.
 
 ![One foot: its rear tab is under the bridge, its front edge behind the low step, one screw.](../../base/stages/4_launcher/img/feet.jpg "80 mm")
 
@@ -869,33 +883,39 @@ Either works; the lower one saves 0.7 kg and 11 hours. (At 100 % the weakest pla
 2. Hold the yoke at the front against the bumpers with one finger from behind. Look at the launcher from its left side and turn the crank COUNTER-CLOCKWISE. After a moment the teeth take the sled: let it go. The gear pulls it back.
 3. Stop half way and let go of the crank: nothing moves. Turn the crank back: it turns free and the sled stays. (This is the backstop. It must never slip.)
 4. Turn on. After a little more than one full turn from the start the sled comes free. Without springs it just stays at the rear. Push it to the front by hand.
-5. Do this ten times. Then once more with the safety bar: stop when the yoke has passed the two windows at the rear of the rail and push the red bar (18) from the left through both windows of the rail. It goes in only in front of the drawn yoke. Pull at the yoke: it cannot come forward any more.
+5. Do this ten times. Then once more, slowly, with the red bar (18). At the rear end two lines are cut into the left edge of the rail, with the word BAR between them. When the front edge of the yoke stands between the lines, stop and push the bar from the left through the REAR window of the rail and out on the other side, right in front of the yoke. Pull at the yoke: it cannot come forward any more.
+6. Try the bar in the FRONT window too. It is for a draw that ends early, as the motor does it later with one spring. Rule: **the window just in front of the yoke, never one behind it.**
 
-![The red bar goes through both walls of the rail, in front of the drawn yoke.](../../base/stages/4_launcher/img/bar.jpg "60 mm")
+![Seen from the left and from above. The second line is still under the yoke: when the yoke's front edge reaches it, the sled flies.](../../base/stages/4_launcher/img/mark.jpg "62 mm")
+
+![There the red bar goes through both walls of the rail, in front of the yoke. The front window is the free one.](../../base/stages/4_launcher/img/bar.jpg "66 mm")
+
+**What the bar cannot do.** It goes in only for the last part of the draw: into the front window from 169 mm on, into the rear one from 209 mm on, and at 241 mm the sled flies. One push of the crank moves the yoke 50 mm. Before that nothing but the gears holds the springs: hands on the crank only. The bar stops the sled, not the dart. And it is made to hold the sled, not to catch a shot: if the sled ever hit it, look for cracks.
 
 ### The first spring
 
-1. Safety glasses on. Sled at the FRONT. Always put springs on and take them off with the sled at the front.
-2. Loop of the spring into the slot at the very front of the rail, on the left. Push a pin (17) through from outside until its flat plate touches. A 25 mm piece of filament through the hole at the pin's end, on the inside.
-3. Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and filament the same way.
-4. The second spring goes on the right side in the same way, the third one outside the first one, on the same two pins.
+1. Safety glasses on. Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does.
+2. The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside until its flat plate touches.
+3. Now lock the pin: the small hole for the filament goes from top to bottom right behind the pin's flat plate. A bit of filament through it, two heads (as above).
+4. Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and filament the same way.
+5. The second spring goes on the left side in the same way. A third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both.
 
-![One spring on the left side: a pin at each end, a bit of filament through each pin.](../../base/stages/4_launcher/img/spring.jpg "68 mm")
+![One spring on the right side: a pin at each end, a bit of filament with two heads right behind each flat plate.](../../base/stages/4_launcher/img/spring.jpg "68 mm")
 
 ### A shot
 
 Where: outside on grass, or a hall. Free space in front: 15 m, 4 m wide, nobody in it. Launcher on its board on the ground, the heavy crate on the rear of the board. Put the box with the blanket where the dummy should land (table below), then look at the real distance and move it.
 
-1. Glasses on. Look round: nobody in front.
+1. Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every bit of filament with both heads.
 2. Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.
 3. Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: there it would tip the launcher. With every push the dummy goes back by about 5 cm, together with the yoke.
-4. Count the pushes from the moment the dummy moves. In the fifth push it flies, so go slowly after the fourth: about a third of a push later the yoke has passed the two windows at the rear. Want to stop here? Red bar in. There is only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot.
+4. Count the pushes from the moment the dummy moves. The fourth push ends close to the first line, and in the fifth it flies, so go slowly now. Want to stop here? Front edge of the yoke just past the first line, red bar into the rear window. There is only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot.
 5. Red bar out. Call "Shot". Push on: it flies before this push is over. Your hand is low and far from the springs.
 6. Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground.
 
 | Springs | Moving parts | Should fly | Good if between | Shots |
 |---|---|---|---|---|
-| 1 (left) | PLA (4f) | 2.2 m | 1.5 and 2.7 m | 5 |
+| 1 (right) | PLA (4f) | 2.2 m | 1.5 and 2.7 m | 5 |
 | 2 | PPA-CF (4h) | 4.9 m | 3.6 and 5.7 m | 5 |
 | 3, if you have a third one | PPA-CF (4h) | 6.7 m | 5.0 and 7.8 m | 5 |
 
@@ -925,7 +945,7 @@ Files: `base/stages/5_all_together`. The same text to print: `5_all_together.pdf
 
 Everything comes together. The motor now does what your hand did in stages 3 and 4: turning one way it draws the launcher and lets it go, turning the other way it winds the line. It never does both, because of the one-way bearings and the collar on the coarse screw. First the parts, then every test again from the harmless one to the full one. **Left, right, front and rear** are meant as you see them when you stand behind the launcher and look the way the dart flies.
 
-> **Rules.** Battery unplugged whenever a hand, a wire or a tool is in the machine. The 20 A fuse plug in the motor's battery wire is the emergency switch: know where it is. Safety glasses from the first spring on. Nobody in front, nobody within 2 m beside it. From the moment the draw begins the launcher counts as loaded, and only a shot empties it. Red safety bar in before a hand comes near a drawn sled. With springs on, no shot without the dart or the dummy **tied to the line**; nobody holds the line or stands on it. An adult is with you for every shot.
+> **Rules.** Battery unplugged whenever a hand, a wire or a tool is in the machine. The 20 A fuse plug in the motor's battery wire is the emergency switch: know where it is. Safety glasses from the first spring on. Nobody in front, nobody within 2 m beside it. From the moment the draw begins the launcher counts as loaded, and only a shot empties it. Red safety bar in before a hand comes near a drawn sled, into the window just in front of the yoke; if it does not go in, nobody goes near. With springs on, no shot without the dart or the dummy **tied to the line**; nobody holds the line or stands on it. An adult is with you for every shot.
 
 ![Everything in its place, seen from the right.](../../base/stages/5_all_together/img/right.jpg "128 mm")
 
@@ -946,7 +966,7 @@ Everything comes together. The motor now does what your hand did in stages 3 and
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 5a_gear_stand.3mf | PLA | A = the gear stand | 0.2 mm, 100 % infill, no support | 4 h 15 min, 167 g |
+| 5a_gear_stand.3mf | PLA | A = the gear stand | 0.2 mm, 100 % infill, no support | 4 h 15 min, 168 g |
 | 5b_big_winch_gear.3mf | PLA | A = the small bar for the computer board; B = the contact levers (print them in green if you can) (x3); C = the big winch gear; D = the thin loose ring | 0.2 mm, 100 % infill, no support | 5 h 25 min, 177 g |
 | 5c_main_gear_lid.3mf | PLA | A = the main gear (two rings of teeth); B = the lid of the electronics box | 0.2 mm, 100 % infill, no support | 7 h 15 min, 291 g |
 | 5d_box.3mf | PLA | A = the electronics box | 0.2 mm, 100 % infill, no support | 5 h 30 min, 173 g |
@@ -964,8 +984,8 @@ All of this stays at 100 % infill: the gear stand, the gears and the shaft carry
 
 1. 4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four 4 mm holes on the right half; the others are 3.4).
 2. Gear stand (1) into its place between the low ridges on the deck, 2 screws.
-3. Winch gear from stage 3 onto the six sided end of the winch's shaft, a piece of filament through the small hole in both, ends cut off.
-4. A little vaseline on the round post. Big winch gear (2) onto the post, then the thin ring (3), then a 35 mm piece of filament through the end of the post. The gear turns freely and its teeth stand between the teeth of the small one.
+3. Winch gear from stage 3 onto the six sided end of the winch's shaft, a bit of filament with two heads through the small hole in both (as in stage 4: 40 mm long, cut off 5 mm outside, both ends melted to a thick head).
+4. A little vaseline on the round post. Big winch gear (2) onto the post, then the thin ring (3), then a bit of filament with two heads through the end of the post. The gear turns freely and its teeth stand between the teeth of the small one.
 
 ### The contact levers
 
@@ -992,13 +1012,13 @@ All of this stays at 100 % infill: the gear stand, the gears and the shaft carry
 
 1. Crank with the extension on. Counter-clockwise, seen from the left: the sled goes back as in stage 4, but now all gears turn along, and the drum stands still and free. Nothing may scrape. The third lever clicks 6 times in one turn of the main gear.
 2. Turn on until the sled comes free, push it to the front.
-3. Clockwise: after about a tenth of a turn the drum begins to turn, and the big gear under the rail stands still.
+3. Clockwise: after a fifth to a quarter of a turn (first the play of the crank, then the collar) the drum begins to turn, and the big gear under the rail stands still.
 4. Wind the line onto the drum this way, 8 m, held lightly tight with a glove, the turns side by side. Stick its end to the drum with a bit of tape. (Test 2 needs 2 m of it for a moment; then tape it back.)
-5. Turn counter-clockwise by about a tenth of a turn: the drum is free again.
+5. Turn counter-clockwise by about a fifth of a turn: the drum is free again.
 
 ### The two bits of filament
 
-Turn the small gear on the motor's shaft until you can look through the two pairs of holes. Push a 30 mm piece of 1.75 filament straight through each pair, ends cut off 2 mm outside. They are the fuse of the whole machine: if anything jams, they break first. **Always the same plain PLA filament, never a screw or a nail.** Now the crank only moves by about a tenth of a turn: the motor holds everything. Crank and extension off: they stay off when the motor runs.
+The small gear and the motor's shaft have three pairs of small holes. Turn the gear until you can look through all of them. Use the two pairs nearest the teeth: a 40 mm piece of 1.75 filament straight through each, one end melted to a head, the other end left as it is. Do NOT cut them shorter: about 4 mm must stand out, so that you can get them out if the motor ever dies while the launcher is drawn. They are the fuse of the whole machine: if anything jams, they break first. **Always plain PLA filament, never a screw or a nail.** With three springs a draw takes up to 80 percent of what they hold, so then put two new ones in every 10 shots. Now the crank only moves by about a tenth of a turn: the motor holds everything. Crank and extension off: they stay off when the motor runs.
 
 ### Electronics
 
@@ -1026,16 +1046,18 @@ The commands and what the screen must show are in firmware/base/BENCH_TEST.md. D
 
 **Before test 4:** same place, same free space (15 m) and same box with the blanket as in stage 4. Take the tape off the line, lead its end forward through the hole in the yoke and tie it to the dummy: through the hole in the flat end, a thick knot in the window; pull hard at it once. Before every shot the line must lie straight from the drum to the dummy, no loops. (The line keeps the dart straight in the air, so the real dart never flies without it.)
 
-Stop and send a photo when: the two bits of filament break (they should not: the draw needs only half to two thirds of what they hold), the current goes over 7 A, the motor gets too hot to touch, a gear jumps a tooth, or anything turns white or cracks. When the dummy flies well every time, use the real dart, first with one spring.
+**A look before every shot:** the spring pins, flat plate tight and both heads on every bit of filament. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). **And before you wind in:** no loop of line hangs over the rim of the drum. If one does, fuse plug out, lay it back by hand.
+
+Stop and send a photo when: the two bits of filament break (they should not, but see the 10 shots above), the current goes over 7 A, the motor gets too hot to touch, a gear jumps a tooth, or anything turns white or cracks. When the dummy flies well every time, use the real dart, first with one spring.
 
 ### It is drawn and the motor does not run any more
 
 It happens: empty battery, broken wire, a fault. The sled stays where it is, the one-way bearing holds it.
 
 1. Glasses on, red safety bar in, battery unplugged.
-2. The bar goes in only when the yoke has passed the windows. If it stopped before that, keep your hands off the rail and the springs and do the steps without the bar.
+2. The bar goes into the window just in front of the yoke, from the left. If the sled stopped so early that no window is free in front of the yoke, keep your hands off the rail and the springs and do the steps without the bar.
 3. Try to find the fault. If the motor runs again: bar out, everybody away, shoot as usual.
-4. If not: pull the two bits of filament out of the small gear with pliers. It may click once.
+4. If not: take the two bits of filament out of the small gear: push the plain end in with the pliers, the head comes out on the other side, grip it there and pull. No room on that side: cut the head off and pull the plain end. It may click once.
 5. Extension and crank onto the six sided end on the left. Something must lie in the half pipe: dart or dummy.
 6. Everybody behind the launcher. Bar out. Handle to the front, push it down to its lowest point, bring it up at the front, push again, as in stage 4: it shoots.
 
@@ -1271,30 +1293,30 @@ changing a sign in the firmware.
 | 10 | INA219 VIN- | DRV#1 VM (marked VIN) | red | 26 AWG | 55 | motor rail 6.0 to 8.4 V | ina > win_dL > drv1 |
 | 11 | DRV#1 VM (marked VIN) | DRV#2 VM (marked VIN) | red | 26 AWG | 50 | deck 2 neighbours | drv1 > drv2 |
 | 12 | BMS P- | MP1584 IN- | black | 22 AWG | 75 | main ground | bms_f > win_fL > over_bh_L > mp |
-| 13 | MP1584 OUT- | DRV#1 GND | black | 26 AWG | 65 | the MP1584's two minus pads are joined on the board (check: meter beeps IN- to OUT-) | mp > drv1 |
+| 13 | MP1584 OUT- | DRV#1 GND | black | 26 AWG | 70 | the MP1584's two minus pads are joined on the board (check: meter beeps IN- to OUT-) | mp > drv1 |
 | 14 | DRV#1 GND | DRV#2 GND | black | 26 AWG | 55 |  | drv1 > drv2 |
 | 15 | MP1584 OUT+ (5.04 V) | Schottky anode (diode stripe toward the XIAO) | orange | 24 AWG | 120 | set and check 5.04 V BEFORE connecting; 1N5817 or SS14 in heat shrink, at the XIAO end | mp > xiao_5v |
 | 16 | Schottky cathode (stripe) | XIAO 5V | orange | 24 AWG | 30 | keep it short: the diode sits on the XIAO's 5V pad | xiao_5v > xiao_5v |
-| 17 | MP1584 OUT- | XIAO GND | black | 24 AWG | 120 |  | mp > xiao_5v |
-| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 90 | down through deck 2's left window | mp > win_dL > vtx |
-| 19 | MP1584 OUT- | VTX GND | black | 26 AWG | 75 |  | mp > win_dL > vtx |
+| 17 | MP1584 OUT- | XIAO GND | black | 24 AWG | 125 |  | mp > xiao_5v |
+| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 95 | down through deck 2's left window | mp > win_dL > vtx |
+| 19 | MP1584 OUT- | VTX GND | black | 26 AWG | 85 |  | mp > win_dL > vtx |
 | 20 | VTX 5V in (same pad) | Camera + (red) | orange | 28 AWG | 115 | optional for the MVP: fit the camera, do not wire it yet; forward through the front bulkhead's right window, beside the carrier, through the camera hole | vtx > win_fR > side_fb_R > cam |
 | 21 | VTX GND (same pad) | Camera - (black) | black | 28 AWG | 125 |  | vtx > win_fR > side_fb_R > cam |
 | 22 | Camera video (yellow) | VTX video in | yellow | 28 AWG | 135 |  | vtx > win_fR > side_fb_R > cam |
 | 23 | XIAO 3V3 | DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN) | red/white | 28 AWG | 115 | wakes the driver; meter check first (WIRING.md step B6) | xiao > drv1 |
-| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 50 |  | drv1 > drv2 |
+| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 55 |  | drv1 > drv2 |
 | 25 | XIAO 3V3 | INA219 VCC | red/white | 28 AWG | 70 |  | xiao > d2r_R > ina |
 | 26 | INA219 VCC | BNO085 VIN | red/white | 28 AWG | 55 | deck 1 neighbours | ina > bno |
 | 27 | XIAO GND | INA219 GND | black | 28 AWG | 75 |  | xiao > d2r_R > ina |
 | 28 | INA219 GND | BNO085 GND | black | 28 AWG | 55 |  | ina > bno |
-| 29 | XIAO D4 | INA219 SDA | blue | 28 AWG | 80 | I2C SDA | xiao > d2r_L > ina |
+| 29 | XIAO D4 | INA219 SDA | blue | 28 AWG | 65 | I2C SDA | xiao > d2r_L > ina |
 | 30 | INA219 SDA | BNO085 SDA | blue | 28 AWG | 55 |  | ina > bno |
 | 31 | XIAO D5 | INA219 SCL | green | 28 AWG | 80 | I2C SCL | xiao > d2r_L > ina |
 | 32 | INA219 SCL | BNO085 SCL | green | 28 AWG | 55 |  | ina > bno |
 | 33 | XIAO D0 | DRV#1 AIN1 | purple | 28 AWG | 100 | deploy (along deck 2's left edge) | xiao > drv1 |
-| 34 | XIAO D1 | DRV#1 AIN2 | grey | 28 AWG | 90 | deploy (along deck 2's left edge) | xiao > drv1 |
-| 35 | XIAO D2 | DRV#1 BIN1 | purple | 28 AWG | 100 | righting leg (along deck 2's left edge) | xiao > drv1 |
-| 36 | XIAO D3 | DRV#1 BIN2 | grey | 28 AWG | 90 | righting leg (along deck 2's left edge) | xiao > drv1 |
+| 34 | XIAO D1 | DRV#1 AIN2 | grey | 28 AWG | 100 | deploy (along deck 2's left edge) | xiao > drv1 |
+| 35 | XIAO D2 | DRV#1 BIN1 | purple | 28 AWG | 105 | righting leg (along deck 2's left edge) | xiao > drv1 |
+| 36 | XIAO D3 | DRV#1 BIN2 | grey | 28 AWG | 115 | righting leg (along deck 2's left edge) | xiao > drv1 |
 | 37 | XIAO D8 | DRV#2 AIN1 (only AIN1: NO bridge to BIN1) | purple | 28 AWG | 65 | drills | xiao > drv2 |
 | 38 | XIAO D9 | DRV#2 AIN2 (only AIN2: NO bridge to BIN2) | grey | 28 AWG | 65 | drills | xiao > drv2 |
 | 39 | DRV#1 AOUT1 | Deploy N20 + (red) | red | 28 AWG | 110 | v37: over the front bulkhead, down the right channel, across and down the lead passage behind the holder, forward under the cradle's front wall to the end-cap tabs (never across the belly hooks) | drv1 > edge_fR > over_bh_R > chan_R > pass_x > pass_dn > deploy_tabs |
@@ -1303,8 +1325,8 @@ changing a sign in the firmware.
 | 42 | DRV#1 BOUT2 | Leg N20 - (black) | black | 28 AWG | 190 |  | drv1 > edge_fR > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs |
 | 43 | DRV#2 AOUT1 | Drill motor RIGHT + (red) | red | 26 AWG | 155 | deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire) | drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R |
 | 44 | DRV#2 AOUT2 | Drill motor RIGHT - (black) | black | 26 AWG | 160 |  | drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R |
-| 45 | DRV#2 AOUT1 (same pad as the RIGHT red) | Drill motor LEFT - (black)  SWAPPED | black | 26 AWG | 165 | reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35) | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
-| 46 | DRV#2 AOUT2 (same pad as the RIGHT black) | Drill motor LEFT + (red)  SWAPPED | red | 26 AWG | 180 |  | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
+| 45 | DRV#2 AOUT1 (same pad as the RIGHT red) | Drill motor LEFT - (black)  SWAPPED | black | 26 AWG | 170 | reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35) | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
+| 46 | DRV#2 AOUT2 (same pad as the RIGHT black) | Drill motor LEFT + (red)  SWAPPED | red | 26 AWG | 175 |  | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
 | 47 | Capacitor + (long leg, 470 to 1000 uF) | XIAO 5V (the Schottky's cathode side) | orange | 28 AWG | 65 | solder it to the leg BEFORE the capacitor goes into its cup; out to the RIGHT past the rope block, hanging out of the tail; after the decks are in, up behind them to the XIAO. On the XIAO side of the Schottky: it holds the XIAO up through a cell-contact bounce | cap > tail_ch > tail_up > xiao_5v |
 | 48 | Capacitor - (striped leg) | XIAO GND | black | 28 AWG | 65 | as 47 | cap > tail_ch > tail_up > xiao_5v |
 
@@ -1661,7 +1683,7 @@ always come from WIRING.md.
 Diagram: `system_electrical.svg` / `system_electrical.png` (source `system_electrical.dot`). The ESP32 pin
 table is owned by `firmware/base/WIRING.md` and `firmware/base/grappstar_base/pins.h`; this page shows how the
 whole rover is powered and connected. If this page and WIRING.md ever disagree on a pin, WIRING.md wins. The base has
-one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.1`).
+one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.2`).
 
 #### 1. What is on the rover
 
@@ -1787,7 +1809,7 @@ unplug the battery.
 
 ### Base station wiring
 
-For firmware `base-3.0.1`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
+For firmware `base-3.0.2`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
 BTS7960, the board with a big black finned heat sink and four big screw terminals. The pin numbers are the ones in
 `grappstar_base/pins.h`. This wiring has not been tested on a real base yet: check every step with the multimeter.
 
@@ -1932,7 +1954,7 @@ cable. Flash the dart XIAO before it is soldered in.
 
 *From `firmware/base/README.md`:*
 
-### GrappStar base station firmware (base-3.0.1)
+### GrappStar base station firmware (base-3.0.2)
 
 This is the program for the computer board in the base (ESP32-S3 DevKitC: a black board as long as a finger, with two USB
 sockets side by side). It runs the one wiper motor that draws the launcher, fires it and winds the line in, and it reads the
@@ -1964,8 +1986,8 @@ parts D54). It has passed its tests on a computer; it has not run a real base ye
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, line ending "Newline", tap RST | a line with `"evt":"BOOT"`, `"fw":"base-3.0.1"`, `"phase":"REST"`, then lines starting `{"tel":` running by ten times a second | nothing at all: wrong socket, or "USB CDC On Boot" was not Enabled. `"phase":"COCKED"`: the wire on pin 21 is off; the base takes that for a drawn launcher, on purpose |
-| type `{"id":1,"cmd":"ping"}`, Enter | `{"id":1,"ok":true,"fw":"base-3.0.1",...}` between the other lines (untick Autoscroll to read) | line ending is not "Newline". `BAD_JSON`: a typing mistake, use straight quotes |
+| Tools > Serial Monitor, line ending "Newline", tap RST | a line with `"evt":"BOOT"`, `"fw":"base-3.0.2"`, `"phase":"REST"`, then lines starting `{"tel":` running by ten times a second | nothing at all: wrong socket, or "USB CDC On Boot" was not Enabled. `"phase":"COCKED"`: the wire on pin 21 is off; the base takes that for a drawn launcher, on purpose |
+| type `{"id":1,"cmd":"ping"}`, Enter | `{"id":1,"ok":true,"fw":"base-3.0.2",...}` between the other lines (untick Autoscroll to read) | line ending is not "Newline". `BAD_JSON`: a typing mistake, use straight quotes |
 | look at `"sw"` | `{"H":1,"S":1}`: both contacts closed | |
 | pull the wire off pin 21, put it back | `H` goes away and comes back | wrong pin: count again from the print on the board |
 | the same with pin 41 | `S` goes and comes back | the same |
@@ -2805,7 +2827,7 @@ The mission steps, in order (the page highlights the current one; `base/spec/D51
 | AIM | the rail is fixed at 34 degrees; the page says how far to turn the rover and how far to drive it so the target is at the landing range | turn and place the rover, press Rover in place |
 | COCK | the base draws the launcher in about 25 small steps and winds the loose line in after each one, about a minute | confirm Cock |
 | ARM | the dart's landing detector is armed (it only records; you decide on anchoring) | |
-| FIRE | two confirmations; the base winds the line tight once more, and about 10 seconds later the dart flies | Fire, then FIRE NOW |
+| FIRE | two confirmations; the base winds the line tight once more, and about 10 seconds later the dart flies | look at the line from 2 m away (closer only with the red safety bar in, in the window just in front of the yoke). Bar out, everyone behind the launcher: Fire, then FIRE NOW |
 | FLIGHT | waits for the dart to say LANDED (or the dart video to go still) | |
 | LANDING_ZONE | landing report, map, verdict; the base is told how much line is out | Anchor, or Retrieve and reshoot |
 | ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently | if it reports warnings (for example `tail_up`: the drills are not all the way in), choose Tow anyway or Release and reshoot; if it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
@@ -2818,7 +2840,7 @@ The mission steps, in order (the page highlights the current one; `base/spec/D51
 A NO GO verdict comes before the anchor: the dart is not anchored, so it comes straight home by RETRIEVE, and the
 next shot starts at AIM.
 
-If you abort after COCK and before FIRE, the launcher stays drawn and the red **LAUNCHER LOADED** banner shows. Press
+If you abort after COCK and before FIRE, the launcher stays drawn and the red **LAUNCHER LOADED** banner shows. Red safety bar in before anyone goes near. Press
 **Recover dart** and fire into a clear area with the tether on, or Start a new mission.
 
 Dry mission in sim, step by step:
@@ -3053,7 +3075,7 @@ from the physics model and the operator page refuses to tow.
 
 ## Base station calibration
 
-Firmware `base-3.0.1`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
+Firmware `base-3.0.2`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
 motor, the rest in the assembled base. In this order, because each one uses the ones before.
 
 - Commands go into the Arduino Serial Monitor (line ending "Newline"), or on the Jetson into `python3 -m grappstar base console`
@@ -3130,7 +3152,7 @@ goes tight with a jerk, and the numbers come out wrong.
 6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 17.0 x 0.89 = 15.1. `stop`, then
    `{"id":8,"cmd":"set","key":"k_n_per_a","val":15.1}`.
 7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
-8. `stop`, free the drum, untie the scale.
+8. `stop`, free the drum, untie the scale, `set require_seated true`.
 
 `tension_offset_n` stays as it is.
 
@@ -3172,7 +3194,7 @@ Never move the USB plug with the battery in.
 
 ### Base station bench test
 
-Firmware `base-3.0.1`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
+Firmware `base-3.0.2`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
 checks). This page is in two parts: **Part 1** the electronics with the bare motor, before the launcher is built; **Part 2** the
 assembled base, from rubber bands to three springs. The geometry and the safety distances for Part 2 are in
 `docs/build/TEST_PLAN.md`.
@@ -3212,9 +3234,22 @@ After every fault: `clear`. Write down: the `amps` of step 5, which way `dir` -1
 
 #### Part 2: the assembled base
 
-Do them in this order. Before every `cock`: line tied to the dart (or no dart at all, in B and the first draws of C), safety glasses on, the
-area in front clear, nobody within 2 m beside the launcher. **From the moment you send `cock` the launcher counts as loaded, and only a
-shot empties it.**
+Do them in this order. Before every `cock`: safety glasses on, the area in front clear, nobody within 2 m beside the launcher, and the dart
+or the dummy lies in the launcher, tied to the line. Only with the rubber bands of part B the launcher stays empty. **From the moment you
+send `cock` the launcher counts as loaded, and only a shot empties it.**
+
+**The red safety bar**, for every draw with springs:
+
+- It goes from the left straight through both walls of the rail, in front of the drawn yoke (the cross piece that the gear pulls back). The rail
+  has two windows for it: **use the window just in front of the yoke, never one behind it.**
+- The base stops a draw a little early on purpose, so that it never lets go by itself: with two or three springs it is mostly the rear window
+  (yoke 209 mm back or more), with one spring the front window (169 mm or more).
+- **No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it. Look from the side, 2 m away
+  and behind the front end, or with the zoom of a phone.
+- **Bar in before anyone goes near a drawn launcher**, also just to look at the line. Whoever puts it in stands on the left, behind the front
+  end, and touches nothing else.
+- **Bar out before `fire`**, then everybody behind the launcher.
+- **Nobody in front, also not with the bar in:** it stops the carriage, not the dart.
 
 ##### A. No springs, no line
 
@@ -3234,8 +3269,8 @@ feels like a tight line, and the first draw may stop with "line stays loose" or 
 Two strong rubber bands from the anchors to the carriage, just enough to pull it to the front by themselves.
 
 1. `{"id":1,"cmd":"set","key":"springs","val":0}`. The base then counts the angle and does not wait to feel a spring. (The setting
-   stays in the board. Forget it and the draw stops with "no spring felt": harmless, `set` it, `clear`, `cock` again.)
-2. `{"id":2,"cmd":"set","key":"require_seated","val":false}` (it goes back to true at every restart).
+   stays in the board. Forget it and step 3 is refused: `SPRINGS_NEED_DART`.)
+2. `{"id":2,"cmd":"set","key":"require_seated","val":false}`: the launcher may be empty. Only rubber bands allow that. (It goes back to true at every restart.)
 3. `{"id":3,"cmd":"cock"}`. About 24 small steps forward and back, about 80 seconds without a line; `step` counts. At the end `COCKED` and `READY`
    (`"taut":false`, there is no line).
 4. `{"id":4,"cmd":"arm"}` gives a `token`. Within 3 seconds: `{"id":5,"cmd":"fire","token":123456}` with your number (type it all but
@@ -3246,24 +3281,37 @@ Two strong rubber bands from the anchors to the carriage, just enough to pull it
 7. Test the power cut: in the middle of a `cock` pull the 20 A fuse plug AND the USB cable. Nothing may move. USB in, fuse in: `BOOT` with
    `"phase":"COCKED"`, `"cock_known":false`. `cock` (it now only winds line), `cal seated`, `arm`, `fire`: it takes up to two minutes
    and empties the launcher.
+8. Part B is over: `{"id":6,"cmd":"set","key":"require_seated","val":true}`. From now on nothing flies without a dart.
 
 ##### C. One spring, then two, then three
 
-For each: battery out, launcher empty, fit the spring, battery in, `set springs` 1, then 2, then 3, and `set require_seated false` while no
-dart is used.
+**Never shoot an empty launcher with springs on.** A dart takes the energy of the springs away with it. Without one, the rubber bumpers at the
+front have to stop the carriage alone: 530 to 750 N with two springs, 870 N with three, and they are made for 559 N. Something breaks. The base
+refuses it (`cock` and `arm` answer `NOT_SEATED`, or `SPRINGS_NEED_DART` when `require_seated` is off), but only if it knows about the
+springs and the left lever is not stuck. So look yourself, every time: the dart or the dummy lies in the launcher, tied to the line.
 
-| Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far (dart on the line) |
+For each: battery out, launcher empty, carriage at the front, fit the spring, battery in, and tell the base:
+`{"id":1,"cmd":"set","key":"springs","val":1}`, later 2, then 3. The dummy first, the real dart when the dummy flies well.
+
+For every shot:
+
+1. The left lever: `S` is off in `sw` while the launcher is empty. Dart or dummy in, tied to the line: `S` comes on. `S` always on: the lever is
+   stuck, bend it free before anything else.
+2. `cock`, wait for `READY`.
+3. Look at the line, from 2 m away, or close up only with the **red safety bar in**: from the drum to the dart it must lie straight, not in
+   loops. A loop at the shot can catch the dart.
+4. **Red safety bar out**, if it was in. Everybody behind the launcher, nobody in front.
+5. `arm`, `fire` with the number. After the shot wait for `RESET` before anyone goes near.
+
+| Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far |
 |---|---|---|---|---|
-| 1 | about 60 s, 80 s without a line | about 3.5 | about 20 s, up to two minutes | 2 m |
+| 1 | about 60 s | about 3.5 | about 20 s, up to two minutes | 2 m |
 | 2 | about 60 s | about 4.5 | about 11 s | 4.4 m |
 | 3 | about 60 s | about 6 | about 11 s | 6 m |
 
 These numbers come from the simulation with a guessed motor: write your own beside them. Stop and send them if `peak_a` is
 over 7 with three springs, if the motor gets too hot to touch, or if anything creaks. A `FAULT` `OVERCURRENT` "wiper over 8.0 A"
 in a draw means something binds or the springs are stronger than planned: do not raise the limit.
-
-After the first draw with a dart and line, look before you `arm`: the line from the drum to the dart must lie straight, not in loops.
-A loop at the shot can catch the dart.
 
 ##### D. Winding in
 
@@ -3276,19 +3324,25 @@ A loop at the shot can catch the dart.
 
 To pull line out by hand the drum must be free. It is free after a shot. After winding it is locked: `set require_seated false`, then
 `{"id":4,"cmd":"jog","dir":1,"ms":800}` frees it (still stiff: once more with `"ms":300`; not more, or the first tooth takes the carriage).
+Then `set require_seated true` again.
 
 #### When something binds
 
 A draw stops with `STALL` or `OVERCURRENT`, or the 20 A fuse blows. **The launcher is loaded, also half drawn: hands off the hand crank and
-the gears.** Near the end of a draw a small turn of the crank lets the carriage go.
+the gears.** Near the end of a draw a small turn of the crank lets the carriage go. If anyone has to go near: red safety bar in
+first, into the window just in front of the yoke. No window is free in front of it: hands off the rail and the springs.
 
-1. Area clear, line tied on (or no dart). `clear`, `cock`. It carries on: `arm`, `fire`, now it is empty.
+1. Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. It carries on: `arm`, `fire`, now it is empty.
+   (`arm` answers `NOT_SEATED` after a restart: look from 2 m away that the dart is in and tied on, then `cal seated`.)
 2. It stops at the same place again: battery out, and empty it by hand as the last page of the stage 5 sheet says
    (`base/stages/5_all_together`, "It is drawn and the motor does not run any more").
 3. Only now look for the cause: carriage at the front, battery out, springs off, and the two bits of filament out of the small gear, or
    the motor holds everything. Hand crank on the left end: counter-clockwise turns the launcher, clockwise the winch. Feel for the
    tight spot.
-4. Two new bits of plain 1.75 mm filament, 30 mm long, crank off, battery in. Do not raise the current limit, never fit a bigger fuse.
+4. Two new bits of plain 1.75 mm filament, **40 mm long**, straight through the small gear. It has three pairs of holes: use the two pairs nearest
+   the teeth. Melt one end of each to a head, leave the other end sticking out about 4 mm. Shorter ones disappear inside the gear (it is 33.6 mm
+   thick there), and pliers could not get them out again: with a dead motor that is the only way to empty a drawn launcher. Crank off, battery
+   in. Do not raise the current limit, never fit a bigger fuse.
 
 
 ## 11.2 Dart
@@ -3339,6 +3393,10 @@ Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, neve
 
 The base on its board on the grass with a heavy crate on it, not on the rover yet. Dart batteries charged. **Every time you change the springs, tell
 the base how many are in** (`set springs` 1, 2 or 3): with the wrong number it can stop half way, or let go by itself.
+
+Every shot the same way: dart in, tied to the rope (never an empty launcher with springs on, the bumpers would break); draw; look
+from 2 m away that the rope lies straight (closer only with the **red safety bar in**, in the window just in front of the sled's cross piece); **red safety bar out**; everybody
+behind the launcher; fire. Nobody in front, also not with the bar in: it stops the sled, not the dart.
 
 | Step | Do | Good when |
 |---|---|---|
@@ -3432,7 +3490,7 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | Motor turns one way only | RPWM or LPWM loose | push the jumper back on |
 | Motor turns the wrong way (FORWARD winds line) | motor wires swapped | battery unplugged, swap the two wires at M+ and M- |
 | 20 A fuse blows | stall into a hard stop, or a short in the motor wires | the launcher counts as loaded: hands off the crank. `firmware/base/BENCH_TEST.md`, "When something binds". Never fit a bigger fuse |
-| Motor runs but nothing turns, after a jam | the filament pins broke: they are the fuse of the machine | battery unplugged. Carriage not at the front: it is loaded and nothing but the one-way bearing holds it. Empty it by hand first (last page of the stage 5 sheet). Then find the jam, push the pieces out with new plain filament, 1.75 mm. Never a metal pin |
+| Motor runs but nothing turns, after a jam | the filament pins broke: they are the fuse of the machine | battery unplugged. Carriage not at the front: it is loaded and nothing but the one-way bearing holds it. Empty it by hand first (last page of the stage 5 sheet). Then find the jam, push the pieces out with new plain filament, 1.75 mm. Two new bits, 40 mm long, so that pliers can always pull them out again; the gear has three pairs of holes, use the two pairs nearest the teeth. Never a metal pin |
 | `STALL` or `OVERCURRENT` in a draw | something binds, or springs stronger than planned | the launcher is loaded: **hands off the hand crank**, a small turn can let it go. `firmware/base/BENCH_TEST.md`, "When something binds". Do not raise the limit |
 | "no spring felt" in a draw | `springs` not set for what is fitted (rubber bands 0, one spring 1), a broken pin, a loose wire at pin 1; or a motor that is new to the board (its speed is not known yet) | look, `set springs`, `clear`, `cock`. All in order? `clear` and `cock` again, up to three times |
 | "line stays loose: cal free, or line caught" | the base winds and winds but the loose line does not get less: friction it has not been taught, or a loop caught somewhere | battery unplugged, look at the line from the drum to the dart. Free? CALIBRATION.md section 3b, `clear`, `cock` |
@@ -3440,13 +3498,15 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | "fire cycle took too long" | with one spring or rubber bands and much friction it did not find the release within two minutes | the launcher is still drawn: stay clear. `clear`, `cock` (it only winds the line in now), `arm`, `fire` |
 | `ANGLE_SENSOR` | the lever on the gear stand does not follow the bumps of the main gear | battery unplugged, USB in: press the lever, `I` must come and go with it, else bend or clean the contact. It does: battery in, `clear`, and step A5 of `firmware/base/BENCH_TEST.md` part 2: `I` must come and go while the winch turns |
 | `SWITCH_DISAGREE` | `SW_HOME` (right lever) does not agree with the count | look at the carriage. Really at the front: `cal rest`, `clear`. Drawn: repair the contact, `clear` |
-| `cock` refused `NOT_SEATED` | the dart does not press the left lever | push the dart right home, look for `S` in `sw`; on the bench only: `set require_seated false` |
+| `cock` refused `NOT_SEATED` | the dart does not press the left lever | push the dart right home, look for `S` in `sw`. Only with rubber bands instead of springs may the launcher stay empty: `set springs` 0 and `set require_seated false` |
+| `cock` or `arm` refused `SPRINGS_NEED_DART` | no dart in the launcher, `require_seated` switched off, but springs are set. An empty shot would break the bumpers at the front | dart or dummy in, tied to the line. Rubber bands: `set springs` 0 |
+| `arm` refused `NOT_SEATED` | the base did not see the dart at the start of this draw (a restart, or the dart was taken out), or the left lever is stuck closed | look from 2 m away: dart in and tied on? `cal seated`, `arm`. Bend a stuck lever free after the shot |
 | `arm` refused `NOT_READY` | the draw was stopped half way | send `cock` again, it carries on |
 | `LIMIT` with "carriage pushed off its stop" in a tow | the dart is close: the line turns over the front of the launcher and pushes the carriage back | tow with a lower `max_n`, or drive the rover closer first |
 | The shot comes only after half a minute | after a power cut or with one spring the base looks for the release step by step | normal |
 | The drum does not wind | the collar does not screw in | launcher empty, battery out, the two bits of filament out of the small gear, hand crank clockwise: the collar must walk into the drum's teeth within about a tenth of a turn of the crank. If not: the rubbing finger on the collar has no grip, or the coarse thread is stiff |
 | Loose loops at the drum after a shot | the drum's rubbing finger has no grip | set it again; the line should pull off the free drum with about the weight of 50 g |
-| The launcher is drawn and must be emptied | there is no way back, only a shot | line tied on, area clear: `cock`, look at the dart, `cal seated`, `arm`, `fire`. If it cannot fire: the manual unload in section 2. Never let the carriage go by hand |
+| The launcher is drawn and must be emptied | there is no way back, only a shot | line tied on, area clear: `cock`, look at the dart from 2 m away, `cal seated`, red safety bar out if it was in, `arm`, `fire`. If it cannot fire: the manual unload in section 2. Never let the carriage go by hand |
 
 ## Rover and video
 
@@ -3623,7 +3683,7 @@ Other documents in the repo: `kedge/V37_PROGRESS.md` (dart design, loads and che
 | Decision D51, D53 ... | Numbered design decisions in `base/spec/DECISIONS.md`; the higher number wins |
 | Drum | Winds the rope, behind the rail; free (only lightly braked) when the collar is out |
 | estop | Emergency stop command: motor off |
-| Fuse filament | Two bits of plain 1.75 mm PLA filament through the small gear on the motor: they break before a gear or shaft does |
+| Fuse filament | Two bits of plain 1.75 mm PLA filament, 40 mm long, through the small gear on the motor: they break before a gear or shaft does |
 | Fuse | Thin link that melts and cuts the power if the current is far too high |
 | Heat-set insert | Brass M3 thread pressed into a printed hole with a hot soldering iron |
 | Hole compensation | Bambu Studio setting that makes printed holes slightly bigger or smaller |

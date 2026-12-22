@@ -16,7 +16,7 @@ Everything comes together. The motor now does what your hand did in stages 3 and
 - 18 screws M3 x 8 and 4 brass inserts M3.
 - The motor with its printed cover and shaft, the motor plate and the small gear from stage 2.
 - Pieces of 1.75 mm filament, two cable ties, wire, vaseline. The computer board, the motor driver, the small hole board with the resistors, the fuse: how they are wired is in firmware/base/WIRING.md.
-- Two strong rubber bands, the springs, the dummy dart and the box with the blanket from stage 4. For the pulling test a luggage scale.
+- Two strong rubber bands, the springs, the dummy dart and the box with the blanket from stage 4. For the pulling test a luggage scale, a tree or a post, and a bungee cord or more rubber bands.
 - Tools: soldering iron, multimeter, the key or screwdriver for the M3 screws, side cutters, pliers, a thick glove, safety glasses for everybody.
 
 ## Print
@@ -70,7 +70,7 @@ All of this stays at 100 % infill: the gear stand, the gears and the shaft carry
 1. Crank with the extension on. Counter-clockwise, seen from the left: the sled goes back as in stage 4, but now all gears turn along, and the drum stands still and free. Nothing may scrape. The third lever clicks 6 times in one turn of the main gear.
 2. Turn on until the sled comes free, push it to the front.
 3. Clockwise: after about a tenth of a turn the drum begins to turn, and the big gear under the rail stands still.
-4. Wind the line onto the drum this way, 8 m, held lightly tight with a glove, the turns side by side. Stick its end to the drum with a bit of tape: it stays there until test 4.
+4. Wind the line onto the drum this way, 8 m, held lightly tight with a glove, the turns side by side. Stick its end to the drum with a bit of tape. (Test 2 needs 2 m of it for a moment; then tape it back.)
 5. Turn counter-clockwise by about a tenth of a turn: the drum is free again.
 
 ## The two bits of filament
@@ -93,11 +93,11 @@ The commands and what the screen must show are in firmware/base/BENCH_TEST.md. D
 
 | Test | BENCH_TEST.md | Good when |
 |---|---|---|
-| 2  Contacts and direction | part 2, A1, A4, A5 (A2 and A3 were test 1) | every lever shows on the screen when you press it. FORWARD: the six sided end on the left turns counter-clockwise. BACKWARD: the drum winds. If not, swap the two motor wires |
+| 2  Contacts, direction, friction | part 2, A (its step 2 was test 1), then CALIBRATION.md, 3b | every lever shows on the screen when you press it. FORWARD: the top of the main gear moves to the front of the launcher. BACKWARD: the drum winds. If not: battery out, swap the two motor wires |
 | 3  Draw and shot with two rubber bands on the spring pins, no line, nothing in the half pipe | part 2, B | 5 times drawn and let go, stop works, pulling the fuse stops everything and nothing moves by itself |
 | 4  One spring, dummy on the line | part 2, C | flies 1.9 m (1.3 to 2.4), highest current about 3.5 A, 5 shots |
 | 5  Two, then three springs | part 2, C | 4.3 m (3.2 to 5.2) with about 4.5 A; 5.8 m (4.4 to 7.0) with about 6 A; 5 shots each |
-| 6  Pulling | CALIBRATION.md, 4 | the scale shows what the screen says, up to 5 kg; the frame of the winch does not bend |
+| 6  Pulling | CALIBRATION.md, 4 | the scale shows what the screen says; the frame of the winch does not bend |
 
 **Does it stand still?** Now it weighs 5 kg: with one or two springs it stands by itself. With three springs the rear end hops about 2 cm just after the dart has gone. That does no harm; screwed to a board it stays down.
 

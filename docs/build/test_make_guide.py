@@ -35,26 +35,33 @@ def test_full_build_has_every_section_and_no_em_dash():
     assert "\u2014" not in md
     heads = re.findall(r"^# (\d+)\.", md, re.M)
     assert heads == [str(i) for i in range(1, 17)], heads
-    for must in ("battery unplugged", "608", "20 A fuse", "9.9 V"):
+    for must in ("battery unplugged", "safety glasses", "20 A fuse", "9.9 V"):
         assert must.lower() in md.lower(), must
 
 
-def test_base_pack_formats(tmp_path, monkeypatch):
-    """The guide must pick up a base pack whatever form it lands in (csv, json, md) plus the coupon sheet."""
-    monkeypatch.setattr(mg, "ROOT", str(tmp_path))
-    pack = tmp_path / "base" / "pack"
-    (pack / "coupon").mkdir(parents=True)
-    assert "NOT IN THE REPO YET" in mg.printlist_base()
-    (pack / "print_list.csv").write_text("part,material,plate\ndrum_drum,PPA-CF,1\n")
-    (pack / "plate_1.3mf").write_text("x")
+def test_base_print_list_and_stages(tmp_path, monkeypatch):
+    """The base's chapters come from base/stages: every plate that exists is in the print list and each stage's sheet is in the guide."""
+    import glob
     out = mg.printlist_base()
-    assert "drum_drum" in out and "plate_1.3mf" in out
-    (pack / "coupon" / "COUPON.md").write_text("# Coupons\n\n## Tile A\nCheck the 608 seat.\n")
-    inc = mg.d_includeglob(["base/**/coupon/COUPON.md", "first"], 2)
-    assert "Tile A" in inc and "#### Tile A" in inc
-    (pack / "print_report.json").write_text('{"parts": {"frame_deck": {"material": "PLA", "plate": 2}}}')
-    (pack / "print_list.csv").unlink()
-    assert "frame_deck" in mg.printlist_base()
+    md = mg.build_markdown()
+    plates = [os.path.basename(p) for p in glob.glob(os.path.join(mg.ROOT, "base/stages/*/*.3mf"))]
+    assert len(plates) >= 24
+    for p in plates:
+        assert p in out, p
+    for title in ("Stage 0: the measuring card", "Stage 1: the fit test", "Stage 2: the motor", "Stage 3: the winch by hand", "Stage 4: the launcher", "Stage 5: all together"):
+        assert f"\n## {title}\n" in md, title
+    assert "NOT IN THE REPO YET: `base" not in md
+    monkeypatch.setattr(mg, "ROOT", str(tmp_path))
+    assert "NOT IN THE REPO YET" in mg.printlist_base()
+    assert "NOT IN THE REPO YET" in mg.d_stage(["4_launcher"], 1)
+
+
+def test_stage_pictures_exist():
+    md = mg.d_stage(["4_launcher"], 1) + mg.d_stage(["5_all_together"], 1)
+    pics = re.findall(r'\]\((\S+?) "\d+ mm"\)', md)
+    assert len(pics) >= 15
+    for p in pics:
+        assert os.path.exists(os.path.join(mg.ROOT, p)), p
 
 
 AVOIDED = {0, 3, 45, 46, 19, 20, 26, 27, 28, 29, 30, 31, 32, 43, 44, 38, 48}

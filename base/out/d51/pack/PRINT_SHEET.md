@@ -1,6 +1,6 @@
 # Print sheet
 
-Generated 2026-12-22 19:15. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are the ones of the test stages in base/stages: print them in the order of the stage sheets (1 to 5). Time and weight of a plate come from the slicer. The parts table lists the finished machine: volume, and mass at 100 % infill; its times are rough estimates for one part alone.
+Generated 2026-12-22 19:22. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are the ones of the test stages in base/stages: print them in the order of the stage sheets (1 to 5). Time and weight of a plate come from the slicer. The parts table lists the finished machine: volume, and mass at 100 % infill; its times are rough estimates for one part alone.
 
 ## Parts
 

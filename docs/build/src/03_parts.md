@@ -1,50 +1,46 @@
 # 3. Parts
 
-Everything below is already in hand: nothing to buy. Section 14 group C lists the items to confirm by looking in
-the box. The compact reel (decision D51h) runs its stub in plain printed bushings, so the 608 bearing of the first
-D51 reel is not needed any more.
+Nothing has to be bought. Everything below is in the box already; section 14 group C lists the few things to look for or count.
 
-Three launch springs, all the same Century C-243 (decision D51i). The drive train is not rated for four (D38).
+## Base and rover
 
-## Base station and rover
-
-| Part | Qty | Note |
+| Part | How many | What it looks like, what it is for |
 |---|---|---|
-| 12 V wiper motor, self-locking worm | 1 | Rebuilt to 2 wires, park linkage removed. Measure it first (section 14 A) |
-| BTS7960 motor driver module | 1 | Drives the wiper both ways |
-| ESP32-S3 DevKitC-1 | 1 | Base brain, USB to the Jetson |
-| CSK20PP one-way bearings (20 x 47 x 14) | 2 | #1 in the drive gear (cock and fire), #2 the big gear backstop |
-| 693ZZ bearings (3 x 8 x 4) | 2 | Lip roller on the carriage, the reel idler (the dart uses 5 F693ZZ; count what is left, section 14 C20) |
-| Century 16 x 165.1 x 1.4 mm extension springs | 3 | Launch springs (Bunnings 0487961): two beside the rail, one on the centreline over the dart. Measure them (section 14 B) |
-| 8 mm steel rod | about 190 mm | 2 spring anchor pins (45 long), the spring bridge pin (14 long), the reel stub (49 long) and the cluster shaft (33 long), each shaft with two 0.5 mm flats filed (the yoke pegs are printed) |
-| Dyneema braid 150 lb, 1 mm | 12 m | Tether (the rover winches about 4 m) |
-| 3S LiPo 5200 mAh (Zeee), iMax B6 charger | 1 | Rover battery |
-| XT60 lead #1 (10 A fuse), lead #2 (20 A fuse), spare XT60s, fuse holder | | Lead #2 feeds the wiper; build the Y harness from spares |
-| Barrel plug lead 5.5 x 2.5 mm | 1 | Jetson from the LiPo |
-| Jetson Orin Nano Super | 1 | |
-| Lockmaner RC832 receiver, DIGITNOW USB capture, RCA lead | 1 each | Dart video in |
-| Razer Kiyo X | 1 | Rover camera |
-| Resistors 10 k x 2, 1 k, 680 R, 100 k, 22 k | | Pull-downs and dividers (firmware/base/WIRING.md) |
-| Perfboard about 55 x 31 mm | 1, optional | Two bay bosses take one (2 x M3 x 10) for the dividers and the 3V3 / GND buses |
-| M3 screws, M3 nuts, M3 brass heat-set inserts | | Frame joints and printed contacts (counts: the hardware table in the base BOM below) |
-| Dupont jumpers, 14 / 18 / 22 / 26 AWG wire, heat shrink | | |
+| Car wiper motor, 12 V | 1 | silver round gearbox with a black can on its side. It is opened: only the white wheel inside is used, a printed cover replaces the steel one |
+| Pull springs (Century C-243) | 1 to 3 | 165 mm long, 16 mm thick, a loop at each end. They throw the dart. The base works with one, two or three |
+| One-way bearings CSK20PP | 2 | heavy steel rings, 47 mm outside, 20 mm hole. They turn freely one way and grip the other way |
+| Rope: Dyneema braid, 1 mm | 12 m | thin and very strong (150 lb) |
+| M3 x 8 screws | 40 | the only screw in the base |
+| Brass inserts M3 x 4 x 5 | 16 | small brass rings with a thread inside, melted into the plastic |
+| Computer board ESP32-S3 DevKitC-1 | 1 | the base's small computer, on the USB cable to the Jetson |
+| Motor driver BTS7960 | 1 | the board with the big black heat sink: drives the wiper motor both ways |
+| Resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k, a 1 uF capacitor | 1 set | on a piece of hole board, 55 x 31 mm (`firmware/base/WIRING.md`) |
+| 3S battery 5200 mAh, charger iMax B6 | 1 | runs the whole rover |
+| Lead with a yellow XT60 plug and a 20 A fuse | 1 | motor driver. Pulling this plug is the emergency stop |
+| Lead with a yellow XT60 plug and a 10 A fuse, round plug 5.5 x 2.5 mm | 1 | Jetson |
+| Jetson Orin Nano Super | 1 | the rover's computer |
+| Camera Razer Kiyo X | 1 | looks forward from the rover |
+| Video receiver RC832, USB video stick, yellow video cable | 1 each | picture from the dart |
+| Wires 14, 18, 22 and 26 AWG, heat shrink, jumper wires | | |
 
-No longer used by the D51 base (keep them for later): the N20 drum motor, DRV8833 #3, MP1584 #2, the AS5600 and
-its magnet (the SW_INDEX cam is the encoder), the load cell and HX711.
+Not used any more, keep them: the small motor of the old drum with its driver board, the load cell with its amplifier, the angle sensor with its
+magnet, the 8 mm steel rod, the small ball bearings of the old launcher.
 
 ## Dart (KEDGE)
 
-The full dart list with quantities is in the dart run sheet, section 2. In short: XIAO ESP32S3, 2 x DRV8833, INA219,
-BNO085, MP1584 #1 (5.04 V), OTOTEC 2S BMS, 2 x 18350 cells, worm N20s, drill gearmotors, 5 x F693ZZ, Caddx Ant, Zeus
-VTX and antenna, JST-XH sockets, Schottky diode, capacitor, M3 hardware, nose ballast.
+The full list with quantities is in the dart's run sheet, section 2. In short: XIAO ESP32S3, two DRV8833, INA219, BNO085, one MP1584 set to 5.04 V, OTOTEC
+2S battery board, two 18350 cells, two right-angle motors, two drill motors, Caddx Ant camera, Zeus video transmitter with its antenna, sockets, one
+Schottky diode, one capacitor, 5 screws M3 x 8 and 7 inserts (6 more for its fit test).
 
 ## Tools
 
-Drill with 3 mm and 3.4 mm bits and a deburring tool (rover deck holes), an M3 heat-set insert tip for the
-soldering iron, a 13 mm socket with a 1/4 inch driver (coupler M8 nut), a fine file (the flats on the 8 mm rods).
-Soldering iron and solder, flux, multimeter, wire strippers, flush cutters, heat shrink and heat gun, caliper, hex
-keys, tweezers, kitchen scale, luggage scale, tape measure, safety glasses, thin CA glue, threadlocker, zip ties.
+Soldering iron (with a tip for the inserts if there is one), solder, flux, multimeter, wire strippers, side cutters, pliers, heat gun, caliper, the key or
+screwdriver for the M3 screws, tweezers, kitchen scale, luggage scale, tape measure, a thick glove, vaseline, cable ties. Safety glasses for everybody in the
+room. For the holes in the rover: a drill with a 3.4 mm bit, the base's deck is its own drill guide.
 
-## Base bill of materials (from the model)
+## Every printed part and every screw of the base
+
+The test stages print some more pieces that are not in the finished machine (the measuring card, the fit test, the test arm, the dummy dart, the crank, and the PLA
+sets that are tried before the PPA-CF ones). They are in section 4.
 
 @include base/out/d51/BOM.md

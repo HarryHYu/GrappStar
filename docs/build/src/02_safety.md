@@ -56,7 +56,7 @@ Read this before any hands-on step.
   then pull its loop plug before you touch it.
 - The dart is about 255 g and leaves the rail at about 8 m/s with three springs: about 8 J, like a hard-thrown cricket ball, with sharp
   augers. From the first spring test on: safety glasses on, nobody in front of the rail or within 2 m to either side,
-  and the area in front clear for 30 m.
+  and the area in front clear for 15 m (it flies 6 to 7 m with three springs and can bounce on).
 - Before every shot: look along the rail, call "firing" out loud, keep hands off the rail and carriage.
 - Treat the base as LOADED unless telemetry shows `phase` `REST` AND `H` (SW_HOME) closed in `sw`. Unknown
   (`cock_deg` null while not at rest) counts as loaded.

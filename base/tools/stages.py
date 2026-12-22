@@ -774,7 +774,7 @@ def stage5():
         ("h", "You need as well"),
         ("b", [f"{st['screws']} screws M3 x 8 and {st['inserts']} brass inserts M3.", "The motor with its printed cover and shaft, the motor plate and the small gear from stage 2.",
                "Pieces of 1.75 mm filament, two cable ties, wire, vaseline. The computer board, the motor driver, the small hole board with the resistors, the fuse: how they are wired is in "
-               "firmware/base/WIRING.md.", "Two strong rubber bands, the springs, the dummy dart and the box with the blanket from stage 4. For the pulling test a luggage scale.",
+               "firmware/base/WIRING.md.", "Two strong rubber bands, the springs, the dummy dart and the box with the blanket from stage 4. For the pulling test a luggage scale, a tree or a post, and a bungee cord or more rubber bands.",
                "Tools: soldering iron, multimeter, the key or screwdriver for the M3 screws, side cutters, pliers, a thick glove, safety glasses for everybody."]),
         ("h", "Print"),
         ("t", _plate_rows(res, words), [43, 18, 55, 32, 26]),
@@ -807,7 +807,7 @@ def stage5():
                "The third lever clicks 6 times in one turn of the main gear.",
                "Turn on until the sled comes free, push it to the front.",
                "Clockwise: after about a tenth of a turn the drum begins to turn, and the big gear under the rail stands still.",
-               "Wind the line onto the drum this way, 8 m, held lightly tight with a glove, the turns side by side. Stick its end to the drum with a bit of tape: it stays there until test 4.",
+               "Wind the line onto the drum this way, 8 m, held lightly tight with a glove, the turns side by side. Stick its end to the drum with a bit of tape. (Test 2 needs 2 m of it for a moment; then tape it back.)",
                "Turn counter-clockwise by about a tenth of a turn: the drum is free again."]),
         ("h", "The two bits of filament"),
         ("p", "Turn the small gear on the motor's shaft until you can look through the two pairs of holes. Push a 30 mm piece of 1.75 filament straight through each pair, ends cut off 2 mm outside. They are the "
@@ -822,11 +822,11 @@ def stage5():
         ("h", "Tests 2 to 6: with the motor"),
         ("p", "The commands and what the screen must show are in firmware/base/BENCH_TEST.md. Do them in this order. Go on only when a test is good."),
         ("t", [["Test", "BENCH_TEST.md", "Good when"],
-               ["2  Contacts and direction", "part 2, A1, A4, A5 (A2 and A3 were test 1)", "every lever shows on the screen when you press it. FORWARD: the six sided end on the left turns counter-clockwise. BACKWARD: the drum winds. If not, swap the two motor wires"],
+               ["2  Contacts, direction, friction", "part 2, A (its step 2 was test 1), then CALIBRATION.md, 3b", "every lever shows on the screen when you press it. FORWARD: the top of the main gear moves to the front of the launcher. BACKWARD: the drum winds. If not: battery out, swap the two motor wires"],
                ["3  Draw and shot with two rubber bands on the spring pins, no line, nothing in the half pipe", "part 2, B", "5 times drawn and let go, stop works, pulling the fuse stops everything and nothing moves by itself"],
                ["4  One spring, dummy on the line", "part 2, C", f"flies {a[1][0]:.1f} m (1.3 to 2.4), highest current about 3.5 A, 5 shots"],
                ["5  Two, then three springs", "part 2, C", f"{a[2][0]:.1f} m (3.2 to 5.2) with about 4.5 A; {a[3][0]:.1f} m (4.4 to 7.0) with about 6 A; 5 shots each"],
-               ["6  Pulling", "CALIBRATION.md, 4", "the scale shows what the screen says, up to 5 kg; the frame of the winch does not bend"]], [52, 34, 88]),
+               ["6  Pulling", "CALIBRATION.md, 4", "the scale shows what the screen says; the frame of the winch does not bend"]], [52, 34, 88]),
         ("p", "**Does it stand still?** Now it weighs 5 kg: with one or two springs it stands by itself. With three springs the rear end hops about 2 cm just after the dart has gone. That does no harm; screwed to a board it stays down."),
         ("p", "**Before test 4:** same place, same free space (15 m) and same box with the blanket as in stage 4. Take the tape off the line, lead its end forward through the hole in the yoke and tie it to the dummy: through the hole in the "
               "flat end, a thick knot in the window; pull hard at it once. Before every shot the line must lie straight from the drum to the dummy, no loops. (The line keeps the dart straight in the air, so the real dart never flies without it.)"),

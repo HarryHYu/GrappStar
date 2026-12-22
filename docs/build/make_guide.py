@@ -15,7 +15,8 @@ The section texts live in docs/build/src/NN_*.md. Lines in them that start with 
   @exists <repo path>               a 'present' note, or the placeholder
   @ballistics                       range numbers from base/out/ballistics.json
   @csv <repo path>                  insert a CSV file as a table
-  @printlist base | dart            print tables from base/pack and kedge/pack_v37
+  @printlist base | dart            print tables from base/stages/plates.json and kedge/pack_v37
+  @stage <folder>                   the sheet of a test stage of the base (base/stages/<folder>), as a section
   @assumed                          numbers still assumed in base/spec/params.py
   @status                           which source files exist right now
   @date                             build date and git commit
@@ -42,15 +43,11 @@ TITLE = "GrappStar build guide"
 # Files the guide pulls in, with the worker that writes them (for the status table and placeholders).
 SOURCES = [
     ("base/spec/BASE_SPEC.md", "coordinator"),
-    ("base/pack", "cad-infra (print pack)"),
-    ("base/out", "cad-infra (assembly pipeline)"),
-    ("base/spec/D51.md", "coordinator (D51 MVP spec)"),
-    ("base/out/d51/guide.pdf", "cad (D51 build sheet)"),
-    ("base/out/d51/pack/PRINT_SHEET.md", "cad (D51 print sheet)"),
-    ("base/out/d51/BOM.md", "cad (D51 bill of materials)"),
+    ("base/spec/D51.md", "coordinator (how the base works)"),
+    ("base/spec/ASSUMPTIONS.md", "cad (what the base assumes)"),
+    ("base/stages/plates.json", "cad (test stages of the base, base/tools/stages.py)"),
+    ("base/out/d51/BOM.md", "cad (parts list of the base)"),
     ("base/out/d51/physics/d51_physics.json", "physics (D51)"),
-    ("base/pack/fit_coupon/COUPON.md", "cad-infra (base fit coupon)"),
-    ("base/pack/coupons/COUPON_TEST.md", "cad-infra (risk coupons)"),
     ("kedge/pack_v37/KEDGE_v37_run_sheet.pdf", "dart v37 pack"),
     ("firmware/base/WIRING.md", "fw-base"),
     ("firmware/base/README.md", "fw-base"),
@@ -162,53 +159,55 @@ def printlist_dart():
     return s
 
 
+STAGE_NAMES = {"1": "1 fit test", "2": "2 motor", "3": "3 winch by hand", "4": "4 launcher", "5": "5 all together"}
+WAIT = {                                   # plates that are not printed at once, and what they wait for
+    "1b_fit_test_PPACF": "a few small pieces: the first print in PPA-CF",
+    "2c_check_sheet": "after the photos of the motor", "2d_cover_and_disc": "after the photos of the motor",
+    "2e_final_set": "when the PLA set of stage 2 fits", "3b_winch_try": "for the first tests of stage 3", "3d_winch_final": "when the PLA set of stage 3 works",
+    "4f_moving_try": "for the tests up to one spring", "4h_moving_final": "before the second spring",
+}
+
+
+def hours(h):
+    m = int(-(-h * 60 // 5) * 5)
+    return (f"{m} min" if m < 60 else f"{m // 60} h" + (f" {m % 60:02d}" if m % 60 else "")).replace(" ", "\u00a0")
+
+
 def printlist_base():
-    pack = next((os.path.join(ROOT, c) for c in ("base/out/d51/pack", "base/out/base/pack", "base/pack")
-                 if os.path.isdir(os.path.join(ROOT, c)) and any(
-                     f for f in os.listdir(os.path.join(ROOT, c)) if f not in ("coupons", "fit_coupon"))),
-                os.path.join(ROOT, "base/pack"))
-    if not os.path.isdir(pack):
-        return placeholder("base/pack", "cad-infra (print pack)")
-    s = ""
-    # A print list table, whatever form the pack writes it in.
-    for name in ("PRINT_SHEET.md", "print_list.md", "PRINT_LIST.md", "README.md"):
-        p = os.path.join(pack, name)
-        if os.path.exists(p):
-            s += demote(open(p, encoding="utf-8").read(), 3, pack) + "\n"
-            break
-    else:
-        for name in ("print_list.csv", "parts.csv"):
-            p = os.path.join(pack, name)
-            if os.path.exists(p):
-                rows = list(csv.reader(open(p, encoding="utf-8")))
-                s += _table(rows[1:], rows[0]) + "\n"
-                break
-        else:
-            for name in ("print_list.json", "print_report.json", "pack.json"):
-                p = os.path.join(pack, name)
-                if os.path.exists(p):
-                    d = json.load(open(p))
-                    parts = d.get("parts", d)
-                    rows = []
-                    if isinstance(parts, dict):
-                        for k, v in parts.items():
-                            v = v if isinstance(v, dict) else {}
-                            rows.append((k, v.get("material", ""), v.get("plate", ""), v.get("orient", "")))
-                    elif isinstance(parts, list):
-                        for v in parts:
-                            rows.append((v.get("name", ""), v.get("material", ""), v.get("plate", ""),
-                                         v.get("orient", "")))
-                    s += _table(rows, ["Base part", "Material", "Plate", "Print pose"]) + "\n"
-                    break
-    plates = [p for p in sorted(glob.glob(os.path.join(pack, "**/*.3mf"), recursive=True))
-              if os.sep + "coupons" + os.sep not in p]
-    if plates:
-        s += "\nBase plates:\n\n" + "".join(f"- `{rel(p)}`\n" for p in plates)
-    stls = [p for p in sorted(glob.glob(os.path.join(pack, "**/*.stl"), recursive=True))
-            if os.sep + "coupons" + os.sep not in p]
-    if stls and not s.strip():
-        s += "\nBase STL files:\n\n" + "".join(f"- `{rel(p)}`\n" for p in stls)
-    return s or placeholder("base/pack (print list)", "cad-infra (print pack)")
+    """Every plate of the base's test stages, in print order (base/stages/plates.json, written by base/tools/stages.py)."""
+    path = "base/stages/plates.json"
+    if not os.path.exists(os.path.join(ROOT, path)):
+        return placeholder(path, who_writes(path))
+    d = json.load(open(os.path.join(ROOT, path)))
+    rows = [("0 measuring card", "`measuring_card.3mf`", "PLA, light colour", "1 h", "", "")]
+    tot, low_g, low_h = {}, 0.0, 0.0
+    for k, plates in sorted(d.items()):
+        for n, q in sorted(plates.items()):
+            rows.append((STAGE_NAMES.get(k, k), f"`{n}.3mf`", q["material"] + (", brim 5 mm" if q.get("brim") else ""), hours(q["time_h"]), f"{q['grams']:.0f} g", WAIT.get(n, "")))
+            t = tot.setdefault(q["material"], [0.0, 0.0])
+            t[0] += q["grams"]
+            t[1] += q["time_h"]
+            if q.get("low"):
+                low_g += q["grams"] - q["low"]["grams"]
+                low_h += q["time_h"] - q["low"]["time_h"]
+    s = _table(rows, ["Stage", "File", "Material", "Time", "Weight", "When"])
+    s += "\nAll stages together: " + ", ".join(f"{m} {t[0] / 1000:.1f} kg in {t[1]:.0f} h" if t[0] > 950 else f"{m} {t[0]:.0f} g in {t[1]:.0f} h" for m, t in sorted(tot.items())) + ".\n"
+    if low_g:
+        s += (f"\nTo save plastic: the deck, the rails and the side plates of stage 4 may be printed with 30 % infill and more walls. That saves {low_g / 1000:.1f} kg and "
+              f"{low_h:.0f} hours. The table with the settings is on page 2 of the sheet of stage 4. Everything else stays at 100 %.\n")
+    return s
+
+
+def d_stage(args, level):
+    """One test stage of the base: the text and pictures of its sheet (base/tools/stage_kit.py sheet_md), so the guide and
+    the printed sheet always say the same."""
+    n = args[0]
+    path = f"base/stages/{n}/img/{n}.md"
+    if not os.path.exists(os.path.join(ROOT, path)):
+        return placeholder(path, "cad (base/tools/stages.py)")
+    md = demote(open(os.path.join(ROOT, path), encoding="utf-8").read(), level + 1, os.path.join(ROOT, os.path.dirname(path)))
+    head, _, rest = md.partition("\n")
+    return f"\n{head}\n\nFiles: `base/stages/{n}`. The same text to print: `{n}.pdf` in that folder.\n{rest}\n"
 
 
 def d_includeglob(args, level):
@@ -311,7 +310,7 @@ def d_date(args, level):
     return f"\nBuilt {now.strftime('%Y-%m-%d %H:%M')} Sydney time from commit `{commit}`.\n"
 
 
-DIRECTIVES = {"include": d_include, "ballistics": d_ballistics, "exists": d_exists, "includeglob": d_includeglob, "imageglob": d_imageglob, "csv": d_csv, "image": d_image, "printlist": d_printlist, "assumed": d_assumed,
+DIRECTIVES = {"include": d_include, "ballistics": d_ballistics, "exists": d_exists, "includeglob": d_includeglob, "imageglob": d_imageglob, "csv": d_csv, "image": d_image, "printlist": d_printlist, "stage": d_stage, "assumed": d_assumed,
               "status": d_status, "date": d_date}
 
 
@@ -414,6 +413,8 @@ def build_pdf(md, out=None, doc_title=TITLE):
     for i in (4, 5, 6):
         hs[i] = ParagraphStyle(f"h{i}", parent=body, fontName="Sans-Bold", fontSize=9.5, leading=12,
                                spaceBefore=4, spaceAfter=2)
+    for i in range(1, 7):
+        hs[i].keepWithNext = 1                 # no heading alone at the foot of a page
     code = ParagraphStyle("code", fontName="Mono", fontSize=7.5, leading=9, textColor=k, leftIndent=4 * mm,
                           spaceAfter=5)
     toc_styles = [ParagraphStyle("toc1", parent=body, fontSize=10, leading=13),
@@ -459,7 +460,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
         lens = [max(4, min(60, max(len(plain(r[i])) for r in rows))) for i in range(ncol)]
         # never narrower than the longest word in the column (about 0.55 em per character at 8 pt)
         def wmin(c):
-            words = plain(c).split() or [""]
+            words = [q for q in plain(c).split(" ") if q] or [""]
             return max(len(w) for w in words) * (5.0 if "`" in c else 4.6) + 8
         mins = [max(wmin(r[i]) for r in rows) for i in range(ncol)]
         tot = sum(lens)
@@ -486,13 +487,40 @@ def build_pdf(md, out=None, doc_title=TITLE):
                                ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2)]))
         return t
 
-    def image_flow(path, caption):
+    PIC = re.compile(r'^!\[([^\]]*)\]\((\S+?)(?: "(\d+) mm")?\)$')       # a title such as "96 mm" is the width on paper
+
+    def cell_image(c, width):
+        """A picture in a table cell (pictures side by side), or None."""
+        m = PIC.match(c)
+        if not m or not os.path.exists(os.path.join(ROOT, m.group(2))):
+            return None
+        from reportlab.lib.utils import ImageReader
+        iw, ih = ImageReader(os.path.join(ROOT, m.group(2))).getSize()
+        w = min(width - 6, float(m.group(3) or 1000) * mm)
+        return Image(os.path.join(ROOT, m.group(2)), width=w, height=w * ih / iw)
+
+    def picture_row(rows):
+        """A table whose first row is pictures: no grid, the captions under them."""
+        n = len(rows[0])
+        ws = [min(W / n, float((PIC.match(c).group(3) if PIC.match(c) else None) or 1000) * mm + 6) for c in rows[0]]
+        data = [[cell_image(c, w) or Paragraph(inline(c), small) for c, w in zip(rows[0], ws)]] + [[Paragraph(inline(c), small) for c in r] for r in rows[1:]]
+        t = Table(data, colWidths=ws)
+        t.setStyle(TableStyle([("FONTNAME", (0, 0), (-1, -1), "Sans"), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2),
+                               ("NOSPLIT", (0, 0), (-1, -1))]))
+        return t
+
+    def image_flow(path, caption, width_mm=None):
         full = os.path.join(ROOT, path)
         try:
             from reportlab.lib.utils import ImageReader
             iw, ih = ImageReader(full).getSize()
         except Exception:
             return [Paragraph(inline(f"(picture missing: {path})"), body)]
+        if width_mm:
+            w = min(W, width_mm * mm)
+            pic = Image(full, width=w, height=w * ih / iw)
+            pic.keepWithNext = 1                   # heading, picture and caption stay together (one flat group: nested ones split again)
+            return [pic, Paragraph(inline(caption), small) if caption else Spacer(1, 1), Spacer(1, 4)]
         maxh = 200 * mm
         if iw > 1.6 * ih and iw > 1500:
             # wide diagram: turn it a quarter turn and give it a page of its own
@@ -561,10 +589,10 @@ def build_pdf(md, out=None, doc_title=TITLE):
             story.append(PageBreak())
             i += 1
             continue
-        mi = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", s)
+        mi = PIC.match(s)
         if mi:
             flush()
-            story.extend(image_flow(mi.group(2), mi.group(1)))
+            story.extend(image_flow(mi.group(2), mi.group(1), float(mi.group(3)) if mi.group(3) else None))
             i += 1
             continue
         if s.startswith("|"):
@@ -576,7 +604,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
                     rows.append([c.strip() for c in r.strip("|").split("|")])
                 i += 1
             if rows:
-                story.append(table_flow(rows))
+                story.append(picture_row(rows) if all(PIC.match(c) for c in rows[0]) else table_flow(rows))
                 story.append(Spacer(1, 5))
             continue
         ml = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", line)
@@ -624,10 +652,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
     return tmp
 
 
-APPENDICES = [
-    # (repo path or glob, bookmark title). Missing files are skipped.
-    ("base/out/d51/guide.pdf", "Appendix: D51 base build sheet (base pipeline)"),
-]
+APPENDICES = []       # (repo path or glob, bookmark title). Missing files are skipped. The base's stages are section 5 now
 
 
 def append_pdfs(main):

@@ -213,7 +213,7 @@ E += steps(["Power loop plug OUT.",
             "Pod: cap off (one screw), slide the arm head outward off its coupler; pull up to 35 mm of the leads out through the rail slot from the service loop (the slot grips them: a firm, steady pull). Auger: lift the lock wire's tail out of its slot with a knife tip, pull the wire out with pliers, slide the auger off; the motor slides out of the tube's front.",
             "Lid, deploy couplers, deploy motor: push the lid 4 mm back and lift it off. With cap and pod off, take the coupler's round Ø8 end with pliers (a bit of tape round it) and pull it straight out; hold the motor down with a finger. Then the motor lifts out upward; its wires come with it once their two joints on DRV#1 are undone.",
             "Decks: undo the joints of step 4.%d and the drill leads on DRV#2, then pull both decks aft together (the wedge lets go; lift deck 1's front tongue out of its slot)." % ST["joints"]])
-E += [img(OUT + "/review/r07_exploded.png", 95), PageBreak()]
+E += [img(OUT + "/review/r07_exploded.png", 78), PageBreak()]
 E += [p("6. Wiring rules (read before you solder)", H2)]
 E += steps(["XIAO 3V3 goes to the DRV8833 SLP / nSLEEP / EEP pad, never VCC or VIN (meter check: the pad must not beep to VM).",
             "The Schottky diode sits at the XIAO: MP1584 OUT+ to its anode, its striped end (cathode) to XIAO 5V.",

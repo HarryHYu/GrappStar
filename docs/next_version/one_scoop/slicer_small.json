@@ -1,0 +1,124 @@
+{
+ "scoop_3kg_rover": {
+  "file": "scoop_3kg_rover_PLA.3mf",
+  "plastic": "PLA",
+  "parts": 1,
+  "moved_mm": 0.0,
+  "changed": [
+   "brim_type",
+   "brim_width",
+   "sparse_infill_density",
+   "sparse_infill_pattern",
+   "wall_loops"
+  ],
+  "program": "02.09.02.65",
+  "warnings": [],
+  "log": [],
+  "moved_in_program_mm": 0.0,
+  "time_h": 2.58,
+  "grams": 52.2,
+  "filament": "PLA",
+  "printer": "Bambu Lab X2D",
+  "nozzle": "1",
+  "gcode_says": {
+   "printer_model": "Bambu Lab X2D",
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "print_settings_id": "0.20mm Standard @BBL X2D",
+   "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+   "filament_type": "PLA",
+   "nozzle_diameter": "0.4,0.4",
+   "layer_height": "0.2",
+   "sparse_infill_density": "100%",
+   "wall_loops": "4",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "filled": {
+   "scoop_3kg_rover": 0.993
+  },
+  "supports": {},
+  "on_the_plate_mm2": {
+   "scoop_3kg_rover": 559.4
+  },
+  "brim": {
+   "scoop_3kg_rover": {
+    "wide": 7.71,
+    "to_other_part": 99.0,
+    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "ring_there": 1.0
+   }
+  },
+  "notes": [],
+  "printed_box": [
+   82.4,
+   65.6,
+   173.6,
+   190.4
+  ],
+  "bad": []
+ },
+ "scoop_5kg_rover": {
+  "file": "scoop_5kg_rover_PLA.3mf",
+  "plastic": "PLA",
+  "parts": 1,
+  "moved_mm": 0.0,
+  "changed": [
+   "brim_type",
+   "brim_width",
+   "sparse_infill_density",
+   "sparse_infill_pattern",
+   "wall_loops"
+  ],
+  "program": "02.09.02.65",
+  "warnings": [],
+  "log": [
+   "Detected missing Voronoi vertex, input polygons will be rotated back and forth."
+  ],
+  "moved_in_program_mm": 0.0,
+  "time_h": 3.36,
+  "grams": 79.23,
+  "filament": "PLA",
+  "printer": "Bambu Lab X2D",
+  "nozzle": "1",
+  "gcode_says": {
+   "printer_model": "Bambu Lab X2D",
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "print_settings_id": "0.20mm Standard @BBL X2D",
+   "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+   "filament_type": "PLA",
+   "nozzle_diameter": "0.4,0.4",
+   "layer_height": "0.2",
+   "sparse_infill_density": "100%",
+   "wall_loops": "4",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "filled": {
+   "scoop_5kg_rover": 0.994
+  },
+  "supports": {},
+  "on_the_plate_mm2": {
+   "scoop_5kg_rover": 706.0
+  },
+  "brim": {
+   "scoop_5kg_rover": {
+    "wide": 7.71,
+    "to_other_part": 99.0,
+    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "ring_there": 1.0
+   }
+  },
+  "notes": [],
+  "printed_box": [
+   74.9,
+   56.4,
+   181.1,
+   199.6
+  ],
+  "bad": []
+ }
+}

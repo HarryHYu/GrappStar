@@ -150,3 +150,15 @@ Without the battery, like the rival, which uses the battery of its rover. Comput
 ## 8. Not checked
 
 Print settings and strength across the layers, the trigger parts in detail, wear of the nose, the way home into the launcher, the strength of 0.6 mm line, stones, roots, slopes, and a side view only for the digging. The steel nose file is a template for cutting, not for printing.
+
+## 9. Check of the joint scoop (team C, `one_scoop/`)
+
+`sums/check_joint.py`, results in `sums/check_joint.txt`. Weights, blade area and balance of my wide head and of the joint scoop are carried over correctly (balance within 8 mm of the drawing). Their published table comes out again within a few percent. With the thin skin error (section 2) mended, share of soils in which it digs in, their program with measured hardness, 30 soils each:
+
+| Front edge | Dry sand | Damp sand | Dug bed | Settled loam, lawn |
+|---|---|---|---|---|
+| 0.5 mm, as printed | 70 -> 67 % | 20 -> 3 % | 20 -> 0 % | 0 % |
+| 0.3 mm | 90 -> 90 % | 70 -> 23 % | 83 -> 17 % | 17 to 27 -> 0 % |
+| 0.2 mm, freshly filed | 97 -> 90 % | 87 -> 57 % | 100 -> 70 % | 83 to 90 -> 0 % |
+
+The mended rule (full lid from 50 mm of cover) is a guess. In my own sum, which leaves hardness out, it still digs in everywhere in the first three soils.

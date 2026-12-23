@@ -10,7 +10,7 @@ def section(p,x):
     if x>.337*p['L']: a+=p['strip']*(p['tc']-p['tp'])
     return a/1e6,w/1e3
 def deep(p,S,E):
-    gam,c,tand,kp,nq,k0,adh,qc=S; d=0.; stick=0.
+    gam,c,tand,kp,nq,k0,adh,qc,top=S; d=0.; stick=0.
     while E>0 and d<.12:
         a,w=section(p,d*1000+.5); q=qc*(min(1,d/.1) if c<400 else 1); stick+=2*w*.001*(adh*c+gam*d*k0*tand); E-=(q*a+stick)*.001; d+=.001
     return d

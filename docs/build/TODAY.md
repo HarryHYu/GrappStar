@@ -8,7 +8,7 @@ No battery, no springs, no soldering, no measuring. **Print no launcher part tod
 
 ![Which way to turn the drill](today/bite.png)
 
-Take one printed drill of the dart, a ruler and a phone. No motor, no wires.
+Take one printed drill of the dart, a ruler, a phone. No motor.
 
 Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.
 
@@ -22,7 +22,7 @@ File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`
 
 Open it in Bambu Studio. Printer X2D, 0.4 nozzle, plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports. Turn nothing. Print.
 
-About 5 hours and 190 g. (With 15 % grid inside: 3.7 hours and 121 g, that works too.)
+About 5 hours and 190 g. (15 % grid also works: 3.7 hours, 121 g.)
 
 ### 3. While it prints: one photo, five things, one ruler
 
@@ -53,6 +53,8 @@ File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, 0.2 mm, no s
 
 **Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Next dry afternoon: the garden test, sheet 4 in this folder. The letter to the police goes to an adult today.
+Next dry afternoon: the garden test, sheet 5 in this folder. To an adult today: sheets 1 and 10.
+
+Printer free? The small dart plate, sheet 7: only pieces 3 and 4, no battery.
 
 Printing times are calculated. The pictures are drawn by a computer.

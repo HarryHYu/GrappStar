@@ -1,10 +1,8 @@
 """Takes the finished pictures and films from docs/media, makes them small enough for the web and puts them into site/media.
-Also copies the papers of the build page into site/papers when their source is newer, and makes their small pictures.
-python site/src/media.py          needs PIL and pypdf (kedge/.venv has both), ffmpeg and pdftoppm. Then run site/src/build.py: the pages take what is there.
+python site/src/media.py          needs PIL (kedge/.venv has it) and ffmpeg. Then run site/src/build.py: the pages take what is there.
 Files that do not exist yet are left out, and the pages then show the older picture or nothing."""
-import os, subprocess, tempfile
+import os, subprocess
 from PIL import Image
-from pypdf import PdfWriter
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), 'media')
@@ -50,28 +48,3 @@ for name in FILMS:
         im.thumbnail((1280, 1280), Image.LANCZOS)
         im.save(k, quality=80, optimize=True, progressive=True)
         print(k, im.size, os.path.getsize(k) // 1024, 'KB')
-
-# paper on the site : (its source, name of the small picture)
-ROOT = os.path.dirname(os.path.dirname(HERE))
-PAPERS = {
-    'know-your-machine': ('docs/learn/KNOW_YOUR_MACHINE.pdf', 'know', 'GrappStar: know your machine'),
-    'test-sheets': ('testkit/protocols/ALL_SHEETS.pdf', 'tests', 'GrappStar: test sheets'),
-    'mounting-sheet': ('docs/rover/MOUNTING_SHEET.pdf', 'mount', 'GrappStar: the launcher on the rover'),
-    'test-day-card': ('docs/safety/TEST_DAY_CARD.pdf', 'day', 'GrappStar: test day card'),
-    'hazards': ('docs/safety/HAZARD_ANALYSIS.pdf', 'hazard', 'GrappStar: what can go wrong'),
-    'weekend-test': ('docs/next_version/tests/WEEKEND_TEST.pdf', 'weekend', 'GrappStar: three weekend tests for the next version'),
-}
-for name, (src, thumb, title) in PAPERS.items():
-    a, b = os.path.join(ROOT, src), os.path.join(os.path.dirname(HERE), 'papers', name + '.pdf')
-    if not newer(a, b):
-        continue
-    w = PdfWriter(clone_from=a)                                       # the same pages, with a title a browser tab can show
-    w.metadata = {'/Title': title}
-    w.write(b)
-    with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(['pdftoppm', '-f', '1', '-l', '1', '-r', '110', '-png', '-singlefile', b, tmp + '/p'], check=True)
-        im = Image.open(tmp + '/p.png').convert('RGB')
-        k = max(424 / im.width, 600 / im.height)                    # a sheet that lies on its side shows its left part
-        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).crop((0, 0, 424, 600))
-        im.save(f'{OUT}/paper-{thumb}.webp', quality=80, method=6)
-    print(b, os.path.getsize(b) // 1024, 'KB')

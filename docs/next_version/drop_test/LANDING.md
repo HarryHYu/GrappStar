@@ -66,7 +66,7 @@ Pressing is harmless. Bending is the danger, and it rests on a guess: a sideways
 
 ## 5. A warning that belongs to the whole project
 
-A heavy thing with a point that flies and lands point first is, for the law in some countries, a **lawn dart**. The USA banned their sale in 1988 because of the risk that they go through a child's skull; the rule names the mix of weight, thin long shaft and speed [4]. I did not find the Australian rule. **Before anyone throws a dart with a spike, this must be asked, together with the question to the registry.** The drop test is not a throw: the spike runs on two strings and nobody stands near.
+A heavy thing with a point that flies and lands point first is, for the law in some countries, a **lawn dart**. The USA banned their sale in 1988 because of the risk that they go through a child's skull; the rule names the mix of weight, thin long shaft and speed [4]. I could not confirm the Australian rule. More, with numbers: `docs/safety/THROWN_POINTS.md`. **Before anyone throws a dart with a spike, this must be asked, together with the question to the registry.** The drop test is not a throw: the spike runs on two strings and nobody stands near.
 
 ## 6. What next
 

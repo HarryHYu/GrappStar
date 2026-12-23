@@ -216,7 +216,7 @@ const TESTS = {
       { pick: "ended", q: "What ended the pull?" }, { num: "peak_kg" }]
   },
   S4: {
-    kilos: "Stop at 7 kg. With the line tied to the cart itself stop at 2.5 kg.",
+    kilos: "Stop at 5.5 kg: the cart can tip. With the line tied to the cart itself stop at 2.5 kg.",
     name: "Winch rescue", q: "Does the hand winch pull the stuck cart out?", now: "Possible when the winch, its foot, the short crank and the test cart are printed.", time: "1 hour", unit: "pulls", soil: true,
     steps: ["Cart, winch and sand bags: 3 kg together. The line leaves low, 47 mm above the ground.", "Pull 0: tie the line to the cart itself and wind. The cart must stand still. If it moves, your hand pushes it.", "Pull 1: on the floor, line to a table leg.", "Pulls 2 to 4: cart dug in to the axles, anchor 1.5 m in front. The stick is 2 cm thick and 20 cm deep.", "Other hand presses the cart down. Wind slowly. Read the highest kg, then measure how far cart and anchor moved.", "The order is fixed."],
     safe: ["Never let go of the crank while the line is tight: it spins back. Pencil in first.", "Stop when a wheel lifts or the plastic turns white.", "Glasses on. Nobody in line with the line."],

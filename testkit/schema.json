@@ -451,7 +451,7 @@
     {"name": "kind", "label": "Which pull", "unit": "", "type": "pick", "scope": "same", "choices": [["tied", "0. line tied to the cart itself"], ["floor", "1. on the floor, line to a table leg"], ["free", "2. dug in, wheels free, stick"], ["locked", "3. dug in, wheels locked, stick"], ["other", "4. dug in, wheels free, screw or scoop"]], "required": true},
     {"name": "nr", "label": "Number of this try", "unit": "", "type": "whole", "scope": "try", "min": 1, "max": 999, "required": true},
     {"name": "guess", "label": "Your own guess", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 50, "may_miss": "Type your own guess first. Only then the page shows ours.", "required": true},
-    {"name": "peak_kg", "label": "Highest pull", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 30, "usual_min": 0, "usual_max": 7, "required": true},
+    {"name": "peak_kg", "label": "Highest pull", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 30, "usual_min": 0, "usual_max": 5.5, "required": true},
     {"name": "cart_cm", "label": "The cart moved", "unit": "cm", "type": "number", "scope": "try", "min": 0, "max": 300, "usual_min": 0, "usual_max": 150, "required": true},
     {"name": "slip_cm", "label": "The anchor slipped", "unit": "cm", "type": "number", "scope": "try", "min": 0, "max": 300, "usual_min": 0, "usual_max": 150, "required": true},
     {"name": "gave", "label": "What gave way?", "unit": "", "type": "pick", "scope": "try", "choices": [["nothing", "nothing"], ["anchor", "the anchor"], ["wheel", "a wheel lifted"], ["line", "the line"], ["part", "a printed part"], ["hand", "my hand"]], "required": true},

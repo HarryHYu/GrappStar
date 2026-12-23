@@ -472,6 +472,7 @@ const JUDGE = {
     if (!o.hand) out.more.push("The line was not yet tied to the cart itself. So nobody knows whether your hand pushes the cart.");
     if (last.kind !== "free") out.more.push("One try of this kind gives no verdict.");
     if (f) out.more.push("Came out means: moved 40 cm or more, and the anchor slipped less than 10 cm.");
+    if (last.kind === "locked" && num(last.peak_kg) >= S.winch_stop_kg.locked && num(last.cart_cm) < 1) out.more.push("Over 5.5 kg, did not move. That is a result.");
     if (last.gave === "part") out.stop.push("A printed part gave way. Photo first. Do not wind on.");
     if (A.R.T0.luggage && A.R.T0.luggage.used) out.more.push(SCALE);
     return out;

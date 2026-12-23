@@ -21,7 +21,7 @@
 | launch_winch_key_l | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | launch_winch_key_r | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | motor_plate | motor | PLA | 1 | 224.3 | 224.3 | Motor plate with its deck foot, ribs and the main gear's d26 stub, one print on its back face, no support |
-| winch_bracket | winch | PLA | 1 | 259.4 | 259.4 | Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
+| winch_bracket | winch | PLA | 1 | 285.9 | 285.9 | Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
 | winch_frame | winch | PLA | 1 | 129.6 | 129.6 | Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), stands on a table on its floor; prints standing on its bolting face, no support |
 | winch_idler_1 | winch | PLA | 1 | 43.6 | 43.6 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
 | winch_idler_2 | winch | PLA | 1 | 43.6 | 43.6 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
@@ -58,7 +58,7 @@
 
 | material | parts | mass g | filament m (1.75 mm) |
 |---|---|---|---|
-| PLA | 24 | 2929 | 982.1 |
+| PLA | 24 | 2956 | 991.0 |
 | PPA-CF | 21 | 859 | 285.8 |
 | TPU | 4 | 52 | 17.9 |
 

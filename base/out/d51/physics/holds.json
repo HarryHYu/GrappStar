@@ -118,12 +118,12 @@
    "case": "75 N tow",
    "what": "gear stand: pull on the hardest loaded deck screw",
    "load": "tooth force 87 N",
-   "value": 32.3,
+   "value": 79.5,
    "unit": "N",
    "allowed": 600.0,
-   "sf": 18.6,
+   "sf": 7.5,
    "plate": "4a",
-   "sf_low": 14.9
+   "sf_low": 6.0
   },
   {
    "case": "75 N tow",
@@ -162,12 +162,12 @@
    "case": "fuse pins break",
    "what": "gear stand: pull on the hardest loaded deck screw",
    "load": "tooth force 271 N",
-   "value": 100.6,
+   "value": 247.0,
    "unit": "N",
    "allowed": 600.0,
-   "sf": 6.0,
+   "sf": 2.4,
    "plate": "4a",
-   "sf_low": 4.8
+   "sf_low": 1.9
   },
   {
    "case": "fuse pins break",

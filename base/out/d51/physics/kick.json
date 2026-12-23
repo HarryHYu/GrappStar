@@ -90,7 +90,7 @@
   ]
  },
  "stage 5": {
-  "mass_kg": 5.18,
+  "mass_kg": 5.2,
   "centre_x_mm": -54,
   "rows": [
    {
@@ -106,7 +106,7 @@
       "front right": 0.1,
       "front left": 0.8
      },
-     "slide_mm": 8.9,
+     "slide_mm": 8.8,
      "tilt_when_the_dart_leaves_deg": 0.0
     },
     "shot_without_weight": {
@@ -116,7 +116,7 @@
       "front right": 0.1,
       "front left": 0.8
      },
-     "slide_mm": 8.9,
+     "slide_mm": 8.8,
      "tilt_when_the_dart_leaves_deg": 0.0
     },
     "ok": true
@@ -126,11 +126,11 @@
     "weight_kg": 0,
     "crank_n": 27.9,
     "crank_needs_kg": 0.0,
-    "crank_over_the_top_needs_kg": 4.5,
+    "crank_over_the_top_needs_kg": 4.4,
     "shot": {
      "hop_mm": {
-      "rear right": 10.4,
-      "rear left": 12.4,
+      "rear right": 10.3,
+      "rear left": 12.3,
       "front right": 0.3,
       "front left": 4.1
      },
@@ -139,8 +139,8 @@
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 10.4,
-      "rear left": 12.4,
+      "rear right": 10.3,
+      "rear left": 12.3,
       "front right": 0.3,
       "front left": 4.1
      },
@@ -157,22 +157,22 @@
     "crank_over_the_top_needs_kg": 8.5,
     "shot": {
      "hop_mm": {
-      "rear right": 16.4,
-      "rear left": 22.3,
+      "rear right": 16.3,
+      "rear left": 22.1,
       "front right": 1.4,
-      "front left": 8.5
+      "front left": 8.4
      },
-     "slide_mm": 2.3,
+     "slide_mm": 2.4,
      "tilt_when_the_dart_leaves_deg": 0.02
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 16.4,
-      "rear left": 22.3,
+      "rear right": 16.3,
+      "rear left": 22.1,
       "front right": 1.4,
-      "front left": 8.5
+      "front left": 8.4
      },
-     "slide_mm": 2.3,
+     "slide_mm": 2.4,
      "tilt_when_the_dart_leaves_deg": 0.02
     },
     "ok": true

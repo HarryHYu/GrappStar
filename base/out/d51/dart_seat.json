@@ -5,27 +5,27 @@
   "ok": true
  },
  "back 0.1": {
-  "overlap_mm3": 12.22,
+  "overlap_mm3": 16.13,
   "must_touch": true,
   "ok": true
  },
  "down 0.1": {
-  "overlap_mm3": 75.42,
+  "overlap_mm3": 71.27,
   "must_touch": true,
   "ok": true
  },
  "left 0.4": {
-  "overlap_mm3": 78.47,
+  "overlap_mm3": 90.21,
   "must_touch": true,
   "ok": true
  },
  "right 0.4": {
-  "overlap_mm3": 81.48,
+  "overlap_mm3": 62.86,
   "must_touch": true,
   "ok": true
  },
  "up 1": {
-  "overlap_mm3": 0.0,
+  "overlap_mm3": -0.0,
   "must_touch": false,
   "ok": true
  },

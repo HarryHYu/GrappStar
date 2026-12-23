@@ -1443,14 +1443,14 @@
    "printed": false,
    "fails": [],
    "warns": [
-    "35 shells"
+    "30 shells"
    ],
    "status": "NoError",
-   "volume_mm3": 151547.26,
-   "area_mm2": 128922.28,
+   "volume_mm3": 150423.18,
+   "area_mm2": 128266.89,
    "mass_g": null,
-   "shells": 35,
-   "genus": 41
+   "shells": 30,
+   "genus": 37
   },
   {
    "name": "winch_shaft",
@@ -1754,9 +1754,9 @@
     "overhang 128.0 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 209187.44,
-   "area_mm2": 62029.54,
-   "mass_g": 259.39,
+   "volume_mm3": 230558.21,
+   "area_mm2": 66222.64,
+   "mass_g": 285.89,
    "shells": 1,
    "genus": 7,
    "stl_watertight": true,
@@ -1765,9 +1765,9 @@
     217.98,
     42.8
    ],
-   "bed_contact_mm2": 18814.4,
+   "bed_contact_mm2": 18588.3,
    "overhang_mm2": 128.0,
-   "overhang_frac": 0.0021
+   "overhang_frac": 0.0019
   },
   {
    "name": "winch_sw_index",
@@ -2543,11 +2543,11 @@
   {
    "a": "launch_sw_seated",
    "b": "launch_dart",
-   "max_vol_mm3": 0.479,
-   "n_states": 81,
-   "worst_state": 1277,
-   "phase": "cock",
-   "t": 10.433333333333334,
+   "max_vol_mm3": 0.421,
+   "n_states": 77,
+   "worst_state": 32259,
+   "phase": "re_cock",
+   "t": 78.69,
    "why": "the dart's pod presses the nub"
   },
   {
@@ -2745,6 +2745,30 @@
    "note": ""
   },
   {
+   "a": "winch_frame",
+   "b": "winch_bracket",
+   "rule": "winch_bracket / winch_frame",
+   "min_mm": 1.5,
+   "gap": 3.382,
+   "ok": true,
+   "worst_state": 0,
+   "phase": "load",
+   "why": "gear stand in front of the winch frame: they stand on different parts",
+   "note": ""
+  },
+  {
+   "a": "motor_plate",
+   "b": "winch_bracket",
+   "rule": "winch_bracket / motor_*",
+   "min_mm": 0.5,
+   "gap": 1.0,
+   "ok": true,
+   "worst_state": 0,
+   "phase": "load",
+   "why": "ribs of the gear stand behind the motor unit",
+   "note": ""
+  },
+  {
    "a": "winch_idler_1",
    "b": "winch_idler_bar",
    "rule": "winch_idler_[123] / winch_idler_bar",
@@ -2826,15 +2850,15 @@
  ],
  "stats": {
   "chunked_parts": 7,
-  "chunks": 136,
-  "triangles": 437182,
+  "chunks": 128,
+  "triangles": 407384,
   "envelope_cleared_pairs": 666,
   "cropped_pairs": 50,
   "substates": 36479,
-  "candidate_pair_states": 1041055,
-  "distinct_poses": 645618,
+  "candidate_pair_states": 1041056,
+  "distinct_poses": 645619,
   "exact_items": 526982,
-  "exact_chunk_pairs": 825538,
+  "exact_chunk_pairs": 819328,
   "busiest_pairs": [
    {
     "a": "winch_collar",
@@ -2897,19 +2921,19 @@
     "chunk_pairs": 26283
    },
    {
-    "a": "launch_rail_front",
-    "b": "launch_dart",
-    "poses": 3008,
-    "chunk_pairs": 22966
-   },
-   {
     "a": "winch_drum",
     "b": "winch_finger_drum",
     "poses": 20539,
     "chunk_pairs": 20539
+   },
+   {
+    "a": "launch_rail_front",
+    "b": "launch_dart",
+    "poses": 3008,
+    "chunk_pairs": 18929
    }
   ],
-  "clearance_evals": 146908,
+  "clearance_evals": 231675,
   "given_states": 1970
  },
  "contact_graph": {
@@ -3298,7 +3322,6 @@
   ],
   "winch_frame": [
    "launch_rail_rear",
-   "winch_bracket",
    "winch_bushing",
    "winch_finger_collar",
    "winch_finger_drum"
@@ -3313,7 +3336,6 @@
   ],
   "winch_bracket": [
    "frame_deck_1",
-   "winch_frame",
    "winch_idler_1",
    "winch_idler_2",
    "winch_idler_3",
@@ -3400,19 +3422,19 @@
  ],
  "mesh_fails": [],
  "timing": {
-  "world": 2.3,
-  "chunks": 0.85,
-  "broad": 62.71,
-  "static": 0.43,
-  "exact": 784.47,
-  "clearance": 980.83,
-  "floating": 1.74,
-  "checks": 6.29,
-  "meshes": 2.98
+  "world": 2.24,
+  "chunks": 0.53,
+  "broad": 54.06,
+  "static": 0.37,
+  "exact": 718.48,
+  "clearance": 957.53,
+  "floating": 1.17,
+  "checks": 3.39,
+  "meshes": 2.38
  },
  "static_fails": [],
  "clean": true,
- "seconds": 1842.6,
+ "seconds": 1740.2,
  "settings": {
   "dt": 0.1,
   "max_mm": 0.5,

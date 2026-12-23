@@ -1,6 +1,6 @@
 # Print sheet
 
-Generated 2026-12-22 22:38. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are the ones of the test stages in base/stages: print them in the order of the stage sheets (1 to 5). Time and weight of a plate come from the slicer. The parts table lists the finished machine: volume, and mass at 100 % infill; its times are rough estimates for one part alone.
+Generated 2026-12-23 00:17. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are the ones of the test stages in base/stages: print them in the order of the stage sheets (1 to 5). Time and weight of a plate come from the slicer. The parts table lists the finished machine: volume, and mass at 100 % infill; its times are rough estimates for one part alone.
 
 ## Parts
 
@@ -8,7 +8,7 @@ Generated 2026-12-22 22:38. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are t
 |---|---|---|---|---|---|---|---|---|
 | frame_deck_1 | PLA | 1 | 238.8 x 226.8 x 30.0 | 449.6 | 557.5 | 14.08 | 523 | no (short bridges only, sliced and looked at) |
 | launch_rail_front | PLA | 1 | 56.0 x 150.0 x 224.3 | 265.0 | 328.6 | 9.74 | 883 | no (short bridges only, sliced and looked at) |
-| winch_bracket | PLA | 1 | 215.9 x 218.0 x 42.8 | 209.2 | 259.4 | 6.75 | 128 | no (short bridges only, sliced and looked at) |
+| winch_bracket | PLA | 1 | 215.9 x 218.0 x 42.8 | 230.6 | 285.9 | 7.41 | 128 | no (short bridges only, sliced and looked at) |
 | drum_coupler | PLA | 1 | 115.0 x 115.0 x 60.0 | 187.9 | 233.1 | 6.22 | 1987 | no (short bridges only, sliced and looked at) |
 | motor_plate | PLA | 1 | 138.0 x 189.0 x 45.0 | 180.9 | 224.3 | 5.90 | 94 | no |
 | launch_rail_rear | PLA | 1 | 45.1 x 100.0 x 212.8 | 175.7 | 217.8 | 6.90 | 951 | no (short bridges only, sliced and looked at) |
@@ -129,7 +129,7 @@ Generated 2026-12-22 22:38. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are t
 | 4_launcher/4f_moving_try.3mf | PLA, brim | launch_carriage, launch_carriage_yoke, launch_big_gear, launch_drive_gear, launch_sleeve, launch_gear_stub, spring_pin x4 | 459 | 15.7 |
 | 4_launcher/4g_bumpers.3mf | TPU | bumper x2 | 49 | 3.8 |
 | 4_launcher/4h_moving_final.3mf | PPA-CF, brim | launch_carriage, launch_carriage_yoke, launch_big_gear, launch_drive_gear, launch_sleeve, launch_gear_stub, spring_pin x4 | 444 | 19.2 |
-| 5_all_together/5a_gear_stand.3mf | PLA | winch_bracket | 261 | 5.8 |
+| 5_all_together/5a_gear_stand.3mf | PLA | winch_bracket | 288 | 6.5 |
 | 5_all_together/5b_three_gears.3mf | PLA | winch_idler x3, winch_idler_bar, lever x3, frame_ebay_esp_clamp | 174 | 4.9 |
 | 5_all_together/5c_main_gear_lid.3mf | PLA | drum_coupler, frame_ebay_lid | 291 | 7.2 |
 | 5_all_together/5d_box.3mf | PLA | frame_ebay | 173 | 5.5 |
@@ -137,7 +137,7 @@ Generated 2026-12-22 22:38. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are t
 
 ## Totals on the plates
 
-- PLA: 61 objects on 17 plates, 4349 g, about 1458.2 m of 1.75 mm filament, 113.8 h
+- PLA: 61 objects on 17 plates, 4376 g, about 1467.3 m of 1.75 mm filament, 114.5 h
 - PPA-CF: 25 objects on 5 plates, 885 g, about 294.4 m of 1.75 mm filament, 36.3 h
 - TPU: 4 objects on 2 plates, 54 g, about 18.6 m of 1.75 mm filament, 4.3 h
 

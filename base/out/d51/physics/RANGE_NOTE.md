@@ -17,8 +17,8 @@ Cocking 2 springs: 3.07 N m at the main shaft, 1.55 N m at the motor's white whe
 Stopping the carriage, 2 springs: 3.82 J into the two TPU bumpers: 23.1 mm and 331 N if the TPU is soft, 16.4 mm and 467 N if hard (40 mm is all there is).
 The dart is pushed with up to 25.4 g (50.2 ms stroke). The line is taut at the shot and pulls the drum round with at most 7.7 N.
 
-Winch: line 5.1 to 7.5 cm/s at free speed. A 50 N tow needs 0.67 N m at the white wheel (2.68 A) with a full drum. The most the drive can pull before the pins break or the motor stops: 170 N (full drum) to 246 N (empty).
-Tension law for the firmware: T_dart = 18.9 x (29 / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).
+Winch: line 5.1 to 7.5 cm/s at free speed. A 50 N tow needs 0.82 N m at the white wheel (2.94 A) with a full drum. The most the drive can pull before the pins break or the motor stops: 139 N (full drum) to 202 N (empty).
+Tension law for the firmware: T_dart = 15.4 x (29 / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).
 A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside 2.0 m and under 50 N inside 3.6 m (two springs).
 
 Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15, gear teeth 15, once 40):

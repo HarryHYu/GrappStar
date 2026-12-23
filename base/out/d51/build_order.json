@@ -149,8 +149,8 @@
  {
   "move": "screw gear stand x -110",
   "ok": true,
-  "free_mm": 110.0,
-  "then": ""
+  "free_mm": 86.7,
+  "then": "winch_bracket"
  },
  {
   "move": "screw motor foot x -97",

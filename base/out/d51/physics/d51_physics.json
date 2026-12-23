@@ -337,52 +337,52 @@
    "full": {
     "T_drum_n": 43.6,
     "drum_nm": 1.27,
-    "wiper_nm": 1.07,
-    "wheel_nm": 0.54,
-    "current_a": 2.44
+    "wiper_nm": 1.3,
+    "wheel_nm": 0.66,
+    "current_a": 2.65
    },
    "empty": {
     "T_drum_n": 43.6,
     "drum_nm": 0.87,
-    "wiper_nm": 0.73,
-    "wheel_nm": 0.37,
-    "current_a": 2.15
+    "wiper_nm": 0.9,
+    "wheel_nm": 0.45,
+    "current_a": 2.29
    }
   },
   "tow_50n": {
    "full": {
     "T_drum_n": 54.6,
     "drum_nm": 1.58,
-    "wiper_nm": 1.33,
-    "wheel_nm": 0.67,
-    "current_a": 2.68
+    "wiper_nm": 1.63,
+    "wheel_nm": 0.82,
+    "current_a": 2.94
    },
    "empty": {
     "T_drum_n": 54.6,
     "drum_nm": 1.09,
-    "wiper_nm": 0.92,
-    "wheel_nm": 0.46,
-    "current_a": 2.31
+    "wiper_nm": 1.12,
+    "wheel_nm": 0.57,
+    "current_a": 2.49
    }
   },
   "approach_20n_full": {
    "T_drum_n": 21.8,
    "drum_nm": 0.63,
-   "wiper_nm": 0.53,
-   "wheel_nm": 0.27,
-   "current_a": 1.97
+   "wiper_nm": 0.65,
+   "wheel_nm": 0.33,
+   "current_a": 2.08
   },
-  "k_n_per_a_full": 18.85,
-  "k_n_per_a_empty": 27.33,
+  "k_n_per_a_full": 15.45,
+  "k_n_per_a_empty": 22.4,
   "offset_n": -1.5,
   "line_at_shear_pin_n": {
-   "full": 169.6,
-   "empty": 245.9
+   "full": 138.9,
+   "empty": 201.5
   },
   "path_gain_tow": 1.091,
-  "drive_efficiency": 0.792,
+  "drive_efficiency": 0.649,
   "law": "T_dart = k_n_per_a_full x (r_full / r_pack) x (I - I_free) + offset_n",
-  "note": "motor guess: wheel 6 N m and 12 A when held, 1.5 A free; the gears to the main shaft give 1.98 x the wheel's torque; winch drive 0.792, drum 1.5 x the main shaft; the line over the sled's nose 1.09. Calibrate with the luggage scale"
+  "note": "motor guess: wheel 6 N m and 12 A when held, 1.5 A free; the gears to the main shaft give 1.98 x the wheel's torque; winch drive 0.649, drum 1.5 x the main shaft; the line over the sled's nose 1.09. Calibrate with the luggage scale"
  },
  "snatch_avoided": {
   "slack_mm": 7.8,

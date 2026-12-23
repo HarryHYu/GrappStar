@@ -1,5 +1,5 @@
 {
- "created": "2026-12-22 22:38",
+ "created": "2026-12-23 00:17",
  "bed": [
   256.0,
   256.0,
@@ -64,12 +64,12 @@
     217.98,
     42.8
    ],
-   "volume_cm3": 209.19,
-   "mass_g": 259.4,
-   "model_mass_g": 259.39,
+   "volume_cm3": 230.56,
+   "mass_g": 285.9,
+   "model_mass_g": 285.89,
    "walls": null,
    "infill": 1.0,
-   "time_h": 6.75,
+   "time_h": 7.41,
    "overhang_mm2": 128.0,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -y axis points up.",
@@ -2052,7 +2052,7 @@
     {
      "name": "winch_bracket",
      "qty": 1,
-     "volume_mm3": 209187.4,
+     "volume_mm3": 230558.2,
      "model": [
       "winch_bracket"
      ]
@@ -2063,8 +2063,8 @@
    ],
    "build_items": 1,
    "solo": false,
-   "mass_g": 261.0,
-   "time_h": 5.75,
+   "mass_g": 288.2,
+   "time_h": 6.46,
    "brim": false
   },
   {
@@ -2208,9 +2208,9 @@
  "warnings": [],
  "totals": {
   "PLA": {
-   "mass_g": 4349.2,
-   "filament_m": 1458.22,
-   "time_h": 113.81,
+   "mass_g": 4376.4,
+   "filament_m": 1467.34,
+   "time_h": 114.52,
    "count": 61,
    "plates": 17
   },

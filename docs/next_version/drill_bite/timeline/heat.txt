@@ -1,0 +1,13 @@
+hottest K above the air, turning part / case;   in brackets: parts half as heavy as guessed
+  turning free, 65 mA the pair, 25 s                            3 /   0   (4 / 1)
+  turning free, 65 mA the pair, 90 s                            6 /   2   (9 / 4)
+  a hard hole, 200 mA, 25 s                                     9 /   1   (15 / 3)
+  a hard hole, 200 mA, 90 s                                    21 /   7   (30 / 14)
+  just under the program's stop, 435 mA, 25 s                  24 /   3   (39 / 8)
+  just under the program's stop, 435 mA, 90 s                  54 /  18   (78 / 36)
+  standing still, 650 mA, 25 s                                 41 /   4   (66 / 13)
+  standing still, 650 mA, 90 s                                 92 /  30   (132 / 62)
+  hottest hole of the simulation, 57 s, mean 265 mA            28 /   4   (43 / 11)
+  just under the stop, 3 tries of 90 s, 60 s rest              83 /  43   (101 / 57)
+  just under the stop, 3 tries of 45 s, 60 s rest              56 /  25   (75 / 37)
+  standing still, 3 tries of 90 s, 60 s rest                  140 /  73   (172 / 97)

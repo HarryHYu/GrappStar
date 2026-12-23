@@ -53,7 +53,7 @@ def run():
         test(f"scoop {s} drawn", dict(scoop=sc), {**F, "sled": sl, "hL": hooks[0][0], "hR": hooks[0][1]})
         for d in [f*P.HOME for f in (.02, .08, .25, .5, .75, 1)]: test(f"scoop {s} at {d}", dict(scoop=mv(sc, (d, 0, 0))), F)
         for d in [P.HOME+e for e in (39, 89, 139, 209, 309)]: test(f"scoop {s} flies {d}", dict(scoop=mv(sc, (d, 0, 0))), {**F, "sled": mv(sl, (P.HOME, 0, 0)), "pusher": mv(pu, (P.HOME, 0, 0))})
-        for d in range(10, 520, 30): test(f"scoop {s} falls while it leaves, {d}", dict(scoop=mv(sc, (P.HOME+d, 0, -.5*9810*math.cos(P.T)*(d/(5000 if P.D else 7000))**2))), {**F, "pusher": mv(pu, (P.HOME, 0, 0)), **({"sled": mv(sl, (P.HOME, 0, 0))} if d > 60 else {})})      # up to 60 mm it still slides on the sled and cannot fall
+        for d in range(10, 520, 30): test(f"scoop {s} falls while it leaves, {d}", dict(scoop=mv(sc, (P.HOME+d, 0, -.5*9810*math.cos(P.T)*(d/(5000 if P.D > 50 else 6000 if P.D else 7000))**2))), {**F, "pusher": mv(pu, (P.HOME, 0, 0)), **({"sled": mv(sl, (P.HOME, 0, 0))} if d > 60 else {})})      # up to 60 mm it still slides on the sled and cannot fall
         bar = mesh(P.red_bar()); test(f"bar in, scoop {s}", dict(bar=bar), {**F, "scoop": sc, "sled": sl})
         g = next((d for d in np.arange(0, 30, .5) if common(mv(sc, (d, 0, 0)), bar) > 1), None); print(f"   red bar stops the scoop after {g} mm"); 
         if g is None: bad.append(("bar does not stop the scoop", s))

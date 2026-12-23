@@ -53,7 +53,7 @@ For the drill by hand, the garden pulls, the ten centimetre screw, the sand day 
 | **Sand day**, cart up to 15 kg | As in the garden. Glass in the sand, somebody falls into a hole | 2 x 4 = 8 MEDIUM | Same rules for the cord. Rake first, gloves. Fill every hole. Beach: ask the council, away from the water and the dunes, adult there all the time | 1 x 4 = 4 MEDIUM | |
 | **Sun and heat**, garden and sand | Sunburn, heatstroke | 3 x 3 = 9 HIGH | Before 10 or after 4. Hat, sleeves, sun cream, shade, a drink every half hour. Dizzy: finished for today. Confused: 000 | 1 x 3 = 3 LOW | |
 | **Kitchen table** | Salt in an eye | 2 x 1 = 2 LOW | Rinse with water, do not rub | 2 x 1 = 2 LOW | |
-| **Hand winch on a cart** | Crank turns back, finger at the drum, tight line | not rated | Not before its sheet is there and this row has a score | | |
+| **Hand winch on a cart** | Crank comes back and hits the knuckles, cart tips | 3 x 2 = 6 MEDIUM | Only with the sheet that stops at 5 kg. Never let go of a tight crank, let the line out slowly. Pencil only for parking. Glove, glasses, second person reads the scale | 2 x 2 = 4 MEDIUM | |
 
 Scores as on page 1. **The adult decides.**
 

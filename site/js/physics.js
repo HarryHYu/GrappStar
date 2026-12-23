@@ -213,61 +213,57 @@ export function bite({ soil, pull }) {
 // ---------- "Would any of this help my robot?"  The numbers in HELP are written by  python3 site/src/check_physics.py --write
 // out of the reports and their programs. Do not type into the line: the check stops when it differs from the reports.
 // HELP-BEGIN
-export const HELP = {rover:{m:[2,3,5,10],base:[0.2,0.24,0.3,0.4],wheel:[0.1,0.11,0.12,0.15]},turning:[0.0,0.3,0.8],locked:{m:[2,5,10,30],r:[[0.9,1.6,3.0],[0.8,1.3,2.3],[0.8,1.2,2.1],[0.8,1.0,1.8]]},firmRoll:[0.05,0.1,0.2],firmLocked:[0.3,0.5,0.8],uphill:{deg:15,f:[0.5,0.65,0.9]},scoop:[30,55,90],thrown:[0,31.5,51.5455],thrownTwo:[25.0,38.0],light:{mass:0.837,line:12.0,winch:40.0,deck:36.0,way:[0.32,0.76],wayNeeded:0.5},set:{mass:0.45,winch:21.0},wiper:{mass:1.7,winch:50.0},screw:{loam:{m:[2.0,3.0,5.0],low:[7.0,28.0,36.0],best:[52.0,84.0,107.0],high:[104.0,109.0,116.0],two:[0.78,0.86,0.94],harsh:[0.68,0.75,0.84]},bed:{m:[2.0,3.0,5.0],low:[15.0,15.0,17.0],best:[36.0,38.0,43.0],high:[40.0,40.0,43.0],two:[0.93,0.94,0.92],harsh:[0.81,0.71,0.43]},damp:{m:[2.0,3.0,5.0],low:[19.0,19.0,20.0],best:[54.0,54.0,54.0],high:[54.0,54.0,54.0],two:[1.0,0.99,0.96],harsh:[0.94,0.82,0.51]}},lawnTurn:0.16,lift:30.0,today:{mass:6.6,line:55.0},second:[5,10,17]};
+export const HELP = {rover:{m:[2,3,5,10],base:[0.2,0.24,0.3,0.4],wheel:[0.1,0.11,0.12,0.15]},turning:[0.0,0.3,0.8],locked:{m:[2,5,10,30],r:[[0.9,1.6,3.0],[0.8,1.3,2.3],[0.8,1.2,2.1],[0.8,1.0,1.8]]},firmRoll:[0.05,0.1,0.2],firmLocked:[0.3,0.5,0.8],uphill:{deg:15,f:0.65},reserve:1.5,scoop:[30.0,55.0,90.0],thrown:[0,30,55],light:{mass:0.84,line:12,winch:30,deck:36.0,way:[0.32,0.76],wayNeeded:0.5},set:{mass:0.45,winch:21},wiper:{mass:1.7,winch:50.0},screw:{loam:{m:[2.0,3.0,5.0],low:[7.0,28.0,36.0],best:[52.0,84.0,107.0],high:[104.0,109.0,116.0],two:[0.78,0.86,0.94],harsh:[0.68,0.75,0.84]},bed:{m:[2.0,3.0,5.0],low:[15.0,15.0,17.0],best:[36.0,38.0,43.0],high:[40.0,40.0,43.0],two:[0.93,0.94,0.92],harsh:[0.81,0.71,0.43]},damp:{m:[2.0,3.0,5.0],low:[19.0,19.0,20.0],best:[54.0,54.0,54.0],high:[54.0,54.0,54.0],two:[1.0,0.99,0.96],harsh:[0.94,0.82,0.51]}},lawnTurn:0.16,lift:30.0,slip:[0.04,0.1,0.2],drive:0.25,cases:{all:25,early:[6,5],scoop:[0,0],second:[2,13]},stuck:{hard:9,mud:5,loose:3,snow:3,water:2,sea:1,wood:1,unknown:1},today:{mass:6.6,line:55.0},second:[5,10,17],pass:25.0};
 // HELP-END
 
 const interp = (x, xs, ys) => { if (x <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[ys.length - 1]; };
-const tri = ([a, b, c], p) => { if (c === a) return a; const f = (b - a) / (c - a); return p < f ? a + Math.sqrt(p * (c - a) * (b - a)) : c - Math.sqrt((1 - p) * (c - a) * (c - b)); };
-const STEPS = 32, PS = Array.from({ length: STEPS }, (_, i) => (i + .5) / STEPS);
-const LOOSE = ['sand', 'damp', 'bed'];
-/* drag as a share of the weight: low, best, high. Loose ground, sunk to the axles: SYSTEM_SUM (dry sand; nobody has the others). Firm ground: the row for wet grass in which_ground. */
-export function dragOf({ ground, locked, total }) {
+const LOOSE = ['sand', 'damp', 'bed'], sin = deg => Math.sin(deg * PI / 180);
+/* the wheel share: pull that moves the stuck robot on the level / everything that moves. Low, our guess, high. Loose ground, sunk to the axles: SYSTEM_SUM (dry sand;
+   nobody has the others). Firm ground: the row for wet grass in which_ground. */
+export function shareOf({ ground, locked, total }) {
   if (!LOOSE.includes(ground)) return locked ? HELP.firmLocked : HELP.firmRoll;
   return locked ? [0, 1, 2].map(i => interp(Math.log(Math.max(total, 2)), HELP.locked.m.map(Math.log), HELP.locked.r.map(r => r[i]))) : HELP.turning;
 }
-/* pull to move everything, N. slope in degrees, minus = the way back is downhill */
-const needOf = (total, r, slope, ground, locked) => { const a = slope * PI / 180, loose = LOOSE.includes(ground); return Math.max(0, total * G * (loose ? r + (locked ? .9 : 1) * Math.sin(a) : r * Math.cos(a) + Math.sin(a))); };
-/* how much one guess alone can turn the answer: share of its range on the other side */
-const turns = (need, hold, drag, total, slope, ground, locked, lose) => {
-  const best = need[1] <= hold[1], other = n => n / STEPS;
-  return { need: other(PS.filter(p => (needOf(total, tri(drag, p), slope, ground, locked) <= hold[1]) !== best).length), hold: other(PS.filter(p => (need[1] <= tri(hold, p)) !== best).length) };
-};
-/* a line, an anchor and a winch. The same sum as docs/next_version/system_sum/compare.py: yes = holds 1.5 times the need, chance 80 % or more, the rear wheels stay down, the winch can do it */
-export function rescue({ mass, extra, slope, locked, ground, hold, back = false, line = 0, winch, tipping = true }) {
-  const total = mass + extra, up = back ? -slope : slope, drag = dragOf({ ground, locked, total }), need = drag.map(r => needOf(total, r, up, ground, locked));
-  const lose = back ? [1, 1, 1] : [0, 1, 2].map(i => 1 + (HELP.uphill.f[i] - 1) * slope / HELP.uphill.deg), held = hold.map((h, i) => h * lose[i]);
-  let n = 0; for (const p of PS) { const w = needOf(total, tri(drag, p), up, ground, locked); for (const q of PS) for (const s of slope && !back ? PS : [.5]) if (tri(hold, q) * tri(lose, s) >= w) n++; }
-  const chance = n / STEPS / STEPS / (slope && !back ? STEPS : 1);
-  const high = Math.max(0, line - interp(mass, HELP.rover.m, HELP.rover.wheel) * 50), tips = tipping && high ? total * G * Math.cos(slope * PI / 180) * interp(mass, HELP.rover.m, HELP.rover.base) / 2 / (high / 100) : Infinity;
-  const why = [held[1] < 1.5 * need[1] || chance < .8 ? 'hold' : '', tips < 1.5 * need[1] ? 'tips' : '', winch < need[1] ? 'winch' : ''].filter(Boolean);
-  const no = (held[1] < need[1] && chance < .2) || tips < need[1] || winch < need[1];
-  return { total, need, hold: held, chance, tips, winch, why, verdict: why.length ? no ? 'no' : 'open' : 'yes', turns: turns(need, held, drag, total, up, ground, locked) };
+/* the largest wheel share that anchor, winch and tipping still allow. The same sum as lim() and before() in docs/next_version/system_sum/limits.py.
+   up: 1 = it is pulled up the slope, -1 = the way back is downhill. No chances: nobody knows them */
+export function limitOf({ mass, extra, slope, hold, line = 0, winch, up = 1, reserve = HELP.reserve }) {
+  const M = (mass + extra) * G, less = up > 0 ? 1 + (HELP.uphill.f - 1) * slope / HELP.uphill.deg : 1;
+  const high = Math.max(line / 100 - interp(mass, HELP.rover.m, HELP.rover.wheel) / 2, .001), tips = line ? M * Math.cos(slope * PI / 180) * interp(mass, HELP.rover.m, HELP.rover.base) / 2 / high : Infinity;
+  const all = { hold: hold * less / reserve, winch, tips: tips / reserve }, by = Object.keys(all).reduce((a, b) => all[b] < all[a] ? b : a);
+  return { share: all[by] / M - up * sin(slope), by, most: all[by], tips };
 }
-const throwScoop = o => rescue({ ...o, ground: 'sand', extra: HELP.light.mass, hold: HELP.thrown, line: HELP.light.line, winch: HELP.light.winch });
+/* yes: the pull stays under the limit with half as much again in reserve. open: only without any reserve. share: measured by the user, or our guess */
+const weigh = o => {
+  const total = o.mass + o.extra, up = o.up ?? 1, range = o.share === null ? shareOf({ ...o, total }) : [o.share, o.share, o.share], less = up > 0 ? 1 + (HELP.uphill.f - 1) * o.slope / HELP.uphill.deg : 1;
+  const pull = r => Math.max(0, total * G * (r + up * sin(o.slope))), at = (h, reserve) => limitOf({ ...o, up, hold: h, reserve }), L = at(o.hold[1]), bare = at(o.hold[1], 1);
+  const ok = range[1] <= L.share, span = r => Array.from({ length: 21 }, (_, i) => r[0] + (r[2] - r[0]) * i / 20);
+  return { total, range, need: range.map(pull), hold: o.hold.map(h => h * less), limit: L.share, by: L.by, most: L.most, tips: L.tips, verdict: ok ? 'yes' : range[1] <= bare.share ? 'open' : 'no',
+    turns: { need: span(range).filter(r => (r <= L.share) !== ok).length, hold: span(o.hold).filter(h => (range[1] <= at(h).share) !== ok).length } };
+};
 /* today's launcher on ground where its drills could hold: never more than "open", because of the first 2 cm */
 const today = o => {
   const s = SOILS[o.ground]; if (!s || !s.hold || o.ground === 'sand') return null;
-  const r = rescue({ ...o, extra: HELP.today.mass, hold: [s.lo, s.hold, s.hi], line: HELP.today.line, winch: PULL_STOP });
-  return { ...r, verdict: r.verdict === 'no' || r.need[1] > s.hold * .8 || r.need[1] > r.tips * 2 / 3 ? 'no' : 'open' };
+  const r = weigh({ ...o, extra: HELP.today.mass, hold: [s.lo, s.hold, s.hi], line: HELP.today.line, winch: PULL_STOP });
+  return { ...r, verdict: r.verdict === 'yes' ? 'open' : 'no' };
 };
-/* set before the crossing, the way back. The patch ahead is loose sand; ground = what lies behind the robot, where the anchor sits */
+/* set before the crossing, the way back is downhill. The patch ahead is loose sand; ground = what lies behind the robot, where the anchor sits */
 const setFirst = o => {
-  const q = { ...o, ground: 'sand', back: true, tipping: false }, sandy = o.ground === 'sand', at = HELP.screw[o.ground];
+  const q = { ...o, ground: 'sand', up: -1 }, sandy = o.ground === 'sand', at = HELP.screw[o.ground];
   if (!sandy && !at) return null;
-  const pick = k => interp(o.mass, at.m, at[k]), hold = sandy ? HELP.scoop : [pick('low'), pick('best'), pick('high')];
-  let r = rescue({ ...q, extra: HELP.set.mass, hold, winch: HELP.set.winch }), big = false;
-  if (r.need[1] > r.winch) { r = rescue({ ...q, extra: HELP.wiper.mass, hold, winch: HELP.wiper.winch }); big = true; }
-  if (r.need[1] > r.winch) return { ...r, big, verdict: 'no' };
-  if (sandy) return { ...r, big, verdict: r.verdict };
-  // the screw: the verdict of SYSTEM_SUM at 2, 3 and 5 kg, by its own rule. Over 5 kg nobody worked it out
-  const table = pick('two') >= .8 && pick('harsh') >= .6 ? 'yes' : 'open';
-  return { ...r, big, verdict: o.mass > at.m[at.m.length - 1] || o.locked ? 'open' : o.slope >= HELP.uphill.deg ? 'yes' : table, chance: pick('two') };
+  const small = { extra: HELP.set.mass, winch: HELP.set.winch };
+  if (!sandy) {                                             // which hold is right only the hand test can say, so a screw is never more than "open". The limit counts with its pass mark
+    const low = Math.min(...at.low), high = Math.max(...at.high), r = weigh({ ...q, ...small, hold: [low, HELP.pass, high] }), most = limitOf({ ...q, ...small, hold: high }).share;
+    return { ...r, limit: r.limit, verdict: r.range[1] <= most ? 'open' : 'no' };
+  }
+  const r = weigh({ ...q, ...small, hold: HELP.scoop });
+  return r.verdict === 'yes' ? r : { ...weigh({ ...q, extra: HELP.wiper.mass, winch: HELP.wiper.winch, hold: HELP.scoop }), big: true };
 };
-/* the whole question. stuck: it sits in `ground` now. not stuck: `ground` is behind it and loose sand ahead */
-export function advise(o) {
-  const thrown = o.stuck && o.ground === 'sand' ? throwScoop(o) : null, old = o.stuck ? today(o) : null, set = o.stuck ? null : setFirst(o);
+/* the whole question. stuck: it sits in `ground` now. not stuck: `ground` is behind it and loose sand ahead. share: null = our guess */
+export function advise({ share = null, ...rest }) {
+  const o = { ...rest, share }, old = o.stuck ? today(o) : null, set = o.stuck ? null : setFirst(o);
+  const thrown = o.stuck && o.ground === 'sand' ? weigh({ ...o, extra: HELP.light.mass, hold: HELP.thrown, line: HELP.light.line, winch: HELP.light.winch }) : null;
   const way = set ? (o.ground === 'sand' ? 'lay' : 'screw') : thrown ? 'throw' : old ? 'today' : 'none', r = set || thrown || old;
   if (r && r.verdict !== 'no') return { way, ...r };
-  const free = o.locked ? advise({ ...o, locked: false }) : null;                                             // what turning wheels would change
-  return { way: 'none', tried: r ? way : '', ...(r || { need: dragOf({ ground: o.stuck ? o.ground : 'sand', locked: o.locked, total: o.mass }).map(d => needOf(o.mass, d, o.stuck ? o.slope : -o.slope, o.stuck ? o.ground : 'sand', o.locked)), hold: null }), verdict: 'no', free };
+  const free = o.locked ? advise({ ...o, locked: false, share: null }) : null, ground = o.stuck ? o.ground : 'sand', range = share === null ? shareOf({ ...o, ground, total: o.mass }) : [share, share, share];
+  return { way: 'none', tried: r ? way : '', ...(r || { range, need: range.map(d => Math.max(0, o.mass * G * (d + (o.stuck ? 1 : -1) * sin(o.slope)))), hold: null }), verdict: 'no', free };
 }

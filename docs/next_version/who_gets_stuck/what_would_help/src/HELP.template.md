@@ -55,7 +55,7 @@ All forces are **calculated** unless marked. Low, best and high values in bracke
 - **Line length:** none. **Mass on the robot:** 0 g if camera and computer are there anyway.
 - **What fails:** false alarms (the snow team fought with them, mostly in turns), a blind camera, ground that is just as soft behind, a drop or a gap, a broken track. And on our rover **a person drives, not the computer**: it can only warn, and the person's reaction costs time too.
 
-**What could test it:** the webcam and the desk demo in `jetson_smart/DESK_PLAN.md`; then any toy or bare chassis in a sandpit, filmed from the side with a ruler beside the wheel. Question: how many wheel turns pass between "it slips" and "it can not back out"? We found no page that gives this number for a small rover in sand.
+**What could test it:** the webcam and the desk demo in `jetson_smart/DESK_PLAN.md`; then any toy or bare chassis in a sandpit, filmed from the side with a ruler beside the wheel. Question: how many wheel turns pass between "it slips" and "it can not back out"? We found no page that gives this number for a small rover in sand. Sums and a 30 minute test: [point of no return](../point_of_no_return/POINT_OF_NO_RETURN.md).
 
 ### 4.2 A second small robot with a hook or rope
 

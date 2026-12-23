@@ -96,7 +96,7 @@ Motors to drivers:
 
 - 3-pin charge socket at the tail face, right: bench only, its pins are the bare cells. A cap sits on it, except for charging and measuring. **The power loop plug never goes in
   there: it would short a cell.** Try that once before the cells go in (ELECTRONICS_BUILD, D6).
-- **The pack must read 6.8 to 8.4 V** (3.4 to 4.2 V a cell). **Under 7.4 V: charge first.**
+- **Before use the pack must read 7.4 to 8.4 V** (3.7 to 4.2 V a cell). **Under 7.4 V: charge first.**
 - **INA219 marking.** The large resistor must read **R100** (0.1 ohm). R010 or R050 makes every current read 10 or 2
   times too low, and the motor stops would never trip: do not fit such a board.
 
@@ -120,7 +120,7 @@ probes off the BMS and off the 3-pin charge socket.** Everything below is measur
 - Meter on ohms, only in the dart with the motors soldered on: DRV#1 AOUT1 to AOUT2 (the deploy motor) and BOUT1 to BOUT2 (the leg motor) read about 20 to 60 ohms.
   After run sheet step 4.15 also DRV#2 AOUT1 to AOUT2: both drill motors side by side, about 5 to 20 ohms. Never 0.0, never `OL`.
 - By eye, after step 4.15: DRV#2 AOUT1 holds the RIGHT drill's red and the LEFT drill's black. AOUT2 holds the RIGHT drill's black and the LEFT drill's red.
-- Meter on volts, in the dart, loop plug still out: loop socket pin 1 (red probe) to MP1584 IN- (black): 6.8 to 8.4 V, no minus sign. 0 V: the BMS is asleep
+- Meter on volts, in the dart, loop plug still out: loop socket pin 1 (red probe) to MP1584 IN- (black): 7.4 to 8.4 V, no minus sign. 0 V: the BMS is asleep
   (`docs/build/ELECTRONICS_BUILD.md` section 4.11).
 
 ## Optional: video power switch (firmware v4.1, skip it on the first build)
@@ -158,7 +158,7 @@ shafts, the two drill motors not connected yet (they come with step 4.15). (The 
 3. Antenna on the VTX (it can burn out without one). Unplug USB. Insert the power loop plug, a finger on the white socket (the tail
    cover holds it later, not yet; the same when you pull the plug). Nothing moves, nothing gets
    warm. Join WiFi `KEDGE`.
-4. Open `http://192.168.4.1`. The status must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail 6.8 to 8.4 V, and
+4. Open `http://192.168.4.1`. The status must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail 7.4 to 8.4 V, and
    `battery ok` (under 7.4 V, or if it says `low` or `critical`: charge the cells first).
 5. Go on with BENCH_TEST.md. While the deploy motor runs keep a finger on top of it: the lid that holds it down is not on yet.
 

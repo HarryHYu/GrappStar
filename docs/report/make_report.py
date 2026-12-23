@@ -308,7 +308,7 @@ digraph G {
   jetson [pos="250,575", label="Jetson computer: decides,\nreads pictures, operator page"];
   cams   [pos="435,575", label="rover camera and\nvideo receiver"];
   bts    [pos="75,485", label="motor driver, its\ncurrent shows the pull"];
-  esp    [pos="250,485", label="ESP32-S3 board,\nbase program 3.0.3"];
+  esp    [pos="250,485", label="ESP32-S3 board,\nbase program 3.0.6"];
   sw     [pos="430,485", label="3 contacts: sled home,\ndart seated, shaft bumps"];
   wiper  [pos="200,405", label="12 V wiper motor with worm gear,\nwhite wheel, 16 to 44 teeth, filament fuse"];
   main   [pos="200,340", label="main shaft"];

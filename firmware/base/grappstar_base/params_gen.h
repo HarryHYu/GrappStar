@@ -130,8 +130,8 @@ static const float P_D51_FOOTPRINT_Y[] = {-83.0f, 196.0f};
 #define P_MAIN_RATIO 2.75f
 #define P_MAIN_MEASURED 0
 // physics results (base/out/d51/physics/d51_physics.json)
-#define P_PHYS_RANGE_M 5.941f
-#define P_PHYS_T_FLIGHT_S 0.973f
+#define P_PHYS_RANGE_M 5.838f
+#define P_PHYS_T_FLIGHT_S 0.966f
 #define P_PHYS_LOOSE_AFTER_LANDING_M 1.0f
 #define P_PHYS_COCK_NM_FULL 4.6f
 #define P_PHYS_PRELOAD_N 29.9f

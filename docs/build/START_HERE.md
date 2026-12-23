@@ -33,14 +33,15 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 
 ## 2. Do these, in this order
 
-1. **Put the dart together** in plastic, without the electronics first. Does the right-angle motor (its two metal tabs cut and folded first) drop into its place and hang on its shaft?
+1. **Take the supports off and put the dart together** in plastic, without the electronics first: `KEDGE_v37_after_the_print.pdf` shows what to clean, five things to measure and the dry build. Does the right-angle motor (its two metal tabs cut and folded first) drop into its place and hang on its shaft?
 2. **Wiper motor photos**, sheet `0_measuring_card.pdf`. Four parts of the motor drive wait for them.
 3. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. Inserts: 19 for the launcher, 7 for the dart, 1 more if you print the launcher's small fit test. Parts you print a second
    time in strong plastic need their inserts again (7 for the launcher): take them out of the PLA parts or use new ones, your 40 are enough. **Hold one insert to a ruler:** how wide, how long?
 4. **Springs**, safety glasses on: count them. Measure one from hook to hook, then hang 1, 2 and 3 kg of water bottles on it and measure each time.
 5. **Garden test**: one drill motor with its printed drill in your hand, as in `kedge/DART_PULLTEST.md` test 1a.
-6. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit. The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
-7. If there is time, flash both small boards on the USB cable, no battery: `firmware/dart/README.md` and `firmware/base/README.md`, parts A to C.
+6. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit (`docs/competitions/LETTER_FIREARMS_REGISTRY.md` is ready to fill in). The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
+7. **Real numbers without any launcher:** `testkit/README.md`. Three tests need only a luggage scale, a wooden stick, a jar and a phone: how right is the scale, what soil is it, how strong is it. They tell you what the dart should hold in your own garden before it ever flies.
+8. If there is time, flash both small boards on the USB cable, no battery: `firmware/dart/README.md` and `firmware/base/README.md`, parts A to C.
    The dart's board got very hot on USB last time. Most of that is normal: with its WiFi on all the time it runs at 50 to 60 C. Too hot to touch within ONE minute is not normal: unplug it, use the spare, and do the small test in `firmware/dart/README.md`, "Is this board too hot?".
 
 **Send back:** what did not fit, the motor photos, the spring lengths, a video of the garden test, the number of screws.
@@ -50,6 +51,8 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - No strong plastic (PPA-CF) for the big parts before the plain ones fit.
 - The file "after motor photos" waits for the photos.
 - No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy on the first sheet.
+- An adult is there for the ten minute brake test and for every shot. The test day card, the emergency card and the risk form in `docs/safety` are one page each: print them.
+- No pull with the winch on the rover before the tipping test (`docs/rover/MOUNTING_SHEET.pdf`): the rope pulls high up, and a light rover falls onto its nose.
 - Battery unplugged before you touch, add or move a wire. On the dart: the plug in the tail out, and never in together with the USB cable.
 
 ## 4. What changed that you should know
@@ -73,7 +76,7 @@ I guessed these because nobody has measured them. If one is wrong, only the part
 | Shape of the right-angle motors | read from your photos, the makers' drawings agree | the dart's frame and holder | put the motor in |
 | Size of the wiper motor's gearbox and white wheel | 71.4 mm across, wheel 7 mm deep | the parts of files 7 and 9 that touch the motor | the photos |
 | Strength of the wiper motor | 6 N m, that is 4 kg on the scale | less than 2.6 kg on the scale: two springs instead of three | the scale test on the second building sheet |
-| Number and strength of the springs | 2 or 3, 12.5 N per 10 cm | distance only: about 2, 4.4 or 6 m with 1, 2 or 3 springs | section 2, step 3 |
+| Number and strength of the springs | 2 or 3, 12.5 N per 10 cm | distance only: about 2, 4.4 or 6 m with 1, 2 or 3 springs | section 2, step 4 |
 | The drill tip bites in your soil at 150 g | worked out by hand | only the two drills | garden test |
 | Size of the dart's small battery board | 40.8 x 8 x 2.1 mm, from the shop's page | its pocket in the frame | hold a ruler to it |
 | Size of the brass inserts | 4 mm wide, 5 mm long | all insert holes (one number each) | hold one to a ruler |
@@ -94,5 +97,9 @@ All the base's guesses: `base/spec/ASSUMPTIONS.md`. All the dart's: the end of `
 | Dart in 3D: turn it, take it apart, cut it open | https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f |
 | The whole mission as a film: load, fire, land, dig in, pull, come home | https://claude.ai/artifact/1ViGrPqAX8p8bqLS6EPbs1 |
 | How the launcher works, seven small moving models | https://claude.ai/artifact/4FS4cuki8LGmEv3vkZhPgt |
-| Garden and pull tests of the dart | `kedge/DART_PULLTEST.md` |
+| Garden and pull tests of the dart | `kedge/DART_PULLTEST.md`; with tables to print and a program that does the sums: `testkit` |
+| Safety: test day card, emergency card, battery card, risk form | `docs/safety` |
+| The launcher on the rover | `docs/rover/MOUNTING_SHEET.pdf` |
+| How everything works, ten sums by hand, fifty questions and answers | `docs/learn/KNOW_YOUR_MACHINE.pdf` |
+| How well the dart should hold, and why | `kedge/soil/SOIL_CHECK.md` |
 | First power, bench tests | `firmware/dart/BENCH_TEST.md`, `firmware/base/BENCH_TEST.md` |

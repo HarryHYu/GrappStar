@@ -169,11 +169,11 @@ The motor is a 12 V car wiper motor with its own worm gear. On the motor in hand
 
 ### 5.3 The winch
 
-The line runs straight from the top of the drum to the dart, without a pulley or a bend. The drum has room for 12 m of 1 mm line, but gets only 9 m, so that a loose loop cannot climb over its rim [S11]. When the shot starts, the line is already tight. So the drum speeds up together with the dart, and the line pulls with 7.7 N at most. With slack in the line the drum would be jerked, and the peak would be about 28 N [S11].
+The line runs straight from the top of the drum to the dart, without a pulley or a bend. The drum has room for 12 m of 1 mm line, but gets only 9 m, so that a loose loop cannot climb over its rim [S11]. When the shot starts, the line is already tight. So the drum speeds up together with the dart, and the line pulls with 8.3 N at most. With slack in the line the drum would be jerked, and the peak would be about 29 N [S11].
 
 ![Figure 7. The launcher from behind. The line runs straight from the drum through the yoke to the tail of the dart. Three equal gears bring the turning from the main gear to the winch gear.](fig/fig07_launcher_rear.jpg "96 mm")
 
-The winch winds 5 to 7.5 cm of line per second without load [S12]. So 6 m take about one and a half to two minutes (own sum). The current of the motor tells the program how hard the line pulls: about 15.4 N per ampere with a full drum, minus an offset [S12]. This number rests on a guessed motor and has to be calibrated with a luggage scale.
+The winch winds 5 to 7 cm of line per second without load [S12]. So 6 m take about one and a half to two minutes (own sum). The current of the motor tells the program how hard the line pulls: about 16.6 N per ampere with 9 m on the drum, minus an offset [S12]. A pull of 50 N needs about 4.5 A. This number rests on a guessed motor and has to be calibrated with a luggage scale.
 
 ![Figure 8. The winch taken apart, from the building sheets. The orange collar runs on the coarse screw of the shaft and joins or frees the drum. The hand crank is for the first tests.](fig/fig08_winch.jpg "122 mm")
 
@@ -221,15 +221,15 @@ Each spring is stretched from 24 to 265 mm. The force rises from about 10 to 40 
 (10.0 + 40.1) / 2 x 0.241 m = 6.0 J per spring
 ```
 
-Three springs store 18.1 J, and about 2.4 J go into friction. The rest moves 484 g: dart, sled, a part of the springs and the turning drum. The speed is then the square root of 2 x 15.7 / 0.484, which is 8.05 m/s. The full model gives 8.15 m/s [S12]. They agree because they use the same inputs. This checks the sums, not the springs.
+Three springs store 18.1 J, and about 2.4 J go into friction. The rest moves 484 g: dart, sled, a part of the springs and the turning drum. The speed is then the square root of 2 x 15.7 / 0.484, which is 8.05 m/s. The full model gives 8.13 m/s [S12]. They agree because they use the same inputs. This checks the sums, not the springs.
 
 | Springs | Energy | Speed | Distance with line | Time in the air | Highest point | Highest push on the dart |
 |---|---|---|---|---|---|---|
 | 1 | 6.0 J | 4.2 m/s | 2.0 m | 0.61 s | 0.74 m | 7 g |
-| 2 | 12.1 J | 6.8 m/s | 4.4 m | 0.84 s | 1.16 m | 18 g |
-| 3 | 18.1 J | 8.2 m/s | 5.9 m | 0.97 s | 1.46 m | 25 g |
+| 2 | 12.1 J | 6.8 m/s | 4.3 m | 0.84 s | 1.16 m | 18 g |
+| 3 | 18.1 J | 8.1 m/s | 5.8 m | 0.97 s | 1.45 m | 25 g |
 
-All values are from [S12], for a launcher on the rover and level ground. From the floor the distances are 1.9, 4.3 and 5.8 m [S11].
+All values are from [S12], for a launcher on the rover and level ground. From the floor they are about 10 cm shorter.
 
 ![Figure 9. Calculated distance against the angle of the rail. The bars show what happens when the soft finger brakes the drum less (0.25 N) or more (1.5 N) than the assumed 0.5 N. Data: S12.](fig/fig09_range.png "128 mm")
 
@@ -269,7 +269,22 @@ Three things follow:
 
 The formulas agree with published calculations for a similar blade within about a third, but they are too low by a factor of 1.5 or more for a leaning spike in dry sand [S30]. Trust them to a factor of about 1.5 in loam and 2 in sand. Only a pull test can settle this.
 
-### 7.6 The Moon
+### 7.6 Does the rover stay on its wheels?
+
+The shot is harmless: a wheel hops less than 1 cm and the rover slides back less than 1 cm, if the balance point lies near the middle between the axles [S31].
+
+The pull is not harmless. The line leaves the launcher about 55 cm above the ground. The rover pushes against the front wheels, so a high line levers it onto its nose. With 30 cm between the axles the sums give:
+
+| Rover without launcher | Pull at which the rear wheels lift |
+|---|---|
+| 3 kg | 22 N |
+| 5 kg | 27 N |
+| 10 kg | 40 N |
+| 15 kg | 53 N |
+
+So in settled soil a rover under about 9 kg tips before the dart lets go, and the program does not notice it: the pull falls while the rover tips. Three things help. A hand test with a luggage scale before the winch ever pulls gives the real tipping pull, and the limit is set to two thirds of it. Two wooden sticks that reach 20 cm ahead of the front wheels raise 29 N to 74 N. And the next version should let the line pull from low down [S31].
+
+### 7.7 The Moon
 
 None of these numbers may be used for the Moon. Garden soil has a stickiness of 3 to 8 kPa, the top 15 cm of Moon soil about a tenth of that [S25]. The dart would weigh only 0.4 N there, so nothing would push the drills in. An Earth prototype can test the idea, but it cannot show that it works in space.
 
@@ -283,7 +298,7 @@ The programs were tested against simulated machines: another program plays the m
 
 | Test | Result | Source |
 |---|---|---|
-| Launcher program 3.0.5, logic checks | 606 of 606 passed | [S17] |
+| Launcher program 3.0.6, logic checks | 606 of 606 passed | [S17] |
 | Launcher program, random orders, broken contacts and power cuts: 497 simulated hours, 7,600 shots | one shot with 15 mm of loose line, where the test allows 11.5 mm; nothing else | [S17] |
 | Dart program 4.6, four test sets | 364 of 364, 16 of 16, 10 of 10, 12 of 12 | [S18] |
 | Program on the Jetson | 467 of 467 fast tests, 19 of 19 slow tests | [S19] |
@@ -411,7 +426,7 @@ So ten good tries out of ten do not mean "it always works". The true rate can st
 | 1a | Spring force against stretch | hang known weights, 6 points | 3 springs, 3 runs each | 12.1 J for 2 springs |
 | 1b | Speed, 1 spring | phone at 240 pictures a second, ruler in the picture | 10 | 4.2 m/s |
 | 1c | Speed, 2 springs | same | 10 | 6.8 m/s |
-| 1d | Speed, 3 springs | same | 10 | 8.2 m/s |
+| 1d | Speed, 3 springs | same | 10 | 8.1 m/s |
 | 1e | Distance, 1 spring | tape, to the landing point, line on | 10 | 1.9 to 2.0 m |
 | 1f | Distance, 2 springs | same | 10 | 4.3 to 4.4 m |
 | 1g | Distance, 3 springs | same | 10 | 5.8 to 5.95 m |
@@ -429,7 +444,7 @@ So ten good tries out of ten do not mean "it always works". The true rate can st
 | 6 | Unscrews and comes free | after each pull | all | should work |
 | 7 | Tow: time and distance | rover on soil, wheels off, then on | 5 each | limit 40 to 50 N |
 | 8 | Steepest slope with and without the anchor | tilted board with soil, or a bank | 5 each | no model |
-| 9 | Line force from the motor current | against the scale, 6 loads | 5 each | 15.4 N per ampere |
+| 9 | Line force from the motor current | against the scale, 6 loads | 5 each | 16.6 N per ampere |
 | 10 | Whole cycle without a hand on it | full mission | 20 in a row | 23 of 23 in software |
 | 11 | Damage | look at every printed part | after 20 cycles | unknown |
 
@@ -483,6 +498,7 @@ Water in percent is the lost mass divided by the dry mass, times 100. The dry ma
 - **It needs good ground within about 6 m,** and a clear way for the line.
 - **Dry sand is a weak point.** Our calculation gives only 3 to 14 N. A plough of about the same mass was measured at about 75 N [R1]. Pulling in short tugs may help in sand [R16].
 - **Hard ground.** The drills cannot enter firm clay [S9]. Rock and roots were not looked at.
+- **It pulls from high up.** A light rover tips forward before the line reaches full pull (section 7.6).
 - **It is small.** The program limits the pull to 50 N. A 50 kg rover on a 30 degree slope with dead wheels would need about 330 N [S26].
 - **The dart is active.** It has motors, a battery and a radio, and each can fail.
 - **There is no way back.** Once the springs are drawn, only a shot empties the launcher.
@@ -514,7 +530,7 @@ All of this is a calculation or a drawing. "No collision" does not mean "ready t
 
 ## 13. Safety
 
-Three drawn springs hold 18 J, and the dart flies with about 8.5 J at 8.2 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with up to about 560 N [S11]. That can break a finger.
+Three drawn springs hold 18 J, and the dart flies with about 8.4 J at 8.1 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with up to about 560 N [S11]. That can break a finger.
 
 1. The launcher counts as loaded from the moment the draw begins.
 2. Nobody stands in front, ever, also not when the red bar is in. Nobody stands within 2 m beside it during a draw.
@@ -602,6 +618,7 @@ Paths start at the top of the project folder. The files in `docs/competitions` a
 | S28 | `base/spec/BASE_PROGRESS.md` | results of the launcher's checks |
 | S29 | `docs/competitions/COST_SHEET.md` | shop prices of 23 December |
 | S30 | `kedge/soil/SOIL_CHECK.md` | soil calculation of 23 December, with its scripts |
+| S31 | `docs/rover/ROVER_FIT.md` | launcher on the rover: balance, shot, tipping |
 
 ## 17. References
 

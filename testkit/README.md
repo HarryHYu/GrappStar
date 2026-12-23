@@ -53,10 +53,12 @@ The stick column was made wider on 24 December 2026, before anybody pulled anyth
 
 ## Two numbers for every pull of T2
 
-A plough holds little at first and most after a long drag. The dart holds most in the first centimetres. One "highest pull" would be unfair to one of them. So every film gives two numbers:
+A plough holds little at first and most after a long drag. The dart holds most in the first centimetres. A single number at one point of the way would be unfair to one of them. So every film gives two numbers:
 
 - **Number 1:** the highest pull before the anchor had moved 5 cm.
-- **Number 2:** the highest pull until it had moved 60 cm, came out, or reached your limit.
+- **Number 2:** the highest pull until it had moved 120 cm, came out, or reached your limit.
+
+**Why 120 cm (changed on 24 December 2026, before the first pull).** The 2025 team first dragged its plough 60 cm so that it dug itself in. Only then did it measure, over up to 60 cm more. Our first rule stopped at 60 cm, and its main question counted only the first 5 cm. A plough could not win that. Now each anchor gets its best pull, and number 1 stands beside it: a rover pays for a long drag with rope and with its place.
 
 The anchor to compare with is the printed plough in `docs/next_version/tests` (three parts: body, lid, arm). Plastic and screws are about 190 g by calculation, so 65 to 70 g of coins go into its point. Weigh it. It may differ from the dart by 5 g at most. The weekend test in that folder fills the same plough to 500 g. Empty it before T2: here it has to weigh the same as the dart. That test also finds the best hole for its arm. Not done yet? Take 25, and never change it during T2. It is our own plough, not the published one.
 
@@ -66,7 +68,7 @@ The anchor to compare with is the printed plough in `docs/next_version/tests` (t
 - All pulls that ended at the limit share the top place. If the two limits were different, the lower one counts for both.
 - All tries without a pull (never went in, arms not down) count as 0 and share the last place.
 - A difference counts as clear when p is under 0.05. p is the chance to see a difference like this by luck alone.
-- **The one main question, chosen before the first pull: number 1 in settled moist soil.** Everything else is a side result.
+- **The one main question, chosen before the first pull: number 2 in settled moist soil, with the strong dart.** Everything else is a side result. The plastic dart stops at 4 kg, that is where the best guess lies, so it can only give a first look.
 - "No clear difference" does not mean that both are equally good. And a winner in one soil says nothing about another soil.
 
 Files from the old sheet have one number only. The program still reads them. That number counts as number 2, and as number 1 too if the anchor never moved more than 5 cm.

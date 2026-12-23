@@ -1,0 +1,17 @@
+done F38_rigid_tie {"soil":"loam","n":40,"seed0":1000}
+done F38_rigid_tie {"soil":"loam","n":40,"seed0":2000}
+done F38_rigid_tie {"soil":"sand","n":20,"seed0":1000}
+done F38_rigid_tie {"soil":"loam","pose":"belly","n":4,"seed0":1000}
+done F38_rigid_tie {"soil":"loam","pose":"lean","n":4,"seed0":1000}
+done F38_rigid_tie {"soil":"loam","pose":"left","n":4,"seed0":1000}
+done F38_rigid_tie {"soil":"loam","pose":"right","n":4,"seed0":1000}
+done F38_rigid_tie {"soil":"loam","pose":"upside","n":4,"seed0":1000}
+done F38_rigid_tie {"soil":"sand","pose":"belly","n":2,"seed0":1000}
+done F38_rigid_tie {"soil":"sand","pose":"lean","n":2,"seed0":1000}
+done F38_rigid_tie {"soil":"sand","pose":"left","n":2,"seed0":1000}
+done F38_rigid_tie {"soil":"sand","pose":"right","n":2,"seed0":1000}
+done F38_rigid_tie {"soil":"sand","pose":"upside","n":2,"seed0":1000}
+done F38_rigid_tie {"soil":"loam","gamma":25,"n":10,"seed0":3025}
+done F38_rigid_tie {"soil":"loam","gamma":35,"n":10,"seed0":3035}
+done F38_rigid_tie {"soil":"loam","gamma":45,"n":10,"seed0":3045}
+done F38_rigid_tie {"soil":"loam","gamma":57,"n":10,"seed0":3057}

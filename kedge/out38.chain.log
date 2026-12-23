@@ -1,0 +1,138 @@
+[18:06] 1 CAD
+[18:15] 2 drill turned by hand while the arm swings out
+L: touches in 0 of 18 turns
+R: touches in 0 of 18 turns
+[18:15] 3 parts against each other
+CHECK CLEAN
+threader sweep 0..360 deg (cover on): CLEAR | least clearance: paperclip 0.246 to frame at 340 deg, printed 0.069 to frame at 150 deg
+[18:38] 4 mass, strength
+front: nose -> belly cover       y  0.0  r ahead 20.398  r behind 20.237  step -0.160
+tail: belly cover -> tail cover  y  0.0  r ahead 20.700  r behind 8.950  step -11.750
+front: nose -> belly cover       y  8.0  r ahead 20.407  r behind 20.247  step -0.160
+tail: belly cover -> tail cover  y  8.0  r ahead 20.710  r behind 20.233  step -0.478
+{'tips_touch_at_deg': 17.5, 'deployed_deg': 49.75, 'dart_slides_aft_mm': 118, 'pitch_mm': 12, 'rpm': 100, 'feed_time_s': 5.9, 'point_goes_in_before_any_screwing_mm': {'loose garden bed 0.1 MPa': {'pull 0 N': 2.5, 'pull 2 N': 9.2, 'pull 5 N': 13.6}, 'moist loam 0.4 MPa': {'pull 0 N': 0.5, 'pull 2 N': 3.8, 'pull 5 N': 6.0}, 'lawn 1.0 MPa': {'pull 0 N': 0, 'pull 2 N': 1.8, 'pull 5 N': 3.2}}}
+ALL STEP VALID
+[19:13] 5 wires
+48 wires; total mm by gauge/colour: {'22 AWG black': 150, '22 AWG red': 395, '24 AWG black': 110, '24 AWG orange': 140, '26 AWG black': 355, '26 AWG orange': 130, '26 AWG red': 360, '26 AWG white': 170, '28 AWG black': 1150, '28 AWG blue': 140, '28 AWG green': 140, '28 AWG grey': 245, '28 AWG orange': 235, '28 AWG purple': 245, '28 AWG red': 775, '28 AWG red/white': 285, '28 AWG yellow': 125}
+WIRE PATHS OK: every wire gets through at its own thickness, all 47 at once (first estimate too short, now cut to the measured path: [4, 33, 34, 35, 36])
+wrote out38/review/boards.png
+WIRE ROOM OK | min free/need 4.0
+[19:14] 6 launcher
+launcher: dart overlaps {'launch_sw_seated': [3.271, 're_cock', {'aim_deg': 34.0, 'dart_flight': 1.0, 'dart_return': 1.0}]} fails [] | round 9: {'launch_sw_seated': [3.32, 're_cock', {'aim_deg': 34.0, 'dart_flight': 1.0, 'dart_return': 1.0}]} []
+launcher: no new fail 
+[19:19] 7 flight, righting
+v37 bought x1.0 | 4.24 m/s | line 1.5 N | arm 78.1 | U_n 26.93 | SM10 -0.74 | nose first False | worst aoa (23.7, 'rail 47, tip-off 11.9 deg nose up') | worst b
+v37 bought x1.0 | 4.24 m/s | line 0.25 N | arm 78.1 | U_n 10.99 | SM10 -0.74 | nose first False | worst aoa (58.2, 'rail 47, tip-off 1.38 rad/s nose up') | wors
+v37 bought x1.0 | 6.83 m/s | line 1.5 N | arm 78.1 | U_n 26.93 | SM10 -0.74 | nose first True | worst aoa (22.4, 'rail 47, 11.9 deg + 1 rad/s nose up') | worst 
+v37 bought x1.0 | 6.83 m/s | line 0.25 N | arm 78.1 | U_n 10.99 | SM10 -0.74 | nose first True | worst aoa (33.6, 'rail 34, tip-off 1.38 rad/s nose up') | worst
+v37 bought x1.0 | 8.16 m/s | line 1.5 N | arm 78.1 | U_n 26.93 | SM10 -0.74 | nose first True | worst aoa (19.0, 'rail 10, 11.9 deg + 1 rad/s nose up') | worst 
+v37 bought x1.0 | 8.16 m/s | line 0.25 N | arm 78.1 | U_n 10.99 | SM10 -0.74 | nose first True | worst aoa (30.3, 'rail 34, tip-off 1.38 rad/s nose up') | worst
+v37 bought x1.0 | 9.42 m/s | line 1.5 N | arm 78.1 | U_n 26.93 | SM10 -0.74 | nose first True | worst aoa (18.9, 'rail 10, 11.9 deg + 1 rad/s nose up') | worst 
+v37 bought x1.0 | 9.42 m/s | line 0.25 N | arm 78.1 | U_n 10.99 | SM10 -0.74 | nose first True | worst aoa (29.7, 'rail 20, 11.9 deg + 1 rad/s nose up') | worst
+v37 bought x aft | 8.16 m/s | line 1.5 N | arm 76.9 | U_n 26.32 | SM10 -0.77 | nose first True | worst aoa (19.0, 'rail 10, 11.9 deg + 1 rad/s nose up') | worst
+v37 bought x aft | 8.16 m/s | line 0.25 N | arm 76.9 | U_n 10.74 | SM10 -0.77 | nose first True | worst aoa (31.4, 'rail 34, tip-off 1.38 rad/s nose up') | wors
+v37 bought z up | 8.16 m/s | line 1.5 N | arm 78.3 | U_n 27.07 | SM10 -0.73 | nose first True | worst aoa (19.5, 'rail 10, 11.9 deg + 1 rad/s nose up') | worst 
+v37 bought z up | 8.16 m/s | line 0.25 N | arm 78.3 | U_n 11.05 | SM10 -0.73 | nose first True | worst aoa (30.3, 'rail 34, tip-off 1.38 rad/s nose up') | worst
+sim job: hull 199.9 g (was 200.4), CG x 82.58 (was 82.65), z -1.44 (was -1.42), pods 23.3 g, leg 5.2 g, tie z -3.0; dart 251.7 g, CG x 81.93
+F38_rigid_tie        loam        : righted 80/80 stuck 0 held55 0 moved [46.0, 46.4, 47.2, 47.3, 47.5, 47.5] tow worm {'max': 0, 'median': 0.0, 'runs_over_stall': 0, 'runs': 80} stop {'max': 4.606, 'median': 4.531, 'runs': 80} spikes 0
+F38_rigid_tie        sand        : righted 20/20 stuck 0 held55 0 moved [17.2, 17.2, 17.3, 17.3, 17.3, 17.3] tow worm {'max': 0, 'median': 0.0, 'runs_over_stall': 0, 'runs': 20} stop {'max': 1.457, 'median': 1.454, 'runs': 20} spikes 0
+F38_rigid_tie        loam poses  : righted 20/20 stuck 0 held55 0 moved [48.9, 48.9, 48.9, 48.9, 49.3, 49.3] tow worm {'max': 0, 'median': 0.0, 'runs_over_stall': 0, 'runs': 20} stop {'max': 4.555, 'median': 4.499, 'runs': 20} spikes 0
+F38_rigid_tie        sand poses  : righted 10/10 stuck 0 held55 0 moved [17.4, 17.4, 17.4, 17.4, 17.4, 17.4] tow worm {'max': 0, 'median': 0.0, 'runs_over_stall': 0, 'runs': 10} stop {'max': 1.456, 'median': 1.454, 'runs': 10} spikes 0
+F38_rigid_tie        loam fixed paths: righted 40/40 stuck 0 held55 0 moved [41.9, 42.6, 45.0, 45.0, 46.8, 47.6] tow worm {'max': 0, 'median': 0.0, 'runs_over_stall': 0, 'runs': 40} stop {'max': 4.612, 'median': 4.5, 'runs': 40} spikes 0
+[19:29] 8 print files and sheets
+coupon_bar_A_B_C         10439.2 mm3  wt=True  [123.5   8.   14. ]
+coupon_bar_B_C_vertical   3794.4 mm3  wt=True  [62. 14.  6.]
+coupon_bar_D_well         3749.8 mm3  wt=True  [52.5 17.   6. ]
+coupon_bar_D_can_tube     3438.4 mm3  wt=True  [50.  10.  13.5]
+coupon_bar_E_tray         1984.6 mm3  wt=True  [60. 14.  6.]
+coupon_bar_E_hook         1575.8 mm3  wt=True  [50.  12.   5.2]
+coupon_F_spigot_1         1068.2 mm3  wt=True  [38. 38.  5.]
+coupon_F_tpu_ring_1        893.3 mm3  wt=True  [41. 41.  5.]
+coupon_F_spigot_2         1030.6 mm3  wt=True  [38. 38.  5.]
+coupon_F_tpu_ring_2        934.3 mm3  wt=True  [41. 41.  5.]
+coupon_F_spigot_3          984.8 mm3  wt=True  [38. 38.  5.]
+coupon_F_tpu_ring_3        982.9 mm3  wt=True  [41. 41.  5.]
+coupon_G_stub_1           1693.7 mm3  wt=True  [10.  18.9 17.9]
+coupon_G_ring_1            344.6 mm3  wt=True  [18.7 18.7  6. ]
+coupon_G_stub_2           1687.5 mm3  wt=True  [10.  18.9 17.9]
+coupon_G_ring_2            343.4 mm3  wt=True  [18.7 18.7  6. ]
+coupon_bar_H_press        4121.4 mm3  wt=True  [55.5 10.   9. ]
+coupon_bar_M_socket        995.8 mm3  wt=True  [25.5  7.6 10. ]
+coupon_nut_gauge_L        1078.9 mm3  wt=True  [25.  10.   6.4]
+coupon_nut_gauge_R        1639.5 mm3  wt=True  [25.  10.   7.5]
+coupon_insert_wrench      1089.2 mm3  wt=True  [26.  9.  5.]
+coupon_line_threader_1      24.0 mm3  wt=True  [8.3 8.5 1.4]
+coupon_line_threader_2      24.0 mm3  wt=True  [8.3 8.5 1.4]
+coupon_paperclip_former    699.4 mm3  wt=True  [14. 14. 11.]
+coupon_bar_J_snug         1564.6 mm3  wt=True  [27.  8.  8.]
+coupon_wall_K_lead_grip    632.2 mm3  wt=True  [26.  8.  9.]
+coupon_motor_gauge        2667.6 mm3  wt=True  [15.8 13.8 35. ]
+coupon_tray_rack_1        1243.2 mm3  wt=True  [28.2 13.2 10. ]
+coupon_tray_rack_2        1243.2 mm3  wt=True  [28.2 13.2 10. ]
+coupon_pin_D9              870.9 mm3  wt=True  [ 9.   8.5 14. ]
+coupon_pin_D6              362.0 mm3  wt=True  [ 6.  14.   5.5]
+coupon_plug_12x10          960.0 mm3  wt=True  [12. 10.  8.]
+coupon_strip_1p2           288.0 mm3  wt=True  [40.   6.   1.2]
+coupon_hook                461.4 mm3  wt=True  [13.2  8.8 12. ]
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+A_PPA-CF_real          PPA-CF    80.6 g  ~ 6.4 h  frame, righting_leg, tail_plate, deck, deck2, leg_carrier, drill_leg_L, drill_leg_R, cap_L, cap_R, coupler_L, coupler_R, leg_coupler_L, leg_coupler_R
+C_PETG_case            PETG      15.4 g  ~ 1.9 h  cover_belly, cover_top, hatch
+D_TPU_nose_clamps      TPU        6.9 g  ~ 0.9 h  nose, cell_pad_1, cell_pad_2
+E_PLA_augers           PLA       14.3 g  ~ 1.5 h  drill_leg_L_auger, drill_leg_R_auger
+0_PLA_fit_coupon       PLA       64.6 g  ~1.96 h  31 pieces
+0b_TPU_fit_coupon_rings TPU        3.4 g  ~0.54 h  3 pieces
+0c_PLA_socket_test     PLA        1.2 g  ~0.18 h  1 pieces
+total {'grams': 117.2, 'est_hours': np.float64(10.7), 'coupon_grams': np.float64(69.2)}
+part                 mat         g  bed mm2 overh mm2    plate  bridged  UNREACH
+frame                PPA-CF   48.5      390      3467     2019     1417       31
+tail_plate           PPA-CF    4.2      920        18       18        0        0
+cover_top            PETG      6.7       35        14       14        0        0
+hatch                PETG      0.6      281        81       80        0        0
+cover_belly          PETG      8.1       35        11       11        0        0
+nose                 TPU       6.5      221        50        0       49        0
+cap_L                PPA-CF    1.3      210        16       15        1        0
+cap_R                PPA-CF    1.3      210        16       15        1        0
+leg_carrier          PPA-CF    2.7      218        17       17        0        0
+deck                 PPA-CF    3.0     2101         0        0        0        0
+cell_pad_1           TPU       0.2       93         0        0        0        0
+cell_pad_2           TPU       0.2       93         0        0        0        0
+deck2                PPA-CF    2.9     2025         0        0        0        0
+righting_leg         PPA-CF    4.9      220       279      268       11        0
+leg_coupler_L        PPA-CF    0.1       14        13        0       13        0
+leg_coupler_R        PPA-CF    0.1       14        13        0       13        0
+drill_leg_L          PPA-CF    4.3      140       342      210      132        0
+drill_leg_L_auger    PLA       7.1       43         2        0        0        2
+drill_leg_R          PPA-CF    4.3      140       342      210      132        0
+drill_leg_R_auger    PLA       7.2       43         2        0        0        2
+coupler_L            PPA-CF    1.5       73        43       23       21        0
+coupler_R            PPA-CF    1.5       73        43       23       21        0
+ONE PLATE 30 parts, 236 x 201 x 136 mm on a 256 bed, 125 g
+PLATE MESHES WHOLE
+0c_PLA_socket_test          0.11 h    1.2 g  supports False  []
+0b_TPU_fit_coupon_rings     0.26 h    3.3 g  supports False  []
+C_PETG_case                 1.64 h   15.5 g  supports True  []
+D_TPU_nose_clamps           0.62 h    7.1 g  supports False  []
+0_PLA_fit_coupon            3.52 h   67.5 g  supports True  []
+E_PLA_augers                1.04 h   14.4 g  supports True  []
+A_PPA-CF_real               6.58 h   98.5 g  supports True  []
+T_PLA_test_build            9.36 h  144.8 g  supports True  []
+SLICES OK
+wrote pack_v38/KEDGE_v37_fit_test_sheet.pdf
+wrote pack_v38/KEDGE_v37_build_in_pictures.pdf
+wrote pack_v38/KEDGE_v37_what_is_in_each_file.pdf
+clean True {'drill_leg_L_auger': 49.6, 'drill_leg_R_auger': 49.6} 1.05
+wrote pack_v38/KEDGE_v37_run_sheet.pdf
+retired words: NONE
+hardware: {'M3 x 8 screw': 5, 'M3 x 4 x 5 insert': 7, 'M3 nut': 2, 'paperclip': 4} OK
+[19:33] 9 pictures
+audit_sheet.png (3840, 1714)
+sections.png (2560, 1294)
+[19:35] round 10 done, round 9 untouched
+
+real	88m11.045s
+user	112m57.434s
+sys	10m42.360s
+CHAIN_EXIT 0

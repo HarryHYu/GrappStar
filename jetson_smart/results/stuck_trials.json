@@ -1,43 +1,53 @@
 {
  "situations": 400,
- "stuck": 206,
- "moving": 194,
+ "stuck": 205,
+ "moving": 195,
  "smart": {
-  "found": 191,
-  "found, camera working": "191 of 191",
-  "median seconds": 3.5,
-  "slowest 10 % over": 5.9,
-  "moving trials with a false alarm": 0,
-  "early alarms before it got stuck": 0,
-  "missed": [],
-  "false alarm in": []
- },
- "simple rule": {
-  "found": 186,
-  "found, camera working": "186 of 191",
-  "median seconds": 2.2,
-  "slowest 10 % over": 2.7,
+  "found": 180,
+  "found, camera working": "180 of 182",
+  "median seconds": 3.6,
+  "slowest 10 % over": 6.0,
   "moving trials with a false alarm": 0,
   "early alarms before it got stuck": 0,
   "missed": [
    "dug in, rocking / no wheel sensor",
+   "dug in, rocking / wheel sensor dead"
+  ],
+  "false alarm in": []
+ },
+ "simple rule": {
+  "found": 170,
+  "found, camera working": "170 of 182",
+  "median seconds": 2.2,
+  "slowest 10 % over": 2.4,
+  "moving trials with a false alarm": 0,
+  "early alarms before it got stuck": 0,
+  "missed": [
+   "dug in, rocking / camera poor",
+   "dug in, rocking / link gaps",
+   "dug in, rocking / link gaps",
+   "dug in, rocking / no wheel sensor",
    "dug in, rocking / none",
    "dug in, rocking / none",
    "dug in, rocking / none",
-   "wheels blocked / camera poor"
+   "dug in, rocking / none",
+   "dug in, rocking / none",
+   "dug in, rocking / wheel sensor dead",
+   "wheels blocked / camera poor",
+   "wheels spin / camera poor"
   ],
   "false alarm in": []
  },
  "is the chance honest": [
   {
    "it says": "0.00 to 0.05",
-   "looks": 2973,
+   "looks": 2880,
    "really stuck": 0.01
   },
   {
    "it says": "0.05 to 0.20",
-   "looks": 52,
-   "really stuck": 0.83
+   "looks": 74,
+   "really stuck": 0.8
   },
   {
    "it says": "0.20 to 0.50",
@@ -46,17 +56,17 @@
   },
   {
    "it says": "0.50 to 0.80",
-   "looks": 25,
+   "looks": 16,
    "really stuck": 1.0
   },
   {
    "it says": "0.80 to 0.95",
-   "looks": 54,
+   "looks": 52,
    "really stuck": 1.0
   },
   {
    "it says": "0.95 to 1.01",
-   "looks": 2741,
+   "looks": 2683,
    "really stuck": 1.0
   }
  ]

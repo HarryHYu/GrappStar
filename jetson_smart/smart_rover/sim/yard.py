@@ -227,6 +227,6 @@ class Yard:
 
 
 def motion_of(rng, v, w, poor=False) -> Motion:
-    """What the camera would say about a speed: spread as in the real videos (SMART_ROVER.md)"""
+    """What the camera would say about a speed: spread as in the real OUTDOOR video, the worst of the four (results/real_videos.json)"""
     s = .03 if poor else .012
-    return Motion(v * rng.normal(1.05, .13) + rng.normal(0, s), w * rng.normal(1.03, .15) + rng.normal(0, .03), sigma_v=s, sigma_pitch=.02, ok=True, n=100)
+    return Motion(v * rng.normal(1.15, .35) + rng.normal(0, s), w * rng.normal(1.03, .15) + rng.normal(0, .03), sigma_v=s, sigma_pitch=.02, ok=True, n=100)

@@ -63,4 +63,4 @@ How sure: **sure** (seen on the page), **likely**, **unsure** (needs someone who
 
 ## Checked and found in order
 
-No text cut off, overlapping or running off a page. The files the pages name exist, apart from the unnamed run sheet above. Stop weights of T2 and T6, the soil guesses of T9, T2 and SLED, and the classpack numbers agree with each other.
+No text cut off, overlapping or running off a page. The named files I looked up exist; the run sheet above is not named by file. Stop weights of T2 and T6, the soil guesses of T9, T2 and SLED, and the classpack numbers agree with each other.

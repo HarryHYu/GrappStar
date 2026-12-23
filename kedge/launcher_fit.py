@@ -16,6 +16,7 @@ import numpy as np
 import trimesh
 import manifold3d as m3
 
+os.environ.setdefault("GRAPPSTAR_BUILD", "D51")       # the present launcher; D50 (archived) only when asked for
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.environ.get("GRAPPSTAR_BASE_DIR") or os.path.join(os.path.dirname(HERE), "base")   # (env: a frozen copy while base/ is being edited)
 sys.path.insert(0, BASE)
@@ -275,7 +276,8 @@ def main():
     json.dump(rep, open(os.environ.get("LAUNCHER_FIT_JSON") or os.path.join(OUT, "launcher_fit.json"), "w"), indent=1, default=str)
     print(json.dumps(rep, indent=1, default=str))
     print("FITS" if not fails else "DOES NOT FIT")
+    return 1 if fails else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

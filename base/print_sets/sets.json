@@ -59,7 +59,7 @@
    "material": "PLA",
    "brim": true,
    "time_h": 20.15,
-   "grams": 590.1,
+   "grams": 590.0,
    "parts": [
     "launch_big_gear",
     "launch_carriage_yoke",
@@ -175,7 +175,7 @@
    "material": "PPA-CF",
    "brim": true,
    "time_h": 14.13,
-   "grams": 310.2,
+   "grams": 310.1,
    "parts": [
     "launch_carriage",
     "launch_carriage_yoke",

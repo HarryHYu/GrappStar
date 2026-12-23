@@ -813,7 +813,9 @@ def yoke_solid(P):
     c0 = Point(0, wd)
     hl = wd - 0.4 + dart_info(P)["TIE"]["line_z"], -dart_info(P)["TIE"]["line_y"]              # the line's axis (w, y)
     keep = [c0.buffer(TR_RI + TR_T, 96).difference(c0.buffer(TR_RI - 1.2, 96)).intersection(box(-30, 60, 30, top + 1.0)),
-            Point(hl[1], hl[0]).buffer(LINE_HOLE_R + 3.0, 64), box(-19.0, 50.0, 19.0, 65.0)]
+            # the collar round the line's hole; without its corner under the wire loop of the dart's ON plug (5 behind the tail at the dart's
+            # y 3.7..5.2, here -5.2..-3.7, z -11.5 and lower): 0.6 of air, the wall there is still 1.0
+            Point(hl[1], hl[0]).buffer(LINE_HOLE_R + 3.0, 64).difference(box(-40.0, 0.0, hl[1] - 1.5, hl[0] - 7.9)), box(-19.0, 50.0, 19.0, 65.0)]
     for y in (-11.5, 11.5):
         keep.append(box(y - 1.5, 60.0, y + 1.5, 96.0))                                       # the tail stands on these
     for sg in (1, -1):

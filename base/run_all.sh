@@ -126,6 +126,10 @@ if [ "$MODE" = d51 ]; then
   step "what holds it together" 0 "$PY" -m physics.holds
   step "does it stand still on the floor" 0 "$PY" -m physics.kick
   step "assumptions page up to date" 0 "$PY" -m tools.assumptions --check
+  # the dart's own files (with its lines and plug loops) against the launcher, about 6 minutes
+  if [ -f ../kedge/out37/parts.json ]; then
+    step "the dart's fit in the launcher" 0 env LAUNCHER_FIT_JSON="$OUTABS/launcher_fit_v37.json" "$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")" ../kedge/launcher_fit.py ../kedge/out37
+  fi
 fi
 if [ "${SERIAL:-0}" != 1 ]; then echo; echo "=== waiting for the audit"; audit_wait; fi
 step "guide" 0 "$PY" -m tools.guide "$OUT" ${ONLY[@]+"${ONLY[@]}"} --pack "$PACK"

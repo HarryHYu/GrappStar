@@ -28,7 +28,7 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
 
 ## Checks (23 December 2026, params 1.10.0, D59)
 
-`JOBS=1 STEP_ARGS=--no-assembly bash base/run_all.sh d51`: every step passed (about 50 minutes with one worker; the assembly STEP needs about 8 GB: leave it out).
+`JOBS=2 STEP_ARGS=--no-assembly bash base/run_all.sh d51`: every step passed (about 60 minutes with two workers; the assembly STEP needs about 8 GB: leave it out).
 
 | Check | Result |
 |---|---|
@@ -45,7 +45,7 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
 | STEP files | 93 of 94 valid; the invalid one is `launch_dart`, the picture of the dart in the launcher model (the dart's own STEP files are valid) |
 | The gear stand under load (`physics/stand_lean.py`) | leans 0.5 mm at a 50 N pull (limit 0.8), 2.3 mm when the fuse breaks (limit 3.5) |
 | Firmware (`firmware/base/test/run_tests.sh`) | 596 of 596, fuzz run without a finding |
-| Tool tests (`tools/tests`, without `GRAPPSTAR_BUILD`) | 149 passed, among them the way from drawn photos to the finished cover and disc |
+| Tests of the parts and tools (`cad/parts/test_launch*.py`, `tools/tests`, without `GRAPPSTAR_BUILD`) | 202 passed, among them the way from drawn photos to the finished cover and disc |
 | Drill guide on the disc, test arm on the shaft at every angle, red bar in both windows at every place where the base may stop a draw (`tools/tests/test_stage_parts.py`) | no contact |
 | Fuse pins with 40 mm (3.2 mm out on both sides), motor turning | 3.5 mm from the main gear, nothing else near; pliers reach every end at every angle, along the pin or from the side |
 

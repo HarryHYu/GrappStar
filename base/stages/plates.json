@@ -657,8 +657,8 @@
   },
   "4f_moving_try": {
    "material": "PLA",
-   "time_h": 15.57,
-   "grams": 455.9,
+   "time_h": 15.58,
+   "grams": 455.8,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -675,7 +675,7 @@
     {
      "name": "launch_carriage_yoke",
      "qty": 1,
-     "volume_mm3": 61537.8,
+     "volume_mm3": 61473.3,
      "model": [
       "launch_carriage_yoke"
      ]
@@ -747,8 +747,8 @@
   },
   "4h_moving_final": {
    "material": "PPA-CF",
-   "time_h": 18.99,
-   "grams": 441.2,
+   "time_h": 19.0,
+   "grams": 441.1,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -765,7 +765,7 @@
     {
      "name": "launch_carriage_yoke",
      "qty": 1,
-     "volume_mm3": 61537.8,
+     "volume_mm3": 61473.3,
      "model": [
       "launch_carriage_yoke"
      ]

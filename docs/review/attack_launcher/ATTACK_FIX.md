@@ -68,7 +68,7 @@ So their 4.8 is on the careful side for the normal case, and too low for the wor
 Three limits:
 - **An hour under load:** factor 1.0 by their own table. The 10 minute limit is needed, keep it.
 - **The hit:** see part 2.
-- **The student must not scrape it.** 0.3 mm off the top takes away about a quarter of what touches the steel. Sentence: "The rib does not go into the bearing: scrape its two sides, never its top."
+- **The student must not scrape it.** 0.3 mm off the top takes away about a fifth of what touches the steel. Sentence: "The rib does not go into the bearing: scrape its two sides, never its top."
 
 ## What did not succeed
 Key into the gears; wide nose in a narrow slot; a bearing 0.1 bigger; prints 0.2 too thin under a steady pull; layers of the rib.

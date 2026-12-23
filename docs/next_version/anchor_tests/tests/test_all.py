@@ -47,6 +47,12 @@ def test_ratio_against_scipy():
     ci = stats.ttest_1samp(d, 0).confidence_interval(.95); assert c["low"] == pytest.approx(math.exp(ci.low), rel=1e-3) and c["high"] == pytest.approx(math.exp(ci.high), rel=1e-3)
 def test_limits_are_left_out_and_said(): x = pulls([3.] * 5, piece="long screw") + pulls([2., 2.1, 2.2, 1.9], piece="wide screw"); x[0]["end"] = "limit"; c = A.compare(x, "long screw", "wide screw"); assert c == dict(rounds=3, lost=1)
 
+def test_drill_and_thin_stick_stop_at_the_same_weight():
+    x = pulls([3.] * 6, piece="dart's drill") + pulls([3.] * 5 + [6.5], piece="thin stick"); c = A.compare(x, "dart's drill", "thin stick"); assert c["rounds"] == 5 and c["lost"] == 1 and c["ratio"] == pytest.approx(1)
+def test_empty_table_has_the_rounds_of_the_guide():
+    import csv; R = {}
+    for r in csv.DictReader(open(K + "/empty_table.csv")): R.setdefault(int(r["round"]), []).append(r["piece"])
+    assert all(sorted(R[i]) == ["long screw", "thick stick"] for i in range(1, 13)); assert not {13, 14, 15} & set(R); assert all(sorted(R[i]) == ["dart's drill", "long screw", "thin stick", "wide screw"] for i in range(16, 26))
 def test_prediction_is_complete_and_in_order():
     for n in A.PIECES.values():
         for s in A.SOILS.values(): q = P["pieces"][n][s]; assert q["low"] <= q["best"] <= q["high"], (n, s)
@@ -81,3 +87,25 @@ def test_drill_is_the_darts_drill():
         assert abs(r[0][1] - r[1][1]) < .35 and abs(r[0][0] - r[1][0]) < .35, (up, r)
 def test_table_in_the_guide_is_the_prediction():
     import make_guide as M; t = open(K + "/GARDEN_PULL_TEST.md").read(); assert M.table() in t
+def test_files_are_whole_for_strict_programs():
+    import glob, pieces as Q
+    F = glob.glob(K + "/stl/*.stl") + glob.glob(K + "/*.3mf"); assert len(F) == 12
+    for f in F: assert Q.bad_edges(f) == 0, f
+def test_solid_print():
+    c = json.load(open(K + "/checks.json"))
+    for k in ("slicer_solid", "slicer_long_screws_solid"): assert not c[k]["supports"] and not c[k]["warnings"] and not c[k]["errors"]
+    assert c["slicer_solid"]["grams"] > sum(q["grams_solid"] for q in c["pieces"].values()) - 1
+def test_every_piece_is_a_real_closed_solid():
+    """the check of the coordinating team: load the file, join equal points, then watertight and a volume; one body; no edge with more or fewer than two faces"""
+    import glob, trimesh; from collections import Counter
+    F = sorted(glob.glob(K + "/stl/*.stl")); assert len(F) == 10
+    for f in F:
+        m = trimesh.load(f); m.merge_vertices(); assert m.is_watertight and m.is_volume and m.body_count == 1, f; assert set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, f
+    for f in glob.glob(K + "/*.3mf"):
+        for n, m in trimesh.load(f).geometry.items(): m = m.copy(); m.merge_vertices(); assert m.is_volume and set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, (f, n)
+@pytest.mark.parametrize("n", list(A.SCOOPS))
+def test_scoops(tmp_path, n):
+    Q9 = A.prediction(); b = Q9["pieces"][A.ALL[n]]["sand_dry"]; assert all(q["low"] <= q["best"] <= q["high"] for q in Q9["pieces"][A.ALL[n]].values()) and len(Q9["pieces"][A.ALL[n]]) == 5
+    k = b["best"] / 9.81; p = A.read(table(tmp_path, [f"dry sand,{i},{n},0.1,{k * f:.2f},out,flat" for i, f in enumerate((.3, .9, 1, 1.1, 2), 1)]))[0]; t = A.report(p, Q9, False); assert f"{n}: middle {k:.2f} kg" in t and "inside the predicted range" in t and f"every pull in kg: {k * .3:.2f}" in t
+    A.chart(p, Q9, str(tmp_path / "c.png"), False); assert (tmp_path / "c.png").stat().st_size > 5000
+    with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, [f"dry sand,1,{n},0.1,,out,"]))

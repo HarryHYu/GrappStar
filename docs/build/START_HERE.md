@@ -1,10 +1,26 @@
 # Start here
 
-State of 24 December 2026, morning. The big plate of the dart is printed. The launcher is ready to print, its last collision check is clean. Nothing has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
+**Today: read only [`TODAY.pdf`](TODAY.pdf) and do what it says. All sheets you need lie in one folder, [`docs/student`](../student). This page is for looking things up.**
+
+**Which plate may be printed?**
+
+| Plate | Now? |
+|---|---|
+| garden test plate, [`GARDEN_PULL_TEST_plate_PLA.3mf`](../next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf) | **yes, first** |
+| white card, dart's soft parts, launcher's soft parts | yes |
+| by hand 1 of 7, by hand 6 of 7, black file 5, the small fit test | **wait for new files.** The ribs for the two steel bearings are drawn too wide (6 mm, the maker's table says 3) and too tall |
+| by hand 2 of 7 | **wait for the new file.** The rim for the big computer (Jetson) has no room to spare |
+| by hand 3, 4, 5 and 7 of 7 | only after all checks of by hand 1 are good, and after the answer to the photo of the five things |
+| motor side, four plates | after BOOK_1, and after the answer to the photo of the five things |
+| after motor photos, black file 6 | wait for the photos of the motor |
+
+When the new files are there, [`TODAY_2.pdf`](TODAY_2.pdf) starts the first big plate.
+
+State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 
 ## 1. Print these
 
-Rows 2 and 4 to 9 are ready to print: drag the file into Bambu Studio, choose "Open as project", change nothing, slice, print. Every setting is inside. One page shows how: [`HOW_TO_OPEN_AND_PRINT.pdf`](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf).
+Look at the table above first: some of these files wait. All files in the folder `ready` open the same way: drag the file into Bambu Studio, choose "Open as project", change nothing, slice, print. Every setting is inside. (Row 3 is the exception: choose printer X2D, 0.4 nozzle, white PLA, 0.2 mm yourself.) One page shows how: [`HOW_TO_OPEN_AND_PRINT.pdf`](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf).
 
 | | File | Material | Weight | Time | What it is for |
 |---|---|---|---|---|---|
@@ -18,9 +34,9 @@ Rows 2 and 4 to 9 are ready to print: drag the file into Bambu Studio, choose "O
 | 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready/5_launcher_strong_parts_PPACF_with_brim.3mf) | PPA-CF | 0.46 kg | 21 h 45 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. They go in **before the first spring** |
 | 9 | [`6_motor_strong_parts_PPACF`](../../base/print_sets/ready/6_motor_strong_parts_PPACF.3mf) | PPA-CF | 0.12 kg | 5 h 20 | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
-**The best order for row 4 and 5 is not the order of the numbers.** By hand plate 1, then the soft bumpers, then by hand 6, 4, 3, 7, 5 and 2. So the winch works after the first night and the gears turn after 25 hours instead of 59. The big flat tile, which can wait, comes last. One page for every plate says what to clean, what to try with your fingers and what you can already build: [`AFTER_EACH_PLATE.pdf`](../../base/print_sets/AFTER_EACH_PLATE.pdf).
+**The best order for row 4 and 5 is not the order of the numbers.** By hand plate 1, then the soft bumpers, then by hand 6, 4, 3, 7, 5 and 2. So the winch works after the first night and the gears turn after 25 hours instead of 59. The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
 
-**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Only these four may be lighter: the two deck tiles and the two rails, with 6 walls and 30 % infill, pattern "cubic" (click the part under "Objects", then "Strength"). That saves about 0.4 kg and 7 hours. All the rest stays at 100 %. The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the two building sheets one folder higher: [`HOW_TO_BUILD_1_by_hand.pdf`](../../base/print_sets/HOW_TO_BUILD_1_by_hand.pdf) and [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf). The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
+**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Only these four may be lighter: the two deck tiles and the two rails, with 6 walls and 30 % infill, pattern "cubic" (click the part under "Objects", then "Strength"). That saves about 0.4 kg and 7 hours. All the rest stays at 100 %. The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the books one folder higher: BOOK_1, then [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf), and [`BOOK_3_springs_and_shots.pdf`](../../base/print_sets/BOOK_3_springs_and_shots.pdf) for later. The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
 
 **Too much at once?** The same launcher is in [`base/stages`](../../base/stages) in 24 smaller files, with a small fit test first (`1a_fit_test_PLA`, 4 h 15). If a hole or a gap comes out wrong on the first launcher plate, stop there and send a photo: one number changes all of them.
 
@@ -37,25 +53,27 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 
 ## 2. Do these, in this order
 
+**Put these on the table first. Most of it is in the house:** soldering iron, sharp knife, fine flat file, pliers, side cutters, tweezers, the key for the small screws, a caliper or a ruler, kitchen scale, luggage scale, multimeter, vaseline, sticky tape, a thick glove, safety glasses for everybody, a board about 60 x 40 cm, 13 wood screws 3 x 20 mm, a round stick 20 mm thick, a full 2 litre bottle, paperclips. And the two steel one-way bearings: rings, 47 mm wide, with a 20 mm hole.
+
 1. **Take the supports off and put the dart together** in plastic, without the electronics first: [`KEDGE_v37_after_the_print.pdf`](../../kedge/pack_v37/KEDGE_v37_after_the_print.pdf) shows what to clean, five things to measure and the dry build. Does the right-angle motor (its two metal tabs cut and folded first) drop into its place and hang on its shaft?
 2. **Wiper motor photos**, sheet [`0_measuring_card.pdf`](../../base/stages/0_measuring_card/0_measuring_card.pdf). Four parts of the motor drive wait for them.
 3. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. 11 more screws if the rover's plate is plastic or thin metal. Inserts: 19 for the launcher, 7 for the dart, 1 more if you print the launcher's small fit test. Parts you print a second
-   time in strong plastic need their inserts again (7 for the launcher, 5 for the dart): take them out of the PLA parts or use new ones, your 40 are enough. **Hold one insert to a ruler:** how wide, how long?
+   time in strong plastic need their inserts again (7 for the launcher, 5 for the dart): take them out of the PLA parts or use new ones, your 40 are enough. **Send the photo of the five things** (TODAY, job 3) before you melt any insert in. About 4 mm wide is right. About 5 mm wide: melt nothing in.
 4. **Springs**, safety glasses on: count them. Measure one from hook to hook, then hang 1, 2 and 3 kg of water bottles on it and measure each time.
-5. **Garden test**: one drill motor with its printed drill in your hand, as in [`kedge/DART_PULLTEST.md`](../../kedge/DART_PULLTEST.md) test 1a. Solder two 50 cm wires to the drill motor's tabs before it goes into its arm. Power: the small spare supply board set to 8.0 V, on the battery wire with the 10 A fuse ([`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf), step D3), never bare cells. Battery out before you touch the drill.
+5. **Garden tests.** First one printed drill, by hand: [`BITE_TEST.pdf`](../next_version/drill_bite/BITE_TEST.pdf). Then the eight printed pieces: [`GARDEN_PULL_TEST.pdf`](../next_version/anchor_tests/GARDEN_PULL_TEST.pdf), pages 1 to 3, with [`PULL_FORM.pdf`](../next_version/anchor_tests/PULL_FORM.pdf). Page 4 waits, its file is being repaired. Later one drill on its motor and arm in your hand: [`T1_drill_bite.pdf`](../../testkit/protocols/T1_drill_bite.pdf), part A. Solder two 50 cm wires to the drill motor's tabs before it goes into its arm. Power: the small spare supply board set to 8.0 V, on the battery wire with the 10 A fuse ([`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf), step D3), never bare cells. Battery out before you touch the drill.
 6. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit ([`docs/safety/LETTER_FIREARMS_REGISTRY.md`](../safety/LETTER_FIREARMS_REGISTRY.md) is ready to fill in). The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
 7. **Real numbers without any launcher:** [`testkit/README.md`](../../testkit/README.md). Three tests work with things from the house: how right is the scale, what soil is it, how strong is it today. The lists are on the sheets. Start the soil jar first, it stands for 2 days; the oven only with an adult. The stick shows which soil is stronger and by how much, it does not say what the dart will hold.
 8. If there is time, flash both small boards on the USB cable, no battery: [`firmware/dart/README.md`](../../firmware/dart/README.md) and [`firmware/base/README.md`](../../firmware/base/README.md), parts A to C.
    The dart's board got very hot on USB last time. Most of that is normal: with its WiFi on all the time it runs at 50 to 60 C. Too hot to touch within ONE minute is not normal: unplug it, use the spare, and do the small test in [`firmware/dart/README.md`](../../firmware/dart/README.md), "Is this board too hot?".
 
-**Send back:** what did not fit, the motor photos, the spring lengths, a video of the garden test, the number of screws.
+**Send back in the chat:** what did not fit, the motor photos, the spring lengths, a video of the garden test, the number of screws.
 
 ## 3. Not yet
 
 - No strong plastic (PPA-CF) for the big parts before the plain ones fit.
 - The file "after motor photos" waits for the photos.
-- No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy on the first sheet.
-- An adult is there for the ten minute brake test and for every shot. The test day card, the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.
+- No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy in BOOK_3.
+- An adult is there for the ten minute brake test and for every shot. The two test day cards (by hand, with the motor), the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.
 - No pull with the winch on the rover before the tipping test ([`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf)): the rope pulls high up, and a light rover falls onto its nose.
 - Battery unplugged before you touch, add or move a wire. On the dart: the plug in the tail out, and never in together with the USB cable.
 - No battery cell goes into the dart before every tick of steps 1 to 4 is on [`CHECK_BEFORE_POWER.pdf`](../review/attack_wiring/CHECK_BEFORE_POWER.pdf). The plug in the tail must never go into the wide white socket beside it.
@@ -95,8 +113,9 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 
 | What | Where |
 |---|---|
+| **Every sheet in the order of use**, six envelopes: open only number 1 | [`docs/student`](../student) |
 | Dart: print files, fit test sheet, building steps in pictures, run sheet (the same steps with all the details) | [`kedge/pack_v37`](../../kedge/pack_v37) |
-| Launcher: the clean set of print files and the two building sheets | [`base/print_sets`](../../base/print_sets) |
+| Launcher: the clean set of print files and the books | [`base/print_sets`](../../base/print_sets) |
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: [`WHAT_IS_IN_EACH_FILE.pdf`](../../base/stages/WHAT_IS_IN_EACH_FILE.pdf) | [`base/stages`](../../base/stages) |
 | Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf); every dart wire at its true length, to cut on: [`KEDGE_round10_wire_cutting_sheet.pdf`](../../kedge/pack_v38/KEDGE_round10_wire_cutting_sheet.pdf) |
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |
@@ -109,7 +128,7 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | The whole mission as a film: load, fire, land, dig in, pull, come home | [open it](https://claude.ai/artifact/1ViGrPqAX8p8bqLS6EPbs1) |
 | How the launcher works, seven small moving models | [open it](https://claude.ai/artifact/4FS4cuki8LGmEv3vkZhPgt) |
 | Garden and pull tests of the dart | [`kedge/DART_PULLTEST.md`](../../kedge/DART_PULLTEST.md); with tables to print and a program that does the sums: [`testkit`](../../testkit) |
-| Safety: test day card, emergency card, battery card, risk form | [`docs/safety`](../safety) |
+| Safety: two test day cards, emergency card, battery card, risk form | [`docs/safety`](../safety) |
 | The launcher on the rover | [`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf) |
 | How everything works, ten sums by hand, fifty questions and answers | [`docs/learn/KNOW_YOUR_MACHINE.pdf`](../learn/KNOW_YOUR_MACHINE.pdf) |
 | How the design got here, sixteen steps with their proof | [`docs/report/HOW_IT_GOT_HERE.md`](../report/HOW_IT_GOT_HERE.md) |

@@ -74,7 +74,7 @@ These three tests decide what we build next. **Every number here is calculated. 
 *Does it dig in, or does it skate on top?* About 1 weekend.
 
 1. Lay it on its flat bottom, point towards you. Rope through the eye, 2 m or longer, scale at the other end. Rope low, hand under your knee.
-2. Pull slowly for 1 metre. Write the highest kg. **Digs in** = the point is under the ground and the kg go up. **Skates** = it slides on top. It holds 20 kg: stop and write "limit".
+2. Pull slowly for 1.2 metres: 60 cm to dig in, 60 cm to hold. Write the highest kg. **Digs in** = the point is under the ground and the kg go up. **Skates** = it slides on top. It holds 20 kg: stop and write "limit".
 3. Now pull straight up. It has to come out. Write that number too.
 4. First find the best angle in the garden, 2 pulls each. 15: ____ ____ kg, 25: ____ ____ kg, 35: ____ ____ kg. Then do all pulls with the best one: ____
 
@@ -87,4 +87,4 @@ These three tests decide what we build next. **Every number here is calculated. 
 | dry sand: kg | | | | | | | | | | |
 | dry sand: kg up | | | | | | | | | | |
 
-**Our guess:** dry sand 15 kg (11 to 20), dug bed 12 kg (5 to 24), settled soil anything from 0 to over 20: nobody knows. **If** it digs in 8 of 10 times **and** holds over 10 kg in the garden, the plough becomes our main plan. **If** it skates 5 times out of 10, it is only for sand.
+**Our guess:** dry sand 15 kg (11 to 20), dug bed 12 kg (5 to 24), settled soil anything from 0 to over 20: nobody knows. **If** it digs in 8 of 10 times **and** holds over 10 kg in the garden, we build the plough first. **If** it skates 5 times out of 10, it is only for sand.

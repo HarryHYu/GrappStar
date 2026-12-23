@@ -176,7 +176,7 @@ WINCH = [("Winch: 37 mm gear motor", 195, "D"), ("Winch: drum, plates, ratchet",
 ELEC = [("Computer board, driver, wires, box", 120, "G")]
 THROW = [("Two aluminium rails 15 x 15 x 1.5, 45 cm", round(2 * (15 * 15 - 13.5 ** 2) * AL * 450), "C"), ("Sled", 60, "G"), ("Three steel springs", round(3 * wire * 1e3), "C"),
          ("Ends, stops, muzzle, trigger", 175, "G"), ("Tilt hinge with servo, foot", 190, "G")]
-MAST = [("Screw motor, the same type", 195, "D"), ("Screw: 10 mm steel rod, printed thread", round(math.pi * 25 * 330 * 7.85e-3) + 45, "C"), ("Mast, slide, socket, latch, foot", 300, "G")]
+MAST = [("Screw motor, the same type", 195, "D"), ("Screw: 10 mm steel rod, printed thread", round(math.pi * 25 * 330 * 7.85e-3) + 45, "C"), ("Mast, slide, socket, latch, foot, encoders: what is left of the 1597 g of CONCEPT.md part 3 (guessed 300 before it was drawn)", 659, "C")]
 RAIL = [("Rail 20 x 20 x 1.5, 70 cm", round((400 - 289) * AL * 700), "C"), ("Rollers, mounts, hinge, return line", 325, "G")]
 SETS = {"c1": WINCH + ELEC + THROW + [("Anchor: 2 steel cored drills, 3 motors, battery, radio, frame", 500, "G")], "c2": WINCH + ELEC + THROW + [("Anchor: plough", 500, "G")],
         "c3": WINCH + ELEC + THROW + [("Second barrel, line equaliser", 150, "G"), ("Anchors: two ploughs", 500, "G")], "c4": WINCH + ELEC + THROW + [("Anchor: plough 300, tip screw, motor, battery 150", 450, "G")],
@@ -198,6 +198,10 @@ SC = {  # proof, stuck, simple, law, back : 0 to 5, my judgement
 def total(k, w=W):
     s = dict(zip(("proof", "stuck", "simple", "law", "back"), SC[k])); s["hold"] = 0 if k == "c5" else s_hold(k); s["weight"] = s_kg(k); return sum(w[a] * s[a] for a in w) / sum(w.values()) * 20, s
 M = {k: total(k) for k in SC}
+# idea 6 with only the 30 mm screw that is drawn, its line 2 cm up (concept/sums.txt), and idea 2 if the plough only skates in settled soil
+DRAWN = (73, 109, 95, 221)
+swap = lambda k, h: total(k)[0] + W["hold"] * (5 * np.mean([min(1, x / GOAL) for x in h]) - s_hold(k)) / 5
+one_screw = swap("c6", DRAWN); skates = swap("c2", [H["c2"][s][1] if s != "loam" else 0 for s in SOILS]); say("score_c6_one_screw", one_screw); say("score_c2_skates", skates)
 for k, (t, s) in M.items(): say("score_" + k, t, " ".join(f"{a} {s[a]:.1f}" for a in W))
 def rank(w): return " ".join(f"{k}:{total(k, w)[0]:.0f}" for k in sorted(SC, key=lambda q: -total(q, w)[0])[:4])
 print("   what if:", {n: rank(dict(W, **c)) for n, c in (("as is", {}), ("already stuck counts 30", dict(stuck=30)), ("already stuck counts 45", dict(stuck=45)), ("proof 10", dict(proof=10)), ("law 0", dict(law=0)), ("simple 5", dict(simple=5)), ("law 0 and stuck 30", dict(law=0, stuck=30)))})

@@ -1,0 +1,24 @@
+{
+ "all": {
+  "thick stick": "thick_stick",
+  "long screw": "long_screw",
+  "wide screw": "wide_screw",
+  "thin stick": "thin_stick",
+  "dart's drill": "dart_drill",
+  "plate": "plate",
+  "flat plough": "flat_plough",
+  "folded plough": "folded_plough",
+  "light scoop": "light_scoop",
+  "one scoop": "one_scoop"
+ },
+ "late": [
+  "flat plough",
+  "folded plough",
+  "light scoop",
+  "one scoop"
+ ],
+ "scoops": {
+  "light scoop": 10,
+  "one scoop": 8
+ }
+}

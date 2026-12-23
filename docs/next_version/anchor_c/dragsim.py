@@ -17,14 +17,15 @@ from numba import njit
 # how fast the soil pressure builds up when a face starts to press (level or up), same for down
 PAR = (0.6, 5.0, 1.25, 0.06, 0.42)
 
-def soil(phi, gam, c=0.0, delta_ratio=0.7, adh=0.5):
+def soil(phi, gam, c=0.0, delta_ratio=0.7, adh=0.5, qc=0.0, top=1.0):
+    """qc = hardness against a cutting edge in Pa (0 = leave it out); top = share of it at the surface, full from 5 cm on (sticky soil)"""
     p = np.radians(phi); d = delta_ratio*p
     # Coulomb passive, wall friction limited to phi/2 because the plane wedge overshoots above that
     dd = min(d, p/2)
     kp = np.cos(p)**2/(np.cos(dd)*(1-np.sqrt(np.sin(p+dd)*np.sin(p)/np.cos(dd)))**2)
     nq = np.exp(np.pi*np.tan(p))*np.tan(np.pi/4+p/2)**2
     k0 = 1-np.sin(p)
-    return np.array([gam, c, np.tan(d), kp, nq, k0, adh])
+    return np.array([gam, c, np.tan(d), kp, nq, k0, adh, qc, top])
 
 class Anchor:
     """parts are added as lists of faces; body 0 = shank, 1 = fluke (local axis a points to eye / tip)"""
@@ -40,7 +41,7 @@ class Anchor:
             for sg in (1,-1):
                 s.e.append((body, s0+f*(s1-s0), h+sg*t/2, 0., sg, w*abs(ds), r, 0))
     def edge(s, body, pos, h, area, w, dirn=1):
-        s.e.append((body,pos,h,dirn,0.,area,w,0))
+        s.e.append((body,pos,h,dirn,0.,area,w,2))
     def cross(s, body, pos, h0, h1, width, n=6):
         """plate square to the axis (palm, stock end), both faces"""
         for i in range(n):
@@ -64,7 +65,7 @@ class Anchor:
 @njit(cache=True)
 def forces(q, v, E, S, P, out):
     # q = hinge x,z, shank angle, fluke angle
-    gam,c,tand,kp,nq,k0,adh = S; k3,cap,capd,sm,smd=P
+    gam,c,tand,kp,nq,k0,adh,qc,top = S; k3,cap,capd,sm,smd=P
     out[:]=0.
     ca=(np.cos(q[2]),np.cos(q[3])); sa=(np.sin(q[2]),np.sin(q[3]))
     lkp,lnq=np.log(kp),np.log(nq)
@@ -89,6 +90,8 @@ def forces(q, v, E, S, P, out):
             g=np.tanh(vn/(sm*(1-lo)+smd*lo))
             if g>=0: p=gam*z*(k0+(K-k0)*g)+cc*kc*g
             else:    p=gam*z*k0*(1+g)
+            if E[i,7]==2 and g>0:      # cutting edge: at least the hardness. Sand reaches it 10 cm deep, sticky soil at once
+                p=max(p,qc*g*min(1.,z/(0.1 if c<400 else 0.008))*(1. if c<400 else top+(1-top)*min(1.,z/0.05)))
             tx=vx-(vx*nx+vz*nz)*nx; tz=vz-(vx*nx+vz*nz)*nz
             tt=np.sqrt(tx*tx+tz*tz+1e-6)
             fr=p*tand+adh*cc*(1. if g>=0 else 1+g)
@@ -155,11 +158,20 @@ def run(q0,E,S,P,G,drag,step):
             v=x; q=q+v*dt; X+=G[0]*dt; done+=dt; dt=min(dt*2,dt0-done) if dt0-done>1e-12 else dt
         rec[k,0]=(k+1)*step; rec[k,1]=info[0]; rec[k,2]=q[0]-q0[0]; rec[k,3]=-q[1]
         rec[k,4]=q[2]; rec[k,5]=q[3]; rec[k,6]=info[1]; rec[k,7]=info[2]
+        if info[0]>G[14]:                       # winch stops here: the rest of the way is not pulled
+            for j in range(k+1,n):
+                rec[j]=rec[k]; rec[j,0]=(j+1)*step
+            break
     return rec,bad
 
-def simulate(a, S, drag=0.6, start=None, dist=3.0, height=0.0, V=0.05, step=0.001, k=4000., par=PAR, ks=2000.):
+def on_ground(a, sink=0.002):
+    """start of a stiff anchor: it stands on its nose and on the eye of the arm, nose only `sink` deep"""
+    tip=max(e[1] for e in a.e if e[0]==1); th=-np.arctan2(a.eye[1],a.eye[0]-tip)
+    return (tip*np.sin(-th)-sink,th,th)
+
+def simulate(a, S, drag=0.6, start=None, dist=3.0, height=0.0, V=0.05, step=0.001, k=4000., par=PAR, ks=2000., stop=1e9):
     E=np.array(a.e,float); m=a.m
-    G=np.array([V,k,dist,height,a.line_d,a.eye[0],a.eye[1],a.open,1. if a.fixed else 0.,*m,ks],float)
+    G=np.array([V,k,dist,height,a.line_d,a.eye[0],a.eye[1],a.open,1. if a.fixed else 0.,*m,ks,stop],float)
     if start is None:
         start=(0.002,0.,-a.open if a.fixed else np.radians(-3))
     q0=np.array([0.,start[0],start[1],start[2]])

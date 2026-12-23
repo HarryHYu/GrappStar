@@ -68,7 +68,7 @@ Goal: about 6 J in a 250 g anchor. "Thrower" is without winch and electronics. W
 - **Two separate actions.** The hook and the line both hold the sled. If only the hook slips, the locked drum still holds the anchor. If only the clutch opens, the hook holds. Checked in the shapes, not on a machine.
 - **Red bar, put on by hand.** It stands in front of the drawn sled. The plug that feeds both servos should hang on this bar, so with the bar on nothing can move. (The plug is not drawn yet.)
 - **Empty for transport.** The winch takes the load again, the hook lifts, the motor lets the sled forward slowly.
-- **Nobody in the lane.** Keep the zone of 15 x 10 m. Worst case without a line: 8.4 m, 9.1 m/s, 11.3 J.
+- **Nobody in the lane.** Keep the zone of 20 x 10 m. Worst case without a line: 8.4 m, 9.1 m/s, 11.3 J.
 - **New rule: rubber fits the anchor.** 200 to 250 g: four strands of 3 x 5 mm tube. 150 g: four of 2 x 4 mm (4.6 m). 100 g: two strands, crosswise (only 3.7 m). A 100 g anchor on four thick strands would leave at 10.5 m/s and fly 9.9 m without line: **never do that**.
 
 ## 5. The winch

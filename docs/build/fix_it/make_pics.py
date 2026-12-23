@@ -1,10 +1,11 @@
 """The pictures of parts, cut out of the building sheets and renders of this repository, small. python3 make_pics.py -> pics/*.jpg
 name: (where from, piece to cut out as left, top, right, bottom in parts of 1)
-Where from: a picture file, or 'A5' = picture 5 inside a building sheet (order of pdfimages)."""
+Where from: a picture file, or 'A5' = picture 5 inside a building sheet (order of pdfimages). A and H are no longer in the folder: they are read from an older state (OLD)."""
 import os, subprocess, tempfile
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); OUT = H + "/pics"
 PDF = dict(A="base/print_sets/AFTER_EACH_PLATE.pdf", H="base/print_sets/HOW_TO_BUILD_1_by_hand.pdf", M="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", K="kedge/pack_v37/KEDGE_v37_after_the_print.pdf")
+OLD = "1da29809"          # the state in which this page was made; both sheets became BOOK_1 later
 B = "kedge/out38/review/build/"
 P = {
     "k_inside": ("K1", 0), "k_lips": ("K2", 0), "k_brim": ("K4", 0), "k_leghole": ("K5", 0), "k_drill": ("K6", 0), "k_arm": ("K7", 0), "k_corner": ("K8", 0), "k_names": ("K0", (.03, .13, 1, .99)),
@@ -20,7 +21,11 @@ P = {
 }
 def main():
     with tempfile.TemporaryDirectory() as t:
-        for k, f in PDF.items(): subprocess.run(["pdfimages", "-png", f"{R}/{f}", f"{t}/{k}"], check=True)
+        for k, f in PDF.items():
+            g = f"{R}/{f}"
+            if k in "AH":
+                g = f"{t}/{k}.pdf"; open(g, "wb").write(subprocess.run(["git", "-C", R, "show", f"{OLD}:{f}"], capture_output=True, check=True).stdout)
+            subprocess.run(["pdfimages", "-png", g, f"{t}/{k}"], check=True)
         for n, (f, c) in P.items():
             p = f"{R}/{f}" if "/" in f else f"{t}/{f[0]}-{int(f[1:]):03d}.png"
             m = Image.open(p).convert("RGBA"); b = Image.new("RGBA", m.size, "white"); b.alpha_composite(m); m = b.convert("RGB")

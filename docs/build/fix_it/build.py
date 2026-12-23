@@ -6,10 +6,10 @@ from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); sys.path.insert(0, H)
 F = dict(WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="firmware/dart/FAILURE_MODES.md", RD="firmware/dart/README.md", API="firmware/dart/API.md", KL="firmware/dart/kedge_dart/kedge_logic.h",
          BW="firmware/base/WIRING.md", BB="firmware/base/BENCH_TEST.md", BC="firmware/base/CALIBRATION.md", BP="firmware/base/PROTOCOL.md", BR="firmware/base/README.md", EB="docs/build/ELECTRONICS_BUILD.md", SH="docs/build/START_HERE.md",
-         TS="docs/build/src/13_troubleshooting.md", PR="docs/build/src/04_printing.md", SF="docs/build/src/02_safety.md", CB="docs/safety/BATTERY_CARD.md", CE="docs/safety/EMERGENCY_CARD.md", TD="docs/safety/TEST_DAY_CARD.md",
+         TS="docs/build/src/13_troubleshooting.md", PR="docs/build/src/04_printing.md", SF="docs/build/src/02_safety.md", CB="docs/safety/BATTERY_CARD.md", CE="docs/safety/EMERGENCY_CARD.md", TH="docs/safety/TEST_DAY_CARD_HAND.md", TM="docs/safety/TEST_DAY_CARD_MOTOR.md",
          JR="jetson/README.md", DP="kedge/DART_PULLTEST.md", GC="kedge/sim_righting/ground_check/REPORT.md", T1="testkit/protocols/T1_drill_bite.md", T2="testkit/protocols/T2_pull_out.md", T3="testkit/protocols/T3_righting.md", T6="testkit/protocols/T6_winch.md",
-         P10="kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md", FT="kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md", WT="kedge/pack_v38/wire_cut_list.csv", AL="git:origin/helper/attack-launcher:docs/review/attack_launcher/ATTACK_LAUNCHER_2.md", DE="base/spec/DECISIONS.md", NU="git:origin/helper/brief:NUMBERS.md",
-         AP="base/print_sets/AFTER_EACH_PLATE.pdf", H1="base/print_sets/HOW_TO_BUILD_1_by_hand.pdf", H2="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", OP="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf",
+         P10="kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md", FT="kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md", WT="kedge/pack_v38/wire_cut_list.csv", DE="base/spec/DECISIONS.md", NU="git:origin/helper/brief:NUMBERS.md",
+         B1="base/print_sets/BOOK_1_launcher_by_hand.pdf", B3="base/print_sets/BOOK_3_springs_and_shots.pdf", L3="base/stages/3_winch_by_hand/img/3_winch_by_hand.md", L4="base/stages/4_launcher/img/4_launcher.md", H2="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", OP="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf",
          PH="kedge/pack_v37/KEDGE_v37_after_the_print.pdf", R10="kedge/pack_v38/KEDGE_round10_run_sheet.pdf", MS="docs/rover/MOUNTING_SHEET.pdf")
 flat = lambda t: re.sub(r"\s+", "", t.replace("**", "").replace("\ufb01", "fi").replace("\ufb02", "fl").replace("\u2019", "'"))
 _c = {}
@@ -91,7 +91,7 @@ def main():
     cell = lambda t: re.sub(r"<[^>]+>", "", t).replace("|", "\\|")
     for i, S in src.items():
         n = N[i]
-        for j, (k, p, q) in enumerate(S): M.append(f"| {'`' + i + '`' if not j else ''} | {kind[n['k']] + ': ' + cell(n.get('q') or n['t']) if not j else ''} | {re.sub(r'^git:origin/([^:]+):', r'branch \1: ', F[k])}{':' + p[5:] if p.startswith('line') else ' ' + p} | {cell(q)} |")
+        for j, (k, p, q) in enumerate(S): M.append(f"| {'`' + i + '`' if not j else ''} | {kind[n['k']] + ': ' + cell(n.get('q') or n['t']) if not j else ''} | {F[k].replace('git:origin/helper/brief:', 'branch helper/brief: ')}{':' + p[5:] if p.startswith('line') else ' ' + p} | {cell(q)} |")
     open(H + "/SOURCES.md", "w", encoding="utf-8").write("\n".join(M) + "\n")
     print(f"{len(N)} pages, {len(FA)} faults, {len(P)} pictures, {sum(len(s) for s in src.values())} sources, {os.path.getsize(H + '/fix_it.html') / 1e6:.2f} MB")
 if __name__ == "__main__": main()

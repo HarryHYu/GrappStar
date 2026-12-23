@@ -8,7 +8,7 @@ Found while writing `fix_it.html`. On each of these the page says so and ends wi
 |---|---|---|
 | Launcher: the sled flies too early or by itself (`le6`) | "a worn part could let go early", make it safe | **the most important one:** no list of reasons, no test to find the reason |
 | Dart battery warm although nothing runs (`sb5`) | since 24 December: out with it at once, onto concrete | how warm is allowed, how to take a warm cell out safely |
-| Launcher: the sled hangs on the tight rope (`ld_cut`) | cut the rope between drum and rail from behind | whether the red bar is out at that moment: the report says only "front clear, plug out". The page takes it out last, as in the emergency card. **Please confirm** |
+| Launcher: the sled hangs on the tight rope and its cross piece leans on the red bar (`ld_cut`) | bar out before the cut, but never pull a bar that something leans on | a way out. The page says: nobody pulls, nobody cuts, everybody back, ask |
 | Launcher: a gear jumps a tooth (`gj1`) | "stop and send a photo" | why, and how to set the gears after it |
 | Black strong plastic: threads (`pb3n`) | dry the roll, hardened nozzle, the maker's settings | nothing about threads, no temperatures, no speeds |
 | A corner lifts while it prints (`pl_brim`) | rim of 8 mm, wash the plate | temperature of the plate, when to stop the print |
@@ -31,10 +31,10 @@ Found while writing `fix_it.html`. On each of these the page says so and ends wi
 
 1. **Repaired:** the short commands (`cal seated`, `set springs 0`) were refused by the console of the rover computer. It takes them now, a wrong command gets the right spelling, and a test runs every printed command through the console and through the real launcher program (`jetson/tests/test_paper_commands.py`).
 2. **Repaired:** the old distances in `firmware/base/BENCH_TEST.md`, part 2 C.
-3. **Still wrong on the building sheet and the emergency card:** the last page of the motor sheet lets you bring the handle up again; then the drum is mostly still locked at the shot (`docs/review/attack_launcher/ATTACK_LAUNCHER_2.md`, section 2, on the branch `helper/attack-launcher`). And "never cut a tight rope" needs its one exception. This page already says it the new way, so **page and printed sheet differ until the sheet is new**.
+3. **Decided, not yet on the sheets:** the red bar comes out before a tight rope is cut, and stays in when the cross piece leans on it (then nobody cuts). The page says it. The emergency card (box 4 B) and the last page of the motor sheet (step 2) do not mention the bar there.
 4. `testkit/protocols/T3_righting.md` asks for a slope of a hand's width on half a metre, about 10 degrees. There the present program fails about every second time (simulated).
 5. The dart's wiring cheat sheet (PDF) says that the pad SLP may stay empty. The wiring sheet says that both SLP wires are fitted.
 
 ## What could not be checked
 
-Nothing here was tried on a real dart or launcher: none is finished. The page was tested in Chromium at 360 and 320 px, not on a real iPhone or Android phone. The file preview of a phone may not run the page: open it in a browser.
+The words on the page were compared with the sheets of 24 December 2026. Nothing here was tried on a real dart or launcher: none is finished. The page was tested in Chromium at 360 and 320 px, not on a real iPhone or Android phone. The file preview of a phone may not run the page: open it in a browser.

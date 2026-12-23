@@ -32,6 +32,7 @@ import runpy
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -371,6 +372,8 @@ def render_diagram():
 
 # ----------------------------------------------------------------------------------------------- PDF
 def build_pdf(md, out=None, doc_title=TITLE):
+    from reportlab import rl_config as _rl
+    _rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_LEFT
     from reportlab.lib.pagesizes import A4
@@ -425,7 +428,8 @@ def build_pdf(md, out=None, doc_title=TITLE):
         t = re.sub(r"`([^`]+)`", r'<font name="Mono">\1</font>', t)
         t = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
         t = re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])", r"<i>\1</i>", t)
-        t = re.sub(r"\[([^\]]+)\]\((http[^)]+)\)", r"\1 (\2)", t)
+        t = re.sub(r"\[open it\]\((http[^)]+)\)", r'<a href="\1"><u>open it</u></a>', t)      # the start page: tap it, or take the square codes
+        t = re.sub(r"\[([^\]]+)\]\((http[^)]+)\)", r'\1 (<a href="\2">\2</a>)', t)
         t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", t)
         return t
 
@@ -697,6 +701,24 @@ def first_table_after(path, heading_regex):
     return "\n".join(out) if out else None
 
 
+def square_code(url):
+    """A square code (QR) for a web address as a picture, drawn with what reportlab brings along."""
+    import hashlib
+    from PIL import Image
+    from reportlab.graphics.barcode.qr import QrCodeWidget
+    w = QrCodeWidget(url, barLevel="M")
+    w.qr.make()
+    n = w.qr.getModuleCount()
+    im = Image.new("L", (n + 8, n + 8), 255)
+    for y in range(n):
+        for x in range(n):
+            if w.qr.isDark(y, x):
+                im.putpixel((x + 4, y + 4), 0)
+    fn = os.path.join(tempfile.gettempdir(), "square_" + hashlib.md5(url.encode()).hexdigest()[:12] + ".png")
+    im.resize((im.width * 12, im.height * 12), 0).save(fn)
+    return fn
+
+
 def build_cheatsheets():
     """One printable page per board: the pin table from the owner's WIRING.md plus the power and safety lines."""
     sheets = []
@@ -794,7 +816,9 @@ before anyone goes near a drawn launcher (into the window just in front of the y
 """
     start_md = open(os.path.join(HERE, "START_HERE.md"), encoding="utf-8").read()
     start_md = re.sub(r"\[(`[^`]+`)\]\((?!http)[^)]*\)", r"\1", start_md)          # links to files of the project: only the name on paper
-    start_md = re.sub(r"\[open it\]\((https?://[^)]+)\)", r"\1", start_md)
+    codes = [(t, u) for t, u in re.findall(r"(?m)^\| \**([^|*]+?)\**(?:,[^|]*)? \| \[open it\]\((https?://[^)]+)\)", start_md) if t.startswith(("Building it", "Wire the", "Garden test"))]
+    assert len(codes) == 4, codes
+    start_md += "\n**Point the phone's camera at a square, it opens the page:**\n\n| " + " | ".join(f"![]({square_code(u)} \"26 mm\")" for _, u in codes) + " |\n|" + "---|" * 4 + "\n| " + " | ".join(t for t, _ in codes) + " |\n"
     for name, md, title in (("START_HERE.pdf", start_md, "GrappStar: start here"),
                             ("Wiring_Cheat_Sheet_Base.pdf", base_md, "Base ESP32-S3 wiring"),
                             ("Wiring_Cheat_Sheet_Dart.pdf", dart_md, "Dart XIAO wiring"),

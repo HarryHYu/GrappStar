@@ -32,7 +32,7 @@ def cases():
     ]
 def one(a_):
     j,par=a_; name,a,S,drag,st,m=cases()[j]; big=drag>1
-    start=None if st is None else (0.0,np.radians(-20),np.radians(-20))       # rests on tip and eye
+    start=None if st is None else on_ground(a)
     r=simulate(a,S,drag,start=start,step=.003 if big else .001,par=par,k=2e4 if big else 4e3,ks=3e4 if big else 2e3)
     i=int(.93*len(r['T'])); F=r['T'][i:].mean(); tip=max(e[1] for e in a.e if e[0]==1)
     zt=(r['depth'][-1]-tip*np.sin(np.radians(r['fluke'][-1])))*1000

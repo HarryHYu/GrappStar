@@ -3,7 +3,7 @@ from design import *
 from cad import SIZES
 from multiprocessing import Pool
 def g(x):
-    s,par=x;a=ours(SIZES[s]);st=(0.,-np.radians(29),-np.radians(29));return [hold(pull(a,SOILS[n],.61,start=st,par=par)) for n in TEST]
+    s,par=x;a=ours(SIZES[s]);st=on_ground(a);return [hold(pull(a,SOILS[n],.61,start=st,par=par)) for n in TEST]
 def h(ang): 
     a=ours({**SIZES['large'],'ang':ang});return ang,np.round(rate(a,.6)).astype(int)
 if __name__=='__main__':

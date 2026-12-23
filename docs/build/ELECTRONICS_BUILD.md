@@ -116,7 +116,7 @@ Read these before every session. They are short on purpose.
 9. **Moving parts.** Dart: nothing within reach of the augers (cloth winds in and pulls fingers with it; use a
    printed stick or a pencil to load an auger), the leg sweeps about 115 mm over the nose. Base: the motor does not stop
    for a finger, hands out of the gears and the rail while the battery is in; safety glasses, nobody in front, and the
-   free zone (15 x 10 m, see the test day card) is clear from the moment the draw begins. Only a shot empties it.
+   free zone (20 x 10 m, see the test day card) is clear from the moment the draw begins. Only a shot empties it.
 10. **Something smells, smokes, clicks or gets hot:** pull the power at once (dart: loop plug; base: lead #2 XT60 or the
     main XT60). Do not touch the hot part. Find the cause with the power off before you try again.
 
@@ -472,6 +472,7 @@ nothing in the frame is live while you solder. A pad that takes two wires gets b
 - **Does the shorting plug go into the wrong socket?** Try it now, with NO cells in: push it gently at the 3-pin charge socket, both ways round, at both ends.
   It must not go in: later it would short a bare cell there. Write down what happens. If it goes in even a little: no cells before that socket has a cap that cannot fall off.
 <!-- ON_PLUG_HANDLE_BEGIN -->
+- Now put the loop plug into its small printed key (file on_key_x3_PLA.3mf and the fix sheet, in the folder docs/review/attack_wiring/plug_key) and try again, also turned over: it must stop before it goes in. From now on use the loop plug only in its key. The key fills the charge socket: key in, the dart is ON and the cap is off; key out, the cap is on.
 <!-- ON_PLUG_HANDLE_END -->
 - From now on a cap of tape or heat shrink sits on the charge socket, always, except for charging and measuring. **The shorting plug stays OUT.**
 
@@ -537,7 +538,8 @@ mend here, and only here you reach the video sender's button. Then LiPo out, cli
 **D12. Loop plug OUT, USB out, LiPo away. Now the cells, the two soft clamps and the voltage checks** (run sheet steps 4.7 and 4.8). Only now: both decks are wired, metered
 and were powered once.
 1. First the beep check of D6 once more, still without cells: spring to charge pin 1, strip to pin 2, rear plate to pin 3, and no beep between the three pins.
-2. **A ring of Kapton round the button of each cell**, over the whole rim, only the button free. The rim is minus, and the strip and the rear plate reach across it.
+2. **A ring of Kapton round the button of each cell**, over the whole rim, only the button free. The rim is minus, and the strip and the rear plate reach across it. Two layers.
+   Rings to cut out in their true size, and what to take without Kapton: `docs/review/attack_wiring/plug_key/FIX_SHEET.pdf`, page 1.
 3. Tape over the bare ends of 8 and 12. The cap is on the 3-pin socket. The shorting plug is OUT. Push wires 3, 4, 6 and 8 out to the walls, so that the bay is open from above.
 4. Cell 1 (the better wrap) from above, flat base forward against the spring, then the thin strip with wire 2 standing up behind cell 1's button, its tab up and to the left,
    then cell 2, button against the rear plate: it presses the strip against cell 1. Then the two soft clamps. Lay 3, 4, 6 and 8 back on top of the cells, along the walls, flat: the lower deck slides in right over them. **From here on the BMS and the pins of the

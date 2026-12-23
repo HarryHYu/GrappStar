@@ -23,14 +23,14 @@ COMMON = [
     ("75 N", "m", ["dry beach sand"]), ("60 cm", "", ["dragged"]), ("2025", "", ["university", "the rover of 2025"]),
     ("25 N", "p", ["typed into the simulation for each drill"]), ("49 N", "p", ["came back out", "stood in the papers", "was put in"]),
     ("40 N", "d", ["normal limit"]), ("50 N", "d", ["at most", "program allows"]),
-    ("6 kg", "c", ["without battery and dart"]), ("3.9 kg", "c", ["printed parts alone"]), ("1.1 kg", "g", ["motor"]), ("255 g", "c", ["plastic, motors"]),
+    ("6 kg", "c", ["without battery and dart"]), ("3.9 kg", "c", ["printed parts alone"]), ("1.3 kg", "g", ["motor"]), ("255 g", "c", ["plastic, motors"]),
     ("5 to 6 kg", "c", ["30 degree slope with dead wheels, launcher included"]), ("30 degree", "c", ["dead wheels"]),
     ("2 kg", "z", ["launcher"]), ("2 to 3 times", "c", ["twice as deep"]), ("0.31 N m", "c", ["turning force"]), ("0.18 N m", "c", ["stalls"]),
     ("4.8 m", "c", ["three springs", "throw"]), ("4.4 to 5.2 m", "c", ["three springs"]), ("1.7 m", "c", ["one spring"]), ("3.5 m", "c", ["Two springs"]), ("5.8 m", "c", ["Before"]),
     ("10 percent", "", ["never weighed"]), ("14.8 J", "c", ["three springs"]), ("18.1 J", "c", ["old sum"]), ("6.7 J", "c", ["flying dart with three springs"]),
     ("38.4 N", "", ["maker's limit"]), ("302 mm", "", ["maker's limit"]),
     ("55 cm", "c", ["above the ground"]), ("27 N", "c", ["rear wheels of a 5 kg rover with 30 cm between the axles"]), ("5 kg", "c", ["rear wheels"]), ("30 cm", "c", ["between the axles"]),
-    ("15 x 10 m", "", ["free zone"]), ("9 m", "", ["line on the drum"]), ("A$956", "", ["parts"]), ("A$2,420", "g", ["work and failed prints"]), ("5 pulls", "", ["or more"]),
+    ("20 x 10 m", "", ["free zone"]), ("9 m", "", ["line on the drum"]), ("A$956", "", ["parts"]), ("A$2,420", "g", ["work and failed prints"]), ("5 pulls", "", ["or more"]),
     ("23 December 2026", "", ["nothing"]),
 ]
 # Numbers that are not in the common list. The last entry is how the public file of the project writes them.
@@ -41,8 +41,8 @@ OTHER = [
     ("22,000", "m", ["orders"], GUIDE, "about 22,000 orders"), ("10 minutes", "m", ["orders"], GUIDE, "talked for 10 minutes"),
     ("10 minutes", "", ["brake test"], SAFE, "The 10 minute brake test"), ("2 minutes", "", ["nobody moves"], SAFE, "nobody moves for 2 minutes"),
     ("3 m", "", ["string on a plug"], SAFE, "3 m or longer"), ("3 m", "", ["to the side of the line"], SAFE, "stand 3 m to the SIDE of the rope"), ("3 m", "", ["behind the launcher"], SAFE, "3 m behind"),
-    ("20 m", "", ["hard floor"], SAFE, "a hard floor with 3 springs needs 20 m"),
-    ("148 teams", "", ["two contest lists for 2027", "two rover contest lists for 2027"], PRACTICE, "At least 148 teams are on two contest lists for 2027"), ("2027", "", ["contest lists"], PRACTICE, "two contest lists for 2027"),
+    ("20 x 10 m", "", ["free zone"], SAFE, "The free zone is 20 m long and 10 m wide"), ("15 m", "", ["solid end"], SAFE, "15 m is enough only if a solid end"), ("2 m", "", ["solid end"], SAFE, "at least 2 m high"),
+    ("40 teams", "", ["Australian rover contest for 2027"], PRACTICE, "40 teams are on the list of the Australian contest for 2027"), ("2027", "", ["Australian rover contest"], PRACTICE, "the Australian contest for 2027"),
     ("10 percent", "", ["price of help"], PRACTICE, "10 percent in Australia, 20 percent in Utah"), ("20 percent", "", ["In Utah"], PRACTICE, "10 percent in Australia, 20 percent in Utah"),
     ("A$50", "g", ["cheap tests"], PRACTICE, "cost under A$50"), ("150 N", "z", ["up to 20 kg on a slope"], PRACTICE, "a pull of 150 N, for robots up to 20 kg on a slope"), ("20 kg", "z", ["on a slope"], PRACTICE, "robots up to 20 kg on a slope"),
 ]

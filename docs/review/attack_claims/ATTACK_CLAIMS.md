@@ -2,6 +2,8 @@
 
 24 December 2026 (Sydney). Read as a judge would. **Nothing of this project has been fired, pulled or drilled into soil, and nothing here changes that.** All 174 claims are in `claims.csv`: 33 must be corrected. My own sums are in `sums.py`. New relatives are in `PRIOR_ART_ADD.md`.
 
+**State, later the same day:** points 1 and 3 to 10 are corrected on this branch, point 2 by another helper. The line numbers and the wrong sentences below are those of the texts before that. The shop prices are still without an open source; the texts now say so.
+
 **In short.** The sums hold up: I worked out 50 numbers again, and only a few differ in a way that matters (points 5, 7 and 9). The worst faults are elsewhere. The planned test against the plough is unfair to the plough. A bad result of the project's own simulation is missing on the front pages. The choice of the next version does not survive the weight of its own drawing.
 
 ## 1. What must be corrected, worst first
@@ -93,7 +95,8 @@ The plough's points are soft too: they count 165 N in settled soil, where the te
 | Part | Known since |
 |---|---|
 | Rover throws an anchor, winches, takes it back, throws again | 2025, measured |
-| Thrown anchor stands up and drills itself in | patent application 2017 |
+| Thrown anchor rights itself, the vehicle winches itself out | patent 1974, expired |
+| Thrown anchor stands up and drills itself in | patent application 2017, abandoned |
 | Two drills that turn against each other | patent 1965 |
 | Arms that the pull drives deeper, and a push lifts out | spikes on a hinge, 2022, measured in sand |
 | Anchor that sets itself without a person beside it | patent 1995 |

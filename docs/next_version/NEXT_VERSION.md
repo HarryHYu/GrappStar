@@ -1,14 +1,15 @@
-# The version after this one: 2 kg, 150 N
+# The version after this one: the goal is 2 kg and 150 N
 
 23 December 2026. **Everything here is calculated or guessed. Nothing was built, thrown or pulled.** Numbers that other people really measured are marked "measured". CHECK.md says what was checked twice and what is only a guess.
 
 ## 1. The answer first
 
-- **A 2 kg set that holds about 150 N looks possible on paper, but not by making the present dart a bit better.** Three things must change: the anchor goes about 6 times deeper, the line leaves the robot near the ground, and one big motor becomes two small ones.
-- **Main path: stop throwing the strong anchor. The robot sets it.** A screw, 30 cm long, is turned in by a motor on the robot, while the robot still stands on good ground. It pulls on it as a test, drives on and pays out line. If it gets stuck, it winds itself back. Weight about 1.2 kg. Best estimates: 250 N in settled garden soil, 165 N in damp sand, 145 N in a dug bed, 110 N in dry sand. The ranges are wide (section 4).
-- **Its weak side, plainly:** it only helps a robot that set it before. A robot that is already stuck needs step two, the same screw on a short rail (about 1.8 kg).
-- **Fallback: throw a plough.** No motor, no battery in it. 0.5 kg, light thrower, 1.7 kg in all. In dry sand it is the best thing we know. In garden soil nobody knows.
-- **It is close: 79 points against 73.** If saving a robot that is already stuck counts double, the plough wins. Three weekend tests decide it, not this text.
+- **A 2 kg set that holds about 150 N looks possible on paper, but not in every soil, and not by making the present dart a bit better.** Three things must change: the anchor goes about 6 times deeper, the line leaves the robot near the ground, and one big motor becomes two small ones.
+- **The choice is open.** Corrected on 24 December 2026: the first version of this study gave the screw a clear lead. It counted 1.24 kg for it. Its drawing then came to 1.6 kg. On paper the two paths below are level. The weekend tests decide, and three teams are designing anchors now.
+- **Path A: stop throwing the strong anchor. The robot sets it.** A screw, 30 cm long, is turned in by a motor on the robot, while the robot still stands on good ground. It pulls on it as a test, drives on and pays out line. If it gets stuck, it winds itself back. Weight about 1.6 kg. Best estimates: 250 N in settled garden soil, 165 N in damp sand, 145 N in a dug bed, 110 N in dry sand. The ranges are wide (section 4).
+- **Its weak side, plainly:** it only helps a robot that set it before. A robot that is already stuck needs step two, the same screw on a short rail (about 2.1 kg).
+- **Path B: throw a plough.** No motor, no battery in it. 0.5 kg, light thrower, 1.7 kg in all. In dry sand it is the best thing we know. In garden soil nobody knows.
+- **The points: 77 for the screw, 73 for the plough.** With only the one screw that is drawn it is 72. If the plough only skates in settled soil it gets 67. If saving a robot that is already stuck counts double, the plough leads. A gap this small says nothing.
 - **Both paths need the same low winch.** So nothing is lost by starting there.
 - The present machine is the wrong road to 150 N. It is still the right thing to finish as a test bench. Section 6 says why.
 
@@ -55,13 +56,13 @@ It is thrown like today and turns upright with a leg. One stronger motor turns b
 - **Kills it:** it weighs 0.5 kg and still has only 4.9 N to push. Printed drill cores would see about 35 MPa, close to breaking, so they must be steel. Three motors, battery and radio stay in the part you may lose. In a dug bed and in sand it misses 150 N by far.
 - **Weekend test:** print two long drills. Turn them by hand through a board, 60 degrees, 5 cm apart, 13 cm deep. Pull the board with the luggage scale. Under 60 N in settled soil: dead.
 
-### 2. A thrown plough without a motor (fallback)
+### 2. A thrown plough without a motor (path B)
 
 <img src="img/c2.png" width="330" align="right" alt="Idea 2">
 
 The thrower throws a 0.5 kg plough 4 m far. Its heavy point rolls it the right way up. The winch pulls, and the plough digs itself in over 0.6 to 1 m. The harder it is pulled along the ground, the deeper it goes. When the robot stands above it, the line pulls up and it comes out.
 
-- **What speaks for it:** a 250 g plough held about 75 N in dry beach sand after 60 cm of dragging, **measured** in five level pulls [2]. Double weight should give about 150 N there.
+- **What speaks for it:** a 250 g plough, **measured**: 75 N on average (five level pulls, 58 to 90 N; each is the highest force during up to 60 cm of pulling, after a first 60 cm of dragging to bury it), in dry unprepared beach sand [2]. At a line angle of 30 degrees it was only about 25 N, so the line has to leave low. Double weight should give about 150 N there.
 - **Kills it:** in firm ground or grass it may just skate along the top. Our loam range starts at 0 for that reason.
 - **Weekend test:** test 3 in section 7.
 
@@ -92,7 +93,7 @@ One line loop runs from the winch round a wheel on the screw and back. The winch
 - **Kills it:** the screw needs about 2 N m, that is 50 N on an 8 cm wheel. The loose anchor slides away at about 2.5 N. With gears instead, 77 m of line would have to run through for one hole (energy = force x distance). **Out.**
 - **Weekend test:** a jar lid on a printed drill, string round it, pull. It falls over in ten minutes.
 
-### 6. Set the anchor first, then drive (main path)
+### 6. Set the anchor first, then drive (path A)
 
 <img src="img/c6.png" width="330" align="right" alt="Idea 6">
 
@@ -124,7 +125,7 @@ A 1 kg car with four wheels leaves the robot and drags the line 5 m away. It is 
 
 ## 4. The numbers side by side
 
-**Hold in N: best estimate, in brackets the likely range.** Two textbook formulas, 80 random soils for each kind of ground. For deep screws the two formulas differ by up to 3 times, so the ranges are wide.
+**Hold in N: best estimate, in brackets the likely range. They count only if the anchor gets into the ground. For the drills of today that is an open question.** Two textbook formulas, 80 random soils for each kind of ground. For deep screws the two formulas differ by up to 3 times, so the ranges are wide.
 
 | | Dry sand | Damp sand | Dug bed | Settled loam |
 |---|---|---|---|---|
@@ -153,10 +154,10 @@ A 1 kg car with four wheels leaves the robot and drags the line 5 m away. It is 
 | Anchor that flies or drives (G) | 500 | 500 | 500 | 450 | 500 | | | 1000 |
 | Screw motor (D) | | | | | | 195 | 195 | |
 | Screw: 10 mm steel rod, printed thread (C) | | | | | | 248 | 248 | |
-| Mast, slide, socket, latch, foot (G) | | | | | | 300 | 300 | |
+| Mast, slide, socket, foot: as drawn in CONCEPT.md, not the 300 first guessed (C) | | | | | | 659 | 659 | |
 | Rail (C), rollers, hinge, return line; or garage (G) | | | | | | | 535 | 120 |
-| **Sum, kg** | **1.67** | **1.67** | **1.82** | **1.62** | **1.75** | **1.24** | **1.77** | **1.61** |
-| **With 20 % reserve, kg** | 2.0 | 2.0 | 2.2 | 1.9 | 2.1 | 1.5 | 2.1 | 1.9 |
+| **Sum, kg** | **1.67** | **1.67** | **1.82** | **1.62** | **1.75** | **1.60** | **2.13** | **1.61** |
+| **With 20 % reserve, kg** | 2.0 | 2.0 | 2.2 | 1.9 | 2.1 | 1.9 | 2.6 | 1.9 |
 
 **Energy, turning force, effort**
 
@@ -176,7 +177,7 @@ A 1 kg car with four wheels leaves the robot and drags the line 5 m away. It is 
 
 ## 5. The decision
 
-Points 0 to 5. **Weights and why:** hold 25, because without hold nothing matters. Proof 20, because sums were wrong before in this project (49 N became 38). Helps when already stuck 15: that is the dream. Simple 15: today's set has 52 printed parts in the launcher alone. Weight 10: nearly all are under 2 kg, so it separates little. Law and safety 10. Comes back alone 5. "Hold" and "weight" points come from the tables, the others are my judgement.
+Points 0 to 5. **Weights and why:** hold 25, because without hold nothing matters. Proof 20, because sums were wrong before in this project (49 N became 38). Helps when already stuck 15: that is the dream. Simple 15: today's set has 52 printed parts in the launcher alone. Weight 10: most are under 2 kg, so it separates little. Law and safety 10. Comes back alone 5. "Hold" and "weight" points come from the tables, the others are my judgement.
 
 | | Hold 25 | Proof 20 | Stuck 15 | Simple 15 | Weight 10 | Law 10 | Back 5 | **Sum of 100** | Line leaves at | Tips at, 5 / 10 / 17 kg | Low enough? |
 |----|---|---|---|---|---|---|---|---|------|--------|-------|
@@ -186,17 +187,17 @@ Points 0 to 5. **Weights and why:** hold 25, because without hold nothing matter
 | 3 | 4.6 | 2 | 5 | 3 | 2.3 | 1 | 1 | 62 | 12 cm, barrel flat | 86 / 147 / 233 | yes |
 | 4 | 3.8 | 1 | 5 | 2 | 2.9 | 1 | 2 | 54 | 12 cm, barrel flat | 86 / 147 / 233 | yes |
 | 5 | 0 | 0 | 1 | 2 | 2.5 | 1 | 1 | 17 | 12 cm | 86 / 147 / 233 | yes, but **out**: never holds |
-| **6** | 4.6 | 4 | 2 | 4 | 4.2 | 5 | 4 | **79** | 10 cm | 103 / 177 / 280 | yes |
-| 7 | 4.1 | 3 | 4 | 2 | 2.4 | 5 | 5 | 70 | 10 cm, anchor very near | 77 / 132 / 208 | just |
+| **6** | 4.6 | 4 | 2 | 4 | 3.0 | 5 | 4 | **77** | 10 cm | 103 / 177 / 280 | yes |
+| 7 | 4.1 | 3 | 4 | 2 | 1.2 | 5 | 5 | 68 | 10 cm, anchor very near | 77 / 132 / 208 | just |
 | 8 | 2.9 | 2 | 3 | 1 | 3.0 | 4 | 4 | 52 | 10 cm | 103 / 177 / 280 | yes |
 
 If the barrel of ideas 1 to 4 stays up during the pull (27 cm), a 10 kg robot tips at 65 N and a 17 kg robot at 104 N. **Then all four are out.** The tilt hinge is not a luxury.
 
-**How firm is the result?** If "already stuck" counts 30 instead of 15, the plough leads with 77 to 74. If the law question counts nothing, it leads with 79 to 77. If proof counts only half, idea 6 stays ahead, 79 to 75.
+**How firm is the result?** If "already stuck" counts 30 instead of 15, the plough leads with 77 to 72. If the law question counts nothing, it leads with 79 to 74. If proof counts only half, idea 6 stays ahead, 77 to 75.
 
-What the robot's own wheels give is not known, so I also tried other goals than 150 N. For 75, 100 and 200 N idea 6 stays first (81, 81, 76 points). Ideas 2 and 7 are about level at 75 and 100 N, else 2 is second. So the open question about the wheels does not change the choice.
+What the robot's own wheels give is not known, so I also tried other goals than 150 N. For 75, 100 and 200 N idea 6 stays first (79, 79, 73 points). Idea 2 is second each time. So the open question about the wheels does not change the order, but the gap is always too small to decide anything.
 
-**Recommendation.** Main path: **idea 6, later with the rail of idea 7.** Reasons beyond the points: nothing flies, so the open question to the firearms registry does not hold it up (this is no legal advice). Most of the hold is tested before it is needed. And it can be tested in January with a stick and a screw. Fallback: **idea 2.** It becomes the main path if the plough digs into garden soil, or if the people who drive robots say "we never know beforehand".
+**Recommendation.** **The choice between idea 6 (path A, later with the rail of idea 7) and idea 2 (path B) is open.** What speaks for the screw beyond the points: nothing flies, so the open question to the firearms registry does not hold it up (this is no legal advice). Most of the hold is tested before it is needed. And it can be tested in January with a stick and a screw. **Idea 2** wins if the plough digs into garden soil, or if the people who drive robots say "we never know beforehand".
 
 ## 6. Where the present design is the wrong direction
 
@@ -209,7 +210,7 @@ With 38 N everything together may weigh 5.8 kg on the 30 degree slope. So a laun
 
 **Where it was right:** one line for everything. Letting go by turning back. The pull goes into printed stops, never into a small motor. The line leads the anchor home into its seat. The program watches the motor current and stops. And the habit to ask "what if".
 
-| From the present set | Main path (6, 7) | Fallback (2) |
+| From the present set | Path A (6, 7) | Path B (2) |
 |------------|------|---|
 | Line on a drum, pull limited by motor current, watchdog, operator page | yes | yes |
 | Line leads the anchor into a funnel and a seat switch | yes, it finds the screw | yes |
@@ -228,11 +229,11 @@ Write the prediction down first. Test at the same spot on the same day. Glasses 
 |---|--------------------------------|----------|--------------------|---------------|-------------------|
 | 1 | **The stick.** Round stick, 20 mm thick, upright, 5, 10 and 15 cm deep. Pull level at the ground with the luggage scale, 3 times each, new spot each time. Stop at 20 kg | 1 hour, a broom handle | settled soil 34, 91, 165 N. Dug bed 11, 31, 55 N | 15 cm holds at least 4 times as much as 5 cm | under 30 N at 15 cm in settled soil: depth does not pay here, drop 1, 6, 7 |
 | 2 | **The screw.** Print a 25 cm screw, 30 mm thread, 16 mm core. Turn it in with the printed handle and the scale (1 kg on it = 1 N m); print file and sheet: `tests/WEEKEND_TEST.md`. Hang water bottles on it as push | 1 day, printer | 1.1 to 2.7 N m, 1 to 3 kg of push (a guess). Do not pull on it with over 7 kg, plastic breaks | in to 20 cm in 8 of 10 with under 2.5 N m and under 5 kg push | over 8 kg push or 4 N m: thinner screw. Again: drop 6 and 7 |
-| 3 | **Plough against the rest.** Printed plough 10 cm wide, filled to 500 g, line low, dragged 1 m. 10 pulls in the garden, 10 in dry sand. Same day: stick and present drills | 1 weekend | dry sand **150** (105 to 195) N. Dug bed **120** (45 to 235). Settled soil 0 to 555: nobody knows | | digs in 8 of 10 **and** holds over 100 N in the garden: **the plough becomes the main path.** Skates in 5 of 10: only for sand |
+| 3 | **Plough against the rest.** Printed plough 10 cm wide, filled to 500 g, line low, dragged 1.2 m: 60 cm to dig in, 60 cm to hold. 10 pulls in the garden, 10 in dry sand. Same day: stick and present drills | 1 weekend | dry sand **150** (105 to 195) N. Dug bed **120** (45 to 235). Settled soil 0 to 555: nobody knows | | digs in 8 of 10 **and** holds over 100 N in the garden: **path B it is.** Skates in 5 of 10: only for sand |
 | 4 | **What does a stuck robot need?** 17 kg of water bottles on a cart with wheels, dug in to the axles. Pull from 12 cm and from 55 cm | half a day | 100 to 165 N, and from 55 cm it tips at about 45 N. Then again with slowly turning wheels: the difference is what the wheels are worth | under 150 N | far more: set the goal new before building |
 | 5 | **Five talks** with robot drivers: "Would you set an anchor before you drive in?" | a week | | 3 of 5 say yes | fewer: idea 7 or 2 first |
 | 6 | **The low winch.** Gear motor, drum, ratchet, roller at 10 cm | buy 1 motor (price not checked) | 375 g, 150 N, 6 cm a second | 150 N ten times, under 500 g | motor over 60 C or ratchet slips: a worm gear motor, about 150 g heavier |
-| 7 | **Mast and screw on a board** with 17 kg on it | second motor | | set, test pull, let go, find again: 8 of 10 | under 5 of 10 after three rounds: fallback |
+| 7 | **Mast and screw on a board** with 17 kg on it | second motor | | set, test pull, let go, find again: 8 of 10 | under 5 of 10 after three rounds: path B |
 | 8 | **Real robot or cart,** five rescues from 10 m | an adult, a field | | 4 of 5 | then the rail of idea 7, not before |
 
 - Tests 1 to 4 cost nothing, throw nothing and fit before the January deadlines. They give the project **measured** numbers of its own. That is worth more than a new drawing.

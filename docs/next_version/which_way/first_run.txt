@@ -1,0 +1,33 @@
+TRUTH by these guesses, 3 kg, level: screw set first would do it 77 %, thrown scoop 75 %, at least one 89 %
+
+ENDS
+   39.1 %  none: wheels too hard in sand                        student  8.9 h, printer 15.9 h, 507 g
+   22.1 %  BUILD: screw set first                               student 11.4 h, printer 19.3 h, 612 g
+   16.3 %  none: no anchor holds                                student  6.0 h, printer  9.0 h, 266 g
+   14.2 %  none: wheels too hard already at the table           student  4.0 h, printer  4.4 h, 112 g
+    4.2 %  BUILD: thrown scoop                                  student 10.3 h, printer 17.3 h, 546 g
+    4.2 %  scoop holds, may not be thrown: lay it out first     student 10.3 h, printer 17.3 h, 546 g
+  mean: student 8.4 h, printer 14.0 h, 438 g; hours, half of the cases between 8.5 and 10.0
+  right when it says build: screw 100 %, scoop 100 %. Says none although one would have done it: 58 % of all cases
+
+DOUBT about which of the two works: 1.54 bits. Taken away by one test alone
+  sand day: 5 kg cart, scoop                      42 % of the doubt, 5.0 h,  8.4 % for each hour
+  small screw by hand, 3 pulls                     6 % of the doubt, 1.0 h,  5.9 % for each hour
+  small cart and small scoops at the table        15 % of the doubt, 3.0 h,  5.0 % for each hour
+  ten screws with the motor                        7 % of the doubt, 2.5 h,  2.8 % for each hour
+  sand day, cart only                             11 % of the doubt, 4.5 h,  2.5 % for each hour
+  one drill turned in by hand, 24 tries            0 % of the doubt, 1.5 h,  0.0 % for each hour
+  garden pulls: screw against stick                0 % of the doubt, 4.0 h,  0.0 % for each hour
+  letter, an adult sends it                        0 % of the doubt, 1.0 h,  0.0 % for each hour
+
+IF A GUESS IS WRONG: share of ends, screw / thrown / lay out / none | mean hours
+  as it is                  22 /   4 /   4 /  70 | 8.4
+  kind sums right 25 %      11 /   7 /   7 /  76 | 7.9
+  kind sums right 80 %      31 /   2 /   2 /  65 | 8.8
+  free wheels 0.35          41 /   8 /   8 /  44 | 9.5
+  free wheels 0.80           8 /   2 /   1 /  89 | 7.1
+  scoop skates in 40 %      22 /   3 /   3 /  72 | 8.1
+  letter yes 20 %           22 /   2 /   7 /  70 | 8.4
+  letter yes 80 %           22 /   7 /   2 /  70 | 8.4
+  table test right 60 %     22 /   3 /   3 /  72 | 8.1
+  wheel gate 0.7 (2 kg rover) {'BUILD: screw set first': 35, 'BUILD: thrown scoop': 7, 'none: no anchor holds': 20, 'none: wheels too hard already at the table': 14, 'none: wheels too hard in sand': 18, 'scoop holds, may not be thrown: lay it out first': 7}

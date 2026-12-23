@@ -11,7 +11,7 @@
 | **LIPS** | two edges cut the soil loose. Better than THIN only if the loose soil rides up the thread |
 | **WIRE** | a steel wire goes first, like a corkscrew. Only the plastic behind it needs push |
 
-**Print.** `DRILL_ENDS_1_with_knob_PLA.3mf`: plain PLA, layers 0.28 mm, 4 walls, **100 % full**, brim 5 mm, no supports. About **{{H1}} hours, {{G1}} g**. The name is on the knob. Each weighs about 14 g, that hardly adds to your push. The small loose part is the winding tool for the wire.
+**Print.** `DRILL_ENDS_1_with_knob_PLA.3mf`: **choose Open as project, change nothing, every setting is inside** (plain PLA, layers 0.28 mm, 4 walls, **100 % full**, brim 5 mm, no supports). About **{{H1}} hours, {{G1}} g**. The name is on the knob. Each weighs about 14 g, that hardly adds to your push. The small loose part is the winding tool for the wire.
 
 The second file, `DRILL_ENDS_2_real_hub_PLA.3mf` ({{H2}} hours, {{G2}} g), holds the same ends with the real hub for the motor. **You do not need it now.** Its drills carry no names: write them on with a pen before you take them off. Front row: TODAY left, THIN right. Row behind: LIPS left, WIRE right.
 

@@ -23,14 +23,14 @@ A small rover gets stuck when its wheels spin on soft ground or on a slope. A wi
 | Question | Model says | Main reason to doubt it |
 |---|---|---|
 | How far does it fly? | 1.7, 3.5 and 4.8 m with 1, 2 and 3 springs [S12] | the springs were never weighed |
-| Does it turn upright? | yes in all 170 simulated runs, which are 125 different landings [S7] | flat, simple ground in the simulation |
+| Does it turn upright? | on smooth ground, level or sloping by up to 15 degrees: after 1409 of 1410 simulated landings [S35] | not tested with a real dart yet. In the same simulation it fails on one in four landings on bumps of 20 mm, on half of them in furrows, and more and more on slopes of 20 degrees and up |
 | How hard can the rover pull in settled, moist garden soil? | about 38 N, the weight of 4 kg [S30], **calculated, only if the drills get in (open question)** | depends on the soil: 20 to 60 N is likely, and only 10 to 28 N in a freshly dug bed |
 | How hard in dry sand? | about 6 N, 3 to 14 N is likely [S30], calculated, only if the drills get in (open question) | weak even on paper |
 | Does the rover stay on its wheels? | a 5 kg rover with the launcher tips forward at 27 N, before the dart lets go in settled soil [S31] | the rover was never measured |
 
 **The biggest limits.** Whether the drills get into the ground at all is an open question (section 7.4). The launcher weighs about 6 kg, as much as the 38 N could pull up a steep slope. And the line leaves 55 cm above the ground, so it pulls the rover forward over its front wheels. In loose sand with freely rolling wheels that give no push the calculation says that the rover tips before it moves, whatever its weight (section 7.6). The present machine is a test bench for the idea, not yet a rescue tool.
 
-**What is real so far:** a full size plastic test print of the dart before this one (v36), motor tests on a breadboard, link tests of the circuit boards, and early hand experiments. The test print showed clear faults. The present dart answers each of them (section 9) and is being printed as a plastic test build now [S1].
+**What is real so far:** a full size plastic test print of the dart before this one (v36), motor tests on a breadboard, link tests of the circuit boards, and early hand experiments. The test print showed clear faults. The present dart answers each of them (section 9) and is printed as a plastic test build, not put together yet [S1].
 
 **Close relatives exist.** In 2025 a university team working with NASA showed a rover that throws an anchor on a line and winches itself along. They measured it in sand [R1]. An older US patent application describes a launched anchor that turns upright and drills in [R2]. A patent of 1974 describes a rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out [R25]. So the basic idea is not new. This project combines known ideas in a small printed machine.
 
@@ -214,7 +214,7 @@ A model is only as good as its inputs, so they come first.
 |---|---|---|
 | Throw [S12] | spring force, friction of the sled, mass of sled and dart, the drum that has to spin up, gravity, air drag, drag and weight of the line | spring strength from a data sheet; friction 0.30; how hard the soft finger brakes the drum; wind |
 | Flight attitude [S6] | air forces on slices of the real shape, pull of the line, small pushes at the start | tumbling in three directions at once; gusts |
-| Turning upright and tow [S7] | rigid bodies on flat ground, motor limits, 125 different landings | stones, grass, slopes, soft ground that swallows the leg |
+| Turning upright [S35] and tow [S7] | rigid bodies, motor limits, the dart's real program 4.8 inside the simulation, slopes, bumps, stones, furrows (tow: flat ground only) | grass, roots, sticky clay, soil that gives way under the body |
 | Drill entry [S5] | balance of forces by hand, dart lying still | the soil itself: whether a tip bites is not calculated |
 | Holding force [S8] [S9] | in the simulation a fixed largest force per drill; in an older sum a theory for piles pushed sideways [R11] | real soil; layers; roots; water; damage done by drilling |
 | Strength [S4] [S11] [S12] | hand formulas at the most loaded places | print faults, ageing, heat, repeated load |
@@ -251,17 +251,34 @@ The balance point of the dart lies behind the centre of the air forces, so witho
 
 ![Figure 10. How long the simulated dart needs to turn upright, against the way it lies after landing. Calculated. The marks for sand lie on marks for loam, because the same landings were used. Data: the random landings in S7.](fig/fig10_righting.png "128 mm")
 
-The simulation ran 100 random landings, 30 fixed positions and 40 fixed flight paths, in two kinds of soil. The dart ended upright with its drills in the ground in all 170 runs. Not all of these are different: the 20 random landings on sand are the same as 20 of those on loam, and the 30 fixed positions are 5 positions run several times. So 125 different landings were tried [S7]. The random landings on loam took 8.8 s in the median and 17.1 s at most [S7]. Landings on the back take longest.
+The first simulation knew only flat, clean ground. The dart ended upright with its drills in the ground in all 170 runs, which are 125 different landings [S7]. The random landings on loam took 8.8 s in the median and 17.1 s at most [S7]. Landings on the back take longest.
 
-Such a count only says that the idea works on flat, clean ground inside a program. The real count will probably be lower.
+On 23 December a second simulation asked the harder question: what about slopes and rough ground? It has the real program of the dart inside [S35]. The answer for dart program 4.7 was bad: on slopes of 10 to 15 degrees it got up only after 414 of 880 landings. The arms had already turned the dart upright, but the program compared its tilt with level ground, did not see it, and pushed on until the dart fell over again. Program 4.8 looks at how far the dart has turned instead. In the same simulation it got up like this:
+
+| Ground | Program 4.7 | Program 4.8 |
+|---|---|---|
+| smooth, level or up to 5 degrees | 740 of 740 | 360 of 360 |
+| smooth, 7 and 8 degrees | 618 of 800 | 410 of 410 |
+| smooth, 10, 12 and 15 degrees | 414 of 880 | 639 of 640 |
+| smooth, 20 degrees | 161 of 350 | 207 of 240 |
+| smooth, 25 degrees | 83 of 260 | 135 of 210 |
+| bumps of 20 mm | 34 of 60 | 45 of 60 |
+| clods of 40 mm | 12 of 40 | 16 of 40 |
+| one stone of 20 to 60 mm | 80 of 90 | 84 of 90 |
+| furrows, 40 to 100 mm deep | 28 of 90 | 42 of 90 |
+| a wall close behind the tail | 8 of 40 | 8 of 40 |
+
+*Simulated, not tested with a real dart yet.*
+
+"Got up" means upright, both drills at least 25 mm deep, and moved by less than 1 m. The line must lie loose. On steep slopes the dart mostly fails because it slides or rolls away. In furrows and on clods it often lies upright, but one drill stays too shallow. There 4.8 also takes a crooked dart for upright more often than 4.7 did (more than 20 degrees off the average ground: 56 of 580 landings on rough ground, before 2). On smooth ground up to 15 degrees that never happened with 4.8 (before: 45 of 2420). All this is calculated and was not tested with a real dart yet. The real count will probably be lower.
 
 ### 7.4 Do the drills bite?
 
 This is the largest doubt in the dart. The arms swing round a hinge, so the arm motor cannot push a drill along its own length. Only the weight of the dart does that, and it gives about 0.2 N per drill. That is the weight of 20 g. A gentle pull on the line helps, because the tips point back: 2 N on the line gives about 1.3 N per drill, and 3 N about 1.8 N. With more than about 5 N the tips start to skate [S5].
 
-So the winch pulls gently while the dart drills. The dart should creep back by about 11 cm while the arms finish their swing [S5]. Whether 1 to 2 N are enough to start a printed drill in real soil is unknown. A test with one drill in the hand can answer this in ten minutes, so it comes first.
+So the winch pulls gently while the dart drills. The dart should creep back by about 11 cm while the arms finish their swing [S5]. Whether 1 to 2 N are enough to start a printed drill in real soil is unknown. A test with one drill in the hand can answer this in 20 minutes, so it comes first.
 
-**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.** The two sums [S32] [S33], with 300 g on the line:
+**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A test of 20 minutes by hand decides it.** The two sums [S32] [S33], with 300 g on the line:
 
 | Ground | First sum: both drills get in | Second sum: one drill gets past the first 20 mm |
 |---|---|---|
@@ -321,7 +338,7 @@ The programs were tested against simulated machines: another program plays the m
 | Launcher program 3.0.8 (the present one), logic checks | 616 of 616 passed, also with a lighter and a heavier motor in the model | [S17] |
 | The same program against a second model of the machine, written by an independent reviewer: sticking contacts, power cuts, swapped wires | shots that nobody ordered: 112 in 610 draws with version 3.0.6, none in 2,440 with 3.0.8 | [S17] |
 | Launcher program 3.0.3 (an older one), random orders, broken contacts and power cuts: 497 simulated hours, 7,600 shots | one shot with 15 mm of loose line, where the test allows 11.5 mm; nothing else | [S17] |
-| Dart program 4.6, four test sets | 364 of 364, 16 of 16, 10 of 10, 12 of 12 | [S18] |
+| Dart program 4.8, four test sets | 416 of 416, 19 of 19, 10 of 10, 13 of 13 | [S18] |
 | Program on the Jetson | 467 of 467 fast tests, 19 of 19 slow tests | [S19] |
 | Whole missions with all three programs (with launcher program 3.0.8 and dart program 4.7, 23 December) | 23 of 23, in one run | [S20] |
 | Launcher drawings: do moving parts touch? | none in 37,036 positions of 94 parts, after two repairs (a contact lever cut into the rail, a wire loop of the dart rubbed on the sled) | [S28] [S14] |
@@ -457,7 +474,7 @@ So ten good tries out of ten do not mean "it always works". The true rate can st
 | 1f | Distance, 2 springs | same | 10 | 3.4 to 3.5 m |
 | 1g | Distance, 3 springs | same | 10 | 4.7 to 4.8 m |
 | 1h | Lands nose first? | video from the side | all shots | yes |
-| 2a | Turns upright, loam | from real landings | 30 | yes in all 125 different landings |
+| 2a | Turns upright, loam | from real landings | 30 | after 1409 of 1410 landings on smooth ground up to 15 degrees |
 | 2b | Turns upright, sand | same | 30 | see 2a |
 | 2c | Time to turn upright | video | same shots | median 8.8 s, at most 17.8 s |
 | 3a | Drills go in, slack line, loam | depth with a ruler, seconds | 10 | may skate |
@@ -566,7 +583,7 @@ Three drawn springs hold 15 J, and the dart flies with about 6.7 J at 7.2 m/s [S
 3. Safety glasses for everybody from the first spring on. An adult is there.
 4. The first shots use one spring and a dummy, turned by hand, with no motor and no electronics, and only once the loaded parts are the strong PPA-CF ones.
 5. The red bar fits only in the last part of the draw, from 169 mm on. Before that nobody reaches in.
-6. The line stays tied on for every shot.
+6. The line stays tied on for every shot. One exception: the plastic dummy in the first shots with the hand crank.
 7. Without power: bar in, battery off, take out the two filament pins, then empty the launcher forward with the crank [S11].
 8. The yellow plug in the motor's battery wire, outside the box, is the emergency switch: it is pulled out by a string 3 m long [S14]. The 20 A fuse in the same wire does not blow when the motor is stuck [S31].
 9. Hands stay clear of the drills and of a line under tension.
@@ -601,8 +618,8 @@ What this means for the reader:
 
 ## 15. What comes next
 
-1. Finish the plastic test build of the dart. Weigh it, and check every fit.
-2. Hold one drill in the hand and try it in garden soil. If it does not bite at a gentle push, change the tip first.
+1. Hold one drill in the hand and try it in garden soil. If it does not bite at a gentle push, change the tip first.
+2. Finish the plastic test build of the dart. Weigh it, and check every fit.
 3. Measure the springs and the wiper motor. This removes the two largest guesses in the launcher.
 4. Print the launcher in stages: launcher by hand crank with one spring, then the winch, then the motor.
 5. Do the six tests of section 11.1.
@@ -651,6 +668,7 @@ Paths start at the top of the project folder. **S1, S24, S25, S26 and S29 are pr
 | S32 | `docs/next_version/soil_hardness/HARDNESS.md` | how hard the ground is, and if the drills get in |
 | S33 | `docs/review/attack_dart/SOIL_SECOND_OPINION.md` | the same question, a second independent sum |
 | S34 | `docs/next_version/which_ground/WHICH_GROUND.md` | in which ground rovers get stuck, and the pull that locked and turning wheels need |
+| S35 | `kedge/sim_righting/ground_check/REPORT.md` | turning upright on slopes and rough ground, with the dart's real program |
 
 ## 17. References
 

@@ -221,8 +221,15 @@ def base_console(c, inp, out, tel_every: float = 0.5) -> int:
     """One connection: prints telemetry (every tel_every s) and every event, and sends what is typed. "quit" ends.
     After a fire without a seen shot it refuses everything that moves or clears until a person says what they saw (comms/shot_lock.py)."""
     from .comms.shot_lock import HELP, Locked, ShotLock
+    from .mission import ROPE_Q
     lock = ShotLock(c)
     last = {"t": 0.0}
+    pull = {"ask": False, "cmd": None}          # ask: a shot came to its end, and the winch has not pulled since
+
+    def on_reset(e):
+        if e.get("evt") == "RESET" and e.get("ok") is True:
+            pull["ask"] = True
+    c.add_evt_callback(on_reset)
 
     def on_tel(t):
         now = time.monotonic()
@@ -244,8 +251,23 @@ def base_console(c, inp, out, tel_every: float = 0.5) -> int:
             if said is not None:
                 print("LOOKED", said, file=out, flush=True)
                 continue
-            obj = parse_console_line(line)
+            obj, word = None, line.strip().lower()
+            if pull["cmd"] is not None:
+                if word == "wait":
+                    print("WAITING, nothing moves.", ROPE_Q, "Type  pull  or  wait", file=out, flush=True)
+                    continue
+                if word == "pull":
+                    obj, pull["ask"] = pull["cmd"], False
+                pull["cmd"] = None              # every other line: not sent, and that line counts
+            elif word in ("pull", "wait"):
+                print("Nothing waits for an answer.", file=out, flush=True)
+                continue
+            obj = obj or parse_console_line(line)
             if obj is None:
+                continue
+            if pull["ask"] and not lock.why and (obj["cmd"] in ("tow", "reel", "retrieve", "creep") or obj["cmd"] == "jog" and obj.get("dir") == -1):
+                pull["cmd"] = obj
+                print("NOT SENT YET.", ROPE_Q, "Type  pull  or  wait", file=out, flush=True)
                 continue
             name = obj.pop("cmd")
             obj.pop("id", None)

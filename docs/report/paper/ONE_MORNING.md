@@ -76,7 +76,7 @@ We use what the team of the garden pull test made: their plate, their way of pul
 ## Do these pulls count later?
 
 - **In the garden pull test: yes, fully.** Same pieces, same way of pulling, same table. They are rounds 1 to 12 of its pair "long screw / thick stick". Its program and ours give the same result from the same table (tried with invented numbers). They do not count for its main question, long screw against wide screw. If you go on in the afternoon, pull the other pieces in new rounds.
-- **In the big plan of the paper: no.** It uses other sizes, and you will already know this result. They have two other uses. The 12 stick pulls **replace the trial day**: their scatter decides between 6 and 8 strips. And the morning goes into the paper as its own first test, with its own range. If the big plan then finds the same, that is stronger than one bigger pile of numbers.
+- **In the big plan of the paper: no.** It uses other sizes, and you will already know this result. They have two other uses. The 12 stick pulls **replace the trial day**: their scatter shows if the method is good enough. And the morning goes into the paper as its own first test, with its own range. If the big plan then finds the same, that is stronger than one bigger pile of numbers.
 - The six pulls straight up stay in their own table. Do not put them into the table of the garden test.
 
 ## Sums

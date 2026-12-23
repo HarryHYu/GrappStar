@@ -55,7 +55,7 @@ The sums and their weak points are in the [report](docs/report/GrappStar_Report.
 ## Others did this before
 
 - **Resettable Land Anchor Launcher (2025),** a university team working with NASA ([paper](https://doi.org/10.1109/ICRA55743.2025.11128100)). A spring launcher on a small rover
-  throws a 250 g plough on a line, and the rover winches itself along. They built it and **measured** about 75 N on average in dry beach sand, after 60 cm of dragging. In dry sand that is far better than our calculated 6 N.
+  throws a 250 g plough on a line, and the rover winches itself along. They built it and **measured** 75 N on average (five level pulls, 58 to 90 N; each is the highest force during up to 60 cm of pulling, after a first 60 cm of dragging to bury it), in dry unprepared beach sand. In dry sand that is far better than our calculated 6 N.
 - **Remote Anchoring Module, Tethers Unlimited** ([US patent application 2017/0121927](https://patents.google.com/patent/US20170121927A1/en)). A launched anchor on a line that turns upright and drills itself in.
 
 This project puts the two ideas together in a small printed machine whose anchor screws itself out again and is wound home. More relatives, also ways out of the sand that need no anchor, are in section 2 of the

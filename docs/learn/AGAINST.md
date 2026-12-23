@@ -22,7 +22,7 @@ Read this page before a judge says it. **Every number of ours is calculated, not
 
 **As a rescue machine it is not good enough yet.** One case stays: the rover is already stuck, nobody may walk there, there is nothing to tie to, firmer ground lies a few metres ahead, and the wheels lack only a little. Nobody has counted how often that happens.
 
-**As an experiment it answers a question nobody has published,** as far as our search could find: does a small anchor that drills itself in hold more than a plough of the same weight, in soil that sticks together? The answer is useful to others, whoever wins. But only if the test is fair. The plough gets 60 cm to dig in and 60 cm to hold, and each anchor counts with its best pull.
+**As an experiment it answers a question nobody has published,** as far as our search could find: does a small anchor that drills itself in hold more than a plough of the same weight, in soil that sticks together? The answer is useful to others, whoever wins. The authors of the 2025 launcher call their own gain only 2 degrees of slope and name better anchors for loose soil as future work, so the question matters to others too. (In loose soil our sums give the drills least. Say that as well.) It counts only if the test is fair. The plough gets 60 cm to dig in and 60 cm to hold, and each anchor counts with its best pull.
 
 ## What a judge sees in the first five minutes
 

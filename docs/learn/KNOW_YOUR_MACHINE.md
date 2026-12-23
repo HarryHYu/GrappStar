@@ -412,7 +412,7 @@ What helps, by the same sums: turn the wheels slowly while winching (how much it
 
 ### Others were there before
 
-In 2025 a university team working with NASA showed a small rover with a spring launcher, a plough anchor of 250 g on a line and a winch. It pulls itself up and can throw again. They **measured** about 75 N on average in dry beach sand, after they had dragged it 60 cm to dig it in. We only calculate 3 to 14 N there. In dry sand theirs is far better, and their launcher weighs 0.543 kg. An older project in the US had an anchor that is thrown, stands up and drills itself in. NASA has also studied thrown anchors for the Moon. So never say "first" or "nobody has done this". Name the 2025 work before a judge does.
+In 2025 a university team working with NASA showed a small rover with a spring launcher, a plough anchor of 250 g on a line and a winch. It pulls itself up and can throw again. They **measured** 75 N on average in dry beach sand (five pulls, 58 to 90 N, the highest force of each, after 60 cm of dragging). We only calculate 3 to 14 N there. In dry sand theirs is far better, and their launcher weighs 0.543 kg. An older project in the US had an anchor that is thrown, stands up and drills itself in. NASA has also studied thrown anchors for the Moon. So never say "first" or "nobody has done this". Name the 2025 work before a judge does.
 
 What a web search did not show in one machine: an anchor that screws itself in, is checked with a test pull, screws itself out and is wound home, with one motor for drawing, shooting and winding. A search is not a proof.
 

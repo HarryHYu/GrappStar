@@ -2,7 +2,7 @@
 import json, os, re, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + "/.."); from sheet import CSS
 c = json.load(open(H + "/checks.json")); cell = "<td><small>o:<br>10:<br>20:<br>40:</small></td>"
-form = "<table class=f><tr><th>Ground</th><th>End</th>" + "".join(f"<th>Round {i}</th>" for i in range(1, 6)) + "</tr>" + "".join("<tr>" + (f"<td rowspan=4><b>{g}</b></td>" if i == 0 else "") + f"<td><b>{e}</b></td>{cell * 5}</tr>" for g in ("Bed,<br>just dug", "Ordinary<br>ground,<br>not dug") for i, e in enumerate(("TODAY", "THIN", "LIPS", "WIRE"))) + "</table>"
+form = "<table class=f><tr><th>Ground</th><th>End</th>" + "".join(f"<th>Round {i}</th>" for i in range(1, 6)) + "</tr>" + "".join("<tr>" + (f"<td rowspan=4><b>{g}</b></td>" if i == 0 else "") + f"<td><b>{e}</b></td>{cell * 5}</tr>" for g in ("Ordinary<br>ground,<br>not dug", "Bed,<br>just dug") for i, e in enumerate(("TODAY", "THIN", "LIPS", "WIRE"))) + "</table>"
 t = open(H + "/DRILL_ENDS_TEST.tpl.md").read()
 for k, v in dict(H1=f"{c['slicer_knob']['hours']:.1f}", G1=f"{c['slicer_knob']['grams']:.0f}", H2=f"{c['slicer_hub']['hours']:.1f}", G2=f"{c['slicer_hub']['grams']:.0f}").items(): t = t.replace("{{" + k + "}}", v)
 open(H + "/DRILL_ENDS_TEST.md", "w").write(t.replace("{{FORM}}", form)); h = subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html"], input=t, capture_output=True, text=True, check=True).stdout.replace("<p>{{FORM}}</p>", form).replace('src="', f'src="file://{H}/'); assert "{{" not in h

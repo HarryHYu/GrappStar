@@ -10,7 +10,7 @@ from mission import Mission, T, Rot
 FR = os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_render", "frames")
 FPS = 24
 FILMS = {}
-POSTER = {}                                                   # which frame is shown before the film runs (else the middle one)
+POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60)                                                   # which frame is shown before the film runs (else the middle one)
 OPT = S.OPT
 
 

@@ -288,7 +288,7 @@ class Dart:
 # ---------------------------------------------------------------------------------------------- the launcher
 class Launcher:
     GREY = ("frame_deck", "frame_ebay", "motor_plate", "winch_bracket", "winch_frame", "launch_rail", "launch_spacer", "launch_winch_key")
-    def __init__(s, data, col="BASE", crank=False, bar=False, blue="#1546d2", grey="#c4c7ca", jetson=True, springs=("l", "r", "m")):
+    def __init__(s, data, col="BASE", crank=False, bar=False, blue="#1546d2", grey="#a3a7ab", jetson=True, springs=("l", "r", "m")):
         s.info = json.load(open(os.path.join(data, "base.json"))); Z = np.load(os.path.join(data, "base_mesh.npz")); s.kin = BaseKin(s.info); s.col = col; s.O, s.att = {}, {}; s.springs = springs
         s.root = bpy.data.objects.new("launcher", None); coll(col).objects.link(s.root)
         BL, GR, CF, SOFT, WH = G.pla("blue", blue, 0.33), G.pla("grey", grey, 0.38), G.ppacf(), G.tpu("soft", "#ff6a13"), G.pla("white", "#e4e4e0", 0.38); P = s.info["parts"]; s.M0 = {k: np.array(p["M0"], float) for k, p in P.items()}

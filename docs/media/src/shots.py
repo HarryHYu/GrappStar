@@ -9,7 +9,7 @@ from mission import Mission, T, Rot
 from mission import DATA
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, drills=0.9, launcher=0.8, launcher_motor=0.8, winch=0.8, flight=0.6)      # exposure in stops
+EV = dict(hero=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6)      # exposure in stops
 OPT = {}
 
 

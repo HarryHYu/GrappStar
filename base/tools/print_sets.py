@@ -373,6 +373,13 @@ PLAIN = [("The numbers are used in the steps; the letters below only show where 
          ("as in stage 4", "as in the first sheet"),
          ("did in stages 3 and 4", "did on the first sheet"), ("This stage joins", "This part joins"), ("In this stage only", "On this sheet only"), ("In this stage", "On this sheet"), ("This stage shows", "This part shows"),
          ("this stage works without the line", "this part works without the line"), ("from stage 2", "from part A"), ("Winch gear from stage 3", "Winch gear")]
+# these files are printed in another order than the stages: the big deck tile comes last (AFTER_EACH_PLATE), so step 3 needs a second stand
+STAND = [("The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: "
+          "the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself.",
+          "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two equal piles of heavy books. **Books:** the plate stands upright between the two piles. "
+          "**Tile:** alone, without the small one. Slide the foot of the plate back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself."),
+         ("Now take the screw out of the foot, slide the launcher forward and lift it off the tile: it stands on its own two feet.",
+          "Now it stands on its own two feet: take the books away, or take the screw out of the foot, slide the launcher forward and lift it off the tile.")]
 
 
 def _stage_md(name, title):
@@ -385,6 +392,9 @@ def _stage_md(name, title):
     s = re.sub(r"(?m)^# .*$", "# " + title, s, count=1)
     s = re.sub(r"\]\((?!/|http)([^ )]+)", lambda m: "](" + os.path.join(d, m.group(1)), s)
     for a, b in PLAIN:
+        s = s.replace(a, b)
+    for a, b in STAND if name == "4_launcher" else ():
+        assert s.count(a) == 1, ("the text about the stand has changed", a)
         s = s.replace(a, b)
     left = re.findall(r"\b[1-5][a-h](?:_\w+)?\b(?!\s*[|)]?\s*section)", re.sub(r"\]\([^)]*\)|CALIBRATION\.md, \w+", "", s))
     assert not left, (name, "plate codes left in the text", left)

@@ -105,7 +105,7 @@ landing distance. Distances are from the ground under the front of the rail; the
 
 - `app.status() -> dict`: JSON-serialisable snapshot: `base` (latest telemetry + link), `dart` (latest /status +
   link), `mission` (state, step, history, prompt or null, last error), `cams` (per camera status), `results`
-  (flight, terrain, mosaic dicts or null), `target` (range_m, bearing_deg, move = how to place the rover, in_place), `t`.
+  (flight, terrain, mosaic dicts or null), `target` (range_m, bearing_deg, move = how to place the rover, in_place), `warn` (text the operator must see now, or ""), `t`.
 - `app.action(name, args: dict) -> dict(ok: bool, msg: str, ...)`. Names: `preflight`, `start` (the whole mission with operator
   confirmations), `recover`, `abort`, `answer` {prompt_id, choice, text}, `stop`, `estop`, `clear`, `target_click` {cam, u, v}
   (u, v in 0..1 of the image), `target_auto`, `target_range` {range_m, bearing_deg}, `cock`, `retrieve`, `jog` {dir, ms},

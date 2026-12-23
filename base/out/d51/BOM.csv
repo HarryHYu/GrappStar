@@ -1,7 +1,7 @@
 section,name_or_ref,subsystem_or_category,material,qty,mass_g_each,mass_g_total,notes_or_used_by
 printed,drum_coupler,drum,PLA,1,232.2,232.2,"Main gear, one print on its big gear: 44T m2.5 from the motor unit, SW_INDEX cam, 30T m2.5 to the winch, hex socket for the main shaft; turns on the motor plate's stub"
-printed,frame_deck_1,frame,PLA,1,563.8,563.8,"deck, motor side: 7 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts"
-printed,frame_deck_2,frame,PLA,1,144.8,144.8,"deck, left side: 4 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts"
+printed,frame_deck_1,frame,PLA,1,563.2,563.2,"deck, motor side: 7 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts"
+printed,frame_deck_2,frame,PLA,1,144.3,144.3,"deck, left side: 4 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts"
 printed,frame_ebay,frame,PLA,1,173.0,173.0,"electronics box: places for the ESP32 (USB slot in the rear wall), the motor driver with air slots, the fuse and the small board; two tongues go under the bridges on the deck, one M3 x 8 through the tab on its left into the deck"
 printed,frame_ebay_esp_clamp,frame,PLA,1,1.6,1.6,"bar over the ESP32: one end in the slot, one M3 x 8 at the other"
 printed,frame_ebay_lid,frame,PLA,1,55.3,55.3,"lid of the electronics box: slides in from the left in its two grooves, one M3 x 8 at its left end"
@@ -83,6 +83,6 @@ bought,"launch_spring_r_4 (bought, no bought_ref)",other,,1,,,launch_spring_r_4
 bought,"launch_spring_r_hook_c (bought, no bought_ref)",other,,1,,,launch_spring_r_hook_c
 bought,NVIDIA Jetson Orin Nano developer kit (in hand),other,,1,,,base_jetson
 bought,"perfboard 55 x 31 (dividers, pull-downs, 3V3 and GND)",other,,1,,,frame_perfboard
-total,PLA,,PLA,24,,3026.2,1014.6 m of 1.75 mm filament
+total,PLA,,PLA,24,,3025.1,1014.3 m of 1.75 mm filament
 total,PPA-CF,,PPA-CF,21,,866.8,288.3 m of 1.75 mm filament
 total,TPU,,TPU,4,,49.8,17.1 m of 1.75 mm filament

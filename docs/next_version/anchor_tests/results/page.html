@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Garden pulls</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:680px;padding:14px 14px 80px;background:#fff;color:#111;font:18px/1.4 Arial,Helvetica,sans-serif}
+h1{font-size:25px;margin:4px 0 6px}h2{font-size:21px;margin:30px 0 8px;border-top:3px solid #111;padding-top:14px}p{margin:8px 0}
+label,.lab{display:block;font-weight:700;margin:14px 0 5px}input,select,textarea,button{font:inherit;color:#111;background:#fff;border:2px solid #111;border-radius:8px;min-height:52px;padding:8px 12px;width:100%}
+input.big{font-size:30px;font-weight:700;height:66px}button{cursor:pointer;font-weight:700}button.main{background:#111;color:#fff;font-size:22px;min-height:64px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 130px;width:auto}.row>button[aria-pressed=true]{background:#111;color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #257de0;outline-offset:2px}
+.msg{border:3px solid #111;border-radius:8px;padding:10px 12px;margin:12px 0;font-weight:700}.msg.bad{border-color:#b3261e;color:#b3261e}.small{font-size:16px;color:#444}
+#inv{background:#b3261e;color:#fff;font-weight:700;text-align:center;padding:10px;border-radius:8px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid #bbb;text-align:left;padding:4px}td button{min-height:44px;padding:4px 10px;font-size:16px}#chart svg{width:100%;height:auto;border:1px solid #bbb}ol{padding-left:24px}li{margin:8px 0}[hidden]{display:none!important}
+</style></head><body>
+<div id="inv" hidden>PRACTICE. INVENTED DATA, NOT A MEASUREMENT</div>
+<h1>Garden pulls</h1>
+<p class="small" id="store"></p>
+<div class="lab">Soil</div><div class="row" id="soil"></div>
+<div class="lab">Pieces in your rounds</div><div class="row" id="set"></div>
+<div class="lab">Pulled</div><div class="row" id="way"></div>
+<h2 id="next"></h2>
+<form id="f" autocomplete="off" novalidate>
+<div class="row"><div><label for="round">Round</label><input id="round" inputmode="numeric"></div><div><label for="piece">Piece</label><select id="piece"></select></div></div>
+<label for="kg" id="kgl">Highest kg in the first 5 cm</label><input id="kg" class="big" inputmode="decimal" enterkeyhint="done">
+<div id="lateBox" hidden><label for="late">Highest kg from 60 to 120 cm (0 if it came out before)</label><input id="late" class="big" inputmode="decimal"></div>
+<div class="lab">How did it end?</div><div class="row" id="end"></div>
+<label for="note">Note (may stay empty)</label><input id="note" maxlength="120">
+<div id="msg" class="msg" role="alert" hidden></div>
+<button class="main" id="save">Save this pull</button><button type="button" id="cancel" hidden style="margin-top:8px">Do not change it</button>
+</form>
+<h2>Result</h2>
+<div class="row"><div><label for="rs">Soil</label><select id="rs"></select></div><div><label for="rp">Compare</label><select id="rp"></select></div></div>
+<div id="res"><div id="chart" style="margin-top:12px"></div><ol id="say"></ol><p id="up"></p><div class="row"><button id="p_slide">Picture for a slide</button><button id="p_A4">Picture for A4</button><button id="p_phone">Picture for a phone</button><button id="c_say">Copy the sentences</button></div></div>
+<h2>Your table</h2>
+<p id="count"></p><div class="row"><button id="csv">Save the table</button><button id="csvup">Save the straight up table</button><button id="copy">Copy the table</button><button id="load">Read a saved table</button></div><input type="file" id="file" accept=".csv,text/csv,text/plain" hidden>
+<textarea id="text" rows="6" readonly hidden aria-label="The table as text"></textarea>
+<p class="small">Every pull stays in, also a bad one: call it stone or broke. Then do the whole round again with a new round number.</p>
+<table><thead><tr><th>Round</th><th>Piece</th><th>kg</th><th>End</th><th></th></tr></thead><tbody id="list"></tbody></table>
+<h2>Details</h2><p class="small">The full report, word for word as from analyse.py:</p><pre id="rep" style="white-space:pre-wrap;font:15px/1.45 Arial,sans-serif"></pre>
+<button id="practice">Practise with invented numbers</button>
+<p class="small">Nothing leaves this phone. All predictions were calculated before the first pull.</p>
+<script>
+/*CORE*/
+const P = /*PREDICTION*/;
+/*APP*/
+</script></body></html>

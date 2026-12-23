@@ -4,11 +4,11 @@ from common import *
 def cup():
     """turns the screw. Hollow, so that the line runs through it. Two dogs with two gaps of 60 degrees"""
     b = cyl(R_CUP, CUP_BOT, 4) + cyl(10, 4, 37) - cyl(R_CUPIN, CUP_BOT - 1, 0) - cyl(5.5, -1, 38)
-    ring = cyl(R_CUPIN + 1, CUP_BOT, 0) - cyl(R_DOG, CUP_BOT - 1, 1) - cone(R_CUPIN + .5, R_DOG, CUP_BOT, CUP_BOT + 5)
+    ring = cyl(R_CUPIN + 1, CUP_BOT, 0) - cyl(R_DOG, CUP_BOT - 1, 1) - cone(R_CUPIN + 1.2, R_DOG, CUP_BOT, CUP_BOT + 11)
     def sector(a0, a1):
         n = 8; p = [(0, 0)] + [(40*math.cos(math.radians(a0 + (a1-a0)*i/n)), 40*math.sin(math.radians(a0 + (a1-a0)*i/n))) for i in range(n + 1)]
         return Pos(0, 0, CUP_BOT - 1) * extrude(Polygon(*p, align=None), -CUP_BOT + 1)
-    return b + (ring & sector(120, 240)) + (ring & sector(-60, 60)) - cyl(7, -.01, 1.5)
+    return b + (ring & sector(120, 240)) + (ring & sector(-60, 60)) - cone(7.5, 5.5, -.01, 3) - cone(25, R_CUPIN - .5, CUP_BOT - .01, CUP_BOT + 4)
 
 def funnel():
     """does not turn. Leads the head into the cup and carries the steel ring over which the line leaves"""

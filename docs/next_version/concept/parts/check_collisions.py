@@ -66,10 +66,26 @@ def turn(_):
     for a in np.arange(0, 360, 5.):
         n += 1; A = scene(("winch", "slide"), drum=a, pawl=22.); D = {k: v for k, v in A.items() if INFO[k]["name"] in ("drum", "line_on_drum")}; o += [("drum", a) + p for p in pairs(D, {k: v for k, v in A.items() if k not in D and "gearbox" not in k})]
     return "5 cup, gears and drum turn", n, o
+# ---- 6 the line (1 mm, drawn 2 mm thick) and the two flat springs
+def string(P, r=1.):
+    b = []
+    for p, q in zip(P[:-1], P[1:]):
+        p, q = np.array([p[0], 0, p[1]], float), np.array([q[0], 0, q[1]], float); b.append(mf.Manifold.hull_points(np.vstack([c + r*np.array(d) for c in (p, q) for d in itertools.product((-.6, .6), repeat=3)])))
+    return b
+def line(_):
+    from linepath import mast_points, over_ring
+    o = []; n = 0
+    for seat in list(np.arange(SEAT_LOW, SEAT_HIGH, 12)) + [SEAT_HIGH]:
+        for full in (0, 1):
+            n += 1; A = scene(("carriage", "slide", "winch", "fixed"), seat=seat); A = {k: v for k, v in A.items() if "line_on_drum" not in k and "__drum" not in k}
+            L = {f"line_{i}": m.transform(MAST[:3, :4]) for i, m in enumerate(string(mast_points(seat, full) + [(0, seat - 20)]))}
+            if seat == SEAT_LOW: L.update({f"line_out_{i}": m.transform(MAST[:3, :4]) for i, m in enumerate(string(over_ring(seat) + [(-600, 20)]))})
+            L.update({f"flat_spring_{q}": box(51.75, 52.0, q*20 - 4.3, q*20 + 4.3, seat + 83, 612).transform(MAST[:3, :4]) for q in (1, -1)}); o += [(round(float(seat)),) + p for p in pairs(L, A)]
+    return "6 the line and the flat springs, all heights", n, o
 def job(j): return globals()[j[0]](j[1])
 if __name__ == "__main__":
     t = time.time(); N = int((SEAT_HIGH - SEAT_LOW)/4) + 1
-    J = [("rest", 0), ("down", range(0, N, 2)), ("down", range(1, N, 2)), ("side", 0), ("leave", 0), ("turn", 0)]; bad = 0
+    J = [("rest", 0), ("down", range(0, N, 2)), ("down", range(1, N, 2)), ("side", 0), ("leave", 0), ("turn", 0), ("line", 0)]; bad = 0
     with ProcessPoolExecutor(4) as ex:
         for name, n, o in ex.map(job, J):
             seen = {}

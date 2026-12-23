@@ -14,7 +14,7 @@ FORK_Z0, FORK_Z1, R_FORK, MOUTH_X, MOUTH_Y = 72., 80., 25.5, -72., 56.
 # carriage
 SEAT_LOW, SEAT_DOCK, SEAT_HIGH = 128., 136., 512.
 R_CUP, R_CUPIN, R_DOG, CUP_BOT = 25.5, 22., 17., -27.
-FUN_Z, R_MOUTH, R_LIP, R_SKIRT, RING_WIRE = -44., 33., 24., 37.5, 5.
+FUN_Z, R_MOUTH, R_LIP, R_SKIRT, RING_WIRE = -44., 33., 26., 37.5, 5.
 MOD, Z_PIN, Z_GEAR = 1.5, 20, 30
 CD = MOD * (Z_PIN + Z_GEAR) / 2        # 37.5
 R_P, P_X, P_Z = 22., 22., 66.          # top pulley, running radius

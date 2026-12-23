@@ -4,4 +4,5 @@
 3 side slide +-42 mm, three heights: 51 checks, 0 pairs overlap by more than 3.0 mm3
 4 lift off the screw, drive away: 127 checks, 0 pairs overlap by more than 3.0 mm3
 5 cup, gears and drum turn: 124 checks, 0 pairs overlap by more than 3.0 mm3
-PAIRS: 0 9 s
+6 the line and the flat springs, all heights: 66 checks, 0 pairs overlap by more than 3.0 mm3
+PAIRS: 0 22 s

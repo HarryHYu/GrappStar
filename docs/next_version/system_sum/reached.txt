@@ -1,0 +1,92 @@
+asked for: push 10 / 15.8 / 23 N, kit as it is. middle depth mm, share all the way in, middle hold N   (kit way | my way)
+  settled loam  10.0 N:  56 mm  17 %  79 N |  72 mm  25 %  91 N
+  settled loam  15.8 N:  72 mm  20 %  94 N |  77 mm  25 %  95 N
+  settled loam  23.0 N:  73 mm  22 %  95 N |  80 mm  27 %  96 N
+  dug bed       10.0 N: 100 mm  77 %  38 N | 100 mm  83 %  40 N
+  dug bed       15.8 N: 100 mm  85 %  43 N | 100 mm  87 %  43 N
+  dug bed       23.0 N: 100 mm  85 %  43 N | 100 mm  87 %  43 N
+  damp sand     10.0 N: 100 mm  83 %  54 N | 100 mm  85 %  54 N
+  damp sand     15.8 N: 100 mm  85 %  54 N | 100 mm  87 %  54 N
+  damp sand     23.0 N: 100 mm  85 %  54 N | 100 mm  87 %  54 N
+
+need of the rover, wheels turning, set 0.45 kg, N: level [7, 10, 16] 15 deg uphill [13, 19, 30]
+two thirds of the push at the rear. chance = the hold at the REACHED depth covers the need: level / 15 deg uphill
+  settled loam, as the kit is
+      2 kg, rear: 39 mm 52 N 0.78/0.69 | 70 mm 84 N 0.99/0.95
+      3 kg, rear: 51 mm 77 N 0.86/0.78 | 72 mm 91 N 0.99/0.95
+      5 kg, rear: 72 mm 92 N 0.94/0.88 | 77 mm 95 N 0.99/0.95
+      5 kg, stands over it: 81 mm 96 N 1.00/0.99 | 84 mm 96 N 1.00/0.99
+  settled loam, motor at 12 V, stop at 0.13
+      2 kg, rear: 39 mm 52 N 0.78/0.69 | 94 mm 104 N 0.99/0.95
+      3 kg, rear: 67 mm 84 N 0.86/0.78 | 98 mm 109 N 0.99/0.95
+      5 kg, rear: 97 mm 107 N 0.94/0.88 | 100 mm 116 N 0.99/0.95
+      5 kg, stands over it: 100 mm 118 N 1.00/0.99 | 100 mm 118 N 1.00/0.99
+  settled loam, by hand crank
+      2 kg, rear: 39 mm 52 N 0.78/0.69 | 100 mm 104 N 0.99/0.95
+      3 kg, rear: 100 mm 84 N 0.86/0.78 | 100 mm 110 N 0.99/0.95
+      5 kg, rear: 100 mm 107 N 0.94/0.88 | 100 mm 126 N 0.99/0.95
+      5 kg, stands over it: 100 mm 132 N 1.00/0.99 | 100 mm 132 N 1.00/0.99
+  settled loam, thin core 6 mm, 12 V
+      2 kg, rear: 72 mm 99 N 0.84/0.76 | 100 mm 110 N 1.00/0.99
+      3 kg, rear: 86 mm 105 N 0.91/0.85 | 100 mm 115 N 1.00/0.99
+      5 kg, rear: 100 mm 115 N 0.99/0.97 | 100 mm 115 N 1.00/0.99
+      5 kg, stands over it: 100 mm 115 N 1.00/0.99 | 100 mm 115 N 1.00/0.99
+  settled loam, long thin point, core 8.4 only after 80 mm, 12 V
+      2 kg, rear: 77 mm 92 N 0.88/0.79 | 100 mm 119 N 1.00/0.99
+      3 kg, rear: 91 mm 104 N 0.93/0.86 | 100 mm 125 N 1.00/0.99
+      5 kg, rear: 100 mm 121 N 0.99/0.94 | 100 mm 132 N 1.00/0.99
+      5 kg, stands over it: 100 mm 132 N 1.00/0.99 | 100 mm 132 N 1.00/0.99
+  dug bed, as the kit is
+      2 kg, rear: 100 mm 36 N 0.93/0.86 | 100 mm 40 N 0.98/0.91
+      3 kg, rear: 100 mm 38 N 0.94/0.83 | 100 mm 40 N 0.97/0.87
+      5 kg, rear: 100 mm 43 N 0.92/0.67 | 100 mm 43 N 0.94/0.68
+      5 kg, stands over it: 100 mm 43 N 0.94/0.68 | 100 mm 43 N 0.94/0.68
+  dug bed, motor at 12 V, stop at 0.13
+      2 kg, rear: 100 mm 36 N 0.93/0.86 | 100 mm 40 N 0.98/0.91
+      3 kg, rear: 100 mm 38 N 0.94/0.83 | 100 mm 40 N 0.97/0.87
+      5 kg, rear: 100 mm 43 N 0.92/0.67 | 100 mm 43 N 0.94/0.68
+      5 kg, stands over it: 100 mm 43 N 0.94/0.68 | 100 mm 43 N 0.94/0.68
+  dug bed, by hand crank
+      2 kg, rear: 100 mm 36 N 0.93/0.86 | 100 mm 40 N 0.98/0.91
+      3 kg, rear: 100 mm 38 N 0.94/0.83 | 100 mm 40 N 0.97/0.87
+      5 kg, rear: 100 mm 43 N 0.92/0.67 | 100 mm 43 N 0.94/0.68
+      5 kg, stands over it: 100 mm 43 N 0.94/0.68 | 100 mm 43 N 0.94/0.68
+  dug bed, thin core 6 mm, 12 V
+      2 kg, rear: 100 mm 43 N 0.98/0.95 | 100 mm 43 N 1.00/0.97
+      3 kg, rear: 100 mm 43 N 0.98/0.88 | 100 mm 43 N 0.99/0.90
+      5 kg, rear: 100 mm 43 N 0.94/0.68 | 100 mm 43 N 0.94/0.68
+      5 kg, stands over it: 100 mm 43 N 0.94/0.68 | 100 mm 43 N 0.94/0.68
+  dug bed, long thin point, core 8.4 only after 80 mm, 12 V
+      2 kg, rear: 100 mm 39 N 0.98/0.92 | 100 mm 43 N 1.00/0.96
+      3 kg, rear: 100 mm 40 N 0.97/0.87 | 100 mm 43 N 0.99/0.89
+      5 kg, rear: 100 mm 43 N 0.93/0.67 | 100 mm 43 N 0.94/0.68
+      5 kg, stands over it: 100 mm 43 N 0.94/0.68 | 100 mm 43 N 0.94/0.68
+  damp sand, as the kit is
+      2 kg, rear: 100 mm 54 N 1.00/0.96 | 100 mm 54 N 1.00/0.98
+      3 kg, rear: 100 mm 54 N 0.99/0.91 | 100 mm 54 N 0.99/0.93
+      5 kg, rear: 100 mm 54 N 0.96/0.77 | 100 mm 54 N 0.96/0.78
+      5 kg, stands over it: 100 mm 54 N 0.96/0.78 | 100 mm 54 N 0.96/0.78
+  damp sand, motor at 12 V, stop at 0.13
+      2 kg, rear: 100 mm 54 N 1.00/0.96 | 100 mm 54 N 1.00/0.98
+      3 kg, rear: 100 mm 54 N 0.99/0.91 | 100 mm 54 N 0.99/0.93
+      5 kg, rear: 100 mm 54 N 0.96/0.77 | 100 mm 54 N 0.96/0.78
+      5 kg, stands over it: 100 mm 54 N 0.96/0.78 | 100 mm 54 N 0.96/0.78
+  damp sand, by hand crank
+      2 kg, rear: 100 mm 54 N 1.00/0.96 | 100 mm 54 N 1.00/0.98
+      3 kg, rear: 100 mm 54 N 0.99/0.91 | 100 mm 54 N 0.99/0.93
+      5 kg, rear: 100 mm 54 N 0.96/0.77 | 100 mm 54 N 0.96/0.78
+      5 kg, stands over it: 100 mm 54 N 0.96/0.78 | 100 mm 54 N 0.96/0.78
+  damp sand, thin core 6 mm, 12 V
+      2 kg, rear: 100 mm 54 N 1.00/0.98 | 100 mm 54 N 1.00/0.98
+      3 kg, rear: 100 mm 54 N 0.99/0.93 | 100 mm 54 N 0.99/0.93
+      5 kg, rear: 100 mm 54 N 0.96/0.78 | 100 mm 54 N 0.96/0.78
+      5 kg, stands over it: 100 mm 54 N 0.96/0.78 | 100 mm 54 N 0.96/0.78
+  damp sand, long thin point, core 8.4 only after 80 mm, 12 V
+      2 kg, rear: 100 mm 54 N 1.00/0.98 | 100 mm 54 N 1.00/0.98
+      3 kg, rear: 100 mm 54 N 0.99/0.93 | 100 mm 54 N 0.99/0.93
+      5 kg, rear: 100 mm 54 N 0.96/0.78 | 100 mm 54 N 0.96/0.78
+      5 kg, stands over it: 100 mm 54 N 0.96/0.78 | 100 mm 54 N 0.96/0.78
+
+real	0m5.042s
+user	0m16.422s
+sys	0m0.383s

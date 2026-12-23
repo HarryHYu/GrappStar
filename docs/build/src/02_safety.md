@@ -21,6 +21,8 @@ Read this before any hands-on step.
   the tail balance socket with the loop plug out: on the B6 choose Li-ion (LiIo) 2S balance, 1.0 A or less (not the
   LiPo 3S program). Check each cell's direction against the marks in the cell bay and meter the pack (7.2 to 8.4 V)
   before the loop plug goes in. Look the cells over after a hard landing; a dented cell is scrapped.
+- The dart's loop plug (2 pins) never goes into the charge socket (3 pins): that shorts a bare cell, and no fuse is in that path. Use it only in its
+  printed key. With the key out, a cap sits on the charge socket.
 - Setting a buck on the live LiPo (dart step 3, base WIRING Part A): use clip leads or insulate every free lead end
   first, so nothing loose can touch.
 - The dart's DRV8833 motor supply (VM) never goes to the rover LiPo.
@@ -46,7 +48,7 @@ Read this before any hands-on step.
   dart reads IDLE on the operator page, or its loop plug is out.
   A look at the line of a drawn launcher: from 2 m away, at the side and behind the front end, or with the zoom of a phone.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
-  There is no guard over the springs: the free zone is 15 m long and 10 m wide (20 m long on a hard floor with three springs), and nobody is in it while the launcher is drawn, except the one person at the hand crank, with a thick board between the springs and the face, look at the loops of all springs every
+  There is no guard over the springs: the free zone is 20 m long and 10 m wide (15 m only in front of a solid end, see the test day card), and nobody is in it while the launcher is drawn, except the one person at the hand crank, with a thick board between the springs and the face, look at the loops of all springs every
   session, draw only as part of a shot. The springs are pulled close to their rated load at full draw (34 N of 38 N): a spring that stays
   longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled**, from
   the left through both walls of the rail, into the window just in front of the sled's cross piece (there are two windows: never one behind it).
@@ -61,7 +63,7 @@ Read this before any hands-on step.
   then pull its loop plug before you touch it.
 - The dart is about 255 g and leaves the rail at about 8 m/s with three springs: about 8 J, with sharp
   augers: enough to blind an eye. Safety glasses are for splinters, they do not stop the dart. Only distance does. From the first spring test on: safety glasses on, nobody in front of the rail or within 5 m to either side of the flight path,
-  and the area in front clear for 15 m, 20 m on a hard floor with three springs (it flies about 5 m, at most 7, and can bounce on).
+  and the area in front clear for 20 m (15 m only in front of a solid end; it flies about 5 m, at most 7, and can bounce on).
 - Before every shot: look along the rail, call "firing" out loud, keep hands off the rail and carriage.
 - Treat the base as LOADED unless telemetry shows `phase` `REST` AND `H` (SW_HOME) closed in `sw`. Unknown
   (`cock_deg` null while not at rest) counts as loaded.

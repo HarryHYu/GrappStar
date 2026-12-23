@@ -1,0 +1,4 @@
+INVENTED DATA, not a result.
+Pulled level, the screw held 0.88 times the peg (95 % range 0.73 to 1.06, 12 rounds, 0 at the limit, p 0.167).
+Middle pull of the peg 46 N. Scatter of the pegs 0.29.
+Pulled up: 2.9 times (3 pairs, 1.2 to 7.4).

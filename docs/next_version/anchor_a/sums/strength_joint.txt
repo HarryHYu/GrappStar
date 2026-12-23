@@ -1,0 +1,63 @@
+test bar, one element thick: 9.9 MPa in the middle, by hand 10.0
+# pull, mesh 6
+digging, 8 kg (soil 0.03)          across the layers  10.7 MPa (arm foot on blade) | shear between them   3.5 (arm foot on blade) | largest pull any way  11.5 (arm foot on blade) 
+nose caught, 8 kg (soil 0.03)      across the layers  13.3 MPa (arm foot on blade) | shear between them   5.8 (arm foot on blade) | largest pull any way  16.5 (arm foot on blade) 
+nose caught, 15 deg side (soil 0.03) across the layers  13.3 MPa (arm 97 mm from its foot) | shear between them   6.9 (arm 95 mm from its foot) | largest pull any way  15.5 (arm 97 mm from its foot) 
+buried, 15 deg side (soil 0.03)    across the layers  12.5 MPa (hoop peak) | shear between them   6.0 (arm 96 mm from its foot) | largest pull any way  12.7 (hoop peak) 
+# drops, mesh 6
+drop on rear corner -, gives 15 mm across the layers   6.7 MPa (hoop peak) | shear between them   5.5 (arm 126 mm from its foot) | largest pull any way  11.5 (arm 126 mm from its foot) | hit 88 N, weight behind it 138 g
+drop on rear corner -, gives 5 mm  across the layers  17.1 MPa (hoop peak) | shear between them  14.2 (arm 126 mm from its foot) | largest pull any way  29.5 (arm 126 mm from its foot) | hit 225 N, weight behind it 138 g
+drop on rear corner -, gives 2 mm  across the layers  28.1 MPa (hoop peak) | shear between them  23.3 (arm 126 mm from its foot) | largest pull any way  48.5 (arm 126 mm from its foot) | hit 369 N, weight behind it 138 g
+drop on rear corner +, gives 15 mm across the layers   7.0 MPa (hoop peak) | shear between them   6.2 (arm 126 mm from its foot) | largest pull any way  12.3 (arm 126 mm from its foot) | hit 88 N, weight behind it 138 g
+drop on rear corner +, gives 5 mm  across the layers  17.9 MPa (hoop peak) | shear between them  15.8 (arm 126 mm from its foot) | largest pull any way  31.5 (arm 126 mm from its foot) | hit 224 N, weight behind it 138 g
+drop on rear corner +, gives 2 mm  across the layers  29.4 MPa (hoop peak) | shear between them  26.0 (arm 126 mm from its foot) | largest pull any way  51.8 (arm 126 mm from its foot) | hit 369 N, weight behind it 138 g
+drop on the nose, gives 15 mm      across the layers   1.5 MPa (arm foot on blade) | shear between them   1.5 (blade 124 mm from the rear) | largest pull any way   1.6 (arm foot on blade) | hit 76 N, weight behind it 117 g
+drop on the nose, gives 5 mm       across the layers   4.5 MPa (arm foot on blade) | shear between them   4.4 (blade 124 mm from the rear) | largest pull any way   4.8 (arm foot on blade) | hit 225 N, weight behind it 117 g
+drop on the nose, gives 2 mm       across the layers  10.3 MPa (arm foot on blade) | shear between them  10.1 (blade 124 mm from the rear) | largest pull any way  10.9 (arm foot on blade) | hit 517 N, weight behind it 117 g
+drop on the nose, flat, gives 15 mm across the layers  33.0 MPa (arm foot on blade) | shear between them  10.5 (arm foot on blade) | largest pull any way  34.8 (arm foot on blade) | hit 55 N, weight behind it 96 g
+drop on the nose, flat, gives 5 mm across the layers  61.5 MPa (arm foot on blade) | shear between them  19.6 (arm foot on blade) | largest pull any way  65.0 (arm foot on blade) | hit 102 N, weight behind it 96 g
+drop on the nose, flat, gives 2 mm across the layers  77.4 MPa (arm foot on blade) | shear between them  24.7 (arm foot on blade) | largest pull any way  81.7 (arm foot on blade) | hit 128 N, weight behind it 96 g
+97 mm from the rear: 55 mm wide, 3.5 thick, 3.4 N m, top 38 MPa, keel side 51 MPa
+103 mm from the rear: 48 mm wide, 3.5 thick, 2.8 N m, top 36 MPa, keel side 48 MPa
+110 mm from the rear: 38 mm wide, 3.5 thick, 2.1 N m, top 34 MPa, keel side 47 MPa
+116 mm from the rear: 31 mm wide, 3.4 thick, 1.5 N m, top 34 MPa, keel side 51 MPa
+120 mm from the rear: 25 mm wide, 2.8 thick, 1.1 N m, top 42 MPa, keel side 61 MPa
+my wide head, 6 degrees to the side, 78 N: arm 29 MPa
+my wide head, 6 degrees to the side, 100 N: arm 36 MPa
+my wide head, 15 degrees to the side, 78 N: arm 71 MPa
+my wide head, 15 degrees to the side, 100 N: arm 90 MPa
+my narrow head, 6 degrees to the side, 78 N: arm 42 MPa
+my narrow head, 6 degrees to the side, 100 N: arm 54 MPa
+my narrow head, 15 degrees to the side, 78 N: arm 104 MPa
+my narrow head, 15 degrees to the side, 100 N: arm 133 MPa
+# hoop, mesh 4
+drop on hoop peak, top, gives 15 mm across the layers   8.8 MPa (hoop foot) | shear between them   9.5 (arm 125 mm from its foot) | largest pull any way  26.3 (arm -10 mm from its foot) | hit 79 N, weight behind it 130 g
+drop on hoop peak, top, gives 5 mm across the layers  18.8 MPa (hoop foot) | shear between them  20.4 (arm 125 mm from its foot) | largest pull any way  56.4 (arm -10 mm from its foot) | hit 170 N, weight behind it 130 g
+drop on hoop peak, top, gives 2 mm across the layers  25.8 MPa (hoop foot) | shear between them  28.1 (arm 125 mm from its foot) | largest pull any way  77.4 (arm -10 mm from its foot) | hit 233 N, weight behind it 130 g
+# nose flat, mesh 5
+nose lands flat, gives 15 mm       across the layers  33.6 MPa (blade 120 mm from the rear) | shear between them  10.6 (blade 125 mm from the rear) | largest pull any way  36.0 (arm foot on blade) | hit 54 N, weight behind it 96 g
+nose lands flat, gives 5 mm        across the layers  62.4 MPa (blade 120 mm from the rear) | shear between them  19.6 (blade 125 mm from the rear) | largest pull any way  66.8 (arm foot on blade) | hit 100 N, weight behind it 96 g
+nose lands flat, gives 2 mm        across the layers  78.2 MPa (blade 120 mm from the rear) | shear between them  24.6 (blade 125 mm from the rear) | largest pull any way  83.7 (arm foot on blade) | hit 126 N, weight behind it 96 g
+print 122 g
+# quick piece, nose flat and hoop, mesh 3
+nose lands flat, gives 15 mm       across the layers  10.8 MPa (arm foot on blade) | shear between them   3.0 (arm foot on blade) | largest pull any way  11.6 (arm foot on blade) | hit 14 N, weight behind it 21 g
+nose lands flat, gives 5 mm        across the layers  28.8 MPa (arm foot on blade) | shear between them   7.9 (arm foot on blade) | largest pull any way  31.0 (arm foot on blade) | hit 36 N, weight behind it 21 g
+nose lands flat, gives 2 mm        across the layers  50.7 MPa (arm foot on blade) | shear between them  13.9 (arm foot on blade) | largest pull any way  54.5 (arm foot on blade) | hit 64 N, weight behind it 21 g
+print 28 g
+drop on hoop peak, top, gives 15 mm across the layers   3.4 MPa (hoop foot) | shear between them   4.0 (arm 72 mm from its foot) | largest pull any way   8.4 (hoop foot) | hit 19 N, weight behind it 30 g
+drop on hoop peak, top, gives 5 mm across the layers   9.3 MPa (hoop foot) | shear between them  11.0 (arm 72 mm from its foot) | largest pull any way  22.8 (hoop foot) | hit 52 N, weight behind it 30 g
+drop on hoop peak, top, gives 2 mm across the layers  16.9 MPa (hoop foot) | shear between them  19.9 (arm 72 mm from its foot) | largest pull any way  41.4 (hoop foot) | hit 95 N, weight behind it 30 g
+# trial ribs 9 and 14 mm, mesh 5
+nose lands flat, rib 9 mm, gives 15 mm across the layers  29.5 MPa (blade 120 mm from the rear) | shear between them  11.0 (strut) | largest pull any way  31.1 (blade 120 mm from the rear) | hit 61 N, weight behind it 97 g
+nose lands flat, rib 9 mm, gives 5 mm across the layers  68.8 MPa (blade 120 mm from the rear) | shear between them  25.6 (strut) | largest pull any way  72.5 (blade 120 mm from the rear) | hit 141 N, weight behind it 97 g
+nose lands flat, rib 9 mm, gives 2 mm across the layers 101.3 MPa (blade 120 mm from the rear) | shear between them  37.7 (strut) | largest pull any way 106.8 (blade 120 mm from the rear) | hit 208 N, weight behind it 97 g
+print 123 g
+nose lands flat, rib 14 mm, gives 15 mm across the layers  29.6 MPa (blade 120 mm from the rear) | shear between them   9.8 (blade 120 mm from the rear) | largest pull any way  30.6 (blade 120 mm from the rear) | hit 61 N, weight behind it 98 g
+nose lands flat, rib 14 mm, gives 5 mm across the layers  69.4 MPa (blade 120 mm from the rear) | shear between them  23.1 (blade 120 mm from the rear) | largest pull any way  71.7 (blade 120 mm from the rear) | hit 143 N, weight behind it 98 g
+nose lands flat, rib 14 mm, gives 2 mm across the layers 102.9 MPa (blade 120 mm from the rear) | shear between them  34.2 (blade 120 mm from the rear) | largest pull any way 106.3 (blade 120 mm from the rear) | hit 212 N, weight behind it 98 g
+print 124 g
+# pull in very soft ground, mesh 6
+digging, 8 kg (soil 0.003)         across the layers  12.8 MPa (hoop peak) | shear between them   4.6 (arm 125 mm from its foot) | largest pull any way  13.0 (hoop foot) 
+nose caught, 8 kg (soil 0.003)     across the layers  22.8 MPa (arm foot on blade) | shear between them   9.6 (arm foot on blade) | largest pull any way  25.4 (arm foot on blade) 
+nose caught, 15 deg side (soil 0.003) across the layers  21.4 MPa (arm foot on blade) | shear between them   9.7 (blade 121 mm from the rear) | largest pull any way  23.5 (arm foot on blade) 
+buried, 15 deg side (soil 0.003)   across the layers  16.5 MPa (hoop peak) | shear between them   6.0 (arm 129 mm from its foot) | largest pull any way  16.7 (hoop peak) 

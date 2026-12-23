@@ -74,7 +74,13 @@ def test_mistakes_that_only_these_tests_find(data):
     """under the driver no name is printed: GND is found with the meter before the first resistor (on VCC it would switch the driver on). The motor's wires are cut in the box: M+ is held against B+ and B- again"""
     P = {p["id"]: p for p in data["pages"]}; t = lambda i: [(x["a"], x["b"], x["must"]) for s in P[i]["s"] if s["k"] == "ticks" for x in s["i"] if x.get("mode") == "BEEP"]
     assert "GND" in t("w-10k-R")[0][0] and "B-" in t("w-10k-R")[0][1] and t("w-10k-R")[0][2] == "beep" and "before you solder" in next(s for s in P["w-10k-R"]["s"] if s["k"] == "steps")["i"][0]
-    assert [("M+" in a, b[b.index("<b>"):b.index("</b>")][3:], m) for a, b, m in t("turn2")] == [(True, "B+", "silent"), (True, "B-", "silent"), (False, "B-", "silent")]
+    assert [("M+" in a, b[b.index("<b>"):b.index("</b>")][3:], m) for a, b, m in t("turn2")] == [(True, "B+", "silent"), (True, "B-", "silent"), (False, "B-", "silent"), (False, "minus", "beep")]
+def test_the_minus_screw_and_the_other_repairs_of_the_attack(data):
+    """docs/review/attack_wiring, findings 3, 8, 9, 11, 12: a loose B- is looked for with the USB cable out and once more with volts while the motor runs; a hand on the yellow plug"""
+    P = {p["id"]: json.dumps(p["s"], ensure_ascii=False) for p in data["pages"]}
+    for i in ("first", "turn2"): assert "minus</b> contact in the open yellow plug" in P[i] and "USB cable <b>out</b>. With USB in it can beep" in P[i], i
+    assert "under 0.1" in P["halt"] and "one hand on the yellow plug" in P["jog"] and "10 A" in P["lead"] and P["lead"].index("10 A") < P["lead"].index("three cells")
+    assert "Tie each pair of lever wires" in P["box"] and P["box"].index("Test all joints once more") < P["box"].index("tape lies over all plugs") and "after every session" in P["end"]
 def test_commands_are_those_of_the_bench_test(data):
     B = rd(os.path.join(ROOT, "firmware", "base", "BENCH_TEST.md")); n = 0
     for c in re.findall(r"<code>(\{.*?\})</code>", json.dumps(data["pages"], ensure_ascii=False).replace('\\"', '"').replace("&quot;", '"')):

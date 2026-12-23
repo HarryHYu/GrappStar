@@ -35,6 +35,8 @@ def card_solid():
 
 def paper_pdf(fn):
     """The same dots, black on an A4 sheet on its side."""
+    from reportlab import rl_config as _rl
+    _rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.units import mm
     from reportlab.pdfgen.canvas import Canvas

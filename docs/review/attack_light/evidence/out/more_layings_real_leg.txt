@@ -1,0 +1,3 @@
+draw 163
+  slipped off beside the bar             hangs in  5 of  20, on ['leg', 'ring', 'stop'], most stretched 1.11
+  over the top, then right of the bar    hangs in  0 of  20, on [], most stretched 1.06

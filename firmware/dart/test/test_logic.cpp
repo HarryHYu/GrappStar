@@ -8,6 +8,7 @@
 #include <functional>
 #include <string>
 #include <vector>
+#include <array>
 #include <sys/stat.h>
 using namespace kedge;
 
@@ -46,6 +47,9 @@ struct Plant {
   bool pulls(int i) const { return pod(i) >= deploy + gap[i] - 0.01; }
   double tilt = 0, invRest = 175, flipTo = 40, legLiftAt = 400, legOverAt = 2400, rollSpan = 600, rollFrom = -1, flankRest = 0;
   int side = 1, flipSide = -1; bool inv = false, flipFails = false, rollStuck = false;
+  double slope = 0; bool slopeDown = false; int up = 1;   // v4.8: the ground falls by so many deg, nose downhill or across (up = the uphill side)
+  double worse = 0, rollEnds = 0;                // a roll that first gets so many deg worse; the lean to the ground at which a wall or a stone stops it
+  uint32_t legPause = 0;                         // a weak leg motor stands still so long at the hardest point of the lift (stall current)
   double sagTo = 0;                              // pods stopped part way through a roll: the hold sags back to this tilt (coupler play)
   bool shortCircuit = false, spike = false, inaDead = false, drillJam = false, kickNoStow = false, drillStallFwd = false;
   float railV = 7.6f;
@@ -74,13 +78,14 @@ struct Plant {
   double tailDeg() const { return 26.2 / 46.3 * tailLift(); }
   void pose(double t, int sd) { tilt = t; side = sd; inv = t >= 110; flankRest = (!inv && t >= 15) ? t : 0; if (inv) invRest = t; rollFrom = -1; }
   bool flank() const { return !inv && flankRest > 0; }
+  bool pausing() const { return legPause && lifting() && kick >= 1200; }
   bool lifting() const { return inv && kick >= legLiftAt; }
   bool rollBlocked() const { return rollStuck && flank() && rollFrom >= 0 && pod(lowSide()) >= rollFrom + 100; }
   float motorMa(int m) const {
     int d = mdir[m]; if (!d || m == open) return 0;
     switch (m) {
       case KICK:
-        if (d > 0) return kick >= legEnd ? 185 : lifting() ? (flipFails ? 185 : physV ? (float)(25 + 155 * fmin(1.0, 0.76 * 8.0 / railV)) : 90) : 25;
+        if (d > 0) return kick >= legEnd || pausing() ? 185 : lifting() ? (flipFails ? 185 : physV ? (float)(25 + 155 * fmin(1.0, 0.76 * 8.0 / railV)) : 90) : 25;
         if (kickJamBackAt >= 0 && kick <= kickJamBackAt) return 185;
         return (kick > 0 || kickNoStow) ? 30 : 185;
       case FOOT: return 0;                       // v34: nothing on DRV#2 B
@@ -98,7 +103,8 @@ struct Plant {
   }
   float total() const { float s = 0; for (int m = 0; m < 4; m++) s += motorMa(m) * (duty[m] / 255.f) * (duty[m] / 255.f) * railV / 8.0f; return shortCircuit || spike ? 3000 : s; }
   void step(uint32_t dt) {
-    if (mdir[KICK] > 0 && kick < legEnd && !(flipFails && lifting()) && open != KICK) kick += dt * legStep();
+    if (mdir[KICK] > 0 && pausing()) legPause = legPause > dt ? legPause - dt : 0;
+    else if (mdir[KICK] > 0 && kick < legEnd && !(flipFails && lifting()) && open != KICK) kick += dt * legStep();
     if (mdir[KICK] < 0 && kick > 0 && !kickNoStow && !(kickJamBackAt >= 0 && kick <= kickJamBackAt) && open != KICK) kick -= dt;
     if (kick < 0) kick = 0;
     if (kickNoStow && mdir[KICK] < 0 && kick > 2000) kick -= dt;   // jams half way back
@@ -126,7 +132,7 @@ struct Plant {
     } else if (flank() && rollFrom >= 0 && !rollStuck) {
       if (mdir[DEPLOY] || sagTo <= 0) {
         double f = 1 - (pod(lowSide()) - rollFrom) / rollSpan; f = f < 0 ? 0 : f > 1 ? 1 : f;
-        tilt = flankRest * f;
+        tilt = flankRest * f; if (f > 0.5) tilt += worse * (1 - f) * 2; else tilt += worse * f * 2; if (tilt < rollEnds) tilt = rollEnds;
         if (tilt < 5) { tilt = 0; flankRest = 0; rollFrom = -1; }   // on its belly: it stays there
       } else if (tilt < sagTo) tilt = sagTo;     // pods held part way: the hold sags back
     }
@@ -143,6 +149,20 @@ static std::string LONGEST;                    // longest event line seen: the s
 static void lg(const char* s) { char b[160]; snprintf(b, sizeof b, "%6u ms  %s", NOW, s); LOG.push_back(b); if (strlen(s) > LONGEST.size()) LONGEST = s; }
 static int VIDEO_PIN = -1;                     // last level written to the video switch pin (-1 = never)
 static void vid(bool on) { VIDEO_PIN = on ? 1 : 0; }
+// v4.8: a real sensor in a shaking dart: NOISE = deg rms (half of it new in every reading, half slow, 50 ms), SPIKES a second of one
+// reading 10 to 15 deg wrong, LAG in readings of 5 ms
+static double NOISE = 0, SPIKES = 0; static int LAG = 0; static unsigned RSEED = 1; static double nSlow[2]; static std::vector<std::array<float, 3>> LAGQ;
+static double rnd() { RSEED = RSEED * 1103515245u + 12345u; return ((RSEED >> 8) & 0xFFFFFF) / 16777216.0; }
+static double gauss() { return sqrt(-2 * log(1 - rnd())) * cos(6.2831853 * rnd()); }
+static void shake(float g[3]) {                // turns the gravity reading by two small angles
+  double e[2], w = exp(-5 / 50.0), s = NOISE * 0.70710678 / 57.29578;
+  for (int i = 0; i < 2; i++) { nSlow[i] = w * nSlow[i] + sqrt(1 - w * w) * s * gauss(); e[i] = nSlow[i] + s * gauss(); }
+  if (rnd() < SPIKES * 0.005) { double b = 6.2831853 * rnd(), m = (10 + 5 * rnd()) / 57.29578; e[0] += m * cos(b); e[1] += m * sin(b); }
+  double y = g[1] * cos(e[0]) - g[2] * sin(e[0]), z = g[1] * sin(e[0]) + g[2] * cos(e[0]), x = g[0] * cos(e[1]) + z * sin(e[1]);
+  z = -g[0] * sin(e[1]) + z * cos(e[1]);
+  LAGQ.push_back({(float)x, (float)y, (float)z}); if ((int)LAGQ.size() > LAG + 1) LAGQ.erase(LAGQ.begin());
+  for (int i = 0; i < 3; i++) g[i] = LAGQ[0][i];
+}
 static float GRAV[3] = {0, 0, 9.81f};          // gravity reaction in chip axes while still (chip +z up = belly down)
 static bool ATT = true;                        // GRAV follows the plant's attitude (false: a test sets GRAV itself)
 
@@ -153,7 +173,7 @@ static bool IMU_ON = true;
 static Kedge K;
 static void freshDart();
 static void fresh() { ACC = [](uint32_t) { return 1.0f; }; IMU_ON = true; freshDart(); }
-static void freshDart() { K = Kedge(); P = Plant(); NOW = 0; LOG.clear(); VIDEO_PIN = -1; GRAV[0] = GRAV[1] = 0; GRAV[2] = 9.81f; ATT = true; FOOT_DRIVEN = 0;
+static void freshDart() { K = Kedge(); P = Plant(); NOW = 0; LOG.clear(); VIDEO_PIN = -1; GRAV[0] = GRAV[1] = 0; GRAV[2] = 9.81f; ATT = true; FOOT_DRIVEN = 0; NOISE = SPIKES = 0; LAG = 0; LAGQ.clear(); nSlow[0] = nSlow[1] = 0;
                       K.io = {setM, cur, rail, lg, vid}; K.boot(F_NONE, NOW); }
 static void setGrav(float x, float y, float z) { ATT = false; GRAV[0] = x; GRAV[1] = y; GRAV[2] = z; }
 
@@ -161,10 +181,15 @@ static void setGrav(float x, float y, float z) { ATT = false; GRAV[0] = x; GRAV[
 static void run(uint32_t ms) {
   for (uint32_t i = 0; i < ms; i += 5) {
     NOW += 5; nowRef = NOW; P.step(5);
-    if (ATT) { float r = (float)(P.tilt + P.tailDeg()) * 3.14159265f / 180; GRAV[0] = 0; GRAV[1] = P.side * 9.81f * sinf(r); GRAV[2] = 9.81f * cosf(r); }
+    if (ATT && P.slope != 0) {                   // up in the ground's axes (x to the nose, y left, z off the ground), then the tail's lift, then the lean
+      double s = P.slope / 57.29578, p = P.tailDeg() / 57.29578, l = P.side * P.tilt / 57.29578, x = P.slopeDown ? -sin(s) : 0, y = P.slopeDown ? 0 : P.up * sin(s), z = cos(s);
+      double x1 = x * cos(p) - z * sin(p), z1 = x * sin(p) + z * cos(p);
+      GRAV[0] = (float)(9.81 * x1); GRAV[1] = (float)(9.81 * (y * cos(l) + z1 * sin(l))); GRAV[2] = (float)(9.81 * (z1 * cos(l) - y * sin(l)));
+    } else if (ATT) { float r = (float)(P.tilt + P.tailDeg()) * 3.14159265f / 180; GRAV[0] = 0; GRAV[1] = P.side * 9.81f * sinf(r); GRAV[2] = 9.81f * cosf(r); }
     if (IMU_ON) {
       float a = ACC(NOW); K.onAccel(a, NOW);
       float q[4] = {1, 0, 0, 0}, v[3] = {GRAV[0] / 9.81f * a * 9.81f, GRAV[1] / 9.81f * a * 9.81f, GRAV[2] / 9.81f * a * 9.81f};
+      if (NOISE > 0 || LAG) shake(v);
       K.imuSample(NOW, q, v);
     }
     K.tick(NOW);
@@ -900,7 +925,7 @@ int main() {
 
   // ===================================================================================================== v4.3 (dart v34)
   section("v4.3 (dart v34): righting first, then pods + drills; no foot, no kick");
-  CHECK(std::string(FW_VERSION) == "kedge-dart-v4.7", "fw version kedge-dart-v4.7");
+  CHECK(std::string(FW_VERSION) == "kedge-dart-v4.8", "fw version kedge-dart-v4.8");
   { Tuning t; CHECK(t.rightedMaxDeg == 15 && t.rightTries == 6 && t.legOverDeg == 60 && t.legOverMs == 600 && t.rollLevelDeg == 10 && t.rightInvDeg == 110,
           "righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg"); }
   // runs an /auto to its end and records what moved when
@@ -958,7 +983,7 @@ int main() {
   // dart-physics v34 shared-worm check: with coupler play the pod hold sags back to about 16 deg after a roll stopped at 10
   { Tuning t; CHECK(t.rollLevelDeg < t.rightedMaxDeg && t.rightedMaxDeg < t.rightAcceptDeg && t.rightAcceptDeg == 20,
           "thresholds do not fight: pods roll to under 10, no righting under 15, after a move up to 20 deg is upright enough"); }
-  { fresh(); P.pose(40, 1); P.sagTo = 16; P.rollSpan = 1300; run(500); Rec r; autoRun(r, 60000);   // a slower roll: it stops short of the belly
+  { fresh(); P.pose(40, 1); P.sagTo = 16; P.rollSpan = 1700; run(500); Rec r; autoRun(r, 60000);   // a slow roll: it stops short of the belly (1300 until v4.7: v4.8 lets the pods run half their swing first)
     CHECK(K.seq == DONE && K.fault == F_NONE && r.podRolls == 1 && !logged("pods back up first") && logged("upright after 1 righting move (tilt 16 deg)"),
           "pods roll stops at 10 deg, the hold sags back to 16: upright enough, anchored after one move (no fold and retry loop)"); }
   { fresh(); P.pose(18, 1); P.rollStuck = true; run(500); Rec r; autoRun(r, 60000);   // uneven ground: the pods cannot level it
@@ -978,6 +1003,53 @@ int main() {
     CHECK(K.seq == DONE && r.legRuns == 0 && r.podRolls == 0 && logged("forced, no righting"), "/auto?force=1 on its back: no righting, anchors as it lies"); }
   { fresh(); P.pose(175, 1); run(500); K.startAuto(NOW); run(1000); IMU_ON = false; run(3000); IMU_ON = true;
     CHECK(K.fault == F_NONE && K.seqRunning(), "BNO085 dropping out during a flip: the move goes on, no fault"); }
+
+  // ===================================================================================================== v4.8
+  section("v4.8: righting on a slope, with a shaking sensor, and never a false 'upright'");
+  {
+    enum { ACROSS_UP, ACROSS_DOWN, NOSE_DOWN };   // the back turned uphill, downhill, or the nose downhill
+    const char* wn[] = {"across, back uphill", "across, back downhill", "nose downhill"};
+    // one anchor of a dart leaning by `lean` on a slope: true when it says upright. leanAt = its lean to the ground then
+    double leanAt = 0, armsAt = 0; bool upSaid = false;
+    auto slopeRun = [&](double slope, int how, double lean, int sd) {
+      P.ground = true; P.slope = slope; P.slopeDown = how == NOSE_DOWN; P.up = how == ACROSS_UP ? sd : -sd; if (lean) P.pose(lean, sd); run(1500);
+      leanAt = armsAt = 0; upSaid = false; K.startAuto(NOW); while (K.seqRunning() && NOW < 200000) { run(5); if (K.seq == D_DEPLOY && !upSaid) { upSaid = true; leanAt = P.tilt; armsAt = 49.75 * P.deploy / P.deployEnd; } }
+      return upSaid;
+    };
+    for (double slope : {8.0, 15.0, 20.0}) for (int how : {ACROSS_UP, ACROSS_DOWN, NOSE_DOWN}) {
+      int bad = 0; double arms = 0;
+      for (int sd : {-1, 1}) { fresh(); bool up = slopeRun(slope, how, 53, sd); arms = fmax(arms, armsAt); if (!up || K.seq != DONE || K.rightN != 1 || leanAt > 5) bad++; }
+      char m[200]; snprintf(m, sizeof m, "on its side on a %.0f deg slope, %s: one pod roll, arms stopped at %.0f deg, upright, anchored", slope, wn[how], arms);
+      CHECK(!bad && arms < 30, m); }
+    { fresh(); P.biteAt = 0xFFFFFFFF; slopeRun(15, NOSE_DOWN, 53, 1); CHECK(K.seq == DONE && (K.warn & Kedge::W_TAIL_UP), "the same slope, drills that never bite: the tail stays up and tail_up is said"); }
+    { fresh(); bool up = slopeRun(15, ACROSS_UP, 0, 1); CHECK(up && K.seq == DONE && K.fault == F_NONE && armsAt < 30, "belly down on a 15 deg slope from the start: accepted, whatever the first tilt test says"); }
+    { fresh(); slopeRun(15, ACROSS_UP, 175, 1); CHECK(K.seq == DONE && K.rightInv == 1 && leanAt < 5, "on its back on a 15 deg slope: leg flip, pod roll, anchored"); }
+    // sensor noise, spikes and lag: 1, 2 and 4 deg rms, 2 spikes a second of 10 to 15 deg, 50 to 150 ms late
+    for (double nz : {1.0, 2.0, 4.0}) {
+      int n = 0, ok = 0, moves = 0; for (int i = 0; i < 30; i++) for (int how : {ACROSS_UP, ACROSS_DOWN, NOSE_DOWN}) {
+        fresh(); RSEED = 1000 + 7 * i; NOISE = nz; SPIKES = 2; LAG = 10 + i % 21; bool up = slopeRun(i % 3 ? 15 : 0, how, 53, i % 2 ? 1 : -1); n++; if (up && K.seq == DONE && leanAt < 5) ok++; moves += K.rightN; }
+      char m[200]; snprintf(m, sizeof m, "sensor noise %.0f deg rms, 2 spikes a second, 50 to 150 ms late, flat and 15 deg slopes: %d of %d righted, %.2f moves each", nz, ok, n, (double)moves / n);
+      CHECK(ok == n && moves <= n * 1.1, m); }
+    // a start under 28 deg that gets worse before it gets better
+    { int n = 0, early = 0, ok = 0; for (double lean : {16.0, 20.0, 24.0, 27.0}) for (double worse : {10.0, 20.0, 40.0}) for (int sd : {-1, 1}) {
+        fresh(); P.worse = worse; bool up = slopeRun(0, ACROSS_UP, lean, sd); n++; if (up && leanAt > 20) early++; if (K.seq == DONE && leanAt < 5) ok++; }
+      char m[200]; snprintf(m, sizeof m, "leaning 16 to 27 deg at the start and first 10 to 40 deg worse: never called upright on the way (%d), %d of %d righted", early, ok, n); CHECK(!early && ok == n, m); }
+    { int n = 0, wrong = 0; for (double lean : {16.0, 19.0}) for (double worse : {12.0, 25.0}) for (int nz = 0; nz < 2; nz++) {   // ...and that stays worse
+        fresh(); RSEED = 31 + n; NOISE = 2 * nz; SPIKES = 2 * nz; LAG = 20 * nz; P.worse = worse; P.rollEnds = lean + worse; n++; if (slopeRun(0, ACROSS_UP, lean, 1)) wrong++; }
+      char m[160]; snprintf(m, sizeof m, "leaning 16 to 19 deg, the roll makes it 12 to 25 deg worse and it stays so: false 'upright' %d of %d", wrong, n); CHECK(!wrong, m); }
+    // leaning on a wall or a stone that lets it go only part of the way: from 40 deg down to 23 to 31 deg. Never upright, never drilled
+    { int n = 0, wrong = 0, noisy = 0; for (double start : {36.0, 40.0, 45.0, 50.0}) for (double ends : {23.0, 27.0, 31.0}) for (int nz = 0; nz < 2; nz++) {
+        fresh(); if (nz) { RSEED = n + 5; NOISE = 2; SPIKES = 2; LAG = 20; } P.rollEnds = ends; bool up = slopeRun(0, ACROSS_UP, start, 1); n++; if (up) (nz ? noisy : wrong)++; }
+      char m[200]; snprintf(m, sizeof m, "on its side at 36 to 50 deg, a wall stops the roll at 23 to 31 deg: false 'upright' %d of %d (with sensor noise %d of %d), NOT_UPRIGHT", wrong, n / 2, noisy, n / 2);
+      CHECK(!wrong && !noisy, m); }
+    { int n = 0, wrong = 0; for (double start : {30.0, 40.0, 50.0}) for (int nz = 0; nz < 3; nz++) { fresh(); RSEED = 77 + n; NOISE = 2 * nz; SPIKES = nz ? 5 : 0; LAG = 5 * nz; P.rollStuck = true; n++; if (slopeRun(0, ACROSS_UP, start, 1)) wrong++; }
+      char m[160]; snprintf(m, sizeof m, "stuck on its side at 30, 40 and 50 deg, sensor noise 0, 2 and 4 deg: false 'upright' %d of %d", wrong, n); CHECK(!wrong, m); }
+    // pods that slipped on their motor: the half swing counts from where the motor pushes them down
+    { fresh(); P.pose(175, 1); P.legPause = 2500; run(1500); K.startAuto(NOW); while (K.seqRunning() && NOW < 200000) run(5);
+      CHECK(K.seq == DONE && K.rightInv == 1 && K.tu.legStallMs == 3000, "a weak leg motor that stands still for 2.5 s in the lift is not given up (3 s): one leg flip"); }
+    { int bad = 0; for (double g : {0.0, 8.0, 16.0}) { fresh(); P.slap(g, g); if (!slopeRun(15, ACROSS_UP, 53, 1) || leanAt > 5 || K.seq != DONE) bad++; } CHECK(!bad, "15 deg slope with pods that slipped by 0, 8 and 16 deg: righted and anchored"); }
+    for (float v : {8.4f, 7.4f, 6.8f}) { fresh(); P.physV = true; P.railV = v; bool up = slopeRun(15, NOSE_DOWN, 53, 1); char m[120]; snprintf(m, sizeof m, "15 deg nose downhill at %.1f V: righted, arms stopped at %.0f deg", v, armsAt); CHECK(up && K.seq == DONE && leanAt < 5 && armsAt < 32, m); }
+  }
 
   // ===================================================================================================== arms on their stops
   section("arms_on_stops: said only when the arms are on their printed stops, and never a clean ANCHORED without it");

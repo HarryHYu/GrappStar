@@ -1,0 +1,9 @@
+feet touch from x -50 to 50 mm
+  plate 6, no sled                                     1.31 kg, balance x     7, y    9:   57 mm to the rear edge,   43 to the front; push at the crank handle's lowest point (level) that tips it 10.0 N
+  plate 6, sled drawn right back, no yoke              1.38 kg, balance x     3, y    9:   53 mm to the rear edge,   47 to the front; push at the crank handle's lowest point (level) that tips it 11.4 N
+  plate 6 with the winch on                            1.58 kg, balance x   -30, y    3:   20 mm to the rear edge,   80 to the front; push at the crank handle's lowest point (level) that tips it  5.6 N
+  plate 7, sled at the front                           2.05 kg, balance x     2, y    2:   52 mm to the rear edge,   48 to the front; push at the crank handle's lowest point (level) that tips it 17.6 N
+  plate 7, sled drawn back                             2.05 kg, balance x   -13, y    2:   37 mm to the rear edge,   62 to the front; push at the crank handle's lowest point (level) that tips it 13.7 N
+  plate 7, before the winch                            1.69 kg, balance x    35, y    1:   85 mm to the rear edge,   14 to the front; push at the crank handle's lowest point (level) that tips it  4.3 N
+  plate 7, right plate + rails + gears, left plate off 1.28 kg, balance x    34, y   -5:   84 mm to the rear edge,   16 to the front; push at the crank handle's lowest point (level) that tips it  3.5 N
+feet y: [-50, -28] (right plate only; the left one mirrored)

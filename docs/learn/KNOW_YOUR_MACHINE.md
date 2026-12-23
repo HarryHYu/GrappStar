@@ -271,12 +271,12 @@ One spring pulls with 4 N at the very start (it is wound tight in the factory) a
 
 The springs do not push the dart alone. They also move the sled, the drum and part of themselves.
 
-1. Moving mass: dart 0.255 + sled 0.147 + a third of the springs 0.053 + drum 0.029 = 0.484 kg.
-2. Friction in the rail eats about 2.1 J. Left: 14.8 - 2.1 = 12.7 J.
-3. ½ m v² = 12.7 J, so v = √(2 x 12.7 / 0.484) = **7.23 m/s**, about 26 km/h.
+1. Moving mass: dart 0.255 + sled 0.152 + a third of the springs 0.053 + drum 0.032 = 0.492 kg.
+2. Friction and weight on the rail eat about 2.15 J. Left: 14.8 - 2.15 = 12.65 J.
+3. ½ m v² = 12.65 J, so v = √(2 x 12.65 / 0.492) = **7.17 m/s**, about 26 km/h.
 4. In the dart itself: ½ x 0.255 x 7.24² = 6.7 J. That is only 45 % of the 14.8 J.
 
-**Simulation: 7.24 m/s.** It follows the force and the friction in tiny steps, we took the friction as one lump. Without any friction it would be 7.8 m/s. The start is hard: 103 N on 0.484 kg is 22 g, twenty-two times the weight.
+**Simulation: 7.24 m/s.** It follows the force and the friction in tiny steps, we took the friction as one lump. Without any friction it would be 7.8 m/s. The start is hard: 103 N on 0.492 kg is 21 g, twenty-one times the weight.
 
 ### 3. How far it flies
 
@@ -538,7 +538,7 @@ Short on purpose. Yours should be longer and in your own words.
 27. The springs would turn the big gear back while the motor winds.
 28. These springs start with 4 N, not with zero.
 29. The sled, the springs and the drum move too, and friction takes some.
-30. The line rubs and brakes, about 0.4 N.
+30. The line rubs and brakes, about 0.46 N.
 31. Loam sticks together. Dry sand only has its weight.
 32. The line presses the tips against the soil. Too much pull makes them skate.
 33. The line then bends steeply over the front and would push the sled off its place.
@@ -550,7 +550,7 @@ Short on purpose. Yours should be longer and in your own words.
 
 **Level 3**
 
-39. From the motor's current: about 15 N for each ampere above 1.5 A. It has to be set with a luggage scale first.
+39. From the motor's current: about 16.6 N for each ampere above 1.5 A. It has to be set with a luggage scale first.
 40. It was put in: 25 N for each drill, two drills, a bit of rubbing. The simulation gave it back. A sum about the soil itself gives 38 N, likely 20 to 60 N, if the drills get in at all.
 41. Not very. The drills may not even get in. If they do: a factor of 1.5 up or down. Our sums disagree about what gives way first: in one the nose tips up, in another the soil breaks. A film of the pull decides.
 42. It needs about 40 N only for itself, more than we expect to hold. It must get lighter, or the wheels must help.

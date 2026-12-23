@@ -53,7 +53,7 @@ def rows():
     elif "only up to" not in open(os.path.join(N, w), encoding="utf-8").read():      # first edition: 7 kg, and the pencil trusted at every pull (docs/review/attack_winch_rescue)
         stop = "**not yet: its sheet is being changed**"
     else:
-        stop = f"**{find(w, r'Stop at ([0-9.]+) kg on the scale')} kg**, pencil holds the crank only up to **{find(w, r'only up to ([0-9.]+) kg')} kg**"
+        stop = f"**{find(w, r'(?i)stop at ([0-9.]+) kg on the scale')} kg**, pencil holds the crank only up to **{find(w, r'only up to ([0-9.]+) kg')} kg**"
     r.append(("Hand winch on a cart", stop, "crank hits your knuckles when you let go, cart tips"))
     return r
 

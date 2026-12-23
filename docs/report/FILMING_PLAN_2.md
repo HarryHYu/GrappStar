@@ -98,6 +98,8 @@ Allowed only for what cannot be filmed yet, never for something that failed. **L
 
 ## Cut A: Conrad, hand-in 8 January, 4 minutes 15
 
+**The film to cut is the rough cut of 4:00** (`rough_cut/`, words in NARRATION.pdf, shots A to N in SHOT_LIST.pdf). The table below is the older draft. Use it only for ideas. Days, safety and how to film stay as in this plan.
+
 **The rules, from the project's notes:** 3 to 5 minutes, not one second over 5:00. A model must be seen (a sketch counts; we show the plastic dart). Hand in a working YouTube or Vimeo link, public or unlisted, **and** the MP4 file under 800 MB. Say what does not work yet and what the AI tool did.
 
 | Time | Picture | Draft words |

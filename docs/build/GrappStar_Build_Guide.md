@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 10:54 Sydney time from commit `32c6e918`.
+Built 2026-12-24 10:57 Sydney time from commit `223544eb`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -1335,7 +1335,7 @@ Motors to drivers:
 
 - 3-pin charge socket at the tail face, right: bench only, its pins are the bare cells. A cap sits on it, except for charging and measuring. **The power loop plug never goes in
   there: it would short a cell.** Try that once before the cells go in (ELECTRONICS_BUILD, D6).
-- **The pack must read 6.8 to 8.4 V** (3.4 to 4.2 V a cell). **Under 7.4 V: charge first.**
+- **Before use the pack must read 7.4 to 8.4 V** (3.7 to 4.2 V a cell). **Under 7.4 V: charge first.**
 - **INA219 marking.** The large resistor must read **R100** (0.1 ohm). R010 or R050 makes every current read 10 or 2
   times too low, and the motor stops would never trip: do not fit such a board.
 
@@ -1359,7 +1359,7 @@ probes off the BMS and off the 3-pin charge socket.** Everything below is measur
 - Meter on ohms, only in the dart with the motors soldered on: DRV#1 AOUT1 to AOUT2 (the deploy motor) and BOUT1 to BOUT2 (the leg motor) read about 20 to 60 ohms.
   After run sheet step 4.15 also DRV#2 AOUT1 to AOUT2: both drill motors side by side, about 5 to 20 ohms. Never 0.0, never `OL`.
 - By eye, after step 4.15: DRV#2 AOUT1 holds the RIGHT drill's red and the LEFT drill's black. AOUT2 holds the RIGHT drill's black and the LEFT drill's red.
-- Meter on volts, in the dart, loop plug still out: loop socket pin 1 (red probe) to MP1584 IN- (black): 6.8 to 8.4 V, no minus sign. 0 V: the BMS is asleep
+- Meter on volts, in the dart, loop plug still out: loop socket pin 1 (red probe) to MP1584 IN- (black): 7.4 to 8.4 V, no minus sign. 0 V: the BMS is asleep
   (`docs/build/ELECTRONICS_BUILD.md` section 4.11).
 
 #### Optional: video power switch (firmware v4.1, skip it on the first build)
@@ -1397,7 +1397,7 @@ shafts, the two drill motors not connected yet (they come with step 4.15). (The 
 3. Antenna on the VTX (it can burn out without one). Unplug USB. Insert the power loop plug, a finger on the white socket (the tail
    cover holds it later, not yet; the same when you pull the plug). Nothing moves, nothing gets
    warm. Join WiFi `KEDGE`.
-4. Open `http://192.168.4.1`. The status must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail 6.8 to 8.4 V, and
+4. Open `http://192.168.4.1`. The status must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail 7.4 to 8.4 V, and
    `battery ok` (under 7.4 V, or if it says `low` or `critical`: charge the cells first).
 5. Go on with BENCH_TEST.md. While the deploy motor runs keep a finger on top of it: the lid that holds it down is not on yet.
 
@@ -1516,7 +1516,7 @@ When to run each part:
 down in its pocket; the lid does that later. Hold the white socket at the tail with a finger when you pull its plug; the tail cover does that
 later. The USB plug goes straight into the XIAO, with the power loop plug out.
 
-You need: charged 18350 cells (XTAR MC2; the two together 6.8 to 8.4 V, under 7.4 V: charge first), multimeter, phone or laptop on WiFi `KEDGE`, a stopwatch, a tray or bucket
+You need: charged 18350 cells (XTAR MC2; the two together 7.4 to 8.4 V, under 7.4 V: charge first), multimeter, phone or laptop on WiFi `KEDGE`, a stopwatch, a tray or bucket
 of damp soil at least 10 cm deep, a folded towel, and this sheet to write numbers on.
 
 Directions used below (firmware convention, +1 in `/status` `motors`):
@@ -1560,7 +1560,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse). There are no cells in the dart yet: 
 3. The u.FL antenna must be clicked onto the VTX before any power (a VTX without its antenna can burn out). Unplug USB.
    Then insert the power loop plug. Nothing moves, nothing gets warm in 30 s. If anything heats: pull the plug.
 4. Join `KEDGE`, open `http://192.168.4.1`. The status line must show `IDLE`, `INA219 ok`, `BNO085 ok`, and on the
-   third line `battery ok` (on the bench supply at 8.0 V too), rail 6.8 to 8.4 V. Under 7.4 V, or `battery low` or `critical`: charge the cells first.
+   third line `battery ok` (on the bench supply at 8.0 V too), rail 7.4 to 8.4 V. Under 7.4 V, or `battery low` or `critical`: charge the cells first.
 
 #### Step 1. Power and current sensor
 
@@ -2308,7 +2308,7 @@ Nothing can move on USB alone: the motors get power only from the battery side.
 1. Pull the USB cable. Video antenna clicked on. Hands away from the motors. Put the power loop plug in, a finger on its white socket.
    You should see: nothing moves, nothing gets warm in 30 seconds. Anything hot or smelling: plug out at once.
 2. On the phone or Mac join WiFi `KEDGE`, password `grappstar` ("no internet" is normal). Open `http://192.168.4.1`.
-   You should see: `IDLE`, `INA219 ok`, `BNO085 ok`, a rail of 6.8 to 8.4 V, `battery ok`.
+   You should see: `IDLE`, `INA219 ok`, `BNO085 ok`, a rail of 7.4 to 8.4 V, `battery ok`.
 3. Hold a button on the page: that motor runs (keep a finger on top of the deploy motor, the lid is not on yet). Let go: it stops at
    once. The big STOP button stops everything.
 4. Go on with BENCH_TEST.md, step 1. It says which way every motor must turn and which numbers to write down.

@@ -8,9 +8,9 @@ from gs_mats import M, N, srgb
 from gs_models import obj, mesh, tube
 from mission import T, Rot
 
-LIFT = 142.0                                                      # mm: the rover's deck above the ground (site/scene/src/rover.js: DECK)
 MIDY, TRACK, R_, AXLES = 68.0, 208.0, 72.0, (-268.0, -88.0, 92.0)  # its middle beside the launcher's main shaft, half the track, wheel radius, places of the axles
-SINK = 7.0                                                        # the wheels stand this deep in the loose soil
+SINK, DECK = 7.0, 142.0                                           # the wheels stand this deep in the loose soil; the deck above the lowest point of the wheels (site/scene/src/rover.js: DECK)
+LIFT = DECK - SINK                                                # so much higher than on the ground stands the launcher (mm)
 
 
 # ---------------------------------------------------------------------------------------------- trees
@@ -205,4 +205,4 @@ class Line2:
         s.o = obj(name, mesh(name, np.vstack(V) * 0.001, np.vstack(F), G.rope(), smooth=80), "LINE")
 
 
-def write_json(path): json.dump(dict(what="stand-in rover of the films, same as site/scene/src/rover.js; millimetres, x forward, 0 is under the launcher's main shaft", deck=LIFT, deck_x=[-344, 158], deck_y=[MIDY - 158, MIDY + 158], body_x=[-352, 196], wheel_radius=R_, wheel_width=52, axles=AXLES, half_track=TRACK, middle_y=MIDY), open(path, "w"), indent=1)
+def write_json(path): json.dump(dict(what="stand-in rover of the films, same as site/scene/src/rover.js; millimetres, x forward, 0 is under the launcher's main shaft", deck=DECK, deck_x=[-344, 158], deck_y=[MIDY - 158, MIDY + 158], body_x=[-352, 196], wheel_radius=R_, wheel_width=52, axles=AXLES, half_track=TRACK, middle_y=MIDY), open(path, "w"), indent=1)

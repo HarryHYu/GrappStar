@@ -1264,9 +1264,9 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 3611.08,
-   "area_mm2": 2671.86,
-   "mass_g": 4.48,
+   "volume_mm3": 3550.89,
+   "area_mm2": 2697.3,
+   "mass_g": 4.4,
    "shells": 1,
    "genus": 2,
    "stl_watertight": true,
@@ -1277,7 +1277,7 @@
    ],
    "bed_contact_mm2": 366.8,
    "overhang_mm2": 74.5,
-   "overhang_frac": 0.0279
+   "overhang_frac": 0.0276
   },
   {
    "name": "launch_sw_home",
@@ -1287,9 +1287,9 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 3611.08,
-   "area_mm2": 2671.86,
-   "mass_g": 4.48,
+   "volume_mm3": 3550.89,
+   "area_mm2": 2697.3,
+   "mass_g": 4.4,
    "shells": 1,
    "genus": 2,
    "stl_watertight": true,
@@ -1300,7 +1300,7 @@
    ],
    "bed_contact_mm2": 366.8,
    "overhang_mm2": 74.5,
-   "overhang_frac": 0.0279
+   "overhang_frac": 0.0276
   },
   {
    "name": "launch_line_a0",
@@ -1783,9 +1783,9 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 3611.08,
-   "area_mm2": 2671.86,
-   "mass_g": 4.48,
+   "volume_mm3": 3550.89,
+   "area_mm2": 2697.3,
+   "mass_g": 4.4,
    "shells": 1,
    "genus": 2,
    "stl_watertight": true,
@@ -1796,7 +1796,7 @@
    ],
    "bed_contact_mm2": 366.8,
    "overhang_mm2": 74.5,
-   "overhang_frac": 0.0279
+   "overhang_frac": 0.0276
   },
   {
    "name": "base_jetson",
@@ -2819,7 +2819,7 @@
  "stats": {
   "chunked_parts": 13,
   "chunks": 150,
-  "triangles": 447864,
+  "triangles": 448632,
   "envelope_cleared_pairs": 663,
   "cropped_pairs": 52,
   "substates": 36486,
@@ -2901,7 +2901,7 @@
     "chunk_pairs": 30919
    }
   ],
-  "clearance_evals": 231564,
+  "clearance_evals": 231552,
   "given_states": 1970
  },
  "contact_graph": {
@@ -3384,23 +3384,23 @@
  ],
  "mesh_fails": [],
  "timing": {
-  "world": 4.11,
-  "chunks": 0.99,
-  "broad": 90.85,
-  "static": 0.44,
-  "exact": 526.62,
-  "clearance": 883.54,
-  "floating": 1.44,
-  "checks": 10.94,
-  "meshes": 3.71
+  "world": 3.56,
+  "chunks": 0.96,
+  "broad": 78.65,
+  "static": 0.48,
+  "exact": 645.45,
+  "clearance": 1050.4,
+  "floating": 1.51,
+  "checks": 9.29,
+  "meshes": 4.14
  },
  "static_fails": [],
  "clean": true,
- "seconds": 1522.7,
+ "seconds": 1794.5,
  "settings": {
   "dt": 0.1,
   "max_mm": 0.5,
-  "jobs": 3,
+  "jobs": 2,
   "refine": "pair"
  }
 }

@@ -3,7 +3,7 @@
 Code built: commit 8c41037 (branch `dart-v1`), no source changes. Command:
 `cd base; JOBS=2 STEP_ARGS=--no-assembly bash run_all.sh d51`
 
-**Result: 17 of 19 steps ended with 0. The audit is CLEAN. `pack` and `d51 print pack zip` failed: one stored
+**Result: 16 of 18 steps ended with 0. The audit is CLEAN. `pack` and `d51 print pack zip` failed: one stored
 print plate (`5b_three_gears`) is older than the model. The script ended with exit 1 after 2411 s.**
 
 ## Machine
@@ -48,10 +48,10 @@ CLEAN
 ```
 
 It also warns about four `Allow` rules that never matched, six geared joints without a declared mesh, overhangs on
-several printed parts, and several parts with more than one shell (springs hooks 2, dart 30).
+several printed parts, and several parts with more than one shell (spring hooks 2, dart 30).
 
-- **What holds it together:** HOLDS OK. The smallest margin seen is x2.1 (bridge inner wall across the layers, at
-  30 % infill, 559 N stop). The fuse-pin cases are x2.4 (x1.9 at 30 % infill).
+- **What holds it together:** HOLDS OK. The smallest margins: x2.4 as drawn; at 30 % infill x2.1 (bridge inner wall, 559 N stop) and x1.9 (deck screws
+  of the gear stand and the motor foot when the fuse pins break).
 - **Does it stand still on the floor:** KICK OK, stages 4 and 5, with 1, 2 and 3 springs.
 - **Tether check:** CLEAN.
 - **Dart on its seat:** SEAT OK. Free on its seat and lifted; touches when moved back, down, left or right.

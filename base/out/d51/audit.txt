@@ -1,4 +1,4 @@
-parts 94, states 38456, 1522.7 s
+parts 94, states 38456, 1794.5 s
   CLEARANCE ok   motor_pinion / motor_plate: min gap 0.5 mm (need 0.4) 
   CLEARANCE ok   motor_gearbox / base_jetson: min gap 15.0 mm (need 5.0) 
   CLEARANCE ok   launch_rail_rear / launch_carriage: min gap 0.0 mm (need 0.0) 

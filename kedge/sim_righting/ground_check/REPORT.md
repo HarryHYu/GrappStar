@@ -2,6 +2,8 @@
 
 Everything here is calculated. No real dart has done this yet.
 
+**State 23 December, 23:20:** the change is in the dart program now, as version 4.8. The numbers of 4.8 are already in `ground_check.json` (names with `v48_`) and in the big report. The text and the pictures below still show the trial with 4.7 and are being written anew.
+
 **Asked:** we say the dart stands up in all of 125 different landings, on flat ground. What about slopes, bumps, stones, soft soil and a tired motor?
 
 **Short answer:** on smooth ground it works up to a slope of 6 degrees, whichever way the nose points (1440 of 1440 simulated landings). From 7 degrees with the nose downhill it often fails. The reason is a rule in the program, not a weak part. A small change repairs it up to 15 degrees.

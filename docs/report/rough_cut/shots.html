@@ -26,6 +26,7 @@ textarea{width:100%;border:3px solid #000;border-radius:10px;padding:10px;backgr
 <div id="list"></div>
 <h2>At the end: copy this</h2>
 <p>All takes, notes and what is missing. Write no names into the notes.</p>
+<p>Name each clip by its letter and take, for example D_take2.mov. Put all clips and this text (as shots.txt) into one folder. Then put_in.py builds both films.</p>
 <button class="wide" id="copy">Copy the text</button><p id="copied" aria-live="polite"></p>
 <label class="n" for="text">The text</label><textarea id="text" rows="12" readonly></textarea>
 <p style="margin-top:26px"><button class="wide" id="clear">Delete everything on this phone</button></p>
@@ -58,7 +59,7 @@ function build(){
   const t=el("div","take"),m=el("button","","-"),p=el("button","","+"),o=el("output");o.id="t_"+q.id;m.setAttribute("aria-label","Take number down, shot "+q.id);p.setAttribute("aria-label","Take number up, shot "+q.id);
   const step=d=>{const s=of(q.id);s.take=Math.min(99,Math.max(0,s.take+d));save();paint()};m.onclick=()=>step(-1);p.onclick=()=>step(1);t.append(el("b","","Take number"),m,o,p);
   const l=el("label","tick"),d=el("input");d.type="checkbox";d.id="d_"+q.id;d.onchange=()=>{const s=of(q.id);s.done=d.checked;if(s.done&&!s.take)s.take=1;save();paint()};l.append(d,el("b","","Done, this take is good"));
-  const nl=el("label","n","Note"),n=el("textarea");n.id="n_"+q.id;nl.htmlFor=n.id;n.rows=2;n.maxLength=500;n.value=of(q.id).note;n.oninput=()=>{of(q.id).note=n.value;save();$("text").value=text()};
+  const nl=el("label","n","Note"),n=el("textarea");n.id="n_"+q.id;nl.htmlFor=n.id;n.rows=2;n.maxLength=500;n.placeholder="from 12 = the good part starts at second 12 of the clip";n.value=of(q.id).note;n.oninput=()=>{of(q.id).note=n.value;save();$("text").value=text()};
   box.append(go,t,l,nl,n);c.append(w,box);$("list").append(c)}
 }
 function paint(){let can=0,done=0;

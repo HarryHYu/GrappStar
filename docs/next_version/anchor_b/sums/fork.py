@@ -1,6 +1,6 @@
 """The chosen anchor: a stiff fork with two straight screws that turn against each other. All final numbers. Run: python fork.py (under a minute). Writes fork.json"""
 from start import *
-P = dict(D=.016, core=.006, spike=.012, Lt=.095, L=.170, gap=.030, m=.130, v=8.0, lean=112, T=.18, blow=.040, eff=.5, spring=4.0, blows=150)
+P = dict(D=.016, core=.006, spike=.012, Lt=.095, L=.170, gap=.030, m=.130, v=8.0, lean=112, T=.18, blow=.040, eff=.5, spring=4.4, blows=60)
 SL = math.sin(R(P["lean"]))
 def width(L): return lambda s: P["D"] if L - P["spike"] - P["Lt"] <= s <= L - P["spike"] else P["core"]
 def group(so, L, up):

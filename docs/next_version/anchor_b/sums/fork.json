@@ -26,18 +26,19 @@
    }
   },
   "hammer": {
-   "all_in": 1.0,
+   "all_in": 0.9666666666666667,
    "depth_mm": 170.0,
    "hold": [
-    13.4,
-    17.5,
+    13.0,
+    17.4,
     24.9,
-    17.7,
+    17.5,
     17.3
    ],
    "blows": 0.0,
    "stop": {
-    "all the way in": 60
+    "all the way in": 58,
+    "recoil lifts it": 2
    }
   }
  },
@@ -68,19 +69,19 @@
    }
   },
   "hammer": {
-   "all_in": 0.7666666666666667,
+   "all_in": 0.7166666666666667,
    "depth_mm": 170.0,
    "hold": [
     3.6,
-    27.2,
-    47.5,
-    31.1,
-    23.8
+    26.6,
+    44.9,
+    29.9,
+    23.6
    ],
-   "blows": 2.03706467864824,
+   "blows": 1.3596284711163125,
    "stop": {
-    "all the way in": 46,
-    "recoil lifts it": 14
+    "all the way in": 43,
+    "recoil lifts it": 17
    }
   }
  },
@@ -152,19 +153,21 @@
    }
   },
   "hammer": {
-   "all_in": 0.8,
+   "all_in": 0.7,
    "depth_mm": 170.0,
    "hold": [
-    37.4,
-    58.6,
-    115.0,
-    76.1,
-    45.0
+    33.5,
+    55.5,
+    106.0,
+    72.1,
+    42.7
    ],
-   "blows": 24.145789749966394,
+   "blows": 23.870070972029936,
    "stop": {
-    "all the way in": 41,
-    "turning force": 19
+    "all the way in": 35,
+    "turning force": 19,
+    "out of blows": 5,
+    "recoil lifts it": 1
    }
   }
  },
@@ -194,19 +197,19 @@
    }
   },
   "hammer": {
-   "all_in": 0.016666666666666666,
-   "depth_mm": 69.50000000000004,
+   "all_in": 0.0,
+   "depth_mm": 58.50000000000004,
    "hold": [
-    35.6,
-    57.1,
-    106.6,
-    73.3,
-    44.6
+    25.8,
+    47.8,
+    80.0,
+    63.6,
+    35.9
    ],
-   "blows": 61.1321118920948,
+   "blows": 60.161089905986564,
    "stop": {
-    "turning force": 59,
-    "out of blows": 1
+    "turning force": 29,
+    "out of blows": 31
    }
   }
  }

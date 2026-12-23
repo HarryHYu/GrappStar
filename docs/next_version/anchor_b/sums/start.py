@@ -37,3 +37,4 @@ if __name__ == "__main__":
                 S_ = soils(nm, N); im = [impact(so, E, D, core, spike) for so, _ in S_]; f = [feeds_from(so, D, core, spike, .10, .6, math.sin(R(70)), .19) for so, _ in S_]
                 r.append(f"{nm} {100*np.mean([a is not None and a <= b for a, b in zip(f, im)]):3.0f}% / {1e3*np.median(im):3.0f} (feeds from {1e3*np.median([a if a else .25 for a in f]):.0f})")
             print(f"{v:.0f} m/s D {D*1e3:.0f} core {core*1e3:.0f} spike {spike*1e3:.0f}: " + "; ".join(r))
+    f = [1e3 * (x or .25) for x in (feeds_from(so, .016, .006, .012, .095, .6, math.sin(R(68)), .17) for so, _ in soils("settled loam", 200))]; print("chosen fork, settled loam: feeds itself from (10/50/90 %)", np.round(np.percentile(f, (10, 50, 90))), "mm")

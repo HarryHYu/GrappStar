@@ -49,6 +49,11 @@ def cam(hand, x0, base, lift, ri=4.0, ro=8.5, k=3, n=180):
     m = trimesh.Trimesh(v, f); m.fix_normals()
     if m.volume < 0: m.invert()
     return m, h
+def save(m, path):
+    """STL keeps 32 bit numbers: join points closer than 0.01 mm first, so that the file stays closed; read it back and check"""
+    import manifold3d as mf
+    q = mf.Manifold(mf.Mesh(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.uint32))).simplify(.01).to_mesh(); trimesh.Trimesh(q.vert_properties[:, :3], q.tri_verts).export(path)
+    b = trimesh.load(path); assert b.is_watertight and abs(b.volume / m.volume - 1) < .01, path
 def build(p=P):
     g = p["gap"] / 2; parts = {}; xb = p["body_x"]; xe = xb + p["body_len"]
     x_g = p["L"] + 9; x_c = x_g + 3                                             # gear, cam
@@ -113,8 +118,8 @@ if __name__ == "__main__":
     ham = sum(r[1] for r in rows if parts[r[0]][2] in ("body",)) + 5; print(f"TOTAL {M:.1f} g, balance point {xc:.0f} mm from the points, I {I/1e9:.2e} kg m2, sliding part (hammer) {ham:.0f} g")
     json.dump(dict(m=M / 1e3, I=I / 1e9, xcg=xc / 1e3, hammer=ham / 1e3, rows=[(r[0], round(r[1], 1)) for r in rows] + [(e[0], e[1]) for e in EXTRA]), open(os.path.join(HERE, "mass.json"), "w"), indent=1)
     for n, (m, mat, _) in parts.items():
-        if mat in ("ppa", "petg"): m.export(os.path.join(STL, n + ".stl"))
+        if mat in ("ppa", "petg"): save(m, os.path.join(STL, n + ".stl"))
     hexa = ext(Polygon([(3.55 * math.cos(math.radians(60 * i)), 3.55 * math.sin(math.radians(60 * i))) for i in range(6)]), 180, 205)     # test screws without a rod: 8 mm core, 6-sided end for a hand drill
-    for s_, nm in ((1, "right"), (-1, "left")): U(cone(.6, 4, 0, 12), cyl(8, 11.99, 181), flight(s_, 12, 107, 4, 8, 12.), hexa).export(os.path.join(STL, f"test_screw_{nm}.stl"))
+    for s_, nm in ((1, "right"), (-1, "left")): save(U(cone(.6, 4, 0, 12), cyl(8, 11.99, 181), flight(s_, 12, 107, 4, 8, 12.), hexa), os.path.join(STL, f"test_screw_{nm}.stl"))
     trimesh.util.concatenate([v[0] for v in parts.values()]).export(os.path.join(STL, "whole_dart.stl"))
     bad, lifts = collisions(parts, h, P["gap"] / 2, -np.arange(0, 120, 6)); print("lift of the body while turning, mm:", np.round(lifts, 1)); assert parts["cross_plate"][0].body_count == 1 and parts["body"][0].body_count == 1; print("collisions (mm3):", {k: round(v, 1) for k, v in bad.items()} or "none")

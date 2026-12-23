@@ -8,7 +8,7 @@ BTS7960, the board with a big black finned heat sink and four big screw terminal
 plug while the battery is in.** The one exception: the fused plug in the motor's battery wire (lead #2) is the motor's emergency
 switch and may be pulled at any time.
 
-There are few parts: one motor driver, five resistors for measuring and safety, one capacitor and three printed contacts.
+There are few parts: one motor driver, six resistors for measuring and safety, one capacitor and three printed contacts.
 
 ## 1. Pin table
 

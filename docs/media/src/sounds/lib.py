@@ -20,6 +20,10 @@ def env(n, pts): p = np.array(pts, float); return np.interp(np.arange(n) / SR, p
 def rms(x): return float(np.sqrt(np.mean(np.square(x)) + 1e-30))
 def level(x, d): return x * (db(d) / rms(x))                                            # a steady sound to d dB (root mean square)
 def peak(x, d): return x * (db(d) / (np.abs(x).max() + 1e-30))
+def loud(x, d, sec=0.02):
+    """an uneven sound to d dB: measured where its energy is (every piece of sec counts as much as it is strong), not over the pauses"""
+    from scipy.ndimage import uniform_filter1d
+    e = np.maximum(uniform_filter1d(np.asarray(x, float) ** 2, int(sec * SR), mode="constant"), 0); return x * (db(d) / np.sqrt(np.sum(e * e) / np.sum(e))) if e.max() > 0 else x
 def conv(x, h): return sg.oaconvolve(x, h)[:len(x)]
 
 
@@ -80,10 +84,13 @@ def resample(x, k):
 MAT = dict(PLA=(1680.0, 0.030), **{"PPA-CF": (2500.0, 0.024)}, PETG=(1450.0, 0.040), TPU=(260.0, 0.30), steel=(5000.0, 0.006), bought=(2900.0, 0.045), board=(3300.0, 0.030))        # speed of sound along a strip (m/s), damping
 
 
-def plate(a, b, h, mat="PLA", n=16, r=None, lose=0.012, low=70.0, high=14000.0):
-    """own frequencies of a part, from its length, width, thickness (metres) and material, held at its edges: [(Hz, ring time to -60 dB, strength)]
-    lose: extra damping because it touches other parts"""
-    c, eta = MAT[mat]; h = min(h, 0.45 * b); L = sorted(0.453 * c * h * ((i / a) ** 2 + (j / b) ** 2) for i in range(1, 9) for j in range(1, 7)); f = np.array([q for q in L if low < q < high][:n] or [min(max(L[0], low), high)]); r = r or rng(a, b, h, mat); f *= 1 + 0.05 * r.standard_normal(len(f)); return f, 2.2 / ((eta + lose) * f) * (0.8 + 0.4 * r.random(len(f))), (0.5 + 0.8 * r.random(len(f))) * r.choice([-1, 1], len(f)) * (f[0] / f) ** 0.35
+def plate(a, b, h, mat="PLA", n=16, r=None, lose=0.02, low=70.0, high=11000.0):
+    """own frequencies of a part, from its length, width, thickness (metres) and material, held at its edges: Hz, ring time to -60 dB, strength.
+    A large plate has far too many to add up: the lowest are all there, of the rest some, spread evenly for the ear. lose: extra damping because it touches other parts"""
+    c, eta = MAT[mat]; h = min(h, 0.45 * b); r = r or rng(a, b, h, mat); m = np.arange(1, 60)[:, None]; F = np.sort((0.453 * c * h * ((m / a) ** 2 + (m.T / b) ** 2)).ravel()); f = F[(F > low) & (F < high)]
+    if not len(f): f = np.array([np.clip(F[0], low, high)])
+    if len(f) > n: k = n // 2; rest = np.exp(np.linspace(np.log(f[k]), np.log(f[-1]), n - k + 1))[1:]; f = np.r_[f[:k], rest]
+    f = f * (1 + 0.05 * r.standard_normal(len(f))); return f, 2.2 / ((eta + lose) * f ** 0.92 * 1.7) * (0.8 + 0.4 * r.random(len(f))), (0.5 + 0.8 * r.random(len(f))) * r.choice([-1, 1], len(f)) * np.minimum(1, (f / 260.0) ** 0.5)
 
 
 def body(f, t60, g, sec=None, r=None):
@@ -92,6 +99,11 @@ def body(f, t60, g, sec=None, r=None):
     for a, b, c in zip(f, t60, g):
         m = min(n, int(1.2 * b * SR) + 8); y[:m] += c * np.sin(2 * np.pi * a * t[:m]) * np.exp(-6.91 * t[:m] / b)
     return y * np.minimum(1, np.linspace(6.0, 0, n) ** 1.0)
+
+
+def unit(b):
+    """makes bodies comparable: the same short knock gives the same energy on each"""
+    x = sg.fftconvolve(b, hit(0.0004)); return b / np.sqrt(np.sum(x * x))
 
 
 def hit(tc, n=None):
@@ -108,20 +120,20 @@ def knock(tc, b, r, rough=0.15):
 def motor(w, r, seg=12, worm=1, ref=100.0, brush=1.0, tone=1.0, hiss=1.0):
     """what the turning part of a small brushed motor does to its case. w: turns a second at every moment; seg: contacts on the commutator (pushes for each turn); worm:
     threads of the worm. No filter yet: the case comes from body()."""
-    n = len(w); w = np.maximum(w, 0) * (1 + 0.006 * slow(n, 0.021, r) + 0.004 * slow(n, 0.13, r)); ph = np.cumsum(w) / SR; u = np.maximum(w / ref, 0); y = np.zeros(n)
+    n = len(w); w = np.maximum(w, 0) * (1 + 0.009 * slow(n, 0.018, r) + 0.010 * slow(n, 0.09, r) + 0.010 * slow(n, 0.5, r)); ph = np.cumsum(w) / SR; u = np.maximum(w / ref, 0); y = np.zeros(n)
     k = np.floor(ph * seg).astype(np.int64); i = np.nonzero(np.diff(k))[0]; pat = 1 + 0.42 * r.standard_normal(seg); a = pat[k[i] % seg] * (1 + 0.20 * r.standard_normal(len(i))) * u[i] ** 0.9; y[i] += brush * a * np.sqrt(ref / 100.0)
     s = sum(q * np.sin(2 * np.pi * (m * worm * ph) + p) * (1 + 0.25 * slow(n, 0.05, r)) for m, q, p in ((1, 0.55, 0.3), (2, 1.0, 1.7), (3, 0.6, 0.2), (4, 0.42, 4.0), (6, 0.24, 2.2), (9, 0.12, 5.0)))
     c = 1 + 0.45 * np.sin(2 * np.pi * ph * 2 + 1.0) + 0.3 * np.sin(2 * np.pi * ph + 0.4); return y + 0.016 * tone * s * u ** 1.1 + 0.05 * hiss * r.standard_normal(n) * c * u ** 1.6
 
 
-def wiper_case(r):
+def wiper_case():
     """gearbox and can of a car wiper motor on a printed stand: zinc, thin steel and plastic, all heavily damped"""
-    f = np.array([92, 148, 205, 268, 342, 431, 560, 705, 880, 1120, 1480, 1890, 2350, 2900, 3700, 4800, 6200.0]); f = f * (1 + 0.02 * r.standard_normal(len(f))); q = np.array([7, 8, 9, 9, 10, 11, 12, 12, 12, 13, 13, 12, 11, 10, 9, 8, 7.0]); g = np.array([0.6, 0.9, 1.0, 1.0, 0.95, 0.9, 0.8, 0.62, 0.5, 0.42, 0.30, 0.22, 0.145, 0.095, 0.06, 0.036, 0.02]); return body(f, 2.2 * q / f, g * r.choice([-1, 1], len(f)) * f / 500.0 ** 1.0, 0.16)
+    r = rng("wiper case"); f = np.array([92, 148, 205, 268, 342, 431, 560, 705, 880, 1120, 1480, 1890, 2350, 2900, 3700, 4800, 6200.0]); f = f * (1 + 0.02 * r.standard_normal(len(f))); q = np.array([7, 8, 9, 9, 10, 11, 12, 12, 12, 13, 13, 12, 11, 10, 9, 8, 7.0]); g = np.array([0.6, 0.9, 1.0, 1.0, 0.95, 0.9, 0.8, 0.62, 0.5, 0.42, 0.30, 0.22, 0.145, 0.095, 0.06, 0.036, 0.02]); return unit(body(f, 2.2 * q / f, g * r.choice([-1, 1], len(f)) * (f / 500.0) ** 0.5, 0.16))
 
 
-def n20_case(r):
+def n20_case():
     """a finger sized gear motor inside a printed arm: hardly any low notes, the plastic round it takes the top away"""
-    f = np.array([310, 470, 690, 930, 1240, 1610, 2080, 2650, 3400, 4500, 6000.0]); f = f * (1 + 0.03 * r.standard_normal(len(f))); q = np.array([5, 6, 7, 8, 9, 9, 9, 8, 7, 6, 5.0]); g = np.array([0.45, 0.8, 1.0, 1.0, 0.85, 0.62, 0.42, 0.25, 0.14, 0.07, 0.03]); return body(f, 2.2 * q / f, g * r.choice([-1, 1], len(f)) * f / 900.0, 0.08)
+    r = rng("gear motor case"); f = np.array([310, 470, 690, 930, 1240, 1610, 2080, 2650, 3400, 4500, 6000.0]); f = f * (1 + 0.03 * r.standard_normal(len(f))); q = np.array([5, 6, 7, 8, 9, 9, 9, 8, 7, 6, 5.0]); g = np.array([0.45, 0.8, 1.0, 1.0, 0.85, 0.62, 0.42, 0.25, 0.14, 0.07, 0.03]); return unit(body(f, 2.2 * q / f, g * r.choice([-1, 1], len(f)) * (f / 900.0) ** 0.5, 0.08))
 
 
 def teeth(angle, z, load, r, wob=0.35, ref=100.0):
@@ -134,6 +146,11 @@ def teeth(angle, z, load, r, wob=0.35, ref=100.0):
 def mesh(p, b, r, tc=0.0007, rub=0.25):
     """teeth pushes on a gear body, with the short slide of flank on flank between them"""
     h = hit(tc); y = conv(conv(p, h), b); e = conv(np.abs(p), hit(0.006) * 3); return y + rub * conv(e * r.standard_normal(len(p)), b) * 0.5
+
+
+def creak(sec, r, f0, f1, b):
+    """plastic under load that gives a little: small slips, one after the other, a bit uneven"""
+    n = int(sec * SR); f = np.linspace(f0, f1, n) * (1 + 0.22 * slow(n, 0.012, r)); i = np.nonzero(np.diff(np.floor(np.cumsum(np.maximum(f, 5)) / SR)))[0]; p = np.zeros(n); p[i] = r.uniform(0.35, 1, len(i)); return conv(conv(p, hit(0.0005)), b) * np.sin(np.linspace(0, np.pi, n)) ** 0.7
 
 
 # ------------------------------------------------------------------------------------------------ springs
@@ -192,11 +209,11 @@ def string(f1, kicks, r, n=26, t60=0.7, dull=5.0):
 
 def click(size, mat, base, r, hard=1.0, loose=0.02, snap=True):
     """a part goes home: the last slide (loose seconds), the edge that gives way, then the seat. size: length, width, thickness (m); base: the body it goes into"""
-    a, b, h = size; heavy = (a * b * h * 1e6) ** 0.33; tc = np.clip(0.00022 * (1 + 0.35 * heavy) / hard, 0.00016, 0.0022); own = body(*plate(a, b, h, mat, 12, rng(size, mat)), 0.30) if mat != "TPU" else body([120, 210, 340.0], [0.03, 0.025, 0.02], [1, 0.7, 0.4], 0.05); n = int(0.5 * SR); y = np.zeros(n); lag = r.uniform(0.007, 0.013) * (0.8 + 0.12 * heavy); t0 = 0.045
+    a, b, h = size; heavy = (a * b * h * 1e6) ** 0.33; tc = np.clip(0.00022 * (1 + 0.35 * heavy) / hard, 0.00016, 0.0022); own = unit(body(*plate(a, b, h, mat, 14, rng(tuple(size), mat)), 0.30) if mat != "TPU" else body([120, 210, 340.0], [0.03, 0.025, 0.02], [1, 0.7, 0.4], 0.05)); base = unit(base); bright = min(1.0, 2600.0 / (0.453 * MAT[mat][0] * min(h, 0.45 * b) * (a ** -2 + b ** -2))); n = int(0.5 * SR); y = np.zeros(n); lag = r.uniform(0.007, 0.013) * (0.8 + 0.12 * heavy); t0 = 0.045
     if loose > 0: m = int((t0 - 0.002) * SR); s = tvnoise(m, r, lambda f, t: hump(f, 1500.0 / (1 + 0.2 * heavy), 8.0, 8.0)); y[:m] += 0.010 * s * np.linspace(0, 1, m) ** 2 * loose / 0.02
-    if snap: add(y, t0 - lag, 0.34 * knock(tc * 0.6, own, r) + 0.10 * knock(tc * 0.6, base, r)[:n])
-    add(y, t0, 0.55 * knock(tc, own, r)); add(y, t0, 1.0 * knock(tc * 1.3, base, r)); add(y, t0, 0.055 * hard * hp(r.standard_normal(int(0.003 * SR)), 900) * np.exp(-np.arange(int(0.003 * SR)) / (0.0006 * SR)))
-    if r.random() < 0.5: add(y, t0 + r.uniform(0.018, 0.034), 0.16 * knock(tc * 1.2, own, r) + 0.12 * knock(tc * 1.4, base, r))
+    if snap: add(y, t0 - lag, 0.34 * bright * knock(tc * 0.6, own, r)); add(y, t0 - lag, 0.10 * knock(tc * 0.6, base, r))
+    add(y, t0, 0.55 * bright * knock(tc, own, r)); add(y, t0, 1.0 * knock(tc * 1.3, base, r)); add(y, t0, 0.055 * hard * hp(r.standard_normal(int(0.003 * SR)), 900) * np.exp(-np.arange(int(0.003 * SR)) / (0.0006 * SR)))
+    if r.random() < 0.5: w = t0 + r.uniform(0.018, 0.034); add(y, w, 0.16 * bright * knock(tc * 1.2, own, r)); add(y, w, 0.12 * knock(tc * 1.4, base, r))
     return y, t0                                                                    # t0: where the seat is inside the sound
 
 
@@ -204,7 +221,7 @@ def screw(sec, turns, base, r, pitch=1.0):
     """an M3 screw that is turned in by hand quickly and gets tight: steel in brass, a little uneven, slower towards the end; the seat is at sec"""
     n = int((sec + 0.35) * SR); t = np.arange(n) / SR; u = np.clip(t / sec, 0, 1); w = 3 * turns / sec * (1 - u) ** 2 * (u < 1); ph = np.cumsum(w) / SR; st = body(np.array([2600, 3900, 5400, 7300.0]) * pitch, [0.012, 0.010, 0.008, 0.006], [0.5, 0.8, 0.6, 0.3], 0.02)
     p = np.zeros(n); k = np.floor(ph * 9).astype(int); i = np.nonzero(np.diff(k))[0]; p[i] = r.uniform(0.3, 1.0, len(i)); s = conv(p * np.minimum(1, w[:n] / 8), st) + 0.10 * conv(r.standard_normal(n) * (w / 16) ** 0.8 * (1 + 0.6 * np.sin(2 * np.pi * ph)), st)
-    y = 0.30 * s; add(y, sec, 0.5 * knock(0.0004, base, r)); add(y, sec, 0.30 * knock(0.0002, body(np.array([4300, 6100, 8800.0]) * pitch, [0.02, 0.015, 0.01], [1, 0.7, 0.3], 0.03), r)); m = int(0.03 * SR); q = np.arange(m) / SR; add(y, sec - 0.03, 0.05 * lp(np.sign(np.sin(2 * np.pi * np.cumsum(np.linspace(520, 760, m)) / SR)) * (0.6 + 0.4 * r.standard_normal(m)), 2600) * np.sin(np.pi * q / 0.03)); return y, sec
+    y = loud(s, -33); end = np.zeros(n); add(end, sec, 0.8 * knock(0.0004, unit(base), r)); add(end, sec, 0.35 * knock(0.0002, unit(body(np.array([4300, 6100, 8800.0]) * pitch, [0.02, 0.015, 0.01], [1, 0.7, 0.3], 0.03)), r)); m = int(0.03 * SR); q = np.arange(m) / SR; add(end, sec - 0.03, 0.03 * lp(np.sign(np.sin(2 * np.pi * np.cumsum(np.linspace(520, 760, m)) / SR)) * (0.6 + 0.4 * r.standard_normal(m)), 2600) * np.sin(np.pi * q / 0.03)); return y + peak(end, 0), sec
 
 
 # ------------------------------------------------------------------------------------------------ places

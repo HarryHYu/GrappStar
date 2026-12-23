@@ -82,27 +82,32 @@ class Landing:
 
 
 # ------------------------------------------------------------------------------------------------ the building films
+def shapes(name=""):
+    """the folder with the shapes of a film: i_build_launcher shows the last ones, as in farm.sh"""
+    f = os.path.join(SRC, "data", "final"); return f if name.startswith("i_") and os.path.exists(os.path.join(f, "base.json")) else os.path.join(SRC, "data")
+
+
 def arrivals(name):
     """every group of parts: the moment it is home (nearer than about two dots of the picture), its parts, how far the last bit was, turns of a screw"""
-    pl = BP.dart_plan() if name.startswith("h") else BP.launcher_plan(); lim = 0.35 if name.startswith("h") else 1.0; out = []
+    BP.DATA = shapes(name); pl = BP.dart_plan() if name.startswith("h") else BP.launcher_plan(); lim = 0.35 if name.startswith("h") else 1.0; out = []
     for e in pl.ev:
         t = np.linspace(e.t0, e.t0 + e.dur, 400); d = np.array([np.linalg.norm(e.at(q)) for q in t]); far = np.nonzero(d > lim)[0]; out.append(dict(t=float(t[min(far[-1] + 1, 399)]) if len(far) else e.t0, t0=e.t0, end=e.t0 + e.dur, ids=e.ids, turns=e.turns, way=float(d[0]), last=float(np.linalg.norm(e.pts[-2] - e.pts[-1]))))
     return pl, sorted(out, key=lambda q: q["t"])
 
 
-def sizes():
+def sizes(name=""):
     """length, width, thickness (mm, large to small) and material of every part of both machines"""
     out = {}; P = json.load(open(os.path.join(REPO, "kedge/out37/parts.json")))
     for p in P["parts"]: out["d:" + p["name"]] = (sorted((float(v) for v in p["dims"]), reverse=True) if p.get("dims") else [10.0, 6.0, 4.0], p.get("material") or "bought")
-    B = json.load(open(os.path.join(SRC, "data", "base.json"))); z = np.load(os.path.join(SRC, "data", "base_mesh.npz"))
+    B = json.load(open(os.path.join(shapes(name), "base.json"))); z = np.load(os.path.join(shapes(name), "base_mesh.npz"))
     for k, p in B["parts"].items():
         if k + "|v" in z.files: v = z[k + "|v"]; out[k] = (sorted((float(q) for q in v.max(0) - v.min(0)), reverse=True), p.get("material") or "bought")
     return out
 
 
-def places():
+def places(name=""):
     """middle of every part in the machine's own frame (mm)"""
-    out = {k: v for k, v in json.load(open(os.path.join(SRC, "data", "build.json")))["mid"].items()}; B = json.load(open(os.path.join(SRC, "data", "base.json"))); z = np.load(os.path.join(SRC, "data", "base_mesh.npz"))
+    out = {k: v for k, v in json.load(open(os.path.join(shapes(name), "build.json")))["mid"].items()}; B = json.load(open(os.path.join(shapes(name), "base.json"))); z = np.load(os.path.join(shapes(name), "base_mesh.npz"))
     for k, p in B["parts"].items():
         if k + "|v" in z.files: v = z[k + "|v"]; m = np.array(p["m"], float).reshape(3, 4); out[k] = list(m[:, :3] @ ((v.min(0) + v.max(0)) / 2) + m[:, 3])
     return out

@@ -1,0 +1,62 @@
+{
+ "one closed piece": true,
+ "size mm": [
+  13.6,
+  13.3,
+  9.2
+ ],
+ "mass g (PLA 1.24)": 0.55,
+ "seated: overlap mm3 / least air mm, cover": [
+  0.0,
+  0.35
+ ],
+ "seated: overlap mm3 / least air mm, frame": [
+  0.0,
+  1.2
+ ],
+ "seated: overlap mm3 / least air mm, belly": [
+  0.0,
+  1.47
+ ],
+ "seated: overlap mm3 / least air mm, rope": [
+  0.0,
+  3.0
+ ],
+ "seated: overlap mm3 / least air mm, on_socket": [
+  0.0,
+  0.36
+ ],
+ "seated: overlap mm3 / least air mm, charge_socket": [
+  0.0,
+  0.2
+ ],
+ "seated: overlap mm3 / least air mm, on_plug": [
+  0.002,
+  0.0
+ ],
+ "seated: air to the live charge pins mm": 0.4,
+ "launcher, key + plug: worst overlap mm3 / least air mm, by state": {
+  "launch_sweep": [
+   0.0,
+   0.2
+  ],
+  "launch_flight": [
+   0.0,
+   2.19
+  ],
+  "launch_stop": [
+   0.0,
+   0.69
+  ],
+  "approach": [
+   0.0,
+   0.33
+  ]
+ },
+ "pulled straight out: worst overlap mm3": 0.0,
+ "wrong socket, upright, tail cover on: plug kept back at least mm (4.95 = cannot enter at all)": 7.0,
+ "wrong socket, turned over, tail cover on: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
+ "wrong socket, upright, tail cover off: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
+ "wrong socket, turned over, tail cover off: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
+ "charge lead in: overlap with the key mm3 (must be large)": 142.0
+}

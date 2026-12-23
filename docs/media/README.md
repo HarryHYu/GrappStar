@@ -30,14 +30,17 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | a_draw.mp4 | The motor draws the three springs | much faster: 5 seconds in the film, about 60 seconds in the newest calculation |
 | b_shot.mp4 | The catch lets go, the dart leaves at about 7.2 m/s (three springs) | about 35 times slower |
 | c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, about 1.25 m high at the highest point | about 6 times slower |
+| c_flight2.mp4 | Second version of c_flight: the dart leaves the launcher on the stand-in rover, which gets smaller behind it; then the camera swings to its side. The deck of the rover is 13.5 cm above the ground, with that the flight is calculated again: 0.9 seconds, 4.8 m far, 1.34 m high at the highest point | about 6 times slower |
 | d_righting.mp4 | The dart lands on its back and the leg turns it over | landing slowed down, turning shown a little faster |
 | e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
 | f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart. The far part of the line is drawn thicker | first slow motion, then faster |
 | g_home.mp4 | The drills turn back, the dart lets go and is wound home | faster |
+| b_shot2.mp4 | Second version of b_shot: the catch lets go and the dart leaves the launcher on the stand-in rover | about 35 times slower |
 | f_pull2.mp4 | Second version of f_pull, with the launcher on a stand-in rover. The line goes tight, then the launcher winds it in and the rover rolls 42 cm towards the dart, with the calculated speed of about 11 cm a second. The ground is flat here | first slow motion, then as fast as calculated |
 | g_home2.mp4 | Second version of g_home, seen from beside the rover: the drills turn back, the dart lets go and the winch pulls it home | faster |
 | h_build_dart.mp4 | The dart goes together: 10 seconds. It ends in the first picture of turn_dart | |
 | i_build_launcher.mp4 | The launcher goes together: 12 seconds | |
+| h_build_dart2.mp4, i_build_launcher2.mp4 | Second versions of both building films, in the order of the newer building page. Dart: battery board, sockets and capacitor go in before the batteries. Launcher: the right side plate stands on the big deck tile and gets its rails and gears there, then the launcher is lifted off, gets the soft bumpers, the sled and the winch, and is set down on both tiles. The springs still come last here | |
 | j_gears.mp4 | The catch from close up. The near side plate, the motor and the winch are taken away and the near wall of the rail is cut open. The big gear pulls the toothed bar under the sled. One part of its front ring has no teeth: when that part comes round to the bar, nothing holds the sled any more and the springs pull it forward into the two soft bumpers | drawing about 2 times slower, without the pauses of the motor; the shot about 30 times slower |
 | k_glass.mp4 | The dart turns and its shell becomes clear like glass. Inside are the two batteries, the circuit boards with their wires and the four motors. Then the leg swings over, the arms go down and the drills make one turn. At the end the shell comes back. The first and the last picture fit together, so it can run in a circle | leg and arms faster than in reality, drills about as fast as when they drill |
 | cut60.mp4 | About one minute out of all films, with short lines of text and a card at the end that says what is calculated and not tested | as in each film |
@@ -45,6 +48,8 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
 | loop_shot.mp4, loop_shot_small.mp4 | The shot and the flight as a loop; the end fades into the start. Only there if it was made | as in b_shot and c_flight |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
+
+The lists in `src/cut15.py`, `src/cut60.py` and `src/loop.py` are already those of the coming second cut, made of the films with a 2. The finished cut15, cut60 and loop_shot of 23 December, evening, are still the first cut, made of the films without a 2.
 
 In the second versions (names with a 2) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 

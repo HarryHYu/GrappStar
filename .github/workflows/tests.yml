@@ -1,0 +1,165 @@
+# Runs the project's tests on GitHub's computers after every push and for every pull request. Green means: the programs do what
+# their tests ask. It does not mean that the machine works.
+#
+# Left out on purpose, run them by hand (scripts/check_all.sh, kedge/run_all37.sh, base/run_all.sh):
+#   - every test of the drawings (base/cad, base/tools/tests, base/physics, kedge): they need the long build of the parts, about an hour each
+#   - kedge/test_wireguide37.py: needs the finished parts of the dart
+#
+# The whole project is more than 5 GB, so every job fetches only the folders it reads (sparse-checkout). The big files in Git LFS
+# (originals/ and old drawings) are not fetched: no test here reads them.
+name: Tests
+
+on:
+  push:
+    branches: [dart-v1, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# a newer push stops the run of the older one
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OMP_NUM_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  ROVER_PACKAGES: numpy==1.26.4 opencv-python-headless==4.11.0.86 pyserial==3.5 pytest==9.0.2     # the rover's computer has Python 3.10 and numpy 1
+  DESK_PACKAGES: numpy==2.5.5 scipy==1.18.1 shapely==2.2.0 trimesh==5.2.0 manifold3d==3.5.4 matplotlib==3.11.2 pytest==9.1.1
+  PLAYWRIGHT: playwright@1.63.0
+
+jobs:
+  launcher:
+    name: Launcher, program of its board
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            base/out/d51/physics
+            base/spec
+            firmware
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+      - run: sh firmware/base/test/run_tests.sh
+
+  dart:
+    name: Dart, program of its board
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            firmware
+            jetson
+            kedge/fw
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: pip install -q $ROVER_PACKAGES
+      - name: A browser without a window, for the dart's own web page
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/browser" "$PLAYWRIGHT"
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
+      - run: sh firmware/dart/test/run_tests.sh
+
+  papers:
+    name: Test kit, building guide, practice page
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            base/cad
+            base/out/d51/physics
+            base/spec
+            base/stages
+            docs/build
+            docs/learn
+            docs/report
+            docs/rover
+            firmware
+            kedge/pack_v37
+            kedge/phys37
+            testkit
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: pip install -q $DESK_PACKAGES
+      - run: sudo apt-get install -y -q poppler-utils      # pdffonts and pdftotext, to look into the finished papers
+      - run: python3 -m pytest -q testkit/tests
+      - run: python3 -m pytest -q docs/build
+      - run: node testkit/tests/enter_sums_test.js
+      - run: node docs/learn/practice/test.js
+
+  browser:
+    name: Test kit and practice page in a real browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            base/out/d51/physics
+            docs/learn
+            testkit
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: pip install -q $DESK_PACKAGES
+      - name: A browser without a window
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/browser" "$PLAYWRIGHT"
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
+      - run: node testkit/tests/enter_app_test.js
+      - run: node testkit/tests/enter_page_test.js
+      - run: node docs/learn/practice/browser_test.js
+
+  website:
+    name: Website, and the links in all papers
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            /scripts/
+            /site/
+            /base/cad/
+            /base/out/d51/physics/
+            /base/physics/
+            /base/spec/
+            /base/tools/
+            *.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: pip install -q $DESK_PACKAGES
+      - run: python3 site/src/check.py
+      - run: python3 site/src/check_physics.py
+      - run: python3 scripts/check_links.py

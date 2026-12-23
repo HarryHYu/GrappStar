@@ -56,6 +56,16 @@ E += [p("KEDGE dart v37: build day run sheet", H1),
       p("<b>LEFT and RIGHT in this sheet: put the dart on its belly with the NOSE POINTING AT YOU. Its left is on your left, its right on your right.</b> (Seen from behind it is the other way round.)"),
       p("Rules for the whole day: the power loop plug stays OUT while you solder, move a wire or plug in USB. Never let the two cells touch metal "
         "together. One step at a time; each step says what you should see before you move on. Detailed wiring help: firmware/dart/WIRING.md and BENCH_TEST.md.")]
+E += [p("<b>The same part has two names.</b> This sheet uses the short ones, the picture sheet says what it looks like:"),
+      tbl([["Here", "On the picture sheet", "Here", "On the picture sheet"],
+           ["frame", "the big body, black in the real build", "deploy coupler", "thick round shaft (2)"],
+           ["pod", "arm with its drill and motor", "leg coupler", "small six-sided piece (4)"],
+           ["auger", "the drill (the screw itself)", "hatch, lid", "small lid on top"],
+           ["deck", "tray for the boards", "tail cover, tail plate", "thick end plate with two screws"],
+           ["line, tether", "the rope", "lock wire", "bit of paperclip"],
+           ["stub", "the end of a motor's shaft", "D flat", "the flat side of a round shaft"],
+           ["bulkhead", "a wall inside the body", "aft / fore", "towards the tail / towards the nose"],
+           ["deploy motor", "the motor that swings the arms down", "bowline", "a loop knot that does not slip; any loop knot you trust, pulled hard once"]], [26, 61, 34, 61], 7.6)]
 E += [p("0. Fit test (you may skip it)", H2),
       p("<b>Skipped it and printed the big test plate straight away? Fine:</b> that plate shows the same things, only later. Do the sheet \"The big dart plate is done. Now what?\" and go on with section 1. "
         "Otherwise: your printer decides the fits, so test them before the long prints. Print 1_dart_fit_test_PLA and 1_dart_fit_test_soft_pieces_TPU (rings and plugs). Each test has three "

@@ -1,6 +1,6 @@
 # Base station wiring
 
-For firmware `base-3.0.6`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
+For firmware `base-3.0.7`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
 BTS7960, the board with a big black finned heat sink and four big screw terminals. The pin numbers are the ones in
 `grappstar_base/pins.h`. This wiring has not been tested on a real base yet: check every step with the multimeter.
 
@@ -95,7 +95,7 @@ under each head.
 | Contact | Pin | Letter in `sw` | Closed means |
 |---|---|---|---|
 | `SW_HOME`, right lever on the rail | 21 | `H` | the carriage is at the front. Opens after the first 4 mm of a draw, closes again at the shot |
-| `SW_SEATED`, left lever on the rail | 41 | `S` | the dart's left motor pod presses it. It is read as the draw begins; while the launcher is drawn it is open |
+| `SW_SEATED`, left lever on the rail | 41 | `S` | the motor pod on the launcher's left side presses it (in the dart's papers this is the RIGHT pod). It is read as the draw begins; while the launcher is drawn it is open |
 | `SW_INDEX`, lever on the gear stand | 40 | `I` | it sits on one of the six bumps of the main gear (24 of every 60 degrees) |
 
 A broken wire looks like an open contact, and an open `SW_HOME` counts as a drawn launcher: the safe side.

@@ -32,7 +32,7 @@ ax.add_patch(Rectangle((-0.8, -0.3), 0.8, 0.6, fc="0.75", ec="k", lw=1.4)); ax.a
 T(1.0, -0.8, "launcher", ha="left")
 ax.add_patch(Circle((-0.75, 1.0), 0.3, fc="k")); T(0.35, 2.75, "by hand: one person at the\ncrank, on the left, low", ha="left"); ax.plot([-0.5, 0.3], [1.15, 2.5], color="k", lw=.8)
 ax.add_patch(Circle((-4.3, 0.9), 0.3, fc="k")); T(-4.3, 1.6, "adult", weight="bold"); ax.plot([-4.1, -0.8], [0.75, 0.05], color="k", lw=1.2, ls=(0, (2, 2)))
-T(-5.35, -0.55, "string to the\nfuse plug,\n3 m or more", fs=F)
+T(-5.35, -0.55, "string to the\nyellow plug,\n3 m or more", fs=F)
 for y in (-2.6, -3.4, -4.2): ax.add_patch(Circle((-4.3, y), 0.3, fill=False, lw=1.6, ec="k"))
 T(-6.35, -3.4, "everybody else,\nand the one at\nthe computer")
 T(-5.0, 4.0, "stand behind\nthis line", fs=F); ax.annotate("", (-3.05, 3.9), (-3.65, 3.9), arrowprops=dict(arrowstyle="-|>", lw=1, color="k"))

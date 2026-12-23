@@ -79,7 +79,7 @@ Command summary:
 - Jetson Orin Nano Super with JetPack 6.2 on its SD card (already done in August: hostname `GrappStar`).
 - Internet for the Jetson during install (home WiFi or Ethernet).
 - A way to type on it: monitor and keyboard, or SSH from the Mac: `ssh <your user>@GrappStar.local`
-  (or the IP address, which was 192.168.0.249 on home WiFi in August).
+  (or its IP address: `hostname -I` on the Jetson shows it).
 - For later steps: the base station (ESP32-S3 DevKitC-1) and a USB cable, the Razer Kiyo X, the RC832 receiver and
   the DIGITNOW USB capture dongle, the KEDGE dart, a phone or laptop for the operator page.
 - A printed checkerboard for step 7.

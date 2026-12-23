@@ -1,0 +1,46 @@
+# Pictures and films
+
+Everything in this folder is a **computer picture of the design, not a photo**. The shapes are the real CAD files of the dart and the launcher that are in this repository (the same files the parts are printed from). Nothing of this version has been fired or tested in soil yet. The movements come from calculations, not from measurements.
+
+What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it".
+
+## Pictures
+
+| File | What it shows |
+|---|---|
+| hero.jpg | The dart holding in the soil, both drills in, the line tight. The launcher stands a few metres away, out of focus. The far part of the line is drawn thicker so that you can still see it. |
+| launcher.jpg | The launcher drawn and ready to fire, with the dart in its half pipe. |
+| launcher_motor.jpg | The launcher from the motor side, with its gears. |
+| winch.jpg | The winch with the line on its drum, close up. |
+| flight.jpg | The dart in the air, the line behind it. The camera flies along, so the field is blurred. |
+| drills.jpg | The dart in the soil from the side, with its leg swung over. |
+| dart_studio.jpg | The dart alone, folded the way it flies. |
+| dart_exploded.jpg | The dart taken apart. The wires are left out. |
+| dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. |
+| launcher_studio.jpg | The launcher alone. |
+| dart_cutout.png, launcher_cutout.png | The dart and the launcher with no background, to put on a page or a poster. |
+
+## Films (folder film, no sound, 24 pictures a second)
+
+| File | What it shows | Speed |
+|---|---|---|
+| a_draw.mp4 | The motor draws the three springs | about 8 times faster than calculated |
+| b_shot.mp4 | The catch lets go, the dart leaves at about 7.3 m/s (three springs) | about 35 times slower |
+| c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, 1.3 m high at the highest point | about 6 times slower |
+| d_righting.mp4 | The dart lands on its back and the leg turns it over | landing slowed down, turning shown a little faster |
+| e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
+| f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart | first slow motion, then faster |
+| g_home.mp4 | The drills turn back, the dart lets go and is wound home | faster |
+| turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
+
+d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg. Both landings were calculated with a slightly faster shot than our newest numbers.
+
+## Make them again
+
+`src/farm.sh` does everything on a Linux computer: it sets up its own Python folder outside this repository, renders and makes the files.
+
+    docs/media/src/farm.sh still hero        one picture
+    docs/media/src/farm.sh turn_dart all     one film
+    docs/media/src/farm.sh list              names and lengths of the films
+
+The program is Blender (as the Python module bpy 5.3.1, renderer Cycles). All surfaces, the soil and the sky are made by the scripts; no picture files from elsewhere are used. `src/data` holds the launcher's shapes and the movements; `export_base.py` and `export_mission.py` make those again after a change of the design.

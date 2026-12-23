@@ -40,6 +40,10 @@ def studio(floor_z=0.0, scale=1.0, dark=True, floor=True, centre=(0, 0, 0), key=
         s = 14.0 * k; me = mesh("floor", [(-s, -s, 0), (s, -s, 0), (s, s, 0), (-s, s, 0)], np.array([[0, 1, 2, 3]]), m, smooth=0); obj("floor", me, "ENV").location = (c.x, c.y, floor_z)
     A = lambda nm, l, sz, pw, cl, sp=180: area(nm, c + Vector(l) * k, c, (sz[0] * k, sz[1] * k), pw * k * k, cl, sp)
     A("key", (0.16, -0.34, 0.52), (0.42, 0.30), 6.0 * key, warm); A("rim_l", (0.42, 0.52, 0.22), (0.09, 0.75), 6.5 * rim, cool); A("rim_r", (-0.55, 0.38, 0.30), (0.10, 0.70), 6.0 * rim, cool); A("top", (0.0, 0.12, 0.75), (0.95, 0.10), 3.4 * rim, (1, 1, 1)); A("fill", (-0.7, -0.5, 0.18), (0.5, 0.4), 0.9 * key, cool)
+    if floor:                                                                                          # the edge lights shine on the thing, only a little of them on the table
+        for nm, keep in (("rim_l", 0.16), ("rim_r", 0.30)):
+            a = bpy.data.objects[nm]; ln = bpy.data.collections.new(nm + "_not"); ln.objects.link(bpy.data.objects["floor"]); a.light_linking.receiver_collection = ln; ln.collection_objects[0].light_linking.link_state = "EXCLUDE"
+            b = a.copy(); b.data = a.data.copy(); b.data.energy *= keep; b.name = nm + "_table"; bpy.context.scene.collection.objects.link(b); l2 = bpy.data.collections.new(nm + "_only"); l2.objects.link(bpy.data.objects["floor"]); b.light_linking.receiver_collection = l2
 
 
 # ---------------------------------------------------------------------------------------------- field

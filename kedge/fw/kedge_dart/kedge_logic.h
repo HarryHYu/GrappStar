@@ -1,4 +1,4 @@
-// KEDGE dart control logic v4.6 (dart v37): plain C++, no Arduino calls, so it is unit-tested on a PC (see
+// KEDGE dart control logic v4.7 (dart v37): plain C++, no Arduino calls, so it is unit-tested on a PC (see
 // ../test/test_logic.cpp). The sketch supplies the hardware through the Io struct and feeds IMU samples in.
 //
 // v4.6 (22 Dec 2026, dart v37): after a hard landing the pods may have slipped on the pod motor (the printed couplers' D holes
@@ -38,7 +38,7 @@
 
 namespace kedge {
 
-static const char* const FW_VERSION = "kedge-dart-v4.6";
+static const char* const FW_VERSION = "kedge-dart-v4.7";
 
 // KICK is the channel of the righting leg (the name stays for the API: /status motors.kick); FOOT is not wired
 enum { DEPLOY = 0, KICK = 1, DRILLS = 2, FOOT = 3, NMOT = 4 };
@@ -96,8 +96,8 @@ struct Tuning {
   float freeMa[NMOT] = {30, 30, 70, 45};               // free running current (bench, 8 V)
   float refV = 8.0f;                                    // the currents above are at this rail voltage; they scale with it
   uint32_t kickMaxMs = 15000, deployMaxMs = 150000;    // leg fold limit (KICK_TIMEOUT); deploy: milling, loam about 90 s
-  // after the pods: the drills run on until the tail is back down (v4.5, see the top). 107 mm of slide at most 20 mm/s
-  // is 5.4 s; at most drillAfterMaxMs, long enough for the rover's gentle line pull to arrive (its loose line first).
+  // after the pods: the drills run on until the tail is back down (v4.5, see the top). 107 mm of slide at about 12 mm/s
+  // (7.4 V, 60 rpm; 20 mm/s would need 12 V) is 9 s; at most drillAfterMaxMs, long enough for the rover's gentle line pull to arrive (its loose line first).
   // Tail down = tilt under tailDownDeg (or under the tilt at the start of the step, on a slope) for tailHoldMs
   uint32_t drillAfterMs = 5000, drillAfterMaxMs = 25000, tailHoldMs = 500; float tailDownDeg = 5;
   uint32_t drillSpinMs = 250;                           // the pods wait this long after their lead while the drills spin up
@@ -156,14 +156,18 @@ struct Tuning {
   //   rightTries moves in all, then fault NOT_UPRIGHT. No attitude (BNO085 silent) or /auto?force=1: no righting,
   //   anchored as it lies.
   float rightedMaxDeg = 15, rightAcceptDeg = 20, rightInvDeg = 110, legOverDeg = 60, rollLevelDeg = 10;
-  uint32_t legOverMs = 600, legStallMs = 1500, legOutMaxMs = 9000, rollStallMs = 1000, rollMaxMs = 10000;
+  // The leg slows down a lot while it lifts the dart (0.15 to 0.19 of its 0.21 N m): the study sim run with the motor's own
+  // speed and current at each battery voltage needs 7.8 s at 8.0 V, 10.8 s at 7.2 V and 15.8 s at 6.6 V, drawing 143 to
+  // 172 mA (at refV). So the time limit is 20 s and the stall line of this one move is 165 (real stall about 180).
+  float legOutStallMa = 165, legFullStallMa = 180;
+  uint32_t legOverMs = 600, legStallMs = 1500, legOutMaxMs = 20000, rollStallMs = 1000, rollMaxMs = 10000;
   uint32_t rightSettleMs = 600, rightSettleMaxMs = 4000; int rightTries = 6;
   // anchoring in soil (dart-physics 7 Nov): the augers sweep sideways through soil, so the deploy worm stalls in soil
   // long before its end stop. A deploy stall before podsDownFrac of podsTravelMs is soil: the deploy pauses millOffMs while
   // the drills keep cutting, then pushes again (milling). Travel is motor time at full speed (loadedMs() says how much of
   // it a part of the swing takes with the tips on the ground). No travel gained for millNoProgressMs ends the step: taken as the stop
   // when the estimate is past podsStuckDownFrac, else warning pods_time_limit (firm soil).
-  float podsDownFrac = 0.85f, podsStuckDownFrac = 0.6f; uint32_t millOffMs = 200, millNoProgressMs = 5000;
+  float podsDownFrac = 0.85f, podsStuckDownFrac = 0.6f, armsSureFrac = 0.78f; uint32_t millOffMs = 200, millNoProgressMs = 5000;
   uint32_t podsPlainMaxMs = 6000;                       // pods step limit while no milling has started (at least 4 x podsTravelMs); deployMaxMs once milling
   // v4.2 deploy guard (dart-physics v32): end the milling deploy when the drill pair, read alone, is over drillGuardFrac
   // of its real stall current (drillPairStallMa, BENCH_TEST step 4, at refV): the sleeves are then never driven deeper
@@ -499,15 +503,31 @@ struct Kedge {
   enum { W_FOOT_STALL = 1, W_DRILL_STALL = 2, W_PLANT_LIMIT = 4, W_PODS_LIMIT = 8, W_KICK_ALREADY = 16, W_DEPTH_LIMIT = 32, W_TAIL_UP = 64, W_NBITS = 7 };
   static const char* warnName(int b) { static const char* n[] = {"foot_stalled", "drills_stalled", "kick_plant_time_limit", "pods_time_limit", "kick_already_down", "depth_limited", "tail_up"}; return n[b]; }
   float guardMa() const { return tu.drillGuardFrac * tu.drillPairStallMa * vScale(); }   // sequences run at full duty
+  // share of the free speed left while the arms carry the tail: the load is fixed, the stall torque falls with the rail voltage
+  float loadSpeed() const { float v = 1 - (1 - tu.podsLoadSpeed) / vScale(); return v < 0.15f ? 0.15f : v; }
   // motor time (ms at full speed) after which the pods have surely covered `frac` of their swing: longer when they carry the tail
   float loadedMs(float frac, bool loaded) const {
-    float touch = tu.podsTouchFrac, f = !loaded || frac <= touch ? frac : touch + (frac - touch) / tu.podsLoadSpeed;
+    float touch = tu.podsTouchFrac, f = !loaded || frac <= touch ? frac : touch + (frac - touch) / loadSpeed();
     return f * tu.podsTravelMs;
+  }
+  // Are the arms (the pods) on their printed down stops? 1 = yes: this anchor ended on a stall and the count, up to the last
+  // reading that was no stall, had the end in reach (armsSureFrac). 0 = no: folded, on the way, or stopped before the end.
+  // -1 = not known: after any restart, after the arms were moved by hand, or when the count cannot tell. Only 1 lets the base pull
+  // hard: short of the stops the pull is held by the small gear of the arm motor alone.
+  int8_t armsOnStops = -1;
+  // power-on: the arms are taken for folded, but nobody measured it (a battery plug pulled while anchored looks the same).
+  // Until a fold or a counted swing proves it, a release does not take its first stall for the folded stop.
+  bool podsAssumed = false;
+  // limit of the pods step while no soil stall was seen: podsPlainMaxMs, or longer when a low battery makes the arms slow under the
+  // tail's weight (6.6 V: 7.6 s). 400 of each 550 ms are driving time
+  uint32_t plainMs() const {
+    float m = 1150 + 1.1f * loadedMs(1, true) / vScale() / 0.727f, a = tu.podsPlainMaxMs, b = 4.f * tu.podsTravelMs; if (m > 1.5f * a) m = 1.5f * a;
+    return (uint32_t)(m > a ? (m > b ? m : b) : a > b ? a : b);
   }
   // the anchor step is over: deployPos goes back from motor time to where the pods are (at least: the release tells a jam by it)
   void settlePods() {
     float touch = tu.podsTouchFrac * tu.podsTravelMs;
-    if (podsLoaded && deployPos > touch) deployPos = touch + (deployPos - touch) * tu.podsLoadSpeed;
+    if (podsLoaded && deployPos > touch) deployPos = touch + (deployPos - touch) * loadSpeed();
     if (deployPos > tu.podsTravelMs) deployPos = tu.podsTravelMs;
     podsLoaded = false;
   }
@@ -525,7 +545,7 @@ struct Kedge {
   float lim(float ma) const { float d = duty() / 255.f; return ma * vScale() * d * d; }   // slow decay: stall supply current ~ duty^2
   // stall threshold for motor m: never below 1.5 x its free current (free supply current goes ~ duty, so at low speed
   // the duty^2 stall line would cut into normal running)
-  float stallLim(int m) const { float d = duty() / 255.f, a = lim(m == DEPLOY && seq == D_DEPLOY ? tu.podsDownStallMa : tu.stallMa[m]), b = 1.5f * tu.freeMa[m] * vScale() * d; return a > b ? a : b; }
+  float stallLim(int m) const { float d = duty() / 255.f, a = lim(m == DEPLOY && seq == D_DEPLOY ? tu.podsDownStallMa : m == KICK && seq == RT_LEG_OUT ? tu.legOutStallMa : tu.stallMa[m]), b = 1.5f * tu.freeMa[m] * vScale() * d; return a > b ? a : b; }
 
   // Pair check: two motors share the INA219. Every 550 ms the self-locking worm ("main") stops for 150 ms and holds
   // its position while the other motor keeps turning and is read alone at 110 ms; the main motor's own current is
@@ -602,6 +622,7 @@ struct Kedge {
   bool soloStalled(int m, uint32_t now, uint32_t hold = 0) { return dir[m] && now - motT0[m] > tu.surgeIgnoreMs && held(fMa > stallLim(m), hold ? hold : tu.stallHoldMs, now); }
 
   void drive(int m, int d, uint32_t ms, uint32_t now) {
+    if (d && m == DEPLOY) armsOnStops = seqRunning() ? 0 : -1;
     if (d && dir[m] != d) motT0[m] = now;     // a repeat of the same command keeps its start time (stall timer)
     dir[m] = d; until[m] = d ? now + ms : 0;
     if (!d && m == pz) { paused = false; pz = -1; }
@@ -616,7 +637,7 @@ struct Kedge {
   // software reset, when they may be out (the next /auto folds the leg to its stop first; pods checks wait for a release)
   void boot(int resetFault, uint32_t now, bool kickStowed = true) {
     setVideo(true, nullptr);                          // camera and VTX on (if the switch is fitted)
-    stopAll(now); kickKnown = kickStowed; kickPos = 0; kickRaw = 0; deployKnown = kickStowed; deployPos = podsPlay = 0; podsExact = false;
+    stopAll(now); kickKnown = kickStowed; kickPos = 0; kickRaw = 0; deployKnown = podsAssumed = kickStowed; armsOnStops = -1; deployPos = podsPlay = 0; podsExact = false;
     if (resetFault) { fault = resetFault; char b[64]; snprintf(b, sizeof b, "boot after %s reset, motors off", faultName(resetFault)); ev(b); }
     else ev("boot, motors off");
   }
@@ -673,14 +694,19 @@ struct Kedge {
   // the anchor proper: pods down with the drills spinning (milling, deploy guard), drills finishing, anchored
   void startDeploy(uint32_t now, const char* why) {
     podsExact = false;
-    stopAll(now); drive(DEPLOY, +1, tu.deployMaxMs, now); podLead = true; seq = D_DEPLOY; seqT0 = now; pairReset(now); deployOutOk = deployPos;
+    stopAll(now); drive(DEPLOY, +1, tu.deployMaxMs, now); podLead = true; seq = D_DEPLOY; armsOnStops = 0; seqT0 = now; pairReset(now); deployOutOk = deployPos;
     deployTilt0 = tiltKnown(now) && !rollOut ? tiltDeg() : 0;   // pods out after a roll: the tilt may be the tail they hold up, not a slope
     tailOn = podsLoaded = false; ev(why);
   }
   // the pods are done (down: at their end stop as far as we can tell): the drills finish alone
-  void podsDone(bool down, uint32_t now) {
-    if (down) { deployPos = tu.podsTravelMs; podsLoaded = false; podsExact = true; }   // fully out: the release counts the way back from here
-    else { warn |= W_PODS_LIMIT; settlePods(); }
+  void podsDone(bool down, bool stalled, uint32_t now) {
+    // the count is read once per pair cycle (400 ms of motor time), so arms that swing fast get 1.5 cycles of allowance instead
+    float sure = loadedMs(tu.armsSureFrac, podsLoaded), fast = loadedMs(1, podsLoaded) - 600.f * vScale(); if (fast < sure) sure = fast;
+    armsOnStops = !down ? 0 : deployKnown && (stalled || deployOverPair) && deployOutOk >= sure ? 1 : -1;
+    if (armsOnStops != 1) warn |= W_PODS_LIMIT;       // never a clean ANCHORED with the arms perhaps short of their stops
+    if (deployOutOk >= 0.5f * tu.podsTravelMs) podsAssumed = false;   // the swing was there: the arms did start (nearly) folded
+    if (down && (stalled || !deployKnown)) { deployPos = tu.podsTravelMs; podsLoaded = false; podsExact = true; }   // fully out: the release counts the way back from here
+    else settlePods();
     drive(DEPLOY, 0, 0, now);
     if (drillsStalled) drive(DRILLS, 0, 0, now); else drive(DRILLS, +1, tu.drillAfterMaxMs, now);
     millDurMs = now - seqT0; millEndT = now; seq = D_AFTER; seqT0 = now; pairReset(now); guardOn = tailOn = false;
@@ -702,10 +728,11 @@ struct Kedge {
   void podsFolded(bool measured) {
     float play = deployBackOk - deployBackStart, T = tu.podsTravelMs;
     if (measured && deployKnown && play > podsPlay && play > tu.podsPlayMin * T) podsPlay = play < tu.podsPlayMax * T ? play : tu.podsPlayMax * T;
-    deployPos = 0 - podsPlay; deployKnown = true;
+    deployPos = 0 - podsPlay; deployKnown = true; podsAssumed = false; armsOnStops = 0;
   }
   void released(uint32_t now) {
-    (void)now; seq = RELEASED; podsFolded(podsExact && !(warn & W_PODS_LIMIT)); podsExact = false; landedFresh = false; ev("release: done, legs stowed");
+    (void)now; seq = RELEASED; podsFolded(podsExact && !(warn & W_PODS_LIMIT)); podsExact = false; landedFresh = false;
+    ev(warn & W_PODS_LIMIT ? "release: done, but look: are the pods up?" : "release: done, legs stowed");
   }
   void startLegFold(uint32_t now, const char* why) {
     stopAll(now); seq = RT_LEG_BACK; seqT0 = now; pairReset(now); kickBackStart = kickPos; kickBackDone = kickBackOk = 0;
@@ -743,6 +770,7 @@ struct Kedge {
     drive(DEPLOY, 0, 0, now); drive(DRILLS, 0, 0, now); millPause = false; warn |= W_DEPTH_LIMIT;
     if (seq == D_DEPLOY) {
       if (deployKnown && deployPos > deployOutOk) deployPos = deployOutOk;   // best estimate of where the pods stopped
+      armsOnStops = 0; if (deployOutOk >= 0.5f * tu.podsTravelMs) podsAssumed = false;
       settlePods(); millDurMs = now - seqT0; millEndT = now;
     }
     pairReset(now); char b[64]; snprintf(b, sizeof b, "auto: drills at %.0f %% of stall: depth limited, anchored", 100.f * tu.drillGuardFrac); anchored(now, b);
@@ -896,7 +924,12 @@ struct Kedge {
       if (dir[KICK] && !alone && !seqRunning() && !(pairKey >= 0 && pairKey / 8 == KICK) && kickKnown) { kickKnown = false; ev("leg travel unknown (driven with other motors) until a fold"); }
       if (dir[KICK] && !(paused && pz == KICK) && !stalled) {
         float step = (float)dt * duty() / 255.f * vScale();   // speed scales with the rail (kickSwingMs is at refV)
-        kickPos += dir[KICK] * step;
+        // lifting the dart, the leg turns slower the more it draws: without this the way back looks too short (KICK_JAM)
+        float slow = 1.f;
+        if (dir[KICK] > 0 && alone && seq == RT_LEG_OUT && now - motT0[KICK] > tu.surgeIgnoreMs) {
+          slow = (lim(tu.legFullStallMa) - fMa) / (lim(tu.legFullStallMa) - lim(tu.freeMa[KICK])); slow = slow < 0.05f ? 0.05f : slow > 1.f ? 1.f : slow;
+        }
+        kickPos += dir[KICK] * step * slow;
         if ((seq == R_KICK || seq == RT_LEG_BACK) && dir[KICK] < 0) { kickBackDone += step; if (alone) kickBackOk = kickBackDone; }
         if (kickPos < 0) kickPos = 0;
         if (kickPos > tu.kickSwingMs) kickPos = tu.kickSwingMs;
@@ -974,7 +1007,7 @@ struct Kedge {
       if (stopMask) {
         bool kickRawOut = dir[KICK] > 0;
         // pods held up by hand until they stop by themselves: folded, whatever was counted before (also the way out of a PODS_JAM)
-        if (nrun == 1 && dir[DEPLOY] < 0) { deployPos = 0 - podsPlay; deployKnown = true; }
+        if (nrun == 1 && dir[DEPLOY] < 0) { deployPos = 0 - podsPlay; deployKnown = true; podsAssumed = false; armsOnStops = 0; }
         char b[64]; int n = snprintf(b, sizeof b, "stalled:");
         for (int m = 0; m < NMOT; m++) if (stopMask & (1 << m)) { n += snprintf(b + n, sizeof b - n, " %s", motorName(m)); stallLock[m] = dir[m]; capHit[m] = false; drive(m, 0, 0, now); }
         snprintf(b + n, sizeof b - n, " at %.0f mA, stopped", ma); ev(b); manOn = false;
@@ -1061,7 +1094,7 @@ struct Kedge {
           millPause = false; int32_t left = (int32_t)tu.deployMaxMs - (int32_t)t;
           if (left > 0 && !stuck) { drive(DEPLOY, +1, (uint32_t)left, now); pairReset(now); break; }
           bool down = stuck && deployOutOk >= loadedMs(tu.podsStuckDownFrac, podsLoaded);
-          podsDone(down, now);
+          podsDone(down, false, now);
           ev(down ? "auto: pods down (no more progress), drills finishing" : stuck ? "auto: pods stuck for 5 s (firm soil), drills finishing" : "auto: deploy time limit, drills finishing");
           break;
         }
@@ -1080,10 +1113,10 @@ struct Kedge {
           if (!milled) { milled = true; ev("auto: pods in soil, milling (deploy pulses, drills cutting)"); }
           break;
         }
-        if (!milled && t >= (tu.podsPlainMaxMs > 4 * tu.podsTravelMs ? tu.podsPlainMaxMs : 4 * tu.podsTravelMs)) { drive(DEPLOY, 0, 0, now); st = false; }   // no soil seen: the old 6 s limit
+        if (!milled && t >= plainMs()) { drive(DEPLOY, 0, 0, now); st = false; }   // no soil seen: the old 6 s limit
         if (st || !dir[DEPLOY] || stuck) {
           bool down = st || (stuck && deployOutOk >= loadedMs(tu.podsStuckDownFrac, podsLoaded));
-          podsDone(down, now);
+          podsDone(down, st, now);
           ev(st ? "auto: pods down, drills finishing" : down ? "auto: pods down (no more progress), drills finishing" : stuck ? "auto: pods stuck for 5 s (firm soil), drills finishing" : "auto: deploy time limit (down or stalled), drills finishing");
         }
         break;
@@ -1110,12 +1143,14 @@ struct Kedge {
         if (!dir[DRILLS]) { drive(DRILLS, -1, tu.deployMaxMs, now); drive(DEPLOY, -1, tu.deployMaxMs, now); seq = R_PODS; seqT0 = now; pairReset(now); settlePods(); deployBackStart = deployPos; deployBackDone = deployBackOk = 0; progT = now; progPos = 0; milled = false; ev("release: pods up, drills still out"); }
         break;
       case R_PODS: {
+        bool sure = deployKnown && !podsAssumed;      // else (after any restart) the way back is not known: the whole swing at most
         if (deployBackOk - progPos >= 0.02f * tu.podsTravelMs) { progPos = deployBackOk; progT = now; }
         bool stuck = now - progT >= tu.millNoProgressMs;
         if (millPause) {                              // milling up: deploy paused while the drills unscrew a little
           if ((int32_t)(now - millUntil) < 0) break;
           millPause = false;
-          if (stuck) { setFault(F_PODS_JAM, "release: pods made no progress for 5 s (jammed)", now); return; }
+          if (stuck && sure) { setFault(F_PODS_JAM, "release: pods made no progress for 5 s (jammed)", now); return; }
+          if (stuck) { warn |= W_PODS_LIMIT; drive(DRILLS, 0, 0, now); releaseLeg(now, "release: pods stopped, up or stuck (look)"); break; }
           int32_t left = (int32_t)tu.deployMaxMs - (int32_t)t;
           if (left > 0) { drive(DEPLOY, -1, (uint32_t)left, now); pairReset(now); break; }
           warn |= W_PODS_LIMIT; drive(DRILLS, 0, 0, now); releaseLeg(now, "release: pods time limit (stowed or stalled)");
@@ -1131,7 +1166,8 @@ struct Kedge {
           bool st = r & 1; if (!st) warn |= W_PODS_LIMIT;
           // a stall before the pods came most of the way back: the soil still holds the augers (mill them up), and a
           // jam once no progress is made for millNoProgressMs
-          if (st && deployKnown && deployBackOk < 0.6f * deployBackStart) {
+          if (st && deployBackOk < 0.6f * (sure ? deployBackStart : (float)tu.podsTravelMs)) {
+            if (stuck && !sure) { warn |= W_PODS_LIMIT; drive(DEPLOY, 0, 0, now); drive(DRILLS, 0, 0, now); releaseLeg(now, "release: pods stopped, up or stuck (look)"); break; }
             if (stuck) { setFault(F_PODS_JAM, "release: pods stalled before they were up (jammed)", now); return; }
             drive(DEPLOY, 0, 0, now); drive(DRILLS, -1, tu.millOffMs, now); millPause = true; millUntil = now + tu.millOffMs;
             podsExact = false;                        // (the way back is not a clean measurement any more)
@@ -1163,11 +1199,11 @@ struct Kedge {
     return snprintf(buf, n, "{\"fw\":\"%s\",\"t_ms\":%lu,\"phase\":\"%s\",\"fault\":%s%s%s,\"rail_V\":%.2f,\"current_mA\":%.0f,\"peak_mA\":%.0f,\"speed\":%d,"
                     "\"motors\":{\"deploy\":%d,\"kick\":%d,\"drills\":%d,\"foot\":%d},\"seq\":\"%s\",\"armed\":%s,\"auto_on_landing\":%s,\"landed\":%s,"
                     "\"roll\":%.1f,\"pitch\":%.1f,\"accel_g\":%.2f,\"peak_g\":%.2f,\"ina_ok\":%s,\"imu_ok\":%s,\"t_launch_ms\":%s,\"t_land_ms\":%s,\"log_frozen\":%s,"
-                    "\"reset\":\"%s\",\"warnings\":[%s],\"video\":%s,\"batt\":\"%s\",\"batt_V\":%.2f,\"orient\":\"%s\",\"tilt_deg\":%.0f,\"roll_g\":%.0f,\"pitch_g\":%.0f,\"soil_mA\":%.0f,\"moving\":%s,\"event\":\"%s\"}",
+                    "\"reset\":\"%s\",\"arms_on_stops\":%s,\"warnings\":[%s],\"video\":%s,\"batt\":\"%s\",\"batt_V\":%.2f,\"orient\":\"%s\",\"tilt_deg\":%.0f,\"roll_g\":%.0f,\"pitch_g\":%.0f,\"soil_mA\":%.0f,\"moving\":%s,\"event\":\"%s\"}",
                     FW_VERSION, (unsigned long)now, phaseName(phase()), fault ? "\"" : "", fault ? faultName(fault) : "null", fault ? "\"" : "",
                     fin(railV >= 0 ? railV : (io.rail_V ? io.rail_V() : -1.f)), fin(lastMa), fin(peakMa), spd, dir[0], dir[1], dir[2], dir[3], seqName(seq),
                     armed ? "true" : "false", autoOnLanding ? "true" : "false", landed ? "true" : "false", fin(roll), fin(pitch), fin(accG), fin(peakG),
-                    inaOk ? "true" : "false", imuOk ? "true" : "false", tl, td, log.frozen ? "true" : "false", reset, wl,
+                    inaOk ? "true" : "false", imuOk ? "true" : "false", tl, td, log.frozen ? "true" : "false", reset, armsOnStops < 0 ? "null" : armsOnStops ? "true" : "false", wl,
                     video ? "true" : "false", battName(batt), fin(battV), orientName(orient(now)), orient(now) == O_UNKNOWN ? 0.f : fin(tiltDeg()), fin(rg), fin(pg), fin(soilMa), moving ? "true" : "false", lastEvent);
   }
 };

@@ -28,7 +28,7 @@
 
 ## How many, and why
 - 10 a setting: the mean is known to about 0.7 of the scatter, and the scatter itself only roughly.
-- The model says 2.2 m with one spring and no rope, 1.9 m with the rope on. Look at that only after shot 10.
+- The model says 1.8 m with one spring and no rope, 1.6 m with the rope on. Look at that only after shot 10.
 
 ## What spoils it
 - The board moves. Draw a line round it and look after every shot.
@@ -41,7 +41,7 @@
 - The whole place from behind.
 
 ## Stop when
-- A shot lands under 1.5 m or over 2.7 m (with the rope on: under 1.3 m or over 2.4 m).
+- A shot lands under 1.3 m or over 2.6 m (with the rope on: under 1.1 m or over 2.3 m).
 - A white line, a crack, a pin or a screw that moved: photo, no more shots.
 
 <!-- below: made by tools/make_sheets.py, do not edit -->

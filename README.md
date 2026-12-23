@@ -8,7 +8,7 @@ turn itself upright and screw two drills into the ground. The rover then winches
 *Made by the computer from the real drawings, not a photograph. The rail stands at 34 degrees. One car wiper motor does all the work.*
 
 > **Honest state, 24 December 2026: nothing has been fired or tested in soil yet.** Every number on this page is calculated. The launcher is not printed yet. A plastic test
-> build of the dart is being printed now. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
+> build of the dart is printed, but not put together. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
 > the bare circuit boards.
 
 ## How it works
@@ -45,7 +45,7 @@ None of these was measured on the present machine.
 | Pull limit in the program | 40 N normally, 50 N at most | set by us |
 | Pull that tips a 5 kg rover with a wheel base of 30 cm onto its nose | about 27 N | calculated |
 
-**First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.
+**First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A test of 20 minutes by hand decides it.
 
 **What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N moves about 5 to 6 kg, rover and launcher together. The launcher alone weighs about that much.
 The line also pulls high up, 55 cm above the ground, so a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
@@ -86,7 +86,7 @@ This project puts known ideas together in a small printed machine whose anchor s
 | [docs/safety](docs/safety), [docs/rover](docs/rover) | cards and forms for the test days; how the launcher stands on the rover, and when it falls over |
 | [docs/learn](docs/learn) | the whole machine explained, with every sum done by hand and questions to test yourself; and [the strongest argument against it](docs/learn/AGAINST.md) |
 | [docs/review](docs/review) | independent checks: the physics worked out a second time, and a reader who tried to follow the building sheets |
-| [docs/next_version](docs/next_version) | study of a lighter and stronger next version. Only on paper |
+| [docs/next_version](docs/next_version) | studies and small tests for the next version. Which paper counts today: [the map](docs/next_version/README.md) |
 | [docs/media](docs/media), [site](site) | sources of the pictures and films; a website, still being made |
 | [docs/classpack](docs/classpack) | sheets for a school lesson |
 | [testkit](testkit) | ten tests with things found at home, sheets to print, and a program that compares the results with the predictions |

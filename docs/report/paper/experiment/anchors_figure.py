@@ -12,7 +12,7 @@ for r in R:
         q = [float(x) for x in r["force_as_printed"][:-3].split(",")]; assert abs(F / (sum(q) / len(q) * LB * g) - 1) < .001, r["name"]
     assert r["lo"] <= F <= r["hi"], r["name"]
 plt.rcParams.update({"font.size": 7.3, "font.family": "sans-serif", "pdf.fonttype": 42}); f, a = plt.subplots(figsize=(7, 4.1)); X, Y = (.008, 95), (2.4, 2e5)
-a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(*X); a.set_ylim(*Y); f.subplots_adjust(left=.075, right=.995, top=.985, bottom=.1)
+a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(*X); a.set_ylim(*Y); f.subplots_adjust(left=.098, right=.995, top=.985, bottom=.1)
 ang = np.degrees(np.arctan2(*(a.transData.transform((1, 1)) - a.transData.transform((.1, .1)))[::-1]))
 for k in (100, 1000, 10000):
     a.plot(X, [k * x for x in X], color=G, lw=.8, zorder=0); x = {100: 1.9, 1000: .37, 10000: .036}[k]
@@ -27,7 +27,7 @@ t("Small screw auger", 1.15, .93, "small screw auger, tamped\ncrushed granite, 0
 t("Hammered earth anchor (Duckbill 138)", .87, 1, "hammered earth anchor,\nclay, 3 m deep", "right"); t("Mantus dinghy", 1.17, 1, "dinghy anchor, soft mud"); t("Mantus 45", 1.2, .92, "boat anchor,\nsoft mud")
 for x, y, s, h in ((8.6, 1700, "5 boat anchors,\nsand, 2000", "right"), (7.3, 3.8e4, "4 light boat anchors,\nsand, 1990 (test run\nby their maker)", "right"), (27, 1.3e4, "6 boat anchors,\nsand, 1990", "left")): a.text(x, y, s, ha=h, va="center", color=I, linespacing=1.05)
 t("Our dart, loam", 1.15, .74, "our dart, loam", c=B); t("Our dart, dry sand", 1.15, 1, "our dart, dry sand", c=B); t("Our light scoop, dry sand", .87, .4, "our light scoop,\ndry sand", "right", B); t("Our screw fork, dry sand", 1, .5, "our screw fork,\ndry sand", "center", B)
-for p, q, s, h in (((.133, 106), (.112, 215), "our screw fork,\nloam", "right"), ((.14, 69), (.165, 215), "our scoop, dry sand", "left")): a.annotate(s, p, q, color=B, ha=h, va="center", arrowprops=dict(arrowstyle="-", color=B, lw=.6, shrinkB=1))
+for p, q, s, h in (((.133, 106), (.122, 225), "our screw fork,\nloam", "right"), ((.14, 69), (.165, 215), "our scoop, dry sand", "left")): a.annotate(s, p, q, color=B, ha=h, va="center", arrowprops=dict(arrowstyle="-", color=B, lw=.6, shrinkB=1))
 a.set_xlabel("own mass of the part in the ground (kg)", color=I); a.set_ylabel("force it held (N)", color=I); a.xaxis.set_major_formatter(lambda x, _: f"{x:g}"); a.yaxis.set_major_formatter(lambda y, _: f"{y:,.0f}".replace(",", " "))
 a.minorticks_off(); a.tick_params(length=2.5, color=I2, labelcolor=I)
 for s in ("top", "right"): a.spines[s].set_visible(False)

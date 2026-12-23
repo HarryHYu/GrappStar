@@ -4,7 +4,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 
 **All spoken words in this plan are only a draft.** The competition wants the students' own words. Read a part once, put the paper away, say it your way. The words only show what fits into the time (2.4 words a second).
 
-**Old rules that no longer count:** three phones, a drone, 30 m of free ground, the old launcher parts. Now it is one phone, and the free zone for a shot is 15 m long and 10 m wide (20 m long on a hard floor with three springs), with everybody behind the launcher.
+**Old rules that no longer count:** three phones, a drone, 30 m of free ground, the old launcher parts. Now it is one phone, and the free zone for a shot is **20 m long and 10 m wide on every ground**, with everybody behind the launcher. 15 m is enough only in front of a solid end, see the test day card. (Until 24 December this page said 15 m.)
 
 ## Rules for every shot
 
@@ -26,7 +26,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Proves:** "In this soil, with this push, it goes in this deep." By hand only: the motor is shot 2.
 - **Failure:** it scratches, stops after a few millimetres, or falls over. At 150 g in settled soil one of our sums says never, the other says every second try. Nobody has tried it. Keep it: **this shot decides the story of the film**, see "Two stories".
 
-**1. Garden pull test. From about 27 December: one plate, 3.7 hours.** Sheet: GARDEN_PULL_TEST.
+**1. Garden pull test. On the day your plan names (28 or 30 December): one plate, about 5 hours (3.7 with a light inside).** Sheet: GARDEN_PULL_TEST.
 
 - **Picture:** one printed piece in the soil, cord, scale on the board with centimetre marks. Pull until it lets go.
 - **Phone:** 1 m to the side, 30 cm high. Not behind the piece and not in line with the cord. 1 minute a pull. Film all 50, use 3.
@@ -123,7 +123,7 @@ Computer picture: 18 of 255 seconds.
 | A: it goes in | "We pressed with only __ grams. It went in __ of 5 times, __ millimetres deep. Two sums had disagreed, one was too strict." | "We were not sure that the drill goes in. In our soil it did, __ of 5 times." |
 | B: it does not go in | "It did not go in, __ of 5 times. Garden soil is harder than we had guessed. Then we found out why: __. And we changed it: __." | "Our drill did not go in. Then we found out why: the soil was harder than we guessed. So we changed __." |
 
-Say "found out why" only with a measured number behind it, and "changed it" only when it is changed. Not yet? Then say: "We think it is because of __. Next we try __." Some tries go in and some do not? Tell B, with the count.
+Say "found out why" only with a measured number behind it, and "changed it" only when it is changed. Not yet? Then say: "We think it is because of __. Next we try __." Some tries go in and some do not? Then your plan after the drill test decides: plan YES tells A, plan HALF tells B, both with the count.
 
 **Only shots 0 to 3 are ready? Same times, change three parts:**
 
@@ -135,7 +135,7 @@ Say "found out why" only with a measured number behind it, and "changed it" only
 
 Computer picture: 30 of 255 seconds.
 
-**Hand-in:** pictures ready on **5 January**, cut on 6. On 7 the helper watches it and checks: length under 5:00, file under 800 MB, link opens in a private window without a login. An adult puts it online.
+**Hand-in:** pictures ready on **5 January** at 3 pm, then cut, finished on 6. On 7 the helper watches it and checks: length under 5:00, file under 800 MB, link opens in a private window without a login. An adult puts it online.
 
 ## Cut B: Diamond, written round, 15 January, 55 seconds
 

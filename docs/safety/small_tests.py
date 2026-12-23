@@ -41,9 +41,20 @@ def rows():
          ("Sand, scoop and flat plough", f"scoop **{scoop} kg**, plough **{flat} kg**", "the scoop jumps out of the sand toward you"),
          ("Kitchen table", "grams only", "salt in the eyes")]
     if os.path.exists(os.path.join(N, "test_cart/BUILD_SHEET.md")):
-        r.insert(7, ("Printed cart", f"**{find('test_cart/BUILD_SHEET.md', r'Stop at ([0-9.]+) kg on the scale')} kg**", "it tips forward and the bottles fall"))
-    sheet = os.path.isdir(os.path.join(N, "winch_rescue"))
-    r.append(("Hand winch on a cart", "**read its own sheet**" if sheet else "**no sheet yet: do not do it**", "crank turns back, finger at the drum, tight line"))
+        c = "test_cart/BUILD_SHEET.md"
+        sand = find(c, r"Stop at ([\d.]+) kg on the scale")
+        old = "on hard ground" not in open(os.path.join(N, c), encoding="utf-8").read()      # first edition of the sheet: one stop for every load
+        hard = None if old else find(c, r"on hard ground at ([\d.]+) kg \(2 kg cart\), ([\d.]+) \(3 kg\), ([\d.]+) \(5 kg\)")
+        light = None if old else find(c, r"The 2 kg cart in sand: ([\d.]+) kg")
+        r.insert(7, ("Printed cart of 2, 3, 5 kg", f"**{sand} kg**" if old else f"hard ground **{hard[0]}, {hard[1]}, {hard[2]} kg**. In sand: 2 kg cart **{light} kg**, 5 kg cart **{sand} kg**", "it tips forward and the bottles fall"))
+    w = "winch_rescue/parts.py"                                 # the words of its sheet stand in this program
+    if not os.path.exists(os.path.join(N, w)):
+        stop = "**no sheet yet: do not do it**"
+    elif "only up to" not in open(os.path.join(N, w), encoding="utf-8").read():      # first edition: 7 kg, and the pencil trusted at every pull (docs/review/attack_winch_rescue)
+        stop = "**not yet: its sheet is being changed**"
+    else:
+        stop = f"**{find(w, r'(?i)stop at ([0-9.]+) kg on the scale')} kg**, pencil holds the crank only up to **{find(w, r'only up to ([0-9.]+) kg')} kg**"
+    r.append(("Hand winch on a cart", stop, "crank hits your knuckles when you let go, cart tips"))
     return r
 
 

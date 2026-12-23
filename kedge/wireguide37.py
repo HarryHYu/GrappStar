@@ -755,6 +755,18 @@ def off_order(live):
     return sec("First: all power away, in this order", "ticks", ["The big battery is unplugged. It lies away from the dart.", "The loop plug is <b>out</b> of the dart's tail.", "The USB cable is out."])
 def wire_list(ws): return '<div class="wl">' + "".join(f'<div><svg viewBox="0 0 44 14"><path d="M1 7H43" stroke="#111" stroke-width="9"/><path d="M2 7H42" stroke="{COL[w["col"]]}" stroke-width="7"/>' + ('<path d="M2 7H42" stroke="#fff" stroke-width="7" stroke-dasharray="6 6"/>' if w["col"] == "red/white" else "") + f'</svg><span><b>{w["n"]}</b> {w["col"]}, {w["len"]} mm</span></div>' for w in ws) + "</div>"
 VIDEO = ("more than 20 ohms, or OL.", "On most video senders it is about 75 ohms: a part inside the board. Near 0 is a bridge of solder.")
+PLASTIC = "<b>Plastic test body: never a battery cell.</b> A hard landing opens its battery contact."
+def cover_svg(slot, w=150):
+    """the round tail cover from behind, belly down: with or without the slot beside the narrow socket"""
+    x = 11.5 if slot else 7.05; sl = f"H7.05V12.65H{x}V17.4" if slot else "V19.8"
+    return (f'<svg viewBox="-24 -24 48 48" style="width:{w}px;max-width:44vw;height:auto" role="img"><circle cx="0" cy="0" r="21" fill="{"#5b636b" if slot else "#b9c0c8"}" stroke="#111" stroke-width=".5"/>'
+            f'<path d="M-7.05 24V6.9H.8V9.4{sl}V24Z" fill="#fff" stroke="#111" stroke-width=".5"/><path d="M-24 24V20.2H24V24Z" fill="#fff"/><rect x="-6.8" y="7.3" width="5.75" height="9.9" fill="#e8e8e0" stroke="#111" stroke-width=".4"/><rect x="1.05" y="9.8" width="5.75" height="7.4" fill="#e8e8e0" stroke="#111" stroke-width=".4"/>'
+            f'<rect x="-5.5" y="1.4" width="11" height="3.2" rx="1.6" fill="#fff" stroke="#111" stroke-width=".4"/><rect x="-4.8" y="-13.7" width="9.6" height="3.9" rx=".6" fill="#fff" stroke="#111" stroke-width=".4"/><circle cx="-14.85" cy="-3.4" r="1.7" fill="#fff" stroke="#111" stroke-width=".4"/><circle cx="14.85" cy="-3.4" r="1.7" fill="#fff" stroke="#111" stroke-width=".4"/>'
+            + (f'<circle cx="9.3" cy="15" r="4.6" fill="none" stroke="#c00000" stroke-width=".9"/>') + '</svg>')
+def which_body():
+    """the first question, ELECTRONICS_BUILD 4.0"""
+    return sec("First question: which body do you have?", "html", ["<p>Look at the round cover at the tail, from behind, belly down. The red ring shows the place.</p>",
+        f'<div style="display:flex;gap:14px;flex-wrap:wrap"><div style="flex:1 1 150px">{cover_svg(False)}<p><b>No slot: the plastic test body.</b> Go on, up to the page &quot;Motor test&quot;. There this body ends: only the two small motors go in. {PLASTIC}</p></div><div style="flex:1 1 150px">{cover_svg(True)}<p><b>A slot: a newer body.</b> Stop. Its guide is not ready yet. Ask.</p></div></div>', "<p>No tail cover yet, or not sure? Stop and ask.</p>"])
 def stop_pages(D):
     Q = rules(); fw = re.search(r'FW_VERSION = "kedge-dart-v([\d.]+)"', read(LOGIC)).group(1); n_ = len(D["wires"]); T = {}
     pin = lambda k, s: f"pin <b>{k}</b> {s}".strip()
@@ -786,7 +798,10 @@ def stop_pages(D):
         sec("Look", "ticks", [f"It writes <b>KEDGE v{fw} (v37) ready.</b> (A higher number is fine.)", "You type <b>z</b>. It writes <b>0 device(s)</b>.", "Your phone sees the WiFi <b>KEDGE</b>.", "The USB cable is out again."])])
     T["spin"] = dict(title="Do the four motors turn?", kind="check", bat="IN for one second", s=[
         sec("Do", "steps", ["Use the helper converter (8.0 volts). Big battery out.", "Clip its OUT+ and OUT- to the two wires of one motor. The drill motors: clip on their two metal tabs.", "Battery in for <b>one second</b>. The motor turns. Battery out.", "The same with the next motor."]),
-        sec("Look and measure", "ticks", ["The two small motors with the shaft across turn smoothly.", "The two long drill motors turn smoothly.", m_("OHM", "one tab of a drill motor", "its other tab", "10 to 40 ohms. Never 0.0, never OL.", "Both drill motors."), "Nothing stands more than <b>1.5 mm</b> above the back of the two small motors.", "The big battery is unplugged."])])
+        sec("Look and measure", "ticks", ["The two small motors with the shaft across turn smoothly.", "The two long drill motors turn smoothly.", m_("OHM", "one tab of a drill motor", "its other tab", "10 to 40 ohms. Never 0.0, never OL.", "Both drill motors."), "Nothing stands more than <b>1.5 mm</b> above the back of the two small motors.", "The big battery is unplugged."]),
+        sec("Plastic test body: this is the last page for it", "warn", [PLASTIC, "Put the two small motors into the body, as the building pictures show. Nothing on their shafts, only a pen dot on the end, so that you see it turn. Lay a finger on top of the motor that lowers the drills.",
+            "Which way do they turn? Red clip on the red wire, black clip on the black wire, battery in for <b>one second</b>. Look from the dart's left side, its nose to your right. Wires 39 and 40: the shaft turns <b>anticlockwise</b>. Wires 41 and 42: <b>clockwise</b>. The other way round? Swap the two number labels of that motor.",
+            "Then tape on the four bare wire ends. Stop here. The motors move to the next body later, with their wires. Do not wire the two trays for this body: eight wires run through the upper tray, the boards could not move."])])
     T["places"] = dict(title="Sockets, motors and capacitor into their places", kind="check", s=[
         sec("", "p", [f"No battery cell yet. {Q['late']}"]),
         sec("Do", "steps", [f"The building pictures show this, steps {ST['legn20']}, {ST['deployn20']} and {ST['jst']}.", "Battery board into its place on the left, standing on its long edge.", "The two small motors into the frame. Their wires go up behind the leg motor's holder and come out on the right. They wait at the front with wires 8 and 12.",
@@ -797,7 +812,7 @@ def stop_pages(D):
             m_("BEEP", pin(1, l), pin(2, l), "silent", "Loop plug out. Now push the plug in: it beeps. Take the plug <b>out</b> again."), "Tape is on every free wire end: 8, 12, 39 to 42, 47, 48."]),
         sec("The wrong socket", "warn", [Q["wrong"]]), sec("", "ticks", ["I tried it, and I wrote down what happened."] + ([PLUG_HANDLE] if PLUG_HANDLE else []) + ["A cap of tape or heat shrink sits on the 3-pin socket. It comes off only for charging and measuring."])])
     T["cells"] = dict(title="Before the battery cells go in", kind="stop", s=[
-        off_order(0),
+        off_order(0), sec("Not into the plastic test body", "warn", [PLASTIC]),
         sec("", "ticks", ["Both trays are wired and tested. They were switched on once, on the table, and all was good.", "The two cells are charged. Both show the same volts, within 0.05.", "Tape is on the free ends of wire 8 and wire 12.", "The loop plug is <b>out</b> and stays out."]),
         sec("Once more, no cell is in", "ticks", [m_("BEEP", "the front spring", pin(1, c), "beep"), m_("BEEP", "the thin metal strip", pin(2, c), "beep"), m_("BEEP", "the rear plate", pin(3, c), "beep"), m_("BEEP", pin(1, c), pin(2, "") + ", then " + pin(3, ""), "silent"), m_("BEEP", pin(2, c), pin(3, c), "silent")]),
         sec("The rim is minus", "warn", [Q["rim"]]),
@@ -1156,6 +1171,7 @@ def assemble(D):
             continue
         if f == "home":
             Qr = rules(); p = dict(title="Solder the dart, one wire at a time", kind="text", s=[
+                which_body(),
                 sec("", "p", [f"The dart has <b>{n_} wires</b>. This page takes you from one to the next: which wire, from where to where, and how to test it."]),
                 sec("Three rules", "warn", ["<b>1. Power away before you touch a wire.</b> " + Qr["off"] + " " + Qr["died"], "<b>2.</b> " + Qr["usb"], "<b>3. Test every wire at once.</b> Go on only when the test is right."]),
                 sec("", "html", ['<div class="go"><button class="p" id="gob">Begin</button><button id="goc">Go on where I stopped</button></div>']),

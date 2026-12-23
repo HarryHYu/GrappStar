@@ -51,13 +51,13 @@ Luggage scale (hold function off, if it has one), phone, 3 m of strong cord that
 
 <img src="img/how_plate.png" width="310" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
 
-**Ploughs.** They need a free lane of 1.5 m. Lay sticks beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
+**Ploughs.** They need a free lane of 1.5 m. Lay three twigs beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
 
 <img src="img/how_plough.png" width="320" alt="A plough with its point in the ground, pulled level">
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Lean the phone on something so that it films the scale and the piece together. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early. The best plough we know (2025, by a university) was dragged 60 cm first and measured after that: screws hold at once, ploughs late.
+**Reading the number.** Lean the phone on something so that it films the scale and the piece together. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function can lock too early. The best plough we know (2025, by a university) was dragged 60 cm first and measured after that: screws hold at once, ploughs late.
 
 ## 5. In which order, and how many
 

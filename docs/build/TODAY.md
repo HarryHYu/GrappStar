@@ -10,7 +10,7 @@ No battery, no springs, no soldering. **The launcher waits: envelope 3.**
 
 One loose drill from the big dart plate, brim cut off. No motor. **Where? An adult shows you a spot without cables or pipes, or use a bucket of garden soil.**
 
-Point on the ground, drill leaning about 45 degrees. Push a little (150 g on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it, ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.
+Point on the ground, drill leaning about 45 degrees. Push a little (150 g on the kitchen scale) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it, ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.
 
 The table is on sheet 4, `BITE_TEST`. Start with its lines for 150 g.
 

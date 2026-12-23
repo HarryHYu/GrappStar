@@ -22,7 +22,7 @@ Everything here comes from the project's own papers. State of 24 December 2026.
 | When | What |
 |---|---|
 | **Now** | Fill in the letter to the police and send it. Show a spot for the drill test today (5 cm deep, no pipes or cables below). Order the free plans at byda.com.au for the garden test, that takes some days. |
-| **At a test on sand** | Be there all the time. |
+| **On sand, at pulls over 5 kg, with a motor** | Be there all the time. The garden test goes up to 15 kg. |
 | **Whenever a battery is charging** | Be at home and awake. Somebody awake stays in the room. Never at night. |
 | **Before the first spring** | Read the police's answer. Check and sign the risk form. Fill in the emergency card. Find private ground, 20 x 10 m, and the owner's yes. |
 | **At every shot, and at the 10 minute brake test** | Be there from start to end. You keep the four spring pins: without them nobody can load it. Look round and say "Clear". Anybody may shout "Stop". |

@@ -2,7 +2,7 @@
 
 Everything in this folder is a **computer picture of the design, not a photo**. The shapes are the real CAD files of the dart and the launcher that are in this repository (the same files the parts are printed from). Nothing of this version has been fired or tested in soil yet. The movements come from calculations, not from measurements.
 
-What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it".
+What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it". So does the plain dark rover in the second versions (names with a 2): it is a stand-in, not a design of ours, and has the size of the rover in the moving model of our website.
 
 The launcher changed a little while the pictures were being made. Only i_build_launcher and j_gears show its last shapes. In all other pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
 
@@ -34,6 +34,8 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
 | f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart. The far part of the line is drawn thicker | first slow motion, then faster |
 | g_home.mp4 | The drills turn back, the dart lets go and is wound home | faster |
+| f_pull2.mp4 | Second version of f_pull, with the launcher on a stand-in rover. The line goes tight, then the launcher winds it in and the rover rolls 42 cm towards the dart, with the calculated speed of about 11 cm a second. The ground is flat here | first slow motion, then as fast as calculated |
+| g_home2.mp4 | Second version of g_home, seen from beside the rover: the drills turn back, the dart lets go and the winch pulls it home | faster |
 | h_build_dart.mp4 | The dart goes together: 10 seconds. It ends in the first picture of turn_dart | |
 | i_build_launcher.mp4 | The launcher goes together: 12 seconds | |
 | j_gears.mp4 | The catch from close up. The near side plate, the motor and the winch are taken away and the near wall of the rail is cut open. The big gear pulls the toothed bar under the sled. One part of its front ring has no teeth: when that part comes round to the bar, nothing holds the sled any more and the springs pull it forward into the two soft bumpers | drawing about 2 times slower, without the pauses of the motor; the shot about 30 times slower |
@@ -43,6 +45,8 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
 | loop_shot.mp4, loop_shot_small.mp4 | The shot and the flight as a loop; the end fades into the start. Only there if it was made | as in b_shot and c_flight |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
+
+In the second versions (names with a 2) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 
 d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg. Both landings were calculated with a slightly faster shot than our newest numbers.
 

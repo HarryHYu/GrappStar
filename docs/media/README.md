@@ -8,15 +8,16 @@ What we chose ourselves: the colours, how shiny the plastic is, the soil, the gr
 
 | File | What it shows |
 |---|---|
-| hero.jpg | The dart holding in the soil, both drills in, the line tight. The launcher stands about 6 m away, out of focus. The far part of the line is drawn thicker so that you can still see it. |
+| hero.jpg | The dart holding in the soil, both drills in, the line tight. The launcher stands a few metres away, out of focus. The far part of the line is drawn thicker so that you can still see it. |
+| hero_tall.jpg | The same scene as a tall picture, for phones. Here too the far part of the line is drawn thicker. |
 | launcher.jpg | The launcher drawn and ready to fire, with the dart in its half pipe. |
 | launcher_motor.jpg | The launcher from the motor side, with its gears. |
 | winch.jpg | The winch with the line on its drum, close up. |
-| flight.jpg | The dart in the air, the line behind it. The camera flies along, so the field is blurred. |
+| flight.jpg | The dart in the air, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. |
 | drills.jpg | The dart in the soil from the side, with its leg swung over. |
 | dart_studio.jpg | The dart alone, folded the way it flies. |
 | dart_exploded.jpg | The dart taken apart. The wires are left out. |
-| dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. |
+| dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. The wires follow the paths worked out in the drawing: 47 of the 48; one very short one is missing. |
 | launcher_studio.jpg | The launcher alone. |
 | dart_cutout.png, launcher_cutout.png | The dart and the launcher with no background, to put on a page or a poster. |
 
@@ -25,15 +26,18 @@ What we chose ourselves: the colours, how shiny the plastic is, the soil, the gr
 | File | What it shows | Speed |
 |---|---|---|
 | a_draw.mp4 | The motor draws the three springs | about 8 times faster than calculated |
-| b_shot.mp4 | The catch lets go, the dart leaves | slow motion |
-| c_flight.mp4 | The flight, about one second | about 5 times slower |
+| b_shot.mp4 | The catch lets go, the dart leaves at about 7.3 m/s (three springs) | about 35 times slower |
+| c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, 1.3 m high at the highest point | about 6 times slower |
 | d_righting.mp4 | The dart lands on its back and the leg turns it over | landing slowed down, turning shown a little faster |
-| e_drills.mp4 | The drills swing down and drill in | about 1.7 times faster |
-| f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart | first slow motion, then faster |
+| e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
+| f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart. The far part of the line is drawn thicker | first slow motion, then faster |
 | g_home.mp4 | The drills turn back, the dart lets go and is wound home | faster |
+| cut15.mp4 | 15 seconds out of the films above, with the words "Designed and simulated. Nothing has been fired yet." at the end | as in each film |
+| loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
+| loop_shot.mp4, loop_shot_small.mp4 | The shot and the flight as a loop; the end fades into the start. Only there if it was made | as in b_shot and c_flight |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
 
-d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg.
+d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg. Both landings were calculated with a slightly faster shot than our newest numbers.
 
 ## Make them again
 
@@ -41,6 +45,8 @@ d_righting shows one calculated landing. In that calculation the dart afterwards
 
     docs/media/src/farm.sh still hero        one picture
     docs/media/src/farm.sh turn_dart all     one film
+    docs/media/src/farm.sh cut15             the 15 second film, out of the finished ones
+    docs/media/src/farm.sh loop              the loop of the dart (loop shot: the other one)
     docs/media/src/farm.sh list              names and lengths of the films
 
 The program is Blender (as the Python module bpy 5.3.1, renderer Cycles). All surfaces, the soil and the sky are made by the scripts; no picture files from elsewhere are used. `src/data` holds the launcher's shapes and the movements; `export_base.py` and `export_mission.py` make those again after a change of the design.

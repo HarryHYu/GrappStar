@@ -84,11 +84,11 @@ RACK_Y = (-6.5, 5.0)
 LIP_L = 9.0
 RAMP_S, RAMP_W = (127.0, 146.0), 63.0            # ramp in front of the half pipe (which ends at 125): from its high end to its foot; top 0.6 under the dart's belly
 # stop
-BUMP_L, BUMP_OD, BUMP_T, BUMP_W = 63.0, 28.0, 4.0, (39.5, 62.5)
+BUMP_L, BUMP_OD, BUMP_T, BUMP_W = 63.0, 28.0, 3.5, (39.5, 62.5)     # D63: wall 3.5 (was 4): the springs are weaker than thought, so 4 was too stiff
 EAR_AHEAD = 60.0                 # the ears stand this far ahead of the yoke's drawn home place. D59: the bumper is 3 longer, because the springs press the
                                  # yoke 1 to 2 mm into it (and soft TPU gives way more overnight): too far forward the first tooth lands on a tooth
 BUMP_Y = 53.0
-STOP_TRAVEL = 24.0               # carriage travel into the bumpers the model allows for
+STOP_TRAVEL = 31.0               # carriage travel into the bumpers the model allows for (30 with soft TPU, physics/d51.bumper; the rings close at 40)
 EAR_Y1, EAR_W, EAR_T = 65.5, (38.5, 63.0), 8.0
 # gate
 GATE_T = 15.0
@@ -472,12 +472,14 @@ def deck_z(P):
 # step on the deck, one M3 x 8 at the front holds it down. The shot tips the launcher forward: the bridges take that pull,
 # the step takes the push. In: nose a little up, slide back until it stops, lower the nose.
 FOOT_X, FOOT_Y1, FOOT_T = (-50.0, 48.0), 50.0, 8.0
-TAB_X1, TAB_H = -34.8, 13.0              # the tab ends here, its height
+TAB_X1, TAB_H = -31.0, 13.0              # the tab ends here, its height (D63: was -34.8, room for a bigger round in the corner above it)
 FOOT_SCREWS_X = (40.0,)
-FOOT_RIBS = ((-34.8, 6.0, 20.0), (-12.0, 4.0, 15.0), (12.0, 4.0, 15.0), (30.0, 4.0, 15.0), (44.0, 4.0, 15.0))   # x, thick, high
+FOOT_RIBS = ((-31.0, 17.0, 45.0), (-14.5, 6.5, 15.0), (12.0, 4.0, 15.0), (30.0, 4.0, 15.0), (44.0, 4.0, 15.0))   # x, thick, high
 BRG_GAP = 0.5                            # over the tab: the tunnel's ceiling is a 22 mm bridge and may sag a little in the print
-BRG_X, BRG_WALL, BRG_TOP = (-56.0, -36.0), (12.0, 5.6), 22.0      # bridge on the deck: x range, thickness of the inner wall (the plate
+BRG_X, BRG_WALL, BRG_TOP = (-56.0, -36.0), (12.0, 5.6), 28.0      # bridge on the deck: x range, thickness of the inner wall (the plate
                                          # pulls beside it) and of the outer one (flush with the deck's edge), height
+BRG_CH, TAB_CH, BRG_FOOT = 3.0, 3.5, 3.0      # 45 deg: tunnel's upper corners, tab's upper edges, feet in front of both walls
+BRG_REL = (3.0, 0.4)                         # the tunnel's ceiling is 0.4 higher over its front 3 mm: the tab must not press on the free front edge
 STEP_X, STEP_H = (48.4, 53.5), 3.0       # step in front of the feet
 
 
@@ -494,9 +496,9 @@ def side_outline(P):
     leg = unary_union([foot, main, stub]).convex_hull
     out = unary_union([top, leg]).buffer(4.0, 16).buffer(-8.0, 16).buffer(4.0, 16)
     out = unary_union([out, foot, tab])
-    out = out.buffer(1.5, 16).buffer(-1.5, 16).union(foot)         # a small round where the tab meets the leg
+    out = out.buffer(5.0, 16).buffer(-5.0, 16).union(foot)         # the round where the tab meets the leg: the hardest loaded place of the plate (D63, was 1.5)
     # windows: inside the leg, with one diagonal
-    inner = leg.buffer(-13.0, 16)
+    inner = leg.buffer(-17.0, 16)
     a, b = _w2r(P, FOOT_X[1] - 8.0, dz + 8.0), _w2r(P, -14.0, -20.0)
     from shapely.geometry import LineString
     keep = unary_union([main.buffer(6.0), stub.buffer(5.0), band.buffer(4.0), LineString([a, b]).buffer(5.0),
@@ -539,6 +541,11 @@ def side_solid(P, side):
     rise = (BRG_X[1] - 1.0 - FOOT_X[0]) * math.tan(math.radians(2.6))
     wedge = [(BRG_X[1] - 1.0, dz - 0.01), (FOOT_X[0] - 1.0, dz - 0.01), (FOOT_X[0] - 1.0, dz + rise)]
     cut.append(prim.place(prim.extrude(_cs(wedge), 120.0), tf.mul(iW, M)))
+    for a, d in ((Y1W, 1.0), (FOOT_Y1, -1.0)):              # 45 deg on the tab's two upper edges, to match the tunnel
+        yy, zz = n["Y0"] + sg * a, dz + TAB_H
+        tri = [(yy - 0.01 * d * sg, zz + 0.01), (yy + TAB_CH * d * sg, zz + 0.01), (yy - 0.01 * d * sg, zz - TAB_CH)]
+        M = np.array([[0, 0, 1, FOOT_X[0] - 2.0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+        cut.append(prim.place(prim.extrude(_cs(tri), BRG_X[1] - FOOT_X[0] + 3.5), tf.mul(iW, M)))
     for (x, y) in deck_holes(P, side):
         cut.append(prim.place(prim.place(FF.m3_counterbore(FOOT_T + 1.0, head_depth=5.0, horizontal=True), tf.T(x, y, dz + FOOT_T)), iW))
         cut.append(prim.place(prim.cyl(3.4, 40.0, x=x, y=y, z=dz + FOOT_T - 1.0), iW))
@@ -581,6 +588,18 @@ def deck_extra(P):
             tri = [(yy + 0.01 * d * sg, dz + BRG_TOP + 0.01), (yy - k * d * sg, dz + BRG_TOP + 0.01), (yy + 0.01 * d * sg, dz + BRG_TOP - k)]
             M = np.array([[0, 0, 1, BRG_X[0] - 1], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
             b = b - prim.place(prim.extrude(_cs(tri), BRG_X[1] - BRG_X[0] + 2.0), M)
+        for a, d in ((ya, 1.0), (yb, -1.0)):                     # 45 deg in the tunnel's upper corners, only in front of the electronics box's tongues (they end at x -52)
+            yy, zz = Y0 + sg * a, dz + TAB_H + BRG_GAP
+            tri = [(yy - 0.1 * d * sg, zz + 0.1), (yy + (BRG_CH + 0.1) * d * sg, zz + 0.1), (yy - 0.1 * d * sg, zz - BRG_CH - 0.1)]
+            M = np.array([[0, 0, 1, -51.0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+            b = b + prim.place(prim.extrude(_cs(tri), BRG_X[1] + 51.0), M)
+        r0, r1 = y(ya + BRG_CH, yb - BRG_CH)
+        b = b - prim.box(BRG_X[1] - BRG_REL[0], BRG_X[1] + 1, r0, r1, dz + TAB_H, dz + TAB_H + BRG_GAP + BRG_REL[1])
+        for w in ((ya - BRG_WALL[0], ya), (yb, yb + BRG_WALL[1])):  # 45 deg feet in front of both walls
+            w0, w1 = y(*w)
+            tri = [(BRG_X[1] - 0.5, dz - 0.01), (BRG_X[1] + BRG_FOOT, dz - 0.01), (BRG_X[1] - 0.5, dz + BRG_FOOT + 0.5)]
+            M = np.array([[1, 0, 0, 0], [0, 0, 1, w0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+            b = b + prim.place(prim.extrude(_cs(tri), w1 - w0), M)
         add.append(b)
         st = prim.box(STEP_X[0], STEP_X[1], t0, t1, dz - 0.01, dz + STEP_H)
         c = [(STEP_X[0] - 0.01, dz + STEP_H + 0.01), (STEP_X[0] - 0.01, dz + STEP_H - 1.2), (STEP_X[0] + 1.2, dz + STEP_H + 0.01)]
@@ -800,7 +819,8 @@ def _yoke_outline(P):
         parts_.append(Polygon([(sg * LOBE_Y[0], LOBE_W0), (sg * LOBE_Y[1], LOBE_W0), (sg * LOBE_Y[1], 60.0), (sg * WING_Y, 68.0), (sg * LOBE_Y[0], 70.0)]))
     o = unary_union(parts_)
     o = o.buffer(-2.0, 16).buffer(4.0, 16).buffer(-2.0, 16)
-    return o.difference(box(-100.0, 0.0, -16.0, 64.7).union(box(16.0, 0.0, 100.0, 64.7)).intersection(box(-38.0, 0.0, 38.0, 70.0))).union(box(-16.0, 59.75, 16.0, 67.0))
+    o = o.difference(box(-100.0, 0.0, -16.0, 64.7).union(box(16.0, 0.0, 100.0, 64.7)).intersection(box(-38.0, 0.0, 38.0, 70.0))).union(box(-16.0, 59.75, 16.0, 67.0))
+    return o.union(o.buffer(2.0, 16).buffer(-2.0, 16).intersection(box(-20.0, 60.0, 20.0, 66.0)))       # D63: the two sharp corners beside the tongue rounded
 
 
 def yoke_solid(P):
@@ -827,7 +847,7 @@ def yoke_solid(P):
         keep.append(box(min(sg * 38.0, sg * WING_Y), WIN_BOT - 3.5, max(sg * 38.0, sg * WING_Y), WIN_BOT))
         keep.append(LineString([(sg * 18.0, 79.0), (sg * 40.0, 63.0)]).buffer(1.5, cap_style=2))
         keep.append(box(sg * BUMP_Y - 1.5, LOBE_W0, sg * BUMP_Y + 1.5, 66.0))                  # rib where the bumper pushes
-    thick = o.difference(o.buffer(-4.5, 16))                                                 # the arms carry the stop's push
+    thick = o                                                                                # the arms carry the stop's push: solid there (D63)
     keep += [thick.intersection(box(min(sg * 24.0, sg * 42.0), 60.0, max(sg * 24.0, sg * 42.0), 100.0)) for sg in (1, -1)]
     core = o.buffer(-3.0, 16).difference(unary_union(keep)).buffer(-1.2, 16).buffer(1.2, 16)
     pock = ext_u(core, -YK_T + 3.0, 1.0)
@@ -1170,7 +1190,7 @@ def audit_states(P):
         S.append(dict(launch_travel=0.0, launch_gear_deg=float(a), phase="launch_reset", wiper_deg=0.0))
     for d in np.arange(0.0, 320.0, 20.0):
         S.append(dict(launch_travel=0.0, launch_dart_fly=float(d), phase="launch_flight", wiper_deg=0.0))
-    for d in np.linspace(0.0, STOP_TRAVEL, 7):
+    for d in np.linspace(0.0, STOP_TRAVEL, 9):
         S.append(dict(launch_travel=-float(d), launch_gear_deg=rel - 12.0, launch_dart_fly=float(d), phase="launch_stop", wiper_deg=0.0))
     return S
 

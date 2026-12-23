@@ -129,7 +129,7 @@ struct Cfg {
   // the close-tow cap (params tension.tow_cap_m, physics tow_push): with the dart ahead and below, the line turns over the
   // sled's nose and pushes the carriage back by T (gain - cos a), a = rail angle + the line's angle down to the dart, gain =
   // the friction of that turn. The firmware lowers max_n of a tow or reel in so that this push stays under what the springs
-  // hold with margin (worked out for two springs; with one fitted: half). The dart's distance is line_m minus towCapLineM
+  // hold with margin (worked out for two springs; one holds half of it, three one and a half times). The dart's distance is line_m minus towCapLineM
   // (the line inside the base). line_m unknown: the dart counts as at the nose
   float towDropM = P_PHYS_LIP_DROP_M, towPushMaxN = P_PHYS_TOW_PUSH_MAX_N, towLineGain = P_PHYS_LINE_GAIN;
   float towCapLineM = 0.3f;

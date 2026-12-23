@@ -1,0 +1,63 @@
+== 7 WINCH ==
+wires, plugs, pack and driver: 0.060 ohm
+copper law: 12 V / 12 A gives 2.2 N m per A before friction, the given 6 N m means only 26 % comes through the worm
+friction 0.08: motor pair 0.90, winch row 0.77
+friction 0.12: motor pair 0.86, winch row 0.68
+friction 0.20: motor pair 0.77, winch row 0.51
+pull N | drum N m  main  wheel | A | cm/s | volts lost in wires | W in | W heat in the motor | useful share
+   0 | 0.00 0.00 0.00 | 1.5 | 6.3 | 0.09 | 17 | 9 | 0.00
+  15 | 0.44 0.98 0.42 | 2.2 | 5.8 | 0.13 | 25 | 14 | 0.04
+  27 | 0.79 1.76 0.75 | 2.8 | 5.4 | 0.17 | 31 | 19 | 0.05
+  40 | 1.18 2.61 1.11 | 3.4 | 4.9 | 0.21 | 38 | 24 | 0.05
+  50 | 1.47 3.27 1.39 | 3.9 | 4.6 | 0.24 | 44 | 28 | 0.05
+50 N, best (12 N m, little rub): main 2.86, wheel 1.15 N m, 2.5 A, 5.6 cm/s
+50 N, worst (4.5 N m, dry): main 4.30, wheel 2.04 N m, 6.3 A, 2.9 cm/s
+slope for the program: 20.6 N per A (full drum)
+2 minutes at 40 N: 2.8 kJ of heat, whole motor (1.28 kg, 460 J/kg K) +5 K, winding and core alone (0.3 kg) at most +11 K
+2 minutes at 50 N: 3.3 kJ of heat, whole motor (1.28 kg, 460 J/kg K) +6 K, winding and core alone (0.3 kg) at most +15 K
+held still: 10.5 A, 110 W, copper alone +56 K in 30 s
+draw with 3 springs:
+  stated springs, friction 0.12: main 4.43, wheel 1.88 N m, 4.8 A
+  stated springs, friction 0.20: main 4.48, wheel 2.13 N m, 5.2 A
+  maker springs, friction 0.12: main 3.77, wheel 1.60 N m, 4.3 A
+  maker springs, friction 0.20: main 3.82, wheel 1.81 N m, 4.7 A
+
+== 8 ROVER ==  launcher 6.0 kg, 13.5 mm ahead of the middle, 134 mm over the plate (15 cm)
+   3 kg: tips at 22 N (line 60 / 50 cm high: 20 / 24) | 30 deg slope: tips at 36, needs 52 firm (0.1), 59 (0.2), 67 loose (0.3) | level, stuck: 0.3: 26, 0.6: 53, 1.0: 88 N
+   5 kg: tips at 27 N (line 60 / 50 cm high: 25 / 30) | 30 deg slope: tips at 43, needs 63 firm (0.1), 73 (0.2), 82 loose (0.3) | level, stuck: 0.3: 32, 0.6: 65, 1.0: 108 N
+  10 kg: tips at 40 N (line 60 / 50 cm high: 37 / 44) | 30 deg slope: tips at 58, needs 92 firm (0.1), 106 (0.2), 119 loose (0.3) | level, stuck: 0.3: 47, 0.6: 94, 1.0: 157 N
+  15 kg: tips at 53 N (line 60 / 50 cm high: 49 / 59) | 30 deg slope: tips at 74, needs 121 firm (0.1), 139 (0.2), 157 loose (0.3) | level, stuck: 0.3: 62, 0.6: 124, 1.0: 206 N
+
+== 9 BATTERY ==
+draw 0.40, gentle 0.22, tow 2.2 m at 40 N 0.47, wind home 6 m 0.54: together 1.63 Wh (range 1.1 to 2.8)
+  computer and radio 12 W: empty in 3.8 h; rounds of 5 min one after the other: 18; one each 10 min: 13
+  computer and radio 19 W: empty in 2.4 h; rounds of 5 min one after the other: 14; one each 10 min: 10
+  computer and radio 25 W: empty in 1.8 h; rounds of 5 min one after the other: 12; one each 10 min: 8
+  motor only (computer on its own supply): 28 rounds
+  dart: 1.8 h waiting; drills and arms per round about 0.006 Ah of 0.7
+
+== 10 STRENGTH ==  PPA-CF 60-120 along, 25-30 across; PLA 40-55, 15-30; half to a third of that for many pulls
+ pull 38 N: 18.8 N on each drill, 1.44 N m about the axle, stop 98 N
+  drill arm: tube round the motor, d15.9/13               5.5 MPa of   60  factor 10.8  bending, layers in the plane
+  dart axle d9 (3.5 mm overhang), across layers           5.3 MPa of   30  factor 5.6  
+    same, shear                                           2.3 MPa of   15  factor 6.6  
+  line post d5.8, 5 mm free, notch 1.5                    3.7 MPa of   30  factor 8.1  across layers
+ pull 75 N: 37.5 N on each drill, 2.87 N m about the axle, stop 195 N
+  drill arm: tube round the motor, d15.9/13              11.1 MPa of   60  factor 5.4  bending, layers in the plane
+  dart axle d9 (3.5 mm overhang), across layers          10.7 MPa of   30  factor 2.8  
+    same, shear                                           4.6 MPa of   15  factor 3.3  
+  line post d5.8, 5 mm free, notch 1.5                    7.3 MPa of   30  factor 4.1  across layers
+  main shaft hex 22, 3 springs 4.6 N m                    2.3 MPa of   15  factor 6.5  twist, shear across layers
+    tow 50 N, 3.4 N m                                     1.7 MPa of   15  factor 8.8  twist, shear across layers
+    filament breaks, 10.2 N m                             5.1 MPa of   15  factor 2.9  twist, shear across layers
+  winch shaft hex 16.8 at 50 N                            1.7 MPa of   15  factor 9.1  
+  winch shaft hex 16.8 at 149 N                           4.9 MPa of   15  factor 3.0  
+  spring hook, bending, stated 40.1 N                  1266.6 MPa of 1238  factor 1.0  hard drawn wire, 75 % of 1650
+    coils, twist                                        654.1 MPa of  742  factor 1.1  
+  spring hook, bending, maker 34.2 N                   1080.2 MPa of 1238  factor 1.1  hard drawn wire, 75 % of 1650
+    coils, twist                                        557.9 MPa of  742  factor 1.3  
+  spring pin d8, two springs, slots 6.6 wide              1.3 MPa of   60  factor 45.6  
+    shear at the four edges                               0.5 MPa of   15  factor 28.2  
+  pin screws: shape carries the pull; side force from rubbing 24 N of 300 N a screw
+  M3 x 8 in plastic: 5 mm of thread, pi x 3 x 5 x 15 MPa x 0.5 = 353 N
+  sled stop 700 N on 2 ears 8 thick, 23 wide, 23 out: 5.0 MPa bending (PLA, blow)

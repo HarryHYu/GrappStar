@@ -53,8 +53,14 @@ struct Plant {
   int open = -1;                               // this motor's wire is open (draws nothing)
   double deployJamBackAt = -1;                  // going up, the pods jam here (stall current)
   double soilAt = -1; uint32_t deployOnT = 0;  // v4.1 soil: past soilAt the pods move only for 300 ms after each (re)start, with the drills cutting
+  // the motors' real speed: free speed goes with the rail voltage, a load takes its share of the stall torque off it (physV)
+  bool physV = false; double loadSpeed = 0.45, firmAt = 1e9; float podStall = 185;   // firmAt: from here the soil holds the pods whatever the drills do
+  // the leg lifting the dart as the study sim sees it: 0.70 of the 8 V stall torque on average, 0.76 at the peak (7.8 s at 8.0 V,
+  // 10.8 s at 7.2 V, 15.9 s at 6.6 V; 143, 158, 172 mA at refV)
+  double podStep() const { return !physV ? (carrying() ? loadSpeed : 1.0) : fmax(0.02, railV / 8.0 - (carrying() ? 1 - loadSpeed : 0.0)); }
+  double legStep() const { return !physV ? 1.0 : fmax(0.0, railV / 8.0 - (lifting() ? 0.70 : 0.0)); }
   bool drillHeavy = false;                      // drills near their stall while the pods push in soil (560 mA)
-  bool soilStuck(uint32_t now) const { return !inv && flankRest == 0 && soilAt >= 0 && ((pushes(0) && pod(0) >= soilAt && pod(0) < deployEnd) || (pushes(1) && pod(1) >= soilAt && pod(1) < deployEnd)) && (now - deployOnT > 300 || mdir[DRILLS] <= 0); }
+  bool soilStuck(uint32_t now) const { return (!inv && flankRest == 0 && lowest() >= firmAt && mdir[DEPLOY] > 0) || (!inv && flankRest == 0 && soilAt >= 0 && ((pushes(0) && pod(0) >= soilAt && pod(0) < deployEnd) || (pushes(1) && pod(1) >= soilAt && pod(1) < deployEnd)) && (now - deployOnT > 300 || mdir[DRILLS] <= 0)); }
   bool atDown() const { return (pushes(0) && pod(0) >= deployEnd) || (pushes(1) && pod(1) >= deployEnd); }
   bool atFold() const { return (pulls(0) && pod(0) <= 0) || (pulls(1) && pod(1) <= 0); }
   bool jamBack() const { return deployJamBackAt >= 0 && ((pulls(0) && pod(0) <= deployJamBackAt) || (pulls(1) && pod(1) <= deployJamBackAt)); }
@@ -74,14 +80,14 @@ struct Plant {
     int d = mdir[m]; if (!d || m == open) return 0;
     switch (m) {
       case KICK:
-        if (d > 0) return kick >= legEnd ? 185 : lifting() ? (flipFails ? 185 : 90) : 25;
+        if (d > 0) return kick >= legEnd ? 185 : lifting() ? (flipFails ? 185 : physV ? (float)(25 + 155 * fmin(1.0, 0.76 * 8.0 / railV)) : 90) : 25;
         if (kickJamBackAt >= 0 && kick <= kickJamBackAt) return 185;
         return (kick > 0 || kickNoStow) ? 30 : 185;
       case FOOT: return 0;                       // v34: nothing on DRV#2 B
       case DEPLOY:
-        if (d > 0 && (soilStuck(nowRef) || rollBlocked())) return 185;
-        if (d > 0) return !atDown() ? (flank() && rollFrom >= 0 ? 70 : carrying() ? 112 : 30) : 185;
-        return jamBack() || atFold() ? 185 : 30;
+        if (d > 0 && (soilStuck(nowRef) || rollBlocked())) return podStall;
+        if (d > 0) return !atDown() ? (flank() && rollFrom >= 0 ? 70 : carrying() ? 112 : 30) : podStall;
+        return jamBack() || atFold() ? podStall : 30;
       case DRILLS:
         // digging once the augers are in the soil; slightly less while the pods pause (the auger keeps cutting)
         if (d > 0 && drillHeavy && lowest() > 200) return 520;
@@ -92,12 +98,12 @@ struct Plant {
   }
   float total() const { float s = 0; for (int m = 0; m < 4; m++) s += motorMa(m) * (duty[m] / 255.f) * (duty[m] / 255.f) * railV / 8.0f; return shortCircuit || spike ? 3000 : s; }
   void step(uint32_t dt) {
-    if (mdir[KICK] > 0 && kick < legEnd && !(flipFails && lifting()) && open != KICK) kick += dt;
+    if (mdir[KICK] > 0 && kick < legEnd && !(flipFails && lifting()) && open != KICK) kick += dt * legStep();
     if (mdir[KICK] < 0 && kick > 0 && !kickNoStow && !(kickJamBackAt >= 0 && kick <= kickJamBackAt) && open != KICK) kick -= dt;
     if (kick < 0) kick = 0;
     if (kickNoStow && mdir[KICK] < 0 && kick > 2000) kick -= dt;   // jams half way back
     if (mdir[DEPLOY] > 0 && flank() && rollFrom < 0 && pushes(lowSide())) rollFrom = pod(lowSide());   // the pods meet the ground and push
-    if (mdir[DEPLOY] > 0 && !atDown() && !soilStuck(nowRef) && !rollBlocked() && open != DEPLOY) deploy += dt * (carrying() ? 0.45 : 1.0);
+    if (mdir[DEPLOY] > 0 && !atDown() && !soilStuck(nowRef) && !rollBlocked() && open != DEPLOY) deploy += dt * podStep();
     if (mdir[DRILLS] <= 0) drillsOnT = nowRef;
     if (ground && spinAtTouch < 0 && tipBelow() > 0) spinAtTouch = (int)(nowRef - drillsOnT);
     if (ground && mdir[DRILLS] > 0 && tailLift() > 0 && nowRef >= biteAt) depth += sink * dt / 1000.0;
@@ -535,10 +541,11 @@ int main() {
   { fresh(); uint32_t t0 = 2000; ACC = [&](uint32_t t) { return flightTrace(t, t0); }; K.arm(true, false, NOW); run(5000);
     K.key('2', 1500, NOW); run(100); CHECK(ph() == "IDLE", "landed, then a manual motor runs: phase IDLE, not LANDED"); run(1500); CHECK(ph() == "LANDED", "...and LANDED again when it stops"); }
 
-  { fresh(); K.startRelease(NOW); run(30000);   // legs already stowed: the pods start at their stop, the leg is known folded
-    uint32_t tp = when("release: pods up, drills still out"), td = when("release: done");
-    printf("     stowed release: pods step %u ms\n", td - tp);
-    CHECK(K.seq == RELEASED && tp && td - tp < 2500 && !logged("leg folding"), "release with legs already stowed: the pods stop within 2.5 s, no leg step"); }
+  { fresh(); K.startRelease(NOW); run(20000);         // right after a power-on nobody has measured the pods: they push for 5 s in pulses
+    CHECK(K.seq == RELEASED && K.fault == F_NONE && allOff() && when("look: are") < 12500 && !logged("leg folding") && (K.warn & Kedge::W_PODS_LIMIT) && logged("look: are the pods up?"),
+          "release right after a power-on, legs stowed: ends by itself, no leg step, and says to look at the pods");
+    LOG.clear(); uint32_t t0 = NOW; K.startRelease(NOW); while (K.seqRunning() && NOW - t0 < 30000) run(5);
+    CHECK(K.seq == RELEASED && K.warn == 0 && NOW - t0 < 6000 + 2500, "...the next release knows them folded: the pods stop within 2.5 s, no warning"); }
   { fresh(); P.pose(175, 1); run(500); K.startAuto(NOW); while (K.seq != RT_LEG_OUT && NOW < 5000) run(5); run(1500); K.stop(NOW); run(500);   // stopped mid flip
     LOG.clear(); K.startAuto(NOW); run(40000);
     CHECK(K.seq == DONE && K.fault == F_NONE && logged("leg to its fold stop first") && logged("righting 1: leg flip") && P.kick == 0,
@@ -893,7 +900,7 @@ int main() {
 
   // ===================================================================================================== v4.3 (dart v34)
   section("v4.3 (dart v34): righting first, then pods + drills; no foot, no kick");
-  CHECK(std::string(FW_VERSION) == "kedge-dart-v4.6", "fw version kedge-dart-v4.6");
+  CHECK(std::string(FW_VERSION) == "kedge-dart-v4.7", "fw version kedge-dart-v4.7");
   { Tuning t; CHECK(t.rightedMaxDeg == 15 && t.rightTries == 6 && t.legOverDeg == 60 && t.legOverMs == 600 && t.rollLevelDeg == 10 && t.rightInvDeg == 110,
           "righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg"); }
   // runs an /auto to its end and records what moved when
@@ -971,6 +978,70 @@ int main() {
     CHECK(K.seq == DONE && r.legRuns == 0 && r.podRolls == 0 && logged("forced, no righting"), "/auto?force=1 on its back: no righting, anchors as it lies"); }
   { fresh(); P.pose(175, 1); run(500); K.startAuto(NOW); run(1000); IMU_ON = false; run(3000); IMU_ON = true;
     CHECK(K.fault == F_NONE && K.seqRunning(), "BNO085 dropping out during a flip: the move goes on, no fault"); }
+
+  // ===================================================================================================== arms on their stops
+  section("arms_on_stops: said only when the arms are on their printed stops, and never a clean ANCHORED without it");
+  {
+    auto soilRun = [&](float v, double load, double soil, double firm, uint32_t bite, double sink) {
+      fresh(); P.physV = P.ground = true; P.railV = v; P.loadSpeed = load; P.sink = sink; P.biteAt = bite;
+      if (soil > 0) P.soilAt = soil / 49.75 * P.deployEnd;
+      if (firm > 0) P.firmAt = firm / 49.75 * P.deployEnd;
+      K.startAuto(NOW); while (K.seqRunning() && NOW < 250000) run(5); };
+    auto deg = [] { return P.highest() * 49.75 / P.deployEnd; };
+    const int LIM = Kedge::W_PODS_LIMIT | Kedge::W_DEPTH_LIMIT;
+    // plain ground, full to nearly empty battery, 0.100 to 0.120 N m of tail weight on the arms: always sure, never a warning
+    { int n = 0, ok = 0; for (float v : {8.4f, 8.0f, 7.6f, 7.2f, 6.8f, 6.6f}) for (double l : {0.43, 0.45, 0.48, 0.52}) for (uint32_t b : {0u, 1500u, 6000u}) {
+        soilRun(v, l, 0, 0, b, 8); n++; bool good = K.seq == DONE && K.armsOnStops == 1 && K.warn == 0 && deg() > 49;
+        if (good) ok++; else printf("     %.1f V, load speed %.2f, bite %u: arms %d warn %d at %.0f deg\n", v, l, b, K.armsOnStops, K.warn, deg()); }
+      char m[140]; snprintf(m, sizeof m, "plain ground, 8.4 to 6.6 V, light to heavy tail: %d of %d anchors on the stops, said so, no warning", ok, n); CHECK(ok == n, m); }
+    // soil that holds the arms from 19 deg on: milled through, or never passed
+    { int n = 0, lie = 0, noWarn = 0, notDone = 0; double low = 99; for (float v : {8.4f, 7.6f, 6.8f}) for (int firm = 0; firm < 2; firm++) for (double a = 19; a < 50; a += 1) for (double sk : {4.0, 8.0}) {
+        soilRun(v, 0.45, firm ? 0 : a, firm ? a : 0, 0, sk); n++; if (K.seq != DONE) notDone++;
+        if (K.armsOnStops == 1 && deg() < low) low = deg();
+        if (K.armsOnStops == 1 && deg() < 40) lie++;
+        if (K.armsOnStops != 1 && !(K.warn & LIM)) noWarn++; }
+      char m[170]; snprintf(m, sizeof m, "soil that holds the arms: %d anchors, 'on the stops' said down to %.0f deg (the count is no better), every other one has a warning", n, low);
+      CHECK(!lie && !noWarn && !notDone && low >= 40, m); }
+    // held at 30 deg: the old firmware ended this clean, and its release then stopped with PODS_JAM although the arms were up
+    { soilRun(7.6f, 0.45, 0, 30, 0, 8); std::string st = statusJson();
+      CHECK(K.seq == DONE && K.armsOnStops != 1 && (K.warn & Kedge::W_PODS_LIMIT) && st.find("\"arms_on_stops\":true") == std::string::npos, "arms held at 30 deg: ANCHORED with pods_time_limit, not 'on the stops'");
+      run(1000); K.startRelease(NOW); run(40000); CHECK(K.seq == RELEASED && K.fault == F_NONE && P.deploy <= 0, "...and the release ends released, no false PODS_JAM"); }
+    for (float ps : {155.f, 145.f}) { soilRun(7.6f, 0.45, 30, 0, 0, 8); fresh(); P.physV = P.ground = true; P.podStall = ps; P.soilAt = 935; K.startAuto(NOW); while (K.seqRunning() && NOW < 250000) run(5);
+      char m[140]; snprintf(m, sizeof m, "an arm motor hot from milling (stalls at %.0f mA, under the 160 mA line): no 'on the stops', a warning", ps); CHECK(K.seq == DONE && K.armsOnStops != 1 && (K.warn & LIM), m); }
+    // where it changes, and that it stays
+    { fresh(); CHECK(statusJson().find("\"arms_on_stops\":null") != std::string::npos, "after a power-on: null (nobody has looked)");
+      K.startAuto(NOW); run(1500); CHECK(statusJson().find("\"arms_on_stops\":false") != std::string::npos, "on the way down: false");
+      run(30000); CHECK(K.seq == DONE && statusJson().find("\"arms_on_stops\":true") != std::string::npos, "anchored: true");
+      K.stop(NOW); run(60000); CHECK(K.armsOnStops == 1, "...still true after a STOP and a minute");
+      K.key('1', 300, NOW); run(400); CHECK(K.armsOnStops == -1 && statusJson().find("\"arms_on_stops\":null") != std::string::npos, "...a pods key by hand: null");
+      K.stop(NOW); run(700); for (int i = 0; i < 100 && !logged("stalled: deploy"); i++) { K.key('!', 1500, NOW); run(50); }
+      CHECK(K.armsOnStops == 0, "...folded by hand to the stop: false"); }
+    { fresh(); K.startAuto(NOW); run(30000); K.startRelease(NOW); run(7000); int mid = K.armsOnStops; run(30000); CHECK(mid == 0 && K.seq == RELEASED && K.armsOnStops == 0, "release: false from the first move up, false when released"); }
+    { fresh(); K.startAuto(NOW); run(1500); K.stop(NOW); CHECK(K.armsOnStops == 0, "STOP on the way down: false"); }
+    { fresh(); for (int i = 0; i < 80; i++) { K.key('3', 350, NOW); K.key('1', 350, NOW); run(100); }
+      CHECK(P.deploy >= P.deployEnd && K.armsOnStops == -1 && ph() == "IDLE", "anchored by hand with the keys 3 and 1: never true (null), and the phase is not ANCHORED"); }
+    { fresh(); K.boot(F_BROWNOUT, NOW, false); P.firmAt = 950; K.stop(NOW); K.startAuto(NOW); run(40000);
+      CHECK(K.seq == DONE && K.armsOnStops == -1 && (K.warn & Kedge::W_PODS_LIMIT), "/auto after a brownout (travel not known): the first stall ends the step, but null and a warning"); }
+    { fresh(); P.ground = true; K.startAuto(NOW); while (K.seq != D_AFTER && NOW < 20000) run(5); P.biteAt = 0xFFFFFFFF; P.drillStallFwd = true; run(3000);
+      CHECK(K.seq == DONE && (K.warn & Kedge::W_DEPTH_LIMIT) && K.armsOnStops == 1, "depth_limited while the drills finish: the arms are on their stops already, stays true"); }
+    { fresh(); P.drillHeavy = true; P.soilAt = 700; K.startAuto(NOW); run(40000);
+      CHECK(K.seq == DONE && (K.warn & Kedge::W_DEPTH_LIMIT) && K.armsOnStops == 0 && P.deploy < 1400, "depth_limited on the way down: false"); }
+    // the battery plug pulled while anchored: after the power-on nothing is known, and a release must not take soil for the folded stop
+    { fresh(); P.ground = true; K.startAuto(NOW); run(30000); auto io = K.io; K = Kedge(); K.io = io; K.boot(F_NONE, NOW, true); LOG.clear(); P.deployJamBackAt = 1200; run(1000);
+      CHECK(K.armsOnStops == -1, "power cut while anchored, then power-on: null");
+      K.startRelease(NOW); run(40000);
+      CHECK(P.deploy > 1000 && (K.warn & Kedge::W_PODS_LIMIT) && !logged("done, legs stowed") && logged("look: are the pods up?"), "...a release that stalls in the soil says to look, never 'done, legs stowed'"); }
+    { fresh(); P.ground = true; K.startAuto(NOW); run(30000); auto io = K.io; K = Kedge(); K.io = io; K.boot(F_NONE, NOW, true); LOG.clear(); run(1000);
+      K.startRelease(NOW); run(40000); CHECK(K.seq == RELEASED && K.warn == 0 && P.deploy <= 0 && logged("done, legs stowed"), "...a release that comes all the way up: clean"); }
+  }
+
+  // ===================================================================================================== the leg and the battery
+  section("the leg flip at every battery voltage (speed and current from the study sim)");
+  for (float v : {8.4f, 8.0f, 7.6f, 7.2f, 7.0f, 6.8f}) {
+    fresh(); P.physV = true; P.railV = v; P.pose(175, 1); run(1500); K.startAuto(NOW); uint32_t t0 = NOW, tl = 0; while (K.seqRunning() && NOW < 240000) { run(5); if (K.seq == RT_LEG_BACK && !tl) tl = NOW; }
+    char m[160]; snprintf(m, sizeof m, "belly up at %.1f V: one leg flip of %.1f s rights it, anchored, no fault", v, (tl - t0) / 1000.0);
+    CHECK(K.seq == DONE && K.fault == F_NONE && K.rightInv == 1, m);
+    if (K.fault) printf("     %s\n", faultName(K.fault)); }
 
   // ===================================================================================================== whole mission
   section("whole mission phases");

@@ -34,6 +34,13 @@ typedef void(sh2_SensorCallback_t)(void* cookie, sh2_SensorEvent_t* pEvent);
 int sh2_setSensorCallback(sh2_SensorCallback_t* callback, void* cookie);
 void sh2_service(void);
 
+enum { SH2_RESET = 0, SH2_SHTP_EVENT = 1, SH2_GET_FEATURE_RESP = 2 };
+typedef struct sh2_AsyncEvent { uint32_t eventId; } sh2_AsyncEvent_t;
+typedef void(sh2_EventCallback_t)(void* cookie, sh2_AsyncEvent_t* pEvent);
+typedef struct sh2_Hal_s sh2_Hal_t;
+struct sh2_Hal_s { int (*write)(sh2_Hal_t* self, uint8_t* pBuffer, unsigned len); };   // 0 = not sent, try again; < 0 = error
+int sh2_open(sh2_Hal_t* hal, sh2_EventCallback_t* callback, void* cookie);
+
 // ---- sh2_SensorValue.h
 typedef struct { float x, y, z; } sh2_Accelerometer_t;
 typedef struct { float i, j, k, real; } sh2_RotationVector_t;
@@ -54,7 +61,12 @@ int sh2_decodeSensorEvent(sh2_SensorValue_t* value, const sh2_SensorEvent_t* eve
 class Adafruit_BNO08x {
  public:
   explicit Adafruit_BNO08x(int8_t resetPin = -1) { (void)resetPin; }
+  virtual ~Adafruit_BNO08x() {}
   bool begin_I2C(uint8_t addr = 0x4A, void* wire = nullptr, int32_t sensorId = 0);
   bool enableReport(sh2_SensorId_t sensor, uint32_t interval_us = 10000);
   bool wasReset();
+
+ protected:
+  virtual bool _init(int32_t sensorId);
+  sh2_Hal_t _HAL;
 };

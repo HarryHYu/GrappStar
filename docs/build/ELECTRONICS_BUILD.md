@@ -12,7 +12,7 @@ Electronics only. The printed parts have their own guides (`base/stages/` for th
 Where a step depends on a printed part, it names the page.
 
 State of the sources (22 Dec 2026): dart firmware v4.6 (`firmware/dart`), dart CAD v37 of 22 Dec (`kedge/pack_v37`), base spec
-`base/spec/D51.md` with decisions up to D59, base firmware base-3.0.4 (`firmware/base`), Jetson software as in
+`base/spec/D51.md` with decisions up to D59, base firmware `firmware/base`, Jetson software as in
 `jetson/README.md`. Every pin and voltage here was checked against the firmware source. Section 8 lists every place
 where the documents disagree and which one this guide follows.
 
@@ -428,7 +428,7 @@ unplug the LiPo and take its input leads off lead #1 (the dart buck gets its inp
    with its wires: a strip of paper still passes under its round end.
    Deploy: wires 39 red, 40 black. Leg: 41 red, 42 black.
 2. The two drill motors: cut and fold the tabs the same way, but **no leads yet**: their wires (43 to 46) first go through the
-   frame and the arm (step D13).
+   frame and the arm (step D15).
 3. Clip each motor for one second to BUCK 8V's output (LiPo in, then out): it turns. Note nothing else; direction is
    checked later in the dart. The drill motors: clips straight on the tabs.
 4. Label each lead with its wire number.
@@ -478,7 +478,7 @@ out (nothing may stick out past the deck's long edges: they slide in the frame).
   beep. 9 to 10: beeps (that is the shunt). 18 to 19: no steady beep.
 
 **D8. POWER OFF. Both decks in the tray racks, then the signal wires on deck 2 (wires 17, 23 to 25, 27, 29, 31, 33 to 38).**
-The two **tray racks** (open square frames, tool 6 of the dart's fit test print) hold the decks exactly as far apart as the
+The two **tray racks** (open square frames, `tray_rack` on the test build's plate) hold the decks exactly as far apart as the
 frame does, 6.4 mm of air between them, and leave both hands free. Slide deck 1 into them from the end, boards up, one rack
 near each end. Lay deck 2 with its boards taped on (the MP1584 in front with its input end forward, DRV#1, DRV#2, the XIAO at the
 tail with its USB socket pointing out) on the racks' upper ledges. Lead the wires up through deck 2's windows (4.4), close together, and
@@ -736,8 +736,8 @@ Alternative: take the cells out (opening the dart) and charge them in the XTAR M
 ### 5.0 What it is and in which order
 
 One motor, one motor driver board, one computer board, a small hole board with five resistors and a capacitor, and three printed
-contacts. That is all the electronics of the base. The program is `base-3.0.4` (`firmware/base`). It has run on the bare
-computer board only, never yet with a motor.
+contacts. That is all the electronics of the base. The program is in `firmware/base`. An older version has run
+on the bare computer board, never yet with a motor.
 
 1. On the table: 5.6 steps B1 to B12, with the bare motor. Then `firmware/base/BENCH_TEST.md` Part 1.
 2. When the launcher and the winch are built (`base/stages/5_all_together`): everything into the printed box, step B13. Then
@@ -767,7 +767,7 @@ The pins and resistors here are the ones of `firmware/base/WIRING.md`. If the tw
 |---|---|---|
 | ESP32-S3 DevKitC-1 | 1 | black board as long as a finger, two USB sockets side by side. Any variant works |
 | BTS7960 module (IBT-2) | 1 | board with a big black finned heat sink and four big screw terminals (B+, B-, M+, M-). Header: RPWM, LPWM, R_EN, L_EN, R_IS, L_IS, VCC, GND |
-| 12 V wiper motor | 1 | two wires used. Which two: the check in step B10 (an old note says it ran on green and red before it was rebuilt to two wires). Any third wire is never connected (tape its end) |
+| 12 V wiper motor | 1 | two wires used, red and black; the check in step B10 shows if that is right (an old note says green and red, from before it was rebuilt). Any third wire is never connected (tape its end) |
 | XT60 lead #2 with 20 A fuse | 1 | yellow plug, thick wires, built (10 A blew when the motor started; keep 20 A) |
 | XT60 Y harness | 1 | shared with the rover (step R1 if not made) |
 | Resistors 10 k x 2, 1 k, 680 R, 100 k, 22 k; 1 uF capacitor; optional 100 nF | 1 set | meter each resistor on ohms before soldering. A value is missing: the last column of the table in WIRING.md section 2 says what else will do |

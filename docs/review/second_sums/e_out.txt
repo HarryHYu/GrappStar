@@ -1,0 +1,40 @@
+1 sled stop again. A coil spring answers slowly: its wave needs sqrt(m/k) = 20 ms, the stop lasts 4 ms. So not a third of
+  the spring mass hits the ring, only a push sqrt(k m) v per spring:
+   1 springs, stated: 234 / 324 / 432 N for ring stiffness 30 / 60 / 110 MPa
+   1 springs, maker: 204 / 283 / 379 N for ring stiffness 30 / 60 / 110 MPa
+   2 springs, stated: 385 / 527 / 700 N for ring stiffness 30 / 60 / 110 MPa
+   2 springs, maker: 339 / 467 / 621 N for ring stiffness 30 / 60 / 110 MPa
+   3 springs, stated: 471 / 638 / 840 N for ring stiffness 30 / 60 / 110 MPa
+   3 springs, maker: 414 / 564 / 746 N for ring stiffness 30 / 60 / 110 MPa
+
+2 battery again: 24 short steps, most of each step turns empty; and after a 4.4 m throw and 2.2 m of tow only about 2 to 4 m are left to wind
+  draw 0.16, wind home 0.27, tow 0.54, gentle 0.06: 1.03 Wh a round
+  computer 19 W, one round each 10 min: 11 rounds; motor alone: 45
+  computer 25 W, one round each 10 min: 9 rounds; motor alone: 45
+
+3 winch with the project's friction 0.15 in MY formulas:
+  motor pair 0.82, row 0.61; 50 N: main 3.62, wheel 1.60 N m, 4.30 A; slope 17.9 N/A (project 0.72, 0.65, 3.41, 1.72, 4.51, 16.6)
+
+4 one spring sits 47 mm beside the middle, not 65:
+  47 mm: 4.32 m/s, 65 mm: 4.15 m/s (project 4.22)
+
+5 the tow pushes the sled off its stop: push = T (1.091 - cos bend), bend = 34 deg + atan(0.565 / distance)
+  stated, 2 springs  rest force 19.9 N: allowed pull at 1 / 2 / 3 / 4 / 5 m: 28 / 40 / 47 / 52 / 54 N; very far away 69 N
+  maker, 2 springs   rest force 13.5 N: allowed pull at 1 / 2 / 3 / 4 / 5 m: 19 / 27 / 32 / 35 / 37 N; very far away 46 N
+  maker, 3 springs   rest force 20.2 N: allowed pull at 1 / 2 / 3 / 4 / 5 m: 28 / 41 / 48 / 52 / 55 N; very far away 69 N
+  maker, 1 spring    rest force  6.7 N: allowed pull at 1 / 2 / 3 / 4 / 5 m: 9 / 14 / 16 / 17 / 18 N; very far away 23 N
+
+6 drill speed: 100 turns a minute is at 12 V; the dart has 7.4 V (6 to 8.4)
+  6.8 V: free 57 turns a minute, 109 mm of way at 12 mm a turn: 9.6 s free, 16.0 s at 40 % of the held torque
+  7.4 V: free 62 turns a minute, 109 mm of way at 12 mm a turn: 8.8 s free, 14.7 s at 40 % of the held torque
+  8.4 V: free 70 turns a minute, 109 mm of way at 12 mm a turn: 7.8 s free, 13.0 s at 40 % of the held torque
+
+7 leg: at the 150 mA stop the motor gives (150-25)/(180-25) x 0.21 = 0.17 N m; my slow torque on the back is 0.16 without rubbing
+
+8 the spring law against the maker's own limit point (302 mm, 38.4 N): stated 44.8 N, that is +17 %
+  for any opening force from 0 to 7 N the maker's point gives k = 0.104 to 0.127 N/mm; 0.125 needs an opening force of 0.6 N
+    opening 0.65 N, k 125 N/m: 33.8 N drawn, 4.51 J a spring, rest force of two 7.2 N
+    opening 2.50 N, k 119 N/m: 34.0 N drawn, 4.74 J a spring, rest force of two 10.7 N
+    opening 4.00 N, k 114 N/m: 34.2 N drawn, 4.93 J a spring, rest force of two 13.4 N
+    opening 5.50 N, k 109 N/m: 34.4 N drawn, 5.12 J a spring, rest force of two 16.2 N
+    opening 7.00 N, k 104 N/m: 34.6 N drawn, 5.31 J a spring, rest force of two 18.9 N

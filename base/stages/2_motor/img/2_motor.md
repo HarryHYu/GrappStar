@@ -32,8 +32,10 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 - The small screws that held the steel cover.
 - Pieces of plain PLA filament (1.75 mm), cut 40 mm long.
 - A wooden board about 40 x 20 cm (a shelf, a chopping board) and 4 wood screws 3 mm thick; or two screw clamps that hold the foot of the plate on the edge of a table.
-- A kitchen scale, some books, the 12 V battery with its fuse, vaseline or the old grease.
+- A kitchen scale, some books, sticky tape, the 12 V battery with its fuse, vaseline or the old grease.
 - Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit.
+
+> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse.
 
 ## Put it together
 
@@ -43,15 +45,13 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 4. Put the drive disc (2) on the white wheel. The pin in the middle of the wheel goes into the middle hole, the second pin of the wheel goes into the slot beside it. The disc must lie flat on the wheel.
 5. If the second pin is loose, or if you want to be sure: push the drill guide into one of the four screw holes of the disc and drill with a 2.5 mm drill through it into the white wheel. Tape round the drill 20 mm from its tip: stop when the tape touches the guide, the hole in the wheel is then 6 mm deep. Screw in an M3 x 8. Do the other three the same way. Clean out all the chips.
 6. Lay the loose ring (3) on the disc: the two blocks of the disc go into its two slots. Then the shaft (4), its two slots over the two blocks of the ring. A little vaseline on all the faces that slide.
-7. Slide the new cover over the shaft down onto the gearbox. It must lie on the gearbox's edge all round without being pressed. If it stands off, something under it is too high: stop and send a photo. Then put the old cover screws back, a little at a time, all round.
+7. Slide the new cover over the shaft down onto the gearbox. It must lie on the gearbox's edge all round without being pressed. If it stands off, something under it is too high: stop and send a photo. Then put the old cover screws back, a little at a time, all round. The holes are deep, no finger gets in there: stick each screw on the tool with a dab of vaseline.
 8. You cannot turn the shaft by hand now: the motor's gearbox holds it, and that is right. But it must still wobble a little, and move up and down when you pull and push it: between 0.3 and 1 mm. More: take the cover off and put a thin ring on the shaft (0.4 or 0.8 mm). Nothing moves: do not switch on, loosen the screws and write it down, the cover then has to be thicker.
-9. Hands away, battery on for ONE second: the shaft turns evenly. It stops or grinds: battery off, cover off, look.
-10. Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down with the long can pointing away to the side. 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)
+9. Red and black wire, a green one taped off. Hands away, battery on for ONE second: the shaft turns evenly. It stops or grinds: battery off, cover off, look.
+10. Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down. Look at the end of the shaft: the long can must point to the RIGHT. (The screws also fit turned by a third, that is wrong.) 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)
 11. Screw the foot of the plate onto the board with the 4 wood screws, about in the middle of the board.
 
 ![Cut through the middle: the wheel (white) turns the disc (blue), the ring (yellow) and the shaft (dark).](section.jpg "96 mm")
-
-> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse.
 
 ## Test 1: does it turn
 
@@ -71,15 +71,19 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 
 | The scale shows | What it means |
 |---|---|
-| 2.6 kg or more, or the three pieces of filament snap | Strong enough for three springs with plenty to spare. |
-| 1.8 to 2.6 kg | Good for two springs. For three, the small gear has to be changed first (send the number). |
-| less than 1.8 kg | Send the number. The small gear gets fewer teeth: slower, but stronger. |
+| 2.2 kg or more, or the three pieces of filament snap | Strong enough for three springs with plenty to spare. |
+| 1.5 to 2.2 kg | Good for two springs. For three, the small gear has to be changed first (send the number). |
+| less than 1.5 kg | Send the number. The small gear gets fewer teeth: slower, but stronger. |
 
 The filament is the fuse of the whole machine: if something jams, it snaps before a gear or the motor breaks. Push the old pieces out with a new one. In normal use there are two pieces, not three, and always plain PLA.
 
 ## Test 3: does it hold
 
 With the battery off, press on the end of the arm by hand. It must not turn, only move a few millimetres. That is the worm in the motor holding. The whole machine relies on this.
+
+## Before the motor goes into the launcher
+
+The electronics are tested with the bare motor on this board, never for the first time in the launcher. Put the program on the small computer board (`firmware/base/README.md`, A to C), wire it on the table (`docs/build/ELECTRONICS_BUILD.pdf`, B1 to B12), then `firmware/base/BENCH_TEST.md` part 1 and `firmware/base/CALIBRATION.md`, sections 1 and 2. No springs before that.
 
 ## Send back
 

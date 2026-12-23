@@ -12,7 +12,7 @@ from shapely.ops import unary_union
 from predict import ANCHORS, HERE, HIGH, pull, soils
 PRINT = os.path.join(HERE, "..", "print")
 ALLOW, ACROSS, INSIDE = 40.0, 15.0, 0.90                 # INSIDE: 6 walls and 20 % filling keep about 90 % of a solid section's strength (checked below)
-END, STOP = 100.0, 50.0                                  # end of a 10 kg scale, and the stop rule for pupils (N)
+END, STOP = 100.0, 50.0                                  # twice the stop rule, and the stop rule for pupils = the end of the 5 kg scale (N)
 
 
 def section(m, origin, normal, u):

@@ -1,0 +1,8 @@
+--- a/firmware/base/grappstar_base/base_logic.h
++++ b/firmware/base/grappstar_base/base_logic.h
+@@ -476,2 +476,5 @@
+     }
++    // the carriage leaves its stop while the motor should only wind: the motor wires are swapped, it draws the launcher
++    if (phase == PH_REST && w.running() && w.outDir == c.reelDir && fitted(SW_HOME) && !closed(SW_HOME) && (state == S_REEL || state == S_RETRIEVE || state == S_JOG)) {
++      phase = PH_COCKED; cockKnown = false; slackUnknown(); raise(F_SWITCH_DISAGREE, "SW_HOME opened while winding: motor wires?"); return; }
+     // SW_HOME closing while the count says drawn and no fire runs: the spring cannot let go by itself (worm and

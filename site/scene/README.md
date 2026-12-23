@@ -36,11 +36,51 @@ The canvas takes the size of its CSS box (give it width and height in CSS, for e
 | `orbit(on)` | mouse and finger may turn the object (only in `dart` and `launcher`). Off: the page scrolls as normal |
 | `highlight(id)` | lights one part, dims the others. `null` ends it |
 | `parts()` | `[{id, name, what}]` of the present mode, in plain words |
-| `still(i)` | Promise of a finished still picture of that chapter (soft light, many samples) drawn on the canvas. For pictures and for `prefers-reduced-motion` |
+| `still(i, n)` | Promise of a finished still picture of that chapter, drawn on the canvas out of `n` exposures (48 if left out). `still(-1)` finishes the picture that is there now. For pictures and for `prefers-reduced-motion` |
 | `resize()` | after a change of the canvas box (a ResizeObserver also does it) |
 | `dispose()` | frees everything |
 
 `onLabel` gets `[{id, text, x, y, visible}]`, x and y in CSS pixels from the canvas' top left corner. Draw them as HTML.
 
-With `prefers-reduced-motion` the scene shows one still for each chapter and does not move.
-If WebGL2 is missing, `createStage` throws and the canvas fires `stageerror`. If the graphics card drops the picture later, the canvas fires `stagelost`, and `stagerestored` when it is back.
+With `prefers-reduced-motion` the scene shows one still for each chapter and does not move by itself. The two close-ups can still
+be turned by hand.
+If WebGL2 is missing, `createStage` throws and the canvas fires `stageerror`. If the graphics card drops the picture later, the
+canvas fires `stagelost`, and `stagerestored` when it is back.
+
+More options: `quality` (0 to 3) and `dpr` hold one quality step, otherwise the scene measures its own frame time and picks one.
+`reducedMotion: true` asks for stills. `wheelZoom: true` lets the wheel zoom without the Ctrl key.
+The scene sleeps while it is off screen or the tab is hidden.
+
+## What is true in it and what is set dressing
+
+True: every printed part is the real mesh, every joint turns the real way, and the whole course (draw, shot, flight, landing,
+drills, pull, way home) is one run of the project's own simulation with three springs, to scale. It is **calculated**. Nothing
+of this version has been fired or tested in soil yet, and text beside the scene has to say so.
+
+- The draw takes about a minute (24 small pulls). The film shows it as a time lapse.
+- Shot and flight are in slow motion.
+- The run in the film: rail at 34 degrees, 7.3 m/s, first touch 4.9 m away, rest 5.0 m away. The 4.8 m in the texts is
+  the calculated flight at the normal speed. This throw is a little faster than the normal 7.2 m/s and so goes a little further.
+- The film shows a landing on the back, so that the turning leg has something to do: the leg throws the dart over and a drill
+  arm rolls the last bit. That is the rarer case (3 of 24 throws in the search). Mostly the dart ends on a side, and then a
+  drill arm alone rolls it upright.
+- Near side of the launcher taken away: that is a cut for the look at the gears, the orange hatched faces are cut faces.
+- Electronic boards are dressed up by hand inside the right outlines: chips and plugs are roughly right, not exact.
+- Soil, stones, grass, dust and chips are decoration. They follow the motion, they do not act on it.
+- The loose rope is smoothed a little.
+
+## Make the data again
+
+`data/` comes out of `tools/`. Nothing there writes into the project's own output folders.
+
+1. `tools/landing.py` throws the dart many times and lets the landing simulation run (a scratch folder)
+2. `tools/pick_leg.py` takes one of those runs, `tools/mission.py` makes the whole mission round it
+3. `tools/launcher_items.py` lists the screws and inserts
+4. `tools/make.sh` exports the meshes, works out how dark every corner is, thins the far and shadow versions and packs all into
+   `data/`. It takes about 3 minutes and needs nothing from outside the project but five Python packages (named in the script)
+
+The results of steps 2 and 3 lie in `tools/data/` (`mission.json.gz`, `items.json`). **After a change of the parts' shapes step 4
+is enough.** Steps 1 and 2 are for a new speed or landing, step 3 for screws in new places.
+
+Colours and materials are in `tools/looks.py` (the same as in the rendered pictures of `docs/media`), names and texts of the parts in `src/pieces.js`, cameras in `src/film.js`.
+`demo.html` shows the scene alone, with buttons and the frame time.

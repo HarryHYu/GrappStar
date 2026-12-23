@@ -1,0 +1,5 @@
+#!/bin/sh
+# NAIL_TEST.md to a one page PDF. PY = a python with markdown; needs node with playwright
+D=$(cd "$(dirname "$0")" && pwd); cd "$D"; ${PY:-python3} sketch.py; T=$(mktemp -d)
+${PY:-python3} -c "import markdown;open('$T/a.html','w').write('<meta charset=utf-8><base href=\"file://$D/\"><style>body{font:9.4pt/1.27 sans-serif}h1{font-size:14pt;margin:0 0 4px}p{margin:4px 0}ol{margin:3px 0;padding-left:18px}td,th{font-size:9.4pt}img{width:360px;float:right;margin-left:8px}td,th{border:1px solid #888;padding:2px 5px;text-align:left}table{border-collapse:collapse;width:100%;margin:4px 0;clear:none}table:last-of-type td{height:21px}</style>'+markdown.markdown(open('NAIL_TEST.md').read(),extensions=['tables']))"
+node -e "const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://$T/a.html');await p.pdf({path:'NAIL_TEST.pdf',format:'A4',margin:{top:'10mm',bottom:'9mm',left:'12mm',right:'12mm'}});await b.close()})()"; pdfinfo NAIL_TEST.pdf | grep Pages; rm -rf "$T"

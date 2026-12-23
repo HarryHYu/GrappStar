@@ -4,7 +4,7 @@ python sand_day.py sand_day.csv    compares your pulls with it, writes sand_day.
 Columns as in ../anchor_tests: soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note"""
 import csv, json, math, os, statistics as st, sys
 G = 9.81; H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "prediction_sand.json"); MASS = (2, 5, 10); ENOUGH = 5
-COL = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(","); ANCH = ("light scoop", "flat plough"); SOIL = ("dry sand", "firm sand")
+COL = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(","); ANCH = ("one scoop", "flat plough"); SOIL = ("dry sand", "firm sand")
 def need(m):
     """kg on the scale for the printed cart (7 cm wheels, locked, dug in to the axles): sand_short.locked.  The first version, 0.57 x weight from one jerked car, is withdrawn (24 Dec 2026)"""
     from sand_short import locked
@@ -12,9 +12,9 @@ def need(m):
 def prediction():
     P = {}
     for m, lo, hi in zip(MASS, (.8, .8, .8), (3.0, 2.3, 2.1)): P[f"cart {m} kg"] = [round(need(m), 1), round(lo*m, 1), round(hi*m, 1)]
-    s = json.load(open(os.path.join(H, "../anchor_c/prediction_scoop.json")))["from_60_to_120cm"]["dry sand"]
+    s = json.load(open(os.path.join(H, "../one_scoop/prediction_one_scoop.json")))["from_60_to_120cm"]["dry sand"]
     q = json.load(open(os.path.join(H, "../anchor_tests/prediction.json")))["pieces"]["flat_plough"]["sand_dry"]
-    P["light scoop"] = [min(x, 5.0) for x in s]; P["flat plough"] = [round(q[k]/G, 2) for k in ("best", "low", "high")]
+    P["one scoop"] = [min(x, 7.0) for x in s]; P["flat plough"] = [round(q[k]/G, 2) for k in ("best", "low", "high")]
     P["ratio"] = {f"{n} / {m} kg": [round(P[n][0]/P[f"cart {m} kg"][0], 2), round(P[n][1]/P[f"cart {m} kg"][2], 2), round(P[n][2]/P[f"cart {m} kg"][1], 2)] for n in ANCH for m in MASS}
     P["withdrawn"] = "first version of 24 Dec: cart 2 / 5 / 10 kg = 1.5 / 3.2 / 6.2 kg, too low for wheels that do not turn"
     P["note"] = "[best, low, high] in kg on the scale, loose dry sand. Calculated or guessed, made before any pull. Firm sand: no prediction, the sums say it either bites or skates."
@@ -73,15 +73,15 @@ def report(rows, P):
     return o
 def selftest():
     import tempfile
-    mk = lambda sc: "# INVENTED\n"+",".join(COL)+"\n"+"".join(f"dry sand,{r},cart {m} kg,{m*.6:.2f},,out,\n" for r in range(1, 6) for m in MASS)+"".join(f"{s},{r},{n},0.1,{k},out,\n" for r in range(1, 6) for s, n, k in (("dry sand", "light scoop", sc), ("firm sand", "light scoop", 0), ("dry sand", "flat plough", .4)))
+    mk = lambda sc: "# INVENTED\n"+",".join(COL)+"\n"+"".join(f"dry sand,{r},cart {m} kg,{m*.6:.2f},,out,\n" for r in range(1, 6) for m in MASS)+"".join(f"{s},{r},{n},0.1,{k},out,\n" for r in range(1, 6) for s, n, k in (("dry sand", "one scoop", sc), ("firm sand", "one scoop", 0), ("dry sand", "flat plough", .4)))
     def go(t):
         with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as f: f.write(t)
         try: return read(f.name)
         finally: os.unlink(f.name)
-    R = go(mk(3.6)); assert abs(st.median(ratios(R, "dry sand", "light scoop", 2)[0])-3) < 1e-6 and "YES" in verdict(ratios(R, "dry sand", "light scoop", 2)[0])
-    assert "just about" in verdict(ratios(R, "dry sand", "light scoop", 5)[0]) and "NO" in verdict(ratios(R, "dry sand", "light scoop", 10)[0]) and "NO" in verdict(ratios(R, "firm sand", "light scoop", 2)[0])
-    assert "no verdict" in verdict(ratios([p for p in R if p["round"] != "5"], "dry sand", "light scoop", 2)[0]) and len(report(R, prediction())) == 18
-    for bad in (mk(3.6).replace("cart 2 kg", "cart 3 kg", 1), mk(3.6)+"dry sand,1,cart 2 kg,1,,out,\n", mk(3.6)+"dry sand,9,light scoop,1,,out,\n", mk(99)):
+    R = go(mk(3.6)); assert abs(st.median(ratios(R, "dry sand", "one scoop", 2)[0])-3) < 1e-6 and "YES" in verdict(ratios(R, "dry sand", "one scoop", 2)[0])
+    assert "just about" in verdict(ratios(R, "dry sand", "one scoop", 5)[0]) and "NO" in verdict(ratios(R, "dry sand", "one scoop", 10)[0]) and "NO" in verdict(ratios(R, "firm sand", "one scoop", 2)[0])
+    assert "no verdict" in verdict(ratios([p for p in R if p["round"] != "5"], "dry sand", "one scoop", 2)[0]) and len(report(R, prediction())) == 18
+    for bad in (mk(3.6).replace("cart 2 kg", "cart 3 kg", 1), mk(3.6)+"dry sand,1,cart 2 kg,1,,out,\n", mk(3.6)+"dry sand,9,one scoop,1,,out,\n", mk(99)):
         try: go(bad); raise SystemExit("a wrong table was taken")
         except ValueError: pass
     print("selftest ok")

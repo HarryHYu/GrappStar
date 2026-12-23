@@ -289,7 +289,7 @@ def templates(sc):
 
 def predictions():
     """What the models say, read out of analyse.py without running it, so that phone and laptop can never promise different things."""
-    want = {"G", "MODEL", "R_CORE", "R_FULL", "LINE_MM2", "SOIL", "WRONG", "STICK_WRONG", "BITE", "FIRST_MM", "CLEAR"}
+    want = {"G", "MODEL", "R_CORE", "R_FULL", "LINE_MM2", "SOIL", "WRONG", "STICK_WRONG", "BITE", "FIRST_MM", "CLEAR", "SMALL"}
     out, tree = {}, ast.parse(open(os.path.join(KIT, "analyse.py"), encoding="utf-8").read())
     for a in (n for n in tree.body if isinstance(n, ast.Assign)):
         names = [x.id for x in (a.targets[0].elts if isinstance(a.targets[0], ast.Tuple) else a.targets)]
@@ -309,8 +309,9 @@ def enter_html(sc):
     js = lambda v: json.dumps(v, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
     src = lambda n: open(os.path.join(HERE, n), encoding="utf-8").read().rstrip("\n")
     page = src("enter_page.html") + "\n"
-    words = {t["id"]: read_md(os.path.join(KIT, "protocols", t["file"] + ".md"))[0] for t in sc["tests"]}
-    for mark, text in (("/*SCHEMA*/null", js(sc)), ("/*PREDICTIONS*/null", js(predictions())), ("/*SKETCHES*/null", js({t["id"]: sketches.svg(t["id"]) for t in sc["tests"]})),
+    big = [t for t in sc["tests"] if "sheet" not in t]                               # the small tests (S1, S2, ...) have their paper elsewhere
+    words = {t["id"]: read_md(os.path.join(KIT, "protocols", t["file"] + ".md"))[0] for t in big}
+    for mark, text in (("/*SCHEMA*/null", js(sc)), ("/*PREDICTIONS*/null", js(predictions())), ("/*SKETCHES*/null", js({t["id"]: sketches.svg(t["id"]) for t in big})),
                        ("/*WORDS*/null", js(words)), ("/*SUMS*/", src("enter_sums.js")), ("/*GUIDE*/", src("enter_words.js")), ("/*APP*/", src("enter_app.js"))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
@@ -325,8 +326,8 @@ def main():
     sc = schema()
     prot = os.path.join(KIT, "protocols")
     os.makedirs(os.path.join(prot, "sketches"), exist_ok=True)
-    docs = {}
-    for t in sc["tests"]:
+    docs, big = {}, [t for t in sc["tests"] if "sheet" not in t]
+    for t in big:
         path = os.path.join(prot, t["file"] + ".md")
         words, d = read_md(path)
         open(path, "w", encoding="utf-8").write(words + "\n" + MARK + "\n\n" + md_table(t["id"]))
@@ -336,7 +337,7 @@ def main():
     enter_page(sc)
     if "--no-pdf" not in sys.argv:
         st = pdf_styles()
-        for t in sc["tests"]:
+        for t in big:
             build_pdf([(t["id"], docs[t["id"]])], os.path.join(prot, t["file"] + ".pdf"), docs[t["id"]]["title"], st)
         build_pdf([(i, docs[i]) for i in ORDER], os.path.join(prot, "ALL_SHEETS.pdf"), "GrappStar test kit, all sheets", st)
     print("done")

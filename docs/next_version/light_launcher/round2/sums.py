@@ -1,7 +1,7 @@
 """Hand sums: strength, winch, tipping, throw.  Everything CALCULATED from the drawing; loads and allowed stresses marked G are GUESSED.  python sums.py
 Allowed for solid PLA (G): 25 MPa across the layers, 40 MPa along them."""
 import math, os
-DR = float(os.environ.get('STROKE', 163))                      # draw in mm
+DR = float(os.environ.get('STROKE', 212))                      # draw in mm
 F_SP = 4+.114*(DR+23.8); PULL = 30.; ACROSS, ALONG = 25., 40.; R = []
 def bend(M, b, h): return 6*M/(b*h*h)                          # N mm, b wide, h in the direction of bending
 def st(name, s, ok): R.append((ok/s, name, s, ok))

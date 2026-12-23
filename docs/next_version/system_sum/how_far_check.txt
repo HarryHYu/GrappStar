@@ -1,0 +1,16 @@
+of 100, plain (scoop a quarter weaker)
+share 0.3 2 kg, need  8.4 N: 2.1 m  74 (69) | 2.4 m  88 (84) | 3.0 m  88 (86) | 3.6 m  88 (86)
+share 0.3 3 kg, need 11.4 N: 2.1 m  68 (61) | 2.4 m  84 (81) | 3.0 m  86 (86) | 3.6 m  86 (86)
+share 0.3 5 kg, need 17.3 N: 2.1 m  56 (48) | 2.4 m  74 (64) | 3.0 m  81 (72) | 3.6 m  81 (72)
+share 0.5 2 kg, need 14.1 N: 2.1 m  62 (54) | 2.4 m  81 (72) | 3.0 m  86 (81) | 3.6 m  86 (81)
+share 0.5 3 kg, need 19.0 N: 2.1 m  54 (45) | 2.4 m  72 (57) | 3.0 m  81 (68) | 3.6 m  81 (68)
+share 0.5 5 kg, need 28.8 N: 2.1 m  44 (27) | 2.4 m  51 (33) | 3.0 m  68 (47) | 3.6 m  68 (48)
+share 0.8 2 kg, need 22.5 N: 2.1 m  51 (43) | 2.4 m  67 (49) | 3.0 m  77 (67) | 3.6 m  77 (68)
+share 0.8 3 kg, need 30.4 N: 2.1 m  43 (22) | 2.4 m  49 (29) | 3.0 m  67 (43) | 3.6 m  67 (44)
+share 0.8 5 kg, need 46.1 N: 2.1 m  15 (6) | 2.4 m  23 (11) | 3.0 m  36 (18) | 3.6 m  37 (22)
+TIPPING, N at which the rear lifts, line level: theirs (rover alone, 12 cm) | whole weight, 12 cm | whole weight, dug in | dug in and line 9 degrees down, 17 cm ahead
+  2 kg: 16 | 23 | 40 | 29 || need at share 0.3 / 0.5 / 0.8: [8, 14, 23]
+  3 kg: 29 | 38 | 70 | 50 || need at share 0.3 / 0.5 / 0.8: [11, 19, 30]
+  5 kg: 61 | 72 | 144 | 101 || need at share 0.3 / 0.5 / 0.8: [17, 29, 46]
+way left, throw - 0.18 - 0.8 - digging:  {2.1: (0.72, 0.06), 2.4: (1.02, 0.26), 3.0: (1.62, 0.76), 3.6: (2.22, 1.16)}
+all together 0.54 | mass 0.866

@@ -39,63 +39,109 @@
   };
   G.start = () => { G.use('js/site.js'); if (first) G.use(first); };
 })();
-grappstar.parts = {"scene.json": [0], "scene.bin": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]};
+grappstar.parts = {"scene.json": [0], "scene.bin": [1, 2, 3, 4, 5], "launcher.bin": [6, 7, 8, 9, 10, 11, 12]};
 grappstar.def('js/bench.js', (__out, __use, __load, fetch) => { 'use strict';
-// The close-up of one machine: turn it, take it apart, tap a part for its name.
-const { $, $$ } = __use('js/site.js');
-const { startStage, nameTags } = __use('js/stage-loader.js');
+// The close-up of one machine: turn it, take it apart, tap a part or its name. The names are in the page itself (build.py).
+const { $, $$, calm, clamp } = __use('js/site.js');
+const { startStage } = __use('js/stage-loader.js');
 
 async function bench(root, mode) {
-  const canvas = $('canvas.gl', root), labels = $('.labels', root), pick = $('.pick', root), told = $('.told', root);
-  const slider = $('input[type=range]', root), turn = $('.turn', root);
-  const idle = told.innerHTML;
-  let held = null, stage = null;
+  const canvas = $('canvas.gl', root), box = $('.labels', root), pick = $('.pick', root), told = $('.told', root), slider = $('input[type=range]', root), more = $('.more', root);
+  const names = $$('button[data-id]', pick), main = names.filter(b => !b.hidden).map(b => b.dataset.id), idle = told.innerHTML, moreText = more.textContent;
+  let held = null, stage = null, all = false;
 
-  const labelsOn = nameTags(labels, canvas, l => held ? held === l.id : +slider.value > .35);
-  const fail = () => {
-    root.classList.add('off');
-    const img = $('.poster', root); if (img.dataset.still) img.src = img.dataset.still;            // a finer picture than the one that fits the 3D view
-    $('.controls', root).hidden = true;
-    told.textContent = 'A picture instead of the 3D model: this browser cannot show it.';
+  const show = () => {
+    names.forEach(b => { b.hidden = !(all || main.includes(b.dataset.id) || b.dataset.id === held); b.setAttribute('aria-pressed', b.dataset.id === held); });
+    more.setAttribute('aria-expanded', all);
+    more.textContent = all ? 'Main parts only' : moreText;
   };
-
-  stage = await startStage(canvas, { fail, onLabel: labelsOn, theme: 'studio', onProgress() {} });
-  if (!stage) return null;
-  const coarse = matchMedia('(pointer:coarse)').matches;
-  stage.mode(mode);
-  stage.orbit(!coarse);
-  const open = () => { stage.explode(+slider.value); root.classList.toggle('apart', slider.value / slider.max > .25); };
-  open();
-  root.classList.add('on');
-  slider.addEventListener('input', open);
-
-  const parts = stage.parts();
-  pick.innerHTML = parts.map(p => `<button type="button" data-id="${p.id}" aria-pressed="false">${p.name}</button>`).join('');
   const hold = id => {
     held = id;
-    stage.highlight(id);
-    $$('button', pick).forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
-    const p = parts.find(q => q.id === id);
-    labelsOn();
-    told.innerHTML = p ? `<b>${p.name}.</b> ${p.what}` : idle;
+    stage?.highlight(id);
+    show();
+    const b = names.find(q => q.dataset.id === id);
+    told.innerHTML = b ? `<b>${b.textContent}.</b> ${b.dataset.what}` : idle;
+    // the name comes into sight in its row or list; the page itself stays where it is
+    if (b) pick.scrollTo({ left: b.offsetLeft - (pick.clientWidth - b.offsetWidth) / 2, top: b.offsetTop - (pick.clientHeight - b.offsetHeight) / 2, behavior: calm ? 'auto' : 'smooth' });
+    tags();
   };
   pick.addEventListener('click', e => {
     const b = e.target.closest('button');
-    if (b) hold(held === b.dataset.id ? null : b.dataset.id);
+    if (!b) return;
+    if (b === more) { all = !all; show(); tags(); } else hold(held === b.dataset.id ? null : b.dataset.id);
   });
 
-  // on a phone a finger scrolls the page until one asks to turn the object
-  if (turn && coarse) {
-    let on = false;
-    const put = () => {
-      stage.orbit(on);
-      canvas.style.touchAction = on ? 'none' : 'pan-y';
-      turn.textContent = on ? 'Done turning' : 'Turn it with a finger';
-    };
-    turn.hidden = false;
-    put();
-    turn.addEventListener('click', () => { on = !on; put(); });
-  }
+  // The names on the picture stand in two columns beside the machine, each with a thin line to its part, so that they cover nothing.
+  const lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), tag = new Map();
+  box.append(lines);
+  let list = [], run = 0;
+  const tags = (now = list) => { list = now; if (!run) run = requestAnimationFrame(place); };
+  const place = () => {
+    run = 0;
+    const w = box.clientWidth, h = box.clientHeight, slim = w < 640;
+    const seen = list.filter(l => l.visible && (held ? l.id === held : !slim && +slider.value > .35 && (all || main.includes(l.id))));
+    const x0 = Math.min(...seen.map(l => l.x)), x1 = Math.max(...seen.map(l => l.x)), mid = (x0 + x1) / 2;
+    for (const l of seen) {
+      let t = tag.get(l.id);
+      if (!t) { t = { el: document.createElement('span'), y: null, side: 0 }; t.el.textContent = l.text; box.append(t.el); tag.set(l.id, t); t.w = t.el.offsetWidth; }
+      if (!t.side || (l.x - mid) * t.side < -36) t.side = l.x < mid ? -1 : 1;       // it changes its column only when the part is clearly on the other side
+      if (held) t.side = l.x + 34 + t.w > w - 10 ? -1 : 1;
+      t.l = l;
+    }
+    let moving = false, d = '';
+    for (const side of [-1, 1]) {
+      const col = seen.map(l => tag.get(l.id)).filter(t => t.side === side).sort((a, b) => a.l.y - b.l.y), gap = 34, top = 24, foot = h - (slim ? 84 : 40);
+      let y = top;
+      col.forEach(t => { t.to = y = Math.max(y, held ? t.l.y - 46 : t.l.y); y += gap; });
+      for (let i = col.length - 1, lim = foot; i >= 0; i--, lim -= gap) col[i].to = Math.min(col[i].to, lim);
+      for (const t of col) {
+        t.y = t.y === null || calm ? t.to : t.y + (t.to - t.y) * .22;
+        if (Math.abs(t.to - t.y) > .5) moving = true; else t.y = t.to;
+        const edge = held ? t.l.x + side * 34 : side < 0 ? x0 - 54 : x1 + 54, x = clamp(side < 0 ? edge - t.w : edge, 10, w - t.w - 10);
+        t.el.style.transform = `translate(${x.toFixed(1)}px,${(t.y - 14).toFixed(1)}px)`;
+        const a = side < 0 ? x + t.w : x;
+        d += `M${a.toFixed(1)} ${t.y.toFixed(1)}h${side * -10}L${t.l.x.toFixed(1)} ${t.l.y.toFixed(1)}m-2.500 0a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0-5 0`;
+      }
+    }
+    for (const [id, t] of tag) { const on = seen.some(l => l.id === id); t.el.classList.toggle('on', on); if (!on) t.y = null; }
+    lines.innerHTML = `<path d="${d}"/>`;
+    if (moving) run = requestAnimationFrame(place);
+  };
+
+  // without 3D: a film of the machine turning, and the names still work
+  const fail = () => {
+    root.classList.add('off');
+    const img = $('.poster', root), v = document.createElement('video');
+    Object.assign(v, { src: img.dataset.film, muted: true, loop: true, playsInline: true, controls: true, autoplay: !calm, poster: img.src, className: 'poster' });
+    v.setAttribute('aria-label', img.alt + ', turning');
+    v.addEventListener('error', () => v.replaceWith(img), { once: true });
+    img.replaceWith(v);
+    slider.parentElement.hidden = true;
+    told.textContent = 'A film instead of the 3D model, because this browser cannot show it. The names still say what each part does.';
+  };
+
+  stage = await startStage(canvas, { fail, onLabel: tags, theme: 'studio', onProgress() {} });
+  if (!stage) return null;
+  stage.mode(mode);
+  stage.orbit(true);
+  canvas.style.touchAction = 'pan-y';                 // a finger that moves sideways turns the machine, up and down still scrolls the page
+  const open = () => { stage.explode(+slider.value); root.classList.toggle('apart', +slider.value > .25); tags(); };
+  open();
+  if (held) stage.highlight(held);
+  root.classList.add('on');
+  slider.addEventListener('input', open);
+
+  // a tap on the machine picks the part under the finger, and lets it go when nothing is there
+  let from = null;
+  canvas.addEventListener('pointerdown', e => { from = e.isPrimary ? [e.clientX, e.clientY, e.timeStamp] : null; });
+  canvas.addEventListener('pointerup', e => {
+    if (!from || Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 7 || e.timeStamp - from[2] > 600) return;
+    const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let id = null;
+    if (stage.pick) id = stage.pick(x, y);
+    else { let best = 60; for (const l of list) { const q = Math.hypot(l.x - x, l.y - y); if (l.visible && q < best) { best = q; id = l.id; } } }
+    hold(id && names.some(b => b.dataset.id === id) && id !== held ? id : null);
+  });
   return stage;
 }
 Object.assign(__out, { bench });
@@ -104,7 +150,7 @@ grappstar.def('js/dart-page.js', (__out, __use, __load, fetch) => { 'use strict'
 // The dart's page: the close-up, the way of the pull through the dart, and how it stands up.
 const DART = __use('js/shapes-dart.js').default;
 const LANDINGS = __use('js/data-landings.js').default;
-const { $, $$, calm, clamp, dartSVG } = __use('js/site.js');
+const { $, $$, calm, clamp, smooth, dartSVG } = __use('js/site.js');
 const { bench } = __use('js/bench.js');
 const { holds } = __use('js/holds.js');
 
@@ -155,23 +201,58 @@ bench($('.bench'), 'dart');
   draw();
 }
 
-// ---------- how it stands up: 80 simulated landings, each at the angle it came to rest, further out = slower
+// ---------- how it stands up: 80 simulated landings, each at the angle it came to rest, further out = slower.
+// The dart in the middle, seen end on, lies the way it landed and does the push of the leg, about four times as fast as calculated.
 {
   const small = matchMedia('(max-width:640px)').matches ? 13 : 8.5;
-  const svg = $('.stand svg'), tip = $('.stand .say'), R = t => 26 + t * 7.2, idle = tip.textContent;
+  const svg = $('.stand svg'), tip = $('.stand .say'), R = t => 26 + t * 7.2;
   const at = (roll, t) => { const a = (roll + 90) * Math.PI / 180; return [Math.cos(a) * R(t), Math.sin(a) * R(t)]; };
   svg.innerHTML = [5, 10, 15].map(t => `<circle r="${R(t)}" fill="none" stroke="currentColor" stroke-opacity=".35"/><text x="${R(t) * .7071 + 3}" y="${-R(t) * .7071 - 3}" font-size="${small - 1}">${t} s</text>`).join('')
-    + `<g><rect x="-13" y="-8.600" width="26" height="17.200" rx="3" fill="currentColor"/><rect x="-9" y="-10.500" width="18" height="3" rx="1.500" fill="var(--mark)"/><path d="M-16-4h3v7h-3zM13-4h3v7h-3z" fill="currentColor"/></g>`
+    + `<path d="M-33 21.500H33" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/><g data-dart><path data-leg stroke="var(--mark)" stroke-width="4" stroke-linecap="round"/><rect x="-15" y="-10" width="30" height="20" rx="4" fill="currentColor"/><circle cx="-16" r="5.500" fill="var(--mark)"/><circle cx="16" r="5.500" fill="var(--mark)"/><rect x="-7" y="-12" width="14" height="3.500" rx="1.700" fill="currentColor"/></g>`
     + LANDINGS.map(([roll, t], i) => { const [x, y] = at(roll, t); return `<circle data-i="${i}" cx="${x}" cy="${y}" r="2.900" fill="none" stroke="currentColor" stroke-width="1.500"/>`; }).join('')
     + `<text y="${163 + small * .6}" font-size="${small}" text-anchor="middle">landed on its belly</text><text y="${small > 9 ? -164 : -162}" font-size="${small}" text-anchor="middle">landed on its back</text>`;
-  svg.addEventListener('pointermove', e => {
+  const dart = $('[data-dart]', svg), leg = $('[data-leg]', svg), marks = $$('[data-i]', svg);
+  // roll in degrees, out: how far the leg stands out of the back, in drawing units. The lowest point always touches the ground line.
+  const lie = (roll, out) => {
+    const c = Math.cos(roll * Math.PI / 180), n = Math.abs(Math.sin(roll * Math.PI / 180));
+    const low = Math.max(21.5 * n, 10 * Math.abs(c) + 5 * n, out > .5 ? -(12 + out) * c : 0);
+    dart.setAttribute('transform', `translate(0 ${(20.7 - low).toFixed(2)}) rotate(${roll.toFixed(1)})`);
+    leg.setAttribute('d', out > .5 ? `M0 -10V${(-12 - out).toFixed(1)}` : '');
+  };
+  let run = 0, now = -1;
+  const show = i => {
+    if (i === now) return;
+    now = i;
+    cancelAnimationFrame(run);
+    const [roll, t] = LANDINGS[i], back = Math.abs(roll) > 60, len = t * 250, t0 = performance.now();
+    marks.forEach((m, k) => { m.classList.toggle('now', k === i); });
+    tip.textContent = `Came to rest ${Math.abs(roll)} degrees from belly down, upright after ${t} seconds.`;
+    if (calm) return lie(roll, back ? 16 : 0);
+    const step = n => {
+      const k = clamp((n - t0) / len), out = back ? 20 * smooth(k, .12, .5) * (1 - smooth(k, .86, 1)) : 0;
+      lie(roll * (1 - smooth(k, back ? .42 : .25, back ? .84 : .7)), out);
+      if (k < 1) run = requestAnimationFrame(step);
+    };
+    run = requestAnimationFrame(step);
+  };
+  const near = e => {
     const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
     const q = p.matrixTransform(svg.getScreenCTM().inverse());
-    let best = 9, hit = null;
-    for (const l of LANDINGS) { const [x, y] = at(l[0], l[1]), d = Math.hypot(x - q.x, y - q.y); if (d < best) { best = d; hit = l; } }
-    tip.textContent = hit ? `Came to rest ${Math.abs(hit[0])} degrees from belly down, upright after ${hit[1]} seconds.` : idle;
-  });
-  svg.addEventListener('pointerleave', () => { tip.textContent = idle; });
+    let best = e.type === 'pointerdown' ? 16 : 9, hit = -1;
+    LANDINGS.forEach((l, i) => { const [x, y] = at(l[0], l[1]), d = Math.hypot(x - q.x, y - q.y); if (d < best) { best = d; hit = i; } });
+    if (hit < 0) return;
+    if (e.type === 'pointerdown') now = -1;
+    show(hit);
+  };
+  svg.addEventListener('pointermove', near);
+  svg.addEventListener('pointerdown', near);
+  // by button, one after the other, the slow ones on the back first
+  const order = LANDINGS.map((l, i) => i).sort((a, b) => (Math.abs(LANDINGS[b][0]) > 120) - (Math.abs(LANDINGS[a][0]) > 120));
+  let next = 0;
+  $('.stand .again').addEventListener('click', () => show(order[next++ % order.length]));
+  lie(0, 0);
+  // the first one plays by itself when the ring comes into view
+  if (!calm) new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (now < 0) show(order[next++]); } }, { threshold: .7 }).observe(svg);
 }
 });
 grappstar.def('js/data-landings.js', (__out, __use, __load, fetch) => { 'use strict';
@@ -180,11 +261,85 @@ __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-1
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"7a53b6fa8873"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"8fde8378c498"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"56bd0b5202a3"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"d4fed00930a3"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"0057dc366d5e"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"5c163483448b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"bacc19d2428b"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"b8f30f326db8"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"56bd0b5202a3"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"d4fed00930a3"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"0057dc366d5e"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"5c163483448b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
 __out.default = [{"say":"1.7","range":1.676,"apex":0.688,"v":3.821,"t":0.573,"p":[[0.076,0.469],[0.139,0.509],[0.202,0.546],[0.264,0.578],[0.326,0.606],[0.388,0.63],[0.449,0.65],[0.51,0.666],[0.57,0.677],[0.63,0.685],[0.69,0.688],[0.749,0.687],[0.807,0.682],[0.865,0.672],[0.922,0.659],[0.979,0.641],[1.035,0.62],[1.09,0.594],[1.145,0.564],[1.199,0.53],[1.252,0.493],[1.304,0.451],[1.356,0.405],[1.406,0.355],[1.456,0.301],[1.505,0.244],[1.553,0.182],[1.6,0.117],[1.646,0.047],[1.676,0]],"f":[[[-0.213,0.274],[0.076,0.469]],[[-0.213,0.274],[0.202,0.546]],[[-0.213,0.274],[0.326,0.606]],[[-0.213,0.274],[0.449,0.65]],[[-0.213,0.274],[0.57,0.677]],[[-0.213,0.274],[0.69,0.688]],[[-0.213,0.274],[0.807,0.682]],[[-0.213,0.274],[0.922,0.659]],[[-0.213,0.274],[0.456,0.459],[1.035,0.62]],[[-0.213,0.274],[0.558,0.439],[1.145,0.564]],[[-0.213,0.274],[0.658,0.404],[1.252,0.493]],[[-0.213,0.274],[0.758,0.355],[1.356,0.405]],[[-0.213,0.274],[0.856,0.292],[1.456,0.301]],[[-0.213,0.274],[0.954,0.214],[1.553,0.182]],[[-0.213,0.274],[0.455,0.193],[1.051,0.121],[1.646,0.047]],[[-0.213,0.274],[0.488,0.173],[1.082,0.088],[1.676,0]]]},{"say":"3.5","range":3.505,"apex":1.012,"v":6.034,"t":0.77,"p":[[0.076,0.469],[0.176,0.534],[0.275,0.595],[0.374,0.652],[0.473,0.705],[0.571,0.754],[0.669,0.798],[0.766,0.838],[0.862,0.874],[0.959,0.906],[1.054,0.934],[1.15,0.957],[1.244,0.976],[1.338,0.991],[1.432,1.002],[1.525,1.009],[1.618,1.012],[1.709,1.01],[1.801,1.005],[1.891,0.995],[1.981,0.981],[2.071,0.963],[2.16,0.941],[2.248,0.915],[2.335,0.885],[2.421,0.85],[2.507,0.812],[2.592,0.77],[2.676,0.723],[2.759,0.673],[2.842,0.618],[2.924,0.56],[3.005,0.498],[3.085,0.431],[3.164,0.361],[3.242,0.287],[3.319,0.209],[3.395,0.127],[3.47,0.042],[3.505,0]],"f":[[[-0.213,0.274],[0.076,0.469]],[[-0.213,0.274],[0.275,0.595]],[[-0.213,0.274],[0.473,0.705]],[[-0.213,0.274],[0.669,0.798]],[[-0.213,0.274],[0.338,0.582],[0.862,0.874]],[[-0.213,0.274],[0.522,0.656],[1.054,0.934]],[[-0.213,0.274],[0.704,0.716],[1.244,0.976]],[[-0.213,0.274],[0.883,0.76],[1.432,1.002]],[[-0.213,0.274],[0.505,0.563],[1.061,0.788],[1.618,1.012]],[[-0.213,0.274],[0.673,0.595],[1.237,0.8],[1.801,1.005]],[[-0.213,0.274],[0.839,0.614],[1.41,0.798],[1.981,0.981]],[[-0.213,0.274],[0.426,0.454],[1.004,0.618],[1.581,0.78],[2.16,0.941]],[[-0.213,0.274],[0.584,0.466],[1.167,0.606],[1.751,0.747],[2.335,0.885]],[[-0.213,0.274],[0.741,0.463],[1.329,0.581],[1.918,0.697],[2.507,0.812]],[[-0.213,0.274],[0.897,0.448],[1.49,0.542],[2.083,0.634],[2.676,0.723]],[[-0.213,0.274],[0.457,0.351],[1.053,0.42],[1.649,0.488],[2.245,0.555],[2.842,0.618]],[[-0.213,0.274],[0.61,0.334],[1.208,0.377],[1.807,0.42],[2.406,0.461],[3.005,0.498]],[[-0.213,0.274],[0.764,0.302],[1.364,0.32],[1.964,0.337],[2.564,0.351],[3.164,0.361]],[[-0.213,0.274],[0.919,0.258],[1.519,0.249],[2.119,0.239],[2.719,0.226],[3.319,0.209]],[[-0.213,0.274],[0.476,0.233],[1.075,0.199],[1.674,0.163],[2.273,0.126],[2.872,0.086],[3.47,0.042]],[[-0.213,0.274],[0.513,0.224],[1.112,0.183],[1.71,0.141],[2.309,0.098],[2.907,0.051],[3.505,0]]]},{"say":"4.8","range":4.786,"apex":1.248,"v":7.243,"t":0.883,"p":[[0.076,0.469],[0.196,0.548],[0.315,0.622],[0.434,0.693],[0.553,0.759],[0.671,0.821],[0.788,0.879],[0.905,0.932],[1.022,0.982],[1.138,1.027],[1.253,1.068],[1.368,1.104],[1.482,1.137],[1.596,1.165],[1.709,1.189],[1.822,1.209],[1.934,1.225],[2.046,1.237],[2.156,1.244],[2.267,1.248],[2.376,1.247],[2.485,1.242],[2.594,1.233],[2.701,1.22],[2.808,1.202],[2.914,1.181],[3.019,1.155],[3.124,1.126],[3.228,1.092],[3.332,1.055],[3.434,1.013],[3.536,0.967],[3.636,0.917],[3.736,0.863],[3.836,0.806],[3.934,0.744],[4.031,0.678],[4.127,0.608],[4.223,0.535],[4.317,0.457],[4.411,0.376],[4.503,0.291],[4.595,0.201],[4.685,0.109],[4.775,0.012],[4.786,0]],"f":[[[-0.213,0.274],[0.076,0.469]],[[-0.213,0.274],[0.315,0.622]],[[-0.213,0.274],[0.553,0.759]],[[-0.213,0.274],[0.788,0.879]],[[-0.213,0.274],[0.501,0.683],[1.022,0.982]],[[-0.213,0.274],[0.725,0.782],[1.253,1.068]],[[-0.213,0.274],[0.413,0.592],[0.947,0.865],[1.482,1.137]],[[-0.213,0.274],[0.626,0.673],[1.167,0.931],[1.709,1.189]],[[-0.213,0.274],[0.837,0.739],[1.385,0.982],[1.934,1.225]],[[-0.213,0.274],[0.491,0.562],[1.046,0.79],[1.601,1.018],[2.156,1.244]],[[-0.213,0.274],[0.691,0.614],[1.252,0.826],[1.814,1.037],[2.376,1.247]],[[-0.213,0.274],[0.89,0.652],[1.457,0.846],[2.025,1.04],[2.594,1.233]],[[-0.213,0.274],[0.514,0.498],[1.087,0.675],[1.66,0.852],[2.234,1.029],[2.808,1.202]],[[-0.213,0.274],[0.703,0.525],[1.282,0.684],[1.861,0.843],[2.44,1.001],[3.019,1.155]],[[-0.213,0.274],[0.893,0.539],[1.476,0.679],[2.06,0.819],[2.644,0.957],[3.228,1.092]],[[-0.213,0.274],[0.493,0.418],[1.081,0.539],[1.669,0.66],[2.256,0.781],[2.845,0.898],[3.434,1.013]],[[-0.213,0.274],[0.677,0.425],[1.268,0.526],[1.86,0.627],[2.451,0.727],[3.044,0.824],[3.636,0.917]],[[-0.213,0.274],[0.86,0.419],[1.455,0.5],[2.049,0.58],[2.644,0.658],[3.24,0.734],[3.836,0.806]],[[-0.213,0.274],[0.446,0.34],[1.044,0.4],[1.641,0.459],[2.238,0.518],[2.835,0.575],[3.433,0.629],[4.031,0.678]],[[-0.213,0.274],[0.628,0.327],[1.227,0.366],[1.826,0.405],[2.425,0.442],[3.024,0.477],[3.623,0.509],[4.223,0.535]],[[-0.213,0.274],[0.811,0.302],[1.411,0.32],[2.011,0.336],[2.611,0.352],[3.211,0.364],[3.811,0.373],[4.411,0.376]],[[-0.213,0.274],[0.395,0.269],[0.995,0.265],[1.595,0.26],[2.195,0.254],[2.795,0.247],[3.395,0.236],[3.995,0.222],[4.595,0.201]],[[-0.213,0.274],[0.58,0.239],[1.18,0.212],[1.779,0.185],[2.379,0.157],[2.978,0.127],[3.577,0.094],[4.176,0.056],[4.775,0.012]],[[-0.213,0.274],[0.592,0.236],[1.191,0.208],[1.79,0.18],[2.39,0.151],[2.989,0.12],[3.588,0.085],[4.187,0.046],[4.786,0]]]}];
+});
+grappstar.def('js/foot.js', (__out, __use, __load, fetch) => { 'use strict';
+// The foot of every page: a last picture between the page and the ground, another one on each page. All shapes are the real ones.
+const L = __use('js/shapes-launcher.js').default;
+const DART = __use('js/shapes-dart.js').default;
+const { machine, rover } = __use('js/rover.js');
+
+const soft = (share, to) => `color-mix(in srgb,var(--machine) ${share}%,${to})`;
+const look = { body: 'var(--machine)', skin: soft(86, '#6b5b4c'), drill: '#c9b69c', nose: soft(62, '#7a6a5b'), legc: soft(74, '#7a6a5b'), armc: soft(50, '#8a7868') };
+const rope = (d, w) => `<path d="${d}" fill="none" stroke="var(--rope)" stroke-width="${w}" stroke-linecap="round"/>`;
+
+// what stands on the ground. w, h: the size of the picture in pixels; g: height of the ground line; slim: a phone; dartSVG from site.js
+const scenes = {
+  // the dart holds the rope, drills in the ground
+  dart({ w, h, slim, dart }) {
+    const k = slim ? w / 330 : Math.min(w / 640, h / 96), gx = slim ? w * .2 : w * .5, g = h - 58 * k, ty = g - 21 * k;
+    return { g, k, flat: [gx - 9 * k, gx + 175 * k], back: rope(`M${w + 5} ${g - (slim ? 60 : 88) * k}L${gx + 156 * k} ${ty + 2 * k}`, Math.max(2.5, 1.3 * k)), front: `<g transform="translate(${gx} ${ty}) scale(${k})">${dart(look)}</g>` };
+  },
+  // the launcher on its rover, rope out
+  launcher({ w, h, slim }) {
+    const k = h * .8 / 600, x = slim ? w * .42 : w * .64, g = h * .84;
+    return { g, k: 2, back: rope(`M${x + 232 * k} ${g - 553 * k}Q${x + 600 * k} ${g - 420 * k} ${w + 5} ${g - 300 * k}`, 3), front: `<g transform="translate(${x} ${g}) scale(${k})" color="var(--machine)">${machine({ dart: false })}</g>` };
+  },
+  // in the air
+  films({ w, h, slim, dart }) {
+    const k = slim ? w / 420 : Math.min(w / 900, h / 130), x = w * (slim ? .56 : .62), y = h * .42;
+    return { g: h * .86, k: 2, back: '', front: rope(`M-5 ${h * .5}Q${w * .3} ${h * .1} ${x - 156 * k * .9} ${y - 6 * k}`, Math.max(2, k)) + `<g transform="translate(${x} ${y}) rotate(12) scale(${-k} ${k})">${dart({ ...look, arm: 0 })}</g>` };
+  },
+  // only its outline: calculated, not there yet
+  proof({ w, h, slim }) {
+    const k = slim ? w / 330 : Math.min(w / 640, h / 96), gx = slim ? w * .2 : w * .5, g = h - 58 * k, p = DART.pivots, a = d => `transform="translate(${p.arm[0]} ${-p.arm[2]}) rotate(49.75)" d="${d}"`;
+    return { g, k, flat: [gx - 9 * k, gx + 175 * k], back: '', front: `<g transform="translate(${gx} ${g - 21 * k}) scale(${k})" fill="none" stroke="var(--on-sky)" stroke-width="${1.6 / k}"><path d="${DART.covers}"/><path d="${DART.nose}"/><path d="${DART.frame}"/><path stroke="var(--bone)" ${a(DART.drill)}/></g>` };
+  },
+  // the rover alone, dug in up to its axles, no rope
+  why({ w, h, slim }) {
+    const k = h * .55 / 190, x = slim ? w * .55 : w * .66, g = h * .74;
+    return { g, k: 3, back: `<g transform="translate(${x} ${g + 62 * k}) rotate(-5) scale(${k})" color="var(--machine)">${rover()}</g>`, front: '', heap: [x - 400 * k, x + 210 * k, 16 * k] };
+  },
+  // the parts of the dart in a row, before it is put together
+  build({ w, h, slim }) {
+    const k = slim ? w / 300 : Math.min(w / 820, h / 74), g = h * .88, p = (d, x, y, f, r = 0) => `<path transform="translate(${x * k} ${g + y * k}) rotate(${r}) scale(${k})" d="${d}" fill="${f}" fill-rule="evenodd"/>`, a = slim ? 22 : 300;
+    return { g, k: 2, back: '', front: p(DART.frame, a, -21, look.body) + (slim ? '' : p(DART.nose, a - 60, -21, look.nose) + p(DART.leg, a + 190, -7, look.legc) + p(DART.arm, a + 370, -13, look.armc)) + p(DART.drill, slim ? 208 : a + 370, -13, '#6d4a34') };
+  },
+  // a screw set in firm ground, and the rover drives on
+  next({ w, h, slim }) {
+    const k = h * .5 / 200, x = slim ? w * .74 : w * .72, g = h * .56, s = slim ? w * .24 : w * .44, d = (h - g) * .9;
+    const thread = Array.from({ length: 9 }, (_, i) => `M-${9 * k} ${(i + .6) * d / 10}l${18 * k}-${5 * k}v${4 * k}l-${18 * k} ${5 * k}z`).join('');
+    return { g, k: 2, over: `<g transform="translate(${s} ${g}) rotate(-12)" fill="#c9b69c"><path d="M-${2.4 * k} -${26 * k}h${4.8 * k}V${d}l-${2.4 * k} ${8 * k}l-${2.4 * k}-${8 * k}z"/><path d="${thread}"/></g>`,
+      back: rope(`M${s - 6 * k} ${g - 24 * k}L${x - 352 * k} ${g - 104 * k}`, 3), front: `<g transform="translate(${x} ${g}) scale(${k})" color="var(--machine)">${rover()}</g>` };
+  },
+  // thrown: the launcher on the left, the dart on its way
+  try({ w, h, slim, dart }) {
+    const k = h * .66 / 600, x = slim ? w * .16 : w * .1, g = h * .86, X = x + 232 * k, Y = g - 553 * k, dx = w * (slim ? .8 : .74), dy = g - h * .42, q = slim ? w / 900 : Math.min(w / 1500, h / 220);
+    return { g, k: 2, back: '', front: `<g transform="translate(${x} ${g}) scale(${k})" color="var(--machine)">${machine()}</g><path d="M${X} ${Y}Q${w * .5} ${-h * .22} ${dx} ${dy}" fill="none" stroke="var(--rope-sky)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`
+      + `<g transform="translate(${dx + 80 * q} ${dy + 40 * q}) rotate(28) scale(${-q} ${q})">${dart({ ...look, arm: 0 })}</g>` };
+  },
+};
+
+function foot(hole, dart) {
+  const name = document.body.className.match(/\bp-(\w+)/)?.[1], scene = scenes[name] || scenes.dart;
+  const put = () => {
+    const w = hole.clientWidth, h = hole.clientHeight;
+    if (!w) return;
+    const s = scene({ w, h, slim: w < 700, dart }), { g, k } = s, [a, b, up] = s.heap || [0, 0, 0];
+    const top = Array.from({ length: 81 }, (_, i) => {
+      const x = i / 80 * w, level = s.flat && x > s.flat[0] && x < s.flat[1];
+      return `${x.toFixed(0)} ${(level ? g : g + Math.sin(x / w * 9) * 1.4 * k + (i % 3) * .6 - (x > a && x < b ? Math.sin((x - a) / (b - a) * Math.PI) ** 2 * up : 0)).toFixed(1)}`;
+    }).join('L');
+    hole.innerHTML = `<svg width="${w}" height="${h}" aria-hidden="true">${s.back}<path d="M0 ${h}V${g}L${top}V${h}Z" fill="var(--loam)"/>${s.over || ''}${s.front}
+      <path d="M0 ${h}V${h - 26}Q${w * .25} ${h - 50} ${w * .5} ${h - 24}T${w} ${h - 34}V${h}Z" fill="var(--top)"/></svg>`;
+  };
+  new ResizeObserver(put).observe(hole);
+}
+Object.assign(__out, { foot });
 });
 grappstar.def('js/holds.js', (__out, __use, __load, fetch) => { 'use strict';
 // What the ground should hold: a hollow bar for the likely range, a tick for the best guess. A measured value is solid.
@@ -215,13 +370,25 @@ const { $, $$, clamp, smooth, calm } = __use('js/site.js');
 const { startStage, nameTags } = __use('js/stage-loader.js');
 const { throwsChart } = __use('js/throws.js');
 const { holds } = __use('js/holds.js');
+const { sound } = __use('js/sound.js');
 
-const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c));
-let stage = null, spots = [], vh = 1, now = -1;
+// For each chapter: the part of it in which its words are on the screen, and how many seconds "Play the film" gives it.
+// Between the words of two chapters there is a picture that says it alone: the shot, the landing, the first bite, the dart coming home.
+const PLAN = [
+  { id: 'hero', text: [0, .46], secs: 9 }, { id: 'load', text: [.08, .80], secs: 8 }, { id: 'draw', text: [.08, .80], secs: 10 },
+  { id: 'shot', text: [.06, .50], secs: 11 }, { id: 'flight', text: [.12, .74], secs: 9 }, { id: 'landing', text: [.24, .86], secs: 13 },
+  { id: 'drill', text: [.32, .88], secs: 14 }, { id: 'pull', text: [.08, .86], secs: 13 }, { id: 'home', text: [.08, .60], secs: 15 },
+];
+const FADE = .05;
+
+const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c)), last = chaps.length - 1;
+const gauge = $('.gauge', film), end = $('.end', film);
+let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0, names = null;
 const upright = matchMedia('(max-aspect-ratio:10/11)');
 
 const flat = () => {
   film.classList.add('flat');
+  film.classList.remove('on');
   caps.forEach(c => { c.style.visibility = ''; c.style.removeProperty('--o'); });      // the scroll may have hidden some already
 };
 
@@ -231,14 +398,14 @@ const measure = () => {
   const y = scrollY;
   spots = chaps.map((c, i) => {
     const r = c.getBoundingClientRect();
-    const top = i ? 0 : vh * .5, end = i === chaps.length - 1 ? vh * .5 : 0;      // the first one starts, the last one ends with the window
+    const top = i ? 0 : vh * .5, end = i === last ? vh * .5 : 0;      // the first one starts, the last one ends with the window
     return { a: r.top + y + top, h: r.height - top - end, b: r.bottom + y };
   });
   rooms();
 };
 
 // The part of the picture that no words cover: the scene keeps what each chapter is about inside it.
-// First between the headline and the lines at the bottom, then right of the words, on an upright screen above them.
+// First between the headline and the lines at the bottom, then right of the words, on an upright screen above them; without words the whole picture.
 let words = { x: 0, y: 0 }, low = false;
 const rooms = () => {
   low = upright.matches;
@@ -249,7 +416,9 @@ const rooms = () => {
   stage?.room([
     [low ? 8 : W * .1, h1 + 6, end, Math.min(H, under - 10)],
     low ? [8, 72, end, words.y - 26] : [words.x + 30, 72, end, H - 24],
-  ]);
+    low ? [8, 80, end, H * .82] : [W * .07, 78, end, H - 30],
+    [low ? 8 : W * .07, 78, end, H - 118],                      // the last picture stands above its two buttons
+  ], PLAN.map(p => p.text));
 };
 
 const knots = $('.knots ol');
@@ -257,11 +426,26 @@ knots.innerHTML = chaps.map((c, i) => {
   const t = i ? $('h2', c).textContent : 'The dart';
   return `<li><button type="button" data-i="${i}" aria-label="Step ${i + 1}: ${t}"><span>${t}</span></button></li>`;
 }).join('');
-const goTo = i => scrollTo({ top: i ? spots[i].a + spots[i].h * .22 - vh * .5 : 0, behavior: calm ? 'auto' : 'smooth' });
+const goTo = i => scrollTo({ top: i ? spots[i].a + spots[i].h * (PLAN[i].text[0] + .10) - vh * .5 : 0, behavior: calm ? 'auto' : 'smooth' });
 knots.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b) { stop(); goTo(+b.dataset.i); }
 });
+
+// Until the scene runs, the finished picture of the chapter stands there, and changes with the chapter.
+const first = $('.poster', film), shown = { 0: first };
+const picture = i => {
+  if (!shown[i]) {
+    const p = shown[i] = new Image();
+    p.alt = '';
+    p.className = 'poster over';
+    p.src = $('.still', chaps[i]).getAttribute('src');
+    p.decode().catch(() => {}).then(() => requestAnimationFrame(() => p.classList.toggle('now', now === i)));
+    first.parentElement.after(p);
+  }
+  for (const k in shown) if (+k) shown[k].classList.toggle('now', +k === i && shown[k].complete);
+};
+const live = () => film.classList.toggle('on', !!stage && (whole || place < .46));
 
 const plays = $$('[data-play]', film), side = $('.play', film), root = document.documentElement;
 let queued = false, playing = 0;
@@ -270,24 +454,33 @@ const update = () => {
   if (film.classList.contains('flat') || !spots.length) return;
   const L = scrollY + vh * .5;
   let i = spots.findIndex(s => L < s.a + s.h);
-  if (i < 0) i = spots.length - 1;
-  const t = clamp((L - spots[i].a) / spots[i].h), last = caps.length - 1;
+  if (i < 0) i = last;
+  const t = clamp((L - spots[i].a) / spots[i].h), [a, b] = PLAN[i].text, on = (i ? smooth(t, a, a + FADE) : 1) * (1 - smooth(t, b - FADE, b));
   caps.forEach((c, k) => {
-    const s = spots[k], o = Math.min(k ? smooth((L - s.a) / vh, -.34, -.08) : 1, k === last ? 1 : smooth((s.b - L) / vh, .06, .34));
+    const o = k === i ? on : 0;
     c.style.setProperty('--o', o.toFixed(3));
     c.style.visibility = o < .01 ? 'hidden' : '';
   });
-  film.style.setProperty('--h', (1 - smooth((L - spots[0].a) / spots[0].h, .5, .95)).toFixed(3));
+  const over = i === last ? smooth(t, .86, .93) : 0;
+  end.style.setProperty('--o', over.toFixed(3));
+  end.style.visibility = over < .01 ? 'hidden' : '';
+  side.classList.toggle('gone', over > .3);
+  film.style.setProperty('--h', (i ? 0 : on).toFixed(3));
+  film.style.setProperty('--v', (i ? on : 0).toFixed(3));
+  place = i + t;
   stage?.setScroll(i, t);
   knots.style.setProperty('--f', clamp((i + t) / last).toFixed(4));
   if (i !== now) {
     now = i;
     side.hidden = !i && !playing;
+    if (!whole) picture(i);
     $$('button', knots).forEach((b, k) => {
       b.classList.toggle('done', k < i);
       if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
   }
+  if (!whole) live();
+  names?.();                 // the words have moved: which names of parts may stand beside them now
 };
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
 
@@ -300,22 +493,36 @@ const stop = () => {
   side.hidden = now < 1;
   root.style.scrollBehavior = '';
 };
-plays.forEach(p => p.addEventListener('click', () => {
-  if (playing) return stop();
+const play = from => {
   const end = spots.at(-1).b - vh, begin = spots[0].a - vh * .5;
-  let y = scrollY < begin || scrollY > end - 60 ? begin : scrollY, last = performance.now();
+  let y = from || scrollY < begin || scrollY > end - 60 ? begin : scrollY, then = performance.now();
   root.style.scrollBehavior = 'auto';
   plays.forEach(p => { p.textContent = 'Stop'; });
   side.hidden = false;
   const step = t => {
-    y += Math.min(60, t - last) / 1000 * vh * .27;
-    last = t;
+    y += Math.min(60, t - then) / 1000 * spots[Math.max(0, now)].h / PLAN[Math.max(0, now)].secs;
+    then = t;
     scrollTo(0, y);
     if (y < end) playing = requestAnimationFrame(step); else stop();
   };
   playing = requestAnimationFrame(step);
-}));
-for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (!e.target.closest?.('[data-play]')) stop(); }, { passive: true });
+};
+plays.forEach(p => p.addEventListener('click', () => { if (playing) stop(); else play(); }));
+$('[data-again]', film).addEventListener('click', () => { stop(); scrollTo({ top: 0, behavior: 'instant' }); measure(); play(true); });
+for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (!e.target.closest?.('[data-play],[data-again]')) stop(); }, { passive: true });
+
+// What the scene says about each picture: the pull in the rope for the needle, the moment of the shot for the sound.
+const hum = sound($('.hear', film));
+const frame = f => {
+  const on = f.s > 7.1 && f.s < 7.98;
+  gauge.classList.toggle('on', on);
+  if (on) {
+    gauge.style.setProperty('--a', (-90 + 180 * Math.min(1, f.pull / 40)).toFixed(1) + 'deg');
+    const n = Math.round(f.pull) + ' N';
+    if (gauge.dataset.n !== n) gauge.dataset.n = $('.num', gauge).textContent = n;
+  }
+  hum(f);
+};
 
 if (calm || navigator.connection?.saveData) flat();
 else {
@@ -324,10 +531,18 @@ else {
   addEventListener('scroll', ask, { passive: true });
   new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
-  const free = l => low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24;       // not under the words
+  const free = l => l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
+    ? low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24 : true;       // not under the words
+  const say = $('.wait', film);
   const begin = async () => {
-    stage = await startStage(canvas, { fail: flat, onLabel: nameTags($('.labels', film), canvas, free), onProgress: p => film.style.setProperty('--l', p) });
-    if (stage) { film.classList.add('on'); measure(); update(); }
+    film.classList.add('loading');
+    names = nameTags($('.labels', film), canvas, free);
+    stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: names,
+      onProgress: p => { film.style.setProperty('--l', p); say.textContent = `The 3D film is loading: ${Math.round(p * 100)} %`; } });
+    if (!stage) return;
+    measure();
+    update();
+    stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);
   };
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
@@ -347,7 +562,7 @@ grappstar.def('js/mech.js', (__out, __use, __load, fetch) => { 'use strict';
 // The launcher's gears in side view. Outlines, tooth counts and angles are the real ones, only the speed is not:
 // the real draw takes about a minute and stops after each of its 24 steps to wind up loose rope.
 const L = __use('js/shapes-launcher.js').default;
-const { $, $$, calm, clamp, mix, smooth, whileSeen } = __use('js/site.js');
+const { $, $$, calm, clamp, dartSVG, mix, smooth, whileSeen } = __use('js/site.js');
 
 const DEG = Math.PI / 180;
 const DRAW = 424.8, LET = 431.9, TURN = 40 / 26 * 360;      // degrees of the small drive gear: full draw, the last tooth lets go, one turn of the big gear
@@ -359,28 +574,34 @@ const path = (k, a) => `<path d="${L[k]}" fill-rule="evenodd" ${a}/>`;
 
 function mechanism(root) {
   const svg = $('svg', root), say = $('.say', root), buttons = $$('button[data-m]', root), c = L.c;
-  const cr = (k, r) => `<circle cx="${c[k][0]}" cy="${c[k][1]}" r="${r}" fill="#141210"/>`;
+  const along = (a, u) => [a * .82904 + u * -.55919, a * -.55919 - u * .82904];         // way along the rail and height over it, to the drawing
+  const P = (a, u) => along(a, u).map(v => v.toFixed(1)).join(' ');
   const wheel = (k, col) => g(k, c[k] || c.big, path(k, `fill="${col}"`) + '<circle r="4.5" fill="#141210"/>');
-  svg.innerHTML = `
-    ${path('deck', 'fill="#3a322c"')}${path('side', 'fill="none" stroke="#6b5e52" stroke-width="1.6"')}
-    ${path('stand', 'fill="#26211d" stroke="#4e443b"')}${path('rail', 'fill="#2b2521" stroke="#6b5e52"')}
-    <g data-g="sled">${path('sled', 'fill="#57493d"')}${path('yoke', 'fill="#6d5c4d"')}</g>
+  // the colours of the printed parts, the black ones a little lighter so that they show on black
+  const BLUE = '#1f6be0', GREY = '#8d9297', BLACK = '#41454c', line = 'stroke="#868c95" stroke-width="1"';
+  const dark = (k, id = k) => g(id, c[k] || c.big, path(k, `fill="${BLACK}" ${line}`) + '<circle r="4.5" fill="#141210"/>');
+  // the 13 missing teeth: a piece of a ring on the layer that touches the sled
+  const arc = (r, a) => `${(r * Math.cos(a * DEG)).toFixed(2)} ${(r * Math.sin(a * DEG)).toFixed(2)}`, gap = `<path data-gap d="M${arc(47.4, 144.5)}L${arc(53, 144.5)}A53 53 0 0 1 ${arc(53, 257)}L${arc(47.4, 257)}A47.4 47.4 0 0 0 ${arc(47.4, 144.5)}Z" fill="#ff6a1f"/>`;
+  svg.innerHTML = `<defs><linearGradient id="away" gradientUnits="userSpaceOnUse" x1="250" x2="352" y1="0" y2="0"><stop stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient></defs>
+    ${path('deck', `fill="${GREY}"`)}${path('side', `fill="${BLUE}" fill-opacity=".13" stroke="${BLUE}" stroke-width="1.6"`)}
+    ${path('stand', 'fill="#5d6166"')}${path('rail', 'fill="#6c7176" stroke="#a3a7ab" stroke-width="1"')}
+    ${path('gearbox', 'fill="#b9bdc2"')}${path('bumper', 'fill="#f56b13"')}
+    <g data-g="sled">${path('sled', `fill="${BLACK}" ${line}`)}${path('yoke', `fill="#2f3237" ${line}`)}</g>
     <path data-g="rope" fill="none" stroke="var(--rope)" stroke-width="3" stroke-linejoin="round"/>
-    <g data-g="dart">${path('dart', 'fill="#f0e2cd"')}</g>
+    <g data-g="dart"><g transform="translate(${P(234, 87)}) rotate(-34) scale(-1 1)">${dartSVG({ arm: 0, body: '#3a3e45', skin: '#5a6068', drill: '#ff6a2c', nose: '#ff6a2c', legc: '#6b717a', armc: '#3c4047' })}</g></g>
     <path data-g="spring" fill="none" stroke="#d9d2c6" stroke-width="2.6" stroke-linejoin="round"/>
     <circle cx="${c.launch_pin_gate_r[0]}" cy="${c.launch_pin_gate_r[1]}" r="6" fill="#d9d2c6"/>
-    <g class="t-launch">${g('big_full', c.big, path('big_full', 'fill="#7f7266"'))}${g('big_sector', c.big, path('big_sector', 'fill="#e6d8c3"') + '<circle r="5" fill="#141210"/>')}</g>
-    <g class="t-winch">${wheel('i1', '#b9693c')}${wheel('i2', '#b9693c')}${wheel('i3', '#b9693c')}${wheel('drum', '#8f5230')}${g('wgear', c.wgear, path('wgear', 'fill="#d98a58"'))}</g>
-    <g class="t-motor">${wheel('main', '#b08d3c')}${wheel('pinion', '#f0d489')}</g>
-    <g class="t-launch">${wheel('drive', '#e6d8c3')}</g>`;
+    <g class="t-launch">${g('big_full', c.big, path('big_full', 'fill="#292c31" stroke="#6b717a" stroke-width="1"'))}${g('big_sector', c.big, gap + path('big_sector', `fill="${BLACK}" ${line}`) + '<circle r="5" fill="#141210"/>')}</g>
+    <g class="t-winch">${wheel('i1', BLUE)}${wheel('i2', BLUE)}${wheel('i3', BLUE)}${dark('drum')}<circle cx="${c.drum[0]}" cy="${c.drum[1]}" r="${RD}" fill="none" stroke="#ff5a1f" stroke-width="4"/>${dark('wgear')}</g>
+    <g class="t-motor">${wheel('main', '#2f7bf0')}${dark('pinion')}</g>
+    <g class="t-launch">${dark('drive')}</g>`;
   const el = {};
   $$('[data-g]', svg).forEach(e => { el[e.dataset.g] = e; });
+  const hole = $('[data-gap]', svg);
   const turn = (id, deg) => el[id].firstElementChild.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
 
   // the state. main: motor side; play: 0 to 36; drive: the draw; sled in mm drawn; out: way of the dart along the rail, null = lying in the launcher
   const s = { mode: 'stop', main: 0, play: 0, drive: 0, sled: 0, winch: 0, drum: 0, out: null, shot: 0, far: false };
-  const along = (a, u) => [a * .82904 + u * -.55919, a * -.55919 - u * .82904];
-  const P = (a, u) => along(a, u).map(v => v.toFixed(1)).join(' ');
 
   const draw = () => {
     turn('pinion', -s.main * 44 / 16); turn('main', s.main); turn('drive', s.drive);
@@ -397,6 +618,9 @@ function mechanism(root) {
     const a0 = 63.25 - s.sled, a1 = 252.15, n = 26, q = [];
     for (let i = 0; i <= n; i++) q.push(P(mix(a0 + 12, a1 - 12, i / n), 74 + (i % 2 ? 7 : -7)));
     el.spring.setAttribute('d', `M${P(a0, 74)}L${q.join('L')}L${P(a1, 74)}`);
+    el.rope.setAttribute('stroke', s.far ? 'url(#away)' : 'var(--rope)');         // it fades before it reaches the words beside the picture
+    const now = s.drive % TURN;
+    hole.style.opacity = s.shot ? 1 : (.3 + .7 * smooth(now, DRAW - 150, DRAW - 20) * (1 - smooth(now, LET, LET + 60))).toFixed(2);
     svg.dataset.on = s.mode;
   };
 
@@ -785,10 +1009,12 @@ const story = {
   v36: ['Version 36, December', 'One frame for all forces, longer stops. The first one printed at full size. It showed nine things that felt wrong in the hand.'],
   v37: ['Version 37, now', 'All nine answered. The rope runs round a post, five screws hold everything. The plastic test build is on the printer.'],
 };
-$('#old').innerHTML = Object.entries(story).map(([k, [h, t]]) => {
+$('#old').insertAdjacentHTML('afterbegin', Object.entries(story).map(([k, [h, t]]) => {
   const v = DART.hist[k];
   return `<figure><svg viewBox="-92 -44 292 144" class="draw" role="img" aria-label="${h}, side view"><path d="M-92 21.5H200V100H-92Z" fill="var(--loam)"/><g fill="#1d1713"><path d="${v.body}"/></g><path d="${v.leg}" fill="#8a7a69"/><path d="${v.drills}" fill="var(--mark)"/><path d="${v.arms}" fill="#5d4a3c"/></svg><figcaption><h3>${h}</h3><p>${t}</p></figcaption></figure>`;
-}).join('');
+}).join(''));
+// the window would stay with the two launchers that were there first: back to the oldest dart
+requestAnimationFrame(() => $('#old').scrollTo({ left: 0, behavior: 'instant' }));
 });
 grappstar.def('js/rover.js', (__out, __use, __load, fetch) => { 'use strict';
 // A plain test rover with the launcher on its back, side view, true to size: millimetres, 0 0 is on the ground under the main shaft.
@@ -971,6 +1197,7 @@ grappstar.def('js/site.js', (__out, __use, __load, fetch) => { 'use strict';
 // slider fills, and the dart at the bottom of the hole.
 const DART = __use('js/shapes-dart.js').default;
 const { sheets } = __use('js/sheets.js');
+const { foot } = __use('js/foot.js');
 
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
@@ -999,11 +1226,16 @@ if (!still) document.querySelectorAll('video[data-src]').forEach(v => {
   const hush = v.parentElement.querySelector('.hush');
   let held = false;
   v.addEventListener('playing', () => { v.classList.add('on'); hush.hidden = false; }, { once: true });
+  // a film that does not run in a circle ends on the picture that lies under it: it rests there for a while, fades out and starts again
+  if ('once' in v.dataset) v.addEventListener('ended', () => setTimeout(() => {
+    v.classList.remove('on');
+    setTimeout(() => { v.currentTime = 0; if (!held) v.play().then(() => v.classList.add('on')).catch(() => {}); }, 900);
+  }, 4500));
   hush.addEventListener('click', () => { held = !held; hush.textContent = held ? 'Play' : 'Pause'; held ? v.pause() : v.play(); });
   new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return v.pause();
     if (!v.src) v.src = v.dataset.small && innerWidth * devicePixelRatio < 1300 ? v.dataset.small : v.dataset.src;
-    if (!held) v.play().catch(() => {});
+    if (!held && !v.ended) v.play().catch(() => {});
   })).observe(v);
 });
 
@@ -1015,8 +1247,9 @@ function whileSeen(el, on, off) {
 // the dart in side view. fold and leg in degrees, 49.75 = arms at work, 0 = folded
 function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, drill = body, nose = body, legc = body, armc = drill } = {}) {
   const p = DART.pivots, g = (piv, deg, inner) => `<g transform="translate(${piv[0]} ${-piv[2]}) rotate(${deg})">${inner}</g>`;
-  return g(p.arm, arm, `<path d="${DART.drill}" fill="${drill}"/>`)
-    + `<path d="${DART.covers}" fill="${skin}"/><path d="${DART.nose}" fill="${nose}"/><path d="${DART.frame}" fill="${body}" fill-rule="evenodd"/>`
+  const d = g(p.arm, arm, `<path d="${DART.drill}" fill="${drill}"/>`), folded = arm < 9;        // folded, the drill lies on the outside of the body
+  return (folded ? '' : d)
+    + `<path d="${DART.covers}" fill="${skin}"/><path d="${DART.nose}" fill="${nose}"/><path d="${DART.frame}" fill="${body}" fill-rule="evenodd"/>` + (folded ? d : '')
     + g(p.leg, leg, `<path d="${DART.leg}" fill="${legc}"/>`)
     + g(p.arm, arm, `<path d="${DART.arm}" fill="${armc}" stroke="${body}" stroke-width=".5"/>`);
 }
@@ -1073,36 +1306,79 @@ function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, dri
     a.addEventListener('click', e => { const b = e.target.closest('button'); if (b) s.scrollBy({ left: (b.dataset.d === 'back' ? -1 : 1) * (s.firstElementChild.offsetWidth + 24), behavior: calm ? 'auto' : 'smooth' }); });
   });
 
-  // foot of the page: the dart holds the rope, true shape, drills in the ground
   const hole = $('.hole');
-  if (hole) {
-    const put = () => {
-      const w = hole.clientWidth, h = hole.clientHeight, narrow = w < 700, k = narrow ? w / 330 : Math.min(w / 640, h / 96);
-      const gx = narrow ? w * .2 : w * .5, gy = h - 58 * k, tx = gx + 156 * k, ty = gy - 21 * k, y = (x, a) => gy + Math.sin(x / w * 9) * a * k;
-      const top = Array.from({ length: 41 }, (_, i) => { const x = i / 40 * w; return `${x.toFixed(0)} ${(x > gx - 9 * k && x < gx + 175 * k ? gy : y(x, 1.4) + (i % 3) * .6).toFixed(1)}`; }).join('L');
-      hole.innerHTML = `<svg width="${w}" height="${h}" aria-hidden="true">
-        <path d="M${w + 5} ${gy - (narrow ? 60 : 88) * k}L${tx} ${ty + 2 * k}" stroke="var(--rope)" stroke-width="${Math.max(2.5, 1.3 * k)}"/>
-        <path d="M0 ${h}V${gy}L${top}V${h}Z" fill="var(--loam)"/>
-        <g transform="translate(${gx} ${ty}) scale(${k})">${dartSVG({ body: 'var(--machine)', skin: 'color-mix(in srgb,var(--machine) 86%,#6b5b4c)', drill: '#c9b69c', nose: 'color-mix(in srgb,var(--machine) 62%,#7a6a5b)', legc: 'color-mix(in srgb,var(--machine) 74%,#7a6a5b)', armc: 'color-mix(in srgb,var(--machine) 50%,#8a7868)' })}</g>
-        <path d="M0 ${h}V${h - 9 * k}Q${w * .25} ${h - 17 * k} ${w * .5} ${h - 8 * k}T${w} ${h - 11 * k}V${h}Z" fill="var(--top)"/></svg>`;
-    };
-    new ResizeObserver(put).observe(hole);
-  }
+  if (hole) foot(hole, dartSVG);
 }
 Object.assign(__out, { calm, $, $$, clamp, smooth, mix, whenNear, whileSeen, dartSVG });
+});
+grappstar.def('js/sound.js', (__out, __use, __load, fetch) => { 'use strict';
+// The sound of the film, off until somebody asks for it. The clips are computed (scene/tools/sound.py, the shot in docs/media/src/sound.py) and come as one plain script, app/sound.js, with the first tap.
+const { clamp, smooth } = __use('js/site.js');
+
+// button: "Sound: off". Gives back a function that wants to know, for every picture, where the film is: { s, bang, dig, pull }
+function sound(button) {
+  let air = null, main = null, clips = null, on = false, was = { s: 0 };
+  const loops = {}, G = self.grappstar;
+  button.hidden = !(G && (self.AudioContext || self.webkitAudioContext));
+
+  const bytes = text => { const t = atob(text), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b.buffer; };
+  // a steady sound whose end runs softly into its beginning
+  const circle = b => {
+    const r = b.sampleRate, cut = Math.round(.06 * r), over = Math.round(.3 * r), n = b.length - 2 * cut - over, out = air.createBuffer(1, n, r), x = b.getChannelData(0), y = out.getChannelData(0);
+    for (let i = 0; i < n; i++) { const k = i / over; y[i] = k < 1 ? x[cut + i] * Math.sin(k * Math.PI / 2) + x[cut + n + i] * Math.cos(k * Math.PI / 2) : x[cut + i]; }
+    return out;
+  };
+  const load = async () => {
+    await G.script('sound.js');
+    const names = Object.keys(G.sounds), all = await Promise.all(names.map(n => air.decodeAudioData(bytes(G.sounds[n]))));
+    clips = Object.fromEntries(names.map((n, i) => [n, all[i]]));
+    for (const n of ['drill', 'winch', 'dig']) {
+      const s = air.createBufferSource(), g = air.createGain();
+      s.buffer = circle(clips[n]); s.loop = true; g.gain.value = 0; s.connect(g).connect(main); s.start();
+      loops[n] = g.gain;
+    }
+  };
+  const show = () => { button.textContent = on ? 'Sound: on' : 'Sound: off'; button.setAttribute('aria-pressed', on); };
+  button.addEventListener('click', async () => {
+    on = !on;
+    show();
+    try {
+      if (!air) { air = new (self.AudioContext || self.webkitAudioContext)(); main = air.createGain(); main.connect(air.destination); await load(); }
+      if (on) await air.resume();
+      main.gain.setTargetAtTime(on ? .8 : 0, air.currentTime, .05);
+      if (!on) setTimeout(() => { if (!on) air.suspend(); }, 400);
+    } catch (e) { on = false; show(); button.hidden = true; console.info('No sound:', e.message); }
+  });
+  document.addEventListener('visibilitychange', () => { if (air && on) document.hidden ? air.suspend() : air.resume(); });
+
+  const once = (name, late = 0) => { const s = air.createBufferSource(); s.buffer = clips[name]; s.connect(main); s.start(0, Math.max(0, late)); };
+  return f => {
+    if (on && clips) {
+      const s = f.s, part = (a, b, c, d) => smooth(s, a, b) * (1 - smooth(s, c, d)), run = clamp(Math.abs(s - was.s) * 60 / .06);      // a loop falls silent when nobody scrolls
+      if (f.bang !== undefined && was.bang === undefined) once('bang', f.bang);
+      if (was.s < 5.12 && s >= 5.12 && s < 5.4) once('land');
+      const set = (n, v) => loops[n].setTargetAtTime(v, air.currentTime, .12);
+      set('dig', .8 * (f.dig || 0));
+      set('drill', .7 * part(6.16, 6.22, 6.84, 6.88) * run);
+      set('winch', .7 * Math.max(part(2.08, 2.14, 2.88, 2.94), part(7.04, 7.10, 7.96, 8), .6 * part(8.25, 8.3, 8.86, 8.92)) * run);
+    }
+    was = { s: f.s, bang: f.bang };
+  };
+}
+Object.assign(__out, { sound });
 });
 grappstar.def('js/stage-loader.js', (__out, __use, __load, fetch) => { 'use strict';
 // Starts the 3D scene in a canvas. If that cannot work (no WebGL, a file missing, a phone that gives up), the page falls
 // back to its still pictures, which are in the HTML from the start.
 
-async function startStage(canvas, { onProgress, onLabel, theme = 'day', fail }) {
+async function startStage(canvas, { onProgress, onLabel, onFrame, early, theme = 'day', fail }) {
   try {
     const probe = document.createElement('canvas').getContext('webgl2');
     if (!probe) throw new Error('no WebGL2');
     probe.getExtension('WEBGL_lose_context')?.loseContext();
     const { createStage } = await __load('scene/stage.js');
     canvas.addEventListener('stageerror', () => fail(), { once: true });
-    return await createStage(canvas, { onProgress, onLabel, theme });
+    return await createStage(canvas, { onProgress, onLabel, onFrame, early, theme });
   } catch (e) {
     console.info('Still pictures instead of the 3D scene:', e.message);
     fail(e);
@@ -1114,8 +1390,9 @@ async function startStage(canvas, { onProgress, onLabel, theme = 'day', fail }) 
 function nameTags(box, canvas, show) {
   const tags = new Map();
   let last = [];
-  return (list = last) => {
+  return (list = last, cut) => {
     last = list;
+    if (list.length && cut !== undefined) box.classList.toggle('swap', cut);          // another picture: the old names go at once
     const seen = new Set();
     for (const l of list) {
       let t = tags.get(l.id);
@@ -1149,17 +1426,17 @@ function throwsChart(svg) {
   const names = ['1 spring', '2 springs', '3 springs'];
   const draw = () => {
     w = svg.clientWidth; if (!w) return;
-    const slim = w < 640, xmin = slim ? -.55 : -.75, xmax = slim ? 5.8 : 6.1, h = Math.round(w / (xmax - xmin) * 2.05) + (slim ? 46 : 58);
-    k = w / (xmax - xmin); X = x => (x - xmin) * k; Z = z => h - (slim ? 44 : 54) - z * k;
+    const slim = w < 900, xmin = slim ? -.55 : -.75, xmax = slim ? 5.8 : 6.1, h = Math.round(w / (xmax - xmin) * 2.05) + (slim ? 66 : 58);
+    k = w / (xmax - xmin); X = x => (x - xmin) * k; Z = z => h - (slim ? 64 : 54) - z * k;
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.style.height = h + 'px';
     svg.innerHTML = `<path d="M0 ${Z(0)}H${w}" stroke="currentColor" stroke-width="2"/>`
       + Array.from({ length: slim ? 6 : 7 }, (_, i) => `<path d="M${X(i)} ${Z(0)}v8" stroke="currentColor" stroke-width="2"/><text x="${X(i)}" y="${Z(0) + 25}" font-size="${slim ? 13 : 15}" text-anchor="middle">${i}${i === 5 ? ' m' : ''}</text>`).join('')
       + `<g transform="translate(${X(0)} ${Z(0)}) scale(${k / 1000})" color="var(--mbody,currentColor)">${machine()}</g>`
       + DATA.map((d, i) => `<path class="tr" data-i="${i}" d="M${d.p.map(q => X(q[0]).toFixed(1) + ' ' + Z(q[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--mark)" stroke-width="${slim ? 2 : 3}" stroke-dasharray="2 ${slim ? 6 : 8}" stroke-linecap="round"/>`
         + `<g transform="translate(${X(d.range)} ${Z(0)})"><circle r="${slim ? 4 : 6}" fill="var(--mark)"/></g>`
-        // each distance stands right of its landing point: that is the only place no curve crosses
-        + `<text class="d" x="${X(d.range) + (slim ? 6 : 13)}" y="${Z(0) - (slim ? 6 : 13)}" font-size="${slim ? 14 : 24}">${d.say} m</text>`
-        + (slim ? '' : `<text x="${X(d.range) + 14}" y="${Z(0) - 40}" font-size="15" opacity=".8">${names[i]}</text>`)).join('')
+        // hollow, because calculated. Each distance stands right of its landing point: that is the only place no curve crosses. On a phone it stands under the ground line
+        + `<text class="d hol" x="${X(d.range) + (slim ? 0 : 13)}" y="${Z(0) + (slim ? 53 : -13)}" font-size="${slim ? clamp(w * .034, 17, 28) : 36}"${slim ? ' text-anchor="middle"' : ''}>${d.say} m</text>`
+        + (slim ? '' : `<text x="${X(d.range) + 14}" y="${Z(0) - 54}" font-size="15" opacity=".8">${names[i]}</text>`)).join('')
       + `<path class="line" fill="none" stroke="var(--rope)" stroke-width="2"/><g class="fly" visibility="hidden"><g transform="scale(${-k / 1000 * 1.15} ${k / 1000 * 1.15}) translate(-82 0)">${dartSVG({ arm: 0 })}</g></g>`;
   };
   const fly = () => {
@@ -1183,62 +1460,115 @@ function throwsChart(svg) {
 Object.assign(__out, { throwsChart });
 });
 grappstar.def('js/try.js', (__out, __use, __load, fetch) => { 'use strict';
-// The toy: one throw and one pull, both from physics.js, both drawn to scale.
-const { $, $$, calm, clamp, dartSVG } = __use('js/site.js');
+// The toy: one throw and one pull, both from physics.js, both drawn to scale. "Throw" plays them one after the other:
+// the dart flies, the drills go in, the rope goes tight, and then the rover drives, or tips, or the dart ploughs.
+const L = __use('js/shapes-launcher.js').default;
+const { $, $$, calm, clamp, mix, smooth, dartSVG } = __use('js/site.js');
 const { shoot, pullNeeded, heaviest, tipsAt, programPull, PULL_STOP, SOILS } = __use('js/physics.js');
-const { machine } = __use('js/rover.js');
+const { launcherSVG, rover } = __use('js/rover.js');
 
 const cap = t => t[0].toUpperCase() + t.slice(1), gauge = $('#gauge');
-const svg = $('.scene'), verdict = $('.verdict');
+const svg = $('.scene'), verdict = $('.verdict'), button = $('.throw');
 const val = id => +$('#' + id).value, pickOf = n => $$(`input[name=${n}]`).find(i => i.checked).value;
 const out = (id, t) => { $(`output[for=${id}]`).textContent = t; };
-const ground = { loam: ['var(--loam)'], bed: ['#5d3d29'], damp: ['#a87f50'], sand: ['#c99f63'], hard: ['#8a4a2a'] };
-const XMIN = -.6, XMAX = 6.4;   // metres shown by the throw drawing
-const throwBox = w => ({ wa: w < 760 ? w : w * .6, gy: w < 760 ? w * .42 : Math.min(w * .27, 380) });
-let shot = null, key = '', fly = 0;
+const ground = { loam: 'var(--loam)', bed: '#5d3d29', damp: '#a87f50', sand: '#c99f63', hard: '#8a4a2a' };
+const FULL = 49.75, HARD = 13, GAP = 420;      // degrees the drill arms reach, and in hard ground; how far rover or dart move in the picture, in the rover's millimetres
+let shot = null, key = '', S = null, thrown = false, run = 0, el = {};
 
-const draw = () => {
-  const w = svg.clientWidth; if (!w) return;
+const rot = (x, y, d) => { const r = d * Math.PI / 180; return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
+const car = cls => `<g class="${cls}">${rover({ cls: 'wh' })}${launcherSVG()}</g>`;
+const crumbs = (n, w, up) => Array.from({ length: n + 1 }, (_, i) => `${(i / n * w - w / 2).toFixed(0)} ${(-Math.sin(i / n * Math.PI) * up * (.72 + .28 * Math.sin(i * 7.3))).toFixed(1)}`).join('L');
+
+// everything that follows from the settings
+const setUp = () => {
+  const w = svg.clientWidth; if (!w) return false;
   const springs = +pickOf('springs'), soil = pickOf('soil'), mass = val('k-mass'), slope = val('k-slope'), wheel = val('k-wheels'), pitch = val('k-pitch');
   out('k-mass', mass + ' kg'); out('k-slope', slope + '°'); out('k-wheels', wheel < 0 ? 'nothing' : wheel + '°'); out('k-pitch', pitch + '°');
   const k2 = springs + '/' + pitch;
-  if (k2 !== key) { key = k2; shot = shoot({ springs, pitch }); play(); }
-  const alone = wheel < 0 ? null : wheel, need = pullNeeded({ mass, slope, wheelsAlone: alone }), G = SOILS[soil], hold = G.hold, tips = tipsAt({ mass, slope }), n1 = Math.max(1, Math.round(need)), tn = Math.round(tips), slim = w < 760;
-
-  // left: the throw. right (below on a phone): the slope
-  const wa = slim ? w : w * .6, wb = slim ? w : w * .4, ha = slim ? w * .42 : Math.min(w * .27, 380), hb = slim ? w * .62 : ha, H = slim ? ha + hb + 40 : ha + 60;
-  svg.setAttribute('viewBox', `0 0 ${w} ${H}`); svg.style.height = H + 'px';
-  const k = wa / (XMAX - XMIN), gy = ha, X = x => (x - XMIN) * k, Z = z => gy - z * k;
-  const [col] = ground[soil], fs = slim ? 14 : 16;
-  const p = shot.path.map(q => X(q.x).toFixed(1) + ' ' + Z(q.z).toFixed(1)).join('L');
+  if (k2 !== key) { key = k2; shot = shoot({ springs, pitch }); }
+  const alone = wheel < 0 ? null : wheel, need = pullNeeded({ mass, slope, wheelsAlone: alone }), G = SOILS[soil], hold = G.hold, tips = tipsAt({ mass, slope });
   const range = shot.landed ? shot.range : 0;
   // three limits: what the program gives with these springs at this distance, two thirds of the tipping pull, four fifths of what the ground holds
-  const prog = programPull({ springs, dist: range }), pn = Math.floor(prog), safe = Math.min(tips * 2 / 3, hold * .8);
+  const prog = programPull({ springs, dist: range }), safe = Math.min(tips * 2 / 3, hold * .8);
 
-  // the slope drawing, in its own units: the rover is drawn at half a metre long whatever it weighs
-  const ox = slim ? 0 : wa, oy = slim ? ha + 40 : 0, a = slope * Math.PI / 180, kr = wb / 1900, gx0 = ox, run = wb, rise = Math.tan(a) * run;
-  const base = oy + hb - (slim ? 0 : 0), y0 = base, yAt = x => y0 - Math.tan(a) * (x - ox) * clamp((hb * .74) / Math.max(rise, 1), 0, 1);
-  const real = rise > hb * .74, aa = real ? Math.atan(hb * .74 / run) : a, deg = aa * 180 / Math.PI;
-  const cx = ox + wb * .3, cy = yAt(cx), dx = ox + wb * .84, dy = yAt(dx);
-  // the rope leaves at the tip of the rail (232 ahead, 553 up in the drawing) and follows the machine when it falls
-  const fall = !hold ? 0 : !tips ? -34 : need > tips ? 24 : 0, foot = tips ? 92 : -268;
-  const turn = (x, y, d) => { const r = d * Math.PI / 180; return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
-  const nose = turn(232 - foot, -553, fall), [rx, ry] = turn(nose[0] + foot, nose[1], -deg);
-  svg.innerHTML = `
-    <path d="M0 ${gy}H${wa}V${slim ? ha + 34 : H}H0Z" fill="${col}"/>
-    <path d="M${ox} ${y0}L${ox + wb} ${yAt(ox + wb)}V${H}H${ox}Z" fill="${col}"/>${slim ? '' : `<path d="M${wa} ${gy}V${H}" stroke="var(--sky3)" stroke-opacity=".0"/>`}
-    <g font-size="${fs - 2}" style="color:var(--bone)">${Array.from({ length: 7 }, (_, i) => `<path d="M${X(i)} ${gy}v7" stroke="var(--bone)" stroke-width="2"/><text x="${X(i)}" y="${gy + 23}" text-anchor="middle">${i}${i === 6 ? ' m' : ''}</text>`).join('')}</g>
-    <g transform="translate(${X(0)} ${gy}) scale(${k / 1000})">${machine()}</g>
-    <path d="M${p}" fill="none" stroke="var(--mark)" stroke-width="${slim ? 2 : 3}" stroke-dasharray="2 8" stroke-linecap="round"/>
-    <circle cx="${X(range)}" cy="${gy}" r="${slim ? 5 : 7}" fill="var(--mark)"/>
-    <text class="d" x="${slim && range > 5.2 ? w - 10 : X(range) + 14}" y="${gy - (slim && range > 5.2 ? 22 : 14)}" text-anchor="${slim && range > 5.2 ? 'end' : 'start'}" font-size="${slim ? 20 : 30}">${range.toFixed(1)} m</text>
-    <path data-l fill="none" stroke="var(--rope)" stroke-width="2"/><g data-d visibility="hidden"><g transform="scale(${-k / 1000 * 1.2} ${k / 1000 * 1.2}) translate(-82 0)">${dartSVG({ arm: 0 })}</g></g>
-    <g transform="translate(${cx} ${cy}) rotate(${-deg}) scale(${kr})"><g class="nose" style="transform-origin:${foot}px 0;transform:rotate(${fall}deg)">${machine()}</g></g>
-    <g transform="translate(${dx} ${dy}) rotate(${-deg}) scale(${-kr * 1.25} ${kr * 1.25}) translate(-80 -21)" color="${hold ? 'currentColor' : 'var(--on-sky2)'}">${dartSVG({ arm: hold ? 49.75 : 0, body: 'var(--machine)', drill: hold ? '#f4e4cc' : 'var(--machine)' })}</g>
-    <path d="M${cx + rx * kr} ${cy + ry * kr}L${dx - 95 * kr * 1.25 * Math.cos(aa)} ${dy + 95 * kr * 1.25 * Math.sin(aa) - 20 * kr}" stroke="var(--rope)" stroke-width="${slim ? 2 : 3}"/>
-    ${real ? `<text x="${ox + wb - 12}" y="${H - 12}" text-anchor="end" font-size="${fs - 2}" style="fill:var(--bone)">slope drawn flatter than it is</text>` : ''}`;
+  const slim = w < 760, high = innerHeight;
+  const H = slim ? clamp(high * .3, 196, 270) : clamp(Math.min(high * .46, w * .44), 300, 470), base = H - (slim ? 38 : 56);
+  const wa = slim ? w : w * .6, wb = slim ? w : w * .4, XMIN = -.6, XMAX = slim ? Math.max(range + 2.1, 4) : Math.max(6.4, range + 1.5), k = wa / (XMAX - XMIN);
+  const a = slope * Math.PI / 180, room = base - (slim ? 74 : 120), flat = Math.tan(a) * wb > room, aa = flat ? Math.atan(room / wb) : a, kr = wb / 1900;
+  // what happens at the end of the rope, in the same order as the verdict
+  const end = !hold ? 'home' : !tips ? 'back' : need <= 0 ? 'alone' : need > tips && tips < G.hi ? 'nose' : need > prog && need <= G.hi ? 'stuck' : need > tips * 2 / 3 && need <= G.hi ? 'stuck'
+    : need <= G.lo ? 'drive' : need > safe && need <= hold ? 'stuck' : need <= hold ? 'drive' : 'plough';
+  S = { w, springs, soil, mass, slope, alone, need, G, hold, tips, range, prog, safe, slim, H, base, wa, wb, k, XMIN, XMAX, aa, deg: aa * 180 / Math.PI, flat, kr, ox: wa, end, col: ground[soil] };
+  return true;
+};
 
-  const say = [];
+const build = () => {
+  const { slim, H, base, wa, wb, k, XMAX, aa, deg, flat, kr, ox, col, range, hold } = S, X = x => (x + .6) * k, fs = slim ? 13 : 15, up = Math.tan(aa) * wb, r = slim ? 44 : 78;
+  const cx = ox + wb * .3, cy = base - Math.tan(aa) * wb * .3, W = slim ? 2 * S.w : S.w;
+  const lens = [Math.min(X(range) + r * .72, wa - r - 8), base - r - (slim ? 38 : 62)];
+  Object.assign(S, { X, Z: z => base - z * k, r, lens, cx, cy });
+  svg.style.height = H + 'px';
+  svg.innerHTML = `<defs><clipPath id="lens"><circle r="${r}"/></clipPath></defs>
+    <path d="M0 ${base}H${ox}L${ox + wb} ${base - up}V${H}H0Z" fill="${col}"/>
+    <g font-size="${fs}" style="color:var(--on-sky2)"><text x="${slim ? 14 : Math.max(18, (S.w - 1240) / 2, S.w * .05)}" y="${slim ? 22 : 26}">The throw, on flat ground</text><text x="${ox + (slim ? 14 : 24)}" y="${slim ? 22 : 26}">The pull, on ${S.slope ? 'your slope' : 'flat ground'}${flat ? ', drawn flatter than it is' : ''}</text></g>
+    <g font-size="${fs}" style="color:${S.soil === 'sand' || S.soil === 'damp' ? '#1d140e' : 'var(--bone)'}">${Array.from({ length: Math.floor(XMAX - .3) + 1 }, (_, i) => `<path d="M${X(i)} ${base}v7" stroke="currentColor" stroke-width="2"/><text x="${X(i)}" y="${base + 22}" text-anchor="middle">${i}${i === Math.floor(XMAX - .3) ? ' m' : ''}</text>`).join('')}</g>
+    <g transform="translate(${X(0)} ${base}) scale(${k / 1000})">${car('one')}<g data-g="load"><g transform="translate(0 -315)"><path d="${L.dart}" fill="var(--mark)"/></g></g></g>
+    <path data-g="arc" fill="none" stroke="var(--mark)" stroke-width="${slim ? 2 : 3}" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <g data-g="far"><circle cx="${X(range)}" cy="${base}" r="${slim ? 4 : 6}" fill="var(--mark)"/><text class="d hol" x="${X(range) + (slim ? 8 : 14)}" y="${base - (slim ? 9 : 14)}" font-size="${slim ? 24 : S.w < 1100 ? 30 : 42}">${range.toFixed(1)} m</text></g>
+    <path data-g="line" fill="none" stroke="var(--rope)" stroke-width="2"/><g data-g="dart"><g transform="scale(${-k / 1000 * 1.2} ${k / 1000 * 1.2}) translate(-82 0)"></g></g>
+    <g data-g="lens"><g clip-path="url(#lens)"><circle r="${r}" fill="var(--sky2)"/><path d="M${-r} ${r * .02}H${r}V${r}H${-r}Z" fill="${col}"/><g data-g="near" transform="scale(${-r / 100} ${r / 100}) translate(-84 -19)"></g></g><circle r="${r}" fill="none" stroke="var(--on-sky)" stroke-width="2"/></g>
+    <g transform="translate(${cx} ${cy}) rotate(${-deg}) scale(${kr})"><path data-g="rut" fill="#1b0d06" fill-opacity=".34"/><g data-g="car">${car('two')}</g><path data-g="soil" d="M-400 60V6L${crumbs(11, 800, 26)}L400 6V60Z" fill="${col}"/>
+      <path data-g="furrow" fill="#1b0d06" fill-opacity=".4"/><g data-g="hold"><g transform="scale(-1.25 1.25) translate(-80 -21)"></g></g><path data-g="heap" d="M${crumbs(9, 190, 58)}Z" fill="${col}" stroke="#1b0d06" stroke-opacity=".25" stroke-width="4"/></g>
+    <path data-g="rope" fill="none" stroke="var(--rope)" stroke-width="${slim ? 2.4 : 3.4}" stroke-linecap="round"/>`;
+  el = {}; $$('[data-g]', svg).forEach(e => { el[e.dataset.g] = e; });
+  el.turn = $$('.two .wh>g>g', svg);
+  el.arms = {};
+  S.W = W;
+};
+const dartIn = (g, arm, o) => { const id = g.dataset.g + arm.toFixed(1); if (el.arms[g.dataset.g] !== id) { el.arms[g.dataset.g] = id; (g.dataset.g === 'near' ? g : g.firstElementChild).innerHTML = dartSVG({ arm, ...o }); } };
+
+// one picture. f: sample of the flight, arm: 0 to 1 drills in, pan: phone only, which half is seen, tight: 0 slack rope to 1, go: 0 to 1 of what happens at the end
+const pose = ({ f = 0, arm = 0, pan = 0, tight = 0, go = 0, spin = 0 }) => {
+  const there = f >= shot.path.length - 1 ? smooth(arm, .45, .8) : 0;         // the slope gets its dart and its rope once the drills are in
+  el.hold.style.opacity = el.rope.style.opacity = there;
+  const { X, Z, base, k, w, H, end, kr, deg, cx, cy, hold, slim, tips } = S, n = shot.path.length - 1, i = Math.min(Math.floor(f), n), q = shot.path[i], b = shot.path[Math.min(i + 1, n)], c = shot.path[Math.max(0, i - 1)], up = f > 0;
+  svg.setAttribute('viewBox', `${slim ? pan * w : 0} 0 ${w} ${H}`);
+  const landed = f >= n, reach = arm * (hold ? FULL : HARD);
+  el.load.style.display = up ? 'none' : ''; el.dart.style.display = el.line.style.display = up ? '' : 'none'; el.far.style.display = landed ? '' : 'none';
+  if (up) {
+    el.arc.setAttribute('d', 'M' + shot.path.slice(0, i + 1).map(p => X(p.x).toFixed(1) + ' ' + Z(p.z).toFixed(1)).join('L'));
+    const ang = Math.atan2(-(b.z - c.z), b.x - c.x || .001) * 180 / Math.PI;
+    el.dart.setAttribute('transform', landed ? `translate(${X(S.range)} ${base - 21 * k / 1000 * 1.2})` : `translate(${X(q.x)} ${Z(q.z)}) rotate(${ang})`);
+    el.line.setAttribute('d', 'M' + q.line.map(p => X(p[0]).toFixed(1) + ' ' + Math.min(base, Z(p[1])).toFixed(1)).join('L'));
+    dartIn(el.dart, landed ? reach : 0, { body: 'var(--on-sky)', drill: 'var(--mark)' });
+  } else el.arc.setAttribute('d', '');
+  const open = landed ? smooth(arm, 0, .25) : 0;
+  el.lens.setAttribute('transform', `translate(${mix(X(S.range), S.lens[0], open)} ${mix(base, S.lens[1], open)}) scale(${open || .001})`);
+  if (open) dartIn(el.near, reach, { body: 'var(--machine)', skin: 'color-mix(in srgb,var(--machine) 82%,#8a7868)', drill: '#ff6a2c', nose: '#ff6a2c' });
+
+  // the slope: x along it, y square to it, in the rover's millimetres
+  const g = smooth(go), drive = end === 'drive' || end === 'alone' ? g * GAP : 0, sunk = end === 'alone' ? 0 : 26 * (1 - clamp(drive / 130)), back = end === 'plough' ? go * GAP * .8 : end === 'home' ? g * 610 : 0;
+  const drop = x => x * x * (1 + .9 * Math.sin(Math.min(1, x) * 3.14)), fall = end === 'nose' ? 24 * clamp(drop(go)) : end === 'back' ? -34 * clamp(drop(go)) : 0, foot = end === 'back' ? -268 : 92, DX = wbUnits(.54), shake = end === 'stuck' && go > 0 && go < 1 ? Math.sin(go * 90) * 3 * (1 - go) : 0;
+  el.car.setAttribute('transform', `translate(${drive + shake} ${sunk}) rotate(${fall} ${foot} 0)`);
+  el.turn.forEach(t => t.setAttribute('transform', `rotate(${(drive / 72 * 57.3 + spin).toFixed(1)})`));
+  el.soil.style.display = end === 'alone' ? 'none' : '';
+  el.rut.setAttribute('d', drive > 20 && end !== 'alone' ? `M-330 -2H${(drive - 300).toFixed(0)}l-24 22H-330Z` : '');
+  el.hold.setAttribute('transform', `translate(${DX - back} 0)`);
+  dartIn(el.hold, hold ? FULL : 0, { body: 'var(--machine)', drill: '#f4e4cc' });
+  const plough = end === 'plough' && back > 6;
+  el.furrow.setAttribute('d', plough ? `M${DX - back + 40} 0H${DX + 60}l-20 ${40}l-60 12H${DX - back + 60}Z` : '');
+  el.heap.style.display = plough ? '' : 'none';
+  if (plough) el.heap.setAttribute('transform', `translate(${DX - back - 60} 4) scale(${Math.min(1, back / 160).toFixed(2)})`);
+  // the rope leaves at the tip of the rail and follows the machine when it falls
+  const nose = rot(232 - foot, -553, fall), P = (x, y) => { const [u, v] = rot(x * kr, y * kr, -deg); return [cx + u, cy + v]; };
+  const A = P(nose[0] + foot + drive + shake, nose[1] + sunk), B = P(DX - back - 95 * 1.25 + 10, -20), len = Math.hypot(B[0] - A[0], B[1] - A[1]), loose = end === 'alone' ? .16 + .1 * g : (1 - tight) * .13 + (fall ? clamp(go) * .1 : 0) + (end === 'home' ? .04 : 0);
+  el.rope.setAttribute('d', `M${A.map(v => v.toFixed(1)).join(' ')}Q${((A[0] + B[0]) / 2).toFixed(1)} ${((A[1] + B[1]) / 2 + len * loose * 2).toFixed(1)} ${B.map(v => v.toFixed(1)).join(' ')}`);
+};
+const wbUnits = x => x * 1900 / Math.cos(S.aa);
+const DONE = { f: 1e6, arm: 1, pan: 1, tight: 1, go: 1 };
+
+const sentences = () => {
+  const { springs, slope, need, G, hold, tips, prog, safe, range, alone } = S, n1 = Math.max(1, Math.round(need)), tn = Math.round(tips), pn = Math.floor(prog), say = [];
   if (!hold) say.push('<b>No.</b> In hard, dry ground the drills stop part of the way or do not bite at all. The dart comes home and the rover stays.');
   else if (!tips) say.push('<b>No, it falls over backward.</b> With the launcher on top, a rover this light cannot even stand on this slope.');
   else if (need <= 0) say.push('<b>It does not need us.</b> The wheels manage this slope alone.');
@@ -1252,34 +1582,51 @@ const draw = () => {
   else say.push(`<b>No.</b> It would take ${n1} N, and ${G.short} should hold ${G.hi} at the very most. The dart would plow through the ground.`);
   const top = hold && tips ? heaviest({ pull: Math.min(hold, prog), slope, wheelsAlone: alone }) : 0;
   if (hold && tips && need > hold && need <= tips) say.push(top < +document.body.dataset.ready ? `At this slope our best guess would not even move the launcher, which weighs about ${document.body.dataset.ready} kg with battery and dart.` : `At this slope our best guess gets out about ${Math.round(top)} kg, launcher included.`);
-  verdict.innerHTML = say.join(' ');
+  return say.join(' ');
+};
 
-  // the same as a scale: what is needed against what the ground should hold
-  const max = 78.48, pc = n => Math.min(100, n / max * 100).toFixed(2) + '%';
+// the same as a scale: what is needed against what the ground should hold
+const scale = () => {
+  const { need, G, hold, tips } = S, n1 = Math.max(1, Math.round(need)), tn = Math.round(tips), max = 78.48, pc = n => Math.min(100, n / max * 100).toFixed(2) + '%';
   gauge.innerHTML = `<div class="hrow"><b>${hold ? 'The ground should hold' : 'No number for hard ground'}</b><div class="lane">${hold ? `<i class="range" style="left:${pc(G.lo)};width:${pc(G.hi - G.lo)}"></i><i class="tick" style="left:${pc(hold)}"></i>` : ''}</div></div>
     <div class="hrow need"><b>The rope has to pull</b><div class="lane">${tips && tips < max ? `<i class="edge${tips > 52 ? ' l' : ''}" style="left:${pc(tips)}"><span>${tn} N, tips over</span></i>` : ''}<i class="amount" style="width:${pc(need)}"></i><span class="say2${need > 62 ? tips < 30 ? ' in r' : ' in' : ''}" style="left:${need > 62 ? (tips < 30 ? 'auto;right:10px' : '0') + ';color:var(--rope-ink)' : pc(need)}">${need <= 0 ? 'nothing' : need > max ? n1 + ' N, off the scale' : n1 + ' N'}</span></div></div>
     <div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6, 8].map(k => `<span style="left:${pc(k * 9.81)}">${k}${k === 8 ? ' kg' : ''}</span>`).join('')}</div></div>`;
 };
 
-// the throw, once, whenever springs or rail change
-const play = () => {
-  if (calm) return;
-  cancelAnimationFrame(fly); const t0 = performance.now();
-  const step = t => {
-    const g = $('[data-d]', svg), l = $('[data-l]', svg); if (!g) { fly = requestAnimationFrame(step); return; }
-    const f = Math.max(0, t - t0) / 1000 * .8 / .02, i = Math.min(Math.floor(f), shot.path.length - 1), q = shot.path[i], n = shot.path[Math.min(i + 1, shot.path.length - 1)], m = shot.path[Math.max(0, i - 1)];
-    const { wa, gy } = throwBox(svg.clientWidth), k = wa / (XMAX - XMIN), X = x => (x - XMIN) * k, Z = z => gy - z * k;
-    g.setAttribute('visibility', 'visible');
-    g.setAttribute('transform', `translate(${X(q.x)} ${Z(q.z)}) rotate(${Math.atan2(-(n.z - m.z), n.x - m.x || .001) * 180 / Math.PI})`);
-    l.setAttribute('d', 'M' + q.line.map(a => X(a[0]).toFixed(1) + ' ' + Z(a[1]).toFixed(1)).join('L'));
-    if (f < shot.path.length + 25) fly = requestAnimationFrame(step);
-  };
-  fly = requestAnimationFrame(step);
+const ready = { f: 0, arm: 0, pan: 0, tight: 0, go: 0 };
+let half = 0;                                           // phone: the half of the picture in which the last change shows
+const rest = () => { pose(thrown ? { ...DONE, pan: half } : { ...ready, pan: half }); if (thrown) verdict.innerHTML = sentences(); };
+const stop = () => { cancelAnimationFrame(run); run = 0; button.textContent = thrown ? 'Throw again' : 'Throw'; };
+const change = e => {
+  if (e?.target.id) half = /k-(slope|mass|wheels)/.test(e.target.id) || (thrown && e.target.name === 'soil') ? 1 : 0;
+  if (!setUp()) return;
+  stop(); build(); scale(); rest();
 };
-$('#toy').addEventListener('input', draw);
-$('#toy').addEventListener('change', draw);
-new ResizeObserver(draw).observe(svg);
-draw();
+
+const play = () => {
+  stop(); thrown = true;
+  if (calm) { half = 1; button.textContent = 'Throw again'; return rest(); }
+  button.textContent = 'Throwing';
+  const n = shot.path.length - 1, FLY = n * .02 / .8, BITE = FLY + .25, PAN = BITE + 1.7, PULL = PAN + (S.slim ? .55 : .1), GO = PULL + .8, STOP = GO + ({ nose: 1.1, back: 1.1, stuck: 1.3 }[S.end] || 2.6);
+  const hold = S.hold, tell = [[0, 'It flies.'], [BITE, hold ? 'The drills go in.' : 'The drills scrape. The ground is too hard.'], [PULL, S.end === 'alone' ? 'The wheels turn.' : S.end === 'back' ? 'It is too steep.' : S.end === 'home' ? 'Nothing holds. The rope comes back.' : 'The rope goes tight.']];
+  let t0 = 0, said = -1;
+  const step = now => {
+    t0 ||= now;
+    const t = (now - t0) / 1000, i = tell.findLastIndex(([at]) => t >= at);
+    if (i !== said) { said = i; verdict.textContent = tell[i][1]; }
+    const tight = smooth(t, PULL, GO - .1);
+    pose({ f: Math.max(.01, Math.min(t / .02 * .8, n)), arm: clamp((t - BITE) / 1.4), pan: smooth(t, PAN, PAN + .5), tight, go: clamp((t - GO) / (STOP - GO)),
+      spin: S.end === 'plough' || S.end === 'stuck' ? Math.max(0, t - PULL) * 260 : 0 });
+    if (t < STOP) run = requestAnimationFrame(step);
+    else { run = 0; half = 1; button.textContent = 'Throw again'; verdict.innerHTML = sentences(); }
+  };
+  run = requestAnimationFrame(step);
+};
+button.addEventListener('click', play);
+$('#toy').addEventListener('input', change);
+let seenW = 0;
+new ResizeObserver(() => { if (svg.clientWidth !== seenW) { seenW = svg.clientWidth; change(); } }).observe(svg);
+change();
 });
 grappstar.def('js/why-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // Teams on the lists of the Australian Rover Challenge: every team is one small rover, stacked by year.

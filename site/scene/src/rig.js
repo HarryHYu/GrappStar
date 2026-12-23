@@ -23,9 +23,10 @@ export class Rig {
     this.byName = Object.fromEntries(this.joints.map((j, i) => [j.name, i]));
     this.dartRoot = this.byName.dart_root;
     this.dart = { p: V(0, 0, 0), q: new Quaternion() };
-    this.rover = 0;
+    this.rover = 0; this.lift = 0;
     this.pose({ t: 0 });
     for (const j of this.joints) j.rest.copy(j.world).invert();
+    this.when = h.events; const at = t => { this.dartAt(t, _p, _q2); return _p.x; }; this.span = [at(this.when.sep), at(this.when.impact)];
     this.machine = {};
   }
 
@@ -51,7 +52,14 @@ export class Rig {
     p.set(P[3 * i] + (P[3 * i + 3] - P[3 * i]) * f, P[3 * i + 1] + (P[3 * i + 4] - P[3 * i + 1]) * f, P[3 * i + 2] + (P[3 * i + 5] - P[3 * i + 2]) * f).multiplyScalar(1 / 20);
     q.set(Q[4 * i], Q[4 * i + 1], Q[4 * i + 2], Q[4 * i + 3]).normalize();
     _q.set(Q[4 * i + 4], Q[4 * i + 5], Q[4 * i + 6], Q[4 * i + 7]).normalize();
-    q.slerp(_q, f);
+    q.slerp(_q, f); p.z += this.lift * (this.k = this.up(t, p));
+  }
+  // The mission was worked out with the launcher standing on the ground. Here it stands on a rover: this is how much of the rover's height
+  // (0 to 1) the dart has at moment t. All of it in the rail, less and less on the way through the air, none on the ground, and all again on the way up into the rail
+  up(t, p) {
+    const e = this.when; if (!this.lift || t <= e.sep) return 1;
+    if (t < e.impact) return 1 - Math.min(1, Math.max(0, (p.x - this.span[0]) / (this.span[1] - this.span[0])));
+    return t < e.reel1 ? 0 : Math.min(1, Math.max(0, (p.z + 173 - 21) / 351));
   }
 
   // s: {t, values: {joint: value}, smooth: seconds, dart: {p, q}}
@@ -77,20 +85,30 @@ export class Rig {
       if (j.kind === 'slide') _m.makeTranslation(j.axis.x * j.val, j.axis.y * j.val, j.axis.z * j.val);
       else if (j.kind === 'rev') _m.makeRotationAxis(j.axis, j.val * Math.PI / 180);
       else _m.identity();
-      j.world.multiply(_m);
+      j.world.multiply(_m); if (j === this.joints[0]) j.world.elements[14] += this.lift;
     }
     this.now = s.t;
   }
+
+  pull(t) { const [i, f] = this.index(t), L = this.head.states.tension; return L[i] + ((L[i + 1] ?? L[i]) - L[i]) * f; }                     // N in the rope
 
   // the rope at moment t as points in mm (base frame)
   line(t, out) {
     const [i, f] = this.index(t), c = this.lineN * 3, L = this.lines, a = i * c, b = a + c;
     for (let k = 0; k < c; k++) out[k] = (L[a + k] + (L[b + k] - L[a + k]) * f) / 5;
+    if (this.lift) {
+      const n = this.lineN, e = this.when, m = 25, E = 3 * n - 3, x0 = out[3 * m], z0 = out[3 * m + 2], x1 = out[E], z1 = out[E + 2], dx = Math.max(1, x1 - x0); this.dartAt(t, _p, _q2); const end = this.k;
+      const air = t <= e.sep ? 1 : t < e.impact ? 1 : 1 - Math.min(1, (t - e.impact) / 1.2);                         // in the air it is a matter of how far along the rope, on the ground of how high the rope lies there
+      for (let k = 0; k < n; k++) {
+        let w = 1; if (k >= m && t > e.sep) { const h = Math.min(1, Math.max(0, (out[3 * k] - x0) / dx)), g = Math.min(1, Math.max(0, (out[3 * k + 2] - z1) / Math.max(1, z0 - z1))); w = air * (1 + (end - 1) * h) + (1 - air) * (end + (1 - end) * g); }
+        out[3 * k + 2] += this.lift * w;
+      }
+    }
     return this.lineN;
   }
 }
 const PX = -227.6, PZ = -84.6;                                          // axis of the drum (rest frame, mm)
-const _q = new Quaternion(), _m = new Matrix4(), _n = new Matrix4(), _c = new Color();
+const _p = V(0, 0, 0), _q2 = new Quaternion(), _q = new Quaternion(), _m = new Matrix4(), _n = new Matrix4(), _c = new Color();
 
 // one machine: its parts, their places in the machine's own frame, and the texture
 export class Machine {

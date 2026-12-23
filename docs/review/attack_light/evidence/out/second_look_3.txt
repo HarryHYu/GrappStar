@@ -1,0 +1,18 @@
+1 hook_pin as it lies in print/: area of the layer at height {0.1: 55.5, 0.5: 55.5, 0.7: 55.5, 0.9: 134.5, 1.1: 190.6, 2.0: 303.3, 3.8: 355.2} mm2
+   at 0.7:  [[18.5, 3.0]]
+   at 0.9:  [[18.5, 54.7]]
+   at 1.1:  [[18.5, 54.7]]
+   splice starts in the air at (height, mm2): nothing
+   hook starts in the air at (height, mm2): nothing
+   rear_foot starts in the air at (height, mm2): nothing
+   hook_block starts in the air at (height, mm2): nothing
+   line_tray starts in the air at (height, mm2): nothing
+   red_bar starts in the air at (height, mm2): nothing
+2 foot block 22.4 wide down to the plate instead of 12: clash with the rail {'rail': 0.0, 'sled': 0.0, 'sled 0.9 back': 0.0, 'spring room': 0.0} mm3; stress falls from 28.7 to about 15.4 MPa at 1000 N
+3 pin with other thicknesses, printed d too fat on every face, in holes printed as much too fat: d 6.0: {0.1: 49.4, 0.15: 125.1, 0.2: 202.9}  d 5.6: {0.1: 0.0, 0.15: 1.9, 0.2: 67.7}  d 5.4: {0.1: 0.0, 0.15: 0.0, 0.2: 8.3}  
+4 tray, screw heads: {-21.5: 0.0, 31.0: 0.0} mm3 in the way for a head at x
+5 loose end held in the hand when the sled leaves: sled + scoop after s mm of free cord (cord runs 2 mm for 1 mm of sled)
+   0 mm slack in the cord: sled jerks after 0 mm at 0.0 m/s, the cord in the hand runs 0.0 m/s
+   50 mm slack in the cord: sled jerks after 25 mm at 2.4 m/s, the cord in the hand runs 4.8 m/s
+   100 mm slack in the cord: sled jerks after 50 mm at 3.3 m/s, the cord in the hand runs 6.5 m/s
+   200 mm slack in the cord: sled jerks after 100 mm at 4.3 m/s, the cord in the hand runs 8.6 m/s

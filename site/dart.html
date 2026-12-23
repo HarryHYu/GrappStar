@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/site.css">
 
 </head>
-<body class="p-dart">
+<body class="p-dart" data-kg="6">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
@@ -21,13 +21,19 @@
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
+<section class="shot studio">
+  <img src="media/photo-dart.webp" alt="The dart on a dark table: two orange drills folded along its sides, a camera in its nose, a black frame" width="1920" height="1080" fetchpriority="high">
+  <div class="in"><h1>Five screws, no glue</h1>
+    <p class="lead">The dart is 160 mm long and weighs 255 g by the drawing. Everything in it is there to stand up, screw in, hold, and let go again.</p></div>
+  <p class="made">Rendered from the drawings, not a photograph</p>
+</section>
+
 <section class="bench plastic" aria-label="The dart, close up">
   <div class="view">
-    <img class="poster" src="media/dart.webp" alt="The dart with its leg and its two drill arms" width="1600" height="900">
+    <img class="poster" src="media/dart.webp" alt="The dart with its leg and its two drill arms" width="1600" height="900" loading="lazy">
     <canvas class="gl" aria-hidden="true"></canvas>
     <div class="labels" aria-hidden="true"></div>
-    <div class="title"><h1>Five screws, no glue</h1>
-      <p class="lead">The dart is 160 mm long and weighs 255 g by the drawing. Everything in it is there to stand up, screw in, hold, and let go again.</p></div>
+    <div class="title"><h2>Take it in your hand</h2></div>
   </div>
   <div class="tools">
     <div class="controls">
@@ -86,6 +92,7 @@
     </div>
     <svg class="draw" viewBox="-180 -176 360 352" role="img" aria-label="Round chart of 80 simulated landings. Belly landings are upright after about 4 seconds, landings on the back take up to 17 seconds."></svg>
   </div>
+  
 </section>
 
 <section class="band clay ground g3">
@@ -104,14 +111,31 @@
         <tr><th scope="row">over 5 N</th><td>the tips start to skate</td></tr>
       </tbody></table>
   </div>
+  
+</section>
+
+<section class="cut">
+  <h2>What is inside</h2>
+  <div class="cutpic"><img src="media/photo-cut.webp" alt="The dart cut open along the middle, seen from the side: camera, motors, boards, wires and cells packed tightly into an orange shell" width="1920" height="1080" loading="lazy" decoding="async">
+  <ol>
+    <li class="dn" style="--x:16.0;--y:61.1;--l:8vw"><span>Camera</span></li>
+    <li class="dn" style="--x:35.3;--y:62.0;--l:8vw"><span>Motors for the leg and the arms</span></li>
+    <li class="up" style="--x:47.2;--y:38.9;--l:10.4vw"><span>Circuit boards on two trays</span></li>
+    <li class="dn" style="--x:60.0;--y:58.8;--l:9.7vw"><span>Two lithium cells</span></li>
+    <li class="up" style="--x:64.7;--y:25.7;--l:5.5vw"><span>One of the two drills</span></li>
+    <li class="up" style="--x:80.8;--y:28.2;--l:7.2vw"><span>The long leg</span></li>
+    <li class="dn" style="--x:82.6;--y:55.6;--l:10.5vw"><span>Charging socket</span></li>
+  </ol></div>
+  <p class="made">Rendered from the drawings, not a photograph. The near drill is left out</p>
 </section>
 
 <section class="band topsoil ground">
   <div class="in">
-    <div class="head"><h2>What is inside</h2></div>
+    
+    
     <div class="two even">
       <ul class="rows">
-        <li><b>Two drills</b>, printed screws with the motor inside. They turn opposite ways, about 100 turns a minute. Down in about 5.5 seconds, if the soil lets them.</li>
+        <li><b>Two drills</b>, printed screws with the motor inside. They turn opposite ways, about 60 turns a minute on the dart's own battery. Down in 9 to 15 seconds, if the soil lets them.</li>
         <li><b>Four small motors.</b> Two turn the drills, one swings both arms, one moves the leg. The last two have worm gears, so they hold without current.</li>
         <li><b>A computer the size of a postage stamp</b> that talks to the rover by WiFi. There are no wires in the rope.</li>
         <li><b>A tilt sensor and a current sensor.</b> One feels how the dart lies, the other how hard the drills work.</li>
@@ -137,9 +161,9 @@
   <a class="nextup" href="launcher.html"><span class="dim">One motor draws, fires and winds in.</span><b>The launcher</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <p class="small dim m">State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li></ul>
-    <ul class="small"><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li></ul>
+    <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li></ul>
   </div>
 </footer>
 <script type="module" src="js/site.js"></script>

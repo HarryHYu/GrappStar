@@ -19,7 +19,7 @@
 | **9 NICE** | envelope 1, cover | It promises "the launcher works with a hand crank", but the launcher sits in the WAIT folder | "At the end the plastic dart swings by hand and you have the first number from the garden. The launcher comes next." |
 | **10 NICE** | dart building sheet | First line: "OLD for round 3". The page numbers jump (3, 5, 7). The stick sheet sends him to T0 and T7, which are not in the envelope | "This is the right sheet for the first plastic build. Pages 4 and 6 are left out on purpose." / "Check the scale first: hang a full 2 litre bottle on it, it must show about 2 kg." |
 
-**Checked and good:** all ways in on pages 5 to 19 except number 1; the left plate goes on again with everything inside; without a deck the launcher stands by itself with both plates on, with the winch and with the sled drawn (3 to 5 cm to the nearest edge); the deck last is no problem for the tests.
+**Checked and good:** all ways in on pages 5 to 19 except number 1; the left plate goes on again with everything inside; without a deck the launcher stands by itself with both plates on, with the winch and with the sled drawn (about 4 to 5 cm to the nearest edge). Only before the winch is on (page 17, build 2 to 4) it stands badly: 14 mm, so the pile of books in front stays until then; the deck last is no problem for the tests.
 
 ## How long does he really need?
 

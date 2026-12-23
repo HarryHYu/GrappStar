@@ -40,8 +40,7 @@ Why it is laid out this way:
 - The ESP32 takes power only from USB. It never connects to the LiPo directly. Its ground meets battery minus
   through the BTS7960 GND wire (needed so the logic signals have a reference). There is a second
   ground path through USB, the Jetson and its barrel lead, so if the BTS7960 B- screw came loose the wiper current
-  would try to return through the thin GND jumper and the USB cable. Keep the B- screw tight (tug test) and never
-  run the wiper with B- disconnected.
+  would try to return through the thin GND jumper and the USB cable. The two tests for it are in section 4, steps 10 and 11. Never run the wiper with B- disconnected.
 - The wiper and the Jetson share the pack. A blocked motor (12 A or more) makes the pack voltage sag; with a low pack
   that sag can brown out the Jetson. Charge the pack when it reads 3.6 V per cell at rest (10.8 V).
 
@@ -70,8 +69,8 @@ Gauges assume runs under 0.5 m. 14 AWG carries what the motor takes when it is b
 Before you start: the pull-down and divider resistors are fitted as in firmware/base/WIRING.md (10 k from R_EN to
 GND, 10 k from L_EN to GND, the IS divider, the battery divider). The wiper motor is
 disconnected from the BTS7960 for this first power-on. If the base electronics already passed firmware/base/WIRING.md
-Part C on the bench (the normal order of work), the motor may stay connected (nothing moves without a command): skip
-step 10. If the Jetson is still on its wall supply: in step 7 skip the barrel plug (plug only the ESP32 USB into the
+Part C on the bench (the normal order of work), the motor may stay connected (nothing moves without a command): of
+step 10 do only the test of the B- screw. If the Jetson is still on its wall supply: in step 7 skip the barrel plug (plug only the ESP32 USB into the
 Jetson, battery out), and in step 8 expect only the RC832 and ESP32 LEDs. Multimeter ready.
 
 1. Battery unplugged. Jetson barrel plug and ESP32 USB cable unplugged. Pull both fuses (20 A and 10 A) and the
@@ -98,15 +97,17 @@ Jetson, battery out), and in step 8 expect only the RC832 and ESP32 LEDs. Multim
    Jetson is up.
 9. On the Jetson, in `~/GrappStar/jetson`: `python3 -m grappstar base ping` (expect `"ok": true`), then
    `python3 -m grappstar base monitor`. Check `vbat` in telemetry matches the meter within 0.3 V.
-10. Unplug the battery. Connect the wiper motor to BTS7960 M+ / M-. Check the B- screw is tight. Plug the battery in.
-    Nothing moves until a command is sent.
+10. Unplug the battery. Connect the wiper motor to BTS7960 M+ / M-. **Pull the USB cable out**, open the yellow plug of lead #2 and meter on beep: screw B- to the plug's minus contact.
+    (With USB in it can beep through the computers, also when the black wire is loose.) Tug the wire. USB in, yellow plug in, battery in. Nothing moves until a command is sent.
+11. In the first short run of the motor, one hand on the yellow plug: meter on volts, screw B- to the black contact in the battery's small white plug. **Under 0.1 V.** More: a bad
+    screw or plug, yellow plug out.
 
 Emergency stop: send `estop`. If that does not stop it, pull lead #2's XT60 (or its 20 A fuse): that kills the
 motor and leaves the Jetson running. A drawn launcher stays drawn until a shot, also with the power off. Pull the main battery plug
 only if that is not enough.
 
 Shut-down order (every time): `estop`, then `sudo shutdown now` on the Jetson and wait for its LED to go off, then
-unplug the battery.
+unplug the battery. Never leave it plugged in: nothing stops the Jetson from emptying it.
 
 ## 5. Rules
 
@@ -114,7 +115,7 @@ unplug the battery.
 - Battery unplugged before you plug the ESP32 into the Mac. Flash from the Mac; battery out is enough, the
   wiring can stay on the board (firmware/base/README.md).
 - Charge the LiPo when it reads 3.6 V per cell at rest (10.8 V). Never run it below 3.3 V per cell under load (9.9 V); the
-  firmware reports `vbat`.
+  firmware reports `vbat`. Under 9.0 V at rest: do not recharge it.
 - On the dart, never put 3V3 on a DRV8833 pad called VIN, VCC or VM: on these carriers that is the motor supply.
-- Dart: power loop plug out whenever a wire moves or USB is plugged in (the dart run sheet rule).
+- Dart: power loop plug out whenever a wire moves or USB is plugged in (the dart run sheet rule). It never goes into the 3-pin charge socket: that socket wears a cap.
 - The VTX on the dart must have its antenna on before it is powered.

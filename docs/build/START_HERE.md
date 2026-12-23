@@ -58,6 +58,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - An adult is there for the ten minute brake test and for every shot. The test day card, the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.
 - No pull with the winch on the rover before the tipping test ([`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf)): the rope pulls high up, and a light rover falls onto its nose.
 - Battery unplugged before you touch, add or move a wire. On the dart: the plug in the tail out, and never in together with the USB cable.
+- No battery cell goes into the dart before every tick of steps 1 to 4 is on [`CHECK_BEFORE_POWER.pdf`](../review/attack_wiring/CHECK_BEFORE_POWER.pdf). The plug in the tail must never go into the wide white socket beside it.
 
 ## 4. What changed that you should know
 
@@ -97,7 +98,7 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | Dart: print files, fit test sheet, building steps in pictures, run sheet (the same steps with all the details) | [`kedge/pack_v37`](../../kedge/pack_v37) |
 | Launcher: the clean set of print files and the two building sheets | [`base/print_sets`](../../base/print_sets) |
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: [`WHAT_IS_IN_EACH_FILE.pdf`](../../base/stages/WHAT_IS_IN_EACH_FILE.pdf) | [`base/stages`](../../base/stages) |
-| Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf) |
+| Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf); every dart wire at its true length, to cut on: [`KEDGE_round10_wire_cutting_sheet.pdf`](../../kedge/pack_v38/KEDGE_round10_wire_cutting_sheet.pdf) |
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |
 | Practise first: solder joints, meter, wires, on the screen | [open it](https://claude.ai/artifact/9Y5CgCco9NP8KcFaSdmUcc) |
 | Wire the dart, one wire a page, with a test for each | [open it](https://claude.ai/artifact/FuGN2Fn2k51Vdsd3LozFMX) |

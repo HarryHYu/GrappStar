@@ -1,0 +1,2 @@
+A rib 2.6 wide in a slot 6 wide (hand sum): play 6.0 - 2.6 = 3.4 mm at r 22.85 = 0.149 rad = 8.5 deg of the big gear; at the rack (r 50) 7.4 mm of sled.
+Energy when the sled falls back that far near full draw: 34 / 68 / 103 N x 7.4 mm = 0.25 / 0.51 / 0.76 J. In drive degrees (x 40/26): 13.1 of the 17.1 of one step of the program.

@@ -182,6 +182,8 @@ def coupon_story(Pp, only=None, md=COUPON_MD):
 
 
 def run(out, only=None, title=None, pack_dir=None, log=print) -> str:
+    from reportlab import rl_config as _rl
+    _rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
     from reportlab.lib.units import mm
     from reportlab.platypus import KeepTogether, PageBreak, Spacer
     from tools.params import load_params

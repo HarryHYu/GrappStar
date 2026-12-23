@@ -89,6 +89,14 @@ def copy(f, dst):
     return len(PdfReader(dst).pages)
 
 
+def no_time(f):
+    """Take the build time out of a PDF from the browser: the same text then makes the same file, and two branches do not clash. Same length, so nothing moves."""
+    with open(f, "rb") as h:
+        t = h.read()
+    with open(f, "wb") as h:
+        h.write(re.sub(rb"(/(?:CreationDate|ModDate) \(D:)\d{14}", rb"\g<1>20260101000000", t))
+
+
 def cover(b, s, rows, dst):
     x = html.escape
     h = f"<!DOCTYPE html><html lang=en><meta charset=utf-8><title>{x(s['title'])}</title><style>{CSS}</style><h1>{x(s['title'])}</h1>"
@@ -101,6 +109,7 @@ def cover(b, s, rows, dst):
     q = b.new_page()
     q.goto("file://" + tmp)
     q.pdf(path=dst, prefer_css_page_size=True, print_background=True)
+    no_time(dst)
     q.close()
     os.remove(tmp)
     from pypdf import PdfReader

@@ -20,7 +20,7 @@ def biting(kind):
     return r
 def fig1():
     f = plt.figure(figsize=(13, 5.6))
-    for i, (h, t) in enumerate((("wide", "Wide head, 148 g: dry sand, damp sand, dug bed"), ("firm", "Firm head, 112 g: damp sand, bed, loam, lawn"))):
+    for i, (h, t) in enumerate((("wide", "Wide head, 148 g: for dry sand"), ("firm", "Narrow head, 112 g: only for a trial in the garden"))):
         ax = f.add_subplot(1, 2, i+1, projection="3d"); r = biting(h); lo = np.min([m.bounds[0] for m in r.values()], 0); hi = np.max([m.bounds[1] for m in r.values()], 0); pad = 12
         draw(ax, r, [(lo[0]-pad, hi[0]+pad), (lo[1]-pad, hi[1]+pad), (0, hi[2]+pad)], (24, -40), (lo[0]-pad, hi[0]+pad, lo[1]-pad, hi[1]+pad)); ax.set_title(t, fontsize=12, y=.98)
     f.legend(handles=[matplotlib.patches.Patch(color=C[k], label=n) for k, n in (("fluke", "blade (printed)"), ("shank", "arm (printed)"), ("hoop", "roll hoop (printed)"), ("steel nose", "steel nose under the blade, steel weight at the line end"))], loc="lower center", ncol=4, frameon=False, fontsize=10.5)
@@ -33,7 +33,7 @@ def fig2():
             r = np.array([run(a, s, .8, .002, line0=3.5, start=st)[:, 1] for s in L for st in (.0005, .002)]); x = np.arange(r.shape[1])*.2
             md = np.median(r, 0); k = 12; md = np.convolve(np.pad(md, (k, k), "edge"), np.ones(2*k+1)/(2*k+1), "valid"); ax.plot(x, md, color=col[n], lw=2.2, label=n)
             if n == "dry sand": ax.fill_between(x, np.quantile(r, .1, 0), np.quantile(r, .9, 0), color=col[n], alpha=.2, lw=0, label="dry sand, 8 of 10 cases")
-        ax.axhline(75, color="#b03030", ls="--", lw=1.3, label="75 N, measured rival after 60 cm"); ax.set_ylim(0, 300); ax.set_xlim(0, 80); ax.set_xlabel("dragged distance, cm"); ax.set_title(f"{h.capitalize()} head, started in the biting pose"); ax.grid(alpha=.25)
+        ax.axhline(75, color="#b03030", ls="--", lw=1.3, label="75 N, measured rival after 60 cm"); ax.set_ylim(0, 300); ax.set_xlim(0, 80); ax.set_xlabel("dragged distance, cm"); ax.set_title(f"{dict(wide="Wide", firm="Narrow")[h]} head, biting pose, SOFT ground"); ax.grid(alpha=.25)
         for s in ("top", "right"): ax.spines[s].set_visible(False)
     axs[0].set_ylabel("pull, N (middle of the soil family, calculated)"); hd, lb = axs[0].get_legend_handles_labels(); f.legend(hd, lb, loc="lower center", ncol=4, frameon=False)
     f.subplots_adjust(.06, .23, .98, .92, .1); f.savefig(HERE+"/../img/pull.png", dpi=150); plt.close(f)

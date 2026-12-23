@@ -124,6 +124,8 @@ def main():
             q = b.new_page()
             q.goto("file://" + tmp)
             q.pdf(path=os.path.join(HERE, n + ".pdf"), prefer_css_page_size=True, print_background=True)
+            with open(os.path.join(HERE, n + ".pdf"), "r+b") as h:       # no build time in the file: the same text makes the same file
+                t = re.sub(rb"(/(?:CreationDate|ModDate) \(D:)\d{14}", rb"\g<1>20260101000000", h.read()); h.seek(0); h.write(t)
             os.remove(tmp)
             k = len(PdfReader(os.path.join(HERE, n + ".pdf")).pages)
             assert k == 1, (n, "must be one page, is", k)

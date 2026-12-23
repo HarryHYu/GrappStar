@@ -21,6 +21,8 @@ Try **Practise with invented numbers** first. Your own numbers are not touched.
 - The ratio is worked out round by round. So it is not exactly one middle divided by the other.
 - A round in which one piece reached its stop number is not in the ratio. The page says how many there were. Look at them by hand.
 
+The **light scoop** is a ninth piece with its own plate and sheet. Like a plough it needs two numbers: the first 5 cm, and 60 to 120 cm. Stop at 10 kg.
+
 ## On a laptop
 
 `python3 results.py my_pulls.csv --up my_pulls_up.csv` makes the same picture in three sizes (slide, A4, phone) and the same sentences. Another pair: `--pair "long screw/wide screw"`. The full report: `python3 ../analyse.py my_pulls.csv`.

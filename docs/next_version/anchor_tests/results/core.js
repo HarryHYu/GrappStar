@@ -2,13 +2,14 @@
 // Changed a rule in analyse.py? Change it here too: the test finds every difference.
 const G = 9.81, ENOUGH = 5;
 const PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"};
+const ALL = {...PIECES, "light scoop": "light_scoop"};      // a ninth piece of another team, judged like a plough
 const SOILS = {"dry sand": "sand_dry", "damp sand": "sand_damp", "dug bed": "bed_dug", "settled soil": "loam_settled", "firm lawn": "lawn_hard"};
 const ENDS = ["out", "limit", "broke", "stone"], COLUMNS = ["soil", "round", "piece", "kg_first_5cm", "kg_60_to_120cm", "end", "note"];
 const PAIRS = [["long screw", "wide screw"], ["long screw", "thick stick"], ["dart's drill", "thin stick"], ["thick stick", "thin stick"]];
 const ASK_FIRST = [1, 0, 2, 3];                      // which pair the picture and the sentences speak of, if you choose none
-const STOP = {"thick stick": 15, "long screw": 15, "wide screw": 15, "thin stick": 5, "dart's drill": 5, "plate": 15, "flat plough": 15, "folded plough": 15};
+const STOP = {"thick stick": 15, "long screw": 15, "wide screw": 15, "thin stick": 5, "dart's drill": 5, "plate": 15, "flat plough": 15, "folded plough": 15, "light scoop": 10};
 const SAME_STOP = {"dart's drill/thin stick": 5};
-const late = n => n.includes("plough");
+const late = n => n.includes("plough") || n === "light scoop";
 const T975 = [0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042];
 const good = p => p.end === "out" || p.end === "limit";
 // two places like Python: an exact half goes to the even digit
@@ -26,7 +27,7 @@ const number = s => /^\d*[.,]?\d+$|^\d+[.,]$/.test(s) ? parseFloat(s.replace(","
 // one pull as typed (all texts) -> what is wrong with it, or null. before = the pulls that stand above it
 function wrong(r, before) {
   if (!(r.soil in SOILS)) return `soil '${r.soil}' is not one of: ${Object.keys(SOILS).join(", ")}`;
-  if (!(r.piece in PIECES)) return `piece '${r.piece}' is not one of: ${Object.keys(PIECES).join(", ")}`;
+  if (!(r.piece in ALL)) return `piece '${r.piece}' is not one of: ${Object.keys(PIECES).join(", ")}`;
   if (!ENDS.includes(r.end)) return `end '${r.end}' is not one of: ${ENDS.join(", ")}`;
   const v = {};
   for (const [k, c] of [["first", "kg_first_5cm"], ["late", "kg_60_to_120cm"]]) { v[k] = r[c] ? number(r[c]) : null; if (Number.isNaN(v[k])) return `'${r[c]}' is not a number`; if (v[k] !== null && !(v[k] >= 0 && v[k] <= 20)) return "kg must be between 0 and 20"; }
@@ -68,8 +69,8 @@ function report(pulls, P, invented) {
   const o = invented ? ["INVENTED DATA, NOT A MEASUREMENT"] : [];
   for (const s of soilsOf(pulls)) {
     o.push("\n" + s.toUpperCase()); const here = pulls.filter(p => p.soil === s);
-    for (const n in PIECES) { const mine = here.filter(p => p.piece === n), g = mine.filter(good); if (!mine.length) continue;
-      const q = P.pieces[PIECES[n]][SOILS[s]], lim = g.filter(p => p.end === "limit").length, left = mine.length - g.length, k = g.map(p => p.kg);
+    for (const n in ALL) { const mine = here.filter(p => p.piece === n), g = mine.filter(good); if (!mine.length) continue;
+      const q = P.pieces[ALL[n]][SOILS[s]], lim = g.filter(p => p.end === "limit").length, left = mine.length - g.length, k = g.map(p => p.kg);
       const val = k.length ? `middle ${f2(median(k))} kg (${f2(Math.min(...k))} to ${f2(Math.max(...k))}), ${k.length} pulls${late(n) ? " after 60 cm of dragging" : ""}` : "no good pull";
       o.push(`  ${n}: ${val}${lim ? `, ${lim} ended at the limit` : ""}${left ? `, ${left} left out (broke or stone)` : ""}. Predicted ${f2(q.best / G)} (${f2(q.low / G)} to ${f2(q.high / G)}). ${verdict(g, q)}.`); }
     for (const a of ["flat plough", "folded plough"]) for (const b of ["long screw", "plate"]) { const X = [a, b].map(n => here.filter(p => p.piece === n && good(p))); if (Math.min(X[0].length, X[1].length) < ENOUGH) continue; const m = (x, k) => f2(median(x.map(p => p[k] || 0)));
@@ -84,18 +85,22 @@ function report(pulls, P, invented) {
 function choose(here) { const c = ASK_FIRST.map(i => PAIRS[i]); return c.find(([a, b]) => "ratio" in compare(here, a, b)) || c[0]; }
 function model(pulls, P, invented, soil, pair) {
   const here = pulls.filter(p => p.soil === soil), [a, b] = pair || choose(here), c = compare(here, a, b), q = P.ratios[`${PIECES[a]}/${PIECES[b]}`][SOILS[soil]], rows = [];
-  for (const n in PIECES) { const g = here.filter(p => p.piece === n && good(p)).sort((x, y) => x.round - y.round), r = P.pieces[PIECES[n]][SOILS[soil]]; if (!g.length) continue; const enough = g.length >= ENOUGH;
+  for (const n in ALL) { const g = here.filter(p => p.piece === n && good(p)).sort((x, y) => x.round - y.round), r = P.pieces[ALL[n]][SOILS[soil]]; if (!g.length) continue; const enough = g.length >= ENOUGH;
     rows.push({piece: n, dots: g.map(p => [f2(p.kg), p.end]), pulls: g.length, middle: enough ? f2(median(g.map(p => p.kg))) : null, label: enough ? `middle ${f2(median(g.map(p => p.kg)))} kg` : "too few for a middle", band: [f2(r.low / G), f2(r.high / G)], best: f2(r.best / G)}); }
   const has = n => rows.find(r => r.piece === n), done = "ratio" in c, clear = done && (c.low > 1 || c.high < 1), S = [];
   if (done) {
     S.push(`In ${soil}, pulled level, the ${a} held ${f2(c.ratio)} times as much as the ${b} (${c.rounds} rounds, middle pulls ${has(a).middle} and ${has(b).middle} kg).`);
     S.push(`The true value probably lies between ${f2(c.low)} and ${f2(c.high)} (95 % range): ${clear ? "a clear difference" : "no clear difference, and that is no proof that they are equal"}. Predicted before the test: ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}).${c.lost ? ` ${c.lost} more rounds ended at a stop number and are not in this ratio.` : ""}`);
+  } else if (!pair && !c.rounds && !c.lost) {                      // nothing was pulled as a pair: say the middles, compare nothing
+    const m = rows.filter(r => r.middle);
+    S.push(m.length ? `In ${soil}, pulled level, the middle pulls were: ${m.map(r => `${r.piece} ${r.middle} kg (${r.pulls} pulls)`).join(", ")}.` : `In ${soil} no piece has ${ENOUGH} pulls yet.`);
+    S.push("None of the four planned pairs was pulled, so there is no verdict on which one holds more.");
   } else {
     S.push(`In ${soil} there are ${c.rounds} complete rounds of ${a} and ${b} so far${c.lost ? `, and ${c.lost} that ended at a stop number` : ""}.`);
     S.push(`That is too few to say which one holds more: under ${ENOUGH} rounds there is no verdict.`);
   }
   S.push("It does not show what happens in another garden, on another day or with another size, and it is no number for the whole dart.");
-  return {invented, soil, pair: [a, b], rows, ratio: done ? [f2(c.ratio), f2(c.low), f2(c.high)] : null, rounds: c.rounds, line: done ? `${a} / ${b}: ${f2(c.ratio)} times (95 % range ${f2(c.low)} to ${f2(c.high)}, ${c.rounds} rounds)` : `${a} / ${b}: ${c.rounds} complete rounds, no verdict under ${ENOUGH}`, sentences: S};
+  return {invented, soil, pair: [a, b], rows, ratio: done ? [f2(c.ratio), f2(c.low), f2(c.high)] : null, rounds: c.rounds, line: done ? `${a} / ${b}: ${f2(c.ratio)} times (95 % range ${f2(c.low)} to ${f2(c.high)}, ${c.rounds} rounds)` : !pair && !c.rounds && !c.lost ? "None of the four planned pairs was pulled: no verdict" : `${a} / ${b}: ${c.rounds} complete rounds, no verdict under ${ENOUGH}`, sentences: S};
 }
 // straight up: only counted, never judged (3 rounds)
 function upLine(pulls) {
@@ -119,7 +124,7 @@ function svg(M, size) {
     r.dots.forEach((d, k) => { const x = X(+d[0]), yy = c + b * .27 * ((k % 3) - 1), s = F * .26; o.push(d[1] === "limit" ? `<path d="M${(x - s * .8).toFixed(1)} ${(yy - s).toFixed(1)}l${s * 1.8} ${s}l${-s * 1.8} ${s}z" fill="#ffffff" stroke="${BLUE}" stroke-width="3"/>` : `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${s}" fill="${BLUE}" stroke="#ffffff" stroke-width="2.5"/>`); });
     if (r.middle) o.push(`<path d="M${X(+r.middle).toFixed(1)} ${(c - b * .78).toFixed(1)}v${(b * 1.56).toFixed(1)}" stroke="${INK}" stroke-width="${F * .16}"/>`);
     const n = `${r.pulls} pull${r.pulls === 1 ? "" : "s"}`; if (narrow) { T(x0, c - b * .5 - F * .75, r.piece, "start", F, INK, 700); T(x1, c - b * .5 - F * .75, `${r.label}, ${n}`, "end", F * .85, SOFT); } else { T(x0 - F * .7, c + F * .35, r.piece, "end", F, INK, 700); T(x1 + F * .5, c - F * .1, r.label, "start", F * .85); T(x1 + F * .5, c + F * .95, n, "start", F * .75, SOFT); } });
-  T((x0 + x1) / 2, y1 + 2.5 * F, M.rows.some(r => late(r.piece)) ? "kg in the first 5 cm, ploughs after 60 cm of dragging" : "highest pull in the first 5 cm, kg", "middle", F * .85, SOFT);
+  T((x0 + x1) / 2, y1 + 2.5 * F, M.rows.some(r => late(r.piece)) ? (M.rows.some(r => r.piece === "light scoop") ? "kg in the first 5 cm, ploughs and scoop after 60 cm of dragging" : "kg in the first 5 cm, ploughs after 60 cm of dragging") : "highest pull in the first 5 cm, kg", "middle", F * .85, SOFT);
   T(40, H - 1.1 * F, M.line, "start", narrow ? F * .84 : F, INK, 700);
   if (M.invented) o.push(`<text x="${W / 2}" y="${(y0 + y1) / 2}" font-size="${F * 3.4}" fill="#b3261e" fill-opacity=".2" font-weight="700" text-anchor="middle" transform="rotate(-18 ${W / 2} ${(y0 + y1) / 2})">INVENTED</text>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-label="${esc(M.line)}">${o.join("")}</svg>`;

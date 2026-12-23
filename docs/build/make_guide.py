@@ -372,6 +372,8 @@ def render_diagram():
 
 # ----------------------------------------------------------------------------------------------- PDF
 def build_pdf(md, out=None, doc_title=TITLE):
+    from reportlab import rl_config as _rl
+    _rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_LEFT
     from reportlab.lib.pagesizes import A4

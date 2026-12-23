@@ -20,12 +20,13 @@ if on 3; then say "3 parts against each other, launcher, flight, righting (side 
   grep -q "CHECK CLEAN" $O.check.log || die "check37"; grep -q "^FITS" $O.fit.log || die launcher; fi
 if on 4; then say "4 strength, walls, edges, STEP"
   timeout 7200 $PY legfe37.py $O $H > $H/legfe37.log 2>&1 & a=$!; timeout 6000 $PY edges37.py $O > $O.edges.log 2>&1 & b=$!; [ -n "$NOSTEP" ] || timeout 3600 $PY stepcheck37.py $O > $O.step.log 2>&1 & c=$!; wait $a || die legfe; wait $b; wait $c; [ -n "$NOSTEP" ] || tail -1 $O.step.log
-  WALL_JOBS=3 timeout 7200 $PY walls37.py $O 0.08 > $O.walls.log 2>&1 || die walls; CALC_OUT=$O timeout 5400 $PY calc37.py "$PWD/$H" > $O.calc.log 2>&1 || die calc; fi
+  WALL_JOBS=2 timeout 7200 $PY walls37.py $O 0.08 > $O.walls.log 2>&1 || die walls; CALC_OUT=$O timeout 5400 $PY calc37.py "$PWD/$H" > $O.calc.log 2>&1 || die calc; fi
 if on 5; then say "5 wires"; rm -f $O/wirepath.json; $PY wires37.py $O $K | tail -1; $PY wirepath37.py $O $K > $O/wirepath.log 2>&1 || { tail -3 $O/wirepath.log; die wires; }; tail -1 $O/wirepath.log | cut -c1-200
-  $PY wires37.py $O $K > /dev/null; $PY boards37.py $O $K; $PY wireroom37.py $O $K | tail -1; fi
+  $PY wires37.py $O $K > /dev/null || die wires; $PY boards37.py $O $K || die 'board drawing'; $PY wireroom37.py $O $K | tee $O.wireroom.log | tail -1; grep -q 'WIRE ROOM OK' $O.wireroom.log || die 'wire room'; fi
 if on 6; then say "6 print files and sheets"; rm -rf $K/*.stl $K/*.3mf $K/coupon $K/WAIT_for_the_five_sizes; $PY coupon37.py $O $K/coupon && $PY pack37.py $O $K > $O.pack.log && $PY pack37_one.py $K || die pack
   $PY cleanmesh.py $K/*.3mf || die mesh; $PY sliceall37.py $K || die slices
-  $PY fitsheet37.py $O $K | tail -1 & $PY buildsheet37.py $O $K | tail -1 & $PY filepics37.py $O $K | tail -1 & wait; $PY audit37.py $O | tail -2; $PY runsheet37.py $O $K && $PY retired37.py $O $K || die "words or hardware"
-  W=$K/WAIT_for_the_five_sizes; mkdir -p $W $K/print_now; cp $K/4_dart_real_black_parts_PPA-CF.3mf $W/round11_strong_black_parts_PPA-CF.3mf; cp $K/5_dart_real_covers_PETG.3mf $W/round11_covers_PETG.3mf; fi
-if on 7; then say "7 pictures"; timeout 2400 node shots.js $O > /dev/null; $PY sheet.py $O; rm -f $O/_c*.png $O/_s*.png $O/_shots.json; ./mkpub.sh $O $U > /dev/null & timeout 3600 node review37.js $O views37.json > /dev/null; wait; fi
+  set -o pipefail; $PY fitsheet37.py $O $K | tail -1 & a=$!; ($PY filepics37.py $O $K | tail -1 && $PY buildsheet37.py $O $K | tail -1) & b=$!; wait $a || die "fit test sheet"; wait $b || die "picture sheets"; $PY audit37.py $O | tail -2; $PY runsheet37.py $O $K && $PY retired37.py $O $K || die "words or hardware"
+  W=$K/WAIT_for_the_five_sizes; mkdir -p $W $K/print_now; cp $K/4_dart_real_black_parts_PPA-CF.3mf $W/round11_strong_black_parts_PPA-CF.3mf; cp $K/5_dart_real_covers_PETG.3mf $W/round11_covers_PETG.3mf
+  for n in PPA-CF PLA_only_for_dry_tries; do cp $K/2_dart_drills_black_PPA-CF_or_PLA.3mf $W/round11_drills_$n.3mf; done; cp $K/3_dart_soft_parts_TPU.3mf $K/print_now/round11_soft_parts_TPU.3mf; cp $K/3_dart_key_of_the_ON_plug_PLA.3mf $K/print_now/round11_key_PLA.3mf; $PY round11/ready.py || die ready; fi
+if on 7; then say "7 pictures"; timeout 2400 node shots.js $O > /dev/null; $PY sheet.py $O; rm -f $O/_c*.png $O/_s*.png $O/_shots.json; ./mkpub.sh $O $U > /dev/null & timeout 3600 node review37.js $O views37.json > /dev/null; wait; $PY lockwire37.py $O $O/review/c22_lock_wire_section_y23.png 2> /dev/null; $PY runsheet37.py $O $K && $PY retired37.py $O $K || die 'words or hardware'; fi
 say "steps $FROM to $TO done"

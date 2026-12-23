@@ -106,10 +106,10 @@ def one_tile(j):
     G, lo = voxels(trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=True), PITCH)
     return n, {D: thin_report(G, lo, PITCH, D, keep=(a_, b_) if many else None) for D in rules}
 def pooled(jobs):
-    from multiprocessing import Pool
+    from concurrent.futures import ProcessPoolExecutor          # (a killed worker stops it with an error; a Pool would wait for ever)
     T = [(n, r, a, b, len(tl) > 1) for n, r in jobs for tl in [tiles_of(part_mesh(n))] for a, b in tl]; T.sort(key=lambda t: t[0] != "frame"); R = {n: {D: dict(thin_mm3=0.0, deepest=None, clusters=[]) for D in r} for n, r in jobs}
-    with Pool(int(os.environ["WALL_JOBS"])) as p:
-        for n, r in p.imap(one_tile, T, chunksize=1):
+    with ProcessPoolExecutor(int(os.environ["WALL_JOBS"])) as p:
+        for n, r in p.map(one_tile, T):
             for D, q in r.items():
                 A = R[n][D]; A["thin_mm3"] += q["thin_mm3"]; A["clusters"] += q["clusters"]
                 if q["deepest"] and (A["deepest"] is None or q["deepest"][3] > A["deepest"][3]): A["deepest"] = q["deepest"]

@@ -1,0 +1,11 @@
+[23:22] 5 wires
+48 wires; total mm by gauge/colour: {'22 AWG black': 145, '22 AWG red': 390, '24 AWG black': 110, '24 AWG orange': 140, '26 AWG black': 400, '26 AWG orange': 130, '26 AWG red': 360, '26 AWG white': 170, '28 AWG black': 1170, '28 AWG blue': 140, '28 AWG green': 140, '28 AWG grey': 245, '28 AWG orange': 235, '28 AWG purple': 245, '28 AWG red': 795, '28 AWG red/white': 285, '28 AWG yellow': 125}
+WIRE PATHS OK: every wire gets through at its own thickness, all 47 at once 
+Traceback (most recent call last):
+  File "/home/user/GrappStar/kedge/boards37.py", line 20, in <module>
+    ns = {}; exec(re.search(r"^def _row.*?(?=^# wire number)", open(f"{HERE}/wires37.py").read(), re.M | re.S).group(0), ns); PAD = ns["PAD"]
+             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 25, in <module>
+NameError: name 'P' is not defined
+WIRE ROOM OK | min free/need 4.0
+[23:24] steps 5 to 5 done

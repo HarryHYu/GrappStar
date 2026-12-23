@@ -70,12 +70,12 @@ def swap(texts, pairs):
             return x
         return type(x)(go(y) for y in x) if isinstance(x, (list, tuple)) else x
     out = go(texts); assert n == [1] * len(pairs), ("round37: a sentence of the sheet has changed", n); return out
-def recut():
+def recut(pk="pack_v38"):
     """the wires that got longer since round 9's list: whoever cut from that list cuts these again"""
     import csv
-    L = [{int(r["#"]): int(r["cut length mm"]) for r in csv.DictReader(open(f"{os.path.dirname(os.path.abspath(__file__))}/{p}/wire_cut_list.csv", encoding="utf-8"))} for p in ("pack_v37", "pack_v38")]
+    L = [{int(r["#"]): int(r["cut length mm"]) for r in csv.DictReader(open(f"{os.path.dirname(os.path.abspath(__file__))}/{p}/wire_cut_list.csv", encoding="utf-8"))} for p in ("pack_v37", "pack_v39" if elf(pk) else "pack_v38")]
     return [n for n in L[1] if L[1][n] > L[0][n]]
-def recut_words(): *a, b = map(str, recut()); return ", ".join(a) + " and " + b
+def recut_words(pk="pack_v38"): *a, b = map(str, recut(pk)); return ", ".join(a) + " and " + b
 def plain(t):
     """a note without the version history in it"""
     t = re.sub(r"\b(v37|round \d+b?): ", "", t); t = re.sub(r",? as v\d+\b", "", t); return re.sub(r" since round \d+b?", "", t)

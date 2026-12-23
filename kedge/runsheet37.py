@@ -128,13 +128,13 @@ E += [p("0a. PLA TEST PRINT first (you print in PLA before the real materials)",
         % (PR["plates"].get("0_PLA_fit_coupon", {}).get("grams", 65),
            *ONE["footprint_mm"][:2], ONE.get("grams", ONE["grams_PLA"]), ONE.get("time_h", 9.4), ST["line"], ST["leg"], PR["plates"].get("D_TPU_nose_clamps", {}).get("grams", 7)), S)]
 if TEN:                                                             # the fit test and the plastic test dart are done: only what holds for the real parts too
-    E = [p("The fit test, the small tools and the soft parts are the same as before. Printed already? Then keep them, you do not need them again. Print only the three files of this round, from the folder WAIT_for_the_five_sizes."),
+    E = [p("The fit test and the small tools are the same as before. Printed already? Then keep them. <b>New: the soft parts and the key,</b> in the folder print_now, they do not wait for the five sizes. The black parts, the covers and the drills are in the folder WAIT_for_the_five_sizes. The files in the folders called ready have the settings inside." if R.elf(PK) else "The fit test, the small tools and the soft parts are the same as before. Printed already? Then keep them, you do not need them again. Print only the three files of this round, from the folder WAIT_for_the_five_sizes."),
          p("<b>In the slicer:</b> 0.2 mm layers, 100 % infill, tree supports, build plate only, and <b>\"Don't support bridges\" on</b>: then the holes for the motors stay nearly free of support. "
            "The body, the leg and both covers need an 8 mm brim, the drills 5 mm (the file does not carry it: select the parts, Others, Brim type Outer brim only)."),
          p("<b>Cleaning:</b> pull supports off sideways from thin edges, never lever against a thin wall. Pull them out of the inside of the body in pieces and scrape the undersides of the long lips smooth until a tray slides under them. "
            "Clean the underside of the arm's tube and the groove round it. Cut the brim of both covers flush all round. The points of the drills are sharp: keep your fingers away.")]
 E += [p("1. Print the real parts (after the test dart fits and its answers are in)", H2),
-      p("All the PPA-CF parts are one plate. Never printed PPA-CF before? Print one hinge cap alone first to check the settings. Dry the PPA-CF (it takes up water) and use a hardened nozzle. "
+      p("All the PPA-CF parts are one plate. " + ("Never printed PPA-CF before? Print the small first black piece (FIRST_BLACK_PIECE_PPACF_with_brim, 44 minutes, 10 g, folder docs/next_version/faster_print/black; its page is BLACK_PLASTIC). Dry the roll at 110 to 120 °C for 12 hours on the heatbed, never in a kitchen oven." if R.elf(PK) else "Never printed PPA-CF before? Print one hinge cap alone first to check the settings.") + " Dry the PPA-CF (it takes up water) and use a hardened nozzle. "
         "Every part at 100 % infill, all materials. Hours are estimates; the slicer decides. Print from the 3MF / STL files: they carry the "
         "0.6 chamfers on every outer edge; the STEP files are the CAD solids without those chamfers.")]
 rows = [["File", "Material", "Parts", "Grams", "Hours (est.)"]]
@@ -173,7 +173,7 @@ bought = [["Part", "Qty", "Note"],
           ["Standard paperclips (0.9 to 1.0 wire)", "%d" % HW["paperclip"], "2 drill lock wires (about 50 mm each), 1 bent round the small round post into the LINE THREADING half ring (step 4.%d), 1 only for the fit test (skipped it? then it is a spare). NOT jumbo clips (1.2 to 1.3): they do not fit" % ST["line"]],
           ["M3 x 4 x 5 brass inserts (you have 40)", "%d (+5 for the test dart)" % HW["M3 x 4 x 5 insert"], "%d heat-set in the frame (screw table below); 2 go on the drill shafts as jam nuts, NOT heat-set. The plastic test dart takes 5 of its own, the fit test 6" % (HW["M3 x 4 x 5 insert"] - 2)],
           ["M3 x 8 screws", "%d" % HW["M3 x 8 screw"], "the only screws (table below); every seat takes a cap head or a countersunk one (countersunk is neater on the pod caps: 0.45 under the face, a cap head stands 1.75 proud there)"],
-          ["Battery spring, contact plate, BM strip", "1 each", "they drop into U rims on the bulkheads (no glue)"],
+          ["Battery spring, contact plate, BM strip", "1 each", "the spring in the round pocket in the front wall, the plate on the soft bridge at the rear wall, the strip between the cells (no glue)" if R.elf(PK) else "they drop into U rims on the bulkheads (no glue)"],
           ["JST-XH 2-pin socket + shorting plug, JST-XH 3-pin socket", "1 + 1, 1", "in pockets in the tail bay floor, the side with the two slots toward the MIDDLE of the dart; the tail cover's lip holds them in"],
           ["Schottky 1N5817 or SS14; electrolytic 470 to 1000 uF, 10 V or more (Ø8 x 12)", "1, 1", "the capacitor presses into its cup in the tail bay"],
           ["Tow line (1.2 Dyneema or similar)", "", "round the post in the frame's tie block (a U tunnel), threaded through the tail cover's window (step 4.%d)" % ST["line"]],
@@ -276,7 +276,7 @@ E += steps(["XIAO 3V3 goes to the DRV8833 SLP / nSLEEP / EEP pad, never VCC or V
             "Only the camera's three wires (20 to 22) may stay out on the first build. The antenna is on the VTX before any power."])
 E += [p("7. Wire cut list (lengths measured along each wire's way through the CAD, with 10 % and 25 mm to spare)", H2)]
 E += [p("Where each wire goes on the boards. You look down on the two decks, nose at the bottom, pointing at you; the numbers are the wire numbers of the list. * MP1584: the picture is a guess for plus and minus. READ the labels printed on the board (IN+, IN-, OUT+, OUT-) and follow those. "
-        "All wires are fitted on the first build, only the camera's three (20 to 22) may stay out." + (" <b>Wires already cut from the last round's list?</b> Cut %s again, they are longer now. All others fit." % R.recut_words() if TEN else ""), S), img(OUT + "/review/boards.png", 150)]
+        "All wires are fitted on the first build, only the camera's three (20 to 22) may stay out." + (" <b>Wires already cut from the last round's list?</b> Cut %s again, they are longer now. All others fit." % R.recut_words(PK) if TEN else ""), S), img(OUT + "/review/boards.png", 150)]
 wr = [["#", "From", "To", "Colour", "Gauge", "mm", "Note"]] + [[w["n"], w["fr"], w["to"], w["col"], w["g"].replace(" AWG", ""), w["len"], R.plain(w["note"]) if TEN else w["note"]] for w in WJ["wires"]]
 E += [tbl(wr, [7, 40, 40, 14, 10, 9, 52], 6.8), PageBreak()]
 E += [p("8. First power-up in the dart, on its own cells (step 4.%d: decks in, the two right-angle motors connected, NO couplers, pods or leg)" % ST["power"], H2)]

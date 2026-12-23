@@ -261,7 +261,7 @@ __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-1
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"c50d8ea1ab5c"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"b8f30f326db8"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"56bd0b5202a3"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"d4fed00930a3"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"0057dc366d5e"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"5c163483448b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"080010904c75"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"da705d3b8cd8"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"e983e08f42a5"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"ba9bebed8a5a"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"9e14ee73a455"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"0c0e1fb546c2"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -352,7 +352,7 @@ function holds(root, { max = 78.48, rival = false, keys = ['loam', 'bed', 'damp'
   const pc = n => (n / max * 100).toFixed(2) + '%';
   const row = ([name, lo, best, hi]) => `<div class="hrow"><b>${name}</b><div class="lane"><i class="range" style="left:${pc(lo)};width:${pc(hi - lo)}"></i><i class="tick" style="left:${pc(best)}"></i><span class="say2" style="left:${pc(hi)}">about ${kg(best)}, ${lo} to ${hi} N</span></div></div>`;
   root.innerHTML = keys.map(k => row([SOILS[k].name, SOILS[k].lo, SOILS[k].hold, SOILS[k].hi])).join('')
-    + (rival ? `<div class="hrow rival"><b>A thrown plough of the same mass in dry beach sand, after 60 cm of dragging</b><div class="lane"><i class="dot" style="left:${pc(75)}"></i><span class="say2 left" style="right:calc(${(100 - 75 / max * 100).toFixed(2)}% + 24px)">up to 7.6 kg, measured</span></div></div>` : '')
+    + (rival ? `<div class="hrow rival"><b>A thrown plough of the same mass in dry beach sand, after 60 cm of dragging</b><div class="lane"><i class="dot" style="left:${pc(75)}"></i><span class="say2 left" style="right:calc(${(100 - 75 / max * 100).toFixed(2)}% + 24px)">7.6 kg on average, measured</span></div></div>` : '')
     + `<div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6, 8].filter(k => k * 9.81 <= max + 1).map(k => `<span style="left:${pc(k * 9.81)}">${k}${k === 8 ? ' kg' : ''}</span>`).join('')}</div></div>`;
 }
 
@@ -1671,7 +1671,7 @@ grappstar.def('js/why-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // Teams on the lists of the Australian Rover Challenge: every team is one small rover, stacked by year.
 const { $, calm, whenNear } = __use('js/site.js');
 
-const svg = $('.grow svg'), data = [[2023, 8], [2024, 13], [2025, 20], [2026, 30], [2027, 40]];
+const svg = $('.grow svg'), data = [[2023, 8], [2024, 14], [2025, 24], [2026, 30], [2027, 40]];
 const one = (x, y, i) => `<g class="r" style="--i:${i}" transform="translate(${x} ${y})"><path d="M2 9.500 4.200 6.300h8.500l2-2.300 7.500-3 .8 1.400-7.300 4H27l2.500 1.700v2z"/><circle cx="7" cy="12" r="3.200"/><circle cx="16" cy="12" r="3.200"/><circle cx="25" cy="12" r="3.200"/></g>`;
 svg.innerHTML = `<g fill="currentColor">${data.map(([y, n], c) => {
   const x = 18 + c * 126, cols = 3;

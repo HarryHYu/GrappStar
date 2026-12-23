@@ -1,0 +1,127 @@
+// The same reading, the same sums and the same words as ../analyse.py and results.py. test_results.py holds them against each other.
+// Changed a rule in analyse.py? Change it here too: the test finds every difference.
+const G = 9.81, ENOUGH = 5;
+const PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"};
+const SOILS = {"dry sand": "sand_dry", "damp sand": "sand_damp", "dug bed": "bed_dug", "settled soil": "loam_settled", "firm lawn": "lawn_hard"};
+const ENDS = ["out", "limit", "broke", "stone"], COLUMNS = ["soil", "round", "piece", "kg_first_5cm", "kg_60_to_120cm", "end", "note"];
+const PAIRS = [["long screw", "wide screw"], ["long screw", "thick stick"], ["dart's drill", "thin stick"], ["thick stick", "thin stick"]];
+const ASK_FIRST = [1, 0, 2, 3];                      // which pair the picture and the sentences speak of, if you choose none
+const STOP = {"thick stick": 15, "long screw": 15, "wide screw": 15, "thin stick": 5, "dart's drill": 5, "plate": 15, "flat plough": 15, "folded plough": 15};
+const SAME_STOP = {"dart's drill/thin stick": 5};
+const late = n => n.includes("plough");
+const T975 = [0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042];
+const good = p => p.end === "out" || p.end === "limit";
+// two places like Python: an exact half goes to the even digit
+function f2(x) { const y = x * 8; if (Number.isInteger(y) && y % 2 !== 0) { const k = Math.floor(x * 100); return ((k % 2 ? k + 1 : k) / 100).toFixed(2); } return x.toFixed(2); }
+const median = a => { const v = [...a].sort((x, y) => x - y), n = v.length; return n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; };
+
+function splitCsv(text) {
+  const rows = []; let row = [], c = "", q = false;
+  for (let i = 0; i < text.length; i++) { const x = text[i];
+    if (q) { if (x === '"') { if (text[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += x; }
+    else if (x === '"' && c === "") q = true; else if (x === ",") { row.push(c); c = ""; } else if (x === "\n") { row.push(c); rows.push(row); row = []; c = ""; } else c += x; }
+  if (c !== "" || row.length) { row.push(c); rows.push(row); } return rows;
+}
+const number = s => /^\d*[.,]?\d+$|^\d+[.,]$/.test(s) ? parseFloat(s.replace(",", ".")) : NaN;
+// one pull as typed (all texts) -> what is wrong with it, or null. before = the pulls that stand above it
+function wrong(r, before) {
+  if (!(r.soil in SOILS)) return `soil '${r.soil}' is not one of: ${Object.keys(SOILS).join(", ")}`;
+  if (!(r.piece in PIECES)) return `piece '${r.piece}' is not one of: ${Object.keys(PIECES).join(", ")}`;
+  if (!ENDS.includes(r.end)) return `end '${r.end}' is not one of: ${ENDS.join(", ")}`;
+  const v = {};
+  for (const [k, c] of [["first", "kg_first_5cm"], ["late", "kg_60_to_120cm"]]) { v[k] = r[c] ? number(r[c]) : null; if (Number.isNaN(v[k])) return `'${r[c]}' is not a number`; if (v[k] !== null && !(v[k] >= 0 && v[k] <= 20)) return "kg must be between 0 and 20"; }
+  if (good(r)) {
+    if (v.first === null) return "the number for the first 5 cm is missing";
+    if (!late(r.piece) && v.first === 0) return "kg must be over 0";
+    if (late(r.piece) && v.late === null) { if (r.end === "limit") v.late = v.first; else return "a plough needs the number for 60 to 120 cm (0 if it came out before)"; }
+  }
+  if (!/^[+-]?\d+$/.test(r.round)) return "the round must be a whole number";
+  const rnd = parseInt(r.round, 10); if (good(r) && before.some(p => p.round === rnd && p.soil === r.soil && p.piece === r.piece && good(p))) return `${r.piece} is there twice in round ${rnd}`;
+  r.ok = {round: rnd, soil: r.soil, piece: r.piece, kg: late(r.piece) ? v.late : v.first, first: v.first, late: v.late, end: r.end, note: r.note}; return null;
+}
+function read(text, name = "") {
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n"); const L = text.split("\n").filter(l => l.trim() && !l.startsWith("#")), rows = splitCsv(L.join("\n")), out = [];
+  const H = (rows.shift() || []).map(h => h.trim());
+  rows.forEach((c, i) => { const r = {}; COLUMNS.forEach(k => { const j = H.indexOf(k); r[k] = j < 0 ? "" : (c[j] || "").trim(); });
+    if (!r.kg_first_5cm && !r.kg_60_to_120cm && !r.end) return; r.soil = r.soil.toLowerCase(); r.piece = r.piece.toLowerCase().replace(/\u2019/g, "'"); r.end = r.end.toLowerCase();
+    const w = wrong(r, out); if (w) throw new Error(`line ${i + 2}: ${w}`); out.push(r.ok); });
+  return {pulls: out, invented: text.toUpperCase().includes("INVENTED") || name.toLowerCase().includes("invented")};
+}
+function writeCsv(rows) { const q = s => /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; return COLUMNS.join(",") + "\n" + rows.map(r => COLUMNS.map(k => q(String(r[k] ?? "").replace(/\s+/g, " ").trim())).join(",") + "\n").join(""); }
+
+function verdict(g, q) {
+  if (g.length < ENOUGH) return `only ${g.length} pulls, too few to judge`;
+  const v = [...g].sort((a, b) => a.kg - b.kg || (a.end === "limit") - (b.end === "limit")), n = v.length, lo = q.low / G, hi = q.high / G, mid = [v[Math.floor((n - 1) / 2)], v[Math.floor(n / 2)]], m = (mid[0].kg + mid[1].kg) / 2;
+  if (m > hi) return "SUMS WRONG: holds more than predicted";
+  if (mid.some(p => p.end === "limit")) return m >= lo ? "at the limit, cannot be judged from above" : "at the limit, the limit was too low to judge";
+  return m < lo ? "SUMS WRONG: holds less than predicted" : "inside the predicted range";
+}
+function compare(pulls, a, b) {
+  const D = n => new Map(pulls.filter(p => p.piece === n && good(p)).map(p => [p.round, p])), A = D(a), B = D(b), R = [...A.keys()].filter(r => B.has(r)).sort((x, y) => x - y), top = SAME_STOP[a + "/" + b] ?? 99;
+  const ok = R.filter(r => A.get(r).end === "out" && B.get(r).end === "out" && Math.max(A.get(r).kg, B.get(r).kg) < top && A.get(r).kg > 0 && B.get(r).kg > 0), lost = R.length - ok.length;
+  if (ok.length < ENOUGH) return {rounds: ok.length, lost};
+  const d = ok.map(r => Math.log(A.get(r).kg / B.get(r).kg)), n = d.length, m = d.reduce((x, y) => x + y, 0) / n, s = Math.sqrt(d.reduce((x, y) => x + (y - m) ** 2, 0) / (n - 1)), w = T975[Math.min(n - 1, 30)] * s / Math.sqrt(n);
+  return {rounds: n, lost, ratio: Math.exp(m), low: Math.exp(m - w), high: Math.exp(m + w), scatter: s / Math.SQRT2};
+}
+const soilsOf = pulls => Object.keys(SOILS).filter(s => pulls.some(p => p.soil === s));
+function report(pulls, P, invented) {
+  const o = invented ? ["INVENTED DATA, NOT A MEASUREMENT"] : [];
+  for (const s of soilsOf(pulls)) {
+    o.push("\n" + s.toUpperCase()); const here = pulls.filter(p => p.soil === s);
+    for (const n in PIECES) { const mine = here.filter(p => p.piece === n), g = mine.filter(good); if (!mine.length) continue;
+      const q = P.pieces[PIECES[n]][SOILS[s]], lim = g.filter(p => p.end === "limit").length, left = mine.length - g.length, k = g.map(p => p.kg);
+      const val = k.length ? `middle ${f2(median(k))} kg (${f2(Math.min(...k))} to ${f2(Math.max(...k))}), ${k.length} pulls${late(n) ? " after 60 cm of dragging" : ""}` : "no good pull";
+      o.push(`  ${n}: ${val}${lim ? `, ${lim} ended at the limit` : ""}${left ? `, ${left} left out (broke or stone)` : ""}. Predicted ${f2(q.best / G)} (${f2(q.low / G)} to ${f2(q.high / G)}). ${verdict(g, q)}.`); }
+    for (const a of ["flat plough", "folded plough"]) for (const b of ["long screw", "plate"]) { const X = [a, b].map(n => here.filter(p => p.piece === n && good(p))); if (Math.min(X[0].length, X[1].length) < ENOUGH) continue; const m = (x, k) => f2(median(x.map(p => p[k] || 0)));
+      o.push(`  ${a} against ${b}, both numbers: first 5 cm ${m(X[0], "first")} against ${m(X[1], "first")} kg, after 60 cm ${m(X[0], "late")} against ${m(X[1], "late")} kg (0 = it had come out). Say both, never only one.`); }
+    for (const [a, b] of PAIRS) { const c = compare(here, a, b); if (!("ratio" in c)) continue; const q = P.ratios[`${PIECES[a]}/${PIECES[b]}`][SOILS[s]];
+      o.push(`  ${a} / ${b}: ${f2(c.ratio)} times (true value between ${f2(c.low)} and ${f2(c.high)}, ${c.rounds} rounds), ${c.low > 1 || c.high < 1 ? "a clear difference" : "no clear difference (not a proof that they are equal)"}. Predicted ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}): ${c.low > q.high || c.high < q.low ? "SUMS WRONG here" : "fits"}.` + (c.lost ? ` ${c.lost} rounds ended at a limit and are missing here: look at them by hand.` : "")); }
+  }
+  return o.join("\n").trim();
+}
+
+// ---- what the picture shows, and the three sentences. The same dictionary comes out of results.py ----
+function choose(here) { const c = ASK_FIRST.map(i => PAIRS[i]); return c.find(([a, b]) => "ratio" in compare(here, a, b)) || c[0]; }
+function model(pulls, P, invented, soil, pair) {
+  const here = pulls.filter(p => p.soil === soil), [a, b] = pair || choose(here), c = compare(here, a, b), q = P.ratios[`${PIECES[a]}/${PIECES[b]}`][SOILS[soil]], rows = [];
+  for (const n in PIECES) { const g = here.filter(p => p.piece === n && good(p)).sort((x, y) => x.round - y.round), r = P.pieces[PIECES[n]][SOILS[soil]]; if (!g.length) continue; const enough = g.length >= ENOUGH;
+    rows.push({piece: n, dots: g.map(p => [f2(p.kg), p.end]), pulls: g.length, middle: enough ? f2(median(g.map(p => p.kg))) : null, label: enough ? `middle ${f2(median(g.map(p => p.kg)))} kg` : "too few for a middle", band: [f2(r.low / G), f2(r.high / G)], best: f2(r.best / G)}); }
+  const has = n => rows.find(r => r.piece === n), done = "ratio" in c, clear = done && (c.low > 1 || c.high < 1), S = [];
+  if (done) {
+    S.push(`In ${soil}, pulled level, the ${a} held ${f2(c.ratio)} times as much as the ${b} (${c.rounds} rounds, middle pulls ${has(a).middle} and ${has(b).middle} kg).`);
+    S.push(`The true value probably lies between ${f2(c.low)} and ${f2(c.high)} (95 % range): ${clear ? "a clear difference" : "no clear difference, and that is no proof that they are equal"}. Predicted before the test: ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}).${c.lost ? ` ${c.lost} more rounds ended at a stop number and are not in this ratio.` : ""}`);
+  } else {
+    S.push(`In ${soil} there are ${c.rounds} complete rounds of ${a} and ${b} so far${c.lost ? `, and ${c.lost} that ended at a stop number` : ""}.`);
+    S.push(`That is too few to say which one holds more: under ${ENOUGH} rounds there is no verdict.`);
+  }
+  S.push("It does not show what happens in another garden, on another day or with another size, and it is no number for the whole dart.");
+  return {invented, soil, pair: [a, b], rows, ratio: done ? [f2(c.ratio), f2(c.low), f2(c.high)] : null, rounds: c.rounds, line: done ? `${a} / ${b}: ${f2(c.ratio)} times (95 % range ${f2(c.low)} to ${f2(c.high)}, ${c.rounds} rounds)` : `${a} / ${b}: ${c.rounds} complete rounds, no verdict under ${ENOUGH}`, sentences: S};
+}
+// straight up: only counted, never judged (3 rounds)
+function upLine(pulls) {
+  const R = {}; pulls.filter(good).forEach(p => { (R[p.soil + p.round] ??= {})[p.piece] = p.kg; }); const v = Object.values(R).filter(r => r["thick stick"] > 0 && r["long screw"] > 0); if (!v.length) return null;
+  return `Pulled straight up, the long screw held more than the thick stick in ${v.filter(r => r["long screw"] > r["thick stick"]).length} of ${v.length} rounds.`;
+}
+
+const SIZES = {slide: [1600, 900, 30], A4: [2008, 1240, 36], phone: [1080, 1350, 34]};      // width, height, letters
+function axisEnd(M) { const top = Math.max(...M.rows.flatMap(r => [...r.dots.map(d => +d[0]), Math.min(+r.band[1], 20)])) * 1.06; return top; }
+function ticks(end) { const step = [.05, .1, .2, .5, 1, 2, 5].find(s => end / s <= 8) || 5, o = []; for (let i = 0; i * step <= end; i++) o.push(+(i * step).toFixed(2)); return o; }
+function svg(M, size) {
+  const [W, H, F] = SIZES[size], narrow = size === "phone", INK = "#111111", SOFT = "#555555", BLUE = "#257de0", esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const x0 = narrow ? 50 : 8.6 * F, x1 = narrow ? W - 50 : W - 9.4 * F, y0 = (M.invented ? 5.9 : 4.4) * F, y1 = H - 5.4 * F, end = axisEnd(M), X = v => x0 + (x1 - x0) * v / end, h = (y1 - y0) / M.rows.length, o = [];
+  const T = (x, y, s, a = "start", f = F, c = INK, w = 400) => o.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${f}" fill="${c}" text-anchor="${a}" font-weight="${w}">${esc(s)}</text>`);
+  o.push(`<rect width="${W}" height="${H}" fill="#ffffff"/>`); let y = 1.6 * F; if (M.invented) { T(W / 2, y, "INVENTED DATA, NOT A MEASUREMENT", "middle", F * 1.1, "#b3261e", 700); y += 1.5 * F; }
+  T(40, y, `Pulled level in ${M.soil}`, "start", F * 1.2, INK, 700);
+  let lx = 40; const ly = y + 1.45 * F, f = F * .8; o.push(`<rect x="${lx}" y="${ly - f * .75}" width="${f * 1.6}" height="${f * .8}" fill="#d5d3cc"/>`); T(lx + f * 2, ly, "predicted before", "start", f, SOFT); lx += f * 10; o.push(`<circle cx="${lx}" cy="${ly - f * .33}" r="${F * .24}" fill="${BLUE}"/>`); T(lx + f * .7, ly, "one pull", "start", f, SOFT); lx += f * 5.6; o.push(`<path d="M${lx - F * .2} ${ly - f * .33 - F * .28}l${F * .48} ${F * .28}l${-F * .48} ${F * .28}z" fill="#ffffff" stroke="${BLUE}" stroke-width="3"/>`); T(lx + f * .8, ly, "stopped", "start", f, SOFT); lx += f * 5.4; o.push(`<path d="M${lx} ${ly - f * .85}v${f * 1.1}" stroke="${INK}" stroke-width="${F * .16}"/>`); T(lx + f * .5, ly, "middle", "start", f, SOFT);
+  for (const t of ticks(end)) { o.push(`<path d="M${X(t).toFixed(1)} ${y0}V${y1}" stroke="#e4e4e4" stroke-width="2"/>`); T(X(t), y1 + 1.2 * F, String(t), "middle", F * .85, SOFT); }
+  M.rows.forEach((r, i) => { const c = y0 + h * (i + (narrow ? .66 : .5)), b = Math.min(h * .4, F * 1.7), lo = X(Math.min(+r.band[0], end)), hi = X(Math.min(+r.band[1], end));
+    o.push(`<rect x="${lo.toFixed(1)}" y="${(c - b / 2).toFixed(1)}" width="${(hi - lo).toFixed(1)}" height="${b.toFixed(1)}" fill="#d5d3cc"/>`);
+    r.dots.forEach((d, k) => { const x = X(+d[0]), yy = c + b * .27 * ((k % 3) - 1), s = F * .26; o.push(d[1] === "limit" ? `<path d="M${(x - s * .8).toFixed(1)} ${(yy - s).toFixed(1)}l${s * 1.8} ${s}l${-s * 1.8} ${s}z" fill="#ffffff" stroke="${BLUE}" stroke-width="3"/>` : `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${s}" fill="${BLUE}" stroke="#ffffff" stroke-width="2.5"/>`); });
+    if (r.middle) o.push(`<path d="M${X(+r.middle).toFixed(1)} ${(c - b * .78).toFixed(1)}v${(b * 1.56).toFixed(1)}" stroke="${INK}" stroke-width="${F * .16}"/>`);
+    const n = `${r.pulls} pull${r.pulls === 1 ? "" : "s"}`; if (narrow) { T(x0, c - b * .5 - F * .75, r.piece, "start", F, INK, 700); T(x1, c - b * .5 - F * .75, `${r.label}, ${n}`, "end", F * .85, SOFT); } else { T(x0 - F * .7, c + F * .35, r.piece, "end", F, INK, 700); T(x1 + F * .5, c - F * .1, r.label, "start", F * .85); T(x1 + F * .5, c + F * .95, n, "start", F * .75, SOFT); } });
+  T((x0 + x1) / 2, y1 + 2.5 * F, M.rows.some(r => late(r.piece)) ? "kg in the first 5 cm, ploughs after 60 cm of dragging" : "highest pull in the first 5 cm, kg", "middle", F * .85, SOFT);
+  T(40, H - 1.1 * F, M.line, "start", narrow ? F * .84 : F, INK, 700);
+  if (M.invented) o.push(`<text x="${W / 2}" y="${(y0 + y1) / 2}" font-size="${F * 3.4}" fill="#b3261e" fill-opacity=".2" font-weight="700" text-anchor="middle" transform="rotate(-18 ${W / 2} ${(y0 + y1) / 2})">INVENTED</text>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-label="${esc(M.line)}">${o.join("")}</svg>`;
+}
+if (typeof module !== "undefined") module.exports = {read, writeCsv, report, model, compare, svg, wrong, upLine, soilsOf, f2, PAIRS, axisEnd, ticks};

@@ -1,6 +1,6 @@
 """Does any part go through another one in the two building films? Runs the timing of build_plan.py on the exact shapes and measures the common volume of every pair of parts near each other.
 
-    kedge/.venv/bin/python docs/media/src/check_build.py [dart] [launcher]      (needs manifold3d; reads only)
+    kedge/.venv/bin/python docs/media/src/check_build.py [dart] [launcher] [dart2] [launcher2]      (needs manifold3d; reads only)
 Counted is what a pair shares on the way MORE than at its final place (screws cut their thread, some parts are pressed in)."""
 import json, os, sys, time
 import numpy as np, manifold3d as m3
@@ -37,7 +37,7 @@ def launcher_shapes():
 
 
 def check(name):
-    pl = BP.dart_plan() if name == "dart" else BP.launcher_plan(); S = dart_shapes() if name == "dart" else launcher_shapes(); ids = [i for i in S if i in pl.by or i in pl.start]; print(name, len(ids), "shapes; without a move:", sorted(set(S) - set(ids)), "; without a shape:", sorted((set(pl.by) | set(pl.start)) - set(S)))
+    pl = dict(dart=BP.dart_plan, launcher=BP.launcher_plan, dart2=BP.dart_plan2, launcher2=BP.launcher_plan2)[name](); S = dart_shapes() if name.startswith("dart") else launcher_shapes(); ids = [i for i in S if i in pl.by or i in pl.start]; print(name, len(ids), "shapes; without a move:", sorted(set(S) - set(ids)), "; without a shape:", sorted((set(pl.by) | set(pl.start)) - set(S)))
     B = {i: np.array(S[i].bounding_box()) for i in ids}; rest, last, worst, n, t0 = {}, {}, {}, 0, time.time()
     for q in range(int(pl.length * FPS) + 1):
         t = q / FPS; st = {}; nod = {}; T_ = {}

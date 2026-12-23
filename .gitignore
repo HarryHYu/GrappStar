@@ -32,3 +32,6 @@ render/out/*.zip
 firmware/*/*/build/
 docs/media/film/parts/
 docs/media/film/sound/
+
+# over 50 MB each, made again by kedge/round10/run_all38.sh
+kedge/out38/drill_leg_?_auger.step

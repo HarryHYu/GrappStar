@@ -30,7 +30,7 @@ python3 ~/GrappStar/jetson_smart/start.py demo
 |---|---|
 | leave the camera still | **STUCK**, after about 2 s |
 | push the book forward, a hand's width each second | **MOVING** |
-| stop | **STUCK**, after 2 to 4 s |
+| stop | first **DIGGING IN** (orange), then **STUCK**, after 2 to 4 s |
 | cover the lens | **CANNOT TELL** |
 
 `q` ends it. Ctrl+C works too.

@@ -111,6 +111,30 @@ def one(a):
             "stuck_at_s": ever, "seen": round(float(np.median(seen)), 3) if seen else None, "blind": blind}
 
 
+def dig(a):
+    """one clip in which the rover digs itself in: the slip grows from a little to everything. Webcam alone."""
+    from ..early import DigInWatch
+    seed, ground, grow, air = a
+    cv2.setNumThreads(1)
+    k, r = Clip(seed, ground), np.random.default_rng(seed + 5000)
+    v, base, T0, hz = float(r.uniform(.15, .30)), float(r.uniform(0, .35)), float(r.uniform(4.5, 6)), 10
+    sh, du, scale = (float(r.uniform(.3, .8)) if "shake" in air else .04), (float(r.uniform(.5, 1.)) if "dust" in air else 0.), float(r.uniform(.85, 1.15))
+    eye, w, j, y, warn, stuck, stop = MotionEye(rover_camera(w=640, h=360)), DigInWatch(), StuckJudge(), 0.0, None, None, None
+    for i in range(int((T0 + grow + 4.5) * hz)):
+        t = i / hz
+        d = min(1.0, max(0.0, (t - T0) / grow))
+        y += v * scale * (1 - base) * (1 - d) / hz * min(1, t / .5)
+        m = eye.update(k.picture(y, *(r.normal(0, sh, 3) * (1, .7, 1)), dust=du, t=t), t)
+        if w.update(t, v, 0.0, m).warn and warn is None:
+            warn = t
+        if j.update(t, v, 0.0, None, None, m).state == "stuck" and stuck is None:
+            stuck = t
+        if d > .95 and stop is None:
+            stop = t
+    return {"grow": round(grow, 1), "air": air, "warn before stop": None if warn is None else round(stop - warn, 1), "too early": warn is not None and warn < T0,
+            "stuck after stop": None if stuck is None else round(stuck - stop, 1)}
+
+
 def table(R):
     out = []
     for air in AIR + ("all",):
@@ -137,8 +161,24 @@ def main():
     p.add_argument("--first", type=int, default=0)
     p.add_argument("--seconds", type=float, default=7)
     p.add_argument("--json")
+    p.add_argument("--dig", action="store_true", help="clips in which the rover slowly digs itself in, for the early warning")
     a = p.parse_args()
     g = sorted(glob.glob(os.path.join(a.grounds, "*.jpg"))) if a.grounds else []
+    if a.dig:
+        J = [(a.first + i, g[i % len(g)] if g else None, (1.5, 3, 5, 7)[i % 4], AIR[i // 4 % 4]) for i in range(a.n)]
+        with mp.Pool(4) as q:
+            R = q.map(dig, J, chunksize=1)
+        T = {}
+        for w in (1.5, 3, 5, 7):
+            q = [x for x in R if x["grow"] == w]
+            v = [x["warn before stop"] if x["warn before stop"] is not None else -9 for x in q]
+            T[f"slip grows in {w} s"] = {"clips": len(q), "warned before the stop": sum(x > 0 for x in v), "at least 2 s before": sum(x >= 2 for x in v),
+                                         "median s before": float(np.median(v)), "warned before the digging began": sum(x["too early"] for x in q),
+                                         "STUCK said": sum(x["stuck after stop"] is not None for x in q)}
+        print(json.dumps(T, indent=1))
+        if a.json:
+            json.dump({"table": T, "rows": R}, open(a.json, "w"), indent=1)
+        return
     J = [(a.first + 100 * i + 10 * k + m, g[i % len(g)] if g else None, s, air, a.seconds, 10) for i in range(a.n) for k, s in enumerate(SLIPS) for m, air in enumerate(AIR)]
     with mp.Pool(4) as q:
         R = []

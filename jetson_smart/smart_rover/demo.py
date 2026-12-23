@@ -17,10 +17,12 @@ import numpy as np
 
 from .camera_motion import MotionEye
 from .desk import camera
+from .early import DigInWatch
 from .stuck import StuckConfig, StuckJudge
 
 W, H, BAND = 1280, 960, 240                              # the canvas; BAND is the strip with the word
 GREEN, RED, GREY, BLUE, INK = (70, 150, 30), (40, 40, 205), (95, 95, 95), (170, 110, 20), (255, 255, 255)
+AMBER = (0, 110, 215)
 FONT = cv2.FONT_HERSHEY_DUPLEX
 WANT = .12                                               # m/s the wheels pretend
 
@@ -58,7 +60,7 @@ class Demo:
     def reset(self):
         self.eye = None
         self.judge = StuckJudge(StuckConfig(hold_s=.8, grace_s=.5, blind_s=1.2), prior=.4)          # it begins without an opinion
-        self.word, self.last_t = "LOOK", None
+        self.word, self.last_t, self.early = "LOOK", None, DigInWatch()
 
     def step(self, img, t):
         size = (img.shape[1], img.shape[0])
@@ -70,12 +72,17 @@ class Demo:
         self.stretch = .3 / max(.01, t - self.last_t) if self.last_t is not None else 1.0      # an arrow = the way in 0.3 s, at any camera speed
         self.last_t = t
         a = self.judge.update(t, WANT, 0.0, None, None, m)
+        e = self.early.update(t, WANT, 0.0, m)
         self.why = ""
         if a.state == "cannot tell":
             self.word, self.why = "CANNOT TELL", PLAIN.get(m.why, m.why)
         elif a.state in ("stuck", "moving"):
             self.word = a.state.upper()
-        elif self.word == "CANNOT TELL" and m.ok:        # it sees again, but has not decided yet
+        if e.warn and self.word in ("MOVING", "DIGGING IN"):     # sooner than STUCK: the way the picture moves is dropping away
+            self.word, self.why = "DIGGING IN", "it slows down although the wheels turn: stop, drive back"
+        elif self.word == "DIGGING IN":
+            self.word = "MOVING"
+        if self.word == "CANNOT TELL" and a.state != "cannot tell" and m.ok:        # it sees again, but has not decided yet
             self.word = "LOOK"
         self.p, self.m = a.p, m
         return self.draw(img, m, a.p)
@@ -101,7 +108,7 @@ class Demo:
                     continue
                 cv2.arrowedLine(out, a, b, (0, 0, 0), 9, cv2.LINE_AA, tipLength=.3)
                 cv2.arrowedLine(out, a, b, (0, 225, 255) if ground else (200, 200, 200), 4, cv2.LINE_AA, tipLength=.3)
-        col = {"MOVING": GREEN, "STUCK": RED, "CANNOT TELL": GREY}.get(self.word, BLUE)
+        col = {"MOVING": GREEN, "STUCK": RED, "DIGGING IN": AMBER, "CANNOT TELL": GREY}.get(self.word, BLUE)
         out[H - BAND:] = col
         words(out, self.word, 40, H - 82, 125, right=W - 330 if self.word != "CANNOT TELL" else W - 40)
         small = self.why if self.why else f"the wheels pretend to turn, the camera sees {100 * abs(m.v) if m.ok else 0:.0f} cm/s"

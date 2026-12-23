@@ -24,7 +24,7 @@ python3 start.py demo
 |---|---|
 | nothing, camera stands still | LOOK, then **STUCK** (red) after about 2 s |
 | push the book slowly and evenly forward, a hand's width each second | **MOVING** (green), yellow arrows |
-| stop pushing | **STUCK** after about 2 to 4 s |
+| stop pushing | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
 | cover the lens with your hand | **CANNOT TELL** (grey) after about 1 s |
 
 `q` ends, `f` switches full screen.

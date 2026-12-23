@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The two pages that come first: TODAY (now, no launcher part is printed) and TODAY_2 (the launcher starts: fit test, then the first big plate).
+"""The two pages that come first: TODAY (now, no launcher part is printed) and TODAY_2 (the launcher starts: the short key test, then the first big plate).
 
     kedge/.venv/bin/python docs/build/make_today.py          writes TODAY.md, TODAY.pdf, TODAY_2.md, TODAY_2.pdf in docs/build
 
@@ -20,14 +20,14 @@ BITE = "docs/next_version/drill_bite/BITE_TEST.pdf"
 GARDEN_MD = "docs/next_version/anchor_tests/GARDEN_PULL_TEST.md"
 
 
-FIT = "base/stages/1_fit_test/1a_fit_test_PLA.3mf"
+KEYS = "0_try_the_keys_first_PLA_with_brim"
 
 
 def words():
     r = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[PLATE + ".3mf"]
     m = 5 * round(r["time_h"] * 12)
     t, g = f"{m // 60} h {m % 60:02d}", f"{r['grams']:.0f} g"
-    for f in (CARD, GARDEN, BITE, FIT, f"base/print_sets/ready/{PLATE}.3mf"):
+    for f in (CARD, GARDEN, BITE, f"base/print_sets/ready/{PLATE}.3mf"):
         assert os.path.exists(os.path.join(ROOT, f)), f
     g_md = open(os.path.join(ROOT, GARDEN_MD), encoding="utf-8").read()                    # settings, time and weight as the guide of the garden test says them
     for w in ("**0.28 mm**", "**4 walls**", "**15 % grid**", "**brim 5 mm**", "**no supports**", "**3.7 hours and 121 g**"):
@@ -56,26 +56,23 @@ def words():
              "Next dry afternoon: the garden test, sheet 5 in this folder. To an adult today: sheets 1 and 10.",
              "Printer free? The small dart plate, sheet 7: only pieces 3 and 4, no battery."],
         small="Printing times are calculated. The pictures are drawn by a computer.")
-    f = json.load(open(os.path.join(ROOT, "base/stages/plates.json"), encoding="utf-8"))["1"]["1a_fit_test_PLA"]
-    m = 5 * round(f["time_h"] * 12)
-    t1, g1 = f"{m // 60} h {m % 60:02d}", f"{f['grams']:.0f} g"
+    f = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[KEYS + ".3mf"]
+    t1, g1 = f"{10 * round(f['time_h'] * 6)} minutes", f"{f['grams']:.0f} g"
     two = dict(
-        title="The launcher starts: small print first",
-        lead="On a free night, after the garden plate. First a small test print, then the first big plate.",
+        title="The launcher starts: 50 minutes first",
+        lead="When the printer is free, after the garden plate. A very small print, then the first big plate.",
         lead2="Drill test said NO? Then not yet: read your plan in envelope 6. **Launcher files from before 24 December (evening) are wrong: throw them away.**",
-        jobs=[("First night: the small fit test", ("fit_test.jpg", "The pieces of the fit test"),
-               [f"File: `{FIT}`. Any normal PLA, about **{t1} and {g1}**.",
-                "You need for the test: one steel bearing (47 mm wide, 20 mm hole), 2 small screws, 1 brass insert.",
-                "Set this yourself: printer X2D, 0.4 nozzle, layers 0.2 mm, inside 100 %, brim 5 mm, no supports.",
-                "Next day: tests 1 to 8 on the sheet `Fit_test`. **Two dots fit everywhere? Go on.** Something else fits better: stop, send the list. Melt a brass insert into the test bar only."]),
+        jobs=[("First: try the keys", ("try_keys.jpg", "The four pieces of the key test"),
+               [f"File: `base/print_sets/ready/{KEYS}.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. PLA, about **{t1} and {g1}**.",
+                "Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). **All three good? Go on.** Not: stop, send a photo."]),
               ("What the two small keys are for", ("keys.jpg", "Turn the key until one nose fits the slot of the steel bearing"),
                ["Each one joins a steel bearing to its gear. Without it the gear does not turn along. One nose is wide, one is narrow: use the one that fits the slot. Tiny, so do not lose them."]),
-              ("Next free night: the first big plate", ("first_plate.jpg", "The nine parts of the first plate"),
+              ("That night: the first big plate", ("first_plate.jpg", "The nine parts of the first plate"),
                [f"File: `base/print_sets/ready/{PLATE}.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice.",
                 f"PLA. It must say about **{t} and {g}**. (Roll says Bambu PLA Basic? Choose that: about 8 h 55.) Another number: do not print, send a photo. Is there 100 g more than that on the roll? Print."]),
               ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal of this week"),
                ["Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
-        done=["Fit test printed", "Two dots fit", "First big plate"],
+        done=["Keys printed", "All three good", "First big plate"],
         end=["**Then stop.** The book says which plate is next. No spring goes on: first the police answer in writing, and an adult is there."],
         small="Times and weights are calculated. The pictures are drawn by a computer.")
     return {"TODAY": now, "TODAY_2": two}
@@ -136,7 +133,7 @@ def main():
     im = Image.open(os.path.join(ROOT, "base/print_sets/pictures", PLATE + ".jpg")).convert("RGB")      # the picture follows the drawing
     im.thumbnail((900, 900))
     im.save(os.path.join(HERE, "today", "first_plate.jpg"), quality=88)
-    shutil.copy(os.path.join(ROOT, "base/stages/1_fit_test/img/1a_fit_test_PLA.jpg"), os.path.join(HERE, "today", "fit_test.jpg"))
+    shutil.copy(os.path.join(ROOT, "base/print_sets/pictures/try_the_keys_parts.jpg"), os.path.join(HERE, "today", "try_keys.jpg"))
     keys()
     shutil.copy(os.path.join(ROOT, "base/stages/3_winch_by_hand/img/bench.jpg"), os.path.join(HERE, "today", "winch_test.jpg"))
     with sync_playwright() as p:

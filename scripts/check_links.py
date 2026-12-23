@@ -69,6 +69,7 @@ HISTORY = [
 
 # Files that a program makes on the user's own computer, and file names given as an example. Not trouble. (pattern, why)
 MADE_LATER = [
+    ("*shot_not_seen.json", "made on the Jetson after a shot nobody saw"),
     ("*.venv*", "Python environment, made by kedge/setup_mac.sh"),
     ("*spec/motor_measured.json", "made by base/tools/measure_photo.py from the photos"),
     ("*points.json", "filled in by hand for base/tools/measure_photo.py"),

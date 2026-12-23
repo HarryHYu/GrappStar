@@ -1,15 +1,16 @@
 """Hand sums: strength, winch, tipping, throw.  Everything CALCULATED from the drawing; loads and allowed stresses marked G are GUESSED.  python sums.py
 Allowed for solid PLA (G): 25 MPa across the layers, 40 MPa along them."""
-import math
-F_SP = 4+.114*(241+23.8); PULL = 30.; ACROSS, ALONG = 25., 40.; R = []
+import math, os
+DR = float(os.environ.get('STROKE', 163))                      # draw in mm
+F_SP = 4+.114*(DR+23.8); PULL = 30.; ACROSS, ALONG = 25., 40.; R = []
 def bend(M, b, h): return 6*M/(b*h*h)                          # N mm, b wide, h in the direction of bending
 def st(name, s, ok): R.append((ok/s, name, s, ok))
-work = 1e-3*(4*241+.114*((264.8**2-23.8**2)/2)); print(f"spring at full draw {F_SP:.0f} N, work of the draw {work:.2f} J")
+work = 1e-3*(4*DR+.114*(((DR+23.8)**2-23.8**2)/2)); print(f"spring at full draw {F_SP:.0f} N, work of the draw {work:.2f} J")
 # throw: point masses, third of the spring moves along
-for g, s in ((61, .60), (93, .70)):
-    for sled in (55.,):
+for g, s in ((69, .60), (104, .70)):
+    for sled in (57.,):
         m = (g+sled+53/3)/1000; v = math.sqrt(2*work*.85/m); print(f"scoop {g} g: {v:.1f} m/s, {g/2000*v*v:.1f} J; the sled then brings {(sled+53/3)/2000*v*v:.1f} J into the rings (15 % lost, G)")
-Es = (55+53/3)/2000*7.6**2; Fs = 2*Es/.011; print(f"sled at 7.6 m/s: {Es:.1f} J, rings give 11 mm (G): peak {Fs:.0f} N, half on each side")
+v1 = math.sqrt(2*work*.85/(.069+.057+.0177)); Es = (57+53/3)/2000*v1**2; Fs = 2*Es/.011; print(f"sled at {v1:.1f} m/s: {Es:.1f} J, rings give 11 mm (G): peak {Fs:.0f} N, half on each side")
 # hook: one alone carries everything
 st("hook: nose", bend(F_SP*2, 8.3, 4.9), ALONG); st("hook: bar beside the pin", bend(F_SP*4, 8.3, 6.7)+F_SP/(8.3*6.7), ALONG)
 st("hook: screw as pin, bends between its two holders, 9 mm (steel, 400 MPa)", F_SP*9/4/(math.pi*2.4**3/32), 400.)
@@ -19,9 +20,9 @@ st("spring pin, printed standing", F_SP*29/4/(math.pi*10**3/32*.8), ACROSS)
 st("ear of the rail under a ring", bend(Fs/2*13, 18, 10), ALONG); st("rear foot, takes the whole blow", bend(Fs*math.cos(math.radians(27))*24, 2*12.2, 18.7), ACROSS)
 st("screw holes rail to rear foot, pressed (2 screws)", Fs/2/(3*3.5), ALONG); st("joint of the rail, 4 screws each half", Fs/4/(3*3), ALONG)
 st("same joint, 50 N hand in the middle of the rail (screws)", 50*430/4/16/2/(3*3), ALONG)
-v0 = math.sqrt(2*work*.85/.0727); print(f"let go WITHOUT scoop: {v0:.1f} m/s, {work*.85:.1f} J, ring peak {2*work*.85/.011:.0f} N, ears {bend(work*.85/.011*13, 18, 10):.0f} MPa: never")
+v0 = math.sqrt(2*work*.85/.0747); print(f"let go WITHOUT scoop: {v0:.1f} m/s, {work*.85:.1f} J, ring peak {2*work*.85/.011:.0f} N, ears {bend(work*.85/.011*13, 18, 10):.0f} MPa: never")
 # pusher: throws the scoop
-a = F_SP/((93+55+17.7)/1000); Fp = .093*a; st("pusher under 93 g scoop", bend(Fp*22, 18, 20), ALONG); print(f"start: {a/9.81:.0f} g, the pusher presses {Fp:.0f} N on the scoop")
+a = F_SP/((104+57+17.7)/1000); Fp = .104*a; st("pusher under 104 g scoop", bend(Fp*22, 18, 20), ALONG); print(f"start: {a/9.81:.0f} g, the pusher presses {Fp:.0f} N on the scoop")
 # winch, line at the full drum
 rr = lambda n: 8+.5+(n-1)*.87; L = 0; lay = 0
 while L < 4500: lay += 1; L += 2*math.pi*rr(lay)*18
@@ -30,7 +31,8 @@ st("winch: tongue on the deck, 40 N", bend(40*40, 32, 6), ALONG); print(f"   its
 st("pawl", 40*r/16.5/(5*5)+bend(40*r/16.5*3, 5, 7), ALONG); st("ratchet tooth", 40*r/16.5/(5*7)+bend(40*r/16.5*2, 5, 7), ALONG)
 st("six sided end of the drum, crank with 30 N", 1.7*30*34/(math.pi*(11.8/2)**3/2), ACROSS*.6); st("crank handle, 30 N at its end", bend(30*26, 12, 12)*1.7, ACROSS)
 for f, n, s, ok in sorted(R): print(f"  factor {f:5.1f}  {n}: {s:.1f} of {ok:.0f} MPa")
-# tipping forward over the front axle: weight 15 cm behind it, line leaves 17 cm in front of it (5 + 12 cm), 12 cm high (all G)
-print("tips at:"); 
-for m in (3., 5.):
-    print(f"  {m:.0f} kg:", ", ".join(f"line {d} deg down {m*9.81*.15/(.12*math.cos(math.radians(d))+.17*math.sin(math.radians(d))):.0f} N" for d in (0, 10, 20, 30)))
+# tipping forward over the front axle: weight 15 cm behind it, line leaves 17 cm in front of it (5 + 12 cm) (all G)
+for hd in (8, 12, 16):
+    print(f"deck top {hd} cm above the sand, line at {hd+3.7:.0f} cm. Tips at:")
+    for m in (3., 5.):
+        print(f"  {m:.0f} kg:", ", ".join(f"line {d} deg down {m*9.81*.15/((hd+3.7)/100*math.cos(math.radians(d))+.17*math.sin(math.radians(d))):.0f} N" for d in (0, 10, 20, 30)))

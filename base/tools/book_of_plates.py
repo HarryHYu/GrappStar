@@ -215,7 +215,7 @@ def plates():
     small = [("p1", 1), ("p6", 3), ("p4", 4), ("p7", 6), ("p5", 7)]
     pages = [("", f"<h1>The launcher by hand: plate by plate</h1><p>One plate a night. Then two pages: <b>clean and check</b> on the left, <b>build and test</b> on the right.</p>"
               "<p class=w><b>No spring goes on in this book. No motor, no battery.</b></p>"
-              "<p><b>Before plate 1:</b> the small fit test, 1a_fit_test_PLA, 4 h 20, 124 g. Two dots fit everywhere? Then plate 1.</p>"
+              "<p><b>Before plate 1:</b> 0_try_the_keys_first_PLA_with_brim, 50 minutes, 20 g. The keys fit? Then plate 1. How: TRY_THE_KEYS_FIRST.</p>"
               f"<table><tr><th></th><th>No.</th><th>File, in the folder ready</th><th>Time</th><th>Weight</th><th>Page</th></tr>{row}</table>"
               f"<p style='margin-top:2.5mm'><b>Print in this order, not by the numbers in the names.</b> {hours:.0f} hours in all. How to open a file: HOW_TO_OPEN_AND_PRINT.</p>"
               "<p><b>Before each plate:</b> is there more plastic on the roll than the weight in the table, plus 100 g? No: take a full roll. Look at the print after one hour.</p>"
@@ -272,9 +272,12 @@ def springs():
     md = ["# The springs and the first shots", "",
           "**Open this book only when all four are true:**", "", "- BOOK_1 is finished: every box ticked, all tests without springs passed", "- the police have answered in writing and allow it", "- the strong black parts are printed (page 2 says how they go in)", "- an adult is beside you", "",
           box, "", "\n".join(keep).replace("## You need as well", "## You need") + "\n- 4 screws M3 x 8 for the four spring pins, and 4 brass inserts for the black yoke.", "", no, "", "## The red bar", "", "You know it from the last test of BOOK_1.", "", bar, ""]
+    tape = re.search(r"\*\*Against play in the brake:\*\*.*", s).group(0).replace("(picture)", "(picture below)")
+    pic = re.search(r"!\[Step 4: ([^\]]*)(\]\([^)]*tape\.jpg[^)]*\))", s)
+    sec["Changing to the strong black parts"] = sec["Changing to the strong black parts"].rstrip() + f"\n\n{tape}\n\n![{pic.group(1)[0].upper() + pic.group(1)[1:]}{pic.group(2)}\n"
     for h in ("Changing to the strong black parts", "The first spring", "The 10 minute test, once, before the first shot", "A shot", "A day in the garden", "Send back"):
         t = sec[h]
-        md += (["@@pagebreak"] if h.startswith(("The 10 minute", "A shot", "A day in")) else []) + [t.replace("in the reverse order of the steps", "in the reverse order of BOOK_1").replace("Do tests 1 and 2 of the winch and test 1 of the launcher once more", "Do all tests of BOOK_1 once more"), ""]
+        md += (["@@pagebreak"] if h.startswith(("The 10 minute", "A shot", "A day in")) else []) + [t.replace("put on new tape (step 4)", "put on new tape (part Changing to the strong black parts)").replace("in the reverse order of the steps", "in the reverse order of BOOK_1").replace("Do tests 1 and 2 of the winch and test 1 of the launcher once more", "Do all tests of BOOK_1 once more"), ""]
     t = "\n".join(md)
     t = re.sub(r"\n\| 1  ?(sled|ten turns|backstop|red bar)[^\n]*", "", t)            # these results belong to BOOK_1
     assert "\u2014" not in t and "\u2013" not in t

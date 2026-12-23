@@ -8,14 +8,15 @@
 |---|---|
 | garden test plate, [`GARDEN_PULL_TEST_plate_PLA.3mf`](../next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf) | **yes, first** (about 5 h) |
 | white card, dart's soft parts, launcher's soft parts | yes |
-| the launcher's small fit test, [`1a_fit_test_PLA.3mf`](../../base/stages/1_fit_test/1a_fit_test_PLA.3mf) | **yes, the first launcher print** (4 h 20, 124 g) |
-| by hand 1 of 7 | when two dots fit everywhere in the fit test |
+| the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **yes, the first launcher print** (50 minutes, 20 g), with its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
+| by hand 1 of 7 | when the keys fit |
 | by hand 2 to 7 of 7 | only after all checks of by hand 1 are good, and after the answer to the photo of the five things |
 | motor side, four plates | after BOOK_1, and after the answer to the photo of the five things |
-| black file 5 | after BOOK_1 is finished, and after the small black fit test (1b). It goes in before the first spring |
+| the fit test, [`1a`](../../base/stages/1_fit_test/1a_fit_test_PLA.3mf) (4 h 20, 124 g) and 1b (black) | before the first black launcher part. Sooner if plate 1 is too tight |
+| black file 5 | after BOOK_1 is finished, and after the fit test. It goes in before the first spring |
 | after motor photos, black file 6 | wait for the photos of the motor |
 
-[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the fit test, then the first big plate. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 6 for HALF and NO).
+[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the first big plate. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 6 for HALF and NO).
 
 State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 

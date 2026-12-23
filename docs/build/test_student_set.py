@@ -308,17 +308,24 @@ def test_the_page_for_a_parent_says_what_the_papers_say():
 
 
 def test_the_launcher_starts_with_the_small_print():
-    """Fit test, then by hand 1 of 7: file, time and weight from the slicer's lists, the two small keys are explained, and the rules before the first spring stand."""
+    """The key test, then by hand 1 of 7: file, time and weight from the slicer's lists, the two small keys are explained, and the rules before the first spring stand."""
     t, b1, b3 = text("docs/build/TODAY_2.pdf"), text("base/print_sets/BOOK_1_launcher_by_hand.pdf"), text("base/print_sets/BOOK_3_springs_and_shots.pdf")
-    f = json.load(open(R("base/stages/plates.json"), encoding="utf-8"))["1"]["1a_fit_test_PLA"]
-    m = 5 * round(f["time_h"] * 12)
-    for n in (t, text("docs/build/START_HERE.md")):
-        assert f"{m // 60} h {m % 60:02d}" in n and f"{f['grams']:.0f} g" in n and "1a_fit_test_PLA.3mf" in n
-    assert t.index("1a_fit_test_PLA") < t.index("1_launcher_by_hand_PLA_1_of_7") and "two small keys" in t and "two small keys" in b1
+    f = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))["0_try_the_keys_first_PLA_with_brim.3mf"]
+    for n in (t, text("docs/build/START_HERE.md"), b1, text("base/print_sets/TRY_THE_KEYS_FIRST.pdf")):
+        assert f"{10 * round(f['time_h'] * 6)} minutes" in n and f"{f['grams']:.0f} g" in n and "0_try_the_keys_first" in n
+    assert t.index("0_try_the_keys_first") < t.index("1_launcher_by_hand_PLA_1_of_7") and "two small keys" in t and "two small keys" in b1
     for w in ("the two small keys", "20 good shots", "Never let go of the crank", "5 kg before you use one spring, 10 kg before two, 15 kg before three", "the police have answered in writing"):
         assert w in b3, w
     hand = text("docs/safety/TEST_DAY_CARD_HAND.pdf")
     assert "20 good shots" in hand and "Never let go of the crank" in hand and "5, 10, 15 kg" in hand
+
+
+def test_no_picture_is_missing():
+    """The PDF maker writes "(picture missing: name)" when it does not find a file."""
+    stages = [f for f in tracked()[0] if re.fullmatch(r"base/stages/[^/]+/[^/]+\.pdf", f)]
+    assert len(stages) > 4
+    bad = [f for f in list(SHEETS) + stages + ["docs/build/START_HERE.pdf"] if os.path.exists(R(f)) and "picture missing" in text(f)]
+    assert not bad, bad
 
 
 def test_no_old_words():

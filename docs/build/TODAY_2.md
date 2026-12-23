@@ -1,20 +1,16 @@
-# The launcher starts: small print first
+# The launcher starts: 50 minutes first
 
-**On a free night, after the garden plate. First a small test print, then the first big plate.**
+**When the printer is free, after the garden plate. A very small print, then the first big plate.**
 
 Drill test said NO? Then not yet: read your plan in envelope 6. **Launcher files from before 24 December (evening) are wrong: throw them away.**
 
-### 1. First night: the small fit test
+### 1. First: try the keys
 
-![The pieces of the fit test](today/fit_test.jpg)
+![The four pieces of the key test](today/try_keys.jpg)
 
-File: `base/stages/1_fit_test/1a_fit_test_PLA.3mf`. Any normal PLA, about **4 h 20 and 124 g**.
+File: `base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. PLA, about **50 minutes and 20 g**.
 
-You need for the test: one steel bearing (47 mm wide, 20 mm hole), 2 small screws, 1 brass insert.
-
-Set this yourself: printer X2D, 0.4 nozzle, layers 0.2 mm, inside 100 %, brim 5 mm, no supports.
-
-Next day: tests 1 to 8 on the sheet `Fit_test`. **Two dots fit everywhere? Go on.** Something else fits better: stop, send the list. Melt a brass insert into the test bar only.
+Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). **All three good? Go on.** Not: stop, send a photo.
 
 ### 2. What the two small keys are for
 
@@ -22,7 +18,7 @@ Next day: tests 1 to 8 on the sheet `Fit_test`. **Two dots fit everywhere? Go on
 
 Each one joins a steel bearing to its gear. Without it the gear does not turn along. One nose is wide, one is narrow: use the one that fits the slot. Tiny, so do not lose them.
 
-### 3. Next free night: the first big plate
+### 3. That night: the first big plate
 
 ![The nine parts of the first plate](today/first_plate.jpg)
 
@@ -38,8 +34,8 @@ Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, 
 
 ### Done?
 
-- [ ] Fit test printed
-- [ ] Two dots fit
+- [ ] Keys printed
+- [ ] All three good
 - [ ] First big plate
 
 **Then stop.** The book says which plate is next. No spring goes on: first the police answer in writing, and an adult is there.

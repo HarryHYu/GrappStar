@@ -20,7 +20,7 @@ LAUNCHER_FILES_READY = True
 WAIT = "WAIT_until_the_new_launcher_files_are_there"
 
 PS, K37, K38, SAFE, TK = "base/print_sets/", "kedge/pack_v37/", "kedge/pack_v38/", "docs/safety/", "testkit/protocols/"
-WAITING = [("Start_the_launcher", "docs/build/TODAY_2.pdf"), ("Fit_test", "base/stages/1_fit_test/1_fit_test.pdf"), ("How_to_open_a_print_file", PS + "ready/HOW_TO_OPEN_AND_PRINT.pdf"), ("BOOK_1_launcher_by_hand", PS + "BOOK_1_launcher_by_hand.pdf")]
+WAITING = [("Start_the_launcher", "docs/build/TODAY_2.pdf"), ("Try_the_keys", PS + "TRY_THE_KEYS_FIRST.pdf"), ("How_to_open_a_print_file", PS + "ready/HOW_TO_OPEN_AND_PRINT.pdf"), ("BOOK_1_launcher_by_hand", PS + "BOOK_1_launcher_by_hand.pdf")]
 AFTER_COVER = "The drill did not bite? Then open envelope 6. Going to a beach these holidays? Take sheet 8 of envelope 6 along, and print its scoop before you go."
 GARDEN = ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"])
 FORM = ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf")
@@ -37,8 +37,8 @@ SETS = [
          files=[("The_four_plates", PS + "AFTER_EACH_PLATE_motor_side.pdf"), ("Build_the_motor_side", PS + "HOW_TO_BUILD_2_motor_side.pdf"), ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"),
                 ("Wire_the_launcher", "docs/build/wire_guide_launcher.html")]),
     dict(folder="3_LATER_springs_and_shots", title="Envelope 3: springs and shots", when=["BOOK_1 is finished: every box is ticked", "the police have answered in writing and allow it", "an adult is beside you"],
-         pic="base/stages/4_launcher/img/spring.jpg", goal="At the end the dummy flies, first with one spring.", not_yet="No spring goes on before the strong black parts are in. Sheet 1 shows how to print them. One of the five big rules on the card is not true: no shot today.",
-         files=[("First_the_black_plastic", "docs/next_version/faster_print/BLACK_PLASTIC.pdf"), ("BOOK_3_springs_and_shots", PS + "BOOK_3_springs_and_shots.pdf"), ("Test_day_card_by_hand", SAFE + "TEST_DAY_CARD_HAND.pdf"), ("Test_day_card_with_the_motor", SAFE + "TEST_DAY_CARD_MOTOR.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"), ("Risk_form_for_the_adult", SAFE + "RISK_ASSESSMENT.pdf")]),
+         pic="base/stages/4_launcher/img/spring.jpg", goal="At the end the dummy flies, first with one spring.", not_yet="No spring goes on before the strong black parts are in. Sheets 1 and 2 show how to print them. One of the five big rules on the card is not true: no shot today.",
+         files=[("Fit_test_before_the_black_parts", "base/stages/1_fit_test/1_fit_test.pdf"), ("First_the_black_plastic", "docs/next_version/faster_print/BLACK_PLASTIC.pdf"), ("BOOK_3_springs_and_shots", PS + "BOOK_3_springs_and_shots.pdf"), ("Test_day_card_by_hand", SAFE + "TEST_DAY_CARD_HAND.pdf"), ("Test_day_card_with_the_motor", SAFE + "TEST_DAY_CARD_MOTOR.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"), ("Risk_form_for_the_adult", SAFE + "RISK_ASSESSMENT.pdf")]),
     dict(folder="4_LATER_the_real_dart", title="Envelope 4: the real dart", when=["the five sizes of the plastic dart are sent", "new print files for the black dart are back"], pic="docs/media/dart_exploded.jpg",
          goal="At the end the dart has its wires and passes its test on the table.", not_yet="Do not print the black parts before both boxes are ticked.",
          files=[("Build_the_dart", K38 + "KEDGE_round10_build_in_pictures.pdf"), ("The_same_steps_with_all_details", K38 + "KEDGE_round10_run_sheet.pdf"), ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("One_drill_in_the_soil", TK + "T1_drill_bite.pdf")]),

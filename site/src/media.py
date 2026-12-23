@@ -86,6 +86,8 @@ for name in FILMS:
     if src and any(newer(f, b) for f in src) and name in SHOWN:
         h264(src, "scale=1280:-2", b, LIMIT, sound=True)
         j, k = f'{IN}/film/{SECOND.get(name, name)}.jpg', f'{OUT}/films/{name}.jpg'
+        if name == 'turn_launcher':                                         # the launcher page shows media/launcher.webp first, so no still here (the site has a limit of 250 files)
+            continue
         at = POSTER.get(name, 0)
         if os.path.exists(j):
             im = Image.open(j).convert('RGB')

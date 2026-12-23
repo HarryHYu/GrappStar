@@ -64,11 +64,11 @@
  },
  "hook_pin": {
   "number": 1,
-  "grams": 2.4,
-  "hours": 0.14,
-  "height": 8,
-  "bed_mm2": 56,
-  "hanging_mm2": 207,
+  "grams": 2.1,
+  "hours": 0.13,
+  "height": 6,
+  "bed_mm2": 205,
+  "hanging_mm2": 6,
   "supports": false
  },
  "spring_pin": {
@@ -100,11 +100,11 @@
  },
  "rear_foot": {
   "number": 1,
-  "grams": 44.9,
-  "hours": 2.18,
+  "grams": 52.9,
+  "hours": 2.35,
   "height": 44,
   "bed_mm2": 3497,
-  "hanging_mm2": 239,
+  "hanging_mm2": 0,
   "supports": false
  },
  "front_leg": {

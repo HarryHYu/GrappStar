@@ -4,13 +4,15 @@
 
 ![system](system_sum/system.png)
 
+**The whole result in one picture, for a judge:** [the map](system_sum/map/README.md). **One machine worth building, or none? The tests that decide it, in order:** [which way](which_way/README.md).
+
 **What this page says**
 
 1. **One number decides, and nobody has measured it: the wheel share.** That is the pull that moves the stuck rover, divided by its weight. My judgement for wheels that turn slowly: 0.3 times the weight. That is judgement (0 to 0.8), no more. For blocked wheels: 1.3 (0.8 to 2.3) at 5 kg, more for lighter ones.
 2. **With dead wheels every machine we have or have drawn fails,** for every rover size here.
 3. **The light launcher as it is drawn now can free 2 and 3 kg on level sand if the wheel share is under about 0.7 and 0.5.** At 5 kg it must be under 0.35: that is hardly more than my guess. **On 15 degrees uphill nothing drawn so far works with my 0.3.** Earlier I wrote "yes" there. That was wrong for the scoop that this launcher can throw.
 4. **It has little way.** It throws 2.1 m. 0.76 m are left for the rover in the middle case, **0.32 m after a short throw**, and about 0.5 m are needed. The longer launcher (3.6 m) has enough.
-5. **Today's machine cannot free a small rover from sand.** The rope leaves 55 cm up, so the rover tips onto its nose first. 5 kg is a gamble.
+5. **Today's machine cannot free a small rover from sand.** The rope leaves 55 cm up, so a light rover tips onto its nose first. For heavier ones the scoop that can be thrown is too weak.
 6. **So the wheel test comes before any new launcher:** at the table in one evening, then outside ([WHEEL_TEST.md](wheel_test/WHEEL_TEST.md)).
 
 ---
@@ -21,17 +23,18 @@
 
 | Everything on top, with anchor and battery | level 2 kg | 3 kg | 5 kg | 10 kg | 15 degrees up 2 kg | 3 kg | 5 kg | 10 kg |
 |---|---|---|---|---|---|---|---|---|
-| today, 6.5 kg | 0.13 | 0.16 | 0.20 | 0.23 | no | no | no | no |
-| half way, 3.4 kg | 0.67 | 0.58 | 0.45 | 0.28 | 0.19 | 0.12 | 0.03 | no |
+| today, 6.5 kg | 0.13 | 0.16 | 0.18 | 0.13 | no | no | no | no |
+| half way, 3.4 kg | 0.39 | 0.33 | 0.25 | 0.16 | no | no | no | no |
 | light, short throw 2.1 m | 0.72 | 0.53 | 0.35 | 0.19 | 0.21 | 0.09 | no | no |
-| light, long throw 3.6 m | 0.76 | 0.56 | 0.37 | 0.20 | 0.23 | 0.11 | no | no |
+| light, long throw 3.6 m | 0.73 | 0.54 | 0.36 | 0.19 | 0.22 | 0.10 | no | no |
 
 - In every number: the anchor holds 1.5 times the need, the rear wheels stay down at 1.5 times the need, the winch gives the need itself. "no" = not even with wheels that cost nothing.
-- **Hold used:** scoop of about 140 g, 55 N (30 to 90), for the two heavy machines. The light launcher throws the **104 g scoop. It holds about 30 N (19 to 50)** after the 66 cm of digging that a 2.1 m throw allows. Two sums of two teams give 36 and 25 N there, and after 20 cm only 19 and 5 (`system_sum/dig.py`). My earlier table gave this launcher the 55 N of the bigger scoop.
+- **Hold used:** every machine here *throws* its anchor, so every row has the **104 g scoop**. Two sums of two teams give it 38 and 25 N after 120 cm of digging ([NOSE.md](one_scoop/NOSE.md)), and 36 and 25 N after the 66 cm that a 2.1 m throw allows (`system_sum/dig.py`). I take **about 30 N. The whole range is 0 to 55:** in 1 to 4 of 10 simulated sands it holds less than 22 N, in some almost nothing. Then no box here helps.
+- **The 140 g scoop (55 N, 30 to 90) is in no row.** Its nose can break on landing. It is only for a person who lays it down by hand.
 - The plough of the rival (75 N, measured by its makers, 250 g) is out of this table: this launcher is not drawn for so heavy a piece.
 - **Light machine = 0.84 kg:** 0.76 kg with the 104 g scoop, a motor that is **not there yet** and a guessed driver, plus 0.08 kg of battery. By hand crank 0.69 kg.
 
-**How much do my guesses matter?** For the light one the anchor sets the limit, not tipping. So the guessed wheelbases (20, 24, 30, 40 cm) change nothing there. They matter for today's machine: it stays far under 0.3. The guessed loss of hold on a slope matters: with 3 kg at 15 degrees the box is 0.0 to 0.2 instead of 0.1. With the weakest scoop and no reserve at all the level boxes are nearly the same (0.7, 0.5, 0.3, 0.2).
+**How much do my guesses matter?** For the light one the anchor sets the limit, not tipping. So the guessed wheelbases (20, 24, 30, 40 cm) change nothing there. They matter for today's machine: it stays far under 0.3. The guessed loss of hold on a slope matters: with 3 kg at 15 degrees the box is 0.0 to 0.2 instead of 0.1. The hold matters most: with 20 instead of 30 N every level number of the light launcher shrinks to two thirds.
 
 **How heavy may everything on top be,** level, hold 30 N with 1.5 in reserve?
 
@@ -52,7 +55,7 @@ A throw = way the rover must move + digging of the anchor + 0.5 m rest at the en
 | Way left after 0.66 m, hold about 30 N | 0.50 m | 0.06 m | 2.0 m |
 | Way left after 1.2 m, the full hold | none | none | 1.4 m |
 
-- **Only out of its own hole (0.6 m)** is what a rover needs, 0.5 m at the least. So the short one is just enough on a good day. **I would build the longer one,** or 18 mm more draw as its team says, once the scoop has survived its drop test.
+- **Only out of its own hole (0.6 m)** is what a rover needs, 0.5 m at the least. So the short one is just enough on a good day. **3.0 m is the throw to aim for,** once the scoop has survived its drop test. Both teams come to it by different ways of counting (`light_launcher/round2/HOW_FAR.md`, `system_sum/how_far_check.py`): it still leaves 0.76 m after a short throw *and* slow digging, 2.4 m leaves 0.26. In my count a 3 kg rover with a wheel share of 0.5 comes free in 54 / 72 / 81 / 81 of 100 cases at 2.1 / 2.4 / 3.0 / 3.6 m, without reserve. The rest fails in sands where the scoop never holds, however far it flies. Earlier today I wrote 3.6 m, then 2.4 m: the first was more than needed, the second took short throws too lightly.
 - Earlier this page said: 3.7 m of throw, 2.0 m left. That was the first study of the light launcher, not its drawing.
 - Across a soft patch of 2.5 m (as on Mars, `WHICH_GROUND.md`): 4.5 m of throw or more. Nothing light does that.
 
@@ -80,12 +83,12 @@ For rovers up to 5 kg on level sand. On slopes only when the wheel test is good.
 |---|---|---|---|---|
 | 1 | Wheels turn slowly while the winch pulls, rim about 3 times as fast | pull sum | the program has a step "rover drives" while towing; speed not set | the same |
 | 2 | Launcher, winch, battery, anchor **0.8 kg at most** | table above: 3 kg at a share of 0.5 allows 1.1 | **no**, 6.5 | nearly: 0.76 + battery 0.08. **One motor is missing** |
-| 3 | Anchor holds **50 N** on level dry sand | 5 kg at a share of 0.55 | no, drills 6 N | **no**: about 30 (19 to 50) with 104 g. 55 (30 to 90) with 140 g, but that one is heavier and flies shorter |
+| 3 | Anchor holds **50 N** on level dry sand | 5 kg at a share of 0.55 | no, drills 6 N | **no**: about 30 (0 to 55) with 104 g. The 140 g one gives 55 (30 to 90) but must never be thrown |
 | 4 | It holds 25 N after 40 cm | the way that is left | does not drag | open: 30 in one sum, 23 in the other |
 | 5 | Winch **30 N for long** | 3 kg at 15 degrees | yes, 40 | by hand crank yes. By the spare drill motor no: 7 to 14 |
 | 6 | Winch stops at two thirds of the tipping pull | tipping sum | the program can do it, **if** the tipping test by hand was done and typed in | the same |
 | 7 | Line leaves **12 cm at most** above the sand | 2 kg on a slope | **no**, 55 | yes, 12, if the deck is 8 cm high at most |
-| 8 | Throws **2.4 m or more**, 1.9 at the very least | 0.5 way + 0.4 + 0.8 + 0.2, and 20 % in hand | yes, 4.8 | **no**, 2.1 (1.7 to 2.5). The long one yes, 3.6 (2.8 to 4.2) |
+| 8 | Throws **3.0 m**, 2.4 m even when it falls short | 0.6 way + 0.66 + 0.8 + 0.2 = 2.3, and 20 % in hand | yes, 4.8 | **no**, 2.1 (1.7 to 2.5). The long one yes, 3.6 (2.8 to 4.2) |
 | 9 | Anchor 100 g at most, no more than about 3 J in flight | throw sum | no, 252 g, 6.8 J | yes, 104 g, 1.3 J |
 | 10 | Stops the wheels early, before they dig to the axles | see below | not checked | not checked |
 
@@ -117,7 +120,7 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 
 **Can the rover push the screw in?** Push before its rear wheels lift, screw 5 cm behind the rear axle: 2 kg **10 N**, 3 kg 14 N, 5 kg **23 N**, 10 kg 46 N. Use two thirds. Midway between the axles it is the whole weight. The thrown dart has 0.2 N, or 1.6 N with a pull on the rope. **So the biggest doubt about the drills, the first 2 cm, mostly goes away.**
 
-**The same kind of table: how large may the wheel share be?** Set of 0.45 kg (GUESSED), winch 21 N, 1.5 in reserve on the anchor. The line leaves at the rear at axle height, so tipping does not count. Rover of 2 / 3 / 5 kg:
+**The same kind of table: how large may the wheel share be?** With a set of 0.45 kg (GUESSED), winch 21 N, 1.5 in reserve on the anchor. The line leaves at the rear at axle height, so tipping does not count. Rover of 2 / 3 / 5 kg:
 
 | The screw holds | Level | Stuck driving **up** 15 degrees (back is downhill) | Stuck driving **down** (back is uphill) |
 |---|---|---|---|
@@ -127,7 +130,7 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 | 52 N and more: now the winch is the limit | 0.87 / 0.62 / 0.39 | 1.13 / 0.88 / 0.65 | 0.61 / 0.36 / 0.13 |
 
 - **The sums for the same screw in the same soil go from 7 to 95 N, because of one assumption. So no box says "yes".** The hand test picks the row, the wheel test the number.
-- Screw in dry sand, 4 N: almost useless. The scoop set by hand and pulled tight first: about 55 N (30 to 90), so the last row.
+- Screw in dry sand, 4 N: almost useless. The 140 g scoop, **laid down by a person** and pulled tight first: about 55 N (30 to 90), so the last row.
 - With dead wheels: no, everywhere on the level.
 
 - **How deep does it get?** Kit as it is, middle depth and share all the way in; the kit's way of counting / mine:
@@ -217,8 +220,8 @@ These are my judgements, no calculated chances. Tipping rules out today's machin
 |---|---|
 | 1 | First table with "yes", "open", "no" |
 | 1b to 1d | Set before the crossing added. Two spare motors became one. Screw all the way in became depth really reached |
-| **3, this one** | Throw 3.7 m became 2.1 m, way 2.0 m became 0.76 m (0.32). The scoop on the light launcher holds about 30 N, not 55. 15 degrees went from "yes" to no. The chances are gone, the boxes show a limit |
+| **3, this one** | Throw 3.7 m became 2.1 m, way 2.0 m became 0.76 m (0.32). A thrown scoop holds about 30 N (0 to 55), not 55: the 140 g piece must never be thrown. That also takes "yes" from the half way machine. 15 degrees went from "yes" to no. The chances are gone, the boxes show a limit |
 
 **Every correction made the machine look worse.** Expect that from the next one too. A critical review ([REVIEW.md](../review/peer_review/REVIEW.md), points 16 to 18) asked for this version. What it cannot mend by writing: the wheel share, the hold of the scoop and of the screw are still not measured.
 
-**Files** in `system_sum/`: `limits.py` (the tables of this version), `dig.py` (hold after so many cm), `picture.py`, `reached.py` and `reached_harsh.py` (depth of the screw), `one_motor.py` (one spare motor). Kept from earlier versions, with their old numbers: `system.py`, `compare.py`, `set_before.py`, `set_before_first_guess.txt` and their `.txt` files.
+**Files** in `system_sum/`: `limits.py` (the tables of this version), `compare.py` (the older yes / open / no way of counting, now with the right scoop: "yes" only for 2 and 3 kg, level, light launcher), `dig.py` (hold after so many cm), `picture.py`, `reached.py` and `reached_harsh.py` (depth of the screw), `one_motor.py` (one spare motor). Kept from earlier versions, with their old numbers: `system.py`, `set_before.py`, `set_before_first_guess.txt` and their `.txt` files.

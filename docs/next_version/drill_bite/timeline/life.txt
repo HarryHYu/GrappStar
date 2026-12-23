@@ -1,0 +1,34 @@
+push now 0.22 N, rope 1 N 0.62, 2 N 1.34; tilt 0 / 10 / 20 / 35 / 50 mm in: 26, 23, 20, 15, 7; pull that tips it back: 2.0, 2.1, 2.2, 2.5, 3.1 N
+
+== dug bed: hold middle at 20/30/40/50/60 mm: 2 5 10 16 20; depth for 10 / 20 / 38 N: {10: 40, 20: 60, 38: None}
+  careful 4.8 today      end depth    3 (3 to 4) mm, past 20 mm   1 %, in   1 %, stopped by turning force   0 %, slides   0 %; motors on 29 s, middle current 64 mA, 4 mWh (most 4); hold 10/20/38 N after never / never / never
+  careful 90 s           end depth    3 (3 to 4) mm, past 20 mm   2 %, in   1 %, stopped by turning force   1 %, slides   0 %; motors on 94 s, middle current 64 mA, 12 mWh (most 19); hold 10/20/38 N after never / never / never
+  careful 90 s and rope  end depth    7 (3 to 55) mm, past 20 mm  14 %, in  11 %, stopped by turning force   4 %, slides   1 %; motors on 94 s, middle current 68 mA, 13 mWh (most 19); hold 10/20/38 N after never / never / never
+  kind    4.8 today      end depth   55 (40 to 57) mm, past 20 mm 100 %, in  51 %, stopped by turning force  11 %, slides   0 %; motors on 17 s, middle current 110 mA, 4 mWh (most 10); hold 10/20/38 N after 14 s / never / never
+  kind    90 s           end depth   55 (54 to 57) mm, past 20 mm 100 %, in  52 %, stopped by turning force  11 %, slides   0 %; motors on 17 s, middle current 115 mA, 4 mWh (most 13); hold 10/20/38 N after 14 s / never / never
+  kind    90 s and rope  end depth   55 (54 to 58) mm, past 20 mm 100 %, in  61 %, stopped by turning force  11 %, slides   5 %; motors on 14 s, middle current 120 mA, 3 mWh (most 9); hold 10/20/38 N after 11 s / never / never
+  second  4.8 today      end depth   51 (14 to 61) mm, past 20 mm  89 %, in  41 %, stopped by turning force  37 %, slides   0 %; motors on 8 s, middle current 122 mA, 3 mWh (most 12); hold 10/20/38 N after 10 s / never / never
+  second  90 s           end depth   54 (14 to 61) mm, past 20 mm  89 %, in  41 %, stopped by turning force  38 %, slides   0 %; motors on 8 s, middle current 125 mA, 3 mWh (most 24); hold 10/20/38 N after 10 s / never / never
+  second  90 s and rope  end depth   55 (34 to 61) mm, past 20 mm  99 %, in  48 %, stopped by turning force  42 %, slides   1 %; motors on 8 s, middle current 147 mA, 2 mWh (most 31); hold 10/20/38 N after 7 s / never / never
+
+== settled loam: hold middle at 20/30/40/50/60 mm: 4 13 25 38 45; depth for 10 / 20 / 38 N: {10: 27, 20: 36, 38: 51}
+  careful 4.8 today      end depth    3 (3 to 3) mm, past 20 mm   0 %, in   0 %, stopped by turning force   0 %, slides   0 %; motors on 29 s, middle current 68 mA, 4 mWh (most 4); hold 10/20/38 N after never / never / never
+  careful 90 s           end depth    3 (3 to 3) mm, past 20 mm   0 %, in   0 %, stopped by turning force   0 %, slides   0 %; motors on 94 s, middle current 69 mA, 13 mWh (most 14); hold 10/20/38 N after never / never / never
+  careful 90 s and rope  end depth    3 (3 to 4) mm, past 20 mm   0 %, in   0 %, stopped by turning force   0 %, slides   0 %; motors on 94 s, middle current 69 mA, 13 mWh (most 19); hold 10/20/38 N after never / never / never
+  kind    4.8 today      end depth   42 (24 to 55) mm, past 20 mm 100 %, in  14 %, stopped by turning force  42 %, slides   0 %; motors on 23 s, middle current 173 mA, 6 mWh (most 13); hold 10/20/38 N after 17 s / 24 s / never
+  kind    90 s           end depth   54 (26 to 55) mm, past 20 mm 100 %, in  16 %, stopped by turning force  51 %, slides   0 %; motors on 23 s, middle current 179 mA, 7 mWh (most 27); hold 10/20/38 N after 17 s / 24 s / 50 s
+  kind    90 s and rope  end depth   53 (25 to 56) mm, past 20 mm  99 %, in  17 %, stopped by turning force  51 %, slides   0 %; motors on 18 s, middle current 183 mA, 6 mWh (most 23); hold 10/20/38 N after 14 s / 20 s / 43 s
+  second  4.8 today      end depth   21 (7 to 56) mm, past 20 mm  56 %, in  19 %, stopped by turning force  44 %, slides   0 %; motors on 10 s, middle current 182 mA, 4 mWh (most 12); hold 10/20/38 N after never / never / never
+  second  90 s           end depth   22 (7 to 56) mm, past 20 mm  58 %, in  19 %, stopped by turning force  44 %, slides   0 %; motors on 10 s, middle current 186 mA, 4 mWh (most 24); hold 10/20/38 N after never / never / never
+  second  90 s and rope  end depth   24 (12 to 59) mm, past 20 mm  66 %, in  26 %, stopped by turning force  49 %, slides   0 %; motors on 9 s, middle current 195 mA, 3 mWh (most 42); hold 10/20/38 N after never / never / never
+
+== damp sand: hold middle at 20/30/40/50/60 mm: 2 5 8 13 17; depth for 10 / 20 / 38 N: {10: 43, 20: None, 38: None}
+  careful 4.8 today      end depth   61 (41 to 61) mm, past 20 mm 100 %, in  71 %, stopped by turning force  10 %, slides   0 %; motors on 7 s, middle current 112 mA, 2 mWh (most 8); hold 10/20/38 N after 5 s / never / never
+  careful 90 s           end depth   61 (41 to 61) mm, past 20 mm 100 %, in  71 %, stopped by turning force  10 %, slides   0 %; motors on 7 s, middle current 113 mA, 2 mWh (most 30); hold 10/20/38 N after 5 s / never / never
+  careful 90 s and rope  end depth   61 (46 to 61) mm, past 20 mm 100 %, in  77 %, stopped by turning force  10 %, slides   0 %; motors on 7 s, middle current 115 mA, 2 mWh (most 32); hold 10/20/38 N after 5 s / never / never
+  kind    4.8 today      end depth   61 (54 to 61) mm, past 20 mm 100 %, in  82 %, stopped by turning force  10 %, slides   0 %; motors on 7 s, middle current 111 mA, 2 mWh (most 4); hold 10/20/38 N after 5 s / never / never
+  kind    90 s           end depth   61 (54 to 61) mm, past 20 mm 100 %, in  82 %, stopped by turning force  10 %, slides   0 %; motors on 7 s, middle current 111 mA, 2 mWh (most 4); hold 10/20/38 N after 5 s / never / never
+  kind    90 s and rope  end depth   61 (55 to 61) mm, past 20 mm 100 %, in  86 %, stopped by turning force  10 %, slides   0 %; motors on 7 s, middle current 112 mA, 1 mWh (most 4); hold 10/20/38 N after 5 s / never / never
+  second  4.8 today      end depth   61 (48 to 61) mm, past 20 mm  97 %, in  78 %, stopped by turning force   6 %, slides   0 %; motors on 7 s, middle current 100 mA, 2 mWh (most 5); hold 10/20/38 N after 6 s / never / never
+  second  90 s           end depth   61 (54 to 61) mm, past 20 mm  98 %, in  78 %, stopped by turning force   6 %, slides   0 %; motors on 7 s, middle current 102 mA, 2 mWh (most 19); hold 10/20/38 N after 6 s / never / never
+  second  90 s and rope  end depth   61 (55 to 61) mm, past 20 mm 100 %, in  91 %, stopped by turning force   6 %, slides   2 %; motors on 7 s, middle current 102 mA, 1 mWh (most 17); hold 10/20/38 N after 6 s / never / never

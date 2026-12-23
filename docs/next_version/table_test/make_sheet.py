@@ -8,12 +8,12 @@ table{{border-collapse:collapse;width:99.7%;margin:3pt 0}}td,th{{border:.6pt sol
 <img src="file://{H}/img/pieces.png" style="width:100%"><img src="file://{H}/img/setup.png" style="width:58%;float:right;margin-left:6pt">
 <p><b>Print</b> table_test_plate_PLA.3mf, about 1.4 hours, 28 g. Cut the brims off.</p>
 <p><b>You need:</b> a tin or box, inside at least <b>30 cm long, 14 cm wide, 5 cm deep</b>. About 2.5 kg of dry table salt for that size. Dry sand or sugar also works. Rice only if you have nothing else, its grains are too big. Smooth thread, a paper cup, a kitchen scale, coins, tape, a fork, a ruler, a stool with a towel.</p>
-<p><b>Safety:</b> no salt in the eyes. The small edges are sharp. Do not eat the salt afterwards.</p>
+<p><b>Safety:</b> no salt in the eyes. The small edges are sharp. Do not eat the salt afterwards.</p><p><b>On the phone:</b> testkit/enter.html takes these numbers and judges them at once.</p>
 <h2 style="clear:both">Do this</h2><ol>
 <li>Put the tin at the edge of the table. Guide on its rim, tape it. Fill in the salt up to 5 mm under the rim. Tape marks for the start and for <b>20 cm</b> of way. The start is 3 cm from the back wall.</li>
 <li><b>Before every pull:</b> stir with the fork down to the bottom, smooth it with the ruler, do not press or shake.</li>
 <li><b>Scoops and plough:</b> nose 5 mm in the salt, line end on the salt. <b>Plate:</b> upright, its top edge 1 cm under the salt, flat side to the cup. <b>Block:</b> on top, 50 g of coins in it.</li>
-<li>Thread from the piece over the guide to the cup. Pour salt <b>slowly</b> into the cup, a teaspoon each second. Stop when the piece has moved 20 cm, or when it runs away.</li>
+<li>Thread from the piece over the guide to the cup. Pour salt <b>slowly</b> into the cup, a teaspoon each second. Stop when the piece has moved 20 cm, when it runs away, or at <b>1 kg</b> in the cup.</li>
 <li>Weigh the cup with the salt. Write the grams. If it slides on top and never digs in, write <b>S</b> beside the number.</li></ol>
 <p><b>Order:</b> write the names on slips. In every round draw all of them from a bowl. First hour: scoop, plough, plate, block, 5 rounds. If you have a second hour: the last two columns as well.</p>
 <p>Date ____________ Material: salt / dry sand / sugar / rice &nbsp;&nbsp; Inside of the tin: ____ x ____ x ____ cm</p>

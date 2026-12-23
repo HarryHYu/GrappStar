@@ -138,6 +138,9 @@ AT_FRONT_Q = ("Say it a second time. You saw with your own eyes, from 2 m away: 
 EMERGENCY = ("The spring is drawn, and the sled may hang on the line: it can shoot at any moment. Press no button, also when the screen says "
              "READY. Everybody back, nobody in front, yellow plug out. Take the EMERGENCY CARD, box 4: the adult, one finger on the line. "
              "Red safety bar in only if the line gives way. This page does not shoot again")
+# before every pull of the winch after a shot: somebody who looked at the drills may still stand at the rope
+ROPE_Q = "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?"
+DRILLS_PULL = "The drills go in, and the winch winds the rope in at the same time, up to 4 minutes. It can jerk. Nobody goes to the dart meanwhile."
 SHORT_LINE_M = 0.6          # about 0.3 m of the line lies inside the launcher: the dart is right in front of the rail then
 SEATED_Q = ("The launcher does not know whether the dart is still in it (it restarted while drawn, or a shot was stopped in the last moment). "
             "Is the dart in the carriage and tied on? Look from 2 m away, or with the red safety bar in.")
@@ -254,7 +257,8 @@ class MissionConfig:
     tow_limit_n: float = 40.0       # tension at the dart, at most 50 N (the firmware caps it too)
     tip_pull_n: float = 0.0         # tipping test by hand: the pull that just lifts the rover's rear wheels; 0 = not tested
     untested_tow_n: float = 15.0    # the most any pull may be while tip_pull_n is unknown (tip_cap_n)
-    check_n: float = 15.0           # anchored check pull
+    check_n: float = 15.0           # anchored check pull. Not 8: with the friction of the winch 0.3 A (about 5 N) above free_a the real
+    # base program ends an 8 N pull at once and says "holds" on a dart that lies loose (basesim); at 15 N not even with 0.4 A
     check_hold_s: float = 2.0       # hold at the check tension this long
     check_keep_frac: float = 0.7    # tension must stay above this fraction of the limit (load cell only)
     retrieve_limit_n: float = 20.0  # retrieve: DART_STUCK over this
@@ -775,6 +779,12 @@ class Mission:
             return self.wait_tel(lambda t: self.base.tel_t > t0, timeout, "fresh telemetry", fail_on_fault=False)
         except BaseTimeout:
             return self.tel()
+
+    def rope_clear(self, what: str) -> None:
+        """Ask ROPE_Q until somebody presses Pull. Wait keeps everything still and asks again, no answer is no yes, STOP ends it."""
+        waited = ""
+        while self.ask(f"{waited}{ROPE_Q}\n{what}", ["Pull", "Wait"], danger=True) != "Pull":
+            waited = "Waiting, nothing moves. "
 
     def bring_home(self) -> None:
         """Reel the dart home and into the carriage (retrieve)."""
@@ -1320,6 +1330,11 @@ class Mission:
             self.log.warn(f"could not set line_m on the base: {e}")
 
     def anchor(self) -> Optional[str]:
+        # the winch winds the line in while the drills go in (_DragIn). It is set to a few N, but a line that comes tight gives peaks of
+        # 5 to 14 N, so the question comes before the drills. Switched on later, without the question: it does not run in this try
+        self.shot["rope_asked"] = bool(self.cfg.drag_in)
+        if self.cfg.drag_in:
+            self.rope_clear(DRILLS_PULL)
         rebooted = self.shot.pop("dart_rebooted", False)
         if rebooted:
             self.dart.safe_stop()              # clears a reboot FAULT before /auto
@@ -1375,6 +1390,8 @@ class Mission:
                              ["Release and reshoot", "Force anchor", "Abort"], danger=True)
                 if c == "Release and reshoot":
                     return c
+                if self.shot["rope_asked"]:
+                    self.rope_clear(DRILLS_PULL)        # somebody may have gone there to look
                 self.dart.auto(force=True)
                 try:
                     s = self._wait_anchored()
@@ -1426,7 +1443,9 @@ class Mission:
             why = "its arms may have stopped half way" + (f" ({', '.join(half)})" if half else "")
         else:
             why = "it cannot say whether its arms are all the way down"
-        c = self.ask(f"The dart holds, but {why}.{more} Then only the small motor that folds the arms holds them. A strong pull could "
+        # tail_up: the drills are probably not in the ground, so do not tell the student that the dart holds
+        start = "The dart says ANCHORED, but it may not hold, and" if "tail_up" in warn else "The dart holds, but"
+        c = self.ask(f"{start} {why}.{more} Then only the small motor that folds the arms holds them. A strong pull could "
                      "break its gear: then the dart can neither fold its arms nor let go.\n"
                      f"{best}\nOr pull gently: {n:g} N at most until the next shot.",
                      ["Release and reshoot", gently, "Abort"], danger=True)
@@ -1457,6 +1476,7 @@ class Mission:
                              choices=["Release and reshoot"])
         self.wait_launcher_rest()
         self.base_idle()
+        self.rope_clear(f"It tests the anchor with {self.tow_max_n(self.cfg.check_n):g} N at most. The rope gets tight.")
         line0 = self.tel().get("line_m") or 0.0
         m = self.base.event_mark()
         self.go.tow(max_n=self.tow_max_n(self.cfg.check_n), duty=self.cfg.reel_duty * 0.6)
@@ -1672,6 +1692,7 @@ class Mission:
                      "The launcher is empty now: walk to the dart and look. Lift it out of the ground and lay it down on its belly. "
                      f"Then the line pulls it home with {max_n:g} N at most.", ["Dart lies free", "Abort"], danger=True)
         self.base_idle()
+        self.rope_clear(f"It pulls the dart home with {max_n:g} N at most, several metres.")
         line = self.tel().get("line_m")
         if line is None and not self.shot.get("towed"):
             line = self.shot.get("line_est_m")
@@ -1732,7 +1753,7 @@ class _DragIn:
         if self.state == "done":
             return
         drilling = bool(s) and s.get("phase") == "ANCHORING" and s.get("seq") in DRILL_SEQS
-        if not (drilling and m.cfg.drag_in):
+        if not (drilling and m.cfg.drag_in and m.shot.get("rope_asked")):
             if self.state == "running":
                 self.end("no answer from the dart" if s is None else "switched off" if drilling else
                          f"dart {s.get('phase')}: {s.get('seq')}")

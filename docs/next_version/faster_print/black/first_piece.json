@@ -1,12 +1,12 @@
 {
- "minutes": 44,
- "grams": 10.15,
+ "minutes": 43,
+ "grams": 10.04,
  "warnings": [],
- "moved_mm": 2.8881835589800176e-08,
- "volume_off": 1.1105525388188653e-09,
+ "moved_mm": 3.867188524964149e-08,
+ "volume_off": 1.4423600092072775e-09,
  "stands_on_mm2": 518,
  "brim": {
-  "wide": 7.605918747922567,
+  "wide": 7.602631123499284,
   "to_other_part": 99.0,
   "two_brims_on_top_of_each_other_mm2": 0.0,
   "ring_there": 1.0

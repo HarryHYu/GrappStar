@@ -5,7 +5,7 @@
 #   farm.sh join NAME           the parts of all machines     -> docs/media/film/NAME.mp4 and NAME.jpg
 #   farm.sh line NAME           f_pull and b_shot: the thin line a little darker where it stands against the bright sky (join does it by itself)
 #   farm.sh still NAME [W H SAMPLES]                          -> docs/media/NAME.jpg (the two cut-outs: NAME.png)
-#   farm.sh cut15               15 seconds out of the six finished films a to f and hero.jpg -> docs/media/film/cut15.mp4
+#   farm.sh cut15               15 seconds out of the finished films a to g (the ones named in cut15.py) and hero.jpg -> docs/media/film/cut15.mp4
 #   farm.sh cut60               66 seconds with short lines of text, out of all finished films, launcher.jpg and hero.jpg -> docs/media/film/cut60.mp4
 #   farm.sh loop [dart|shot]    a film that runs in a circle for the top of a page, out of the finished films -> docs/media/film/loop_*.mp4 and jpg
 #   farm.sh list                names, number of frames

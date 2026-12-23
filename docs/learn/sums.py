@@ -192,7 +192,7 @@ def work():
     say("launcher printed", 3.0 + .86 + .05, "3.9 kg")
     say("launcher all", 3.0 + .86 + .05 + 1.28 + .24 + .6, "**about 6 kg**")
     say("with battery and dart", 3.0 + .86 + .05 + 1.28 + .24 + .6 + .34 + .255, "**about 6.6 kg**")
-    say("rover: hours on average", 46 / 19, "46 / 19 = 2.4 hours")
+    say("rover: hours on average", 46 / 19, "2.4 hours")
     say("times heavier than the 2025 launcher", 6.0 / .543, "11 times")
 
     # in the parts about the machine --------------------------------------------------------------------------

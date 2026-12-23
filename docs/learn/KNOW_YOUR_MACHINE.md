@@ -345,7 +345,7 @@ The most important number, and the least certain. The simple school picture: a d
 | freshly dug garden bed | 2 kPa, 12.5 kN/m³, 28° | 19 N | **17 N** | 10 to 28 N |
 | dry sand | 0 kPa, 16 kN/m³, 32° | 8 N | **6 N** | 3 to 14 N |
 
-**The better sum** does two things more. It looks at the whole wedge of soil that the leaning drill has to push up and out. And it balances the whole dart. The line pulls 18 mm above the ground, the drills hold about 25 mm below it: 38 N x 0.043 m = 1.6 N m tip the **nose up**. When the nose rises, the drills come out a little and hold less. In this sum that ends the hold in every soil, not a broken part. A second, separate sum says that the soil itself gives way first. The holding force is about the same, the picture is not. The last column comes from 200 made up soils of each kind, and is a little wider still, because the formulas are not exact.
+**The better sum** does two things more. It looks at the whole wedge of soil that the leaning drill has to push up and out. And it balances the whole dart. The line pulls 18 mm above the ground, the drills hold about 25 mm below it: 38 N x 0.043 m = 1.6 N m tip the **nose up**. When the nose rises, the drills come out a little and hold less. In this sum that ends the hold in every soil, not a broken part. A second sum says that the soil gives way first. The last column comes from 200 made up soils of each kind, and is a little wider still, because the formulas are not exact.
 
 **The simulation is no help here, and this is the best lesson of the project.** Older papers say 49 N in loam and 17 N in dry sand "from the simulation". But the simulation had been **told** that one drill holds 25 N in loam and 7 N in sand. Two drills and a rubbing belly, and out come 49 and 17. Nobody found a source for the 25 and the 7. A simulation gives back what you put in. Only a pull test with a luggage scale can settle this number.
 
@@ -357,7 +357,7 @@ The most important number, and the least certain. The simple school picture: a d
 2. The cells give about 7.4 V: 2.5 / 7.4 = 0.34 A.
 3. Use 90 % of 0.7 Ah: 0.63 Ah. Time: 0.63 / 0.34 = 1.85, **a bit under 2 hours**.
 
-**Rover.** 11.1 V x 5.2 Ah = 58 Wh, of which you should use 80 %: 46 Wh. The rover computer may take up to about 25 W: 46 / 25 = 1.84, also a bit under 2 hours. That is the worst case. On average it takes about 19 W: 46 / 19 = 2.4 hours. One draw takes 0.9 Wh at the very most. So the computer empties the battery, not the shots. Nothing of this is measured.
+**Rover.** 11.1 V x 5.2 Ah = 58 Wh, of which you should use 80 %: 46 Wh. The rover computer may take up to about 25 W: 46 / 25 = 1.84, also a bit under 2 hours. On average it takes about 19 W: 2.4 hours. One draw takes 0.9 Wh at the very most. So the computer empties the battery, not the shots. Nothing of this is measured.
 
 ### 9. Current of the motor
 
@@ -372,7 +372,7 @@ The current of such a motor grows evenly with the torque. We guess 1.5 A when it
 ### 10. Mass
 
 1. Dart: printed 81.7 + 15.5 + 6.9 + 17.0 = 121 g. Motors, boards, cells, screws, wires 134 g. Together **255 g**.
-2. Launcher: printed 3.0 + 0.86 + 0.05 = 3.9 kg. Motor 1.28 kg (shop pages, not weighed), bearings 0.24 kg, springs, boards, wires and screws about 0.6 kg. Together **about 6 kg**. With battery (0.34 kg) and dart (0.255 kg) **about 6.6 kg**.
+2. Launcher: printed 3.0 + 0.86 + 0.05 = 3.9 kg. Motor 1.28 kg (not weighed), bearings 0.24 kg, small parts 0.6 kg: **about 6 kg**. With battery (0.34 kg) and dart **about 6.6 kg**.
 
 This comes from the drawing (volume x density), not from a scale. A university launcher of 2025 weighs 0.543 kg; ours is about 11 times heavier. And look at sum 4: on 30 degrees it needs 40 N for itself, more than the 38 N we expect in good garden soil. So the next version must get lighter (goal 2 kg) and hold better.
 
@@ -416,7 +416,7 @@ In 2025 a university team working with NASA showed a small rover with a spring l
 
 What a web search did not show in one machine: an anchor that screws itself in, is checked with a test pull, screws itself out and is wound home, with one motor for drawing, shooting and winding. A search is not a proof.
 
-**Read before a judge asks:** [AGAINST.md](AGAINST.md), the strongest honest argument against this machine, and what is left of it.
+**Read before a judge asks:** [AGAINST.md](AGAINST.md), the strongest argument against this machine.
 
 ### How to talk about it
 

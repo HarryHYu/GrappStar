@@ -5,7 +5,8 @@ set -e; cd "$(dirname "$0")"; D="${1:-none}"; N=paper; [ "$D" = none ] || N=pape
 python3 - <<'P'
 import csv
 g=r"\gapx"
-open("table_pulls_empty.tex","w").write("".join(f"{'dug over' if r['state']=='dug' else 'left alone'} & {r['width']} & {r['depth']} & {float(r['best']):.0f} ({float(r['low']):.0f}--{float(r['high']):.0f}) & {g} & {g} \\\\\n" for r in csv.DictReader(open("../experiment/predictions.csv"))))
+R={(r["state"],int(r["width"])):f"{float(r['best']):.0f} ({float(r['low']):.0f}--{float(r['high']):.0f})" for r in csv.DictReader(open("../experiment/predictions.csv"))}
+open("table_pulls_empty.tex","w").write("".join(f"{n} & {w} & {c} & {R[k,c]} & {R[k,w]} & {g} & {g} & {g} \\\\\n" for k,n in (("dug","dug over"),("left","left alone")) for w,c in ((16,12),(24,16))))
 P
 latexmk -pdf -interaction=nonstopmode -halt-on-error -jobname=$N -usepretex="\\def\\resultsdir{$D}" paper.tex > build.log 2>&1 || { tail -40 build.log; exit 1; }
 grep -E "Warning.*(undefined|multiply)|Overfull .*[0-9]{2,}\." $N.log || true

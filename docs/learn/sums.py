@@ -156,8 +156,9 @@ def work():
     say("dug bed: together", bed["all"], "19 N")
     say("dry sand: together", sand["all"], "8 N")
     say("turning moment on the nose", 38 * .043, "1.6 N m")
-    rt = load("kedge/sim_righting/v37_check/v37_righting_tow.json")["configs"]["F37_rigid_tie"]["soils"]
-    say("landings turned upright", sum(v_["runs"] for v_ in rt.values()), "170 of 170")
+    rt = [v_ for k_, v_ in load("kedge/sim_righting/ground_check/ground_check.json")["cases"].items() if (m_ := re.match(r"v48_(slope|thrown)_(loam|drysand)_(\d+)_", k_)) and int(m_[3]) <= 15]
+    say("landings up to 15 degrees, got up", sum(v_["ok"] for v_ in rt), "1409 of 1410")
+    say("landings up to 15 degrees, all", sum(v_["n"] for v_ in rt), "1410 landings on smooth ground")
     src = open(os.path.join(ROOT, "kedge/sim_righting/index.html"), encoding="utf-8").read()
     cap = {k_: float(v_) for k_, v_ in re.findall(r"(sand|loam): \{ cap: (\d+)", src)}
     if cap:

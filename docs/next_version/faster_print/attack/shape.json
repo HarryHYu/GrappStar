@@ -1,0 +1,4759 @@
+{
+ "GARDEN_PULL_TEST_plate_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.28",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "thick_stick": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     25.0,
+     25.0,
+     103.0
+    ],
+    "z": 0.0,
+    "cm3": 41.92,
+    "contact_mm2": 401.0,
+    "foot": [
+     23.2,
+     23.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 401.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.2,
+     0.7
+    ],
+    "thin": null,
+    "tall": 4.4
+   },
+   "long_screw": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     25.0,
+     25.0,
+     103.0
+    ],
+    "z": 0.0,
+    "cm3": 29.42,
+    "contact_mm2": 401.0,
+    "foot": [
+     23.2,
+     23.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 401.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.2,
+     0.7
+    ],
+    "thin": null,
+    "tall": 4.4
+   },
+   "wide_screw": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     36.4,
+     36.4,
+     78.0
+    ],
+    "z": 0.0,
+    "cm3": 26.72,
+    "contact_mm2": 401.0,
+    "foot": [
+     23.2,
+     23.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 401.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.2,
+     0.7
+    ],
+    "thin": null,
+    "tall": 3.4
+   },
+   "thin_stick": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     20.0,
+     87.7
+    ],
+    "z": 0.0,
+    "cm3": 11.91,
+    "contact_mm2": 272.6,
+    "foot": [
+     19.2,
+     19.2
+    ],
+    "feet": 3,
+    "smallest_foot_mm2": 0.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     5.2,
+     0.7
+    ],
+    "thin": null,
+    "tall": 4.6
+   },
+   "dart_drill": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     20.0,
+     87.7
+    ],
+    "z": 0.0,
+    "cm3": 7.2,
+    "contact_mm2": 256.6,
+    "foot": [
+     19.2,
+     19.2
+    ],
+    "feet": 2,
+    "smallest_foot_mm2": 0.5,
+    "starts_in_air": [],
+    "steepest_layer": [
+     4.9,
+     0.7
+    ],
+    "thin": null,
+    "tall": 4.6
+   },
+   "plate": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     44.7,
+     44.7,
+     4.0
+    ],
+    "z": 0.0,
+    "cm3": 7.84,
+    "contact_mm2": 1929.9,
+    "foot": [
+     44.7,
+     44.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1929.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     19.4,
+     0.7
+    ],
+    "thin": null,
+    "tall": 0.1
+   },
+   "flat_plough": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.0,
+     70.0,
+     43.0
+    ],
+    "z": 0.0,
+    "cm3": 14.03,
+    "contact_mm2": 1961.1,
+    "foot": [
+     40.0,
+     60.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1961.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     19.4,
+     0.7
+    ],
+    "thin": null,
+    "tall": 1.1
+   },
+   "folded_plough": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     58.0,
+     48.0,
+     70.0
+    ],
+    "z": 0.0,
+    "cm3": 12.84,
+    "contact_mm2": 1460.0,
+    "foot": [
+     58.0,
+     33.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1460.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 2.1
+   }
+  },
+  "box": [
+   [
+    57.5,
+    16.0,
+    0.0
+   ],
+   [
+    184.0,
+    188.2,
+    103.0
+   ]
+  ],
+  "nearest": [
+   14.4,
+   "wide_screw",
+   "long_screw"
+  ]
+ },
+ "LONG_SCREW_TEST_plate_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.28",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "long_screw_right": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     24.0,
+     24.0,
+     193.0
+    ],
+    "z": 0.0,
+    "cm3": 15.15,
+    "contact_mm2": 379.4,
+    "foot": [
+     23.2,
+     23.2
+    ],
+    "feet": 2,
+    "smallest_foot_mm2": 0.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     5.2,
+     0.7
+    ],
+    "thin": null,
+    "tall": 8.3
+   },
+   "long_screw_left": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     24.0,
+     24.0,
+     193.0
+    ],
+    "z": 0.0,
+    "cm3": 15.15,
+    "contact_mm2": 383.8,
+    "foot": [
+     23.2,
+     23.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 383.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     4.0,
+     0.7
+    ],
+    "thin": null,
+    "tall": 8.3
+   }
+  },
+  "box": [
+   [
+    93.0,
+    116.0,
+    0.0
+   ],
+   [
+    163.0,
+    140.0,
+    193.0
+   ]
+  ],
+  "nearest": [
+   22.0,
+   "long_screw_left",
+   "long_screw_right"
+  ]
+ },
+ "set_before_1_by_hand_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.28",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "handle": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     18.0,
+     112.8,
+     14.7
+    ],
+    "z": 0.0,
+    "cm3": 8.73,
+    "contact_mm2": 1176.3,
+    "foot": [
+     18.0,
+     112.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1176.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.2,
+     11.3
+    ],
+    "thin": null,
+    "tall": 0.8
+   },
+   "screw": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     14.0,
+     126.5,
+     10.7
+    ],
+    "z": 0.0,
+    "cm3": 6.66,
+    "contact_mm2": 703.5,
+    "foot": [
+     12.0,
+     125.3
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 703.5,
+    "starts_in_air": [],
+    "steepest_layer": [
+     9.5,
+     0.3
+    ],
+    "thin": {
+     "layers": 14,
+     "first": [
+      [
+       0.7,
+       2.2,
+       4.4
+      ],
+      [
+       0.7,
+       2.2,
+       4.4
+      ]
+     ],
+     "biggest": [
+      0.7,
+      2.2,
+      4.4
+     ]
+    },
+    "tall": 0.9
+   },
+   "screw_spare": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     14.0,
+     126.5,
+     10.7
+    ],
+    "z": 0.0,
+    "cm3": 6.66,
+    "contact_mm2": 703.5,
+    "foot": [
+     12.0,
+     125.3
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 703.5,
+    "starts_in_air": [],
+    "steepest_layer": [
+     9.5,
+     0.3
+    ],
+    "thin": {
+     "layers": 14,
+     "first": [
+      [
+       0.7,
+       2.2,
+       4.4
+      ],
+      [
+       0.7,
+       2.2,
+       4.4
+      ]
+     ],
+     "biggest": [
+      0.7,
+      2.2,
+      4.4
+     ]
+    },
+    "tall": 0.9
+   },
+   "eye": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     44.9,
+     22.0,
+     8.0
+    ],
+    "z": 0.0,
+    "cm3": 4.79,
+    "contact_mm2": 599.3,
+    "foot": [
+     44.9,
+     22.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 599.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.4
+   }
+  },
+  "box": [
+   [
+    60.0,
+    65.0,
+    0.0
+   ],
+   [
+    190.9,
+    191.5,
+    14.7
+   ]
+  ],
+  "nearest": [
+   13.3,
+   "screw",
+   "handle"
+  ]
+ },
+ "set_before_1b_long_point_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.28",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "long_point": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     14.0,
+     126.5,
+     10.7
+    ],
+    "z": 0.0,
+    "cm3": 6.08,
+    "contact_mm2": 722.6,
+    "foot": [
+     12.0,
+     125.3
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 722.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.1,
+     1.1
+    ],
+    "thin": {
+     "layers": 21,
+     "first": [
+      [
+       0.7,
+       2.2,
+       4.4
+      ],
+      [
+       0.7,
+       2.2,
+       4.4
+      ]
+     ],
+     "biggest": [
+      0.7,
+      2.2,
+      4.4
+     ]
+    },
+    "tall": 0.9
+   },
+   "long_point_spare": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     14.0,
+     126.5,
+     10.7
+    ],
+    "z": 0.0,
+    "cm3": 6.08,
+    "contact_mm2": 722.6,
+    "foot": [
+     12.0,
+     125.3
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 722.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.1,
+     1.1
+    ],
+    "thin": {
+     "layers": 21,
+     "first": [
+      [
+       0.7,
+       2.2,
+       4.4
+      ],
+      [
+       0.7,
+       2.2,
+       4.4
+      ]
+     ],
+     "biggest": [
+      0.7,
+      2.2,
+      4.4
+     ]
+    },
+    "tall": 0.9
+   }
+  },
+  "box": [
+   [
+    100.0,
+    65.0,
+    0.0
+   ],
+   [
+    144.0,
+    191.5,
+    10.7
+   ]
+  ],
+  "nearest": [
+   16.0,
+   "long_point_spare",
+   "long_point"
+  ]
+ },
+ "set_before_2_slide_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.28",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "foot": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     116.0,
+     120.0,
+     22.5
+    ],
+    "z": 0.0,
+    "cm3": 18.9,
+    "contact_mm2": 4943.4,
+    "foot": [
+     116.0,
+     120.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 4943.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.5,
+     15.7
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "carriage": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     50.0,
+     114.3,
+     32.0
+    ],
+    "z": 0.0,
+    "cm3": 22.68,
+    "contact_mm2": 2924.4,
+    "foot": [
+     50.0,
+     114.3
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2924.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     15.2,
+     8.9
+    ],
+    "thin": null,
+    "tall": 0.6
+   },
+   "rail_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     226.0,
+     7.2,
+     9.0
+    ],
+    "z": 0.0,
+    "cm3": 14.61,
+    "contact_mm2": 1627.1,
+    "foot": [
+     226.0,
+     7.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1627.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     3.6,
+     5.9
+    ],
+    "thin": null,
+    "tall": 1.2
+   },
+   "rail_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     226.0,
+     7.2,
+     9.0
+    ],
+    "z": 0.0,
+    "cm3": 14.61,
+    "contact_mm2": 1627.1,
+    "foot": [
+     226.0,
+     7.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1627.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     3.6,
+     5.9
+    ],
+    "thin": null,
+    "tall": 1.2
+   },
+   "coupler": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     17.2,
+     17.2,
+     69.6
+    ],
+    "z": 0.0,
+    "cm3": 10.37,
+    "contact_mm2": 148.1,
+    "foot": [
+     16.0,
+     16.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 148.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     47.2,
+     14.7
+    ],
+    "thin": null,
+    "tall": 4.4
+   },
+   "motor_floor": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     31.6,
+     15.2,
+     4.0
+    ],
+    "z": 0.0,
+    "cm3": 1.8,
+    "contact_mm2": 450.7,
+    "foot": [
+     31.6,
+     15.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 450.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.3
+   }
+  },
+  "box": [
+   [
+    12.0,
+    12.0,
+    0.0
+   ],
+   [
+    240.0,
+    179.2,
+    69.6
+   ]
+  ],
+  "nearest": [
+   14.0,
+   "motor_floor",
+   "foot"
+  ]
+ },
+ "quick_scoop_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.28",
+   "wall_loops": "2",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "quick_scoop": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     72.1,
+     86.5,
+     133.3
+    ],
+    "z": 0.0,
+    "cm3": 22.22,
+    "contact_mm2": 405.4,
+    "foot": [
+     11.3,
+     86.5
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 405.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.0,
+     131.7
+    ],
+    "thin": {
+     "layers": 49,
+     "first": [
+      [
+       4.1,
+       3.1,
+       5.0
+      ],
+      [
+       4.1,
+       3.1,
+       5.0
+      ]
+     ],
+     "biggest": [
+      74.9,
+      3.9,
+      5.7
+     ]
+    },
+    "tall": 11.8
+   }
+  },
+  "box": [
+   [
+    92.0,
+    84.8,
+    0.0
+   ],
+   [
+    164.0,
+    171.2,
+    133.3
+   ]
+  ],
+  "nearest": null
+ },
+ "middle_scoop_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "middle_scoop": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     123.6,
+     149.5,
+     230.5
+    ],
+    "z": -0.0,
+    "cm3": 98.01,
+    "contact_mm2": 1028.0,
+    "foot": [
+     15.4,
+     149.5
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1028.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     10.0,
+     226.1
+    ],
+    "thin": {
+     "layers": 81,
+     "first": [
+      [
+       6.5,
+       2.4,
+       3.7
+      ],
+      [
+       6.5,
+       2.4,
+       3.7
+      ]
+     ],
+     "biggest": [
+      130.1,
+      4.3,
+      6.2
+     ]
+    },
+    "tall": 15.0
+   }
+  },
+  "box": [
+   [
+    66.2,
+    53.2,
+    -0.0
+   ],
+   [
+    189.8,
+    202.8,
+    230.5
+   ]
+  ],
+  "nearest": null
+ },
+ "DRILL_ENDS_1_with_knob_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.28",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "today_knob": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     25.4,
+     25.4,
+     85.6
+    ],
+    "z": -0.0,
+    "cm3": 11.35,
+    "contact_mm2": 409.7,
+    "foot": [
+     24.1,
+     24.1
+    ],
+    "feet": 4,
+    "smallest_foot_mm2": 0.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     41.0,
+     0.7
+    ],
+    "thin": null,
+    "tall": 3.6
+   },
+   "thin_knob": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     25.4,
+     25.4,
+     85.6
+    ],
+    "z": 0.0,
+    "cm3": 10.61,
+    "contact_mm2": 415.4,
+    "foot": [
+     24.1,
+     24.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 415.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     39.3,
+     0.7
+    ],
+    "thin": {
+     "layers": 2,
+     "first": [
+      [
+       0.1,
+       1.8,
+       2.8
+      ],
+      [
+       0.1,
+       1.8,
+       2.8
+      ]
+     ],
+     "biggest": [
+      0.1,
+      1.8,
+      2.8
+     ]
+    },
+    "tall": 3.6
+   },
+   "lips_knob": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     25.4,
+     25.4,
+     85.6
+    ],
+    "z": 0.0,
+    "cm3": 10.78,
+    "contact_mm2": 417.1,
+    "foot": [
+     24.1,
+     24.1
+    ],
+    "feet": 2,
+    "smallest_foot_mm2": 1.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     38.6,
+     0.7
+    ],
+    "thin": {
+     "layers": 1,
+     "first": [
+      [
+       0.1,
+       1.8,
+       2.8
+      ]
+     ],
+     "biggest": [
+      0.1,
+      1.8,
+      2.8
+     ]
+    },
+    "tall": 3.6
+   },
+   "wire_knob": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     25.4,
+     25.4,
+     75.4
+    ],
+    "z": -0.0,
+    "cm3": 10.52,
+    "contact_mm2": 411.3,
+    "foot": [
+     24.1,
+     24.1
+    ],
+    "feet": 2,
+    "smallest_foot_mm2": 1.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     40.3,
+     0.7
+    ],
+    "thin": {
+     "layers": 1,
+     "first": [
+      [
+       0.1,
+       1.8,
+       2.8
+      ]
+     ],
+     "biggest": [
+      0.1,
+      1.8,
+      2.8
+     ]
+    },
+    "tall": 3.1
+   },
+   "winding_tool": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     14.0,
+     12.1,
+     36.6
+    ],
+    "z": 0.0,
+    "cm3": 2.74,
+    "contact_mm2": 127.3,
+    "foot": [
+     14.0,
+     12.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 127.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 3.0
+   }
+  },
+  "box": [
+   [
+    77.3,
+    87.3,
+    -0.0
+   ],
+   [
+    152.7,
+    181.1,
+    85.6
+   ]
+  ],
+  "nearest": [
+   15.9,
+   "winding_tool",
+   "lips_knob"
+  ]
+ },
+ "DRILL_ENDS_2_real_hub_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.28",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "today_hub": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     18.7,
+     18.7,
+     97.9
+    ],
+    "z": -0.0,
+    "cm3": 5.78,
+    "contact_mm2": 48.8,
+    "foot": [
+     18.1,
+     18.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 48.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.5,
+     2.7
+    ],
+    "thin": {
+     "layers": 3,
+     "first": [
+      [
+       1.3,
+       34.3,
+       18.7
+      ],
+      [
+       1.9,
+       30.4,
+       18.7
+      ]
+     ],
+     "biggest": [
+      1.3,
+      34.3,
+      18.7
+     ]
+    },
+    "tall": 5.4
+   },
+   "thin_hub": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     18.7,
+     18.7,
+     97.9
+    ],
+    "z": -0.0,
+    "cm3": 5.02,
+    "contact_mm2": 48.8,
+    "foot": [
+     18.1,
+     18.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 48.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.5,
+     2.7
+    ],
+    "thin": {
+     "layers": 3,
+     "first": [
+      [
+       1.3,
+       31.6,
+       18.7
+      ],
+      [
+       1.9,
+       30.4,
+       18.7
+      ]
+     ],
+     "biggest": [
+      1.3,
+      31.6,
+      18.7
+     ]
+    },
+    "tall": 5.4
+   },
+   "lips_hub": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     18.7,
+     18.7,
+     97.9
+    ],
+    "z": -0.0,
+    "cm3": 5.19,
+    "contact_mm2": 48.8,
+    "foot": [
+     18.1,
+     18.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 48.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.5,
+     2.7
+    ],
+    "thin": {
+     "layers": 3,
+     "first": [
+      [
+       1.3,
+       31.6,
+       18.7
+      ],
+      [
+       1.9,
+       30.4,
+       18.7
+      ]
+     ],
+     "biggest": [
+      1.3,
+      31.6,
+      18.7
+     ]
+    },
+    "tall": 5.4
+   },
+   "wire_hub": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     18.7,
+     18.7,
+     87.7
+    ],
+    "z": -0.0,
+    "cm3": 4.94,
+    "contact_mm2": 48.8,
+    "foot": [
+     18.1,
+     18.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 48.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.5,
+     2.7
+    ],
+    "thin": {
+     "layers": 3,
+     "first": [
+      [
+       1.3,
+       34.3,
+       18.7
+      ],
+      [
+       1.9,
+       30.4,
+       18.7
+      ]
+     ],
+     "biggest": [
+      1.3,
+      34.3,
+      18.7
+     ]
+    },
+    "tall": 4.8
+   },
+   "winding_tool": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     14.0,
+     12.1,
+     36.6
+    ],
+    "z": 0.0,
+    "cm3": 2.74,
+    "contact_mm2": 127.3,
+    "foot": [
+     14.0,
+     12.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 127.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 3.0
+   }
+  },
+  "box": [
+   [
+    80.6,
+    90.6,
+    -0.0
+   ],
+   [
+    149.4,
+    181.1,
+    97.9
+   ]
+  ],
+  "nearest": [
+   19.3,
+   "winding_tool",
+   "lips_hub"
+  ]
+ },
+ "FIRST_BLACK_PIECE_PPACF_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PPA-CF @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "short_plug": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     30.0,
+     30.0,
+     22.0
+    ],
+    "z": 0.0,
+    "cm3": 8.8,
+    "contact_mm2": 642.0,
+    "foot": [
+     28.6,
+     28.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 642.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.8
+   }
+  },
+  "box": [
+   [
+    113.0,
+    113.0,
+    0.0
+   ],
+   [
+    143.0,
+    143.0,
+    22.0
+   ]
+  ],
+  "nearest": null
+ },
+ "measuring_card.3mf": {
+  "settings": null,
+  "parts": {
+   "measuring_card": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     229.0,
+     199.0,
+     1.2
+    ],
+    "z": 0.0,
+    "cm3": 18.88,
+    "contact_mm2": 15731.7,
+    "foot": [
+     229.0,
+     199.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 15731.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.0
+   }
+  },
+  "box": [
+   [
+    13.5,
+    28.5,
+    0.0
+   ],
+   [
+    242.5,
+    227.5,
+    1.2
+   ]
+  ],
+  "nearest": null
+ },
+ "pack_v37 3_dart_soft_parts_TPU.3mf": {
+  "settings": null,
+  "parts": {
+   "nose": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     36.4,
+     41.4,
+     20.0
+    ],
+    "z": 0.0,
+    "cm3": 5.36,
+    "contact_mm2": 245.3,
+    "foot": [
+     19.5,
+     21.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 245.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     8.4,
+     0.3
+    ],
+    "thin": null,
+    "tall": 1.0
+   },
+   "cell_pad_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     5.3,
+     3.0
+    ],
+    "z": 0.0,
+    "cm3": 0.19,
+    "contact_mm2": 97.9,
+    "foot": [
+     20.0,
+     5.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 97.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.6
+   },
+   "cell_pad_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     5.3,
+     3.0
+    ],
+    "z": 0.0,
+    "cm3": 0.19,
+    "contact_mm2": 97.9,
+    "foot": [
+     20.0,
+     5.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 97.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.6
+   }
+  },
+  "box": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    94.4,
+    41.4,
+    20.0
+   ]
+  ],
+  "nearest": [
+   9.0,
+   "cell_pad_2",
+   "cell_pad_1"
+  ]
+ },
+ "3_dart_soft_parts_TPU.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic TPU @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "nose": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     36.4,
+     41.4,
+     20.0
+    ],
+    "z": 0.0,
+    "cm3": 5.36,
+    "contact_mm2": 245.3,
+    "foot": [
+     19.5,
+     21.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 245.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     8.4,
+     0.3
+    ],
+    "thin": null,
+    "tall": 1.0
+   },
+   "cell_pad_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     5.3,
+     3.0
+    ],
+    "z": 0.0,
+    "cm3": 0.19,
+    "contact_mm2": 97.9,
+    "foot": [
+     20.0,
+     5.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 97.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.6
+   },
+   "cell_pad_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     5.3,
+     3.0
+    ],
+    "z": 0.0,
+    "cm3": 0.19,
+    "contact_mm2": 97.9,
+    "foot": [
+     20.0,
+     5.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 97.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.6
+   }
+  },
+  "box": [
+   [
+    81.0,
+    107.0,
+    0.0
+   ],
+   [
+    175.4,
+    148.4,
+    20.0
+   ]
+  ],
+  "nearest": [
+   9.0,
+   "cell_pad_2",
+   "cell_pad_1"
+  ]
+ },
+ "round11_try_today_hard_pieces_PLA.3mf": {
+  "settings": null,
+  "parts": {
+   "battery_box_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     45.8,
+     21.8,
+     19.2
+    ],
+    "z": 0.0,
+    "cm3": 4.75,
+    "contact_mm2": 799.2,
+    "foot": [
+     45.8,
+     21.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 799.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.5,
+     17.7
+    ],
+    "thin": null,
+    "tall": 0.9
+   },
+   "on_key_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     14.5,
+     17.5,
+     7.5
+    ],
+    "z": 0.0,
+    "cm3": 0.33,
+    "contact_mm2": 96.2,
+    "foot": [
+     14.2,
+     16.2
+    ],
+    "feet": 2,
+    "smallest_foot_mm2": 28.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     5.1,
+     1.3
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "tail_cover_3": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     38.2,
+     42.0,
+     4.0
+    ],
+    "z": 0.0,
+    "cm3": 3.46,
+    "contact_mm2": 913.0,
+    "foot": [
+     37.3,
+     40.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 913.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     10.0,
+     2.1
+    ],
+    "thin": null,
+    "tall": 0.1
+   }
+  },
+  "box": [
+   [
+    90.0,
+    100.0,
+    0.0
+   ],
+   [
+    160.5,
+    172.0,
+    19.2
+   ]
+  ],
+  "nearest": [
+   8.2,
+   "tail_cover_3",
+   "battery_box_1"
+  ]
+ },
+ "round11_try_today_soft_pieces_TPU.3mf": {
+  "settings": null,
+  "parts": {
+   "soft_bridge_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     3.8,
+     12.6,
+     10.8
+    ],
+    "z": 0.0,
+    "cm3": 0.29,
+    "contact_mm2": 31.4,
+    "foot": [
+     3.8,
+     12.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 31.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 2.8
+   },
+   "soft_bridge_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     3.8,
+     12.6,
+     10.8
+    ],
+    "z": 0.0,
+    "cm3": 0.29,
+    "contact_mm2": 31.4,
+    "foot": [
+     3.8,
+     12.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 31.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 2.8
+   },
+   "soft_ring_3": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     18.2,
+     18.2,
+     0.4
+    ],
+    "z": 0.0,
+    "cm3": 0.09,
+    "contact_mm2": 223.5,
+    "foot": [
+     18.2,
+     18.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 223.5,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.0
+   },
+   "soft_ring_4": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     18.2,
+     18.2,
+     0.4
+    ],
+    "z": 0.0,
+    "cm3": 0.09,
+    "contact_mm2": 223.5,
+    "foot": [
+     18.2,
+     18.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 223.5,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.0
+   },
+   "soft_ring_5": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     18.2,
+     18.2,
+     0.4
+    ],
+    "z": 0.0,
+    "cm3": 0.09,
+    "contact_mm2": 223.5,
+    "foot": [
+     18.2,
+     18.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 223.5,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.0
+   },
+   "camera_dummy_6": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     14.2,
+     13.6,
+     19.0
+    ],
+    "z": 0.0,
+    "cm3": 2.06,
+    "contact_mm2": 86.2,
+    "foot": [
+     14.2,
+     13.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 86.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.0,
+     12.7
+    ],
+    "thin": null,
+    "tall": 1.4
+   }
+  },
+  "box": [
+   [
+    90.0,
+    100.0,
+    0.0
+   ],
+   [
+    156.2,
+    144.2,
+    19.0
+   ]
+  ],
+  "nearest": [
+   7.8,
+   "soft_ring_4",
+   "soft_ring_3"
+  ]
+ },
+ "0_try_the_keys_first_PLA_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "bearing_key_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     7.0,
+     9.8,
+     13.6
+    ],
+    "z": 0.0,
+    "cm3": 0.46,
+    "contact_mm2": 22.7,
+    "foot": [
+     5.9,
+     8.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 2.3
+   },
+   "bearing_key_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     10.2,
+     6.0,
+     13.6
+    ],
+    "z": 0.0,
+    "cm3": 0.46,
+    "contact_mm2": 22.7,
+    "foot": [
+     9.2,
+     5.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 2.7
+   },
+   "key_try_plug": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     30.0,
+     30.0,
+     22.0
+    ],
+    "z": 0.0,
+    "cm3": 6.18,
+    "contact_mm2": 593.8,
+    "foot": [
+     30.0,
+     30.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 593.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.7
+   },
+   "key_try_ring": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     53.0,
+     53.0,
+     17.5
+    ],
+    "z": 0.0,
+    "cm3": 8.71,
+    "contact_mm2": 1084.1,
+    "foot": [
+     53.0,
+     53.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1084.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     29.3,
+     16.3
+    ],
+    "thin": null,
+    "tall": 0.3
+   }
+  },
+  "box": [
+   [
+    85.0,
+    86.0,
+    0.0
+   ],
+   [
+    171.0,
+    170.0,
+    22.0
+   ]
+  ],
+  "nearest": [
+   14.8,
+   "key_try_ring",
+   "bearing_key_2"
+  ]
+ },
+ "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "bearing_key_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     10.2,
+     6.0,
+     13.6
+    ],
+    "z": 0.0,
+    "cm3": 0.46,
+    "contact_mm2": 22.7,
+    "foot": [
+     9.2,
+     5.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 2.7
+   },
+   "bearing_key_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     7.0,
+     9.8,
+     13.6
+    ],
+    "z": 0.0,
+    "cm3": 0.46,
+    "contact_mm2": 22.7,
+    "foot": [
+     5.9,
+     8.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 2.3
+   },
+   "hand_crank": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.0,
+     143.0,
+     75.0
+    ],
+    "z": 0.0,
+    "cm3": 55.04,
+    "contact_mm2": 2848.3,
+    "foot": [
+     40.0,
+     143.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2848.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     50.5,
+     0.9
+    ],
+    "thin": null,
+    "tall": 1.9
+   },
+   "launch_drive_gear": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     70.0,
+     69.7,
+     17.5
+    ],
+    "z": 0.0,
+    "cm3": 21.52,
+    "contact_mm2": 1891.2,
+    "foot": [
+     69.0,
+     68.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1891.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     29.3,
+     16.3
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "winch_bushing": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     48.0,
+     48.0,
+     9.0
+    ],
+    "z": 0.0,
+    "cm3": 6.11,
+    "contact_mm2": 1248.9,
+    "foot": [
+     48.0,
+     48.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1248.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "winch_collar": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     46.0,
+     46.0,
+     23.0
+    ],
+    "z": 0.0,
+    "cm3": 23.35,
+    "contact_mm2": 1106.1,
+    "foot": [
+     44.2,
+     44.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1106.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "winch_drum": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     62.9,
+     62.9,
+     30.5
+    ],
+    "z": 0.0,
+    "cm3": 32.57,
+    "contact_mm2": 2559.4,
+    "foot": [
+     62.9,
+     62.9
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2559.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.3,
+     13.3
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "winch_frame": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     131.4,
+     118.2,
+     82.0
+    ],
+    "z": 0.0,
+    "cm3": 100.44,
+    "contact_mm2": 2625.8,
+    "foot": [
+     131.4,
+     80.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2625.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     337.0,
+     4.9
+    ],
+    "thin": null,
+    "tall": 1.0
+   },
+   "winch_shaft": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     34.0,
+     34.0,
+     144.5
+    ],
+    "z": 0.0,
+    "cm3": 57.59,
+    "contact_mm2": 530.7,
+    "foot": [
+     26.0,
+     26.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 530.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.2,
+     141.5
+    ],
+    "thin": null,
+    "tall": 5.6
+   }
+  },
+  "box": [
+   [
+    17.0,
+    17.2,
+    0.0
+   ],
+   [
+    239.0,
+    238.8,
+    144.5
+   ]
+  ],
+  "nearest": [
+   15.1,
+   "winch_shaft",
+   "hand_crank"
+  ]
+ },
+ "1_launcher_by_hand_PLA_2_of_7.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "frame_deck_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     238.8,
+     226.8,
+     36.0
+    ],
+    "z": 0.0,
+    "cm3": 454.15,
+    "contact_mm2": 53410.9,
+    "foot": [
+     238.1,
+     226.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 53410.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     307.2,
+     21.7
+    ],
+    "thin": null,
+    "tall": 0.2
+   }
+  },
+  "box": [
+   [
+    8.6,
+    14.6,
+    0.0
+   ],
+   [
+    247.4,
+    241.4,
+    36.0
+   ]
+  ],
+  "nearest": null
+ },
+ "1_launcher_by_hand_PLA_3_of_7.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "launch_side_l": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     240.6,
+     241.5,
+     22.0
+    ],
+    "z": 0.0,
+    "cm3": 187.32,
+    "contact_mm2": 20662.8,
+    "foot": [
+     240.6,
+     241.5
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 20662.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     48.0,
+     7.1
+    ],
+    "thin": null,
+    "tall": 0.1
+   },
+   "spring_pin_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     29.2,
+     39.6,
+     7.3
+    ],
+    "z": 0.0,
+    "cm3": 2.03,
+    "contact_mm2": 203.6,
+    "foot": [
+     27.0,
+     37.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.4,
+     1.1
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "spring_pin_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.8,
+     40.9,
+     7.3
+    ],
+    "z": 0.0,
+    "cm3": 2.03,
+    "contact_mm2": 203.6,
+    "foot": [
+     18.7,
+     39.3
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.4,
+     1.1
+    ],
+    "thin": null,
+    "tall": 0.4
+   },
+   "spring_pin_3": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     35.6,
+     35.6,
+     7.3
+    ],
+    "z": 0.0,
+    "cm3": 2.03,
+    "contact_mm2": 203.6,
+    "foot": [
+     33.5,
+     33.5
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.4,
+     1.1
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "spring_pin_4": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.9,
+     20.8,
+     7.3
+    ],
+    "z": 0.0,
+    "cm3": 2.03,
+    "contact_mm2": 203.6,
+    "foot": [
+     39.3,
+     18.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.4,
+     1.1
+    ],
+    "thin": null,
+    "tall": 0.4
+   },
+   "square_block_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     13.0,
+     13.0,
+     9.0
+    ],
+    "z": 0.0,
+    "cm3": 1.5,
+    "contact_mm2": 139.2,
+    "foot": [
+     11.8,
+     11.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 139.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.1,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.8
+   },
+   "square_block_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     13.0,
+     13.0,
+     9.0
+    ],
+    "z": 0.0,
+    "cm3": 1.5,
+    "contact_mm2": 139.2,
+    "foot": [
+     11.8,
+     11.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 139.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.1,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.8
+   }
+  },
+  "box": [
+   [
+    7.7,
+    7.3,
+    0.0
+   ],
+   [
+    248.3,
+    248.7,
+    22.0
+   ]
+  ],
+  "nearest": [
+   5.6,
+   "square_block_2",
+   "launch_side_l"
+  ]
+ },
+ "1_launcher_by_hand_PLA_4_of_7.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "launch_side_r": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     241.5,
+     240.6,
+     22.0
+    ],
+    "z": 0.0,
+    "cm3": 175.91,
+    "contact_mm2": 19659.9,
+    "foot": [
+     241.5,
+     240.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 19659.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     48.0,
+     7.1
+    ],
+    "thin": null,
+    "tall": 0.1
+   },
+   "launch_spacer_big": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     44.0,
+     44.0,
+     9.0
+    ],
+    "z": 0.0,
+    "cm3": 10.74,
+    "contact_mm2": 1193.6,
+    "foot": [
+     44.0,
+     44.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1193.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "launch_spacer_drive": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     44.0,
+     44.0,
+     11.1
+    ],
+    "z": 0.0,
+    "cm3": 11.88,
+    "contact_mm2": 1193.6,
+    "foot": [
+     44.0,
+     44.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1193.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.3
+   }
+  },
+  "box": [
+   [
+    7.3,
+    7.7,
+    0.0
+   ],
+   [
+    248.7,
+    248.3,
+    22.0
+   ]
+  ],
+  "nearest": [
+   7.3,
+   "launch_spacer_big",
+   "launch_side_r"
+  ]
+ },
+ "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "frame_deck_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     202.2,
+     202.2,
+     36.0
+    ],
+    "z": 0.0,
+    "cm3": 116.41,
+    "contact_mm2": 12368.4,
+    "foot": [
+     201.4,
+     201.4
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 12368.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     307.2,
+     21.7
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "launch_carriage_yoke": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     126.0,
+     126.0,
+     140.0
+    ],
+    "z": 0.0,
+    "cm3": 65.47,
+    "contact_mm2": 4105.7,
+    "foot": [
+     126.0,
+     126.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 4105.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     49.9,
+     12.7
+    ],
+    "thin": {
+     "layers": 1,
+     "first": [
+      [
+       91.7,
+       1.6,
+       2.3
+      ]
+     ],
+     "biggest": [
+      91.7,
+      1.6,
+      2.3
+     ]
+    },
+    "tall": 1.1
+   },
+   "launch_rail_front": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     129.1,
+     129.1,
+     224.4
+    ],
+    "z": 0.0,
+    "cm3": 266.74,
+    "contact_mm2": 4978.9,
+    "foot": [
+     122.7,
+     122.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 4978.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     64.5,
+     12.7
+    ],
+    "thin": {
+     "layers": 5,
+     "first": [
+      [
+       166.9,
+       3.0,
+       3.5
+      ],
+      [
+       167.5,
+       2.7,
+       3.5
+      ]
+     ],
+     "biggest": [
+      166.9,
+      3.0,
+      3.5
+     ]
+    },
+    "tall": 1.8
+   }
+  },
+  "box": [
+   [
+    16.5,
+    16.0,
+    0.0
+   ],
+   [
+    239.5,
+    240.0,
+    224.4
+   ]
+  ],
+  "nearest": [
+   15.4,
+   "launch_carriage_yoke",
+   "frame_deck_2"
+  ]
+ },
+ "1_launcher_by_hand_PLA_6_of_7_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "crank_extension": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     29.0,
+     29.0,
+     46.6
+    ],
+    "z": 0.0,
+    "cm3": 21.33,
+    "contact_mm2": 297.9,
+    "foot": [
+     29.0,
+     29.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 297.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     50.5,
+     0.9
+    ],
+    "thin": null,
+    "tall": 1.6
+   },
+   "launch_big_gear": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     105.0,
+     105.0,
+     28.5
+    ],
+    "z": 0.0,
+    "cm3": 123.95,
+    "contact_mm2": 7103.2,
+    "foot": [
+     104.0,
+     104.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 7103.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     29.3,
+     27.3
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "launch_carriage": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     197.0,
+     194.8,
+     42.4
+    ],
+    "z": 0.0,
+    "cm3": 52.2,
+    "contact_mm2": 1763.2,
+    "foot": [
+     196.7,
+     194.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1763.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     401.9,
+     38.9
+    ],
+    "thin": {
+     "layers": 13,
+     "first": [
+      [
+       8.3,
+       2.0,
+       6.5
+      ],
+      [
+       8.3,
+       2.6,
+       8.2
+      ]
+     ],
+     "biggest": [
+      8.3,
+      2.6,
+      8.2
+     ]
+    },
+    "tall": 0.2
+   },
+   "launch_gear_stub": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     60.0,
+     60.0,
+     80.5
+    ],
+    "z": 0.0,
+    "cm3": 43.62,
+    "contact_mm2": 2758.9,
+    "foot": [
+     60.0,
+     60.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2758.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     41.7,
+     1.1
+    ],
+    "thin": null,
+    "tall": 1.3
+   },
+   "launch_sleeve": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     48.0,
+     48.0,
+     106.5
+    ],
+    "z": 0.0,
+    "cm3": 48.95,
+    "contact_mm2": 1304.0,
+    "foot": [
+     48.0,
+     48.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1304.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     15.5,
+     101.9
+    ],
+    "thin": null,
+    "tall": 2.2
+   }
+  },
+  "box": [
+   [
+    22.5,
+    30.6,
+    0.0
+   ],
+   [
+    233.5,
+    225.4,
+    106.5
+   ]
+  ],
+  "nearest": [
+   14.8,
+   "launch_carriage",
+   "crank_extension"
+  ]
+ },
+ "1_launcher_by_hand_PLA_7_of_7_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "dummy_dart": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     54.4,
+     54.4,
+     160.0
+    ],
+    "z": 0.0,
+    "cm3": 205.65,
+    "contact_mm2": 1376.2,
+    "foot": [
+     42.0,
+     42.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1376.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 3.8
+   },
+   "launch_rail_rear": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     87.0,
+     87.0,
+     212.8
+    ],
+    "z": 0.0,
+    "cm3": 175.26,
+    "contact_mm2": 2218.5,
+    "foot": [
+     87.0,
+     87.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2218.5,
+    "starts_in_air": [],
+    "steepest_layer": [
+     337.0,
+     4.9
+    ],
+    "thin": {
+     "layers": 2,
+     "first": [
+      [
+       210.1,
+       4.0,
+       4.3
+      ],
+      [
+       210.1,
+       4.0,
+       4.3
+      ]
+     ],
+     "biggest": [
+      210.1,
+      4.0,
+      4.3
+     ]
+    },
+    "tall": 2.4
+   },
+   "safety_bar": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     148.6,
+     137.6,
+     9.4
+    ],
+    "z": 0.0,
+    "cm3": 31.23,
+    "contact_mm2": 3322.2,
+    "foot": [
+     148.6,
+     137.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 3322.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.1
+   }
+  },
+  "box": [
+   [
+    53.7,
+    59.2,
+    0.0
+   ],
+   [
+    202.3,
+    196.8,
+    212.8
+   ]
+  ],
+  "nearest": [
+   15.2,
+   "safety_bar",
+   "dummy_dart"
+  ]
+ },
+ "2_launcher_soft_parts_TPU.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic TPU @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "bumper_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     60.0,
+     60.0,
+     23.0
+    ],
+    "z": 0.0,
+    "cm3": 18.45,
+    "contact_mm2": 897.8,
+    "foot": [
+     60.0,
+     60.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 897.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     126.6,
+     18.7
+    ],
+    "thin": null,
+    "tall": 0.4
+   },
+   "bumper_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     63.0,
+     28.0,
+     23.0
+    ],
+    "z": 0.0,
+    "cm3": 18.45,
+    "contact_mm2": 897.8,
+    "foot": [
+     63.0,
+     28.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 897.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     126.6,
+     18.7
+    ],
+    "thin": null,
+    "tall": 0.8
+   },
+   "soft_finger_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     31.6,
+     29.1,
+     9.0
+    ],
+    "z": 0.0,
+    "cm3": 2.17,
+    "contact_mm2": 263.7,
+    "foot": [
+     31.6,
+     29.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 263.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     5.6,
+     7.5
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "soft_finger_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.7,
+     39.2,
+     9.0
+    ],
+    "z": 0.0,
+    "cm3": 2.17,
+    "contact_mm2": 263.7,
+    "foot": [
+     20.7,
+     39.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 263.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     5.6,
+     7.5
+    ],
+    "thin": null,
+    "tall": 0.4
+   }
+  },
+  "box": [
+   [
+    85.7,
+    82.0,
+    0.0
+   ],
+   [
+    170.3,
+    174.0,
+    23.0
+   ]
+  ],
+  "nearest": [
+   5.9,
+   "soft_finger_2",
+   "soft_finger_1"
+  ]
+ },
+ "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "frame_ebay_lid": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     119.3,
+     120.6,
+     3.6
+    ],
+    "z": 0.0,
+    "cm3": 44.58,
+    "contact_mm2": 12636.4,
+    "foot": [
+     119.3,
+     120.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 12636.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.0
+   },
+   "motor_plate": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     138.0,
+     189.0,
+     45.0
+    ],
+    "z": 0.0,
+    "cm3": 180.85,
+    "contact_mm2": 14520.0,
+    "foot": [
+     138.0,
+     189.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 14520.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.9,
+     22.7
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "winch_idler_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     70.0,
+     69.7,
+     12.0
+    ],
+    "z": 0.0,
+    "cm3": 34.92,
+    "contact_mm2": 2682.7,
+    "foot": [
+     69.0,
+     68.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2682.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     17.3,
+     0.7
+    ],
+    "thin": null,
+    "tall": 0.2
+   }
+  },
+  "box": [
+   [
+    14.0,
+    14.5,
+    0.0
+   ],
+   [
+    242.0,
+    241.5,
+    45.0
+   ]
+  ],
+  "nearest": [
+   15.4,
+   "winch_idler_2",
+   "frame_ebay_lid"
+  ]
+ },
+ "3_launcher_motor_side_PLA_2_of_4_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "lever_3": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     37.8,
+     57.5,
+     8.0
+    ],
+    "z": 0.0,
+    "cm3": 3.55,
+    "contact_mm2": 371.4,
+    "foot": [
+     37.8,
+     57.5
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 371.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     36.0,
+     1.7
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "motor_shaft": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     46.8,
+     48.0,
+     55.2
+    ],
+    "z": 0.0,
+    "cm3": 24.63,
+    "contact_mm2": 1505.0,
+    "foot": [
+     45.8,
+     47.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1505.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     16.3,
+     53.3
+    ],
+    "thin": null,
+    "tall": 1.2
+   },
+   "winch_bracket": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     215.9,
+     218.5,
+     42.8
+    ],
+    "z": 0.0,
+    "cm3": 227.47,
+    "contact_mm2": 18612.2,
+    "foot": [
+     215.9,
+     218.5
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 18612.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     5.1,
+     31.7
+    ],
+    "thin": null,
+    "tall": 0.2
+   }
+  },
+  "box": [
+   [
+    20.1,
+    18.8,
+    0.0
+   ],
+   [
+    235.9,
+    237.2,
+    55.2
+   ]
+  ],
+  "nearest": [
+   16.4,
+   "winch_bracket",
+   "motor_shaft"
+  ]
+ },
+ "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "drum_coupler": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     115.0,
+     115.0,
+     60.0
+    ],
+    "z": 0.0,
+    "cm3": 187.29,
+    "contact_mm2": 8412.1,
+    "foot": [
+     114.0,
+     114.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 8412.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     28.7,
+     0.7
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "lever_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     63.3,
+     27.2,
+     8.0
+    ],
+    "z": 0.0,
+    "cm3": 3.55,
+    "contact_mm2": 371.4,
+    "foot": [
+     63.3,
+     27.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 371.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     36.0,
+     1.7
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "lever_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     57.5,
+     37.8,
+     8.0
+    ],
+    "z": 0.0,
+    "cm3": 3.55,
+    "contact_mm2": 371.4,
+    "foot": [
+     57.5,
+     37.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 371.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     36.0,
+     1.7
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "motor_pinion": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     44.8,
+     44.8,
+     28.0
+    ],
+    "z": 0.0,
+    "cm3": 19.32,
+    "contact_mm2": 717.2,
+    "foot": [
+     43.7,
+     43.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 717.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     10.6,
+     0.7
+    ],
+    "thin": null,
+    "tall": 0.6
+   },
+   "winch_idler_bar": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     171.1,
+     147.6,
+     7.0
+    ],
+    "z": 0.0,
+    "cm3": 41.18,
+    "contact_mm2": 6138.1,
+    "foot": [
+     171.1,
+     147.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 6138.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.0
+   }
+  },
+  "box": [
+   [
+    34.4,
+    28.1,
+    0.0
+   ],
+   [
+    221.6,
+    227.9,
+    60.0
+   ]
+  ],
+  "nearest": [
+   16.1,
+   "winch_idler_bar",
+   "drum_coupler"
+  ]
+ },
+ "3_launcher_motor_side_PLA_4_of_4_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "drum_shaft": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     22.0,
+     25.4,
+     96.9
+    ],
+    "z": 0.0,
+    "cm3": 34.77,
+    "contact_mm2": 409.9,
+    "foot": [
+     22.0,
+     23.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 409.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 4.4
+   },
+   "frame_ebay": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     135.0,
+     129.5,
+     58.0
+    ],
+    "z": 0.0,
+    "cm3": 139.55,
+    "contact_mm2": 15531.8,
+    "foot": [
+     135.0,
+     128.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 15531.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     129.7,
+     1.3
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "frame_ebay_esp_clamp": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     8.0,
+     42.0,
+     4.0
+    ],
+    "z": 0.0,
+    "cm3": 1.31,
+    "contact_mm2": 327.0,
+    "foot": [
+     8.0,
+     42.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 327.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "winch_gear": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     55.0,
+     55.0,
+     28.0
+    ],
+    "z": 0.0,
+    "cm3": 26.79,
+    "contact_mm2": 1500.4,
+    "foot": [
+     54.0,
+     54.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1500.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     13.4,
+     0.5
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "winch_idler_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     70.0,
+     69.8,
+     12.0
+    ],
+    "z": 0.0,
+    "cm3": 34.92,
+    "contact_mm2": 2682.7,
+    "foot": [
+     69.0,
+     68.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2682.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     17.3,
+     0.7
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "winch_idler_3": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     70.0,
+     69.7,
+     12.0
+    ],
+    "z": 0.0,
+    "cm3": 34.92,
+    "contact_mm2": 2682.7,
+    "foot": [
+     69.0,
+     68.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2682.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     17.3,
+     0.7
+    ],
+    "thin": null,
+    "tall": 0.2
+   }
+  },
+  "box": [
+   [
+    24.5,
+    23.2,
+    0.0
+   ],
+   [
+    231.5,
+    232.8,
+    96.9
+   ]
+  ],
+  "nearest": [
+   15.8,
+   "winch_idler_1",
+   "frame_ebay"
+  ]
+ },
+ "4_launcher_after_motor_photos_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "check_sheet": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     83.5,
+     80.9,
+     1.6
+    ],
+    "z": 0.0,
+    "cm3": 3.47,
+    "contact_mm2": 2176.6,
+    "foot": [
+     83.5,
+     80.9
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2176.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.0
+   },
+   "drill_guide": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     15.0,
+     15.0,
+     11.0
+    ],
+    "z": 0.0,
+    "cm3": 0.98,
+    "contact_mm2": 160.2,
+    "foot": [
+     15.0,
+     15.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 160.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.7
+   },
+   "motor_cover": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     85.5,
+     80.3,
+     25.5
+    ],
+    "z": 0.0,
+    "cm3": 78.11,
+    "contact_mm2": 4146.2,
+    "foot": [
+     85.5,
+     80.3
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 4146.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     112.2,
+     23.3
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "motor_disc": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     48.0,
+     48.0,
+     14.8
+    ],
+    "z": 0.0,
+    "cm3": 16.07,
+    "contact_mm2": 1622.3,
+    "foot": [
+     47.0,
+     47.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1622.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "motor_puck": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     46.8,
+     48.0,
+     11.6
+    ],
+    "z": 0.0,
+    "cm3": 10.46,
+    "contact_mm2": 1505.0,
+    "foot": [
+     45.8,
+     47.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1505.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.0,
+     0.5
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "ring_04": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     36.0,
+     36.0,
+     0.4
+    ],
+    "z": 0.0,
+    "cm3": 0.24,
+    "contact_mm2": 609.6,
+    "foot": [
+     36.0,
+     36.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 609.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.0
+   },
+   "ring_08": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     36.0,
+     36.0,
+     0.8
+    ],
+    "z": 0.0,
+    "cm3": 0.49,
+    "contact_mm2": 609.6,
+    "foot": [
+     36.0,
+     36.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 609.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.0
+   },
+   "test_arm": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     138.1,
+     138.1,
+     28.0
+    ],
+    "z": 0.0,
+    "cm3": 59.55,
+    "contact_mm2": 4262.9,
+    "foot": [
+     138.1,
+     138.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 4262.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.2
+   }
+  },
+  "box": [
+   [
+    32.6,
+    34.0,
+    0.0
+   ],
+   [
+    223.4,
+    222.0,
+    28.0
+   ]
+  ],
+  "nearest": [
+   6.5,
+   "drill_guide",
+   "check_sheet"
+  ]
+ },
+ "5_launcher_strong_parts_PPACF_with_brim.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PPA-CF @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "bearing_key_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     10.2,
+     6.0,
+     13.6
+    ],
+    "z": 0.0,
+    "cm3": 0.46,
+    "contact_mm2": 22.7,
+    "foot": [
+     9.2,
+     5.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 2.7
+   },
+   "bearing_key_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     7.0,
+     9.8,
+     13.6
+    ],
+    "z": 0.0,
+    "cm3": 0.46,
+    "contact_mm2": 22.7,
+    "foot": [
+     5.9,
+     8.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 2.3
+   },
+   "drum_shaft": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     22.0,
+     25.4,
+     96.9
+    ],
+    "z": 0.0,
+    "cm3": 34.77,
+    "contact_mm2": 409.9,
+    "foot": [
+     22.0,
+     23.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 409.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 4.4
+   },
+   "launch_carriage": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     197.0,
+     194.8,
+     42.4
+    ],
+    "z": 0.0,
+    "cm3": 52.2,
+    "contact_mm2": 1763.2,
+    "foot": [
+     196.7,
+     194.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1763.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     401.9,
+     38.9
+    ],
+    "thin": {
+     "layers": 13,
+     "first": [
+      [
+       8.3,
+       2.0,
+       6.5
+      ],
+      [
+       8.3,
+       2.6,
+       8.2
+      ]
+     ],
+     "biggest": [
+      8.3,
+      2.6,
+      8.2
+     ]
+    },
+    "tall": 0.2
+   },
+   "launch_carriage_yoke": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     126.0,
+     126.0,
+     140.0
+    ],
+    "z": 0.0,
+    "cm3": 65.47,
+    "contact_mm2": 4105.7,
+    "foot": [
+     126.0,
+     126.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 4105.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     49.9,
+     12.7
+    ],
+    "thin": {
+     "layers": 1,
+     "first": [
+      [
+       91.7,
+       1.6,
+       2.3
+      ]
+     ],
+     "biggest": [
+      91.7,
+      1.6,
+      2.3
+     ]
+    },
+    "tall": 1.1
+   },
+   "launch_gear_stub": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     60.0,
+     60.0,
+     80.5
+    ],
+    "z": 0.0,
+    "cm3": 43.62,
+    "contact_mm2": 2758.9,
+    "foot": [
+     60.0,
+     60.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2758.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     41.7,
+     1.1
+    ],
+    "thin": null,
+    "tall": 1.3
+   },
+   "launch_sleeve": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     48.0,
+     48.0,
+     106.5
+    ],
+    "z": 0.0,
+    "cm3": 48.95,
+    "contact_mm2": 1304.0,
+    "foot": [
+     48.0,
+     48.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1304.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     15.5,
+     101.9
+    ],
+    "thin": null,
+    "tall": 2.2
+   },
+   "motor_pinion": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     44.8,
+     44.8,
+     28.0
+    ],
+    "z": 0.0,
+    "cm3": 19.32,
+    "contact_mm2": 717.2,
+    "foot": [
+     43.7,
+     43.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 717.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     10.6,
+     0.7
+    ],
+    "thin": null,
+    "tall": 0.6
+   },
+   "motor_shaft": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     46.8,
+     48.0,
+     55.2
+    ],
+    "z": 0.0,
+    "cm3": 24.63,
+    "contact_mm2": 1504.9,
+    "foot": [
+     45.8,
+     47.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1504.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     16.3,
+     53.3
+    ],
+    "thin": null,
+    "tall": 1.2
+   },
+   "spring_pin_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.9,
+     20.8,
+     7.3
+    ],
+    "z": 0.0,
+    "cm3": 2.03,
+    "contact_mm2": 203.6,
+    "foot": [
+     39.3,
+     18.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.4,
+     1.1
+    ],
+    "thin": null,
+    "tall": 0.4
+   },
+   "spring_pin_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.9,
+     20.8,
+     7.3
+    ],
+    "z": 0.0,
+    "cm3": 2.03,
+    "contact_mm2": 203.6,
+    "foot": [
+     39.3,
+     18.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.4,
+     1.1
+    ],
+    "thin": null,
+    "tall": 0.4
+   },
+   "spring_pin_3": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     39.6,
+     29.2,
+     7.3
+    ],
+    "z": 0.0,
+    "cm3": 2.03,
+    "contact_mm2": 203.6,
+    "foot": [
+     37.7,
+     27.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.4,
+     1.1
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "spring_pin_4": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.9,
+     20.8,
+     7.3
+    ],
+    "z": 0.0,
+    "cm3": 2.03,
+    "contact_mm2": 203.6,
+    "foot": [
+     39.3,
+     18.7
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     6.4,
+     1.1
+    ],
+    "thin": null,
+    "tall": 0.4
+   },
+   "winch_collar": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     46.0,
+     46.0,
+     23.0
+    ],
+    "z": 0.0,
+    "cm3": 23.35,
+    "contact_mm2": 1106.1,
+    "foot": [
+     44.2,
+     44.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1106.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "winch_gear": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     55.0,
+     55.0,
+     28.0
+    ],
+    "z": 0.0,
+    "cm3": 26.79,
+    "contact_mm2": 1500.4,
+    "foot": [
+     54.0,
+     54.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1500.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     13.4,
+     0.5
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "winch_shaft": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     34.0,
+     34.0,
+     144.5
+    ],
+    "z": 0.0,
+    "cm3": 57.59,
+    "contact_mm2": 530.7,
+    "foot": [
+     26.0,
+     26.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 530.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.2,
+     141.5
+    ],
+    "thin": null,
+    "tall": 5.6
+   }
+  },
+  "box": [
+   [
+    9.0,
+    8.6,
+    0.0
+   ],
+   [
+    247.0,
+    247.4,
+    144.5
+   ]
+  ],
+  "nearest": [
+   14.5,
+   "launch_carriage",
+   "bearing_key_1"
+  ]
+ },
+ "6_motor_strong_parts_PPACF.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PPA-CF @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "motor_cover": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     81.7,
+     81.6,
+     25.5
+    ],
+    "z": 0.0,
+    "cm3": 78.11,
+    "contact_mm2": 4146.2,
+    "foot": [
+     81.7,
+     81.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 4146.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     112.2,
+     23.3
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "motor_disc": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     48.0,
+     48.0,
+     14.8
+    ],
+    "z": 0.0,
+    "cm3": 16.07,
+    "contact_mm2": 1622.3,
+    "foot": [
+     47.0,
+     47.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1622.3,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "motor_puck": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     48.0,
+     46.8,
+     11.6
+    ],
+    "z": 0.0,
+    "cm3": 10.46,
+    "contact_mm2": 1505.0,
+    "foot": [
+     47.0,
+     45.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1505.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.0,
+     0.5
+    ],
+    "thin": null,
+    "tall": 0.3
+   }
+  },
+  "box": [
+   [
+    71.0,
+    64.6,
+    0.0
+   ],
+   [
+    185.0,
+    191.4,
+    25.5
+   ]
+  ],
+  "nearest": [
+   7.4,
+   "motor_puck",
+   "motor_cover"
+  ]
+ }
+}

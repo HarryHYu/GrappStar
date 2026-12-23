@@ -30,6 +30,7 @@ class StuckConfig:
     cmd_only_sd: float = 0.35            # wheel speed unknown: the command is a poor ruler
     stuck_sd: float = 0.10
     outlier: float = 0.05                # chance that a look is nonsense
+    smooth_s: float = 0.8                # motion is averaged this long when there is no wheel speed
     look_s: float = 0.5                  # looks closer together than this are not independent
     grace_s: float = 0.8                 # after the command changes the rover needs time
     start_s: float = 3.0                 # wheels that do not turn yet: real robots take up to 2 s to start (seen in real videos)
@@ -52,6 +53,7 @@ class StuckJudge:
         self.last_cmd = (0.0, 0.0)
         self.stuck = False
         self.pitch0 = None
+        self.mean = [0.0, 0.0]
 
     def update(self, t: float, cmd_v: float, cmd_w: float = 0.0, wheel_v: Optional[float] = None, wheel_w: Optional[float] = None,
                motion: Optional[Motion] = None, pitch_deg: Optional[float] = None) -> Answer:
@@ -95,7 +97,9 @@ class StuckJudge:
         n2 = ref[0] ** 2 + (b * ref[1]) ** 2
         r = (ref[0] * motion.v + b * b * ref[1] * motion.yaw) / n2
         if kind == "wheels do not turn" or wheel_v is None:           # any motion, whichever way, speaks against stuck
-            r = max(r, math.hypot(motion.v, b * motion.yaw) / math.sqrt(n2) - 0.05)
+            k = min(1.0, dt / c.smooth_s)                         # averaged, or a rover that shakes and rocks in its hole would "move"
+            self.mean = [m + k * (x - m) for m, x in zip(self.mean, (motion.v, motion.yaw))]
+            r = max(min(r, 0.35), math.hypot(self.mean[0], b * self.mean[1]) / math.sqrt(n2) - 0.05)
         s_r = motion.sigma_v / math.sqrt(n2)
         if turn:
             mm, sd_m = c.turn_mean, max(sd_m, c.turn_sd)

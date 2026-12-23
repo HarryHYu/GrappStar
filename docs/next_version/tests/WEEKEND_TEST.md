@@ -1,6 +1,8 @@
 # Weekend test: stick, big screw, plough
 
-These three tests decide what we build next. **Every number here is calculated. Nobody has tested these parts yet.** A result that proves us wrong is a good result. Write down what you see.
+**REPLACED on 24 December 2026.** First week: [envelope 1](../../student). Order of all tests: [NEXT_VERSION](../NEXT_VERSION.md), section 7.
+
+**Every number here is calculated. Nobody has tested these parts yet.** A result that proves us wrong is a good result. Write down what you see.
 
 ## Print
 

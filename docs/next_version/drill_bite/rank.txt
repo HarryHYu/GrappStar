@@ -1,0 +1,28 @@
+push along ONE drill, grams, to pass 20 mm: middle (10 % to 90 % of the random soils); then how often each point needs the LEAST push
+== dug bed
+  way 1 TODAY        353 (177 to 707) g   first in   0 %   less than today in 0 %, more in 0 %
+  way 1 GIMLET       192 (95 to 363) g   first in  52 %   less than today in 100 %, more in 0 %
+  way 1 FISH TAIL    170 (66 to 389) g   first in  48 %   less than today in 100 %, more in 0 %
+      only 'soil of the core must be pressed aside': TODAY 454, GIMLET 231, FISH TAIL 269
+      only 'soil rides up the thread': TODAY 249, GIMLET 144, FISH TAIL 88
+  way 2 TODAY         57 (1 to 214) g   first in  32 %   less than today in 0 %, more in 0 %
+  way 2 GIMLET        52 (3 to 165) g   first in  67 %   less than today in 43 %, more in 8 %
+  way 2 FISH TAIL     96 (39 to 228) g   first in   1 %   less than today in 12 %, more in 71 %
+== settled moist soil
+  way 1 TODAY        930 (488 to 1705) g   first in   0 %   less than today in 0 %, more in 0 %
+  way 1 GIMLET       501 (269 to 868) g   first in  51 %   less than today in 100 %, more in 0 %
+  way 1 FISH TAIL    448 (177 to 966) g   first in  49 %   less than today in 100 %, more in 0 %
+      only 'soil of the core must be pressed aside': TODAY 1226, GIMLET 598, FISH TAIL 719
+      only 'soil rides up the thread': TODAY 649, GIMLET 377, FISH TAIL 232
+  way 2 TODAY        150 (2 to 518) g   first in  32 %   less than today in 0 %, more in 0 %
+  way 2 GIMLET       134 (7 to 397) g   first in  68 %   less than today in 55 %, more in 19 %
+  way 2 FISH TAIL    246 (107 to 540) g   first in   0 %   less than today in 16 %, more in 78 %
+== dry hard soil
+  way 1 TODAY       4209 (2317 to 7532) g   first in   0 %   less than today in 0 %, more in 0 %
+  way 1 GIMLET      2195 (1242 to 3711) g   first in  50 %   less than today in 100 %, more in 0 %
+  way 1 FISH TAIL   1798 (746 to 3839) g   first in  50 %   less than today in 100 %, more in 0 %
+      only 'soil of the core must be pressed aside': TODAY 5397, GIMLET 2715, FISH TAIL 2910
+      only 'soil rides up the thread': TODAY 2894, GIMLET 1689, FISH TAIL 948
+  way 2 TODAY        744 (12 to 2487) g   first in  33 %   less than today in 0 %, more in 0 %
+  way 2 GIMLET       662 (33 to 1896) g   first in  67 %   less than today in 61 %, more in 27 %
+  way 2 FISH TAIL   1212 (551 to 2565) g   first in   0 %   less than today in 18 %, more in 81 %

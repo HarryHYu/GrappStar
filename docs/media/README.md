@@ -4,6 +4,8 @@ Everything in this folder is a **computer picture of the design, not a photo**. 
 
 What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it".
 
+The launcher changed a little while the pictures were being made. Only i_build_launcher shows its last shapes. In all other pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
+
 ## Pictures
 
 | File | What it shows |
@@ -27,7 +29,7 @@ What we chose ourselves: the colours, how shiny the plastic is, the soil, the gr
 |---|---|---|
 | a_draw.mp4 | The motor draws the three springs | much faster: 5 seconds in the film, about 60 seconds in the newest calculation |
 | b_shot.mp4 | The catch lets go, the dart leaves at about 7.2 m/s (three springs) | about 35 times slower |
-| c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, 1.3 m high at the highest point | about 6 times slower |
+| c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, about 1.25 m high at the highest point | about 6 times slower |
 | d_righting.mp4 | The dart lands on its back and the leg turns it over | landing slowed down, turning shown a little faster |
 | e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
 | f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart. The far part of the line is drawn thicker | first slow motion, then faster |
@@ -55,4 +57,4 @@ h_build_dart and i_build_launcher follow the steps of the building page (`base/t
     docs/media/src/farm.sh loop              the loop of the dart (loop shot: the other one)
     docs/media/src/farm.sh list              names and lengths of the films
 
-The program is Blender (as the Python module bpy 5.3.1, renderer Cycles). All surfaces, the soil and the sky are made by the scripts; no picture files from elsewhere are used. `src/data` holds the launcher's shapes and the movements; `export_base.py`, `export_mission.py` and `export_build.py` make those again after a change of the design.
+The program is Blender (as the Python module bpy 5.3.1, renderer Cycles). All surfaces, the soil and the sky are made by the scripts; no picture files from elsewhere are used. `src/data` holds the launcher's shapes and the movements (`src/data/final`: the last shapes, only for i_build_launcher); `export_base.py`, `export_mission.py` and `export_build.py` make those again after a change of the design.

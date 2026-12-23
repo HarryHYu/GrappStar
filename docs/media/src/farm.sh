@@ -25,6 +25,7 @@ setup() {
   fi
 }
 py() { "$V/bin/python" -B "$@"; }
+case " $* " in *" i_build_launcher "*) [ -f "$HERE/data/final/base.json" ] && export GS_DATA="$HERE/data/final" ;; esac      # this film shows the launcher with its last changes; the others stay with the shapes they were begun with
 final() {   # $1 = input arguments for ffmpeg, $2 = name: the file for the web, under 5 MB
   local q; for q in 19 21 23 25 27; do $FF $1 -c:v libx264 -preset slow -crf $q -pix_fmt yuv420p -movflags +faststart -an "$FILM/$2.mp4"; [ "$(stat -c %s "$FILM/$2.mp4")" -lt 4900000 ] && break; done
   $FF -i "$FILM/$2.mp4" -vf "select=eq(n\,$(py "$HERE/films.py" poster "$2"))" -frames:v 1 -q:v 3 "$FILM/$2.jpg"; ls -la "$FILM/$2.mp4" "$FILM/$2.jpg"

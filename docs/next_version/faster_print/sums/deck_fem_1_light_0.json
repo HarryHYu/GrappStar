@@ -1,0 +1,29 @@
+{
+ "share_of_plastic_solid": 0.61,
+ "brick_mm": 4.0,
+ "bricks": 28546,
+ "cases": {
+  "sled's stop, 512 N at the rings": {
+   "along": 4.75,
+   "across": 5.46,
+   "shear": 3.19,
+   "hot": [
+    146,
+    198,
+    10
+   ],
+   "move": 0.21,
+   "passes": 40,
+   "out_of_balance_N": 1.2,
+   "plate_lifts_mm2": 50304.0,
+   "infill_hot": [
+    170,
+    206,
+    4
+   ],
+   "infill_across": 0.35,
+   "infill_shear": 1.66,
+   "factor": 2.35
+  }
+ }
+}

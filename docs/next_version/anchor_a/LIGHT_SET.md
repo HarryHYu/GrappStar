@@ -16,7 +16,7 @@
 
 ## In which order
 
-**Before: print** team C's `middle_plate_PLA.3mf` (folder `anchor_c`, 1.7 hours, 59 g). It is sliced already and needs no steel. Glasses on, nobody in line with the line.
+**Before: print** team C's `middle_plate_PLA.3mf` (folder `anchor_c`, 1.7 hours, 59 g). It is sliced already and needs no steel. Glasses on, nobody in line with the line. Pull straight: stay within 6 degrees of the arm, stop at 8 kg. **A PLA arm of my wide head breaks at about 15 degrees to the side** (71 MPa at 8 kg, PLA about 50).
 
 **Step 1. Does it stand up? 20 minutes, dry sand or a dug bed.** Drop it from 50 cm, any way up. Pull slowly and low, 45 cm. 10 times as drawn, then 10 times with **14 g of coins taped to the line end of the arm**. Count how often it stands on its nose and line end, or digs in.
 

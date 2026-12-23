@@ -1,44 +1,84 @@
-"""The short sand test: one 5 kg cart from the house, one scoop, ten pulls.
-python sand_short.py                          prediction for wheels of 5, 10 and 15 cm (prediction_sand_short.json, written once)
-python sand_short.py sand_short.csv 10        your ten numbers against it; 10 = your wheel size in cm.  Makes sand_short.png       --selftest"""
-import json, math, os, statistics as st, sys
-import sand_day as D
-H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "prediction_sand_short.json"); D.ANCH = ("one scoop", "light scoop")
-WIDTH = {5: 2.0, 10: 3.0, 15: 4.0}                           # usual width of such a wheel in cm, GUESSED
-def need(d_cm, m=5.0, wheels=4):
-    """kg on the scale, wheels tied, dug in to the axle"""
-    kp = math.tan(math.radians(45+17))**2; r = d_cm/200; b = WIDTH[d_cm]/100
-    return .57*m, .6*m+wheels*3*.5*kp*15000*r*r*b/D.G        # way 1: the one measured car, knows no wheel size. way 2: friction + sand in front of each wheel
+"""The short sand test: one 5 kg cart from the house, wheels LOCKED and wheels FREE, and one scoop. 15 pulls.
+python sand_short.py                          the prediction (prediction_sand_short.json, written once)
+python sand_short.py sand_short.csv 10        your numbers against it; 10 = your wheel size in cm.  Makes sand_short.png       --selftest
+Table: soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note.  Pieces: cart locked, cart free, one scoop.
+For the cart the first number is the HIGHEST pull and the second the pull AT THE END (40 cm). For the scoop the second number counts."""
+import csv, json, math, os, statistics as st, sys
+H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "prediction_sand_short.json"); G = 9.81
+PIECES = ("cart locked", "cart free", "one scoop"); COL = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(","); WIDTH = {5: 2.0, 10: 3.0, 15: 4.0}   # wheel widths in cm, GUESSED
+def wall(d_cm, b_cm, wheels=4):
+    """kg of extra push for the sand in front of wheels dug in to the axle (textbook wedge, 3 wide)"""
+    kp = math.tan(math.radians(45+17))**2; return wheels*3*.5*kp*15000*(d_cm/200)**2*(b_cm/100)/G
+def locked(d_cm, b_cm, m):
+    """best guess, highest pull.  0.9 x weight: MEASURED for one locked wheel, 2 to 4.5 cm deep (Fujiwara 2020). It already holds some of the wall, so only half of the wall is added"""
+    return .9*m+wall(d_cm, b_cm)/2
 def prediction():
-    P = {"note": "[best, low, high] in kg on the scale, dry loose sand, calculated before any pull. 5 kg cart, 4 tied wheels, dug in to the axle"}
-    s = json.load(open(os.path.join(H, "../one_scoop/prediction_one_scoop.json"))); P["one scoop"] = s["from_60_to_120cm"]["dry sand"]; P["scoop stop"] = s["stop_at_kg"]
-    for d in WIDTH:
-        a, b = need(d); P[f"wheel {d} cm"] = c = [round((a+b)/2, 1), 1.5, round(1.3*b+1, 1)]; P[f"ratio {d} cm"] = [round(P["one scoop"][0]/c[0], 1), round(P["one scoop"][1]/c[2], 1), round(P["one scoop"][2]/c[1], 1)]
-    return P
+    P = {"note": "[best, low, high] in kg on the scale, dry loose sand, before any pull. 5 kg cart, 4 wheels, dug in to the axle", "made": "24 Dec 2026, second version",
+         "withdrawn": "first version of 24 Dec, cart with locked wheels 5 / 10 / 15 cm: 3.1 / 4.1 / 6.6. Too low: it rested on one jerked car", "one scoop": [5.5, 3.0, 8.0], "scoop stop": 8,
+         "cart free": [2.5, 1.0, 5.0], "end locked": [4.5, 3.5, 6.0], "end free": [1.0, .3, 2.5], "free wheels": "judgement, no measurement"}
+    for d, b in WIDTH.items(): P[f"cart locked {d} cm"] = [round(locked(d, b, 5), 1), 4.0, 11.5]
+    c = P["cart locked 10 cm"]; f = P["cart free"]; s = P["one scoop"]; q = lambda a, b: [round(a[0]/b[0], 1), round(a[1]/b[2], 1), round(a[2]/b[1], 1)]
+    P["locked / free"], P["scoop / locked"], P["scoop / free"] = q(c, f), q(s, c), q(s, f); return P
+def read(fn):
+    rows = []
+    for i, r in enumerate(csv.DictReader(l for l in open(fn, encoding="utf-8-sig") if l.strip() and not l.startswith("#")), 2):
+        r = {k: (r.get(k) or "").strip().lower() for k in COL}; bad = lambda w: ValueError(f"line {i}: {w}")
+        if not (r["kg_first_5cm"] or r["kg_60_to_120cm"] or r["end"]): continue
+        if r["piece"] not in PIECES: raise bad("piece must be cart locked, cart free or one scoop")
+        if r["soil"] != "dry sand": raise bad("this test is for dry sand")
+        if r["end"] not in ("out", "limit", "broke", "stone"): raise bad("end must be out, limit, broke or stone")
+        if r["end"] in ("broke", "stone"): continue
+        n = lambda k: float(r[k].replace(",", ".")) if r[k] else None
+        try: a, b = n("kg_first_5cm"), n("kg_60_to_120cm")
+        except ValueError: raise bad("not a number")
+        kg = a if r["piece"] != "one scoop" else b if b is not None else a if r["end"] == "limit" else None
+        if kg is None or any(x is not None and not 0 <= x <= 20 for x in (a, b)) or (kg == 0 and r["piece"] != "one scoop"): raise bad("number missing or impossible (scoop skated: second number 0)")
+        if r["piece"] != "one scoop" and b is not None and b > a: raise bad("the end value cannot be higher than the highest value")
+        if any(p["round"] == r["round"] and p["piece"] == r["piece"] for p in rows): raise bad("there twice in this round")
+        rows.append(dict(round=r["round"], piece=r["piece"], kg=kg, end_kg=b, end=r["end"]))
+    return rows
+def ratio(rows, a, b):
+    A, B = ({p["round"]: p for p in rows if p["piece"] == n} for n in (a, b)); both = [r for r in A if r in B]
+    v = [A[r]["kg"]/B[r]["kg"] for r in both if A[r]["end"] == B[r]["end"] == "out"]; return v, len(both)-len(v)
+def says(v, yes, need):
+    if len(v) < 5: return f"only {len(v)} complete rounds, no verdict"
+    w = sum(x > 1 for x in v); m = st.median(v); return f"middle {m:.2f}, over 1 in {w} of {len(v)}: "+(f"YES, {yes}" if w == len(v) and m >= need else "NO" if w <= len(v)//2 else "a little, not enough to rely on")
 def report(rows, P, d):
-    cart = [p["kg"] for p in rows if p["piece"] == "cart 5 kg"]; o = [f"cart: {len(cart)} pulls, middle {st.median(cart):.1f} kg, predicted {P[f'wheel {d} cm']}"] if cart else []
-    for n in D.ANCH:
-        a = [p["kg"] for p in rows if p["piece"] == n and p["soil"] == "dry sand"]
-        if a: v, lost = D.ratios(rows, "dry sand", n, 5); o += [f"{n}: {len(a)} pulls, middle {st.median(a):.1f} kg" + (f", predicted {P[n]}" if n in P else ""), "scoop / cart: "+D.verdict(v)+(f" ({lost} rounds at the limit left out)" if lost else "")]
+    o = []
+    for n in PIECES:
+        v = [p["kg"] for p in rows if p["piece"] == n]; q = P["cart locked %d cm" % d] if n == "cart locked" else P[n]
+        if v: m = st.median(v); o.append(f"{n}: middle {m:.1f} kg, {len(v)} pulls, predicted {q[0]} ({q[1]:g} to {q[2]:g})"+("" if len(v) < 5 or q[1] <= m <= q[2] else ": OUR SUMS ARE WRONG"))
+        e = [p["end_kg"] for p in rows if p["piece"] == n and p["end_kg"] is not None]
+        if e and n != "one scoop": o.append(f"   at the end of the way: middle {st.median(e):.1f} kg = {st.median(e)/5:.2f} times the weight of the cart")
+    for a, b, t, k in (("cart locked", "cart free", "wheels that turn help at least as much as an anchor twice as strong", 2), ("one scoop", "cart locked", "the scoop frees it even with dead wheels", 1.5), ("one scoop", "cart free", "the scoop frees it with free wheels", 1.5)):
+        v, lost = ratio(rows, a, b); o.append(f"{a} / {b}: {says(v, t, k)}"+(f" ({lost} rounds at the limit left out)" if lost else ""))
     return o
 def picture(rows, P, d, fn):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.size": 14, "font.family": ["Liberation Sans", "DejaVu Sans"]}); fig, ax = plt.subplots(figsize=(9, 3.4), dpi=150)
-    for y, (n, lab, b) in enumerate((("cart 5 kg", "stuck cart needs", P[f"wheel {d} cm"]), ("one scoop", "scoop holds", P["one scoop"]))):
-        ax.plot(b[1:], [y, y], color="#d5d3cc", lw=26, solid_capstyle="butt"); ax.plot([b[0]]*2, [y-.22, y+.22], color="#444", lw=2.5); v = [p for p in rows if p["piece"] == n]
-        ax.plot([p["kg"] for p in v], [y]*len(v), "o", color=("#c46a1f", "#1f6fc4")[y], ms=10)
-        ax.text(-.15, y, lab, ha="right", va="center")
-    ax.set_yticks([]); ax.set_ylim(1.55, -.55); ax.set_xlim(0, 16); ax.set_xlabel("kg on the scale. Grey: predicted before, line: best guess" + (". Dots: pulls" if rows else ""))
+    plt.rcParams.update({"font.size": 14, "font.family": ["Liberation Sans", "DejaVu Sans"]}); fig, ax = plt.subplots(figsize=(9, 3.6), dpi=150)
+    for y, (n, lab, b) in enumerate((("cart locked", "cart needs,\nwheels locked", P[f"cart locked {d} cm"]), ("cart free", "cart needs,\nwheels free", P["cart free"]), ("one scoop", "scoop holds", P["one scoop"]))):
+        ax.plot(b[1:], [y, y], color="#d5d3cc", lw=24, solid_capstyle="butt"); ax.plot([b[0]]*2, [y-.24, y+.24], color="#444", lw=2.5); v = [p["kg"] for p in rows if p["piece"] == n]
+        ax.plot(v, [y]*len(v), "o", color=("#c46a1f", "#c46a1f", "#1f6fc4")[y], ms=9); ax.text(-.2, y, lab, ha="right", va="center")
+    ax.set_yticks([]); ax.set_ylim(2.5, -.5); ax.set_xlim(0, 14); ax.set_xlabel("kg on the scale. Grey: predicted before, line: best guess"+(". Dots: pulls" if rows else ""))
     for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
     fig.tight_layout(); fig.savefig(fn); plt.close(fig)
+def selftest():
+    import tempfile
+    def go(t):
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as f: f.write(",".join(COL)+"\n"+t)
+        try: return read(f.name)
+        finally: os.unlink(f.name)
+    ok = "".join(f"dry sand,{r},cart locked,6,4.5,out,\ndry sand,{r},cart free,2,1,out,\ndry sand,{r},one scoop,.3,5,out,\n" for r in range(1, 6)); o = report(go(ok), prediction(), 10)
+    assert "YES" in o[-3] and "NO" in o[-2] and "YES" in o[-1] and "0.90 times" in o[1], o
+    assert "no verdict" in report(go(ok.replace("dry sand,5,cart free,2,1,out,\n", "")), prediction(), 10)[-1]
+    for b in (ok+"dry sand,1,cart free,2,1,out,\n", ok+"dry sand,9,one scoop,1,,out,\n", ok+"dry sand,9,cart free,2,3,out,\n", ok+"dug bed,9,cart free,2,1,out,\n", ok+"dry sand,9,cart,2,1,out,\n"):
+        try: go(b); raise SystemExit("a wrong table was taken")
+        except ValueError: pass
+    print("selftest ok")
 if __name__ == "__main__":
-    if "--selftest" in sys.argv:
-        import tempfile; t = ",".join(D.COL)+"\n"+"".join(f"dry sand,{r},cart 5 kg,3,,out,\ndry sand,{r},one scoop,.3,{k},out,\n" for r, k in enumerate((6, 5, 4.5, 5, 7), 1)); f = tempfile.mktemp(".csv"); open(f, "w").write(t); R = D.read(f); os.unlink(f)
-        o = report(R, prediction(), 10); assert "YES" in o[-1] and "1.67" in o[-1], o; print("selftest ok"); sys.exit()
+    if "--selftest" in sys.argv: selftest(); sys.exit()
     if not os.path.exists(F): json.dump(prediction(), open(F, "w"), indent=1)
     P = json.load(open(F)); a = [x for x in sys.argv[1:] if not x.startswith("-")]
     if a:
-        d = min(WIDTH, key=lambda w: abs(w-float(a[1]))) if len(a) > 1 else 10; rows = D.read(a[0]); print("\n".join(report(rows, P, d))); picture(rows, P, d, "sand_short.png")
-    else:
-        for d in WIDTH: print(d, "cm wheel: two ways", [round(x, 1) for x in need(d)])
-        print(json.dumps(P)); picture([], P, 10, os.path.join(H, "img/prediction_short.png"))
+        d = min(WIDTH, key=lambda w: abs(w-float(a[1]))) if len(a) > 1 else 10; rows = read(a[0]); print("\n".join(report(rows, P, d))); picture(rows, P, d, "sand_short.png")
+    else: print(json.dumps(P, indent=0)); picture([], P, 10, os.path.join(H, "img/prediction_short.png"))

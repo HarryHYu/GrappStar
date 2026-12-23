@@ -33,9 +33,12 @@ def main():
         assert open(os.path.join(H, "ENTER_PULLS.html"), encoding="utf-8").read() == build.page() and json.load(open(os.path.join(H, "pieces.json"))) == build.settings(), "the page is old: run build.py first"
         print(f"{len(T)} invented tables, {len(m)} pictures' numbers, {E} refused tables: page and python say the same, word for word")
         r = random.Random(4); K = [[round(5 * math.exp(g + r.gauss(0, .2)), 2), round(4.8 * math.exp(g + r.gauss(0, .2)), 2)] for g in [r.gauss(0, .15) for _ in range(12)]]; out = sys.argv[1] if len(sys.argv) > 1 else d; json.dump(K, open(os.path.join(out, "typed.json"), "w"))
-        print(subprocess.run(["node", "browser_test.js", out], cwd=H, capture_output=True, text=True, check=True).stdout.strip()); f = os.path.join(out, "INVENTED_page.csv"); p, inv = A.read(f); G = json.load(open(os.path.join(out, "page.json"))); M = R.model(p, inv, "settled soil")
+        b = subprocess.run(["node", "browser_test.js", out], cwd=H, capture_output=True, text=True); print(b.stdout.strip()); assert b.returncode == 0, b.stderr[-1500:]; f = os.path.join(out, "INVENTED_page.csv"); p, inv = A.read(f); G = json.load(open(os.path.join(out, "page.json"))); M = R.model(p, inv, "settled soil")
         assert inv and [q["kg"] for q in p] == [k for x in K for k in x] and G["sentences"] == M["sentences"] and G["report"] == A.report(p, R.P, inv) and G["chart"] == M["line"]
         q = subprocess.run([sys.executable, "results.py", f, "--up", os.path.join(out, "INVENTED_page_up.csv")], cwd=H, capture_output=True, text=True, check=True).stdout; assert all(s in q for s in G["sentences"]) and "INVENTED" in q and "3 of 3" in q
+        sys.path.insert(0, os.path.join(H, "..", "..", "which_ground")); import sand_short as W; w = W.read(os.path.join(out, "INVENTED_sand_short.csv")); assert len(w) == 15 and [x["kg"] for x in w if x["piece"] == "one scoop"] == [5, 0, 5, 5, 5] and len(W.ratio(w, "cart locked", "cart free")[0]) == 5
+        try: A.read(os.path.join(out, "INVENTED_sand_short.csv")); assert False, "the garden program must refuse the sand table"
+        except ValueError: pass
         from matplotlib.image import imread
         for z, (w, h, _) in R.SIZES.items():
             for n in (f"INVENTED_page_{z}.png",): i = imread(os.path.join(out, n)); assert i.shape[:2] == (h, w), (n, i.shape)

@@ -16,7 +16,7 @@ December 2026. **Everything here is calculated or guessed unless it says "measur
 - **A 250 g anchor flies 4.6 m** (3.3 to 5.8 m, because the rubber is not measured), at 7.1 m/s, with 6.2 J. The rubber stores 9.4 J.
 - **The line pulls from 12 cm above the ground, not 55.** The tight line itself swings the barrel down. A 5 kg rover then tips at 54 N instead of 29 N, a 10 kg rover at 116 N instead of 43 N.
 - **Is not throwing better? Yes, if you can choose.** A rover that sets its anchor on good ground *before* it gets stuck needs no thrower, saves about 120 g and can press the anchor in. Throwing is only better for a rover that is **already stuck**.
-- **A light launcher does not hold better.** The anchor still decides. But the set needs less pull: a 5 kg rover on a 30 degree slope with dead wheels needs 38 N instead of 77 N.
+- **A light launcher does not hold better.** The anchor still decides. But the set needs less pull: a 5 kg rover on a 30 degree slope with freely rolling wheels needs 38 N instead of 77 N.
 
 <img src="img/whole.png" width="62%" alt="The whole launcher"> <img src="img/throw_and_pull.png" width="36%" alt="Throw and pull">
 
@@ -116,12 +116,12 @@ The motor shaft straight in plastic would have had a factor of 0.4. So a metal h
 
 Barrel at 38 degrees. The sums count line weight, line drag in air, the loose drum and air on the anchor. The speed was worked out twice, step by step and from the energy: the same.
 
-| Rover | Tips today (6 kg, line at 55 cm) | Tips with the new one | Same, uphill 20 degrees | If the barrel stays **up** | Safe pull, two thirds | Needed on 30 degrees, dead wheels |
+| Rover | Tips today (6 kg, line at 55 cm) | Tips with the new one | Same, uphill 20 degrees | If the barrel stays **up** | Safe pull, two thirds | Needed on 30 degrees, freely rolling wheels |
 |---|---|---|---|---|---|---|
 | 5 kg | 29 N | **54 N** | 74 N | 20 N | 36 N | 38 N |
 | 10 kg | 43 N | **116 N** | 152 N | 42 N | 77 N | 71 N |
 
-The project's own older sum gives 27 and 40 N for today, close to mine. Guessed rover: 30 cm between the axles, weight in the middle, front edge 5 cm ahead of the front axle. **A 5 kg rover is only just enough.** The last column but two shows why the hinge matters: if it jams, the new one is worse than the old one.
+The project's own older sum gives 27 and 40 N for today, close to mine. Guessed rover: 30 cm between the axles, weight in the middle, front edge 5 cm ahead of the front axle. *Corrected on 24 December: the last column takes a drag of 0.2, that is freely rolling wheels, not dead ones. With locked wheels it is much more, see `../which_ground/WHICH_GROUND.md`, section 4.* **A 5 kg rover is only just enough.** The last column but two shows why the hinge matters: if it jams, the new one is worse than the old one.
 
 ## 8. What would have to be bought (next version only)
 

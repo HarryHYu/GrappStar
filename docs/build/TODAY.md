@@ -16,13 +16,13 @@ The sheet with the table: `docs/next_version/drill_bite/BITE_TEST.pdf`
 
 ### 2. Print the garden plate
 
-![The eight pieces for the garden test](today/garden_pieces.png)
+![The nine pieces for the garden test](today/garden_pieces.png)
 
 File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`
 
 Open it in Bambu Studio. Printer X2D, 0.4 nozzle, plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports. Turn nothing. Print.
 
-About 5 hours and 190 g. (15 % grid also works: 3.7 hours, 121 g.)
+About 5 hours 30 and 211 g. (15 % grid also works: 4.0 hours, 132 g.)
 
 ### 3. While it prints: one photo, five things, one ruler
 

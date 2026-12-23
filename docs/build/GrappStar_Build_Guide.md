@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 10:25 Sydney time from commit `f9ad217c`.
+Built 2026-12-24 10:40 Sydney time from commit `c79d172d`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -79,7 +79,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 3. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. 11 more screws if the rover's plate is plastic or thin metal. Inserts: 19 for the launcher, 7 for the dart, 1 more if you print the launcher's small fit test. Parts you print a second
    time in strong plastic need their inserts again (7 for the launcher, 5 for the dart): take them out of the PLA parts or use new ones, your 40 are enough. **Send the photo of the five things** (TODAY, job 3) before you melt any insert in. About 4 mm wide is right. About 5 mm wide: melt nothing in.
 4. **Springs**, safety glasses on: count them. Measure one from hook to hook, then hang 1, 2 and 3 kg of water bottles on it and measure each time.
-5. **Garden tests.** First one printed drill, by hand: [`BITE_TEST.pdf`](../next_version/drill_bite/BITE_TEST.pdf). Then the eight printed pieces: [`GARDEN_PULL_TEST.pdf`](../next_version/anchor_tests/GARDEN_PULL_TEST.pdf), pages 1 to 3, with [`PULL_FORM.pdf`](../next_version/anchor_tests/PULL_FORM.pdf). Page 4 waits, its file is being repaired. Later one drill on its motor and arm in your hand: [`T1_drill_bite.pdf`](../../testkit/protocols/T1_drill_bite.pdf), part A. Solder two 50 cm wires to the drill motor's tabs before it goes into its arm. Power: the small spare supply board set to 8.0 V, on the battery wire with the 10 A fuse ([`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf), step D3), never bare cells. Battery out before you touch the drill.
+5. **Garden tests.** First one printed drill, by hand: [`BITE_TEST.pdf`](../next_version/drill_bite/BITE_TEST.pdf). Then the nine printed pieces: [`GARDEN_PULL_TEST.pdf`](../next_version/anchor_tests/GARDEN_PULL_TEST.pdf), pages 1 to 3, with [`PULL_FORM.pdf`](../next_version/anchor_tests/PULL_FORM.pdf). Page 4 (the two fork screws) is an extra for later: its file is ready, but nothing else waits for it. Later one drill on its motor and arm in your hand: [`T1_drill_bite.pdf`](../../testkit/protocols/T1_drill_bite.pdf), part A. Solder two 50 cm wires to the drill motor's tabs before it goes into its arm. Power: the small spare supply board set to 8.0 V, on the battery wire with the 10 A fuse ([`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf), step D3), never bare cells. Battery out before you touch the drill.
 6. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit ([`docs/safety/LETTER_FIREARMS_REGISTRY.md`](../safety/LETTER_FIREARMS_REGISTRY.md) is ready to fill in). The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
 7. **Real numbers without any launcher:** [`testkit/README.md`](../../testkit/README.md). Three tests work with things from the house: how right is the scale, what soil is it, how strong is it today. The lists are on the sheets. Start the soil jar first, it stands for 2 days; the oven only with an adult. The stick shows which soil is stronger and by how much, it does not say what the dart will hold.
 8. If there is time, flash both small boards on the USB cable, no battery: [`firmware/dart/README.md`](../../firmware/dart/README.md) and [`firmware/base/README.md`](../../firmware/base/README.md), parts A to C.
@@ -119,7 +119,7 @@ I guessed these because nobody has measured them. If one is wrong, only the part
 | Size of the wiper motor's gearbox and white wheel | 71.4 mm across, wheel 7 mm deep | the parts of files 7 and 9 that touch the motor | the photos |
 | Strength of the wiper motor | 6 N m, that is 4 kg on the scale | less than 2.2 kg on the scale: two springs instead of three | the scale test on the second building sheet |
 | Number and strength of the springs | 2 or 3, 4 N to open them and 11.4 N more per 10 cm | distance and pull: about 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs | section 2, step 4 |
-| The drill tip bites in your soil at 150 g | worked out by hand | only the two drills | garden test |
+| The drill tip bites in your soil at 150 g | open: two sums disagree | the drills, maybe the whole anchor | the 20 minute drill test |
 | Size of the dart's small battery board | 40.8 x 8 x 2.1 mm, from the shop's page | its pocket in the frame | hold a ruler to it |
 | Size of the brass inserts | 4 mm wide, 5 mm long | all insert holes (one number each) | hold one to a ruler |
 | Where the thread stops on the drill motors | within 2.5 mm of the box | the nut's place | run sheet step 4.14 |
@@ -3598,7 +3598,7 @@ A1, A5 and part B belong to the dart, the others to the base. Neither waits for 
 
 | Step | What | Sheet | Go on when |
 |---|---|---|---|
-| B1 | One drill in your hand | `testkit/protocols/T1_drill_bite.pdf`, part A | it pulls itself in within about 5 s at 150 g in soft soil |
+| B1 | One drill in your hand | `testkit/protocols/T1_drill_bite.pdf`, part A | past 2 cm and still going within 40 s, at 150 g in soft soil |
 | B2 | It turns itself upright and drills in | `BENCH_TEST.md` step 9 | upright from its back and both sides, `ANCHORED`, comes out again after `RELEASE` |
 | B3 | How hard can you pull | `kedge/DART_PULLTEST.md` test 2 | you know the lowest pull that moved it, for each soil |
 

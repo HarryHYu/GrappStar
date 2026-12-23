@@ -73,7 +73,7 @@ def three_doors():
              ("HALF", "Only with more push, or only in a bed dug today.", R + "/docs/next_version/drill_bite/tips.png", (150, 60, 1235, 630), "three drill ends, 1.4 h. Road B, with dry sand in reach: also the scoop, 4.4 h",
               "Measure why with the rod. Then try three ends side by side.", "PLAN_HALF"),
              ("NO", "Not even at 1 kg, also not in the bed. Check first: turned the right way?", R + "/docs/next_version/anchor_tests/img/pieces.png", None, "three drill ends, 1.4 h. With dry sand in reach: also the scoop, 4.4 h",
-              "Wire nothing. Pull other shapes out of the garden, 44 times.", "PLAN_NO")]
+              "Wire nothing. Pull other shapes out of the garden, 58 times.", "PLAN_NO")]
     for i, (name, when, fn, crop, prints, do, page) in enumerate(doors):
         x = m + i * (w + gap); cx = x + w / 2
         c.setLineWidth(1.6); c.setStrokeColor(colors.black); c.line(PW / 2, PH - 214, cx, top + 7)

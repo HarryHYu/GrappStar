@@ -30,7 +30,7 @@ def words():
     for f in (CARD, GARDEN, BITE, f"base/print_sets/ready/{PLATE}.3mf"):
         assert os.path.exists(os.path.join(ROOT, f)), f
     g_md = open(os.path.join(ROOT, GARDEN_MD), encoding="utf-8").read()                    # settings, time and weight as the guide of the garden test says them
-    for w in ("**0.28 mm**", "**4 walls**", "**15 % grid**", "**brim 5 mm**", "**no supports**", "**3.7 hours and 121 g**"):
+    for w in ("**0.28 mm**", "**4 walls**", "**15 % grid**", "**brim 5 mm**", "**no supports**", "**4.0 hours and 132 g**"):
         assert w in g_md, ("the guide of the garden test has changed", w)
     now = dict(
         title="Today: one drill, two prints, five photos",
@@ -40,9 +40,9 @@ def words():
                ["Take one printed drill of the dart, a ruler, a phone. No motor.",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
                 f"The sheet with the table: `{BITE}`"]),
-              ("Print the garden plate", ("garden_pieces.png", "The eight pieces for the garden test"),
+              ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
                [f"File: `{GARDEN}`", "Open it in Bambu Studio. Printer X2D, 0.4 nozzle, plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports. Turn nothing. Print.",
-                "About 5 hours and 190 g. (15 % grid also works: 3.7 hours, 121 g.)"]),
+                "About 5 hours 30 and 211 g. (15 % grid also works: 4.0 hours, 132 g.)"]),
               ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
                [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.",
                  "Put a ruler beside them.", "Phone straight above, 40 cm high. One photo. You measure nothing."]]),

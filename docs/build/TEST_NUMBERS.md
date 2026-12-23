@@ -5,7 +5,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 ## Which test first?
 
 - **One free hour:** 1. the drill test by hand, 20 minutes (`BITE_TEST.pdf`). 2. the rod on the same spot, 30 minutes (`NAIL_TEST.pdf`): it says why. 3. start the garden plate and the soil jar, 10 minutes.
-- **One free afternoon:** 1. the drill test, if it is not done. 2. garden test, rounds 1 to 12: stick against screw, 24 pulls. 3. garden test, rounds 16 to 20: 20 pulls with the other four pieces.
+- **One free afternoon:** 1. the drill test, if it is not done. 2. garden test, rounds 1 to 12: thick stick, long screw, middle stick, 36 pulls. 3. garden test, rounds 16 to 20: 20 pulls with the other four pieces.
 - **One free day:** 1. drill test and rod in both grounds. 2. garden test, rounds 1 to 12, then 16 to 25. 3. only with dry sand in reach: the short sand test, 15 pulls. Without sand: plate and ploughs in a bed dug that day.
 
 ## The same everywhere
@@ -45,13 +45,15 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | From one pull to the next: garden and sand pieces | **40 cm** | GARDEN_PULL_TEST.md, ONE_MORNING.md, SAND_DAY.md, anchor_c/TEST_SHEET.pdf |
 | From one pull to the next: dart and wooden stick | **0.5 m** | T2_pull_out.md, T9_stick.md, WEEKEND_TEST.md, DART_PULLTEST.md |
 | Scale check: 2 litres of water show | **2 kg** | GARDEN_PULL_TEST.md, ONE_MORNING.md, SAND_DAY.md, anchor_c/TEST_SHEET.pdf |
-| Morning: rounds, pulls of stick and screw | **12 / 24** | GARDEN_PULL_TEST.md, PLAN_YES.md, PLAN_HALF.md, PLAN_NO.md |
+| Morning: rounds, pulls of the three pieces | **12 / 36** | GARDEN_PULL_TEST.md, PLAN_YES.md, PLAN_HALF.md, PLAN_NO.md |
 | The same in the paper's page: pulls level, straight up | **24 / 6** | ONE_MORNING.md |
 | Afternoon, short: rounds, pulls | **16 / 20 / 20** | GARDEN_PULL_TEST.md, PLAN_YES.md, PLAN_HALF.md, PLAN_NO.md |
-| Morning and short afternoon together | **44 pulls** | PLAN_NO.md, THREE_DOORS.pdf |
+| Stop: steel tent peg or big nail from the house | **6 kg** | GARDEN_PULL_TEST.md, PULL_FORM.pdf, core.js |
+| Stop: thick stick in a screw hole | **15 kg** | PULL_FORM.pdf, core.js |
+| Morning with the two pulls in a screw hole, and short afternoon together | **58 pulls** | PLAN_NO.md, THREE_DOORS.pdf |
 | Pulls with the dart and with the plough in each soil | **10** | T2_pull_out.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md |
 | Sand test, short: rounds, pulls | **5 / 15** | SAND_DAY.md |
-| Garden plate at 15 % inside: hours, weight | **3.7 / 121 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, TODAY.md, ONE_MORNING.md |
+| Garden plate at 15 % inside: hours, weight | **4 / 132 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, TODAY.md, ONE_MORNING.md |
 | Plate of the one scoop: hours, weight | **4.4 / 119 h, g** | one_scoop/TEST_SHEET.pdf, SAND_DAY.md, ONE_SCOOP.md, PLAN_HALF.md, PLAN_NO.md |
 | Small scoop for the drops: weight | **27 g** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md, SAND_DAY.md |
 | Plate of the light scoop: hours, weight | **1.7 / 59 h, g** | anchor_c/TEST_SHEET.pdf, LIGHT_SET.md |

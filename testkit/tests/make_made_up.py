@@ -114,6 +114,21 @@ def main(out=OUT):
     for i in range(30):
         n = (10, 15, 20, 25, 30, 35)[i % 6] * r.normal(0.9, 0.03)
         add("T6", part="pull", rope_on_drum_m=4, free_a=1.8, nr=i + 1, amps=round(1.8 + (n - T["winch_off"]) / T["winch_k"] * pack / 27 + r.normal(0, 0.03), 2), scale_kg=f"{shown(n / G):.2f}", shown_n=(10, 15, 20, 25, 30, 35)[i % 6])
+    # S1: the scoop digs in, S2: door HALF, road A, S3: the short point fails, the long one passes. New dice, so that the older files stay as they are
+    r = np.random.default_rng(24)
+    for shape, mid in (("scoop", 140), ("plough", 95), ("plate", 210), ("block", 28), ("small", 55), ("flat", 20)):
+        for i in range(5):
+            add("S1", material="salt", tin_l=34, tin_w=22, tin_d=4.5, friction_g=80, shape=shape, extra="none", nr=i + 1, guess=100, cup_g=round(mid * r.normal(1, 0.08)), how="" if shape in ("plate", "block") else "slid" if shape == "flat" else "dug")
+    for ground, push, lean, depths in (("bed", 150, 45, (31, 28, 9)), ("bed", 300, 45, (35, 41, 30)), ("bed", 1000, 45, (50, 44, 61)), ("bed", 150, 20, (24, 27, 22)),
+                                       ("ordinary", 150, 45, (4, 7, 23)), ("ordinary", 300, 45, (15, 26, 25)), ("ordinary", 1000, 45, (33, 38, 29)), ("ordinary", 150, 20, (3, 5, 2))):
+        for i, d in enumerate(depths):
+            add("S2", part="first", wet="moist", dents="two", ground=ground, push_g=push, lean_deg=lean, nr=i + 1, guess=2, mm10=round(d / 3), mm20=round(d / 1.6), mm40=d, going="yes" if d > 20 else "")
+    for ground, lean, k in (("ordinary", 45, 3), ("ordinary", 20, 1)):
+        for i in range(10):
+            add("S2", part="repeat", wet="moist", dents="two", ground=ground, push_g=150, lean_deg=lean, nr=i + 1, guess=5, mm10=5, mm20=12, mm40=26 if i < k else 13, going="yes" if i < k else "")
+    for tip, l in (("short", ((6, "stood", 1.8, "moved"), (10, "in", 3.1, "moved"), (5, "hole", 0.9, "moved"))), ("long", ((10, "in", 3.0, "limit"), (9, "stood", 2.8, "moved"), (10, "in", 2.7, "snapped")))):
+        for i, (d, w, kg_, e) in enumerate(l):
+            add("S3", soil_no=1, soil_kind="loam_settled", tip=tip, nr=i + 1, guess=4, depth_cm=d, stopped=w, peak_kg=kg_, ended=e)
     for t, rs in rows.items():
         names = (["part"] if sc[t]["parts"] else []) + [c["name"] for c in sc[t]["columns"]]
         with open(os.path.join(out, "MADE_UP_" + sc[t]["file"] + ".csv"), "w", newline="", encoding="utf-8") as f:

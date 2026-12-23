@@ -276,5 +276,6 @@ bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT),
         "Drill off its arm: lift the end of the paperclip out of its slot with a knife tip and pull the wire out with pliers."]),
  ("p", "**From the first build to the second build:** do all of this, only the trays may stay in. Then start the second build at step 2. The five inserts stay in. If a paperclip wire breaks, take a new one. The black body of the third build needs five new inserts."),
 ]
+if TEN: bl = R.swap(bl, R.PICTURES)
 K.sheet(R.pdf(PK, "build_in_pictures"), "The dart, round 10: how it goes together" if TEN else "The dart: how it goes together", bl)
 print("wrote", R.pdf(PK, "build_in_pictures"))

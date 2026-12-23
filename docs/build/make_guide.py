@@ -49,7 +49,7 @@ SOURCES = [
     ("base/stages/plates.json", "cad (test stages of the base, base/tools/stages.py)"),
     ("base/out/d51/BOM.md", "cad (parts list of the base)"),
     ("base/out/d51/physics/d51_physics.json", "physics (D51)"),
-    ("kedge/pack_v37/KEDGE_v37_run_sheet.pdf", "dart v37 pack"),
+    ("kedge/pack_v38/KEDGE_round10_run_sheet.pdf", "dart v37 pack"),
     ("firmware/base/WIRING.md", "fw-base"),
     ("firmware/base/README.md", "fw-base"),
     ("firmware/base/CALIBRATION.md", "fw-base"),
@@ -739,8 +739,8 @@ Never: the motor's green wire connected; a plug pulled with the battery in (only
     dart_pins = first_table_after("firmware/dart/WIRING.md", r"^Pin map")
     dart_md = f"""# Dart XIAO ESP32S3 wiring cheat sheet
 
-**Power loop plug out before any wire moves or USB goes in.** Dart v37, firmware v4.6. Full wire list with lengths:
-`kedge/pack_v37/wire_cut_list.csv`. LEFT = your left when the nose points at you.
+**Power loop plug out before any wire moves or USB goes in.** Dart v37, firmware v4.7. Full wire list with lengths:
+`kedge/pack_v38/wire_cut_list.csv`. LEFT = your left when the nose points at you.
 
 {dart_pins or placeholder("firmware/dart/WIRING.md", "fw-dart")}
 
@@ -756,7 +756,7 @@ SLP, FLT. Motor row: GND, VIN, BOUT1, BOUT2, AOUT2, AOUT1, AISEN, BISEN. VIN is 
 
 Directions: key 1, deploy shaft ANTICLOCKWISE seen from the left; key 2, leg shaft CLOCKWISE seen from the left; key 3, from the
 motor's back end: left drill ANTICLOCKWISE, right drill CLOCKWISE. Wrong: swap that motor's two leads. VTX antenna on
-before any power.
+before any power. The loop plug never goes into the 3-pin charge socket: that one is the bare cells and wears a cap.
 """
     cmd_md = """# Commands cheat sheet
 

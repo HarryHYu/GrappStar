@@ -763,28 +763,67 @@ const SPOILS = ["The scale froze or slipped", "Somebody touched it", "I typed th
 /* The page itself: keeping, screens, charts, copying. The sums stand in enter_sums.js, the words in enter_words.js. */
 const KEY = "grappstar_testkit_1", $ = id => document.getElementById(id), $app = $("app"), $act = $("act"), $bar = $("bar");
 const empty = () => ({ rows: {}, same: {}, part: {}, plan: {}, ticks: {}, ready: {}, soils: [], jar: {}, draft: null, who: "" });
-let data = empty(), real = null, canStore = false, at = { s: "home" }, just = null, touched = new Set();      /* touched: tries that are new or changed since the last copy */
+let data = empty(), pdata = null, real = null, canStore = false, at = { s: "home" }, just = null, touched = new Set();      /* touched: tries that are new or changed since the last copy */
 
 /* ---- where are we? In a frame no download, no file picker and no sharing can be trusted, so they are not offered there */
 const FRAMED = (() => { try { return window.self !== window.top || (/^http/.test(location.protocol) && window.origin === "null"); } catch (e) { return true; } })();
 const practice = () => real !== null;
 
 /* ---- keeping the numbers on this phone */
-function readStore() { try { return JSON.parse(window.localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
-function load() {
-  try { window.localStorage.setItem(KEY + "_try", "1"); window.localStorage.removeItem(KEY + "_try"); canStore = true; } catch (e) { canStore = false; }
-  const d = canStore ? readStore() : null;
+/* KEEP TWICE begin. One text, the same in every page (testkit/tests/keep_twice_test.js compares). Source: testkit/tools/keep_twice.js
+   Why: when a page is opened as a file, localStorage sometimes answers "empty" for a whole visit although the numbers are there (seen in 1 of 4 to 1 of 10 fast
+   reloads, Chromium). A page that then saves writes over everything. So: keep the text in localStorage AND in IndexedDB, count the saves, take the newer one,
+   and write nothing before both were asked. read(): what localStorage says now. write(text): keep it. better(text): called when the other store knows more.
+   both(mine, theirs): optional, joins two texts when a second open page has saved. state(ok): can this browser keep anything? */
+function keepTwice(KEY, better, state, both) {
+  "use strict";
+  var N = KEY + "#n", n = 0, ready = false, waiting = null, line = Promise.resolve();
+  function ls(f) { try { return f(window.localStorage); } catch (e) { return null; } }
+  function db(f) {
+    var work = new Promise(function (yes, no) {
+      var q = window.indexedDB.open("keep_twice:" + KEY, 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("s"); }; q.onerror = q.onblocked = function () { no(q.error); };
+      q.onsuccess = function () { var d = q.result, out, t; try { t = d.transaction("s", "readwrite"); } catch (e) { d.close(); no(e); return; }
+        t.oncomplete = function () { d.close(); yes(out); }; t.onerror = t.onabort = function () { d.close(); no(t.error); };
+        var s = t.objectStore("s"), g = s.get("a"); g.onsuccess = function () { out = f(g.result || null, s); }; };
+    });
+    return Promise.race([work, new Promise(function (_, no) { setTimeout(function () { no(new Error("slow")); }, 4000); })]);
+  }
+  function lsWrite(t) { return !!ls(function (l) { l.setItem(KEY, t); l.setItem(N, String(n)); return l.getItem(KEY) === t; }); }
+  function write(t) {
+    if (!ready) { waiting = t; return; }
+    var was = n; n = was + 1; var a = lsWrite(t), mine = n;
+    line = line.then(function () { return db(function (o, s) { var x = t, k = mine; if (o && o.n > was && both) { x = both(t, o.t); k = o.n + 1; } else if (o && o.n >= k) k = o.n + 1; s.put({ n: k, t: x }, "a"); return { n: k, t: x }; }); })
+      .then(function (r) { if (r.n > n) n = r.n; if (r.t !== t && mine + 1 >= n) { lsWrite(r.t); better(r.t); } state(true); }, function () { state(a); });
+  }
+  var first = db(function (o) { return o; }).then(function (o) { return { o: o, ok: true }; }, function () { return { o: null, ok: false }; }).then(function (r) {
+    var m = +ls(function (l) { return l.getItem(N); }) || 0, here = ls(function (l) { return l.getItem(KEY); }), can = r.ok || !!ls(function (l) { l.setItem(KEY + "#try", "1"); var y = l.getItem(KEY + "#try") === "1"; l.removeItem(KEY + "#try"); return y; });
+    n = Math.max(m, r.o ? r.o.n : 0); ready = true; state(can);
+    if (r.o && (here === null || r.o.n > m)) { waiting = null; better(r.o.t); }                    /* localStorage was blind or old */
+    else if (waiting !== null) { var w = waiting; waiting = null; write(w); } else if (here !== null && !r.o && r.ok) write(here);      /* numbers of the older page: make the second copy */
+  });
+  return { read: function () { return ls(function (l) { return l.getItem(KEY); }); }, write: write, done: function () { return first.then(function () { return line; }); } };
+}
+/* KEEP TWICE end */
+let KEPT = null;
+const readStore = () => { try { return JSON.parse(KEPT.read() || "null"); } catch (e) { return null; } };
+function take(d) {
   if (d && typeof d === "object") Object.keys(data).forEach(k => { if (d[k]) data[k] = d[k]; });
   SCHEMA.tests.forEach(t => (data.rows[t.id] || []).forEach(r => { if (!r.row_id) r.row_id = newId(); }));
 }
-function save() {
-  if (practice()) return;
-  try {
-    const d = readStore();                                             /* a second open tab may have added tries: none may vanish */
-    if (d && d.rows) Object.keys(d.rows).forEach(t => { const have = new Set(rows(t).map(r => r.row_id)); d.rows[t].forEach(r => { if (r.row_id && !have.has(r.row_id)) rows(t).push(r); }); });
-    window.localStorage.setItem(KEY, JSON.stringify(data)); canStore = true;
-  } catch (e) { canStore = false; }
+/* a second open page may have added tries: none may vanish */
+function join(d) { if (d && d.rows) Object.keys(d.rows).forEach(t => { const have = new Set(rows(t).map(r => r.row_id)); d.rows[t].forEach(r => { if (r.row_id && !have.has(r.row_id)) rows(t).push(r); }); }); }
+function load() {
+  KEPT = keepTwice(KEY, t => {                                         /* the second copy knows more than this visit saw: put it in front, keep what was typed since */
+    let d = null; try { d = JSON.parse(t); } catch (e) { return; } const was = practice() ? real.data : data, mine = JSON.parse(JSON.stringify(was.rows)), p = practice(); if (p) data = real.data;
+    take(d); join({ rows: mine }); if (p) { real.data = data; data = pdata; } else if (at.s === "home" || at.s === "sheet") render(true);
+  }, ok => { if (ok === canStore) return; canStore = ok; if (at.s === "home") render(true); }, (mine, theirs) => {
+    const a = JSON.parse(mine), b = JSON.parse(theirs); Object.keys(b.rows || {}).forEach(t => { a.rows[t] = a.rows[t] || []; const have = new Set(a.rows[t].map(r => r.row_id)); b.rows[t].forEach(r => { if (r.row_id && !have.has(r.row_id)) a.rows[t].push(r); }); }); return JSON.stringify(a);
+  });
+  try { window.localStorage.setItem(KEY + "_try", "1"); window.localStorage.removeItem(KEY + "_try"); canStore = true; } catch (e) { canStore = false; }
+  take(readStore());
 }
+function save() { if (practice()) return; join(readStore()); KEPT.write(JSON.stringify(data)); }
 window.addEventListener("beforeunload", e => { if (!canStore && touched.size && !practice()) { e.preventDefault(); e.returnValue = ""; } });
 
 let LAST = null;                                                        /* the newest sums, for the scale and the phone clock in the lists */
@@ -1315,6 +1354,7 @@ const SCREENS = {
     bar("Garden tests", { top: true });
     const n = total(), A = ana(), T2 = board2(), done2 = T2.reduce((a, s) => a + s.b.done, 0), goal2 = T2.reduce((a, s) => a + s.b.goal, 0);
     put(notKept());
+    if (canStore && !practice() && n) put(el("p", { "class": "look", id: "tonight", text: "These numbers live only on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. Press Copy tonight" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") }));
     put(el("h1", { text: n ? plural(n, "tries") + " measured." : practice() ? "Practice as much as you like." : "Nothing is measured yet. Your number is what is missing." }));
     const d = data.draft;
     if (d && TESTS[d.id]) put(btn("Go on with your " + one(cfg(d.id, d.part).unit) + ": " + TESTS[d.id].name, () => go("try", { id: d.id, part: d.part }), { "class": "main", id: "resume", style: "flex:none" }));
@@ -1324,7 +1364,7 @@ const SCREENS = {
     put(more("What this page does with your numbers", false,
       el("p", { text: "The predictions were worked out and written down before the first pull. Nobody can change them here." }),
       el("p", { text: "Every try stays. A spoiled one gets a reason and is not counted, but it stays in the list. A typing mistake can be put right, and the old number stays beside the new one." }),
-      el("p", { text: "Nothing is sent anywhere. " + (canStore ? "The numbers stay in this browser on this phone. Some phones empty that after a week, so copy everything every evening." : "This page cannot keep them, so copy them.") }),
+      el("p", { text: "Nothing is sent anywhere. " + (canStore ? "The numbers live only in this browser on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. So copy everything every evening." : "This page cannot keep them, so copy them.") }),
       practice() ? null : btn("Practice first, with invented numbers", startPractice, { id: "practice", style: "text-align:center;font-weight:700" })));
     nav("home");
   },
@@ -1880,7 +1920,7 @@ function wordsOf(md, id) {
 }
 
 /* ---- practice: its own numbers, only in memory, no way out */
-function startPractice() { real = { data, touched }; data = empty(); touched = new Set(); at = { s: "home" }; render(); }
+function startPractice() { real = { data, touched }; data = pdata = empty(); touched = new Set(); at = { s: "home" }; render(); }
 function endPractice() { if (!real) return; ({ data, touched } = real); real = null; at = { s: "home" }; render(); }
 $("endpractice").addEventListener("click", endPractice);
 function inventRest(id, part) {

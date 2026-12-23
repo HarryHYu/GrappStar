@@ -1,0 +1,50 @@
+{
+ "0_PLA_fit_coupon": {
+  "time_h": 3.52,
+  "grams": 67.5,
+  "supports": true,
+  "errors": []
+ },
+ "0b_TPU_fit_coupon_rings": {
+  "time_h": 0.26,
+  "grams": 3.3,
+  "supports": false,
+  "errors": []
+ },
+ "0c_PLA_socket_test": {
+  "time_h": 0.11,
+  "grams": 1.2,
+  "supports": false,
+  "errors": []
+ },
+ "A_PPA-CF_real": {
+  "time_h": 6.58,
+  "grams": 98.5,
+  "supports": true,
+  "errors": []
+ },
+ "C_PETG_case": {
+  "time_h": 1.64,
+  "grams": 15.5,
+  "supports": true,
+  "errors": []
+ },
+ "D_TPU_nose_clamps": {
+  "time_h": 0.62,
+  "grams": 7.1,
+  "supports": false,
+  "errors": []
+ },
+ "E_PLA_augers": {
+  "time_h": 1.04,
+  "grams": 14.4,
+  "supports": true,
+  "errors": []
+ },
+ "T_PLA_test_build": {
+  "time_h": 9.36,
+  "grams": 144.8,
+  "supports": true,
+  "errors": []
+ }
+}

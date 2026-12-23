@@ -163,13 +163,15 @@ def shot(p, pitch, pad_n):
 
 
 E_TPU = (30.0, 60.0)      # MPa, stiffness of printed TPU 95A: soft and hard end
+E_FAST = 100.0            # the same in a blow of a few milliseconds, or a harder TPU: only for the strength checks (physics/holds.py)
+BUMP_WALL = 3.5           # mm, wall of the bumper's rings (cad/parts/launch_d54.BUMP_T)
 
 
 def bumper(e_j, E):
-    """The two TPU bumpers (each two rings behind each other, outside d 28, wall 4, 23 high) taking e_j joules: ring
+    """The two TPU bumpers (each two rings behind each other, outside d 28, wall BUMP_WALL, 23 high) taking e_j joules: ring
     formula, travel (mm) and peak force (N) of both together; past 24 mm the rings close and the force climbs."""
-    D = 28.0 - 4.0
-    ring = E * 23.0 * 4.0 ** 3 / 12.0 / (0.149 * (D / 2) ** 3)            # N/mm of one ring pressed flat
+    D = 28.0 - BUMP_WALL
+    ring = E * 23.0 * BUMP_WALL ** 3 / 12.0 / (0.149 * (D / 2) ** 3)            # N/mm of one ring pressed flat
     k = 2 * ring / 2.0
     x = math.sqrt(2.0 * e_j * 1000.0 / k)
     if x > 24.0:                                      # beyond: twice as stiff (the arms of the rings come together)
@@ -288,9 +290,9 @@ def case(ns):
     pre = round(ns * (SPRING_F0 + SPRING_K * SPRING_PRE), 1)
     w_pull = ns * (SPRING_F0 * STOP_TRAVEL_MM + SPRING_K * (SPRING_PRE * STOP_TRAVEL_MM - STOP_TRAVEL_MM ** 2 / 2)) / 1000.0
     dem = r["ke_carriage_j"] + w_pull
-    soft, hard = bumper(dem, E_TPU[0]), bumper(dem, E_TPU[1])
+    soft, hard, fast = bumper(dem, E_TPU[0]), bumper(dem, E_TPU[1]), bumper(dem, E_FAST)
     stop = dict(carriage_kg=p.launch["carriage_mass"], ke_carriage_j=round(r["ke_carriage_j"], 2), spring_pull_j=round(w_pull, 2),
-                demand_j=round(dem, 2), soft_tpu=soft, hard_tpu=hard, peak_force_n=hard["peak_n"], room_mm=40.0,
+                demand_j=round(dem, 2), soft_tpu=soft, hard_tpu=hard, peak_force_n=hard["peak_n"], stiffest_tpu=fast, room_mm=40.0,
                 note="two TPU bumpers; the rings are fully closed after about 40 mm")
 
     def cock_torque(travel_mm):

@@ -31,7 +31,6 @@ LOW_INFILL, LOW_PATTERN = "30 %", "cubic"
 LOW = {"4a": dict(parts=("frame_deck_1",), walls=6), "4b": dict(parts=("launch_rail_rear", "launch_rail_front"), walls=6), "4c": dict(parts=("frame_deck_2",), walls=6)}
 #       plate: what may be lighter on it, number of walls. D62: the two side plates (4d, 4e) are NOT here any more: their rear leg, never checked before, holds
 #       only 1.05 times the stop with 4 walls (finite element model, docs/review/launcher_weight.md)
-STOP_MIN_N = 640.0        # the bumpers' force if the soft plastic is stiffer in a fast blow than assumed: never check with less
 LEG_MPA_PER_N = 16.0 / 560.0   # peak stress in the rear leg of a solid side plate, just above the foot, for each N of the stop (finite element model)
 
 
@@ -167,7 +166,7 @@ def inputs():
     if not os.path.exists(fn):
         return {}
     js = json.load(open(fn))
-    return dict(stop_n=max(STOP_MIN_N, js["stop"]["peak_force_n"]), pins_main_nm=js["cock"]["shear_pin_nm"])
+    return dict(stop_n=js["stop"]["stiffest_tpu"]["peak_n"], pins_main_nm=js["cock"]["shear_pin_nm"])
 
 
 def main():

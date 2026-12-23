@@ -145,13 +145,20 @@ class Rover:
 
 
 # ---------------------------------------------------------------------------------------------- ground under the rover
+class Bank(E.Field):
+    """a field with one gentle slope that goes up along x near (0, 0) and runs out after about 3 m"""
+    def __init__(s, *a, deg=8.0, size=2.6, **kw): s.k, s.size = math.tan(math.radians(deg)), size; super().__init__(*a, **kw)
+    def lie(s, x, y): x, y = np.asarray(x, float), np.asarray(y, float); return s.k * x * np.exp(-(np.hypot(x, y) / s.size) ** 4)
+    def z(s, x, y, micro=True): return super().z(x, y, micro) + s.lie(x, y)
+
+
 def track_z(f, x, y, px, py, front, rough=0.55, parts=False):
     """the field's height with two pressed tracks (metres). px, py: the rover's place, front: the tracks end here"""
-    h = f.z(x, y); d = np.maximum(np.maximum(px - 0.50 - x, x - px - 0.95), np.abs(y - py) - 0.30); w = np.clip(1 - d / 0.25, 0, 1); h = h * (1 - (1 - rough) * w * w * (3 - 2 * w)); n = f._s(f.b, x, y, f.dx)
+    lie = f.lie(x, y) if hasattr(f, "lie") else 0.0; h = f.z(x, y) - lie; d = np.maximum(np.maximum(px - 0.50 - x, x - px - 0.95), np.abs(y - py) - 0.30); w = np.clip(1 - d / 0.25, 0, 1); h = h * (1 - (1 - rough) * w * w * (3 - 2 * w)); n = f._s(f.b, x, y, f.dx)
     e, g = np.clip((front - x) / 0.03, 0, 1), h
     for sd in (-1, 1):
         q = np.abs(y - py - sd * TRACK / 1000); u = np.clip((0.036 - q) / 0.012, 0, 1); u = u * u * (3 - 2 * u); z = -SINK / 1000 + 0.0016 * np.sin(x * 2 * math.pi / 0.0226) + 0.0008 * n; g = g * (1 - u) + z * u + 0.0075 * np.exp(-((q - 0.043) / 0.010) ** 2) * (0.7 + 0.5 * n)
-    return (h, g) if parts else h + (g - h) * e
+    return (h + lie, g + lie) if parts else h + (g - h) * e + lie
 
 
 def soft_ground(f, px, py, front, x0, x1, half=0.50, step=0.004, clods=9000, seed=41):

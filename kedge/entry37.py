@@ -1,9 +1,9 @@
 """Drill entry statics, v37 (22 Dec 2026): how hard do the two drill tips press on the ground, and does a gentle pull on the line help?
 Planar, quasi-static, dart upright on flat ground. The pods swing about a fixed hinge, so a tip cannot be pushed in along its own axis by the
 pod motor: the push comes from the dart's weight (the tail lifts off once the tips touch) and from the line.
-Frame: x aft from the nose tip, z up, belly at z -21. Run: python entry37.py [out37]  -> phys37/entry37.json"""
+Frame: x aft from the nose tip, z up, belly at z -21. Run: python entry37.py [out37 [phys37]]  -> phys37/entry37.json"""
 import json, math, sys
-OUT = sys.argv[1] if len(sys.argv) > 1 else "out37"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "out37"; RES = sys.argv[2] if len(sys.argv) > 2 else "phys37"
 J = json.load(open(f"{OUT}/parts.json")); P = J["P"]; M = json.load(open(f"{OUT}/mass_props.json"))
 PX, PZ, TIP = P["DRILL_X"], P.get("DRILL_PIV_Z", 9.5), P.get("POD_TIP", 102.6); DEP = P["DEPLOY_DEG"]
 _t = M["totals"]["folded"]; W = _t["mass_g"] / 1000 * 9.81; CG = (_t["cg_mm"][0], _t["cg_mm"][2])   # N, mm
@@ -34,6 +34,6 @@ def cone_d(push, q):                                     # depth at which a poin
     d = math.sqrt(4 * push / math.pi / q); return max(0, (d - 0.6) / (5.4 / 14))
 soil = {n: {f"pull {T} N": round(cone_d(solve(DEP, T)["push_along_drill_N_each"], q), 1) for T in (0, 2, 5)} for n, q in (("loose garden bed 0.1 MPa", .1), ("moist loam 0.4 MPa", .4), ("lawn 1.0 MPa", 1.0))}
 res = dict(tips_touch_at_deg=round(th0, 1), deployed_deg=DEP, dart_slides_aft_mm=round(slide), pitch_mm=12, rpm=100, feed_time_s=round(slide / (12 * 100 / 60), 1), statics=rows, point_goes_in_before_any_screwing_mm=soil)
-json.dump(res, open("phys37/entry37.json", "w"), indent=1)
+json.dump(res, open(f"{RES}/entry37.json", "w"), indent=1)
 print({k: v for k, v in res.items() if k != "statics"})
 for r in rows: print(r)

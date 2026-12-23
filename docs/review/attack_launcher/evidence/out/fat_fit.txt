@@ -1,0 +1,23 @@
+overlap in mm3 when every outline is d mm fat a side (under 1 = goes together)
+                                                     0.00     0.05     0.10     0.15
+sled in the rear rail                                 0.0      0.0      0.0     53.2
+overlap in mm3 when every outline is d mm fat a side (under 1 = goes together)
+                                                     0.00     0.05     0.10     0.15
+rear rail's lugs in the left side plate               0.0     17.0     30.9     48.6
+front rail's lugs in the left side plate              0.0     17.5     32.0     50.7
+gear axle in the l plate                              0.0      0.0      0.5     62.5
+sleeve in the l plate                                 0.0      0.0      0.0     37.6
+rear rail's lugs in the right side plate              0.0     17.0     30.9     48.6
+front rail's lugs in the right side plate             0.0     17.5     32.0     50.7
+gear axle in the r plate                              0.0      1.0      1.2     97.2
+sleeve in the r plate                                 0.0      0.0      0.0     37.6
+overlap in mm3 when every outline is d mm fat a side (under 1 = goes together)
+                                                     0.00     0.05     0.10     0.15
+collar on the coarse screw                            0.0      0.0      0.0      2.5
+drum on the shaft                                     0.0      0.0      0.0      1.2
+round plate on the shaft                              0.0      0.0      0.0     35.0
+drum's teeth in the collar's gaps                     0.0      0.0      0.0      0.0
+shaft in the frame's two walls                        0.0      0.3      5.0     30.8
+round plate in the frame                              0.0      1.8     10.7     38.3
+drum in the frame                                     0.0      0.0      0.0      0.0
+collar in the frame                                   0.0      0.0      0.0      0.0

@@ -149,9 +149,14 @@ def make():
     f = f.translate((0, 0, -f.bounding_box()[2])); P["folded_plough"] = f + f.slice(.3).hull().offset(FOOT[0], m3.JoinType.Round, 2, 48).extrude(FOOT[1])      # a thin foot to tear or cut off
     return {n: s.translate((0, 0, -s.bounding_box()[2])) for n, s in P.items()}
 def tm(s):
-    q = s.to_mesh(); v = np.asarray(q.vert_properties)[:, :3]; f = np.asarray(q.tri_verts).astype(np.int64); a, b = np.asarray(q.merge_from_vert, np.int64), np.asarray(q.merge_to_vert, np.int64)
-    if len(a): r = np.arange(len(v)); r[a] = b; f = r[f]
-    t = trimesh.Trimesh(v, f, process=False); t.remove_unreferenced_vertices(); return t
+    """mesh for the files: points rounded to 0.0001 mm and joined, so that it is still whole after a file has rounded it again"""
+    q = s.simplify(.002).to_mesh(); v = np.asarray(q.vert_properties, np.float64)[:, :3]; f = np.asarray(q.tri_verts).astype(np.int64); v, k = np.unique(np.round(v, 4), axis=0, return_inverse=True); f = k.reshape(-1)[f]
+    f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]; t = trimesh.Trimesh(v, f, process=False); t.remove_unreferenced_vertices(); return t
+def bad_edges(fn):
+    """edges in a finished file that do not belong to exactly two faces, points joined at 0.001 mm as strict programs do"""
+    from collections import Counter
+    m = trimesh.load(fn, force="mesh"); _, k = np.unique(np.round(m.vertices, 3), axis=0, return_inverse=True); f = k.reshape(-1)[m.faces]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    e = np.sort(np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1); return sum(n != 2 for n in Counter(map(tuple, e)).values())
 
 
 def one(s, layer=.2):
@@ -172,10 +177,10 @@ def one(s, layer=.2):
 PLACE = dict(thick_stick=(70, 170), long_screw=(110, 170), wide_screw=(155, 170), dart_drill=(70, 125), thin_stick=(105, 125), plate=(155, 118), flat_plough=(85, 28), folded_plough=(155, 55))
 FILE2 = "LONG_SCREW_TEST_plate_PLA.3mf"
 FILE = "GARDEN_PULL_TEST_plate_PLA.3mf"
-def slice_it(fn, brim=5, walls=WALLS):
+def slice_it(fn, brim=5, walls=WALLS, fill=FILL):
     """PrusaSlicer with the project's own settings: hours, grams, warnings, supports"""
     os.environ.setdefault("GRAPPSTAR_BUILD", "D51"); sys.path.insert(0, os.path.join(ROOT, "base")); from tools.stage_kit import SLICE_CFG, MATERIAL
-    cfg = dict(SLICE_CFG, **MATERIAL["PLA"]); cfg.update(perimeters=walls, fill_density=f"{FILL}%", fill_pattern="grid", layer_height=LAYER, support_material=0, brim_width=brim, brim_type="outer_only" if brim else "no_brim")
+    cfg = dict(SLICE_CFG, **MATERIAL["PLA"]); cfg.update(perimeters=walls, fill_density=f"{fill}%", fill_pattern="grid" if fill < 100 else "rectilinear", layer_height=LAYER, support_material=0, brim_width=brim, brim_type="outer_only" if brim else "no_brim")
     with tempfile.TemporaryDirectory() as d:
         open(d + "/c.ini", "w").write("\n".join(f"{k} = {v}" for k, v in cfg.items()) + "\n")
         r = subprocess.run(["prusa-slicer", "-g", "--load", d + "/c.ini", "--dont-arrange", "--output", d + "/o.gcode", fn], capture_output=True, text=True, timeout=600); log = r.stdout + r.stderr
@@ -202,8 +207,13 @@ def main():
         for n, s in put.items():                          # each alone, without brim and foot: what it weighs in the hand
             if n == "folded_plough": s = s.trim_by_plane((0, 0, 1), FOOT[1]).translate((0, 0, -FOOT[1]))
             J[n] = f"{d}/{n}.3mf"; write_3mf({n: tm(s)}, J[n])
-        with ThreadPoolExecutor(4) as ex: R = dict(zip(J, ex.map(slice_it, J.values(), [5, 8] + [0] * len(put))))
+        with ThreadPoolExecutor(4) as ex: 
+            jobs = {n: (f, {"whole plate": 5, "two": 8}.get(n, 0), FILL) for n, f in J.items()}; jobs.update({n + " solid": (f, b, 100) for n, (f, b, _) in list(jobs.items())})
+            R = dict(zip(jobs, ex.map(lambda q: slice_it(q[0], q[1], fill=q[2]), jobs.values())))
     o["slicer"] = R["whole plate"]; o["slicer_long_screws"] = R["two"]; print(R["two"])
     for n in P: o["pieces"][n]["grams"] = R[n]["grams"]; o["pieces"][n]["slicer_warnings"] = R[n]["warnings"]
+    o["bad_edges_in_the_files"] = {os.path.basename(f): bad_edges(f) for f in sorted(__import__("glob").glob(HERE + "/stl/*.stl")) + [fn, f"{HERE}/{FILE2}"]}; print(o["bad_edges_in_the_files"])
+    for n in P: o["pieces"][n]["grams_solid"] = R[n + " solid"]["grams"]
+    o["slicer_solid"], o["slicer_long_screws_solid"] = R["whole plate solid"], R["two solid"]; print("SOLID", o["slicer_solid"], o["slicer_long_screws_solid"], {n: R[n + " solid"]["grams"] for n in P})
     print(json.dumps(o["slicer"], indent=1)); print({n: q["grams"] for n, q in o["pieces"].items()}, o["least_room_mm"], o["on_the_bed"]); json.dump(o, open(f"{HERE}/checks.json", "w"), indent=1)
 if __name__ == "__main__": main()

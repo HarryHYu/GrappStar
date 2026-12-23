@@ -81,3 +81,11 @@ def test_drill_is_the_darts_drill():
         assert abs(r[0][1] - r[1][1]) < .35 and abs(r[0][0] - r[1][0]) < .35, (up, r)
 def test_table_in_the_guide_is_the_prediction():
     import make_guide as M; t = open(K + "/GARDEN_PULL_TEST.md").read(); assert M.table() in t
+def test_files_are_whole_for_strict_programs():
+    import glob, pieces as Q
+    F = glob.glob(K + "/stl/*.stl") + glob.glob(K + "/*.3mf"); assert len(F) == 12
+    for f in F: assert Q.bad_edges(f) == 0, f
+def test_solid_print():
+    c = json.load(open(K + "/checks.json"))
+    for k in ("slicer_solid", "slicer_long_screws_solid"): assert not c[k]["supports"] and not c[k]["warnings"] and not c[k]["errors"]
+    assert c["slicer_solid"]["grams"] > sum(q["grams_solid"] for q in c["pieces"].values()) - 1

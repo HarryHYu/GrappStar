@@ -5,7 +5,7 @@ python -m tools.build_order [OUT]        (GRAPPSTAR_BUILD=D51)
 
 A move = (name, moving parts, parts not there yet, path). A path is a list of legs (rotation axis point, axis, degrees, shift), the
 position is interpolated along each leg. Overlaps the assembly allows in the finished state count too, so soft parts that are
-pressed on (bumpers, fingers) are left out. Prints one line per move; exit 1 when something is in the way (LIMIT mm3)."""
+pushed on straight (bumpers, fingers) are left out. Prints one line per move; exit 1 when something is in the way (LIMIT mm3)."""
 from __future__ import annotations
 
 import fnmatch
@@ -102,7 +102,7 @@ def moves(P):
     return out
 
 
-def screws(P):
+def screws(P, asm_world):
     """Every screw with the machine as far as it is built at that moment: (name, head's place, direction out, parts there)."""
     import launch as LA
     import launch_d54 as D
@@ -126,6 +126,15 @@ def screws(P):
         for u in us:
             for sg in (1, -1):
                 out.append((f"rail screw u {u:g} side {sg}", r((u, sg * (D.YP - 5.0), D.W_SCR)), d((0, sg, 0)), launcher))
+    # D59: the screws that took the place of the bits of filament
+    for sx in (1, -1):
+        out.append((f"gear axle flange {sx:+d}", r((n["cd"] + sx * D.STUB_SCR_R, -D.YP - 3.0, 0.0)), d((0, -1, 0)), launcher))
+    ue = D.ear_u(P)
+    for sg in (1, -1):
+        out.append((f"bumper side {sg:+d}", r((ue - D.STP_H / 2, sg * (D.BUMP_Y + D.BUMP_OD / 2 - 4.0), D.STP_W)), d((0, sg, 0)), launcher + sled))
+    for sg in (1, -1):
+        for nm, u in (("yoke", n["u_c_home"] + D.PIN_S), ("front rail", D.gate_pin_u(P))):
+            out.append((f"spring pin {nm} side {sg:+d}", r((u, sg * D.KEEP_Y, D.WING_TOP)), d((0, 0, 1)), launcher + sled + ["launch_pin_*"]))
     for nm in ("seated", "home"):
         u, sg, w = D.sw_root(P, nm)
         out.append((f"lever {nm}, foot", r((u, sg * (D.Y1W + 0.2 + D.SW_B), w)), d((0, sg, 0)), launcher + sled))
@@ -135,6 +144,14 @@ def screws(P):
     for y, w in D.WINCH_SCREWS:
         t = W.FR_LUG if y > 0 else W.FR_FRONT
         out.append((f"winch frame y {y:g}", r((D.U_REAR - 3.2, y, w)), d((-1, 0, 0)), deck + launcher + sled + winch))
+    Mw = asm_world["winch_shaft"]
+    q = tf.apply(Mw, np.array([[0.0, W.HEX_AF / 2 + 3.0, W.GEAR_SCR_Y - 0.0]], float))[0]
+    v = np.asarray(Mw)[:3, :3] @ np.array([0.0, 1.0, 0.0])
+    out.append(("winch gear hub", tuple(q), tuple(v), deck + launcher + sled + winch))
+    for x, z in (W.N(P)["row"][0], W.N(P)["row"][-1]):
+        out.append((f"gear bar x {x:.0f}", (x, W.BAR_Y[0], z), (0, -1, 0), deck + launcher + sled + winch + box + ["winch_bracket", "winch_idler_*"]))
+    for nm, yc, back in W.fingers(P):
+        out.append((f"soft finger {nm}", r((W.N(P)["u_block"] - W.FR_FRONT - back - 3.0, yc, W.FIN_FOOT)), d((-1, 0, 0)), ["winch_frame", "winch_finger_*"]))
     M = EB.E.place_bay(dict(layout={}, main=""), [], P.FRAMEWORK["ebay"], None)
     b = lambda q: tuple(tf.apply(M, np.array([q], float))[0][:2])
     out.append(("box tab", (*b((*EB.TAB_SCREW, 0)), dz + EB.TAB[3]), (0, 0, 1), deck + launcher + sled + winch + box))
@@ -189,7 +206,7 @@ def main():
             print(f"        {a} hits {b}: {v:.1f} mm3 at position {i}, {bb}")
         rep.append(dict(move=name, ok=not r, hits=[dict(a=a, b=b, mm3=round(v, 1), at=i, box=bb) for v, a, b, i, bb in r]))
         bad += bool(r)
-    for name, at, d, there in [] if only else screws(P):
+    for name, at, d, there in [] if only else screws(P, W):
         L, by = reach(sol, at, d, _match(sol, there))
         ok = L >= MIN_DRIVER
         print(("  ok   " if ok else "  BLOCKED ") + f"screw {name}: {L:.0f} mm free" + (f" (then {by})" if by else ""))

@@ -264,7 +264,7 @@ def slice_3mf(fn, material="PLA", infill="100 %", supports=False, brim=False, wa
         cfg.update(support_material=1, support_material_auto=1, support_material_buildplate_only=0,
                    support_material_style="organic", support_material_threshold=40)
     if brim:
-        cfg.update(brim_width=5, brim_type="outer_only")
+        cfg.update(brim_width=5 if brim is True else float(brim), brim_type="outer_only")
     key, cf = _slice_key(fn, cfg), os.path.join(tempfile.gettempdir(), "grappstar_slices.json")      # same plate, same settings: same answer
     known = json.load(open(cf)) if os.path.exists(cf) else {}
     if key in known and not keep:

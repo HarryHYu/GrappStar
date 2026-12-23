@@ -130,9 +130,9 @@ def track_solid(P):
 
 
 def runner_solid(P):
-    """45 mm of the real sled with its teeth. Prints on its long edge, like the sled."""
+    """43 mm of the real sled with its teeth. Prints on its long edge, like the sled (cut between two teeth: a sliver of a tooth would start in the air)."""
     import launch_d54 as D
-    s = D.sled_solid(P) ^ box(40.0, 85.0, -60, 60, 0, 90)
+    s = D.sled_solid(P) ^ box(40.0, 83.0, -60, 60, 0, 90)
     return prim.tidy(s.translate((-40.0, 0, 0)))
 
 

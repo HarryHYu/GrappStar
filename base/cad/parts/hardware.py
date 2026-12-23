@@ -40,8 +40,15 @@ def rows(P):
     add(2, "motor plate onto the printed gearbox cover", "motor_plate", MO.BOLT_N, MO.BOLT_N, "insert in the cover", "carries the motor")
     add(2, "drive disc onto the white wheel", "motor_disc", len(MO.SCREW_A), 0, "the white nylon wheel", "with the steel pin still on the wheel they only hold the disc on")
     add(3, "bearing plate on the winch frame", "winch_bushing", len(W.BUSH_SCREW_DEG), 0, "plastic", "a peg takes the turning")
+    add(3, "the two soft fingers, through their feet into the winch frame", "winch_finger_*", 2, 0, "plastic", "they rub all the time")
+    add(5, "winch gear, from the side through its hub into the shaft", "winch_gear", 1, 0, "plastic", "the flats take the turning")
+    add(5, "bar over the gears, into the first and the last post", "winch_idler_bar", 2, 0, "plastic", "keeps the gears on and at their distance")
     add(4, "yoke onto the sled", "launch_carriage", 2 * len(D.YK_SCR_S), 2 * len(D.YK_SCR_S), "insert in the yoke", "the hardest working moving joint")
-    add(4, "side plates onto the rail", "launch_side_*", 2 * sum(len(u) for u in D.SCR_U), 0, "plastic", "square lugs take the load")
+    add(4, "side plates onto the rail", "launch_side_*", 2 * sum(len(u) for u in D.SCR_U), sum(len(u) for u in D.SCR_U), "insert in the rail on the left, plastic on the right", "square lugs take the load; the left plate comes off to change parts")
+    add(4, "axle of the big gear, through its flange into the right side plate", "launch_gear_stub", 2, 0, "plastic", "this axle carries the bearing that holds the drawn sled")
+    add(4, "spring pins, from above, 2 at the yoke and 2 at the front rail", "launch_pin_*", 4, 0, "the pin", "a pin that comes out lets a spring fly")
+    add(4, "soft bumpers, from outside into the square pegs", "launch_bumper_*", 2, 0, "plastic", "holds only their own weight")
+    add(4, "extension of the hand crank on the launch sleeve 1, crank on the extension 1", "launch_sleeve", 2, 0, "plastic", "for the tests by hand")
     add(4, "launcher's feet, front", "launch_side_*", 2 * len(D.FOOT_SCREWS_X), 2 * len(D.FOOT_SCREWS_X), "insert in the deck", "the bridges on the deck take the pull; comes off often")
     add(5, "two contact levers on the rail (3 each: foot, moving contact, fixed contact)", "launch_sw_*", 6, 0, "plastic", "no load")
     add(4, "winch frame onto the rail's rear end", "winch_frame", len(D.WINCH_SCREWS), len(D.WINCH_SCREWS), "insert in the rail", "the tow pulls on it")
@@ -50,6 +57,10 @@ def rows(P):
     add(5, "third contact lever, on the gear stand", "winch_sw_index", 3, 0, "plastic", "no load")
     add(5, "electronics box: tab on the deck 1, lid 1, bar over the ESP32 1, motor driver 2", "frame_ebay", sum(EB.HARDWARE.values()), 0, "plastic", "no load")
     return out
+
+
+PAIRS = {"launch_sw_*": ("launch_sw_home", "launch_sw_seated"), "launch_pin_*": ("launch_pin_yoke_l", "launch_pin_yoke_r", "launch_pin_gate_l", "launch_pin_gate_r"),
+         "launch_bumper_*": ("launch_bumper_l", "launch_bumper_r"), "winch_finger_*": ("winch_finger_collar", "winch_finger_drum")}
 
 
 def _names(part, parts):
@@ -65,8 +76,9 @@ def refs(P):
         keys = [r["part"]]
         if r["part"] == "launch_side_*":
             keys, s, i = ["launch_side_l", "launch_side_r"], s // 2, i // 2
-        elif r["part"] == "launch_sw_*":
-            keys, s, i = ["launch_sw_home", "launch_sw_seated"], s // 2, i // 2
+        elif r["part"] in PAIRS:
+            keys = list(PAIRS[r["part"]])
+            s, i = s // len(keys), i // len(keys)
         for k in keys:
             a, b = out.get(k, (0, 0))
             out[k] = (a + s, b + i)
@@ -153,7 +165,7 @@ def check(P, asm=None):
     for us, nm in zip(D.SCR_U, ("launch_rail_rear", "launch_rail_front")):
         for u in us:
             for sg in (1, -1):
-                if not _hole(rail[nm], (u, sg * D.Y1W, D.W_SCR), (0, sg, 0), fits.M3_TAP_D / 2, 5.0):
+                if not _hole(rail[nm], (u, sg * D.Y1W, D.W_SCR), (0, sg, 0), (fits.M3_INSERT_D if sg > 0 else fits.M3_TAP_D) / 2, 5.0):
                     out.append(f"no screw hole in {nm} at u {u}, side {sg}")
     yk = asm.parts["launch_carriage_yoke"].solid
     for sc in D.YK_SCR_S:

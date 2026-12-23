@@ -205,18 +205,25 @@ def shaft_solid(P):
          cyl(SHOULDER_R, y["cone"][1] - y["cone"][0], z=y["cone"][0], r2=FAR_R),
          cyl(FAR_R, y["shaft_end"] - y["cone"][1] + 0.01, z=y["cone"][1] - 0.01)]
     sh = prim.union(s) - prim.chamfer_ring(HEX_AF / 2 + 1.0, 10.0, 1.2, z=e, top=False)
-    return prim.tidy(sh - prim.cylX(fits.FIL_D / 2, -30, 30, y=0.0, z=GEAR_PIN_Y))
+    return prim.tidy(sh - prim.cylY((fits.M3_TAP_D + fits.HOLE_HORIZ_EXTRA) / 2, -30, 30, x=0.0, z=GEAR_SCR_Y))
 
 
-GEAR_HUB_Y0 = 27.0            # the drum gear's hub reaches here (motor side); a bit of 1.75 filament goes through it
-GEAR_PIN_Y = 31.0
+GEAR_HUB_Y0 = 20.0            # the winch gear's hub reaches here (motor side). D59: it runs in the bar over the three posts (y 28.6 to 35.6), so the
+                              # bar keeps the gears' distance and not the rail, which rocks a little on its lugs
+GEAR_SCR_Y = 24.0             # one M3 x 8 from the side through the hub into the shaft's six sided end (it was a bit of filament)
+
+
+HUB_RO = 15.0
 
 
 def gear_solid(P):
-    from cad.lib import gears
+    from cad.lib import gears, fasteners as FF
     import launch as LA
-    g = gears.spur_gear(M_G, Z_DRUM, GEAR_Y[1] - GEAR_Y[0]).translate((0, 0, GEAR_Y[0])) + cyl(15.0, GEAR_Y[0] - GEAR_HUB_Y0 + 0.01, z=GEAR_HUB_Y0)
-    g = g - LA._hex_prism(HEX_AF + 2 * fits.SLIDE, 0.0, 60.0) - prim.cylX(fits.FIL_D / 2, -30, 30, y=0.0, z=GEAR_PIN_Y)
+    g = gears.spur_gear(M_G, Z_DRUM, GEAR_Y[1] - GEAR_Y[0]).translate((0, 0, GEAR_Y[0]))
+    g = gears.bed_relief(g, prim.shapely_cs(gears.spur_profile(M_G, Z_DRUM)), GEAR_Y[1], -1.0)                  # prints gear down, hub up
+    g = g + cyl(HUB_RO, GEAR_Y[0] - GEAR_HUB_Y0 + 0.01, z=GEAR_HUB_Y0) - prim.chamfer_ring(HUB_RO + 0.01, 1.0, 1.0, z=GEAR_HUB_Y0, top=False)
+    af = HEX_AF + 2 * fits.SLIDE
+    g = g - LA._hex_prism(af, 0.0, 60.0) - prim.place(FF.m3_counterbore(9.0, head_depth=HUB_RO - af / 2 - 3.0, horizontal=True), tf.mul(tf.T(0, HUB_RO, GEAR_SCR_Y), tf.Rx(-90)))
     return prim.tidy(g)
 
 
@@ -261,6 +268,7 @@ def idler_solid(P):
     gear stand; both of its sides run on a flat ring of the stand and on the bar."""
     from cad.lib import gears
     g = gears.spur_gear(M_G, Z_IDLER, GEAR_Y[1] - GEAR_Y[0]) - cyl(POST_R + fits.RUN, 20, z=-2)
+    g = gears.bed_relief(g, prim.shapely_cs(gears.spur_profile(M_G, Z_IDLER)), 0.0)
     r, h = POST_R + fits.RUN, GEAR_Y[1] - GEAR_Y[0]
     g = g - cyl(r + 0.7, 0.71, z=-0.01, r2=r) - cyl(r, 0.71, z=h - 0.7, r2=r + 0.7)          # 0.7 x 45 deg at both ends of the bore
     return prim.tidy(g.translate((0, 0, GEAR_Y[0])))
@@ -268,20 +276,25 @@ def idler_solid(P):
 
 POST_R = 10.0                 # the gear stand's three posts the row of gears turns on
 POST_NECK = 7.0               # their ends are thinner: the bar sits against the step
-BAR_Y = (GEAR_Y[0] - 5.4, GEAR_Y[0] - 0.4)       # the bar that joins the free ends of the posts, 0.4 in front of the gears
-POST_PIN_Y = BAR_Y[0] - 1.8   # a bit of filament through the end of the first and the last post keeps the bar on (its melted heads are about d 3)
-POST_Y = POST_PIN_Y - 3.8     # the posts' ends
+BAR_Y = (GEAR_Y[0] - 7.4, GEAR_Y[0] - 0.4)       # the bar that joins the free ends of the posts and the winch gear's hub, 0.4 in front of the gears
+POST_Y = BAR_Y[1] - 3.5       # the thin ends of the posts sit in 3.8 deep round pockets of the bar; M3 x 8 through the bar into the first and the last post
 BAR_W = 30.0
 
 
 def bar_solid(P):
-    """Bar over the ends of the three posts (world): the posts cannot bend away from each other, the gears cannot come off."""
+    """Bar over the ends of the three posts and round the winch gear's hub (world): the posts cannot bend away from each other, the
+    gears cannot come off, and the winch gear keeps its distance to the last of them. Prints lying on its outer face."""
     from shapely.geometry import LineString, Point
     row = N(P)["row"]
-    poly = LineString([row[0], row[-1]]).buffer(BAR_W / 2, 32)
+    from shapely.ops import unary_union
+    D = N(P)["d"]
+    poly = unary_union([LineString([row[0], row[-1], D]).buffer(BAR_W / 2, 32), Point(*D).buffer(HUB_RO + fits.RUN + 6.5, 64)]).buffer(6.0, 16).buffer(-6.0, 16)
     b = prim.place(prim.extrude(prim.shapely_cs(poly), BAR_Y[1] - BAR_Y[0], z=0.0), tf.mul(tf.T(0, BAR_Y[1], 0), tf.Rx(90)))
     for x, z in row:
-        b = b - cylY(POST_NECK + fits.SLIDE, BAR_Y[0] - 1, BAR_Y[1] + 1, x=x, z=z)
+        b = b - cylY(POST_NECK + fits.SLIDE, POST_Y - 0.3, BAR_Y[1] + 1, x=x, z=z)
+    for x, z in (row[0], row[-1]):
+        b = b - cylY(fits.M3_CLEAR_D / 2, BAR_Y[0] - 1, BAR_Y[1], x=x, z=z)
+    b = b - cylY(HUB_RO + fits.RUN, BAR_Y[0] - 1, BAR_Y[1] + 1, x=D[0], z=D[1])
     return prim.tidy(b)
 
 
@@ -329,8 +342,9 @@ FR_FRONT = 8.0                # front wall thickness
 FR_LUG = 14.0                 # and is this thick on the left, where no wall stands behind its screw
 FR_YP = 50.0                  # the front wall reaches this far to the left (+y) and right, like the rail's flange
 CH_T = 7.0                    # cheeks
-FIN_FOOT = 30.0               # w of the pegs the rubbing fingers are pushed onto
-FIN_PEG = (3.6, 2.1, 8.0)     # half height (w), half width (y) and length of such a peg
+FIN_FOOT = 30.0               # w of the M3 x 8 that holds each rubbing finger's foot on the front wall (D59: it was only pushed onto a peg)
+FIN_T0 = 9.0                  # the foot's thickness (the screw's head sits 6 deep in it, 3 stay under it)
+FIN_RIB = 0.3                 # gap to the low rib beside the foot, which keeps it from turning
 FIN_B = 9.0                   # finger width
 FIN_T = 2.0                   # its bending part
 FIN_PRESS = 3.0               # how far the free finger would reach into the drum's rim
@@ -356,7 +370,7 @@ def frame_solid(P):
     u1 = U_D - 16.0
     y0, y1 = ch["gear"][0], ch["far"][1]
     s = [box(uf - FR_FRONT, uf, y0, FR_YP, FR_W0, 30.0), box(uf - FR_FRONT, uf, -FR_YP, FR_YP, FR_W0, 37.5), box(uf - FR_LUG, uf, 18.0, FR_YP, FR_W0, 37.5),
-         box(uf - FR_FRONT, uf, -28.0, 28.0, FR_W0, 52.4), box(u1, uf, y0, y1, FR_W0, FR_FLOOR)]
+         box(uf - FR_FRONT, uf, -28.0, 28.0, FR_W0, 51.4), box(u1, uf, y0, y1, FR_W0, FR_FLOOR)]
     prof = Polygon([(uf, FR_W0), (uf, 30.0), (uf - 13.0, 40.5), (U_D + 12.0, wd + 13.5), (U_D, wd + 16.0), (U_D - 13.0, wd + 11.0), (u1, wd), (u1, FR_W0)])
     prof = prof.union(Point(U_D, wd).buffer(17.0, 64)).intersection(Polygon([(uf, 0), (uf, 200), (u1, 200), (u1, 0)]))
     big = prof.union(Point(U_D, wd).buffer(26.0, 64)).intersection(Polygon([(uf, 0), (uf, 200), (u1 - 8.0, 200), (u1 - 8.0, 0)]))
@@ -386,8 +400,10 @@ def frame_solid(P):
     f = prim.diff(f, c)
     for nm, yc, back in fingers(P):
         if back > 0:                                                       # pad under the collar's finger
-            f = f + box(uf - FR_FRONT - back, uf - FR_FRONT + 0.1, yc - 4.7, yc + 6.0, FR_FLOOR - 0.1, 37.0)
-        f = f + finger_peg(0.0, FIN_PEG[2]).transform(np.asarray(tf.mul(tf.T(uf - FR_FRONT - back, yc, FIN_FOOT), tf.Rz(180)))[:3])
+            f = f + box(uf - FR_FRONT - back, uf - FR_FRONT + 0.1, yc - 4.7, yc + 6.6, FR_FLOOR - 0.1, 37.0)
+        ua, yr = uf - FR_FRONT - back, yc + FIN_B / 2 + FIN_RIB
+        f = f + box(ua - 3.0, ua + 0.1, yr, yr + 1.8, FR_FLOOR - 0.1, 35.0)
+        f = f - prim.place(FF.m3_tap(5.8), tf.mul(tf.T(ua, yc, FIN_FOOT), tf.Ry(-90)))
     # guide rib: the free drum cannot wander towards the collar's teeth (0.5 off the drum's face, near its rim)
     yg = y["droot"] - Y0 - 0.5
     f = f + _rail_poly([(uf - FR_FRONT + 0.1, FR_FLOOR - 0.1), (uf - FR_FRONT + 0.1, 49.0), (U_D + 26.5, 46.0), (U_D + 26.5, 38.0), (uf - FR_FRONT - 6.0, FR_FLOOR - 0.1)], yg - 6.0, yg)
@@ -403,15 +419,6 @@ def _ext_w(poly, w0, w1):
     return prim.extrude(prim.shapely_cs(Polygon(poly)), w1 - w0, z=w0)
 
 
-def finger_peg(play, length):
-    """Peg on the frame's wall (play 0) or the hole for it in the soft finger (play -0.1: it holds by itself), along +x: a
-    flat hexagon, so the hole prints without support while the finger lies on its side."""
-    h, b = FIN_PEG[0] + play, FIN_PEG[1] + play
-    c = [(-b, -(h - 1.6)), (-0.5, -h), (0.5, -h), (b, -(h - 1.6)), (b, h - 1.6), (0.5, h), (-0.5, h), (-b, h - 1.6)]
-    M = np.array([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
-    return prim.place(prim.extrude(prim.poly_cs(c), length), M)
-
-
 def fingers(P):
     """The two rubbing fingers (the same print twice): (name, middle y in the rail frame, extra pad behind its foot)."""
     y, Y0 = N(P)["y"], N(P)["Y0"]
@@ -421,17 +428,18 @@ def fingers(P):
 
 def finger_solid(P):
     """Rubbing finger (TPU, lying on its side), local (d, y, w): d from its foot's back face towards the drum axis, y across,
-    w up as in the rail frame. A stiff foot pushed onto a peg, a 2 mm bending strip, a rounded rubbing pad at the axis' height."""
+    w up as in the rail frame. A stiff foot screwed to the frame's front wall, a 2 mm bending strip, a rounded rubbing pad at the axis' height."""
+    from cad.lib import fasteners as FF
     n = N(P)
     reach = -(U_D - (n["u_block"] - FR_FRONT)) - R_FL                      # foot face to the drum's rim
     from shapely.geometry import Point, box as sbox
     from shapely.ops import unary_union
     d1 = reach + FIN_PRESS
     w_s = 41.0
-    pr = unary_union([sbox(0, FR_FLOOR + 0.6, FIN_PEG[2] + 1.0, FIN_FOOT + 5.2), sbox(0, FR_FLOOR + 0.6, 4.0, w_s), sbox(0, 35.2, d1 - 1.2, w_s), sbox(d1 - 1.2 - FIN_T, 35.2, d1 - 1.2, n["w_d"] + 3.0),
+    pr = unary_union([sbox(0, FR_FLOOR + 0.6, FIN_T0, FIN_FOOT + 5.2), sbox(0, FR_FLOOR + 0.6, 4.0, w_s), sbox(0, 35.2, d1 - 1.2, w_s), sbox(d1 - 1.2 - FIN_T, 35.2, d1 - 1.2, n["w_d"] + 3.0),
                       Point(d1 - 2.7, n["w_d"]).buffer(2.7, 32)]).buffer(1.0, 16).buffer(-2.0, 16).buffer(1.0, 16)
     f = _rail_poly(pr, -FIN_B / 2, FIN_B / 2)
-    return prim.tidy(f - finger_peg(-0.1, 60.0).translate((-1.0, 0.0, FIN_FOOT)))
+    return prim.tidy(f - prim.place(FF.m3_counterbore(FIN_T0 + 1.0, head_depth=6.0), tf.mul(tf.T(FIN_T0, 0.0, FIN_FOOT), tf.Ry(90))))
 
 
 def finger_place(P, yc, back):
@@ -542,7 +550,7 @@ def bracket_solid(P):
     for k, (x, z) in enumerate(n["row"]):
         c.append(prim.place(prim.chamfer_ring(POST_NECK + 0.01, 0.0, 1.0, z=0.0, top=True), tf.mul(tf.T(x, POST_Y, z), tf.Rx(90))))
         if k in (0, N_IDLER - 1):
-            c.append(prim.cylX(fits.FIL_D / 2, x - 20.0, x + 20.0, y=POST_PIN_Y, z=z, seg=16))
+            c.append(prim.place(FF.m3_tap(8.0), tf.mul(tf.T(x, POST_Y, z), tf.Rx(90))))
     for (x, yy) in bracket_deck_holes(P):
         c.append(FF.m3_counterbore(BR_FOOT_T + 1.0, head_depth=5.0, horizontal=True).translate((x, yy, dz + BR_FOOT_T)))
         c.append(prim.cyl(3.4, 30.0, x=x, y=yy, z=dz + BR_FOOT_T - 1.0))
@@ -616,7 +624,7 @@ def parts(P):
     add("winch_shaft", shaft_solid(P), "PPA-CF", "winch_shaft", R=tf.Rx(180), color="#3a3f45",
         notes="Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support")
     add("winch_gear", gear_solid(P), "PPA-CF", "winch_shaft", R=tf.Rx(180), color="#d97a00",
-        notes="Winch gear, 20 teeth, on the shaft's six sided end; a bit of filament through its collar holds it")
+        notes="Winch gear, 20 teeth, on the shaft's six sided end, one M3 x 8 through its hub; the hub runs in the bar over the posts")
     add("winch_collar", collar_solid(P), "PPA-CF", "winch_collar", color="#ff4f00",
         notes="Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it")
     add("winch_drum", drum_solid(P), "PPA-CF", "winch_drum", R=tf.Rx(180), color="#9aa4ae",
@@ -627,8 +635,8 @@ def parts(P):
     for k in range(N_IDLER):
         add(f"winch_idler_{k + 1}", ig, "PLA", f"winch_idler_{k + 1}", color="#2563eb",
             notes="One of three equal gears, 26 teeth, in a row between the main gear and the winch gear")
-    add("winch_idler_bar", bar_solid(P), "PLA", R=tf.Rx(-90), color="#5a5f65",
-        notes="Bar over the ends of the three posts: holds them together and keeps the three gears on; two bits of filament keep it there")
+    add("winch_idler_bar", bar_solid(P), "PLA", R=tf.Rx(90), color="#5a5f65",
+        notes="Bar over the ends of the three posts: holds them together, keeps the three gears on and the winch gear at the right distance; 2 x M3 x 8")
     add("winch_bushing", bushing_solid(P), "PPA-CF", place=tf.mul(W, tf.T(U_D, -n["Y0"], n["w_d"]), tf.Rx(-90)), R=tf.Rx(180), color="#3a3f45",
         notes="Round bearing plate at the shaft's thick end: a peg and one M3 x 8; take it off and the shaft comes out")
     add("winch_frame", frame_solid(P), "PLA", place=W, R=tf.Ry(90), rz=45.0, color="#aab4be", infill=1.0,
@@ -637,7 +645,7 @@ def parts(P):
     fi = finger_solid(P)
     for nm, yc, back in fingers(P):
         add(f"winch_finger_{nm}", fi, "TPU", place=finger_place(P, yc, back), R=tf.Rx(90), color="#e0b040",
-            notes="Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: " + (
+            notes="Soft rubbing finger, the same print twice, one M3 x 8 through its foot into the winch frame: " + (
                 "holds the collar back a little so that it screws along the shaft" if nm == "collar" else "a light brake on the drum, so the line does not overrun"))
     add("winch_bracket", bracket_solid(P), "PLA", R=tf.Rx(-90), rz=-46.0, color="#9aa4ae", infill=1.0,
         notes="Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying "
@@ -754,7 +762,7 @@ def allowed(P):
         Allow("winch_finger_collar", "winch_collar", "soft finger drawn unbent: it presses on the collar", max_vol=420.0),
         Allow("winch_finger_drum", "winch_drum", "soft finger drawn unbent: it presses on the drum's rim", max_vol=90.0),
         Allow("winch_sw_index", "drum_coupler", "the nub rides on the bumps", max_vol=2.0),
-        Allow("winch_finger_*", "winch_frame", "soft finger tight on its peg", max_vol=20.0),
+        Allow("winch_finger_*", "winch_frame", "soft finger on the wall", max_vol=2.0),
     ]
 
 

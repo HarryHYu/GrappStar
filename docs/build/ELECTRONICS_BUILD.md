@@ -12,7 +12,7 @@ Electronics only. The printed parts have their own guides (`base/stages/` for th
 Where a step depends on a printed part, it names the page.
 
 State of the sources (22 Dec 2026): dart firmware v4.6 (`firmware/dart`), dart CAD v37 of 22 Dec (`kedge/pack_v37`), base spec
-`base/spec/D51.md` with decisions up to D58, base firmware base-3.0.3 (`firmware/base`), Jetson software as in
+`base/spec/D51.md` with decisions up to D59, base firmware base-3.0.4 (`firmware/base`), Jetson software as in
 `jetson/README.md`. Every pin and voltage here was checked against the firmware source. Section 8 lists every place
 where the documents disagree and which one this guide follows.
 
@@ -731,7 +731,7 @@ Alternative: take the cells out (opening the dart) and charge them in the XTAR M
 ### 5.0 What it is and in which order
 
 One motor, one motor driver board, one computer board, a small hole board with five resistors and a capacitor, and three printed
-contacts. That is all the electronics of the base. The program is `base-3.0.3` (`firmware/base`). It has run on the bare
+contacts. That is all the electronics of the base. The program is `base-3.0.4` (`firmware/base`). It has run on the bare
 computer board only, never yet with a motor.
 
 1. On the table: 5.6 steps B1 to B12, with the bare motor. Then `firmware/base/BENCH_TEST.md` Part 1.

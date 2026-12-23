@@ -1,7 +1,7 @@
 """GrappStar mission: the whole shot from preflight back to a seated dart, with operator confirmations and fault
 handling.
 
-The base (base/spec/D51.md v3, firmware/base/PROTOCOL.md, fw base-3.0.3): one wiper motor, the direction picks the job;
+The base (base/spec/D51.md v3, firmware/base/PROTOCOL.md, fw base-3.0.4): one wiper motor, the direction picks the job;
 the rail is fixed at 34 deg. There is no aim, and a drawn spring can only be emptied by a shot.
   PREFLIGHT       base link, no fault, dart seated (or the launcher already READY), battery, dart reachable, videos,
                   a target

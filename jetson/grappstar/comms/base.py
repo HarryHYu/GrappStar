@@ -14,7 +14,7 @@ All public methods are thread safe.
   b = BaseClient("/dev/grappstar-base"); b.start()
   b.cock(); b.wait_event("READY", timeout=130)
 
-The contract is firmware/base/PROTOCOL.md (fw "base-3.0.3", base/spec/D51.md v3: one wiper motor, FORWARD cocks and
+The contract is firmware/base/PROTOCOL.md (fw "base-3.0.4", base/spec/D51.md v3: one wiper motor, FORWARD cocks and
 fires, BACKWARD winds the line on the winch drum; fixed rail). A shot is: cock (about a minute of small steps, each
 followed by a take-up of the loose line; then COCKED and READY), arm (token), fire (a few more small steps, FIRED at
 the release, then RESET). While the dart drills: creep (a gentle wind-in). After that: tow (LIMIT, holding), stop, the

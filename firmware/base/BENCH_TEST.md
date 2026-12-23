@@ -1,6 +1,6 @@
 # Base station bench test
 
-Firmware `base-3.0.3`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
+Firmware `base-3.0.4`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
 checks). This page is in two parts: **Part 1** the electronics with the bare motor, before the launcher is built; **Part 2** the
 assembled base, from rubber bands to three springs. The geometry and the safety distances for Part 2 are in
 `docs/build/TEST_PLAN.md`.

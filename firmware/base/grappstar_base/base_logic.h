@@ -20,7 +20,7 @@
 
 namespace gb {
 
-#define GB_FW_VERSION "base-3.0.3"
+#define GB_FW_VERSION "base-3.0.4"
 
 enum Fault { F_NONE, F_STALL, F_OVERCURRENT, F_ANGLE_SENSOR, F_SWITCH_DISAGREE, F_BROWNOUT, F_BAD_STATE, F_DART_STUCK, F_CURRENT_SENSOR };
 static const char* const FAULT_NAME[] = {nullptr, "STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT",
@@ -466,6 +466,12 @@ struct Base {
       if (!lowRun) { lowRun = true; lowT = now; } else if (now - lowT >= c.vbatLowMs) { raise(F_BROWNOUT, "battery sagged under load"); return; }
     } else lowRun = false;
     if (tokenLive && now - tokenT > c.armMs) { tokenLive = false; tokenExpired = true; }
+    // stopped a hair before the first tooth took the carriage, and it took it while the motor ran out: the launcher is drawn a
+    // little now, not at rest (it stayed "at rest" and every further cock was refused with SWITCH_DISAGREE)
+    if (phase == PH_REST && !w.running() && state != S_COCK && state != S_FIRE && fell(SW_HOME) && m.dir == c.cockDir && now - w.stopT < 500) {
+      seatLeadCheck();
+      m.setCock(c.homeOpenDeg + sinceEdge(SW_HOME, c.cockDir)); cockKnown = true; phase = PH_COCKING; segCock0 = 0; dirty = true;
+    }
     // SW_HOME closing while the count says drawn and no fire runs: the spring cannot let go by itself (worm and
     // backstop), so the contact is lying; trust the count, never cock or fire on it
     if ((phase == PH_COCKING || phase == PH_COCKED) && state != S_FIRE && closed(SW_HOME)) {

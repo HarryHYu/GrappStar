@@ -9,7 +9,7 @@ and release unchanged) in a few plain parts that print without support and come 
     launch_yoke                     pusher, spring arms and the dart's half pipe in one print, standing on its rear face
     launch_bumper_l, _r             TPU rings that stop the carriage (they replace 2 printed leaf spring frames)
     launch_gear_stub, launch_big_gear, launch_drive_gear, launch_sleeve, two spacers
-    launch_pin (x 4)                spring pins, each kept in by a bit of filament
+    launch_pin (x 4)                spring pins, each kept in by one M3 x 8 from above
     launch_sw_home, launch_sw_seated    the same contact lever twice
     launch_safety_bar               red bar through the rear rail in front of the cocked carriage
 
@@ -42,17 +42,19 @@ Y_SHELF, Y_LIP = 15.0, 18.0      # shelf and lip inner edges
 W_SHELF = (47.0, 53.1)           # shelf strip the sled rides on
 W_LIP = (60.1, 64.1)             # lip over the sled's edges (0.5 above it)
 SLED_W = (53.1, 59.6)            # sled edge thickness
-SLED_Y = 21.5                    # sled half width (0.5 to the walls)
+SLED_Y = 21.2                    # sled half width (0.8 to the walls: a long thin print may bow half a millimetre)
 U_REAR, U_SPLIT = -178.0, 35.0   # rail rear end, joint between the two rail pieces
-UP = (-52.0, 116.0)              # side plate's band along the rail
+UP = (-57.0, 121.0)              # side plate's band along the rail
 WP = (29.0, 63.0)
 SLEEVE_R1, SLEEVE_R0 = 15.0, 10.0    # nominal journals in the right and the left plate
 STUB_FL_R, STUB_SQ = 30.0, 30.0  # gear stub: flange radius, square in the right plate
 DIA = 12.0                       # side of the square locating bosses (standing on a corner)
 DIA_H = 5.5
 W_LOC = 47.0
-DIA_U = ((-28.0, 12.0), (57.0, 93.0))            # locating bosses of the rear and the front piece
-SCR_U = ((-9.0,), (42.5, 109.0))  # M3 x 8, w 50, straight into the rail (13 thick there): the lugs carry the load, the screws only hold the plate on
+DIA_U = ((-42.0, 24.0), (45.0, 106.0))           # locating bosses of the rear and the front piece: D59 as far apart as they go (they were 40 and 36
+                                                 # apart and the rail rocked half a degree in them, which moved the winch gear 1 mm)
+SCR_U = ((-24.0, 6.0), (62.0, 90.0))  # M3 x 8, w 50, into the rail (13 thick there), between the lugs: the lugs carry the load, the screws only hold the plate on. LEFT side: brass
+                                  # inserts (that plate comes off to change the moving parts), right side: straight into the plastic
 W_SCR = 50.0
 FLANGE_U = (U_REAR, U_REAR + 12.0)               # winch flange at the rear end
 FLANGE_W0, FLANGE_Y, FLANGE_W1 = 19.0, 50.0, 37.5   # it reaches out to |y| 50 below the yoke's lobes
@@ -79,8 +81,11 @@ TAB_S, TAB_Y, TAB_W = (86.0, 125.0), (23.0, 33.0), (79.5, 83.0)   # SW_HOME tab 
 SL_S = (-20.0, 244.0)
 RACK_Y = (-6.5, 5.0)
 LIP_L = 9.0
+RAMP_S, RAMP_W = (127.0, 146.0), 63.0            # ramp in front of the half pipe (which ends at 125): from its high end to its foot; top 0.6 under the dart's belly
 # stop
-BUMP_L, BUMP_OD, BUMP_T, BUMP_W = 60.0, 28.0, 4.0, (39.5, 62.5)
+BUMP_L, BUMP_OD, BUMP_T, BUMP_W = 63.0, 28.0, 4.0, (39.5, 62.5)
+EAR_AHEAD = 60.0                 # the ears stand this far ahead of the yoke's drawn home place. D59: the bumper is 3 longer, because the springs press the
+                                 # yoke 1 to 2 mm into it (and soft TPU gives way more overnight): too far forward the first tooth lands on a tooth
 BUMP_Y = 53.0
 STOP_TRAVEL = 24.0               # carriage travel into the bumpers the model allows for
 EAR_Y1, EAR_W, EAR_T = 65.5, (38.5, 63.0), 8.0
@@ -204,7 +209,8 @@ def _rail_mounts(us, dia):
             b = ext_y(diamond(u, W_LOC, DIA), sg * (Y1W - 1.0), sg * (Y1W + DIA_H))
             add.append(b)
         for u in us:
-            cut.append(bolt("tap", (u, sg * Y1W, W_SCR), (0, sg, 0), horizontal=True, depth=7.5))
+            cut.append(bolt("insert", (u, sg * Y1W, W_SCR), (0, sg, 0), horizontal=True, depth=6.2) if sg > 0 else
+                       bolt("tap", (u, sg * Y1W, W_SCR), (0, sg, 0), horizontal=True, depth=7.5))
     return add, cut
 
 
@@ -282,7 +288,9 @@ def _pin_hole(u, w, y_in, y_out, sg, up):
     return c + roof
 
 
-KEEP_Y = 71.6                    # |y| of the filament keeper through wing and pin
+KEEP_Y = 71.6                    # |y| of the M3 x 8 that goes from the wing's top (w 82) down into the pin (D59: it was a bit of filament, and a pin that
+                                 # comes out lets a drawn spring fly)
+WING_TOP = 82.0
 
 
 def rail_front_solid(P):
@@ -297,8 +305,9 @@ def rail_front_solid(P):
         s.append(ext_w([(ue, sg * (Y1W - 1)), (ue, sg * EAR_Y1), (ue + EAR_T, sg * EAR_Y1), (ue + EAR_T + d, sg * Y1W), (ue + EAR_T + d, sg * (Y1W - 1))],
                        *EAR_W))
         s.append(ext_u(_gate_poly(sg), ug0, ug1))
-        for w in PEG_W:                                 # two pegs per ear for the bumper
-            s.append(prim.cylX(PEG_R, ue - PEG_H, ue + 0.5, y=sg * BUMP_Y, z=w))
+        a, w = STP_A / 2, STP_W                         # one thick square peg per ear for the bumper, a screw from outside holds it on
+        s.append(B(ue - STP_H, ue + 0.5, sg * (BUMP_Y - a), sg * (BUMP_Y + a), w - a, w + a))
+        cut.append(bolt("tap", (ue - STP_H / 2, sg * (BUMP_Y + a), w), (0, sg, 0), horizontal=True, depth=7.0))
     s.append(B(ug0, ug1, -Y1W, Y1W, W_BOT - 4.0, 45.5))
     s.append(Bs(ug0, ug1, Y_SHELF, Y1W, 45.0, W_SHELF[0] + 0.1))
     add2, cut2 = _switch_host(P)
@@ -311,7 +320,7 @@ def rail_front_solid(P):
     return prim.tidy(prim.diff(r, cut))
 
 
-PEG_R, PEG_H, PEG_W = 3.5, 9.0, (45.0, 57.0)
+STP_A, STP_H, STP_W = 14.0, 9.0, 51.0       # the ear's square peg for the bumper: side, length, w of its middle
 
 
 def gate_pin_u(P):
@@ -325,8 +334,8 @@ def gate_u(P):
 
 
 def ear_u(P):
-    """Rear face of the stop ears: the bumpers are BUMP_L long and the springs hold the carriage lightly on them."""
-    return L(P)["u_c_home"] + BUMP_L
+    """Rear face of the stop ears."""
+    return L(P)["u_c_home"] + EAR_AHEAD
 
 
 def _gate_poly(sg):
@@ -344,7 +353,7 @@ SW_GAP, SW_OVER = 0.8, 0.5       # contact gap at the screws, extra push after i
 SW_PRESS = SW_GAP * SW_X / SW_XC + SW_OVER
 SW_B = 8.0                       # lever width
 SW_KEY = (12.0, 11.0, 1.5)       # recess round the root screw (both faces, so left and right are the same print)
-SW_U = dict(seated=146.0, home=184.5)            # nub place along the rail
+SW_U = dict(seated=144.5, home=181.5)            # nub place along the rail (D59: both moved back with the place where the sled rests now)
 
 
 def sw_root(P, nm):
@@ -534,6 +543,7 @@ def side_solid(P, side):
         cut.append(cyl_y(SLEEVE_R1 - fits.STEEL + fits.RUN, -YP - 9, -Y1W + 1))
         h = STUB_SQ / 2 + fits.SLIDE
         cut.append(B(n["cd"] - h, n["cd"] + h, -YP - 1, -Y1W + 1, -h, h))
+        cut += [bolt("tap", (n["cd"] + sx * STUB_SCR_R, -YP, 0.0), (0, -1, 0), depth=6.5) for sx in (1, -1)]
     return prim.tidy(prim.diff(b, cut))
 
 
@@ -651,24 +661,26 @@ def sleeve_solid(P):
     hexr = (22.0 + fits.HOLE_SLIDE) / math.sqrt(3.0)
     c = [_cup(hexr, play, y0 - 1.0, y1), prim.cyl(hexr - 0.03, hexr - 6.0, z=y1 - 0.01, r2=6.0),
          prim.cyl(6.0 + fits.RUN, 24.0, z=y1), prim.cyl(6.0 + fits.RUN, 6.2, z=y1 + 24.0 - 0.01, r2=0.2),
-         prim.chamfer_ring(af / 2 + 0.9, h1 - h0, 1.0, z=h0)]
+         prim.chamfer_ring(af / 2 + 0.9, h1 - h0, 1.0, z=h0), prim.cylY((fits.M3_TAP_D + fits.HOLE_HORIZ_EXTRA) / 2, -20.0, 20.0, x=0.0, z=HAND_SCR_Y)]
     return prim.tidy(prim.diff(b, c))
 
 
-STUB_KEEP_Y = 40.0               # a bit of filament goes through the stub here, outside the left plate (which ends at 38)
+STUB_END_Y = 40.5                # the stub's thin end stands 2.5 out of the left plate's boss
+STUB_SCR_R = 24.0                # D59: two M3 x 8 through the flange into the right side plate hold the stub (it was one bit of filament). This axle
+                                 # carries the bearing that holds the drawn sled: if it walked 8 mm to the right, the sled would fly
 
 
 def gear_stub_solid(P):
     """Fixed axle of the big gear, local z = rail y, printed standing on its flange. The square in the right plate takes the
-    backstop's torque; the flange on one side and a bit of filament on the other keep it in (nothing pulls on it)."""
+    backstop's torque; two screws through the flange keep it in."""
     r0 = SLEEVE_R0 - fits.STEEL
     a = STUB_SQ / 2
-    ze = STUB_KEEP_Y + 4.0
+    ze = STUB_END_Y
     s = [prim.cyl(STUB_FL_R, 4.0, z=-YP - 4.0), prim.box(-a, a, -a, a, -YP - 0.01, -Y1W - 0.2),
          prim.cyl(13.0, SPR2_Y[0] - 0.2 + Y1W + 0.3, z=-Y1W - 0.3), prim.cyl(r0, ze - SPR2_Y[0] + 1.0, z=SPR2_Y[0] - 1.0),
          _inner_rib(SPR2_Y[0] - 1.0, SPR2_Y[1] - 0.4, 5.0)]
     b = prim.union(s) - prim.chamfer_ring(r0, 10.0, 1.2, z=ze - 10.0)
-    return prim.tidy(b - prim.cylX(fits.FIL_D / 2, -20.0, 20.0, y=0.0, z=STUB_KEEP_Y, seg=16))
+    return prim.tidy(prim.diff(b, [prim.place(FF.m3_counterbore(5.0, head_depth=1.0), tf.mul(tf.T(sx * STUB_SCR_R, 0, -YP - 4.0), tf.Rx(180))) for sx in (1, -1)]))
 
 
 def spacer_solid(which):
@@ -747,6 +759,11 @@ def sled_solid(P):
     for i in range(7):                                  # above the strips it stays between the rail's lips: 45 deg shoulders
         nose.append(prim.union([ext_y(pf.intersection(hi_).intersection(box(s1 - 20, 0, s1 + 40, 62.3 - 0.4 * i)), sy * 13.9, sy * (14.4 + 0.4 * i)) for sy in (1, -1)]))
     body = body + prim.union(nose)
+    # D59: a ramp behind the nose. The dart comes home over the nose and drops behind it; the ramp lifts its tail over the half pipe's edge.
+    # Its lower side (as printed) climbs at 45 deg
+    (ra, rb_), top, yr = RAMP_S, RAMP_W, 12.0
+    body = body + _hull([(ra, -yr, wt), (ra, yr, wt), (rb_, -yr, wt), (rb_, yr, wt), (ra, -yr, wr + 0.2), (ra, yr, wr + 0.2), (rb_, -yr, wr + 0.2), (rb_, yr, wr + 0.2),
+                         (ra, -yr + top - wt, top), (ra, yr, top)])
     cut = []
     f = fits.SLIDE
     cut.append(B(TONGUE_S[0] - f, TONGUE_S[1] + f, -TONGUE_Y - f, TONGUE_Y + f, w0 - 1, w1 + 1))
@@ -830,6 +847,7 @@ def yoke_solid(P):
     cut = [prim.cylX(LINE_HOLE_R, -YK_T - 1, 1.0, y=hl[1], z=hl[0]),
            prim.place(prim.cyl(LINE_HOLE_R + 2.0, 2.0, r2=LINE_HOLE_R), tf.mul(tf.T(-YK_T - 0.001, hl[1], hl[0]), tf.Ry(90))),
            _fork_cut(PIN_S, -YK_T, 0.0, 1)]
+    cut.append(prim.place(prim.cyl(TR_RI - 0.01, 1.2, r2=TR_RI + 1.2), tf.mul(tf.T(TROUGH_L - 1.2, 0, wd), tf.Ry(90))) + prim.cylX(TR_RI + 1.2, TROUGH_L - 0.01, TROUGH_L + 1.0, y=0.0, z=wd))      # the dart's tail finds its way in
     # the tail touches only the middle of the pusher face
     cut.append(ext_u(c0.buffer(TR_RI, 128).difference(box(-13.0, 40, 13.0, 100.0)), -1.2, 5.0))
     for sc in YK_SCR_S:
@@ -841,15 +859,13 @@ def yoke_solid(P):
 
 
 def _fork_cut(u_pin, u0, u1, up):
-    """Open slots for the spring loops, the pin holes and the filament holes (both sides) in a plate u0..u1."""
+    """Open slots for the spring loops, the pin holes and the holes for their screws (both sides) in a plate u0..u1."""
     c = []
     for sg in (1, -1):
         for y in PIN_YS:
             c.append(B(u0 - 1.0, u1 + 1.0, sg * (y - WIN_Y), sg * (y + WIN_Y), WIN_BOT, 120.0))
         c.append(_pin_hole(u_pin, PIN_W, 39.5, WING_Y, sg, up))
-        c.append(prim.cyl(fits.FIL_D / 2, 40.0, x=u_pin, y=sg * KEEP_Y, z=PIN_W - 20.0, seg=16))     # the bit of filament
-        k, yk = (fits.FIL_D / 2 - 0.02) / math.sqrt(2), sg * KEEP_Y                                           # its pointed roof as printed
-        c.append(ext_w([(u_pin, yk), (u_pin + up * k, yk - k), (u_pin + up * 2 * k, yk), (u_pin + up * k, yk + k)], PIN_W - 20.0, PIN_W + 20.0))
+        c.append(prim.cyl(fits.M3_CLEAR_D / 2 + 0.05, 20.0, x=u_pin, y=sg * KEEP_Y, z=PIN_W, seg=24))     # the screw from above; its thread is in the pin
     return prim.union(c)
 
 
@@ -862,12 +878,12 @@ def _pad_front(base, sc):
 
 
 def pin_solid(P=None):
-    """Spring pin: d8, lying on a flat; a thumb plate at the outer end, a hole for a bit of filament. Local y = 0 at the
-    inner end, pointing out."""
+    """Spring pin: d8, lying on a flat; a thumb plate at the outer end, a 2.6 hole from above for the M3 x 8 that keeps it in.
+    Local y = 0 at the inner end, pointing out."""
     ln = WING_Y - 40.0
     p = prim.cylY(PIN_R - 0.05, 0.0, ln + 0.5) + prim.box(-7.0, 7.0, ln + 0.4, ln + 4.4, -PIN_R + 0.55, PIN_R - 0.45)
     p = p - prim.box(-20, 20, -5, ln + 10, -10, -PIN_R + 0.6)
-    p = p - prim.cyl(fits.FIL_D / 2 + 0.05, 20.0, x=0.0, y=KEEP_Y - 40.0, z=-10.0, seg=16)
+    p = p - prim.cyl(fits.M3_TAP_D / 2, 20.0, x=0.0, y=KEEP_Y - 40.0, z=-1.4, seg=24)          # the screw's tip ends at -0.0 .. 0.2, 2 mm of pin stay below the hole
     return p - prim.box(-20, 20, -1, 1.2, -10, -PIN_R + 1.6)
 
 
@@ -878,12 +894,13 @@ def pin_place(sg, u, w=None):
 
 
 def bumper_solid(P=None):
-    """Bumper (TPU): two rings behind each other and a foot with two holes that grips the ear's pegs. Local: s from the
-    ear face backwards (towards -u), y and w as the rail's; origin at the ear face, y = 0 in the middle."""
+    """Bumper (TPU): two rings behind each other and a solid foot that sits on the ear's square peg; one M3 x 8 from outside goes
+    through the foot into the peg (the same hole on both sides, so both bumpers are the same print). Local: s from the ear face
+    backwards (towards -u), y and w as the rail's; origin at the ear face, y = 0 in the middle."""
     from shapely.geometry import Point, box
     from shapely.ops import unary_union
     r = BUMP_OD / 2
-    foot = PEG_H + 1.0
+    foot = BUMP_L - 50.0
     lr = (BUMP_L - foot) / 2.0                      # each ring's length along s
     from shapely import affinity
     rings = []
@@ -896,9 +913,14 @@ def bumper_solid(P=None):
     pl = unary_union(rings + pads).intersection(box(0, -r, BUMP_L, r))
     pl = pl.buffer(-1.0, 16).buffer(1.0, 16).buffer(1.0, 16).buffer(-1.0, 16)
     b = prim.extrude(_cs(pl), BUMP_W[1] - BUMP_W[0], z=BUMP_W[0])
-    for w in PEG_W:
-        b = b - prim.cylX(PEG_R - 0.15, -1.0, foot - 0.6, y=0.0, z=w)
-    return b
+    a = STP_A / 2 + 0.1
+    cut = [prim.box(-1.0, STP_H + 0.4, -a, a, STP_W - a, STP_W + a)]
+    for sy in (1, -1):
+        cut += [prim.place(FF.m3_counterbore(r, head_depth=4.0, horizontal=True), tf.mul(tf.T(STP_H / 2, sy * r, STP_W), _z_to((0, sy, 0))))]
+    return prim.diff(b, cut)
+
+
+BAR_HOOK = 3.0
 
 
 def safety_bar_solid(P=None):
@@ -906,7 +928,10 @@ def safety_bar_solid(P=None):
     f = fits.LOOSE
     u0, u1 = SAFE_U[0] + f, SAFE_U[1] - f
     w0, w1 = SAFE_W[0] + 0.1, SAFE_W[1] - 0.5
-    b = B(u0, u1, -66.0, 80.0, w0, w1)
+    # D59: a hook at the far end. The rail leans 34 deg, so the bar slides back by itself: the hook (the bar's full width) then sits behind the far
+    # wall and the bar cannot be knocked out sideways. To take it out push it forward and pull. Behind the hook the bar is BAR_HOOK narrower
+    b = B(u0 - BAR_HOOK, u1 - BAR_HOOK, -66.0, 80.0, w0, w1)
+    b = b - B(u0 - BAR_HOOK - 1.0, u0, -Y1W - 0.4, 90.0, w0 - 1.0, w1 + 1.0) - B(u0 - BAR_HOOK - 1.0, u0, -70.0, -LOBE_Y[0] + 0.6, w0 - 1.0, w1 + 1.0)
     b = b + ext_w([(u0 - 15.0, 80.0), (u1 - 1.0, 80.0), (u1 - 1.0, 112.0), (u0 - 15.0, 112.0)], w0, w1)              # to the rear: the crank swings past in front
     b = b - ext_w([(u0 - 7.5, 88.0), (u1 - 8.5, 88.0), (u1 - 8.5, 104.0), (u0 - 7.5, 104.0)], w0 - 1, w1 + 1)
     # lead at the tip
@@ -982,7 +1007,7 @@ def parts(P):
         s = side_solid(P, sd)
         add(f"launch_side_{sd}", s, "PLA", "launch_rail", pr=bed_fit(s, R), color="#a9c8a2", infill=1.0,
             notes=("Left" if sd == "l" else "Right") + " side plate of the launcher: its foot goes under the bridge on the deck and "
-                  "takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its "
+                  "takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 4 x M3 x 8); prints lying on its "
                   "flat inner face")
     s = rail_rear_solid(P)
     add("launch_rail_rear", s, "PLA", "launch_rail", pr=bed(s, tf.Ry(-90)), color="#c9ccd1", infill=1.0,
@@ -1012,7 +1037,7 @@ def parts(P):
               "the drive gear, the hex at the far end takes the hand crank; prints standing on the cup")
     s = gear_stub_solid(P)
     add("launch_gear_stub", s, "PPA-CF", "launch_rail", tf.mul(tf.T(n["cd"], 0, 0), Y), bed(s, tf.I4), "#3a3f45",
-        notes="Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange")
+        notes="Fixed axle of the big gear: the square sits in the right side plate, two M3 x 8 through the flange hold it; prints standing on its flange")
     for wh, x, jt in (("drive", 0.0, "launch_rail"), ("big", n["cd"], "launch_rail")):
         s = spacer_solid(wh)
         add(f"launch_spacer_{wh}", s, "PLA", jt, tf.mul(tf.T(x, 0, 0), Y), bed(s, tf.Rx(180)), "#5a5f65",
@@ -1024,12 +1049,12 @@ def parts(P):
     for sg, sd in ((1, "l"), (-1, "r")):
         s = bumper_solid(P)
         add(f"launch_bumper_{sd}", s, "TPU", "launch_rail", tf.mul(tf.T(ear_u(P), sg * BUMP_Y, 0), tf.Rz(180)), bed(s, tf.I4), "#404040",
-            notes="Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear")
+            notes="Bumper: two soft rings that stop the carriage; its foot sits on the square peg of the stop ear, one M3 x 8 from outside holds it")
         s = pin_solid(P)
         add(f"launch_pin_yoke_{sd}", s, "PPA-CF", "launch_carriage", tf.mul(car, pin_place(sg, PIN_S)), bed(s, tf.I4), "#c03030",
-            notes="Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head")
+            notes="Spring pin in the yoke, one M3 x 8 from above keeps it in")
         add(f"launch_pin_gate_{sd}", s, "PPA-CF", "launch_rail", pin_place(sg, gate_pin_u(P)), bed(s, tf.I4), "#c03030",
-            notes="Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head")
+            notes="Spring pin in the front rail's gate, one M3 x 8 from above keeps it in")
     # springs
     seg = (n["L_home"] - 2 * LA.HOOK_L) / LA.N_SEG
     ref = (getattr(P, "SPRING", None) or {}).get("name", "extension spring") + " extension spring"
@@ -1108,8 +1133,8 @@ def allowed(P):
         Allow("launch_sprag", "launch_sleeve", "the sleeve's key in the bearing's inner ring (the model has no slot there)"),
         Allow("launch_backstop", "launch_gear_stub", "the stub's key in the bearing's inner ring"),
         Allow("launch_spring_*", "launch_spring_*", "the drawn spring pieces telescope when the carriage runs into the bumpers"),
-        Allow("launch_bumper_*", "launch_rail_front", "TPU holes tight on the pegs (0.15)", max_vol=80.0),
-        Allow("launch_bumper_*", "launch_carriage_yoke", "the lobes press the bumpers (drawn at rest)"),
+        Allow("launch_bumper_*", "launch_rail_front", "TPU foot flat on the ear", max_vol=2.0),
+        Allow("launch_bumper_*", "launch_carriage_yoke", "the lobes press the bumpers (3 mm too long on purpose)"),
         Allow("launch_sw_seated", "launch_dart", "the dart's pod presses the nub", max_vol=6.0),
         Allow("launch_sw_home", "launch_carriage_yoke", "the tab presses the nub", max_vol=6.0),
     ] + LA.LN.allowed_line()
@@ -1143,6 +1168,34 @@ def audit_states(P):
     return S
 
 
+def first_tooth_table(P, rests):
+    """D59. The sled rests `rest` mm ahead of its drawn home place (minus: behind it) when the big gear's first tooth comes round. For every
+    rest place: the largest sudden push backwards (mm) the turning gear asks of the sled, beyond what its own turning gives. A smooth
+    catch is about 0; tooth on tooth needs a jump of millimetres, that is a jam."""
+    LA = _LA()
+    G, n = LA.G, L(P)
+    m, rb, p = n["m"], n["rb"], math.pi * n["m"]
+    gear = G.sector_gear_2d(m, n["z_big"], n["n_present"], first_tooth_angle=n["fta"])
+    rack = G.rack_2d(m, n["n_present"], back=7.0, dedendum=1.45).scale((1.0, -1.0))
+    u0 = -p / 2 + n["n_lead"] * p
+    st = 0.5
+    arc = math.radians(st) * rb
+    out = []
+    for rest in rests:
+        x, worst = -float(rest), 0.0
+        for k in range(1, int(75.0 / st)):
+            g = gear.rotate(-k * st)
+            x1 = x
+            while x1 < x + 8.0 and (g ^ rack.translate((u0 - x1, -n["w_rp"]))).area() > 1e-4:
+                x1 += 0.1
+            worst, x = max(worst, x1 - x - arc), x1
+        out.append((float(rest), worst))
+    return out
+
+
+FIRST_TOOTH = (-2.5, 1.0)        # rest places (mm ahead of the drawn home) from which the first tooth has to catch smoothly
+
+
 def checks(P, asm):
     """Numbers the audit does not see: the safety bar, the home place's tolerance, the bumpers' room."""
     fails = []
@@ -1166,6 +1219,9 @@ def checks(P, asm):
         M = tf.T(n["u_c_home"] - tr0 + 2.5, 0, 0)
         if (prim.place(yk, M) ^ b).volume() < 50.0:
             fails.append(f"safety bar in the {nm} window does not stop the carriage at {tr0 - 2.5:.0f} mm")
+    for rest, j in first_tooth_table(P, np.linspace(FIRST_TOOTH[0], FIRST_TOOTH[1], 6)):
+        if j > 0.6:
+            fails.append(f"the big gear's first tooth jams when the sled rests {rest:+.1f} mm from home (jump {j:.1f} mm)")
     return fails
 
 
@@ -1219,7 +1275,8 @@ def line_path(P, S):
 CRANK_R = 110.0                # arm of the hand crank: the hand clears the deck (165 below the axis) and the safety bar's grip
 CRANK_T = 12.0
 CRANK_Y = 82.0                 # rail y of the crank's inner face on the launcher: outside the spring pins (79.4)
-CRANK_PIN_Z = 6.0              # a bit of filament goes through hub and hex here and keeps the crank on
+CRANK_PIN_Z = 6.0              # one M3 x 8 from the side goes through the hub into the hex here and keeps the crank on
+HAND_SCR_Y = 53.0              # and one through the extension's cup into the launch sleeve's hex
 
 
 def crank_solid(P=None):
@@ -1233,7 +1290,7 @@ def crank_solid(P=None):
     rc = af / math.sqrt(3)
     c = c + prim.cyl(11.0, 72.0, x=r) + prim.cyl(11.0, 3.0, x=r, z=72.0 - 0.01, r2=8.0)
     c = c - _LA()._hex_prism(af, -1.0, CRANK_T + 1.0) - prim.cyl(rc + 0.8, 0.81, z=-0.01, r2=rc + 0.05) - prim.cyl(4.0, 90.0, x=r, z=3.0)
-    return c - prim.cylY(fits.FIL_D / 2, -30.0, 30.0, x=0.0, z=CRANK_PIN_Z)
+    return c - prim.place(FF.m3_counterbore(14.0, head_depth=20.0 - af / 2 - 3.0, horizontal=True), tf.mul(tf.T(0, 20.0, CRANK_PIN_Z), _z_to((0, 1, 0))))
 
 
 def crank_ext_solid(P=None):
@@ -1247,7 +1304,8 @@ def crank_ext_solid(P=None):
     b = prim.cyl(14.5, CRANK_Y - z0, z=z0) + LA._hex_prism(af, CRANK_Y - 1.0, CRANK_Y + CRANK_T)
     b = b - LA._hex_prism(ai, z0 - 1.0, zc) - (LA._hex_prism(ai, zc - 0.01, zc + 12.0) ^ prim.cyl(rc + 0.05, rc - 2.0, z=zc - 0.02, r2=2.0).rotate((0, 0, 1.3)))
     b = b - prim.cyl(rc + 0.8, 0.81, z=z0 - 0.01, r2=rc + 0.05).rotate((0, 0, 1.3)) - prim.chamfer_ring(af / 2 + 0.95, CRANK_T, 1.0, z=CRANK_Y).rotate((0, 0, 1.3))
-    return b - prim.cylY(fits.FIL_D / 2, -30.0, 30.0, x=0.0, z=CRANK_Y + CRANK_PIN_Z)
+    b = b - prim.place(FF.m3_counterbore(8.0, head_depth=14.5 - ai / 2 - 3.0, horizontal=True), tf.mul(tf.T(0, 14.5, HAND_SCR_Y), _z_to((0, 1, 0))))
+    return b - prim.cylY((fits.M3_TAP_D + fits.HOLE_HORIZ_EXTRA) / 2, -30.0, 30.0, x=0.0, z=CRANK_Y + CRANK_PIN_Z)
 
 
 def crank_place(P, th=0.0):

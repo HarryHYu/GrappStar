@@ -1,5 +1,5 @@
 """Simulated base station that speaks contract C1 like the real firmware (firmware/base/grappstar_base/base_logic.h,
-fw "base-3.0.3", base/spec/D51.md v3): one wiper motor, FORWARD cocks and fires, BACKWARD winds line on the winch drum.
+fw "base-3.0.4", base/spec/D51.md v3): one wiper motor, FORWARD cocks and fires, BACKWARD winds line on the winch drum.
 
 Run it in-process (connected to BaseClient through a pipe) or on a pseudo terminal so the real client (or a terminal
 program) can open it like the USB port:
@@ -34,7 +34,7 @@ from typing import Any, Callable, Dict, Optional
 
 from .base import MAX_LINE, PipeEnd, pipe_pair
 
-FW = "base-3.0.3"
+FW = "base-3.0.4"
 
 
 _PARAMS_GEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "firmware", "base",
@@ -86,11 +86,11 @@ PLAY_DPS, DRAW_DPS, SLOW_DPS, WIND_DPS, RESET_DPS, JOG_DPS, TOW_DPS = 55.0, 130.
 TURN_S = 0.45                   # a change of direction: run-down, 300 ms pause, soft start
 # ---- shot cycle (big gear angle, one turn per shot; params D51 via params_gen.h)
 CYCLE_DEG = _p("P_D51_SHOT_CYCLE_DEG", 553.8)
-HOME_OPEN_DEG = _p("P_D51_SHOT_HOME_OPEN_DEG", 9.0)
+HOME_OPEN_DEG = _p("P_D51_SHOT_HOME_OPEN_DEG", 13.5)
 COCK_STOP_DEG = _p("P_D51_SHOT_COCK_STOP_DEG", 411.0)
 FULL_DRAW_DEG = _p("P_D51_SHOT_FULL_DRAW_DEG", 424.8)
-FIRE_STOP_DEG = _p("P_D51_SHOT_FIRE_STOP_DEG", 428.5)
-RELEASE_DEG = _p("P_D51_SHOT_RELEASE_DEG", 432.7)
+FIRE_STOP_DEG = _p("P_D51_SHOT_FIRE_STOP_DEG", 428.0)
+RELEASE_DEG = _p("P_D51_SHOT_RELEASE_DEG", 431.9)
 STEP_DEG = _p("P_D51_COCK_STEPS_STEP_DEG", 17.125)
 MM_PER_DEG = _p("P_D51_COCK_STEPS_MM_PER_DEG", 0.567)
 PLAY_DEG = _p("P_D51_COCK_STEPS_PLAY_DEG", 36.0)

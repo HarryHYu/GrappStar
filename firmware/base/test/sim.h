@@ -45,7 +45,7 @@ struct Sim {
   double backDeg = 0;              // the backstop lets the big gear roll back this far at every reversal
   double dogMax = 0;               // the collar's dogs meet the drum's this late (0 .. dogMax wiper deg, changing)
   double landDeg = 24;             // the real width of the cam lands
-  double seatOpenDeg = 9;          // SW_SEATED opens here in a draw (its lever is a separate printed part)
+  double seatOpenDeg = 13.5;       // SW_SEATED opens here in a draw (its lever is a separate printed part; in the model it opens later, about 55)
   // ---- drive inputs
   int wDir = 0, wDuty = 0;
   // ---- motor model: 0.909 N m per amp above free (physics D51), so the firmware's default tension law is right

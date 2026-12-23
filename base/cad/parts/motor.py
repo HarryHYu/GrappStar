@@ -260,6 +260,7 @@ def pin_cutters(d=PIN_D, r=60.0):
 def pinion_solid(P=None):
     """Pinion 16T m2.5 with its hub, round bore on the shaft, three cross holes for the filament. Prints gear down."""
     g = gears.spur_gear(MOD, Z1, GEAR_Y[1] - GEAR_Y[0]).translate((0, 0, GEAR_Y[0]))
+    g = gears.bed_relief(g, prim.shapely_cs(gears.spur_profile(MOD, Z1)), GEAR_Y[0])
     g = g + cyl(HUB_R, HUB_Y1 - GEAR_Y[1] + 0.01, z=GEAR_Y[1] - 0.01) - prim.chamfer_ring(HUB_R + 0.01, 0.8, 0.8, z=HUB_Y1, top=True)
     g = g - cyl(SHAFT_D / 2 + fits.SLIDE, 60, z=-10) - cyl(SHAFT_D / 2 + fits.SLIDE + 0.8, 0.8, z=GEAR_Y[0] - 0.01, r2=SHAFT_D / 2 + fits.SLIDE)
     g = g - pin_cutters()

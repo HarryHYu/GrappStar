@@ -1,6 +1,6 @@
 # C1 notes for the Jetson side
 
-The contract is `firmware/base/PROTOCOL.md` (firmware `base-3.0.3`). Read that for commands, replies, telemetry, events and
+The contract is `firmware/base/PROTOCOL.md` (firmware `base-3.0.4`). Read that for commands, replies, telemetry, events and
 faults. This file only holds what the Jetson side adds: how `comms/base.py` (BaseClient) and `comms/mock_base.py` (MockBase)
 implement it.
 

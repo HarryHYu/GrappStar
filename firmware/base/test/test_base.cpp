@@ -175,7 +175,7 @@ static void testPersist() {
 static void testProtocolBasics() {
   T("protocol: one reply per command, errors, removed D50 commands");
   Rig R;
-  CHECK(R.cmd("{\"id\":17,\"cmd\":\"ping\"}").find("{\"id\":17,\"ok\":true,\"fw\":\"base-3.0.3\"") == 0, "ping reply: id, ok, fw base-3.0.3");
+  CHECK(R.cmd("{\"id\":17,\"cmd\":\"ping\"}").find("{\"id\":17,\"ok\":true,\"fw\":\"base-3.0.4\"") == 0, "ping reply: id, ok, fw base-3.0.4");
   CHECK(R.cmd("garbage") == "{\"id\":null,\"ok\":false,\"err\":\"BAD_JSON\"}", "bad json");
   std::string longl = "{\"id\":1,\"cmd\":\"ping\",\"x\":\"" + std::string(260, 'a') + "\"}";
   CHECK(R.err(longl) == "TOO_LONG", "line over 256 bytes");
@@ -263,7 +263,7 @@ static void testCockSpread() {
   srand(4); auto U = [](double a, double b) { return a + (b - a) * (rand() / (RAND_MAX + 1.0)); };
   double lo = 1e9, hi = -1e9, sl = 0, ms = 0, rel = 0; int bad = 0;
   for (int i = 0; i < 60; i++) {
-    Rig R; S.rnd = 100 + i; S.playDeg = U(34, 38); S.lockDeg = U(0, 1.5); S.backDeg = U(0, 1); S.dogMax = U(0, 18.7); S.landDeg = U(22, 26); S.camOff = U(0, 60); S.seatOpenDeg = U(4, 16);
+    Rig R; S.rnd = 100 + i; S.playDeg = U(34, 38); S.lockDeg = U(0, 1.5); S.backDeg = U(0, 1); S.dogMax = U(0, 18.7); S.landDeg = U(22, 26); S.camOff = U(0, 60); S.seatOpenDeg = U(8.5, 20.5);
     S.n0rpm *= U(0.8, 1.2); S.stallNm *= U(0.85, 1.2); S.stallA *= U(0.85, 1.15); S.inertiaMs = U(20, 55); S.noiseA = U(0, 0.15); S.isAmpsPerVolt *= U(0.93, 1.07); S.vbat0 = U(11, 12.6);
     R.B.c.freeA = (float)(S.freeA * R.B.w.c.ampsPerVolt / S.isAmpsPerVolt + U(-0.3, 0.3));   // "cal free", not quite right
     R.B.c.cockTripA = (float)(1.35 * (S.freeA + (S.stallA - S.freeA) * S.cockMaxNm / S.stallNm) * 12.5 / S.isAmpsPerVolt);   // set for the real motor (CALIBRATION.md)
@@ -370,7 +370,7 @@ static void testFewSprings() {
     double lo = 1e9, rel = 0, sl = 0; int bad = 0;
     for (int i = 0; i < 30; i++) {
       Rig R; S.setSprings(fit);
-      if (i) { S.rnd = 100 + i; S.playDeg = U(34, 38); S.lockDeg = U(0, 1.5); S.backDeg = U(0, 1); S.dogMax = U(0, 18.7); S.landDeg = U(22, 26); S.camOff = U(0, 60); S.seatOpenDeg = U(4, 16);
+      if (i) { S.rnd = 100 + i; S.playDeg = U(34, 38); S.lockDeg = U(0, 1.5); S.backDeg = U(0, 1); S.dogMax = U(0, 18.7); S.landDeg = U(22, 26); S.camOff = U(0, 60); S.seatOpenDeg = U(8.5, 20.5);
         S.n0rpm *= U(0.8, 1.2); S.stallNm *= U(0.85, 1.2); S.stallA *= U(0.85, 1.15); S.inertiaMs = U(20, 55); S.noiseA = U(0, 0.15); S.isAmpsPerVolt *= U(0.93, 1.07); S.vbat0 = U(11, 12.6); }
       if (!R.ok(fit < 1 ? "{\"id\":1,\"cmd\":\"set\",\"key\":\"springs\",\"val\":0}" : "{\"id\":1,\"cmd\":\"set\",\"key\":\"springs\",\"val\":1}")) bad++;
       if (!R.cockReady() || S.shots) { bad++; printf("    cock: %s\n", R.B.faultWhy); continue; }
@@ -892,6 +892,14 @@ static void testStop() {
     CHECK(R.cockReady() && S.maxSlack < 0.022 && S.cockPh < S.c.cockStopDeg + 5, "cock resumes to the stop, no more than two steps of loose line");
     if (S.maxSlack >= 0.022) printf("    stop %d: %.1f mm\n", k, S.maxSlack * 1000);
   }
+  { int took = 0;                                                        // stopped every 5 ms round the first tooth
+    for (int k = 0; k < 160; k++) {
+      Rig R; R.ok("{\"id\":1,\"cmd\":\"cock\"}"); R.run(700 + 5 * k); bool rest = R.B.phase == gb::PH_REST;
+      R.cmd("{\"id\":2,\"cmd\":\"stop\"}"); R.run(400); if (rest && R.B.phase == gb::PH_COCKING) took++;
+      bool ok = R.cmd("{\"id\":3,\"cmd\":\"cock\"}").find("\"ok\":true") != std::string::npos; R.run(50);
+      if (!ok || R.B.fault) { CHECK(false, ("stopped at the first tooth, cock again, k " + std::to_string(k)).c_str()); break; }
+    }
+    CHECK(took > 0, "a stop just before the first tooth, the tooth takes the carriage while the motor runs out"); }
   { Rig R; R.ok("{\"id\":1,\"cmd\":\"cock\"}");                     // stopped 30 times on the way
     for (int k = 0; k < 30; k++) { R.run(1777); R.cmd("{\"id\":2,\"cmd\":\"stop\"}"); R.run(150); R.cmd("{\"id\":1,\"cmd\":\"cock\"}"); }
     R.waitRest(120000); printf("    30 stops: count %.1f plant %.1f\n", R.B.m.cock, S.cockPh);

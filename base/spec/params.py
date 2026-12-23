@@ -423,17 +423,17 @@ import os as _os
 BUILD = _os.environ.get("GRAPPSTAR_BUILD", "D50").upper()
 
 D51 = dict(
-    version="1.9.1",
+    version="1.10.0",
     # ---- firmware keys (fw-base reads exactly these names; the CAD values below are the truth)
     rail_deg=34.0,                       # fixed rail angle (physics: base/out/d51/physics)
-    shot=dict(cycle_deg=553.8, home_open_deg=9.0, cock_stop_deg=411.0, release_deg=432.7, full_draw_deg=424.8,
-              fire_stop_deg=428.5,
-              note="SLEEVE deg (forward) from the big gear REST: first tooth bite at about 3, SW_HOME opens at about 9 "
-                   "(4 mm of carriage travel), cock stop 411 (233 of 240.9 mm drawn, 97 percent: READY), full draw 424.8, "
-                   "the plateau to the release at 432.7, rest again at 553.8. The main shaft leads the sleeve by up to "
+    shot=dict(cycle_deg=553.8, home_open_deg=13.5, cock_stop_deg=411.0, release_deg=431.9, full_draw_deg=424.8,
+              fire_stop_deg=428.0,
+              note="SLEEVE deg (forward) from the big gear REST: first tooth bite at about 3, SW_HOME opens at about 13.5 "
+                   "(7 mm of carriage travel; D59: the bumpers press the sled 1 to 3 mm back), cock stop 411 (233 of 240.9 mm drawn, 97 percent: READY), full draw 424.8, "
+                   "the plateau to the release at 431.9, rest again at 553.8. The main shaft leads the sleeve by up to "
                    "cock_steps.play_deg (the hex ring's lost motion): every forward run after a backward one turns the "
                    "wiper play_deg before the sleeve moves. FIRE (two stages, no slack at the shot): forward to "
-                   "fire_stop_deg (the plateau middle, +-3.9), backward take-up there (the backstop holds full draw), then "
+                   "fire_stop_deg (the plateau middle, +-3.5), backward take-up there (the backstop holds full draw), then "
                    "forward through the play (the winch collar screws out in clutch_deg) and on to the release"),
     index=dict(bumps=6, bump_deg=24.0, note="SW_INDEX cam on the coupler: 6 raised lands 24 deg wide (4 deg ramps) every 60 deg"),
     reel=dict(kind="winch", rotor_ratio=30.0 / 20.0, spool_r_empty=20.0, spool_r_full=29.0, line_m=12.0,
@@ -552,7 +552,7 @@ if _os.path.exists(_mj):
 D51["angles"] = dict(release=D51["shot"]["release_deg"], rest=D51["shot"]["cycle_deg"], cock_stop=D51["shot"]["cock_stop_deg"])
 
 if BUILD == "D51":
-    VERSION = "1.9.1-D51"
+    VERSION = "1.10.0-D51"
     _R = D51["reel"]
     LAYOUT = dict(LAYOUT)
     LAYOUT["footprint"] = dict(x=D51["footprint"]["x"], y=D51["footprint"]["y"],

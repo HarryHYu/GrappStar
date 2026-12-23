@@ -1,6 +1,6 @@
 # GrappStar base station protocol (contract C1)
 
-Firmware `base-3.0.3` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
+Firmware `base-3.0.4` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
 motor drive D53, launcher D54). This file is the contract the Jetson program is written against. Section 10 lists what
 changed from `base-2.0.0`.
 
@@ -11,7 +11,7 @@ Nothing here has run on real hardware yet. Every reply and event below comes fro
 
 One 12 V wiper motor does everything. The driver board (BTS7960) turns it either way; a pair of gears passes the turning
 on to the **main shaft**, and every angle in this file is an angle of the main shaft. **FORWARD** (`dir` 1) turns the big
-gear through a one-way bearing: it draws the launch carriage back against the springs, and at 432.7 degrees the last
+gear through a one-way bearing: it draws the launch carriage back against the springs, and at 431.9 degrees the last
 tooth lets the carriage go: that is the shot. **BACKWARD** (`dir` -1) screws a collar into the line drum and winds line
 in, while a second one-way bearing holds the big gear where it is. Every change of direction has 36 degrees of play, in
 which only the collar moves. The rail is fixed at 34 degrees. **A drawn launcher can only be emptied by a shot.** Three
@@ -165,7 +165,7 @@ toward the rover while its arms swing down.
 |---|---|
 | `state` | `IDLE`, `READY` (idle, drawn, line wound in), `COCK`, `FIRE` (also the run back to rest), `REEL`, `TOW`, `RETRIEVE`, `CREEP`, `HOLD`, `JOG`, `FAULT` |
 | `phase` | `REST`, `COCKING` (partly drawn), `COCKED`, `FIRING`, `RESETTING` |
-| `cock_deg` | how far the big gear is drawn, degrees from rest (stops at 411, with one spring or rubber bands at 394; release at 432.7). `null` when not known. The count may run ahead of the truth (up to about 70 degrees), never behind |
+| `cock_deg` | how far the big gear is drawn, degrees from rest (stops at 411, with one spring or rubber bands at 394; release at 431.9). `null` when not known. The count may run ahead of the truth (up to about 70 degrees), never behind |
 | `wiper_deg` | main shaft angle, counts on over many turns, FORWARD positive |
 | `rpm`, `amps` | main shaft speed (signed) and motor current |
 | `line_m` | line out, estimated. `null` after a shot until `set line_m` or `SEATED` |
@@ -213,8 +213,8 @@ too long as `state`, `phase`, `fault`, `"trunc":true`. The Jetson must accept al
 | about 9 | the first tooth has moved the carriage 4 mm: `SW_HOME` opens and sets the count |
 | 9 to 411 | the draw: 17 degrees forward, then backward until the line is tight, again and again. The last 70 degrees slowly |
 | 411 | `COCKED`, `READY` (97 percent of the draw). With `springs` 1 or 0 one step earlier, at 394 |
-| 424.8 to 432.7 | `fire`: full draw. The carriage stands on the flat top of the last tooth, the motor current falls: that is how the firmware knows it is there. Here it winds the line tight once more |
-| 432.7 | the last tooth lets go: the shot. `SW_HOME` closes and sets the count again |
+| 424.8 to 431.9 | `fire`: full draw. The carriage stands on the flat top of the last tooth, the motor current falls: that is how the firmware knows it is there. Here it winds the line tight once more |
+| 431.9 | the last tooth lets go: the shot. `SW_HOME` closes and sets the count again |
 | 528.8 | the motor stops 25 degrees before the next rest |
 
 How the angle is known: the six bumps under `SW_INDEX` give two edges each, between them a model of the motor runs. In every
@@ -348,6 +348,9 @@ In the last case the only way out is a shot: `cock` (winds the line in), look at
 area with the line tied on, `arm`, `fire`. It may take up to two minutes until the shot.
 
 ## 10. Changes
+
+`base-3.0.4`: a `stop` just before the first tooth takes the carriage no longer blocks the next `cock` (it was refused with `SWITCH_DISAGREE`). New
+angles for the launcher D59: `SW_HOME` opens at 13.5 degrees (was 9), release at 431.9 (was 432.7).
 
 `base-3.0.3`: same program, new number for the pull: `k_n_per_a` 15.4 (was 18.9, which counted too little friction in the three gears).
 

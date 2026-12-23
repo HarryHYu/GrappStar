@@ -30,7 +30,7 @@ def pitch_arcs(poly, r):
 @pytest.mark.parametrize("m,z,x", [(1.5, 12, 0.0), (2, 20, 0.0), (1, 17, 0.3), (1, 8, 0.0), (1, 8, 0.5),
                                    (1, 51, -0.3), (1, 120, 0.0)])
 def test_profile_radii_thickness(m, z, x):
-    bl = fits.GEAR_BACKLASH
+    bl = 0.25 if (m, x) == (1, 0.5) else fits.GEAR_BACKLASH            # that one is nearly pointed: more play takes its tip off
     poly = gears.spur_profile(m, z, shift=x, backlash=bl)
     inf = gears.spur_info(m, z, x)
     c = np.asarray(poly.exterior.coords)
@@ -187,8 +187,8 @@ def test_internal_interference_raises(zr, zp):
 def _internal_overlap(m, zr, zp, xr, xp, a, steps=12):
     """Largest overlap volume of internal_gear(zr, shift xr) and spur_gear(zp, shift xp) at centre distance a while
     the pinion turns through one tooth pitch (ring at the gear ratio; ring space and pinion tooth 0 on +X)."""
-    ring = gears.internal_gear(m, zr, FACE, rim_od=m * zr + 16, shift=xr)
-    pin = gears.spur_gear(m, zp, FACE, shift=xp)
+    ring = gears.internal_gear(m, zr, FACE, rim_od=m * zr + 16, shift=xr, backlash=0.25)      # a tight pair, so that the bad distance shows
+    pin = gears.spur_gear(m, zp, FACE, shift=xp, backlash=0.25)
     worst = 0.0
     for i in range(steps + 1):
         ap = 360.0 / zp * i / steps

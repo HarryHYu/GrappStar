@@ -19,11 +19,11 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
              text="Print every part lying as it does in its 3MF file. PLA for the big frame parts, PPA-CF (dry, hardened nozzle, 100 "
                   "percent) for gears, shafts, sled, yoke, drum and collar, TPU for the two bumpers and the two rubbing fingers. "
                   f"There is one screw size, M3 x 8 ({t['screws']} of them), and one insert size ({t['inserts'] - HW.COUPON_INSERTS} in the machine). The rest holds by "
-                  "itself: square lugs, bridges, pegs, and short bits of 1.75 mm filament used as pins. There is nothing to glue.",
+                  "itself: square lugs, bridges and pegs. The only filament pins are the two in the small gear: they are the fuse. There is nothing to glue.",
              parts=[]),
         dict(stage=101, title="Press in the brass inserts",
-             text="Only where this list says so: 6 in the deck, 2 in the rear end of the rear rail, 4 in the underside of the yoke, 3 in the "
-                  "motor cover. Soldering iron with the insert tip, about 220 C in PLA and 280 C in PPA-CF. Rest the insert on its hole (4 "
+             text="Only where this list says so: 6 in the deck, 2 in the rear end of the rear rail, 4 in the left flanks of the two rails, 4 in the underside of "
+                  "the yoke, 3 in the motor cover. Soldering iron with the insert tip, about 220 C in PLA and 280 C in PPA-CF. Rest the insert on its hole (4 "
                   "mm), let it sink by its own weight and a light push until it is level or just below. Every smaller hole (2.6 mm) "
                   "takes the screw straight in the plastic: turn it in slowly, stop when the head touches, never tighten hard.",
              parts=[]),
@@ -41,12 +41,12 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
              parts=["launch_big_gear", "launch_backstop", "launch_drive_gear", "launch_sprag"]),
         dict(stage=111, title="Rail pieces onto the right side plate",
              text="Right side plate, inner face up. Lay the rear rail on it, then the front rail: the square lugs drop into the square "
-                  "holes. Turn it over and put in 3 x M3 x 8 from outside.",
+                  "holes. Turn it over and put in 4 x M3 x 8 from outside.",
              parts=["launch_side_r", "launch_rail_rear", "launch_rail_front"]),
         dict(stage=112, title="Big gear and its axle",
              text="Hold the big gear in the slot under the rail, its bearing towards the right side plate, and push the gear axle in from "
-                  "outside: the square goes into the plate, the rib on the axle into the slot in the bearing. No screw: a bit of filament "
-                  "holds it later. Check: seen from the left, the gear turns clockwise only.",
+                  "outside: the square goes into the plate, the rib on the axle into the slot in the bearing. 2 x M3 x 8 through its "
+                  "round flange into the plate: never leave them out, this axle carries the brake. Check: seen from the left, the gear turns clockwise only.",
              parts=["launch_gear_stub"]),
         dict(stage=113, title="Drive gear and launch sleeve",
              text="Hold the drive gear in the slot next to it, its bearing towards the right plate, and push the launch sleeve in from "
@@ -55,9 +55,8 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
              parts=["launch_sleeve"]),
         dict(stage=114, title="Loose rings and the left side plate",
              text="Slide one loose ring onto the axle and the one with the nose onto the sleeve, nose first. Then the left side plate "
-                  "over both ends: 3 x M3 x 8 into the rails. Push a 40 mm bit of filament through the small hole in the axle's end, outside the "
-                  "plate, cut it off 5 mm outside on both sides and melt both ends to a thick head, so it cannot fall out. Spin the sleeve by hand: it must turn freely; a tight spot means a screw pulled something crooked, so "
-                  "loosen all six and tighten them again evenly.",
+                  "over both ends: 4 x M3 x 8 into the brass inserts in the rails. Spin the sleeve by hand: it must turn freely; a tight spot means a screw pulled something crooked, so "
+                  "loosen all eight and tighten them again evenly.",
              parts=["launch_spacer_big", "launch_spacer_drive", "launch_side_l"]),
         dict(stage=115, title="Contacts on the rail",
              text="The two green levers are the same print: one on the left wall (felt by the dart), one on the right wall (felt by the "
@@ -69,7 +68,8 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
         dict(stage=116, title="Carriage",
              text="Set the yoke on the sled, tongue into the slot, 4 x M3 x 8 from below. Slide it into the track from the REAR end of "
                   "the rail, round nose first, teeth down, all the way to the front. It must fall from end to end by its own weight when "
-                  "you tilt the rail. Then push the two soft bumpers onto the pegs of the stop ears: they stop the carriage. A small "
+                  "you tilt the rail. Then the two soft bumpers onto the square pegs of the stop ears, 1 x M3 x 8 each from outside: they stop the "
+                  "carriage and press it back 3 mm, that is on purpose. A small "
                   "click from the right lever tells that the carriage is home.",
              parts=["launch_carriage", "launch_carriage_yoke", "launch_bumper_l", "launch_bumper_r"]),
         dict(stage=117, title="Launcher onto the deck",
@@ -80,14 +80,14 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
              parts=[]),
         dict(stage=130, title="Line into the drum",
              text="Push the end of the line from the groove through the small hole into the drum's bore, tie a thick knot (figure of "
-                  "eight, twice) and pull it back into its pocket. Nothing may stick into the bore. Push the two soft rubbing fingers onto "
-                  "their pegs in the frame, right down to the wall.",
+                  "eight, twice) and pull it back into its pocket. Nothing may stick into the bore. The two soft rubbing fingers onto the "
+                  "front wall of the frame, 1 x M3 x 8 through each foot.",
              parts=["winch_frame", "winch_drum", "winch_finger_drum", "winch_finger_collar", "winch_line_pack"]),
         dict(stage=131, title="Drum, collar and shaft",
              text="Hold the drum in the wide space of the frame, its teeth towards the narrow side, and the collar beside it, teeth to "
                   "teeth. Push the shaft in from the wide side, six sided end first: through the drum, then turn it so that the collar "
                   "climbs onto the coarse thread, then through both walls. Round bearing plate over the thick end, its peg into the "
-                  "wall, 1 x M3 x 8. Winch gear onto the six sided end, a bit of 1.75 filament through both, both ends melted to a head.",
+                  "wall, 1 x M3 x 8. Winch gear onto the six sided end, 1 x M3 x 8 from the side through its hub.",
              parts=["winch_collar", "winch_shaft", "winch_bushing", "winch_gear"]),
         dict(stage=132, title="Try the winch by hand",
              text=f"Hold it so that the winch gear is on your left. Turn the gear: one way the collar walks into the drum's teeth and winds "
@@ -101,7 +101,7 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
              parts=["launch_winch_key_l", "launch_winch_key_r"]),
         dict(stage=134, title="Gear stand and its three gears",
              text="Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. The three equal gears onto the three posts from the "
-                  "motor side, then the long bar over the ends of the posts, then a bit of filament through the end of the first and the last post, both ends melted to a head. The gears must turn freely "
+                  "motor side, then the long bar over the ends of the posts and round the hub of the winch gear, 2 x M3 x 8 into the first and the last post. The bar sets the distance of the gears: put it on before you tighten the stand. The gears must turn freely "
                   "and mesh with the winch gear.",
              parts=["winch_bracket", "winch_idler_1", "winch_idler_2", "winch_idler_3", "winch_idler_bar"]),
         dict(stage=140, title="Drive disc and new cover on the wiper motor",
@@ -145,7 +145,7 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
              parts=["base_jetson"]),
         dict(stage=999, title="Springs (only at the test that needs them)",
              text="Carriage home, motor unplugged, safety glasses on. Loop of a spring into the slot of the front gate, red pin through from "
-                  "outside until its thumb plate touches, a bit of filament from top to bottom right behind that plate, both ends melted to a head. Pull "
+                  "outside until its thumb plate touches, 1 x M3 x 8 from above into the pin. A loop of the 1 mm line through the spring, pin to pin: if the steel breaks, the line catches it. Pull "
                   "the other loop back to the yoke with pliers or a loop of line (about 1 kg) and pin it the same way. Start with ONE, on the right; the "
                   "second goes on the left; a third goes outside the right one on the same two pins, one pin through both loops. The test sheet says when to "
                   "add the next. The red safety bar goes from the left into the window just in front of the drawn yoke (the rear one when the front edge of the yoke is "

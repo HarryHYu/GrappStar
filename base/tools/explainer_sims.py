@@ -338,10 +338,10 @@ def page_cock_fire(K):
                 dict(kind="slide", joint="launch_dart", a=dict(part="launch_dart"), len=90, off=[0, -60, 0], c=C_ARROW)],
         cam=dict(az=-80, el=10, fit=["launch_big_gear", "launch_carriage", "launch_rail_front", "launch_rail_rear"], margin=0.64, shift=[30, 0, 30]),
         modes=dict(fwd=dict(label="Motor forward", segs=fwd), bwd=dict(label="Motor backward", segs=bwd)),
-        info="""<h3>Why 411, 428.5 and 433 deg?</h3><p>The angles are degrees of the launch sleeve, counted from its rest.
-The draw stops at 411 deg (READY), safely short of the shot. The shot runs on to 428.5 deg, where the sled is
+        info="""<h3>Why 411, 428 and 432 deg?</h3><p>The angles are degrees of the launch sleeve, counted from its rest.
+The draw stops at 411 deg (READY), safely short of the shot. The shot runs on to 428 deg, where the sled is
 at full draw on the flat top of the last tooth, takes up the loose line there, and only then turns through the
-36 deg of play (which frees the drum) and the last 4 deg to 432.7 deg. So the line is tight at
+36 deg of play (which frees the drum) and the last 4 deg to 431.9 deg. So the line is tight at
 the shot and the free drum spins up smoothly with the dart. One whole shot, from rest to rest, is 553.8 deg (one turn
 of the big gear).</p>""",
     )
@@ -1380,7 +1380,7 @@ BASE_PLAIN = [
     ("launch_spacer_big", "cock", "Plain loose ring", "Keeps the big gear in its place on its axle."),
     ("launch_carriage", "cock", "Sled", "Runs along the rail and carries the dart. The row of teeth under it is what the big gear pulls."),
     ("launch_carriage_yoke", "cock", "Yoke", "The wide fork on the sled. It pushes the dart, holds the rear ends of the springs and hits the soft rings at the front."),
-    ("launch_pin_yoke_*", "cock", "Spring pin, rear", "A thick printed pin through the fork of the yoke. The rear loops of the springs hang on it; a bit of filament keeps it in."),
+    ("launch_pin_yoke_*", "cock", "Spring pin, rear", "A thick printed pin through the fork of the yoke. The rear loops of the springs hang on it; one screw from above keeps it in."),
     ("launch_pin_gate_*", "cock", "Spring pin, front", "The same pin at the front of the rail, for the front loops of the springs."),
     ("launch_spring_l", "cock", "Spring, left", "A long pull spring. Drawn, it pulls with about 40 N (4 kg)."),
     ("launch_spring_r", "cock", "Spring, right", "A long pull spring. Drawn, it pulls with about 40 N (4 kg)."),
@@ -1395,7 +1395,7 @@ BASE_PLAIN = [
     ("launch_line", "reel", "The line (on the rail)", "The 1 mm braided line: from the top of the winch drum straight along the rail, through the yoke, to the dart's tail."),
     ("winch_bracket", "reeldrive", "Gear stand", "Stands on the deck and carries the three equal gears on thick posts, and the click lever."),
     *[(f"winch_idler_{k}", "reeldrive", f"Row gear {k} of 3, 26 teeth", "One of three equal gears that bridge the distance to the winch. With three of them the drum turns the same way as the main shaft.") for k in (1, 2, 3)],
-    ("winch_idler_bar", "reeldrive", "Long bar with three holes", "Holds the free ends of the three posts, so every gear is held on both sides. Two bits of filament keep it on."),
+    ("winch_idler_bar", "reeldrive", "Long bar with three holes", "Holds the free ends of the three posts, so every gear is held on both sides. Two screws keep it on."),
     ("winch_gear", "reeldrive", "Winch gear, 20 teeth", "On the six sided end of the winch shaft. It turns 1.5 times for each turn of the main shaft."),
     ("winch_shaft", "reel", "Winch shaft with the coarse screw", "A thick printed shaft with a very steep thread under the collar."),
     ("winch_collar", "reel", "Collar with six teeth", "Runs on the coarse screw. A soft finger holds it back a little, so backward it moves into the drum's teeth (wind) and forward out of them (the drum is free)."),

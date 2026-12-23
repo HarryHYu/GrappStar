@@ -6,6 +6,8 @@ import os
 import sys
 
 import pytest
+
+from cad.lib import fits
 from manifold3d import CrossSection, Error, Manifold
 from shapely.geometry import Polygon
 
@@ -67,7 +69,7 @@ def test_helpers():
     assert G.pitch_r(M, Z2) == 50.0
     assert G.tip_r(M, Z2) == 52.5
     assert G.root_r(M, Z2) == pytest.approx(46.875)
-    assert G.center_distance(M, Z1, Z2) == pytest.approx(82.6)
+    assert G.center_distance(M, Z1, Z2) == pytest.approx(82.5 + fits.GEAR_CENTER_EXTRA)
 
 
 # ------------------------------------------------------------------------------------------- meshing 2D

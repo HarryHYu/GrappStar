@@ -25,8 +25,10 @@ BRG_RIB_INTERF = 0.15    # each rib reaches this far inside the nominal OD (radi
 # printed-on-printed
 SHAFT_IN_BORE = 2 * RUN  # printed shaft running in a printed bore (diametral)
 KEY_CLEAR = KEY          # key in keyway, each side
-GEAR_BACKLASH = 0.25     # circumferential backlash at the pitch circle (mm), shared between the pair
-GEAR_CENTER_EXTRA = 0.15 # added to gear centre distances
+GEAR_BACKLASH = 0.45     # circumferential backlash at the pitch circle (mm), shared between the pair. D59: was 0.25 (0.15 for the launcher's own
+                         # gears): teeth that print 0.05 to 0.1 fat on every face, a normal good print, would have bound
+GEAR_CENTER_EXTRA = 0.25 # added to gear centre distances (D59: was 0.15, the launcher's own gears 0.1). ONE table for every gear of the build
+GEAR_BED_RELIEF = 0.5    # 45 deg relief of the teeth on the side that lies on the print bed (the first layers squash outwards)
 LAYER = 0.2              # layer height used for heights of bridges and sacrificial layers
 
 # fasteners

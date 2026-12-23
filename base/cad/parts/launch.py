@@ -99,7 +99,7 @@ def L(P):
         spring_free=sp.get("free_len", 165.1),
     )
     m = n["m"]
-    n["w_rp"] = n["rb"] + 0.1                                  # rack pitch line height
+    n["w_rp"] = n["rb"] + 0.2                                  # rack pitch line height
     # tooth 0 sits N_LEAD pitches before the mesh centre at rest so that it is the FIRST tooth to touch the rack
     # (rack tooth 0) while the carriage is held on its stop (a rotating gear cannot enter a stationary rack at the
     # mesh centre: the teeth within about 25 deg of it would cut the rack). Checked by the reset audit states.

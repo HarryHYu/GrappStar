@@ -135,7 +135,7 @@ NEUTRAL; a boot inside WRAP stops and reports; REEL jogs forward only.
 Coaxial launch sleeve with an integral key rib (D13), flange lugs and M3 screws to the dog ring (D37). Drive gear 26T
 m2.5 face 11 on sprag #1 (keyed to the outer race); big gear 40T m2.5 in two layers (a 27-tooth sector layer with the
 v10 relieved last tooth meshing the rack, a full 40T layer meshing the drive gear, D23) on the rail at 82.6 from the
-pivot: 553.8 wiper deg per shot (release at 432.7). Two Century C-243 springs 1:1 (D30, D38): stroke 240.9, preload
+pivot: 553.8 wiper deg per shot (release at 431.9). Two Century C-243 springs 1:1 (D30, D38): stroke 240.9, preload
 23.8, 265 mm at full cock; fallback hole set F 8.5 mm rearward (256.5 mm). Carriage 85.8 g as built (target 70 g,
 D36); stop is a printed PLA flexure, about 19 mm travel, peak about 295 N (D26). D50: one 693ZZ pulley on a fork at the
 rail rear end; the line runs under it along the dart axis (the D36 guide; the path still only lengthens in the stroke). Aim: swing-arm splitter on backward turns (printed drag pad and clips, PPA-CF gears, D40),
@@ -254,7 +254,7 @@ archive/d50-final). The D51 pipeline is `bash base/run_all.sh d51` (params overl
 frame, drum, launch, winch; outputs in base/out/d51).
 
 - Concept: ONE wiper motor, nothing shifts. FORWARD: sprag #1 in the drive gear drives the D50 launch train (cock to
-  411 drive deg, full draw 424.8, release 432.7, rest 553.8; the sleeve's hex ring has 36 deg of play on the shaft).
+  411 drive deg, full draw 424.8, release 431.9, rest 553.8; the sleeve's hex ring has 36 deg of play on the shaft).
   BACKWARD: the D52 winch drum winds (1.5 x the main shaft since D57); sprag #1 freewheels and sprag #2, a backstop in the big gear hub
   on a fixed stub, keeps a cocked carriage cocked. Stopped: the self-locking worm holds the cock and the tow.
 - Winch drum (D52): behind the rail's rear end, its shaft along world y, centre at rail (u -236, w 57.7), 24.5 under
@@ -274,7 +274,7 @@ frame, drum, launch, winch; outputs in base/out/d51).
   FORWARD, LPWM 5 = BACKWARD, R_EN 6, L_EN 7, IS 1; VBAT 2. No AS5600, SW_GAP, SW_RAIL_LOW, drum codes, SW_ARM, HX711.
 - Firmware sequence (D51.md section 6): COCK interleaved with TAKE_UP (24 steps: forward through the play and 17.1
   drive deg, then backward 29.3 deg to screw the collar in and wind that step's 9.7 mm or until 3 N; SW_HOME opening
-  re-zeroes the count) -> FIRE in three stages (forward to the plateau 428.5, a take-up at full draw, forward through
+  re-zeroes the count) -> FIRE in three stages (forward to the plateau 428, a take-up at full draw, forward through
   the play to the release and the rest: no slack at the shot) -> flight -> anchor -> TOW (backward, tension limit
   40 N, cap 50 N at the dart) -> release -> REEL_IN -> APPROACH (slow, until SW_SEATED; 20 N stop). No de-cock. Trips:
   cock and fire 8 A, take-up 3 A, tow 6.5 A (200 ms), reel-in 5 A, approach 3 A, 50 ms blanking. Tension: T_dart =

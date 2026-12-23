@@ -340,6 +340,7 @@ def main_gear(g, P):
     rb, rm = g["idx_r0"], g["cpl_rmax"]
     r0 = g["cpl_od"] / 2
     gear = gears.spur_gear(MO.MOD, MO.Z2, y1 - y0).translate((0, 0, y0))
+    gear = gears.bed_relief(gear, prim.shapely_cs(gears.spur_profile(MO.MOD, MO.Z2)), y0)
     ri = MO.MOD * MO.Z2 / 2 - 1.25 * MO.MOD - 5.5                     # rim inside radius
     pocket = prim.tube(ri, r0 + 5.0, 20.0, z=y0 + 6.5)                # web 6.5, open upwards
     pocket = pocket + prim.cyl(r0 + 5.0, 3.0, z=y0 + 6.5, r2=r0 + 2.0) - prim.cyl(r0 + 5.0, 3.0, z=y0 + 6.5, r2=r0 + 2.0)

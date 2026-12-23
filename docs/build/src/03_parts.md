@@ -9,9 +9,9 @@ Nothing has to be bought. Everything below is in the box already; section 14 gro
 | Car wiper motor, 12 V | 1 | silver round gearbox with a black can on its side. It is opened: only the white wheel inside is used, a printed cover replaces the steel one |
 | Pull springs (Century C-243) | 1 to 3 | 165 mm long, 16 mm thick, a loop at each end. They throw the dart. The base works with one, two or three |
 | One-way bearings CSK20PP | 2 | heavy steel rings, 47 mm outside, 20 mm hole. They turn freely one way and grip the other way |
-| Rope: Dyneema braid, 1 mm | 12 m | thin and very strong (150 lb) |
-| M3 x 8 screws | 40 | the only screw in the base (3 more if the old screws of the motor's cover are gone) |
-| Brass inserts M3 x 4 x 5 | 16, or 23 | small brass rings with a thread inside, melted into the plastic. 16 when you pull 7 of them out of the PLA test parts and use them again |
+| Rope: Dyneema braid, 1 mm | 9 m, and 1 m for the loops through the springs | thin and very strong (150 lb). Not more than 9 m on the drum: a loose loop would climb over its rim |
+| M3 x 8 screws | 57 | the only screw in the base (3 more if the old screws of the motor's cover are gone) |
+| Brass inserts M3 x 4 x 5 | 19, or 26 | small brass rings with a thread inside, melted into the plastic. 19 when you pull 7 of them out of the PLA test parts and use them again |
 | Computer board ESP32-S3 DevKitC-1 | 1 | the base's small computer, on the USB cable to the Jetson |
 | Motor driver BTS7960 | 1 | the board with the big black heat sink: drives the wiper motor both ways |
 | Resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k, a 1 uF capacitor | 1 set | on a piece of hole board, 55 x 31 mm (`firmware/base/WIRING.md`) |

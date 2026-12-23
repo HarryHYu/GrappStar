@@ -347,6 +347,18 @@ def _finish(body, ra, face, chamfer, hub, bore, bore_kind, bore_opts):
 
 # ---------------------------------------------------------------- solids
 
+def bed_relief(solid, cs, z, up=1.0, size=fits.GEAR_BED_RELIEF, layer=0.1):
+    """Takes a 45 deg edge (size) off the tooth outline cs (2D, the same frame as the solid) at the face z that lies on the
+    print bed; up = +1 when the gear grows towards +z from there. The first layers squash outwards and would eat the backlash."""
+    n = max(1, int(round(size / layer)))
+    cut = []
+    for k in range(n):
+        ring = cs.offset(3.0) - cs.offset(-(size - k * layer))
+        a, b = z + up * k * layer, z + up * (k + 1) * layer
+        cut.append(prim.extrude(ring, abs(b - a) + (1.0 if k == 0 else 0.001), z=min(a, b) - (1.0 if k == 0 and up > 0 else 0.0)))
+    return solid - prim.union(cut)
+
+
 def spur_gear(m, z, face, pa=20.0, shift=0.0, backlash=fits.GEAR_BACKLASH, root_fillet=True, bore=None,
               bore_kind="round", bore_opts=None, hub=None, chamfer=0.5, present=None, tip_short=0.0, seg=None):
     """External involute spur gear. Frame: axis +Z, face z = 0..face, tooth 0 on +X.

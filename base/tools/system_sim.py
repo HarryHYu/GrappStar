@@ -593,7 +593,7 @@ class Mission:
         self.hold(t)
         # fire (D52, three stages): FORWARD through the play (the collar screws out) and on to the plateau middle; BACKWARD
         # at full draw (the collar in, the drum winds the slack); FORWARD through the play (the collar out, the line stays
-        # taut on the drag pad) and on to the release (432.7) and the rest (553.8)
+        # taut on the drag pad) and on to the release (431.9) and the rest (553.8)
         ev["fire0"] = t
         w_f0 = self.ww[-1]
         st_ = B.d51.get("cock_steps", {}) or {}

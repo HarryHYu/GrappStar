@@ -38,7 +38,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 4. **Garden test**: one drill motor with its printed drill in your hand, as in `kedge/DART_PULLTEST.md` test 1a (the nut and the insert that hold the drill
    on: run sheet step 4.14, with tools 1 to 3 from the fit test plate).
 5. **Base fit test**, sheet `1_fit_test.pdf`.
-6. **Count your M3 x 8 screws.** The base needs 40 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. Inserts: 23 for the base (16 if you pull 7 out
+6. **Count your M3 x 8 screws.** The base needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. Inserts: 26 for the base (19 if you pull 7 out
    of the PLA test parts again), 7 for the dart, 6 for its fit test: that fits your 40. **Hold one insert to a ruler:** how wide, how long?
 7. If there is time, flash both small boards on the USB cable, no battery: `firmware/dart/README.md` and `firmware/base/README.md`, parts A to C.
    The dart's board got very hot on USB last time: if it gets too hot to touch within a minute with nothing connected, unplug it and use the spare.

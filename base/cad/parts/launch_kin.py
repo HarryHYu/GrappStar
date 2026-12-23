@@ -18,6 +18,8 @@ from __future__ import annotations
 import math
 import numpy as np
 
+from cad.lib.fits import GEAR_CENTER_EXTRA
+
 # ------------------------------------------------------------------------------------------------ local defaults
 DEFAULTS = dict(
     # springs (P.SPRING gives k, F0, free length, max extension)
@@ -79,7 +81,7 @@ def spring_force(P, ext_mm):
     return s.get("qty", 2) * np.where(e > 0, s["F0_n"] + s["k_n_per_mm"] * e, 0.0)
 
 
-REL_EXTRA = 13.1     # mm of carriage travel past (n - 1) pitches before the relieved last tooth lets go (2D sweep)
+REL_EXTRA = 12.85   # mm of carriage travel past (n - 1) pitches before the relieved last tooth lets go (2D sweep)
 
 
 def stroke_max(P):
@@ -112,7 +114,7 @@ def gears(P):
     # release travel measured on the real 2D teeth (launch.release_table): (n - 1 + n_lead) pitches + REL_EXTRA
     n_present = d["n_teeth"]
     gap_teeth = d["z_big"] - n_present
-    return dict(m=m, r_big=rb, r_drive=rd, cd=rb + rd + 0.1, pitch=pitch, n_present=n_present,
+    return dict(m=m, r_big=rb, r_drive=rd, cd=rb + rd + GEAR_CENTER_EXTRA, pitch=pitch, n_present=n_present,
                 gap_teeth=gap_teeth, gap_deg=gap_teeth * 360.0 / d["z_big"],
                 ratio=d["z_big"] / d["z_drive"],          # wiper turns per shot (1 big gear turn)
                 torque_big=float(spring_force(P, lp(P)["preload"] + stroke(P))) * rb / 1000.0,

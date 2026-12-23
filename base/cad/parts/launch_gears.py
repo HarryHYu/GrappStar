@@ -24,6 +24,8 @@ import math
 import numpy as np
 from manifold3d import CrossSection, JoinType, Manifold
 
+from cad.lib import fits
+
 __all__ = [
     "pitch_r", "base_r", "tip_r", "root_r", "center_distance", "worm_center_distance", "mesh_phase",
     "involute_profile_2d", "spur_2d", "spur", "sector_gear_2d", "sector_gear", "rack_2d", "rack",
@@ -51,12 +53,12 @@ def root_r(m: float, z: float, dedendum: float = 1.25) -> float:
     return pitch_r(m, z) - dedendum * m
 
 
-def center_distance(m: float, z1: float, z2: float, extra: float = 0.1) -> float:
+def center_distance(m: float, z1: float, z2: float, extra: float = fits.GEAR_CENTER_EXTRA) -> float:
     """Spur centre distance plus `extra` (mm, radial play on top of the tooth thinning backlash)."""
     return pitch_r(m, z1) + pitch_r(m, z2) + extra
 
 
-def worm_center_distance(m: float, z_wheel: int, worm_pd: float, extra: float = 0.1) -> float:
+def worm_center_distance(m: float, z_wheel: int, worm_pd: float, extra: float = fits.GEAR_CENTER_EXTRA) -> float:
     return pitch_r(m, z_wheel) + worm_pd / 2.0 + extra
 
 
@@ -81,7 +83,7 @@ def _fillet(cs: CrossSection, rho: float) -> CrossSection:
 class _Tooth:
     """Involute tooth of a (possibly virtual, non-integer zf) spur gear, centred on angle 0."""
 
-    def __init__(self, m, zf, pa=20.0, backlash=0.15, addendum=1.0, dedendum=1.25):
+    def __init__(self, m, zf, pa=20.0, backlash=fits.GEAR_BACKLASH, addendum=1.0, dedendum=1.25):
         self.m, self.zf = m, zf
         self.pa = math.radians(pa)
         self.r = m * zf / 2.0
@@ -148,7 +150,7 @@ def _assemble(polar_teeth, rho=None) -> CrossSection:
     return _fillet(cs, rho) if rho else cs
 
 
-def involute_profile_2d(m, z, pa=20.0, backlash=0.15, addendum=1.0, dedendum=1.25, n_pts=12,
+def involute_profile_2d(m, z, pa=20.0, backlash=fits.GEAR_BACKLASH, addendum=1.0, dedendum=1.25, n_pts=12,
                         root_fillet=0.2):
     """Full spur gear outline as a CCW list of (x, y). Tooth 0 centred on +X."""
     return _cs_outline(spur_2d(m, z, pa, backlash, addendum, dedendum, n_pts, root_fillet))
@@ -165,7 +167,7 @@ def _area(p):
     return 0.5 * float(np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1]))
 
 
-def spur_2d(m, z, pa=20.0, backlash=0.15, addendum=1.0, dedendum=1.25, n_pts=12, root_fillet=0.2):
+def spur_2d(m, z, pa=20.0, backlash=fits.GEAR_BACKLASH, addendum=1.0, dedendum=1.25, n_pts=12, root_fillet=0.2):
     """Spur gear outline as a CrossSection."""
     t = _Tooth(m, z, pa, backlash, addendum, dedendum)
     tp = t.points("normal", n_pts)
@@ -192,7 +194,7 @@ def _finish(cs: CrossSection, face, bore=None, key=None, hub=None, twist=0.0, n_
     return _bore_cut(g, h_tot, bore, key)
 
 
-def spur(m, z, face, bore=None, key=None, hub=None, pa=20.0, backlash=0.15, root_fillet=0.2) -> Manifold:
+def spur(m, z, face, bore=None, key=None, hub=None, pa=20.0, backlash=fits.GEAR_BACKLASH, root_fillet=0.2) -> Manifold:
     """Spur gear. bore: through-hole dia; key: (width, depth beyond the bore wall) keyway on +X;
     hub: (dia, height) boss on top of the face (z = face .. face+height)."""
     return _finish(spur_2d(m, z, pa, backlash, root_fillet=root_fillet), face, bore, key, hub)
@@ -200,7 +202,7 @@ def spur(m, z, face, bore=None, key=None, hub=None, pa=20.0, backlash=0.15, root
 
 # ------------------------------------------------------------------------------------------- sector gear
 def sector_gear_2d(m, z, teeth_present, first_tooth_angle=0.0, last_relief=True, tall_factor=1.30,
-                   backlash=0.15, pa=20.0, addendum=1.0, dedendum=1.25, root_fillet=0.2) -> CrossSection:
+                   backlash=fits.GEAR_BACKLASH, pa=20.0, addendum=1.0, dedendum=1.25, root_fillet=0.2) -> CrossSection:
     """Mutilated (sector) gear on a z-tooth pitch: teeth_present consecutive teeth, tooth i centred at
     first_tooth_angle + i*360/z (deg, laid out CCW). Missing teeth leave the bare root circle.
 
@@ -241,13 +243,13 @@ def sector_gear_2d(m, z, teeth_present, first_tooth_angle=0.0, last_relief=True,
 
 
 def sector_gear(m, z, teeth_present, face, bore=None, first_tooth_angle=0.0, last_relief=True,
-                tall_factor=1.30, backlash=0.15, key=None, hub=None, pa=20.0) -> Manifold:
+                tall_factor=1.30, backlash=fits.GEAR_BACKLASH, key=None, hub=None, pa=20.0) -> Manifold:
     cs = sector_gear_2d(m, z, teeth_present, first_tooth_angle, last_relief, tall_factor, backlash, pa)
     return _finish(cs, face, bore, key, hub)
 
 
 # ------------------------------------------------------------------------------------------- rack
-def rack_2d(m, n_teeth, backlash=0.15, back=6.0, pa=20.0, addendum=1.0, dedendum=1.25,
+def rack_2d(m, n_teeth, backlash=fits.GEAR_BACKLASH, back=6.0, pa=20.0, addendum=1.0, dedendum=1.25,
             root_fillet=0.2) -> CrossSection:
     """Straight rack: pitch line y=0, teeth point -y, tooth i centred at x=i*pi*m, root at y=+dedendum*m,
     body from y=+dedendum*m to +dedendum*m+back, x from -p/2 to (n-1)p + p/2."""
@@ -268,7 +270,7 @@ def rack_2d(m, n_teeth, backlash=0.15, back=6.0, pa=20.0, addendum=1.0, dedendum
     return _fillet(CrossSection([np.asarray(pts, dtype=float)]), root_fillet * m)
 
 
-def rack(m, n_teeth, face, backlash=0.15, back=6.0) -> Manifold:
+def rack(m, n_teeth, face, backlash=fits.GEAR_BACKLASH, back=6.0) -> Manifold:
     return Manifold.extrude(rack_2d(m, n_teeth, backlash, back), face)
 
 
@@ -278,7 +280,7 @@ def worm_lead_angle(m, pd, starts=1) -> float:
     return math.degrees(math.atan(math.pi * m * starts / (math.pi * pd)))
 
 
-def worm_2d(m, pd, starts=1, backlash=0.15, pa=20.0, addendum=1.0, dedendum=1.25, n_r=24) -> CrossSection:
+def worm_2d(m, pd, starts=1, backlash=fits.GEAR_BACKLASH, pa=20.0, addendum=1.0, dedendum=1.25, n_r=24) -> CrossSection:
     """Exact transverse section (z=0 plane) of a right-hand trapezoidal-thread worm (axial rack profile,
     pa flank). Twisting it by 360 deg per lead gives the helicoid exactly (up to facet interpolation)."""
     lead = math.pi * m * starts
@@ -300,7 +302,7 @@ def worm_2d(m, pd, starts=1, backlash=0.15, pa=20.0, addendum=1.0, dedendum=1.25
     return cs
 
 
-def worm(m, pd, length, starts=1, bore=None, backlash=0.15, pa=20.0, key=None) -> Manifold:
+def worm(m, pd, length, starts=1, bore=None, backlash=fits.GEAR_BACKLASH, pa=20.0, key=None) -> Manifold:
     """Right-hand worm along +Z, z = 0..length. Lead L = pi*m*starts. Thread ends are cut flat.
     Thread (start 0) centreline is at angle 0 at z=0 and at angle 360*z/L at height z."""
     lead = math.pi * m * starts
@@ -310,7 +312,7 @@ def worm(m, pd, length, starts=1, bore=None, backlash=0.15, pa=20.0, key=None) -
     return _bore_cut(g, length, bore, key)
 
 
-def worm_wheel(m, z, face, worm_pd, bore=None, key=None, hub=None, starts=1, backlash=0.15, pa=20.0,
+def worm_wheel(m, z, face, worm_pd, bore=None, key=None, hub=None, starts=1, backlash=fits.GEAR_BACKLASH, pa=20.0,
                throat=True) -> Manifold:
     """Worm wheel approximated as a helical gear (transverse module m, transverse pa) with helix angle =
     worm lead angle, right hand to suit worm(). Optional throat: subtract the torus swept by the worm root
@@ -355,7 +357,7 @@ def _bevel_2d(m, z, delta, pa, backlash, root_fillet=0.2) -> CrossSection:
     return _assemble([(2 * math.pi * k / z, tp) for k in range(z)], root_fillet * m * math.cos(delta))
 
 
-def bevel_pair(m, z1, z2, face, bore1=None, bore2=None, pa=20.0, backlash=0.15):
+def bevel_pair(m, z1, z2, face, bore1=None, bore2=None, pa=20.0, backlash=fits.GEAR_BACKLASH):
     """Straight bevel pair, 90 deg shafts. Each gear: axis +Z, back face (outer pitch circle, radius
     m*z/2) at z=0, teeth extruded with scale_top towards the cone apex at z = apex_z (> 0).
     face is measured along the cone generatrix.

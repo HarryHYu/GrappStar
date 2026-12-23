@@ -304,7 +304,7 @@ The programs were tested against simulated machines: another program plays the m
 | Launcher program 3.0.3 (older than the present 3.0.6), random orders, broken contacts and power cuts: 497 simulated hours, 7,600 shots | one shot with 15 mm of loose line, where the test allows 11.5 mm; nothing else | [S17] |
 | Dart program 4.6, four test sets | 364 of 364, 16 of 16, 10 of 10, 12 of 12 | [S18] |
 | Program on the Jetson | 467 of 467 fast tests, 19 of 19 slow tests | [S19] |
-| Whole missions with all three programs (launcher program 3.0.4, not yet repeated with 3.0.6) | 23 of 23, in one run | [S20] |
+| Whole missions with all three programs (launcher program 3.0.6, 23 December) | 23 of 23, in one run | [S20] |
 | Launcher drawings: do moving parts touch? | none in 38,456 positions of 94 parts, after two repairs (a contact lever cut into the rail, a wire loop of the dart rubbed on the sled) | [S28] [S14] |
 | Dart drawings: do moving parts touch? | none, in steps of 1 degree, and every part can be slid into place | [S3] |
 

@@ -1,4 +1,4 @@
-"""The wire guide and the cutting sheet against their sources:  .venv/bin/python -m pytest -q test_wireguide37.py   (reads only; nothing is written into pack_v37)
+"""The wire guide and the cutting sheet against their sources:  .venv/bin/python -m pytest -q test_wireguide37.py   (reads only; nothing is written into pack_v38)
 Every wire of the cut list once, both ends on the drawings, every connection as in firmware/dart/WIRING.md, the order of ELECTRONICS_BUILD 4.6, true lengths on paper."""
 import base64, csv, json, math, os, re, sys, tempfile, zlib
 from collections import Counter
@@ -13,7 +13,7 @@ def page(D): return g.page(D)[0]
 @pytest.fixture(scope="module")
 def data(page): return json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S).group(1))
 @pytest.fixture(scope="module")
-def csvrows(): return {int(r["#"]): r for r in csv.DictReader(open(f"{HERE}/pack_v37/wire_cut_list.csv", encoding="utf-8"))}
+def csvrows(): return {int(r["#"]): r for r in csv.DictReader(open(f"{HERE}/pack_v38/wire_cut_list.csv", encoding="utf-8"))}
 wires = lambda data: [p for p in data["pages"] if p["kind"] == "wire"]
 pad = lambda pid: (pid.split(".")[0], re.sub(r"(?<=GND)2$", "", pid.split(".", 1)[1]))
 
@@ -122,6 +122,12 @@ def test_camera_wires_early_or_late(data, csvrows):
     assert P["cama"]["nx"] == "cam1" and (P["cama"]["un"], P["camb"]["un"]) == ("camb", "cama") and at("cam0") + 1 == at("cama") and at("camb") + 1 == at("w20") and at("w22") + 1 == at("cam1")
     for i in ("cama", "camb"): assert f'data-goid=\\"{i}\\"' in json.dumps(P["cam0"]["s"])
     assert all("three" in json.dumps(P[i]["s"]) and "amera wires made" in json.dumps(P[i]["s"]) for i in ("table", "slide", "end"))
+def test_the_repairs_of_the_attack_on_the_wiring(data):
+    """each at the page where the hand is at that moment: docs/review/attack_wiring, findings 1, 2, 5 to 7, 9 to 11"""
+    P = {p["id"]: json.dumps(p["s"], ensure_ascii=False) for p in data["pages"]}; at = [p["id"] for p in data["pages"]].index
+    assert "no cell</b> in: push the loop plug gently at the 3-pin socket" in P["places"] and "cap" in P["places"] and at("places") < at("cells") and "2-pin</b> socket, the painted one" in P["plug"]
+    assert "Kapton tape over the side of the tab that will look at cell 1" in P["w2"] and "ring of Kapton tape round the button" in P["cells"] and P["cells"].index("ring of Kapton") < P["cells"].index("Cell 1, the one") and "10 A" in P["cells"] and "5 minutes" in P["cells"]
+    assert "within 0.05" in P["loose"] and "nail varnish" in P["five"] and "25 mW" in P["table"] and "Kapton tape over wires 3, 4 and 6" in P["slide"] and "same volts as before" in P["slide"] and "Kapton" in P["w12b"] and "Kapton" in P["w42b"]
 def test_measured_pads_exist(data):
     for p in data["pages"]:
         for s in p["s"]:
@@ -131,7 +137,7 @@ def test_text_rules(page):
     assert not re.search("[\u2013\u2014]|\\\\u201[34]|&[mn]dash;", page); assert not re.search(r'(?:src|href)="(?!#)|url\((?!"data:)|@import|<link|<iframe', page); urls = {u.rstrip(".") for u in re.findall(r"https?://[^\s\"'<\\)]+", page)}; assert urls <= {"http://www.w3.org/2000/svg", "http://192.168.4.1"}, urls
     t = re.sub(r"<[^>]+>", " ", re.sub(r"<style.*?</style>", " ", page, flags=re.S)); assert not re.search(r"deck \d|plate [A-E]\b|\.py\b|\.md\b|\.csv\b", t); assert "first of its kind" not in t
 def test_the_files_are_up_to_date(page):
-    assert open(f"{HERE}/pack_v37/wire_guide.html", encoding="utf-8").read() == page, "run wireguide37.py again"
+    assert open(f"{HERE}/pack_v38/wire_guide.html", encoding="utf-8").read() == page, "run wireguide37.py again"
 def _strips(path):
     """the outlines of the strips in the PDF, read from its own drawing commands: [(page, x, length, height)] in mm"""
     raw = open(path, "rb").read(); out = []; k = 0
@@ -148,5 +154,5 @@ def test_cutting_sheet(D, csvrows):
     with tempfile.TemporaryDirectory() as t:
         p = f"{t}/c.pdf"; done = g.cutting_sheet(D, p); assert Counter(n for n, _, _ in done) == Counter(list(csvrows)); assert all(L == int(csvrows[n]["cut length mm"]) for n, _, L in done)
         S, k = _strips(p); assert k == max(q for _, q, _ in done); assert [(a, round(L, 3)) for a, _, L, _ in S] == [(q, float(L)) for _, q, L in done]
-        assert open(p, "rb").read() == open(f"{HERE}/pack_v37/KEDGE_v37_wire_cutting_sheet.pdf", "rb").read(), "run wireguide37.py again"
+        assert open(p, "rb").read() == open(f"{HERE}/pack_v38/KEDGE_round10_wire_cutting_sheet.pdf", "rb").read(), "run wireguide37.py again"
     assert max(int(r["cut length mm"]) for r in csvrows.values()) <= 225

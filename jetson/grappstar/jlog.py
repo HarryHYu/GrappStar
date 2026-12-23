@@ -1,7 +1,8 @@
 """JSONL mission log: one JSON object per line, every line has t (time.time()) and kind.
 
 Kinds: step, info, warn, error, prompt, answer, base_tx, base_rx (telemetry, events, replies), dart_tx, dart (status
-polls), result, file. A run folder holds mission.jsonl plus the recordings and analysis outputs, so a mission can be
+polls), result, file. write() never raises: with a full disk the lines are lost, error_text says so (the page shows
+it) and everything else, STOP first of all, goes on. A run folder holds mission.jsonl plus the recordings and analysis outputs, so a mission can be
 replayed later with `python3 -m grappstar replay <folder>`.
 """
 from __future__ import annotations
@@ -43,6 +44,7 @@ class JLog:
         self.tail: list = []        # last human lines for the UI
         self.tel_every = max(1, tel_every)
         self._tel_n = 0
+        self.error_text = ""        # why lines are missing in the file ("" = all written)
         if path:
             os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
             self.f = open(path, "a", buffering=1)
@@ -57,7 +59,11 @@ class JLog:
         line = json.dumps(rec, separators=(",", ":"))
         with self.lock:
             if self.f:
-                self.f.write(line + "\n")
+                try:
+                    self.f.write(line + "\n")
+                    self.error_text = ""
+                except (OSError, ValueError) as e:      # disk full, card pulled: never stop the caller for a log line
+                    self.error_text = f"the mission log is not written ({getattr(e, 'strerror', None) or e}): disk full?"
             if kind in ("step", "info", "warn", "error", "prompt", "answer", "result"):
                 msg = kw.get("msg") or kw.get("name") or kw.get("text") or ""
                 human = f"{time.strftime('%H:%M:%S')} {kind.upper():6} {msg}"
@@ -82,7 +88,10 @@ class JLog:
     def close(self) -> None:
         with self.lock:
             if self.f:
-                self.f.close()
+                try:
+                    self.f.close()
+                except OSError as e:
+                    self.error_text = f"the end of the mission log is not written ({e.strerror}): disk full?"
                 self.f = None
 
 

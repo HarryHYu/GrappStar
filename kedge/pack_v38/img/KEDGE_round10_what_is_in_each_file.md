@@ -2,7 +2,7 @@
 
 > The new drills only fit the new body. Do not put them on the first plastic body. Do not print the black parts and the covers before the five measurements are in.
 
-**These three files are new in round 10, in the folder print_now:** round10_strong_black_parts_PPA-CF, round10_covers_PETG, round10_drills_PLA. The other files are only here to have the set complete.
+**These three files are new in round 10, in the folder WAIT_for_the_five_sizes:** round10_strong_black_parts_PPA-CF, round10_covers_PETG, round10_drills_PLA. The other files are only here to have the set complete.
 
 One picture for each print file of the dart, seen from the front of the printer. The number in front of the name is the order. Everything at 0.2 mm layers and 100 % infill.
 

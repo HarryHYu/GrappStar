@@ -374,7 +374,7 @@ class Stage {
       highlight(id) { S.highlight(id); },
       parts() { return PIECES.filter(p => S.modeName === 'mission' || p.of === S.modeName).map(({ id, name, what }) => ({ id, name, what })); },
       still(i, n) { return S.still(i, n); },
-      room(list, text) { S.rooms = list && list.length ? list : null; if (text) S.text = text; },
+      room(list, text) { S.rooms = list && list.length ? [list[0], list[1] || list[0], ...list.slice(2)] : null; if (text) S.text = text; },
       pick(x, y) { return S.pick(x, y); },
       resize() { S.resize(); }, dispose() { S.dispose(); },
       _stage: S,

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "created": "2026-12-23 18:52",
+ "created": "2026-12-23 22:44",
  "subsystems": [
   "frame",
   "motor",
@@ -525,17 +525,17 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 454643.12,
-   "mass_g": 563.76,
+   "volume_mm3": 454148.08,
+   "mass_g": 563.14,
    "bbox": [
     [
-     -185.425,
-     -82.925,
+     -185.375,
+     -82.875,
      -8.0
     ],
     [
-     53.425,
-     143.925,
+     53.375,
+     143.875,
      28.0
     ]
    ],
@@ -604,17 +604,17 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 116745.85,
-   "mass_g": 144.76,
+   "volume_mm3": 116407.74,
+   "mass_g": 144.35,
    "bbox": [
     [
-     -185.425,
-     136.075,
+     -185.375,
+     136.125,
      -8.0
     ],
     [
-     53.425,
-     195.925,
+     53.375,
+     195.875,
      28.0
     ]
    ],
@@ -1901,8 +1901,8 @@
    "bought_ref": "4 x M3x8 screw; 4 x M3 heat-set insert",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 52266.93,
-   "mass_g": 65.33,
+   "volume_mm3": 52199.19,
+   "mass_g": 65.25,
    "bbox": [
     [
      -20.0,
@@ -2059,13 +2059,13 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 123774.12,
-   "mass_g": 154.72,
+   "volume_mm3": 123954.96,
+   "mass_g": 154.94,
    "bbox": [
     [
      -52.493,
      -52.493,
-     -9.0
+     -10.0
     ],
     [
      52.493,
@@ -2138,13 +2138,13 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 21385.72,
-   "mass_g": 26.73,
+   "volume_mm3": 21519.79,
+   "mass_g": 26.9,
    "bbox": [
     [
      -35.0,
      -34.83,
-     2.0
+     1.0
     ],
     [
      35.0,
@@ -2192,7 +2192,7 @@
    "bought_ref": "CSK20PP 20x47x14 one-way bearing",
    "printed": false,
    "infill": 1.0,
-   "volume_mm3": 19768.84,
+   "volume_mm3": 19827.04,
    "mass_g": null,
    "bbox": [
     [
@@ -2201,7 +2201,7 @@
      0.0
     ],
     [
-     23.307,
+     23.452,
      23.5,
      14.0
     ]
@@ -2246,7 +2246,7 @@
    "bought_ref": "CSK20PP 20x47x14 one-way bearing",
    "printed": false,
    "infill": 1.0,
-   "volume_mm3": 19768.84,
+   "volume_mm3": 19827.04,
    "mass_g": null,
    "bbox": [
     [
@@ -2255,9 +2255,167 @@
      0.0
     ],
     [
-     23.307,
+     23.452,
      23.5,
      14.0
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_key_sprag",
+   "subsystem": "launch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "launch_drive",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     2.6
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#d98a3a",
+   "notes": "Loose key in the drive gear's pocket (D69): a narrow nose for a bearing with a 3 mm slot, a wide one on the other side for a 6 mm slot; the bearing keeps it in; prints standing",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 459.3,
+   "mass_g": 0.57,
+   "bbox": [
+    [
+     22.3,
+     -5.0,
+     0.0
+    ],
+    [
+     27.6,
+     5.0,
+     13.6
+    ]
+   ],
+   "step": null
+  },
+  {
+   "name": "launch_key_backstop",
+   "subsystem": "launch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "joint": "launch_big_gear",
+   "place": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -8.4
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     -0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_tf": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "color": "#d98a3a",
+   "notes": "Loose key in the big gear's pocket (D69): a narrow nose for a bearing with a 3 mm slot, a wide one on the other side for a 6 mm slot; the bearing keeps it in; prints standing",
+   "bought_ref": "",
+   "printed": true,
+   "infill": 1.0,
+   "volume_mm3": 459.3,
+   "mass_g": 0.57,
+   "bbox": [
+    [
+     22.3,
+     -5.0,
+     0.0
+    ],
+    [
+     27.6,
+     5.0,
+     13.6
     ]
    ],
    "step": null
@@ -2325,8 +2483,8 @@
    "bought_ref": "2 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 49049.3,
-   "mass_g": 61.31,
+   "volume_mm3": 48945.1,
+   "mass_g": 61.18,
    "bbox": [
     [
      -24.0,
@@ -2404,8 +2562,8 @@
    "bought_ref": "2 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 43732.73,
-   "mass_g": 54.67,
+   "volume_mm3": 43618.55,
+   "mass_g": 54.52,
    "bbox": [
     [
      -30.0,
@@ -5396,8 +5554,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 32622.99,
-   "mass_g": 40.78,
+   "volume_mm3": 32570.41,
+   "mass_g": 40.71,
    "bbox": [
     [
      -31.47,
@@ -5924,8 +6082,8 @@
    "bought_ref": "2 x M3x8 screw; 2 x M3 heat-set insert",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 100518.53,
-   "mass_g": 124.64,
+   "volume_mm3": 100438.67,
+   "mass_g": 124.54,
    "bbox": [
     [
      -260.0,
@@ -7612,12 +7770,14 @@
   },
   {
    "title": "One-way bearings into their gears",
-   "text": "Push one bearing into the big gear and the other into the drive gear, the rib in the gear's seat into the slot on the bearing's outside. Each bearing grips in one direction only, so test it before you go on. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise and slip when you turn it back. BIG GEAR (its bearing also faces you): the inner ring must slip clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.",
+   "text": "A small loose key joins each bearing to its gear: a wide nose on one side, a narrow one on the other. The side that just fits the slot on the bearing's outside is the right one. Key into the gear's pocket from inside, then the bearing over it, slot over the nose. Each bearing grips in one direction only, so test it before you go on. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise and slip when you turn it back. BIG GEAR (its bearing also faces you): the inner ring must slip clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.",
    "parts": [
     "launch_big_gear",
     "launch_backstop",
     "launch_drive_gear",
-    "launch_sprag"
+    "launch_sprag",
+    "launch_key_backstop",
+    "launch_key_sprag"
    ],
    "handle": [],
    "subsystem": "winch",
@@ -7627,7 +7787,7 @@
    "label": "launcher 110",
    "seq": 3,
    "warnings": [
-    "launch_backstop, launch_big_gear, launch_drive_gear, launch_sprag rest only on parts placed later (by 'Big gear and its axle', 'Drive gear and launch sleeve', 'Loose rings and the left side plate')"
+    "launch_backstop, launch_big_gear, launch_drive_gear, launch_key_backstop, launch_key_sprag, launch_sprag rest only on parts placed later (by 'Big gear and its axle', 'Drive gear and launch sleeve', 'Loose rings and the left side plate')"
    ],
    "heading": "Step 4 (launcher 110): One-way bearings into their gears"
   },
@@ -13631,12 +13791,14 @@
   {
    "stage": 110,
    "title": "One-way bearings into their gears",
-   "text": "Push one bearing into the big gear and the other into the drive gear, the rib in the gear's seat into the slot on the bearing's outside. Each bearing grips in one direction only, so test it before you go on. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise and slip when you turn it back. BIG GEAR (its bearing also faces you): the inner ring must slip clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.",
+   "text": "A small loose key joins each bearing to its gear: a wide nose on one side, a narrow one on the other. The side that just fits the slot on the bearing's outside is the right one. Key into the gear's pocket from inside, then the bearing over it, slot over the nose. Each bearing grips in one direction only, so test it before you go on. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise and slip when you turn it back. BIG GEAR (its bearing also faces you): the inner ring must slip clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.",
    "parts": [
     "launch_big_gear",
     "launch_backstop",
     "launch_drive_gear",
-    "launch_sprag"
+    "launch_sprag",
+    "launch_key_backstop",
+    "launch_key_sprag"
    ],
    "subsystem": "winch"
   },

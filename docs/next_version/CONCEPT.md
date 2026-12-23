@@ -1,6 +1,6 @@
 # Concept 0: the robot sets its own anchor
 
-23 December 2026. **A picture of where the project could go. Nothing is built, bought or measured.** It follows the main path of NEXT_VERSION.md.
+23 December 2026. **A picture of where the project could go. Nothing is built, bought or measured.** It follows path A of NEXT_VERSION.md. Whether path A or the plough is built is still open.
 
 ## 1. The idea in five sentences
 

@@ -9,20 +9,9 @@ the dart's weight, and that is not much: about 0.2 N (20 g) along each drill. A 
 tips point back toward the rover and dig in like a ship's anchor: pulling with 2 N (200 g) gives about 1.3 N along each drill, 3 N
 about 1.8 N. More than about 5 N (500 g) and they start to skate out. (Worked out by hand in entry37.py; real soil decides.)
 
-## 1a. One drill in your hand (no dart needed, 5 minutes, do it as soon as one drill is printed)
+## 1a. One drill in your hand
 
-1. One drill motor with its printed screw on it, turned the way that screws INTO the ground (key 3 on the web page, or its two
-   wires on the 2S pack; swap them if it screws out). The right pod's screw turns clockwise seen from the motor.
-2. Practise on a kitchen scale (motor off): press the tip down until it reads 20 g, then 150 g, then 300 g. Remember how each feels.
-3. In the garden, motor running, lean the drill over so it is about halfway between flat and 45 degrees, tip on the soil.
-   Press as hard as "20 g", then "150 g", then "300 g". Count the seconds until the screw pulls itself in.
-4. Do it in: bare garden bed, lawn, dry hard dirt. Then once more standing at 45 degrees.
-
-| Soil | Lean | 20 g | 150 g | 300 g | What the tip did (bites, wanders, just digs a hole) |
-|---|---|---|---|---|---|
-
-Good: it pulls itself in within about 5 seconds at 150 g in the garden bed. If it only bites at 300 g or never, send the table and
-a video before printing more: the screw's tip is quick to change, the rest of the dart stays.
+This test has its own sheet: [`testkit/protocols/T1_drill_bite.md`](../testkit/protocols/T1_drill_bite.md), part A, with the table to fill in. Only that sheet counts.
 
 ## 1b. The whole dart, line slack
 
@@ -94,7 +83,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
    drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
    arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
 3. In a row: dart, line, scale, a second cord. Lead the cord round a strong stake 3 m behind the dart (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart), and pull it from 3 m
-   to the side of the row. **Nobody stands in line with the dart:** when it lets go, it flies back along the line, sharp drills and all. The scale hangs between dart and stake, so rubbing at the stake does not change what it shows. Glasses and gloves on, film the scale. Hold the scale about 40 cm above the
+   to the side of the row. **Nobody stands in line with the dart:** when it lets go, it flies back along the line, sharp drills and all. The scale hangs between dart and stake, so rubbing at the stake does not change what it shows. Glasses on. Gloves on only after the drills have stopped. Film the scale. Hold the scale about 40 cm above the
    ground: the pull then rises a little, as in real use (the rover's rope starts about 55 cm up, that is the same slope from 4 m away).
 
 ## Pull
@@ -123,5 +112,5 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 
 ## Safety
 
-- Gloves on; the line can cut. Stand to the side of the line, not on it.
+- Gloves on only after the drills have stopped: a turning drill winds a glove in. Then always, the line can cut. Stand to the side of the line, not on it.
 - Power loop plug out before you touch the augers.

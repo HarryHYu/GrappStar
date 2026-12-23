@@ -1,7 +1,7 @@
 // Teams on the lists of the Australian Rover Challenge: every team is one small rover, stacked by year.
 import { $, calm, whenNear } from './site.js';
 
-const svg = $('.grow svg'), data = [[2023, 8], [2024, 13], [2025, 20], [2026, 30], [2027, 40]];
+const svg = $('.grow svg'), data = [[2023, 8], [2024, 14], [2025, 24], [2026, 30], [2027, 40]];
 const one = (x, y, i) => `<g class="r" style="--i:${i}" transform="translate(${x} ${y})"><path d="M2 9.500 4.200 6.300h8.500l2-2.300 7.500-3 .8 1.400-7.300 4H27l2.500 1.700v2z"/><circle cx="7" cy="12" r="3.200"/><circle cx="16" cy="12" r="3.200"/><circle cx="25" cy="12" r="3.200"/></g>`;
 svg.innerHTML = `<g fill="currentColor">${data.map(([y, n], c) => {
   const x = 18 + c * 126, cols = 3;

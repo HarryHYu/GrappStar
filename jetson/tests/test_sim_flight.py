@@ -29,9 +29,9 @@ def test_frames_and_truth_keys(flight):
     assert np.all(np.diff(ts) > 0)
     assert frames[0].t < truth["t_launch"] < truth["t_impact"] < truth["t_landed"] < frames[-1].t
     assert 0.8 < truth["t_launch"] - frames[0].t < 1.4            # about 1 s on the rail
-    assert 0.35 < truth["t_impact"] - truth["t_launch"] < 1.4     # the launcher: 0.8 to 1.1 s (shot table)
+    assert 0.35 < truth["t_impact"] - truth["t_launch"] < 1.4     # the launcher: 0.7 to 1.0 s (shot table)
     assert frames[-1].t - truth["t_landed"] >= 2.0                # still for 2 to 3 s
-    assert 2.4 < truth["range_pivot_m"] < 7.5                      # the launcher: 5.5 to 6 m (shot table)
+    assert 2.4 < truth["range_pivot_m"] < 7.5                      # the launcher: 4.5 to 4.9 m (shot table)
     assert all(f.quality is None and not f.bad for f in frames)   # raw capture by default
     assert len(truth["bad_idx"]) >= 4
     col, row = truth["landing_px_map"]

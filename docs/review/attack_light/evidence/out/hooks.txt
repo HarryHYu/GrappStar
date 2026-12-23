@@ -1,0 +1,20 @@
+1 weight of a hook: middle 11.6 mm in front of its pin, 11.6 above. On the 27 deg rail it turns SHUT with 0.34 N mm; hangs still shut until the rail stands at 45 deg
+2 sled comes from the front, hook lies shut: first touch and where it pushes
+   sled still 11.25 mm in front of its place, touch at x 11.4, z 0.9 to 4.0; the pin is at z 6.5: the push to the rear, 4.1 mm under the pin, turns the hook DOWN (it blocks)
+   the hook has to be held 7 deg up by hand until the sled is in its place
+   front face of the nose: ['z 1.2: x 11.5', 'z 4: x 11.5', 'z 8: x 11.5', 'z 11: x 11.5']
+3 is the hook pushed shut by the spring? lever in mm (+ shut), contact height z, lean of the touching faces
+   z 1.0: {15: 1.6, 12: 0.2, 9: -1.3, 6: -2.7} deg lean
+   z 2.5: {15: 3.0, 12: 1.6, 9: 0.2, 6: -1.2} deg lean
+   z 4.0: {15: 4.5, 12: 3.1, 9: 1.7, 6: 0.3} deg lean
+   rubbing at 0.2 adds 5.3 mm on the shut side; 0.4 mm of print error on the 3.9 mm high face changes the lean by 5.9 deg
+4 how far in: overlap of nose and window edge in height: nose reaches down to z 0.9, the edge starts at 0.5 and ends at 4.0
+   nose 0 mm too high (dirt under it, bad print): sled stops after 0.75 mm
+   nose 0.4 mm too high (dirt under it, bad print): sled stops after 0.75 mm
+   nose 0.8 mm too high (dirt under it, bad print): sled stops after 0.75 mm
+   nose 1.5 mm too high (dirt under it, bad print): sled stops after 0.5 mm
+   nose 2 mm too high (dirt under it, bad print): sled stops after 0.5 mm
+   nose 3 mm too high (dirt under it, bad print): sled stops after 0.75 mm
+5 the screw that is the pin: seat y 25, 8 long: reaches y 17. Hook from y 11.7 to 20, outer holder 21 to 26, inner holder 7.4 to 11
+   it never reaches the inner holder. So it stands out from ONE side: 181 N mm, steel 133 MPa (fine); only 3 mm of it in the insert
+6 cord: force at z 40 to open one loaded hook, rubbing 0.2 / 0.3 / 0.5: [6.3, 8.3, 12.3] N

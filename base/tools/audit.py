@@ -1,6 +1,8 @@
 """Exact-mesh audit of the assembly. Prints CLEAN or NOT CLEAN and writes OUT/audit.json.
 
 python -m tools.audit OUT [--only demo] [--dt 0.1] [--jobs 4]
+python -m tools.audit OUT --parts frame_deck_1,frame_deck_2     after a small change of these parts: only the pairs with them are checked again,
+                                                  over all states, and put into the present OUT/audit.json. The text says so
 
 Checks
 1. Static, per part: valid manifold (watertight, 2-manifold), shell count (printed parts must be one body), print
@@ -375,8 +377,8 @@ def _env_solid(kind, u, travel=(0.0, 0.0)):
 
 # ---------------------------------------------------------------------------------------------- main audit
 def run(asm: Assembly, states: list[dict], jobs: int = 4, log=print, pair_refine: int = 0, max_mm: float = MAX_STEP_MM,
-        cap: int = 100000) -> dict:
-    """Audit asm over states. pair_refine = n: states[:n] are a timeline whose consecutive states each pair refines
+        cap: int = 100000, parts=None) -> dict:
+    """Audit asm over states. parts: only pairs with one of these (merge() puts the result into a whole audit). pair_refine = n: states[:n] are a timeline whose consecutive states each pair refines
     for itself (sub-states where its relative pose moves a point of either part by more than max_mm, at most cap per
     interval); the other states are audited as given. 0 audits exactly the given states."""
     global _ASM, _CTX
@@ -397,7 +399,7 @@ def run(asm: Assembly, states: list[dict], jobs: int = 4, log=print, pair_refine
     NP, NS = len(names), len(states)
     pool = _Pool(jobs)
     try:
-        _run(asm, states, rep, names, NP, NS, bed, pool, log, lap, min(int(pair_refine), NS), max_mm, cap)
+        _run(asm, states, rep, names, NP, NS, bed, pool, log, lap, min(int(pair_refine), NS), max_mm, cap, set(parts or ()))
     finally:
         pool.close()
         _CTX = {}
@@ -520,7 +522,7 @@ class _States:
         return r
 
 
-def _run(asm, states, rep, names, NP, NB, bed, pool, log, lap, T, max_mm, cap):
+def _run(asm, states, rep, names, NP, NB, bed, pool, log, lap, T, max_mm, cap, parts=()):
     stats = rep["stats"] = {}
     # 2 world transforms per state (per joint), joint limits
     jnames = list(asm.joints)
@@ -774,6 +776,8 @@ def _run(asm, states, rep, names, NP, NB, bed, pool, log, lap, T, max_mm, cap):
         else:
             near = bs                        # moving pairs may need sub-states even when apart at every given state
         for b in near:
+            if parts and names[a] not in parts and names[b] not in parts:
+                continue
             if T >= 2 and dmin[b - a - 1] > 0 and body[a] == body[b]:
                 continue                      # same body, apart at every state
             rows, need, dk = pair_scan(a, b, BOX_PAD)
@@ -791,6 +795,7 @@ def _run(asm, states, rep, names, NP, NB, bed, pool, log, lap, T, max_mm, cap):
                 n_cand += len(rows)
                 todo.append((a, b, use, rows))
     stats.update(envelope_cleared_pairs=n_proved, cropped_pairs=n_crop, substates=len(SS.S) - NB)
+    rep["n_pairs"] = len(todo)
     log(f"audit: {NP} parts, {NB} states + {len(SS.S) - NB} pair sub-states, {len(todo)} pairs to check exactly")
     lap("broad")
     ntri += [np.array([x.num_tri() for x in lst]) for lst in _CTX["ch"][len(ntri):]]
@@ -855,6 +860,8 @@ def _run(asm, states, rep, names, NP, NB, bed, pool, log, lap, T, max_mm, cap):
     clear_rows = {}
     for c, (CA, CB) in zip(asm.clearances, _matcher(asm.clearances, names)):
         pairs = [(a, b) for ia, a in enumerate(names) for b in names[ia + 1:] if (a in CA and b in CB) or (b in CA and a in CB)]
+        if parts and not any(a in parts or b in parts for a, b in pairs):
+            continue
         if not pairs:
             rep["clearances"].append(dict(a=c.a, b=c.b, min_mm=c.min_mm, gap=None, ok=False, why=c.why,
                                           note="no parts match this clearance"))
@@ -958,7 +965,7 @@ def _run(asm, states, rep, names, NP, NB, bed, pool, log, lap, T, max_mm, cap):
             rep["collisions"].append(entry)
     used = {id(allow_of[(e["a"], e["b"])]) for e in rep["allowed_contacts"] + rep["collisions"] if allow_of.get((e["a"], e["b"]))}
     for al in asm.allowed:
-        if id(al) not in used:
+        if id(al) not in used and not parts:
             rep["warns"].append(f"Allow({al.a!r}, {al.b!r}) never matched an overlap: remove it or narrow it")
     # 5 floating (rest state = first state)
     adj = {n: set() for n in names}
@@ -1062,9 +1069,38 @@ def refine(asm: Assembly, states: list[dict], max_deg=MAX_STEP_DEG, max_mm=MAX_S
     return out
 
 
+def merge(old: dict, new: dict, parts) -> dict:
+    """The whole audit 'old' with the pairs of 'parts' from the part run 'new'. Refuses when another part has changed as well."""
+    parts = set(parts)
+    was, now = ({r["name"]: r for r in x["static"]} for x in (old, new))
+    if set(was) != set(now):
+        raise SystemExit(f"other parts than in the whole audit ({sorted(set(was) ^ set(now))}): run the whole audit")
+    other = [n for n in was if n not in parts and (abs(was[n].get("volume_mm3", 0) - now[n].get("volume_mm3", 0)) > 0.05 or abs(was[n].get("area_mm2", 0) - now[n].get("area_mm2", 0)) > 0.05)]
+    if other:
+        raise SystemExit(f"{', '.join(other)} changed too: name them in --parts or run the whole audit")
+    mine = lambda e: e["a"] in parts or e["b"] in parts
+    rep = dict(old)
+    rep["static"] = [now[r["name"]] if r["name"] in parts else r for r in old["static"]]
+    for k in ("collisions", "allowed_contacts", "clearances"):
+        rep[k] = [e for e in old[k] if not mine(e)] + [e for e in new[k] if mine(e)]
+    for k in ("errors", "limits"):
+        rep[k] = old[k] + [e for e in new[k] if e not in old[k]]
+    for k in ("floating", "checks", "contact_graph", "meshes", "mesh_fails"):      # these are always done for all parts
+        rep[k] = new[k]
+    rep["static_fails"] = [dict(part=r["name"], fails=r["fails"]) for r in rep["static"] if r["fails"]]
+    rep["clean"] = not (rep["errors"] or rep["static_fails"] or rep["limits"] or rep["collisions"] or rep["floating"] or rep["checks"]
+                        or [c for c in rep["clearances"] if not c["ok"]] or rep["mesh_fails"])
+    rep["part_runs"] = old.get("part_runs", []) + [dict(parts=sorted(parts), date=time.strftime("%Y-%m-%d %H:%M"), n_pairs=new["n_pairs"], n_states=new["n_states"], seconds=new["seconds"],
+                                                        clean=new["clean"], volume_mm3={n: [was[n].get("volume_mm3"), now[n].get("volume_mm3")] for n in sorted(parts)})]
+    return rep
+
+
 def summary(rep: dict) -> str:
     L = []
     L.append(f"parts {rep['n_parts']}, states {rep['n_states']}, {rep['seconds']} s")
+    for q in rep.get("part_runs", []):
+        L.append(f"  PART RUN {q['date']}: after the whole run above {', '.join(q['parts'])} changed. Only the {q['n_pairs']} pairs with them were checked again ({q['n_states']} states, "
+                 f"{q['seconds']} s: {'clean' if q['clean'] else 'NOT CLEAN'}). All other pairs are from the whole run")
     for e in rep["errors"]:
         L.append(f"  ERROR {e}")
     for r in rep["static_fails"]:
@@ -1104,11 +1140,15 @@ def main(argv=None):
     ap.add_argument("--no-refine", action="store_true", help="audit the raw timeline samples only")
     ap.add_argument("--max-mm", type=float, default=MAX_STEP_MM,
                     help="per-pair refinement: largest point motion between audited states (mm)")
+    ap.add_argument("--parts", default="", help="only the pairs with these parts, merged into the present OUT/audit.json")
     ap.add_argument("--global-refine", action="store_true",
                     help="refine the whole timeline (no joint more than 1 deg / 0.5 mm a step) instead of per pair")
     a = ap.parse_args(argv)
     P = load_params()
+    parts = [s for s in a.parts.split(",") if s]
     asm = Assembly.load(P, [s for s in a.only.split(",") if s] or None)
+    if set(parts) - set(asm.parts):
+        ap.error(f"no such part: {sorted(set(parts) - set(asm.parts))}")
     states = timeline(P, a.dt)
     n_tl = 0
     if a.global_refine and not a.no_refine:
@@ -1116,8 +1156,12 @@ def main(argv=None):
     elif not a.no_refine:
         n_tl = len(states)          # each pair refines the timeline for itself (sub-states only where it moves)
     states += asm.extra_states
-    rep = run(asm, states, a.jobs, pair_refine=n_tl, max_mm=a.max_mm)
-    rep["settings"] = dict(dt=a.dt, max_mm=a.max_mm, jobs=a.jobs, refine="global" if a.global_refine else
+    rep = run(asm, states, a.jobs, pair_refine=n_tl, max_mm=a.max_mm, parts=parts)
+    if parts:
+        with open(os.path.join(a.out, "audit.json")) as fh:
+            rep = merge(json.load(fh), rep, parts)
+    else:
+        rep["settings"] = dict(dt=a.dt, max_mm=a.max_mm, jobs=a.jobs, refine="global" if a.global_refine else
                            "none" if a.no_refine else "pair")
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "audit.json"), "w") as fh:

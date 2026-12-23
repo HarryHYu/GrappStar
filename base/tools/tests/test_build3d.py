@@ -1,24 +1,14 @@
 """The 3D building page (tools.build3d): every screw and every insert of the bill of materials appears as a new part, the lists at the start of
 each chapter say the same numbers, and the motion of every new part ends in its place."""
+import json
 import os
 import re
+import subprocess
+import sys
 
 import pytest
 
-from cad.parts import hardware as HW
-from tools.params import load_params
-
-_OLD = os.environ.get("GRAPPSTAR_BUILD")
-from tools import build3d                                              # noqa: E402  (its import asks for D51: taken back below, the other tests need the default)
-if _OLD is None:
-    os.environ.pop("GRAPPSTAR_BUILD", None)
-
-
-@pytest.fixture(scope="module", autouse=True)
-def d51():
-    old = os.environ.get("GRAPPSTAR_BUILD"); os.environ["GRAPPSTAR_BUILD"] = "D51"
-    yield
-    os.environ.pop("GRAPPSTAR_BUILD") if old is None else os.environ.update(GRAPPSTAR_BUILD=old)
+BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 STAGE = dict(winch=3, launcher=4, motor=2, motorside=5)
 # screws that the text names but the page does not draw: the second contact screw of each of the three levers and the third lever's own (4), the
@@ -28,9 +18,35 @@ NOT_DRAWN = dict(motorside=7)
 ONLY_IF = dict(motor=4)
 
 
+# in a program of its own: a program reads spec/params.py once and keeps it, and in a run of all tests the ones before this file have already read it
+# for the archived launcher (without GRAPPSTAR_BUILD), which has no winch
+MAKE = """
+import json, sys
+from tools import build3d
+from tools.params import load_params
+from cad.parts import hardware
+P = load_params()
+assert P.BUILD == "D51", P.BUILD
+json.dump(dict(ch=build3d.build()[0]["ch"], bom=list(hardware.by_stage(P).items())), open(sys.argv[1], "w"))
+"""
+
+
 @pytest.fixture(scope="module")
-def data(d51):
-    return build3d.build()[0]
+def made(tmp_path_factory):
+    out = str(tmp_path_factory.mktemp("build3d") / "data.json")
+    r = subprocess.run([sys.executable, "-W", "ignore", "-c", MAKE, out], cwd=BASE, env=dict(os.environ, GRAPPSTAR_BUILD="D51"), capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-3000:]
+    return json.load(open(out))
+
+
+@pytest.fixture(scope="module")
+def data(made):
+    return dict(ch=made["ch"])
+
+
+@pytest.fixture(scope="module")
+def bom(made):
+    return dict(made["bom"])
 
 
 def new(ch):                                       # once each: a finished group (the drills, the launcher) comes in a second time as a whole
@@ -47,8 +63,7 @@ def need(ch, word):
     return int(m.group(1)) if m else 0
 
 
-def test_launcher_screws_and_inserts(data):
-    bom = HW.by_stage(load_params())
+def test_launcher_screws_and_inserts(data, bom):
     before = set()                                 # the winch comes back in the launcher's chapter as a finished group, the motor in the next one
     for ch in data["ch"]:
         if ch["id"] in STAGE:

@@ -1,0 +1,8 @@
+sheet 1 (hand)                      4835 words,  35 sentences with a ban or a must,  0 boxes to tick
+sheet 1, only springs and shots     1117 words,  11 sentences with a ban or a must,  0 boxes to tick
+sheet 2 (motor)                     4711 words,  40 sentences with a ban or a must,  0 boxes to tick
+test day card                        664 words,   9 sentences with a ban or a must, 15 boxes to tick
+emergency card                       749 words,  15 sentences with a ban or a must,  0 boxes to tick
+risk assessment                     1005 words,   9 sentences with a ban or a must,  7 boxes to tick
+battery card                         635 words,  18 sentences with a ban or a must,  0 boxes to tick
+hazard analysis                     4058 words,  41 sentences with a ban or a must,  0 boxes to tick

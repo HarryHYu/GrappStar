@@ -336,7 +336,7 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v4.6): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+Dart keys (firmware v4.8): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
 `#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 ### Tell the Jetson how the IMU sits in the dart
@@ -352,9 +352,11 @@ example `y,x,z`) is refused: one sign is wrong.
 
 Copy `settings.example.json` to `settings.json` in this folder and edit it once. `serve` (and the boot service)
 read it, so you do not have to type options. Options typed on the command line still win. Keys: `base`, `dart`,
-`rover_cam`, `dart_cam`, `fourcc`, `rover_fourcc`, `rover_size`, `dart_size`, `tow_limit`, `range_m` (measured landing distance,
+`rover_cam`, `dart_cam`, `fourcc`, `rover_fourcc`, `rover_size`, `dart_size`, `tow_limit`, `tip_pull_n` (tipping test, section 9; 0 = not tested), `range_m` (measured landing distance,
 0 = computed), `no_drag_in` (true switches the gentle wind-in off), `imu_axes`, `deck_height`, `dart_cam_calib` (section 7b), `dart_hfov_deg` (lens guess without a calibration, default 135),
 `dart_aspect` (`4:3` or `16:9`), `dart_video_latency_s` (capture delay, section 12, default 0.06).
+A value that cannot be right (a word instead of a number, a mirrored `imu_axes`, a height in cm) is not used: its default counts,
+and the page says so in a yellow bar.
 
 ### Quick switch: `setup/field.sh` (option A, no sudo)
 
@@ -535,16 +537,18 @@ What is on the page (layout may differ a little from this list):
   The mission stops and asks you before each big move. The confirmations, in order: **Base may move**, **Rover in
   place**, **Cock**, **Fire** then **FIRE NOW** (two presses), and the landing verdict (**Anchor** or **Retrieve and
   reshoot**). After "Base may move" the base is LIVE: it also moves between prompts.
-- **LAUNCHER LOADED** (red banner at the top): the launcher is drawn or being drawn. Hands off the rail. It cannot be let down
+- **LAUNCHER LOADED** (red line at the top): the launcher is drawn or being drawn. Hands off the rail. It cannot be let down
   again: only a shot into a clear area, line tied to the dart, empties it.
 - **Recover dart**: when a mission was aborted while the dart is still out or the launcher was left drawn. It releases the dart if
   needed, offers the shot into a clear area for a drawn launcher, and reels the dart home. Keep clear of the line.
 - **Target and settings**: distance and direction of the target. The rail is fixed at 34 degrees, so the dart always lands at about the
-  same distance (computed: 6.0 m with three springs, 4.4 m with two, 2.0 m with one; the base tells the page how many are set). The page
+  same distance (computed: 4.8 m with three springs, 3.5 m with two, 1.7 m with one; the base tells the page how many are set). The page
   tells you how far to turn and drive the rover so that the target sits there. A typed distance is measured from the ground under the
   front of the rail; a tapped target gets the camera offset by itself. After the first shots measure the real landing distance with
   a tape and enter it under **Landing distance m, measured**: from then on that number counts.
 - **Tow limit** at the dart (1 to 50 N).
+- **Tipping pull, measured**: the pull that just lifts the rover's rear wheels (tipping test, section 9). The line never pulls with more
+  than two thirds of it. While it is 0 (not tested), 15 N is the most, and the page says that the tipping test is missing.
 - **Wind the line in gently while the dart drills in** (on by default): while the dart reports that it is drilling, the base takes in the
   loose line and then a centimetre at a time, so that the drills are pressed into the ground a little. Switched off, the dart
   anchors without it.
@@ -553,9 +557,13 @@ What is on the page (layout may differ a little from this list):
 - **Manual**: **Cock**, **Retrieve**, **Clear fault**, **Recover dart**, record on or off; hold-to-run jogs of the motor
   (back = wind line in, stops by itself at 10 N; forward = only as far as the first tooth); the dart keys (1 ! pods, 2 @ righting
   leg, 3 # drills).
-- **STOP** and **ESTOP** (both: motor off now). Always visible at the top. Keyboard: **Esc** is STOP from anywhere
-  on the page (Space too, when you are not typing). Holding STOP for 1 s is ESTOP. Know where they are before you
-  press anything else.
+- **STOP** and **ESTOP** (both: motor off now). Always visible at the top (on a phone one big STOP button). Keyboard: **Esc**
+  is STOP from anywhere on the page (Space too, when you are not typing). Holding STOP for 1 s is ESTOP. Know where they
+  are before you press anything else. A STOP is sent again until the launcher has confirmed it. If the page says **STOP IS NOT
+  CONFIRMED** or **NO LINK TO THE ROVER**, do not wait: pull the yellow plug by its string (stop rule, section 9).
+- **The line under STOP** always says what happens now and what to do next. White: nothing moves. Yellow: something moves, or a
+  question is open. Red: the launcher is loaded, or nobody knows. The button to press next has a yellow ring.
+- Set the phone to never lock its screen: a locked phone has no STOP button. Page and phone need no internet.
 
 Security note: the page needs no setup. The server puts a fresh session token into the page each time it
 starts, and every button press must carry it, so another web site cannot press buttons for you. After a server
@@ -575,17 +583,17 @@ The mission steps, in order (the page highlights the current one; `base/spec/D51
 | FIRE | two confirmations; the base winds the line tight once more, and about 10 seconds later the dart flies | look at the line from 2 m away (closer only with the red safety bar in, in the window just in front of the yoke). Bar out, everyone behind the launcher: Fire, then FIRE NOW |
 | FLIGHT | waits for the dart to say LANDED (or the dart video to go still) | |
 | LANDING_ZONE | landing report, map, verdict; the base is told how much line is out | Anchor, or Retrieve and reshoot |
-| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently | if it reports warnings (for example `tail_up`: the drills are not all the way in), choose Tow anyway or Release and reshoot; if it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
-| CHECK | a gentle test pull (15 N) must reach the check tension and hold it | |
-| TOW | wind in up to the tow limit and hold; with the dart close the base lowers the limit, because the line then pushes the carriage back (40 N only from 2.3 m, 50 N from 4 m; with one spring half of that) | drive the rover gently, then Take up slack or Rover free |
-| RELEASE | base stops (the gearbox holds the line), then the dart unscrews and folds | |
-| RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | |
+| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently | if it reports warnings (for example `tail_up`: the drills are not all the way in), choose Tow anyway or Release and reshoot. A pull over 5 N only when the dart says that its arms are all the way down (`arms_on_stops` true). If it does not (stopped half way, restarted, or a dart program before v4.7), only the small motor that folds the arms may be holding them, and a strong pull could break its gear, so that the dart can no longer let go. Choose Release and reshoot, or Pull gently: at most 5 N until the next shot. If it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
+| CHECK | a gentle test pull (15 N, or 5 N after Pull gently) must reach the check tension and hold it | |
+| TOW | wind in up to the tow limit and hold; with the dart close the base lowers the limit, because the line then pushes the carriage back (about 0.3 m of the line lies inside the launcher. With three springs 40 N only from 2.3 m of line, 50 N from 3.8 m. With two springs 25 N at 2 m and 34 N at 4 m. So the page must know how many springs are really fitted). Never more than two thirds of the tipping pull, 15 N without the tipping test | Start pulling, then turn the wheels slowly while the line winds in, not faster than the line (about 5 cm each second). At each hold: Take up slack or Rover free. One person watches only the rear wheels. They lift: STOP |
+| RELEASE | base stops (the gearbox holds the line), then the dart unscrews and folds (about 12 s, in firm ground up to 3 minutes) | if it is not sure that its arms are up (`pods_time_limit`), the next step asks you to go and look |
+| RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | if the dart did not say that its arms are folded: walk to it, lift it out and lay it down free, then it comes home with 5 N at most |
 | DONE | mission over; the log folder is shown | |
 
 A NO GO verdict comes before the anchor: the dart is not anchored, so it comes straight home by RETRIEVE, and the
 next shot starts at AIM.
 
-If you abort after COCK and before FIRE, the launcher stays drawn and the red **LAUNCHER LOADED** banner shows. Red safety bar in before anyone goes near. Press
+If you abort after COCK and before FIRE, the launcher stays drawn and the red **LAUNCHER LOADED** line shows. Red safety bar in before anyone goes near. Press
 **Recover dart** and fire into a clear area with the tether on, or Start a new mission.
 
 Dry mission in sim, step by step:
@@ -618,7 +626,12 @@ Before the first real launch:
 - [ ] Line tied to the dart tail and running straight from the drum through the hole in the carriage, laid so it cannot snag on the
       rover, feet or wires.
 - [ ] Tipping test done (`docs/rover/MOUNTING_SHEET.pdf`, box 4): the rope pulls about 55 cm above the ground, and a light rover
-      tips onto its nose before 40 N. No program notices that. One person watches the rear wheels during every pull.
+      tips onto its nose before 40 N. No program notices that: the pull falls while the rover tips. Enter the lowest scale reading (not
+      two thirds of it; scale in kg: times 10) on the page under "Tipping pull N", and in `settings.json` as `tip_pull_n` so that it is
+      still there after a restart. The line then never pulls with more than two thirds of it, and with 15 N at most as long as it is 0.
+      The commands `base tow` and `base reel` do not know this number.
+- [ ] One person watches the rear wheels during every pull. They lift: STOP. The line stays tight then: hold the rover and roll it forward
+      by hand until it stands again.
 - [ ] Tow limit set, and you know what it is. The rule: 80 % of the dart's hand-pull holding force (TEST_PLAN B3) or two
       thirds of the tipping pull, whichever is lower; firmware cap 50 N at the dart, and lower with the dart close (the base caps it by the line out). Set it in two
       places: the base (`python3 -m grappstar base cmd '{"cmd": "set", "key": "limit_n", "val": 40}'`) and the Jetson
@@ -626,7 +639,7 @@ Before the first real launch:
       The default 40 N is only a start.
 - [ ] Know the stop rule (the same in every GrappStar document):
       1. ESTOP or the page's STOP button.
-      2. Pull lead #2's XT60 (motor off, the Jetson stays up).
+      2. Pull the yellow plug in the motor's battery wire by its string (motor off, the Jetson stays up).
       3. The main battery.
       Cutting power FREEZES a drawn launcher and a taut line; it does not release them. Treat both as live. A drawn launcher is emptied only by a shot.
 - [ ] The base is live from the "Base may move" confirmation until DONE.
@@ -648,6 +661,13 @@ Before the first real launch:
 |---|---|---|
 | No `/dev/grappstar-base` | base serial not saved yet, rules not installed, cable in the UART port, charge-only cable, or a different USB ID | `ls /dev/ttyACM* /dev/ttyUSB*`, `lsusb` (expect 303a:1001). Use the DevKitC port marked USB and a data cable. With only the base plugged in, rerun `bash setup/install.sh --no-apt`, answer `y`, and replug (step 4). If lsusb shows another ID, edit `setup/99-grappstar.rules` |
 | Only `/dev/grappstar-base-uart` | cable in the UART/COM port | move it to the port marked USB |
+| "The dart probably flew", base fault `SWITCH_DISAGREE` after a STOP | a STOP less than about 0.2 s before the shot can come too late | go and look, from 2 m away first, and treat the launcher as loaded until you see it empty. Then **Recover dart** and answer what you saw. Is the dart still in it: press nothing, take the emergency card, box 4 |
+| The console says `LOCKED` and "NO SHOT SEEN" | a `fire` was sent and the launcher never said `RESET` with ok. The sled may hang on the tight line, about 20 cm back; after `clear` and `cock` the launcher would even say READY | keep away, look from 2 m, from behind. Then type what you saw: `i looked, the sled is at the front`, or `i looked, the sled is on the gear, the line is soft`, or `the line is hard`. `stop` and `status` always work. In a terminal: `python3 -m grappstar base looked "i looked, the sled is at the front"`. The lock is the file `jetson/shot_not_seen.json`: never delete it by hand. The operator page has the same lock and the same file |
+| A typed command is "not a command" or "not complete" | a typing mistake: nothing was sent | the answer shows the right spelling. `cal seated`, `set springs 1`, `get free_a`, all others `name=value`, like `jog dir=-1 ms=500` |
+| The operator page refuses every move after a shot | the same lock: `fire` was sent and nobody saw the shot end. A STOP during the shot locks as well | look from 2 m, from behind. Press **Recover dart**. "I looked: the sled is at the front" is asked twice, then it goes on. "Dart is still in it" ends with the emergency card, box 4: the page never offers another shot. The line gives way and the motor works: close the page's program and use the console, it asks for the typed sentence |
+| "GO AND LOOK AT THE LAUNCHER" | the launcher does not know whether its spring is drawn: a stuck contact at the front, no shot seen, or the two motor wires swapped | look from 2 m away first, treat it as loaded. Then **Recover dart** and answer what you see. **Clear fault** does not help here, on purpose |
+| "The small lever says that the dart is home, but the line counts as out" | the lever behind the dart sticks, or the dart slid home by itself and the line count is wrong | look and answer. Is the dart outside: free the lever by hand, then **Retry** |
+| "The motor stands still, but the launcher reads that it draws current" (`CURRENT_SENSOR`) | a loose wire at the current board, or its zero was never set | yellow plug out, look at the wires. Then firmware/base/BENCH_TEST.md part 1, step 4 |
 | `/dev/ttyUSB0` appears then vanishes (CH340) | brltty grabs it | `bash setup/install.sh --remove-brltty` |
 | `Permission denied` on the serial port or camera | not in groups dialout or video yet | `groups` should list both. If not, `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
 | Base motion stops after 2.5 s with `HOST` "host silent" | nobody talks to the base any more: the program was closed or hangs | normal. Use `base console`, `serve` or the single commands, not a script that sends one line and exits |
@@ -770,8 +790,8 @@ The dart lens (section 7b) and the IMU axes (section 6) are measured once on the
 ## 13. How well the dart vision works (synthetic tests)
 
 The dart vision was tuned and checked on synthetic flights made to look like the real ones
-(`grappstar/sim/flight_video.py`, profile `caddx`): the real launcher (8.2 m/s from the base physics table with 3
-percent scatter, rail angles from 8 to 46 degrees, landing 3.4 to 7.1 m out), dart-physics' flight and landing (the nose swings 4 to 16 degrees about
+(`grappstar/sim/flight_video.py`, profile `caddx`): the real launcher (7.2 m/s from the base physics table with 3
+percent scatter, rail angles from 8 to 46 degrees, landing 2.9 to 5.6 m out), dart-physics' flight and landing (the nose swings 4 to 16 degrees about
 the flight path, the dart skids 0.1 to 1 m and leans about 42 degrees on a flank on hard ground), the Caddx Ant
 fisheye with an unknown field of view (125 to 150 degrees, analysed with the uncalibrated 135 degree guess), a 4:3
 picture in 720x480, auto exposure lag, motion blur, sensor and radio noise, sparkles, interlacing, colour smear, the
@@ -781,12 +801,12 @@ mission calls it; `tests/test_realistic_flight.py` re-checks a smaller set every
 
 | What | 48 flights at 360x240 (seeds 0-47) | 24 flights at 720x480 (seeds 100-123) |
 |---|---|---|
-| Range with the dart's flight log (normal case) | median 1.2 %, 90 % of shots within 2.1 %, worst 5.2 % | median 1.5 %, 90 % within 3.0 %, worst 10 % |
-| Range from the video only (log missing, rail angle known) | median 5.8 %, 90 % within 21 %, worst 78 % (a missed landing) | median 6.9 %, 90 % within 20 %, worst 76 % |
-| Aerial map landing marker against the true impact point | median 0.06 m, 90 % within 0.26 m | median 0.05 m, 90 % within 0.16 m |
-| Landing verdict as expected (GO on hard ground and loose soil, NO GO on sand, rock, water, UNSURE on grass) | 90 % | 92 % |
+| Range with the dart's flight log (normal case) | median 1.4 %, 90 % of shots within 3.6 %, worst 5.2 % | median 0.8 %, 90 % within 4.2 %, worst 6.2 % |
+| Range from the video only (log missing, rail angle known) | median 7.0 %, 90 % within 28 %, worst 107 % (a missed landing) | median 6.3 %, 90 % within 31 %, worst 73 % |
+| Aerial map landing marker against the true impact point | median 0.06 m, 90 % within 0.15 m | median 0.04 m, 90 % within 0.10 m |
+| Landing verdict as expected (GO on hard ground and loose soil, NO GO on sand, rock, water, UNSURE on grass) | 92 % | 88 % |
 | GO given on sand, rock or water (unsafe) | 0 of 24 | 0 of 12 |
-| GO on hard ground and loose soil | 16 of 16 | 7 of 8 (1 UNSURE) |
+| GO on hard ground and loose soil | 16 of 16 | 6 of 8 (2 UNSURE) |
 
 Other checks: the camera's link check on 4 realistic flights (daylight, overcast, low light, weak link) caught every
 snow, no-signal and torn frame and threw away no clean one (`tests/test_realistic_flight.py`); the dart lens calibration gets the field of view back within 0.1 degree from 24 noisy synthetic board

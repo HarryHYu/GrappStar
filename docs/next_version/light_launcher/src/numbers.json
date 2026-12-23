@@ -1,0 +1,206 @@
+{
+ "stored": 9.384919230447018,
+ "peak": 73.7959027271961,
+ "L0": 70.58823529411765,
+ "m_band": 4.4684535508118355,
+ "shots": {
+  "250g_4": {
+   "v": 7.062082838930887,
+   "J": 6.234126752990266,
+   "R": 4.6106809135714535,
+   "R0": 5.415192232195155,
+   "t": 0.9440000000000007,
+   "top": 1.2157806600673762
+  },
+  "200g_4": {
+   "v": 7.837639073144418,
+   "J": 6.142858624088009,
+   "R": 5.246608120411153,
+   "R0": 6.412981828714745,
+   "t": 1.0289999999999975,
+   "top": 1.3958037379909871
+  },
+  "150g_4": {
+   "v": 7.649446503052991,
+   "J": 4.388552385230222,
+   "R": 4.644129349972428,
+   "R0": 6.064880741316743,
+   "t": 1.007,
+   "top": 1.314934550968754
+  },
+  "100g_2": {
+   "v": 7.325960099815167,
+   "J": 2.6834845692041926,
+   "R": 3.687432956817682,
+   "R0": 5.487980553485445,
+   "t": 0.9820000000000008,
+   "top": 1.1843262467913025
+  }
+ },
+ "R_lo": 3.3295557370746587,
+ "R_hi": 5.75856464452111,
+ "R_worst": 8.43111669663958,
+ "v_wrong": 10.54588242023492,
+ "R_wrong": 9.873296717585122,
+ "draw_N": 81.2484027271961,
+ "draw_T": 0.7483405514347008,
+ "F_long": 42.60342857142857,
+ "F_short": 85.20685714285715,
+ "winch80": [
+  0.7368421052631579,
+  6.789725234649519,
+  1.4802717142957573
+ ],
+ "mass": 409.76845355081184,
+ "mass_reserve": 512.2105669385148,
+ "printed": 193.1,
+ "bom": [
+  [
+   "Winch motor",
+   91.0,
+   "maker"
+  ],
+  [
+   "Metal hub on the motor shaft",
+   7,
+   "guess"
+  ],
+  [
+   "Two 9 g servos with horns",
+   20,
+   "maker 9 g + guess"
+  ],
+  [
+   "Carbon tube 10/8 mm, 0.76 m",
+   34.2,
+   "maker 45 g/m"
+  ],
+  [
+   "Rubber tubes and lifting strap",
+   9.468453550811835,
+   "sum"
+  ],
+  [
+   "Line, 6.5 m",
+   2,
+   "sum"
+  ],
+  [
+   "Motor driver, small computer, wires, plugs",
+   35,
+   "guess"
+  ],
+  [
+   "Screws, pins, glue, pen spring",
+   18,
+   "guess"
+  ]
+ ],
+ "strap0": 1.5772358044887504,
+ "need0": 1.2796767678220562,
+ "tip": {
+  "5": {
+   "now": 29.429999999999996,
+   "new": 54.34950437551075,
+   "slope20": 73.760516154878,
+   "stays_up": 19.76345613654936,
+   "need_now": 76.6080453698108,
+   "need_new": 38.054455908830086
+  },
+  "10": {
+   "now": 42.807272727272725,
+   "new": 115.66200437551075,
+   "slope20": 152.34553000446908,
+   "stays_up": 42.058910682003905,
+   "need_now": 109.62875458093615,
+   "need_new": 71.07516511995541
+  }
+ },
+ "strength": [
+  [
+   0.4,
+   "motor's D shaft straight in plastic, 8 mm deep (NOT used)",
+   168.2,
+   60
+  ],
+  [
+   0.7,
+   "same bar, motor stalled (current limit failed)",
+   44.1,
+   32.9
+  ],
+  [
+   2.5,
+   "foot, ears at the flat stop, 80 N pulled 20 deg down",
+   10.1,
+   25
+  ],
+  [
+   2.7,
+   "six sided bar of the clutch, twisted, gearbox limit",
+   12.2,
+   32.9
+  ],
+  [
+   2.9,
+   "glue of the muzzle, sled's blow",
+   1.0,
+   3
+  ],
+  [
+   3.5,
+   "sled, its middle flies on when the ends stop",
+   16.2,
+   57
+  ],
+  [
+   3.6,
+   "line 0.5 mm, 80 N, against 290 N (65 lb class)",
+   80,
+   290
+  ],
+  [
+   6.6,
+   "foot, ears at the flat stop, 30 N pulled 20 deg down",
+   3.8,
+   25
+  ],
+  [
+   7.7,
+   "sled's catch bar, bent by the hook",
+   7.5,
+   57
+  ],
+  [
+   9.5,
+   "hook lever at its nose, bent",
+   6.0,
+   57
+  ],
+  [
+   12.6,
+   "pawl, 80 N on the line",
+   4.5,
+   57
+  ],
+  [
+   17.3,
+   "carbon tubes' glue in the breech, 40 N pulled 30 deg sideways",
+   0.2,
+   3
+  ],
+  [
+   18.1,
+   "four claws of the clutch, shear",
+   1.8,
+   32.9
+  ],
+  [
+   24.5,
+   "sear pin, M3 steel, two sided shear",
+   8.2,
+   200
+  ]
+ ],
+ "thrower": 122.92845355081184
+}

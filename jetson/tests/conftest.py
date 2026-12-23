@@ -39,3 +39,9 @@ def _time_limit(request):
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, old)
+
+
+@pytest.fixture(autouse=True)
+def _own_shot_lock(tmp_path, monkeypatch):
+    """No test may leave the "no shot seen" lock (comms/shot_lock.py) in the real folder, or find one there."""
+    monkeypatch.setenv("GRAPPSTAR_SHOT_LOCK", str(tmp_path / "shot_not_seen.json"))

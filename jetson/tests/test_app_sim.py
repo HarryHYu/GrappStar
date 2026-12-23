@@ -38,7 +38,7 @@ def test_targeting_actions(app):
     r = app.action("target_auto", {})
     assert r["ok"], r
     t = r["target"]
-    assert abs(t["range_m"] - 5.8) < 0.5 and abs(t["bearing_deg"] - 5.0) < 1.5
+    assert abs(t["range_m"] - app.status()["config"]["expected_m"]) < 0.5 and abs(t["bearing_deg"] - 5.0) < 1.5
     assert t["move"] and not t["in_place"]                 # 5 degrees off: the page says how to turn the rover
     r = app.action("target_click", {"u": 0.5, "v": 0.05})
     assert not r["ok"]                     # sky: above the horizon

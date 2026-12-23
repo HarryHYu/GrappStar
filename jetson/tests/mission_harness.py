@@ -34,7 +34,7 @@ class FakeCam:
 
 
 class Rig:
-    """flight: 3.8 m (shorter than the real 6 m: quicker tests), told to the mission as the measured distance."""
+    """flight: 3.8 m (shorter than the real 4.8 m: quicker tests), told to the mission as the measured distance."""
 
     def __init__(self, tmp_path, verdict="GO", flight_s=1.1, cfg=None, rover=None, anchor_holds=True,
                  cams=None, target=(3.6, 3.0), loose_m=0.2, drill_s=3.4):
@@ -91,7 +91,7 @@ class Rig:
                 if ph == "ANCHORED" and self.anchor_holds:
                     self.world.dart = "anchored"
                     self.world.slack_m = max(0.0, self.world.loose_m)
-                elif ph in ("RELEASING", "IDLE", "FAULT") and self.world.dart == "anchored":
+                elif ph in ("RELEASING", "IDLE", "FAULT") and self.world.dart == "anchored" and not self.md.event.startswith("boot"):
                     self.world.dart = "free"
                 last = ph
             time.sleep(0.01)

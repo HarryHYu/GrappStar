@@ -1,0 +1,15 @@
+speeds {'69 g scoop': 5.5, '104 g scoop': 4.9, 'no scoop': 7.5}
+moving on after the scoop has gone: 80 g; energy 69 g scoop 1.2 J, 104 g scoop 1.0 J, no scoop 2.2 J
+E of TPU 95A: 30 to 50 MPa slow, two to three times that in a fast blow (GUESSED 60 to 150)
+  E  30: 69 g scoop: gives 12.2 mm, peak  226 N, 104 g scoop: gives 11.1 mm, peak  195 N, no scoop: gives 15.2 mm, peak 1165 N
+  E  50: 69 g scoop: gives  9.7 mm, peak  271 N, 104 g scoop: gives  8.9 mm, peak  240 N, no scoop: gives 12.8 mm, peak  411 N
+  E  80: 69 g scoop: gives  7.9 mm, peak  331 N, 104 g scoop: gives  7.1 mm, peak  293 N, no scoop: gives 10.4 mm, peak  475 N
+  E 120: 69 g scoop: gives  6.5 mm, peak  394 N, 104 g scoop: gives  5.9 mm, peak  350 N, no scoop: gives  8.7 mm, peak  562 N
+  E 200: 69 g scoop: gives  5.1 mm, peak  492 N, 104 g scoop: gives  4.7 mm, peak  439 N, no scoop: gives  6.9 mm, peak  699 N
+
+if they give only 5 mm (straight line): 475 N; 5 mm and even force: 238 N
+  at 216 N: {'screw holes rail to rear foot (2 screws, 3 mm x 3.5)': 3.9, 'joint, 4 screws a half': 6.7, 'same joint: thread cut in a wall 3 mm thin, 2.6 hole': 5.8, 'rear foot across the layers': 7.7, 'ear under a ring': 8.6}
+  at 331 N: {'screw holes rail to rear foot (2 screws, 3 mm x 3.5)': 2.5, 'joint, 4 screws a half': 4.4, 'same joint: thread cut in a wall 3 mm thin, 2.6 hole': 3.8, 'rear foot across the layers': 5.0, 'ear under a ring': 5.6}
+  at 492 N: {'screw holes rail to rear foot (2 screws, 3 mm x 3.5)': 1.7, 'joint, 4 screws a half': 2.9, 'same joint: thread cut in a wall 3 mm thin, 2.6 hole': 2.5, 'rear foot across the layers': 3.4, 'ear under a ring': 3.7}
+  at 475 N: {'screw holes rail to rear foot (2 screws, 3 mm x 3.5)': 1.8, 'joint, 4 screws a half': 3.0, 'same joint: thread cut in a wall 3 mm thin, 2.6 hole': 2.6, 'rear foot across the layers': 3.5, 'ear under a ring': 3.9}
+  at 475 N: {'screw holes rail to rear foot (2 screws, 3 mm x 3.5)': 1.8, 'joint, 4 screws a half': 3.0, 'same joint: thread cut in a wall 3 mm thin, 2.6 hole': 2.6, 'rear foot across the layers': 3.5, 'ear under a ring': 3.9}

@@ -16,8 +16,11 @@ If the fit tests say that a gap is wrong, the number is changed in the design (o
 Material:
 
 - **PLA** for everything that is large and quiet, for the dummy parts and for every first try.
-- **PPA-CF** (black, with carbon) for what moves and carries load. Hardened steel nozzle, never a brass one. Dry the spool first, about 80 C for 8 hours, wet
-  filament prints weak. Use the Bambu PPA-CF profile for the temperatures. Fresh air in the room, a dust mask when you sand or trim it.
+- **PPA-CF** (black, with carbon) for what moves and carries load. Hardened steel nozzle, never a brass one (the X2D comes with a hardened one).
+  Main nozzle, spool outside, not through the AMS. Dry the spool first: on the printer's heatbed at 110 to 120 C for 12 hours, under its cardboard box, turned over after 6 hours
+  with gloves. Another brand: what its label says. Never in a kitchen oven. Wet filament prints weak. Wash the plate, then a thin coat of glue stick. Use the Bambu PPA-CF profile
+  only if the label says so, else Generic PPA-CF. Fresh air in the room, gloves and glasses when you take supports off, a dust mask when you sand or trim it.
+  The first black print is one small piece of 44 minutes: `docs/next_version/faster_print/BLACK_PLASTIC.md`.
 - **TPU** (soft) for the base's bumpers and fingers and for the dart's nose and clamps. Slowly, from a spool outside, not through the AMS.
 
 The order of the first prints is in "Start here" at the front of this guide.

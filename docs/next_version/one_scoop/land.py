@@ -36,4 +36,4 @@ def study(K,mu,N=80,pool=None):
 if __name__=='__main__':
     with Pool(4) as pool:
         if 'scan' in sys.argv: study([dict(hoop=44.,lean=l,hoopz=z,nose_g=n) for l in (10.,16.,22.) for z in (91.,110.) for n in (5.,14.)],(.4,.6),40,pool)
-        else: study([{}],(.3,.4,.5,.6),200,pool)
+        else: study([{},dict(s=.47)],(.3,.4,.5,.6),200,pool)

@@ -1,5 +1,5 @@
 // The project's own throw model, carried over line by line from base/physics (launcher.py, flight.py, payout.py)
-// with the launcher's present numbers (base/physics/d51.py). Checked against the Python version: see the note at the end.
+// with the launcher's present numbers (base/physics/d51.py). Checked against the Python version: site/src/check_physics.py.
 // Everything here is a calculation. No spring has been weighed and nothing has been fired yet.
 
 const G = 9.81, RHO = 1.20, PI = Math.PI;
@@ -178,4 +178,11 @@ export const SOILS = {
   sand: { name: 'Dry sand', short: 'dry sand', lo: 3, hold: 6, hi: 14 },
   hard: { name: 'Hard dry ground, gravel', short: 'hard dry ground', lo: 0, hold: 0, hi: 0 },
 };
-export const PULL_STOP = 40, PULL_LIMIT = 50;
+// how hard the launcher's program pulls: 40 N, and less near the launcher, because the steep rope would push the sled off its
+// stop. Fewer springs hold the sled less. The same formula as towCapN() in firmware/base (three springs 41 N with the dart
+// 2 m away, two 27 N, one 14 N). It works the pull out from the motor's current; a short, stiff rope can overshoot by 10 to 18 N.
+export const PULL_STOP = 40;
+export function programPull({ springs, dist, rail = 34 }) {
+  const held = 12.06 * springs / 2, push = 1.091 - Math.cos(rail * PI / 180 + Math.atan(0.566 / Math.max(dist, 0.01)));
+  return Math.min(PULL_STOP, held / push);
+}

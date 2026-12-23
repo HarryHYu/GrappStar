@@ -6,6 +6,7 @@ checks = 616 of 616
 missions = 23/23
 missions_program = 3.0.6
 missions_on = 23 December
+fuzz_program = 3.0.3
 weak_places = eleven
 weak_before = 112
 weak_before_of = 610
@@ -22,20 +23,26 @@ dist3 = 4.8
 
 # the launcher, by the drawing (launcher, build, proof, why, next and try page)
 launcher_date = 23 December 2026
+# empty = with its motor, without battery and dart; ready = with both
 launcher_weight = about 6 kg
 launcher_kg = 6
+launcher_ready = about 6.6 kg
+launcher_ready_kg = 6.6
 launcher_plastic = 3.9 kg
 launcher_plate = 239 x 279 mm
 launcher_screws = 57
 launcher_pla = 3.0 kg
 launcher_nylon = 0.86 kg
-launcher_hours = 142
-launcher_plates = 14
+launcher_hours = 143
+launcher_plates = 15
 launcher_parts = 94
 launcher_positions = 38,456
+launcher_positions_on = 23 December
 
 # hours on the printer, the bars of the build page
-hours_by_hand = 74
+hours_by_hand = 73
+hours_soft = 4
 hours_motor_side = 34
-hours_strong = 26
-hours_strong_motor = 3
+hours_after_photos = 6
+hours_strong = 21
+hours_strong_motor = 5

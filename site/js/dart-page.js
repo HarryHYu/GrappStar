@@ -43,8 +43,8 @@ bench($('.bench'), 'dart');
       : F <= 14 ? 'In dry sand the dart lets go somewhere here, at 3 to 14 N. Best guess 6.'
       : F < 20 ? 'Dry sand has let go. Settled garden soil should hold.'
       : F <= 40 ? 'Settled, moist garden soil lets go somewhere between 20 and 60 N. Best guess 38, the weight of about 4 kg.'
-      : F <= 60 ? 'The rover stops pulling at 40 N and never goes past 50. A good soil might still hold here.'
-      : F < 75 ? 'The soil has let go in every sum we made. The dart plows through it and stays whole.'
+      : F <= 60 ? 'The program aims at 40 N, and at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. A good soil might still hold here.'
+      : F < 75 ? 'Settled garden soil and sand have let go in every one of our sums, and the dart plows through. Only firm lawn should hold 59 to 115 N, if the drills get all the way in.'
       : 'The frame is designed for this pull. The soil gives way long before the plastic does, by the calculation.';
   };
   slider.addEventListener('input', draw);

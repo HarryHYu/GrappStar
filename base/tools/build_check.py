@@ -12,7 +12,6 @@ path player and its list of screws) and follows EVERY step of tools/stages.py, s
   insert  the soldering iron (tip 6 x 60, handle 20 thick behind it) reaches the brass insert when the sheet says so
   wrong   a part put in the wrong way round, or the left one for the right one: does the shape stop it?
   hold    which loose parts fall when nobody holds them, in the position the sheet asks for (two or more: a third hand)
-  cure    the changes that docs/review/buildable.md proposes, tried on the shapes in memory
   apart   spring, line, fuse pins, soft bumper, contact levers: what has to come off first in the finished machine
 
 Prints one line per check, ends with OK or the list of faults, exit 1 with faults. KNOWN: looked at and no fault, with the reason.
@@ -60,12 +59,15 @@ def _unpack(q):
     return m3.Manifold(m3.Mesh64(vert_properties=q[0], tri_verts=q[1]))
 
 
-def load():
+def load(inside=False):
     """(P, {part: solid in its own frame}, {state: {part: 4x4}}, {part: material}, tools in the rail frame)"""
     from tools import print_sets
     from tools.params import load_params
     P = load_params()
     fn = os.path.join(tempfile.gettempdir(), f"grappstar_build_check_{print_sets._stamp()}.pkl")
+    if not os.path.exists(fn) and not inside:                          # built in a process of its own: the main process stays small
+        import subprocess
+        subprocess.run([sys.executable, "-W", "ignore", "-c", "from tools import build_check; build_check.load(True)"], cwd=BASE, check=True)
     if not os.path.exists(fn):
         from tools import stages as S
         a, X = S.asm(P), S._tools(P)
@@ -207,20 +209,23 @@ def steps(m):
     add("4.2", "bearings into the gears", ["launch_big_gear", "launch_drive_gear"], [("launch_backstop", y(-60)), ("launch_sprag", y(-60))], g=(0.0, 1.0, 0.0))
     RS = [f"rail screw u {u:g} side -1" for us in D.SCR_U for u in us]
     LS = [f"rail screw u {u:g} side 1" for us in D.SCR_U for u in us]
-    add("4.3", "rails onto the right side plate, turned over, 4 screws", ["launch_side_r"], [("launch_rail_rear", y(110)), ("launch_rail_front", y(110))], screws=RS, g=(0.0, 1.0, 0.0), held=["launch_side_r"])
-    add("4.4", "big gear up into the slot, axle in from outside, 2 screws", RAIL + ["launch_side_r"], [(BRG, [*s(0, 0, -40), *y(90)]), ("launch_gear_stub", y(-110))], screws=["gear axle flange +1", "gear axle flange -1"],
-        held=RAIL + ["launch_side_r"], base=RAIL + ["launch_side_r"])
-    add("4.5", "drive gear up into the slot, launch sleeve in from outside", CORE, [(DRV, [*r(-7, 0, 0), *s(0, 0, -45), *y(90)]), ("launch_sleeve", y(-130))], held=CORE, base=CORE)
-    add("4.6", "two rings, left side plate, 4 screws", CORE + DRV + ["launch_sleeve"], [("launch_spacer_big", y(60)), ("launch_spacer_drive", y(60)), ("launch_side_l", y(120))], screws=LS, held=CORE)
+    TILE = ["frame_deck_1"]                                                # the big deck tile alone is the stand until both side plates are on
+    HALF = RAIL + ["launch_side_r"] + TILE
+    add("4.3a", "right side plate onto the big deck tile, 1 screw: the stand", TILE, [("launch_side_r", noseup)], screws=["launcher foot y 96"], held=TILE, dt=0.5)
+    add("4.3b", "rear rail, 2 screws", TILE + ["launch_side_r"], [("launch_rail_rear", y(110))], screws=RS[:2], held=TILE + ["launch_side_r"], base=TILE + ["launch_side_r"])
+    add("4.3c", "front rail, 2 screws", TILE + ["launch_side_r", "launch_rail_rear"], [("launch_rail_front", y(110))], screws=RS[2:], held=TILE + ["launch_side_r", "launch_rail_rear"], base=HALF)
+    add("4.4", "big gear up into the slot, axle in from outside, 2 screws", HALF, [(BRG, [*s(0, 0, -40), *y(90)]), ("launch_gear_stub", y(-110))], screws=["gear axle flange +1", "gear axle flange -1"], held=HALF, base=HALF)
+    add("4.5", "drive gear up behind its place, forward into the big gear, launch sleeve in from outside", CORE + TILE, [(DRV, [*r(-7, 0, 0), *s(0, 0, -45), *y(90)]), ("launch_sleeve", y(-130))], held=CORE + TILE, base=CORE + TILE)
+    add("4.6a", "two rings, left side plate, 4 screws", CORE + DRV + ["launch_sleeve"] + TILE, [("launch_spacer_big", y(60)), ("launch_spacer_drive", y(60)), ("launch_side_l", y(120))], screws=LS, held=CORE + TILE, base=CORE + DRV + TILE)
+    add("4.6b", "off the tile again, onto its own two feet", TILE, [(L1, noseup)], held=TILE + L1, base=None, dt=0.5)
     add("4.7a", "yoke onto the sled, 4 screws from below", ["launch_carriage"], [("launch_carriage_yoke", r(0, 0, 60))], screws=[f"yoke {i}{sg:+d}" for i in (0, 1) for sg in (1, -1)], g=m.r(0, 0, 1), held=["launch_carriage"])
-    add("4.7b", "sled into the rail from the rear, all the way to the front", L1, [(SLED, r(-340, 0, 0))], held=L1, st="gap", dt=2.0)
-    add("4.7c", "soft bumpers onto the pegs, the sled at the front as the sheet says", L1 + SLED, [("launch_bumper_l", r(-12, 0, 0)), ("launch_bumper_r", r(-12, 0, 0))], screws=["bumper side +1", "bumper side -1"], held=L1)
+    BU = ["launch_bumper_*"]
     for sd, b, k in (("l", 1, "left"), ("r", -1, "right")):
-        there = L1 + SLED + ([] if sd == "l" else ["launch_bumper_l"])
-        add("4.7d", f"the {k} bumper with the sled pushed back 11 cm (the rear end is still open)", there, [(f"launch_bumper_{sd}", [*r(-12, 0, 0), *r(0, 60 * b, 0)])], screws=[f"bumper side {b:+d}"], st="back",
-            held=L1 + ([] if sd == "l" else ["launch_bumper_l"]))
-    add("4.8a", "two square blocks into the pockets of the rail's rear end, which looks down; the winch is not there yet", L2, [("launch_winch_key_l", r(-60, 0, 0)), ("launch_winch_key_r", r(-60, 0, 0))], held=L1 + ["launch_bumper_*"], base=L2)
-    add("4.8", "square blocks and the winch onto the rail's rear end, 2 screws", L2, [(KEYS, r(-60, 0, 0)), (WI, r(-90, 0, 0))], screws=["winch frame y -44.7", "winch frame y 44.7"], held=L2)
+        there = L1 + ([] if sd == "l" else ["launch_bumper_l"])
+        add("4.7b", f"the {k} soft bumper, before the sled goes in", there, [(f"launch_bumper_{sd}", [*r(-12, 0, 0), *r(0, 60 * b, 0)])], screws=[f"bumper side {b:+d}"], held=there, base=L1)
+    add("4.7c", "sled into the rail from the rear, all the way to the front", L1 + BU, [(SLED, r(-340, 0, 0))], held=L1 + BU, st="gap", dt=2.0, base=L1 + BU)
+    # a strip of tape holds the sled from here on; the square blocks lie in the winch's pockets, which look up
+    add("4.8", "winch with the square blocks in its pockets onto the rail's rear end, 2 screws", L2, [(WI + KEYS, r(-90, 0, 0))], screws=["winch frame y -44.7", "winch frame y 44.7"], held=L2, base=L2)
     add("4.9a", "small deck tile onto the big one, from above", ["frame_deck_1"], [("frame_deck_2", s(0, 0, 60))], held=["frame_deck_1"])
     add("4.9b", "launcher onto the deck: nose up, back under the bridges, nose down; 1 screw a foot", DECK, [(L3, noseup)], screws=["launcher foot y 184", "launcher foot y 96"], held=DECK + L3, dt=0.5)
     add("4.10", "extension, then the hand crank", L4, [("crank_extension", y(80)), ("hand_crank", y(80))], screws=["ext", "crank"], held=L4)
@@ -228,7 +233,7 @@ def steps(m):
         screws=[f"spring pin {a} side {b:+d}" for a in ("front rail", "yoke") for b in (-1, 1)], held=L4 + CR)
     # stage 5: springs and crank off, the pins may stay
     add("5.1", "4 inserts into the deck, the launcher stands on it", L4 + PINS, [], ins=["i stand 0", "i stand 1", "i motor 0", "i motor 1"], held=L4 + PINS)
-    add("5.2", "gear stand between the ridges, 2 screws", L4 + PINS, [(ST, [*s(0, 0, 4), *y(-110)])], screws=["gear stand x -146", "gear stand x -110"], held=L4 + PINS)
+    add("5.2", "gear stand between the ridges, 2 screws", L4 + PINS, [(ST, [*s(0, 0, 4), *y(-110)])], screws=["gear stand x -146", "gear stand x -110", "ledge index"], held=L4 + PINS)
     B = L4 + PINS + ST
     add("5.3", "winch gear onto the winch's shaft, 1 screw", B, [("winch_gear", y(-70))], screws=["winch gear hub"], held=B)
     B = B + ["winch_gear"]
@@ -243,7 +248,7 @@ def steps(m):
     add("5.6", "small gear, main gear, main shaft onto the motor unit, on the table", U, [("motor_pinion", y(60)), ("drum_coupler", y(90)), ("drum_shaft", y(130))], held=U)
     add("5.7", "motor unit in from the right, 2 screws", B, [(MU, y(-160))], screws=[k for k in m.screws if k.startswith("motor foot")], held=B)
     B = B + MU
-    add("5.8", "third contact lever, in from the front and up, 1 screw", B, [("winch_sw_index", idx)], screws=["ledge index", "third lever, contact", "third lever, foot"], held=B, dt=0.65)
+    add("5.8", "third contact lever, in from the front and up, 1 screw", B, [("winch_sw_index", idx)], screws=["third lever, contact", "third lever, foot"], held=B, dt=0.65)
     B = B + ["winch_sw_index"]
     add("5.9", "crank with its extension for the test by hand", B, [(CR, y(90))], held=B)
     BX = BOX[1:]
@@ -743,7 +748,7 @@ def fuse(m, ALL):
     return b > 90.0, f"a 40 mm piece goes in straight at {a[0]:.0f} % / {a[1]:.0f} % of all angles the motor can stop at, both at {b:.0f} %; in the way: {', '.join(sorted(who, key=lambda n: -who[n])[:4])}"
 
 
-# ------------------------------------------------------------------------------------------------ 7. do the proposed changes help?
+# ------------------------------------------------------------------------------------------------ does it stand?
 def tips(m, names, g, st="home", heavy=()):
     """How far (mm) the middle of the weight is inside the feet; below 0 it falls over. All plastic, `heavy` {part: g/cm3} else."""
     from scipy.spatial import ConvexHull
@@ -765,60 +770,6 @@ def tips(m, names, g, st="home", heavy=()):
 
 
 STEEL = dict(launch_backstop=7.8, launch_sprag=7.8, motor_gearbox=4.5)
-
-
-def cures(m):
-    """(words, function): every change that docs/review/buildable.md asks for, played through with the shapes changed here in memory only."""
-    D, W = m.D, m.W
-    q = {s["id"]: s for s in steps(m)}
-    leg = lambda *v: [((0, 0, 0), Z0, 0.0, tuple(float(x) for x in v))]
-    y = lambda d: leg(0, d, 0)
-    tile = ["frame_deck_1"]
-    half = m.names(["launch_rail_*", "launch_side_r"]) + tile
-    both = m.names(q["4.7b"]["there"])
-    down = (0.0, 0.0, -1.0)
-
-    def stand(names, t, g=down, least=5.0):
-        return lambda: (lambda k: (k > least, f"{t}: " + (f"stands, {k:.0f} mm inside its feet" if k > 0 else f"FALLS OVER, {-k:.0f} mm outside its feet")))(tips(m, names, g, heavy=STEEL))
-
-    def notch():
-        a, b = "winch_frame", m.sol["home"]["winch_frame"]
-        try:
-            m.sol["home"][a] = b - prim.place(prim.box(-253.0, -232.0, -48.7, -20.0, W.FR_W0 - 1.0, W.FR_FLOOR + 1.0), m.R)
-            return screw(m, q["4.8"], "winch frame y -44.7")
-        finally:
-            m.sol["home"][a] = b
-
-    def bore():
-        a, b = "launch_carriage", m.sol["home"]["launch_carriage"]
-        cut = m.D.bolt("bore", (D.YK_SCR_S[1], -D.YK_SCR_Y, D.SLED_W[0]), (0, 0, -1), depth=9.0, head_depth=3.7, horizontal=True, extra=6.0)
-        try:
-            m.sol["home"][a] = b - prim.place(cut, m.world["home"][a])
-            ok, w = screw(m, q["4.7a"], "yoke 1-1")
-            return ok, w + f" (takes {(b.volume() - m.sol['home'][a].volume()):.1f} mm3 off the sled)"
-        finally:
-            m.sol["home"][a] = b
-    mv = lambda parts, there, path, st="home", dt=1.0: (lambda: way(m, dict(st=st, there=there, new=[(parts, path)], dt=dt), 0))
-    r = lambda *v: leg(*m.r(*v))
-    up1 = [((D.BRG_X[1] - 1.0, 0, m.dz), (0, -1, 0), 2.45, (0.2, 0, 0.05)), *leg(22.0, 0, 0.6), *leg(0, 0, 60.0)]
-    hld = lambda **k: (lambda: hold(m, dict(dict(st="home", g=down, floor=True, screws=[1], there=[], new=[], held=[]), **k)))
-    return [
-        ("winch screw on the right, a notch in the rear edge of the winch frame's floor", notch),
-        ("screw A of the third lever before the motor unit", lambda: screw(m, dict(q["5.4"], new=[]), "ledge index", there=m.names(q["5.4"]["there"] + ["winch_idler_*"]))),
-        ("fourth screw of the yoke, its hole opened through the edge beside it", bore),
-        ("bumpers before the sled", mv(["launch_bumper_*"], both, r(-12, 0, 0))),
-        ("then the sled, bumpers on", mv(["launch_carriage", "launch_carriage_yoke"], both + m.names(["launch_bumper_*"]), r(-340, 0, 0), "gap", 2.0)),
-        ("bumper alone", hld(there=both, new=[(["launch_bumper_l"], None)], held=both)),
-        ("half launcher on the big deck tile", stand(half, "on the tile")),
-        ("the same with both gears", stand(half + m.names(["launch_big_gear", "launch_backstop", "launch_gear_stub", "launch_drive_gear", "launch_sprag", "launch_sleeve"]), "on the tile")),
-        ("right plate onto the big deck tile: nose up, back under the bridge", mv(["launch_side_r"], tile, up1, dt=0.5)),
-        ("its foot screw", lambda: screw(m, dict(st="home"), "launcher foot y 96", there=m.names(["launch_side_r"] + tile))),
-        ("rear rail held, tile there", hld(there=["launch_side_r"] + tile, new=[(["launch_rail_rear"], None)], held=["launch_side_r"] + tile)),
-        ("big gear and axle with the tile there", mv(["launch_big_gear", "launch_backstop"], half, [*leg(0, 0, -40), *y(90)])),
-        ("left plate with only the big tile there", mv(["launch_side_l"], half + m.names(["launch_big_gear", "launch_drive_gear", "launch_gear_stub", "launch_sleeve", "launch_spacer_*"]), y(120))),
-        ("both plates without the deck", stand(both, "on its two feet")),
-        ("the motor unit alone on its foot", stand(m.names(["motor_*", "drum_coupler", "drum_shaft"]), "motor taken as 0.7 kg", least=-99.0)),
-    ]
 
 
 # ------------------------------------------------------------------------------------------------ all of it
@@ -855,9 +806,13 @@ def jobs(m):
     for t, f in aparts(m):
         J.append(("apart", t, f))
     J.append(("screw", "", lambda: count(m)))
-    for t, f in cures(m):
-        J.append(("cure", t, f))
     return J
+
+
+def _prepare(only):
+    m = M()
+    m.screws, m.inserts = catalogue(m)
+    _JOBS[:] = [j for j in jobs(m) if not only or j[0] in only]
 
 
 def _run_job(i):
@@ -874,14 +829,11 @@ def main(argv=None):
     a = argv if argv is not None else sys.argv[1:]
     only = [x[5:] for x in a if x.startswith("only=")]
     name = [x[5:] for x in a if x.startswith("name=")]
-    m = M()
-    m.screws, m.inserts = {}, {}
-    m.screws, m.inserts = catalogue(m)
-    _JOBS[:] = [j for j in jobs(m) if not only or j[0] in only]
+    _prepare(only)
     n = int(os.environ.get("JOBS", 0)) or min(4, os.cpu_count() or 1)
-    with mp.get_context("fork").Pool(n) as pool:                       # the shapes are inherited, only words come back
+    with mp.get_context("spawn").Pool(n, _prepare, (only,)) as pool:   # every worker loads the shapes itself: a fork after the shape library has started its threads can hang
         res = {r[0]: r[1:] for r in pool.imap_unordered(_run_job, range(len(_JOBS)))}
-    TITLE = dict(way="1. The way in", screw="2. Screws, the key, a finger", insert="3. Brass inserts", wrong="4. The wrong way round", hold="5. Who holds it", apart="6. Taking apart", cure="7. The changes proposed in docs/review/buildable.md, tried here")
+    TITLE = dict(way="1. The way in", screw="2. Screws, the key, a finger", insert="3. Brass inserts", wrong="4. The wrong way round", hold="5. Who holds it", apart="6. Taking apart")
     bad, done = [], 0
     for kind in TITLE:
         rows = [i for i, j in enumerate(_JOBS) if j[0] == kind]

@@ -1,0 +1,18 @@
+today
+  drill L: over the wire's groove                0.55 at [11.3 -5.4 -6.9] (4445 / 19163 points)
+  drill L: roof of the thick end                 1.21 at [35.8  2.   7.9] (7055 / 50456 points)
+  arm L: tube wall over its printed ceiling      1.75 at [19.6  5.2  3.4] (9719 / 74900 points)
+  drill R: over the wire's groove                0.56 at [10.4  1.2 -8.7] (4486 / 19223 points)
+  drill R: roof of the thick end                 1.20 at [35.8 -5.7  5.8] (7065 / 50651 points)
+  arm R: tube wall over its printed ceiling      1.75 at [20.7 -5.2 -3.4] (9993 / 74779 points)
+  body: roof over the leg motor                  1.76 at [39.1  5.2 18.8] (22915 / 42211 points)
+  body: between the tail screw's hole and the outside 3.57 at [152.3  16.4   4.7] (14048 / 17781 points)
+next round
+  drill L: over the wire's groove                0.56 at [10.  -4.9 -7.3] (5134 / 20307 points)
+  drill L: roof of the thick end                 1.20 at [35.5 -2.8 -7.7] (8003 / 47355 points)
+  arm L: tube wall over its printed ceiling      1.25 at [24.7  6.3  2.3] (10861 / 74364 points)
+  drill R: over the wire's groove                0.56 at [10.6 -0.9 -8.7] (4911 / 20195 points)
+  drill R: roof of the thick end                 1.20 at [35.5  7.9 -2.1] (8073 / 47776 points)
+  arm R: tube wall over its printed ceiling      1.25 at [25.6 -6.3 -2.3] (11009 / 74464 points)
+  body: roof over the leg motor                  1.40 at [39.2 -1.9 20.3] (24642 / 40430 points)
+  body: between the tail screw's hole and the outside 1.30 at [148.5  16.8   3.3] (14570 / 19079 points)

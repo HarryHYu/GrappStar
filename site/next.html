@@ -9,10 +9,11 @@
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 
 </head>
-<body class="p-next" data-kg="6">
+<body class="p-next" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
@@ -57,8 +58,8 @@
   <div class="in">
     <div class="head"><h2>The next version: lighter, deeper, lower</h2>
       <p class="lead">Today's machine can show the idea and measure the ground. It cannot yet pull a rover out alone. Three things stand in the way, and we only know them since the sums of December.</p></div>
-    <div class="goal"><svg class="draw" id="g-mass" viewBox="0 30 560 190" role="img" aria-label="The launcher weighs about 6 kg today. The goal for the whole set is 2 kg."></svg>
-      <div><h3>A set of 2 kg instead of 6</h3><p class="dim">Most of today's launcher is printed plastic, 3.9 kg. The motor adds about 1.1 kg. The rest is battery, bearings, springs and electronics. That is from drawings and guesses. Nothing has been weighed.</p></div></div>
+    <div class="goal"><svg class="draw" id="g-mass" viewBox="0 30 560 212" role="img" aria-label="The launcher weighs about 6 kg empty today. The goal for the whole set is 2 kg."></svg>
+      <div><h3>A set of 2 kg instead of 6</h3><p class="dim">Most of today's launcher is printed plastic, 3.9 kg. The motor adds about 1.3 kg, bearings, springs, screws and electronics the rest. With battery and dart it is about 6.6 kg. That is from drawings and guesses. Nothing has been weighed.</p></div></div>
     <div class="goal"><svg class="draw" id="g-deep" viewBox="0 0 560 296" role="img" aria-label="In settled garden soil the dart should hold about 38 N with drills 46 mm deep, about 76 N at 93 mm and about 138 N at 140 mm. All calculated."></svg>
       <div><h3>An anchor that goes deeper</h3><p class="dim">Deeper soil is firmer, so depth pays better than size. A robot of 17 to 20 kg needs 125 to 145 N on a 30 degree slope. But a long drill needs a strong push to get in, and a dart of 255 g has none to give.</p></div></div>
     <div class="goal"><svg class="draw" id="g-low" viewBox="-400 -590 1440 660" role="img" aria-label="The rope leaves the launcher 55 cm above the ground and pulls a light rover over its front wheels."></svg>
@@ -68,7 +69,7 @@
 
 <section class="band sky idea" id="turn">
   <div class="in head"><h2>The best next version may not throw at all</h2>
-    <p class="lead">We compared eight ideas on paper. The winner has no springs. The robot stops on firm ground, turns a 30 cm screw in, pulls on it as a test, and only then drives into the soft part with the line running out behind it. If it gets stuck, it winds itself back.</p></div>
+    <p class="lead">We compared eight ideas on paper. The winner throws nothing. The robot stops on firm ground, turns a 30 cm screw in, pulls on it as a test, and only then drives into the soft part with the line running out behind it. If it gets stuck, it winds itself back. Only the last 40 cm to the screw it must drive with its own wheels.</p></div>
   <svg class="draw ahead" role="img" aria-label="Side view: a rover turns an anchor screw 30 cm deep into firm ground, tests it with a pull, drives on into loose sand, gets stuck and winds itself back"></svg>
 </section>
 <section class="band loam ground g2">
@@ -77,8 +78,8 @@
     
     <div class="two deepnum">
       <div><h3>What that screw should hold</h3>
-        <p class="dim">A hollow bar is the likely range, the tick is the best guess. The ranges are wide because two textbook formulas for deep screws differ by up to three times.</p>
-        <p class="dim">The motor, the low winch, the screw and its mast come to about 1.2 kg.</p></div>
+        <p class="dim">For one screw, 30 cm long, with a thread 30 mm wide. A hollow bar is the likely range, the tick is the best guess. The ranges are wide because two textbook formulas for deep screws differ by up to three times.</p>
+        <p class="dim">In loose ground a wider thread of 45 mm should hold more. The whole set, with motors, winch, screw and mast, comes to 1.6 kg as drawn.</p></div>
       <div class="holds" id="g-screw"></div>
     </div>
     <div class="two even sides">
@@ -92,14 +93,14 @@
 <section class="band clay ground g3">
   <div class="in">
     <div class="head"><h2>Three weekend tests decide it</h2>
-      <p class="lead">Nothing flies. All printed parts fit on one plate: about 11 hours, 390 g of plain plastic, eight screws. Each test has a guess written down first, and a sign that tells us to turn round.</p></div>
+      <p class="lead">Nothing is thrown. The plough can still jump out of the ground, so safety glasses are on. All printed parts fit on one plate: about 11 hours, 390 g of plain plastic, eight screws. Each test has a guess written down first, and a sign that tells us to turn round.</p></div>
     <div class="goal"><svg class="draw" id="g-stick" viewBox="0 0 700 430" role="img" aria-label="Three sticks 5, 10 and 15 cm deep. Our guess for settled soil: 34, 91 and 165 N."></svg>
       <div><h3>A broom handle</h3><p>Set it 5, 10 and 15 cm deep, tie a luggage scale to it right at the soil, and pull. Three times each, always in a new spot. Stop at 20 kg.</p><p class="dim">If 15 cm holds at least four times as much as 5, depth pays. If it holds less than 30 N in settled soil, the screw is off the table. The stick only compares soils and days. It does not tell what the dart will hold.</p></div></div>
-    <div class="goal"><svg class="draw" id="g-turn" viewBox="0 0 700 430" role="img" aria-label="A printed screw 25 cm long is turned into the soil with a 20 cm lever and a luggage scale, with water bottles on top as the push."></svg>
-      <div><h3>One printed screw</h3><p>25 cm long, turned in with a 20 cm lever. The scale on the lever shows the turning force, water bottles on top give the push.</p><p class="dim">Good: 20 cm deep in 8 of 10 tries, with less than 5 kg on top and less than 2.5 kg on the scale. If it wants more than 8 kg, a thinner screw gets one more chance.</p></div></div>
+    <div class="goal"><svg class="draw" id="g-turn" viewBox="0 0 700 430" role="img" aria-label="A printed screw 25 cm long is turned into the soil with a 10 cm lever and a luggage scale, with water bottles on top as the push."></svg>
+      <div><h3>One printed screw</h3><p>25 cm long, turned in with a 10 cm lever. The scale on the lever shows the turning force, water bottles on top give the push.</p><p class="dim">Good: 20 cm deep in 8 of 10 tries, with less than 5 kg on top and less than 2.5 kg on the scale. If it wants more than 8 kg, a thinner screw gets one more chance.</p></div></div>
     <div class="goal"><svg class="draw" id="g-plough" viewBox="0 0 700 430" role="img" aria-label="A plough of 500 g is dragged one metre through the soil on a low line and digs itself in."></svg>
       <div><h3>One plough of 500 g</h3><p>Dragged one metre on a low line, ten times in the garden and ten times in dry sand, on the same day as the other two.</p><p class="dim">If it digs in 8 times of 10 and holds more than 100 N in the garden, the plough becomes the main road. If it skates over the top 5 times of 10, it is only good for sand.</p></div></div>
-    <p class="lead m" style="margin-top:clamp(26px,3vw,44px)">If both roads fail in garden soil, we say so and publish the data. A clear no with forty pulls behind it is a good result. <a href="papers/weekend-test.pdf">The sheet for the weekend</a></p>
+    <p class="lead m" style="margin-top:clamp(26px,3vw,44px)">If both roads fail in garden soil, we say so and publish the data. A clear no with forty pulls behind it is a good result. <a href="#sheet-weekend-test">The sheet for the weekend</a></p>
   </div>
 </section>
 
@@ -122,7 +123,7 @@
       <thead><tr><th scope="col">We assumed</th><th scope="col">If that is wrong</th><th scope="col">How we find out</th></tr></thead>
       <tbody>
         <tr><th scope="row">The wiper motor gives 6 N m</th><td>two springs instead of three</td><td>hang a scale on it</td></tr>
-        <tr><th scope="row">Each spring pulls 11.4 N more for every 10 cm</th><td>only the distance changes</td><td>water bottles and a ruler</td></tr>
+        <tr><th scope="row">Each spring pulls 11.4 N more for every 10 cm</th><td>the distance and the pull change</td><td>water bottles and a ruler</td></tr>
         <tr><th scope="row">A drill tip bites with 150 g of push</th><td>the two drills change</td><td>one drill in the hand</td></tr>
         <tr><th scope="row">The shape of the small motors, read from photographs</th><td>the dart's frame changes</td><td>put a motor in</td></tr>
         <tr><th scope="row">The wiper motor's gearbox is 71.4 mm across</th><td>the parts that touch it change</td><td>photographs on the measuring card</td></tr>
@@ -151,7 +152,7 @@
     <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li></ul>
   </div>
 </footer>
-<script type="module" src="js/site.js"></script>
-<script type="module" src="js/next-page.js"></script>
+<script src="app/site.js" data-run="js/next-page.js" defer></script>
+
 </body>
 </html>

@@ -1,7 +1,7 @@
 @title The launcher
 @desc The launcher of GrappStar: one wiper motor draws the springs, throws the dart and winds the rope in. Turn the gears and watch the gap come round.
 @search A page about the launcher of GrappStar with a 3D model that can be taken apart and a moving side view of the real gears: one motor turns forward to draw springs and fire, backward to wind in a rope. It could also be found as a mechanism explainer, a gear animation or a how it works page. Black plastic, brass and soil colours.
-@script <script type="module" src="js/launcher-page.js"></script>
+@run js/launcher-page.js
 <section class="shot right">
   <img src="media/photo-launcher.webp" alt="The launcher in a field, springs drawn, the dart in its half pipe, blue gears and a silver motor on the right, the drum with its yellow rope in front" width="1920" height="1080" fetchpriority="high">
   <div class="in"><h1>One motor, two jobs</h1>
@@ -38,7 +38,7 @@
         <button type="button" data-m="back" aria-pressed="false">Backward: wind in</button>
       </div>
       <p class="say told" aria-live="polite"></p>
-      <p class="small dim">About ten times faster than the real draw, which takes about a minute and stops after each of its 24 steps to wind up loose rope.</p>
+      <p class="small dim">About 12 to 15 times faster than the real draw, which takes about a minute and stops after each of its 24 steps to wind up loose rope.</p>
     </div>
   </div>
 </section>
@@ -48,7 +48,7 @@
     <div class="head stick-side" style="margin:0"><h2>The trigger is a gap</h2>
       <p class="lead">The big gear has room for 40 teeth. In the layer that touches the sled, 13 are missing. When the gap comes round, nothing holds the sled any more.</p></div>
     <div>
-      <p class="lead">So there is no hook that can slip and no second motor that lets go. The machine waits just short of the gap until a person orders the shot.</p>
+      <p class="lead">So there is no hook that can slip and no second motor that lets go. The machine waits just short of the gap until a person orders the shot. A broken part could still let it go off by itself, so nobody ever stands in front.</p>
       <ul class="screws" style="margin-top:30px">
         <li><b>Springs.</b> One, two or three of them, stretched to 265 mm more than their rest length. Three hold about 15 joules and pull with 100 N. They go on only once the strong black parts are in.</li>
         <li><b>A fuse made of printer filament.</b> Two bits of 1.75 mm filament hold the smallest gear on its shaft. If something jams, they should break first, at about two and a half times what the draw needs.</li>
@@ -61,8 +61,9 @@
 
 <section class="band sand ground g2">
   <div class="in">
-    <div class="head"><h2>The drum clutches itself</h2>
-      <p class="lead">Inside the drum sits a collar on a coarse screw thread. A soft finger rubs on it, so it lags behind a little when the shaft starts to turn, and the thread moves it sideways.</p></div>
+    <div class="two clutch"><div class="head"><h2>The drum clutches itself</h2>
+      <p class="lead">Beside the drum, on the same shaft, sits a collar on a coarse screw thread. A soft finger rubs on it, so it lags behind a little when the shaft starts to turn, and the thread moves it sideways. Its teeth grip the drum, or let it go.</p></div>
+      <!--pic media/photo-winch.webp|The winch close up: a black drum with yellow rope on it, a thick black ring beside it, and a black gear at the end of the shaft|The collar is the thick ring to the right of the drum. Rendered from the drawings, not a photograph.--></div>
     <table class="stack">
       <thead><tr><th scope="col">Motor</th><th scope="col">At the springs</th><th scope="col">At the winch</th><th scope="col">What happens</th></tr></thead>
       <tbody>
@@ -86,30 +87,34 @@
         <tr><th scope="row">Two</th><td>9.9 J</td><td>{{=speed2}} m/s</td><td>{{=dist2}} m</td><td data-l="In the air:">0.77 s</td><td data-l="Highest point:">1.01 m</td><td data-l="Push:">15 g</td></tr>
         <tr><th scope="row">Three</th><td>14.8 J</td><td>{{=speed3}} m/s</td><td>{{=dist3}} m</td><td data-l="In the air:">0.88 s</td><td data-l="Highest point:">1.25 m</td><td data-l="Push:">21 g</td></tr>
       </tbody></table>
-    <p style="margin-top:30px"><a class="go" href="try.html">Change springs, angle and brake yourself</a></p>
+    <p style="margin-top:30px"><a class="go" href="try.html">Change springs, angle and ground yourself</a></p>
   </div>
 </section>
 
 <section class="band topsoil ground">
+  <div class="in">
+    <!--pic media/photo-motor.webp|The launcher from the motor side in a field: a silver wiper motor, a row of blue gears, a long spring along the slanted rail|The motor side. The silver motor turns the blue gears. The long coil beside the rail is one of the springs. Rendered from the drawings, not a photograph.-->
+  </div>
   <div class="in two">
     <div class="head" style="margin:0"><h2>How it fits together</h2>
       <p class="lead">Two flat side plates carry the rail and the axles. Square lugs sit in square holes, so the shape takes the load and the screws only keep things in place.</p>
       <p class="dim">Nobody has measured the motor. Three springs ask it for about 2 newton metres. We guess that it can give 6, until somebody hangs a scale on it. If it turns out weak, two springs do.</p>
       <p><b>The rope pulls too high up.</b> It leaves the launcher about 55 cm above the ground, so a light rover tips on to its nose before the full pull. That was found in December, after the parts were drawn.</p>
-      <p><b>It is too heavy.</b> A launcher of {{=launcher_weight}} can only sit on a rover that is much heavier than our dart can pull. Making it lighter is the first goal of the next version.</p></div>
+      <p><b>It is too heavy.</b> It weighs {{=launcher_weight}} empty, {{=launcher_ready}} with battery and dart. That can only sit on a rover that is much heavier than our dart can pull. Making it lighter is the first goal of the next version.</p></div>
     <table>
       <caption>By the drawing, {{=launcher_date}}</caption>
       <tbody>
-        <tr><th scope="row">Weight, ready to work</th><td class="r">{{=launcher_weight}}, not weighed yet</td></tr>
+        <tr><th scope="row">Weight, empty</th><td class="r">{{=launcher_weight}}</td></tr>
+        <tr><th scope="row">With battery and dart</th><td class="r">{{=launcher_ready}}, not weighed yet</td></tr>
         <tr><th scope="row">Floor plate</th><td class="r">{{=launcher_plate}}</td></tr>
         <tr><th scope="row">Rail</th><td class="r">fixed at 34 degrees</td></tr>
         <tr><th scope="row">Rope</th><td class="r">9 m, 1 mm thick, straight from drum to dart</td></tr>
-        <tr><th scope="row">Pull</th><td class="r">40 N at most with three springs near the rover, 27 N with two</td></tr>
+        <tr><th scope="row">Pull</th><td class="r">40, 27 or 14 N with three, two or one spring, dart 2 m away</td></tr>
         <tr><th scope="row">Winding</th><td class="r">5 to 7 cm a second</td></tr>
         <tr><th scope="row">Screws</th><td class="r">{{=launcher_screws}}, all the same size</td></tr>
         <tr><th scope="row">Plastic</th><td class="r">{{=launcher_pla}} plain, {{=launcher_nylon}} nylon with carbon fibre</td></tr>
         <tr><th scope="row">Print time</th><td class="r">{{=launcher_hours}} hours in {{=launcher_plates}} plates</td></tr>
-        <tr><th scope="row">Turned through in the computer</th><td class="r">{{=launcher_positions}} positions, no part hits another</td></tr>
+        <tr><th scope="row">Turned through in the computer</th><td class="r">{{=launcher_positions}} positions in the run of {{=launcher_positions_on}}, no part hits another</td></tr>
       </tbody></table>
   </div>
 </section>

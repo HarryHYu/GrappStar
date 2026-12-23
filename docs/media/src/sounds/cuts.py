@@ -17,9 +17,9 @@ def machine(name, L0, n, cache):
     """all sounds of the machines, without air. A fade in the picture is a fade in the sound; at a hard cut the old picture's sound rings on for a moment, as in every film"""
     Y = np.zeros((n + 2 * SR, 2)); parts = []; was = 0
     for f, a, k, x, at in L0:
-        if f in T.LUFS:
+        if C.first_of(f) in T.LUFS:
             if f not in cache: p = []; cache[f] = (T.sounds(f, None, p), p)
-            X, p = cache[f]; b = min(a * F + k * F + int(0.30 * SR), len(X)); y = X[a * F:b].copy() * db(SOFT[f]); i = was * F if was else int(0.006 * SR); y[:i] *= np.sin(np.linspace(0, np.pi / 2, i))[:, None]; e = k * F
+            X, p = cache[f]; b = min(a * F + k * F + int(0.30 * SR), len(X)); y = X[a * F:b].copy() * db(SOFT.get(C.first_of(f), -2.0)); i = was * F if was else int(0.006 * SR); y[:i] *= np.sin(np.linspace(0, np.pi / 2, i))[:, None]; e = k * F
             if x: y = y[:e]; y[-x * F:] *= np.cos(np.linspace(0, np.pi / 2, x * F))[:, None]
             else: m = len(y) - e; y[e:] *= (0.7 * np.linspace(1, 0, m) ** 2.5)[:, None]
             Y[at * F:at * F + len(y)] += y; parts += [((at - a) / C.FPS + t, w) for t, w in p if a / C.FPS <= t < (a + k) / C.FPS]
@@ -30,13 +30,13 @@ def machine(name, L0, n, cache):
 def ground(L0, n):
     """air for the pictures outside, the quiet room for those in the studio, sliding into each other; at the end card it goes away slowly"""
     out = np.zeros(n)
-    for f, a, k, x, at in L0: out[at * F:(at + k) * F] = 0 if f.startswith(("h_", "i_", "turn", "launcher_", "dart_")) else 1
+    for f, a, k, x, at in L0: out[at * F:(at + k) * F] = 0 if f.startswith(("h_", "i_", "j_", "k_", "turn", "launcher_", "dart_")) else 1
     e = L0[-1][4] / C.FPS if L0[-1][0] == "end" else 1e9; out = smooth(out, 0.10); t = np.arange(n) / SR; gone = np.clip(1 - (t - e - 0.3) / 1.8, 0, 1)[:, None]; g = lambda q: np.sin(q * np.pi / 2)[:, None]; return (T.air(n, 2.0) * g(out) * db(T.AIR + 20) + L.room(n) * g(1 - out) * db(T.ROOM + 20)) * gone
 
 
 def times(L0, n):
     """the moments the music is written to"""
-    at = {q[0]: (q[4], q[1]) for q in L0}; B = C.Film("b_shot"); P = C.Film("f_pull"); s = lambda f, x: (at[f][0] + x - at[f][1]) / C.FPS; rel, stop = B.at(B.e["release"]) * C.FPS, B.at(B.e["home"]) * C.FPS + 3; end = at["end"][0] / C.FPS
+    at = {C.first_of(q[0]): (q[4], q[1], q[0]) for q in L0}; B = C.Film(at["b_shot"][2]); P = C.Film(at["f_pull"][2]); s = lambda f, x: (at[f][0] + x - at[f][1]) / C.FPS; rel, stop = B.at(B.e["release"]) * C.FPS, B.at(B.e["home"]) * C.FPS + 3; end = at["end"][0] / C.FPS
     return dict(start=0.0, drawn=s("b_shot", max(rel, at["b_shot"][1])), stop=s("b_shot", stop), sky=at["c_flight"][0] / C.FPS, ground=at["d_righting"][0] / C.FPS, drills=at["e_drills"][0] / C.FPS, pull=at["f_pull"][0] / C.FPS, tight=s("f_pull", P.at(P.e["tension40"]) * C.FPS), home=at["g_home"][0] / C.FPS if "g_home" in at else end, end=end, sec=n / SR)
 
 

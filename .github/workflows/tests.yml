@@ -221,9 +221,9 @@ jobs:
             base/tools
             docs/build
             docs/learn
-            docs/next_version/anchor_c
             docs/next_version/anchor_tests
             docs/next_version/drill_bite
+            docs/next_version/one_scoop
             docs/next_version/which_ground
             docs/report
             docs/rover
@@ -294,6 +294,8 @@ jobs:
             /base/physics/
             /base/spec/
             /base/tools/
+            /docs/next_version/soil_hardness/
+            /docs/review/attack_dart/evidence/
             *.md
           sparse-checkout-cone-mode: false
           persist-credentials: false

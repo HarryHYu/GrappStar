@@ -15,8 +15,8 @@
   "warnings": [],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 2.58,
-  "grams": 52.2,
+  "time_h": 2.76,
+  "grams": 59.74,
   "filament": "PLA",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -36,15 +36,15 @@
    "curr_bed_type": "Textured PEI Plate"
   },
   "filled": {
-   "scoop_3kg_rover": 0.993
+   "scoop_3kg_rover": 0.995
   },
   "supports": {},
   "on_the_plate_mm2": {
-   "scoop_3kg_rover": 559.4
+   "scoop_3kg_rover": 631.4
   },
   "brim": {
    "scoop_3kg_rover": {
-    "wide": 7.71,
+    "wide": 7.69,
     "to_other_part": 99.0,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
@@ -52,7 +52,7 @@
   },
   "notes": [],
   "printed_box": [
-   82.4,
+   82.3,
    65.6,
    173.6,
    190.4
@@ -73,12 +73,10 @@
   ],
   "program": "02.09.02.65",
   "warnings": [],
-  "log": [
-   "Detected missing Voronoi vertex, input polygons will be rotated back and forth."
-  ],
+  "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 3.36,
-  "grams": 79.23,
+  "time_h": 3.64,
+  "grams": 90.3,
   "filament": "PLA",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -98,11 +96,11 @@
    "curr_bed_type": "Textured PEI Plate"
   },
   "filled": {
-   "scoop_5kg_rover": 0.994
+   "scoop_5kg_rover": 0.997
   },
   "supports": {},
   "on_the_plate_mm2": {
-   "scoop_5kg_rover": 706.0
+   "scoop_5kg_rover": 790.0
   },
   "brim": {
    "scoop_5kg_rover": {
@@ -114,7 +112,7 @@
   },
   "notes": [],
   "printed_box": [
-   74.9,
+   74.8,
    56.4,
    181.1,
    199.6

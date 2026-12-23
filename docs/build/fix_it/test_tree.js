@@ -28,6 +28,11 @@ for (const r of new Set(Object.values(N).map(n => n.risk).filter(Boolean))) {
   while (q.length) { const i = q.pop(); if (seen.has(i)) continue; seen.add(i); const x = N[i]; if (x.k == 's' && x.clr == r) continue; ok(x.risk != r, `${i}: danger ${r} without a red page before it`); if (x.k == 'm') x.items.forEach(y => q.push(y.go)); else for (const a of ['yes', 'no', 'dk', 'go', 'still']) if (x[a] && !(x.clr && x.clr[a] == r)) q.push(x[a]) }
   n = Object.values(N).filter(x => x.risk == r).length; console.log(`danger ${r}: ${n} pages, all behind a red page: ${!bad.some(b => b.includes('danger ' + r))}`);
 }
+// a loaded launcher: nobody gets to a shot, by motor or by crank, before the question whether the sled hangs on the tight rope (ATTACK_LAUNCHER_2, section 1)
+{ const seen = new Set(), q = [T.start, T.danger], block = ['ld_line']; while (q.length) { const i = q.pop(); if (seen.has(i) || block.includes(i)) continue; seen.add(i); q.push(...out(N[i])) }
+  for (const i of ['ld_shoot', 'ld_hand', 'ld_cut', 'ld_bar', 'ld_hang']) ok(N[i] && !seen.has(i), `${i}: a way to the shot without looking at the rope`);
+  ok(N.ld_line.no == 'ld_hang' && N.ld_line.dk == 'ask_s' && N.ld_hang.yes == 'ld_cut' && N.ld_hang.no == 'ask_s' && N.ld_hang.dk == 'ask_s', 'hard must lead to the cut only with the dart in it, not sure to asking');
+  const cut = N.ld_cut.do, bar = cut.findIndex(x => /leans on the bar\? Never pull it, never cut/.test(x)), snip = cut.findIndex(x => /between drum and rail/.test(x)); ok(bar >= 0 && snip > bar, 'ld_cut: the rule for the red bar must stand before the cut') }
 for (const x of T.faults) ok(N[x.go], 'fault without a page: ' + x.t); ok(new Set(T.faults.map(x => x.t)).size >= 40, 'fewer than 40 faults');
 ok(fs.statSync(f).size < 8e6, 'over 8 MB'); const bare = H.replace(/id="(tree|pics)">[\s\S]*?<\/script>/g, ''); ok(!/<(link|iframe|img[^>]+src="http|script[^>]+src)/i.test(bare) && !/(src|href)=["']?(https?:)?\/\//i.test(H), 'outside link'); ok(!/fetch\(|XMLHttp|import\(/.test(bare), 'loads something');
 stop();

@@ -92,12 +92,12 @@ Also open: sand in the launcher, and whether the hoop slides home over the tubes
 
 ## 6. The one hour test
 
-**Print:** the three wide parts in PLA, and the three narrow ones (`firm_`) only if you want test C. **Add:** steel strip 3 mm for the nose, cut to `stl/wide_nose_template.stl` and filed sharp, and steel or coins of 16 g (narrow: 12 g) taped to the line end. **Need:** luggage scale, 3 m of line, tape measure, dry sand at least 30 cm deep (sandpit, volleyball court). A bucket is too small: the anchor needs 60 cm of way. Glasses on, nobody in line with the line, stop at 10 kg.
+**Print:** the three wide parts in PLA, and the three narrow ones (`firm_`) only if you want test C. **Add:** steel strip 3 mm for the nose, cut to `stl/wide_nose_template.stl` and filed sharp, and steel or coins of 16 g (narrow: 12 g) taped to the line end. **Need:** luggage scale, 3 m of line, tape measure, dry sand at least 30 cm deep (sandpit, volleyball court). A bucket is too small: the anchor needs 60 cm of way. Glasses on, nobody in line with the line, stop at 8 kg, and pull straight, within 6 degrees of the arm: at 15 degrees a PLA arm breaks.
 
 | Test | Do | I predict | Go on | Dead |
 |---|---|---|---|---|
 | A, 10 min | Drop the wide head on dry sand from 50 cm, any way up. Pull slowly and low for 45 cm. 10 times. Does it stand on nose and line end, or dig in? | nobody knows: 2 to 9 of 10 | 8 or more | **5 or fewer** |
-| B, 20 min | Wide head, set by hand on nose and line end in dry sand. Pull 60 cm. Best value, 5 times | 13 kg (5 to 20): most pulls end at the 10 kg stop | 8 kg or more in 4 of 5 | **middle value under 5 kg** |
+| B, 20 min | Wide head, set by hand on nose and line end in dry sand. Pull 60 cm. Best value, 5 times | 13 kg (5 to 20): most pulls end at the 8 kg stop | 8 kg or more in 4 of 5 | **middle value under 5 kg** |
 | C, 20 min | Narrow head in settled garden soil: first set by hand on the ground, then with the nose pressed in 10 mm, then 20 mm. 3 pulls each | on the ground it skates; pressed in 20 mm it digs in | 8 kg after 10 mm | **under 5 kg even after 20 mm** |
 
 If A fails and B works: the shape holds, but the landing needs a new idea. If B fails, my sums are wrong and the whole path is dead. **Test C says how deep a landing must drive the nose in.** The throw brings 2 to 3 J. With 50 to 100 N on the nose that is 2 to 5 cm, but only if it lands nose first, and this shape does not. A dart that lands nose first and then turns into a scoop is the next thing to study. Print nothing of the launcher before A and B.

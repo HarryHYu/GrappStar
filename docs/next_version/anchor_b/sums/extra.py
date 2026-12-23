@@ -32,7 +32,7 @@ def launcher():
     for r in rows: print(f"   {r[0]:55s} {r[1]:4d} g {r[2]}")
     s = sum(r[1] for r in rows); print(f"   sum {s} g, with 20 % reserve {1.2*s:.0f} g, with dart {s+m*1e3:.0f} / {1.2*s+m*1e3:.0f} g")
     f = json.load(open(os.path.join(HERE, "fork.json")))
-    for nm in SOILS: h = f[nm]["hammer"]["hold"]; print(f"   {nm:13s} hold {h[1]:.0f} N moves, all together, on a 30 degree slope with dead wheels (drag 0.2): {h[1]/G/(.5+.2*.866):.1f} kg; 15 degrees loose (0.3): {h[1]/G/(math.sin(R(15))+.3*math.cos(R(15))):.1f} kg")
+    for nm in SOILS: h = f[nm]["hammer"]["hold"]; print(f"   {nm:13s} hold {h[1]:.0f} N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): {h[1]/G/(.5+.2*.866):.1f} kg; 15 degrees loose (0.3): {h[1]/G/(math.sin(R(15))+.3*math.cos(R(15))):.1f} kg")
     print(f"   line drum on the screw heads (the pull turns the screws, 8 mm radius): needs {.16/.008:.0f} N on each line in loam while the thread still has to feed")
 if __name__ == "__main__":
     bend(); stands(); hammer()

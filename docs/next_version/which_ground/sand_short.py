@@ -14,7 +14,7 @@ def locked(d_cm, b_cm, m):
     return .9*m+wall(d_cm, b_cm)/2
 def prediction():
     P = {"note": "[best, low, high] in kg on the scale, dry loose sand, before any pull. 5 kg cart, 4 wheels, dug in to the axle", "made": "24 Dec 2026, second version",
-         "withdrawn": "first version of 24 Dec, cart with locked wheels 5 / 10 / 15 cm: 3.1 / 4.1 / 6.6. Too low: it rested on one jerked car", "one scoop": [5.5, 3.0, 8.0], "scoop stop": 8,
+         "withdrawn": "first version of 24 Dec, cart with locked wheels 5 / 10 / 15 cm: 3.1 / 4.1 / 6.6. Too low: it rested on one jerked car", "one scoop": [5.5, 3.0, 7.0], "scoop stop": 7, "changed": "scoop stop and upper end 8 -> 7 kg, for strength, before any pull",
          "cart free": [2.5, 1.0, 5.0], "end locked": [4.5, 3.5, 6.0], "end free": [1.0, .3, 2.5], "free wheels": "judgement, no measurement"}
     for d, b in WIDTH.items(): P[f"cart locked {d} cm"] = [round(locked(d, b, 5), 1), 4.0, 11.5]
     c = P["cart locked 10 cm"]; f = P["cart free"]; s = P["one scoop"]; q = lambda a, b: [round(a[0]/b[0], 1), round(a[1]/b[2], 1), round(a[2]/b[1], 1)]

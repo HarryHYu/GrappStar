@@ -202,7 +202,7 @@ textarea { display: block; width: 100%; min-height: 58px; margin-top: 6px; paddi
  "x": "Do not say that drills are better. In dry sand the plough wins by far.", "own": ["plough"]},
 {"id": "e-weak", "j": "e", "q": "It pulls 38 newtons and the launcher weighs 6 kilos. What is that good for?",
  "f": [["38 N", "best estimate in settled, moist garden soil, likely 20 to 60 N, only if the drills get in", "c"],
-       ["5 to 6 kg", "all it can move up a 30 degree slope with dead wheels, launcher included", "c"],
+       ["5 to 6 kg", "all it can move up a 30 degree slope with freely rolling wheels, launcher included", "c"],
        ["", "Today: a machine that shows the idea and measures soil. Not a rescue tool", ""],
        ["2 kg", "weight of the next launcher, together with deeper drills", "z"]],
  "x": "Do not defend the 38. And do not say that it rescues a rover today."},
@@ -331,7 +331,7 @@ textarea { display: block; width: 100%; min-height: 58px; margin-top: 6px; paddi
        ["", "There the anchor has to set itself, let go and come home. None of that is tried yet", ""]],
  "x": "Do not try to beat the person. Talk about the places without one."},
 {"id": "i-sixty", "j": "i", "q": "Contest rovers weigh 27 to 60 kilos. What good is your anchor to them?",
- "f": [["330 N", "what a 50 kg rover needs on a 30 degree slope with dead wheels", "c"],
+ "f": [["330 N", "what a 50 kg rover needs on a 30 degree slope with freely rolling wheels", "c"],
        ["38 N", "what the anchor may hold in settled, moist garden soil, if the drills get in", "c"],
        ["50 N", "the most that the program allows", "d"],
        ["", "So today: a small extra pull while the wheels still push", ""]],
@@ -464,7 +464,7 @@ textarea { display: block; width: 100%; min-height: 58px; margin-top: 6px; paddi
   ["Our program said 49 newtons", "38 N", "settled, moist garden soil, likely 20 to 60 N, if the drills get in. The 49 had been put in", "c"],
   ["In dry sand theirs is better", "75 N", "the university plough in dry beach sand. The drills: 6 N, calculated", "m"],
   ["Screw or plough? We pull both", "", "How many pulls you have done so far, also if it is none", "o"],
-  ["Today it rescues nobody", "5 to 6 kg", "all it moves up a 30 degree slope with dead wheels, launcher included", "c"],
+  ["Today it rescues nobody", "5 to 6 kg", "all it moves up a 30 degree slope with freely rolling wheels, launcher included", "c"],
   ["How it could pay for itself", "", "Who has said yes so far, also if it is nobody", "o"],
   ["Who we are", "", "One thing that each of you made", "o"],
   ["What the prize pays for", "", "The next step and its date. No shot before the police have answered", "o"]
@@ -481,15 +481,52 @@ const TAG = { c: 'calculated, not tested', m: 'measured', g: 'a guess', z: 'a go
 
 // ---- what the phone remembers. n counts answers, due says at which answer a question comes back
 let keeps = true, S = { n: 0, q: {}, own: {}, pitch: [] };
-try {
-  const old = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
-  if (Number.isFinite(old.n)) S.n = old.n;
-  for (const [id, r] of Object.entries(old.q || {})) if (Q[id] && r && MARKS[r.m]) S.q[id] = { m: r.m, due: +r.due || 0, s: +r.s || 0 };
-  for (const k of Object.keys(B.own)) if (old.own && typeof old.own[k] === 'string') S.own[k] = old.own[k];
-  if (Array.isArray(old.pitch)) S.pitch = old.pitch.filter(Number.isFinite).slice(-5);
-} catch (e) { /* nothing kept, or broken: start fresh */ }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { keeps = false; } };
-save();
+/* KEEP TWICE begin. One text, the same in every page (testkit/tests/keep_twice_test.js compares). Source: testkit/tools/keep_twice.js
+   Why: when a page is opened as a file, localStorage sometimes answers "empty" for a whole visit although the numbers are there (seen in 1 of 4 to 1 of 10 fast
+   reloads, Chromium). A page that then saves writes over everything. So: keep the text in localStorage AND in IndexedDB, count the saves, take the newer one,
+   and write nothing before both were asked. read(): what localStorage says now. write(text): keep it. better(text): called when the other store knows more.
+   both(mine, theirs): optional, joins two texts when a second open page has saved. state(ok): can this browser keep anything? */
+function keepTwice(KEY, better, state, both) {
+  "use strict";
+  var N = KEY + "#n", n = 0, ready = false, waiting = null, line = Promise.resolve();
+  function ls(f) { try { return f(window.localStorage); } catch (e) { return null; } }
+  function db(f) {
+    var work = new Promise(function (yes, no) {
+      var q = window.indexedDB.open("keep_twice:" + KEY, 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("s"); }; q.onerror = q.onblocked = function () { no(q.error); };
+      q.onsuccess = function () { var d = q.result, out, t; try { t = d.transaction("s", "readwrite"); } catch (e) { d.close(); no(e); return; }
+        t.oncomplete = function () { d.close(); yes(out); }; t.onerror = t.onabort = function () { d.close(); no(t.error); };
+        var s = t.objectStore("s"), g = s.get("a"); g.onsuccess = function () { out = f(g.result || null, s); }; };
+    });
+    return Promise.race([work, new Promise(function (_, no) { setTimeout(function () { no(new Error("slow")); }, 4000); })]);
+  }
+  function lsWrite(t) { return !!ls(function (l) { l.setItem(KEY, t); l.setItem(N, String(n)); return l.getItem(KEY) === t; }); }
+  function write(t) {
+    if (!ready) { waiting = t; return; }
+    var was = n; n = was + 1; var a = lsWrite(t), mine = n;
+    line = line.then(function () { return db(function (o, s) { var x = t, k = mine; if (o && o.n > was && both) { x = both(t, o.t); k = o.n + 1; } else if (o && o.n >= k) k = o.n + 1; s.put({ n: k, t: x }, "a"); return { n: k, t: x }; }); })
+      .then(function (r) { if (r.n > n) n = r.n; if (r.t !== t && mine + 1 >= n) { lsWrite(r.t); better(r.t); } state(true); }, function () { state(a); });
+  }
+  var first = db(function (o) { return o; }).then(function (o) { return { o: o, ok: true }; }, function () { return { o: null, ok: false }; }).then(function (r) {
+    var m = +ls(function (l) { return l.getItem(N); }) || 0, here = ls(function (l) { return l.getItem(KEY); }), can = r.ok || !!ls(function (l) { l.setItem(KEY + "#try", "1"); var y = l.getItem(KEY + "#try") === "1"; l.removeItem(KEY + "#try"); return y; });
+    n = Math.max(m, r.o ? r.o.n : 0); ready = true; state(can);
+    if (r.o && (here === null || r.o.n > m)) { waiting = null; better(r.o.t); }                    /* localStorage was blind or old */
+    else if (waiting !== null) { var w = waiting; waiting = null; write(w); } else if (here !== null && !r.o && r.ok) write(here);      /* numbers of the older page: make the second copy */
+  });
+  return { read: function () { return ls(function (l) { return l.getItem(KEY); }); }, write: write, done: function () { return first.then(function () { return line; }); } };
+}
+/* KEEP TWICE end */
+function take(t) {
+  try {
+    const old = JSON.parse(t || '{}') || {}; S = { n: 0, q: {}, own: {}, pitch: [] };
+    if (Number.isFinite(old.n)) S.n = old.n;
+    for (const [id, r] of Object.entries(old.q || {})) if (Q[id] && r && MARKS[r.m]) S.q[id] = { m: r.m, due: +r.due || 0, s: +r.s || 0 };
+    for (const k of Object.keys(B.own)) if (old.own && typeof old.own[k] === 'string') S.own[k] = old.own[k];
+    if (Array.isArray(old.pitch)) S.pitch = old.pitch.filter(Number.isFinite).slice(-5);
+  } catch (e) { /* nothing kept, or broken: start fresh */ }
+}
+const KEPT = keepTwice(KEY, t => { take(t); home(); }, ok => { if (ok !== keeps) { keeps = ok; if (document.getElementById('home') === null) home(); } }); take(KEPT.read());
+const save = () => KEPT.write(JSON.stringify(S));
 
 function mark(id, m) {
   const s = m === 'had' ? ((S.q[id] || {}).s || 0) + 1 : 0; S.n++;
@@ -662,7 +699,7 @@ function pitchEnd(got, used) {
 }
 function ownPage() {
   show(h('section', { class: 'page' }, h('h1', { class: 'big' }, 'Your own numbers'), h('p', null, 'As of 23 December 2026 nothing was tested in soil. Every number that you fill in here is worth more than all the calculated ones. Write the bad pulls down too.'),
-    h('p', { class: 'quiet', style: 'margin-top:8px' }, keeps ? 'Saved on this phone as you type. It is not sent anywhere.' : 'This browser does not let the page save anything.'),
+    h('p', { class: 'quiet', style: 'margin-top:8px' }, keeps ? 'Saved only on this phone as you type. A private window forgets it, and some phones empty it after some days. Write the numbers on paper tonight.' : 'This browser does not let the page save anything.'),
     Object.keys(B.own).map(field), h('div', { class: 'act' }, h('button', { class: 'btn', type: 'button', id: 'home', on: home }, 'Start page'))));
 }
 home();

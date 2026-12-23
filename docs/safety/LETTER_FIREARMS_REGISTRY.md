@@ -6,11 +6,11 @@ To the Firearms Registry,
 
 I am the [parent / teacher] of a [age] year old student in New South Wales. The student is building a robot for a school age science and engineering competition. One part of it throws an anchor on a line with springs. I would like to know in writing whether this part is regulated under the Firearms Act 1996 or the Weapons Prohibition Act 1998, before any spring is fitted.
 
-What it is for: a small rover that is stuck in soft ground throws an anchor on a line, the anchor drills itself into the soil, and the rover winds in the line and pulls itself out.
+What it is for: a small rover that is stuck in soft ground throws an anchor on a line, the anchor is meant to drill itself into the soil, and the rover winds in the line and pulls itself out.
 
 What it is:
 
-- A sled on a rail, about [length] cm long, bolted to the deck of the rover. With motor and battery it weighs about 6 kg (calculated). It has no grip, no stock, no sights and no closed barrel: the anchor lies in an open half pipe on the sled.
+- A sled on a rail, about [length] cm long, bolted to the deck of the rover. With motor, battery and anchor it weighs about 6.6 kg (calculated). It has no grip, no stock, no sights and no closed barrel: the anchor lies in an open half pipe on the sled.
 - One to three steel extension springs pull the sled forward, up to about 120 newtons and 18 joules together. No explosive, no gas, no rubber or elastic band.
 - **How it is released:** a gear draws the sled back and has a gap in its teeth. When the gear is turned on past that point, by an electric motor on a command from a computer or by a hand crank, the sled flies forward. There is no trigger to pull with a finger. A printed safety bar can be pushed through the rail to block the sled.
 - **What it throws:** an anchor of about 255 g and 160 mm length with a soft nose, two small motor driven soil drills with sharp tips, and a folding leg. It is tied to a line. [For the first tests with the hand crank a plastic dummy of the same weight, without drills, would be thrown without the line.]

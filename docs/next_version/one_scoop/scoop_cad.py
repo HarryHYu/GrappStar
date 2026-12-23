@@ -4,7 +4,7 @@ import numpy as np, trimesh, math
 from shapely.geometry import Polygon, Point
 RHO=1.24e-3
 def par(s=.8125,**k):
-    q=dict(s=s,L=168*s,W=184*s,rear=.18,nose=4.,ang=28.,hinge=20*s,Ls=265*s,ts=15.4*s,tw=9.8*s,strut=5.6*s**.5,sat=.62,rim=6.*s,h0=29*s,h1=14*s,edge=.5,keel=3.7*s**.5*1.05,
+    q=dict(s=s,L=168*s,W=184*s,rear=.18,nose=4.,ang=28.,hinge=20*s,Ls=265*s,ts=15.4*s,tw=9.8*s,strut=5.6*s**.5,sat=.62,rim=6.*s,keelx=1.,h0=29*s,h1=14*s,edge=.5,keel=3.7*s**.5*1.05,
            lean=14.,hoop=44.,hoopz=112*s,bar=6.2*s**.5,web=117*s,eye_g=18*s**3,nose_g=18*s**3); q.update(k); return q
 def outline(p): L,w,r=p['L'],p['W']/2,p['rear']*p['L']; t=p['nose']/2; return Polygon([(0,-w),(r,-w),(L,-t),(L,t),(r,w),(0,w)])
 def hull(P): return trimesh.convex.convex_hull(np.array(P,float))
@@ -14,7 +14,7 @@ def plane(poly,t):                                   # polygon in (u,n) -> plate
 def bar(a,b,r,n=8):
     d=np.array(b,float)-a; L=np.linalg.norm(d); m=trimesh.creation.cylinder(r,L,sections=n); m.apply_transform(trimesh.geometry.align_vectors([0,0,1],d/L)); m.apply_translation((np.array(a)+b)/2); return m
 def parts(p):
-    o=outline(p); L=p['L']; b=hull([(u,v,n) for u,v in o.exterior.coords[:-1] for n in (0,-p['edge'])]+[(u,v,-p['keel']) for u in (0,L-26*p['s']) for v in (-4,4)])      # flat on top, keel below, thin edges
+    o=outline(p); L=p['L']; b=hull([(u,v,n) for u,v in o.exterior.coords[:-1] for n in (0,-p['edge'])]+[(u,v,-p['keel']*p['keelx']) for u in (0,L-26*p['s']) for v in (-4,4)])      # flat on top, keel below, thin edges
     a=math.radians(p['ang']); d=np.array([math.cos(a),math.sin(a)]); n=np.array([-d[1],d[0]]); h=np.array([p['hinge'],0.]); e=h+d*p['Ls']; r=p['h1']/2
     k0,k1=h+d*p['web'],e
     low=lambda f:p['h0']+(p['h1']-p['h0'])*f

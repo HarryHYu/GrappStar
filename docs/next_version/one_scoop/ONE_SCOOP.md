@@ -13,7 +13,7 @@
 - **So this is an anchor for dry sand.** Damp sand and a dug bed are a gamble. Never on lawn or settled soil.
 - **Corrected 23 December, late:** team A found an error in my sum. Soil that sticks pressed the blade down after only 4 mm of cover. The garden numbers fell a lot, dry sand did not change.
 
-**For the judges: why bother, if it is only about 1.3 times the rival per gram?** Not because it is stronger: it is not, and the ranges overlap so far that the rival may be better. The honest reasons are small. It is one printed piece without a kayak anchor, a metal rod or a screw. Anybody with a printer can make it again in an afternoon for the price of 120 g of plastic, in any size, and change one number in the drawing. That makes it a good test piece for a question nobody has answered for small rovers: how light can a thrown anchor be? Against it: the rival exists, was thrown, pulled 75 N and came back into its launcher. Ours has done nothing yet. It is bulky, does **not** fold flat, no launcher is drawn for it, and we have not checked how it comes home. Its edge must be filed and wears. It is for dry sand only. If its first ten drops and five pulls fail, the rival's plough is the better choice, and we should say so. For small rovers see [SMALLEST.md](SMALLEST.md).
+**For the judges: why bother, if it is only about 1.3 times the rival per gram?** Not because it is stronger: it is not, and the ranges overlap so far that the rival may be better. The honest reasons are small. It is one printed piece without a kayak anchor, a metal rod or a screw. Anybody with a printer can make it again in an afternoon for the price of 120 g of plastic, in any size, and change one number in the drawing. That makes it a good test piece for a question nobody has answered for small rovers: how light can a thrown anchor be? Against it: the rival exists, was thrown, pulled 75 N and came back into its launcher. Ours has done nothing yet, and this print would break if it were thrown. It is bulky, does **not** fold flat, no launcher is drawn for it, and we have not checked how it comes home. Its edge must be filed and wears. It is for dry sand only. If its first ten drops and five pulls fail, the rival's plough is the better choice, and we should say so. For small rovers see [SMALLEST.md](SMALLEST.md).
 
 ## 2. Both anchors in both simulations
 
@@ -55,20 +55,24 @@ In the first 5 cm it holds 1 to 5 N in dry sand, up to about 15 N in the others.
 
 ## 4. Does it break? And does it print?
 
-It prints standing, so the layers lie across the arm. Allowed: 25 MPa across the layers. Small 3D beam model (`strength.py`), CALCULATED. Factor = 25 divided by the worst stress anywhere.
+It prints standing, so the layers lie across the arm and across the blade. Allowed: 25 MPa across the layers. Two sums, both CALCULATED: my beam model (`strength.py`) and a full solid model by team A (`../anchor_a/sums/strength_joint.py`), which I ran again with the same result. **Theirs is the better one and it is stricter.** Factor = 25 divided by the worst stress.
 
-| Case | First drawing, 71 g | Now, 119 g | Arm root now | Hoop ends now |
-|---|---|---|---|---|
-| Digging, 8 kg | 2.2 | **4.6** | 5 MPa | under 1 |
-| Nose caught on a stone, 8 kg | 1.7 | **3.5** | 7 | under 1 |
-| **Nose caught, cord 15 degrees to the side, 8 kg** | **0.6: breaks** | **2.0** | 12 | under 1 |
-| Drop from 1 m on the line end, sideways | 1.6 | 2.8 | 9 | under 1 |
-| Drop from 1 m on the line end, flat | 2.5 | 3.4 | 7 | 1 |
-| Drop from 1 m on the hoop | **0.2: breaks** | 2.6 (strut) | 7 | 6 |
+| Middle piece, 119 g | First drawing, beams | Now, beams | **Now, solid model** |
+|---|---|---|---|
+| Digging, 8 kg | 2.2 | 4.6 | **2.3** |
+| Nose caught on a stone, 8 kg | 1.7 | 3.5 | **1.8** |
+| Nose caught, cord 15 degrees to the side, 8 kg | 0.6 | 2.0 | **1.8** |
+| 1 m drop on the hoop, ground gives 5 mm | 0.2 | 2.6 | **1.3** |
+| **1 m drop flat on the nose, ground gives 5 mm** | forgotten | forgotten | **0.4: breaks** |
+| The same, ground gives 15 mm | | | **0.7: breaks** |
 
-- The drops count 5 mm of give in loose ground (GUESSED). On ground that gives nothing this one falls to 0.6 as well. **So never drop it on a hard floor.**
+- **So the stop is now 7 kg.** That gives a factor of 2.0 with a caught nose.
+- **Never drop the middle piece.** I had forgotten the landing flat on the nose, and that is how most drops end.
+- **The quick piece may be dropped,** but only on ground loosened at least 5 cm deep: factor 2.3 if the ground gives 15 mm, 0.9 if it gives 5 mm. Look at the front of the blade after every drop.
+- **This print cannot be thrown** (for the small sizes see [NOSE.md](NOSE.md)). 7 m/s is like a drop from 2.5 m. It is a piece for testing the shape. A scoop that flies needs layers that run along the blade and arm (two flat parts, like the older scoop, but with a thicker arm), or another material. That is not drawn.
+- A rib from the web to the nose does not help: the hit gets harder (team A tried 9 and 14 mm).
 - Tilting the print so that the layers run along the arm does not work in one piece without supports: the wings then hang in the air.
-- Not in the model: the corner between blade and arm, holes, notches, bad layers.
+- Not in either model: holes, notches, bad layers.
 - **Print risk.** At the top a nozzle that pushes with 3 N moved the first drawing by nearly 5 mm. Now it is 0.4 mm, because the strut and the hoop work as a brace. The foot is 909 mm2 in the first layer instead of 388, plus 8 mm of brim. No breakaway braces needed. It can still fail: look at it in the last hour.
 - **Real slicer** (Bambu Studio 2.9.2, X2D), no warnings, no supports, brim complete: middle 4.4 hours, 119 g; quick 1.35 hours, 27 g.
 

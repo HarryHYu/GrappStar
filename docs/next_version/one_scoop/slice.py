@@ -5,7 +5,7 @@ H=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(H+'/../../..'); 
 res={}
 SET=(('middle_scoop',.8125),('quick_scoop',.47)) if 'small' not in sys.argv else (('scoop_3kg_rover',.60),('scoop_5kg_rover',.70))      # python slice.py small
 for name,s in SET:
-    p=par(s); m,_=piece(p); c=(m.bounds[0]+m.bounds[1])/2; m.apply_translation([128-c[0],128-c[1],-m.bounds[0][2]]); m.export(f'{H}/{name}.stl')
+    p=par(s,keelx=1.5 if 'rover' in name else 1.); m,_=piece(p); c=(m.bounds[0]+m.bounds[1])/2; m.apply_translation([128-c[0],128-c[1],-m.bounds[0][2]]); m.export(f'{H}/{name}.stl')
     with tempfile.TemporaryDirectory(dir=R) as d:
         f=f'{d}/{name}_PLA.3mf'; T.write(f,[(name,m.vertices,m.faces)],None)
         with zipfile.ZipFile(f,'a') as z: z.writestr('Metadata/model_settings.config',f'<config><object id="2"><metadata key="name" value="{name}"/></object></config>')

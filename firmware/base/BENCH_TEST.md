@@ -13,7 +13,8 @@ assembled base, from rubber bands to three springs. The geometry and the safety 
 - Keep `{"id":9,"cmd":"stop"}` ready to paste. In a hurry any line with the word stop in it stops the motor, also a bare `stop`.
 
 Commands go into the Arduino Serial Monitor (line ending "Newline"), one line each. On the Jetson: `sudo systemctl stop grappstar`,
-then `python3 -m grappstar base console`, where `jog dir=-1 ms=500` or a bare `stop` is enough.
+then `python3 -m grappstar base console`, where `jog dir=-1 ms=500`, `cal seated`, `set springs 1` or a bare `stop` is enough. The Serial Monitor
+does not know these short ones: there `cal seated` is `{"id":1,"cmd":"cal","what":"seated"}`.
 
 ## Part 1: electronics and bare motor
 
@@ -119,9 +120,9 @@ For every shot:
 
 | Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far |
 |---|---|---|---|---|
-| 1 | about 60 s | about 3.5 | about 20 s, up to two minutes | 2 m |
-| 2 | about 60 s | about 4.5 | about 11 s | 4.4 m |
-| 3 | about 60 s | about 6 | about 11 s | 6 m |
+| 1 | about 60 s | about 3 | about 20 s, up to two minutes | 1.7 m |
+| 2 | about 60 s | about 4 | about 11 s | 3.5 m |
+| 3 | about 60 s | about 5 | about 11 s | 4.8 m |
 
 These numbers come from the simulation with a guessed motor: write your own beside them. Stop and send them if `peak_a` is
 over 7 with three springs, if the motor gets too hot to touch, or if anything creaks. A `FAULT` `OVERCURRENT` "wiper over 8.0 A"

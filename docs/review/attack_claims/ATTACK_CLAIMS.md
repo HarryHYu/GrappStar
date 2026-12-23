@@ -73,7 +73,7 @@ The plough's points are soft too: they count 165 N in settled soil, where the te
 
 ## 2. The strongest honest argument that the idea is useless
 
-1. **It eats its own pull.** Launcher, battery and dart weigh 6.6 kg. With dead wheels they need 44 N for themselves on 30 degrees, and settled soil gives 38. The set uses up the whole hold from 24 degrees on, in a dug bed from 4 degrees, in dry sand already on the level. Beyond that the rover is better off without it.
+1. **It eats its own pull.** Launcher, battery and dart weigh 6.6 kg. With freely rolling wheels they need 44 N for themselves on 30 degrees, and settled soil gives 38. The set uses up the whole hold from 24 degrees on, in a dug bed from 4 degrees, in dry sand already on the level. Beyond that the rover is better off without it.
 2. **It holds where rovers do not get stuck.** Firm moist soil gives 38 N, and there wheels work. Loose dry sand gives 6 N, and there wheels fail.
 3. **The window is narrow.** A 5 kg rover may be pulled with about 18 N before it tips (two thirds of the limit). That is 0.17 of its weight with the launcher. If the wheels lack more than that, the anchor cannot help. If they lack nothing, the rover drives out alone.
 4. **Something simpler nearly always wins.**

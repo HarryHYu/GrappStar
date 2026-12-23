@@ -196,8 +196,8 @@ All values that still change are in this one table. Both columns are the version
 | Screws M3 x 8 | 5 | 57 (60 if the motor's old cover screws are gone) | [S10] [S11] |
 | Brass inserts M3 | 7 | 20 (27 if those of the trial parts are not used again) | [S10] [S11] |
 | Other small parts | 2 nuts M3, 4 paperclips | 2 bits of 1.75 mm filament (the fuse), 2 one-way bearings, 1 to 3 springs | [S10] [S11] |
-| Print time | 10.2 h for the real dart; 9.7 h for the plastic test build | 156 h in 24 small files, trial parts included; the clean set of 14 plates takes 142 h | [S10] [S15] |
-| Plastic | 141 g for the real dart: 100 g PPA-CF, 19 g PLA, 16 g PETG, 7 g TPU, with supports | 4.4 kg PLA, 0.89 kg PPA-CF, 0.05 kg TPU | [S10] [S15] |
+| Print time | 10.2 h for the real dart; 9.7 h for the plastic test build | 156 h in 24 small files, trial parts included; the clean set of 15 plates takes 143 h | [S10] [S15] |
+| Plastic | 141 g for the real dart: 100 g PPA-CF, 19 g PLA, 16 g PETG, 7 g TPU, with supports | 4.4 kg PLA, 0.62 kg PPA-CF, 0.05 kg TPU | [S10] [S15] |
 | Shop price of the parts | together about A$956 used, A$1,211 to buy in whole packs | | no labour, no postage [S29] |
 
 ## 7. The models, and what they cannot tell

@@ -9,6 +9,11 @@
 **M1. Never let go of the crank while springs are drawn: with three springs the brake may not survive it.** Letting go gives a hit of about 3 times the springs' pull (2.4 to 3.8), with badly printed parts up to about 5. The weakest place, the low rib of the axle, then has a factor of only **1.4 as drawn and 1.0 when printed 0.2 mm too thin**. The goal was 1.5. Sentence for the shot page:
 > "At the bottom of each push do not let go. **Bring the handle up slowly until it turns light.** Now the brake holds."
 
+Second sentence, for the case that the brake is bad:
+> "The handle does not turn light? The brake does not hold. **Keep holding, do not bring it up. Push on, over the top and right round, until it shoots.**" (For this the crate must stand on the board: over the top the crank lifts the launcher.)
+
+If the handle slipped once: finish this shot with slow hands, then springs off and look at the axle's rib, the keys and the gear teeth. (Proposed by the fix team, I agree. Also that nobody stands by with the red bar: that would put hands beside the yoke.)
+
 And: **no third spring** until 20 good shots with two.
 
 **M2. The grip test by hand does not prove that the key is in.** Without the key a bearing in a tight seat still grips by friction. CALCULATED: 0.05 mm of squeeze can hold more than 10 N m, a hand gives 1 to 2 and three springs 5. Plastic creeps, the friction goes, the sled flies. The key weighs half a gram and is easily forgotten. Two repairs, both free:

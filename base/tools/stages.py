@@ -550,7 +550,7 @@ def _stage3_pictures(P, img):
 
 
 # ------------------------------------------------------------------------------------------------ stage 4: the launcher
-RANGE_FLOOR = {1: (1.9, 2.2), 2: (4.3, 4.9), 3: (5.8, 6.7)}      # m, standing on the floor: with the winch's line, without (physics d51, pivot 0.19 m)
+RANGE_FLOOR = {1: (1.9, 2.2), 2: (4.2, 4.9), 3: (5.7, 6.7)}      # m, standing on the floor: with the winch's line, without (physics d51, pivot 0.19 m)
 
 
 def _tools(P):
@@ -809,7 +809,7 @@ def stage5():
               "It never does both, because of the one-way bearings and the collar on the coarse screw. First the parts, then every test again from the harmless one to the full one. **Left, right, front and rear** "
               "are meant as you see them when you stand behind the launcher and look the way the dart flies."),
         ("box", "**Rules.** Battery unplugged whenever a hand, a wire or a tool is in the machine. The 20 A fuse plug in the motor's battery wire is the emergency switch: know where it is. "
-                "Safety glasses from the first spring on. Nobody in front, nobody within 2 m beside it. From the moment the draw begins the launcher counts as loaded, and only a shot empties it. "
+                "Safety glasses from the first spring on. Nobody in front. Free zone 15 x 10 m, on a hard floor with three springs 20 m long; only the person at the crank is beside it, behind a board. From the moment the draw begins the launcher counts as loaded, and only a shot empties it. "
                 "Red safety bar in before a hand comes near a drawn sled, into the window just in front of the yoke; if it does not go in, nobody goes near. With springs on, no shot without the dart or the dummy **tied to the line**; nobody holds the line or stands on it. An adult is with you for every shot."),
         ("img", img("right.jpg"), 128, "Everything in its place, seen from the right."),
         ("h", "Before you start"),

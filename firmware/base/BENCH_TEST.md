@@ -45,8 +45,8 @@ measurement can be far off (its maker allows 3 to 14 thousand to one where the s
 
 ## Part 2: the assembled base
 
-Do them in this order. Before every `cock`: safety glasses on, the area in front clear, nobody within 2 m beside the launcher, and the dart
-or the dummy lies in the launcher, tied to the line. Only with the rubber bands of part B the launcher stays empty. **From the moment you
+Do them in this order. Before every `cock`: safety glasses on, the free zone clear (15 x 10 m, on a hard floor with three springs 20 m long; only the person at
+the crank beside the launcher, behind a board), and the dart or the dummy lies in the launcher, tied to the line. Only with the rubber bands of part B the launcher stays empty. **From the moment you
 send `cock` the launcher counts as loaded, and only a shot empties it.**
 
 **The red safety bar**, for every draw with springs:

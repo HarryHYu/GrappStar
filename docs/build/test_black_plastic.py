@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OLD = re.compile(r"^(kedge/(dist_|out|gs/|site/|round|pack_gs|pack_proto|pack_v(2\d|3[0-6])/)|base/out/|base/site/|base/spec/|originals/|docs/(LOG|test_runs/|review/|media/|README_)|knowledge/|review/|render/|base/pack/coupons/COUPON_TEST.pdf)")      # the last one: test pieces of the older base, "do not print anything from base/pack"
 STORY = "docs/next_version/faster_print/BLACK_PLASTIC"
 # made by the launcher team from base/tools/stages.py; the guide copies their sheets. Empty this list when their new sheets are merged.
-WAIT = ("base/tools/stages.py", "base/stages/1_fit_test/", "base/stages/2_motor/", "base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", "docs/build/GrappStar_Build_Guide.", "docs/student/2_LATER_motor_side/2_Build_the_motor_side.pdf")
+WAIT = ()
 TEMP = re.compile(r"(?<![\d.])(\d{2,3})\s*(?:°\s*|deg(?:rees)?\s*)?C\b")
 
 
@@ -61,12 +61,6 @@ def test_the_search_finds_the_old_words():
 @pytest.mark.parametrize("kind", ["md", "py", "html", "pdf"])
 def test_no_paper_dries_the_black_plastic_too_cold(kind):
     bad = {f: b for f in papers() if f.endswith("." + kind) and not f.startswith(WAIT) for b in [too_cold(text(f))] if b}
-    assert not bad, bad
-
-
-@pytest.mark.xfail(reason="the launcher team's stage sheets still say 70 C; empty WAIT when their new ones are merged", strict=False)
-def test_the_stage_sheets_too():
-    bad = {f: b for f in papers() if f.startswith(WAIT) for b in [too_cold(text(f))] if b}
     assert not bad, bad
 
 

@@ -22,17 +22,17 @@ def picture():
         sg = 1 if s == "R" else -1; t = np.radians(np.linspace(200, 340, 40) if sg < 0 else np.linspace(340, 200, 40)); X, Y = x + 17 * np.cos(t), 103 + 6 * np.sin(t); ax.plot(X, Y, color=RED, lw=2.6)      # front half of the turn: clockwise from above = the front goes from right to left
         ax.annotate("", (X[-1] - sg * 1.0, Y[-1] + 2.2), (X[-3], Y[-3]), arrowprops=dict(arrowstyle="-|>", color=RED, lw=2.6, mutation_scale=18))
         ax.plot([x - 6.5 * sg, x + 6.5 * sg], [33.5, 40], color=RED, lw=3, zorder=9); ax.plot([x + 11, x + 17], [37, 37], color=RED, lw=.9); ax.text(x + 18, 37, "thread rises\nto the " + ("right" if sg > 0 else "left"), ha="left", va="center", fontsize=9.5, color=RED)
-    ax.text(62, -14, "Hold the drill with its point DOWN,\nlook at it from the side", ha="center", fontsize=10.5, color=INK)
+    ax.text(62, -17, "Hold the drill with its point DOWN,\nlook at it from the side", ha="center", fontsize=10.5, color=INK)
     gx = 285; ax.add_patch(Polygon([(185, 0), (375, 0), (375, 30), (185, 30)], fc=SOIL, ec="none", zorder=-5)); ax.plot([185, 375], [30, 30], color="#8a5a2b", lw=1.6)
     T = turned(45); tip = T @ np.array([102.63, 0, 0]); draw(ax, drill("R"), BLUE, -90, 0, (gx - tip[0], 28 - tip[2]), T); hx, hz = gx - tip[0] + 8.7 * T[0, 0], 28 - tip[2] + 8.7 * T[2, 0]; u = np.array([T[0, 0], T[2, 0]])
     ax.annotate("", (hx - 3 * u[0], hz - 3 * u[1]), (hx - 34 * u[0], hz - 34 * u[1]), arrowprops=dict(arrowstyle="-|>", color="#2a78d6", lw=5, mutation_scale=26)); ax.text(hx - 12 * u[0] + 10, hz - 28 * u[1] + 8, "push along the drill:\n150 g, then 300 g, then 1 kg", fontsize=10.5, va="center", ha="left", color=INK)
     w = np.degrees(math.atan2(-u[1], -u[0])); a = np.radians(np.linspace(w, 180 if u[0] > 0 else 0, 30)); ax.plot(gx + 40 * np.cos(a), 30 + 40 * np.sin(a), color=INK, lw=1); ax.text(gx + 47 * math.cos(a[15]), 30 + 47 * math.sin(a[15]), "45°", ha="center", va="center", fontsize=11)
     ax.add_patch(Polygon([(330, 30), (340, 30), (340, 110), (330, 110)], fc="#f2d16b", ec=INK, lw=.8))
     for k in range(17): ax.plot([330, 336 if k % 2 == 0 else 333.5], [30 + 5 * k] * 2, color=INK, lw=.7)
-    ax.text(344, 70, "ruler,\nin the film", fontsize=10, va="center"); ax.text(280, 14, "ground", ha="center", va="center", fontsize=10.5); ax.text(280, -14, "One finger pushes on the back end,\nthe other hand turns", ha="center", fontsize=10.5, color=INK)
-    ax.set_xlim(-45, 382); ax.set_ylim(-24, 150); ax.set_aspect("equal"); ax.axis("off"); fig.savefig(HERE + "/img/bite.png", dpi=190, bbox_inches="tight", pad_inches=.03); plt.close(fig)
+    ax.text(344, 70, "ruler,\nin the film", fontsize=10, va="center"); ax.text(280, 14, "ground", ha="center", va="center", fontsize=10.5); ax.text(280, -17, "One finger pushes on the back end,\nthe other hand turns", ha="center", fontsize=10.5, color=INK)
+    ax.set_xlim(-45, 382); ax.set_ylim(-27, 150); ax.set_aspect("equal"); ax.axis("off"); fig.savefig(HERE + "/img/bite.png", dpi=190, bbox_inches="tight", pad_inches=.03); plt.close(fig)
 CSS = """@page{size:A4;margin:12mm 15mm}body{font:10.6pt/1.34 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:19pt;margin:0 0 3pt}h2{font-size:13pt;margin:8pt 0 2pt}p{margin:3pt 0}ol,ul{margin:3pt 0;padding-left:17pt}li{margin:2pt 0}
-table{border-collapse:collapse;width:100%;margin:5pt 0;font-size:10pt}td,th{border:.6pt solid #666;padding:3.5pt 5pt;text-align:left}th{background:#eee}img{display:block;width:100%;margin:3pt 0}"""
+table{border-collapse:collapse;width:100%;margin:5pt 0;font-size:10pt}td,th{border:.6pt solid #666;padding:3.5pt 5pt;text-align:left}th{background:#eee}img{display:block;width:90%;margin:3pt auto}"""
 def pdf(name="BITE_TEST"):
     h = subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html", f"{HERE}/{name}.md"], capture_output=True, text=True, check=True).stdout.replace('src="img/', f'src="file://{HERE}/img/'); h = re.sub(r"<colgroup>.*?</colgroup>", "", h, flags=re.S)
     with tempfile.TemporaryDirectory() as d:

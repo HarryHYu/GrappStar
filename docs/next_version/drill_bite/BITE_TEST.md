@@ -25,7 +25,7 @@
 | | 300 g | | | | 0 of 3 |
 | | 1 kg | | | | 0 to 3 of 3 |
 
-Date, moist or dry: ______________________ Which drill (1 or 2 dents): ______ Did the point break or get blunt? ______
+Date, moist or dry: ______________________ Which drill (1 or 2 dents): ______ Point broken? ____
 
 **What it means.** 150 g is about the most the dart can give each drill while the rope pulls gently.
 

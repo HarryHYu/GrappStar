@@ -48,7 +48,11 @@ ok = worst < 1e-3 and max(r['limits']) < 0.1 and max(r['tips']) < 0.6
 DOCS = os.path.join(os.path.dirname(SITE), 'docs')
 read = lambda p: open(os.path.join(DOCS, p), encoding='utf8').read()
 nums = lambda s: [float(x) for x in re.findall(r'\d+(?:\.\d+)?', s)]
-row = lambda text, head: [c.strip(' *') for c in next(l for l in text.splitlines() if l.replace('*', '').startswith('| ' + head)).strip('| ').split('|')][1:]
+def row(text, head, file='a report'):
+    """The cells behind the name of a row. The name is looked up, so a report may add rows, and a renamed row gives a clear sentence."""
+    for l in text.splitlines():
+        if l.replace('*', '').startswith('| ' + head): return [c.strip(' *') for c in l.strip('| ').split('|')][1:]
+    sys.exit(f'DIFFERENT: {file} has no row that begins with "{head}" any more. Look what it is called now, then change site/src/check_physics.py')
 hard, books, second = read('next_version/soil_hardness/HARDNESS.md'), read('next_version/soil_hardness/books.txt'), read('review/attack_dart/SOIL_SECOND_OPINION.md')
 own, comp = read('review/attack_dart/evidence/bite_own.txt'), read('review/attack_dart/evidence/bite_compare.txt')
 want, soils = {}, dict(sand='dry sand', damp='damp sand', bed='dug bed', loam='settled loam')
@@ -105,12 +109,13 @@ NEXT = [
     ('55 cm above the ground', ROVER, '55 cm above the ground'), ('at about 27 N, one of 3 kg at 22', ROVER, r'\| 3 kg \| 14 \| 22 \|.*\n\| 5 kg \| 17 \| 27 \|'), ('holds 50 N in dry sand', SYS, r'\*\*50 N\*\* on level dry sand'),
     ('With locked wheels every machine we have or have drawn fails', SYS, 'With dead wheels every machine we have or have drawn fails'), ('at least 80 percent', SYS, 'at least 80 %'), ('with half as much again in reserve', SYS, 'holds 1.5 times the need'),
     ('0.3 times its weight', SYS, '0.3 times the weight'), ('0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'),
-    ('a 10 cm screw', SET, '11.5 x 100 mm'), ('0.45 kg', SYS, r'0\.45 kg \(GUESSED\)'), ('about 1 time in 4 or 5', SYS, 'about 1 time in 4 or 5'), ('between 7 and 95 N', SYS, 'between 7 and 95 N'), ('about 21 N', SYS, r'31 and \*\*21 N\*\*'),
+    ('a 10 cm screw', SET, '11.5 x 100 mm'), ('0.45 kg', SYS, r'0\.45 kg \(GUESSED\)'), ('about 21 N, or 31 at 12 volts', SYS, 'The winch then gives 31 instead of 21 N'),
     ('a robot of 2 or 3 kg', SYS, 'For 2 and 3 kg'), ('only about 4 N', SYS, 'Screw in dry sand, 4 N'), ('one printed piece of 119 g, about 140 with coins', ONE, '119 g by the slicer, about 140 g with coins'),
-    ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('any rover in the table on level sand', SYS, r'Scoop, dry sand,\*\* 55 N \(30 to 90\), pulled tight first \| turning \| yes: all'), ('60 to 120 cm before it holds', ONE, 'between 60 and 120 cm'),
-    ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('0.70 kg as drawn', LL, r'0\.70 kg with the 93 g scoop'), ('3.4 to 4.0 m', LL, '3.4 to 4.0 m'), ('about 2 m of the throw', SYS, 'about 2.0 m are left for the rover'), ('a deck 42 cm long', LL, '42 cm long'),
+    ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('any rover in the table on level sand', SYS, r'Scoop, dry sand,\*\* 55 N \(30 to 90\), pulled tight first \| turning \| yes: all'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
+    ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'Needed: about 0\.5'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), ('In 10 to 20 of 100 simulated sands', LL, 'never holds in about 10 to 20 of 100 simulated sands'),
+    ('A second team found mistakes in this drawing', LL, r'An attack by another team.* found real faults'), ('The hooks are mended on paper', LL, 'Hooks did not snap in, they stopped the sled'), ('the way the line is laid is being changed', 'review/attack_light/ATTACK.md', r'The line "past the right side of the red bar" lies on nothing there'),
     ('A cart of 5 kg', CART, 'stuck 5 kg cart'), ('Five times with the wheels tied', CART, 'Five rounds'), ('5.7 kg tied', CART, r'\*\*5\.7 \(4 to 11\.5\)\*\*'), ('2.5 kg free', CART, r'\*\*2\.5 \(1 to 5\)\*\*'), ('more than 0.8 times the weight', SYS, 'more than 0.8 times the weight, stop both ways for sand'),
-    ('1.5 kg of push', SHEET, 'press with 1.5 kg'), ('take 20 minutes and one hour of printing', SYS, 'takes 20 minutes and one hour of printing'), ('8 of 10 hold 2.5 kg or more', SHEET, '8 of 10 hold 2.5 kg or more'), ('only 3 or fewer', SHEET, '3 or fewer of 10 hold 2.5 kg'),
+    ('1.5 kg of push', SHEET, 'press with 1.5 kg'), ('by hand, take 30 minutes', SHEET, 'Part 1, by hand, 30 minutes'), ('1.2 hours of printing', SHEET, r'1_by_hand_PLA\.3mf` \(1\.2 hours'), ('8 of 10 hold 2.5 kg', SHEET, '8 of 10 hold 2.5 kg'), ('half of them hold under 1 kg', SHEET, 'half of them hold under 1 kg'),
     ('about 65 percent sure', SYS, '65 % sure'), ('Dragged 120 cm', CART, 'Pull 120 cm'), ('holds 50 N in 8 of 10 pulls', SYS, 'holds 50 N in 8 of 10 pulls'), ('under 4.3 kg', ONE, 'under 4.3 kg in dry sand'), ('a set of about 2 kg', SYS, r'goal is 2 kg and 150 N'),
     ('a 25 cm screw and a plough of 500 g', NV, 'Print a 25 cm screw')]
 page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
@@ -121,18 +126,28 @@ for words, file, there in NEXT:
     if there and not re.search(there, read(file)): wrong.append(f'not in {file}: {there}')
 need = [round((m + 2) * 9.81 * (math.sin(math.radians(30)) + .2 * math.cos(math.radians(30)))) for m in (17, 20)]
 if f'{need[0]} to {need[1]} N' not in page: wrong.append(f'big robot: {need}')
-# the light launcher ready to go: our own addition of the teams' masses, in grams
-heavy = int(re.search(r'\*\*672 or (\d+)\*\*', read(LL))[1]) + int(re.search(r'69 g and (\d+) g with coins', read(TIP))[1]) - 93 + int(re.search(r'Motor \(maker\), driver \(guess\) \| (\d+)', read(LL))[1]) + 80
-assert 'battery 0.08' in read(SUMS)
-if f'about {heavy / 1000:.2f} kg' not in page: wrong.append(f'light launcher ready to go: {heavy} g')
+# the light launcher: every number is looked up by the name of its row in ROUND2.md, first column = the version that is drawn
+def cell(head, n=0): return nums(row(read(LL), head, LL)[n])
+hand, motor, (far, near, wide), deck = cell('On the rover, by hand')[-1], cell('Motor (maker), driver')[0], cell('Lands, line on')[:3], cell('Deck must be')[0]
+battery = float(re.search(r'battery (0\.\d+)', read(SUMS))[1])
+way, short = cell('Way for the rover')[0], cell('Way for the rover', 1)[0]
+dig, stop = (cell(h)[-1] for h in ('Scoop digs in', 'Stop 80 cm before it'))
+for words in (f'{hand / 1000:.2f} kg as drawn', f'about {far:g} m far, somewhere between {near:g} and {wide:g}', f'The deck must be {deck:g} cm long', f'about {(hand + motor) / 1000 + battery:.2f} kg, just over the goal',
+              f'needs about {100 * dig:.0f} cm to dig in', f'must stop {100 * stop:.0f} cm before it', f'leaves the rover {way:g} m if all goes well, and {short:g} m after a short throw'):
+    if words not in page: wrong.append(f'the light launcher changed in {LL}. The page should now say: "{words}"')
+deep, _, holds = row(read(SHEET), 'Settled soil,** motor, short point'.replace('*', ''), SHEET)[:3]
+for words in (deep.replace(' of 10', ' times out of 10'), holds):
+    if words not in page: wrong.append(f'the screw changed in {SHEET}. The page should now say: "{words}"')
 # the table: read out of the system sum. Our own dart: need against the hold of its drills in dry sand, highest guess
 cells = [re.findall(r'<td class="\w">(\w+)</td>', r) for r in re.findall(r'<tr>(.*?)</tr>', open(SITE + '/next.html', encoding='utf8').read()[open(SITE + '/next.html', encoding='utf8').read().index('class="fit"'):], re.S)[1:5]]
-def verdicts(machine, line): return [dict(NO='no', open='open', green='yes')[w] for w in re.findall(r'\d+ kg (NO|open|green)', next(l for l in read(SUMS)[read(SUMS).index(machine):].splitlines() if line in l))]
+def verdicts(machine, line):
+    if machine not in read(SUMS): sys.exit(f'DIFFERENT: {SUMS} has no machine "{machine}" any more, the table of the page cannot be compared')
+    return [dict(NO='no', open='open', green='yes')[w] for w in re.findall(r'\d+ kg (NO|open|green)', next(l for l in read(SUMS)[read(SUMS).index(machine):].splitlines() if line in l))]
 now_need = [int(n) for n in re.findall(r'\d+ kg \w+ \((\d+) N', next(l for l in read(SUMS)[read(SUMS).index('today:'):].splitlines() if '0 deg turning' in l))]
 drills = max(nums(re.search(r'How hard in dry sand\? \| about 6 N, (3 to 14) N', read('report/GrappStar_Report.md'))[1]))
 for got, right in zip(cells, (['no' if n > drills else 'open' for n in now_need], verdicts('today:', ' 0 deg turning'), verdicts('light launcher 0.51', ' 0 deg turning'), verdicts('light launcher 0.51', '15 deg turning')), strict=True):
     if got != right: wrong.append(f'table: page {got}, report {right}')
-print(f'What comes next: {len(NEXT)} sentences, 16 cells of the table and 2 sums compared with the reports, {len(wrong)} different', *wrong, sep='\n  ')
+print(f'What comes next: {len(NEXT)} sentences, 16 cells of the table and 10 other numbers compared with the reports, {len(wrong)} different', *wrong, sep='\n  ')
 ok = ok and not wrong
 print('all agree' if ok else 'DIFFERENT')
 sys.exit(not ok)

@@ -48,7 +48,7 @@ function firmware(file) {   // one instance of the program; its event lines go t
   return Object.assign(o, inst.exports);
 }
 export const SEQ = ['idle', 'leg out', 'leg back', 'pods out', 'pods back', 'settle', 'deploy', 'after', 'done', 'aborted'], S_DEPLOY = 6;
-const SET = { legOutMaxMs: 0, rightTries: 1, rightedMaxDeg: 2, rightAcceptDeg: 3, rollLevelDeg: 4, legOutStallMa: 5, legStallMs: 6, legOverDeg: 7, rightInvDeg: 8, legOverMs: 9 };
+const SET = { legOutMaxMs: 0, rightTries: 1, rightedMaxDeg: 2, rightAcceptDeg: 3, rollLevelDeg: 4, legOutStallMa: 5, legStallMs: 6, legOverDeg: 7, rightInvDeg: 8, legOverMs: 9, slopeMaxDeg: 10, rollTurnDeg: 11, rollHalf: 12, rollHoldMs: 13, rollRiseDeg: 14 };   // 10 to 14: from version 4.8 on
 
 // a hinge with a self-locking worm and two hard stops (simCore's Hinge); the motor law works on the true load, not on the filtered one
 class Hinge {
@@ -89,7 +89,7 @@ function groundOf(t, r) {
 
 export class GroundSim {
   constructor(o) {
-    this.o = o = Object.assign({ slope: 0, phi: 0, start: 'laid', roll: null, seed: 1, soil: 'hard', V: 7.4, kT: 1, grease: 0, T: 0.05, line: 'behind', dt: 0.001, iters: 4, fw: 'kedge_fw.wasm' }, o);
+    this.o = o = Object.assign({ slope: 0, phi: 0, start: 'laid', roll: null, seed: 1, soil: 'hard', V: 7.4, kT: 1, grease: 0, T: 0.05, line: 'behind', dt: 0.001, iters: 4, fw: 'kedge_fw_v47.wasm' }, o);
     const r = this.r = rng(o.seed), R = RAPIER, dt = this.dt = o.dt, soil = this.soil = Object.assign({}, SOILS[o.soil]); if (o.mu != null) soil.mu = o.mu; if (o.rigid) soil.soft = false;
     const s = o.slope * DEG, ph = (o.phi ?? 0) * DEG; this.uphill = V(Math.cos(ph), 0, Math.sin(ph)); this.up = V(Math.sin(s) * Math.cos(ph), Math.cos(s), Math.sin(s) * Math.sin(ph));
     const w = this.w = new R.World(scl(this.up, -G)); w.timestep = dt;
@@ -171,6 +171,12 @@ export class GroundSim {
   pt(p) { return this.wpt(this.hull, p); }
   tilt() { const u = qrot(this.hull.rotation(), V(0, 1, 0)); return Math.acos(Math.max(-1, Math.min(1, dot(u, this.up)))) / DEG; }       // what the sensor sees: against plumb
   tiltG() { return Math.acos(Math.max(-1, Math.min(1, qrot(this.hull.rotation(), V(0, 1, 0)).y))) / DEG; }                               // against the ground
+  tiltL() {   // against the soil right under it (a plane through the heights under the hull, 140 x 40 mm): in a furrow the belly can lie flat on a slope
+    if (this.ground.flat) return this.tiltG(); let n = 0, X = 0, Y = 0, Z = 0; const L = [];
+    for (let i = 0; i < 8; i++) for (const k of [-20, -10, 0, 10, 20]) { const p = this.pt(B([10 + 20 * i, k, 0])), y = this.ground.h(p.x, p.z); L.push([p.x, y, p.z]); n++; X += p.x; Y += y; Z += p.z; }
+    let a = 0, b = 0, c = 0, d = 0, e = 0; for (const [x, y, z] of L) { const u = x - X / n, v = y - Y / n, w = z - Z / n; a += u * u; b += u * w; c += w * w; d += u * v; e += w * v; }
+    const D = a * c - b * b, N = norm(V(-(d * c - e * b) / D, 1, -(e * a - d * b) / D)); return Math.acos(Math.max(-1, Math.min(1, dot(qrot(this.hull.rotation(), V(0, 1, 0)), N)))) / DEG;
+  }
   line() {
     const o = this.o, e = this.pt(TIE), d = sub(this.reel, e), L = len(d); let T = o.T;
     if (o.slack != null) { this.L0 ??= L + o.slack; const v = add(this.hull.linvel(), cross(this.hull.angvel(), sub(e, this.hull.worldCom()))), x = L - this.L0; T = x > 0 ? Math.max(0, 600 * x - 1.0 * dot(v, d) / L) : 0; }
@@ -178,7 +184,16 @@ export class GroundSim {
   }
   imu(dt5) {   // acceleration at the sensor over the last 5 ms, in its own axes (x nose, y left, z up)
     const p = this.pt(IMU), v = add(this.hull.linvel(), cross(this.hull.angvel(), sub(p, this.hull.worldCom()))), a = this.vPrev ? scl(sub(v, this.vPrev), 1 / dt5) : V(); this.vPrev = v;
-    const f = qrot(qconj(this.hull.rotation()), add(a, scl(this.up, G))), n = () => 0.03 * (this.r() - 0.5); return V(f.x + n(), -f.z + n(), f.y + n());
+    const f = qrot(qconj(this.hull.rotation()), add(a, scl(this.up, G))), n = () => 0.03 * (this.r() - 0.5), g = V(f.x + n(), -f.z + n(), f.y + n()); return this.o.noise ? this.shaky(g, dt5) : g;
+  }
+  // a real sensor in a shaking dart: o.noise = { rms: degrees (half of it new in every reading, half slow, 50 ms), spikes: how many a second (one reading, 10 to
+  // 15 degrees wrong), lag: s }. The length of the reading shakes by 5 % too (the program ignores readings off by more than 15 %)
+  shaky(g, d5) {
+    const k = this.o.noise, z = this.nz ??= { r: rng(this.o.seed + 12345), a: [0, 0], q: [] }, r = z.r, w = Math.exp(-d5 / 0.05), s = k.rms * Math.SQRT1_2 * DEG, e = [0, 0];
+    for (const i of [0, 1]) { z.a[i] = w * z.a[i] + Math.sqrt(1 - w * w) * s * gauss(r); e[i] = z.a[i] + s * gauss(r); }
+    if (r() < (k.spikes ?? 0) * d5) { const b = 2 * Math.PI * r(), m = (10 + 5 * r()) * DEG; e[0] += m * Math.cos(b); e[1] += m * Math.sin(b); }
+    const m = Math.hypot(...e); if (m > 0) { const l = len(g), u = norm(Math.abs(g.z) < 0.9 * l ? cross(g, V(0, 0, 1)) : cross(g, V(1, 0, 0))), v = norm(cross(g, u)); g = qrot(qaxis(add(scl(u, e[0] / m), scl(v, e[1] / m)), m), g); }
+    z.q.push(scl(g, 1 + 0.05 * gauss(r))); return z.q.length > Math.round((k.lag ?? 0) / d5) ? z.q.shift() : z.q[0];
   }
   step() {
     const hb = this.hull, dt = this.dt; for (const b of [hb, this.pods.body, this.leg.body]) { b.resetForces(true); b.resetTorques(true); }
@@ -198,7 +213,8 @@ export class GroundSim {
       this.stillT = g > 0.85 && g < 1.15 ? this.stillT + d5 : 0;
       if ((this.stillT > 1 && this.t > 0.3) || this.t > 8) { this.phase = 'auto'; R.t0 = this.t; R.rest = this.tiltG(); R.start = this.hull.translation(); if (this.o.wait) this.o.wait(this); F.fw_auto(now); }
     } else if (this.phase === 'auto') {
-      const s = F.fw_seq(); if (s !== this.seq) { this.onSeq(this.seq, s); this.seq = s; }
+      const s = F.fw_seq(), tl = this.tilt(); if (s === 3 && this.seq !== 3) (R.rolls ??= []).push([tl, tl]); if (s === 3) { const q = R.rolls.at(-1); q[1] = Math.max(q[1], tl); }   // each pod roll: tilt when it began, largest tilt in it
+      if (s !== this.seq) { this.onSeq(this.seq, s); this.seq = s; }
       if (s === 1 && this.leg.dir > 0) this.maxLegT = Math.max(this.maxLegT, Math.min(this.leg.tauG + this.leg.fric, this.leg.stall));
       const p = this.hull.translation(), gone = Math.hypot(p.x - R.start.x, p.z - R.start.z); this.gone = gone;
       if (F.fw_fault()) return this.end('fault');
@@ -213,7 +229,7 @@ export class GroundSim {
   tips() { return [-1, 1].map(s => this.wpt(this.pods.body, V(-TIPX, 0, s * TIPZ))); }
   // ---- the program says "upright": how far is each drill's tip from the ground, how far must the arms still swing?
   accept() {
-    const R = this.res, q = this.hull.rotation(), th0 = this.pods.th / DEG; R.why = 'upright'; R.accT = this.t - R.t0; R.tilt = this.tilt(); R.tiltG = this.tiltG(); R.podDeg = th0;
+    const R = this.res, q = this.hull.rotation(), th0 = this.pods.th / DEG; R.why = 'upright'; R.accT = this.t - R.t0; R.tilt = this.tilt(); R.tiltG = this.tiltG(); R.lean = Math.asin(Math.max(-1, Math.min(1, qrot(q, V(0, 0, 1)).y))) / DEG; R.tail = -Math.asin(Math.max(-1, Math.min(1, qrot(q, V(1, 0, 0)).y))) / DEG; R.podDeg = th0; R.tiltL = this.tiltL();
     const f = qrot(q, V(1, 0, 0)); R.head = Math.atan2(cross(V(this.uphill.x, 0, this.uphill.z), V(f.x, 0, f.z)).y, f.x * this.uphill.x + f.z * this.uphill.z) / DEG;
     const at = (s, th) => { const a = th * DEG, l = add(PIV, V(-TIPX * Math.cos(a), -TIPX * Math.sin(a), s * TIPZ)), P = this.pt(l); return P.y - Math.max(this.ground.h(P.x, P.z), this.stoneTop(P.x, P.z)); };
     R.reach = [-1, 1].map(s => { for (let th = Math.min(th0, 49.5); th <= 49.75; th += 0.25) if (at(s, th) <= 0.0005) return th; return null; });

@@ -30,7 +30,8 @@ We build no toy and sell nothing, so the product rules may not apply. They still
 | Today's dart, soft nose | 255 g, 7.2 m/s | 6.6 J | 4.2 cm2 (from the drawing) | 1.6 J/cm2 | 6 times over |
 | Today's dart, tumbling, one drill point | same | 6.6 J | about 0.01 (guess) | about 660 | far over |
 | Fork, two points | 133 g, 8 m/s | 4.3 J | about 0.02 (guess) | about 210 | far over |
-| Scoop, tip | 121 g, 7 m/s | 3.0 J | about 0.02 (guess) | about 150 | far over |
+| Scoop, tip as printed | 121 g, 7 m/s | 3.0 J | 0.02 (team C, from its drawing) | about 150 | far over |
+| Scoop, tip filed sharp | same | 3.0 J | 0.008 (team C) | about 370 | far over |
 | Spike with a wedge edge (drop test) | 255 g, 7.2 m/s | 6.6 J | 0.10 | 66 | far over |
 | The same with a flat soft cap, 40 mm | same | 6.6 J | 12.6 | 0.5 | 2 times over |
 

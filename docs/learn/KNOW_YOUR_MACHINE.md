@@ -99,9 +99,9 @@ Glasses for everybody, an adult there, nobody in front, nobody within 5 m to the
 
 **What it does.** The dart can land on its belly, its side or its back. The leg lies along its top. It swings out through 178 degrees, pushes against the ground and rolls the dart over. Then it folds back. A worm gear holds it without current.
 
-**Why this way.** Older darts had a kick leg with a third drill in front. They could not get onto their belly alone. The new leg has one job only. In the simulation it worked in 170 of 170 landings, on loam and on sand, also from flat on the back.
+**Why this way.** Older darts had a kick leg with a third drill in front. They could not get onto their belly alone. The new leg has one job only. In our computer simulation the dart got up after 1409 of 1410 landings on smooth ground, level or sloping by up to 15 degrees, on loam and on sand, also from flat on the back. It was not tested with a real dart yet.
 
-**What could go wrong.** The little socket between motor and leg is the part that breaks first (safety factor 0.78 without friction, 1.24 with it). It is meant to break first, because it is quick to print and change. A simulation has flat ground; a real slope has stones and grass.
+**What could go wrong.** The little socket between motor and leg is the part that breaks first (safety factor 0.78 without friction, 1.24 with it). It is meant to break first, because it is quick to print and change. On clods, in furrows and on slopes of 20 degrees and more the simulated dart fails more often, and a line that pulls stops it. Grass and roots are not in the simulation at all.
 
 ### The nose
 

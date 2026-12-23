@@ -1426,7 +1426,9 @@ class Mission:
             why = "its arms may have stopped half way" + (f" ({', '.join(half)})" if half else "")
         else:
             why = "it cannot say whether its arms are all the way down"
-        c = self.ask(f"The dart holds, but {why}.{more} Then only the small motor that folds the arms holds them. A strong pull could "
+        # tail_up: the drills are probably not in the ground, so do not tell the student that the dart holds
+        start = "The dart says ANCHORED, but it may not hold, and" if "tail_up" in warn else "The dart holds, but"
+        c = self.ask(f"{start} {why}.{more} Then only the small motor that folds the arms holds them. A strong pull could "
                      "break its gear: then the dart can neither fold its arms nor let go.\n"
                      f"{best}\nOr pull gently: {n:g} N at most until the next shot.",
                      ["Release and reshoot", gently, "Abort"], danger=True)

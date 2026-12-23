@@ -46,7 +46,7 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 2. Draw the order of the three from a cup, new for each round.
 3. **Cart, wheels locked** (pins in, levers up): tie the cord on first, then wiggle it in to the axles, or dig slots and push the sand back. Pull level and slowly, 1 cm a second, **at least 40 cm far**. Two numbers: the **highest**, and the one **at the end** while it still moves. Stop at 15 kg.
 4. **Cart, wheels free:** pull the pins out, turn each wheel once by hand to shake the sand out. Dig in just as deep. The same two numbers.
-5. **Scoop:** set it down on its nose and its line end, nose toward you. Cord 2 m, low and level, never from the side: a line at 30 degrees costs about a third of the hold (simulated). Pull 120 cm, 1 cm a second. Highest kg between 60 and 120 cm. It only slides on top: write 0. **Stop at 7 kg.** Lay it down by hand, never drop or throw it: its nose can break (calculated).
+5. **Scoop:** set it down on its nose and its line end, nose toward you. Cord 2 m: **your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon,** it snaps back. Low and level, never from the side: a line at 30 degrees costs about a third of the hold (simulated). Pull 120 cm, 1 cm a second. Highest kg between 60 and 120 cm. It only slides on top: write 0. **Stop at 7 kg.** Lay it down by hand, never drop or throw it: its nose can break (calculated).
 6. Five rounds. Fresh or freshly loosened sand each time. Then stop, good or bad. Fill the holes.
 
 | Kg | 1 | 2 | 3 | 4 | 5 | our guess |
@@ -92,7 +92,7 @@ Times are from slicing programs. The second is scaled from another program, at w
 
 Tie one cord from both low front holes to one point 50 cm ahead: there the scale hooks in. Load with water bottles until **cart and load together** weigh 2, 5 and 10 kg. A very heavy board: leave out the 2 kg.
 
-**Take along:** luggage scale, phone, 5 m of strong cord that does not stretch, ruler, stick with marks at 5, 60 and 120 cm, small spade, water bottles, tape, slips of paper and a cup, pen, the page, glasses and closed shoes for both, hat, sun cream, drinking water.
+**Take along:** luggage scale, phone, 5 m of cord (your 1 mm line, or one of which 2 m get less than 2 cm longer at 5 kg, no nylon), ruler, stick with marks at 5, 60 and 120 cm, small spade, water bottles, tape, slips of paper and a cup, pen, the page, glasses and closed shoes for both, hat, sun cream, drinking water.
 
 ## 2. Which place
 

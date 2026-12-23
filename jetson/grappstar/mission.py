@@ -51,7 +51,7 @@ DRAWN_STEPS = ("COCK", "FIRE")      # a failure here can leave the launcher draw
 RETRIEVE_MAX_S = 600.0           # the longest retrieve the firmware allows (it computes its own limit from line_m)
 DRILL_SEQS = ("deploy + drills", "drills finishing")     # the dart's anchor steps in which the drills go into the ground
 LOG_FREEZE_WAIT_S = 6.0          # API v4: the flight log freezes 3 s after the landing; wait at most this long
-# dart fault codes (firmware/dart/API.md, firmware v4.7 for the v37 dart) in plain words for the operator. It has no foot
+# dart fault codes (firmware/dart/API.md, firmware v4.8 for the v37 dart) in plain words for the operator. It has no foot
 # and no kick leg: the kick channel drives the righting leg, so KICK_* are about that leg; FOOT_JAM and NO_GROUND are
 # never raised since v4.3 (kept for older firmware).
 DART_FAULT_HELP = {
@@ -132,6 +132,12 @@ LOOK = (("SW_HOME closed while cocked", "flew", FLEW_TEXT), ("SW_HOME closed but
         ("SW_HOME closed while cocking", "front", "The small contact at the front closed while the spring was being drawn."),
         ("SW_HOME opened while winding", "wires", WIRES_TEXT))
 AT_REST = ("REST", "RESETTING")
+AT_FRONT = "I looked: the sled is at the front"          # the only answer that lets anything move again, and it is asked twice
+AT_FRONT_Q = ("Say it a second time. You saw with your own eyes, from 2 m away: the sled touches the two soft rings at the front, and the springs "
+              "hang loose? If that is wrong, the next move can shoot.")
+EMERGENCY = ("The spring is drawn, and the sled may hang on the line: it can shoot at any moment. Press no button, also when the screen says "
+             "READY. Everybody back, nobody in front, yellow plug out. Take the EMERGENCY CARD, box 4: the adult, one finger on the line. "
+             "Red safety bar in only if the line gives way. This page does not shoot again")
 SHORT_LINE_M = 0.6          # about 0.3 m of the line lies inside the launcher: the dart is right in front of the rail then
 SEATED_Q = ("The launcher does not know whether the dart is still in it (it restarted while drawn, or a shot was stopped in the last moment). "
             "Is the dart in the carriage and tied on? Look from 2 m away, or with the red safety bar in.")
@@ -146,6 +152,8 @@ def look_first(st: Optional[dict], tel: Optional[dict] = None) -> Tuple[str, str
         for start, kind, text in LOOK:
             if str(st.get("why") or "").startswith(start):
                 return kind, text
+    if str(st.get("why") or "").startswith("wiper over") and st.get("phase") in ("COCKED", "FIRING"):
+        return "unseen", UNSEEN_TEXT            # two springs on a jammed drum: the motor pulls on the line until its limit
     if tel.get("phase") == "COCKED" and tel.get("state") != "FIRE" and sw_closed(tel, "H"):
         return "front", "The launcher counts as loaded, but its small contact says that the carriage is at the front."
     return "", ""
@@ -163,6 +171,9 @@ def _dot(msg: str) -> str:
 
 def base_err_text(e: BaseError) -> str:
     """Plain words for the refusals of the base that a person has to repair, "" for the others."""
+    if e.err == "NO_SHOT_SEEN":
+        return ("Not sent. The launcher was told to shoot, and nobody saw the shot end. The spring may still be drawn. Go and look, from 2 m away. "
+                "Then press Recover dart: it asks what you saw")
     if e.err == "CURRENT_SENSOR":
         return ("The motor stands still, but the launcher reads that it draws current. A wire of the small current board is loose, or its "
                 "zero was never set: launcher bench test, part 1, step 4")
@@ -517,6 +528,7 @@ class Mission:
                     phase, look = st.get("phase"), look_first(st, self.tel())[1]
                 except Exception:
                     pass
+                look = look or (UNSEEN_TEXT if self.locked() else "")
             drawn = phase in ("COCKING", "COCKED", "FIRING") or (
                 phase is None and self.shot.get("cocked") and not self.shot.get("fire_sent"))
             if look and not self.shot.get("still_in"):
@@ -524,7 +536,7 @@ class Mission:
                        "press Recover dart")
                 self.error = (self.error + ". " if self.error else "") + msg
                 self.log.warn(msg)
-            elif self.state in ("ABORTED", "FAILED") and drawn:
+            elif self.state in ("ABORTED", "FAILED") and drawn and not self.shot.get("still_in"):
                 msg = (f"Launcher spring is DRAWN (phase {phase or 'cocked'}): keep clear of the rail. It can only be "
                        "emptied by a shot into a clear area with the tether on (Recover dart offers it).")
                 self.error = (self.error + ". " if self.error else "") + msg
@@ -587,11 +599,15 @@ class Mission:
                 if is_fault:
                     msg = _dot(msg) + " The base is in FAULT: check it, then Retry clears the fault."
                 look = look_first(e.reply if isinstance(e.reply, dict) else None)[1] if is_fault else ""
+                locked = self.locked() and st != "FIRE"
+                look = look or (UNSEEN_TEXT if locked else "")
                 if look:
                     msg = f"{_dot(msg)} {look} Go and look, from 2 m away first."
                 elif isinstance(e, BaseError) and base_err_text(e):
                     msg = f"{_dot(msg)} {base_err_text(e)}."
-                if name in DRAWN_STEPS:
+                if locked:
+                    msg = _dot(msg) + " Nobody touches it, nobody in front. Retry only asks what you saw."
+                elif name in DRAWN_STEPS:
                     msg = _dot(msg) + (" The launcher may be drawn: keep clear of the rail, nobody goes near unless the red safety "
                             "bar is in. Retry finishes the cock (or fires); a drawn spring can only be emptied by a shot.")
                 if isinstance(e, BaseError) and e.err == "NOT_TAUT":
@@ -608,35 +624,46 @@ class Mission:
                     continue
                 return c   # a custom choice from StepFailed.choices
 
+    def locked(self) -> bool:
+        """A shot was sent and nobody saw its end (comms/shot_lock.py): nothing may move before a person has looked."""
+        return bool(getattr(getattr(self.base, "shot_lock", None), "why", ""))
+
     def _ask_look(self) -> None:
         """The base does not know whether the launcher is drawn (LOOK). A person has to look: cal rest says that the launcher is
         empty (wrong on a drawn spring, the next cock can fire it: hence the question)."""
         try:
             st = self.base.status(timeout=1.0)
         except (BaseError, BaseTimeout, BaseDisconnected):
-            return
+            if not self.locked():
+                return
+            st = {}
         kind, text = look_first(st, self.tel())
+        if not kind and self.locked():
+            kind, text = "unseen", UNSEEN_TEXT          # also after a STOP: it may have been let go and hang on the line
         if not kind:
             return
         if kind == "wires":
             raise Aborted(f"{text} Nobody in front of the rail, red safety bar in. Switch the motor power off and swap the two motor "
                           "wires. Then press Recover dart")
         gone = kind != "front"
-        front, drawn = ("Dart gone, carriage at the front", "Dart is still in it") if gone else ("Carriage at the front, springs loose", "It is drawn")
+        drawn = "Dart is still in it" if gone else "It is drawn"
         c = self.ask(f"{text} Go and look, from 2 m away first, and stay out of the line of the rail. "
                      + ("Is the dart gone, and does the carriage rest at the front with loose springs?" if gone else
-                        "Does the carriage rest at the front with loose springs?"), [front, drawn, "Abort"], danger=True)
+                        "Does the carriage rest at the front with loose springs?"), [AT_FRONT, drawn, "Abort"], danger=True)
+        if c == AT_FRONT and self.ask(AT_FRONT_Q, ["Yes, I saw it myself", "No, I am not sure", "Abort"], danger=True) != "Yes, I saw it myself":
+            c = drawn                       # not sure: it is loaded
         if c == drawn:
-            if kind == "unseen":
-                return                      # its contact may be fine: a drawn launcher, emptied by the next shot
             self.shot["still_in"] = True
-            raise Aborted(("the dart is still in the launcher: then the spring is drawn and" if gone else "the spring is drawn, and")
-                          + " the switch at the front reports wrongly. Red safety bar in, nobody in front of the rail. Repair the switch, "
-                          "then press Recover dart")
+            raise Aborted(EMERGENCY + ("" if kind == "unseen" else ". The switch at the front reports wrongly: repair it when the launcher is empty"))
+        k = getattr(self.base, "shot_lock", None)
+        if k is not None:
+            k.saw_front()
         try:
             self.go.cal_rest()
-        except BaseError as e:
-            if e.err != "SWITCH_DISAGREE":
+        except (BaseError, BaseTimeout, BaseDisconnected) as e:
+            if k is not None:
+                k.shut("the sled was seen at the front, but the launcher did not take it")
+            if not isinstance(e, BaseError) or e.err != "SWITCH_DISAGREE":
                 raise
             raise Aborted("the carriage is at the front, but its small contact does not say so. Repair the contact, then press Recover dart")
         if gone:

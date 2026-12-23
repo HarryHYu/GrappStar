@@ -63,9 +63,13 @@ BITE = {("bed_dug", 20): (0, 0.5), ("bed_dug", 150): (0.8, 1), ("bed_dug", 300):
         ("bed_dug", "slack"): (0, 0.5), ("bed_dug", "gentle"): (0.8, 1), ("lawn_hard", "slack"): (0, 0.1), ("lawn_hard", "gentle"): (0.3, 0.7), ("ground_dry", "slack"): (0, 0.1), ("ground_dry", "gentle"): (0, 0.1)}
 FIRST_MM = 50.0                                                     # number 1 of T2 is the highest pull before the anchor has moved this far, number 2 goes on to 120 cm
 LONG_MM = 1200.0                                                    # 60 cm to dig in and 60 cm to hold, as the 2025 team measured its plough. Changed on 24 December 2026, before the first pull: 60 cm stopped where they began
-CLEAR, MAIN = 0.05, ("loam_settled", "low rope", "plough", 2)        # below this p a difference counts as clear. The one main question: number 2, the highest pull of the whole film, in settled moist soil.
-#                                                                     Changed on 24 December 2026, before the first pull (it was number 1, before 5 cm: a plough cannot have dug in by then). All other comparisons are side results
-ANCHOR = dict(dart="dart", plough="printed plough", plain="plain anchor")
+CLEAR = 0.05                                                         # below this p a difference counts as clear
+# The main questions, both about number 2, the highest pull of the whole film. The first: settled moist soil, dart against plough.
+# The second was added on 24 December 2026, before the first pull: loose dry sand, because that is where the rovers in our cases from space and dunes sat (docs/next_version/which_ground).
+# The first one stays as it was. Both are reported, whatever comes out.
+MAIN = {("loam_settled", "low rope", "plough", 2): 1, ("sand_dry", "low rope", "plough", 2): 2, ("sand_dry", "low rope", "scoop", 2): 2}
+# The first one was number 1 until 24 December 2026, before the first pull (number 1 ends before 5 cm: a plough cannot have dug in by then). All other comparisons are side results
+ANCHOR = dict(dart="dart", plough="printed plough", scoop="light scoop", plain="plain anchor")
 THUMB = dict(fist="under 12 kPa", thumb_easy="12 to 25 kPa", thumb_push="25 to 50 kPa", thumb_dent="50 to 100 kPa", nail="100 to 200 kPa", hard="over 200 kPa",
              loose="loose, does not stick")                         # usual field words for soils that stick (soft, firm, stiff clay); rough
 
@@ -881,7 +885,7 @@ def luck(p):
 
 def compare_words(c):
     """What the rank test says about the dart and the other anchor, and what it does not say, for both numbers of T2 separately."""
-    other = "plough" if c["other"] == "plough" else "plain anchor"
+    other = {"plough": "plough", "scoop": "scoop"}.get(c["other"], "plain anchor")
     o = ["", f"#### Dart against {ANCHOR[c['other']]}: soil {c['soil_no']:.0f}, {SOIL[c['soil']]}, {c['rope']}", ""]
     if any(n.get("test") for n in c["numbers"]):
         side = lambda n, i: f"over {n['middle'][i][0]:.1f}" if n["top"] is not None and n["middle"][i][1] >= n["top"] else f"{sum(n['middle'][i]) / 2:.1f}"
@@ -899,7 +903,8 @@ def compare_words(c):
         w = n["winner"]
         win, lose, up = ("dart", other, 1) if w == "dart" else (other, "dart", -1)
         m = n.get("more_n")
-        s = [f"**{name}{' (the main question)' if (c['soil'], c['rope'], c['other'], n['number']) == MAIN else ''}: " + {"none": "no clear difference", "too few": "too few pulls to tell"}.get(w, f"the {win} holds more") + ".**"]
+        q = MAIN.get((c["soil"], c["rope"], c["other"], n["number"]))
+        s = [f"**{name}{f' (main question {q})' if q else ''}: " + {"none": "no clear difference", "too few": "too few pulls to tell"}.get(w, f"the {win} holds more") + ".**"]
         if w in ("dart", "other"):
             s.append((f"What it means: in this soil the {win} pulls harder than the {lose} as long as the anchor may only slip a few centimetres." if first else
                       f"What it means: in this soil the {win} reaches the higher pull when there is room to drag the anchor up to 120 cm.")
@@ -929,7 +934,7 @@ def compare_words(c):
     if not c["same_days"]:
         o.append("**Careful:** the two anchors were not pulled on the same days. Then the weather may make the difference.")
     if all(c["mass"]):
-        o.append(f"Mass: dart {c['mass'][0]:.0f} g, {other} {c['mass'][1]:.0f} g." + (f" **They may differ by 5 g at most, so the comparison is not fair.**" if abs(c["mass"][1] - c["mass"][0]) > 5 else ""))
+        o.append(f"Mass: dart {c['mass'][0]:.0f} g, {other} {c['mass'][1]:.0f} g." + (f" **They may differ by 5 g at most, so the comparison is not fair.**" if abs(c["mass"][1] - c["mass"][0]) > 5 and c["other"] != "scoop" else "") + (" The scoop is pulled as it is, not filled up to the mass of the dart." if c["other"] == "scoop" else ""))
     return o
 
 
@@ -1059,7 +1064,9 @@ def report(R, rows, notes, made_up, figs):
         for c in t["compare"]:
             o += compare_words(c)
         if t["compare"]:
-            o += ["", "**One main question was chosen before the first pull: number 2, the highest pull of the whole film, in settled moist soil, dart against plough.** Everything else is a side result. In 20 such comparisons luck alone makes about one look clear.", ""]
+            o += ["", "**Two main questions were chosen before the first pull, both about number 2, the highest pull of the whole film.** Question 1: settled moist soil, dart against plough. Question 2, added on 24 December 2026: loose dry sand, dart against plough and dart against scoop. Both are reported, whatever comes out. Everything else is a side result. In 20 such comparisons luck alone makes about one look clear.", ""]
+            have = {(c["soil"], c["rope"], c["other"], n["number"]) for c in t["compare"] for n in c["numbers"] if n.get("test")}
+            o += [f"**Main question {q} has no answer yet:** {SOIL[k[0]]}, dart against {ANCHOR[k[2]]}." for k, q in MAIN.items() if k not in have] + [""]
         if t["winch"]:
             o += ["**Limit for the winch** (80 % of the lowest pull, number 1 where it is known, never over 40 N for the first pulls): " + "; ".join(f"soil {w['soil_no']:.0f}, {SOIL[w['soil']]}: {w['n']:.0f} N" + ("" if w["pulls"] >= 10 else f" (only {w['pulls']} pulls, do more)") for w in t["winch"]) + "."]
         o.append("")

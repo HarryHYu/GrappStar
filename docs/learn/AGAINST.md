@@ -6,7 +6,7 @@ Read this page before a judge says it. **Every number of ours is calculated, not
 
 **Before everything else: the drills may not get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.
 
-1. **It eats its own pull.** Launcher, battery and dart weigh 6.6 kg. With dead wheels they need 44 N for themselves on 30 degrees. Settled garden soil should give 38 N. From about 24 degrees on, the set uses up everything it can pull. In a dug bed that starts at 4 degrees, in dry sand on level ground.
+1. **It eats its own pull.** Launcher, battery and dart weigh 6.6 kg. With freely rolling wheels they need 44 N for themselves on 30 degrees. Settled garden soil should give 38 N. From about 24 degrees on, the set uses up everything it can pull. In a dug bed that starts at 4 degrees, in dry sand on level ground.
 2. **It holds best where rovers do not get stuck.** Firm, moist soil gives 38 N if the drills get in (open question), and wheels work there. Loose, dry sand gives about 6 N, and wheels fail there.
 3. **The window is narrow.** The line leaves high up. A 5 kg rover may only be pulled with about 18 N, or it can tip. That is about a sixth of what rover and launcher weigh together. If the wheels lack more than that, the anchor cannot help. If they lack nothing, the rover drives out alone.
 4. **Something simpler often wins.**

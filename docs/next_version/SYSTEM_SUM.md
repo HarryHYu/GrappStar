@@ -83,7 +83,7 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 |---|---|---|---|
 | **Notice it early and stop.** A Mars rover was told to drive 10 m and moved 5 cm | 0 | 70 % of cases avoided | **always first** |
 | Do not drive there | 0 | near 100 %, if you can see the soft place | whenever there is another way |
-| Set the anchor before crossing | 0.6 kg, no thrower | better than throwing | a known bad place |
+| Set the anchor before crossing | 0.45 kg, no thrower | perhaps better than throwing | a known bad place, see the next section |
 | Bigger wheels, 20 instead of 12 cm | 0.3 to 0.6 kg | 60 % | when the rover is still being designed. Pressure 2.0 instead of 3.4 kPa |
 | Tracks | 0.5 to 1 kg | 70 % | mostly soft ground. Same pressure as the big wheels |
 | Move some wheels while the others stand | 0 to 0.5 kg | 60 %. A 400 kg test vehicle freed itself that way | if the wheels can be moved forward and back |
@@ -93,14 +93,108 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 
 **An honest answer for the judge:** *"Not getting stuck is better, and bigger wheels or tracks are the better answer if you may still change the rover. A thrown anchor is a last resort for a rover that is already stuck and that nobody can reach. It pays only if it is light, pulls low, and the wheels help. Our present machine is meant to show that the parts work together; by our own sums it is too heavy and pulls too high to free a small rover from sand."*
 
+## Set before the crossing: the missing row
+
+*Added later on 23 December 2026. My guess was committed (5a670e80) before I read path A in NEXT_VERSION.md. All calculated.*
+
+**The idea.** The rover stops on firm ground, turns a small screw in, pulls on it as a test, drives into the doubtful patch and pays out line. If it gets stuck, it winds itself **back**. Nothing is thrown: no springs, no question to the police registry. The way back is known.
+
+**Can the rover push the screw in?** Push before its rear wheels lift, screw 5 cm behind the rear axle: 2 kg **10 N**, 3 kg 14 N, 5 kg **23 N**, 10 kg 46 N. Use two thirds. Midway between the axles it is the whole weight. The thrown dart has 0.2 N, or 1.6 N with a pull on the rope. **So the biggest doubt about the drills, the first 2 cm, mostly goes away.**
+
+> **Table corrected on 23 December 2026.** The first version counted the hold of a screw that is all the way in. The kit's own sums (`set_before/KIT.md`) show that it mostly is not. Now each soil counts with the depth it lets the screw reach. "Yes" needs at least 80 % in two different sums **and** at least 60 % in a harsh one. 10 kg was not worked out again for the screw: the small winch cannot pull it anyway.
+
+**Same table, set of 0.45 kg (GUESSED).** The line leaves at the rear at axle height, so tipping does not count.
+
+| Anchor on the firm side | Wheels | Level | Stuck driving **up** 15 degrees (back is downhill) | Stuck driving **down** (back is uphill) |
+|---|---|---|---|---|
+| **Screw 11.5 x 100 mm of the kit, settled garden soil,** at the depth it really reaches (4 to 8 cm) | turning | yes: 3, 5 kg. Open: 2 | yes: 2, 3, 5 | open: 2, 3, 5 |
+| | dead | open at best | open at best | open at best |
+| **Same screw, dug bed** (all the way in) | turning | yes: 2, 3. Open: 5 | yes: 2, 3, 5 | open: 2, 3, 5 |
+| **Same screw, damp sand** (all the way in) | turning | yes: 2, 3. Open: 5 | yes: 2, 3, 5 | open: 2, 3, 5 |
+| | dead | not worked out again: open at best for 2 and 3 kg | same | no |
+| **Scoop, dry sand,** 55 N (30 to 90), pulled tight first | turning | yes: all | yes: all | yes: 2, 3, 5. Open: 10 |
+| | dead | open: 2, 3. No: 5, 10 | yes: 2. Open: 3, 5. No: 10 | open: 2, 3. No: 5, 10 |
+| Screw in dry sand, 4 N | both | almost useless | only downhill with turning wheels | no |
+
+- **How deep does it get?** Kit as it is, middle depth and share all the way in; the kit's way of counting / mine:
+
+| Push | Settled soil | Dug bed | Damp sand |
+|---|---|---|---|
+| 10 N | 56 / 72 mm, 17 / 25 % | all, 77 / 83 % | all, 83 / 85 % |
+| 15.8 N | 72 / 77 mm, 20 / 25 % | all, 85 / 87 % | all, 85 / 87 % |
+| 23 N | 73 / 80 mm, 22 / 27 % | all, 85 / 87 % | all, 85 / 87 % |
+
+- **The kit is right: in settled soil it goes all the way in only about 1 time in 4 or 5.** But that is not the question. **Hard soil that stops the screw also holds it harder.** At the reached depth the middle hold is 52 to 95 N, and 7 to 16 N are needed on the level.
+- **The harsh sum** says hard soil is *not* stickier and the top 15 mm hold nothing. Then settled soil holds only 7 to 30 N, dug bed and damp sand about 15 N. That is why nothing uphill is a plain "yes" any more.
+- **With 15.8 N of push or more the turning force stops it, not the push.** So more push alone does little in settled soil.
+- **Lawn:** needs 0.16 N m, twice what the motor may give.
+- **Cures, cheapest first** (settled soil, 2 / 3 / 5 kg rover, middle depth by the two sums):
+
+| Cure | Reaches | Costs |
+|---|---|---|
+| **Run the motor at 12 V, stop at 0.13 N m.** It is made for 12 V; 0.087 belongs to about 8 V. The winch then gives 31 instead of 21 N too | 39 to 94 / 67 to 98 / 97 to 100 mm | nothing. The motor gets warmer: short runs |
+| **Long thin point as well:** full core only after 80 instead of 48 mm | 77 to 100 / 91 to 100 / 100 mm. Level: yes for 2, 3, 5 kg. Uphill: yes for 3 and 5, open for 2 | one new print, 1 hour. In black nylon, or pull at most 3 kg in PLA |
+| Hand crank, 0.5 N m | all the way for 3 and 5 kg | a person. Right for the first test |
+| Rover stands over the screw, whole weight | 5 kg: 81 mm, with 12 V all | a hole through the rover |
+| N20 worm motor, 0.14 N m at 8 V, holds by itself, about 30 s for one screw | like the 12 V cure | he has 2, **both belong to the dart** |
+| Two shorter screws | not better: by the kit's numbers two at 5 cm hold 4.4 kg, one at 10 cm holds 6 | twice the parts |
+
+- **The screw prints lying down,** as in the kit. PLA only up to 5 kg of pull, black nylon for more.
+- **The winch, corrected on 23 December 2026: there is only ONE spare drill motor, not two** (3 in hand, 2 belong to the dart). It pulls 17 N on an empty 5 mm drum, 12 N with 10 m of line on it. Round a roller at the anchor and back to the rover: 31 and **21 N**. Earlier I counted only the empty drum; the 21 N are the right number.
+- **What 21 N are good for** (wheels turning): 2 kg everywhere; 3 kg level, and uphill without reserve (19 N needed); 5 kg on the level with little reserve (16 N). **Not 5 kg uphill (30 N), not 10 kg.** The "yes" in the table is for the anchor; the winch sets these limits.
+- **The wiper motor as winch** (1.28 kg, set about 1.7 kg, 50 N): 2 and 3 kg everywhere, 5 kg on the level 2.5 times enough and uphill 1.4 times, 10 kg on the level. Heavy, but strong, and its winch is already drawn.
+- The doubled line also lets the rover pull its line back after a good crossing. The screw stays behind (20 g).
+
+**What it cannot do**
+- Help a rover that is stuck and has not set it. Bring it across: it only brings it back.
+- Decide for itself. The rover must set it whenever the ground **ahead** looks doubtful, and stop when the wheels turn but it does not move on. Too late means sunk to the axles, and that is what the table counts.
+- Go far. A doubled line of 20 m gives a crossing of 10 m, and the drum then pulls only about half (9 mm radius instead of 5). **5 m of crossing is a fair first goal.** A corner or stone can catch the line.
+- Work where all ground is dry sand, unless the scoop does.
+
+## Which one first?
+
+**Neither yet. First the hand test, before any machine is drawn or built.** It takes 20 minutes and one hour of printing (`set_before/`, plate 1). The sums for this screw differ between 7 and 95 N in the same soil. No more sums will settle that.
+
+**The hand test, with one change:** do not only write down "all the way in". Turn until it stops at 1.5 kg of push, note the depth, **and pull it at that depth.** Ten times in settled soil, five in a dug bed.
+- **At least 2.5 kg in 8 of 10: build "set before".** 2.5 kg is 1.5 times the need of 5 kg on the level, and enough for 3 kg uphill.
+- Under 1 kg in half of them: drop the small screw.
+- Between: long thin point and 12 V, then once more.
+
+**If it passes, "set before" is still the one to build first: 65 % sure** (was 75, then 70: one spare motor instead of two, and the screw does not go in as I had counted). Nothing flies, nothing waits for a letter, and the anchor is **tested by its own pull before the rover takes a risk**. That last point now matters more than before: a screw that stopped at 5 cm shows at once whether it holds. The thrown one still needs bought parts, and its scoop has not held anything either.
+
+| Way with one spare motor | Good | Bad | Use it |
+|---|---|---|---|
+| **Screw by motor, line by hand crank** | works at once, shows the anchor and the pull | a person does the work | **first test, week 1 and 2** |
+| **Wiper motor as winch**, spare motor for the screw | strong, already drawn, both halves separate | 1.28 kg, all from the present launcher | **week 3**, and for 5 kg |
+| **One motor for both.** Motor on top, drum below it, a six-sided end that sits on the screw. Turning "in" drives the screw while a printed pawl lets the drum slip. The rover lifts the shaft off the screw. Turning "back" winds the line, and on the way home it also turns the screw out | light, 0.45 kg, line leaves low | 21 N only. Line runs out only while the motor turns, at 4 to 5 cm a second. The pawl, and finding the screw again, are new and untried | the goal, **after** the first two work. For 2 and 3 kg |
+| Rover's own wheels do the pulling | no winch | a stuck rover's wheels are just what does not work | no |
+
+The two motors of the dart may be borrowed for a test on the table, not for the machine.
+
+Week 1: screw by hand and stick test in the garden, box on wheels in sand. Week 2: spare motor and slide for the screw, line by hand crank. Week 3: wiper winch on the board, five rescues with a 3 kg box. (GUESSED plan. That it all works within three weeks: 40 %.)
+
+**It is a different story, and less exciting:** a rover that goes carefully, not one that is saved. Say so. The thrown anchor stays the dream for version three.
+
+**I would change my mind if**
+1. turning wheels need more than 0.8 times the weight in the sand test: then neither works in sand;
+2. the screw holds under 25 N **at the depth it reaches** in the garden with 15 N of push;
+3. rover drivers say "we never know beforehand" (test 5 in NEXT_VERSION.md);
+4. the scoop holds 50 N in 8 of 10 pulls **and** the letter is answered with yes: then the thrown one is worth its three weeks.
+
 ## What to do next
 
-1. **Sand test:** pull with blocked and with turning wheels (`which_ground/PULL_SECOND_OPINION.md`). If turning wheels still need more than 0.8 times the weight, stop the thrown anchor for sand.
-2. **Scoop test:** does it hold 50 N within 1.2 m?
-3. Only if both are good: the light launcher. Never put more work into making today's launcher lighter by a few hundred grams; it needs a line at 12 cm and a sixth of the weight.
+The same order stands in NEXT_VERSION.md, section 7.
+
+1. **Sand test:** box of 3 to 5 kg, wheels blocked and then turning (`which_ground/SAND_DAY.md`). If turning wheels still need more than 0.8 times the weight, stop both ways for sand.
+2. **Stick and small screw** in the garden (kit in `set_before/`): push 15 N, then pull at the depth it reached. Does it hold 25 N or more?
+3. **Scoop:** does it hold 50 N within 1.2 m?
+4. **Talk to rover drivers:** would they set an anchor beforehand?
+5. Then the set-before machine. The light launcher only if tests 1 and 3 are good and the letter is answered. No more work into making today's launcher a little lighter.
+
+**For a 17 kg robot** the goal is 2 kg and 150 N, see NEXT_VERSION.md. This page is about 2 to 10 kg.
 
 ## How sure
 
-Tipping rules out today's machine: 85 % (plain levers, wheelbase guessed). Dead wheels are hopeless for a light thrown anchor: 80 %. The green boxes on the level: 60 %. On 15 degrees: 45 %, because of the guessed loss on the slope.
+Tipping rules out today's machine: 85 % (plain levers, wheelbase guessed). Dead wheels are hopeless for a light thrown anchor: 80 %. The green boxes on the level: 60 %. On 15 degrees: 45 %, because of the guessed loss on the slope. Set before the crossing as the first machine, if the hand test is good: 65 %; its "yes" boxes in garden soil: 55 %.
 
-**Files** in `system_sum/`: `system.py` (before reading), `compare.py` (after, with tipping and winch), `picture.py`, results in the `.txt` files.
+**Files** in `system_sum/`: `system.py` (before reading), `compare.py` (after, with tipping and winch), `reached.py` and `reached_harsh.py` (depth really reached), `one_motor.py` (one spare motor), `set_before.py` (first guess with a thicker screw in `set_before_first_guess.txt`; the spare motor could not turn that one), `picture.py`, results in the `.txt` files.

@@ -12,7 +12,7 @@ Words like `slid` have to be typed as they stand here.
 | `place` | Place |  | words |
 | `which_scale` * | Which scale (only for scale) |  | `luggage` luggage scale, `kitchen` kitchen scale |
 | `fps` * | Pictures a second, as set on the phone (only for phone) | 1/s | 20 to 2000 |
-| `item` * | What is weighed (only for mass) |  | `dart` dart, ready to fly, no rope, `dummy`, `plough` the plough to compare, `plain` plain anchor to compare |
+| `item` * | What is weighed (only for mass) |  | `dart` dart, ready to fly, no rope, `dummy`, `plough` the plough to compare, `scoop` the light scoop, `plain` plain anchor to compare |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `true_kg` * | True mass (only for scale) | kg | 0 to 30 |
 | `shown_kg` * | The scale shows (only for scale) | kg | 0 to 50 |
@@ -68,11 +68,11 @@ Words like `slid` have to be typed as they stand here.
 | `place` | Place |  | words |
 | `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
 | `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
-| `anchor` * | Which anchor |  | `dart` the dart, drilled in, `plough` the printed plough, same mass, `plain` plain anchor of the same mass |
-| `leg` * | The dart's leg |  | `on` on, folded on its back, `off` taken off, `none` plough or plain anchor, has no leg |
+| `anchor` * | Which anchor |  | `dart` the dart, drilled in, `plough` the printed plough, same mass, `scoop` the light scoop, only in dry sand, weighed as it is, `plain` plain anchor of the same mass |
+| `leg` * | The dart's leg |  | `on` on, folded on its back, `off` taken off, `none` plough, scoop or plain anchor, has no leg |
 | `rope_height_cm` * | Height of the scale's hook above the ground | cm | 0 to 250 |
 | `rope_dist_cm` * | From the hook to the dart or plough, along the ground | cm | 50 to 1500 |
-| `limit_kg` * | Your limit: 4 for the PLA dart, 8 for the strong one, the plough the same as the dart on that day | kg | 1 to 8 |
+| `limit_kg` * | Your limit: 4 for the PLA dart, 8 for the strong one, plough and scoop the same as the dart on that day | kg | 1 to 8 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `depth_mm` | Drills in the ground before the pull | mm | 0 to 150 |
 | `peak5_kg` | Number 1: highest number before it had moved 5 cm | kg | 0 to 12 |

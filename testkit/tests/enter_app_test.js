@@ -106,6 +106,26 @@ async function against(f, p, tag) {
   assert.notStrictEqual(order[1].join(), order[2].join(), "the same order twice");
   return order;
 }
+/* dry sand: the scoop is pulled too, 30 pulls in blocks of two of each, and the result names both comparisons */
+async function sand(f, p) {
+  await home(f); await f.tap("#go_T2"); await f.tap("#go"); await f.tap("[data-kind=sand_dry]"); await f.tap("#box_limit_kg button"); await f.tap("#go"); for (const b of await f.$$(".ticks input")) await b.tap(); await f.tap("#go");
+  const order = [];
+  for (let i = 0; i < 30; i++) {
+    if (i) await f.tap("#go");
+    const m = /^Spot (\d+), (dart|plough|scoop)$/.exec(await text(f, "#bar .t")); assert(m && +m[1] === i + 1, "dry sand, pull " + (i + 1)); order.push(m[2]);
+    if (m[2] === "scoop" && order.filter(a => a === "scoop").length === 1) { await fits(f, "scoop"); assert(/The scoop/.test(await text(f, "#app"))); await shot(p, "sand_scoop"); }
+    const kg = { dart: 0.6, plough: 1.5, scoop: 3 }[m[2]] + Math.round(4 * rnd()) / 20;
+    await pull(f, m[2] === "dart" ? { anchor: "dart", end: "nose_up", slide: 40, n2: String(kg) } : { anchor: m[2], end: "moved_120", slide: 1200, n2: String(kg), n1: "0.5" }); await f.tap("#save");
+  }
+  for (let b = 0; b < 30; b += 6) for (const a of ["dart", "plough", "scoop"]) assert.strictEqual(order.slice(b, b + 6).filter(x => x === a).length, 2, "a block of six is not two of each");
+  await fits(f, "dry sand done"); await shot(p, "sand_done", true); const t = await text(f, "#app"); assert(/All 30 pulls are done/.test(t) && /The scoop holds more than the dart/.test(t) && /main question 2/.test(t), t);
+  const py = python(await copyOut(f), "sand"), js = await f.evaluate(() => analyseRows(data.rows).R.T2.compare.map(c => [c.other, c.numbers[1].winner]));
+  assert.deepStrictEqual(js, py.results.T2.compare.map(c => [c.other, c.numbers[1].winner])); assert.strictEqual(js.length, 2);
+  assert.deepStrictEqual(await f.evaluate(() => [...new Set(data.rows.T2.filter(r => r.stopped_by === "moved_120").map(r => String(r.slide_mm)))]), ["1200"], "a pull over 120 cm is not written down as 1200 mm");
+  /* begun before the scoop was in the plan: the drawn order stays, the scoop comes at the end */
+  const late = await f.evaluate(() => { const k = Object.keys(data.plan)[0]; data.plan[k] = { order: Array.from({ length: 20 }, (_, i) => i % 2), names: ["Dart", "Plough"] }; return plan("T2", "", board("T2", "")).order; });
+  assert(late.length === 30 && late.slice(20).every(i => i === 2) && late[1] === 1, "an old order is lost");
+}
 /* what the page shows against what analyse.py says about the text that was copied out */
 async function compare(f, json, name) {
   const py = python(json, name), js = await f.evaluate(() => analyseRows(data.rows));
@@ -154,6 +174,9 @@ async function compare(f, json, name) {
     await p2.addInitScript(() => { if (!localStorage.getItem("grappstar_testkit_1")) localStorage.setItem("grappstar_testkit_1", JSON.stringify({ rows: { T9: [1, 2, 3].map(i => ({ date: "2026-12-26", place: "MADE UP", soil_no: "1", soil_kind: "loam_settled", stick_mm: "25", deep_mm: "100", limit_kg: "20", nr: String(i), peak_kg: String(7 + i), stopped_by: "moved", left_out: "no", odd_ok: "", row_id: "old" + i })) }, same: { T9: { soil_no: "1", soil_kind: "loam_settled", stick_mm: "25", deep_mm: "100", limit_kg: "20" } }, part: {} })); });
     await p2.goto("file://" + PAGE); assert.strictEqual(await p2.evaluate(() => total()), 3); await fits(p2, "360 home"); await p2.tap("#go_T9"); await fits(p2, "360 T9"); assert(/^Your 3 pulls hold 8.0 to 10 kg/.test(await text(p2, "#say"))); assert(/MADE UP/.test(await (async () => { await home(p2); await p2.tap("#nav_sheet"); await fits(p2, "360 sheet"); return text(p2, "#madeup"); })()));
     await c2.close();
+
+    /* 3b. the second main question */
+    const [c4, p4] = await open({}, 360); await p4.goto("file://" + PAGE); const kept = seed; await sand(p4, p4); seed = kept; await c4.close();   /* the later parts keep their own numbers */
 
     /* 4. inside a frame that allows scripts and nothing else */
     const [c3, p3] = await open({}), frame = path.join(TMP, "frame.html");

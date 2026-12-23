@@ -6,11 +6,16 @@ DATA = os.environ.get("GS_DATA") or os.path.join(os.path.dirname(os.path.abspath
 
 
 class Mission:
-    def __init__(self, data=None):
+    def __init__(self, data=None, near=0.0):
         """data: folder with mission.npz (export_mission.py cuts it out of the mission page's data)"""
         z = np.load(os.path.join(data or DATA, "mission.npz")); i = json.loads(str(z["info"])); self.t = z["t"]; self.ev = i["events"]; self.phases = i["phases"]; n = len(self.t)
         self.J = {k[2:]: (z[k].astype(float) if len(z[k]) == n else np.full(n, float(z[k][0]))) for k in z.files if k.startswith("j|")}; self.states = {k[2:]: z[k] for k in z.files if k.startswith("s|")}
         self.p = z["p"].astype(float); self.q = z["q"].astype(float); self.line = z["line"].astype(float)              # q: x y z w
+        if near: self._nearer(near)
+
+    def _nearer(self, d):
+        """the launcher stands d mm nearer to where the dart landed (the newest range, 4.83 m, is shorter than the one in the data); it still stops at the same place"""
+        r = self.J["rover"].copy(); end = r.max(); new = d + r * (end - d) / end; L = self.line; i = 33; lip0 = L[:, i, 0].copy(); sh = new - r; tie = L[:, -1, 0]; k = (tie - (lip0 + sh)) / np.maximum(tie - lip0, 1.0); L[:, i:, 0] = tie[:, None] - (tie[:, None] - L[:, i:, 0]) * k[:, None]; L[:, :i, 0] += sh[:, None]; self.J["rover"] = new
 
     def _i(self, t):
         i = int(np.clip(np.searchsorted(self.t, t) - 1, 0, len(self.t) - 2))
@@ -38,6 +43,25 @@ class Mission:
     def rope(self, t):
         i, u = self._i(t)
         return self.line[i] * (1 - u) + self.line[i + 1] * u
+
+
+class Flight:
+    """The flight with the newest springs (base/out/d51/physics/d51_physics.json, three springs, 34 degrees: 7.28 m/s, 4.83 m, 0.886 s, highest point 1.26 m above
+    the ground), worked out again step by step from the same forces (weight, air drag area 0.0026 m2, line drag 0.46 N). How the dart is turned against its path, and the
+    shape of the line, come from the mission data at the same part of the flight."""
+    V, PITCH, MASS, CDA, LINE = 7.284, 34.0, 0.2547, 0.0026, 0.46
+
+    def __init__(self, m, ground=-173.0):
+        self.m = m; a = np.radians(self.PITCH); v = self.V * np.array([np.cos(a), np.sin(a)]); self.t0, self.t1 = m.ev["sep"], m.ev["impact"]; self.x0 = (m.dart(self.t0) @ [80, 0, 0, 1])[:3]
+        p = np.zeros(2); dt = 1e-4; P, W, H = [p], [v], (self.x0[2] - ground) / 1000.0
+        while len(P) * dt < 0.886:
+            s = np.linalg.norm(v); acc = np.array([0, -9.81]) - v / s * (0.6 * self.CDA * s * s + self.LINE) / self.MASS; v = v + acc * dt; p = p + v * dt; P.append(p); W.append(v)
+        self.P, self.W, self.T = np.array(P), np.array(W), len(P) * dt; self.apex = self.P[:, 1].max() + H; self.range = self.P[-1, 0]; self.drop = self.P[-1, 1] + H
+
+    def at(self, t):
+        """t: seconds after leaving the sled. 4x4 of the dart's root and the line's points (mm)"""
+        u = float(np.clip(t / self.T, 0, 1)); i = min(int(u * (len(self.P) - 1)), len(self.P) - 1); m = self.m; to = self.t0 + u * (self.t1 - self.t0); X = m.dart(to); cg = lambda q: (m.dart(q) @ [80, 0, 0, 1])[:3]; e = 2e-3; a, b = cg(max(self.t0, to - e)), cg(min(self.t1, to + e)); old = np.degrees(np.arctan2(b[2] - a[2], np.hypot(*(b - a)[:2]))); new = np.degrees(np.arctan2(self.W[i, 1], self.W[i, 0])); c0 = cg(to)
+        yaw = c0[1] - self.x0[1]; c = self.x0 + np.array([self.P[i, 0] * 1000, yaw * self.P[i, 0] * 1000 / max(c0[0] - self.x0[0], 1e-6) if u > 0.01 else 0, self.P[i, 1] * 1000]); Y = T(c) @ Rot((0, -1, 0), new - old) @ T(-c0) @ X; r = m.rope(to).copy(); lip = r[33]; tie = (Y @ [173.0, 3.6, -1.1, 1])[:3]; k = np.clip((r[33:, 0] - lip[0]) / max(r[-1, 0] - lip[0], 1e-6), 0, 1)[:, None]; r[33:] = r[33:] + k * (tie - r[-1]); return Y, r
 
 
 def T(p):

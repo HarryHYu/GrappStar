@@ -622,7 +622,7 @@ def stage4():
         ("t", [["Plate", "100 % infill", "30 % infill, pattern \"cubic\"", "Weakest place, 30 %"]] +
               [[n + (" (only the small deck tile is lighter)" if q["only"] else ""), f"{res[n]['slice']['grams']:.0f} g, {hm(res[n]['slice']['time_h'])}", f"{q['walls']} walls: {q['grams']:.0f} g, {hm(q['time_h'])}",
                 f"holds {q['sf']:.1f} times the load" if q["sf"] else "carries next to nothing"] for n, q in low.items()], [52, 36, 46, 40]),
-        ("p", f"Either works; the lower one saves {kg:.1f} kg and {hr:.0f} hours. (At 100 % the weakest place holds 2.4 times the load.) Not \"gyroid\": it saves the same plastic but takes longer than 100 %. **Everything else stays at 100 %:** the gears, the sled, "
+        ("p", f"Either works; the lower one saves {kg:.1f} kg and {hr:.0f} hours. (At 100 % the weakest place holds 2.1 times the load.) Not \"gyroid\": it saves the same plastic but takes longer than 100 %. **Everything else stays at 100 %:** the two side plates (their legs carry the blow of every shot), the gears, the sled, "
               "the yoke, the axle, the sleeve, the pins, the red bar, the crank extension, the square blocks, the dummy (its weight counts) and everything in PPA-CF."),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates[:4]], 148),
         ("imgs", [(img(p.name + ".jpg"), p.name + (", 4h" if p.name.startswith("4f") else "")) for p in plates[4:7]], 111),

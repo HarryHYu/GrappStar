@@ -18,7 +18,7 @@ Everything at 0.2 mm layers and 100 % infill. The launcher files need no support
 | 8 | `5_launcher_strong_parts_PPACF`, two plates | PPA-CF | 0.62 kg | 26 h | the loaded parts again in strong plastic, once the PLA ones fit and have shot with one spring. Two and three springs need them |
 | 9 | `6_motor_strong_parts_PPACF` | PPA-CF | | 3 h | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
-**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. The launcher files are in `base/print_sets`, with two building sheets: `HOW_TO_BUILD_1_by_hand.pdf` and `HOW_TO_BUILD_2_motor_side.pdf`. The dart's building steps in pictures: `KEDGE_v37_build_in_pictures.pdf`.
+**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Only these four may be lighter: the two deck tiles and the two rails, with 6 walls and 30 % infill, pattern "cubic" (click the part under "Objects", then "Strength"). That saves about 0.4 kg and 7 hours. All the rest stays at 100 %. The launcher files are in `base/print_sets`, with two building sheets: `HOW_TO_BUILD_1_by_hand.pdf` and `HOW_TO_BUILD_2_motor_side.pdf`. The dart's building steps in pictures: `KEDGE_v37_build_in_pictures.pdf`.
 
 **Too much at once?** The same launcher is in `base/stages` in 24 smaller files, with a small fit test first (`1a_fit_test_PLA`, 4 h 15). If a hole or a gap comes out wrong on the first launcher plate, stop there and send a photo: one number changes all of them.
 

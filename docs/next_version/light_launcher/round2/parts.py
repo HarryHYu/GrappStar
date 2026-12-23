@@ -3,7 +3,7 @@ Rail frame: x forward along the rail, y left, z up; z = 0 is the top of the rail
 import json, math, os, sys
 import cadquery as cq
 H = os.path.dirname(os.path.abspath(__file__))
-STROKE = float(os.environ.get("STROKE", 163)); D = 241-STROKE; TAG = "" if D else "_long"      # 163 mm draw: about 5 m/s.  STROKE=241: the long one, about 7 m/s
+STROKE = float(os.environ.get("STROKE", 212)); D = 241-STROKE; TAG = {212: "", 241: "_long", 163: "_short"}[STROKE]      # 212 mm draw: 3.0 m.  STROKE=163: 2.1 m, 241: 3.6 m
 SP_FREE, SP_HOME = 165.0, 189.0                     # spring: hook to hook, free and at home
 TILT = 27.0
 FW, FT, WO, WT, WZ = 26.0, 3.5, 14.5, 3.0, -24.0    # rail: half width and thickness of the top, outer face, thickness and lower end of the two walls
@@ -45,7 +45,7 @@ def rail():
         for bx in BAR_X: r = r.cut(box(bx-.3, bx+8.3, *sy(k, 16.7, 22.3), -5, 1))                # sockets of the red bar
         r = r.cut(cyl("x", FREE, STOP_X-1, STOP_X+30, k*27, -11)).cut(cyl("x", 3.2, STOP_X+4, STOP_X+40, k*27, -11))
         for x in (XJ-24, XJ-8, XJ+8, XJ+24): r = r.cut(cyl("y", TAP, *sy(k, 5, 20), x, -16))
-        for a, b in ((20, 49), (52, 81), (104, 132), *(((238, 270),) if D else ((245, 285), (290, 330))), (406-D, 430-D)): r = r.cut(prof([(a, -9), (b, -9), (b-9, -18), (a+9, -18)], *sy(k, 5, 20)))   # windows, lighter
+        for a, b in ((20, 49), (52, 81), (104, 132), *(((238, 270),) if D > 50 else ((243, 270), (276, 303)) if D else ((245, 285), (290, 330))), (406-D, 430-D)): r = r.cut(prof([(a, -9), (b, -9), (b-9, -18), (a+9, -18)], *sy(k, 5, 20)))   # windows, lighter
     r = r.cut(box(STOP_X+12, X1+1, -10.5, 10.5, -1.6, 1))                                              # shallow groove: the scoop's keel sinks a little while it leaves
     r = r.cut(cyl("y", 5.15, -20, 30, PIN_X, SP_Z))
     return r.cut(cyl("y", INS, 17.5, 24, PIN_X+4, -19.2)).cut(cyl("y", TAP, 13, 24, PIN_X+4, -19.2))

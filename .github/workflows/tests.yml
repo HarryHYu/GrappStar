@@ -280,6 +280,7 @@ jobs:
           echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
       - run: node testkit/tests/enter_app_test.js
       - run: node testkit/tests/enter_page_test.js
+      - run: node testkit/tests/small_tests_test.js
       - run: node docs/learn/practice/browser_test.js
 
   website:

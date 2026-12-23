@@ -2,7 +2,7 @@
 
 **The question:** the line lies loose in a tray and must follow the scoop without catching. If it catches, the scoop stops short or comes back. A simulation says it works, but it knows no knots. **So try it by hand, before anything else is printed.**
 
-**No spring, no launcher.** An adult is there. Glasses on. Nobody within 6 m in front, and nobody beside the line.
+**No spring, no launcher.** An adult is there. Glasses on. Nobody within 6 m in front or 3 m to each side. Whoever watches stands behind the thrower. **Never throw the real scoop by hand.**
 
 ![The test, from the side](img/first_hour.png)
 
@@ -17,9 +17,9 @@ Strip of strong cardboard 42 x 5 cm, more cardboard, 2 drinking straws, books, t
 ## Build it, 15 minutes
 
 1. Lean the strip on the books: front end 19 cm higher than the rear end. Tape it down.
-2. Tape a bottle cap to each side, 10 cm before the front end. Tape the block on top, 10 cm from the rear end. Stand a pencil on each side, 4 cm from the rear end.
+2. Tape a bottle cap to each side, 10 cm before the front end. Tape the block on top, 10 cm from the rear end. Stand a pencil on each side, 4 cm from the rear end, **blunt end up**: you bend over them. Two straws are just as good.
 3. Tape the tray to a book in front, low side forward. Tape over its holes from below. Leave the two small cones as they are.
-4. Coins into the sock, knot it. Give it the shape of the scoop: tape a cardboard triangle under it, 12 cm wide in front, pointed at the rear, and two drinking straws from the front corners up to a peak 9 cm high. Tie the line to the **rear** end of the sock. Fix the other end under the tray, so that it holds.
+4. Coins into the sock, two knots, tape over them. At home the evening before. Coins out again after the test. Give it the shape of the scoop: tape a cardboard triangle under it, 12 cm wide in front, pointed at the rear, and two drinking straws from the front corners up to a peak 9 cm high. Tie the line to the **rear** end of the sock. Fix the other end under the tray, so that it holds.
 5. Lay the line into the tray in loose zigzags. Start with the fixed end, finish with the sock's end on top. Lead it over the front end of the strip, then straight over the peak of the straws to the sock's rear end. **Never through under a straw.** No slack there, all loose line stays in the tray.
 
 ## 20 throws, 30 minutes

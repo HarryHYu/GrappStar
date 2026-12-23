@@ -12,8 +12,8 @@ FR = os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_re
 FPS = 24
 FILMS = {}
 heaps = []                                                    # where the ground itself changes
-EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0)
-POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, f_pull2=110, g_home2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280)                                                   # which frame is shown before the film runs (else the middle one)
+EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2)
+POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280)                                                   # which frame is shown before the film runs (else the middle one)
 OPT = S.OPT
 
 
@@ -425,6 +425,48 @@ def k_glass():
         y = up(s, 1.0, 2.2) - up(s, 6.8, 7.6)
         for j, l in enumerate(lamp["in"]): l.data.energy = max(1e-6, float(OPT.get("inside", 4.0)) * (1.0, 0.6, 1.0)[j] * y); l.hide_render = y <= 0
         z = up(s, 2.1, 3.1) - up(s, 7.0, 7.95); D_ = 1.0 + 0.50 * z; tg = np.array([0, 0, H - 0.006 * z + 0.060 * (up(s, 2.5, 3.2) - up(s, 3.55, 4.2) + up(s, 6.3, 6.8) - up(s, 7.0, 7.6))]); cam_key(cam, tuple(tg + np.array([-0.29, -0.33, 0.150]) * D_), tuple(tg), 72, (-0.02, -0.03, H + 0.005))
+    return fr
+
+
+# ---------------------------------------------------------------- m the launcher as glass: plates and rail turn clear, one sees a draw, the shot and the line coming in, then the plates come back
+@film(8.0)
+def m_glass_launcher():
+    m = Mission(); e = m.ev; w = S.World(-66.0, 125.0, S.GZ); L = D.Launcher(S.DATA); d = D.Dart(); piv = bpy.data.objects.new("turn", None); bpy.context.scene.collection.objects.link(piv); L.root.parent = piv; d.root.parent = piv; C, front = {}, []; H = 0.2
+    skins = dict(pla_blue=((0.86, 0.91, 1.0), (0.06, 0.16, 0.62), 0.03, (0.05, 0.16, 0.75), 0.6), pla_grey=((0.93, 0.945, 0.96), (0.22, 0.25, 0.29), 0.02, (0.6, 0.65, 0.7), 0.6))
+    for k in ("launch_side_l", "launch_side_r", "launch_rail_rear", "launch_rail_front", "launch_spacer_big", "launch_spacer_drive", "winch_frame", "winch_bracket", "winch_idler_bar", "motor_plate", "frame_ebay", "frame_ebay_lid"):
+        o = L.O[k]; q = o.data.materials[0]
+        if q.name not in C: C[q.name], v = glassy(q, L.root, *skins[q.name]); front.append(v)
+        o.data.materials[0] = C[q.name]
+    for n in ("launch_sprag", "launch_backstop"):
+        v = verts(L.O[n]) * 1000; L.O[n].data.materials.clear(); L.O[n].data.materials.append(turned("ring_" + n, (0.52, 0.53, 0.55), (v.min(0) + v.max(0)) / 2))
+    E.studio(0.0, 3.2, centre=(0, 0, 0.12), key=float(OPT.get("key", 0.9)), rim=float(OPT.get("rim", 1.3)), glow=0); cam = E.camera((-0.96, -0.86, 0.5), (0, 0, H), 47, 16.0); bpy.context.scene.cycles.transparent_max_bounces = 64
+    pick = lambda *a: [L.O[k] for k in a if k in L.O]; lamp = {}
+    for k, objs in dict(draw=pick("launch_big_gear", "launch_drive_gear", "launch_sprag", "launch_backstop", "launch_sleeve", "launch_gear_stub", "launch_carriage", "launch_carriage_yoke"), reel=pick("winch_gear", "winch_idler_1", "winch_idler_2", "winch_idler_3", "winch_shaft", "winch_collar", "winch_drum", "winch_line_pack", "drum_coupler")).items():
+        a = E.area("warm_" + k, (-0.55, -0.75, H + 0.50), (0, 0, H), (0.40, 0.30), 1.0, (1.0, 0.70, 0.42)); b = E.area("warm2_" + k, (0.70, -0.55, H - 0.02), (0, 0, H), (0.15, 0.60), 1.0, (1.0, 0.70, 0.42)); only(a, objs); only(b, objs); lamp[k] = (a, b)
+    # the draw without the pauses of the motor: the moment of the calculation follows the turning of the drive gear
+    g = np.linspace(e["cock0"], e["release"] - 0.004, 9000); q = np.array([m.joints(t)["launch_drive"] for t in g]); q = np.maximum.accumulate(q); keep = np.r_[True, np.diff(q) > 1e-6]; g, q = g[keep], q[keep]; q0, q1, q2 = q[0], q[-1], m.joints(e["fire_end"])["launch_drive"]
+    TJ = tmap([(4.1, e["release"] - 0.004), (4.25, e["release"] + 0.002), (4.80, e["home"]), (5.15, e["home"] + 0.055), (5.40, e["home"] + 0.17)]); TR = tmap([(5.55, e["reel0"] - 0.02), (5.85, e["reel0"] + 0.45), (6.30, 121.5), (7.55, e["seated"]), (8.0, e["seated"] + 0.3)])
+    base = m.joints(e["cock0"]); gear = {"drum_main": 1.0, "winch_shaft": 1.5, "winch_idler_1": -15 / 13, "winch_idler_2": 15 / 13, "winch_idler_3": -15 / 13, "motor_pinion": -2.75, "motor_wheel": -2.75}; turns = (q2 - q0) + 720.0; qh = m.joints(e["home"])["launch_drive"]      # turns: the way back while the line is wound in, much shorter than in reality, so that shaft and gears end as they began
+    ropeA, ropeB = m.rope(float(TJ(5.40))), m.rope(e["reel0"]) - np.array([m.joints(e["reel0"])["rover"], 0, 0]); rp = Rope((0, 300)); n = FILMS["m_glass_launcher"][1]; up = lambda s, a, b: ease((s - a) / (b - a)); drum1 = m.joints(float(TJ(5.40)))["winch_drum"] - m.joints(float(TJ(4.1)))["winch_drum"]; P = float(OPT.get("warm", 14.0))
+    free = -(drum1 - 1.5 * turns) % 360.0                                       # so much further the empty drum runs out, unseen in the blur, so that the end fits the start
+    def fr(i):
+        s = i / FPS; x = -0.36 + 0.70 * (up(s, 0.4, 1.6) - up(s, 6.8, 7.9)); drum = 0.0; hide = False
+        for v in front: v.default_value = x
+        if s < 4.1: a = q0 + (q1 - q0) * float(np.interp(s, [0.9, 1.3, 3.7, 4.1], [0, 0.07, 0.94, 1.0])); t = float(np.interp(a, q, g)); shift = 0.0
+        elif s < 5.40: t = float(TJ(s)); a = m.joints(t)["launch_drive"] if s < 4.8 else qh + (q2 - qh) * float(np.interp(s, [4.8, 5.3, 5.6], [0, 0.72, 1.0])); drum = m.joints(t)["winch_drum"] - m.joints(float(TJ(4.1)))["winch_drum"]; shift = 0.0
+        else: t = max(float(TR(s)), e["reel0"] - 0.02); a = q2; drum = drum1 + free * up(s, 5.40, 5.55); shift = m.joints(t)["rover"]; hide = s < 5.95
+        J = m.joints(t); J.pop("rover"); back_ = turns * float(np.interp(s, [5.7, 5.95, 7.3, 7.6], [0, 0.07, 0.92, 1.0])); a = a if s < 5.40 else qh + (q2 - qh) * float(np.interp(s, [4.8, 5.3, 5.6], [0, 0.72, 1.0])); main = a - q0 - back_
+        for k, r in gear.items(): J[k] = base[k] + r * main
+        J["launch_sleeve"] = base["launch_sleeve"] + main; J["launch_drive"] = a; J["launch_big_gear"] = base["launch_big_gear"] - (a - q0) * 360.0 / (q2 - q0); J["winch_drum"] = base["winch_drum"] + drum - 1.5 * back_; J["winch_collar"] = J["winch_shaft"]; J["winch_collar_slide"] = -5.5 * (up(s, 0.7, 0.95) - up(s, 5.45, 5.65)); L.set(J, off=w.p((0, 0, 0)))
+        Q = m.dart(t).copy(); Q[0, 3] -= shift; d.pose(leg=J["dart_leg"], podL=J["dart_pod_L"], podR=J["dart_pod_R"], augL=J["dart_auger_L"], augR=J["dart_auger_R"], root=w.M(Q))
+        for o in d.O.values(): o.hide_render = hide
+        r_ = m.rope(t) - np.array([shift, 0, 0]); r_ = ropeA + (ropeB - ropeA) * up(s, 5.40, 5.85) if 5.40 <= s < 5.85 else r_; rp.set(clean_rope(w.p(r_)))
+        if rp.o: rp.o.parent = piv
+        for k, (p1, p2, p3, p4) in dict(draw=(0.9, 1.6, 4.9, 5.6), reel=(5.2, 5.8, 7.0, 7.7)).items():
+            y = up(s, p1, p2) - up(s, p3, p4)
+            for j, l in enumerate(lamp[k]): l.data.energy = max(1e-6, P * y * (1.0, 0.5)[j]); l.hide_render = y <= 0
+        piv.rotation_euler = (0, 0, math.radians(float(OPT["yaw"]) if "yaw" in OPT else -14 + 96.0 * i / n + 130.0 * up(s, 0.1, 2.1) + 134.0 * up(s, 4.9, 6.7)))          # quickly to the side of the big gear, slowly during the draw and the shot, quickly to the side of the winch
+        z = up(s, 1.0, 2.2) - up(s, 4.6, 5.4); y = up(s, 4.6, 5.6) - up(s, 6.9, 7.9); tg = np.array([0, 0, H - 0.010 + 0.020 * y]); D_ = 1.07 - 0.13 * z + 0.12 * y; cam_key(cam, tuple(tg + np.array([-0.90, -0.95, 0.26]) * D_), tuple(tg), float(OPT.get("lens", 50)), (-0.06, -0.08, H))
     return fr
 
 

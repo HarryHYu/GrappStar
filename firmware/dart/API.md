@@ -1,10 +1,10 @@
-# KEDGE dart HTTP API (contract C2, firmware kedge-dart-v4.7, dart v37)
+# KEDGE dart HTTP API (contract C2, firmware kedge-dart-v4.8, dart v37)
 
 In one paragraph: the dart has three motor channels: the pods (`deploy`), the righting leg (`kick`, the name of an older
 part that used the same channel) and the drills. There is no foot: `motors.foot` is always 0 and keys `4` / `$` are
 refused (`no foot on this dart`). `/auto` rights the dart first when it is not belly down (`seq` `righting: ...`, phase
 `ANCHORING`), then swings the pods down with the drills spinning and lets the drills run on until the tail is back on
-the ground. A dart it cannot right in 6 moves ends in fault `NOT_UPRIGHT`. What changed is in "Changes from v4.5 to v4.6" near
+the ground. A dart it cannot right in 6 moves ends in fault `NOT_UPRIGHT`. What changed is in "Changes from v4.7 to v4.8" near
 the end.
 
 The dart is a WiFi access point. Join SSID `KEDGE`, password `grappstar`. The dart is at `http://192.168.4.1` (port 80).
@@ -46,7 +46,7 @@ in `/status`). To line it up with the Jetson clock, read `t_ms` from `/status`.
 JSON, always 200. Example (written by the host test to `test/out/status_anchoring.json`):
 
 ```json
-{"fw":"kedge-dart-v4.7","t_ms":5535,"phase":"ANCHORING","fault":null,"rail_V":7.60,"current_mA":24,"peak_mA":24,
+{"fw":"kedge-dart-v4.8","t_ms":5535,"phase":"ANCHORING","fault":null,"rail_V":7.60,"current_mA":24,"peak_mA":24,
  "speed":255,"motors":{"deploy":1,"kick":0,"drills":0,"foot":0},"seq":"deploy + drills","armed":false,
  "auto_on_landing":true,"landed":true,"roll":1.5,"pitch":-3.2,"accel_g":1.01,"peak_g":8.00,"ina_ok":true,"imu_ok":true,
  "t_launch_ms":3000,"t_land_ms":4010,"log_frozen":false,"reset":"poweron","arms_on_stops":false,"warnings":[],"video":true,"batt":"ok",
@@ -179,15 +179,17 @@ righted loam 40/40, sand 20/20) on v34's hardware, where one deploy worm drives 
    `/auto?force=1`: no righting, anchored as it lies (`auto: attitude unknown, ...`, `auto: forced, no righting`).
 3. Otherwise one righting move (event `righting N: ...`), then 0.6 s still (up to 4 s for a fresh reading) and step 2
    again, where after a move a tilt under 20 deg counts as upright (the pods hold it; they level it further as they go
-   down with the drills):
+   down with the drills), and after a pod roll that turned the dart onto its belly on a slope a tilt under 32 deg (v4.8):
    - tilt over 110 deg (belly up): **leg flip**. The leg swings out over the nose and pushes the dart over end to end
-     until the tilt falls under 60 deg (`righting: going over`), then 0.6 s more; or until it stalls for 1.5 s (its far
+     until the tilt falls under 60 deg (`righting: going over`), then 0.6 s more; or until it stalls for 3 s (its far
      stop, the bed in the nose top, reached in air once the dart is over: normal, not a fault; or a dart it cannot lift);
      at most 20 s (it lifts the dart slowly: about 8 s at 8 V, 10 s at 7.3 V, 16 s at 6.6 V, all calculated). Then the leg folds to its stop (`righting: leg folded`; KICK_JAM if it stalls before 60 % of the way
      back, KICK_TIMEOUT after 15 s).
-   - otherwise (on a flank, leaning on a pod): **pods roll**. Both pods swing down with the drills OFF until the tilt is
-     under 10 deg (the low pod rolls it onto its belly) or they stall for 1 s, at most 10 s, and hold there. If that
-     righted it, the anchor goes on from where they are; if not, they fold back to their stop first (`righting: pods
+   - otherwise (on a flank, leaning on a pod): **pods roll**. Both pods swing down with the drills OFF (the low pod rolls
+     it onto its belly). They go at least about half of their swing (v4.8) and stop when for 0.1 s the tilt is under 10 deg, or
+     under 30 deg and the dart has turned by 35 deg or more since the roll began (its belly is down, the rest is the slope), or
+     when they stall for 1 s, at most 10 s, and hold there. A dart that began under 20 deg may also read up to 8 deg more than
+     at the start. If that righted it, the anchor goes on from where they are; if not, they fold back to their stop first (`righting: pods
      back up first`). Every 4th flank move is a leg flip (the sim's list).
    - after 6 moves still not upright: fault `NOT_UPRIGHT` (`auto: not upright after 6 righting moves (tilt N deg)`), all
      motors off, leg and pods folded. The rover reels it in and fires again (or the operator forces it).
@@ -201,7 +203,8 @@ righted loam 40/40, sand 20/20) on v34's hardware, where one deploy worm drives 
    110 mm, toward the rover). The drills run at least 5 s and until the tilt is back under 5 deg (or under the tilt the
    dart had before the pods moved plus 1 deg, on a slope) for 0.5 s, at most 25 s. A tail that is still up then gives the
    warning `tail_up` (event `auto: anchored, but the tail is up (N deg): drills not all in`). Without the BNO085 the
-   drills run the full 25 s.
+   drills run the full 25 s. Known: after a pod roll on a slope of more than 5 deg the program does not know the slope, so the
+   drills run the full 25 s and `tail_up` comes even when the tail is down. Look at the video.
 6. `anchored`. The leg stays folded.
 
 v4.1 and v4.2 notes that still hold for the anchor step:
@@ -373,7 +376,7 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
 | `KICK_JAM` | v4.3: the righting leg, folding (after a flip, or in `/release`), stalled before its travel back covered 60 % of its travel out | all off |
 | `PODS_JAM` | in `/release` the pods stalled before they came 60 % of their estimated way back (jammed part way up). If the pods are in fact folded: STOP, hold `!` until they stop by themselves | all off |
 | `NO_GROUND` | v4.2 only (the kick's end stop in air); never raised any more: the leg's far stop in air is normal | |
-| `NOT_UPRIGHT` | v4.3: still not upright (tilt 20 deg or more) after 6 righting moves | all off, leg and pods folded: reel in and fire again |
+| `NOT_UPRIGHT` | v4.3: still not upright (tilt 20 deg or more, after a pod roll on a slope 32) after 6 righting moves | all off, leg and pods folded: reel in and fire again |
 | `BROWNOUT` | the dart rebooted from a brownout | booted with motors off |
 | `WATCHDOG` | the dart rebooted from a crash or the 2 s safety-task watchdog | booted with motors off |
 
@@ -409,6 +412,13 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
   foul the tether, and the landing detector starts the sequence itself on landing. If detection fails, the 15 s timeout
   ends FLIGHT, and `/stop` ends it at once.
 - Manual keys and `/release` are refused during FLIGHT for the same reason.
+
+## Changes from v4.7 to v4.8 (23 Dec 2026, for client authors)
+
+- `fw` is `kedge-dart-v4.8`. Endpoints, fields, keys, phases, `seq` names, events, warnings and faults are unchanged.
+- The dart now rights itself on slopes. Before, a dart that lay well on its belly on a slope of about 8 deg or more was often
+  called not upright and ended in `NOT_UPRIGHT`. So `upright after N righting moves (tilt N deg)` can now show up to 31 deg.
+- The leg may push for 3 s at its stall (was 1.5): a dart that cannot be lifted takes up to 9 s longer until `NOT_UPRIGHT`.
 
 ## Changes from v4.6 to v4.7 (23 Dec 2026, for client authors)
 

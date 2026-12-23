@@ -1,0 +1,14 @@
+
+big gear
+  d -0.20  overlap mm3  3 mm slot, narrow nose:   0.0 | 6 mm slot, wide nose:   0.0 | 6 mm slot, NARROW nose:   0.0 | 3 mm slot, WIDE nose:  14.0 | big 47.1 ring in the seat: 0.0
+  d +0.00  overlap mm3  3 mm slot, narrow nose:   0.9 | 6 mm slot, wide nose:   0.9 | 6 mm slot, NARROW nose:   0.9 | 3 mm slot, WIDE nose:  24.7 | big 47.1 ring in the seat: 0.0
+  d +0.10  overlap mm3  3 mm slot, narrow nose:   2.1 | 6 mm slot, wide nose:   2.1 | 6 mm slot, NARROW nose:   2.1 | 3 mm slot, WIDE nose:  37.3 | big 47.1 ring in the seat: 2.1
+  d +0.15  overlap mm3  3 mm slot, narrow nose:   8.8 | 6 mm slot, wide nose:   8.8 | 6 mm slot, NARROW nose:   8.8 | 3 mm slot, WIDE nose:  50.0 | big 47.1 ring in the seat: 98.0
+  lip over the key: first plastic from the axis at r [np.float64(24.8), np.float64(24.65), np.float64(24.5), np.float64(24.4), np.float64(24.35), np.float64(24.3), np.float64(24.25), np.float64(24.3), np.float64(24.35), np.float64(24.4), np.float64(24.5), np.float64(24.65), np.float64(24.8)] (the steel ring ends at 23.5)
+
+drive gear
+  d -0.20  overlap mm3  3 mm slot, narrow nose:   0.0 | 6 mm slot, wide nose:   0.0 | 6 mm slot, NARROW nose:   0.0 | 3 mm slot, WIDE nose:  14.0 | big 47.1 ring in the seat: 0.0
+  d +0.00  overlap mm3  3 mm slot, narrow nose:   0.9 | 6 mm slot, wide nose:   0.9 | 6 mm slot, NARROW nose:   0.9 | 3 mm slot, WIDE nose:  24.7 | big 47.1 ring in the seat: 0.0
+  d +0.10  overlap mm3  3 mm slot, narrow nose:   2.1 | 6 mm slot, wide nose:   2.1 | 6 mm slot, NARROW nose:   2.1 | 3 mm slot, WIDE nose:  37.3 | big 47.1 ring in the seat: 2.1
+  d +0.15  overlap mm3  3 mm slot, narrow nose:   8.8 | 6 mm slot, wide nose:   8.8 | 6 mm slot, NARROW nose:   8.8 | 3 mm slot, WIDE nose:  50.0 | big 47.1 ring in the seat: 98.0
+  lip over the key: first plastic from the axis at r [np.float64(24.8), np.float64(24.65), np.float64(24.5), np.float64(24.4), np.float64(24.35), np.float64(24.3), np.float64(24.25), np.float64(24.3), np.float64(24.35), np.float64(24.4), np.float64(24.5), np.float64(24.65), np.float64(24.8)] (the steel ring ends at 23.5)

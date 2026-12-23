@@ -27,13 +27,13 @@ def r2(x):                                                       # round like a 
     if x >= 10: return int(round(x))
     return int(round(x)) if x >= 3 else round(x, 1)
 print("\n== 1. what the robot needs")
-def need(m, slope, f): return m * g * (math.sin(R(slope)) + f * math.cos(R(slope)))       # dead wheels: they roll and give no push
+def need(m, slope, f): return m * g * (math.sin(R(slope)) + f * math.cos(R(slope)))       # freely rolling wheels: they roll and give no push
 NET = dict(sand=(0., .15, -.25), dug=(-.4, -.25, -.5))         # net push of slowly turning wheels as a part of their load: middle, best, worst. docs/rover/ROVER_FIT.md part 5.3b, an estimate, to be measured
 def turn(m, slope, k): return [max(0., need(m, slope, -n)) for n in NET[k]]
 KIT = 2.0
 for m in (17, 20):
     for nm, s, f in (("slope30", 30, .2), ("sand_level", 0, .3), ("half_level", 0, .6), ("hub_level", 0, 1.0), ("sand15", 15, .3), ("sand30", 30, .3)):
-        say(f"need_{m}_{nm}", need(m + KIT, s, f), "N, dead wheels, robot + 2 kg set")
+        say(f"need_{m}_{nm}", need(m + KIT, s, f), "N, freely rolling wheels, robot + 2 kg set")
 for m in (17, 20):
     for nm, s, k in (("sand_level", 0, "sand"), ("sand15", 15, "sand"), ("sand30", 30, "sand"), ("half_level", 0, "dug")): say(f"turn_{m}_{nm}", turn(m + KIT, s, k), "N with slowly turning wheels: middle, best, worst")
 def tw(m, nm): a, b, c = OUT[f"turn_{m}_{nm}"]; return f"{a:.0f} ({b:.0f} to {c:.0f})"
@@ -176,7 +176,7 @@ WINCH = [("Winch: 37 mm gear motor", 195, "D"), ("Winch: drum, plates, ratchet",
 ELEC = [("Computer board, driver, wires, box", 120, "G")]
 THROW = [("Two aluminium rails 15 x 15 x 1.5, 45 cm", round(2 * (15 * 15 - 13.5 ** 2) * AL * 450), "C"), ("Sled", 60, "G"), ("Three steel springs", round(3 * wire * 1e3), "C"),
          ("Ends, stops, muzzle, trigger", 175, "G"), ("Tilt hinge with servo, foot", 190, "G")]
-MAST = [("Screw motor, the same type", 195, "D"), ("Screw: 10 mm steel rod, printed thread", round(math.pi * 25 * 330 * 7.85e-3) + 45, "C"), ("Mast, slide, socket, latch, foot", 300, "G")]
+MAST = [("Screw motor, the same type", 195, "D"), ("Screw: 10 mm steel rod, printed thread", round(math.pi * 25 * 330 * 7.85e-3) + 45, "C"), ("Mast, slide, socket, latch, foot, encoders: what is left of the 1597 g of CONCEPT.md part 3 (guessed 300 before it was drawn)", 659, "C")]
 RAIL = [("Rail 20 x 20 x 1.5, 70 cm", round((400 - 289) * AL * 700), "C"), ("Rollers, mounts, hinge, return line", 325, "G")]
 SETS = {"c1": WINCH + ELEC + THROW + [("Anchor: 2 steel cored drills, 3 motors, battery, radio, frame", 500, "G")], "c2": WINCH + ELEC + THROW + [("Anchor: plough", 500, "G")],
         "c3": WINCH + ELEC + THROW + [("Second barrel, line equaliser", 150, "G"), ("Anchors: two ploughs", 500, "G")], "c4": WINCH + ELEC + THROW + [("Anchor: plough 300, tip screw, motor, battery 150", 450, "G")],
@@ -198,6 +198,10 @@ SC = {  # proof, stuck, simple, law, back : 0 to 5, my judgement
 def total(k, w=W):
     s = dict(zip(("proof", "stuck", "simple", "law", "back"), SC[k])); s["hold"] = 0 if k == "c5" else s_hold(k); s["weight"] = s_kg(k); return sum(w[a] * s[a] for a in w) / sum(w.values()) * 20, s
 M = {k: total(k) for k in SC}
+# idea 6 with only the 30 mm screw that is drawn, its line 2 cm up (concept/sums.txt), and idea 2 if the plough only skates in settled soil
+DRAWN = (73, 109, 95, 221)
+swap = lambda k, h: total(k)[0] + W["hold"] * (5 * np.mean([min(1, x / GOAL) for x in h]) - s_hold(k)) / 5
+one_screw = swap("c6", DRAWN); skates = swap("c2", [H["c2"][s][1] if s != "loam" else 0 for s in SOILS]); say("score_c6_one_screw", one_screw); say("score_c2_skates", skates)
 for k, (t, s) in M.items(): say("score_" + k, t, " ".join(f"{a} {s[a]:.1f}" for a in W))
 def rank(w): return " ".join(f"{k}:{total(k, w)[0]:.0f}" for k in sorted(SC, key=lambda q: -total(q, w)[0])[:4])
 print("   what if:", {n: rank(dict(W, **c)) for n, c in (("as is", {}), ("already stuck counts 30", dict(stuck=30)), ("already stuck counts 45", dict(stuck=45)), ("proof 10", dict(proof=10)), ("law 0", dict(law=0)), ("simple 5", dict(simple=5)), ("law 0 and stuck 30", dict(law=0, stuck=30)))})
@@ -206,7 +210,7 @@ RANKG = {}
 for GOAL in (75, 100, 150, 200): RANKG[GOAL] = rank(W); say(f"rank_goal_{GOAL}", RANKG[GOAL], "order of the ideas if the pull to aim for is another one (wheels that help more or less)")
 GOAL = 150
 PARTS = dict(now=("52 + dart", 5), c1=(45, 6), c2=(18, 3), c3=(22, 3), c4=(28, 4), c5=(24, 4), c6=(16, 3), c7=(26, 4), c8=(40, 7))      # printed parts (guess, but 52 counted by the business case) and motors, small servos included
-say("total_on_slope_38N", 38 / need(1, 30, .2), "kg, everything together, that 38 N moves up 30 degrees with dead wheels"); say("two_motors_kg", 2 * MOT["g"] / 1e3, "kg")
+say("total_on_slope_38N", 38 / need(1, 30, .2), "kg, everything together, that 38 N moves up 30 degrees with freely rolling wheels"); say("two_motors_kg", 2 * MOT["g"] / 1e3, "kg")
 say("pla16_pull", 25 * math.pi * 16 ** 3 / 32 / 1e3 / .08, "N that bend a printed 16 mm core to 25 MPa across the layers")
 print("\n== 12. checks a second way")
 for a in ((.1, .05, 90, 30, 0, 1e4, 15e3), (.3, .03, 75, 34, 10, 0, 16e3)): say("wedge_fast_vs_soil.py", [fast_wedge(*a), wedge(*a)[0]], "N")

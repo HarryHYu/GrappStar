@@ -412,7 +412,8 @@ Each step starts POWER OFF (section 2 rule 1). "Check" lines must all pass befor
   USB.
 
 **D3. POWER OFF. Set BUCK 8V (bench supply) to 8.0 V.**
-1. Solder (or clip) BUCK 8V IN+ / IN- to the fused end of XT60 lead #1 (red to IN+, black to IN-). Nothing on the
+1. The lead alone first: its two bare ends well apart, LiPo in, red probe on the red wire: 11.1 to 12.6 V, **no minus sign**. LiPo out. (A turned round
+   lead kills the board at once.) Then solder (or clip) BUCK 8V IN+ / IN- to that fused end of XT60 lead #1 (red to IN+, black to IN-). Nothing on the
    output. Free ends taped.
 2. Meter on beep: IN+ to IN- must not beep steadily.
 3. Clip the meter (DC volts) onto OUT+ (red) and OUT- (black).
@@ -495,6 +496,7 @@ frame does, 6.4 mm of air between them, and leave both hands free. Slide deck 1 
 near each end. Lay deck 2 with its boards taped on (the MP1584 in front with its input end forward, DRV#1, DRV#2, the XIAO at the
 tail with its USB socket pointing out) on the racks' upper ledges. Lead the wires up through deck 2's windows (4.4), close together, and
 solder from above. No wire longer than the list says: every spare loop has to fit between the decks.
+0. The flat WiFi antenna stays off its place beside the XIAO until D0 to D5 are soldered: its place is under 1 mm from those pads and the iron melts it.
 1. XIAO **3V3**: 23 and 25 together. XIAO **GND**: 17 and 27 together. D4: 29 (blue). D5: 31 (green).
 2. 23: to DRV#1 **SLP** (the pad you found in D1; never VIN or VMM), together with 24, which goes on to DRV#2 SLP. Both are fitted.
 3. 33 to 36: D0, D1, D2, D3 to DRV#1 AIN1, AIN2, BIN1, BIN2 (purple, grey, purple, grey).
@@ -532,12 +534,13 @@ solder from above. No wire longer than the list says: every spare loop has to fi
 
 Every line passes, or you do not go on. Look over every joint with the magnifier once more, also between the decks from the side.
 
-**D11. First power of the two decks alone, on the bench supply.** Section 4.8, part A, still in the racks. A mistake is easy to
+**D11. First power of the two decks alone, on the bench supply.** First measurements 1 to 8 of the card `BEFORE_THE_FIRST_BATTERY.pdf`, all ticked. Then section 4.8, part A, still in the racks. A mistake is easy to
 mend here, and only here you reach the video sender's button. Then LiPo out, clips off, and slide the racks off at the front end.
 
 **D12. Loop plug OUT, USB out, LiPo away. Now the cells, the two soft clamps and the voltage checks** (run sheet steps 4.7 and 4.8). Only now: both decks are wired, metered
 and were powered once.
 1. First the beep check of D6 once more, still without cells: spring to charge pin 1, strip to pin 2, rear plate to pin 3, and no beep between the three pins.
+   Then each cell in your hand, volts: these are measurements 9 and 10 of the card `BEFORE_THE_FIRST_BATTERY.pdf`.
 2. **A ring of Kapton round the button of each cell**, over the whole rim, only the button free. The rim is minus, and the strip and the rear plate reach across it. Two layers.
    Rings to cut out in their true size, and what to take without Kapton: `docs/review/attack_wiring/plug_key/FIX_SHEET.pdf`, page 1.
 3. Tape over the bare ends of 8 and 12. The cap is on the 3-pin socket. The shorting plug is OUT. Push wires 3, 4, 6 and 8 out to the walls, so that the bay is open from above.
@@ -580,7 +583,7 @@ or the charge socket.
 | **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 6.8 to 8.4 V, positive (it proves wire 12 too). 0 V: the battery board is asleep, wake it: loop plug OUT, USB out, touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side) |
 | **DC volts:** loop pin 2 to MP1584 IN- | 0 V |
 
-**D15. First power in the dart, on its cells, and the direction test.** Section 4.8, part B, then section 4.9, tests T1 to T6 without the drills (key `3` waits for D16). Everything is still
+**D15. First power in the dart, on its cells, and the direction test.** First measurements 11 and 12 of the card `BEFORE_THE_FIRST_BATTERY.pdf`: only with all twelve ticked does the ON plug go in. Then section 4.8, part B, then section 4.9, tests T1 to T6 without the drills (key `3` waits for D16). Everything is still
 open: **keep a finger on top of the deploy motor while it runs**, so it stays down in its pocket (the lid does that later), and
 **hold the white socket with two fingers when you pull its plug** (the tail cover does that later).
 
@@ -602,7 +605,8 @@ open: **keep a finger on top of the deploy motor while it runs**, so it stays do
 1. Last USB flash if you want one, and confirm that OTA works (section 4.7). Later the USB-C socket is behind the
    tail cover's window: a slim plug fits with the cover on, otherwise take the cover off (two screws, the line untied).
 2. Then the run sheet's steps 4.16 to 4.22: lid, covers, line, tail cover, leg, nose, motion test. Look before each cover goes on: no wire where
-   it slides, 47 and 48 not under the tail cover's edge.
+   it slides, 47 and 48 not under the tail cover's edge. **After each cover, ON plug out, meter on beep:** pin 2 of the ON socket to the metal of the USB socket:
+   no steady beep. A beep: a wire is pinched, that cover off again.
 
 ### 4.7 Flashing the dart firmware
 

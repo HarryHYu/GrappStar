@@ -46,7 +46,7 @@ Read this before any hands-on step.
   dart reads IDLE on the operator page, or its loop plug is out.
   A look at the line of a drawn launcher: from 2 m away, at the side and behind the front end, or with the zoom of a phone.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
-  There is no guard over the springs: nobody within 2 m beside the launcher while it is drawn, look at the loops of all springs every
+  There is no guard over the springs: nobody within 2 m beside the launcher while it is drawn (the one person at the hand crank has a thick board between the springs and the face), look at the loops of all springs every
   session, draw only as part of a shot. The springs are pulled a little over their rated load at full draw (40 N against 38 N): a spring that stays
   longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled**, from
   the left through both walls of the rail, into the window just in front of the sled's cross piece (there are two windows: never one behind it).
@@ -59,13 +59,13 @@ Read this before any hands-on step.
 - Chock or brake the rover during every shot and every tow. Strap the LiPo down under a cover on the rover.
 - **Picking up a landed dart:** send dart STOP, check it reads IDLE (an armed dart can start anchoring when moved),
   then pull its loop plug before you touch it.
-- The dart is about 255 g and leaves the rail at about 8 m/s with three springs: about 8 J, like a hard-thrown cricket ball, with sharp
-  augers. From the first spring test on: safety glasses on, nobody in front of the rail or within 2 m to either side,
-  and the area in front clear for 15 m (it flies 6 to 7 m with three springs and can bounce on).
+- The dart is about 255 g and leaves the rail at about 8 m/s with three springs: about 8 J, with sharp
+  augers: enough to blind an eye. Safety glasses are for splinters, they do not stop the dart. Only distance does. From the first spring test on: safety glasses on, nobody in front of the rail or within 5 m to either side of the flight path,
+  and the area in front clear for 15 m, 20 m on a hard floor with three springs (it flies 6 to 7 m and can bounce on).
 - Before every shot: look along the rail, call "firing" out loud, keep hands off the rail and carriage.
 - Treat the base as LOADED unless telemetry shows `phase` `REST` AND `H` (SW_HOME) closed in `sw`. Unknown
   (`cock_deg` null while not at rest) counts as loaded.
-- **Never fire a dart, dummy or real, without the tether tied on.** The tether keeps it nose first; without it the
-  dart can tumble or come down tail first.
+- **Never fire with the motor without the tether tied on**, dummy or real. The tether keeps it nose first; without it the
+  dart can tumble or come down tail first. The only shots without it are the dummy shots with the hand crank (base stage 4).
 - The drills are sharp and turn with force. Hold the dart by the body, never near an arm or the leg.
 - Soldering: iron on its stand, fan on for fumes, 3 s at most per joint near PLA. Heat gun on low, no lighter near PLA.

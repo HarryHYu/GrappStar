@@ -1,0 +1,32 @@
+# Risk assessment: spring launcher with a rope, building and first shots. DRAFT for an adult to check
+
+<!-- widths 34 33 33 -->
+| | | |
+|---|---|---|
+| Place: | Date of the activity: | Student(s) and year: |
+| Adult in charge: | Phone: | First aid person: |
+| Address to tell 000: | Nearest emergency hospital: | School or owner of the place has agreed: [ ] yes, name: |
+
+**No shot with springs until all four are "yes":** [ ] answer of the NSW Police Firearms Registry is here and allows it   [ ] an adult is there for every shot   [ ] the free zone fits on the place   [ ] this form is signed. What it is: up to three steel springs (up to 18 J) throw a 255 g dart on a rope, up to about 8 m/s and 6 to 7 m. **All numbers are calculated. Nothing has been fired yet.**
+
+<!-- widths 15 22 6 42 6 9 -->
+| Hazard | What could happen | Score before | What we do (best kind of control first) | Score after | Who |
+|---|---|---|---|---|---|
+| **Flying dart**, two sharp drills | Hits an eye, face or head. Up to 8.5 J: over 100 times what a hard toy dart may have (0.08 J). Safety glasses do not stop it | 3 x 4 = 12 HIGH | Nobody in the free zone: 15 m long, 5 m to each side, 20 m long on a hard floor with 3 springs. Everybody else 3 m behind. Rope on for every motor shot. Box with a blanket. One spring first. Never aimed at anything alive | 1 x 4 = 4 MEDIUM | |
+| **Launcher goes off early** while it is drawn, or the motor starts by itself | The same, or a hand in the path of the sled. One fault in the motor driver is enough. A broken contact can lead to a second, empty shot | 3 x 4 = 12 HIGH | Zone is empty BEFORE the first push or click. Fuse plug on a 3 m string, pulled before anybody walks up. Red bar in before a hand comes near. Never alone at a drawn launcher, never drawn longer than 10 minutes or in hot sun. Shot not reported: go and look before any new command. Emergency card, boxes 3 and 4 | 1 x 4 = 4 MEDIUM | |
+| **Strangers, small children, animals** | Walk into the zone while it is drawn | 3 x 4 = 12 HIGH | Private ground, zone marked, one person only watches the way in. Anybody may shout "Stop" | 1 x 4 = 4 MEDIUM | |
+| **Spring breaks or slips off** | Steel hits an eye or a hand (up to 6 J in each spring). There is no guard on the machine | 3 x 3 = 9 HIGH | Board or box side between springs and people. Line loop through each spring. Pins screwed. Look before each shot. Glasses on everybody. Springs on and off only with the sled at the front, with a glove | 2 x 3 = 6 MEDIUM | |
+| **Gears, winch, drills** | Squeezed finger, pulled hair. The motor does not stop for a finger | 3 x 3 = 9 HIGH | Battery out whenever a hand, tool or wire is in the machine. Hair back, no strings, no loose sleeves. Dart's power plug out before it is picked up | 1 x 3 = 3 LOW | |
+| **Tight rope** | The anchor lets go at any pull, without warning: dart and rope fly back, a rover on a slope rolls down. Rope cuts a hand | 4 x 3 = 12 HIGH | Pull limit 40 N, start with the least. Nobody in line with the rope, 3 m to the side, nobody below the rover. Glasses. Never wind the rope round a hand | 1 x 3 = 3 LOW | |
+| **Lithium batteries** | Fire, poisonous smoke, burns | 2 x 4 = 8 MEDIUM | Right charger program, on tile or concrete, somebody awake in the room, not in the way out, smoke alarm. Fuses stay in. Battery card. Fire: out and 000 | 1 x 4 = 4 MEDIUM | |
+| **Soldering, printer, knives** | Small burns, fumes, cuts, plastic splinter in the eye | 4 x 2 = 8 MEDIUM | Iron in its stand, fan or open window, glasses when clipping wire. Wash hands after leaded solder. Printer cools down before the plate comes off. Cut away from the hand | 2 x 2 = 4 MEDIUM | |
+| **Place and weather** | Trip over the rope, heavy weights on a foot, sunburn, dusk | 3 x 2 = 6 MEDIUM | Daylight only. Closed shoes, tidy ground, hat, water. Two people carry the weights. Launcher is never carried with springs on | 1 x 2 = 2 LOW | |
+
+Score = how likely (1 rare, 2 unlikely, 3 possible, 4 likely, 5 almost certain) x how bad (1 no treatment, 2 first aid, 3 hospital, 4 life threatening, 5 death). 1 to 3 low, 4 to 8 medium, 9 to 14 high: do not start, 15 and more extreme: stop. Scale of the NSW Department of Education form FORM140 (August 2023); a lost eye is counted here as 4. The scores are a proposal by the builder's side: **the adult decides.** Look at the form again after the first day, after any change to the launcher and after any accident.
+
+<!-- widths 40 35 25 -->
+| | | |
+|---|---|---|
+| Written by (student): | Signature: | Date: |
+| Checked by (adult, [ ] parent [ ] teacher): | Signature: | Date: |
+| Agreed by (school or competition, if needed): | Signature: | Date: |

@@ -16,6 +16,7 @@ import json
 import math
 import os
 import sys
+import tempfile
 
 import numpy as np
 
@@ -82,6 +83,23 @@ def insert_solid(L=5.0):
 
 
 # ------------------------------------------------------------------------------------------------ the launcher
+class Memo:
+    """Slow little searches (where a screw's head sits), remembered in the temp folder as long as cad/ and spec/ stay the same."""
+    def __init__(self):
+        from tools import print_sets
+        self.fn = os.path.join(tempfile.gettempdir(), f"grappstar_seats_{print_sets._stamp()}.json")
+        self.d = json.load(open(self.fn)) if os.path.exists(self.fn) else {}
+
+    def __call__(self, key, f):
+        if key not in self.d:
+            self.d[key] = f()
+        return self.d[key]
+
+    def save(self):
+        with open(self.fn, "w") as fh:
+            json.dump(self.d, fh)
+
+
 def launcher(St):
     from cad.parts import launch_d54 as D, winch as W, motor as MO, drum as DR, rig as RG, _frame_ebay_d51 as EB, hardware as HW
     from tools.params import load_params
@@ -130,6 +148,7 @@ def launcher(St):
     sc, ins = screw_solid(), insert_solid()
     wsol = {k: prim.place(s, place[k]) for k, s in solid.items() if A.parts[k].printed}
     seats = {}
+    memo = Memo()
 
     def seat(at, d, there):
         """Slide a ring the size of the screw's head in along -d: where it first touches one of `there` is the head's seat."""
@@ -149,7 +168,7 @@ def launcher(St):
 
     def screw(iid, at, d, there=None):
         d = np.asarray(d, float) / np.linalg.norm(d)
-        p = np.asarray(at, float) if there is None else seat(at, d, there)
+        p = np.asarray(at, float) if there is None else np.array(memo("seat " + iid, lambda: [float(x) for x in seat(at, d, there)]))
         St.add(iid, "screw M3 x 8", "#c9ced4", tf.mul(tf.T(*p), D._z_to(d)), sc)
         seats[iid] = ([round(float(x), 2) for x in p], [round(float(x), 3) for x in d])
         return iid
@@ -190,11 +209,12 @@ def launcher(St):
     # screws through the cups of the extension and of the crank: found in the shapes themselves
     for tag, iid, sol in (("ext", "ext", X["crank_extension"][0]), ("crank", "crank", X["hand_crank"][0])):
         M = EX(0.0) if tag == "ext" else CR(th0)
-        got = side_hole(prim.place(sol, tf.mul(tf.inv(R), M)))
+        got = memo("hole " + iid, lambda: side_hole(prim.place(sol, tf.mul(tf.inv(R), M))))
         if got:
             p, d = got
             wsol[iid] = prim.place(sol, M)
             S[tag + " screw"] = screw(f"s:{tag}", tf.apply(R, np.array([p]))[0], Rr @ np.asarray(d, float), [iid])
+    memo.save()
     # electronics box: bar over the computer board 1, motor driver 2 (straight down)
     return dict(P=P, A=A, D=D, W=W, MO=MO, R=R, r=r, dz=dz, S=S, n=n, W0=W0, CR=CR, EX=EX, th0=th0, HW=HW, seats=seats, RG=RG, DR=DR, dart=_dart_place)
 

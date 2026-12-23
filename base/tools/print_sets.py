@@ -275,27 +275,47 @@ def picture(pl, fn, w=1500):
     K.shots(ms, [v])
     im = Image.open(fn).convert("RGB")
     d = ImageDraw.Draw(im)
-    f = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 27)
-    done = []
-    for n, it, s in sorted(pl.placed, key=lambda t: -np.prod(prim.bbox(t[2])[1][:2] - np.array(prim.bbox(t[2])[0][:2]))):
+    f = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 40)
+    from scipy.ndimage import distance_transform_edt
+    marks, done = [], []
+    for n, it, s in pl.placed:
         t = WORDS[it.name]
         if it.qty > 1 and t.endswith("s") and it.name != "lever":
             t = {"spring_pin": "pin", "square_block": "square block", "bumper": "soft bumper", "soft_finger": "soft finger", "winch_idler": "equal gear"}[it.name]
         t = "contact lever" if it.name == "lever" else "equal gear" if it.name == "winch_idler" else t.replace("the ", "", 1)
-        cs = max(s.project().decompose(), key=lambda c: c.area())      # the label sits on material, not in a hole
-        me = np.concatenate([np.asarray(q, float) for q in cs.to_polygons()])
-        x, y = (me[:, 0].min() + me[:, 0].max()) / 2 * k, (K.BED - (me[:, 1].min() + me[:, 1].max()) / 2) * k
+        g = Image.new("L", (w // 4, w // 4), 0)                          # the part seen from above, holes left out: the mark sits in its thickest place
+        gd = ImageDraw.Draw(g)
+        for q in sorted((np.asarray(q, float) for q in s.project().to_polygons()), key=lambda q: -np.prod(np.ptp(q, axis=0))):
+            a = 0.5 * np.sum(q[:, 0] * np.roll(q[:, 1], -1) - np.roll(q[:, 0], -1) * q[:, 1])
+            gd.polygon([(x * k / 4, (K.BED - y) * k / 4) for x, y in q], fill=255 if a > 0 else 0)
+        e = distance_transform_edt(np.pad(np.asarray(g) > 0, 1))
+        yy, xx = np.unravel_index(int(np.argmax(e)), e.shape)
         b = d.textbbox((0, 0), t, font=f, anchor="mm")
-        hw = (b[2] - b[0]) / 2 + 7
-        x = min(max(x, hw + 4), w - hw - 4)
-        y0, j = y, 0
-        while any(abs(x - x2) < hw + h2 + 3 and abs(y - y2) < 36 for x2, y2, h2 in done):
-            j += 1
-            y = y0 + (18 * ((j + 1) // 2)) * (1 if j % 2 else -1)
+        marks.append((t, (xx - 1) * 4.0, (yy - 1) * 4.0, (b[2] - b[0]) / 2 + 9))
+    dots = [(x, y) for _, x, y, _ in marks]
+    for t, x0, y0, hw in sorted(marks, key=lambda m: m[2]):
+        best = None
+        for r_ in range(0, 260, 20):                                     # the nearest free place round the mark
+            for a in range(0, 360, 30) if r_ else (0,):
+                x = min(max(x0 + 1.6 * r_ * math.cos(math.radians(a)), hw + 6), w - hw - 6)
+                y = min(max(y0 + r_ * math.sin(math.radians(a)), 32), w - 32)
+                if any(abs(x - x2) < hw + h2 + 6 and abs(y - y2) < 56 for x2, y2, h2 in done):
+                    continue
+                c = r_ + 60 * sum(abs(x - q[0]) < hw + 6 and abs(y - q[1]) < 34 for q in dots if q != (x0, y0))
+                if best is None or c < best[0]:
+                    best = (c, x, y)
+        _, x, y = best
         done.append((x, y, hw))
-        d.rectangle((x - hw, y - 17, x + hw, y + 17), fill="white", outline="black")
+        if abs(x - x0) > hw or abs(y - y0) > 26:
+            d.line((x0, y0, min(max(x0, x - hw), x + hw), min(max(y0, y - 26), y + 26)), fill="black", width=5)
+            d.ellipse((x0 - 9, y0 - 9, x0 + 9, y0 + 9), fill="black")
+        d.rectangle((x - hw, y - 26, x + hw, y + 26), fill="white", outline="black", width=2)
         d.text((x, y), t, font=f, fill="black", anchor="mm")
     im.save(fn, quality=90)
+
+
+FIRST = dict(hand=("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "hand_crank", "launch_drive_gear"))
+# on the first plate: the whole winch and the first bearing seat. It can be built and tried while the rest prints, and it shows whether the gaps are right
 
 
 def plan(only=None, tries=None):
@@ -304,7 +324,13 @@ def plan(only=None, tries=None):
         if only and k not in only:
             continue
         nm, mat, brim, _ = SETS[k]
-        out[k] = pack(its, brim, tries or TRIES[k], nm, mat)
+        f = [i for i in its if i.name in FIRST.get(k, ())]
+        a = pack(f, brim, 12, nm, mat) if f else []
+        b = pack([i for i in its if i not in f], brim, tries or TRIES[k], nm, mat)
+        out[k] = a + b
+        if a:
+            for i, p in enumerate(out[k]):
+                p.name = f"{nm}_{i + 1}_of_{len(out[k])}" + ("_with_brim" if p.with_brim else "")
         for p in out[k]:
             g = sum(it.solid.volume() for _, it, _ in p.placed) * {"PLA": 1.24, "PPA-CF": 1.2, "TPU": 1.22}[p.material] / 1000
             print(f"{p.name:44s} {g:5.0f} g  {len(p.placed):2d} parts, {'brim' if p.with_brim else 'no brim'}: " + ", ".join(n for n, *_ in p.placed), flush=True)

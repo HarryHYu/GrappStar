@@ -472,7 +472,7 @@ def stage3():
             "The two soft fingers (1) onto the front wall inside the frame (2), 1 screw through the foot of each, straight into the plastic. They look the same and are the same. One will rub on the rim of the drum, the other on the outside of the collar: they stop both from turning by themselves.",
             "Push the end of the line from the groove of the drum (3) through the small hole into its big hole. Tie a thick knot (a figure of eight, twice) and pull it back "
             "until it sits in its pocket. Nothing may stick into the big hole.",
-            "A thin film of vaseline on the screw and on the round parts of the shaft. None on the soft fingers and where they rub: they need the friction.",
+            "A thin film of vaseline on the coarse screw, on the ring at the end of that screw where the collar will stop, and on the round parts of the shaft. **That ring matters: dry, the collar can jam against it under a hard pull and the drum does not come free again.** None on the soft fingers and where they rub: they need the friction.",
             "Hold the drum and the collar (4) side by side in the WIDE space of the frame, teeth to teeth: the drum next to the wall with the big round opening, the collar on the side where the crank will be. (The narrow space between the other two walls stays empty.)",
             "Push the shaft (5) in through the big round opening, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse screw, "
             "then through both walls until the six sided end sticks out on the other side.",
@@ -496,10 +496,11 @@ def stage3():
         ("img", img("bench.jpg"), 90, "The line leaves the TOP of the drum and runs over the board."),
         ("p", "**Keep your feet away from under the bottle and never let the crank go while the bottle hangs: it spins back.** (Later the motor holds it.) Lay the board flat on the table and screw the frame with its front wall to the end of the board: 2 wood screws through the two holes in the front wall. The side with the crank "
               "must be level with the side of the board and of the table, so that the crank can swing past them. Weigh the board down with books. Lead the line over the far end of the board (stick a piece of tape on "
-              "the edge) and tie it to the full 2 litre bottle on the floor. Lift it 20 cm with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend."),
+              "the edge) and tie it to the full 2 litre bottle on the floor. Lift it 20 cm with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend. "
+              "**Then the most important one, ten times:** lift the bottle a little, put it down so that the line is loose, turn the crank clockwise by about a seventh of a turn, and spin the drum with a finger. It must turn freely every time. It stays locked: more vaseline on the coarse screw and on the ring at its end."),
         ("h", "Send back"),
         ("t", [["Test", "Result"], ["1  30 times in and out", "all / failed how often"], ["2  120 g pulls the line off", "yes / no"], ["2  30 g stays", "yes / no"],
-               ["2  after a jerk", "tidy / loose loops"], ["3  5 m wound on", "tidy / jumps over the rim"], ["4  2 kg up and down", "yes / what happened"],
+               ["2  after a jerk", "tidy / loose loops"], ["3  5 m wound on", "tidy / jumps over the rim"], ["4  2 kg up and down", "yes / what happened"], ["4  drum free again after each lift", "10 of 10 / how often not"],
                ["Anything too tight or too loose", ""]], [70, 104]),
         ("p", f"**Passed** when all lines are good. A photo of the drum with the line on it helps. (The free drum should start to turn at about {grams:.0f} g.)"),
     ]
@@ -642,7 +643,7 @@ def stage4():
             "teeth down, all the way to the front. Then push the two soft bumpers (13) onto the square pegs of the two ears of the front rail, 1 screw into each from outside. They press the sled back by about 3 mm: that is on purpose, so that the first tooth of the big gear always finds its gap.",
             "**Winch.** The two square blocks (14) into the pockets in the rail's rear end, the winch over them, its six sided shaft end to the RIGHT, 2 screws from behind (a thin screwdriver or key). The holes do not line up: it is upside down. From now on the sled cannot slide out at the back.",
             "**Deck.** Slide the two deck tiles together from above: the big one is the right side (the motor stands there later), the small one the left, and the two low steps are at the front. Screw them to the board, the four holes round the two bridges first. Lift the launcher's nose a finger's width, slide both feet back under the two "
-            "bridges until they stop, lower the nose: the feet drop behind the two low steps. 1 screw at the front of each foot.",
+            "bridges until they stop, lower the nose: the feet drop behind the two low steps. Now press the nose down hard with your hand: the rear end must not lift at all. It does: take the launcher off, stick a layer of packing tape on top of each foot's rear tab, and try again, layer by layer, until the feet only just go under the bridges. (Every shot kicks the rear up. Without this play the bridges hold it; with play the gears would.) 1 screw at the front of each foot.",
             "**Crank.** Extension (15) onto the six sided end on the left, 1 screw from the side through its cup, then the crank (16) onto the extension, 1 screw from the side as well. Turn the parts until the two holes stand in line.",
         ]),
         ("img", img("feet.jpg"), 80, "One foot: its rear tab is under the bridge, its front edge behind the low step, one screw."),
@@ -650,7 +651,7 @@ def stage4():
               "corner of the deck, close to the right edge; the next 2 kg (sugar, flour, sand in a flat bag) lie under the rail at the rear; the last bottle stands in front of the first. Nothing may touch the yoke or the springs when the sled goes back. Two screw clamps, or a belt pulled tight over the rear of "
               "the deck and round a table, hold just as well. Without weight the rear end jumps up by 2 cm with one spring and by 9 cm with three, just after the dart has gone."),
         ("h", "Test 1: without springs"),
-        ("n", ["Push the sled up and down in the rail with a finger. Let it go: it must slide down to the rear by its own weight, over the whole length. Any tight spot: find it and write it down.",
+        ("n", ["Push the sled up and down in the rail with a finger. Let it go: it must slide down to the rear by its own weight, over the whole length. Tight in the middle, where the two rails meet: the two rails are not quite in line. Put the sled across that joint, loosen all 8 screws of the two side plates by half a turn, move the sled to and fro, and tighten them evenly. Any other tight spot: write it down.",
                "Hold the yoke at the front against the bumpers with one finger from behind. Look at the launcher from its left side and turn the crank COUNTER-CLOCKWISE. After a moment the teeth take the sled: let it go. "
                "The gear pulls it back.",
                "Stop half way and let go of the crank: nothing moves. Turn the crank back: it turns free and the sled stays. (This is the backstop. It must never slip.)",
@@ -672,15 +673,22 @@ def stage4():
                "Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and screw the same way. Then thread a loop of the thin line (about 60 cm, a thick knot) through the whole spring and round both pins, loose: if the steel ever breaks, the line catches the pieces.",
                "**Stop here with the plain plastic parts and go on to \"A shot\".** Only with the strong black parts: the second spring goes on the left side in the same way. A third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both."]),
         ("img", img("spring.jpg"), 68, "One spring on the right side: a pin at each end, a screw from above right behind each flat plate."),
+        ("h", "The 10 minute test, once, before the first shot"),
+        ("p", "By hand only one thing holds the drawn spring: the one-way bearing in the big gear. So let it show that it holds, with nobody near."),
+        ("n", ["Everything as for a shot (read the next part first): free space, glasses, dummy in the half pipe, one spring.",
+               "Draw until the front edge of the yoke is just past the first line. Red bar into the rear window. Mark the yoke's front edge on the rail with a thin pencil line.",
+               "Everybody goes back 3 m, behind the launcher, for 10 minutes.",
+               "Come back from behind and look at the pencil line. **The yoke has moved less than 1 mm: good.** Bar out and shoot the dummy. It has moved more, or it creaks: do not draw it again, shoot the dummy, springs off, send a photo."]),
         ("h", "A shot"),
-        ("p", "Where: outside on grass, or a hall. Free space in front: 15 m, 4 m wide, nobody in it. Launcher on its board on the ground, the heavy crate on the rear of the board. Put the box with the blanket where the "
+        ("p", "Print the two cards from `docs/safety` first and keep them beside you: `TEST_DAY_CARD` and `EMERGENCY_CARD` (an adult fills in the address and the phone numbers)."),
+        ("p", "Where: outside on grass, or a hall, in daylight. Free space in front: **15 m long and 10 m wide** (5 m to each side), nobody in it; 20 m long on a hard floor with three springs. Launcher on its board on the ground, the heavy crate on the rear of the board. Put the box with the blanket where the "
               "dummy should land (table below), then look at the real distance and move it."),
-        ("n", ["Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every screw in.",
+        ("n", ["Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every screw in. Stand a thick board or the side of a strong box upright between the springs and your face; your arm reaches round it.",
                "Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.",
                "Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: "
                "there it would tip the launcher. With every push the dummy goes back by about 5 cm, together with the yoke.",
                "Count the pushes from the moment the dummy moves. The fourth push ends close to the first line, and in the fifth it flies, so go slowly now. Want to stop here? Front edge of the yoke just past the first line, red bar into the rear window. There is "
-               "only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot.",
+               "only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot, and never leave them drawn for more than 10 minutes or in hot sun: the plastic gets soft.",
                "Red bar out. Call \"Shot\". Push on: it flies before this push is over. Your hand is low and far from the springs.",
                "Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground."]),
         ("t", [["Springs", "Moving parts", "Should fly", "Good if between", "Shots"],
@@ -822,7 +830,7 @@ def stage5():
                "Gear stand (1) into its place between the low ridges on the deck, 2 screws.",
                "Winch gear from stage 3 onto the six sided end of the winch's shaft, its smooth hub pointing outward, away from the launcher, 1 screw from the side through its hub into the shaft.",
                "Plenty of vaseline on the three round posts and in the three gears: dry, they eat nearly half of the motor's force. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts and round the hub of the winch gear, and 2 "
-               "screws into the first and the last post. The bar sets the distance to the winch gear: loosen the 2 screws of the stand for a moment, let it find its place, tighten them again. Turn one gear by hand: all three turn, and the winch gear with them.",
+               "screws into the first and the last post. The bar does not want to go on? Never force it. The rear rail with the winch can stand a millimetre too high or too low: loosen the 2 screws of the stand AND the 4 screws that hold the rear rail to the two side plates (2 on each side), put the bar on, then tighten first the rail, then the stand. (Do this now: with the motor in its place you cannot reach the right-hand ones any more.) Turn one gear by hand: all three turn, and the winch gear with them.",
                "Feel every pair of gears: hold one, the other must rattle a tiny bit. No rattle or it runs stiffly: file the teeth lightly where they shine. Do not go on with tight gears."]),
         ("h", "The contact levers"),
         ("img", img("lever.jpg"), 104, "The left lever. The right one is the same, on the other wall."),
@@ -866,7 +874,9 @@ def stage5():
                ["5  Two, then three springs", "part 2, C", f"{a[2][0]:.1f} m (3.2 to 5.2) with about 4.5 A; {a[3][0]:.1f} m (4.4 to 7.0) with about 6 A; 5 shots each"],
                ["6  Pulling", "CALIBRATION.md, 4", "the scale shows what the screen says; the frame of the winch does not bend"]], [52, 34, 88]),
         ("p", "**Does it stand still?** Now it weighs 5 kg: with one or two springs it stands by itself. With three springs the rear end hops about 2 cm just after the dart has gone. That does no harm; screwed to a board it stays down."),
-        ("p", "**Before test 4:** same place, same free space (15 m) and same box with the blanket as in stage 4. Take the tape off the line, lead its end forward through the hole in the yoke and tie it to the dummy: through the hole in the "
+        ("p", "**Before test 3: a string on the fuse plug.** Tie the half of the 20 A fuse plug that comes from the battery to the deck, and a string of 3 m or more to the other half; leave that wire a little loose. Test it with the springs off: motor running, one pull at the string, the motor stops. (If the motor driver itself breaks, it can start the motor and shoot, and the program cannot stop that.) From now on: after every shot and before anybody walks up, pull the string first."),
+        ("p", "**Nothing flies after `fire`? Nobody moves for 2 minutes.** It can still come. Then stop, pull the string, and go and look from behind. The same when it flew but the screen does not say so: no new command before you have looked."),
+        ("p", "**Before test 4:** same place, same free space (15 m long, 10 m wide) and same box with the blanket as in stage 4. Take the tape off the line, lead its end forward through the hole in the yoke and tie it to the dummy: through the hole in the "
               "flat end, a thick knot in the window; pull hard at it once. Before every shot the line must lie straight from the drum to the dummy, no loops. (The line keeps the dart straight in the air, so the real dart never flies without it.)"),
         ("p", "**A look before every shot:** the spring pins, flat plate tight and every screw in. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). "
               "**And before you wind in:** no loop of line hangs over the rim of the drum. If one does, fuse plug out, lay it back by hand."),

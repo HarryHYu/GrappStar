@@ -355,6 +355,7 @@ SW_PRESS = SW_GAP * SW_X / SW_XC + SW_OVER
 SW_B = 8.0                       # lever width
 SW_TAIL = 4.5                    # how far the nub's foot goes on behind the nub (6 cut into the gusset of the right ear once the home place had moved)
 SW_KEY = (12.0, 11.0, 1.5)       # recess round the root screw (both faces, so left and right are the same print)
+SW_SINK = 1.5                    # the head goes this much deeper than the recess (both faces too): without it only 2.2 mm of thread held the lever
 SW_U = dict(seated=144.5, home=181.5)            # nub place along the rail (D59: both moved back with the place where the sled rests now)
 
 
@@ -387,6 +388,8 @@ def lever_solid(P=None):
     for y0, d in ((0.0, 1.0), (SW_B, -1.0)):
         lv = lv - _frustum(kx / 2, kz / 2, kd, 0.0, y0, d)
     lv = lv - prim.cylY(FF.M3_CLEAR_D / 2, -1.0, SW_B + 1.0)
+    for y0, y1 in ((kd - 0.1, kd + SW_SINK), (SW_B - kd - SW_SINK, SW_B - kd + 0.1)):
+        lv = lv - prim.cylY(FF.M3_HEAD_D / 2, y0, y1)
     return prim.tidy(lv - bolt("tap", (SW_XC, SW_B / 2, z0 + 5.5), (0, 0, 1), depth=9.0, horizontal=True))
 
 

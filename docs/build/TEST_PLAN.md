@@ -6,7 +6,8 @@ Every single part has its own test sheet: the base stages in `base/stages` (0 to
 Do them in order. When one fails, stop there, write down what happened, send a photo or a film, and do not try the next one.
 
 **For every test:** battery unplugged before you touch a wire or a gear. From the first spring on: safety glasses for everybody, nobody in front, nobody
-within 2 m beside the launcher, an adult with you. Nothing is ever shot without the rope tied on.
+within 5 m beside the flight path, an adult with you, the two cards `docs/safety/TEST_DAY_CARD.pdf` and `EMERGENCY_CARD.pdf` printed. The real dart is never shot without
+the rope tied on; only the dummy shots with the hand crank (A6) fly without it.
 
 ## A. Each machine alone
 

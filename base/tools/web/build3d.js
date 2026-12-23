@@ -99,27 +99,23 @@ function boxOf(ids) {
 let orb = null, fly = null;
 const corners = (b, L) => { for (let i = 0; i < 8; i++) L.push([i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z]); };
 function goal() {                                  // everything that is there, and the new parts also where they start, inside the picture
-  const [az, el, zoom] = S.v || [50, 25, 1], pts = [];
+  const [az, el, zoom] = S.v || [50, 25, 1], pts = [], must = [];
   pose(1);
   for (const id of S.look && S.look.length ? S.look : here) if (T[id] && T[id].m.visible) corners(boxOf([id]), pts);
-  (S.new || []).forEach(g => { const b = boxOf(g.i); if (b.isEmpty()) return; corners(b, pts); const o = along(g.p, 0).clone(), l = o.length(), far = S.far || 120; if (l > far) o.multiplyScalar(far / l); corners(b.clone().translate(o), pts); });
+  (S.new || []).forEach(g => { const b = boxOf(g.i); if (b.isEmpty()) return; corners(b, must); const o = along(g.p, 0).clone(), l = o.length(), far = S.far || 190; if (l > far) o.multiplyScalar(far / l); corners(b.clone().translate(o), must); });
+  pts.push(...must);
   if (!pts.length) corners(new THREE.Box3(new V3(-50, -50, -50), new V3(50, 50, 50)), pts);
   const a = az * Math.PI / 180, e = el * Math.PI / 180, dir = new V3(Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e));
   const right = new V3(-Math.sin(a), Math.cos(a), 0), up = new V3().crossVectors(dir, right), tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect;
-  const Q = pts.map(p => { va.set(...p); return [va.dot(right), va.dot(up), va.dot(dir)]; });
+  const flat = L => L.map(p => { va.set(...p); return [va.dot(right), va.dot(up), va.dot(dir)]; }), Q = flat(pts), N = flat(must);
   const H = box.clientHeight || 400, mx = th * .93, top = tv * (1 - 44 / H), bot = tv * (1 - 40 / H);   // room for the names above and the button below
-  let cx = 0, cy = 0, r = 60; const cz = Q.reduce((m, q) => m + q[2], 0) / Q.length;
-  {                                                // the smallest distance that holds all points, and the middle that goes with it
-    let lo = 20 + Math.max(...Q.map(q => q[2] - cz)), hi = 20000;
-    for (let k = 0; k < 40; k++) {
-      const d = (lo + hi) / 2; let x0 = -1e9, x1 = 1e9, y0 = -1e9, y1 = 1e9;
-      for (const q of Q) { const w = d - (q[2] - cz); x0 = Math.max(x0, q[0] - mx * w); x1 = Math.min(x1, q[0] + mx * w); y0 = Math.max(y0, q[1] - top * w); y1 = Math.min(y1, q[1] + bot * w); }
-      if (x0 <= x1 && y0 <= y1) { hi = d; cx = (x0 + x1) / 2; cy = (y0 + y1) / 2; } else lo = d;
-    }
-    r = hi;
-  }
+  const cz = Q.reduce((m, q) => m + q[2], 0) / Q.length, mid = (v, a, b) => Math.min(b, Math.max(a, v));
+  const room = (L, d) => { let x0 = -1e9, x1 = 1e9, y0 = -1e9, y1 = 1e9; for (const q of L) { const w = d - (q[2] - cz); x0 = Math.max(x0, q[0] - mx * w); x1 = Math.min(x1, q[0] + mx * w); y0 = Math.max(y0, q[1] - top * w); y1 = Math.min(y1, q[1] + bot * w); } return [x0, x1, y0, y1]; };
+  const fit = L => { let lo = 20 + Math.max(...L.map(q => q[2] - cz)), hi = 20000; for (let k = 0; k < 40; k++) { const d = (lo + hi) / 2, [a, b, e, f] = room(L, d); if (a <= b && e <= f) hi = d; else lo = d; } return hi; };   // the smallest distance that holds all points
+  const all = fit(Q); let r = all / Math.max(1, zoom || 1); if (N.length) r = Math.min(all, Math.max(r, fit(N) * 1.02));   // closer than "everything", but never so close that a new part is cut off
+  const A = room(Q, all); let cx = (A[0] + A[1]) / 2, cy = (A[2] + A[3]) / 2; if (N.length) { const B = room(N, r); cx = mid(cx, B[0], B[1]); cy = mid(cy, B[2], B[3]); }
   const c = new V3().addScaledVector(right, cx).addScaledVector(up, cy).addScaledVector(dir, cz);
-  return { t: c, r: r / Math.max(1, zoom || 1), az: a, el: e };
+  return { t: c, r, az: a, el: e };
 }
 function place(o) {
   orb = o; cam.position.set(o.t.x + o.r * Math.cos(o.el) * Math.cos(o.az), o.t.y + o.r * Math.cos(o.el) * Math.sin(o.az), o.t.z + o.r * Math.sin(o.el));
@@ -142,7 +138,7 @@ function show(c, s, quiet) {
   for (const id of [...here, ...fresh]) item(id);
   for (const id in T) { const t = T[id], vis = fresh.has(id) || here.includes(id), hot = fresh.has(id); t.m.visible = vis; const m = t.m.material; m.color.copy(hot ? HOT.clone().lerp(t.col, .18) : t.col); }
   words(); const g = goal(); tagsMake(); touched = false;
-  if (!same || still || !orb) { place(g); fly = null; } else { let d = g.az - orb.az; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; fly = { a: orb, b: { ...g, az: orb.az + d }, t: performance.now() }; }
+  if (!same || still || !orb || window.B3D_SHOT) { place(g); fly = null; } else { let d = g.az - orb.az; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; fly = { a: orb, b: { ...g, az: orb.az + d }, t: performance.now() }; }
   start(); done[chapter().id] = Math.max(done[chapter().id] || 0, si); save();
   if (!quiet) { const h = '#' + chapter().id + '-' + (si + 1); if (location.hash !== h) try { history.replaceState(null, '', h); } catch (e) {} }
   $('card').scrollTop = 0;
@@ -212,6 +208,11 @@ addEventListener('hashchange', () => { const h = fromHash(); if (h) show(...h, t
 requestAnimationFrame(() => setTimeout(() => {
   const h = fromHash() || [0, Math.min(done[D.ch[0].id] || 0, D.ch[0].steps.length - 1)];
   size(); show(...h, true); size(); new ResizeObserver(size).observe(box); $('load').remove(); requestAnimationFrame(tick);
-  window.B3DAPI = { show: (c, s) => show(c, s), pose, orbit: () => orb, info: () => ({ ci, si, here: here.length, fresh: fresh.size }), n: D.ch.map(c => c.steps.length), draw: () => { R.render(scene, cam); tagsPlace(); } };
+  window.B3DAPI = { show: (c, s) => show(c, s), pose, orbit: () => orb, info: () => ({ ci, si, here: here.length, fresh: fresh.size }), n: D.ch.map(c => c.steps.length), draw: () => { R.render(scene, cam); tagsPlace(); },
+    seen: () => {                                  // for the test: how far the new parts reach, apart and in place, in parts of the picture (inside = -1 .. 1), and how big they are
+      const out = [1e9, -1e9, 1e9, -1e9];
+      for (const f of [0, 1]) { pose(f); cam.updateMatrixWorld(); for (const g of S.new || []) { const b = boxOf(g.i), L = []; if (b.isEmpty()) continue; corners(b, L); for (const c of L) { va.set(...c).project(cam); out[0] = Math.min(out[0], va.x); out[1] = Math.max(out[1], va.x); out[2] = Math.min(out[2], va.y); out[3] = Math.max(out[3], va.y); } } }
+      return out.map(v => +v.toFixed(3));
+    } };
 }, 30));
 }

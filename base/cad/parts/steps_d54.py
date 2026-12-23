@@ -101,7 +101,7 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
              parts=["launch_winch_key_l", "launch_winch_key_r"]),
         dict(stage=134, title="Gear stand and its three gears",
              text="Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. The three equal gears onto the three posts from the "
-                  "motor side, then the long bar over the ends of the posts and round the hub of the winch gear, 2 x M3 x 8 into the first and the last post. The bar sets the distance of the gears: put it on before you tighten the stand. The gears must turn freely "
+                  "motor side, then the long bar over the ends of the posts and round the hub of the winch gear, 2 x M3 x 8 into the first and the last post. The bar sets the distance of the gears: put it on before you tighten the stand. If it does not go on by itself, loosen the 4 screws of the rear rail as well, put it on, tighten the rail, then the stand. The gears must turn freely "
                   "and mesh with the winch gear.",
              parts=["winch_bracket", "winch_idler_1", "winch_idler_2", "winch_idler_3", "winch_idler_bar"]),
         dict(stage=140, title="Drive disc and new cover on the wiper motor",

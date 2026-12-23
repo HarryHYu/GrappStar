@@ -13,7 +13,7 @@ What we chose ourselves: the colours, how shiny the plastic is, the soil, the gr
 | launcher.jpg | The launcher drawn and ready to fire, with the dart in its half pipe. |
 | launcher_motor.jpg | The launcher from the motor side, with its gears. |
 | winch.jpg | The winch with the line on its drum, close up. |
-| flight.jpg | The dart in the air, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. |
+| flight.jpg | The dart in the air, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. The far part of the line is drawn thicker so that you can still see it. |
 | drills.jpg | The dart in the soil from the side, with its leg swung over. |
 | dart_studio.jpg | The dart alone, folded the way it flies. |
 | dart_exploded.jpg | The dart taken apart. The wires are left out. |

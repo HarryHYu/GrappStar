@@ -1,0 +1,605 @@
+{
+ "note": "calculated before any pull, newtons",
+ "unit": "N",
+ "pieces": {
+  "thick_stick": {
+   "sand_dry": {
+    "best": 3.9,
+    "low": 1.8,
+    "high": 10.0,
+    "method1": 2.6,
+    "method2": 2.8
+   },
+   "sand_damp": {
+    "best": 21.0,
+    "low": 5.9,
+    "high": 40.0,
+    "method1": 21.0,
+    "method2": 5.9
+   },
+   "bed_dug": {
+    "best": 20.0,
+    "low": 6.4,
+    "high": 37.0,
+    "method1": 20.0,
+    "method2": 6.4
+   },
+   "loam_settled": {
+    "best": 60.0,
+    "low": 15.0,
+    "high": 110.0,
+    "method1": 60.0,
+    "method2": 15.0
+   },
+   "lawn_hard": {
+    "best": 150.0,
+    "low": 34.0,
+    "high": 280.0,
+    "method1": 150.0,
+    "method2": 34.0
+   }
+  },
+  "long_screw": {
+   "sand_dry": {
+    "best": 3.9,
+    "low": 1.8,
+    "high": 10.0,
+    "method1": 2.6,
+    "method2": 2.8
+   },
+   "sand_damp": {
+    "best": 21.0,
+    "low": 4.3,
+    "high": 40.0,
+    "method1": 21.0,
+    "method2": 5.9
+   },
+   "bed_dug": {
+    "best": 20.0,
+    "low": 4.7,
+    "high": 37.0,
+    "method1": 20.0,
+    "method2": 6.4
+   },
+   "loam_settled": {
+    "best": 60.0,
+    "low": 11.0,
+    "high": 110.0,
+    "method1": 60.0,
+    "method2": 15.0
+   },
+   "lawn_hard": {
+    "best": 150.0,
+    "low": 25.0,
+    "high": 280.0,
+    "method1": 150.0,
+    "method2": 34.0
+   }
+  },
+  "wide_screw": {
+   "sand_dry": {
+    "best": 2.1,
+    "low": 0.83,
+    "high": 6.3,
+    "method1": 1.4,
+    "method2": 1.7
+   },
+   "sand_damp": {
+    "best": 14.0,
+    "low": 2.2,
+    "high": 27.0,
+    "method1": 14.0,
+    "method2": 4.3
+   },
+   "bed_dug": {
+    "best": 14.0,
+    "low": 2.6,
+    "high": 26.0,
+    "method1": 14.0,
+    "method2": 5.0
+   },
+   "loam_settled": {
+    "best": 42.0,
+    "low": 6.5,
+    "high": 78.0,
+    "method1": 42.0,
+    "method2": 13.0
+   },
+   "lawn_hard": {
+    "best": 110.0,
+    "low": 15.0,
+    "high": 190.0,
+    "method1": 110.0,
+    "method2": 28.0
+   }
+  },
+  "thin_stick": {
+   "sand_dry": {
+    "best": 1.5,
+    "low": 0.69,
+    "high": 4.8,
+    "method1": 1.0,
+    "method2": 0.97
+   },
+   "sand_damp": {
+    "best": 10.0,
+    "low": 2.4,
+    "high": 21.0,
+    "method1": 10.0,
+    "method2": 2.4
+   },
+   "bed_dug": {
+    "best": 9.8,
+    "low": 2.7,
+    "high": 19.0,
+    "method1": 9.8,
+    "method2": 2.7
+   },
+   "loam_settled": {
+    "best": 30.0,
+    "low": 6.7,
+    "high": 56.0,
+    "method1": 30.0,
+    "method2": 6.7
+   },
+   "lawn_hard": {
+    "best": 78.0,
+    "low": 15.0,
+    "high": 140.0,
+    "method1": 78.0,
+    "method2": 15.0
+   }
+  },
+  "dart_drill": {
+   "sand_dry": {
+    "best": 1.5,
+    "low": 0.54,
+    "high": 4.8,
+    "method1": 1.0,
+    "method2": 0.97
+   },
+   "sand_damp": {
+    "best": 10.0,
+    "low": 1.5,
+    "high": 21.0,
+    "method1": 10.0,
+    "method2": 2.4
+   },
+   "bed_dug": {
+    "best": 9.8,
+    "low": 1.8,
+    "high": 19.0,
+    "method1": 9.8,
+    "method2": 2.7
+   },
+   "loam_settled": {
+    "best": 30.0,
+    "low": 4.5,
+    "high": 56.0,
+    "method1": 30.0,
+    "method2": 6.7
+   },
+   "lawn_hard": {
+    "best": 78.0,
+    "low": 10.0,
+    "high": 140.0,
+    "method1": 78.0,
+    "method2": 15.0
+   }
+  },
+  "plate": {
+   "sand_dry": {
+    "best": 23.0,
+    "low": 12.0,
+    "high": 54.0,
+    "method1": 23.0,
+    "method2": 20.0
+   },
+   "sand_damp": {
+    "best": 82.0,
+    "low": 18.0,
+    "high": 150.0,
+    "method1": 82.0,
+    "method2": 30.0
+   },
+   "bed_dug": {
+    "best": 85.0,
+    "low": 15.0,
+    "high": 160.0,
+    "method1": 85.0,
+    "method2": 26.0
+   },
+   "loam_settled": {
+    "best": 230.0,
+    "low": 33.0,
+    "high": 430.0,
+    "method1": 230.0,
+    "method2": 55.0
+   },
+   "lawn_hard": {
+    "best": 570.0,
+    "low": 65.0,
+    "high": 1000.0,
+    "method1": 570.0,
+    "method2": 110.0
+   }
+  },
+  "flat_plough": {
+   "sand_dry": {
+    "best": 3.8,
+    "low": 0.38,
+    "high": 9.6,
+    "method1": 3.3,
+    "method2": 4.3
+   },
+   "sand_damp": {
+    "best": 9.5,
+    "low": 1.7,
+    "high": 26.0,
+    "method1": 9.5,
+    "method2": null
+   },
+   "bed_dug": {
+    "best": 10.0,
+    "low": 1.8,
+    "high": 26.0,
+    "method1": 10.0,
+    "method2": null
+   },
+   "loam_settled": {
+    "best": 27.0,
+    "low": 0.0,
+    "high": 67.0,
+    "method1": 27.0,
+    "method2": null
+   },
+   "lawn_hard": {
+    "best": 65.0,
+    "low": 0.0,
+    "high": 150.0,
+    "method1": 65.0,
+    "method2": null
+   }
+  },
+  "folded_plough": {
+   "sand_dry": {
+    "best": 3.9,
+    "low": 0.38,
+    "high": 9.6,
+    "method1": 3.3,
+    "method2": 4.5
+   },
+   "sand_damp": {
+    "best": 9.5,
+    "low": 1.7,
+    "high": 26.0,
+    "method1": 9.5,
+    "method2": null
+   },
+   "bed_dug": {
+    "best": 10.0,
+    "low": 1.8,
+    "high": 26.0,
+    "method1": 10.0,
+    "method2": null
+   },
+   "loam_settled": {
+    "best": 27.0,
+    "low": 0.0,
+    "high": 67.0,
+    "method1": 27.0,
+    "method2": null
+   },
+   "lawn_hard": {
+    "best": 65.0,
+    "low": 0.0,
+    "high": 150.0,
+    "method1": 65.0,
+    "method2": null
+   }
+  }
+ },
+ "extra": {
+  "thick_stick_55_deep": {
+   "sand_dry": {
+    "best": 1.6,
+    "low": 0.72,
+    "high": 4.9,
+    "method1": 1.1,
+    "method2": 1.2
+   },
+   "sand_damp": {
+    "best": 11.0,
+    "low": 3.1,
+    "high": 22.0,
+    "method1": 11.0,
+    "method2": 3.1
+   },
+   "bed_dug": {
+    "best": 11.0,
+    "low": 3.6,
+    "high": 21.0,
+    "method1": 11.0,
+    "method2": 3.6
+   },
+   "loam_settled": {
+    "best": 33.0,
+    "low": 9.0,
+    "high": 61.0,
+    "method1": 33.0,
+    "method2": 9.0
+   },
+   "lawn_hard": {
+    "best": 85.0,
+    "low": 20.0,
+    "high": 150.0,
+    "method1": 85.0,
+    "method2": 20.0
+   }
+  },
+  "dart_drill_leaning_50": {
+   "sand_dry": {
+    "method1": 0.5,
+    "method2": 0.7
+   },
+   "sand_damp": {
+    "method1": 2.3,
+    "method2": 2.2
+   },
+   "bed_dug": {
+    "method1": 2.9,
+    "method2": 2.8
+   },
+   "loam_settled": {
+    "method1": 7.7,
+    "method2": 7.2
+   },
+   "lawn_hard": {
+    "method1": 18.2,
+    "method2": 16.4
+   }
+  }
+ },
+ "strength": {
+  "thick_stick": {
+   "reaches_15_MPa_at_N": 342,
+   "soil": "sand_dry",
+   "formula": "hansen",
+   "depth_mm": 38,
+   "marked_kg": 15,
+   "marked_N": 147
+  },
+  "long_screw": {
+   "reaches_15_MPa_at_N": 163,
+   "soil": "sand_dry",
+   "formula": "hansen",
+   "depth_mm": 38,
+   "marked_kg": 15,
+   "marked_N": 147
+  },
+  "wide_screw": {
+   "reaches_15_MPa_at_N": 233,
+   "soil": "sand_dry",
+   "formula": "hansen",
+   "depth_mm": 25,
+   "marked_kg": 15,
+   "marked_N": 147
+  },
+  "thin_stick": {
+   "reaches_15_MPa_at_N": 88,
+   "soil": "sand_dry",
+   "formula": "hansen",
+   "depth_mm": 31,
+   "marked_kg": 8,
+   "marked_N": 78
+  },
+  "dart_drill": {
+   "reaches_15_MPa_at_N": 18,
+   "soil": "sand_dry",
+   "formula": "hansen",
+   "depth_mm": 39,
+   "marked_kg": 5,
+   "marked_N": 49
+  }
+ },
+ "strength_blades_MPa": {
+  "plate_at_the_holes": 8.5,
+  "flat_plough_blade": 5.5,
+  "folded_plough_blade": 9.9,
+  "plough_arm_pulled_sideways_to_itself": 1.8
+ },
+ "ratios": {
+  "long_screw/wide_screw": {
+   "sand_dry": {
+    "best": 1.83,
+    "low": 1.33,
+    "high": 2.11,
+    "method1": 1.83,
+    "method2": 1.62
+   },
+   "sand_damp": {
+    "best": 1.51,
+    "low": 1.15,
+    "high": 1.77,
+    "method1": 1.51,
+    "method2": 1.37
+   },
+   "bed_dug": {
+    "best": 1.42,
+    "low": 1.08,
+    "high": 1.66,
+    "method1": 1.42,
+    "method2": 1.27
+   },
+   "loam_settled": {
+    "best": 1.43,
+    "low": 1.06,
+    "high": 1.67,
+    "method1": 1.43,
+    "method2": 1.23
+   },
+   "lawn_hard": {
+    "best": 1.43,
+    "low": 1.04,
+    "high": 1.68,
+    "method1": 1.43,
+    "method2": 1.2
+   }
+  },
+  "long_screw/thick_stick": {
+   "sand_dry": {
+    "best": 1.0,
+    "low": 0.63,
+    "high": 1.15,
+    "method1": 1.0,
+    "method2": 1.0
+   },
+   "sand_damp": {
+    "best": 1.0,
+    "low": 0.63,
+    "high": 1.15,
+    "method1": 1.0,
+    "method2": 1.0
+   },
+   "bed_dug": {
+    "best": 1.0,
+    "low": 0.63,
+    "high": 1.15,
+    "method1": 1.0,
+    "method2": 1.0
+   },
+   "loam_settled": {
+    "best": 1.0,
+    "low": 0.63,
+    "high": 1.15,
+    "method1": 1.0,
+    "method2": 1.0
+   },
+   "lawn_hard": {
+    "best": 1.0,
+    "low": 0.63,
+    "high": 1.15,
+    "method1": 1.0,
+    "method2": 1.0
+   }
+  },
+  "dart_drill/thin_stick": {
+   "sand_dry": {
+    "best": 1.0,
+    "low": 0.52,
+    "high": 1.15,
+    "method1": 1.0,
+    "method2": 1.0
+   },
+   "sand_damp": {
+    "best": 1.0,
+    "low": 0.52,
+    "high": 1.15,
+    "method1": 1.0,
+    "method2": 1.0
+   },
+   "bed_dug": {
+    "best": 1.0,
+    "low": 0.52,
+    "high": 1.15,
+    "method1": 1.0,
+    "method2": 1.0
+   },
+   "loam_settled": {
+    "best": 1.0,
+    "low": 0.52,
+    "high": 1.15,
+    "method1": 1.0,
+    "method2": 1.0
+   },
+   "lawn_hard": {
+    "best": 1.0,
+    "low": 0.52,
+    "high": 1.15,
+    "method1": 1.0,
+    "method2": 1.0
+   }
+  },
+  "thick_stick/thin_stick": {
+   "sand_dry": {
+    "best": 2.57,
+    "low": 1.87,
+    "high": 3.33,
+    "method1": 2.57,
+    "method2": 2.9
+   },
+   "sand_damp": {
+    "best": 2.0,
+    "low": 1.7,
+    "high": 3.02,
+    "method1": 2.0,
+    "method2": 2.51
+   },
+   "bed_dug": {
+    "best": 2.03,
+    "low": 1.74,
+    "high": 2.78,
+    "method1": 2.03,
+    "method2": 2.35
+   },
+   "loam_settled": {
+    "best": 1.99,
+    "low": 1.71,
+    "high": 2.67,
+    "method1": 1.99,
+    "method2": 2.28
+   },
+   "lawn_hard": {
+    "best": 1.97,
+    "low": 1.69,
+    "high": 2.6,
+    "method1": 1.97,
+    "method2": 2.24
+   }
+  }
+ },
+ "long_screw_strength": {
+  "sand_dry": {
+   "arm_mm": 73,
+   "alone_one_N": 10,
+   "alone_pair_kg": 1.9,
+   "with_rod_pair_kg": 12.5,
+   "rod_MPa_at_4_kg": 192
+  },
+  "sand_damp": {
+   "arm_mm": 64,
+   "alone_one_N": 11,
+   "alone_pair_kg": 2.2,
+   "with_rod_pair_kg": 14.2,
+   "rod_MPa_at_4_kg": 170
+  },
+  "bed_dug": {
+   "arm_mm": 60,
+   "alone_one_N": 11,
+   "alone_pair_kg": 2.3,
+   "with_rod_pair_kg": 15.1,
+   "rod_MPa_at_4_kg": 159
+  },
+  "loam_settled": {
+   "arm_mm": 58,
+   "alone_one_N": 12,
+   "alone_pair_kg": 2.4,
+   "with_rod_pair_kg": 15.7,
+   "rod_MPa_at_4_kg": 153
+  },
+  "lawn_hard": {
+   "arm_mm": 56,
+   "alone_one_N": 12,
+   "alone_pair_kg": 2.5,
+   "with_rod_pair_kg": 16.2,
+   "rod_MPa_at_4_kg": 148
+  }
+ },
+ "check_against_project": {
+  "sand_dry": 6.8,
+  "sand_damp": 31.1,
+  "bed_dug": 28.7,
+  "loam_settled": 86.7,
+  "lawn_hard": 223.7
+ }
+}

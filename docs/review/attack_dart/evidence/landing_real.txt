@@ -1,0 +1,34 @@
+q 0.15 v 6.1 body 48 nose down: arm 0.09 N m, cells 68 g, contact open in all 448 ms (weak spring) 448 (strong), left open by 2.1 / 2.1 mm, ends at 123 deg
+q 0.15 v 6.1 body 55 nose down: arm 0.10 N m, cells 69 g, contact open in all 175 ms (weak spring) 171 (strong), left open by 0.0 / 0.0 mm, ends at 182 deg
+q 0.15 v 6.1 body 62 nose down: arm 0.53 N m, cells 70 g, contact open in all 448 ms (weak spring) 448 (strong), left open by 2.0 / 0.8 mm, ends at 359 deg
+q 0.15 v 6.1 body 70 nose down: arm 0.26 N m, cells 75 g, contact open in all 448 ms (weak spring) 448 (strong), left open by 2.1 / 2.1 mm, ends at 718 deg
+q 0.15 v 6.1 body 78 nose down: arm 0.09 N m, cells 78 g, contact open in all 448 ms (weak spring) 224 (strong), left open by 2.1 / 0.6 mm, ends at 884 deg
+q 0.15 v 7.3 body 48 nose down: arm 0.10 N m, cells 86 g, contact open in all 449 ms (weak spring) 448 (strong), left open by 2.1 / 2.1 mm, ends at 107 deg
+q 0.15 v 7.3 body 55 nose down: arm 0.36 N m, cells 86 g, contact open in all 448 ms (weak spring) 265 (strong), left open by 1.0 / 0.0 mm, ends at 360 deg
+q 0.15 v 7.3 body 62 nose down: arm 0.10 N m, cells 84 g, contact open in all 374 ms (weak spring) 371 (strong), left open by 0.0 / 0.0 mm, ends at 613 deg
+q 0.15 v 7.3 body 70 nose down: arm 0.10 N m, cells 86 g, contact open in all 448 ms (weak spring) 448 (strong), left open by 2.1 / 2.0 mm, ends at 853 deg
+q 0.15 v 7.3 body 78 nose down: arm 0.09 N m, cells 88 g, contact open in all 55 ms (weak spring) 53 (strong), left open by 0.0 / 0.0 mm, ends at 1125 deg
+q 0.5 v 6.1 body 48 nose down: arm 0.69 N m, cells 147 g, contact open in all 226 ms (weak spring) 217 (strong), left open by 0.6 / 0.0 mm, ends at 180 deg
+q 0.5 v 6.1 body 55 nose down: arm 0.32 N m, cells 150 g, contact open in all 277 ms (weak spring) 275 (strong), left open by 0.4 / 0.2 mm, ends at 360 deg
+q 0.5 v 6.1 body 62 nose down: arm 0.25 N m, cells 157 g, contact open in all 449 ms (weak spring) 449 (strong), left open by 2.1 / 2.1 mm, ends at 529 deg
+q 0.5 v 6.1 body 70 nose down: arm 0.26 N m, cells 168 g, contact open in all 449 ms (weak spring) 449 (strong), left open by 2.1 / 2.1 mm, ends at 797 deg
+q 0.5 v 6.1 body 78 nose down: arm 0.25 N m, cells 162 g, contact open in all 410 ms (weak spring) 410 (strong), left open by 0.0 / 0.0 mm, ends at 1009 deg
+q 0.5 v 7.3 body 48 nose down: arm 0.32 N m, cells 165 g, contact open in all 449 ms (weak spring) 202 (strong), left open by 1.0 / 0.0 mm, ends at 180 deg
+q 0.5 v 7.3 body 55 nose down: arm 0.34 N m, cells 175 g, contact open in all 449 ms (weak spring) 449 (strong), left open by 2.1 / 2.1 mm, ends at 360 deg
+q 0.5 v 7.3 body 62 nose down: arm 0.28 N m, cells 176 g, contact open in all 245 ms (weak spring) 244 (strong), left open by 0.0 / 0.0 mm, ends at 629 deg
+q 0.5 v 7.3 body 70 nose down: arm 0.27 N m, cells 173 g, contact open in all 219 ms (weak spring) 218 (strong), left open by 2.1 / 2.1 mm, ends at 1163 deg
+q 0.5 v 7.3 body 78 nose down: arm 0.28 N m, cells 185 g, contact open in all 449 ms (weak spring) 449 (strong), left open by 2.1 / 2.1 mm, ends at 1348 deg
+q 1.5 v 6.1 body 48 nose down: arm 0.87 N m, cells 208 g, contact open in all 450 ms (weak spring) 317 (strong), left open by 0.6 / 0.1 mm, ends at 180 deg
+q 1.5 v 6.1 body 55 nose down: arm 0.49 N m, cells 245 g, contact open in all 249 ms (weak spring) 249 (strong), left open by 0.6 / 0.4 mm, ends at 360 deg
+q 1.5 v 6.1 body 62 nose down: arm 0.45 N m, cells 307 g, contact open in all 450 ms (weak spring) 450 (strong), left open by 2.1 / 2.1 mm, ends at 411 deg
+q 1.5 v 6.1 body 70 nose down: arm 0.40 N m, cells 322 g, contact open in all 450 ms (weak spring) 450 (strong), left open by 2.1 / 2.1 mm, ends at 742 deg
+q 1.5 v 6.1 body 78 nose down: arm 0.35 N m, cells 321 g, contact open in all 391 ms (weak spring) 391 (strong), left open by 0.0 / 0.0 mm, ends at 1003 deg
+q 1.5 v 7.3 body 48 nose down: arm 0.58 N m, cells 265 g, contact open in all 369 ms (weak spring) 336 (strong), left open by 0.0 / 0.0 mm, ends at 183 deg
+q 1.5 v 7.3 body 55 nose down: arm 0.53 N m, cells 288 g, contact open in all 450 ms (weak spring) 450 (strong), left open by 2.1 / 2.1 mm, ends at 360 deg
+q 1.5 v 7.3 body 62 nose down: arm 0.52 N m, cells 361 g, contact open in all 259 ms (weak spring) 259 (strong), left open by 0.0 / 0.0 mm, ends at 631 deg
+q 1.5 v 7.3 body 70 nose down: arm 0.46 N m, cells 369 g, contact open in all 379 ms (weak spring) 378 (strong), left open by 2.1 / 1.2 mm, ends at 1166 deg
+q 1.5 v 7.3 body 78 nose down: arm 0.41 N m, cells 352 g, contact open in all 166 ms (weak spring) 166 (strong), left open by 0.0 / 0.0 mm, ends at 1348 deg
+
+real	0m9.991s
+user	0m37.474s
+sys	0m0.036s

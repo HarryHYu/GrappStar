@@ -1,0 +1,23 @@
+{
+ "photos": 1279,
+ "somebody taller than a quarter of the picture": {
+  "photos": 689,
+  "suggestion refused": 686,
+  "not refused": 3
+ },
+ "somebody smaller, over a tenth": {
+  "photos": 109,
+  "suggestion refused": 102,
+  "not refused": 7
+ },
+ "somebody smaller than a tenth": {
+  "photos": 62,
+  "suggestion refused": 46,
+  "not refused": 16
+ },
+ "nobody": {
+  "photos": 419,
+  "suggestion refused": 59,
+  "not refused": 360
+ }
+}

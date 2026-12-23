@@ -9,15 +9,18 @@ OUT = os.path.join(os.path.dirname(HERE), 'media')
 IN = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'docs', 'media')
 # picture in docs/media : (name on the site, width, quality)
 PICTURES = {
-    'hero': ('photo-hero', 1920, 80), 'hero_tall': ('photo-hero-tall', 1080, 78), 'dart_studio': ('photo-dart', 1920, 90), 'dart_exploded': ('photo-parts', 1800, 82), 'dart_cut': ('photo-cut', 1920, 86), 'flight': ('photo-flight', 1920, 82),
-    'drills': ('photo-drills', 1600, 80), 'launcher': ('photo-launcher', 1920, 80), 'launcher_studio': ('photo-launcher-studio', 1600, 84), 'launcher_motor': ('photo-motor', 1600, 80),
-    'winch': ('photo-winch', 1600, 80), 'next_concept': ('next-concept', 1800, 82),
+    'hero': ('photo-hero', 1920, 80), 'hero_tall': ('photo-hero-tall', 1080, 78), 'dart_studio': ('photo-dart', 1920, 90), 'dart_cut': ('photo-cut', 1920, 86), 'flight': ('photo-flight', 1920, 82),
+    'launcher': ('photo-launcher', 1920, 80), 'launcher_night': ('photo-night', 1800, 84), 'rover_hero': ('photo-rover', 1920, 80), 'drill_macro': ('photo-earth', 1800, 80),
+    'winch': ('photo-winch', 1600, 80), 'next_ways': ('next-ways', 1200, 84),
 }
 # film : its pictures at 24 a second (docs/media/src/farm.sh list)
 FILMS = {'cut15': 360, 'turn_dart': 168, 'turn_launcher': 168, 'a_draw': 156, 'b_shot': 144, 'c_flight': 120, 'd_righting': 192, 'e_drills': 168, 'f_pull': 168, 'g_home': 180, 'h_build_dart': 240,
-         'i_build_launcher': 288, 'j_gears': 168, 'k_glass': 192}
+         'i_build_launcher': 288, 'j_gears': 168, 'k_glass': 192, 'm_glass_launcher': 192}
+# second versions (the launcher on a stand-in rover, finer ground): as soon as docs/media/film/NAME2.mp4 is there it takes the place of NAME
+# g_home2 is not used: the dart is tiny in it and hardly anything moves for 5 s; g_home3 (close camera) takes its place
+SECOND = {n: n + '2' for n in ('b_shot', 'c_flight', 'f_pull', 'h_build_dart', 'i_build_launcher') if os.path.exists(f'{IN}/film/{n}2.mp4')}
 SHOWN = [n for n in FILMS if n not in ('turn_dart',)]       # turn_dart is only used as a head
-POSTER = {'d_righting': 120, 'g_home': 60, 'h_build_dart': 239, 'i_build_launcher': 287, 'j_gears': 96, 'k_glass': 70}     # which picture stands there before the film runs
+POSTER = {'d_righting': 120, 'g_home': 60, 'h_build_dart': 239, 'i_build_launcher': 287, 'j_gears': 96, 'k_glass': 70, 'm_glass_launcher': 0}     # which picture stands there before the film runs
 LIMIT = 2_000_000                                     # bytes for one film
 # the moving head of a page: name on the site : (film, piece of its 1920 x 1080 picture (width, height, left, top) or None, does it run in a circle).
 # Makes films/NAME.mp4, films/NAME_small.mp4 for phones, and NAME.webp, a still of the picture on which the film ends (or begins, if it runs in a circle).
@@ -44,6 +47,8 @@ for name, (to, width, q) in PICTURES.items():
 
 def source(name):
     """The finished film, or its pieces if they are all there and newer: [files], or []."""
+    if name in SECOND:
+        return [f'{IN}/film/{SECOND[name]}.mp4']
     whole, at, out = f'{IN}/film/{name}.mp4', 0, []
     parts = {}
     for f in os.listdir(f'{IN}/film/parts') if os.path.isdir(f'{IN}/film/parts') else []:
@@ -80,7 +85,7 @@ for name in FILMS:
     src, b = source(name), f'{OUT}/films/{name}.mp4'
     if src and any(newer(f, b) for f in src) and name in SHOWN:
         h264(src, "scale=1280:-2", b, LIMIT, sound=True)
-        j, k = f'{IN}/film/{name}.jpg', f'{OUT}/films/{name}.jpg'
+        j, k = f'{IN}/film/{SECOND.get(name, name)}.jpg', f'{OUT}/films/{name}.jpg'
         at = POSTER.get(name, 0)
         if os.path.exists(j):
             im = Image.open(j).convert('RGB')

@@ -2,6 +2,8 @@
 
 **OLD. Do not use the distances and safety rules below.** They belong to a launcher and a dart that are not built any more. On a test day only `docs/safety/TEST_DAY_CARD.md` counts: free zone 20 m long and 10 m wide, everybody else 3 m behind. The ideas for the camera can still help.
 
+**Outdated, see [FILMING_PLAN_2.md](FILMING_PLAN_2.md).**
+
 What to film, from where and with which settings, so the footage shows the system working and gives the numbers
 the project report still needs (`docs/report/GrappStar_Report.md` sections 7 and 9). The test stages are the ones in
 `docs/build/TEST_PLAN.md` and the report's section 7: bench (dart, then base), then the field. Version 8 Dec 2026, for

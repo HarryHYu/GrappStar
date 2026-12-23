@@ -4,7 +4,7 @@ One question, one printer, one luggage scale, one garden. All force values below
 
 | | Question | For | Against |
 |---|---|---|---|
-| **1. Chosen** | Pulled **level**, does a printed screw hold more than a plain peg of the **same outside width and depth**? Do two classic formulas foresee it? | Eight cheap prints (about 190 g a set). A yes, a no and a "the same" are all useful. Two clear predictions: ratio 1 if the outside width counts, about 0.81 if only the core counts. The dart of this project hangs on the answer | Needs about 25 m2 of ground and 120 pulls |
+| **1. Chosen** | Pulled **level**, does a printed screw hold more than a plain peg of the **same outside width and depth**? Do two classic formulas foresee it? | Eight cheap prints (about 190 g a set). A yes, a no and a "the same" are all useful. Two clear predictions: ratio 1 if the outside width counts, about 0.81 if only the core counts. The dart of this project hangs on the answer | Needs about 25 m2 of ground and 120 pulls. There is a first step for one morning: ONE_MORNING.md |
 | 2 | How much does the hold of one and the same peg change with rain and drying over four weeks? | Only one pin and a scale. Useful for everybody who plants a tent or a sensor | The weather decides, not you. No lot is possible, so cause and chance are hard to tell apart |
 | 3 | Small self drilling anchor (the dart) against a plough of the same weight, in soil that sticks together | **The strongest question about this project.** Another check of the project found no published pulls of this kind (about ten searches, English only). The table is useful whichever anchor wins | The dart must first be finished, and its drills must bite: nobody has tried. The test sheet must first be made fair to the plough (below). One student journal does not take papers that only compare inventions |
 
@@ -16,6 +16,7 @@ Number 3 says more about this project. Number 1 can be done **now**, with eight 
 
 ## Why number 1
 
+- **Published results point two ways.** Pressed down, a threaded pile breaks the soil outside its thread, as if it were a full pile. Pulled level in sand, one deep plate adds nothing to its shaft. A pin with a full thread, pulled level, lies between the two (sources 25 and 26, summaries only).
 - **It has a real gap, as far as we searched.** The papers we opened that set screws or fins against a bare shaft kept the **inner** width the same. The one with plates or fins was then also the wider one. So they cannot say whether shape or width helped. See RELATED_WORK.md. This is not proof that nobody did it. Search again.
 - **It is fair.** Same outside width, same depth, same plastic, same point, same soil, places drawn by lot.
 - **It checks itself.** Two pins in each half are pulled straight up. There the thread should clearly win. If it does not, the test was done badly.

@@ -1,10 +1,10 @@
 # The garden pull test
 
-**Why:** every number for our ground anchors is calculated. Nothing has ever been pulled out of real soil. One afternoon with eight printed pieces and a luggage scale changes that. The predictions on page 3 were written down before any pull, so your pulls can prove them wrong. That would be a good result too.
+**Why:** every number for our ground anchors is calculated. Nothing has ever been pulled out of real soil. One day with eight printed pieces and a luggage scale changes that. The predictions on page 3 were written down before any pull, so your pulls can prove them wrong. That would be a good result too.
 
 <img src="img/pieces.png" width="660" alt="The eight pieces: thick stick, long screw, wide screw, thin stick, dart's drill, plate, flat plough, folded plough">
 
-**Fair comparison.** The blue and yellow pieces all show the soil the same front: 20 cm². The two green ones show a smaller front, equal to each other. Both ploughs weigh about the same. So a difference comes from the shape and the depth, not from the size. The dart's drill has the thread of our newest dart. Here you turn it by hand and pull it upright. In the dart two of them lean, so this does not measure the dart itself.
+**Fair comparison.** The blue and yellow pieces all show the soil the same front: 20 cm². The two green ones show a smaller front, equal to each other. Both ploughs weigh about the same (solid: 3 g apart). So a difference comes from the shape and the depth, not from the size. The dart's drill has the thread of our newest dart. Here you turn it by hand and pull it upright. In the dart two of them lean, so this does not measure the dart itself.
 
 ## 1. Print
 
@@ -12,9 +12,9 @@
 
 - File: **GARDEN_PULL_TEST_plate_PLA.3mf**. One plate. Everything already stands the right way, do not turn it.
 - Plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, **15 % grid** inside, **brim 5 mm**, **no supports**.
-- About **3.7 hours and 121 g** (from a slicing program, not from your printer). Your printer shows its own time.
+- About **3.7 hours and 121 g** (from a slicing program, not from your printer). Your printer shows its own time. **Printing it solid (100 %) is fine too:** 4.9 hours, 191 g. The stop numbers stay the same, they count only the outer walls. Never mix solid and light pieces in one test.
 - Cut off the brim, and the thin foot under the folded plough.
-- The number on each piece is where you **stop pulling**. It is calculated with a careful value for PLA, nobody has broken one yet.
+- The number on each piece is where you **stop pulling** (thin stick: already at 5 kg, see section 5). It is calculated with a careful value for PLA, nobody has broken one yet.
 - **The dart's drill needs a nail inside:** 3 mm thick, 75 mm long. Turn the drill in first, then push the nail into the hole in the head. Without a nail stop at 1.5 kg.
 
 ## 2. You need
@@ -44,28 +44,28 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 
 **Sticks and screws.** Hammer the sticks in upright, with the wood on top, down to the ring mark. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits between the ground and the head (7 mm). Do not wobble, do not turn back.
 
-<img src="img/how_upright.png" width="395" alt="A screw in the ground, the cord in its groove, the scale on a board">
+<img src="img/how_upright.png" width="345" alt="A screw in the ground, the cord in its groove, the scale on a board">
 
 **Plate.** Push the spade 8 cm straight down and rock it once. Thread the cord through both holes. Put the plate in, flat against the side you will pull to. Lay the cord in the slit. Tread the gap shut, the same way each time.
 
-<img src="img/how_plate.png" width="365" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
+<img src="img/how_plate.png" width="310" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
 
 **Ploughs.** They need a free lane of 1.5 m. Lay sticks beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
 
-<img src="img/how_plough.png" width="385" alt="A plough with its point in the ground, pulled level">
+<img src="img/how_plough.png" width="320" alt="A plough with its point in the ground, pulled level">
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Lean the phone on something so that it films the scale and the piece together. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early.
-
-This is the fair rule. The best plough we know (2025, by a university) was dragged 60 cm first and measured after that. Screws hold at once, ploughs hold late. Whoever tells only one of the two numbers cheats one side.
+**Reading the number.** Lean the phone on something so that it films the scale and the piece together. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early. The best plough we know (2025, by a university) was dragged 60 cm first and measured after that: screws hold at once, ploughs late.
 
 ## 5. In which order, and how many
 
-- **One round = every piece once**, all in the same corner of the garden. Write the names on slips and draw the order from the cup, new for every round. So drying soil or tired arms do not help one piece.
-- Every pull gets **fresh ground**: 40 cm from any hole and any footprint.
-- **First afternoon: the five blue and green pieces, 10 rounds, one soil.** That is 50 pulls. At a guess 3 minutes each, so 2 to 3 hours. Second time: plate and ploughs, 5 rounds or more, best in sand.
-- **The one main question, fixed now: does the long screw hold more than the wide screw?** Same front, but one goes 8 cm deep and the other 5.5 cm.
+- **One round = every piece of that list once**, all in the same corner of the garden. Write the names on slips and draw the order from the cup, new for every round. So drying soil or tired arms do not help one piece. Always **fresh ground**, 40 cm from any hole and footprint.
+- **Morning, rounds 1 to 12: only thick stick and long screw.** 24 pulls. Question: does the thread help? The sums say no. These pulls also count for the small paper (`docs/report/paper/ONE_MORNING.md`).
+- Rounds 13 to 15, if you want them: the same two **straight up**, cord through the hole in the head. The screw must win here. Write them in a **separate table**, never in the one for level pulls.
+- **Afternoon, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose.
+- **Another day, rounds 26 to 30 or more:** plate and ploughs, best in sand. At a guess 3 minutes a pull.
+- Stone or broken piece: do the **whole round** again in new ground, with a new round number.
 
 **What 10 rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Then you need 20 rounds to see a difference of 30 % (4 times in 5, with a 5 % risk of a false alarm). One small patch may scatter less. With 20 %, my guess, it takes 12 rounds, and 10 rounds find it in 74 of 100 tries. With fewer than 5 rounds the program gives no verdict.
 
@@ -73,10 +73,8 @@ This is the fair rule. The best plough we know (2025, by a university) was dragg
 
 - **Glasses on, for everyone.** A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
 - Never wrap the cord round your hand. Hold the scale's handle, gloves on.
-- One foot forward, one back, nothing behind you to fall over. Pull with the arms, not with your whole weight.
-- Feet away from spade and hammer. The points are sharp. Ask first whose ground it is. Not where pipes, cables or hoses lie. Fill all holes afterwards.
-- **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". A limit is a result, not a failure.
-- Stop the day in a thunderstorm, or when rain starts: that is a new soil.
+- One foot forward, one back, nothing behind you. Pull with the arms, not with your whole weight. Feet away from spade and hammer. The points are sharp. Ask first whose ground it is. Not where pipes, cables or hoses lie. Fill all holes afterwards.
+- **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". Stop the day in a thunderstorm or when rain starts: that is a new soil.
 
 <div class="pb"></div>
 
@@ -134,19 +132,23 @@ Do not change the prediction afterwards, not even if it looks silly.
 
 **Why:** one idea for the next dart is a fork of two long screws that pull themselves into the ground. Holding is not its problem, getting in is. This test can end the idea cheaply. Do it in **settled soil**.
 
-**Print:** LONG_SCREW_TEST_plate_PLA.3mf, a second small plate. About **1.8 hours and 35 g**, same settings, but **brim 8 mm**. They stand 19 cm high on a thin core: stay near for the last hour, and take them off by the head, not by the point.
+**You need nothing special.** Steps 1 and 2 decide whether the idea lives. Step 3 is only a first look: with plain plastic screws you stop at 1.5 kg.
+
+**Print:** LONG_SCREW_TEST_plate_PLA.3mf, a second small plate. About **1.8 hours and 35 g**, same settings, but **brim 8 mm** (solid: 1.8 hours, 38 g). They stand 19 cm high on a thin core: stay near for the last hour, and take them off by the head, not by the point.
 
 <img src="img/long_screws.png" width="560" alt="The right and the left long screw with depth marks">
 
 The dashed lines show where the ground is when the screw is that deep.
 
-**You need as well:** a kitchen scale, 50 g of coins, a pebble of 60 g, tape, and for step 3 **a steel rod 4 mm thick and 175 mm long or longer** (a thin steel tent peg or knitting needle may fit). Mark 30, 60, 90 and 120 mm from the point with a pen. The one marked RIGHT goes in clockwise, the one marked LEFT the other way round.
+**You need as well:** a kitchen scale, 50 g of coins, a pebble of 60 g and tape. Mark 30, 60, 90 and 120 mm from the point with a pen. The one marked RIGHT goes in clockwise, the one marked LEFT the other way round.
 
 **Step 1. Does it pull itself in?** Tape the coins on the head of one screw. Press it 30 mm in, upright. Let go. Now turn the head with your fingertips, 10 turns, and **do not press**. Measure how much deeper it went. Do the same from 60, 90 and 120 mm, each in fresh ground.
 
 **Step 2. Does tapping help?** Start again at 30 mm, coins off. Turn slowly, and three times in each turn let the pebble fall on the head from 7 cm. Count the taps until it is 90 mm deep. Stop at 100.
 
-**Step 3. Do two hold?** Turn both all the way in (the smooth neck ends at the ground), 30 mm apart, both leaning 20 degrees toward you. Push the steel rods into the holes in the heads. One loop of cord round both, right at the ground. Pull level, 1 cm every 2 seconds. **Stop at 4 kg. Without steel rods stop at 1.5 kg**, the plastic alone may snap at about 2 kg (calculated).
+**Step 3. Do two hold?** Turn both all the way in (the smooth neck ends at the ground), 30 mm apart, both leaning 20 degrees toward you. One loop of cord round both, right at the ground. Pull level, 1 cm every 2 seconds. **Stop at 1.5 kg**, the plastic may snap at about 2 kg (calculated). Letting go below 1.5 kg is bad news. Still holding at 1.5 kg proves little.
+
+*Only if you happen to have them:* two straight steel rods 4 mm thick and at least 175 mm long, for example steel knitting needles or thin tent pegs. Push one into the hole in each head after turning in. Then you may pull to 4 kg.
 
 | Step | Prediction (calculated or guessed, never tested) | Try 1 | Try 2 | Try 3 | The idea is dead if |
 |---|---|---|---|---|---|
@@ -155,6 +157,6 @@ The dashed lines show where the ground is when the screw is that deep.
 | 1, from 90 mm | begins to go in by itself (somewhere between 60 and 150 mm) | | | | |
 | 1, from 120 mm | goes in | | | | it does not go in by itself, **and** the thinner real screw on its steel rod does not either |
 | 2, taps from 30 to 90 mm | 25 to 60 | | | | more than 100 taps |
-| 3, highest pull of the pair in kg | 5.7 (3.5 to 11) for the whole fork, so you will probably stop at 4 | | | | under 2.5 kg, fully in, with the rods inside |
+| 3, highest pull of the pair in kg | 5.7 (3.5 to 11) for the whole fork, so you will probably stop at the limit | | | | under 2.5 kg, fully in (only rods can show 2.5 or more) |
 
-This screw has a core of 8 mm, the real one 6. So it goes in worse: **a yes counts, a no needs a second try** with the thin one (`anchor_b/stl/thread_right.stl` on a 4 mm steel rod). Date, soil and weather: ____________________________________________
+This screw has a core of 8 mm, the real one 6. So it goes in worse: **a yes counts, a no needs a second try** with the thin one (`anchor_b/stl/thread_right.stl` on a 4 mm steel rod). Without such a rod a "no" in step 1 stays open, it does not end the idea. Date, soil and weather: ____________________________________________

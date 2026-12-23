@@ -1,0 +1,74 @@
+
+1 spring(s), clear, fire                      start: hangs at 192 mm
+   stopped here: the big gear's teeth came round to the hanging sled, the model ends
+
+1 spring(s), clear, cock, fire                start: hangs at 192 mm
+   stopped here: the big gear's teeth came round to the hanging sled, the model ends
+
+1 spring(s), clear, cal seated, cock, fire    start: hangs at 192 mm
+   stopped here: the big gear's teeth came round to the hanging sled, the model ends
+
+1 spring(s), stop, cock, fire                 start: hangs at 192 mm
+   stopped here: the big gear's teeth came round to the hanging sled, the model ends
+
+1 spring(s), clear, cal rest, cock            start: hangs at 192 mm
+   stopped here: the big gear's teeth came round to the hanging sled, the model ends
+
+2 spring(s), clear, fire                      start: hangs at 206 mm
+   round 1: clear:ok  FIRE:err":"NOT_READY"}  | hangs at 206 mm, program IDLE COCKED 
+   round 2: clear:ok  FIRE:err":"NOT_READY"}  | hangs at 206 mm, program IDLE COCKED 
+   round 3: clear:ok  FIRE:err":"NOT_READY"}  | hangs at 206 mm, program IDLE COCKED 
+   no progress
+
+2 spring(s), clear, cock, fire                start: hangs at 206 mm
+   round 1: clear:ok  cock:ok  FIRE:err":"FAULTED"}  | hangs at 207 mm, program FAULT COCKED wiper over 5.0 A
+   round 2: clear:ok  cock:ok  FIRE:err":"FAULTED"}  | hangs at 207 mm, program FAULT COCKED wiper over 5.0 A
+   round 3: clear:ok  cock:ok  FIRE:err":"FAULTED"}  | hangs at 208 mm, program FAULT COCKED wiper over 5.0 A
+   no progress
+
+2 spring(s), clear, cal seated, cock, fire    start: hangs at 206 mm
+   round 1: clear:ok  SEATED:ok  cock:ok  FIRE:err":"FAULTED"}  | hangs at 207 mm, program FAULT COCKED wiper over 5.0 A
+   round 2: clear:ok  SEATED:ok  cock:ok  FIRE:err":"FAULTED"}  | hangs at 207 mm, program FAULT COCKED wiper over 5.0 A
+   round 3: clear:ok  SEATED:ok  cock:ok  FIRE:err":"FAULTED"}  | hangs at 208 mm, program FAULT COCKED wiper over 5.0 A
+   no progress
+
+2 spring(s), stop, cock, fire                 start: hangs at 206 mm
+   round 1: stop:ok  cock:err":"FAULTED"}  FIRE:err":"FAULTED"}  | hangs at 206 mm, program FAULT COCKED wiper over 5.0 A
+   round 2: stop:ok  cock:err":"FAULTED"}  FIRE:err":"FAULTED"}  | hangs at 206 mm, program FAULT COCKED wiper over 5.0 A
+   round 3: stop:ok  cock:err":"FAULTED"}  FIRE:err":"FAULTED"}  | hangs at 206 mm, program FAULT COCKED wiper over 5.0 A
+   no progress
+
+2 spring(s), clear, cal rest, cock            start: hangs at 206 mm
+   round 1: clear:ok  REST:err":"SWITCH_DISAGREE"}  cock:ok  | hangs at 207 mm, program FAULT COCKED wiper over 5.0 A
+   round 2: clear:ok  REST:err":"SWITCH_DISAGREE"}  cock:ok  | hangs at 207 mm, program FAULT COCKED wiper over 5.0 A
+   round 3: clear:ok  REST:err":"SWITCH_DISAGREE"}  cock:ok  | hangs at 208 mm, program FAULT COCKED wiper over 5.0 A
+   no progress
+
+3 spring(s), clear, fire                      start: hangs at 206 mm
+   round 1: clear:ok  FIRE:err":"NOT_SEATED"}  | hangs at 206 mm, program IDLE COCKED 
+   round 2: clear:ok  FIRE:err":"NOT_SEATED"}  | hangs at 206 mm, program IDLE COCKED 
+   round 3: clear:ok  FIRE:err":"NOT_SEATED"}  | hangs at 206 mm, program IDLE COCKED 
+   no progress
+
+3 spring(s), clear, cock, fire                start: hangs at 206 mm
+   round 1: clear:ok  cock:ok  FIRE:err":"NOT_SEATED"}  | hangs at 206 mm, program IDLE COCKED 
+   round 2: clear:ok  cock:ok  FIRE:err":"NOT_SEATED"}  | hangs at 206 mm, program IDLE COCKED 
+   round 3: clear:ok  cock:ok  FIRE:err":"NOT_SEATED"}  | hangs at 206 mm, program IDLE COCKED 
+   no progress
+
+3 spring(s), clear, cal seated, cock, fire    start: hangs at 206 mm
+   round 1: clear:ok  SEATED:ok  cock:ok  FIRE:ran  | hangs at 158 mm, program FAULT COCKED no release seen (SW_HOME did not close)
+   round 2: clear:ok  SEATED:ok  cock:ok  FIRE:ran  | hangs at 118 mm, program FAULT COCKED wiper over 5.0 A
+   stopped here: the big gear's teeth came round to the hanging sled, the model ends
+
+3 spring(s), stop, cock, fire                 start: hangs at 206 mm
+   round 1: stop:ok  cock:err":"FAULTED"}  FIRE:err":"FAULTED"}  | hangs at 206 mm, program FAULT COCKED no release seen (SW_HOME did not close)
+   round 2: stop:ok  cock:err":"FAULTED"}  FIRE:err":"FAULTED"}  | hangs at 206 mm, program FAULT COCKED no release seen (SW_HOME did not close)
+   round 3: stop:ok  cock:err":"FAULTED"}  FIRE:err":"FAULTED"}  | hangs at 206 mm, program FAULT COCKED no release seen (SW_HOME did not close)
+   no progress
+
+3 spring(s), clear, cal rest, cock            start: hangs at 206 mm
+   round 1: clear:ok  REST:err":"SWITCH_DISAGREE"}  cock:ok  | hangs at 206 mm, program IDLE COCKED 
+   round 2: clear:ok  REST:err":"SWITCH_DISAGREE"}  cock:ok  | hangs at 206 mm, program IDLE COCKED 
+   round 3: clear:ok  REST:err":"SWITCH_DISAGREE"}  cock:ok  | hangs at 206 mm, program IDLE COCKED 
+   no progress

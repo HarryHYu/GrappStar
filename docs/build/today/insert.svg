@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="Liberation Sans, Arial, sans-serif" font-size="20">
+<rect width="400" height="300" fill="#fff"/>
+<rect x="130" y="70" width="120" height="110" fill="#d9a93a" stroke="#000" stroke-width="2"/>
+<g stroke="#8a6410" stroke-width="2"><path d="M145 72V178M160 72V178M175 72V178M190 72V178M205 72V178M220 72V178M235 72V178"/></g>
+<rect x="131" y="118" width="118" height="14" fill="#b98a22"/>
+<g stroke="#000" stroke-width="2.5"><path d="M130 45H250M130 35V55M250 35V55M285 70V180M275 70H295M275 180H295"/></g>
+<text x="190" y="28" text-anchor="middle" font-weight="bold">how wide?</text>
+<text x="302" y="132" font-weight="bold" font-size="18">how long?</text>
+<rect x="30" y="200" width="340" height="75" fill="#f4e6b5" stroke="#000" stroke-width="2"/>
+<g stroke="#000" stroke-width="2"><path d="M70 200V230M100 200V220M130 200V220M160 200V220M190 200V220M220 200V230M250 200V220M280 200V220M310 200V220M340 200V220"/></g>
+<text x="200" y="260" text-anchor="middle">ruler, each line is 1 mm</text>
+</svg>

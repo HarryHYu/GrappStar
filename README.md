@@ -108,7 +108,7 @@ A$956 in shops (our own price list of December 2026, not published). One kind of
 
 1. Read [docs/build/START_HERE.md](docs/build/START_HERE.md): what to print, in which order, and what to test before the next step.
 2. Dart: the sheet with pictures, [KEDGE_v37_build_in_pictures.pdf](kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
-3. Launcher: [HOW_TO_BUILD_1_by_hand.pdf](base/print_sets/HOW_TO_BUILD_1_by_hand.pdf), turned by a hand crank, then [HOW_TO_BUILD_2_motor_side.pdf](base/print_sets/HOW_TO_BUILD_2_motor_side.pdf).
+3. Launcher: [BOOK_1_launcher_by_hand.pdf](base/print_sets/BOOK_1_launcher_by_hand.pdf), turned by a hand crank, two pages for every plate, then [HOW_TO_BUILD_2_motor_side.pdf](base/print_sets/HOW_TO_BUILD_2_motor_side.pdf).
 4. Wires: [ELECTRONICS_BUILD.pdf](docs/build/ELECTRONICS_BUILD.pdf). Tests, from the table to the garden: [TEST_PLAN.md](docs/build/TEST_PLAN.md).
 5. Measure. Three tests need no machine at all, only a luggage scale, a wooden stick and a jar: [testkit](testkit/README.md).
 

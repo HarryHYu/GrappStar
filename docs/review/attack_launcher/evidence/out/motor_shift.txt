@@ -1,0 +1,15 @@
+claws are free over 1.2 deg
+  aside                              0.0 mm: worst overlap in a turn     0.0 mm3 turns freely
+  aside                              0.5 mm: worst overlap in a turn     0.0 mm3 turns freely
+  aside                              1.0 mm: worst overlap in a turn     0.0 mm3 turns freely
+  aside                              1.5 mm: worst overlap in a turn     0.0 mm3 turns freely
+  aside                              2.0 mm: worst overlap in a turn    13.1 mm3 {'ring_disc': 13}
+  aside                              3.0 mm: worst overlap in a turn    64.9 mm3 {'ring_disc': 65}
+  aside, other way                   0.5 mm: worst overlap in a turn     0.0 mm3 turns freely
+  aside, other way                   1.5 mm: worst overlap in a turn     0.0 mm3 turns freely
+  wheel higher (towards the cover)   0.5 mm: worst overlap in a turn     0.0 mm3 turns freely
+  wheel higher (towards the cover)   1.0 mm: worst overlap in a turn   515.7 mm3 {'ring_disc': 261, 'ring_shaft': 255}
+  wheel higher (towards the cover)   1.5 mm: worst overlap in a turn  1173.5 mm3 {'ring_disc': 594, 'ring_shaft': 580}
+  wheel lower                        0.5 mm: worst overlap in a turn     0.0 mm3 turns freely
+  wheel lower                        1.0 mm: worst overlap in a turn     0.0 mm3 turns freely
+  wheel lower                        2.0 mm: worst overlap in a turn     0.0 mm3 turns freely

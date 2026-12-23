@@ -34,21 +34,13 @@ Normal camera (1x), no zoom, no flash, about 40 cm away. The whole card must be 
 
 The pictures above are drawn by a computer to show the idea. Your motor will look a bit different.
 
-## One small test
-
-1. Put a dot on the white wheel with a marker pen, near its edge.
-2. Hold the motor down, keep fingers, hair and sleeves away from the wheel, and connect it to the 12 V battery (through the fuse). Count how often the dot comes round in 30 seconds.
-3. Swap the two wires and do it again.
-
-**Which two wires?** The red and the black one. Tape off any green one. Before the battery, the meter on ohms: between the two wires a few ohms or less, from each wire to the bare metal of the motor nothing (`OL`). Anything else: stop and ask.
-
 ## Send back
 
-- The photos (as they come from the phone, not screenshots) and the two counts from the small test.
+- The photos (as they come from the phone, not screenshots), in the chat.
 - Did the wheel lift out easily: yes or no.
 - Is the top of the white wheel flat, or does its middle or its edge stand up? Does a second pin stick up from it, and is that firm or loose?
 - **The screws of the steel cover:** do you still have them? How many, and how long is the thread?
 - **The two or three holes round the gearbox's edge:** hold one of your M3 x 8 screws to them. Does it screw in, drop through, or not go in? And how thick is the metal there? (Without the old screws the new cover is held by three of your M3 x 8, from above or from below. The answer decides which.)
 - If you have a caliper: lay a ruler across the open gearbox and measure from the ruler's lower edge down to the flat top of the white wheel, and to its middle if that stands up. The photos give the same depths; two ways are better than one.
 
-Then the cover and the disc that touch your motor are made to fit, and stage 2 can be printed.
+Then the cover and the disc that touch your motor are made to fit. The motor stays unplugged until building sheet 2.

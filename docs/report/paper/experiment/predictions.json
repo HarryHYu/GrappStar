@@ -23,13 +23,13 @@
  },
  "core_over_out": 0.8132196943151417,
  "pin_16": {
-  "moment_Nm": 4.613917748837832,
-  "stress_screw_MPa": 27.197781785125105,
-  "stress_peg_MPa": 13.850192819202741
+  "moment_Nm": 3.4717677359966714,
+  "stress_screw_MPa": 23.48522529584603,
+  "stress_peg_MPa": 12.41850774972876
  },
  "pin_24": {
   "moment_Nm": 9.107453951622517,
-  "stress_screw_MPa": 25.385550468503222,
-  "stress_peg_MPa": 10.307683402813995
+  "stress_screw_MPa": 25.991110892281537,
+  "stress_peg_MPa": 10.54405974929867
  }
 }

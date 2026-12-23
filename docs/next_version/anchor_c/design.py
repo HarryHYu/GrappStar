@@ -21,13 +21,17 @@ def pivot(L,W,hinge,ang,Ls,hs,ts,t,palm,gap,rear=.45,tip=.12):
     a.bar(0,(0,0),(Ls,0),lambda f:hs*(1-.4*f),ts)
     a.mass=ms+mf; a.area=area
     return a
-def fixed(L,W,ang,Ls,hs,ts,t,back=.25,rear=.05,tip=.12,ballast=.02,horn=.81):
+def fixed(L,W,ang,Ls,hs,ts,t,back=.25,rear=.05,tip=.12,ballast=.02,horn=.81,edge=.0015,mid=None):
     """one-sided rigid scoop, nose weight (kg), horn height as part of L: flat blade, arm joined at back*L from the rear, eye on a line ang above the blade"""
-    wid=lambda f: W*(1. if f<rear else 1+(tip-1)*(f-rear)/(1-rear)); area=W*L*(rear+(1-rear)*(1+tip)/2)
+    xs=[0,rear,1] if mid is None else [0,rear,mid[0],1]; ws=[1,1,tip] if mid is None else [1,1,mid[1],tip]
+    wid=lambda f: W*float(np.interp(f,xs,ws)); g=(np.arange(400)+.5)/400; prof=np.interp(g,xs,ws); area=W*L*prof.mean()
     mf=RHO*area*t*1.25; ms=RHO*Ls*hs*ts*.85+.001; c,s_=np.cos(np.radians(ang)),np.sin(np.radians(ang))
-    mh=RHO*horn*L*.009*ts; xc=(rear**2/2+(1-rear)*((rear+1)/2-(1-tip)*(rear/6+1/3)))/(rear+(1-rear)*(1+tip)/2)
+    mh=RHO*horn*L*.009*ts; xc=(g*prof).sum()/prof.sum()
     a=Anchor((Ls*c,Ls*s_),0,ms+mh,Ls*.45*c*ms/(ms+mh),mf+ballast,(mf*(xc-back)*L+ballast*(.86-back)*L)/(mf+ballast),fixed=True,line_d=.001)
-    a.plate(1,-back*L,(1-back)*L,0,wid,t,n=20,wref=W); a.edge(1,(1-back)*L*.75,0,W*(1-tip)*min(t,.0015),.02)
+    a.plate(1,-back*L,(1-back)*L,0,wid,t,n=20,wref=W); 
+    for k in range(10):                                    # slanting front edges
+        u,v=rear+(1-rear)*k/10,rear+(1-rear)*(k+1)/10; a.edge(1,((u+v)/2-back)*L,0,(wid(u)-wid(v))*min(t,edge),.02)
+    a.edge(1,(1-back)*L,0,W*tip*min(t,edge),.02)
     a.bar(0,(0,0),a.eye,lambda f:hs*(1-.4*f),ts); 
     if horn: a.bar(0,(-.06*L,.01),(-.06*L,horn*L),.009,ts)
     a.horntop=horn*L; a.mass=ms+mf+ballast+mh; a.area=area; a.ang=ang
@@ -38,37 +42,37 @@ def rival():
     a.plate(1,-.02,.13,0,lambda f:.10 if f<.5 else .10*(1-.9*(f-.5)/.5),.004); a.edge(1,.09,0,.09*.003,.02)
     a.bar(0,(0,0),a.eye,.0064,.0064); a.mass=.25; return a
 def pull(a,S,drag=.6,start=None,**k):
-    if start is None: start=(.004,0.,np.radians(-3)) if not a.fixed else (0.,np.radians(-22),np.radians(-22))
+    if start is None: start=(.004,0.,np.radians(-3)) if not a.fixed else on_ground(a)
     return simulate(a,S,drag,start=start,dist=3.,height=.12,step=.0015,**k)
 def hold(r,x=.6): return r['T'][:int(x/.0015)][-30:].mean()
 def tipdepth(a,r):
     t=max(e[1] for e in a.e if e[0]==1); return 1000*(r['depth']-t*np.sin(np.radians(r['fluke'])))
 
-def ours(p,ballast=None):
+def ours(p,ballast=None,**kw):
     """the anchor of cad.py (dimensions in mm) as a simulation model"""
-    from cad import par
-    return fixed(L=p['L']/1e3,W=p['W']/1e3,ang=p['ang'],Ls=p['Ls']/1e3,hs=p['hs']/1e3,ts=p['ta']/1e3,t=p['tp']/1e3,back=.25,
-                 rear=p['rear'],ballast=.02*p['s']**3 if ballast is None else ballast,horn=p['horny']/p['L'])
+    kw={'edge':.0005,'tip':p['tip'],'mid':p['mid'],**kw}      # 0.4 mm as printed, 0.5 allows for wear
+    return fixed(L=p['L']/1e3,W=p['W']/1e3,ang=p['ang'],Ls=p['Ls']/1e3,hs=p['hs']/1e3,ts=p['ta']/1e3,t=p['tp']/1e3,back=p['xb']/p['L'],
+                 rear=p['rear'],ballast=.02*p['s']**3 if ballast is None else ballast,horn=p['horny']/p['L'],**kw)
 def lawful(a,S,lo=2.2,hi=3.7):
     """no simulation: the measured model anchors held lo..hi times gamma*area^1.5 at 3.6 fluke lengths (Wu 2025), dry sand only"""
     return lo*S[0]*a.area**1.5,hi*S[0]*a.area**1.5
-def release(a,S,where,angle,stop_at=None):
+def release(a,S,where,angle,stop_at=None,**kw):
     """bury for 0.6 m (or until the line reads stop_at N), then pull at eye / horn / root
     under an angle (0 = level to the rover, 90 = straight up, 160 = up and backwards); biggest force on the way out"""
     import copy
-    st=(0.,-np.radians(a.ang),-np.radians(a.ang)); r=pull(a,S,.61,start=st); b=copy.copy(a)
+    st=on_ground(a); r=pull(a,S,.61,start=st,**kw); b=copy.copy(a)
     if where=='horn': b.eye=(-.01,a.horntop)
     if where=='root': b.eye=(0.,.02)
     k=-1
     if stop_at and (r['T']>=stop_at).any(): k=int(np.argmax(r['T']>=stop_at))
     q=(-r['depth'][k],np.radians(r['shank'][k]),np.radians(r['fluke'][k]))
     b.line_d=0.
-    x=simulate(b,S,.35,start=q,dist=-1.,height=np.radians(angle),step=.001); return x['T'].max(),x
+    x=simulate(b,S,.35,start=q,dist=-1.,height=np.radians(angle),step=.001,**kw); return x['T'].max(),x
 
 TEST=['dry sand, loose','dry sand, middle','dry sand, firm','damp sand','dug bed','settled loam']
 def rate(a,x=.6,lie='eye'):
     """lie: 'eye' = rests on nose and eye, 'flat' = blade flat on the ground, eye in the air"""
-    ang=getattr(a,'ang',None); st=None if ang is None else ((0.,-np.radians(ang),-np.radians(ang)) if lie=='eye' else (.002,0.,0.))
+    ang=getattr(a,'ang',None); st=None if ang is None else (on_ground(a) if lie=='eye' else (.002,0.,0.))
     return [float(hold(pull(a,SOILS[n],x+.01,start=st),x)) for n in TEST]
 RANGE={'pivot':dict(L=(.09,.17),W=(.09,.17),hinge=(.05,.5),ang=(18,45),Ls=(.09,.26),hs=(.009,.014),ts=(.004,.008),t=(.002,.0035),palm=(.004,.014),gap=(.012,.018)),
        'fixed':dict(L=(.09,.17),W=(.08,.17),ang=(18,45),Ls=(.09,.25),hs=(.012,.032),ts=(.004,.007),t=(.0025,.0035),back=(.05,.6))}
@@ -76,7 +80,7 @@ MAKE=dict(pivot=pivot,fixed=fixed)
 SIG=30e6     # allowed bending stress in the arm at 150 N (PLA breaks near 50 to 60 MPa: GUESS from data sheets)
 def stress(a,p,F=150.):
     """bending of the arm root when the line pulls with F, at the worst angle seen in middle sand"""
-    r=pull(a,SOILS['dry sand, middle'],.61,start=(0.,-np.radians(a.ang),-np.radians(a.ang)))
+    r=pull(a,SOILS['dry sand, middle'],.61,start=on_ground(a))
     ok=r['T']>20
     if not ok.any(): return 1e9
     return float(np.max(np.abs(r['stop'][ok])/r['T'][ok])*F/(p['ts']*p['hs']**2/6))

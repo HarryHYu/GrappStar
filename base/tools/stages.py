@@ -347,9 +347,9 @@ def stage2():
                "against the scale; more than two seconds makes it hot.",
                "Do this three times with a minute between. Write down the highest number each time."]),
         ("t", [["The scale shows", "What it means"],
-               ["2.6 kg or more, or the three pieces of filament snap", "Strong enough for three springs with plenty to spare."],
-               ["1.8 to 2.6 kg", "Good for two springs. For three, the small gear has to be changed first (send the number)."],
-               ["less than 1.8 kg", "Send the number. The small gear gets fewer teeth: slower, but stronger."]], [70, 104]),
+               ["2.2 kg or more, or the three pieces of filament snap", "Strong enough for three springs with plenty to spare."],
+               ["1.5 to 2.2 kg", "Good for two springs. For three, the small gear has to be changed first (send the number)."],
+               ["less than 1.5 kg", "Send the number. The small gear gets fewer teeth: slower, but stronger."]], [70, 104]),
         ("p", "The filament is the fuse of the whole machine: if something jams, it snaps before a gear or the motor breaks. Push the old pieces "
               "out with a new one. In normal use there are two pieces, not three, and always plain PLA."),
         ("h", "Test 3: does it hold"),
@@ -550,7 +550,7 @@ def _stage3_pictures(P, img):
 
 
 # ------------------------------------------------------------------------------------------------ stage 4: the launcher
-RANGE_FLOOR = {1: (1.9, 2.2), 2: (4.2, 4.9), 3: (5.7, 6.7)}      # m, standing on the floor: with the winch's line, without (physics d51, pivot 0.19 m)
+RANGE_FLOOR = {1: (1.6, 1.8), 2: (3.4, 3.9), 3: (4.7, 5.4)}      # m, standing on the floor: with the winch's line, without (physics d51, pivot 0.19 m)
 
 
 def _tools(P):
@@ -692,11 +692,11 @@ def stage4():
                "Red bar out. Call \"Shot\". Push on: it flies before this push is over. Your hand is low and far from the springs.",
                "Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground."]),
         ("t", [["Springs", "Moving parts", "Should fly", "Good if between", "Shots"],
-               ["1 (right)", "PLA (4f)", f"{a[1][1]:.1f} m", "1.5 and 2.7 m", "5"],
-               ["2", "PPA-CF (4h)", f"{a[2][1]:.1f} m", "3.6 and 5.7 m", "5"],
-               ["3, if you have a third one", "PPA-CF (4h)", f"{a[3][1]:.1f} m", "5.0 and 7.8 m", "5"]], [46, 32, 34, 38, 24]),
+               ["1 (right)", "PLA (4f)", f"{a[1][1]:.1f} m", "1.3 and 2.6 m", "5"],
+               ["2", "PPA-CF (4h)", f"{a[2][1]:.1f} m", "3.0 and 5.2 m", "5"],
+               ["3, if you have a third one", "PPA-CF (4h)", f"{a[3][1]:.1f} m", "4.2 and 7.0 m", "5"]], [46, 32, 34, 38, 24]),
         ("p", "After every shot look at: the yoke's fork and lugs, the two ears of the front rail, the bumpers, the bridges on the deck, the screws, and the teeth of the sled. White lines, cracks or a gap that was not there before: stop and send "
-              "a photo. A film from the side in slow motion with a ruler in the picture shows the speed (" + "about 4, 7 and 8 m a second for 1, 2 and 3 springs)."),
+              "a photo. A film from the side in slow motion with a ruler in the picture shows the speed (" + "about 4, 6 and 7 m a second for 1, 2 and 3 springs)."),
         ("h", "Changing to the strong black parts"),
         ("p", f"When: all five shots with one spring are good and nothing has cracked. Print the parts for the launcher in the strong black plastic (PPA-CF; dry the filament first). They are: the sled, the yoke, the four spring pins, the gear axle, the launch sleeve, "
               "and the winch's shaft and collar (the shafts and gears of the motor side are on the same plates: keep those for later). The two big gears, the two rings and the drum stay as they are."),
@@ -870,8 +870,8 @@ def stage5():
         ("t", [["Test", "BENCH_TEST.md", "Good when"],
                ["2  Contacts, direction, friction", "part 2, A (its step 2 was test 1), then CALIBRATION.md, 3b", "every lever shows on the screen when you press it. FORWARD: the top of the main gear moves to the front of the launcher. BACKWARD: the drum winds. If not: battery out, swap the two motor wires"],
                ["3  Draw and shot with two rubber bands on the spring pins, no line, nothing in the half pipe", "part 2, B", "5 times drawn and let go, stop works, pulling the fuse stops everything and nothing moves by itself"],
-               ["4  One spring, dummy on the line", "part 2, C", f"flies {a[1][0]:.1f} m (1.3 to 2.4), highest current about 3.5 A, 5 shots"],
-               ["5  Two, then three springs", "part 2, C", f"{a[2][0]:.1f} m (3.2 to 5.2) with about 4.5 A; {a[3][0]:.1f} m (4.4 to 7.0) with about 6 A; 5 shots each"],
+               ["4  One spring, dummy on the line", "part 2, C", f"flies {a[1][0]:.1f} m (1.1 to 2.3), highest current about 3 A, 5 shots"],
+               ["5  Two, then three springs", "part 2, C", f"{a[2][0]:.1f} m (2.6 to 4.6) with about 4 A; {a[3][0]:.1f} m (3.7 to 6.2) with about 5 A; 5 shots each"],
                ["6  Pulling", "CALIBRATION.md, 4", "the scale shows what the screen says; the frame of the winch does not bend"]], [52, 34, 88]),
         ("p", "**Does it stand still?** Now it weighs about 6 kg: with one or two springs it stands by itself. With three springs the rear end hops about 2 cm just after the dart has gone. That does no harm; screwed to a board it stays down."),
         ("p", "**Before test 3: a string on the fuse plug.** Tie the half of the 20 A fuse plug that comes from the battery to the deck, and a string of 3 m or more to the other half; leave that wire a little loose. Test it with the springs off: motor running, one pull at the string, the motor stops. (If the motor driver itself breaks, it can start the motor and shoot, and the program cannot stop that.) From now on: after every shot and before anybody walks up, pull the string first."),

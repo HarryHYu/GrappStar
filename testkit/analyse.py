@@ -40,13 +40,13 @@ MODEL = dict(
     # stick 20 mm, 100 mm deep: kedge/soil/stick.py. Widened on 24 December 2026, before any pull: the formulas differ by 4 times
     stick_n=dict(loam_settled=(90.0, 21.0, 165.0), bed_dug=(31.0, 9.0, 55.0), sand_damp=(33.0, 9.0, 63.0), sand_dry=(7.0, 3.0, 16.0), lawn_hard=(230.0, 45.0, 420.0)),
     dart_per_stick=dict(loam_settled=(0.42, 0.25, 1.5), bed_dug=(0.55, 0.25, 1.5), sand_damp=(0.42, 0.25, 1.5), sand_dry=(0.9, 0.25, 1.5)),      # wide on purpose: it does not predict the dart, SOIL_CHECK.md section 7
-    k_n_mm=0.125, f0_n=7.0, free_mm=165.1,                          # base/spec/params.py SPRING, from the data sheet
+    k_n_mm=0.114, f0_n=4.0, free_mm=165.1,                          # base/spec/params.py SPRING, from the maker's list (D61)
     pre_mm=23.8, stroke_mm=240.9,                                   # base/physics/d51.py SPRING_PRE, STROKE
     sled_kg=0.1473, drum_kg=0.02934, line_n=0.423, spring_kg=0.0530, mu=0.30, dart_kg=0.2547,    # base/physics/d51.py hand_check, stroke_load
-    couple_m={1: 0.076, 2: 0.011, 3: 0.03267},                      # base/physics/d51.py: spring line below the dart's axis
+    couple_m={1: 0.058, 2: 0.011, 3: 0.03267},                      # base/physics/d51.py: spring line below the dart's axis
     release_x_m=0.0760, deck_edge_m=0.0534,                          # middle of the dart when it leaves, against the main shaft; front edge of the deck
-    speed={1: 4.22, 2: 6.79, 3: 8.13},                              # base/out/d51/physics/d51_physics.json (rope on)
-    range_rope={1: 1.9, 2: 4.3, 3: 5.8}, range_free={1: 2.2, 2: 4.9, 3: 6.7},      # base/spec/D51.md section 3, from the floor
+    speed={1: 3.85, 2: 6.07, 3: 7.28},                              # base/out/d51/physics/d51_physics.json (rope on)
+    range_rope={1: 1.6, 2: 3.4, 3: 4.7}, range_free={1: 1.8, 2: 3.9, 3: 5.4},      # base/spec/D51.md section 3, from the floor
     winch_n_a=16.6, winch_off_n=-1.5, winch_cm_s=(5.1, 6.9),        # base/spec/D51.md section 4, d51_physics.json
     right_s=(8.8, 17.8), dart_g=255.0)
 R_CORE, R_FULL, LINE_MM2 = 20.0, 27.0, 1.15                         # drum: core and full radius (mm), packed area of the rope (base/physics/d51.py)

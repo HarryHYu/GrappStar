@@ -93,9 +93,9 @@ ETA_MESH = 0.97 ** 4 * ETA_POST ** 3 * 0.98
 MU_NOSE = 0.10                      # Dyneema on the sled's printed round nose
 GAIN_ROLLER = math.exp(MU_NOSE * math.radians(50.0))   # the line bends about 50 deg over the nose in a tow: about 1.09
 GAIN_HUB = 1.0 + MU_HUB * R_HUB / R_FULL     # the free drum's hub friction grows with the line pull
-SPRING_K, SPRING_F0, SPRING_PRE, STROKE = 0.125, 7.0, 23.8, 240.9    # Century C-243 (params SPRING), D30 preload
+SPRING_K, SPRING_F0, SPRING_PRE, STROKE = _P.SPRING["k_n_per_mm"], _P.SPRING["F0_n"], 23.8, 240.9    # Century C-243 (params SPRING), D30 preload
 W_PUSH, W_SPRING = 0.085, 0.074     # dart axis and spring pins over the track
-Y_THIRD = 0.065                     # the third spring sits this far to the side of the middle (outside the right one): it twists the sled
+Y_THIRD, Y_ONE = 0.065, 0.047       # the third spring sits this far to the side of the middle (outside the right one), a single one 47 mm: it twists the sled
 SHOE = (0.252, 0.209)               # sled length inside the track, cocked and at home
 PIN_NM = motor_chain.pins_nm(int(MOTOR["shear_pins"]))[1]                 # the filament pins break at the latest here (pinion)
 SHEAR_PIN_NM = PIN_NM * MOTOR["ratio"] * 0.96                             # the same at the main shaft
@@ -137,7 +137,7 @@ def params(pad_n=PAD_N, ns=3):
     p = replace(p, n_springs=ns)
     # the couples on the sled: spring line under the dart's axis, and the third spring off to one side
     p.launch.update(carriage_mass=CAD["carriage_kg"], push_w=W_PUSH, shoe_len_cocked=SHOE[0], shoe_len_home=SHOE[1],
-                    spring_w=W_PUSH - (W_PUSH - W_SPRING) - (Y_THIRD / ns if ns % 2 else 0.0))
+                    spring_w=W_PUSH - (W_PUSH - W_SPRING) - (Y_ONE if ns == 1 else Y_THIRD / ns if ns % 2 else 0.0))
     return p
 
 
@@ -389,7 +389,7 @@ def main(argv=None):
         push.append(dict(dart_m=dist, bend_deg=round(a_, 1), push_n_at_50n=round(50.0 * one, 1), push_n_at_40n=round(40.0 * one, 1),
                          t_max_on_stop_n=round(pre2 / one, 1), t_max_with_margin_n=round(0.9 * pre2 / one, 1)))
 
-    def d_cap(T, margin=0.9):
+    def d_cap(T, margin=0.9, pre2=pre2):
         lo, hi = 0.05, 20.0
         for _ in range(60):
             mid = 0.5 * (lo + hi)
@@ -419,9 +419,10 @@ def main(argv=None):
         spin_up=spin, n_springs=3, stop=c3["stop"], launch_accel=c3["launch_accel"], cock=c3["cock"], reel=reel, snatch_avoided=snatch,
         two_springs=dict(c2, table=table2), one_spring=c1, strength=st,
         tow_push=dict(preload_n=c3["preload_n"], preload_used_n=pre2, rows=push,
-                      cap_distance_m={"40": round(d_cap(40.0), 2), "50": round(d_cap(50.0), 2)},
-                      note="push on the carriage along the rail = T (gain - cos a), a = the line's bend over the sled's nose; "
-                           "worked out with TWO springs holding the carriage home, so it holds with three as well"))
+                      cap_distance_m={"40": round(d_cap(40.0, pre2=c3["preload_n"]), 2), "50": round(d_cap(50.0, pre2=c3["preload_n"]), 2)},
+                      cap_distance_two_springs_m={"30": round(d_cap(30.0), 2), "35": round(d_cap(35.0), 2)},
+                      note="push on the carriage along the rail = T (gain - cos a), a = the line's bend over the sled's nose; rows: "
+                           "worked out with TWO springs holding the carriage home; cap_distance_m: with all three"))
     json.dump(doc, open(os.path.join(a.out, "d51_physics.json"), "w"), indent=1)
     L = []
     A = L.append
@@ -455,7 +456,7 @@ def main(argv=None):
       f"white wheel ({reel['tow_50n']['full']['current_a']} A) with a full drum. The most the drive can pull before the pins break or the motor stops: "
       f"{reel['line_at_shear_pin_n']['full']:.0f} N (full drum) to {reel['line_at_shear_pin_n']['empty']:.0f} N (empty).")
     A(f"Tension law for the firmware: T_dart = {k_full:.1f} x ({R_FULL * 1000:g} / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).")
-    A(f"A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside {d_cap(40.0):.1f} m and under 50 N inside {d_cap(50.0):.1f} m (two springs).")
+    A(f"A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside {d_cap(40.0, pre2=c3["preload_n"]):.1f} m and under 50 N inside {d_cap(50.0, pre2=c3["preload_n"]):.1f} m (three springs). With two springs: under 30 N inside {d_cap(30.0):.1f} m and under 35 N inside {d_cap(35.0):.1f} m.")
     A("")
     A("Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15, gear teeth 15, once 40):")
     for nm, c in (("50 N tow and half as much again", st["tow_75n"]), ("the pins break", st["pin_slip"])):

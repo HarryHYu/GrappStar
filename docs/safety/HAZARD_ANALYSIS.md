@@ -8,7 +8,7 @@ Points 1 to 4 and 7 stand in the building sheets since 23 December. Doing them i
 
 1. **MUST. A string on the motor's fuse plug, 3 m or longer.** One fault in the motor driver or its wire turns the motor forward, and a drawn launcher then shoots in about 1 to 2 seconds. The program cannot stop that (part 4). Tie the half that comes from the battery to the deck, tie the string to the other half, leave that wire a little loose. Pull once with the springs off: the motor must stop.
 2. **MUST. The 10 minute brake test.** In the launcher worked by hand only one one-way bearing holds the springs. `base/spec/REVIEW_D58.md` (line 238) calls its seat safety critical and asks for this test. One spring, dummy in, drawn to the first line, red bar in, everybody back, 10 minutes: the sled moves less than 1 mm.
-3. **MUST. A board between the springs and the person at the crank.** The guard was left out (DECISIONS D51c, with "nobody within 1 m" as the reason), but the person at the hand crank sits within an arm's length, and the second spring is on that side. The springs are pulled to 40 N, 4 % over the 38 N in the maker's list.
+3. **MUST. A board between the springs and the person at the crank.** The guard was left out (DECISIONS D51c, with "nobody within 1 m" as the reason), but the person at the hand crank sits within an arm's length, and the second spring is on that side. The springs are pulled to about 34 N each, the maker allows 38 N.
 4. **MUST. The free zone is 10 m wide, not 4 m.** See part 5. (An older building sheet said 4 m.)
 5. **MUST. The emergency card is filled in and printed.** Before this file no paper for the test day had an emergency number, first aid, a fire plan, or a rule for "it did not fly".
 6. **MUST. Program base-3.0.5 or newer on the launcher's computer board**, and two rules for people: after any shot that the program did not report, STOP, plug out, go and look from behind before any new command; and nobody works alone at a drawn launcher. In base-3.0.4 one flickering or dead contact at the front could lead to an unwanted or an empty shot (part 4).
@@ -16,6 +16,8 @@ Points 1 to 4 and 7 stand in the building sheets since 23 December. Doing them i
 8. **DONE in the program (base-3.0.5, 23 December), still to be tested on the board: motor driver off when nothing runs.** Both enable wires go low 0.5 s after each stop and high again only for a run (BENCH_TEST step 10c). So one stuck input alone can no longer fire it; a driver that is broken inside still can, that is why the string stays a MUST. Still to do: measure the ohms from RPWM to GND and from LPWM to GND at the driver: open means fit 10 k there as well.
 
 ## 2. How much energy, and what it does to an eye
+
+**These sums use springs that are too strong, on purpose.** On 23 December an independent check found that the springs should be weaker than the project thought: 14.8 J for three, not 18.1 J, and 7.3 m/s, not 8.2. But nobody has weighed them. So this file keeps the stronger ones, and the free zone stays as it is.
 
 <!-- widths 26 30 44 -->
 | What | Energy | Compared with |
@@ -97,6 +99,8 @@ A simple sum: ballistics without air drag and without the rope (the case that go
 | 1 | 2.0 m, 2.2 m | 2.9 m | 4.0 m | 5.7 m | 1.3 m |
 | 2 | 4.4 m, 4.9 m | 7.0 m | 10.0 m | 14.2 m | 3.3 m |
 | 3 | 5.9 m, 6.7 m | 9.9 m | 14.1 m | 20.3 m | 4.6 m |
+
+With the weaker springs of the maker's list three springs should land at 4.8 m (rope on) or 5.5 m (no rope), and 999 of 1000 stop within 11.3 m on grass and 16.2 m on a hard floor. The zone is not made smaller for that.
 
 So 15 m is right on grass, a hard floor with 3 springs needs 20 m, and the sides need 5 m each. With 4 m of width, 4 of 100 throws with 3 springs end outside on grass and 11 of 100 on a hard floor. With the rope tied to the drum it cannot go beyond its 9 m. Worst case by hand (25 % more speed, 47 degrees): lands at 10.9 m, stops at about 16 m.
 

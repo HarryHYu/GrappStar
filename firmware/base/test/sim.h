@@ -86,9 +86,11 @@ struct Sim {
   uint32_t rnd = 7;
   double rand01() { rnd = rnd * 1664525u + 1013904223u; return (rnd >> 8) / 16777216.0; }
 
-  Sim() { onSpool = c.lineTotalM; }
+  // SIM_SPRING=1.17 in the environment: the plant's springs are that much stronger than the program believes (they were never weighed)
+  Sim() { onSpool = c.lineTotalM; if (getenv("SIM_SPRING")) { sprK = atof(getenv("SIM_SPRING")); setSprings(P_PHYS_SPRINGS); } }
   // fit n springs (a fraction: rubber bands for the first bench test)
-  void setSprings(double n) { double f = n / P_PHYS_SPRINGS; cockMaxNm = P_PHYS_COCK_NM_FULL * f; preloadN = P_PHYS_PRELOAD_N * f; springFullN = P_PHYS_SPRING_FULL_N * f; }
+  double sprK = 1;
+  void setSprings(double n) { double f = sprK * n / P_PHYS_SPRINGS; cockMaxNm = P_PHYS_COCK_NM_FULL * f; preloadN = P_PHYS_PRELOAD_N * f; springFullN = P_PHYS_SPRING_FULL_N * f; }
   double kSim() const { return (stallA - freeA) / stallNm; }                     // A per N m at the wiper
   double dragNm() const { return rotorDragNm > 0 ? rotorDragNm : fmax(0.0, -c.tensOffsetN / (c.kNperA * kSim())); }
   double gain() const { return pathGain > 0 ? pathGain : mesh / (kSim() * c.kNperA * c.rotorRatio * c.spoolRFull / 1000.0); }

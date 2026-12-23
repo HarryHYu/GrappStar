@@ -45,8 +45,8 @@ behind the launcher; fire. Nobody in front, also not with the bar in: it stops t
 
 | Step | Do | Good when |
 |---|---|---|
-| C1 | Dart with its plug OUT (no power), one spring, on the rope, over soft grass. Film from the side. 3 shots | flies nose first, the rope runs out without loops, about 2 m, nothing broken: look at nose, leg, arms, tail cover, rope |
-| C2 | The same with two springs, 3 shots | about 4.4 m, nothing broken. This is the normal shot. The third spring only when you need the distance |
+| C1 | Dart with its plug OUT (no power), one spring, on the rope, over soft grass. Film from the side. 3 shots | flies nose first, the rope runs out without loops, about 1.6 m, nothing broken: look at nose, leg, arms, tail cover, rope |
+| C2 | The same with two springs, 3 shots | about 3.4 m, nothing broken. This is the normal shot. The third spring for more distance and for a strong pull (the program allows 27 N at 2 m with two springs, 41 N with three) |
 | C3 | Dart with power, only recording (`arm`, log only), two springs, 2 shots | after the landing it says `LANDED`, the flight log can be loaded. All motors still turn (keys 1, 2, 3 and back). Arms and leg fully folded again |
 | C4 | Dart with power, `arm` with auto, two springs. The base winds gently while the dart drills (`creep`, or by hand 200 to 300 g on the rope) | turns upright by itself, drills in, `ANCHORED`. Try it 5 times and count |
 | C5 | Pull: `tow` 15 N, then 25 N, then your limit from B3. Stand beside the rope, never in line with it | the dart holds, the base stops at the limit |

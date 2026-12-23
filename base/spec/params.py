@@ -48,7 +48,9 @@ B608 = dict(bore=8.0, od=22.0, w=7.0, qty_buying=10)
 F693ZZ = dict(bore=3.0, od=8.0, w=4.0, flange_d=9.5, flange_w=0.6)
 SPRING = dict(                         # 2 x Century Spring Corp extension spring, Bunnings I/N 0487961
     name="Century C-243 (5/8 x 6-1/2 in x 0.054 in wire)", qty=2, od=16.0, free_len=165.1, wire=1.37,
-    k_n_per_mm=0.125, F0_n=7.0, measured=False,     # rate and F0 by formula; hang test pending
+    # D61: the maker's two limits (302 mm, 38.4 N) and its rate 0.65 lb/in give F = 4.0 N + 0.114 N/mm x stretch. The older guess (7.0 and
+    # 0.125) said 44.8 N at 302 mm, 17 % more than the maker. By hand from wire 1.37, coil 14.5, 97 turns: 0.118. Hang test pending.
+    k_n_per_mm=0.114, F0_n=4.0, measured=False, k_range=(0.104, 0.124), F0_range=(0.6, 7.0),
     catalogue=dict(max_safe_load_n=38.4, max_deflection_mm=302.0, note="Century rating, about 100k cycles"),
     max_ext=265.0,                     # D30: force at full cock about 40 N (catalogue 38.4 N, low cycle count); was 280
     max_ext_fallback=256.5,            # anchor hole set F, 8.5 mm rearward (cad-launch as built), if the hang test shows a weaker spring
@@ -423,7 +425,7 @@ import os as _os
 BUILD = _os.environ.get("GRAPPSTAR_BUILD", "D50").upper()
 
 D51 = dict(
-    version="1.11.0",
+    version="1.12.0",
     # ---- firmware keys (fw-base reads exactly these names; the CAD values below are the truth)
     rail_deg=34.0,                       # fixed rail angle (physics: base/out/d51/physics)
     shot=dict(cycle_deg=553.8, home_open_deg=13.5, cock_stop_deg=411.0, release_deg=431.9, full_draw_deg=424.8,
@@ -462,9 +464,9 @@ D51 = dict(
                    "(wiper_deg in this file always means the MAIN SHAFT; the white wheel turns MOTOR ratio 2.75 times as far, "
                    "the other way round)"),
     tension=dict(k_n_per_a=16.6, offset_n=-1.5, takeup_n=5.0, approach_n=20.0, tow_limit_n=40.0, tow_limit_max_n=50.0,
-                 tow_cap_m=dict(n40=2.0, n50=3.6, note="the carriage stays on its front stop only above these dart distances at 40 / 50 N: "
-                                                       "the line's turn over the sled's nose pushes it. D54: worked out with TWO springs "
-                                                       "(preload 19.9 N, 0.9 margin), so it holds with three too; d51_physics.json tow_push"),
+                 tow_cap_m=dict(n40=2.0, n50=3.5, note="the carriage stays on its front stop only above these dart distances at 40 / 50 N: "
+                                                       "the line's turn over the sled's nose pushes it. D61: with THREE springs "
+                                                       "(rest force 20.1 N, 0.9 margin). With two (13.4 N) it is 27 N at 2 m and 35 N at 4 m; d51_physics.json tow_push"),
                  note="T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL drum (9 m of line, r 27): "
                       "D54: main shaft 1.13 N m/A (the guessed motor through 2.75:1), winch drive 0.65 (D58: three greased gears on their posts), drum 1.5, line over the "
                       "sled's smooth nose 1.09 (no roller); the two rubbing fingers are inside I_free; base/physics/d51.py. The "
@@ -552,7 +554,7 @@ if _os.path.exists(_mj):
 D51["angles"] = dict(release=D51["shot"]["release_deg"], rest=D51["shot"]["cycle_deg"], cock_stop=D51["shot"]["cock_stop_deg"])
 
 if BUILD == "D51":
-    VERSION = "1.10.0-D51"
+    VERSION = "1.12.0-D51"
     _R = D51["reel"]
     LAYOUT = dict(LAYOUT)
     LAYOUT["footprint"] = dict(x=D51["footprint"]["x"], y=D51["footprint"]["y"],

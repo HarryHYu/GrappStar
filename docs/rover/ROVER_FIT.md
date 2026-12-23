@@ -198,7 +198,7 @@ The deck as a stiff plate that can press but not pull (`fix.py`). Hardest pull o
 | Rope 50 N, 90 degrees | 22 | 23 | 27 | 76 |
 | Winch stalls until the soft pins break, 149 N | 77 | 127 | 134 | 208 |
 | Sled hits its rings, 1 spring | 76 | 137 | 154 | 215 |
-| Sled hits its rings, 3 springs, 560 N | **149** | 271 | 304 | 427 |
+| Sled hits its rings, 3 springs, 560 N (new estimate: about 500) | **149** | 271 | 304 | 427 |
 
 The "sled hits" rows treat a short blow as a steady force, so they are on the safe side. Sideways load per screw stays under 25 N in every 50 N pull with 7 or 11 screws. The shot is the hard case for the screws, not the winch.
 
@@ -219,7 +219,7 @@ The table counts with a drum radius of 25 mm (rope partly out). With the motor v
 
 | Step | Time | Energy | Highest current |
 |---|---|---|---|
-| Draw 1 / 2 / 3 springs | 49 s | 0.15 / 0.16 / 0.19 Wh | 2.8 / 4.1 / 5.4 A |
+| Draw 1 / 2 / 3 springs | 49 s | 0.14 / 0.16 / 0.18 Wh | 2.6 / 3.7 / 4.8 A |
 | Gentle wind-in | 40 s | 0.08 Wh | |
 | Pull 2.2 m at 15 / 27 / 40 N | 41 / 45 / 49 s | 0.31 / 0.44 / 0.60 Wh | 2.4 / 3.1 / 3.8 A |
 | Bring the dart home | 124 s | 0.27 Wh | |
@@ -233,13 +233,13 @@ The table counts with a drum radius of 25 mm (rope partly out). With the motor v
 
 | | 1 spring | 2 springs | 3 springs |
 |---|---|---|---|
-| Throw on the level | 2.0 m | 4.4 m | 5.9 m |
-| Throw 10 / 20 degrees uphill | 1.7 / 1.4 m | 3.8 / 3.2 m | 5.2 / 4.4 m |
-| Way it can be pulled with 15 N | 0.6 m | 3.8 m | 5.4 m |
-| Way with 27 N | 0 | 3.2 m | 4.8 m |
-| Way with 40 N | 0 | 2.2 m | 3.7 m |
+| Throw on the level | 1.7 m | 3.5 m | 4.8 m |
+| Throw 10 / 20 degrees uphill | 1.4 / 1.1 m | 3.0 / 2.6 m | 4.2 / 3.6 m |
+| Way it can be pulled with 15 N | 0 | 2.6 m | 4.3 m |
+| Way with 27 N | 0 | 1.3 m | 3.7 m |
+| Way with 40 N | 0 | 0 | 2.7 m |
 
-The way ends early because the program lowers the pull when the dart is close (the rope would push the sled back). With one spring that leaves 20 N at 2 m. So one spring is for tests, not for pulling.
+The way ends early because the program lowers the pull when the dart is close (the rope would push the sled back). With one spring that leaves 14 N at 2 m, with two 27 N, with three 41 N. So one spring is for tests, two for a light pull, and **a real rescue needs three**. (New on 23 December: the springs are weaker than first thought, and the program now counts them one by one.)
 
 **Height of the rope over level ground, dart 4.1 m from the nose:** 49 cm at 0.5 m, 42 cm at 1 m, 29 cm at 2 m, 16 cm at 3 m.
 

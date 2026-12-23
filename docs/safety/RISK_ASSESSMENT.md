@@ -7,7 +7,7 @@
 | Adult in charge: | Phone: | First aid person: |
 | Address to tell 000: | Nearest emergency hospital: | School or owner of the place has agreed: [ ] yes, name: |
 
-**No shot with springs until all four are "yes":** [ ] answer of the NSW Police Firearms Registry is here and allows it   [ ] an adult is there for every shot   [ ] the free zone fits on the place   [ ] this form is signed. What it is: up to three steel springs (up to 18 J) throw a 255 g dart on a rope, up to about 8 m/s and 6 to 7 m. **All numbers are calculated. Nothing has been fired yet.**
+**No shot with springs until all four are "yes":** [ ] answer of the NSW Police Firearms Registry is here and allows it   [ ] an adult is there for every shot   [ ] the free zone fits on the place   [ ] this form is signed. What it is: up to three steel springs (about 15 J, at most 18 J) throw a 255 g dart on a rope, at most about 8 m/s and 6 to 7 m, probably about 5 m. **All numbers are calculated. Nothing has been fired yet.**
 
 <!-- widths 15 22 6 42 6 9 -->
 | Hazard | What could happen | Score before | What we do (best kind of control first) | Score after | Who |

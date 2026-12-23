@@ -27,10 +27,10 @@ whatever comes out here.
 
 | What it is | Guess | How sure | If it is wrong | Check |
 |---|---|---|---|---|
-| How many you have | 2 for certain, a 3rd perhaps | fair | with 2 the dart flies 4.4 m instead of 6.0, with 1 it flies 2.0 m. All parts are the same | count |
-| How hard they are | 7 N to open them, then 12.5 N for every 10 cm | guess, from the size of the wire | 10 % harder: about 5 % more speed, 10 % more distance, 10 % more load. There is room for 40 % more | hang 1, 2 and 3 kg on one spring, measure its length each time |
+| How many you have | 2 for certain, a 3rd perhaps | fair | with 2 the dart flies 3.5 m instead of 4.8, with 1 it flies 1.7 m. All parts are the same. With 2 the winch may pull only 27 N at 2 m (3: 41 N) | count |
+| How hard they are | 4 N to open them, then 11.4 N for every 10 cm | fair, from the maker's list (38.4 N at 302 mm); corrected on 23 December, it was 7 N and 12.5 N | 10 % harder: about 5 % more speed, 10 % more distance, 10 % more load. There is room for 60 % more | hang 1, 2 and 3 kg on one spring, measure its length each time |
 | Length without load, thickness | 165 mm, 16 mm | sure, from the shop's page | the pins sit 1 or 2 mm off, no harm up to 5 mm | tape measure |
-| How far they may be pulled | 265 mm. The maker allows 302 mm and 38 N; the design uses 40 N | sure | 4 % over the maker's load. They get tired after some thousand shots, not after a hundred | look for a spring that stays longer |
+| How far they may be pulled | 265 mm. The maker allows 302 mm and 38 N; the design uses 34 N | sure | they get tired after some thousand shots, not after a hundred | look for a spring that stays longer |
 
 ## 3. Screws, inserts, bearings
 
@@ -142,9 +142,9 @@ than 100 %.
 
 | | 1 spring | 2 springs | 3 springs |
 |---|---|---|---|
-| Energy in the springs, drawn | 6 J | 12 J | 18 J |
-| Speed of the dart | 4.2 m/s | 6.8 m/s | 8.2 m/s |
-| Distance from the rover (deck 15 cm over the ground), line on | 2.0 m | 4.4 m | 6.0 m |
-| Distance without the line | 2.3 m | 5.0 m | 6.8 m |
-| Motor needs, at the white wheel | 0.8 N m | 1.6 to 1.9 N m | 2.4 to 2.8 N m |
-| Force on the hand crank | 14 N | 28 N | 42 N |
+| Energy in the springs, drawn | 5 J | 10 J | 15 J |
+| Speed of the dart | 3.9 m/s | 6.1 m/s | 7.3 m/s |
+| Distance from the rover (deck 15 cm over the ground), line on | 1.7 m | 3.5 m | 4.8 m |
+| Distance without the line | 1.9 m | 4.1 m | 5.5 m |
+| Motor needs, at the white wheel | 0.7 N m | 1.3 to 1.6 N m | 2.0 to 2.3 N m |
+| Force on the hand crank | 12 N | 24 N | 36 N |

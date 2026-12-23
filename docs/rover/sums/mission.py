@@ -5,7 +5,7 @@ import pull as PU
 G0 = 9.81; th = math.radians(G["pitch"])
 D = json.load(open("/home/user/grappstar/base/out/d51/physics/d51_physics.json"))
 V = {1: D["one_spring"]["at_34"]["v_muzzle"], 2: D["two_springs"]["at_34"]["v_muzzle"], 3: D["at_34"]["v_muzzle"]}
-R0 = {1: 1.99, 2: 4.36, 3: 5.94}
+R0 = {1: D["one_spring"]["at_34"]["range_m"], 2: D["two_springs"]["at_34"]["range_m"], 3: D["at_34"]["range_m"]}      # with the line, on the rover
 # start: middle of the dart at the end of the push
 from recoil_run import CM
 START = np.array([CM[0], CM[2] - (DECK_BOT - 150.0)]) / 1000          # m from the main shaft, over the ground
@@ -22,7 +22,7 @@ def shot(v, sl, drag=0.42, H=0.15, dt=5e-4):
 
 def cap(d, n):
     """what the base's program allows (N) with the dart d m in front: the sled must stay on its rings"""
-    a = 34 + math.degrees(math.atan(0.565 / max(d, .01))); return min(50.0, 0.9 * 19.9 * min(n, 2) / 2 / (1.091 - math.cos(math.radians(a))))
+    a = 34 + math.degrees(math.atan(0.565 / max(d, .01))); return min(50.0, 0.9 * D["one_spring"]["preload_n"] * n / (1.091 - math.cos(math.radians(a))))
 
 if __name__ == "__main__":
     out = {}
@@ -32,7 +32,7 @@ if __name__ == "__main__":
     for sl in (-20, -10, 0, 10, 20): q = {n: round(k[n] * shot(V[n], sl)[0], 1) for n in V}; out[f"range_{sl}"] = q; print("  ", sl, q)
     print("deck height 8, 15, 25 cm:", {h: {n: round(k[n] * shot(V[n], 0, H=h)[0], 2) for n in V} for h in (.08, .15, .25)})
     print("cap of the program (N) against the distance nose to dart"); 
-    for n in (1, 2): print("  springs", n, {d: round(cap(d, n)) for d in (0.5, 1, 1.5, 1.75, 2, 3, 4, 5.7)}); out[f"cap_{n}"] = {d: round(cap(d, n)) for d in (0.5, 1, 1.5, 1.75, 2, 3, 4, 5.7)}
+    for n in (1, 2, 3): print("  springs", n, {d: round(cap(d, n)) for d in (0.5, 1, 1.5, 1.75, 2, 3, 4, 5.7)}); out[f"cap_{n}"] = {d: round(cap(d, n)) for d in (0.5, 1, 1.5, 1.75, 2, 3, 4, 5.7)}
     over = NOSE[0] / 1000
     print("how far the rover can be pulled before the program's cap falls under F: distance of the dart at the start minus that distance")
     for F in (15, 20, 27, 30, 40, 50):

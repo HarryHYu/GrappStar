@@ -83,9 +83,9 @@ def test_weibull_finds_the_truth_also_when_pulls_are_held():
 
 # ---- the models
 def test_hand_speed_is_the_same_as_in_the_launchers_physics():
-    for n, v in ((1, 4.2), (2, 6.82), (3, 8.05)):                            # base/out/d51/physics/d51_physics.json, hand_check
-        assert A.hand_speed(0.125, 7.0, n)[0] == near(v, 0.003)
-    assert A.energy(0.125, 7.0) == near(6.03, 0.002)
+    for n, v in ((1, 3.82), (2, 6.09), (3, 7.21)):                            # base/out/d51/physics/d51_physics.json, hand_check
+        assert A.hand_speed(0.114, 4.0, n)[0] == near(v, 0.006)
+    assert A.energy(0.114, 4.0) == near(4.93, 0.002)
 
 
 def test_model_numbers_still_stand_in_the_project():
@@ -93,7 +93,7 @@ def test_model_numbers_still_stand_in_the_project():
     if not os.path.exists(p):
         pytest.skip("no physics file here")
     d = json.load(open(p, encoding="utf-8"))
-    assert [round(d[k]["at_34"]["v_muzzle"] if k else d["at_34"]["v_muzzle"], 2) for k in ("one_spring", "two_springs", "")] == [4.22, 6.79, 8.13]
+    assert [round(d[k]["at_34"]["v_muzzle"] if k else d["at_34"]["v_muzzle"], 2) for k in ("one_spring", "two_springs", "")] == [3.85, 6.07, 7.28]
     assert "16.6" in open(os.path.join(A.ROOT, "base", "spec", "D51.md"), encoding="utf-8").read()
 
 

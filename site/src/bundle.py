@@ -4,6 +4,7 @@ its own (a sandboxed frame, or a file opened by double click): there browsers re
 app/site.js        everything in js/. <script src="app/site.js" data-run="js/home.js" defer> runs js/site.js, then that page's program
 app/scene.js       the 3D scene with three.js, loaded when a page asks for it
 app/scene-NN.js    the scene's data in pieces, as text, so that the progress bar still moves
+app/sound.js       the short sounds of the film (scene/sound/), loaded when somebody turns the sound on
 css/edges.css      the torn edges of the ground
 Knows only the import and export lines used here, and stops with an error at any other. js/ and scene/ stay the sources."""
 import base64, glob, hashlib, os, re, urllib.parse
@@ -11,7 +12,7 @@ import base64, glob, hashlib, os, re, urllib.parse
 S = os.path.dirname(os.path.dirname(os.path.realpath(__file__))) + '/'
 PIECE = 330_000                                                          # bytes of data in one file, before it is text
 SCENE = ['scene/vendor/three.min.js'] + sorted(f[len(S):] for f in glob.glob(S + 'scene/src/*.js')) + ['scene/data/files.js', 'scene/stage.js']
-DATA = ['scene.json', 'scene.bin']
+DATA = ['scene.json', 'scene.bin', 'launcher.bin']
 
 LOADER = r'''(() => {
   const here = new URL('.', document.currentScript.src).href, first = document.currentScript.dataset.run, defs = {}, made = {}, asked = {}, pieces = {};
@@ -151,6 +152,7 @@ def files():
         assert x in given.get(t, ()), f'{n} wants {x} from {t}'
     for i, p in enumerate(pieces):
         made[f'app/scene-{i:02d}.js'] = f"grappstar.piece({i}, '{p}');\n"
+    made['app/sound.js'] = 'grappstar.sounds = {' + ','.join(f"{os.path.basename(f)[:-4]}:'{base64.b64encode(open(f, 'rb').read()).decode()}'" for f in sorted(glob.glob(S + 'scene/sound/*.mp3'))) + '};\n'
     made['css/edges.css'] = '/* Made by site/src/bundle.py from src/edges */\n:root{' + ';'.join(
         f'--edge{i}:url("data:image/svg+xml,{urllib.parse.quote(re.sub(r"\s+", " ", open(f"{S}src/edges/edge{i}.svg").read()).strip(), safe="~()*!. ,:;=/<>@&+$-_")}")' for i in (1, 2, 3)).replace('<', '%3C').replace('>', '%3E') + '}\n'
     return made

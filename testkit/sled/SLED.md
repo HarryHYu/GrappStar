@@ -103,7 +103,7 @@ A sled that is really stuck (plain board on grass, 52 N) is more than this machi
 
 ![One spring](img/7_spring.png)
 
-**Only when the police registry has answered in writing and allows it, with an adult and the test day card.** Board flat on the ground, not on wheels. The cord at the pins is off. The launcher has passed its own tests on the launcher sheet, with the strong black parts in. The program knows: 1 spring. Free zone 15 x 10 m. **Everybody behind the machine.**
+**Only when the police registry has answered in writing and allows it, with an adult and the test day card (with the motor).** Board flat on the ground, not on wheels. The cord at the pins is off. The launcher has passed its own tests on the launcher sheet, with the strong black parts in. The program knows: 1 spring. Free zone 20 x 10 m (15 m only in front of a solid end, see the test day card). **Everybody behind the machine.**
 
 1. Five shots with the dummy. Calculated: about 1.6 m far, the board hops less than 1 mm. Look at bars, cords and wedges after each shot.
 2. Five shots with the dart on soft ground. Does it land, stand up, drill in?

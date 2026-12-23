@@ -79,6 +79,8 @@ MADE_LATER = [
     ("*flightlog_shot*.json", "made by each mission"), ("*shots.csv", "made by each mission"),
     ("*pattern.png", "made by the camera calibration"), ("*snap_*.png", "made by the camera calibration"),
     ("out.pdf", "a name in an example command"), ("parts.npz", "made by docs/rover/sums/a_export.py"),
+    ("*my_pulls.csv", "the student's own numbers of the garden test"), ("*my_day.csv", "the student's own numbers of the test sled"),
+    ("plan.csv", "made by docs/report/paper/experiment/draw.py"), ("reader.csv", "made by docs/report/paper/experiment/draw.py"), ("*experiment/results*", "made by docs/report/paper/experiment/analyse.py"),
     ("*testkit/results/*", "made by testkit/analyse.py from the measured numbers"),
     ("*test/out/*", "made by the tests of the dart's program"),
     ("*originals/measure_2026-11/*", "folder for the caliper photos, made by the builder"),

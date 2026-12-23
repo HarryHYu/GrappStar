@@ -121,7 +121,7 @@ By hand only one thing holds the drawn spring: the one-way bearing in the big ge
 
 Print the two cards from `docs/safety` first and keep them beside you: `TEST_DAY_CARD_HAND` and `EMERGENCY_CARD` (an adult fills in the address and the phone numbers).
 
-Where: outside on grass, or a hall, in daylight. Free space in front: **15 m long and 10 m wide** (5 m to each side), nobody in it; 20 m long on a hard floor with three springs. Launcher on its board on the ground, the heavy crate on the rear of the board. Put the box with the blanket where the dummy should land (table below), then look at the real distance and move it.
+Where: outside on grass, or a hall, in daylight. Free space in front: **20 m long and 10 m wide** (5 m to each side), nobody in it. 15 m is enough only in front of a solid end: a brick wall, an earth bank or a closed fence, 2 m high, over the whole width, no window in it, nobody behind it. Launcher on its board on the ground, the heavy crate on the rear of the board. Put the box with the blanket where the dummy should land (table below), then look at the real distance and move it.
 
 1. Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every screw in. Stand a thick board or the side of a strong box upright between the springs and your face; your arm reaches round it.
 2. Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.
@@ -137,6 +137,16 @@ Where: outside on grass, or a hall, in daylight. Free space in front: **15 m lon
 | 3, if you have a third one | PPA-CF (4h) | 5.4 m | 4.2 and 7.0 m | 5 |
 
 After every shot look at: **the inner corner above each rear foot** of the two side plates, the yoke's fork and lugs, the two ears of the front rail, the bumpers, the bridges on the deck, the screws, and the teeth of the sled. White lines, cracks or a gap that was not there before: stop and send a photo. A film from the side in slow motion with a ruler in the picture shows the speed (about 4, 6 and 7 m a second for 1, 2 and 3 springs).
+
+## A day in the garden
+
+- **The adult keeps the four spring pins**, at home or in a pocket. No pins, no springs, no shot. So nobody can load it alone.
+- **Ground:** launcher on its board, never on bare soil. Short grass, or cardboard behind the board. Press each corner: the board must not rock.
+- **Sand:** before every draw look at the gears. One grain can lock them. After the day brush them, wipe the old grease off the coarse screw, new vaseline.
+- **Rain:** at the first drop shoot, or do not draw. Then a sheet over it. Never cover or carry a drawn launcher.
+- **Wet line:** wind it in slowly through a dry cloth, held with a glove, not near the drum. No shot before the test with 120 g and 30 g is good again.
+- **On the way:** springs and crank off, tape on line and gears. On arrival check all 8 screws of the side plates, both screws of the gear axle, and do the tests without springs.
+- **Crank:** everybody uses the right hand, the face stays away from the rail. Never alone: the first spring, the red bar out of a loaded launcher, watching the zone, and every emergency need two people.
 
 ## Send back
 

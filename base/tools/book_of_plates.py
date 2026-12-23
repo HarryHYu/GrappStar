@@ -265,9 +265,9 @@ def springs():
     md = ["# The springs and the first shots", "",
           "**Open this book only when all four are true:**", "", "- BOOK_1 is finished: every box ticked, all tests without springs passed", "- the police have answered in writing and allow it", "- the strong black parts are printed (page 2 says how they go in)", "- an adult is beside you", "",
           box, "", "\n".join(keep).replace("## You need as well", "## You need") + "\n- 4 screws M3 x 8 for the four spring pins, and 4 brass inserts for the black yoke.", "", no, "", "## The red bar", "", "You know it from the last test of BOOK_1.", "", bar, ""]
-    for h in ("Changing to the strong black parts", "The first spring", "The 10 minute test, once, before the first shot", "A shot", "Send back"):
+    for h in ("Changing to the strong black parts", "The first spring", "The 10 minute test, once, before the first shot", "A shot", "A day in the garden", "Send back"):
         t = sec[h]
-        md += (["@@pagebreak"] if h.startswith(("The 10 minute", "A shot")) else []) + [t.replace("in the reverse order of the steps", "in the reverse order of BOOK_1").replace("Do tests 1 and 2 of the winch and test 1 of the launcher once more", "Do all tests of BOOK_1 once more"), ""]
+        md += (["@@pagebreak"] if h.startswith(("The 10 minute", "A shot", "A day in")) else []) + [t.replace("in the reverse order of the steps", "in the reverse order of BOOK_1").replace("Do tests 1 and 2 of the winch and test 1 of the launcher once more", "Do all tests of BOOK_1 once more"), ""]
     t = "\n".join(md)
     t = re.sub(r"\n\| 1  ?(sled|ten turns|backstop|red bar)[^\n]*", "", t)            # these results belong to BOOK_1
     assert "\u2014" not in t and "\u2013" not in t

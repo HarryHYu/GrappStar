@@ -69,7 +69,7 @@ Hammer two pegs in front of the board so that it cannot move. Rope to the scale,
 
 ![The anchor](img/5_anchor.png)
 
-Sled with weight to 15 kg or more, against the two pegs. Put the dart on the ground **by hand**, 3 to 4 m ahead, tail to the launcher. Let it stand up and drill in. **Both arms fully down on their stops? If not: no pull.** Lay a ruler beside it and film it. Let the winch pull 5, 10, then 15 N, and wait 10 seconds each time.
+Sled with weight to 15 kg or more, against the two pegs. Put the dart on the ground **by hand**, 3 to 4 m ahead, tail to the launcher. Let it stand up and drill in. **Both arms fully down on their stops? If not: no pull.** A newer sum says that today's drills mostly stop after a few millimetres in settled soil. Then take damp sand or a freshly dug bed. Lay a ruler beside it and film it. Let the winch pull 5, 10, then 15 N, and wait 10 seconds each time.
 
 It still holds? Then plug out, hook the scale into the rope near the launcher (the rope behind it hangs loose) and go on **by hand with the scale**, as in test sheet T2, up to 4 kg. 5 tries, each in fresh ground.
 
@@ -103,7 +103,7 @@ A sled that is really stuck (plain board on grass, 52 N) is more than this machi
 
 ![One spring](img/7_spring.png)
 
-**Only when the police registry has answered in writing and allows it, with an adult and the test day card.** Board flat on the ground, not on wheels. The cord at the pins is off. The launcher has passed its own tests on the launcher sheet, with the strong black parts in. The program knows: 1 spring. Free zone 15 x 10 m. **Everybody behind the machine.**
+**Only when the police registry has answered in writing and allows it, with an adult and the test day card (with the motor).** Board flat on the ground, not on wheels. The cord at the pins is off. The launcher has passed its own tests on the launcher sheet, with the strong black parts in. The program knows: 1 spring. Free zone 20 x 10 m (15 m only in front of a solid end, see the test day card). **Everybody behind the machine.**
 
 1. Five shots with the dummy. Calculated: about 1.6 m far, the board hops less than 1 mm. Look at bars, cords and wedges after each shot.
 2. Five shots with the dart on soft ground. Does it land, stand up, drill in?

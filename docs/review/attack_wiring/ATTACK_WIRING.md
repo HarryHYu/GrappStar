@@ -2,22 +2,22 @@
 
 24 Dec 2026, branch base 4f822de. Dart program 4.7, launcher program base-3.0.8. Read, calculated and looked up. **Nothing here was tested on real parts.**
 Each number is marked M (measured by the project), D (from a data sheet), C (calculated) or G (guessed).
-EB = `docs/build/ELECTRONICS_BUILD.md`, SY = `docs/build/SYSTEM_ELECTRICAL.md`. The student's tests are in `CHECK_BEFORE_POWER.md`.
+EB = `docs/build/ELECTRONICS_BUILD.md`, SY = `docs/build/SYSTEM_ELECTRICAL.md`. The student's tests are in `CHECK_BEFORE_POWER.md`, the exact new sentences for our texts in `REPLACE_TEXTS.md`.
 
 **Verdict.** The pin tables, voltage levels, fuse sizes and motor supply are right. The danger is at the two bare lithium cells in the dart: three findings there can burn, and the protection board cannot help with any of them. No cell should go in before findings 1 and 2 are done.
 
 ## MUST
 
 ### 1. The ON plug may go into the charge socket: a bare cell is shorted
-- **Evidence.** The 2-pin ON plug joins its two contacts. Its socket and the 3-pin charge socket sit side by side in ONE opening (`kedge/V37_LAUNCH_INTERFACE.md:38`, "no web"). In JST's drawing [1] the 2-pin plug's body is 5.7 mm wide and the 3-pin plug's is 8.2 mm (D). So the ON plug has 2.5 mm of play in the charge socket, exactly one pin. **Open:** the two ribs on the plug may stop it. The drawing does not settle this, and copies of this plug are softer.
+- **Evidence.** The 2-pin ON plug joins its two contacts. Its socket and the 3-pin charge socket sit side by side in ONE opening (`kedge/V37_LAUNCH_INTERFACE.md:38`, "no web"). In JST's drawing [1] the 2-pin plug's body is 5.7 mm wide and the 3-pin plug's is 8.2 mm (D). So the ON plug has 2.5 mm of play in the charge socket, exactly one pin. **Open:** the plug's two ribs are 2.5 mm apart, the slots of the charge socket 5 mm (read off the drawing), so a genuine plug should stop after about 2 mm. Copies are softer, and the pins start right under the rim. Not tried.
 - **What happens.** It joins pins 1 and 2, or 2 and 3: one cell, on the cells' side of the protection board. Copper in the path 38 mohm (C: wires 1, 2, 4, 5); contacts 10 to 40 mohm and cell 30 to 100 mohm (G). That gives 23 to 53 A (C). A 26 AWG wire melts at about 21 A in free air (C, Preece's rule).
 - The dart wiring sheet, EB and the run sheet have no warning about this. EB:470 even has the ON plug in the student's hand for a test beside the open charge socket.
-- **Repair.** (a) At step D6, with no cells in, try gently whether the plug enters the charge socket, both ways round. (b) Cover the charge socket whenever it is not charging: a cap of tape or heat shrink, not only during soldering. (c) Same bright colour on ON plug and ON socket. (d) If it enters: do not fit cells before a cap that cannot fall off is on.
+- **Repair.** A printed key for the ON plug, `plug_key/FIX_SHEET.pdf` page 2: it fills and covers the charge socket while ON, and turned or tilted any way it stops 4.7 mm before the plug is in (of 4.95; C, on the 3D models). Not printed yet: try it with no cells in. Until then tape over the charge socket, always.
 
 ### 2. The thin strip between the cells can touch the rim of cell 1
 - **Evidence.** On these cells the button is plus and the whole can, up to the rim round the button, is minus. The button stands only 0.72 mm proud (M, 36.87 less 36.15). The strip's 3 mm wide tab runs from the button outward across that rim (`kedge/kedge_v37.py:2098, 2131`). Only the plastic wrap is between them, and one wrap is already re-taped (EB:220). The 9 mm rear plate sits the same way in front of cell 2's rim (`:2132`).
 - **What happens.** A nick in the wrap, or a bent tab, shorts the cell through a few millimetres of metal: no fuse, no thin wire that melts first, tens of amps (G). A hard landing, or the bump test that lifts the rear cell (`firmware/dart/BENCH_TEST.md`, step 1.5), can cause it later.
-- **Repair.** Kapton ring round the button of both cells, over the whole rim, with only the button free. Kapton on the face of the strip's tab that looks at cell 1. Re-taped wrap: use the better cell as cell 1. Any bare metal beside a button: do not use the cell. After fitting, feel for warmth for 5 minutes.
+- **Repair.** Tape rings, bands and a sleeve, 1:1 template in `plug_key/FIX_SHEET.pdf` page 1, with what is not good enough. Bending the strip away does not work: the cells are only 1.0 mm apart there. Any bare metal beside a button: do not use the cell.
 
 ### 3. A loose minus screw on the big motor driver sends motor current through the computers
 - **Evidence.** Known to the project (SY:41 to 44) but the tests do not catch it. If the thick black wire at B- is loose, the motor current returns through the thin ground jumper, the small computer, the USB cable and the rover's computer to lead #1. The 10 A fuse there is in the plus wire. The motor takes 4.5 A in a tow (project number, C) and 12 A or more when blocked (G). A 28 AWG jumper melts at about 15 A (C); its plastic and the USB sockets suffer much earlier.
@@ -111,6 +111,9 @@ EB = `docs/build/ELECTRONICS_BUILD.md`, SY = `docs/build/SYSTEM_ELECTRICAL.md`. 
 - **Broken lever wire** reads as "launcher drawn": the safe side. Lever wires are twisted pairs, and the program waits 20 ms: enough on paper against motor noise.
 - **Charging.** Program, 0.5 A, 4.1 V a cell and the order of plugging are right. Note that the protection board does NOT watch this charge: its socket is on the cells' side. Only the charger does.
 - **Order of soldering.** Cells last but for eight joints is the best the shape allows. Setting both supplies alone first is right.
+
+## Found on the way, not wiring
+The dart's launcher fit check still moves the dart 8 mm forward (`kedge/round10/run_all38.sh:37`, `DART_DX=-8`). The base has held the 160 mm dart in its true place since D54 (`base/cad/parts/launch_d54.py:1010`). So round 10's "fits" was tested with 8 mm of air at the pusher. Run it again with 0. The key was checked at the true place.
 
 ## Could not check
 The protection board (no data sheet: cut off current and wake up), the 5 V board's chip sheet (page did not open), the rover computer's and video receiver's input range, the big motor's real blocked current, WiFi range, heat in the closed dart. I did not read the 3D pictures of the launcher page, only its text and rules.

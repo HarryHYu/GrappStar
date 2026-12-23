@@ -147,7 +147,7 @@ def test_safety_lines_are_on_the_sheets():
 
 def test_the_sheet_says_how_to_read_both_numbers():
     t = read("protocols", "T2_pull_out.md")
-    for words in ("**0 at the flag**", "**number 1**", "**number 2**", "flag is at 5 cm", "60 cm", "Tape measure on the boxes beside the rope", "Number 1: highest before 5 cm (kg)", "Number 2: highest up to 60 cm (kg)", "printed plough"):
+    for words in ("**0 at the flag**", "**number 1**", "**number 2**", "flag is at 5 cm", "120 cm", "Tape measure on the boxes beside the rope", "Number 1: highest before 5 cm (kg)", "Number 2: highest up to 120 cm (kg)", "printed plough"):
         assert words in t, words
 
 
@@ -196,7 +196,7 @@ def test_held_pulls_are_never_a_plain_mean(made):
     assert A.inside_words(g) == f"{8 - sum(g['held'])} of 8, {sum(g['held'])} not known"
     t, _ = A.table_114(R)
     row = next(l for l in t if l.startswith("| 4a |"))
-    assert "at least" in row and "not known" in row and "before 5 cm" in row and "up to 60 cm" in row
+    assert "at least" in row and "not known" in row and "before 5 cm" in row and "up to 120 cm" in row
     assert "printed plough" in next(l for l in t if l.startswith("| 5b |"))
 
 
@@ -253,7 +253,7 @@ def test_dart_against_plough_for_both_numbers(made):
     assert min(m["at_top"]) > 0 and m["zeros"] == [2, 0] and "more_n" not in m                       # limits and tries that never went in: no mean of them
     assert c["sand_dry"][1]["more_n"]["diff"] > 0 > c["sand_dry"][2]["more_n"]["diff"]
     text = A.report(R, rows, notes, up, [])[0]
-    for words in ("Number 1, before 5 cm (the main question): ", "Number 1, before 5 cm: the dart holds more", "Number 2, up to 60 cm: the plough holds more", "What it means:", "What it does not mean:", "share the top place", "share the last place",
+    for words in ("Number 2, up to 120 cm (the main question): ", "Number 1, before 5 cm: the dart holds more", "Number 2, up to 120 cm: the plough holds more", "What it means:", "What it does not mean:", "share the top place", "share the last place",
                   "says nothing about the published plough", "One main question was chosen before the first pull"):
         assert words in text, words
     assert text.count("(the main question)") == 1
@@ -261,7 +261,7 @@ def test_dart_against_plough_for_both_numbers(made):
 
 def test_all_limits_share_the_top_and_all_misses_share_zero(tmp_path):
     dart = [(4, 4, "limit", 20)] * 5 + [(4.1, 4.1, "limit", 20), (3.0, 3.0, "nose_up", 40)] + [("", "", "not_in", "")] * 2 + [("", "", "arms_short", "")]
-    plough = [(0.8, 4.0, "limit", 300)] * 6 + [(0.9, 3.5, "moved_60", 600)] * 4
+    plough = [(0.8, 4.0, "limit", 300)] * 6 + [(0.9, 3.5, "moved_120", 1200)] * 4
     R, text, notes = compared(tmp_path, HEAD2 + lines("dart", dart) + lines("plough", plough))
     one, two = R["T2"]["compare"][0]["numbers"]
     assert not notes and one["at_top"] == [6, 0] and two["at_top"] == [6, 6] and one["zeros"] == two["zeros"] == [3, 0]
@@ -273,21 +273,21 @@ def test_all_limits_share_the_top_and_all_misses_share_zero(tmp_path):
 
 
 def test_different_limits_the_lower_one_counts(tmp_path):
-    dart, plough = [(4, 4, "limit", 20)] * 4, [(1, 7.9, "moved_60", 600), (1, 5, "moved_60", 600), (1, 4.2, "moved_60", 600), (1, 3, "moved_60", 600)]
+    dart, plough = [(4, 4, "limit", 20)] * 4, [(1, 7.9, "moved_120", 1200), (1, 5, "moved_120", 1200), (1, 4.2, "moved_120", 1200), (1, 3, "moved_120", 1200)]
     two = compared(tmp_path, HEAD2 + lines("dart", dart) + lines("plough", plough, 8))[0]["T2"]["compare"][0]["numbers"][1]
     assert two["top"] == near(4 * 9.81) and two["at_top"] == [4, 3]             # 7.9 kg is not better than a dart that was stopped at 4 kg
 
 
 def test_a_broken_dart_does_not_share_the_top(tmp_path):
-    dart, plough = [(1, 1, "broke", 10)] + [(3, 3, "nose_up", 40)] * 3, [(2, 3.5, "moved_60", 600)] * 4
+    dart, plough = [(1, 1, "broke", 10)] + [(3, 3, "nose_up", 40)] * 3, [(2, 3.5, "moved_120", 1200)] * 4
     c = compared(tmp_path, HEAD2 + lines("dart", dart) + lines("plough", plough))[0]["T2"]["compare"][0]["numbers"][0]
     assert c["top"] is None and c["test"]["more"] == near(0.75)
 
 
 def test_too_few_pulls_never_give_a_winner(tmp_path):
-    R, text, _ = compared(tmp_path, HEAD2 + lines("dart", [(3, 3, "nose_up", 40), (3.1, 3.1, "nose_up", 40), (3.2, 3.2, "nose_up", 40)]) + lines("plough", [(1, 2, "moved_60", 600)] * 3, day="2000-01-08"))
+    R, text, _ = compared(tmp_path, HEAD2 + lines("dart", [(3, 3, "nose_up", 40), (3.1, 3.1, "nose_up", 40), (3.2, 3.2, "nose_up", 40)]) + lines("plough", [(1, 2, "moved_120", 1200)] * 3, day="2000-01-08"))
     assert R["T2"]["compare"][0]["numbers"][0]["winner"] == "too few" and "too few pulls to tell" in text and "not pulled on the same days" in text
-    R, text, _ = compared(tmp_path, HEAD2 + lines("dart", [(3, 3, "nose_up", 40)] * 2) + lines("plough", [(1, 2, "moved_60", 600)] * 9))
+    R, text, _ = compared(tmp_path, HEAD2 + lines("dart", [(3, 3, "nose_up", 40)] * 2) + lines("plough", [(1, 2, "moved_120", 1200)] * 9))
     assert "no test" in text
 
 
@@ -298,7 +298,7 @@ def test_old_files_with_one_number(tmp_path):
     R, text, notes = compared(tmp_path, old + "".join(row("dart", 3 + i / 10, 30) for i in range(5)) + "".join(row("plain", 1 + i / 10, 45) for i in range(5)))
     g = R["T2"]["groups"][0]
     assert not notes and g["x"] == g["whole"]["x"] and len(g["x"]) == 5 and g["one_number"] == 5 and not g["two"]
-    assert [n["winner"] for n in R["T2"]["compare"][0]["numbers"]] == ["dart", "dart"] and "one number only" in text and "stopped before 60 cm" in text
+    assert [n["winner"] for n in R["T2"]["compare"][0]["numbers"]] == ["dart", "dart"] and "one number only" in text and "stopped before 120 cm" in text
     R, text, notes = compared(tmp_path, old + "".join(row("dart", 3 + i / 10, 30) for i in range(5)) + "".join(row("plain", 1 + i / 10, 45 if i else 200) for i in range(5)))
     one, two = R["T2"]["compare"][0]["numbers"]
     assert one["not_known"] == [0, 1] and "test" not in one and two["winner"] == "dart" and "Leaving them out would cheat" in text

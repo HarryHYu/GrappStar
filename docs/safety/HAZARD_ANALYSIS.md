@@ -1,6 +1,6 @@
 # Hazard analysis: launcher, rope and dart, from the printer to the shelf
 
-For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD`, `EMERGENCY_CARD` and `BATTERY_CARD`.
+For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD_HAND`, `TEST_DAY_CARD_MOTOR`, `EMERGENCY_CARD` and `BATTERY_CARD`.
 
 ## 1. What must be done before the first spring goes on
 
@@ -9,7 +9,7 @@ Points 1 to 4 and 7 stand in the building sheets since 23 December. Doing them i
 1. **MUST. A string on the yellow plug (XT60) in the motor's battery wire, 3 m or longer.** (Older papers call it the fuse plug, because the 20 A fuse is in the same wire. The fuse itself sits inside the box.) One fault in the motor driver or its wire turns the motor forward, and a drawn launcher then shoots in about 1 to 2 seconds. The program cannot stop that (part 4). Tie the half that comes from the battery to the deck, tie the string to the other half, leave that wire a little loose. Pull once with the springs off: the motor must stop.
 2. **MUST. The 10 minute brake test.** In the launcher worked by hand only one one-way bearing holds the springs. `base/spec/REVIEW_D58.md` (line 238) calls its seat safety critical and asks for this test. One spring, dummy in, drawn to the first line, red bar in, everybody back, 10 minutes: the sled moves less than 1 mm.
 3. **MUST. A board between the springs and the person at the crank.** The guard was left out (DECISIONS D51c, with "nobody within 1 m" as the reason), but the person at the hand crank sits within an arm's length, and the second spring is on that side. The springs are pulled to about 34 N each, the maker allows 38 N.
-4. **MUST. The free zone is 10 m wide, not 4 m.** See part 5. (An older building sheet said 4 m.)
+4. **MUST. The free zone.** The free zone is 20 m long and 10 m wide, on every ground. 15 m is enough only if a solid end closes it over the whole width: a brick wall, an earth bank or a closed wooden fence, at least 2 m high, with no window and nobody behind it. See part 5. (Until 24 December 2026 it said 15 m on grass. An older building sheet said 4 m of width.)
 5. **MUST. The emergency card is filled in and printed.** Before this file no paper for the test day had an emergency number, first aid, a fire plan, or a rule for "it did not fly".
 6. **MUST. Program base-3.0.8 or newer on the launcher's computer board**, and two rules for people: after any shot that the program did not report, STOP, plug out, go and look from behind before any new command; and nobody works alone at a drawn launcher. In base-3.0.4 one flickering or dead contact at the front could lead to an unwanted or an empty shot, and a second reviewer found more such ways in base-3.0.6 (part 4).
 7. **SHOULD. A time limit and shade.** Nothing said how long it may stay drawn. PLA gets soft from about 60 C, a dark part in summer sun comes near that. Limit: 10 minutes, in the shade.
@@ -48,9 +48,12 @@ L = how likely, B = how bad, both 1 to 5, scale as in `RISK_ASSESSMENT`. "Now" i
 | Draw by hand | brake slips or a tooth goes: sled and dart fly while a hand is at the crank | 3 x 4 = 12 | first line and red bar, front clear, crank only pushed down | 10 minute brake test; board; one spring first (MUST) | 1 x 4 = 4 |
 | Draw by hand | spring breaks beside the person at the crank | 3 x 3 = 9 | line loop in each spring, glasses | board or box side between them (MUST) | 2 x 3 = 6 |
 | Draw by motor | lets go during the draw: wrong spring number or wrong current value set | 2 x 4 = 8 | front clear before `cock`; 25 small steps, limits, watchdog | say "it may go off by itself" on the card. Set and read back the spring number each session (MUST) | 1 x 4 = 4 |
+| Brake test finds a bad brake | the sled has crept onto the red bar and only the bar holds the springs. Calculated: 18, 37 or 55 N of pull on the bar are enough (1, 2, 3 springs), then it flies with a hand beside it | 3 x 4 = 12 | nothing until 24 December: the sheet said "shoot the dummy", so the bar came out first | "never pull the bar out first": push the crank until the yoke comes off the bar, keep pushing, then the bar out (BOOK_3, hand card) (MUST) | 1 x 4 = 4 |
+| No shot, the sled hangs on the line | the winch collar is jammed (dry or sandy grease), the drum does not let go of the line. The screen can say `READY`. The next hand at the filament or the crank releases it | 3 x 4 = 12 | drum check with a jog of 800 ms before the first draw and after every pull | no button any more. One adult, finger on the line from behind. Hard: cut the line from behind, it shoots at that moment (motor sheet, emergency card box 4 B). The program must refuse `cock` after a shot it has not seen (open) (MUST) | 1 x 4 = 4 |
+| Emergency shot by hand crank, motor side on | the drum is still coupled in 53 to 74 of 100 stops, the line then throws gears and crank round: fingers of the adult | 3 x 3 = 9 | nothing until 24 December | small gear a quarter turn first, never past its stop, then never bring the handle up again (motor sheet, steps 6 to 9) (MUST) | 1 x 3 = 3 |
 | Loaded, waiting | motor driver fault turns it forward: shot in 1 to 2 s | 2 x 4 = 8 | yellow plug, "treat as loaded" | string on the plug; plug out BEFORE anybody walks up; driver off at rest (MUST) | 1 x 4 = 4 |
 | Loaded, waiting | plastic creeps in the sun, brake seat gives | 2 x 4 = 8 | nothing in the papers | 10 minutes at most, shade (SHOULD) | 1 x 4 = 4 |
-| Shot | somebody in the zone is hit | 2 x 4 = 8 | nobody in front, 15 m clear, adult | 10 m wide, a watcher at the way in, 3 m behind (MUST) | 1 x 4 = 4 |
+| Shot | somebody in the zone is hit | 2 x 4 = 8 | nobody in front, 20 m clear, adult | 10 m wide, a watcher at the way in, 3 m behind (MUST) | 1 x 4 = 4 |
 | Shot | launcher jumps: rear 20, 47, 85 mm without weight | 3 x 2 = 6 | 2, 4, 6 kg on the deck or screws | nothing | 2 x 2 = 4 |
 | It flew, the program does not say so | the front contact is dead: the next command could draw or shoot again, now empty | 2 x 4 = 8 | closed in base-3.0.5; `PROTOCOL` part 6 says "go and look" | STOP, plug out, look from behind, repair the contact, only then a new command. Two people (MUST) | 1 x 4 = 4 |
 | No shot after "fire" | somebody walks up, then it flies: the shot comes 10 s, with one spring up to 2 minutes after the click | 3 x 4 = 12 | protocol says so (`PROTOCOL` 115), no paper for people does | nobody moves for 2 minutes, then STOP and plug out (MUST) | 1 x 4 = 4 |
@@ -87,11 +90,12 @@ L = how likely, B = how bad, both 1 to 5, scale as in `RISK_ASSESSMENT`. "Now" i
 | Front contact and dart contact plugged in the wrong way round | not during a draw | the program does not notice it before the first shot. Test each lever by hand: `H` and `S` in the telemetry |
 | Current wire off, floating or noisy; battery reading 0 V or low | no | the same tests: 0 shots |
 | Power cut, or the computer lost | no | worm gear and brake hold it. It stays loaded |
+| Winch collar does not let go of the drum | **not at once** | Simulated with a collar that stays in: the draw looks normal and ends with `READY`, the sled falls 25 to 27 mm (one spring 67) into the line and hangs there. The line gets 1.8 to 2.6 J, the two filament pins hold about 0.4 to 1.6 J (guessed): often they break and a weak shot follows. No button brought the sled down (`docs/review/attack_launcher/ATTACK_LAUNCHER_2.md`). A jog of 800 ms and 10 cm of line pulled by hand show it before the draw |
 | Rope pulled by a stuck BACKWARD wire | not in the model | the model shows 150 N on the rope and no shot. By reasoning the sled could then hang on the rope alone and fly when the pins break. Same cure: plug out |
 
 To fire on purpose the program asks for two commands, a number that is valid for 3 seconds, and on the operator page two confirmations. That is good.
 
-**Faults that leave it drawn with a hand near it:** every stop, jam, dead battery or lost computer after the first step of a draw. There is no way to let the springs down. So the rule is always the same: plug out, red bar in, only then a hand. Before 169 mm of the draw no window is free for the bar: then no hand at all.
+**Faults that leave it drawn with a hand near it:** every stop, jam, dead battery or lost computer after the first step of a draw. There is no way to let the springs down. So the rule is always the same: plug out, red bar in, only then a hand. Before 169 mm of the draw no window is free for the bar: then no hand at all, ask for help. One exception: the adult's finger on the line from behind, and the cut there when the sled hangs on it.
 
 ## 5. The free zone
 
@@ -106,7 +110,7 @@ A simple sum: ballistics without air drag and without the rope (the case that go
 
 With the weaker springs of the maker's list three springs should land at 4.8 m (rope on) or 5.5 m (no rope), and 999 of 1000 stop within 11.3 m on grass and 16.2 m on a hard floor. The zone is not made smaller for that.
 
-So 15 m is right on grass, a hard floor with 3 springs needs 20 m, and the sides need 5 m each. With 4 m of width, 4 of 100 throws with 3 springs end outside on grass and 11 of 100 on a hard floor. With the rope tied to the drum it cannot go beyond its 9 m. Worst case by hand (25 % more speed, 47 degrees): lands at 10.9 m, stops at about 16 m.
+**The free zone is 20 m long and 10 m wide, on every ground. 15 m is enough only if a solid end closes it over the whole width: a brick wall, an earth bank or a closed wooden fence, at least 2 m high, with no window and nobody behind it.** On grass 15 m would cover 999 of 1000 throws of this sum, but not our own worst case below, and the spreads are guesses. The sides need 5 m each. With 4 m of width, 4 of 100 throws with 3 springs end outside on grass and 11 of 100 on a hard floor. With the rope tied to the drum it cannot go beyond its 9 m. Worst case by hand (25 % more speed, 47 degrees): lands at 10.9 m, stops at about 16 m.
 
 ## 6. What the papers already do well
 

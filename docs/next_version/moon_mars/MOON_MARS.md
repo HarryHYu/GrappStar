@@ -37,7 +37,7 @@
 | Mars, usual, wheel trenches: 0 to 2 kPa, 30 to 37 degrees [13] | 1.0 kPa | 34 | 1.50 (guess) | 3.71 m/s2 |
 | Mars, crust under a lander: 5.8 kPa (2 to 15) [14] | 5.8 kPa | 34 (guess) | 1.60 (guess) | |
 
-**Holding force, two methods.** For ploughs: (1) the wedge of soil that must be pushed up, (2) the 75 N that others MEASURED in dry sand with 250 g [1], scaled by size, soil weight and cohesion. For the dart: the full balance of forces with the wedge, against a hand balance with a pile formula. For the screw: two pile formulas.
+**Holding force, two methods.** For ploughs: (1) the wedge of soil that must be pushed up, (2) the 75 N that others MEASURED in dry sand with 250 g [1] (average of five level pulls, 58 to 90 N), scaled by size, soil weight and cohesion. For the dart: the full balance of forces with the wedge, against a hand balance with a pile formula. For the screw: two pile formulas.
 
 | Hold in N, method 1 / 2 | Earth, dry sand | Mars, usual | Moon, usual | Moon, soft spot |
 |---|---|---|---|---|
@@ -84,8 +84,8 @@ What this says:
 
 **What a student can test**
 
-1. **The small model (my first choice).** If the soil has the same density and stickiness, a model 9.81 / 1.62 = **6 times smaller** behaves on Earth like the big one on the Moon. Forces are 37 times smaller, the mass 222 times. A 500 g plough becomes 2.3 g and 17 mm wide. It must hold 2.5 N if the 90 N are right, 0.6 N if it stops half way. Use fine crushed basalt. Check the dust first: a wall cut in it should fall only when it is 20 to 30 cm high (calculated). Dry clean sand is **wrong** here, it has no stickiness. For Mars the model is 2.6 times smaller.
-2. **Does it dig?** 20 pulls each in loose and in packed dust. Note depth and force. **Stop rule:** if it digs in fewer than 14 of 20 pulls, drop the thrown plough and take the screw that the rover sets first.
+1. **The small model (my first choice).** If the soil has the same density and stickiness, a model 9.81 / 1.62 = **6 times smaller** behaves on Earth like the big one on the Moon. Forces are 37 times smaller, the mass 222 times. A 500 g plough becomes 2.3 g and 17 mm wide. It must hold about 2.2 N if it digs in fully (the dish has no firmer layer below, so 78 N on the Moon and not 90), 0.6 N if it stops half way. **The kit is ready: `table_test/`.** Use fine crushed basalt. The kit shows how to find the right household powder with a small column. Dry clean sand is **wrong** here, it has no stickiness. For Mars the model is 2.6 times smaller.
+2. **Does it dig?** 10 pulls each in loose and in packed dust. Note depth and force. **Stop rule:** if it digs in fewer than 7 of 10 pulls, drop the thrown plough and take the screw that the rover sets first.
 3. **Cohesion or not?** The same plough in dry sand and in basalt dust.
 4. **Light rover:** a rig with a counterweight that takes 5/6 of the weight of a rover. Warning: it makes the rover light but not the soil, so results look too good [20].
 5. **Cold:** line, spring and motor in dry ice (minus 78 C), only with an adult, gloves and fresh air. None of these needs a vacuum.

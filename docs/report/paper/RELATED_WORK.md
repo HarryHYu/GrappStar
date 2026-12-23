@@ -1,6 +1,6 @@
-# Related work: 24 sources that were opened
+# Related work: 28 sources that were opened
 
-Opened on 23 December 2026 by the AI helper. **"Text"** means: the whole text was open, and the summary and the parts used here were read. It does not mean that every page was read. **"Summary"** means: only the page with the summary was open. Before you cite one, read it yourself. Several journals demand exactly that (VENUES.md).
+Opened on 23 and 24 December 2026 by the AI helper. **"Text"** means: the whole text was open, and the summary and the parts used here were read. It does not mean that every page was read. **"Summary"** means: only the page with the summary was open. Before you cite one, read it yourself. Several journals demand exactly that (VENUES.md).
 
 ## Screws and fins pulled level
 
@@ -13,6 +13,7 @@ Opened on 23 December 2026 by the AI helper. **"Text"** means: the whole text wa
 | 5 | Al-Baghdadi and others 2017, [Vertical loading and lateral screw pile performance](https://discovery.dundee.ac.uk/ws/files/13122991/jgeen.16.00114.pdf) | text | Computer model, not a test: pushing down raises the level strength of screw piles in sand, pulling up lowers it a little |
 | 6 | Simonenko and others 2024, [Positions of helices of screw piles](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10820697/) | text | Piles with one, two and three plates in sandy soil, pressed down and pushed sideways, tests and model |
 | 7 | Abdelghany and El Naggar 2010, [Instrumented helical screw piles](https://www.uwo.ca/engin/grcmembers/pdf/GRC_Report_No_GEOT-10-04.pdf) | text | More than 100 load tests on 23 screw piles in cohesive soil: thin shafts were weak sideways, grout around them made them two to three times stronger |
+| 25 | Hu and others 2020, [Horizontal bearing of a single screw anchor pile](https://pubs.cstam.org.cn/article/id/cjge_ytgcxb202001019) (in Chinese) | summary | **The nearest one.** Level pulls in a large sand box. Result: with one plate, buried deeper than 4 (depth ratio), the pile can be calculated like a bare one of equal diameter, "neglecting the effects of anchors" |
 
 ## Screws pulled upward
 
@@ -23,6 +24,7 @@ Opened on 23 December 2026 by the AI helper. **"Text"** means: the whole text wa
 | 10 | Cerfontaine and others 2020, [Shallow screw anchors, full load curve](https://ora.ox.ac.uk/objects/uuid:075e2dc2-eaa8-4b86-915d-adb1d417f2db/files/sqf85nf01x) | text | Computer model with the turning in included, checked against published centrifuge tests |
 | 11 | Giampa 2014, [Shallow helical anchor capacity in sand](https://digitalcommons.uri.edu/theses/352) | summary | Large shallow single plate anchors pulled up: many of the formulas promised too much |
 | 12 | Nuri and others 2025, [Wing ratio effect](https://repository.tudelft.nl/record/uuid:36344562-7462-4d61-8181-fd46e8ce4cb1) | summary | Centrifuge: wider plates on the shaft held more, but less for each area, blamed on disturbed soil |
+| 26 | Wang and others 2021, [Screw cast-in-place piles under vertical loads](https://pubs.cstam.org.cn/article/doi/10.11779/CJGE202102019) (in Chinese) | summary | Pressed **down**, model and field: a threaded pile holds more than a straight one of the same diameter. The soil breaks along a surface wider than the thread |
 
 ## Plain pins, posts, spikes and blades
 
@@ -34,13 +36,15 @@ Opened on 23 December 2026 by the AI helper. **"Text"** means: the whole text wa
 | 16 | Dewey and others 1983, [Highway guardrail posts, report 343-1](https://library.ctr.utexas.edu/hostedPDFs/tti/343-1.pdf) | text | Steel and timber posts pulled over and hit, compared with a model |
 | 17 | [Report 405-1, guardrail posts and embedment depth](https://library.ctr.utexas.edu/hostedPDFs/tti/405-1.pdf) | text | Posts 18, 24, 30 and 38 inches deep in two soils, pulled over slowly |
 | 18 | Chi and Kushwaha 1989, [Forces on a plane soil blade](https://library.csbe-scgab.ca/docs/journal/31/31_2_135_ocr.pdf) | text | Calculated, not measured: force on a narrow blade, computer model against two older formulas |
+| 27 | Brinch Hansen 1961 and Christensen 1961, [Danish Geotechnical Institute, Bulletin 12](https://www.geo.dk/media/1390/geodgibulletinno12.pdf) | text | **The original of our formula**, and 26 tests with wooden model piles in dry sand pushed level: the theory fits and is usually a little on the safe side |
 | 19 | Jordan 2024, [Tent stakes and holding power](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/) | text, a web article and not a reviewed paper | 6 and 9 inch pegs in loamy and sandy soil, 6 pulls each, standard error 15 to 25 % |
 
 ## Anchors for robots, and turning in
 
 | # | Source | Opened | What they measured |
 |---|---|---|---|
-| 20 | Kainth and others 2025, [Resettable land anchor launcher](https://aschepelmann.github.io/papers/ICRA2025.pdf) | text | A thrown plough in dry beach sand: about 75 N level on average (five pulls, about 58 to 90 N, read off figure 9), about 11 N straight up. Measured over up to 60 cm, after 60 cm of dragging to bury it |
+| 20 | Kainth and others 2025, [Resettable land anchor launcher](https://aschepelmann.github.io/papers/ICRA2025.pdf) | text | A thrown plough in dry beach sand: 75 N level on average (five pulls: about 58, 70, 77, 79 and 90 N, read off figure 9), about 11 N straight up. Each value is the highest force during up to 60 cm of pulling, after a first 60 cm of dragging to bury it |
+| 28 | Liao and Qian 2026, [Legged robots on granular slopes](https://arxiv.org/pdf/2603.06928) | text | Loose sand on a tilting bed: pushing in stays nearly as hard on a slope, but the sideways force at 20 degrees was only about 40 % of that on level sand |
 | 21 | Kerimoglu and others 2025, [Tip-extending robotic anchors](https://arxiv.org/pdf/2511.10901) | text | A 300 g root-like device held 120 N on average from 45 cm deep in loose soil made to be like that of Mars |
 | 22 | Shaharear and others 2023, [Rotating helical penetrator](https://par.nsf.gov/servlets/purl/10468702) | text | Printed screw shaped bodies pushed into beads and sand: turning lowers the push |
 | 23 | Tucker and Sychterz 2024, [Shell-like deployable anchors](https://par.nsf.gov/servlets/purl/10582124) | text | Printed anchors with flaps that open in sand when turned: opening tests and pull tests on single flaps |
@@ -53,8 +57,18 @@ Opened on 23 December 2026 by the AI helper. **"Text"** means: the whole text wa
 
 Sources 7, 10, 17 and 23 are not cited in the paper, to keep it short.
 
+## Does the Chinese study on threaded piles close the gap? No
+
+Source 6 says that a threaded pile has "substantial lateral resistance", with the 2021 study as its proof (source 26). That study presses piles **down**. Its "lateral resistance" is friction on the side of the pile (its Chinese summary was compared), not a level push. So it does not answer our question.
+
+What the two Chinese studies do is to make the question better, because they **point in two directions**:
+
+- Source 26: the soil breaks **outside** the thread. If that also holds for a level pull, the outside width counts: ratio 1.
+- Source 25: in sand, one deep plate adds nothing to a level pull: only the shaft counts. That is one thin plate, not a thread from top to bottom.
+
+Both were seen only as a summary. Read them in full, with help for the Chinese, before you write that a gap exists.
+
 ## Not opened, so not counted
 
-- **The two papers with the formulas:** Broms 1964 (two parts, ASCE) and Brinch Hansen 1961 (Danish Geotechnical Institute, Bulletin 12). The publisher's page refused us, and no copy of the bulletin was found. The formulas come from the project's own code (`kedge/soil`), which was checked against published sums. Get both from a library before you hand anything in, and cite the originals.
+- **Broms 1964**, two papers, [10.1061/JSFEAQ.0000611](https://doi.org/10.1061/JSFEAQ.0000611) and [10.1061/JSFEAQ.0000614](https://doi.org/10.1061/JSFEAQ.0000614). The publisher refused us. Only the summaries were read, in an open catalogue (OpenAlex). They confirm the rule for sand: three times the passive earth pressure. The rule for clay in our code was not compared with the original. Copies on upload sites were left alone. Ask a library.
 - McKyes and Ali 1977 (narrow blades): page refused.
-- A thread cut into a concrete pile ("screw-shaft pile") seems to hold more sideways. Source 6 says so about a Chinese study from 2021. **Look for this one first.** It is the nearest to our question and may close part of the gap.

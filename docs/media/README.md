@@ -46,6 +46,24 @@ d_righting shows one calculated landing. In that calculation the dart afterwards
 
 h_build_dart and i_build_launcher follow the steps of the building page (`base/tools/build3d_steps.py`): every part comes in the way a hand would put it, in the order of the page. `src/check_build.py` measures whether a part goes through another one on its way. What is different from real building: many parts move at the same time; wires grow into place instead of being soldered; each drill's cap goes on once (in reality it comes off again for the leg); the launcher's springs go on at the end, when the motor side is there; some small things are left out, for example glue, grease and cable ties.
 
+## Sound
+
+The farm makes the films without sound. `src/sound.py` computes the sound and puts it into a finished film:
+
+    kedge/.venv/bin/python docs/media/src/sound.py add b_shot      one film (add all: every film that is there)
+    kedge/.venv/bin/python docs/media/src/sound.py check           measures all tracks
+    kedge/.venv/bin/python docs/media/src/sound.py look b_shot     draws the sound over the picture numbers
+
+**The sound is computed, like the pictures. It is not a recording.** Nothing was downloaded; there are no samples. The program is in `src/sounds`:
+
+* The moments come from the same data as the pictures: every tooth, the catch letting go, the rubber stop, every blow of the ground, every part that clicks in. If a film changes, its sound changes with it.
+* The sounds are built from the real parts: length, width, thickness and material give the notes of a knock, the numbers of teeth and the speeds give the notes of the gears, the springs' force and weight give their ring, the pull in the line gives its note.
+* Films that run faster or slower than reality do not get the full change in pitch. The shot is shown about 35 times slower, but its sounds are only 2.6 times slower, otherwise there would be nothing but a low hum. The motor in the draw, shown about 8 times faster, sounds about 3 times higher.
+* Guessed, not measured: 50 teeth on the worm wheel of the wiper motor, the gear ratio of the drill motors, how the soil sounds. Nobody has compared the sound with the real machine.
+* cut15 and cut60 also have a little music, made by the same program for these two cuts. turn_dart and turn_launcher only have a very quiet room, so they can run in a circle.
+
+The picture is copied, not made again; the program checks that it is the same bit by bit, and it changes nothing if something does not fit. If a film is made again, start `sound.py add` again. On a page the films should start without sound and get a button for it; every film can be understood without sound. The tracks alone (`sound.py wav all`) and the drawings go to `film/sound`, which is not in the repository.
+
 ## Make them again
 
 `src/farm.sh` does everything on a Linux computer: it sets up its own Python folder outside this repository, renders and makes the files.

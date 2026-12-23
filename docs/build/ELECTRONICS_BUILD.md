@@ -63,9 +63,10 @@ Which file wins if this guide is older than it:
 | 14 AWG silicone red and black | about 1 m each | base wiper and battery |
 | 18 AWG red and black | about 0.5 m each | Jetson barrel lead |
 | 22 AWG red and black | about 0.5 m each | RC832 tap |
-| 26 AWG twisted pair (or two 26 AWG wires you twist) | about 3 m | base contacts |
+| 26 AWG wire (two wires twisted together for each contact) | about 3.5 m | base contacts and hole board (5.2) |
 | Female jumper wires, 20 cm | 6 | ESP32 to BTS7960 |
-| Small perfboard (about 30 x 40 mm) | 1 | base dividers |
+| Small hole board (perfboard), cut to 55 x 31 mm: it slides into two grooves of the base's box | 1 | base dividers |
+| Strong string, a little over 3 m | 1 | on the yellow plug of the base: the emergency pull (step B13) |
 | Resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k; capacitor 1 uF (and optional 100 nF) | 1 set | base (MEASURE C7) |
 | Inline fuse holder with a 1 A fuse | 1 | RC832 tap |
 | Spare XT60 plugs | 3 | Y harness (if not made yet) |
@@ -753,9 +754,11 @@ Alternative: take the cells out (opening the dart) and charge them in the XTAR M
 
 ### 5.0 What it is and in which order
 
-One motor, one motor driver board, one computer board, a small hole board with five resistors and a capacitor, and three printed
-contacts. That is all the electronics of the base. The program is in `firmware/base`. An older version has run
+One motor, one motor driver board, one computer board, a small hole board (three of the six resistors and a capacitor sit on it), and three printed
+contacts. No voltage converter. That is all the electronics of the base. The program is in `firmware/base`. An older version has run
 on the bare computer board, never yet with a motor.
+
+`docs/build/wire_guide_launcher.html` leads through all of it one wire at a time, with a picture and a test for each.
 
 1. On the table: 5.6 steps B1 to B12, with the bare motor. Then `firmware/base/BENCH_TEST.md` Part 1.
 2. When the launcher and the winch are built (`base/stages/5_all_together`): everything into the printed box, step B13. Then
@@ -769,7 +772,7 @@ The pins and resistors here are the ones of `firmware/base/WIRING.md`. If the tw
   fuse**, goes to the BTS7960 B+ / B- screws in 14 AWG. The BTS7960 drives the motor (M+ / M-, 14 AWG). The other leg
   (lead #1) is the rover side (section 6).
 - **The plug of lead #2 is the emergency switch**: pull it and the motor is dead, whatever the program does. It is the one plug
-  that may be pulled with the battery in.
+  that may be pulled with the battery in. In the launcher it gets a string of 3 m (step B13), so that you can pull it from behind.
 - The ESP32-S3 DevKitC-1 takes its power **only from USB** (the Jetson; the Mac on the bench). Never connect the
   battery to its 5V or 3V3 pins.
 - The BTS7960 logic (VCC) runs from the ESP32 3V3. The ESP32 GND joins the BTS7960 GND (the module joins it to B-), so
@@ -791,9 +794,10 @@ The pins and resistors here are the ones of `firmware/base/WIRING.md`. If the tw
 | Resistors 10 k x 2, 1 k, 680 R, 100 k, 22 k; 1 uF capacitor; optional 100 nF | 1 set | meter each resistor on ohms before soldering. A value is missing: the last column of the table in WIRING.md section 2 says what else will do |
 | Small hole board | 1 | for the resistors. It slides into two grooves of the printed box |
 | Female jumper wires | 6, and about 5 more to cut in half | 6: ESP32 header to BTS7960 header. The halves are the plugs for GPIO1, 2, 21, 40, 41 and the grounds: solder the 26 AWG wires to them, heat shrink over the joint |
-| Thin wire (26 AWG) | about 3 m | two wires of about 40 cm for each contact, and the wires of the hole board |
+| Thin wire (26 AWG) | about 3.5 m | two wires for each contact (50 cm for the two levers on the rail, 40 cm for the one on the gear stand), and the wires of the hole board |
 | Printed contacts: three green levers | 3 | plate `5b_three_gears`. Each has two M3 x 8 screws as contacts and one that holds it |
 | USB data cable | 1 | into the socket marked **USB**, not UART |
+| Strong string, a little over 3 m | 1 | on the yellow plug (step B13) |
 
 ### 5.3 Pin map (as in `firmware/base/grappstar_base/pins.h`)
 
@@ -833,9 +837,9 @@ way in the built base, add 50 mm, cut.
 | L1-9 | hole board GND | ESP32 GND | black | 26 AWG | short | |
 | L6-1 | BTS7960 B+ screw: 100 k soldered right at the screw, heat shrunk | hole board, GPIO2 node | pink or red/white | 26 AWG | about 150 mm | the long wire carries only the divided voltage |
 | L6-2 | hole board, GPIO2 node (22 k to GND, optional 100 nF) | ESP32 GPIO2 | pink or red/white | 26 AWG | short | 12.6 V reads 2.27 V |
-| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | two wires | 26 AWG | about 400 mm | bare end once round each contact screw, under the head |
-| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | two wires | 26 AWG | about 400 mm | the same |
-| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | two wires | 26 AWG | about 400 mm | the same. Put the wires in before the lever goes on |
+| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | two wires | 26 AWG | 500 mm, plus the 100 mm of the plug half | bare end once round each contact screw, under the head. Calculated from the drawings: down the side plate and over the deck to the computer board it is about 550 mm |
+| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | two wires | 26 AWG | 500 mm, plus the plug half | the same |
+| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | two wires | 26 AWG | 400 mm, plus the plug half | the same. Put the wires in before the lever goes on |
 | S1 | ESP32 socket marked USB | Jetson USB-A | | USB data cable | | not the socket marked UART |
 
 14 AWG carries what the motor takes when it is blocked (12 A by the present guess, the 20 A fuse ends it); the signal wires carry
@@ -868,7 +872,7 @@ GND: `OL` means none (the default scale 12.5 is right). A reading Rb means: `Rx 
 `amps_per_volt = 8500 x 1680 / (Rx x 680)` (two onboard 1 k give about 54.5); write it down, you send it to the base in 5.8.
 
 **B5. POWER OFF. Hole board.** The IS input, 1 k from it to the GPIO1 node, 680 R from the node to GND, 1 uF from the node to GND
-(a capacitor like a small can: striped leg to GND). The GPIO2 node with 22 k to GND (and 100 nF to GND if you have it).
+(a capacitor like a small can: striped leg to GND). The board is 55 x 31 mm; keep 3 mm free at both short ends, they slide in the grooves of the box. The GPIO2 node with 22 k to GND (and 100 nF to GND if you have it).
 Wires L1-7, L1-8, L1-9, L6-2.
 - Check (ohms): GPIO1 node to GND about 680 R (it may creep while the capacitor charges); GPIO2 node to GND about 22 k;
   IS input to the GPIO1 node about 1 k.
@@ -880,7 +884,7 @@ B10). Heat shrink the whole resistor, then run the long 26 AWG wire from its oth
 - Check (ohms): B+ screw to the GPIO2 node about 100 k.
 
 **B7. POWER OFF. Logic jumpers (L1-1 to L1-6).** RPWM to GPIO4, LPWM to GPIO5, R_EN to GPIO6, L_EN to GPIO7, VCC to
-3V3, GND to GND. Label both ends. A dab of hot glue over the plugs once everything is tested (they shake loose on a rover).
+3V3, GND to GND. Label both ends. A strip of tape over the plugs once everything is tested (they shake loose on a rover).
 - Check (beep): each jumper end to end; 3V3 does NOT beep to GND (a chirp is fine); 3V3 does NOT beep to B+.
 
 **B8. POWER OFF. Stand-ins for the contacts.** The levers come later. Now: a wire from GPIO21 to GND and one from GPIO41 to GND (carriage at the
@@ -909,8 +913,9 @@ goes; touch the GPIO40 wire to GND: `I` comes. Put them back. Unplug USB.
 
 **B13. Into the base** (`base/stages/5_all_together`, page "Electronics"). POWER OFF. ESP32 into its place in the box, sockets to the
 outside, the small bar over its end; motor driver on its two pins, 2 screws; hole board into its two grooves; the fuse with a cable tie.
-Box onto the deck, 1 screw. The two stand-in wires of B8 off, the six wires of the real levers on (L4-1 to L4-3). Repeat the checks of B7 and
-B10.
+Box onto the deck, 1 screw. The stand-in wires of B8 off, the six wires of the real levers on (L4-1 to L4-3; there are four GND pins, so two of
+the levers share one plug for GND). Repeat the checks of B7 and B10. The string on the yellow plug: tie the half that comes from the battery to the deck, and the string, 3 m
+or more, to the other half; leave that wire a little loose.
 - Check (beep): each lever pressed: its GPIO beeps to GND; let go: it does not. The right lever is pressed by the carriage while
   it stands at the front.
 - No wire may cross a gear, the drum or the way of the carriage.
@@ -1155,7 +1160,10 @@ list and run sheet. Rows that were solved are gone.
 | 9 | `kedge/CLAUDE.md` sections 3 and 4 | parts and pins of the v29 dart; section 4 is marked as history, the parts list of section 3 is not (3 DRV8833, 3 worm motors, the capacitor across the MP1584's output) | 2 DRV8833, 2 worm motors, the capacitor on the XIAO's side of the diode, the pins of 4.3 |
 | 10 | Dart, video transmitter | nobody has written down its rated input; it gets 5 V | read the label before the first power (4.2) |
 | 11 | Rover, Jetson and RC832 inputs | still to be read off the labels (MEASURE_LIST D1, D2) | before the first power-on of the rover |
-| 12 | Base, blocked motor | 12 A in `base/spec/params.py`, 18 A in older pages; both are guesses | stage 2 of the base build measures the strength; the 20 A fuse and the program's 8 A limit cover both |
+| 12 | Base, wires of the two levers on the rail | the launcher's building sheet 5 says about 40 cm; with the plug half that is 50 cm, and down the side plate and over the deck it is about 55 cm (calculated) | 50 cm and the 10 cm of the plug half (L4-1, L4-2). Levers on already: solder a piece on |
+| 13 | Base, red safety bar | it goes into the window just in front of the drawn yoke, never behind it (`firmware/base/BENCH_TEST.md` part 2). With the sled at the front there is no such place | springs off and sled at the front: the bar stays out; sled back: yellow plug out, bar in, only then a hand |
+| 14 | Base, resistor at GPIO1 | 680 ohm in the tables; `firmware/base/WIRING.md` section 2 prefers 470 ohm if you have one (a fault puts 3.3 V on the pin, not 4.8 V) | 680 ohm, or 470 ohm and `amps_per_volt` 18.1 |
+| 15 | Base, blocked motor | 12 A in `base/spec/params.py`, 18 A in older pages; both are guesses | stage 2 of the base build measures the strength; the 20 A fuse and the program's 8 A limit cover both |
 
 ## 9. Sources
 

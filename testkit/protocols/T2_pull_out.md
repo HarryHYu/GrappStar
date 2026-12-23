@@ -9,7 +9,7 @@
 ## You need
 - the dart with its rope, phone, the stick of T9
 - luggage scale checked with T0 (its number must not freeze while you pull)
-- a stick with a mark at 40 cm, a strong stake, 5 m of cord
+- a stick with a mark at 40 cm, a strong stake, 7 m of cord
 - tape measure, 2 boxes, bright tape
 - to compare: the printed plough (`docs/next_version/tests`). Put coins in its point and paper behind them until it weighs the same as the dart, 5 g apart at most
 
@@ -21,22 +21,23 @@
 1. Once: the line pull test, run sheet section 9 (4 kg for PLA). Each day: 5 stick pulls (T9) before and after.
 2. Dart: drill it in, with the pull that worked best in T1. Measure how deep. **Both arms fully down on their stops?** The page says "pods down". If not: no pull, write "arms not down", RELEASE, fresh spot.
 3. Plough: lay it flat, point towards the scale, its arm always in the same hole (25, or your best one). It only skates over the ground? That counts too. Write both numbers.
-4. Rope to the scale, hook at the 40 cm mark, 3 m from the anchor. Cord from the scale round the stake, which stands 1 m behind the scale. Pull from 3 m to the side.
+4. Rope to the scale, hook at the 40 cm mark, 4 m from the anchor. Cord from the scale round the stake, which stands 2 m behind the scale. Pull from 3 m to the side.
 5. Rope just tight. Fold a flag of tape on it, a hand before the hook. Tape measure on the boxes beside the rope, **0 at the flag**. Film scale, flag and tape measure in one picture, from the side.
-6. Pull slowly, half a kilo more each second, in sand only 0.1 kg. No jerks. It moves? Do not stop yet. Go on slowly, 60 cm in half a minute.
-7. Stop at 60 cm, at your limit, when it comes out, or when the dart's nose is up over 15 degrees.
+6. Pull slowly, half a kilo more each second, in sand only 0.1 kg. No jerks. It moves? Do not stop yet. Go on slowly, 120 cm in a minute.
+7. Stop at 120 cm, at your limit, when it comes out, or when the dart's nose is up over 15 degrees.
 8. Press RELEASE. Does it come out by itself? Then a fresh spot, half a metre from every old track.
 9. **Main row:** 10 pulls with the dart and 10 with the plough in each soil, same day. A coin picks the next.
 10. **Side rows, if there is time:** 5 pulls with the scale at 120 cm, 5 with the leg taken off.
 
 ## Two numbers from every film
 1. Play it slowly. Stop when the flag is at 5 cm. The highest number on the scale up to there is **number 1**.
-2. Play on to 60 cm, or to the end if that comes earlier. The highest number of the whole film is **number 2**. It never moved 5 cm? Then both numbers are the same.
+2. Play on to 120 cm, or to the end if that comes earlier. The highest number of the whole film is **number 2**. It never moved 5 cm? Then both numbers are the same.
 3. No film? Leave this pull out, write why, and do one more.
 4. It never went in, or the arms were not down? Leave both numbers empty. The program counts it as 0.
 
 ## How many, and why
-- Two numbers, because a plough holds most after a long drag and the dart in the first centimetres.
+- **Number 2 in settled moist soil decides.** It takes each anchor at its best. Number 1 shows what you get without giving away rope.
+- New on 24 December 2026, before any pull: 120 cm, not 60. The 2025 team dragged its plough 60 cm first and measured after that.
 - 10 fresh spots a soil. With 10 pulls the mean is known to about 0.7 of the scatter.
 - The nose should come up 5 to 15 degrees before the dart lets go. Mostly flat? Our sums are wrong.
 
@@ -61,19 +62,19 @@ Same for all lines: Date: ______, Place: ______, Soil number (T7): ______, Which
 
 **One line for each pull. Copy this page for the other soil and for the plough.**
 
-| No. | Drills deep (mm) | Number 1: highest before 5 cm (kg) | Number 2: highest up to 60 cm (kg) | What ended it (circle) | Moved at the end (mm) | Dart: came out by itself? | Film, note |
+| No. | Drills deep (mm) | Number 1: highest before 5 cm (kg) | Number 2: highest up to 120 cm (kg) | What ended it (circle) | Moved at the end (mm) | Dart: came out by itself? | Film, note |
 |---|---|---|---|---|---|---|---|
-| 1 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 2 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 3 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 4 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 5 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 6 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 7 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 8 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 9 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 10 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 11 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
-| 12 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 1 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 2 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 3 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 4 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 5 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 6 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 7 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 8 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 9 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 10 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 11 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 12 |   |   |   | nose up / slid out flat / 120 cm / limit / broke / arms not down / never went in |   | yes / no |   |
 
 Type the numbers into `enter.html`, or into a copy of `templates/T2_pull_out.csv`.

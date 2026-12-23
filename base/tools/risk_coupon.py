@@ -787,6 +787,8 @@ def sheet_md(cs, plates, skipped=()) -> str:
 
 
 def sheet_pdf(fn, cs, plates, fs=6.6, skipped=()):
+    from reportlab import rl_config as _rl
+    _rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
     from reportlab.lib.units import mm
     from tools import pack
     st, Pp, tbl, note = pack.pdf_kit()

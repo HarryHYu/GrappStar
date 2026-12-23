@@ -16,7 +16,7 @@ What the sums are
     how often           the count with the Wilson 95 % interval (the exact one, Clopper Pearson, stands beside it)
     pulls that reached the limit are "at least" values: they go into the Weibull fit as such and never into a plain mean
     dart against plough a rank test (Mann-Whitney), once for each of the two numbers of T2: the highest pull before the anchor had moved
-                        5 cm, and the highest pull until it had moved 60 cm. It only asks which pull is higher, so a pull that ended at the
+                        5 cm, and the highest pull until it had moved 120 cm. It only asks which pull is higher, so a pull that ended at the
                         limit needs no guess: all of them share the top place. All tries that never went in share the last place, 0
 """
 import argparse
@@ -61,9 +61,10 @@ STICK_WRONG = dict(bed_dug=(None, 70.0), loam_settled=(20.0, None))
 BITE = {("bed_dug", 20): (0, 0.5), ("bed_dug", 150): (0.8, 1), ("bed_dug", 300): (0.8, 1), ("lawn_hard", 20): (0, 0.1), ("lawn_hard", 150): (0.3, 0.7), ("lawn_hard", 300): (0.5, 1),
         ("ground_dry", 20): (0, 0.1), ("ground_dry", 150): (0, 0.1), ("ground_dry", 300): (0, 0.1),
         ("bed_dug", "slack"): (0, 0.5), ("bed_dug", "gentle"): (0.8, 1), ("lawn_hard", "slack"): (0, 0.1), ("lawn_hard", "gentle"): (0.3, 0.7), ("ground_dry", "slack"): (0, 0.1), ("ground_dry", "gentle"): (0, 0.1)}
-FIRST_MM = 50.0                                                     # number 1 of T2 is the highest pull before the anchor has moved this far, number 2 goes on to 60 cm
-CLEAR, MAIN = 0.05, ("loam_settled", "low rope", "plough", 1)        # below this p a difference counts as clear. The one main question, as in the paper draft (docs/competitions/poster_and_paper): number 1 (P5)
-#                                                                     in settled moist soil. Fixed on 23 December 2026, before the first pull. All other comparisons are side results
+FIRST_MM = 50.0                                                     # number 1 of T2 is the highest pull before the anchor has moved this far, number 2 goes on to 120 cm
+LONG_MM = 1200.0                                                    # 60 cm to dig in and 60 cm to hold, as the 2025 team measured its plough. Changed on 24 December 2026, before the first pull: 60 cm stopped where they began
+CLEAR, MAIN = 0.05, ("loam_settled", "low rope", "plough", 2)        # below this p a difference counts as clear. The one main question: number 2, the highest pull of the whole film, in settled moist soil.
+#                                                                     Changed on 24 December 2026, before the first pull (it was number 1, before 5 cm: a plough cannot have dug in by then). All other comparisons are side results
 ANCHOR = dict(dart="dart", plough="printed plough", plain="plain anchor")
 THUMB = dict(fist="under 12 kPa", thumb_easy="12 to 25 kPa", thumb_push="25 to 50 kPa", thumb_dent="50 to 100 kPa", nail="100 to 200 kPa", hard="over 200 kPa",
              loose="loose, does not stick")                         # usual field words for soils that stick (soft, firm, stiff clay); rough
@@ -530,10 +531,10 @@ def do_t2(rows, t0, stick):
         parts = {1: pulls(pulled, 1) if both else None, 2: pulls(pulled, 2)}
         o = dict(soil_no=no, soil=kind, anchor=anchor, leg=leg, rope=rope, deg=float(np.mean([q["deg"] for q in g])), n=len(g), date=dates(g), days=sorted({q.get("date", "") for q in g} - {""}),
                  number=1 if both else 2, **parts[1 if both else 2], whole=parts[2],
-                 two=both and any("peak5_kg" in q for q in pulled), one_number=sum("peak5_kg" not in q for q in pulled), stopped_early=sum("peak5_kg" not in q and not q["open2"] and q.get("slide_mm", 0) < 550 for q in pulled),
+                 two=both and any("peak5_kg" in q for q in pulled), one_number=sum("peak5_kg" not in q for q in pulled), stopped_early=sum("peak5_kg" not in q and not q["open2"] and q.get("slide_mm", 0) < LONG_MM - 50 for q in pulled),
                  places={k: [(0.0, False) if q["stopped_by"] in NO_PULL else (q.get(f"n{k}"), q["stopped_by"] == "limit" and q.get(f"open{k}", False)) for q in g] for k in (1, 2)},      # broke: counts with what it held
                  fail=count(sum(q["stopped_by"] in NO_PULL + ("broke",) for q in g), len(g)), short=sum(q["stopped_by"] == "arms_short" for q in g),
-                 nose=count(sum(q["stopped_by"] == "nose_up" for q in pulled), sum(q["stopped_by"] in ("nose_up", "slid", "moved_60") for q in pulled)),
+                 nose=count(sum(q["stopped_by"] == "nose_up" for q in pulled), sum(q["stopped_by"] in ("nose_up", "slid", "moved_120") for q in pulled)),
                  free=count(sum(q.get("came_free") == "yes" for q in g), sum(q.get("came_free") in ("yes", "no") for q in g)) if anchor == "dart" else None)
         x, held = np.array([q[f"n{o['number']}"] for q in pulled]), np.array(o["held"], bool)
         if len(x):
@@ -856,7 +857,7 @@ def pull_cells(g):
             return [f"{f3(z['mean'])} N, smallest {f3(z['min'])} N, n = {z['n']}", f"{f3(z['sd'])} N" if z["sd"] is not None else "", ci(z, " N")]
         return [f"at least {f3(z['mean'])} N, smallest {f3(z['min'])} N, n = {z['n']}, {h} of them held to the end", "not known, some pulls ended at the limit", f"{pct(o['at_limit']['wilson'])} of the pulls hold the limit"]
     if g["two"]:
-        return [f"before 5 cm {a}; up to 60 cm {b}" if a or b else "" for a, b in zip(cells(g), cells(g["whole"]))] + [cnt(g["fail"])]
+        return [f"before 5 cm {a}; up to 120 cm {b}" if a or b else "" for a, b in zip(cells(g), cells(g["whole"]))] + [cnt(g["fail"])]
     return cells(g) + [cnt(g["fail"])]
 
 
@@ -885,11 +886,11 @@ def compare_words(c):
     if any(n.get("test") for n in c["numbers"]):
         side = lambda n, i: f"over {n['middle'][i][0]:.1f}" if n["top"] is not None and n["middle"][i][1] >= n["top"] else f"{sum(n['middle'][i]) / 2:.1f}"
         o += table(["Number", "Dart, middle pull (N)", f"{other.capitalize()}, middle pull (N)", "The dart is higher in", "p", "In the top place, dart", f"In the top place, {other}", "No pull at all, dart"],
-                   [["1, before 5 cm" if n["number"] == 1 else "2, up to 60 cm", side(n, 0), side(n, 1), f"{100 * n['test']['more']:.0f} of 100 pairs", "under 0.001" if n["test"]["p"] < 0.001 else f"{n['test']['p']:.3f}",
+                   [["1, before 5 cm" if n["number"] == 1 else "2, up to 120 cm", side(n, 0), side(n, 1), f"{100 * n['test']['more']:.0f} of 100 pairs", "under 0.001" if n["test"]["p"] < 0.001 else f"{n['test']['p']:.3f}",
                      f"{n['at_top'][0]} of {n['n'][0]}", f"{n['at_top'][1]} of {n['n'][1]}", f"{n['zeros'][0]} of {n['n'][0]}"] for n in c["numbers"] if n.get("test")])
     for n in c["numbers"]:
         first, t = n["number"] == 1, n.get("test")
-        name = "Number 1, before 5 cm" if first else "Number 2, up to 60 cm"
+        name = "Number 1, before 5 cm" if first else "Number 2, up to 120 cm"
         if not t:
             why = (f"{n['not_known'][0]} pulls of the dart and {n['not_known'][1]} of the {other} have only one number, and they moved more than 5 cm. So their number 1 is not known. Leaving them out would cheat, they are the ones that slid."
                    if any(n["not_known"]) else f"Only {n['n'][0]} and {n['n'][1]} tries. It needs 3 of each at the very least, 10 are planned.")
@@ -901,9 +902,9 @@ def compare_words(c):
         s = [f"**{name}{' (the main question)' if (c['soil'], c['rope'], c['other'], n['number']) == MAIN else ''}: " + {"none": "no clear difference", "too few": "too few pulls to tell"}.get(w, f"the {win} holds more") + ".**"]
         if w in ("dart", "other"):
             s.append((f"What it means: in this soil the {win} pulls harder than the {lose} as long as the anchor may only slip a few centimetres." if first else
-                      f"What it means: in this soil the {win} reaches the higher pull when there is room to drag the anchor up to 60 cm.")
+                      f"What it means: in this soil the {win} reaches the higher pull when there is room to drag the anchor up to 120 cm.")
                      + f" If both were equally good, luck alone would give a difference like this {luck(t['p'])}.")
-            s.append("What it does not mean: that it stays so after 5 cm. Number 2 looks at that." if first else "What it does not mean: that it holds like that from the start, or that a rover can wait 60 cm for it. Number 1 looks at the start.")
+            s.append("What it does not mean: that it stays so after 5 cm. Number 2 looks at that." if first else "What it does not mean: that it holds like that from the start, or that a rover can give away 120 cm of line for it. Number 1 looks at the start.")
             s.append(f"How much more: {f3(up * m['diff'])} N on average (95 % interval {ci(dict(ci=sorted(up * v for v in m['ci'])))} N)." if m else
                      "How much more is not known, because some pulls ended at the limit or never began." if n["top"] is not None or sum(n["zeros"]) else "")
         elif w == "none":
@@ -918,7 +919,7 @@ def compare_words(c):
         if n["zeros"][0]:
             s.append(f"{n['zeros'][0]} tries of the dart never gave a pull (never went in, or arms not down). They count as 0 and share the last place.")
         if not first and c["stopped_early"]:
-            s.append(f"**Careful:** {c['stopped_early']} pulls of the {other} come from the old sheet and were stopped before 60 cm. A plough holds most after a long drag, so number 2 may be unfair to it.")
+            s.append(f"**Careful:** {c['stopped_early']} pulls of the {other} come from the old sheet and were stopped before 120 cm. A plough holds most after a long drag, so number 2 may be unfair to it.")
         o.append("- " + " ".join(filter(None, s)))
     tested = [n["test"]["exact"] for n in c["numbers"] if n.get("test")]
     o += [""]
@@ -1010,7 +1011,7 @@ def report(R, rows, notes, made_up, figs):
         o.append("")
     t = R["T2"]
     if t["groups"]:
-        o += ["### T2 The pull", "", "Number 1 is the highest pull before the anchor had moved 5 cm (P5 in the paper). Number 2 is the highest pull until it had moved 60 cm, came out or reached the limit (P60).", ""]
+        o += ["### T2 The pull", "", "Number 1 is the highest pull before the anchor had moved 5 cm (P5 in the paper). Number 2 is the highest pull until it had moved 120 cm, came out or reached the limit (P120).", ""]
         def pull_row(g, z, name, first):
             who = [f"{g['soil_no']:.0f} {SOIL[g['soil']]}", ANCHOR[g["anchor"]], g["leg"], f"{g['rope']}, {g['deg']:.0f} degrees", g["n"]] if first else [""] * 5
             h = any(z["held"])
@@ -1020,7 +1021,7 @@ def report(R, rows, notes, made_up, figs):
         for g in t["groups"]:
             body.append(pull_row(g, g, "" if not g["x"] else "1, before 5 cm" if g["two"] else "one number (old sheet)" if g["number"] == 1 else "2, the whole pull", True))
             if g["two"] and g["x"]:
-                body.append(pull_row(g, g["whole"], "2, up to 60 cm", False))
+                body.append(pull_row(g, g["whole"], "2, up to 120 cm", False))
         o += table(["Soil", "Anchor", "Leg", "Rope", "Pulls", "Number", "Mean (N)", "SD (N)", "95 % of the mean (N)", "Smallest (N)", "Held to the limit", "Failures", "95 % interval of the failures"], body)
         if any(g["one_number"] for g in t["groups"]):
             o += [f"{sum(g['one_number'] for g in t['groups'])} pulls have one number only. They come from the old sheet. It counts as number 2, and as number 1 too when the anchor never moved more than 5 cm.", ""]
@@ -1058,7 +1059,7 @@ def report(R, rows, notes, made_up, figs):
         for c in t["compare"]:
             o += compare_words(c)
         if t["compare"]:
-            o += ["", "**One main question was chosen before the first pull: number 1 in settled moist soil, dart against plough.** Everything else is a side result. In 20 such comparisons luck alone makes about one look clear.", ""]
+            o += ["", "**One main question was chosen before the first pull: number 2, the highest pull of the whole film, in settled moist soil, dart against plough.** Everything else is a side result. In 20 such comparisons luck alone makes about one look clear.", ""]
         if t["winch"]:
             o += ["**Limit for the winch** (80 % of the lowest pull, number 1 where it is known, never over 40 N for the first pulls): " + "; ".join(f"soil {w['soil_no']:.0f}, {SOIL[w['soil']]}: {w['n']:.0f} N" + ("" if w["pulls"] >= 10 else f" (only {w['pulls']} pulls, do more)") for w in t["winch"]) + "."]
         o.append("")
@@ -1168,13 +1169,13 @@ def figures(R, out, made_up):
     if gs:
         lines = []                                                     # (group, its numbers, words): one line for each of the two numbers
         for g in gs:
-            lines += [(g, g, ", before 5 cm" if g["two"] else "")] + ([(g, g["whole"], ", up to 60 cm")] if g["two"] else [])
+            lines += [(g, g, ", before 5 cm" if g["two"] else "")] + ([(g, g["whole"], ", up to 120 cm")] if g["two"] else [])
         fig, ax = plt.subplots(figsize=(7.4, 1.5 + 0.72 * len(lines)), layout="constrained")
         rows_of_dots(ax, [f"{SOIL[g['soil']]} ({g['soil_no']:.0f}), {g['rope']}\n{ANCHOR[g['anchor']]}{', leg off' if g['leg'] == 'off' else ''}{w}" for g, _, w in lines], [z["x"] for _, z, _ in lines], [z["held"] for _, z, _ in lines],
                      [(z.get("want") or {}).get("best") for _, z, _ in lines], band=[(z["want"]["low"], z["want"]["high"]) if z.get("want") else None for _, z, _ in lines])
         ax.set_xlim(0, None)
         ax.set_xlabel("pull along the rope (N)\n" + bands + ("\narrow: held to the limit, so at least this much." if any(any(g["held"]) for g in gs) else ""))
-        ax.set_title("How hard can you pull, before 5 cm and up to 60 cm?")
+        ax.set_title("How hard can you pull, before 5 cm and up to 120 cm?")
         save(fig, "T2_pull.png")
     if R["T5"]["groups"]:
         g5 = R["T5"]["groups"]

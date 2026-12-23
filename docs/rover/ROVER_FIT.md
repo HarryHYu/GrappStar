@@ -1,6 +1,6 @@
 # Launcher and rover as one machine
 
-State 23 Dec 2026, base D59, numbers of the launcher from params 1.11.0 (9 m of rope, 27 mm radius when full, 16.6 N per ampere). **Every number here is calculated. Nothing has been fired, pulled or driven yet.** The holding force of the dart comes from `kedge/soil/SOIL_CHECK.md`. For the student there is one page: `MOUNTING_SHEET.pdf`.
+State 23 Dec 2026, base D59, numbers of the launcher from params 1.11.0 (9 m of rope, 27 mm radius when full, 16.6 N per ampere). **The holding forces used here count only if the drills get in (open question).** **Every number here is calculated. Nothing has been fired, pulled or driven yet.** The holding force of the dart comes from `kedge/soil/SOIL_CHECK.md`. For the student there is one page: `MOUNTING_SHEET.pdf`.
 
 ## 1. The answer in short
 

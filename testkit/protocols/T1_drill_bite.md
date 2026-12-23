@@ -1,40 +1,41 @@
 # T1 Do the drills bite?
 
-**Why:** the dart is so light that it can hardly push its drills into the ground, so this is the largest doubt in the whole dart.
+**Why:** the dart is light and can hardly push its drills in. This is its largest doubt.
 
-**Now?** Part A as soon as one plastic drill and one drill motor are in your hand. Part B when the plastic dart is wired and has passed its bench test (`firmware/dart/BENCH_TEST.md`, steps 0 to 9). Plastic (PLA) is good enough for both.
+**Now?** Part A as soon as one plastic drill sits on its motor and arm. Do the stick test (T9) first. Part B when the plastic dart is wired and has passed its bench test (`firmware/dart/BENCH_TEST.md`, steps 0 to 9). Plain plastic will do.
 
 ![Sketch](sketches/T1.svg)
 
 ## You need
-- one drill on its motor, the small battery pack
-- kitchen scale, ruler, pen, stopwatch or phone
-- garden bed, and dry sand (a sand pit, or a bucket for part A)
-- for part B: the dart, its rope, the luggage scale
+- drill, motor, arm (dart pictures, step 14)
+- the small supply board set to 8.0 V, on the wire with the 10 A fuse, **never bare cells**
+- kitchen scale, ruler, pen, phone
+- garden bed, dry sand
+- part B: the dart, its rope, luggage scale
 
 ## Safety
 - No gloves, no long hair, no loose sleeves near a turning drill. It winds them in.
 - Battery out before you touch the drill.
 - Tape over every bare wire end.
-- **Arms not fully down on their stops: nobody pulls harder than half a kilo.** The pull then lands on the small gear of the arm motor.
+- **Arms not fully down on their stops: nobody pulls harder than half a kilo.** It would land on the small gear of the arm motor.
 
 ## Do it
-1. **A. One drill.** Motor turning the way that screws INTO the ground. Swap its two wires if it does not.
+1. **A. One drill.** Motor turning the way that screws INTO the ground. If not, swap its two wires.
 2. Motor off, press the tip on the kitchen scale until it shows 20 g, then 150 g, then 300 g. Learn how each feels.
 3. In the soil: lean the drill to about 45 degrees, tip on the ground, motor on, push as you learned. **Yes** means: within 5 seconds it pulls itself in, without more push. Write the seconds. Let it go on until it stops by itself, then measure how deep it is.
 4. 5 tries for each push, each in a fresh spot 10 cm away. Then 5 more at 25 degrees with 150 g. Then the next soil.
 5. **B. The whole dart.** Belly down, rope slack, press AUTO. Write the depth of the less deep drill, the seconds, and how far the dart crept back. **Yes** means: both drills 40 mm deep, tail flat, both arms down on their stops, the page says ANCHORED.
 6. The same with a gentle pull: stand 1 m behind the dart, hold the scale low, keep it at 200 to 300 g all the time.
-7. 10 tries slack and 10 with the pull in each soil. Throw a coin for which comes next. Fresh spot half a metre away each time.
+7. 10 tries slack and 10 with the pull in each soil. Throw a coin for which comes next. Always a fresh spot, half a metre away.
 
 ## How many, and why
-- 5 a push in part A only finds the push that works. Worked out: 20 g hardly ever bites. 150 g bites in a dug bed, in about half of the tries on a moist lawn, never in dry hard ground.
-- 10 in part B gives a number: 10 of 10 means the true rate is between 72 and 100 %.
+- 5 a push in part A only finds the push that works. Worked out: 20 g hardly ever bites. 150 g bites in a dug bed, half of the time in moist lawn, never in dry hard ground.
+- Part B: 10 of 10 means a true rate of 72 to 100 %.
 
 ## What spoils it
 - You push harder when it does not bite.
-- The same hole again: the soil is loose there.
-- Stones and roots. Write them down, count the try.
+- The same hole again.
+- Stones, roots: write them down, count the try.
 - The battery is low, the drill turns slowly.
 
 ## Photos and film

@@ -1,6 +1,8 @@
 """KEDGE v37 build-day run sheet PDF (plain black, Arial-metric font, for a first build).  python3 runsheet37.py out37 pack_v37
 The fit test and the printing (sections 0, 0a and 1) stand at the end: whoever holds the printed plate starts at section 2."""
 import json, sys, os, math
+from reportlab import rl_config as _rl
+_rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib.styles import ParagraphStyle
@@ -61,11 +63,11 @@ E += [
         "trays that seat firmly without a click, a nose that snaps on, no glue anywhere, and everything comes apart again (section 5). ") + "Every part was checked on the 3D model "
         "(nothing touches, the pods, the leg and the drill leads swing clear at 1° steps, the hard stops catch them, every slide in this sheet's order goes in and out clear). <b>Nothing of this version is tested yet: every number here is calculated.</b>"),
       box(f"<b>This sheet starts when the new black parts are printed and cleaned: then go to section 2.</b> Printing stands at the end (section 1). Build the first plastic dart before that, with its own sheets and its own drills. "
-          f"The pictures are in the sheet {PIC}, building round 3. Its step numbers are the same as in section 4 here: step 13 there is step 4.13 here." if TEN else
+          f"The pictures are in the sheet {PIC}, the third build. Its step numbers are the same as in section 4 here: step 13 there is step 4.13 here." if TEN else
           "<b>Is the big plate printed and cleaned? Then start at section 2.</b> Sections 0, 0a and 1 (fit test and printing) stand at the end, you do not need them now. "
-          "<b>Only the plastic first, no motors, no wires?</b> Use the picture sheet KEDGE_v37_build_in_pictures, round 1. Its step numbers are the same as in section 4 here: "
-          "step 13 there is step 4.13 here. Round 1 leaves out steps 4.1, 4.2, 4.5 to 4.8, 4.10 to 4.12 and 4.21. This sheet describes round 3, the real dart with all wires."),
-      *([p("<b>The five measurements.</b> The final sizes come from them. The files in the folder print_now have the expected sizes, they are made again when your numbers are in."), tbl(R.MEASURE, [120, 32, 30]), p(R.MEASURE_ALSO)] if TEN else []),
+          "<b>Only the plastic first, no motors, no wires?</b> Use the picture sheet KEDGE_v37_build_in_pictures, first build. Its step numbers are the same as in section 4 here: "
+          "step 13 there is step 4.13 here. Round 1 leaves out steps 4.1, 4.2, 4.5 to 4.8, 4.10 to 4.12 and 4.21. This sheet describes the third build, the real dart with all wires."),
+      *([p("<b>The five measurements.</b> The final sizes come from them. The files in the folder WAIT_for_the_five_sizes have the expected sizes, they are made again when your numbers are in."), tbl(R.MEASURE, [120, 32, 30]), p(R.MEASURE_ALSO)] if TEN else []),
       p("<b>LEFT and RIGHT in this sheet: put the dart on its belly with the NOSE POINTING AT YOU. Its left is on your left, its right on your right.</b> (Seen from behind it is the other way round.)"),
       p("Rules for the whole day: the power loop plug stays OUT while you solder, move a wire or plug in USB. Never let the two cells touch metal "
         "together. One step at a time; each step says what you should see before you move on. Detailed wiring help: firmware/dart/WIRING.md and BENCH_TEST.md.")]
@@ -126,7 +128,7 @@ E += [p("0a. PLA TEST PRINT first (you print in PLA before the real materials)",
         % (PR["plates"].get("0_PLA_fit_coupon", {}).get("grams", 65),
            *ONE["footprint_mm"][:2], ONE.get("grams", ONE["grams_PLA"]), ONE.get("time_h", 9.4), ST["line"], ST["leg"], PR["plates"].get("D_TPU_nose_clamps", {}).get("grams", 7)), S)]
 if TEN:                                                             # the fit test and the plastic test dart are done: only what holds for the real parts too
-    E = [p("The fit test, the small tools and the soft parts are the same as before. Printed already? Then keep them, you do not need them again. Print only the three files of this round, from the folder print_now."),
+    E = [p("The fit test, the small tools and the soft parts are the same as before. Printed already? Then keep them, you do not need them again. Print only the three files of this round, from the folder WAIT_for_the_five_sizes."),
          p("<b>In the slicer:</b> 0.2 mm layers, 100 % infill, tree supports, build plate only, and <b>\"Don't support bridges\" on</b>: then the holes for the motors stay nearly free of support. "
            "The body, the leg and both covers need an 8 mm brim, the drills 5 mm (the file does not carry it: select the parts, Others, Brim type Outer brim only)."),
          p("<b>Cleaning:</b> pull supports off sideways from thin edges, never lever against a thin wall. Pull them out of the inside of the body in pieces and scrape the undersides of the long lips smooth until a tray slides under them. "
@@ -247,6 +249,7 @@ BUILD = ["NO BATTERY CELL IS IN, and none goes in before step 4.%d: so nothing i
             "If the leg now sits a little off its groove, hold key @ until it lies down (snug, no turning play).",
             "Camera in its pocket if fitted (the TPU nose's sleeve holds its front, the frame's tube its back), then push the TPU nose straight onto the frame's seat until its bead clicks into the groove. To take it off: pull it straight off by hand.",
             "Motion test with everything on (section 9, step 4)."]
+if TEN: BUILD = R.swap(BUILD, R.RUN)
 assert len(BUILD) == len(ST) == len(TITLE)
 E += steps(["<b>%s.</b> %s" % (TITLE[k], t) for k, t in zip(ST, BUILD)])
 HEAD_UP = P["LEG_STUB"] + 8.0 - math.sqrt(P["R_OUT"] ** 2 - P["LEG_Z"] ** 2)     # round 4: the M3 x 8 bottoms on the leg stub's end, its head this far out
@@ -272,7 +275,7 @@ E += steps(["XIAO 3V3 goes to the DRV8833 SLP / nSLEEP / EEP pad, never VCC or V
             "Only the camera's three wires (20 to 22) may stay out on the first build. The antenna is on the VTX before any power."])
 E += [p("7. Wire cut list (lengths measured along each wire's way through the CAD, with 10 % and 25 mm to spare)", H2)]
 E += [p("Where each wire goes on the boards. You look down on the two decks, nose at the bottom, pointing at you; the numbers are the wire numbers of the list. * MP1584: the picture is a guess for plus and minus. READ the labels printed on the board (IN+, IN-, OUT+, OUT-) and follow those. "
-        "All wires are fitted on the first build, only the camera's three (20 to 22) may stay out." + (" Wires already cut from the last round's list also fit: the lengths differ by 15 mm at most and every one is long enough." if TEN else ""), S), img(OUT + "/review/boards.png", 150)]
+        "All wires are fitted on the first build, only the camera's three (20 to 22) may stay out." + (" <b>Wires already cut from the last round's list?</b> Cut %s again, they are longer now. All others fit." % R.recut_words() if TEN else ""), S), img(OUT + "/review/boards.png", 150)]
 wr = [["#", "From", "To", "Colour", "Gauge", "mm", "Note"]] + [[w["n"], w["fr"], w["to"], w["col"], w["g"].replace(" AWG", ""), w["len"], R.plain(w["note"]) if TEN else w["note"]] for w in WJ["wires"]]
 E += [tbl(wr, [7, 40, 40, 14, 10, 9, 52], 6.8), PageBreak()]
 E += [p("8. First power-up in the dart, on its own cells (step 4.%d: decks in, the two right-angle motors connected, NO couplers, pods or leg)" % ST["power"], H2)]

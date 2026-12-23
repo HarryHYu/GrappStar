@@ -15,8 +15,8 @@ What it is:
 - **How it is released:** a gear draws the sled back and has a gap in its teeth. When the gear is turned on past that point, by an electric motor on a command from a computer or by a hand crank, the sled flies forward. There is no trigger to pull with a finger. A printed safety bar can be pushed through the rail to block the sled.
 - **What it throws:** an anchor of about 255 g and 160 mm length with a soft nose, two small motor driven soil drills with sharp tips, and a folding leg. It is tied to a line. [For the first tests with the hand crank a plastic dummy of the same weight, without drills, would be thrown without the line.]
 - **How hard:** calculated, not measured, at most about 8 metres per second and 9 joules in the air, landing 2 to 7 metres away.
-- **Where:** private land only, with the owner's permission, an adult present for every shot, and a marked empty zone of 15 by 10 metres.
-- **State today:** the parts are being 3D printed. It has never been assembled with springs and never been fired.
+- **Where:** private land only, with the owner's permission, an adult present for every shot, and a marked empty zone of 20 by 10 metres.
+- **State on [date, check it again on the day this is sent]:** a plastic test print of an earlier anchor exists, and the next one is being printed. No part of the launcher is printed. It has never been assembled and never been fired.
 
 My questions:
 

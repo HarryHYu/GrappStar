@@ -1,0 +1,178 @@
+{
+"deck": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.0,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.05,
+"twist 1 deg": 0.0
+},
+"deck2": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.02,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.01,
+"twist 1 deg": 0.01
+},
+"leg_carrier": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.0,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.0,
+"twist 1 deg": 0.0
+},
+"n20_leg": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.0,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.0,
+"twist 1 deg": 0.0
+},
+"cover_top": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.0,
+"sideways 0.3": 0.03,
+"sideways 0.5": 0.04,
+"sideways 0.8": 0.03,
+"twist 1 deg": -0.0
+},
+"cover_belly": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.91,
+"ends up +0.8": 29.82,
+"ends down 0.5": 0.0,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.0,
+"twist 1 deg": 0.0
+},
+"n20_deploy": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.0,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.0,
+"twist 1 deg": 0.0
+},
+"cell_1": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.0,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.0,
+"twist 1 deg": 0.0
+},
+"bms_2s": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.01,
+"ends up +0.8": 0.01,
+"ends down 0.5": 0.01,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.0,
+"twist 1 deg": 0.0
+},
+"camera": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.0,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.0,
+"twist 1 deg": 0.0
+},
+"hatch": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.02,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.0,
+"twist 1 deg": 0.01
+},
+"cap_L": {
+"straight": -0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": -0.0,
+"ends down 0.5": -0.0,
+"sideways 0.3": 0.01,
+"sideways 0.5": 0.02,
+"sideways 0.8": 0.02,
+"twist 1 deg": 0.0
+},
+"drill_leg_L": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.0,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.0,
+"twist 1 deg": 0.0
+},
+"righting_leg": {
+"straight": 0.0,
+"ends up +0.3": 0.0,
+"ends up +0.5": 0.0,
+"ends up +0.8": 0.0,
+"ends down 0.5": 0.0,
+"sideways 0.3": 0.0,
+"sideways 0.5": 0.0,
+"sideways 0.8": 0.0,
+"twist 1 deg": 0.04
+},
+"tail_plate": {
+"straight": -0.0,
+"ends up +0.3": 0.03,
+"ends up +0.5": 0.05,
+"ends up +0.8": 4.36,
+"ends down 0.5": 0.05,
+"sideways 0.3": 0.14,
+"sideways 0.5": 0.03,
+"sideways 0.8": 13.56,
+"twist 1 deg": -0.0
+},
+"nose": {
+"straight": 0.0,
+"ends up +0.3": 0.03,
+"ends up +0.5": 0.06,
+"ends up +0.8": 2.84,
+"ends down 0.5": 0.08,
+"sideways 0.3": 0.07,
+"sideways 0.5": 0.14,
+"sideways 0.8": 4.27,
+"twist 1 deg": 0.0
+}
+}

@@ -1,0 +1,12 @@
+angle of the big gear with its gap up into the rail:
+   48
+page 17, step 2: front rail into the right plate
+   straight from the left, gears in:    BLOCKED, 6327 mm3 by big gear at u, y, w [0.0, 40.3, 0.0]
+   straight from the left, no gears:    free
+   5.6 mm to the left, then straight up:  free
+   6.0 mm to the left, then straight up:  free
+   7.0 mm to the left, then straight up:  free
+   8.0 mm to the left, then straight up:  free
+   5.6 mm to the left, then forward:      free
+   7.0 mm to the left, then forward:      free
+   left plate on again afterwards:      free

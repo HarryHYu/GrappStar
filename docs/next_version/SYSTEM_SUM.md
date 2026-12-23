@@ -65,6 +65,7 @@ Numbers of the **freely turning** wheels, highest pull divided by weight, middle
 | **under 0.35** | my 0.3 stands. The light launcher is good for 2, 3 and 5 kg on level sand. Draw on |
 | **0.35 to 0.5** | good for 2 and 3 kg. 5 kg needs an anchor that holds 50 N, or lighter things on top |
 | **0.5 to 0.7** | good for 2 kg only. Test **motor driven** wheels before anything else is drawn |
+| **0.7 to 0.8** | nothing drawn so far is enough. Only motor driven wheels could still save it: test them |
 | **over 0.8** | stop both ways for sand, the thrown and the set one, unless driven wheels turn out much better |
 | Blocked wheels under 0.7 | then dead wheels are not hopeless, and point 2 above falls |
 | Blocked divided by free under 1.2 | turning does not help much. Points 1 and 2 were wrong, all numbers here get new ones |

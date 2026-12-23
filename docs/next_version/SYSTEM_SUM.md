@@ -55,7 +55,7 @@ A throw = way the rover must move + digging of the anchor + 0.5 m rest at the en
 | Way left after 0.66 m, hold about 30 N | 0.50 m | 0.06 m | 2.0 m |
 | Way left after 1.2 m, the full hold | none | none | 1.4 m |
 
-- **Only out of its own hole (0.6 m)** is what a rover needs, 0.5 m at the least. So the short one is just enough on a good day. **I would build the longer one,** or 18 mm more draw as its team says, once the scoop has survived its drop test.
+- **Only out of its own hole (0.6 m)** is what a rover needs, 0.5 m at the least. So the short one is just enough on a good day. **2.4 m is the throw to aim for** (18 mm more draw), once the scoop has survived its drop test. More hardly helps: in my own count (`system_sum/how_far_own.py`, 3 kg, wheel share 0.3, 1.5 in reserve) a rover comes free in 89 / 90 / 90 / 90 of 100 throws at 2.1 / 2.4 / 3.0 / 3.6 m by one sum and in 67 / 72 / 73 / 73 by the other. The rest fails in sands where the scoop never holds, however far it flies. Earlier I recommended 3.6 m. That was wrong.
 - Earlier this page said: 3.7 m of throw, 2.0 m left. That was the first study of the light launcher, not its drawing.
 - Across a soft patch of 2.5 m (as on Mars, `WHICH_GROUND.md`): 4.5 m of throw or more. Nothing light does that.
 

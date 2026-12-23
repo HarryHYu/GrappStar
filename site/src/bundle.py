@@ -65,6 +65,30 @@ def names(text):
     return out
 
 
+def more(line):
+    """the names after the first in 'A = 1, B = [2, 3], C = 4; ...' as far as the statement goes on this line"""
+    out, depth, quote, i = [], 0, '', 0
+    while i < len(line):
+        c = line[i]
+        if quote:
+            i += c == '\\'
+            quote = '' if c == quote else quote
+        elif c in '\'"`':
+            quote = c
+        elif c in '([{':
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+        elif c == ';' and not depth or line[i:i + 2] == '//':
+            break
+        elif c == ',' and not depth:
+            m = re.match(r',\s*([\w$]+)\s*=(?!=)', line[i:])
+            if m:
+                out.append(m.group(1))
+        i += 1
+    return out
+
+
 def convert(name, given):
     src = open(S + name).read()
     where = os.path.dirname(name)
@@ -84,9 +108,9 @@ def convert(name, given):
     has = ['default'] if '__out.default = ' in src else []
 
     def exp(m):
-        out.append((m.group(2), m.group(2)))
-        return m.group(1) + m.group(2)
-    src = re.sub(r'^export ((?:async )?(?:const|function|class) )([\w$]+)', exp, src, flags=re.M)
+        out.extend((n, n) for n in [m.group(2)] + (more(m.group(3)) if m.group(1) == 'const ' else []))
+        return m.group(1) + m.group(2) + m.group(3)
+    src = re.sub(r'^export ((?:async )?(?:const|function|class) )([\w$]+)([^\n]*)', exp, src, flags=re.M)
 
     def block(m):
         out.extend(names(m.group(1)))

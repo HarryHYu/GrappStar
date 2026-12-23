@@ -50,6 +50,7 @@ void main(){ vec3 d = normalize(vD); vec3 c = skyAt(d);
 ${disc ? 'if (uStudio < .5) { float s = dot(d, uSunDir); float q = 1.-s; c += vec3(1.,.74,.48)*(15.*exp(-q*15000.)+.95*exp(-q*1300.)+.30*exp(-q*130.)); } else c = mix(vec3(.020,.022,.026), vec3(.05,.055,.064), smoothstep(-.1,.5,d.y+.12*(d.x*uSunDir.x)))*.55;' : ''}
 o = vec4(c, 1.); }`;
 
+const BAKED = new Vector3(.60, .40, -.72).normalize();
 export class Sky {
   constructor(renderer, shared) {
     this.r = renderer; this.shared = shared;
@@ -61,13 +62,15 @@ export class Sky {
   bake(theme) {
     if (!this.env[theme]) {
       const p = new PMREMGenerator(this.r);
-      this.srcMat.uniforms.uStudio.value = theme === 'studio' ? 1 : 0;
+      this.srcMat.uniforms.uStudio.value = theme === 'studio' ? 1 : 0; this.at = Math.atan2(BAKED.z, BAKED.x); const now = this.shared.uSunDir.value.clone(); this.shared.uSunDir.value.copy(BAKED);
       this.env[theme] = p.fromScene(this.src, 0, .1, 100, { size: 256 });
-      p.dispose();
+      p.dispose(); this.shared.uSunDir.value.copy(now);
     }
     this.dome.material.uniforms.uStudio.value = theme === 'studio' ? 1 : 0;
     this.shared.uEnv.value = this.env[theme].texture;
     this.shared.uEnvLod.value = Math.log2(this.env[theme].width / 8);
   }
+  // the sun of a shot: the baked light turns with it, so every shot has its own sky for the price of one
+  turn(sun) { const a = this.dome.material.uniforms.uStudio.value ? 0 : this.at - Math.atan2(sun.z, sun.x); this.shared.uEnvTurn.value.set(Math.cos(a), Math.sin(a)); }
   dispose() { for (const e of Object.values(this.env)) e.dispose(); this.dome.geometry.dispose(); this.dome.material.dispose(); this.srcMat.dispose(); }
 }

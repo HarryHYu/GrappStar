@@ -179,6 +179,16 @@ def write_plate(plate, out):
 
 
 # ------------------------------------------------------------------------------------------------ checks
+def _stays(s, c, z, layer):
+    """A patch that starts in the air is real if the shape goes on above it. Wedges start with an edge as thin as a hair: the size of the first patch says
+    nothing (D67: two of them slipped under a limit of 0.15 mm2). Alone and gone after three layers: a crumb, no line of the nozzle is that small."""
+    if c.area() > 0.15:
+        return True
+    up = s.slice(z + 3 * layer)
+    near = c.offset(0.5)
+    return any(q.area() > 0.1 for q in up.decompose() if (q ^ near).area() > 0.01)
+
+
 def print_checks(it, layer=LAYER, max_step=None):
     """Layer checks in the print pose. Returns dict(islands, overhang_mm2, voids, shells, watertight, size, grams...)."""
     from tools.audit import print_check
@@ -201,11 +211,11 @@ def print_checks(it, layer=LAYER, max_step=None):
         if prev is not None and not cs.is_empty():
             over = cs - prev.offset(layer * 1.05)               # more than 45 deg beyond the layer below
             a = over.area()
-            if a > 0.05:
+            if a > 0.002:
                 worst = max(worst, a)
                 for c in cs.decompose():
-                    if c.area() > 0.15 and (c ^ prev).area() < 1e-3:
-                        isl.append((round(z, 2), round(c.area(), 1)))
+                    if c.area() > 0.003 and (c ^ prev).area() < 1e-3 and _stays(s, c, z, layer):
+                        isl.append((round(z, 2), round(c.area(), 2)))
         prev = cs
     r["islands"] = isl
     r["overhang_layer_mm2"] = round(worst, 1)

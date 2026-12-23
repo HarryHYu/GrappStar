@@ -50,7 +50,7 @@ class Stage {
     this.tier = opts.quality ?? (this.phone ? 1 : 2);
     this.scene = new Scene(); this.cam = new PerspectiveCamera(35, 1, .02, 400);
     const S = this.shared = {
-      uEnv: U(null), uEnvLod: U(5), uEnvGain: U(1), uSunDir: U(new Vector3(.4, .25, -.8).normalize()), uSunCol: U(new Vector3(4.6, 3.05, 1.72)),
+      uEnv: U(null), uEnvLod: U(5), uEnvGain: U(1), uEnvTurn: U(new Vector2(1, 0)), uSunDir: U(new Vector3(.4, .25, -.8).normalize()), uSunCol: U(new Vector3(4.6, 3.05, 1.72)),
       uShadow: U(null), uShadowM: U(new Matrix4()), uShadowP: U(new Vector4(1 / 2048, 1, .0008, 0)), uPhase: U(0), uKeyDir: U(new Vector3(0, 1, 0)), uKeyCol: U(new Vector3()), uShadowTaps: U(8),
       uCap: U(Array.from({ length: 12 }, () => new Vector3(0, -99, 0))), uCapR: U(new Vector4()), uBoxA: U(new Vector4(0, 0, .001, .001)), uBoxB: U(new Vector4(0, .2, 0, 0)),
       uFogCol: U(new Vector3(.52, .50, .54)), uFogSun: U(new Vector3(1.5, .86, .45)), uFogD: U(.0055), uClip: U(new Vector4(0, 0, 0, 1)),
@@ -100,7 +100,7 @@ class Stage {
     let field = null; const f = b.field;
     if (f) { field = new Data3DTexture(new Uint8Array(data.get(name + '.f')), ...f.n); field.format = RGBAFormat; field.type = UnsignedByteType; field.minFilter = field.magFilter = LinearFilter; field.needsUpdate = true; }
     const own = { uPart: U(m.tex), uQ: U(new Vector4(...b.lo, b.s)), uRoot: U(new Matrix4()), uField: U(field), uFLo: U(new Vector3(...(f ? f.lo : [0, 0, 0])).addScalar(f ? -f.h * .5 : 0)),
-      uFSize: U(f ? new Vector3(...f.n).multiplyScalar(f.h) : new Vector3(1, 1, 1)), uFOn: U(f ? 1 : 0), uFine: U(f ? f.h * .75 : 1), uDust: U(0), uCutY: U(-1e4), uCutK: U(new Vector2()) };
+      uFSize: U(f ? new Vector3(...f.n).multiplyScalar(f.h) : new Vector3(1, 1, 1)), uFOn: U(f ? 1 : 0), uFine: U(f ? f.h * .75 : 1), uDust: U(0), uCutK: U(new Vector2(-1e4, -1e4)) };
     m.uRoot = own.uRoot; m.own = own;
     m.mesh = new Mesh(g, solidMaterial(shared, own)); m.mesh.frustumCulled = false; m.mesh.userData.depth = solidDepth(own); m.mesh.userData.depthGeo = m.sha;
     this.scene.add(m.mesh); m.meshes = [m.mesh]; if (m.outer !== undefined) g.setDrawRange(0, m.outer);
@@ -142,7 +142,7 @@ class Stage {
       const m = this.machines[n]; m.update();
       const on = f.show ? f.show[n] !== false : true; m.on = on; m.meshes.forEach(x => { x.visible = on; });
       m.fade(q => (f.gone && f.gone[q.g]) || (f.open && n === 'launcher' && wiped(q, f))); m.own.uDust.value = n === 'dart' ? f.dust || 0 : f.dustL || 0;
-      if (n === 'launcher') { const c = f.open; m.own.uCutY.value = c ? CUTY : -1e4; m.own.uCutK.value.set(c || 0, f.side || 0); if (!!c !== !!m.isCut) { m.isCut = !!c; m.cut(q => c && !/^[si]:/.test(q.id) && cutOf(q)); } }
+      if (n === 'launcher') { const c = f.open; m.own.uCutK.value.set(planeOf(1, f), planeOf(2, f)); if (!!c !== !!m.isCut) { m.isCut = !!c; m.cut(q => c && !/^[si]:/.test(q.id) && cutOf(q)); } }
       B2W(m.root, m.uRoot.value); if (f.lift) m.uRoot.value.elements[13] += f.lift;
       m.own.uFOn.value = (m.own.uField.value ? 1 : 0) * (1 - ease(f.explode || 0));
     }
@@ -152,7 +152,7 @@ class Stage {
       o.uA.value.set(...sp.def.a); o.uB.value.set(...sp.def.c);
       _m.multiplyMatrices(lm.rootInv, rail.world).multiply(rail.rest); o.uA.value.applyMatrix4(_m);
       _m.multiplyMatrices(lm.rootInv, sled.world).multiply(sled.rest); o.uB.value.applyMatrix4(_m);
-      o.uUp.value.set(-.56, 0, .83); sp.mesh.visible = lm.on && !(f.open > .56 && sp.def.id !== 'l');
+      o.uUp.value.set(-.56, 0, .83); sp.mesh.visible = lm.on; o.uCutY.value = planeOf(1, f);
       if (this.springShift) { const q = this.springShift; const k = sp.def.id === 'l' ? 1 : sp.def.id === 'r' ? -1 : -1.45; _v.set(q.x * x, q.y * x * k, q.z * x); o.uA.value.add(_v); o.uB.value.add(_v); }
     });
     S.uDust.value = f.dust || 0; this.table.visible = !!f.table;
@@ -197,7 +197,7 @@ class Stage {
     for (const n of ['dart', 'launcher']) { const m = this.machines[n]; m.mesh.geometry = m.full; if (!m.on || f.explode || this.modeName !== 'mission') continue; _sp.center.copy(m.ball.c).applyMatrix4(m.uRoot.value); _sp.radius = m.ball.r * (n === 'launcher' ? 1 : 1.3); const v = _fr.intersectsSphere(_sp), small = f.small === n; m.meshes.forEach(x => { x.visible = v; }); m.mesh.geometry = small || c.position.distanceTo(_sp.center) * c.fov / 34 > (n === 'dart' ? .7 : .95) * (this.tier < 2 ? .7 : 1) ? m.far : m.full; if (n === 'launcher') this.springs.forEach(q => { q.mesh.visible = q.mesh.visible && v; }); }
     const K = f.key || [-.62, .70, .45, .95]; S.uKeyDir.value.set(K[0], K[1], K[2]).applyQuaternion(c.quaternion).normalize(); S.uKeyCol.value.set(...(f.keyCol || [.92, .98, 1.08])).multiplyScalar(K[3]);
     // sun and its shadow box round what matters
-    S.uSunDir.value.copy(f.sun); S.uSunCol.value.set(...(f.sunCol || [4.4, 2.95, 1.70])); S.uClip.value.copy(f.clip || _noclip);
+    S.uSunDir.value.copy(f.sun); this.sky.turn(f.sun); S.uSunCol.value.set(...(f.sunCol || [4.4, 2.95, 1.70])); S.uClip.value.copy(f.clip || _noclip);
     const ctr = f.shadowAt || k.look, R = f.shadowR = (f.shadowR || .5) * clamp((T * back / T0) ** .7, 1, 1.5); this.sunBox(ctr, R, f.sun);
   }
   lens() {                                                                // the lens moved sideways: what stood in the middle now stands in the middle of the free part
@@ -362,7 +362,8 @@ const _fr = new Frustum(), _sp = new Sphere();
 const CUT = new Set(['rail', 'side_r', 'sled', 'yoke', 'axle', 'bumpers', 'levers', 'pins', 'sleeve', 'drive_gear']);         // what the cut through the launcher opens
 const SIDE = new Set(['motor_mount', 'motor_inside', 'pinion', 'fuse', 'motor', 'main_gear', 'idlers', 'idler_bar', 'stand', 'winch_gear']);          // the motor side, out of the way for the gear with the gap
 const cutOf = q => SIDE.has(q.g) || /winch_sw_index|third lever/.test(q.id) ? 2 : CUT.has(q.g) ? 1 : 0;
-const wiped = (q, f) => { const c = cutOf(q), k = c === 2 ? f.side || 0 : f.open; return c && (c === 2 && k === 1 || /^[si]:/.test(q.id) && (q.lo[1] + q.hi[1]) / 2 < CUTY + .2 && ((q.lo[0] + q.hi[0]) / 2 + 265) / 510 < k * 1.2 - .1) ? 1 : 0; };                                                              // a screw goes when its axis lies on the side that is taken away
+const planeOf = (c, f) => { const k = c === 2 ? f.side : f.open; return k ? c === 2 ? lerp(-74, 63, k) : lerp(14, CUTY, k) : -1e4; };                  // how far the straight cut has come in from the side
+const wiped = (q, f) => { const c = cutOf(q); return c && /^[si]:/.test(q.id) && (q.lo[1] + q.hi[1]) / 2 < planeOf(c, f) + .2 ? 1 : 0; };                                              // a screw goes when its axis lies on the side that is taken away
 const CUTY = 130.9, GZ = -173, _m = new Matrix4(), _m2 = new Matrix4(), _v = new Vector3(), _v2 = new Vector3(), _v3 = new Vector3(), _y = new Vector3(0, 1, 0), _noclip = new Vector4(0, 0, 0, 1), _r = new Float32Array(600);
 const TO = new Matrix4().set(.001, 0, 0, 0, 0, 0, .001, -GZ / 1000, 0, -.001, 0, 0, 0, 0, 0, 1);           // base frame (mm, z up) to the world (m, y up)
 function B2W(m, out) { return out.multiplyMatrices(TO, m); }

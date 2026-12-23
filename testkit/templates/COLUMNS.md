@@ -20,12 +20,16 @@ Words like `slid` have to be typed as they stand here.
 | `mark_cm` * | Mark where the counting starts (only for phone) | cm | 5 to 390 |
 | `frames` * | Pictures from the mark to the floor (only for phone) |  | 3 to 3000 |
 | `mass_g` * | Mass (only for mass) | g | 5 to 5000 |
-| `film` | Name or time of the film |  | words |
+| `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
-| `odd_ok` | the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
 ## T1 Do the drills bite?: `T1_drill_bite.csv`
 
@@ -45,12 +49,16 @@ Words like `slid` have to be typed as they stand here.
 | `depth_mm` | How deep, along the drill | mm | 0 to 150 |
 | `tip` | What the tip did |  | `bites`, `wanders`, `digs` only digs a hole |
 | `creep_mm` | The dart crept back (only for dart) | mm | 0 to 1000 |
-| `film` | Name or time of the film |  | words |
+| `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
-| `odd_ok` | the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
 ## T2 How hard can you pull before the dart moves?: `T2_pull_out.csv`
 
@@ -72,12 +80,16 @@ Words like `slid` have to be typed as they stand here.
 | `stopped_by` * | What ended the pull |  | `nose_up` the nose came up first, then it let go, `slid` it slid back flat and came out, `moved_60` it had moved 60 cm, I stopped, `limit` it held, I stopped at the limit, `broke` something broke or slipped in the anchor, `arms_short` arms not fully down on their stops, no pull, `not_in` the drills never went in, no pull |
 | `slide_mm` | How far it had moved at the end | mm | 0 to 3000 |
 | `came_free` | Only the dart: did it unscrew itself afterwards? |  | `yes`, `no`, `not_tried` not tried |
-| `film` | Name or time of the film |  | words |
+| `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
-| `odd_ok` | the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
 ## T3 Does it turn itself upright?: `T3_righting.csv`
 
@@ -96,12 +108,16 @@ Words like `slid` have to be typed as they stand here.
 | `anchored` | Did it drill in after that? |  | `yes`, `no`, `not_tried` not tried |
 | `anchored_s` | Seconds until ANCHORED | s | 0 to 600 |
 | `battery_v` | Battery on the web page | V | 5 to 9 |
-| `film` | Name or time of the film |  | words |
+| `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
-| `odd_ok` | the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
 ## T4 How far, and how much scatter?: `T4_distance.csv`
 
@@ -120,12 +136,16 @@ Words like `slid` have to be typed as they stand here.
 | `side_cm` * | Beside the middle line, right is plus, left is minus | cm | -400 to 400 |
 | `nose_first` | Did it land nose first? |  | `yes`, `no`, `unsure` cannot tell |
 | `damage` | Anything cracked or loose? |  | `yes`, `no` |
-| `film` | Name or time of the film |  | words |
+| `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
-| `odd_ok` | the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
 ## T5 How fast does it leave?: `T5_speed.csv`
 
@@ -145,12 +165,16 @@ Words like `slid` have to be typed as they stand here.
 | `f30` | Picture number when the nose passes 30 cm |  | 0 to 1e+06 |
 | `f40` | Picture number when the nose passes 40 cm |  | 0 to 1e+06 |
 | `f50` * | Picture number when the nose passes 50 cm |  | 0 to 1e+06 |
-| `film` | Name or time of the film |  | words |
+| `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
-| `odd_ok` | the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
 ## T6 How strong and how fast is the winch?: `T6_winch.csv`
 
@@ -169,12 +193,16 @@ Words like `slid` have to be typed as they stand here.
 | `amps` * | Current at the limit (only for pull) | A | 0 to 10 |
 | `shown_n` | Pull on the screen (only for pull) | N | 0 to 60 |
 | `scale_kg` * | The luggage scale shows (only for pull) | kg | 0 to 6 |
-| `film` | Name or time of the film |  | words |
+| `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
-| `odd_ok` | the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
 ## T7 What soil is it?: `T7_soil.csv`
 
@@ -203,12 +231,16 @@ Words like `slid` have to be typed as they stand here.
 | `rod5_mm` | Rod: depth of drop 5 | mm | 0 to 800 |
 | `thumb` | Thumb test |  | `fist` a fist goes in several cm, `thumb_easy` the thumb goes in several cm, easily, `thumb_push` the thumb goes in several cm with a push, `thumb_dent` the thumb only makes a dent, `nail` only the thumb nail marks it, `hard` not even the nail, `loose` it runs through the fingers |
 | `ribbon_mm` | Ribbon between the fingers, longest | mm | 0 to 200 |
-| `film` | Name or time of the film |  | words |
+| `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
-| `odd_ok` | the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
 ## T8 How stiff are the springs?: `T8_springs.csv`
 
@@ -232,12 +264,16 @@ Words like `slid` have to be typed as they stand here.
 | `mm4` | Length with load 4 | mm | 50 to 900 |
 | `mm5` | Length with load 5 | mm | 50 to 900 |
 | `mm6` | Length with load 6 | mm | 50 to 900 |
-| `film` | Name or time of the film |  | words |
+| `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
-| `odd_ok` | the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
 ## T9 How strong is the soil? The stick test: `T9_stick.csv`
 
@@ -253,11 +289,15 @@ Words like `slid` have to be typed as they stand here.
 | `nr` * | Number of this try |  | 1 to 999 |
 | `peak_kg` * | Highest number on the scale | kg | 0 to 45 |
 | `stopped_by` * | What ended the pull |  | `moved` the stick tipped over, `limit` it held, I stopped at the limit |
-| `film` | Name or time of the film |  | words |
+| `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
-| `odd_ok` | the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
 A star means: this cell has to be filled.

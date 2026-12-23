@@ -14,7 +14,9 @@ const story = {
   v36: ['Version 36, December', 'One frame for all forces, longer stops. The first one printed at full size. It showed nine things that felt wrong in the hand.'],
   v37: ['Version 37, now', 'All nine answered. The rope runs round a post, five screws hold everything. The plastic test build is on the printer.'],
 };
-$('#old').innerHTML = Object.entries(story).map(([k, [h, t]]) => {
+$('#old').insertAdjacentHTML('afterbegin', Object.entries(story).map(([k, [h, t]]) => {
   const v = DART.hist[k];
   return `<figure><svg viewBox="-92 -44 292 144" class="draw" role="img" aria-label="${h}, side view"><path d="M-92 21.5H200V100H-92Z" fill="var(--loam)"/><g fill="#1d1713"><path d="${v.body}"/></g><path d="${v.leg}" fill="#8a7a69"/><path d="${v.drills}" fill="var(--mark)"/><path d="${v.arms}" fill="#5d4a3c"/></svg><figcaption><h3>${h}</h3><p>${t}</p></figcaption></figure>`;
-}).join('');
+}).join(''));
+// the window would stay with the two launchers that were there first: back to the oldest dart
+requestAnimationFrame(() => $('#old').scrollTo({ left: 0, behavior: 'instant' }));

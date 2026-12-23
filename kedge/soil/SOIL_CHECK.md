@@ -1,0 +1,243 @@
+# How hard does the small dart hold? An independent check
+
+23 December 2026. Dart v37, round 9. **Nothing here was tested.** No drill of this dart has been in soil. Every number for the dart is calculated. Numbers from other people's tests are marked "measured" and have a link.
+
+## 1. The answer first
+
+| Ground | Best estimate | Likely range | Project says | Verdict |
+|---|---|---|---|---|
+| Settled moist loam | **38 N** | 20 to 60 N | 49 N | possible, but in the upper part of the range |
+| Freshly dug garden bed | **17 N** | 10 to 28 N | 49 N (counted as "loam") | about 3 times too high |
+| Firm lawn, dry hard loam | **no single value** | 10 to 60 N | not given | drills probably stop half way in, see section 4 |
+| Dry sand | **6 N** | 3 to 14 N | 17 N | 2 to 3 times too high |
+| Damp sand | **14 N** | 8 to 25 N | not given | the project's 17 N fits this, not dry sand |
+
+- The project's 49 N and 17 N are not results. They are inputs. The simulation caps each drill at 25 N in loam and 7 N in sand, and two drills plus belly friction give the answer back. The project report says this itself in section 7.5. I found no source for the 25 and the 7.
+- The project's own older pile model, with its third drill in front switched off, gives 7 N in dry sand and 29 N in loam (kedge/out31/phys31/anchor.json, `F_without_foot_N`). That dart had thinner drills (13 mm), so it is only a hint, but it is close to my numbers and not to 17 and 49.
+- With the project's own loam (cohesion 5 kPa, friction angle 28 degrees) my method gives 30 to 43 N. So the 49 N is not absurd. It is about 25 percent high for that soil, and the soil itself is the bigger doubt.
+- Trust: a factor of 1.5 up or down in loam once the soil is known, a factor of 2 in sand.
+
+## 2. What was measured in the drawing
+
+Measured in the meshes of the drawing (geom.py).
+
+| Item | Value |
+|---|---|
+| Dart mass, length | 255 g (2.5 N), 160 mm |
+| Drill thread outside, core | 16.0 mm, 9.6 falling to 5.8 mm |
+| Thread pitch, point | 12 mm, last 14 mm taper to a 0.6 mm point |
+| Arm angle fully out | 49.75 degrees below level, tips lean back toward the rover |
+| Drill length in the soil, depth of the tip | 61 mm, 46 mm |
+| Distance between the two drills | 46 mm |
+| Rope leaves the dart | 18 mm above the ground, 3 to 8 degrees upward |
+| Drill motor | stall 0.13 to 0.18 N m (worked out from current, never measured), 100 turns a minute at 12 V |
+
+## 3. Holding force
+
+### 3.1 How it fails
+
+The drills lean like a chisel. The rope pulls the dart back, and each drill pushes a wedge of soil up and back. The soil pushes the drill forward and **down**. The rope is above the ground and the drill force is below it, so the pair tips the nose up about the tail edge. This tipping sets the limit in every soil I tried.
+
+### 3.2 Formulas
+
+Wedge in front of a narrow leaning blade, after [McKyes and Ali 1977](https://doi.org/10.1016/0022-4898(77)90001-5), written from memory and checked against published curves:
+
+```
+H = (W + C) / ( cot(a + d) + cot(b + phi) )
+W = g z r/2 (w + 2 s/3)          weight of the wedge
+C = c z (1 + cot b cot(b + phi)) (w + s)     cohesion on its base
+r = z (cot a + cot b),   s = z sqrt(cot^2 b + 2 cot a cot b)
+```
+
+z depth, w width, a lean of the drill, d friction on the drill, b slip angle (the one that gives the smallest H), c cohesion, phi friction angle, g soil weight. The two drills share one wedge if that is weaker than two separate ones. A pile formula (Brinch Hansen 1961) caps the pressure. Then the whole dart (weight, belly, tail, drills, rope) is balanced with a linear program. It finds the largest rope pull that the soil can still carry (dart_hold.py).
+
+### 3.3 Every way to fail, one soil at a time
+
+Rope pull in N. Loam: c 5 kPa, phi 28. Dry sand: phi 32.
+
+| Way to fail | Loam | Dry sand | Limit? |
+|---|---|---|---|
+| Nose tips up, wedge formula, nose 0 to 10 degrees up | 41 to 30 | 6.6 to 3.2 | **yes** |
+| Same with the Broms pile formula | 41 to 28 | 7.4 to 4.8 | about the same |
+| Same with Brinch Hansen (upright pile, too high for a leaning drill) | 147 to 87 | 6.2 to 3.9 | sand only |
+| Dart and soil wedge slide off together | 114 to 82 | 13.5 to 9 | upper bound |
+| Straight pull out along the drill, soil shears round the thread | 26 | 1.4 | only if pulled along the drill |
+| Cone lifts out (Mitsch and Clemence type) | 62 | 2.7 | only if pulled upward |
+| Shallow anchor (Meyerhof and Adams) | 25 | 1.4 | only if pulled upward |
+| Printed drill bends at the ground line, 25 N a drill | 9 MPa | small | no |
+
+The last three rows of formulas (cone, shallow anchor, Brinch Hansen) are textbook forms from memory. They do not set the answer.
+
+### 3.4 Ranges
+
+200 random soils per class, nose 0 to 10 degrees up, up to 8 mm of drill not in the soil (ranges.py).
+
+| Ground | Cohesion kPa | Friction angle | Weight kN/m3 | 10 % / middle / 90 % |
+|---|---|---|---|---|
+| Dry loose sand | 0 | 30 to 34 | 14.5 to 15.8 | 3 / 4 / 5 N |
+| Dry firm sand | 0 to 0.3 | 35 to 40 | 15.8 to 17 | 5 / 6 / 8 N |
+| Damp sand | 0.5 to 2 | 32 to 38 | 16 to 18 | 10 / 14 / 19 N |
+| Dug loose bed | 1 to 3 | 25 to 31 | 11 to 14 | 12 / 17 / 23 N |
+| Settled moist loam | 3 to 8 | 27 to 33 | 14 to 18 | 26 / 38 / 53 N |
+| Firm lawn, **if** fully drilled in | 8 to 18 | 28 to 35 | 15 to 18 | 59 / 85 / 115 N |
+
+In loam the force follows cohesion almost one to one. In sand it follows depth. The ranges in section 1 are wider, because the formulas are not exact.
+
+Where the soil values come from: sandy loams 1.4 to 4.8 kPa and one at 13.8 kPa, dry sand 1.0 to 1.3 kPa ([table of field soils, ESA report](https://sci.esa.int/documents/33745/35957/1567254263502-14_LutzRichter.pdf)). Firm field soil under the loose top layer: 9.7 to 16.8 kPa ([seven Danish soils](https://dcapub.au.dk/pub/S_beretning_2176_1991.pdf)). The class limits are my choice between these.
+
+### 3.5 Do the formulas meet real tests?
+
+| Test by others | Measured | My formulas | Reading |
+|---|---|---|---|
+| Finite elements and McKyes for a 50 mm blade in c 10 kPa soil, 60 degrees, 100 deep ([Chi and Kushwaha 1989](https://library.csbe-scgab.ca/docs/journal/31/31_2_135_ocr.pdf)) | 290 / 290 N (calculated by them) | 277 N | good |
+| Same blade at 45 degrees | 230 / 140 N | 190 N | good |
+| Rod 16 mm in glass beads at 46 mm depth ([Albert 1999 fit](https://www.barabasi.com/media/pub_imports/files/59.pdf)) | 2.1 N | 1.8 to 4.3 N | within a factor of 2 |
+| Leaning 21 mm spike in dry beach sand, 150 deep ([spike anchor, 2022](https://arxiv.org/pdf/2205.00840)) | 300 N | 50 to 200 N | **formula low, 1.5 times or more**; a second small spike helped them |
+| Tent peg 152 long, sideways, loamy ([Backpacking Light](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/)) | 83 N | 121 N at c 5 | that soil acts like c 3 to 4 kPa |
+| Same peg, sandy | 32 N | 9 N dry, 41 N at c 1 | "sandy" there was not dry clean sand |
+| 102 mm beach auger, 229 deep, straight up ([US 9,366,051](https://patents.google.com/patent/US9366051B1/en)) | 173 N | 175 to 234 N without cohesion | good |
+
+The spikes are why I give dry sand up to 14 N and not 8 N. The peg width was not stated, I used 13 mm.
+
+A useful comparison: a 250 g **plough** anchor thrown by a rover held up to about 75 N in dry beach sand, but only after it was dragged 60 cm to bury itself ([ICRA 2025](https://aschepelmann.github.io/papers/ICRA2025.pdf)). In dry sand a plough that digs deeper beats a short screw. A 300 g root type anchor held 119 N upward, with roots 45 cm deep ([2025](https://arxiv.org/pdf/2511.10901)). Depth is what pays.
+
+## 4. Going in
+
+### 4.1 Torque
+
+Torque to turn one drill: `T = (0.8 c + g z tan phi) x pi D^2 L / 2`. The firmware stops at 67 percent of the stall current, about 0.087 N m. "Loosened" means the turning screw halves the cohesion.
+
+| Soil | Torque at full depth, loosened to not loosened | Where the 67 % stop leaves it | Dart then holds |
+|---|---|---|---|
+| Dry or damp sand | 0.005 to 0.03 N m | fully in | 5 to 15 N |
+| Dug bed, c 2 | 0.02 to 0.04 | fully in | 19 N |
+| Loam, c 5 | 0.05 to 0.09 | fully in, just | 37 N |
+| Settled loam, c 8 | 0.07 to 0.14 | full, or only 21 mm deep | 58 or 18 N |
+| Firm lawn, c 12 | 0.11 to 0.21 | 14 to 32 mm deep | 13 to 53 N |
+| Dry or rooted, c 18 | 0.16 to 0.31 | 9 to 19 mm deep | 11 to 29 N |
+
+**So harder soil does not simply mean a better hold.** There is a best soil at about 5 to 8 kPa. Above that the drills stop early, and the hold can fall below the hold in soft loam. Stopping at 100 percent of the stall instead would go deeper, but then the drills may not come out again. That is why the limit is there, and I would leave it.
+
+### 4.2 Danger found: the pull lands on the small motor if the arms stop early
+
+If the drills stop early, the arms are at 26 to 39 degrees and not on their printed stops at 50. The pull then tries to swing the arms further down. Nothing but the worm gear of the one arm motor resists. I get about 60 to 70 N mm of turning moment for each newton of pull (extra.py). At the 15 N check pull that is about 1.0 N m. The motor stalls at 0.21 N m, and the project assumes its gear holds about 0.6 N m (dart_anchor.py:31, a guess from shop pages). That is reached at **9 to 10 N of pull**. If the gear or its shaft socket strips, the arms cannot fold and the dart cannot let go.
+
+The mission program does ask "Tow anyway, or release and reshoot?", but its text only says that the anchor may be weak. Smallest fix, software only: after "drills stopped early" or "arms not all the way down", allow at most 5 N and advise release and a new shot. A bench test can lift this: hold the arms half way, pull at a drill tip with the luggage scale, and see what the gear carries.
+
+### 4.3 Will the point bite?
+
+Push needed for 4 mm of depth, where the thread first grips: soil hardness x 3.5 mm2, half of that if turning helps. The dart gives 0.2 N a drill with a loose line, 1.3 N at a 200 g pull and 1.8 N at 300 g (project's own calculation, I agree with it).
+
+| Ground | Hardness (my estimate) | Push needed | Slack line | 200 to 300 g pull |
+|---|---|---|---|---|
+| Dug bed | 0.1 to 0.3 MPa | 0.2 to 1.1 N | hardly | **yes** |
+| Moist lawn | 0.5 to 1.5 MPa | 0.9 to 5 N | no | **half of the tries** |
+| Dry hard crust | 2 to 5 MPa | 3.5 to 17 N | no | **no** |
+| Gravel | stones | the point slides off | no | **no**, except between stones |
+
+Roots stop growing at about 2 MPa ([Penn State](https://extension.psu.edu/diagnosing-soil-compaction-using-a-penetrometer-soil-compaction-tester)), so 2 MPa is hard ground. I found no good table for the top 5 mm of a lawn. Once three turns grip, the thread pulls with about 2 N (bed) to 4 N (loam), which is more than the push. After that the drill feeds itself.
+
+### 4.4 Turning over and stalling
+
+- Before the drills hold, a sideways line pull of about 3 N rolls the dart. The gentle wind-in may reach 6 N. So keep the line within about 30 degrees of straight behind the dart. After about 10 mm of depth this is no longer a problem.
+- If one drill jams on a stone and the other runs on, the dart feels up to 0.10 to 0.15 N m. The part that rolls it is up to about 0.08 N m, its weight resists with about 0.06. It can rock, but two drills 10 mm in the soil need only 1.4 N each to stop it. The firmware switches the drills off at a stall. No change needed.
+
+## 5. What to change, ranked by gain for the effort
+
+Same random soils for every row (changes.py, combo.py). Gains in percent of today's hold.
+
+| Change | Dry sand | Dug bed | Loam | Effort | Verdict |
+|---|---|---|---|---|---|
+| **Rover turns its own wheels gently while winching** | need falls 40 % | need falls 40 % | need falls 40 % | none | **do it** |
+| **Arms swing to 60 degrees, not 50** | +23 % | +23 % | +22 % | new stop faces on the black frame, not printed yet | **do it if the checks pass** |
+| **Drills 7 mm longer** (all that fits folded) | +19 % | +14 % | +14 % | two small prints | **do it with the 60 degrees** |
+| Both together | +42 % | +35 % | +36 % | | depth 46 to 63 mm |
+| Drills 20 mm longer | +46 % | +35 % | +36 % | does not fit folded | no |
+| Rope 10 mm lower | 0 | +8 % | +18 % | new rope post and launcher part | not now |
+| Dart 100 g heavier | +9 % | +9 % | +3 % | less range | no |
+| Wider thread, 20 or 24 mm | +3 to 6 % | +5 to 9 % | +5 to 10 % | torque grows 1.6 to 2.3 times | **no** |
+| Drills 80 mm apart | +7 % | +6 % | +4 % | does not fit the launcher | no |
+| Tooth on the leg or tail, 10 mm deep | +4 % | +9 % | +10 % | catches on the way home | no |
+| Tail 20 to 40 mm longer | -10 to -19 % | -2 to -6 % | about 0 | | no |
+| Two darts | up to +100 % | up to +100 % | up to +100 % | second launcher | later idea |
+| Pulling and letting go many times | -15 to +10 % | not known | not known | none | no |
+| Shaking (vibration) | helps going in only | same | same | a new motor | no |
+
+- The 40 percent for driving wheels is an army recovery rule: driven wheels cut the resistance by 40 percent, and pulling back along the own tracks cuts it by 10 percent ([FM 4-30.31, page 2-5](https://archive.org/download/MManuals/Fm4-30-31RecoveryAndBattleDamageAssessmentAndRepair.pdf)). It is made for trucks. A small rover may differ. Spinning wheels dig, so turn them slowly.
+- The 60 degrees needs three checks first: the thick part of the drill goes 4.5 mm into the ground (now 2 mm), the arm motor must push that in, and the torque at full depth rises about 10 percent (25 percent with the longer drill).
+- The 7 mm longer drill ends 0.4 mm before the tail face when folded. The launcher fit must be run again. I did not run it.
+- Repeated pulls: small screw anchors in sand kept between 85 and 110 percent of their strength after many load cycles ([model tests, 2022](https://www.mdpi.com/2077-1312/10/10/1338)). That is no gain to count on. Short tugs help a plough, which digs deeper. A screw does not.
+
+## 6. What the rover needs
+
+`pull = m x 9.81 x (sin(slope) + f cos(slope))`, wheels giving no help. f is 0.04 to 0.08 on solid ground and 0.2 to 0.4 in loose sand ([Engineering Toolbox](https://www.engineeringtoolbox.com/rolling-friction-resistance-d_1303.html), car tyres). Sunk to the hubs the pull is the full weight, f = 1 (FM 4-30.31). "Half dug in", f = 0.6, is my value in between.
+
+| Pull needed (N) at 0 / 15 / 30 degrees | 5 kg | 10 kg | 20 kg |
+|---|---|---|---|
+| Firm ground, f 0.08 | 4 / 16 / 28 | 8 / 33 / 56 | 16 / 66 / 112 |
+| Loose sand, f 0.3 | 15 / 27 / 37 | 29 / 54 / 75 | 59 / 108 / 149 |
+| Half dug in, f 0.6 | 29 / 41 / 50 | 59 / 82 / 100 | 118 / 164 / 200 |
+| Sunk to the hubs, f 1.0 | 49 / 60 / 67 | 98 / 120 / 134 | 196 / 240 / 268 |
+
+| Heaviest rover (kg) at 0 / 15 / 30 degrees | 6 N, dry sand | 17 N, dug bed | 38 N, loam | 49 N, project |
+|---|---|---|---|---|
+| Loose sand under the wheels, f 0.3 | 2.0 / 1.1 / 0.8 | 5.8 / 3.2 / 2.3 | 12.9 / 7.1 / 5.1 | 16.6 / 9.1 / 6.6 |
+| Half dug in, f 0.6 | 1.0 / 0.7 / 0.6 | 2.9 / 2.1 / 1.7 | 6.5 / 4.6 / 3.8 | 8.3 / 6.0 / 4.9 |
+| Sunk to the hubs, f 1.0 | 0.6 / 0.5 / 0.4 | 1.7 / 1.4 / 1.3 | 3.9 / 3.2 / 2.8 | 5.0 / 4.1 / 3.7 |
+
+**49 N frees** a 5 kg rover in nearly every case. Sunk to the hubs on the flat is right at the limit, and sunk to the hubs on a slope is too much. It frees 10 kg only on firm ground up to about 25 degrees, or in loose sand on the flat (up to about 12 degrees). It frees 20 kg only on firm ground up to about 10 degrees. The winch stops at 40 N by default and 50 N at most, so a better anchor alone does not lift this limit. With slowly driven wheels, multiply the masses by about 1.6.
+
+## 7. Three cheap garden tests, predictions first
+
+Write the prediction down before pulling. Pull slowly, note the peak.
+
+**Test A, no dart, today: the stick.** Push a round stick, 20 mm thick, 100 mm deep, upright. Pull it sideways at ground level with the luggage scale. This measures the soil.
+
+| Ground | Stick should give | The dart should then hold |
+|---|---|---|
+| Dry sand | 3 to 14 N (0.3 to 1.4 kg) | 0.5 to 1.3 of the stick |
+| Damp sand | 22 to 48 N | about 0.4 of the stick |
+| Dug bed | 19 to 45 N | about 0.55 of the stick |
+| Settled loam | 64 to 130 N | about 0.4 of the stick |
+| Firm lawn | 150 to 340 N | drills stop early, no prediction |
+
+If the dug bed gives over 70 N or the settled loam under 40 N, my soil values are wrong for this garden.
+
+**Test B, one printed drill with its motor, in the hand.** It is test 1a of the yard test sheet. Lean it about 45 degrees.
+
+| Ground | 20 g push | 150 g | 300 g |
+|---|---|---|---|
+| Dug bed | bites in fewer than half of the tries | bites within 3 s | bites at once |
+| Moist lawn | no | about half of the tries | most tries |
+| Dry hard dirt | no | no | no |
+
+Also note how deep it goes before it stops. Prediction: all the way in the bed, 20 to 60 mm in a firm lawn. Wrong if it bites in dry hard dirt at 150 g, or fails in the bed at 150 g.
+
+**Test C, the whole dart and the luggage scale**, three pulls in each soil. On a plastic (PLA) frame stop at 4 kg.
+
+| Ground | I predict | The project predicts | What decides |
+|---|---|---|---|
+| Dug bed | 10 to 28 N (1.0 to 2.9 kg) | 45 to 52 N | over 35 N: I am wrong |
+| Settled loam | 20 to 60 N (2 to 6 kg) | 45 to 52 N | under 20 N: both wrong |
+| Dry sand | 3 to 14 N (0.3 to 1.4 kg) | 17 N | 16 N or more: the project is right |
+
+The nose should rise 5 to 15 degrees before the dart lets go. If the dart slides back flat, my picture of the failure is wrong.
+
+## 8. Errors in the existing model
+
+| Where | What is wrong | How bad | Smallest fix |
+|---|---|---|---|
+| firmware/dart/kedge_dart/kedge_logic.h:742, jetson/grappstar/mission.py:1130 and 142 | arms stopped early, then a 15 N check pull lands on the arm motor's gear (section 4.2) | MUST, before the first pull with the winch | at most 5 N after these warnings, advise a new shot |
+| kedge/DART_PULLTEST.md:51 and 65 | "garden bed" is used as "moist loam", 45 to 52 N. A dug bed should give 10 to 28 N | SHOULD | add the ranges of section 7 |
+| kedge/DART_PULLTEST.md:91 | says under 30 N in loam means the drills do not hold the dart down. In a dug bed that is normal | SHOULD | "do the stick test first" |
+| kedge/sim_righting/index.html:260 | 25 N and 7 N have no source | SHOULD | loam 10 to 30, dry sand 2 to 7, marked as input |
+| same file, 538 to 576 | force acts at the tip, same strength in every direction, no push down, no wedge | NICE | say so, do not tune it |
+| kedge/dart_model.py:323, 324 | one loam only (c 5 kPa). Real topsoil is 1 to 17 | SHOULD | three soils: 2, 5, 12 kPa |
+| kedge/dart_anchor.py:44 to 60 | made for an upright pile, no shared wedge of two drills. The errors cancel: put into my balance, its formula gives 41 N in loam (mine 41) and 7 N in sand (mine 5 to 7) | NICE | keep it, name it as a check |
+| docs/report/GrappStar_Report.md:27, 28, 264, 420 | 23 to 157 N is from an older dart with a third drill in front, which gave a third of the hold (45.5 N with, 29 N without). The 157 N end needs 0.26 N m a drill, more than the motor has | SHOULD | use section 1 |
+
+## 9. What I could not check
+
+Real drill torque, soil hardness of the top 5 mm, the strength of the arm motor's gear, how much the turning screw loosens the soil, stones and roots, and the launcher fit of a longer drill. Tests A, B and C settle the first two and the main number.
+
+Scripts, same folder: geom.py (drawing), soil.py (formulas), check_published.py (section 3.5), dart_hold.py (balance), ranges.py, drill_in.py, changes.py, combo.py, extra.py (4.2, tooth, stick), need.py (section 6).

@@ -10,7 +10,7 @@ itself into the ground. The rover pulls itself out against it, then the dart let
 | | Dart (KEDGE v37) | Base (D55) |
 |---|---|---|
 | What it is | 160 mm long, 255 g, printed frame that carries all the load, covers that slide on, soft nose, 5 screws, no glue | one 12 V wiper motor for everything: turning forward it draws and fires the springs, turning backward it winds the rope |
-| Numbers | 75 N design pull; holds about 49 N in loam in the simulation (a pull test decides) | about 2.0, 4.4 or 6.0 m with 1, 2 or 3 springs, rail fixed at 34 deg, pulls 50 N at most |
+| Numbers | 75 N design pull; should hold about 4 kg in settled garden soil and half a kilogram in dry sand (calculated, a pull test decides) | about 2.0, 4.4 or 6.0 m with 1, 2 or 3 springs, rail fixed at 34 deg, pulls 50 N at most |
 | State, 22 Dec 2026 | finished and checked on the computer, test prints next | split into stages 0 to 5, each with its own print files and sheet |
 | Print files | `kedge/pack_v37` | `base/stages` |
 | How to build it | `KEDGE_v37_run_sheet.pdf` in the same folder | the PDF in each stage's folder |

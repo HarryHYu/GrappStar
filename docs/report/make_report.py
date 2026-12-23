@@ -441,21 +441,30 @@ def chart_righting(plt):
 
 
 def chart_soil(plt):
-    """Hold against stickiness of the soil. Numbers of the older dart v31: kedge/DART_PHYSICS31.md, item 5."""
-    c, n = [2, 5, 10, 20], [23.1, 45.5, 82.7, 157.3]
-    fig, ax = plt.subplots(figsize=(6.9, 3.3))
-    ax.plot(c, n, "-o", color="black", mfc="white", mew=1.6, ms=8, lw=1.8)
-    for x, y in zip(c, n):
-        ax.annotate(f"{y:.0f} N", (x, y), xytext=(-8, 8), textcoords="offset points", ha="right")
-    for y, lab in ((50, "highest pull the program allows, 50 N"), (75, "pull the dart's frame is designed for, 75 N")):
-        ax.axhline(y, color="black", lw=0.9, ls="--", zorder=0)
-        ax.text(20.6, y - 2.5, lab, ha="right", va="top", fontsize=9)
-    ax.set_xlabel("stickiness (cohesion) of the soil in kPa")
-    ax.set_ylabel("holding force, calculated (N)")
-    ax.set_xlim(0, 21)
-    ax.set_xticks([0, 2, 5, 10, 15, 20])
-    ax.set_ylim(0, 175)
-    ax.grid(True, axis="y")
+    """What the pull test should show, ground by ground. Numbers: kedge/soil/SOIL_CHECK.md, section 1. The hollow marks are the older numbers that
+    the simulation was given as an input; the triangle is a measurement by others [R1]."""
+    rows = [("settled, moist\ngarden soil", 20, 38, 60, 49), ("freshly dug\ngarden bed", 10, 17, 28, None), ("damp sand", 8, 14, 25, None), ("dry sand", 3, 6, 14, 17)]
+    fig, ax = plt.subplots(figsize=(6.9, 3.1))
+    for k, (name, lo, best, hi, old) in enumerate(rows):
+        y = -k
+        ax.plot([lo, hi], [y, y], color="0.72", lw=9, solid_capstyle="butt", zorder=2)
+        ax.plot([best], [y], "o", color="black", ms=9, zorder=4)
+        ax.annotate(f"{best} N", (best, y), xytext=(4 if k == 0 else 0, 9), textcoords="offset points", ha="right" if k == 0 else "center", fontsize=10)
+        if old:
+            ax.plot([old], [y], "s", color="black", mfc="white", mew=1.5, ms=7.5, zorder=3)
+    ax.plot([75], [-3], "^", color="black", ms=9, zorder=4)
+    ax.annotate("75 N, measured by others,\na plough of the same mass", (75, -3), xytext=(-2, 10), textcoords="offset points", ha="right", fontsize=9)
+    ax.axvline(40, color="black", lw=0.9, ls="--", zorder=1)
+    ax.text(40.8, 0.62, "normal pull limit of the program, 40 N", fontsize=9, va="center")
+    h = [plt.Line2D([], [], color="0.72", lw=9, solid_capstyle="butt"), plt.Line2D([], [], color="black", marker="o", ls="none", ms=8), plt.Line2D([], [], color="black", marker="s", mfc="white", mew=1.5, ls="none", ms=7)]
+    ax.legend(h, ["likely range, calculated", "best estimate", "older number, an input"], frameon=False, fontsize=9, loc="center right", bbox_to_anchor=(1.0, 0.56))
+    ax.set_yticks([0, -1, -2, -3])
+    ax.set_yticklabels([r[0] for r in rows])
+    ax.set_xlabel("sideways pull at which the dart starts to move (N; 10 N is about 1 kg on a luggage scale)")
+    ax.set_xlim(0, 80)
+    ax.set_ylim(-3.55, 0.9)
+    ax.grid(True, axis="x")
+    ax.tick_params(axis="y", length=0)
     return finish(plt, fig, "fig11_soil.png")
 
 

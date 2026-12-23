@@ -1,0 +1,268 @@
+{
+"today": {
+"dry firm sand": [
+6.2,
+0
+],
+"dug loose bed": [
+16.7,
+0
+],
+"settled moist loam": [
+38.5,
+0
+]
+},
+"drill angle 55 deg (now 49.75)": {
+"dry firm sand": [
+7.2,
+16
+],
+"dug loose bed": [
+19.2,
+15
+],
+"settled moist loam": [
+44.1,
+15
+]
+},
+"drill angle 60 deg": {
+"dry firm sand": [
+7.6,
+23
+],
+"dug loose bed": [
+20.5,
+23
+],
+"settled moist loam": [
+47.0,
+22
+]
+},
+"drill angle 70 deg": {
+"dry firm sand": [
+8.1,
+30
+],
+"dug loose bed": [
+20.9,
+25
+],
+"settled moist loam": [
+48.6,
+26
+]
+},
+"drills 10 mm longer": {
+"dry firm sand": [
+7.8,
+26
+],
+"dug loose bed": [
+20.2,
+21
+],
+"settled moist loam": [
+46.1,
+20
+]
+},
+"drills 20 mm longer": {
+"dry firm sand": [
+9.0,
+46
+],
+"dug loose bed": [
+22.7,
+35
+],
+"settled moist loam": [
+52.4,
+36
+]
+},
+"drills 7 mm longer (all that fits folded)": {
+"dry firm sand": [
+7.4,
+19
+],
+"dug loose bed": [
+19.0,
+14
+],
+"settled moist loam": [
+43.9,
+14
+]
+},
+"thread 20 wide (now 16)": {
+"dry firm sand": [
+6.4,
+3
+],
+"dug loose bed": [
+17.5,
+5
+],
+"settled moist loam": [
+40.4,
+5
+]
+},
+"thread 24 wide": {
+"dry firm sand": [
+6.5,
+6
+],
+"dug loose bed": [
+18.2,
+9
+],
+"settled moist loam": [
+42.4,
+10
+]
+},
+"rope 8 mm above ground (now 18)": {
+"dry firm sand": [
+6.2,
+0
+],
+"dug loose bed": [
+18.1,
+8
+],
+"settled moist loam": [
+45.4,
+18
+]
+},
+"rope 3 mm above ground": {
+"dry firm sand": [
+6.2,
+0
+],
+"dug loose bed": [
+18.1,
+8
+],
+"settled moist loam": [
+45.8,
+19
+]
+},
+"tail edge 20 mm further back": {
+"dry firm sand": [
+5.5,
+-10
+],
+"dug loose bed": [
+16.4,
+-2
+],
+"settled moist loam": [
+38.7,
+1
+]
+},
+"tail edge 40 mm further back": {
+"dry firm sand": [
+5.0,
+-19
+],
+"dug loose bed": [
+15.8,
+-6
+],
+"settled moist loam": [
+38.1,
+-1
+]
+},
+"dart 100 g heavier (at its middle)": {
+"dry firm sand": [
+6.7,
+9
+],
+"dug loose bed": [
+18.2,
+9
+],
+"settled moist loam": [
+39.7,
+3
+]
+},
+"drills 80 mm apart (now 46)": {
+"dry firm sand": [
+6.7,
+7
+],
+"dug loose bed": [
+17.7,
+6
+],
+"settled moist loam": [
+40.2,
+4
+]
+},
+"60 deg and rope at 8": {
+"dry firm sand": [
+8.8,
+42
+],
+"dug loose bed": [
+24.2,
+45
+],
+"settled moist loam": [
+58.7,
+53
+]
+},
+"60 deg, 20 wide, rope at 8": {
+"dry firm sand": [
+9.0,
+46
+],
+"dug loose bed": [
+25.4,
+52
+],
+"settled moist loam": [
+62.8,
+63
+]
+},
+"rope pulls 15 deg up (rover 1 m away)": {
+"dry firm sand": [
+5.8,
+-7
+],
+"dug loose bed": [
+16.5,
+-1
+],
+"settled moist loam": [
+38.0,
+-1
+]
+},
+"rope pulls 2 deg up (long line)": {
+"dry firm sand": [
+6.3,
+2
+],
+"dug loose bed": [
+17.2,
+3
+],
+"settled moist loam": [
+38.8,
+1
+]
+}
+}

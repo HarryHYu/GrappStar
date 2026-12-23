@@ -45,12 +45,33 @@ What to do with it: the pull that works best is what the rover's winch should co
 # Test 2: how hard can the rover pull? (luggage scale)
 
 What it answers: how hard the rover can pull on the line before the anchored dart moves, in your own soil. The
-simulation cannot answer this (its soil is a simple capped spring), so this test sets the reel's tension limit.
+simulation cannot answer this (its soil strength is a number that was typed in), so this test sets the reel's tension limit.
 
-Simulation for comparison (kedge/sim_righting/v37_check/v37_righting_tow.json): moist loam, the dart starts to slide at
-about 45 to 52 N (median 49 N), dry sand about 17 N. Before it slides it pitches nose up about 12 to 13 degrees about its
-heel. The pods are pushed onto their printed stops (about 200 N on each stop at a 75 N pull); the deploy worm carries
-nothing.
+What we expect (calculated from the soil, never tested; kedge/soil/SOIL_CHECK.md). Write your own guess down before you pull:
+
+| Ground | The dart should start to move at | On the scale |
+|---|---|---|
+| Freshly dug garden bed | 10 to 28 N | 1.0 to 2.9 kg |
+| Settled, moist garden soil | 20 to 60 N | 2 to 6 kg |
+| Dry sand | 3 to 14 N | 0.3 to 1.4 kg |
+| Damp sand | 8 to 25 N | 0.8 to 2.5 kg |
+| Hard or dry ground | no prediction | the drills will probably stop part of the way |
+
+Before it lets go the nose should rise 5 to 15 degrees. (The older "45 to 52 N in loam, 17 N in sand" were not results: the
+simulation had been given 25 N and 7 N per drill and gave them back.) The arms are pushed onto their printed stops, the small
+arm motor carries nothing. **That is only true when the arms are all the way down, see step 2a.**
+
+## The stick test first (2 minutes, no dart needed)
+
+It tells you how strong your soil is. Push a round stick, 20 mm thick, 100 mm deep into the ground, upright. Hook the scale to it
+right at the ground and pull sideways, slowly, until it moves. Three times in fresh spots.
+
+| Ground | The stick should give | The dart then holds about |
+|---|---|---|
+| Freshly dug bed | 19 to 45 N (2 to 4.5 kg) | half of the stick |
+| Settled, moist soil | 64 to 130 N (6.5 to 13 kg) | 0.4 of the stick |
+| Dry sand | 3 to 14 N (0.3 to 1.4 kg) | about the same as the stick |
+| Damp sand | 22 to 48 N (2 to 5 kg) | 0.4 of the stick |
 
 ## What you need
 
@@ -62,11 +83,14 @@ nothing.
 
 ## Set up
 
-1. Pick flat ground: one patch of moist loam (garden bed), one of dry sand or dry dirt if you have it.
+1. Pick flat ground: one patch of settled, moist soil (not freshly dug), one freshly dug bed, and dry sand if you have it.
 2. Lay the dart on its belly, pull the power loop plug in, run the auto sequence from the web page (or keys 1 then 3:
    pods down, drills in; pull the line gently as in test 1c if that worked better) until both drills stop. Check that both augers
    are in about 40 mm.
-3. Tie the line to the scale's hook. Stand 3 m behind the dart, in line with it. Hold the scale about 40 cm above the
+2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** If the web page said that the
+   drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
+   arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
+3. Tie the line to the scale's hook. Stand 3 m behind the dart, in line with it (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart). Hold the scale about 40 cm above the
    ground (the rover's reel height): the pull then rises a little, as in real use.
 
 ## Pull
@@ -87,9 +111,10 @@ nothing.
 ## What to do with the result
 
 - Take the lowest peak in a soil and set the reel's tension limit to about 80 percent of it (reel firmware: `l<N>`,
-  for example `l35` for 35 N). Over the D51 base's 50 N cap there is nothing to change.
-- If the dart slid much below the simulation (under 30 N in loam), the drills are not holding the dart down: check the
-  auger depth and try again with the drills run 2 s longer. Send the video.
+  for example `l30` for 30 N). Over the D51 base's 50 N cap there is nothing to change.
+- If the result is below the range in the table, look at the stick test first: is the soil just weak? If the stick was in its range
+  and the dart was not, check how deep the drills went (about 46 mm is all the way) and send the video.
+- 35 N or more in a dug bed, or 16 N or more in dry sand: the calculation is too careful. Good news, write it down.
 - If anything on the pods cracked or a cap loosened, stop and send photos before pulling again.
 
 ## Safety

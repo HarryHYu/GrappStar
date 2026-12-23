@@ -24,8 +24,8 @@ A small rover gets stuck when its wheels spin on soft ground or on a slope. A wi
 |---|---|---|
 | How far does it fly? | 2.0, 4.4 and about 6 m with 1, 2 and 3 springs [S12] | the springs were never weighed |
 | Does it turn upright? | yes in 170 of 170 simulated landings [S7] | flat, simple ground in the simulation |
-| How hard can the rover pull in moist loam? | about 49 N, the weight of 5 kg [S1] | depends on the soil: 23 to 157 N over a range of real loams [S9] |
-| How hard in dry sand? | about 17 N [S1] | weak even in the model |
+| How hard can the rover pull in settled, moist garden soil? | about 38 N, the weight of 4 kg [S30] | depends on the soil: 20 to 60 N is likely, and only 10 to 28 N in a freshly dug bed |
+| How hard in dry sand? | about 6 N, 3 to 14 N is likely [S30] | weak even on paper |
 
 **What is real so far:** a full size plastic test print of the dart before this one (v36), motor tests on a breadboard, link tests of the circuit boards, and early hand experiments. The test print showed clear faults. The present dart answers each of them (section 9) and is being printed as a plastic test build now [S1].
 
@@ -45,7 +45,7 @@ How much pull is needed? For a slow vehicle on a slope, the line must carry
 pull = mass x 9.81 x (sin(slope) + drag x cos(slope))
 ```
 
-At 30 degrees and a rolling drag of 0.2 this is 0.67 of the weight. So 49 N would move about 7.5 kg up such a slope if the wheels gave no help at all (own sum, same result in [S1]). This is the size of a small student rover, far from a car or a large space rover.
+At 30 degrees and a rolling drag of 0.2 this is 0.67 of the weight. So the 38 N that we expect in garden soil would move about 6 kg up such a slope if the wheels gave no help at all (own sum). That is 6 kg **in all**: rover, launcher and everything. The present launcher alone weighs about that much, so today it can only help a rover whose wheels still do most of the work. A lighter launcher and a stronger hold are the two things that matter most for the next version.
 
 These goals came from the student and steered the design:
 
@@ -81,7 +81,7 @@ Other rovers use a second machine as the anchor: one half of JPL's DuAxel stays 
 | Lets go | the winch pulls it out | the drills turn backward |
 | Motors on the rover side | winch motor and a small trigger motor | one |
 | Parts inside the anchor | none, it is passive | 4 small motors, battery, electronics |
-| Hold in dry sand | about 75 N, **measured** | about 17 N, **simulated** |
+| Hold in dry sand | about 75 N, **measured** | about 6 N, 3 to 14 N likely, **calculated** |
 | Tested in soil | **yes** | **no** |
 
 A plough is simpler, has no battery and already works. In dry sand it looks clearly better than our dart. The drills have to show by test what they add in firmer soil. This is the main open question of the project.
@@ -255,17 +255,23 @@ So the winch pulls gently while the dart drills. The dart should creep back by a
 
 ### 7.5 How hard can the rover pull?
 
-In the simulation, soil is one number: the largest sideways force that one drill can take. It is set to 25 N for moist loam and 7 N for dry sand [S8]. Two drills then give 50 N or 14 N, and the friction of the belly adds or takes a little. So the result of the simulated tow is mostly what was put in. It shows that the dart does not flip, slide off or break its arms before the soil gives way. It does **not** show how strong the soil is.
+For a long time this project said "about 49 N in loam and 17 N in dry sand". **Those two numbers were not results.** In the simulation, soil is one number: the largest sideways force that one drill can take. Somebody had typed in 25 N for moist loam and 7 N for dry sand [S8], and no source for them could be found. Two drills then give 50 N or 14 N, and the friction of the belly adds or takes a little. The simulation gave back what was put in. It is still useful, because it shows that the dart does not flip, slide off or break its arms before the soil gives way. It does not show how strong the soil is.
 
-The project uses about 49 N for loam and about 17 N for dry sand [S1]. The present result file gives 44 to 55 N in loam, with a median of 53 N, and 16.7 to 17.9 N in sand [S7]. The 49 N is the median of the older v35. This report keeps the lower number, because the difference is much smaller than the doubt about the soil.
+So the hold was calculated again from the soil itself, without using anything from the simulation [S30]. A drill that leans in the ground pushes a wedge of soil up and back. How much force that takes follows from the stickiness, the friction and the weight of the soil. Then the whole dart is balanced: its weight, belly, tail, both drills and the rope. The largest rope pull that the soil can still carry is the answer. This was done for 200 random soils of each kind.
 
-![Figure 11. Calculated holding force against the stickiness of the soil. Made for the older dart v31, with a theory for short piles (R11). The method is the same, the drills were a little different. Data: item 5 in S9.](fig/fig11_soil.png "128 mm")
+![Figure 11. Calculated pull at which the dart starts to move, for four kinds of ground. Nothing here was tested. Data: S30; the measurement of the plough is from R1.](fig/fig11_soil.png "128 mm")
 
-Figure 11 shows how large that doubt is. Between a weak and a strong loam the same dart holds 23 or 157 N. A drill also cannot enter firm clay at all [S9]. Only a pull test can settle this.
+Three things follow:
+
+1. **In settled garden soil about 38 N, somewhere between 20 and 60.** In a freshly dug bed less than half of that. In dry sand almost nothing.
+2. **The nose tips up first.** In every soil that was compared, the dart did not slide away flat. The rope pulls above the ground, the drills hold below it, and this pair lifts the nose about the tail edge. A lower rope or drills that stand steeper would help.
+3. **Harder ground is not always better.** The program stops the drills before they get stuck, so that they can come out again. In firm soil they then stop part of the way in, and a dart that is half drilled in can hold less than one in softer soil.
+
+The formulas agree with published calculations for a similar blade within about a third, but they are too low by a factor of 1.5 or more for a leaning spike in dry sand [S30]. Trust them to a factor of about 1.5 in loam and 2 in sand. Only a pull test can settle this.
 
 ### 7.6 The Moon
 
-The 49 N must not be used for the Moon. The loam in the model has a stickiness of 5 kPa, the top 15 cm of Moon soil about a tenth of that [S25]. The dart would weigh only 0.4 N there, so nothing would push the drills in. An Earth prototype can test the idea, but it cannot show that it works in space.
+None of these numbers may be used for the Moon. Garden soil has a stickiness of 3 to 8 kPa, the top 15 cm of Moon soil about a tenth of that [S25]. The dart would weigh only 0.4 N there, so nothing would push the drills in. An Earth prototype can test the idea, but it cannot show that it works in space.
 
 ## 8. The programs, and how they were tested
 
@@ -308,7 +314,7 @@ The picture program was tested only on artificial pictures. With the flight log 
 | v35 | the arms turned round, tips back like a tent peg | the shell of two halves carried the load; the stops were short |
 | v36, December | one frame for all forces, longer stops | printed for real; see the next table |
 
-The turn from v34 to v35 was the most important step. The simulated hold in loam went down a little, from 55 to about 49 N [S26]. But the load moved from a small gear to a solid piece of plastic.
+The turn from v34 to v35 was the most important step. The simulated hold went down a little, from 55 to about 49 N [S26] (the same set-in soil number both times, so only the difference counts). But the load moved from a small gear to a solid piece of plastic.
 
 **The first full size print.** In December the student printed v36 in PLA, put it together, and noted what felt wrong [S21]. This was the most useful test of the project so far. It showed what the simulations had not.
 
@@ -416,8 +422,8 @@ So ten good tries out of ten do not mean "it always works". The true rate can st
 | 3a | Drills go in, slack line, loam | depth with a ruler, seconds | 10 | may skate |
 | 3b | Drills go in, 200 to 300 g pull, loam | same | 10 | should bite |
 | 3c | 3a and 3b in sand | same | 10 and 10 | unknown |
-| 4a | Pull at the first slip, moist loam | luggage scale, about 5 N more each second, fresh spot each time | 10 | about 49 N |
-| 4b | Pull at the first slip, dry sand | same | 10 | about 17 N |
+| 4a | Pull at the first slip, settled moist loam | luggage scale, about 5 N more each second, fresh spot each time | 10 | 38 N, likely 20 to 60 N (dug bed: 17 N, 10 to 28 N) |
+| 4b | Pull at the first slip, dry sand | same | 10 | 6 N, likely 3 to 14 N |
 | 5a | Plain anchor of the same mass, loam | same way, same day, mixed order | 10 | no model |
 | 5b | Plain anchor of the same mass, sand | same | 10 | about 75 N in [R1] |
 | 6 | Unscrews and comes free | after each pull | all | should work |
@@ -475,7 +481,7 @@ Water in percent is the lost mass divided by the dry mass, times 100. The dry ma
 ### 12.1 Limits of the idea
 
 - **It needs good ground within about 6 m,** and a clear way for the line.
-- **Dry sand is a weak point.** The model gives about 17 N. A plough of about the same mass was measured at about 75 N [R1]. Pulling in short tugs may help in sand [R16].
+- **Dry sand is a weak point.** Our calculation gives only 3 to 14 N. A plough of about the same mass was measured at about 75 N [R1]. Pulling in short tugs may help in sand [R16].
 - **Hard ground.** The drills cannot enter firm clay [S9]. Rock and roots were not looked at.
 - **It is small.** The program limits the pull to 50 N. A 50 kg rover on a 30 degree slope with dead wheels would need about 330 N [S26].
 - **The dart is active.** It has motors, a battery and a radio, and each can fail.
@@ -595,6 +601,7 @@ Paths start at the top of the project folder. The files in `docs/competitions` a
 | S27 | `docs/README_sep2026.md`; `README.md` on the branch `archive/d50-final` | launcher history |
 | S28 | `base/spec/BASE_PROGRESS.md` | results of the launcher's checks |
 | S29 | `docs/competitions/COST_SHEET.md` | shop prices of 23 December |
+| S30 | `kedge/soil/SOIL_CHECK.md` | soil calculation of 23 December, with its scripts |
 
 ## 17. References
 

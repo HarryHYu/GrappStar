@@ -20,9 +20,9 @@ The sheet with the table: `docs/next_version/drill_bite/BITE_TEST.pdf`
 
 File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`
 
-Open it in Bambu Studio. Printer X2D, 0.4 nozzle, plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports. Turn nothing. Print.
+Drag it into Bambu Studio and choose **Open as project**. All settings are inside: turn nothing, change nothing. Check: plain PLA, inside 100 %. Print.
 
-About 5 hours and 190 g. (15 % grid also works: 3.7 hours, 121 g.)
+About 5 hours and 185 g. (15 % grid also works: 3.7 hours, 121 g.)
 
 ### 3. While it prints: one photo, five things, one ruler
 

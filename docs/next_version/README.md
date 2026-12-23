@@ -40,7 +40,9 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | A launcher under 1 kg? | [ROUND2](light_launcher/round2/ROUND2.md). Its first small test: [FIRST_HOUR](light_launcher/round2/FIRST_HOUR.md). The study before it: [LIGHT_LAUNCHER](light_launcher/LIGHT_LAUNCHER.md) | drawn, first small piece printable | nothing. No spring before the police have answered |
 | Stop today's launcher and take a shorter way? | [HALF_WAY](light_launcher/HALF_WAY.md) | idea | nothing before 15 January |
 | Print today's launcher faster? | [FASTER](faster_print/FASTER.md): choose "Bambu PLA Basic" if the roll says so. The plates and their order stay as in [START_HERE](../build/START_HERE.md) | printable | nothing (it is in the sheets) |
+| Settings, time and weight of each print file? | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), faults found in the files: [FINDINGS](faster_print/attack/FINDINGS.md). **When** to print what: the envelopes decide, not this page | printable | look here if Bambu Studio shows another number |
 | The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (envelope 5) |
+| Does anybody need this? | [CASES](who_gets_stuck/CASES.md): 25 stuck robots, only 3 in loose soil. One page: [WHO_GETS_STUCK](who_gets_stuck/WHO_GETS_STUCK.pdf) | read from public pages | nothing. Read before you talk to judges |
 | Moon and Mars? | [MOON_MARS](moon_mars/MOON_MARS.md), one page: [JUDGE_SUMMARY](moon_mars/JUDGE_SUMMARY.md) | idea | nothing |
 | A small Moon model on the table? (Not the salt test above, it only has the same name) | [TABLE_TEST in moon_mars](moon_mars/table_test/TABLE_TEST.md) | printable, 5.2 h | nothing yet |
 

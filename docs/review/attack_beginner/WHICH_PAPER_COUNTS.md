@@ -43,6 +43,8 @@
 | table_test, moon_mars | Two different tests are both called TABLE_TEST |
 | test_cart | Cart pull stops at 15 kg, the scoop on the same day at 7 kg. Both are right, but the two sheets lie side by side: say it on both |
 | drill_bite | `DRILL_BITE.md` line 12: "print all four and test them the same day". DRILL_ENDS_TEST: first the drill you already have |
+| faster_print | `PRINT_THESE_NEXT.pdf` numbers the prints 1 to 10. The soft launcher parts (number 6, 3.9 h) stand in no plan before 8 January, the soft dart parts (number 5) come on 27 December only after a YES. The map says: the envelopes decide when |
+| faster_print | `attack/FINDINGS.md` number 2 is out of date: TODAY_2 says 10 h 45, 366 g and nine parts |
 | faster_print | `FASTER.md` line 31 prints 1, 6, 4, 3, F1, F2 and does not know the key test |
 | docs/report/paper | `QUESTION.md` line 15: "T2 still stops at 60 cm, correct it". It is corrected (120 cm) |
 | docs/report/paper | ONE_MORNING draws with a die, the garden sheet with a cup. Both are fine, one word would be better |

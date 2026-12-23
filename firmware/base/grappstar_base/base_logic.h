@@ -471,7 +471,7 @@ struct Base {
     if (phase == PH_REST && !w.running() && state != S_COCK && state != S_FIRE && fell(SW_HOME) && m.dir == c.cockDir && now - w.stopT < 500) {
       seatLeadCheck();
       if (cockKnown && fabsf(m.cock - c.homeOpenDeg) > c.homeWinDeg) { phase = PH_COCKED; cockKnown = false; slackUnknown(); }
-      else { m.setCock(c.homeOpenDeg + sinceEdge(SW_HOME, c.cockDir)); cockKnown = true; phase = PH_COCKING; }
+      else { float since = sinceEdge(SW_HOME, c.cockDir); m.setCock(homeCount(m.cock - since) + since); cockKnown = true; phase = PH_COCKING; }
       segCock0 = 0; dirty = true;
     }
     // SW_HOME closing while the count says drawn and no fire runs: the spring cannot let go by itself (worm and
@@ -562,8 +562,9 @@ struct Base {
     if (tok != (double)token) { tokenLive = false; return "BAD_TOKEN"; }   // a wrong token burns the arm
     tokenLive = false;
     if (const char* e = fireCheck()) return e;
+    fireKnown = cockKnown;
     if (weak()) cockKnown = false;                            // full draw cannot be felt: step by step until the carriage flies
-    phase = PH_FIRING; homeReopenT = 0; steps = 0; resetEnd = false; lostT = 0;
+    phase = PH_FIRING; homeReopenT = 0; steps = noLoadN = 0; resetEnd = false; lostT = 0;
     plateau = cockKnown && m.cock >= c.fireStopDeg - 1; plateauFelt = false;
     state = S_FIRE; stT = opT = now; dirty = true; startSeg(c.cockDir);
     return nullptr;
@@ -967,6 +968,10 @@ struct Base {
     if (seatedAtCock && fitted(SW_SEATED) && !closed(SW_SEATED) &&
         sinceEdge(SW_SEATED, c.cockDir) - sinceEdge(SW_HOME, c.cockDir) > c.seatLeadDeg) { seatedAtCock = false; dirty = true; }
   }
+  // the count at the moment SW_HOME opens; at: the count until then. From an unknown place in the gap it may take a long way to the
+  // first tooth. But a sticky lever looks the same: then the launcher is drawn already, by at most this whole way. One spring cannot be
+  // felt, so there the whole way counts as drawn: the draw ends early, never in a shot
+  float homeCount(float at) const { return c.homeOpenDeg + (!cockKnown && weak() && at > c.homeLongDeg ? at : 0); }
   // forward from rest until the first tooth takes the rack and SW_HOME opens. True: it opened, or a fault
   bool fromRest() {
     // the SW_HOME edge sets the count: a chattering contact could set it anywhere
@@ -975,7 +980,7 @@ struct Base {
       float since = sinceEdge(SW_HOME, c.cockDir), at = m.cock - since;
       seatLeadCheck();
       if (cockKnown && fabsf(at - c.homeOpenDeg) > c.homeWinDeg) { cockKnown = false; phase = PH_COCKED; raise(F_SWITCH_DISAGREE, "SW_HOME opened at the wrong angle"); return true; }
-      m.setCock(c.homeOpenDeg + since); cockKnown = true; zeroFresh = true; phase = PH_COCKING; segCock0 = 0; dirty = true;
+      m.setCock(homeCount(at) + since); cockKnown = true; zeroFresh = true; phase = PH_COCKING; segCock0 = 0; dirty = true;
       return true;
     }
     // the spring is felt but SW_HOME stays closed: the contact is stuck. The launcher is drawn a little, angle unknown
@@ -983,8 +988,11 @@ struct Base {
       phase = PH_COCKED; cockKnown = false; slackUnknown(); raise(F_SWITCH_DISAGREE, "spring felt, SW_HOME still closed (or cal free)"); return true;
     }
     // gap position known: SW_HOME must open within the first-tooth window; unknown: within the whole gap
-    bool late = cockKnown ? m.cock > c.homeOpenDeg + c.homeWinDeg + c.notDrawnExtraDeg
-                          : m.cock - segCock0 > c.cycleDeg - c.releaseDeg + c.homeOpenDeg + c.homeWinDeg + c.notDrawnExtraDeg;
+    // (the whole way since the last known rest: "cock" and "stop" again and again must not start it anew)
+    bool late = m.cock > c.homeOpenDeg + c.homeWinDeg + c.notDrawnExtraDeg + (cockKnown ? 0 : c.cycleDeg - c.releaseDeg);
+    if (state == S_JOG && m.cock > c.jogDrawDeg) late = true;   // jogs only free the drum
+    // one spring cannot be felt, and a short jog feels nothing: the contact may be stuck and the launcher drawn
+    if (late && (weak() || state == S_JOG)) { phase = PH_COCKED; cockKnown = false; slackUnknown(); raise(F_SWITCH_DISAGREE, "SW_HOME never opened: may be DRAWN, look"); return true; }
     if (late) { raise(F_BAD_STATE, "carriage not drawn (SW_HOME still closed): rack not engaged"); return true; }
     return false;
   }
@@ -1045,6 +1053,8 @@ struct Base {
   // tight at the shot. The same steps empty a launcher whose angle is unknown or behind the count: no step makes more
   // than one cock step of loose line, and each is wound in, until SW_HOME says the carriage flew
   bool resetEnd = false, plateauFelt = false; uint32_t lostT = 0, loadT = 0;
+  bool fireKnown = false;                                    // the count was known when the fire began
+  int noLoadN = 0;                                           // fire: steps in a row without feeling the spring
   void tickFire() {
     if (now - opT > c.fireMaxMs) { if (phase == PH_FIRING) cockKnown = seatedAtCock = false; raise(F_BAD_STATE, "fire cycle took too long"); return; }
     if (phase == PH_FIRING) {
@@ -1056,7 +1066,9 @@ struct Base {
       if (!segRuns()) return;
       bool turned = m.cock > segCock0, step = m.cock + coast() - segCock0 >= c.stepDeg;
       // a whole step past full draw without feeling the spring: it has let go. SW_HOME should say so any moment
-      if (step && isnan(feltAt) && (plateauFelt || (cockKnown && m.cock > c.releaseDeg))) { w.halt(now, io.wiper); if (!lostT) lostT = now; return; }
+      // (the count unknown: four steps in a row without the spring. One spring is never felt: nothing helps there but eyes)
+      if (!isnan(feltAt)) noLoadN = 0; else if (step && !weak()) noLoadN++;
+      if (step && isnan(feltAt) && (noLoadN >= 4 || plateauFelt || (cockKnown && m.cock > c.releaseDeg))) { w.halt(now, io.wiper); if (!lostT) lostT = now; return; }
       if (loadDrop) { plateau = plateauFelt = true; w.halt(now, io.wiper); m.setCock(c.fireStopDeg); cockKnown = true; }   // full draw, felt
       else if (!plateau && turned && cockKnown && m.cock + coast() >= c.fireStopDeg) plateau = true;                              // full draw, by the count
       else if (!step) return;

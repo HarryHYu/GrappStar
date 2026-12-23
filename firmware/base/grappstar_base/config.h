@@ -70,6 +70,8 @@ struct Cfg {
   float releaseDeg = P_D51_SHOT_RELEASE_DEG;   // the last tooth lets the rack go: carriage flies forward, SW_HOME closes
   float homeWinDeg = 80.0f;                    // SW_HOME must open within this of the count (when the count is known)
   float notDrawnExtraDeg = 15;                 // "carriage not drawn": debounce travel beyond the SW_HOME window
+  float homeLongDeg = 100.0f;                  // SW_HOME opened only after more than this from an unknown rest: a long gap, or a sticky lever
+  float jogDrawDeg = 60.0f;                    // forward jogs with SW_HOME still closed never go further than this in all
   float homeLateDeg = 25.0f;                   // the spring is felt this far but SW_HOME has not opened: the contact is stuck
   float restEarlyDeg = 25.0f;                  // the reset stops this far before the rest (coast margin: never into the next draw)
   float seatLeadDeg = 15;                      // SW_SEATED opening more than this before SW_HOME in a cock: the dart was taken out (both

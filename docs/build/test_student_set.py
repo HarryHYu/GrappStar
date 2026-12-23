@@ -160,7 +160,6 @@ SAME = [
     ("stick, how deep", r"(\d{3}) mm deep", 1),
     ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 2),
     ("jog that frees the drum", r"(?:\"ms\":|forward )(\d{3})(?: ms|\})", 2),
-    ("what waits for new files", r"by hand (1)(?: of 7)?, by hand", 2),
     ("supply board for one drill", r"board,? set to (\d\.\d) V", 2),
     ("iron for plain plastic", r"[Ii]ron at (?:about )?(\d{3}) C(?: for PLA|, slowly| \(280)", 3),
     ("iron for black plastic", r"(\d{3}) C for the black p", 3),
@@ -206,7 +205,7 @@ def test_what_must_wait_is_the_same_everywhere():
     wait = " ".join(re.findall(r"\| ([^|]*) \| wait for (?:the )?new file", a))
     for w in ("by hand 1", "by hand 2", "by hand 6", "black file 5", "fit test"):
         assert w in wait and w in b, w
-    assert "GARDEN_PULL_TEST_plate_PLA.3mf" in text("docs/build/TODAY.pdf") and "Print no launcher part today" in text("docs/build/TODAY.pdf")
+    assert "GARDEN_PULL_TEST_plate_PLA.3mf" in text("docs/build/TODAY.pdf") and "launcher starts on another night" in text("docs/build/TODAY.pdf")
 
 
 def test_the_jog_is_the_one_of_the_bench_test():
@@ -293,6 +292,7 @@ def test_sheet_numbers_on_today_and_the_covers():
     n = lambda w: files["1"].index(w) + 1
     assert f"garden test, sheet {n('Garden_test')} in" in t and f"small dart plate, sheet {n('Small_dart_plate_only_if_the_printer_is_free')}" in t
     assert f"sheets {n('For_a_parent')} and {n('For_an_adult_letter_to_the_police')}." in t
+    assert f"another night: sheet {len(files['1']) + 1}." in t and [f[0] for f in MS.WAITING][0] == "Start_the_launcher"
     c = open(R("docs/build/make_student_set.py"), encoding="utf-8").read()
     assert f"sheet {files['6'].index('If_you_can_get_to_dry_sand') + 1} of envelope 6" in c
 
@@ -305,6 +305,20 @@ def test_the_page_for_a_parent_says_what_the_papers_say():
     ready = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))
     h = sum(q["time_h"] for f, q in ready.items() if f.startswith("1_launcher_by_hand") or f.startswith("2_launcher_soft"))
     assert f"{h:.0f} hours of printing" in t, h
+
+
+def test_the_launcher_starts_with_the_small_print():
+    """Fit test, then by hand 1 of 7: file, time and weight from the slicer's lists, the two small keys are explained, and the rules before the first spring stand."""
+    t, b1, b3 = text("docs/build/TODAY_2.pdf"), text("base/print_sets/BOOK_1_launcher_by_hand.pdf"), text("base/print_sets/BOOK_3_springs_and_shots.pdf")
+    f = json.load(open(R("base/stages/plates.json"), encoding="utf-8"))["1"]["1a_fit_test_PLA"]
+    m = 5 * round(f["time_h"] * 12)
+    for n in (t, text("docs/build/START_HERE.md")):
+        assert f"{m // 60} h {m % 60:02d}" in n and f"{f['grams']:.0f} g" in n and "1a_fit_test_PLA.3mf" in n
+    assert t.index("1a_fit_test_PLA") < t.index("1_launcher_by_hand_PLA_1_of_7") and "two small keys" in t and "two small keys" in b1
+    for w in ("the two small keys", "20 good shots", "Never let go of the crank", "5 kg before you use one spring, 10 kg before two, 15 kg before three", "the police have answered in writing"):
+        assert w in b3, w
+    hand = text("docs/safety/TEST_DAY_CARD_HAND.pdf")
+    assert "20 good shots" in hand and "Never let go of the crank" in hand and "5, 10, 15 kg" in hand
 
 
 def test_no_old_words():

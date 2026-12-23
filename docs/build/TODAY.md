@@ -2,7 +2,7 @@
 
 **First: one printed drill in the garden, 20 minutes, by hand. Then start a print.**
 
-No battery, no springs, no soldering, no measuring. **Print no launcher part today.**
+No battery, no springs, no soldering. **The launcher starts on another night: sheet 11.**
 
 ### 1. Now: does one drill bite?
 

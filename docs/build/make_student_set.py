@@ -15,13 +15,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, "docs", "student")
 
-# The new launcher files (slot of the one-way bearings, 24 Dec 2026) are they there? Set this to True when helper/launcher-fix is merged and its
-# print files, BOOK_1 and make_today.py are made again. Then the three sheets move out of the waiting folder into envelope 1.
-LAUNCHER_FILES_READY = False
+# The launcher's sheets lie in envelope 1. False: they wait in a folder of their own (used until the repaired files of 24 Dec 2026 were there).
+LAUNCHER_FILES_READY = True
 WAIT = "WAIT_until_the_new_launcher_files_are_there"
 
 PS, K37, K38, SAFE, TK = "base/print_sets/", "kedge/pack_v37/", "kedge/pack_v38/", "docs/safety/", "testkit/protocols/"
-WAITING = [("Start_the_first_big_plate", "docs/build/TODAY_2.pdf"), ("How_to_open_a_print_file", PS + "ready/HOW_TO_OPEN_AND_PRINT.pdf"), ("BOOK_1_launcher_by_hand", PS + "BOOK_1_launcher_by_hand.pdf")]
+WAITING = [("Start_the_launcher", "docs/build/TODAY_2.pdf"), ("Fit_test", "base/stages/1_fit_test/1_fit_test.pdf"), ("How_to_open_a_print_file", PS + "ready/HOW_TO_OPEN_AND_PRINT.pdf"), ("BOOK_1_launcher_by_hand", PS + "BOOK_1_launcher_by_hand.pdf")]
+AFTER_COVER = "The drill did not bite? Then open envelope 6. Going to a beach these holidays? Take sheet 8 of envelope 6 along, and print its scoop before you go."
 GARDEN = ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"])
 FORM = ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf")
 AFTER = "docs/report/after_the_drill_test/"
@@ -36,9 +36,9 @@ SETS = [
          goal="At the end the motor draws and lets go with two rubber bands.", not_yet="Stop after test 3. Tests 4 to 6 need springs: open envelope 3 first.",
          files=[("The_four_plates", PS + "AFTER_EACH_PLATE_motor_side.pdf"), ("Build_the_motor_side", PS + "HOW_TO_BUILD_2_motor_side.pdf"), ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"),
                 ("Wire_the_launcher", "docs/build/wire_guide_launcher.html")]),
-    dict(folder="3_LATER_springs_and_shots", title="Envelope 3: springs and shots", when=["BOOK_1 is finished: every box is ticked", "the police have answered in writing and allow it", "the strong black parts are printed", "an adult is beside you"],
-         pic="base/stages/4_launcher/img/spring.jpg", goal="At the end the dummy flies, first with one spring.", not_yet="One of the five big rules on the card is not true: no shot today.",
-         files=[("BOOK_3_springs_and_shots", PS + "BOOK_3_springs_and_shots.pdf"), ("Test_day_card_by_hand", SAFE + "TEST_DAY_CARD_HAND.pdf"), ("Test_day_card_with_the_motor", SAFE + "TEST_DAY_CARD_MOTOR.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"), ("Risk_form_for_the_adult", SAFE + "RISK_ASSESSMENT.pdf")]),
+    dict(folder="3_LATER_springs_and_shots", title="Envelope 3: springs and shots", when=["BOOK_1 is finished: every box is ticked", "the police have answered in writing and allow it", "an adult is beside you"],
+         pic="base/stages/4_launcher/img/spring.jpg", goal="At the end the dummy flies, first with one spring.", not_yet="No spring goes on before the strong black parts are in. Sheet 1 shows how to print them. One of the five big rules on the card is not true: no shot today.",
+         files=[("First_the_black_plastic", "docs/next_version/faster_print/BLACK_PLASTIC.pdf"), ("BOOK_3_springs_and_shots", PS + "BOOK_3_springs_and_shots.pdf"), ("Test_day_card_by_hand", SAFE + "TEST_DAY_CARD_HAND.pdf"), ("Test_day_card_with_the_motor", SAFE + "TEST_DAY_CARD_MOTOR.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"), ("Risk_form_for_the_adult", SAFE + "RISK_ASSESSMENT.pdf")]),
     dict(folder="4_LATER_the_real_dart", title="Envelope 4: the real dart", when=["the five sizes of the plastic dart are sent", "new print files for the black dart are back"], pic="docs/media/dart_exploded.jpg",
          goal="At the end the dart has its wires and passes its test on the table.", not_yet="Do not print the black parts before both boxes are ticked.",
          files=[("Build_the_dart", K38 + "KEDGE_round10_build_in_pictures.pdf"), ("The_same_steps_with_all_details", K38 + "KEDGE_round10_run_sheet.pdf"), ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("One_drill_in_the_soil", TK + "T1_drill_bite.pdf")]),
@@ -47,7 +47,7 @@ SETS = [
          files=[("Pull_the_dart_out", TK + "T2_pull_out.pdf"), ("Launcher_on_the_rover", "docs/rover/MOUNTING_SHEET.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf")]),
     dict(folder="6_IF_THE_DRILL_DID_NOT_BITE", title="Envelope 6: the drill did not bite", any=True, when=["it went in only sometimes: only with 300 g or 1 kg, or only in the dug bed. Read sheet 2", "it did not go in, not even with 1 kg, not even in the dug bed. Read sheet 3"],
          pic="docs/next_version/drill_bite/plate/ends.png", goal="Good to know before the big prints. At the end you know which drill end bites best, or which other shape holds.",
-         not_yet="Print no strong black dart parts and no launcher plates before the chat says so.",
+         not_yet="Print no strong black dart parts. Launcher plates only as your plan says.",
          files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_if_it_went_in_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_if_it_did_not_go_in", AFTER + "PLAN_NO.pdf"), ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"), GARDEN, FORM, ("One_scoop_for_dry_sand", "docs/next_version/one_scoop/TEST_SHEET.pdf"), ("If_you_can_get_to_dry_sand", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand"])],
          more="To print: DRILL_ENDS_1_with_knob_PLA (sheet 4). A plan says three drill ends? Print these four instead. Only for dry sand (sheets 7 and 8): middle_scoop_PLA, 119 g, 4.4 hours. The small quick_scoop_PLA, 27 g, is for the ten drops only."),
 ]
@@ -160,8 +160,9 @@ def main():
             os.makedirs(d)
             if i == 0 and LAUNCHER_FILES_READY:
                 s["files"] += WAITING
+                s["more"] = "Sheets 1 to 10 first. The launcher starts with sheet 11. " + AFTER_COVER
             elif i == 0:
-                s["more"] = "The folder that starts with WAIT holds the launcher. Open it when somebody writes in the chat: the new files are there. The drill did not bite? Then open envelope 6. Going to a beach these holidays? Take sheet 8 of envelope 6 along, and print its scoop before you go."
+                s["more"] = "The folder that starts with WAIT holds the launcher. Open it when somebody writes in the chat: the new files are there. " + AFTER_COVER
                 os.makedirs(os.path.join(d, WAIT))
                 for j, f in enumerate(WAITING, 1):
                     copy(f, os.path.join(d, WAIT, name(j, f)))

@@ -83,7 +83,7 @@ def three_doors():
         t = min(t, top - 66); pic(fn, x + 8, t - 134, w - 16, 130, crop); t -= 144
         t = text("**Print next:** " + prints + ".", x + 10, t, w - 20, 11.5, gap=5); t = text("**Do:** " + do, x + 10, t, w - 20, 11.5, gap=5)
         t = text("Read: " + page, x + 10, t, w - 20, 11.5, True); assert t > bot, (name, t)
-    c.setFont("Sans-Bold", 10.5); c.drawString(m, 11, "Behind every door: do not print the strong black dart parts and no launcher plate before 8 January. The garden plate is printed first in any case.")
+    c.setFont("Sans-Bold", 10.5); c.drawString(m, 11, "Behind every door: garden plate first, no strong black dart parts. Launcher before 8 January: YES and HALF only the fit test and plate 1, NO nothing.")
     c.save(); assert len(PdfReader(out).pages) == 1; print("THREE_DOORS: one page")
 
 

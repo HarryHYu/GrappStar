@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The two pages that come first: TODAY (now, no launcher part is printed) and TODAY_2 (goes out when the new launcher files are there).
+"""The two pages that come first: TODAY (now, no launcher part is printed) and TODAY_2 (the launcher starts: fit test, then the first big plate).
 
     kedge/.venv/bin/python docs/build/make_today.py          writes TODAY.md, TODAY.pdf, TODAY_2.md, TODAY_2.pdf in docs/build
 
@@ -20,11 +20,14 @@ BITE = "docs/next_version/drill_bite/BITE_TEST.pdf"
 GARDEN_MD = "docs/next_version/anchor_tests/GARDEN_PULL_TEST.md"
 
 
+FIT = "base/stages/1_fit_test/1a_fit_test_PLA.3mf"
+
+
 def words():
     r = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[PLATE + ".3mf"]
     m = 5 * round(r["time_h"] * 12)
     t, g = f"{m // 60} h {m % 60:02d}", f"{r['grams']:.0f} g"
-    for f in (CARD, GARDEN, BITE, f"base/print_sets/ready/{PLATE}.3mf"):
+    for f in (CARD, GARDEN, BITE, FIT, f"base/print_sets/ready/{PLATE}.3mf"):
         assert os.path.exists(os.path.join(ROOT, f)), f
     g_md = open(os.path.join(ROOT, GARDEN_MD), encoding="utf-8").read()                    # settings, time and weight as the guide of the garden test says them
     for w in ("**0.28 mm**", "**4 walls**", "**15 % grid**", "**brim 5 mm**", "**no supports**", "**3.7 hours and 121 g**"):
@@ -32,7 +35,7 @@ def words():
     now = dict(
         title="Today: one drill, two prints, five photos",
         lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
-        lead2="No battery, no springs, no soldering, no measuring. **Print no launcher part today.**",
+        lead2="No battery, no springs, no soldering. **The launcher starts on another night: sheet 11.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
                ["Take one printed drill of the dart, a ruler, a phone. No motor.",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
@@ -53,20 +56,28 @@ def words():
              "Next dry afternoon: the garden test, sheet 5 in this folder. To an adult today: sheets 1 and 10.",
              "Printer free? The small dart plate, sheet 7: only pieces 3 and 4, no battery."],
         small="Printing times are calculated. The pictures are drawn by a computer.")
+    f = json.load(open(os.path.join(ROOT, "base/stages/plates.json"), encoding="utf-8"))["1"]["1a_fit_test_PLA"]
+    m = 5 * round(f["time_h"] * 12)
+    t1, g1 = f"{m // 60} h {m % 60:02d}", f"{f['grams']:.0f} g"
     two = dict(
-        title="Today: start the first big plate",
-        lead="Start one print. It runs all night.",
-        lead2="**Only when somebody told you in the chat: the new launcher files are there.** Do not use older files of by hand 1, by hand 2, by hand 6, black file 5 and the fit test: they are wrong.",
-        jobs=[("Before bed: start the plate", ("first_plate.jpg", "The seven parts of the first plate"),
-               [f"File: `base/print_sets/ready/{PLATE}.3mf`", f"Drag it into Bambu Studio. Choose **Open as project**. Change nothing. Slice. It must say about **{t} and {g}**. Is there 100 g more than that on the roll? Print.",
-                "Another number: do not print, send a photo of the screen."]),
-              ("Put these on the table for tomorrow", None,
-               ["A sharp knife, the key for the small screws, 3 small screws (M3 x 8), vaseline, a ruler, a bank card, the kitchen scale, and the two steel rings (47 mm wide, 20 mm hole)."]),
-              ("Tomorrow: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal of this week"),
-               ["Let the plate get cold. Then open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test.", "At the end you turn a crank and the drum turns along. Turn back, and the drum is free."])],
-        done=["Plate is printing", "Tools on the table"],
-        end=["**Then stop.** The next plate starts only when all checks of this one are ticked."],
-        small="Time and weight are calculated. The pictures are made by a computer.")
+        title="The launcher starts: small print first",
+        lead="On a free night, after the garden plate. First a small test print, then the first big plate.",
+        lead2="Drill test said NO? Then not yet: read your plan in envelope 6. **Launcher files from before 24 December (evening) are wrong: throw them away.**",
+        jobs=[("First night: the small fit test", ("fit_test.jpg", "The pieces of the fit test"),
+               [f"File: `{FIT}`. Any normal PLA, about **{t1} and {g1}**.",
+                "You need for the test: one steel bearing (47 mm wide, 20 mm hole), 2 small screws, 1 brass insert.",
+                "Set this yourself: printer X2D, 0.4 nozzle, layers 0.2 mm, inside 100 %, brim 5 mm, no supports.",
+                "Next day: tests 1 to 8 on the sheet `Fit_test`. **Two dots fit everywhere? Go on.** Something else fits better: stop, send the list. Melt a brass insert into the test bar only."]),
+              ("What the two small keys are for", ("keys.jpg", "Turn the key until one nose fits the slot of the steel bearing"),
+               ["Each one joins a steel bearing to its gear. Without it the gear does not turn along. One nose is wide, one is narrow: use the one that fits the slot. Tiny, so do not lose them."]),
+              ("Next free night: the first big plate", ("first_plate.jpg", "The nine parts of the first plate"),
+               [f"File: `base/print_sets/ready/{PLATE}.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice.",
+                f"PLA. It must say about **{t} and {g}**. (Roll says Bambu PLA Basic? Choose that: about 8 h 55.) Another number: do not print, send a photo. Is there 100 g more than that on the roll? Print."]),
+              ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal of this week"),
+               ["Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
+        done=["Fit test printed", "Two dots fit", "First big plate"],
+        end=["**Then stop.** The book says which plate is next. No spring goes on: first the police answer in writing, and an adult is there."],
+        small="Times and weights are calculated. The pictures are drawn by a computer.")
     return {"TODAY": now, "TODAY_2": two}
 
 
@@ -105,6 +116,19 @@ def page(d):
     return "".join(o)
 
 
+def keys():
+    """The two noses of the small key, big: both halves of the sheet's picture, without its small labels."""
+    from PIL import Image, ImageDraw, ImageFont
+    k = Image.open(os.path.join(ROOT, "base/stages/4_launcher/img/key.jpg")).convert("RGB")
+    f = next(p for p in ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/Library/Fonts/Arial Bold.ttf") if os.path.exists(p))
+    o = Image.new("RGB", (620, 310), "white")
+    d = ImageDraw.Draw(o)
+    for x, cx, t in ((0, 408, "wide nose"), (315, 924, "narrow nose")):
+        o.paste(k.crop((cx - 150, 262, cx + 150, 530)), (x, 0))
+        d.text((x + 150, 288), t, font=ImageFont.truetype(f, 32), fill="black", anchor="mm")
+    o.save(os.path.join(HERE, "today", "keys.jpg"), quality=90)
+
+
 def main():
     from playwright.sync_api import sync_playwright
     from pypdf import PdfReader
@@ -112,6 +136,8 @@ def main():
     im = Image.open(os.path.join(ROOT, "base/print_sets/pictures", PLATE + ".jpg")).convert("RGB")      # the picture follows the drawing
     im.thumbnail((900, 900))
     im.save(os.path.join(HERE, "today", "first_plate.jpg"), quality=88)
+    shutil.copy(os.path.join(ROOT, "base/stages/1_fit_test/img/1a_fit_test_PLA.jpg"), os.path.join(HERE, "today", "fit_test.jpg"))
+    keys()
     shutil.copy(os.path.join(ROOT, "base/stages/3_winch_by_hand/img/bench.jpg"), os.path.join(HERE, "today", "winch_test.jpg"))
     with sync_playwright() as p:
         exe = "/opt/pw-browsers/chromium"

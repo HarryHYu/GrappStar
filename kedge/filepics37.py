@@ -35,7 +35,7 @@ if TEN:
     ABOUT["D_TPU_nose_clamps"] = ("The soft parts, the same as in the last round.", ABOUT["D_TPU_nose_clamps"][1])
     ABOUT["A_PPA-CF_real"] = ("The strong black parts, all on one plate. Only after the five measurements are in.", ABOUT["A_PPA-CF_real"][1])
     ABOUT["C_PETG_case"] = ("The see-through covers. Only after the five measurements are in.", ABOUT["C_PETG_case"][1])
-bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT), ("p", "**These three files are new in round 10, in the folder print_now:** " + ", ".join(R.PRINT_NOW.values()) + ". The other files are only here to have the set complete.")] if TEN else []) + [("p", "One picture for each print file of the dart, seen from the front of the printer. The number in front of the name is the order. Everything at 0.2 mm layers and 100 % infill.")]
+bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT), ("p", "**These three files are new in round 10, in the folder WAIT_for_the_five_sizes:** " + ", ".join(R.PRINT_NOW.values()) + ". The other files are only here to have the set complete.")] if TEN else []) + [("p", "One picture for each print file of the dart, seen from the front of the printer. The number in front of the name is the order. Everything at 0.2 mm layers and 100 % infill.")]
 BIG = ("T_PLA_test_build", "A_PPA-CF_real"); BRIMMED = "#e58a2e"; ONLY = sys.argv[3] if len(sys.argv) > 3 else None                    # ONLY: just this picture, no PDF
 
 

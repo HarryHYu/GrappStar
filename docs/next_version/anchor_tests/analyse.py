@@ -12,6 +12,7 @@ PAIRS = (("long screw", "wide screw"), ("long screw", "thick stick"), ("dart's d
 # A plough must dig in first: the makers of the 2025 plough dragged it 60 cm before they measured. So ploughs are judged by "late", all others by "first".
 MAIN = {n: "late" if "plough" in n else "first" for n in PIECES}
 T975 = [0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042]
+SAME_STOP = {("dart's drill", "thin stick"): 5.0}          # both stop here: with 8 and 5 kg the drill could only lose
 ENOUGH = 5                                                  # fewer pulls than this: no verdict
 
 
@@ -58,7 +59,7 @@ def verdict(good, q):
 def compare(pulls, a, b):
     """A / B, round by round in the same soil: mean ratio and the range in which the true one lies with 95 % (t test on the logs)"""
     A, B = ({p["round"]: p for p in pulls if p["piece"] == n and p["end"] in ("out", "limit")} for n in (a, b)); R = sorted(set(A) & set(B))
-    ok = [r for r in R if A[r]["end"] == B[r]["end"] == "out" and A[r]["kg"] > 0 and B[r]["kg"] > 0]; lost = len(R) - len(ok)
+    top = SAME_STOP.get((a, b), 99); ok = [r for r in R if A[r]["end"] == B[r]["end"] == "out" and max(A[r]["kg"], B[r]["kg"]) < top and A[r]["kg"] > 0 and B[r]["kg"] > 0]; lost = len(R) - len(ok)
     if len(ok) < ENOUGH: return dict(rounds=len(ok), lost=lost)
     d = [math.log(A[r]["kg"] / B[r]["kg"]) for r in ok]; n = len(d); m, s = st.mean(d), st.stdev(d); w = T975[min(n - 1, 30)] * s / math.sqrt(n)
     return dict(rounds=n, lost=lost, ratio=math.exp(m), low=math.exp(m - w), high=math.exp(m + w), scatter=s / math.sqrt(2))

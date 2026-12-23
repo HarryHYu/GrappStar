@@ -14,7 +14,8 @@
    "hangs_over": 0,
    "worst": null,
    "grams": 23.3,
-   "slicer_warnings": []
+   "slicer_warnings": [],
+   "grams_solid": 52.2
   },
   "long_screw": {
    "closed": true,
@@ -35,7 +36,8 @@
     "",
     "long_screw",
     "Low bed adhesion"
-   ]
+   ],
+   "grams_solid": 36.6
   },
   "wide_screw": {
    "closed": true,
@@ -50,13 +52,14 @@
    "starts_in_the_air": 0,
    "hangs_over": 0,
    "worst": null,
-   "grams": 19.1,
+   "grams": 19.2,
    "slicer_warnings": [
     "stability issues:",
     "",
     "wide_screw",
     "Low bed adhesion"
-   ]
+   ],
+   "grams_solid": 33.3
   },
   "thin_stick": {
    "closed": true,
@@ -72,7 +75,8 @@
    "hangs_over": 0,
    "worst": null,
    "grams": 10.2,
-   "slicer_warnings": []
+   "slicer_warnings": [],
+   "grams_solid": 14.8
   },
   "dart_drill": {
    "closed": true,
@@ -93,7 +97,8 @@
     "",
     "dart_drill",
     "Low bed adhesion"
-   ]
+   ],
+   "grams_solid": 8.9
   },
   "plate": {
    "closed": true,
@@ -112,7 +117,8 @@
     5.5
    ],
    "grams": 7.8,
-   "slicer_warnings": []
+   "slicer_warnings": [],
+   "grams_solid": 10.1
   },
   "flat_plough": {
    "closed": true,
@@ -131,7 +137,8 @@
     5.5
    ],
    "grams": 14.4,
-   "slicer_warnings": []
+   "slicer_warnings": [],
+   "grams_solid": 17.9
   },
   "folded_plough": {
    "closed": true,
@@ -152,7 +159,8 @@
     "",
     "folded_plough",
     "Low bed adhesion"
-   ]
+   ],
+   "grams_solid": 15.1
   }
  },
  "least_room_mm": 14.4,
@@ -193,7 +201,7 @@
   188.2
  ],
  "slicer": {
-  "hours": 3.68,
+  "hours": 3.67,
   "grams": 121.4,
   "supports": false,
   "warnings": [],
@@ -201,8 +209,38 @@
   "not_closed": 0
  },
  "slicer_long_screws": {
-  "hours": 1.75,
+  "hours": 1.76,
   "grams": 35.2,
+  "supports": false,
+  "warnings": [],
+  "errors": [],
+  "not_closed": 0
+ },
+ "bad_edges_in_the_files": {
+  "dart_drill.stl": 0,
+  "flat_plough.stl": 0,
+  "folded_plough.stl": 0,
+  "long_screw.stl": 0,
+  "long_screw_left.stl": 0,
+  "long_screw_right.stl": 0,
+  "plate.stl": 0,
+  "thick_stick.stl": 0,
+  "thin_stick.stl": 0,
+  "wide_screw.stl": 0,
+  "GARDEN_PULL_TEST_plate_PLA.3mf": 0,
+  "LONG_SCREW_TEST_plate_PLA.3mf": 0
+ },
+ "slicer_solid": {
+  "hours": 4.93,
+  "grams": 190.9,
+  "supports": false,
+  "warnings": [],
+  "errors": [],
+  "not_closed": 0
+ },
+ "slicer_long_screws_solid": {
+  "hours": 1.84,
+  "grams": 38.0,
   "supports": false,
   "warnings": [],
   "errors": [],

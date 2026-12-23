@@ -76,8 +76,8 @@ Words like `slid` have to be typed as they stand here.
 | `nr` * | Number of this try |  | 1 to 999 |
 | `depth_mm` | Drills in the ground before the pull | mm | 0 to 150 |
 | `peak5_kg` | Number 1: highest number before it had moved 5 cm | kg | 0 to 12 |
-| `peak_kg` | Number 2: highest number in the whole film, up to 60 cm | kg | 0 to 12 |
-| `stopped_by` * | What ended the pull |  | `nose_up` the nose came up first, then it let go, `slid` it slid back flat and came out, `moved_60` it had moved 60 cm, I stopped, `limit` it held, I stopped at the limit, `broke` something broke or slipped in the anchor, `arms_short` arms not fully down on their stops, no pull, `not_in` the drills never went in, no pull |
+| `peak_kg` | Number 2: highest number in the whole film, up to 120 cm | kg | 0 to 12 |
+| `stopped_by` * | What ended the pull |  | `nose_up` the nose came up first, then it let go, `slid` it slid back flat and came out, `moved_120` it had moved 120 cm, I stopped, `limit` it held, I stopped at the limit, `broke` something broke or slipped in the anchor, `arms_short` arms not fully down on their stops, no pull, `not_in` the drills never went in, no pull |
 | `slide_mm` | How far it had moved at the end | mm | 0 to 3000 |
 | `came_free` | Only the dart: did it unscrew itself afterwards? |  | `yes`, `no`, `not_tried` not tried |
 | `film` | Name of the film or photo, only the name |  | words |

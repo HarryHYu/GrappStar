@@ -749,7 +749,7 @@ def markdown(pic):
         else:
             c = [(top, "From above")] + ([(under, "Sand = brim, red = scrape")] if under else []) + [(build, "What you can build now")]
             w = 40 if k in ("m2", "m4") else 52
-            md += ["| " + " | ".join(f"![]({p} \"{w if q != 'What you can build now' else w + (0 if k in ("m2", "m4", "m3") else 14)} mm\")" for p, q in c) + " |", "|" + "---|" * len(c), "| " + " | ".join(q for _, q in c) + " |", ""]
+            md += ["| " + " | ".join(f"![]({p} \"{w if q != 'What you can build now' else w + (0 if k in ('m2', 'm4', 'm3') else 14)} mm\")" for p, q in c) + " |", "|" + "---|" * len(c), "| " + " | ".join(q for _, q in c) + " |", ""]
         md += [f"**Clean.** {fill(t['clean'])}", "", "**Check**", ""]
         md += [f"{i}. □ **{a}.** {fill(b)} **Must:** {fill(c)} **If not:** {fill(d)}" for i, (a, b, c, d) in enumerate(t["checks"], 1)]
         md += ["", "**With this plate you can already build and try**", ""]

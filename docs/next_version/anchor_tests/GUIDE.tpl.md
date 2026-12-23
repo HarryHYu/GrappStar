@@ -1,0 +1,124 @@
+# The garden pull test
+
+**Why:** every number for our ground anchors is calculated. Nothing has ever been pulled out of real soil. One afternoon with eight printed pieces and a luggage scale changes that. The predictions on page 3 were written down before any pull, so your pulls can prove them wrong. That would be a good result too.
+
+<img src="img/pieces.png" width="660" alt="The eight pieces: thick stick, long screw, wide screw, thin stick, dart's drill, plate, flat plough, folded plough">
+
+**Fair comparison.** The blue and yellow pieces all show the soil the same front: 20 cm². The two green ones show a smaller front, equal to each other. Both ploughs weigh about the same. So a difference comes from the shape and the depth, not from the size. The dart's drill has the thread of our newest dart. Here you turn it by hand and pull it upright. In the dart two of them lean, so this does not measure the dart itself.
+
+## 1. Print
+
+<img src="img/plate.png" width="215" align="right" style="float:right;margin:0 0 4pt 8pt" alt="The plate">
+
+- File: **GARDEN_PULL_TEST_plate_PLA.3mf**. One plate. Everything already stands the right way, do not turn it.
+- Plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, **15 % grid** inside, **brim 5 mm**, **no supports**.
+- About **{{HOURS}} hours and {{GRAMS}} g** (from a slicing program, not from your printer). Your printer shows its own time.
+- Cut off the brim, and the thin foot under the folded plough.
+- The number on each piece is where you **stop pulling**. It is calculated with a careful value for PLA, nobody has broken one yet.
+- **The dart's drill needs a nail inside:** 3 mm thick, 75 mm long. Turn the drill in first, then push the nail into the hole in the head. Without a nail stop at 1.5 kg.
+
+## 2. You need
+
+Luggage scale with a hold function, phone, 3 m of strong cord that does not stretch (not elastic, not fishing line), screwdriver up to 8 mm thick as a handle, hammer and a block of wood, spade, old knife, ruler, a board with a mark every centimetre, tall jar, paper slips and a cup, safety glasses, gloves, closed shoes, the form.
+
+**Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Then lay the scale flat and set it to zero.
+
+## 3. Which soil is it?
+
+| What your hand says | Name on the form |
+|---|---|
+| Runs through the fingers | dry sand |
+| A ball holds together, but falls apart when you poke it. No ribbon when you press it flat | damp sand |
+| Dug not long ago. The thumb goes in several cm, easily | dug bed |
+| Moist, not dug for months. The thumb goes in several cm with a good push | settled soil |
+| Full of roots. The thumb only makes a dent | firm lawn |
+| Only a fingernail marks it, or it is full of stones | do not test here |
+
+**Jar test** (start it in the morning): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form.
+
+<div class="pb"></div>
+
+## 4. How to pull
+
+**Sticks and screws.** Hammer the sticks in upright, with the wood on top, down to the ring mark. Turn the screws clockwise with the screwdriver through the head, until the ground reaches the start of the smooth neck. Do not wobble. Do not turn back.
+
+<img src="img/how_upright.png" width="560" alt="A screw in the ground, the cord in its groove, the scale on a board">
+
+**Plate.** Push the spade 8 cm straight down and rock it once. Thread the cord through both holes. Put the plate in, flat against the side you will pull to. Lay the cord in the slit. Tread the gap shut, the same way each time.
+
+<img src="img/how_plate.png" width="540" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
+
+**Ploughs.** One plough counts as one pull: the highest number in 60 cm.
+
+<img src="img/how_plough.png" width="520" alt="A plough with its point in the ground, pulled level">
+
+**The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
+
+**Reading the number.** Lean the phone on something so that it films the scale and the piece together. Pull until the number falls clearly, or the piece has moved 5 cm (ploughs 60 cm). Take the **highest number in the film**. The scale's hold function often locks too early.
+
+## 5. In which order, and how many
+
+- **One round = every piece once**, all in the same corner of the garden. Write the names on slips and draw the order from the cup, new for every round. So drying soil or tired arms do not help one piece.
+- Every pull gets **fresh ground**: 40 cm from any hole and any footprint.
+- **First afternoon: the five blue and green pieces, 10 rounds, one soil.** That is 50 pulls. At a guess 3 minutes each, so 2 to 3 hours. Second time: plate and ploughs, 5 rounds or more, best in sand.
+- **The one main question, fixed now: does the long screw hold more than the wide screw?** Same front, but one goes 8 cm deep and the other 5.5 cm.
+
+**What 10 rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. A small patch may be better: 20 % is my guess.
+
+| Scatter of one pull | Rounds needed to see a 30 % difference | With 10 rounds you see it in |
+|---|---|---|
+| 15 % | 8 | 93 of 100 tries |
+| 20 % (guess for one patch) | 12 | 74 of 100 |
+| 28 % (the road posts) | 20 | 46 of 100 |
+
+"See" means: 4 times in 5, with a 5 % risk of a false alarm. Fewer than 5 rounds: no verdict.
+
+## 6. Safety, and when to stop
+
+- **Glasses on, for everyone.** A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
+- Never wrap the cord round your hand. Hold the scale's handle, gloves on.
+- One foot forward, one back, nothing behind you to fall over. Pull with the arms, not with your whole weight.
+- Feet away from spade and hammer. Points of the screws are sharp.
+- Ask first whose ground it is. Not where pipes, cables or hoses lie. Fill all holes afterwards.
+- **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". A limit is a result, not a failure.
+- Stop the day in a thunderstorm, or when rain starts: that is a new soil.
+
+**Photos to take:** the whole place; the cut soil with a ruler; the jar; each piece in the ground before the pull; the hole after it, ruler beside it, for the first two rounds; anything that broke.
+
+<div class="pb"></div>
+
+## 7. The prediction, made before the test
+
+**All calculated, nothing measured.** In kg on the scale, best guess in bold, likely range in brackets. For newtons multiply by 9.8.
+
+{{TABLE}}
+
+- Best guess over the number on the piece: you will probably stop at the limit. In a firm lawn that is normal. In settled soil too, for the plate.
+- In dry sand the two small pieces are too weak for most luggage scales. Leave them out there.
+
+**Sharper: one piece divided by another, in the same soil.** Weak or strong soil cancels out here, so this is the better test of the sums.
+
+{{RATIOS}}
+
+**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. The plate: a wedge of soil in front of it for the best guess, Broms for the low end. The ploughs: the same wedge, and in dry sand also a scaled down pull that others measured with a 250 g plough (about 75 N). How deep a plough digs is only a guess, so its numbers are the weakest here.
+
+**What would prove the sums wrong**
+
+- The middle one of at least 5 pulls lies outside the range in the first table.
+- The long screw does not beat the wide screw in 10 clean rounds, and the likely range of the ratio lies wholly under the bracket. Then depth does not pay the way we think.
+- The long screw clearly beats the thick stick. The sums say a thread does **not** help against a level pull, it only helps the piece in and stops it from coming straight up. The same for the dart's drill and the thin stick.
+- The plate holds less than the thick stick. The sums say about 4 to 6 times more, because it cannot tip over.
+
+Do not change the prediction afterwards, not even if it looks silly.
+
+## 8. From the form to the chart
+
+1. Type the form into a copy of `empty_table.csv` (any spreadsheet, save as CSV). Fill in the column `soil` with your soil. Leave unused lines empty.
+2. Run `python3 analyse.py my_pulls.csv`. It needs Python with matplotlib.
+3. You get a chart with prediction and pulls side by side, and a text that says for every piece "inside the predicted range" or "SUMS WRONG".
+
+<img src="img/example_INVENTED.png" width="400" alt="Example chart with invented data">
+
+*This chart shows invented numbers, only to show what you will get.*
+
+**What this test does not tell:** what the whole dart holds, what a bigger anchor holds, or what happens in another garden. It tells which shape is better in your soil, and how far our sums are off.

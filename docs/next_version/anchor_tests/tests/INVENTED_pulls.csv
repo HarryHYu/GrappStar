@@ -1,0 +1,114 @@
+# INVENTED NUMBERS, made by dice (tests/make_invented.py). NOT A MEASUREMENT. Only for testing analyse.py
+soil,round,piece,kg,end,note
+dug bed,1,dart's drill,0.25,out,invented
+dug bed,1,thick stick,2.25,out,invented
+dug bed,1,plate,10.29,out,invented
+dug bed,1,thin stick,1.10,out,invented
+dug bed,1,long screw,2.33,out,invented
+dug bed,1,wide screw,1.55,out,invented
+dug bed,2,long screw,2.54,out,invented
+dug bed,2,wide screw,1.36,out,invented
+dug bed,2,plate,8.43,out,invented
+dug bed,2,thin stick,0.99,out,invented
+dug bed,2,dart's drill,0.20,out,invented
+dug bed,2,thick stick,2.03,out,invented
+dug bed,3,dart's drill,0.22,out,invented
+dug bed,3,wide screw,1.34,out,invented
+dug bed,3,thin stick,1.34,out,invented
+dug bed,3,plate,9.77,out,invented
+dug bed,3,thick stick,2.53,out,invented
+dug bed,3,long screw,1.93,out,invented
+dug bed,4,long screw,1.55,out,invented
+dug bed,4,thin stick,,stone,invented
+dug bed,4,wide screw,1.34,out,invented
+dug bed,4,plate,6.72,out,invented
+dug bed,4,thick stick,2.12,out,invented
+dug bed,4,dart's drill,0.17,out,invented
+dug bed,5,wide screw,1.07,out,invented
+dug bed,5,thin stick,0.77,out,invented
+dug bed,5,thick stick,1.42,out,invented
+dug bed,5,dart's drill,0.17,out,invented
+dug bed,5,plate,6.74,out,invented
+dug bed,5,long screw,1.29,out,invented
+dug bed,6,plate,9.74,out,invented
+dug bed,6,wide screw,1.30,out,invented
+dug bed,6,thick stick,2.47,out,invented
+dug bed,6,dart's drill,0.20,out,invented
+dug bed,6,thin stick,1.03,out,invented
+dug bed,6,long screw,1.86,out,invented
+dug bed,7,long screw,2.19,out,invented
+dug bed,7,wide screw,1.58,out,invented
+dug bed,7,thick stick,2.21,out,invented
+dug bed,7,thin stick,1.06,out,invented
+dug bed,7,dart's drill,0.18,out,invented
+dug bed,8,thick stick,2.03,out,invented
+dug bed,8,long screw,2.53,out,invented
+dug bed,8,dart's drill,0.21,out,invented
+dug bed,8,wide screw,1.36,out,invented
+dug bed,8,thin stick,0.97,out,invented
+dug bed,9,dart's drill,0.20,out,invented
+dug bed,9,thin stick,0.74,out,invented
+dug bed,9,thick stick,1.65,out,invented
+dug bed,9,wide screw,1.04,out,invented
+dug bed,9,long screw,1.76,out,invented
+dug bed,10,thick stick,1.21,out,invented
+dug bed,10,dart's drill,0.17,out,invented
+dug bed,10,wide screw,1.13,out,invented
+dug bed,10,thin stick,0.92,out,invented
+dug bed,10,long screw,1.97,out,invented
+settled soil,1,wide screw,3.68,out,invented
+settled soil,1,thin stick,2.81,out,invented
+settled soil,1,thick stick,6.20,out,invented
+settled soil,1,dart's drill,2.34,out,invented
+settled soil,1,plate,15.00,limit,invented
+settled soil,1,long screw,5.53,out,invented
+settled soil,2,thin stick,2.58,out,invented
+settled soil,2,wide screw,4.46,out,invented
+settled soil,2,long screw,5.01,out,invented
+settled soil,2,thick stick,5.93,out,invented
+settled soil,2,plate,15.00,limit,invented
+settled soil,2,dart's drill,4.36,out,invented
+settled soil,3,wide screw,4.90,out,invented
+settled soil,3,plate,15.00,limit,invented
+settled soil,3,dart's drill,2.87,out,invented
+settled soil,3,thick stick,5.97,out,invented
+settled soil,3,long screw,6.00,out,invented
+settled soil,3,thin stick,3.24,out,invented
+settled soil,4,thick stick,5.72,out,invented
+settled soil,4,long screw,6.23,out,invented
+settled soil,4,thin stick,2.04,out,invented
+settled soil,4,dart's drill,3.18,out,invented
+settled soil,4,wide screw,3.79,out,invented
+settled soil,4,plate,15.00,limit,invented
+settled soil,5,dart's drill,2.36,out,invented
+settled soil,5,plate,15.00,limit,invented
+settled soil,5,thin stick,2.27,out,invented
+settled soil,5,wide screw,3.68,out,invented
+settled soil,5,thick stick,4.40,out,invented
+settled soil,5,long screw,4.06,out,invented
+settled soil,6,thin stick,1.55,out,invented
+settled soil,6,long screw,4.14,out,invented
+settled soil,6,plate,15.00,limit,invented
+settled soil,6,thick stick,4.67,out,invented
+settled soil,6,wide screw,2.54,out,invented
+settled soil,6,dart's drill,2.05,out,invented
+settled soil,7,wide screw,3.44,out,invented
+settled soil,7,thin stick,2.38,out,invented
+settled soil,7,thick stick,5.39,out,invented
+settled soil,7,dart's drill,2.84,out,invented
+settled soil,7,long screw,5.51,out,invented
+settled soil,8,dart's drill,1.74,out,invented
+settled soil,8,thick stick,3.55,out,invented
+settled soil,8,long screw,5.55,out,invented
+settled soil,8,thin stick,3.59,out,invented
+settled soil,8,wide screw,3.37,out,invented
+settled soil,9,long screw,6.14,out,invented
+settled soil,9,dart's drill,2.95,out,invented
+settled soil,9,thin stick,3.40,out,invented
+settled soil,9,thick stick,7.03,out,invented
+settled soil,9,wide screw,3.29,out,invented
+settled soil,10,long screw,5.32,out,invented
+settled soil,10,thick stick,4.74,out,invented
+settled soil,10,dart's drill,3.31,out,invented
+settled soil,10,wide screw,4.38,out,invented
+settled soil,10,thin stick,3.83,out,invented

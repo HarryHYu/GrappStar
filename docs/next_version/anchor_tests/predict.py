@@ -84,9 +84,15 @@ def strength(n):
     return dict(reaches_15_MPa_at_N=round(worst[0]), soil=worst[1], formula=worst[2], depth_mm=round(worst[3]), marked_kg=Q.UP[n]["kg"], marked_N=round(Q.UP[n]["kg"] * G))
 
 
+def blades(F=15 * G):
+    """plate and ploughs at the marked 15 kg, soil pressure spread evenly: bending stress in MPa. The layers of the lying pieces carry 40, across them 15"""
+    A, p = Q.AREA, F / Q.AREA; a, t, h = Q.PLATE["side"], Q.PLATE["t"], Q.PLATE["hole"]; tf = Q.even_folded(); u = Q.PL["width"] / 2; H = Q.PL["tow"][1]
+    return dict(plate_at_the_holes=round(F * a / 8 / ((a - 2 * h) * t * t / 6), 1), flat_plough_blade=round(p * u * u / 2 / (Q.PL["t"] ** 2 / 6), 1), folded_plough_blade=round(p * u * u / 2 / (tf ** 2 / 6), 1), plough_arm_pulled_sideways_to_itself=round(F * (H - 20) / (Q.PL["fin"] * 34 ** 2 / 6), 1))
+
+
 if __name__ == "__main__":
     mass = json.load(open(HERE + "/checks.json"))["pieces"] if os.path.exists(HERE + "/checks.json") else {}; g = lambda n: mass.get(n, {}).get("grams", 14.)
-    out = dict(note="calculated before any pull, newtons", unit="N", pieces={}, extra={}, strength={n: strength(n) for n in Q.UP}); print(json.dumps(out["strength"], indent=0)); rd = lambda d: {a: None if b is None else float(f"{b:.2g}") for a, b in d.items()}
+    out = dict(note="calculated before any pull, newtons", unit="N", pieces={}, extra={}, strength={n: strength(n) for n in Q.UP}); out["strength_blades_MPa"] = blades(); print(json.dumps(out["strength"], indent=0), out["strength_blades_MPa"]); rd = lambda d: {a: None if b is None else float(f"{b:.2g}") for a, b in d.items()}
     for n in list(Q.UP) + ["plate", "flat_plough", "folded_plough"]:
         out["pieces"][n] = {k: rd(upright(n, k) if n in Q.UP else plate(k) if n == "plate" else plough(k, g(n))) for k in SOILS}
         print(f"{n:14s}", "  ".join(f"{k}: {q['best']:g} ({q['low']:g} to {q['high']:g}) [{q['method1']:g} / {q['method2']}]" for k, q in out["pieces"][n].items()), flush=True)

@@ -1,0 +1,34 @@
+"""GUIDE.tpl.md + prediction.json + checks.json -> GARDEN_PULL_TEST.md, .pdf and PULL_FORM.pdf.  python make_guide.py"""
+import json, os, subprocess, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__)); G = 9.81
+from analyse import PIECES, SOILS
+CSS = """@page{size:A4;margin:11mm 13mm}body{font:9.6pt/1.33 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:18pt;margin:0 0 3pt}h2{font-size:12.5pt;margin:8pt 0 2pt;break-after:avoid}
+p{margin:3pt 0}ul,ol{margin:3pt 0;padding-left:15pt}li{margin:1.6pt 0}table{border-collapse:collapse;margin:4pt 0;font-size:8.6pt;line-height:1.25;width:100%}td,th{border:.5pt solid #888;padding:2pt 4pt;text-align:left;vertical-align:top}th{background:#eee}
+img{display:block;margin:3pt auto;max-width:100%}tr{break-inside:avoid}.pb{break-before:page}"""
+def kg(n): x = n / G; return f"{x:.1f}" if x < 10 else f"{x:.0f}"
+def table():
+    P = json.load(open(HERE + "/prediction.json"))["pieces"]; o = ["| Pull in kg | " + " | ".join(SOILS) + " |", "|---" * 6 + "|"]
+    for n, k in PIECES.items(): o.append(f"| **{n}** | " + " | ".join(f"**{kg(q['best'])}** ({kg(q['low'])} to {kg(q['high'])})" for q in (P[k][s] for s in SOILS.values())) + " |")
+    return "\n".join(o)
+def ratio_table():
+    P = json.load(open(HERE + "/prediction.json"))["ratios"]; o = ["| In the same soil | " + " | ".join(SOILS) + " |", "|---" * 6 + "|"]
+    for r in P: a, b = r.split("/"); N = {v: k for k, v in PIECES.items()}; o.append(f"| **{N[a]}** / {N[b]} | " + " | ".join(f"**{P[r][s]['best']:.1f}** ({P[r][s]['low']:.1f} to {P[r][s]['high']:.1f})" for s in SOILS.values()) + " |")
+    return "\n".join(o)
+def form():
+    c = "<td><span>no.</span><br><br><span>kg</span><br><br><span>out &nbsp; limit<br>broke &nbsp;stone</span></td>"; h = "".join(f"<th>{n}<br><small>stop at {k} kg</small></th>" for n, k in zip(PIECES, (15, 15, 15, 8, "5*", 15, 15, 15)))
+    return f"""<!DOCTYPE html><meta charset=utf-8><title>Pull form</title><style>{CSS} table{{table-layout:fixed}}td{{height:19.3mm;font-size:7pt;line-height:1.05;padding:1.5pt 3pt}}td span{{color:#555}}th{{font-size:8pt}}.r{{width:9mm;font-size:13pt;text-align:center;vertical-align:middle}}.l{{line-height:1.75;font-size:9pt}}</style>
+<h1 style="font-size:14pt">Pull form: one sheet for each soil and each day</h1><p class=l>Date ______________ Place ________________________ Last rain ______________ Speed: 1 cm every ______ s &nbsp; Scale check: 2 litres of water shows ________ kg<br>
+Soil (circle): &nbsp; dry sand &nbsp;/&nbsp; damp sand &nbsp;/&nbsp; dug bed &nbsp;/&nbsp; settled soil &nbsp;/&nbsp; firm lawn &nbsp;&nbsp;&nbsp; Thumb test: ____________________________ Jar: sand ______ mm of ______ mm</p>
+<table><tr><th class=r style="font-size:7pt">round</th>{h}</tr>{"".join(f"<tr><td class=r>{i}</td>{c}</tr>" for i in range(1, 11))}</table>
+<p style="font-size:8.3pt"><b>no.</b> = which pull of the round it was (drawn by lot). <b>kg</b> = highest number in the film. Then circle one: <b>out</b> = it gave way. <b>limit</b> = still held at the stop number. <b>broke</b> = the plastic or the cord broke. <b>stone</b> = hit a stone or root: write nothing, do it again in a new spot. Not pulled: cross the box out. * 5 kg only with the nail inside, 1.5 kg without.</p>"""
+def pdf(html, out):
+    with tempfile.TemporaryDirectory() as d:
+        f = d + "/a.html"; open(f, "w").write(html); subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--print-to-pdf=" + out, f], capture_output=True, check=True)
+    print(os.path.basename(out), subprocess.run(["pdfinfo", out], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0], "pages")
+if __name__ == "__main__":
+    c = json.load(open(HERE + "/checks.json")); t = open(HERE + "/GUIDE.tpl.md").read()
+    for a, b in dict(TABLE=table(), RATIOS=ratio_table(), HOURS=f"{c['slicer']['hours']:.1f}", GRAMS=f"{c['slicer']['grams']:.0f}").items(): t = t.replace("{{" + a + "}}", b)
+    open(HERE + "/GARDEN_PULL_TEST.md", "w").write(t)
+    h = subprocess.run(["pandoc", "-f", "markdown-tex_math_dollars-citations-implicit_figures", "-t", "html"], input=t, capture_output=True, text=True, check=True).stdout.replace('src="img/', f'src="file://{HERE}/img/')
+    import re; h = re.sub(r"<colgroup>.*?</colgroup>", "", h, flags=re.S)
+    pdf(f"<!DOCTYPE html><meta charset=utf-8><title>Garden pull test</title><style>{CSS}</style>{h}", HERE + "/GARDEN_PULL_TEST.pdf"); pdf(form(), HERE + "/PULL_FORM.pdf")

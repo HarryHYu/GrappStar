@@ -402,6 +402,12 @@
    "marked_N": 49
   }
  },
+ "strength_blades_MPa": {
+  "plate_at_the_holes": 8.5,
+  "flat_plough_blade": 5.5,
+  "folded_plough_blade": 9.9,
+  "plough_arm_pulled_sideways_to_itself": 1.8
+ },
  "ratios": {
   "long_screw/wide_screw": {
    "sand_dry": {

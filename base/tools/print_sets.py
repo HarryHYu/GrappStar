@@ -10,6 +10,7 @@ The stages (tools/stages.py) stay the way to TEST the machine step by step. This
 
     GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets plan hand     only the packing of these sets
     GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets hand soft     packs, writes, checks, slices, draws (no name: all)
+    GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets keys          the short print that tries the bearings' keys first
     GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets howto         the two building sheets (after tools.stages)
 
 Packing: outlines on a 2 mm grid, 24 directions, biggest first, many shuffled tries at once (one process per core).
@@ -43,7 +44,7 @@ FLAT = ("frame_deck_1", "launch_side_l", "launch_side_r")                 # near
 EITHER = ("frame_deck_2", "hand_crank", "safety_bar", "spring_pin", "bearing_key", "square_block", "launch_drive_gear", "launch_big_gear", "launch_spacer_big", "launch_spacer_drive",
           "winch_bushing", "winch_collar", "winch_drum")                   # low and wide: these stick without a brim too
 NEED_BRIM = ("launch_carriage", "launch_rail_front", "launch_rail_rear", "winch_shaft", "drum_shaft")
-WORDS = dict(frame_ebay="the electronics box", frame_ebay_lid="the lid of the box", frame_ebay_esp_clamp="the small bar for the computer board",
+WORDS = dict(key_try_ring="ring with a pocket", key_try_plug="plug with a rib", frame_ebay="the electronics box", frame_ebay_lid="the lid of the box", frame_ebay_esp_clamp="the small bar for the computer board",
              frame_deck_1="the big deck tile", frame_deck_2="the small deck tile", motor_cover="the new cover", motor_disc="the drive disc",
              motor_puck="the loose ring", motor_shaft="the motor shaft", motor_pinion="the small gear", motor_plate="the motor plate",
              drum_coupler="the main gear", drum_shaft="the main shaft", launch_side_l="the left side plate", launch_side_r="the right side plate",
@@ -440,11 +441,47 @@ def howto():
         print("written:", g["out"], ns, "screws", ni, "inserts")
 
 
+def try_keys():
+    """0_try_the_keys_first: one short print before the first long plate. Both seats of the steel bearing, cut out of the real parts, and the two loose keys (D69)."""
+    from cad.parts import coupon_base as C
+    from tools import stages as S
+    P = S._P()
+    its = [K.Item("key_try_ring", C.key_try_ring(P), tf.Rx(180)), K.Item("key_try_plug", C.key_try_plug(P), tf.I4), K.Item("bearing_key", C.key_solid(), tf.I4, 2)]
+    for i in its:
+        r = K.print_checks(i)
+        assert not r["fails"], (i.name, r["fails"])
+    p, = pack(its, True, 8, "0_try_the_keys_first_PLA", "PLA")
+    f = K.write_plate(p, OUT)
+    sl = K.slice_3mf(f, "PLA", "100 %", brim=BRIM)
+    assert sl["ok"] and not sl["warnings"] and sl["time_h"] < 1.0, sl
+    picture(p, os.path.join(OUT, "pictures", p.name + ".jpg"))
+    print(p.name, sl["time_h"], "h", sl["grams"], "g", sl["remarks"])
+    from PIL import Image
+    crop = os.path.join(OUT, "pictures", "try_the_keys_parts.jpg")
+    Image.open(os.path.join(OUT, "pictures", p.name + ".jpg")).crop((380, 420, 1120, 1060)).save(crop, quality=90)
+    key = os.path.join(OUT, "pictures", "try_the_keys_noses.jpg")
+    S._key_picture(key)
+    import shutil
+    import tempfile
+    d = tempfile.mkdtemp()
+    K.sheet(os.path.join(d, "TRY_THE_KEYS_FIRST.pdf"), "Try the keys first: 50 minutes", [
+        ("p", "Print **0_try_the_keys_first_PLA_with_brim** (folder \"ready\", 50 minutes, 20 g) before the first long plate. You need one of the two steel one-way bearings. Take the skirt off all four pieces."),
+        ("n", ["**Key.** Hold the wide nose of a key to the slot on the outside of the bearing. It goes in: use that side. It does not: turn the key round, the narrow nose fits. Neither fits, or there is no slot: stop, send a photo with a ruler.",
+               "**Ring.** Key into the pocket from inside, that nose to the middle. Push the bearing in with your thumbs, its slot over the nose. It goes in by hand, the last bit a little harder, and the bearing cannot turn in the ring.",
+               "**Plug.** Push it into the hole of the bearing, its rib in the slot. By hand. Hold the ring and turn the plug: one way it slips, the other way it grips."]),
+        ("p", "**All three good:** print plate 1. **Too tight:** file the two broad sides of the key or the two sides of the rib, never a nose and never the top of the rib. Still tight: do not print plate 1, send a photo."),
+        ("p", "**Write down:** wide or narrow nose. The second bearing is probably the same, try it too."),
+        ("img", key, 120, "The same key (red) for both kinds of bearing."), ("img", crop, 90, "What is on the plate.")])
+    shutil.copy(os.path.join(d, "TRY_THE_KEYS_FIRST.pdf"), OUT)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["plan"]:
         plan(a[1:] or None)
     elif a[:1] == ["howto"]:
         howto()
+    elif a[:1] == ["keys"]:
+        try_keys()
     else:
         make(a or None)

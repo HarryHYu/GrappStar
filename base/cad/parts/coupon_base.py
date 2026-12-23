@@ -83,6 +83,22 @@ def key_solid():
     return BR.csk20_key()
 
 
+def key_try_ring(P):
+    """The bearing's seat with its pocket and its lip, cut out of the real drive gear (the big gear's seat is the same shape), thin outside."""
+    import launch_d54 as D
+    ym = D.SPR1_Y[0] - 0.5 - D.MOUTH
+    keep = cyl(26.2, 40.0, z=ym - 1.0) + (cyl(D.KEY_BOSS_R_DRIVE + 1.6, 40.0, z=ym - 1.0) ^ box(15.0, 40.0, -8.0, 8.0, ym - 1.0, 40.0))
+    return prim.tidy(D.drive_gear_solid(P) ^ keep)
+
+
+def key_try_plug(P):
+    """The seat for the bearing's inner ring with its rib, cut out of the real gear axle (the launch sleeve has the same rib), on a small handle. Hollow."""
+    import launch_d54 as D
+    y0, y1 = D.SPR2_Y
+    s = D.gear_stub_solid(P) ^ box(-13.1, 13.1, -13.1, 13.1, y0 - 3.2, y1 + 2.0)
+    return prim.tidy((s + cyl(15.0, 3.0, z=y0 - 6.0)) - cyl(6.0, 40.0, z=y0 - 20.0))
+
+
 def screw_block_solid():
     """Block with two 2.6 mm holes for screws straight into the plastic, as most of the base has them, and a rib like the lugs of the
     side plates (a square standing on its corner)."""

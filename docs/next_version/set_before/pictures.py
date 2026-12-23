@@ -13,7 +13,7 @@ def kit(dz, bottle=False):
     return o+([("bottle", cyl(42, Z_TRAY+TRAY+dz+.2, Z_TRAY+TRAY+dz+250))] if bottle else [])
 def halfcut(ms): b = box(-200, 200, -200, 0, -200, 700); return [(k, cut(m, b)) for k, m in ms]
 def parts_():
-    P = printed(); f = plt.figure(figsize=(15, 8)); names = dict(screw="screw, with its break-off stand", eye="eye for the line", handle="handle", coupler="coupler", rail="rail (2)", base="foot", carriage="carriage", motor_floor="floor of the motor box")
+    P = printed(); P.pop('screw_long_point'); f = plt.figure(figsize=(15, 8)); names = dict(screw="screw, with its break-off stand", eye="eye for the line", handle="handle", coupler="coupler", rail="rail (2)", base="foot", carriage="carriage", motor_floor="floor of the motor box")
     for i, (k, m) in enumerate(P.items()):
         ax = f.add_subplot(2, 4, i+1, projection="3d"); e = m.extents.max()/2+2; c = m.bounds.mean(0); draw(ax, [(k, m)], [(q-e, q+e) for q in c], (28, -55), 1.35); ax.set_title(names[k], fontsize=13, y=.93)
     f.subplots_adjust(0, 0, 1, .97, 0, 0); f.savefig(HERE+"/img/parts.png", dpi=110); plt.close(f)
@@ -23,7 +23,11 @@ def together():
         ax = f.add_axes([-.10+.33*i-(.03 if cutit else 0), -.02, .6, .96], projection="3d"); ms = kit(dz, bottle=not cutit); ms = halfcut(ms) if cutit else ms
         draw(ax, ms, [(-75, 75), (-75, 75), (-105, 480)] if not cutit else [(-65, 65), (-65, 65), (-105, 230)], (12, -62) if not cutit else (4, -90), 1.12 if not cutit else .98, dict(bottle=.25)); ax.patch.set_alpha(0); f.text(.19+.32*i, .955, t, ha="center", fontsize=13)
     f.legend(handles=[Patch(color=COL[k], label=n) for k, n in (("base", "foot"), ("rail", "rails"), ("carriage", "carriage"), ("motor_floor", "floor of the motor box"), ("motor", "drill motor"), ("coupler", "coupler"), ("screw", "screw"), ("bottle", "1.5 litre bottle"))], loc="lower center", ncol=8, frameon=False, fontsize=11); f.savefig(HERE+"/img/together.png", dpi=110); plt.close(f)
+def points():
+    f = plt.figure(figsize=(7, 7)); L = [(-20, 20), (-20, 20), (-104, 30)]
+    for i, (k, t) in enumerate((("short", "SHORT point: print first"), ("long", "LONG point: the cure"))): ax = f.add_axes([-.05+.45*i, -.02, .65, .95], projection="3d"); draw(ax, [("screw", screw(k))], L, (10, -60), 1.15); ax.patch.set_alpha(0); f.text(.27+.45*i, .94, t, ha="center", fontsize=13)
+    f.savefig(HERE+"/img/points.png", dpi=110); plt.close(f)
 def pull():
     f = plt.figure(figsize=(13, 5)); ax = f.add_subplot(121, projection="3d"); draw(ax, [("screw", screw()), ("eye", eye())], [(-35, 45), (-40, 40), (-105, 32)], (14, -60), 1.4); ax.set_title("For the pull: slide away, eye over the head", fontsize=12)
     ax = f.add_subplot(122, projection="3d"); draw(ax, [("screw", screw()), ("handle", handle()), ("eye", eye())], [(-60, 60), (-40, 40), (-105, 32)], (24, -60), 1.4); ax.set_title("By hand: in to the right, out to the left", fontsize=12); f.subplots_adjust(0, 0, 1, .93, 0, 0); f.savefig(HERE+"/img/pull.png", dpi=110); plt.close(f)
-if __name__ == "__main__": [dict(parts=parts_, together=together, pull=pull)[k]() for k in (sys.argv[1:] or ("parts", "together", "pull"))]
+if __name__ == "__main__": [dict(points=points, parts=parts_, together=together, pull=pull)[k]() for k in (sys.argv[1:] or ("parts", "together", "pull", "points"))]

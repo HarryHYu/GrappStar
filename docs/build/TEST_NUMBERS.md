@@ -22,7 +22,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Stop: thin stick and dart's drill, both | **5 kg** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, ONE_MORNING.md, core.js, analyse.py |
 | Stop: dart's drill without its nail | **1.5 kg** | GARDEN_PULL_TEST.md, PULL_FORM.pdf |
 | Stop: two fork screws, plain plastic / with steel rods | **1.5 / 4 kg** | GARDEN_PULL_TEST.md, ANCHOR_B.md |
-| Stop: screws set before the crossing | **5 kg** | set_before/TEST_SHEET.md, KIT.md |
+| Stop: screws set before the crossing, short / long point | **5 / 3 kg** | set_before/TEST_SHEET.md, set_before/TEST_SHEET.pdf, KIT.md |
 | Stop: wooden stick | **20 kg** | T9_stick.md, WEEKEND_TEST.md |
 | Most push on a drill in the hand | **1 kg** | BITE_TEST.md, BITE_TEST.pdf, TODAY.md, TODAY.pdf, DRILL_ENDS_TEST.pdf |
 | Drill test, yes: past | **2 cm** | BITE_TEST.md, BITE_TEST.pdf, TODAY.md, TODAY.pdf, DRILL_ENDS_TEST.pdf, T1_drill_bite.md, T1_drill_bite.pdf, enter_words.js, schema.json, PLAN_YES.md, THREE_DOORS.pdf, TEST_PLAN.md, KEDGE_round10_run_sheet.pdf |

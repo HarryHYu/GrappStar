@@ -64,6 +64,7 @@ S = "base/print_sets/"
 SIX = ["frame", "cover_top", "cover_belly", "righting_leg", "drill_leg_?_auger"]          # the dart's six parts with a brim, named as in the file
 TABLE = [
     # file                                                        plastic    brim     supports  (walls 4, infill 100 unless said otherwise)
+    Job(S + "0_try_the_keys_first_PLA_with_brim.3mf",             "PLA",     "plate"),
     Job(S + "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf",        "PLA",     "plate"),
     Job(S + "1_launcher_by_hand_PLA_2_of_7.3mf",                  "PLA"),
     Job(S + "1_launcher_by_hand_PLA_3_of_7.3mf",                  "PLA"),
@@ -644,7 +645,7 @@ def order(D):
     from tools import after_each_plate as A
     nr = {f + ".3mf": str(i + 1) for i, (_, f) in enumerate(A.ORDER)}
     assert set(nr) <= set(D), set(nr) - set(D)
-    return {n: nr.get(n, "any" if n.startswith("3_dart") else "later") for n in D}
+    return {n: nr.get(n, "first" if n.startswith("0_") else "any" if n.startswith("3_dart") else "later") for n in D}
 
 
 def sheet():
@@ -656,25 +657,28 @@ def sheet():
     rows = [["Order", "File", "Plastic", "Time", "Weight"]]
     wait, nr = [], order(D)
     for n, r in D.items():
+        if n.startswith("0_"):                      # has its own sheet and stands above the table's order
+            continue
         w = [x for x in r.get("warnings", []) if not any(k in x for k, _ in SEEN)]
         rows.append([nr[n], n.replace(".3mf", "") + (" **(wait)**" if w else ""), r["plastic"], h(r["time_h"]), f"{r['grams']:.0f} g"])
         wait += [n] if w else []
-    b = [("p", "Use the files in the folder **ready**. All settings are inside. You choose the roll and press print.")]
+    b = [("p", "Use the files in the folder **ready**: every setting is inside. You choose the roll and press print.")]
     if wait:
         b.append(("box", "Do not print the files marked **(wait)** yet: a small piece of one part starts in the air. Wait for the new file."))
     b += [("n", ["**Open.** Drag the file onto the window of Bambu Studio. If it asks what to do, choose **Open as project**. Never \"Import geometry only\": that throws the settings away.",
                  "**Look, change nothing.** On the left: printer **Bambu Lab X2D 0.4 nozzle**, one filament of the type in the table. Do not press Arrange or Auto orient, do not sync the filaments. "
-                 "The plate is set to **Textured PEI Plate**. Only if you use another plate, choose yours.",
-                 "**Label of the PLA roll says Bambu PLA Basic?** Choose that instead of Generic PLA: plate 1 of 7 then says about 8 h 55. Any other brand: leave Generic PLA.",
-                 "**Slice.** Press **Slice plate**. Time and weight must be close to the table. If not, something was changed: close without saving and open the file again.",
+                 "Plate: **Textured PEI Plate**, or yours. **The PLA roll says Bambu PLA Basic?** Choose that instead of Generic PLA (plate 1 of 7: 8 h 55).",
+                 "**Slice.** Press **Slice plate**. Time and weight must be close to the table. If not: close without saving, open the file again.",
                  "**Print.** Press **Print plate**, choose the printer, click the filament and pick the slot or spool with the right plastic. It must feed the **main nozzle**. Send."]),
           ("t", rows, [16, 98, 19, 20, 19]),
-          ("p", "**Print in the order of the first column**, not by the numbers in the names. **BOOK_1_launcher_by_hand** shows what to clean, check, build and test after every plate."),
+          ("p", "**Print in the order of the first column.** Before all: **0_try_the_keys_first** (50 min). **BOOK_1_launcher_by_hand** shows what to do after every plate."),
           ("p", "**A yellow note that is fine:** \"launch_carriage has floating cantilever\". Any other note about a part that floats: do not print, send a photo of the screen."),
-          ("b", ["**Soft TPU:** spool outside, not in the AMS. The roll must be dry.",
-                 "**Black PPA-CF:** only with a **hardened** nozzle. Spool outside, not in the AMS. Dry the roll first (heatbed 110 to 120 C, 12 hours, never the kitchen oven), thin coat of glue stick on the plate, door and lid closed. First print the small piece of the page BLACK_PLASTIC. "
-                 "A note about brittle plastic is normal.",
-                 f"Checked with Bambu Studio {next(iter(D.values())).get('program', '')}. **It says the file is from a newer version:** update it. Times are calculated, nothing is printed yet."])]
+          ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry.",
+                 "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Not through the AMS, it breaks in the tube: spool outside, main nozzle. Dry the roll first, keep door and lid closed. "
+                 "**Dry: 12 h on the heatbed at 110 to 120 C**, not the kitchen oven. Thin coat of **glue stick** on the plate. First print the small piece of the page BLACK_PLASTIC. "
+                 "The program shows a note that this plastic is brittle: that is normal.",
+                 "**The program says the file is from a newer version:** update Bambu Studio first. "
+                 f"(Checked: {next(iter(D.values())).get('program', '')}.) Nothing is printed yet."])]
     with tempfile.TemporaryDirectory() as d:
         K.sheet(os.path.join(d, "s.pdf"), "How to open and print the ready files", b)
         shutil.copy(os.path.join(d, "s.pdf"), os.path.join(REPO, READY, "HOW_TO_OPEN_AND_PRINT.pdf"))

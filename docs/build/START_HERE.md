@@ -6,21 +6,23 @@
 
 | Plate | Now? |
 |---|---|
-| garden test plate, [`GARDEN_PULL_TEST_plate_PLA.3mf`](../next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf) | **yes, first** |
+| garden test plate, [`GARDEN_PULL_TEST_plate_PLA.3mf`](../next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf) | **yes, first** (about 5 h) |
 | white card, dart's soft parts, launcher's soft parts | yes |
-| by hand 1 of 7, by hand 6 of 7, black file 5, the small fit test | **wait for new files.** The ribs for the two steel bearings are drawn too wide (6 mm, the maker's table says 3) and too tall |
-| by hand 2 of 7 | **wait for the new file.** The rim for the big computer (Jetson) has no room to spare |
-| by hand 3, 4, 5 and 7 of 7 | only after all checks of by hand 1 are good, and after the answer to the photo of the five things |
+| the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **yes, the first launcher print** (50 minutes, 20 g), with its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
+| by hand 1 of 7 | when the keys fit |
+| by hand 2 to 7 of 7 | only after all checks of by hand 1 are good, and after the answer to the photo of the five things |
 | motor side, four plates | after BOOK_1, and after the answer to the photo of the five things |
+| the fit test, [`1a`](../../base/stages/1_fit_test/1a_fit_test_PLA.3mf) (4 h 20, 124 g) and 1b (black) | before the first black launcher part. Sooner if plate 1 is too tight |
+| black file 5 | after BOOK_1 is finished, and after the fit test. It goes in before the first spring |
 | after motor photos, black file 6 | wait for the photos of the motor |
 
-When the new files are there, [`TODAY_2.pdf`](TODAY_2.pdf) starts the first big plate.
+[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the first big plate. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 6 for HALF and NO).
 
 State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 
 ## 1. Print these
 
-Look at the table above first: some of these files wait. All files in the folder `ready` open the same way: drag the file into Bambu Studio, choose "Open as project", change nothing, slice, print. Every setting is inside. (Row 3 is the exception: choose printer X2D, 0.4 nozzle, white PLA, 0.2 mm yourself.) One page shows how: [`HOW_TO_OPEN_AND_PRINT.pdf`](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf).
+Look at the table above first: it says when. All files in the folder `ready` open the same way: drag the file into Bambu Studio, choose "Open as project", change nothing, slice, print. Every setting is inside. (Row 3 is the exception: choose printer X2D, 0.4 nozzle, white PLA, 0.2 mm yourself.) One page shows how: [`HOW_TO_OPEN_AND_PRINT.pdf`](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf).
 
 | | File | Material | Weight | Time | What it is for |
 |---|---|---|---|---|---|
@@ -31,14 +33,14 @@ Look at the table above first: some of these files wait. All files in the folder
 | 5 | [`2_launcher_soft_parts_TPU`](../../base/print_sets/ready/2_launcher_soft_parts_TPU.3mf) | TPU | 51 g | 3 h 55 | two soft bumpers, two soft fingers |
 | 6 | [`3_launcher_motor_side_PLA`](../../base/print_sets/ready), four plates | PLA | 1.3 kg | 33 h | gears, stands, electronics box |
 | 7 | [`4_launcher_after_motor_photos_PLA`](../../base/print_sets/ready/4_launcher_after_motor_photos_PLA.3mf) | PLA | 0.21 kg | 5 h 25 | **waits for the photos of row 3**: the parts that touch the wiper motor, and four small helpers for its first test |
-| 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready/5_launcher_strong_parts_PPACF_with_brim.3mf) | PPA-CF | 0.46 kg | 21 h 45 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. They go in **before the first spring** |
+| 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready/5_launcher_strong_parts_PPACF_with_brim.3mf) | PPA-CF | 0.46 kg | 21 h 50 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. They go in **before the first spring** |
 | 9 | [`6_motor_strong_parts_PPACF`](../../base/print_sets/ready/6_motor_strong_parts_PPACF.3mf) | PPA-CF | 0.12 kg | 5 h 20 | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
 **The best order for row 4 and 5 is not the order of the numbers.** By hand plate 1, then the soft bumpers, then by hand 6, 4, 3, 7, 5 and 2. So the winch works after the first night and the gears turn after 25 hours instead of 59. The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
 
 **Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Say so in the chat before you start. Make nothing lighter by yourself: every part stays at 100 % (a newer sum of 24 December 2026 shows that a light deck tile without solid blocks is too weak). The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the books one folder higher: BOOK_1, then [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf), and [`BOOK_3_springs_and_shots.pdf`](../../base/print_sets/BOOK_3_springs_and_shots.pdf) for later. The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
 
-**Too much at once?** The same launcher is in [`base/stages`](../../base/stages) in 24 smaller files, with a small fit test first (`1a_fit_test_PLA`, 4 h 15). If a hole or a gap comes out wrong on the first launcher plate, stop there and send a photo: one number changes all of them.
+**Too much at once?** The same launcher is in [`base/stages`](../../base/stages) in 24 smaller files, with a small fit test first (`1a_fit_test_PLA`, 4 h 20). If a hole or a gap comes out wrong on the first launcher plate, stop there and send a photo: one number changes all of them.
 
 **The dart's fit test was skipped.** That is fine for a plastic test build. If parts are too tight or too loose, write down which ones; the numbers are then changed before the strong plastic is printed. [`1_dart_fit_test_PLA.3mf`](../../kedge/pack_v37/1_dart_fit_test_PLA.3mf) (3 h 30) still shows the right gaps if you want them sooner.
 

@@ -10,6 +10,7 @@ import functools
 import json
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +41,7 @@ FACTS = [
     ("Stop: thin stick and dart's drill, both", (5,), "kg", [(GT, rf"Stop thin stick and drill both at {X} kg"), (GP, rf"Stop thin stick and drill both at {X} kg"), (GT, rf"thin stick: already at {X} kg"), (MORN, rf"Then stop \*\*both\*\* at {X} kg"), (N + "anchor_tests/results/core.js", r'"thin stick": (\d+)'), (N + "anchor_tests/analyse.py", r'"thin stick"\): ([\d.]+)')]),
     ("Stop: dart's drill without its nail", (1.5,), "kg", [(GT, rf"Without a nail stop at {X} kg"), (FORM, rf"only with the nail inside, {X} kg without")]),
     ("Stop: two fork screws, plain plastic / with steel rods", (1.5, 4), "kg", [(GT, rf"\*\*Stop at {X} kg\*\*, the plastic[\s\S]*?Then you may pull to {X} kg"), (N + "anchor_b/ANCHOR_B.md", rf"\*\*Stop at {X} kg, plastic breaks[\s\S]*?steel rod inside each screw: {X} kg")]),
-    ("Stop: screws set before the crossing", (5,), "kg", [(SET, rf"Pull with {X} kg at most"), (SET, rf"Stop at {X} kg and write"), (N + "set_before/KIT.md", rf"So PLA stops at {X} kg")]),
+    ("Stop: screws set before the crossing, short / long point", (5, 3), "kg", [(SET, rf"Pull with {X} kg at most, with the long point {X} kg"), (N + "set_before/TEST_SHEET.pdf", rf"Pull with {X} kg at most, with the long point {X} kg"), (N + "set_before/KIT.md", rf"at the {X} kg stop")]),
     ("Stop: wooden stick", (20,), "kg", [(T9, rf"Never over {X} kg"), (T9, rf"It still holds at {X} kg"), (WEEK, rf"It still holds at {X} kg")]),
     ("Most push on a drill in the hand", (1,), "kg", [(BT, rf"Never push harder than {X} kg"), (BP, rf"Never push harder than {X} kg"), (TODAY, rf"Never push harder than {X} kg"), (TODAYP, rf"Never push harder than {X} kg"), (DE, rf"Never push harder than {X} kg")]),
 
@@ -128,6 +129,12 @@ def text(f):
     return t if f.endswith((".json", ".js", ".py")) else re.sub(r"[ \t]*\n[ \t]*", " ", t)
 
 
+@functools.lru_cache(None)
+def left_out(f):
+    """A small checkout (the check on GitHub) has only some folders. True: git knows this paper, it is only not here. A paper that was thrown away or renamed is not left out."""
+    return not os.path.exists(os.path.join(ROOT, f)) and subprocess.run(["git", "-C", ROOT, "ls-files", "-t", "--error-unmatch", f], capture_output=True, text=True).stdout.startswith("S")
+
+
 def number(s):
     s = s.strip().lower()
     return float(WORD[s]) if s in WORD else float(s.rstrip("."))
@@ -141,13 +148,17 @@ def read(f, pattern):
 def problems(facts=FACTS):
     out = []
     for name, value, unit, places in facts:
-        want, seen = tuple(float(v) for v in value), []
+        want = tuple(float(v) for v in value)
         for f, p in places:
+            if left_out(f):
+                continue
+            if not os.path.exists(os.path.join(ROOT, f)):
+                out.append(f"{name}: {f} is gone")
+                continue
             got = read(f, p)
             if not got:
                 out.append(f"{name}: {f} does not say it any more (looked for: {p})")
             for g in got:
-                seen.append((f, g))
                 if not (g == want or len(g) < len(want) and set(g) <= set(want)):
                     out.append(f"{name}: should be {show(value, unit)}, but {f} says {' / '.join(f'{x:g}' for x in g)}")
     return out
@@ -173,7 +184,7 @@ def test_all_papers_say_the_same():
 
 
 def test_no_old_rule_is_left():
-    bad = [f"{f}: '{m.group(0)}' ({why})" for f in PAPERS for p, why in OLD for m in [re.search(p, text(f))] if m]
+    bad = [f"{f}: '{m.group(0)}' ({why})" for f in PAPERS if not left_out(f) for p, why in OLD for m in [re.search(p, text(f))] if m]
     assert not bad, "\n" + "\n".join(bad)
 
 

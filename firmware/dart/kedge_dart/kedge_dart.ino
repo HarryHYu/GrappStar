@@ -1,4 +1,4 @@
-// KEDGE dart firmware v4.7 for the v37 dart (also runs v35 and v36)  (Seeed XIAO ESP32S3)
+// KEDGE dart firmware v4.8 for the v37 dart (also runs v35 and v36)  (Seeed XIAO ESP32S3)
 // Control logic lives in kedge_logic.h (unit-tested on a PC: ../test/test_logic.cpp). This file is the hardware glue.
 // Full API: ../API.md. Wiring: ../WIRING.md. First flash and tests: ../BENCH_TEST.md.
 //
@@ -197,7 +197,7 @@ void scanI2C() {
   say(String(n) + " device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).");
 }
 void help() {
-  say("KEDGE v4.7 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out");
+  say("KEDGE v4.8 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out");
   say("space/s STOP  +/- speed  i current  b attitude  z I2C scan  p status  f flight log  a auto-anchor  r release  A arm");
 }
 

@@ -4,6 +4,7 @@ import time
 import pytest
 
 from grappstar import cli
+from grappstar.comms.mock_base import FW
 
 
 def test_selftest():
@@ -17,7 +18,7 @@ def test_base_via_pty(capsys):
         assert cli.main(["base", "ping", "--port", mb.pty_path]) == 0
         assert '"ok": true' in capsys.readouterr().out
         assert cli.main(["base", "cmd", '{"cmd": "get", "key": "fw"}', "--port", mb.pty_path]) == 0
-        assert "base-3.0.4" in capsys.readouterr().out
+        assert FW in capsys.readouterr().out
     finally:
         mb.stop()
 
@@ -87,6 +88,7 @@ def test_settings_example_fits_the_options():
         assert cli.main(["serve", "--sim"]) == 0
     assert set(ex) <= set(seen), set(ex) - set(seen)
     assert ex["range_m"] == seen["range_m"] == MissionConfig().range_m == 0
+    assert ex["tip_pull_n"] == seen["tip_pull_n"] == MissionConfig().tip_pull_n == 0
     assert ex["tow_limit"] == seen["tow_limit"] == MissionConfig().tow_limit_n
     assert cli.HOST_TIMEOUT_S == MissionConfig().host_timeout_s
 
@@ -169,7 +171,7 @@ def test_base_console_one_connection_shows_tel_and_sends_commands():
         time.sleep(1.5)
         text = out.getvalue()
         assert "TEL state=" in text and "REPLY" in text and "ERROR" in text
-        assert '"val": "base-3.0.4"' in text
+        assert f'"val": "{FW}"' in text
         assert "EVENT" in text or '"ok": true' in text
         assert text.count("REPLY") == 3                # "stop" after quit is never sent
     finally:

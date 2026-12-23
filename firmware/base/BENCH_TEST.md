@@ -13,7 +13,8 @@ assembled base, from rubber bands to three springs. The geometry and the safety 
 - Keep `{"id":9,"cmd":"stop"}` ready to paste. In a hurry any line with the word stop in it stops the motor, also a bare `stop`.
 
 Commands go into the Arduino Serial Monitor (line ending "Newline"), one line each. On the Jetson: `sudo systemctl stop grappstar`,
-then `python3 -m grappstar base console`, where `jog dir=-1 ms=500` or a bare `stop` is enough.
+then `python3 -m grappstar base console`, where `jog dir=-1 ms=500`, `cal seated`, `set springs 1` or a bare `stop` is enough. The Serial Monitor
+does not know these short ones: there `cal seated` is `{"id":1,"cmd":"cal","what":"seated"}`.
 
 ## Part 1: electronics and bare motor
 
@@ -46,7 +47,7 @@ measurement can be far off (its maker allows 3 to 14 thousand to one where the s
 
 ## Part 2: the assembled base
 
-Do them in this order. Before every `cock`: safety glasses on, the free zone clear (15 x 10 m, on a hard floor with three springs 20 m long; only the person at
+Do them in this order. Before every `cock`: safety glasses on, the free zone clear (20 x 10 m, 15 m only in front of a solid end, see the test day card; only the person at
 the crank beside the launcher, behind a board), and the dart or the dummy lies in the launcher, tied to the line. Only with the rubber bands of part B the launcher stays empty. **From the moment you
 send `cock` the launcher counts as loaded, and only a shot empties it.**
 
@@ -119,9 +120,9 @@ For every shot:
 
 | Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far |
 |---|---|---|---|---|
-| 1 | about 60 s | about 3.5 | about 20 s, up to two minutes | 2 m |
-| 2 | about 60 s | about 4.5 | about 11 s | 4.4 m |
-| 3 | about 60 s | about 6 | about 11 s | 6 m |
+| 1 | about 60 s | about 3 | about 20 s, up to two minutes | 1.7 m |
+| 2 | about 60 s | about 4 | about 11 s | 3.5 m |
+| 3 | about 60 s | about 5 | about 11 s | 4.8 m |
 
 These numbers come from the simulation with a guessed motor: write your own beside them. Stop and send them if `peak_a` is
 over 7 with three springs, if the motor gets too hot to touch, or if anything creaks. A `FAULT` `OVERCURRENT` "wiper over 8.0 A"

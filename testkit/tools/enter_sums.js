@@ -251,9 +251,9 @@ function doT2(rows, t0, stick) {
   groups(all, "soil_no", "soil_kind", "anchor", "leg", "rope").forEach(([[no, kind, anchor, leg, rope], g]) => {
     const pulled = g.filter(q => "n2" in q), both = pulled.every(q => "n1" in q), whole = pulls(pulled, 2), is = (...w) => q => w.indexOf(q.stopped_by) >= 0;
     const o = Object.assign({ soil_no: no, soil: kind, anchor, leg, rope, deg: mean(g.map(q => q.deg)), n: g.length, date: dates(g), days: daysOf(g), number: both ? 1 : 2 }, both ? pulls(pulled, 1) : whole, { whole,
-      two: both && pulled.some(q => "peak5_kg" in q), one_number: pulled.filter(q => !("peak5_kg" in q)).length, stopped_early: pulled.filter(q => !("peak5_kg" in q) && !q.open2 && (q.slide_mm || 0) < 550).length,
+      two: both && pulled.some(q => "peak5_kg" in q), one_number: pulled.filter(q => !("peak5_kg" in q)).length, stopped_early: pulled.filter(q => !("peak5_kg" in q) && !q.open2 && (q.slide_mm || 0) < 1150).length,
       places: {}, fail: count(g.filter(is(...NO_PULL, "broke")).length, g.length), short: g.filter(is("arms_short")).length,
-      nose: count(pulled.filter(is("nose_up")).length, pulled.filter(is("nose_up", "slid", "moved_60")).length),
+      nose: count(pulled.filter(is("nose_up")).length, pulled.filter(is("nose_up", "slid", "moved_120")).length),
       free: anchor === "dart" ? count(g.filter(q => q.came_free === "yes").length, g.filter(q => q.came_free === "yes" || q.came_free === "no").length) : null, g, pulled });
     [1, 2].forEach(k => { o.places[k] = g.map(q => NO_PULL.indexOf(q.stopped_by) >= 0 ? [0, false] : [q["n" + k], q.stopped_by === "limit" && !!q["open" + k]]); });
     const w = anchor === "dart" ? P.MODEL.pull_n[kind] : null, x = o.x, held = o.held;

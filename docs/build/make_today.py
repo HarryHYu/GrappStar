@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""The two pages that come first: TODAY (now, no launcher part is printed) and TODAY_2 (goes out when the new launcher files are there).
+
+    kedge/.venv/bin/python docs/build/make_today.py          writes TODAY.md, TODAY.pdf, TODAY_2.md, TODAY_2.pdf in docs/build
+
+One page each, black Liberation Sans or Arial, one picture for each job. Time and weight of the first plate come from base/print_sets/ready/ready.json,
+its picture from base/print_sets/pictures. Needs playwright. The words are here: change them here, never in the four files."""
+import html
+import json
+import os
+import re
+import shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+PLATE = "1_launcher_by_hand_PLA_1_of_7_with_brim"
+CARD = "base/stages/0_measuring_card/measuring_card.3mf"
+GARDEN = "docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf"
+BITE = "docs/next_version/drill_bite/BITE_TEST.pdf"
+GARDEN_MD = "docs/next_version/anchor_tests/GARDEN_PULL_TEST.md"
+
+
+def words():
+    r = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[PLATE + ".3mf"]
+    m = 5 * round(r["time_h"] * 12)
+    t, g = f"{m // 60} h {m % 60:02d}", f"{r['grams']:.0f} g"
+    for f in (CARD, GARDEN, BITE, f"base/print_sets/ready/{PLATE}.3mf"):
+        assert os.path.exists(os.path.join(ROOT, f)), f
+    g_md = open(os.path.join(ROOT, GARDEN_MD), encoding="utf-8").read()                    # settings, time and weight as the guide of the garden test says them
+    for w in ("**0.28 mm**", "**4 walls**", "**15 % grid**", "**brim 5 mm**", "**no supports**", "**3.7 hours and 121 g**"):
+        assert w in g_md, ("the guide of the garden test has changed", w)
+    now = dict(
+        title="Today: one drill, two prints, five photos",
+        lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
+        lead2="No battery, no springs, no soldering, no measuring. **Print no launcher part today.**",
+        jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
+               ["Take one printed drill of the dart, a ruler, a phone. No motor.",
+                "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
+                f"The sheet with the table: `{BITE}`"]),
+              ("Print the garden plate", ("garden_pieces.png", "The eight pieces for the garden test"),
+               [f"File: `{GARDEN}`", "Open it in Bambu Studio. Printer X2D, 0.4 nozzle, plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports. Turn nothing. Print.",
+                "About 5 hours and 190 g. (15 % grid also works: 3.7 hours, 121 g.)"]),
+              ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
+               [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.",
+                 "Put a ruler beside them.", "Phone straight above, 40 cm high. One photo. You measure nothing."]]),
+              ("After the plate: white card, four motor photos", ("motor_in_card.jpg", "The motor lies in the card"),
+               [f"File: `{CARD}`. White PLA, 0.2 mm, no supports, 1 hour.", ["Unplug the motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.",
+                 "Lay the motor in the card, open side up. The four big corner holes stay free.",
+                 "Photos from 40 cm, no flash, the whole card in the picture: from above, from the left, from the front. Do not move anything in between.",
+                 "Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card."]])],
+        done=["Drill test", "Garden plate", "Photo of five things", "White card", "Four photos"],
+        end=["**Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.",
+             "Next dry afternoon: the garden test, sheet 5 in this folder. To an adult today: sheets 1 and 10.",
+             "Printer free? The small dart plate, sheet 7: only pieces 3 and 4, no battery."],
+        small="Printing times are calculated. The pictures are drawn by a computer.")
+    two = dict(
+        title="Today: start the first big plate",
+        lead="Start one print. It runs all night.",
+        lead2="**Only when somebody told you in the chat: the new launcher files are there.** Do not use older files of by hand 1, by hand 2, by hand 6, black file 5 and the fit test: they are wrong.",
+        jobs=[("Before bed: start the plate", ("first_plate.jpg", "The seven parts of the first plate"),
+               [f"File: `base/print_sets/ready/{PLATE}.3mf`", f"Drag it into Bambu Studio. Choose **Open as project**. Change nothing. Slice. It must say about **{t} and {g}**. Is there 100 g more than that on the roll? Print.",
+                "Another number: do not print, send a photo of the screen."]),
+              ("Put these on the table for tomorrow", None,
+               ["A sharp knife, the key for the small screws, 3 small screws (M3 x 8), vaseline, a ruler, a bank card, the kitchen scale, and the two steel rings (47 mm wide, 20 mm hole)."]),
+              ("Tomorrow: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal of this week"),
+               ["Let the plate get cold. Then open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test.", "At the end you turn a crank and the drum turns along. Turn back, and the drum is free."])],
+        done=["Plate is printing", "Tools on the table"],
+        end=["**Then stop.** The next plate starts only when all checks of this one are ticked."],
+        small="Time and weight are calculated. The pictures are made by a computer.")
+    return {"TODAY": now, "TODAY_2": two}
+
+
+def md(d):
+    o = [f"# {d['title']}", "", f"**{d['lead']}**", "", d["lead2"], ""]
+    for i, (h, pic, body) in enumerate(d["jobs"], 1):
+        o += [f"### {i}. {h}", ""] + ([f"![{pic[1]}](today/{pic[0]})", ""] if pic else [])
+        for b in body:
+            o += [f"{k}. {x}" for k, x in enumerate(b, 1)] if isinstance(b, list) else [b]
+            o += [""]
+    o += ["### Done?", ""] + [f"- [ ] {x}" for x in d["done"]] + [""] + [y for x in d["end"] for y in (x, "")] + [d["small"], ""]
+    return "\n".join(o)
+
+
+CSS = """@page{size:A4;margin:10mm 14mm}*{box-sizing:border-box}body{font:11pt/1.28 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}
+h1{font-size:22pt;line-height:1.15;margin:0 0 2mm}.lead{font-size:13.5pt;font-weight:bold;margin:0 0 1mm}.l2{font-size:12pt;margin:0 0 3mm}
+.s{display:grid;grid-template-columns:1fr 56mm;gap:5mm;border-top:1.5pt solid #000;padding:2.4mm 0}.w{grid-template-columns:1fr}.big{grid-template-columns:1fr 78mm}
+h2{font-size:14pt;margin:0 0 1mm}p,ol{margin:0 0 1.4mm}ol{padding-left:5.5mm}.s img{width:100%;max-height:36mm;object-fit:contain;align-self:center}.big img{max-height:75mm}
+code{font:bold 10.5pt "Liberation Sans",Arial;overflow-wrap:anywhere}.b{border-top:1.5pt solid #000;padding-top:2.6mm}.t span{margin-right:7mm;white-space:nowrap}
+.k{display:inline-block;width:3.6mm;height:3.6mm;border:1.2pt solid #000;margin-right:2mm;vertical-align:-.4mm}small{font-size:9.5pt}"""
+
+
+def page(d):
+    def x(t):
+        t = html.escape(t, quote=False).replace("    ", " &nbsp;&nbsp; ")
+        t = re.sub(r"`([^`]+)`", lambda m: "<code>" + m[1].replace("/", "/<wbr>") + "</code>", t)
+        return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    big = len(d["jobs"]) < 4
+    o = [f"<!DOCTYPE html><html lang=en><meta charset=utf-8><title>{d['title']}</title><style>{CSS}</style><h1>{d['title']}</h1><p class=lead>{x(d['lead'])}</p><p class=l2>{x(d['lead2'])}</p>"]
+    for i, (h, pic, body) in enumerate(d["jobs"], 1):
+        o.append(f"<div class='s {'' if pic else 'w'} {'big' if big and pic else ''}'><div><h2>{i}. {h}</h2>")
+        for b in body:
+            o.append("<ol>" + "".join(f"<li>{x(q)}" for q in b) + "</ol>" if isinstance(b, list) else f"<p>{x(b)}</p>")
+        o.append("</div>" + (f"<img src='today/{pic[0]}'>" if pic else "") + "</div>")
+    o.append("<div class=b><p class=t>" + "".join(f"<span><i class=k></i>{q}</span>" for q in d["done"]) + "</p>" + "".join(f"<p>{x(q)}</p>" for q in d["end"]) + f"<small>{d['small']}</small></div>")
+    return "".join(o)
+
+
+def main():
+    from playwright.sync_api import sync_playwright
+    from pypdf import PdfReader
+    from PIL import Image
+    im = Image.open(os.path.join(ROOT, "base/print_sets/pictures", PLATE + ".jpg")).convert("RGB")      # the picture follows the drawing
+    im.thumbnail((900, 900))
+    im.save(os.path.join(HERE, "today", "first_plate.jpg"), quality=88)
+    shutil.copy(os.path.join(ROOT, "base/stages/3_winch_by_hand/img/bench.jpg"), os.path.join(HERE, "today", "winch_test.jpg"))
+    with sync_playwright() as p:
+        exe = "/opt/pw-browsers/chromium"
+        b = p.chromium.launch(**({"executable_path": exe} if os.path.exists(exe) else {}))
+        for n, d in words().items():
+            with open(os.path.join(HERE, n + ".md"), "w", encoding="utf-8") as f:
+                f.write(md(d))
+            tmp = os.path.join(HERE, f".{n}.html")
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(page(d))
+            q = b.new_page()
+            q.goto("file://" + tmp)
+            q.pdf(path=os.path.join(HERE, n + ".pdf"), prefer_css_page_size=True, print_background=True)
+            with open(os.path.join(HERE, n + ".pdf"), "r+b") as h:       # no build time in the file: the same text makes the same file
+                t = re.sub(rb"(/(?:CreationDate|ModDate) \(D:)\d{14}", rb"\g<1>20260101000000", h.read()); h.seek(0); h.write(t)
+            os.remove(tmp)
+            k = len(PdfReader(os.path.join(HERE, n + ".pdf")).pages)
+            assert k == 1, (n, "must be one page, is", k)
+            print("written", n)
+        b.close()
+
+
+if __name__ == "__main__":
+    main()

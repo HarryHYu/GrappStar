@@ -1,0 +1,14 @@
+turning masses seen at the teeth: gears 151 g, crank with sleeve 478 g
+play as drawn: 3 mm slot 4.8, 6 mm slot 4.8, WRONG nose in a 6 mm slot 11.4 mm of sled
+play printed 0.1 too thin: 3 mm slot 7.0, 6 mm slot 7.0, WRONG nose in a 6 mm slot 13.6 mm of sled
+play 0.2 too thin: 3 mm slot 9.2, 6 mm slot 9.2, WRONG nose in a 6 mm slot 15.8 mm of sled
+
+hit in times the springs' pull (103 N), hand lets go; stiffness at the teeth 100 / 190 / 400 N/mm
+  likely: as drawn, crank on, dart in                         2.4   2.9   3.8
+  printed 0.2 too thin, crank on, dart in                     2.9   3.7   4.9
+  printed 0.2 too thin, crank came off, no dart               4.5   5.8   8.0
+  wrong nose in a 6 mm slot, crank on, dart in                3.1   4.0   5.3
+  wrong nose, 0.2 too thin, crank came off, no dart           5.6   7.3  10.3
+  one spring, as drawn (times ITS pull, 34 N)                 2.9   3.8   5.1
+
+brake force in N, crank on, dart in, stiffness 190: {1: 129, 2: 221, 3: 299} as drawn; {1: 169, 2: 283, 3: 376} 0.2 too thin

@@ -70,7 +70,7 @@ The sled stops on two soft rings, the scoop flies on, blunt end first. **A line 
 
 ## 3. Checked
 
-The attack team looked twice ([second look](../../../review/attack_light/SECOND_LOOK.md)). The six points of the second look are changed in this version. Nobody has checked these last changes a third time.
+The attack team looked three times ([second](../../../review/attack_light/SECOND_LOOK.md), [third look](../../../review/attack_light/THIRD_LOOK.md)). In the third look all six points were repaired and it found no new fault. That was the 2.1 m version. The front half of the rail and the front leg of the 3.0 m one here were only checked by my own program.
 
 **In the drawing** (`check.py`), all three lengths: no clash of the standing parts and their screw heads, of sled, spring and both scoops over the whole draw and shot, with the fall of the scoop as it leaves, of the red bar, or of the crank in 12 positions. Each hook alone stops the sled after 0.75 mm.
 

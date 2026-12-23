@@ -8,8 +8,8 @@
 |---|---|---|
 | Pull needed, wheels turning slowly (0.3 x weight) | 9 N | 15 N |
 | **With a safety of 1.5** | **13 N** (1.3 kg on the scale) | **22 N** (2.2 kg) |
-| **Smallest scoop** | blade 10 x 11 cm, **61 g with coins** | blade 12 x 13 cm, **93 g with coins** |
-| Print, by Bambu Studio, no warnings | **2.6 hours, 52 g** | **3.4 hours, 79 g** |
+| **Smallest scoop** | blade 10 x 11 cm, **69 g with coins** | blade 12 x 13 cm, **104 g with coins** |
+| Print, by Bambu Studio, no warnings | **2.8 hours, 60 g** | **3.6 hours, 90 g** |
 | File | `scoop_3kg_rover_PLA.3mf` | `scoop_5kg_rover_PLA.3mf` |
 | Coins near the nose and at the line end | 4 g each | 6 g each |
 | Highest pull, 60 to 120 cm: sum C, filed edge / sum A | 24 / 31 N | 38 / 48 N |
@@ -18,6 +18,8 @@
 **So not "always".** In about 1 of 5 sands even this one skates or holds too little. It must also slip 60 to 120 cm first.
 
 **The mass counts everything: rover, winch, launcher, battery.** Our launcher alone weighs 6.6 kg today. A 3 or 5 kg rover cannot carry it. These scoops only make sense with the light launcher.
+
+**Changed later the same day:** the keel is 1.5 times as thick, so that the nose has a chance to survive a landing in sand ([NOSE.md](NOSE.md)). That added 8 and 11 g. The text and tables below still call them the 61 g and the 93 g scoop. The hold is the same within the noise of the sums.
 
 ## Where the pull comes from
 
@@ -53,11 +55,11 @@ The hold falls with size x size x size, but the edge stays as thick as the nozzl
 | Nose down after the drop | 68 / 64 % | 65 / 74 % | 68 / 72 % | 70 / 73 % |
 | Onto nose and line end within 45 cm of pulling | 70 / 75 % | 74 / 80 % | 75 / 80 % | 74 / 82 % |
 
-With 200 drops a difference under about 9 points means nothing. The simulation knows only hard ground. On real sand the small one may do worse: grains and ripples are larger for it, and it presses in less. **Do not drop these two sizes:** if the nose lands flat, the blade breaks (next section). Only the quick piece may be dropped.
+With 200 drops a difference under about 9 points means nothing. The simulation knows only hard ground. On real sand the small one may do worse: grains and ripples are larger for it, and it presses in less. **Do not drop these two on soil or a floor.** On deep dry sand they may survive with the thicker keel, see [NOSE.md](NOSE.md).
 
 ## Strength
 
-Team A's solid model (`../anchor_a/sums/strength_joint.py`), run by me for these sizes. Worst pull is the nose caught, cord 15 degrees to the side: 23 MPa at 8 kg for the 61 g scoop, 17 MPa for the 93 g one. **So stop at 3 kg (factor 2.8) and at 4 kg (factor 3.0).** A 1 m drop flat on the nose gives the 61 g one 43 MPa: over the 25 that the layers can take.
+Team A's solid model (`../anchor_a/sums/strength_joint.py`), run by me for these sizes. Worst pull is the nose caught, cord 15 degrees to the side: 23 MPa at 8 kg for the 61 g scoop, 17 MPa for the 93 g one. **So stop at 3 kg (factor 2.8) and at 4 kg (factor 3.0).** With the old thin keel a 1 m drop flat on the nose, ground giving 5 mm, gave the 61 g one 43 MPa: over the 25 that the layers can take.
 
 ## What would prove this wrong
 

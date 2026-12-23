@@ -7,7 +7,7 @@
 > | **2 to 5 kg** (first one to build for) | **0.8 kg** | **50 N** on level dry sand | 12 cm | SYSTEM_SUM.md |
 > | 17 kg | 2 kg | 150 N | 12 cm | this one |
 >
-> **Added 23 December 2026, third version of SYSTEM_SUM.md:** for 2 to 5 kg the light launcher as drawn throws 2.1 m and leaves 0.76 m of way (0.32 m after a short throw). Its 104 g scoop holds about 30 N, not 50. So it is for 2 and 3 kg on level sand, if turning wheels need less than about 0.7 and 0.5 of the weight. **Uphill nothing light works in the sums.** The wheel test comes first: [wheel_test/WHEEL_TEST.md](wheel_test/WHEEL_TEST.md).
+> **Added 23 December 2026, third version of SYSTEM_SUM.md:** for 2 to 5 kg the light launcher as drawn throws 2.1 m and leaves 0.76 m of way (0.32 m after a short throw). Its 104 g scoop holds about 30 N (0 to 55), not 50. So it is for 2 and 3 kg on level sand, if turning wheels need less than about 0.7 and 0.5 of the weight. **Uphill nothing light works in the sums.** The wheel test comes first: [wheel_test/WHEEL_TEST.md](wheel_test/WHEEL_TEST.md).
 >
 > Three things here were wrong or are out of date, and are marked where they stand: the drag of dead wheels (section 2), the points as a way to choose (section 5) and the order of the tests (section 7). Where the two papers differ about need, **SYSTEM_SUM.md is right**.
 

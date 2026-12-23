@@ -222,6 +222,7 @@ jobs:
             docs/build
             docs/learn
             docs/next_version/anchor_tests
+            docs/next_version/drill_bite
             docs/report
             docs/rover
             docs/safety

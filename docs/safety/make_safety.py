@@ -26,7 +26,7 @@ rl_config.canvas_basefontname = "Sans"     # no font in the PDF that is not embe
 HERE = os.path.dirname(os.path.abspath(__file__))
 # file, landscape, text size, table size, one page only
 PAPERS = [("RISK_ASSESSMENT", True, 9.0, 8.5, True), ("TEST_DAY_CARD_HAND", False, 9.6, 9.1, True), ("TEST_DAY_CARD_MOTOR", False, 8.9, 8.5, True),
-          ("EMERGENCY_CARD", False, 11.4, 11.0, True), ("BATTERY_CARD", False, 11.0, 10.4, True),
+          ("EMERGENCY_CARD", False, 11.0, 10.6, True), ("BATTERY_CARD", False, 11.0, 10.4, True),
           ("HAZARD_ANALYSIS", True, 8.3, 7.1, False)]
 K = colors.black
 

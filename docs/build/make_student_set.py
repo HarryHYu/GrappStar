@@ -26,7 +26,7 @@ SETS = [
     dict(folder="1_NOW_first_builds", title="Envelope 1: now", when=["today"], pic="docs/build/today/garden_pieces.png",
          goal="At the end the plastic dart swings by hand, the launcher works with a hand crank, and you have the first numbers from the garden.",
          not_yet="No battery, no springs, no motor.",
-         files=[("TODAY", "docs/build/TODAY.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"), ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"]), ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf"),
+         files=[("TODAY", "docs/build/TODAY.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"), ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"]), ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf"),
                 ("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf"), ("Dart_build_the_first_time", K37 + "KEDGE_v37_build_in_pictures.pdf", ["1 Battery contacts", "5 Sockets and capacitor"]),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md")]),
     dict(folder="2_LATER_motor_side", title="Envelope 2: the motor", when=["BOOK_1 is finished: every box is ticked", "the photos of the motor are sent, and the new motor parts are back"], pic="base/stages/2_motor/img/test.jpg",

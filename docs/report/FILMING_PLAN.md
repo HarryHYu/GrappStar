@@ -1,6 +1,6 @@
 # OLD: filming plan for the launcher of 8 December
 
-**OLD. Do not use the distances and safety rules below.** They belong to a launcher and a dart that are not built any more. On a test day only `docs/safety/TEST_DAY_CARD.md` counts: free zone 20 m long and 10 m wide, everybody else 3 m behind. The ideas for the camera can still help.
+**OLD. Do not use the distances and safety rules below.** They belong to a launcher and a dart that are not built any more. On a test day only `docs/safety/TEST_DAY_CARD_HAND.md` and `docs/safety/TEST_DAY_CARD_MOTOR.md` counts: free zone 20 m long and 10 m wide, everybody else 3 m behind. The ideas for the camera can still help.
 
 **Outdated, see [FILMING_PLAN_2.md](FILMING_PLAN_2.md).**
 

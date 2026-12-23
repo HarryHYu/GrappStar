@@ -137,6 +137,7 @@ def cover(b, s, rows, dst):
     q.close()
     os.remove(tmp)
     assert len(PdfReader(dst).pages) == 1, (dst, "the cover must be one page")
+    no_time(dst)
 
 
 def main():

@@ -24,6 +24,8 @@ int i2cRead(uint8_t addr, uint8_t* data, int n);
 // ---- BNO085
 struct ImuReport { uint64_t tUs; uint8_t sensor; float v[4]; };   // accel x,y,z or quaternion i,j,k,real
 bool imuPresent();
+bool imuAcks();                         // the chip acknowledges its address (knob imu_gone = no, bus_stuck = no)
+bool busStuck();                        // knob bus_stuck: every I2C transfer times out
 bool imuEnable(uint8_t sensor, uint32_t intervalUs);
 bool imuTakeReset();                    // true once after a simulated chip reset
 // One SHTP transfer, the unit one sh2_service() call reads: the oldest reports waiting in the chip that share a

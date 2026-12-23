@@ -1,7 +1,7 @@
 """Recoil of the shot: runs recoil.c for the loose launcher (check of the building sheet) and for whole rovers."""
 import json, math, subprocess, sys, numpy as np
 from model import *
-D = json.load(open("/home/user/grappstar/base/out/d51/physics/d51_physics.json"))
+D = json.load(open(H + "/../../../base/out/d51/physics/d51_physics.json")); PRE = D["tow_push"]["preload_n"]      # rest force of three springs
 th = math.radians(G["pitch"]); E_ = np.array([math.cos(th), 0, math.sin(th)])
 SH = {3: D, 2: D["two_springs"], 1: D["one_spring"]}
 STROKE = G["stroke"] / 1000
@@ -12,7 +12,7 @@ print("sled + dart", round(MM, 4), CM.round(1), " sled", round(MS, 4), CS.round(
 
 def case(id, m, c, I, wheels, k, kz=2e4, mu=0.6, crr=-1, slope=0, weights=()):
     """c: centre in the world frame (mm), wheels: contact points (mm), all in the launcher's frame"""
-    q = SH[k]; F0 = 3 * 0 + q["launch_accel"]["f_carriage_full_n"]; Fp = {3: 29.9, 2: 19.9, 1: 9.95}[k]
+    q = SH[k]; F0 = 3 * 0 + q["launch_accel"]["f_carriage_full_n"]; Fp = PRE * k / 3
     mm, ms = MM + SPRING_KG * k / 3, MS + SPRING_KG * k / 3
     v = q["at_34"]["v_muzzle"]; gain = 0.5 * mm * v * v / (0.5 * (F0 + Fp) * STROKE)
     mw = m / 4 + sum(w[3] for w in weights) / 4; cz = 2 * 0.25 * math.sqrt(kz * mw)

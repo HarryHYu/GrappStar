@@ -18,7 +18,7 @@
 - Never over 4 kg.
 
 ## Do it
-1. **A. By hand crank.** Screw the winch's board to a table, as in the first building sheet, part A, test 3. Lift 0.5, 1, 1.5 and 2 kg by 20 cm, 3 times each. Write if the drum slipped. Not more than 2 kg.
+1. **A. By hand crank.** Screw the winch's board to a table, as in the first building sheet, part A, test 4. Lift 0.5, 1, 1.5 and 2 kg by 20 cm, 3 times each. Write if the drum slipped. Not more than 2 kg.
 2. **B. Speed.** Launcher on the ground, rope to the scale, scale to the box, box 4 m away. Two marks of tape on the rope, 1 m apart. Wind in as in `firmware/base/CALIBRATION.md`, section 3b. Film scale and rope. Write the load the scale shows most of the time, and the seconds from mark to mark. First without a box, then an empty box, then with bottles until it shows about 1, 2 and 3 kg. 3 times each.
 3. **C. Scale against current.** In a row: launcher, 5 m of rope, scale, bungee, post. Measure the current with a loose rope first. Then `tow` with 10, 15, 20, 25, 30 and 35 N as in section 4 of that file, always from a loose rope. When it stops, write the current, the number on the screen and the scale.
 4. Mix the order of the six pulls. Do all six 5 times.

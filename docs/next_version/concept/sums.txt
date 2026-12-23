@@ -1,0 +1,63 @@
+
+== mass, g
+Screw: steel rod 10 mm                                 190  C
+Screw: thread, neck (printed), pins                    121  C
+Screw motor                                            195  D
+Winch motor                                            195  D
+Two encoders                                            20  G
+Pawl servo                                              13  D
+Carriage: housing, funnel, cup, gears, pulley          209  C
+Carriage: 2 bearings, steel ring, axle, screws          85  G
+Mast: back plate, foot with fork, yoke                 194  C
+Mast: two carbon rails                                  60  C
+Mast: two flat springs, switches, screws                60  G
+Side slide: rods, end blocks, soft springs              78  C
+Winch: drum, pawl, bearing, hub                         47  G
+Line, 11 m of 1 mm                                       9  G
+Driver board, wires, box                               120  G
+SUM 1597 g; the screw that stays behind 311 g; carriage without screw 499 g; printed parts solid would be 908 g
+
+== push, wheels, tipping
+hardest push: 76 N, then the rear wheels lift (the robot turns over its front axle); without the weight of the set 61 N
+line leaves the robot 71 mm above the ground
+pull that lifts the front wheels, level ground: 334 N; if it left at 120 mm: 198 N; without the set 351 N
+
+== lift spring and line pull along the mast
+carriage 4.7 N, screw 2.9 N along the mast; spring 20 N
+on the road the locked line carries 12.3 N and presses the screw into the cup with 9.4 N
+carriage comes down when the line pulls more than 7.6 N; push on the ground = line pull - 12.3 N; for 60 N push the line pulls 72 N
+most the set can lift the loose screw with: 4.7 N above its own weight. Else the thread must climb by itself
+
+== torque
+gear 1.5: short time 3.6, stall 6.3, long time 1.4 N m on the screw (needed by the study: 1.5 to 2.3 in loam, 2.0 to 3.3 in firm loam)
+15 turns at 2 N m: 26 s, 1.9 A
+gear tooth 27 MPa at 3.6 N m, 47 at stall (printed PETG breaks at about 40 to 50)
+slotted neck: 7.8 MPa, twists 11 degrees; pin on dog 94 N; robot turns only if wheels slip: 15 N m against 3.6
+steel rod in bending, 200 N pull: study says 16 N m, 163 MPa
+
+== mast stiffness (two carbon tubes 12 x 10, E 90 GPa G)
+free length above the back plate at the top: 292 mm. Bending by the push 3.2 N m: top moves 1.4 mm
+twist by the screw's torque (grows with depth squared to 3.3 N m): each rail bends 0.2 mm at worst, seat 395 mm, that is 0.4 degrees
+150 N pull: lower side rod carries 213 N, bends 0.5 mm, 74 MPa
+
+== winch
+line on the drum: r 10.5: 2.0 m, r 11.4: 2.2 m, r 12.3: 2.4 m, r 13.2: 2.6 m, r 14.1: 1.5 m | 10 m outside + 0.7 m in the mast
+rubbing: 90 degrees over the steel ring (friction 0.12, G) and two pulleys: x 1.31
+  56 N at r 10.5: 0.77 N m on the motor, 6.9 cm/s, 1.1 A 
+  56 N at r 14.1: 1.03 N m on the motor, 8.6 cm/s, 1.4 A 
+  100 N at r 10.5: 1.37 N m on the motor, 5.8 cm/s, 1.8 A 
+  100 N at r 14.1: 1.84 N m on the motor, 6.5 cm/s, 2.4 A 
+  125 N at r 10.5: 1.71 N m on the motor, 5.1 cm/s, 2.3 A 
+  125 N at r 14.1: 2.30 N m on the motor, 5.4 cm/s, 3.0 A 
+  150 N at r 10.5: 2.06 N m on the motor, 4.5 cm/s, 2.7 A 
+  150 N at r 14.1: 2.76 N m on the motor, 4.2 cm/s, 3.5 A over the short time limit
+most pull at the short time limit: 182 N on the empty drum, 136 N on the full drum; long time: 73 / 54 N
+paying out by motor: 8 to 11 cm/s; 10 m take about 112 s
+ratchet tooth at 300 N line pull: 229 N on 4.5 mm width
+pull needed, 17 kg + set not counted: slope 30 firm 112 sand 15 91 half dug in 100
+
+== hold of the 30 mm screw, both textbook ways, middle value, N (16 random soils)
+dry firm sand        lean 15, line at the ground 79 | at 2 cm (this design) 73 | upright, at 2 cm 62 | lean 15, line at the head 50
+damp sand            lean 15, line at the ground 119 | at 2 cm (this design) 109 | upright, at 2 cm 94 | lean 15, line at the head 75
+dug loose bed        lean 15, line at the ground 103 | at 2 cm (this design) 95 | upright, at 2 cm 83 | lean 15, line at the head 65
+settled moist loam   lean 15, line at the ground 242 | at 2 cm (this design) 221 | upright, at 2 cm 188 | lean 15, line at the head 151

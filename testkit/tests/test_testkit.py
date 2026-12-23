@@ -57,10 +57,34 @@ def test_tolerance_factor():                                                 # p
     assert A.tolerance_k(10, 0.90) == near(2.355) and A.tolerance_k(10, 0.95) == near(2.911) and A.tolerance_k(5, 0.90) == near(3.407)
 
 
-def test_fisher_and_welch():
+def test_fisher_and_the_interval_of_a_difference():
     assert A.fisher(3, 1, 1, 3) == near(0.4857)                              # the tea test: 34 / 70
     w = A.welch([1, 2, 3, 4, 5], [2, 4, 6, 8, 10])
-    assert w["diff"] == -3 and w["dof"] == near(5.882) and w["p"] == near(0.1075, 0.01)
+    assert w["diff"] == -3 and w["dof"] == near(5.882) and w["ci"] == near([-3 - 2.4588 * math.sqrt(2.5), -3 + 2.4588 * math.sqrt(2.5)])     # squares 2.5 and 10, 5 each: the error is the root of 2.5
+
+
+def test_rank_test_by_hand():
+    """Dart 2, limit, limit against plough 0, 1, limit. Places: 0 is 1, 1 is 2, 2 is 3, the three at the limit share 4, 5, 6, so 5 each.
+    Dart 3 + 5 + 5 = 13, the middle of all deals is 10.5. Of the 20 ways to give three of the places 1 2 3 5 5 5 to the dart,
+    5 5 5 (1 way) and 3 5 5 (3 ways) have 13 or more, 1 2 3 (1 way) and 1 2 5 (3 ways) have 8 or less: p = 8 / 20.
+    Pairs: 2 beats 0 and 1, each limit beats 0 and 1 and ties once: 2 + 2.5 + 2.5 = 7 of 9. Best that can happen: 5 5 5 or 1 2 3, 2 / 20."""
+    t = A.rank_test([2, 9, 9], [0, 1, 9])
+    assert t["exact"] and t["p"] == near(0.4) and t["more"] == near(7 / 9) and t["best_p"] == near(0.1)
+    t = A.rank_test([4, 5, 6, 7], [1, 2, 3])                                 # no ties, all of one over all of the other: 2 of the 35 ways
+    assert t["p"] == near(2 / 35) and t["more"] == 1
+    assert A.rank_test([1, 2, 3], [4, 5, 6, 7])["more"] == 0 and A.rank_test([], [1]) is None
+
+
+def test_rank_test_with_many_equal_values():
+    """10 dart pulls, 7 at the limit and 3 that never went in, against 10 plough pulls, 2 at the limit and 8 that never held: only two kinds of
+    values, so it is the table 7 3 / 2 8 and the exact test of that table by Fisher has to give the same p."""
+    a, b = [39.2] * 7 + [0] * 3, [39.2] * 2 + [0] * 8
+    t = A.rank_test(a, b)
+    assert t["p"] == near(A.fisher(7, 3, 2, 8)) and t["more"] == near(0.75)
+    z = A.rank_test(a, b, exact_up_to=0)                                     # variance with ties: 100 / 12 x (21 - (720 + 1320) / 380) = 11.41 squared
+    assert not z["exact"] and z["p"] == near(math.erfc((25 - 0.5) / math.sqrt(100 / 12 * (21 - 2040 / 380)) / math.sqrt(2)))
+    same = A.rank_test([39.2] * 10, [39.2] * 10)
+    assert same["p"] == 1 and same["more"] == 0.5 and same["best_p"] == 1 and A.rank_test([5] * 40, [5] * 40)["p"] == 1
 
 
 def test_line_and_size():
@@ -83,9 +107,9 @@ def test_weibull_finds_the_truth_also_when_pulls_are_held():
 
 # ---- the models
 def test_hand_speed_is_the_same_as_in_the_launchers_physics():
-    for n, v in ((1, 4.2), (2, 6.82), (3, 8.05)):                            # base/out/d51/physics/d51_physics.json, hand_check
-        assert A.hand_speed(0.125, 7.0, n)[0] == near(v, 0.003)
-    assert A.energy(0.125, 7.0) == near(6.03, 0.002)
+    for n, v in ((1, 3.82), (2, 6.09), (3, 7.21)):                            # base/out/d51/physics/d51_physics.json, hand_check
+        assert A.hand_speed(0.114, 4.0, n)[0] == near(v, 0.006)
+    assert A.energy(0.114, 4.0) == near(4.93, 0.002)
 
 
 def test_model_numbers_still_stand_in_the_project():
@@ -93,7 +117,7 @@ def test_model_numbers_still_stand_in_the_project():
     if not os.path.exists(p):
         pytest.skip("no physics file here")
     d = json.load(open(p, encoding="utf-8"))
-    assert [round(d[k]["at_34"]["v_muzzle"] if k else d["at_34"]["v_muzzle"], 2) for k in ("one_spring", "two_springs", "")] == [4.22, 6.79, 8.13]
+    assert [round(d[k]["at_34"]["v_muzzle"] if k else d["at_34"]["v_muzzle"], 2) for k in ("one_spring", "two_springs", "")] == [3.85, 6.07, 7.28]
     assert "16.6" in open(os.path.join(A.ROOT, "base", "spec", "D51.md"), encoding="utf-8").read()
 
 
@@ -116,7 +140,15 @@ def test_safety_lines_are_on_the_sheets():
     for f in ("T1_drill_bite.md", "T2_pull_out.md"):
         t = read("protocols", f)
         assert "fully down on their stops" in t and "harder than half a kilo" in t and "small gear of the arm motor" in t, f
-    assert "**Its limit is 4 kg.**" in read("protocols", "T2_pull_out.md")
+    t = read("protocols", "T2_pull_out.md")
+    for words in ("**Its limit is 4 kg.**", "4 kg on PLA, 8 kg on the strong dart. Never more.", "Nobody in line with the rope", "Cord from the scale round the stake", "Pull from 3 m to the side"):
+        assert words in t, words
+
+
+def test_the_sheet_says_how_to_read_both_numbers():
+    t = read("protocols", "T2_pull_out.md")
+    for words in ("**0 at the flag**", "**number 1**", "**number 2**", "flag is at 5 cm", "60 cm", "Tape measure on the boxes beside the rope", "Number 1: highest before 5 cm (kg)", "Number 2: highest up to 60 cm (kg)", "printed plough"):
+        assert words in t, words
 
 
 def test_report_tables_have_the_same_heads():
@@ -146,8 +178,10 @@ def test_truth_is_found(made):
     p = R["T6"]["pull"]
     assert p["ci"][0] < T["winch_k"] < p["ci"][1]
     g = {(g["soil"], g["anchor"]): g for g in R["T2"]["groups"]}
-    lo, hi = g["sand_dry", "dart"]["size"]["ci"]
-    assert lo < T["sand_n"] < hi
+    m1, _, m2, _ = T["plough_sand"]
+    for who, true1, true2 in (("dart", T["sand_n"] * 0.986, T["sand_n"]), ("plough", m1, m2)):           # one dart pull in five gives 7 % less before 5 cm
+        for z, true in ((g["sand_dry", who], true1), (g["sand_dry", who]["whole"], true2)):
+            assert z["size"]["ci"][0] < true < z["size"]["ci"][1], (who, true)
     assert g["sand_dry", "dart"]["x"] and max(g["loam_settled", "dart"]["x"]) < 4.0 * 9.81               # 4 kg shown is a little less in truth
     s = R["T7"][0]
     assert s["water"] == near(T["water"], 0.01) and s["density"] == near(T["density"], 0.01) and s["texture"] == "loam"
@@ -157,11 +191,13 @@ def test_held_pulls_are_never_a_plain_mean(made):
     R, rows, notes, up = made[1]
     g = next(g for g in R["T2"]["groups"] if g["soil"] == "loam_settled")
     assert any(g["held"]) and "tolerance" not in g and g["want"]["verdict"].startswith("inside") and g["want"]["reach"] < 40
+    assert g["number"] == 1 and g["two"] and all(a <= b for a, b in zip(g["x"], g["whole"]["x"]))
     assert g["fail"]["k"] == 2 and g["short"] == 1 and len(g["x"]) == 8                     # never went in, and arms not down: failures without a force
     assert A.inside_words(g) == f"{8 - sum(g['held'])} of 8, {sum(g['held'])} not known"
     t, _ = A.table_114(R)
     row = next(l for l in t if l.startswith("| 4a |"))
-    assert "at least" in row and "not known" in row
+    assert "at least" in row and "not known" in row and "before 5 cm" in row and "up to 60 cm" in row
+    assert "printed plough" in next(l for l in t if l.startswith("| 5b |"))
 
 
 def test_measured_against_predicted(made):
@@ -190,6 +226,87 @@ def test_a_stick_too_far_from_20_mm_is_not_compared(tmp_path):
     put(tmp_path, "T9.csv", "soil_no,soil_kind,stick_mm,deep_mm,limit_kg,nr,peak_kg,stopped_by\n1,bed_dug,45,100,20,1,3,moved\n1,bed_dug,45,100,20,2,3.2,moved\n")
     g = A.analyse(str(tmp_path))[0]["T9"][0]
     assert not g["usable"] and "want" not in g and "dart" not in g
+
+
+def compared(folder, text):
+    for p in folder.glob("*.csv"):
+        p.unlink()
+    put(folder, "T2.csv", text)
+    R, rows, notes, up = A.analyse(str(folder))
+    return R, A.report(R, rows, notes, up, [])[0], notes
+
+
+HEAD2 = "date,soil_no,soil_kind,anchor,leg,rope_height_cm,rope_dist_cm,limit_kg,nr,peak5_kg,peak_kg,stopped_by,slide_mm\n"
+
+
+def lines(anchor, pulls, limit=4, day="2000-01-01"):
+    """pulls: (number 1, number 2, what ended it, how far in mm)"""
+    return "".join(f"{day},1,loam_settled,{anchor},{'on' if anchor == 'dart' else 'none'},40,300,{limit},{i},{a},{b},{e},{mm}\n" for i, (a, b, e, mm) in enumerate(pulls, 1))
+
+
+def test_dart_against_plough_for_both_numbers(made):
+    R, rows, notes, up = made[1]
+    c = {q["soil"]: {n["number"]: n for n in q["numbers"]} for q in R["T2"]["compare"]}
+    assert set(c) == {"sand_dry", "loam_settled"}                             # the dug bed has no plough
+    assert c["sand_dry"][1]["winner"] == "dart" and c["sand_dry"][2]["winner"] == "other"            # made up that way: the plough is slow but strong
+    m = c["loam_settled"][2]
+    assert min(m["at_top"]) > 0 and m["zeros"] == [2, 0] and "more_n" not in m                       # limits and tries that never went in: no mean of them
+    assert c["sand_dry"][1]["more_n"]["diff"] > 0 > c["sand_dry"][2]["more_n"]["diff"]
+    text = A.report(R, rows, notes, up, [])[0]
+    for words in ("Number 1, before 5 cm (the main question): ", "Number 1, before 5 cm: the dart holds more", "Number 2, up to 60 cm: the plough holds more", "What it means:", "What it does not mean:", "share the top place", "share the last place",
+                  "says nothing about the published plough", "One main question was chosen before the first pull"):
+        assert words in text, words
+    assert text.count("(the main question)") == 1
+
+
+def test_all_limits_share_the_top_and_all_misses_share_zero(tmp_path):
+    dart = [(4, 4, "limit", 20)] * 5 + [(4.1, 4.1, "limit", 20), (3.0, 3.0, "nose_up", 40)] + [("", "", "not_in", "")] * 2 + [("", "", "arms_short", "")]
+    plough = [(0.8, 4.0, "limit", 300)] * 6 + [(0.9, 3.5, "moved_60", 600)] * 4
+    R, text, notes = compared(tmp_path, HEAD2 + lines("dart", dart) + lines("plough", plough))
+    one, two = R["T2"]["compare"][0]["numbers"]
+    assert not notes and one["at_top"] == [6, 0] and two["at_top"] == [6, 6] and one["zeros"] == two["zeros"] == [3, 0]
+    # number 2 by hand: dart 6 at the top, one 3.0, three 0; plough 6 at the top, four 3.5. Pairs: 6 x (4 + 6 / 2) = 42 of 100
+    assert two["test"]["more"] == near(0.42) and two["winner"] == "none" and "What it does not mean: that both are equally good" in text
+    assert two["middle"] == [(two["top"],) * 2, (two["top"],) * 2] and "over 39.2 | over 39.2" in text
+    # number 1: every dart pull with a number beats every plough pull: 70 of 100
+    assert one["test"]["more"] == near(0.70)
+
+
+def test_different_limits_the_lower_one_counts(tmp_path):
+    dart, plough = [(4, 4, "limit", 20)] * 4, [(1, 7.9, "moved_60", 600), (1, 5, "moved_60", 600), (1, 4.2, "moved_60", 600), (1, 3, "moved_60", 600)]
+    two = compared(tmp_path, HEAD2 + lines("dart", dart) + lines("plough", plough, 8))[0]["T2"]["compare"][0]["numbers"][1]
+    assert two["top"] == near(4 * 9.81) and two["at_top"] == [4, 3]             # 7.9 kg is not better than a dart that was stopped at 4 kg
+
+
+def test_a_broken_dart_does_not_share_the_top(tmp_path):
+    dart, plough = [(1, 1, "broke", 10)] + [(3, 3, "nose_up", 40)] * 3, [(2, 3.5, "moved_60", 600)] * 4
+    c = compared(tmp_path, HEAD2 + lines("dart", dart) + lines("plough", plough))[0]["T2"]["compare"][0]["numbers"][0]
+    assert c["top"] is None and c["test"]["more"] == near(0.75)
+
+
+def test_too_few_pulls_never_give_a_winner(tmp_path):
+    R, text, _ = compared(tmp_path, HEAD2 + lines("dart", [(3, 3, "nose_up", 40), (3.1, 3.1, "nose_up", 40), (3.2, 3.2, "nose_up", 40)]) + lines("plough", [(1, 2, "moved_60", 600)] * 3, day="2000-01-08"))
+    assert R["T2"]["compare"][0]["numbers"][0]["winner"] == "too few" and "too few pulls to tell" in text and "not pulled on the same days" in text
+    R, text, _ = compared(tmp_path, HEAD2 + lines("dart", [(3, 3, "nose_up", 40)] * 2) + lines("plough", [(1, 2, "moved_60", 600)] * 9))
+    assert "no test" in text
+
+
+def test_old_files_with_one_number(tmp_path):
+    """The old sheet had one number. It is number 2, and number 1 only when the anchor never moved more than 5 cm."""
+    old = HEAD2.replace("peak5_kg,", "")
+    row = lambda anchor, kg, mm: f"2000-01-01,1,loam_settled,{anchor},{'on' if anchor == 'dart' else 'none'},40,300,4,1,{kg},slid,{mm}\n"
+    R, text, notes = compared(tmp_path, old + "".join(row("dart", 3 + i / 10, 30) for i in range(5)) + "".join(row("plain", 1 + i / 10, 45) for i in range(5)))
+    g = R["T2"]["groups"][0]
+    assert not notes and g["x"] == g["whole"]["x"] and len(g["x"]) == 5 and g["one_number"] == 5 and not g["two"]
+    assert [n["winner"] for n in R["T2"]["compare"][0]["numbers"]] == ["dart", "dart"] and "one number only" in text and "stopped before 60 cm" in text
+    R, text, notes = compared(tmp_path, old + "".join(row("dart", 3 + i / 10, 30) for i in range(5)) + "".join(row("plain", 1 + i / 10, 45 if i else 200) for i in range(5)))
+    one, two = R["T2"]["compare"][0]["numbers"]
+    assert one["not_known"] == [0, 1] and "test" not in one and two["winner"] == "dart" and "Leaving them out would cheat" in text
+
+
+def test_two_numbers_that_cannot_be_are_named(tmp_path):
+    R, text, notes = compared(tmp_path, HEAD2 + lines("dart", [(3, 2, "slid", 80), (2, 3, "slid", 30), (2, 3, "slid", 80)]))
+    assert len(R["T2"]["groups"][0]["x"]) == 1 and len([n for n in notes if "NOT USED" in n]) == 2 and "higher than number 2" in notes[0] and "have to be the same" in notes[1]
 
 
 def test_left_out_rows_are_counted_and_named(made):

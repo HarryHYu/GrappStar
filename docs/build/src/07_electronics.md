@@ -19,7 +19,7 @@ always come from WIRING.md.
 
 @include docs/build/SYSTEM_ELECTRICAL.md
 
-![Whole system electrical diagram (bold = battery power, dashed = signal, dotted = radio)](docs/build/system_electrical.png)
+@image docs/build/system_electrical.png Whole system electrical diagram (bold = battery power, dashed = signal, dotted = radio)
 
 ## 7.2 Base ESP32 wiring (pin by pin)
 

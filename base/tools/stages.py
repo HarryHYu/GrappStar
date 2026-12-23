@@ -79,6 +79,7 @@ def stage0():
                "Hold the motor down, keep fingers, hair and sleeves away from the wheel, and connect it to the 12 V battery (through "
                "the fuse). Count how often the dot comes round in 30 seconds.",
                "Swap the two wires and do it again."]),
+        ("p", "**Which two wires?** The red and the black one. Tape off any green one. Before the battery, the meter on ohms: between the two wires a few ohms or less, from each wire to the bare metal of the motor nothing (`OL`). Anything else: stop and ask."),
         ("h", "Send back"),
         ("b", ["The photos (as they come from the phone, not screenshots) and the two counts from the small test.",
                "Did the wheel lift out easily: yes or no.",
@@ -326,7 +327,7 @@ def stage2():
             f"Slide the new cover over the shaft down onto the gearbox. It must lie on the gearbox's edge all round without being pressed. If it stands off, something under it is too high: stop and send a photo. Then {ear}, a little at a time, all round.",
             "You cannot turn the shaft by hand now: the motor's gearbox holds it, and that is right. But it must still wobble a little, and move up and down when you pull and push it: between 0.3 and 1 mm. More: take the cover off and put "
             "a thin ring on the shaft (0.4 or 0.8 mm). Nothing moves: do not switch on, loosen the screws and write it down, the cover then has to be thicker.",
-            "Hands away, battery on for ONE second: the shaft turns evenly. It stops or grinds: battery off, cover off, look.",
+            "Red and black wire, a green one taped off. Hands away, battery on for ONE second: the shaft turns evenly. It stops or grinds: battery off, cover off, look.",
             "Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down with the long can pointing away to the side. 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)",
             "Screw the foot of the plate onto the board with the 4 wood screws, about in the middle of the board.",
         ]),
@@ -347,14 +348,16 @@ def stage2():
                "against the scale; more than two seconds makes it hot.",
                "Do this three times with a minute between. Write down the highest number each time."]),
         ("t", [["The scale shows", "What it means"],
-               ["2.6 kg or more, or the three pieces of filament snap", "Strong enough for three springs with plenty to spare."],
-               ["1.8 to 2.6 kg", "Good for two springs. For three, the small gear has to be changed first (send the number)."],
-               ["less than 1.8 kg", "Send the number. The small gear gets fewer teeth: slower, but stronger."]], [70, 104]),
+               ["2.2 kg or more, or the three pieces of filament snap", "Strong enough for three springs with plenty to spare."],
+               ["1.5 to 2.2 kg", "Good for two springs. For three, the small gear has to be changed first (send the number)."],
+               ["less than 1.5 kg", "Send the number. The small gear gets fewer teeth: slower, but stronger."]], [70, 104]),
         ("p", "The filament is the fuse of the whole machine: if something jams, it snaps before a gear or the motor breaks. Push the old pieces "
               "out with a new one. In normal use there are two pieces, not three, and always plain PLA."),
         ("h", "Test 3: does it hold"),
         ("p", "With the battery off, press on the end of the arm by hand. It must not turn, only move a few millimetres. That is the worm in the motor "
               "holding. The whole machine relies on this."),
+        ("h", "Before the motor goes into the launcher"),
+        ("p", "The electronics are tested with the bare motor on this board, never for the first time in the launcher. Put the program on the small computer board (`firmware/base/README.md`, A to C), wire it on the table (`docs/build/ELECTRONICS_BUILD.pdf`, B1 to B12), then `firmware/base/BENCH_TEST.md` part 1 and `firmware/base/CALIBRATION.md`, sections 1 and 2. No springs before that."),
         ("h", "Send back"),
         ("b", ["The three numbers from the scale, and whether filament snapped.",
                "Turns in 30 seconds, both directions.",
@@ -550,7 +553,7 @@ def _stage3_pictures(P, img):
 
 
 # ------------------------------------------------------------------------------------------------ stage 4: the launcher
-RANGE_FLOOR = {1: (1.9, 2.2), 2: (4.2, 4.9), 3: (5.7, 6.7)}      # m, standing on the floor: with the winch's line, without (physics d51, pivot 0.19 m)
+RANGE_FLOOR = {1: (1.6, 1.8), 2: (3.4, 3.9), 3: (4.7, 5.4)}      # m, standing on the floor: with the winch's line, without (physics d51, pivot 0.19 m)
 
 
 def _tools(P):
@@ -619,7 +622,7 @@ def stage4():
         ("t", [["Plate", "100 % infill", "30 % infill, pattern \"cubic\"", "Weakest place, 30 %"]] +
               [[n + (" (only the small deck tile is lighter)" if q["only"] else ""), f"{res[n]['slice']['grams']:.0f} g, {hm(res[n]['slice']['time_h'])}", f"{q['walls']} walls: {q['grams']:.0f} g, {hm(q['time_h'])}",
                 f"holds {q['sf']:.1f} times the load" if q["sf"] else "carries next to nothing"] for n, q in low.items()], [52, 36, 46, 40]),
-        ("p", f"Either works; the lower one saves {kg:.1f} kg and {hr:.0f} hours. (At 100 % the weakest place holds 2.4 times the load.) Not \"gyroid\": it saves the same plastic but takes longer than 100 %. **Everything else stays at 100 %:** the gears, the sled, "
+        ("p", f"Either works; the lower one saves {kg:.1f} kg and {hr:.0f} hours. (At 100 % the weakest place holds 2.1 times the load.) Not \"gyroid\": it saves the same plastic but takes longer than 100 %. **Everything else stays at 100 %:** the two side plates (their legs carry the blow of every shot), the gears, the sled, "
               "the yoke, the axle, the sleeve, the pins, the red bar, the crank extension, the square blocks, the dummy (its weight counts) and everything in PPA-CF."),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates[:4]], 148),
         ("imgs", [(img(p.name + ".jpg"), p.name + (", 4h" if p.name.startswith("4f") else "")) for p in plates[4:7]], 111),
@@ -692,11 +695,11 @@ def stage4():
                "Red bar out. Call \"Shot\". Push on: it flies before this push is over. Your hand is low and far from the springs.",
                "Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground."]),
         ("t", [["Springs", "Moving parts", "Should fly", "Good if between", "Shots"],
-               ["1 (right)", "PLA (4f)", f"{a[1][1]:.1f} m", "1.5 and 2.7 m", "5"],
-               ["2", "PPA-CF (4h)", f"{a[2][1]:.1f} m", "3.6 and 5.7 m", "5"],
-               ["3, if you have a third one", "PPA-CF (4h)", f"{a[3][1]:.1f} m", "5.0 and 7.8 m", "5"]], [46, 32, 34, 38, 24]),
+               ["1 (right)", "PLA (4f)", f"{a[1][1]:.1f} m", "1.3 and 2.6 m", "5"],
+               ["2", "PPA-CF (4h)", f"{a[2][1]:.1f} m", "3.0 and 5.2 m", "5"],
+               ["3, if you have a third one", "PPA-CF (4h)", f"{a[3][1]:.1f} m", "4.2 and 7.0 m", "5"]], [46, 32, 34, 38, 24]),
         ("p", "After every shot look at: the yoke's fork and lugs, the two ears of the front rail, the bumpers, the bridges on the deck, the screws, and the teeth of the sled. White lines, cracks or a gap that was not there before: stop and send "
-              "a photo. A film from the side in slow motion with a ruler in the picture shows the speed (" + "about 4, 7 and 8 m a second for 1, 2 and 3 springs)."),
+              "a photo. A film from the side in slow motion with a ruler in the picture shows the speed (" + "about 4, 6 and 7 m a second for 1, 2 and 3 springs)."),
         ("h", "Changing to the strong black parts"),
         ("p", f"When: all five shots with one spring are good and nothing has cracked. Print the parts for the launcher in the strong black plastic (PPA-CF; dry the filament first). They are: the sled, the yoke, the four spring pins, the gear axle, the launch sleeve, "
               "and the winch's shaft and collar (the shafts and gears of the motor side are on the same plates: keep those for later). The two big gears, the two rings and the drum stay as they are."),
@@ -808,7 +811,7 @@ def stage5():
         ("p", "Everything comes together. The motor now does what your hand did in stages 3 and 4: turning one way it draws the launcher and lets it go, turning the other way it winds the line. "
               "It never does both, because of the one-way bearings and the collar on the coarse screw. First the parts, then every test again from the harmless one to the full one. **Left, right, front and rear** "
               "are meant as you see them when you stand behind the launcher and look the way the dart flies."),
-        ("box", "**Rules.** Battery unplugged whenever a hand, a wire or a tool is in the machine. The 20 A fuse plug in the motor's battery wire is the emergency switch: know where it is. "
+        ("box", "**Rules.** Battery unplugged whenever a hand, a wire or a tool is in the machine. The emergency switch is **the yellow plug in the motor's battery wire, outside the box** (not the fuse inside it): know where it is. "
                 "Safety glasses from the first spring on. Nobody in front. Free zone 15 x 10 m, on a hard floor with three springs 20 m long; only the person at the crank is beside it, behind a board. From the moment the draw begins the launcher counts as loaded, and only a shot empties it. "
                 "Red safety bar in before a hand comes near a drawn sled, into the window just in front of the yoke; if it does not go in, nobody goes near. With springs on, no shot without the dart or the dummy **tied to the line**; nobody holds the line or stands on it. An adult is with you for every shot."),
         ("img", img("right.jpg"), 128, "Everything in its place, seen from the right."),
@@ -857,7 +860,7 @@ def stage5():
         ("h", "The two bits of filament"),
         ("p", "The small gear and the motor's shaft have three pairs of small holes. Turn the gear until you can look through all of them. Use the two pairs nearest the teeth: a 40 mm piece of 1.75 filament straight through each, one end melted to a head, "
               "the other end left as it is, then one turn of tape round the hub over their ends, so that they cannot shake out. Do NOT cut them shorter: about 4 mm must stand out, so that you can get them out if the motor ever dies while the launcher is drawn. They are the "
-              "fuse of the whole machine: if anything jams, they break first. **Always plain PLA filament, never a screw or a nail.** With three springs a draw takes up to 80 percent of what they hold, so then put two new ones in every 10 shots. Now the crank only moves by about a tenth of a turn: the motor holds everything. Crank and extension off: they stay off when the motor runs."),
+              "fuse of the whole machine: if anything jams, they break first. **Always plain PLA filament, never a screw or a nail.** With three springs a draw takes up to 70 percent of what they hold, so then put two new ones in every 10 shots. Now the crank only moves by about a tenth of a turn: the motor holds everything. Crank and extension off: they stay off when the motor runs."),
         ("h", "Electronics"),
         ("img", img("box.jpg"), 112, "The box from above, lid off, no wires drawn."),
         ("n", ["Fill the box on the table. Computer board into its place, plugs to the outside, the small bar (8) over its end: one end in the slot, 1 screw at the other. Motor driver on its two pins, 2 screws in the other two corners. "
@@ -868,18 +871,19 @@ def stage5():
         ("h", "Tests 2 to 6: with the motor"),
         ("p", "The commands and what the screen must show are in firmware/base/BENCH_TEST.md. Do them in this order. Go on only when a test is good."),
         ("t", [["Test", "BENCH_TEST.md", "Good when"],
+               ["0  Was the motor tested on the table with its electronics?", "part 1, and CALIBRATION.md, 1 and 2", "both done. **Not done: no spring goes on.** Before that the current limit could act anywhere between 3 and 13 A"],
                ["2  Contacts, direction, friction", "part 2, A (its step 2 was test 1), then CALIBRATION.md, 3b", "every lever shows on the screen when you press it. FORWARD: the top of the main gear moves to the front of the launcher. BACKWARD: the drum winds. If not: battery out, swap the two motor wires"],
-               ["3  Draw and shot with two rubber bands on the spring pins, no line, nothing in the half pipe", "part 2, B", "5 times drawn and let go, stop works, pulling the fuse stops everything and nothing moves by itself"],
-               ["4  One spring, dummy on the line", "part 2, C", f"flies {a[1][0]:.1f} m (1.3 to 2.4), highest current about 3.5 A, 5 shots"],
-               ["5  Two, then three springs", "part 2, C", f"{a[2][0]:.1f} m (3.2 to 5.2) with about 4.5 A; {a[3][0]:.1f} m (4.4 to 7.0) with about 6 A; 5 shots each"],
+               ["3  Draw and shot with two rubber bands on the spring pins, no line, nothing in the half pipe", "part 2, B", "5 times drawn and let go, stop works, pulling the yellow plug stops everything and nothing moves by itself"],
+               ["4  One spring, dummy on the line", "part 2, C", f"flies {a[1][0]:.1f} m (1.1 to 2.3), highest current about 3 A, 5 shots"],
+               ["5  Two, then three springs", "part 2, C", f"{a[2][0]:.1f} m (2.6 to 4.6) with about 4 A; {a[3][0]:.1f} m (3.7 to 6.2) with about 5 A; 5 shots each"],
                ["6  Pulling", "CALIBRATION.md, 4", "the scale shows what the screen says; the frame of the winch does not bend"]], [52, 34, 88]),
         ("p", "**Does it stand still?** Now it weighs about 6 kg: with one or two springs it stands by itself. With three springs the rear end hops about 2 cm just after the dart has gone. That does no harm; screwed to a board it stays down."),
-        ("p", "**Before test 3: a string on the fuse plug.** Tie the half of the 20 A fuse plug that comes from the battery to the deck, and a string of 3 m or more to the other half; leave that wire a little loose. Test it with the springs off: motor running, one pull at the string, the motor stops. (If the motor driver itself breaks, it can start the motor and shoot, and the program cannot stop that.) From now on: after every shot and before anybody walks up, pull the string first."),
+        ("p", "**Before test 3: a string on the yellow plug.** Tie the half of the yellow plug that comes from the battery to the deck, and a string of 3 m or more to the other half; leave that wire a little loose. Test it with the springs off: motor running, one pull at the string, the motor stops. (If the motor driver itself breaks, it can start the motor and shoot, and the program cannot stop that.) From now on: after every shot and before anybody walks up, pull the string first."),
         ("p", "**Nothing flies after `fire`? Nobody moves for 2 minutes.** It can still come. Then stop, pull the string, and go and look from behind. The same when it flew but the screen does not say so: no new command before you have looked."),
         ("p", "**Before test 4:** same place, same free space (15 m long, 10 m wide) and same box with the blanket as in stage 4. Take the tape off the line, lead its end forward through the hole in the yoke and tie it to the dummy: through the hole in the "
               "flat end, a thick knot in the window; pull hard at it once. Before every shot the line must lie straight from the drum to the dummy, no loops. (The line keeps the dart straight in the air, so the real dart never flies without it.)"),
         ("p", "**A look before every shot:** the spring pins, flat plate tight and every screw in. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). "
-              "**And before you wind in:** no loop of line hangs over the rim of the drum. If one does, fuse plug out, lay it back by hand."),
+              "**And before you wind in:** no loop of line hangs over the rim of the drum. If one does, yellow plug out, lay it back by hand."),
         ("p", "Stop and send a photo when: the two bits of filament break (they should not, but see the 10 shots above), the current goes over 7 A, the motor gets too hot to touch, a gear "
               "jumps a tooth, or anything turns white or cracks. When the dummy flies well every time, use the real dart, first with one spring."),
         ("h", "It is drawn and the motor does not run any more"),

@@ -30,7 +30,7 @@ turns upright and drills itself in while the base winds very gently; `tow` winds
 
 @ballistics
 
-With fewer springs: about 4.4 m with two and 2.0 m with one.
+With fewer springs: about 3.5 m with two and 1.7 m with one.
 
 ## Order of work
 

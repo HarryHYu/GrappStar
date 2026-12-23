@@ -1,5 +1,7 @@
 # GrappStar
 
+> **Old front page, kept for history (September 2026).** Nothing of this design is left. The present one: [README.md](../README.md).
+
 Ground-Retaining Anchor, Projectile-Placed, Self-Tensioning Auger Rig.
 
 A rover launches a dart-shaped anchor (KEDGE, codename Taproot) trailing a Dyneema braid tether. The dart films its landing zone from a nose camera, self-rights on landing, deploys three legs that screw-drill into the soil, and the rover winches itself along the taut line.
@@ -32,7 +34,7 @@ Nothing physically built yet. Only the Jetson has been exercised.
 
 **Compute**
 
-- Jetson Orin Nano Super dev kit: main controller, rover vision and ballistics. JetPack 6.2, MAXN Super mode, 128 GB SD boot, jtop installed. Hostname `GrappStar`, LAN 192.168.0.249.
+- Jetson Orin Nano Super dev kit: main controller, rover vision and ballistics. JetPack 6.2, MAXN Super mode, 128 GB SD boot, jtop installed. Hostname `GrappStar`.
 - XIAO ESP32-S3 Sense: dart brain, onboard camera, WiFi, u.FL antenna.
 - ESP32-S3 DevKitC-1-N8: winch real-time MCU, USB to the Jetson.
 

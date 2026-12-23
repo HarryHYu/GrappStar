@@ -22,7 +22,7 @@ A small rover gets stuck when its wheels spin on soft ground or on a slope. A wi
 
 | Question | Model says | Main reason to doubt it |
 |---|---|---|
-| How far does it fly? | 2.0, 4.3 and 5.8 m with 1, 2 and 3 springs [S12] | the springs were never weighed |
+| How far does it fly? | 1.7, 3.5 and 4.8 m with 1, 2 and 3 springs [S12] | the springs were never weighed |
 | Does it turn upright? | yes in all 170 simulated runs, which are 125 different landings [S7] | flat, simple ground in the simulation |
 | How hard can the rover pull in settled, moist garden soil? | about 38 N, the weight of 4 kg [S30] | depends on the soil: 20 to 60 N is likely, and only 10 to 28 N in a freshly dug bed |
 | How hard in dry sand? | about 6 N, 3 to 14 N is likely [S30] | weak even on paper |
@@ -135,7 +135,7 @@ The motor that swings the arms has a worm gear and can drive about 0.21 N m. In 
 
 ### 4.3 Drills, leg and electronics
 
-**Drills.** Each drill is a printed screw with its motor inside. The tip is a sharp point, and the thread starts 1.2 mm behind it [S21]. With a pitch of 12 mm and about 100 turns a minute a drill needs about 5.5 s to go in, if the soil lets it [S5]. The tips reach 46.5 mm deep [S3]. A bit of paperclip wire locks each drill on its arm, so that it cannot screw itself off [S21].
+**Drills.** Each drill is a printed screw with its motor inside. The tip is a sharp point, and the thread starts 1.2 mm behind it [S21]. The motor turns 100 times a minute at 12 V, but the dart's two cells give it 7.4 V, so about 60 times. With a pitch of 12 mm a drill then needs about 9 to 15 s to go in, if the soil lets it (own sum). The tips reach 46.5 mm deep [S3]. A bit of paperclip wire locks each drill on its arm, so that it cannot screw itself off [S21].
 
 **Leg.** The dart can land on its belly, its side or its back. A long leg lies along its top and swings through 178 degrees [S3]. On its way it pushes against the ground and rolls the dart over. Then it folds back. A worm motor holds it when the power is off.
 
@@ -161,7 +161,7 @@ The motor is a 12 V car wiper motor with its own worm gear. On the motor in hand
 
 ### 5.2 Why the gears have the size they have
 
-**From the motor to the main shaft: 16 to 44 teeth.** Three springs at full draw pull with 120 N. The big gear takes this at a radius of 50 mm, which is 6.0 N m. The gear that drives it has 26 teeth and the big gear 40, so the main shaft needs 3.9 N m, or 4.6 N m with friction [S12]. A wiper motor of this size gives perhaps 4.5 to 12 N m at its white wheel [S14]. That would be tight. The step from 16 to 44 teeth brings the need down to 2.3 N m, or 2.8 with dry gears. This is 39 % of a guessed 6 N m [S11] [S12].
+**From the motor to the main shaft: 16 to 44 teeth.** Three springs at full draw pull with 103 N. The big gear takes this at a radius of 50 mm, which is 5.1 N m. The gear that drives it has 26 teeth and the big gear 40, so the main shaft needs 3.3 N m, or 3.9 N m with friction [S12]. A wiper motor of this size gives perhaps 4.5 to 12 N m at its white wheel [S14]. That would be tight. The step from 16 to 44 teeth brings the need down to 2.0 N m, or 2.3 with dry gears. This is 33 % of a guessed 6 N m [S11] [S12].
 
 **From the main shaft to the winch: three equal gears of 26 teeth.** The drum sits 24 cm behind the main shaft. Before, one large wheel with 76 teeth bridged this gap. It was 195 mm across and could wobble by about 2 mm at the rim. Now three solid gears, each 70 mm across, turn on posts that are held at both ends. An odd number of gears keeps the drum's direction. The price is friction: the winch pulls about 9 % less for the same current [S14].
 
@@ -171,7 +171,7 @@ The motor is a 12 V car wiper motor with its own worm gear. On the motor in hand
 
 ### 5.3 The winch
 
-The line runs straight from the top of the drum to the dart, without a pulley or a bend. The drum has room for 12 m of 1 mm line, but gets only 9 m, so that a loose loop cannot climb over its rim [S11]. When the shot starts, the line is already tight. So the drum speeds up together with the dart, and the line pulls with 8.3 N at most. With slack in the line the drum would be jerked, and the peak would be about 29 N [S12].
+The line runs straight from the top of the drum to the dart, without a pulley or a bend. The drum has room for 12 m of 1 mm line, but gets only 9 m, so that a loose loop cannot climb over its rim [S11]. When the shot starts, the line is already tight. So the drum speeds up together with the dart, and the line pulls with 7.1 N at most. With slack in the line the drum would be jerked, and the peak would be about 27 N [S12].
 
 ![Figure 7. The launcher from behind. The line runs straight from the drum through the yoke to the tail of the dart. Three equal gears bring the turning from the main gear to the winch gear.](fig/fig07_launcher_rear.jpg "96 mm")
 
@@ -217,25 +217,25 @@ The main guessed inputs are listed in [S13]. The most important ones are the mot
 
 ### 7.1 Energy and speed
 
-Each spring is stretched from 24 to 265 mm. The force rises from about 10 to 40 N [S11] [S12]. The mean force times the way gives the energy:
+Each spring is stretched from 24 to 265 mm. A spring follows F = 4.0 N + 0.114 N for each mm, from the maker's two limits (38.4 N at 302 mm). So the force rises from 6.7 to 34.2 N [S11] [S12]. An earlier version of this report used a stronger spring (7.0 N and 0.125). An independent second calculation found that this did not fit the maker's own limits, and every distance fell by about a sixth. The mean force times the way gives the energy:
 
 ```
-(10.0 + 40.1) / 2 x 0.241 m = 6.0 J per spring
+(6.7 + 34.2) / 2 x 0.241 m = 4.9 J per spring
 ```
 
-Three springs store 18.1 J, and about 2.4 J go into friction. The rest moves 487 g: dart, sled, a part of the springs and the turning drum. The speed is then the square root of 2 x 15.67 / 0.487, which is 8.02 m/s. The full model gives 8.13 m/s [S12]. They agree because they use the same inputs. This checks the sums, not the springs.
+Three springs store 14.8 J, and about 2.1 J go into friction. The rest moves 487 g: dart, sled, a part of the springs and the turning drum. The speed is then the square root of 2 x 12.64 / 0.487, which is 7.21 m/s. The full model gives 7.28 m/s [S12]. They agree because they use the same inputs. This checks the sums, not the springs.
 
 | Springs | Energy | Speed | Distance with line | Time in the air | Highest point | Highest push on the dart |
 |---|---|---|---|---|---|---|
-| 1 | 6.0 J | 4.2 m/s | 2.0 m | 0.61 s | 0.74 m | 7 g |
-| 2 | 12.1 J | 6.8 m/s | 4.3 m | 0.84 s | 1.16 m | 18 g |
-| 3 | 18.1 J | 8.1 m/s | 5.8 m | 0.97 s | 1.45 m | 25 g |
+| 1 | 4.9 J | 3.9 m/s | 1.7 m | 0.58 s | 0.69 m | 6 g |
+| 2 | 9.9 J | 6.1 m/s | 3.5 m | 0.77 s | 1.02 m | 15 g |
+| 3 | 14.8 J | 7.3 m/s | 4.8 m | 0.89 s | 1.26 m | 21 g |
 
-All values are from [S12], for a launcher on the rover and level ground. From the floor they are about 10 to 15 cm shorter.
+All values are from [S12], for a launcher on the rover and level ground. From the floor they are about 10 cm shorter. The springs were never weighed: other values that still fit the maker's limit give 4.4 to 5.2 m with three springs.
 
 ![Figure 9. Calculated distance against the angle of the rail. The bars show what happens when the soft finger brakes the drum less (0.25 N) or more (1.5 N) than the assumed 0.5 N. Data: S12.](fig/fig09_range.png "128 mm")
 
-The angle of the rail matters little between 30 and 42 degrees, so a fixed rail at 34 degrees costs almost nothing. The brake on the drum matters a lot. With three springs the distance falls from 6.3 to 4.4 m between the lightest and the hardest brake [S12]. But with a very light brake the drum throws loose line after the landing.
+The angle of the rail matters little between 30 and 42 degrees, so a fixed rail at 34 degrees costs almost nothing. The brake on the drum matters a lot. With three springs the distance falls from 5.2 to 3.6 m between the lightest and the hardest brake [S12]. But with a very light brake the drum throws loose line after the landing.
 
 ### 7.2 Flight
 
@@ -304,7 +304,7 @@ The programs were tested against simulated machines: another program plays the m
 | Launcher program 3.0.3 (older than the present 3.0.6), random orders, broken contacts and power cuts: 497 simulated hours, 7,600 shots | one shot with 15 mm of loose line, where the test allows 11.5 mm; nothing else | [S17] |
 | Dart program 4.6, four test sets | 364 of 364, 16 of 16, 10 of 10, 12 of 12 | [S18] |
 | Program on the Jetson | 467 of 467 fast tests, 19 of 19 slow tests | [S19] |
-| Whole missions with all three programs (launcher program 3.0.4, not yet repeated with 3.0.6) | 23 of 23, in one run | [S20] |
+| Whole missions with all three programs (launcher program 3.0.6, 23 December) | 23 of 23, in one run | [S20] |
 | Launcher drawings: do moving parts touch? | none in 38,456 positions of 94 parts, after two repairs (a contact lever cut into the rail, a wire loop of the dart rubbed on the sled) | [S28] [S14] |
 | Dart drawings: do moving parts touch? | none, in steps of 1 degree, and every part can be slid into place | [S3] |
 
@@ -343,7 +343,7 @@ The turn from v34 to v35 was the most important step. The simulated hold went do
 | Hard to take apart | no glue, five screws, all from outside |
 | The line pulled on a back plate that was only a cap | the line goes round a post in the frame |
 | Nothing held the nose | a bead snaps into a groove |
-| No room for the wires | channels for them; all 47 wires were checked together in the drawing |
+| No room for the wires | channels for them; all 47 wires that run through the dart were checked together in the drawing (number 48 is the diode's own leg) |
 | Small tabs broke when the supports came off | no thin tabs on parts that are handled |
 | Drill tips blunt, thread started too high | sharp tip, thread down to 1.2 mm from the point |
 
@@ -425,13 +425,13 @@ So ten good tries out of ten do not mean "it always works". The true rate can st
 | No. | What | How | Repeats | Model says |
 |---|---|---|---|---|
 | 0 | Mass of the dart as flown | kitchen scale | 3 | 255 g |
-| 1a | Spring force against stretch | hang known weights, 6 points | 3 springs, 3 runs each | 12.1 J for 2 springs |
-| 1b | Speed, 1 spring | phone at 240 pictures a second, ruler in the picture | 10 | 4.2 m/s |
-| 1c | Speed, 2 springs | same | 10 | 6.8 m/s |
-| 1d | Speed, 3 springs | same | 10 | 8.1 m/s |
-| 1e | Distance, 1 spring | tape, to the landing point, line on | 10 | 1.9 to 2.0 m |
-| 1f | Distance, 2 springs | same | 10 | 4.2 to 4.3 m |
-| 1g | Distance, 3 springs | same | 10 | 5.7 to 5.8 m |
+| 1a | Spring force against stretch | hang known weights, 6 points | 3 springs, 3 runs each | 9.9 J for 2 springs |
+| 1b | Speed, 1 spring | phone at 240 pictures a second, ruler in the picture | 10 | 3.9 m/s |
+| 1c | Speed, 2 springs | same | 10 | 6.1 m/s |
+| 1d | Speed, 3 springs | same | 10 | 7.3 m/s |
+| 1e | Distance, 1 spring | tape, to the landing point, line on | 10 | 1.6 to 1.7 m |
+| 1f | Distance, 2 springs | same | 10 | 3.4 to 3.5 m |
+| 1g | Distance, 3 springs | same | 10 | 4.7 to 4.8 m |
 | 1h | Lands nose first? | video from the side | all shots | yes |
 | 2a | Turns upright, loam | from real landings | 30 | yes in all 125 different landings |
 | 2b | Turns upright, sand | same | 30 | see 2a |
@@ -497,7 +497,7 @@ Water in percent is the lost mass divided by the dry mass, times 100. The dry ma
 
 ### 12.1 Limits of the idea
 
-- **It needs good ground within about 6 m,** and a clear way for the line.
+- **It needs good ground within about 5 m,** and a clear way for the line.
 - **Dry sand is a weak point.** Our calculation gives only 3 to 14 N. A plough of about the same mass was measured at about 75 N [R1]. A light plough holds best when the winch stops near the highest force [R16]. That helps a plough, probably not a screw [S30].
 - **Hard ground.** The drills cannot enter firm clay [S9]. Rock and roots were not looked at.
 - **It pulls from high up.** A light rover tips forward before the line reaches full pull (section 7.6).
@@ -534,7 +534,7 @@ All of this is a calculation or a drawing. "No collision" does not mean "ready t
 
 ## 13. Safety
 
-Three drawn springs hold 18 J, and the dart flies with about 8.4 J at 8.1 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with up to about 560 N [S11]. That can break a finger.
+Three drawn springs hold 15 J, and the dart flies with about 6.8 J at 7.3 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with about 400 N, perhaps 510 [S11]. That can break a finger.
 
 1. The launcher counts as loaded from the moment the draw begins. It stays drawn for at most 10 minutes, and not in the sun [S14].
 2. Nobody stands in front, ever, also not when the red bar is in. The free zone is 15 m long and 10 m wide, and 20 m long on a hard floor with three springs. Only the person at the crank is beside the launcher, with a board between them and the springs [S14].

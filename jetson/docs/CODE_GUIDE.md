@@ -8,7 +8,7 @@ The code is a Python package, `grappstar`, run as `python3 -m grappstar <command
 JetPack 6.2, Python 3.10. Required packages: numpy (below 2), OpenCV, pyserial. Everything else (the web server, HTTP to the
 dart, JSON, threads) is the Python standard library, so nothing extra has to be installed in the field.
 
-It fits base firmware `base-3.0.4` (one motor, fixed 34 degree rail) and dart firmware `kedge-dart-v4.6`.
+It fits the firmware of the same commit: `firmware/base` (one motor, fixed 34 degree rail) and `firmware/dart`.
 
 ## Contents
 
@@ -336,7 +336,7 @@ Full contract: [`firmware/base/PROTOCOL.md`](../../firmware/base/PROTOCOL.md). J
 
 ### 7.2 Dart: contract C2 (comms/dart.py)
 
-Full contract: [`firmware/dart/API.md`](../../firmware/dart/API.md) (firmware `kedge-dart-v4.6`, dart v37).
+Full contract: [`firmware/dart/API.md`](../../firmware/dart/API.md) (firmware `kedge-dart-v4.7`, dart v37).
 
 - **Link**: the dart is a WiFi access point, SSID `KEDGE`, password `grappstar`, `http://192.168.4.1`, plain HTTP GET.
   It serves one request at a time: 1 s timeouts, never poll `/status` faster than 5 Hz in total (the client spaces

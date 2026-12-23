@@ -33,7 +33,7 @@ Most of the drawings, the programs, the simulations and the texts of this projec
 
 A small rover stands on a steep or soft slope. Its wheels spin and dig themselves in. Pushing harder makes it worse, because the ground under the wheels is what gives way.
 
-The machine on its back helps in another way. It throws a dart on a thin line up to about 6 m ahead. The dart turns itself the right way up and turns two drills into the soil. Now the line is tied to the ground, not to the wheels. The winch winds the line in, and the rover climbs along it. Then the drills turn backward, the dart lets go, the winch fetches it home, and the machine can throw again.
+The machine on its back helps in another way. It throws a dart on a thin line up to about 5 m ahead. The dart turns itself the right way up and turns two drills into the soil. Now the line is tied to the ground, not to the wheels. The winch winds the line in, and the rover climbs along it. Then the drills turn backward, the dart lets go, the winch fetches it home, and the machine can throw again.
 
 Keep two ideas in mind: **the anchor comes back by itself**, and **one single motor draws, shoots and winds**. Do not say that it is the first of its kind (part 8 tells you why).
 
@@ -44,7 +44,7 @@ If you know this table by heart, you can answer most questions. Each step has to
 | Step | What happens | How the machine knows that it worked | Size |
 |---|---|---|---|
 | 1 Point | the rail cannot turn, so the whole rover is pointed at the target | the rover's camera | rail always at 34 degrees |
-| 2 Draw | the motor turns forward in 24 small steps; after each one it turns back a little and winds up loose line | it counts bumps on a gear and watches the current | 9.7 mm a step, 46 s in all |
+| 2 Draw | the motor turns forward in 24 small steps; after each one it turns back a little and winds up loose line | it counts bumps on a gear and watches the current | 9.7 mm a step, about 60 s in all |
 | 3 Clear | everybody steps back; the red bar is out only now | people look | 2 m to the side, nobody in front |
 | 4 Fire | a person confirms twice; the line is pulled tight; the big gear turns on to its gap | the contact "sled is home" closes | the push lasts 50 ms |
 | 5 Fly | the drum is free, the line runs out behind the dart | video, tilt sensor in the dart | about 1 s |
@@ -60,7 +60,7 @@ The whole chain has run many times in a simulation with the real programs. **Non
 
 ### Safety comes before every step
 
-Glasses for everybody, an adult there, nobody in front, 2 m to the side, the line tied on, one spring first. A launcher counts as loaded from the start of the draw. An adult asks the police in writing before the first shot, because the law on things that throw with springs is not cleared up yet.
+Glasses for everybody, an adult there, nobody in front, nobody within 5 m to the side but the person at the crank, the line tied on, one spring first. A launcher counts as loaded from the start of the draw. An adult asks the police in writing before the first shot, because the law on things that throw with springs is not cleared up yet.
 
 **Say it in one sentence**
 
@@ -131,7 +131,7 @@ A small computer board with WiFi, two motor drivers (each can run two motors bot
 
 **Why this way.** Springs can be tried one at a time: one for the first shots, three for the full throw. The rail stands at 34 degrees and cannot move. An older launcher could aim up and down, and needed a second motor, 202 printed pieces and about 213 hours of printing. The student threw that out. The price of the fixed angle is small: the best angle would throw less than 10 cm further.
 
-**What could go wrong.** The strength of the springs is a guess until they are weighed. The rubber rings get up to about 560 N in one hit. And there is **no gentle way back**: once the springs are drawn, only a shot empties the launcher, with the motor or with the hand crank.
+**What could go wrong.** The strength of the springs is a guess until they are weighed. The rubber rings get about 400 N in one hit, perhaps 510. And there is **no gentle way back**: once the springs are drawn, only a shot empties the launcher, with the motor or with the hand crank.
 
 ### The big gear with the missing teeth
 
@@ -190,7 +190,7 @@ It goes through a window in both walls of the rail, just in front of the drawn y
 |---|---|
 | Cut through the motor unit. The old output shaft does not turn any more, the white nylon wheel inside does. So the power is taken from this wheel. The loose ring forgives a mistake of 1.5 mm. | From behind. Three equal gears carry the turning from the main gear back to the drum. Before, one wheel of 195 mm did this and wobbled. An odd number of gears keeps the direction. |
 
-**The fuse.** Two bits of 1.75 mm printer filament hold the small gear on the motor's shaft. They should break at about 10 N m on the main shaft, 2.2 times what the draw needs. If something jams, a bit of filament breaks and not the machine.
+**The fuse.** Two bits of 1.75 mm printer filament hold the small gear on the motor's shaft. They should break at about 10 N m on the main shaft, 2.6 times what the draw needs. If something jams, a bit of filament breaks and not the machine.
 
 **What could go wrong.** Nobody has measured how strong this motor is. The first test is simple: an arm on the shaft and a bottle of water. If it is too weak, use two springs, then other gears.
 
@@ -252,41 +252,43 @@ Take paper. All values come from the project's files. Each sum ends with what th
 
 ### 1. Energy in the springs
 
-One spring pulls with 7 N at the very start (it is wound tight in the factory) and with 125 N more for every metre: **F = 7 N + 125 N/m x stretch**. Both numbers are guesses until the springs are weighed. At rest a spring is stretched by 24 mm, when drawn by 265 mm.
+One spring pulls with 4 N at the very start (it is wound tight in the factory) and with 114 N more for every metre: **F = 4 N + 114 N/m x stretch**. That comes from the maker's list. Until the springs are weighed both numbers are guesses. At rest a spring is stretched by 24 mm, when drawn by 265 mm.
 
 | ![Energy](fig/energy.png "62 mm") | ![Slope](fig/slope.png "60 mm") |
 |---|---|
 | Sum 1: the work is the area under the line. | Sum 4: the weight split into two parts. |
 
-1. Force at rest: 7 + 125 x 0.024 = 10.0 N. Force when drawn: 7 + 125 x 0.265 = 40.1 N.
-2. The force grows evenly, so take the middle: (10.0 + 40.1) / 2 = 25.1 N.
-3. Work = mean force x way = 25.1 N x 0.241 m = 6.0 J for one spring, **18.1 J for three**.
-4. The same with the school formula: opening force part 7 x 0.241 = 1.69 J, plus ½ x 125 x (0.265² - 0.024²) = 4.35 J, together 6.04 J.
+1. Force at rest: 4 + 114 x 0.024 = 6.7 N. Force when drawn: 4 + 114 x 0.265 = 34.2 N.
+2. The force grows evenly, so take the middle: (6.7 + 34.2) / 2 = 20.5 N.
+3. Work = mean force x way = 20.5 N x 0.241 m = 4.9 J for one spring, **14.8 J for three**.
+4. The same with the school formula: opening force part 4 x 0.241 = 0.96 J, plus ½ x 114 x (0.265² - 0.024²) = 3.97 J, together 4.93 J.
 
-**Trap:** ½ k x² alone gives 4.39 J. That is wrong here, because this spring does not start at zero force. **Simulation: 18.09 J.** The same, because it uses the same two guesses.
+**Trap:** ½ k x² alone gives 4.00 J. That is wrong here, because this spring does not start at zero force. **Simulation: 14.78 J.** The same, because it uses the same two guesses.
+
+**A mistake that taught us something.** Until 23 December 2026 the project used 7 N and 125 N/m. The maker also says: at most 302 mm and 38.4 N. Put 302 mm into the old rule: 7 + 125 x 0.302 = 44.8 N. That does not fit. With 4 and 114 it does: 38.4 N. Every throw in the project got shorter by a sixth that day, before anything was built. **Always check two of your own numbers against each other.**
 
 ### 2. Speed of the dart
 
 The springs do not push the dart alone. They also move the sled, the drum and part of themselves.
 
 1. Moving mass: dart 0.255 + sled 0.147 + a third of the springs 0.053 + drum 0.029 = 0.484 kg.
-2. Friction in the rail eats about 2.4 J. Left: 18.1 - 2.4 = 15.7 J.
-3. ½ m v² = 15.7 J, so v = √(2 x 15.7 / 0.484) = **8.05 m/s**, about 29 km/h.
-4. In the dart itself: ½ x 0.255 x 8.13² = 8.4 J. That is only 47 % of the 18.1 J.
+2. Friction in the rail eats about 2.1 J. Left: 14.8 - 2.1 = 12.7 J.
+3. ½ m v² = 12.7 J, so v = √(2 x 12.7 / 0.484) = **7.23 m/s**, about 26 km/h.
+4. In the dart itself: ½ x 0.255 x 7.28² = 6.8 J. That is only 46 % of the 14.8 J.
 
-**Simulation: 8.13 m/s.** It follows the force and the friction in tiny steps, we took the friction as one lump. Without any friction it would be 8.6 m/s. The start is hard: 120 N on 0.484 kg is 25 g, twenty-five times the weight.
+**Simulation: 7.28 m/s.** It follows the force and the friction in tiny steps, we took the friction as one lump. Without any friction it would be 7.8 m/s. The start is hard: 103 N on 0.484 kg is 22 g, twenty-two times the weight.
 
 ### 3. How far it flies
 
 ![Sum 3. The dart starts 0.47 m above the ground.](fig/throw.png "102 mm")
 
-1. Speed forward: 8.13 x cos 34° = 6.74 m/s. Speed upward: 8.13 x sin 34° = 4.55 m/s.
-2. It starts 0.47 m above the ground. Time in the air: (4.55 + √(4.55² + 2 x 9.81 x 0.47)) / 9.81 = 1.02 s.
-3. Distance without a line: 6.74 x 1.02 = 6.88 m.
-4. The line brakes. A soft finger on the drum gives about 0.46 N. Slowing: 0.46 / 0.255 = 1.80 m/s². In 1.02 s that costs ½ x 1.80 x 1.02² = 0.94 m.
-5. Distance with the line: 6.88 - 0.94 = **5.9 m**.
+1. Speed forward: 7.28 x cos 34° = 6.04 m/s. Speed upward: 7.28 x sin 34° = 4.07 m/s.
+2. It starts 0.47 m above the ground. Time in the air: (4.07 + √(4.07² + 2 x 9.81 x 0.47)) / 9.81 = 0.93 s.
+3. Distance without a line: 6.04 x 0.93 = 5.63 m.
+4. The line brakes. A soft finger on the drum gives about 0.46 N. Slowing: 0.46 / 0.255 = 1.80 m/s². In 0.93 s that costs ½ x 1.80 x 0.93² = 0.78 m.
+5. Distance with the line: 5.63 - 0.78 = **4.8 m**.
 
-**Simulation: 5.84 m** with three springs, 4.3 m with two, 2.0 m with one. It brakes along the whole path, we only took it off the distance. The brake is the biggest doubt: half of it gives 6.3 m, three times as much 4.4 m.
+**Simulation: 4.83 m** with three springs, 3.5 m with two, 1.7 m with one. It brakes along the whole path, we only took it off the distance. The brake is the biggest doubt: half of it gives 5.2 m, three times as much 3.6 m.
 
 ### 4. Force on a slope
 
@@ -305,12 +307,12 @@ Torque is force x lever arm. A gear with fewer teeth that drives one with more t
 
 ![Sums 5 and 6: the way of the torque, from the load back to the motor.](fig/torque.png "126 mm")
 
-1. Three springs pull with 3 x 40.1 = 120 N. The big gear has a radius of 50 mm: 120 x 0.050 = 6.0 N m.
-2. It is driven by 26 teeth on 40: 6.0 x 26 / 40 = 3.9 N m.
-3. About 15 % is lost in the teeth: 3.9 / 0.85 = **4.6 N m** at the main shaft.
-4. From 44 teeth to the motor's 16: 4.6 x 16 / 44 = 1.7 N m at the white wheel.
+1. Three springs pull with 3 x 34.2 = 103 N. The big gear has a radius of 50 mm: 103 x 0.050 = 5.1 N m.
+2. It is driven by 26 teeth on 40: 5.1 x 26 / 40 = 3.3 N m.
+3. About 15 % is lost in the teeth: 3.3 / 0.85 = **3.9 N m** at the main shaft.
+4. From 44 teeth to the motor's 16: 3.9 x 16 / 44 = 1.4 N m at the white wheel.
 
-**Simulation: 4.6 N m at the main shaft, 2.33 N m at the white wheel.** The last number is bigger than ours, because small plastic gears under load rub a lot: the pair gives only 1.98 times the motor's torque, not 44 / 16 = 2.75. It is 39 % of the 6 N m that we guess for the motor. The motor is not measured.
+**Simulation: 3.9 N m at the main shaft, 1.98 N m at the white wheel.** The last number is bigger than ours, because small plastic gears under load rub a lot: the pair gives only 1.98 times the motor's torque, not 44 / 16 = 2.75. It is 33 % of the 6 N m that we guess for the motor. The motor is not measured.
 
 A check of the way: each tooth moves the sled by 7.85 mm, so 27 teeth make 212 mm. The missing 29 mm come from the first tooth, which grips early, and the last, which lets go late.
 
@@ -355,17 +357,17 @@ The most important number, and the least certain. The simple school picture: a d
 2. The cells give about 7.4 V: 2.5 / 7.4 = 0.34 A.
 3. Use 90 % of 0.7 Ah: 0.63 Ah. Time: 0.63 / 0.34 = 1.85, **a bit under 2 hours**.
 
-**Rover.** 11.1 V x 5.2 Ah = 58 Wh, of which you should use 80 %: 46 Wh. The rover computer may take up to about 25 W: 46 / 25 = 1.84, also a bit under 2 hours. One draw takes 0.8 Wh at the very most. So the computer empties the battery, not the shots. Nothing of this is measured.
+**Rover.** 11.1 V x 5.2 Ah = 58 Wh, of which you should use 80 %: 46 Wh. The rover computer may take up to about 25 W: 46 / 25 = 1.84, also a bit under 2 hours. One draw takes 0.9 Wh at the very most. So the computer empties the battery, not the shots. Nothing of this is measured.
 
 ### 9. Current of the motor
 
 The current of such a motor grows evenly with the torque. We guess 1.5 A when it runs free and 12 A when it is held still at 6 N m.
 
 1. Between free and held still are 10.5 A. At the main shaft the motor can then hold 1.98 x 6 = 11.9 N m. So each ampere gives 11.9 / 10.5 = 1.13 N m.
-2. The draw needs 4.6 N m: 4.6 / 1.13 = 4.1 A.
-3. Add the free current: 1.5 + 4.1 = **5.6 A**.
+2. The draw needs 3.9 N m: 3.92 / 1.13 = 3.5 A.
+3. Add the free current: 1.5 + 3.5 = **5.0 A**.
 
-**Simulation: 5.57 A** with three springs, 4.2 A with two, 2.9 A with one. This number has a job: the program stops the draw at 8 A, the filament fuse breaks at about 10.5 A, the wire fuse is 20 A. First the program, then the plastic, last the wire.
+**Simulation: 4.97 A** with three springs, 3.8 A with two, 2.7 A with one. This number has a job: the program stops the draw at 8 A, the filament fuse breaks at about 10.5 A, the wire fuse is 20 A. First the program, then the plastic, last the wire.
 
 ### 10. Mass
 
@@ -494,7 +496,7 @@ Say each answer aloud before you look it up. The numbers of the answers are the 
 2. Explain the big gear with a paper wheel that has teeth on one side only.
 3. Explain the one-way bearing with the back wheel of a bicycle.
 4. Explain torque with a door: push near the hinge, then at the handle.
-5. Explain why "the computer says 6 metres" is not the same as "we measured 6 metres".
+5. Explain why "the computer says 5 metres" is not the same as "we measured 5 metres".
 
 You have passed when the child can explain it back to you.
 
@@ -507,7 +509,7 @@ Short on purpose. Yours should be longer and in your own words.
 1. It throws an anchor ahead, the anchor holds in the soil, and the winch pulls the rover to it.
 2. The launcher one, the dart four: arms, leg, two drills.
 3. 34 degrees, always.
-4. About 6 m, calculated.
+4. About 5 m, calculated.
 5. Braided plastic fibre (Dyneema), 1 mm.
 6. Two. They turn opposite ways.
 7. It rolls the dart onto its belly.
@@ -534,7 +536,7 @@ Short on purpose. Yours should be longer and in your own words.
 25. Fewer parts. The best angle would only win less than 10 cm.
 26. The motor's worm gear cannot be driven from behind, and a one-way bearing locks the big gear.
 27. The springs would turn the big gear back while the motor winds.
-28. These springs start with 7 N, not with zero.
+28. These springs start with 4 N, not with zero.
 29. The sled, the springs and the drum move too, and friction takes some.
 30. The line rubs and brakes, about 0.4 N.
 31. Loam sticks together. Dry sand only has its weight.

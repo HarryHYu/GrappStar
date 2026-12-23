@@ -8,7 +8,7 @@ What we chose ourselves: the colours, how shiny the plastic is, the soil, the gr
 
 | File | What it shows |
 |---|---|
-| hero.jpg | The dart holding in the soil, both drills in, the line tight. The launcher stands about 6 m away, out of focus. The far part of the line is drawn thicker so that you can still see it. |
+| hero.jpg | The dart holding in the soil, both drills in, the line tight. The launcher stands a few metres away, out of focus. The far part of the line is drawn thicker so that you can still see it. |
 | launcher.jpg | The launcher drawn and ready to fire, with the dart in its half pipe. |
 | launcher_motor.jpg | The launcher from the motor side, with its gears. |
 | winch.jpg | The winch with the line on its drum, close up. |
@@ -25,15 +25,15 @@ What we chose ourselves: the colours, how shiny the plastic is, the soil, the gr
 | File | What it shows | Speed |
 |---|---|---|
 | a_draw.mp4 | The motor draws the three springs | about 8 times faster than calculated |
-| b_shot.mp4 | The catch lets go, the dart leaves | slow motion |
-| c_flight.mp4 | The flight, about one second | about 5 times slower |
+| b_shot.mp4 | The catch lets go, the dart leaves at about 7.3 m/s (three springs) | about 35 times slower |
+| c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, 1.3 m high at the highest point | about 6 times slower |
 | d_righting.mp4 | The dart lands on its back and the leg turns it over | landing slowed down, turning shown a little faster |
-| e_drills.mp4 | The drills swing down and drill in | about 1.7 times faster |
+| e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
 | f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart | first slow motion, then faster |
 | g_home.mp4 | The drills turn back, the dart lets go and is wound home | faster |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
 
-d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg.
+d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg. Both landings were calculated with a slightly faster shot than our newest numbers.
 
 ## Make them again
 

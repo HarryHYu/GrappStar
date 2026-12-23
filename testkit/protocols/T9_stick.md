@@ -1,6 +1,6 @@
 # T9 How strong is the soil? The stick test
 
-**Why:** a stick pulled sideways says how strong the soil is, so you know what to expect from the dart before the dart exists.
+**Why:** a stick pulled sideways compares soils: this bed against that lawn, today against yesterday. It does not tell you what the dart will hold.
 
 **Now?** Yes, today. No dart, no print, no power. Do it again on every day of pulling with the dart, on the same ground.
 
@@ -28,8 +28,9 @@
 
 ## How many, and why
 - 10 fresh spots, because a root or a stone changes one pull a lot.
-- Worked out before any test, for a 20 mm stick: dry sand 0.3 to 1.4 kg, damp sand 2.2 to 4.9 kg, dug bed 1.9 to 4.6 kg, settled moist soil 6.5 to 13 kg, hard lawn 15 to 35 kg.
-- The dart should hold about 0.4 of the stick in damp sand and settled soil, 0.55 in a dug bed, 0.5 to 1.3 in dry sand.
+- Worked out before any test, for a 20 mm stick: dry sand 0.3 to 1.6 kg, damp sand 0.9 to 6.4 kg, dug bed 0.9 to 5.6 kg, settled moist soil 2.1 to 17 kg, hard lawn 4.6 to 43 kg. The ranges are wide because the formulas do not agree.
+- Best guesses: 0.7, 3.4, 3.2, 9 and 23 kg. Your number is worth more than ours.
+- The dart may hold anything from a quarter of the stick to one and a half times the stick. Best guess: 0.4 in settled soil and damp sand, 0.55 in a dug bed, 0.9 in dry sand. Only pulls with both in the same soil show the true number. 5 of each is a start.
 
 ## What spoils it
 - The cord sits high on the stick. 2 cm higher already gives a smaller number.
@@ -42,7 +43,7 @@
 
 ## Stop when
 - The stick cracks or bends: take a new one, note it.
-- A dug bed gives over 7 kg, or settled soil under 4 kg: write it down and go on. Then the soil here is not what the sums took.
+- A dug bed gives over 7 kg, or settled soil under 2 kg: write it down and go on. Then the soil here is not what the sums took.
 
 <!-- below: made by tools/make_sheets.py, do not edit -->
 

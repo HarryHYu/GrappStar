@@ -23,13 +23,40 @@ float get16(const uint8_t* p, int q) { return (int16_t)(p[0] | p[1] << 8) / (flo
 const float ACCEL_CLIP = 78.5f;                      // the BNO085 accelerometer saturates near 8 g
 }  // namespace
 
-bool Adafruit_BNO08x::begin_I2C(uint8_t addr, void*, int32_t) { return addr == 0x4A && sim::imuPresent(); }
-bool Adafruit_BNO08x::enableReport(sh2_SensorId_t sensor, uint32_t interval_us) { return sim::imuEnable(sensor, interval_us); }
-bool Adafruit_BNO08x::wasReset() { return sim::imuTakeReset(); }
+namespace {
+sh2_EventCallback_t* events = nullptr;
+void* eventCookie = nullptr;
+bool resetSeen = false;
+void libAsync(void*, sh2_AsyncEvent_t* e) { if (e->eventId == SH2_RESET) resetSeen = true; }
+// like i2chal_write of the library: 0 when the chip does not acknowledge
+int halWrite(sh2_Hal_t*, uint8_t*, unsigned len) {
+  std::this_thread::sleep_for(std::chrono::microseconds(sim::busStuck() ? 20000 : 60));
+  return sim::imuAcks() ? (int)len : 0;
+}
+}  // namespace
+
+int sh2_open(sh2_Hal_t*, sh2_EventCallback_t* cb, void* c) { events = cb; eventCookie = c; return SH2_OK; }
+bool Adafruit_BNO08x::_init(int32_t) { return sh2_open(&_HAL, libAsync, nullptr) == SH2_OK; }
+bool Adafruit_BNO08x::begin_I2C(uint8_t addr, void*, int32_t id) {
+  if (addr != 0x4A || !sim::imuPresent()) return false;
+  _HAL.write = halWrite;
+  return _init(id);
+}
+// Like txProcess in shtp.c of the real library (1.2.7): the write is repeated for ever while the HAL returns 0. Measured
+// with the real library on the PC against a fake chip that does not acknowledge: it never came back.
+bool Adafruit_BNO08x::enableReport(sh2_SensorId_t sensor, uint32_t interval_us) {
+  uint8_t cmd[21] = {21, 0, 2, 0, 0xFD, sensor};
+  int n;
+  do n = _HAL.write(&_HAL, cmd, sizeof cmd); while (n == 0);
+  return n > 0 && sim::imuEnable(sensor, interval_us);
+}
+bool Adafruit_BNO08x::wasReset() { bool r = resetSeen; resetSeen = false; return r; }
 
 int sh2_setSensorCallback(sh2_SensorCallback_t* cb, void* c) { callback = cb; cookie = c; return SH2_OK; }
 
 void sh2_service(void) {
+  if (sim::busStuck()) { std::this_thread::sleep_for(std::chrono::milliseconds(20)); return; }   // the header read times out
+  if (sim::imuTakeReset() && events) { sh2_AsyncEvent_t e = {SH2_RESET}; events(eventCookie, &e); }
   std::vector<sim::ImuReport> due = sim::imuNextTransfer();
   if (due.empty()) return;
   if (uint32_t us = sim::imuTransferUs()) std::this_thread::sleep_for(std::chrono::microseconds(us));   // I2C read time

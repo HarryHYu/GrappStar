@@ -2,7 +2,7 @@
 
     python3 tools/fetch_real.py URL FOLDER FROM_S TO_S PICTURES_PER_S
 
-The four recordings, all on zenodo.org, licence CC BY 4.0 (a wheeled robot of a university; height and tilt of its camera were fitted to
+The four recordings, all on zenodo.org, by Laura Gaspar, University of Coimbra, licence CC BY 4.0 (a wheeled robot; height and tilt of its camera were fitted to
 its own depth pictures):
   outdoors, pavement and ramp  records/13874143/files/Outdoor_DEEC_withRamp.bag   0 149 6   height 0.71, pitch -6
   indoors 1                    records/13873937/files/ISRsea_Seq2.bag             0 103 6   height 0.707, pitch 14.9

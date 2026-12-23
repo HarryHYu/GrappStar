@@ -229,8 +229,8 @@ def stage1():
             "**Bearing, outside.** First look: the steel ring should have a slot on its outside and one in its hole. If one of them is missing, stop and send a photo. "
             "Hold the wide nose of a small key to the outer slot. It goes in: use that side. It does not go in: turn the key round, the narrow nose fits. **Write down which one: wide or narrow.** "
             "Now lay a ring flat on the table, put the key into its pocket from inside, the right nose to the middle, and push the bearing in from above, its slot over the nose. It should go in by hand (the last bit a little harder, "
-            "two small bumps press the key into the slot) and come out again by hand.",
-            "**Bearing, inside.** Push the short plug with the rib into the bearing's hole. Then hold the ring and turn the plug: one way it turns, the other way it grips. "
+            "two small bumps press the key into the slot) and come out again by hand. The key sticks in its pocket: file its two broad sides, never a nose.",
+            "**Bearing, inside.** Push the short plug with the rib into the bearing's hole. Then hold the ring and turn the plug: one way it turns, the other way it grips. The rib does not go in: scrape its two sides, never its top. "
             "It has to grip at once and hold as hard as you can twist it by hand.",
             "**Brass insert.** First measure one: how thick outside, how long. Then stand it, cold, on the three holes of the small bar. The right hole is the widest one it does NOT drop into. "
             "Melt it into that hole (soldering iron 220 C, slowly, straight, level with the surface), let it cool and turn a screw in: the insert must not turn along or come up.",
@@ -648,6 +648,7 @@ def stage4():
             "**Bearings into the gears.** A small loose key joins each bearing to its gear. Hold the wide nose of a key to the slot on the bearing's outside. It goes in: that side looks at the bearing. It does not go in: turn the key round, the narrow nose fits. Never the narrow nose in a wide slot. "
             "Lay the big gear (4) down with its open seat up, put the key into the pocket from inside, the right nose to the middle, and push the bearing in with your thumbs, its slot over the nose. The last bit goes a little harder: two small bumps press the key into the slot. The same with the drive gear (6). "
             "The bearing now keeps the key in. For the springs the keys must be the strong black ones. "
+            "**Now look with a torch along the slot of each bearing:** plastic must fill it from side to side. A gap of more than half a millimetre means: no key, or the wrong nose. "
             "Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. "
             "BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.",
             "**Rails.** The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself. "
@@ -701,6 +702,7 @@ def stage4():
         ("img", img("spring.jpg"), 68, "One spring on the right side: a pin at each end, a screw from above right behind each flat plate."),
         ("h", "The 10 minute test, once, before the first shot"),
         ("p", "By hand only one thing holds the drawn spring: the one-way bearing in the big gear. So let it show that it holds, with nobody near."),
+        ("p", "**First a pull test without springs.** Draw the sled half way with the crank and take the crank off. Hook a luggage scale to the yoke and pull it forward, along the rail, slowly, standing beside the rail and not in front of it: 5 kg before you use one spring, 10 kg before two, 15 kg before three. The sled may give up to 4 mm at the start, then it stands still. It slides: no springs, take the big gear out and look at the key and the rib."),
         ("n", ["Everything as for a shot (read the next part first): free space, glasses, dummy in the half pipe, one spring.",
                "Draw until the front edge of the yoke is just past the first line. Red bar into the rear window. Mark the yoke's front edge on the rail with a thin pencil line.",
                "Everybody goes back 3 m, behind the launcher, for 10 minutes.",
@@ -712,7 +714,7 @@ def stage4():
         ("n", ["Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every screw in. Stand a thick board or the side of a strong box upright between the springs and your face; your arm reaches round it.",
                "Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.",
                "Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: "
-               "there it would tip the launcher. **Never let the handle spin back by itself**, bring it back with your hand: the springs would fall back 4 mm and hit the brake about five times as hard as they pull. With every push the dummy goes back by about 5 cm, together with the yoke.",
+               "there it would tip the launcher. **Never let go of the crank while springs are drawn**, bring the handle back with your hand: else the springs fall back 4 mm and hit the brake about three times as hard as they pull, and that is nearly all the brake can take. It slipped out of your hand once? Shoot the dummy, springs off, take the gears out and look at the teeth, the two keys and the axle's rib before you draw again. With every push the dummy goes back by about 5 cm, together with the yoke.",
                "Count the pushes from the moment the dummy moves. The fourth push ends close to the first line, and in the fifth it flies, so go slowly now. Want to stop here? Front edge of the yoke just past the first line, red bar into the rear window. There is "
                "only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot, and never leave them drawn for more than 10 minutes or in hot sun: the plastic gets soft.",
                "Red bar out. Call \"Shot\". Push on: it flies before this push is over. Your hand is low and far from the springs.",

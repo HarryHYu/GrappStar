@@ -86,29 +86,45 @@ def rows(P, torque_nmm=None, err=None):
 
 def blow(P, k_n_mm=190.0):
     """The jolt when the springs push the gear back through the play until the brake grips. k: stiffness of everything in the way, seen at the teeth:
-    a GUESS from the axle's twist, the bearing and the teeth, good to a factor of 1.6. Returns rows (how, mm of fall, N at the teeth, times the still load)."""
+    a GUESS from the axle's twist, the bearing and the teeth, good to a factor of 1.6. The dart only leans on the yoke: it is pushed along, but flies on
+    when the sled stops, and the crank runs on through the other bearing (both found by the attack on D69, docs/review/attack_launcher/ATTACK_FIX.md:
+    its own sum says 2.9 times). Returns rows (how, mm of fall, N at the teeth, times the still load)."""
     import launch_d54 as D
     from cad.lib import bearings as B
     n = D.L(P)
-    F, m = N_SPRINGS * 34.0, 0.146 + 0.255 + 0.05 + 0.04
-    deg = max(q[3] for q in D.slot_fits(P)[:2]) + max(q[3] for q in D.slot_fits(P)[2:]) + math.degrees(2 * 0.2 / 25.0)
+    F, hits = N_SPRINGS * 34.0, 0.146 + 0.05 + 0.04                        # sled with yoke, a third of the springs, big gear
+    along = float(P.DART["mass_kg"]) + 0.478                                # dart, and the crank as seen at the teeth
+    fits_ = D.slot_fits(P)
+    deg = max(q[3] for q in fits_[:2]) + max(q[3] for q in fits_[2:]) + math.degrees(2 * 0.2 / 25.0)
     out = []
-    for nm, dg in (("play of the key and the rib", deg), ("a thin fixed rib in a 6 mm slot (not built)", math.degrees((6.0 - B.KEY_N[0]) / 22.8) + D.slot_fits(P)[2][3])):
+    for nm, dg in (("play of the key and the rib", deg), ("a thin fixed rib in a 6 mm slot (not built)", math.degrees((6.0 - B.KEY_N[0]) / 22.8) + fits_[2][3])):
         s = math.radians(dg) * n["rb"]
         for how, v in (("motor lets it back", 75.0), ("hand brings the crank back, 1 turn a second", 200.0), ("hand lets go of the crank", None)):
-            pk = F + (math.sqrt(F * F + 2 * k_n_mm * (F - 10.0) * s) if v is None else v * math.sqrt(k_n_mm * m / 1000.0))
+            e = (F - 10.0) * s * hits / (hits + along) if v is None else 0.5 * hits * v * v / 1000.0       # N mm
+            pk = F + math.sqrt(F * F * (v is None) + 2 * k_n_mm * e)
             out.append(dict(play=nm, how=how, deg=round(dg, 1), mm=round(s, 1), n=round(pk), times=round(pk / F, 1)))
+    return out
+
+
+def after_blow(P):
+    """The hit when the hand lets go, against the strength: the weakest place with every face 0.2 too small and as drawn. [(print, what, factor)]"""
+    import launch_d54 as D
+    hit = next(q["n"] for q in blow(P) if q["how"].startswith("hand lets go"))
+    out = []
+    for nm, e in (("every face 0.2 too small", None), ("as drawn", 0.0)):
+        w = min((q for q in rows(P, torque_nmm=hit * D.L(P)["rb"], err=e)), key=lambda q: q["sf"])
+        out.append(dict(print=nm, where=w["where"], what=w["what"], mpa=w["mpa"], sf=w["sf"]))
     return out
 
 
 def main():
     from tools.params import load_params
     P = load_params()
-    r, b = rows(P), blow(P)
+    r, b, h = rows(P), blow(P), after_blow(P)
     od = os.path.join(BASE, "out", "d51", "physics")
     os.makedirs(od, exist_ok=True)
     T = SPRING_MAX_N * N_SPRINGS * 50.0 / 1000
-    json.dump(dict(torque_nm=T, rows=r, blow=b), open(os.path.join(od, "backstop.json"), "w"), indent=1)
+    json.dump(dict(torque_nm=T, rows=r, blow=b, after_blow=h), open(os.path.join(od, "backstop.json"), "w"), indent=1)
     print(f"torque {T:.2f} N m, every printed face 0.2 mm too small")
     bad = 0
     for q in r:
@@ -117,6 +133,8 @@ def main():
         print(f"  {'ok  ' if ok else 'FAIL'} {q['where']:26s} {q['what']:62s} {q['mat']:7s} {q['mpa']:5.1f} MPa  x{q['sf']} strength, x{q['careful']} careful, x{q['sf_hour']} for an hour")
     for q in b:
         print(f"       {q['play']:46s} {q['how']:46s} {q['mm']:4.1f} mm, {q['n']:4d} N at the teeth ({q['times']} times)")
+    for q in h:
+        print(f"       after the hand lets go, {q['print']}: weakest {q['what']}, {q['mpa']} MPa, x{q['sf']} strength" + ("  ONLY JUST: a rule on the sheets, never let go" if q["sf"] < 1.5 else ""))
     print("BACKSTOP " + ("OK" if not bad else f"FAIL ({bad})"))
     return 1 if bad else 0
 

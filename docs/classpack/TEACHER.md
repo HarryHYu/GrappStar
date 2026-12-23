@@ -1,10 +1,10 @@
 # Will this ground hold? Teacher page
 
-**First draft. No class has tried it, and every expected number is calculated.** For Years 7 and 8, five groups of up to five, 50 minutes outdoors, about 30 minutes to prepare.
+**First draft. No class has tried it, and every expected number is calculated.** For Years 7 and 8, five groups of up to five. One double lesson, or 50 minutes when the kits are laid out before (about 30 minutes).
 
 **Goal.** Pupils measure how hard the ground holds a small anchor. They learn that the ground pushes back only up to a limit, that one pull says little and five say more, and that a comparison is fair only if one thing changes at a time.
 
-**For each group:** one kit (stick, screw, plough, short stick, angle guide), two loops of cord 50 cm long, a scale, a ruler, glasses and gloves for all, the pupil page. **For the class:** one kitchen scale or a full 1 litre bottle (1 kg) to check the scales, a board.
+**For each group:** one kit (stick, screw, plough, short stick, angle guide), two loops of cord 50 cm long, a 5 kg (50 N) spring scale or the school's own, a ruler, glasses and gloves for all, the pupil page. **For the class:** one kitchen scale or a full 1 litre bottle (1 kg) to check the scales, a board.
 
 **Prepare the day before.** Dig a garden bed 15 cm deep and take out stones and roots. Water it a little: a ball of soil should just hold. Rake it level and pat it flat. Each group needs a patch of 1.2 x 1 m. Damp sand (long jump pit) works too. Ask whether watering pipes run through the bed. No bed? See the page BOTTLE_METHOD: a tray on a table.
 
@@ -13,11 +13,11 @@
 <!-- widths 11 53 36 -->
 | Minute | What happens | Tip |
 |---|---|---|
-| 0 to 8 | Question: will this ground hold? Show the plain stick and one pull. Safety rules | do not say what you expect |
+| 0 to 8 | The kits lie at the patches. Question: will this ground hold? Show the plain stick and one pull. Safety rules | do not say what you expect |
 | 8 to 13 | Groups go to their patch. Each pupil writes a guess | guesses stay hidden |
 | 13 to 33 | **Every group: 5 pulls with the plain stick. Then 5 pulls with one other anchor:** groups 1 and 2 the screw, 3 and 4 the plough, 5 the leaning stick | 2 minutes a pull. Roles: set, pull, read, write, watch for safety. Fast groups: the short stick |
 | 33 to 38 | Collect and count the anchors, rake, wash hands | nothing stays in the bed |
-| 38 to 50 | Middle values on the board. The three questions | all five plain sticks side by side show how uneven one bed is |
+| 38 to 50 | The class puts all middle values together on the board. The three questions | all five plain sticks side by side show how uneven one bed is |
 
 **Fair test.** The plain stick is the yardstick: same stick, same depth, every group. One thing changed: upright or leaning; 5 cm or 3 cm. Many things changed: stick against screw or plough, because width, shape and the way in all change. That tells which holds more, not why. Good pupils will notice, so let them. (The leaning stick has 5 cm in the ground, but its tip is only 4.3 cm deep.)
 
@@ -29,6 +29,7 @@
 - Never wind the cord round a hand. No running with anchors. Pull them out straight up and count them.
 - Gloves on, wounds covered, hands washed before eating. Rake the bed first for glass. **No potting mix:** it can carry Legionella germs. [NSW Health](https://www.health.nsw.gov.au/Infectious/legionnaires) advises to wet it, wear gloves and a P2 mask, and wash your hands.
 - Do not leave the kit in a hot car: this plastic goes soft at about 55 degrees.
+- **These results do not tell you if a tent or a jumping castle is safe.** Say it aloud: this is a lesson, not a safety check.
 - Your school's own risk assessment comes before this list.
 
 ## Expected results, in kg on the scale
@@ -47,7 +48,7 @@ Best guess (low to high). Calculated for this kit, never measured. 1 kg on the s
 <!-- expected end -->
 
 - **What the sums say:** the plough about twice the stick, the screw about the same as the stick or a little more, 3 cm deep less than half of 5 cm. For the leaning stick two formulas disagree: one says half, one says no change. So this is a real question.
-- **A 10 kg scale is too coarse for most of this.** The stick moves it by about 6 percent of its range. Better: 2 kg (20 N) for the sticks and the screw, 5 kg (50 N) for the plough. A luggage scale with 10 g steps can work if it reads 0.2 kg at all: try it with a cup of water in a bag. Or use the water bottle.
+- **One 5 kg (50 N) spring scale reads all three anchors.** Its marks are 100 g apart: read to half a mark. **Your own newton meters are fine too:** 50 N for all, or 20 N for the stick and the screw. A 10 kg scale is too coarse. A luggage scale can work if it reads 0.2 kg at all: try it with a cup of water in a bag. Weaker than 0.3 kg? Use the water bottle.
 - **Dry sand cannot be used with a scale:** the stick holds less than 0.3 kg there. Only the water bottle can measure it. Firm soil and lawn: too much. The plough could reach 5 kg and more.
 
 ## Likely mistakes

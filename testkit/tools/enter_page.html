@@ -130,7 +130,8 @@ function trueFps(r) {
 }
 function calc(id, r) {
   var x, out = [];
-  if ((id === "T2" || id === "T9") && (x = num(r.peak_kg))) out.push("Pull: " + (x * G).toFixed(1) + " N");
+  if (id === "T2" && (x = num(r.peak5_kg))) out.push("Number 1: " + (x * G).toFixed(1) + " N");
+  if ((id === "T2" || id === "T9") && (x = num(r.peak_kg))) out.push((id === "T2" ? "Number 2: " : "Pull: ") + (x * G).toFixed(1) + " N");
   if (id === "T5" && (x = speed(r))) out.push("Speed: " + x.toFixed(2) + " m/s");
   if (id === "T0" && r.part === "phone" && (x = trueFps(r))) out.push("True clock: " + x.toFixed(0) + " pictures a second");
   if (id === "T6" && r.part === "speed" && num(r.distance_cm) && num(r.seconds)) out.push("Speed: " + (num(r.distance_cm) / num(r.seconds)).toFixed(1) + " cm/s");
@@ -147,8 +148,8 @@ function check(t, part, r) {
   };
   cols(t, part).forEach(function (c) {
     if (c.type === "hidden") return;
-    var s = String(r[c.name] || "").trim(), need = c.required || (c.required_unless && c.required_unless.slice(1).indexOf(r[c.required_unless[0]]) < 0);
-    if (s === "") { if (need) stop[c.name] = "Please fill this in."; if (c.type === "number" || c.type === "whole") v[c.name] = null; return; }
+    var s = String(r[c.name] || "").trim(), need = c.required || (c.required_unless && r.left_out !== "yes" && c.required_unless.slice(1).indexOf(r[c.required_unless[0]]) < 0);
+    if (s === "") { if (need && c.may_miss) odd[c.name] = c.may_miss; else if (need) stop[c.name] = "Please fill this in."; if (c.type === "number" || c.type === "whole") v[c.name] = null; return; }
     if (c.type === "number" || c.type === "whole") {
       var x = num(s); v[c.name] = x;
       if (isNaN(x)) stop[c.name] = "Only a number, please.";
@@ -166,11 +167,16 @@ function check(t, part, r) {
   if (t.id === "T1" && part === "dart" && r.went_in === "yes" && v.depth_mm !== null && v.depth_mm < 40) odd.depth_mm = "\u201cYes\u201d means 40 mm or more.";
   if (t.id === "T1" && part === "hand" && r.went_in === "yes" && v.seconds > 5) odd.seconds = "\u201cYes\u201d means within 5 seconds.";
   if (t.id === "T2") {
-    if (r.stopped_by === "not_in" && v.peak_kg) odd.peak_kg = "There was no pull when the drills never went in.";
+    if (r.stopped_by === "not_in" && (v.peak_kg || v.peak5_kg)) odd.peak_kg = "There was no pull when the drills never went in.";
     if (r.stopped_by === "arms_short" && v.peak_kg > 0.5) odd.peak_kg = "Never over 0.5 kg when the arms are not down: the pull lands on the small gear of the arm motor.";
     else if (r.stopped_by !== "not_in" && v.peak_kg > v.limit_kg + 0.25) odd.peak_kg = "That is over your limit. Is it right?";
     if (r.stopped_by === "limit" && v.peak_kg !== null && v.peak_kg < 0.9 * v.limit_kg) odd.peak_kg = "Stopped at the limit, but this is far below it.";
-    if (r.anchor === "plain" && r.leg !== "none") stop.leg = "A plain anchor has no leg.";
+    if (r.stopped_by === "moved_60" && v.slide_mm !== null && v.slide_mm < 550) odd.slide_mm = "60 cm are 600 mm.";
+    if (v.peak5_kg !== null && v.peak_kg !== null) {
+      if (v.peak5_kg > v.peak_kg) stop.peak_kg = "Number 2 is the highest of the whole film, so it is never smaller than number 1.";
+      else if (v.peak5_kg < v.peak_kg && v.slide_mm !== null && v.slide_mm <= 50) stop.peak5_kg = "It never moved more than 5 cm, so both numbers have to be the same.";
+    }
+    if (r.anchor && r.anchor !== "dart" && r.leg !== "none") stop.leg = "Only the dart has a leg.";
     if (r.anchor === "dart" && r.leg === "none") stop.leg = "On or off?";
   }
   if (t.id === "T9") {
@@ -238,7 +244,7 @@ function field(t, part, c, res) {
 }
 function changed(t, c) {
   sure = false; lastRes = null;
-  if (t.id === "T2" && c.name === "anchor") draft.leg = draft.anchor === "plain" ? "none" : draft.leg === "none" ? "" : draft.leg;
+  if (t.id === "T2" && c.name === "anchor") draft.leg = draft.anchor && draft.anchor !== "dart" ? "none" : draft.leg === "none" ? "" : draft.leg;
   var s = data.same[t.id] || (data.same[t.id] = {});
   if (!edit) {
     t.columns.forEach(function (k) { if (k.scope === "same" || k.keep) s[k.name] = draft[k.name] || ""; }); nextNr(t); var n = document.getElementById("f_nr"); if (n && c.name !== "nr") n.value = draft.nr; }

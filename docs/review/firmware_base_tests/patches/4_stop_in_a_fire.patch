@@ -1,0 +1,6 @@
+--- a/firmware/base/grappstar_base/base_logic.h
++++ b/firmware/base/grappstar_base/base_logic.h
+@@ -855,2 +855,3 @@
+     if (state != S_FAULT) {
++      if (phase == PH_FIRING && (plateauFelt || m.cock >= c.fullDrawDeg)) seatedAtCock = false;   // it may have flown unseen: look, then "cal seated"
+       if (was != S_IDLE) evAborted(STATE_NAME[was], estop ? "estop" : "stop");

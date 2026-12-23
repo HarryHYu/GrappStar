@@ -13,8 +13,8 @@ WORD = dict(frame="the frame (main body)", tail_plate="tail cover", deck="lower 
             cover_top="top cover", cover_belly="belly cover", hatch="lid", drill_leg_L="left drill arm", drill_leg_R="right drill arm", drill_leg_L_auger="left drill (1 dimple)",
             drill_leg_R_auger="right drill (2 dimples)", coupler_L="round shaft", coupler_R="round shaft", righting_leg="righting leg", leg_coupler_L="six-sided piece (2 are spares)",
             leg_coupler_R="six-sided piece (2 are spares)", leg_coupler_spare_1="six-sided piece (2 are spares)", leg_coupler_spare_2="six-sided piece (2 are spares)", nose="nose", cell_pad_1="battery clamp", cell_pad_2="battery clamp",
-            nut_gauge_L="nut gauges", nut_gauge_R="nut gauges", insert_wrench="insert wrench",
-            tray_rack_1="racks for the trays", tray_rack_2="racks for the trays", line_threader_1="curved needles", line_threader_2="curved needles", paperclip_former="paperclip post", motor_gauge="motor gauge")
+            nut_gauge_L="nut gauges", nut_gauge_R="nut gauges", insert_wrench="block with the slit",
+            tray_rack_1="racks for the trays", tray_rack_2="racks for the trays", line_threader_1="curved needles", line_threader_2="curved needles", paperclip_former="small round post", motor_gauge="motor gauge")
 TPUC, PLAC, CFC, PETGC = "#e0b040", "#c9ccd1", "#5a5f66", "#bcd3e6"
 ABOUT = {      # what it is | settings (tree supports: "build plate only" everywhere)
     "0_PLA_fit_coupon": ("The fit test. Small pieces with three sizes each: it shows which gaps your printer needs. Print this first.", "tree supports, build plate only"),
@@ -34,9 +34,9 @@ BIG = ("T_PLA_test_build", "A_PPA-CF_real"); BRIMMED = "#e58a2e"; ONLY = sys.arg
 def big_plate(key, fn, ms, col):
     """The one big plate: the whole 256 bed from high up, the parts that need a brim in orange, each word at its part's front edge."""
     BR = json.load(open(f"{PK}/plate_one_PLA.json"))["brim_mm"]; w, h = 1800, 1760
-    SHORT = {"frame": "frame (main body)", "leg_carrier": "leg motor holder", "drill_leg_L_auger": "left drill", "drill_leg_R_auger": "right drill", "coupler_L": "shaft", "coupler_R": "shaft",
-             "leg_coupler_L": "", "leg_coupler_R": "small shafts", "leg_coupler_spare_1": "spare", "leg_coupler_spare_2": "spare", "cap_L": "hinge caps", "cap_R": "", "nut_gauge_L": "nut gauge",
-             "nut_gauge_R": "nut gauge", "tray_rack_1": "tray rack", "tray_rack_2": "tray rack", "line_threader_1": "needles", "line_threader_2": ""}
+    SHORT = {"frame": "frame (main body)", "leg_carrier": "leg motor holder", "drill_leg_L_auger": "left drill", "drill_leg_R_auger": "right drill", "coupler_L": "round shaft", "coupler_R": "round shaft",
+             "leg_coupler_L": "", "leg_coupler_R": "six-sided pieces", "leg_coupler_spare_1": "spare one", "leg_coupler_spare_2": "spare one", "cap_L": "hinge caps", "cap_R": "", "nut_gauge_L": "nut gauge",
+             "nut_gauge_R": "nut gauge", "tray_rack_1": "tray rack", "tray_rack_2": "tray rack", "line_threader_1": "rope needles", "line_threader_2": ""}
     v = K.view(fn, (128, 124, 0), 760, -90, 74, w=w, h=h, shadow=200)
     bed = trimesh.creation.box((256, 256, 1)); bed.apply_translation([128, 128, -0.55])
     K.shots([("bed", (np.asarray(bed.vertices, float), np.asarray(bed.faces)), "#f2efe6", {})]

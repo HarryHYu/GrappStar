@@ -14,3 +14,11 @@
 | Render 1 | 22.40 s |
 | Render 2 | 25.45 s |
 | H.264 encode (libx264, yuv420p) | works |
+
+## Jobs
+
+| Job | Real time | Render time | Seconds per sample |
+| --- | --- | --- | --- |
+| `farm.sh still hero` (2880 x 1620, 128 samples) | 23 min 53 s | 1405 s | about 11 (1405 s / 128; the log has no per-sample figure) |
+
+Real time includes creating the environment again and building the scene.

@@ -1,4 +1,4 @@
-// KEDGE dart firmware v4.6 for the v37 dart (also runs v35 and v36)  (Seeed XIAO ESP32S3)
+// KEDGE dart firmware v4.7 for the v37 dart (also runs v35 and v36)  (Seeed XIAO ESP32S3)
 // Control logic lives in kedge_logic.h (unit-tested on a PC: ../test/test_logic.cpp). This file is the hardware glue.
 // Full API: ../API.md. Wiring: ../WIRING.md. First flash and tests: ../BENCH_TEST.md.
 //
@@ -44,7 +44,26 @@ static_assert(kedge::PIN_SDA_GPIO == D4 && kedge::PIN_SCL_GPIO == D5, "I2C pins"
 static_assert(kedge::PIN_VIDEO_GPIO == D10, "video switch pin");
 const int PWM_HZ = 20000, PWM_BITS = 8;
 
-Adafruit_BNO08x bno(-1);
+// The BNO085 library (SH-2, shtp.c txProcess) repeats a write for ever while the chip does not acknowledge it, and its start
+// waits for ever for the product ids of a chip that acknowledges but does not answer. Called from the 5 ms tick that would stop
+// every check with the motors on, until the watchdog reset. So: a write is given up after 3 tries, and the start asks no ids.
+static int (*bnoLibWrite)(sh2_Hal_t*, uint8_t*, unsigned) = nullptr;
+static uint8_t bnoTries = 0; static bool bnoResetSeen = false;
+static int bnoWrite(sh2_Hal_t* hal, uint8_t* p, unsigned n) {
+  int r = bnoLibWrite(hal, p, n);
+  if (r != 0) { bnoTries = 0; return r; }
+  if (++bnoTries < 3) return 0;                        // 0 = "try again" for the library
+  bnoTries = 0; return -1;                             // an error: the library drops this message and returns
+}
+static void bnoAsync(void*, sh2_AsyncEvent_t* e) { if (e->eventId == SH2_RESET) bnoResetSeen = true; }
+class Bno : public Adafruit_BNO08x {
+ public:
+  Bno() : Adafruit_BNO08x(-1) {}
+  bool wasReset() { bool r = bnoResetSeen; bnoResetSeen = false; return r; }
+ protected:
+  bool _init(int32_t) override { bnoLibWrite = _HAL.write; _HAL.write = bnoWrite; return sh2_open(&_HAL, bnoAsync, nullptr) == SH2_OK; }
+};
+Bno bno;
 bool inaPresent = false, bnoPresent = false;
 float roll = 0, pitch = 0;
 float quat[4] = {1, 0, 0, 0}, accV[3] = {0, 0, 9.81f};
@@ -134,7 +153,7 @@ void drainLog() {
 void say(const String& s) { Serial.println(s); reply += s; reply += "\n"; }
 
 void enableImuReports() {
-  bno.enableReport(SH2_GAME_ROTATION_VECTOR, 20000);  // 50 Hz attitude for the flight log
+  if (!bno.enableReport(SH2_GAME_ROTATION_VECTOR, 20000)) return;  // the chip does not answer: tried again in 2 s. 50 Hz attitude for the flight log
   bno.enableReport(SH2_ACCELEROMETER, 2500);          // 400 Hz so a short launch or impact spike is seen
 }
 // Every BNO085 report goes through this callback (the library's getSensorEvent keeps only the last report of each
@@ -166,7 +185,7 @@ void readImu(uint32_t now) {                          // tick task, mtx held
   bool fresh = (int32_t)(now - lastImuMs) < 1000;
   if (fresh != K.imuOk) { K.imuOk = fresh; K.ev(fresh ? "BNO085 data back" : "BNO085 silent for 1 s"); }   // in /status event too
   if (fresh) K.imuSample(now, quat, accV);
-  else if (now - lastImuRetry > 2000) { lastImuRetry = now; enableImuReports(); }   // short I2C writes, never a re-begin here
+  else if (now - lastImuRetry > 2000) { lastImuRetry = now; enableImuReports(); }   // at most 3 short I2C writes (bnoWrite), never a re-begin here
 }
 
 void scanI2C() {
@@ -178,25 +197,25 @@ void scanI2C() {
   say(String(n) + " device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).");
 }
 void help() {
-  say("KEDGE v4.6 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out");
+  say("KEDGE v4.7 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out");
   say("space/s STOP  +/- speed  i current  b attitude  z I2C scan  p status  f flight log  a auto-anchor  r release  A arm");
 }
 
 // runs a key under the lock; returns the refusal reason or nullptr
 const char* handleKey(char c, uint32_t runMs) {
-  uint32_t now = millis(); const char* why = nullptr;
+  const char* why = nullptr;                           // the time is read inside the lock: never older than the last tick's
   switch (c) {
     case 'i': say("rail " + String(railCache, 2) + " V  " + String(K.lastMa, 0) + " mA  peak " + String(K.peakMa, 0) + " mA since the last i");
               xSemaphoreTake(mtx, portMAX_DELAY); K.peakMa = 0; xSemaphoreGive(mtx); return nullptr;
     case 'b': say(K.imuOk ? "roll " + String(roll, 1) + "  pitch " + String(pitch, 1) + "  |a| " + String(K.accG, 2) + " g" : String("BNO085 not found or silent")); return nullptr;
-    case 'z': xSemaphoreTake(mtx, portMAX_DELAY); K.stop(now); xSemaphoreGive(mtx); scanI2C(); return nullptr;   // motors stopped first
-    case 'p': { char b[1400]; xSemaphoreTake(mtx, portMAX_DELAY); K.status(b, sizeof b, roll, pitch, now, railCache, resetName); xSemaphoreGive(mtx); say(b); return nullptr; }
+    case 'z': xSemaphoreTake(mtx, portMAX_DELAY); K.stop(millis()); xSemaphoreGive(mtx); scanI2C(); return nullptr;   // motors stopped first
+    case 'p': { char b[1400]; xSemaphoreTake(mtx, portMAX_DELAY); K.status(b, sizeof b, roll, pitch, millis(), railCache, resetName); xSemaphoreGive(mtx); say(b); return nullptr; }
     case 'f': { xSemaphoreTake(mtx, portMAX_DELAY); int n = K.log.count; bool fr = K.log.frozen; uint32_t tl = K.flight.tLaunch, td = K.flight.tLand; bool la = K.flight.launched, ld = K.landed; xSemaphoreGive(mtx);
                 say("flight log: " + String(n) + " samples, " + (fr ? "frozen" : "live") + (la ? ", launch " + String(tl) + " ms" : String("")) + (ld ? ", landed " + String(td) + " ms" : String("")) + ". Full log: GET /flightlog");
                 return nullptr; }
     case 'h': case '?': help(); return nullptr;
     case '\n': case '\r': return nullptr;
-    default: xSemaphoreTake(mtx, portMAX_DELAY); why = K.key(c, runMs, now); xSemaphoreGive(mtx);
+    default: xSemaphoreTake(mtx, portMAX_DELAY); why = K.key(c, runMs, millis()); xSemaphoreGive(mtx);
   }
   if (c == '+' || c == '-') say("speed " + String(K.spd));
   if (why) say(String("refused: ") + why);
@@ -209,8 +228,8 @@ void tickTask(void*) {                                 // 5 ms: IMU, flight, cur
   TickType_t last = xTaskGetTickCount();
   uint32_t lastV = 0;
   for (;;) {
-    uint32_t now = millis();
     xSemaphoreTake(mtx, portMAX_DELAY);                // all I2C traffic happens inside this lock
+    uint32_t now = millis();
     readImu(now);
     if (now - lastV >= 100) { lastV = now; inaCheckCal(); }   // also sets up an INA219 that was missing at boot
     if (linkLostFlag) { linkLostFlag = false; K.linkLost(now); }
@@ -220,7 +239,10 @@ void tickTask(void*) {                                 // 5 ms: IMU, flight, cur
     if (!otaActive && (int32_t)(now - loopBeat) > 30000 && !K.running() && !K.seqRunning() && !K.armed && !K.flight.flying()) { hwLog("web loop stuck 30 s: restarting"); Serial.flush(); esp_restart(); }
     xSemaphoreGive(mtx);
     esp_task_wdt_reset();
-    vTaskDelayUntil(&last, pdMS_TO_TICKS(5));
+    // A tick that took longer than 5 ms (every I2C transfer timing out) would start again at once and never leave the lock to the
+    // web loop, which runs below it: STOP and /status would hang. Then sleep 2 ms and count from there.
+    if ((int32_t)(xTaskGetTickCount() - last) >= (int32_t)pdMS_TO_TICKS(5)) { vTaskDelay(pdMS_TO_TICKS(2)); last = xTaskGetTickCount(); }
+    else vTaskDelayUntil(&last, pdMS_TO_TICKS(5));
   }
 }
 
@@ -276,7 +298,10 @@ const B=document.getElementById('b');for(const [c,n] of L){const x=document.crea
 x.tabIndex=-1;const id='btn'+c;x.onpointerdown=()=>hold(id,c);x.onpointerup=()=>release(id);x.onpointerleave=()=>release(id);x.onpointercancel=()=>release(id);B.appendChild(x)}
 for(const [c,n] of [[' ','STOP'],['a','AUTO anchor'],['r','RELEASE'],['A','arm / disarm'],['i','current'],['b','attitude']]){const x=document.createElement('button');x.textContent=n;x.tabIndex=-1;x.onclick=()=>{if(c===' ')stop();else send(c);x.blur()};B.appendChild(x)}
 for(const [v,n] of [['1','video on'],['0','video off']]){const x=document.createElement('button');x.textContent=n;x.tabIndex=-1;x.onclick=()=>{fetch('/video?on='+v).then(r=>r.text()).then(add).catch(()=>{});x.blur()};B.appendChild(x)}
-setInterval(()=>fetch('/status').then(r=>r.json()).then(j=>{S.textContent=`${j.phase}${j.fault?' '+j.fault:''}   ${j.seq}\nrail ${j.rail_V} V  ${j.current_mA} mA (peak ${j.peak_mA})  roll ${j.roll}  pitch ${j.pitch}  ${j.accel_g} g\nINA219 ${j.ina_ok?'ok':'MISSING'}  BNO085 ${j.imu_ok?'ok':'MISSING'}  ${j.armed?'ARMED':''}\nbattery ${j.batt} ${j.batt_V} V  ${j.orient} (tilt ${j.tilt_deg})  video ${j.video?'on':'off'}${j.warnings.length?'\nWARNING '+j.warnings.join(', '):''}\nlast: ${j.event}`}).catch(()=>{}),400);
+let heard=Date.now(),polling=0,last='';   // no answer for 2 s: say so, never show old lines as if they were live
+setInterval(()=>{const q=(Date.now()-heard)/1000;if(q>2)S.textContent=`NO ANSWER for ${q.toFixed(0)} s: is this device still on the WiFi KEDGE? The lines below are OLD.\n`+last;
+if(polling)return;polling=1;const ac=new AbortController();const to=setTimeout(()=>ac.abort(),1500);
+fetch('/status',{signal:ac.signal}).then(r=>r.json()).then(j=>{heard=Date.now();S.textContent=last=`${j.phase}${j.fault?' '+j.fault:''}   ${j.seq}${j.moving?'   ANCHOR MOVING':''}\nrail ${j.rail_V} V  ${j.current_mA} mA (peak ${j.peak_mA})  roll ${j.roll}  pitch ${j.pitch}  ${j.accel_g} g\nINA219 ${j.ina_ok?'ok':'MISSING'}  BNO085 ${j.imu_ok?'ok':'MISSING'}  ${j.armed?'ARMED':''}\nbattery ${j.batt} ${j.batt_V} V  ${j.orient} (tilt ${j.tilt_deg})${j.phase==='ANCHORED'?'  arms '+(j.arms_on_stops?'on their stops':'NOT on their stops, or not known: pull gently'):''}  video ${j.video?'on':'off'}${j.warnings.length?'\nWARNING '+j.warnings.join(', '):''}\nlast: ${j.event}`}).catch(()=>{}).finally(()=>{clearTimeout(to);polling=0})},400);
 </script></body></html>)HTML";
 
 void sendResult(const char* why) {
@@ -361,19 +386,19 @@ void setup() {
     if (ms > (long)K.tu.wifiMaxRunMs) ms = K.tu.wifiMaxRunMs;
     if (!c.length()) { web.send(400, "text/plain", "missing c\n"); return; }
     if ((c == " " || c == "s") && web.arg("keep") == "1") {   // key release on the page: stop manual motors only
-      uint32_t t = millis(); xSemaphoreTake(mtx, portMAX_DELAY); K.keyRelease(t); xSemaphoreGive(mtx); drainLog(); sendResult(nullptr); return;
+      xSemaphoreTake(mtx, portMAX_DELAY); K.keyRelease(millis()); xSemaphoreGive(mtx); drainLog(); sendResult(nullptr); return;
     }
     sendResult(handleKey(c[0], (uint32_t)ms));
   });
   web.on("/stop", []() {
     reply = "";
-    if (web.hasArg("disarm") && web.arg("disarm") == "0") { uint32_t t = millis(); xSemaphoreTake(mtx, portMAX_DELAY); K.stop(t, false); xSemaphoreGive(mtx); drainLog(); sendResult(nullptr); }
+    if (web.hasArg("disarm") && web.arg("disarm") == "0") { xSemaphoreTake(mtx, portMAX_DELAY); K.stop(millis(), false); xSemaphoreGive(mtx); drainLog(); sendResult(nullptr); }
     else sendResult(handleKey(' ', 0));
   });
   web.on("/auto", []() {
     reply = "";
     if (web.arg("force") == "1") {                     // try even when the IMU says the dart is not upright
-      uint32_t t = millis(); xSemaphoreTake(mtx, portMAX_DELAY); const char* why = K.startAuto(t, true); xSemaphoreGive(mtx);
+      xSemaphoreTake(mtx, portMAX_DELAY); const char* why = K.startAuto(millis(), true); xSemaphoreGive(mtx);
       drainLog(); sendResult(why); return;
     }
     sendResult(handleKey('a', 0));
@@ -387,7 +412,7 @@ void setup() {
   web.on("/release", []() { reply = ""; sendResult(handleKey('r', 0)); });
   web.on("/arm", []() {
     reply = ""; bool on = !web.hasArg("on") || web.arg("on") != "0"; bool withAuto = !web.hasArg("auto") || web.arg("auto") != "0";
-    uint32_t t = millis(); xSemaphoreTake(mtx, portMAX_DELAY); const char* why = K.arm(on, withAuto, t); xSemaphoreGive(mtx);
+    xSemaphoreTake(mtx, portMAX_DELAY); const char* why = K.arm(on, withAuto, millis()); xSemaphoreGive(mtx);
     drainLog(); sendResult(why);
   });
   web.on("/status", []() { char b[1400]; xSemaphoreTake(mtx, portMAX_DELAY); K.status(b, sizeof b, roll, pitch, millis(), railCache, resetName); xSemaphoreGive(mtx); web.send(200, "application/json", b); });
@@ -395,7 +420,7 @@ void setup() {
   web.onNotFound([]() { web.send(404, "text/plain", "not found\n"); });
   web.begin();
   ArduinoOTA.setHostname("kedge");
-  ArduinoOTA.onStart([]() { otaActive = true; uint32_t t = millis(); xSemaphoreTake(mtx, portMAX_DELAY); K.stop(t); xSemaphoreGive(mtx); });   // abort any sequence and disarm
+  ArduinoOTA.onStart([]() { otaActive = true; xSemaphoreTake(mtx, portMAX_DELAY); K.stop(millis()); xSemaphoreGive(mtx); });   // abort any sequence and disarm
   ArduinoOTA.onError([](ota_error_t) { loopBeat = millis(); otaActive = false; });   // no restart in the gap before loop() beats again
   ArduinoOTA.begin();
   setupWatchdog();

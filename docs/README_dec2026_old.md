@@ -1,5 +1,7 @@
 # GrappStar
 
+> **Old front page, kept for history (launchers D50 to D52, dart v35). Do not build from it.** The present one: [README.md](../README.md).
+
 A rover fires an anchor dart (KEDGE) on a Dyneema tether. The dart films its flight and landing from a nose camera,
 screws itself into the ground, and the rover winches itself out against it. Then the dart lets go and is reeled home.
 Current base: D51 MVP (8 Dec 2026), D52 winch drum (11 Dec 2026). One 12 V wiper motor; its direction picks the job:

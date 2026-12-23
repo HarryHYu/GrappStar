@@ -113,10 +113,10 @@ def peg(L, D, md, cl):                                              # prediction
     v = []
     for i in range(N): so, _ = draw(np.random.default_rng(100 + i), cl); v.append(stake(so, L, D, 90, 0, 0, model=md, n=14))
     return np.percentile(v, (10, 50, 90))
-PEG = {}
-for L in (.1, .2, .3):
+PEG = {}; STICK = json.load(open(os.path.join(ROOT, "kedge/soil/stick.json")))      # one source for the stick in the whole project: kedge/soil/stick.py (SOIL_CHECK.md, section 7)
+for L in (.05, .1, .15):
     for k, cl in (("bed", CLS[3]), ("loam", CLS[4])):
-        a, b = peg(L, .02, "low", cl), peg(L, .02, "broms", cl); PEG[int(L * 1e3), k] = [min(a[0], b[0]), math.sqrt(a[1] * b[1]), max(a[2], b[2]), a[1], b[1]]; say(f"stick20_{int(L*1e3)}_{k}", [r2(x) for x in PEG[int(L * 1e3), k]], "N, round stick 20 mm: low, best, high; high formula alone, low formula alone")
+        q = STICK[f"{'bed_dug' if k == 'bed' else 'loam_settled'}_20x{round(L * 1e3)}"]; PEG[int(L * 1e3), k] = [q["low"], q["best"], q["high"], q["hansen"][1], q["broms"][1]]; say(f"stick20_{int(L*1e3)}_{k}", [r2(x) for x in PEG[int(L * 1e3), k]], "N, round stick 20 mm: low, best, high; high formula alone, low formula alone")
 print("\n== 4. turning the screw in")
 def scr_torque(D, L, c, phi=30, gam=17e3, rem=1.0): return (rem * .8 * c + gam * L / 2 * math.tan(R(phi))) * math.pi * D * D * L / 2
 for c in (0, 2, 5, 8, 12): say(f"torque_30x300_c{c}", [scr_torque(.03, .3, c * 1e3, rem=q) for q in (.5, 1)], "N m, soil loosened / not loosened by the screw")

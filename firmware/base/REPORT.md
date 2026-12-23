@@ -1,4 +1,4 @@
-# Base firmware report (base-3.0.6, params 1.11.0-D51, 24 Dec 2026)
+# Base firmware report (base-3.0.7, params 1.12.0-D51, 24 Dec 2026)
 
 How it was tested, what was decided, what is still a guess. The documents to work with are README.md (first flash), WIRING.md,
 BENCH_TEST.md, CALIBRATION.md and PROTOCOL.md. Older reports (D50, base-2.0.0) are in git history.

@@ -1,0 +1,19 @@
+1 springs: 2.7 J at the ground, falling at 3.3 m/s, bounce for rebound 0.1 / 0.3 / 0.5: 5 / 49 / 137 mm
+2 springs: 5.2 J at the ground, falling at 3.8 m/s, bounce for rebound 0.1 / 0.3 / 0.5: 8 / 68 / 188 mm
+3 springs: 6.8 J at the ground, falling at 4.1 m/s, bounce for rebound 0.1 / 0.3 / 0.5: 9 / 79 / 218 mm
+   leg   0 deg, dart turned  180 deg, balance point 21 mm up
+   leg  20 deg, dart turned  163 deg, balance point 38 mm up
+   leg  40 deg, dart turned  145 deg, balance point 55 mm up
+   leg  60 deg, dart turned  128 deg, balance point 69 mm up
+   leg  80 deg, dart turned  111 deg, balance point 78 mm up
+   leg 100 deg, dart turned   93 deg, balance point 82 mm up
+   leg 120 deg, dart turned    0 deg, balance point 22 mm up
+   leg 140 deg, dart turned    0 deg, balance point 22 mm up
+   leg 160 deg, dart turned    0 deg, balance point 22 mm up
+on its back: slow torque peak 0.156 N m at leg 2 deg
+first push by hand: weight 2.50 N x share on the pad x arm = 0.162 N m
+belly side: comes to rest leaning 43 deg on a pod; rolls back with 0.0023 N m
+on its side: the pod's side face is z 1.65 to 18, balance point z 1.36: outside the face, it falls to the belly side by itself
+with 30 % more for rubbing pad and grass (guess): 0.20 N m
+motor at 7.4 V: ideal 0.51 N m, with 30 to 45 % through the worm 0.15 to 0.23 N m
+motor at 8.4 V: ideal 0.60 N m, with 30 to 45 % through the worm 0.18 to 0.27 N m

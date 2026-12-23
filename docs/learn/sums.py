@@ -28,54 +28,54 @@ def work():
     sind, cosd, tand = (lambda a: math.sin(math.radians(a))), (lambda a: math.cos(math.radians(a))), (lambda a: math.tan(math.radians(a)))
 
     # 1 energy ------------------------------------------------------------------------------------------------
-    k, f0, x1, dx = 125.0, 7.0, 0.024, 0.241
+    k, f0, x1, dx = 114.0, 4.0, 0.024, 0.241
     x2 = x1 + dx
     F1, F2 = f0 + k * x1, f0 + k * x2
     e1 = (F1 + F2) / 2 * dx
-    say("spring force at the start", F1, "10.0 N")
-    say("spring force at the end", F2, "40.1 N")
-    say("mean force", (F1 + F2) / 2, "25.1 N")
-    say("energy, one spring", e1, "6.0 J")
-    say("energy, three springs", 3 * e1, "18.1 J")
-    say("formula: opening force part", f0 * dx, "1.69 J")
-    say("formula: k part", .5 * k * (x2 ** 2 - x1 ** 2), "4.35 J")
-    say("formula: both", f0 * dx + .5 * k * (x2 ** 2 - x1 ** 2), "6.04 J")
-    say("half k x squared alone", .5 * k * x2 ** 2, "4.39 J")
-    say("simulation: energy", s34["energy_j"], "18.09 J")
+    say("spring force at the start", F1, "6.7 N")
+    say("spring force at the end", F2, "34.2 N")
+    say("mean force", (F1 + F2) / 2, "20.5 N")
+    say("energy, one spring", e1, "4.9 J")
+    say("energy, three springs", 3 * e1, "14.8 J")
+    say("formula: opening force part", f0 * dx, "0.96 J")
+    say("formula: k part", .5 * k * (x2 ** 2 - x1 ** 2), "3.97 J")
+    say("formula: both", f0 * dx + .5 * k * (x2 ** 2 - x1 ** 2), "4.93 J")
+    say("half k x squared alone", .5 * k * x2 ** 2, "4.00 J")
+    say("simulation: energy", s34["energy_j"], "14.78 J")
 
     # 2 speed -------------------------------------------------------------------------------------------------
     m = 0.255 + 0.147 + 0.053 + 0.029
     loss = s34["hand_check"]["lost_j"]
-    left = 18.1 - loss
+    left = 14.8 - loss
     v = math.sqrt(2 * left / m)
     say("moving mass", m, "0.484 kg")
-    say("loss (from the simulation's friction)", loss, "2.4 J")
-    say("energy left", left, "15.7 J")
-    say("speed", v, "8.05 m/s")
-    say("speed without any loss", math.sqrt(2 * 18.1 / m), "8.6 m/s")
-    say("simulation: speed", s34["v_muzzle"], "8.13 m/s")
-    say("energy in the dart", .5 * .255 * 8.13 ** 2, "8.4 J")
-    say("share in the dart, percent", 100 * .5 * .255 * 8.13 ** 2 / 18.1, "47 %")
-    say("start push", 3 * F2 / m / G, "25 g")
+    say("loss (from the simulation's friction)", loss, "2.1 J")
+    say("energy left", left, "12.7 J")
+    say("speed", v, "7.23 m/s")
+    say("speed without any loss", math.sqrt(2 * 14.8 / m), "7.8 m/s")
+    say("simulation: speed", s34["v_muzzle"], "7.28 m/s")
+    say("energy in the dart", .5 * .255 * 7.28 ** 2, "6.8 J")
+    say("share in the dart, percent", 100 * .5 * .255 * 7.28 ** 2 / 14.8, "46 %")
+    say("start push", 3 * F2 / m / G, "22 g")
 
     # 3 throw -------------------------------------------------------------------------------------------------
-    v0, h = 8.13, 0.47
+    v0, h = 7.28, 0.47
     vx, vy = v0 * cosd(34), v0 * sind(34)
     root = math.sqrt(vy ** 2 + 2 * G * h)
     t = (vy + root) / G
-    say("speed forward", vx, "6.74 m/s")
-    say("speed upward", vy, "4.55 m/s")
+    say("speed forward", vx, "6.04 m/s")
+    say("speed upward", vy, "4.07 m/s")
     say("height it falls", h, "0.47 m")
-    say("time in the air", t, "1.02 s")
-    say("throw without brake", vx * t, "6.88 m")
+    say("time in the air", t, "0.93 s")
+    say("throw without brake", vx * t, "5.63 m")
     a = d["spin_up"]["drag_n"] / 0.255
     say("brake force of the line", d["spin_up"]["drag_n"], "0.46 N")
     say("slowing", a, "1.80 m/s²")
-    say("lost by the brake", .5 * a * t ** 2, "0.94 m")
-    say("throw with brake", vx * t - .5 * a * t ** 2, "5.9 m")
-    say("simulation: throw", s34["range_m"], "5.84 m")
-    say("two springs", d["two_springs"]["at_34"]["range_m"], "4.3 m")
-    say("one spring", d["one_spring"]["at_34"]["range_m"], "2.0 m")
+    say("lost by the brake", .5 * a * t ** 2, "0.78 m")
+    say("throw with brake", vx * t - .5 * a * t ** 2, "4.8 m")
+    say("simulation: throw", s34["range_m"], "4.83 m")
+    say("two springs", d["two_springs"]["at_34"]["range_m"], "3.5 m")
+    say("one spring", d["one_spring"]["at_34"]["range_m"], "1.7 m")
 
     # 4 slope -------------------------------------------------------------------------------------------------
     share = sind(30) + .2 * cosd(30)
@@ -90,16 +90,16 @@ def work():
 
     # 5 torque at the draw ------------------------------------------------------------------------------------
     T = 3 * F2 * .05
-    say("three springs", 3 * F2, "120 N")
-    say("torque at the big gear", T, "6.0 N m")
-    say("after 26 to 40", T * 26 / 40, "3.9 N m")
-    say("with friction", T * 26 / 40 / .85, "4.6 N m")
-    say("at the white wheel, no friction", T * 26 / 40 / .85 * 16 / 44, "1.7 N m")
+    say("three springs", 3 * F2, "103 N")
+    say("torque at the big gear", T, "5.1 N m")
+    say("after 26 to 40", T * 26 / 40, "3.3 N m")
+    say("with friction", T * 26 / 40 / .85, "3.9 N m")
+    say("at the white wheel, no friction", T * 26 / 40 / .85 * 16 / 44, "1.4 N m")
     c = d["cock"]
-    say("simulation: main shaft", c["torque_nm_full"], "4.6 N m")
-    say("simulation: white wheel", c["wheel_nm_full"], "2.33 N m")
-    say("simulation: share of the guess, percent", 100 * c["wheel_nm_full"] / 6, "39 %")
-    say("fuse against the draw", c["shear_pin_nm"] / c["torque_nm_full"], "2.2 times")
+    say("simulation: main shaft", c["torque_nm_full"], "3.9 N m")
+    say("simulation: white wheel", c["wheel_nm_full"], "1.98 N m")
+    say("simulation: share of the guess, percent", 100 * c["wheel_nm_full"] / 6, "33 %")
+    say("fuse against the draw", c["shear_pin_nm"] / c["torque_nm_full"], "2.6 times")
     say("teeth: mm a tooth", math.pi * 2.5, "7.85 mm")
     say("teeth: 27 of them", 27 * math.pi * 2.5, "212 mm")
     say("steps of the draw, mm", 233 / 24, "9.7 mm")
@@ -175,16 +175,16 @@ def work():
     say("rover battery", 11.1 * 5.2, "58 Wh")
     say("rover battery, usable", 11.1 * 5.2 * .8, "46 Wh")
     say("rover: hours", 46 / 25, "1.84, also a bit under 2 hours")
-    say("one draw, upper limit", 5.57 * 11.1 * 46 / 3600, "0.8 Wh")
+    say("one draw, upper limit", 4.97 * 11.1 * 60 / 3600, "0.9 Wh")
 
     # 9 current -----------------------------------------------------------------------------------------------
     say("Nm for each ampere", 1.978 * 6 / (12 - 1.5), "1.13 N m")
-    say("torque part of the current", 4.6 / 1.13, "4.1 A")
-    say("current at the draw", 1.5 + 4.6 / 1.13, "5.6 A")
-    say("simulation: current", c["current_a_full"], "5.57 A")
+    say("torque part of the current", 3.92 / 1.13, "3.5 A")
+    say("current at the draw", 1.5 + 3.92 / 1.13, "5.0 A")
+    say("simulation: current", c["current_a_full"], "4.97 A")
     say("current at the fuse", c["current_a_at_pin_slip"], "10.5 A")
-    say("two springs", d["two_springs"]["cock"]["current_a_full"], "4.2 A")
-    say("one spring", d["one_spring"]["cock"]["current_a_full"], "2.9 A")
+    say("two springs", d["two_springs"]["cock"]["current_a_full"], "3.8 A")
+    say("one spring", d["one_spring"]["cock"]["current_a_full"], "2.7 A")
 
     # 10 mass -------------------------------------------------------------------------------------------------
     say("dart printed", 81.7 + 15.5 + 6.9 + 17.0, "121 g")
@@ -198,10 +198,10 @@ def work():
     say("drum radius with 9 m of line", math.sqrt(20 ** 2 + (29 ** 2 - 20 ** 2) * 9 / 12), "27 mm")
     win = d["best"]["0.5"]["range_m"] - s34["range_m"]
     assert 0 <= win < .10, "the guide says: the best angle would throw less than 10 cm further"
-    say("simulation: half the brake", s34["range_by_pad"]["0.25"], "6.3 m")
-    say("simulation: three times the brake", s34["range_by_pad"]["1.5"], "4.4 m")
+    say("simulation: half the brake", s34["range_by_pad"]["0.25"], "5.2 m")
+    say("simulation: three times the brake", s34["range_by_pad"]["1.5"], "3.6 m")
     say("strength at the main shaft when held still", 1.978 * 6, "11.9 N m")
-    say("speed in km/h", 8.05 * 3.6, "29 km/h")
+    say("speed in km/h", 7.23 * 3.6, "26 km/h")
     say("missing way of the teeth", 241 - 212, "29 mm")
     say("draw: way at the stop", c["travel_mm_at_cock_stop"], "233 mm")
 

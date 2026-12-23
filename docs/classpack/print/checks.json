@@ -1,0 +1,94 @@
+{
+ "stick": {
+  "closed": true,
+  "bodies": 1,
+  "size": [
+   36.0,
+   100.0,
+   10.0
+  ],
+  "cm3": 11.44,
+  "on_the_bed_mm2": 653,
+  "steeper_than_45_mm2": 30.8,
+  "layers_that_hang_over": 1,
+  "worst": {
+   "z": 0.7,
+   "mm2": 19.6,
+   "about_wide_mm": 1.2
+  },
+  "starts_in_the_air": 0,
+  "thinnest_1_percent_mm": 2.7
+ },
+ "screw": {
+  "closed": true,
+  "bodies": 1,
+  "size": [
+   36.0,
+   100.0,
+   10.0
+  ],
+  "cm3": 13.39,
+  "on_the_bed_mm2": 847,
+  "steeper_than_45_mm2": 25.6,
+  "layers_that_hang_over": 1,
+  "worst": {
+   "z": 0.7,
+   "mm2": 15.0,
+   "about_wide_mm": 1.2
+  },
+  "starts_in_the_air": 0,
+  "thinnest_1_percent_mm": 1.3
+ },
+ "plough": {
+  "closed": true,
+  "bodies": 1,
+  "size": [
+   36.0,
+   105.7,
+   48.8
+  ],
+  "cm3": 21.73,
+  "on_the_bed_mm2": 2117,
+  "steeper_than_45_mm2": 0.5,
+  "layers_that_hang_over": 0,
+  "worst": null,
+  "starts_in_the_air": 0,
+  "thinnest_1_percent_mm": 3.0
+ },
+ "short_stick": {
+  "closed": true,
+  "bodies": 1,
+  "size": [
+   36.0,
+   80.0,
+   10.0
+  ],
+  "cm3": 9.8,
+  "on_the_bed_mm2": 574,
+  "steeper_than_45_mm2": 21.2,
+  "layers_that_hang_over": 1,
+  "worst": {
+   "z": 0.7,
+   "mm2": 14.2,
+   "about_wide_mm": 1.2
+  },
+  "starts_in_the_air": 0,
+  "thinnest_1_percent_mm": 2.5
+ },
+ "angle_guide": {
+  "closed": true,
+  "bodies": 1,
+  "size": [
+   54.0,
+   24.0,
+   20.0
+  ],
+  "cm3": 18.82,
+  "on_the_bed_mm2": 903,
+  "steeper_than_45_mm2": 0.0,
+  "layers_that_hang_over": 0,
+  "worst": null,
+  "starts_in_the_air": 0,
+  "thinnest_1_percent_mm": 1.4
+ }
+}

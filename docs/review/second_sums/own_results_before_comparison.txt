@@ -1,0 +1,9 @@
+Own results, written down before any physics program of the project was opened.
+(The documents that give the inputs also print project results, so I had seen those. The methods and programs here are my own.)
+1 springs   maker data 0.65 lb/in: 114 N/m, opening 4.0 N; wire and coil: 114 to 124 N/m. Stated 125 N/m and 7 N. Energy 4.9 J against 6.0 J each.
+2 shot      stated springs 4.3 / 6.9 / 8.1 m/s, maker springs 3.8 / 6.1 / 7.2 m/s. Stop, 3 springs: 580 to 850 N, about 4 ms.
+3 flight    stated 1.9 / 4.3 / 5.8 m, maker 1.6 / 3.6 / 4.8 m. 9 m of line is not used up. A sudden end of the line: 160 to 195 N.
+4 landing   2.7 / 5.2 / 6.8 J. Bounce 1 to 8 cm on soil, 20 cm on hard ground. Leg on the back 0.16 N m, motor 0.15 to 0.27 N m.
+5 drilling  settled 0.03 to 0.20 N m (middle 0.09), bed 0.01 to 0.07 (middle 0.03); motor stop at 67 %: 0.10 to 0.16. Push 0.2 N slack, 1.2 to 1.6 N with 2 to 3 N of rope.
+6 holding   two limits (flanks of the wedge cracked / holding): settled 22 / 47, bed 10 / 22, damp sand 10 / 17, dry sand 4 / 5 N.
+7 to 10     see d_out.txt

@@ -38,13 +38,18 @@ const PAGE = "file://" + path.resolve(__dirname, "..", "enter.html"), OUT = proc
   await p.tap("#save"); assert.match(await p.textContent("#app"), /Not saved yet/); assert.strictEqual((await saved("T2")).length, 0); await shot("T2_missing");
   await p.fill("#f_peak_kg", "abc"); await p.selectOption("#f_stopped_by", "slid"); await p.tap("#save"); assert.match(await p.textContent("#box_peak_kg"), /Only a number/);
   await p.fill("#f_peak_kg", "55"); await p.tap("#save"); assert.match(await p.textContent("#box_peak_kg"), /is possible/);
-  await p.fill("#f_peak_kg", "4,9"); await p.tap("#save"); assert.match(await p.textContent("#box_peak_kg"), /over your limit/); await shot("T2_strange");
+  await p.fill("#f_peak_kg", "4,9"); await p.tap("#save"); assert.match(await p.textContent("#box_peak_kg"), /over your limit/); assert.match(await p.textContent("#box_peak5_kg"), /Read it from the film/); await shot("T2_strange");
   assert.strictEqual((await saved("T2")).length, 0); await p.tap("#save");
   let r = await saved("T2"); assert.strictEqual(r.length, 1); assert.strictEqual(r[0].peak_kg, "4.9"); assert.strictEqual(r[0].odd_ok, "yes"); assert.strictEqual(r[0].nr, "1");
-  for (const kg of ["1.62", "1,7", "1.55"]) { await p.fill("#f_peak_kg", kg); await p.selectOption("#f_stopped_by", "slid"); assert.match(await p.textContent("#calc"), /Pull: 1\d\.\d N/); await p.tap("#save"); }
-  r = await saved("T2"); assert.deepStrictEqual(r.map(x => x.nr), ["1", "2", "3", "4"]); assert.strictEqual(r[2].peak_kg, "1.7"); assert.match(await p.textContent("#count"), /^4 of 10/); await shot("T2_list");
-  await p.tap("#same summary"); await press("anchor", "plain anchor of the same mass"); assert.match(await p.textContent("#count"), /^0 of 10/);
-  await p.fill("#f_peak_kg", "2.0"); await p.selectOption("#f_stopped_by", "slid"); await p.tap("#save"); r = await saved("T2"); assert.strictEqual(r[4].leg, "none"); assert.strictEqual(r[4].nr, "1");
+  /* number 1 missing: said once, then it may be saved. Number 1 over number 2, or different numbers without 5 cm of way: never */
+  assert.strictEqual(r[0].peak5_kg, "");
+  await p.fill("#f_peak5_kg", "1.8"); await p.fill("#f_peak_kg", "1.7"); await p.selectOption("#f_stopped_by", "slid"); await p.tap("#save"); assert.match(await p.textContent("#box_peak_kg"), /never smaller/); await p.tap("#save");
+  await p.fill("#f_peak5_kg", "1.5"); await p.fill("#f_slide_mm", "30"); await p.tap("#save"); assert.match(await p.textContent("#box_peak5_kg"), /have to be the same/); assert.strictEqual((await saved("T2")).length, 1);
+  await p.fill("#f_slide_mm", "");
+  for (const kg of ["1.62", "1,7", "1.55"]) { await p.fill("#f_peak5_kg", "1.5"); await p.fill("#f_peak_kg", kg); await p.selectOption("#f_stopped_by", "slid"); assert.match(await p.textContent("#calc"), /Number 1: 14\.7 N\. Number 2: 1\d\.\d N/); await p.tap("#save"); }
+  r = await saved("T2"); assert.deepStrictEqual(r.map(x => x.nr), ["1", "2", "3", "4"]); assert.strictEqual(r[2].peak_kg, "1.7"); assert.strictEqual(r[2].peak5_kg, "1.5"); assert.match(await p.textContent("#count"), /^4 of 10/); await shot("T2_list");
+  await p.tap("#same summary"); await press("anchor", "the printed plough, same mass"); assert.match(await p.textContent("#count"), /^0 of 10/);
+  await p.fill("#f_peak5_kg", "0.6"); await p.fill("#f_peak_kg", "2.0"); await p.selectOption("#f_stopped_by", "moved_60"); await p.tap("#save"); r = await saved("T2"); assert.strictEqual(r[4].leg, "none"); assert.strictEqual(r[4].nr, "1");
   /* arms not down: never over half a kilo */
   await p.fill("#f_peak_kg", "1.2"); await p.selectOption("#f_stopped_by", "arms_short"); await p.tap("#save"); assert.match(await p.textContent("#box_peak_kg"), /small gear/); await shot("T2_arms");
   await p.fill("#f_peak_kg", ""); await p.tap("#save"); r = await saved("T2"); assert.strictEqual(r.length, 6); assert.strictEqual(r[5].stopped_by, "arms_short");

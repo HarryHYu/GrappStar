@@ -1,71 +1,79 @@
 # T2 How hard can you pull before the dart moves?
 
-**Why:** this number decides if the dart can hold a rover. It has not been measured yet.
+**Why:** can the dart hold a rover? Does it beat a plough of the same weight? Not measured yet.
 
 **Now?** Partly, with the plastic (PLA) dart after T1 part B. **Its limit is 4 kg.** Worked out, never tested: dry sand 0.6 kg (0.3 to 1.4), damp sand 1.4 kg (0.8 to 2.5), dug bed 1.7 kg (1 to 2.9): PLA can give the whole answer. Settled moist soil 3.9 kg (2 to 6): about half of the pulls will end at the limit, the rest needs the strong black dart (limit 8 kg).
 
 ![Sketch](sketches/T2.svg)
 
 ## You need
-- the dart with its rope, phone
-- luggage scale checked with T0
-- a stick with a mark at 40 cm, tape measure, the stick of T9
-- to compare: a plain anchor of the same mass, for example a small garden claw with coins taped on
+- the dart with its rope, phone, the stick of T9
+- luggage scale checked with T0 (its number must not freeze while you pull)
+- a stick with a mark at 40 cm, a strong stake, 5 m of cord
+- tape measure, 2 boxes, bright tape
+- to compare: the printed plough (`docs/next_version/tests`). Put coins in its point and paper behind them until it weighs the same as the dart, 5 g apart at most
 
 ## Safety
 - **Both arms fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor. If that breaks, the dart cannot let go.
-- Stand beside the rope, not in line with it. Gloves for the rope, never near the drills. Plug out before you touch them.
+- Nobody in line with the rope: the anchor can fly back. Glasses, gloves. Plug out before you touch a drill.
 
 ## Do it
-1. Once: the line pull test of the dart's run sheet, section 9 (4 kg for PLA). Every day: 5 stick pulls (T9) before and after.
-2. Drill the dart in, with the pull that worked best in T1. Measure how deep the drills are.
-3. **Look at both arms: fully down on their stops?** The page says "pods down". If not: no pull. Write "arms not down", RELEASE, fresh spot.
-4. Rope to the scale, hook at the 40 cm mark (as high as the winch), 3 m from the dart. Film scale and dart in one picture.
-5. Pull slowly, half a kilo more each second, in sand only 0.1 kg. No jerks.
-6. Stop when it lets go, when the nose is up more than 15 degrees, or at your limit. Write the highest number and what came first: nose up, or slid back flat.
-7. Press RELEASE. Does it come out by itself? Then a fresh spot, at least half a metre away.
-8. **Main row:** 10 pulls with the dart and 10 with the plain anchor in each soil, same day. A coin says which is next.
-9. **Side rows, if there is time:** 5 pulls with the scale at 120 cm, and 5 with the leg taken off.
+1. Once: the line pull test, run sheet section 9 (4 kg for PLA). Each day: 5 stick pulls (T9) before and after.
+2. Dart: drill it in, with the pull that worked best in T1. Measure how deep. **Both arms fully down on their stops?** The page says "pods down". If not: no pull, write "arms not down", RELEASE, fresh spot.
+3. Plough: lay it flat, point towards the scale, its arm always in the same hole (25, or your best one). It only skates over the ground? That counts too. Write both numbers.
+4. Rope to the scale, hook at the 40 cm mark, 3 m from the anchor. Cord from the scale round the stake, which stands 1 m behind the scale. Pull from 3 m to the side.
+5. Rope just tight. Fold a flag of tape on it, a hand before the hook. Tape measure on the boxes beside the rope, **0 at the flag**. Film scale, flag and tape measure in one picture, from the side.
+6. Pull slowly, half a kilo more each second, in sand only 0.1 kg. No jerks. It moves? Do not stop yet. Go on slowly, 60 cm in half a minute.
+7. Stop at 60 cm, at your limit, when it comes out, or when the dart's nose is up over 15 degrees.
+8. Press RELEASE. Does it come out by itself? Then a fresh spot, half a metre from every old track.
+9. **Main row:** 10 pulls with the dart and 10 with the plough in each soil, same day. A coin picks the next.
+10. **Side rows, if there is time:** 5 pulls with the scale at 120 cm, 5 with the leg taken off.
+
+## Two numbers from every film
+1. Play it slowly. Stop when the flag is at 5 cm. The highest number on the scale up to there is **number 1**.
+2. Play on to 60 cm, or to the end if that comes earlier. The highest number of the whole film is **number 2**. It never moved 5 cm? Then both numbers are the same.
+3. No film? Leave this pull out, write why, and do one more.
+4. It never went in, or the arms were not down? Leave both numbers empty. The program counts it as 0.
 
 ## How many, and why
+- Two numbers, because a plough holds most after a long drag and the dart in the first centimetres.
 - 10 fresh spots a soil. With 10 pulls the mean is known to about 0.7 of the scatter.
-- The nose should come up 5 to 15 degrees before the dart lets go. Mostly flat? Then the sums have the wrong picture.
-- A pull that reached the limit is no failure. Write "limit".
+- The nose should come up 5 to 15 degrees before the dart lets go. Mostly flat? Our sums are wrong.
 
 ## What spoils it
 - A jerk, or a scale held at another height.
 - An old hole, a path, a spot you stood on.
-- Leaving out a bad pull. Every pull counts, also "never went in" and "arms not down".
+- Leaving out a bad pull. Every pull counts, also "never went in", "arms not down" and "limit".
 
 ## Photos and film
 - The hole after every pull, ruler beside it.
 - One photo of the whole set-up from the side.
 
 ## Stop when
-- 4 kg on PLA, 8 kg on the strong dart. Never more.
+- 4 kg on PLA, 8 kg on the strong dart. Never more. The plough gets the same limit as the dart.
 - A crack, a white line, a loose cap, a frayed rope: photo, repair, start the count again.
 
 <!-- below: made by tools/make_sheets.py, do not edit -->
 
 ## Table to fill in
 
-Same for all lines: Date: ______, Place: ______, Soil number (T7): ______, Which soil: ______, Anchor (dart / plain): ______, Leg (on / off): ______, Hook above ground (cm): ______, Hook to dart (cm): ______, Limit (kg): ______.
+Same for all lines: Date: ______, Place: ______, Soil number (T7): ______, Which soil: ______, Anchor (dart / plough): ______, Leg (on / off): ______, Hook above ground (cm): ______, Hook to anchor (cm): ______, Limit (kg): ______.
 
-**One line for each pull. Copy this page for the other soil and for the plain anchor.**
+**One line for each pull. Copy this page for the other soil and for the plough.**
 
-| No. | Drills deep (mm) | Highest number (kg) | What ended it (circle) | Moved (mm) | Came out by itself? | Film, note |
-|---|---|---|---|---|---|---|
-| 1 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 2 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 3 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 4 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 5 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 6 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 7 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 8 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 9 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 10 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 11 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
-| 12 |   |   | nose up / slid flat / limit / broke / arms not down / never went in |   | yes / no |   |
+| No. | Drills deep (mm) | Number 1: highest before 5 cm (kg) | Number 2: highest up to 60 cm (kg) | What ended it (circle) | Moved at the end (mm) | Dart: came out by itself? | Film, note |
+|---|---|---|---|---|---|---|---|
+| 1 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 2 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 3 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 4 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 5 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 6 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 7 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 8 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 9 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 10 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 11 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
+| 12 |   |   |   | nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in |   | yes / no |   |
 
 Type the numbers into `enter.html`, or into a copy of `templates/T2_pull_out.csv`.

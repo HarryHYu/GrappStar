@@ -13,7 +13,7 @@ Six stages, from harmless to loaded. Go on only when a stage has passed; the las
 
 What was guessed, how sure each guess is and how to check it: `base/spec/ASSUMPTIONS.md`. How the base works inside: `base/spec/D51.md`.
 
-The motor's strength decides about the springs: when it holds less than 3.5 N m in stage 2, use two springs.
+The motor's strength decides about the springs: when the scale shows less than 2.2 kg in stage 2, use two springs. Less than 1.5 kg: send the number before you go on.
 
 General rules:
 

@@ -58,7 +58,7 @@ def rows(n, k, first=None, **fixed):
     return out
 
 
-ENDED = "nose up / slid flat / limit / broke / arms not down / never went in"
+ENDED = "nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in"
 STICK_HEAD, TIPPED = ["No.", "Highest number (kg)", "What ended it (circle)", "Film, note"], "tipped over / limit"
 SPRING_COLS = [f"Spring {s}: {w}" for s in (1, 2, 3) for w in ("up", "down", "up")]
 SAMPLES = ["", "", "", ""]
@@ -70,7 +70,7 @@ PAPER = {
         dict(title="B. The clock of the phone", head=["Drop", "Set on the phone (pictures a second)", "Lower edge at the start (cm)", "Mark (cm)", "Pictures from the mark to the floor", "Film"],
              w=[12, 38, 36, 20, 42, 34], h=12, rows=rows(5, 6, c2="100", c3="90")),
         dict(title="C. Mass (g)", head=["What", "1st time", "2nd time", "3rd time", "Note"], w=[52, 28, 28, 28, 46], h=14,
-             rows=rows(3, 5, ["dart, ready to fly, no rope", "dummy", "plain anchor to compare"]))]),
+             rows=rows(3, 5, ["dart, ready to fly, no rope", "dummy", "plough to compare"]))]),
     "T1": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Weather"], tables=[
         dict(title="A. One drill in your hand. Did it bite? Seconds? How deep in the end?", head=["Drill, push", "1", "2", "3", "4", "5", "What the tip did"],
              w=[34, 21, 21, 21, 21, 21, 43], h=13.5,
@@ -78,10 +78,11 @@ PAPER = {
                        **{f"c{i}": YN + "\n......... s\n......... mm" for i in range(1, 6)})),
         dict(title="B. The whole dart", head=["No.", "Pull on the rope (g, 0 = slack)", "Went in?", "Seconds", "Depth (mm)", "Crept back (mm)", "What the tips did, film, note"],
              w=[9, 32, 19, 18, 18, 20, 66], h=8.2, rows=rows(20, 7, c2=YN))]),
-    "T2": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Anchor (dart / plain)", "Leg (on / off)", "Hook above ground (cm)", "Hook to dart (cm)", "Limit (kg)"], tables=[
-        dict(title="One line for each pull. Copy this page for the other soil and for the plain anchor.",
-             head=["No.", "Drills deep (mm)", "Highest number (kg)", "What ended it (circle)", "Moved (mm)", "Came out by itself?", "Film, note"],
-             w=[9, 19, 24, 42, 18, 22, 48], h=17.5, rows=rows(12, 7, c3=ENDED, c5=YN))]),
+    # back: sections that stand above the table, because you need them while you fill it in. wide: the safety rules take the whole width
+    "T2": dict(back=("Two numbers from every film", "How many, and why"), wide=True, same=["Date", "Place", "Soil number (T7)", "Which soil", "Anchor (dart / plough)", "Leg (on / off)", "Hook above ground (cm)", "Hook to anchor (cm)", "Limit (kg)"], tables=[
+        dict(title="One line for each pull. Copy this page for the other soil and for the plough.",
+             head=["No.", "Drills deep (mm)", "Number 1: highest before 5 cm (kg)", "Number 2: highest up to 60 cm (kg)", "What ended it (circle)", "Moved at the end (mm)", "Dart: came out by itself?", "Film, note"],
+             w=[9, 16, 24, 24, 50, 15, 19, 25], h=12.6, rows=rows(12, 8, c4=ENDED, c6=YN))]),
     "T9": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Stick, thickness (mm)", "How deep (mm)"], tables=[
         dict(title="One line for each pull", head=STICK_HEAD, w=[9, 34, 44, 95], h=9.6, rows=rows(10, 4, c2=TIPPED)),
         dict(title="Second soil, or later the same day. Soil number: .........  Which soil: ............................", head=STICK_HEAD, w=[9, 34, 44, 95], h=9.6, rows=rows(10, 4, c2=TIPPED))]),
@@ -178,27 +179,31 @@ def inline(s):
     return s.replace("`", "")
 
 
+def section(d, name, st):
+    from reportlab.platypus import Paragraph
+    out = [Paragraph(name, st["h"])]
+    for x in d["sections"][name]:
+        m = re.match(r"(\d+)\. (.*)", x)
+        out.append(Paragraph(inline(m.group(2)), st["num"], bulletText=m.group(1) + ".") if m else Paragraph(inline(x.lstrip("- ")), st["item"], bulletText="\u2022"))
+    return out
+
+
 def front(d, tid, st):
     from reportlab.lib import colors
     from reportlab.lib.units import mm
     from reportlab.platypus import Paragraph, Spacer, Table, TableStyle
-
-    def sect(name):
-        out = [Paragraph(name, st["h"])]
-        for x in d["sections"][name]:
-            m = re.match(r"(\d+)\. (.*)", x)
-            out.append(Paragraph(inline(m.group(2)), st["num"], bulletText=m.group(1) + ".") if m else Paragraph(inline(x.lstrip("- ")), st["item"], bulletText="\u2022"))
-        return out
+    sect = lambda name: section(d, name, st)
     flat = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
             ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]
     s = [Paragraph(inline(d["title"]), st["title"]), Paragraph("<b>Why:</b> " + inline(d["why"]), st["body"]), Spacer(1, 1.5 * mm)]
     now = Table([[Paragraph("<b>Can you do it now?</b> " + inline(d["now"]), st["body"])]], colWidths=[182 * mm])
     now.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.8, colors.black), ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]))
-    top = Table([[sect("You need") + sect("Safety"), sketches.flowable(tid)]], colWidths=[93 * mm, 89 * mm])
+    p = PAPER[tid]
+    top = Table([[sect("You need") + ([] if "wide" in p else sect("Safety")), sketches.flowable(tid)]], colWidths=[93 * mm, 89 * mm])
     top.setStyle(TableStyle(flat + [("LEFTPADDING", (1, 0), (1, 0), 3 * mm), ("TOPPADDING", (1, 0), (1, 0), 4 * mm)]))
-    low = Table([[sect("How many, and why") + sect("Photos and film"), sect("What spoils it") + sect("Stop when")]], colWidths=[93 * mm, 89 * mm], hAlign="LEFT")
+    low = Table([[sect("What spoils it"), sect("Photos and film") + sect("Stop when")] if "back" in p else [sect("How many, and why") + sect("Photos and film"), sect("What spoils it") + sect("Stop when")]], colWidths=[93 * mm, 89 * mm], hAlign="LEFT")
     low.setStyle(TableStyle(flat + [("RIGHTPADDING", (0, 0), (0, 0), 5 * mm), ("TOPPADDING", (0, 0), (-1, -1), 7)]))
-    return s + [now, Spacer(1, 1.5 * mm), top] + sect("Do it") + [low]
+    return s + [now, Spacer(1, 1.5 * mm), top] + (sect("Safety") if "wide" in p else []) + sect("Do it") + [low]
 
 
 def back(d, tid, st):
@@ -214,6 +219,8 @@ def back(d, tid, st):
                   rowHeights=[10.5 * mm] * (len(cells) // n))
         t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.black), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("LEFTPADDING", (0, 0), (-1, -1), 3)]))
         out += [t, Spacer(1, 1 * mm)]
+    for name in p.get("back", ()):
+        out += section(d, name, st)
     for t in p["tables"]:
         br = lambda c: Paragraph(inline(c).replace("\n", "<br/>"), st["cell"])
         data = [[Paragraph(inline(h), st["head"]) for h in t["head"]]] + [[br(c) for c in r] for r in t["rows"]]

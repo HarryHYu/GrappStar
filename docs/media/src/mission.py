@@ -51,10 +51,11 @@ class Flight:
     shape of the line, come from the mission data at the same part of the flight."""
     V, PITCH, MASS, CDA, LINE = 7.284, 34.0, 0.2547, 0.0026, 0.46
 
-    def __init__(self, m, ground=-173.0):
+    def __init__(self, m, ground=-173.0, T=0.886):
+        """ground: its height in the launcher's frame (mm). T: seconds in the air, None: until the middle of the dart is 24 mm above the ground"""
         self.m = m; a = np.radians(self.PITCH); v = self.V * np.array([np.cos(a), np.sin(a)]); self.t0, self.t1 = m.ev["sep"], m.ev["impact"]; self.x0 = (m.dart(self.t0) @ [80, 0, 0, 1])[:3]
         p = np.zeros(2); dt = 1e-4; P, W, H = [p], [v], (self.x0[2] - ground) / 1000.0
-        while len(P) * dt < 0.886:
+        while (len(P) * dt < T) if T else (P[-1][1] + H > 0.024):
             s = np.linalg.norm(v); acc = np.array([0, -9.81]) - v / s * (0.6 * self.CDA * s * s + self.LINE) / self.MASS; v = v + acc * dt; p = p + v * dt; P.append(p); W.append(v)
         self.P, self.W, self.T = np.array(P), np.array(W), len(P) * dt; self.apex = self.P[:, 1].max() + H; self.range = self.P[-1, 0]; self.drop = self.P[-1, 1] + H
 

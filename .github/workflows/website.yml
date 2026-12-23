@@ -1,0 +1,50 @@
+# Puts the folder site/ on GitHub Pages. It never starts by itself: a person has to press "Run workflow" on the Actions page.
+# How to do it, and what to think about first: site/PUT_IT_ONLINE.md
+# Before the first run: Settings > Pages > Source > GitHub Actions. Without that the last step stops with an error and nothing is public.
+name: Put the website online
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  online:
+    name: Check the site, then put it online
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write       # to put the pages online
+      id-token: write    # GitHub Pages asks for it, to know that the pages come from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
+      # only site/ is fetched: the whole project is more than 5 GB
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: site
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Look for broken links, missing pictures and old copies
+        run: python3 site/src/check.py
+      # The pages use what is in app/, css/, media/ and papers/. src/ and scene/ are only the sources of app/ and stay out.
+      - name: Copy what the pages need
+        run: |
+          mkdir "$RUNNER_TEMP/pages"
+          tar -C site --exclude=./src --exclude=./scene --exclude=./PUT_IT_ONLINE.md --exclude=__pycache__ -cf - . | tar -C "$RUNNER_TEMP/pages" -xf -
+          ls "$RUNNER_TEMP/pages"
+          du -sh "$RUNNER_TEMP/pages"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/pages
+      - id: online
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

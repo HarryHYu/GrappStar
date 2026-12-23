@@ -1,0 +1,43 @@
+spring force at full draw 241 mm, 1/2/3: [34.2, 68.4, 102.6] N; stored [4.9, 9.9, 14.8] J
+energy left at the first BAR line (211) and at 169 mm, 3 springs: 11.9 8.3 J
+
+1 COLLAR JAMMED ON THE SHAFT (screw lead 45, r 11.5, 45 deg flanks, ring r 11.5)
+ lead angle 31.9
+ soft finger can turn the collar with [10, 30] N mm
+  pull  5 N, friction 0.08: squeeze   13 N, loosening needs    -61 N mm ok
+  pull  5 N, friction 0.12: squeeze   12 N, loosening needs    -39 N mm ok
+  pull  5 N, friction 0.16: squeeze   10 N, loosening needs    -22 N mm ok
+  pull  5 N, friction 0.20: squeeze    9 N, loosening needs     -9 N mm ok
+  pull  5 N, friction 0.25: squeeze    8 N, loosening needs      3 N mm ok
+  pull  5 N, friction 0.30: squeeze    7 N, loosening needs     11 N mm JAMS
+  pull  5 N, friction 0.40: squeeze    5 N, loosening needs     22 N mm JAMS
+  pull 20 N, friction 0.08: squeeze   54 N, loosening needs   -245 N mm ok
+  pull 20 N, friction 0.12: squeeze   47 N, loosening needs   -156 N mm ok
+  pull 20 N, friction 0.16: squeeze   41 N, loosening needs    -88 N mm ok
+  pull 20 N, friction 0.20: squeeze   36 N, loosening needs    -37 N mm ok
+  pull 20 N, friction 0.25: squeeze   31 N, loosening needs     11 N mm JAMS
+  pull 20 N, friction 0.30: squeeze   27 N, loosening needs     45 N mm JAMS
+  pull 20 N, friction 0.40: squeeze   21 N, loosening needs     86 N mm JAMS
+  pull 50 N, friction 0.08: squeeze  135 N, loosening needs   -613 N mm ok
+  pull 50 N, friction 0.12: squeeze  117 N, loosening needs   -389 N mm ok
+  pull 50 N, friction 0.16: squeeze  102 N, loosening needs   -220 N mm ok
+  pull 50 N, friction 0.20: squeeze   90 N, loosening needs    -93 N mm ok
+  pull 50 N, friction 0.25: squeeze   78 N, loosening needs     26 N mm JAMS
+  pull 50 N, friction 0.30: squeeze   68 N, loosening needs    112 N mm JAMS
+  pull 50 N, friction 0.40: squeeze   53 N, loosening needs    216 N mm JAMS
+
+2 SLED HANGS ON THE LINE (collar still in the drum when the gear lets go)
+  1 springs: line 34 N, main shaft 1.4 N m; steady share of the filament fuse (10.16): 13%, sudden load up to twice: 27%
+  2 springs: line 68 N, main shaft 2.7 N m; steady share of the filament fuse (10.16): 27%, sudden load up to twice: 54%
+  3 springs: line 102 N, main shaft 4.1 N m; steady share of the filament fuse (10.16): 40%, sudden load up to twice: 81%
+
+3 STOP FORCE ON THE SIDE PLATE (hottest point 25 MPa at 510 N, finite elements of the design team; PLA 35 MPa once, about half for many shots)
+  two springs, expected rubber                                325 N: 15.9 MPa, factor 2.2
+  three springs, expected rubber                              397 N: 19.5 MPa, factor 1.8
+  three springs, stiffest rubber                              512 N: 25.1 MPa, factor 1.4
+  three springs, second calculation 640 N scaled to 14.8 J    579 N: 28.4 MPa, factor 1.2
+  three springs, EMPTY, 870 N scaled                          787 N: 38.6 MPa, factor 0.9
+
+4 THE LOADED RED BAR: to pull it out against friction 0.3 on both faces: [18, 37, 55] N for 1, 2, 3 springs. Then the sled is free
+
+5 LINE PAID OUT if the drum stays locked while the motor runs on from the shot (431.9) to the rest (553.8): 86 mm

@@ -9,11 +9,11 @@ GAP, WEB, PIN, PH = .5, 3., 10., 1.5                                # wheel to e
 def bar(p, q, r, n=32):
     p, q = np.array(p, float), np.array(q, float); L = np.linalg.norm(q-p); c = trimesh.creation.cylinder(r, L, sections=n); c.apply_transform(trimesh.geometry.align_vectors([0, 0, 1], (q-p)/L)); c.apply_translation((p+q)/2); return c
 def wheel():
-    """lies on its inner side. Inner face z 0, screw head sits on the web in a round well. 8 holes for the paperclip go right through"""
+    """lies on its inner side. Inner face z 0, screw head sits on the web in a round well. 4 holes for the paperclip go right through"""
     a = np.linspace(0, 2*np.pi, 21)[:-1]; rib = [trimesh.transformations.rotation_matrix(t, [0, 0, 1]) for t in a]
     from shapely.affinity import rotate
     disc = unary_union([Point(0, 0).buffer(D/2-RIB, 64)]+[rotate(box(D/2-RIB-1, -.8, D/2, .8), np.degrees(t), origin=(0, 0)) for t in a])
-    m = EX(disc, W); h = [bar((PIN*np.cos(t), PIN*np.sin(t), -1), (PIN*np.cos(t), PIN*np.sin(t), W+1), PH/2, 16) for t in np.arange(8)*np.pi/4]
+    m = EX(disc, W); h = [bar((PIN*np.cos(t), PIN*np.sin(t), -1), (PIN*np.cos(t), PIN*np.sin(t), W+1), PH/2, 16) for t in np.arange(4)*np.pi/2]
     return X(m, bar((0, 0, -1), (0, 0, W+1), 1.7), bar((0, 0, WEB), (0, 0, W+1), 3.6), *h)
 def frame():
     """a flat plate for the coins with four ears and a post for the thread. Its under side is 14 mm above the salt, only the ear tips dip in. Printed upside down, no supports"""
@@ -59,8 +59,10 @@ if __name__ == '__main__':
     trimesh.util.concatenate([m for _, m in P]).export(H+'/table_plate_common.stl')
     if 'slice' in sys.argv:
         R = os.path.abspath(H+'/../../..'); sys.path.insert(0, R+'/base'); from tools import ready_to_print as T
+        old = T.part_settings; T.part_settings = lambda job, n: dict(old(job, n), **({} if n.startswith('cart_') else {'sparse_infill_density': '100%', 'sparse_infill_pattern': 'zig-zag'}))      # scoops as strong as in their own file, only the cart is light
         with tempfile.TemporaryDirectory(dir=R) as d:
             f = d+'/table_plate_common_PLA.3mf'; T.write(f, [(n, m.vertices, m.faces) for n, m in P], None)
             with zipfile.ZipFile(f, 'a') as z: z.writestr('Metadata/model_settings.config', '<config>'+''.join(f'<object id="{2*i+2}"><metadata key="name" value="{n}"/></object>' for i, (n, _) in enumerate(P))+'</config>')
-            j = T.Job(os.path.relpath(f, R), 'PLA', brim=['scoop', 'small_scoop', 'flat_scoop', 'plough'], brim_mm=4., walls=2, infill=100, more={'layer_height': '0.24'}, out=os.path.relpath(H, R)); T.make(j); r = T.check(j, pictures=H+'/img')
+            j = T.Job(os.path.relpath(f, R), 'PLA', brim=['scoop', 'small_scoop', 'flat_scoop', 'plough'], brim_mm=4., walls=2, infill=10, more={'layer_height': '0.24'}, out=os.path.relpath(H, R)); T.make(j); r = T.check(j, pictures=H+'/img')
+        r['bad'] += [f'not solid: {n} {x}' for n, x in r['filled'].items() if not n.startswith('cart_') and not .93 <= x <= 1.07]
         json.dump(r, open(H+'/slicer.json', 'w'), indent=1); print({k: r.get(k) for k in ('time_h', 'grams', 'printed_box', 'filled', 'supports', 'on_the_plate_mm2', 'warnings', 'notes', 'bad')})

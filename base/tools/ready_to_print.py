@@ -672,9 +672,10 @@ def sheet():
           ("p", "**A yellow note that is fine:** \"launch_carriage has floating cantilever\". Any other note about a part that floats: do not print, send a photo of the screen."),
           ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry.",
                  "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Not through the AMS, it breaks in the tube: spool outside, main nozzle. Dry the roll first, keep door and lid closed. "
+                 "**Dry: 12 h on the heatbed at 110 to 120 C**, not the kitchen oven. Thin coat of **glue stick** on the plate. First print the small piece of the page BLACK_PLASTIC. "
                  "The program shows a note that this plastic is brittle: that is normal.",
                  "**The program says the file is from a newer version:** update Bambu Studio first."]),
-          ("p", f"Made for and checked with Bambu Studio {next(iter(D.values())).get('program', '')}. Times are calculated, nothing here has been printed yet.")]
+          ("p", f"Checked with Bambu Studio {next(iter(D.values())).get('program', '')}. Times are calculated, nothing is printed yet.")]
     with tempfile.TemporaryDirectory() as d:
         K.sheet(os.path.join(d, "s.pdf"), "How to open and print the ready files", b)
         shutil.copy(os.path.join(d, "s.pdf"), os.path.join(REPO, READY, "HOW_TO_OPEN_AND_PRINT.pdf"))

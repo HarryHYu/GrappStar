@@ -1,4 +1,5 @@
 """Tests for cad.lib.shafts: valid solids, keyed and D fits, torque helper."""
+import math
 import os
 import sys
 
@@ -7,7 +8,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 import manifold3d as m3
 import pytest
 
-from cad.lib import shafts as S, bearings as B, prim, tf
+from cad.lib import shafts as S, bearings as B, fits, prim, tf
 
 
 def ok(s):
@@ -60,11 +61,21 @@ def test_journal_in_608():
 
 
 def test_d_and_hex_fit():
-    for bore, sh in [(S.d_bore(10, 5, 0.5), S.d_shaft(20, 5, 0.5)), (S.hex_bore(10, 8), S.hex_shaft(20, 8))]:
+    """Goes in without touching, turns freely only through the play of the fit table (SLIDE and RUN a side), then the hub is held. D53 opened
+    the fits on purpose after the first real print, so the angle where the hub is held follows from cad.lib.fits. It must stay under 10 degrees."""
+    d_free = math.acos((2.5 - 0.5) / 2.5) - math.acos((2.5 - 0.5 + fits.HOLE_SLIDE / 2) / 2.5)          # the corner of the flat meets the flat
+    hex_free = math.pi / 6 - math.acos((8 + fits.SHAFT_IN_BORE) / 2 / (8 / math.sqrt(3)))               # the shaft's edge meets the flat
+    for bore, sh, free in [(S.d_bore(10, 5, 0.5), S.d_shaft(20, 5, 0.5), d_free), (S.hex_bore(10, 8), S.hex_shaft(20, 8), hex_free)]:
         host = prim.cbox(20, 20, 10, z=-10) - bore
         sh = sh.translate((0, 0, -15))
-        assert (host ^ sh).volume() < 1e-9
-        assert (host ^ prim.place(sh, tf.Rz(10))).volume() > 0.05
+        free = math.degrees(free)
+        assert 0 < free < 10
+        for a in (0.0, free - 0.5, 0.5 - free):
+            assert (host ^ prim.place(sh, tf.Rz(a))).volume() < 1e-9, a
+        for a in (10.0, -10.0):
+            assert (host ^ prim.place(sh, tf.Rz(a))).volume() > 1e-3, a                                  # touches within 10 degrees
+        for a in (free + 5.0, -free - 5.0):
+            assert (host ^ prim.place(sh, tf.Rz(a))).volume() > 0.05, a                                  # and is held firmly 5 degrees on
 
 
 def test_torque():

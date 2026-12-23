@@ -1,0 +1,98 @@
+
+depth in mm, upright
+                                                  dry sand               damp sand        dug bed, 0.4 MPa   settled soil, 1.0 MPa    under grass, 1.7 MPa
+spike 8 mm                                      85 (85-85)              85 (85-85)              85 (85-85)              85 (64-85)              62 (48-69)
+spike 10 mm                                     85 (85-85)              85 (85-85)              85 (82-85)              68 (52-77)              49 (39-55)
+spike 14 mm                                     85 (85-85)              85 (81-85)              82 (60-85)              48 (39-55)              36 (30-40)
+spike 10 mm, small barbs                        85 (85-85)              85 (85-85)              85 (74-85)              61 (48-69)              45 (36-50)
+blade 26 x 4.4 mm                               85 (85-85)              85 (85-85)              85 (70-85)              59 (47-66)              44 (36-48)
+spike 10 mm, plate 40 x 3 behind                85 (85-85)              85 (85-85)              85 (66-85)              56 (47-62)              44 (38-48)
+spike 10 mm, two flukes                         85 (85-85)              85 (85-85)              85 (72-85)              58 (46-65)              42 (35-47)
+
+depth ALONG the spike in mm, 45 degrees
+                                                  dry sand               damp sand        dug bed, 0.4 MPa   settled soil, 1.0 MPa    under grass, 1.7 MPa
+spike 8 mm                                      85 (85-85)              85 (85-85)              85 (85-85)              85 (67-85)              65 (50-73)
+spike 10 mm                                     85 (85-85)              85 (85-85)              85 (85-85)              72 (55-82)              52 (41-58)
+spike 14 mm                                     85 (85-85)              85 (85-85)              85 (64-85)              51 (40-58)              37 (30-41)
+spike 10 mm, small barbs                        85 (85-85)              85 (85-85)              85 (78-85)              64 (50-73)              47 (37-52)
+blade 26 x 4.4 mm                               85 (85-85)              85 (85-85)              85 (73-85)              62 (48-69)              46 (37-50)
+spike 10 mm, plate 40 x 3 behind                85 (85-85)              85 (85-85)              85 (69-85)              58 (48-65)              45 (39-49)
+spike 10 mm, two flukes                         85 (85-85)              85 (85-85)              85 (76-85)              61 (48-69)              44 (36-49)
+
+level pull in N, spike upright
+                                                  dry sand               damp sand        dug bed, 0.4 MPa   settled soil, 1.0 MPa    under grass, 1.7 MPa
+spike 8 mm                                         2 (1-4)                7 (3-31)                9 (3-27)               22 (7-62)              31 (10-77)
+spike 10 mm                                        3 (2-5)                8 (4-37)               10 (4-32)               22 (6-55)               28 (9-67)
+spike 14 mm                                        4 (2-6)               11 (4-47)               13 (4-35)               18 (5-43)               23 (7-50)
+spike 10 mm, small barbs                           4 (2-8)               15 (5-73)               18 (5-59)               31 (7-83)              41 (11-98)
+blade 26 x 4.4 mm                                 6 (4-10)               19 (8-79)               22 (7-67)              39 (11-92)             52 (17-115)
+spike 10 mm, plate 40 x 3 behind                  6 (5-10)               20 (9-85)               25 (8-64)              34 (12-77)              39 (13-81)
+spike 10 mm, two flukes                            3 (2-5)               10 (3-45)               13 (3-38)               22 (6-43)               18 (3-33)
+
+level pull in N, tail leans 45 degrees toward the rover
+                                                  dry sand               damp sand        dug bed, 0.4 MPa   settled soil, 1.0 MPa    under grass, 1.7 MPa
+spike 8 mm                                         0 (0-0)                 2 (1-6)                 2 (1-5)                6 (3-10)                9 (5-13)
+spike 10 mm                                        0 (0-1)                 2 (1-7)                 3 (2-6)                 6 (3-9)                9 (5-12)
+spike 14 mm                                        1 (1-1)                3 (2-10)                 4 (2-6)                 6 (3-8)                7 (4-10)
+spike 10 mm, small barbs                           1 (1-2)                6 (4-19)                7 (5-16)               15 (7-22)              20 (11-26)
+blade 26 x 4.4 mm                                  1 (1-1)                5 (3-18)                7 (4-13)               12 (6-19)              17 (10-23)
+spike 10 mm, plate 40 x 3 behind                   1 (1-1)                6 (4-21)                8 (4-14)               12 (6-17)               14 (7-18)
+spike 10 mm, two flukes                            1 (1-1)                 3 (2-9)                 4 (2-8)                7 (4-11)                 7 (2-9)
+
+bending while it enters at 45 degrees, MPa: middle ground / hardest ground of the class
+spike 8 mm                                          2 / 11                   2 / 9                  8 / 15                 19 / 29                 31 / 47
+spike 10 mm                                          1 / 8                   2 / 7                  6 / 11                 14 / 22                 23 / 35
+spike 14 mm                                          1 / 5                   1 / 4                   4 / 7                  9 / 14                 15 / 23
+spike 10 mm, small barbs                            2 / 10                   2 / 8                  7 / 14                 17 / 27                 29 / 43
+blade 26 x 4.4 mm                                   2 / 14                  3 / 11                 10 / 19                 24 / 37                 39 / 59
+spike 10 mm, plate 40 x 3 behind                    2 / 11                   3 / 9                  9 / 18                 22 / 34                 36 / 54
+spike 10 mm, two flukes                             2 / 11                   2 / 9                  8 / 15                 19 / 30                 32 / 48
+
+THE DROP TEST: 85 % of the energy arrives (guess), bank: at most 64 mm
+  depth 90
+  spike 8 mm                                    85 (85-85)              85 (85-85)              85 (85-85)              78 (58-85)              56 (44-63)
+  spike 10 mm                                   85 (85-85)              85 (85-85)              85 (75-85)              62 (48-70)              45 (36-50)
+  spike 14 mm                                   85 (85-85)              85 (76-85)              75 (55-85)              44 (36-50)              33 (27-36)
+  spike 10 mm, small barbs                      85 (85-85)              85 (85-85)              85 (68-85)              56 (44-63)              41 (33-45)
+  blade 26 x 4.4 mm                             85 (85-85)              85 (85-85)              85 (64-85)              54 (43-60)              40 (33-44)
+  spike 10 mm, plate 40 x 3 behind              85 (85-85)              85 (82-85)              81 (62-85)              52 (44-57)              41 (35-44)
+  spike 10 mm, two flukes                       85 (85-85)              85 (85-85)              85 (66-85)              52 (42-60)              38 (32-43)
+  hold 90
+  spike 8 mm                                       2 (1-4)                7 (3-31)                9 (3-27)               21 (6-55)               28 (9-68)
+  spike 10 mm                                      3 (2-5)                8 (4-37)               10 (4-32)               19 (5-49)               25 (8-58)
+  spike 14 mm                                      4 (2-6)               11 (4-47)               12 (3-30)               16 (4-37)               20 (7-44)
+  spike 10 mm, small barbs                         4 (2-8)               15 (5-73)               18 (5-57)               28 (6-72)              35 (10-84)
+  blade 26 x 4.4 mm                               6 (4-10)               19 (8-79)               22 (7-60)              35 (10-81)             46 (15-102)
+  spike 10 mm, plate 40 x 3 behind                6 (4-10)               20 (9-85)               23 (8-57)              30 (10-63)              36 (10-67)
+  spike 10 mm, two flukes                          3 (2-5)               10 (3-45)               13 (3-35)               19 (5-34)               12 (0-23)
+  depth 135
+  spike 8 mm                                    64 (64-64)              64 (64-64)              64 (64-64)              64 (61-64)              59 (46-64)
+  spike 10 mm                                   64 (64-64)              64 (64-64)              64 (64-64)              64 (50-64)              47 (37-52)
+  spike 14 mm                                   64 (64-64)              64 (64-64)              64 (58-64)              46 (37-53)              34 (28-38)
+  spike 10 mm, small barbs                      64 (64-64)              64 (64-64)              64 (64-64)              59 (46-64)              43 (34-48)
+  blade 26 x 4.4 mm                             64 (64-64)              64 (64-64)              64 (64-64)              56 (44-63)              42 (34-46)
+  spike 10 mm, plate 40 x 3 behind              64 (64-64)              64 (64-64)              64 (64-64)              54 (45-60)              42 (36-46)
+  spike 10 mm, two flukes                       64 (64-64)              64 (64-64)              64 (64-64)              55 (44-63)              40 (33-45)
+  hold 135
+  spike 8 mm                                       0 (0-0)                 1 (1-4)                 2 (1-4)                 4 (3-8)                8 (5-12)
+  spike 10 mm                                      0 (0-0)                 1 (1-5)                 2 (1-5)                 5 (3-8)                8 (4-10)
+  spike 14 mm                                      0 (0-0)                 2 (1-7)                 3 (2-5)                 5 (2-7)                 6 (4-8)
+  spike 10 mm, small barbs                         1 (1-1)                4 (2-14)                5 (3-12)               13 (7-19)               17 (9-23)
+  blade 26 x 4.4 mm                                1 (1-1)                4 (2-12)                5 (3-11)               11 (6-17)               15 (9-21)
+  spike 10 mm, plate 40 x 3 behind                 1 (0-1)                4 (2-13)                5 (3-11)               10 (5-15)               11 (5-14)
+  spike 10 mm, two flukes                          0 (0-0)                 2 (1-8)                 3 (2-7)                 6 (3-9)                 5 (0-6)
+
+peak force, N, best guess
+spike 8 mm                                              22                      33                      54                     122                     174
+spike 10 mm                                             32                      48                      75                     155                     216
+spike 14 mm                                             55                      81                     119                     222                     309
+spike 10 mm, small barbs                                39                      57                      91                     180                     246
+blade 26 x 4.4 mm                                       44                      65                     107                     197                     265
+spike 10 mm, plate 40 x 3 behind                        54                      80                     142                     240                     325
+spike 10 mm, two flukes                                 42                      61                      94                     187                     257
+
+same energy, other height (10 mm spike, 1.0 MPa)
+  2.65 m: 7.2 m/s, 255 g for the full 6.6 J -> 67 mm (dry sand 85). With 255 g only 6.6 J -> 67 mm
+  2.00 m: 6.3 m/s, 338 g for the full 6.6 J -> 68 mm (dry sand 85). With 255 g only 5.0 J -> 57 mm
+  1.50 m: 5.4 m/s, 451 g for the full 6.6 J -> 68 mm (dry sand 85). With 255 g only 3.8 J -> 48 mm
+  1.00 m: 4.4 m/s, 676 g for the full 6.6 J -> 70 mm (dry sand 85). With 255 g only 2.5 J -> 38 mm

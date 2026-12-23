@@ -141,7 +141,7 @@ def t2():
         s.line((39.2 - 2.6 * i, 25.9), (39.2 - 2.6 * i, 25.3 if i % 2 else 24.7), w=0.2)
     s.text(39.2, 21.6, "0", anchor="middle")
     s.text(1, 15.4, "tape measure on boxes")
-    s.arrow((33, 14.5), (58, 14.5), both=True, head=1.6); s.text(45.5, 10.8, "3 m along the ground", anchor="middle")
+    s.arrow((33, 14.5), (58, 14.5), both=True, head=1.6); s.text(45.5, 10.8, "4 m along the ground", anchor="middle")
     s.arrow((12, 48.5), (2, 48.5), w=0.7); s.text(14, 47.5, "pull slowly, half a kilo more each second")
     s.arrow((75, 33), (80, 37)); s.text(72, 34.8, "nose up?", anchor="end"); s.text(66, 4.5, "arms fully down?", anchor="middle"); s.line((64.5, 7.5), (65, 14.5), w=0.25)
     s.text(1, 56.5, "You stand beside the rope, never in line with it.", size=2.9)

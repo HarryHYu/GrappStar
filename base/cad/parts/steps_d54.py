@@ -33,12 +33,12 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
                   "its launch side forward, mark the same holes, drill 3.4 mm, and use any M3 bolts that reach through, with a washer and a "
                   "lock nut under the plate.", parts=deck),
         dict(stage=110, title="One-way bearings into their gears",
-             text="Push one bearing into the big gear and the other into the drive gear, the rib in the gear's seat into the slot on the "
-                  "bearing's outside. Each bearing grips in one direction only, so test it before you go on. Look at the open side with "
+             text="A small loose key joins each bearing to its gear: a wide nose on one side, a narrow one on the other. The side that just fits the slot on "
+                  "the bearing's outside is the right one. Key into the gear's pocket from inside, then the bearing over it, slot over the nose. Each bearing grips in one direction only, so test it before you go on. Look at the open side with "
                   "the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise and slip when you "
                   "turn it back. BIG GEAR (its bearing also faces you): the inner ring must slip clockwise and grip counter-clockwise. "
                   "Wrong way round? Pull the bearing out and put it in the other way up.",
-             parts=["launch_big_gear", "launch_backstop", "launch_drive_gear", "launch_sprag"]),
+             parts=["launch_big_gear", "launch_backstop", "launch_drive_gear", "launch_sprag", "launch_key_backstop", "launch_key_sprag"]),
         dict(stage=111, title="Rail pieces onto the right side plate",
              text="Right side plate, inner face up. Lay the rear rail on it, then the front rail: the square lugs drop into the square "
                   "holes. Turn it over and put in 4 x M3 x 8 from outside.",

@@ -1,0 +1,105 @@
+--- a/kedge/flight37.py
++++ b/kedge/flight37.py
+@@ -12,7 +12,8 @@
+ import mass34
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ SEP = dict(v0=9.422, tipoff_deg=11.9)                                             # the worst case of all launchers so far (D51, three springs), kept on purpose: base's own sim now shoots softer
+-PT = json.load(open(os.path.join(HERE, "out37", "parts.json")))["P"]
++OUT = os.environ.get("FLIGHT_OUT", "out37")                                       # the build to fly (round 10: FLIGHT_OUT=out38)
++PT = json.load(open(os.path.join(HERE, OUT, "parts.json")))["P"]
+ V0 = float(SEP["v0"]); TIP = float(SEP["tipoff_deg"]); WT = math.radians(TIP) / 0.15
+ SPEEDS = (4.24, 6.83, 8.16, V0)                                                    # m/s: 1, 2, 3 springs on D55, and the old launcher's
+ DIST = dict(F.DIST)
+@@ -24,7 +25,7 @@
+ 
+ def builds_of():
+     B = {}
+-    for tag, out, keys in (("v37", "out37", ("putty, bought x1.0", "putty, bought x aft", "putty, bought z up")), ):                    # (round 7: v36 no longer flown beside it)
++    for tag, out, keys in (("v37", OUT, ("putty, bought x1.0", "putty, bought x aft", "putty, bought z up")), ):                    # (round 7: v36 no longer flown beside it)
+         rows = mass34.load(os.path.join(HERE, out))[0]
+         air = F.Air(os.path.join(HERE, out)); C = mass34.cases(rows)
+         for k in keys:
+--- a/kedge/entry37.py
++++ b/kedge/entry37.py
+@@ -1,9 +1,9 @@
+ """Drill entry statics, v37 (22 Dec 2026): how hard do the two drill tips press on the ground, and does a gentle pull on the line help?
+ Planar, quasi-static, dart upright on flat ground. The pods swing about a fixed hinge, so a tip cannot be pushed in along its own axis by the
+ pod motor: the push comes from the dart's weight (the tail lifts off once the tips touch) and from the line.
+-Frame: x aft from the nose tip, z up, belly at z -21. Run: python entry37.py [out37]  -> phys37/entry37.json"""
++Frame: x aft from the nose tip, z up, belly at z -21. Run: python entry37.py [out37 [phys37]]  -> phys37/entry37.json"""
+ import json, math, sys
+-OUT = sys.argv[1] if len(sys.argv) > 1 else "out37"
++OUT = sys.argv[1] if len(sys.argv) > 1 else "out37"; RES = sys.argv[2] if len(sys.argv) > 2 else "phys37"
+ J = json.load(open(f"{OUT}/parts.json")); P = J["P"]; M = json.load(open(f"{OUT}/mass_props.json"))
+ PX, PZ, TIP = P["DRILL_X"], P.get("DRILL_PIV_Z", 9.5), P.get("POD_TIP", 102.6); DEP = P["DEPLOY_DEG"]
+ _t = M["totals"]["folded"]; W = _t["mass_g"] / 1000 * 9.81; CG = (_t["cg_mm"][0], _t["cg_mm"][2])   # N, mm
+@@ -34,6 +34,6 @@
+     d = math.sqrt(4 * push / math.pi / q); return max(0, (d - 0.6) / (5.4 / 14))
+ soil = {n: {f"pull {T} N": round(cone_d(solve(DEP, T)["push_along_drill_N_each"], q), 1) for T in (0, 2, 5)} for n, q in (("loose garden bed 0.1 MPa", .1), ("moist loam 0.4 MPa", .4), ("lawn 1.0 MPa", 1.0))}
+ res = dict(tips_touch_at_deg=round(th0, 1), deployed_deg=DEP, dart_slides_aft_mm=round(slide), pitch_mm=12, rpm=100, feed_time_s=round(slide / (12 * 100 / 60), 1), statics=rows, point_goes_in_before_any_screwing_mm=soil)
+-json.dump(res, open("phys37/entry37.json", "w"), indent=1)
++json.dump(res, open(f"{RES}/entry37.json", "w"), indent=1)
+ print({k: v for k, v in res.items() if k != "statics"})
+ for r in rows: print(r)
+--- a/kedge/legfe37.py
++++ b/kedge/legfe37.py
+@@ -11,11 +11,11 @@
+ import json, sys, math, time, numpy as np, scipy.sparse as sp, scipy.sparse.linalg as spl
+ import os
+ OUT, RES = sys.argv[1], sys.argv[2]
+-P = json.load(open(os.path.join(OUT, "parts.json")))["P"]; FIT = P["FIT"]
++P = json.load(open(os.path.join(OUT, "parts.json")))["P"]; FIT = P["FIT"]; LHX = FIT.get("leg_hex", FIT.get("snug", 0.03))      # the leg's hole over the small pin (its own number since round 10)
+ A = dict(h=0.3, R=P["LEG_CHEEK_R"], tine=tuple(P.get("TINE_C", (11.0, 3.0, 3.0))), y0=P["CH_Y0"], y1=P["CH_Y1"], bore_r=(P["LEG_CPL_D"] + 0.10) / 2,
+-         slot_deg=-90.0, slot_w=3.5, slot_y=[P["CH_Y0"] - 0.5, P["LEG_STUB"] + 0.4], fix_x=10.0, E=3500.0, nu=0.35, T=305.0, gap=FIT.get("snug", 0.03),
+-         nflat=P.get("LEG_CPL_NF", 1), hex_f=P.get("LEG_CPL_HF", 2.8) + FIT.get("snug", 0.03), hex_rot=P.get("LEG_CPL_ROT", 0.0),
+-         top_f=(P["LEG_CPL_FLAT"] + FIT.get("snug", 0.03)) if not P.get("LEG_DRIVE_DEG") else None, flat_z=P["LEG_CPL_FLAT"] + FIT.get("snug", 0.03),
++         slot_deg=-90.0, slot_w=3.5, slot_y=[P["CH_Y0"] - 0.5, P["LEG_STUB"] + 0.4], fix_x=10.0, E=3500.0, nu=0.35, T=305.0, gap=LHX,
++         nflat=P.get("LEG_CPL_NF", 1), hex_f=P.get("LEG_CPL_HF", 2.8) + LHX, hex_rot=P.get("LEG_CPL_ROT", 0.0),
++         top_f=(P["LEG_CPL_FLAT"] + LHX) if not P.get("LEG_DRIVE_DEG") else None, flat_z=P["LEG_CPL_FLAT"] + LHX,
+          drive_deg=P.get("LEG_DRIVE_DEG"), dgap=None)      # round 5: drive_deg = the cheek bore's flats (the others are relieved to the round);
+                                                           # dgap = extra gap per flat (mm), a print error: which flats touch first
+ A.update(json.loads(sys.argv[3]) if len(sys.argv) > 3 else {})
+--- a/firmware/dart/test/test_logic.cpp
++++ b/firmware/dart/test/test_logic.cpp
+@@ -67,7 +67,7 @@
+   double kickJamBackAt = -1;                    // coming back, the leg jams here and draws stall current
+   bool ground = false; double depth = 0, sink = 8; uint32_t biteAt = 0;   // ground: mm the tips are in, mm/s they go in, when they bite (clock)
+   uint32_t drillsOnT = 0; int spinAtTouch = -1;  // ms the drills had been turning when the tips touched
+-  double tipAt(double p) const { return 102.6 * sin(49.75 * p / deployEnd * 3.14159265 / 180) - 32; }   // that pod's tip under the belly plane, mm
++  double tipAt(double p) const { return 106.6 * sin(49.75 * p / deployEnd * 3.14159265 / 180) - 32; }   // that pod's tip under the belly plane, mm
+   double tipBelow() const { return tipAt(lowest()); }
+   bool carrying() const { return tailLift() > 0 && ((pushes(0) && tipAt(pod(0)) > depth) || (pushes(1) && tipAt(pod(1)) > depth)); }
+   double tailLift() const { double l = tipBelow() - depth; return ground && !inv && flankRest == 0 && l > 0 ? l : 0; }
+--- a/firmware/dart/test/fuzz_logic.cpp
++++ b/firmware/dart/test/fuzz_logic.cpp
+@@ -105,7 +105,7 @@
+   // v37 ground (kedge/entry37.py), in about 60 % of the episodes: from 18.2 of the 49.75 deg the tips carry the tail; the
+   // deploy worm then draws tailMa and turns at tailRate, until the drills (once they bite) have pulled the tail down
+   bool tail = false; float tailMa = 112, tailRate = 0.45f, sinkRate = 8; double bite = 0, tipIn = 0, tailOffset = 0;
+-  double tipAt(double p) const { return 102.6 * sin(49.75 * p / deployEnd * 0.0174533) - 32; }   // mm under the belly plane
++  double tipAt(double p) const { return 106.6 * sin(49.75 * p / deployEnd * 0.0174533) - 32; }   // mm under the belly plane
+   double tipBelow() const { return tipAt(lowest()); }
+   bool carrying() const { return tailMm() > 0 && ((pushes(0) && tipAt(pod(0)) > tipIn) || (pushes(1) && tipAt(pod(1)) > tipIn)); }
+   double tailMm() const { double l = tipBelow() - tipIn; return tail && up == 0 && l > 0 ? l : 0; }
+--- a/firmware/dart/sim/sim_world.cpp
++++ b/firmware/dart/sim/sim_world.cpp
+@@ -81,7 +81,7 @@
+ }
+ double tailMm() {   // how far the tips hold the tail off the ground
+   if (ground < 0 || inv || flankRest > 0) return 0;
+-  return std::max(0.0, 102.6 * sin(49.75 * deployPos / DEPLOY_TRAVEL * M_PI / 180) - 32.0 - tipIn);
++  return std::max(0.0, 106.6 * sin(49.75 * deployPos / DEPLOY_TRAVEL * M_PI / 180) - 32.0 - tipIn);
+ }
+ double tailDeg() { return tailMm() * 26.2 / 46.3; }
+ bool lifting() { return inv && !K.legAir && kickPos >= LEG_LIFT_AT; }
+--- a/kedge/fw/test/test_logic.cpp
++++ b/kedge/fw/test/test_logic.cpp
+@@ -67,7 +67,7 @@
+   double kickJamBackAt = -1;                    // coming back, the leg jams here and draws stall current
+   bool ground = false; double depth = 0, sink = 8; uint32_t biteAt = 0;   // ground: mm the tips are in, mm/s they go in, when they bite (clock)
+   uint32_t drillsOnT = 0; int spinAtTouch = -1;  // ms the drills had been turning when the tips touched
+-  double tipAt(double p) const { return 102.6 * sin(49.75 * p / deployEnd * 3.14159265 / 180) - 32; }   // that pod's tip under the belly plane, mm
++  double tipAt(double p) const { return 106.6 * sin(49.75 * p / deployEnd * 3.14159265 / 180) - 32; }   // that pod's tip under the belly plane, mm
+   double tipBelow() const { return tipAt(lowest()); }
+   bool carrying() const { return tailLift() > 0 && ((pushes(0) && tipAt(pod(0)) > depth) || (pushes(1) && tipAt(pod(1)) > depth)); }
+   double tailLift() const { double l = tipBelow() - depth; return ground && !inv && flankRest == 0 && l > 0 ? l : 0; }

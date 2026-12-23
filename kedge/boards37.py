@@ -36,6 +36,9 @@ for a, (deck, names, z) in zip(ax, (("DECK 1 (lower)", ("vtx", "ina219", "bno085
         a.text(cx, cy, NAME[n], ha="center", va="center", fontsize=8.5, zorder=5)
     pre = ("ina_", "bno_", "vtx_") if deck.startswith("DECK 1") else ("mp_", "drv1", "drv2", "x_"); side = {1: [], -1: []}
     for k, (px, py, pz) in PAD.items():
+        if k.startswith("vtx_"):                                       # wires37's point is where the wire's end lies, just off the edge; the pad itself sits on the board: 0.9 inside the outline
+            q = [(p1[1] + (p2[1] - p1[1]) * (px - LAY["vtx"][0] - p1[0]) / (p2[0] - p1[0])) for p1, p2 in zip(VTX, VTX[1:] + VTX[:1]) if p1[0] != p2[0] and min(p1[0], p2[0]) <= px - LAY["vtx"][0] <= max(p1[0], p2[0])]
+            py = min(py, LAY["vtx"][1] + max(q) - 0.9)
         if k.startswith(pre) and k in LAB: side[1 if py > 0 else -1].append((px, py, k))
     for s, L in side.items():
         L.sort(); ys = [q[0] for q in L]

@@ -4,7 +4,7 @@ import L from './shapes-launcher.js';
 
 
 export function wheels(turn = 0, cls = '') {
-  const w = x => `<g transform="translate(${x} -72)"><circle r="72"/><circle r="50" fill="var(--hub,#5d5247)"/><g transform="rotate(${turn})" stroke="currentColor" stroke-width="9">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M-50 0H50"/>`).join('')}</g><circle r="15"/></g>`;
+  const w = x => `<g transform="translate(${x} -72)"><circle r="72"/><circle r="50" fill="var(--tyre)"/><g transform="rotate(${turn})" stroke="currentColor" stroke-width="9">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M-50 0H50"/>`).join('')}</g><circle r="15"/></g>`;
   return `<g class="${cls}" fill="currentColor">${w(-268)}${w(-88)}${w(92)}</g>`;
 }
 

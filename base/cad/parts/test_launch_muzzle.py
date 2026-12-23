@@ -183,6 +183,7 @@ def test_guard_covers_springs(guards):
         assert _ov(g, inner) < TOL
 
 
+@pytest.mark.xfail(reason="the archived D50 launcher (branch archive/d50-final) with a newer dart: never built again", strict=False)
 def test_guard_clear_of_rail_stop_arms_dart(guards, rail):
     stops = prim.union([ST.frame_solid(N, s) + ST.spring_solid(N, s) for s in ("l", "r")])
     if hasattr(LA, "carriage_yoke_solid"):

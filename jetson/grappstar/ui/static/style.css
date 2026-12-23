@@ -10,6 +10,7 @@
   --warn: #ffd34d;
   --blue: #0033a0;
   --hdr: 64px;
+  --top: 130px;
   --promptH: 0px;
 }
 * { box-sizing: border-box; }
@@ -67,12 +68,18 @@ input[type=number] {
 }
 
 /* ---------------------------------------------------------------- banners */
-.banner {
-  position: sticky; top: var(--hdr); z-index: 49;
-  background: var(--bad); color: #fff; font-weight: 800; font-size: 20px; text-align: center; padding: 10px;
-}
+#bars { position: sticky; top: var(--hdr); z-index: 49; }
+.banner { font-weight: 800; font-size: 18px; text-align: center; padding: 8px 10px; border-bottom: 2px solid #000; }
+/* what happens now, and what to do next: always in sight, right under STOP */
+.now { padding: 8px 12px; border-bottom: 3px solid #000; background: #fff; color: #000; }
+#now-what { font-size: 22px; font-weight: 900; line-height: 1.2; }
+#now-next { font-size: 18px; font-weight: 700; margin-top: 2px; }
+.now.calm { background: #fff; }
+.now.move { background: var(--warn); }
+.now.danger { background: var(--bad); color: #fff; }
+#now-sim { font-size: 12px; line-height: 1.3; font-weight: 900; padding: 1px 12px; background: var(--blue); color: #fff; }
 .toast {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--promptH) + 10px); z-index: 60;
+  position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--top) + 8px); z-index: 60;
   max-width: min(600px, calc(100% - 20px)); width: max-content;
   padding: 10px 14px; border: 3px solid var(--line); border-radius: 8px; background: #fff; font-weight: 700;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
@@ -117,6 +124,8 @@ main {
 #vbox-rover img { cursor: crosshair; touch-action: manipulation; }
 .xhair { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; pointer-events: none;
   border: 3px solid #ff2a00; border-radius: 50%; box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; }
+.oldpic { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 10px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 20px; font-weight: 900; }
 .xhair::before, .xhair::after { content: ""; position: absolute; background: #ff2a00; box-shadow: 0 0 0 1px #fff; }
 .xhair::before { left: 50%; top: -12px; bottom: -12px; width: 3px; margin-left: -1.5px; }
 .xhair::after { top: 50%; left: -12px; right: -12px; height: 3px; margin-top: -1.5px; }
@@ -134,6 +143,7 @@ td { border: 1px solid #000; padding: 5px 8px; font-variant-numeric: tabular-num
 td:first-child { width: 48%; font-weight: 700; }
 td:last-child { font-weight: 700; }
 tr.fault td { background: var(--bad); color: #fff; }
+table.old td { background: #ddd; color: #444; }
 
 /* ---------------------------------------------------------------- results */
 .results { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
@@ -163,7 +173,7 @@ details summary { font-size: 20px; font-weight: 800; cursor: pointer; min-height
 }
 .prompt-card {
   pointer-events: auto; background: #fff; border: 4px solid #000; border-radius: 12px; padding: 10px 12px;
-  width: 100%; max-width: 760px; max-height: calc(100vh - var(--hdr) - 12px); max-height: calc(100dvh - var(--hdr) - 12px);
+  width: 100%; max-width: 760px; max-height: calc(100vh - var(--top) - 12px); max-height: calc(100dvh - var(--top) - 12px);
   display: flex; flex-direction: column; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45);
 }
 .prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -179,7 +189,18 @@ details summary { font-size: 20px; font-weight: 800; cursor: pointer; min-height
 .prompt.min .prompt-body, .prompt.min .prompt-choices { display: none; }
 .prompt.danger .prompt-card { border-color: var(--bad); background: #fff0f0; }
 .prompt.danger .prompt-head { color: var(--bad); }
-.prompt.danger button.danger-choice { background: var(--bad); color: #fff; border-color: #500; }
+.prompt.danger button.danger-choice, .sure button.danger-choice { background: var(--bad); color: #fff; border-color: #500; }
+.prompt.problem .prompt-card { border-color: #000; background: #fff6d9; }
+.prompt.problem .prompt-head { color: #000; }
+button.next { box-shadow: 0 0 0 5px var(--warn); }
+
+/* "Are you sure": part of the page, not a browser box, so that STOP and the live state stay in reach */
+.sure { position: fixed; z-index: 47; left: 0; right: 0; bottom: 0; top: 0; background: rgba(0, 0, 0, 0.55);
+  display: flex; align-items: flex-end; justify-content: center; padding: 8px; }
+.sure-card { background: #fff; border: 4px solid var(--bad); border-radius: 12px; padding: 14px; width: 100%; max-width: 640px; }
+#sure-text { font-size: 20px; font-weight: 800; white-space: pre-wrap; margin-bottom: 12px; }
+.sure-row { display: flex; gap: 10px; }
+.sure-row button { flex: 1 1 0; min-height: 64px; font-size: 20px; }
 
 footer { text-align: center; font-size: 14px; font-weight: 600; padding: 6px 0 24px; }
 
@@ -195,7 +216,8 @@ footer { text-align: center; font-size: 14px; font-weight: 600; padding: 6px 0 2
     grid-template-areas: "vid vid mis" "res res set" "tlm tlm log" "man man man";
     align-items: start;
   }
-  .vbox { max-height: calc(100vh - var(--hdr) - 190px); }
+  .vbox { max-height: calc(100vh - var(--top) - 190px); }
+  .sure { align-items: center; }
   /* the prompt sits over the right column, leaving both videos visible */
   .prompt { left: auto; right: 0; width: 440px; padding: 0 8px 8px; }
   .prompt.media { width: min(720px, 50vw); }
@@ -208,8 +230,13 @@ footer { text-align: center; font-size: 14px; font-weight: 600; padding: 6px 0 2
   .brand { display: none; }
   .links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
   .pill { font-size: 12px; padding: 3px 4px; text-align: center; border-radius: 5px; }
-  button.stop { min-width: 96px; font-size: 22px; letter-spacing: 1px; padding: 8px; }
-  button.estop { padding: 8px; font-size: 15px; }
+  .links { flex: 0 0 auto; }
+  .stops { flex: 1 1 auto; }
+  button.stop { flex: 1 1 auto; min-width: 96px; font-size: 26px; padding: 8px; }
+  button.estop { display: none; }      /* one button to find: holding STOP for 1 s is ESTOP */
+  #now-what { font-size: 20px; }
+  #now-next { font-size: 16px; }
+  .now { padding: 6px 10px; }
   main { padding: 6px; gap: 8px; }
   .panel { padding: 8px; }
   .prompt-text { font-size: 18px; }
@@ -223,8 +250,7 @@ footer { text-align: center; font-size: 14px; font-weight: 600; padding: 6px 0 2
 .recover > div { flex: 1 1 240px; }
 .recover button { font-size: 20px; }
 .keyhint { font-size: 12px; font-weight: 600; align-self: center; max-width: 9em; line-height: 1.2; }
-@media (hover: none) { .keyhint { display: none; } }   /* touch screens have no keyboard */
+@media (hover: none), (max-width: 1099px) { .keyhint { display: none; } }   /* touch screens have no keyboard */
 
-.banner.danger { background: #b00000; color: #fff; font-weight: 700; }
-.banner.warn { background: #ffd23f; color: #000; font-weight: 700; }
-.banner button { margin-left: 12px; min-height: 44px; }
+.banner.danger { background: #b00000; color: #fff; }
+.banner.warn { background: #ffd23f; color: #000; }

@@ -20,7 +20,6 @@ import time
 import tkinter as tk
 import urllib.error
 import urllib.request
-from tkinter import messagebox
 
 from PIL import Image, ImageTk
 
@@ -172,7 +171,7 @@ class Desk:
                   font=("DejaVu Sans", 22, "bold"), height=1, relief="flat").grid(row=0, column=0, sticky="ew")
         tk.Button(top, text="ESTOP", command=self.estop, bg="#8b1a1a", fg="white", font=FONT_B, relief="flat",
                   width=8).grid(row=0, column=1, sticky="ns", padx=(8, 0))
-        self.mode = tk.Label(right, text="", bg=PANEL, fg=WARN, font=FONT_B, anchor="w")
+        self.mode = tk.Label(right, text="", bg=PANEL, fg=WARN, font=FONT_B, anchor="w", justify="left", wraplength=600)
         self.mode.grid(row=1, column=0, sticky="ew", pady=(8, 0))
 
         self.section(right, 2, "Mission")
@@ -245,8 +244,33 @@ class Desk:
         self.phone.grid(row=18, column=0, sticky="ew", pady=(6, 0))
         self.show_phone()
 
+        # "Are you sure" is part of the window: a message box would block it, STOP and Esc included
+        self.sure = tk.Frame(root, bg=BAD, padx=6, pady=6)
+        box = tk.Frame(self.sure, bg=PANEL, padx=16, pady=14)
+        box.pack()
+        self.sure_text = tk.Label(box, text="", bg=PANEL, fg=FG, font=FONT_B, wraplength=560, justify="left", anchor="w")
+        self.sure_text.pack(fill="x")
+        srow = tk.Frame(box, bg=PANEL)
+        srow.pack(fill="x", pady=(14, 0))
+        tk.Button(srow, text="No, go back", font=FONT_B, relief="flat", bg="#30363d", fg=FG,
+                  command=self.sure_close).pack(side="left", expand=True, fill="x", padx=(0, 8), ipady=8)
+        self.sure_yes = tk.Button(srow, text="Yes", font=FONT_B, relief="flat", bg=BAD, fg="white")
+        self.sure_yes.pack(side="left", expand=True, fill="x", ipady=8)
+
         threading.Thread(target=self.poll_status, daemon=True).start()
         self.tick()
+
+    def ask_sure(self, text: str, yes: str, then) -> None:
+        def go():
+            self.sure_close()
+            then()
+        self.sure_text.configure(text=text)
+        self.sure_yes.configure(text=yes, command=go)
+        self.sure.place(relx=0.5, rely=0.5, anchor="center")
+        self.sure.lift()
+
+    def sure_close(self) -> None:
+        self.sure.place_forget()
 
     def show_phone(self):
         """The page address a phone on the same WiFi opens (refreshed every 5 s: the WiFi may change)."""
@@ -261,28 +285,32 @@ class Desk:
 
     def button(self, parent, text, name, confirm, side="left"):
         b = tk.Button(parent, text=text, font=FONT, relief="flat", bg="#30363d", fg=FG, activebackground="#3d444d",
-                      command=lambda: self.do(name, {}, confirm))
+                      command=lambda: self.do(name, {}, confirm, text))
         b.pack(side=side, padx=(0, 6), pady=2)
         return b
 
     def say(self, msg: str, bad: bool = False):
         self.toast.configure(text=msg, fg=BAD if bad else GOOD)
 
-    def do(self, name, args, confirm=None):
-        if confirm and not messagebox.askyesno("GrappStar", confirm):
-            return
+    def do(self, name, args, confirm=None, yes="Yes", after=None):
+        if confirm:
+            return self.ask_sure(confirm, yes, lambda: self.do(name, args, after=after))
 
         def run():
             r = self.api.action(name, args)
+            if after:
+                self.root.after(0, lambda: after(r))
             self.root.after(0, lambda: self.say(f"{name}: {r.get('msg') or ('ok' if r.get('ok') else 'failed')}",
                                                 not r.get("ok")))
         threading.Thread(target=run, daemon=True).start()
 
     # ---- actions
     def stop(self):
+        self.sure_close()
         self.do("stop", {})
 
     def estop(self):
+        self.sure_close()
         self.do("estop", {})
 
     def toggle_full(self):
@@ -309,19 +337,27 @@ class Desk:
             self.do("target_click", {"cam": "rover", "u": round(u, 4), "v": round(v, 4)})
 
     def answer(self, p, choice):
-        if p.get("danger") and not SAFE_CHOICE.match(choice):
-            if not messagebox.askyesno("GrappStar", f"Are you sure: {choice}?\n\n{p.get('text', '')}"):
-                return
-        for b in self.pchoices.winfo_children():
-            b.configure(state="disabled")
-        self.do("answer", {"prompt_id": p["id"], "choice": choice, "text": p.get("text", "")})
+        def send():
+            if self.prompt_id != p["id"]:
+                return                          # the question has changed meanwhile
+            for b in self.pchoices.winfo_children():
+                b.configure(state="disabled")
+            self.do("answer", {"prompt_id": p["id"], "choice": choice, "text": p.get("text", "")}, after=done)
+
+        def done(r):
+            if not r.get("ok"):                 # refused or no link: the buttons must work again
+                for b in self.pchoices.winfo_children():
+                    b.configure(state="normal")
+        if p.get("danger") and not SAFE_CHOICE.match(choice) and choice != "Fire":      # Fire asks a second time anyway
+            return self.ask_sure(f"Are you sure: {choice}?", choice, send)
+        send()
 
     # ---- updates
     def poll_status(self):
         while True:
             try:
                 self.st = self.api.status()
-                self.st_err = ""
+                self.st_err, self.st_t = "", time.monotonic()
             except Exception as e:
                 self.st_err = str(e)
             time.sleep(0.25)
@@ -356,10 +392,24 @@ class Desk:
             return
         self.mode.configure(text="SIMULATOR (nothing real moves)" if st.get("sim") else "HARDWARE",
                             fg=WARN if st.get("sim") else GOOD)
+        if time.monotonic() - getattr(self, "st_t", 0.0) > 2.0:
+            self.mode.configure(fg=BAD, text="NO LINK to the rover server: everything here is OLD. Treat the launcher as "
+                                             "loaded. To stop the motor pull the yellow plug by its string.")
+            return
+        ms = st.get("mission") or {}
+        if ms.get("state") == "RUNNING" and ms.get("step") in ("CHECK", "TOW"):
+            self.mode.configure(fg=WARN, text="Watch the rear wheels. They lift: STOP.")
         launcher = (st.get("base") or {}).get("launcher")
         if launcher in ("LOADED", "NOT_KNOWN_SAFE"):
             self.mode.configure(fg=BAD, text="LAUNCHER LOADED: hands off the rail" if launcher == "LOADED" else
                                 "Launcher state not known: treat it as LOADED")
+        base = st.get("base") or {}
+        if base.get("flew"):
+            self.mode.configure(fg=BAD, text="THE DART PROBABLY FLEW: go and look, from 2 m away first. Then press Recover dart.")
+        elif base.get("look"):
+            self.mode.configure(fg=BAD, text=f"GO AND LOOK, from 2 m away first. {base['look']} Then press Recover dart.")
+        if st.get("warn"):
+            self.mode.configure(fg=BAD, text=self.mode.cget("text") + "\n" + st["warn"])
         cams = st.get("cams", {})
         for cam, lab, name in (("rover", self.lab_rover, "Rover camera (click to set the target)"),
                                ("dart", self.lab_dart, "Dart camera")):
@@ -382,6 +432,7 @@ class Desk:
 
         p = m.get("prompt")
         if p and p.get("id") != self.prompt_id:
+            self.sure_close()
             self.prompt_id = p.get("id")
             self.ptitle.configure(text=("DANGER: " if p.get("danger") else "Confirm: ") + str(p.get("step", "")))
             self.ptext.configure(text=p.get("text", ""))
@@ -395,6 +446,7 @@ class Desk:
             self.pframe.grid()
         elif not p and self.prompt_id is not None:
             self.prompt_id = None
+            self.sure_close()
             self.pframe.grid_remove()
 
         t = st.get("target") or {}

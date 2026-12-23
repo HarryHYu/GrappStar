@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import signal
 import sys
 import time
 from typing import Optional
@@ -35,6 +36,76 @@ def _size(s: str):
     return (int(w), int(h))
 
 
+def _good_size(v) -> bool:
+    w, h = _size(v)
+    return 160 <= w <= 4096 and 120 <= h <= 2160
+
+
+def _good_axes(v) -> bool:
+    from .comms.dart import _axis_matrix
+    return _axis_matrix(v) is not None          # raises for a mirrored or misspelled one
+
+
+def _between(lo: float, hi: float):
+    return lambda v: not isinstance(v, bool) and lo <= float(v) <= hi
+
+
+def _text(v) -> bool:
+    return isinstance(v, str) and bool(v.strip())
+
+
+# what a value in settings.json must look like, and the words for the page when it does not
+SETTING_OK = {
+    "rover_size": (_good_size, 'like "1280x720"'), "dart_size": (_good_size, 'like "720x480"'),
+    "fourcc": (lambda v: v in ("YUYV", "MJPG"), "YUYV or MJPG"), "rover_fourcc": (lambda v: v in ("YUYV", "MJPG"), "YUYV or MJPG"),
+    "deinterlace": (lambda v: v in ("none", "bob", "blend", "linear"), "none, bob, blend or linear"),
+    "tow_limit": (_between(1, 50), "1 to 50 (N)"),
+    "tip_pull_n": (lambda v: _between(0, 200)(v) and not 0 < float(v) < 5, "5 to 200 (N, a scale in kg: times 10), or 0 = not tested"),
+    "range_m": (lambda v: _between(0, 12)(v) and not 0 < float(v) < 1, "0 or 1 to 12 (metres)"),
+    "deck_height": (_between(0, 1.0), "0 to 1 (metres, so 15 cm is 0.15)"),
+    "dart_video_latency_s": (_between(0, 1.0), "0 to 1 (seconds)"),
+    "dart_hfov_deg": (lambda v: v is None or _between(20, 200)(v), "20 to 200 (degrees)"),
+    "dart_aspect": (lambda v: v in ("4:3", "16:9"), "4:3 or 16:9"),
+    "imu_axes": (_good_axes, 'like "y,-x,z" (a turn, not a mirror picture)'),
+    "port": (lambda v: isinstance(v, (int, str)) and _between(1, 65535)(int(v)) and not isinstance(v, bool), "1 to 65535"),
+    "sim_seed": (lambda v: isinstance(v, (int, str)) and not isinstance(v, bool) and int(v) >= 0, "a whole number"),
+    "no_drag_in": (lambda v: isinstance(v, bool), "true or false"), "sim": (lambda v: isinstance(v, bool), "true or false"),
+    "gst": (lambda v: isinstance(v, bool), "true or false"),
+    **{k: (_text, "a text in quotes") for k in ("base", "dart", "rover_cam", "dart_cam", "host", "calib", "dart_cam_calib",
+                                                "sim_landing", "token", "model", "ballistics", "runs")},
+}
+
+
+def site_settings(path: str, known) -> tuple:
+    """settings.json -> (the values that make sense, what was wrong). One bad value costs only itself: the default is
+    used and the page says so. The boot service must come up whatever is in the file."""
+    try:
+        with open(path) as f:
+            raw = json.load(f)
+        if not isinstance(raw, dict):
+            raise ValueError("it must start with { and end with }")
+    except Exception as e:
+        return {}, [f"settings.json is NOT USED, all defaults count ({e})."]
+    good, notes = {}, []
+    for k, v in raw.items():
+        name = k.replace("-", "_")
+        if name not in known:
+            notes.append(f'settings.json: unknown setting "{k}" ignored.')
+            continue
+        if name == "token" and isinstance(v, int) and not isinstance(v, bool):
+            v = str(v)                      # a password of digits without quotes must not leave the page open
+        ok, want = SETTING_OK.get(name, (lambda v: True, ""))
+        try:
+            fine = bool(ok(v))
+        except Exception:
+            fine = False
+        if fine:
+            good[name] = v
+        else:
+            notes.append(f'settings.json: "{k}": {json.dumps(v)} is not possible, the default counts. It must be {want}.')
+    return good, notes
+
+
 def cmd_serve(a) -> int:
     from .app import App, AppConfig
     from .ui.server import serve
@@ -44,19 +115,28 @@ def cmd_serve(a) -> int:
                     sim_landing=a.sim_landing, sim_seed=a.sim_seed, calib_path=a.calib,
                     dart_deinterlace=a.deinterlace, terrain_model=a.model, ballistics_path=a.ballistics,
                     deck_height_m=a.deck_height, dart_cam_calib=a.dart_cam_calib, dart_hfov_deg=a.dart_hfov_deg,
-                    dart_aspect=a.dart_aspect, dart_video_latency_s=a.dart_video_latency_s)
+                    dart_aspect=a.dart_aspect, dart_video_latency_s=a.dart_video_latency_s,
+                    notes=list(getattr(a, "notes", [])))
     if a.runs:
         cfg.runs_dir = a.runs
     if not 1.0 <= a.tow_limit <= 50.0:
         print(f"--tow-limit {a.tow_limit}: must be 1 to 50 N (pull at the dart; the base refuses more)")
         return 2
+    if a.tip_pull_n and not 5.0 <= a.tip_pull_n <= 200.0:
+        print(f"--tip-pull-n {a.tip_pull_n}: must be 5 to 200 N (a scale in kg: times 10), or 0 = not tested")
+        return 2
     if a.range_m and not 1.0 <= a.range_m <= 12.0:
         print(f"--range-m {a.range_m}: must be 1 to 12 m, or 0 for the computed distance")
         return 2
     cfg.mission.tow_limit_n = a.tow_limit
+    cfg.mission.tip_pull_n = float(a.tip_pull_n)
     cfg.mission.range_m = a.range_m
     cfg.mission.drag_in = not a.no_drag_in
     cfg.mission.imu_axes = a.imu_axes
+    try:                                # systemctl stop and the desk window send SIGTERM: end like Ctrl+C, so that
+        signal.signal(signal.SIGTERM, signal.default_int_handler)      # the base is stopped and the videos are closed
+    except ValueError:
+        pass                            # not the main thread (tests)
     app = App(cfg).start()
     print(f"GrappStar operator page: http://0.0.0.0:{a.port}/  ({'SIMULATOR' if a.sim else 'hardware'})")
     try:
@@ -215,7 +295,7 @@ def follow_motion(c, mark: int) -> int:
 
 
 def cmd_base(a) -> int:
-    from .comms.base import BaseTimeout
+    from .comms.base import BaseTimeout, base_fw_text
     c = _base_client(a)
     try:
         if a.what == "console":
@@ -273,6 +353,8 @@ def cmd_base(a) -> int:
         else:
             r = c.cmd(a.what, check=False, timeout=a.timeout)
         print(json.dumps(r, indent=1))
+        if base_fw_text(r.get("fw")):
+            print("NOTE:", base_fw_text(r["fw"]))
         if r.get("ok") and a.what in ("cock", "tow", "retrieve", "cmd"):
             return follow_motion(c, m)          # returns at once when nothing moves
         return 0 if r.get("ok") else 1
@@ -418,6 +500,8 @@ def main(argv=None) -> int:
     s.add_argument("--model", help="ONNX terrain classifier (optional)")
     s.add_argument("--ballistics", help="shot table (default base/out/d51/physics/d51_physics.json)")
     s.add_argument("--tow-limit", type=float, default=40.0, help="tow tension limit, N")
+    s.add_argument("--tip-pull-n", type=float, default=0.0, help="tipping test by hand: the pull that just lifts the rover's rear "
+                   "wheels, N. The line never pulls with more than two thirds of it; 0 = not tested, then 15 N at most")
     s.add_argument("--range-m", type=float, default=0.0,
                    help="how far out the dart lands, measured with a tape, m (0 = the computed distance)")
     s.add_argument("--no-drag-in", action="store_true",
@@ -502,16 +586,11 @@ def main(argv=None) -> int:
     # site settings: jetson/settings.json holds defaults for serve (keys = option names with _ instead of -),
     # so the systemd service and the command line agree. Command line options still win.
     if argv and argv[0] == "serve" and os.path.exists(SETTINGS):
-        try:
-            with open(SETTINGS) as f:
-                site = {k.replace("-", "_"): v for k, v in json.load(f).items()}
-            known = {x.dest for x in sub.choices["serve"]._actions}
-            for k in sorted(set(site) - known):             # a typo or an option that no longer exists (drag)
-                print(f"WARNING: {SETTINGS}: unknown setting \"{k}\" ignored")
-            sub.choices["serve"].set_defaults(**{k: v for k, v in site.items() if k in known})
-            print(f"settings from {SETTINGS}")
-        except Exception as e:
-            print(f"WARNING: {SETTINGS} ignored: {e}")
+        site, notes = site_settings(SETTINGS, {x.dest for x in sub.choices["serve"]._actions})
+        for n in notes:
+            print("WARNING:", n)
+        sub.choices["serve"].set_defaults(notes=notes, **site)
+        print(f"settings from {SETTINGS}")
     a = ap.parse_args(argv)
     return {"serve": cmd_serve, "cameras": cmd_cameras, "snap": cmd_snap, "base": cmd_base, "dart": cmd_dart,
             "mockbase": cmd_mockbase, "mockdart": cmd_mockdart, "replay": cmd_replay,

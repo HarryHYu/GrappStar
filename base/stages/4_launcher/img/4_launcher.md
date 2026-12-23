@@ -22,7 +22,7 @@ The launcher throws the dart. Two or three long springs pull a sled forward alon
 |---|---|---|---|---|
 | 4a_deck_big.3mf | PLA | A = the big deck tile | 0.2 mm, 100 % infill, no support | 10 h 15 min, 564 g |
 | 4b_rails.3mf | PLA | A = the front rail (with the two ears); B = the rear rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 18 h 5 min, 559 g |
-| 4c_deck_small_and_tools.3mf | PLA | A = the extension for the hand crank; B = the dummy dart; C = the small deck tile; D = the plain loose ring; E = the loose ring with a nose; F = the safety bar (print it in red if you can); G = the square blocks (x2) | 0.2 mm, 100 % infill, no support | 10 h 55 min, 500 g |
+| 4c_deck_small_and_tools.3mf | PLA | A = the extension for the hand crank; B = the dummy dart; C = the small deck tile; D = the plain loose ring; E = the loose ring with a nose; F = the safety bar (print it in red if you can); G = the square blocks (x2) | 0.2 mm, 100 % infill, no support | 10 h 55 min, 499 g |
 | 4d_side_left.3mf | PLA | A = the left side plate | 0.2 mm, 100 % infill, no support | 5 h 10 min, 234 g |
 | 4e_side_right.3mf | PLA | A = the right side plate | 0.2 mm, 100 % infill, no support | 4 h 55 min, 220 g |
 | 4f_moving_try.3mf | PLA | A = the big gear; B = the sled (long, with teeth); C = the yoke (the wide fork); D = the drive gear; E = the gear axle (with the square); F = the launch sleeve (with the six sided cup); G = the spring pins (x4) | 0.2 mm, 100 % infill, no support, brim 5 mm | 15 h 35 min, 461 g |
@@ -37,7 +37,7 @@ Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. T
 |---|---|---|---|
 | 4a_deck_big | 564 g, 10 h 15 min | 6 walls: 300 g, 6 h 55 min | holds 1.9 times the load |
 | 4b_rails | 559 g, 18 h 5 min | 6 walls: 451 g, 15 h | holds 3.7 times the load |
-| 4c_deck_small_and_tools (only the small deck tile is lighter) | 500 g, 10 h 55 min | 6 walls: 439 g, 10 h 5 min | holds 2.3 times the load |
+| 4c_deck_small_and_tools (only the small deck tile is lighter) | 499 g, 10 h 55 min | 6 walls: 439 g, 10 h 10 min | holds 2.3 times the load |
 
 Either works; the lower one saves 0.4 kg and 7 hours. (At 100 % the weakest place holds 2.1 times the load.) Not "gyroid": it saves the same plastic but takes longer than 100 %. **Everything else stays at 100 %:** the two side plates (their legs carry the blow of every shot), the gears, the sled, the yoke, the axle, the sleeve, the pins, the red bar, the crank extension, the square blocks, the dummy (its weight counts) and everything in PPA-CF.
 

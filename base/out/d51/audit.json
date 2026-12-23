@@ -137,23 +137,23 @@
    "printed": true,
    "fails": [],
    "warns": [
-    "overhang 434.3 mm2 steeper than 45 deg: needs supports or a better print_tf"
+    "overhang 582.1 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 454643.12,
-   "area_mm2": 127722.34,
-   "mass_g": 563.76,
+   "volume_mm3": 454156.84,
+   "area_mm2": 127619.95,
+   "mass_g": 563.15,
    "shells": 1,
    "genus": 15,
    "stl_watertight": true,
    "print_bbox": [
-    238.85,
-    226.85,
+    238.75,
+    226.75,
     36.0
    ],
-   "bed_contact_mm2": 53755.6,
-   "overhang_mm2": 434.3,
-   "overhang_frac": 0.0034
+   "bed_contact_mm2": 53410.9,
+   "overhang_mm2": 582.1,
+   "overhang_frac": 0.0046
   },
   {
    "name": "frame_deck_2",
@@ -162,23 +162,23 @@
    "printed": true,
    "fails": [],
    "warns": [
-    "overhang 367.1 mm2 steeper than 45 deg: needs supports or a better print_tf"
+    "overhang 462.4 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 116745.85,
-   "area_mm2": 35086.34,
-   "mass_g": 144.76,
+   "volume_mm3": 116407.74,
+   "area_mm2": 35017.31,
+   "mass_g": 144.35,
    "shells": 1,
    "genus": 7,
    "stl_watertight": true,
    "print_bbox": [
-    238.85,
-    59.85,
+    238.75,
+    59.75,
     36.0
    ],
-   "bed_contact_mm2": 12590.6,
-   "overhang_mm2": 367.1,
-   "overhang_frac": 0.0105
+   "bed_contact_mm2": 12368.4,
+   "overhang_mm2": 462.4,
+   "overhang_frac": 0.0132
   },
   {
    "name": "motor_cover",
@@ -2937,14 +2937,12 @@
   ],
   "frame_deck_1": [
    "base_jetson",
-   "frame_deck_2",
    "frame_ebay",
    "launch_side_r",
    "motor_plate",
    "winch_bracket"
   ],
   "frame_deck_2": [
-   "frame_deck_1",
    "frame_ebay",
    "launch_side_l"
   ],
@@ -3402,5 +3400,28 @@
   "max_mm": 0.5,
   "jobs": 2,
   "refine": "pair"
- }
+ },
+ "part_runs": [
+  {
+   "parts": [
+    "frame_deck_1",
+    "frame_deck_2"
+   ],
+   "date": "2026-12-23 20:38",
+   "n_pairs": 14,
+   "n_states": 2691,
+   "seconds": 17.5,
+   "clean": true,
+   "volume_mm3": {
+    "frame_deck_1": [
+     454643.12,
+     454156.84
+    ],
+    "frame_deck_2": [
+     116745.85,
+     116407.74
+    ]
+   }
+  }
+ ]
 }

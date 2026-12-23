@@ -82,7 +82,7 @@ The small gear and the motor's shaft have three pairs of small holes. Turn the g
 
 ![The box from above, lid off, no wires drawn.](box.jpg "112 mm")
 
-1. Fill the box on the table. Computer board into its place, plugs to the outside, the small bar (8) over its end: one end in the slot, 1 screw at the other. Motor driver on its two pins, 2 screws in the other two corners. Small hole board down into its two grooves. Fuse with a cable tie.
+1. Fill the box on the table. Computer board into its place, plugs to the outside, the small bar (8) over its end: one end in the slot, 1 screw at the other. The computer board does not go straight down: hold it about 6 mm away from the wall with the opening, lower it, slide its plugs into the opening, then press it down. Motor driver on its two pins, 2 screws in the other two corners. Small hole board down into its two grooves. Fuse with a cable tie.
 2. Box onto the deck from the LEFT, about 1 cm behind its place (the winch hangs in the way from behind). Then push it forward: its two tongues go under the two bridges. 1 screw through the tab on its left.
 3. Wires as in docs/build/ELECTRONICS_BUILD.pdf, chapter 5, with its meter checks. The contacts: right lever to pin 21, left lever to pin 41, lever for the bumps to pin 40; the second wire of each to GND.
 4. Lid in from the left in its two grooves, 1 screw.

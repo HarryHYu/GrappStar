@@ -459,14 +459,14 @@
   "4a_deck_big": {
    "material": "PLA",
    "time_h": 10.2,
-   "grams": 564.5,
+   "grams": 564.1,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
    "low": {
-    "time_h": 6.88,
-    "grams": 300.1,
+    "time_h": 6.86,
+    "grams": 299.7,
     "walls": 6,
     "infill": "30 %",
     "pattern": "cubic",
@@ -477,7 +477,7 @@
     {
      "name": "frame_deck_1",
      "qty": 1,
-     "volume_mm3": 454643.1,
+     "volume_mm3": 454156.8,
      "model": [
       "frame_deck_1"
      ]
@@ -523,14 +523,14 @@
   "4c_deck_small_and_tools": {
    "material": "PLA",
    "time_h": 10.89,
-   "grams": 499.7,
+   "grams": 499.3,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
    "low": {
-    "time_h": 10.08,
-    "grams": 438.8,
+    "time_h": 10.09,
+    "grams": 438.6,
     "walls": 6,
     "infill": "30 %",
     "pattern": "cubic",
@@ -543,7 +543,7 @@
     {
      "name": "frame_deck_2",
      "qty": 1,
-     "volume_mm3": 116745.9,
+     "volume_mm3": 116407.7,
      "model": [
       "frame_deck_2"
      ]

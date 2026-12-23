@@ -456,6 +456,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
         ncol = max(len(r) for r in rows)
         rows = [r + [""] * (ncol - len(r)) for r in rows]
         def plain(c):
+            c = re.sub(r"\[([^\]]+)\]\((?!http)[^)]+\)", r"\1", c)          # a link to a file: only its name is printed (see inline)
             return re.sub(r"[`*]", "", c)
         lens = [max(4, min(60, max(len(plain(r[i])) for r in rows))) for i in range(ncol)]
         # never narrower than the longest word in the column (about 0.55 em per character at 8 pt)

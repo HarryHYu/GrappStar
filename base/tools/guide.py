@@ -132,6 +132,8 @@ def audit_lines(au):
     if au is None:
         return "NO AUDIT", ["No audit.json found. Run python -m tools.audit OUT first."]
     L = [f"{au.get('n_parts', '?')} parts checked over {au.get('n_states', '?')} states."]
+    for q in au.get("part_runs", []):
+        L.append(f"After that whole check {', '.join(q['parts'])} changed ({q['date']}): only the {q['n_pairs']} pairs with them were checked again.")
     for e in au.get("errors", []):
         L.append(f"Error: {e}")
     for r in au.get("static_fails", []):

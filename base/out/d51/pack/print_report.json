@@ -1,5 +1,5 @@
 {
- "created": "2026-12-23 20:03",
+ "created": "2026-12-23 20:44",
  "bed": [
   256.0,
   256.0,
@@ -24,7 +24,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 14.27,
-   "overhang_mm2": 502.2,
+   "overhang_mm2": 582.1,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "deck, motor side: 7 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts",
@@ -70,7 +70,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 7.32,
-   "overhang_mm2": 82.2,
+   "overhang_mm2": 82.5,
    "supports": "no",
    "orientation": "Rotated: the part's -y axis points up.",
    "notes": "Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support",
@@ -185,7 +185,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 6.89,
-   "overhang_mm2": 902.8,
+   "overhang_mm2": 988.4,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's +x axis points up.",
    "notes": "Rear rail: a U channel with the sled's track; prints standing on its rear end, no support",
@@ -208,7 +208,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 4.71,
-   "overhang_mm2": 1795.4,
+   "overhang_mm2": 2190.4,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "electronics box: places for the ESP32 (USB slot in the rear wall), the motor driver with air slots, the fuse and the small board; two tongues go under the bridges on the deck, one M3 x 8 through the tab on its left into the deck",
@@ -231,7 +231,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 3.84,
-   "overhang_mm2": 367.1,
+   "overhang_mm2": 462.4,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "deck, left side: 4 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts",
@@ -254,7 +254,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 3.67,
-   "overhang_mm2": 1236.4,
+   "overhang_mm2": 1100.4,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -x axis points up.",
    "notes": "Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), stands on a table on its floor; prints standing on its bolting face, no support",
@@ -668,7 +668,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 3.2,
-   "overhang_mm2": 2875.2,
+   "overhang_mm2": 2554.2,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's +y axis points up.",
    "notes": "Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge",
@@ -1681,7 +1681,7 @@
     {
      "name": "frame_deck_1",
      "qty": 1,
-     "volume_mm3": 454643.1,
+     "volume_mm3": 454156.8,
      "model": [
       "frame_deck_1"
      ]
@@ -1692,7 +1692,7 @@
    ],
    "build_items": 1,
    "solo": false,
-   "mass_g": 564.5,
+   "mass_g": 564.1,
    "time_h": 10.2,
    "brim": false
   },
@@ -1738,7 +1738,7 @@
     {
      "name": "frame_deck_2",
      "qty": 1,
-     "volume_mm3": 116745.9,
+     "volume_mm3": 116407.7,
      "model": [
       "frame_deck_2"
      ]
@@ -1804,7 +1804,7 @@
    ],
    "build_items": 8,
    "solo": false,
-   "mass_g": 499.7,
+   "mass_g": 499.3,
    "time_h": 10.89,
    "brim": false
   },
@@ -2204,14 +2204,12 @@
    "brim": true
   }
  ],
- "errors": [
-  "4c_deck_small_and_tools.3mf is older than the model: frame_deck_2 has 116.75 cm3 there and 116.41 now"
- ],
+ "errors": [],
  "warnings": [],
  "totals": {
   "PLA": {
-   "mass_g": 4444.4,
-   "filament_m": 1490.13,
+   "mass_g": 4443.6,
+   "filament_m": 1489.87,
    "time_h": 115.59,
    "count": 61,
    "plates": 17

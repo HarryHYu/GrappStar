@@ -1,4 +1,5 @@
 parts 94, states 37036, 2072.5 s
+  PART RUN 2026-12-23 20:38: after the whole run above frame_deck_1, frame_deck_2 changed. Only the 14 pairs with them were checked again (2691 states, 17.5 s: clean). All other pairs are from the whole run
   CLEARANCE ok   motor_pinion / motor_plate: min gap 0.5 mm (need 0.4) 
   CLEARANCE ok   motor_gearbox / base_jetson: min gap 15.0 mm (need 5.0) 
   CLEARANCE ok   launch_rail_rear / launch_carriage: min gap 0.0 mm (need 0.0) 
@@ -36,8 +37,8 @@ parts 94, states 37036, 2072.5 s
   warn joint launch_line_a6 is geared to launch_carriage (ratio 0.75) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
   warn joint launch_line_a7 is geared to launch_carriage (ratio 0.875) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
   warn frame_ebay: overhang 2190.4 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn frame_deck_1: overhang 434.3 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn frame_deck_2: overhang 367.1 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn frame_deck_1: overhang 582.1 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn frame_deck_2: overhang 462.4 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn motor_cover: overhang 180.3 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn motor_shaft: overhang 103.2 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn motor_pinion: overhang 128.8 mm2 steeper than 45 deg: needs supports or a better print_tf

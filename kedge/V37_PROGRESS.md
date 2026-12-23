@@ -755,3 +755,6 @@ Results of round 9 (out37, final): check37 CLEAN at 1 deg with every slide; thre
 nose 0, frame 59.5 mm3 as round 8; edges: frame 93.4 mm (was 95.2), caps 0 (was 2.1 / 1.4), nose 37.8 (was 35.2, TPU), left leg coupler 0.9 (behind the cap's finger); calc37 as round 8; launcher_fit only the wanted
 touch (3.3 mm3 on the seated lever's nub); flight nose first at the 34 deg rail at every speed; righting / tow 170/170, deploy worm 0.00 N m; hardware unchanged (5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips).
 check37.py --jobs N: the angles and slides shared out over N processes; compared on the first round 9 build: every section of the report the same as with one process.
+
+23 December 2026: Harry skips the fit test and prints the big PLA plate (3_dart_test_build_PLA) straight away. So the gaps on it are the middle sizes, not proven on his printer: what is too tight or too loose comes
+from that build (the motor pockets in the frame first). The soft parts come later. Do not ask him for fit test results.

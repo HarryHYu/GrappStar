@@ -1,4 +1,4 @@
-"""Predictions in kg for the garden kit, made before any pull: middle and 10 to 90 % of 100 soils with the measured hardness, times a random model error of 1.35.
+"""Predictions in kg for the garden kit, made before any pull: middle and 10 to 90 % of 100 soils with published hardness of garden soils, times a random model error of 1.35.
 Writes prediction_one_scoop.json and ../anchor_c/prediction_scoop.json.   python predict.py"""
 from shape import *; import json
 SO={'dry sand':'dry sand','damp sand':'damp sand','dug bed':'dug bed','settled soil':'settled loam','firm lawn':'firm lawn'}
@@ -8,7 +8,7 @@ def q(x):
 if __name__=='__main__':
     with Pool(4) as p:
         for w,stop,f,fn in (('light scoop',5,'middle_plate_PLA.3mf','../anchor_c/prediction_scoop.json'),('one scoop',8,'middle_scoop_PLA.3mf','prediction_one_scoop.json')):
-            o={'piece':w,'file':f,'main_number':'kg_60_to_120cm','stop_at_kg':stop,'unit':'kg','order':'[best, low, high]','made':'before any pull, simulated with the measured garden hardness (one_scoop/predict.py)','first_5cm':{},'from_60_to_120cm':{}}
+            o={'piece':w,'file':f,'main_number':'kg_60_to_120cm','stop_at_kg':stop,'unit':'kg','order':'[best, low, high]','made':'before any pull, simulated (one_scoop/predict.py) with published hardness of garden soils measured by others elsewhere (soil_hardness/HARDNESS.md), not in this garden','first_5cm':{},'from_60_to_120cm':{}}
             for s,nm in SO.items():
                 r=np.array(p.map(q,[(w,nm,i,stop) for i in range(100)],chunksize=4))
                 for j,k in enumerate(('first_5cm','from_60_to_120cm')): o[k][s]=[round(float(v),1) for v in np.percentile(r[:,j],(50,10,90))]

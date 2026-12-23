@@ -214,7 +214,8 @@
   "flat on the board, empty": 108,
   "flat, 15 kg": 157,
   "on two sticks 30 cm apart, empty": 17.9,
-  "on two sticks, 2 kg over the rear stick": 30.3
+  "on two sticks, 2 kg over the rear stick": 30.3,
+  "on a skateboard, wheels 39 cm apart, balance in the middle": 31.0
  },
  "sticks": {
   "front_ahead_of_deck": 30,
@@ -223,6 +224,11 @@
   "front_end_touches_after_deg": 3.4,
   "rope_height_mm": 464
  },
+ "row_3_deg_cart_10kg": [
+  13,
+  20,
+  31
+ ],
  "seconds_per_m": [
   14,
   20,

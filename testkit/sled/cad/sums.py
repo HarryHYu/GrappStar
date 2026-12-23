@@ -133,6 +133,9 @@ def main():
     R["sticks"] = dict(front_ahead_of_deck=30, balance_behind_front_stick_mm=round(e - x), balance_behind_deck_front_mm=round(DECK_X[1] - x), front_end_touches_after_deg=round(math.degrees(math.asin(stick / (BX1 - e))), 1), rope_height_mm=round(ROPE_H + stick))
     a = math.atan((ROPE_H + stick - 20) / 4000); lv = (ROPE_H + stick) * math.cos(a) + (NOSE[0] - e) * math.sin(a)
     R["tips_N"]["on two sticks, 2 kg over the rear stick"] = round((m * (e - x) + 2 * (e - r)) * G / lv, 1)
+    up = 95.0                                                  # a skateboard: wheels 39 cm apart, balance in the middle of them
+    R["tips_N"]["on a skateboard, wheels 39 cm apart, balance in the middle"] = round(m * G * 0.195 / ((ROPE_H + up) / 1000), 0)
+    R["row_3_deg_cart_10kg"] = [round(need(10, u, 3, h=ROPE_H + 100)) for u in MU["cart or skateboard on short grass"]]
     # winch
     R["seconds_per_m"] = [round(100 / v) for v in (6.9, 5.1, 4.5)]
     R["program_limit_0_or_1_spring_N"] = {"2 m": round(27.1 / 2, 1), "3 m": round(31.7 / 2, 1), "4.5 m": round(35.7 / 2, 1)}

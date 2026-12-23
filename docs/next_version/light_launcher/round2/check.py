@@ -1,0 +1,79 @@
+"""Do the parts bump into each other, over the whole draw and shot, with the scoop on board?  Do the locks lock?  python check.py
+Closed meshes, exact cuts (manifold).  Bodies that touch on purpose (screwed faces) have 0 volume in common."""
+import math, os, sys, itertools
+import numpy as np, trimesh
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.path.insert(1, H+"/../../one_scoop")
+import parts as P, scoop_cad as SC
+import cadquery as cq
+def mesh(w):
+    v, t = w.combine().val().tessellate(.05, .15); m = trimesh.Trimesh([q.toTuple() for q in v], t); m.merge_vertices(); assert m.is_volume, "open mesh"; return m
+def mv(m, d): m = m.copy(); m.apply_translation(d); return m
+def common(a, b):
+    if (a.bounds[0] > b.bounds[1]).any() or (b.bounds[0] > a.bounds[1]).any(): return 0.
+    return abs(trimesh.boolean.intersection([a, b], engine="manifold").volume)
+DECK = np.eye(4)
+def deck_inv():
+    """deck frame -> rail frame"""
+    t = P.T; R = trimesh.transformations.rotation_matrix(t, (0, 1, 0)); A = trimesh.transformations.translation_matrix
+    return A((P.X0, 0, P.WZ))@R@A((0, 0, -P.ZR))
+def scoop(s):
+    m = SC.solid(SC.par(s)); T = np.array([[-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1.]]); m.apply_transform(T); m.apply_translation((0, 0, P.FLOOR-m.bounds[0][2]+.05)); return m
+def seat(sc, pu):
+    """push the scoop back against the pusher until it touches"""
+    lo, hi = 0., 260.
+    for _ in range(18):
+        c = (lo+hi)/2
+        if common(mv(sc, (c, 0, 0)), pu) > .5: lo = c
+        else: hi = c
+    return hi+.05
+def rail_set(red=None):
+    o = dict(rail_rear=mesh(P.rail_rear()), rail_front=mesh(P.rail_front()), splL=mesh(P.splice(1)), splR=mesh(P.splice(-1)), block=mesh(P.hook_block()), pin=mesh(P.spring_pin()), bumpL=mesh(P.bumper(1)), bumpR=mesh(P.bumper(-1)))
+    for n in ("winch_box", "winch_cheek", "line_tray", "crank"): m = mesh(P.P[n][0]()); m.apply_translation((P.WX, 0, P.WZ0)); m.apply_transform(deck_inv()); o[n] = m
+    m = mesh(P.box(-60, P.WX+P.BX-4.1, -150, 150, -8, -.1)); m.apply_transform(deck_inv()); o["deck"] = m
+    for n, f in (("rear_foot", P.rear_foot), ("front_leg", P.front_leg)): m = mesh(f()); m.apply_transform(deck_inv()); o[n] = m
+    return o
+def spring(x): L = P.PIN_X-(P.TAB_X+x)-16; return mesh(cq.Workplane(obj=cq.Solid.makeCylinder(8, L, cq.Vector(P.TAB_X+x+8, 0, P.SP_Z), cq.Vector(1, 0, 0))))
+def run():
+    bad = []; F = rail_set(); hooks = {d: (mesh(P.hook(1, d)), mesh(P.hook(-1, d))) for d in (0, 14)}; sl, pu = mesh(P.sled()), mesh(P.pusher())
+    def test(tag, A, B, tol=.5):
+        for (a, m), (b, n) in itertools.product(A.items(), B.items()):
+            v = common(m, n)
+            if v > tol: bad.append((tag, a, b, round(v, 1)))
+    names = list(F)
+    for i, a in enumerate(names):
+        for b in names[i+1:]:
+            v = common(F[a], F[b]); 
+            if v > .5: bad.append(("standing", a, b, round(v, 1)))
+    test("hooks shut", dict(hL=hooks[0][0], hR=hooks[0][1]), {**F, "sled": sl, "pusher": pu}); test("hooks open", dict(hL=hooks[14][0], hR=hooks[14][1]), F)
+    test("sled/pusher", dict(sled=sl), dict(pusher=pu))
+    for s in (.60, .70):
+        sc = scoop(s); x0 = seat(sc, pu); sc = mv(sc, (x0, 0, 0)); print(f"scoop {s}: leading edge at x {sc.bounds[1][0]:.0f}, line end at x {sc.bounds[0][0]:.0f}, z up to {sc.bounds[1][2]:.0f}, widest {np.ptp(sc.bounds[:,1]):.0f}")
+        test(f"scoop {s} drawn", dict(scoop=sc), {**F, "sled": sl, "hL": hooks[0][0], "hR": hooks[0][1]})
+        for d in (5, 20, 60, 120, 180, 241): test(f"scoop {s} at {d}", dict(scoop=mv(sc, (d, 0, 0))), F)
+        for d in (280, 330, 380, 450, 550): test(f"scoop {s} flies {d}", dict(scoop=mv(sc, (d, 0, 0))), {**F, "sled": mv(sl, (241, 0, 0)), "pusher": mv(pu, (241, 0, 0))})
+        for d in range(10, 520, 30): test(f"scoop {s} falls while it leaves, {d}", dict(scoop=mv(sc, (241+d, 0, -.5*9810*math.cos(P.T)*(d/7000)**2))), {**F, "pusher": mv(pu, (241, 0, 0)), **({"sled": mv(sl, (241, 0, 0))} if d > 60 else {})})      # up to 60 mm it still slides on the sled and cannot fall
+        bar = mesh(P.red_bar(1)); test(f"bar in, scoop {s}", dict(bar=bar), {**F, "scoop": sc, "sled": sl})
+        g = next((d for d in np.arange(0, 30, .5) if common(mv(sc, (d, 0, 0)), bar) > 1), None); print(f"   red bar stops the scoop after {g} mm"); 
+        if g is None: bad.append(("bar does not stop the scoop", s))
+    for d in (0, 5, 40, 90, 140, 190, 230, 240.9): test(f"sled at {d}", dict(sled=mv(sl, (d, 0, 0)), pusher=mv(pu, (d, 0, 0)), spring=spring(d)), F if d < 1000 else {})
+    b0 = mesh(P.red_bar(0)); test("bar in rear holes", dict(bar=b0), {**F, "sled": sl, "pusher": pu}); g0 = next((d for d in np.arange(0, 30, .5) if common(mv(sl, (d, 0, 0)), b0) > 1), None)
+    g1 = [next((d for d in np.arange(0, 9, .25) if common(mv(sl, (d, 0, 0)), h) > .5), None) for h in hooks[0]]; free = [common(mv(sl, (d, 0, 0)), h) for d in (0, 2, 5, 12) for h in hooks[14]]
+    print("each hook stops the sled after", g1, "mm; hooks open let it pass:", max(free) < .5, "; bar in the rear holes stops the empty sled after", g0, "mm")
+    if None in g1 or max(free) > .5 or g0 is None: bad.append(("locks", g1, free, g0))
+    # winch
+    W = dict(box=mesh(P.winch_box()), cheek=mesh(P.winch_cheek()), tray=mesh(P.tray()))
+    for a, b in itertools.combinations(W, 2):
+        v = common(W[a], W[b]); 
+        if v > .5: bad.append(("winch", a, b, round(v, 1)))
+    cr, dr, pa = mesh(P.crank()), mesh(P.drum()), mesh(P.pawl()); test("winch", dict(crank=cr), {**W, "drum": dr})
+    test("drum", dict(drum=dr), W); test("pawl", dict(pawl=pa), W)
+    rot = lambda m, d: (lambda k: (k.apply_transform(trimesh.transformations.rotation_matrix(math.radians(d), (0, 1, 0))), k)[1])(m.copy())
+    gaps = {d: float(common(rot(dr, d), pa)) for d in range(0, 30)}; rest = min(gaps, key=gaps.get); wind = min(float(common(rot(dr, d), mesh(P.pawl(18)))) for d in range(30)); lifted = max(float(common(rot(dr, d), mesh(P.pawl(18)))) for d in range(30))
+    print("pawl: drum free at", [d for d in gaps if gaps[d] < .5], "deg; load turns it on:", common(rot(dr, rest+4), pa) > 1, "; lifted 18 deg it clears every tooth:", lifted < .5); test("pawl lifted", dict(pawl=mesh(P.pawl(18))), W)
+    if gaps[rest] > .5 or lifted > .5 or common(rot(dr, rest+4), pa) < 1: bad.append(("pawl", gaps))
+    X = np.linalg.inv(deck_inv()); G = {}
+    for n in ("deck", "front_leg"): G[n] = F[n].copy(); G[n].apply_transform(X); G[n].apply_translation((-P.WX, 0, -P.WZ0))
+    for d in range(0, 360, 30): test(f"crank {d}", dict(crank=rot(cr, d)), {**W, **G})
+    return bad
+if __name__ == "__main__":
+    b = run(); print("NO CLASH" if not b else "CLASHES"); [print("  ", x) for x in b]; sys.exit(bool(b))

@@ -84,7 +84,7 @@ C = from the drawing, G = guessed. Saved against today: two motors, two big cell
 - **Collisions:** all 15 bodies tested against each other in 20 positions of a hammer stroke: none touch.
 - **Not drawn:** springs, collars, wires, the split of the body for assembly, the tail hook that lets the line go.
 
-**Launcher.** 4.2 J in the dart, about 7.9 J in the springs (today 14.8): two of today's springs. With a small winch motor (105 g), drum and line (130), electronics (110), rails (92), sled (45), springs (95), ends and trigger (130) and tilt hinge (120) it weighs **about 0.83 kg, or 0.99 kg with a 20 % reserve. With the dart 1.0 to 1.1 kg.** Mostly guessed. The 2025 plough set weighs 0.79 kg. On a 30 degree slope with dead wheels 56 N moves about 8 kg, launcher included. The barrel must be new: the tail ring is 88 mm wide.
+**Launcher.** 4.2 J in the dart, about 7.9 J in the springs (today 14.8): two of today's springs. With a small winch motor (105 g), drum and line (130), electronics (110), rails (92), sled (45), springs (95), ends and trigger (130) and tilt hinge (120) it weighs **about 0.83 kg, or 0.99 kg with a 20 % reserve. With the dart 1.0 to 1.1 kg.** Mostly guessed. The 2025 plough set weighs 0.79 kg. On a 30 degree slope with freely rolling wheels 56 N moves about 8 kg, launcher included. The barrel must be new: the tail ring is 88 mm wide.
 
 ## 6. The one hour test
 

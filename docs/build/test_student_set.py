@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -64,7 +65,7 @@ NAME = re.compile(rf"(?<![\w/.-])((?:[\w.-]+/)*[\w-]+\.{EXT})\b(?!/)")
 FOLDER = re.compile(r"(?<![\w/.-])((?:docs|base|kedge|testkit|firmware|jetson)/[\w./-]*[\w])(?!\.\w)")
 CAPS = re.compile(r"\b((?:HOW_TO|BOOK|AFTER|TEST_DAY|EMERGENCY|BATTERY|KEDGE|START|TODAY|MOUNTING|WIRING|BENCH)_[A-Za-z0-9_]+)\b(?!\.)")
 PRINTS = re.compile(r"\b([1-6]_(?:launcher|motor|dart)_[A-Za-z0-9_]+)\b(?!\.)")
-LATER = {"my_pulls.csv", "sand_day.csv", "testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
+LATER = {"my_pulls.csv", "sand_day.csv", "sand_short.csv", "testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
 
 
 def wrong_names(t):
@@ -314,6 +315,30 @@ def test_no_old_words():
 
 
 # ------------------------------------------------------------------------------------------------ 3. the folder
+def test_the_folder_is_the_same_when_it_is_made_twice(tmp_path, monkeypatch):
+    """A file with the build time in it differs every time, and then two branches clash in it."""
+    api = pytest.importorskip("playwright.sync_api", reason="the covers are made with playwright")
+    with api.sync_playwright() as pw:
+        if not (os.path.exists("/opt/pw-browsers/chromium") or os.path.exists(pw.chromium.executable_path)):
+            pytest.skip("no browser here")
+    made = []
+    for n in ("a", "b"):
+        monkeypatch.setattr(MS, "OUT", str(tmp_path / n))
+        t = time.time()
+        MS.main()
+        time.sleep(max(0, 1.1 - (time.time() - t)))              # a build time has whole seconds
+        made.append({os.path.relpath(os.path.join(d, q), MS.OUT): open(os.path.join(d, q), "rb").read() for d, _, c in os.walk(MS.OUT) for q in c})
+    assert made[0].keys() == made[1].keys() and len(made[0]) > 40
+    assert not [f for f in made[0] if made[0][f] != made[1][f]], "these files differ when they are made again"
+
+
+def test_no_build_time_in_what_the_browser_prints():
+    """The same without a browser: the covers and the TODAY pages in the repository carry the fixed date."""
+    for f in [os.path.relpath(os.path.join(d, q), ROOT) for d, _, c in os.walk(MS.OUT) for q in c if "_OPEN_THIS_" in q] + ["docs/build/TODAY.pdf", "docs/build/TODAY_2.pdf"]:
+        days = re.findall(rb"/(?:CreationDate|ModDate) \(D:(\d{14})", open(R(f), "rb").read())
+        assert days and set(days) == {b"20260101000000"}, (f, days)
+
+
 def test_the_folder_is_up_to_date():
     say = "run docs/build/make_student_set.py again: "
     for i, s in enumerate(MS.SETS):

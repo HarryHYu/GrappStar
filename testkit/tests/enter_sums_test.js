@@ -48,7 +48,7 @@ for (const t of SCHEMA.tests) hold({ [t.id]: made[t.id] }, "only " + t.id);
 let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }, pick = l => l[Math.floor(rnd() * l.length)];
 for (let k = 0; k < 40; k++) {
   const T2 = [], T9 = [], T0 = made.T0.slice(0, pick([0, 3, 9, 16])), kind = pick(["bed_dug", "loam_settled", "sand_dry", "sand_damp", "lawn_hard", "other"]), lim = pick([4, 8]), mid = pick([0.6, 1.5, 3.5, 6]);
-  for (const a of ["dart", "plough"]) for (let i = 0, n = pick([1, 2, 4, 5, 10, 27]); i < n; i++) {
+  for (const a of k % 4 ? ["dart", "plough"] : ["dart", "plough", "scoop"]) for (let i = 0, n = pick([1, 2, 4, 5, 10, 27]); i < n; i++) {
     const kg = Math.max(0.05, mid * (0.5 + rnd())), end = kg >= lim ? "limit" : pick(["nose_up", "slid", "moved_120", "broke", a === "dart" ? "not_in" : "slid", a === "dart" ? "arms_short" : "slid"]), none = end === "not_in" || end === "arms_short", slide = end === "moved_120" ? 600 : pick([10, 40, 50, 51, 120, ""]), p = Math.min(kg, lim).toFixed(1);
     T2.push({ date: "2000-01-0" + pick([1, 2]), soil_no: "1", soil_kind: kind, anchor: a, leg: a === "dart" ? "on" : "none", rope_height_cm: "40", rope_dist_cm: "300", limit_kg: String(lim), nr: String(i + 1), peak5_kg: none || rnd() < 0.05 ? "" : slide !== "" && slide <= 50 ? p : (p * pick([0.5, 0.9, 1])).toFixed(2), peak_kg: none ? "" : p, stopped_by: end, slide_mm: none ? "" : String(slide), came_free: pick(["yes", "no", ""]), left_out: rnd() < 0.08 ? "yes" : "no", why_left_out: "MADE UP", row_id: k + a + i });
   }

@@ -292,14 +292,14 @@ The springs do not push the dart alone. They also move the sled, the drum and pa
 
 ### 4. Force on a slope
 
-Weight pulls straight down. Split it: **m g sin** pulls down the slope, **m g cos** presses into it. Dead wheels that only roll along eat about 0.2 of the pressing force. Take the launcher alone, 6 kg, on 30 degrees:
+Weight pulls straight down. Split it: **m g sin** pulls down the slope, **m g cos** presses into it. Wheels that roll freely eat about 0.2 of the pressing force. (Locked wheels eat 0.84 to 0.97 of it in dry sand, measured by others.) Take the launcher alone, 6 kg, on 30 degrees:
 
 1. Weight: 6 x 9.81 = 58.9 N.
 2. Down the slope: 58.9 x sin 30° = 29.4 N. Into the slope: 58.9 x cos 30° = 51.0 N.
 3. Rolling: 0.2 x 51.0 = 10.2 N.
 4. The line must pull 29.4 + 10.2 = **39.6 N**. Short form: 0.673 x weight.
 
-Turn it round: the 38 N of sum 7 move 38 / (0.673 x 9.81) = 5.8 kg. That is rover **and** launcher together, and the launcher alone weighs about that much. A 50 kg rover needs 330 N. So today the machine can only help a rover whose own wheels still push. How much slowly turning wheels help is not known. (An army rule says 40 % less pull, but only for vehicles on tracks.) That is a good thing to measure: the same slope, wheels off, then on.
+Turn it round: the 38 N of sum 7 move 38 / (0.673 x 9.81) = 5.8 kg. That is rover **and** launcher together, and the launcher alone weighs about that much. A 50 kg rover needs 330 N. So today the machine can only help a rover whose own wheels still push. How much slowly turning wheels help is not known. (An army rule says 40 % less pull, but only for vehicles on tracks.) That is a good thing to measure: the same slope, wheels rolling freely, then turning slowly.
 
 ### 5. Torque of the motor in the draw
 

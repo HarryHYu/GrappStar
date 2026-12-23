@@ -35,7 +35,8 @@ for p in J["parts"]:
 for f in ("print_report.json", "wires.json"):
     fp = os.path.join(PK, f)
     if os.path.exists(fp): texts[f] = open(fp).read()
-pdf = os.path.join(PK, "KEDGE_v37_run_sheet.pdf")
+import round37
+pdf = round37.pdf(PK, "run_sheet")
 if os.path.exists(pdf):
     texts["run sheet"] = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True).stdout
 bad = []

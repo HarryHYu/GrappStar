@@ -3,6 +3,8 @@
 For a machine with 4 cores, 15 GB of memory (one step needs 12 GB free) and nothing else running. About 60 to 90 minutes, an estimate from round 9's 60.
 Everything new goes into `out38`, `pack_v38`, `phys38`, `pub38`. The files of round 9, which is being printed, are not touched, except the CAD file itself.
 
+**Done on 23 December 2026.** Report: `docs/test_runs/2026-12-23_dart_round10.md`. Both patches are in the CAD in git, plus a small repair of the tail corners that is not in `CANDIDATE.patch`. So do not apply the patches again: skip step 2. For the real sizes go to step 6. The sheets now write their round 10 names and texts themselves (`kedge/round37.py`).
+
 ## Before you start: what this run gives and what it does not
 
 - The print files come out with the **expected** fits. **Do not print the strong black parts or the covers before the builder's five measurements are in** (CANDIDATE.md section 4). Then do step 6.

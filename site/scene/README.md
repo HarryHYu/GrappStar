@@ -15,6 +15,8 @@ taken apart. No build step, no network: everything it needs is in this folder.
     const stage = await createStage(canvas, {
       onProgress: p => bar.style.width = p * 100 + '%',                 // 0 to 1, by bytes loaded
       onLabel: list => drawLabels(list),                                // every frame where a label moved
+      onFrame: f => needle(f.pull),                                     // every frame of the film: place, pull in the rope, the shot
+      early: true,                                                      // comes back as soon as the dart and the field can be shown
       theme: 'day',                                                     // 'day' (field) or 'studio' (dark, softboxes)
     });
     stage.setScroll(0, 0);
@@ -35,13 +37,22 @@ The canvas takes the size of its CSS box (give it width and height in CSS, for e
 | `explode(x)` | 0 together, 1 taken apart (only in `dart` and `launcher`) |
 | `orbit(on)` | mouse and finger may turn the object (only in `dart` and `launcher`). Off: the page scrolls as normal |
 | `highlight(id)` | lights one part, dims the others. `null` ends it |
+| `pick(x, y)` | id of the part under this point (CSS pixels on the canvas) or `null` (only in `dart` and `launcher`) |
+| `whole` | with `early: true`: Promise that ends when the launcher is there too. Until then `setScroll` stays in the first picture, show a finished picture for later chapters |
 | `parts()` | `[{id, name, what}]` of the present mode, in plain words |
 | `still(i, n)` | Promise of a finished still picture of that chapter, drawn on the canvas out of `n` exposures (48 if left out). `still(-1)` finishes the picture that is there now. For pictures and for `prefers-reduced-motion` |
-| `room(list)` | says which part of the canvas is free of text: `[[x0, y0, x1, y1], ...]` in CSS pixels, one box for each chapter, the last one also for all later chapters. What a chapter is about then stays inside its box: the picture moves sideways and the camera steps back. Call it again after every change of the layout. Left out or `null`: the whole canvas. The close-ups always use the whole canvas |
+| `room(list)` | says which part of the canvas is free of text: `[[x0, y0, x1, y1], ...]` in CSS pixels, one box for the first chapter, one for the later ones, one for the moments without words and one for the very last picture (when the words of each chapter are there stands under `TEXT` in `src/film.js`). What a chapter is about then stays inside its box: the picture moves sideways and the camera steps back. Call it again after every change of the layout. Left out or `null`: the whole canvas. The close-ups always use the whole canvas |
 | `resize()` | after a change of the canvas box (a ResizeObserver also does it) |
 | `dispose()` | frees everything |
 
-`onLabel` gets `[{id, text, x, y, visible}]`, x and y in CSS pixels from the canvas' top left corner. Draw them as HTML.
+`onLabel` gets `[{id, text, x, y, visible}]`, x and y in CSS pixels from the canvas' top left corner, and as a second value `true`
+at a cut to another picture (the old names should go at once). Draw them as HTML.
+
+`onFrame` gets `{s, bang, t, pull, dig}`: place in the film (chapter + part), seconds since the shot was set off (or nothing),
+second of the mission, pull in the rope in newtons, and how hard the wheels dig (0 to 1).
+
+**The shot runs by itself.** When the scroll passes 3.60 (`BANG` in `src/film.js`) a clock of 1.2 seconds takes over: a quarter of
+a second of quiet, the last tooth, the blow, the dart leaves. Scrolling back before that point sets it again.
 
 With `prefers-reduced-motion` the scene shows one still for each chapter and does not move by itself. The two close-ups can still
 be turned by hand.
@@ -58,8 +69,15 @@ True: every printed part is the real mesh, every joint turns the real way, and t
 drills, pull, way home) is one run of the project's own simulation with three springs, to scale. It is **calculated**. Nothing
 of this version has been fired or tested in soil yet, and text beside the scene has to say so.
 
+- **The rover is a stand-in**, drawn by us so that one sees what the launcher sits on. It is not a rover we have or build. It wears
+  a name tag in the film. That its wheels spin and dig in is acted, its way up the slope is the 2.6 m of the simulation.
+- In the pull chapter the whole field is tilted by 15 degrees. The needle shows 17 newtons, the pull a 20 kg rover on that slope needs
+  when its wheels alone manage 10 degrees (the sum of the "Try it" page). The simulation itself pulls on flat ground; only its
+  timing is used.
+- The white lines and posts at 1, 2, 3 and 4 metres are ours, measured from the launcher.
 - The draw takes about a minute (24 small pulls). The film shows it as a time lapse.
-- Shot and flight are in slow motion.
+- The flight is in slow motion. The shot itself runs at the calculated speed, once.
+- The blow of the camera, the shiver of the springs and the dust are added by hand. The sounds are made by `tools/sound.py`, not recorded.
 - The run in the film: rail at 34 degrees, 7.3 m/s, first touch 4.9 m away, rest 5.0 m away. The 4.8 m in the texts is
   the calculated flight at the normal speed. This throw is a little faster than the normal 7.2 m/s and so goes a little further.
 - The film shows a landing on the back, so that the turning leg has something to do: the leg throws the dart over and a drill
@@ -81,7 +99,8 @@ of this version has been fired or tested in soil yet, and text beside the scene 
 2. `tools/pick_leg.py` takes one of those runs, `tools/mission.py` makes the whole mission round it
 3. `tools/launcher_items.py` lists the screws and inserts (about 2 minutes)
 4. `tools/make.sh` exports the meshes (launcher: `docs/media/src/data/final`, the same shapes as in the films; dart:
-   `kedge/out37`), works out how dark every corner is, thins the far and shadow versions and packs all into `data/`. It takes
+   `kedge/out37`), works out how dark every corner is, thins the far and shadow versions and packs all into `data/`: `scene.json` (list), `scene.bin` (dart
+   and mission, loaded first) and `launcher.bin` (loaded after it). It takes
    about 3 minutes and needs nothing from outside the project but five Python packages (named in the script)
 
 The results of steps 2 and 3 lie in `tools/data/` (`mission.json.gz`, `items.json`). **After a change of the parts' shapes step 4

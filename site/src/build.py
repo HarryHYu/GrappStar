@@ -107,7 +107,7 @@ def page(name):
     body=re.sub(r'\{\{(.*?)\}\}',lambda m:next((f for f in m.group(1).split(',') if have(f)),m.group(1).split(',')[-1]),body)
     cur=lambda n:' aria-current="page"' if n==name else ''
     nav=''.join(f'<li><a href="{n}.html"{cur(n)}>{t}</a></li>' for n,t in NAV)
-    i=[f[0] for f in FLOW].index(name); nx=FLOW[(i+1)%len(FLOW)]
+    at=[f[0] for f in FLOW]; nx=FLOW[(at.index(name)+1)%len(FLOW)] if name in at else FLOW[at.index('proof')]   # a page outside the round leads to Proof
     ftxt=nx[2] or 'Back to the beginning.'
     tit='GrappStar' if name=='index' else meta['title']+', GrappStar'
     html=f'''<!DOCTYPE html>

@@ -11,8 +11,8 @@ printed,launch_side_l,launch,PLA,1,216.0,216.0,Left side plate of the launcher: 
 printed,launch_side_r,launch,PLA,1,201.8,201.8,Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 4 x M3 x 8); prints lying on its flat inner face
 printed,launch_spacer_big,launch,PLA,1,13.3,13.3,Loose ring between the big gear and the left side plate
 printed,launch_spacer_drive,launch,PLA,1,14.7,14.7,Loose ring between the drive gear and the left side plate
-printed,launch_sw_home,launch,PLA,1,4.4,4.4,Contact lever felt by the carriage: closed when the carriage is home; the same print as the other one
-printed,launch_sw_seated,launch,PLA,1,4.4,4.4,Contact lever felt by the dart's motor pod: closed when the dart sits on the pusher; the same print as the other one
+printed,launch_sw_home,launch,PLA,1,4.5,4.5,Contact lever felt by the carriage: closed when the carriage is home; the same print as the other one
+printed,launch_sw_seated,launch,PLA,1,4.5,4.5,Contact lever felt by the dart's motor pod: closed when the dart sits on the pusher; the same print as the other one
 printed,launch_winch_key_l,launch,PLA,1,1.9,1.9,"Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws"
 printed,launch_winch_key_r,launch,PLA,1,1.9,1.9,"Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws"
 printed,motor_plate,motor,PLA,1,224.3,224.3,"Motor plate with its deck foot, ribs and the main gear's d26 stub, one print on its back face, no support"
@@ -22,7 +22,7 @@ printed,winch_idler_1,winch,PLA,1,43.3,43.3,"One of three equal gears, 26 teeth,
 printed,winch_idler_2,winch,PLA,1,43.3,43.3,"One of three equal gears, 26 teeth, in a row between the main gear and the winch gear"
 printed,winch_idler_3,winch,PLA,1,43.3,43.3,"One of three equal gears, 26 teeth, in a row between the main gear and the winch gear"
 printed,winch_idler_bar,winch,PLA,1,51.1,51.1,"Bar over the ends of the three posts: holds them together, keeps the three gears on and the winch gear at the right distance; 2 x M3 x 8"
-printed,winch_sw_index,winch,PLA,1,4.4,4.4,Contact lever felt by the main gear's six bumps: tells the computer how far the shaft has turned; the same print as the two on the launcher
+printed,winch_sw_index,winch,PLA,1,4.5,4.5,Contact lever felt by the main gear's six bumps: tells the computer how far the shaft has turned; the same print as the two on the launcher
 printed,drum_shaft,drum,PPA-CF,1,43.5,43.5,Main shaft: a six sided bar (22 across) with a short round end that sits inside the launch sleeve; prints standing on its thick end with a brim
 printed,launch_big_gear,launch,PPA-CF,1,154.7,154.7,Big gear m2.5: 27 of 40 teeth for the rack and a full ring of 40 for the small gear; the one-way bearing sits in its back
 printed,launch_carriage,launch,PPA-CF,1,65.3,65.3,"Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge"
@@ -58,7 +58,7 @@ bought,"12 V wiper motor (in hand), gearbox open, linkage out",other,,1,,,motor_
 bought,BTS7960 43 A motor driver module (IBT-2),other,,1,,,frame_pcb_bts7960
 bought,Century C-243 (5/8 x 6-1/2 in x 0.054 in wire) extension spring,other,,3,,,launch_spring_l_hook_a launch_spring_r_hook_a launch_spring_m_hook_a
 bought,Dyneema braid 1 mm (LINE),other,,9,,,launch_line_a0 launch_line_a1 launch_line_a2 launch_line_a3 launch_line_a4 launch_line_a5 launch_line_a6 launch_line_a7 launch_line_a8
-bought,"Dyneema braid 1 mm, 9 m (LINE)",other,,1,,,winch_line_pack
+bought,"Dyneema braid 1 mm, 12 m (LINE)",other,,1,,,winch_line_pack
 bought,ESP32-S3 board,other,,1,,,frame_pcb_esp32
 bought,inline fuse holder with a 20 A fuse,other,,1,,,frame_fuse_20a
 bought,KEDGE v37 dart (made separately),other,,1,,,launch_dart
@@ -83,6 +83,6 @@ bought,"launch_spring_r_4 (bought, no bought_ref)",other,,1,,,launch_spring_r_4
 bought,"launch_spring_r_hook_c (bought, no bought_ref)",other,,1,,,launch_spring_r_hook_c
 bought,NVIDIA Jetson Orin Nano developer kit (in hand),other,,1,,,base_jetson
 bought,"perfboard 55 x 31 (dividers, pull-downs, 3V3 and GND)",other,,1,,,frame_perfboard
-total,PLA,,PLA,24,,2985.7,1001.1 m of 1.75 mm filament
+total,PLA,,PLA,24,,2986.0,1001.2 m of 1.75 mm filament
 total,PPA-CF,,PPA-CF,21,,861.8,286.6 m of 1.75 mm filament
 total,TPU,,TPU,4,,53.2,18.3 m of 1.75 mm filament

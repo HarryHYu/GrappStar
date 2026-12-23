@@ -1,12 +1,6 @@
 # Print sheet
 
-Generated 2026-12-23 13:59. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are the ones of the test stages in base/stages: print them in the order of the stage sheets (1 to 5). Time and weight of a plate come from the slicer. The parts table lists the finished machine: volume, and mass at 100 % infill; its times are rough estimates for one part alone.
-
-## Errors
-
-- 5b_three_gears.3mf is older than the model: launch_sw_seated has 3.61 cm3 there and 3.55 now
-- 5b_three_gears.3mf is older than the model: launch_sw_home has 3.61 cm3 there and 3.55 now
-- 5b_three_gears.3mf is older than the model: winch_sw_index has 3.61 cm3 there and 3.55 now
+Generated 2026-12-23 07:32. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are the ones of the test stages in base/stages: print them in the order of the stage sheets (1 to 5). Time and weight of a plate come from the slicer. The parts table lists the finished machine: volume, and mass at 100 % infill; its times are rough estimates for one part alone.
 
 ## Parts
 
@@ -30,9 +24,9 @@ Generated 2026-12-23 13:59. Bed 256 x 256 x 260 mm (Bambu X2D). The plates are t
 | winch_idler_3 | PLA | 1 | 70.0 x 69.7 x 12.0 | 34.9 | 43.3 | 1.16 | 100 | no |
 | launch_spacer_drive | PLA | 1 | 44.0 x 44.0 x 11.2 | 11.9 | 14.7 | 0.44 | 0 | no |
 | launch_spacer_big | PLA | 1 | 44.0 x 44.0 x 9.0 | 10.7 | 13.3 | 0.39 | 0 | no |
-| launch_sw_seated | PLA | 1 | 57.5 x 37.8 x 8.0 | 3.5 | 4.4 | 0.17 | 74 | no |
-| launch_sw_home | PLA | 1 | 57.5 x 37.8 x 8.0 | 3.5 | 4.4 | 0.17 | 74 | no |
-| winch_sw_index | PLA | 1 | 57.5 x 37.8 x 8.0 | 3.5 | 4.4 | 0.17 | 74 | no |
+| launch_sw_seated | PLA | 1 | 57.5 x 37.8 x 8.0 | 3.6 | 4.5 | 0.17 | 74 | no |
+| launch_sw_home | PLA | 1 | 57.5 x 37.8 x 8.0 | 3.6 | 4.5 | 0.17 | 74 | no |
+| winch_sw_index | PLA | 1 | 57.5 x 37.8 x 8.0 | 3.6 | 4.5 | 0.17 | 74 | no |
 | launch_winch_key_r | PLA | 1 | 13.0 x 13.0 x 9.0 | 1.5 | 1.9 | 0.11 | 0 | no |
 | launch_winch_key_l | PLA | 1 | 13.0 x 13.0 x 9.0 | 1.5 | 1.9 | 0.11 | 0 | no |
 | frame_ebay_esp_clamp | PLA | 1 | 42.0 x 8.0 x 4.0 | 1.3 | 1.6 | 0.07 | 0 | no |

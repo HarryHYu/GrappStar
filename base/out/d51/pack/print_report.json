@@ -1,5 +1,5 @@
 {
- "created": "2026-12-23 13:59",
+ "created": "2026-12-23 07:32",
  "bed": [
   256.0,
   256.0,
@@ -432,9 +432,9 @@
     37.8,
     8.0
    ],
-   "volume_cm3": 3.55,
-   "mass_g": 4.4,
-   "model_mass_g": 4.4,
+   "volume_cm3": 3.61,
+   "mass_g": 4.5,
+   "model_mass_g": 4.48,
    "walls": null,
    "infill": 1.0,
    "time_h": 0.17,
@@ -455,9 +455,9 @@
     37.8,
     8.0
    ],
-   "volume_cm3": 3.55,
-   "mass_g": 4.4,
-   "model_mass_g": 4.4,
+   "volume_cm3": 3.61,
+   "mass_g": 4.5,
+   "model_mass_g": 4.48,
    "walls": null,
    "infill": 1.0,
    "time_h": 0.17,
@@ -478,9 +478,9 @@
     37.8,
     8.0
    ],
-   "volume_cm3": 3.55,
-   "mass_g": 4.4,
-   "model_mass_g": 4.4,
+   "volume_cm3": 3.61,
+   "mass_g": 4.5,
+   "model_mass_g": 4.48,
    "walls": null,
    "infill": 1.0,
    "time_h": 0.17,
@@ -2204,11 +2204,7 @@
    "brim": true
   }
  ],
- "errors": [
-  "5b_three_gears.3mf is older than the model: launch_sw_seated has 3.61 cm3 there and 3.55 now",
-  "5b_three_gears.3mf is older than the model: launch_sw_home has 3.61 cm3 there and 3.55 now",
-  "5b_three_gears.3mf is older than the model: winch_sw_index has 3.61 cm3 there and 3.55 now"
- ],
+ "errors": [],
  "warnings": [],
  "totals": {
   "PLA": {

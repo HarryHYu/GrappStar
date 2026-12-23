@@ -16,8 +16,8 @@
 | launch_side_r | launch | PLA | 1 | 201.8 | 201.8 | Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 4 x M3 x 8); prints lying on its flat inner face |
 | launch_spacer_big | launch | PLA | 1 | 13.3 | 13.3 | Loose ring between the big gear and the left side plate |
 | launch_spacer_drive | launch | PLA | 1 | 14.7 | 14.7 | Loose ring between the drive gear and the left side plate |
-| launch_sw_home | launch | PLA | 1 | 4.4 | 4.4 | Contact lever felt by the carriage: closed when the carriage is home; the same print as the other one |
-| launch_sw_seated | launch | PLA | 1 | 4.4 | 4.4 | Contact lever felt by the dart's motor pod: closed when the dart sits on the pusher; the same print as the other one |
+| launch_sw_home | launch | PLA | 1 | 4.5 | 4.5 | Contact lever felt by the carriage: closed when the carriage is home; the same print as the other one |
+| launch_sw_seated | launch | PLA | 1 | 4.5 | 4.5 | Contact lever felt by the dart's motor pod: closed when the dart sits on the pusher; the same print as the other one |
 | launch_winch_key_l | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | launch_winch_key_r | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | motor_plate | motor | PLA | 1 | 224.3 | 224.3 | Motor plate with its deck foot, ribs and the main gear's d26 stub, one print on its back face, no support |
@@ -27,7 +27,7 @@
 | winch_idler_2 | winch | PLA | 1 | 43.3 | 43.3 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
 | winch_idler_3 | winch | PLA | 1 | 43.3 | 43.3 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
 | winch_idler_bar | winch | PLA | 1 | 51.1 | 51.1 | Bar over the ends of the three posts: holds them together, keeps the three gears on and the winch gear at the right distance; 2 x M3 x 8 |
-| winch_sw_index | winch | PLA | 1 | 4.4 | 4.4 | Contact lever felt by the main gear's six bumps: tells the computer how far the shaft has turned; the same print as the two on the launcher |
+| winch_sw_index | winch | PLA | 1 | 4.5 | 4.5 | Contact lever felt by the main gear's six bumps: tells the computer how far the shaft has turned; the same print as the two on the launcher |
 | drum_shaft | drum | PPA-CF | 1 | 43.5 | 43.5 | Main shaft: a six sided bar (22 across) with a short round end that sits inside the launch sleeve; prints standing on its thick end with a brim |
 | launch_big_gear | launch | PPA-CF | 1 | 154.7 | 154.7 | Big gear m2.5: 27 of 40 teeth for the rack and a full ring of 40 for the small gear; the one-way bearing sits in its back |
 | launch_carriage | launch | PPA-CF | 1 | 65.3 | 65.3 | Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge |
@@ -58,7 +58,7 @@
 
 | material | parts | mass g | filament m (1.75 mm) |
 |---|---|---|---|
-| PLA | 24 | 2986 | 1001.1 |
+| PLA | 24 | 2986 | 1001.2 |
 | PPA-CF | 21 | 862 | 286.6 |
 | TPU | 4 | 53 | 18.3 |
 

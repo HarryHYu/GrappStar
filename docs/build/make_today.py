@@ -35,7 +35,7 @@ def words():
     now = dict(
         title="Today: one drill, two prints, five photos",
         lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
-        lead2="No battery, no springs, no soldering. **The launcher starts on another night: sheet 11.**",
+        lead2="No battery, no springs, no soldering. **The launcher starts on another night: sheet 12.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
                ["Take one printed drill of the dart, a ruler, a phone. No motor.",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
@@ -53,8 +53,8 @@ def words():
                  "Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card."]])],
         done=["Drill test", "Garden plate", "Photo of five things", "White card", "Four photos"],
         end=["**Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.",
-             "Next dry afternoon: the garden test, sheet 5 in this folder. To an adult today: sheets 1 and 10.",
-             "Printer free? The small dart plate, sheet 7: only pieces 3 and 4, no battery."],
+             "Next dry afternoon: the garden test, sheet 6 in this folder. To an adult today: sheets 1 and 11.",
+             "Printer free? The small dart plate, sheet 8: only pieces 3 and 4, no battery."],
         small="Printing times are calculated. The pictures are drawn by a computer.")
     f = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[KEYS + ".3mf"]
     t1, g1 = f"{10 * round(f['time_h'] * 6)} minutes", f"{f['grams']:.0f} g"

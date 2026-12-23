@@ -1,0 +1,8 @@
+taken off 54 mm3 of 5467 ; flat left under the nose from x 6.0 to 8.3
+angle the hook needs while the sled comes in (0.5 mm steps): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 2.0, 3.5, 5.25, 6.25, 6.5, 6.5, 6.75, 6.75, 6.75, 6.75, 6.75, 6.75, 6.75, 6.75, 6.75, 6.75, 6.75, 6.75, 6.75, 0.0, 0.0]
+largest jump between two steps: 1.75 deg; it needs 6.75 deg at most; the hook has room for 14
+   push on the ramp, rubbing 0.2: lifts with 10.6 mm of lever (plus = opens)
+   push on the ramp, rubbing 0.3: lifts with 7.9 mm of lever (plus = opens)
+   push on the ramp, rubbing 0.5: lifts with 2.4 mm of lever (plus = opens)
+holds after the repair: sled stops after 0.75 mm
+nose, 25 N on the lower 2.5 mm: 3.0 MPa of 40

@@ -1,0 +1,72 @@
+{
+ "file": "set_before_1_by_hand_PLA.3mf",
+ "plastic": "PLA",
+ "parts": 4,
+ "moved_mm": 0.0,
+ "changed": [
+  "brim_type",
+  "layer_height",
+  "sparse_infill_density",
+  "sparse_infill_pattern",
+  "wall_loops"
+ ],
+ "program": "02.09.02.65",
+ "warnings": [],
+ "log": [],
+ "moved_in_program_mm": 0.0,
+ "time_h": 1.22,
+ "grams": 33.26,
+ "filament": "PLA",
+ "printer": "Bambu Lab X2D",
+ "nozzle": "1",
+ "gcode_says": {
+  "printer_model": "Bambu Lab X2D",
+  "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+  "print_settings_id": "0.20mm Standard @BBL X2D",
+  "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+  "filament_type": "PLA",
+  "nozzle_diameter": "0.4,0.4",
+  "layer_height": "0.28",
+  "sparse_infill_density": "100%",
+  "wall_loops": "4",
+  "brim_type": "no_brim",
+  "brim_width": "5",
+  "enable_support": "0",
+  "curr_bed_type": "Textured PEI Plate"
+ },
+ "filled": {
+  "eye": 1.008,
+  "handle": 1.011,
+  "screw": 0.986,
+  "screw_spare": 0.986
+ },
+ "supports": {},
+ "on_the_plate_mm2": {
+  "eye": 505.9,
+  "handle": 993.5,
+  "screw": 601.6,
+  "screw_spare": 601.6
+ },
+ "brim": {
+  "screw": {
+   "wide": 5.01,
+   "to_other_part": 10.02,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  },
+  "screw_spare": {
+   "wide": 5.01,
+   "to_other_part": 11.6,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  }
+ },
+ "notes": [],
+ "printed_box": [
+  60.2,
+  61.8,
+  190.7,
+  195.9
+ ],
+ "bad": []
+}

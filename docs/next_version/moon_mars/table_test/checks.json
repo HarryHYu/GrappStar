@@ -1,0 +1,169 @@
+{
+ "parts": {
+  "plough_4": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    25.2,
+    41.7,
+    22.2
+   ],
+   "cm3": 1.64,
+   "bed_mm2": 794,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  },
+  "plough_6": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    16.8,
+    28.5,
+    15.5
+   ],
+   "cm3": 0.54,
+   "bed_mm2": 353,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  },
+  "plough_8": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    12.6,
+    21.9,
+    12.1
+   ],
+   "cm3": 0.28,
+   "bed_mm2": 198,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  },
+  "screw": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    13.8,
+    13.8,
+    59.0
+   ],
+   "cm3": 1.85,
+   "bed_mm2": 146,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  },
+  "mini_dart": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    26.7,
+    10.4,
+    13.2
+   ],
+   "cm3": 1.18,
+   "bed_mm2": 220,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  },
+  "wheel": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    38.0,
+    38.0,
+    10.8
+   ],
+   "cm3": 5.16,
+   "bed_mm2": 840,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  },
+  "wheel_stand": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    102.0,
+    56.0,
+    48.0
+   ],
+   "cm3": 25.92,
+   "bed_mm2": 4477,
+   "starts_in_the_air": 0,
+   "hangs_over": 2,
+   "worst": [
+    39.4,
+    1.5
+   ]
+  },
+  "winch_stand": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    86.0,
+    70.0,
+    40.0
+   ],
+   "cm3": 30.56,
+   "bed_mm2": 6012,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  },
+  "crank": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    52.0,
+    52.0,
+    43.0
+   ],
+   "cm3": 12.61,
+   "bed_mm2": 2089,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  },
+  "knob": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    10.0,
+    10.0,
+    4.6
+   ],
+   "cm3": 0.26,
+   "bed_mm2": 64,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  }
+ },
+ "least_room_mm": 7.1,
+ "slicer": {
+  "time": "5h 11m 39s",
+  "grams": 102.68,
+  "supports": false,
+  "warnings": [],
+  "errors": []
+ },
+ "cm3_x_1.24_g": {
+  "plough_4": 2.03,
+  "plough_6": 0.67,
+  "plough_8": 0.35,
+  "mini_dart": 1.47,
+  "screw": 2.29
+ },
+ "slicer_g": {
+  "plough_4": 2.03,
+  "plough_6": 0.69,
+  "plough_8": 0.34,
+  "mini_dart": 1.5,
+  "screw": 2.33
+ }
+}

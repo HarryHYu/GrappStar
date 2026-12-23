@@ -1,0 +1,111 @@
+"""python -m pytest -q docs/next_version/anchor_tests/tests      All pulls in here are invented."""
+import json, math, os, shutil, sys
+import pytest
+H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); sys.path.insert(0, K)
+import analyse as A
+P = json.load(open(K + "/prediction.json"))
+HEAD = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n"
+def table(tmp_path, rows, head=HEAD): f = tmp_path / "t.csv"; f.write_text(head + "\n".join(rows)); return str(f)
+def pulls(kgs, end="out", piece="thick stick", soil="dug bed"): return [dict(round=i, soil=soil, piece=piece, kg=k, first=k, late=0, end=end, note="") for i, k in enumerate(kgs, 1)]
+
+def test_invented_file_is_marked_everywhere(tmp_path):
+    f = shutil.copy(H + "/INVENTED_pulls.csv", tmp_path / "x.csv"); A.main(str(f)); assert "INVENTED" in (tmp_path / "x_result.txt").read_text(); assert (tmp_path / "x_chart.png").stat().st_size > 20000
+def test_real_file_is_not_marked(tmp_path): assert A.read(table(tmp_path, ["dug bed,1,thick stick,2.0,,out,"]))[1] is False
+def test_comma_as_decimal_point(tmp_path): assert A.read(table(tmp_path, ['dug bed,1,thick stick,"2,5",,out,']))[0][0]["kg"] == 2.5
+def test_unused_lines_are_skipped(tmp_path): assert A.read(K + "/empty_table.csv")[0] == []
+@pytest.mark.parametrize("row", ["moon,1,plate,2,,out,", "dug bed,1,spoon,2,,out,", "dug bed,1,plate,200,,out,", "dug bed,1,plate,2,,maybe,", "dug bed,x,plate,2,,out,", "dug bed,1,plate,,,out,", "dug bed,1,plate,0,,out,"])
+def test_wrong_lines_are_named(tmp_path, row):
+    with pytest.raises(ValueError, match="line 2"): A.read(table(tmp_path, [row]))
+def test_same_piece_twice_in_a_round(tmp_path):
+    with pytest.raises(ValueError, match="twice"): A.read(table(tmp_path, ["dug bed,1,plate,2,,out,", "dug bed,1,plate,3,,out,"]))
+def test_stone_then_a_new_try_is_fine(tmp_path): assert len(A.read(table(tmp_path, ["dug bed,1,plate,,,stone,", "dug bed,1,plate,3,,out,"]))[0]) == 2
+
+def test_plough_is_judged_after_60_cm(tmp_path):
+    p = A.read(table(tmp_path, ["dug bed,1,flat plough,0.4,1.3,out,", "dug bed,2,flat plough,0.4,0,out,", "dug bed,1,thick stick,2,0,out,"]))[0]; assert [q["kg"] for q in p] == [1.3, 0, 2]
+def test_plough_without_the_late_number_is_refused(tmp_path):
+    with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, ["dug bed,1,flat plough,0.4,,out,"]))
+def test_both_numbers_are_told():
+    P1 = [dict(p, first=1., late=2.) for p in pulls([2.] * 5, piece="flat plough")] + pulls([3.] * 5, piece="long screw"); t = A.report(P1, P, False); assert "first 5 cm 1.00 against 3.00 kg, after 60 cm 2.00 against 0.00 kg" in t
+def test_long_screws():
+    c = json.load(open(K + "/checks.json")); s = c["slicer_long_screws"]; assert not s["supports"] and not s["warnings"] and not s["errors"]
+    for q in c["long_screws"].values(): assert q["closed"] and q["bodies"] == 1 and q["starts_in_the_air"] == 0
+    for q in P["long_screw_strength"].values(): assert q["with_rod_pair_kg"] > 8 and q["rod_MPa_at_4_kg"] < 235 and q["alone_pair_kg"] > 1.5      # the guide: 4 kg with the rod, 1.5 kg without
+def test_long_screw_has_the_fork_teams_thread():
+    import numpy as np, trimesh
+    f = K + "/../anchor_b/stl/test_screw_right.stl"
+    if not os.path.exists(f): pytest.skip("anchor_b is not on this branch")
+    b = trimesh.load(f); a = trimesh.load(K + "/stl/long_screw_right.stl"); top = a.bounds[1, 2]
+    for d in range(30, 100, 6):
+        u = a.section(plane_origin=[0, 0, top - d], plane_normal=[0, 0, 1]).vertices; v = b.section(plane_origin=[d, 0, 0], plane_normal=[1, 0, 0]).vertices; assert abs(np.hypot(u[:, 0], u[:, 1]).max() - np.hypot(v[:, 1], v[:, 2]).max()) < .3, d
+Q = P["pieces"]["thick_stick"]["bed_dug"]
+def test_sums_can_be_proved_wrong():
+    assert "holds less" in A.verdict(pulls([Q["low"] / 9.81 * .8] * 5), Q); assert "holds more" in A.verdict(pulls([Q["high"] / 9.81 * 1.2] * 5), Q); assert "inside" in A.verdict(pulls([Q["best"] / 9.81] * 5), Q); assert "too few" in A.verdict(pulls([9.] * 4), Q)
+def test_limit_never_counts_as_too_weak(): assert "limit" in A.verdict(pulls([.2] * 5, "limit"), Q); assert "holds more" in A.verdict(pulls([15.] * 5, "limit"), Q)
+def test_ratio_against_scipy():
+    from scipy import stats
+    a, b = [3., 3.4, 2.9, 4.1, 3.3, 3.8], [2., 2.5, 2.2, 2.6, 2.1, 3.]; c = A.compare(pulls(a, piece="long screw") + pulls(b, piece="wide screw"), "long screw", "wide screw"); d = [math.log(x / y) for x, y in zip(a, b)]
+    ci = stats.ttest_1samp(d, 0).confidence_interval(.95); assert c["low"] == pytest.approx(math.exp(ci.low), rel=1e-3) and c["high"] == pytest.approx(math.exp(ci.high), rel=1e-3)
+def test_limits_are_left_out_and_said(): x = pulls([3.] * 5, piece="long screw") + pulls([2., 2.1, 2.2, 1.9], piece="wide screw"); x[0]["end"] = "limit"; c = A.compare(x, "long screw", "wide screw"); assert c == dict(rounds=3, lost=1)
+
+def test_drill_and_thin_stick_stop_at_the_same_weight():
+    x = pulls([3.] * 6, piece="dart's drill") + pulls([3.] * 5 + [6.5], piece="thin stick"); c = A.compare(x, "dart's drill", "thin stick"); assert c["rounds"] == 5 and c["lost"] == 1 and c["ratio"] == pytest.approx(1)
+def test_empty_table_has_the_rounds_of_the_guide():
+    import csv; R = {}
+    for r in csv.DictReader(open(K + "/empty_table.csv")): R.setdefault(int(r["round"]), []).append(r["piece"])
+    assert all(sorted(R[i]) == ["long screw", "thick stick"] for i in range(1, 13)); assert not {13, 14, 15} & set(R); assert all(sorted(R[i]) == ["dart's drill", "long screw", "thin stick", "wide screw"] for i in range(16, 26))
+def test_prediction_is_complete_and_in_order():
+    for n in A.PIECES.values():
+        for s in A.SOILS.values(): q = P["pieces"][n][s]; assert q["low"] <= q["best"] <= q["high"], (n, s)
+def test_stick_method_is_the_projects_own():
+    """without point and with the cord at the ground the sums must give the project's table: 7, 33, 31, 90, 230 N"""
+    for k, v in zip(("sand_dry", "sand_damp", "bed_dug", "loam_settled", "lawn_hard"), (7, 33, 31, 90, 230)): assert P["check_against_project"][k] == pytest.approx(v, rel=.09)
+def test_balance_against_a_sum_by_hand():
+    """even pressure, cord at the ground: the piece turns at depth L / sqrt 2 and holds (sqrt 2 - 1) x pressure x length. Bending = T^2 / (2 q)"""
+    import predict as R; old = R.ST.press; R.ST.press = lambda *a: 1000.
+    try: T, M, d, _ = R.balance(.1, lambda z: .02, (0, 0, 0), "x", 400, 0.)
+    finally: R.ST.press = old
+    assert T == pytest.approx((math.sqrt(2) - 1) * 100, rel=.01) and M == pytest.approx(T * T / 2000, rel=.02)
+def test_marks_are_honest():
+    for n, q in P["strength"].items(): assert q["marked_N"] <= q["reaches_15_MPa_at_N"] or n == "dart_drill", n        # the drill: only with the nail, and the guide says so
+    for n, v in P["strength_blades_MPa"].items(): assert v < 15, n
+def test_plate_file():
+    c = json.load(open(K + "/checks.json")); s = c["slicer"]; assert s["hours"] <= 4 and s["grams"] <= 150 and not s["supports"] and not s["warnings"] and not s["errors"] and not s["not_closed"]
+    for n, q in c["pieces"].items(): assert q["closed"] and q["bodies"] == 1 and q["starts_in_the_air"] == 0, n
+def test_fair_fronts():
+    import numpy as np, pieces as Q
+    for n in ("thick_stick", "long_screw", "wide_screw"): assert Q.UP[n]["w"] * Q.UP[n]["deep"] == pytest.approx(Q.AREA, rel=.001)
+    assert Q.blade_shape().area() == pytest.approx(Q.AREA, rel=.001); c = json.load(open(K + "/checks.json"))["pieces"]; assert abs(c["flat_plough"]["grams"] - c["folded_plough"]["grams"]) < 1
+def test_drill_is_the_darts_drill():
+    """core and thread of the hand drill against the dart's real file, every 5 mm from the point"""
+    import numpy as np, trimesh
+    a, b = trimesh.load(K + "/stl/dart_drill.stl"), trimesh.load(K + "/../../../kedge/pack_v38/drill_leg_R_auger.stl"); b.apply_translation([-9.35, -9.35, 0])
+    ax = 0 if np.argmax(b.extents) == 0 else 2; assert ax == 2
+    for up in range(6, 50, 5):
+        r = []
+        for m in (a, b):
+            p = m.section(plane_origin=[0, 0, m.bounds[1, 2] - up], plane_normal=[0, 0, 1]).vertices; d = np.hypot(p[:, 0], p[:, 1]); d = d[d > 1.8]; r.append((d.min(), d.max()))
+        assert abs(r[0][1] - r[1][1]) < .35 and abs(r[0][0] - r[1][0]) < .35, (up, r)
+def test_table_in_the_guide_is_the_prediction():
+    import make_guide as M; t = open(K + "/GARDEN_PULL_TEST.md").read(); assert M.table() in t
+def test_files_are_whole_for_strict_programs():
+    import glob, pieces as Q
+    F = glob.glob(K + "/stl/*.stl") + glob.glob(K + "/*.3mf"); assert len(F) == 12
+    for f in F: assert Q.bad_edges(f) == 0, f
+def test_solid_print():
+    c = json.load(open(K + "/checks.json"))
+    for k in ("slicer_solid", "slicer_long_screws_solid"): assert not c[k]["supports"] and not c[k]["warnings"] and not c[k]["errors"]
+    assert c["slicer_solid"]["grams"] > sum(q["grams_solid"] for q in c["pieces"].values()) - 1
+def test_every_piece_is_a_real_closed_solid():
+    """the check of the coordinating team: load the file, join equal points, then watertight and a volume; one body; no edge with more or fewer than two faces"""
+    import glob, trimesh; from collections import Counter
+    F = sorted(glob.glob(K + "/stl/*.stl")); assert len(F) == 10
+    for f in F:
+        m = trimesh.load(f); m.merge_vertices(); assert m.is_watertight and m.is_volume and m.body_count == 1, f; assert set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, f
+    for f in glob.glob(K + "/*.3mf"):
+        for n, m in trimesh.load(f).geometry.items(): m = m.copy(); m.merge_vertices(); assert m.is_volume and set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, (f, n)
+@pytest.mark.parametrize("n", list(A.SCOOPS))
+def test_scoops(tmp_path, n):
+    Q9 = A.prediction(); b = Q9["pieces"][A.ALL[n]]["sand_dry"]; assert all(q["low"] <= q["best"] <= q["high"] for q in Q9["pieces"][A.ALL[n]].values()) and len(Q9["pieces"][A.ALL[n]]) == 5
+    k = b["best"] / 9.81; p = A.read(table(tmp_path, [f"dry sand,{i},{n},0.1,{k * f:.2f},out,flat" for i, f in enumerate((.3, .9, 1, 1.1, 2), 1)]))[0]; t = A.report(p, Q9, False); assert f"{n}: middle {k:.2f} kg" in t and "inside the predicted range" in t and f"every pull in kg: {k * .3:.2f}" in t
+    A.chart(p, Q9, str(tmp_path / "c.png"), False); assert (tmp_path / "c.png").stat().st_size > 5000
+    with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, [f"dry sand,1,{n},0.1,,out,"]))

@@ -1,0 +1,203 @@
+{
+ "small": {
+  "file": "small_plate_PLA.3mf",
+  "plastic": "PLA",
+  "parts": 2,
+  "moved_mm": 0.0,
+  "changed": [
+   "brim_type",
+   "sparse_infill_density",
+   "sparse_infill_pattern",
+   "wall_loops"
+  ],
+  "program": "02.09.02.65",
+  "warnings": [],
+  "log": [],
+  "moved_in_program_mm": 0.0,
+  "time_h": 1.05,
+  "grams": 32.29,
+  "filament": "PLA",
+  "printer": "Bambu Lab X2D",
+  "nozzle": "1",
+  "gcode_says": {
+   "printer_model": "Bambu Lab X2D",
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "print_settings_id": "0.20mm Standard @BBL X2D",
+   "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+   "filament_type": "PLA",
+   "nozzle_diameter": "0.4,0.4",
+   "layer_height": "0.2",
+   "sparse_infill_density": "100%",
+   "wall_loops": "4",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "filled": {
+   "small_arm": 1.004,
+   "small_blade": 1.001
+  },
+  "supports": {},
+  "on_the_plate_mm2": {
+   "small_arm": 2300.7,
+   "small_blade": 4456.2
+  },
+  "brim": {
+   "small_arm": {
+    "wide": 4.92,
+    "to_other_part": 8.64,
+    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "ring_there": 1.0
+   },
+   "small_blade": {
+    "wide": 4.92,
+    "to_other_part": 8.67,
+    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "ring_there": 1.0
+   }
+  },
+  "notes": [],
+  "printed_box": [
+   45.6,
+   45.6,
+   210.4,
+   210.4
+  ],
+  "bad": []
+ },
+ "middle": {
+  "file": "middle_plate_PLA.3mf",
+  "plastic": "PLA",
+  "parts": 2,
+  "moved_mm": 0.0,
+  "changed": [
+   "brim_type",
+   "sparse_infill_density",
+   "sparse_infill_pattern",
+   "wall_loops"
+  ],
+  "program": "02.09.02.65",
+  "warnings": [],
+  "log": [],
+  "moved_in_program_mm": 0.0,
+  "time_h": 1.7,
+  "grams": 59.28,
+  "filament": "PLA",
+  "printer": "Bambu Lab X2D",
+  "nozzle": "1",
+  "gcode_says": {
+   "printer_model": "Bambu Lab X2D",
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "print_settings_id": "0.20mm Standard @BBL X2D",
+   "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+   "filament_type": "PLA",
+   "nozzle_diameter": "0.4,0.4",
+   "layer_height": "0.2",
+   "sparse_infill_density": "100%",
+   "wall_loops": "4",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "filled": {
+   "middle_arm": 0.99,
+   "middle_blade": 1.001
+  },
+  "supports": {},
+  "on_the_plate_mm2": {
+   "middle_arm": 3563.8,
+   "middle_blade": 7507.0
+  },
+  "brim": {
+   "middle_arm": {
+    "wide": 4.9,
+    "to_other_part": 9.4,
+    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "ring_there": 1.0
+   },
+   "middle_blade": {
+    "wide": 4.92,
+    "to_other_part": 9.4,
+    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "ring_there": 1.0
+   }
+  },
+  "notes": [],
+  "printed_box": [
+   25.6,
+   25.6,
+   230.4,
+   230.4
+  ],
+  "bad": []
+ },
+ "large": {
+  "file": "large_plate_PLA.3mf",
+  "plastic": "PLA",
+  "parts": 2,
+  "moved_mm": 0.0,
+  "changed": [
+   "brim_type",
+   "sparse_infill_density",
+   "sparse_infill_pattern",
+   "wall_loops"
+  ],
+  "program": "02.09.02.65",
+  "warnings": [],
+  "log": [],
+  "moved_in_program_mm": 0.0,
+  "time_h": 2.59,
+  "grams": 98.79,
+  "filament": "PLA",
+  "printer": "Bambu Lab X2D",
+  "nozzle": "1",
+  "gcode_says": {
+   "printer_model": "Bambu Lab X2D",
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "print_settings_id": "0.20mm Standard @BBL X2D",
+   "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+   "filament_type": "PLA",
+   "nozzle_diameter": "0.4,0.4",
+   "layer_height": "0.2",
+   "sparse_infill_density": "100%",
+   "wall_loops": "4",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "filled": {
+   "large_arm": 0.981,
+   "large_blade": 0.979
+  },
+  "supports": {},
+  "on_the_plate_mm2": {
+   "large_arm": 5212.6,
+   "large_blade": 11317.2
+  },
+  "brim": {
+   "large_arm": {
+    "wide": 4.88,
+    "to_other_part": 8.06,
+    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "ring_there": 1.0
+   },
+   "large_blade": {
+    "wide": 4.88,
+    "to_other_part": 8.04,
+    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "ring_there": 1.0
+   }
+  },
+  "notes": [],
+  "printed_box": [
+   4.9,
+   13.8,
+   251.1,
+   242.2
+  ],
+  "bad": []
+ }
+}

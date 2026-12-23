@@ -66,7 +66,7 @@ No motors, no brass, no screws. Push with your thumbs only. If a part stops, tak
 7. A small six-sided piece into the leg. **Expect this one to be too tight.**
 8. Each drill on its arm, left on left, right on right. It must turn easily.
 
-**Everything goes?** Then on to the building sheet, round 1, step 0: there the five brass inserts are melted in, with pictures of where and how deep. Round 1 needs only plastic: no motors, no wires.
+**Everything goes?** Then on to the building sheet, first build, step 0: there the five brass inserts are melted in, with pictures of where and how deep. First build needs only plastic: no motors, no wires.
 
 ## 5  Too tight or too loose?
 
@@ -80,10 +80,10 @@ Take off a little, measure, try again. "Write it down" means: put it in the chat
 | Lower tray | File both long edges, 0.1 each | It rattles until the two soft battery clamps are in |
 | Upper tray | Scrape the lips above it. Jamming only at the very end is right | Write it down |
 | Leg motor holder | Look for support in the hole, then file its sides | Its screw holds it |
-| Right-angle motor (round 2) | Metal tabs cut and folded? Then clean the pocket. Never press on the motor | Up to 0.3 is right |
-| Drill motor into the arm (round 2) | Scrape the flat side inside the tube | Write it down |
+| Right-angle motor (second build) | Metal tabs cut and folded? Then clean the pocket. Never press on the motor | Up to 0.3 is right |
+| Drill motor into the arm (second build) | Scrape the flat side inside the tube | Write it down |
 | Arm on the round shaft | File the shaft along its length, the flat too | Write it down |
-| Round shaft on the motor (round 2) | Push both sides at once. Scrape the round side of the hole with a knife tip. No drill bit: it cuts away the flat that turns the shaft | Write it down, this one matters |
+| Round shaft on the motor (second build) | Push both sides at once. Scrape the round side of the hole with a knife tip. No drill bit: it cuts away the flat that turns the shaft | Write it down, this one matters |
 | Six-sided piece into the leg | Scrape the hole, then two light strokes on each of the six sides. Stop as soon as a firm thumb push works. Never hammer, the leg can split | Measure how far the leg's end wobbles |
 | Hinge cap | File its two round feet, not the pockets | Fine, the screw clamps it |
 | Drill on its arm | Sand the tube where the support was | Up to 0.4 is right |
@@ -97,6 +97,6 @@ Take off a little, measure, try again. "Write it down" means: put it in the chat
 2. For each row of the table: good, tight (how much you took off) or loose.
 3. A photo of every place where something stopped, with a ruler beside the gap.
 4. Photos into the deep square hole and along the long lips, after cleaning.
-5. After round 1 of the building sheet: a short video. Arms down and back, leg from flat to over the nose, a gentle shake.
+5. After the first build of the building sheet: a short video. Arms down and back, leg from flat to over the nose, a gentle shake.
 
 **Do not print the strong black parts before these answers are in.** The gaps get their final numbers from them.

@@ -1,0 +1,20 @@
+as the sheet says
+   1 spring(s), 112 to 229 deg left: drum still in at the shot in  74% of the stops
+   2 spring(s), 44 to 129 deg left: drum still in at the shot in  64% of the stops
+   3 spring(s), 31 to 96 deg left: drum still in at the shot in  53% of the stops
+   any place from 1 to 420 deg: 70% | nominal READY, 21 deg left: drum still in
+crank put on pointing to the front, then as the sheet says
+   1 spring(s), 112 to 229 deg left: drum still in at the shot in  74% of the stops
+   2 spring(s), 44 to 129 deg left: drum still in at the shot in  45% of the stops
+   3 spring(s), 31 to 96 deg left: drum still in at the shot in   9% of the stops
+   any place from 1 to 420 deg: 62% | nominal READY, 21 deg left: drum still in
+crank never turned back: pulled off and put on again
+   1 spring(s), 112 to 229 deg left: drum still in at the shot in   0% of the stops
+   2 spring(s), 44 to 129 deg left: drum still in at the shot in   0% of the stops
+   3 spring(s), 31 to 96 deg left: drum still in at the shot in   0% of the stops
+   any place from 1 to 420 deg: 5% | nominal READY, 21 deg left: drum still in
+small gear a quarter turn first, crank never turned back
+   1 spring(s), 112 to 229 deg left: drum still in at the shot in   0% of the stops
+   2 spring(s), 44 to 129 deg left: drum still in at the shot in   0% of the stops
+   3 spring(s), 31 to 96 deg left: drum still in at the shot in   0% of the stops
+   any place from 1 to 420 deg: 0% | nominal READY, 21 deg left: drum free

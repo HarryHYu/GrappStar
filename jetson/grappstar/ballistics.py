@@ -30,12 +30,12 @@ def _rows(*rows):
 
 # only when the physics file is missing: its values for the finger as built (0.5 N)
 FALLBACK = {"pads_n": [0.5], "pad_n": 0.5, "n_springs": 3,
-            "table": _rows((26.0, 8.188, 5.507, 0.81, 1.075, 1.31), (34.0, 8.163, 5.953, 0.974, 1.459, 1.0),
-                           (42.0, 8.142, 6.027, 1.124, 1.878, 0.72)),
-            "two_springs": {"at_34": {"v_muzzle": 6.826, "range_m": 4.368, "t_flight_s": 0.846, "apex_m": 1.165,
-                                      "overrun_after_landing_m": 0.73}},
-            "one_spring": {"at_34": {"v_muzzle": 4.242, "range_m": 1.992, "t_flight_s": 0.611, "apex_m": 0.74,
-                                     "overrun_after_landing_m": 0.32}}}
+            "table": _rows((26.0, 7.272, 4.473, 0.741, 0.944, 1.06), (34.0, 7.243, 4.786, 0.883, 1.248, 0.81),
+                           (42.0, 7.219, 4.81, 1.013, 1.579, 0.58)),
+            "two_springs": {"at_34": {"v_muzzle": 6.034, "range_m": 3.505, "t_flight_s": 0.77, "apex_m": 1.012,
+                                      "overrun_after_landing_m": 0.58}},
+            "one_spring": {"at_34": {"v_muzzle": 3.821, "range_m": 1.676, "t_flight_s": 0.573, "apex_m": 0.688,
+                                     "overrun_after_landing_m": 0.27}}}
 
 
 def _lerp(a: float, b: float, f: float) -> float:

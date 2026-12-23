@@ -57,7 +57,14 @@ In the first 5 cm it holds 1 to 5 N in dry sand, up to 20 N in the others. It sl
 
 ## 5. The test
 
-**One page: TEST_SHEET.pdf.** Ten drops from 1 m, then five pulls. **Dead if** the nose is down in 5 or fewer of 10 drops, or if it averages under 2.8 kg in dry sand. If 72 % is right, there is still about 1 chance in 8 that it gets only 5 or fewer by bad luck. We keep the rule anyway. With 6 of 10, do ten more.
+**One page: TEST_SHEET.pdf.** Ten drops from 1 m with a taped, unfiled nose, then five pulls with a filed one. **Dead if** the nose is down in 5 or fewer of 10 drops, or if it averages under 2.8 kg in dry sand. If 72 % is right, there is still about 1 chance in 8 that it gets only 5 or fewer by bad luck. We keep the rule anyway. With 6 of 10, do ten more.
+
+**Before anybody throws it** (rules from `docs/safety/THROWN_POINTS.md`, branch helper/moon-mars). At 7 m/s it has 2.3 J on a nose of about 0.02 cm2, that is over 100 J/cm2, and more once the edge is filed (CALCULATED). Rubber rounds went through skin from about 33.
+1. No bare point in front in flight. If it must lead, a soft cap of at least 40 mm for every throw that does not test digging. The cap does not make it safe for people. Only an empty zone does.
+2. The least energy that does the job. Start with one spring.
+3. Nose first or not at all: 10 of 10 throws with a capped or blunt dummy of the same weight before the first bare edge.
+
+An adult asks the authority in writing before any throw. The US ban on lawn darts describes something close to this in weight and purpose.
 
 ## 6. Why it will probably fail, if it fails
 
@@ -65,4 +72,4 @@ In the first 5 cm it holds 1 to 5 N in dry sand, up to 20 N in the others. It sl
 2. **It stays on its side or back.** The drops were simulated on hard flat ground. Sand is softer, and the hoop may dig in and hold it there.
 3. **Flat blade, no bite.** Two honest sums differ by 3 to 13 times for flat blades. That is how little we know about the first centimetres.
 
-**Files:** `middle_scoop_PLA.3mf` (print this), `middle_scoop.stl`, `scoop_cad.py`, `swap.py`, `shape.py`, `final.py`, `land.py`, `old_c.py`, `slice.py`, `pictures.py`. Python packages: `../anchor_c/requirements.txt` and mujoco.
+**Files:** `middle_scoop_PLA.3mf` (print this), `middle_scoop.stl`, `scoop_cad.py`, `swap.py`, `shape.py`, `final.py`, `land.py`, `old_c.py`, `predict.py`, `slice.py`, `pictures.py`. Python packages: `../anchor_c/requirements.txt` and mujoco.

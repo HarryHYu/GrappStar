@@ -4,6 +4,8 @@
 
 Speak slowly, about 140 words a minute. Start each sentence at its second. A gap like [day] gets a number or a day from your own form. No number yet? Leave the sentence out.
 
+These seconds are for the rough films. With your clips in it a film can get longer: then take the seconds from SAY_long.txt and SAY_short.txt, they come with every new film.
+
 **Only what is proved:** "calculated" for a sum, "simulated" or "animation" for a computer film, "filmed on [day]" for your own shot. Is one of these sentences no longer true on the day? Change it: nothing has been fired, no rover was pulled free, the whole dart was never tested in soil.
 
 ## The long film, 4:00
@@ -73,10 +75,11 @@ Speak slowly, about 140 words a minute. Start each sentence at its second. A gap
 
 | Start | What you say | What is seen |
 |---|---|---|
-| 0:00.3 | Rovers get stuck far away. | computer picture |
-| 0:02.8 | Nobody can push them. | computer picture |
-| 0:05.3 | GrappStar throws an anchor on a rope. | computer animation |
-| 0:09.3 | It drills in, a winch pulls: simulated. | computer animation |
+| 0:00.3 | Rovers get stuck. | computer picture |
+| 0:01.9 | Nobody can push them. | computer picture |
+| 0:04.3 | GrappStar throws an anchor on a rope. | computer animation |
+| 0:08.3 | It drills in, a winch pulls. | computer animation |
+| 0:11.2 | This is simulated. | computer animation |
 | 0:13.3 | This is our model, for rovers where nobody can go. | your shot A |
 | 0:19.3 | Does the drill pull itself in? | your shot D |
 | 0:22.2 | I push with only one hundred and fifty grams. | your shot D |

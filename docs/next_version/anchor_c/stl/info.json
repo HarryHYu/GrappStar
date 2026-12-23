@@ -1,0 +1,44 @@
+{
+ "small": {
+  "blade_g": 18.992969946633472,
+  "arm_g": 11.674068909708971,
+  "nose_g": 4.8828125,
+  "area_cm2": 55.45799999999999,
+  "arm root bending": 45.5,
+  "toe bending": 43.4,
+  "toe pressing on blade": 9.2,
+  "blade wing, plate alone, average": 31.6,
+  "blade wing with ribs, rib top": 25.9,
+  "blade spine bending": 10.5,
+  "force between toes N": 232.7,
+  "eye tear-out": 5.1
+ },
+ "middle": {
+  "blade_g": 37.21537195811428,
+  "arm_g": 20.65025492285929,
+  "nose_g": 10.7275390625,
+  "area_cm2": 93.72402,
+  "arm root bending": 31.1,
+  "toe bending": 29.7,
+  "toe pressing on blade": 6.3,
+  "blade wing, plate alone, average": 23.8,
+  "blade wing with ribs, rib top": 19.5,
+  "blade spine bending": 7.5,
+  "force between toes N": 232.7,
+  "eye tear-out": 4.5
+ },
+ "large": {
+  "blade_g": 65.0276695457955,
+  "arm_g": 33.7786536969373,
+  "nose_g": 20.0,
+  "area_cm2": 141.97248,
+  "arm root bending": 22.8,
+  "toe bending": 21.7,
+  "toe pressing on blade": 4.6,
+  "blade wing, plate alone, average": 17.8,
+  "blade wing with ribs, rib top": 14.7,
+  "blade spine bending": 5.4,
+  "force between toes N": 232.7,
+  "eye tear-out": 3.5
+ }
+}

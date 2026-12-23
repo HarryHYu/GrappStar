@@ -1,0 +1,44 @@
+1 FLIGHT: angle to the path at the ground, rail 34 deg (flight37.json)
+   v37 bought x1.0 | 4.24 m/s | line 1.5 N speed 2.7, path 75, body pitch -86 to -74
+   v37 bought x1.0 | 4.24 m/s | line 0.25 N speed 4.7, path 52, body pitch -96 to -66
+   v37 bought x1.0 | 6.83 m/s | line 1.5 N speed 3.7, path 67, body pitch -73 to -62
+   v37 bought x1.0 | 6.83 m/s | line 0.25 N speed 6.6, path 45, body pitch -78 to -51
+   v37 bought x1.0 | 8.16 m/s | line 1.5 N speed 4.2, path 64, body pitch -82 to -60
+   v37 bought x1.0 | 8.16 m/s | line 0.25 N speed 7.6, path 43, body pitch -68 to -48
+   v37 bought x1.0 | 9.42 m/s | line 1.5 N speed 4.7, path 63, body pitch -72 to -62
+   v37 bought x1.0 | 9.42 m/s | line 0.25 N speed 8.6, path 42, body pitch -63 to -46
+2 TAIL SLAP: arm moment without a limit, and how far the arm turns on its shaft if the drive holds only s N m an arm
+   q 0.15, holds   any: v6.1 a-25 1.54 N m  v6.1 a-15 0.32 N m  v6.1 a-5 0.09 N m  v7.3 a-25 1.61 N m  v7.3 a-15 0.31 N m  v7.3 a-5 0.14 N m
+   q 0.15, holds   0.3: v6.1 a-25 10 deg  v6.1 a-15 0 deg  v6.1 a-5 0 deg  v7.3 a-25 12 deg  v7.3 a-15 0 deg  v7.3 a-5 0 deg
+   q 0.15, holds  0.47: v6.1 a-25 5 deg  v6.1 a-15 0 deg  v6.1 a-5 0 deg  v7.3 a-25 6 deg  v7.3 a-15 0 deg  v7.3 a-5 0 deg
+   q 0.15, holds  0.98: v6.1 a-25 1 deg  v6.1 a-15 0 deg  v6.1 a-5 0 deg  v7.3 a-25 1 deg  v7.3 a-15 0 deg  v7.3 a-5 0 deg
+   q 0.50, holds   any: v6.1 a-25 2.07 N m  v6.1 a-15 1.40 N m  v6.1 a-5 0.23 N m  v7.3 a-25 2.36 N m  v7.3 a-15 1.56 N m  v7.3 a-5 0.27 N m
+   q 0.50, holds   0.3: v6.1 a-25 16 deg  v6.1 a-15 7 deg  v6.1 a-5 0 deg  v7.3 a-25 20 deg  v7.3 a-15 9 deg  v7.3 a-5 0 deg
+   q 0.50, holds  0.47: v6.1 a-25 9 deg  v6.1 a-15 4 deg  v6.1 a-5 0 deg  v7.3 a-25 12 deg  v7.3 a-15 5 deg  v7.3 a-5 0 deg
+   q 0.50, holds  0.98: v6.1 a-25 3 deg  v6.1 a-15 1 deg  v6.1 a-5 0 deg  v7.3 a-25 4 deg  v7.3 a-15 1 deg  v7.3 a-5 0 deg
+3 CELLS: does the front spring push both cells back to the rear contact? friction = mu x (clamp + saddle) x 2 cells, clamp about 6 N (3 with print error) as V37_PROGRESS says
+   clamp 3 N, mu 0.3: spring must push more than 3.8 N at the open contact
+   clamp 3 N, mu 0.4: spring must push more than 5.0 N at the open contact
+   clamp 3 N, mu 0.6: spring must push more than 7.5 N at the open contact
+   clamp 6 N, mu 0.3: spring must push more than 7.4 N at the open contact
+   clamp 6 N, mu 0.4: spring must push more than 9.8 N at the open contact
+   clamp 6 N, mu 0.6: spring must push more than 14.7 N at the open contact
+   measured: room for the spring 3.60 mm, cell to rear plate 0.10 mm drawn
+   braking that opens the contact: (spring 3 to 8 N + friction 4 to 15 N) / 54 g = 13 to 43 g
+4 LENS: ray along the axis from the front
+   y 0 z -2.4: nose rubber first at x nothing, camera at x 1.2
+   y 3 z -2.4: nose rubber first at x nothing, camera at x 1.2
+   y 0 z 1: nose rubber first at x nothing, camera at x 1.2
+5 ROPE POST, 75 N = 12.1 MPa if the thin roof lets it hinge, 7.9 built in (calc37), layers allowed 20:
+   {40: (6.5, 4.2), 50: (8.1, 5.3), 80: (12.9, 8.4), 150: (24.2, 15.8)}
+6 HEAT of a drill motor, all current into heat, nothing leaves it, 13 g x 0.45 J/gK:  {(420, 15): 4, (420, 90): 24, (470, 150): 45} K for (pair mA, s)
+7 LEG shaft socket: need 0.14 to 0.15 N m in all, motor stall 0.21; one side alone holds 0.18 (no friction) to 0.38: 1.18 to 2.48 times the need
+F   25 N at 78, tube r 7.95, nth 36: contact   102 N mouth /   113 N tube end; round-hoop tension max  31.6 MPa (0.2 % of the volume above  30.1) at x 9.0, 2 deg from the push side; across layers max  17.5 at x 25.4, 178 deg; tilt 2.63 deg; it 5
+8 RING MODEL check: plain tube bending at x 26 is 4.7 MPa, everything above is the ring being squeezed oval
+   force pair by hand at 50 N pull: F 24.7 N, end 99 N, mouth 74 N
+9 WEDGE on the point: weight on both points before they bite 1.14 N, need 0.9 to 5 N a drill in moist lawn (SOIL_CHECK 4.3)
+10 HUB mouth: bore radius at 0.05 / 0.4 mm from the bed [8.15, 8.14] tube 7.95: no inner bevel
+
+real	0m13.135s
+user	0m34.354s
+sys	0m0.296s

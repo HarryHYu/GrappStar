@@ -1,0 +1,7 @@
+overlap in mm3 (under 1 = goes together), d =
+                                            0.00    0.05    0.10    0.15
+rear rail's two lugs in a side plate         0.0     0.0     2.7    24.8
+front rail's two lugs in a side plate        0.0     0.0     2.7    24.8
+shaft in the wall at the crank               0.0     0.0     0.0     9.5
+shaft in the middle wall                     0.0     0.0     0.0     9.5
+round plate in the outer wall                0.0     7.3    17.0    53.4

@@ -16,8 +16,9 @@
 
 [Unit]
 Description=GrappStar rover software (operator page on port 8080)
-Wants=network-online.target
-After=network-online.target
+# not network-online.target: without a known WiFi that waits a minute or more, and the page listens on every
+# address anyway, also on one that comes later
+After=network.target
 
 [Service]
 Type=simple
@@ -26,6 +27,8 @@ SupplementaryGroups=dialout video
 WorkingDirectory=@JETSON_DIR@
 Environment=PYTHONUNBUFFERED=1
 ExecStart=/usr/bin/python3 -m grappstar serve --port 8080
+# SIGTERM ends it cleanly: the launcher is stopped and the videos are closed
+TimeoutStopSec=10
 Restart=on-failure
 RestartSec=3
 

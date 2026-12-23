@@ -66,6 +66,8 @@ if [ "$DO_APT" -eq 1 ]; then
     sudo apt-get update
     # numpy from apt is 1.21.x: below 2, which is what we want.
     sudo apt-get install -y python3-pip python3-numpy python3-serial python3-pytest v4l-utils network-manager
+    # the window on the Jetson's own screen (python3 -m grappstar desk)
+    sudo apt-get install -y python3-tk python3-pil python3-pil.imagetk || warn "the desk window needs python3-tk and python3-pil.imagetk"
     # OpenCV: JetPack usually already has cv2 for Python (NVIDIA build, with GStreamer).
     # Only install Ubuntu's python3-opencv if cv2 is missing, so the two do not clash.
     if python3 -c 'import cv2' >/dev/null 2>&1; then

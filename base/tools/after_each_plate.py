@@ -169,7 +169,7 @@ WANT = {"shaft in round plate": 0.25, "drum on shaft": 0.30, "shaft in frame": 0
         "bearing in drive gear": 0.15, "bearing in big gear": 0.15, "axle in bearing": 0.15, "big gear on axle": 0.25, "extension on sleeve": 0.20, "crank on extension": 0.20,
         "axle square in plate": 0.20, "sleeve in right plate": 0.25, "rings": 0.35, "axle in left plate": 0.20, "sleeve in left plate": 0.25, "blocks in frame": 0.20,
         "blocks in rail": 0.20, "lugs in plate": 0.20, "sled in rail, sideways": 0.80, "yoke tongue in sled": 0.20, "red bar in window, along the rail": 0.40, "pin in fork": 0.25,
-        "deck tiles": 0.15, "gear on post": 0.25, "bar on post": 0.20, "bar round winch gear": 0.25, "winch gear on shaft": 0.20, "main shaft in main gear": 0.20,
+        "deck tiles": 0.25, "gear on post": 0.25, "bar on post": 0.20, "bar round winch gear": 0.25, "winch gear on shaft": 0.20, "main shaft in main gear": 0.20,
         "main shaft's thin end in sleeve": 0.25, "main gear on motor plate": 0.25, "motor shaft in motor plate": 0.25, "small gear on motor shaft": 0.20}
 
 
@@ -602,8 +602,8 @@ TEXT = dict(
                 ("Side plates", "Push the square lugs of the rail into the square holes of both side plates.", "In by hand until the plate lies flat ({lugs in plate}).", "Scrape the square holes."),
                 ("Red bar", "Push it from the left through both windows of the rail and out again.", "It goes through, slides back by 3 mm, and its hook sits behind the far wall. Pushed forward it comes out again.", "Cut off strings in the windows."),
                 ("Winch", "Two square blocks into the winch frame, hold it against the rear end of the rail.", "The blocks go into the rail too, the screw holes are in line.", "Scrape the square holes of the frame.")],
-        build="**A gearbox that stands on its own feet.** Melt 4 inserts into the rear rail (sheet 1, part B, step 1: 2 at the rear end, 2 in the left flank), then steps 3 to 6 without the front rail. The sheet uses the big deck tile as a stand, and you do not have it yet: "
-              "stand the right side plate between two heavy piles of books instead. With all screws in, crank again. Then put the sled in from the front, teeth down, and push it back until the big gear takes it: **the crank pulls it the last 7 cm or so to the rear and then lets it go.** "
+        build="**A gearbox that stands on its own feet.** Melt 4 inserts into the rear rail (sheet 1, part B, step 1: 2 at the rear end, 2 in the left flank), then steps 3 to 6 without the front rail. Your stand is two equal piles of heavy books, the big deck tile comes later: "
+              "the right side plate stands upright between them. With all screws in, crank again. Then put the sled in from the front, teeth down, and push it back until the big gear takes it: **the crank pulls it the last 7 cm or so to the rear and then lets it go.** "
               "One hand behind the rail, or it slides out there. Leave the winch off for now: without the front rail the whole thing can tip over backwards.",
         strong="", stay="Rear rail, red bar and dummy dart stay."),
     p5=dict(
@@ -619,7 +619,7 @@ TEXT = dict(
         strong="yoke", stay="Front rail and small deck tile stay."),
     p2=dict(
         title="the big deck tile",
-        clean="No brim on this plate. Red edge: the whole edge with the three notches. Do it well, and once more on the small tile: this is the tightest fit of all printed parts ({deck tiles}).",
+        clean="No brim on this plate. Red edge: the whole edge with the three notches. The two lowest layers of both tiles are drawn a little smaller, so there should be no lip. Feel for it with your nail, on the small tile too, and cut off only what sticks out ({deck tiles}).",
         checks=[("Flat", "Tile on the table, bank card under the corners.", "It does not go under.", "Up to 2 mm: the screws in the board pull it down. More: print it again."),
                 ("Two tiles", "Slide the big and the small tile together from above, first one wedge, then all three.", "They go down with the weight of your hands.", "Scrape both edges again, at the bottom where the first layer was. Still stuck: stop, send a photo. No hammer, the wedges break."),
                 ("Feet", "Slide the two feet of the launcher back under the two bridges, then lower its nose.", "The feet go under and drop behind the two low steps.", "Cut off strings under the bridges."),

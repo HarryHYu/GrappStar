@@ -5,8 +5,8 @@
 | part | subsystem | material | qty | mass g each | mass g total | notes |
 |---|---|---|---|---|---|---|
 | drum_coupler | drum | PLA | 1 | 232.2 | 232.2 | Main gear, one print on its big gear: 44T m2.5 from the motor unit, SW_INDEX cam, 30T m2.5 to the winch, hex socket for the main shaft; turns on the motor plate's stub |
-| frame_deck_1 | frame | PLA | 1 | 563.8 | 563.8 | deck, motor side: 7 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts |
-| frame_deck_2 | frame | PLA | 1 | 144.8 | 144.8 | deck, left side: 4 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts |
+| frame_deck_1 | frame | PLA | 1 | 563.2 | 563.2 | deck, motor side: 7 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts |
+| frame_deck_2 | frame | PLA | 1 | 144.3 | 144.3 | deck, left side: 4 holes for M3 bolts into the rover (it is its own drill template); the bridges on it hold the launcher's feet down, the low ridges place the other parts |
 | frame_ebay | frame | PLA | 1 | 173.0 | 173.0 | electronics box: places for the ESP32 (USB slot in the rear wall), the motor driver with air slots, the fuse and the small board; two tongues go under the bridges on the deck, one M3 x 8 through the tab on its left into the deck |
 | frame_ebay_esp_clamp | frame | PLA | 1 | 1.6 | 1.6 | bar over the ESP32: one end in the slot, one M3 x 8 at the other |
 | frame_ebay_lid | frame | PLA | 1 | 55.3 | 55.3 | lid of the electronics box: slides in from the left in its two grooves, one M3 x 8 at its left end |
@@ -58,7 +58,7 @@
 
 | material | parts | mass g | filament m (1.75 mm) |
 |---|---|---|---|
-| PLA | 24 | 3026 | 1014.6 |
+| PLA | 24 | 3025 | 1014.3 |
 | PPA-CF | 21 | 867 | 288.3 |
 | TPU | 4 | 50 | 17.1 |
 

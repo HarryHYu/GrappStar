@@ -6,8 +6,8 @@ This small print shows how exact your printer really prints, before the big part
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 1a_fit_test_PLA.3mf | PLA | A = the block with a square lug; B = the bar with round and six sided holes; C = the small bar with three wide holes; D = the plug with a six sided end; E = a short piece of the sled with teeth; F = the three thin rings; G = the strap with a square hole; H = the short plug with a rib; I = a short piece of the rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 10 min, 122 g |
-| 1b_fit_test_PPACF.3mf | PPA-CF | A = the plug with a six sided end; B = a short piece of the sled with teeth; C = the three thin rings; D = the short plug with a rib | 0.2 mm, 100 % infill, no support, brim 5 mm | 2 h, 45 g |
+| 1a_fit_test_PLA.3mf | PLA | A = the two small keys (x2); B = the block with a square lug; C = the bar with round and six sided holes; D = the small bar with three wide holes; E = the plug with a six sided end; F = a short piece of the sled with teeth; G = the three thin rings; H = the strap with a square hole; I = the short plug with a rib; J = a short piece of the rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 20 min, 124 g |
+| 1b_fit_test_PPACF.3mf | PPA-CF | A = the two small keys (x2); B = the plug with a six sided end; C = a short piece of the sled with teeth; D = the three thin rings; E = the short plug with a rib | 0.2 mm, 100 % infill, no support, brim 5 mm | 2 h 15 min, 47 g |
 
 Print 1a now, with the PLA profile you want to use for the big parts. 1b is the same test for the black PPA-CF: print it before the first real PPA-CF part (dry the filament first: 70 C for 8 hours, or what the bag says; hardened nozzle). The parts of 1a and 1b can be mixed: the machine has PPA-CF shafts in PLA holes.
 
@@ -30,7 +30,7 @@ Print 1a now, with the PLA profile you want to use for the big parts. 1b is the 
 1. **Round holes.** Push the round part of the plug into the three round holes. It should turn easily with two fingers and wobble as little as possible.
 2. **Six sided holes.** The end of the plug should slide in by hand without force and turn the bar without much play.
 3. **Small holes.** A piece of 1.75 filament should go through by hand and not fall out by itself.
-4. **Bearing, outside.** First look: the steel ring should have a slot on its outside and one in its hole. If one of them is missing, stop and send a photo. Then push the bearing into the three rings, the rib of the ring in the slot. It should go in by hand and come out again by hand.
+4. **Bearing, outside.** First look: the steel ring should have a slot on its outside and one in its hole. If one of them is missing, stop and send a photo. Hold the wide nose of a small key to the outer slot. It goes in: use that side. It does not go in: turn the key round, the narrow nose fits. **Write down which one: wide or narrow.** Now lay a ring flat on the table, put the key into its pocket from inside, the right nose to the middle, and push the bearing in from above, its slot over the nose. It should go in by hand (the last bit a little harder, two small bumps press the key into the slot) and come out again by hand.
 5. **Bearing, inside.** Push the short plug with the rib into the bearing's hole. Then hold the ring and turn the plug: one way it turns, the other way it grips. It has to grip at once and hold as hard as you can twist it by hand.
 6. **Brass insert.** First measure one: how thick outside, how long. Then stand it, cold, on the three holes of the small bar. The right hole is the widest one it does NOT drop into. Melt it into that hole (soldering iron 220 C, slowly, straight, level with the surface), let it cool and turn a screw in: the insert must not turn along or come up.
 7. **Screws in plastic.** The two holes of the block are narrow on purpose: the screw cuts its own thread, like at most places of the base. Put the strap on, the square lug in the square hole, and drive in 2 screws M3 x 8, slowly, only until the head touches. The heads must disappear in the strap and the strap must sit tight. Take one screw out and put it in again three times: it must still hold.
@@ -45,6 +45,7 @@ Print 1a now, with the PLA profile you want to use for the big parts. 1b is the 
 | 2  six sided holes |  |  |  |  |
 | 3  small holes for filament |  |  |  |  |
 | 4  bearing in the rings |  |  |  |  |
+| 4  nose of the key that fits | wide / narrow |  |  |  |
 | 5  plug in the bearing | fits / too tight / too loose |  |  |  |
 | 6  brass insert, cold | drops in / stands on it |  |  |  |
 | 6  the insert: thick, long | ... mm thick, ... mm long |  |  |  |

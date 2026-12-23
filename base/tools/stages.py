@@ -195,7 +195,7 @@ def stage1():
         K.Plate("1b_fit_test_PPACF", "PPA-CF", [it("seats", seats), it("plug", plug), it("stub", stub), it("bearing_key", C.key_solid(), q=2, brim=True), it("runner", runner, C.R_RUNNER, brim=True)]),
     ]
     res = _build(d, plates)
-    words = dict(bearing_key="the two small keys", holes="the bar with round and six sided holes", seats="the three thin rings", plug="the plug with a six sided end",
+    words = dict(bearing_key="the small keys", holes="the bar with round and six sided holes", seats="the three thin rings", plug="the plug with a six sided end",
                  stub="the short plug with a rib", block="the block with a square lug", strap="the strap with a square hole", insert_bar="the small bar with three wide holes",
                  track="a short piece of the rail", runner="a short piece of the sled with teeth")
     # pictures: what goes into what
@@ -203,7 +203,7 @@ def stage1():
     (ow, od), (iw, id_) = BR.CSK20_OSLOTS[0], BR.CSK20_ISLOTS[0]
     brg = prim.place(prim.tube(23.5, 10.0, 14.0) - prim.box(23.5 - od, 25, -ow / 2, ow / 2, -1, 15) - prim.box(5, 10 + id_, -iw / 2, iw / 2, -1, 15), tf.Rz(90))
     ms = [("holes", holes, "#c9ccd1"), ("plug", prim.place(plug, tf.mul(tf.T(0, 14.0, 52), tf.Rx(180))), "#d98a3a"),
-          ("seats", seats.translate((150, 0, 0)), "#c9ccd1"), ("brg", brg.translate((150, 0, 26)), "#777c84"), ("key", prim.place(C.key_solid(), tf.Rz(90)).translate((150, 0, 8)), "#d01818"),
+          ("seats", seats.translate((150, 0, 0)), "#c9ccd1"), ("brg", brg.translate((150, 0, 26)), "#777c84"), ("key", prim.place(C.key_solid(), tf.Rz(90)).translate((98, 0, 0)), "#d01818"),
           ("stub", prim.place(stub, tf.mul(tf.T(150, 0, 82), tf.Rx(180))), "#d98a3a"),
           ("track", prim.place(track, tf.mul(tf.T(255, 0, 0), tf.T(0, 0, -20))), "#c9ccd1"),
           ("runner", prim.place(runner, tf.mul(tf.T(285, 0, 0), tf.T(0, 0, -20))), "#4c86c6")]
@@ -211,6 +211,7 @@ def stage1():
     K.shots(ms, [vw])
     K.label_view(vw, [("1 and 2: plug in the holes", (260, 60), (0, 14, 45)), ("4 and 5: bearing, red key, rings", (800, 60), (150, 0, 60)),
                       ("8: sled in the rail", (1290, 60), (300, 0, 40))])
+    _key_picture(img("key.jpg"))
     bl = [
         ("p", "This small print shows how exact your printer really prints, before the big parts are made. Every joint of the base is on it, most "
               "of them in three sizes: one dot is tight, two dots is what the base uses now, three dots is loose. You only push things "
@@ -226,6 +227,7 @@ def stage1():
                "A short piece of 1.75 mm filament.", "Tools: soldering iron, the key or screwdriver for the M3 screws, a caliper or a ruler.", "Nothing else, no glue. Do not file anything: a tight fit is a result too."]),
         ("h", "Test"),
         ("img", img("tests.jpg"), 165),
+        ("img", img("key.jpg"), 120, "Test 4: the same small key (red) for both kinds of bearing. Only the side that looks at the steel ring changes."),
         ("n", [
             "**Round holes.** Push the round part of the plug into the three round holes. It should turn easily with two fingers and wobble as little as possible.",
             "**Six sided holes.** The end of the plug should slide in by hand without force and turn the bar without much play.",
@@ -257,6 +259,19 @@ def stage1():
     ]
     K.sheet(os.path.join(d, "1_fit_test.pdf"), "Stage 1: the fit test", bl)
     return res
+
+
+def _key_picture(fn):
+    """The loose key in front of the two kinds of bearing."""
+    from cad.parts import launch_d54 as D
+    from cad.lib import bearings as BR
+    ms, P = [], _P()
+    for x, slot in ((0.0, 1), (62.0, 0)):
+        k = BR.csk20_key(slot == 0).translate((11.0, 0, 0.2))
+        ms += [(f"ring_{slot}", prim.place(D.sprag_solid(P, slot), tf.mul(tf.T(x, 0, 0), tf.Rz(-90))), "#9aa0a8"), (f"key_{slot}", prim.place(k, tf.mul(tf.T(x, 0, 0), tf.Rz(-90))), "#d01818")]
+    vw = K.view(fn, (31, -9, 5), 300, -90, 52, w=1500, h=640, fov=15.5)
+    K.shots(ms, [vw])
+    K.label_view(vw, [("wide slot: wide nose", (230, 40), (0, -21, 14)), ("narrow slot: narrow nose", (1270, 40), (62, -21, 14))])
 
 
 def stage2():
@@ -594,6 +609,7 @@ def stage4():
                  crank_extension="the extension for the hand crank", dummy_dart="the dummy dart", launch_side_l="the left side plate", launch_side_r="the right side plate",
                  launch_carriage="the sled (long, with teeth)", launch_carriage_yoke="the yoke (the wide fork)", launch_big_gear="the big gear", launch_drive_gear="the drive gear",
                  launch_sleeve="the launch sleeve (with the six sided cup)", launch_gear_stub="the gear axle (with the square)", spring_pin="the spring pins", bearing_key="the small keys for the bearings", bumper="the soft bumpers")
+    _key_picture(img("key.jpg"))
     low = _low(res)
     kg = sum(res[n]["slice"]["grams"] - q["grams"] for n, q in low.items()) / 1000.0
     hr = sum(res[n]["slice"]["time_h"] - q["time_h"] for n, q in low.items())
@@ -631,6 +647,7 @@ def stage4():
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates[:4]], 148),
         ("imgs", [(img(p.name + ".jpg"), p.name + (", 4h" if p.name.startswith("4f") else "")) for p in plates[4:7]], 111),
         ("h", "Put it together"),
+        ("img", img("key.jpg"), 105, "Step 2: the same small key (red) for both kinds of bearing. Only the side that looks at the steel ring changes."),
         ("img", img("explode.jpg"), 170, "The launcher without the deck. The numbers are used in the steps."),
         ("p", "**Every part has its screw.** Nothing in the launcher stays in place by a tight fit alone. A hole in the plan with no screw in it at the end means that one was forgotten."),
         ("n", [

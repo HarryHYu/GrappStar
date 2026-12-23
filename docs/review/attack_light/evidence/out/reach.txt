@@ -9,10 +9,10 @@ pin screw of a hook, y -25                   head free                   driver 
 joint x 179, sled at the joint               head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
 joint x 195, sled at the joint               head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
 joint x 211, sled at the joint               head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
-joint x 227, sled at the joint               head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+joint x 227, sled at the joint               head free                   driver 120 mm, L key short end in 330 deg, long end in 360 deg, two fingers yes
 joint x 195, sled over it                    head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers no
 soft ring, from the front                    head free                   driver 120 mm, L key short end in 165 deg, long end in 225 deg, two fingers no
-   the same, front leg on                    head free                   driver  20 mm, L key short end in  60 deg, long end in   0 deg, two fingers no   <-- NO TOOL
+   the same, front leg on                    head free                   driver  20 mm, L key short end in 120 deg, long end in   0 deg, two fingers no
 spring pin                                   head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
    the same, all standing                    head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
 rail on rear foot                            head free                   driver 120 mm, L key short end in 300 deg, long end in 360 deg, two fingers yes
@@ -39,6 +39,6 @@ cheek 32 -18                                 head free                   driver 
 pawl's pin                                   head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
 crank's screw                                head free                   driver 120 mm, L key short end in 330 deg, long end in 360 deg, two fingers yes
 tray -24                                     head BLOCKED by line_tray   driver   0 mm, L key short end in 360 deg, long end in 360 deg, two fingers no
-   the same, all standing                    head BLOCKED by line_tray   driver   0 mm, L key short end in 345 deg, long end in 360 deg, two fingers no
+   the same, all standing                    head BLOCKED by line_tray   driver   0 mm, L key short end in 285 deg, long end in 360 deg, two fingers no
 tray 32                                      head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers no
    the same, all standing                    head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers no

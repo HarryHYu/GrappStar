@@ -8,17 +8,17 @@ export function throwsChart(svg) {
   const names = ['1 spring', '2 springs', '3 springs'];
   const draw = () => {
     w = svg.clientWidth; if (!w) return;
-    const slim = w < 640, xmin = slim ? -.55 : -.75, xmax = slim ? 5.8 : 6.1, h = Math.round(w / (xmax - xmin) * 2.05) + (slim ? 46 : 58);
-    k = w / (xmax - xmin); X = x => (x - xmin) * k; Z = z => h - (slim ? 44 : 54) - z * k;
+    const slim = w < 900, xmin = slim ? -.55 : -.75, xmax = slim ? 5.8 : 6.1, h = Math.round(w / (xmax - xmin) * 2.05) + (slim ? 66 : 58);
+    k = w / (xmax - xmin); X = x => (x - xmin) * k; Z = z => h - (slim ? 64 : 54) - z * k;
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.style.height = h + 'px';
     svg.innerHTML = `<path d="M0 ${Z(0)}H${w}" stroke="currentColor" stroke-width="2"/>`
       + Array.from({ length: slim ? 6 : 7 }, (_, i) => `<path d="M${X(i)} ${Z(0)}v8" stroke="currentColor" stroke-width="2"/><text x="${X(i)}" y="${Z(0) + 25}" font-size="${slim ? 13 : 15}" text-anchor="middle">${i}${i === 5 ? ' m' : ''}</text>`).join('')
       + `<g transform="translate(${X(0)} ${Z(0)}) scale(${k / 1000})" color="var(--mbody,currentColor)">${machine()}</g>`
       + DATA.map((d, i) => `<path class="tr" data-i="${i}" d="M${d.p.map(q => X(q[0]).toFixed(1) + ' ' + Z(q[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--mark)" stroke-width="${slim ? 2 : 3}" stroke-dasharray="2 ${slim ? 6 : 8}" stroke-linecap="round"/>`
         + `<g transform="translate(${X(d.range)} ${Z(0)})"><circle r="${slim ? 4 : 6}" fill="var(--mark)"/></g>`
-        // each distance stands right of its landing point: that is the only place no curve crosses
-        + `<text class="d" x="${X(d.range) + (slim ? 6 : 13)}" y="${Z(0) - (slim ? 6 : 13)}" font-size="${slim ? 14 : 24}">${d.say} m</text>`
-        + (slim ? '' : `<text x="${X(d.range) + 14}" y="${Z(0) - 40}" font-size="15" opacity=".8">${names[i]}</text>`)).join('')
+        // hollow, because calculated. Each distance stands right of its landing point: that is the only place no curve crosses. On a phone it stands under the ground line
+        + `<text class="d hol" x="${X(d.range) + (slim ? 0 : 13)}" y="${Z(0) + (slim ? 53 : -13)}" font-size="${slim ? clamp(w * .034, 17, 28) : 36}"${slim ? ' text-anchor="middle"' : ''}>${d.say} m</text>`
+        + (slim ? '' : `<text x="${X(d.range) + 14}" y="${Z(0) - 54}" font-size="15" opacity=".8">${names[i]}</text>`)).join('')
       + `<path class="line" fill="none" stroke="var(--rope)" stroke-width="2"/><g class="fly" visibility="hidden"><g transform="scale(${-k / 1000 * 1.15} ${k / 1000 * 1.15}) translate(-82 0)">${dartSVG({ arm: 0 })}</g></g>`;
   };
   const fly = () => {

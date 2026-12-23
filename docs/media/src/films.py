@@ -383,12 +383,12 @@ def glassy(mat, root, tint, edge, body=0.02, col=(0.6, 0.65, 0.7), line=0.7):
 @film(8.0)
 def k_glass():
     d = D.Dart(); d.root.matrix_basis = D.mat(T((-78, 0, -4))); piv = bpy.data.objects.new("turn", None); bpy.context.scene.collection.objects.link(piv); d.root.parent = piv; H = 0.105; piv.location = (0, 0, H)
-    smoke, amber = ((0.90, 0.925, 0.95), (0.14, 0.17, 0.22)), ((1.0, 0.80, 0.60), (0.90, 0.30, 0.05), 0.13, (1.0, 0.16, 0.012)); skin = dict(ppacf=smoke, petg=((0.95, 0.97, 0.98), (0.35, 0.42, 0.50)), tpu_soft=((1.0, 0.86, 0.72), (0.85, 0.30, 0.07), 0.10, (1.0, 0.16, 0.012)), pla_drill=amber); C, front = {}, []
+    smoke, amber = ((0.90, 0.925, 0.95), (0.14, 0.17, 0.22)), ((1.0, 0.80, 0.60), (0.92, 0.32, 0.05), 0.07, (1.0, 0.16, 0.012)); skin = dict(ppacf=smoke, petg=((0.95, 0.97, 0.98), (0.35, 0.42, 0.50)), tpu_soft=((1.0, 0.86, 0.72), (0.90, 0.32, 0.07), 0.07, (1.0, 0.16, 0.012)), pla_drill=amber); C, front = {}, []
     for k in ("frame", "tail_plate", "cover_top", "hatch", "cover_belly", "nose", "cap_L", "cap_R", "leg_carrier", "deck", "deck2", "drill_leg_L", "drill_leg_R", "drill_leg_L_auger", "drill_leg_R_auger"):
         o = d.O[k]; q = o.data.materials[0]
         if q.name not in C: C[q.name], v = glassy(q, d.root, *skin[q.name]); front.append(v)
         o.data.materials[0] = C[q.name]
-    E.studio(0.0, 1.0, centre=(0, 0, 0), key=float(OPT.get("key", 1.0)), rim=float(OPT.get("rim", 1.0)), glow=0); only(E.area("pool", (0.26, 0.30, 0.75), (0.26, 0.30, 0.0), (0.25, 0.25), float(OPT.get("pool", 14.0)), (0.55, 0.72, 1.0), 110), [bpy.data.objects["floor"]]); cam = E.camera((-0.30, -0.34, 0.25), (0, 0, H), 72, 14.0); bpy.context.scene.cycles.transparent_max_bounces = 48
+    E.studio(0.0, 1.0, centre=(0, 0, 0), key=float(OPT.get("key", 1.0)), rim=float(OPT.get("rim", 1.0)), glow=0); only(E.area("pool", (0.26, 0.30, 0.75), (0.26, 0.30, 0.0), (0.25, 0.25), float(OPT.get("pool", 3.0)), (0.50, 0.70, 1.0), 95), [bpy.data.objects["floor"]]); cam = E.camera((-0.30, -0.34, 0.25), (0, 0, H), 72, 14.0); bpy.context.scene.cycles.transparent_max_bounces = 48
     pick = lambda *a: [o for k, o in d.O.items() if k in a]; two = lambda k: tuple(k.replace("*", q) for q in "LR"); warm = (1.0, 0.62, 0.30)
     G3 = dict(leg=pick("righting_leg", "leg_coupler_L", "leg_coupler_R", "leg_shaft", "n20_leg"), arm=pick("n20_deploy", "deploy_shaft", *two("coupler_*"), *two("drill_leg_*")), drill=pick(*two("drill_leg_*_motor"), *two("drill_leg_*_shaft"), *two("drill_leg_*_nut"), *two("drill_leg_*_auger"))); lamp = {}
     for k, objs in G3.items():
@@ -396,20 +396,20 @@ def k_glass():
     tt = np.linspace(4.5, 6.15, 200); sp = np.minimum(np.clip((tt - 4.5) / 0.25, 0, 1), np.clip((6.15 - tt) / 0.25, 0, 1)); ang = np.r_[0, np.cumsum((sp[1:] + sp[:-1]) / 2)]; ang *= 360 / ang[-1]          # one turn of the drills, about 0.7 turns a second as in the calculation
     inside = [q for k, q in d.O.items() if q.data.materials[0].name[-6:] != "_glass" and k not in ("righting_leg", "tow_line")]
     for k, (l, sz, w_) in enumerate((((-0.26, -0.20, 0.20), (0.30, 0.10), 1.0), ((0.12, -0.34, -0.06), (0.30, 0.06), 0.6))): a = E.area(f"inside_{k}", tuple(np.array(l) + [0, 0, H]), (0, 0, H), sz, float(OPT.get("inside", 4.0)) * w_, (1.0, 0.97, 0.93)); only(a, inside); lamp.setdefault("in", []).append(a)
-    a = E.area("cells", (-0.16, -0.34, H - 0.03), (0, 0, H - 0.01), (0.45, 0.22), 1.0, (0.86, 0.92, 1.0)); only(a, pick("cell_1", "cell_2", "contacts_front_spring", "contacts_mid_strip", "contacts_rear_plate", "bms_2s", "capacitor")); lamp["in"].append(a)
+    a = E.area("cells", (-0.085, -0.100, H - 0.085), (0, 0, H - 0.013), (0.32, 0.10), 1.0, (0.86, 0.92, 1.0)); only(a, pick("cell_1", "cell_2", "contacts_front_spring", "contacts_mid_strip", "contacts_rear_plate", "capacitor")); lamp["in"].append(a)
     n = FILMS["k_glass"][1]; up = lambda s, a, b: ease((s - a) / (b - a)); P = float(OPT.get("warm", 5.0))
     def fr(i):
         s = i / FPS; piv.rotation_euler = (0, 0, math.radians(float(OPT.get("a0", 0.0))) + 2 * math.pi * i / n)
         x = -0.012 + 0.200 * (up(s, 0.6, 1.9) - up(s, 6.8, 7.9))
         for v in front: v.default_value = x
-        leg = 178 * (up(s, 2.8, 4.0) - up(s, 6.1, 7.2)); pod = 49.75 * (up(s, 3.9, 4.7) - up(s, 6.1, 6.9)); a = float(np.interp(s, tt, ang))
+        leg = 178 * (up(s, 2.8, 4.0) - up(s, 6.35, 7.4)); pod = 49.75 * (up(s, 3.9, 4.7) - up(s, 6.1, 6.75)); a = float(np.interp(s, tt, ang))
         d.pose(leg=leg, podL=pod, podR=pod, augL=a, augR=-a)
         for k, (p, q, r, h) in dict(leg=(2.4, 2.9, 3.9, 4.3), arm=(3.6, 4.0, 4.6, 5.0), drill=(4.4, 4.8, 6.0, 6.5)).items():
             y = up(s, p, q) - up(s, r, h)
             for j, l in enumerate(lamp[k]): l.data.energy = max(1e-6, P * y * (1.0, 0.5)[j]); l.hide_render = y <= 0
         y = up(s, 1.0, 2.2) - up(s, 6.8, 7.6)
-        for j, l in enumerate(lamp["in"]): l.data.energy = max(1e-6, float(OPT.get("inside", 4.0)) * (1.0, 0.6, 2.2)[j] * y); l.hide_render = y <= 0
-        z = up(s, 2.2, 3.3) - up(s, 6.6, 7.8); D_ = 1.0 + 0.45 * z; tg = np.array([0, 0, H - 0.006 * z + 0.040 * (up(s, 2.6, 3.3) - up(s, 3.6, 4.3) + up(s, 6.0, 6.5) - up(s, 6.8, 7.4))]); cam_key(cam, tuple(tg + np.array([-0.29, -0.33, 0.150]) * D_), tuple(tg), 72, (-0.02, -0.03, H + 0.005))
+        for j, l in enumerate(lamp["in"]): l.data.energy = max(1e-6, float(OPT.get("inside", 4.0)) * (1.0, 0.6, 1.0)[j] * y); l.hide_render = y <= 0
+        z = up(s, 2.1, 3.1) - up(s, 7.0, 7.95); D_ = 1.0 + 0.50 * z; tg = np.array([0, 0, H - 0.006 * z + 0.060 * (up(s, 2.5, 3.2) - up(s, 3.55, 4.2) + up(s, 6.3, 6.8) - up(s, 7.0, 7.6))]); cam_key(cam, tuple(tg + np.array([-0.29, -0.33, 0.150]) * D_), tuple(tg), 72, (-0.02, -0.03, H + 0.005))
     return fr
 
 

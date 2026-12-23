@@ -104,6 +104,13 @@ def test_no_beep_test_on_the_battery_board_once_the_cells_are_in(data):
         for s in p["s"]:
             for x in s["i"] if s["k"] == "ticks" else []:
                 if x.get("mode") in ("BEEP", "OHM", "DIODE"): assert not any(q.startswith(("bms.", "chg.", "spring.", "strip.", "plate.")) or q == "loop.1" for q in x.get("pads", [])), (p["id"], x)
+def test_mistakes_that_only_these_tests_find(data):
+    """each of these once had no test: plus and minus of the battery lead, the helper's volts before it is clipped on, wires 9 and 10 exchanged, solder from a motor pad to VIN or GND, solder from B- to P-, the bare end of wire 12, the wires that hold the trays"""
+    t = {p["id"]: json.dumps(p["s"], ensure_ascii=False) for p in data["pages"]}; both = lambda i, *w: any(all(q in x.get("a", "") + x.get("b", "") for q in w) and x["must"] == "silent" for p in data["pages"] if p["id"] == i for s in p["s"] if s["k"] == "ticks" for x in s["i"])
+    assert t["five"].index("no minus sign") < t["five"].index("Clip or solder") and t["table"].index("helper</b> converter alone") < t["table"].index("Clip the <b>helper")
+    assert "wire <b>9</b> sits on <b>VIN+</b> and wire <b>10</b> on <b>VIN-</b>" in t["table"] and "without a minus sign" in t["plug"]
+    assert both("meter", "AOUT1", "BOUT2", "VIN", "GND") and both("drilltest", "AOUT1", "AOUT2", "VIN", "GND") and both("loose", "B-", "P-") and both("places", "pin <b>1</b>", "wire <b>12</b>")
+    assert "Tape is back on the free end of wire 12" in t["cells"] and "8, 12, 39 to 48" in t["cam0"]
 def test_measured_pads_exist(data):
     for p in data["pages"]:
         for s in p["s"]:

@@ -49,6 +49,30 @@ Calculated by `one_morning.py plan` (invented experiments, and a formula as a se
 
 Calculated before the test, in settled soil: both pieces about 6 kg (stick 1.5 to 11 kg, screw 1.1 to 11 kg), ratio 1.0 (0.6 to 1.1). From `prediction.json` of the garden pull test. The plastic of the screw reaches its careful value of 15 MPa at 163 N, a little over the 15 kg stop.
 
+## If the pulls go into a competition paper
+
+These rules decide whether a reader can trust the result. The rules of the competition itself come on top. We have not read them for this page: check them, above all what they say about AI.
+
+| Rule | Must | Why, or what to write if you did not keep it |
+|---|---|---|
+| Question, 12 rounds and the sums are fixed and signed before the first pull | **yes** | Without it, it is only a try. Say "found afterwards" |
+| The die decides who goes first in each round | **yes** | Without it, drying soil or tired arms could make the result |
+| New ground for every pull, 40 cm from every hole | **yes** | |
+| Every pull is written down. Left out only for "stone" or "broke", written before the film is read, whole round again | **yes** | Say how many, and why |
+| Show the range and the number of rounds beside the result, and all 24 pulls as a table or figure | **yes** | A ratio alone says nothing |
+| Films kept | **yes** | A judge may ask |
+| Somebody who did not watch reads the films, without the list of who went first | very good | Else write: "The reader knew which piece was pulled" |
+| Scale checked with a known weight, before and after | very good | Else write it under limits |
+| Strips, dug and undug halves, two sizes | **no** | That is the big plan. Write: "one patch, one day, one size" |
+
+Write also: the person who pulls always sees the piece. Nobody can hide a screw from the hand that turns it in.
+
+**Never** in such a paper: "proves", "the same", "in soil" without "in one garden", or a number for the dart.
+
+## One set of pieces, one form
+
+Agreed proposal with the team of the garden pull test: their plate, their way of pulling, their table with its seven columns, nothing added. Pull number 1 to 30 goes on the slip in the film. **The thin stick and the dart's drill come afterwards, if there is time,** in new rounds. Then stop **both** at 5 kg (drill with the nail inside). Their marks are 8 and 5 kg, and with two different stops the drill could only lose. They are a second result, not part of the one sentence.
+
 ## Do these pulls count later?
 
 - **In the garden pull test: yes, fully.** Same pieces, same way of pulling, same table. They are rounds 1 to 12 of its pair "long screw / thick stick". Its program and ours give the same result from the same table (tried with invented numbers). They do not count for its main question, long screw against wide screw. If you go on in the afternoon, pull the other pieces in new rounds.

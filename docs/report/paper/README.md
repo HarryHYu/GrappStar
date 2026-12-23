@@ -9,7 +9,7 @@
 | TEACHER.md, .pdf | one page to hand to a science teacher |
 | QUESTION.md | three questions, and why we took number 1 |
 | PREREGISTRATION.md | the rules, fixed before the test |
-| RELATED_WORK.md | 27 sources that were opened, and 3 that were not |
+| RELATED_WORK.md | 28 sources that were opened, and 3 that were not |
 | VENUES.md | where it could go in 2027, and what they say about AI |
 | paper/paper.pdf | the paper with gaps, 4 pages (`paper.tex`, `refs.bib`, `make_paper.sh`) |
 | experiment/ | programs and pins |

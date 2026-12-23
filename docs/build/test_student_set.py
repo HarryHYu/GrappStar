@@ -251,6 +251,26 @@ def test_the_free_zone_is_the_same_everywhere(f):
     assert not re.search(r"15 x 10|15 by 10|15 m long|15 m free|on a hard floor with three springs", t), f
 
 
+def test_the_front_rail_goes_in_from_above():
+    """Measured in the print meshes: straight from the left it hits the big gear. 1 cm to the left and then down is free only while the gap of the gear looks up."""
+    t = " ".join(text("base/print_sets/BOOK_1_launcher_by_hand.pdf").split())
+    step = t[t.index("Turn the gap of the big gear up"):][:260]
+    assert "1 cm to the left" in step and "from above" in step, step
+    assert "more plastic on the roll" in t and "Push it to the front with your hand" in t
+
+
+def test_as_many_motor_photos_on_both_sheets():
+    for f in ("docs/build/TODAY.pdf", "base/stages/0_measuring_card/0_measuring_card.pdf"):
+        t = " ".join(text(f).split())
+        assert re.search(r"four (motor )?photos", t) and "lifts out easily, a fifth" in t, f
+
+
+def test_today_asks_for_the_same_drill_test():
+    a, b = (" ".join(text(f).split()) for f in ("docs/build/TODAY.pdf", "docs/next_version/drill_bite/BITE_TEST.pdf"))
+    for w in ("40 turns", "ast 2 cm and still going", "150 g", "20 minutes", "ever push harder than 1 kg"):
+        assert w in a and w in b, w
+
+
 def test_no_old_words():
     for f in SHEETS:
         t = text(f)

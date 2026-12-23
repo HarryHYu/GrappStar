@@ -72,6 +72,7 @@ MADE_LATER = [
     ("*.venv*", "Python environment, made by kedge/setup_mac.sh"),
     ("*spec/motor_measured.json", "made by base/tools/measure_photo.py from the photos"),
     ("*points.json", "filled in by hand for base/tools/measure_photo.py"),
+    ("*my_pulls*.csv", "saved by the student from the page ENTER_PULLS or written by hand"),
     ("*settings.json", "made on the Jetson, not for git"),
     ("*calib/*", "made by the calibration on the Jetson"),
     ("*runs/*", "made by each mission on the Jetson"),

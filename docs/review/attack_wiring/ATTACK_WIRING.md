@@ -113,7 +113,7 @@ EB = `docs/build/ELECTRONICS_BUILD.md`, SY = `docs/build/SYSTEM_ELECTRICAL.md`. 
 - **Order of soldering.** Cells last but for eight joints is the best the shape allows. Setting both supplies alone first is right.
 
 ## Found on the way, not wiring
-The dart's launcher fit check still moves the dart 8 mm forward (`kedge/round10/run_all38.sh:37`, `DART_DX=-8`). The base has held the 160 mm dart in its true place since D54 (`base/cad/parts/launch_d54.py:1010`). So round 10's "fits" was tested with 8 mm of air at the pusher. Run it again with 0. The key was checked at the true place.
+The dart's launcher fit check still moves the dart 8 mm forward (`kedge/round10/run_all38.sh:37`, `DART_DX=-8`). The base has held the 160 mm dart in its true place since D54 (`base/cad/parts/launch_d54.py:1010`). So round 10's "fits" was tested with 8 mm of air at the pusher. Run again with 0 on `out38` (`launcher_fit/out38_dx0.json`, 767 states): **it fits**. Only the wanted touch on the lever that feels the dart, 0.4 mm3 of the 6 allowed. The script should still be changed to 0. The key was checked at the true place.
 
 ## Could not check
 The protection board (no data sheet: cut off current and wake up), the 5 V board's chip sheet (page did not open), the rover computer's and video receiver's input range, the big motor's real blocked current, WiFi range, heat in the closed dart. I did not read the 3D pictures of the launcher page, only its text and rules.

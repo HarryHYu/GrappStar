@@ -1,6 +1,6 @@
 # Stage 0: the measuring card
 
-The gearbox of your wiper motor has never been measured, and two printed parts have to fit it exactly. This card does the measuring: you lay the open motor in it and take three photos. The round holes in the card are at known places, so all the sizes can be worked out from the photos. You do not have to measure anything.
+The gearbox of your wiper motor has never been measured, and two printed parts have to fit it exactly. This card does the measuring: you lay the open motor in it and take four photos. If the white wheel lifts out easily, a fifth. The round holes in the card are at known places, so all the sizes can be worked out from the photos. You do not have to measure anything.
 
 ## Print
 

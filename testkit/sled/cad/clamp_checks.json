@@ -1,0 +1,54 @@
+{
+ "cross_bar": {
+  "name": "cross_bar",
+  "size": [
+   24.0,
+   270.0,
+   18.0
+  ],
+  "shells": 1,
+  "watertight": true,
+  "voids": 0,
+  "bed_mm2": 2988.0,
+  "fails": [],
+  "islands": [],
+  "overhang_layer_mm2": 29.0,
+  "overhang_mm2": 72.3
+ },
+ "wedge": {
+  "name": "wedge",
+  "size": [
+   50.0,
+   10.0,
+   8.0
+  ],
+  "shells": 1,
+  "watertight": true,
+  "voids": 0,
+  "bed_mm2": 500.0,
+  "fails": [],
+  "islands": [],
+  "overhang_layer_mm2": 0.0,
+  "overhang_mm2": 0.0
+ },
+ "slice": {
+  "ok": true,
+  "time_h": 2.82,
+  "grams": 113.7,
+  "supports_used": false,
+  "warnings": [],
+  "remarks": {}
+ },
+ "plate_box": [
+  [
+   5.0,
+   5.0,
+   0.0
+  ],
+  [
+   251.0,
+   251.0,
+   18.0
+  ]
+ ]
+}

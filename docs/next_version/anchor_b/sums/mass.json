@@ -1,0 +1,80 @@
+{
+ "m": 0.1325000587933063,
+ "I": 0.0007232541133697184,
+ "xcg": 0.17749491923570404,
+ "hammer": 0.0594819639266096,
+ "rows": [
+  [
+   "rod_right",
+   21.2
+  ],
+  [
+   "thread_right",
+   5.3
+  ],
+  [
+   "gear_cam_right",
+   3.7
+  ],
+  [
+   "coupler_right",
+   1.4
+  ],
+  [
+   "motor_right",
+   10.0
+  ],
+  [
+   "rod_left",
+   21.2
+  ],
+  [
+   "thread_left",
+   5.3
+  ],
+  [
+   "gear_cam_left",
+   3.7
+  ],
+  [
+   "coupler_left",
+   1.4
+  ],
+  [
+   "motor_left",
+   10.0
+  ],
+  [
+   "cross_plate",
+   4.8
+  ],
+  [
+   "body",
+   12.0
+  ],
+  [
+   "tail_ring",
+   6.0
+  ],
+  [
+   "battery",
+   9.0
+  ],
+  [
+   "boards",
+   7.5
+  ],
+  [
+   "wires, solder, switch",
+   4.0
+  ],
+  [
+   "2 springs, line knot, tape, glue, 4 collars and pins",
+   5.0
+  ],
+  [
+   "4 small screws",
+   1.2
+  ]
+ ]
+}

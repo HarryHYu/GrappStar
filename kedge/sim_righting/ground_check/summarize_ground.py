@@ -29,7 +29,9 @@ def case(rows):
     for r in rows: K[kind(r)] = K.get(kind(r), 0) + 1
     gaps = [r["gap"] for r in up if r.get("gap") is not None]; dep = [min(r["depth"]) for r in up if not r.get("stone")]
     q = lambda v, p: round(sorted(v)[min(len(v) - 1, int(p * len(v)))], 1) if v else None
-    return dict(n=n, ok=ok, pct=round(100 * ok / n, 1), wilson95=wilson(ok, n), upright=(U := sum(r["tiltG"] < 45 and r["gone"] <= FAR for r in up)), upright_pct=round(100 * U / n, 1), upright_wilson95=wilson(U, n), said_upright=len(up), ends=dict(sorted(K.items(), key=lambda x: -x[1])),
+    over = lambda k: sum((r.get(k) if r.get(k) is not None else r["tiltG"]) > 20 for r in up)   # false "upright": accepted, but the belly is more than 20 degrees off the ground
+    low = [(r, a, m) for r in rows for a, m in r.get("rolls", []) if a < 42 and m > a + 3]        # arm rolls that began under 42 degrees and first got worse (only the newer runs store them)
+    return dict(n=n, ok=ok, pct=round(100 * ok / n, 1), wilson95=wilson(ok, n), upright=(U := sum(r["tiltG"] < 45 and r["gone"] <= FAR for r in up)), upright_pct=round(100 * U / n, 1), upright_wilson95=wilson(U, n), said_upright=len(up), false_upright=over("tiltG"), false_upright_soil_under_it=over("tiltL"), false_upright_not_drilled_in=sum(r["tiltG"] > 20 and not r["ok"] for r in up), starts_under_42_that_got_worse=len(low), of_these_false_upright=sum(r["why"] == "upright" and r["tiltG"] > 20 for r, _, _ in low), ends=dict(sorted(K.items(), key=lambda x: -x[1])),
                 arms_reach_both=sum(all(v is not None for v in r["reach"]) for r in up), one_drill_hangs_over_5mm=sum(1 for r in up if r.get("gap") is None or r["gap"] > 5), gap_mm=dict(median=q(gaps, .5), p95=q(gaps, .95), max=q(gaps, 1)),
                 shallower_drill_mm=dict(p05=q(dep, .05), median=q(dep, .5)), arm_deg_needed_max=max((max(v for v in r["reach"] if v is not None) for r in up if any(v is not None for v in r["reach"])), default=None),
                 time_s=dict(median=round(st.median(r["t"] for r in rows), 1), max=round(max(r["t"] for r in rows), 1)), moves=round(sum(r["moves"] for r in rows) / n, 1), on_back_at_first=sum(r["rest"] > 120 for r in rows),
@@ -49,12 +51,34 @@ D = json.load(open(OUT))["cases"]
 def line(k, c): print(f"{k:42s} up {c['upright']:3d}  ok {c['ok']:4d}/{c['n']:<4d} {c['pct']:5.1f} %  ({c['wilson95'][0]:.0f} to {c['wilson95'][1]:.0f})  hang>5 {c['one_drill_hangs_over_5mm']:3d}  gap med {c['gap_mm']['median']} max {c['gap_mm']['max']}  leg stuck {c['leg_stuck']}  {c['ends']}")
 
 
+VERS = [("", "4.7"), ("v48_", "4.8"), ("noisy_", "4.8, shaking sensor")]
+
+
+def add(ks):   # several cases together
+    cs = [D[k] for k in ks if k in D]; t = {x: sum(c[x] for c in cs) for x in ("n", "ok", "upright", "said_upright", "false_upright", "false_upright_soil_under_it", "false_upright_not_drilled_in", "starts_under_42_that_got_worse", "of_these_false_upright")}; return t
+
+
+def slopes(pre, kinds, lo, hi):   # all smooth ground cases of one version between two slopes
+    out = []
+    for k in D:
+        v = "v48_" if k.startswith("v48_") else "noisy_" if k.startswith("noisy_") else "" if not k.startswith("noisy") else None
+        if v != pre: continue
+        p = k[len(v):].split("_"); p = ["slope"] + p if p[0] == "loam" else p
+        if p[0] in kinds and len(p) == 4 and p[1] in ("loam", "drysand") and lo <= int(p[2]) <= hi: out.append(k)
+    return out
+
+
 if __name__ == "__main__":
     for k, c in D.items(): line(k, c)
-    n = lambda pre: [c for k, c in D.items() if k.startswith(pre)]
-    for name, pre in [("present program, slopes loam", "slope_loam"), ("proposal, slopes loam", "fixQ_loam")]:
-        print(name); print("slope  " + "".join(f"{d:>12d}" for d in [0, 45, 90, 135, 180]) + "        all directions")
-        for s in [0, 5, 10, 15, 20, 25, 30, 35]:
-            cs = [D.get(f"{pre}_{s}_{d}") for d in [0, 45, 90, 135, 180]]; w = [1, 2, 2, 2, 1]; h = [c for c in cs if c]; o, t = sum(c["ok"] for c in h), sum(c["n"] for c in h)
-            print(f"{s:5d}  " + "".join(f"{c['pct']:12.0f}" if c else " " * 12 for c in cs) + (f"     {o}/{t}  {wilson(o, t)}" if t else ""))
+    row = lambda t: f"{t['ok']:5d}/{t['n']:<5d} {100 * t['ok'] / t['n']:5.1f} % {str(wilson(t['ok'], t['n'])):14s} up {t['upright']:4d}  false {t['false_upright']:3d} (soil {t['false_upright_soil_under_it']}, not drilled in {t['false_upright_not_drilled_in']})  under 42 and worse {t['starts_under_42_that_got_worse']}, false {t['of_these_false_upright']}" if t["n"] else "-"
+    print("\nALL TOGETHER, smooth ground (loam and dry sand)")
+    for lo, hi in [(0, 5), (0, 10), (0, 15), (0, 0), (5, 5), (7, 7), (8, 8), (10, 10), (12, 12), (15, 15), (20, 20), (25, 25), (30, 30), (35, 35)]:
+        for kinds in (("slope", "thrown"), ("slope",), ("thrown",)):
+            for pre, v in VERS: print(f"{lo:2d} to {hi:2d}  {'+'.join(kinds):13s} {v:20s} {row(add(slopes(pre, kinds, lo, hi)))}")
+    print("\nROUGH GROUND")
+    for g in ("rough_bumps_50_5 rough_bumps_100_5 rough_bumps_200_5", "rough_bumps_50_10 rough_bumps_100_10 rough_bumps_200_10", "rough_bumps_50_20 rough_bumps_100_20 rough_bumps_200_20", "rough_bumps_100_40 rough_bumps_200_40", "rough_stone_20 rough_stone_40 rough_stone_60", "rough_furrow_rut_40_deep__150_apart rough_furrow_furrow_60_deep__250_apart rough_furrow_furrow_100_deep__400_apart", "rough_wall_flank_0 rough_wall_flank_30", "rough_wall_nose_0 rough_wall_nose_30", "rough_wall_tail_0 rough_wall_tail_30", "rough_wall15_0 rough_wall15_20"):
+        for pre, v in VERS: print(f"{g[:32]:34s} {v:20s} {row(add([pre + k for k in g.split()]))}")
+    print("\nALL RUNS OF ONE KIND")
+    for g in ("rough_", "soil_", "motor_", "battery_", "line_"):
+        for pre, v in VERS: print(f"{g:10s} {v:20s} {row(add([k for k in D if k.startswith(pre + g)]))}")
     print("runs", sum(c["n"] for c in D.values()))

@@ -38,6 +38,8 @@ M("danger", "Danger now", [
     ("*It smokes, hisses, swells or burns", "t_batt", "x_fire"),
     ("*The launcher is drawn and something is wrong", "l_bar", "x_drawn"),
     ("*The big motor does not stop, or starts by itself", "l_motor", "x_run"),
+    ("*I hold the hand crank and it does not turn light", "w_gears", "x_crank"),
+    ("*The hand crank slipped out of my hand", "w_gears", "x_slip"),
     ("*A finger, hair or cloth is caught", "w_gears", "x_caught"),
     ("*Somebody is hurt", None, "x_hurt"),
     ("*A spring broke or came off", "l_spring", "x_spring"),
@@ -56,6 +58,14 @@ E("x_run", "Everybody back, behind the launcher, at once", [
     "Pull the string of the yellow plug.", "No string? Wait until it has <b>just shot</b>. Then go in from behind and pull the yellow plug.",
     "Do not use it again before the motor driver is changed or checked."],
     [("CE", "a drawn launcher after about 1 second, one with the sled at the front after about 7 seconds")], kind="stop", pic="l_who", still="x_drawn")
+S("x_crank", "Keep holding the crank. Do not bring it up", ["The brake does not hold. If you let go, the springs hit it about three times as hard as they pull.", "Everybody else behind you. Nobody in front.",
+    "Is the heavy crate on the board? Then <b>push on, over the top and right round, until it shoots.</b>", "No crate on it? Keep holding and call the adult. The crank can lift the launcher.", "Then look: the sled is at the front. Only now let go.", "Springs off. Glasses and glove on."],
+    "xk1", [("L4", "Keep holding, do not bring it up. Push on, over the top and right round, until it shoots (the heavy crate must be on the board for that), then springs off."), ("L4", "hit the brake about three times as hard as they pull")], "spring", btn="It has shot. The springs are off", pic="w_gears")
+S("x_slip", "Stay behind. Finish this shot with slow hands", ["The springs fell back a little and hit the brake hard. That is nearly all it can take.", "Nobody in front. The dummy still lies in it? Then finish the shot, slowly. Never let go again.", "The handle does not turn light? Go back and tap <b>I hold the hand crank and it does not turn light</b>.", "It has shot, the sled is at the front: springs off.", "Not sure if it can hold? Hands off, everybody back, ask for help."],
+    "xk1", [("L4", "Finish that shot with slow hands, springs off, take the gears out")], "spring", btn="It has shot. The springs are off", pic="w_gears")
+E("xk1", "No spring goes on before you have looked inside", ["Springs off, crank off. Take the gears out.", "Look with a torch: the teeth, the <b>two small keys</b>, and the rib of the gear's axle. White, bent or cracked: new part.", "Put it together again as on the building sheet. Then the pull test with 5, 10 and 15 kg (tap What next)."],
+    [("L4", "look at the teeth, the two keys and the axle's rib before you draw again")], risk="spring", pic="w_brake", kind="stop", still="lbp")
+N["xk1"].update(sl="What next")
 E("x_caught", "Pull the yellow plug, then the battery", [
     "Never turn the motor to get free.", "<b>Sled at the front:</b> an adult pulls the two bits of filament out of the small gear. Now the gears turn by hand.",
     "Hair or cloth: cut it.", "<b>Sled not at the front:</b> leave the bits in, take nothing off the launcher, call 000."],
@@ -94,7 +104,7 @@ S("ld_in", "Red bar in, from the left", ["One adult goes, from behind, and stand
 S("ld_nobar", "No bar. No hand goes near the rail", ["No window is free: nobody touches the rail, the springs, the gears or the crank.", "Do not force the bar. Do not turn the crank to make room for it.", "Everybody stays 2 m away and behind."], "ld_motn",
     [("BB", "No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it.")], "spring", btn="Everybody stands back")
 Q("ld_mot", "Does the big motor still work?", ["No burnt smell, the 20 A fuse is whole, the screen still shows moving numbers.", "Turning by hand crank, without a motor? Then answer No."], "ld_shoot", "ld_hand", "ld_hand",
-    [("H2", "Try to find the fault. If the motor runs again: bar out, everybody away, shoot as usual.")], pic="l_motor")
+    [("H2", "Try to find the fault. If the motor runs again: bar out, everybody away, shoot.")], pic="l_motor")
 Q("ld_motn", "Does the big motor still work?", ["No burnt smell, the 20 A fuse is whole, the screen still shows moving numbers.", "Turning by hand crank, without a motor? Then answer No.", "Without the red bar no hand may go near. Only the motor can empty it now."], "ld_shoot", "ask_s", "ask_s",
     [("H2", "No window is free there: no hand goes near. Everybody out, ask for help in the chat.")], pic="l_motor")
 E("ld_shoot", "Empty it with one shot, by motor", ["Look from 2 m: is the dart or the dummy in the launcher and tied to the rope? <b>Never shoot it empty.</b>", "The space in front is free: 20 m long, 10 m wide. Glasses on.",
@@ -207,8 +217,8 @@ Q("pg1", "Did you cut the thin lip off the edge that lay on the plate?", "The fi
 E("pg1e", "Cut the lip off, nothing more", ["Once round with the knife at a slant.", "Turn the two parts in each other a few times.", "Never file gear teeth because of a tight hole. No hammer."], [("B1", "Scrape, file and sand nothing else."), ("B1", "Never the gear teeth.")], pic="p_lip", still="pg2")
 Q("pg2", "Is it tight in ONE place only?", "Tight everywhere, or so loose that a part moves by more than 1 mm: answer No.", "pg2e", "pg3", "pg3", [("B1", "Red edge once more.")], pic="w_brake")
 E("pg2e", "Scrape that edge once more", ["Scrape, then turn the two parts in each other a few times.", "Look for threads of plastic and bits of rim between teeth."], [("B1", "Then turn the two parts in each other a few times.")], still="pg3")
-Q("pg3", "Is it the steel ring (one-way bearing)?", "The steel ring must go in with your thumbs, its slot over the rib of the gear.", "pg3e", "pg4", "pg4", [("B1", "in with your thumbs, no hammer")], pic="w_brake")
-E("pg3e", "Slot over the rib, then thumbs", ["Turn the ring until its slot sits over the rib.", "Scrape where the ring goes in. Never file the teeth.", "Still not: stop, photo. A forced ring does not hold the springs later."], [("B1", "Scrape the seat, never the teeth."), ("B1", "This is the brake that holds the springs later.")], pic="w_brake", still="pg4")
+Q("pg3", "Is it the steel ring (one-way bearing)?", "The steel ring must go in with your thumbs, its slot over the nose of the small loose key.", "pg3e", "pg4", "pg4", [("B1", "in with your thumbs, no hammer")], pic="w_brake")
+E("pg3e", "Slot over the nose of the key, then thumbs", ["A small loose key sits in the pocket of the gear. Its wide nose does not go into the slot of the ring? Turn the key round.", "Turn the ring until its slot sits over the nose.", "Scrape where the ring goes in. Never file the teeth.", "Still not: stop, photo. A forced ring does not hold the springs later."], [("B1", "Scrape the seat, never the teeth."), ("B1", "This is the brake that holds the springs later.")], pic="w_brake", still="pg4")
 E("pg4", "Tight everywhere? That is the printer, not you", ["Do not file, do not scale the file, <b>do not print the next plate</b>.", "Bambu Studio, Quality, Precision: X-Y contour compensation <b>-0.05</b>, X-Y hole compensation <b>0.05</b>.", "Print only the round bearing plate again and try it. It fits: use the same two numbers for every plate.", "Still tight, or a part moves by more than 1 mm: stop. Photo of the two parts with a ruler beside them, send it."],
     [("B1", "That is the printer, not you. Do not file."), ("B1", "use the same two numbers for every plate")], kind="stop")
 
@@ -239,7 +249,7 @@ Q("pt2", "Squeeze a soft part flat. Is it round again at once, without a split?"
 E("pt3", "The part is good. Take the threads off", ["Pull thin threads off with your fingers, cut thick ones with scissors.", "The long flat side of the two soft fingers must be smooth: it rubs on the drum."], [("B1", "Pull off thin strings.")], kind="ok", still="pt4")
 E("pt4", "The plastic was wet or too cold", ["Dry the roll.", "Print the part again. Do not use a split bumper: it stops the sled at every shot."], [("B1", "dry the roll, print again")], pic="p_soft")
 
-Q("pw1", "Is it much lighter than the sheet says?", ["First launcher plate, all seven parts: about 360 g. Under 300 g is wrong.", "Dummy dart: 255 g, 10 g more or less."], "pw1y", "pw1n", "pw1y", [("B1", "About 360 g."), ("B1", "255 g, 10 g more or less.")], pic="p_light")
+Q("pw1", "Is it much lighter than the sheet says?", ["First launcher plate, all nine parts: about 360 g. Under 300 g is wrong.", "Dummy dart: 255 g, 10 g more or less."], "pw1y", "pw1n", "pw1y", [("B1", "About 360 g."), ("B1", "255 g, 10 g more or less.")], pic="p_light")
 E("pw1y", "The inside was not printed full", ["Dart and launcher parts are printed solid: infill 100 %.", "Look at the setting before you print anything else.", "Dummy dart too light: print it again, else the distances are wrong.", "Make nothing lighter by yourself."],
     [("B1", "not printed full. Stop."), ("SH", "Make nothing lighter by yourself: every part stays at 100 %")])
 E("pw1n", "This is fine", "A few grams more or less do no harm.", [("B1", "255 g, 10 g more or less.")], kind="ok")

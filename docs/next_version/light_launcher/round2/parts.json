@@ -1,7 +1,7 @@
 {
  "rail_rear": {
   "number": 1,
-  "grams": 86.0,
+  "grams": 85.2,
   "size": [
    247,
    52,
@@ -11,9 +11,9 @@
  },
  "rail_front": {
   "number": 1,
-  "grams": 98.6,
+  "grams": 69.8,
   "size": [
-   247,
+   169,
    80,
    24
   ],
@@ -21,10 +21,10 @@
  },
  "splice": {
   "number": 2,
-  "grams": 4.1,
+  "grams": 4.5,
   "size": [
    64,
-   4,
+   7,
    14
   ],
   "bodies": 1
@@ -41,7 +41,7 @@
  },
  "pusher": {
   "number": 1,
-  "grams": 16.8,
+  "grams": 16.7,
   "size": [
    54,
    18,
@@ -51,9 +51,9 @@
  },
  "hook_block": {
   "number": 1,
-  "grams": 8.0,
+  "grams": 7.7,
   "size": [
-   29,
+   28,
    52,
    12
   ],
@@ -61,11 +61,21 @@
  },
  "hook": {
   "number": 2,
-  "grams": 6.8,
+  "grams": 6.4,
   "size": [
    38,
    8,
    45
+  ],
+  "bodies": 1
+ },
+ "hook_pin": {
+  "number": 1,
+  "grams": 2.3,
+  "size": [
+   18,
+   55,
+   8
   ],
   "bodies": 1
  },
@@ -91,37 +101,37 @@
  },
  "red_bar": {
   "number": 1,
-  "grams": 31.9,
+  "grams": 29.2,
   "size": [
    8,
    176,
-   62
+   46
   ],
   "bodies": 1
  },
  "rear_foot": {
   "number": 1,
-  "grams": 24.9,
+  "grams": 44.2,
   "size": [
-   36,
+   73,
    80,
-   33
+   44
   ],
   "bodies": 1
  },
  "front_leg": {
   "number": 1,
-  "grams": 72.7,
+  "grams": 56.8,
   "size": [
    24,
-   134,
-   228
+   92,
+   190
   ],
   "bodies": 1
  },
  "winch_box": {
   "number": 1,
-  "grams": 59.2,
+  "grams": 60.2,
   "size": [
    96,
    32,
@@ -171,7 +181,7 @@
  },
  "line_tray": {
   "number": 1,
-  "grams": 24.5,
+  "grams": 26.6,
   "size": [
    68,
    62,

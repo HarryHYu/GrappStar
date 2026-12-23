@@ -210,7 +210,7 @@ def tempo(D, k, t0=0.0):
 
 def far_machine(D, fast, d, drag=True):
     """the winch of the launcher some metres away: the wiper motor, its gears, and the block that slides over the soil (in the second version: the wheels). High notes get lost on the way"""
-    F, n, t, r = D.F, D.n, D.t, D.r; high = fast ** 0.45; B = big_bodies(); wheel, main, rov = F.J("motor_wheel", t), F.J("drum_main", t), F.rover(t); vw = np.abs(speed(wheel, 0.03)) / 360; vr = np.abs(speed(rov, 0.05)) / 1000; pd = np.array([F.pan(scene((q - 60.0, 100.0, 0.0), F.o)) for q in rov[::4800]]); pan = float(pd[:, 0].mean()); far = np.interp(np.arange(n), np.arange(len(pd)) * 4800, pd[:, 1]); pull = F.S("tension_n", t) / 40.0; fade = far.min() / far
+    F, n, t, r = D.F, D.n, D.t, D.r; high = fast ** 0.45; B = big_bodies(); wheel, main, rov = F.J("motor_wheel", t), F.J("drum_main", t), F.rover(t); vw = np.abs(speed(wheel, 0.03)) / 360; vr = np.abs(speed(rov, 0.05)) / 1000; pd = np.array([F.pan(scene((q - 60.0, 100.0, 0.0), F.o), i * 4800 / SR) for i, q in enumerate(rov[::4800])]); pan = float(pd[:, 0].mean()) if not F.env.get("CAMS") else np.interp(np.arange(n), np.arange(len(pd)) * 4800, pd[:, 0]); far = np.interp(np.arange(n), np.arange(len(pd)) * 4800, pd[:, 1]); pull = F.S("tension_n", t) / 40.0; fade = far.min() / far
     w = smooth(vw / fast * WORM * high * (1 - 0.18 * pull), 0.03); y = L.loud(conv(motor(w, r, 12, 1, 37.5 * high, tone=1.8, hiss=0.5), L.wiper_case()) * (0.6 + 0.4 * pull), 0) + 0.55 * L.loud(mesh(teeth(wheel, 16, 0.4 + 0.6 * pull, r, ref=40.0) + 0.6 * teeth(main, 30, 0.4 + 0.6 * pull, r, ref=40.0), mix((B["gear"], 1.0), (B["stand"], 1.0), (B["row"], 0.6)), r, 0.0004), 0); D.run(lp(y, 3200, 1) * fade, d, pan)
     if drag and vr.max() > 0 and F.name.endswith("2"): rolling(D, rov / 1000, pan, fade, d + 2)
     elif drag and vr.max() > 0: s = soil(smooth(vr * 420, 0.03), r, 0.7, pan, 0.18, 2.4, 1.3, 0.8); D.run2(np.stack([lp(s[:, h], 1700, 1) for h in (0, 1)], -1) * fade[:, None], d - 2)
@@ -232,15 +232,37 @@ def f_pull(kind=None):
     return D
 
 
+def lets_go(D, upto=None):
+    """the drills turn back and lift out, the dart sits down, the arms fold to their stops. upto: film second after which the dart's angle is no longer looked at (it is lifted up later)"""
+    F, n, t, r = D.F, D.n, D.t, D.r; H = hull(); T0, R0 = F.at(F.e["release0"]), F.at(F.e["reel0"]); drills(D, "b", 0.62, True, -31, -16); pod = F.J("dart_pod_L", t); vp = np.abs(speed(pod, 0.03)); arm_motor(D, 118.0 * smooth(np.clip(vp / 14.0, 0, 1.8) ** 0.5 * (vp > 1.5), 0.04), -32)
+    pit = lean(F, t if upto is None else np.minimum(t, upto)); D.run2(soil(smooth(35 * np.abs(speed(pit, 0.03)), 0.02), r, 0.45, 0.0, 0.25, 1.7, 0.6, 0.25), -24); sits = first((pit < 0.15) & (t > T0), t, 1.2); D.put(sits, thump(104, 0.15, r, 0.6), -15); D.put(sits, knock(0.0012, H, r), -16); home = first((pod < 0.25) & (t > T0), t)
+    for q, p, d in ((0.0, 0.10, -8), (0.021, -0.10, -10)): y, s = click((0.034, 0.019, 0.012), "PPA-CF", H, r, 0.9); D.put(home + q, y, d, p, s)
+    return H, T0, R0, sits, home
+
+
 def g_home(kind=None):
     """the drills turn back and lift out, the dart sits down, the arms fold to their stops; then the winch, and the dart slides over the soil away from us"""
-    D = anchor_scene("g_home"); F, n, t, r = D.F, D.n, D.t, D.r; H = hull(); T0, R0 = F.at(F.e["release0"]), F.at(F.e["reel0"]); drills(D, "b", 0.62, True, -31, -16); pod = F.J("dart_pod_L", t); vp = np.abs(speed(pod, 0.03)); arm_motor(D, 118.0 * smooth(np.clip(vp / 14.0, 0, 1.8) ** 0.5 * (vp > 1.5), 0.04), -32)
-    pit = lean(F, t); D.run2(soil(smooth(35 * np.abs(speed(pit, 0.03)), 0.02), r, 0.45, 0.0, 0.25, 1.7, 0.6, 0.25), -24); sits = first((pit < 0.15) & (t > T0), t, 1.2); D.put(sits, thump(104, 0.15, r, 0.6), -15); D.put(sits, knock(0.0012, H, r), -16); home = first((pod < 0.25) & (t > T0), t)
-    for q, p, d in ((0.0, 0.10, -8), (0.021, -0.10, -10)): y, s = click((0.034, 0.019, 0.012), "PPA-CF", H, r, 0.9); D.put(home + q, y, d, p, s)
+    D = anchor_scene("g_home"); F, n, t, r = D.F, D.n, D.t, D.r; H, T0, R0, sits, home = lets_go(D)
     ten = F.S("tension_n", t); D.run(hp(string(smooth(0.5 / 1.6 * np.sqrt(np.maximum(ten, 0.4) / 0.00062), 0.03), 0.002 * np.abs(r.standard_normal(n)) * (ten > 3), r, 30, 0.5, 8.0), 260), -52); far_machine(D, tempo(D, "motor_wheel", R0), -28, False)
     q = t[::480]; x = np.array([(F.m.dart(b) @ [75.0, 0, -21, 1])[:3] for b in F.tm(q)]); pd = np.array([F.pan(scene(p, F.o)) for p in x]); v = np.abs(speed(np.interp(t, q, x[:, 0]), 0.03)) / 1000 * np.clip((t - R0) / 0.012, 0, 1); d, p = np.interp(t, q, pd[:, 1]), np.clip(np.interp(t, q, pd[:, 0]), -1, 1); s = soil(smooth(1500 * v * np.exp(0.55 * slow(n, 0.075, r) + 0.35 * slow(n, 0.24, r)), 0.006), r, 0.40, p, 0.10, 1.9, 0.8, 0.45); s = s + 0.35 * np.stack([conv(s[:, h], H) for h in (0, 1)], -1); D.run2(s * (d.min() / d)[:, None] ** 0.8, -20); a = R0 + 0.15
     while a < F.sec + 0.3: i = min(int(a * SR), n - 1); D.put(a, knock(r.uniform(0.0004, 0.0012), H, r, 0.3), r.uniform(-25, -16) + 16 * np.log10(d.min() / d[i]), p[i]); a += r.uniform(0.07, 0.24)          # stones and lumps under the hollow shell
     D.put(R0 + 0.03, knock(0.0014, H, r), -15); D.log = [(T0, "drills turn back"), (sits, "dart sits down"), (home, "arms folded"), (R0, "winch pulls")]; return D
+
+
+def g_home3(kind=None):
+    """the same beginning; the second camera stands beside the rover: the dart slides up to it, its tail goes up and the nose drags behind, it hangs, goes over the roller, falls into the rail and slides back to its place"""
+    D = anchor_scene("g_home"); F, n, t, r = D.F, D.n, D.t, D.r; e, HI, c = F.e, F.env["H"], F.env["c"]; H, T0, R0, sits, home = lets_go(D, F.at(e["reel0"])); lift, hang, seat = F.at(HI.lift0), F.at(HI.t1), F.at(e["seated"]); B = big_bodies()
+    ten = F.S("tension_n", t); D.run(hp(string(smooth(0.5 / 1.6 * np.sqrt(np.maximum(ten, 0.4) / 0.00062), 0.03), 0.002 * np.abs(r.standard_normal(n)) * (ten > 3), r, 30, 0.5, 8.0), 260), -52); far_machine(D, tempo(D, "motor_wheel", R0), -27, False)
+    q = np.arange(n // 240 + 2) / 200.0; M_ = [HI.dart(b) for b in F.tm(q)]; way = np.array([(m @ [75.0, 0, 0, 1])[:3] for m in M_]); pd = np.array([F.pan(scene(p, F.o), a) for p, a in zip(way, q)]); px, d = np.clip(np.interp(t, q, pd[:, 0]), -1, 1), np.interp(t, q, pd[:, 1]); near = (d.min() / d) ** 0.8; k = int(np.searchsorted(q, c))
+    def fast(x):                                                                    # how fast something goes in the film (m/s); where the film jumps to the second camera nothing moves
+        v = np.abs(np.gradient(x, q, axis=0)); v = v if v.ndim == 1 else np.linalg.norm(v, axis=1); v[k - 2:k], v[k:k + 3] = v[k - 3], v[k + 3]; return smooth(np.interp(t, q, v), 0.03) / 1000
+    v = fast(np.array([m[0, 3] for m in M_])) * np.interp(t, [R0, R0 + 0.012, lift, hang - 0.12, hang], [0, 1, 1, 0.5, 0]); s = soil(smooth(1500 * v * np.exp(0.55 * slow(n, 0.075, r) + 0.35 * slow(n, 0.24, r)), 0.006), r, 0.40, px, 0.10, 1.9, 0.8, 0.45); s = s + 0.35 * np.stack([conv(s[:, h], H) for h in (0, 1)], -1); D.run2(s * near[:, None], -20); a = R0 + 0.15
+    while a < lift + 0.3: i = int(a * SR); D.put(a, knock(r.uniform(0.0004, 0.0012), H, r, 0.3), r.uniform(-25, -16) + 20 * np.log10(near[i]), px[i]); a += r.uniform(0.07, 0.24)          # stones and lumps under the hollow shell
+    D.put(R0 + 0.03, knock(0.0014, H, r), -15); at = lambda x: float(px[int(x * SR)]); put_soil(D, hang, soil(np.interp(np.arange(int(0.7 * SR)) / SR, [0, 0.03, 0.2, 0.7], [140, 80, 14, 2]), r, 0.4, at(hang), 0.2, 1.7, 0.2, 0.2), -23); D.put(hang, creak(0.10, r, 45, 80, H), -25, at(hang))          # the nose leaves the ground, crumbs fall
+    tilt = np.interp(F.tm(t), F.m.t, F.m.states["dart_pitch_deg"]); up = t > hang + 0.05; touch = first(up & (np.abs(tilt) < 89), t); lies = first((t > touch) & (np.abs(tilt - 34.0) < 0.5), t); slide = fast(way)          # from here on the same sounds as in m_glass_launcher
+    D.put(touch, knock(0.0012, mix((H, 1.0), (B["rail"], 0.4)), r, 0.3), -17, at(touch)); D.put(lies, knock(0.0008, mix((H, 1.0), (B["rail"], 0.9)), r, 0.3), -11, at(lies)); D.put(lies + 0.045, knock(0.0006, mix((H, 0.7), (B["rail"], 1.0)), r, 0.3), -17, at(lies))
+    D.run(conv(D.noise(lambda f, q: hump(f, 800.0, 8, 8)), H) * smooth(np.clip(slide / 0.5, 0, 1.3) * np.interp(t, [touch, touch + 0.02, lies, lies + 0.02, seat, seat + 0.01], [0, 0.45, 0.45, 1, 1, 0]), 0.008), -31, px); y, z = click((0.141, 0.052, 0.006), "PPA-CF", mix((B["rail"], 1.0), (H, 0.8)), r, 0.8); D.put(seat, y, -8, at(seat), z)
+    D.log = [(T0, "drills turn back"), (sits, "dart sits down"), (home, "arms folded"), (R0, "winch pulls"), (c, "second camera"), (lift, "tail goes up"), (hang, "dart hangs"), (touch, "dart at the roller"), (lies, "dart in the rail"), (seat, "dart seated")]; return D
 
 
 # ------------------------------------------------------------------------------------------------ h, i the two machines go together
@@ -359,6 +381,7 @@ def i_build_launcher(kind=None): return building("i_build_launcher")
 def turn_dart(kind=None): return Desk("turn_dart")
 def turn_launcher(kind=None): return Desk("turn_launcher")
 FILMS = {f.__name__: f for f in (turn_dart, turn_launcher, a_draw, b_shot, c_flight, d_righting, e_drills, f_pull, g_home, h_build_dart, i_build_launcher, j_gears, k_glass, m_glass_launcher)}
+LATER = {f.__name__: f for f in (g_home3,)}          # later versions of a film that show something else, so they have sounds of their own; all others are made like the first version
 
 
 # ------------------------------------------------------------------------------------------------ the finished track of one film
@@ -378,7 +401,7 @@ def air(n, at=0.0):
 def sounds(name, kind=None, parts=None):
     """the sounds of a film in their place (echo), made as loud as they belong"""
     one = C.first_of(name); _NOW[one] = name
-    try: D = FILMS[one](kind)
+    try: D = (LATER.get(name) or FILMS[one])(kind)
     finally: _NOW.pop(one)
     X = D.X
     if parts is not None: parts.extend(D.log)

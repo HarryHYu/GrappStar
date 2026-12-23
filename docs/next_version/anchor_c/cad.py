@@ -7,9 +7,9 @@ from shapely.ops import unary_union
 from shapely import affinity as af
 RHO=1.24e-3   # g/mm3 PLA (PPA-CF 1.17e-3)
 def par(s=1.0, plate=None, arm=None):
-    return dict(s=s, L=160*s, W=156*s, ang=29., Ls=225*s, xb=.25*160*s, rear=.02, tip=.12,
-      tp=plate or max(1.8,2.4*s**.7), ta=arm or max(3.6,4.5*s**.5), tc=6.*s**.5, strip=26*s, hs=26*s, he=max(10,11*s),
-      s0=24*s, s1=56*s, toe=14*s, toeh=10*s, front=24*s, rib=max(2.4,3.6*s), ribh=11*s, hornx=30*s, horny=148*s, hornw=9*s, eye=4.2, clr=.35)
+    return dict(s=s, L=168*s, W=166*s, ang=30., Ls=225*s, xb=40*s, rear=.02, tip=.025, mid=(.6,.42), edge=.4, bevel=5*s,
+      tp=plate or max(1.8,2.3*s**.7), ta=arm or max(3.6,4.5*s**.5), tc=6.*s**.5, strip=26*s, hs=26*s, he=max(10,11*s),
+      s0=24*s, s1=56*s, toe=14*s, toeh=10*s, front=24*s, rib=max(2.4,3.6*s), ribh=11*s, hornx=30*s, horny=155*s, hornw=9*s, eye=4.2, clr=.35)
 def arm2d(p):
     a=np.radians(p['ang']); x0=p['xb']; e=np.array([x0+p['Ls']*np.cos(a),p['Ls']*np.sin(a)])
     d=np.array([np.cos(a),np.sin(a)]); n=np.array([-d[1],d[0]]); r=np.array([x0,6*p['s']])
@@ -28,13 +28,18 @@ def arm2d(p):
     return g.difference(Point(*e).buffer(p['eye']/2)).difference(Point(p['s1']+p['front']*.6,2.2*p['s']+1.4).buffer(1.1)).difference(Point(p['hornx'],p['horny']).buffer(1.6)), e
 def outline(p):
     L,W=p['L'],p['W']; w=W/2; t=W*p['tip']/2; r=p['rear']*L
-    return Polygon([(0,-w),(r,-w),(L,-t),(L,t),(r,w),(0,w)])
+    m,q=p['mid'][0]*L,p['mid'][1]*w       # a point on the side edge; .42 is a straight side, more is a leaf shape (then it rests on its belly when it lies on the side, nose in the air)
+    return Polygon([(0,-w),(r,-w),(m,-q),(L,-t),(L,t),(m,q),(r,w),(0,w)])
 def blade(p):
     tc=p['tc']; o=outline(p); slotw=p['ta']+2*p['clr']; slot=box(p['s0'],-slotw/2,p['s1'],slotw/2)
     ties=unary_union([Point(p['s1']+p['front']*.6,k*(slotw/2+p['rib']+2.2)).buffer(1.4) for k in (-1,1)])
     E=lambda poly,h,z0: trimesh.creation.extrude_polygon(poly,h).apply_translation([0,0,z0])
     st=box(3.3*p['s'],-p['strip']/2,.663*p['L'],p['strip']/2)
-    parts=[E(o.difference(slot).difference(ties),p['tp'],-tc), E(st.difference(slot).difference(ties),tc,-tc)]
+    # plate with a bevelled front edge: bed side full size and only `edge` thick, top side pulled in
+    top=o.buffer(-p['bevel'],join_style=2).union(box(0,-p['W']/2,p['bevel']*1.5,p['W']/2)).intersection(o).convex_hull
+    lo,hi=E(o,p['edge'],-tc),E(top,p['tp'],-tc); plate_=trimesh.convex.convex_hull(np.vstack([lo.vertices,hi.vertices]))
+    plate_=trimesh.boolean.difference([plate_]+[E(q,40,-20) for q in [slot,*ties.geoms]],engine='manifold')
+    parts=[plate_, E(st.difference(slot).difference(ties),tc,-tc)]
     for k in (-1,1):                                        # two ribs hold the arm upright and stiffen the blade
         y0=k*(slotw/2); y1=k*(slotw/2+p['rib'])
         prof=Polygon([(4*p['s'],-tc),(.95*p['L'],-tc),(.95*p['L'],-tc+p['tp']+1),(.60*p['L'],p['ribh']*.75),(p['s1'],p['ribh']),(p['s0'],p['ribh']*.6),(4*p['s'],0)])

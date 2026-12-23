@@ -11,7 +11,7 @@
 | Print next | Do NOT print |
 |---|---|
 | **three drill ends:** `three_drill_ends_PLA.3mf` in this folder, 1.4 h, 21 g. Today's end, the thin core, the two cutting lips. Two sums say the thin core gets in better | **the strong black dart parts:** they have today's drill |
-| road B, only if you can get to dry sand: the scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates:** the next anchor may need another launcher. After 8 January the winch (plate 1) at most |
+| road B, only if you can get to dry sand: the scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates 2 to 7:** the next anchor may need another launcher. On free nights the key test (50 minutes) and plate 1 (the winch) at most |
 
 **The story.** Conrad: "In a dug bed it went in __ of __ times, in ordinary ground __ of __. We measured why: the ground pushes back with __ kilos on a thin rod. We drew a new end: __ of __." Diamond: "Our drill only went into soft soil. We measured why, and tested a new end." **Tell it also if the new end is not better.** "Changed" only if the new one is in the picture.
 

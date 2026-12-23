@@ -1,0 +1,76 @@
+{
+ "pieces": {
+  "stand": {
+   "cm3": 19.2,
+   "g": 23.8,
+   "size": [
+    130.8,
+    94.3,
+    84.0
+   ]
+  },
+  "rod": {
+   "cm3": 13.0,
+   "g": 16.1,
+   "size": [
+    18.5,
+    18.5,
+    102.5
+   ]
+  }
+ },
+ "rod in drill L, free turn before the flats touch, deg": 15.5,
+ "rod in drill R, free turn before the flats touch, deg": 15.5,
+ "overlap_mm3": {
+  "rod in drill L": 0,
+  "drill L in stand": 0,
+  "rod in drill R": 0,
+  "drill R in stand": 0,
+  "rod in stand": 0,
+  "bottle and cap on stand": 0,
+  "pencil in stand": 0,
+  "pencil, drill and rod": 0,
+  "rod in the newest drill (round 10)": 0
+ },
+ "lowest point upright": 0.0,
+ "lowest point leaning": -0.0,
+ "tube end above the ground, leaning": 45.1,
+ "pencil sticks out of the block, mm": 126.6,
+ "pencil's lowest point above the ground, leaning": -0.01,
+ "rod + drill + screw, g": 25.6,
+ "upright, 150 g: weight inside the line of the side feet by mm": 20.5,
+ "upright, 300 g: weight inside the line of the side feet by mm": 20.3,
+ "upright, 600 g: weight inside the line of the side feet by mm": 20.1,
+ "leaning, 212 g: weight inside the pencil foot by mm, at 0 / 40 mm depth": [
+  40.6,
+  66.1
+ ],
+ "leaning, 424 g: weight inside the pencil foot by mm, at 0 / 40 mm depth": [
+  10.8,
+  37.5
+ ],
+ "least room between parts on the plate": 23.0,
+ "plate uses": [
+  45.0,
+  47.0,
+  0.0,
+  175.0,
+  179.0,
+  102.0
+ ],
+ "where rod and drill overlap": "nowhere",
+ "bad edges": 0,
+ "slicer": {
+  "hours": 1.52,
+  "grams": 40.2,
+  "supports": false,
+  "warnings": [
+   "stability issues:",
+   "",
+   "stand",
+   "Low bed adhesion"
+  ],
+  "errors": [],
+  "not_closed": 0
+ }
+}

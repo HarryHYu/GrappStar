@@ -37,7 +37,7 @@
 
 ## 3. The first piece: the short plug with a rib
 
-It is one piece of the launcher's own fit test, with the same settings as the big black plates. The small round 11 plate is plain and soft plastic, so it does not test this. Heating up may come on top of the 44 minutes.
+It is one piece of the launcher's own fit test, with the same settings as the big black plates. The small round 11 plate is plain and soft plastic, so it does not test this. Heating up may come on top of the 44 minutes. **New on 24 December: the older file of this piece had a rib that is too wide for the real bearing. Throw it away and use the one that lies here now.** Its low rib fits both kinds of bearing.
 
 | Look at | Good | If not |
 |---|---|---|
@@ -45,9 +45,9 @@ It is one piece of the launcher's own fit test, with the same settings as the bi
 | Bottom | flat, brim held all round | wash, glue, door closed |
 | Weight without brim | about 10 g | much lighter: plastic did not flow, stop |
 | Try to snap or peel it by hand, gloves on | nothing opens between the layers | dry again; if it stays, send a photo |
-| Push it into the steel one-way bearing, rib in the slot | in by hand, grips one way, turns the other | do not file. Send a photo, one number is changed |
+| Push it into the steel one-way bearing, rib in the slot | in by hand, grips one way, turns the other | scrape the two sides of the rib, never its top. Still tight: do not force it. Send a photo, one number is changed |
 
-All good: next the launcher's black plate, but only when its plain parts have passed their tests. From the fit test 1b do **not** print the piece with the teeth: the program says it has a floating spot.
+All good: next the launcher's black plate, but only when its plain parts have passed their tests. The floating spot in the fit test 1b is repaired in the newer file.
 
 ## 4. Is time or money lost?
 

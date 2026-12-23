@@ -25,37 +25,56 @@
 <polyline points="280.8,164.0 274.4,171.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
 <polyline points="293.6,164.0 287.2,171.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
 <polyline points="306.4,164.0 300.0,171.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
-<polygon points="218.0,163.5 293.9,163.5 305.4,159.4 310.0,152.0 305.4,144.6 293.9,140.5 218.0,140.5" fill="#ffffff" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polygon points="231.8,140.5 292.5,140.5 292.5,135.0 231.8,135.0" fill="#bfbfbf" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
-<polygon points="278.6,155.0 247.4,192.2 245.5,199.3 252.2,196.3 283.5,159.1" fill="#8c8c8c" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
-<polyline points="271.3,157.5 280.1,169.3" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polyline points="266.2,163.6 275.0,175.4" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polyline points="261.1,169.7 269.9,181.4" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polyline points="256.0,175.8 264.8,187.5" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polyline points="250.9,181.9 259.7,193.6" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polyline points="245.7,188.0 254.6,199.7" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polyline points="218.4,152.0 68.0,122.4" fill="none" stroke="#000" stroke-width="1.80" stroke-linejoin="round"/>
-<polyline points="68.0,122.4 59.4,120.7" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
-<polygon points="61.0,112.1 30.4,106.1 27.1,123.4 57.7,129.4" fill="#ffffff" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polygon points="53.1,115.0 36.6,111.8 35.0,120.5 51.5,123.7" fill="#d9d9d9" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
-<polyline points="30.0,108.5 20.5,106.7 18.1,119.2 27.5,121.1" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
-<polyline points="76.0,164.0 76.0,72.0" fill="none" stroke="#000" stroke-width="2.40" stroke-linejoin="round"/>
-<text x="82.0" y="84.0" font-size="11.6" text-anchor="start">stick with a mark</text>
-<polyline points="48.0,164.0 48.0,132.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polygon points="48.0,132.0 46.0,138.1 50.0,138.1" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
-<polygon points="48.0,164.0 50.0,157.9 46.0,157.9" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
-<text x="4.0" y="152.0" font-size="11.6" text-anchor="start">40 cm</text>
-<polyline points="76.0,190.0 218.4,190.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polygon points="218.4,190.0 212.3,188.0 212.3,192.0" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
-<polygon points="76.0,190.0 82.1,192.0 82.1,188.0" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
-<text x="148.0" y="204.8" font-size="11.6" text-anchor="middle">3 m along the ground</text>
-<polyline points="48.0,56.0 8.0,56.0" fill="none" stroke="#000" stroke-width="2.80" stroke-linejoin="round"/>
-<polygon points="8.0,56.0 15.6,58.5 15.6,53.5" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
-<text x="56.0" y="60.0" font-size="11.6" text-anchor="start">pull slowly, half a kilo more each second</text>
-<polyline points="296.0,112.0 316.0,96.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
-<polygon points="316.0,96.0 308.5,98.8 311.6,102.7" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
-<text x="280.0" y="88.0" font-size="11.6" text-anchor="middle">nose up?</text>
-<text x="256.0" y="230.0" font-size="11.6" text-anchor="middle">arms fully down?</text>
-<polyline points="248.0,218.0 250.0,192.0" fill="none" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
+<polygon points="232.0,162.0 298.0,162.0 308.0,158.4 312.0,152.0 308.0,145.6 298.0,142.0 232.0,142.0" fill="#ffffff" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="244.0,142.0 296.8,142.0 296.8,137.2 244.0,137.2" fill="#bfbfbf" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
+<polygon points="284.7,154.6 257.5,187.0 255.9,193.2 261.8,190.5 288.9,158.2" fill="#8c8c8c" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
+<polyline points="278.3,156.8 286.0,167.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polyline points="273.9,162.1 281.6,172.3" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polyline points="269.5,167.4 277.1,177.6" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polyline points="265.0,172.7 272.7,182.9" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polyline points="260.6,178.0 268.2,188.2" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polyline points="256.1,183.3 263.8,193.5" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polyline points="232.0,152.0 132.0,122.4" fill="none" stroke="#000" stroke-width="1.80" stroke-linejoin="round"/>
+<polyline points="132.0,122.4 123.4,120.7" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polygon points="125.0,112.1 94.4,106.1 91.1,123.4 121.7,129.4" fill="#ffffff" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="117.1,115.0 100.6,111.8 99.0,120.5 115.5,123.7" fill="#d9d9d9" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="94.0,108.5 84.5,106.7 82.1,119.2 91.5,121.1" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polyline points="83.2,112.8 16.0,102.0" fill="none" stroke="#000" stroke-width="1.80" stroke-linejoin="round"/>
+<polyline points="16.0,172.0 16.0,80.0" fill="none" stroke="#000" stroke-width="4.00" stroke-linejoin="round"/>
+<text x="4.0" y="74.0" font-size="11.6" text-anchor="start">stake</text>
+<polyline points="132.0,164.0 132.0,80.0" fill="none" stroke="#000" stroke-width="2.40" stroke-linejoin="round"/>
+<text x="138.0" y="88.0" font-size="11.6" text-anchor="start">stick with a mark at 40 cm</text>
+<polygon points="152.8,126.4 160.8,128.0 160.8,137.6 156.8,142.8 152.8,137.6" fill="#262626" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<text x="166.0" y="120.0" font-size="11.6" text-anchor="start">flag of tape</text>
+<polygon points="32.0,164.0 56.0,164.0 56.0,150.4 32.0,150.4" fill="#ffffff" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="96.0,164.0 120.0,164.0 120.0,150.4 96.0,150.4" fill="#ffffff" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="24.0,150.4 156.8,150.4 156.8,144.4 24.0,144.4" fill="#ffffff" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
+<polyline points="156.8,144.4 156.8,149.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="146.4,144.4 146.4,146.8" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="136.0,144.4 136.0,149.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="125.6,144.4 125.6,146.8" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="115.2,144.4 115.2,149.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="104.8,144.4 104.8,146.8" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="94.4,144.4 94.4,149.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="84.0,144.4 84.0,146.8" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="73.6,144.4 73.6,149.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="63.2,144.4 63.2,146.8" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="52.8,144.4 52.8,149.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="42.4,144.4 42.4,146.8" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="32.0,144.4 32.0,149.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<text x="156.8" y="161.6" font-size="11.6" text-anchor="middle">0</text>
+<text x="4.0" y="186.4" font-size="11.6" text-anchor="start">tape measure on boxes</text>
+<polyline points="132.0,190.0 232.0,190.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="232.0,190.0 225.9,188.0 225.9,192.0" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<polygon points="132.0,190.0 138.1,192.0 138.1,188.0" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<text x="182.0" y="204.8" font-size="11.6" text-anchor="middle">3 m along the ground</text>
+<polyline points="48.0,54.0 8.0,54.0" fill="none" stroke="#000" stroke-width="2.80" stroke-linejoin="round"/>
+<polygon points="8.0,54.0 15.6,56.5 15.6,51.5" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<text x="56.0" y="58.0" font-size="11.6" text-anchor="start">pull slowly, half a kilo more each second</text>
+<polyline points="300.0,116.0 320.0,100.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="320.0,100.0 312.5,102.8 315.6,106.7" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<text x="288.0" y="108.8" font-size="11.6" text-anchor="end">nose up?</text>
+<text x="264.0" y="230.0" font-size="11.6" text-anchor="middle">arms fully down?</text>
+<polyline points="258.0,218.0 260.0,190.0" fill="none" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
 <text x="4.0" y="22.0" font-size="11.6" text-anchor="start">You stand beside the rope, never in line with it.</text>
 </svg>

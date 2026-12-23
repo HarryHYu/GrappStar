@@ -2,6 +2,8 @@
 
 24 December 2026, third version. **Simulated and calculated. Nothing here was printed, thrown or pulled.** Every number is MEASURED (by others), CALCULATED or GUESSED. The first version had a mistake: its simulation began with the nose already 6 cm in the ground, and it left out how hard the soil is. In this third version the blade is flatter (25 degrees instead of 30), see section 5.
 
+**Read this first: a newer scoop made together with team A is in `../one_scoop`. Print that one first.** Two things changed after this page was written. (1) Real garden soil is 2 to 5 times harder than the guess used below (`../soil_hardness`). With the measured values the large scoop digs in 69 % in damp sand, 86 % in a dug bed, 12 % in settled loam. The middle one: 46, 62 and 0 %. So the percentages below are too kind. (2) In team A's simulation a 25 degree blade hardly holds in dry sand. Only a pull can decide.
+
 ## 1. The answer first
 
 ![The two parts and how it lands](img/parts.png)

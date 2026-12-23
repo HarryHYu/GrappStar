@@ -2,6 +2,12 @@
 
 December 2026. **Everything here is calculated or guessed unless it says "measured". Nothing was printed, weighed, thrown or pulled.** It is a tool that throws one blunt, slow garden anchor on a line, and winds the line in again.
 
+> **Do not build this before an adult has asked in writing and has the answer.** The draft letter to the police registry (`docs/safety/LETTER_FIREARMS_REGISTRY.md`) describes the present machine and says "no rubber or elastic band". This one has rubber, so an answer to that letter does **not** cover it. I do not know what the law says about it: the state's law site does not let programs in, so I opened no source. If the adult wants to ask about this design as well, two sentences to add:
+>
+> *"A later version would use four stretched rubber (latex) tubes instead of steel springs, storing at most 12 joules together, to throw the same kind of blunt anchor on a line. The sled would be held by a hook that a small electric motor lifts on a command from a computer: does the rubber, or the hook, change any of your answers, for example because the device is then treated like a slingshot or a similar device, and may it be made at all?"*
+>
+> The words "no rubber or elastic band" and "a gear ... has a gap in its teeth" must then be marked as true only for the present version.
+
 ## 1. The answer first
 
 - **Under 1 kg looks possible: 410 g by the sum, 510 g with a quarter in reserve.** That is with winch, trigger, motor and electronics, without anchor and battery. A Californian university and a space agency built one of 543 g (**measured** [1]), so the number is believable.
@@ -39,7 +45,7 @@ Goal: about 6 J in a 250 g anchor. "Thrower" is without winch and electronics. W
 | Way | Energy per gram | Thrower weighs | Parts cost | Comes back as speed | Verdict |
 |---|---|---|---|---|---|
 | **Rubber tube, pulled** | 2.1 J (C) | **123 g** (C) | A$10 | about 80 % (G) | **winner.** Ages in sun, must be renewed |
-| Steel pull springs, the ones we own | 0.09 J (C) | 248 g (C) | A$0 | about 95 % (G) | **plan B**, very even, never tired |
+| Steel pull springs, the ones we own | 0.09 J (C) | 250 g (C) | A$0 | about 95 % (G) | **plan B**, very even, never tired |
 | Steel spring pushing in a tube | 0.2 J at best (C) | about 220 g (G) | A$20 | 85 %, rubs in the tube (G) | heavier, no gain |
 | Glass or carbon bow | 0.2 J in a simple shape (C) | about 170 g (G) | A$40 | 80 % (G) | 50 cm wide, looks like a weapon |
 | Two spinning wheels | stores 36 J (C) | about 330 g (G) | A$80 | about 40 %, they slip (G) | nothing is loaded until they spin: safest. Two more motors, the line gets in the way |
@@ -137,14 +143,14 @@ Printed from what is there: about 195 g of PETG, PPA-CF and TPU.
 ## 9. The three most likely reasons why it fails
 
 1. **The line tangles.** The loose drum runs on when the anchor lands, loops jump over the rim, the next pull jams. Line is also wound without a guide. The university team lets the line slip off the end of a standing spool instead. *Test first:* drum, soft finger and a 250 g weight thrown by hand, 20 times. More than one tangle: change to a standing spool.
-2. **The rubber is not what I calculated.** Its stiffness comes from published pulls of exercise bands [10], with a guessed band thickness. Cold, sun and hours of waiting make it weaker. 20 % softer means about 3.5 m. *Test first:* hang bottles of water on 7 cm of tube until it is 30 cm long. It should pull 18 N. If not: two of our steel springs, plus 125 g and a barrel 10 cm longer.
+2. **The rubber is not what I calculated.** Its stiffness comes from published pulls of exercise bands [10], with a guessed band thickness. Cold, sun and hours of waiting make it weaker. 20 % softer means about 3.5 m. *Test first:* hang bottles of water on 7 cm of tube until it is 30 cm long. It should pull 18 N. If not: two of our steel springs, plus about 130 g and a barrel 13 cm longer ([PLAN_B.md](PLAN_B.md)).
 3. **The anchor's rod sticks or the barrel does not swing down.** The heavy head bends the rod in the muzzle; the university team lost energy exactly there [1]. Sand in the hinge or a weak strap leaves the barrel up, and then the rover tips early. *Test first:* the hinge with a luggage scale. The program needs a contact that says "barrel is flat" before it pulls hard. (Not drawn yet.)
 
 Also open: the present dart (6.5 cm wide) **does not fit**. This launcher wants an anchor with an 8 mm rod, 30 cm long, and the rod counts in the anchor's weight. The hold of such an anchor in garden soil is unknown. In dry beach sand a 250 g plough held about 75 N (**measured** [1]).
 
 ## 10. Files, checks, sources
 
-`src/params.py` sizes, `cad.py` shapes, `check.py` clashes and locks, `sums.py` all sums, `weigh_present.py` section 2, `render.py` pictures, `stl/` 12 parts. Run: `pip install -r src/requirements.txt`, then `python cad.py`, `check.py`, `sums.py` (all under half a minute).
+[PLAN_B.md](PLAN_B.md) the same with steel springs, [HALF_WAY.md](HALF_WAY.md) what to do with the parts he owns. `src/params.py` sizes, `cad.py` shapes, `check.py` clashes and locks, `sums.py` all sums, `weigh_present.py` section 2, `render.py` pictures, `stl/` 12 parts. Run: `pip install -r src/requirements.txt`, then `python cad.py`, `check.py`, `sums.py` (all under half a minute).
 
 **Not checked:** slicing, screws and wiring in detail, wear, fatigue, wet nylon, a real motor's heat, the law. The three small sums for bow, wheels and arm are rough.
 

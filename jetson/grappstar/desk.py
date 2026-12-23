@@ -192,7 +192,7 @@ class Desk:
         for txt, name, conf in (("Cock", "cock", "Cock: about a minute of small moves. Treat it as LOADED from "
                                                  "the first move on: the spring stays drawn until a shot. "
                                                  "Everyone clear of the rail?"),
-                                ("Retrieve", "retrieve", "Retrieve: the base reels the dart home. Keep clear of the line."),
+                                ("Retrieve", "retrieve", "The winch pulls the rope now and brings the dart home. Is everybody 2 m away from the rope and behind the launcher?"),
                                 ("Recover dart", "recover", "Recover the dart now? It releases if needed and the base reels it home."),
                                 ("Clear fault", "clear", None)):
             self.button(row2, txt, name, conf)

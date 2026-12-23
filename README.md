@@ -3,7 +3,9 @@
 GrappStar is a design for a rover that can pull itself out when its wheels spin. A launcher on the rover throws a small dart on a thin line; the dart should land,
 turn itself upright and screw two drills into the ground. The rover then winches itself toward the dart, the dart unscrews, and the line brings it home for the next throw.
 
-![The launcher with the dart in place, drawn by the computer. The rail stands at 34 degrees. One car wiper motor does all the work.](docs/report/fig/fig02_launcher.jpg)
+![The launcher with the dart in place, a picture made by the computer from the drawings, not a photograph](docs/media/hero.jpg)
+
+*Made by the computer from the real drawings, not a photograph. The rail stands at 34 degrees. One car wiper motor does all the work.*
 
 > **Honest state, 24 December 2026: nothing has been fired or tested in soil yet.** Every number on this page is calculated. The launcher is not printed yet. A plastic test
 > build of the dart is being printed now. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
@@ -17,6 +19,10 @@ turn itself upright and screw two drills into the ground. The rover then winches
 4. **Pull.** The same motor turns backward and winds in the line. Once the dart's arms are all the way down they press on solid stops in its frame, so no small motor has to hold the load.
 5. **Come home.** The drills unscrew, the arms fold up, and the winch pulls the dart back into the launcher.
 
+| The dart, turned round once | The dart, taken apart |
+|---|---|
+| ![The dart turning, a picture made by the computer](docs/media/dart_turning.webp) | ![All parts of the dart, one above the other, a picture made by the computer](docs/media/dart_exploded.jpg) |
+
 ![The three positions of the dart: folded as it flies, the leg turns it upright, drills down.](docs/report/fig/fig03_dart_steps.jpg)
 
 ## The numbers
@@ -26,7 +32,7 @@ None of these was measured on the present machine.
 | What | Value | Where it comes from |
 |---|---|---|
 | Dart | 160 mm long, 255 g | calculated from the drawing |
-| Launcher with motor, battery, electronics and dart | about 6 kg, on a plate of 24 x 28 cm | calculated, the motor's weight is a guess |
+| Launcher with motor and electronics | about 6 kg, with battery and dart about 6.6 kg, on a plate of 24 x 28 cm | calculated, the motor's weight is a guess |
 | Throw with 1, 2 or 3 springs, launcher on the rover | about 1.7, 3.5 or 4.8 m | calculated, the springs were never measured |
 | Energy with 3 springs | about 14.8 J in the springs, 6.7 J in the dart at 7.2 m/s | calculated |
 | Turns itself upright | in all of 125 different landings, on flat ground | simulated |
@@ -87,7 +93,7 @@ This project puts the two ideas together in a small printed machine whose anchor
 | [render](render) | an animation of an older version, made in November |
 | [review](review), [knowledge](knowledge), [originals](originals) | history: old reviews, plans and source files. They describe older machines and older hopes, not this one |
 
-**About the numbers in the names.** The present dart is v37. The present launcher is D61: that is the number of its latest change. Its idea (one motor, and the direction picks the job)
+**About the numbers in the names.** The present dart is v37. The present launcher is D65: that is the number of the latest change of its shape. Its idea (one motor, and the direction picks the job)
 is decision D51, so its files still carry "d51" in their names. What changed when: [docs/LOG.md](docs/LOG.md).
 
 ## Build it

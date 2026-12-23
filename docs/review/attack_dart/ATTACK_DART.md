@@ -137,6 +137,8 @@ The two thick round shafts are pressed on the small motor shaft. Each holds 0.47
 
 ## What I could not check
 
+Clay and sand, warping, crooked inserts and cold were looked at afterwards: `ATTACK_DART_2.md`.
+
 - **The battery spring, the arm motor's gear and the weight of the cells.** The first two decide attacks 1 and 7. Measure them first.
 - Real hands and real wires: I read all steps, but did not redo the wire paths.
 - Warped black nylon, sagging holes and crooked inserts: only the fit test and the first plastic dart show them.

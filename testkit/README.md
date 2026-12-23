@@ -45,6 +45,8 @@ In this order. The times are guesses, nobody has done the tests yet.
 | hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 20 kg) |
 | dry hard ground, gravel | no number, the drills may not bite | no number |
 
+**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
+
 These results would prove the sums wrong: a dug bed over 35 N, settled soil under 20 N, dry sand 16 N or more. `analyse.py` says so by itself. A wrong prediction is a good result too. Do not change the prediction afterwards.
 
 The stick column was made wider on 24 December 2026, before anybody pulled anything. Two formulas for a stick differ by four times. Tests by others on about 20 concrete posts of the same proportions fit the higher one, but a garden is not their ground.

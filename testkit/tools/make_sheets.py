@@ -151,6 +151,8 @@ def md_table(tid):
 
 # ------------------------------------------------------------------------------------------------ the PDF
 def pdf_styles():
+    from reportlab import rl_config as _rl
+    _rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
     from reportlab import rl_config
     from reportlab.lib import colors
     from reportlab.pdfbase import pdfmetrics

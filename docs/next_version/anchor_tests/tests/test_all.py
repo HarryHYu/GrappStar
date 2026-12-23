@@ -103,3 +103,9 @@ def test_every_piece_is_a_real_closed_solid():
         m = trimesh.load(f); m.merge_vertices(); assert m.is_watertight and m.is_volume and m.body_count == 1, f; assert set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, f
     for f in glob.glob(K + "/*.3mf"):
         for n, m in trimesh.load(f).geometry.items(): m = m.copy(); m.merge_vertices(); assert m.is_volume and set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, (f, n)
+@pytest.mark.parametrize("n", list(A.SCOOPS))
+def test_scoops(tmp_path, n):
+    Q9 = A.prediction(); b = Q9["pieces"][A.ALL[n]]["sand_dry"]; assert all(q["low"] <= q["best"] <= q["high"] for q in Q9["pieces"][A.ALL[n]].values()) and len(Q9["pieces"][A.ALL[n]]) == 5
+    k = b["best"] / 9.81; p = A.read(table(tmp_path, [f"dry sand,{i},{n},0.1,{k * f:.2f},out,flat" for i, f in enumerate((.3, .9, 1, 1.1, 2), 1)]))[0]; t = A.report(p, Q9, False); assert f"{n}: middle {k:.2f} kg" in t and "inside the predicted range" in t and f"every pull in kg: {k * .3:.2f}" in t
+    A.chart(p, Q9, str(tmp_path / "c.png"), False); assert (tmp_path / "c.png").stat().st_size > 5000
+    with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, [f"dry sand,1,{n},0.1,,out,"]))

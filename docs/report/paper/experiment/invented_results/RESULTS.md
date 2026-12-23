@@ -11,6 +11,7 @@ Verdict by the rule fixed before the test: **this fits ``only the core counts'' 
 - resCoreP: 0.761
 - resPegs: 0.83 (0.78 to 0.89)
 - resSpread: 0.25
+- resGram: 2.1 and 1.9
 - resVerdict: this fits ``only the core counts'' and speaks against ``the outside width counts''
 - resStrips: 10
 - resUsed: 118

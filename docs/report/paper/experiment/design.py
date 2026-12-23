@@ -11,6 +11,7 @@ CHECK, SPREAD = 5, .21
 UP = 16                              # the check pull straight up: the 16 mm peg and the 16 mm screw, in the half left alone
 PITCH = {16: 8.0, 24: 12.0}
 FLAT = {12: 4.8, 16: 4.8, 24: 6.4}   # flat side to print on, distance from the middle. The pull goes toward the ROUND side, peg and screw alike
+GRAMS = {("peg", 12): 14, ("screw", 16): 15, ("peg", 16): 19, ("screw", 24): 24, ("peg", 24): 33}   # printed solid, whole pin, by volume (pins.py). Weigh them
 NECK, NECK_D, HEX, HEX_L = 12.0, 11.0, 13.2, 22.0  # free neck above the ground line, six sided end (fits docs/next_version/tests/handle.stl)
 CORD = 6.0                           # the cord pulls this far above the ground
 SPACING = 400.0                      # from spot to spot

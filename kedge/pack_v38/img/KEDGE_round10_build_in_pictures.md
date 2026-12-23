@@ -131,7 +131,7 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 
 The small corner marks look up, the broad tongue of the lower tray points to the nose. First build: slide in the lower tray first, under the lower pair of lips, then the upper tray, under the upper pair. The upper one jams at the very end: that is right, it is a wedge. **Right when** the small tongues of both trays stand about 1.5 mm out of the tail. If not, scrape the undersides of the lips again. Do not push on the thin tongues, push beside them.
 
-Third build: both together, wired. First a layer of Kapton tape over the wires that lie on the cells. Never push hard.
+Third build: both together, wired. First the cap on the 3-pin socket, tape over the battery board's pads, and a layer of Kapton tape over the wires that lie on the cells. Never push hard.
 
 **10, 11 and 12 (third build):** the last joints with the loop plug out, then switch on while everything is open. Test which way each motor turns, then turn both motor shafts until their flat sides look up.
 

@@ -1,0 +1,99 @@
+{
+ "file": "table_plate_common_PLA.3mf",
+ "plastic": "PLA",
+ "parts": 12,
+ "moved_mm": 0.0,
+ "changed": [
+  "brim_type",
+  "brim_width",
+  "layer_height",
+  "sparse_infill_density"
+ ],
+ "program": "02.09.02.65",
+ "warnings": [],
+ "log": [],
+ "moved_in_program_mm": 0.0,
+ "time_h": 3.2,
+ "grams": 78.98,
+ "filament": "PLA",
+ "printer": "Bambu Lab X2D",
+ "nozzle": "1",
+ "gcode_says": {
+  "printer_model": "Bambu Lab X2D",
+  "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+  "print_settings_id": "0.20mm Standard @BBL X2D",
+  "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+  "filament_type": "PLA",
+  "nozzle_diameter": "0.4,0.4",
+  "layer_height": "0.24",
+  "sparse_infill_density": "10%",
+  "wall_loops": "2",
+  "brim_type": "no_brim",
+  "brim_width": "4",
+  "enable_support": "0",
+  "curr_bed_type": "Textured PEI Plate"
+ },
+ "filled": {
+  "block": 0.984,
+  "cart_frame": 0.7,
+  "cart_wheel_1": 0.325,
+  "cart_wheel_2": 0.325,
+  "cart_wheel_3": 0.325,
+  "cart_wheel_4": 0.325,
+  "flat_scoop": 0.969,
+  "guide": 0.995,
+  "plate": 1.028,
+  "plough": 0.959,
+  "scoop": 0.972,
+  "small_scoop": 0.961
+ },
+ "supports": {},
+ "on_the_plate_mm2": {
+  "block": 1509.9,
+  "cart_frame": 4454.4,
+  "cart_wheel_1": 912.3,
+  "cart_wheel_2": 912.3,
+  "cart_wheel_3": 912.3,
+  "cart_wheel_4": 912.3,
+  "flat_scoop": 118.0,
+  "guide": 237.4,
+  "plate": 786.0,
+  "plough": 41.9,
+  "scoop": 117.6,
+  "small_scoop": 71.2
+ },
+ "brim": {
+  "flat_scoop": {
+   "wide": 4.1,
+   "to_other_part": 8.23,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  },
+  "plough": {
+   "wide": 4.07,
+   "to_other_part": 99.0,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  },
+  "scoop": {
+   "wide": 4.07,
+   "to_other_part": 99.0,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  },
+  "small_scoop": {
+   "wide": 4.07,
+   "to_other_part": 99.0,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  }
+ },
+ "notes": [],
+ "printed_box": [
+  37.2,
+  14.2,
+  217.8,
+  237.8
+ ],
+ "bad": []
+}

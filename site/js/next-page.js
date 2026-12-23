@@ -1,5 +1,5 @@
 // The Next page: three goals, the screw anchor that is set first, and the three small tests.
-import { SOILS } from './physics.js';
+import { SOILS, HELP } from './physics.js';
 import { $, $$, calm, dartSVG, whileSeen } from './site.js';
 import { machine, rover } from './rover.js';
 import { bars } from './holds.js';
@@ -9,8 +9,8 @@ const now = +document.body.dataset.ready;                              // kg wit
 $('#g-mass').innerHTML = `<g>${Array.from({ length: Math.ceil(now) }, (_, i) => block(4 + (i % 4) * 64, 146 - Math.floor(i / 4) * 64, Math.min(1, now - i))).join('')}${block(340, 146, .8)}</g>
   <path d="M0 204H560" stroke="#8a7a69" stroke-width="2"/><g font-size="17" color="#d3bfa6"><text x="4" y="230">today, about ${now} kg, ready to go</text><text x="340" y="230">goal, 0.8 kg</text></g>`;
 const pale = { body: '#e9dcc6', skin: '#5a4c40', nose: '#6b5e52', legc: '#8d7f70', armc: '#b8a68f' };
-// dry sand, N: lowest, best guess, highest. Drills: js/physics.js. Scoop: docs/next_version/one_scoop/ONE_SCOOP.md
-bars($('#g-hold'), [['Today\'s drills, if they get in', SOILS.sand.lo, SOILS.sand.hold, SOILS.sand.hi], ['The new scoop, after dragging', 30, 55, 90]], { max: 100, ticks: [0, 25, 50, 75, 100] });
+// dry sand, N: lowest, best guess, highest. Drills: js/physics.js. Scoops: HELP in js/physics.js, out of docs/next_version/system_sum/limits.py
+bars($('#g-hold'), [['Today\'s drills, if they get in', SOILS.sand.lo, SOILS.sand.hold, SOILS.sand.hi], ['The small scoop, thrown', ...HELP.thrown], ['The big scoop, laid out', ...HELP.scoop]], { max: 100, ticks: [0, 25, 50, 75, 100] });
 
 const lean = 17 * Math.PI / 180, nx = 92 + 140 * Math.cos(lean) + 553 * Math.sin(lean), ny = 140 * Math.sin(lean) - 553 * Math.cos(lean);
 $('#g-low').innerHTML = `<path d="M-400 0H1040V70H-400Z" fill="#3b2a20"/><g opacity=".22">${machine()}</g><g class="lean">${machine()}</g>

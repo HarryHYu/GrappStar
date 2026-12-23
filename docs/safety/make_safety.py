@@ -4,7 +4,8 @@
 Run from the repo folder:  kedge/.venv/bin/python docs/safety/make_safety.py  (needs reportlab)
 A line that starts with !! is one of the five big rules on a test day card.
 A line  <!-- widths 20 30 50 -->  before a table sets the widths of its columns (shares, any numbers).
-These papers (all but the hazard analysis) must come out as ONE page each; the script stops with an error when one does not.
+A line  <!-- new page -->  starts a new page.
+These papers (all but the hazard analysis) must come out as ONE page each (the risk assessment two: launcher, small tests); the script stops with an error when one does not.
 """
 import os
 import re
@@ -22,13 +23,14 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
-from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 rl_config.canvas_basefontname = "Sans"     # no font in the PDF that is not embedded
 HERE = os.path.dirname(os.path.abspath(__file__))
-# file, landscape, text size, table size, one page only
-PAPERS = [("FOR_A_PARENT", False, 11.0, 10.8, True), ("RISK_ASSESSMENT", True, 9.0, 8.5, True), ("TEST_DAY_CARD_HAND", False, 9.6, 9.1, True), ("TEST_DAY_CARD_MOTOR", False, 8.9, 8.5, True),
+# file, landscape, text size, table size, True = one page only, a number = so many pages
+PAPERS = [("FOR_A_PARENT", False, 11.0, 10.8, True), ("RISK_ASSESSMENT", True, 9.0, 8.5, 2), ("TEST_DAY_CARD_HAND", False, 9.6, 9.1, True), ("TEST_DAY_CARD_MOTOR", False, 8.9, 8.5, True),
           ("EMERGENCY_CARD", False, 10.7, 10.2, True), ("BATTERY_CARD", False, 11.0, 10.4, True),
+          ("SMALL_TESTS_CARD", False, 9.7, 9.2, True),
           ("HAZARD_ANALYSIS", True, 8.3, 7.1, False)]
 K = colors.black
 
@@ -74,6 +76,9 @@ def make(name, land, fs, ts, one):
         if m:
             widths = [float(x) for x in m.group(1).split()]
             continue
+        if s == "<!-- new page -->":
+            story.append(PageBreak())
+            continue
         if s.startswith("<!--"):
             continue
         if s.startswith("!! "):                              # one of the five big rules
@@ -82,7 +87,7 @@ def make(name, land, fs, ts, one):
         m = re.match(r"(#+) (.*)", s)
         if m:
             lvl = min(3, len(m.group(1)))
-            if lvl == 1:
+            if lvl == 1 and title == name:                   # the first heading names the paper
                 title = m.group(2)
             story.append(Paragraph(inline(m.group(2)), hs[lvl]))
             continue
@@ -130,7 +135,7 @@ def make(name, land, fs, ts, one):
         pages[0] = d.page
         c.setFont("Sans", 7)
         c.drawString(mx, 5 * mm, title)
-        if not one:
+        if one is not True:
             c.drawRightString(page[0] - mx, 5 * mm, str(d.page))
 
     def canv(*a, **k):
@@ -140,11 +145,14 @@ def make(name, land, fs, ts, one):
     d = SimpleDocTemplate(out, pagesize=page, leftMargin=mx - 6, rightMargin=mx - 6, topMargin=my - 6, bottomMargin=my - 2, title=title, author="", subject="", creator="")
     d.build(story, onFirstPage=foot, onLaterPages=foot, canvasmaker=canv)
     print(f"{out}: {pages[0]} page(s)")
-    return pages[0] == 1 or not one
+    return pages[0] == int(one) or not one
 
 
 if __name__ == "__main__":
     fonts()
     want = sys.argv[1:]
+    if not want or "SMALL_TESTS_CARD" in want:
+        import small_tests                                   # its table of stop kilos comes out of the test sheets
+        small_tests.write()
     ok = [make(*p) for p in PAPERS if not want or p[0] in want]
-    sys.exit(0 if all(ok) else "a paper is longer than one page")
+    sys.exit(0 if all(ok) else "a paper has too many pages")

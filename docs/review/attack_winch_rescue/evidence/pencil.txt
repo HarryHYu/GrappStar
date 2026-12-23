@@ -1,0 +1,16 @@
+angle 0 pencil at x -22 z 38 y 94 to 188 {}
+angle 30 pencil at x -17 z 57 y 94 to 188 {}
+angle 60 pencil at x -3 z 71 y 94 to 188 {}
+angle 90 pencil at x 16 z 76 y 94 to 188 {}
+angle 120 pencil at x 35 z 71 y 94 to 188 {}
+angle 150 pencil at x 49 z 57 y 94 to 188 {}
+angle 180 pencil at x 54 z 38 y 94 to 188 {}
+angle 210 pencil at x 49 z 19 y 94 to 188 {}
+angle 240 pencil at x 35 z 5 y 94 to 188 {'frame': 9}
+angle 270 pencil at x 16 z 0 y 94 to 188 {'frame': 160}
+angle 300 pencil at x -3 z 5 y 94 to 188 {'frame': 286}
+angle 330 pencil at x -17 z 19 y 94 to 188 {'frame': 268}
+pencil can not be in at angles (240, 351) [240, 243, 246, 249, 252, 255, 258, 261, 264, 267, 270, 273, 276, 279, 282, 285, 288, 291, 294, 297, 300, 303, 306, 309, 312, 315, 318, 321, 324, 327, 330, 333, 336, 339, 342, 345, 348, 351]
+free for 246 of 360 degrees
+put in at a random place the crank comes back 0 to 246 degrees, that is 0 to 96 mm of line, middle 48 mm
+share of places where the line keeps its pull (tight line gives 10 to 30 mm): [10, 31] %

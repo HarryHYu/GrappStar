@@ -1,14 +1,14 @@
 // Starts the 3D scene in a canvas. If that cannot work (no WebGL, a file missing, a phone that gives up), the page falls
 // back to its still pictures, which are in the HTML from the start.
 
-export async function startStage(canvas, { onProgress, onLabel, theme = 'day', fail }) {
+export async function startStage(canvas, { onProgress, onLabel, onFrame, early, theme = 'day', fail }) {
   try {
     const probe = document.createElement('canvas').getContext('webgl2');
     if (!probe) throw new Error('no WebGL2');
     probe.getExtension('WEBGL_lose_context')?.loseContext();
     const { createStage } = await import('../scene/stage.js');
     canvas.addEventListener('stageerror', () => fail(), { once: true });
-    return await createStage(canvas, { onProgress, onLabel, theme });
+    return await createStage(canvas, { onProgress, onLabel, onFrame, early, theme });
   } catch (e) {
     console.info('Still pictures instead of the 3D scene:', e.message);
     fail(e);
@@ -20,8 +20,9 @@ export async function startStage(canvas, { onProgress, onLabel, theme = 'day', f
 export function nameTags(box, canvas, show) {
   const tags = new Map();
   let last = [];
-  return (list = last) => {
+  return (list = last, cut) => {
     last = list;
+    box.classList.toggle('cut', !!cut);          // another picture: the old names go at once
     const seen = new Set();
     for (const l of list) {
       let t = tags.get(l.id);

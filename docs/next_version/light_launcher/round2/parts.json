@@ -1,7 +1,7 @@
 {
  "rail_rear": {
   "number": 1,
-  "grams": 85.2,
+  "grams": 86.0,
   "size": [
    247,
    52,
@@ -11,7 +11,7 @@
  },
  "rail_front": {
   "number": 1,
-  "grams": 97.6,
+  "grams": 98.6,
   "size": [
    247,
    80,
@@ -31,7 +31,7 @@
  },
  "sled": {
   "number": 1,
-  "grams": 38.6,
+  "grams": 38.5,
   "size": [
    90,
    60,
@@ -41,10 +41,10 @@
  },
  "pusher": {
   "number": 1,
-  "grams": 14.7,
+  "grams": 16.8,
   "size": [
    54,
-   16,
+   18,
    27
   ],
   "bodies": 1
@@ -101,19 +101,19 @@
  },
  "rear_foot": {
   "number": 1,
-  "grams": 18.4,
+  "grams": 24.9,
   "size": [
    36,
    80,
-   29
+   33
   ],
   "bodies": 1
  },
  "front_leg": {
   "number": 1,
-  "grams": 100.0,
+  "grams": 72.7,
   "size": [
-   28,
+   24,
    134,
    228
   ],
@@ -121,57 +121,57 @@
  },
  "winch_box": {
   "number": 1,
-  "grams": 56.5,
+  "grams": 59.2,
   "size": [
-   72,
-   48,
-   68
+   96,
+   32,
+   52
   ],
   "bodies": 1
  },
  "winch_cheek": {
   "number": 1,
-  "grams": 15.2,
+  "grams": 15.7,
   "size": [
    68,
    4,
-   50
+   52
   ],
   "bodies": 1
  },
  "drum": {
   "number": 1,
-  "grams": 16.0,
+  "grams": 17.6,
   "size": [
    36,
-   48,
+   52,
    36
   ],
   "bodies": 1
  },
  "crank": {
   "number": 1,
-  "grams": 10.6,
+  "grams": 12.4,
   "size": [
-   49,
-   34,
-   16
+   50,
+   33,
+   20
   ],
   "bodies": 1
  },
  "pawl": {
   "number": 1,
-  "grams": 1.1,
+  "grams": 1.8,
   "size": [
-   32,
+   25,
    5,
-   10
+   25
   ],
   "bodies": 1
  },
  "line_tray": {
   "number": 1,
-  "grams": 24.3,
+  "grams": 24.5,
   "size": [
    68,
    62,

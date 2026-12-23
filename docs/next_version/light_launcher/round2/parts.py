@@ -39,7 +39,7 @@ def rail():
         for bx in BAR_X: r = r.cut(box(bx-.3, bx+8.3, *sy(k, 16.7, 22.3), -5, 1))                # sockets of the red bar
         r = r.cut(cyl("x", FREE, STOP_X-1, STOP_X+30, k*27, -11)).cut(cyl("x", 3.2, STOP_X+4, STOP_X+40, k*27, -11))
         for x in (XJ-24, XJ-8, XJ+8, XJ+24): r = r.cut(cyl("y", TAP, *sy(k, 5, 20), x, -16))
-        for a, b in ((20, 80), (104, 132), (245, 330), (406, 430)): r = r.cut(prof([(a, -9), (b, -9), (b-9, -18), (a+9, -18)], *sy(k, 5, 20)))   # windows, lighter
+        for a, b in ((20, 49), (52, 81), (104, 132), (245, 285), (290, 330), (406, 430)): r = r.cut(prof([(a, -9), (b, -9), (b-9, -18), (a+9, -18)], *sy(k, 5, 20)))   # windows, lighter
     r = r.cut(cyl("y", 5.15, -20, 30, PIN_X, SP_Z))
     return r.cut(cyl("y", INS, 17.5, 24, PIN_X+4, -19.2)).cut(cyl("y", TAP, 13, 24, PIN_X+4, -19.2))
 def rail_rear(): return rail().intersect(box(X0-1, XJ, -60, 60, -60, 60))
@@ -57,12 +57,12 @@ def sled(x=0.):
     s = s.union(box(0, 20, -2.5, 2.5, -20, 1)).cut(cyl("y", 3.6, -5, 5, TAB_X, SP_Z))             # tab with the hole for the spring's hook
     s = s.union(box(0, 19.4, -11, 11, .5, top+4.5))                                              # seat of the pusher
     for x_ in (6, 16): s = s.cut(cyl("z", INS, 3.5, 20, x_, 0))
-    s = s.cut(pair(lambda k: box(6, 14.5, *sy(k, 11.2, 20.4), -1, 12)))                          # two windows, their rear edge is the catch
+    s = s.cut(pair(lambda k: prof([(6-LEAN*(4-0), 0), (6+LEAN*1, 5), (15.5, 5), (15.5, 0)], *sy(k, 11.2, 20.4))))    # two windows; their rear edge is the catch and leans, so the spring presses the hooks shut
     s = s.cut(pair(lambda k: box(34, 78, *sy(k, 7, 19), -1, 12)))                                # lighter
     return s.translate((x, 0, 0))
 def pusher(x=0.):
     z0 = FLOOR+4.5; f = FACE_X
-    p = prof([(0, z0), (22, z0), (22, z0+5), (17, z0+11), (f+6, z0+11), (f+6, z0+27), (f-8, z0+27), (6, z0+19), (0, z0+12)], -8, 8)
+    p = prof([(0, z0), (22, z0), (22, z0+5), (17, z0+11), (f+6, z0+11), (f+6, z0+27), (f-8, z0+27), (6, z0+19), (0, z0+12)], -9, 9)
     p = p.cut(box(f, f+10, -5.9, 5.9, 0, 80))                                                    # fork: the arm's web stands in it
     for x_ in (6, 16): p = p.cut(cyl("z", FREE, 0, 60, x_, 0)).cut(cyl("z", 3.1, z0+4, 60, x_, 0))
     return p.cut(cyl("y", 2.0, -20, 20, 11, z0+13)).translate((x, 0, 0))   # hole for the draw cord
@@ -74,10 +74,12 @@ def hook_block():
         for y in (-3.8, 3.8): b = b.cut(cyl("z", FREE, -1, 5, x, y))
     b = b.cut(pair(lambda k: box(-31, -3, *sy(k, 11, 21), .8, 20)))
     return b.cut(cyl("y", FREE, -30, 30, HX, 6.5)).cut(pair(lambda k: cyl("y", 3.2, *sy(k, 25, 30), HX, 6.5)))
+LEAN = math.tan(math.radians(15))
+def CATCH(z): return 6+LEAN*(z-4)+.6                    # rear face of the hook's nose, 0.6 mm from the sled's edge
 def hook(k=1, deg=0.):
     """flat lever, printed lying; the nose stands in front of the catch, the upright arm gets the cord"""
-    p = prof([(-26, 2.0), (-14, 2.0), (-10, 4.8), (6.6, 4.8), (6.6, .9), (11.5, .9), (11.5, 11.5), (-13, 12.5), (-16, 46), (-24, 46), (-26, 12)], *sy(k, 11.7, 20.0))
-    p = p.cut(cyl("y", INS, *sy(k, 14.4, 21), HX, 6.5)).cut(cyl("y", TAP, *sy(k, 11, 21), HX, 6.5)).cut(cyl("y", 1.6, -30, 30, -20, 40)).cut(cyl("y", 1.6, -30, 30, -20.5, 26))
+    p = prof([(-26, 2.0), (-14, 2.0), (-10, 4.8), (CATCH(4.8), 4.8), (CATCH(.9), .9), (11.5, .9), (11.5, 11.5), (-11, 12.5), (3, 44), (-6, 46), (-22, 13), (-26, 10)], *sy(k, 11.7, 20.0))
+    p = p.cut(cyl("y", INS, *sy(k, 14.4, 21), HX, 6.5)).cut(cyl("y", TAP, *sy(k, 11, 21), HX, 6.5)).cut(cyl("y", 1.6, -30, 30, -3, 40))
     return p.rotate((HX, 0, 6.5), (HX, 1, 6.5), -deg)
 def spring_pin():
     p = cyl("y", 5, -WO, 23.2, PIN_X, SP_Z).union(box(PIN_X-6, PIN_X+9, 23.2, 27.2, -23.5, -7))
@@ -104,67 +106,72 @@ def saddle(x, L, y1, zlow):
     for k in (-1, 1): out = out.cut(to_deck(cyl("z", INS, -FT-6, 5, x, k*20))).cut(to_deck(cyl("z", TAP, -FT-9, 5, x, k*20)))
     return out
 def rear_foot():
-    c = pt(FOOT_X, 0); f = saddle(FOOT_X, 9.5, 27, 0).union(box(c[0]-14, c[0]+22, -40, 40, 0, 4)).cut(to_deck(box(X0-20, 60, -WO-.3, WO+.3, WZ-.3, 40)))
+    c = pt(FOOT_X, 0); f = saddle(FOOT_X, 9.5, 27, 0).union(pair(lambda k: box(c[0], c[0]+14, *sy(k, WO+.3, 27), 0, 60)).cut(to_deck(box(X0-80, X1+80, -80, 80, -FT, 200)))).union(box(c[0]-14, c[0]+22, -40, 40, 0, 4)).cut(to_deck(box(X0-20, 60, -WO-.3, WO+.3, WZ-.3, 40)))
     for x in (c[0]-8, c[0]+16):
         for y in (-34, 34): f = f.cut(cyl("z", FREE, -1, 6, x, y))
     return f
 def front_leg():
-    c = pt(LEG_X, 0); x0, x1 = c[0]-5, c[0]+5; s = saddle(LEG_X, 10, 28, c[1]-46)
-    s = s.union(box(x0, x1, -28, 28, c[1]-46, c[1]-36)); zt = c[1]-40
+    c = pt(LEG_X, 0); xm = pt(LEG_X, -FT)[0]; x0, x1 = xm-4, xm+4; s = saddle(LEG_X, 8, 27, c[1]-40)
+    s = s.union(box(x0, x1, -27, 27, c[1]-40, c[1]-32)); zt = c[1]-34
     for k in (-1, 1):
-        s = s.union(cq.Workplane("YZ").polyline([(k*28, zt), (k*16, zt), (k*33, 0), (k*46, 0)]).close().extrude(10).translate((x0, 0, 0)))
+        s = s.union(cq.Workplane("YZ").polyline([(k*27, zt), (k*17, zt), (k*34, 0), (k*46, 0)]).close().extrude(8).translate((x0, 0, 0)))
     zr = c[1]+2                                                                                  # arm on the right with an open notch: the loose line lies in it, outside the lane
-    s = s.union(cq.Workplane("YZ").polyline([(-27, zr-34), (-27, zr-20), (-66, zr-8), (-66, zr), (-72, zr), (-75, zr-8), (-79, zr-8), (-82, zr), (-88, zr), (-88, zr-14), (-66, zr-20)]).close().extrude(10).translate((x0, 0, 0)))
-    s = s.union(box(x0, x1, -36, 36, zt*.45-5, zt*.45+5)).union(box(x0, x1, -46, 46, 0, 8))
+    s = s.union(cq.Workplane("YZ").polyline([(-27, zr-34), (-27, zr-20), (-66, zr-8), (-66, zr), (-72, zr), (-75, zr-8), (-79, zr-8), (-82, zr), (-88, zr), (-88, zr-14), (-66, zr-20)]).close().extrude(8).translate((x0, 0, 0)))
+    s = s.union(box(x0, x1, -36, 36, zt*.45-4, zt*.45+4)).union(box(x0, x1, -46, 46, 0, 8))
     for y in (-38, 38): s = s.union(box(x0-16, x0+.1, y-8, y+8, 0, 5)).cut(cyl("z", FREE, -1, 9, x0-9, y))
     return s
 # --- winch: hangs on the rover's front edge.  Own frame: drum axis along y at (0, 0); line leaves forward, level, at the top of the drum
 CORE, DW, FL = 8.0, 24.0, 18.0
-BX, BZ = -28.0, -36.0
+BX = -28.0
 WP = ((-24, -16), (-24, 18), (32, 18), (32, -18))     # four posts that carry the right cheek
 def winch_box():
-    """printed lying on its left cheek"""
-    b = box(BX, 40, 14, 18, -22, 24).union(box(36, 40, -14, 18, -4, 24)).union(box(BX-4, 40, -14, 18, -26, -21.9)).union(box(BX-4, BX+.1, -14, 34, BZ-8, 24))
-    b = b.cut(cyl("y", 6.2, 10, 20, 0, 0)).cut(cyl("x", 6.0, 30, 45, 0, 9))                      # drum bearing; the line's hole, straight ahead of the drum's top
-    for y, z in ((27, -14), (27, 16), (-6, BZ+1), (22, BZ+1)): b = b.cut(cyl("x", FREE, BX-6, BX+3, y, z))
-    for x, z in WP: b = b.union(box(x-4, x+4, -14, -5.5 if x > 0 else -14+8.5, z-5 if z > 0 else -22, 24 if z > 0 else z+5)).cut(cyl("y", INS, -15, -8.5, x, z)).cut(cyl("y", TAP, -15, -7, x, z))
-    b = b.union(box(BX, BX+8, -14, 14.1, 13, 24)).union(box(28, 36.1, -14, 14.1, 13, 24)).union(box(BX, BX+8, -14, 14.1, -22, -11)).union(box(28, 36, -14, 14.1, -22, -13))
-    b = b.cut(cyl("x", 6.0, 20, 45, 0, 9)); 
+    """printed lying on its left cheek; its floor runs back as a tongue on the rover's deck, three screws from above"""
+    b = box(BX, 40, 14, 18, -28, 24).union(box(36, 40, -14, 18, -4, 24)).union(box(BX-28, 40, -14, 18, -28, -22)).union(box(BX-4, BX, -14, 18, -28, 24))
+    b = b.union(prof([(BX-3.9, -22.1), (BX-12, -22.1), (BX-3.9, -8)], 14, 18)).union(prof([(BX-3.9, -22.1), (BX-12, -22.1), (BX-3.9, -8)], -14, -10))
+    for x, z in WP: b = b.union(box(x-4, x+4, -14, 14.1, z-5 if z > 0 else -23, 24 if z > 0 else z+5))
+    b = b.union(box(BX, BX+8, -14, 14.1, 13, 24)).union(box(28, 36.1, -14, 14.1, 13, 24)).cut(cyl("y", 7.25, 10, 20, 0, 0)).cut(cyl("x", 6.0, 20, 45, 0, 9))   # drum bearing; the line's hole, straight ahead of the drum's top
     for x, z in WP: b = b.cut(cyl("y", INS, -15, -8.5, x, z)).cut(cyl("y", TAP, -15, -7, x, z))
+    for y in (-8, 2, 12): b = b.cut(cyl("z", FREE, -30, -20, BX-20, y)).cut(cyl("z", 3.1, -25, -20, BX-20, y))
     for x in (-24, 32): b = b.cut(cyl("z", INS, 18.5, 25, x, 10)).cut(cyl("z", TAP, 15.5, 25, x, 10))
     return b
 def winch_cheek():
-    c = box(BX, 40, -18, -14.2, -26, 24).cut(cyl("y", 6.2, -20, -10, 0, 0)).cut(cyl("y", FREE, -20, -10, PX, 20))
+    c = box(BX, 40, -18, -14.2, -28, 24).cut(cyl("y", 7.25, -20, -10, 0, 0)).cut(cyl("y", FREE, -20, -10, PX, PZ))
     for x, z in WP: c = c.cut(cyl("y", FREE, -20, -10, x, z))
     return c
-PX = 9.0                                                                                          # pin of the pawl
+PX, PZ = 22.0, 20.0                                                                                          # pin of the pawl
 def drum(deg=0.):
-    d = cyl("y", CORE, -12, 12, 0, 0).union(cyl("y", FL, 10.5, 13.5, 0, 0)).union(cyl("y", 5.9, -18.2, 24, 0, 0)); n = 12; pts = []
+    d = cyl("y", CORE, -12, 12, 0, 0).union(cyl("y", FL, 10.5, 13.5, 0, 0)).union(cyl("y", 7, -21.7, 24, 0, 0)); n = 12; pts = []
     for i in range(n):
-        a = 2*math.pi*i/n+math.radians(6); pts += [((FL-3.5)*math.cos(a-.05), (FL-3.5)*math.sin(a-.05)), (FL*math.cos(a), FL*math.sin(a))]
+        a = 2*math.pi*i/n+math.radians(6); pts += [((FL-3.5)*math.cos(a+.03), (FL-3.5)*math.sin(a+.03)), (FL*math.cos(a), FL*math.sin(a))]
     d = d.union(prof(pts, -13.7, -8.7)).cut(cyl("z", 1.0, -20, 20, 0, 4))                          # hole for the line and its knot
-    d = d.union(cq.Workplane("XZ").polygon(6, 11.4).extrude(6).translate((0, -18.1, 0)))
-    return d.cut(cyl("y", INS, -30, -18.8, 0, 0)).cut(cyl("y", TAP, -30, -16, 0, 0)).rotate((0, 0, 0), (0, 1, 0), deg)
+    d = d.union(cq.Workplane("XZ").polygon(6, 13.6).extrude(6).translate((0, -21.6, 0)))
+    return d.cut(cyl("y", INS, -30, -22.3, 0, 0)).cut(cyl("y", TAP, -30, -19.5, 0, 0)).rotate((0, 0, 0), (0, 1, 0), deg)
 def crank():
-    c = box(-8, 41, -26.4, -18.4, -8, 8).cut(cq.Workplane("XZ").polygon(6, 11.9).extrude(6.4).translate((0, -18.2, 0))).cut(cyl("y", FREE, -30, -10, 0, 0))
-    return c.union(cyl("y", 6, -52, -26, 34, 0))
+    c = box(-10, 40, -29.9, -21.9, -10, 10).cut(cq.Workplane("XZ").polygon(6, 14.2).extrude(6.4).translate((0, -21.7, 0))).cut(cyl("y", FREE, -40, -10, 0, 0))
+    return c.union(cyl("y", 6, -55, -29, 34, 0))
 def pawl(deg=0.):
-    """falls into the teeth by its own weight (the tip is the heavy side); pin = one screw through the right cheek"""
-    p = prof([(-14.0, 14.6), (-10.9, 12.6), (-5.0, 17.6), (5, 17.0), (15, 17.0), (18, 19.0), (18, 23.0), (-7, 23.0)], -13.4, -8.4).cut(cyl("y", TAP, -20, 0, PX, 20))
-    return p.rotate((PX, 0, 20), (PX, 1, 20), deg)
+    """the teeth push it in, not out.  Falls in by its own weight; push the tab above the tray forward to lift it.  Pin = one screw through the right cheek"""
+    p = prof([(.9, 15.3), (15, 15.6), (26, 17), (26, 23.5), (13, 23.5), (13, 40), (6, 40), (6, 23.5), (3, 21)], -13.4, -8.4).cut(cyl("y", TAP, -20, 0, PX, PZ))
+    return p.rotate((PX, 0, PZ), (PX, 1, PZ), deg)
 def handle(): return cyl("y", 7, -45, 45, 0, 0).cut(cyl("x", 2.2, -10, 10, 0, 0)).cut(cyl("y", 9, -5, 5, 0, 0).cut(cyl("y", 5, -5, 5, 0, 0))).cut(box(-10, 10, -50, 50, -10, -5.6))
 def tray():
-    """lid over the drum, and the open dish in which the loose line lies.  Press through the round hole to lift the pawl; the long hole gives its tip room"""
-    a, b = -18, 44; t = box(BX, 40, a, b, 24.2, 27.2).union(box(BX, BX+2, a, b, 27, 43)).union(box(BX, 40, a, a+2, 27, 43)).union(box(BX, 40, b-2, b, 27, 43)).union(box(38, 40, a, b, 27, 32)).union(box(BX, 40, -6.4, -4.4, 27, 35)).cut(cyl("z", 4, 20, 40, 15.0, -11)).cut(box(-20, 7, -14.6, -7.4, 20, 40))
+    """lid over the drum, and the open dish in which the loose line lies.  The pawl's tab stands up through the long hole"""
+    a, b = -18, 44; t = box(BX, 40, a, b, 24.2, 27.2).union(box(BX, BX+2, a, b, 27, 43)).union(box(BX, 40, a, a+2, 27, 43)).union(box(BX, 40, b-2, b, 27, 43)).union(box(38, 40, a, b, 27, 32)).union(box(BX, 40, -6.4, -4.4, 27, 35)).cut(box(-2, 21, -14.6, -7.4, 20, 40))
     for x in (-24, 32): t = t.cut(cyl("z", FREE, 20, 40, x, 10))
     return t
 P = {"rail_rear": (rail_rear, 1), "rail_front": (rail_front, 1), "splice": (splice, 2), "sled": (sled, 1), "pusher": (pusher, 1), "hook_block": (hook_block, 1), "hook": (hook, 2), "spring_pin": (spring_pin, 1),
      "bumper_TPU": (bumper, 2), "red_bar": (red_bar, 1), "rear_foot": (rear_foot, 1), "front_leg": (front_leg, 1), "winch_box": (winch_box, 1), "winch_cheek": (winch_cheek, 1), "drum": (drum, 1), "crank": (crank, 1), "pawl": (pawl, 1), "line_tray": (tray, 1), "draw_handle": (handle, 1)}
-WX, WZ0 = 441.0, 28.0                                 # winch axis in the deck frame; the deck ends at WX+BX-4
+WX, WZ0 = 455.0, 28.0                                 # winch axis in the deck frame; the deck ends at WX+BX-4
+REST = 8.0                                            # angle at which a tooth stands on the pawl (from check.py)
+def screw_heads():
+    """heads of the M3 x 8, 3 mm high, 5.5 across, in the rail frame and in the winch frame"""
+    a = [cyl("z", 2.75, 3, 6, x, y) for x in (-28, -11) for y in (-3.8, 3.8)]+[cyl("z", 2.75, 0, 3, x, y) for x in (FOOT_X, LEG_X) for y in (-20, 20)]
+    a += [cyl("y", 2.75, *sy(k, WO+4.1, WO+7.1), x, -16) for k in (-1, 1) for x in (XJ-24, XJ-8, XJ+8, XJ+24)]+[cyl("y", 2.75, 27.2, 30.2, PIN_X+4, -19.2)]
+    return a, [cyl("y", 2.75, -21, -18, x, z) for x, z in WP+((PX, PZ),)]
 def assembled():
     """name -> body in the deck frame: sled drawn, both hooks shut, red bar in"""
     o = {n: to_deck(w) for n, w in dict(rail_rear=rail_rear(), rail_front=rail_front(), splice_left=splice(1), splice_right=splice(-1), sled=sled(), pusher=pusher(), hook_block=hook_block(), hook_left=hook(1), hook_right=hook(-1), spring_pin=spring_pin(), bumper_left=bumper(1), bumper_right=bumper(-1), red_bar=red_bar()).items()}
-    o.update(rear_foot=rear_foot(), front_leg=front_leg()); o.update({n: w.translate((WX, 0, WZ0)) for n, w in dict(winch_box=winch_box(), winch_cheek=winch_cheek(), drum=drum(23), crank=crank().rotate((0, 0, 0), (0, 1, 0), 23), pawl=pawl(), line_tray=tray()).items()}); return o
+    o.update(rear_foot=rear_foot(), front_leg=front_leg()); o.update({n: w.translate((WX, 0, WZ0)) for n, w in dict(winch_box=winch_box(), winch_cheek=winch_cheek(), drum=drum(REST), crank=crank().rotate((0, 0, 0), (0, 1, 0), REST), pawl=pawl(), line_tray=tray()).items()}); return o
 if __name__ == "__main__":
     out = {}; tot = 0
     for n, (f, q) in P.items():

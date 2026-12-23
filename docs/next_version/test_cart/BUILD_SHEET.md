@@ -10,7 +10,7 @@ A small rover without motors for the sand test. Four wheels turn easily, and a p
 
 | File | What comes out | Time | Plastic |
 |---|---|---|---|
-| `cart_1_deck_PLA.3mf` | the deck | 3.6 h | 135 g |
+| `cart_1_deck_PLA.3mf` | the deck | 3.6 h | 136 g |
 | `cart_2_wheels_PLA.3mf` | 4 wheels, 4 axles, 4 locking pins | 4.4 h | 165 g |
 
 ![Building steps](img/steps.png)

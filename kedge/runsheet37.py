@@ -247,6 +247,7 @@ BUILD = ["NO BATTERY CELL IS IN, and none goes in before step 4.%d: so nothing i
             "If the leg now sits a little off its groove, hold key @ until it lies down (snug, no turning play).",
             "Camera in its pocket if fitted (the TPU nose's sleeve holds its front, the frame's tube its back), then push the TPU nose straight onto the frame's seat until its bead clicks into the groove. To take it off: pull it straight off by hand.",
             "Motion test with everything on (section 9, step 4)."]
+if TEN: BUILD = R.swap(BUILD, R.RUN)
 assert len(BUILD) == len(ST) == len(TITLE)
 E += steps(["<b>%s.</b> %s" % (TITLE[k], t) for k, t in zip(ST, BUILD)])
 HEAD_UP = P["LEG_STUB"] + 8.0 - math.sqrt(P["R_OUT"] ** 2 - P["LEG_Z"] ** 2)     # round 4: the M3 x 8 bottoms on the leg stub's end, its head this far out
@@ -272,7 +273,7 @@ E += steps(["XIAO 3V3 goes to the DRV8833 SLP / nSLEEP / EEP pad, never VCC or V
             "Only the camera's three wires (20 to 22) may stay out on the first build. The antenna is on the VTX before any power."])
 E += [p("7. Wire cut list (lengths measured along each wire's way through the CAD, with 10 % and 25 mm to spare)", H2)]
 E += [p("Where each wire goes on the boards. You look down on the two decks, nose at the bottom, pointing at you; the numbers are the wire numbers of the list. * MP1584: the picture is a guess for plus and minus. READ the labels printed on the board (IN+, IN-, OUT+, OUT-) and follow those. "
-        "All wires are fitted on the first build, only the camera's three (20 to 22) may stay out." + (" Wires already cut from the last round's list also fit: the lengths differ by 15 mm at most and every one is long enough." if TEN else ""), S), img(OUT + "/review/boards.png", 150)]
+        "All wires are fitted on the first build, only the camera's three (20 to 22) may stay out." + (" <b>Wires already cut from the last round's list?</b> Cut %s again, they are longer now. All others fit." % R.recut_words() if TEN else ""), S), img(OUT + "/review/boards.png", 150)]
 wr = [["#", "From", "To", "Colour", "Gauge", "mm", "Note"]] + [[w["n"], w["fr"], w["to"], w["col"], w["g"].replace(" AWG", ""), w["len"], R.plain(w["note"]) if TEN else w["note"]] for w in WJ["wires"]]
 E += [tbl(wr, [7, 40, 40, 14, 10, 9, 52], 6.8), PageBreak()]
 E += [p("8. First power-up in the dart, on its own cells (step 4.%d: decks in, the two right-angle motors connected, NO couplers, pods or leg)" % ST["power"], H2)]

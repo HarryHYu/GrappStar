@@ -223,6 +223,7 @@ jobs:
             docs/rover
             firmware
             kedge/pack_v37
+            kedge/pack_v38
             kedge/phys37
             testkit
           persist-credentials: false

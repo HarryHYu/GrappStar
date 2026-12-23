@@ -6,7 +6,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 
 > **Read this first.** No complete system has been built. No shot has been fired with the present design. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Where a value is not known, the report says "unknown" or leaves the table cell empty.
 
-> **How to read the brackets.** [S1] to [S32] are files of the project. They are listed in section 16. [R1] to [R25] are outside publications. They are listed in section 17. "Own sum" means a sum worked out in this report from numbers that have a source.
+> **How to read the brackets.** [S1] to [S33] are files of the project. They are listed in section 16. [R1] to [R25] are outside publications. They are listed in section 17. "Own sum" means a sum worked out in this report from numbers that have a source.
 
 @@toc
 
@@ -24,11 +24,11 @@ A small rover gets stuck when its wheels spin on soft ground or on a slope. A wi
 |---|---|---|
 | How far does it fly? | 1.7, 3.5 and 4.8 m with 1, 2 and 3 springs [S12] | the springs were never weighed |
 | Does it turn upright? | yes in all 170 simulated runs, which are 125 different landings [S7] | flat, simple ground in the simulation |
-| How hard can the rover pull in settled, moist garden soil? | about 38 N, the weight of 4 kg [S30], **calculated, and only if the drills get into the ground, which our newest sums doubt for ordinary garden soil; the first test decides** | depends on the soil: 20 to 60 N is likely, and only 10 to 28 N in a freshly dug bed |
-| How hard in dry sand? | about 6 N, 3 to 14 N is likely [S30], calculated, and only if the drills get in | weak even on paper |
+| How hard can the rover pull in settled, moist garden soil? | about 38 N, the weight of 4 kg [S30], **calculated, only if the drills get in (open question)** | depends on the soil: 20 to 60 N is likely, and only 10 to 28 N in a freshly dug bed |
+| How hard in dry sand? | about 6 N, 3 to 14 N is likely [S30], calculated, only if the drills get in (open question) | weak even on paper |
 | Does the rover stay on its wheels? | a 5 kg rover with the launcher tips forward at 27 N, before the dart lets go in settled soil [S31] | the rover was never measured |
 
-**The biggest limits.** By our newest sum the drills mostly do not get into ordinary garden soil at all (section 7.4) [S32]. The launcher weighs about 6 kg, as much as the 38 N could pull up a steep slope. And the line leaves 55 cm above the ground, so it pulls the rover forward over its front wheels. In loose sand with dead wheels the calculation says that the rover tips before it moves, whatever its weight (section 7.6). The present machine is a test bench for the idea, not yet a rescue tool.
+**The biggest limits.** Whether the drills get into the ground at all is an open question (section 7.4). The launcher weighs about 6 kg, as much as the 38 N could pull up a steep slope. And the line leaves 55 cm above the ground, so it pulls the rover forward over its front wheels. In loose sand with dead wheels the calculation says that the rover tips before it moves, whatever its weight (section 7.6). The present machine is a test bench for the idea, not yet a rescue tool.
 
 **What is real so far:** a full size plastic test print of the dart before this one (v36), motor tests on a breadboard, link tests of the circuit boards, and early hand experiments. The test print showed clear faults. The present dart answers each of them (section 9) and is being printed as a plastic test build now [S1].
 
@@ -259,18 +259,19 @@ Such a count only says that the idea works on flat, clean ground inside a progra
 
 This is the largest doubt in the dart. The arms swing round a hinge, so the arm motor cannot push a drill along its own length. Only the weight of the dart does that, and it gives about 0.2 N per drill. That is the weight of 20 g. A gentle pull on the line helps, because the tips point back: 2 N on the line gives about 1.3 N per drill, and 3 N about 1.8 N. With more than about 5 N the tips start to skate [S5].
 
-So the winch pulls gently while the dart drills. The dart should creep back by about 11 cm while the arms finish their swing [S5]. Whether 1 to 2 N are enough to start a printed drill in real soil is unknown. A test with one drill in the hand can answer this in five minutes, so it comes first.
+So the winch pulls gently while the dart drills. The dart should creep back by about 11 cm while the arms finish their swing [S5]. Whether 1 to 2 N are enough to start a printed drill in real soil is unknown. A test with one drill in the hand can answer this in ten minutes, so it comes first.
 
-**The newest sum says: in ordinary garden soil mostly no.** It uses the hardness of 170 garden plots that others measured, about 1 MPa in vegetable beds and 1.7 MPa under grass. That is 2 to 5 times harder than we had guessed [S32]. In settled loam and in lawn the drills then stop after about 4 mm. The other chances, with a pull of 300 g on the line, are shares of the random soils in which both drills go in:
+**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.** The two sums [S32] [S33], with 300 g on the line:
 
-| Ground | Both drills get in |
-|---|---|
-| settled loam, lawn | 0 % |
-| dug bed | 0 to 35 % |
-| dry sand | 38 to 80 % |
-| damp sand | 42 to 93 % |
+| Ground | First sum: both drills get in | Second sum: one drill gets past the first 20 mm |
+|---|---|---|
+| lawn | 0 % | 30 % (0 to 60) |
+| settled loam | 0 % | 50 % (5 to 85) |
+| dug bed | 0 to 35 % | 85 % (40 to 100) |
+| damp sand | 42 to 93 % | 95 % (60 to 100) |
+| dry sand | 38 to 80 % | nearly all |
 
-This is calculated, never tested. If a drill bites in settled soil with a push of 150 g, the sum is too strict. **Every holding force in this report is true only if the drills get in.**
+Both agree on how hard the drills are pressed down. Both agree that with a slack line they mostly fail in loam and lawn. They differ on how much the turning helps, and nobody has published a number for loam. The second column is a judgement from several runs. **Every holding force in this report is true only if the drills get in.**
 
 ### 7.5 How hard can the rover pull?
 
@@ -282,7 +283,7 @@ So the hold was calculated again from the soil itself, without using anything fr
 
 Three things follow:
 
-1. **In settled garden soil about 38 N, somewhere between 20 and 60, if the drills get in.** Our newest sum doubts that (section 7.4). In a freshly dug bed less than half of that. In dry sand almost nothing.
+1. **In settled garden soil about 38 N, somewhere between 20 and 60, if the drills get in.** That is an open question (section 7.4). In a freshly dug bed less than half of that. In dry sand almost nothing.
 2. **Our calculations disagree about what gives way first.** The rope pulls above the ground, the drills hold below it, and this pair wants to lift the nose. In the soil calculation the nose tips up in every soil [S30]. In the second, separate calculation the soil itself gives way first in all but a hard lawn (`docs/review/second_sums.md`). A third one finds the two so close that it cannot say (`docs/review/attack_claims/sums.py`). The film of a pull will show it. The holding force comes out about the same in all three.
 3. **Harder ground is not always better.** The program stops the drills before they get stuck, so that they can come out again. In firm soil they then stop part of the way in, and a dart that is half drilled in can hold less than one in softer soil.
 
@@ -459,9 +460,9 @@ So ten good tries out of ten do not mean "it always works". The true rate can st
 | 2b | Turns upright, sand | same | 30 | see 2a |
 | 2c | Time to turn upright | video | same shots | median 8.8 s, at most 17.8 s |
 | 3a | Drills go in, slack line, loam | depth with a ruler, seconds | 10 | may skate |
-| 3b | Drills go in, 200 to 300 g pull, loam | same | 10 | first sum: should bite. Newest sum: no in settled loam, 0 to 35 % in a dug bed |
+| 3b | Drills go in, 200 to 300 g pull, loam | same | 10 | two sums: 0 and 50 % in settled loam, more in a dug bed |
 | 3c | 3a and 3b in sand | same | 10 and 10 | unknown |
-| 4a | Pull at the first slip, settled moist loam | luggage scale, about 5 N more each second, fresh spot each time | 10 | 38 N, likely 20 to 60 N, only if the drills get in (dug bed: 17 N, 10 to 28 N, the same) |
+| 4a | Pull at the first slip, settled moist loam | luggage scale, about 5 N more each second, fresh spot each time | 10 | 38 N, likely 20 to 60 N, only if the drills get in, an open question (dug bed: 17 N, 10 to 28 N, the same) |
 | 4b | Pull at the first slip, dry sand | same | 10 | 6 N, likely 3 to 14 N |
 | 5a | Printed plough of the same mass, loam | same way, same day, mixed order, dragged up to 120 cm | 10 | no model |
 | 5b | Printed plough of the same mass, sand | same | 10 | about 75 N in [R1], with another plough |
@@ -646,6 +647,7 @@ Paths start at the top of the project folder. **S1, S24, S25, S26 and S29 are pr
 | S30 | `kedge/soil/SOIL_CHECK.md` | soil calculation of 23 December, with its scripts |
 | S31 | `docs/rover/ROVER_FIT.md` | launcher on the rover: balance, shot, tipping |
 | S32 | `docs/next_version/soil_hardness/HARDNESS.md` | how hard the ground is, and if the drills get in |
+| S33 | `docs/review/attack_dart/SOIL_SECOND_OPINION.md` | the same question, a second independent sum |
 
 ## 17. References
 

@@ -37,15 +37,15 @@ None of these was measured on the present machine.
 | Energy with 3 springs | about 14.8 J in the springs, 6.7 J in the dart at 7.2 m/s | calculated |
 | Turns itself upright | in all of 125 different landings, on flat ground | simulated |
 | Time to drill in | 9 to 15 seconds | calculated |
-| Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated, and only if the drills get into the ground, which our newest sums doubt for ordinary garden soil; the first test decides |
-| Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated, and only if the drills get into the ground, which our newest sums doubt for ordinary garden soil; the first test decides |
-| Hold in damp sand | about 14 N, likely 8 to 25 N | calculated, and only if the drills get in; the chances are better than in garden soil |
-| Hold in dry sand | about 6 N, likely 3 to 14 N | calculated, and only if the drills get in; the chances are better than in garden soil |
+| Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated, only if the drills get in (open question) |
+| Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated, only if the drills get in (open question) |
+| Hold in damp sand | about 14 N, likely 8 to 25 N | calculated, only if the drills get in (open question) |
+| Hold in dry sand | about 6 N, likely 3 to 14 N | calculated, only if the drills get in (open question) |
 | Hard dry ground, gravel | unknown, the drills may not go in | |
 | Pull limit in the program | 40 N normally, 50 N at most | set by us |
 | Pull that tips a 5 kg rover with a wheel base of 30 cm onto its nose | about 27 N | calculated |
 
-**First the drills must get in.** By our newest sum they mostly do not in ordinary garden soil: they stop after about 4 mm in settled soil and lawn. In a dug bed they get in in 0 to 35 % of the soils, in dry sand 38 to 80 %, in damp sand 42 to 93 %, all with a gentle pull on the line. That uses the hardness of 170 garden plots, measured by others. Calculated, never tested. One drill in real soil decides it.
+**First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.
 
 **What the hold would mean.** On a 30 degree slope with wheels that do not help at all, 38 N moves about 5 to 6 kg, rover and launcher together. The launcher alone weighs about that much.
 The line also pulls high up, 55 cm above the ground, so a light rover can fall onto its nose before the anchor lets go, and the program does not notice it

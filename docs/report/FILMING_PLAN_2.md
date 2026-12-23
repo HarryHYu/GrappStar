@@ -24,7 +24,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Phone:** on a stand, 40 cm to the side, close to the ground. 15 seconds a try, 5 tries for each push, fresh soil each time.
 - **Readable:** ruler upright beside the drill, push and soil on the card.
 - **Proves:** "In this soil, with this push, it goes in this deep." By hand only: the motor is shot 2.
-- **Failure:** it scratches, stops after a few millimetres, or falls over. **We expect that in normal garden soil.** Our newest sum says none of the tries at 150 g and hardly any at 300 g in settled soil, 0 to 35 % at 150 g in a dug bed. Keep it: **this shot decides the story of the film**, see "Two stories".
+- **Failure:** it scratches, stops after a few millimetres, or falls over. **That may well happen in normal garden soil.** Two independent sums give anything from 0 to 50 % for it with a gentle pull, more in a freshly dug bed. Keep it: **this shot decides the story of the film**, see "Two stories".
 
 **1. Garden pull test. From about 27 December: one plate, 3.7 hours.** Sheet: GARDEN_PULL_TEST.
 

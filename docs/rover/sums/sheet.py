@@ -1,10 +1,15 @@
-"""The one page mounting sheet: MOUNTING_SHEET.html, .pdf, .png; the two drawings also as .svg. All sizes to scale, launcher frame, mm."""
-import base64, io, json, math, subprocess
-from PIL import Image
-from model import *
-from fix import B
+"""The one page mounting sheet for the student. Run it here: python3 sheet.py
+Writes MOUNTING_SHEET.html and .pdf into the folder above, and drawing_side.svg, drawing_top.svg here. All sizes to scale, launcher frame, mm.
+Needs only parts.json, holes.json and the picture inside drawing_side.svg (or a new side.png from draw.py). With --png FILE also a picture to look at."""
+import base64, io, json, math, os, re, subprocess, sys, tempfile
+H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(H); os.chdir(H)
+G = json.load(open("parts.json"))["geo"]; FP = G["footprint"]; DECK_BOT = G["deck_z"] - 8.0
+hol = json.load(open("holes.json")); B = [(x, y) for n in ("frame_deck_1", "frame_deck_2") for x, y, d in hol[n]["holes"] if 6.0 < d < 6.2]
 UNDER = [(-100., 67.), (-65., 121.), (-65., 159.), (-175.5, 186.)]
-im = Image.open("side.png"); im = im.resize((im.width * 5 // 8, im.height * 5 // 8), Image.LANCZOS); b = io.BytesIO(); im.quantize(200, method=Image.Quantize.FASTOCTREE).save(b, "PNG", optimize=True); PNG = base64.b64encode(b.getvalue()).decode()
+if os.path.exists("side.png"):
+    from PIL import Image
+    im = Image.open("side.png"); im = im.resize((im.width * 5 // 8, im.height * 5 // 8), Image.LANCZOS); b = io.BytesIO(); im.quantize(200, method=Image.Quantize.FASTOCTREE).save(b, "PNG", optimize=True); PNG = base64.b64encode(b.getvalue()).decode()
+else: PNG = re.search(r"data:image/png;base64,([^\"]+)", open("drawing_side.svg").read()).group(1)
 RED, INK, GR, ORG, BL = "#c0392b", "#1d2733", "#1e8449", "#d9730d", "#2b6cb0"
 def tx(x, y, s, size=11, col=INK, anchor="middle", w=400, rot=None): return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{col}" text-anchor="{anchor}" font-weight="{w}"' + (f' transform="rotate({rot} {x:.1f} {y:.1f})"' if rot else "") + f'>{s}</text>'
 def dim(x1, y1, x2, y2, s, off=(0, -4), size=11, rot=None, anchor="middle", col=INK): return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width="1.1" marker-start="url(#a)" marker-end="url(#a)"/>' + tx((x1 + x2) / 2 + off[0], (y1 + y2) / 2 + off[1], s, size, col, anchor, 600, rot)
@@ -58,8 +63,8 @@ rows_ = [("Weight of the rover with its battery", "kg", "3 to 15 kg was calculat
      ("Slowest speed at which the wheels still turn", "turns / min", "about 10 to 15 for a 10 cm wheel"), ("Balance point with the launcher on: how far ahead of the rear axle?", "cm", "see step 3"), ("Tipping pull", "kg", "see step 4")]
 meas = "".join(f"<tr><td class=n>{i+1}</td><td>{a}</td><td class=b>{u}</td><td class=w>{w}</td></tr>" for i, (a, u, w) in enumerate(rows_))
 HT = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Putting the launcher on the rover</title><style>
-@page{{size:A4;margin:0}}*{{box-sizing:border-box}}body{{margin:0;width:794px;height:1122px;padding:22px 28px 16px;font:10.6px/1.33 Helvetica,Arial,sans-serif;color:{INK};background:#fff;position:relative}}
-h1{{font-size:21px;margin:0 0 2px}}.sub{{margin:0 0 7px;font-size:11px;color:#4a5866}}h2{{font-size:12.6px;margin:0 0 3px;color:{BL}}}.g{{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}}svg{{width:100%;display:block}}
+@page{{size:A4;margin:0}}*{{box-sizing:border-box}}body{{margin:0;width:794px;height:1122px;padding:22px 28px 16px;font:10.6px/1.33 Arial,"Liberation Sans",sans-serif;color:#111;background:#fff;position:relative}}
+h1{{font-size:21px;margin:0 0 2px}}.sub{{margin:0 0 7px;font-size:11px;color:#4a5866}}h2{{font-size:12.6px;margin:0 0 3px;color:#111}}.g{{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}}svg{{width:100%;display:block}}
 table{{border-collapse:collapse;width:100%}}td{{border:1px solid #cbd3da;padding:2.4px 5px;vertical-align:middle}}.n{{width:18px;text-align:center;font-weight:700}}.b{{width:88px;text-align:right;color:#5b6b7a;background:#fafbfc}}.w{{color:#4a5866;width:300px}}ol,ul{{margin:0;padding-left:15px}}li{{margin:1.2px 0}}p{{margin:0 0 3px}}
 .box{{border:1.6px solid {RED};border-radius:6px;padding:6px 9px 5px;background:#fdf4f3}}.box h2{{color:{RED}}}.c{{list-style:none;padding:0}}.c li{{padding-left:16px;position:relative}}.c li:before{{content:"";position:absolute;left:0;top:2px;width:9px;height:9px;border:1.3px solid {INK};border-radius:2px}}
 .k{{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px}}.s{{margin-top:8px}}.f{{position:absolute;left:28px;right:28px;bottom:12px;font-size:9.6px;color:#5b6b7a}}</style></head><body>
@@ -75,9 +80,10 @@ table{{border-collapse:collapse;width:100%}}td{{border:1px solid #cbd3da;padding
 <li>The balance point belongs in the <b>middle between the axles, or up to 3 cm behind it</b>.</li><li>It must stay <b>at least 12 cm ahead of the rear axle</b>. Less, and the rover can fall over backward on a slope or in a shot.</li><li>Too far forward? Move the launcher back. Lay the battery flat under the drum.</li><li>Left to right: middle of the deck on the middle of the rover.</li></ul>
 <p style="margin-top:3px"><b>Still tips too early?</b> Tie two wooden sticks under the rover, left and right, not in the middle. Let them reach 20 cm ahead of the front wheels, 2 cm over the ground.</p></div></div>
 <div class="g s"><div class="box"><h2>4. Tipping test, before the winch ever pulls</h2><ol><li>Two springs on, sled at the front, <b>not drawn</b>. No dart in the launcher. Bricks in front of the front wheels.</li><li>Let the winch wind in a little, against your hand. Before that the drum runs free. Then press STOP. The gearbox holds the rope.</li><li>Hook the hand scale into the rope, 3 m straight ahead, close to the ground. One person holds the rover from behind.</li><li>Pull slowly until the <b>rear wheels just lift</b>. Read the scale. Do it three times and take the lowest.</li><li><b>Pull limit = two thirds of that.</b> Example: 2.7 kg on the scale is 27 N, so the limit is 18 N.</li><li>If 80 percent of the dart's own pull test is less, take that. Never more than 40 N. Type the limit into the web page <b>and</b> into the launcher.</li></ol><p style="margin-top:3px">The program doesn't notice tipping. It goes on winding. From wheels up to rover on its nose takes only about 5 seconds.</p></div>
-<div><h2>5. Check list before the first pull</h2><ul class="c"><li>All 11 screws tight. Battery tied down. Hand crank off.</li><li>Rope runs straight ahead, at most 30 degrees to the side. Past about 45 degrees it jumps off the launcher's nose.</li><li>Rope isn't under a wheel. All wires go out to the back or right.</li><li>Dart at least 3 m away. Tipping test done, limit typed in.</li><li>Everybody at the side, nobody in line with the rope. Glasses on.</li><li>One person watches only the <b>rear wheels</b>, with a finger on STOP.</li><li>Turn the rover's wheels <b>slowly while the winch pulls</b>. That takes off about 40 percent. Too fast makes the rope loose, and it gets under a wheel.</li><li>First pull 10 N, then 15 N, then up to your limit.</li><li>Rear wheels lift: STOP, hold the rover, roll it forward by hand.</li></ul></div></div>
-<p class="f">All numbers here are calculated from the drawings. Nothing has been fired, pulled or tested on a rover yet. The 40 percent is a rule for trucks. Trust your own measurements more than this sheet.</p></body></html>"""
-open("MOUNTING_SHEET.html", "w").write(HT)
-C = ["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--user-data-dir=" + H + "/chrome"]
-subprocess.run(C + ["--no-pdf-header-footer", "--print-to-pdf=" + H + "/MOUNTING_SHEET.pdf", "file://" + H + "/MOUNTING_SHEET.html"], capture_output=True, timeout=110)
-subprocess.run(C + ["--force-device-scale-factor=2", "--window-size=794,1122", "--screenshot=" + H + "/MOUNTING_SHEET.png", "file://" + H + "/MOUNTING_SHEET.html"], capture_output=True, timeout=110)
+<div><h2>5. Check list before the first pull</h2><ul class="c"><li>All 11 screws tight. Battery tied down. Hand crank off.</li><li>Rope runs straight ahead, at most 30 degrees to the side. Past about 45 degrees it jumps off the launcher's nose.</li><li>Rope isn't under a wheel. All wires go out to the back or right.</li><li>Dart at least 3 m away. Tipping test done, limit typed in.</li><li>Wheels dug in deep? Dig them free by hand first. The winch is probably too weak for that.</li><li>Everybody at the side, nobody in line with the rope. Glasses on.</li><li>One person watches only the <b>rear wheels</b>, with a finger on STOP.</li><li>Turn the wheels <b>slowly while the winch pulls</b>. It helps. How much: test it. Too fast makes the rope loose, and it gets under a wheel.</li><li>First pull 10 N, then 15 N, then up to your limit.</li><li>Rear wheels lift: STOP, hold the rover, roll it forward by hand.</li></ul></div></div>
+<p class="f">All numbers here are calculated from the drawings. Nothing has been fired, pulled or tested on a rover yet. Trust your own measurements more than this sheet.</p></body></html>"""
+open(OUT + "/MOUNTING_SHEET.html", "w").write(HT)
+with tempfile.TemporaryDirectory() as T_:
+    C = ["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--user-data-dir=" + T_]
+    subprocess.run(C + ["--no-pdf-header-footer", "--print-to-pdf=" + OUT + "/MOUNTING_SHEET.pdf", "file://" + OUT + "/MOUNTING_SHEET.html"], capture_output=True, timeout=110, check=True)
+    if "--png" in sys.argv: subprocess.run(C + ["--force-device-scale-factor=2", "--window-size=794,1122", "--screenshot=" + sys.argv[sys.argv.index("--png") + 1], "file://" + OUT + "/MOUNTING_SHEET.html"], capture_output=True, timeout=110, check=True)

@@ -29,7 +29,7 @@ E_ = np.array([math.cos(PU.th), 0, math.sin(PU.th)])
 CASES = {"nothing pulls, standing": (np.zeros(3), ROPE0 := PU.ROPE)}
 for T in (40, 50):
     for az in (0, 20, 45, 90, -45, -90): CASES[f"rope {T} N, {abs(az)} deg {'left' if az>0 else 'right' if az<0 else ''}"] = (T * PU.rope_dir(s0, 3., az), PU.ROPE)
-CASES["the small gear's fuse breaks, 139 N"] = (139 * PU.rope_dir(s0, 3., 0), PU.ROPE)
+CASES["the soft pins break, 149 N"] = (149 * PU.rope_dir(s0, 3., 0), PU.ROPE)
 CASES["shot pushes back, 3 springs, 120 N"] = (-120.3 * E_, np.array([75., 140, 144]))
 CASES["sled hits the soft rings, 3 springs, 560 N"] = (560 * E_, np.array([74., 139, 126]))
 CASES["2 springs, 467 N"] = (467 * E_, np.array([74., 139, 126]))

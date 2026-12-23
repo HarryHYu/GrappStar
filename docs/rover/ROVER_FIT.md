@@ -1,6 +1,6 @@
 # Launcher and rover as one machine
 
-State 23 Dec 2026, base D59. **Every number here is calculated. Nothing has been fired, pulled or driven yet.** The holding force of the dart comes from `kedge/soil/SOIL_CHECK.md`. For the student there is one page: `MOUNTING_SHEET.pdf`.
+State 23 Dec 2026, base D59, numbers of the launcher from params 1.11.0 (9 m of rope, 27 mm radius when full, 16.6 N per ampere). **Every number here is calculated. Nothing has been fired, pulled or driven yet.** The holding force of the dart comes from `kedge/soil/SOIL_CHECK.md`. For the student there is one page: `MOUNTING_SHEET.pdf`.
 
 ## 1. The answer in short
 
@@ -10,7 +10,7 @@ State 23 Dec 2026, base D59. **Every number here is calculated. Nothing has been
 | Does the winch throw it over? | **Yes, it can.** The rope pulls 55 cm above the ground. A 5 kg rover with 30 cm wheel base tips forward at about 27 N. The program's limit is 40 N. |
 | Does the program notice? | **No.** The pull falls while the rover tips, so the limit is never reached and the winch goes on. About 5 to 8 seconds from "rear wheels lift" to "on its nose". |
 | What gives way first? | Dry sand and a dug bed: the dart. Settled moist soil: rovers under about 9 kg tip first. |
-| Can it pull the rover free? | Firm ground: yes. Loose sand with dead wheels: no, it tips before it moves, whatever the weight. Loose sand with slowly turning wheels: on the level, if the dart sits in settled soil and the launcher stands as in 5.4. Up a 10 degree slope only light rovers, and only with the sticks. |
+| Can it pull the rover free? | Firm ground: yes. Loose sand with dead wheels: **no**, it tips before it moves, whatever the weight. Loose sand, level, all wheels turning slowly: probably yes. Loose sand on a slope of 10 degrees: a toss-up, 20 degrees: no. **Wheels half dug in: not without the sticks of 5.4, and with them probably not either.** All of this about turning wheels is an estimate, see 5.3b. |
 | Is a new printed part needed? | No. |
 
 ## 2. What is known about the rover, and what is not
@@ -91,63 +91,86 @@ While it tips, the pull it needs gets smaller (5 kg: 27 N at the start, 21 N at 
 
 With a 20 cm wheel base also the dug bed is a toss-up for 3 and 5 kg.
 
-### 5.3 Dead wheels and slowly turning wheels
+### 5.3 Dead wheels
 
-Needed pull (N), dart 4 m away. First number: wheels roll but give no push. Second: **the wheels turn slowly while the winch pulls**, 40 % less (a truck recovery rule; on a small rover it may differ). A star: it tips before it moves.
+Needed pull (N), dart 4 m away, the wheels roll but give no push. A star: it tips before it moves. The drag is the part of the weight in brackets.
 
 | Rover | Slope | tips at | firm (0.1) | loose sand (0.3) | half dug in (0.6) |
 |---|---|---|---|---|---|
-| 3 kg | 0 | 22 | 9 / 5 | 28* / 17 | 58* / 35* |
-| 3 kg | 10 | 28 | 25 / 15 | 44* / 26 | 74* / 44* |
-| 3 kg | 20 | 32 | 39* / 24 | 58* / 35* | 88* / 53* |
-| 5 kg | 0 | 27 | 11 / 7 | 34* / 20 | 71* / 43* |
-| 5 kg | 10 | 33 | 30 / 18 | 53* / 32 | 90* / 54* |
-| 5 kg | 20 | 38 | 48* / 29 | 71* / 42* | 107* / 64* |
-| 10 kg | 0 | 40 | 16 / 10 | 49* / 30 | 103* / 62* |
-| 10 kg | 10 | 48 | 44 / 26 | 77* / 46 | 132* / 79* |
-| 10 kg | 20 | 54 | 70* / 42 | 103* / 62* | 156* / 94* |
-| 15 kg | 0 | 53 | 21 / 13 | 65* / 39 | 136* / 81* |
-| 15 kg | 10 | 62 | 57 / 34 | 102* / 61 | 173* / 104* |
-| 15 kg | 20 | 69 | 92* / 55 | 135* / 81* | 205* / 123* |
+| 3 kg | 0 | 22 | 9 | 28* | 58* |
+| 3 kg | 10 | 28 | 25 | 44* | 74* |
+| 3 kg | 20 | 32 | 39* | 58* | 88* |
+| 5 kg | 0 | 27 | 11 | 34* | 71* |
+| 5 kg | 10 | 33 | 30 | 53* | 90* |
+| 5 kg | 20 | 38 | 48* | 71* | 107* |
+| 10 kg | 0 | 40 | 16 | 49* | 103* |
+| 10 kg | 10 | 48 | 44 | 77* | 132* |
+| 10 kg | 20 | 54 | 70* | 103* | 156* |
+| 15 kg | 0 | 53 | 21 | 65* | 136* |
+| 15 kg | 10 | 62 | 57 | 102* | 173* |
+| 15 kg | 20 | 69 | 92* | 135* | 205* |
 
-- **More weight doesn't help against tipping before moving.** Both grow with weight. Only the drag counts. On the level the limit is a drag of 0.25 with dead wheels and about 0.4 with turning wheels.
-- **A third case is worse than dead wheels: gears that hold the wheels still.** Then the rover slides (0.6): 71 N for 5 kg. It tips. So never winch with wheels that stand still by themselves.
-- Turning the wheels has a price: at 25 N a 5 kg rover has only 4 N left on its rear wheels. If only the rear wheels are driven, they stop helping.
+- **More weight doesn't help against tipping before moving.** Both grow with weight. Only the drag counts. On the level the limit is a drag of 0.25.
+- **Gears that hold the wheels still are worse.** Then the rover slides (0.6): 71 N for 5 kg. It tips. So never winch with wheels that stand still by themselves.
 
-Heaviest whole machine, launcher included, that the dart can move if tipping is prevented (kg, dead / turning wheels):
+Heaviest whole machine, launcher included, that the dart can move with dead wheels if tipping is prevented (kg):
 
 | Ground at the dart | firm, level | firm, 20 degrees | loose sand, level | loose sand, 20 degrees |
 |---|---|---|---|---|
-| Settled soil, 38 N | 38 / 63 | 8.7 / 14.5 | 12.3 / 20 | 5.9 / 9.9 |
-| Dug bed, 17 N | 17 / 28 | 3.9 / 6.5 | 5.5 / 9.2 | 2.6 / 4.4 |
-| Dry sand, 6 N | 6 / 10 | 1.4 / 2.3 | 1.9 / 3.2 | 0.9 / 1.6 |
+| Settled soil, 38 N | 38 | 8.7 | 12.3 | 5.9 |
+| Dug bed, 17 N | 17 | 3.9 | 5.5 | 2.6 |
+| Dry sand, 6 N | 6 | 1.4 | 1.9 | 0.9 |
 
 The launcher alone is 6 kg. In dry sand the winch can't move even the launcher, except on firm, level ground.
 
+### 5.3b Wheels that turn slowly while the winch pulls
+
+**An estimate. Only a test can decide it.** There is no rule to copy: the army manual FM 4-30.31 gives its reduction for tracks only and says it does "not apply to wheeled vehicles due to lack of traction" (paragraph 2-19, 2-30 and the note after 2-33). It adds only that power on the wheels "may reduce resistance".
+
+A slowly slipping wheel pushes with its thrust and loses its rolling drag. What is left is its net push, as a part of the load on it (`sums/wheels.py`):
+
+| Loose sand, slip about 0.2 to 0.4 | Net push |
+|---|---|
+| Own formula (Bekker, Janosi), small smooth wheel, 22 to 52 N on it: thrust 0.11 to 0.26, drag 0.24 to 0.43 | -0.25 to -0.05 |
+| Measured by others: rover wheel with 35 N on three sands ([arXiv 2202.08495](https://arxiv.org/abs/2202.08495), figure 11, read off the plot): 1.5 to 5.5 N | +0.04 to +0.16 |
+| **Used here** (the middle is my choice between the two lines above, not a result) | **0, range -0.25 to +0.15** |
+| Used for wheels half dug in (drag 0.6) | -0.4, range -0.5 to -0.25 |
+
+In words: **slowly turning wheels about carry their own drag. They don't push the rover up a slope.** Needed pull in N, middle value and range. "May pull" is the smaller of two thirds of the tipping pull and 30 N (80 % of what the dart holds in settled soil).
+
+| Rover | Level: needs | may pull, launcher in the middle / 9 cm back / with sticks | 10 degrees uphill: needs | may pull, middle / 9 cm back / sticks | Half dug in, level: needs |
+|---|---|---|---|---|---|
+| 3 kg | 0 (0 to 23) | 16 / 20 / 30 | 15 (2 to 39) | 20 / 24 / 30 | 38 (23 to 48) |
+| 5 kg | 0 (0 to 28) | 19 / 24 / 30 | 19 (3 to 47) | 23 / 28 / 30 | 46 (28 to 58) |
+| 10 kg | 0 (0 to 41) | 28 / 30 / 30 | 27 (4 to 69) | 30 / 30 / 30 | 67 (41 to 85) |
+
+- **Level, loose, not dug in: probably yes**, also without sticks. But 0 N means that the rover drives out by itself. One that is really stuck sits in the upper half of the range. There the sticks are needed: 5 kg needs up to 28 N and may pull 19 N without them, 30 N with them.
+- **10 degrees: a toss-up.** Without the sticks it can also tip. **20 degrees: no** (5 kg needs 37 N, range 21 to 65).
+- **Half dug in: not without the sticks, and with them probably not either.** With the sticks the rover doesn't tip any more, but at the middle value the dart lets go first (5 kg needs 46 N, the dart holds 38). Only at the best end of the range (23 to 28 N) would a 3 to 5 kg rover just come out. Dig the wheels free by hand first.
+- **If only the rear wheels are driven they give nothing.** The rope lifts the load off them: a 5 kg rover has 51 N on the rear axle at rest, 4 N at a pull of 25 N, none at 27 N. It is then the same as dead wheels.
+- A wheel that spins fast pushes a little more (measured 0.22 to 0.28 at slip 0.8), but it digs itself in and makes the rope loose.
+- **Test that decides it:** rover on the real ground, hand scale level at the height of the plate. Pull it slowly with dead wheels, then with slowly turning wheels. The difference is what the wheels are worth.
+
 ### 5.4 What helps
 
-5 kg rover, wheel base 30 cm, battery over the rear wheels.
+5 kg rover, wheel base 30 cm, battery over the rear wheels, dead wheels.
 
-| Change | tips at | drag it can take, dead / turning wheels |
+| Change | tips at | drag it can take on the level |
 |---|---|---|
-| Launcher in the middle | 29 N | 0.25 / 0.41 |
-| Front axle 9 cm ahead of the deck | 35 N | 0.31 / 0.50 |
-| The same, plate 10 cm high, not 15 | 39 N | 0.34 / 0.54 |
-| The same and 1 kg over the rear wheels | 45 N | 0.36 / 0.57 |
-| **Two wooden sticks 20 cm ahead of the front wheels** | **74 N** | **0.61 / 0.96** |
-| Launcher 0.7 kg lighter | 27 N | 0.25 / 0.41 (but 2 N less pull needed) |
+| Launcher in the middle | 29 N | 0.25 |
+| Front axle 9 cm ahead of the deck | 35 N | 0.31 |
+| The same, plate 10 cm high, not 15 | 39 N | 0.34 |
+| The same and 1 kg over the rear wheels | 45 N | 0.36 |
+| **Two wooden sticks 20 cm ahead of the front wheels** | **74 N** | **0.61** |
+| Launcher 0.7 kg lighter | 27 N | 0.25 (but 2 N less pull needed) |
 
-**With a safety margin** (use only two thirds of the tipping pull), wheels turning slowly, loose sand. "Needs / may pull" in N:
+**Don't lead the rope through a low hook on the rover's front while it still runs over the sled's nose.** The rope then bends about 109 degrees over the nose and pushes the sled off its rings at about 13 N (two springs).
 
-| Rover | Launcher in the middle, level | Front axle 9 cm ahead, level | With sticks, 10 degrees uphill |
-|---|---|---|---|
-| 3 kg | 17 / 16, just not | 17 / 20, yes | 27 / 30, yes |
-| 5 kg | 21 / 19, just not | 21 / 24, yes | 33 / 30, just not |
-| 10 kg | 30 / 28, just not | 30 / 30, on the edge | 47 / 30, no |
+### 5.4b Could the rope leave the nose and run low along the deck?
 
-The 30 N is 80 % of the 38 N the dart holds in settled soil. In a dug bed (14 N allowed) none of these work.
+![The rope's way today and the idea](low_eye.svg)
 
-**Don't lead the rope through a low hook on the rover's front.** It looks like the easy answer. The rope would then bend about 109 degrees over the sled's nose and push the sled off its rings at about 13 N (two springs).
+**No, not as a hook that is hung in by hand after the throw.** The way itself exists (`sums/low_eye.py`, measured in the meshes). From the drum the rope would go down, then through a gap 12 mm high and about 3.5 cm wide between the lid of the electronics box and the end of the rail, then free between the two side plates to the front of the deck. The motor isn't in the way. An eye 5.5 cm above the rover's plate would bring the pull down from 55 to 21 cm above the ground. A 5 kg rover would then tip at about 76 N, not 27 N, and the sled would not be pushed at all. But the rope can't get there. It runs through the hole in the yoke, and that hole is a closed ring. The drum is on one end and the dart on the other. You would have to untie the dart after every throw. A slot in the ring isn't a small change: the ring sits in the middle of the beam that carries the springs. The rope would also bend about 50 degrees over the rear edge of the electronics box and press on it with 0.8 to 0.9 times the pull, so a second smooth guide would be needed there. The two wooden sticks give the same (74 N) with nothing printed.
 
 ### 5.5 Rope to the side
 
@@ -173,7 +196,7 @@ The deck as a stiff plate that can press but not pull (`fix.py`). Hardest pull o
 | Rope 50 N straight | 22 | 36 | 37 | 56 |
 | Rope 50 N, 45 degrees | 25 | 30 | 37 | 58 |
 | Rope 50 N, 90 degrees | 22 | 23 | 27 | 76 |
-| Winch stalls until the soft pins break, 139 N | 71 | 118 | 124 | 193 |
+| Winch stalls until the soft pins break, 149 N | 77 | 127 | 134 | 208 |
 | Sled hits its rings, 1 spring | 76 | 137 | 154 | 215 |
 | Sled hits its rings, 3 springs, 560 N | **149** | 271 | 304 | 427 |
 
@@ -192,7 +215,7 @@ The "sled hits" rows treat a short blow as a steady force, so they are on the sa
 
 ## 6. Motor, battery, heat
 
-With the motor values the project assumes (6 N m and 12 A standing, 1.5 A and 45 turns a minute free). A motor from a shop list gives 0 to 40 % more. My tow currents agree with the corrected winch sum of today (50 N: 4.8 A).
+The table counts with a drum radius of 25 mm (rope partly out). With the motor values the project assumes (6 N m and 12 A standing, 1.5 A and 45 turns a minute free). A motor from a shop list gives 0 to 40 % more. A 50 N pull with a full drum takes about 4.5 A.
 
 | Step | Time | Energy | Highest current |
 |---|---|---|---|
@@ -228,22 +251,19 @@ The way ends early because the program lowers the pull when the dart is close (t
 
 ## 8. Findings for the project
 
+Already corrected in the repository: the pull limit rule and the tipping test (jetson/README.md, TEST_PLAN.md), the two rover rows in ASSUMPTIONS.md, "rover screws first, box after" in TEST_PLAN.md, the pull at 25 N on a rover (CALIBRATION.md, part 4). Still open:
+
 | | Where | What is wrong | Smallest fix |
 |---|---|---|---|
-| **MUST** | jetson/grappstar/mission.py:141 and 1231, firmware base_logic.h:1099-1133, jetson/README.md:620, docs/build/TEST_PLAN.md:35 | Limit 40 N is above the tipping pull of a rover under 10 kg, and nothing notices tipping | No code. Add to the limit rule: "and never more than two thirds of the pull that lifts the rover's rear wheels". Add the tipping test as step 0 of part E |
-| **MUST** | base/spec/ASSUMPTIONS.md:84 | Says "does it tip the rover: no ... 20 cm above the deck". It is 39 cm above the deck, 55 cm over the ground, and it can tip | Correct the row |
-| **MUST** | build guide lines 279, 296, 297; TEST_PLAN part E step 1 | No word that 4 of 11 rover holes are under the electronics box | One sentence: rover screws first, box after |
-| SHOULD | jetson/grappstar/rover.py:31, mission.py:1217-1240 | The page says "drive" only when the line already holds and the motor is off. Wheels and winch never work together, so the 40 % is lost | Tell the operator before each pull: "Turn the wheels slowly while the line winds in" |
-| SHOULD | base/spec/ASSUMPTIONS.md:81 | Asks for longer bolts "through 8 mm of deck". The pockets make M3 x 8 long enough | Use the table in 5.6 |
-| SHOULD | firmware/base/CALIBRATION.md, part 4 | The 25 N pull can tip a small rover (17 to 27 N) | Do it on the board, or with somebody holding the rover |
+| SHOULD | build guide lines 279, 296, 297 | No word that 4 of 11 rover holes are under the electronics box | One sentence: rover screws first, box after |
+| SHOULD | jetson/grappstar/rover.py:31 | The page says "drive" only when the line already holds and the motor is off. Wheels and winch never work together | Tell the operator before each pull: "Turn the wheels slowly while the line winds in" |
 | NICE | kedge/DART_PULLTEST.md:93, kedge/dart_anchor.py:35 | 40 cm rope height is from an old launcher; now 55 cm | Hold the scale at 55 cm |
 | NICE | stage 5 sheet, line 103 | "weighs 5 kg" | about 6 kg |
-| NICE | base/out/d51/physics/d51_physics.json, RANGE_NOTE.md:20 | Still show the old tow current (2.94 A); the program behind them is corrected | Run the physics again |
 
 ## 9. What I could not check
 
 - Everything about the rover, see part 2. The motor: weight, current, strength, heat are guesses.
-- The drag numbers (0.1, 0.3, 0.6) are for car tyres. The 40 % is for trucks.
+- The drag numbers (0.1, 0.3, 0.6) are for car tyres. What turning wheels give is an estimate with a wide range, see 5.3b.
 - The two deck tiles are treated as one stiff plate. The launcher's feet and bridges tie them together; I did not calculate that joint again.
 - The holding force of screws in the rover's plate is my estimate. Pull one with the scale.
 - Wet or sandy rope, wind, a rover that sinks on one side.
@@ -252,11 +272,16 @@ The way ends early because the program lowers the pull when the dart is close (t
 
 | File | What |
 |---|---|
-| MOUNTING_SHEET.pdf, .png, .html | the page for the student |
-| drawing_side.svg, drawing_top.svg | its two drawings, to scale |
-| model.py, a_export.py | weight and balance from the meshes |
-| recoil.c, recoil_run.py, rule12.py | the shot |
-| pull.py, who_first.py, better.py, tipover.py | tipping and pulling |
-| rope.py, fix.py, reach.py, holes.py | rope to the side, screws, reach of the screwdriver |
-| power.py, mission.py | motor, battery, distances |
-| *.json | the results |
+| MOUNTING_SHEET.pdf, .html | the page for the student; `python3 sums/sheet.py` makes both |
+| low_eye.svg | the sketch in 5.4b |
+| sums/drawing_side.svg, drawing_top.svg | the two drawings of the sheet, to scale |
+| sums/model.py, a_export.py | weight and balance from the meshes |
+| sums/recoil.c, recoil_run.py, recoil_back.py, rule12.py | the shot |
+| sums/pull.py, who_first.py, better.py, tipover.py | tipping and pulling |
+| sums/wheels.py, maypull.py | slowly turning wheels, and the "may pull" columns |
+| sums/low_eye.py, cutplane.py, low_eye_sketch.py | the low way for the rope |
+| sums/rope.py, fix.py, reach.py, holes.py | rope to the side, screws, reach of the screwdriver |
+| sums/power.py, mission.py | motor, battery, distances |
+| sums/*.json | the results |
+
+To run the sums again (not needed for the sheet): first `a_export.py` with the CAD Python and `GRAPPSTAR_BUILD=D51`. It writes the meshes (`parts.npz`, not stored here) in about 3 minutes. For the shot also `gcc -O2 -o recoil recoil.c -lm`.

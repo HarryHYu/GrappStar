@@ -7,18 +7,9 @@
    40
   ],
   "drag at which it tips before it moves": {
-   "0": [
-    0.25,
-    0.41
-   ],
-   "10": [
-    0.14,
-    0.33
-   ],
-   "20": [
-    0.02,
-    0.26
-   ]
+   "0": 0.25,
+   "10": 0.14,
+   "20": 0.02
   },
   "needs dead": {
    "firm": 11,
@@ -34,18 +25,9 @@
    47
   ],
   "drag at which it tips before it moves": {
-   "0": [
-    0.31,
-    0.5
-   ],
-   "10": [
-    0.2,
-    0.42
-   ],
-   "20": [
-    0.08,
-    0.35
-   ]
+   "0": 0.31,
+   "10": 0.2,
+   "20": 0.08
   },
   "needs dead": {
    "firm": 11,
@@ -61,18 +43,9 @@
    49
   ],
   "drag at which it tips before it moves": {
-   "0": [
-    0.34,
-    0.54
-   ],
-   "10": [
-    0.22,
-    0.47
-   ],
-   "20": [
-    0.1,
-    0.38
-   ]
+   "0": 0.34,
+   "10": 0.22,
+   "20": 0.1
   },
   "needs dead": {
    "firm": 11,
@@ -88,18 +61,9 @@
    56
   ],
   "drag at which it tips before it moves": {
-   "0": [
-    0.36,
-    0.57
-   ],
-   "10": [
-    0.24,
-    0.49
-   ],
-   "20": [
-    0.12,
-    0.41
-   ]
+   "0": 0.36,
+   "10": 0.24,
+   "20": 0.12
   },
   "needs dead": {
    "firm": 12,
@@ -115,18 +79,9 @@
    82
   ],
   "drag at which it tips before it moves": {
-   "0": [
-    0.61,
-    0.96
-   ],
-   "10": [
-    0.5,
-    0.89
-   ],
-   "20": [
-    0.38,
-    0.81
-   ]
+   "0": 0.61,
+   "10": 0.5,
+   "20": 0.38
   },
   "needs dead": {
    "firm": 11,
@@ -142,18 +97,9 @@
    38
   ],
   "drag at which it tips before it moves": {
-   "0": [
-    0.25,
-    0.41
-   ],
-   "10": [
-    0.14,
-    0.33
-   ],
-   "20": [
-    0.02,
-    0.25
-   ]
+   "0": 0.25,
+   "10": 0.14,
+   "20": 0.02
   },
   "needs dead": {
    "firm": 11,
@@ -169,18 +115,9 @@
    30
   ],
   "drag at which it tips before it moves": {
-   "0": [
-    0.17,
-    0.27
-   ],
-   "10": [
-    0.05,
-    0.19
-   ],
-   "20": [
-    0.0,
-    0.12
-   ]
+   "0": 0.17,
+   "10": 0.05,
+   "20": 0.0
   },
   "needs dead": {
    "firm": 11,
@@ -196,18 +133,9 @@
    50
   ],
   "drag at which it tips before it moves": {
-   "0": [
-    0.34,
-    0.55
-   ],
-   "10": [
-    0.23,
-    0.47
-   ],
-   "20": [
-    0.11,
-    0.4
-   ]
+   "0": 0.34,
+   "10": 0.23,
+   "20": 0.11
   },
   "needs dead": {
    "firm": 11,
@@ -217,176 +145,68 @@
  },
  "mass_settled moist soil": {
   "0": {
-   "firm": [
-    37.9,
-    63.2
-   ],
-   "loose sand": [
-    12.3,
-    20.5
-   ],
-   "half dug in": [
-    5.9,
-    9.8
-   ]
+   "firm": 37.9,
+   "loose sand": 12.3,
+   "half dug in": 5.9
   },
   "10": {
-   "firm": [
-    13.9,
-    23.2
-   ],
-   "loose sand": [
-    7.9,
-    13.1
-   ],
-   "half dug in": [
-    4.6,
-    7.7
-   ]
+   "firm": 13.9,
+   "loose sand": 7.9,
+   "half dug in": 4.6
   },
   "20": {
-   "firm": [
-    8.7,
-    14.5
-   ],
-   "loose sand": [
-    5.9,
-    9.9
-   ],
-   "half dug in": [
-    3.9,
-    6.5
-   ]
+   "firm": 8.7,
+   "loose sand": 5.9,
+   "half dug in": 3.9
   },
   "30": {
-   "firm": [
-    6.5,
-    10.8
-   ],
-   "loose sand": [
-    4.9,
-    8.1
-   ],
-   "half dug in": [
-    3.5,
-    5.8
-   ]
+   "firm": 6.5,
+   "loose sand": 4.9,
+   "half dug in": 3.5
   }
  },
  "mass_dug bed": {
   "0": {
-   "firm": [
-    17.0,
-    28.3
-   ],
-   "loose sand": [
-    5.5,
-    9.2
-   ],
-   "half dug in": [
-    2.6,
-    4.4
-   ]
+   "firm": 17.0,
+   "loose sand": 5.5,
+   "half dug in": 2.6
   },
   "10": {
-   "firm": [
-    6.2,
-    10.4
-   ],
-   "loose sand": [
-    3.5,
-    5.9
-   ],
-   "half dug in": [
-    2.1,
-    3.5
-   ]
+   "firm": 6.2,
+   "loose sand": 3.5,
+   "half dug in": 2.1
   },
   "20": {
-   "firm": [
-    3.9,
-    6.5
-   ],
-   "loose sand": [
-    2.6,
-    4.4
-   ],
-   "half dug in": [
-    1.7,
-    2.9
-   ]
+   "firm": 3.9,
+   "loose sand": 2.6,
+   "half dug in": 1.7
   },
   "30": {
-   "firm": [
-    2.9,
-    4.8
-   ],
-   "loose sand": [
-    2.2,
-    3.6
-   ],
-   "half dug in": [
-    1.6,
-    2.6
-   ]
+   "firm": 2.9,
+   "loose sand": 2.2,
+   "half dug in": 1.6
   }
  },
  "mass_dry sand": {
   "0": {
-   "firm": [
-    6.0,
-    10.0
-   ],
-   "loose sand": [
-    1.9,
-    3.2
-   ],
-   "half dug in": [
-    0.9,
-    1.6
-   ]
+   "firm": 6.0,
+   "loose sand": 1.9,
+   "half dug in": 0.9
   },
   "10": {
-   "firm": [
-    2.2,
-    3.7
-   ],
-   "loose sand": [
-    1.2,
-    2.1
-   ],
-   "half dug in": [
-    0.7,
-    1.2
-   ]
+   "firm": 2.2,
+   "loose sand": 1.2,
+   "half dug in": 0.7
   },
   "20": {
-   "firm": [
-    1.4,
-    2.3
-   ],
-   "loose sand": [
-    0.9,
-    1.6
-   ],
-   "half dug in": [
-    0.6,
-    1.0
-   ]
+   "firm": 1.4,
+   "loose sand": 0.9,
+   "half dug in": 0.6
   },
   "30": {
-   "firm": [
-    1.0,
-    1.7
-   ],
-   "loose sand": [
-    0.8,
-    1.3
-   ],
-   "half dug in": [
-    0.5,
-    0.9
-   ]
+   "firm": 1.0,
+   "loose sand": 0.8,
+   "half dug in": 0.5
   }
  }
 }

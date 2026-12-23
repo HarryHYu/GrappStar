@@ -64,10 +64,10 @@
   20,
   59
  ],
- "all 11|the small gear's fuse breaks, 139 N": [
-  71,
-  18,
-  302
+ "all 11|the soft pins break, 149 N": [
+  77,
+  19,
+  326
  ],
  "all 11|shot pushes back, 3 springs, 120 N": [
   15,
@@ -159,10 +159,10 @@
   22,
   60
  ],
- "7 reachable|the small gear's fuse breaks, 139 N": [
-  118,
-  30,
-  288
+ "7 reachable|the soft pins break, 149 N": [
+  127,
+  32,
+  311
  ],
  "7 reachable|shot pushes back, 3 springs, 120 N": [
   15,
@@ -254,10 +254,10 @@
   32,
   45
  ],
- "4 corners|the small gear's fuse breaks, 139 N": [
-  124,
-  51,
-  246
+ "4 corners|the soft pins break, 149 N": [
+  134,
+  55,
+  265
  ],
  "4 corners|shot pushes back, 3 springs, 120 N": [
   23,
@@ -349,10 +349,10 @@
   136,
   55
  ],
- "4 round the bridges|the small gear's fuse breaks, 139 N": [
-  193,
-  36,
-  560
+ "4 round the bridges|the soft pins break, 149 N": [
+  208,
+  38,
+  605
  ],
  "4 round the bridges|shot pushes back, 3 springs, 120 N": [
   22,
@@ -444,10 +444,10 @@
   23,
   52
  ],
- "6: corners and front|the small gear's fuse breaks, 139 N": [
-  122,
-  34,
-  263
+ "6: corners and front|the soft pins break, 149 N": [
+  131,
+  37,
+  284
  ],
  "6: corners and front|shot pushes back, 3 springs, 120 N": [
   16,

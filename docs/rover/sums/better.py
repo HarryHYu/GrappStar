@@ -17,9 +17,9 @@ L = {"deck in the middle of the wheels": {}, "front wheels 90 mm ahead of the de
 out = {}
 for nm, kw in L.items():
     s = state(**kw); r = dict(kg=round(s["m"], 1), tip=[round(tip(s, 4., x)) for x in (0, 10, 20)])
-    r["drag at which it tips before it moves"] = {sl: [next((x / 100 for x in range(0, 300) if k * PU.need(s, 4., x / 100, sl) > tip(s, 4., sl)), None) for k in (1, .6)] for sl in (0, 10, 20)}
-    r["needs dead"] = {k: round(PU.need(s, 4., f, 0)) for k, f in F.items()}; out[nm] = r; print(f"{nm:42s} {r['kg']:5.1f} kg tips at (0/10/20 deg) {r['tip']} | tips before it moves from drag [dead, turning]", r["drag at which it tips before it moves"], "| needs", r["needs dead"])
-print("\nheaviest thing (rover and launcher together, kg) the dart can move, no tipping counted: dead / wheels turning")
+    r["drag at which it tips before it moves"] = {sl: [next((x / 100 for x in range(0, 300) if k * PU.need(s, 4., x / 100, sl) > tip(s, 4., sl)), None) for k in (1,)][0] for sl in (0, 10, 20)}
+    r["needs dead"] = {k: round(PU.need(s, 4., f, 0)) for k, f in F.items()}; out[nm] = r; print(f"{nm:42s} {r['kg']:5.1f} kg tips at (0/10/20 deg) {r['tip']} | tips before it moves from drag (dead wheels)", r["drag at which it tips before it moves"], "| needs", r["needs dead"])
+print("\nheaviest thing (rover and launcher together, kg) the dart can move, no tipping counted, dead wheels")
 for g, h in {"settled moist soil": 38, "dug bed": 17, "dry sand": 6}.items():
-    out["mass_" + g] = {sl: {k: [round(h * q / G0 * (math.cos(.13) - f * math.sin(.13)) / (math.sin(math.radians(sl)) + f * math.cos(math.radians(sl))), 1) for q in (1, 1 / .6)] for k, f in F.items()} for sl in (0, 10, 20, 30)}; print("  ", g, h, "N", out["mass_" + g])
+    out["mass_" + g] = {sl: {k: round(h / G0 * (math.cos(.13) - f * math.sin(.13)) / (math.sin(math.radians(sl)) + f * math.cos(math.radians(sl))), 1) for k, f in F.items()} for sl in (0, 10, 20, 30)}; print("  ", g, h, "N", out["mass_" + g])
 json.dump(out, open(H + "/better.json", "w"), indent=1)

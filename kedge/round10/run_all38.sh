@@ -53,7 +53,7 @@ P
 (cd $S && ../../$PY simjob37.py ../../$O F38_rigid_tie.job)
 [ -n "$LIGHT" ] || (cd $S && timeout 7200 node run37_shared.mjs "$(cat F38_rigid_tie.job)" > res/F38.log 2>&1 && python3 summarize37.py v38_righting_tow.json res/F38_rigid_tie.json | tail -5)
 say "8 print files and sheets"
-rm -rf $K/*.stl $K/*.3mf $K/coupon $K/print_now; $PY coupon37.py $O $K/coupon; $PY pack37.py $O $K
+rm -rf $K/*.stl $K/*.3mf $K/coupon $K/WAIT_for_the_five_sizes; $PY coupon37.py $O $K/coupon; $PY pack37.py $O $K
 $PY pack37_one.py $K || exit 1
 $PY cleanmesh.py $K/*.3mf || exit 1; [ -n "$LIGHT" ] || $PY sliceall37.py $K || exit 1
 $PY fitsheet37.py $O $K | tail -1; $PY buildsheet37.py $O $K | tail -1; $PY filepics37.py $O $K | tail -1
@@ -62,10 +62,10 @@ if [ -z "$LIGHT" ]; then $PY audit37.py $O; $PY runsheet37.py $O $K; $PY wiregui
   timeout 2400 node shots.js $O > /dev/null; $PY sheet.py $O; rm -f $O/_c*.png $O/_s*.png $O/_shots.json
   timeout 3600 node review37.js $O views37.json; $PY lockwire37.py $O $O/review/c22_lock_wire_section_y23.png 2> /dev/null; fi
 # the three files of this round under names that cannot be mixed up with round 9
-mkdir -p $K/print_now
-cp $K/4_dart_real_black_parts_PPA-CF.3mf $K/print_now/round10_strong_black_parts_PPA-CF.3mf
-cp $K/5_dart_real_covers_PETG.3mf $K/print_now/round10_covers_PETG.3mf
-cp $K/2_dart_drills_PLA.3mf $K/print_now/round10_drills_PLA.3mf
+mkdir -p $K/WAIT_for_the_five_sizes
+cp $K/4_dart_real_black_parts_PPA-CF.3mf $K/WAIT_for_the_five_sizes/round10_strong_black_parts_PPA-CF.3mf
+cp $K/5_dart_real_covers_PETG.3mf $K/WAIT_for_the_five_sizes/round10_covers_PETG.3mf
+cp $K/2_dart_drills_PLA.3mf $K/WAIT_for_the_five_sizes/round10_drills_PLA.3mf
 for f in $K/KEDGE_v37_*.pdf; do [ -e "$f" ] && mv "$f" "${f/KEDGE_v37_/KEDGE_round10_}"; done
 git diff --quiet HEAD -- out37 pack_v37 phys37 pub37 edges_fix37.json one_plate37.json sim_righting/v37_check || { echo "A FILE OF ROUND 9 WAS CHANGED:"; git diff --stat HEAD -- out37 pack_v37 phys37 pub37 edges_fix37.json one_plate37.json sim_righting/v37_check; exit 1; }
 say "round 10 done, round 9 untouched"

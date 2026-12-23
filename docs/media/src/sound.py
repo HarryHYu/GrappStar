@@ -6,7 +6,7 @@
   python sound.py look NAME                       level and spectrogram over the picture numbers, with the moments of the frame data -> docs/media/film/sound/NAME.png
   python sound.py compare [NAME]                  the three variants of a_draw, b_shot, e_drills, measured and drawn one under the other
   python sound.py check [NAME ...]                measures the tracks and says what is wrong
-  python sound.py page                            the shot in real time for the home page -> site/media/sound/shot.mp3 and shot.ogg
+  python sound.py page                            the shot in real time for the home page -> site/media/sound/shot.mp3
   NAME2 (f_pull2, g_home2 ...) is the second version of a film: it is made like the first, with the times of its own recipe in films.py if there is one
   python sound.py list                            names, number of pictures, what is there
 Python with numpy and scipy (look and compare: matplotlib too), for example kedge/.venv/bin/python; ffmpeg. Start it again after a film was made anew: it may be used on a film that has sound already."""
@@ -121,7 +121,7 @@ def compare(name):
 def page():
     from sounds import page as P
     X, held, t = P.shot(); d = os.path.abspath(os.path.join(HERE, "..", "..", "..", "site", "media", "sound")); w = os.path.join(d, ".shot.wav"); save(w, X)
-    for f, c in (("shot.mp3", ("libmp3lame", "-b:a", "128k")), ("shot.ogg", ("libvorbis", "-q:a", "5"))): f = os.path.join(d, f); run("-y", "-i", w, "-c:a", *c, "-map_metadata", "-1", f); Y = heard(f); print(f"{f}: {len(Y) / L.SR:.2f} s, {L.loudness(Y):.1f} LUFS, peak {L.true_peak(Y):.1f} dB, {os.path.getsize(f) / 1000:.1f} kB")
+    for f, c in (("shot.mp3", ("libmp3lame", "-b:a", "128k")),): f = os.path.join(d, f); run("-y", "-i", w, "-c:a", *c, "-map_metadata", "-1", f); Y = heard(f); print(f"{f}: {len(Y) / L.SR:.2f} s, {L.loudness(Y):.1f} LUFS, peak {L.true_peak(Y):.1f} dB, {os.path.getsize(f) / 1000:.1f} kB")
     os.remove(w); print("seconds from the start: " + ", ".join(f"{k} {v:.3f}" for k, v in t.items())); return 0
 
 

@@ -67,7 +67,7 @@ struct Plant {
   double kickJamBackAt = -1;                    // coming back, the leg jams here and draws stall current
   bool ground = false; double depth = 0, sink = 8; uint32_t biteAt = 0;   // ground: mm the tips are in, mm/s they go in, when they bite (clock)
   uint32_t drillsOnT = 0; int spinAtTouch = -1;  // ms the drills had been turning when the tips touched
-  double tipAt(double p) const { return 102.6 * sin(49.75 * p / deployEnd * 3.14159265 / 180) - 32; }   // that pod's tip under the belly plane, mm
+  double tipAt(double p) const { return 106.6 * sin(49.75 * p / deployEnd * 3.14159265 / 180) - 32; }   // that pod's tip under the belly plane, mm
   double tipBelow() const { return tipAt(lowest()); }
   bool carrying() const { return tailLift() > 0 && ((pushes(0) && tipAt(pod(0)) > depth) || (pushes(1) && tipAt(pod(1)) > depth)); }
   double tailLift() const { double l = tipBelow() - depth; return ground && !inv && flankRest == 0 && l > 0 ? l : 0; }

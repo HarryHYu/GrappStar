@@ -84,7 +84,7 @@ The report was written new, not patched: **16 pages instead of 22,** 11 of them 
 | Number | Now |
 |---|---|
 | 9 to 15 s | 5.1 s if every turn bites. The rest is a **guess**: only 34 to 57 % of each turn counts. Appendix B says so |
-| 4.8 m | **the missing metre is the drum.** Its brake pulls the line with 0.5 N. On 255 g that is 2.0 m/s lost in each second, 0.8 m in 0.88 s. 5.5 m without line and air, minus 0.8, is 4.7. The full model gives 4.8. (Your 5.7 m starts a little higher, from 0.55 m) |
+| 4.8 m | **the missing metre is the drum.** Its brake pulls the line with 0.46 N. On 255 g that is 1.8 m/s lost in each second, 0.8 m in 0.92 s. 5.5 m without line and air, minus 0.8, is 4.7. The full model gives 4.8. (Your 5.7 m starts a little higher, from 0.55 m) |
 | 38 N | the equation of the wedge and all inputs are in appendix B. The last step, the balance of the whole dart, still needs the program. **You are right that nobody does it in 10 minutes** |
 | post factor 1.65 to 2.5 | the allowed stress is from data sheets with a cut for the layers. No test. Said in section 12 |
 | 16.6 N per ampere | rests on a guessed motor. The guess stands beside it (6 N m, 12 A held, 1.5 A free) |

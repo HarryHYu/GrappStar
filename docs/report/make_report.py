@@ -8,7 +8,7 @@ Run from the repo folder:  kedge/.venv/bin/python docs/report/make_report.py
                  at fig02: its labels are placed by hand (LAUNCHER_LABELS).
     --filming    also build docs/report/FILMING_PLAN.pdf and its storyboard picture
 
-Needs: reportlab, Pillow, matplotlib (all in kedge/requirements.txt), graphviz `dot` for the system diagram,
+Needs: reportlab, Pillow, matplotlib (all in kedge/requirements.txt),
 Liberation Sans (Linux) or Arial (macOS). The PDF renderer is docs/build/make_guide.py build_pdf (the same plain
 black look as the build guide).
 
@@ -306,72 +306,6 @@ def old_pic(src, name, label, crop=None):
     return save_jpg(sheet, name)
 
 
-def system_diagram():
-    """Block diagram of the present system: launcher D59 and dart v37 (graphviz, black on white)."""
-    dot = r'''
-digraph G {
-  graph [fontname="Liberation Sans", bgcolor="white", pad=0.08, splines=line];
-  node  [shape=box, fontname="Liberation Sans", fontsize=11, color=black, fontcolor=black, penwidth=1.0, margin="0.09,0.06"];
-  edge  [fontname="Liberation Sans", fontsize=10.5, color=black, fontcolor=black, arrowsize=0.7];
-
-  frame1 [pos="253,400", width=7.35, height=6.5, fixedsize=true, label=""];
-  frame2 [pos="717,400", width=3.8, height=6.5, fixedsize=true, label=""];
-
-  lipo   [pos="75,575", label="battery 3S,\n20 A fuse"];
-  jetson [pos="250,575", label="Jetson computer: decides,\nreads pictures, operator page"];
-  cams   [pos="435,575", label="rover camera and\nvideo receiver"];
-  bts    [pos="75,485", label="motor driver, its\ncurrent shows the pull"];
-  esp    [pos="250,485", label="ESP32-S3 board,\nbase program 3.0.6"];
-  sw     [pos="430,485", label="3 contacts: sled home,\ndart seated, shaft bumps"];
-  wiper  [pos="200,405", label="12 V wiper motor with worm gear,\nwhite wheel, 16 to 44 teeth, filament fuse"];
-  main   [pos="200,340", label="main shaft"];
-  big    [pos="105,265", label="drive gear and big gear on\none-way bearings: draw and fire"];
-  drum   [pos="390,265", label="three equal gears, drum\nwith screw collar: winch"];
-  sled   [pos="105,195", label="sled, yoke, 1 to 3 springs"];
-
-  cam    [pos="640,575", label="camera and\nvideo sender"];
-  xiao   [pos="640,485", label="XIAO ESP32S3,\ndart program 4.6"];
-  sens   [pos="792,485", label="tilt sensor,\ncurrent sensor"];
-  drv    [pos="640,405", label="2 motor drivers"];
-  leg    [pos="627,335", label="leg motor\n(worm gear)"];
-  dep    [pos="714,335", label="arm motor\n(worm gear)"];
-  drl    [pos="806,335", label="2 drill motors,\nopposite ways"];
-  tail   [pos="672,240", label="frame: carries the line's pull"];
-
-  lipo -> jetson; cams -> jetson; lipo -> bts;
-  jetson -> esp [dir=both];
-  sw -> esp; esp -> bts; bts -> wiper; wiper -> main;
-  main -> big; main -> drum; big -> sled;
-  sens -> xiao; xiao -> drv; drv -> leg; drv -> dep; drv -> drl;
-  cam -> cams [style=dashed]; jetson -> xiao [dir=both, style=dashed];
-  drum -> tail [style=dashed]; sled -> tail [style=dashed];
-
-  node [shape=plaintext, fontsize=10.5, margin=0];      // words beside the arrows
-  h1 [pos="253,619", fontsize=13, label="On the rover: launcher D59"];
-  h2 [pos="717,619", fontsize=13, label="On the line: dart v37"];
-  t1 [pos="228,532", label="USB"];
-  t2 [pos="122,305", label="forward"];
-  t3 [pos="330,308", label="backward"];
-  t4 [pos="548,596", label="5.8 GHz\nvideo"];
-  t5 [pos="545,524", label="WiFi"];
-  t6 [pos="548,270", label="line"];
-  t7 [pos="330,200", label="throws the dart"];
-}
-'''
-    out = os.path.join(FIG, "fig01_system.png")
-    try:
-        subprocess.run(["neato", "-n2", "-Tpng", "-Gdpi=170", "-o", out], input=dot.encode(), check=True)
-    except Exception as e:     # graphviz missing: keep the old picture if there is one
-        print(f"skip fig01_system.png: {e}")
-        return None
-    from PIL import Image
-    im = Image.open(out)
-    if im.width > MAXW:
-        im = im.convert("L").resize((MAXW, round(im.height * MAXW / im.width)), Image.LANCZOS)
-        im.save(out)
-    return out
-
-
 # ---------------------------------------------------------------------------------------------- charts
 def mpl_setup():
     import matplotlib
@@ -515,8 +449,7 @@ R37 = "kedge/out37/review/"
 
 def build_figures():
     os.makedirs(FIG, exist_ok=True)
-    made = [system_diagram(),
-            launcher_labels("src_launcher_1.jpg", LAUNCHER_LABELS, "fig02_launcher.jpg", 40),
+    made = [launcher_labels("src_launcher_1.jpg", LAUNCHER_LABELS, "fig02_launcher.jpg", 40),
             launcher_labels("src_launcher_2.jpg", WINCH_LABELS, "fig07_launcher_rear.jpg", 46),
             dart_steps(),
             copy_pic(R37 + "r07_exploded.png", "fig04_dart_exploded.jpg", cut=True),
@@ -595,7 +528,7 @@ def check_numbers():
     m10, m9 = (J(f"kedge/out3{k}/mass_props.json")["totals"]["folded"]["mass_g"] for k in (8, 7))
     CAS = "docs/next_version/who_gets_stuck/CASES.md"
     say = [f"| How far does it fly? | {x[0]}, {x[1]} and {x[2]} m with 1, 2 and 3 springs |", *(f"| {k + 1} | {v[k]} m/s | {x[k]} m | {tt[k]} s |" for k in range(3)), f"falls from {pad[0]} to {pad[1]} m",
-           f"three give {h['spring_j']:.1f} J", f"moves {h['moving_g']:.0f} g", f"= {h['v_mps']} m/s. The full model gives {a[2]['v_muzzle']:.2f}", f"flies {h['range_no_drag_m']:.1f} m in {tt[2]} s",
+           f"three give {h['spring_j']:.1f} J", f"moves {h['moving_g']:.0f} g", f"= {h['v_mps']} m/s. The full model gives {a[2]['v_muzzle']:.2f}", f"flies {h['range_no_drag_m']:.1f} m in {(h['v_mps'] * 0.5592 + (( h['v_mps'] * 0.5592) ** 2 + 2 * 9.81 * 0.47) ** 0.5) / 9.81:.2f} s", f"pulls at the line with {d['spin_up']['drag_n']} N",
            f"the dart carries {d['dart_kg'] * a[2]['v_muzzle'] ** 2 / 2:.1f} J", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A", f"about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {round(d['stop']['stiffest_tpu']['peak_n'], -2):.0f}",
            f"after {good} of {all_} simulated landings", f"{bump[0]} of {bump[1]} on bumps of 20 mm and {furrow[0]} of {furrow[1]} in furrows", f"only {slope[0]} of {slope[1]}, with program 4.7", f"{false_up[1]} of {false_up[2]} landings on rough ground, before {false_up[0]}",
            f"about {loam[0]} N, {loam[1]} to {loam[2]} N is likely", f"about {sand[0]} N, {sand[1]} to {sand[2]} N is likely", f"**{loam[0]} N and {sand[0]} N**, with wide ranges",

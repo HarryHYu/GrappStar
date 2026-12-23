@@ -2,7 +2,7 @@
 
 Engineering report. A design study of a small rover recovery system, before field tests. State of 24 December 2026.
 
-> **Read this first.** No complete system has been built. No shot has been fired with the present design. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Most of the drawings, sums and texts were made by an AI tool under the direction of one student (section 14).
+> **Read this first.** No complete system has been built. No shot has been fired with the present design. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Most of the drawings, sums and texts were made by an AI tool under the direction of one student (section 14). This is a draft: two gaps marked [GAP] wait for the student's photos and own words.
 
 @@toc
 
@@ -43,7 +43,7 @@ These goals came from the student and steered the design:
 
 **Does anybody need it?** We looked only after most of the design was done, and that was too late. We read 25 public reports of robots that got stuck [S36]. Five were never recovered. But 9 were caught on hard things such as rails and pipes, 5 were in mud, and **only 3 in loose soil**. Those three weigh 40, 104 and 470 kg, too heavy for our anchor. Nobody in these reports asks for a thrown anchor. An earlier list of 22 other cases shows the same split: all 8 from space, dunes and sand tests were in loose sand, none of the other 14 [S34]. These are collections, not counts of how often things happen. They say: the problem is real, and our answer fits only loose sand and Moon-like soil.
 
-**Not getting stuck is better.** A Mars rover was once told to drive 10 m and moved 5 cm [S34]. A rover that compares the way its wheels turned with the way it really moved can stop before it digs itself in. That costs nothing and weighs nothing. By our judgement noticing the slip early helps most, before any anchor. But it must be quick: by our sums a small rover in loose sand can no longer back out after about one turn of its wheels or less [S46]. That number is not tested either. A thrown anchor is a last resort, for a rover that is already stuck where nobody can walk.
+**Not getting stuck is better.** A Mars rover was once told to drive 10 m and moved 5 cm [S34]. A rover that compares the way its wheels turned with the way it really moved can stop before it digs itself in. That costs nothing and weighs nothing. By our judgement noticing the slip early helps most, before any anchor. But it must be quick: by our sums a small rover in loose sand can no longer back out after about one turn of its wheels or less [S46]. That number is not tested either. A program that warns from the camera picture alone exists. In made-up clips it found 148 of 150 stuck rovers and raised no false alarm in 450. But if a rover digs itself in within 2 seconds, the warning never came 2 seconds before the stop [S48]. A thrown anchor is a last resort, for a rover that is already stuck where nobody can walk.
 
 ## 2. What others did
 
@@ -161,7 +161,7 @@ This is the largest doubt. Only the weight of the dart pushes a drill, and along
 | dug bed | 0 to 35 % | 85 % (40 to 100) |
 | damp sand | 42 to 93 % | 95 % (60 to 100) |
 
-The difference is how much the turning helps, and nobody we found has measured that in loam. **Read the right column as an opinion with a sum behind it, not as a chance.** Every holding force in this report is true only if the drills get in.
+The difference is how much the turning helps, and nobody we found has measured that in loam. **Read the right column as an opinion with a sum behind it, not as a chance.** Every holding force in this report is true only if the drills get in. Three tricks that change only the program are worked out but not tried: turn longer, pull steadily instead of in pulses, and let the dart sit back on its tail [S49].
 
 ### 7.4 How hard does the dart hold?
 
@@ -331,7 +331,7 @@ This has to be said plainly. **Most of the drawings, the programs, the simulatio
 | Dart v35 | arms turned round, like a tent peg | the shell of two halves carried the load |
 | Dart v36, December | one frame for all forces | printed for real, nine faults |
 | Launcher of 3 November | one motor, fishing reel | no aim, bought parts |
-| Launcher D50 | aims up and down | 202 printed pieces, 213 hours of printing |
+| Launcher D50 | aims up and down | 202 printed pieces (197 different parts), 213 hours of printing |
 | Launcher D51 to D59, December | fixed rail, the motor's direction picks the job | important parts hung on bits of filament, gears bound |
 | Launcher D65, now | stronger plates after stress sums, room for every screw | too heavy, pulls too high (section 8) |
 
@@ -351,7 +351,7 @@ This has to be said plainly. **Most of the drawings, the programs, the simulatio
 
 **Speed with three springs.** 14.78 J - 2.15 J of losses = 12.63 J. They move 0.492 kg: root of (2 x 12.63 / 0.492) = 7.17 m/s. The full model gives 7.24.
 
-**Distance, with the line.** Without line and air the dart flies 5.5 m in 0.88 s. The brake on the drum pulls it back with 0.5 N. On 255 g that is 0.5 / 0.255 = 2.0 m/s for each second. In 0.88 s it loses 2.0 x 0.88 x 0.88 / 2 = 0.8 m. 5.5 - 0.8 = 4.7 m. The full model gives 4.8. So the missing metre is the drum.
+**Distance, with the line.** Without line and air the dart flies 5.5 m in 0.92 s. The brake on the drum pulls at the line with 0.46 N. On 255 g that is 0.46 / 0.255 = 1.8 m/s for each second. In 0.92 s it loses 1.8 x 0.92 x 0.92 / 2 = 0.8 m. 5.5 - 0.8 = 4.7 m. The full model gives 4.8. So the missing metre is the drum.
 
 **Time to drill in.** The drill is 61 mm long in the soil, one turn is 12 mm, so 5.1 turns. At 7.4 V the free motor makes about 60 turns a minute: 5.1 s if every turn bites and nothing slows it. We write 9 to 15 s. That means that only 34 to 57 % of each turn counts. **This share is a guess,** no test stands behind it.
 
@@ -473,6 +473,8 @@ Paths start at the top of the project folder. S29 is a private note of the team 
 | S45 | `docs/next_version/which_ground/SAND_DAY.md`, `docs/next_version/drill_bite/BITE_TEST.md` | the first two tests |
 | S46 | `POINT_OF_NO_RETURN.md` in `docs/next_version/who_gets_stuck/point_of_no_return` | after how many turns a rover cannot back out |
 | S47 | `docs/next_version/wheel_test/WHEEL_TEST.md` | the wheel test |
+| S48 | `jetson_smart/WEBCAM_ALONE.md` | early warning with the camera alone, simulated |
+| S49 | `docs/next_version/drill_bite/tricks/THREE_TRICKS.md` | three tricks for the drills |
 
 ## Appendix E. References
 

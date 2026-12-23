@@ -1,0 +1,23 @@
+{'55 N tow (sim)': 2.12, '75 N tow (design)': 2.89}
+F   20 N at 78, tube r 7.95, nth 48: contact    79 N mouth /    89 N tube end; round-hoop tension max  27.5 MPa (0.2 % of the volume above  26.3) at x 9.0, 2 deg from the push side; across layers max  14.9 at x 25.4, 178 deg; tilt 2.48 deg; it 4
+F   10 N at 78, tube r 7.95, nth 48: contact    36 N mouth /    42 N tube end; round-hoop tension max  18.6 MPa (0.2 % of the volume above  17.7) at x 9.0, 2 deg from the push side; across layers max   9.7 at x 25.4, 178 deg; tilt 2.11 deg; it 4
+F   25 N at 78, tube r 7.95, nth 48: contact   102 N mouth /   113 N tube end; round-hoop tension max  31.6 MPa (0.2 % of the volume above  30.3) at x 9.0, 2 deg from the push side; across layers max  17.5 at x 25.4, 178 deg; tilt 2.63 deg; it 5
+F   37 N at 78, tube r 7.95, nth 48: contact   162 N mouth /   177 N tube end; round-hoop tension max  41.7 MPa (0.2 % of the volume above  39.9) at x 9.0, 2 deg from the push side; across layers max  24.1 at x 25.4, 178 deg; tilt 2.98 deg; it 6
+F   25 N at 78, tube r 7.95, nth 48: contact    99 N mouth /   111 N tube end; round-hoop tension max  27.1 MPa (0.2 % of the volume above  25.8) at x 9.0, 2 deg from the push side; across layers max  17.6 at x 25.4, 178 deg; tilt 2.56 deg; it 5
+F   25 N at 78, tube r 7.95, nth 72: contact   102 N mouth /   113 N tube end; round-hoop tension max  31.6 MPa (0.2 % of the volume above  29.8) at x 9.0, 1 deg from the push side; across layers max  17.5 at x 25.4, 179 deg; tilt 2.63 deg; it 5
+F   25 N at 78, tube r 8.05, nth 48: contact   112 N mouth /   122 N tube end; round-hoop tension max  25.3 MPa (0.2 % of the volume above  24.2) at x 9.0, 2 deg from the push side; across layers max  15.4 at x 25.4, 178 deg; tilt 1.65 deg; it 7
+F   25 N at 78, tube r 7.8, nth 48: contact    94 N mouth /   107 N tube end; round-hoop tension max  39.8 MPa (0.2 % of the volume above  38.0) at x 9.0, 2 deg from the push side; across layers max  20.9 at x 25.4, 178 deg; tilt 3.99 deg; it 4
+F   25 N at 78, tube r 7.95, nth 48: contact   102 N mouth /   113 N tube end; round-hoop tension max  31.9 MPa (0.2 % of the volume above  30.0) at x 9.0, 2 deg from the push side; across layers max  18.2 at x 25.4, 178 deg; tilt 2.63 deg; it 5
+pull N 20 {'F': 9.9, 'hoop': 18.6, 'hoop998': 17.7, 'across': 9.7, 'x': 9.0, 'mouth_N': 35.9, 'end_N': 41.6, 'iters': 4}
+pull N 40 {'F': 19.8, 'hoop': 27.5, 'hoop998': 26.3, 'across': 14.9, 'x': 9.0, 'mouth_N': 79.2, 'end_N': 88.7, 'iters': 4}
+pull N 50 {'F': 24.7, 'hoop': 31.6, 'hoop998': 30.3, 'across': 17.5, 'x': 9.0, 'mouth_N': 102.0, 'end_N': 113.3, 'iters': 5}
+pull N 75 {'F': 37.1, 'hoop': 41.7, 'hoop998': 39.9, 'across': 24.1, 'x': 9.0, 'mouth_N': 162.1, 'end_N': 177.3, 'iters': 6}
+pull N 50, no groove {'F': 24.7, 'hoop': 27.1, 'hoop998': 25.8, 'across': 17.6, 'x': 9.0, 'mouth_N': 98.8, 'end_N': 111.1, 'iters': 5}
+pull N 50, finer round {'F': 24.7, 'hoop': 31.6, 'hoop998': 29.8, 'across': 17.5, 'x': 9.0, 'mouth_N': 102.1, 'end_N': 113.3, 'iters': 5}
+pull N 50, finer wall {'F': 24.7, 'hoop': 31.9, 'hoop998': 30.0, 'across': 18.2, 'x': 9.0, 'mouth_N': 102.0, 'end_N': 113.3, 'iters': 5}
+pull N 50, play 0.1 {'F': 24.7, 'hoop': 25.3, 'hoop998': 24.2, 'across': 15.4, 'x': 9.0, 'mouth_N': 112.4, 'end_N': 122.2, 'iters': 7}
+pull N 50, play 0.35 {'F': 24.7, 'hoop': 39.8, 'hoop998': 38.0, 'across': 20.9, 'x': 9.0, 'mouth_N': 94.3, 'end_N': 107.2, 'iters': 4}
+
+real	0m40.903s
+user	1m54.944s
+sys	0m3.576s

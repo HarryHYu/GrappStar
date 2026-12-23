@@ -36,21 +36,23 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 
 **Jar test** (start it in the morning): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form.
 
+**Photos to take:** the whole place; the cut soil with a ruler; the jar; each piece in the ground before the pull; the hole after it, ruler beside it, for the first two rounds; anything that broke.
+
 <div class="pb"></div>
 
 ## 4. How to pull
 
-**Sticks and screws.** Hammer the sticks in upright, with the wood on top, down to the ring mark. Turn the screws clockwise with the screwdriver through the head, until the ground reaches the start of the smooth neck. Do not wobble. Do not turn back.
+**Sticks and screws.** Hammer the sticks in upright, with the wood on top, down to the ring mark. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits between the ground and the head (7 mm). Do not wobble, do not turn back.
 
-<img src="img/how_upright.png" width="560" alt="A screw in the ground, the cord in its groove, the scale on a board">
+<img src="img/how_upright.png" width="430" alt="A screw in the ground, the cord in its groove, the scale on a board">
 
 **Plate.** Push the spade 8 cm straight down and rock it once. Thread the cord through both holes. Put the plate in, flat against the side you will pull to. Lay the cord in the slit. Tread the gap shut, the same way each time.
 
-<img src="img/how_plate.png" width="540" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
+<img src="img/how_plate.png" width="400" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
 
 **Ploughs.** One plough counts as one pull: the highest number in 60 cm.
 
-<img src="img/how_plough.png" width="520" alt="A plough with its point in the ground, pulled level">
+<img src="img/how_plough.png" width="385" alt="A plough with its point in the ground, pulled level">
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
@@ -63,15 +65,7 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 - **First afternoon: the five blue and green pieces, 10 rounds, one soil.** That is 50 pulls. At a guess 3 minutes each, so 2 to 3 hours. Second time: plate and ploughs, 5 rounds or more, best in sand.
 - **The one main question, fixed now: does the long screw hold more than the wide screw?** Same front, but one goes 8 cm deep and the other 5.5 cm.
 
-**What 10 rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. A small patch may be better: 20 % is my guess.
-
-| Scatter of one pull | Rounds needed to see a 30 % difference | With 10 rounds you see it in |
-|---|---|---|
-| 15 % | 8 | 93 of 100 tries |
-| 20 % (guess for one patch) | 12 | 74 of 100 |
-| 28 % (the road posts) | 20 | 46 of 100 |
-
-"See" means: 4 times in 5, with a 5 % risk of a false alarm. Fewer than 5 rounds: no verdict.
+**What 10 rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Then you need 20 rounds to see a difference of 30 % (4 times in 5, with a 5 % risk of a false alarm). One small patch may scatter less. With 20 %, my guess, it takes 12 rounds, and 10 rounds find it in 74 of 100 tries. With fewer than 5 rounds the program gives no verdict.
 
 ## 6. Safety, and when to stop
 
@@ -82,8 +76,6 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 - Ask first whose ground it is. Not where pipes, cables or hoses lie. Fill all holes afterwards.
 - **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". A limit is a result, not a failure.
 - Stop the day in a thunderstorm, or when rain starts: that is a new soil.
-
-**Photos to take:** the whole place; the cut soil with a ruler; the jar; each piece in the ground before the pull; the hole after it, ruler beside it, for the first two rounds; anything that broke.
 
 <div class="pb"></div>
 
@@ -105,7 +97,7 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 **What would prove the sums wrong**
 
 - The middle one of at least 5 pulls lies outside the range in the first table.
-- The long screw does not beat the wide screw in 10 clean rounds, and the likely range of the ratio lies wholly under the bracket. Then depth does not pay the way we think.
+- The long screw divided by the wide screw comes out clearly under 1.1 in moist soil. Then depth does not pay the way we think.
 - The long screw clearly beats the thick stick. The sums say a thread does **not** help against a level pull, it only helps the piece in and stops it from coming straight up. The same for the dart's drill and the thin stick.
 - The plate holds less than the thick stick. The sums say about 4 to 6 times more, because it cannot tip over.
 
@@ -113,12 +105,10 @@ Do not change the prediction afterwards, not even if it looks silly.
 
 ## 8. From the form to the chart
 
+<img src="img/example_INVENTED.png" width="270" align="right" style="float:right;margin:0 0 0 8pt" alt="Example chart with invented data">
+
 1. Type the form into a copy of `empty_table.csv` (any spreadsheet, save as CSV). Fill in the column `soil` with your soil. Leave unused lines empty.
 2. Run `python3 analyse.py my_pulls.csv`. It needs Python with matplotlib.
-3. You get a chart with prediction and pulls side by side, and a text that says for every piece "inside the predicted range" or "SUMS WRONG".
-
-<img src="img/example_INVENTED.png" width="400" alt="Example chart with invented data">
-
-*This chart shows invented numbers, only to show what you will get.*
+3. You get a chart with prediction and pulls side by side, and a text that says for every piece "inside the predicted range" or "SUMS WRONG". The picture shows **invented** numbers, only as an example.
 
 **What this test does not tell:** what the whole dart holds, what a bigger anchor holds, or what happens in another garden. It tells which shape is better in your soil, and how far our sums are off.

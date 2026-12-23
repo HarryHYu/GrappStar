@@ -32,7 +32,7 @@ def read(fn):
         def bad(why): raise ValueError(f"line {i}: {why}")
         soil, piece, end = r.get("soil", "").lower(), r.get("piece", "").lower().replace("\u2019", "'"), r.get("end", "").lower()
         if soil not in SOILS: bad(f"soil '{soil}' is not one of: {', '.join(SOILS)}")
-        if piece not in ALL: bad(f"piece '{piece}' is not one of: {', '.join(ALL)}")
+        if piece not in ALL: bad(f"piece '{piece}' is not one of: {', '.join(PIECES)}")
         if end not in ENDS: bad(f"end '{end}' is not one of: {', '.join(ENDS)}")
         v = {}
         for k, c in (("first", "kg_first_5cm"), ("late", "kg_60_to_120cm")):

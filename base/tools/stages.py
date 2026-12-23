@@ -190,25 +190,26 @@ def stage1():
     tot = HW.totals(P)
     block, strap, track, runner = C.screw_block_solid(), C.screw_strap_solid(), C.track_solid(P), C.runner_solid(P)
     plates = [
-        K.Plate("1a_fit_test_PLA", "PLA", [it("holes", holes), it("seats", seats), it("plug", plug), it("stub", stub), it("block", block), it("strap", strap), it("insert_bar", insb),
+        K.Plate("1a_fit_test_PLA", "PLA", [it("holes", holes), it("seats", seats), it("plug", plug), it("stub", stub), it("block", block), it("strap", strap), it("insert_bar", insb), it("bearing_key", C.key_solid(), q=2, brim=True),
                                            it("track", track, C.R_TRACK), it("runner", runner, C.R_RUNNER, brim=True)]),
-        K.Plate("1b_fit_test_PPACF", "PPA-CF", [it("seats", seats), it("plug", plug), it("stub", stub), it("runner", runner, C.R_RUNNER, brim=True)]),
+        K.Plate("1b_fit_test_PPACF", "PPA-CF", [it("seats", seats), it("plug", plug), it("stub", stub), it("bearing_key", C.key_solid(), q=2, brim=True), it("runner", runner, C.R_RUNNER, brim=True)]),
     ]
     res = _build(d, plates)
-    words = dict(holes="the bar with round and six sided holes", seats="the three thin rings", plug="the plug with a six sided end",
+    words = dict(bearing_key="the two small keys", holes="the bar with round and six sided holes", seats="the three thin rings", plug="the plug with a six sided end",
                  stub="the short plug with a rib", block="the block with a square lug", strap="the strap with a square hole", insert_bar="the small bar with three wide holes",
                  track="a short piece of the rail", runner="a short piece of the sled with teeth")
     # pictures: what goes into what
     from cad.lib import bearings as BR
-    brg = prim.tube(23.5, 10.0, 14.0) - prim.box(23.5 - BR.CSK20_OKEY_D, 25, -3, 3, -1, 15) - prim.box(5, 10 + BR.CSK20_IKEY_D, -3, 3, -1, 15)
+    (ow, od), (iw, id_) = BR.CSK20_OSLOTS[0], BR.CSK20_ISLOTS[0]
+    brg = prim.place(prim.tube(23.5, 10.0, 14.0) - prim.box(23.5 - od, 25, -ow / 2, ow / 2, -1, 15) - prim.box(5, 10 + id_, -iw / 2, iw / 2, -1, 15), tf.Rz(90))
     ms = [("holes", holes, "#c9ccd1"), ("plug", prim.place(plug, tf.mul(tf.T(0, 14.0, 52), tf.Rx(180))), "#d98a3a"),
-          ("seats", seats.translate((150, 0, 0)), "#c9ccd1"), ("brg", brg.translate((150, 0, 26)), "#777c84"),
+          ("seats", seats.translate((150, 0, 0)), "#c9ccd1"), ("brg", brg.translate((150, 0, 26)), "#777c84"), ("key", prim.place(C.key_solid(), tf.Rz(90)).translate((150, 0, 8)), "#d01818"),
           ("stub", prim.place(stub, tf.mul(tf.T(150, 0, 82), tf.Rx(180))), "#d98a3a"),
           ("track", prim.place(track, tf.mul(tf.T(255, 0, 0), tf.T(0, 0, -20))), "#c9ccd1"),
           ("runner", prim.place(runner, tf.mul(tf.T(285, 0, 0), tf.T(0, 0, -20))), "#4c86c6")]
     vw = K.view(img("tests.jpg"), (140, 0, 10), 900, -62, 34, w=1500, h=820, fov=24)
     K.shots(ms, [vw])
-    K.label_view(vw, [("1 and 2: plug in the holes", (260, 60), (0, 14, 45)), ("4 and 5: bearing and rings", (800, 60), (150, 0, 60)),
+    K.label_view(vw, [("1 and 2: plug in the holes", (260, 60), (0, 14, 45)), ("4 and 5: bearing, red key, rings", (800, 60), (150, 0, 60)),
                       ("8: sled in the rail", (1290, 60), (300, 0, 40))])
     bl = [
         ("p", "This small print shows how exact your printer really prints, before the big parts are made. Every joint of the base is on it, most "
@@ -230,7 +231,9 @@ def stage1():
             "**Six sided holes.** The end of the plug should slide in by hand without force and turn the bar without much play.",
             "**Small holes.** A piece of 1.75 filament should go through by hand and not fall out by itself.",
             "**Bearing, outside.** First look: the steel ring should have a slot on its outside and one in its hole. If one of them is missing, stop and send a photo. "
-            "Then push the bearing into the three rings, the rib of the ring in the slot. It should go in by hand and come out again by hand.",
+            "Hold the wide nose of a small key to the outer slot. It goes in: use that side. It does not go in: turn the key round, the narrow nose fits. **Write down which one: wide or narrow.** "
+            "Now lay a ring flat on the table, put the key into its pocket from inside, the right nose to the middle, and push the bearing in from above, its slot over the nose. It should go in by hand (the last bit a little harder, "
+            "two small bumps press the key into the slot) and come out again by hand.",
             "**Bearing, inside.** Push the short plug with the rib into the bearing's hole. Then hold the ring and turn the plug: one way it turns, the other way it grips. "
             "It has to grip at once and hold as hard as you can twist it by hand.",
             "**Brass insert.** First measure one: how thick outside, how long. Then stand it, cold, on the three holes of the small bar. The right hole is the widest one it does NOT drop into. "
@@ -244,7 +247,7 @@ def stage1():
         ("h", "Write down and send"),
         ("t", [["Test", "one dot", "two dots", "three dots", "best one"],
                ["1  round holes", "", "", "", ""], ["2  six sided holes", "", "", "", ""], ["3  small holes for filament", "", "", "", ""],
-               ["4  bearing in the rings", "", "", "", ""], ["5  plug in the bearing", "fits / too tight / too loose", "", "", ""],
+               ["4  bearing in the rings", "", "", "", ""], ["4  nose of the key that fits", "wide / narrow", "", "", ""], ["5  plug in the bearing", "fits / too tight / too loose", "", "", ""],
                ["6  brass insert, cold", "drops in / stands on it", "", "", ""], ["6  the insert: thick, long", "... mm thick, ... mm long", "", "", ""],
                ["7  square lug in the strap", "fits / too tight / too loose", "", "", ""], ["7  screw straight in plastic", "holds / slips / will not go in", "", "", ""],
                ["8  sled in the rail", "falls / slides / sticks", "", "", ""],
@@ -572,7 +575,8 @@ def stage4():
     it = lambda n, q=1, **kw: K.Item(n, parts[n].solid, parts[n].print_tf, q, **kw)
     t = lambda n: K.Item(n, *X[n])
     pin = lambda: K.Item("spring_pin", parts["launch_pin_yoke_l"].solid, parts["launch_pin_yoke_l"].print_tf, 4, model=("launch_pin_yoke_l", "launch_pin_yoke_r", "launch_pin_gate_l", "launch_pin_gate_r"))
-    moving = lambda: [it(n, brim=n == "launch_carriage") for n in ("launch_carriage", "launch_carriage_yoke", "launch_big_gear", "launch_drive_gear", "launch_sleeve", "launch_gear_stub")] + [pin()]
+    key = lambda: K.Item("bearing_key", parts["launch_key_sprag"].solid, parts["launch_key_sprag"].print_tf, 2, brim=True, model=("launch_key_sprag", "launch_key_backstop"))
+    moving = lambda: [it(n, brim=n == "launch_carriage") for n in ("launch_carriage", "launch_carriage_yoke", "launch_big_gear", "launch_drive_gear", "launch_sleeve", "launch_gear_stub")] + [pin(), key()]
     plates = [
         K.Plate("4a_deck_big", "PLA", [it("frame_deck_1")]),
         K.Plate("4b_rails", "PLA", [it("launch_rail_rear", brim=True), it("launch_rail_front", brim=True)]),
@@ -589,7 +593,7 @@ def stage4():
                  launch_spacer_big="the plain loose ring", launch_spacer_drive="the loose ring with a nose", square_block="the square blocks", safety_bar="the safety bar (print it in red if you can)",
                  crank_extension="the extension for the hand crank", dummy_dart="the dummy dart", launch_side_l="the left side plate", launch_side_r="the right side plate",
                  launch_carriage="the sled (long, with teeth)", launch_carriage_yoke="the yoke (the wide fork)", launch_big_gear="the big gear", launch_drive_gear="the drive gear",
-                 launch_sleeve="the launch sleeve (with the six sided cup)", launch_gear_stub="the gear axle (with the square)", spring_pin="the spring pins", bumper="the soft bumpers")
+                 launch_sleeve="the launch sleeve (with the six sided cup)", launch_gear_stub="the gear axle (with the square)", spring_pin="the spring pins", bearing_key="the small keys for the bearings", bumper="the soft bumpers")
     low = _low(res)
     kg = sum(res[n]["slice"]["grams"] - q["grams"] for n, q in low.items()) / 1000.0
     hr = sum(res[n]["slice"]["time_h"] - q["time_h"] for n, q in low.items())
@@ -631,7 +635,9 @@ def stage4():
         ("p", "**Every part has its screw.** Nothing in the launcher stays in place by a tight fit alone. A hole in the plan with no screw in it at the end means that one was forgotten."),
         ("n", [
             f"**Inserts.** 2 into the deck (the two {fits.M3_INSERT_D:g} mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the LEFT flanks of the two rails (2 and 3; the right flanks have smaller holes, the screws go straight in there), 4 into the underside of the yoke (12). Iron at about 220 C for PLA, 280 C for PPA-CF; slowly, straight, level with the surface.",
-            "**Bearings into the gears.** Push one bearing into the big gear (4) and the other into the drive gear (6), the rib in the gear's seat into the slot on the bearing's outside. "
+            "**Bearings into the gears.** A small loose key joins each bearing to its gear. Hold the wide nose of a key to the slot on the bearing's outside. It goes in: that side looks at the bearing. It does not go in: turn the key round, the narrow nose fits. Never the narrow nose in a wide slot. "
+            "Lay the big gear (4) down with its open seat up, put the key into the pocket from inside, the right nose to the middle, and push the bearing in with your thumbs, its slot over the nose. The last bit goes a little harder: two small bumps press the key into the slot. The same with the drive gear (6). "
+            "The bearing now keeps the key in. For the springs the keys must be the strong black ones. "
             "Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. "
             "BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.",
             "**Rails.** The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself. "
@@ -696,7 +702,7 @@ def stage4():
         ("n", ["Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every screw in. Stand a thick board or the side of a strong box upright between the springs and your face; your arm reaches round it.",
                "Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.",
                "Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: "
-               "there it would tip the launcher. With every push the dummy goes back by about 5 cm, together with the yoke.",
+               "there it would tip the launcher. **Never let the handle spin back by itself**, bring it back with your hand: the springs would fall back 4 mm and hit the brake about five times as hard as they pull. With every push the dummy goes back by about 5 cm, together with the yoke.",
                "Count the pushes from the moment the dummy moves. The fourth push ends close to the first line, and in the fifth it flies, so go slowly now. Want to stop here? Front edge of the yoke just past the first line, red bar into the rear window. There is "
                "only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot, and never leave them drawn for more than 10 minutes or in hot sun: the plastic gets soft.",
                "Red bar out. Call \"Shot\". Push on: it flies before this push is over. Your hand is low and far from the springs.",
@@ -725,7 +731,7 @@ def _stage4_pictures(P, img):
     A = placed(P, ["launch_*"], dict(cock=0.0))
     A = {k: v for k, v in A.items() if not k.startswith(("launch_spring", "launch_line", "launch_dart", "launch_sw"))}
     off = {k: (0, 0, 0) for k in A}
-    off.update(launch_side_r=(0, -150, 0), launch_gear_stub=(0, -300, 0), launch_sleeve=(0, -300, 0), launch_big_gear=(0, -75, -60), launch_backstop=(0, -100, -60), launch_drive_gear=(0, -75, -60),
+    off.update(launch_side_r=(0, -150, 0), launch_gear_stub=(0, -300, 0), launch_sleeve=(0, -300, 0), launch_big_gear=(0, -75, -60), launch_backstop=(0, -100, -60), launch_key_backstop=(0, -75, -60), launch_key_sprag=(0, -75, -60), launch_drive_gear=(0, -75, -60),
                launch_sprag=(0, -100, -60), launch_spacer_big=(0, 95, 0), launch_spacer_drive=(0, 95, 0), launch_side_l=(0, 190, 0), launch_carriage=(60, 0, 150), launch_carriage_yoke=(60, 0, 235),
                launch_bumper_l=(110, 0, 70), launch_bumper_r=(110, 0, 70), launch_winch_key_l=(-70, 0, -45), launch_winch_key_r=(-70, 0, -45), launch_rail_front=(60, 0, 40))
     drop = [k for k in off if k.startswith("launch_pin")]

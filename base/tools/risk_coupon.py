@@ -1,5 +1,7 @@
 """Day-one risk coupons: small prints of the risky printed mechanisms of the base, made from the SAME geometry
 functions and numbers the subsystems use, so a pass on the coupon means a pass on the part.
+Archived designs only (D50): its bearing seat and key are older than D69 and do not fit the bearing of the data sheet. The fit test that counts is
+base/stages/1_fit_test.
 
 python -m tools.risk_coupon [PACKDIR]          (default base/pack/coupons, run from base/)
 

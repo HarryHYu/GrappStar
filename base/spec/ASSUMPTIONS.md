@@ -59,7 +59,8 @@ If the old screws of the motor's cover are gone, three more M3 x 8 hold it: 60 s
 | Number of M3 x 8 screws you have | enough | guess | the places marked "no load" work with a cable tie or a drop of glue for the start | count, stage 1 asks for it |
 | Hole for the brass inserts ("M3 x 4 x 5" can mean two kinds) | 4.0 mm wide, for an insert up to 5 mm long | guess | the insert drops in, or splits the plastic: the hole becomes 4.3 or 4.6 mm, in the dart too | stage 1, test 6: three holes, and measure one insert |
 | M3 screws hold straight in printed plastic, in a 2.6 mm hole | 300 N each, about 30 kg | fair | the hole becomes 2.5 or 2.7 mm | stage 1, test 7 |
-| The one-way bearings: 47 mm outside, 20 mm hole, 14 mm wide, a slot 6 mm wide outside (1.5 deep) and inside (2.8 deep) | as said | fair, from the data sheet of the type with two slots | the bearing does not go in | stage 1, tests 4 and 5 |
+| The one-way bearings: 47 mm outside, 20 mm hole, 14 mm wide | as said | sure, the name of the type | the bearing does not go in | stage 1, tests 4 and 5 |
+| Their slots: outside 3 or 6 mm wide and 1.5 deep, inside 6 mm wide and 1.6 deep or more | both kinds fit (D69), nothing to measure | good: the maker's sheet says 3 x 1.5 and DIN 6885 sheet 3, another brand may have 6 | a slot between 3 and 6 mm: the narrow nose goes in with more play; a slot less deep: the key or the rib has to be scraped | stage 1, tests 4 and 5 |
 | What a one-way bearing carries | far more than here (4.6 of about 80 N m) | sure | | |
 
 ## 4. The dart and its line

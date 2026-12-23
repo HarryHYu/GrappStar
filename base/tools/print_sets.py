@@ -40,7 +40,7 @@ MOTOR = ("motor_cover", "motor_disc")               # follow the measured motor
 APART = ("launch_rail_front", "launch_rail_rear", "launch_carriage")      # tall or thin and long: one that falls over must not take the others along
 STAY_PLA = ("launch_big_gear", "launch_drive_gear", "launch_spacer_drive", "launch_spacer_big", "winch_drum", "winch_bushing")      # PLA is strong enough for good (review D58)
 FLAT = ("frame_deck_1", "launch_side_l", "launch_side_r")                 # nearly as big as the bed and flat: on plates without a brim
-EITHER = ("frame_deck_2", "hand_crank", "safety_bar", "spring_pin", "square_block", "launch_drive_gear", "launch_big_gear", "launch_spacer_big", "launch_spacer_drive",
+EITHER = ("frame_deck_2", "hand_crank", "safety_bar", "spring_pin", "bearing_key", "square_block", "launch_drive_gear", "launch_big_gear", "launch_spacer_big", "launch_spacer_drive",
           "winch_bushing", "winch_collar", "winch_drum")                   # low and wide: these stick without a brim too
 NEED_BRIM = ("launch_carriage", "launch_rail_front", "launch_rail_rear", "winch_shaft", "drum_shaft")
 WORDS = dict(frame_ebay="the electronics box", frame_ebay_lid="the lid of the box", frame_ebay_esp_clamp="the small bar for the computer board",

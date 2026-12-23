@@ -2,8 +2,8 @@
 import sys, numpy as np
 from dragsim import *; from soils import soils
 S = soils(); NEED = {"dug bed": 50}
-WIDE = Anchor("wide head", .144, .144, .0022, .230, .013, .005, 37, .108, .15, .08, .6e-3, .22, .18, 0, 0, .036)
-FIRM = Anchor("firm head", .125, .100, .0022, .290, .013, .004, 35, .080, .15, .08, .6e-3, .22, .18, 0, 0, .030)
+WIDE = Anchor("wide head", .144, .144, .0022, .230, .013, .005, 37, .108, .15, .08, .6e-3, .22, .18, hp=0, wp=0, mt=.036)
+FIRM = Anchor("firm head", .125, .100, .0022, .290, .013, .004, 35, .080, .15, .08, .6e-3, .22, .18, hp=0, wp=0, mt=.030)
 def cases(a, D=.6, line0=3.5, pose="point", at=None):
     """share that reaches the goal, middle, lowest tenth of the best pull within D"""
     o = {}

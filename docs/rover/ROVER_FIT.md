@@ -10,7 +10,7 @@ State 23 Dec 2026, base D59, numbers of the launcher from params 1.11.0 (9 m of 
 | Does the winch throw it over? | **Yes, it can.** The rope pulls 55 cm above the ground. A 5 kg rover with 30 cm wheel base tips forward at about 27 N. The program's limit is 40 N. |
 | Does the program notice? | **No.** The pull falls while the rover tips, so the limit is never reached and the winch goes on. About 5 to 8 seconds from "rear wheels lift" to "on its nose". |
 | What gives way first? | Dry sand and a dug bed: the dart. Settled moist soil: rovers under about 9 kg tip first. |
-| Can it pull the rover free? | Firm ground: yes. Loose sand with dead wheels: **no**, it tips before it moves, whatever the weight. Loose sand, level, all wheels turning slowly: probably yes. Loose sand on a slope of 10 degrees: a toss-up, 20 degrees: no. **Wheels half dug in: not without the sticks of 5.4, and with them probably not either.** All of this about turning wheels is an estimate, see 5.3b. |
+| Can it pull the rover free? | Firm ground: yes. Loose sand with freely rolling wheels: **no**, it tips before it moves, whatever the weight. Loose sand, level, all wheels turning slowly: probably yes. Loose sand on a slope of 10 degrees: a toss-up, 20 degrees: no. **Wheels half dug in: not without the sticks of 5.4, and with them probably not either.** All of this about turning wheels is an estimate, see 5.3b. |
 | Is a new printed part needed? | No. |
 
 ## 2. What is known about the rover, and what is not
@@ -91,7 +91,7 @@ While it tips, the pull it needs gets smaller (5 kg: 27 N at the start, 21 N at 
 
 With a 20 cm wheel base also the dug bed is a toss-up for 3 and 5 kg.
 
-### 5.3 Dead wheels
+### 5.3 Freely rolling wheels
 
 Needed pull (N), dart 4 m away, the wheels roll but give no push. A star: it tips before it moves. The drag is the part of the weight in brackets.
 
@@ -111,9 +111,9 @@ Needed pull (N), dart 4 m away, the wheels roll but give no push. A star: it tip
 | 15 kg | 20 | 69 | 92* | 135* | 205* |
 
 - **More weight doesn't help against tipping before moving.** Both grow with weight. Only the drag counts. On the level the limit is a drag of 0.25.
-- **Gears that hold the wheels still are worse.** Then the rover slides (0.6): 71 N for 5 kg. It tips. So never winch with wheels that stand still by themselves.
+- **Gears that hold the wheels still are much worse.** *Corrected on 24 December 2026, it was 0.6 and 71 N.* One locked wheel in dry sand on level ground needed 0.84 to 0.97 times its weight ([measured by others, 2020](https://link.springer.com/article/10.1186/s40648-020-00183-0)). For the 5 kg rover with the launcher that is about 104 to 122 N (calculated), and more if it is dug in. It tips. A worm gear motor without power is a locked wheel, a motor that can be turned by hand rolls. So never winch with wheels that stand still by themselves.
 
-Heaviest whole machine, launcher included, that the dart can move with dead wheels if tipping is prevented (kg):
+Heaviest whole machine, launcher included, that the dart can move with freely rolling wheels if tipping is prevented (kg):
 
 | Ground at the dart | firm, level | firm, 20 degrees | loose sand, level | loose sand, 20 degrees |
 |---|---|---|---|---|
@@ -147,13 +147,13 @@ In words: **slowly turning wheels about carry their own drag. They don't push th
 - **Level, loose, not dug in: probably yes**, also without sticks. But 0 N means that the rover drives out by itself. One that is really stuck sits in the upper half of the range. There the sticks are needed: 5 kg needs up to 28 N and may pull 19 N without them, 30 N with them.
 - **10 degrees: a toss-up.** Without the sticks it can also tip. **20 degrees: no** (5 kg needs 37 N, range 21 to 65).
 - **Half dug in: not without the sticks, and with them probably not either.** With the sticks the rover doesn't tip any more, but at the middle value the dart lets go first (5 kg needs 46 N, the dart holds 38). Only at the best end of the range (23 to 28 N) would a 3 to 5 kg rover just come out. Dig the wheels free by hand first.
-- **If only the rear wheels are driven they give nothing.** The rope lifts the load off them: a 5 kg rover has 51 N on the rear axle at rest, 4 N at a pull of 25 N, none at 27 N. It is then the same as dead wheels.
+- **If only the rear wheels are driven they give nothing.** The rope lifts the load off them: a 5 kg rover has 51 N on the rear axle at rest, 4 N at a pull of 25 N, none at 27 N. It is then the same as freely rolling wheels.
 - A wheel that spins fast pushes a little more (measured 0.22 to 0.28 at slip 0.8), but it digs itself in and makes the rope loose.
-- **Test that decides it:** rover on the real ground, hand scale level at the height of the plate. Pull it slowly with dead wheels, then with slowly turning wheels. The difference is what the wheels are worth.
+- **Test that decides it:** rover on the real ground, hand scale level at the height of the plate. Pull it slowly with freely rolling wheels, then with slowly turning wheels. The difference is what the wheels are worth.
 
 ### 5.4 What helps
 
-5 kg rover, wheel base 30 cm, battery over the rear wheels, dead wheels.
+5 kg rover, wheel base 30 cm, battery over the rear wheels, freely rolling wheels.
 
 | Change | tips at | drag it can take on the level |
 |---|---|---|

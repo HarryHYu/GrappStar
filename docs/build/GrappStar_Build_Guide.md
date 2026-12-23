@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 09:19 Sydney time from commit `7ca427be`.
+Built 2026-12-24 09:37 Sydney time from commit `8e410442`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -53,7 +53,7 @@ Look at the table above first: some of these files wait. All files in the folder
 
 **The best order for row 4 and 5 is not the order of the numbers.** By hand plate 1, then the soft bumpers, then by hand 6, 4, 3, 7, 5 and 2. So the winch works after the first night and the gears turn after 25 hours instead of 59. The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
 
-**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Only these four may be lighter: the two deck tiles and the two rails, with 6 walls and 30 % infill, pattern "cubic" (click the part under "Objects", then "Strength"). That saves about 0.4 kg and 7 hours. All the rest stays at 100 %. The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the books one folder higher: BOOK_1, then [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf), and [`BOOK_3_springs_and_shots.pdf`](../../base/print_sets/BOOK_3_springs_and_shots.pdf) for later. The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
+**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Say so in the chat before you start. Make nothing lighter by yourself: every part stays at 100 % (a newer sum of 24 December 2026 shows that a light deck tile without solid blocks is too weak). The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the books one folder higher: BOOK_1, then [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf), and [`BOOK_3_springs_and_shots.pdf`](../../base/print_sets/BOOK_3_springs_and_shots.pdf) for later. The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
 
 **Too much at once?** The same launcher is in [`base/stages`](../../base/stages) in 24 smaller files, with a small fit test first (`1a_fit_test_PLA`, 4 h 15). If a hole or a gap comes out wrong on the first launcher plate, stop there and send a photo: one number changes all of them.
 
@@ -534,7 +534,7 @@ Each stage has its own folder in `base/stages` with its 3MF files and its sheet.
 
 All stages together: PLA 4.4 kg in 116 h, PPA-CF 892 g in 36 h, TPU 51 g in 4 h.
 
-To save plastic: the deck, the rails and the side plates of stage 4 may be printed with 30 % infill and more walls. That saves 0.4 kg and 7 hours. The table with the settings is on page 2 of the sheet of stage 4. Everything else stays at 100 %.
+Every part stays at 100 % infill. The table with lighter settings on the sheet of stage 4 is an older sum: a newer one (24 December 2026) shows that a light deck tile without solid blocks is too weak. Too little plastic? Say so in the chat before you start.
 
 
 If one part breaks or gets lost: every part of the finished base alone, already lying the right way round, is in
@@ -1232,7 +1232,7 @@ Power loop plug OUT before any wire moves, before USB goes in, and whenever the 
 
 *From `firmware/dart/WIRING.md`:*
 
-### KEDGE dart wiring (firmware v4.7, dart v37)
+### KEDGE dart wiring (firmware v4.8, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
 `docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v38/wire_cut_list.csv`: 48 wires, 47 of them laid
@@ -1255,7 +1255,7 @@ camera's three (20 to 22) may stay out.
 
 #### Pins
 
-Pin map (firmware v4.7, dart v37):
+Pin map (firmware v4.8, dart v37):
 
 | XIAO pin | Goes to | What it drives |
 |---|---|---|
@@ -1481,7 +1481,7 @@ changing a sign in the firmware.
 
 *From `firmware/dart/BENCH_TEST.md`:*
 
-### KEDGE dart bench test (firmware v4.7, dart v37)
+### KEDGE dart bench test (firmware v4.8, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -1748,6 +1748,10 @@ armed dart can start the auto sequence by itself after a knock.
 7. Righting from each flank. Same as 6 with the dart on its left flank, then its right flank (leaning on a pod):
    one `pods roll it` move, then the anchor. If it ends `FAULT` `NOT_UPRIGHT` (`not upright after 6 righting moves`),
    write down the tilt in the event and what the dart did; `RELEASE` folds the pods.
+8. Righting on a slope (new in v4.8). The same on a board 60 cm long with a doormat on it, one end 10 cm up (about 10 deg),
+   the dart on its flank, nose downhill, line loose: one `pods roll it` move, then `upright after 1 righting move` with a
+   tilt of about 10 to 18 deg. Press STOP there: the drills cannot go into a board. If it calls itself upright while it still leans on a pod, write
+   that down: it must never do that. (testkit T3 has the full test.)
 
 #### Step 10. Write the real thresholds
 
@@ -1770,6 +1774,8 @@ The four-motor arrays are in the order {deploy, leg (the `KICK` channel), drills
 | `impactG` | under the `peak_g` of a real landing (step 8 and the first shots), over 2 g | 3.5 |
 | `kickMaxMs` | leg fold time limit: 2 x leg swing time, at least 8000 | 15000 |
 | `rightedMaxDeg`, `rightTries` | righting (from the study sim): leave unless step 9.6 / 9.7 shows otherwise | 15, 6 |
+| `slopeMaxDeg`, `rollTurnDeg`, `rollHalf` | righting on a slope (v4.8, from the ground check simulation): leave unless step 9.8 shows otherwise | 30, 35, 0.47 |
+| `legStallMs` | how long the leg may push at its stall | 3000 |
 | `drillPairStallMa` | the drill pair stall itself (step 4.2); the deploy guard is 67 % of it (`drillGuardFrac`) | 700 |
 | `imuUpAxis`, `imuNoseAxis` | from step 7 (1 = x, 2 = y, 3 = z, minus for a minus axis) | 3, 0 (0 = nose not known: tilt check only) |
 | `battLowV`, `battCritV` | leave unless the BMS cuts out earlier than 6.4 V at rest | 6.8, 6.4 |
@@ -2249,7 +2255,7 @@ scan finds nothing: 0x40 and 0x4a only appear once the two sensors are wired.
 
 *From `firmware/dart/README.md`:*
 
-### KEDGE dart firmware v4.7 (dart v37, also runs v35 and v36)
+### KEDGE dart firmware v4.8 (dart v37, also runs v35 and v36)
 
 This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
 socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
@@ -2280,7 +2286,7 @@ the flight, and takes commands over WiFi.
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.7 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
+| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.8 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
 | type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
 | type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
 | type `4`, Enter | `refused: no foot on this dart` | |
@@ -2337,8 +2343,8 @@ arduino-cli lib install "Adafruit BNO08x"
 arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all firmware/dart/kedge_dart
 ```
 
-v4.7, 23 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,026,579 B flash (30 %),
-70,916 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
+v4.8, 23 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,028,763 B flash (30 %),
+70,996 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
 refuses to compile, on purpose).
 
 #### Driving it
@@ -2760,7 +2766,7 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v4.7): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+Dart keys (firmware v4.8): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
 `#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 #### Tell the Jetson how the IMU sits in the dart

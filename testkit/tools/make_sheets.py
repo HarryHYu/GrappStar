@@ -80,10 +80,10 @@ PAPER = {
         dict(title="B. The whole dart", head=["No.", "Pull on the rope (g, 0 = slack)", "Went in?", "Seconds", "Depth (mm)", "Crept back (mm)", "What the tips did, film, note"],
              w=[9, 32, 19, 18, 18, 20, 66], h=8.2, rows=rows(20, 7, c2=YN))]),
     # back: sections that stand above the table, because you need them while you fill it in. wide: the safety rules take the whole width
-    "T2": dict(back=("Two numbers from every film", "How many, and why"), wide=True, same=["Date", "Place", "Soil number (T7)", "Which soil", "Anchor (dart / plough)", "Leg (on / off)", "Hook above ground (cm)", "Hook to anchor (cm)", "Limit (kg)"], tables=[
-        dict(title="One line for each pull. Copy this page for the other soil and for the plough.",
+    "T2": dict(back=("Two numbers from every film", "How many, and why"), wide=True, same=["Date", "Place", "Soil number (T7)", "Which soil", "Anchor (dart / plough / scoop)", "Leg (on / off)", "Hook above ground (cm)", "Hook to anchor (cm)", "Limit (kg)"], tables=[
+        dict(title="One line for each pull. Copy this page for each soil and each anchor.",
              head=["No.", "Drills deep (mm)", "Number 1: highest before 5 cm (kg)", "Number 2: highest up to 120 cm (kg)", "What ended it (circle)", "Moved at the end (mm)", "Dart: came out by itself?", "Film, note"],
-             w=[9, 16, 24, 24, 50, 15, 19, 25], h=11.3, rows=rows(12, 8, c4=ENDED, c6=YN))]),
+             w=[9, 16, 24, 24, 50, 15, 19, 25], h=11.3, rows=rows(11, 8, c4=ENDED, c6=YN))]),
     "T9": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Stick, thickness (mm)", "How deep (mm)"], tables=[
         dict(title="One line for each pull", head=STICK_HEAD, w=[9, 34, 44, 95], h=9.6, rows=rows(10, 4, c2=TIPPED)),
         dict(title="Second soil, or later the same day. Soil number: .........  Which soil: ............................", head=STICK_HEAD, w=[9, 34, 44, 95], h=9.6, rows=rows(10, 4, c2=TIPPED))]),

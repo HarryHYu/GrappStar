@@ -1,0 +1,10 @@
+one shaft for both: motor on top, drum, six-sided end that sits on the screw. Same pull as before (drum 5 mm empty, 7.4 with 10 m of line): 17 / 12 N single, x 1.8 round a roller: 31 / 21 N
+line let out while the motor turns "in", 60 turns a minute, drum 7.4 mm: 46 mm/s
+one drill motor, set 0.45 kg winch 21 N
+   level | 2 kg: need 7 N, winch 2.9 x, anchor 8.5 x, chance 1.00 | 3 kg: need 10 N, winch 2.1 x, anchor 6.0 x, chance 1.00 | 5 kg: need 16 N, winch 1.3 x, anchor 3.8 x, chance 0.97 | 10 kg: need 31 N, winch 0.7 x, anchor 2.0 x, chance 0.81
+   back downhill | 2 kg: need 1 N, winch 21.4 x, anchor 61.6 x, chance 1.00 | 3 kg: need 1 N, winch 15.2 x, anchor 43.8 x, chance 1.00 | 5 kg: need 2 N, winch 9.6 x, anchor 27.7 x, chance 1.00 | 10 kg: need 4 N, winch 5.0 x, anchor 14.4 x, chance 0.97
+   back uphill | 2 kg: need 13 N, winch 1.6 x, anchor 4.5 x, chance 1.00 | 3 kg: need 19 N, winch 1.1 x, anchor 3.2 x, chance 0.98 | 5 kg: need 30 N, winch 0.7 x, anchor 2.0 x, chance 0.89 | 10 kg: need 57 N, winch 0.4 x, anchor 1.1 x, chance 0.46
+wiper motor 1.28 kg as winch, set about 1.7 kg (GUESSED) winch 50 N
+   level | 2 kg: need 11 N, winch 4.6 x, anchor 5.6 x, chance 1.00 | 3 kg: need 14 N, winch 3.6 x, anchor 4.4 x, chance 0.99 | 5 kg: need 20 N, winch 2.5 x, anchor 3.1 x, chance 0.94 | 10 kg: need 34 N, winch 1.5 x, anchor 1.8 x, chance 0.75
+   back downhill | 2 kg: need 1 N, winch 33.5 x, anchor 40.8 x, chance 1.00 | 3 kg: need 2 N, winch 26.3 x, anchor 32.1 x, chance 1.00 | 5 kg: need 3 N, winch 18.5 x, anchor 22.5 x, chance 0.99 | 10 kg: need 5 N, winch 10.6 x, anchor 12.9 x, chance 0.96
+   back uphill | 2 kg: need 20 N, winch 2.5 x, anchor 3.0 x, chance 0.97 | 3 kg: need 26 N, winch 1.9 x, anchor 2.4 x, chance 0.93 | 5 kg: need 37 N, winch 1.4 x, anchor 1.7 x, chance 0.80 | 10 kg: need 64 N, winch 0.8 x, anchor 1.0 x, chance 0.36

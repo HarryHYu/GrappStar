@@ -146,7 +146,7 @@ function fitsRow(id, part, set, r) {
 function board(id, part, ctx) {
   const c = cfg(id, part), v = ctx || context(id, part), keys = contextKeys(id, part);
   const mine = rows(id).filter(r => (r.part || "") === (part || "") && keys.every(k => like(r[k], v[k])) && !(id === "T3" && r.how !== "placed"));
-  const lines = (c.rows || []).map(([label, set, goal]) => { const all = mine.filter(r => fitsRow(id, part, set, r) && lowRope(id, r)); return { label, set, goal, all, done: all.filter(r => r.left_out !== "yes") }; });
+  const lines = (c.rows || []).filter(q => !q[3] || q[3] === v.soil_kind).map(([label, set, goal]) => { const all = mine.filter(r => fitsRow(id, part, set, r) && lowRope(id, r)); return { label, set, goal, all, done: all.filter(r => r.left_out !== "yes") }; });
   const goal = lines.reduce((a, l) => a + l.goal, 0), done = lines.reduce((a, l) => a + Math.min(l.goal, l.done.length), 0);
   return { lines, goal, done, left: goal - done, mine, v };
 }
@@ -155,11 +155,13 @@ function dice(n) { try { const a = new Uint32Array(1), max = Math.floor(42949672
 /* the order is drawn once, in small blocks with as many of each kind, and then kept: nobody can pick */
 const planKey = (id, part, v) => [id, part || "", contextKeys(id, part).map(k => v[k]).join("|")].join(";");
 function plan(id, part, b) {
-  const k = planKey(id, part, b.v);
-  if (!data.plan[k]) {
+  const k = planKey(id, part, b.v), old = data.plan[k];
+  if (!old || (old.names.length !== b.lines.length && !b.mine.length)) {
     const n = b.lines.length, each = id === "T6" ? 1 : 2, order = [], goal = b.lines[0].goal;
     for (let i = 0; i < goal / each; i++) { const block = []; b.lines.forEach((l, j) => { for (let q = 0; q < each; q++) block.push(j); }); for (let q = block.length - 1; q > 0; q--) { const w = dice(q + 1); [block[q], block[w]] = [block[w], block[q]]; } order.push(...block); }
     data.plan[k] = { order, drawn: now(), names: b.lines.map(l => l.label) }; save();
+  } else if (old.names.length < b.lines.length) {                       /* begun before the scoop was in the plan: its pulls come at the end */
+    b.lines.slice(old.names.length).forEach((l, j) => { for (let q = 0; q < l.goal; q++) old.order.push(old.names.length + j); }); old.names = b.lines.map(l => l.label); save();
   }
   return data.plan[k];
 }
@@ -407,15 +409,18 @@ const JUDGE = {
       out.against = t; const span = "In the whole pull";
       out.versus = !z ? "Dart against plough: too early to say. It needs 3 of each at the very least." : !all ? span + " the dart is ahead in " + Math.round(100 * z.more) + " of 100 pairs so far. That counts only when all " + b.goal + " pulls are done."
         : t.winner === "dart" ? span + " the dart holds more than the plough. If both were equally good, luck alone would give this " + luck + "." : t.winner === "other" ? span + " the plough holds more than the dart. If both were equally good, luck alone would give this " + luck + ". A result is a result." : t.winner === "none" ? span + " there is no clear difference between dart and plough. That does not mean both are equally good." : "Dart and plough: too few different pulls to tell.";
-      if (z && all) out.more.push(ctx.soil_kind === "loam_settled" ? "Dart against plough in this soil is the one main question, chosen before the first pull." : "Dart against plough is a side result here. The one main question, chosen before the first pull, is the highest pull of the whole film in settled moist soil.");
+      if (z && all) out.more.push(ctx.soil_kind === "loam_settled" ? "Dart against plough in this soil is main question 1, chosen before the first pull." : ctx.soil_kind === "sand_dry" ? "Dart against plough and against scoop in dry sand is main question 2, chosen before the first pull." : "Dart against plough is a side result here. The two main questions, chosen before the first pull, are settled moist soil and loose dry sand.");
       if (z) out.pair = [kgf(KG(median(t.number === 1 ? d.x : d.whole.x))) + " against " + kgf(KG(median(t.number === 1 ? q.x : q.whole.x))) + " kg", !all ? "Not all pulls are done" : { dart: "The dart holds more", other: "The plough holds more", none: "No clear difference" }[t.winner] || "Too few pulls to tell"];
       if (all && same1 && c.numbers[0].test) { const u = c.numbers[0]; out.more.push("Before 5 cm: " + ({ dart: "the dart holds more.", other: "the plough holds more.", none: "no clear difference." }[u.winner] || "too few pulls to tell.")); }
       if (all && c.mass[0] && c.mass[1] && Math.abs(c.mass[0] - c.mass[1]) > 5) out.stop.push("The dart weighs " + c.mass[0].toFixed(0) + " g and the plough " + c.mass[1].toFixed(0) + " g. They may differ by 5 g at most, so the comparison is not fair.");
       if (!c.same_days && all) out.more.push("Dart and plough were not pulled on the same days. Then the weather may make the difference.");
     }
+    const sc = A.R.T2.groups.filter(g => here(g) && g.anchor === "scoop")[0], cs = A.R.T2.compare.filter(z => here(z) && z.other === "scoop")[0], ts = cs && cs.numbers[1];
+    if (sc) { out.n += sc.n; if (sc.whole.x.length) out.more.push("The scoop holds " + span(sc.whole.size, sc.whole.held.filter(Boolean).length, sc.whole.x.length) + " in the whole pull."); }
+    if (ts && ts.test) out.more.push(b.left > 0 ? "Dart against scoop counts only when all " + b.goal + " pulls are done." : ({ dart: "The dart holds more than the scoop.", other: "The scoop holds more than the dart.", none: "Dart against scoop: no clear difference." }[ts.winner] || "Dart and scoop: too few pulls to tell.") + " The scoop is pulled as it is, lighter than the dart.");
     const w2 = q && d && d.number === 2 ? 2 : q && q.number, qq = q && (w2 === 2 ? q.whole : q);                 /* like against like */
     const pts = (g, z) => g.pulled.map((r, i) => ({ v: KG(z.x[i]), kind: z.held[i] ? "held" : "", fresh: freshOf(r), label: f2(KG(z.x[i])) })).concat(g.g.filter(r => NO_PULL.includes(r.stopped_by)).map(r => ({ v: 0, kind: "zero", fresh: freshOf(r), label: "no pull" })));
-    out.draw = () => strip([d && { name: "Dart, " + nm(d), pts: pts(d, d), band: d.want ? [KG(d.want.low), KG(d.want.high)] : null, mid: d.x.length ? KG(d.size.median) : null }, q && { name: "Plough, " + nm({ number: w2 }), pts: pts(q, qq), mid: KG(qq.size.median) }].filter(Boolean), { unit: "kg", aria: "Pulls of dart and plough" });
+    out.draw = () => strip([d && { name: "Dart, " + nm(d), pts: pts(d, d), band: d.want ? [KG(d.want.low), KG(d.want.high)] : null, mid: d.x.length ? KG(d.size.median) : null }, q && { name: "Plough, " + nm({ number: w2 }), pts: pts(q, qq), mid: KG(qq.size.median) }, sc && sc.whole.x.length && { name: "Scoop, in the whole pull", pts: pts(sc, sc.whole), mid: KG(sc.whole.size.median) }].filter(Boolean), { unit: "kg", aria: "Pulls of the anchors" });
     const w = A.R.T2.winch.filter(z => like(z.soil_no, ctx.soil_no) && z.soil === ctx.soil_kind)[0];
     if (w && full) out.more.push("For the winch: at most " + w.n.toFixed(0) + " N here. That is 80 % of the lowest pull, never over 40 N.");
     if (b.mine.some(r => r.left_out !== "yes" && r.stopped_by === "broke")) out.stop.push("Something broke or slipped. Photo, repair, then start the count again.");
@@ -518,7 +523,7 @@ const JUDGE = {
         draw: () => strip([{ pts: x.map((v, i) => ({ v, fresh: freshOf(g[i]), label: f(v) })), mid: median(x), marks: [[fps, "the phone says " + fps]] }], { unit: "", fmt: f, min: 0.8 * fps, max: 1.2 * fps, aria: "Pictures a second" }), row: [range(Math.min(...x), Math.max(...x), f) + " pictures/s", fps + ", as set"] };
     }
     if (!z.mass) return null;
-    const N = { dart: "dart", plough: "plough", dummy: "dummy", plain: "plain anchor" }, M = z.mass, k = Object.keys(M), out = { n: b.mine.length, more: [], stop: [], verdict: "", facts: k.slice(0, 3).map(i => [cap(N[i]), M[i].mean.toFixed(0), "g"]), say: k.map(i => "The " + N[i] + " weighs " + M[i].mean.toFixed(0) + " g.").join(" ") + (M.dart ? " The drawing says " + P.MODEL.dart_g + " g for the dart." : ""), row: [k.map(i => N[i] + " " + M[i].mean.toFixed(0) + " g").join(", "), "dart " + P.MODEL.dart_g + " g"] };
+    const N = { dart: "dart", plough: "plough", scoop: "scoop", dummy: "dummy", plain: "plain anchor" }, M = z.mass, k = Object.keys(M), out = { n: b.mine.length, more: [], stop: [], verdict: "", facts: k.slice(0, 3).map(i => [cap(N[i]), M[i].mean.toFixed(0), "g"]), say: k.map(i => "The " + N[i] + " weighs " + M[i].mean.toFixed(0) + " g.").join(" ") + (M.dart ? " The drawing says " + P.MODEL.dart_g + " g for the dart." : ""), row: [k.map(i => N[i] + " " + M[i].mean.toFixed(0) + " g").join(", "), "dart " + P.MODEL.dart_g + " g"] };
     if (M.dart && M.plough) { const d = Math.abs(M.dart.mean - M.plough.mean); if (d > 5) out.stop.push("Dart and plough differ by " + d.toFixed(0) + " g. 5 g at most, else T2 is not fair. Change the coins in the plough."); else out.more.push("Dart and plough differ by " + d.toFixed(0) + " g. That is good enough for T2."); }
     return out;
   },
@@ -664,7 +669,7 @@ const SCREENS = {
     const draft = Object.assign({}, v, at.v);
     at.v = draft;
     (c.setup || []).forEach(n => {
-      if (id === "T2" && n === "limit_kg") return put(el("div", { "class": "f", id: "box_limit_kg" }, el("div", { "class": "lab", text: "Which dart is it? The plough gets the same limit." }), el("div", { "class": "pick" }, [["4", "Plain PLA dart: 4 kg, never more"], ["8", "Strong black dart: 8 kg, never more"]].map(([k, w]) => btn(w, () => { draft.limit_kg = k; draft._limit = true; render(true); }, { "class": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "on" : null, "aria-pressed": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "true" : "false" })))));
+      if (id === "T2" && n === "limit_kg") return put(el("div", { "class": "f", id: "box_limit_kg" }, el("div", { "class": "lab", text: "Which dart is it? The others get the same limit." }), el("div", { "class": "pick" }, [["4", "Plain PLA dart: 4 kg, never more"], ["8", "Strong black dart: 8 kg, never more"]].map(([k, w]) => btn(w, () => { draft.limit_kg = k; draft._limit = true; render(true); }, { "class": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "on" : null, "aria-pressed": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "true" : "false" })))));
       put(field(t, part, Object.assign({}, col(t, n), n === "distance_cm" ? { scope: "same" } : {}), draft, res, () => { at.res = null; }));
     });
     act(mainBtn("Yes, that is right", () => {
@@ -739,7 +744,7 @@ function homeLine(id, A) {
 function open(id) { const T = TESTS[id]; at = { s: "home" }; go("test", { id, part: T.parts ? partOf(id) : "" }); }
 const nextName = (id, part, b, l) => id === "T2" ? "spot " + spotNr(b) + ", " + l.label.toLowerCase() : id === "T9" ? "pull " + nextNr(test(id), "", b.v) : id === "T3" ? POS[l.set.start] : b.lines.length === 1 ? one(cfg(id, part).unit) + " " + nextNr(test(id), part, b.v) : l.label;
 function titleOf(id, part, r) {
-  const c = cfg(id, part), l = (c.rows || []).filter(q => fitsRow(id, part, q[1], r))[0], main = id === "T2" ? (r.anchor === "dart" ? "Dart " : r.anchor === "plough" ? "Plough " : "Plain anchor ") + r.nr + (r.leg === "off" ? ", leg off" : "") + (lowRope(id, r) ? "" : ", steep rope") : id === "T9" ? "Pull " + r.nr : id === "T4" ? "Shot " + r.nr : id === "T5" ? "Film " + r.nr : r.nr + ". " + (l ? l[0].replace(/^\d (?=on|lean)/, "") : one(c.unit));
+  const c = cfg(id, part), l = (c.rows || []).filter(q => fitsRow(id, part, q[1], r))[0], main = id === "T2" ? (r.anchor === "dart" ? "Dart " : r.anchor === "plough" ? "Plough " : r.anchor === "scoop" ? "Scoop " : "Plain anchor ") + r.nr + (r.leg === "off" ? ", leg off" : "") + (lowRope(id, r) ? "" : ", steep rope") : id === "T9" ? "Pull " + r.nr : id === "T4" ? "Shot " + r.nr : id === "T5" ? "Film " + r.nr : r.nr + ". " + (l ? l[0].replace(/^\d (?=on|lean)/, "") : one(c.unit));
   return main + valueOf(id, part, r);
 }
 function valueOf(id, part, r) {
@@ -968,7 +973,7 @@ function soilSheets(A) {
 let form = null;
 function field(t, part, c, v, res, changed, redraw) {
   const id = "f_" + c.name, bad = res && (res.stop[c.name] || res.odd[c.name]), box = el("div", { "class": "f" + (bad ? " bad" : ""), id: "box_" + c.name }), lab = [c.label, c.required || c.required_unless ? null : el("span", { "class": "opt", text: " if you like" })], set = x => { v[c.name] = x; changed(c.name); };
-  if (c.type === "pick" && c.choices.length <= 3) {
+  if (c.type === "pick" && (c.choices.length <= 3 || c.name === "anchor")) {
     box.append(el("div", { "class": "lab", id: id + "_l" }, lab)); if (c.help) box.append(el("p", { "class": "help", text: c.help }));
     const all = c.choices.map(([k, w]) => btn(w, () => { set(v[c.name] === k && !c.required ? "" : k); all.forEach((e, i) => { const on = c.choices[i][0] === v[c.name]; e.className = on ? "on" : ""; e.setAttribute("aria-pressed", on ? "true" : "false"); }); if (redraw) redraw(); }, { "class": v[c.name] === k ? "on" : null, "aria-pressed": v[c.name] === k ? "true" : "false" }));
     box.append(el("div", { "class": "row", role: "group", "aria-labelledby": id + "_l" }, all));

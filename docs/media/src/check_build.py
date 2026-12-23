@@ -40,21 +40,23 @@ def check(name):
     pl = BP.dart_plan() if name == "dart" else BP.launcher_plan(); S = dart_shapes() if name == "dart" else launcher_shapes(); ids = [i for i in S if i in pl.by or i in pl.start]; print(name, len(ids), "shapes; without a move:", sorted(set(S) - set(ids)), "; without a shape:", sorted((set(pl.by) | set(pl.start)) - set(S)))
     B = {i: np.array(S[i].bounding_box()) for i in ids}; rest, last, worst, n, t0 = {}, {}, {}, 0, time.time()
     for q in range(int(pl.length * FPS) + 1):
-        t = q / FPS; st = {}
+        t = q / FPS; st = {}; nod = {}; T_ = {}
         for i in ids:
             on, o, _, _ = pl.place(i, t)
-            if on: st[i] = o
-        L = list(st); lo = np.array([B[i][:3] + st[i] for i in L]); hi = np.array([B[i][3:] + st[i] for i in L]); O = np.array([st[i] for i in L])
+            if on:
+                st[i] = o; g = pl.tilt(i, t)
+                if g: c = np.array(g[1], float); nod[i] = round(g[0], 2); T_[i] = S[i].translate(tuple(-c)).rotate(tuple(float(x) * g[0] for x in g[2])).translate(tuple(c))
+        L = list(st); BB = {i: np.array(T_[i].bounding_box()) if i in T_ else B[i] for i in L}; lo = np.array([BB[i][:3] + st[i] for i in L]); hi = np.array([BB[i][3:] + st[i] for i in L]); O = np.array([st[i] for i in L])
         for a in range(len(L)):
             if np.abs(O[a]).max() > 700: continue
             near = np.where((lo[a] < hi - 0.02).all(1) & (hi[a] - 0.02 > lo).all(1))[0]
             for b in near[near > a]:
-                k = (L[a], L[b]); d = O[b] - O[a]
-                if k in last and np.abs(last[k] - d).max() < 0.15: continue
-                last[k] = d
-                if np.abs(d).max() < 0.05: continue                                     # they stand to each other as in the finished machine
+                k = (L[a], L[b]); d = O[b] - O[a]; g = (nod.get(k[0], 0), nod.get(k[1], 0)); g = (0, 0) if g[0] == g[1] else g
+                if k in last and np.abs(last[k][0] - d).max() < 0.15 and last[k][1] == g: continue
+                last[k] = (d, g)
+                if np.abs(d).max() < 0.05 and g == (0, 0): continue                                     # they stand to each other as in the finished machine
                 if k not in rest: rest[k] = (S[k[0]] ^ S[k[1]]).volume()
-                n += 1; v = (S[k[0]] ^ S[k[1]].translate(tuple(float(x) for x in d))).volume() - rest[k]
+                n += 1; A_, B_ = (S[k[0]], S[k[1]]) if g == (0, 0) else (T_.get(k[0], S[k[0]]), T_.get(k[1], S[k[1]])); v = (A_ ^ B_.translate(tuple(float(x) for x in d))).volume() - rest[k]
                 if v > LIMIT and v > worst.get(k, (0,))[0]: worst[k] = (round(v, 1), round(t, 2), [round(float(x), 1) for x in d])
     print(name, n, "pairs measured in", round(time.time() - t0), "s; more than", LIMIT, "mm3 shared on the way:", len(worst))
     for k, w in sorted(worst.items(), key=lambda q: -q[1][0]): print("  ", k[0], "|", k[1], "| %.1f mm3 at %.2f s, second part off by %s" % w)

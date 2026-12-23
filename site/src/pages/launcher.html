@@ -1,0 +1,115 @@
+@title The launcher
+@desc The launcher of GrappStar: one wiper motor draws the springs, throws the dart and winds the rope in. Turn the gears and watch the gap come round.
+@search A page about the launcher of GrappStar with a 3D model that can be taken apart and a moving side view of the real gears: one motor turns forward to draw springs and fire, backward to wind in a rope. It could also be found as a mechanism explainer, a gear animation or a how it works page. Black plastic, brass and soil colours.
+@script <script type="module" src="js/launcher-page.js"></script>
+<section class="shot right">
+  <img src="media/photo-launcher.webp" alt="The launcher in a field, springs drawn, the dart in its half pipe, blue gears and a silver motor on the right, the drum with its yellow rope in front" width="1920" height="1080" fetchpriority="high">
+  <div class="in"><h1>One motor, two jobs</h1>
+    <p class="lead">A motor that once moved a car's wipers draws the springs, throws the dart and winds the rope back in. The way it turns decides what it does.</p></div>
+  <p class="made">Rendered from the drawings, not a photograph</p>
+</section>
+
+<section class="bench plastic" aria-label="The launcher, close up">
+  <div class="view">
+    <img class="poster" src="media/launcher.webp" data-still="media/photo-launcher-studio.webp" alt="The launcher with the dart on its rail" width="1600" height="900" loading="lazy">
+    <canvas class="gl" aria-hidden="true"></canvas>
+    <div class="labels" aria-hidden="true"></div>
+    <div class="title"><h2>Walk round it</h2></div>
+  </div>
+  <div class="tools">
+    <div class="controls">
+      <label class="c" for="apart">Take it apart <input id="apart" type="range" min="0" max="1" step="0.01" value="0"></label>
+      <button class="btn turn" type="button" hidden>Turn it with a finger</button>
+      <p class="small dim">Drag the launcher to turn it.</p>
+    </div>
+    <div><p class="told">Tap a name. The part lights up and says what it does.</p><div class="pick" role="group" aria-label="Parts of the launcher"></div></div>
+  </div>
+</section>
+
+<section class="band plastic mech" id="gears">
+  <div class="in">
+    <svg class="draw" viewBox="-276 -272 640 448" role="img" aria-label="Side view of the launcher's gears, its sled on the slanted rail, a spring, and the drum with the rope"></svg>
+    <div class="side">
+      <h2>Turn the motor and watch</h2>
+      <p class="lead">The real gears, tooth for tooth, seen from the side. Brass is the motor. White pulls the sled. Copper turns the winch.</p>
+      <div class="pick big" role="group" aria-label="Motor">
+        <button type="button" data-m="fwd" aria-pressed="false">Forward: draw and fire</button>
+        <button type="button" data-m="stop" aria-pressed="true">Off</button>
+        <button type="button" data-m="back" aria-pressed="false">Backward: wind in</button>
+      </div>
+      <p class="say told" aria-live="polite"></p>
+      <p class="small dim">About ten times faster than the real draw, which takes about a minute and stops after each of its 24 steps to wind up loose rope.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band clay ground">
+  <div class="in two">
+    <div class="head stick-side" style="margin:0"><h2>The trigger is a gap</h2>
+      <p class="lead">The big gear has room for 40 teeth. In the layer that touches the sled, 13 are missing. When the gap comes round, nothing holds the sled any more.</p></div>
+    <div>
+      <p class="lead">So there is no hook that can slip and no second motor that lets go. The machine waits just short of the gap until a person orders the shot.</p>
+      <ul class="screws" style="margin-top:30px">
+        <li><b>Springs.</b> One, two or three of them, stretched to 265 mm more than their rest length. Three hold about 15 joules and pull with 100 N. They go on only once the strong black parts are in.</li>
+        <li><b>A fuse made of printer filament.</b> Two bits of 1.75 mm filament hold the smallest gear on its shaft. If something jams, they should break first, at about two and a half times what the draw needs.</li>
+        <li><b>No way back.</b> Once the springs are drawn, only a shot empties the launcher. A bar through both walls of the rail holds the sled until everybody stands behind.</li>
+      </ul>
+    </div>
+  </div>
+  <!--film b_shot|The gap in the big gear comes round, the springs throw the sled forward and the dart leaves the rail|About 35 times slower than calculated.-->
+</section>
+
+<section class="band sand ground g2">
+  <div class="in">
+    <div class="head"><h2>The drum clutches itself</h2>
+      <p class="lead">Inside the drum sits a collar on a coarse screw thread. A soft finger rubs on it, so it lags behind a little when the shaft starts to turn, and the thread moves it sideways.</p></div>
+    <table class="stack">
+      <thead><tr><th scope="col">Motor</th><th scope="col">At the springs</th><th scope="col">At the winch</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Forward</th><td data-l="Springs:">a one-way bearing grips, the big gear pulls the sled back</td><td data-l="Winch:">the collar screws itself out, the drum is free</td><td>draw, then fire</td></tr>
+        <tr><th scope="row">Backward</th><td data-l="Springs:">that bearing slips, a second one keeps the big gear still</td><td data-l="Winch:">the collar screws itself in, the drum winds</td><td>pull the rover, bring the dart home</td></tr>
+        <tr><th scope="row">Off</th><td data-l="Springs:">worm gear and second bearing hold the springs</td><td data-l="Winch:">the worm gear holds the drum</td><td>hold, without current</td></tr>
+      </tbody></table>
+    <p class="m" style="margin-top:30px">Between the two jobs lie 36 degrees of free play, and the collar needs 29 of them. So the drum is always free before the sled moves. In the drawing, that is. No launcher of this version has been built.</p>
+  </div>
+</section>
+
+<section class="band loam ground g3">
+  <div class="in">
+    <!--film turn_launcher|The launcher turns once around itself|Made from the same drawings that the printer gets.-->
+    <div class="head"><h2>What one, two and three springs do</h2>
+      <p class="lead">From the project's own model: springs, friction, sled, drum, rope and air. The springs were never weighed, so take these as good guesses.</p></div>
+    <table class="stack">
+      <thead><tr><th scope="col">Springs</th><th scope="col">Energy</th><th scope="col">Speed</th><th scope="col">Distance</th><th scope="col">In the air</th><th scope="col">Highest point</th><th scope="col">Push on the dart</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">One</th><td>4.9 J</td><td>{{=speed1}} m/s</td><td>{{=dist1}} m</td><td data-l="In the air:">0.57 s</td><td data-l="Highest point:">0.69 m</td><td data-l="Push:">6 g</td></tr>
+        <tr><th scope="row">Two</th><td>9.9 J</td><td>{{=speed2}} m/s</td><td>{{=dist2}} m</td><td data-l="In the air:">0.77 s</td><td data-l="Highest point:">1.01 m</td><td data-l="Push:">15 g</td></tr>
+        <tr><th scope="row">Three</th><td>14.8 J</td><td>{{=speed3}} m/s</td><td>{{=dist3}} m</td><td data-l="In the air:">0.88 s</td><td data-l="Highest point:">1.25 m</td><td data-l="Push:">21 g</td></tr>
+      </tbody></table>
+    <p style="margin-top:30px"><a class="go" href="try.html">Change springs, angle and brake yourself</a></p>
+  </div>
+</section>
+
+<section class="band topsoil ground">
+  <div class="in two">
+    <div class="head" style="margin:0"><h2>How it fits together</h2>
+      <p class="lead">Two flat side plates carry the rail and the axles. Square lugs sit in square holes, so the shape takes the load and the screws only keep things in place.</p>
+      <p class="dim">Nobody has measured the motor. Three springs ask it for about 2 newton metres. We guess that it can give 6, until somebody hangs a scale on it. If it turns out weak, two springs do.</p>
+      <p><b>The rope pulls too high up.</b> It leaves the launcher about 55 cm above the ground, so a light rover tips on to its nose before the full pull. That was found in December, after the parts were drawn.</p>
+      <p><b>It is too heavy.</b> A launcher of {{=launcher_weight}} can only sit on a rover that is much heavier than our dart can pull. Making it lighter is the first goal of the next version.</p></div>
+    <table>
+      <caption>By the drawing, {{=launcher_date}}</caption>
+      <tbody>
+        <tr><th scope="row">Weight, ready to work</th><td class="r">{{=launcher_weight}}, not weighed yet</td></tr>
+        <tr><th scope="row">Floor plate</th><td class="r">{{=launcher_plate}}</td></tr>
+        <tr><th scope="row">Rail</th><td class="r">fixed at 34 degrees</td></tr>
+        <tr><th scope="row">Rope</th><td class="r">9 m, 1 mm thick, straight from drum to dart</td></tr>
+        <tr><th scope="row">Pull</th><td class="r">40 N at most with three springs near the rover, 27 N with two</td></tr>
+        <tr><th scope="row">Winding</th><td class="r">5 to 7 cm a second</td></tr>
+        <tr><th scope="row">Screws</th><td class="r">{{=launcher_screws}}, all the same size</td></tr>
+        <tr><th scope="row">Plastic</th><td class="r">{{=launcher_pla}} plain, {{=launcher_nylon}} nylon with carbon fibre</td></tr>
+        <tr><th scope="row">Print time</th><td class="r">{{=launcher_hours}} hours in {{=launcher_plates}} plates</td></tr>
+        <tr><th scope="row">Turned through in the computer</th><td class="r">{{=launcher_positions}} positions, no part hits another</td></tr>
+      </tbody></table>
+  </div>
+</section>

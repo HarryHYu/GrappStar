@@ -196,8 +196,8 @@ All values that still change are in this one table. Both columns are the version
 | Screws M3 x 8 | 5 | 57 (60 if the motor's old cover screws are gone) | [S10] [S11] |
 | Brass inserts M3 | 7 | 20 (27 if those of the trial parts are not used again) | [S10] [S11] |
 | Other small parts | 2 nuts M3, 4 paperclips | 2 bits of 1.75 mm filament (the fuse), 2 one-way bearings, 1 to 3 springs | [S10] [S11] |
-| Print time | 10.2 h for the real dart; 9.7 h for the plastic test build | 156 h in 24 small files, trial parts included; the clean set of 14 plates takes 142 h | [S10] [S15] |
-| Plastic | 141 g for the real dart: 100 g PPA-CF, 19 g PLA, 16 g PETG, 7 g TPU, with supports | 4.4 kg PLA, 0.89 kg PPA-CF, 0.05 kg TPU | [S10] [S15] |
+| Print time | 10.2 h for the real dart; 9.7 h for the plastic test build | 156 h in 24 small files, trial parts included; the clean set of 15 plates takes 143 h | [S10] [S15] |
+| Plastic | 141 g for the real dart: 100 g PPA-CF, 19 g PLA, 16 g PETG, 7 g TPU, with supports | 4.4 kg PLA, 0.62 kg PPA-CF, 0.05 kg TPU | [S10] [S15] |
 | Shop price of the parts | together about A$956 used, A$1,211 to buy in whole packs | | no labour, no postage [S29] |
 
 ## 7. The models, and what they cannot tell
@@ -300,15 +300,18 @@ The programs were tested against simulated machines: another program plays the m
 
 | Test | Result | Source |
 |---|---|---|
-| Launcher program 3.0.6, logic checks | 612 of 612 passed | [S17] |
-| Launcher program 3.0.3 (older than the present 3.0.6), random orders, broken contacts and power cuts: 497 simulated hours, 7,600 shots | one shot with 15 mm of loose line, where the test allows 11.5 mm; nothing else | [S17] |
+| Launcher program 3.0.8 (the present one), logic checks | 616 of 616 passed, also with a lighter and a heavier motor in the model | [S17] |
+| The same program against a second model of the machine, written by an independent reviewer: sticking contacts, power cuts, swapped wires | shots that nobody ordered: 112 in 610 draws with version 3.0.6, none in 2,440 with 3.0.8 | [S17] |
+| Launcher program 3.0.3 (an older one), random orders, broken contacts and power cuts: 497 simulated hours, 7,600 shots | one shot with 15 mm of loose line, where the test allows 11.5 mm; nothing else | [S17] |
 | Dart program 4.6, four test sets | 364 of 364, 16 of 16, 10 of 10, 12 of 12 | [S18] |
 | Program on the Jetson | 467 of 467 fast tests, 19 of 19 slow tests | [S19] |
-| Whole missions with all three programs (launcher program 3.0.6, 23 December) | 23 of 23, in one run | [S20] |
+| Whole missions with all three programs (with launcher program 3.0.6, 23 December) | 23 of 23, in one run | [S20] |
 | Launcher drawings: do moving parts touch? | none in 38,456 positions of 94 parts, after two repairs (a contact lever cut into the rail, a wire loop of the dart rubbed on the sled) | [S28] [S14] |
 | Dart drawings: do moving parts touch? | none, in steps of 1 degree, and every part can be slid into place | [S3] |
 
 The 23 missions include power cuts, a jammed drill, a lost WiFi link, a line that catches, and a dart that drags at 20 N. They found real faults that were then repaired. One example: with a very short line, a test pull of 15 N peaked near 40 N, because the line went tight at full speed. One weakness stays: on a line shorter than about 3 m the real pull can be up to 18 N above the limit [S20].
+
+The independent review of the launcher's program found eleven weak places. The worst: a front contact that sticks for some seconds could lead to a shot in the middle of a draw. All eleven are closed in version 3.0.8. Such a review was done once, by the same kind of tool, so more faults may be left.
 
 One finding is a warning. When the program was told the wrong number of springs, 145 of 300 simulated launchers stopped with a fault, and 2 let go during the draw [S17]. So nobody may stand in front, whatever the program says.
 
@@ -543,7 +546,7 @@ Three drawn springs hold 15 J, and the dart flies with about 6.8 J at 7.3 m/s [S
 5. The red bar fits only in the last part of the draw, from 169 mm on. Before that nobody reaches in.
 6. The line stays tied on for every shot.
 7. Without power: bar in, battery off, take out the two filament pins, then empty the launcher forward with the crank [S11].
-8. The 20 A fuse in the battery wire is the emergency switch: it is pulled out by a string 3 m long [S14]. It does not blow when the motor is stuck [S31].
+8. The yellow plug in the motor's battery wire, outside the box, is the emergency switch: it is pulled out by a string 3 m long [S14]. The 20 A fuse in the same wire does not blow when the motor is stuck [S31].
 9. Hands stay clear of the drills and of a line under tension.
 10. Lithium cells are charged on something that cannot burn, with somebody in the room.
 
@@ -569,7 +572,7 @@ This has to be said plainly. **Most of the drawings, the programs, the simulatio
 What this means for the reader:
 
 - Reviews by the same kind of tool share the same blind spots. The two motors drawn turned by 90 degrees passed several checks. Only photographs of the real motors showed the fault.
-- A result such as "612 of 612" shows that the program does what its tests ask. The same tool wrote both.
+- A result such as "616 of 616" shows that the program does what its tests ask. The same tool wrote both.
 - An AI tool can state a wrong number with great confidence. So every number here has a source, and real tests count more than any table in this report.
 
 **[GAP: in the student's own words. Which ideas were mine? Which decisions did I make, and why? What did I build with my own hands, and what went wrong? What can I explain without help? Where did I disagree with the tool, and who was right?]**

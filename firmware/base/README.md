@@ -122,6 +122,6 @@ at every point, and random commands with broken contacts and wrong gears. Look f
 - Any doubt about the launcher counts as "drawn". After a power cut nothing moves by itself.
 - The motor stops when: the current is too high, the shaft stands still, a contact does not come when it must, the battery sags,
   the Jetson has been silent for 2.5 s, or the board itself hangs.
-- The 20 A fuse plug in the motor's battery wire is the real emergency switch: pull it and the motor is dead while the computers
+- The yellow plug (XT60) in the motor's battery wire, the one with the 3 m string, is the real emergency switch: pull it and the motor is dead while the computers
   stay on. It is the only plug you may pull with the battery in.
 - The pull is limited: 50 N at most, less when the dart is close (PROTOCOL.md section 2).

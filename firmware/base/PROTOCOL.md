@@ -212,8 +212,8 @@ too long as `state`, `phase`, `fault`, `"trunc":true`. The Jetson must accept al
 | main shaft degrees from rest | what happens |
 |---|---|
 | 0 | rest: the gap in the big gear's teeth faces the carriage, `SW_HOME` closed |
-| about 9 | the first tooth has moved the carriage 4 mm: `SW_HOME` opens and sets the count |
-| 9 to 411 | the draw: 17 degrees forward, then backward until the line is tight, again and again. The last 70 degrees slowly |
+| about 13.5 | the first tooth has moved the carriage 4 mm: `SW_HOME` opens and sets the count |
+| 13.5 to 411 | the draw: 17 degrees forward, then backward until the line is tight, again and again. The last 70 degrees slowly |
 | 411 | `COCKED`, `READY` (97 percent of the draw). With `springs` 1 or 0 one step earlier, at 394 |
 | 424.8 to 431.9 | `fire`: full draw. The carriage stands on the flat top of the last tooth, the motor current falls: that is how the firmware knows it is there. Here it winds the line tight once more |
 | 431.9 | the last tooth lets go: the shot. `SW_HOME` closes and sets the count again |

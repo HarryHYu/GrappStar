@@ -47,13 +47,13 @@ precision highp float; precision highp sampler2D; precision highp sampler3D;
 centroid in vec3 vW, vRest, vObj; centroid in vec3 vN, vNo; flat in vec3 vPd, vPdW, vRdW, vRd; flat in vec4 vCol, vSur, vEx; centroid in float vA;
 layout(location=0) out vec4 outC;
 uniform sampler3D uField; uniform vec3 uFLo, uFSize; uniform float uFOn, uExp; uniform mat4 uRoot;
-uniform float uDust; uniform vec3 uDustCol; uniform vec4 uClip; uniform float uFine, uCutY, uCutK;
+uniform float uDust; uniform vec3 uDustCol; uniform vec4 uClip; uniform float uFine; uniform vec2 uCutK;
 ${NOISE}${LIGHT}${FOG}
 void main(){
   if (dot(vW, uClip.xyz) > uClip.w) discard;
   if (vEx.z > 0. && vEx.z*1.02 > ign(gl_FragCoord.xy)) discard;                 // a part that fades out of the way
   vec3 v = normalize(cameraPosition-vW), ng = normalize(vN), n = ng, alb = vCol.rgb;
-  float burn = 0.; if (vSur.w > .5 && vObj.y < uCutY && uCutK > 0.) { float e = uCutK*1.2-.1-(vObj.x+265.)/510.-.10*(vn2(vObj.xz*.09)-.5); if (e > 0.) discard; burn = smoothstep(-.022, 0., e); }          // the near half burns away from the back to the front
+  if (vSur.w > .5 && vObj.y < (vSur.w > 1.5 ? uCutK.y : uCutK.x)) discard;                 // a straight cut that moves in from the side: what lies before it is gone, the open insides show the face of the cut
   if (!gl_FrontFacing) {                                                         // inside of a part that is cut open: the face of the cut
     if (vSur.w < .5) discard; vec3 cn = normalize(mat3(uRoot)*vec3(0.,-1.,0.)); float hatch = smoothstep(.40,.55, abs(fract((vObj.x+vObj.z)*.22)-.5)*2.);
     vec3 cc = mix(vec3(.70,.13,.015), vec3(.86,.24,.04), hatch)*.9; outC = vec4(haze(cc*(envAt(cn, 1.)*.9+uSunCol*.10)+cc*.05, vW), 1.); return; }
@@ -124,7 +124,7 @@ void main(){
   // ---- one part lit up, the others dim
   float fr = pow(1.-clamp(dot(ng, v), 0., 1.), 2.5);
   c = mix(c*vEx.y, c, 0.)+vEx.x*(vec3(1.,.42,.08)*(.10+1.1*fr));
-  outC = vec4(haze(c, vW)+burn*vec3(3.2,1.15,.22), 1.);
+  outC = vec4(haze(c, vW), 1.);
 }`;
 
 export function solidMaterial(shared, own) {
@@ -133,11 +133,11 @@ export function solidMaterial(shared, own) {
 }
 
 const DEPTH_VERT = PART_VERT + /* glsl */`
-out vec3 vY; uniform float uCutY;
+out float vY; uniform vec2 uCutK;
 void main(){ vec4 a = cell(0), b = cell(1), c = cell(2); vec4 r = vec4(position*uQ.w+uQ.xyz, 1.); vec3 o = vec3(dot(a, r), dot(b, r), dot(c, r));
-  vY = vec3(cell(4).w > .5 ? o.y-uCutY : 1., (o.x+265.)/510., 0.); if (cell(6).z > .5) { gl_Position = vec4(0., 0., 2., 1.); return; } gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(o, 1.); }`;
+  vY = cell(4).w > .5 ? o.y-(cell(4).w > 1.5 ? uCutK.y : uCutK.x) : 1.; if (cell(6).z > .5) { gl_Position = vec4(0., 0., 2., 1.); return; } gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(o, 1.); }`;
 export function solidDepth(own) {
-  return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: DEPTH_VERT, fragmentShader: 'precision highp float; in vec3 vY; uniform float uCutK; out vec4 o; void main(){ if (vY.x < 0. && vY.y < uCutK*1.2-.1) discard; o = vec4(1.); }', uniforms: own, side: DoubleSide });
+  return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: DEPTH_VERT, fragmentShader: 'precision highp float; in float vY; out vec4 o; void main(){ if (vY < 0.) discard; o = vec4(1.); }', uniforms: own, side: DoubleSide });
 }
 
 // ---- the clear covers: drawn after everything else, first the far wall, then the near one

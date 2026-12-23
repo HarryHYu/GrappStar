@@ -8,7 +8,7 @@ The winch pulls the line in and also has to let it go in an instant when the dar
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 5 h 55 min, 196 g |
+| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 5 h 50 min, 196 g |
 | 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 151 g |
 | 3c_soft_fingers.3mf | TPU | A = the soft rubbing fingers (x2) | 0.2 mm, 100 % infill, no support | 30 min, 5 g |
 | 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 55 min, 179 g |
@@ -29,7 +29,7 @@ Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final pa
 
 ## Put it together
 
-1. The two soft fingers (1) onto the front wall inside the frame (2), 1 screw through the foot of each, straight into the plastic. They look the same and are the same. One will rub on the rim of the drum, the other on the outside of the collar: they stop both from turning by themselves.
+1. The two soft fingers (1) onto the front wall inside the frame (2), 1 screw through the foot of each, straight into the plastic. They look the same and are the same. One will rub on the rim of the drum, the other on the outside of the collar: they stop both from turning by themselves. A finger does not get to the screws everywhere: stick them on the key with a dab of vaseline.
 2. Push the end of the line from the groove of the drum (3) through the small hole into its big hole. Tie a thick knot (a figure of eight, twice) and pull it back until it sits in its pocket. Nothing may stick into the big hole.
 3. A thin film of vaseline on the coarse screw, on the ring at the end of that screw where the collar will stop, and on the round parts of the shaft. **That ring matters: dry, the collar can jam against it under a hard pull and the drum does not come free again.** None on the soft fingers and where they rub: they need the friction.
 4. Hold the drum and the collar (4) side by side in the WIDE space of the frame, teeth to teeth: the drum next to the wall with the big round opening, the collar on the side where the crank will be. (The narrow space between the other two walls stays empty.)

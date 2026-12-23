@@ -1,24 +1,26 @@
 @title GrappStar
 @desc A small dart on a rope and the launcher that throws it, meant to let a stuck rover pull itself out. Designed and simulated, first parts in print, not yet fired.
 @search The home page of GrappStar, a student engineering project: a rover throws an anchor dart on a rope, the dart screws itself into the ground and the rover winches itself out. Scrolling plays the whole mission as a 3D film. It looks like a cut through the ground, with low sun, soil and an orange rope. Also a product story page or an interactive explainer.
-@script <script type="module" src="js/home.js"></script>
-@head <noscript><style>.film{display:block!important;margin:0!important}.film>.stick{display:none!important}.film .still{display:block!important;width:100%}.film .chaps>li{height:auto!important;padding:0!important}.film .cap{position:static!important;max-width:none!important;padding:26px 6vw 46px}.film [data-play]{display:none}</style></noscript>
+@run js/home.js
+@head <noscript><style>.film{display:block!important;margin:0!important}.film>.stick{display:none!important}.film .still{display:block!important;width:100%}.film .chaps>li{height:auto!important;padding:0!important}.film .cap{position:static!important;max-width:none!important;margin:0!important;padding:26px 6vw 46px}.film .end{display:none}.film [data-play]{display:none}</style></noscript>
 <section class="film" id="film" aria-label="The mission, step by step">
   <div class="stick">
     <picture><source media="(max-aspect-ratio:3/4)" srcset="media/film-hero-tall.webp" width="780" height="1688"><img class="poster" src="media/film-hero.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
     <canvas aria-hidden="true"></canvas>
     <div class="labels" aria-hidden="true"></div>
+    <div class="gauge" aria-hidden="true"><svg viewBox="0 0 120 68"><path d="M10 60a50 50 0 0 1 100 0"/><path class="t" d="M10 60h9M24.6 24.6l6.4 6.4M60 10v9M95.4 24.6l-6.4 6.4M110 60h-9"/><path class="n" d="M58 60l2-44 2 44z"/><circle cx="60" cy="60" r="4.5"/></svg><b class="num calc">0 N</b><span>pull in the rope, calculated</span></div>
+    <button class="btn line play" type="button" data-play hidden>Play the film</button>
+    <button class="btn line hear" type="button" aria-pressed="false" hidden>Sound: off</button>
     <div class="knots"><ol></ol></div>
-    <button class="btn play" type="button" data-play hidden>Play the film</button>
-    <div class="load"></div>
+    <div class="load"></div><p class="wait small" aria-hidden="true"></p>
   </div>
   <ol class="chaps">
     <li id="start"><picture><source media="(max-aspect-ratio:3/4)" srcset="media/film-hero-tall.webp" width="780" height="1688"><img class="still" src="media/film-hero.webp" alt="The dart: a black tube as long as a hand, with two ground screws folded along its sides" width="1920" height="1080" fetchpriority="high"></picture><div class="cap first">
       <h1>The anchor a stuck rover throws for itself</h1>
-      <div class="under"><p class="lead">A driver with a stuck car walks out with a rope and an anchor. A robot has nobody who can. So this one is meant to throw a dart that screws itself into the ground, and then to winch itself out.</p>
+      <div class="under"><p class="lead">A driver with a stuck car walks out with a rope and an anchor. A robot has nobody who can. So our robot throws a dart that screws itself into the ground, and then winches itself out. That is the plan.</p>
       <div><div class="links"><button class="btn hot" type="button" data-play>Play the film</button><a class="btn line" href="#numbers">Skip to the numbers</a></div>
-      <p class="small state">Designed and simulated. The first parts are printing. Nothing has been fired yet. In loose sand with dead wheels our own sums say no: the rover would tip before it moves.</p></div></div></div></li>
-    <li id="load"><img class="still" src="media/film-load.webp" alt="The dart lying in the launcher" loading="lazy"><div class="cap">
+      <p class="small state">Designed and simulated. The first parts are printing. Nothing has been fired yet.</p></div></div></div></li>
+    <li id="load"><img class="still" src="media/film-load.webp" alt="The dart lying in the launcher, which stands on a plain dark rover with six wheels sunk into the soil" loading="lazy"><div class="cap">
       <h2>The dart sits in the launcher</h2>
       <p>It weighs about as much as a full cup of tea. The rope runs dead straight from the drum, through the sled, to a post inside the dart's tail. No pulley, no bend.</p>
       <p class="fact">160 mm long, 255 g by the drawing</p></div></li>
@@ -44,16 +46,17 @@
       <p>They turn opposite ways, so their twist cancels. The winch pulls very gently meanwhile, because the tips bite better that way.</p>
       <p class="fact">Tips 46.5 mm deep in 9 to 15 seconds, calculated</p>
       <p class="why">Whether they bite in real soil is the biggest open question of the project.</p></div></li>
-    <li id="pull"><img class="still" src="media/film-pull.webp" alt="The winch close up: the yellow rope runs tight from its drum, big blue gears turn beside it" loading="lazy"><div class="cap">
+    <li id="pull"><img class="still" src="media/film-pull.webp" alt="The rover on a slope, its rope tight to the dart in the ground further up" loading="lazy"><div class="cap">
       <h2>The winch pulls, the dart should hold</h2>
-      <p>The harder the rope pulls, the harder the drill arms press on solid stops in the frame, like a tent peg that leans away from the tent. Once the arms are all the way down, no motor has to hold the load.</p>
-      <p class="fact">About 4 kg of pull in settled, moist garden soil, calculated. Somewhere between 2 and 6</p>
-      <p class="why">The film shows the launcher alone. A light rover would tip on its nose before the full pull.</p></div></li>
-    <li id="home"><img class="still" src="media/film-home.webp" alt="The dart being wound back to the launcher" loading="lazy"><div class="cap">
+      <p>The harder the rope pulls, the harder the drill arms press on solid stops, like a tent peg that leans away from the tent.</p>
+      <p class="fact">20 kg on a 15 degree slope, with wheels that manage only 10: about 1.7 kg of pull. Moist garden soil should hold about 4, somewhere between 2 and 6. All calculated</p>
+      <p class="why">The rover is a stand-in. A light one would tip before the full pull. In loose sand with dead wheels our own sums say no.</p></div></li>
+    <li id="home"><img class="still" src="media/film-home.webp" alt="The dart back in the launcher, the rover free, its tracks behind it" loading="lazy"><div class="cap">
       <h2>Then the dart comes home</h2>
       <p>The drills turn backward, the arms fold, and the drum winds the dart in, tail first, until it slides back into the launcher. Ready for the next throw.</p>
       <p class="fact">Five metres take about a minute and a half, calculated</p>
-      <p class="why">Nobody has tried this last step with real parts.</p></div></li>
+      <p class="why">Nobody has tried this last step with real parts.</p></div>
+      <div class="end"><button class="btn line" type="button" data-again>Again</button><a class="btn hot" href="try.html">Try it yourself</a></div></li>
   </ol>
 </section>
 
@@ -92,7 +95,7 @@
   <div class="in two">
     <h2>Getting stuck already has a price</h2>
     <div>
-      <p class="lead">At the Australian Rover Challenge, a team loses 10 % of a task's points each time somebody has to step in, and 40 % of everything after the rover is carried to a new spot. The rule book names the case: "becoming bogged in loose regolith".</p>
+      <p class="lead">At the Australian Rover Challenge, a team loses 10 % of a task's points each time somebody has to step in, and 40 % of everything after the rover is carried to a new spot. The rule book names the case: "becoming bogged in loose regolith". Regolith means loose dust and stones.</p>
       <p class="lead" style="margin-top:1em">Forty teams are on the list for 2027. On Mars, one rover broke through a crust in 2009 and never got out.</p>
       <p style="margin-top:26px"><a class="go" href="why.html">Who needs this, and who came close before</a></p>
     </div>

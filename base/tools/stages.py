@@ -108,7 +108,7 @@ BRIDGES = {      # parts with short bridges the slicer remarks on, looked at lay
     "frame_deck_2": "the same tunnel as on the big tile",
 }
 SHORT = ("Floating bridge anchors", "Long bridging extrusions")
-OTHER = {}
+OTHER = {("frame_deck_2", "Collapsing overhang"): "the tunnel for the foot again, same shape as on the big tile (layer check 24 Dec: only its ceiling and the 3 mm relief in front, a bridge held on both walls)"}
 
 
 def _build(d, plates, prefix=""):
@@ -124,7 +124,7 @@ def _build(d, plates, prefix=""):
         sl = K.slice_3mf(fn, pl.material, pl.infill, supports=sup, brim=brim)
         assert sl["ok"] and not sl["warnings"], (pl.name, sl)
         for nm, rs in sl["remarks"].items():                # the slicer's remarks: each kind is only accepted with a reason
-            nm = pl.items[0].name if nm == pl.name and len(pl.items) == 1 else nm       # one part alone: the slicer uses the file's name
+            nm = pl.items[0].name if len(pl.items) == 1 and pl.items[0].qty == 1 else nm  # one part alone: the slicer uses the file's name (from the slice cache, maybe another file's)
             for r in rs:
                 ok = (r in ("Low bed adhesion", "Thin fragile part") and brim) or (r in SHORT and nm in BRIDGES) or (nm, r) in OTHER
                 print(f"    slicer about {nm}: {r}" + (" (accepted: " + (BRIDGES[nm] if r in SHORT else OTHER.get((nm, r), "brim")) + ")" if ok else ""))
@@ -830,14 +830,14 @@ def stage5():
         ("h", "Gear stand and its three gears"),
         ("img", img("stand.jpg"), 128, "Seen from the right rear, the motor unit not in yet."),
         ("n", [f"4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four {fits.M3_INSERT_D:g} mm holes on the right half; the others are 3.4).",
-               "Gear stand (1) into its place between the low ridges on the deck, 2 screws. **Do this now, you cannot reach it later:** wind the bare end of a thin wire (about 40 cm long) once round one more screw and turn it right down into the small step on the front tower of the stand. The wire must be caught under the head. This is screw A of the third contact lever.",
+               "Gear stand (1) into its place between the low ridges on the deck, 2 screws. **Do this now, you cannot reach it later:** wind the bare end of a thin wire (about 60 cm long) once round one more screw and turn it right down into the small step on the front tower of the stand. The wire must be caught under the head. This is screw A of the third contact lever.",
                "Winch gear from stage 3 onto the six sided end of the winch's shaft, its smooth hub pointing outward, away from the launcher, 1 screw from the side through its hub into the shaft.",
                "Plenty of vaseline on the three round posts and in the three gears: dry, they eat nearly half of the motor's force. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts and round the hub of the winch gear, and 2 "
                "screws into the first and the last post. The bar does not want to go on? Never force it. The rear rail with the winch can stand a millimetre too high or too low: loosen the 2 screws of the stand AND the 4 screws that hold the rear rail to the two side plates (2 on each side), put the bar on, then tighten first the rail, then the stand. (Do this now: with the motor in its place you cannot reach the right-hand ones any more.) Turn one gear by hand: all three turn, and the winch gear with them.",
                "Feel every pair of gears: hold one, the other must rattle a tiny bit. No rattle or it runs stiffly: file the teeth lightly where they shine. Do not go on with tight gears."]),
         ("h", "The contact levers"),
         ("img", img("lever.jpg"), 104, "The left lever. The right one is the same part, on the other wall."),
-        ("n", ["Take the bare end of a thin wire (about 40 cm long), wind it once round screw A and turn the screw right down into the step on the wall. The wire must be caught under the head.",
+        ("n", ["Take the bare end of a thin wire (about 60 cm long), wind it once round screw A and turn the screw right down into the step on the wall. The wire must be caught under the head.",
                "The same with a second wire and screw B, down through the end of the lever, right down.",
                "The LEFT lever goes in from ABOVE, from the side the ear is in the way: flat along the wall, down behind the ear, then its foot onto the square lug. Hold it with screw C. Screws A and B now stand a little less than 1 mm apart. Press the lever: they touch. Let go: they part. Nothing to adjust.",
                "The RIGHT lever on the other wall has the same three screws, but it goes on straight from the side. Both sit on the OUTSIDE of the front rail, just in front of its two ears with the soft bumpers. When the sled is at the front it presses the RIGHT lever; a dart lying in the half pipe presses the LEFT one."]),

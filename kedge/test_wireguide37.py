@@ -76,15 +76,52 @@ def test_order_follows_the_electronics_guide(D):
     for pid, _, d, _, order in g.PARTS: by.setdefault(d, set()).update(order)
     for d, s in by.items(): assert s == set(g.heading(D["eb"], d)), d
 def test_stop_pages(data):
-    P = data["pages"]; at = {p["id"]: i for i, p in enumerate(P)}; stops = [p for p in P if p["kind"] == "stop"]; assert [p["id"] for p in stops] == ["cells", "table", "meter", "drilltest", "cam1"]
+    P = data["pages"]; at = {p["id"]: i for i, p in enumerate(P)}; stops = [p for p in P if p["kind"] == "stop"]; assert [p["id"] for p in stops] == ["table", "cells", "meter", "drilltest", "cam1"]
     for p in stops: t = [x.get("t", "") for x in p["s"][0]["i"]]; assert "big battery" in t[0] and "loop plug" in t[1] and "USB" in t[2], p["id"]
-    assert at["w12"] < at["cells"] < at["w25"] and at["w16"] < at["table"] < at["w8b"] and at["w48b"] < at["meter"] < at["plug"] and at["w46b"] < at["drilltest"] and at["loose"] < at["five"] < at["w18"]
+    assert at["w12"] < at["places"] < at["w25"] and at["w16"] < at["table"] < at["cells"] < at["slide"] < at["w8b"] and at["w48b"] < at["meter"] < at["plug"] and at["w46b"] < at["drilltest"] and at["loose"] < at["five"] < at["w18"]
+def test_the_cells_go_in_late(data):
+    """no page before the stop page says that the cells are in, every page after it does; the last eight joints say what is live and which pads may be touched"""
+    P = data["pages"]; k = [p["id"] for p in P].index("cells")
+    for i, p in enumerate(P):
+        if p.get("st"): assert p["st"][3][0] == ("No cells" if i < k else "Cells go in here" if i == k else "Cells in: battery board LIVE" if p.get("part") == "last" or p["id"] in ("slide", "meter") else "Cells in"), p["id"]
+    last = [p for p in P if p.get("part") == "last" and p["kind"] == "wire"]; assert [p["n"] for p in last] == [8, 12, 39, 40, 41, 42, 47, 48]
+    for p in last:
+        w = p["s"][0]; assert w["k"] == "warn" and "battery board</b> and the <b>3-pin socket</b> are <b>live" in w["i"][0] and "Touch only" in w["i"][0]
+        for e in p["ends"]:
+            if e["role"] in ("now", "wait"): assert f"<b>{pad(e['pid'])[1].strip()}</b>" in w["i"][0], (p["id"], w["i"][0])
+def test_wires_over_the_cells(D):
+    """the wires that lie over the place of the cells are the ones the papers tell to push aside"""
+    ns = g.over_cells(D); t = g.flat(D["eb"]); assert ns == [3, 4, 6, 8] and t.count("3, 4, 6 and 8") == 3, ns
+def test_the_papers_use_the_same_numbers():
+    """one program version, one SLP test, one window for the pack, and no wire but the camera's that may stay out"""
+    B = os.path.join(g.ROOT, "firmware/dart/BENCH_TEST.md"); T_ = {f: g.flat(g.read(f)) for f in (g.WIRING, B, g.EBUILD)}
+    for f, t in T_.items():
+        assert not re.search(r"50 ohms|tens of kilohm|may also be left out|\(SLP\) may be left out|7 to 8\.4 V|6(?:\.0)? to 8\.4 V|firmware v4\.[0-6], dart|KEDGE v4\.[0-6]\b", t), f
+        assert "6.8 to 8.4 V" in t and "7.4 V: charge first" in t and re.search(r"10 kilohm or more", t), f
 def test_no_beep_test_on_the_battery_board_once_the_cells_are_in(data):
     P = data["pages"]; k = [p["id"] for p in P].index("cells")
     for p in P[k + 1:]:
         for s in p["s"]:
             for x in s["i"] if s["k"] == "ticks" else []:
                 if x.get("mode") in ("BEEP", "OHM", "DIODE"): assert not any(q.startswith(("bms.", "chg.", "spring.", "strip.", "plate.")) or q == "loop.1" for q in x.get("pads", [])), (p["id"], x)
+def test_mistakes_that_only_these_tests_find(data):
+    """each of these once had no test: plus and minus of the battery lead, the helper's volts before it is clipped on, wires 9 and 10 exchanged, solder from a motor pad to VIN or GND, solder from B- to P-, the bare end of wire 12, the wires that hold the trays"""
+    t = {p["id"]: json.dumps(p["s"], ensure_ascii=False) for p in data["pages"]}; both = lambda i, *w: any(all(q in x.get("a", "") + x.get("b", "") for q in w) and x["must"] == "silent" for p in data["pages"] if p["id"] == i for s in p["s"] if s["k"] == "ticks" for x in s["i"])
+    assert t["five"].index("no minus sign") < t["five"].index("Clip or solder") and t["table"].index("helper</b> converter alone") < t["table"].index("Clip the <b>helper")
+    assert "wire <b>9</b> sits on <b>VIN+</b> and wire <b>10</b> on <b>VIN-</b>" in t["table"] and "without a minus sign" in t["plug"]
+    assert both("meter", "AOUT1", "BOUT2", "VIN", "GND") and both("drilltest", "AOUT1", "AOUT2", "VIN", "GND") and both("loose", "B-", "P-") and both("places", "pin <b>1</b>", "wire <b>12</b>")
+    assert "Tape is back on the free end of wire 12" in t["cells"] and "8, 12, 39 to 48" in t["camb"]
+def test_camera_wires_early_or_late(data, csvrows):
+    """the optional page has the same three wires on the same pads, with the colours and lengths of the cut list; it comes while the lower tray lies open; nobody has to do it, and both later ways lead to the picture test"""
+    P = {p["id"]: p for p in data["pages"]}; at = [p["id"] for p in data["pages"]].index; e = P["camearly"]; t = json.dumps(e["s"], ensure_ascii=False)
+    assert at("w19") < at("camearly") < at("p-upper") and e["opt"] and e["st"][3][0] == "No cells"
+    late = {(p["n"], x["pid"]) for p in wires(data) if p["n"] in (20, 21, 22) for x in p["ends"]}
+    assert {(x["n"], x["pid"]) for i in ("camearly", "cama") for x in P[i]["ends"]} == late and {x["n"]: x["has"] for x in e["ends"]} == {20: [18], 21: [19], 22: []}
+    for n in (20, 21, 22): r = csvrows[n]; assert f"<b>{n}</b> {r['colour']}, {r['cut length mm']} mm" in t and r["gauge"] == "28 AWG", n
+    assert "Without it, it can burn out" in t and "never be bare" in t and {(x["a"], x["b"]) for s in e["s"] if s["k"] == "ticks" for x in s["i"] if x.get("must") == "silent"} == {("<b>5V</b> on the video sender", f"<b>{q}</b> on the video sender") for q in ("GND", "video")}
+    assert P["cama"]["nx"] == "cam1" and (P["cama"]["un"], P["camb"]["un"]) == ("camb", "cama") and at("cam0") + 1 == at("cama") and at("camb") + 1 == at("w20") and at("w22") + 1 == at("cam1")
+    for i in ("cama", "camb"): assert f'data-goid=\\"{i}\\"' in json.dumps(P["cam0"]["s"])
+    assert all("three" in json.dumps(P[i]["s"]) and "amera wires made" in json.dumps(P[i]["s"]) for i in ("table", "slide", "end"))
 def test_measured_pads_exist(data):
     for p in data["pages"]:
         for s in p["s"]:

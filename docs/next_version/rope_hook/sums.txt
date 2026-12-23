@@ -1,0 +1,45 @@
+All CALCULATED from the drawing. GUESSED: strength of PLA (50 MPa along, 15 across the layers), its stiffness 3000 MPa, friction 0.3, all errors of the hand.
+
+PULL 150 N (15 kg on the scale)                          MPa   times more it could take
+  bar: rope in the middle, ends counted as loose          14.4    3.5
+  bar: the same, rope 20 degrees up                       22.2    2.3
+  bar's arm at the corner, ends counted as stiff          15.9    3.1
+  bar's arm, rope 30 degrees to the side, in the corner   13.3    3.8
+  plastic beside the screws, 1 screw a side, 5 mm deep     5.2    9.7
+  hook's roof, bent and pulled                            10.9    4.6
+  hook's roof, bar touches one edge only (askew)          14.9    3.4
+  hook's tooth at its root                                 4.0   12.5
+  hook, layers pushed over each other (askew), ACROSS      2.6    5.9
+  springy arm, pulled 2 mm out of line                    17.9    2.8
+  plastic behind the rope's hole                           2.0   24.9
+  weakest: factor 2.3, so it breaks at about 338 N = 34 kg
+
+HOOKING ON: hook too low or too high, mm -> lift of the head, force of the arm, stress in it, push needed
+   -16  caught    32 mm   3.3 N    22 MPa   6.4 N
+   -10  caught    26 mm   2.6 N    18 MPa   5.3 N
+    -5  caught    20 mm   2.1 N    14 MPa   4.3 N
+     0  caught    16 mm   1.6 N    11 MPa   3.3 N
+     5  caught    10 mm   1.1 N     7 MPa   2.4 N
+     6  caught    10 mm   1.0 N     7 MPa   2.2 N
+  arm buckles at about 12 N of push
+  window: 16 mm too low to 6 mm too high, so aim 5 mm low
+
+Hook driven straight at the bar in the shapes, bar on the test cart, hook 5 mm low. Yes: the tooth ends behind the bar. (CALCULATED, no friction, no bending to the side)
+sideways mm       -15    -10      0     10     15   degrees askew (plus: nose points further out)
+       0          yes    yes    yes    yes    yes
+      50          yes    yes    yes    yes    yes
+      55          yes    yes    yes    yes     no
+      60          yes    yes    yes     no     no
+      65           no     no     no     no     no
+
+TIPPING on hard ground, level pull, wheels locked: pull at which the rear wheels lift
+  cart 2 kg: bar 40 mm high  48 N, 54 mm (under the deck of a flat rover)  36 N, 64 mm (on the test cart)  30 N = 3.1 kg
+  cart 3 kg: bar 40 mm high  72 N, 54 mm (under the deck of a flat rover)  53 N, 64 mm (on the test cart)  45 N = 4.6 kg
+  cart 5 kg: bar 40 mm high 120 N, 54 mm (under the deck of a flat rover)  89 N, 64 mm (on the test cart)  75 N = 7.7 kg
+
+HITS OUT OF TEN (errors GUESSED: sideways mm, degrees, height mm, one spread each)
+  person, stick 2 m, careful     (15, 4, 6)   9.4
+  person, stick 2 m, usual       (25, 5, 9)   7.7
+  person, stick 2 m, clumsy      (35, 8, 14)   4.9
+  second rover, flat floor       (25, 4, 3)   9.8
+  second rover, rough ground     (35, 7, 12)   5.6

@@ -37,6 +37,7 @@ The canvas takes the size of its CSS box (give it width and height in CSS, for e
 | `highlight(id)` | lights one part, dims the others. `null` ends it |
 | `parts()` | `[{id, name, what}]` of the present mode, in plain words |
 | `still(i, n)` | Promise of a finished still picture of that chapter, drawn on the canvas out of `n` exposures (48 if left out). `still(-1)` finishes the picture that is there now. For pictures and for `prefers-reduced-motion` |
+| `room(list)` | says which part of the canvas is free of text: `[[x0, y0, x1, y1], ...]` in CSS pixels, one box for each chapter, the last one also for all later chapters. What a chapter is about then stays inside its box: the picture moves sideways and the camera steps back. Call it again after every change of the layout. Left out or `null`: the whole canvas. The close-ups always use the whole canvas |
 | `resize()` | after a change of the canvas box (a ResizeObserver also does it) |
 | `dispose()` | frees everything |
 
@@ -65,6 +66,9 @@ of this version has been fired or tested in soil yet, and text beside the scene 
   arm rolls the last bit. That is the rarer case (3 of 24 throws in the search). Mostly the dart ends on a side, and then a
   drill arm alone rolls it upright.
 - Near side of the launcher taken away: that is a cut for the look at the gears, the orange hatched faces are cut faces.
+  In the chapter with the gap the motor side goes too (`f.side`), so that nothing stands in front of the big gear.
+- The fine white line on the big gear is drawn in. It runs along the 133 degrees where the front half of the rim has no teeth
+  for the sled. The back half has teeth all round for the small gear, that is why one sees teeth behind the line.
 - Electronic boards are dressed up by hand inside the right outlines: chips and plugs are roughly right, not exact.
 - Soil, stones, grass, dust and chips are decoration. They follow the motion, they do not act on it.
 - The loose rope is smoothed a little.
@@ -75,12 +79,14 @@ of this version has been fired or tested in soil yet, and text beside the scene 
 
 1. `tools/landing.py` throws the dart many times and lets the landing simulation run (a scratch folder)
 2. `tools/pick_leg.py` takes one of those runs, `tools/mission.py` makes the whole mission round it
-3. `tools/launcher_items.py` lists the screws and inserts
-4. `tools/make.sh` exports the meshes, works out how dark every corner is, thins the far and shadow versions and packs all into
-   `data/`. It takes about 3 minutes and needs nothing from outside the project but five Python packages (named in the script)
+3. `tools/launcher_items.py` lists the screws and inserts (about 2 minutes)
+4. `tools/make.sh` exports the meshes (launcher: `docs/media/src/data/final`, the same shapes as in the films; dart:
+   `kedge/out37`), works out how dark every corner is, thins the far and shadow versions and packs all into `data/`. It takes
+   about 3 minutes and needs nothing from outside the project but five Python packages (named in the script)
 
 The results of steps 2 and 3 lie in `tools/data/` (`mission.json.gz`, `items.json`). **After a change of the parts' shapes step 4
 is enough.** Steps 1 and 2 are for a new speed or landing, step 3 for screws in new places.
 
+What each shot has to show is the list `see` in `src/film.js`: place, what (dart, launcher, gears, winch ...) and how much of the box it fills.
 Colours and materials are in `tools/looks.py` (the same as in the rendered pictures of `docs/media`), names and texts of the parts in `src/pieces.js`, cameras in `src/film.js`.
 `demo.html` shows the scene alone, with buttons and the frame time.

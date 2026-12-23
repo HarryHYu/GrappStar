@@ -1,7 +1,56 @@
 """Puts the shared head, menu and foot round the pages in src/pages and writes them one folder up.
-python3 site/src/build.py [page ...]   Nothing else is needed: the site itself has no build step to view."""
-import os, re, sys
-W = os.path.dirname(os.path.realpath(__file__)); S = os.path.dirname(W) + '/'
+python3 site/src/build.py [page ...]
+Also makes the plain scripts in app/ (bundle.py) and, when a sheet has changed, its page pictures in papers/ (needs pdftoppm
+and PIL then). To view the site nothing has to be run. Run it after every change in src/, js/ or scene/."""
+import glob, hashlib, json, os, re, subprocess, sys, tempfile
+sys.dont_write_bytecode = True
+W = os.path.dirname(os.path.realpath(__file__)); S = os.path.dirname(W) + '/'; ROOT = os.path.dirname(os.path.dirname(W)) + '/'
+import bundle
+
+# the paper sheets: name in the address (#sheet-NAME) : (its PDF in the repository, title, small picture on the build page)
+SHEETS = {
+    'know-your-machine': ('docs/learn/KNOW_YOUR_MACHINE.pdf', 'Know your machine', 'know'),
+    'test-sheets': ('testkit/protocols/ALL_SHEETS.pdf', 'Test sheets', 'tests'),
+    'mounting-sheet': ('docs/rover/MOUNTING_SHEET.pdf', 'The launcher on the rover', 'mount'),
+    'test-day-card': ('docs/safety/TEST_DAY_CARD.pdf', 'Test day card', 'day'),
+    'weekend-test': ('docs/next_version/tests/WEEKEND_TEST.pdf', 'Three weekend tests', 'weekend'),
+    'hazards': ('docs/safety/HAZARD_ANALYSIS.pdf', 'What can go wrong', 'hazard'),
+}
+LONG, QUALITY = 1500, 58                                                  # height of an upright page in pixels, WebP quality
+
+
+def sheet_pages():
+    """The pages of each sheet as pictures, made again only when its PDF is another one. js/data-sheets.js tells the viewer their sizes."""
+    note = S + 'js/data-sheets.js'
+    old = json.loads(re.search(r'export default (.*);', open(note).read(), re.S).group(1)) if os.path.exists(note) else {}
+    new = {}
+    for name, (pdf, title, thumb) in SHEETS.items():
+        made = sorted(glob.glob(f'{S}papers/{name}-[0-9][0-9].webp')); was = old.get(name, {})
+        if not os.path.exists(ROOT + pdf):                                # the site alone, without the project round it
+            new[name] = was; continue
+        mark = hashlib.sha256(open(ROOT + pdf, 'rb').read()).hexdigest()[:12]
+        if was.get('from') == mark and len(made) == len(was['pages']) and os.path.exists(f'{S}media/paper-{thumb}.webp'):
+            new[name] = dict(was, title=title); continue
+        from PIL import Image
+        for f in made: os.remove(f)
+        os.makedirs(S + 'papers', exist_ok=True); sizes = []
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(['pdftoppm', '-r', '200', '-png', ROOT + pdf, tmp + '/p'], check=True)
+            for i, f in enumerate(sorted(glob.glob(tmp + '/p*.png'))):
+                im = Image.open(f).convert('RGB')
+                k = LONG / im.height if im.height >= im.width else LONG * 1.15 / im.width   # a sheet that lies on its side
+                if i == 0:
+                    t = max(424 / im.width, 600 / im.height)              # the small picture shows its left part
+                    im.resize((round(im.width * t), round(im.height * t)), Image.LANCZOS).crop((0, 0, 424, 600)).save(f'{S}media/paper-{thumb}.webp', quality=80, method=6)
+                im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+                im.save(f'{S}papers/{name}-{i + 1:02d}.webp', quality=QUALITY, method=6); sizes.append(list(im.size))
+        new[name] = {'title': title, 'pages': sizes, 'from': mark}
+        print(name, len(sizes), 'pages,', sum(os.path.getsize(f) for f in glob.glob(f'{S}papers/{name}-*.webp')) // 1024, 'KB')
+    text = '// Made by src/build.py: the pages of the paper sheets, width and height in pixels.\nexport default ' + json.dumps(new, separators=(',', ':')) + ';\n'
+    if not os.path.exists(note) or open(note).read() != text: open(note, 'w').write(text)
+    return new
+SHEET = sheet_pages()
+bundle.write()
 NAV=[('dart','Dart'),('launcher','Launcher'),('proof','Proof'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
 FLOW=[('index','Home',''),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
 ('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Six tests, a next version that may not throw at all, and the points where we would stop.'),('try','Try the numbers','Pick springs, soil, weight and slope. The project\'s own formulas answer.')]
@@ -54,6 +103,7 @@ def page(name):
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 {meta.get('head','')}
 </head>
@@ -77,7 +127,7 @@ def page(name):
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[len(NAV)//2:])}<li><a href="proof.html#made">How it was made</a></li></ul>
   </div>
 </footer>
-<script type="module" src="js/site.js"></script>
+<script src="app/site.js" data-run="{meta.get('run','')}" defer></script>
 {meta.get('script','')}
 </body>
 </html>

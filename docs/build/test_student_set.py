@@ -9,6 +9,7 @@ import functools
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -153,7 +154,7 @@ SAME = [
     ("line on the drum", r"(\d+) m (?:of the dart's line|\(not more: it would climb)", 2),
     ("longest time it may stay drawn", r"(?:drawn for more|never longer|drawn longer) than (\d+) minutes", 3),
     ("the brake test", r"(?:launcher, for|Brake test,|The) (\d+)[ -]minutes?(?: brake)?(?: test)?\b", 2),
-    ("pull limit of the plastic dart", r"(?:no more than|with|up to|never over|at) (\d) kg(?: at most|\.? \(?(?:on|Enough))", 2),
+    ("pull limit of the plastic dart", r"(?:no more than|with|up to|never over|at) (\d) kg(?: at most|\.? \(?(?:on(?! ordinary)|Enough))", 2),
     ("scale for three springs", r"(\d\.\d) kg (?:or more|on the scale: two)", 2),
     ("stick, how deep", r"(\d{3}) mm deep", 1),
     ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 2),
@@ -269,6 +270,20 @@ def test_today_asks_for_the_same_drill_test():
     a, b = (" ".join(text(f).split()) for f in ("docs/build/TODAY.pdf", "docs/next_version/drill_bite/BITE_TEST.pdf"))
     for w in ("40 turns", "ast 2 cm and still going", "150 g", "20 minutes", "ever push harder than 1 kg"):
         assert w in a and w in b, w
+
+
+def test_the_help_page_still_says_what_the_sheets_say():
+    """docs/build/fix_it: every answer names the words of the sheet it stands on. Sheets that are not here (part of the repository only) are left out."""
+    if not shutil.which("pdftotext"):
+        pytest.skip("pdftotext is not here")
+    d = os.path.join(ROOT, "docs", "build", "fix_it")
+    code = ("import os, sys, build as b, tree_b as t\n"
+            "here = {k for k, f in b.F.items() if os.path.exists(os.path.join(b.R, f))}\n"
+            "bad = [(i, b.F[k], q) for i, n in t.N.items() for k, q in n.get('src', []) if k in here and not b.find(k, q)]\n"
+            "print(len(here)); sys.exit(str(bad) if bad else 0)")
+    r = subprocess.run([sys.executable, "-c", code], cwd=d, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-1500:]
+    assert int(r.stdout) > 10
 
 
 def test_no_old_words():

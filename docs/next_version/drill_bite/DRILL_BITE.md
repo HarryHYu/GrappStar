@@ -4,8 +4,9 @@
 
 ## 1. The answer first
 
-- **No shape I found gets today's dart into settled loam for sure.** With 300 g on the rope each drill has about 1.6 N, that is 160 g. At 150 g the best new ends get in in 0 to 12 % of settled loams (today 0 %).
-- **In a dug bed a new end can help a lot:** at 150 g from 0 to 38 % (today) to 0 to 87 % (two cutting lips).
+- **Two teams disagree, and only the test can settle it.** The question is: at which push does a **turning** drill get past 20 mm? With a gentle pull on the rope each drill has about 150 g. For today's drill at 150 g in settled loam my sum says 0 %, the other team's sum 41 to 62 % (section 5).
+- **Both sums agree on one thing: the wire corkscrew and the thin core with a slow thread beat today's end.** At 150 g in settled loam: wire 0 to 20 % (low case) and 61 to 83 % (high case), thin core 0 to 3 % and 54 to 80 %.
+- **The cutting lips are the gamble.** In my sum they can be the best, in the other sum they are no better than today's end.
 - **The point is not the problem, the core behind it is.** Any thin point gets in. Then the core arrives, 5 to 6 mm thick, before enough thread is in the ground to pull it.
 - **A second, unexpected point:** the thread should get wide **slowly**, over 28 mm and not over 14, like a long wood screw. A thread that is wide at once pushes aside more soil than it can pull.
 - **Print all four and test them the same day** (section 5). The test decides the question that no sum can: does the soil ride up the thread?
@@ -35,6 +36,8 @@ Push one drill needs beyond the pull of its own thread, in N, middle soil. Leane
 
 Break values: motor at the program's stop, against about 25 to 30 MPa for PLA printed standing up (from memory).
 
+The table is my sum, the low case.
+
 - **d: a cutting edge does not make the soil vanish.** If the soil cannot go up the thread, d is no better than c, and at the first 5 mm it is worse. If it can go up, d is the best. That is why d and c must both be tested.
 - **e:** one wire goes across the drill, and both ends are wound into a spiral. So it is balanced and cannot turn loose.
 - **f, the program:** both arms sit on **one** axle, and both drills hang on **one** motor driver. So the weight cannot go onto one drill. Turning back and forth takes the thread's pull away each time. I found nothing that adds push. What does add push is the rope: about 0.5 N for each drill per 1 N of pull. 500 g on the rope would give about 2.5 N, **if** the dart does not slide. That is worth ten tries, it costs nothing.
@@ -49,26 +52,38 @@ Break values: motor at the program's stop, against about 25 to 30 MPa for PLA pr
 4. The dart also bounces and rolls, so nobody knows which side is down.
 5. So: no, not with this dart. Only a dart that lands on its drills can use it (the fork in `../anchor_b`).
 
-## 5. Prediction before the test (form of T1, part A)
+## 5. Two sums, and the prediction before the test
 
-One drill on its motor, leaned 45 degrees, your hand pushes. **Yes** = it goes on by itself until 40 mm are in. Share of tries in %, lowest to highest of the four sums. Write it down, do not change it afterwards.
+**Where I agree with the second opinion** (branch `helper/attack-dart`, `docs/review/attack_dart/SOIL_SECOND_OPINION.md`), **and where not.** We agree on the push a drill has: 0.2 N slack and 1.6 N at 3 N on the rope (mine), 0.17 to 0.25 N and 1.3 to 1.8 N (theirs). We disagree on what turning does: I took 20 to 60 % less push, they take 50 to 90 % less in earth. **I was wrong in one thing:** my sum lets the drill stop when the push is too small. A real drill gets slower instead, turns more for each millimetre, and then needs less push. In dry sand [a test](https://par.nsf.gov/servlets/purl/10468702) found about 1 % of the push left at 133 times more turning than advancing, and they read about 6 % at our ratio of 13. So my zeros are too strict. **I do not follow them in three things:** that test was a much bigger screw (51 mm), in sand, mostly already buried. Their own hardness for loam (0.27 MPa in the top 2 cm) is a sum and lies below what others measured in gardens. And they stop at 20 mm, while in my sum the core needs even more push at 30 to 40 mm. Their shares are for one drill, a dart needs both.
 
-| End | Dug bed 20 g | 150 g | 300 g | 500 g | 1 kg | Settled loam 150 g | 300 g | 500 g | 1 kg |
-|---|---|---|---|---|---|---|---|---|---|
-| a today | 0 | 0 to 38 | 2 to 82 | 17 to 100 | 77 to 100 | 0 | 0 to 3 | 0 to 42 | 2 to 88 |
-| c thin core | 0 | 0 to 58 | 2 to 90 | 37 to 100 | 85 to 100 | 0 to 2 | 0 to 33 | 0 to 62 | 8 to 92 |
-| d two lips | 0 | 0 to 87 | 2 to 100 | 35 to 100 | 85 to 100 | 0 to 10 | 0 to 67 | 0 to 85 | 7 to 100 |
-| e wire | 0 to 2 | 0 to 65 | 2 to 87 | 35 to 100 | 85 to 100 | 0 to 12 | 0 to 28 | 0 to 50 | 7 to 87 |
+**Share of tries in which one turning drill passes 20 mm**, leaned 45 degrees, up to 40 turns. **Low** = my sum, lowest to highest of four. **High** = their sum, first with measured garden hardness, then with their own. No averages. Written before any test, do not change it afterwards.
 
-Damp sand: all four go in at 300 g in more than 80 % of tries. It cannot tell them apart, so do not spend time there.
+| Settled loam | 150 g: low | high | 300 g: low | high | 1 kg: low | high |
+|---|---|---|---|---|---|---|
+| a today | 0 | 41 / 62 | 0 to 3 | 65 / 89 | 32 to 93 | 98 / 100 |
+| c thin core | 0 to 3 | 54 / 80 | 2 to 42 | 81 / 98 | 83 to 100 | 100 |
+| d two lips | 0 to 12 | 22 / 67 | 0 to 80 | 63 / 96 | 78 to 100 | 100 |
+| e wire | 0 to 20 | 61 / 83 | 2 to 58 | 84 / 99 | 87 to 100 | 100 |
+
+| Dug bed | 150 g: low | high | 300 g: low | high | 1 kg: low | high |
+|---|---|---|---|---|---|---|
+| a today | 0 to 38 | 75 / 98 | 8 to 82 | 93 / 100 | 95 to 100 | 100 |
+| c thin core | 5 to 62 | 87 / 100 | 57 to 92 | 99 / 100 | 100 | 100 |
+| d two lips | 2 to 92 | 74 / 100 | 53 to 100 | 96 / 100 | 100 | 100 |
+| e wire | 7 to 72 | 90 / 100 | 60 to 93 | 99 / 100 | 100 | 100 |
+
+Slack rope (20 g): low 0 to 2 % for all four, high 0 to 23 % in loam and 0 to 54 % in a bed. Damp sand: all pass at 150 g in both sums, so it cannot tell the ends apart.
+
+My sum also says how many get 40 mm in (`bite.txt`): at 300 g in settled loam a 0 to 3 %, c 0 to 33, d 0 to 67, e 0 to 28. So do not stop the test at 20 mm.
 
 **How to read it:**
 - d clearly better than c in the same bed: the soil **does** ride up. Then make d the new drill.
 - d and c alike, both stop at 10 to 20 mm: the core must push. Then only more push helps, and no shape of the last 40 mm will save today's dart in firm soil.
 - e starts at once at 20 g and stops at about 10 to 15 mm: the picture in section 2 is right.
-- Today's end goes into settled loam at 150 g: my hardness is too strict, throw this page away and be glad.
+- Today's end passes 20 mm in settled loam at 150 g in half of the tries or more: the other team is right, my sum is too strict, and today's dart is fine with a gentle pull.
+- It never does, not even at 300 g: my low case is right.
 
-**Do it:** same hole pattern, 5 tries for each end and push, mix the order with a coin, new spot each time, note the depth where it stops. **That depth is worth more than yes or no.** Start with 300 g in the dug bed. No gloves, no loose sleeves, battery out before you touch the drill.
+**Do it:** same hole pattern, at least 5 tries for each end and push (3 on the first day are fine), mix the order with a coin, new spot each time, note the depth after 10, 20 and 40 turns as on the garden team's sheet. **That depth is worth more than yes or no.** Start with 150 g in settled soil: there the two sums are furthest apart. No gloves, no loose sleeves, battery out before you touch the drill.
 
 ## 6. Printing and bending
 
@@ -81,4 +96,4 @@ Damp sand: all four go in at 300 g in more than 80 % of tries. It cannot tell th
 - Not checked: the whole dart's collision run with the new ends, printing, the winding tool in the hand. On the dart the drill does not start at 45 degrees, it touches the ground at only about 18 degrees. That can be better or worse, no sum here covers it.
 - Guessed: thread form in soft ground, how much turning helps, the width of a printed edge (0.5 mm).
 
-**Files:** `bite.py` (the sum), `search.py` (how fast the thread should grow), `tips.py` (drawings and checks), `breaks.py`, `pictures.py`; the `.txt` files are their last output.
+**Files:** `bite.py` (my sum), `second.py` (both sums at 20 mm; for today's end it gives their published shares within 2 points of 100), `search.py` (how fast the thread should grow), `tips.py` (drawings and checks), `breaks.py`, `pictures.py`; the `.txt` files are their last output.

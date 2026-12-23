@@ -1,0 +1,60 @@
+# First result in 5 minutes
+
+Only the Jetson, its monitor and the webcam. Type each box, then press Enter. It works from any folder and needs no internet after box 1.
+
+**1. Get the newest version** (skip it without internet)
+
+```bash
+cd ~/GrappStar && git pull
+```
+
+**2. What can this machine do?** Plug the webcam in first.
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py check
+```
+
+Ten lines appear. `ok` is good, `?` means so so or not known, `NO` comes with the thing to do. The last line should say **READY**.
+
+**3. Put it up.** A cloth with a pattern flat on the table. Webcam on a book, lens 20 cm above the cloth, looking forward and a little down. Light on.
+
+**4. Start**
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py demo
+```
+
+**5. Your first result**
+
+| You | The screen |
+|---|---|
+| leave the camera still | **STUCK**, after about 2 s |
+| push the book forward, a hand's width each second | **MOVING** |
+| stop | **STUCK**, after 2 to 4 s |
+| cover the lens | **CANNOT TELL** |
+
+`q` ends it. Ctrl+C works too.
+
+**If something is wrong,** the program says so in one sentence and what to do. Special cases:
+
+The webcam has another number (try 0, 1, 2):
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py demo --camera 1
+```
+
+The lens is not 20 cm up (here 12 cm):
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py demo --height 0.12
+```
+
+It says "Something went wrong that I did not expect":
+
+```bash
+cat ~/smart_rover_problem.txt
+```
+
+Send that text.
+
+**What it means.** The program pretends that the rover's wheels turn, and the camera checks whether the picture really moves. More to try and a plan for a film: `DESK_PLAN.md`. How good it is: `SMART_ROVER.md`, section 2.

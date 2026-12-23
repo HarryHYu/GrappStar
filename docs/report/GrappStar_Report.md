@@ -120,6 +120,7 @@ On 23 and 24 December several further runs of the AI tool were told to attack th
 | Our drills are tested against a plough, stop at 60 cm | both up to 120 cm, best pull of each | the rivals began to measure only after 60 cm [R1] [S39] | our rule had nearly decided the result |
 | The launcher's program passed all its tests | with one sticking contact 112 of 610 draws ended in a shot nobody had ordered. None in 2,440 after the repair | a reviewer wrote a second model of the machine [S40] | the same head wrote program and tests |
 | A light launcher with a scoop holds 55 N in dry sand | **about 30 N.** 55 N belongs to a bigger scoop that this launcher cannot throw | two sums for the small one give 25 and 38 N, and in some sands it does not dig in at all [S41] | compare the parts that belong together |
+| To get the drills in, let them turn longer: number one on our list of free tricks | at most 2 more soils in 100. The steady pull on the line helps more | the same team followed the hole second by second and corrected itself within hours [S49] | a good idea still needs its sum |
 | Anchor, winch and launcher fit any small rover | a 5 kg rover tips at 27 N | launcher and rover were put into one sum for the first time [S31] | look at the whole machine early |
 
 Two faults were found by reality, not by sums. The student printed an earlier dart and found nine things that did not work with real hands and real plastic (section 10). And photos of the real motors showed that both small motors had been drawn a quarter turn wrong. Several checks had missed it.
@@ -146,7 +147,7 @@ The brake on the drum matters most: between the lightest and the hardest one the
 
 ### 7.2 Turning upright
 
-![Figure 6. Simulated landings after which the dart stood upright with both drills at least 25 mm deep, on the same ground with the old and the new dart program. Not tested with a real dart.](fig/fig16_ground.png "150 mm")
+![Figure 6. Simulated landings after which the dart stood upright with both drills at least 25 mm deep, on the same ground with the old and the new dart program. Not tested with a real dart.](fig/fig16_ground.png "128 mm")
 
 Program 4.7 compared its tilt with level ground. On a slope the arms had already turned the dart upright, but the program did not see it, pushed on and threw the dart over again. Program 4.8 looks at how far the dart has turned. Now smooth slopes of up to 15 degrees work in the simulation. Bumps and furrows do not, because one drill hangs over a hollow. There 4.8 also takes a crooked dart for upright more often: 56 of 580 landings on rough ground, before 2. The line must lie loose: with 2 N of pull it fails. The real count will probably be lower.
 
@@ -161,13 +162,13 @@ This is the largest doubt. Only the weight of the dart pushes a drill, and along
 | dug bed | 0 to 35 % | 85 % (40 to 100) |
 | damp sand | 42 to 93 % | 95 % (60 to 100) |
 
-The difference is how much the turning helps, and nobody we found has measured that in loam. **Read the right column as an opinion with a sum behind it, not as a chance.** Every holding force in this report is true only if the drills get in. Three tricks that change only the program are worked out but not tried: turn longer, pull steadily instead of in pulses, and let the dart sit back on its tail [S49].
+The difference is how much the turning helps, and nobody we found has measured that in loam. **Read the right column as an opinion with a sum behind it, not as a chance.** Every holding force in this report is true only if the drills get in. One change of the program is worth trying, by our sums: a **steady** pull on the line instead of pulses. 1 N as soon as the arms are down, 2 N only when the drills are 2 cm in. Earlier, 2 N can drag the dart away [S49]. Turning longer helps little.
 
 ### 7.4 How hard does the dart hold?
 
 A drill that leans in the ground pushes a wedge of soil up and back. Its weight, stickiness and friction give the force. Then the whole dart is balanced: weight, belly, tail, both drills and the line. This was done for 200 random soils of each kind [S30].
 
-![Figure 7. Calculated pull at which the dart starts to move. The plough was measured by others (R1), as the highest force after 60 cm of dragging, so the two are not made in the same way.](fig/fig11_soil.png "122 mm")
+![Figure 7. Calculated pull at which the dart starts to move. The plough was measured by others (R1), as the highest force after 60 cm of dragging, so the two are not made in the same way.](fig/fig11_soil.png "112 mm")
 
 A second set of sums by the same kind of tool gave 35 N instead of 38, 16 instead of 17, 14 instead of 14 and 4.5 instead of 6 [S38]. That checks the sums, not the soil. We trust them to a factor of about 1.5 in loam and 2 in sand. Harder ground is not always better: there the drills stop part of the way in.
 
@@ -195,7 +196,7 @@ The launcher's own mass comes on top. This gives four conclusions [S43]:
 3. **The next machine must be light and pull low:** at most 0.8 kg for a rover of up to 5 kg, the line 12 cm above the sand or lower.
 4. **All of this hangs on the judged 0.3.** The sand test comes before any new launcher.
 
-![Figure 8. What gets a small rover out of dry, loose sand, by our sums. Only the darkest field rests on a measurement, and that one by others. Dashed fields rest on the judged number for turning wheels.](fig/fig17_map.png "138 mm")
+![Figure 8. What gets a small rover out of dry, loose sand, by our sums. Only the darkest field rests on a measurement, and that one by others. Dashed fields rest on the judged number for turning wheels.](fig/fig17_map.png "120 mm")
 
 Two next machines are drawn, none is built.
 
@@ -254,7 +255,7 @@ Test 2 has free wheels, not driven ones. Slowly driven wheels should need less t
 
 **Main question 1, fixed before the first pull:** which anchor, dart or plough, reaches the higher pull in settled, moist garden soil, when it may move up to 120 cm? **Main question 2:** the same in loose dry sand, with the scoop as well. Our sums expect the dart to lose there. Both answers are reported, whatever comes out.
 
-**Rules.** Fix the number of tries before the start. Draw the order by lot. Always pull in pairs on neighbouring fresh ground. Count every try. **How many?** With ten pulls each and a scatter of 30 %, a factor of 2 between two anchors is found nearly always, a factor of 1.5 in 77 % of cases, 25 % more in only 30 %. For "does it go in" ten tries are weak: 0 of 10 still allows a true rate of 31 %. Telling 30 % from 85 % takes about 15 tries each, so do 15 (the test sheet T1 has room for ten, five more go on a second sheet).
+**Rules.** Fix the number of tries before the start. Draw the order by lot. Always pull in pairs on neighbouring fresh ground. Count every try. **How many?** With ten pulls each and a scatter of 30 %, a factor of 2 between two anchors is found nearly always, a factor of 1.5 in 77 % of cases, 25 % more in only 30 %. For "does it go in" ten tries are weak: 0 of 10 still allows a true rate of 31 %. Telling 30 % from 85 % takes about 15 tries each, so do 15 (tries 11 to 15 go on a second copy of test sheet T1).
 
 **A pull limit hides the answer.** The frame in plain plastic (PLA) may be pulled with 4 kg, about 39 N. Our own best guess for settled soil is 38 N. So about half of all gardens would end at the stop and show only "at least 39 N". The holding test in settled soil therefore waits for the real frame with its limit of 8 kg. In a dug bed and in sand the plastic one is enough.
 
@@ -335,7 +336,7 @@ This has to be said plainly. **Most of the drawings, the programs, the simulatio
 | Launcher D51 to D59, December | fixed rail, the motor's direction picks the job | important parts hung on bits of filament, gears bound |
 | Launcher D65, now | stronger plates after stress sums, room for every screw | too heavy, pulls too high (section 8) |
 
-![Figure A1. OLD dart versions, for history only. None of these is the present design.](fig/fig12_old_darts.jpg "104 mm")
+![Figure A1. OLD dart versions, for history only. None of these is the present design.](fig/fig12_old_darts.jpg "82 mm")
 
 ## Appendix B. The models, and sums to do again
 
@@ -474,7 +475,7 @@ Paths start at the top of the project folder. S29 is a private note of the team 
 | S46 | `POINT_OF_NO_RETURN.md` in `docs/next_version/who_gets_stuck/point_of_no_return` | after how many turns a rover cannot back out |
 | S47 | `docs/next_version/wheel_test/WHEEL_TEST.md` | the wheel test |
 | S48 | `jetson_smart/WEBCAM_ALONE.md` | early warning with the camera alone, simulated |
-| S49 | `docs/next_version/drill_bite/tricks/THREE_TRICKS.md` | three tricks for the drills |
+| S49 | `docs/next_version/drill_bite/timeline/LIFE_OF_THE_HOLE.md`, `docs/next_version/drill_bite/tricks/THREE_TRICKS.md` | the drill hole second by second, tricks for the drills |
 
 ## Appendix E. References
 

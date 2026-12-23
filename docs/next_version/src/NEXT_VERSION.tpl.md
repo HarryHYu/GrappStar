@@ -20,7 +20,7 @@
 - **Path B: throw a plough.** No motor, no battery in it. 0.5 kg, light thrower, <<f1(KG['c2'])>> kg in all. In dry sand it is the best thing we know. In garden soil nobody knows.
 - **The points: <<i(M['c6'][0])>> for the screw, <<i(M['c2'][0])>> for the plough.** With only the one screw that is drawn it is <<i(one_screw)>>. If the plough only skates in settled soil it gets <<i(skates)>>. If saving a robot that is already stuck counts double, the plough leads. A gap this small says nothing.
 - **Both paths need the same low winch.** So nothing is lost by starting there.
-- **Added 23 December 2026: which first?** For a small robot, path A in a small version (0.45 kg, nothing thrown). Reasons and numbers: SYSTEM_SUM.md, section "Set before the crossing".
+- **Added 23 December 2026: which first?** For a small robot, path A in a small version (0.45 kg, nothing thrown). **But no machine before the hand test of its screw** (`set_before/`): in settled soil it mostly does not go all the way in. Reasons and numbers: SYSTEM_SUM.md, section "Set before the crossing".
 - The present machine is the wrong road to 150 N. It is still the right thing to finish as a test bench. Section 6 says why.
 
 ## 2. What the job asks for

@@ -1,0 +1,80 @@
+{
+ "pins": {
+  "peg_16x50": {
+   "point": 0.2,
+   "thick": 0.0
+  },
+  "peg_16x100": {
+   "point": 0.2,
+   "thick": 0.0
+  },
+  "peg_24x50": {
+   "point": 0.4,
+   "thick": 33.5
+  },
+  "peg_24x100": {
+   "point": 0.4,
+   "thick": 33.5
+  },
+  "screw_16x50": {
+   "point": 0.5,
+   "thick": 0.0
+  },
+  "screw_16x100": {
+   "point": 0.4,
+   "thick": 0.0
+  },
+  "screw_24x50": {
+   "point": 0.8,
+   "thick": 33.5
+  },
+  "screw_24x100": {
+   "point": 0.8,
+   "thick": 33.5
+  }
+ },
+ "strength_of_the_core": {
+  "16": {
+   "kg": 10.0,
+   "moment_Nm": {
+    "even": 2.46,
+    "grows with depth": 3.8
+   },
+   "MPa": 25.7,
+   "breaks_at_kg": 15.5
+  },
+  "24": {
+   "kg": 20.0,
+   "moment_Nm": {
+    "even": 4.92,
+    "grows with depth": 7.61
+   },
+   "MPa": 21.7,
+   "breaks_at_kg": 36.9
+  }
+ },
+ "hex": {
+  "hole": 13.799999999999999,
+  "across_the_sides": 13.2,
+  "room_each_side": 0.3,
+  "height_of_the_end": {
+   "16": 11.4,
+   "24": 13.0
+  }
+ },
+ "plate": {
+  "hours": 6.89,
+  "grams": 185.4,
+  "supports": true,
+  "words": [
+   "89 => Calculating overhanging perimeters",
+   "89 => Calculating overhanging perimeters",
+   "89 => Calculating overhanging perimeters",
+   "89 => Calculating overhanging perimeters",
+   "89 => Calculating overhanging perimeters",
+   "89 => Calculating overhanging perimeters",
+   "89 => Calculating overhanging perimeters",
+   "89 => Calculating overhanging perimeters"
+  ]
+ }
+}

@@ -6,3 +6,4 @@ runs/
 calib/*.local.json
 settings.json
 calib/images_kiyo/
+shot_not_seen.json*

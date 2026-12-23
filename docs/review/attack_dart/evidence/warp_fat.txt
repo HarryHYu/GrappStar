@@ -1,0 +1,21 @@
+overlap mm3; parts 0.10 mm fatter on every side:
+  deck          {'straight': 0.0, 'ends up 0.3': 0.0, 'ends up 0.5': 0.0, 'ends up 0.8': 0.0, 'sideways 0.5': 0.0, 'twist 1 deg': 0.0}
+  deck2         {'straight': 0.03, 'ends up 0.3': 0.03, 'ends up 0.5': 0.03, 'ends up 0.8': 0.03, 'sideways 0.5': 0.03, 'twist 1 deg': 0.04}
+  cover_belly   {'straight': 0.0, 'ends up 0.3': 7.14, 'ends up 0.5': 38.98, 'ends up 0.8': 104.03, 'sideways 0.5': 0.12, 'twist 1 deg': 0.0}
+  cover_top     {'straight': 0.16, 'ends up 0.3': 0.16, 'ends up 0.5': 0.16, 'ends up 0.8': 0.16, 'sideways 0.5': 0.17, 'twist 1 deg': 0.15}
+  leg_carrier   {'straight': 0.0, 'ends up 0.3': 0.0, 'ends up 0.5': 0.0, 'ends up 0.8': 0.0, 'sideways 0.5': 0.0, 'twist 1 deg': 0.0}
+  n20_deploy    {'straight': 0.0, 'ends up 0.3': 0.0, 'ends up 0.5': 0.0, 'ends up 0.8': 0.0, 'sideways 0.5': 0.0, 'twist 1 deg': 0.0}
+  cell_1        {'straight': 0.0, 'ends up 0.3': 0.0, 'ends up 0.5': 0.0, 'ends up 0.8': 0.0, 'sideways 0.5': 0.0, 'twist 1 deg': 0.0}
+  camera        {'straight': 0.04, 'ends up 0.3': 0.04, 'ends up 0.5': 0.05, 'ends up 0.8': 0.05, 'sideways 0.5': 0.05, 'twist 1 deg': 0.04}
+  righting_leg  {'straight': 0.0, 'ends up 0.3': 0.0, 'ends up 0.5': 0.0, 'ends up 0.8': 0.0, 'sideways 0.5': 0.03, 'twist 1 deg': 0.0}
+  cap_L         {'straight': 0.0, 'ends up 0.3': 0.02, 'ends up 0.5': 0.05, 'ends up 0.8': 0.09, 'sideways 0.5': 0.02, 'twist 1 deg': 0.0}
+  drill_leg_L   {'straight': 0.0, 'ends up 0.3': 0.0, 'ends up 0.5': 0.0, 'ends up 0.8': 0.0, 'sideways 0.5': 0.0, 'twist 1 deg': 0.0}
+control, drawn sizes, big bends:
+  deck          {'straight': 0.0, 'ends up 2': 1.05, 'ends up 4': 23.63, 'sideways 2': 1.18}
+  deck2         {'straight': 0.0, 'ends up 2': 0.81, 'ends up 4': 64.62, 'sideways 2': 0.0}
+  cover_belly   {'straight': 0.0, 'ends up 2': 276.52, 'ends up 4': 109.05, 'sideways 2': 36.71}
+  cover_top     {'straight': 0.0, 'ends up 2': 0.0, 'ends up 4': 83.37, 'sideways 2': 0.2}
+
+real	0m33.543s
+user	2m7.487s
+sys	0m3.838s

@@ -1,5 +1,8 @@
 """GrappStar base: launcher + aim train (worker cad-launch). Module contract: base/cad/README.md.
 
+D69: the ribs for the one-way bearings in THIS file are from the archived designs (slots 6 x 1.5 and 6 x 2.8, never measured). They do not fit the
+bearing of the data sheet. What gets printed is in launch_d54.py.
+
 Harry's v10 launcher sized to the KEDGE v30 dart:
 - rail pivots on the main axis; drive gear (sprag #1 inside) on the LAUNCH SLEEVE turns the big gear, which rides on
   the rail on its own pin and meshes the rack under the carriage; one big gear turn = cock + fire + reset;

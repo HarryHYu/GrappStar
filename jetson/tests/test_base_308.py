@@ -163,7 +163,7 @@ def test_fault_right_after_fired_is_not_a_flight(rig):
     assert not rig.answers
 
 
-@pytest.mark.parametrize("answer,state,cal", [("Carriage at the front, springs loose", "DONE", ["rest"]), ("It is drawn", "ABORTED", [])])
+@pytest.mark.parametrize("answer,state,cal", [("I looked: the sled is at the front", "DONE", ["rest"]), ("It is drawn", "ABORTED", [])])
 def test_recover_asks_what_a_person_sees(rig, answer, state, cal):
     with rig.mb.lock:
         rig.mb.phase, rig.mb.cock_deg = "COCKED", 0.0
@@ -176,7 +176,7 @@ def test_recover_asks_what_a_person_sees(rig, answer, state, cal):
     assert rig.m.state == state, rig.m.error
     assert [o["what"] for o in rig.sent if o.get("cmd") == "cal"] == cal
     if state == "ABORTED":
-        assert "Red safety bar" in rig.m.error and rig.mb.state == "FAULT"
+        assert "Red safety bar" in rig.m.error and "EMERGENCY CARD" in rig.m.error and rig.mb.state == "FAULT"
 
 
 def test_swapped_motor_wires_end_the_mission_with_what_to_do(rig):
@@ -191,8 +191,8 @@ def test_swapped_motor_wires_end_the_mission_with_what_to_do(rig):
     assert not [o for o in rig.sent[n:] if o.get("cmd") in ("cock", "fire", "arm", "retrieve", "tow", "creep", "jog", "cal", "clear")]
 
 
-def test_unseen_shot_with_the_dart_still_in_it_is_fired_again(rig):
-    """ "no release seen": the launcher is still drawn. After the look the way out is a shot, not a repair."""
+def test_unseen_shot_with_the_dart_still_in_it_is_never_fired_again(rig):
+    """ "no release seen": the sled may hang on the tight line. No button helps then: the page gives the emergency words, not a shot."""
     b, mb = rig.base, rig.mb
     b.cock()
     b.wait_event("READY", timeout=30)
@@ -201,10 +201,12 @@ def test_unseen_shot_with_the_dart_still_in_it_is_fired_again(rig):
         mb.raise_fault("BAD_STATE", why="no release seen (SW_HOME did not close)")
     until(lambda: (b.tel or {}).get("state") == "FAULT")
     rig.policy["Is the dart gone"] = "Dart is still in it"
+    n = len(rig.sent)
     rig.m.start(recover=True)
     rig.m.thread.join(90)
-    assert rig.m.state == "DONE", rig.m.error
-    assert [o["what"] for o in rig.sent if o.get("cmd") == "cal"] == ["seated"] and rig.world.dart == "seated"
+    assert rig.m.state == "ABORTED" and "EMERGENCY CARD, box 4" in rig.m.error and "Recover dart offers it" not in rig.m.error
+    assert not [o for o in rig.sent[n:] if o.get("cmd") in ("cal", "clear", "cock", "arm", "fire", "jog", "retrieve")]
+    assert not any("Fire it now" in t for t, _ in rig.answers)
 
 
 # ------------------------------------------------ the page

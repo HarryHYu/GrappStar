@@ -1,28 +1,67 @@
 /* The page itself: keeping, screens, charts, copying. The sums stand in enter_sums.js, the words in enter_words.js. */
 const KEY = "grappstar_testkit_1", $ = id => document.getElementById(id), $app = $("app"), $act = $("act"), $bar = $("bar");
 const empty = () => ({ rows: {}, same: {}, part: {}, plan: {}, ticks: {}, ready: {}, soils: [], jar: {}, draft: null, who: "" });
-let data = empty(), real = null, canStore = false, at = { s: "home" }, just = null, touched = new Set();      /* touched: tries that are new or changed since the last copy */
+let data = empty(), pdata = null, real = null, canStore = false, at = { s: "home" }, just = null, touched = new Set();      /* touched: tries that are new or changed since the last copy */
 
 /* ---- where are we? In a frame no download, no file picker and no sharing can be trusted, so they are not offered there */
 const FRAMED = (() => { try { return window.self !== window.top || (/^http/.test(location.protocol) && window.origin === "null"); } catch (e) { return true; } })();
 const practice = () => real !== null;
 
 /* ---- keeping the numbers on this phone */
-function readStore() { try { return JSON.parse(window.localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
-function load() {
-  try { window.localStorage.setItem(KEY + "_try", "1"); window.localStorage.removeItem(KEY + "_try"); canStore = true; } catch (e) { canStore = false; }
-  const d = canStore ? readStore() : null;
+/* KEEP TWICE begin. One text, the same in every page (testkit/tests/keep_twice_test.js compares). Source: testkit/tools/keep_twice.js
+   Why: when a page is opened as a file, localStorage sometimes answers "empty" for a whole visit although the numbers are there (seen in 1 of 4 to 1 of 10 fast
+   reloads, Chromium). A page that then saves writes over everything. So: keep the text in localStorage AND in IndexedDB, count the saves, take the newer one,
+   and write nothing before both were asked. read(): what localStorage says now. write(text): keep it. better(text): called when the other store knows more.
+   both(mine, theirs): optional, joins two texts when a second open page has saved. state(ok): can this browser keep anything? */
+function keepTwice(KEY, better, state, both) {
+  "use strict";
+  var N = KEY + "#n", n = 0, ready = false, waiting = null, line = Promise.resolve();
+  function ls(f) { try { return f(window.localStorage); } catch (e) { return null; } }
+  function db(f) {
+    var work = new Promise(function (yes, no) {
+      var q = window.indexedDB.open("keep_twice:" + KEY, 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("s"); }; q.onerror = q.onblocked = function () { no(q.error); };
+      q.onsuccess = function () { var d = q.result, out, t; try { t = d.transaction("s", "readwrite"); } catch (e) { d.close(); no(e); return; }
+        t.oncomplete = function () { d.close(); yes(out); }; t.onerror = t.onabort = function () { d.close(); no(t.error); };
+        var s = t.objectStore("s"), g = s.get("a"); g.onsuccess = function () { out = f(g.result || null, s); }; };
+    });
+    return Promise.race([work, new Promise(function (_, no) { setTimeout(function () { no(new Error("slow")); }, 4000); })]);
+  }
+  function lsWrite(t) { return !!ls(function (l) { l.setItem(KEY, t); l.setItem(N, String(n)); return l.getItem(KEY) === t; }); }
+  function write(t) {
+    if (!ready) { waiting = t; return; }
+    var was = n; n = was + 1; var a = lsWrite(t), mine = n;
+    line = line.then(function () { return db(function (o, s) { var x = t, k = mine; if (o && o.n > was && both) { x = both(t, o.t); k = o.n + 1; } else if (o && o.n >= k) k = o.n + 1; s.put({ n: k, t: x }, "a"); return { n: k, t: x }; }); })
+      .then(function (r) { if (r.n > n) n = r.n; if (r.t !== t && mine + 1 >= n) { lsWrite(r.t); better(r.t); } state(true); }, function () { state(a); });
+  }
+  var first = db(function (o) { return o; }).then(function (o) { return { o: o, ok: true }; }, function () { return { o: null, ok: false }; }).then(function (r) {
+    var m = +ls(function (l) { return l.getItem(N); }) || 0, here = ls(function (l) { return l.getItem(KEY); }), can = r.ok || !!ls(function (l) { l.setItem(KEY + "#try", "1"); var y = l.getItem(KEY + "#try") === "1"; l.removeItem(KEY + "#try"); return y; });
+    n = Math.max(m, r.o ? r.o.n : 0); ready = true; state(can);
+    if (r.o && (here === null || r.o.n > m)) { waiting = null; better(r.o.t); }                    /* localStorage was blind or old */
+    else if (waiting !== null) { var w = waiting; waiting = null; write(w); } else if (here !== null && !r.o && r.ok) write(here);      /* numbers of the older page: make the second copy */
+  });
+  return { read: function () { return ls(function (l) { return l.getItem(KEY); }); }, write: write, done: function () { return first.then(function () { return line; }); } };
+}
+/* KEEP TWICE end */
+let KEPT = null;
+const readStore = () => { try { return JSON.parse(KEPT.read() || "null"); } catch (e) { return null; } };
+function take(d) {
   if (d && typeof d === "object") Object.keys(data).forEach(k => { if (d[k]) data[k] = d[k]; });
   SCHEMA.tests.forEach(t => (data.rows[t.id] || []).forEach(r => { if (!r.row_id) r.row_id = newId(); }));
 }
-function save() {
-  if (practice()) return;
-  try {
-    const d = readStore();                                             /* a second open tab may have added tries: none may vanish */
-    if (d && d.rows) Object.keys(d.rows).forEach(t => { const have = new Set(rows(t).map(r => r.row_id)); d.rows[t].forEach(r => { if (r.row_id && !have.has(r.row_id)) rows(t).push(r); }); });
-    window.localStorage.setItem(KEY, JSON.stringify(data)); canStore = true;
-  } catch (e) { canStore = false; }
+/* a second open page may have added tries: none may vanish */
+function join(d) { if (d && d.rows) Object.keys(d.rows).forEach(t => { const have = new Set(rows(t).map(r => r.row_id)); d.rows[t].forEach(r => { if (r.row_id && !have.has(r.row_id)) rows(t).push(r); }); }); }
+function load() {
+  KEPT = keepTwice(KEY, t => {                                         /* the second copy knows more than this visit saw: put it in front, keep what was typed since */
+    let d = null; try { d = JSON.parse(t); } catch (e) { return; } const was = practice() ? real.data : data, mine = JSON.parse(JSON.stringify(was.rows)), p = practice(); if (p) data = real.data;
+    take(d); join({ rows: mine }); if (p) { real.data = data; data = pdata; } else if (at.s === "home" || at.s === "sheet") render(true);
+  }, ok => { if (ok === canStore) return; canStore = ok; if (at.s === "home") render(true); }, (mine, theirs) => {
+    const a = JSON.parse(mine), b = JSON.parse(theirs); Object.keys(b.rows || {}).forEach(t => { a.rows[t] = a.rows[t] || []; const have = new Set(a.rows[t].map(r => r.row_id)); b.rows[t].forEach(r => { if (r.row_id && !have.has(r.row_id)) a.rows[t].push(r); }); }); return JSON.stringify(a);
+  });
+  try { window.localStorage.setItem(KEY + "_try", "1"); window.localStorage.removeItem(KEY + "_try"); canStore = true; } catch (e) { canStore = false; }
+  take(readStore());
 }
+function save() { if (practice()) return; join(readStore()); KEPT.write(JSON.stringify(data)); }
 window.addEventListener("beforeunload", e => { if (!canStore && touched.size && !practice()) { e.preventDefault(); e.returnValue = ""; } });
 
 let LAST = null;                                                        /* the newest sums, for the scale and the phone clock in the lists */
@@ -107,7 +146,7 @@ function fitsRow(id, part, set, r) {
 function board(id, part, ctx) {
   const c = cfg(id, part), v = ctx || context(id, part), keys = contextKeys(id, part);
   const mine = rows(id).filter(r => (r.part || "") === (part || "") && keys.every(k => like(r[k], v[k])) && !(id === "T3" && r.how !== "placed"));
-  const lines = (c.rows || []).map(([label, set, goal]) => { const all = mine.filter(r => fitsRow(id, part, set, r) && lowRope(id, r)); return { label, set, goal, all, done: all.filter(r => r.left_out !== "yes") }; });
+  const lines = (c.rows || []).filter(q => !q[3] || q[3] === v.soil_kind).map(([label, set, goal]) => { const all = mine.filter(r => fitsRow(id, part, set, r) && lowRope(id, r)); return { label, set, goal, all, done: all.filter(r => r.left_out !== "yes") }; });
   const goal = lines.reduce((a, l) => a + l.goal, 0), done = lines.reduce((a, l) => a + Math.min(l.goal, l.done.length), 0);
   return { lines, goal, done, left: goal - done, mine, v };
 }
@@ -116,11 +155,13 @@ function dice(n) { try { const a = new Uint32Array(1), max = Math.floor(42949672
 /* the order is drawn once, in small blocks with as many of each kind, and then kept: nobody can pick */
 const planKey = (id, part, v) => [id, part || "", contextKeys(id, part).map(k => v[k]).join("|")].join(";");
 function plan(id, part, b) {
-  const k = planKey(id, part, b.v);
-  if (!data.plan[k]) {
+  const k = planKey(id, part, b.v), old = data.plan[k];
+  if (!old || (old.names.length !== b.lines.length && !b.mine.length)) {
     const n = b.lines.length, each = id === "T6" ? 1 : 2, order = [], goal = b.lines[0].goal;
     for (let i = 0; i < goal / each; i++) { const block = []; b.lines.forEach((l, j) => { for (let q = 0; q < each; q++) block.push(j); }); for (let q = block.length - 1; q > 0; q--) { const w = dice(q + 1); [block[q], block[w]] = [block[w], block[q]]; } order.push(...block); }
     data.plan[k] = { order, drawn: now(), names: b.lines.map(l => l.label) }; save();
+  } else if (old.names.length < b.lines.length) {                       /* begun before the scoop was in the plan: its pulls come at the end */
+    b.lines.slice(old.names.length).forEach((l, j) => { for (let q = 0; q < l.goal; q++) old.order.push(old.names.length + j); }); old.names = b.lines.map(l => l.label); save();
   }
   return data.plan[k];
 }
@@ -168,7 +209,7 @@ function check(t, part, r) {
     if (r.stopped_by === "arms_short" && v.peak_kg > 0.5) odd.peak_kg = "Never over 0.5 kg when the arms are not down: the pull lands on the small gear of the arm motor.";
     else if (r.stopped_by !== "not_in" && v.peak_kg > v.limit_kg + 0.25) odd.peak_kg = "That is over your limit. Is it right?";
     if (r.stopped_by === "limit" && v.peak_kg !== null && v.peak_kg < 0.9 * v.limit_kg) odd.peak_kg = "Stopped at the limit, but this is far below it.";
-    if (r.stopped_by === "moved_60" && v.slide_mm !== null && v.slide_mm < 550) odd.slide_mm = "60 cm are 600 mm.";
+    if (r.stopped_by === "moved_120" && v.slide_mm !== null && v.slide_mm < 1150) odd.slide_mm = "120 cm are 1200 mm.";
     if (v.peak5_kg !== null && v.peak_kg !== null) {
       if (v.peak5_kg > v.peak_kg) stop.peak_kg = "Number 2 is the highest of the whole film, so it is never smaller than number 1.";
       else if (v.peak5_kg < v.peak_kg && v.slide_mm !== null && v.slide_mm <= 50) stop.peak5_kg = "It never moved more than 5 cm, so both numbers have to be the same.";
@@ -364,19 +405,22 @@ const JUDGE = {
     if (A.R.T0.luggage && A.R.T0.luggage.used) out.more.push(SCALE);
     const c = A.R.T2.compare.filter(z => here(z) && z.other === "plough")[0];
     if (c) {
-      const all = b.left <= 0, same1 = d && q && d.number === 1 && q.number === 1, t = c.numbers[same1 ? 0 : 1], z = t.test, luck = z && (z.p < 0.001 ? "less than once in 1000 times" : z.p < 0.0015 ? "about once in 1000 times" : z.p < 0.1 ? "about " + (1000 * z.p).toFixed(0) + " times in 1000" : "about " + (100 * z.p).toFixed(0) + " times in 100");
-      out.against = t; const span = same1 ? "Before 5 cm" : "In the whole pull";
+      const all = b.left <= 0, same1 = d && q && d.number === 1 && q.number === 1, t = c.numbers[1], z = t.test, luck = z && (z.p < 0.001 ? "less than once in 1000 times" : z.p < 0.0015 ? "about once in 1000 times" : z.p < 0.1 ? "about " + (1000 * z.p).toFixed(0) + " times in 1000" : "about " + (100 * z.p).toFixed(0) + " times in 100");
+      out.against = t; const span = "In the whole pull";
       out.versus = !z ? "Dart against plough: too early to say. It needs 3 of each at the very least." : !all ? span + " the dart is ahead in " + Math.round(100 * z.more) + " of 100 pairs so far. That counts only when all " + b.goal + " pulls are done."
         : t.winner === "dart" ? span + " the dart holds more than the plough. If both were equally good, luck alone would give this " + luck + "." : t.winner === "other" ? span + " the plough holds more than the dart. If both were equally good, luck alone would give this " + luck + ". A result is a result." : t.winner === "none" ? span + " there is no clear difference between dart and plough. That does not mean both are equally good." : "Dart and plough: too few different pulls to tell.";
-      if (z && all) out.more.push(ctx.soil_kind === "loam_settled" && same1 ? "Dart against plough in this soil is the one main question, chosen before the first pull." : "Dart against plough is a side result here. The one main question, chosen before the first pull, is number 1 in settled moist soil.");
+      if (z && all) out.more.push(ctx.soil_kind === "loam_settled" ? "Dart against plough in this soil is main question 1, chosen before the first pull." : ctx.soil_kind === "sand_dry" ? "Dart against plough and against scoop in dry sand is main question 2, chosen before the first pull." : "Dart against plough is a side result here. The two main questions, chosen before the first pull, are settled moist soil and loose dry sand.");
       if (z) out.pair = [kgf(KG(median(t.number === 1 ? d.x : d.whole.x))) + " against " + kgf(KG(median(t.number === 1 ? q.x : q.whole.x))) + " kg", !all ? "Not all pulls are done" : { dart: "The dart holds more", other: "The plough holds more", none: "No clear difference" }[t.winner] || "Too few pulls to tell"];
-      if (all && same1 && c.numbers[1].test) { const u = c.numbers[1]; out.more.push("Up to 60 cm: " + ({ dart: "the dart holds more.", other: "the plough holds more.", none: "no clear difference." }[u.winner] || "too few pulls to tell.")); }
+      if (all && same1 && c.numbers[0].test) { const u = c.numbers[0]; out.more.push("Before 5 cm: " + ({ dart: "the dart holds more.", other: "the plough holds more.", none: "no clear difference." }[u.winner] || "too few pulls to tell.")); }
       if (all && c.mass[0] && c.mass[1] && Math.abs(c.mass[0] - c.mass[1]) > 5) out.stop.push("The dart weighs " + c.mass[0].toFixed(0) + " g and the plough " + c.mass[1].toFixed(0) + " g. They may differ by 5 g at most, so the comparison is not fair.");
       if (!c.same_days && all) out.more.push("Dart and plough were not pulled on the same days. Then the weather may make the difference.");
     }
+    const sc = A.R.T2.groups.filter(g => here(g) && g.anchor === "scoop")[0], cs = A.R.T2.compare.filter(z => here(z) && z.other === "scoop")[0], ts = cs && cs.numbers[1];
+    if (sc) { out.n += sc.n; if (sc.whole.x.length) out.more.push("The scoop holds " + span(sc.whole.size, sc.whole.held.filter(Boolean).length, sc.whole.x.length) + " in the whole pull."); }
+    if (ts && ts.test) out.more.push(b.left > 0 ? "Dart against scoop counts only when all " + b.goal + " pulls are done." : ({ dart: "The dart holds more than the scoop.", other: "The scoop holds more than the dart.", none: "Dart against scoop: no clear difference." }[ts.winner] || "Dart and scoop: too few pulls to tell.") + " The scoop is pulled as it is, lighter than the dart.");
     const w2 = q && d && d.number === 2 ? 2 : q && q.number, qq = q && (w2 === 2 ? q.whole : q);                 /* like against like */
     const pts = (g, z) => g.pulled.map((r, i) => ({ v: KG(z.x[i]), kind: z.held[i] ? "held" : "", fresh: freshOf(r), label: f2(KG(z.x[i])) })).concat(g.g.filter(r => NO_PULL.includes(r.stopped_by)).map(r => ({ v: 0, kind: "zero", fresh: freshOf(r), label: "no pull" })));
-    out.draw = () => strip([d && { name: "Dart, " + nm(d), pts: pts(d, d), band: d.want ? [KG(d.want.low), KG(d.want.high)] : null, mid: d.x.length ? KG(d.size.median) : null }, q && { name: "Plough, " + nm({ number: w2 }), pts: pts(q, qq), mid: KG(qq.size.median) }].filter(Boolean), { unit: "kg", aria: "Pulls of dart and plough" });
+    out.draw = () => strip([d && { name: "Dart, " + nm(d), pts: pts(d, d), band: d.want ? [KG(d.want.low), KG(d.want.high)] : null, mid: d.x.length ? KG(d.size.median) : null }, q && { name: "Plough, " + nm({ number: w2 }), pts: pts(q, qq), mid: KG(qq.size.median) }, sc && sc.whole.x.length && { name: "Scoop, in the whole pull", pts: pts(sc, sc.whole), mid: KG(sc.whole.size.median) }].filter(Boolean), { unit: "kg", aria: "Pulls of the anchors" });
     const w = A.R.T2.winch.filter(z => like(z.soil_no, ctx.soil_no) && z.soil === ctx.soil_kind)[0];
     if (w && full) out.more.push("For the winch: at most " + w.n.toFixed(0) + " N here. That is 80 % of the lowest pull, never over 40 N.");
     if (b.mine.some(r => r.left_out !== "yes" && r.stopped_by === "broke")) out.stop.push("Something broke or slipped. Photo, repair, then start the count again.");
@@ -479,7 +523,7 @@ const JUDGE = {
         draw: () => strip([{ pts: x.map((v, i) => ({ v, fresh: freshOf(g[i]), label: f(v) })), mid: median(x), marks: [[fps, "the phone says " + fps]] }], { unit: "", fmt: f, min: 0.8 * fps, max: 1.2 * fps, aria: "Pictures a second" }), row: [range(Math.min(...x), Math.max(...x), f) + " pictures/s", fps + ", as set"] };
     }
     if (!z.mass) return null;
-    const N = { dart: "dart", plough: "plough", dummy: "dummy", plain: "plain anchor" }, M = z.mass, k = Object.keys(M), out = { n: b.mine.length, more: [], stop: [], verdict: "", facts: k.slice(0, 3).map(i => [cap(N[i]), M[i].mean.toFixed(0), "g"]), say: k.map(i => "The " + N[i] + " weighs " + M[i].mean.toFixed(0) + " g.").join(" ") + (M.dart ? " The drawing says " + P.MODEL.dart_g + " g for the dart." : ""), row: [k.map(i => N[i] + " " + M[i].mean.toFixed(0) + " g").join(", "), "dart " + P.MODEL.dart_g + " g"] };
+    const N = { dart: "dart", plough: "plough", scoop: "scoop", dummy: "dummy", plain: "plain anchor" }, M = z.mass, k = Object.keys(M), out = { n: b.mine.length, more: [], stop: [], verdict: "", facts: k.slice(0, 3).map(i => [cap(N[i]), M[i].mean.toFixed(0), "g"]), say: k.map(i => "The " + N[i] + " weighs " + M[i].mean.toFixed(0) + " g.").join(" ") + (M.dart ? " The drawing says " + P.MODEL.dart_g + " g for the dart." : ""), row: [k.map(i => N[i] + " " + M[i].mean.toFixed(0) + " g").join(", "), "dart " + P.MODEL.dart_g + " g"] };
     if (M.dart && M.plough) { const d = Math.abs(M.dart.mean - M.plough.mean); if (d > 5) out.stop.push("Dart and plough differ by " + d.toFixed(0) + " g. 5 g at most, else T2 is not fair. Change the coins in the plough."); else out.more.push("Dart and plough differ by " + d.toFixed(0) + " g. That is good enough for T2."); }
     return out;
   },
@@ -553,6 +597,7 @@ const SCREENS = {
     bar("Garden tests", { top: true });
     const n = total(), A = ana(), T2 = board2(), done2 = T2.reduce((a, s) => a + s.b.done, 0), goal2 = T2.reduce((a, s) => a + s.b.goal, 0);
     put(notKept());
+    if (canStore && !practice() && n) put(el("p", { "class": "look", id: "tonight", text: "These numbers live only on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. Press Copy tonight" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") }));
     put(el("h1", { text: n ? plural(n, "tries") + " measured." : practice() ? "Practice as much as you like." : "Nothing is measured yet. Your number is what is missing." }));
     const d = data.draft;
     if (d && TESTS[d.id]) put(btn("Go on with your " + one(cfg(d.id, d.part).unit) + ": " + TESTS[d.id].name, () => go("try", { id: d.id, part: d.part }), { "class": "main", id: "resume", style: "flex:none" }));
@@ -562,7 +607,7 @@ const SCREENS = {
     put(more("What this page does with your numbers", false,
       el("p", { text: "The predictions were worked out and written down before the first pull. Nobody can change them here." }),
       el("p", { text: "Every try stays. A spoiled one gets a reason and is not counted, but it stays in the list. A typing mistake can be put right, and the old number stays beside the new one." }),
-      el("p", { text: "Nothing is sent anywhere. " + (canStore ? "The numbers stay in this browser on this phone. Some phones empty that after a week, so copy everything every evening." : "This page cannot keep them, so copy them.") }),
+      el("p", { text: "Nothing is sent anywhere. " + (canStore ? "The numbers live only in this browser on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. So copy everything every evening." : "This page cannot keep them, so copy them.") }),
       practice() ? null : btn("Practice first, with invented numbers", startPractice, { id: "practice", style: "text-align:center;font-weight:700" })));
     nav("home");
   },
@@ -624,7 +669,7 @@ const SCREENS = {
     const draft = Object.assign({}, v, at.v);
     at.v = draft;
     (c.setup || []).forEach(n => {
-      if (id === "T2" && n === "limit_kg") return put(el("div", { "class": "f", id: "box_limit_kg" }, el("div", { "class": "lab", text: "Which dart is it? The plough gets the same limit." }), el("div", { "class": "pick" }, [["4", "Plain PLA dart: 4 kg, never more"], ["8", "Strong black dart: 8 kg, never more"]].map(([k, w]) => btn(w, () => { draft.limit_kg = k; draft._limit = true; render(true); }, { "class": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "on" : null, "aria-pressed": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "true" : "false" })))));
+      if (id === "T2" && n === "limit_kg") return put(el("div", { "class": "f", id: "box_limit_kg" }, el("div", { "class": "lab", text: "Which dart is it? The others get the same limit." }), el("div", { "class": "pick" }, [["4", "Plain PLA dart: 4 kg, never more"], ["8", "Strong black dart: 8 kg, never more"]].map(([k, w]) => btn(w, () => { draft.limit_kg = k; draft._limit = true; render(true); }, { "class": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "on" : null, "aria-pressed": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "true" : "false" })))));
       put(field(t, part, Object.assign({}, col(t, n), n === "distance_cm" ? { scope: "same" } : {}), draft, res, () => { at.res = null; }));
     });
     act(mainBtn("Yes, that is right", () => {
@@ -699,7 +744,7 @@ function homeLine(id, A) {
 function open(id) { const T = TESTS[id]; at = { s: "home" }; go("test", { id, part: T.parts ? partOf(id) : "" }); }
 const nextName = (id, part, b, l) => id === "T2" ? "spot " + spotNr(b) + ", " + l.label.toLowerCase() : id === "T9" ? "pull " + nextNr(test(id), "", b.v) : id === "T3" ? POS[l.set.start] : b.lines.length === 1 ? one(cfg(id, part).unit) + " " + nextNr(test(id), part, b.v) : l.label;
 function titleOf(id, part, r) {
-  const c = cfg(id, part), l = (c.rows || []).filter(q => fitsRow(id, part, q[1], r))[0], main = id === "T2" ? (r.anchor === "dart" ? "Dart " : r.anchor === "plough" ? "Plough " : "Plain anchor ") + r.nr + (r.leg === "off" ? ", leg off" : "") + (lowRope(id, r) ? "" : ", steep rope") : id === "T9" ? "Pull " + r.nr : id === "T4" ? "Shot " + r.nr : id === "T5" ? "Film " + r.nr : r.nr + ". " + (l ? l[0].replace(/^\d (?=on|lean)/, "") : one(c.unit));
+  const c = cfg(id, part), l = (c.rows || []).filter(q => fitsRow(id, part, q[1], r))[0], main = id === "T2" ? (r.anchor === "dart" ? "Dart " : r.anchor === "plough" ? "Plough " : r.anchor === "scoop" ? "Scoop " : "Plain anchor ") + r.nr + (r.leg === "off" ? ", leg off" : "") + (lowRope(id, r) ? "" : ", steep rope") : id === "T9" ? "Pull " + r.nr : id === "T4" ? "Shot " + r.nr : id === "T5" ? "Film " + r.nr : r.nr + ". " + (l ? l[0].replace(/^\d (?=on|lean)/, "") : one(c.unit));
   return main + valueOf(id, part, r);
 }
 function valueOf(id, part, r) {
@@ -773,7 +818,7 @@ function tryScreen() {
   }
   if (S.pick) {
     const k = col(t, S.pick), only = S.only && S.only(v), words = S.words ? S.words(v) : {};
-    put(el("h1", { text: S.q || k.label }), S.help ? el("p", { text: S.help }) : null, el("div", { "class": "pick low" }, (only || k.choices.map(x => x[0])).map(x => btn(words[x] || cap(say(k, x)), () => { v[S.pick] = x; if (S.pick === "stopped_by" && x === "moved_60" && !v.slide_mm) v.slide_mm = "600"; else if (S.pick === "stopped_by" && x !== "moved_60" && v.slide_mm === "600") v.slide_mm = ""; step(1); }, { "class": v[S.pick] === x ? "on" : null, "data-v": x }))));
+    put(el("h1", { text: S.q || k.label }), S.help ? el("p", { text: S.help }) : null, el("div", { "class": "pick low" }, (only || k.choices.map(x => x[0])).map(x => btn(words[x] || cap(say(k, x)), () => { v[S.pick] = x; if (S.pick === "stopped_by" && x === "moved_120" && !v.slide_mm) v.slide_mm = "1200"; else if (S.pick === "stopped_by" && x !== "moved_120" && v.slide_mm === "1200") v.slide_mm = ""; step(1); }, { "class": v[S.pick] === x ? "on" : null, "data-v": x }))));
     if (S.skip) act(btn("Skip", () => { v[S.pick] = ""; step(1); }, { "class": "main", id: "skip" }));
     return;
   }
@@ -800,7 +845,7 @@ function paceBox(d, o) {
     startClock(s => {
       const k = Math.floor(s), tick = k !== last; last = k;
       if (s < 3) { if (tick) { show(String(3 - k), ""); beep(500, 70); } return; }
-      if (sixty) { const m = s - sixty, cm = Math.min(60, 2 * m); show(cm.toFixed(0), "cm"); fill.style.width = cm / 0.6 + "%"; words.textContent = m < 30 ? "So far it should have come. Slowly on." : "60 cm. That is enough, stop."; if (tick) beep(m < 30 ? 660 : 330, 60); if (m > 31) clearInterval(W.t); return; }
+      if (sixty) { const m = s - sixty, cm = Math.min(120, 2 * m); show(cm.toFixed(0), "cm"); fill.style.width = cm / 1.2 + "%"; words.textContent = m < 60 ? "So far it should have come. Slowly on." : "120 cm. That is enough, stop."; if (tick) beep(m < 60 ? 660 : 330, 60); if (m > 61) clearInterval(W.t); return; }
       const kg = Math.min(lim, (s - 3) * rate);
       show(kg.toFixed(1), "kg"); fill.style.width = 100 * kg / lim + "%";
       if (kg >= lim) { words.textContent = "Stop. That is your limit of " + lim + " kg."; beep(330, 600); buzz([200, 100, 200]); clearInterval(W.t); } else { words.textContent = "Pull this hard now."; if (tick) beep(880, 50); }
@@ -857,7 +902,7 @@ function finished(d) {                                                 /* the dr
   f.forEach(s => { let n = s.num ? (typeof s.num === "function" ? s.num(v) : s.num) : s.pick; const on = !s.when || s.when(v); if (n) { all.add(n); if (on || (d.set || []).indexOf(n) >= 0) seen.add(n); } if (s.do) { const w = s.do(v).watch; if (w) w.ends.concat(w.then || []).forEach(e => Object.keys(e[1]).concat(e[2] || []).forEach(k => { all.add(k); seen.add(k); })); } });
   if (t.parts.length) r.part = d.part;
   const auto = {};
-  if (d.id === "T2" && !NO_PULL.includes(v.stopped_by)) { if (v.stopped_by === "moved_60") auto.slide_mm = v.slide_mm || "600"; if (num(v.slide_mm) !== null && num(v.slide_mm) <= 50) auto.peak5_kg = v.peak_kg; }
+  if (d.id === "T2" && !NO_PULL.includes(v.stopped_by)) { if (v.stopped_by === "moved_120") auto.slide_mm = v.slide_mm || "1200"; if (num(v.slide_mm) !== null && num(v.slide_mm) <= 50) auto.peak5_kg = v.peak_kg; }
   if (d.id === "T2") auto.stopped_by = v.stopped_by;
   cols(t, d.part).forEach(c => { const s = c.name in auto ? auto[c.name] : all.has(c.name) && !seen.has(c.name) ? "" : v[c.name]; const x = String(s === undefined || s === null ? "" : s).trim(); r[c.name] = (c.type === "number" || c.type === "whole") && x && !isNaN(num(x)) ? String(num(x)) : x; });
   r.date = today(); r.left_out = "no"; r.asked = d.asked || ""; r.film = v.film || ""; r.note = v.note || ""; r.who = v.who === undefined ? data.who : v.who;
@@ -928,7 +973,7 @@ function soilSheets(A) {
 let form = null;
 function field(t, part, c, v, res, changed, redraw) {
   const id = "f_" + c.name, bad = res && (res.stop[c.name] || res.odd[c.name]), box = el("div", { "class": "f" + (bad ? " bad" : ""), id: "box_" + c.name }), lab = [c.label, c.required || c.required_unless ? null : el("span", { "class": "opt", text: " if you like" })], set = x => { v[c.name] = x; changed(c.name); };
-  if (c.type === "pick" && c.choices.length <= 3) {
+  if (c.type === "pick" && (c.choices.length <= 3 || c.name === "anchor")) {
     box.append(el("div", { "class": "lab", id: id + "_l" }, lab)); if (c.help) box.append(el("p", { "class": "help", text: c.help }));
     const all = c.choices.map(([k, w]) => btn(w, () => { set(v[c.name] === k && !c.required ? "" : k); all.forEach((e, i) => { const on = c.choices[i][0] === v[c.name]; e.className = on ? "on" : ""; e.setAttribute("aria-pressed", on ? "true" : "false"); }); if (redraw) redraw(); }, { "class": v[c.name] === k ? "on" : null, "aria-pressed": v[c.name] === k ? "true" : "false" }));
     box.append(el("div", { "class": "row", role: "group", "aria-labelledby": id + "_l" }, all));
@@ -1118,7 +1163,7 @@ function wordsOf(md, id) {
 }
 
 /* ---- practice: its own numbers, only in memory, no way out */
-function startPractice() { real = { data, touched }; data = empty(); touched = new Set(); at = { s: "home" }; render(); }
+function startPractice() { real = { data, touched }; data = pdata = empty(); touched = new Set(); at = { s: "home" }; render(); }
 function endPractice() { if (!real) return; ({ data, touched } = real); real = null; at = { s: "home" }; render(); }
 $("endpractice").addEventListener("click", endPractice);
 function inventRest(id, part) {
@@ -1128,8 +1173,8 @@ function inventRest(id, part) {
     const b = board(id, part), l = nextLine(id, part, b); if (!l) break;
     const v = Object.assign({}, context(id, part), l.set), w = m[v.soil_kind] || [null, 10, 60], mid = KG(w[0] || (w[1] + w[2]) / 2), lim = num(v.limit_kg), kg = Math.max(0.1, mid * (l.set.anchor === "plough" ? 0.75 : 1) * (1 + 0.2 * bell())), held = kg >= lim, r = {};
     t.columns.forEach(c => { r[c.name] = c.scope === "same" ? v[c.name] || "" : ""; }); Object.assign(r, l.set);
-    Object.assign(r, { nr: nextNr(t, part, r), date: today(), place: "PRACTICE", note: "PRACTICE, invented", left_out: "no", entered: now(), asked: id === "T2" ? "spot " + spotNr(b) : "", row_id: newId(), peak_kg: Math.min(kg, lim).toFixed(2), stopped_by: held ? "limit" : id === "T2" ? (l.set.anchor === "dart" ? "nose_up" : "moved_60") : "moved" });
-    if (id === "T2") { const dart = l.set.anchor === "dart"; if (dart && Math.random() < 0.08) Object.assign(r, { stopped_by: "not_in", peak_kg: "", slide_mm: "" }); else { r.slide_mm = held ? "20" : dart ? "90" : "600"; r.peak5_kg = held ? r.peak_kg : (r.peak_kg * (dart ? 0.95 : 0.5)).toFixed(2); } }
+    Object.assign(r, { nr: nextNr(t, part, r), date: today(), place: "PRACTICE", note: "PRACTICE, invented", left_out: "no", entered: now(), asked: id === "T2" ? "spot " + spotNr(b) : "", row_id: newId(), peak_kg: Math.min(kg, lim).toFixed(2), stopped_by: held ? "limit" : id === "T2" ? (l.set.anchor === "dart" ? "nose_up" : "moved_120") : "moved" });
+    if (id === "T2") { const dart = l.set.anchor === "dart"; if (dart && Math.random() < 0.08) Object.assign(r, { stopped_by: "not_in", peak_kg: "", slide_mm: "" }); else { r.slide_mm = held ? "20" : dart ? "90" : "1200"; r.peak5_kg = held ? r.peak_kg : (r.peak_kg * (dart ? 0.95 : 0.5)).toFixed(2); } }
     rows(id).push(r);
   }
 }

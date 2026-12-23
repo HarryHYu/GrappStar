@@ -1,0 +1,2 @@
+# piece: plough, screw or dart. size: 4, 6 or 8 (screw and dart 6). Everything in g, mm, ml. One line for each pull
+piece,size,column_mm,column_g,load_g,cup_ml,cup_g,before_g,lowest_g,depth_mm,notes

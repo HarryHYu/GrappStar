@@ -1,0 +1,36 @@
+{
+ "wide": {
+  "grams": {
+   "fluke": 57.4,
+   "steel nose": 31.8,
+   "shank": 27.0,
+   "hoop": 8.5,
+   "eye weight": 16.0,
+   "screws, inserts": 6.9
+  },
+  "total": 147.6,
+  "fluke_cm2": 193.9,
+  "size_mm": [
+   249,
+   220,
+   182
+  ]
+ },
+ "firm": {
+  "grams": {
+   "fluke": 30.3,
+   "steel nose": 26.0,
+   "shank": 31.4,
+   "hoop": 5.8,
+   "eye weight": 12.0,
+   "screws, inserts": 6.9
+  },
+  "total": 112.4,
+  "fluke_cm2": 97.8,
+  "size_mm": [
+   327,
+   127,
+   142
+  ]
+ }
+}

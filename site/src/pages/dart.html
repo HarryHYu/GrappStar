@@ -1,29 +1,24 @@
 @title The dart
 @desc The dart of GrappStar: 160 mm long, 255 g by the drawing. Take it apart, follow the pull from the rope to the soil, see how it stands up.
 @search A page about the anchor dart of GrappStar with a 3D model that can be turned and taken apart, a slider that shows how the pull runs from the rope to the soil, and a round chart of 80 simulated landings. It could also be found as a product teardown, an exploded view or an engineering explainer. Dark close-up on top, layers of soil below.
-@script <script type="module" src="js/dart-page.js"></script>
+@run js/dart-page.js
 <section class="shot studio">
-  <img src="{{media/photo-dart.webp,media/dart.webp}}" alt="The dart on a dark table: two orange drills folded along its sides, a camera in its nose, a black frame" width="1920" height="1080" fetchpriority="high"><!--loop loop_dart-->
-  <div class="in"><h1>Five screws, no glue</h1>
-    <p class="lead">The dart is 160 mm long and weighs 255 g by the drawing. Everything in it is there to stand up, screw in, hold, and let go again.</p></div>
-  <p class="made"><!--if loop_dart-->Computer picture, calculated, not filmed<!--fi--><!--unless loop_dart-->Rendered from the drawings, not a photograph<!--fi--></p>
+  <img src="{{media/head-dart.webp,media/photo-dart.webp}}" alt="The dart on a dark table: two orange drills folded along its sides, a camera in its nose, a black frame" width="1920" height="1080" fetchpriority="high"><!--loop head-dart-->
+  <div class="in"><h1>A dart that screws itself in</h1>
+    <p class="lead">It is 160 mm long and weighs 255 g by the drawing. Five screws hold it together, no glue. Everything in it is there to stand up, screw in, hold, and let go again.</p></div>
+  <p class="made"><!--if head-dart-->Computer picture, calculated, not filmed<!--fi--><!--unless head-dart-->Rendered from the drawings, not a photograph<!--fi--></p>
 </section>
 
 <section class="bench plastic" aria-label="The dart, close up">
   <div class="view">
-    <img class="poster" src="media/dart.webp" alt="The dart with its leg and its two drill arms" width="1600" height="900" loading="lazy">
+    <img class="poster" src="media/dart.webp" data-film="media/films/head-dart.mp4" alt="The dart with its leg and its two drill arms" width="1600" height="900" loading="lazy">
     <canvas class="gl" aria-hidden="true"></canvas>
     <div class="labels" aria-hidden="true"></div>
     <div class="title"><h2>Take it in your hand</h2></div>
+    <label class="c open" for="apart">Take it apart <input id="apart" type="range" min="0" max="1" step="0.01" value="0"></label>
   </div>
-  <div class="tools">
-    <div class="controls">
-      <label class="c" for="apart">Take it apart <input id="apart" type="range" min="0" max="1" step="0.01" value="0"></label>
-      <button class="btn turn" type="button" hidden>Turn it with a finger</button>
-      <p class="small dim">Drag the dart to turn it.</p>
-    </div>
-    <div><p class="told">Tap a name. The part lights up and says what it does.</p><div class="pick" role="group" aria-label="Parts of the dart"></div></div>
-  </div>
+  <p class="told" aria-live="polite">Drag the dart to turn it. Tap a part, or a name, and it says what it does.</p>
+  <div class="pick" role="group" aria-label="Parts of the dart"><!--parts dart|nose camera leg frame tray_up cells deploy_motor drill_L auger_L tail--></div>
 </section>
 
 <section class="band loam ground pull">
@@ -49,14 +44,14 @@
   </div>
 </section>
 
-<section class="band plastic">
-  <div class="in two">
-    <div class="stick-side head" style="margin:0"><h2>One piece carries everything</h2>
-      <p class="lead">Early darts sent the pull through a shell of two halves, some screws and a back plate. Now one print of nylon with carbon fibre does it alone. The covers, the nose and the trays carry nothing.</p></div>
-    <ul class="screws lead">
+<!--wide h_build_dart|The dart goes together part by part: frame, motors, cells, boards, wires, drills, covers and last the nose|One piece carries everything|Early darts sent the pull through a shell of two halves, some screws and a back plate. Now one print of nylon with carbon fibre does it alone. It is the first part in this film. The covers, the nose and the trays carry nothing.-->
+<section class="band plastic under">
+  <div class="in">
+    <!--unless h_build_dart--><div class="head"><h2>One piece carries everything</h2><p class="lead">One print of nylon with carbon fibre. The covers, the nose and the trays carry nothing.</p></div><!--fi-->
+    <ul class="screws cols2">
       <li><b>The post.</b> The rope goes round a printed post, 5.8 mm thick, inside the tail. No knot hangs on a screw. A curved tunnel leads the rope round it from outside.</li>
       <li><b>The stops.</b> At 75 N each stop takes 197 N, because the finger that touches it sits only 14.7 mm from the axle. The contact face is 13 times as strong as that, the root of the finger 2.8 times.</li>
-      <li><b>The weakest place</b> is the small socket between the leg motor and the leg. When the leg pushes hardest, it is only 0.78 times as strong as it has to be without friction, 1.24 times with it. So it gives first, and it is made to be replaced. The arm motor's sockets come next: they hold 0.9 to 2.0 N m, and the hardest landing brings 2.6.</li>
+      <li><b>The weakest place</b> is the small socket between the leg motor and the leg, when the leg pushes hardest. Without friction it would be too weak (0.78 of what is needed), with friction strong enough (1.24). So it gives first, and it is made to be replaced. The arm motor's sockets come next: they hold 0.9 to 2.0 N m, and the hardest landing brings 2.6.</li>
       <li><b>The weakest place under the pull</b> is the post: between 1.65 and 2.5 times as strong as it has to be. So the tie gets its own pull test before the first throw.</li>
       <li><b>If a stone stops the drills half way,</b> the arms do not reach their stops, and the pull would rest on the small motor after all. By our sums its gear stands only about 10 N there. The rover has to notice, pull very gently and throw again. A check of the soil sums found this in December.</li>
       <li><b>The screws.</b> Five, all the same, all from outside. They keep parts in place and carry none of the pull.</li>
@@ -68,9 +63,10 @@
   <div class="in two">
     <div class="head" style="margin:0"><h2>It may land on its back</h2>
       <p class="lead">A sensor feels how the dart lies. Then a long leg swings through 178 degrees, pushes against the ground and rolls the dart on to its belly. Then the drills come out. In at least one calculated landing a drill arm had to press the dart flat as well.</p>
-      <p>The ring shows 80 random landings in the simulator. Each mark sits at the angle where the dart came to rest. The further out, the longer it took. All 80 stood up, and so did 45 more from set positions and on sand. Runs that only repeated another one are not counted.</p>
-      <p class="say told small" aria-live="polite">Point at a mark to read it.</p>
-      <p class="small dim">Flat, clean ground inside a program. Stones, grass and slopes were left out, so the real count will be lower.</p>
+      <p>The ring shows 80 random landings in the simulator, with the dart in the middle, seen end on. Each mark sits at the angle where it came to rest. The further out, the longer it took. All 80 stood up, and so did 45 more from set positions and on sand. Runs that only repeated another one are not counted.</p>
+      <p class="say told" aria-live="polite">Point at a mark, or tap it, and the dart in the middle does it.</p>
+      <button class="btn again" type="button">Another landing</button>
+      <p class="small dim" style="margin-top:20px">Flat, clean ground inside a program. Stones, grass and slopes were left out, so the real count will be lower.</p>
     </div>
     <svg class="draw" viewBox="-180 -176 360 352" role="img" aria-label="Round chart of 80 simulated landings. Belly landings are upright after about 4 seconds, landings on the back take up to 17 seconds."></svg>
   </div>
@@ -82,7 +78,7 @@
     <div class="head" style="margin:0"><h2>The biggest doubt: will the drills bite?</h2>
       <p class="lead">The arms swing round a hinge, so no motor can push a drill along its own length. Only the weight of the dart does that, and the dart is light.</p>
       <p>A gentle pull on the rope helps, because the tips point back toward the rover. So the winch pulls softly while the dart drills. Pull too hard, and the tips skate over the ground.</p>
-      <p>Harder ground is not better either. It holds more, but the drills would stop before they are all the way in. The best ground is settled and moist.</p>
+      <p>Very hard ground is no help: it holds more, but the drills would stop before they are all the way in. The best ground is settled and moist.</p>
       <p>Whether that is enough to start a printed drill in real soil, nobody knows yet. One drill held in the hand can answer it in five minutes. That is why it is the first test on the list.</p></div>
     <table class="bite"><caption>Push on each drill tip, calculated by hand</caption>
       <thead><tr><th scope="col">Pull on the rope</th><th scope="col">Push on each tip</th></tr></thead>
@@ -113,8 +109,7 @@
 
 <section class="band topsoil ground">
   <div class="in">
-    <!--unless loop_dart--><!--film turn_dart|The dart turns once around itself on a dark table|Made from the same drawings that the printer gets.--><!--fi-->
-    <!--pic media/photo-parts.webp|The dart taken apart, every part floating beside its place|The dart taken apart. The wires are left out. Rendered from the drawings, not a photograph.-->
+    <!--film k_glass|The dart in clear glass, and inside it the motors light up one after the other|The body is drawn as glass. The motor that works lights up.-->
     <div class="two even">
       <ul class="rows">
         <li><b>Two drills</b>, printed screws with the motor inside. They turn opposite ways, about 60 turns a minute on the dart's own battery. Down in 9 to 15 seconds, if the soil lets them.</li>

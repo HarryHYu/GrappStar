@@ -1,4 +1,4 @@
-const $ = id => document.getElementById(id), KEY = "garden_pulls_v1", names = Object.keys(PIECES);
+const $ = id => document.getElementById(id), KEY = "garden_pulls_v1", names = Object.keys(ALL);
 let S = {rows: [], soil: "settled soil", set: ["thick stick", "long screw"], way: "level"}, real = null, end = "out", editing = null, sure = "", canStore = true;
 try { const t = localStorage.getItem(KEY); if (t) S = Object.assign(S, JSON.parse(t)); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { canStore = false; }
 const keep = () => { if (real) return; try { localStorage.setItem(KEY, JSON.stringify(S)); canStore = true; } catch (e) { canStore = false; } store(); };
@@ -22,7 +22,7 @@ function form() {
   $("next").textContent = (editing ? "Change: " : "Next: ") + `round ${$("round").value}, ${p}` + (S.way === "up" ? ", straight up" : ""); $("lateBox").hidden = !late(p) || S.way === "up"; $("kgl").textContent = (S.way === "up" ? "Highest kg" : "Highest kg in the first 5 cm") + (bad ? " (may stay empty)" : `. Stop at ${STOP[p]} kg`); $("save").textContent = editing ? "Save the change" : "Save this pull";
 }
 function doubt(r) {                                               // allowed, but it looks like a slip of the finger: ask once
-  if (!good(r) || r.way === "up") return ""; const v = late(r.piece) && r.ok.kg ? r.ok.kg : r.ok.first, stop = STOP[r.piece], o = parsed("level", editing).filter(p => p.soil === r.soil && p.piece === r.piece && good(p)).map(p => p.kg), q = P.pieces[PIECES[r.piece]][SOILS[r.soil]];
+  if (!good(r) || r.way === "up") return ""; const v = late(r.piece) && r.ok.kg ? r.ok.kg : r.ok.first, stop = STOP[r.piece], o = parsed("level", editing).filter(p => p.soil === r.soil && p.piece === r.piece && good(p)).map(p => p.kg), q = P.pieces[ALL[r.piece]][SOILS[r.soil]];
   if (r.end === "out" && v > stop * 1.05) return `${v} kg is over the stop number ${stop} of this piece.`;
   if (r.end === "limit" && v < stop * .9) return `"limit" means you stopped at ${stop} kg, but you typed ${v}.`;
   if (o.length >= 2) { const m = median(o); if (m > 0 && v > 0 && (v > 2.5 * m || v < m / 2.5)) return `${v} kg is far from your other pulls of the ${r.piece} (middle ${f2(m)} kg).`; }

@@ -32,6 +32,7 @@ import runpy
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -48,7 +49,7 @@ SOURCES = [
     ("base/stages/plates.json", "cad (test stages of the base, base/tools/stages.py)"),
     ("base/out/d51/BOM.md", "cad (parts list of the base)"),
     ("base/out/d51/physics/d51_physics.json", "physics (D51)"),
-    ("kedge/pack_v37/KEDGE_v37_run_sheet.pdf", "dart v37 pack"),
+    ("kedge/pack_v38/KEDGE_round10_run_sheet.pdf", "dart v37 pack"),
     ("firmware/base/WIRING.md", "fw-base"),
     ("firmware/base/README.md", "fw-base"),
     ("firmware/base/CALIBRATION.md", "fw-base"),
@@ -180,21 +181,19 @@ def printlist_base():
         return placeholder(path, who_writes(path))
     d = json.load(open(os.path.join(ROOT, path)))
     rows = [("0 measuring card", "`measuring_card.3mf`", "PLA, light colour", "1 h", "", "")]
-    tot, low_g, low_h = {}, 0.0, 0.0
+    tot, lighter = {}, False
     for k, plates in sorted(d.items()):
         for n, q in sorted(plates.items()):
             rows.append((STAGE_NAMES.get(k, k), f"`{n}.3mf`", q["material"] + (", brim 5 mm" if q.get("brim") else ""), hours(q["time_h"]), f"{q['grams']:.0f} g", WAIT.get(n, "")))
             t = tot.setdefault(q["material"], [0.0, 0.0])
             t[0] += q["grams"]
             t[1] += q["time_h"]
-            if q.get("low"):
-                low_g += q["grams"] - q["low"]["grams"]
-                low_h += q["time_h"] - q["low"]["time_h"]
+            lighter = lighter or bool(q.get("low"))
     s = _table(rows, ["Stage", "File", "Material", "Time", "Weight", "When"])
     s += "\nAll stages together: " + ", ".join(f"{m} {t[0] / 1000:.1f} kg in {t[1]:.0f} h" if t[0] > 950 else f"{m} {t[0]:.0f} g in {t[1]:.0f} h" for m, t in sorted(tot.items())) + ".\n"
-    if low_g:
-        s += (f"\nTo save plastic: the deck, the rails and the side plates of stage 4 may be printed with 30 % infill and more walls. That saves {low_g / 1000:.1f} kg and "
-              f"{low_h:.0f} hours. The table with the settings is on page 2 of the sheet of stage 4. Everything else stays at 100 %.\n")
+    if lighter:
+        s += ("\nEvery part stays at 100 % infill. The table with lighter settings on the sheet of stage 4 is an older sum: a newer one (24 December 2026) shows that a light deck "
+              "tile without solid blocks is too weak. Too little plastic? Say so in the chat before you start.\n")
     return s
 
 
@@ -371,6 +370,8 @@ def render_diagram():
 
 # ----------------------------------------------------------------------------------------------- PDF
 def build_pdf(md, out=None, doc_title=TITLE):
+    from reportlab import rl_config as _rl
+    _rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_LEFT
     from reportlab.lib.pagesizes import A4
@@ -425,7 +426,8 @@ def build_pdf(md, out=None, doc_title=TITLE):
         t = re.sub(r"`([^`]+)`", r'<font name="Mono">\1</font>', t)
         t = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
         t = re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])", r"<i>\1</i>", t)
-        t = re.sub(r"\[([^\]]+)\]\((http[^)]+)\)", r"\1 (\2)", t)
+        t = re.sub(r"\[open it\]\((http[^)]+)\)", r'<a href="\1"><u>open it</u></a>', t)      # the start page: tap it, or take the square codes
+        t = re.sub(r"\[([^\]]+)\]\((http[^)]+)\)", r'\1 (<a href="\2">\2</a>)', t)
         t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", t)
         return t
 
@@ -456,6 +458,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
         ncol = max(len(r) for r in rows)
         rows = [r + [""] * (ncol - len(r)) for r in rows]
         def plain(c):
+            c = re.sub(r"\[([^\]]+)\]\((?!http)[^)]+\)", r"\1", c)          # a link to a file: only its name is printed (see inline)
             return re.sub(r"[`*]", "", c)
         lens = [max(4, min(60, max(len(plain(r[i])) for r in rows))) for i in range(ncol)]
         # never narrower than the longest word in the column (about 0.55 em per character at 8 pt)
@@ -696,6 +699,24 @@ def first_table_after(path, heading_regex):
     return "\n".join(out) if out else None
 
 
+def square_code(url):
+    """A square code (QR) for a web address as a picture, drawn with what reportlab brings along."""
+    import hashlib
+    from PIL import Image
+    from reportlab.graphics.barcode.qr import QrCodeWidget
+    w = QrCodeWidget(url, barLevel="M")
+    w.qr.make()
+    n = w.qr.getModuleCount()
+    im = Image.new("L", (n + 8, n + 8), 255)
+    for y in range(n):
+        for x in range(n):
+            if w.qr.isDark(y, x):
+                im.putpixel((x + 4, y + 4), 0)
+    fn = os.path.join(tempfile.gettempdir(), "square_" + hashlib.md5(url.encode()).hexdigest()[:12] + ".png")
+    im.resize((im.width * 12, im.height * 12), 0).save(fn)
+    return fn
+
+
 def build_cheatsheets():
     """One printable page per board: the pin table from the owner's WIRING.md plus the power and safety lines."""
     sheets = []
@@ -718,8 +739,8 @@ Never: the motor's green wire connected; a plug pulled with the battery in (only
     dart_pins = first_table_after("firmware/dart/WIRING.md", r"^Pin map")
     dart_md = f"""# Dart XIAO ESP32S3 wiring cheat sheet
 
-**Power loop plug out before any wire moves or USB goes in.** Dart v37, firmware v4.6. Full wire list with lengths:
-`kedge/pack_v37/wire_cut_list.csv`. LEFT = your left when the nose points at you.
+**Power loop plug out before any wire moves or USB goes in.** Dart v37, firmware v4.8. Full wire list with lengths:
+`kedge/pack_v38/wire_cut_list.csv`. LEFT = your left when the nose points at you.
 
 {dart_pins or placeholder("firmware/dart/WIRING.md", "fw-dart")}
 
@@ -735,7 +756,7 @@ SLP, FLT. Motor row: GND, VIN, BOUT1, BOUT2, AOUT2, AOUT1, AISEN, BISEN. VIN is 
 
 Directions: key 1, deploy shaft ANTICLOCKWISE seen from the left; key 2, leg shaft CLOCKWISE seen from the left; key 3, from the
 motor's back end: left drill ANTICLOCKWISE, right drill CLOCKWISE. Wrong: swap that motor's two leads. VTX antenna on
-before any power.
+before any power. The loop plug never goes into the 3-pin charge socket: that one is the bare cells and wears a cap.
 """
     cmd_md = """# Commands cheat sheet
 
@@ -793,7 +814,9 @@ before anyone goes near a drawn launcher (into the window just in front of the y
 """
     start_md = open(os.path.join(HERE, "START_HERE.md"), encoding="utf-8").read()
     start_md = re.sub(r"\[(`[^`]+`)\]\((?!http)[^)]*\)", r"\1", start_md)          # links to files of the project: only the name on paper
-    start_md = re.sub(r"\[open it\]\((https?://[^)]+)\)", r"\1", start_md)
+    codes = [(t, u) for t, u in re.findall(r"(?m)^\| \**([^|*]+?)\**(?:,[^|]*)? \| \[open it\]\((https?://[^)]+)\)", start_md) if t.startswith(("Building it", "Wire the", "Garden test"))]
+    assert len(codes) == 4, codes
+    start_md += "\n**Point the phone's camera at a square, it opens the page:**\n\n| " + " | ".join(f"![]({square_code(u)} \"26 mm\")" for _, u in codes) + " |\n|" + "---|" * 4 + "\n| " + " | ".join(t for t, _ in codes) + " |\n"
     for name, md, title in (("START_HERE.pdf", start_md, "GrappStar: start here"),
                             ("Wiring_Cheat_Sheet_Base.pdf", base_md, "Base ESP32-S3 wiring"),
                             ("Wiring_Cheat_Sheet_Dart.pdf", dart_md, "Dart XIAO wiring"),

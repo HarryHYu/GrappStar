@@ -1,0 +1,45 @@
+# For a science teacher: one page
+
+**What it is.** A student builds a small robot that throws an anchor into the ground and pulls itself along a rope. Nobody has measured what such an anchor holds. This is a small, separate test about one part of it: **pulled level, does a printed screw hold more than a plain peg of the same outside width and depth?** It needs a printer, a luggage scale and a garden. Nothing is thrown or shot in it.
+
+**Why it is a real question.** For a pull straight up, screws are well studied. For a level pull, the studies we opened that make this comparison take a screw and a bare shaft of the same *inner* width, so the screw was also the wider one. Two simple ideas give two different answers: a ratio of 1 or of about 0.8. We may have missed a study.
+
+**Two sizes**
+
+| | One morning | Big plan |
+|---|---|---|
+| Pulls | 30 | 120 on 6 strips of ground, plus 8 to try out |
+| Time (guess) | 3 to 4 hours, two people | about nine days |
+| What it can say | one garden, one morning, one size, a wide range | two sizes, two depths, dug and undug soil, a narrower range |
+
+**Where it stands.** Plan, sheets and programs are ready. **Nothing has been measured.** Every number so far is calculated or guessed.
+
+## What the student would like from you
+
+1. **Look at the plan for ten minutes.** Is the comparison fair? What did we miss?
+2. **Sign and date the plan before the first pull,** so that nobody can say the rules were made to fit the result.
+3. **Check one sum by hand** together: twelve logarithms, a mean, a range.
+4. **Safety:** glasses, nobody in line with the cord, stop at 15 kg. An adult for spade and oven in the big plan. Does the school want a risk form?
+5. If you can: a better force gauge, and somebody to read the films without knowing which piece was pulled.
+
+## What the AI did, plainly
+
+An AI helper wrote most of the first texts, including this page and the plan. It searched for the studies, drew the pieces and wrote the programs. It did not measure anything. The student has to read the sources, do the test, check the sums, draw the conclusions and write the final text.
+
+## What we have to ask you about AI
+
+1. Which use of AI does the school allow for this work, and how must it be named?
+2. Is a test still "the student's own work" if the plan came from an AI? If not: which parts must the student do again without it?
+3. Which competition or journal fits? Their rules differ a lot (pages opened on 23 December 2026, links in VENUES.md):
+
+| Place | AI may | AI may not |
+|---|---|---|
+| Young Australians Science Journal | help, if tool and purpose are named | replace the student's own reasoning and conclusions |
+| Young Scientist Awards, New South Wales | improve readability, if named | text must be in the student's own words, making content with AI is "discouraged" |
+| Fairs under the ISEF rules | write code, if named and logged | write the research plan, abstract, poster or references |
+| National High School Journal of Science | code, analysis, search | write or reword a sentence |
+| Journal of Emerging Investigators | point out spelling and grammar | writing, pictures, statistics, reading papers, references |
+
+4. From which day should the student keep a log of every question to an AI?
+
+Thank you. A "no, not like this" today helps more than a surprise after the test.

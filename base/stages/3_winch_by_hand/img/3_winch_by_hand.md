@@ -9,7 +9,7 @@ The winch pulls the line in and also has to let it go in an instant when the dar
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
 | 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 5 h 50 min, 196 g |
-| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 151 g |
+| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 150 g |
 | 3c_soft_fingers.3mf | TPU | A = the soft rubbing fingers (x2) | 0.2 mm, 100 % infill, no support | 30 min, 5 g |
 | 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 55 min, 179 g |
 
@@ -23,14 +23,14 @@ Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final pa
 
 - 3 screws M3 x 8. No brass insert.
 - The line of the dart (braided, about 1 mm thick): 9 m, the length it has later in the machine (6 m do for these tests).
-- A piece of board about 18 mm thick, 30 cm or longer, and 2 wood screws 3 mm thick and 20 to 30 mm long (or strong string through the two holes, tied round the board).
+- A piece of board about 18 mm thick, 12 cm wide or wider, 30 cm or longer, and 2 wood screws 3 mm thick and 20 to 30 mm long (or strong string through the two holes, tied round the board).
 - A kitchen scale and two small bags with rice or coins, one weighing 30 g and one 120 g.
 - A full 2 litre bottle, a thick glove, vaseline, sticky tape, some heavy books. Tools: the key or screwdriver for the M3 screw, one for the wood screws, scissors.
 
 ## Put it together
 
 1. The two soft fingers (1) onto the front wall inside the frame (2), 1 screw through the foot of each, straight into the plastic. They look the same and are the same. One will rub on the rim of the drum, the other on the outside of the collar: they stop both from turning by themselves. A finger does not get to the screws everywhere: stick them on the key with a dab of vaseline.
-2. Push the end of the line from the groove of the drum (3) through the small hole into its big hole. Tie a thick knot (a figure of eight, twice) and pull it back until it sits in its pocket. Nothing may stick into the big hole.
+2. Push the end of the line from the groove of the drum (3) through the small hole into its big hole. Tie ONE figure of eight, pull it tight, and pull it back until it sits in its pocket. Nothing may stick into the big hole: the shaft must turn freely past the knot.
 3. A thin film of vaseline on the coarse screw, on the ring at the end of that screw where the collar will stop, and on the round parts of the shaft. **That ring matters: dry, the collar can jam against it under a hard pull and the drum does not come free again.** None on the soft fingers and where they rub: they need the friction.
 4. Hold the drum and the collar (4) side by side in the WIDE space of the frame, teeth to teeth: the drum next to the wall with the big round opening, the collar on the side where the crank will be. (The narrow space between the other two walls stays empty.)
 5. Push the shaft (5) in through the big round opening, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse screw, then through both walls until the six sided end sticks out on the other side.

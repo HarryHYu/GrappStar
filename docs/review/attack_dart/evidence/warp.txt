@@ -1,0 +1,22 @@
+overlap mm3 above the straight body (0.3 or less = it goes in)
+part           ends up +0.3  ends up +0.5  ends up +0.8 ends down 0.5  sideways 0.3  sideways 0.5  sideways 0.8   twist 1 deg
+deck                   0.00          0.00          0.00          0.00          0.00          0.00          0.05          0.00   straight 0.0
+deck2                  0.00          0.00          0.00          0.02          0.00          0.00          0.01          0.01   straight 0.0
+cover_belly            0.00          0.91         29.82          0.00          0.00          0.00          0.00          0.00   straight 0.0
+cover_top              0.00          0.00          0.00          0.00          0.03          0.04          0.03         -0.00   straight 0.0
+leg_carrier            0.00          0.00          0.00          0.00          0.00          0.00          0.00          0.00   straight 0.0
+n20_leg                0.00          0.00          0.00          0.00          0.00          0.00          0.00          0.00   straight 0.0
+n20_deploy             0.00          0.00          0.00          0.00          0.00          0.00          0.00          0.00   straight 0.0
+cell_1                 0.00          0.00          0.00          0.00          0.00          0.00          0.00          0.00   straight 0.0
+bms_2s                 0.00          0.01          0.01          0.01          0.00          0.00          0.00          0.00   straight 0.0
+camera                 0.00          0.00          0.00          0.00          0.00          0.00          0.00          0.00   straight 0.0
+righting_leg           0.00          0.00          0.00          0.00          0.00          0.00          0.00          0.04   straight 0.0
+tail_plate             0.03          0.05          4.36          0.05          0.14          0.03         13.56          0.00   straight -0.0
+nose                   0.03          0.06          2.84          0.08          0.07          0.14          4.27          0.00   straight 0.0
+hatch                  0.00          0.00          0.00          0.02          0.00          0.00          0.00          0.01   straight 0.0
+cap_L                  0.00          0.00          0.00          0.00          0.01          0.02          0.02          0.00   straight -0.0
+drill_leg_L            0.00          0.00          0.00          0.00          0.00          0.00          0.00          0.00   straight 0.0
+
+real	0m34.511s
+user	2m7.161s
+sys	0m6.799s

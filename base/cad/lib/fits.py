@@ -41,6 +41,7 @@ M3_INSERT_D = 4.0        # heat-set insert hole, straight
 INSERT_TRY = (4.0, 4.3, 4.6)
 M3_INSERT_L = 5.0        # the holes are 6 deep and more: both lengths fit
 M3_HEAD_D = 5.5 + 0.6    # SHCS head 5.5, counterbore 6.1
+M3_HEAD_WIDE_D = 6.6     # D69: counterbore that also takes a round head 6 mm wide; so far only on the plates that were made again with D69
 M3_HEAD_H = 3.0
 M3_NUT_AF = 5.5 + 0.3    # nut trap across flats
 M3_NUT_H = 2.4 + 0.3

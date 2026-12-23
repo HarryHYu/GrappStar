@@ -29,9 +29,10 @@ def load_others(P):
         return _CACHE[key]
     asm = None
     try:
-        from tools.assembly import Assembly, subsystem_names
+        from tools.assembly import Assembly, subsystem_names, SKIP_DEFAULT
         mods = {}
-        names = subsystem_names()
+        # the archived D50 launcher must not see the modules of the present one (motor, winch ...): its adapter was carved round their motor cover
+        names = [n for n in subsystem_names() if n == "sensors" or n not in SKIP_DEFAULT]
         if getattr(P, "BUILD", "") == "D51":
             from tools.assembly import D51_NAMES
             names = [n for n in D51_NAMES if n != "frame"]

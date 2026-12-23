@@ -20,7 +20,7 @@
 
 ## 2. You need
 
-Luggage scale with a hold function, phone, 3 m of strong cord that does not stretch (not elastic, not fishing line), screwdriver up to 8 mm thick as a handle, hammer and a block of wood, spade, old knife, ruler, a board with a mark every centimetre, tall jar, paper slips and a cup, safety glasses, gloves, closed shoes, the form.
+Luggage scale (hold function off, if it has one), phone, 3 m of strong cord that does not stretch (not elastic, not fishing line), screwdriver up to 8 mm thick as a handle, hammer and a block of wood, spade, old knife, ruler, pencil, a nail 3 mm thick and 75 mm long, a small towel to hang over the cord, 2 litres of water and a bag, a board with a mark every centimetre, tall jar with a lid, paper slips and a cup, safety glasses, gloves, closed shoes, the form.
 
 **Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Then lay the scale flat and set it to zero.
 
@@ -62,10 +62,10 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 ## 5. In which order, and how many
 
 - **One round = every piece of that list once**, all in the same corner of the garden. Write the names on slips and draw the order from the cup, new for every round. So drying soil or tired arms do not help one piece. Always **fresh ground**, 40 cm from any hole and footprint.
-- **Morning, rounds 1 to 12: only thick stick and long screw.** 24 pulls. Question: does the thread help? The sums say no. These pulls also count for the small paper (`docs/report/paper/ONE_MORNING.md`).
-- Rounds 13 to 15, if you want them: the same two **straight up**, cord through the hole in the head. The screw must win here. Write them in a **separate table**, never in the one for level pulls.
-- **Afternoon, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose.
-- **Another day, rounds 26 to 30 or more:** plate and ploughs, best in sand. At a guess 3 minutes a pull.
+- **First garden day, rounds 1 to 12: only thick stick and long screw.** 24 pulls. Question: does the thread help? The sums say no. **Plan 4 to 5 minutes for a pull (a guess).** Time is up? Stop after a whole round and go on another day, number and soil on a new form. From 5 rounds on there is a first answer.
+- Rounds 13 to 15: the same two **straight up**, cord through the hole in the head. The screw must win here. Write them on a **second form with "straight up" at the top**, never between the level pulls.
+- **Another day, rounds 16 to 20: long screw, wide screw, thin stick, dart's drill.** 20 pulls, up to round 25 if you have time. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose.
+- **Only if your plan says so, rounds 26 to 30:** plate and ploughs, best in sand.
 - Stone or broken piece: do the **whole round** again in new ground, with a new round number.
 
 **What 10 rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Then you need 20 rounds to see a difference of 30 % (4 times in 5, with a 5 % risk of a false alarm). One small patch may scatter less. With 20 %, my guess, it takes 12 rounds, and 10 rounds find it in 74 of 100 tries. With fewer than 5 rounds the program gives no verdict.
@@ -107,6 +107,10 @@ Do not change the prediction afterwards, not even if it looks silly.
 
 <img src="img/example_INVENTED.png" width="270" align="right" style="float:right;margin:0 0 0 8pt" alt="Example chart with invented data">
 
+**Easiest: on the phone.** Open `ENTER_PULLS.html` (folder `results`, one file, no internet needed), type the numbers, save the table and send it in the chat. It draws the picture for you. Or send a photo of the form.
+
+**On a laptop:**
+
 1. Type the form into a copy of `empty_table.csv` (any spreadsheet, save as CSV). Fill in the column `soil` with your soil. Leave unused lines empty.
 2. Run `python3 analyse.py my_pulls.csv`. It needs Python with matplotlib.
 3. You get a chart with prediction and pulls side by side, and a text that says for every piece "inside the predicted range" or "SUMS WRONG". The picture shows **invented** numbers, only as an example.
@@ -115,13 +119,13 @@ Do not change the prediction afterwards, not even if it looks silly.
 
 <div class="pb"></div>
 
-## 9. One more hour: the two fork screws
+## 9. One more hour: the two fork screws (waits)
 
 **Why:** one idea for the next dart is a fork of two long screws that pull themselves into the ground. Holding is not its problem, getting in is. This test can end the idea cheaply. Do it in **settled soil**.
 
 **You need nothing special.** Steps 1 and 2 decide whether the idea lives. Step 3 is only a first look: with plain plastic screws you stop at 1.5 kg.
 
-**Print:** LONG_SCREW_TEST_plate_PLA.3mf, a second small plate. About **2.2 hours and 36 g**, full, brim 8 mm: every setting is inside, choose Open as project. **Risky print, not now:** they stand 19 cm high on a thin core. A nozzle that pushes with 3 N moves the top by about 10 mm (calculated), so the last third may come out crooked or break off. If you try it all the same: stay near for the last hour, and take them off by the head, not by the point.
+**This test waits. There is nothing to print for it now.** The first drawing stood 19 cm high on a thin core: a nozzle that pushes with 3 N moves the top by about 10 mm (calculated), so it would come out crooked or break off. New screws that print lying down have to be drawn first. Start only when somebody writes in the chat: the new screws are there.
 
 <img src="img/long_screws.png" width="560" alt="The right and the left long screw with depth marks">
 

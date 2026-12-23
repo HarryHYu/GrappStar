@@ -10,13 +10,13 @@ What it is for: a small rover that is stuck in soft ground throws an anchor on a
 
 What it is:
 
-- A sled on a rail, about [length] cm long, bolted to the deck of the rover. With motor, battery and anchor it weighs about 6.6 kg (calculated). It has no grip, no stock, no sights and no closed barrel: the anchor lies in an open half pipe on the sled.
+- A sled on a rail, at most about 44 cm long (from the drawing), bolted to the deck of the rover. With motor, battery and anchor it weighs about 6.6 kg (calculated). It has no grip, no stock, no sights and no closed barrel: the anchor lies in an open half pipe on the sled.
 - One to three steel extension springs pull the sled forward, up to about 120 newtons and 18 joules together. No explosive, no gas, no rubber or elastic band.
 - **How it is released:** a gear draws the sled back and has a gap in its teeth. When the gear is turned on past that point, by an electric motor on a command from a computer or by a hand crank, the sled flies forward. There is no trigger to pull with a finger. A printed safety bar can be pushed through the rail to block the sled.
 - **What it throws:** an anchor of about 255 g and 160 mm length with a soft nose, two small motor driven soil drills with sharp tips, and a folding leg. It is tied to a line. [For the first tests with the hand crank a plastic dummy of the same weight, without drills, would be thrown without the line.]
 - **How hard:** calculated, not measured, at most about 8 metres per second and 9 joules in the air, landing 2 to 7 metres away.
 - **Where:** private land only, with the owner's permission, an adult present for every shot, and a marked empty zone of 20 by 10 metres.
-- **State on [date, check it again on the day this is sent]:** a plastic test print of an earlier anchor exists, and the next one is being printed. No part of the launcher is printed. It has never been assembled and never been fired.
+- **State on [date, check it again on the day this is sent]:** a plastic test print of an earlier anchor exists, and one of the present anchor, not put together yet. No part of the launcher is printed. It has never been assembled and never been fired.
 
 My questions:
 

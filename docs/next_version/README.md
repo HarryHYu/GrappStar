@@ -14,6 +14,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (envelope 1) |
 | What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (envelope 1) |
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (envelope 1) |
+| Can the program help the drills without a new part? | [THREE_TRICKS](drill_bite/tricks/THREE_TRICKS.md), sums in [DETAILS](drill_bite/tricks/DETAILS.md) | idea | nothing yet. Drill test first |
+| How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md). Its form is the one of the scientists' paper. The student writes on the form in envelope 1 | ready | the helper may read it before the garden day |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (envelope 2) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (envelope 2) |
 
@@ -22,8 +24,10 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
 | Which light anchor for dry sand? | [ONE_SCOOP](one_scoop/ONE_SCOOP.md), sheet [TEST_SHEET](one_scoop/TEST_SHEET.pdf) | printable, 1.4 h small, 4.4 h big | print and test only with dry sand in reach (envelope 2) |
-| Does a small scoop dig in at all? | [TABLE_TEST in table_test](table_test/TABLE_TEST.md), one page: [TABLE_TEST_SHEET](table_test/TABLE_TEST_SHEET.pdf). Indoors, in a tin of salt | printable, 1.4 h | nothing yet. If somebody does it: **before** the big scoop is printed, because its result can say "do not print the big one" |
+| Does a small scoop dig in at all? | [TABLE_TEST in table_test](table_test/TABLE_TEST.md), one page: [TABLE_TEST_SHEET](table_test/TABLE_TEST_SHEET.pdf). Indoors, in a tin of salt | printable, 1.4 h | **print and test before the big scoop,** only with dry sand in reach (envelope 2). Its result can say "do not print the big one" |
 | How much pull does a stuck cart need, and does the scoop beat it? | [SAND_DAY](which_ground/SAND_DAY.md), page 1 | printable (the same scoop) | test only with dry sand in reach (envelope 2) |
+| How does the sand day run, minute by minute? | [SAND_DAY_PLAN](test_days/SAND_DAY_PLAN.md). What went wrong when both days were played through: [REHEARSAL](test_days/REHEARSAL.md) | ready | read before the sand day |
+| How much easier does a rover come out when its wheels turn? | [WHEEL_TEST](wheel_test/WHEEL_TEST.md), small, on the table. Its plate also holds the pieces of the salt test: 3.2 h for both | printable | nothing yet |
 | No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
@@ -39,11 +43,13 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
 | How does a robot set its own screw? | [CONCEPT](CONCEPT.md) | drawn | nothing |
 | A launcher under 1 kg? | [ROUND2](light_launcher/round2/ROUND2.md). Its first small test: [FIRST_HOUR](light_launcher/round2/FIRST_HOUR.md). The study before it: [LIGHT_LAUNCHER](light_launcher/LIGHT_LAUNCHER.md) | drawn, first small piece printable | nothing. No spring before the police have answered |
+| The hand winch alone pulls a stuck cart? | [WINCH_RESCUE](winch_rescue/README.md) | printable, 1.9 h, needs launcher plate 1 | nothing yet |
 | Stop today's launcher and take a shorter way? | [HALF_WAY](light_launcher/HALF_WAY.md) | idea | nothing before 15 January |
 | Print today's launcher faster? | [FASTER](faster_print/FASTER.md): choose "Bambu PLA Basic" if the roll says so. The plates and their order stay as in [START_HERE](../build/START_HERE.md) | printable | nothing (it is in the sheets) |
-| Settings, time and weight of each print file? | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), faults found in the files: [FINDINGS](faster_print/attack/FINDINGS.md). **When** to print what: the envelopes decide, not this page | printable | look here if Bambu Studio shows another number |
+| Settings, time and weight of each print file? | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), all files in [one zip](faster_print/Print_these_next.zip), faults found in the files: [FINDINGS](faster_print/attack/FINDINGS.md). **When** to print what: the envelopes decide, not this page | printable | in envelope 1. Now only numbers 1 and 2, number 3 if the printer is free |
 | The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (envelope 5) |
 | Does anybody need this? | [CASES](who_gets_stuck/CASES.md): 25 stuck robots, only 3 in loose soil. One page: [WHO_GETS_STUCK](who_gets_stuck/WHO_GETS_STUCK.pdf) | read from public pages | nothing. Read before you talk to judges |
+| What would have helped these 25 robots? | [WHAT_WOULD_HELP](who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md) | one person's judgement | nothing. A question to think about, not a plan |
 | Moon and Mars? | [MOON_MARS](moon_mars/MOON_MARS.md), one page: [JUDGE_SUMMARY](moon_mars/JUDGE_SUMMARY.md) | idea | nothing |
 | A small Moon model on the table? (Not the salt test above, it only has the same name) | [TABLE_TEST in moon_mars](moon_mars/table_test/TABLE_TEST.md) | printable, 5.2 h | nothing yet |
 

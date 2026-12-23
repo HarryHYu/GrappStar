@@ -15,14 +15,16 @@
 
 **Next film shot:** shot 2, one drill with its motor, same ground, same push. Then shot 4, the whole dart.
 
+**Where the sheets are.** Garden pull test: envelope 1, sheets 6 and 7. Rod test (NAIL_TEST): envelope 1, sheet 8. Dart dry and leg by hand: envelope 3, sheets 1 and 2. T1 and T2: envelope 6, sheets 5 and 6. Wiring: `kedge/pack_v37/wire_guide.html`, bench test: `firmware/dart/BENCH_TEST.md`. **Any battery: first the battery card (envelope 6, sheet 4), an adult beside you. In the dart only after all 12 ticks on envelope 6, sheet 3.** Shots 0 to 4: `docs/report/FILMING_PLAN_2.pdf`. Print files: envelope 1, sheet 10.
+
 | Day | What you do | Hours | Printer |
 |---|---|---|---|
 | 24 Dec | drill test, film it (shot 0); photos. An adult sends the letter to the police | 1.5 | garden plate, about 5 h; then white card, 1 h |
 | 25 to 26 Dec | rest | 0 | |
 | 27 Dec | 10 tries at 45 degrees and 10 flat, 150 g; rod test on the same spots (NAIL_TEST) | 2 | soft parts, 40 min |
-| 28 Dec | garden pull test, rounds 1 to 15: 30 pulls (shot 1) | 2 | |
+| 28 Dec | garden pull test, rounds 1 to 15: 30 pulls (shot 1). Two hours are tight: stop after a whole round, the rest goes on the next garden day | 2 | |
 | 29 Dec | **write:** Conrad, how it works, 1.25 h. Two wires on a drill motor, 0.75 h | 2 | |
-| 30 Dec | garden pull test, rounds 16 to 20: 20 pulls, type the numbers in | 2 | |
+| 30 Dec | garden pull test: what is left, then rounds 16 to 20 (20 pulls). Type the numbers in | 2 | |
 | 31 Dec | **write:** how it works, again, 1 h. One drill with its motor, T1 part A (shot 2), 1 h | 2 | |
 | 1 Jan | free | 0 | |
 | 2 Jan | **write:** tests and progress, 2 h. Dart dry, file the two rear corners, leg by hand (shot 3), 2 h | 4 | |

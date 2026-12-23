@@ -284,12 +284,18 @@ def test_sheet_numbers_on_today_and_the_covers():
     c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
     assert f"envelope 1, sheet {n('1', 'Does_one_drill_bite')}" in c["2"] and n("2", "Plan_YES_it_bites") == 2 and "sheet 2, 3 or 4" in c["2"]
     assert f"(sheet {n('2', 'Four_new_drill_ends')})" in c["2"] and f"sheets {n('2', 'One_scoop_for_dry_sand')} and {n('2', 'If_you_can_get_to_dry_sand')}" in c["2"]
+    assert f"salt test in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})" in c["2"] and f"sheet {n('1', 'What_to_print_next')} shows all" in t.lower()
+    assert f"days for sheets {n('1', 'Garden_test')}, {n('1', 'Garden_test_form')} and {n('1', 'How_hard_is_the_ground')}" in c["1"] and f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}" in c["1"]
+    for p in ("YES", "HALF", "NO"):          # the plans say in which envelope a sheet lies
+        q = text(f"docs/report/after_the_drill_test/PLAN_{p}.pdf")
+        assert f"envelope 1, sheets {n('1', 'Garden_test')} and {n('1', 'Garden_test_form')}." in q and f"envelope 1, sheet {n('1', 'How_hard_is_the_ground')}." in q and f"Print files: envelope 1, sheet {n('1', 'What_to_print_next')}" in q, p
+        assert p == "NO" or (f"envelope 6, sheets {n('6', 'One_drill_in_the_soil')} and {n('6', 'Pull_the_dart_out')}." in q and f"envelope 6, sheet {n('6', 'Before_the_first_battery')}." in q and f"battery card (envelope 6, sheet {n('6', 'Battery_card')})" in q), p
     assert f"only sheet {n('3', 'Start_the_launcher')}" in c["3"] and f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_launcher_by_hand')}" in c["3"]
     assert f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})" in c["6"] and "open envelope 5" in c["4"]
 
 
 def test_envelope_1_is_the_first_week_and_nothing_else():
-    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 9
+    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 10
     days = " ".join(text(f"docs/report/after_the_drill_test/PLAN_{n}.pdf") for n in ("YES", "HALF", "NO"))
     assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[0]["files"])
 
@@ -332,7 +338,7 @@ def test_the_map_of_papers_is_complete():
     papers = [f[len(d):] for f in tracked()[0] if f.startswith(d) and f.endswith(".md") and not re.search(r"/src/|\.tpl\.md$|/sums/|README\.md$|ABSTRACT_POSTER", f)]
     assert len(papers) > 30
     missing = [f for f in papers if f"]({f})" not in m]
-    assert not missing, ("not in the map", missing)
+    assert not missing, f"TO DO, one minute: open docs/next_version/README.md and add one table line (question, link to your paper, state, what the student does) for {missing}. Nothing else is wrong with your work."
     for f in ("anchor_c/ANCHOR_C.md", "anchor_a/ANCHOR_A.md", "anchor_a/LIGHT_SET.md", "tests/WEEKEND_TEST.md"):
         if os.path.exists(R(d + f)):
             assert re.search("replaced", open(R(d + f), encoding="utf-8").read()[:900], re.I), f

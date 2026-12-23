@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 10:42 Sydney time from commit `9b9425d6`.
+Built 2026-12-24 10:50 Sydney time from commit `97c6445a`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -20,6 +20,8 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 **Today: read only [`TODAY.pdf`](TODAY.pdf) and do what it says. All sheets you need lie in one folder, [`docs/student`](../student). This page is for looking things up.**
 
 **Which plate may be printed?**
+
+**The easy way: one folder with the next twelve prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
 
 | Plate | Now? |
 |---|---|

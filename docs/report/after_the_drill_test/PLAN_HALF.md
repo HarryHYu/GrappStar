@@ -11,11 +11,13 @@
 | Print next | Do NOT print |
 |---|---|
 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g. Today's end, the thin core, the two cutting lips, the wire. Two sums say the thin core gets in better | **the strong black dart parts:** they have today's drill |
-| road B, only if you can get to dry sand: the scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates 2 to 7:** the next anchor may need another launcher. On free nights the key test (50 minutes) and plate 1 (the winch) at most |
+| road B, only if you can get to dry sand: **first the salt plate** (sheet 6), 1.4 h. The small scoop digs in? Then the big scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates 2 to 7:** the next anchor may need another launcher. On free nights the key test (50 minutes) and plate 1 (the winch) at most |
 
 **The story.** Conrad: "In a dug bed it went in __ of __ times, in ordinary ground __ of __. We measured why: the ground pushes back with __ kilos on a thin rod. We drew a new end: __ of __." Diamond: "Our drill only went into soft soil. We measured why, and tested a new end." **Tell it also if the new end is not better.** "Changed" only if the new one is in the picture.
 
 **Next film shot:** the ends side by side, same push, same ground, order drawn from a cup.
+
+**Where the sheets are.** Garden pull test: envelope 1, sheets 6 and 7. Rod test (NAIL_TEST): envelope 1, sheet 8. New drill ends: sheet 5 here. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Drill with a motor (T1), T2: envelope 6, sheets 5 and 6. Wiring: `kedge/pack_v37/wire_guide.html`, bench test: `firmware/dart/BENCH_TEST.md`. **Any battery: first the battery card (envelope 6, sheet 4), an adult beside you. In the dart only after all 12 ticks on envelope 6, sheet 3.** Shots 0 to 4: `docs/report/FILMING_PLAN_2.pdf`. Print files: envelope 1, sheet 10.
 
 | Day | What you do | Hours | Printer |
 |---|---|---|---|
@@ -23,12 +25,12 @@
 | 25 to 26 Dec | rest | 0 | |
 | 27 Dec | the lowest push that said yes, 10 times; rod test in both grounds (NAIL_TEST): the "why" | 2 | four drill ends, 1.9 h |
 | 28 Dec | the ends, 150 g in ordinary ground, 5 tries each, depth after 10, 20, 40 turns. Time left: 300 g | 2 | |
-| 29 Dec | **write:** Conrad, how it works, 1.25 h. Type the numbers in, 0.5 h | 1.75 | road B: scoop, 4.4 h |
-| 30 Dec | garden pull test, rounds 1 to 15: 30 pulls (shot 1) | 2 | |
-| 31 Dec | **write:** how it works, again, 1 h. Rounds 16 to 20: 20 pulls, 1 h | 2 | soft parts, 40 min |
+| 29 Dec | **write:** Conrad, how it works, 1.25 h. Type the numbers in, 0.5 h | 1.75 | road B: salt plate, 1.4 h |
+| 30 Dec | garden pull test, rounds 1 to 15: 30 pulls (shot 1). Two hours are tight: stop after a whole round, the rest goes on the next garden day | 2 | |
+| 31 Dec | **write:** how it works, again, 1 h. Then 1 h: road B the salt test, road A more garden rounds | 2 | soft parts, 40 min; B: scoop, 4.4 h, if it dug in |
 | 1 Jan | free | 0 | |
 | 2 Jan | **write:** tests and progress, 2 h. Dart dry, leg by hand (shot 3), 2 h | 4 | |
-| 3 to 4 Jan | **A:** wire the dart, bench test. **B:** no wiring: the best end with a motor (shot 2), then, with dry sand in reach, the sand test. 3 h a day are enough for B | 4 | |
+| 3 to 4 Jan | **A:** wire the dart, bench test. **B:** no wiring: garden rounds up to 20, the best end with a motor (shot 2), then, with dry sand in reach, the sand test. | 4 | |
 | 5 Jan | A: until 3 pm the dart in a bed dug today (shot 4), else shot 3. Then cut the film | 4 | |
 | 6 Jan | read all answers aloud and rewrite, 3 h, all together; finish the film, 1 h. **6 pm: go or no go for Conrad** | 4 | |
 | 7 Jan | helper checks length and link; hand in and pay | 2 | |
@@ -40,6 +42,6 @@
 | 13 Jan | repair and hand in, all together | 3 | |
 | 14 to 15 Jan | reserve, 15 is the last day for Diamond | 1 | |
 
-**Changed on 24 December:** the older scoop in two parts and its bonus test in settled soil are taken out. The new scoop is one piece and only for **dry sand**. Our own sums say it slides on lawn and settled soil. No dry sand in reach? Leave it out, nothing else waits for it.
+**Changed on 24 December:** the older scoop in two parts and its bonus test in settled soil are taken out. The new scoop is one piece and only for **dry sand**. Our own sums say it slides on lawn and settled soil. No dry sand in reach? Leave salt test and scoop out, nothing else waits for them.
 
 **The one thing that can still go wrong: the bed changes.** Dug today it is soft, after a week or rain it is another soil. Dig on the same day, and show both grounds in the film, never only the good one.

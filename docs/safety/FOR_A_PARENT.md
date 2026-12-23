@@ -21,7 +21,7 @@ Everything here comes from the project's own papers. State of 24 December 2026.
 <!-- widths 24 76 -->
 | When | What |
 |---|---|
-| **Now** | Fill in the letter to the police and send it. Say which ground may be used: no pipes or cables below. |
+| **Now** | Fill in the letter to the police and send it. Show a spot for the drill test today (5 cm deep, no pipes or cables below). Order the free plans at byda.com.au for the garden test, that takes some days. |
 | **At a test on sand** | Be there all the time. |
 | **Whenever a battery is charging** | Be at home and awake. Somebody awake stays in the room. Never at night. |
 | **Before the first spring** | Read the police's answer. Check and sign the risk form. Fill in the emergency card. Find private ground, 20 x 10 m, and the owner's yes. |
@@ -34,4 +34,4 @@ Everything here comes from the project's own papers. State of 24 December 2026.
 - If the drills get into real soil at all. Our sums disagree. The first test, 20 minutes by hand, shows it.
 - If the launcher works and stays safe as calculated. The real springs, the brake and the electronics are not tested yet.
 
-**You can say yes in steps.** Yes to envelopes 1 to 3 is not a yes to springs. More to read: the hazard analysis (HAZARD_ANALYSIS in docs/safety, 4 pages) and the risk form (envelope 5).
+**You can say yes in steps.** Yes to envelopes 1 to 3 is not a yes to springs. More to read: the hazard analysis (HAZARD_ANALYSIS in docs/safety, 5 pages) and the risk form (envelope 5).

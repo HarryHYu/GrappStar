@@ -8,21 +8,19 @@ No battery, no springs, no soldering. **The launcher waits: envelope 3.**
 
 ![Which way to turn the drill](today/bite.png)
 
-Take one printed drill of the dart, a ruler, a phone. No motor.
+One loose drill from the big dart plate, brim cut off. No motor. **Where? An adult shows you a spot without cables or pipes, or use a bucket of garden soil.**
 
-Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.
+Point on the ground, drill leaning about 45 degrees. Push a little (150 g on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it, ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.
 
-The sheet with the table: `docs/next_version/drill_bite/BITE_TEST.pdf`
+The table is on sheet 4, `BITE_TEST`. Start with its lines for 150 g.
 
 ### 2. Print the garden plate
 
 ![The eight pieces for the garden test](today/garden_pieces.png)
 
-File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`
+File: `01_garden_pieces.3mf` in `docs/next_version/faster_print/Print_these_next.zip`. Sheet 10 shows all files. **Open as project**, change nothing, slice, print.
 
-Drag it into Bambu Studio and choose **Open as project**. All settings are inside: turn nothing, change nothing. Check: plain PLA, inside 100 %. Print.
-
-About 5 hours and 185 g. (15 % grid also works: 3.7 hours, 121 g.)
+PLA, about **5 h 05 and 185 g**. More than a quarter off? Stop, send a photo.
 
 ### 3. While it prints: one photo, five things, one ruler
 
@@ -36,9 +34,9 @@ About 5 hours and 185 g. (15 % grid also works: 3.7 hours, 121 g.)
 
 ![The motor lies in the card](today/motor_in_card.jpg)
 
-File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, 0.2 mm, no supports, 1 hour.
+File: `02_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 5.
 
-1. Unplug the motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
+1. Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
 2. Lay the motor in the card, open side up. The four big corner holes stay free.
 3. Photos from 40 cm, no flash, the whole card in the picture: from above, from the left, from the front. Do not move anything in between.
 4. Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card.
@@ -53,8 +51,6 @@ File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, 0.2 mm, no s
 
 **Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Next dry afternoon: the garden test, sheet 6 in this folder. Read sheet 3 first. Adult: sheets 1 and 9.
-
-Drill test done? Envelope 2 says how it goes on.
+Drill test done? Envelope 2 says how it goes on and names the day of the garden test, sheet 6 in this folder. Read sheet 3 first. Adult: sheets 1 and 9.
 
 Printing times are calculated. The pictures are drawn by a computer.

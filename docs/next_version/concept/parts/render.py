@@ -83,7 +83,7 @@ class Scene:
         c = bpy.data.cameras.new("c"); o = bpy.data.objects.new("c", c); s.sc.collection.objects.link(o); s.sc.camera = o; c.lens = lens; c.clip_end = 20000; c.clip_start = 5; o.location = frm; o.rotation_euler = (V(tgt) - V(frm)).to_track_quat("-Z", "Y").to_euler()
         if ortho: c.type = "ORTHO"; c.ortho_scale = ortho
     def label(s, txt, p, at): s.labels.append((txt, p, at))
-    def shoot(s, out, W=1600, H=1200, title="", quick=False, samples=40):
+    def shoot(s, out, W=1600, H=1200, title="", quick=False, samples=28):
         sc = s.sc; sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 16 if quick else samples; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5; sc.render.threads_mode = "AUTO"
         k = .5 if quick else 1; sc.render.resolution_x, sc.render.resolution_y = int(W*k), int(H*k); sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = .3; sc.render.filepath = out + ".png"
         bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True)
@@ -125,7 +125,7 @@ def section(s, q, o):
     s.rope(SEAT_DOCK, MAST, MAST); s.box(-900, 900, 0, 900, -200, 0, s.earth("top", (.10, .085, .045), (.17, .20, .075), .035, .5)); s.box(-900, 900, -.5, 0, -200, 0, s.earth("side", (.13, .070, .035), (.25, .145, .075), .02, .6)); s.box(-1500, 1500, 420, 430, -300, 900, "body")
     s.light((0, 0, 130), .5, strength=1.1); s.cam((-60, -900, 200), (12, 0, 128), 85)
     p = lambda x, z: mp((x, 0, z), SEAT_DOCK); L = s.label
-    L("top pulley", p(P_X + 14, P_Z + 10), (.80, .12)); L("screw motor", mp((0, CD, 85), SEAT_DOCK), (.14, .22)); L("blue cup turns,\nhollow for the line", p(-9.5, 20), (.13, .40)); L("ball head of the screw,\ntwo steel pins", p(-11, -9), (.13, .53)); L("orange funnel does not turn", p(-34, -36), (.15, .66)); L("steel ring, the line\nruns over it in a pull", p(R_MOUTH + 2, FUN_Z), (.83, .57)); L("line in the open slot", (1, 0, 70), (.83, .73)); L("eye at the ground line", (0, 0, EYE_Z), (.83, .87)); L("fork", mp((-50, 30, 76)), (.12, .80))
+    L("top pulley", p(P_X + 14, P_Z + 10), (.80, .12)); L("screw motor", mp((0, CD, 85), SEAT_DOCK), (.14, .22)); L("blue cup turns,\nhollow for the line", p(-9.5, 20), (.13, .40)); L("ball head of the screw,\ntwo steel pins", p(-11, -9), (.13, .53)); L("orange funnel does not turn", p(-34, -36), (.15, .66)); L("steel ring, the line\nruns over it in a pull", p(R_MOUTH + 2, FUN_Z), (.83, .57)); L("line in the open slot", mp((3, 0, 62)), (.83, .73)); L("eye at the ground line", (0, 0, EYE_Z), (.83, .87)); L("fork", mp((-50, 30, 76)), (.12, .80))
     s.shoot(o, title="Cut open: the line runs through the drive", quick=q)
 def exploded(s, q, o):
     seat = 330; c = -110; up = dict(steel_ring=-190, funnel=-140, cup=-70, bearing_1=-8, gear_big=22, gear_small=22, housing=75, bearing_2=140, pulley_top=175, pulley_top_axle=175, screwmotor_gearbox=190, screwmotor_can=190, screwmotor_encoder=190)
@@ -135,9 +135,9 @@ def exploded(s, q, o):
     mv.update({k: (330, 0, 0) for k in ("slide_rod_low", "slide_rod_high", "end_block_L")}, end_block_R=(330, -45, 0), drum=(320, 0, 150), line_on_drum=(320, 0, 150), pawl=(320, -20, 215), pawl_servo=(320, 0, 250), drum_bearing=(320, 60, 150), drum_axle=(320, 60, 150), winchmotor_gearbox=(320, -70, 150), winchmotor_can=(320, -70, 150), winchmotor_encoder=(320, -70, 150))
     for k, v in s.I.items(): s.stl(k, T(*mv[v["name"]]))
     s.light((0, 0, 330), .9, bg=(.80, .86, .93), strength=.45); s.cam((-900, -2300, 1000), (15, 0, 335), 76); L = s.label; m = lambda n, x, y, z: tuple(np.array(mv[n]) + (x, y, z))
-    L("steel core\nwith eye", m("rod", 0, -5, -120), (.055, .60)); L("neck with slot", m("neck", 0, -12, 60), (.09, .12)); L("two steel pins", m("pins", 0, -20, 126), (.25, .05)); L("thread,\ntwo printed pieces", m("thread_low", -12, 0, -250), (.12, .86))
+    L("steel core\nwith eye", m("rod", 0, -5, -120), (.055, .60)); L("neck with slot", m("neck", 0, -12, 60), (.09, .12)); L("two steel pins", m("pins", 0, -20, 126), (.25, .05)); L("thread,\ntwo printed pieces", m("thread_low", 5, -14, -250), (.215, .89))
     L("screw motor", m("screwmotor_can", -5, 28, 75), (.36, .12)); L("top pulley", m("pulley_top", 40, 0, 66), (.52, .16)); L("carriage", m("housing", 0, -30, 8), (.30, .37)); L("gears", m("gear_big", -20, -8, 21), (.29, .48)); L("cup, turns\nthe screw", m("cup", -20, -15, -10), (.29, .60)); L("funnel", m("funnel", -25, -25, -36), (.30, .73)); L("steel ring", m("steel_ring", -10, -35, -44), (.31, .83))
-    L("springs lift\nthe carriage", m("spring_spools", 62, -20, 630), (.71, .07)); L("two carbon rails", m("rail_R", 50, -44, 430), (.67, .27)); L("fork, with\nfoot roller", m("foot", -50, -58, 76), (.44, .94)); L("back plate", m("plate", 66, -45, 130), (.68, .88)); L("side slide", m("slide_rod_low", 84, -40, 104), (.90, .86)); L("winch motor", m("winchmotor_can", 95, -90, 262), (.80, .60)); L("drum, 10 m line,\nratchet", m("drum", 95, 0, 272), (.91, .36)); L("pawl and\nsmall servo", m("pawl_servo", 78, 40, 290), (.90, .17))
+    L("springs lift\nthe carriage", m("spring_spools", 62, -20, 630), (.71, .07)); L("two carbon rails", m("rail_R", 50, -44, 430), (.67, .27)); L("fork, with\nfoot roller", m("foot", -50, -58, 76), (.44, .94)); L("back plate", m("plate", 66, -45, 130), (.68, .88)); L("side slide", m("slide_rod_low", 84, -40, 104), (.90, .86)); L("winch motor", m("winchmotor_can", 95, -90, 262), (.93, .49)); L("drum, 10 m line,\nratchet", m("drum", 95, 0, 272), (.91, .36)); L("pawl and\nsmall servo", m("pawl_servo", 78, 40, 290), (.90, .17))
     s.shoot(o, title="All parts", quick=q)
 def panel(s, q, o, cam, title, W=800, H=700, sm=32): s.cam(*cam); s.shoot(o, W, H, title, q, sm)
 CLOSE = ((-560, -520, 470), (-5, 0, 110), 62)

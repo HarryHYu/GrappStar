@@ -29,6 +29,7 @@ except ImportError as e:
 
 H = os.path.dirname(os.path.abspath(__file__)); OUT = H + "/my_films"; NAME = dict(long="my_film_4_minutes.mp4", short="my_film_55_seconds.mp4")
 KEYS = list(r.SHOT); LET = {chr(65 + i): k for i, k in enumerate(KEYS)}; PIC = (".png", ".jpg", ".jpeg")
+SPARE = {chr(65 + len(KEYS) + i): k for i, k in enumerate(r.SAND)}
 EXT = PIC + (".mov", ".mp4", ".m4v", ".mkv", ".webm", ".avi", ".3gp")
 BOX = (1920, 910)                                      # the picture ends above the words, so that no ruler and no scale is hidden
 LOUD = -18.0
@@ -38,7 +39,7 @@ def name_of(fn):
     """'D_take2.mov' -> ('D', 2, 0). Not one of ours: None"""
     s = os.path.splitext(fn)[0].strip(); t = re.search(r"[ _-]*turn[ _-]*(90|180|270)", s, re.I); turn = int(t[1]) if t else 0
     s = s[:t.start()] + s[t.end():] if t else s
-    m = re.fullmatch(r"(?:shot[ _-]*)?([A-Na-n])(?:[ _-]*\(?(?:take|t)?[ _-]*(\d{1,2})\)?)?", s, re.I); return (m[1].upper(), int(m[2]) if m[2] else None, turn) if m else None
+    m = re.fullmatch(r"(?:shot[ _-]*)?([A-Qa-q])(?:[ _-]*\(?(?:take|t)?[ _-]*(\d{1,2})\)?)?", s, re.I); return (m[1].upper(), int(m[2]) if m[2] else None, turn) if m else None
 
 
 def voice_of(f):
@@ -51,7 +52,7 @@ def marks(folder):
     for f in sorted(os.listdir(folder)):
         if not f.lower().endswith(".txt") or f == "WORDS.txt" or f.startswith("."): continue
         for l in open(os.path.join(folder, f), encoding="utf-8-sig", errors="replace").read().splitlines():
-            m = re.match(r"\s*Shot ([A-N]),", l)
+            m = re.match(r"\s*Shot ([A-Q]),", l)
             if m: seen = True; g = re.search(r": done, take (\d+)", l); n = re.search(r"\. Note: (.*)", l); out[m[1]] = (int(g[1]) if g else None, n[1] if n else "")
     return out, seen
 
@@ -82,6 +83,7 @@ def choose(folder):
         if voice_of(f): continue
         n = name_of(f)
         if not n: say.append(f"{f}: I do not know which shot this is. Name it by its letter, for example D_take2.mov."); continue
+        if n[0] in SPARE: say.append(f"{f}: shot {n[0]} has no place in the films yet. To use it, name it like the card it replaces, for example J."); continue
         p = probe(os.path.join(folder, f))
         if not p: say.append(f"{f}: cannot be opened as a film or is shorter than half a second, left out."); continue
         have.setdefault(n[0], []).append(dict(file=f, path=os.path.join(folder, f), take=n[1], turn=n[2], **p))

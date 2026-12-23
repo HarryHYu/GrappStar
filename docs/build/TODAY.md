@@ -1,6 +1,6 @@
 # Today: one drill, two prints, five photos
 
-**First: one printed drill in the garden, 10 minutes, by hand. Then start a print.**
+**First: one printed drill in the garden, 20 minutes, by hand. Then start a print.**
 
 No battery, no springs, no soldering, no measuring. **Print no launcher part today.**
 
@@ -10,7 +10,7 @@ No battery, no springs, no soldering, no measuring. **Print no launcher part tod
 
 Take one printed drill of the dart, a ruler and a phone. No motor, no wires.
 
-Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale), make 10 slow turns (two dents: right, one dent: left), let go, 3 more turns. Film it with the ruler beside it. **3 cm deep or more: yes.**
+Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.
 
 The sheet with the table: `docs/next_version/drill_bite/BITE_TEST.pdf`
 

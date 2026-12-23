@@ -31,11 +31,11 @@ def words():
         assert w in g_md, ("the guide of the garden test has changed", w)
     now = dict(
         title="Today: one drill, two prints, five photos",
-        lead="First: one printed drill in the garden, 10 minutes, by hand. Then start a print.",
+        lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
         lead2="No battery, no springs, no soldering, no measuring. **Print no launcher part today.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
                ["Take one printed drill of the dart, a ruler and a phone. No motor, no wires.",
-                "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale), make 10 slow turns (two dents: right, one dent: left), let go, 3 more turns. Film it with the ruler beside it. **3 cm deep or more: yes.**",
+                "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
                 f"The sheet with the table: `{BITE}`"]),
               ("Print the garden plate", ("garden_pieces.png", "The eight pieces for the garden test"),
                [f"File: `{GARDEN}`", "Open it in Bambu Studio. Printer X2D, 0.4 nozzle, plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports. Turn nothing. Print.",

@@ -265,6 +265,12 @@ def test_as_many_motor_photos_on_both_sheets():
         assert re.search(r"four (motor )?photos", t) and "lifts out easily, a fifth" in t, f
 
 
+def test_today_asks_for_the_same_drill_test():
+    a, b = (" ".join(text(f).split()) for f in ("docs/build/TODAY.pdf", "docs/next_version/drill_bite/BITE_TEST.pdf"))
+    for w in ("40 turns", "ast 2 cm and still going", "150 g", "20 minutes", "ever push harder than 1 kg"):
+        assert w in a and w in b, w
+
+
 def test_no_old_words():
     for f in SHEETS:
         t = text(f)

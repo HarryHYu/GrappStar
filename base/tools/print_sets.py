@@ -1,4 +1,4 @@
-"""The whole launcher on as few plates as possible (24 Dec 2026, Harry: "i think we can fit everything onto one plate").
+"""The whole launcher on as few plates as possible (24 Dec 2026, the builder's wish).
 
 The stages (tools/stages.py) stay the way to TEST the machine step by step. This makes the same parts in the fewest files:
 

@@ -411,14 +411,14 @@ TRACK_CORR = 2.0         # consecutive horizon samples are correlated (wobble): 
 # attack swing, together with the end-near-level and stay-up checks (eval_realistic: no false cut in 48 flights)
 POST_IMPACT_RISE_DEG = 15.0
 # Table muzzle speed prior. dart-physics: shot to shot spread about 1 percent, 2 percent with cock position and line
-# drag scatter; the table itself (a model) may be off by more until Harry's tape shots set table_scale: 8 percent.
+# drag scatter; the table itself (a model) may be off by more until the builder's tape shots set table_scale: 8 percent.
 PRIOR_SIGMA = 0.08
 TUNABLE = ("VID_T_LATE", "VID_T_EARLY", "VID_IMPACT_LATE_TYP", "TRACK_SIGMA_DEG", "POST_IMPACT_RISE_DEG",
            "PRIOR_SIGMA")
 
 
 def tuning_path() -> str:
-    """jetson/calib/flight_tuning.json: values re-learned on Harry's own shots (python3 -m grappstar learn flight)."""
+    """jetson/calib/flight_tuning.json: values re-learned on the builder's own shots (python3 -m grappstar learn flight)."""
     import os
     return os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "calib",
                                          "flight_tuning.json"))

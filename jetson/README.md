@@ -95,7 +95,7 @@ On the Jetson:
 
 ```bash
 cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/HarryHYu/GrappStar.git
+GIT_LFS_SKIP_SMUDGE=1 git clone <address of this project> GrappStar
 cd GrappStar
 git checkout dart-v1
 cd jetson

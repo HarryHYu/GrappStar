@@ -3,13 +3,13 @@ import csv, os, sys
 import numpy as np
 from design import *
 from draw import plan
-def make(ratio=.90, seed=7, out="invented", strips=STRIPS, sd=.25, spoil=True):
-    r = np.random.default_rng(seed); os.makedirs(out, exist_ok=True); pr = {(p["state"], int(p["width"]), int(p["depth"])): float(p["best"]) for p in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "predictions.csv")))}
-    P = plan([1 + (seed + i) % 6 for i in range(6)], strips); ss = {(s, k): r.normal(0, .15) for s in range(1, strips + 1) for k in STATES}; hs = {k: np.log(ratio) + r.normal(0, .1) for k in ss}
+def make(ratio=.90, seed=7, out="invented", strips=STRIPS, sd=.25, spoil=True, tau=.12):
+    r = np.random.default_rng(seed); os.makedirs(out, exist_ok=True); pr = {(p["state"], int(p["width"])): float(p["best"]) for p in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "predictions.csv")))}
+    P = plan([1 + (seed + i) % 6 for i in range(6)], strips); ss = {(s, k): r.normal(0, .15) for s in range(1, strips + 1) for k in STATES}; ts = {s: r.normal(0, tau) for s in range(1, strips + 1)}; hs = {k: np.log(ratio) + ts[k[0]] + r.normal(0, .1) for k in ss}
     read = []
     for p in P:
-        k = (p["strip"], p["state"]); w, d = p["width_mm"], p["depth_mm"]
-        m = np.log(pr[p["state"], w, d] * .8) if p["direction"] == "level" else np.log(4 if p["state"] == "dug" else 9)
+        k = (p["strip"], p["state"]); w = p["width_mm"]
+        m = np.log(pr[p["state"], w] * .8) if p["direction"] == "level" else np.log(4 if p["state"] == "dug" else 9)
         m += ss[k] + r.normal(0, sd) + ((hs[k] if p["direction"] == "level" else np.log(3)) if p["shape"] == "screw" else 0); kg = np.exp(m) / G; lim = kg >= p["limit_kg"]; kg = min(kg, p["limit_kg"])
         p.update(date="INVENTED", stopped_by="limit" if lim else "let go", left_out="", why_left_out="", note="")
         if spoil and p["nr"] in (17, 58): p.update(left_out="yes", why_left_out="stone or root")

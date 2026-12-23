@@ -2,7 +2,7 @@
 
 Put them in one folder, for example `data/`. Then: `python3 analyse.py data results` and `../paper/make_paper.sh ../experiment/results`.
 
-**plan.csv** is made by `draw.py`. The person who pulls has it. Fill in, beside the hole:
+**plan.csv** is made by `draw.py`. The person who pulls has it. It lists 14 strips. If only 10 are done, leave the last lines empty. After strip 5: `python3 analyse.py spread data`. Fill in, beside the hole:
 
 | Column | What to write |
 |---|---|
@@ -10,6 +10,7 @@ Put them in one folder, for example `data/`. Then: `python3 analyse.py data resu
 | stopped_by | `let go`, `limit` or `never went in` |
 | left_out | empty, or `yes` |
 | why_left_out | only one of: `stone or root`, `pin broke`, `film unreadable`, `wrong pin or depth` |
+| round_side | pegs: given by the lot. Screws: write the direction in which the round side points |
 | note | anything |
 
 Pull again after a pull was left out: copy its line to the end, new number, spare spot, new film code of three letters. Add the code to reader.csv too.

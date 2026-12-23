@@ -28,10 +28,12 @@ struct Rig {
   void tick() {
     S.step(5); B.tick(S.t);
     if (S.saveSeq != B.saveDoneSeq && (int32_t)(S.t - S.saveT) >= 20) B.saveDoneSeq = S.saveSeq;   // NVS write done
-    if (B.state != gb::S_FIRE && S.shots > shotsSeen) unordered++;
+    // a stop in the last moment of a fire: the shaft runs out and may still turn over the release (testStopAtTheRelease). That shot was ordered
+    if (B.state == gb::S_FIRE) fireT = S.t, fired = true;
+    if (B.state != gb::S_FIRE && S.shots > shotsSeen) { if (fired && S.t - fireT <= 300) lateStops++; else unordered++; }
     shotsSeen = S.shots;
   }
-  static int unordered; static uint32_t t0; int shotsSeen = 0;
+  static int unordered, lateStops; static uint32_t t0; int shotsSeen = 0; uint32_t fireT = 0; bool fired = false;
   void run(uint32_t ms) { for (uint32_t i = 0; i < ms; i += 5) tick(); }
   bool until(std::function<bool()> p, uint32_t maxMs) { for (uint32_t i = 0; i < maxMs; i += 5) { tick(); if (p()) return true; } return false; }
   bool rest() const { return B.state == gb::S_IDLE || B.state == gb::S_HOLD || B.state == gb::S_FAULT; }
@@ -53,7 +55,7 @@ struct Rig {
     return waitRest(125000) && B.state == gb::S_IDLE && B.phase == gb::PH_REST;
   }
 };
-int Rig::unordered = 0; uint32_t Rig::t0 = 0;
+int Rig::unordered = 0, Rig::lateStops = 0; uint32_t Rig::t0 = 0;
 
 static void T(const char* n) { curTest = n; printf("%s\n", n); }
 
@@ -520,6 +522,30 @@ static void testStoppedFire() {
     CHECK(R.B.takenUp || R.err("{\"id\":5,\"cmd\":\"arm\"}") == "NOT_READY", "with loose line it is not ready");
     if (part & 1) { R.run(500); Rig Q(false); CHECK(Q.B.phase == gb::PH_COCKED, "kept over a restart"); CHECK(Q.cockReady(), "cock: only what is missing"); CHECK(Q.fire() && S.shots == 1 && S.slackAtShot < 0.003 && !S.collarAtShot, "fire again: a clean shot"); }
     else { CHECK(R.cockReady(), "cock: only what is missing"); CHECK(R.fire() && S.shots == 1 && S.slackAtShot < 0.003 && !S.collarAtShot, "fire again: a clean shot"); }
+  }
+}
+
+// "stop" a few hundredths of a second before the release: the shaft still runs out. Either the launcher stays drawn and fires again, or the
+// shot goes and the program says so with a fault: it must not take the empty launcher for a drawn one
+static void testStopAtTheRelease() {
+  T("stop in the last moment of a fire: drawn, or gone and noticed");
+  for (double ms : {30.0, 50.0, 80.0}) {
+    int kept = 0, gone = 0, bad = 0; uint32_t tr = 0; std::string say;
+    auto go = [&](Rig& R) { std::string r = R.cmd("{\"id\":2,\"cmd\":\"arm\"}"); long tok = atol(r.c_str() + r.find("\"token\":") + 8);
+      R.cmd("{\"id\":3,\"cmd\":\"fire\",\"token\":" + std::to_string(tok) + "}"); };
+    { Rig R; S.inertiaMs = ms; CHECK(R.cockReady(), "ready"); uint32_t t = S.t; go(R); R.until([&] { return S.shots == 1; }, 60000); tr = S.t - t; }
+    for (int before = 200; before >= 0; before -= 10) {
+      Rig R; S.inertiaMs = ms; if (!R.cockReady()) { bad++; continue; }
+      go(R); R.run(tr - before); if (S.shots) continue;
+      R.cmd("{\"id\":4,\"cmd\":\"stop\"}"); R.run(1000);
+      if (S.shots == 0) { kept++; if (!(R.B.state == gb::S_IDLE && R.B.drawn() && R.cockReady() && R.fire() && S.shots == 1)) bad++; continue; }
+      gone++; bool f = R.B.fault == gb::F_SWITCH_DISAGREE; say = R.lastEvt("FAULT");
+      bool blind = R.err("{\"id\":5,\"cmd\":\"clear\"}") == "STILL_PRESENT" && !R.err("{\"id\":6,\"cmd\":\"arm\"}").empty();
+      bool look = R.ok("{\"id\":7,\"cmd\":\"cal\",\"what\":\"rest\"}") && R.ok("{\"id\":8,\"cmd\":\"clear\"}") && R.B.phase == gb::PH_REST;
+      if (!(f && blind && look && S.shots == 1 && S.dryFires == 0)) bad++;
+    }
+    char b[160]; snprintf(b, sizeof b, "shaft %g ms: %d times still drawn, %d times gone and noticed, %d wrong", ms, kept, gone, bad);
+    printf("    %s %s\n", b, say.c_str()); CHECK(kept > 0 && bad == 0, b);
   }
 }
 
@@ -1056,10 +1082,10 @@ int main(int argc, char** argv) {
   if (argc > 1) { std::string w = argv[1];
     if (w == "cock") testCock(); else if (w == "springs") testFewSprings(); else if (w == "stiff") testStiff(); else if (w == "chatter") testChatterAtRest(); else if (w == "cam") { testCamPlaces(); testBumpWidth(); } else if (w == "fire") testFire(); else if (w == "tow") testTow(); else if (w == "retrieve") testRetrieve();
     else if (w == "power") testPowerLoss(); else if (w == "faults") testFaults(); else if (w == "jog") { testJog(); testBenchSteps(); testPullRecipe(); } else if (w == "mission") testFullMission();
-    else if (w == "reel") testReel(); else if (w == "trips") testTowTrips(); else if (w == "cap") testTowCap(); else if (w == "idx") testIndexAngle(); else if (w == "stop") testStop(); else if (w == "creep") testCreep(); else if (w == "spread") testCockSpread(); else if (w == "wrap") testMillisWrap(); else if (w == "accident") testFireAccidents(); else if (w == "refuse") testFireRefusals(); else if (w == "stopfire") testStoppedFire(); else if (w == "falsefired") { testFalseFired(); testNoDryShotAfterDeadContact(); }
+    else if (w == "reel") testReel(); else if (w == "trips") testTowTrips(); else if (w == "cap") testTowCap(); else if (w == "idx") testIndexAngle(); else if (w == "stop") testStop(); else if (w == "creep") testCreep(); else if (w == "spread") testCockSpread(); else if (w == "wrap") testMillisWrap(); else if (w == "accident") testFireAccidents(); else if (w == "refuse") testFireRefusals(); else if (w == "stopfire") { testStoppedFire(); testStopAtTheRelease(); } else if (w == "falsefired") { testFalseFired(); testNoDryShotAfterDeadContact(); }
     printf("%d passed, %d failed\n", pass, fail); return fail ? 1 : 0; }
   testJson(); testSwitches(); testIndexAngle(); testWiperDrive(); testPersist();
-  testProtocolBasics(); testTelemetryWorstCase(); testBooting(); testCock(); testCockSpread(); testFewSprings(); testStiff(); testChatterAtRest(); testCamPlaces(); testBumpWidth(); testCockRefusals(); testFire(); testFireRefusals(); testFireAccidents(); testStoppedFire(); testNoRelease(); testFalseFired(); testNoDryShotAfterDeadContact();
+  testProtocolBasics(); testTelemetryWorstCase(); testBooting(); testCock(); testCockSpread(); testFewSprings(); testStiff(); testChatterAtRest(); testCamPlaces(); testBumpWidth(); testCockRefusals(); testFire(); testFireRefusals(); testFireAccidents(); testStoppedFire(); testStopAtTheRelease(); testNoRelease(); testFalseFired(); testNoDryShotAfterDeadContact();
   testRebound(); testJog(); testBenchSteps(); testPullRecipe(); testCreep(); testTow(); testTowTrips(); testTowCap(); testReel(); testRetrieve(); testTension(); testFaults(); testStop(); testHostTimeout();
   testPowerLoss(); testMillisWrap(); testSaveGate(); testFullMission(); testTelemetryRate();
   printf("\n%d checks, %d passed, %d failed: %s\n", pass + fail, pass, fail, fail ? "FAILURES" : "ALL PASS");

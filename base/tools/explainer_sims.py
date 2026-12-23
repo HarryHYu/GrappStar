@@ -459,7 +459,7 @@ def page_reel(K):
                   normal=[1, 0, 0], point=[float(K.drum_c[0]) + 0.01, float(K.drum_c[1]), float(K.drum_c[2])]),
         line=dict(color="#f97316", r=0.9, px=2.4),
         labels=[
-            dict(t="Drum", sub="12 m of line in a 10 mm groove", a=dict(part="winch_drum", off=[0, 4, -30]), d=[-170, 170]),
+            dict(t="Drum", sub="9 m of line in a 10 mm groove", a=dict(part="winch_drum", off=[0, 4, -30]), d=[-170, 170]),
             dict(t="Line on the drum", a=dict(part="winch_line_pack", off=[0, 0, -22]), d=[-220, -150]),
             dict(t="Collar", sub="screws in or out", a=dict(part="winch_collar", off=[0, 0, -20]), d=[60, 200], c="red"),
             dict(t="Teeth", sub="6 on the drum, 6 on the collar", a=dict(part="winch_drum", off=[0, -12, -19]), d=[150, -170]),
@@ -1399,7 +1399,7 @@ BASE_PLAIN = [
     ("winch_gear", "reeldrive", "Winch gear, 20 teeth", "On the six sided end of the winch shaft. It turns 1.5 times for each turn of the main shaft."),
     ("winch_shaft", "reel", "Winch shaft with the coarse screw", "A thick printed shaft with a very steep thread under the collar."),
     ("winch_collar", "reel", "Collar with six teeth", "Runs on the coarse screw. A soft finger holds it back a little, so backward it moves into the drum's teeth (wind) and forward out of them (the drum is free)."),
-    ("winch_drum", "reel", "Winch drum", "Holds 12 m of line in a narrow groove. The six teeth for the collar are part of it."),
+    ("winch_drum", "reel", "Winch drum", "Holds 9 m of line in a narrow groove (there is room for 12). The six teeth for the collar are part of it."),
     ("winch_line_pack", "reel", "Line on the drum", "The 1 mm line wound in the drum's groove, shown half full."),
     ("winch_finger_collar", "reel", "Soft finger on the collar", "A small soft part that rubs on the collar, so the collar lags behind the shaft."),
     ("winch_finger_drum", "reel", "Soft finger on the drum", "The same part again. It rubs on the drum's rim as a light brake, so no loose loops form."),

@@ -112,7 +112,9 @@ once, nothing moves. **Treat the launcher as loaded from the moment `cock` is se
 
 `fire` does not shoot at once: it draws the last 14 degrees to full draw, winds the line tight there, and then runs forward
 through the play to the release. **The shot comes about 11 s after the command** (up to 30 s when the count was far off). With one
-spring or rubber bands about 20 s, in a stiff mechanism up to two minutes; after 120 s it gives up with a fault. `stop` works until the shot.
+spring or rubber bands about 20 s, in a stiff mechanism up to two minutes; after 120 s it gives up with a fault. `stop` works until the shot, but not in the very last moment: the shaft
+runs out for a few hundredths of a second, so a `stop` less than 0.2 s before the release may come too late and the dart still flies.
+The program then shows the fault `SWITCH_DISAGREE` ("SW_HOME closed while cocked"): go and look, `cal rest`, `clear`.
 
 ### `reel`, `tow`, `retrieve`
 

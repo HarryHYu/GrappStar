@@ -16,7 +16,7 @@ Read it out loud before the first shot. Every number is calculated, nothing has 
 3. Call **"Shot"**. By hand it flies in the last push. With the motor it flies about 10 seconds after the click, sometimes up to 2 minutes.
 4. **Nothing flies? Nobody moves for 2 minutes.** Then press STOP, pull the fuse plug with the string, take the emergency card, box 4.
 5. **It flew, but the screen does not say so?** No new command. STOP, plug out, go and look from behind first. A contact is broken.
-6. Anybody may shout **"Stop"**. Then nobody touches anything until the adult says so.
+6. Anybody may shout **"Stop"**. Then nobody touches anything until the adult says so. STOP can come too late by a blink: stay behind for 10 more seconds.
 
 ## After every shot
 

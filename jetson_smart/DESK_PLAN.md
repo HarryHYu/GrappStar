@@ -15,7 +15,7 @@ cd ~/GrappStar && git pull && cd jetson_smart
 **3. Start.**
 
 ```bash
-python3 -m smart_rover demo
+python3 start.py demo
 ```
 
 **4. Play (5 min).**
@@ -24,7 +24,7 @@ python3 -m smart_rover demo
 |---|---|
 | nothing, camera stands still | LOOK, then **STUCK** (red) after about 2 s |
 | push the book slowly and evenly forward, a hand's width each second | **MOVING** (green), yellow arrows |
-| stop pushing | **STUCK** after about 2 to 4 s |
+| stop pushing | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
 | cover the lens with your hand | **CANNOT TELL** (grey) after about 1 s |
 
 `q` ends, `f` switches full screen.
@@ -36,7 +36,7 @@ python3 -m smart_rover demo
 | If | Then |
 |---|---|
 | NO CAMERA | USB plug out and in again. Other camera programs closed. It keeps looking by itself |
-| the wrong camera | `python3 -m smart_rover demo --camera 1` (or 0, 2) |
+| the wrong camera | `python3 start.py demo --camera 1` (or 0, 2) |
 | CANNOT TELL all the time | more light, a cloth with more pattern |
 | STUCK while you push | push faster, or tilt the camera lower. Other height? Add `--height 0.12` |
 | "I find no monitor" | type it on the Jetson's own screen, not over ssh |

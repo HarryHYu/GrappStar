@@ -22,6 +22,11 @@
   "standing, seen speed m/s, 95 % below": 0.0283,
   "highest chance of stuck while driving": 0.998,
   "false alarms": 0,
+  "webcam alone: false alarms": 0,
+  "webcam alone: pictures called": {
+   "standing": 49,
+   "moving": 838
+  },
   "spliced (real standing pictures, made-up wheel speed)": [
    {
     "from_s": 0.0,
@@ -56,6 +61,11 @@
   "standing, seen speed m/s, 95 % below": 0.0126,
   "highest chance of stuck while driving": 0.997,
   "false alarms": 0,
+  "webcam alone: false alarms": 0,
+  "webcam alone: pictures called": {
+   "standing": 71,
+   "moving": 569
+  },
   "spliced (real standing pictures, made-up wheel speed)": [
    {
     "from_s": 0.0,
@@ -88,8 +98,13 @@
    ]
   },
   "standing, seen speed m/s, 95 % below": 0.0128,
-  "highest chance of stuck while driving": 0.816,
+  "highest chance of stuck while driving": 0.82,
   "false alarms": 0,
+  "webcam alone: false alarms": 0,
+  "webcam alone: pictures called": {
+   "standing": 66,
+   "moving": 400
+  },
   "spliced (real standing pictures, made-up wheel speed)": [
    {
     "from_s": 0.0,
@@ -124,6 +139,11 @@
   "standing, seen speed m/s, 95 % below": 0.0113,
   "highest chance of stuck while driving": 0.049,
   "false alarms": 0,
+  "webcam alone: false alarms": 0,
+  "webcam alone: pictures called": {
+   "standing": 40,
+   "moving": 439
+  },
   "spliced (real standing pictures, made-up wheel speed)": [
    {
     "from_s": 0.0,

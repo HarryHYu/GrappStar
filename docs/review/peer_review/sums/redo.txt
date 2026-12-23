@@ -1,0 +1,30 @@
+ 1 same  | pull of a peg 16 x 100, soil left alone | theirs 67.6 N | mine 73.8 N
+ 2 DIFFERS | pull of a peg 16 x 50, dug | theirs 7.5 N | mine 8.5 N
+ 3 same  | ratio core / outside, mean of all sizes | theirs 0.81 | mine 0.81 (single sizes 0.78 to 0.85)
+ 4 same  | powers of depth and width | theirs 1.56 and 0.6 | mine 1.55 and 0.59
+ 5 same  | big plan, scatter 25 %, 6 strips, chance for x1.25 | theirs 81 % | mine 82 %
+ 6 same  | one morning, scatter 28 %, 12 rounds: range and chance for x1.5 | theirs x/ 1.29, 88 % | mine x/ 1.29, 90 %
+ 7 same  | three springs: energy, speed | theirs 14.8 J, 7.17 m/s | mine 14.8 J, 7.19 m/s
+ 8 same  | distance with 3 springs, no line, no air, from 0.55 m (theirs with line) | theirs 4.8 m, 0.88 s | mine 5.7 m, 0.94 s (upper bound; the difference must be line and drum)
+ 9 same  | mass that 38 N pull up 30 degrees, drag 0.2 | theirs about 6 kg | mine 5.8 kg
+10 same  | force on each stop at 75 N: moment 2.89 N m an arm at 14.7 mm | theirs about 197 N | mine 197 N
+11 same  | main shaft: 103 N x 50 mm x 26/40 | theirs 3.3 N m | mine 3.35 N m
+12 same  | true rate behind 10/10, 20/20, 30/30, 27/30 | theirs 69, 83, 88 to 100 %, 74 to 98 % | mine 69 to 100, 83 to 100, 88 to 100, 73 to 98
+13 same  | tipping pull, balance point midway, line at 0.55 m, 6 kg launcher | theirs 22, 27, 40, 53 N | mine 24, 29, 43, 56 N
+14 same  | free pulls of the plough: mean of 58, 70, 77, 79, 90 | theirs 75 N | mine 74.8 N, scatter 16 %
+15 same  | 50 kg rover: 37 % against 27 % of the weight | theirs 49 N more | mine 49 N
+16 DIFFERS | drill in: 61 mm, pitch 12, 60 turns a minute | theirs 9 to 15 s | mine 5 s if every turn bites; 9 to 15 s means only 34 to 57 % of that
+
+WHAT THE PLANS CANNOT SHOW
+  true ratio 1.0: "practically the same" (0.80 to 1.25) in 84 %, "different" in 5 %; with a zone of 0.91 to 1.10 in 7 %
+  true ratio 0.9: "practically the same" (0.80 to 1.25) in 49 %, "different" in 28 %; with a zone of 0.91 to 1.10 in 2 %
+  true ratio 0.85: "practically the same" (0.80 to 1.25) in 21 %, "different" in 56 %; with a zone of 0.91 to 1.10 in 0 %
+  true ratio 0.81: "practically the same" (0.80 to 1.25) in 7 %, "different" in 77 %; with a zone of 0.91 to 1.10 in 0 %
+  peg ('left', 16, 100): stop at 98 N ends 19 % of the pulls (their rule for "the same" allows 10 % of all level pulls)
+  peg ('left', 24, 100): stop at 196 N ends 1 % of the pulls (their rule for "the same" allows 10 % of all level pulls)
+  report test 4a: model 38 N (20 to 60 as 80 % range), stop at 39 N on the PLA frame: 47 % of gardens end at the stop. With the real frame (78 N): 5 %
+
+14 of 16 the same
+
+Why number 2 differs: the same soils (their seed) in my formula, fine and coarse steps
+  60 soils of their seed: 7.5 N with 200 steps, 7.5 N with 24 steps (theirs 7.5)

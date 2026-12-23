@@ -2,7 +2,7 @@
 
 **First: one printed drill in the garden, 20 minutes, by hand. Then start a print.**
 
-No battery, no springs, no soldering, no measuring. **Print no launcher part today.**
+No battery, no springs, no soldering. **The launcher waits: envelope 3.**
 
 ### 1. Now: does one drill bite?
 
@@ -20,9 +20,9 @@ The sheet with the table: `docs/next_version/drill_bite/BITE_TEST.pdf`
 
 File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`
 
-Open it in Bambu Studio. Printer X2D, 0.4 nozzle, plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports. Turn nothing. Print.
+Drag it into Bambu Studio and choose **Open as project**. All settings are inside: turn nothing, change nothing. Check: plain PLA, inside 100 %. Print.
 
-About 5 hours and 190 g. (15 % grid also works: 3.7 hours, 121 g.)
+About 5 hours and 185 g. (15 % grid also works: 3.7 hours, 121 g.)
 
 ### 3. While it prints: one photo, five things, one ruler
 
@@ -53,8 +53,8 @@ File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, 0.2 mm, no s
 
 **Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Next dry afternoon: the garden test, sheet 5 in this folder. To an adult today: sheets 1 and 10.
+Next dry afternoon: the garden test, sheet 6 in this folder. Read sheet 3 first. Adult: sheets 1 and 9.
 
-Printer free? The small dart plate, sheet 7: only pieces 3 and 4, no battery.
+Drill test done? Envelope 2 says how it goes on.
 
 Printing times are calculated. The pictures are drawn by a computer.

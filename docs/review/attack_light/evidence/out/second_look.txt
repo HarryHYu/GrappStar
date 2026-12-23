@@ -1,0 +1,27 @@
+1 SNAP IN: angle the hook needs while the sled comes back, and what stops it
+   as drawn: most 7.0 deg; the hook is fully down when the sled is at x 0.6; stops the leaving sled at x 0.6999999999999997
+   each face 0.1 too fat: most 7.5 deg; the hook is fully down when the sled is at x 0.3; stops the leaving sled at x 0.3999999999999997
+   0.2 too fat: most 8.0 deg; the hook is fully down when the sled is at x 0.0; stops the leaving sled at x 0.19999999999999973
+   how far back can the sled go before it meets something: -1.1
+2 RUBBER BAND at x -2: what stands in the plane of the band (y from/to, z from/to)
+   rail       y  -24.5 to   24.5   z  -24.0 to    0.0
+   rear foot  y  -12.0 to   12.0   z  -52.5 to   -3.8
+   hooks      y  -20.0 to  -11.7   z    4.8 to   10.3
+   hooks      y  -20.0 to  -11.7   z   31.0 to   45.3
+   hooks      y   11.7 to   20.0   z    4.8 to   10.3
+   hooks      y   11.7 to   20.0   z   31.0 to   45.3
+   deck under the band is at z -6.7 (rail corner frame) -> height of the rail's lower edge over the deck at x -2: 25.1 mm
+3 PIN AND KEYS with print error (every face d too fat)
+   0.00: pin against holders and hooks    0.0 mm3; joining plate against the rail    0.0 mm3
+   0.05: pin against holders and hooks    0.0 mm3; joining plate against the rail    0.0 mm3
+   0.10: pin against holders and hooks   69.8 mm3; joining plate against the rail   41.1 mm3
+   0.15: pin against holders and hooks  167.9 mm3; joining plate against the rail   88.3 mm3
+   0.20: pin against holders and hooks  269.3 mm3; joining plate against the rail  136.9 mm3
+4 SAFETY CORD, 1 mm, both sides of the pusher's hole to the hole at the rail's end
+   sled at 0: room round the straight cord (0 = touches, 9 = more than 3.5 mm) {'rail': 2.5, 'block': 0.5, 'pin': 0.0, 'hooks_shut': 9, 'hooks_open': 3.5, 'foot': 9, 'pusher': 0.0}
+   sled at 5: room round the straight cord (0 = touches, 9 = more than 3.5 mm) {'rail': 2.5, 'block': 0.0, 'pin': 0.0, 'hooks_shut': 9, 'hooks_open': 3.5, 'foot': 9, 'pusher': 0.0}
+   sled at 20: room round the straight cord (0 = touches, 9 = more than 3.5 mm) {'rail': 1.5, 'block': 0.0, 'pin': 0.0, 'hooks_shut': 9, 'hooks_open': 9, 'foot': 9, 'pusher': 0.0}
+   sled at 80: room round the straight cord (0 = touches, 9 = more than 3.5 mm) {'rail': 1.5, 'block': 0.0, 'pin': 0.0, 'hooks_shut': 9, 'hooks_open': 9, 'foot': 9, 'pusher': 0.0}
+   sled at 163: room round the straight cord (0 = touches, 9 = more than 3.5 mm) {'rail': 1.0, 'block': 0.0, 'pin': 0.5, 'hooks_shut': 9, 'hooks_open': 9, 'foot': 9, 'pusher': 0.0}
+   one side of the loop is 54.0 mm; when the sled has gone 163 mm it is 214.0 mm
+   hole at the rail's end, what is under it: {'foot': 55.8, 'rail': 0.0}  deck 21.0 mm under the hole's lower end

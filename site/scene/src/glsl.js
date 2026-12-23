@@ -17,7 +17,7 @@ float ign(vec2 p){ return fract(52.9829189*fract(dot(p, vec2(.06711056,.00583715
 
 export const LIGHT = /* glsl */`
 #define PI 3.14159265
-uniform samplerCube uEnv; uniform float uEnvLod, uEnvGain;
+uniform samplerCube uEnv; uniform float uEnvLod, uEnvGain; uniform vec2 uEnvTurn;
 uniform vec3 uSunDir, uSunCol;
 uniform sampler2D uShadow; uniform mat4 uShadowM; uniform vec4 uShadowP;   // x texel, y half angle of the sun in shadow units, z bias, w on
 uniform float uPhase, uShadowTaps; uniform vec3 uKeyDir, uKeyCol;
@@ -46,7 +46,7 @@ float D_GGX(float nh, float a){ float a2 = a*a, d = nh*nh*(a2-1.)+1.; return a2/
 float V_SM(float nl, float nv, float a){ float a2 = a*a; return .5/(nl*sqrt(nv*nv*(1.-a2)+a2)+nv*sqrt(nl*nl*(1.-a2)+a2)+1e-5); }
 vec3 F_S(vec3 f0, float vh){ return f0+(clamp(f0.g*28., 0., 1.)-f0)*pow(1.-vh, 5.); }                      // matt soil and grass have next to no shine even at a flat angle
 vec2 dfg(float nv, float r){ vec4 x = r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04); float a = min(x.x*x.x, exp2(-9.28*nv))*x.x+x.y; return vec2(-1.04,1.04)*a+x.zw; }
-vec3 envAt(vec3 d, float rough){ float r = clamp(rough, 0., 1.); return textureLod(uEnv, vec3(d.x, d.y, d.z), uEnvLod*r*(2.-r)).rgb*uEnvGain; }
+vec3 envAt(vec3 d, float rough){ float r = clamp(rough, 0., 1.); return textureLod(uEnv, vec3(d.x*uEnvTurn.x-d.z*uEnvTurn.y, d.y, d.x*uEnvTurn.y+d.z*uEnvTurn.x), uEnvLod*r*(2.-r)).rgb*uEnvGain; }       // one baked sky, turned to where the sun of the shot stands
 
 // p, n, v in metres of the world; ao how open the place is; bent where the light comes from
 vec3 shade(vec3 p, vec3 n, vec3 ng, vec3 v, vec3 alb, float rough, float metal, vec3 f0d, float ao, vec3 bent, float vis, float wrap){

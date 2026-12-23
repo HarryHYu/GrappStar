@@ -10,7 +10,7 @@ What it simulates
   around the landing point, plus a 1.2 m high resolution (2 mm/px) detail patch so the close-up after landing
   shows the landing texture (from sim.terrain_textures when it is available, else a built-in generator).
 - The rover rail at world (0, 0, h0) aiming downrange (+X) at 25 to 45 deg pitch, a spring stroke of 60 ms to
-  about 9 m/s, a ballistic flight with simple drag (quadratic air drag plus a constant tether drag), a nose
+  about 7 m/s, a ballistic flight with simple drag (quadratic air drag plus a constant tether drag), a nose
   first impact with shake, then the dart resting nose down in the ground.
 - A pinhole camera on the dart axis (HFOV `hfov_deg`, default 100 deg; the real Caddx Ant is about 150 deg
   diagonal with fisheye distortion, a moderate pinhole is used here for simplicity). The ground is rendered with

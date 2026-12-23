@@ -23,8 +23,16 @@
     <span class="keyhint" id="stop-keyhint">Keyboard STOP: Esc (anywhere) or Space</span>
   </div>
 </header>
-<div id="linklost" class="banner hidden" role="alert">LINK LOST: retrying. Everything below is OLD data.</div>
-<div id="loaded" class="banner hidden" role="alert"><span id="loaded-text">LAUNCHER LOADED</span></div>
+<div id="bars">
+  <div id="linklost" class="banner danger hidden" role="alert"><b>NO LINK TO THE ROVER.</b> STOP on this page does not
+    get through now. To stop the motor: pull the yellow plug by its string. Everything below is old.</div>
+  <div id="warn" class="banner warn hidden" role="alert"></div>
+  <div id="now-sim" class="hidden">SIMULATOR: nothing real moves</div>
+  <div id="now" class="now" role="status" aria-live="polite">
+    <div id="now-what">Connecting to the rover...</div>
+    <div id="now-next"></div>
+  </div>
+</div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <main>
@@ -37,16 +45,16 @@
     </div>
     <div id="m-error" class="err hidden"></div>
     <div id="m-recover" class="recover hidden" role="alert">
-      <div><b>The dart is still out.</b> Recover it before a new mission: release if needed, then the base reels
-        it home into the carriage.</div>
+      <div id="m-recover-text"></div>
       <button data-action="recover" id="btn-recover-m" class="primary" data-confirm="Recover the dart now? The dart releases if needed and the base reels it home into the carriage. A drawn launcher is offered a shot into a clear area. Keep clear of the line.">Recover dart</button>
     </div>
     <ol id="m-steps" class="steps"></ol>
     <div class="row">
       <button data-action="preflight">Preflight</button>
       <button data-action="start" id="btn-start" class="primary">Start mission</button>
-      <button data-action="abort" data-confirm="Abort the mission? The base and dart are stopped.">Abort</button>
+      <button data-action="abort" id="btn-abort" data-confirm="Abort the mission? The base and dart are stopped.">Abort</button>
     </div>
+    <div id="m-hint" class="hint">Set your phone to never lock its screen: a locked phone has no STOP button.</div>
   </section>
 
   <section class="panel videos" id="videos">
@@ -55,6 +63,7 @@
       <div class="vbox" id="vbox-rover">
         <img id="cam-rover" alt="Rover camera" data-cam="rover" draggable="false">
         <div id="xhair" class="xhair hidden"></div>
+        <div id="old-rover" class="oldpic hidden"></div>
       </div>
       <div id="target" class="target">No target. Tap the rover view, use Auto target or enter a range.</div>
       <div class="row">
@@ -63,7 +72,8 @@
     </div>
     <div class="video" id="video-dart">
       <h2>Dart nose camera</h2>
-      <div class="vbox" id="vbox-dart"><img id="cam-dart" alt="Dart camera" data-cam="dart" draggable="false"></div>
+      <div class="vbox" id="vbox-dart"><img id="cam-dart" alt="Dart camera" data-cam="dart" draggable="false">
+        <div id="old-dart" class="oldpic hidden"></div></div>
     </div>
   </section>
 
@@ -79,6 +89,11 @@
       <label>Tow limit N at the dart (1 to 50) <input id="in-tow" type="number" inputmode="decimal" min="1" max="50" step="1" data-key="tow_limit_n"></label>
       <button data-set="tow_limit_n">Set tow limit</button>
     </div>
+    <div class="row">
+      <label>Tipping pull N, measured (0 = not tested) <input id="in-tip" type="number" inputmode="decimal" min="0" max="200" step="1" data-key="tip_pull_n"></label>
+      <button data-set="tip_pull_n">Set tipping pull</button>
+    </div>
+    <div class="hint">Tipping test: launcher and battery on the rover, one person holds it from behind. Pull the line forward with the hand scale, close to the ground, until the rear wheels just lift. Enter that number (scale in kg: times 10). The line then never pulls with more than two thirds of it.</div>
     <div class="row">
       <label>Landing distance m, measured (0 = computed) <input id="in-range" type="number" inputmode="decimal" min="0" max="12" step="0.1" data-key="range_m"></label>
       <button data-set="range_m">Set distance</button>
@@ -167,6 +182,15 @@
       </div>
     </div>
     <div id="prompt-choices" class="prompt-choices"></div>
+  </div>
+</section>
+<section id="sure" class="sure hidden" role="dialog" aria-modal="false" aria-labelledby="sure-text">
+  <div class="sure-card">
+    <div id="sure-text"></div>
+    <div class="sure-row">
+      <button id="sure-no" type="button">No, go back</button>
+      <button id="sure-yes" type="button" class="danger-choice">Yes</button>
+    </div>
   </div>
 </section>
 <script src="/static/app.js"></script>

@@ -1,4 +1,4 @@
-"""BaseClient against the REAL base firmware (firmware/base base_logic.h, fw base-3.0.4, + its physics model
+"""BaseClient against the REAL base firmware (firmware/base base_logic.h, fw base-3.0.8, + its physics model
 test/sim.h) via basesim, following the one sequence: cock (small steps, COCKED, READY), arm, fire (FIRED, RESET), the
 gentle wind-in, tow (LIMIT holding), stop, the dart lets go, retrieve (SEATED).
 
@@ -17,7 +17,7 @@ import pytest
 from grappstar.comms.base import BaseError
 
 from basesim_transport import find_basesim, start_basesim
-from grappstar.comms.mock_base import COCK_STOP_DEG, RELEASE_DEG   # the spec numbers of the firmware build (params_gen.h)
+from grappstar.comms.mock_base import COCK_STOP_DEG, RELEASE_DEG, TOKEN_S   # the spec numbers of the firmware build (params_gen.h)
 
 SPEED = float(os.environ.get("GRAPPSTAR_BASESIM_SPEED", "8"))
 BIN = find_basesim(build=True)
@@ -116,7 +116,7 @@ def test_arm_bad_token_then_fire(base):
     assert refused(base, "fire", token=tok + 1 if tok < 999999 else tok - 1) == "BAD_TOKEN"
     assert refused(base, "fire", token=tok) == "NOT_ARMED"   # a wrong token burns the arm
     r = base.cmd("arm")
-    assert r["valid_ms"] == 3000
+    assert r["valid_ms"] == 1000 * TOKEN_S
     mark = base.event_mark()
     base.cmd("fire", token=r["token"])
     f = base.wait_event("FIRED", T(60), since=mark)

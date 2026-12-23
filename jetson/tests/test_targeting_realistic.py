@@ -1,4 +1,4 @@
-"""Targeting from the rover camera at the real launcher's distance (three springs: about 6 m).
+"""Targeting from the rover camera at the real launcher's distance (three springs: about 4.8 m).
 
 The camera pose comes from base/spec/params.py (FRAMEWORK.camera: 150 mm ahead of the pivot, 50 mm right of the
 world origin, 0.19 m right of the launch line, 10 deg down) on a 0.15 m deck. An orange marker is placed at a known

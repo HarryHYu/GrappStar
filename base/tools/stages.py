@@ -131,7 +131,7 @@ def _build(d, plates, prefix=""):
 
 def _low(res):
     """Lighter print of the plates that carry little: sliced for real with the infill, pattern and walls of physics/holds.py (its rows
-    prove the strength). Returns {plate: dict(time_h, grams, walls, infill, pattern, only, sf)} and remembers it in res[plate]["low"]."""
+    prove the strength). NOT USED since D69b: a finite element sum gave a light deck tile only a factor of 1.1 to 1.3. Returns {plate: dict(time_h, grams, walls, infill, pattern, only, sf)} and remembers it in res[plate]["low"]."""
     from physics import holds
     sf = {}
     for q in holds.rows(_P(), **holds.inputs()):
@@ -603,9 +603,6 @@ def stage4():
                  launch_carriage="the sled (long, with teeth)", launch_carriage_yoke="the yoke (the wide fork)", launch_big_gear="the big gear", launch_drive_gear="the drive gear",
                  launch_sleeve="the launch sleeve (with the six sided cup)", launch_gear_stub="the gear axle (with the square)", spring_pin="the spring pins", bearing_key="the small keys for the bearings", bumper="the soft bumpers")
     _key_picture(img("key.jpg"))
-    low = _low(res)
-    kg = sum(res[n]["slice"]["grams"] - q["grams"] for n, q in low.items()) / 1000.0
-    hr = sum(res[n]["slice"]["time_h"] - q["time_h"] for n, q in low.items())
     _stage4_pictures(P, img)
     st, n = HW.by_stage(P)[4], D.L(P)
     a, b = RANGE_FLOOR, HW.STAGE_NAMES
@@ -631,12 +628,7 @@ def stage4():
         ("p", "Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. Then print 4h (the same parts in PPA-CF, dry the filament first), "
               f"swap them in (take the launcher apart in the reverse order of the steps) and only then hang in the first spring. **No spring on the PLA parts of 4f**: the plain yoke could crack when the bumpers stop it. The new yoke needs {HW.TRY_INSERTS[4]} brass inserts: pull them "
               "out of the PLA yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers) or take new ones."),
-        ("h", "Save plastic, if you like"),
-        ("t", [["Plate", "100 % infill", "30 % infill, pattern \"cubic\"", "Weakest place, 30 %"]] +
-              [[n + (" (only the small deck tile is lighter)" if q["only"] else ""), f"{res[n]['slice']['grams']:.0f} g, {hm(res[n]['slice']['time_h'])}", f"{q['walls']} walls: {q['grams']:.0f} g, {hm(q['time_h'])}",
-                f"holds {q['sf']:.1f} times the load" if q["sf"] else "carries next to nothing"] for n, q in low.items()], [52, 36, 46, 40]),
-        ("p", f"Either works; the lower one saves {kg:.1f} kg and {hr:.0f} hours. (At 100 % the weakest place holds 2.1 times the load.) Not \"gyroid\": it saves the same plastic but takes longer than 100 %. **Everything else stays at 100 %:** the two side plates (their legs carry the blow of every shot), the gears, the sled, "
-              "the yoke, the axle, the sleeve, the pins, the red bar, the crank extension, the square blocks, the dummy (its weight counts) and everything in PPA-CF."),
+        ("p", "**Everything at 100 % infill**, also the big flat parts. An older sheet allowed 30 % for some: that sum was too good, do not use it."),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates[:4]], 148),
         ("imgs", [(img(p.name + ".jpg"), p.name + (", 4h" if p.name.startswith("4f") else "")) for p in plates[4:7]], 111),
         ("h", "Put it together"),

@@ -121,21 +121,7 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 | **Everything** | **4.4 kg** | **892 g** | **51 g** | **156 h** |
 <!-- plates:end -->
 
-If you want to save plastic, these plates may be lighter. They carry little for their size, and the slicer still puts solid walls round every hole.
-
-<!-- light:begin -->
-| Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place at 30 % |
-|---|---|---|---|
-| 4a_deck_big | 564 g, 10 h 15 min | 6 walls: 300 g, 6 h 55 min | holds 1.9 times the load |
-| 4b_rails | 559 g, 18 h 05 min | 6 walls: 451 g, 15 h 00 min | holds 3.7 times the load |
-| 4c_deck_small_and_tools (only the small deck tile is lighter) | 499 g, 10 h 55 min | 6 walls: 439 g, 10 h 10 min | holds 2.3 times the load |
-
-Either works; the lower one saves 0.4 kg and 7 hours.
-<!-- light:end -->
-
-Everything else stays at 100 %: all PPA-CF and TPU parts, the gears, the sled, the yoke, axles, sleeve and pins, the motor plate, the gear stand (its post carries both gears when the filament fuse breaks), the winch
-frame, the red bar, the crank and the dummy (its weight counts). The electronics box and its lid have such thin walls that 30 % would save only 26 g. Not the pattern "gyroid": it saves the same plastic but prints longer
-than 100 %.
+Everything is printed with 100 % infill. The older table with 30 % for the deck tiles and rails is gone (D69b): a finite element sum gave a light deck tile only a factor of 1.3 at the bridge and 1.1 when the fuse breaks, our limit is 1.5.
 
 ## 9. Numbers worked out from these guesses
 

@@ -29,7 +29,7 @@
    "file": "02_white_card.3mf",
    "folder": "",
    "source": "base/stages/0_measuring_card/measuring_card.3mf",
-   "source_sha256": "65f2b2cb5fefe94bddc548c0064a06bc0a812fd9ba404a759d1ada921976a425",
+   "source_sha256": "d8806fcaac3424c0a7dd48198fbf0abcdbc92c0b7180a9ceabb0850ba2766707",
    "minutes": 56,
    "grams": 23.0,
    "parts": 1,
@@ -45,7 +45,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "5ca3e1d0b52e2e079765bd631f8bb76620f79b1e79d4f317ac81e36b339b8846"
+   "sha256": "d8806fcaac3424c0a7dd48198fbf0abcdbc92c0b7180a9ceabb0850ba2766707"
   },
   {
    "nr": 3,
@@ -68,7 +68,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "895cbe8130ee967f04af478e1c0fff356a27c4a954f7f29fb35a62bd1cab81fc"
+   "sha256": "7b5cc25efeda4d96e720a1c362f3a8217e5339c7d2e8f5df48de81b160793c35"
   },
   {
    "nr": 4,
@@ -91,7 +91,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "aebb424219f1fccbdd59b719ae3e0f6664e8d38ed8c37733c6afba81d5bfc9a6"
+   "sha256": "2ae82208a85ca77b64e3d853ef4c9356c681222c76d7b95521a582820c2bc899"
   },
   {
    "nr": 5,
@@ -168,7 +168,7 @@
    "folder": "wait/only_when_the_four_bearing_pieces_fit",
    "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1_of_7_with_brim.3mf",
    "source_sha256": "25218d6e4e878b5c6a79360f6c618a6c012692d4eb1f244dda30bd14d40f2777",
-   "minutes": 647,
+   "minutes": 648,
    "grams": 365.5,
    "parts": 9,
    "plastic": "PLA",

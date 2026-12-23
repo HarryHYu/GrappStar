@@ -25,6 +25,29 @@
 | 6 | soft dart parts | the same file name twice: the one in `kedge/pack_v37` has no settings and sits in the corner of the bed. Use the one in `ready` |
 | 7 | white card | no settings inside. The program's normal ones are right, only the colour matters |
 
+## Second round: nine more files, evening of 24 December 2026
+
+**Good in all nine:** closed solids, on the bed, inside the printer, no supports needed, no part starts in the air except the barbs below. Minutes and grams by the real Bambu Studio.
+
+| File | Time, plastic | Finding |
+|---|---|---|
+| wheels and scoops on one plate (`wheel_test`) | 3.2 h, 79 g | settings inside. **The narrow plough is the weak piece:** 80 mm high on a foot of 5 x 28 mm, its last 40 mm are a stick of 3 x 4.5 mm. 3 N at the nozzle move its top by **4.7 mm**. Small scoop 1.1, scoop 0.9, flat scoop 0.6 mm |
+| the scoops alone (`table_test`) | 1.4 h, 29 g | the same seven pieces, the same plough |
+| test cart, deck | 3.6 h, 136 g | good. Wide, flat and solid without a brim: look at the corners in the first hour |
+| test cart, wheels | 4.4 h, 165 g | good. Weakest place is the thin wheel rim, factor 1.7 when two wheels take all, as its own sums say |
+| guide for the drill (`drill_bite/guide`) | 1.4 h, 39 g | **no settings inside.** Shape good: top moves 0.1 mm. The hollow in the rod is closed on purpose |
+| winch rescue | 1.9 h, 55 g | good. Crank handle stands up, so it bends across its layers: 2.3 MPa of 15 allowed at 28 N |
+| Moon and Mars table test | 4.3 h, 99 g | had no settings, now inside. The sheet says 5 h 11 and 103 g, from another program. Thin screw: top moves 1.9 mm |
+| drop test | 3.1 h, 104 g | had no settings, now inside. **Spike with barbs:** the eight tips start as loose specks and join the spike only above 1.5 mm, Bambu Studio warns. Only the brim holds them |
+| weekend test (replaced) | 12 h, 381 g | had no settings, now inside |
+| line tray for the first hour (light launcher) | 0.7 h, 26 g | good shape. It is an STL, so **no settings can be inside**: it needs a 3MF |
+
+**One plate or two?** The plate with wheels and scoops replaces the plate with the scoops alone: the seven pieces are the same and keep 100 % inside, only the cart is printed light. If the plough fails, the other pieces are still good. Watch it after about half of its height, stop only that piece if the printer offers it (not checked on this printer), and lay it aside: the scoops and wheels do not need it.
+
+**Worth printing first:** wheels and scoops on one plate (one evening on the kitchen table, for the number that every sum of the stuck rover hangs on), then the guide for the drill (the same push for every try). Not yet: the test cart (8 h, only for a day on sand), winch rescue (needs the winch and the cart), drop test, weekend test.
+
+**Rule for everybody:** `docs/build/test_settings_inside.py` opens every print file that a sheet names and fails when no settings are inside. `settings_inside_old.txt` lists the old ones; it may only get shorter.
+
 ## How far the top moves when the nozzle pushes with 3 N
 
 Long screws 9.9 mm, thin drill end 1.0 to 1.1, other drill ends 0.3 to 0.7, small scoop 0.6, dart drill on the garden plate 0.6, middle scoop 0.4. Launcher parts at most 0.11.

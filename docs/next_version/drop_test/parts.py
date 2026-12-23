@@ -55,4 +55,5 @@ def main():
     for n, x, y in AT: q = P.get(n) or P[n[:-1]]; b = q.bounding_box(); put[n] = q.translate((x - (b[0] + b[3]) / 2, y - (b[1] + b[4]) / 2, 0))
     N = list(put); gaps = {(a, b): put[a].min_gap(put[b], 40) for i, a in enumerate(N) for b in N[:i]}; o["least_room_mm"] = round(min(gaps.values()), 1); print(min(gaps, key=gaps.get), o["least_room_mm"]); bb = np.array([s.bounding_box() for s in put.values()]); assert o["least_room_mm"] > 3 and bb[:, :2].min() > 5 and bb[:, 3:5].max() < 251
     fn = f"{HERE}/{FILE}"; write_3mf({n: pc.tm(s) for n, s in put.items()}, fn); o["slicer"] = slice_it(fn, 2); print(o["slicer"]); json.dump(o, open(f"{HERE}/checks.json", "w"), indent=1)
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main(); sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "faster_print"))); from settings_inside import add; add(f"{HERE}/{FILE}", layer=.3, walls=4, infill=30, brim=2, sparse_infill_pattern="grid")      # last: every setting inside the file

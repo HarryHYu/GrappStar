@@ -55,7 +55,7 @@ A throw = way the rover must move + digging of the anchor + 0.5 m rest at the en
 | Way left after 0.66 m, hold about 30 N | 0.50 m | 0.06 m | 2.0 m |
 | Way left after 1.2 m, the full hold | none | none | 1.4 m |
 
-- **Only out of its own hole (0.6 m)** is what a rover needs, 0.5 m at the least. So the short one is just enough on a good day. **2.4 m is the throw to aim for** (18 mm more draw), once the scoop has survived its drop test. More hardly helps: in my own count (`system_sum/how_far_own.py`, 3 kg, wheel share 0.3, 1.5 in reserve) a rover comes free in 89 / 90 / 90 / 90 of 100 throws at 2.1 / 2.4 / 3.0 / 3.6 m by one sum and in 67 / 72 / 73 / 73 by the other. The rest fails in sands where the scoop never holds, however far it flies. Earlier I recommended 3.6 m. That was wrong.
+- **Only out of its own hole (0.6 m)** is what a rover needs, 0.5 m at the least. So the short one is just enough on a good day. **3.0 m is the throw to aim for,** once the scoop has survived its drop test. Both teams come to it by different ways of counting (`light_launcher/round2/HOW_FAR.md`, `system_sum/how_far_check.py`): it still leaves 0.76 m after a short throw *and* slow digging, 2.4 m leaves 0.26. In my count a 3 kg rover with a wheel share of 0.5 comes free in 54 / 72 / 81 / 81 of 100 cases at 2.1 / 2.4 / 3.0 / 3.6 m, without reserve. The rest fails in sands where the scoop never holds, however far it flies. Earlier today I wrote 3.6 m, then 2.4 m: the first was more than needed, the second took short throws too lightly.
 - Earlier this page said: 3.7 m of throw, 2.0 m left. That was the first study of the light launcher, not its drawing.
 - Across a soft patch of 2.5 m (as on Mars, `WHICH_GROUND.md`): 4.5 m of throw or more. Nothing light does that.
 
@@ -88,7 +88,7 @@ For rovers up to 5 kg on level sand. On slopes only when the wheel test is good.
 | 5 | Winch **30 N for long** | 3 kg at 15 degrees | yes, 40 | by hand crank yes. By the spare drill motor no: 7 to 14 |
 | 6 | Winch stops at two thirds of the tipping pull | tipping sum | the program can do it, **if** the tipping test by hand was done and typed in | the same |
 | 7 | Line leaves **12 cm at most** above the sand | 2 kg on a slope | **no**, 55 | yes, 12, if the deck is 8 cm high at most |
-| 8 | Throws **2.4 m or more**, 1.9 at the very least | 0.5 way + 0.4 + 0.8 + 0.2, and 20 % in hand | yes, 4.8 | **no**, 2.1 (1.7 to 2.5). The long one yes, 3.6 (2.8 to 4.2) |
+| 8 | Throws **3.0 m**, 2.4 m even when it falls short | 0.6 way + 0.66 + 0.8 + 0.2 = 2.3, and 20 % in hand | yes, 4.8 | **no**, 2.1 (1.7 to 2.5). The long one yes, 3.6 (2.8 to 4.2) |
 | 9 | Anchor 100 g at most, no more than about 3 J in flight | throw sum | no, 252 g, 6.8 J | yes, 104 g, 1.3 J |
 | 10 | Stops the wheels early, before they dig to the axles | see below | not checked | not checked |
 

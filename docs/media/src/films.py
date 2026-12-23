@@ -5,15 +5,15 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, bpy
 from mathutils import Vector, Matrix
 import shots as S, gs_render as R, gs_mats as G, gs_models as D, gs_env as E
-from gs_mats import M
+from gs_mats import M, N
 from mission import Mission, Flight, T, Rot
 import build_plan as BP
 FR = os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_render", "frames")
 FPS = 24
 FILMS = {}
 heaps = []                                                    # where the ground itself changes
-EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6)
-POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280)                                                   # which frame is shown before the film runs (else the middle one)
+EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, j_gears=0.9, k_glass=0.0)
+POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70)                                                   # which frame is shown before the film runs (else the middle one)
 OPT = S.OPT
 
 
@@ -288,6 +288,128 @@ def i_build_launcher():
         for o in kids: o.hide_render = not on
         if ro: grown(ro, grow_at(pl, "rope", t))
         z = 1 - ease((t - 4.5) / 2.0); q = 1 - ease((t - 5.4) / 4.5); cam_key(cam, (-0.96, -0.86, 0.50 + 0.13 * z), (0.0, 0.0, 0.195 + 0.135 * z), 47 - 7.5 * q, (-0.08, -0.08, 0.2 + 0.15 * z))
+    return fr
+
+
+# ---------------------------------------------------------------- j the heart of the launcher: the gear with the gap walks the sled back and lets it go
+def cut_away(ob, k):
+    """takes everything away that is inside the object k, for good (the cut faces get k's material)"""
+    md = ob.modifiers.new("cut", "BOOLEAN"); md.operation = "DIFFERENCE"; md.object = k; md.solver = "EXACT"
+    try: md.material_mode = "TRANSFER"
+    except Exception as e: print(e)
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update(); me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg)); ob.modifiers.clear(); ob.data = me
+
+
+class Squash:
+    """the soft bumpers: pushed together by the calculated travel of the sled (how far: real; the shape of a squeezed ring: simplified)"""
+    C, S_ = math.cos(math.radians(34)), math.sin(math.radians(34))
+    def __init__(s, L, touch=3.0):
+        s.touch = touch; s.b = []
+        for q in "lr":
+            o = L.O["launch_bumper_" + q]; v = verts(o); M0 = np.array(L.pos["launch_bumper_" + q]); X = v * 1000 @ M0[:3, :3].T + M0[:3, 3]; u = X[:, 0] * s.C + X[:, 2] * s.S_; h = -X[:, 0] * s.S_ + X[:, 2] * s.C; s.b.append((o, X, u, h, X[:, 1], np.linalg.inv(M0), u.min(), u.max() - 14.0))
+    def set(s, sled):
+        c = max(0.0, s.touch - sled)
+        for o, X, u, h, y, I, u0, u1 in s.b:
+            L = u1 - u0; k = np.clip((u1 - u) / L, 0, 1); m = 4 * k * (1 - k) * c / L * 0.55; U = u + k * c; hm, ym = (h.min() + h.max()) / 2, (y.min() + y.max()) / 2; H = hm + (h - hm) * (1 + m); Y = ym + (y - ym) * (1 + 0.4 * m); P = np.c_[U * s.C - H * s.S_, Y, U * s.S_ + H * s.C]; o.data.vertices.foreach_set("co", ((P @ I[:3, :3].T + I[:3, 3]) / 1000).astype(np.float32).ravel()); o.data.update()
+
+
+def split_off(L, name, new, keep):
+    """a second object with the faces for which keep(middle of the face in the launcher's frame, mm) is true; the first one keeps the rest"""
+    import bmesh
+    a = L.O[name]; b = a.copy(); b.data = a.data.copy(); b.name = "base_" + new; a.users_collection[0].objects.link(b); M = np.array(L.pos[name])
+    for o, want in ((a, False), (b, True)):
+        bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[f for f in bm.faces if keep(M[:3, :3] @ (np.array(f.calc_center_median()) * 1000) + M[:3, 3]) != want], context="FACES"); bm.to_mesh(o.data); bm.free()
+    L.O[new] = b; L.info["parts"][new] = L.info["parts"][name]; L.M0[new] = L.M0[name]; return b
+
+
+def turned(name, col, c, ax=1, rough=0.24):
+    """metal with the fine rings of a lathe round the axis ax through c (mm, the part's own frame)"""
+    n = N(name); q = n.sep(n.mm()); a, b = [i for i in range(3) if i != ax]; x, y = n.sub(q[a], c[a]), n.sub(q[b], c[b]); r = n.math("SQRT", n.add(n.mul(x, x), n.mul(y, y))); g = n.noise(r, 9.0, 3.0, 0.7, dim="1D"); u = n.noise(n.mm(), 0.12, 3.0, 0.6)
+    return n.finish(n.bsdf(base=n.mix(n.mul(g, 0.4), (*col, 1), (*[min(1, v * 1.25) for v in col], 1)), rough=n.add(rough, n.add(n.mul(n.sub(g, 0.5), 0.16), n.mul(u, 0.08))), metal=1.0, aniso=0.6, normal=n.bump(g, 0.000008, 1.0, n.bevel(0.0004))))
+
+
+def only(light, objs):
+    """the light shines on these things only"""
+    c = bpy.data.collections.new(light.name + "_only")
+    for o in objs: c.objects.link(o)
+    light.light_linking.receiver_collection = c
+
+
+def glow_wall(c, size, col, power, at):
+    """a soft patch of light far behind the machine, so that dark parts stand out"""
+    n = N("glow_wall"); p = n.obj(); d = n.vm("LENGTH", p); f = n.remap(d, 0.0, size, 1.0, 0.0, smooth=True); e = n.node("ShaderNodeEmission"); e.inputs[0].default_value = (*col, 1); n.put(e.inputs[1], n.mul(n.math("POWER", f, 1.6), power)); m = n.finish(e)
+    k = size * 2; o = D.obj("glow_wall", D.mesh("glow_wall", [(-k, 0, -k), (k, 0, -k), (k, 0, k), (-k, 0, k)], [[0, 1, 2, 3]], m), "ENV"); o.location = at; return o
+
+
+@film(7.0)
+def j_gears():
+    m = Mission(); e = m.ev; r = e["release"]; w = S.World(40.6, 134.0, S.GZ); L = D.Launcher(S.DATA); d = D.Dart(); J0 = w.m.joints(e["cocked"]); J0.pop("rover"); L.set(J0, off=w.p((0, 0, 0)))
+    off = ("motor_", "drum_", "winch_", "frame_ebay", "frame_pcb", "frame_perf", "frame_fuse", "base_jetson", "launch_side_r", "launch_sw_home", "s:gear", "s:motor", "s:plate", "s:third", "s:box", "s:lever home", "i:stand", "i:motor", "i:cover")          # the near side and the motor are taken away, and the near wall of the rail is cut open
+    for k, o in L.O.items():
+        if k.startswith(off) or (k.startswith("s:rail screw") and k.endswith("side -1")): o.hide_render = True
+    b = D.Build(); b.box((-400, -200, -300), (400, 130.0, 400), G.plain("cutface", "#83888e", 0.42, bev=0.0), 0.0); k = b.make("cutter", "ENV"); k.hide_render = True; k.parent = L.root; bpy.context.view_layer.update()
+    for n in ("launch_rail_front", "launch_rail_rear", "launch_gear_stub", "launch_sleeve"): cut_away(L.O[n], k)
+    front = split_off(L, "launch_big_gear", "launch_big_gear_front", lambda q: q[1] < 146.4)          # the near half of the big gear (the one with the gap) gets its own light
+    sq = Squash(L); rp = Rope((2000, 0)); P0 = np.array([0.0, 0.0, (87.7 - S.GZ) / 1000]); uu, ww = np.array([Squash.C, 0, Squash.S_]), np.array([-Squash.S_, 0, Squash.C])
+    # film second -> second of the calculation: the pauses between the strokes of the motor are left out, the release is 1 ms for a picture
+    tm = tmap([(0, 42.05), (0.9, 42.62), (0.95, 43.55), (1.85, 44.25), (1.9, 46.0), (2.7, 46.7), (2.75, 48.385), (3.1, 48.47), (3.5, r - 0.045), (3.95, r - 0.004), (4.2, r + 0.001), (5.75, e["home"] - 0.001), (6.6, e["home"] + 0.030), (7.0, e["home"] + 0.075)])
+    E.studio(0.0, 1.5, centre=tuple(P0), key=float(OPT.get("key", 0.8)), rim=float(OPT.get("rim", 1.6)), glow=0); E.area("low", tuple(P0 + [0.05, -0.55, -0.22]), tuple(P0), (0.5, 0.12), float(OPT.get("low", 3.0)), (1.0, 0.95, 0.88)); cam = E.camera((0, -1, 0.3), tuple(P0), 60, float(OPT.get("f", 9.0)))
+    at = lambda u, y, h: tuple(P0 + uu * u + ww * h + np.array([0, y, 0])); a = E.area("teeth", at(-0.10, -0.30, 0.20), at(0.03, 0, -0.02), (0.05, 0.40), float(OPT.get("teeth", 4.0)), (1.0, 0.87, 0.70)); only(a, [front, L.O["launch_carriage"]])
+    a = E.area("bar", at(-0.12, -0.12, -0.26), at(-0.03, 0, 0), (0.30, 0.04), float(OPT.get("bar", 9.0)), (1.0, 0.87, 0.70)); only(a, [L.O["launch_carriage"]])
+    for n in ("launch_sprag", "launch_backstop"):
+        v = verts(L.O[n]) * 1000; L.O[n].data.materials.clear(); L.O[n].data.materials.append(turned("ring_" + n, (0.52, 0.53, 0.55), (v.min(0) + v.max(0)) / 2))
+    glow_wall(P0, 0.62, (0.16, 0.27, 0.55), float(OPT.get("wall", 0.2)), at(0.10, 0.75, 0.28))
+    def fr(i):
+        s = i / FPS; t = tm(s); J = m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); sq.set(J["launch_carriage"]); d.pose(augL=J["dart_auger_L"], augR=J["dart_auger_R"], root=w.M(m.dart(t))); rp.set(clean_rope(w.p(m.rope(t))))
+        z = ease((s - 3.9) / 1.6); a = math.radians(float(OPT.get("below", 26.0)) - 10.0 * z); q = float(OPT.get("dist", 0.30)) + 0.05 * ease(s / 3.5) + 0.245 * z; T_ = P0 + uu * (-0.002 + 0.010 * z) + ww * (-0.016 + 0.020 * z); cam_key(cam, T_ + q * (-math.cos(a) * np.array([0, 1.0, 0]) - math.sin(a) * ww + 0.10 * uu * (1 - 2 * ease(s / 7.0))), T_, 58, P0 + np.array([0, -0.006, 0]))
+    return fr
+
+
+# ---------------------------------------------------------------- k the dart as glass: the skin turns clear, one sees the parts at work, the skin comes back
+def glassy(mat, root, tint, edge, body=0.02, col=(0.6, 0.65, 0.7), line=0.7):
+    """a copy of the material that can turn into thin smoky glass. The border between the two runs along the dart (value "front", metres from the tip); no refraction, so there is hardly any grain"""
+    m = mat.copy(); m.name = mat.name + "_glass"; nt = m.node_tree; n = N.__new__(N); n.m, n.nt, n._c = m, nt, {}; out = next(q for q in nt.nodes if q.type == "OUTPUT_MATERIAL"); old = out.inputs["Surface"].links[0].from_socket
+    v = n.node("ShaderNodeValue"); v.name = "front"; tc = n.node("ShaderNodeTexCoord"); tc.object = root; x = n.sep(tc.outputs["Object"])[0]; w = 0.010
+    u = n.math("DIVIDE", n.sub(v.outputs[0], x), w, clamp=True); f = n.mul(n.mul(u, u), n.sub(3.0, n.mul(2.0, u)))
+    g = n.geo(); c = n.math("ABSOLUTE", n.vm("DOT_PRODUCT", g.outputs["Normal"], g.outputs["Incoming"])); k = n.sub(1.0, c)
+    t = n.node("ShaderNodeBsdfTransparent"); n.put(t.inputs[0], n.mix(n.math("POWER", k, 2.2), (*tint, 1), (*edge, 1))); r = n.node("ShaderNodeBsdfGlossy"); r.inputs["Color"].default_value = (1, 1, 1, 1); r.inputs["Roughness"].default_value = 0.09; b = n.node("ShaderNodeBsdfDiffuse"); b.inputs[0].default_value = (*col, 1)
+    a = n.node("ShaderNodeMixShader"); n.put(a.inputs[0], n.add(0.035, n.mul(0.75, n.math("POWER", k, 4.0)))); nt.links.new(t.outputs[0], a.inputs[1]); nt.links.new(r.outputs[0], a.inputs[2])
+    a2 = n.node("ShaderNodeMixShader"); a2.inputs[0].default_value = body; nt.links.new(a.outputs[0], a2.inputs[1]); nt.links.new(b.outputs[0], a2.inputs[2])
+    sh = n.node("ShaderNodeBsdfTransparent"); sh.inputs[0].default_value = (0.95, 0.96, 0.97, 1); lp = n.node("ShaderNodeLightPath"); a3 = n.node("ShaderNodeMixShader"); n.put(a3.inputs[0], n.math("MAXIMUM", lp.outputs["Is Shadow Ray"], lp.outputs["Is Diffuse Ray"])); nt.links.new(a2.outputs[0], a3.inputs[1]); nt.links.new(sh.outputs[0], a3.inputs[2])
+    e = n.node("ShaderNodeEmission"); e.inputs[0].default_value = (0.45, 0.70, 1.0, 1); n.put(e.inputs[1], n.mul(n.mul(n.mul(f, n.sub(1.0, f)), 4.0), line)); z = n.node("ShaderNodeMixShader"); n.put(z.inputs[0], f); nt.links.new(old, z.inputs[1]); nt.links.new(a3.outputs[0], z.inputs[2])
+    ad = n.node("ShaderNodeAddShader"); nt.links.new(z.outputs[0], ad.inputs[0]); nt.links.new(e.outputs[0], ad.inputs[1]); nt.links.new(ad.outputs[0], out.inputs["Surface"]); return m, v.outputs[0]
+
+
+@film(8.0)
+def k_glass():
+    d = D.Dart(); d.root.matrix_basis = D.mat(T((-78, 0, -4))); piv = bpy.data.objects.new("turn", None); bpy.context.scene.collection.objects.link(piv); d.root.parent = piv; H = 0.105; piv.location = (0, 0, H)
+    smoke, amber = ((0.90, 0.925, 0.95), (0.14, 0.17, 0.22)), ((1.0, 0.80, 0.60), (0.90, 0.30, 0.05), 0.13, (1.0, 0.16, 0.012)); skin = dict(ppacf=smoke, petg=((0.95, 0.97, 0.98), (0.35, 0.42, 0.50)), tpu_soft=((1.0, 0.86, 0.72), (0.85, 0.30, 0.07), 0.10, (1.0, 0.16, 0.012)), pla_drill=amber); C, front = {}, []
+    for k in ("frame", "tail_plate", "cover_top", "hatch", "cover_belly", "nose", "cap_L", "cap_R", "leg_carrier", "deck", "deck2", "drill_leg_L", "drill_leg_R", "drill_leg_L_auger", "drill_leg_R_auger"):
+        o = d.O[k]; q = o.data.materials[0]
+        if q.name not in C: C[q.name], v = glassy(q, d.root, *skin[q.name]); front.append(v)
+        o.data.materials[0] = C[q.name]
+    E.studio(0.0, 1.0, centre=(0, 0, 0), key=float(OPT.get("key", 1.0)), rim=float(OPT.get("rim", 1.0)), glow=0); only(E.area("pool", (0.26, 0.30, 0.75), (0.26, 0.30, 0.0), (0.25, 0.25), float(OPT.get("pool", 14.0)), (0.55, 0.72, 1.0), 110), [bpy.data.objects["floor"]]); cam = E.camera((-0.30, -0.34, 0.25), (0, 0, H), 72, 14.0); bpy.context.scene.cycles.transparent_max_bounces = 48
+    pick = lambda *a: [o for k, o in d.O.items() if k in a]; two = lambda k: tuple(k.replace("*", q) for q in "LR"); warm = (1.0, 0.62, 0.30)
+    G3 = dict(leg=pick("righting_leg", "leg_coupler_L", "leg_coupler_R", "leg_shaft", "n20_leg"), arm=pick("n20_deploy", "deploy_shaft", *two("coupler_*"), *two("drill_leg_*")), drill=pick(*two("drill_leg_*_motor"), *two("drill_leg_*_shaft"), *two("drill_leg_*_nut"), *two("drill_leg_*_auger"))); lamp = {}
+    for k, objs in G3.items():
+        a = E.area("warm_" + k, (-0.20, -0.22, H + 0.16), (0, 0, H), (0.16, 0.10), 1.0, warm); b = E.area("warm2_" + k, (0.24, -0.10, H - 0.05), (0, 0, H), (0.05, 0.20), 1.0, warm); only(a, objs); only(b, objs); lamp[k] = (a, b)
+    tt = np.linspace(4.5, 6.15, 200); sp = np.minimum(np.clip((tt - 4.5) / 0.25, 0, 1), np.clip((6.15 - tt) / 0.25, 0, 1)); ang = np.r_[0, np.cumsum((sp[1:] + sp[:-1]) / 2)]; ang *= 360 / ang[-1]          # one turn of the drills, about 0.7 turns a second as in the calculation
+    inside = [q for k, q in d.O.items() if q.data.materials[0].name[-6:] != "_glass" and k not in ("righting_leg", "tow_line")]
+    for k, (l, sz, w_) in enumerate((((-0.26, -0.20, 0.20), (0.30, 0.10), 1.0), ((0.12, -0.34, -0.06), (0.30, 0.06), 0.6))): a = E.area(f"inside_{k}", tuple(np.array(l) + [0, 0, H]), (0, 0, H), sz, float(OPT.get("inside", 4.0)) * w_, (1.0, 0.97, 0.93)); only(a, inside); lamp.setdefault("in", []).append(a)
+    a = E.area("cells", (-0.16, -0.34, H - 0.03), (0, 0, H - 0.01), (0.45, 0.22), 1.0, (0.86, 0.92, 1.0)); only(a, pick("cell_1", "cell_2", "contacts_front_spring", "contacts_mid_strip", "contacts_rear_plate", "bms_2s", "capacitor")); lamp["in"].append(a)
+    n = FILMS["k_glass"][1]; up = lambda s, a, b: ease((s - a) / (b - a)); P = float(OPT.get("warm", 5.0))
+    def fr(i):
+        s = i / FPS; piv.rotation_euler = (0, 0, math.radians(float(OPT.get("a0", 0.0))) + 2 * math.pi * i / n)
+        x = -0.012 + 0.200 * (up(s, 0.6, 1.9) - up(s, 6.8, 7.9))
+        for v in front: v.default_value = x
+        leg = 178 * (up(s, 2.8, 4.0) - up(s, 6.1, 7.2)); pod = 49.75 * (up(s, 3.9, 4.7) - up(s, 6.1, 6.9)); a = float(np.interp(s, tt, ang))
+        d.pose(leg=leg, podL=pod, podR=pod, augL=a, augR=-a)
+        for k, (p, q, r, h) in dict(leg=(2.4, 2.9, 3.9, 4.3), arm=(3.6, 4.0, 4.6, 5.0), drill=(4.4, 4.8, 6.0, 6.5)).items():
+            y = up(s, p, q) - up(s, r, h)
+            for j, l in enumerate(lamp[k]): l.data.energy = max(1e-6, P * y * (1.0, 0.5)[j]); l.hide_render = y <= 0
+        y = up(s, 1.0, 2.2) - up(s, 6.8, 7.6)
+        for j, l in enumerate(lamp["in"]): l.data.energy = max(1e-6, float(OPT.get("inside", 4.0)) * (1.0, 0.6, 2.2)[j] * y); l.hide_render = y <= 0
+        z = up(s, 2.2, 3.3) - up(s, 6.6, 7.8); D_ = 1.0 + 0.45 * z; tg = np.array([0, 0, H - 0.006 * z + 0.040 * (up(s, 2.6, 3.3) - up(s, 3.6, 4.3) + up(s, 6.0, 6.5) - up(s, 6.8, 7.4))]); cam_key(cam, tuple(tg + np.array([-0.29, -0.33, 0.150]) * D_), tuple(tg), 72, (-0.02, -0.03, H + 0.005))
     return fr
 
 

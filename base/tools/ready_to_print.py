@@ -639,17 +639,25 @@ def check(job, pictures=None):
     return r
 
 
+def order(D):
+    """{file: its place in the best order}, the same as on page 1 of AFTER_EACH_PLATE: it is written down only there."""
+    from tools import after_each_plate as A
+    nr = {f + ".3mf": str(i + 1) for i, (_, f) in enumerate(A.ORDER)}
+    assert set(nr) <= set(D), set(nr) - set(D)
+    return {n: nr.get(n, "any" if n.startswith("3_dart") else "later") for n in D}
+
+
 def sheet():
     """One page for the student: four steps and what the program must say for every file. Numbers from ready.json, the last check."""
     from tools import stage_kit as K
     import shutil
     D = json.load(open(os.path.join(REPO, READY, "ready.json")))
     h = lambda x: f"{int(x)} h {int(round((x % 1) * 60 / 5) * 5):02d}" if round((x % 1) * 60 / 5) * 5 < 60 else f"{int(x) + 1} h 00"
-    rows = [["File", "Plastic", "Time", "Weight"]]
-    wait = []
+    rows = [["Order", "File", "Plastic", "Time", "Weight"]]
+    wait, nr = [], order(D)
     for n, r in D.items():
         w = [x for x in r.get("warnings", []) if not any(k in x for k, _ in SEEN)]
-        rows.append([n.replace(".3mf", "") + (" **(wait)**" if w else ""), r["plastic"], h(r["time_h"]), f"{r['grams']:.0f} g"])
+        rows.append([nr[n], n.replace(".3mf", "") + (" **(wait)**" if w else ""), r["plastic"], h(r["time_h"]), f"{r['grams']:.0f} g"])
         wait += [n] if w else []
     b = [("p", "These files have everything inside: printer, layers, 100 % infill, brim, supports, plastic. You choose the roll and press print. Use the files in the folder **ready**.")]
     if wait:
@@ -659,13 +667,14 @@ def sheet():
                  "The plate is set to **Textured PEI Plate**. Only if you use another plate, choose yours.",
                  "**Slice.** Press **Slice plate**. Time and weight must be close to the table. If not, something was changed: close without saving and open the file again.",
                  "**Print.** Press **Print plate**, choose the printer, click the filament and pick the slot or spool with the right plastic. It must feed the **main nozzle**. Send."]),
-          ("t", rows, [112, 20, 20, 20]),
+          ("t", rows, [16, 98, 19, 20, 19]),
+          ("p", "**Print in the order of the first column**, not by the numbers in the names. The sheet **AFTER_EACH_PLATE** says why, and what to clean, try and build after every plate."),
           ("p", "**A yellow note that is fine:** \"launch_carriage has floating cantilever\". Any other note about a part that floats: do not print, send a photo of the screen."),
-          ("b", ["**Soft TPU:** not through the AMS, it is too soft. Put the spool outside and feed the main nozzle. The roll must be dry.",
+          ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry.",
                  "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Not through the AMS, it breaks in the tube: spool outside, main nozzle. Dry the roll first, keep door and lid closed. "
                  "The program shows a note that this plastic is brittle: that is normal.",
                  "**The program says the file is from a newer version:** update Bambu Studio first."]),
-          ("p", f"Made for and checked with Bambu Studio {next(iter(D.values())).get('program', '')}. The times are calculated by the program, these files have not been printed yet.")]
+          ("p", f"Made for and checked with Bambu Studio {next(iter(D.values())).get('program', '')}. Times are calculated, nothing here has been printed yet.")]
     with tempfile.TemporaryDirectory() as d:
         K.sheet(os.path.join(d, "s.pdf"), "How to open and print the ready files", b)
         shutil.copy(os.path.join(d, "s.pdf"), os.path.join(REPO, READY, "HOW_TO_OPEN_AND_PRINT.pdf"))

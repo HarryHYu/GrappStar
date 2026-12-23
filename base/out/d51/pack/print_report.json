@@ -1,5 +1,5 @@
 {
- "created": "2026-12-23 18:53",
+ "created": "2026-12-23 20:03",
  "bed": [
   256.0,
   256.0,
@@ -14,16 +14,16 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    238.85,
-    226.85,
+    238.75,
+    226.75,
     36.0
    ],
-   "volume_cm3": 454.64,
-   "mass_g": 563.8,
-   "model_mass_g": 563.76,
+   "volume_cm3": 454.16,
+   "mass_g": 563.2,
+   "model_mass_g": 563.15,
    "walls": null,
    "infill": 1.0,
-   "time_h": 14.28,
+   "time_h": 14.27,
    "overhang_mm2": 502.2,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
@@ -221,16 +221,16 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    238.85,
-    59.85,
+    238.75,
+    59.75,
     36.0
    ],
-   "volume_cm3": 116.75,
-   "mass_g": 144.8,
-   "model_mass_g": 144.76,
+   "volume_cm3": 116.41,
+   "mass_g": 144.3,
+   "model_mass_g": 144.35,
    "walls": null,
    "infill": 1.0,
-   "time_h": 3.85,
+   "time_h": 3.84,
    "overhang_mm2": 367.1,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
@@ -2204,7 +2204,9 @@
    "brim": true
   }
  ],
- "errors": [],
+ "errors": [
+  "4c_deck_small_and_tools.3mf is older than the model: frame_deck_2 has 116.75 cm3 there and 116.41 now"
+ ],
  "warnings": [],
  "totals": {
   "PLA": {

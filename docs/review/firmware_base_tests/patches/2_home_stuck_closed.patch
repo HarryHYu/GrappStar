@@ -1,0 +1,7 @@
+--- a/firmware/base/grappstar_base/base_logic.h
++++ b/firmware/base/grappstar_base/base_logic.h
+@@ -987,2 +987,4 @@
+                           : m.cock - segCock0 > c.cycleDeg - c.releaseDeg + c.homeOpenDeg + c.homeWinDeg + c.notDrawnExtraDeg;
++    if (state == S_JOG && m.cock > 60) late = true;                        // jogs only free the drum
++    if (late && (weak() || state == S_JOG)) { phase = PH_COCKED; cockKnown = false; slackUnknown(); raise(F_SWITCH_DISAGREE, "SW_HOME never opened: may be DRAWN, look"); return true; }
+     if (late) { raise(F_BAD_STATE, "carriage not drawn (SW_HOME still closed): rack not engaged"); return true; }

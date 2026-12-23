@@ -1,0 +1,7 @@
+--- a/firmware/base/grappstar_base/config.h
++++ b/firmware/base/grappstar_base/config.h
+@@ -49,3 +49,3 @@
+   // the current wire: a stopped motor that "draws" current, or a running one that draws none, means the reading is wrong
+-  float idleMaxA = 2.5f, runMinA = 0.25f; uint32_t runMinMs = 400; int runMinDuty = 110;
++  float idleMaxA = 0.5f, runMinA = 0.25f; uint32_t runMinMs = 400; int runMinDuty = 60;
+ 

@@ -102,4 +102,6 @@ bench($('.bench'), 'dart');
   let next = 0;
   $('.stand .again').addEventListener('click', () => show(order[next++ % order.length]));
   lie(0, 0);
+  // the first one plays by itself when the ring comes into view
+  if (!calm) new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (now < 0) show(order[next++]); } }, { threshold: .7 }).observe(svg);
 }

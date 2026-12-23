@@ -17,7 +17,8 @@ def deck_inv():
     t = P.T; R = trimesh.transformations.rotation_matrix(t, (0, 1, 0)); A = trimesh.transformations.translation_matrix
     return A((P.X0, 0, P.WZ))@R@A((0, 0, -P.ZR))
 def scoop(s):
-    m = SC.solid(SC.par(s)); T = np.array([[-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1.]]); m.apply_transform(T); m.apply_translation((0, 0, P.FLOOR-m.bounds[0][2]+.05)); return m
+    m = SC.solid(SC.par(s, keelx=1.5));      # keel 1.5 x thicker: ../../one_scoop/NOSE.md
+    T = np.array([[-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1.]]); m.apply_transform(T); m.apply_translation((0, 0, P.FLOOR-m.bounds[0][2]+.05)); return m
 def seat(sc, pu):
     """push the scoop back against the pusher until it touches"""
     lo, hi = 0., 260.
@@ -50,17 +51,19 @@ def run():
     for s in (.60, .70):
         sc = scoop(s); x0 = seat(sc, pu); sc = mv(sc, (x0, 0, 0)); print(f"scoop {s}: leading edge at x {sc.bounds[1][0]:.0f}, line end at x {sc.bounds[0][0]:.0f}, z up to {sc.bounds[1][2]:.0f}, widest {np.ptp(sc.bounds[:,1]):.0f}")
         test(f"scoop {s} drawn", dict(scoop=sc), {**F, "sled": sl, "hL": hooks[0][0], "hR": hooks[0][1]})
-        for d in (5, 20, 60, 120, 180, 241): test(f"scoop {s} at {d}", dict(scoop=mv(sc, (d, 0, 0))), F)
-        for d in (280, 330, 380, 450, 550): test(f"scoop {s} flies {d}", dict(scoop=mv(sc, (d, 0, 0))), {**F, "sled": mv(sl, (241, 0, 0)), "pusher": mv(pu, (241, 0, 0))})
-        for d in range(10, 520, 30): test(f"scoop {s} falls while it leaves, {d}", dict(scoop=mv(sc, (241+d, 0, -.5*9810*math.cos(P.T)*(d/7000)**2))), {**F, "pusher": mv(pu, (241, 0, 0)), **({"sled": mv(sl, (241, 0, 0))} if d > 60 else {})})      # up to 60 mm it still slides on the sled and cannot fall
+        for d in [f*P.HOME for f in (.02, .08, .25, .5, .75, 1)]: test(f"scoop {s} at {d}", dict(scoop=mv(sc, (d, 0, 0))), F)
+        for d in [P.HOME+e for e in (39, 89, 139, 209, 309)]: test(f"scoop {s} flies {d}", dict(scoop=mv(sc, (d, 0, 0))), {**F, "sled": mv(sl, (P.HOME, 0, 0)), "pusher": mv(pu, (P.HOME, 0, 0))})
+        for d in range(10, 520, 30): test(f"scoop {s} falls while it leaves, {d}", dict(scoop=mv(sc, (P.HOME+d, 0, -.5*9810*math.cos(P.T)*(d/(5000 if P.D else 7000))**2))), {**F, "pusher": mv(pu, (P.HOME, 0, 0)), **({"sled": mv(sl, (P.HOME, 0, 0))} if d > 60 else {})})      # up to 60 mm it still slides on the sled and cannot fall
         bar = mesh(P.red_bar(1)); test(f"bar in, scoop {s}", dict(bar=bar), {**F, "scoop": sc, "sled": sl})
         g = next((d for d in np.arange(0, 30, .5) if common(mv(sc, (d, 0, 0)), bar) > 1), None); print(f"   red bar stops the scoop after {g} mm"); 
         if g is None: bad.append(("bar does not stop the scoop", s))
-    for d in (0, 5, 40, 90, 140, 190, 230, 240.9): test(f"sled at {d}", dict(sled=mv(sl, (d, 0, 0)), pusher=mv(pu, (d, 0, 0)), spring=spring(d)), F if d < 1000 else {})
+    for d in [f*(P.HOME-.1) for f in (0, .02, .16, .37, .58, .79, .95, 1)]: test(f"sled at {d}", dict(sled=mv(sl, (d, 0, 0)), pusher=mv(pu, (d, 0, 0)), spring=spring(d)), F if d < 1000 else {})
     b0 = mesh(P.red_bar(0)); test("bar in rear holes", dict(bar=b0), {**F, "sled": sl, "pusher": pu}); g0 = next((d for d in np.arange(0, 30, .5) if common(mv(sl, (d, 0, 0)), b0) > 1), None)
     g1 = [next((d for d in np.arange(0, 9, .25) if common(mv(sl, (d, 0, 0)), h) > .5), None) for h in hooks[0]]; free = [common(mv(sl, (d, 0, 0)), h) for d in (0, 2, 5, 12) for h in hooks[OPEN]]
     print("each hook stops the sled after", g1, "mm; hooks open let it pass:", max(free) < .5, "; bar in the rear holes stops the empty sled after", g0, "mm")
     if None in g1 or max(free) > .5 or g0 is None: bad.append(("locks", g1, free, g0))
+    # assembly: the sled must slide on at the joint, over the rear rail half alone
+    on = {n: F[n] for n in ("rail_rear", "block", "rear_foot")}; [test(f"sled slides on at the joint, {d}", dict(sled=mv(sl, (d, 0, 0))), on) for d in (20, 80, 130, 160, 185, 200)]
     # winch
     W = dict(box=mesh(P.winch_box()), cheek=mesh(P.winch_cheek()), tray=mesh(P.tray()), heads=trimesh.util.concatenate([mesh(w) for w in P.screw_heads()[1]]))
     for a, b in itertools.combinations(W, 2):

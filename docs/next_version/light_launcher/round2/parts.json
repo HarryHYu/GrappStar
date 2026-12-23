@@ -11,9 +11,9 @@
  },
  "rail_front": {
   "number": 1,
-  "grams": 98.6,
+  "grams": 69.2,
   "size": [
-   247,
+   169,
    80,
    24
   ],
@@ -111,11 +111,11 @@
  },
  "front_leg": {
   "number": 1,
-  "grams": 72.7,
+  "grams": 56.8,
   "size": [
    24,
-   134,
-   228
+   92,
+   190
   ],
   "bodies": 1
  },

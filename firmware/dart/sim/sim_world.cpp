@@ -81,7 +81,7 @@ bool soilStuck(uint64_t now) {
 }
 double tailMm() {   // how far the tips hold the tail off the ground
   if (ground < 0 || inv || flankRest > 0) return 0;
-  return std::max(0.0, 102.6 * sin(49.75 * deployPos / DEPLOY_TRAVEL * M_PI / 180) - 32.0 - tipIn);
+  return std::max(0.0, 106.6 * sin(49.75 * deployPos / DEPLOY_TRAVEL * M_PI / 180) - 32.0 - tipIn);
 }
 double tailDeg() { return tailMm() * 26.2 / 46.3; }
 bool lifting() { return inv && !K.legAir && kickPos >= LEG_LIFT_AT; }

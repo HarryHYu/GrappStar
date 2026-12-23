@@ -105,7 +105,7 @@ struct Plant {
   // v37 ground (kedge/entry37.py), in about 60 % of the episodes: from 18.2 of the 49.75 deg the tips carry the tail; the
   // deploy worm then draws tailMa and turns at tailRate, until the drills (once they bite) have pulled the tail down
   bool tail = false; float tailMa = 112, tailRate = 0.45f, sinkRate = 8; double bite = 0, tipIn = 0, tailOffset = 0;
-  double tipAt(double p) const { return 102.6 * sin(49.75 * p / deployEnd * 0.0174533) - 32; }   // mm under the belly plane
+  double tipAt(double p) const { return 106.6 * sin(49.75 * p / deployEnd * 0.0174533) - 32; }   // mm under the belly plane
   double tipBelow() const { return tipAt(lowest()); }
   bool carrying() const { return tailMm() > 0 && ((pushes(0) && tipAt(pod(0)) > tipIn) || (pushes(1) && tipAt(pod(1)) > tipIn)); }
   double tailMm() const { double l = tipBelow() - tipIn; return tail && up == 0 && l > 0 ? l : 0; }

@@ -65,7 +65,7 @@ A new error of my own, found by a second sum and mended before the push: in the 
 
 # Second part: the report, the test sheets, the system page (points 8 to 18)
 
-The report was written new, not patched: **15 pages instead of 22,** 10 of them the story, 5 appendix. New centre: section 6, "Where we were proved wrong". The program that builds it (`docs/report/make_report.py`) now reads 31 main numbers of the text again out of their files and stops if one differs.
+The report was written new, not patched: **16 pages instead of 22,** 11 of them the story, 5 appendix. New centre: section 6, "Where we were proved wrong". The program that builds it (`docs/report/make_report.py`) now reads 33 main numbers of the text again out of their files and stops if one differs.
 
 | Point | Answer | What was done |
 |---|---|---|
@@ -77,7 +77,7 @@ The report was written new, not patched: **15 pages instead of 22,** 10 of them 
 | **13.** Numbers nobody can redo | **RIGHT** | See the table below |
 | **14.** The comparison with the plough | **RIGHT** | The table in section 2 has a row "how that number was made", and one that says that the same number for the other anchor is unknown |
 | **15.** Missing work | **HALF DONE** | The claws for loose Moon soil are cited: I opened the paper. The 72 screw piles are not: the journal asks for a login and there is no free copy. A source that nobody here opened is not cited |
-| **16, 17, 18.** The system page | **RIGHT, taken into the report** | Section 8 calls the 0.3 a judgement, gives its range, and says that every conclusion hangs on it. No "chance 80 %" is repeated. The page itself is yours, and another team has just put a note on it. I did not change it |
+| **16, 17, 18.** The system page | **RIGHT, taken into the report** | Section 8 calls the 0.3 a judgement, gives its range, and says that every conclusion hangs on it. No "chance 80 %" is repeated. You have since taken the chances out of the page itself. I did not change it |
 
 **The numbers of point 13**
 
@@ -94,10 +94,10 @@ The report was written new, not patched: **15 pages instead of 22,** 10 of them 
 
 **Where I do not agree.** "Reject for a journal" is right today. But the report is not only a design study any more: a list of eleven own errors, with how each was found, is a result too, and it needs no field test. A school journal may want exactly that.
 
-**New in the report since you read it:** 25 cases of stuck robots with only 3 in loose soil; noticing the slip early comes before any anchor; the light launcher's scoop holds about 30 N, not 55; the stuck cart as second test; the picture of force against own mass, with the 14 g tent stake that beats all our drawings.
+**New in the report since you read it:** 25 cases of stuck robots with only 3 in loose soil; noticing the slip early comes before any anchor; the light launcher's scoop holds about 30 N, not 55, and its own team no longer wants to build it next; your system page in its third version, with the map; the wheel test as second test; the picture of force against own mass, with the 14 g tent stake that beats all our drawings.
 
 ## Still open
 
-T1 with 15 tries (its team). A cart whose wheels turn slowly by motor: nobody has drawn that test, and it is the number everything hangs on. Photos and the student's own words for the report.
+T1 with 15 tries (its team). The wheel test measures free wheels, the careful side. A cart whose wheels turn slowly by motor is not drawn. Photos and the student's own words for the report.
 
 The student has to choose: is this plan worth ten days? No real strip has shown how large the change from strip to strip is. The final journal text of source 3 was not read.

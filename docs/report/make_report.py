@@ -535,6 +535,7 @@ def build_figures():
     plt = mpl_setup()
     made += [chart_range(plt), chart_righting(plt), chart_soil(plt), chart_ground(plt)]
     made.append(copy_png("docs/report/paper/anchors.png", "fig15_anchors.png"))
+    made.append(copy_png("docs/next_version/system_sum/map/map.png", "fig17_map.png"))
     if "--filming" in sys.argv:
         made.append(copy_pic("render/out/shots_sheet.png", "fig10_storyboard.jpg", crop=(0, 0, 1920, 540)))
     for m in made:
@@ -599,7 +600,8 @@ def check_numbers():
            f"after {good} of {all_} simulated landings", f"{bump[0]} of {bump[1]} on bumps of 20 mm and {furrow[0]} of {furrow[1]} in furrows", f"only {slope[0]} of {slope[1]}, with program 4.7", f"{false_up[1]} of {false_up[2]} landings on rough ground, before {false_up[0]}",
            f"about {loam[0]} N, {loam[1]} to {loam[2]} N is likely", f"about {sand[0]} N, {sand[1]} to {sand[2]} N is likely", f"**{loam[0]} N and {sand[0]} N**, with wide ranges",
            f"| wheels locked | {need(3, 'Loose sand, dug in')} | {need(4, 'Loose sand, dug in')} |", f"| wheels turning slowly | {need(3, 'Same, wheels TURNING')} | {need(4, 'Same, wheels TURNING')} |",
-           f"two sums for the small one give {keel[0]} and {keel[1]} N", f"throws a scoop of 104 g for {g(F, r'Lands, line on[^|]*. ..(2..)')} m".replace("**", ""), f"| {m10:.0f} g (round 10); {m9:.0f} g for the version",
+           f"two sums for the small one give {keel[0]} and {keel[1]} N", "throws a scoop of 104 g for %s m" % g(F, r"Lands, line on[^|]*\| \*\*(\d\.\d) m"), "a rover of 2, 3 or 5 kg on the level only if turning wheels need less than %s, %s or %s of the weight" % g("docs/next_version/SYSTEM_SUM.md", r"light, short throw 2\.1 m \| (0\.\d+) \| (0\.\d+) \| (0\.\d+) \|"),
+           "%s instead of %s times the weight at the table" % g("docs/next_version/wheel_test/WHEEL_TEST.md", r"Blocked \| (\d\.\d) .*?Turning freely \| (\d\.\d) ")[::-1], f"| {m10:.0f} g (round 10); {m9:.0f} g for the version",
            f"and **only {g(CAS, r'. loose soil . (\d+) .')} in loose soil**", f"But {g(CAS, r'hard things: [^|]*. (\d+) .')} were caught on hard things", f"{g(CAS, r'mud or soft wet soil . (\d+) .')} were in mud",
            f"{g('jetson/REPORT.md', r'python3 -m pytest`...(\d+ of \d+)')} fast tests, {g('jetson/REPORT.md', r'-m slow`...(\d+ of \d+)')} slow ones", f"logic checks | {g('firmware/base/REPORT.md', r'(\d+ of \d+), the same with a lighter')} |", f"| Dart program 4.8 | {g('firmware/dart/REPORT.md', r'(416 of 416)')} |",
            f"gave {g(SUM2, r'Settled soil . (\d+) N')} N instead of {loam[0]}"]

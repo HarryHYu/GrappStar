@@ -69,18 +69,18 @@ def test_the_right_seconds(tmp_path):
 
 
 def test_names(): 
-    for n, w in {"A.mov": ("A", None, 0), "K_take2.mp4": ("K", 2, 0), "k 3.MOV": ("K", 3, 0), "shot D take 1.mov": ("D", 1, 0), "B (2).mov": ("B", 2, 0), "C-t4_turn180.mov": ("C", 4, 180), "IMG_1234.MOV": None, "best.mov": None, "O.mov": None, "A_take123.mov": None}.items(): assert p.name_of(n) == w, n
+    for n, w in {"A.mov": ("A", None, 0), "K_take2.mp4": ("K", 2, 0), "k 3.MOV": ("K", 3, 0), "shot D take 1.mov": ("D", 1, 0), "B (2).mov": ("B", 2, 0), "C-t4_turn180.mov": ("C", 4, 180), "IMG_1234.MOV": None, "best.mov": None, "R.mov": None, "P_take2.mov": ("P", 2, 0), "A_take123.mov": None}.items(): assert p.name_of(n) == w, n
 
 
 TEXT = "My shots, 2 of 14 done\n\nDONE\nShot D, Drill turned: done, take 1. Note: from 5\nShot E, The same: done, take 3\nShot A, The plastic dart: 2 takes, none good yet\n"
 
 
 def test_takes(tmp_path):
-    for n in ("D_take1", "D_take2", "E_take1", "A_take1", "A_take2", "G"): clip(tmp_path / (n + ".mp4"), sec=1)
+    for n in ("D_take1", "D_take2", "E_take1", "A_take1", "A_take2", "G", "O"): clip(tmp_path / (n + ".mp4"), sec=1)
     (tmp_path / "H.mov").write_bytes(b"not a film"); (tmp_path / "._D.mov").write_bytes(b"x"); (tmp_path / "IMG_1.mov").write_bytes(b"x")
     pick, say = p.choose(str(tmp_path)); assert pick["D"]["file"] == "D_take2.mp4" and any("No text" in s for s in say)      # no text: the highest take
     (tmp_path / "shots.txt").write_text(TEXT); pick, say = p.choose(str(tmp_path)); t = " ".join(say)
-    assert pick["D"]["file"] == "D_take1.mp4" and pick["D"]["from"] == 5 and pick["A"]["file"] == "A_take2.mp4" and set(pick) == {"A", "D", "G"} and "marked take 3" in t and "H.mov" in t and "IMG_1" in t and "._D" not in t
+    assert pick["D"]["file"] == "D_take1.mp4" and pick["D"]["from"] == 5 and pick["A"]["file"] == "A_take2.mp4" and set(pick) == {"A", "D", "G"} and "shot O has no place" in t and "marked take 3" in t and "H.mov" in t and "IMG_1" in t and "._D" not in t
 
 
 @pytest.fixture

@@ -382,9 +382,57 @@ function doT8(rows) {
   const two = per.length > 1 ? per.slice(0, 2) : [per[0], per[0]], pairs = two[0].runs.slice(0, two[1].runs.length).map((a, i) => a.e + two[1].runs[i].e), k = mean(per.map(p => p.k)), f0 = mean(per.map(p => p.f0));
   return { springs: per, two: size(pairs), k, f0, speeds: { 1: handSpeed(k, f0, 1), 2: handSpeed(k, f0, 2), 3: handSpeed(k, f0, 3) }, one_only: per.length === 1, model_two: 2 * energy(m.k_n_mm, m.f0_n), date: dates(use(rows)) };
 }
+/* ---- the small tests. The limits and predictions stand in SMALL of analyse.py */
+const firstGuess = g => { const q = g.filter(z => "guess" in z)[0]; return q ? q.guess : null; };
+function doS1(rows) {
+  const S = P.SMALL;
+  return groups(use(rows), "material").map(([[mat], g]) => {
+    const f = S.grains[mat], o = { material: mat, date: dates(g), shapes: [] };
+    o.shapes = groups(g, "shape", "extra").map(([[shape, extra], h]) => {
+      const z = size(h.map(q => q.cup_g)), slid = h.filter(q => q.how === "slid").length, want = extra === "none" ? S.cup[shape].map(w => f * w) : null;
+      const verdict = z.n < S.few ? "few" : !(shape in S.slide) ? "held" : 2 * slid > z.n || z.median < f * S.slide[shape] ? "slides" : z.median < f * S.dig[shape] ? "weak" : "digs";
+      return { shape, extra, size: z, slid, verdict, want, fits: want ? fits(z, want[1], want[2]) : "", guess: firstGuess(h) };
+    });
+    const by = n => o.shapes.filter(a => a.extra === "none" && a.verdict !== "few" && a.shape === n)[0], a = by("scoop"), b = by("plough"), c = by("small");
+    o.big_kg = a && a.verdict === "digs" && mat !== "rice" ? a.size.median / f / S.g_per_kg : null;
+    o.plough_over = a && b && a.size.median ? b.size.median / a.size.median : null;
+    o.cubed = a && c && c.size.median && a.verdict !== "slides" && c.verdict !== "slides" ? a.size.median / c.size.median : null;
+    return o;
+  });
+}
+const deepest = q => Math.max(...["mm10", "mm20", "mm40"].map(k => num(q[k]) || 0));
+/* yes: past 2 cm and still going. no: under 1 cm after 40 turns. between: everything else */
+const biteOf = q => deepest(q) > P.SMALL.bite_yes_mm && q.going === "yes" ? "yes" : num(q.mm40) !== null && deepest(q) < P.SMALL.bite_no_mm ? "no" : "between";
+function doS2(rows) {
+  const S = P.SMALL, out = { lines: [], door: "few", road: "", again: "" }, L = {}, r = use(rows);
+  if (!r.length) return out;
+  groups(r, "part", "ground", "push_g", "lean_deg").forEach(([[part, ground, push, lean], g]) => {
+    const b = g.map(biteOf), key = [ground, push.toFixed(0), lean.toFixed(0)].join("|"), l = { part, ground, push, lean, n: g.length, yes: b.filter(x => x === "yes").length, no: b.filter(x => x === "no").length, deep: size(g.map(deepest)), want: S.bite[key] || null, guess: firstGuess(g) };
+    L[part + " " + key] = l; out.lines.push(l);
+  });
+  const done = k => !!L[k] && L[k].n >= S.few, good = k => done(k) && L[k].yes / L[k].n >= S.bite_share, [a, b, c, d, e, f] = ["ordinary|150|45", "ordinary|150|20", "ordinary|1000|45", "bed|1000|45", "bed|150|45", "bed|150|20"].map(k => "first " + k);
+  const yes = good(a) && good(b), missed = [a, b].some(k => done(k) && !good(k)), never = [c, d].every(k => done(k) && L[k].no === L[k].n), some = [c, d].some(k => L[k] && L[k].no < L[k].n);
+  out.door = yes && never ? "check" : yes ? "yes" : never ? "no" : missed && some ? "half" : "few";
+  const full = ["ordinary|150|45", "ordinary|150|20"].map(k => L["repeat " + k]).filter(q => q && q.n >= S.again_n);
+  if (full.some(q => q.yes / q.n < S.again_share)) out.again = "fell"; else if (full.length === 2) out.again = "held";
+  if (out.door === "yes" && out.again === "fell") out.door = "half";
+  if (out.door === "half") out.road = good(e) && good(f) ? "A" : [e, f].some(k => done(k) && !good(k)) ? "B" : "open";
+  return out;
+}
+function doS3(rows, t0) {
+  const S = P.SMALL;
+  return groups(use(rows), "soil_no", "soil_kind").map(([[no, kind], g]) => {
+    const tips = groups(g, "tip").map(([[tip], h]) => {
+      const x = h.map(q => rightKg(t0, q.peak_kg)), k = x.filter(v => v >= S.screw_hold_kg).length;
+      return { tip, x, size: size(x), depth: size(h.map(q => q.depth_cm)), held: count(k, x.length), limit: h.filter(q => q.ended === "limit").length, snapped: h.filter(q => q.ended === "snapped").length, want: kind === "loam_settled" ? S.screw[tip] : null,
+        verdict: x.length < S.few ? "few" : k / x.length >= S.bite_share ? "passed" : "failed", guess: firstGuess(h) };
+    }), v = t => (tips.filter(a => a.tip === t)[0] || {}).verdict;
+    return { soil_no: no, soil: kind, date: dates(g), tips, next: v("short") === "passed" ? "slide" : v("long") === "passed" ? "slide_long" : v("short") === "failed" ? v("long") === "failed" ? "stop" : "long" : "few" };
+  });
+}
 function analyseRows(rows) {
   const c = clean(rows), r = c.rows, T0 = doT0(r.T0), T5 = doT5(r.T5, T0), T9 = doT9(r.T9, T0);
-  return { R: { T0, T1: doT1(r.T1), T2: doT2(r.T2, T0, T9), T3: doT3(r.T3), T4: doT4(r.T4, T5), T5, T6: doT6(r.T6, T0), T7: doT7(r.T7), T8: doT8(r.T8), T9 }, rows: r, bad: c.bad, madeUp: c.madeUp };
+  return { R: { T0, T1: doT1(r.T1), T2: doT2(r.T2, T0, T9), T3: doT3(r.T3), T4: doT4(r.T4, T5), T5, T6: doT6(r.T6, T0), T7: doT7(r.T7), T8: doT8(r.T8), T9, S1: doS1(r.S1), S2: doS2(r.S2), S3: doS3(r.S3, T0) }, rows: r, bad: c.bad, madeUp: c.madeUp };
 }
 
 /* ---- a check code: the same numbers always give the same code. analyse.py works it out again from the file */

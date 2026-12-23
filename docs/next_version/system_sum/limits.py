@@ -4,9 +4,10 @@ limit = smallest of  anchor hold / 1.5 ,  winch ,  tipping pull / 1.5 ; divided 
 GUESSED: wheelbases, wheel sizes, hold on the slope 0.65 (0.5 to 0.9), battery 80 g. CALCULATED: holds (dig.py, ONE_SCOOP.md), masses and throws of the light launcher (round2/ROUND2.md)."""
 import sys, os, math, json; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import system as S
 G = 9.81
+# every THROWN scoop is the 104 g one (one_scoop/NOSE.md: sums C and A 38 and 25 N, sometimes it skates: 0). The 140 g one, 55 N, must never be thrown
 # name, everything on top with battery and anchor kg, hold N (low, middle, high) after the digging the throw allows, line height cm, winch N, digging allowed m
-SETS = [('today, 6.5 kg', 6.49, (30, 55, 90), 55, 40), ('half way, 3.4 kg', 3.39, (30, 55, 90), 15, 40),
-        ('light, short throw 2.1 m', .84, (19, 30, 50), 12, 30), ('light, long throw 3.6 m', .87, (19, 32, 60), 12, 30)]
+SETS = [('today, 6.5 kg', 6.50, (0, 31, 52), 55, 40), ('half way, 3.4 kg', 3.40, (0, 31, 52), 15, 40),
+        ('light, short throw 2.1 m', .84, (0, 30, 55), 12, 30), ('light, long throw 3.6 m', .87, (0, 31, 52), 12, 30)]
 def lim(m, top, hold, h_cm, winch, sl=0, sf=1.5, base=None, loss=.65):
     M = (m+top)*G; s = math.sin(math.radians(sl)); h = max(h_cm/100-S.WH[m]/2, .001); tip = M*math.cos(math.radians(sl))*(base or S.BASE[m])/2/h
     a = {'anchor': hold*(loss if sl else 1)/sf, 'winch': winch, 'tips': tip/sf}; k = min(a, key=a.get); return a[k]/M-s, k

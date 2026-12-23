@@ -1,0 +1,182 @@
+{
+ "rail_rear": {
+  "number": 1,
+  "grams": 86.3,
+  "hours": 3.33,
+  "height": 24,
+  "bed_mm2": 11351,
+  "hanging_mm2": 282,
+  "supports": false
+ },
+ "rail_front": {
+  "number": 1,
+  "grams": 71.1,
+  "hours": 3.06,
+  "height": 24,
+  "bed_mm2": 7422,
+  "hanging_mm2": 2106,
+  "supports": false
+ },
+ "splice": {
+  "number": 2,
+  "grams": 4.8,
+  "hours": 0.39,
+  "height": 7,
+  "bed_mm2": 828,
+  "hanging_mm2": 0,
+  "supports": false
+ },
+ "sled": {
+  "number": 1,
+  "grams": 39.2,
+  "hours": 2.59,
+  "height": 90,
+  "bed_mm2": 554,
+  "hanging_mm2": 196,
+  "supports": false
+ },
+ "pusher": {
+  "number": 1,
+  "grams": 18.8,
+  "hours": 1.1,
+  "height": 18,
+  "bed_mm2": 868,
+  "hanging_mm2": 241,
+  "supports": true
+ },
+ "hook_block": {
+  "number": 1,
+  "grams": 8.0,
+  "hours": 0.79,
+  "height": 12,
+  "bed_mm2": 1420,
+  "hanging_mm2": 77,
+  "supports": false
+ },
+ "hook": {
+  "number": 2,
+  "grams": 6.8,
+  "hours": 0.41,
+  "height": 8,
+  "bed_mm2": 623,
+  "hanging_mm2": 0,
+  "supports": false
+ },
+ "hook_pin": {
+  "number": 1,
+  "grams": 2.1,
+  "hours": 0.13,
+  "height": 6,
+  "bed_mm2": 205,
+  "hanging_mm2": 6,
+  "supports": false
+ },
+ "spring_pin": {
+  "number": 1,
+  "grams": 4.9,
+  "hours": 0.6,
+  "height": 42,
+  "bed_mm2": 238,
+  "hanging_mm2": 0,
+  "supports": false
+ },
+ "bumper_TPU": {
+  "number": 2,
+  "grams": 3.6,
+  "hours": 0.3,
+  "height": 12,
+  "bed_mm2": 240,
+  "hanging_mm2": 8,
+  "supports": false
+ },
+ "red_bar": {
+  "number": 1,
+  "grams": 30.2,
+  "hours": 1.33,
+  "height": 8,
+  "bed_mm2": 2943,
+  "hanging_mm2": 0,
+  "supports": false
+ },
+ "rear_foot": {
+  "number": 1,
+  "grams": 52.9,
+  "hours": 2.35,
+  "height": 44,
+  "bed_mm2": 3497,
+  "hanging_mm2": 0,
+  "supports": false
+ },
+ "front_leg": {
+  "number": 1,
+  "grams": 58.3,
+  "hours": 2.89,
+  "height": 24,
+  "bed_mm2": 5469,
+  "hanging_mm2": 52,
+  "supports": false
+ },
+ "winch_box": {
+  "number": 1,
+  "grams": 61.6,
+  "hours": 3.2,
+  "height": 32,
+  "bed_mm2": 3778,
+  "hanging_mm2": 181,
+  "supports": false
+ },
+ "winch_cheek": {
+  "number": 1,
+  "grams": 16.0,
+  "hours": 0.65,
+  "height": 4,
+  "bed_mm2": 3326,
+  "hanging_mm2": 0,
+  "supports": false
+ },
+ "drum": {
+  "number": 1,
+  "grams": 26.3,
+  "hours": 1.58,
+  "height": 52,
+  "bed_mm2": 154,
+  "hanging_mm2": 1459,
+  "supports": true
+ },
+ "crank": {
+  "number": 1,
+  "grams": 12.7,
+  "hours": 0.84,
+  "height": 33,
+  "bed_mm2": 869,
+  "hanging_mm2": 122,
+  "supports": false
+ },
+ "pawl": {
+  "number": 1,
+  "grams": 1.9,
+  "hours": 0.14,
+  "height": 5,
+  "bed_mm2": 288,
+  "hanging_mm2": 0,
+  "supports": false
+ },
+ "line_tray": {
+  "number": 1,
+  "grams": 26.8,
+  "hours": 1.07,
+  "height": 19,
+  "bed_mm2": 4032,
+  "hanging_mm2": 0,
+  "supports": false
+ },
+ "draw_handle": {
+  "number": 1,
+  "grams": 15.7,
+  "hours": 0.69,
+  "height": 13,
+  "bed_mm2": 672,
+  "hanging_mm2": 89,
+  "supports": false
+ }
+}

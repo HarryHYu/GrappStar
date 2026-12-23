@@ -87,7 +87,7 @@ Added on 24 December 2026. None of these tests was in this file before. They nee
 | Sand, the place | glass, needles, somebody falls into a hole | 2 x 2 = 4 | rake first, fill every hole, ask the owner | gloves. Beach: ask the council, keep away from the water | 1 x 2 = 2 |
 | Garden and sand, sun and heat | sunburn, heatstroke. Garden plan: about 3 hours of pulling, sand 1 to 3 hours | 3 x 3 = 9 | sand sheet: hat, water, shade. Garden sheet: nothing | before 10 or after 4, a drink every half hour, stop when dizzy, confused: 000 (MUST) | 1 x 3 = 3 |
 | Kitchen table (`table_test`) | salt in the eyes, sharp small edges | 2 x 1 = 2 | both are in the sheet | nothing | 2 x 1 = 2 |
-| Hand winch on a cart | crank turns back, finger between line and drum, tight line, cart tips | not rated | its sheet is being written | nobody does it before the sheet is there and this row has numbers (MUST) | |
+| Hand winch on a cart (`winch_rescue`) | no ratchet: the crank comes back at 3 to 10 m/s when a hand lets go, 0.1 to 1 J, a hard knock on the knuckles. The 3 kg cart tips at 6 kg | 3 x 2 = 6 | "never let go", glove, face away from the line, 7 kg | stop at 5 kg. The pencil is only for parking, up to 3 kg, never to catch a running crank. Glasses, a second person reads the scale (MUST) | 2 x 2 = 4 |
 
 ## 4. Can one single fault fire it?
 

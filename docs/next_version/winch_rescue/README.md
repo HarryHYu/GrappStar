@@ -24,7 +24,7 @@
 
 **Why a short crank.** The long arm (110 mm) needs the drum's axis 13 cm above the ground. On a low cart it is about 10. The new arm is 60 mm.
 
-**Why the winch stands the wrong way round.** Turned round, the line enters at the bottom of the drum and runs straight forward. On the test cart the winch stands 12 mm left of the middle: there the line goes down through a window of the deck and out under its front edge, **47 mm above the ground** (the launcher: 550). It bends by only 13 degrees, with 0.5 to 9 m on the drum. On a plain board it stays 9 to 18 mm above the board.
+**Why the winch stands the wrong way round.** Turned round, the line enters at the bottom of the drum and runs straight forward. On the test cart the winch stands 12 mm left of the middle: there the line goes down through a window of the deck and out under its front edge, **47 mm above the ground** (the launcher: 550). It bends by only 14 degrees over a round lip there, with 0.5 to 9 m on the drum. On a plain board it stays 9 to 18 mm above the board.
 
 ## Sums
 
@@ -37,6 +37,8 @@
 Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm of line. No gear teeth turn in the hand winch, so there is no tooth to break except the six of the collar.
 
 **The hand is the weak point.** The handle turns 14 cm beside the middle. Pulling it **up** with 12 N lifts one side of a 3 kg cart, with 20 N of a 5 kg one. So the other hand must press the cart down. Pull 0 on the sheet, the line tied to the cart itself, shows whether the hand pushes the cart along.
+
+**Stop at 5.5 kg (54 N)** on the scale for a cart of 3 kg: on hard ground it tips at about 61 N. The 70 N in the table are for the winch, not for this cart. With 3.5 kg in all it tips at 72 N, then 6.5 kg.
 
 **Tipping.** Weight in the middle, line 47 mm high: the rear wheels lift at 61 N (3 kg). With the line 70 mm high it would be 41 N, from the launcher's height 5 N.
 
@@ -53,7 +55,7 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 | Printed screw, 10 cm deep | 4 | 6 or 22 | 13 or 61 (two formulas) | [KIT](../set_before/KIT.md) |
 | Scoop for a 5 kg rover, after 60 to 120 cm | 38 or 48 (two sums) | a gamble | no | [SMALLEST](../one_scoop/SMALLEST.md) |
 
-**So:** the stick first, it is the best of the three nearly everywhere. A 3 kg cart with free wheels should come out in every soil. Locked wheels in dry sand: a toss-up. The scoop needs up to 1.2 m of its own way before it holds, so start it 2 m away.
+**So:** the stick first, it is the best of the three nearly everywhere. A 3 kg cart with free wheels should come out in every soil. Locked wheels: a toss-up, the middle guess (34 N) is under the stop, the high one (68 N) is not. The scoop needs up to 1.2 m of its own way before it holds, so start it 2 m away.
 
 ## The two new parts
 
@@ -65,7 +67,7 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 - **Crank:** 1 screw M3 x 8 from the side, as with the long one. Hole for the pencil 8.5 mm.
 - **Checked in the shapes** of the real test cart (`docs/next_version/test_cart/cart.py`): nothing overlaps, the crank passes wheels, axles and locking pins by 13.7 mm all the way round, the line touches nothing before the front edge. `parts.py` checks this again each time it runs; it needs the cart's folder beside this one.
 - **Only up to about 4 kg.** Bottles do not fit beside the winch. Three bags of sand do, about 3 to 3.5 kg (volume times 1.6, GUESSED). 5 kg is not solved.
-- **Open:** the line rubs on the thin rib under the deck's front edge, with about a quarter of its pull. A strip of packing tape there for now; a round lip would be better.
+- The cart has a round lip (radius 4 mm) where the line slides under its front edge.
 
 ## Not known
 

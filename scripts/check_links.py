@@ -82,7 +82,7 @@ MADE_LATER = [
     ("*pattern.png", "made by the camera calibration"), ("*snap_*.png", "made by the camera calibration"),
     ("out.pdf", "a name in an example command"), ("parts.npz", "made by docs/rover/sums/a_export.py"),
     ("*my_readings.csv", "the student's own numbers of the nail test"), ("morning_level.csv", "the numbers of the one morning test"), ("morning_up.csv", "the numbers of the one morning test"),
-    ("*my_pulls.csv", "the student's own numbers of the garden test"), ("*my_day.csv", "the student's own numbers of the test sled"),  ("sand_day.csv", "the student's own numbers of the morning on sand"),
+    ("*my_pulls.csv", "the student's own numbers of the garden test"), ("*my_day.csv", "the student's own numbers of the test sled"), ("sand_day.csv", "the student's own numbers of the morning on sand"), ("newest.jpg", "made by the smart rover's desk test"), ("desk.txt", "made by the smart rover's desk test"),
     ("plan.csv", "made by docs/report/paper/experiment/draw.py"), ("reader.csv", "made by docs/report/paper/experiment/draw.py"), ("*experiment/results*", "made by docs/report/paper/experiment/analyse.py"),
     ("*testkit/results/*", "made by testkit/analyse.py from the measured numbers"),
     ("*test/out/*", "made by the tests of the dart's program"),

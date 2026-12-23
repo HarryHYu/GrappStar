@@ -1251,8 +1251,10 @@ def build_frame():
     # any turn): round 9 let it hit them by up to 1.7 in half of the turns. A flat slope there now, about 0.5 clear of the thread in every turn, its top edge
     # broken 1.0 x 45 deg, so an arm with some play slides past instead of landing on it (1.2 of wall stays round the tail screws' inserts)
     for s in (1, -1):
-        body = safe_sub(body, prism_xy([(TB_EXT_X - 0.5, s * 17.05), (X_TP - 0.65, s * 20.99), (X_TP - 0.65, s * 24.0), (TB_EXT_X - 0.5, s * 24.0)], -6.0, 8.0), 'tail blocks: room for the drills on their way out')
+        body = safe_sub(body, prism_xy([(TB_EXT_X - 0.5, s * 17.05), (X_TP - 0.65, s * 20.99), (X_TP - 0.65, s * 24.0), (TB_EXT_X - 0.5, s * 24.0)], -9.5, 8.0), 'tail blocks: room for the drills on their way out')   # (down to z -9.5: it runs out on the round side; ending at -6 it left a small shelf with a sharp tip)
         body = safe_sub(body, Pos(TB_EXT_X + 2.9, s * 18.41, TB_EXT_Z[1]) * Rot(0, 0, s * math.degrees(math.atan2(3.94, 9.85))) * Rot(45, 0, 0) * Box(7.0, 1.42, 1.42), 'tail blocks: top edge of that slope 45 deg')
+        n_ = (Vector(-1, 0, -1).normalized() + Vector(-3.94, s * 9.85, 0).normalized()).normalized()   # and its lower edge, where it meets the 45 deg underside: broken about 0.6 wide (round 9 had that edge chamfered)
+        body = safe_sub(body, Plane(origin=Vector(TB_EXT_X + 2.85, s * 18.39, -2.85) + n_ * 0.65, x_dir=Vector(1, s * 0.4, -1), z_dir=n_) * Box(10.0, 4.0, 2.0), 'tail blocks: lower edge of that slope')
     for s in (1, -1):                                                                      # pockets for the lid's two front tongues (0.15 under, 0.2 over, 0.3 each side)
         body = safe_sub(body, bx(LID_TX - 0.2, X_FB + 0.5, s * (LID_TG[0] - FIT["slide"]), s * (LID_TG[1] + FIT["slide"]), LID_Z - LID_TG[2] - 0.15, LID_Z + 0.2), 'lid tongue pocket')
     body = safe_sub(body, cylx(9.0, 3, X_NOSE - 0.25, z=P["CAM_Z"]), 'cylx(P["CAM_HOLE"] + 1.2, 3,')                                   # connector / wires out the back

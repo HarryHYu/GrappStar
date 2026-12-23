@@ -4,7 +4,8 @@ import sys, os, json, math, shutil
 import numpy as np, trimesh
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "base"))
 from tools import stage_kit as K
-OUT, PK = sys.argv[1], sys.argv[2]; ONLY = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None
+import round37 as R
+OUT, PK = sys.argv[1], sys.argv[2]; TEN = R.ten(PK); ONLY = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None
 IMG = os.path.join(OUT, "review", "build"); os.makedirs(IMG, exist_ok=True)
 SL = json.load(open(f"{PK}/slices.json"))
 PJ = {p["name"]: p for p in json.load(open(f"{OUT}/parts.json"))["parts"]}
@@ -157,16 +158,20 @@ def step(n, title, img, w, *txt):
     if isinstance(img, dict): out.append(("imgs", [(P[t], c) for t, c in img["side"]], img["w"]))
     elif img: out += [("img", P[i], w_, None) for i, w_ in ([(img, w)] if isinstance(img, str) else img)]
     return out + [("p", t) for t in txt]
-bl = [
+bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT),
+       ("p", "**This sheet is for print round 10** (the new black parts, covers and drills). The building rounds 1, 2 and 3 below are something else: the three times you build a dart. "
+             "Rounds 1 and 2 are for the first plastic dart with its own drills. The new parts are for round 3."),
+       ("p", R.NEW)] if TEN else []) + [
  ("p", "Every building step as a picture. **Orange and yellow** is what goes in now, the **red arrow** is the way it goes. **Blue and green** are boards, wires and battery cells: they come later, do not look for them in round 1."),
  ("p", "**Left and right:** put the dart on its belly with the nose pointing at you. Its left is on your left."),
- ("p", "**First** do the sheet \"The big dart plate is done. Now what?\" (KEDGE_v37_after_the_print): cleaning and trying every joint dry. The step numbers here are the same as in section 4 of the run sheet, which has the small print."),
+ ("p", "**First** clean the new parts and try every joint dry. The run sheet says how (its last pages). The step numbers here are the same as in section 4 of the run sheet, which has the small print." if TEN else
+       "**First** do the sheet \"The big dart plate is done. Now what?\" (KEDGE_v37_after_the_print): cleaning and trying every joint dry. The step numbers here are the same as in section 4 of the run sheet, which has the small print."),
  ("h", "You build it three times"),
  ("t", [["", "Round 1: only the plastic", "Round 2: with the four motors", "Round 3: the real dart"],
         ["Why", "Does it fit? Does it swing by hand?", "Do the motors fit?", "It works."],
         ["Parts", "The big plate. No rubber parts, no electronics.", "The same plastic, plus the motors. No wires.", "Strong black parts, see-through covers, rubber parts, all boards and wires."],
         ["Steps", "0, 3, 4, 9, 13 to 20, 22", "2, 3, 4, 13 to 17, 19, 20, 22", "All of them, only after rounds 1 and 2 are good"]], [16, 48, 50, 60]),
- ("h", "Round 1: only the plastic. Start here"),
+ ("h", "Round 1: only the plastic (for the first plastic dart)" if TEN else "Round 1: only the plastic. Start here"),
  ("p", "**You need:** the cleaned plastic parts, 5 screws M3 x 8 and the key that fits them, 5 brass inserts, the soldering iron, 3 paperclips, thin card (a cereal box), tape, pliers, side cutters, a knife, a fine flat file, a caliper. "
        "**Not today:** motors, nuts, battery cells, boards, glue. **Not printed yet, and not needed today:** the soft nose and the two soft battery clamps."),
  ("t", [["Step", "Do this in round 1", "Screws"],
@@ -183,7 +188,7 @@ bl = [
         ["20", "The leg. (It uses the two cap screws again.)", ""],
         ["22", "Swing everything by hand. Write down what is not right.", ""]], [20, 134, 20]),
  ("p", "**Skip today:** 1, 2, 5, 6, 7, 8, 10, 11, 12 and 21. **How to take it apart again** is after step 22."),
- ("p", "**If a part stops:** push with your thumbs only, never with a hammer. Take it out again, look for the shiny spot, file a little there, try again. The table \"Too tight or too loose?\" in the cleaning sheet says where to file. "
+ ("p", "**If a part stops:** push with your thumbs only, never with a hammer. Take it out again, look for the shiny spot, file a little there, try again. The table \"Too tight or too loose?\" in the cleaning sheet" + (" of the first plastic dart (KEDGE_v37_after_the_print)" if TEN else "") + " says where to file. "
        "**Screws:** stop as soon as the part lies flat. A screw must never pull a part into its place."),
  ("h", "What is what"),
  ("img", P["names"], 150, "The big plate, seen from the front of the printer. The six-sided pieces are all the same, two are spares. In round 1 the only small tool you need is the small round post (step 18)."),
@@ -233,7 +238,9 @@ bl = [
        "**Tighten both:** pliers hold the nut. The block with the slit goes over the insert, squeeze it with other pliers and turn. Then the motor into the arm, back end first, the drill over it (the nut slips into a six-sided hole inside the drill) and the paperclip as above."),
  *step(15, "Arms and drills onto the body (rounds 1, 2 and 3)", "15a", 128,
        "The drill lies back along the body, its point to the tail. Then the arm slides onto the round shaft, flat side on flat side. Then the hinge cap: its long finger points inward and goes into the open groove on the nose side, its two round feet go into the two pockets, its big round hole goes over the end of the shaft. One screw. **Right when** the cap lies flat on the body and the arm still swings. **If the cap does not lie flat:** the insert stands too high (step 0), or the round feet need a little filing."),
- ("p", "**Now the corner test (round 1):** turn the drill a little, swing the arm out by hand, back, turn a little more, swing again, once all the way round. If the thread catches at the rear corner of the body, file that corner to a slope, as the cleaning sheet shows. Without filing it catches in about half of all positions."),
+ ("p", "**Now the corner test (in every round):** turn the drill a little, swing the arm out by hand, back, turn a little more, swing again, once all the way round. The new body has a slope on both tail corners: the thread must not catch in any position. "
+       "Does it catch? Then stop and look: a new drill on the first plastic body does that. In rounds 2 and 3 the motors hold the arms: never swing them by hand. In round 3 let the motor swing them (run sheet, section 9), a few times, with the drill turned a little further each time." if TEN else
+       "**Now the corner test (round 1):** turn the drill a little, swing the arm out by hand, back, turn a little more, swing again, once all the way round. If the thread catches at the rear corner of the body, file that corner to a slope, as the cleaning sheet shows. Without filing it catches in about half of all positions."),
  ("img", P["15b"], 104, "Round 3 only: the drill's two wires."),
  ("p", "Round 3: the two wires go in from outside through the narrow upright slot, one above the other. From inside pull each one until its pen mark sits at the slot. Then lay the spare loop, solder them on the upper tray's rear small board and test that both drills turn the right way."),
  *step(16, "Lid (rounds 1, 2 and 3)", "16", 112, "The two thin tongues point to the nose. Swing both arms back along the body first. Then the lid goes down, and 4 mm forward: the tongues slip under the edge of the front block. **If it does not go down,** one of the round shafts does not have its flat side up. Never press on the tongues, they snap."),
@@ -269,5 +276,5 @@ bl = [
         "Drill off its arm: lift the end of the paperclip out of its slot with a knife tip and pull the wire out with pliers."]),
  ("p", "**From round 1 to round 2:** do all of this, only the trays may stay in. Then start round 2 at step 2. The five inserts stay in. If a paperclip wire breaks, take a new one. The black body of round 3 needs five new inserts."),
 ]
-K.sheet(f"{PK}/KEDGE_v37_build_in_pictures.pdf", "The dart: how it goes together", bl)
-print("wrote", f"{PK}/KEDGE_v37_build_in_pictures.pdf")
+K.sheet(R.pdf(PK, "build_in_pictures"), "The dart, round 10: how it goes together" if TEN else "The dart: how it goes together", bl)
+print("wrote", R.pdf(PK, "build_in_pictures"))

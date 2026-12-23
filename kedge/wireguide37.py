@@ -1206,7 +1206,7 @@ def cutting_sheet(D, path):
 
 def main():
     a = [os.path.abspath(x) if os.path.isabs(x) else os.path.join(HERE, x) for x in sys.argv[1:3]]; D = load(*(a or [None, None])); html_, pages = page(D); out = f"{D['PK']}/wire_guide.html"; open(out, "w", encoding="utf-8").write(html_)
-    pdf = f"{D['PK']}/KEDGE_v37_wire_cutting_sheet.pdf"; done = cutting_sheet(D, pdf); assert sorted(n for n, _, _ in done) == sorted(D["wires"]), "cutting sheet: a wire is missing"
+    import round37; pdf = round37.pdf(D["PK"], "wire_cutting_sheet"); done = cutting_sheet(D, pdf); assert sorted(n for n, _, _ in done) == sorted(D["wires"]), "cutting sheet: a wire is missing"
     print(f"wrote {out}: {len(D['wires'])} wires, {sum(p['kind'] == 'wire' for p in pages)} wire pages of {len(pages)}, {len(html_) // 1024} kB"); print(f"wrote {pdf}: {len(done)} strips on {max(p for _, p, _ in done)} pages")
     L = compare(D); print(f"the sources disagree in {len(L)} places:"); [print(f"  {lv:6s} {t}") for lv, t in sorted(L, key=lambda x: ("MUST", "SHOULD", "NICE").index(x[0]))]
     return 1 if any(lv == "MUST" for lv, _ in L) else 0

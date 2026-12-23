@@ -2,7 +2,7 @@
  "rail_rear": {
   "number": 1,
   "grams": 88.1,
-  "hours": 3.49,
+  "hours": 3.51,
   "height": 24,
   "bed_mm2": 11277,
   "hanging_mm2": 240,
@@ -10,11 +10,11 @@
  },
  "rail_front": {
   "number": 1,
-  "grams": 100.8,
-  "hours": 3.85,
+  "grams": 71.0,
+  "hours": 3.04,
   "height": 24,
-  "bed_mm2": 12747,
-  "hanging_mm2": 501,
+  "bed_mm2": 7422,
+  "hanging_mm2": 2064,
   "supports": false
  },
  "splice": {
@@ -100,10 +100,10 @@
  },
  "front_leg": {
   "number": 1,
-  "grams": 74.7,
-  "hours": 3.55,
+  "grams": 58.3,
+  "hours": 2.89,
   "height": 24,
-  "bed_mm2": 7072,
+  "bed_mm2": 5469,
   "hanging_mm2": 52,
   "supports": false
  },

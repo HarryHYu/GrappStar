@@ -6,13 +6,25 @@
 
 <img src="img/whole.png" width="80%" alt="The whole launcher, drawn">
 
+## Does it fit my rover?
+
+| | Short, slow one (drawn here) | Long, faster one |
+|---|---|---|
+| Throws at, 104 g scoop | **5.0 m/s** | 6.8 m/s |
+| Lands, line on (range if my guesses are off) | **2.1 m** (1.7 to 2.5) | 3.6 m (2.8 to 4.2) |
+| **Deck must be** | **36 cm long** | 42 cm long |
+| **Top of the deck above the sand** | **at most 8 cm** | at most 8 cm |
+| Clear space in front | the winch stands 7 cm out | the same |
+
+**Deck higher than 8 cm?** Then the line is higher and the rover tips earlier. With the deck at 12 cm: 3 kg rover at 28 N, 5 kg at 47 N, level line. At 16 cm: 22 and 37 N. Up to 12 cm it still works for the pull that is needed (13 and 22 N). Above that hang the winch lower, on a plate in front of the rover. That plate is not drawn.
+
 ## The answer first
 
 - **All of it can be printed and moved by hand with what you own.** One steel spring, a cord to draw it, a crank to wind.
 - **It cannot tow by itself yet.** For that one motor is missing, about US$32. Do not buy it now.
-- **0.70 kg with the 93 g scoop, 0.67 kg with the 61 g one**, worked by hand. With the motor and a guessed 20 g driver: **0.77 and 0.74 kg. The goal of 0.8 kg is only just met, and only if the battery counts as part of the rover.** A holder for the motor is not drawn and not counted.
-- **The throw:** 93 g leave at about 7.1 m/s with 2.4 J and fly 3.4 to 4.0 m. 61 g: 7.9 m/s, 1.9 J, 3.6 to 4.1 m. So 3.7 m is about the middle, not a promise.
-- **The weakest idea is not a part, it is the loose line.** Test that first, one hour, no spring (section 5).
+- **0.67 kg with the 104 g scoop, 0.63 kg with the 69 g one**, worked by hand. With the motor and a guessed 20 g driver: **0.74 and 0.70 kg. That meets 0.8 kg only if the battery counts as part of the rover.** A holder for the motor is not drawn and not counted.
+- **Take the short one first.** The scoop breaks on its own landing sooner than anything else here. Slow costs 1.5 m of throw.
+- **Loose dry sand only.** In firm sand or on a stone the scoop may break at either speed (`../../one_scoop/NOSE.md`).
 
 ## 1. What you own, what is missing
 
@@ -22,7 +34,7 @@
 | Line, cords for the hooks | yes | your 1 mm Dyneema |
 | Screws, inserts | yes, but not for both launchers | 40 screws M3 x 8 and 29 inserts, deck included. You have 40 inserts and the present launcher uses 20 to 27 of them |
 | All 19 kinds of printed parts | yes | PLA, the two soft rings TPU |
-| Scoop | yes | `../../one_scoop/`, 61 or 93 g with coins |
+| Scoop | yes | `../../one_scoop/`, 69 g (3 kg rover) or 104 g (5 kg rover) with coins, thick keel |
 | Winding by hand | yes | the crank: about 11 N on the handle for 30 N on the line |
 | **Winding by motor** | **no** | needs one gear motor of 47 g, about [US$32](https://www.pololu.com/product/3485). On this drum its gears allow about 40 N when the drum is full |
 | Your spare drill motor instead | too weak | 7 to 14 N on this drum, 30 N are needed |
@@ -35,34 +47,47 @@
 
 <img src="img/hooks.png" width="49%" alt="The two hooks"> <img src="img/winch.png" width="49%" alt="The winch, right side plate and tray left out">
 
-1. Nobody in front. Pull the sled back with the T handle, standing behind it, 34 N. Both hooks go into the sled. **Red bar into the rear holes at once.**
-2. **Red bar over into the front holes.** For this moment only the two hooks hold, so reach in from the side. Then lay the scoop on the sled. The bar now stands in front of the scoop. The scoop hits it after 3 mm (93 g) or 13 mm (61 g), so the sled is blocked too.
-3. **Line:** loose in the tray, through the notch on the right, back to the scoop. Red bar and its handle are on the left, all cords go to the rear.
+1. Nobody in front. Pull the sled back with the T handle, standing behind it, 25 N. Both hooks go into the sled. **Red bar into the rear holes at once.**
+2. **Red bar over into the front holes.** For this moment only the two hooks hold, so reach in from the side. Then lay the scoop on the sled. The bar now stands in front of the scoop. The scoop hits it after 1 mm (104 g) or 15 mm (69 g), so the sled is blocked too.
+3. **Line:** loose in the tray, up over the front end of the rail, along its top, past the **right** side of the red bar, over the top of the scoop to its line end. Never beside or under the rail. The red bar's handle is on the left, all cords go to the rear.
 4. **Two separate actions:** each hook has its own cord. Each hook alone holds the sled.
 5. The sled stops on two soft rings, the scoop flies on, blunt end first.
 6. **Crank the line in.** The pawl keeps it. To let go: turn the crank a little further, push the tab above the tray forward, then let the crank turn back slowly. Do not let go of it.
 
-**Different from the task: the rail does not lie down.** It stays up at 27 degrees. Instead the line leaves from a winch at the front edge of the rover, 37 mm above the deck. So there is no hinge that can jam, and no "barrel stays up" that tips the rover. The price is a tall front leg (75 g). **The deck must be 42 cm long, and its top at most 8 cm above the sand,** or the line is higher than 12 cm.
+**The rail does not lie down for the pull.** It stays up at 27 degrees. Instead the line leaves from a winch at the front edge of the rover, 37 mm above the deck. So there is no hinge that can jam, and no raised rail that tips the rover. The price is a tall front leg.
+
+**A soft landing?** Not by hand: the last 50 cm of the flight take 0.1 s, a hand needs 0.2 s only to react. But the line can do it alone, if its last 50 cm run through something that rubs, for example a fold of cloth. In the sums 4 N of rubbing (0.4 kg on the scale) brings the landing from 4.6 to 2.9 m/s (long one: 5.7 to 3.6) and costs 30 cm. What is left is the fall itself. More than 4 N gains little and may jerk. Not drawn, try it with the test in section 5.
 
 ## 3. Checked
 
-**In the drawing** (`check.py`): no clash of the standing parts and their screw heads, of sled, spring and both scoops over the whole draw and shot, with the fall of the scoop as it leaves, of the red bar in both holes, or of the crank in 12 positions. Each hook alone stops the sled after 0.75 mm.
+**In the drawing** (`check.py`), both lengths: no clash of the standing parts and their screw heads, of sled, spring and both scoops over the whole draw and shot, with the fall of the scoop as it leaves, of the red bar in both holes, or of the crank in 12 positions. Each hook alone stops the sled after 0.75 mm.
 
 **Two mistakes found and mended on the way.** In my first drawing the spring pushed the hooks *open*, and the line pushed the pawl *out* of its teeth. Only rubbing would have held them. Now both are pushed shut. `check.py` tests this too.
 
-**Strength** (`sums.py`), solid PLA, 25 MPa allowed across the layers and 40 along them (guessed, careful). The five weakest places:
+**The loose line** (`line_path.py`): a chain of small links that is pushed out of all parts, 12 slightly different layings each.
 
-| Place | Load | Factor |
-|---|---|---|
-| Joint of the rail | someone leans on it with 5 kg | 2.1 |
-| Screw holes at the rear foot | sled hits the rings, about 380 N for a moment | 2.2 |
-| Six sided end of the drum | crank with 30 N, almost three times what is needed | 2.8 |
-| Joint of the rail | the same blow | 3.8 |
-| Rear foot | the same blow | 4.4 |
+| Way | Hangs on something |
+|---|---|
+| My first idea: a notch beside the rail, on the right | **caught** on stops, rings and leg in 2 or 3 of 12. Thrown out |
+| Hanging down beside the rail | **caught** in some |
+| **Over the top, right of the red bar** | **0 of 12, both lengths** |
 
-One hook alone with the full spring: 7 or more. Winch at 40 N: 4.8 or more. **The blow is the shaky number:** I guessed that the rings give 11 mm.
+This sum knows no rubbing and no knots, and it does not see the line pinched between the sled and a ring. So it can only say no, never a sure yes. The test in section 5 is still needed.
 
-**Never let the sled go without a scoop.** It would be 10.7 m/s fast and hit twice as hard. The screw holes would then have a factor of about 1.1.
+<img src="img/line.png" width="60%" alt="Five moments of the throw, from above">
+
+**Strength** (`sums.py`), solid PLA, 25 MPa allowed across the layers and 40 along them (guessed, careful). The weakest places:
+
+| Place | Load | Factor, short | long |
+|---|---|---|---|
+| Joint of the rail | someone leans on it with 5 kg | 2.1 | 2.1 |
+| Six sided end of the drum | crank with 30 N, almost three times what is needed | 2.8 | 2.8 |
+| Screw holes at the rear foot | sled hits the rings, about 210 N (long: 400 N) for a moment | 4.0 | 2.1 |
+| Tongue of the winch | 40 N on the line | 4.8 | 4.8 |
+
+One hook alone with the full spring: 7 or more. **The blow is the shaky number:** I guessed that the rings give 11 mm.
+
+**Never let the sled go without a scoop.** It hits twice as hard. On the long one the screw holes then have a factor of only about 1.1.
 
 **30 N for long:** by strength yes. PLA creeps, so do not leave it pulling for hours or in the sun. With the motor it takes 0.36 of the 0.49 N m its gears may see.
 
@@ -70,12 +95,12 @@ One hook alone with the full spring: 7 or more. Winch at 40 N: 4.8 or more. **Th
 
 | Rover | Line level | 10 degrees down | 20 degrees | 30 degrees |
 |---|---|---|---|---|
-| 3 kg | 37 N | 30 N | 26 N | 23 N |
-| 5 kg | 61 N | 50 N | 43 N | 39 N |
+| 3 kg | 38 N | 30 N | 26 N | 24 N |
+| 5 kg | 63 N | 51 N | 44 N | 39 N |
 
 Needed with wheels turning: 13 N and 22 N. So it does not tip in normal use. **A 3 kg rover must not be pulled with the full 30 N** when the anchor is nearer than about 70 cm.
 
-**Not checked:** the path of the loose line, if a finger and a screwdriver reach everywhere, wear, sand in the slot, the real spring.
+**Not checked:** knots in the loose line, if a finger and a screwdriver reach everywhere, wear, sand in the slot, the real spring.
 
 ## 4. Mass and print time
 
@@ -83,17 +108,19 @@ Grams and hours from PrusaSlicer, 0.2 mm layers, 100 % full. Its hours run high,
 
 | | g | hours |
 |---|---|---|
-| Rail, two halves and two joining plates | 198 | 5.9 |
-| Front leg, rear foot | 100 | 3.6 |
+| Rail, two halves and two joining plates | 169 | 5.3 |
+| Front leg, rear foot | 84 | 3.1 |
 | Sled, pusher, two soft rings (TPU) | 63 | 3.2 |
 | Two hooks, their block, spring pin | 28 | 1.6 |
 | Winch: box, side, drum, crank, pawl, tray | 134 | 5.4 |
 | Spring (from its size, not weighed) | 53 | |
 | Screws and inserts (guess) | 35 | |
-| Scoop | 61 or 93 | 2.6 or 3.4 |
-| **On the rover, by hand** | **672 or 704** | **about 23** |
+| Scoop, with coins | 69 or 104 | 2.8 or 3.6 |
+| **On the rover, by hand** | **634 or 669** | **about 22** |
 | Motor (maker), driver (guess) | 67 | |
 | Not on the rover: red bar, T handle | 49 | 1.7 |
+
+The long one is 33 g heavier and 1 hour more. Only the front rail half and the front leg differ (`print_long/`).
 
 - **Calculated:** grams, hours, speed, strength, tipping. **Guessed:** screws, driver, allowed stresses, how far the rings give, 15 % loss, the rover's sizes.
 - **Supports only for the drum and the pusher.** The files in `print/` are already turned the right way up.
@@ -107,17 +134,17 @@ If the line catches, the scoop stops short or jerks back. No sum can tell. **No 
 1. Print `print/line_tray.stl` (about 40 minutes, 25 g).
 2. Tape it to the edge of a table or box, 10 cm above the ground, low side forward. Tape over its holes.
 3. Tie 4.5 m of the 1 mm line to a sock with **90 g of coins**. Fix the other end under the tray. Lay the line in the tray in loose zigzags, the sock's end last, on top.
-4. Next to it, a strip of cardboard 5 cm wide and 45 cm long, one end 20 cm higher. Tape two bottle caps to its sides, 10 cm before the high end. They stand for the rings. Lead the line along the right side, outside the caps, to the sock at the low end.
-5. Throw the sock underarm along the strip, about 3.5 m. **20 times.** Write down each time: free, caught on a cap, or knot.
+4. Behind the tray, a strip of cardboard 5 cm wide and 42 cm long, its front end 20 cm higher. Tape two bottle caps to its sides, 10 cm before the front end. They stand for the rings. Lead the line from the tray over the front end, along the top of the strip, to the sock at the low end.
+5. Throw the sock underarm along the strip, about 2 to 3 m. **20 times.** Write down each time: free, caught, or knot.
 
 | Caught or knotted, of 20 | What it says |
 |---|---|
 | 0 or 1 | go on. Even 0 of 20 can still hide a failure in 1 of 7 |
-| 2 to 4 | lay it wider, or lead it further outside. Again 20 |
+| 2 to 4 | lay it wider and looser. Again 20 |
 | 5 or more | this line path is wrong. I draw a standing spool, the line slips off its end |
 
-A hand throws slower than the spring (about 6 instead of 7 to 8 m/s, guessed), so a pass is only a first sign.
+A hand throws slower or faster than the spring as it likes, and a sock has no corners. So a pass is only a first sign. If it passes, do 5 more with the last 50 cm of line under a folded cloth: does the sock land softer, without a jerk?
 
-**After that:** print one hook, the hook block and the rear rail half with the sled (about 5.5 hours). Pull the sled by hand with the luggage scale to 3.4 kg against **one** hook, then against the other. Neither may open by itself.
+**After that:** print both hooks, the hook block and the rear rail half with the sled (about 6 hours). Pull the sled by hand with the luggage scale to 2.6 kg against **one** hook, then against the other. Neither may open by itself.
 
-**Files:** `parts.step` (all together, in place), `print/` (turned for printing), `stl/` (as drawn), `parts.py` (drawing), `check.py`, `slice.py`, `sums.py`, `render.py`.
+**Files:** `parts.step` (all together, in place), `print/` (turned for printing), `stl/` (as drawn), `parts.py` (drawing), `check.py`, `line_path.py`, `slice.py`, `sums.py`, `throw.py`, `render.py`. For the long one put `STROKE=241` in front of the command.

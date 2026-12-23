@@ -12,11 +12,19 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Date slip in the first 3 seconds:** a card with date, shot number, try number and soil. Then the test **in one piece, without a cut**.
 - **Number in the picture:** the scale or ruler fills at least a sixth of the picture's width. Film 5 seconds and read it on the phone before you start.
 - **The helper** holds the card, watches safety and writes the form. Anybody may call "Stop".
-- **Never in the picture:** faces of people who did not say yes (under 18: a parent says yes), names (except on the title card of the Diamond film), school badge, house number, street, letters, WiFi password. Listen to the sound too.
+- **Never in the picture:** faces of people who did not say yes (under 18: a parent says yes), names (except on the title card of the Diamond film), school name or school shirt, house number, street, letters, WiFi password. Listen to the sound too.
 - **Keep every try, also the bad ones.** File name: date, shot, try, for example `20261228_1_07`. Copy to a second place the same evening. Never cut a bad try out of a count: say "7 of 10".
 - **Safety comes before the picture.** Glasses on. Nobody in line with a cord or rope: stand at the side. Battery plug out before a hand goes near. Hair and sleeves away from drills. Daylight. An adult is there when a motor winds a rope, and always when a spring is on.
 
 ## The shots, in the order in which they become possible
+
+**0. The very first shot: one printed drill, turned into the soil by hand. Today.** No motor, no battery.
+
+- **Picture:** the plain plastic drill between two fingers, held at its thick end, leaning at 45 degrees on garden soil. Turn it the way it screws in, with a gentle push: 150 g, then 300 g, then 1 kg. Learn each push on the kitchen scale first. 5 turns, then let go.
+- **Phone:** on a stand, 40 cm to the side, close to the ground. 15 seconds a try, 5 tries for each push, fresh soil each time.
+- **Readable:** ruler upright beside the drill, push and soil on the card.
+- **Proves:** "In this soil, with this push, it goes in this deep." By hand only: the motor is shot 2.
+- **Failure:** it scratches, stops after a few millimetres, or falls over. **We expect that in normal garden soil.** Our newest sum says none of the tries at 150 g and hardly any at 300 g in settled soil, 0 to 35 % at 150 g in a dug bed. Keep it: **this shot decides the story of the film**, see "Two stories".
 
 **1. Garden pull test. From about 27 December: one plate, 3.7 hours.** Sheet: GARDEN_PULL_TEST.
 
@@ -32,7 +40,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Phone:** 40 cm to the side, close to the ground. The helper may hold it, no gloves, hair back. 15 seconds a try, 5 tries for each push.
 - **Readable:** ruler, the push you learned on the kitchen scale (on the card), seconds.
 - **Proves:** "This drill pulls itself into this soil when we push this hard."
-- **Failure:** it scratches and does not bite. Keep it: we expect that at 20 g, and it is the largest doubt in the dart.
+- **Failure:** it scratches and does not bite. Keep it: we expect it in settled soil, and it is the largest doubt in the dart.
 
 **3. The plastic dart stands up, moved by hand. After the dry build, no battery.**
 
@@ -85,7 +93,7 @@ Allowed only for what cannot be filmed yet, never for something that failed. **L
 | cut15 | the whole mission, 15 s | the idea at the beginning |
 | c_flight, d_righting, e_drills | flight, standing up, drills, 5 to 8 s | next to the real shots 2 to 4 |
 | f_pull, g_home | pull and way home, 6 to 8 s | only if there is time. Say that the rover is a stand-in |
-| a_draw, b_shot | the launcher draws and shoots, 6 s each | only in the version with shots 1 to 3 |
+| a_draw, b_shot | the launcher draws and shoots, 6 s each | only in the version with shots 0 to 3 |
 | h_build_dart, k_glass | the dart's parts, 8 to 10 s | what is inside |
 
 ## Cut A: Conrad, hand-in 8 January, 4 minutes 15
@@ -98,7 +106,7 @@ Allowed only for what cannot be filmed yet, never for something that failed. **L
 | 0:12 to 0:37 | speaker; cut15 for 10 s, labelled | "A rover far away gets stuck in soft ground. Nobody can push it. Our idea is a small anchor on a rope. The rover throws it. The anchor stands up and drills into the soil. Then a winch pulls the rover out. This is a computer picture. We have not done a whole mission yet." |
 | 0:37 to 1:02 | the real plastic dart in the hand, leg and arms moved; k_glass for 8 s, labelled | "This is our model of the anchor. We call it the dart. It is sixteen centimetres long. This one is a plain plastic test print. A leg turns it over when it lands on its back. Two arms carry a drill each. Inside there is room for a battery and a small computer." |
 | 1:02 to 1:37 | shot 1: one whole pull, then the form with guess and result | "First question: how much does the soil hold? We printed test pieces and pulled them all the same way. We wrote down our guess before the first pull. For the long screw we guessed __ kilos. We measured __ kilos in the middle, the worst was __, the best __. That was in __ soil, __ pulls. Every pull counts, also the bad ones." |
-| 1:37 to 2:02 | shot 2: a drill bites, then one that does not | "Second question: does the drill pull itself in? The dart is light, so it cannot push hard. We pressed with 20, 150 and 300 grams. With __ grams it went in __ of 5 times. Here you see one that only scratches. That is why the rope has to pull gently while it drills." |
+| 1:37 to 2:02 | shot 0, then shot 2, one whole try each | "Second question: does the drill go in? The dart is light, so it cannot push hard." Then story A or B, see below |
 | 2:02 to 2:32 | shot 4: standing up with the motor, in one piece. Else shot 3 | "Third question: can it get up? It may land on its back or on its side. We put it down and take our hands away. The leg swings over the nose and turns it onto its belly. It got up __ of __ times, on __ ground. On a computer it worked on smooth ground. Real grass is harder." |
 | 2:32 to 2:57 | shot 5: the launcher draws, the red bar goes in | "This is the launcher. We turn it by hand and there are no springs on it. The gear pulls the slide back and holds it. The red bar locks it. Before we put a spring on, the police must answer our letter, and an adult must be there." |
 | 2:57 to 3:27 | shot 6: board pulled by hand, then tipping | "We have no finished rover, so a wooden board does its job. With __ kilos on it, it needs a pull of __ kilos on __. The rope pulls high up, so it can tip onto its nose. That happened at __ kilos. Our launcher is about 6 kilos, by our sums. That is too heavy, and the next one must be much lighter." |
@@ -108,7 +116,16 @@ Allowed only for what cannot be filmed yet, never for something that failed. **L
 
 Computer picture: 18 of 255 seconds.
 
-**Only shots 1 to 3 are ready? Same times, change three parts:**
+**Two stories. The soil decides which one is told, not we.**
+
+| Story | For Conrad, 1:37 to 2:02 | For Diamond, 0:35 to 0:47 |
+|---|---|---|
+| A: it goes in | "We pressed with only __ grams. It went in __ of 5 times, __ millimetres deep. Our sum said it would mostly not. So the sum was too strict for this soil." | "We were not sure that the drill goes in. In our soil it did, __ of 5 times." |
+| B: it does not go in | "It did not go in, __ of 5 times. Garden soil is harder than we had guessed. Then we found out why: __. And we changed it: __." | "Our drill did not go in. Then we found out why: the soil was harder than we guessed. So we changed __." |
+
+Say "found out why" only with a measured number behind it, and "changed it" only when it is changed. Not yet? Then say: "We think it is because of __. Next we try __." Some tries go in and some do not? Tell B, with the count.
+
+**Only shots 0 to 3 are ready? Same times, change three parts:**
 
 | Time | Picture | Draft words |
 |---|---|---|
@@ -122,18 +139,18 @@ Computer picture: 30 of 255 seconds.
 
 ## Cut B: Diamond, written round, 15 January, 55 seconds
 
-**The rules, from the project's notes:** 60 seconds at most, one second over and the team is out. It must open without a login and show the names of the team members. **GAP: ask for the exact wording of the other rules, do not guess.**
+**The rules, from the project's notes. Check the official page before you send:** 60 seconds at most, one second over and the team is out. The link must open for anybody without a login. It must show the names of the members, the name of the concept, the problem, for whom, and the solution. Our own rule: no school name, no school shirt.
 
 | Time | Picture | Draft words |
 |---|---|---|
-| 0:00 to 0:06 | shot 1: a piece comes out of the soil | "How hard can you pull before the ground lets go?" |
-| 0:06 to 0:16 | cut15, labelled | "A stuck rover throws an anchor, the anchor drills in, and a winch pulls it out. That is our idea, as a computer picture." |
-| 0:16 to 0:29 | shot 1: scale and result | "We test the real parts in the garden. We guessed __ kilos for this screw. We measured __, in __ soil, in __ pulls." |
-| 0:29 to 0:41 | shot 2, then shot 4 or 3 | "The drill has to pull itself in. It did __ of 5 times. A leg turns the anchor over when it lands wrong." |
-| 0:41 to 0:50 | speaker with the dart | "Nothing has been fired yet. Next we test the whole anchor in soil." |
-| 0:50 to 0:55 | card with the names of the team, large, 5 seconds | (no words, or the team says its names) |
+| 0:00 to 0:08 | **problem:** shot 1, a piece comes out of the soil | "A rover gets stuck in soft ground. Far from people, nobody can push it." |
+| 0:08 to 0:15 | card with the **name of the concept**: GrappStar; speaker, dart in the hand | **for whom:** "GrappStar is for everybody who drives rovers where nobody can go." |
+| 0:15 to 0:25 | **solution:** cut15, labelled | "It throws an anchor. The anchor drills in, and a winch pulls the rover out. This is a computer picture." |
+| 0:25 to 0:35 | shot 1: scale and result | "We test the parts in the garden. We guessed __ kilos, we measured __." |
+| 0:35 to 0:47 | shot 0 or 2, one whole try | story A or B |
+| 0:47 to 0:55 | card with the **names of the members**, large, 8 seconds | "Nothing has been fired yet. Next we test the whole anchor in soil." |
 
-Computer picture: 10 of 55 seconds. Shot 3 has its card "moved by hand" in view. Look at the length of the finished file, not at the cutting program.
+Computer picture: 10 of 55 seconds. Look at the length of the finished file, not at the cutting program.
 
 **Pitch round:** only if we are chosen. One video of at most 5:00.
 Start from cut A, add who needs it and what we ask for, and use the newest tests.

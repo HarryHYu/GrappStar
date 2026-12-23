@@ -20,6 +20,9 @@ end = 0
 for a, b, c, d, w in re.findall(r"^\| (\d):(\d\d) to (\d):(\d\d) \|.*\| (.*?) \|$", txt, flags=re.M):
     t0, t1 = int(a) * 60 + int(b), int(c) * 60 + int(d); n = 0 if w.startswith("(") else len(w.split())
     assert t0 in (0, 122) or t0 == end, (t0, end); assert n <= 2.4 * (t1 - t0), (a + ":" + b, n, "words, room for", 2.4 * (t1 - t0)); end = t1
+for c, room in ((1, 2.4 * 25 - 16), (2, 2.4 * 12)):     # the two stories: beside the 16 words that are already in Conrad's part
+    for l in re.findall(r"^\| [AB]: .*$", txt, flags=re.M):
+        n = len(l.strip("| ").split(" | ")[c].split()); assert n <= room, (n, "words, room for", room, l)
 for part in re.split(r"\n(?=## |\*\*\d\. )", txt):     # a heading or a numbered shot starts a block that stays together
     head, *body = part.split("\n")
     if head.startswith("# "): q = [Paragraph(M.inline(head[2:]), M.style("h1", fontName="Sans-Bold", fontSize=15, leading=18, spaceAfter=4))]

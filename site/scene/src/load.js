@@ -1,4 +1,4 @@
-// Loads data/scene.json and data/scene.bin (tools/pack.py) with a true progress number.
+// Loads data/scene.json, data/scene.bin (dart, mission) and data/launcher.bin (tools/pack.py) with a true progress number. The dart comes first: the film can begin before the launcher is there.
 const TYPES = { u1: Uint8Array, u2: Uint16Array, u4: Uint32Array, i1: Int8Array, i2: Int16Array, i4: Int32Array };
 
 async function bytes(url, onBytes) {
@@ -42,12 +42,14 @@ export function column(raw, d) {                                       // one bl
 }
 
 export async function loadScene(base, files, onProgress) {
-  const sizes = files.reduce((a, f) => a + f.size, 0);
+  const sizes = files.reduce((a, f) => a + f.size, 0), soon = files.filter(f => f.name !== 'launcher.bin'), later = files.find(f => f.name === 'launcher.bin');
   let got = 0;
   const tick = n => { got += n; onProgress(Math.min(0.97, got / sizes)); };
-  const raw = await Promise.all(files.map(f => bytes(new URL(f.name, base), tick)));
-  const by = Object.fromEntries(files.map((f, i) => [f.name, raw[i]]));
+  const raw = await Promise.all(soon.map(f => bytes(new URL(f.name, base), tick)));
+  const by = Object.fromEntries(soon.map((f, i) => [f.name, raw[i]]));
   const head = JSON.parse(new TextDecoder().decode(by['scene.json']));
-  const bin = await gunzip(by['scene.bin']);
-  return { head, get: name => column(bin, head.toc[name]), has: name => !!head.toc[name], files: by };
+  const bin = [await gunzip(by['scene.bin'])];
+  const rest = bytes(new URL(later.name, base), tick).then(gunzip).then(b => { bin[1] = b; });
+  rest.catch(() => {});
+  return { head, rest, get: name => column(bin[head.toc[name].f || 0], head.toc[name]), has: name => !!head.toc[name], here: name => !!bin[head.toc[name].f || 0] };
 }

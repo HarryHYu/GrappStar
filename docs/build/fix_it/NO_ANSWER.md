@@ -24,7 +24,7 @@ Found while writing `fix_it.html`. On each of these the page says so and ends wi
 | Dart stuck in the ground (`g_dig`) | "dig it out" | how, without hurting drills and arms |
 | Rope caught on a stone or root (`gr2`) | never cut a tight rope | the rest |
 | Hard dry ground (`gb3n`) | no value, the drills do not bite | nothing for this version |
-| Slope of more than 6 degrees (`gu2n`) | a rule in the program 4.7 is the reason | a new program is needed |
+| Slope of 20 degrees or more (`gu2n`) | it slides or rolls away, also with program 4.8 (simulated) | level ground |
 | Soft nose never clicks (`mn1`) | letter F of the fit test | a repair |
 
 ## Places where our papers contradict each other or the program

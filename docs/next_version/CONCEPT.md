@@ -92,7 +92,7 @@ So 150 N is reached only in settled loam. For sand and beds the study's wide scr
 | 4 | **The line.** It rubs over a ring, a slot and two pulleys and gets 15 turns of twist | 10 kg bucket on the line, over a steel ring, 200 times up and down. Look for fluff |
 | 5 | **The last 40 cm.** Can a person or a camera steer to 3 cm? Do the wheels still work? | stick in the lawn, back up to it 20 times by remote control, measure the miss |
 
-The test for doubt 1 comes first. If it fails, this design needs another motor or a person with a hand key.
+Of these five the test for doubt 1 comes first. (For the project as a whole the order stands in NEXT_VERSION.md, section 7.) If it fails, this design needs another motor or a person with a hand key.
 
 ## 6. Tried and thrown away
 

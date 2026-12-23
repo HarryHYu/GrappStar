@@ -17,10 +17,12 @@ import numpy as np
 
 from .camera_motion import MotionEye
 from .desk import camera
+from .early import DigInWatch
 from .stuck import StuckConfig, StuckJudge
 
 W, H, BAND = 1280, 960, 240                              # the canvas; BAND is the strip with the word
 GREEN, RED, GREY, BLUE, INK = (70, 150, 30), (40, 40, 205), (95, 95, 95), (170, 110, 20), (255, 255, 255)
+AMBER = (0, 110, 215)
 FONT = cv2.FONT_HERSHEY_DUPLEX
 WANT = .12                                               # m/s the wheels pretend
 
@@ -37,6 +39,15 @@ def words(img, text, x, y, height, col=INK, right=None):
     cv2.putText(img, text, (int(x), int(y)), FONT, s, col, th, cv2.LINE_AA)
 
 
+PLAIN = {"too dark or nothing to see": "too dark, or no pattern: switch a light on",
+         "too bright": "too bright: turn the camera away from the window",
+         "the picture is frozen": "the picture never changes: USB plug out and in again",
+         "gap in the video": "too few pictures each second: more light, or close other programs",
+         "too few points to follow": "I see no pattern: put a patterned cloth under the camera",
+         "too few points on the ground": "I see too little ground: tilt the camera down",
+         "the points on the ground do not agree": "something else is moving in the picture"}
+
+
 class Demo:
     """One picture in, one finished screen out. No window and no camera in here, so it can be tested."""
 
@@ -49,7 +60,7 @@ class Demo:
     def reset(self):
         self.eye = None
         self.judge = StuckJudge(StuckConfig(hold_s=.8, grace_s=.5, blind_s=1.2), prior=.4)          # it begins without an opinion
-        self.word, self.last_t = "LOOK", None
+        self.word, self.last_t, self.early = "LOOK", None, DigInWatch()
 
     def step(self, img, t):
         size = (img.shape[1], img.shape[0])
@@ -61,12 +72,17 @@ class Demo:
         self.stretch = .3 / max(.01, t - self.last_t) if self.last_t is not None else 1.0      # an arrow = the way in 0.3 s, at any camera speed
         self.last_t = t
         a = self.judge.update(t, WANT, 0.0, None, None, m)
+        e = self.early.update(t, WANT, 0.0, m)
         self.why = ""
         if a.state == "cannot tell":
-            self.word, self.why = "CANNOT TELL", m.why
+            self.word, self.why = "CANNOT TELL", PLAIN.get(m.why, m.why)
         elif a.state in ("stuck", "moving"):
             self.word = a.state.upper()
-        elif self.word == "CANNOT TELL" and m.ok:        # it sees again, but has not decided yet
+        if e.warn and self.word in ("MOVING", "DIGGING IN"):     # sooner than STUCK: the way the picture moves is dropping away
+            self.word, self.why = "DIGGING IN", "it slows down although the wheels turn: stop, drive back"
+        elif self.word == "DIGGING IN":
+            self.word = "MOVING"
+        if self.word == "CANNOT TELL" and a.state != "cannot tell" and m.ok:        # it sees again, but has not decided yet
             self.word = "LOOK"
         self.p, self.m = a.p, m
         return self.draw(img, m, a.p)
@@ -92,7 +108,7 @@ class Demo:
                     continue
                 cv2.arrowedLine(out, a, b, (0, 0, 0), 9, cv2.LINE_AA, tipLength=.3)
                 cv2.arrowedLine(out, a, b, (0, 225, 255) if ground else (200, 200, 200), 4, cv2.LINE_AA, tipLength=.3)
-        col = {"MOVING": GREEN, "STUCK": RED, "CANNOT TELL": GREY}.get(self.word, BLUE)
+        col = {"MOVING": GREEN, "STUCK": RED, "DIGGING IN": AMBER, "CANNOT TELL": GREY}.get(self.word, BLUE)
         out[H - BAND:] = col
         words(out, self.word, 40, H - 82, 125, right=W - 330 if self.word != "CANNOT TELL" else W - 40)
         small = self.why if self.why else f"the wheels pretend to turn, the camera sees {100 * abs(m.v) if m.ok else 0:.0f} cm/s"
@@ -117,11 +133,35 @@ def found():
     return sorted((int(m.group(1)) for d in glob.glob("/dev/video*") if (m := re.fullmatch(r"/dev/video(\d+)", d))))
 
 
+def users(i, root="/proc"):
+    """Which other programs hold camera i? Only those of the same user can be seen."""
+    out = []
+    for p in glob.glob(root + "/[0-9]*"):
+        pid = os.path.basename(p)
+        if pid == str(os.getpid()):
+            continue
+        try:
+            if any(os.readlink(f) == f"/dev/video{i}" for f in glob.glob(p + "/fd/*")):
+                with open(p + "/cmdline", "rb") as c:
+                    q = c.read().decode(errors="replace").split("\0")
+                name = " ".join(os.path.basename(w) for w in q[:4] if w and w != "-m")
+                out.append(f"{name[:34]} (number {pid})")
+        except OSError:
+            continue
+    return out
+
+
+def number(src):
+    """camera number of "0" or "/dev/video0", None for a file"""
+    m = re.fullmatch(r"(?:/dev/video)?(\d+)", str(src))
+    return int(m.group(1)) if m else None
+
+
 def open_one(src):
     is_file = isinstance(src, str) and os.path.isfile(src)
-    if isinstance(src, int) and src not in found() or isinstance(src, str) and not os.path.exists(src):
-        return None, None                                # OpenCV would only print warnings
-    cap = cv2.VideoCapture(src) if is_file or not isinstance(src, int) else cv2.VideoCapture(src, cv2.CAP_V4L2)
+    if isinstance(src, int) and (src not in found() or users(src)) or isinstance(src, str) and not os.path.exists(src):
+        return None, None                                # not there, or another program has it
+    cap = cv2.VideoCapture(src) if not isinstance(src, int) else cv2.VideoCapture(src, cv2.CAP_V4L2)
     if not is_file and cap.isOpened():
         cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
@@ -134,6 +174,44 @@ def open_one(src):
                 return cap, img
     cap.release()
     return None, None
+
+
+def why_none(want):
+    """The screen lines for "no picture"."""
+    have = found()
+    if not have:
+        return "NO CAMERA", ["I see no camera on the USB plugs.", "Pull the webcam's USB plug and put it in again.", "I keep looking. q ends."]
+    for i in have:
+        u = users(i)
+        if u:
+            return "CAMERA BUSY", [f"{u[0]} uses camera {i}.", "Close that program. I go on by myself.", "q ends."]
+    return "NO PICTURE", ["Cameras found: " + ", ".join(map(str, have)) + ", but none gives a picture.", "Close other camera programs,",
+                          "then USB plug out and in again.", "I keep looking. q ends."]
+
+
+def screen_problem():
+    """None when a window can be opened, else the sentence. Tried in a second Python: a bad screen kills the program that asks."""
+    if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        return "I find no monitor. Sit at the Jetson's own screen, open a terminal there and type the same line (over ssh it can't work)."
+    code = ("import os\nd=os.open(os.devnull,2)\nos.dup2(d,1);os.dup2(d,2)\nimport cv2\n"
+            "try:\n cv2.namedWindow('x');cv2.destroyAllWindows()\nexcept cv2.error as e:\n"
+            " os._exit(4 if 'not implemented' in str(e) else 3)\nos._exit(0)")
+    pid = os.spawnv(os.P_NOWAIT, sys.executable, [sys.executable, "-c", code])
+    t0 = time.time()
+    p, st = 0, 1
+    while time.time() - t0 < 15 and not p:
+        p, st = os.waitpid(pid, os.WNOHANG)
+        time.sleep(.05)
+    if not p:
+        os.kill(pid, 9)
+        os.waitpid(pid, 0)
+        st = 1
+    if st == 0:
+        return None
+    if os.WIFEXITED(st) and os.WEXITSTATUS(st) == 4:
+        return ("This OpenCV can't open windows. Type: python3 -m pip uninstall opencv-python-headless opencv-python "
+                "(then NVIDIA's own one is used; on another computer: python3 -m pip install opencv-python).")
+    return "I can't reach the monitor. Sit at the Jetson's own screen, open a terminal there and type the same line (over ssh it can't work)."
 
 
 class Source:
@@ -149,18 +227,29 @@ class Source:
 
     def _open(self):
         w = self.want
-        if w is not None and not str(w).isdigit():
+        if w is not None and number(w) is None:
             return open_one(w)
+        w = None if w is None else number(w)
         have = found()
-        tries = ([int(w)] if w is not None else []) + have
+        tries = ([w] if w is not None else []) + have
         for i in dict.fromkeys(tries):
             cap, img = open_one(i)
             if cap is not None:
-                self.note = f"camera {w} is not there, using {i}" if w is not None and int(w) != i else ""
+                self.note = f"camera {w} is not there, using {i}" if w is not None and w != i else ""
                 return cap, img
         return None, None
 
     def _run(self):
+        while not self.stop:
+            try:
+                self._watch()
+                if self.state == "ended":
+                    return
+            except Exception:                            # a camera that is pulled out can make OpenCV fail in many ways
+                self.state = "none"
+                time.sleep(.5)
+
+    def _watch(self):
         while not self.stop:
             cap, img = self._open()
             if cap is None:
@@ -208,17 +297,24 @@ def main(argv=None):
     p.add_argument("--save", help="also write the screen into this video file (.mp4)")
     p.add_argument("--seconds", type=float, default=1e9, help=argparse.SUPPRESS)
     a = p.parse_args(argv)
-    if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
-        print("I find no monitor. Sit at the Jetson's own screen, open a terminal there and type the line again.\n"
-              "(Over ssh this can't work.)")
+    if a.camera is not None and number(a.camera) is None:
+        if not os.path.isfile(a.camera):
+            print(f"I find no video file {a.camera}. Look at its name, or leave out --camera.")
+            return 2
+        cap, _ = open_one(a.camera)
+        if cap is None:
+            print(f"{a.camera} is no video that I can play. Take an .mp4 file, or leave out --camera.")
+            return 2
+        cap.release()
+    if not .02 <= a.height <= 3 or not -30 <= a.pitch <= 80:
+        print("--height must be 0.02 to 3 (metres) and --pitch -30 to 80 (degrees down). Measure again.")
         return 2
-    try:
-        cv2.namedWindow(NAME, cv2.WINDOW_NORMAL)
-        cv2.resizeWindow(NAME, W, H)
-    except cv2.error:
-        print("This OpenCV can't open windows. On the Jetson: python3 -m pip uninstall opencv-python opencv-python-headless,\n"
-              "then NVIDIA's own OpenCV is used (jetson/README.md, section 2).")
+    bad = screen_problem()
+    if bad:
+        print(bad)
         return 2
+    cv2.namedWindow(NAME, cv2.WINDOW_NORMAL)
+    cv2.resizeWindow(NAME, W, H)
     full = not a.window
     cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN if full else cv2.WINDOW_NORMAL)
     src, demo, last, t0, film, said = Source(a.camera), Demo(a.height, a.pitch), 0, time.time(), None, ""
@@ -236,12 +332,8 @@ def main(argv=None):
             elif src.state == "ended":
                 break
             elif src.state == "none":
-                have = found()
-                screen = message("NO CAMERA", [f"I can't open {a.camera}." if a.camera and not str(a.camera).isdigit() else
-                                               f"Cameras found: {', '.join(map(str, have))}, but none gives a picture." if have else "I see no camera on the USB plugs.",
-                                               "1. Pull the USB plug and put it in again.", "2. Close every other program that uses it.",
-                                               "I keep looking. q ends."])
-                word = "NO CAMERA"
+                word, lines = why_none(a.camera)
+                screen = message(word, lines)
                 demo.reset()
             elif time.time() - fresh > 1.5 and last:
                 screen, word = message("CAMERA GONE", ["No new picture from it.", "Is the plug still in? I keep looking."]), "CAMERA GONE"
@@ -249,11 +341,15 @@ def main(argv=None):
             else:
                 word = said or "ONE MOMENT"
             if word != said:
-                print(f"{time.time() - t0:6.1f} s  {word}  {demo.why}", flush=True)
+                print(f"{time.time() - t0:6.1f} s  {word}  {demo.why if word == demo.word else ''}".rstrip(), flush=True)
                 said = word
             if a.save:
                 if film is None:
                     film, due = cv2.VideoWriter(a.save, cv2.VideoWriter_fourcc(*"mp4v"), 15, (W, H)), time.time()
+                    if not film.isOpened():
+                        print(f"I can't write the film {a.save}. I go on without it.")
+                        a.save, film = None, None
+                        continue
                 while due <= time.time():
                     film.write(screen)
                     due += 1 / 15
@@ -265,7 +361,7 @@ def main(argv=None):
                 full = not full
                 cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN if full else cv2.WINDOW_NORMAL)
     except KeyboardInterrupt:
-        pass
+        print("Stopped.")
     finally:
         src.stop = True
         src.thread.join(2)

@@ -1,4 +1,4 @@
-/* The small tests (S1 kitchen table, S2 drill by hand, S3 small screw) in enter.html, on a phone 390 px wide, tapped as a thumb would.
+/* The small tests (S1 kitchen table, S2 drill by hand, S3 small screw, S4 winch rescue) in enter.html, on a phone 390 px wide, tapped as a thumb would.
      node testkit/tests/small_tests_test.js [folder for pictures]
    Needs playwright with Chromium, and python3 with numpy for reading the copied text back. All numbers typed here are MADE UP. */
 "use strict";
@@ -35,7 +35,7 @@ let no = 0, checks = 0; const ok = (x, w) => { checks++; assert(x, w); }, is = (
     ok(await p.evaluate(() => document.getElementById("app").firstElementChild.id === "kilos"), id + part + ": stop kilos are not the first line"); ok(/^Stop|^No pull/.test(await txt(p, "#kilos")), id + part);
   }
   /* no prediction of a small test before an own guess */
-  for (const id of ["S1", "S2", "S3"]) { await p.evaluate(id => { at = { s: "test", id, part: "" }; render(); }, id); ok(!/predict|expect/i.test(await p.evaluate(() => document.getElementById("app").textContent)), id + " shows a prediction before the guess"); await fits(p, id); }
+  for (const id of ["S1", "S2", "S3", "S4"]) { await p.evaluate(id => { at = { s: "test", id, part: "" }; render(); }, id); ok(!/predict|expect/i.test(await p.evaluate(() => document.getElementById("app").textContent)), id + " shows a prediction before the guess"); await fits(p, id); }
 
   /* ---- 2. S1 as a thumb does it, with the phone locked half way */
   await home(p); await p.tap("#go_S1"); await shot(p, "S1_start"); await p.tap("#go");
@@ -105,6 +105,14 @@ let no = 0, checks = 0; const ok = (x, w) => { checks++; assert(x, w); }, is = (
   const S3 = async (list, re, name) => { await fill(p, "S3", list, { soil_no: "1", soil_kind: "loam_settled" }); ok(re.test(await txt(p, "#verdict")), name + ": " + await txt(p, "#verdict")); await fits(p, name); };
   await S3(screw("short", [3, 3]), /Too few/, "S3 few"); await S3(screw("short", [2.5, 3, 1]), /^Passed\. Print/, "S3 passed"); await S3(screw("short", [2.4, 3, 1]), /same with the long point/, "S3 long next"); ok(/Next: long point, screw 1/.test(await txt(p, "#go")));
   await p.tap("#go"); await number(p, 2); ok(/Stop at 3 kg/.test(await txt(p, "#app")), "long point stops at 3 kg"); await S3(screw("short", [1, 1, 1]).concat(screw("long", [3, 3, 1], ["limit"])), /Passed with the long point/, "S3 long passed"); await S3(screw("short", [1, 1, 1]).concat(screw("long", [1, 2, 3])), /Stop here/, "S3 stop"); await shot(p, "S3_stop", true);
+
+  /* ---- 6b. S4 by thumb, then every verdict */
+  await p.evaluate(() => { data = empty(); at = { s: "home" }; render(); }); await p.tap("#go_S4"); await p.tap("#go"); await p.tap("[data-kind=sand_dry]"); await number(p, 1); await fits(p, "S4 do"); await shot(p, "S4_do"); ok(/Stop at 2.5 kg/.test(await txt(p, "#app"))); await p.tap("#go"); await number(p, 3); ok(/over the stop of 2.5/.test(await txt(p, "#msg"))); await p.tap("#go"); await number(p, 4); await number(p, 0); await p.tap("[data-v=hand]"); await p.tap("#save");
+  ok(/Your hand pushes/.test(await txt(p, "#verdict")) && /Next: Line tied/.test(await txt(p, "#go"))); await fits(p, "S4 cure"); await shot(p, "S4_cure", true);
+  const pull = (kind, l) => l.map(([c, s]) => ({ soil_no: "1", soil_kind: "sand_dry", kind, guess: "2", peak_kg: "1.5", cart_cm: String(c), slip_cm: String(s), gave: "nothing" })), S4 = async (list, re, name, next) => { await fill(p, "S4", pull("tied", [[0, 0]]).concat(pull("floor", [[50, 0]]), pull("free", list)), { soil_no: "1", soil_kind: "sand_dry" }); ok(re.test(await txt(p, "#verdict")), name + ": " + await txt(p, "#verdict")); ok(next.test(await txt(p, "#go")), name + ": " + await txt(p, "#go")); await fits(p, name); };
+  const O = [50, 2], X = [10, 2]; await S4([O, O, O, O], /Too few/, "S4 few", /Wheels free, stick/); await S4([O, O, O, O, X], /It works: 4 of 5/, "S4 works", /locked/); await S4([O, O, O, X, [50, 12]], /Five more/, "S4 open", /Wheels free, stick/); await S4([O, O, X, X, X], /does not work/, "S4 fails", /locked/); await S4([O, O, O, X, X, O, O, O, O, O], /It works: 8 of 10/, "S4 ten", /locked/); await shot(p, "S4_works", true);
+
+  ok(/^Stop at 5.5 kg/.test(await txt(p, "#kilos"))); await fill(p, "S4", pull("tied", [[0, 0]]).concat(pull("locked", [[0, 0]]).map(r => Object.assign(r, { peak_kg: "5.5" }))), { soil_no: "1", soil_kind: "sand_dry" }); ok(/Over 5.5 kg, did not move/.test(await txt(p, "#app")));
 
   /* ---- 7. everything out, through a chat, and in again: on another phone and in analyse.py */
   const rowsAll = { S1: cup("scoop", [150, 160, 170]).concat(cup("flat", [10, 12, 9], "slid")), S2: all([Y, Y, Y, Y]), S3: screw("short", [2.5, 3, 1]) };

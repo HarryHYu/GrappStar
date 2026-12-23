@@ -4,7 +4,7 @@
 
 ![system](system_sum/system.png)
 
-**The whole result in one picture, for a judge:** [the map](system_sum/map/README.md).
+**The whole result in one picture, for a judge:** [the map](system_sum/map/README.md). **One machine worth building, or none? The tests that decide it, in order:** [which way](which_way/README.md).
 
 **What this page says**
 

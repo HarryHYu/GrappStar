@@ -383,4 +383,30 @@ Words like `slid` have to be typed as they stand here.
 | `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
 | `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
+## S4 The winch, turned by hand, pulls the stuck cart: `S4_winch_rescue.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
+| `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
+| `kind` * | Which pull |  | `tied` 0. line tied to the cart itself, `floor` 1. on the floor, line to a table leg, `free` 2. dug in, wheels free, stick, `locked` 3. dug in, wheels locked, stick, `other` 4. dug in, wheels free, screw or scoop |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess | kg | 0 to 50 |
+| `peak_kg` * | Highest pull | kg | 0 to 30 |
+| `cart_cm` * | The cart moved | cm | 0 to 300 |
+| `slip_cm` * | The anchor slipped | cm | 0 to 300 |
+| `gave` * | What gave way? |  | `nothing`, `anchor` the anchor, `wheel` a wheel lifted, `line` the line, `part` a printed part, `hand` my hand |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
 A star means: this cell has to be filled.

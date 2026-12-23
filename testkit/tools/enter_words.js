@@ -214,6 +214,19 @@ const TESTS = {
       { pick: "stopped", q: "Why did it stop?" }, { num: "depth_cm", q: ["How deep is it?", "10 cm minus the gap under the rim. Also when it is only 4 cm."] },
       { do: v => ({ title: "Now pull", lines: [v.stopped === "in" ? "Eye over the head, handle on top, screwed tight." : "No eye. Cord round the screw, right at the ground.", "Pull level and slowly."], stop: "Stop at " + P.SMALL.screw_stop_kg[v.tip] + " kg. Never more. Nobody in line with the pull.", done: "The pull is over" }) },
       { pick: "ended", q: "What ended the pull?" }, { num: "peak_kg" }]
+  },
+  S4: {
+    kilos: "Stop at 5.5 kg: the cart can tip. With the line tied to the cart itself stop at 2.5 kg.",
+    name: "Winch rescue", q: "Does the hand winch pull the stuck cart out?", now: "Possible when the winch, its foot, the short crank and the test cart are printed.", time: "1 hour", unit: "pulls", soil: true,
+    steps: ["Cart, winch and sand bags: 3 kg together. The line leaves low, 47 mm above the ground.", "Pull 0: tie the line to the cart itself and wind. The cart must stand still. If it moves, your hand pushes it.", "Pull 1: on the floor, line to a table leg.", "Pulls 2 to 4: cart dug in to the axles, anchor 1.5 m in front. The stick is 2 cm thick and 20 cm deep.", "Other hand presses the cart down. Wind slowly. Read the highest kg, then measure how far cart and anchor moved.", "The order is fixed."],
+    safe: ["Never let go of the crank while the line is tight: it spins back. Pencil in first.", "Stop when a wheel lifts or the plastic turns white.", "Glasses on. Nobody in line with the line."],
+    spoils: ["I pushed the cart", "The line caught on something", "I let go of the crank"],
+    rows: [["Line tied to the cart", { kind: "tied" }, m => { const g = m.filter(r => r.kind === "tied" && r.left_out !== "yes"); return g.length && num(g[g.length - 1].cart_cm) > P.SMALL.winch_tied_cm ? g.length + 1 : Math.max(1, g.length); }],
+      ["On the floor", { kind: "floor" }, 1], ["Wheels free, stick", { kind: "free" }, m => { const g = m.filter(r => r.kind === "free" && r.left_out !== "yes"), k = g.filter(r => num(r.cart_cm) >= P.SMALL.winch_out_cm && num(r.slip_cm) < P.SMALL.winch_slip_cm).length; return g.length > 5 || (g.length === 5 && k === 3) ? 10 : 5; }],
+      ["Wheels locked, stick", { kind: "locked" }, 1], ["Wheels free, screw or scoop", { kind: "other" }, 1]],
+    flow: [{ num: "guess", q: v => ["Your own guess first", v._label + ": the highest pull in kg? Then you see ours."], when: v => !v._guessed },
+      { do: v => ({ title: v._label, lines: { tied: ["Tie the line to the cart itself.", "Wind until 2.5 kg. The cart must stand still."], floor: ["Cart on the floor, line to a table leg.", "Wind slowly."], free: ["Dig the cart in to the axles. Wheels turn freely.", "Stick 1.5 m in front, 20 cm deep.", "Wind slowly until it is out."], locked: ["Dig the cart in to the axles. Locking pins in.", "Stick 1.5 m in front, 20 cm deep.", "Wind slowly."], other: ["Dig the cart in to the axles. Wheels turn freely.", "Screw 1.5 m in front, or the scoop 2 m.", "Wind slowly. Write into the note which anchor."] }[v.kind].concat("Other hand presses the cart down."), stop: "Stop at " + P.SMALL.winch_stop_kg[v.kind] + " kg, when a wheel lifts, or when plastic turns white. Never let go of a tight crank.", done: "It is over" }) },
+      { num: "peak_kg" }, { num: "cart_cm", q: ["How far did the cart move?", "0 if it stood still."] }, { num: "slip_cm", q: ["How far did the anchor slip?", "0 if it stood still."] }, { pick: "gave", q: "What gave way?" }]
   }
 };
 {
@@ -227,6 +240,6 @@ const TESTS = {
     { num: "mm40", when: v => shallow(v, "mm10", "mm20"), q: ["20 more turns. How deep after 40?", "The same push. In mm along the drill."] },
     { pick: "going", when: v => !shallow(v, "mm10", "mm20", "mm40"), q: "It is past 2 cm. Is it still going deeper?" }]; });
 }
-const SOON = [["Test cart in the sand", "Type it into the page of the garden pull test (ENTER_PULLS), under sand test. Not here, so that no number stands twice."], ["Winch rescue", "Not drawn yet. Its place is here."]];      /* tests whose sheet is not fixed yet: [name, one line]. They show on the first page, and nothing can be typed in */
-const HOME = [["Small tests, one evening", ["S1", "S2", "S3"]], ["With things from the house", ["T9", "T7", "T0", "T8"]], ["With the dart", ["T1", "T2", "T3"]], ["With the launcher", ["T6", "T4", "T5"]]];
+const SOON = [["Test cart in the sand", "Type it into the page of the garden pull test (ENTER_PULLS), under sand test. Not here, so that no number stands twice."]];      /* tests whose sheet is not fixed yet: [name, one line]. They show on the first page, and nothing can be typed in */
+const HOME = [["Small tests", ["S1", "S2", "S3", "S4"]], ["With things from the house", ["T9", "T7", "T0", "T8"]], ["With the dart", ["T1", "T2", "T3"]], ["With the launcher", ["T6", "T4", "T5"]]];
 const SPOILS = ["The scale froze or slipped", "Somebody touched it", "I typed the wrong try in"];

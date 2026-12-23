@@ -490,6 +490,13 @@ def test_the_small_screw(tmp_path, short, long, want):
     assert small(tmp_path, "S3", rows)[0]["next"] == want
 
 
+@pytest.mark.parametrize("tied, free, want", [((0,), ((50, 2),) * 4, "few"), ((0,), ((50, 2),) * 4 + ((10, 2),), "works"), ((0,), ((50, 2),) * 3 + ((50, 12), (10, 0)), "open"), ((0,), ((40, 9),) * 2 + ((39, 0),) * 3, "fails"),
+                                              ((3,), ((50, 2),) * 5, "cure"), ((3, 1), ((50, 2),) * 5, "works"), ((0,), ((50, 2),) * 8 + ((0, 0),) * 2, "works")])
+def test_the_winch_rescue(tmp_path, tied, free, want):
+    rows = [dict(soil_no="1", soil_kind="bed_dug", kind=k, guess="2", peak_kg="1.5", cart_cm=str(c), slip_cm=str(s), gave="nothing") for k, c, s in [("tied", c, 0) for c in tied] + [("free", c, s) for c, s in free]]
+    assert small(tmp_path, "S4", rows)[0]["verdict"] == want
+
+
 def test_the_text_comes_back_from_a_chat(tmp_path):
     kit = dict(kit="grappstar_testkit", rows=dict(S1=[dict(r, row_id=str(i), note='a "{" in it') for i, r in enumerate(cups("scoop", (150, 160, 170)))], S9=[dict(nr="1")]))
     kit["check"] = A.check_code(kit["rows"])
@@ -513,7 +520,7 @@ def test_small_predictions_are_those_of_the_sheets():
 
 def test_committed_made_up_files_are_marked_and_fresh(made):
     names = sorted(os.listdir(os.path.join(HERE, "made_up")))
-    assert len(names) == 13 and all(n.startswith("MADE_UP_") for n in names)
+    assert len(names) == 14 and all(n.startswith("MADE_UP_") for n in names)
     for n in names:
         assert read("tests", "made_up", n) == open(os.path.join(made[0], n), encoding="utf-8").read()
         assert all("MADE UP" in l for l in read("tests", "made_up", n).splitlines()[1:])

@@ -11,7 +11,7 @@
  },
  "rail_front": {
   "number": 1,
-  "grams": 68.7,
+  "grams": 69.8,
   "size": [
    169,
    80,
@@ -101,11 +101,11 @@
  },
  "red_bar": {
   "number": 1,
-  "grams": 31.9,
+  "grams": 29.2,
   "size": [
    8,
    176,
-   62
+   46
   ],
   "bodies": 1
  },

@@ -14,7 +14,7 @@ PIN_X = TAB_X+STROKE+SP_HOME                        # front spring pin
 HOME = STROKE; RING_D = 24.0; STOP_X = HOME+SL+RING_D
 FLOOR = 4.0                                         # top of the sled, the scoop's keel lies on it
 FACE_X = 48.0                                       # where the pusher touches the scoop's arm web
-BAR_X = (141.0,)                                    # red bar: just in front of the scoop
+BAR_X = (143.0,)                                    # red bar: just in front of the scoop
 LIP = -10.0; BLK = (-28.5, -14.0)                   # the rail pushes with this edge against the step of the rear foot; screws of the hook block
 KEY = 16.0                                          # keys of the joint, this far from its middle
 INS, FREE, TAP = 2.0, 1.7, 1.35                     # radii: hole for an insert, free hole, hole that an M3 screw cuts its thread into
@@ -46,7 +46,7 @@ def rail():
         r = r.cut(cyl("x", FREE, STOP_X-1, STOP_X+30, k*27, -11)).cut(cyl("x", 3.2, STOP_X+4, STOP_X+40, k*27, -11))
         for x in (XJ-24, XJ-8, XJ+8, XJ+24): r = r.cut(cyl("y", TAP, *sy(k, 5, 20), x, -16))
         for a, b in ((20, 49), (52, 81), (104, 132), *(((238, 270),) if D else ((245, 285), (290, 330))), (406-D, 430-D)): r = r.cut(prof([(a, -9), (b, -9), (b-9, -18), (a+9, -18)], *sy(k, 5, 20)))   # windows, lighter
-    r = r.cut(box(STOP_X+12, X1+1, -10.5, 10.5, -2.1, 1))                                              # shallow groove: the scoop's keel sinks a little while it leaves
+    r = r.cut(box(STOP_X+12, X1+1, -10.5, 10.5, -1.6, 1))                                              # shallow groove: the scoop's keel sinks a little while it leaves
     r = r.cut(cyl("y", 5.15, -20, 30, PIN_X, SP_Z))
     return r.cut(cyl("y", INS, 17.5, 24, PIN_X+4, -19.2)).cut(cyl("y", TAP, 13, 24, PIN_X+4, -19.2))
 def rail_rear(): return rail().intersect(box(X0-1, XJ, -60, 60, -60, 60))
@@ -100,8 +100,8 @@ def bumper(k=1, squeeze=0.):
     c = cq.Workplane("XY").center(HOME+SL+RING_D/2, k*28).circle(RING_D/2).circle(RING_D/2-3.2).extrude(12).translate((0, 0, -17))
     c = c.union(box(STOP_X-6, STOP_X, k*27-6, k*27+6, -17, -5)); return c.cut(cyl("x", TAP, STOP_X-5, STOP_X+5, k*27, -11))
 def red_bar(i=0):
-    x = BAR_X[i]; b = box(x, x+8, -26, 70, .4, 9).union(pair(lambda k: box(x, x+8, *sy(k, 17, 22), -20, 3))).union(box(x, x+8, -26, 26, 0.4, 42))
-    b = b.cut(box(x-1, x+9, -14, 14, 16, 36)).union(box(x, x+8, 66, 150, .4, 20)).cut(box(x-1, x+9, 82, 142, 5.5, 15)).cut(cyl("x", 2, x-1, x+9, 74, 13))
+    x = BAR_X[i]; b = box(x, x+8, -26, 70, .4, 9).union(pair(lambda k: box(x, x+8, *sy(k, 17, 22), -20, 3))).union(box(x, x+8, -26, 26, 0.4, 26))
+    b = b.union(box(x, x+8, 66, 150, .4, 20)).cut(box(x-1, x+9, 82, 142, 5.5, 15)).cut(cyl("x", 2, x-1, x+9, 74, 13))
     return b
 # --- parts that stand on the rover's deck.  They are drawn in the deck frame: X forward, Z up, origin = rear lower corner of the rail turned by TILT ---
 T = math.radians(TILT); ZR = 6.0                      # the rail's lowest corner is this far above the deck

@@ -1,0 +1,3 @@
+{"made":"before any pull. Simulated (table_sums.py). Nothing was measured by us","unit":"grams of the full cup, cup included, when the piece has moved 20 cm (plate and block: when it runs away)","material":"table salt, freshly stirred","cord_friction_assumed":1.3,
+"order":"[best, low, high]","scoop":[160,90,220],"plough":[155,80,210],"plate":[240,120,480],"block with 50 g of coins":[30,20,45],"small scoop":[65,35,120],"flat scoop":[110,70,150],
+"if_it_does_not_dig_in":"scoop, plough, flat scoop under 25","scoop_divided_by_small_scoop":[2.5,2.0,3.2],"other_materials_times":{"dry sand":1.2,"sugar":0.77,"rice":0.8}}

@@ -18,7 +18,7 @@ def w1(a):
     nm, soil, kind, tie = a; push, deg = CASES[nm]; sl = math.sin(D2R(deg)); D = hard(50, tie) if soil == SO[2] else soils("dug bed" if soil == SO[0] else "settled loam", rng_q=BOOKS["dug bed" if soil == SO[0] else "settled loam"], tie=tie, N=50)
     return a, 100 * float(np.mean([np.all(needs(so, PT["TODAY"], sl, kind, LL)[0] <= push) for so, _ in D]))
 def w2(nm, soil, slow=1.):
-    """second team's sum with the push at each depth. slow: turns per mm compared with 25 s of drilling; the rest of the push falls as in their sand formula (1/(1+slip/1.34)), in earth only HALF of that gain is counted: GUESSED"""
+    """second team's sum with the push at each depth. slow: rim way per mm compared with 13 times. 20 mm in 25 s is 63 times, in 90 s 226 times (corrected: I first took 13 for 25 s); the rest of the push falls as in their sand formula (1/(1+slip/1.34)), in earth only HALF of that gain is counted: GUESSED"""
     push, _ = CASES[nm]; N = 6000; r = np.random.default_rng(3); U = lambda a, b: r.uniform(a, b, N); LU = lambda a, b: np.exp(r.uniform(math.log(a), math.log(b), N)); lo, hi = {SO[0]: (.1, .5), SO[1]: (.3, 1.1), SO[2]: (1.6, 5.)}[soil]
     q, R_, part = LU(lo, hi), LU(.1, .5), U(.15, .6); g = (1 + 13 / 1.34) / (1 + 13 * slow / 1.34); R_ = R_ * (1 + g) / 2; tau = .8 * q / U(25, 50); k = (S >= 1.5) & (S <= 20); d = PT["TODAY"]; A = np.maximum.accumulate(math.pi / 4 * d["c"] ** 2)[k]; cyl = np.cumsum(math.pi * d["o"] * .5)[k]
     return 100 * float(np.mean(np.all((q * R_)[:, None] * A - (part * tau)[:, None] * cyl <= np.interp(S[k], LL, push)[None], axis=1)))
@@ -28,7 +28,7 @@ if __name__ == "__main__":
     with Pool() as p: r = dict(p.map(w1, [(n, s, k, t) for n in CASES for s in SO for k in (0, 1) for t in (True, False)], chunksize=2))
     print("share of soils (%) in which ONE printed drill passes 20 mm along itself: way 1 lowest to highest of four | way 2")
     for s in SO:
-        for n in CASES: v = [r[n, s, k, t] for k in (0, 1) for t in (True, False)]; print(f"  {s:20s} {n:34s} {min(v):3.0f} to {max(v):3.0f} | {w2(n, s):3.0f}   with 90 s instead of 25 s: | {w2(n, s, 3.6):3.0f}")
+        for n in CASES: v = [r[n, s, k, t] for k in (0, 1) for t in (True, False)]; print(f"  {s:20s} {n:34s} {min(v):3.0f} to {max(v):3.0f} | {w2(n, s, 63 / 13):3.0f} in 25 s | {w2(n, s, 226 / 13):3.0f} in 90 s   (13 times turning, as their sum has it: {w2(n, s):.0f})")
     q = levers(STOP, False); need = W * q["cg_to_tip"] / (q["rope_h"] * math.cos(D2R(8)) - 0); t = levers(STOP, True)
     print(f"\ntipping back: pull {need:.1f} N with the arms on their stops ({W*levers(40,False)['cg_to_tip']/levers(40,False)['rope_h']/math.cos(D2R(8)):.1f} N at 40 deg)")
     for mu in (.4, .6, .8, 1.): p = mu * W / (math.cos(D2R(8)) + mu * math.sin(D2R(8))); print(f"   grip {mu}: the dart slides at {p:.1f} N" + (" -> slides before it tips" if p < need else " -> tips"))

@@ -295,6 +295,10 @@ def test_sheet_numbers_on_today_and_the_covers():
 
 
 def test_envelope_1_is_the_first_week_and_nothing_else():
+    from pypdf import PdfReader
+    for f in ("docs/safety/FOR_A_PARENT.pdf", "docs/safety/SMALL_TESTS_CARD.pdf", "docs/build/TODAY.pdf", "docs/next_version/soil_hardness/NAIL_TEST.pdf"):
+        assert len(PdfReader(R(f)).pages) == 1, (f, "must stay one page")
+    assert "Never push harder than 1 kg" in PdfReader(R("docs/next_version/drill_bite/BITE_TEST.pdf")).pages[0].extract_text().replace("\n", " "), "the safety line of the drill sheet belongs on page 1"
     assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 10
     days = " ".join(text(f"docs/report/after_the_drill_test/PLAN_{n}.pdf") for n in ("YES", "HALF", "NO"))
     assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[0]["files"])

@@ -1,0 +1,9 @@
+                                     | 18 landings x 9 guesses of the unknowns        | launch, 21 g, 9 guesses
+way                                  |   opens   longest ms   stays off  front end N |   opens   longest ms
+today                                | 162/162         69.5     119/162         1238 |   0/ 9          0.0
+lighter clamp along                  | 162/162         69.5     101/162         1244 |   0/ 9          0.0
+ring at the nose end                 | 156/162         57.2       0/162          465 |   0/ 9          0.0
+soft pad behind the rear plate       |   0/162          0.0       0/162          252 |   0/ 9          0.0
+turned round, no ring                |  55/162         67.5      27/162          245 |   4/ 9         46.9
+turned round + ring at the tail end  |  23/162          5.1       0/162          271 |   1/ 9         38.1
+peak braking of the cells in these landings: 69 to 391 g

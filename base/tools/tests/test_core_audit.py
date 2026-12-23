@@ -333,3 +333,24 @@ def test_a_wedge_that_starts_in_the_air_is_found():
     ok = K.print_checks(K.Item("ok", wall + good, tf.I4, 1))
     no = K.print_checks(K.Item("no", wall + bad, tf.I4, 1))
     assert ok["islands"] == [] and len(no["islands"]) == 1 and abs(no["islands"][0][0] - 20.1) < 0.3
+
+
+def _three(size_b, size_c=10.0):
+    """a on the ground, b on top of it, c on top of b. b of 12 mm reaches 2 mm into c"""
+    ps = [Part("a", prim.box(-10, 10, -10, 10, 0, 10), print_tf=tf.I4), Part("b", prim.box(-10, 10, -10, 10, 0, size_b), place=tf.T(0, 0, 10), print_tf=tf.I4),
+          Part("c", prim.box(-10, 10, -10, 10, 0, size_c), place=tf.T(0, 0, 20), print_tf=tf.I4)]
+    return Assembly(load_params(), {"t": mod(ps, [], lambda P, S: {}, grounded=lambda P: ["a"])})
+
+
+def test_part_run_checks_the_changed_part_and_nothing_else():
+    q = dict(jobs=1, log=lambda *_: None)
+    old = audit.run(_three(10.0), [{}], **q)
+    assert old["clean"]
+    new = audit.run(_three(12.0), [{}], parts=["b"], **q)
+    assert new["n_pairs"] == 2 and [(c["a"], c["b"]) for c in new["collisions"]] == [("b", "c")]
+    rep = audit.merge(old, new, ["b"])
+    assert not rep["clean"] and "PART RUN" in audit.summary(rep) and len(rep["static"]) == 3
+    back = audit.merge(rep, audit.run(_three(10.0), [{}], parts=["b"], **q), ["b"])
+    assert back["clean"] and len(back["part_runs"]) == 2
+    with pytest.raises(SystemExit):                                  # c changed too and was not named
+        audit.merge(old, audit.run(_three(10.0, 11.0), [{}], parts=["b"], **q), ["b"])

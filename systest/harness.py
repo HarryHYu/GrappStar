@@ -342,14 +342,18 @@ class Rig:
     def _on_evt(self, e: dict) -> None:
         e2 = {k: v for k, v in e.items() if not k.startswith("_")}
         if e2.get("evt") == "LIMIT" and e2.get("holding"):
-            g = self.base.get()                       # dart-side truth when the firmware says it holds at the limit
-            self.limit_samples.append({"fw": e2.get("tension_n"), "plant_dart": round(float(g.get("tension") or 0), 1),
-                                       "max_n": e2.get("max_n"), "step": self.step(), "why": e2.get("why"), "t": e2.get("t"),
-                                       "line": float(g.get("lineOut") or 0),
-                                       "line_known": (self.app.base.tel or {}).get("line_m") is not None})
+            # not in this thread: it reads the serial line. The shim (one thread) may wait for room on that line before it answers here
+            threading.Thread(target=self._sample_limit, args=(e2, self.step()), daemon=True).start()
         e2["_step"] = self.step()
         self.events.append(dict(e2, _wall=time.time()))
         self.note("evt", e=json.dumps({k: v for k, v in e2.items() if k != "_step"}))
+
+    def _sample_limit(self, e2: dict, step: str) -> None:
+        g = self.base.get()                           # dart-side truth when the firmware says it holds at the limit
+        self.limit_samples.append({"fw": e2.get("tension_n"), "plant_dart": round(float(g.get("tension") or 0), 1),
+                                   "max_n": e2.get("max_n"), "step": step, "why": e2.get("why"), "t": e2.get("t"),
+                                   "line": float(g.get("lineOut") or 0),
+                                   "line_known": (self.app.base.tel or {}).get("line_m") is not None})
 
     # -------------------------------------------------------------- world coupler
     def _world(self) -> None:
@@ -631,7 +635,8 @@ class Scenario:
         self.base_setup = kw.get("base_setup", {})       # C1 "set" keys before the mission (bench)
         self.plant_setup = kw.get("plant_setup", {})     # plant knobs (base_shim set)
         self.dart_setup = kw.get("dart_setup", [])
-        self.mission_cfg = dict(dict(settle_s=1.0), **kw.get("mission_cfg", {}))
+        # tip_pull_n: a rover that passed the tipping test, so that the tow limit decides (0 = not tested: 15 N at most)
+        self.mission_cfg = dict(dict(settle_s=1.0, tip_pull_n=75.0), **kw.get("mission_cfg", {}))
         self.triggers = kw.get("triggers", [])
         self.anchor_holds = kw.get("anchor_holds", True)
         self.calibrated = kw.get("calibrated", True)     # CALIBRATION.md (f) done: tension_cal set

@@ -1,0 +1,10 @@
+# Scoop with its nose 3 cm in the soil (nose mm 30) against lying on top (2). Run on 24 Dec 2026 with the files of docs/next_version/anchor_c, third version (branch helper/anchor-c).
+# Share of 40 random soils in which it bites, middle pull after 60 cm (the sum stops at 100 N). CALCULATED, the soil hardness is guessed.
+middle hardness x 1.0 nose mm 2.0 dry sand 100 %, middle 43 N; damp sand 72 %, middle 98 N; dug bed 100 %, middle 94 N; settled loam 8 %, middle 3 N; firm lawn 0 %, middle 4 N
+middle hardness x 1.0 nose mm 30.0 dry sand 100 %, middle 45 N; damp sand 100 %, middle 100 N; dug bed 100 %, middle 96 N; settled loam 100 %, middle 101 N; firm lawn 100 %, middle 101 N
+middle hardness x 2.0 nose mm 2.0 dry sand 100 %, middle 54 N; damp sand 0 %, middle 2 N; dug bed 15 %, middle 3 N; settled loam 0 %, middle 2 N; firm lawn 0 %, middle 2 N
+middle hardness x 2.0 nose mm 30.0 dry sand 100 %, middle 56 N; damp sand 35 %, middle 2 N; dug bed 100 %, middle 100 N; settled loam 68 %, middle 100 N; firm lawn 95 %, middle 101 N
+large hardness x 1.0 nose mm 2.0 dry sand 100 %, middle 69 N; damp sand 92 %, middle 100 N; dug bed 100 %, middle 100 N; settled loam 48 %, middle 10 N; firm lawn 0 %, middle 8 N
+large hardness x 1.0 nose mm 30.0 dry sand 100 %, middle 74 N; damp sand 100 %, middle 100 N; dug bed 100 %, middle 100 N; settled loam 100 %, middle 101 N; firm lawn 100 %, middle 101 N
+large hardness x 2.0 nose mm 2.0 dry sand 100 %, middle 86 N; damp sand 18 %, middle 4 N; dug bed 65 %, middle 100 N; settled loam 0 %, middle 5 N; firm lawn 0 %, middle 5 N
+large hardness x 2.0 nose mm 30.0 dry sand 100 %, middle 89 N; damp sand 32 %, middle 4 N; dug bed 100 %, middle 100 N; settled loam 42 %, middle 5 N; firm lawn 78 %, middle 101 N

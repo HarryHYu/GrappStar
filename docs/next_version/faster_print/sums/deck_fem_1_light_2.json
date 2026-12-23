@@ -1,0 +1,29 @@
+{
+ "share_of_plastic_solid": 0.61,
+ "brick_mm": 4.0,
+ "bricks": 28546,
+ "cases": {
+  "fuse breaks, four screws of motor plate and gear stand 249 N each": {
+   "along": 16.25,
+   "across": 3.71,
+   "shear": 4.81,
+   "hot": [
+    78,
+    150,
+    0
+   ],
+   "move": 1.49,
+   "passes": 30,
+   "out_of_balance_N": 0.0,
+   "plate_lifts_mm2": 49392.0,
+   "infill_hot": [
+    222,
+    22,
+    6
+   ],
+   "infill_across": 3.25,
+   "infill_shear": 5.34,
+   "factor": 1.41
+  }
+ }
+}

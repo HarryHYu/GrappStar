@@ -78,6 +78,8 @@ def test_take_up_meshes_clear_at_many_angles():
     _pairs_clear([("reel_bus", "reel_gi"), ("reel_gi", "reel_gr")], [dict(bus_deg=k * 30.0 / 13.0) for k in range(13)])
 
 
+@pytest.mark.xfail(raises=AssertionError, strict=False, reason="the archived D50 launcher (branch archive/d50-final): more play in every gear for the present one "
+                   "(D53, D59) moved these axles, the tooth positions were not worked out again: never built again")
 def test_d50_gear_trains_mesh_clear():
     """Every D50 spur pair (riser, REEL idler, clutch hub and T2, rear trains, take-up idler) keeps zero overlap over
     a tooth pitch of its chain: the phases (PHASES_D50) match the axes."""

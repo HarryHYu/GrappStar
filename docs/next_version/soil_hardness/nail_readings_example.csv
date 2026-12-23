@@ -1,0 +1,10 @@
+date,place,soil,spot,rod_mm,depth_mm,kg,own_g,friction_kg,note
+2026-01-01,INVENTED NUMBERS only to show the form,settled loam,1,4,30,0.35,480,0.10,
+2026-01-01,INVENTED,settled loam,1,4,60,0.55,480,0.18,
+2026-01-01,INVENTED,settled loam,1,4,100,0.80,480,0.27,
+2026-01-01,INVENTED,settled loam,2,4,30,0.20,480,,
+2026-01-01,INVENTED,settled loam,2,4,60,0.60,480,,
+2026-01-01,INVENTED,settled loam,2,4,100,0.75,480,,root at 90 mm
+2026-01-01,INVENTED,dug bed,1,8,30,0.30,480,0.05,
+2026-01-01,INVENTED,dug bed,1,8,60,0.70,480,0.12,
+2026-01-01,INVENTED,dug bed,1,8,100,1.10,480,0.20,

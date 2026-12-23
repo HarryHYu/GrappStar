@@ -117,7 +117,7 @@ def launcher(St):
     W0 = A.world(dict(cock=0.0, clutch=0.0))
     NAMES = dict(frame_deck_1="big deck tile", frame_deck_2="small deck tile", launch_side_l="left side plate", launch_side_r="right side plate", launch_rail_rear="rear rail",
                  launch_rail_front="front rail", launch_carriage="sled", launch_carriage_yoke="yoke", launch_big_gear="big gear", launch_drive_gear="drive gear", launch_sprag="one-way bearing",
-                 launch_backstop="one-way bearing", launch_sleeve="launch sleeve", launch_gear_stub="gear axle", launch_spacer_drive="ring with a nose", launch_spacer_big="plain ring",
+                 launch_backstop="one-way bearing", launch_key_sprag="loose key", launch_key_backstop="loose key", launch_sleeve="launch sleeve", launch_gear_stub="gear axle", launch_spacer_drive="ring with a nose", launch_spacer_big="plain ring",
                  launch_winch_key_l="square block", launch_winch_key_r="square block", launch_bumper_l="soft bumper", launch_bumper_r="soft bumper", launch_sw_seated="contact lever (dart)",
                  launch_sw_home="contact lever (sled)", winch_shaft="winch shaft", winch_gear="winch gear", winch_collar="collar", winch_drum="drum", winch_idler_1="gear", winch_idler_2="gear",
                  winch_idler_3="gear", winch_idler_bar="long bar", winch_bushing="round bearing plate", winch_frame="winch frame", winch_finger_collar="soft finger", winch_finger_drum="soft finger",

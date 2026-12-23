@@ -68,7 +68,7 @@ These do not stop the chain, so **read them** and compare with round 9:
 
 If only a later step has to be repeated: `SKIP_GEN=1 kedge/round10/run_all38.sh`.
 
-**The print files**, in `kedge/pack_v38/print_now/`:
+**The print files**, in `kedge/pack_v38/WAIT_for_the_five_sizes/`:
 
 - `round10_strong_black_parts_PPA-CF.3mf`
 - `round10_covers_PETG.3mf`

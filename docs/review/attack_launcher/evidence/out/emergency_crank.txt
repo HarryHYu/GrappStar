@@ -1,0 +1,22 @@
+  winch_drum         41 g  J    17.6 kg mm2, seen at the drum    17.6
+  winch_collar       29 g  J     9.7 kg mm2, seen at the drum     9.7
+  winch_shaft        72 g  J     5.3 kg mm2, seen at the drum     5.3
+  winch_gear         33 g  J    10.1 kg mm2, seen at the drum    10.1
+  winch_idler_1      43 g  J    25.1 kg mm2, seen at the drum    14.9
+  winch_idler_2      43 g  J    25.1 kg mm2, seen at the drum    14.9
+  winch_idler_3      43 g  J    25.1 kg mm2, seen at the drum    14.9
+  drum_coupler      232 g  J   250.2 kg mm2, seen at the drum   111.2
+  drum_shaft         43 g  J     2.8 kg mm2, seen at the drum     1.2
+  motor_pinion       24 g  J     5.5 kg mm2, seen at the drum    18.6
+gear train + drum seen by the line: 300 g   (drum alone 24 g)
+1 springs: dart 4.2 m/s with a free drum, 3.3 with the train on it; line 15 N; train 1.7 J; main shaft 783 rpm 
+     if it then takes a loose crank along: handle about 5 m/s, turning energy of crank and gears 0.9 J (rough)
+2 springs: dart 5.9 m/s with a free drum, 4.7 with the train on it; line 29 N; train 3.3 J; main shaft 1107 rpm 
+     if it then takes a loose crank along: handle about 7 m/s, turning energy of crank and gears 1.8 J (rough)
+3 springs: dart 7.2 m/s with a free drum, 5.8 with the train on it; line 44 N; train 5.0 J; main shaft 1356 rpm 
+     if it then takes a loose crank along: handle about 9 m/s, turning energy of crank and gears 2.8 J (rough)
+
+When is the drum free? A stroke is 90 deg. After an up stroke the sleeve first leads by 36 deg, then the main shaft turns, then 29.3 deg for the collar:
+  drum free only from 65.3 deg of a stroke on: if the shot comes earlier the train hangs on the line. Share of a stroke: 0.73
+  first push from READY: release after 20.9 deg: drum NOT free
+free play of the main shaft in the sleeve's cup, measured: [40.0] deg

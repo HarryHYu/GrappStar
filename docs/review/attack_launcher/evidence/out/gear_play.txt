@@ -1,0 +1,7 @@
+Output of gear_play.py (play in mm at the pitch circle; drawn centres | centres 0.2 mm closer; None = binds)
+pair                               d each face:        -0.05        +0.00        +0.05        +0.10        +0.15        +0.20   (drawn centres | centres 0.2 closer)
+drive gear / big gear (hand)                       0.79|0.7    0.61|0.44    0.35|0.26     0.17|0.0     0.0|None    None|None
+small gear / main gear (motor)                     0.84|0.7    0.63|0.49    0.42|0.28    0.21|0.03     0.0|None    None|None
+main gear / first of three                        0.82|0.68    0.62|0.48     0.4|0.26     0.2|0.03    None|None    None|None
+first / second of three                           0.82|0.68    0.62|0.45     0.4|0.26    0.17|0.06    None|None    None|None
+third / winch gear                                0.85|0.68    0.63|0.46    0.41|0.26     0.2|0.07    None|None    None|None

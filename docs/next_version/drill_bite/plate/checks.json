@@ -1,0 +1,126 @@
+{
+ "pieces": {
+  "today": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    25.4,
+    25.4,
+    85.6
+   ],
+   "cm3": 11.35,
+   "bed_mm2": 484,
+   "starts_in_the_air": 0,
+   "hangs_over": 9,
+   "worst": [
+    0.7,
+    32.7
+   ],
+   "biggest_change_of_outline_mm2": 0.0
+  },
+  "thin": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    25.4,
+    25.4,
+    85.6
+   ],
+   "cm3": 10.61,
+   "bed_mm2": 484,
+   "starts_in_the_air": 0,
+   "hangs_over": 9,
+   "worst": [
+    0.7,
+    32.7
+   ],
+   "biggest_change_of_outline_mm2": 0.0
+  },
+  "lips": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    25.4,
+    25.4,
+    85.6
+   ],
+   "cm3": 10.78,
+   "bed_mm2": 484,
+   "starts_in_the_air": 0,
+   "hangs_over": 9,
+   "worst": [
+    0.7,
+    32.7
+   ],
+   "biggest_change_of_outline_mm2": 0.0
+  },
+  "wire": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    25.4,
+    25.4,
+    75.4
+   ],
+   "cm3": 10.52,
+   "bed_mm2": 484,
+   "starts_in_the_air": 0,
+   "hangs_over": 9,
+   "worst": [
+    0.7,
+    32.7
+   ],
+   "biggest_change_of_outline_mm2": 0.0
+  },
+  "winding_tool": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    14.0,
+    12.1,
+    36.6
+   ],
+   "cm3": 2.74,
+   "bed_mm2": 127,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  }
+ },
+ "wire_goes_through_at": [
+  [
+   94.9,
+   90
+  ],
+  [
+   95.0,
+   90
+  ]
+ ],
+ "slicer_knob": {
+  "hours": 1.91,
+  "grams": 57.8,
+  "supports": false,
+  "warnings": [],
+  "errors": [],
+  "not_closed": 0
+ },
+ "bad_edges_knob": 0,
+ "slicer_hub": {
+  "hours": 1.4,
+  "grams": 29.2,
+  "supports": false,
+  "warnings": [],
+  "errors": [],
+  "not_closed": 0
+ },
+ "bad_edges_hub": 0,
+ "slicer_knob_15_percent": {
+  "hours": 1.54,
+  "grams": 38.1,
+  "supports": false,
+  "warnings": [],
+  "errors": [],
+  "not_closed": 0
+ }
+}

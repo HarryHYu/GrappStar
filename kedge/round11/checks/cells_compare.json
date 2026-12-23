@@ -1,0 +1,62 @@
+{
+ "today": {
+  "landings": 162,
+  "opens": 162,
+  "longest_ms": 69.5,
+  "stays_off": 119.0,
+  "front_N": 1238,
+  "launch_opens": 0,
+  "launch_longest_ms": 0.0,
+  "launch_of": 9
+ },
+ "lighter clamp along": {
+  "landings": 162,
+  "opens": 162,
+  "longest_ms": 69.5,
+  "stays_off": 101.0,
+  "front_N": 1244,
+  "launch_opens": 0,
+  "launch_longest_ms": 0.0,
+  "launch_of": 9
+ },
+ "ring at the nose end": {
+  "landings": 162,
+  "opens": 156,
+  "longest_ms": 57.2,
+  "stays_off": 0,
+  "front_N": 465,
+  "launch_opens": 0,
+  "launch_longest_ms": 0.0,
+  "launch_of": 9
+ },
+ "soft pad behind the rear plate": {
+  "landings": 162,
+  "opens": 0,
+  "longest_ms": 0.0,
+  "stays_off": 0,
+  "front_N": 246,
+  "launch_opens": 0,
+  "launch_longest_ms": 0.0,
+  "launch_of": 9
+ },
+ "turned round, no ring": {
+  "landings": 162,
+  "opens": 55,
+  "longest_ms": 67.5,
+  "stays_off": 27.0,
+  "front_N": 245,
+  "launch_opens": 4,
+  "launch_longest_ms": 46.9,
+  "launch_of": 9
+ },
+ "turned round + ring at the tail end": {
+  "landings": 162,
+  "opens": 23,
+  "longest_ms": 5.1,
+  "stays_off": 0,
+  "front_N": 271,
+  "launch_opens": 1,
+  "launch_longest_ms": 38.1,
+  "launch_of": 9
+ }
+}

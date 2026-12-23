@@ -1,0 +1,12 @@
+scoop 0.7 [185. 129.  99.] 92 g
+  seated: x -44 to 141  y -64 64  z to 103
+  red bar in the REAR holes with the scoop on: 2840 mm3 in the way;  FRONT holes: 0
+  hooks opened 14 deg touch the scoop: 0.0
+  sled with scoop drawn from the front, rail and rings free on the way: 0.0
+scoop 0.6 [159. 110.  86.] 61 g
+  seated: x -32 to 127  y -55 55  z to 90
+  red bar in the REAR holes with the scoop on: 2460 mm3 in the way;  FRONT holes: 0
+  hooks opened 14 deg touch the scoop: 0.0
+  sled with scoop drawn from the front, rail and rings free on the way: 0.0
+bar pins reach 20 mm under the rail's top: it has to be lifted that far to come out
+play of the bar in its holes: 0.3 mm on each side; overlap while lifting [0, 0, 0, 0]

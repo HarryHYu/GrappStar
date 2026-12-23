@@ -1,0 +1,22 @@
+rod_right          21.2 g  at   112 mm  watertight True  size [220.   4.   4.]
+thread_right        5.3 g  at    76 mm  watertight True  size [163.5  16.   16. ]
+gear_cam_right      3.7 g  at   183 mm  watertight True  size [12.  31.8 31.7]
+coupler_right       1.4 g  at   216 mm  watertight True  size [27.   8.4  8.4]
+motor_right        10.0 g  at   241 mm  watertight True  size [33. 12. 10.]
+rod_left           21.2 g  at   112 mm  watertight True  size [220.   4.   4.]
+thread_left         5.3 g  at    76 mm  watertight True  size [163.5  16.   16. ]
+gear_cam_left       3.7 g  at   183 mm  watertight True  size [12.  31.7 31.8]
+coupler_left        1.4 g  at   216 mm  watertight True  size [27.   8.4  8.4]
+motor_left         10.0 g  at   241 mm  watertight True  size [33. 12. 10.]
+cross_plate         4.8 g  at   175 mm  watertight True  size [26. 42. 26.]
+body               12.0 g  at   228 mm  watertight True  size [82.7 48.  28.5]
+tail_ring           6.0 g  at   263 mm  watertight True  size [24. 88. 88.]
+battery             9.0 g  at   243 mm  watertight True  size [38.  13.6  6.2]
+boards              7.5 g  at   234 mm  watertight True  size [22.  13.6  6.8]
+wires, solder, switch                                4.0 g
+2 springs, line knot, tape, glue, 4 collars and pins 5.0 g
+4 small screws                                       1.2 g
+TOTAL 132.5 g, balance point 177 mm from the points, I 7.23e-04 kg m2, sliding part (hammer) 59 g
+lift of the body while turning, mm: [7.8 8.  8.  8.  8.  0.8 1.2 1.7 2.2 2.6 3.1 3.6 4.  4.5 5.  5.4 5.9 6.4
+ 6.8 7.3]
+collisions (mm3): none

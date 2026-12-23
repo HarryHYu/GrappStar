@@ -1,0 +1,138 @@
+{
+ "outdoors, pavement and ramp (used to correct the program)": {
+  "pictures": 887,
+  "seconds": 149,
+  "usable": 0.971,
+  "straight, seen/wheel speed": {
+   "n": 551,
+   "median": 1.19,
+   "p5_p95": [
+    0.67,
+    1.83
+   ]
+  },
+  "turning, seen/wheel turn": {
+   "n": 245,
+   "median": 1.02,
+   "p5_p95": [
+    0.76,
+    1.3
+   ]
+  },
+  "standing, seen speed m/s, 95 % below": 0.0283,
+  "highest chance of stuck while driving": 0.998,
+  "false alarms": 0,
+  "spliced (real standing pictures, made-up wheel speed)": [
+   {
+    "from_s": 0.0,
+    "said_stuck_after_s": 3.0
+   },
+   {
+    "from_s": 146.9,
+    "said_stuck_after_s": 3.0
+   }
+  ]
+ },
+ "indoors 1 (used to correct the program)": {
+  "pictures": 640,
+  "seconds": 102,
+  "usable": 0.992,
+  "straight, seen/wheel speed": {
+   "n": 442,
+   "median": 1.07,
+   "p5_p95": [
+    0.92,
+    1.24
+   ]
+  },
+  "turning, seen/wheel turn": {
+   "n": 113,
+   "median": 1.05,
+   "p5_p95": [
+    0.45,
+    1.35
+   ]
+  },
+  "standing, seen speed m/s, 95 % below": 0.0126,
+  "highest chance of stuck while driving": 0.997,
+  "false alarms": 0,
+  "spliced (real standing pictures, made-up wheel speed)": [
+   {
+    "from_s": 0.0,
+    "said_stuck_after_s": 3.0
+   },
+   {
+    "from_s": 100.8,
+    "said_stuck_after_s": 3.0
+   }
+  ]
+ },
+ "indoors 2 (not used)": {
+  "pictures": 466,
+  "seconds": 80,
+  "usable": 0.998,
+  "straight, seen/wheel speed": {
+   "n": 279,
+   "median": 1.08,
+   "p5_p95": [
+    0.83,
+    1.32
+   ]
+  },
+  "turning, seen/wheel turn": {
+   "n": 108,
+   "median": 1.04,
+   "p5_p95": [
+    0.78,
+    1.24
+   ]
+  },
+  "standing, seen speed m/s, 95 % below": 0.0128,
+  "highest chance of stuck while driving": 0.816,
+  "false alarms": 0,
+  "spliced (real standing pictures, made-up wheel speed)": [
+   {
+    "from_s": 0.0,
+    "said_stuck_after_s": 3.0
+   },
+   {
+    "from_s": 43.0,
+    "said_stuck_after_s": 3.0
+   }
+  ]
+ },
+ "indoors 3 (not used)": {
+  "pictures": 479,
+  "seconds": 80,
+  "usable": 0.983,
+  "straight, seen/wheel speed": {
+   "n": 293,
+   "median": 1.04,
+   "p5_p95": [
+    0.86,
+    1.23
+   ]
+  },
+  "turning, seen/wheel turn": {
+   "n": 129,
+   "median": 1.07,
+   "p5_p95": [
+    0.86,
+    1.32
+   ]
+  },
+  "standing, seen speed m/s, 95 % below": 0.0113,
+  "highest chance of stuck while driving": 0.049,
+  "false alarms": 0,
+  "spliced (real standing pictures, made-up wheel speed)": [
+   {
+    "from_s": 0.0,
+    "said_stuck_after_s": 3.0
+   },
+   {
+    "from_s": 77.1,
+    "said_stuck_after_s": 3.0
+   }
+  ]
+ }
+}

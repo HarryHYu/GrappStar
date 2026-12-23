@@ -63,13 +63,13 @@ def main(out=OUT):
             ok = r.random() < (gentle if pull else slack)
             add("T1", part="dart", soil_no=no, soil_kind=kind, pull_g=pull, nr=i + 1, went_in="yes" if ok else "no", seconds=round(r.uniform(9, 24)) if ok else 60, depth_mm=round(r.uniform(42, 60)) if ok else round(r.uniform(5, 25)),
                 creep_mm=round(r.uniform(80, 120)) if ok else 10)
-    # T2: PLA dart and a plough of the same mass, both with the limit of 4 kg. Two numbers for each pull: before 5 cm, and up to 60 cm.
+    # T2: PLA dart and a plough of the same mass, both with the limit of 4 kg. Two numbers for each pull: before 5 cm, and up to 120 cm.
     # The dart gives its best in the first centimetres. The plough holds little at first and most after a long drag
     lim, r2 = 4.0, np.random.default_rng(2)                             # its own row of chance numbers, so that a change here leaves the other tests alone
     for no, kind, mean, sd in ((2, "sand_dry", T["sand_n"], T["sand_sd"]), (1, "loam_settled", T["loam_n"], T["loam_sd"]), (3, "bed_dug", T["bed_n"], 1.0)):
         for i in range(10):
             n = r2.normal(mean, sd)
-            c = dict(soil_no=no, soil_kind=kind, anchor="dart", leg="on", rope_height_cm=40, rope_dist_cm=300, limit_kg=lim, nr=i + 1, depth_mm=round(r2.uniform(40, 55)), came_free="yes" if i != 4 else "no")
+            c = dict(soil_no=no, soil_kind=kind, anchor="dart", leg="on", rope_height_cm=40, rope_dist_cm=400, limit_kg=lim, nr=i + 1, depth_mm=round(r2.uniform(40, 55)), came_free="yes" if i != 4 else "no")
             if kind == "loam_settled" and i in (3, 6):
                 add("T2", **dict(c, stopped_by="not_in" if i == 6 else "arms_short", depth_mm=5 if i == 6 else 30, came_free="not_tried"))
             elif shown(n / G) >= lim:
@@ -80,11 +80,11 @@ def main(out=OUT):
     for no, kind, (m1, s1, m2, s2) in ((2, "sand_dry", T["plough_sand"]), (1, "loam_settled", T["plough_loam"])):
         for i in range(10):
             n1, n2 = r2.normal(m1, s1), r2.normal(m2, s2)
-            c = dict(soil_no=no, soil_kind=kind, anchor="plough", leg="none", rope_height_cm=40, rope_dist_cm=300, limit_kg=lim, nr=i + 1, peak5_kg=f"{shown(n1 / G):.2f}")
+            c = dict(soil_no=no, soil_kind=kind, anchor="plough", leg="none", rope_height_cm=40, rope_dist_cm=400, limit_kg=lim, nr=i + 1, peak5_kg=f"{shown(n1 / G):.2f}")
             if shown(n2 / G) >= lim:
                 add("T2", **c, peak_kg=f"{lim:.2f}", stopped_by="limit", slide_mm=round(r2.uniform(250, 550)))
             else:
-                add("T2", **c, peak_kg=f"{shown(max(n1, n2) / G):.2f}", stopped_by="moved_60", slide_mm=600)
+                add("T2", **c, peak_kg=f"{shown(max(n1, n2) / G):.2f}", stopped_by="moved_120", slide_mm=1200)
     rows["T2"].append(dict(rows["T2"][3], nr=11, peak5_kg="0.40", peak_kg="0.40", left_out="yes", why_left_out="the rope was caught under a stone"))
     # T9: a stick of 25 mm, so the program has to turn it into 20 mm
     for no, kind in ((1, "loam_settled"), (2, "sand_dry"), (3, "bed_dug")):

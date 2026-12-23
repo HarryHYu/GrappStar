@@ -1,0 +1,14 @@
+their hardness, half at the surface
+  dug bed q [0.12 0.23 0.43]
+     my turning help, R 0.1 to 0.5 : push needed [0.  0.7 2.5] N; gets in {'loose rope': 21, '1 N': 39, '3 N': 76}
+     their turning help, R 0.4 to 0.8 : push needed [1.5 3.  6.3] N; gets in {'loose rope': 0, '1 N': 0, '3 N': 12}
+     as in sand, R 0.06 to 0.10 : push needed [0.  0.  0.2] N; gets in {'loose rope': 92, '1 N': 99, '3 N': 100}
+  settled loam q [0.34 0.57 0.96]
+     my turning help, R 0.1 to 0.5 : push needed [0.1 1.9 6. ] N; gets in {'loose rope': 13, '1 N': 20, '3 N': 43}
+     their turning help, R 0.4 to 0.8 : push needed [ 4.1  7.8 14.6] N; gets in {'loose rope': 0, '1 N': 0, '3 N': 0}
+     as in sand, R 0.06 to 0.10 : push needed [0.  0.  0.4] N; gets in {'loose rope': 80, '1 N': 91, '3 N': 100}
+  lawn q [0.51 0.82 1.33]
+     my turning help, R 0.1 to 0.5 : push needed [0.2 2.8 8.5] N; gets in {'loose rope': 11, '1 N': 16, '3 N': 34}
+     their turning help, R 0.4 to 0.8 : push needed [ 6.  11.2 20.6] N; gets in {'loose rope': 0, '1 N': 0, '3 N': 0}
+     as in sand, R 0.06 to 0.10 : push needed [0.  0.1 0.6] N; gets in {'loose rope': 76, '1 N': 86, '3 N': 99}
+core area at 20 mm 33 mm2. Push at 20 mm for q x R = 0.05 / 0.1 / 0.2 MPa: [1.6 3.3 6.5] N

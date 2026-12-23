@@ -1,0 +1,44 @@
+{
+ "grass": {
+  "photos": 226,
+  "called grass %": 57,
+  "called soil %": 11,
+  "photos all called grass": 45,
+  "photos all called soil or grass": 75
+ },
+ "soil": {
+  "photos": 75,
+  "called grass %": 4,
+  "called soil %": 38,
+  "photos all called grass": 0,
+  "photos all called soil or grass": 8
+ },
+ "sand": {
+  "photos": 54,
+  "called grass %": 0,
+  "called soil %": 24,
+  "photos all called grass": 0,
+  "photos all called soil or grass": 4
+ },
+ "gravel, stone": {
+  "photos": 60,
+  "called grass %": 3,
+  "called soil %": 32,
+  "photos all called grass": 0,
+  "photos all called soil or grass": 7
+ },
+ "paving, road": {
+  "photos": 248,
+  "called grass %": 2,
+  "called soil %": 17,
+  "photos all called grass": 0,
+  "photos all called soil or grass": 6
+ },
+ "snow, water, leaves": {
+  "photos": 89,
+  "called grass %": 15,
+  "called soil %": 9,
+  "photos all called grass": 2,
+  "photos all called soil or grass": 8
+ }
+}

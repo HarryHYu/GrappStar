@@ -2,21 +2,21 @@
  "one closed piece": true,
  "size mm": [
   13.6,
-  13.3,
-  9.2
+  13.25,
+  9.15
  ],
- "mass g (PLA 1.24)": 0.55,
+ "mass g (PLA 1.24)": 0.52,
  "seated: overlap mm3 / least air mm, cover": [
   0.0,
-  0.35
+  0.4
  ],
  "seated: overlap mm3 / least air mm, frame": [
   0.0,
-  1.2
+  1.25
  ],
  "seated: overlap mm3 / least air mm, belly": [
   0.0,
-  1.47
+  1.68
  ],
  "seated: overlap mm3 / least air mm, rope": [
   0.0,
@@ -24,17 +24,17 @@
  ],
  "seated: overlap mm3 / least air mm, on_socket": [
   0.0,
-  0.36
+  0.53
  ],
  "seated: overlap mm3 / least air mm, charge_socket": [
   0.0,
-  0.2
+  0.35
  ],
  "seated: overlap mm3 / least air mm, on_plug": [
-  0.002,
-  0.0
+  0.0,
+  0.01
  ],
- "seated: air to the live charge pins mm": 0.4,
+ "seated: air to the live charge pins mm": 0.51,
  "launcher, key + plug: worst overlap mm3 / least air mm, by state": {
   "launch_sweep": [
    0.0,
@@ -42,21 +42,35 @@
   ],
   "launch_flight": [
    0.0,
-   2.19
+   2.26
   ],
   "launch_stop": [
    0.0,
-   0.69
+   0.7
   ],
   "approach": [
    0.0,
    0.33
   ]
  },
+ "printed 0.3 a side too fat: overlap mm3 with cover, frame, belly, rope, both sockets, launcher": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "... and least air to the live pins mm": 0.21,
  "pulled straight out: worst overlap mm3": 0.0,
- "wrong socket, upright, tail cover on: plug kept back at least mm (4.95 = cannot enter at all)": 7.0,
- "wrong socket, turned over, tail cover on: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
- "wrong socket, upright, tail cover off: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
- "wrong socket, turned over, tail cover off: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
- "charge lead in: overlap with the key mm3 (must be large)": 142.0
+ "printed -0.0 a side too thin, wrong socket, upright, tail cover on: plug kept back at least mm (4.95 = cannot enter at all)": 7.0,
+ "printed 0.3 a side too thin, wrong socket, upright, tail cover on: plug kept back at least mm (4.95 = cannot enter at all)": 6.75,
+ "printed -0.0 a side too thin, wrong socket, turned over, tail cover on: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
+ "printed 0.3 a side too thin, wrong socket, turned over, tail cover on: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
+ "printed -0.0 a side too thin, wrong socket, upright, tail cover off: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
+ "printed 0.3 a side too thin, wrong socket, upright, tail cover off: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
+ "printed -0.0 a side too thin, wrong socket, turned over, tail cover off: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
+ "printed 0.3 a side too thin, wrong socket, turned over, tail cover off: plug kept back at least mm (4.95 = cannot enter at all)": 4.75,
+ "charge lead in: overlap with the key mm3 (must be large)": 133.9
 }

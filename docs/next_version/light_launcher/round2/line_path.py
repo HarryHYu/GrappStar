@@ -1,5 +1,5 @@
 """Does the loose line catch on a ring, a stop, the leg or the scoop's own corners?  The line is a chain of small links, pushed out of boxes and bars, no rubbing, no knots.
-Four ways to lay it, 12 slightly different layings each.  python line_path.py [picture]     Frame of the rail, mm.  STROKE=241 for the long one"""
+Three ways to lay it, 12 or more slightly different layings each (way 0, the notch, belongs to an older front leg: it caught in 2 or 3 of 12).  python line_path.py [picture]     Frame of the rail, mm.  STROKE=241 for the long one"""
 import math, os, sys, numpy as np
 from concurrent.futures import ProcessPoolExecutor
 import parts as P
@@ -8,7 +8,7 @@ SEG, R, DT = 8., 1.0, 1e-4; A = P.LEG_X; S_ = P.STOP_X; T = P.T
 def boxes():
     """name, lower and upper corner; still parts first, then those that move with the sled"""
     f = [("rail", (P.X0, -26, -24), (P.X1, 26, 0)), ("stop", (S_, -40, -18), (S_+10, 40, 0)), ("stop foot", (S_+10, -34, -16), (S_+26, 34, 0)), ("ring", (S_-24, -40, -17), (S_, -16, -5)), ("ring", (S_-24, 16, -17), (S_, 40, -5)),
-         ("leg", (A-4, -72, -26), (A+4, -28, -8)), ("notch", (A-4, -74, -10), (A+4, -66, 1)), ("notch", (A-4, -90, -10), (A+4, -81, 1)), ("notch floor", (A-4, -90, -16), (A+4, -66, -8)), ("hooks", (-33, -26, 0), (-4, 26, 12))]
+         ("leg", (A-4, -27, -45), (A+4, -14.8, -3.5)), ("leg", (A-4, 14.8, -45), (A+4, 27, -3.5)), ("hooks", (-33, -26, 0), (-5, 26, 12)), ("hook arm", (-20, -20, 12), (3, -11, 46)), ("hook arm", (-20, 11, 12), (3, 20, 46))]
     m = [("sled", (0, -30, -13), (90, 30, 4)), ("pusher", (0, -9, 4), (54, 9, 36))]
     return f, m
 def scoop_bars(s):
@@ -58,11 +58,11 @@ def run(job):
     D = q[-1]-q[0]; caught = sorted({nme for nme, j in touch if 2 < j < len(q)-14 and nme not in ("rail",)}); return way, s, seed, caught, worst, frames, x
 WAYS = ("notch", "over the top", "over the top, then right of the bar", "hanging down")
 if __name__ == "__main__":
-    W = [WAYS[int(a)] for a in sys.argv[1:]] or WAYS; J = [(w, s, k, ()) for w in W for s in (.6, .7) for k in range(6)]
+    N = int(os.environ.get("N", 6)); W = [WAYS[int(a)] for a in sys.argv[1:]] or WAYS[1:]; J = [(w, s, k, ()) for w in W for s in (.6, .7) for k in range(N)]
     with ProcessPoolExecutor(4) as e: res = list(e.map(run, J))
     for w in W:
         r = [x for x in res if x[0] == w]; bad = [x for x in r if x[3] or x[4] > 1.3]; print(f"draw {P.STROKE:.0f}, {w}: hangs in {len(bad)} of {len(r)}, on {sorted(set(sum((x[3] for x in r), [])))}; most a link was stretched {max(x[4] for x in r):.2f}")
-    k = (.60, 0); keep = (.05, P.HOME*.5, P.HOME, P.HOME+130, P.HOME+400); fr = run((WAYS[2], *k, keep))[5]
+    k = (.60, 0); keep = (.05, P.HOME*.5, P.HOME, P.HOME+130, P.HOME+400); fr = run((WAYS[1], *k, keep))[5]
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     F, M = boxes(); B, _, _ = scoop_bars(.6); f, ax = plt.subplots(5, 1, figsize=(10, 13), dpi=100); C_ = {"rail": "#8fa3b5", "stop": "#5f7386", "stop foot": "#5f7386", "ring": "#222222", "leg": "#6f8396", "sled": "#e08a2b", "pusher": "#f0b060", "hooks": "#c8372d"}
     for a, (x, q, off, sl) in zip(ax, fr):

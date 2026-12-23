@@ -1,6 +1,6 @@
 # Hazard analysis: launcher, rope and dart, from the printer to the shelf
 
-For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD_HAND`, `TEST_DAY_CARD_MOTOR`, `EMERGENCY_CARD` and `BATTERY_CARD`.
+For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD_HAND`, `TEST_DAY_CARD_MOTOR`, `EMERGENCY_CARD` and `BATTERY_CARD`. For the small tests without springs: `SMALL_TESTS_CARD` and part 3b.
 
 ## 1. What must be done before the first spring goes on
 
@@ -69,6 +69,26 @@ L = how likely, B = how bad, both 1 to 5, scale as in `RISK_ASSESSMENT`. "Now" i
 | Transport | goes off in a bag or a car; battery hit; people take it for a weapon | 2 x 4 = 8 | nothing in the papers | springs off, drills covered, battery in its bag, letter of the registry with it (MUST) | 1 x 3 = 3 |
 | Evening, rain | trips over the rope, cannot see who is in front | 3 x 3 = 9 | nothing in the papers | daylight and dry only (MUST) | 1 x 2 = 2 |
 
+## 3b. The small tests: hands, soil, sand and kitchen table
+
+Added on 24 December 2026. None of these tests was in this file before. They need no springs and no launcher, and most are as harmless as gardening. **Three things are not small: pulls with 15 kg, digging where a cable may lie, and hours in the January sun.** Energies are calculated with guessed stretch of the cord (`docs/review/attack_small_tests`). The stop kilos stand only in `SMALL_TESTS_CARD`, where a program reads them out of the test sheets.
+
+<!-- widths 11 28 7 21 26 7 -->
+| Test | What can hurt whom | Now L x B | What prevents it today (sheet) | Missing, and what to do | Then L x B |
+|---|---|---|---|---|---|
+| Drill by hand (`drill_bite`) | the sharp point goes into the other hand, dirty. Sore fingers: up to 960 turns | 3 x 2 = 6 | other hand out of its way, 1 kg of push at most | glove on the other hand, two afternoons (SHOULD). Point in the skin: doctor about tetanus | 2 x 2 = 4 |
+| Garden pulls (`anchor_tests`) | piece, cord or scale flies at a face. 3 m of cord at 15 kg hold 1.7 J in our 1 mm line, about 7 J in ordinary cord and 22 J in nylon. The dart brings 2.3 J with one spring | 2 x 4 = 8 | glasses, nobody in line, "not elastic, not fishing line" | nylon is not named. Our own line or a cord that passes the stretch test, towel over the cord, an adult for pulls over 5 kg (MUST) | 1 x 4 = 4 |
+| Garden pulls | the piece lets go at 15 kg and the person falls backwards | 3 x 2 = 6 | feet apart, nothing behind, pull with the arms | do not lean, tools away (is in the sheet) | 2 x 2 = 4 |
+| Garden, hammer and spade | thumb (3 to 5 J of a small hammer), foot | 3 x 2 = 6 | wood on top, closed shoes | hold the stick low, first taps gentle | 2 x 2 = 4 |
+| Everything that goes into the ground, 4 to 20 cm deep | a wire to a shed or garden light, a gas or water pipe: the person who digs | 2 x 4 = 8 | "not where cables or pipes lie", but no sheet says how to find out | an adult gets the free plans first and shows the spot. Plans may leave out the lines inside the garden: 1 m away from any line between meter, house, shed, tap, lights (MUST) | 1 x 4 = 4 |
+| Ten centimetre screw (`set_before`) | a snapped piece brings only about 0.1 J. Hair or a finger at the motor, bottle of 1.5 litres from 33 cm onto a foot (5 J) | 3 x 2 = 6 | glasses, stop kilos, fingers and hair away, a hand at the bottle | adult when the motor runs, closed shoes | 2 x 2 = 4 |
+| Ten centimetre screw, 12 V | short in a lithium battery: burnt hand, fire | 2 x 3 = 6 | nothing: the sheet says only "12 V" | only through a fuse, plug out before a hand goes to the screw (MUST) | 1 x 3 = 3 |
+| Sand, stuck cart (`which_ground`) | 15 kg on a cord, as in the garden, 5 to 15 times | 2 x 4 = 8 | adult, glasses, nobody in line, cord never round a hand | the same cord rule and towel (MUST) | 1 x 4 = 4 |
+| Sand, the place | glass, needles, somebody falls into a hole | 2 x 2 = 4 | rake first, fill every hole, ask the owner | gloves. Beach: ask the council, keep away from the water | 1 x 2 = 2 |
+| Garden and sand, sun and heat | sunburn, heatstroke. Garden plan: about 3 hours of pulling, sand 1 to 3 hours | 3 x 3 = 9 | sand sheet: hat, water, shade. Garden sheet: nothing | before 10 or after 4, a drink every half hour, stop when dizzy, confused: 000 (MUST) | 1 x 3 = 3 |
+| Kitchen table (`table_test`) | salt in the eyes, sharp small edges | 2 x 1 = 2 | both are in the sheet | nothing | 2 x 1 = 2 |
+| Hand winch on a cart | crank turns back, finger between line and drum, tight line, cart tips | not rated | its sheet is being written | nobody does it before the sheet is there and this row has numbers (MUST) | |
+
 ## 4. Can one single fault fire it?
 
 **Yes, a few can: broken hardware or a wrong setting.** In base-3.0.4 the program had three ways as well; they are closed in base-3.0.5 (DECISIONS D59j) and marked below. A second, independent review of base-3.0.6 with its own model found further ones (`docs/review/firmware_base.md`); they are closed in base-3.0.8. The logic of the base program was read and run on a PC against its own model of the machine (model in `firmware/base/test/sim.h`, no real hardware).
@@ -128,4 +148,5 @@ Glasses from the first spring on, nobody in front, an adult for every shot, one 
 - Eye: Duma and others, 2005, Journal of Trauma 59 (pubmed.ncbi.nlm.nih.gov/16374288), values read in a summary, not in the paper itself. The values are for blunt things.
 - Glasses: ball size and speeds from a seller's table of the marks in AS/NZS 1337.1 (workarma.com.au), the standard itself was not read. Toys: ISO 8124-1, the 0.08 J read in extracts.
 - First aid and battery fire: St John Ambulance Australia, Healthdirect, Fire and Rescue NSW, read in extracts. An adult with a first aid course should read the emergency card once.
+- Small tests: tetanus, healthdirect.gov.au/tetanus: see a doctor for deep or puncture wounds and wounds with dirt. Heatstroke, healthdirect.gov.au/heatstroke: an emergency, 000. Soil and compost dust, NSW Health fact sheet on Legionnaires' disease: gloves, no dust, wash hands. Sun, SafeWork NSW: UV index 3 or above on at least 10 months of the year. That the service of byda.com.au is free for homeowners and meant for any depth was read only in search extracts, its pages refused to open. No rule of a council was found that names small holes: so ask. The 1 m and the hours "before 10 or after 4" are judgement.
 - Not checked, because no hardware exists yet: the real springs, the brake, the driver board, the pull of the yellow plug, the heat, any real shot.

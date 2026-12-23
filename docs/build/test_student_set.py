@@ -291,6 +291,7 @@ def test_sheet_numbers_on_today_and_the_covers():
         assert f"envelope 1, sheets {n('1', 'Garden_test')} and {n('1', 'Garden_test_form')}." in q and f"envelope 1, sheet {n('1', 'How_hard_is_the_ground')}." in q and f"Print files: envelope 1, sheet {n('1', 'What_to_print_next')}" in q, p
         assert p == "NO" or (f"envelope 6, sheets {n('6', 'One_drill_in_the_soil')} and {n('6', 'Pull_the_dart_out')}." in q and f"envelope 6, sheet {n('6', 'Before_the_first_battery')}." in q and f"battery card (envelope 6, sheet {n('6', 'Battery_card')})" in q), p
     assert f"only sheet {n('3', 'Start_the_launcher')}" in c["3"] and f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_launcher_by_hand')}" in c["3"]
+    assert f"rainy evening: then only sheet {n('3', 'Rainy_evening_camera_and_small_board')}" in c["3"] and MS.SETS[3]["files"][n("4", "Battery_card") - 1][0] == "Battery_card" and f"battery card (sheet {n('4', 'Battery_card')})" in [f for f in MS.SETS[3]["files"] if f[0] == "First_solder_joints"][0][3]
     assert f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})" in c["6"] and "open envelope 5" in c["4"]
 
 
@@ -393,7 +394,11 @@ def test_the_folder_is_up_to_date():
                 continue
             if len(f) > 2 and f[2]:
                 a = [t for t in pages(f[1]) if not any(h in t[:300] for h in f[2])]
-                assert a == pages(os.path.relpath(os.path.join(d, w), ROOT)), say + w
+                b = pages(os.path.relpath(os.path.join(d, w), ROOT))
+                if len(f) > 3:          # a line of ours stands on top of the first page
+                    assert f[3] in b[0] and a[0][:200] in b[0] and len(a) == len(b), say + w
+                    a, b = a[1:], b[1:]
+                assert a == b, say + w
             elif len(f) > 3:
                 t = pages(os.path.relpath(os.path.join(d, w), ROOT))[0]
                 assert f[3] in t and pages(f[1])[0][:200] in t, say + w

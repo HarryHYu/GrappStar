@@ -22,7 +22,7 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 | Flower pot trolley | works if the wheels cannot swivel: tape them straight |
 | Bin or shopping bag on two wheels | **no**, it tips over, and two wheels are not four |
 
-**Rule:** four wheels that turn easily, about **10 cm** high (8 to 12). Cart and load together 5 kg, weighed on the same scale. For "locked" tie every wheel to the frame with cord. Dug in to the axles, its belly must still be free of the sand. Ask before you take it, sand gets everywhere.
+**Rule:** four wheels that turn easily, about **10 cm** high (8 to 12). Cart and load together 5 kg, weighed on the same scale. For "locked" tie every wheel to the frame with cord. Dug in to the axles, its belly must still be free of the sand. Ask before you take it, sand gets everywhere. **No cart at home? [Print this one](../test_cart/README.md).**
 
 **Prediction in kg, 5 kg cart, dug in to the axles, before any pull:**
 

@@ -16,7 +16,7 @@ SHEETS = {
     'weekend-test': ('docs/next_version/tests/WEEKEND_TEST.pdf', 'Three weekend tests', 'weekend'),
     'hazards': ('docs/safety/HAZARD_ANALYSIS.pdf', 'What can go wrong', 'hazard'),
 }
-LONG, QUALITY = 1500, 58                                                  # height of an upright page in pixels, WebP quality
+LONG, QUALITY = 1500, 52                                                  # height of an upright page in pixels, WebP quality
 
 
 def sheet_pages():

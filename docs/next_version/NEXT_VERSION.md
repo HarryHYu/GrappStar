@@ -1,4 +1,13 @@
-# The version after this one: the goal is 2 kg and 150 N
+# The version after this one: 2 kg and 150 N for a 17 kg robot
+
+> **Corrected on 23 December 2026, after [SYSTEM_SUM.md](SYSTEM_SUM.md).** Both papers are about different robots, and both goals stay:
+>
+> | Robot without the set | Set weighs at most | Anchor holds | Line leaves at most | Paper |
+> |---|---|---|---|---|
+> | **2 to 5 kg** (first one to build for) | **0.8 kg** | **50 N** on level dry sand | 12 cm | SYSTEM_SUM.md |
+> | 17 kg | 2 kg | 150 N | 12 cm | this one |
+>
+> Three things here were wrong or are out of date, and are marked where they stand: the drag of dead wheels (section 2), the points as a way to choose (section 5) and the order of the tests (section 7). Where the two papers differ about need, **SYSTEM_SUM.md is right**.
 
 23 December 2026. **Everything here is calculated or guessed. Nothing was built, thrown or pulled.** Numbers that other people really measured are marked "measured". CHECK.md says what was checked twice and what is only a guess.
 
@@ -11,9 +20,20 @@
 - **Path B: throw a plough.** No motor, no battery in it. 0.5 kg, light thrower, 1.7 kg in all. In dry sand it is the best thing we know. In garden soil nobody knows.
 - **The points: 77 for the screw, 73 for the plough.** With only the one screw that is drawn it is 72. If the plough only skates in settled soil it gets 67. If saving a robot that is already stuck counts double, the plough leads. A gap this small says nothing.
 - **Both paths need the same low winch.** So nothing is lost by starting there.
+- **Added 23 December 2026: which first?** For a small robot, path A in a small version (0.45 kg, nothing thrown). Reasons and numbers: SYSTEM_SUM.md, section "Set before the crossing".
 - The present machine is the wrong road to 150 N. It is still the right thing to finish as a test bench. Section 6 says why.
 
 ## 2. What the job asks for
+
+> **Corrected on 23 December 2026.** "Dead wheels" below means wheels that still **roll freely**. Wheels on gear motors without power are **locked**, and that costs much more. One locked wheel in loose sand, **measured** by others: 0.9 times its weight at only 33 mm depth. So use these shares of the weight on dry loose sand, sunk to the axles, low / best / high (`which_ground/PULL_SECOND_OPINION.md`):
+>
+> | Robot + set | Locked | Turning slowly |
+> |---|---|---|
+> | share of the weight | 1.6 at 2 kg, 1.3 at 5 kg, 1.2 at 10 kg, about 1.1 at 19 kg; range 0.8 to 2 (3 at 2 kg) | 0.3 (0 to 0.8), mostly judgement |
+> | 17 + 2 kg, level | 149 / **201** / 363 N | 0 / **56** / 149 N |
+> | 17 + 2 kg, 15 degrees | 193 / **245** / 407 N | 48 / **104** / 197 N |
+>
+> **Is 150 N still the right goal for 17 kg? Yes, but for another reason:** 104 N for turning wheels on 15 degrees, times 1.5 for safety, is 156 N. Locked wheels in sand are out of reach. The old table stays below for firm slopes and freely rolling wheels.
 
 Pull needed in N, for the robot plus a 2 kg set:
 
@@ -24,7 +44,7 @@ Pull needed in N, for the robot plus a 2 kg set:
 | 20 kg, dead wheels | 145 | 65 | 118 | 129 | 216 |
 | 20 kg, wheels turning slowly | no estimate | 0 (0 to 54) | 56 (25 to 108) | 86 (54 to 108) | no estimate |
 
-**Turning wheels: an estimate, to be measured** (test 4). On loose sand they about carry their own drag and give no real push [3]. 0 N means that the robot drives out alone, so a robot that is really stuck sits near the high end. That is why the goal stays at the dead wheel value: **150 N**. It covers all cases but the last. A robot sunk to its axles needs more, or somebody has to dig. Three facts then sort the ideas:
+**Turning wheels: an estimate, to be measured** (test 4). On loose sand they about carry their own drag and give no real push [3]. 0 N means that the robot drives out alone, so a robot that is really stuck sits near the high end. That is why the goal stays at the dead wheel value: **150 N**. It covers all cases of freely rolling wheels but the last (corrected 23 December 2026: not locked wheels). A robot sunk to its axles needs more, or somebody has to dig. Three facts then sort the ideas:
 
 **Fact 1: depth pays.** Tent pegs, levered out by others: 15 cm long held 83 N, 23 cm long held 243 N in the same loamy ground (**measured**, by a hiking magazine [1]). One and a half times as long, three times as strong. Our drills reach 4.6 cm.
 
@@ -177,6 +197,8 @@ A 1 kg car with four wheels leaves the robot and drags the line 5 m away. It is 
 
 ## 5. The decision
 
+> **Note of 23 December 2026.** The points were counted for a 17 kg robot. The team itself says that a gap of 77 to 73 says nothing. **Do not choose by them.** What decides now is what can be tried first with the parts at hand: SYSTEM_SUM.md.
+
 Points 0 to 5. **Weights and why:** hold 25, because without hold nothing matters. Proof 20, because sums were wrong before in this project (49 N became 38). Helps when already stuck 15: that is the dream. Simple 15: today's set has 52 printed parts in the launcher alone. Weight 10: most are under 2 kg, so it separates little. Law and safety 10. Comes back alone 5. "Hold" and "weight" points come from the tables, the others are my judgement.
 
 | | Hold 25 | Proof 20 | Stuck 15 | Simple 15 | Weight 10 | Law 10 | Back 5 | **Sum of 100** | Line leaves at | Tips at, 5 / 10 / 17 kg | Low enough? |
@@ -222,6 +244,8 @@ With 38 N everything together may weigh 5.8 kg on the 30 degree slope. So a laun
 | Four dart motors, righting leg, dart battery, radio, camera | no | no |
 
 ## 7. The road, with stop rules
+
+> **Order changed on 23 December 2026, the same in both papers.** First **test 4, in dry sand, with a box or cart of 3 to 5 kg**, wheels blocked and then turning slowly (`which_ground/SAND_DAY.md`): it decides whether any of this works. Second **test 1**, the stick, and the small screw beside it. Third **test 3**, with the scoop of `one_scoop` first. Fourth **test 5**, the talks. **Test 2**, the 25 cm screw, only if a 17 kg robot is really the goal. Tests 6 to 8 after that. The numbers in the table keep their old places.
 
 Write the prediction down first. Test at the same spot on the same day. Glasses on, nobody in line with the rope.
 

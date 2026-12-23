@@ -1,6 +1,6 @@
 [
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 0,
 "turning",
 2,
@@ -9,7 +9,7 @@
 1.0
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 0,
 "turning",
 3,
@@ -18,61 +18,61 @@
 1.0
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 0,
 "turning",
 5,
 "green",
 16,
-0.99
+0.97
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 0,
 "turning",
 10,
 "green",
 31,
-0.88
+0.81
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 0,
 "dead",
 2,
-"green",
+"open",
 37,
-0.87
+0.79
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 0,
 "dead",
 3,
 "open",
 48,
-0.73
+0.6
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 0,
 "dead",
 5,
 "open",
 69,
-0.42
+0.27
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 0,
 "dead",
 10,
 "NO",
 122,
-0.02
+0.0
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 -15,
 "turning",
 2,
@@ -81,7 +81,7 @@
 1.0
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 -15,
 "turning",
 3,
@@ -90,7 +90,7 @@
 1.0
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 -15,
 "turning",
 5,
@@ -99,52 +99,52 @@
 1.0
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 -15,
 "turning",
 10,
 "green",
 4,
-0.98
+0.97
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 -15,
 "dead",
 2,
 "green",
 31,
-0.91
+0.85
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 -15,
 "dead",
 3,
-"green",
+"open",
 40,
-0.82
+0.72
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 -15,
 "dead",
 5,
 "open",
 56,
-0.58
+0.44
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 -15,
 "dead",
 10,
 "NO",
 98,
-0.12
+0.05
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 15,
 "turning",
 2,
@@ -153,61 +153,61 @@
 1.0
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 15,
 "turning",
 3,
 "green",
 19,
-0.99
+0.98
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 15,
 "turning",
 5,
 "green",
 30,
-0.93
+0.89
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 15,
 "turning",
 10,
 "open",
 57,
-0.6
+0.46
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 15,
 "dead",
 2,
-"green",
+"open",
 42,
-0.81
+0.71
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 15,
 "dead",
 3,
 "open",
 56,
-0.63
+0.48
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 15,
 "dead",
 5,
-"open",
+"NO",
 81,
-0.27
+0.13
 ],
 [
-"screw 13 x 100 mm in settled garden soil",
+"screw 10 x 100 mm in settled garden soil",
 15,
 "dead",
 10,
@@ -222,7 +222,7 @@
 2,
 "green",
 7,
-0.98
+0.96
 ],
 [
 "the same screw in damp sand",
@@ -231,7 +231,7 @@
 3,
 "green",
 10,
-0.92
+0.88
 ],
 [
 "the same screw in damp sand",
@@ -240,7 +240,7 @@
 5,
 "open",
 16,
-0.74
+0.65
 ],
 [
 "the same screw in damp sand",
@@ -249,7 +249,7 @@
 10,
 "open",
 31,
-0.32
+0.26
 ],
 [
 "the same screw in damp sand",
@@ -258,7 +258,7 @@
 2,
 "NO",
 37,
-0.14
+0.08
 ],
 [
 "the same screw in damp sand",
@@ -267,7 +267,7 @@
 3,
 "NO",
 48,
-0.03
+0.01
 ],
 [
 "the same screw in damp sand",
@@ -303,7 +303,7 @@
 3,
 "green",
 1,
-0.99
+0.98
 ],
 [
 "the same screw in damp sand",
@@ -312,7 +312,7 @@
 5,
 "green",
 2,
-0.96
+0.93
 ],
 [
 "the same screw in damp sand",
@@ -321,16 +321,16 @@
 10,
 "open",
 4,
-0.8
+0.75
 ],
 [
 "the same screw in damp sand",
 -15,
 "dead",
 2,
-"open",
+"NO",
 31,
-0.26
+0.18
 ],
 [
 "the same screw in damp sand",
@@ -339,7 +339,7 @@
 3,
 "NO",
 40,
-0.1
+0.06
 ],
 [
 "the same screw in damp sand",
@@ -348,7 +348,7 @@
 5,
 "NO",
 56,
-0.01
+0.0
 ],
 [
 "the same screw in damp sand",
@@ -366,7 +366,7 @@
 2,
 "green",
 13,
-0.9
+0.84
 ],
 [
 "the same screw in damp sand",
@@ -375,7 +375,7 @@
 3,
 "open",
 19,
-0.72
+0.62
 ],
 [
 "the same screw in damp sand",
@@ -384,7 +384,7 @@
 5,
 "open",
 30,
-0.34
+0.24
 ],
 [
 "the same screw in damp sand",
@@ -393,7 +393,7 @@
 10,
 "NO",
 57,
-0.02
+0.01
 ],
 [
 "the same screw in damp sand",
@@ -402,7 +402,7 @@
 2,
 "NO",
 42,
-0.06
+0.03
 ],
 [
 "the same screw in damp sand",
@@ -411,7 +411,7 @@
 3,
 "NO",
 56,
-0.01
+0.0
 ],
 [
 "the same screw in damp sand",
@@ -654,7 +654,7 @@
 2,
 "open",
 7,
-0.34
+0.25
 ],
 [
 "the same screw in dry sand",
@@ -663,7 +663,7 @@
 3,
 "NO",
 10,
-0.18
+0.13
 ],
 [
 "the same screw in dry sand",
@@ -672,7 +672,7 @@
 5,
 "NO",
 16,
-0.07
+0.05
 ],
 [
 "the same screw in dry sand",
@@ -681,7 +681,7 @@
 10,
 "NO",
 31,
-0.02
+0.01
 ],
 [
 "the same screw in dry sand",
@@ -724,9 +724,9 @@
 -15,
 "turning",
 2,
-"green",
+"open",
 1,
-0.81
+0.75
 ],
 [
 "the same screw in dry sand",
@@ -735,7 +735,7 @@
 3,
 "open",
 1,
-0.69
+0.65
 ],
 [
 "the same screw in dry sand",
@@ -744,7 +744,7 @@
 5,
 "open",
 2,
-0.56
+0.52
 ],
 [
 "the same screw in dry sand",
@@ -753,7 +753,7 @@
 10,
 "open",
 4,
-0.44
+0.41
 ],
 [
 "the same screw in dry sand",
@@ -798,7 +798,7 @@
 2,
 "NO",
 13,
-0.03
+0.01
 ],
 [
 "the same screw in dry sand",

@@ -114,6 +114,7 @@ class MotionEye:
         self.width, self.min_ground, self.max_gap = width, min_ground, max_gap_s
         self.cam0, self.cam = cam, None
         self.g = self.t = None
+        self.track = None                # (points before, points now, on the ground and agreeing) of the last good look, for drawing
 
     def _small(self, img):
         h, w = img.shape[:2]
@@ -134,10 +135,10 @@ class MotionEye:
         dt = t - t0
         if not 0 < dt <= self.max_gap:
             return Motion(why="gap in the video")
-        if float(np.mean(cv2.absdiff(g0, g))) < 0.02:
-            return Motion(why="the picture is frozen")          # a living camera always has a little noise
         if g.std() < 6 or g.mean() < 12:
             return Motion(why="too dark or nothing to see")
+        if float(np.mean(cv2.absdiff(g0, g))) < 0.02:
+            return Motion(why="the picture is frozen")          # a living camera always has a little noise
         p, q, good = follow(g0, g, pick_points(g0))
         if good.sum() < 25:
             return Motion(why="too few points to follow")
@@ -148,6 +149,7 @@ class MotionEye:
         ground_seen = (rays(self.cam, p[good]) @ self.cam.rotation()[2] < -0.02).sum()
         if inl.sum() < 0.35 * ground_seen:
             return Motion(why="the points on the ground do not agree")
+        self.track = (p[good], q[good], inl)
         sd = np.sqrt(np.diag(cov))
         return Motion(x[0] / dt, x[4] / dt, x[2] / dt, x[3] / dt, max(0.01, 1.5 * sd[0] / dt), max(0.002, 1.5 * sd[2] / dt), True, "",
                       int(inl.sum()))

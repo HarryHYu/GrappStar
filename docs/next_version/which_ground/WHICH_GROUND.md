@@ -2,6 +2,8 @@
 
 24 December 2026. Cases are from pages I opened. **Measured** = by the people in the source. **Calculated / guessed** = mine. Sums: `pull.py`.
 
+> **Corrected on 24 December 2026.** The first version said that a 10 kg rover dug in to its axles in loose sand needs **56 N** (0.57 times its weight). **Withdrawn.** That rested on one car pulled out with a jerk. Two teams found it independently, and I checked it in the paper they named. **Wheels that do not turn: about 118 N (78 to 206). Wheels that turn slowly: about 30 N (0 to 80).** Sections 1, 4 and 5 are changed. The cases and shares are not.
+
 ## 1. For the student, in plain words
 
 - **On the Moon, on Mars and on dunes: loose sand.** All 8 such cases here, from a 4.7 kg student rover to a Moon car. That is the ground where a light thrown anchor can work on paper.
@@ -9,10 +11,15 @@
 - **So "it does not hold in a lawn" is no loss for a planetary rover. It is a loss for a garden, farm or delivery robot.** Choose the first and say so.
 - **The trap may be loose while the ground round it is firm.** This speaks against us, and I had not expected it. Spirit's left wheels sat in soft sand in a small hidden crater, its right wheels on firmer ground [1]. Opportunity's sand ripple was only 2.5 m wide [2]. An anchor thrown 4 to 5 m can fly over the soft place and land where it does not bite.
 
-**Make the anchor for:** dry, loose sand, with a rover of up to about 10 kg. Not for lawn, clay, snow or rock.
+**Make the anchor for:** dry, loose sand, with a rover of **about 4 kg if its wheels are dead, and perhaps 7 to 19 kg if its wheels turn slowly** while the winch pulls. Not for lawn, clay, snow or rock.
+
+**First rule of every rescue: turn the wheels slowly while the winch pulls.** About as fast as the line comes in (4 to 8 cm a second at the rim), never fast: spinning wheels dig the rover deeper. If the motors cannot turn, let the wheels roll free if that is possible.
+- That it helps against locked wheels: fairly sure, about 85 %. On loose test soil a driving rover pushed itself with 25 to 27 % of its weight (measured [31]), while a locked wheel *cost* 84 to 97 % (measured [33]). And Opportunity came out by its own slowly turning wheels.
+- That it cuts the pull to about a quarter: not sure, about 40 %. Nobody we found has measured it on a dug in rover.
+- **Against it:** Spirit's wheels turned too, and it never got out.
 
 **The first real test** (a beach or a big sandpit, luggage scale, no launcher, no spring):
-1. **What is needed?** Push a rover or a box on wheels with a known weight into loose sand up to its axles. Pull it out slowly, level, 10 times. Write down the highest number.
+1. **What is needed?** Push a rover or a box on wheels with a known weight into loose sand up to its axles. Pull it out slowly, level, at least 40 cm far: 5 times with **locked** and 5 times with **free** wheels. Write down the highest number and the one at the end. The ready sheet is [SAND_DAY.md](SAND_DAY.md).
 2. **What does the anchor hold?** Lay it on the same sand, pull it level and slowly for 1.2 m, 10 times. Write the pull at 5, 30, 60 and 120 cm.
 3. **The unkind half:** the same 10 pulls on firm ground next to the soft place: damp, trodden sand, and sand with a dry crust.
 
@@ -74,34 +81,52 @@ It works if number 2 beats number 1 in at least 8 of 10 pulls. If step 3 fails, 
 
 ## 4. What pull is needed
 
-**P = m x g x (R x cos b + sin b)**, with m = mass, g = 9.81, b = slope, R = drag as a share of the weight. Wheels dead, line along the slope. In N; in brackets low to high R. The launcher's mass comes on top. On Mars the same rover weighs about 0.38 of this.
+**P = m x g x (R x cos b + sin b)**, with m = mass, g = 9.81, b = slope, R = drag as a share of the weight. Line along the slope. In N; in brackets low to high R. The launcher's mass comes on top. On Mars the same rover weighs about 0.38 of this.
 
 | Ground | R used | 2 kg | 10 kg | 30 kg | 60 kg |
 |---|---|---|---|---|---|
-| Loose sand, dug in, level | 0.57 (0.3 to 1.0) | 11 (6 to 20) | **56 (29 to 98)** | 168 (88 to 294) | 336 (177 to 589) |
-| Same, 15° uphill | same | 16 (11 to 24) | 79 (54 to 120) | 238 (161 to 360) | 476 (323 to 721) |
+| **Loose sand, dug in, level, wheels DEAD** | 1.6 to 1.0, small rovers more (0.8 to 3) | 31 (18 to 59) | **118 (78 to 206)** | 294 (235 to 530) | 589 (471 to 1059) |
+| **Same, wheels TURNING slowly** | 0.3 (0 to 0.8) | 6 (0 to 16) | **29 (0 to 78)** | 88 (0 to 235) | 177 (0 to 471) |
+| 15° uphill, DEAD | as above | 35 (23 to 62) | 139 (101 to 224) | 360 (304 to 588) | 721 (607 to 1176) |
+| 15° uphill, TURNING | as above | 11 (5 to 20) | 54 (25 to 101) | 161 (76 to 304) | 323 (152 to 607) |
+| *Withdrawn 24 Dec: level, "wheels dead"* | *0.57 (0.3 to 1.0)* | *11 (6 to 20)* | *56 (29 to 98)* | *168 (88 to 294)* | *336 (177 to 589)* |
 | Wet soft soil, down to the axles | 1.0 (0.5 to 2.0) | 20 (10 to 39) | 98 (49 to 196) | 294 (147 to 589) | 589 (294 to 1177) |
-| Firm wet grass, 20° uphill | 0.1 (0.05 to 0.2) | 9 (8 to 10) | 43 (38 to 52) | 128 (114 to 156) | 257 (229 to 312) |
+| Firm wet grass, 20° uphill, wheels roll | 0.1 (0.05 to 0.2) | 9 (8 to 10) | 43 (38 to 52) | 128 (114 to 156) | 257 (229 to 312) |
+| Same, wheels dead | 0.5 (0.3 to 0.8) | 16 (12 to 21) | 80 (61 to 107) | 239 (184 to 322) | 478 (367 to 644) |
 | Snow, belly on it | 0.4 (0.21 to 0.8) | 8 (4 to 16) | 39 (21 to 78) | 118 (62 to 235) | 235 (124 to 471) |
 
 **Where R comes from**
-- Sand 0.57: **one measured car**, 1605 kg of pull for about 2840 kg (its weight is the writer's estimate) [29]. It was a jerk with a stretchy rope, so probably too high for a slow winch. For small rovers nobody has measured it. That is test step 1.
+- **Sand, dead wheels:** one **locked** wheel, 17 cm high and 4 cm wide, dragged slowly through dry silica sand: 7, 11, 15 and 24 N under 0.8, 1.3, 1.7 and 2.5 kg. That is **0.84 to 0.97 times its weight (measured** [33], read off its figures by me). It had sunk only 2 to 4.5 cm. **Dug in to the axles needs more.** How much more is calculated: [PULL_SECOND_OPINION.md](PULL_SECOND_OPINION.md). I took its numbers. For 60 kg I used the share of 30 kg, a guess.
+- **The sentence to use:** "With wheels that do not turn, a small rover in dry sand needs roughly 0.7 to 1.2 times its weight. One wheel alone was measured at 0.9 (Fujiwara 2020). A whole small rover: nobody, as far as we found." Dug in to the axles it can be more, that is why the table goes higher: our sums say up to about 2, never measured.
+- **Why not simply 0.9:** that was one wheel in fresh sand. Four wheels run in two tracks, and nobody we found has measured the second locked wheel in the track of the first. A whole NASA rover of 400 kg that held itself with two standing wheels pulled 33 to 37 % of its weight (**measured** [34]). Add 2.5 % for rolling its other axle and divide by the half of the weight that stood on the standing wheels: **0.71 to 0.79 of their load (calculated,** I redid the sum). Two weak spots: the half is assumed, and those wheels were still holding, not dragged along, and not dug in. So it is more a lower end.
+- **Sand, turning wheels:** mostly judgement, from the same page. No measurement on a dug in rover.
+- **The old 0.57:** one car bogged on purpose, 1605 kg of pull for about 2840 kg [29]. A jerk with a stretchy rope, the weight an estimate, and nobody says whether its own wheels helped. It lies between dead and turning. My mistake was to call it "wheels dead".
 - For scale: a cart rolling freely on a loose test soil needed only 0.05 (**measured**) [31]. Being dug in is what costs.
-- Snow 0.21: polar robot driving in soft snow (**measured**) [21]. Wet soil: a rule of thumb for trucks, no measurement [32]. All other values are guessed.
+- Snow 0.21: polar robot driving in soft snow (**measured**) [21]. Wet soil: a rule of thumb for trucks, no measurement [32]. All other values are guessed. **Wet soil and snow may have the same mistake in them:** nobody has checked them for locked wheels.
 
-**What an anchor can free in level loose sand:** 40 N about 7 kg (4 to 14), 75 N about 13 kg (8 to 25), 150 N about 27 kg (15 to 51). The rival plough held 75 N in dry beach sand after 60 cm of dragging (measured by its makers). **A 60 kg rover is out of reach** for any anchor in our plans.
+**What a pull can free in level loose sand, dug in to the axles:**
 
-On wet grass the need is small (43 N for 10 kg), but our sums give a light scoop only about 4 to 6 N in a firm lawn. On that ground the anchor fails, not the winch.
+| Pull | Wheels dead | Wheels turning slowly |
+|---|---|---|
+| 40 N, today's limit in the program | 3 kg (1 to 5) | 14 kg (5 or more) |
+| **55 N, our scoop** (30 to 90 N, simulated) | **4 kg (2 to 7)** | **19 kg (7 or more)** |
+| 75 N, the rival plough (measured by its makers in dry beach sand after 60 cm of dragging) | 6 kg (3 to 10) | 26 kg (10 or more) |
+| 150 N | 13 kg (7 to 19) | 51 kg (19 or more) |
+
+*Withdrawn on 24 December: 7, 13 and 27 kg for 40, 75 and 150 N.* The mass is everything that moves, launcher included. **A 60 kg rover with dead wheels is out of reach** for any anchor in our plans.
+
+On wet grass the need is smaller (43 N for 10 kg if the wheels roll, 80 N if they are dead), but our sums give a light scoop only about 4 to 6 N in a firm lawn. On that ground the anchor fails, not the winch.
 
 ## 5. What this changes
 
-1. The story: "for loose sand, for small rovers", not "for the garden".
+1. The story: "for loose sand, for small rovers whose wheels still turn", not "for the garden".
 2. The test ground: beach or sandpit before lawn.
-3. Two new questions for the anchor teams: does it go through a **crust**, and does it bite on **firm sand beside the trap**?
-4. In 4 of the 22 cases a person simply freed the machine by hand. An anchor is worth its weight only where nobody can walk to the rover.
+3. **The winch and the wheels must work together.** By our sums that helps more than a better anchor. The program does not do it yet.
+4. Two new questions for the anchor teams: does it go through a **crust**, and does it bite on **firm sand beside the trap**?
+5. In 4 of the 22 cases a person simply freed the machine by hand. An anchor is worth its weight only where nobody can walk to the rover.
 
 **Not opened, so not used:** two JPL news pages (they refuse programs) and the army recovery manual (link dead). Their facts are taken from other pages.
 
 ## Sources (all opened)
 
-[1] [Spirit press briefing](https://www.planetary.org/articles/2204) [2] [Purgatory Dune](https://science.nasa.gov/photojournal/looking-back-at-purgatory-dune) [3] [Spirit test bed](https://www.space.com/6966-robot-spins-wheels-save-stuck-rover-mars.html) [4] [Spirit stays](https://www.scientificamerican.com/article/spirit-rover-stationary/) [5] [mass of the Mars rovers](https://crobots.engineering.dartmouth.edu/papers/Crobots_Frontiers.pdf) [6] [radio report](https://www.npr.org/2005/06/06/4682788/mars-rover-is-freed-from-red-planet-trap) [7] [Jammerbugt](https://science.nasa.gov/photojournal/peering-at-pesky-jammerbugt) [8] [Lunokhod](https://oasi.org.uk/Misc/Lunokhod.php) [9] [Moon car performance](https://nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-LRVPerformance.html) [10] [scout and rover, 2026](https://arxiv.org/pdf/2602.18688) [11] [dunes contest A](https://www.colorado.edu/center/spacegrant/media/1243) [12] [dunes contest B](https://www.colorado.edu/center/spacegrant/media/452) [13] [farm robot](https://pantheon.ing.uniroma3.it/news/276-july-the-ground-robot-is-on-the-field.html) [14] [rescued by humans](https://www.warehouseautomation.ca/news-notes-1/2021/2/1/who-comes-to-the-rescue-of-stranded-robots-humans-6ywas) [15] [grass robot](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9823410/fullTextXML) [16] [desert race](https://en.wikipedia.org/wiki/DARPA_Grand_Challenge_(2004)) [17] [sidewalk robots](https://www.cmu.edu/news/stories/archives/2024/june/robots-could-clear-snow-assist-at-crosswalks-monitor-sidewalks-for-traffic) [18] [incident 519](https://incidentdatabase.ai/cite/519) [19] [one year in a forest](https://arxiv.org/pdf/2608.27628) [20] [subarctic forest](https://arxiv.org/pdf/2111.13981) [21] [polar robots](https://sundowner.colorado.edu/seefeldt/ptc-2005_2016/2013_pdf/PTC_2013_Lever.pdf) [22] [detecting it early](https://par.nsf.gov/servlets/purl/10387711) [23] [campus snow](https://www.dailycardinal.com/article/2023/03/starship-food-delivery-robots-persevere-through-winter) [24] [Hidden Valley](https://planetary.org/articles/08221405-curiosity-update-sols-697-726) [25] [Husky on mud ponds](https://clearpathrobotics.com/blog/2014/10/alberta-tailings-husky/) [26] [mower help page](https://www.husqvarna.com/au/support/no-drive-automower-error-message-ka-01452/) [27] [mower maker 2](https://navimow.com/blogs/navimow-academy/why-does-my-robot-lawn-mower-keep-getting-stuck) [28] [stuck tractors](https://www.farmcollector.com/farm-life/stuck-tractors-zmcz19novzhur/) [29] [load cell test](https://unsealed4x4.com.au/the-recovery-special/) [30] [contest questions](https://sites.google.com/a/marssociety.org/urc/home/requirements-guidelines/qa) [31] [push-pull driving](https://www-robotics.jpl.nasa.gov/media/documents/JoT%20final%20-%20push-pull%20locomotion%20for%20extrication.pdf) [32] [recovery forces](https://www.4wdingaustralia.com/4x4/4wd-recoveries-guide-to-forces-and-sizing-recovery-gear/)
+[1] [Spirit press briefing](https://www.planetary.org/articles/2204) [2] [Purgatory Dune](https://science.nasa.gov/photojournal/looking-back-at-purgatory-dune) [3] [Spirit test bed](https://www.space.com/6966-robot-spins-wheels-save-stuck-rover-mars.html) [4] [Spirit stays](https://www.scientificamerican.com/article/spirit-rover-stationary/) [5] [mass of the Mars rovers](https://crobots.engineering.dartmouth.edu/papers/Crobots_Frontiers.pdf) [6] [radio report](https://www.npr.org/2005/06/06/4682788/mars-rover-is-freed-from-red-planet-trap) [7] [Jammerbugt](https://science.nasa.gov/photojournal/peering-at-pesky-jammerbugt) [8] [Lunokhod](https://oasi.org.uk/Misc/Lunokhod.php) [9] [Moon car performance](https://nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-LRVPerformance.html) [10] [scout and rover, 2026](https://arxiv.org/pdf/2602.18688) [11] [dunes contest A](https://www.colorado.edu/center/spacegrant/media/1243) [12] [dunes contest B](https://www.colorado.edu/center/spacegrant/media/452) [13] [farm robot](https://pantheon.ing.uniroma3.it/news/276-july-the-ground-robot-is-on-the-field.html) [14] [rescued by humans](https://www.warehouseautomation.ca/news-notes-1/2021/2/1/who-comes-to-the-rescue-of-stranded-robots-humans-6ywas) [15] [grass robot](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9823410/fullTextXML) [16] [desert race](https://en.wikipedia.org/wiki/DARPA_Grand_Challenge_(2004)) [17] [sidewalk robots](https://www.cmu.edu/news/stories/archives/2024/june/robots-could-clear-snow-assist-at-crosswalks-monitor-sidewalks-for-traffic) [18] [incident 519](https://incidentdatabase.ai/cite/519) [19] [one year in a forest](https://arxiv.org/pdf/2608.27628) [20] [subarctic forest](https://arxiv.org/pdf/2111.13981) [21] [polar robots](https://sundowner.colorado.edu/seefeldt/ptc-2005_2016/2013_pdf/PTC_2013_Lever.pdf) [22] [detecting it early](https://par.nsf.gov/servlets/purl/10387711) [23] [campus snow](https://www.dailycardinal.com/article/2023/03/starship-food-delivery-robots-persevere-through-winter) [24] [Hidden Valley](https://planetary.org/articles/08221405-curiosity-update-sols-697-726) [25] [Husky on mud ponds](https://clearpathrobotics.com/blog/2014/10/alberta-tailings-husky/) [26] [mower help page](https://www.husqvarna.com/au/support/no-drive-automower-error-message-ka-01452/) [27] [mower maker 2](https://navimow.com/blogs/navimow-academy/why-does-my-robot-lawn-mower-keep-getting-stuck) [28] [stuck tractors](https://www.farmcollector.com/farm-life/stuck-tractors-zmcz19novzhur/) [29] [load cell test](https://unsealed4x4.com.au/the-recovery-special/) [30] [contest questions](https://sites.google.com/a/marssociety.org/urc/home/requirements-guidelines/qa) [31] [push-pull driving](https://www-robotics.jpl.nasa.gov/media/documents/JoT%20final%20-%20push-pull%20locomotion%20for%20extrication.pdf) [32] [recovery forces](https://www.4wdingaustralia.com/4x4/4wd-recoveries-guide-to-forces-and-sizing-recovery-gear/) [33] [one locked wheel in dry sand, 2020](https://link.springer.com/article/10.1186/s40648-020-00183-0) [34] [push-pull rover, NASA report](https://ntrs.nasa.gov/citations/20150000897), the same tests as [31]

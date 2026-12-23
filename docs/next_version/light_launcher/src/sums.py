@@ -166,7 +166,7 @@ N["strength"] = [(round(a, 1), b, round(c, 1), d) for a, b, c, d in sorted(S)]
 head("8 Ways to store about 10 J, the thrower only (no winch, no motor, no electronics)")
 g = lambda k: P[k]["grams"]
 own = .632*45+g("muzzle")+g("sled")+m_band+g("sear")+10+2*g("bumper")+.4*g("breech"); print(f"rubber, this design: rubber {m_band:.1f} g, whole thrower {own:.0f} g")
-spr = 4.93; ms = 53.0; print(f"steel pull springs the builder owns: {spr/ms:.2f} J/g; two of them {2*spr:.1f} J, {2*ms:.0f} g, barrel about 10 cm longer: {own-m_band+2*ms+9+15:.0f} g")
+spr = 4.93; ms = 53.0; print(f"steel pull springs the builder owns: {spr/ms:.2f} J/g; two of them {2*spr:.1f} J, {2*ms:.0f} g, barrel 13 cm longer: {own-m_band+2*ms+12+14:.0f} g (planb.py)")
 tau, Gs = 700., 79300.; print(f"best a steel coil spring can do at {tau:.0f} MPa: {tau**2/(4*Gs)/7.85e-3/1000:.2f} J/g = {9.4/(tau**2/(4*Gs)/7.85e-3/1000):.0f} g for 9.4 J, plus a tube and a guide rod")
 sb, Eb = 400., 40000.; e = sb**2/(2*Eb)/3; print(f"glass fibre bow at {sb:.0f} MPa: {e/1.9e-3/1000:.2f} J/g if every place works equally hard, about half of that in a simple limb: {9.4/(e/1.9e-3/1000)*2:.0f} g of limbs")
 Jw = 2*.5*.050*.03**2; om = 2*8.0/.03*1.0/2; E0 = .5*.25*49/.4; print(f"two flywheels of 50 g, 60 mm: need {E0:.0f} J given off at 40 % grip; at 12000 turns a minute they hold {.5*Jw*(1257)**2:.0f} J")

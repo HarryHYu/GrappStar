@@ -559,7 +559,7 @@ Short on purpose. Yours should be longer and in your own words.
 45. It learned from pictures made by a computer, and it was tested on the same kind.
 46. The springs stay drawn. The program remembers it, moves nothing, and a person looks first. Only a shot empties it.
 47. An arm on the shaft and a bottle of water. Then two springs, or other gears.
-48. No. The version before passed its checks too, and a review still found two ways to an unwanted shot. Checks only find what somebody thought of.
+48. No. The version before passed its checks too, and a review still found several ways to an unwanted shot. Checks only find what somebody thought of.
 49. Yours. A good one: pull a stick, then a drill, out of real soil with a luggage scale. Write your guess down before you pull.
 50. Yours. Be exact, use dates, do not make either part bigger.
 

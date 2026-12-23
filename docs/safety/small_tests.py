@@ -43,9 +43,10 @@ def rows():
     if os.path.exists(os.path.join(N, "test_cart/BUILD_SHEET.md")):
         c = "test_cart/BUILD_SHEET.md"
         sand = find(c, r"Stop at ([\d.]+) kg on the scale")
-        hard = find(c, r"on hard ground at ([\d.]+) kg \(2 kg cart\), ([\d.]+) \(3 kg\), ([\d.]+) \(5 kg\)")
-        light = find(c, r"The 2 kg cart in sand: ([\d.]+) kg")
-        r.insert(7, ("Printed cart of 2, 3, 5 kg", f"hard ground **{hard[0]}, {hard[1]}, {hard[2]} kg**. In sand: 2 kg cart **{light} kg**, 5 kg cart **{sand} kg**", "it tips forward and the bottles fall"))
+        old = "on hard ground" not in open(os.path.join(N, c), encoding="utf-8").read()      # first edition of the sheet: one stop for every load
+        hard = None if old else find(c, r"on hard ground at ([\d.]+) kg \(2 kg cart\), ([\d.]+) \(3 kg\), ([\d.]+) \(5 kg\)")
+        light = None if old else find(c, r"The 2 kg cart in sand: ([\d.]+) kg")
+        r.insert(7, ("Printed cart of 2, 3, 5 kg", f"**{sand} kg**" if old else f"hard ground **{hard[0]}, {hard[1]}, {hard[2]} kg**. In sand: 2 kg cart **{light} kg**, 5 kg cart **{sand} kg**", "it tips forward and the bottles fall"))
     sheet = os.path.isdir(os.path.join(N, "winch_rescue"))
     r.append(("Hand winch on a cart", "**read its own sheet**" if sheet else "**no sheet yet: do not do it**", "crank turns back, finger at the drum, tight line"))
     return r

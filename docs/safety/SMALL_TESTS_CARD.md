@@ -27,6 +27,7 @@ For the tests **without springs and without the launcher**. Most of them are as 
 | Ten centimetre screw | **5 kg**, long point **3 kg** | the same, and hair or a finger at the turning screw |
 | Sand, cart | **15 kg** | **not small:** cord flies, you fall backwards |
 | Sand, scoop and flat plough | scoop **7 kg**, plough **3 kg** | the scoop jumps out of the sand toward you |
+| Printed cart of 2, 3, 5 kg | **15 kg** | it tips forward and the bottles fall |
 | Kitchen table | grams only | salt in the eyes |
 | Hand winch on a cart | **no sheet yet: do not do it** | crank turns back, finger at the drum, tight line |
 <!-- end of stop kilos -->

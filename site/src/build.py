@@ -12,8 +12,8 @@ SHEETS = {
     'know-your-machine': ('docs/learn/KNOW_YOUR_MACHINE.pdf', 'Know your machine', 'know'),
     'test-sheets': ('testkit/protocols/ALL_SHEETS.pdf', 'Test sheets', 'tests'),
     'mounting-sheet': ('docs/rover/MOUNTING_SHEET.pdf', 'The launcher on the rover', 'mount'),
-    'test-day-card': ('docs/safety/TEST_DAY_CARD.pdf', 'Test day card', 'day'),
-    'weekend-test': ('docs/next_version/tests/WEEKEND_TEST.pdf', 'Three weekend tests', 'weekend'),
+    'test-day-card': ('docs/safety/TEST_DAY_CARD_HAND.pdf', 'Test day card', 'day'),
+    'table-test': ('docs/next_version/table_test/TABLE_TEST_SHEET.pdf', 'Kitchen table test', 'weekend'),
     'hazards': ('docs/safety/HAZARD_ANALYSIS.pdf', 'What can go wrong', 'hazard'),
 }
 LONG, QUALITY = 1500, 58                                                  # height of an upright page in pixels, WebP quality

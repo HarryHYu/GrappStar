@@ -27,7 +27,7 @@ def constants(f, names):
     return out
 
 
-def first_of(name): return name[:-1] if name.endswith("2") and name[:-1] in _FILMS else name                  # f_pull2 is the second version of f_pull
+def first_of(name): return name[:-1] if name[-1:] in "23" and name[:-1] in _FILMS else name                  # f_pull2 is the second version of f_pull, g_home3 the third of g_home
 def _recipe(name):
     """a second version has its own recipe in films.py, or else that of the first one"""
     if name not in _FILMS and first_of(name) not in _FILMS: raise SystemExit(f"films.py has no {name}")
@@ -36,6 +36,14 @@ def _recipe(name):
 
 def frames(name): return int(round(float(ast.literal_eval(next(d for d in _recipe(name).decorator_list if getattr(d.func, "id", "") == "film").args[0])) * FPS))
 def ease(u): u = min(max(u, 0.0), 1.0); return u * u * (3 - 2 * u)
+
+
+def _higher():
+    """the class Higher out of outside2.py (the way home with the launcher on the rover), without the rest of that file, which needs Blender"""
+    want = ("DECK", "SINK", "LIFT", "Higher"); env = dict(np=np, math=math)
+    for n in _tree("outside2.py").body:
+        if getattr(n, "name", "") in want or isinstance(n, ast.Assign) and any(getattr(a, "id", "") in want for t in n.targets for a in ast.walk(t)): exec(compile(ast.Module([n], []), "outside2.py", "exec"), env)
+    return env["Higher"]
 
 
 def _follow(fn, env):
@@ -51,8 +59,8 @@ class Film:
     """one film: tm(film seconds) -> mission seconds, cam: place, target, lens of the camera"""
     def __init__(s, name):
         one = first_of(name); s.name, s.n = name, frames(name); s.sec = s.n / FPS; s.m = Mission(near=NEAR if one in ("e_drills", "f_pull", "g_home") else 0.0); s.e = s.m.ev; s.F = Flight(s.m) if one == "c_flight" else None; s.pts = s.cam = None; got = []; safe = {k: __builtins__[k] if isinstance(__builtins__, dict) else getattr(__builtins__, k) for k in "float int abs min max sum len range round sorted tuple list dict zip enumerate map".split()}
-        def tmap(p): got.append(np.array(p, float)); return lambda t: float(np.interp(t, got[-1][:, 0], got[-1][:, 1]))
-        def fresh(): return dict(e=s.e, F=s.F, tmap=tmap, np=np, math=math, ease=ease, FPS=FPS, OPT={}, S=types.SimpleNamespace(NEAR=NEAR, GZ=GZ), Mission=lambda near=0.0: s.m, Flight=lambda *a, **k: Flight(*a, **k), FILMS={k: (None, frames(k)) for k in _FILMS}, __builtins__=safe)
+        def tmap(p): a = np.array(p, float); got.append(a); return lambda t: float(np.interp(t, a[:, 0], a[:, 1]))          # a recipe may have more than one (m_glass_launcher)
+        def fresh(): return dict(e=s.e, F=s.F, tmap=tmap, np=np, math=math, ease=ease, FPS=FPS, OPT={}, O2=types.SimpleNamespace(Higher=lambda m: _higher()(m)), S=types.SimpleNamespace(NEAR=NEAR, GZ=GZ), Mission=lambda near=0.0: s.m, Flight=lambda *a, **k: Flight(*a, **k), FILMS={k: (None, frames(k)) for k in _FILMS}, __builtins__=safe)
         for q in dict.fromkeys((name if name in _FILMS else one, one)):                                                    # a second version that only says what is different takes the rest from the first one
             fn = _FILMS[q]; got.clear(); env = _follow(fn, fresh())
             for n in ast.walk(fn):
@@ -65,12 +73,19 @@ class Film:
         if s.pts is None and not one.startswith(("turn", "h_", "i_", "k_")): raise SystemExit(f"films.py: no tmap in {name} any more")
 
     def inner(s, names, t):
-        """values that the recipe works out for every picture itself (k_glass: how far the leg, the arms, the drills are), at film seconds t: name -> row"""
-        fr = next(q for q in s.fn.body if isinstance(q, ast.FunctionDef) and q.name == "fr"); todo = [(n.targets[0].id, compile(ast.Expression(n.value), s.name, "eval")) for n in fr.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") in names]; out = {k: np.zeros(len(t)) for k, _ in todo}
-        if set(out) != set(names): raise SystemExit(f"films.py: {s.name} has no {', '.join(set(names) - set(out))} any more")
+        """values that the recipe works out for every picture itself (k_glass: how far the leg, the arms, the drills are; m_glass_launcher: J["winch_drum"] and so on), at film seconds t:
+        name -> row. The part of the recipe that is done for every picture is followed line by line; lines that need Blender are left out"""
+        fr = next(q for q in s.fn.body if isinstance(q, ast.FunctionDef) and q.name == "fr"); todo = [compile(ast.Module([q], []), s.name, "exec") for q in fr.body]; ask = {k: compile(k, s.name, "eval") for k in names}; out = {k: np.zeros(len(t)) for k in names}
         for i, v in enumerate(t):
-            env = dict(s.env, s=float(v))
-            for k, c in todo: env[k] = out[k][i] = float(eval(c, env))
+            env = dict(s.env, i=float(v) * FPS, piv=types.SimpleNamespace())
+            for c in list(todo):
+                try: exec(c, env)
+                except Exception:
+                    if i: raise
+                    todo.remove(c)
+            for k, c in ask.items():
+                try: out[k][i] = eval(c, env)
+                except Exception: raise SystemExit(f"films.py: {s.name} has no {k} any more")
         return out
 
     def rover(s, t):
@@ -85,12 +100,17 @@ class Film:
 
     def tm(s, t): return np.interp(t, s.pts[:, 0], s.pts[:, 1])
     def at(s, mission_t): return float(np.interp(mission_t, s.pts[:, 1], s.pts[:, 0]))             # film second of a moment of the mission
-    def J(s, k, t): return np.interp(s.tm(t), s.m.t, s.m.J[k])                                       # a joint at film seconds t
+    def J(s, k, t):
+        """a joint at film seconds t"""
+        if not s.env.get("CAMS"): return np.interp(s.tm(t), s.m.t, s.m.J[k])
+        H, c = s.env["H"], s.env["c"]                                                             # g_home3: the winch turns more, because the launcher stands higher; and where the film jumps in time (a new camera), nothing has turned
+        if not hasattr(s, "_j"): T = s.m.t[(s.m.t >= s.pts[0, 1] - 1) & (s.m.t <= s.pts[-1, 1] + 1)]; s._j = T, [H.joints(float(q)) for q in T]
+        f = lambda q: np.interp(s.tm(q), s._j[0], [j[k] for j in s._j[1]]); t = np.asarray(t, float); x = f(np.where((t > c - 1e-4) & (t < c), c - 1e-4, t)); return np.where(t >= c, x - float(f(c) - f(c - 1e-4)), x)
     def S(s, k, t): return np.interp(s.tm(t), s.m.t, s.m.states[k])
 
-    def pan(s, p):
-        """a point of the scene (metres) -> -1 left edge .. 1 right edge of the picture, and its distance"""
-        l, t, lens = np.array(s.cam[0], float), np.array(s.cam[1], float), float(s.cam[2]); f = t - l; f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1.0]); r /= np.linalg.norm(r); q = np.asarray(p, float) - l; z = max(q @ f, 0.05); return float(q @ r / z * lens / 18.0), float(np.linalg.norm(q))
+    def pan(s, p, at=0.0):
+        """a point of the scene (metres) -> -1 left edge .. 1 right edge of the picture, and its distance. at: film second, for a film with two cameras"""
+        cam = s.env["CAMS"][int(at >= s.env["c"])] if s.env.get("CAMS") else s.cam; l, t, lens = np.array(cam[0], float), np.array(cam[1], float), float(cam[2]); f = t - l; f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1.0]); r /= np.linalg.norm(r); q = np.asarray(p, float) - l; z = max(q @ f, 0.05); return float(q @ r / z * lens / 18.0), float(np.linalg.norm(q))
 
 
 def crossings(t, x, at):
@@ -120,13 +140,17 @@ class Landing:
 
 # ------------------------------------------------------------------------------------------------ the building films
 def shapes(name=""):
-    """the folder with the shapes of a film: i_build_launcher shows the last ones, as in farm.sh"""
-    f = os.path.join(SRC, "data", "final"); return f if name.startswith("i_") and os.path.exists(os.path.join(f, "base.json")) else os.path.join(SRC, "data")
+    """the folder with the shapes of a film; farm.sh says which films do not take the first ones"""
+    d = os.path.join(SRC, "data"); sh = next((q for q in open(os.path.join(SRC, "farm.sh"), encoding="utf-8") if "export GS_DATA=" in q), "")
+    for q in sh.split(";;"):
+        w = re.search(r"data/(\w+)/base\.json", q)
+        if w and name in re.findall(r'" (\w+) "', q) and os.path.exists(os.path.join(d, w.group(1), "base.json")): return os.path.join(d, w.group(1))
+    return d
 
 
 def arrivals(name):
     """every group of parts: the moment it is home (nearer than about two dots of the picture), its parts, how far the last bit was, turns of a screw"""
-    BP.DATA = shapes(name); call = next((n for n in ast.walk(_recipe(name)) if isinstance(n, ast.Call) and getattr(n.func, "attr", "").endswith("_plan")), None)
+    BP.DATA = shapes(name); call = next((n for n in ast.walk(_recipe(name)) if isinstance(n, ast.Call) and re.search(r"_plan\d*$", getattr(n.func, "attr", ""))), None)
     pl = eval(compile(ast.Expression(call), name, "eval"), dict(BP=BP, OPT={}, float=float, int=int)) if call else BP.dart_plan() if name.startswith("h") else BP.launcher_plan(); lim = 0.35 if name.startswith("h") else 1.0; out = []
     for e in pl.ev:
         t = np.linspace(e.t0, e.t0 + e.dur, 400); d = np.array([np.linalg.norm(e.at(q)) for q in t]); far = np.nonzero(d > lim)[0]; out.append(dict(t=float(t[min(far[-1] + 1, 399)]) if len(far) else e.t0, t0=e.t0, end=e.t0 + e.dur, ids=e.ids, turns=e.turns, way=float(d[0]), last=float(np.linalg.norm(e.pts[-2] - e.pts[-1]))))

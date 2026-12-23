@@ -170,7 +170,7 @@ toward the rover while its arms swing down.
 | `cock_deg` | how far the big gear is drawn, degrees from rest (stops at 411, with one spring or rubber bands at 394; release at 431.9). `null` when not known. The count may run ahead of the truth (up to about 70 degrees, with one spring or rubber bands 90), never behind |
 | `wiper_deg` | main shaft angle, counts on over many turns, FORWARD positive |
 | `rpm`, `amps` | main shaft speed (signed) and motor current |
-| `line_m` | line out, estimated. `null` after a shot until `set line_m` or `SEATED` |
+| `line_m` | line out, estimated. `null` after a shot until `line_m` is set or `SEATED` |
 | `tension_n` | estimated pull at the dart while line is wound or held, else `null` |
 | `sw` | only the CLOSED contacts, value 1: `H` `SW_HOME`, `S` `SW_SEATED`, `I` `SW_INDEX` |
 | `fault` | latched fault code or `null` |
@@ -279,7 +279,9 @@ way out is a shot. Look, `clear`, repeat the action.
 
 After "no release seen" or "fire cycle took too long" the base no longer believes that a dart is in the launcher: `arm` answers
 `NOT_SEATED`. **Go and look.** Has it flown, with the carriage at the front: `cal rest`, `clear`, and repair the contact on the right-hand lever.
-Is it still drawn with the dart in it: `clear`, `cock`, `cal seated`, then `arm` and `fire`.
+Is the line between drum and rail **hard like a guitar string**, with the sled about 20 cm back: the sled hangs on it (jammed collar). Then **no command helps**, and
+`clear`, `cock` would even answer `COCKED`, `READY`: keep away, the line has to be cut (`docs/build/src/13_troubleshooting.md`). Is the line soft, and it is
+still drawn with the dart in it: `clear`, `cock`, `cal seated`, then `arm` and `fire`. The Jetson's console refuses all of them until somebody has typed what they saw.
 
 A `stop` in the first half second after a real shot also ends in doubt (with one spring or rubber bands until the big gear is back at rest): fault `SWITCH_DISAGREE`, look, `cal rest`, `clear`.
 
@@ -371,7 +373,7 @@ does not count as a dart. Still open: `SW_HOME` and `SW_SEATED` plugged in the w
 
 `base-3.0.7`: the numbers of the springs corrected to the maker's (4.0 N + 0.114 N for each mm, was 7.0 and 0.125): 4.8 m instead of 5.8 m, 5.0 A at the end of a
 draw instead of 5.6 A, and a lower pull limit while the dart is close: with two springs 27 N at 2 m and 35 N at 4 m. With three springs it is now half as much
-again (before, the third spring was not counted). `set springs` must therefore say how many are really fitted.
+again (before, the third spring was not counted). The setting `springs` must therefore say how many are really fitted.
 
 `base-3.0.6`: both enable pins of the motor driver go low half a second after the motor was switched off, so a driver input that sticks cannot turn
 the motor at rest. The numbers for the 9 m of line that go on the drum (it was counted full, 12 m): `k_n_per_a` 16.6 at radius 27 (was 15.4 at 29).

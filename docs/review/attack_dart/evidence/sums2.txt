@@ -1,0 +1,20 @@
+1 CROOKED INSERT: the screw leans with the insert about its middle (thread play not used). Least overlap in mm3 of the screw with the part it holds,
+  when that part may shift by its own play; and the wall left round the leaning insert
+  hinge cap         insert middle to the seat of the head 6.2 mm: the screw stands off there by 0.33 / 0.55 mm at 3 / 5 deg; hole gives 0.20 + part 0.10;  overlap [(0, 0), (2, 0), (3, 0), (5, 0.42)]
+  tail cover        insert middle to the seat of the head 3.4 mm: the screw stands off there by 0.18 / 0.30 mm at 3 / 5 deg; hole gives 0.20 + part 0.15;  overlap [(0, 0), (2, 0), (3, 0), (5, 0.0)]
+  leg motor holder  insert middle to the seat of the head 4.0 mm: the screw stands off there by 0.21 / 0.35 mm at 3 / 5 deg; hole gives 0.20 + part 0.20;  overlap [(0, 0), (2, 0), (3, 0), (5, 0)]
+  walls: the insert end moves 0.13 / 0.22 mm at 3 / 5 deg; thinnest wall in the tail 1.31 -> 1.18 / 1.09
+2 WET CLAY in a round gap: moment = stickiness x area x radius (stickiness 5 / 10 / 20 kPa, GUESSED: soft to firm clay)
+  drill sleeve full (r 8.05, 17.5 long) + its end face [0.0356, 0.0713, 0.1425] [0.0033, 0.0066, 0.0132] N m; the program stops the drills at 0.087, stall 0.13
+  only the first 3 mm full [0.0061, 0.0122, 0.0244]
+  arm shaft: cap end r 4, 6 long, and body side r 4.5, 7.5 long, two sides [0.006, 0.0121, 0.0241] [0.0095, 0.0191, 0.0382] arm heads faces r 9.5 two a side [0.0321, 0.0642, 0.1284] N m; motor 0.21, needs 0.10 to 0.12
+  leg cheeks, faces r 5.6, four [0.0062, 0.0125, 0.0249] N m; motor 0.21, lift needs 0.153: spare 0.057
+3 SAND: one grain wedged in the sleeve with 10 / 30 N, rubbing 0.4, r 8: 0.032 / 0.096 N m
+  mouth of the sleeve, gap along the drill: drawn 0.2, across 0.2; medium sand 0.25 to 0.5 mm stays out, fine sand and silt under 0.2 go in
+  earth 1 mm thick on the arm stop (lever 14.6): arm 3.9 deg short, point 7 mm off its place
+4 COLD 5 C against 25 C: copper resistance x 0.922, stall current and force up 8 %
+  pack resistance 0.15 ohm (warm about 0.15, cold guessed 2 to 4 times): voltage lost at 0.17 A (leg) 0.03, 0.47 A (drills at limit) 0.07, 1.0 A 0.15 V
+  pack resistance 0.30 ohm (warm about 0.15, cold guessed 2 to 4 times): voltage lost at 0.17 A (leg) 0.05, 0.47 A (drills at limit) 0.14, 1.0 A 0.30 V
+  pack resistance 0.60 ohm (warm about 0.15, cold guessed 2 to 4 times): voltage lost at 0.17 A (leg) 0.10, 0.47 A (drills at limit) 0.28, 1.0 A 0.60 V
+  leg: motor 0.21 against 0.153 needed: stiff grease may eat 27 %
+5 BELLY COVER: area 48.3 mm2, I 256 mm4; force in the middle to bend it by 0.3 / 0.6 mm over 135: 3 / 6 N (PETG 2000 MPa)

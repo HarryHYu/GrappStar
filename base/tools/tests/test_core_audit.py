@@ -321,3 +321,15 @@ def test_substates_use_kin_for_numeric_changes():
     mid = st[len(st) // 2]
     assert "_joints" not in mid
     assert asm.values(mid)["b"] == pytest.approx(10 * _m.sin(_m.radians(mid["x"])))
+
+
+def test_a_wedge_that_starts_in_the_air_is_found():
+    """D67: a wedge that begins as a hair-thin edge in the air and joins the part higher up; the slicer prints it into nothing."""
+    from tools import stage_kit as K
+    from shapely.geometry import Polygon
+    wall = prim.place(prim.extrude(prim.shapely_cs(Polygon([(0, 0), (6, 0), (6, 40), (0, 40)])), 4.0), tf.mul(tf.T(0, 4.0, 0), tf.Rx(90)))
+    good = prim.place(prim.extrude(prim.shapely_cs(Polygon([(6, 20), (20, 34), (20, 40), (6, 40)])), 4.0), tf.mul(tf.T(0, 4.0, 0), tf.Rx(90)))   # grows out of the wall at 45 deg
+    bad = prim.place(prim.extrude(prim.shapely_cs(Polygon([(20, 20), (20, 40), (6, 40), (6, 34)])), 4.0), tf.mul(tf.T(0, 4.0, 0), tf.Rx(90)))    # hangs down from the bridge
+    ok = K.print_checks(K.Item("ok", wall + good, tf.I4, 1))
+    no = K.print_checks(K.Item("no", wall + bad, tf.I4, 1))
+    assert ok["islands"] == [] and len(no["islands"]) == 1 and abs(no["islands"][0][0] - 20.1) < 0.3

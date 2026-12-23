@@ -71,7 +71,7 @@ Write also: the person who pulls always sees the piece. Nobody can hide a screw 
 
 ## One set of pieces, one form
 
-Agreed proposal with the team of the garden pull test: their plate, their way of pulling, their table with its seven columns, nothing added. Pull number 1 to 30 goes on the slip in the film. **The thin stick and the dart's drill come afterwards, if there is time,** in new rounds. Then stop **both** at 5 kg (drill with the nail inside). Their marks are 8 and 5 kg, and with two different stops the drill could only lose. They are a second result, not part of the one sentence.
+We use what the team of the garden pull test made: their plate, their way of pulling, their table with its seven columns, nothing added. Pull number 1 to 30 goes on the slip in the film. **The thin stick and the dart's drill come afterwards, if there is time,** in new rounds. Then stop **both** at 5 kg (drill with the nail inside). Their marks are 8 and 5 kg, and with two different stops the drill could only lose. They are a second result, not part of the one sentence.
 
 ## Do these pulls count later?
 

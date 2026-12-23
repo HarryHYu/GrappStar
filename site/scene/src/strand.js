@@ -87,3 +87,24 @@ void main(){ if (dot(vW, uClip.xyz) > uClip.w) discard; vec3 v = normalize(camer
     this.mesh.userData.depth = new ShaderMaterial({ glslVersion: GLSL3, uniforms: own, vertexShader: SPRING_V + `uniform mat4 uRoot; void main(){ ${SPRING_MAIN} r = uA+c*vec3(1.)-(c-X*dot(c,X))*.12+n*.25; gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(r, 1.); }`, fragmentShader: 'precision highp float; out vec4 o; void main(){ o = vec4(1.); }' });
   }
 }
+
+// a fine drawn line over the picture's things: strips of points in the world, always the same width on the screen
+export class Mark {
+  constructor(max = 96) {
+    const g = new BufferGeometry(); this.pos = new BufferAttribute(new Float32Array(max * 12), 3); this.off = new BufferAttribute(new Float32Array(max * 12), 3); this.max = max;
+    g.setAttribute('position', this.pos); g.setAttribute('to', this.off); const i = []; for (let k = 0; k < max; k++) i.push(4 * k, 4 * k + 1, 4 * k + 2, 4 * k + 2, 4 * k + 1, 4 * k + 3); g.setIndex(i);
+    this.own = { uSize: { value: new Vector3(1, 1, 2) } };                   // half the width and height of the picture, half the width of the line in the same measure
+    this.mesh = new Mesh(g, new ShaderMaterial({ glslVersion: GLSL3, uniforms: this.own, side: DoubleSide,
+      vertexShader: `in vec3 to; uniform vec3 uSize; void main(){ vec4 a = projectionMatrix*viewMatrix*vec4(position, 1.), b = projectionMatrix*viewMatrix*vec4(position+to, 1.);
+        vec2 d = normalize((b.xy/b.w-a.xy/a.w)*uSize.xy+1e-6), n = vec2(-d.y, d.x)*((gl_VertexID & 1) == 0 ? 1. : -1.), e = d*(gl_VertexID % 4 < 2 ? -.5 : .5); a.xy += (n+e)*uSize.z/uSize.xy*a.w; gl_Position = a; }`,
+      fragmentShader: 'precision highp float; layout(location=0) out vec4 o; void main(){ o = vec4(.95, .88, .74, 1.); }' }));
+    this.mesh.frustumCulled = false; this.mesh.visible = false;
+  }
+  set(strips) {
+    let k = 0; const P = this.pos.array, T = this.off.array;
+    for (const s of strips) for (let i = 0; i + 1 < s.length && k < this.max; i++, k++) for (let j = 0; j < 4; j++) {
+      const a = s[i], b = s[i + 1], p = j < 2 ? a : b, o = 12 * k + 3 * j; P[o] = p.x; P[o + 1] = p.y; P[o + 2] = p.z; T[o] = b.x - a.x; T[o + 1] = b.y - a.y; T[o + 2] = b.z - a.z;
+    }
+    this.mesh.geometry.setDrawRange(0, 6 * k); this.pos.needsUpdate = this.off.needsUpdate = true; this.mesh.visible = k > 0;
+  }
+}

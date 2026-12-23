@@ -136,7 +136,7 @@ export class Machine {
     });
     this.tex.needsUpdate = true;
   }
-  cut(fn) { this.parts.forEach((p, i) => { this.data[i * TEXELS * 4 + 19] = fn(p) ? 1 : 0; }); }
+  cut(fn) { this.parts.forEach((p, i) => { this.data[i * TEXELS * 4 + 19] = fn(p) || 0; }); }                     // 1 the near half of the launcher, 2 the motor side
   fade(fn) { this.parts.forEach((p, i) => { this.data[i * TEXELS * 4 + 26] = fn(p); }); }                                 // 0 there, 1 gone
   pack() { const [i, f] = this.rig.index(this.rig.now), L = this.rig.head.states.line, out = L[i] + (L[i + 1] - L[i]) * f; return Math.sqrt(.36 + .64 * Math.max(0, 1 - out / 13)); }   // the wound rope gets thinner as the line runs out
   setGlow(fn) { this.parts.forEach((p, i) => { const v = fn(p), o = i * TEXELS * 4 + 24; this.data[o] = v[0]; this.data[o + 1] = v[1]; }); this.tex.needsUpdate = true; }

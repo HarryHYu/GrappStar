@@ -1,0 +1,4 @@
+horn 5.35 thick; width behind its face by distance from the axle: 9: 6.1, 10: 5.9, 11: 5.7, 12: 5.5, 13: 5.3, 14: 5.0, 15: 4.8, 16: 4.6, 17: 4.4, 18: 3.7
+today      75 N: moment on one arm 2.28 N m, force on its stop 154 N at 14.8 from the axle; pressure 4.5 MPa; bending at the horn's root (r 9) 26.6 MPa, shear 4.7, together 27.9 MPa: black nylon along its layers holds about 80, so 2.9 times
+next round 75 N: moment on one arm 2.35 N m, force on its stop 159 N at 14.8 from the axle; pressure 4.7 MPa; bending at the horn's root (r 9) 27.5 MPa, shear 4.9, together 28.8 MPa: black nylon along its layers holds about 80, so 2.8 times
+the bigger check of this round (calc37 on the round 9 dart, not run again): 2.89 N m an arm, 199 N, horn root 28.8 MPa, 2.8 times; next round x 1.032 = 2.7 times

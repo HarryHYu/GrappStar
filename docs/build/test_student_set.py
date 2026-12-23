@@ -325,6 +325,19 @@ def test_no_picture_is_missing():
     assert not bad, bad
 
 
+def test_the_map_of_papers_is_complete():
+    """docs/next_version/README.md names every paper of that folder, and a paper in its table "Older papers" says so itself at the top."""
+    d = "docs/next_version/"
+    m = open(R(d + "README.md"), encoding="utf-8").read()
+    papers = [f[len(d):] for f in tracked()[0] if f.startswith(d) and f.endswith(".md") and not re.search(r"/src/|\.tpl\.md$|/sums/|README\.md$|ABSTRACT_POSTER", f)]
+    assert len(papers) > 30
+    missing = [f for f in papers if f"]({f})" not in m]
+    assert not missing, ("not in the map", missing)
+    for f in ("anchor_c/ANCHOR_C.md", "anchor_a/ANCHOR_A.md", "anchor_a/LIGHT_SET.md", "tests/WEEKEND_TEST.md"):
+        if os.path.exists(R(d + f)):
+            assert re.search("replaced", open(R(d + f), encoding="utf-8").read()[:900], re.I), f
+
+
 def test_no_old_words():
     for f in SHEETS:
         t = text(f)

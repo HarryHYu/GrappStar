@@ -70,7 +70,7 @@ def words():
               ("That night: the first big plate", ("first_plate.jpg", "The nine parts of the first plate"),
                [f"File: `base/print_sets/ready/{PLATE}.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice.",
                 f"PLA. It must say about **{t} and {g}**. (Roll says Bambu PLA Basic? Choose that: about 8 h 55.) Another number: do not print, send a photo. Is there 100 g more than that on the roll? Print."]),
-              ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal of this week"),
+              ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal"),
                ["Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
         done=["Keys printed", "All three good", "First big plate"],
         end=["**Then stop.** The book says which plate is next. No spring goes on: first the police answer in writing, and an adult is there."],

@@ -46,8 +46,8 @@ An older version said that turning wheels need 40 % less pull. That is wrong for
 - The best estimate for deep screws is the middle (geometric mean) of two formulas. If the low one is right in every soil, all holds of idea 6 fall by up to 1.8 times. Then it falls below the plough (73). So test 1 matters most.
 - Losses in the throw (15 % and 12 %), hardness of the lawn, push needed for the test screw.
 - Grip 0.6 for the 110 N test pull; grip 0.55 and drag 0.15 for the carrier.
-- Robot: wheel base 30 cm, balance point in the middle, level ground. Other robots tip at other pulls. Hardest push on the screw (70 N): mast 10 cm behind the rear wheels.
-- Points for proof, stuck, simple, law and back are my judgement. The gap of 6 points is small.
+- Robot: wheel base 30 cm, balance point in the middle, level ground. Other robots tip at other pulls. Hardest push on the screw (70 N; CONCEPT.md later found 76 N, there the rear wheels lift, not the front): mast 10 cm behind the rear wheels.
+- Points for proof, stuck, simple, law and back are my judgement. The gap was 6 points. Since the correction of 24 December it is 4 (77 to 73), too small to say anything.
 
 ## Not looked at
 

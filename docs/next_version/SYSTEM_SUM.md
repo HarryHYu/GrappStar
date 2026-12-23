@@ -4,6 +4,8 @@
 
 ![system](system_sum/system.png)
 
+> **Newer numbers for the light launcher (24 December 2026, [ROUND2.md](light_launcher/round2/ROUND2.md)):** as drawn it weighs 0.69 kg by hand and 0.76 kg with its motor, without battery (here: 0.68), and it throws 2.1 m (1.7 to 2.5), not 3.7. ROUND2 says 1.9 m are just enough, 2.4 m with some in hand, because it counts 0.4 m for digging in, not the 1.2 m of this page. So read rows 2 and 8 of the table with ROUND2.
+
 **What this page says**
 
 1. **Turn the wheels slowly, or it does not work.** With dead wheels every machine we have or have drawn fails, for every rover size here.
@@ -153,9 +155,9 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 
 ## Which one first?
 
-**Neither yet. First the hand test, before any machine is drawn or built.** It takes 20 minutes and one hour of printing (`set_before/`, plate 1). The sums for this screw differ between 7 and 95 N in the same soil. No more sums will settle that.
+**Neither yet. First the hand test of the small screw, before any machine is drawn or built** (and before that the sand test, see "What to do next"). It takes 20 minutes and one hour of printing (`set_before/`, plate 1). The sums for this screw differ between 7 and 95 N in the same soil. No more sums will settle that.
 
-**The hand test, with one change:** do not only write down "all the way in". Turn until it stops at 1.5 kg of push, note the depth, **and pull it at that depth.** Ten times in settled soil, five in a dug bed.
+**The hand test, with one change:** do not only write down "all the way in". Turn until it stops at 1.5 kg of push, note the depth, **and pull it at that depth.** First 3 screws by hand in settled soil, as the sheet `set_before/TEST_SHEET.pdf` says (2 of 3 hold 2.5 kg: go on). Then, with the motor, ten in settled soil and five in a dug bed.
 - **At least 2.5 kg in 8 of 10: build "set before".** 2.5 kg is 1.5 times the need of 5 kg on the level, and enough for 3 kg uphill.
 - Under 1 kg in half of them: drop the small screw.
 - Between: long thin point and 12 V, then once more.
@@ -185,7 +187,7 @@ Week 1: screw by hand and stick test in the garden, box on wheels in sand. Week 
 
 The same order stands in NEXT_VERSION.md, section 7.
 
-1. **Sand test:** box of 3 to 5 kg, wheels blocked and then turning (`which_ground/SAND_DAY.md`). If turning wheels still need more than 0.8 times the weight, stop both ways for sand.
+1. **Sand test:** box of 3 to 5 kg, wheels blocked and then free to roll (`which_ground/SAND_DAY.md`; wheels turned by a motor come after that, no sheet yet). If free or turning wheels still need more than 0.8 times the weight, stop both ways for sand.
 2. **Stick and small screw** in the garden (kit in `set_before/`): push 15 N, then pull at the depth it reached. Does it hold 25 N or more?
 3. **Scoop:** does it hold 50 N within 1.2 m?
 4. **Talk to rover drivers:** would they set an anchor beforehand?

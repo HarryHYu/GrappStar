@@ -10,7 +10,7 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 
 > **Corrected on 24 December, before any pull.** The first version said that the cart needs 3.1 / 4.1 / 6.6 kg (wheels of 5 / 10 / 15 cm). **Withdrawn:** it rested on one car pulled out with a jerk. A laboratory dragged one locked wheel through dry sand and needed 0.84 to 0.97 times its weight [measured, paper](https://link.springer.com/article/10.1186/s40648-020-00183-0). So a cart with locked wheels needs more than I said, and it must be dragged further than 5 cm.
 
-**Print one piece:** `../one_scoop/middle_scoop_PLA.3mf`, 4.4 hours, **119 g**, about 140 g with coins. File both front edges thin from the lower side. Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is on branch helper/anchor-c, commit 371d450 or later. The `quick_scoop` (27 g) is only for the drop test, not for this.
+**Print one piece:** `../one_scoop/middle_scoop_PLA.3mf`, 4.4 hours, **119 g**, about 140 g with coins. File both front edges thin from the lower side. Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the drop test, not for this.
 
 **The cart comes from the house:**
 
@@ -64,7 +64,7 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 
 **The film, in one sentence:** *Film every pull from before the cord gets tight until the sand lies still, in one go without a cut, with a slip showing the date, the round and "locked" or "free", the scale's display, the ruler beside the lane, and the smooth sand before and the hole after it in the picture.* The adult walks beside it with the phone, never in line with the cord.
 
-**At home:** 15 lines into `sand_short.csv`, columns as in section 8. Pieces: `cart locked`, `cart free`, `one scoop`. For the cart the first number is the highest and the second the end value. Then `python3 sand_short.py sand_short.csv 10` (10 = your wheel in cm). It draws the picture and answers the questions. Do not use the garden test's phone page for it.
+**At home:** 15 lines into `sand_short.csv`, columns as in section 8. Pieces: `cart locked`, `cart free`, `one scoop`. For the cart the first number is the highest and the second the end value. Then `python3 sand_short.py sand_short.csv 10` (10 = your wheel in cm). It draws the picture and answers the questions. Or type it on the phone: `anchor_tests/results/ENTER_PULLS.html`, button **sand test** (not the garden table), it saves the same `sand_short.csv`.
 
 ---
 

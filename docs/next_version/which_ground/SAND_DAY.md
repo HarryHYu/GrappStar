@@ -64,7 +64,7 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 
 **The film, in one sentence:** *Film every pull from before the cord gets tight until the sand lies still, in one go without a cut, with a slip showing the date, the round and "locked" or "free", the scale's display, the ruler beside the lane, and the smooth sand before and the hole after it in the picture.* The adult walks beside it with the phone, never in line with the cord.
 
-**At home:** 15 lines into `sand_short.csv`, columns as in section 6. Pieces: `cart locked`, `cart free`, `one scoop`. For the cart the first number is the highest and the second the end value. Then `python3 sand_short.py sand_short.csv 10` (10 = your wheel in cm). It draws the picture and answers the questions. Do not use the garden test's phone page for it.
+**At home:** 15 lines into `sand_short.csv`, columns as in section 8. Pieces: `cart locked`, `cart free`, `one scoop`. For the cart the first number is the highest and the second the end value. Then `python3 sand_short.py sand_short.csv 10` (10 = your wheel in cm). It draws the picture and answers the questions. Do not use the garden test's phone page for it.
 
 ---
 
@@ -137,9 +137,33 @@ In kg on the scale, loose dry sand: best guess (likely range).
 - **It counts as a yes** if the scoop wins in all 5 rounds and the middle ratio is 1.5 or more. **No** if it wins in 2 or fewer. In between: just about, not enough to rely on.
 - **Our sums are wrong** if the middle of 5 pulls lies outside its range.
 
-Cart: 0.9 kg for each kg (measured on one locked wheel that had sunk 2 to 4.5 cm) plus half of the extra wall of sand in front of four narrow wheels dug in to the axle. The range is the one of [PULL_SECOND_OPINION.md](PULL_SECOND_OPINION.md). The scoop and plough numbers are the ones of their own teams. The scoop's range was changed by its team once, on 24 December, before any pull: 5 kg is its new stop.
+With wheels that do not turn, a small rover in dry sand needs roughly 0.7 to 1.2 times its weight. One wheel alone was measured at 0.9 (Fujiwara 2020). A whole small rover: nobody, as far as we found. Cart: 0.9 kg for each kg (measured on one locked wheel that had sunk 2 to 4.5 cm) plus half of the extra wall of sand in front of four narrow wheels dug in to the axle. The range is the one of [PULL_SECOND_OPINION.md](PULL_SECOND_OPINION.md). The scoop and plough numbers are the ones of their own teams. The scoop's range was changed by its team once, on 24 December, before any pull: 5 kg is its new stop.
 
-## 6. After the morning
+## 6. If there is time: the same track pull (10 pulls, about 30 minutes)
+
+**Question:** does a rear wheel that does not turn need less pull, because it runs in the track of the front wheel? I did not find a measurement of this. That does not mean that there is none.
+
+1. Take the printed cart with 5 kg, its wheels never turn. Set it on **fresh, loosened, smooth sand. Do not dig it in.** Pull level, 1 cm a second, 60 cm far. Write the pull at 50 cm, while it moves.
+2. Lift it straight up. **Do not smooth.** Put it back into its own tracks at the start. Pull again, the same way. Write the pull at 50 cm: before it reaches the heap at the end of the track.
+3. Five times, each time in a new place.
+
+| Kg at 50 cm | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| fresh sand | | | | | |
+| own track | | | | | |
+
+Divide second by first, five times, and take the middle one. **Near 1:** the track does not help. **Near 0.5:** in a track a wheel costs half. **Our guess, before any pull: 0.8 (0.5 to 1.1).** For the fresh sand 4.5 kg (3.5 to 6). It is only like a rear wheel, not the same: here all four wheels run in tracks, and the cart was lifted in between. Keep these numbers out of `sand_day.csv`. Say "I did not find it published", never "I am the first".
+
+## 7. Five minutes on the kitchen floor, the day before
+
+1. Load the cart, tie the cord, film **one whole pull** over the floor or a carpet. Then watch the film. Three things go wrong on a first pull:
+2. **The number cannot be read.** Glare, a dark display, too far away. Hold the phone 50 cm from the scale and walk with it. Can you read every number in the film? If not, tape a paper shade over the display.
+3. **The cord is too high.** Your hand comes up and lifts the cart. Hook the cord at the height of the axles, keep the scale just above the floor, use 2 m of cord.
+4. **The box tips or slides off.** Put the bottles low and in the middle, and tie them. Pull once with a small jerk: does everything stay?
+5. Do the film check with the slip as well: date, round, "locked" or "free" in the picture.
+6. The floor's number means nothing for the sand. Do not write it down as a result.
+
+## 8. After the morning
 
 - Type the page into a table with the columns of the garden test: `soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note`. Soils: `dry sand` (loose) and `firm sand`. Pieces: `cart 2 kg`, `cart 5 kg`, `cart 10 kg`, `light scoop`, `flat plough`. For the cart the second number stays empty. End: `out`, `limit`, `broke`, `stone`.
 - `python3 sand_day.py sand_day.csv` puts your dots into the picture above and says yes, no or just about. **That is the picture for the judges.**
@@ -148,7 +172,7 @@ Cart: 0.9 kg for each kg (measured on one locked wheel that had sunk 2 to 4.5 cm
 
 **What it does not show:** a rover whose wheels turn, a real landing, a slope, Mars. The scoop is laid down by hand here, nose first. One place, one day.
 
-## 7. The sentence for the judges
+## 9. The sentence for the judges
 
 Only true until the test is done. After it, put your numbers in.
 

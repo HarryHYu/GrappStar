@@ -11,8 +11,9 @@
 <img src="img/plate.png" width="215" align="right" style="float:right;margin:0 0 4pt 8pt" alt="The plate">
 
 - File: **GARDEN_PULL_TEST_plate_PLA.3mf**. One plate. Everything already stands the right way, do not turn it.
-- Plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, **15 % grid** inside, **brim 5 mm**, **no supports**.
-- About **{{HOURS}} hours and {{GRAMS}} g** (from a slicing program, not from your printer). Your printer shows its own time. **Printing it solid (100 %) is fine too:** {{HSOLID}} hours, {{GSOLID}} g. The stop numbers stay the same, they count only the outer walls. Never mix solid and light pieces in one test.
+- **Every setting is inside the file.** Drag it into Bambu Studio, choose **Open as project**, change nothing. Slice: it should say about **{{HSOLID}} hours and {{GSOLID}} g** (from another slicing program).
+- Inside are: plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, 100 % full, **brim 5 mm**, **no supports**.
+- Faster: set the inside to **15 % grid** for all pieces, that is **{{HOURS}} hours and {{GRAMS}} g**. The stop numbers stay the same, they count only the outer walls. Never mix solid and light pieces in one test.
 - Cut off the brim, and the thin foot under the folded plough.
 - The number on each piece is where you **stop pulling** (thin stick: already at 5 kg, see section 5). It is calculated with a careful value for PLA, nobody has broken one yet.
 - **The dart's drill needs a nail inside:** 3 mm thick, 75 mm long. Turn the drill in first, then push the nail into the hole in the head. Without a nail stop at 1.5 kg.
@@ -119,7 +120,7 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 
 **You need nothing special.** Steps 1 and 2 decide whether the idea lives. Step 3 is only a first look: with plain plastic screws you stop at 1.5 kg.
 
-**Print:** LONG_SCREW_TEST_plate_PLA.3mf, a second small plate. About **{{HOURS2}} hours and {{GRAMS2}} g**, same settings, but **brim 8 mm** (solid: {{H2SOLID}} hours, {{G2SOLID}} g). They stand 19 cm high on a thin core: stay near for the last hour, and take them off by the head, not by the point.
+**Print:** LONG_SCREW_TEST_plate_PLA.3mf, a second small plate. About **2.2 hours and 36 g**, full, brim 8 mm: every setting is inside, choose Open as project. **Risky print, not now:** they stand 19 cm high on a thin core. A nozzle that pushes with 3 N moves the top by about 10 mm (calculated), so the last third may come out crooked or break off. If you try it all the same: stay near for the last hour, and take them off by the head, not by the point.
 
 <img src="img/long_screws.png" width="560" alt="The right and the left long screw with depth marks">
 

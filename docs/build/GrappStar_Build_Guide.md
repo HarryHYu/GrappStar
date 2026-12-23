@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 10:40 Sydney time from commit `c79d172d`.
+Built 2026-12-24 10:51 Sydney time from commit `d9b241a0`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -25,15 +25,15 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 |---|---|
 | garden test plate, [`GARDEN_PULL_TEST_plate_PLA.3mf`](../next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf) | **yes, first** (about 5 h) |
 | white card, dart's soft parts, launcher's soft parts | yes |
-| the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **yes, the first launcher print** (50 minutes, 20 g), with its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
+| the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **yes, the first launcher print** (50 minutes, 20 g), not after a NO in the drill test. With its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
 | by hand 1 of 7 | when the keys fit |
-| by hand 2 to 7 of 7 | only after all checks of by hand 1 are good, and after the answer to the photo of the five things |
+| by hand 2 to 7 of 7 | only after all checks of by hand 1 are good, after the answer to the photo of the five things, and when your plan after the drill test allows it (now: after 8 January) |
 | motor side, four plates | after BOOK_1, and after the answer to the photo of the five things |
 | the fit test, [`1a`](../../base/stages/1_fit_test/1a_fit_test_PLA.3mf) (4 h 20, 124 g) and 1b (black) | before the first black launcher part. Sooner if plate 1 is too tight |
 | black file 5 | after BOOK_1 is finished, and after the fit test. It goes in before the first spring |
 | after motor photos, black file 6 | wait for the photos of the motor |
 
-[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the first big plate. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 6 for HALF and NO).
+[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the first big plate. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 2).
 
 State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 
@@ -70,17 +70,17 @@ In Bambu Studio: click these six parts with Ctrl (Mac: Cmd) held, then Others, B
 well and in the motor's pocket. Scrape the undersides of the two lips smooth with a small flat screwdriver, until a tray slides under them by hand. On the drill arms clean the underside of the
 tube and the groove round it (the paperclip runs there). Trim the brim of both covers flush with a sharp knife.
 
-### 2. Do these, in this order
+### 2. Do these, in this order (the days stand in your plan after the drill test)
 
 **Put these on the table first. Most of it is in the house:** soldering iron, sharp knife, fine flat file, pliers, side cutters, tweezers, the key for the small screws, a caliper or a ruler, kitchen scale, luggage scale, multimeter, vaseline, sticky tape, a thick glove, safety glasses for everybody, a board about 60 x 40 cm, 13 wood screws 3 x 20 mm, a round stick 20 mm thick, a full 2 litre bottle, paperclips. And the two steel one-way bearings: rings, 47 mm wide, with a 20 mm hole.
 
-1. **Take the supports off and put the dart together** in plastic, without the electronics first: [`KEDGE_v37_after_the_print.pdf`](../../kedge/pack_v37/KEDGE_v37_after_the_print.pdf) shows what to clean, five things to measure and the dry build. Does the right-angle motor (its two metal tabs cut and folded first) drop into its place and hang on its shaft?
-2. **Wiper motor photos**, sheet [`0_measuring_card.pdf`](../../base/stages/0_measuring_card/0_measuring_card.pdf). Four parts of the motor drive wait for them.
-3. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. 11 more screws if the rover's plate is plastic or thin metal. Inserts: 19 for the launcher, 7 for the dart, 1 more if you print the launcher's small fit test. Parts you print a second
+1. **Garden tests.** First one printed drill, by hand: [`BITE_TEST.pdf`](../next_version/drill_bite/BITE_TEST.pdf). Then the nine printed pieces: [`GARDEN_PULL_TEST.pdf`](../next_version/anchor_tests/GARDEN_PULL_TEST.pdf), pages 1 to 3, with [`PULL_FORM.pdf`](../next_version/anchor_tests/PULL_FORM.pdf). Page 4 is for later. Later one drill on its motor and arm in your hand: [`T1_drill_bite.pdf`](../../testkit/protocols/T1_drill_bite.pdf), part A. Solder two 50 cm wires to the drill motor's tabs before it goes into its arm. Power: the small spare supply board set to 8.0 V, on the battery wire with the 10 A fuse ([`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf), step D3), never bare cells. Battery out before you touch the drill.
+2. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit ([`docs/safety/LETTER_FIREARMS_REGISTRY.md`](../safety/LETTER_FIREARMS_REGISTRY.md) is ready to fill in). The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
+3. **Wiper motor photos**, sheet [`0_measuring_card.pdf`](../../base/stages/0_measuring_card/0_measuring_card.pdf). Four parts of the motor drive wait for them.
+4. **Take the supports off and put the dart together** in plastic, without the electronics first: [`KEDGE_v37_after_the_print.pdf`](../../kedge/pack_v37/KEDGE_v37_after_the_print.pdf) shows what to clean, five things to measure and the dry build. Does the right-angle motor (its two metal tabs cut and folded first) drop into its place and hang on its shaft?
+5. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. 11 more screws if the rover's plate is plastic or thin metal. Inserts: 19 for the launcher, 7 for the dart, 1 more if you print the launcher's small fit test. Parts you print a second
    time in strong plastic need their inserts again (7 for the launcher, 5 for the dart): take them out of the PLA parts or use new ones, your 40 are enough. **Send the photo of the five things** (TODAY, job 3) before you melt any insert in. About 4 mm wide is right. About 5 mm wide: melt nothing in.
-4. **Springs**, safety glasses on: count them. Measure one from hook to hook, then hang 1, 2 and 3 kg of water bottles on it and measure each time.
-5. **Garden tests.** First one printed drill, by hand: [`BITE_TEST.pdf`](../next_version/drill_bite/BITE_TEST.pdf). Then the nine printed pieces: [`GARDEN_PULL_TEST.pdf`](../next_version/anchor_tests/GARDEN_PULL_TEST.pdf), pages 1 to 3, with [`PULL_FORM.pdf`](../next_version/anchor_tests/PULL_FORM.pdf). Page 4 (the two fork screws) is an extra for later: its file is ready, but nothing else waits for it. Later one drill on its motor and arm in your hand: [`T1_drill_bite.pdf`](../../testkit/protocols/T1_drill_bite.pdf), part A. Solder two 50 cm wires to the drill motor's tabs before it goes into its arm. Power: the small spare supply board set to 8.0 V, on the battery wire with the 10 A fuse ([`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf), step D3), never bare cells. Battery out before you touch the drill.
-6. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit ([`docs/safety/LETTER_FIREARMS_REGISTRY.md`](../safety/LETTER_FIREARMS_REGISTRY.md) is ready to fill in). The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
+6. **Springs**, safety glasses on: count them. Measure one from hook to hook, then hang 1, 2 and 3 kg of water bottles on it and measure each time.
 7. **Real numbers without any launcher:** [`testkit/README.md`](../../testkit/README.md). Three tests work with things from the house: how right is the scale, what soil is it, how strong is it today. The lists are on the sheets. Start the soil jar first, it stands for 2 days; the oven only with an adult. The stick shows which soil is stronger and by how much, it does not say what the dart will hold.
 8. If there is time, flash both small boards on the USB cable, no battery: [`firmware/dart/README.md`](../../firmware/dart/README.md) and [`firmware/base/README.md`](../../firmware/base/README.md), parts A to C.
    The dart's board got very hot on USB last time. Most of that is normal: with its WiFi on all the time it runs at 50 to 60 C. Too hot to touch within ONE minute is not normal: unplug it, use the spare, and do the small test in [`firmware/dart/README.md`](../../firmware/dart/README.md), "Is this board too hot?".
@@ -118,7 +118,7 @@ I guessed these because nobody has measured them. If one is wrong, only the part
 | Shape of the right-angle motors | read from your photos, the makers' drawings agree | the dart's frame and holder | put the motor in |
 | Size of the wiper motor's gearbox and white wheel | 71.4 mm across, wheel 7 mm deep | the parts of files 7 and 9 that touch the motor | the photos |
 | Strength of the wiper motor | 6 N m, that is 4 kg on the scale | less than 2.2 kg on the scale: two springs instead of three | the scale test on the second building sheet |
-| Number and strength of the springs | 2 or 3, 4 N to open them and 11.4 N more per 10 cm | distance and pull: about 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs | section 2, step 4 |
+| Number and strength of the springs | 2 or 3, 4 N to open them and 11.4 N more per 10 cm | distance and pull: about 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs | section 2, step 6 |
 | The drill tip bites in your soil at 150 g | open: two sums disagree | the drills, maybe the whole anchor | the 20 minute drill test |
 | Size of the dart's small battery board | 40.8 x 8 x 2.1 mm, from the shop's page | its pocket in the frame | hold a ruler to it |
 | Size of the brass inserts | 4 mm wide, 5 mm long | all insert holes (one number each) | hold one to a ruler |
@@ -133,6 +133,7 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | What | Where |
 |---|---|
 | **Every sheet in the order of use**, six envelopes: open only number 1 | [`docs/student`](../student) |
+| Which paper about the next version counts today | [`docs/next_version/README.md`](../next_version/README.md) |
 | Dart: print files, fit test sheet, building steps in pictures, run sheet (the same steps with all the details) | [`kedge/pack_v37`](../../kedge/pack_v37) |
 | Launcher: the clean set of print files and the books | [`base/print_sets`](../../base/print_sets) |
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: [`WHAT_IS_IN_EACH_FILE.pdf`](../../base/stages/WHAT_IS_IN_EACH_FILE.pdf) | [`base/stages`](../../base/stages) |
@@ -1245,6 +1246,9 @@ This sheet is the pin map and the checks. The soldering itself, joint by joint w
 through the dart, number 16 is the diode's own lead at the XIAO. The wire numbers below are its numbers. All are fitted on the first build; only the
 camera's three (20 to 22) may stay out.
 
+**Which body?** The plastic test body, printed so far, gets the two small motors only and **never a battery cell**. Its trays are not wired. Steps and a picture of
+how to tell it from a newer body: `docs/build/ELECTRONICS_BUILD.md` 4.0. The rest of this sheet waits for a newer body.
+
 **LEFT is your left when the NOSE POINTS AT YOU.** "Seen from the LEFT" = the nose is on your right.
 
 #### Rules for every step
@@ -1578,7 +1582,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse). There are no cells in the dart yet: 
 Pass: INA219 ok, rail agrees with the meter. If `INA219 MISSING`: battery unplugged, check D4/D5 and 3V3/GND to the
 INA219. Then, with the plug out, plug in USB: Serial Monitor `z` must list 0x40.
 
-5. **A bump must not switch it off. Do this before the first flight** (on the dart's own cells with their Kapton rings, ELECTRONICS_BUILD D12; open dart, motors idle). Lift the rear cell off its contact for a moment with a plastic
+5. (Never with the plastic test body: it gets no cells.) **A bump must not switch it off. Do this before the first flight** (on the dart's own cells with their Kapton rings, ELECTRONICS_BUILD D12; open dart, motors idle). Lift the rear cell off its contact for a moment with a plastic
    stick, five times. Each time the board starts again by itself: the page comes back within about 10 s. This is what a hard landing can do.
    If it stays dark until you wake the battery board (`docs/build/ELECTRONICS_BUILD.md` section 4.11): write it down and do not fly it yet.
 
@@ -3019,11 +3023,11 @@ The mission steps, in order (the page highlights the current one; `base/spec/D51
 | FIRE | two confirmations; the base winds the line tight once more, and about 10 seconds later the dart flies | look at the line from 2 m away (closer only with the red safety bar in, in the window just in front of the yoke). Bar out, everyone behind the launcher: Fire, then FIRE NOW |
 | FLIGHT | waits for the dart to say LANDED (or the dart video to go still) | |
 | LANDING_ZONE | landing report, map, verdict; the base is told how much line is out | Anchor, or Retrieve and reshoot |
-| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently | if it reports warnings (for example `tail_up`: the drills are not all the way in), choose Tow anyway or Release and reshoot. A pull over 5 N only when the dart says that its arms are all the way down (`arms_on_stops` true). If it does not (stopped half way, restarted, or a dart program before v4.7), only the small motor that folds the arms may be holding them, and a strong pull could break its gear, so that the dart can no longer let go. Choose Release and reshoot, or Pull gently: at most 5 N until the next shot. If it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
-| CHECK | a gentle test pull (15 N, or 5 N after Pull gently) must reach the check tension and hold it | |
+| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently | first answer "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?" **Pull** starts it, **Wait** keeps everything still and asks again, no answer is no yes. From then on nobody goes to the dart. If it reports warnings (for example `tail_up`: the drills are not all the way in), choose Tow anyway or Release and reshoot. A pull over 5 N only when the dart says that its arms are all the way down (`arms_on_stops` true). If it does not (stopped half way, restarted, or a dart program before v4.7), only the small motor that folds the arms may be holding them, and a strong pull could break its gear, so that the dart can no longer let go. Choose Release and reshoot, or Pull gently: at most 5 N until the next shot. If it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
+| CHECK | a gentle test pull (15 N, or 5 N after Pull gently) must reach the check tension and hold it | the same question again: **Pull** or **Wait** |
 | TOW | wind in up to the tow limit and hold; with the dart close the base lowers the limit, because the line then pushes the carriage back (about 0.3 m of the line lies inside the launcher. With three springs 40 N only from 2.3 m of line, 50 N from 3.8 m. With two springs 25 N at 2 m and 34 N at 4 m. So the page must know how many springs are really fitted). Never more than two thirds of the tipping pull, 15 N without the tipping test | Start pulling, then turn the wheels slowly while the line winds in, not faster than the line (about 5 cm each second). At each hold: Take up slack or Rover free. One person watches only the rear wheels. They lift: STOP |
 | RELEASE | base stops (the gearbox holds the line), then the dart unscrews and folds (about 12 s, in firm ground up to 3 minutes) | if it is not sure that its arms are up (`pods_time_limit`), the next step asks you to go and look |
-| RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | if the dart did not say that its arms are folded: walk to it, lift it out and lay it down free, then it comes home with 5 N at most |
+| RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | if the dart did not say that its arms are folded: walk to it, lift it out and lay it down free, then it comes home with 5 N at most. Before every pull home the same question: **Pull** or **Wait** |
 | DONE | mission over; the log folder is shown | |
 
 A NO GO verdict comes before the anchor: the dart is not anchored, so it comes straight home by RETRIEVE, and the

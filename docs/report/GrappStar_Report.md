@@ -30,7 +30,7 @@ A small rover gets stuck when its wheels spin on soft ground or on a slope. A wi
 
 **The biggest limits.** Whether the drills get into the ground at all is an open question (section 7.4). The launcher weighs about 6 kg, as much as the 38 N could pull up a steep slope. And the line leaves 55 cm above the ground, so it pulls the rover forward over its front wheels. In loose sand with freely rolling wheels that give no push the calculation says that the rover tips before it moves, whatever its weight (section 7.6). The present machine is a test bench for the idea, not yet a rescue tool.
 
-**What is real so far:** a full size plastic test print of the dart before this one (v36), motor tests on a breadboard, link tests of the circuit boards, and early hand experiments. The test print showed clear faults. The present dart answers each of them (section 9) and is being printed as a plastic test build now [S1].
+**What is real so far:** a full size plastic test print of the dart before this one (v36), motor tests on a breadboard, link tests of the circuit boards, and early hand experiments. The test print showed clear faults. The present dart answers each of them (section 9) and is printed as a plastic test build, not put together yet [S1].
 
 **Close relatives exist.** In 2025 a university team working with NASA showed a rover that throws an anchor on a line and winches itself along. They measured it in sand [R1]. An older US patent application describes a launched anchor that turns upright and drills in [R2]. A patent of 1974 describes a rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out [R25]. So the basic idea is not new. This project combines known ideas in a small printed machine.
 
@@ -276,9 +276,9 @@ On 23 December a second simulation asked the harder question: what about slopes 
 
 This is the largest doubt in the dart. The arms swing round a hinge, so the arm motor cannot push a drill along its own length. Only the weight of the dart does that, and it gives about 0.2 N per drill. That is the weight of 20 g. A gentle pull on the line helps, because the tips point back: 2 N on the line gives about 1.3 N per drill, and 3 N about 1.8 N. With more than about 5 N the tips start to skate [S5].
 
-So the winch pulls gently while the dart drills. The dart should creep back by about 11 cm while the arms finish their swing [S5]. Whether 1 to 2 N are enough to start a printed drill in real soil is unknown. A test with one drill in the hand can answer this in ten minutes, so it comes first.
+So the winch pulls gently while the dart drills. The dart should creep back by about 11 cm while the arms finish their swing [S5]. Whether 1 to 2 N are enough to start a printed drill in real soil is unknown. A test with one drill in the hand can answer this in 20 minutes, so it comes first.
 
-**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A twenty minute test by hand decides it.** The two sums [S32] [S33], with 300 g on the line:
+**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A test of 20 minutes by hand decides it.** The two sums [S32] [S33], with 300 g on the line:
 
 | Ground | First sum: both drills get in | Second sum: one drill gets past the first 20 mm |
 |---|---|---|
@@ -583,7 +583,7 @@ Three drawn springs hold 15 J, and the dart flies with about 6.7 J at 7.2 m/s [S
 3. Safety glasses for everybody from the first spring on. An adult is there.
 4. The first shots use one spring and a dummy, turned by hand, with no motor and no electronics, and only once the loaded parts are the strong PPA-CF ones.
 5. The red bar fits only in the last part of the draw, from 169 mm on. Before that nobody reaches in.
-6. The line stays tied on for every shot.
+6. The line stays tied on for every shot. One exception: the plastic dummy in the first shots with the hand crank.
 7. Without power: bar in, battery off, take out the two filament pins, then empty the launcher forward with the crank [S11].
 8. The yellow plug in the motor's battery wire, outside the box, is the emergency switch: it is pulled out by a string 3 m long [S14]. The 20 A fuse in the same wire does not blow when the motor is stuck [S31].
 9. Hands stay clear of the drills and of a line under tension.
@@ -618,8 +618,8 @@ What this means for the reader:
 
 ## 15. What comes next
 
-1. Finish the plastic test build of the dart. Weigh it, and check every fit.
-2. Hold one drill in the hand and try it in garden soil. If it does not bite at a gentle push, change the tip first.
+1. Hold one drill in the hand and try it in garden soil. If it does not bite at a gentle push, change the tip first.
+2. Finish the plastic test build of the dart. Weigh it, and check every fit.
 3. Measure the springs and the wiper motor. This removes the two largest guesses in the launcher.
 4. Print the launcher in stages: launcher by hand crank with one spring, then the winch, then the motor.
 5. Do the six tests of section 11.1.

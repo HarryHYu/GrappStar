@@ -56,8 +56,9 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Garden plate at 15 % inside: hours, weight | **4 / 132 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, TODAY.md, ONE_MORNING.md |
 | Plate of the one scoop: hours, weight | **4.4 / 119 h, g** | one_scoop/TEST_SHEET.pdf, SAND_DAY.md, ONE_SCOOP.md, PLAN_HALF.md, PLAN_NO.md |
 | Small scoop for the drops: weight | **27 g** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md, SAND_DAY.md |
-| Plate of the light scoop: hours, weight | **1.7 / 59 h, g** | anchor_c/TEST_SHEET.pdf, LIGHT_SET.md |
-| Plate with three drill ends: hours, weight | **1.4 / 21 h, g** | PLAN_HALF.md |
+| Plate of the light scoop: hours, weight | **1.7 / 59 h, g** | anchor_c/TEST_SHEET.pdf |
+| Garden plate full, 100 %: hours, weight | **5.5 / 211 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf |
+| Plate with four drill ends: hours, weight | **1.9 / 58 h, g** | PLAN_HALF.md, DRILL_ENDS_TEST.md |
 | Expected: light scoop in dry sand, best, lowest, highest | **3.4 / 0.6 / 5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf, testkit/README.md |
 | Expected: one scoop in dry sand, best, lowest, highest until the stop | **5.5 / 3 / 7 kg** | prediction_one_scoop.json, SAND_DAY.md, SAND_DAY.pdf, one_scoop/TEST_SHEET.pdf |
 | Expected: dart in dry sand | **0.6 / 0.3 / 1.4 kg** | T2_pull_out.md, testkit/README.md |

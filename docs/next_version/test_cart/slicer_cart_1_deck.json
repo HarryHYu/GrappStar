@@ -1,0 +1,53 @@
+{
+ "file": "cart_1_deck_PLA.3mf",
+ "plastic": "PLA",
+ "parts": 1,
+ "moved_mm": 0.0,
+ "changed": [
+  "brim_type",
+  "layer_height",
+  "sparse_infill_density",
+  "sparse_infill_pattern",
+  "wall_loops"
+ ],
+ "program": "02.09.02.65",
+ "warnings": [],
+ "log": [],
+ "moved_in_program_mm": 0.0,
+ "time_h": 3.63,
+ "grams": 136.12,
+ "filament": "PLA",
+ "printer": "Bambu Lab X2D",
+ "nozzle": "1",
+ "gcode_says": {
+  "printer_model": "Bambu Lab X2D",
+  "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+  "print_settings_id": "0.20mm Standard @BBL X2D",
+  "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+  "filament_type": "PLA",
+  "nozzle_diameter": "0.4,0.4",
+  "layer_height": "0.28",
+  "sparse_infill_density": "100%",
+  "wall_loops": "4",
+  "brim_type": "no_brim",
+  "brim_width": "5",
+  "enable_support": "0",
+  "curr_bed_type": "Textured PEI Plate"
+ },
+ "filled": {
+  "deck": 0.991
+ },
+ "supports": {},
+ "on_the_plate_mm2": {
+  "deck": 18239.0
+ },
+ "brim": {},
+ "notes": [],
+ "printed_box": [
+  10.2,
+  40.2,
+  241.8,
+  215.8
+ ],
+ "bad": []
+}

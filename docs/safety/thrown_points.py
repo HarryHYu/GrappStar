@@ -1,6 +1,6 @@
 """Energy and energy per area of what hits first. python thrown_points.py   CALCULATED. Areas of points are GUESSED (contact in the first moment), the nose is measured in the drawing."""
 TOY, SKIN = .25, 33.                    # J/cm2: toy limit 2500 J/m2 [TIA letter quoting ASTM F963-16]; skin, lowest region mean, rubber rounds [skin study]
-ROWS = [("Today's dart, soft nose first", .255, 7.2, 4.2), ("Today's dart, one drill point first", .255, 7.2, .01), ("Fork, both points first", .133, 8.0, .02), ("Scoop, tip first", .121, 7.0, .02), ("Printed spike, wedge edge 1 x 10 mm", .255, 7.2, .10), ("The same, flat 40 mm soft cap", .255, 7.2, 12.6)]
+ROWS = [("Today's dart, soft nose first", .255, 7.2, 4.2), ("Today's dart, one drill point first", .255, 7.2, .01), ("Fork, both points first", .133, 8.0, .02), ("Scoop, tip as printed (area: team C)", .121, 7.0, .02), ("Scoop, tip filed sharp (area: team C)", .121, 7.0, .008), ("Printed spike, wedge edge 1 x 10 mm", .255, 7.2, .10), ("The same, flat 40 mm soft cap", .255, 7.2, 12.6)]
 def row(m, v, a): e = .5 * m * v * v; return e, e / a
 if __name__ == "__main__":
     for n, m, v, a in ROWS: e, d = row(m, v, a); print("%-40s %.0f g %.1f m/s %4.1f J  %6.2f cm2  %7.1f J/cm2  = %.0f x toy limit, %.2f x skin" % (n, m * 1e3, v, e, a, d, d / TOY, d / SKIN))

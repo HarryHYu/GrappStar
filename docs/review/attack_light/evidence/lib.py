@@ -11,3 +11,5 @@ T = math.radians(27); X0, WZ, ZR = -44., -24., 6.
 def to_rail(s): return s.translate((0, 0, -ZR)).rotate((0, 27, 0)).translate((X0, 0, WZ))     # deck frame -> rail frame
 def deck_xyz(x, y, z): X, Z = x-X0, z-WZ; return X*math.cos(T)-Z*math.sin(T), y, X*math.sin(T)+Z*math.cos(T)+ZR
 PIN = (-20., 6.5)
+STROKE = float(os.environ.get("STROKE", 163)); D = 241-STROKE        # 163: the short one (newest drawing); 241: the long one
+F_SP = 4+.114*(STROKE+23.8)

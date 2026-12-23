@@ -5,4 +5,4 @@ largest jump between two steps: 1.75 deg; it needs 6.75 deg at most; the hook ha
    push on the ramp, rubbing 0.3: lifts with 7.9 mm of lever (plus = opens)
    push on the ramp, rubbing 0.5: lifts with 2.4 mm of lever (plus = opens)
 holds after the repair: sled stops after 0.75 mm
-nose, 34 N on the lower 2.5 mm: 4.0 MPa of 40
+nose, 25 N on the lower 2.5 mm: 3.0 MPa of 40

@@ -1,29 +1,29 @@
 {
  "rail_rear": {
   "number": 1,
-  "grams": 88.1,
-  "hours": 3.49,
+  "grams": 86.3,
+  "hours": 3.34,
   "height": 24,
-  "bed_mm2": 11277,
-  "hanging_mm2": 240,
+  "bed_mm2": 11351,
+  "hanging_mm2": 282,
   "supports": false
  },
  "rail_front": {
   "number": 1,
-  "grams": 96.4,
-  "hours": 3.86,
+  "grams": 95.0,
+  "hours": 3.83,
   "height": 24,
   "bed_mm2": 11004,
-  "hanging_mm2": 2244,
+  "hanging_mm2": 2286,
   "supports": false
  },
  "splice": {
   "number": 2,
-  "grams": 4.4,
-  "hours": 0.32,
-  "height": 4,
-  "bed_mm2": 828,
-  "hanging_mm2": 0,
+  "grams": 4.8,
+  "hours": 0.38,
+  "height": 7,
+  "bed_mm2": 117,
+  "hanging_mm2": 711,
   "supports": false
  },
  "sled": {
@@ -38,28 +38,37 @@
  "pusher": {
   "number": 1,
   "grams": 18.8,
-  "hours": 1.09,
+  "hours": 1.1,
   "height": 18,
-  "bed_mm2": 873,
+  "bed_mm2": 868,
   "hanging_mm2": 241,
   "supports": true
  },
  "hook_block": {
   "number": 1,
-  "grams": 8.3,
-  "hours": 0.69,
+  "grams": 8.0,
+  "hours": 0.79,
   "height": 12,
-  "bed_mm2": 1472,
-  "hanging_mm2": 39,
+  "bed_mm2": 1420,
+  "hanging_mm2": 77,
   "supports": false
  },
  "hook": {
   "number": 2,
-  "grams": 7.2,
-  "hours": 0.43,
+  "grams": 6.8,
+  "hours": 0.41,
   "height": 8,
-  "bed_mm2": 663,
+  "bed_mm2": 623,
   "hanging_mm2": 0,
+  "supports": false
+ },
+ "hook_pin": {
+  "number": 1,
+  "grams": 2.4,
+  "hours": 0.14,
+  "height": 8,
+  "bed_mm2": 56,
+  "hanging_mm2": 207,
   "supports": false
  },
  "spring_pin": {
@@ -91,11 +100,11 @@
  },
  "rear_foot": {
   "number": 1,
-  "grams": 25.4,
-  "hours": 1.32,
-  "height": 33,
-  "bed_mm2": 2599,
-  "hanging_mm2": 0,
+  "grams": 44.9,
+  "hours": 2.18,
+  "height": 44,
+  "bed_mm2": 3497,
+  "hanging_mm2": 239,
   "supports": false
  },
  "front_leg": {
@@ -109,8 +118,8 @@
  },
  "winch_box": {
   "number": 1,
-  "grams": 60.6,
-  "hours": 3.15,
+  "grams": 61.6,
+  "hours": 3.2,
   "height": 32,
   "bed_mm2": 3778,
   "hanging_mm2": 181,
@@ -154,8 +163,8 @@
  },
  "line_tray": {
   "number": 1,
-  "grams": 24.7,
-  "hours": 0.89,
+  "grams": 26.8,
+  "hours": 1.07,
   "height": 19,
   "bed_mm2": 4032,
   "hanging_mm2": 0,

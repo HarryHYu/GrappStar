@@ -8,6 +8,7 @@
   python sound.py check [NAME ...]                measures the tracks and says what is wrong
   python sound.py page                            the shot in real time for the home page -> site/media/sound/shot.mp3
   NAME2 (f_pull2, g_home2 ...) is the second version of a film: it is made like the first, with the times of its own recipe in films.py if there is one
+  g_home3 shows more than g_home (the dart arrives at the rover) and has its own list of sounds in sounds/tracks.py
   python sound.py list                            names, number of pictures, what is there
 Python with numpy and scipy (look and compare: matplotlib too), for example kedge/.venv/bin/python; ffmpeg. Start it again after a film was made anew: it may be used on a film that has sound already."""
 import os, subprocess, sys, tempfile, wave
@@ -15,7 +16,7 @@ for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.env
 sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); FILM = os.path.abspath(os.path.join(HERE, "..", "film")); OUT = os.path.join(FILM, "sound")
 import numpy as np
 from sounds import cues as C, cuts as K, lib as L, measure as M, tracks as T
-SAME = dict(loop_dart="turn_dart", loop_dart_small="turn_dart", loop_shot_small="loop_shot"); LOOPS = ("turn_dart", "turn_launcher", "loop_shot") + T.CIRCLE; NAMES = list(T.FILMS) + ["cut15", "cut60", "loop_shot"]; SECOND = [n + "2" for n in T.FILMS if not n.startswith("turn")]; FILES = NAMES + SECOND + list(SAME)          # NAME2: second version of a film; its times come from its own recipe in films.py if it has one, else from the first
+SAME = dict(loop_dart="turn_dart", loop_dart_small="turn_dart", loop_shot_small="loop_shot"); LOOPS = ("turn_dart", "turn_launcher", "loop_shot") + T.CIRCLE; NAMES = list(T.FILMS) + ["cut15", "cut60", "loop_shot"]; SECOND = [n + "2" for n in T.FILMS if not n.startswith("turn")] + list(T.LATER); FILES = NAMES + SECOND + list(SAME)          # NAME2: second version of a film; its times come from its own recipe in films.py if it has one, else from the first
 SHARP = {"motor on", "sled moves", "collar in", "drum free", "release", "rubber stop", "second touch", "blow", "leg folded", "arms swing", "arms at the stop", "line tight", "arms folded", "winch pulls", "set down", "gear takes the sled", "gear rests", "tooth", "leg over", "dart at the roller", "dart in the rail", "dart seated"}          # moments that must be heard as a beginning
 
 

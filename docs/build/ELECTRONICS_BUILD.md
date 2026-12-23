@@ -114,8 +114,8 @@ Read these before every session. They are short on purpose.
    leaded solder. Ventilate.
 9. **Moving parts.** Dart: nothing within reach of the augers (cloth winds in and pulls fingers with it; use a
    printed stick or a pencil to load an auger), the leg sweeps about 115 mm over the nose. Base: the motor does not stop
-   for a finger, hands out of the gears and the rail while the battery is in; safety glasses, nobody in front and nobody
-   within 2 m beside the launcher from the moment the draw begins. Only a shot empties it.
+   for a finger, hands out of the gears and the rail while the battery is in; safety glasses, nobody in front, and the
+   free zone (15 x 10 m, see the test day card) is clear from the moment the draw begins. Only a shot empties it.
 10. **Something smells, smokes, clicks or gets hot:** pull the power at once (dart: loop plug; base: lead #2 XT60 or the
     main XT60). Do not touch the hot part. Find the cause with the power off before you try again.
 

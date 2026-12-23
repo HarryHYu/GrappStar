@@ -46,7 +46,7 @@ Read this before any hands-on step.
   dart reads IDLE on the operator page, or its loop plug is out.
   A look at the line of a drawn launcher: from 2 m away, at the side and behind the front end, or with the zoom of a phone.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
-  There is no guard over the springs: nobody within 2 m beside the launcher while it is drawn (the one person at the hand crank has a thick board between the springs and the face), look at the loops of all springs every
+  There is no guard over the springs: the free zone is 15 m long and 10 m wide (20 m long on a hard floor with three springs), and nobody is in it while the launcher is drawn, except the one person at the hand crank, with a thick board between the springs and the face, look at the loops of all springs every
   session, draw only as part of a shot. The springs are pulled a little over their rated load at full draw (40 N against 38 N): a spring that stays
   longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled**, from
   the left through both walls of the rail, into the window just in front of the sled's cross piece (there are two windows: never one behind it).

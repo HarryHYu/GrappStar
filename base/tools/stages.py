@@ -892,7 +892,7 @@ def stage5():
         ("t", [["Test", "Result"], ["1  by hand: scraping, tight places", ""], ["1  the third lever clicks 6 times", "yes / no"], ["2  levers on the screen, direction", "right at once / wires swapped"], ["3  rubber bands, 5 times", "all / what happened"],
                ["4  one spring: 5 distances, highest current", ""], ["5  two springs: 5 distances, highest current", ""], ["5  three springs: 5 distances, highest current", ""], ["How long a draw takes", "about ... s"],
                ["6  scale against screen", ""], ["How warm the motor gets after 5 shots", "cold / warm / too hot to touch"], ["Broken bits of filament, cracks, loose screws", ""]], [80, 94]),
-        ("p", "**Passed** when all six tests are good. Then the base is ready for the rover."),
+        ("p", "**Passed** when all six tests are good. Then the base is ready for the rover: `docs/rover/MOUNTING_SHEET.pdf`. Take the electronics box off first, 4 of the 11 holes for the rover are under it. And no pull with the winch before the tipping test on that sheet."),
     ]
     K.sheet(os.path.join(d, "5_all_together.pdf"), "Stage 5: all together", bl)
     return res

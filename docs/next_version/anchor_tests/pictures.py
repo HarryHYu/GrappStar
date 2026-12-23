@@ -66,5 +66,10 @@ def how_plough():
     fig, ax = plt.subplots(figsize=(9, 2.7)); ground(ax, -90, 420, 60); m = ready("flat_plough"); L = 60.; t = math.radians(35)
     B = np.array([[0, 1, 0], [-1, 0, 0], [0, 0, 1]]); R = np.array([[math.cos(t), 0, math.sin(t)], [0, 1, 0], [-math.sin(t), 0, math.cos(t)]]); T = R @ B; tip = T @ np.array([0, L, 0]); at = (-tip[0], -20 - tip[2]); draw(ax, m, COL["flat_plough"], -90, 0, at, T)
     h = T @ np.array([0, Q.PL["tow"][0], Q.PL["t"] + Q.PL["tow"][1]]); hx, hy = h[0] + at[0], h[2] + at[1]; ax.plot([hx, 200], [hy, 13], color=INK, lw=1.8); scale_and_board(ax, 200, 13, False)
-    note(ax, "press the point 2 cm in,\nrope hole toward you", (-46, 58), (-22, 12)); note(ax, "keep the cord level and low,\nwalk back 1 cm every second, 60 cm in all", (265, 48)); note(ax, "does it dig in, or skate along the top? Write it down.", (170, -32)); finish(fig, ax, "how_plough.png", (-95, 400), (-52, 74))
-if __name__ == "__main__": all_pieces(); plate_picture(); how_upright(); how_plate(); how_plough()
+    note(ax, "press the point 2 cm in,\nrope hole toward you", (-46, 58), (-22, 12)); note(ax, "keep the cord level and low,\nfirst 60 cm: it digs in. Next 60 cm: that counts", (265, 48)); note(ax, "does it dig in, or skate along the top? Write it down.", (170, -32)); finish(fig, ax, "how_plough.png", (-95, 400), (-52, 74))
+def long_screws():
+    fig, ax = plt.subplots(figsize=(9, 2.5)); T = np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]])
+    for i, n in enumerate(("long_screw_right", "long_screw_left")): draw(ax, load(n), BLUE, -90, 0, (0, -34 * i), T); ax.text(-18, -34 * i, ("right", "left")[i], ha="right", va="center", fontsize=12)
+    for d in (30, 60, 90, 120, 170): x = Q.GROUND + 170 - d; ax.plot([x, x], [-48, 12], color="#8a5a2b", lw=1, ls=(0, (4, 3))); ax.text(x, 14, f"{d} mm", ha="center", va="bottom", fontsize=8.5, color="#8a5a2b")
+    finish(fig, ax, "long_screws.png", (-50, 205), (-50, 32))
+if __name__ == "__main__": long_screws(); all_pieces(); plate_picture(); how_upright(); how_plate(); how_plough()

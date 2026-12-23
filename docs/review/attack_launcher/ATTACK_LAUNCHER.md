@@ -10,14 +10,17 @@
 |---|---|
 | by hand 1 of 7 (winch) | **Print it, but delete the drive gear first** (the only gear on the plate). The six winch parts passed every attack. This plate also shows whether your printer is exact enough for the rest (attack 5): do its checks before the next plate |
 | soft parts TPU | safe |
-| by hand 2, 3, 4, 5, 7 of 7 | safe **after** the checks of plate 1 are good |
+| by hand 3, 4, 5, 7 of 7 | safe **after** the checks of plate 1 are good, and after one screw head and one brass insert are measured |
+| by hand 2 of 7 (big deck tile) | better **WAIT**: the rim for the Jetson is exactly as long as the Jetson and must be cut open with a knife as it is |
 | by hand 6 of 7 (big gear, axle, sleeve, sled) | **WAIT**: three wrong ribs. The sled and the crank extension on it are fine |
-| motor side 1 to 4 | not touched by any finding. No hurry, they come after the hand tests |
+| motor side 1 to 4 | no fault found, but measure the computer board and the motor driver before number 4 (their box). No hurry, they come after the hand tests |
 | black plastic, file 5 | **WAIT**: axle and sleeve have the same wrong rib |
 | after motor photos, and black file 6 | wait, as the sheets already say |
 | fit test 1a, 1b (if you print it) | **WAIT**: it has the same wrong ribs |
 
-If the ruler says 6 and 2.8, the ribs are right and nothing has to wait.
+If the ruler says 6 and 2.8, the ribs are right and plate 6, black file 5 and the fit test need not wait.
+
+Other sizes that nobody has measured, and the Jetson rim on hand plate 2 that has no clearance: see `UNMEASURED.md`. Plates 2 and 6 are both waiting for one common rebuild.
 
 ## The attacks that succeeded, worst first
 

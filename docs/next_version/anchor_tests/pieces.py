@@ -86,6 +86,20 @@ def upright(n):
     return mark(s, f"{p['kg']} KG", 5.2 if head > 11 else 5.0)
 
 
+# The two long test screws of the fork idea (docs/next_version/anchor_b: thread 16, core 8, pitch 12, 95 of thread, point 12). Theirs stand on a six sided end
+# 7 mm wide and 205 high: nothing to stand on, nothing to hold. Same screw here, with a head to stand on and to turn, and a hole for a 4 mm steel rod.
+LONG = dict(d=16., core=8., pitch=12., point=12., thread=95., deep=170., rod=4.3, rod_deep=150.)
+def long_test_screw(left=False):
+    p = LONG; r, L = p["core"] / 2, p["deep"]; T = GROUND + L                                                        # T = the point
+    s = revolve([(0, 0), (11.5, 0), (12, .5), (12, 13), (r + 1, 20), (r, 21), (r, T - p["point"]), (.6, T), (0, T)])
+    a, b = T - p["point"] - p["thread"], T - p["point"] + .0; rb = lambda z: r if z < T - p["point"] else max(.6, r - (z - b) * .28)
+    s = s + thread(a, b, p["pitch"], rb, lambda z: p["d"] / 2 if z < b - 12 else r + .4 + (p["d"] / 2 - r - .4) * max(0, (b - z) / 12), load=40., lead=10., land=1.2)
+    drop = CS([[(4.5 * math.cos(t), 4.5 * math.sin(t)) for t in np.linspace(math.radians(-225), math.radians(45), 40)] + [(0, 4.5 * math.sqrt(2))]]); s = s - drop.extrude(60).translate((0, 0, -30)).rotate((90, 0, 0)).translate((0, 0, 6.5))
+    h = GROUND + p["rod_deep"]; s = s - cyl(p["rod"] / 2, -1, h, n=48) - cyl(p["rod"] / 2, h - .01, h + p["rod"] / 2, .05, 48)
+    if left: s = s.mirror((1, 0, 0))
+    return mark(mark(s, "LEFT" if left else "RIGHT", 4., (0, 5.6)), "4 KG", 4., (0, -5.6))
+
+
 def plate():
     a, t = PLATE["side"], PLATE["t"]; s = CS.square((a - 4, a - 4), True).offset(2, m3.JoinType.Round, 2, 32).extrude(t)
     for x in (-1, 1): s = s - cyl(PLATE["hole"] / 2, -1, t + 1).translate((x * PLATE["apart"] / 2, 0, 0)) - cyl(PLATE["hole"] / 2, t - .8, t + .01, PLATE["hole"] / 2 + .8).translate((x * PLATE["apart"] / 2, 0, 0))
@@ -156,11 +170,12 @@ def one(s, layer=.2):
 
 
 PLACE = dict(thick_stick=(70, 170), long_screw=(110, 170), wide_screw=(155, 170), dart_drill=(70, 125), thin_stick=(105, 125), plate=(155, 118), flat_plough=(85, 28), folded_plough=(155, 55))
+FILE2 = "LONG_SCREW_TEST_plate_PLA.3mf"
 FILE = "GARDEN_PULL_TEST_plate_PLA.3mf"
-def slice_it(fn, brim=5):
+def slice_it(fn, brim=5, walls=WALLS):
     """PrusaSlicer with the project's own settings: hours, grams, warnings, supports"""
     os.environ.setdefault("GRAPPSTAR_BUILD", "D51"); sys.path.insert(0, os.path.join(ROOT, "base")); from tools.stage_kit import SLICE_CFG, MATERIAL
-    cfg = dict(SLICE_CFG, **MATERIAL["PLA"]); cfg.update(perimeters=WALLS, fill_density=f"{FILL}%", fill_pattern="grid", layer_height=LAYER, support_material=0, brim_width=brim, brim_type="outer_only" if brim else "no_brim")
+    cfg = dict(SLICE_CFG, **MATERIAL["PLA"]); cfg.update(perimeters=walls, fill_density=f"{FILL}%", fill_pattern="grid", layer_height=LAYER, support_material=0, brim_width=brim, brim_type="outer_only" if brim else "no_brim")
     with tempfile.TemporaryDirectory() as d:
         open(d + "/c.ini", "w").write("\n".join(f"{k} = {v}" for k, v in cfg.items()) + "\n")
         r = subprocess.run(["prusa-slicer", "-g", "--load", d + "/c.ini", "--dont-arrange", "--output", d + "/o.gcode", fn], capture_output=True, text=True, timeout=600); log = r.stdout + r.stderr
@@ -177,15 +192,18 @@ def main():
     P = make(); o = dict(pieces={}); put = {}
     for n, s in P.items(): tm(s).export(f"{HERE}/stl/{n}.stl"); o["pieces"][n] = one(s); put[n] = s.translate((*PLACE[n], 0)); print(n, o["pieces"][n], flush=True)
     N = list(put); o["least_room_mm"] = round(min(put[a].min_gap(put[b], 40) for i, a in enumerate(N) for b in N[:i]), 1); assert o["least_room_mm"] > 11, o["least_room_mm"]      # two brims of 5
+    two = {"long_screw_right": long_test_screw().translate((105, 128, 0)), "long_screw_left": long_test_screw(True).translate((151, 128, 0))}; o["long_screws"] = {n: one(s) for n, s in two.items()}
+    for n, s in two.items(): tm(s.translate((-105 if "right" in n else -151, -128, 0))).export(f"{HERE}/stl/{n}.stl"); print(n, o["long_screws"][n])
+    write_3mf({n: tm(s) for n, s in two.items()}, f"{HERE}/{FILE2}")
     b = np.array([s.bounding_box() for s in put.values()]); o["on_the_bed"] = [round(float(x), 1) for x in (b[:, 0].min(), b[:, 1].min(), b[:, 3].max(), b[:, 4].max())]; assert b[:, :2].min() > 8 and b[:, 3:5].max() < 248
     fn = f"{HERE}/{FILE}"; write_3mf({n: tm(s) for n, s in put.items()}, fn)
     with tempfile.TemporaryDirectory() as d:
-        J = {"whole plate": fn}
+        J = {"whole plate": fn, "two": f"{HERE}/{FILE2}"}
         for n, s in put.items():                          # each alone, without brim and foot: what it weighs in the hand
             if n == "folded_plough": s = s.trim_by_plane((0, 0, 1), FOOT[1]).translate((0, 0, -FOOT[1]))
             J[n] = f"{d}/{n}.3mf"; write_3mf({n: tm(s)}, J[n])
-        with ThreadPoolExecutor(4) as ex: R = dict(zip(J, ex.map(slice_it, J.values(), [5] + [0] * len(put))))
-    o["slicer"] = R["whole plate"]
+        with ThreadPoolExecutor(4) as ex: R = dict(zip(J, ex.map(slice_it, J.values(), [5, 8] + [0] * len(put))))
+    o["slicer"] = R["whole plate"]; o["slicer_long_screws"] = R["two"]; print(R["two"])
     for n in P: o["pieces"][n]["grams"] = R[n]["grams"]; o["pieces"][n]["slicer_warnings"] = R[n]["warnings"]
     print(json.dumps(o["slicer"], indent=1)); print({n: q["grams"] for n, q in o["pieces"].items()}, o["least_room_mm"], o["on_the_bed"]); json.dump(o, open(f"{HERE}/checks.json", "w"), indent=1)
 if __name__ == "__main__": main()

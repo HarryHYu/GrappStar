@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 07:48 Sydney time from commit `6347232`.
+Built 2026-12-24 08:53 Sydney time from commit `69fb9a9`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -75,6 +75,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - An adult is there for the ten minute brake test and for every shot. The test day card, the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.
 - No pull with the winch on the rover before the tipping test ([`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf)): the rope pulls high up, and a light rover falls onto its nose.
 - Battery unplugged before you touch, add or move a wire. On the dart: the plug in the tail out, and never in together with the USB cable.
+- No battery cell goes into the dart before every tick of steps 1 to 4 is on [`CHECK_BEFORE_POWER.pdf`](../review/attack_wiring/CHECK_BEFORE_POWER.pdf). The plug in the tail must never go into the wide white socket beside it.
 
 ### 4. What changed that you should know
 
@@ -114,7 +115,7 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | Dart: print files, fit test sheet, building steps in pictures, run sheet (the same steps with all the details) | [`kedge/pack_v37`](../../kedge/pack_v37) |
 | Launcher: the clean set of print files and the two building sheets | [`base/print_sets`](../../base/print_sets) |
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: [`WHAT_IS_IN_EACH_FILE.pdf`](../../base/stages/WHAT_IS_IN_EACH_FILE.pdf) | [`base/stages`](../../base/stages) |
-| Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf) |
+| Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf); every dart wire at its true length, to cut on: [`KEDGE_round10_wire_cutting_sheet.pdf`](../../kedge/pack_v38/KEDGE_round10_wire_cutting_sheet.pdf) |
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |
 | Practise first: solder joints, meter, wires, on the screen | [open it](https://claude.ai/artifact/9Y5CgCco9NP8KcFaSdmUcc) |
 | Wire the dart, one wire a page, with a test for each | [open it](https://claude.ai/artifact/FuGN2Fn2k51Vdsd3LozFMX) |
@@ -1171,7 +1172,7 @@ Everything comes apart in the reverse order of the steps. These five wear out fi
 
 The dart is the KEDGE v37. It is built from three documents:
 
-- **KEDGE v37 run sheet** (`kedge/pack_v37/KEDGE_v37_run_sheet.pdf`, a separate PDF: print it alongside this guide): the fit
+- **KEDGE v37 run sheet** (`kedge/pack_v38/KEDGE_round10_run_sheet.pdf`, a separate PDF: print it alongside this guide): the fit
   coupon, printing, every assembly step in order, taking it apart, the wire cut list, first power-up, motor direction
   test.
 - **`docs/build/ELECTRONICS_BUILD.md`** (also as PDF): soldering skills, the pad to pad wiring table, a meter check
@@ -1191,7 +1192,7 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
    (its steps 4.1 to 4.5, electronics guide step D6). **No battery cells yet.**
 5. Wire both decks on the bench, held apart by the tray racks: the lower deck's own ends first, then the upper deck (run sheet step 4.6, electronics guide
    steps D7 to D10). Meter check, then power them once on the bench supply (D11).
-6. Only now the two battery cells, their soft clamps and the voltage check (4.7, 4.8). From here on the 3-pin socket and the battery board are live: tape over them,
+6. Only now the two battery cells, each with a ring of Kapton round its button, their soft clamps and the voltage check (4.7, 4.8). From here on the 3-pin socket and the battery board are live: tape over them,
    loop plug out. Then both decks slide in from the tail together and the last joints are made (4.9, 4.10).
 7. **First power in the dart and the direction test of the two right-angle motors (4.11), then the flat sides of the motor stubs (4.12): lid, covers and tail cover are still
    off**, nothing is on the motor shafts. Then the two round shafts and the drills, their wires pulled in and soldered from above (4.13 to 4.15).
@@ -1208,7 +1209,7 @@ Power loop plug OUT before any wire moves, before USB goes in, and whenever the 
 ### KEDGE dart wiring (firmware v4.7, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
-`docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v37/wire_cut_list.csv`: 48 wires, 47 of them laid
+`docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v38/wire_cut_list.csv`: 48 wires, 47 of them laid
 through the dart, number 16 is the diode's own lead at the XIAO. The wire numbers below are its numbers. All are fitted on the first build; only the
 camera's three (20 to 22) may stay out.
 
@@ -1223,7 +1224,8 @@ camera's three (20 to 22) may stay out.
    Joints on a board get none. Keep the iron off the PLA.
 4. After each solder joint, tug the wire gently. It must not move.
 5. **The cells go in late**: after both decks are wired, metered and powered once on the bench supply. From then on the BMS and the 3-pin charge
-   socket are live, also with the power loop plug out: tape over both, and touch only the pads you are told to.
+   socket are live, also with the power loop plug out: tape over both, and touch only the pads you are told to. On a cell only the button is plus,
+   the rim round it is minus: a ring of Kapton lies over the rim (`docs/build/ELECTRONICS_BUILD.md`, D12).
 
 #### Pins
 
@@ -1272,7 +1274,7 @@ Motors to drivers:
   board, wire 13 comes from IN- instead.
 - MP1584 set to **5.04 V before anything is connected to it**. Its OUT+ goes through the Schottky diode (stripe toward
   the XIAO) to the XIAO 5V pad (15, 16).
-- **The capacitor (470 to 1000 uF) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
+- **The capacitor (470 to 1000 uF, the largest that fits its cup) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
   minus), not across the MP1584 output: it keeps the XIAO running through a short break in the battery contact. Its two wires (28 AWG)
   are soldered to its legs **before** it goes into its cup; they hang out of the tail at the right until both decks are in.
 - Deck 2's sides: the deploy motor's wires 39, 40 lie on the RIGHT of the MP1584 (with wire 9), the leg motor's 41, 42 cross over in front of
@@ -1295,7 +1297,8 @@ Motors to drivers:
 | 27 | XIAO GND | INA219 GND |
 | 28 | INA219 GND | BNO085 GND |
 
-- 3-pin charge socket at the tail face, right: bench only, its pins are the bare cells.
+- 3-pin charge socket at the tail face, right: bench only, its pins are the bare cells. A cap sits on it, except for charging and measuring. **The power loop plug never goes in
+  there: it would short a cell.** Try that once before the cells go in (ELECTRONICS_BUILD, D6).
 - **The pack must read 6.8 to 8.4 V** (3.4 to 4.2 V a cell). **Under 7.4 V: charge first.**
 - **INA219 marking.** The large resistor must read **R100** (0.1 ohm). R010 or R050 makes every current read 10 or 2
   times too low, and the motor stops would never trip: do not fit such a board.
@@ -1393,7 +1396,7 @@ changing a sign in the firmware.
 ### Dart wire cut list
 
 
-*From `kedge/pack_v37/wire_cut_list.csv`:*
+*From `kedge/pack_v38/wire_cut_list.csv`:*
 
 | # | from | to | colour | gauge | cut length mm | note | route |
 |---|---|---|---|---|---|---|---|
@@ -1405,22 +1408,22 @@ changing a sign in the firmware.
 | 6 | BMS B+ | Charge socket pin 3 (JST-XH 3-pin, right, tail face) | red | 26 AWG | 90 |  | bms_r > win_rL > sockR |
 | 7 | BMS P+ | Power loop socket pin 1 (JST-XH 2-pin, left, tail face) | red | 22 AWG | 75 | the shorting plug is the ON switch | bms_r > win_rL > sockL |
 | 8 | Power loop socket pin 2 | MP1584 IN+ | red | 22 AWG | 180 | round behind the rear bulkhead to the right, forward on the RIGHT beside the cells, up over the front bulkhead (never over the cells: they go in later) | sockL > corR_r > corR_f > over_bh_R > mp |
-| 9 | MP1584 IN+ (same pad) | INA219 VIN+ | red | 26 AWG | 105 | the buck taps before the shunt; back along the MP1584's right edge, across between the two boards to the LEFT and down the long window (round 7: 26 AWG, all the motors together take under 2 A) | mp > win_dL > ina |
-| 10 | INA219 VIN- | DRV#1 VM (marked VIN) | red | 26 AWG | 60 | motor supply, 6.8 to 8.4 V; up the long LEFT window, straight across the top of DRV#1 to its right row | ina > win_dL > drv1 |
+| 9 | MP1584 IN+ (same pad) | INA219 VIN+ | red | 26 AWG | 120 | the buck taps before the shunt; back along the MP1584's right edge, across between the two boards to the LEFT and down the long window (round 7: 26 AWG, all the motors together take under 2 A) | mp > win_dL > ina |
+| 10 | INA219 VIN- | DRV#1 VM (marked VIN) | red | 26 AWG | 70 | motor supply, 6.8 to 8.4 V; up the long LEFT window, straight across the top of DRV#1 to its right row | ina > win_dL > drv1 |
 | 11 | DRV#1 VM (marked VIN) | DRV#2 VM (marked VIN) | red | 26 AWG | 50 | deck 2 neighbours | drv1 > drv2 |
 | 12 | BMS P- | MP1584 IN- | black | 22 AWG | 70 | main ground | bms_f > win_fL > over_bh_L > mp |
-| 13 | MP1584 OUT- | DRV#1 GND | black | 26 AWG | 65 | the MP1584's two minus pads are joined on the board (check: meter beeps IN- to OUT-) | mp > drv1 |
-| 14 | DRV#1 GND | DRV#2 GND | black | 26 AWG | 50 |  | drv1 > drv2 |
+| 13 | MP1584 OUT- | DRV#1 GND | black | 26 AWG | 70 | the MP1584's two minus pads are joined on the board (check: meter beeps IN- to OUT-) | mp > drv1 |
+| 14 | DRV#1 GND | DRV#2 GND | black | 26 AWG | 55 |  | drv1 > drv2 |
 | 15 | MP1584 OUT+ (5.04 V) | Schottky anode (diode stripe toward the XIAO) | orange | 24 AWG | 120 | set and check 5.04 V BEFORE connecting; 1N5817 or SS14 in heat shrink, at the XIAO end | mp > xiao_5v |
 | 16 | Schottky cathode (stripe) | XIAO 5V | orange | 24 AWG | 30 | keep it short: the diode sits on the XIAO's 5V pad | xiao_5v > xiao_5v |
 | 17 | MP1584 OUT- | XIAO GND | black | 24 AWG | 125 |  | mp > xiao_5v |
-| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 90 | down through deck 2's left window | mp > win_dL > vtx |
+| 18 | MP1584 OUT+ | VTX 5V in | orange | 26 AWG | 85 | down through deck 2's left window | mp > win_dL > vtx |
 | 19 | MP1584 OUT- | VTX GND | black | 26 AWG | 75 |  | mp > win_dL > vtx |
 | 20 | VTX 5V in (same pad) | Camera + (red) | orange | 28 AWG | 115 | these three may stay out on the first build (18 and 19 go in): fit the camera, do not wire it yet; over the front bulkhead on the right, beside the carrier, through the camera hole | vtx > over_bh_R > side_fb_R > cam |
 | 21 | VTX GND (same pad) | Camera - (black) | black | 28 AWG | 125 |  | vtx > over_bh_R > side_fb_R > cam |
 | 22 | Camera video (yellow) | VTX video in | yellow | 28 AWG | 130 |  | vtx > over_bh_R > side_fb_R > cam |
 | 23 | XIAO 3V3 | DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN) | red/white | 28 AWG | 100 | wakes the driver; first the meter in ohms: SLP to VIN 10 kilohm or more, or OL (WIRING.md step B6) | xiao > drv1 |
-| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 55 |  | drv1 > drv2 |
+| 24 | DRV#1 SLP | DRV#2 SLP | red/white | 28 AWG | 50 |  | drv1 > drv2 |
 | 25 | XIAO 3V3 | INA219 VCC | red/white | 28 AWG | 70 | down the short RIGHT window | xiao > d2r_R > ina |
 | 26 | INA219 VCC | BNO085 VIN | red/white | 28 AWG | 55 | deck 1 neighbours | ina > bno |
 | 27 | XIAO GND | INA219 GND | black | 28 AWG | 75 | down the short RIGHT window | xiao > d2r_R > ina |
@@ -1437,12 +1440,12 @@ changing a sign in the firmware.
 | 38 | XIAO D9 | DRV#2 AIN2 (only AIN2: NO bridge to BIN2) | grey | 28 AWG | 65 | drills | xiao > drv2 |
 | 39 | DRV#1 AOUT1 | Deploy N20 + (red) | red | 28 AWG | 110 | v37: over the front bulkhead, down the right channel, across and down the lead passage behind the holder, forward under the cradle's front wall to the end-cap tabs (never across the belly hooks) | drv1 > edge_fR > over_bh_R > chan_R > pass_x > pass_dn > deploy_tabs |
 | 40 | DRV#1 AOUT2 | Deploy N20 - (black) | black | 28 AWG | 125 |  | drv1 > edge_fR > over_bh_R > chan_R > pass_x > pass_dn > deploy_tabs |
-| 41 | DRV#1 BOUT1 | Leg N20 + (red) | red | 28 AWG | 180 | v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack). On deck 2: cross to the LEFT in front of the deck, back along the MP1584's left edge, across between the two boards to DRV#1 (six wires do not fit on the right) | drv1 > edge_fL > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs |
-| 42 | DRV#1 BOUT2 | Leg N20 - (black) | black | 28 AWG | 190 |  | drv1 > edge_fL > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs |
+| 41 | DRV#1 BOUT1 | Leg N20 + (red) | red | 28 AWG | 175 | v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack). On deck 2: cross to the LEFT in front of the deck, back along the MP1584's left edge, across between the two boards to DRV#1 (six wires do not fit on the right) | drv1 > edge_fL > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs |
+| 42 | DRV#1 BOUT2 | Leg N20 - (black) | black | 28 AWG | 185 |  | drv1 > edge_fL > over_bh_R > chan_R > pass_x > carrier_slot > leg_tabs |
 | 43 | DRV#2 AOUT1 | Drill motor RIGHT + (red) | red | 28 AWG | 155 | deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire) | drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R |
 | 44 | DRV#2 AOUT2 | Drill motor RIGHT - (black) | black | 28 AWG | 160 |  | drv2 > run_R > loopa_R > loopb_R > slot_R > armx_R > term_R |
 | 45 | DRV#2 AOUT1 (same pad as the RIGHT red) | Drill motor LEFT - (black)  SWAPPED | black | 28 AWG | 170 | reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35) | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
-| 46 | DRV#2 AOUT2 (same pad as the RIGHT black) | Drill motor LEFT + (red)  SWAPPED | red | 28 AWG | 175 |  | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
+| 46 | DRV#2 AOUT2 (same pad as the RIGHT black) | Drill motor LEFT + (red)  SWAPPED | red | 28 AWG | 170 |  | drv2 > run_L > loopa_L > loopb_L > slot_L > armx_L > term_L |
 | 47 | Capacitor + (long leg, 470 to 1000 uF) | XIAO 5V (the Schottky's cathode side) | orange | 28 AWG | 65 | solder it to the leg BEFORE the capacitor goes into its cup; out to the RIGHT past the rope block, hanging out of the tail; after the decks are in, up behind them to the XIAO. On the XIAO side of the Schottky: it holds the XIAO up through a cell-contact bounce | cap > tail_ch > tail_up > xiao_5v |
 | 48 | Capacitor - (striped leg) | XIAO GND | black | 28 AWG | 65 | as 47 | cap > tail_ch > tail_up > xiao_5v |
 
@@ -1530,7 +1533,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse). There are no cells in the dart yet: 
    With the board fitted you can also check it in step 4: the drill pair free current must read about 60 to 70 mA, not
    about 6 or 30.
 1. Meter the supply. Open dart, plug in: from the MP1584's IN+ pad (red probe) to its IN- pad (black), both at the front of the upper deck. Closed dart,
-   before you put the plug in: pin 3 to pin 1 of the charge socket. Compare with
+   before you put the plug in: pin 3 to pin 1 of the charge socket (red lead in the V socket of the meter; then the cap back on). Compare with
    `rail` on the page: within 0.15 V (the INA219 reads after its shunt, so `rail` can be a few tens of mV lower). Write
    both down.
 2. With nothing running, `current` reads 0 to 5 mA (the INA219 sees the motor rail only).
@@ -1543,7 +1546,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse). There are no cells in the dart yet: 
 Pass: INA219 ok, rail agrees with the meter. If `INA219 MISSING`: battery unplugged, check D4/D5 and 3V3/GND to the
 INA219. Then, with the plug out, plug in USB: Serial Monitor `z` must list 0x40.
 
-5. **A bump must not switch it off** (on the dart's own cells, open dart, motors idle). Lift the rear cell off its contact for a moment with a plastic
+5. **A bump must not switch it off. Do this before the first flight** (on the dart's own cells with their Kapton rings, ELECTRONICS_BUILD D12; open dart, motors idle). Lift the rear cell off its contact for a moment with a plastic
    stick, five times. Each time the board starts again by itself: the page comes back within about 10 s. This is what a hard landing can do.
    If it stays dark until you wake the battery board (`docs/build/ELECTRONICS_BUILD.md` section 4.11): write it down and do not fly it yet.
 
@@ -1691,7 +1694,8 @@ armed dart can start the auto sequence by itself after a knock.
 #### Step 9. Anchor and release on soil (closed dart)
 
 1. **Battery unplugged.** Leg and pods folded. Lay the dart on the damp soil, belly down, nose clear of the tray wall. Plug in.
-2. Page: press `AUTO anchor`. This is what you should see:
+2. Page: press `AUTO anchor`. **Does the WiFi break off now? Hands off:** the dart goes on to its end by itself. Wait until it has been still for one minute, then connect again.
+   This is what you should see:
    - `auto: upright (tilt N deg)` (no righting). The pods start to swing down and stop for a moment at about 10 deg while
      the drills come up to speed.
    - **The tail lifts off the ground, up to about 26 deg.** That is normal: the pods stand the dart up on its drill tips.
@@ -1840,8 +1844,7 @@ Why it is laid out this way:
 - The ESP32 takes power only from USB. It never connects to the LiPo directly. Its ground meets battery minus
   through the BTS7960 GND wire (needed so the logic signals have a reference). There is a second
   ground path through USB, the Jetson and its barrel lead, so if the BTS7960 B- screw came loose the wiper current
-  would try to return through the thin GND jumper and the USB cable. Keep the B- screw tight (tug test) and never
-  run the wiper with B- disconnected.
+  would try to return through the thin GND jumper and the USB cable. The two tests for it are in section 4, steps 10 and 11. Never run the wiper with B- disconnected.
 - The wiper and the Jetson share the pack. A blocked motor (12 A or more) makes the pack voltage sag; with a low pack
   that sag can brown out the Jetson. Charge the pack when it reads 3.6 V per cell at rest (10.8 V).
 
@@ -1870,8 +1873,8 @@ Gauges assume runs under 0.5 m. 14 AWG carries what the motor takes when it is b
 Before you start: the pull-down and divider resistors are fitted as in firmware/base/WIRING.md (10 k from R_EN to
 GND, 10 k from L_EN to GND, the IS divider, the battery divider). The wiper motor is
 disconnected from the BTS7960 for this first power-on. If the base electronics already passed firmware/base/WIRING.md
-Part C on the bench (the normal order of work), the motor may stay connected (nothing moves without a command): skip
-step 10. If the Jetson is still on its wall supply: in step 7 skip the barrel plug (plug only the ESP32 USB into the
+Part C on the bench (the normal order of work), the motor may stay connected (nothing moves without a command): of
+step 10 do only the test of the B- screw. If the Jetson is still on its wall supply: in step 7 skip the barrel plug (plug only the ESP32 USB into the
 Jetson, battery out), and in step 8 expect only the RC832 and ESP32 LEDs. Multimeter ready.
 
 1. Battery unplugged. Jetson barrel plug and ESP32 USB cable unplugged. Pull both fuses (20 A and 10 A) and the
@@ -1898,15 +1901,17 @@ Jetson, battery out), and in step 8 expect only the RC832 and ESP32 LEDs. Multim
    Jetson is up.
 9. On the Jetson, in `~/GrappStar/jetson`: `python3 -m grappstar base ping` (expect `"ok": true`), then
    `python3 -m grappstar base monitor`. Check `vbat` in telemetry matches the meter within 0.3 V.
-10. Unplug the battery. Connect the wiper motor to BTS7960 M+ / M-. Check the B- screw is tight. Plug the battery in.
-    Nothing moves until a command is sent.
+10. Unplug the battery. Connect the wiper motor to BTS7960 M+ / M-. **Pull the USB cable out**, open the yellow plug of lead #2 and meter on beep: screw B- to the plug's minus contact.
+    (With USB in it can beep through the computers, also when the black wire is loose.) Tug the wire. USB in, yellow plug in, battery in. Nothing moves until a command is sent.
+11. In the first short run of the motor, one hand on the yellow plug: meter on volts, screw B- to the black contact in the battery's small white plug. **Under 0.1 V.** More: a bad
+    screw or plug, yellow plug out.
 
 Emergency stop: send `estop`. If that does not stop it, pull lead #2's XT60 (or its 20 A fuse): that kills the
 motor and leaves the Jetson running. A drawn launcher stays drawn until a shot, also with the power off. Pull the main battery plug
 only if that is not enough.
 
 Shut-down order (every time): `estop`, then `sudo shutdown now` on the Jetson and wait for its LED to go off, then
-unplug the battery.
+unplug the battery. Never leave it plugged in: nothing stops the Jetson from emptying it.
 
 #### 5. Rules
 
@@ -1914,9 +1919,9 @@ unplug the battery.
 - Battery unplugged before you plug the ESP32 into the Mac. Flash from the Mac; battery out is enough, the
   wiring can stay on the board (firmware/base/README.md).
 - Charge the LiPo when it reads 3.6 V per cell at rest (10.8 V). Never run it below 3.3 V per cell under load (9.9 V); the
-  firmware reports `vbat`.
+  firmware reports `vbat`. Under 9.0 V at rest: do not recharge it.
 - On the dart, never put 3V3 on a DRV8833 pad called VIN, VCC or VM: on these carriers that is the motor supply.
-- Dart: power loop plug out whenever a wire moves or USB is plugged in (the dart run sheet rule).
+- Dart: power loop plug out whenever a wire moves or USB is plugged in (the dart run sheet rule). It never goes into the 3-pin charge socket: that socket wears a cap.
 - The VTX on the dart must have its antenna on before it is powered.
 
 
@@ -3812,7 +3817,7 @@ shows a placeholder; re-run the script after it lands.
 | `base/stages/plates.json` | cad (test stages of the base, base/tools/stages.py) | yes |
 | `base/out/d51/BOM.md` | cad (parts list of the base) | yes |
 | `base/out/d51/physics/d51_physics.json` | physics (D51) | yes |
-| `kedge/pack_v37/KEDGE_v37_run_sheet.pdf` | dart v37 pack | yes |
+| `kedge/pack_v38/KEDGE_round10_run_sheet.pdf` | dart v37 pack | yes |
 | `firmware/base/WIRING.md` | fw-base | yes |
 | `firmware/base/README.md` | fw-base | yes |
 | `firmware/base/CALIBRATION.md` | fw-base | yes |
@@ -3826,7 +3831,7 @@ shows a placeholder; re-run the script after it lands.
 
 
 Print separately: the sheets of the base's stages (`base/stages`, one PDF in each folder, the same text as section 5), the dart run sheet
-(`kedge/pack_v37/KEDGE_v37_run_sheet.pdf`) and the electronics guide `docs/build/ELECTRONICS_BUILD.pdf`.
+(`kedge/pack_v38/KEDGE_round10_run_sheet.pdf`) and the electronics guide `docs/build/ELECTRONICS_BUILD.pdf`.
 
 Printable one-pagers next to this guide: `docs/build/START_HERE.md`, `Wiring_Cheat_Sheet_Base.pdf`,
 `Wiring_Cheat_Sheet_Dart.pdf`, `Commands_Cheat_Sheet.pdf`, `MEASURE_RESULTS.pdf` (fill-in).

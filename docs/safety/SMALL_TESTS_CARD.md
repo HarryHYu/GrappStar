@@ -29,7 +29,7 @@ For the tests **without springs and without the launcher**. Most of them are as 
 | Sand, scoop and flat plough | scoop **7 kg**, plough **3 kg** | the scoop jumps out of the sand toward you |
 | Printed cart of 2, 3, 5 kg | hard ground **3.5, 5.5, 9 kg**. In sand: 2 kg cart **6 kg**, 5 kg cart **15 kg** | it tips forward and the bottles fall |
 | Kitchen table | grams only | salt in the eyes |
-| Hand winch on a cart | **not yet: its sheet is being changed** | crank hits your knuckles when you let go, cart tips |
+| Hand winch on a cart | **5 kg**, pencil holds the crank only up to **3 kg** | crank hits your knuckles when you let go, cart tips |
 <!-- end of stop kilos -->
 
 ## During

@@ -35,4 +35,4 @@ Found while writing `fix_it.html`. On each of these the page says so and ends wi
 
 ## What could not be checked
 
-Nothing here was tried on a real dart or launcher: none is finished. The page was tested in Chromium at 360 and 320 px, not on a real iPhone or Android phone. The file preview of a phone may not run the page: open it in a browser.
+The words on the page were compared with the sheets of 24 December 2026. Nothing here was tried on a real dart or launcher: none is finished. The page was tested in Chromium at 360 and 320 px, not on a real iPhone or Android phone. The file preview of a phone may not run the page: open it in a browser.

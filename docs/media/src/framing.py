@@ -40,7 +40,8 @@ def main():
                 if only and not any(q in o.name for q in only): continue
                 p = pts(o); q = F.project(cam, p, W, H) / [W, H]
                 if len(q) < len(p): q = np.vstack([q, [[-9, -9]]])                                           # something is behind the camera
-                if still: z0, z1, cx, cy = still; u = i / (n - 1); z = z0 + (z1 - z0) * (0.35 * u + 0.65 * F.ease(u)); q = (q - (1 - 1 / z) * np.array([cx, cy])) * z
+                if still == "shots": x, y, z = fr.shots.window(i); q = (q - [x, y]) / z
+                elif still: z0, z1, cx, cy = still; u = i / (n - 1); z = z0 + (z1 - z0) * (0.35 * u + 0.65 * F.ease(u)); q = (q - (1 - 1 / z) * np.array([cx, cy])) * z
                 m = np.r_[q.min(0), 1 - q.max(0)] * 100; rows.setdefault(k, {}); r = rows[k]; r[i] = np.minimum(r[i], m) if i in r else m
     for k, r in rows.items():
         A = np.array(list(r.values())); I = np.array(list(r)); j = A.argmin(0); bad = I[(A < 0).any(1)]; run = []

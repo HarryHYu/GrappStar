@@ -1,10 +1,30 @@
-# Dart firmware report (kedge-dart-v4.7, dart v37, 23 Dec 2026)
+# Dart firmware report (kedge-dart-v4.8, dart v37, 23 Dec 2026)
 
 How it was tested, what was decided, what is still a guess. The documents to work with are README.md, WIRING.md,
 BENCH_TEST.md, API.md and FAILURE_MODES.md. Reports on older darts (v29 to v35) are in git history.
 
 On real hardware so far: v4.4 booted on the bare XIAO on 12 Dec 2026 and answered over its WiFi. No motor, sensor or battery
 has been driven by this firmware yet.
+
+## What is new in v4.8
+
+A new simulation let the real program 4.7 stand the dart up on slopes, bumps and stones (`kedge/sim_righting/ground_check/REPORT.md`).
+On a slope of about 8 deg or more it often gave up although the dart lay well on its belly. The program measures the tilt against
+gravity, so on a 15 deg slope a dart that lies still reads 15. The arms pushed on, lifted the tail, and the program saw "not upright".
+
+- **The turn counts, not only the tilt.** A dart on its flank is 53 deg away from its belly, on any slope. Now the arms swing for
+  about half of their way first. Then the dart is upright when it has turned by 35 deg or more and the tilt is under 30.
+- **Noise.** The sensor sits in a shaking dart. A first idea (stop when the tilt grows again by 3 deg after its lowest reading) was
+  thrown away: one wrong reading could have stopped the arms too early. The new rule keeps no lowest reading, and all of it must
+  hold for 0.1 s.
+- **The leg may push for 3 s at its stall** (was 1.5), so a leg motor 30 % weaker still lifts the dart in the simulation. The heat
+  is worked out by hand next to the number (`legStallMs` in `kedge_logic.h`).
+- **Left as it is:** after an arm roll on a slope of more than 5 deg the warning `tail_up` comes even when the tail is down. A rule that
+  guessed the slope was tried and thrown away: in the fuzz test it hid real raised tails (27 in 1000 runs).
+
+One old test got another number: "the hold sags back to 16 deg" now uses a slower roll (1700 instead of 1300), because the arms
+swing further before they may stop. In the fuzz test the leg may stand at its stall for 6 s
+instead of 3 (one low current reading starts its 3 s again; the longest seen was 5.2 s).
 
 ## What is new in v4.7
 
@@ -51,13 +71,19 @@ characters of the sketch's queue.
 
 | What | Result |
 |---|---|
-| Logic checks with a model of motors, soil and battery | 364 of 364 |
-| Fuzz: random keys, commands, faults and soils, 12 rules checked at every step | no rule broken |
+| Logic checks with a model of motors, soil and battery | 416 of 416 |
+| Fuzz, short run (2 x 1000 runs): random keys, commands, faults and soils, 12 rules checked at every step | no rule broken |
+| Fuzz, long run (25 seeds x 8000 runs) | 22 seeds pass. Seeds 1, 8 and 13 break one rule once each, and 4.7 does exactly the same there (see below) |
 | Replays of runs that failed in the past | pass |
-| The real sketch in a simulator, over HTTP | 16 of 16 |
+| The real sketch in a simulator, over HTTP | 19 of 19 |
 | The Jetson's own dart client against that simulator | 10 of 10 |
-| The control page in a real browser (Chromium) | 12 of 12 |
-| Compile for the XIAO ESP32S3 (esp32 core 3.3.12) | 1,026,579 bytes (30 %), RAM 70,916 bytes (21 %), no warnings |
+| The control page in a real browser (Chromium) | 13 of 13 |
+| Compile for the XIAO ESP32S3 (esp32 core 3.3.12) | 1,028,763 bytes (30 %), RAM 70,996 bytes (21 %), no warnings |
+
+**Still open, found by the long fuzz run, in 4.7 and 4.8 alike:** after someone drove the arms, the leg and the drills together by hand at a
+changed speed and then pressed `/auto`, one run in 200,000 ended `ANCHORED` with "arms on the stops" while they stood at about 25 deg
+(seed 13, episode 3564). So after driving the arms by hand: fold them with `!` until they stop before the next shot. The other two:
+a release that stops with `PODS_JAM` (seed 1, episode 1652), and a tail 11 deg up without the warning after a chaos run (seed 8, episode 7534).
 
 ## Decisions
 

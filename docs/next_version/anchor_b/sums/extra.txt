@@ -1,0 +1,36 @@
+== bending of one 4 mm steel rod (whole anchor in, load shared equally), by the soil balance of way A, line 6 mm above the ground
+   settled loam: pull 30 N on one rod: 1.26 N m, 200 MPa (cheap drill rod or spring wire yields above about 500: from memory)
+   settled loam: pull 40 N on one rod: 1.68 N m, 267 MPa (cheap drill rod or spring wire yields above about 500: from memory)
+   firm lawn: pull 30 N on one rod: 1.16 N m, 184 MPa (cheap drill rod or spring wire yields above about 500: from memory)
+   firm lawn: pull 40 N on one rod: 1.54 N m, 246 MPa (cheap drill rod or spring wire yields above about 500: from memory)
+   twist .18 N m: 14 MPa in the rod; gear teeth: 12 N at most, 15 MPa in a printed tooth root (3 wide, 1.9 thick) if one motor carries all
+   printed thread, one turn carries 10 N at 2.5 mm: 0.7 MPa
+== stays up after landing? tipping moment of its weight, leaning 22 deg, against the soil (way B), both prongs, times; and side pull of the line at the plate that throws it over
+   dry sand      safety 9.2 / 17.9 (worst tenth / middle), line pull it stands 4.7 / 9.1 N
+   damp sand     safety 1.2 / 2.2 (worst tenth / middle), line pull it stands 0.6 / 1.1 N
+   dug bed       safety 2.8 / 4.4 (worst tenth / middle), line pull it stands 1.4 / 2.2 N
+   settled loam  safety 1.1 / 1.6 (worst tenth / middle), line pull it stands 0.6 / 0.8 N
+   firm lawn     safety 1.3 / 1.7 (worst tenth / middle), line pull it stands 0.7 / 0.9 N
+== hammer: sliding part 59 g, rods and screws 73 g, 1.2 m/s, share of a blow that drives the rods: 45 % (bounce 0), 50 % (bounce 0.3), 59 % (bounce 0.5) (pile formula). 3 blows a turn need 0.019 N m
+== ways to hold, one anchor, middle N by way A / way B: dry loose sand, dry firm sand, damp sand, dug loose bed, settled moist loam, firm or rooted lawn
+   one screw 61 mm deep-in, like one of today's       1/  1     2/  2     8/  3     9/  4    25/ 10    59/ 21
+   one screw 170 mm, upright                          8/  9    16/ 13    36/ 19    37/ 18    94/ 40   215/ 82
+   one screw 170, leans 22 to the rover               6/  8    11/ 13    21/ 18    23/ 17    57/ 40   125/ 83
+   one screw 170, leans 22 away (swinging arms)       8/  9    20/ 14    49/ 20    49/ 19   137/ 43   319/ 90
+   7 mm rod 170 with a 35 mm plate low down           5/  4     9/  6    16/  9    17/ 10    41/ 23    87/ 48
+== launcher: 4.2 J in the dart, 7.9 J in the springs (today 14.8)
+   winch motor, 25 mm class, for 80 N on a 20 mm drum       105 g G
+   drum, plates, ratchet, line 10 m, low roller             130 g G
+   computer board, driver, wires, box                       110 g G
+   two aluminium rails 15 x 15 x 1.5, 40 cm                  92 g C
+   sled                                                      45 g G
+   two of today's springs                                    95 g C
+   ends, stops, muzzle, trigger                             130 g G
+   tilt hinge with servo                                    120 g G
+   sum 827 g, with 20 % reserve 992 g, with dart 960 / 1125 g
+   dry sand      hold 17 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 2.6 kg; 15 degrees loose (0.3): 3.2 kg
+   damp sand     hold 27 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 4.0 kg; 15 degrees loose (0.3): 4.9 kg
+   dug bed       hold 28 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 4.3 kg; 15 degrees loose (0.3): 5.3 kg
+   settled loam  hold 56 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 8.4 kg; 15 degrees loose (0.3): 10.3 kg
+   firm lawn     hold 48 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 7.2 kg; 15 degrees loose (0.3): 8.9 kg
+   line drum on the screw heads (the pull turns the screws, 8 mm radius): needs 20 N on each line in loam while the thread still has to feed

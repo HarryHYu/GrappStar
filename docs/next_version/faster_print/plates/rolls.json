@@ -1,0 +1,182 @@
+[
+{
+"file": "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 8.9,
+"g": 370.3
+},
+{
+"file": "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 10.65,
+"g": 364.4
+},
+{
+"file": "1_launcher_by_hand_PLA_2_of_7.3mf",
+"roll": "Bambu PLA Basic",
+"h": 7.59,
+"g": 560.9
+},
+{
+"file": "1_launcher_by_hand_PLA_2_of_7.3mf",
+"roll": "Generic PLA",
+"h": 11.55,
+"g": 552.0
+},
+{
+"file": "1_launcher_by_hand_PLA_3_of_7.3mf",
+"roll": "Bambu PLA Basic",
+"h": 4.35,
+"g": 245.4
+},
+{
+"file": "1_launcher_by_hand_PLA_3_of_7.3mf",
+"roll": "Generic PLA",
+"h": 5.8,
+"g": 241.5
+},
+{
+"file": "1_launcher_by_hand_PLA_4_of_7.3mf",
+"roll": "Bambu PLA Basic",
+"h": 4.33,
+"g": 245.7
+},
+{
+"file": "1_launcher_by_hand_PLA_4_of_7.3mf",
+"roll": "Generic PLA",
+"h": 5.76,
+"g": 241.8
+},
+{
+"file": "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 11.86,
+"g": 558.1
+},
+{
+"file": "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 14.78,
+"g": 549.3
+},
+{
+"file": "1_launcher_by_hand_PLA_6_of_7_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 8.98,
+"g": 361.3
+},
+{
+"file": "1_launcher_by_hand_PLA_6_of_7_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 10.6,
+"g": 355.6
+},
+{
+"file": "1_launcher_by_hand_PLA_7_of_7_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 10.02,
+"g": 512.9
+},
+{
+"file": "1_launcher_by_hand_PLA_7_of_7_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 12.76,
+"g": 504.8
+},
+{
+"file": "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 5.91,
+"g": 324.5
+},
+{
+"file": "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 7.78,
+"g": 319.3
+},
+{
+"file": "3_launcher_motor_side_PLA_2_of_4_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 5.75,
+"g": 318.4
+},
+{
+"file": "3_launcher_motor_side_PLA_2_of_4_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 7.62,
+"g": 313.3
+},
+{
+"file": "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 6.98,
+"g": 318.9
+},
+{
+"file": "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 8.58,
+"g": 313.8
+},
+{
+"file": "3_launcher_motor_side_PLA_4_of_4_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 7.69,
+"g": 338.0
+},
+{
+"file": "3_launcher_motor_side_PLA_4_of_4_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 9.47,
+"g": 332.7
+},
+{
+"file": "F1_rear_rail_and_red_bar_PLA_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 5.97,
+"g": 259.0
+},
+{
+"file": "F1_rear_rail_and_red_bar_PLA_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 7.17,
+"g": 254.9
+},
+{
+"file": "F2_front_rail_and_yoke_PLA_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 9.6,
+"g": 413.3
+},
+{
+"file": "F2_front_rail_and_yoke_PLA_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 11.57,
+"g": 406.8
+},
+{
+"file": "F3_small_deck_tile_and_dummy_PLA_with_brim.3mf",
+"roll": "Bambu PLA Basic",
+"h": 6.37,
+"g": 398.7
+},
+{
+"file": "F3_small_deck_tile_and_dummy_PLA_with_brim.3mf",
+"roll": "Generic PLA",
+"h": 8.87,
+"g": 392.4
+},
+{
+"file": "OPTION_big_deck_tile_lighter_PLA.3mf",
+"roll": "Bambu PLA Basic",
+"h": 6.53,
+"g": 412.8
+},
+{
+"file": "OPTION_big_deck_tile_lighter_PLA.3mf",
+"roll": "Generic PLA",
+"h": 9.14,
+"g": 406.2
+}
+]

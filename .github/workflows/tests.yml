@@ -6,7 +6,6 @@
 #   - kedge/test_wireguide37.py: needs the finished parts of the dart
 #   - docs/build, test_the_file_is_up_to_date: it draws the page again and compares every letter, and one line ends at 61.25, which
 #     another kind of processor rounds to 61.3 instead of 61.2
-#   - the tests in RED_ON_23_DECEMBER below
 #
 # The whole project is more than 5 GB, so every job fetches only the folders it reads (sparse-checkout). The big files in Git LFS
 # (originals/ and old drawings) are not fetched: no test here reads them.
@@ -29,22 +28,8 @@ env:
   OMP_NUM_THREADS: "1"
   PYTHONDONTWRITEBYTECODE: "1"
   ROVER_PACKAGES: numpy==1.26.4 opencv-python-headless==4.11.0.86 pyserial==3.5 pytest==9.0.2     # the rover's computer has Python 3.10 and numpy 1
-  DESK_PACKAGES: numpy==2.5.5 scipy==1.18.1 shapely==2.2.0 trimesh==5.2.0 manifold3d==3.5.4 matplotlib==3.11.2 pytest==9.1.1
+  DESK_PACKAGES: numpy==2.5.5 scipy==1.18.1 shapely==2.2.0 trimesh==5.2.0 manifold3d==3.5.4 matplotlib==3.11.2 reportlab==5.1.3 pytest==9.1.1
   PLAYWRIGHT: playwright@1.63.0
-  # These failed on 23 December 2026, so they are switched off here. The program of the rover's computer still had the numbers of an older
-  # launcher (base-3.0.4, 8.2 m/s) while the launcher had moved on (base-3.0.8, 7.2 m/s). Program put right? Delete the names here.
-  RED_ON_23_DECEMBER: >-
-    test_app_unit.py::test_act_set_range_and_drag_in
-    test_ballistics.py::test_fewer_springs_take_their_own_table
-    test_ballistics.py::test_built_in_numbers_follow_the_physics_file
-    test_comms_base.py::test_names_match_the_mock_and_the_firmware
-    test_comms_base.py::test_close_tow_is_capped
-    test_flight.py::test_video_only_range_at_real_speed_without_aim[40-9.1-13]
-    test_flight.py::test_video_speed_stays_in_table_band_and_default_from_table
-    test_realistic_flight.py::test_realistic_range_accuracy
-    test_xcheck_findings.py::test_mock_refusals_match_basesim
-    test_app_sim.py::test_targeting_actions
-    test_mission_realsim.py::test_full_mission_against_real_base_firmware
 
 jobs:
   launcher:
@@ -104,11 +89,17 @@ jobs:
             files: flight lens mosaic realistic_flight sim_flight terrain terrain_flight
           - name: talking to the launcher
             files: comms_base drag_in learn
+          - name: arms of the dart half way
+            files: arms_halfway
+          - name: what the reviews found
+            files: base_308 review_round1 review2_findings review3_findings review4_findings review5_findings review6_findings rover_tips stop_too_late xcheck_findings
           - name: all other files
             files: ""
     env:
       # every name in the lists above; "all other files" takes the rest, so a new test file runs without a change here
-      NAMED: mission flight lens mosaic realistic_flight sim_flight terrain terrain_flight comms_base drag_in learn
+      NAMED: >-
+        mission flight lens mosaic realistic_flight sim_flight terrain terrain_flight comms_base drag_in learn arms_halfway
+        base_308 review_round1 review2_findings review3_findings review4_findings review5_findings review6_findings rover_tips stop_too_late xcheck_findings
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -129,15 +120,22 @@ jobs:
         run: |
           cd jetson
           set --
-          for t in $RED_ON_23_DECEMBER; do set -- "$@" "--deselect=tests/$t"; done
           if [ -n "$FILES" ]; then for f in $FILES; do set -- "$@" "tests/test_$f.py"; done
           else for f in $NAMED; do set -- "$@" "--ignore=tests/test_$f.py"; done; fi
           python3 -m pytest -q --durations=10 "$@"
 
   rover-real:
-    name: Rover's computer with the real board programs
+    name: Rover's computer, slow tests, ${{ matrix.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: a mission on the operator's page
+            which: tests/test_app_sim.py
+          - name: with the real board programs
+            which: --ignore=tests/test_app_sim.py
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -157,11 +155,55 @@ jobs:
           make -s -C firmware/dart/sim
           make -s -C jetson/tools/basesim
       - name: pytest, only the slow ones
+        env:
+          WHICH: ${{ matrix.which }}
+        run: cd jetson && python3 -m pytest -q -m slow --durations=10 "$WHICH"
+
+  whole:
+    name: Whole missions, part ${{ matrix.part }} of 8
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            base/out/d51/physics
+            base/spec
+            firmware
+            jetson
+            systest
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+      - run: pip install -q $ROVER_PACKAGES
+      # what systest/batch.sh does, but only every eighth mission, three at the same time. A new mission joins by itself
+      - name: Play the missions, all three programs together
+        env:
+          PART: ${{ matrix.part }}
         run: |
-          cd jetson
-          set --
-          for t in $RED_ON_23_DECEMBER; do set -- "$@" "--deselect=tests/$t"; done
-          python3 -m pytest -q -m slow --durations=10 "$@"
+          python3 -c "import sys; sys.path.insert(0, 'systest'); import harness; harness.build()"
+          names=$(python3 systest/harness.py --list | cut -d' ' -f1 | awk -v p="$PART" 'NR % 8 == p % 8')
+          test -n "$names"
+          play() { python3 systest/harness.py --scenario "$1" > "$RUNNER_TEMP/$1.log" 2>&1 && touch "$RUNNER_TEMP/$1.ok"; }
+          for m in $names; do play "$m" & sleep 5; done
+          wait
+          bad=0
+          for m in $names; do
+            if [ ! -e "$RUNNER_TEMP/$m.ok" ]; then
+              # The missions run against the clock, and the launcher stops by itself when the computer is silent for 1.25 seconds. That can
+              # happen here when three of them need the processor at once. So a mission that fails is played once more, alone.
+              echo "::group::$m, first try, beside others"; cat "$RUNNER_TEMP/$m.log"; echo "::endgroup::"
+              if play "$m"; then echo "::warning::$m failed beside two others and passed alone"
+              else bad=1; echo "::group::$m, second try, alone"; cat "$RUNNER_TEMP/$m.log"; echo "::endgroup::"; fi
+            fi
+            grep -E "^  (PASS|FAIL) " "$RUNNER_TEMP/$m.log" || echo "  FAIL  $m (no result)"
+          done
+          exit $bad
 
   papers:
     name: Test kit, building guide, practice page
@@ -173,14 +215,26 @@ jobs:
           sparse-checkout: |
             base/cad
             base/out/d51/physics
+            base/print_sets
             base/spec
             base/stages
+            base/tools
             docs/build
             docs/learn
+            docs/next_version/anchor_tests
+            docs/next_version/drill_bite
+            docs/next_version/faster_print
+            docs/next_version/one_scoop
+            docs/next_version/which_ground
             docs/report
             docs/rover
+            docs/safety
+            docs/student
             firmware
+            jetson/grappstar
             kedge/pack_v37
+            kedge/pack_v38
+            kedge/pack_v39
             kedge/phys37
             testkit
           persist-credentials: false
@@ -193,8 +247,10 @@ jobs:
       - run: pip install -q $DESK_PACKAGES
       - run: sudo apt-get install -y -q poppler-utils      # pdffonts and pdftotext, to look into the finished papers
       - run: python3 -m pytest -q testkit/tests
+      - run: pip install -q pypdf==7.4.2      # reads the student's sheets, test_student_set.py
       - run: python3 -m pytest -q docs/build --deselect=docs/build/test_wire_guide_launcher.py::test_the_file_is_up_to_date
       - run: node testkit/tests/enter_sums_test.js
+      - run: node docs/build/fix_it/test_tree.js
       - run: node docs/learn/practice/test.js
 
   browser:
@@ -240,6 +296,8 @@ jobs:
             /base/physics/
             /base/spec/
             /base/tools/
+            /docs/next_version/soil_hardness/
+            /docs/review/attack_dart/evidence/
             *.md
           sparse-checkout-cone-mode: false
           persist-credentials: false

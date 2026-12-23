@@ -8,7 +8,8 @@ The code is a Python package, `grappstar`, run as `python3 -m grappstar <command
 JetPack 6.2, Python 3.10. Required packages: numpy (below 2), OpenCV, pyserial. Everything else (the web server, HTTP to the
 dart, JSON, threads) is the Python standard library, so nothing extra has to be installed in the field.
 
-It fits the firmware of the same commit: `firmware/base` (one motor, fixed 34 degree rail) and `firmware/dart`.
+It fits the firmware of the same commit: `firmware/base` (one motor, fixed 34 degree rail) and `firmware/dart`. The versions it was tested with stand
+in `comms/base.py` (`BASE_FW`, `DART_FW`): an older program on the launcher's board stops the preflight, an older one on the dart is a warning.
 
 ## Contents
 
@@ -129,7 +130,11 @@ the camera model, starts both cameras. Nothing blocks or crashes when a device i
 
 `status()` returns one dictionary the page shows: `base` (telemetry, link, `launcher` = REST, LOADED, NOT_KNOWN_SAFE or
 UNKNOWN), `dart`, `mission` (state, step, history, open prompt, error, run folder), `cams`, `results`, `target`, `log`,
-`config` (tow limit, expected distance, number of springs, wind-in switch, calibration flags).
+`config` (tow limit, expected distance, number of springs, wind-in switch, calibration flags), `warn` (what the operator must
+know at any moment: a STOP without an answer, a log that is not written, settings that were not used; "" when all is well).
+
+A STOP that a device did not confirm is owed (`stop_owed` in `comms/base.py` and `comms/dart.py`): it is sent again until the
+answer comes, first thing after a reconnect, and until then no motion command goes to the base.
 
 `action(name, args)` calls `act_<name>`. Errors come back as `{"ok": false, "msg": ...}`, never as exceptions.
 
@@ -141,7 +146,7 @@ UNKNOWN), `dart`, `mission` (state, step, history, open prompt, error, run folde
 | `target_click` {u, v}, `target_auto`, `target_range` {range_m, bearing_deg} | set the target from a tap, the orange marker, or a typed distance |
 | `cock`, `retrieve`, `jog` | manual base moves (refused while a mission runs) |
 | `dart_key` {c, ms}, `dart_stop` | manual dart keys (at most 400 ms per press, the page repeats while held) |
-| `set` {key, val} | page settings: `tow_limit_n`, `check_n`, `retrieve_limit_n`, `range_m`, `drag_in` |
+| `set` {key, val} | page settings: `tow_limit_n`, `tip_pull_n`, `check_n`, `retrieve_limit_n`, `range_m`, `drag_in` |
 | `record` {on}, `analyse` | manual recording; the landing analysis once more |
 
 The rail has no aim: the App compares the target with the expected landing distance and tells the operator how far to turn and
@@ -176,9 +181,9 @@ drive the rover.
 | FIRE | `arm` (token, 3 s), `fire token` | | `FIRED` (about 10 s) | **Fire**, then **FIRE NOW** |
 | FLIGHT | line out | `/status` | the dart says LANDED, or the video goes still | if nothing: Dart is down, or Abort |
 | LANDING_ZONE | `set line_m` | `/flightlog` | the analysis (section 6) | **Anchor** or **Retrieve and reshoot** |
-| ANCHOR | `creep` while the dart says `deploy + drills` or `drills finishing` | `/auto` | ANCHORED (up to 260 s) | warnings: Tow anyway, or Release and reshoot |
+| ANCHOR | `creep` while the dart says `deploy + drills` or `drills finishing` | `/auto` | ANCHORED (up to 260 s) | warnings: Tow anyway, or Release and reshoot; `arms_on_stops` not true: Release and reshoot, or Pull gently (5 N) |
 | CHECK | `tow` to 15 N | | `LIMIT`, then 2 s of hold | failed: Release and reshoot |
-| TOW | `tow` to the tow limit, `stop` between rounds | `moving` watched | `LIMIT` each round; stops at once when the dart says that its anchor moves | each round: **Take up slack**, **Rover free**, Abort |
+| TOW | `tow` to the tow limit, `stop` between rounds | `moving` watched | `LIMIT` each round; stops at once when the dart says that its anchor moves | **Start pulling** or **Let the dart go**; each round: **Take up slack**, **Rover free**, Abort; less than 0.6 m of line left: who came to whom, then it lets go |
 | RELEASE | `stop` | `/release` | "released" (up to 180 s) | |
 | RETRIEVE | `retrieve` | | `SEATED` | |
 
@@ -201,8 +206,50 @@ little. So, only in the two drilling steps of the dart, the base takes in most o
   sign of life); on STOP.
 - It can never make the anchor fail: whatever goes wrong with it is written into the log (`drag_in_end`), and the dart goes on.
 - The base cannot feel a dart that only slides along (1 to 2 N). So the most important number is how much line really lies loose
-  after a landing (`drag_in_slack_m`, 0 = the physics says about 1 m): set too high, the dart is pulled along.
+  after a landing (`drag_in_slack_m`, 0 = the physics says about 0.8 m): set too high, the dart is pulled along.
+- It pulls while the arms are on their way down, when only their motor's worm gear holds them. So `drag_in_max_n` is 2.5 N and not
+  the firmware's 6 N: in the firmware's simulator the line then peaks at 5 to 7 N instead of 9 to 14 N (13 instead of 20 N on a very
+  stiff line). Only the first 8 cm run with 4 N: after a shot the motor's own run-up reads like 6 to 7 N, and with 2.5 N from the
+  start the base stopped there every time, with the line still loose. No drill is in the ground yet at that moment.
 - Its numbers (`drag_in_slack_m`, `drag_in_max_n` here, `creep...` in the base's `config.h`) are guesses for the yard test.
+
+### 5.4 The rover must not tip
+
+The line pulls about 55 cm above the ground. A light rover tips onto its nose, and the pull falls while it does, so no limit is
+reached and the winch goes on. `tip_cap_n(cfg)` is two thirds of the tipping pull measured by hand (`tip_pull_n`), or 15 N while it is
+unknown. It caps the check pull, the tow and the retrieve. The rest is eyes: the page says "Watch the rear wheels. They lift: STOP."
+
+### 5.5 More than 5 N only when the arms are on their stops
+
+Each newton of pull puts 60 to 70 N mm on the arm motor's gear while the arms are not on their stops (calculated; the gear is
+assumed to carry about 600 N mm, never measured). The dart says it in `/status` `arms_on_stops` (firmware v4.7). Only `true`
+allows more than `gentle_pull_n` (5 N): not `false`, not `null` (after every restart), not a missing field (older program). The
+warnings do not decide: with `depth_limited` while the drills finish the arms are already down. The mission looks after the
+anchor, before the check pull and before every tow. `shot["pull_cap_n"]` then caps every pull of that shot (`tow_max_n`) and ends
+with the next AIM.
+
+`shot["arms_out"]` is true from `/auto` until a release ends without `pods_time_limit`. It makes the retrieve gentle and asks
+somebody to look at the dart first. Retrieve and jog under Manual follow the same rule.
+
+**The dart restarts.** Its phase is `IDLE` then and it has forgotten that it is anchored, so the mission remembers it
+(`dart_anchored`, `arms_out`, handed to the next mission by `Mission.remember`). A restart in the middle of an anchor or a release
+is reported at once (`wait_phase(restart_fails=True)`). Before the next `/auto` the arms are folded with `/release`: without that
+the dart cannot count its arms and would end with `null`, so with 5 N at most.
+
+### 5.6 A STOP that came too late
+
+A STOP less than about 0.2 s before the release can come too late (base-3.0.6). The base then stands in the fault `SWITCH_DISAGREE`
+"SW_HOME closed while cocked" and keeps it until somebody has looked. `look_first(status, telemetry)` recognises it, the page says "The
+dart probably flew: go and look", and Recover dart asks what the operator saw before it sends `cal rest`.
+
+`base-3.0.8` has more cases in which nobody knows whether the spring is drawn (table `LOOK` in `mission.py`): a contact at the front that
+never opened, a spring that still pulls after the "shot", no release seen, swapped motor wires. All of them end the same way: GO AND LOOK on
+the page, **Clear fault** refuses, and **Recover dart** asks. Swapped motor wires end the mission with what to do. Besides that:
+
+- `FIRED` alone does not prove a shot. Until `RESET` the page says that the launcher may not be empty (`launcher_state` = `NOT_KNOWN_SAFE`),
+  and a fault in that time ends the mission with the launcher counted as loaded.
+- A `fire` stopped at full draw: the base forgets that a dart is in it. The mission asks, then sends `cal seated`.
+- A lever at the dart that never opened since the last shot is stuck and does not count as a dart (`seat_stuck`).
 
 ## 6. Vision
 
@@ -298,7 +345,7 @@ Synthetic result: range with the flight log median 1.2 % error (90 % of shots wi
   (flagged as rough on the page).
 - `campose.target_info_pivot` moves the result to the ground point under the front of the rail and the launch line.
 - `detect_orange` finds the largest safety-orange blob for Auto target.
-- `ballistics.py` gives the expected landing distance: 6.0 m with three springs, 4.4 m with two, 2.0 m with one (physics,
+- `ballistics.py` gives the expected landing distance: 4.8 m with three springs, 3.5 m with two, 1.7 m with one (physics,
   34 degrees); the number of springs comes from the base (`set springs`), a measured distance from `range_m`.
 
 ### 6.5 Dart lens (vision/lens.py)
@@ -336,7 +383,7 @@ Full contract: [`firmware/base/PROTOCOL.md`](../../firmware/base/PROTOCOL.md). J
 
 ### 7.2 Dart: contract C2 (comms/dart.py)
 
-Full contract: [`firmware/dart/API.md`](../../firmware/dart/API.md) (firmware `kedge-dart-v4.7`, dart v37).
+Full contract: [`firmware/dart/API.md`](../../firmware/dart/API.md) (firmware `kedge-dart-v4.8`, dart v37).
 
 - **Link**: the dart is a WiFi access point, SSID `KEDGE`, password `grappstar`, `http://192.168.4.1`, plain HTTP GET.
   It serves one request at a time: 1 s timeouts, never poll `/status` faster than 5 Hz in total (the client spaces

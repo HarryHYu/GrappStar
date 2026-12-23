@@ -39,6 +39,7 @@ const measure = () => {
 
 // The part of the picture that no words cover: the scene keeps what each chapter is about inside it.
 // First between the headline and the lines at the bottom, then right of the words, on an upright screen above them; without words the whole picture.
+const sideways = matchMedia('(max-height:560px) and (min-aspect-ratio:10/11)');
 let words = { x: 0, y: 0 }, low = false;
 const rooms = () => {
   low = upright.matches;
@@ -47,7 +48,7 @@ const rooms = () => {
   const cap = caps[1], end = W - (low ? 26 : Math.max(16, innerWidth * .024) + 52);
   words = { x: box(cap).right - b.left, y: parseFloat(getComputedStyle(cap).top) };
   stage?.room([
-    [low ? 8 : W * .1, h1 + 6, end, Math.min(H, under - 10)],
+    sideways.matches ? [box(caps[0]).right - b.left + 20, 76, end, H - 24] : [low ? 8 : W * .1, h1 + 6, end, Math.min(H, under - 10)],
     low ? [8, 72, end, words.y - 26] : [words.x + 30, 72, end, H - 24],
     low ? [8, 80, end, H * .82] : [W * .07, 78, end, H - 30],
     [low ? 8 : W * .07, 78, end, H - 118],                      // the last picture stands above its two buttons
@@ -148,7 +149,7 @@ for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => {
 const hum = sound($('.hear', film));
 const frame = f => {
   const on = f.s > 7.1 && f.s < 7.98;
-  gauge.classList.toggle('on', on);
+  if (gauge.classList.contains('on') !== on) { gauge.classList.toggle('on', on); names?.(); }
   if (on) {
     gauge.style.setProperty('--a', (-90 + 180 * Math.min(1, f.pull / 40)).toFixed(1) + 'deg');
     const n = Math.round(f.pull) + ' N';
@@ -164,7 +165,7 @@ else {
   addEventListener('scroll', ask, { passive: true });
   new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
-  const free = l => gauge.classList.contains('on') && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
+  const free = l => gauge.classList.contains('on') && l.x > gauge.offsetLeft - 130 && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
     : l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
     ? low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24 : true;       // not under the words
   const say = $('.wait', film);

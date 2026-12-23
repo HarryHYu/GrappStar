@@ -10,6 +10,7 @@ The stages (tools/stages.py) stay the way to TEST the machine step by step. This
 
     GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets plan hand     only the packing of these sets
     GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets hand soft     packs, writes, checks, slices, draws (no name: all)
+    GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets keys          the short print that tries the bearings' keys first
     GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets howto         the two building sheets (after tools.stages)
 
 Packing: outlines on a 2 mm grid, 24 directions, biggest first, many shuffled tries at once (one process per core).
@@ -40,22 +41,22 @@ MOTOR = ("motor_cover", "motor_disc")               # follow the measured motor
 APART = ("launch_rail_front", "launch_rail_rear", "launch_carriage")      # tall or thin and long: one that falls over must not take the others along
 STAY_PLA = ("launch_big_gear", "launch_drive_gear", "launch_spacer_drive", "launch_spacer_big", "winch_drum", "winch_bushing")      # PLA is strong enough for good (review D58)
 FLAT = ("frame_deck_1", "launch_side_l", "launch_side_r")                 # nearly as big as the bed and flat: on plates without a brim
-EITHER = ("frame_deck_2", "hand_crank", "safety_bar", "spring_pin", "square_block", "launch_drive_gear", "launch_big_gear", "launch_spacer_big", "launch_spacer_drive",
+EITHER = ("frame_deck_2", "hand_crank", "safety_bar", "spring_pin", "bearing_key", "square_block", "launch_drive_gear", "launch_big_gear", "launch_spacer_big", "launch_spacer_drive",
           "winch_bushing", "winch_collar", "winch_drum")                   # low and wide: these stick without a brim too
 NEED_BRIM = ("launch_carriage", "launch_rail_front", "launch_rail_rear", "winch_shaft", "drum_shaft")
-WORDS = dict(frame_ebay="the electronics box", frame_ebay_lid="the lid of the box", frame_ebay_esp_clamp="the small bar for the computer board",
+WORDS = dict(key_try_ring="ring with a pocket", key_try_plug="plug with a rib", frame_ebay="the electronics box", frame_ebay_lid="the lid of the box", frame_ebay_esp_clamp="the small bar for the computer board",
              frame_deck_1="the big deck tile", frame_deck_2="the small deck tile", motor_cover="the new cover", motor_disc="the drive disc",
              motor_puck="the loose ring", motor_shaft="the motor shaft", motor_pinion="the small gear", motor_plate="the motor plate",
              drum_coupler="the main gear", drum_shaft="the main shaft", launch_side_l="the left side plate", launch_side_r="the right side plate",
              launch_rail_rear="the rear rail", launch_rail_front="the front rail", launch_carriage="the sled", launch_carriage_yoke="the yoke (pushes the dart)",
              launch_big_gear="the big gear", launch_drive_gear="the drive gear", launch_sleeve="the launch sleeve", launch_gear_stub="the gear axle",
-             launch_spacer_drive="the ring with a nose", launch_spacer_big="the plain ring", square_block="square blocks", spring_pin="pins",
+             bearing_key="keys", launch_spacer_drive="the ring with a nose", launch_spacer_big="the plain ring", square_block="square blocks", spring_pin="pins",
              lever="contact levers", bumper="the soft bumpers", soft_finger="the soft fingers", winch_shaft="the winch shaft", winch_gear="the winch gear",
              winch_collar="the collar", winch_drum="the drum", winch_idler="the three equal gears", winch_idler_bar="the long bar",
              winch_bushing="the round bearing plate", winch_frame="the frame", winch_bracket="the gear stand", hand_crank="the hand crank",
              crank_extension="the crank extension", safety_bar="the red bar (red tape on it)", dummy_dart="the dummy dart", check_sheet="the check sheet",
              test_arm="the test arm", drill_guide="the drill guide", ring_04="thin ring 0.4", ring_08="thin ring 0.8")
-SAME = dict(square_block=("launch_winch_key_l", "launch_winch_key_r"), lever=("launch_sw_home", "launch_sw_seated", "winch_sw_index"),
+SAME = dict(bearing_key=("launch_key_sprag", "launch_key_backstop"), square_block=("launch_winch_key_l", "launch_winch_key_r"), lever=("launch_sw_home", "launch_sw_seated", "winch_sw_index"),
             spring_pin=("launch_pin_yoke_l", "launch_pin_yoke_r", "launch_pin_gate_l", "launch_pin_gate_r"), bumper=("launch_bumper_l", "launch_bumper_r"),
             soft_finger=("winch_finger_drum", "winch_finger_collar"), winch_idler=("winch_idler_1", "winch_idler_2", "winch_idler_3"))
 
@@ -281,7 +282,7 @@ def picture(pl, fn, w=1500):
     for n, it, s in pl.placed:
         t = WORDS[it.name]
         if it.qty > 1 and t.endswith("s") and it.name != "lever":
-            t = {"spring_pin": "pin", "square_block": "square block", "bumper": "soft bumper", "soft_finger": "soft finger", "winch_idler": "equal gear"}[it.name]
+            t = {"spring_pin": "pin", "bearing_key": "key", "square_block": "square block", "bumper": "soft bumper", "soft_finger": "soft finger", "winch_idler": "equal gear"}[it.name]
         t = "contact lever" if it.name == "lever" else "equal gear" if it.name == "winch_idler" else t.replace("the ", "", 1)
         g = Image.new("L", (w // 4, w // 4), 0)                          # the part seen from above, holes left out: the mark sits in its thickest place
         gd = ImageDraw.Draw(g)
@@ -295,7 +296,7 @@ def picture(pl, fn, w=1500):
     dots = [(x, y) for _, x, y, _ in marks]
     for t, x0, y0, hw in sorted(marks, key=lambda m: m[2]):
         best = None
-        for r_ in range(0, 260, 20):                                     # the nearest free place round the mark
+        for r_ in range(60 if t == "key" else 0, 260, 20):                # the nearest free place round the mark; beside it when the part is smaller than its name
             for a in range(0, 360, 30) if r_ else (0,):
                 x = min(max(x0 + 1.6 * r_ * math.cos(math.radians(a)), hw + 6), w - hw - 6)
                 y = min(max(y0 + r_ * math.sin(math.radians(a)), 32), w - 32)
@@ -314,7 +315,7 @@ def picture(pl, fn, w=1500):
     im.save(fn, quality=90)
 
 
-FIRST = dict(hand=("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "hand_crank", "launch_drive_gear"))
+FIRST = dict(hand=("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "hand_crank", "launch_drive_gear", "bearing_key"))
 # on the first plate: the whole winch and the first bearing seat. It can be built and tried while the rest prints, and it shows whether the gaps are right
 
 
@@ -369,10 +370,17 @@ PLAIN = [("The numbers are used in the steps; the letters below only show where 
          ("Stages 1 to 4 are passed, and the final parts are in the machine: 2e, 3d and 4h, all in PPA-CF.", "The launcher works by hand and the motor has passed its own test. The strong black parts must be in before any spring goes on."),
          ("The winch and the hand crank from stage 3.", "The winch and the hand crank from part A."), ("the winch from stage 3", "the winch from part A"),
          ("Iron at about 220 C for PLA, 280 C for PPA-CF", "Iron at about 220 C for PLA, 280 C for the black parts"),
-         ("the small gear from stage 2", "the small gear from part A"), ("(as in stage 2)", "(as in part A)"), ("from stage 4", "from the first sheet"), ("Winch gear from stage 3", "Winch gear"),
-         ("as in stage 4", "as in the first sheet"),
-         ("did in stages 3 and 4", "did on the first sheet"), ("This stage joins", "This part joins"), ("In this stage only", "On this sheet only"), ("In this stage", "On this sheet"), ("This stage shows", "This part shows"),
+         ("the small gear from stage 2", "the small gear from part A"), ("(as in stage 2)", "(as in part A)"), ("from stage 4", "from BOOK_3"), ("Winch gear from stage 3", "Winch gear"),
+         ("goes back as in stage 4", "goes back as in BOOK_1"), ("as in stage 4", "as in BOOK_3"),
+         ("did in stages 3 and 4", "did in BOOK_1"), ("This stage joins", "This part joins"), ("In this stage only", "On this sheet only"), ("In this stage", "On this sheet"), ("This stage shows", "This part shows"),
          ("this stage works without the line", "this part works without the line"), ("from stage 2", "from part A"), ("Winch gear from stage 3", "Winch gear")]
+# these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand
+STAND = [("The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: "
+          "the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself.",
+          "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two equal piles of heavy books. **Books:** the plate stands upright between the two piles. "
+          "**Tile:** alone, without the small one. Slide the foot of the plate back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself."),
+         ("Now take the screw out of the foot, slide the launcher forward and lift it off the tile: it stands on its own two feet.",
+          "Now it stands on its own two feet: take the books away, or take the screw out of the foot, slide the launcher forward and lift it off the tile.")]
 
 
 def _stage_md(name, title):
@@ -386,22 +394,22 @@ def _stage_md(name, title):
     s = re.sub(r"\]\((?!/|http)([^ )]+)", lambda m: "](" + os.path.join(d, m.group(1)), s)
     for a, b in PLAIN:
         s = s.replace(a, b)
+    for a, b in STAND if name == "4_launcher" else ():
+        assert s.count(a) == 1, ("the text about the stand has changed", a)
+        s = s.replace(a, b)
     left = re.findall(r"\b[1-5][a-h](?:_\w+)?\b(?!\s*[|)]?\s*section)", re.sub(r"\]\([^)]*\)|CALIBRATION\.md, \w+", "", s))
     assert not left, (name, "plate codes left in the text", left)
     assert not re.findall(r"[Ss]tages? \d", s), (name, re.findall(r".{30}[Ss]tages? \d.{20}", s))
     return s
 
 
-GUIDES = [dict(out="HOW_TO_BUILD_1_by_hand.pdf", title="The launcher by hand crank: print it, build it, try it", foot="The launcher by hand crank", sets=("hand", "soft"),
-               about="This gets the launcher and its winch working with your hand on a crank: no motor, no wires. Every part is called by its name; the pictures show which is which.",
-               stages=((3, "3_winch_by_hand", "Part A: the winch"), (4, "4_launcher", "Part B: the launcher"))),
-          dict(out="HOW_TO_BUILD_2_motor_side.pdf", title="The motor side: print it, build it, try it", foot="The motor side", sets=("drive", "motor"),
+GUIDES = [dict(out="HOW_TO_BUILD_2_motor_side.pdf", title="The motor side: print it, build it, try it", foot="The motor side", sets=("drive", "motor"),
                about="Do this when the launcher works by hand. **The file with \"after motor photos\" in its name waits for the photos of your motor:** the new cover, the drive disc, the loose ring and the check sheet in it are still drawn from guesses. The rest can be printed at any time.",
                stages=((2, "2_motor", "Part A: the motor on the table"), (5, "5_all_together", "Part B: everything together")))]
 
 
 def howto():
-    """Two building sheets for the sets: which files, then the steps of the stages, all with names instead of plate codes."""
+    """The building sheet of the motor side (the launcher by hand has its own book, tools/book_of_plates.py): which files, then the steps of the stages, all with names instead of plate codes."""
     sys.path.insert(0, os.path.join(os.path.dirname(BASE), "docs", "build"))
     import make_guide as MG
     from cad.parts import hardware as HW
@@ -414,6 +422,7 @@ def howto():
     for g in GUIDES:
         n = [r for k in g["sets"] for r in res[k]]
         md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "",
+              "**The best order is 2, 4, 1, 3.** What to clean and try after every plate is on AFTER_EACH_PLATE_motor_side. \"Send\" and \"send a photo\" always mean: in the chat.", "",
               "| File | Plastic | Time | Weight |", "|---|---|---|---|"]
         for r in n:
             b = ready.get(r["file"], r)                       # what the real Bambu Studio says, else the old slicer
@@ -422,14 +431,48 @@ def howto():
         ns, ni = (sum(by[k][w] for k, *_ in g["stages"]) for w in ("screws", "inserts"))
         md += ["", f"Count first: **{ns} screws M3 x 8 and {ni} brass inserts** for this sheet. (The whole launcher with its motor side: {tot['screws']} screws, {tot['inserts'] - HW.COUPON_INSERTS} inserts.)", "",
                "Do not scale or turn anything. If one part comes out bad, print only that one again: delete the others in the slicer.", ""]
-        w = 74 if len(n) % 4 == 3 else 75                    # seven pictures: two on the first page, five on the second
-        for i in range(0, len(n), 2):
-            two = n[i:i + 2]
+        w, k = (55, 3) if len(n) == 5 else (75, 2)            # five pictures fit on the first page in rows of three
+        for i in range(0, len(n), k):
+            two = n[i:i + k]
             md += ["| " + " | ".join(f"![]({pic(r['file'])} \"{w} mm\")" for r in two) + " |", "|" + "---|" * len(two), "| " + " | ".join(r["file"].replace(".3mf", "") for r in two) + " |", ""]
         for _, name, title in g["stages"]:
             md += [_stage_md(name, title), ""]                    # its heading starts a new page
         MG.build_pdf("\n".join(md), os.path.join(OUT, g["out"]), g["foot"])
         print("written:", g["out"], ns, "screws", ni, "inserts")
+
+
+def try_keys():
+    """0_try_the_keys_first: one short print before the first long plate. Both seats of the steel bearing, cut out of the real parts, and the two loose keys (D69)."""
+    from cad.parts import coupon_base as C
+    from tools import stages as S
+    P = S._P()
+    its = [K.Item("key_try_ring", C.key_try_ring(P), tf.Rx(180)), K.Item("key_try_plug", C.key_try_plug(P), tf.I4), K.Item("bearing_key", C.key_solid(), tf.I4, 2)]
+    for i in its:
+        r = K.print_checks(i)
+        assert not r["fails"], (i.name, r["fails"])
+    p, = pack(its, True, 8, "0_try_the_keys_first_PLA", "PLA")
+    f = K.write_plate(p, OUT)
+    sl = K.slice_3mf(f, "PLA", "100 %", brim=BRIM)
+    assert sl["ok"] and not sl["warnings"] and sl["time_h"] < 1.0, sl
+    picture(p, os.path.join(OUT, "pictures", p.name + ".jpg"))
+    print(p.name, sl["time_h"], "h", sl["grams"], "g", sl["remarks"])
+    from PIL import Image
+    crop = os.path.join(OUT, "pictures", "try_the_keys_parts.jpg")
+    Image.open(os.path.join(OUT, "pictures", p.name + ".jpg")).crop((380, 420, 1120, 1060)).save(crop, quality=90)
+    key = os.path.join(OUT, "pictures", "try_the_keys_noses.jpg")
+    S._key_picture(key)
+    import shutil
+    import tempfile
+    d = tempfile.mkdtemp()
+    K.sheet(os.path.join(d, "TRY_THE_KEYS_FIRST.pdf"), "Try the keys first: 50 minutes", [
+        ("p", "Print **0_try_the_keys_first_PLA_with_brim** (folder \"ready\", 50 minutes, 20 g) before the first long plate. You need one of the two steel one-way bearings. Take the skirt off all four pieces."),
+        ("n", ["**Key.** Hold the wide nose of a key to the slot on the outside of the bearing. It goes in: use that side. It does not: turn the key round, the narrow nose fits. Neither fits, or there is no slot: stop, send a photo with a ruler.",
+               "**Ring.** Key into the pocket from inside, that nose to the middle. Push the bearing in with your thumbs, its slot over the nose. It goes in by hand, the last bit a little harder, and the bearing cannot turn in the ring.",
+               "**Plug.** Push it into the hole of the bearing, its rib in the slot. By hand. Hold the ring and turn the plug: one way it slips, the other way it grips."]),
+        ("p", "**All three good:** print plate 1. **Too tight:** file the two broad sides of the key or the two sides of the rib, never a nose and never the top of the rib. Still tight: do not print plate 1, send a photo."),
+        ("p", "**Write down:** wide or narrow nose. The second bearing is probably the same, try it too."),
+        ("img", key, 120, "The same key (red) for both kinds of bearing."), ("img", crop, 90, "What is on the plate.")])
+    shutil.copy(os.path.join(d, "TRY_THE_KEYS_FIRST.pdf"), OUT)
 
 
 if __name__ == "__main__":
@@ -438,5 +481,7 @@ if __name__ == "__main__":
         plan(a[1:] or None)
     elif a[:1] == ["howto"]:
         howto()
+    elif a[:1] == ["keys"]:
+        try_keys()
     else:
         make(a or None)

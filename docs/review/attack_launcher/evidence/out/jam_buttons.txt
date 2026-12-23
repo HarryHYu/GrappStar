@@ -1,0 +1,190 @@
+
+=== 1 spring, collar jams BEFORE the draw (after an old pull)
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+  after cock                         program: IDLE   COCKED    | truth: sled on the gear, 166 mm drawn, line tight, big gear 295
+        screen: {"evt":"COCKED","t":64875,"ok":true,"cock_deg":388.1,"seated":true}
+        screen: {"evt":"READY","t":64875,"ok":true,"taut":true,"steps":22}
+  > arm, fire  ->  {"id":3,"ok":true}
+  after fire                         program: FAULT  COCKED    | truth: SLED HANGS ON THE LINE 180 mm drawn, line tight, big gear 207
+        screen: {"evt":"FAULT","t":186380,"code":"BAD_STATE","why":"fire cycle took too long"}
+        (at the release the sled fell 67 mm into the line)
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > arm  ->  {"id":2,"ok":false,"err":"NOT_SEATED"}
+  after fire                         program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 180 mm drawn, line tight, big gear 207
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > "cmd":"jog","dir":1,"ms":1500  ->  {"id":9,"ok":false,"err":"WOULD_FIRE"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 180 mm drawn, line tight, big gear 207
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 180 mm drawn, line tight, big gear 207
+        screen: {"evt":"COCKED","t":192545,"ok":true,"cock_deg":null,"seated":false}
+        screen: {"evt":"READY","t":192545,"ok":true,"taut":true}
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 180 mm drawn, line tight, big gear 207
+  > "cmd":"reel","duty":0.5  ->  {"id":9,"ok":false,"err":"NOT_AT_REST"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 180 mm drawn, line tight, big gear 207
+  > "cmd":"jog","dir":-1,"ms":1500  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 180 mm drawn, line tight, big gear 207
+        screen: {"evt":"ABORTED","t":197350,"what":"JOG","why":"tension limit"}
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 180 mm drawn, line tight, big gear 207
+        screen: {"evt":"COCKED","t":198850,"ok":true,"cock_deg":null,"seated":false}
+        screen: {"evt":"READY","t":198850,"ok":true,"taut":true}
+  END: sled still hangs; shots with the drum locked 0; gear met a hanging sled: YES
+
+=== 1 spring, collar jams at the last take-up of the shot
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+  after cock                         program: IDLE   COCKED    | truth: sled on the gear, 176 mm drawn, line tight, big gear 312
+        screen: {"evt":"COCKED","t":54650,"ok":true,"cock_deg":394.4,"seated":true}
+        screen: {"evt":"READY","t":54650,"ok":true,"taut":true,"steps":23}
+  > arm, fire  ->  {"id":3,"ok":true}
+  after fire                         program: FAULT  COCKED    | truth: SLED HANGS ON THE LINE 196 mm drawn, line tight, big gear 239
+        screen: {"evt":"FAULT","t":176155,"code":"BAD_STATE","why":"fire cycle took too long"}
+        (at the release the sled fell 68 mm into the line)
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > arm  ->  {"id":2,"ok":false,"err":"NOT_SEATED"}
+  after fire                         program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 196 mm drawn, line tight, big gear 239
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > "cmd":"jog","dir":1,"ms":1500  ->  {"id":9,"ok":false,"err":"WOULD_FIRE"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 196 mm drawn, line tight, big gear 239
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 196 mm drawn, line tight, big gear 239
+        screen: {"evt":"COCKED","t":182320,"ok":true,"cock_deg":null,"seated":false}
+        screen: {"evt":"READY","t":182320,"ok":true,"taut":true}
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 196 mm drawn, line tight, big gear 239
+  > "cmd":"reel","duty":0.5  ->  {"id":9,"ok":false,"err":"NOT_AT_REST"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 196 mm drawn, line tight, big gear 239
+  > "cmd":"jog","dir":-1,"ms":1500  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 196 mm drawn, line tight, big gear 239
+        screen: {"evt":"ABORTED","t":187100,"what":"JOG","why":"tension limit"}
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 196 mm drawn, line tight, big gear 239
+        screen: {"evt":"COCKED","t":188600,"ok":true,"cock_deg":null,"seated":false}
+        screen: {"evt":"READY","t":188600,"ok":true,"taut":true}
+  END: sled still hangs; shots with the drum locked 0; gear met a hanging sled: YES
+
+=== 2 springs, collar jams BEFORE the draw (after an old pull)
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+  after cock                         program: IDLE   COCKED    | truth: sled on the gear, 213 mm drawn, line tight, big gear 377
+        screen: {"evt":"COCKED","t":77055,"ok":true,"cock_deg":410.4,"seated":true}
+        screen: {"evt":"READY","t":77055,"ok":true,"taut":true,"steps":25}
+  > arm, fire  ->  {"id":3,"ok":true}
+  after fire                         program: FAULT  COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+        screen: {"evt":"FAULT","t":92695,"code":"OVERCURRENT","why":"wiper over 5.0 A"}
+        (at the release the sled fell 27 mm into the line)
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > arm  ->  {"id":2,"ok":false,"err":"NOT_READY"}
+  after fire                         program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > "cmd":"jog","dir":1,"ms":1500  ->  {"id":9,"ok":false,"err":"WOULD_FIRE"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: FAULT  COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+        screen: {"evt":"FAULT","t":99070,"code":"OVERCURRENT","why":"wiper over 5.0 A"}
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+  > "cmd":"reel","duty":0.5  ->  {"id":9,"ok":false,"err":"NOT_AT_REST"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+  > "cmd":"jog","dir":-1,"ms":1500  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+        screen: {"evt":"ABORTED","t":103820,"what":"JOG","why":"tension limit"}
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+        screen: {"evt":"COCKED","t":105485,"ok":true,"cock_deg":426.1,"seated":true}
+        screen: {"evt":"READY","t":105485,"ok":true,"taut":true}
+  END: sled still hangs; shots with the drum locked 0; gear met a hanging sled: no
+
+=== 2 springs, collar jams at the last take-up of the shot
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+  after cock                         program: IDLE   COCKED    | truth: sled on the gear, 204 mm drawn, line tight, big gear 361
+        screen: {"evt":"COCKED","t":59720,"ok":true,"cock_deg":409.7,"seated":true}
+        screen: {"evt":"READY","t":59720,"ok":true,"taut":true,"steps":25}
+  > arm, fire  ->  {"id":3,"ok":true}
+  after fire                         program: FAULT  COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 444
+        screen: {"evt":"FAULT","t":78600,"code":"OVERCURRENT","why":"wiper over 5.0 A"}
+        (at the release the sled fell 27 mm into the line)
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > arm  ->  {"id":2,"ok":false,"err":"NOT_READY"}
+  after fire                         program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 444
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > "cmd":"jog","dir":1,"ms":1500  ->  {"id":9,"ok":false,"err":"WOULD_FIRE"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 444
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: FAULT  COCKED    | truth: SLED HANGS ON THE LINE 207 mm drawn, line tight, big gear 444
+        screen: {"evt":"FAULT","t":84975,"code":"OVERCURRENT","why":"wiper over 5.0 A"}
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 207 mm drawn, line tight, big gear 444
+  > "cmd":"reel","duty":0.5  ->  {"id":9,"ok":false,"err":"NOT_AT_REST"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 207 mm drawn, line tight, big gear 444
+  > "cmd":"jog","dir":-1,"ms":1500  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 207 mm drawn, line tight, big gear 444
+        screen: {"evt":"ABORTED","t":89725,"what":"JOG","why":"tension limit"}
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 207 mm drawn, line tight, big gear 444
+        screen: {"evt":"COCKED","t":91390,"ok":true,"cock_deg":426.1,"seated":true}
+        screen: {"evt":"READY","t":91390,"ok":true,"taut":true}
+  END: sled still hangs; shots with the drum locked 0; gear met a hanging sled: no
+
+=== 3 springs, collar jams BEFORE the draw (after an old pull)
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+  after cock                         program: IDLE   COCKED    | truth: sled on the gear, 220 mm drawn, line tight, big gear 390
+        screen: {"evt":"COCKED","t":78430,"ok":true,"cock_deg":410.3,"seated":true}
+        screen: {"evt":"READY","t":78430,"ok":true,"taut":true,"steps":25}
+  > arm, fire  ->  {"id":3,"ok":true}
+  after fire                         program: FAULT  COCKED    | truth: SLED HANGS ON THE LINE 205 mm drawn, line tight, big gear 447
+        screen: {"evt":"FAULT","t":93510,"code":"BAD_STATE","why":"no release seen (SW_HOME did not close)"}
+        (at the release the sled fell 25 mm into the line)
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > arm  ->  {"id":2,"ok":false,"err":"NOT_SEATED"}
+  after fire                         program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 205 mm drawn, line tight, big gear 447
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > "cmd":"jog","dir":1,"ms":1500  ->  {"id":9,"ok":false,"err":"WOULD_FIRE"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 205 mm drawn, line tight, big gear 447
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 205 mm drawn, line tight, big gear 447
+        screen: {"evt":"COCKED","t":99675,"ok":true,"cock_deg":null,"seated":false}
+        screen: {"evt":"READY","t":99675,"ok":true,"taut":true}
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 205 mm drawn, line tight, big gear 447
+  > "cmd":"reel","duty":0.5  ->  {"id":9,"ok":false,"err":"NOT_AT_REST"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 205 mm drawn, line tight, big gear 447
+  > "cmd":"jog","dir":-1,"ms":1500  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 205 mm drawn, line tight, big gear 447
+        screen: {"evt":"ABORTED","t":104470,"what":"JOG","why":"tension limit"}
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 205 mm drawn, line tight, big gear 447
+        screen: {"evt":"COCKED","t":105970,"ok":true,"cock_deg":null,"seated":false}
+        screen: {"evt":"READY","t":105970,"ok":true,"taut":true}
+  END: sled still hangs; shots with the drum locked 0; gear met a hanging sled: no
+
+=== 3 springs, collar jams at the last take-up of the shot
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+  after cock                         program: IDLE   COCKED    | truth: sled on the gear, 219 mm drawn, line tight, big gear 388
+        screen: {"evt":"COCKED","t":60710,"ok":true,"cock_deg":410.4,"seated":true}
+        screen: {"evt":"READY","t":60710,"ok":true,"taut":true,"steps":25}
+  > arm, fire  ->  {"id":3,"ok":true}
+  after fire                         program: FAULT  COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+        screen: {"evt":"FAULT","t":75795,"code":"BAD_STATE","why":"no release seen (SW_HOME did not close)"}
+        (at the release the sled fell 25 mm into the line)
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > arm  ->  {"id":2,"ok":false,"err":"NOT_SEATED"}
+  after fire                         program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+  > "cmd":"jog","dir":1,"ms":1500  ->  {"id":9,"ok":false,"err":"WOULD_FIRE"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+        screen: {"evt":"COCKED","t":81960,"ok":true,"cock_deg":null,"seated":false}
+        screen: {"evt":"READY","t":81960,"ok":true,"taut":true}
+  > "cmd":"clear"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+  > "cmd":"reel","duty":0.5  ->  {"id":9,"ok":false,"err":"NOT_AT_REST"}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+  > "cmd":"jog","dir":-1,"ms":1500  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+        screen: {"evt":"ABORTED","t":86755,"what":"JOG","why":"tension limit"}
+  > "cmd":"cock"  ->  {"id":9,"ok":true}
+                                     program: IDLE   COCKED    | truth: SLED HANGS ON THE LINE 206 mm drawn, line tight, big gear 445
+        screen: {"evt":"COCKED","t":88255,"ok":true,"cock_deg":null,"seated":false}
+        screen: {"evt":"READY","t":88255,"ok":true,"taut":true}
+  END: sled still hangs; shots with the drum locked 0; gear met a hanging sled: no

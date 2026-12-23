@@ -1,0 +1,213 @@
+[
+ {
+  "file": "F1_rear_rail_and_red_bar_PLA_with_brim.3mf",
+  "parts": [
+   "launch_rail_rear",
+   "safety_bar"
+  ],
+  "solid_blocks_in_file": 0,
+  "moved_mm": 0.0,
+  "volume_off": 0.0,
+  "h": 7.16,
+  "g": 254.9,
+  "warnings": [],
+  "on_the_plate_mm2": {
+   "launch_rail_rear": 1731,
+   "safety_bar": 2528
+  },
+  "brim": {
+   "launch_rail_rear": {
+    "wide": 7.8,
+    "ring": 1.0,
+    "to_other": 9.1
+   },
+   "safety_bar": {
+    "wide": 7.7,
+    "ring": 1.0,
+    "to_other": 9.0
+   }
+  },
+  "filled": {
+   "safety_bar": 1.0,
+   "launch_rail_rear": 1.01
+  },
+  "density": {},
+  "profile": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "print_settings_id": "0.20mm Standard @BBL X2D",
+   "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+   "layer_height": "0.2"
+  },
+  "prusa_solid": {
+   "h": 7.77,
+   "g": 263.7,
+   "warnings": []
+  },
+  "prusa": {
+   "h": 7.77,
+   "g": 263.7,
+   "warnings": []
+  },
+  "bad": []
+ },
+ {
+  "file": "F2_front_rail_and_yoke_PLA_with_brim.3mf",
+  "parts": [
+   "launch_rail_front",
+   "launch_carriage_yoke"
+  ],
+  "solid_blocks_in_file": 0,
+  "moved_mm": 0.0,
+  "volume_off": 0.0,
+  "h": 11.57,
+  "g": 406.8,
+  "warnings": [],
+  "on_the_plate_mm2": {
+   "launch_rail_front": 3850,
+   "launch_carriage_yoke": 3176
+  },
+  "brim": {
+   "launch_rail_front": {
+    "wide": 7.7,
+    "ring": 1.0,
+    "to_other": 99.0
+   },
+   "launch_carriage_yoke": {
+    "wide": 7.7,
+    "ring": 1.0,
+    "to_other": 99.0
+   }
+  },
+  "filled": {
+   "launch_carriage_yoke": 0.99,
+   "launch_rail_front": 1.01
+  },
+  "density": {},
+  "profile": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "print_settings_id": "0.20mm Standard @BBL X2D",
+   "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+   "layer_height": "0.2"
+  },
+  "prusa_solid": {
+   "h": 12.54,
+   "g": 420.5,
+   "warnings": []
+  },
+  "prusa": {
+   "h": 12.54,
+   "g": 420.5,
+   "warnings": []
+  },
+  "bad": []
+ },
+ {
+  "file": "F3_small_deck_tile_and_dummy_PLA_with_brim.3mf",
+  "parts": [
+   "frame_deck_2",
+   "dummy_dart"
+  ],
+  "solid_blocks_in_file": 0,
+  "moved_mm": 0.0,
+  "volume_off": 0.0,
+  "h": 8.87,
+  "g": 392.4,
+  "warnings": [],
+  "on_the_plate_mm2": {
+   "frame_deck_2": 9509,
+   "dummy_dart": 1099
+  },
+  "brim": {
+   "frame_deck_2": {
+    "wide": 7.8,
+    "ring": 1.0,
+    "to_other": 41.5
+   },
+   "dummy_dart": {
+    "wide": 7.6,
+    "ring": 1.0,
+    "to_other": 99.0
+   }
+  },
+  "filled": {
+   "dummy_dart": 1.0,
+   "frame_deck_2": 1.0
+  },
+  "density": {},
+  "profile": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "print_settings_id": "0.20mm Standard @BBL X2D",
+   "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+   "layer_height": "0.2"
+  },
+  "prusa_solid": {
+   "h": 8.22,
+   "g": 402.5,
+   "warnings": []
+  },
+  "prusa": {
+   "h": 8.22,
+   "g": 402.5,
+   "warnings": []
+  },
+  "bad": []
+ },
+ {
+  "file": "OPTION_big_deck_tile_lighter_PLA.3mf",
+  "parts": [
+   "frame_deck_1"
+  ],
+  "solid_blocks_in_file": 15,
+  "moved_mm": 0.0,
+  "volume_off": 0.0,
+  "h": 9.14,
+  "g": 406.2,
+  "warnings": [],
+  "on_the_plate_mm2": {
+   "frame_deck_1": 41913
+  },
+  "brim": {},
+  "filled": {
+   "frame_deck_1": 0.74
+  },
+  "density": {
+   "frame_deck_1": {
+    "solid_blocks": [
+     0.98,
+     0.97,
+     0.98,
+     0.98,
+     0.98,
+     0.98,
+     0.98,
+     0.96,
+     0.93,
+     0.96,
+     0.98,
+     0.97,
+     0.96,
+     0.98,
+     0.97
+    ],
+    "rest_of_the_plate": 0.29
+   }
+  },
+  "profile": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "print_settings_id": "0.20mm Standard @BBL X2D",
+   "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+   "layer_height": "0.2"
+  },
+  "prusa_solid": {
+   "h": 10.19,
+   "g": 564.1,
+   "warnings": []
+  },
+  "prusa": {
+   "h": 8.79,
+   "g": 415.6,
+   "warnings": []
+  },
+  "bad": []
+ }
+]

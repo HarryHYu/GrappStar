@@ -26,13 +26,13 @@ def lay(points, L):
     return q
 def run(job):
     way, s, seed, keep = job; g = np.random.default_rng(seed); F, M = boxes(); B, eye, lead = scoop_bars(s); w = SC.par(s)["W"]/2
-    t0 = np.array([P.X1+20, 5., -205. if P.D == 0 else -170.]); side = -(w+8+g.uniform(0, 12)); zz = [t0+np.array([g.uniform(-22, 22), y, 0]) for y in np.linspace(-15, 30, 9)]
+    t0 = np.array([P.X1+20, 5., -205.+P.D*.45]); side = -(w+8+g.uniform(0, 12)); zz = [t0+np.array([g.uniform(-22, 22), y, 0]) for y in np.linspace(-15, 30, 9)]
     if way == "notch": path = [eye, (eye[0]+30, side, 40), (lead+10, side, 14), (A, -77, -7)]
     elif way == "over the top": path = [eye, (lead-60, -4, 125), (lead+20, 0, 40), (P.X1+4, g.uniform(-15, 15), 4)]
     elif way == "over the top, then right of the bar": path = [eye, (lead-60, -5, 125), (lead-5, -34+g.uniform(-6, 4), 50), (lead+45, -36+g.uniform(-6, 6), 12), (S_, g.uniform(-28, -10), 6), (P.X1+4, g.uniform(-15, 10), 4)]
     else: path = [eye, (eye[0]+30, -35, 40), (lead-40, side, -30), (lead+40, -44, -35), (A-20, -50, -60)]          # simply hanging down on the right
     q = np.array(lay([*path, *zz], 0)); q[1:-1] += g.normal(0, 2, (len(q)-2, 3)); v = np.zeros_like(q); l = np.full(len(q)-1, SEG*1.0); d0 = np.linalg.norm(np.diff(q, axis=0), axis=1); l = d0*(1+g.uniform(.0, .06)); G = np.array([-math.sin(T), 0, -math.cos(T)])*9810.
-    vm = 5000. if P.D else 7000.; tt = 0; acc = vm*vm/2/P.HOME; x = 0.; vel = 0.; up = np.zeros(3); hit = {}; frames = []; worst = 0.
+    vm = 5000. if P.D > 50 else 6000. if P.D else 7000.; tt = 0; acc = vm*vm/2/P.HOME; x = 0.; vel = 0.; up = np.zeros(3); hit = {}; frames = []; worst = 0.
     def push(q, name, lo, hi, off):
         a, b = np.array(lo)-R+off, np.array(hi)+R+off; i = np.where(((q > a) & (q < b)).all(1))[0]
         if len(i): u, o = q[i]-a, b-q[i]; m = np.concatenate([u, o], 1).argmin(1); r_ = np.arange(len(i)); ax = m % 3; q[i, ax] = np.where(m < 3, a[ax], b[ax]); hit[name] = hit.get(name, 0)+len(i); return set(i)
@@ -42,7 +42,7 @@ def run(job):
         tt += DT; n += 1
         if x < P.HOME: vel += acc*DT
         x += vel*DT; off = np.array([x, 0, -max(0, x-P.HOME)**2/vm**2*.5*9810*math.cos(T)]); sl = np.array([min(x, P.HOME), 0, 0]); old = q.copy(); v[1:-1] += G*DT; v[1:-1] *= .999; floor = q[:, 2].copy(); q = q+v*DT
-        q[0] = eye+off; rest = old[:, 0] > P.X1+0; low = -205. if P.D == 0 else -170.; q[(q[:, 2] < low), 2] = low
+        q[0] = eye+off; rest = old[:, 0] > P.X1+0; low = -205.+P.D*.45; q[(q[:, 2] < low), 2] = low
         for k in range(24):
             for o in (0, 1):
                 i = np.arange(o, len(l), 2); D = q[i+1]-q[i]; L = np.linalg.norm(D, axis=1)+1e-9; c = np.maximum(0, L-l[i])/L; wa = np.where(i == 0, 0, .5); wb = np.where(i == 0, 1, .5); e = np.where(i+1 == len(q)-1, 0, 1); q[i] += (wa*c)[:, None]*D; q[i+1] -= (wb*c*e)[:, None]*D

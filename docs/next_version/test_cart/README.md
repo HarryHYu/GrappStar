@@ -45,7 +45,7 @@ PLA is taken as 50 MPa along its layers and 25 across them. Both are guesses on 
 
 The deck and the eye come from `deck_fe.py`, the rest from hand sums in `strength.py`. The rim is the weakest part. It is fine for the test, not for dropping the loaded cart.
 
-**Does it tip over?** With a level pull at the eye on hard ground the rear wheels lift at 3.9 kg on the scale (cart of 2 kg), 5.9 kg (3 kg) and 9.8 kg (5 kg). The pull of 70 N, 7.1 kg, is held by the 5 kg cart and **not** by the lighter ones. On hard ground locked wheels should slide before that, at about the weight of the cart. Dug in to the axles, the 5 kg cart should lift only at about 180 N, more than the 15 kg stop. That number rests on a guess of where the sand pushes. A 2 kg cart could lift at about 7 kg. Sideways the 5 kg cart falls on a slope of about 38 degrees.
+**Does it tip over?** With a level pull at the eye on hard ground the rear wheels lift at 3.9 kg on the scale (cart of 2 kg), 5.9 kg (3 kg) and 9.8 kg (5 kg). The pull of 70 N, 7.1 kg, is held by the 5 kg cart and **not** by the lighter ones. On hard ground locked wheels should slide before that, at about the weight of the cart. Dug in to the axles, the 5 kg cart should lift only at about 180 N, more than the 15 kg stop. That number rests on a guess of where the sand pushes. A 2 kg cart could lift at about 7 kg. **So stop earlier: 3.5, 5.5 and 9 kg on hard ground (2, 3, 5 kg cart), 6 kg for the 2 kg cart in sand.** Sideways the 5 kg cart falls on a slope of about 38 degrees.
 
 ## What is weak
 

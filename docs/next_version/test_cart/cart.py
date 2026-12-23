@@ -88,4 +88,4 @@ def check():
 if __name__ == "__main__":
     P = printed(); g = {k: m.volume*RHO for k, m in P.items()}; tot = sum(g[k]*COUNT[k] for k in g)
     for k, m in P.items(): m.export(f"{HERE}/stl/{k}.stl"); print(f"{k:6} x{COUNT[k]} {g[k]:6.1f} g {np.round(m.extents,1)} closed {m.is_watertight} pieces {len(m.split(only_watertight=False))}")
-    b, n = check(); print(f"all {tot:.0f} g. pairs {n}, overlaps {b}. belly {BELLY:.1f} mm, deck top {TOP:.0f}, axle {R:.1f}, long {BASE+D:.0f}, wide {2*(HALF+.8+HUBH+4.9):.0f}"); json.dump(dict(grams=round(tot, 1), each={k: round(float(v), 1) for k, v in g.items()}, overlaps=b, pairs=n), open(HERE+"/cart.json", "w"), indent=1)
+    b, n = check(); print(f"all {tot:.0f} g. pairs {n}, overlaps {b}. belly {BELLY:.1f} mm, deck top {TOP:.0f}, axle {R:.1f}, long {BASE+D:.0f}, wide {2*(HALF+.8+HUBH+4.9):.0f}"); json.dump(dict(wheel_cm=D/10, wheel_width_cm=WW/10, grams=round(tot, 1), each={k: round(float(v), 1) for k, v in g.items()}, overlaps=b, pairs=n), open(HERE+"/cart.json", "w"), indent=1)

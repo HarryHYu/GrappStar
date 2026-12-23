@@ -1,4 +1,4 @@
-"""What gives way first: the dart in the ground, the rover (it tips over its front wheels), or the winch's own limit; with dead wheels
+"""What gives way first: the dart in the ground, the rover (it tips over its front wheels), or the winch's own limit; with freely rolling wheels
 and with wheels that the drive holds still. Slowly turning wheels are in wheels.py. Launcher frame, mm, N."""
 import json, math, numpy as np
 from model import *
@@ -22,7 +22,7 @@ if __name__ == "__main__":
     for wb in (200., 300., 400.):
         for mr in (3, 5, 10, 15):
             t = tip(PU.setup(mr, wb=wb), 4.); out[f"W1_{wb:.0f}_{mr}"] = round(t); print(f"   wheel base {wb:.0f} rover {mr:2d} kg: tips at {t:4.0f} N ;", {k: ("dart lets go" if v[0] < t else "TIPS") + (" (unsure)" if (v[1] < t < v[2]) else "") for k, v in HOLD.items()})
-    print("\nW2  needed pull (N), dart 4 m, dead wheels;  * = it tips before it moves. Slowly turning wheels: wheels.py")
+    print("\nW2  needed pull (N), dart 4 m, freely rolling wheels;  * = it tips before it moves. Slowly turning wheels: wheels.py")
     for mr in (3, 5, 10, 15):
         for sl in (0, 10, 20):
             s = PU.setup(mr); t = tip(s, 4., sl); r = {k: f"{need(s, 4., f, sl):.0f}{'*' if need(s, 4., f, sl) > t else ''}" for k, f in F.items()}

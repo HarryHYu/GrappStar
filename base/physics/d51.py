@@ -458,7 +458,7 @@ def main(argv=None):
       f"white wheel ({reel['tow_50n']['full']['current_a']} A) with a full drum. The most the drive can pull before the pins break or the motor stops: "
       f"{reel['line_at_shear_pin_n']['full']:.0f} N (full drum) to {reel['line_at_shear_pin_n']['empty']:.0f} N (empty).")
     A(f"Tension law for the firmware: T_dart = {k_full:.1f} x ({R_FULL * 1000:g} / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).")
-    A(f"A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside {d_cap(40.0, pre2=c3["preload_n"]):.1f} m and under 50 N inside {d_cap(50.0, pre2=c3["preload_n"]):.1f} m (three springs). With two springs: under 30 N inside {d_cap(30.0):.1f} m and under 35 N inside {d_cap(35.0):.1f} m.")
+    A(f"A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside {d_cap(40.0, pre2=c3['preload_n']):.1f} m and under 50 N inside {d_cap(50.0, pre2=c3['preload_n']):.1f} m (three springs). With two springs: under 30 N inside {d_cap(30.0):.1f} m and under 35 N inside {d_cap(35.0):.1f} m.")
     A("")
     A("Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15, gear teeth 15, once 40):")
     for nm, c in (("50 N tow and half as much again", st["tow_75n"]), ("the pins break", st["pin_slip"])):

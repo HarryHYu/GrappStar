@@ -1,0 +1,6 @@
+__pycache__/
+stl_long/
+print_long/*
+!print_long/rail_front.stl
+!print_long/front_leg.stl
+parts_long.step

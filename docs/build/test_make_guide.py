@@ -98,3 +98,15 @@ def test_no_personal_names_and_only_embedded_fonts():
     guide = os.path.join(HERE, "GrappStar_Build_Guide.pdf")
     if os.path.exists(guide):
         assert helv(guide) == 0, "non-embedded Helvetica in the build guide"
+
+
+def test_a_table_with_links_stays_on_the_paper(tmp_path):
+    """the address of a link is not printed, so it must not make its column wider (pages 2 and 3 of the guide were cut off)"""
+    import subprocess
+    far = "../../" + "a_long_folder_name/" * 8 + "file.3mf"
+    out = str(tmp_path / "t.pdf")
+    mg.build_pdf(f"# T\n\n| # | File | What it is for |\n|---|---|---|\n| 1 | [`file.3mf`]({far}) | the whole launcher and its winch |\n", out=out, doc_title="t")
+    box = subprocess.run(["pdftotext", "-bbox", out, "-"], capture_output=True, text=True).stdout
+    width = float(re.search(r'<page width="([\d.]+)"', box)[1])
+    x = [(float(a), float(b)) for a, b in re.findall(r'<word xMin="(-?[\d.]+)".*?xMax="(-?[\d.]+)"', box)]
+    assert len(x) > 8 and min(a for a, _ in x) > 40 and max(b for _, b in x) < width - 40

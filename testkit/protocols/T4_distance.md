@@ -14,7 +14,7 @@
 
 ## Safety
 - Glasses for everybody. An adult at every shot.
-- Nobody in front, ever. Free ground: 15 m ahead, 10 m wide (5 m to each side).
+- Nobody in front, ever. Free zone: 20 m long, 10 m wide. 15 m only in front of a solid end (see the test day card).
 - Never shoot with an empty half pipe.
 - Red bar in, or sled at the front, before anyone goes near.
 

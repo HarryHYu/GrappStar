@@ -145,12 +145,12 @@ def back1(s, q, o): full(s, SEAT_HIGH, drive=95, screw="ground", slide=30); s.gr
 def back2(s, q, o): full(s, 235, drive=-2, screw="ground"); s.ground((-900, -899, 0), y0=-1500); s.light((0, 0, 150), .7); panel(s, q, o, CLOSE, "B  the line pulls the cup down")
 def back3(s, q, o): full(s, SEAT_DOCK, screw="ground"); s.ground((-900, -899, 0), y0=-1500); s.light((0, 0, 150), .7); panel(s, q, o, CLOSE, "C  one slow turn: the pins drop in")
 def back4(s, q, o): full(s, SEAT_DOCK + 120, turn=0); s.ground((-900, -899, 0), y0=-1500); s.light((0, 0, 150), .7); panel(s, q, o, CLOSE, "D  turn left: the screw climbs out")
-SIDE = ((320, -2100, 380), (320, 0, 215), 54)
+SIDE = ((320, -2100, 440), (320, 0, 275), 52)
 def st(n, title, notch=NOTCH, **k):
     def f(s, q, o): full(s, **k); s.ground(notch, y0=-900); s.light((300, 0, 200), 1.4); panel(s, q, o, SIDE, title, 800, 560, 32)
     return f
 SHOTS = dict(exploded=exploded, whole=whole, setting=setting, pull=pull, section=section, back1=back1, back2=back2, back3=back3, back4=back4,
-    step1=st(1, "1  ready", seat=SEAT_HIGH), step2=st(2, "2  turn in", seat=300), step3=st(3, "3  let go", seat=SEAT_HIGH, screw="ground"), step4=st(4, "4  test pull", seat=SEAT_LOW, drive=330, screw="ground", far=True), step5=st(5, "5  drive, line runs out", seat=SEAT_HIGH, drive=560, screw="ground"), step6=st(6, "6  back, turn out", seat=270))
+    step1=st(1, "1  ready", seat=SEAT_HIGH), step2=st(2, "2  turn in", seat=300), step3=st(3, "3  let go", seat=SEAT_HIGH, screw="ground"), step4=st(4, "4  test pull", seat=SEAT_LOW, drive=330, screw="ground", far=True), step5=st(5, "5  drive, line runs out", seat=SEAT_HIGH, drive=560, screw="ground", far=True), step6=st(6, "6  back, turn out", seat=270))
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     for n in a[2:]: SHOTS[n](Scene(a[0]), "--quick" in sys.argv, os.path.join(a[1], n))

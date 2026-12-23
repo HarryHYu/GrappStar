@@ -31,7 +31,7 @@ An older version said that turning wheels need 40 % less pull. That is wrong for
 
 ## Read in sources
 
-- The launched plough: 75 N after 60 cm of dragging in dry sand, 20 pulls, 250 g plough, 543 g launcher (paper, ICRA 2025, read by me). It helped the test rover by only 2 degrees of slope.
+- The launched plough: 75 N after 60 cm of dragging in dry sand, five level pulls (20 at four angles), 250 g plough, 543 g launcher (paper, ICRA 2025, read by me). It helped the test rover by only 2 degrees of slope.
 - Gear motor: 195 g, 4.4 N m when held, 76 turns a minute, 5.5 A; for long 1.0, for a short time 2.5 N m (maker's page and data sheet, read by me).
 - Tent pegs: taken from the project's soil check. I could not open the page again to compare.
 - Present set (weights, springs, printed parts, 4.6 cm drill depth): the project's own files.

@@ -61,7 +61,7 @@ It is thrown like today and turns upright with a leg. One stronger motor turns b
 
 The thrower throws a 0.5 kg plough 4 m far. Its heavy point rolls it the right way up. The winch pulls, and the plough digs itself in over 0.6 to 1 m. The harder it is pulled along the ground, the deeper it goes. When the robot stands above it, the line pulls up and it comes out.
 
-- **What speaks for it:** a 250 g plough held about 75 N in dry beach sand after 60 cm of dragging, **measured** in 20 pulls [2]. Double weight should give about 150 N there.
+- **What speaks for it:** a 250 g plough held about 75 N in dry beach sand after 60 cm of dragging, **measured** in five level pulls [2]. Double weight should give about 150 N there.
 - **Kills it:** in firm ground or grass it may just skate along the top. Our loam range starts at 0 for that reason.
 - **Weekend test:** test 3 in section 7.
 

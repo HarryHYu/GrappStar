@@ -45,11 +45,11 @@ SETS = [
     dict(folder="5_LATER_garden_and_rover", title="Envelope 5: garden and rover", when=["the dart drills itself in", "the winch pulls with the motor (envelope 2 is finished)"], pic="docs/media/launcher.jpg",
          goal="At the end you know how hard you can pull, and the launcher sits on the rover.", not_yet="No pull on the rover before the tipping test.",
          files=[("Pull_the_dart_out", TK + "T2_pull_out.pdf"), ("Launcher_on_the_rover", "docs/rover/MOUNTING_SHEET.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf")]),
-    dict(folder="6_IF_THE_DRILL_DID_NOT_BITE", title="Envelope 6: the drill did not bite", any=True, when=["it went in only sometimes: only with 300 g or 1 kg, or only in the dug bed. Start with sheet 1", "it did not go in, not even with 1 kg, not even in the dug bed. Start with sheet 2"],
-         pic="docs/next_version/drill_bite/plate/ends.png", goal="That is a good result: now you know it before the big prints. At the end you know which drill end bites best, or which other shape holds.",
+    dict(folder="6_IF_THE_DRILL_DID_NOT_BITE", title="Envelope 6: the drill did not bite", any=True, when=["it went in only sometimes: only with 300 g or 1 kg, or only in the dug bed. Read sheet 2", "it did not go in, not even with 1 kg, not even in the dug bed. Read sheet 3"],
+         pic="docs/next_version/drill_bite/plate/ends.png", goal="Good to know before the big prints. At the end you know which drill end bites best, or which other shape holds.",
          not_yet="Print no strong black dart parts and no launcher plates before the chat says so.",
-         files=[("Plan_if_it_went_in_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_if_it_did_not_go_in", AFTER + "PLAN_NO.pdf"), ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"), GARDEN, FORM, ("The_light_scoop", "docs/next_version/anchor_c/TEST_SHEET.pdf")],
-         more="To print: DRILL_ENDS_1_with_knob_PLA.3mf (sheet 3) and middle_plate_PLA.3mf (sheet 6). The garden plate from the first day is enough for sheet 4. The four drill ends are newer than the two plans: try them before you file a tip."),
+         files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_if_it_went_in_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_if_it_did_not_go_in", AFTER + "PLAN_NO.pdf"), ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"), GARDEN, FORM, ("The_light_scoop", "docs/next_version/anchor_c/TEST_SHEET.pdf")],
+         more="To print: DRILL_ENDS_1_with_knob_PLA (sheet 4), middle_plate_PLA (sheet 7). A plan says three drill ends? Print these four instead."),
 ]
 
 CSS = """@page{size:A4;margin:15mm 16mm}body{font:14pt/1.4 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:28pt;margin:0 0 4mm}h2{font-size:17pt;margin:6mm 0 2mm;border-top:1.5pt solid #000;padding-top:3mm}

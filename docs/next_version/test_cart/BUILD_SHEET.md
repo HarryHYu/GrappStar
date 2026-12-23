@@ -10,7 +10,7 @@ A small rover without motors for the sand test. Four wheels turn easily, and a p
 
 | File | What comes out | Time | Plastic |
 |---|---|---|---|
-| `cart_1_deck_PLA.3mf` | the deck | 3.6 h | 135 g |
+| `cart_1_deck_PLA.3mf` | the deck | 3.6 h | 136 g |
 | `cart_2_wheels_PLA.3mf` | 4 wheels, 4 axles, 4 locking pins | 4.4 h | 165 g |
 
 ![Building steps](img/steps.png)
@@ -22,7 +22,7 @@ A small rover without motors for the sand test. Four wheels turn easily, and a p
 3. **Lock:** turn the wheel until its slot points to the middle of the cart. Hold the pin with its lever to the middle and push it in as far as it goes.
 4. Turn the lever up. The pin now cannot fall out. **Unlock:** lever back to the middle, pull. A locked wheel still wiggles a little, that is normal.
 
-**Load it.** Lay the bottles along the cart and tie them down through the windows of the deck. Weigh the cart with its load, and add or pour out water until the scale is right.
+**Load it on the floor,** not on a table. Lay the bottles along the cart and tie them down through the windows of the deck. Weigh the cart with its load, and add or pour out water until the scale is right.
 
 | Together | Bottles |
 |---|---|
@@ -30,4 +30,4 @@ A small rover without motors for the sand test. Four wheels turn easily, and a p
 | 3 kg | one 1.5 litre bottle and two half litre bottles |
 | 5 kg | three 1.5 litre bottles, the third on top of the two |
 
-**Pull it.** Tie the cord into the hole under the front edge. Pull level. Stop at 15 kg on the scale, or when plastic cracks. Glasses on, nobody in line with the cord. Do not drop the loaded cart: the thin wheel rims break first.
+**Pull it.** Tie the cord into the hole under the front edge. Pull level. **5 kg cart, dug in to the axles: Stop at 15 kg on the scale.** Else stop earlier, or it tips forward and the bottles fall: on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. Always stop when plastic cracks. Glasses on, nobody in line with the cord. Do not drop the loaded cart: the thin wheel rims break first.

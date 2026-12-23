@@ -121,6 +121,7 @@ async function sand(f, p) {
   await fits(f, "dry sand done"); await shot(p, "sand_done", true); const t = await text(f, "#app"); assert(/All 30 pulls are done/.test(t) && /The scoop holds more than the dart/.test(t) && /main question 2/.test(t), t);
   const py = python(await copyOut(f), "sand"), js = await f.evaluate(() => analyseRows(data.rows).R.T2.compare.map(c => [c.other, c.numbers[1].winner]));
   assert.deepStrictEqual(js, py.results.T2.compare.map(c => [c.other, c.numbers[1].winner])); assert.strictEqual(js.length, 2);
+  assert.deepStrictEqual(await f.evaluate(() => [...new Set(data.rows.T2.filter(r => r.stopped_by === "moved_120").map(r => String(r.slide_mm)))]), ["1200"], "a pull over 120 cm is not written down as 1200 mm");
   /* begun before the scoop was in the plan: the drawn order stays, the scoop comes at the end */
   const late = await f.evaluate(() => { const k = Object.keys(data.plan)[0]; data.plan[k] = { order: Array.from({ length: 20 }, (_, i) => i % 2), names: ["Dart", "Plough"] }; return plan("T2", "", board("T2", "")).order; });
   assert(late.length === 30 && late.slice(20).every(i => i === 2) && late[1] === 1, "an old order is lost");

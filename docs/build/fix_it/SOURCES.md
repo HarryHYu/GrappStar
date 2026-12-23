@@ -183,20 +183,21 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/EMERGENCY_CARD.md:16 | Dart gone: do not cut, everybody out, ask for help. |
 | `ld_cut` | Answer: The adult cuts the line. It shoots at that moment | docs/safety/EMERGENCY_CARD.md:16 | the adult, glasses on, behind the board, cuts the line there, between drum and rail, from behind |
 |  |  | docs/safety/EMERGENCY_CARD.md:19 | Cutting is only for box 4 B, when the dart still lies IN the launcher. |
+|  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | The yoke leans on the red bar? Never pull the bar out first. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | 20 m long, 10 m |
-| `ld_bar` | Question: Is a window free in the rail, just in front of the sled's cross piece (yoke)? | firmware/base/BENCH_TEST.md:56 | use the window just in front of the yoke, never one behind it. |
-|  |  | firmware/base/BENCH_TEST.md:59 | Look from the side, 2 m away and behind the front end, or with the zoom of a phone |
-| `ld_in` | Red page: Red bar in, from the left | base/stages/4_launcher/img/4_launcher.md:79 | it slides back 3 mm and its hook sits behind the far wall |
-|  |  | firmware/base/BENCH_TEST.md:64 | Nobody in front, also not with the bar in: |
-| `ld_nobar` | Red page: No bar. No hand goes near the rail | firmware/base/BENCH_TEST.md:59 | No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it. |
+| `ld_bar` | Question: Is a window free in the rail, just in front of the sled's cross piece (yoke)? | firmware/base/BENCH_TEST.md:57 | use the window just in front of the yoke, never one behind it. |
+|  |  | firmware/base/BENCH_TEST.md:60 | Look from the side, 2 m away and behind the front end, or with the zoom of a phone |
+| `ld_in` | Red page: Red bar in, from the left | base/stages/4_launcher/img/4_launcher.md:73 | it slides back 3 mm and its hook sits behind the far wall |
+|  |  | firmware/base/BENCH_TEST.md:65 | Nobody in front, also not with the bar in: |
+| `ld_nobar` | Red page: No bar. No hand goes near the rail | firmware/base/BENCH_TEST.md:60 | No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it. |
 | `ld_mot` | Question: Does the big motor still work? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Try to find the fault. If the motor runs again: bar out, everybody away, shoot as usual. |
 | `ld_motn` | Question: Does the big motor still work? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | No window is free there: no hand goes near. Everybody out, ask for help in the chat. |
-| `ld_shoot` | Answer: Empty it with one shot, by motor | firmware/base/BENCH_TEST.md:149 | Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. |
+| `ld_shoot` | Answer: Empty it with one shot, by motor | firmware/base/BENCH_TEST.md:150 | Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. |
 |  |  | docs/build/src/02_safety.md:56 | Never shoot an empty launcher with springs on. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | sometimes up to 2 minutes |
 |  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | The yoke leans on the red bar? Never pull the bar out first. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | 20 m long, 10 m |
-|  |  | firmware/base/BENCH_TEST.md:150 | look from 2 m away that the dart is in and tied on, then `cal seated` |
+|  |  | firmware/base/BENCH_TEST.md:151 | look from 2 m away that the dart is in and tied on, then `cal seated` |
 | `ld_hand` | Answer: Empty it with the hand crank. An adult does it | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | push the plain end in with the pliers |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Never push on past the stop: behind it are the springs. |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Push the crank first until it comes off, keep pushing, then the bar out. |
@@ -207,7 +208,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ask_s` | Answer: Nobody touches the launcher. Ask for help | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | No window is free there: no hand goes near. Everybody out, ask for help in the chat. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | Never drawn longer than 10 minutes, never in hot sun. |
 | `h_volt` | Answer: How to measure volts | docs/build/ELECTRONICS_BUILD.md:171 | red probe on the positive point, black on ground. A minus sign means your probes are swapped or the polarity is wrong |
-|  |  | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 4 | 20 V range |
+|  |  | docs/build/ELECTRONICS_BUILD.md:178 | volts chosen; one try on a loose battery |
 | `h_ohm` | Answer: How to measure ohms | docs/build/ELECTRONICS_BUILD.md:169 | `OL` = open circuit (nothing connected) |
 |  |  | docs/build/ELECTRONICS_BUILD.md:177 | Beep and ohms only **with the power OFF**. |
 | `h_beep` | Answer: How to measure with the beep | docs/build/ELECTRONICS_BUILD.md:168 | a short chirp then silence = a capacitor charging, fine |
@@ -321,26 +322,31 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ps4y` | Answer: The settings were changed. Print the ready file | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | docs/build/src/04_printing.md:11 | \| Base \| none, on no plate \| |
 | `ps4n` | Answer: Print it again with less support | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 11 | "Don't support bridges" on: then the |
-| `pb1` | Question: Did you dry the roll just before printing? | docs/build/src/04_printing.md:19 | Dry the spool first, about 80 C for 8 hours |
-| `pb1e` | Answer: Dry the roll: about 80 °C for 8 hours | docs/build/src/04_printing.md:19 | Dry the spool first, about 80 C for 8 hours, wet |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Dry the roll first, keep door and lid closed. |
-| `pb2` | Question: Is the nozzle a hardened steel one, and the roll outside (not in the AMS)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | only with a hardened nozzle, it grinds soft ones away. Not through the AMS, it |
-| `pb2e` | Answer: Hardened nozzle, roll outside | docs/build/src/04_printing.md:19 | Hardened steel nozzle, never a brass one. |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | breaks in the tube: spool outside, main nozzle |
-| `pb3` | Question: Only thin threads, and the layers hold together? | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 11 | Never printed PPA-CF before? Print one hinge cap alone first to check the settings. |
-| `pb3y` | Answer: Cut the threads off. Use the part | docs/build/src/04_printing.md:20 | a dust mask when you sand or trim it |
-| `pb3n` | Answer: Stop. Do not use it for a loaded part | docs/build/src/04_printing.md:20 | Use the Bambu PPA-CF profile for the temperatures. |
-|  |  | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 11 | Print one hinge cap alone first to check the settings. |
-| `pt1` | Question: Did it come through the AMS (the box that changes rolls)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | not through the AMS, it is too soft: spool outside, main nozzle |
-| `pt1e` | Answer: Roll outside, straight into the main nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Soft TPU: not through the AMS, it is too soft: spool outside, main nozzle. |
-|  |  | docs/build/src/04_printing.md:21 | Slowly, from a spool outside, not through the AMS. |
+| `pb1` | Question: Did you dry the roll just before printing? | docs/build/src/04_printing.md:20 | on the printer's heatbed at 110 to 120 C for 12 hours |
+| `pb1e` | Answer: Dry the roll: 12 hours at 110 to 120 °C | docs/build/src/04_printing.md:20 | under its cardboard box, turned over after 6 hours |
+|  |  | docs/build/src/04_printing.md:21 | Never in a kitchen oven. Wet filament prints weak. |
+|  |  | docs/build/src/04_printing.md:21 | then a thin coat of glue stick |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Dry the roll first |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | door and lid closed. |
+| `pb2` | Question: Is the nozzle a hardened steel one, and the roll outside (not in the AMS)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Black PPA-CF: only with a hardened nozzle. Spool outside, not in the AMS. |
+| `pb2e` | Answer: Hardened nozzle, roll outside | docs/build/src/04_printing.md:19 | Hardened steel nozzle, never a brass one (the X2D comes with a hardened one). |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Black PPA-CF: only with a hardened nozzle. Spool outside, not in the AMS. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
+| `pb3` | Question: Only thin threads, and the layers hold together? | docs/build/src/04_printing.md:23 | The first black print is one small piece of 44 minutes |
+| `pb3y` | Answer: Cut the threads off. Use the part | docs/build/src/04_printing.md:22 | a dust mask when you sand or trim it |
+| `pb3n` | Answer: Stop. Do not use it for a loaded part | docs/build/src/04_printing.md:22 | only if the label says so, else Generic PPA-CF |
+|  |  | docs/build/src/04_printing.md:23 | The first black print is one small piece of 44 minutes |
+| `pt1` | Question: Did it come through the AMS (the box that changes rolls)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Soft TPU: spool outside, not in the AMS. |
+| `pt1e` | Answer: Roll outside, straight into the main nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Soft TPU: spool outside, not in the AMS. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
+|  |  | docs/build/src/04_printing.md:24 | Slowly, from a spool outside, not through the AMS. |
 | `pt2` | Question: Squeeze a soft part flat. Is it round again at once, without a split? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 6 | Round again at once. |
 | `pt3` | Answer: The part is good. Take the threads off | base/print_sets/BOOK_1_launcher_by_hand.pdf page 6 | Pull off thin strings. |
 | `pt4` | Answer: The plastic was wet or too cold | base/print_sets/BOOK_1_launcher_by_hand.pdf page 6 | dry the roll, print again |
 | `pw1` | Question: Is it much lighter than the sheet says? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | About 360 g. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 14 | 255 g, 10 g more or less. |
 | `pw1y` | Answer: The inside was not printed full | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | not printed full. Stop. |
-|  |  | docs/build/START_HERE.md:39 | Only these four may be lighter |
+|  |  | docs/build/START_HERE.md:39 | Make nothing lighter by yourself: every part stays at 100 % |
 | `pw1n` | Answer: This is fine | base/print_sets/BOOK_1_launcher_by_hand.pdf page 14 | 255 g, 10 g more or less. |
 | `pi1` | Question: Put a cold insert on the ruler. Is it about 5 mm thick? | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 2 | FIRST hold one insert to a ruler. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 3 | About 5 mm wide: melt nothing in. |
@@ -355,8 +361,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pk1` | Question: Did the plastic split? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
 | `pk1y` | Answer: Stop. Do not use this part | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 12 | It bites, the pin does not split. |
-| `pk2` | Question: Is there a brass insert in that hole? | base/stages/4_launcher/img/4_launcher.md:56 | Every part has its screw. |
-| `pk3` | Answer: The thread in the plastic is worn out | base/stages/4_launcher/img/4_launcher.md:60 | Turn each screw slowly and stop when the head touches: it cuts its thread in the |
+| `pk2` | Question: Is there a brass insert in that hole? | base/stages/4_launcher/img/4_launcher.md:50 | Every part has its screw. |
+| `pk3` | Answer: The thread in the plastic is worn out | base/stages/4_launcher/img/4_launcher.md:54 | Turn each screw slowly and stop when the head touches: it cuts its thread in the |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
 | `pn1` | Question: Does the broken part hold the rope, a spring, the sled or an arm? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Easy to break: the lid's two thin tongues, the thin tongues at the ends of the trays |
 | `pn1y` | Answer: Do not glue it. Print it again | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
@@ -366,19 +372,21 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pz1y` | Answer: This note is fine. Print | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | A yellow note that is fine: "launch_carriage has floating cantilever". |
 | `pz2` | Question: Does it say that another part floats? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Any other note about a part |
 | `pz2y` | Answer: Do not print | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | that floats: do not print, send a photo of the screen |
-| `pz3` | Question: Does it say that the file is from a newer version? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The program says the file is from a newer version: update Bambu Studio first. |
-| `pz3y` | Answer: Update Bambu Studio first | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | update Bambu Studio first |
+| `pz3` | Question: Does it say that the file is from a newer version? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It says the file is from a newer version: update it. |
+| `pz3y` | Answer: Update Bambu Studio first | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It says the file is from a newer version: update it. |
 | `pz4` | Answer: Open the file again and change nothing | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Time and weight must be close to the table. |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | program shows a note that this plastic is brittle: that is normal |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | A note about brittle plastic is normal. |
 | `dk1` | Question: Is anything hot, or does it smell? | firmware/dart/WIRING.md:154 | Nothing moves, nothing gets |
 | `dk2` | Question: Push the loop plug in once more. A light now? | docs/build/ELECTRONICS_BUILD.md:652 | the XIAO LED lights, nothing smells |
 |  |  | firmware/dart/WIRING.md:14 | Never have USB and the power loop plug in at the same time. |
 | `dk2e` | Answer: The plug was not in all the way | docs/build/ELECTRONICS_BUILD.md:750 | loop plug not making contact |
+|  |  | firmware/dart/WIRING.md:93 | there: it would short a cell |
 | `dk3` | Question: Do the two battery cells together show 6.8 to 8.4 volts? | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 4 | plus at pin 3 of the white 3-pin socket, minus at pin 1: 6.8 to 8.4 V |
 | `dk3n` | Question: Does it show 0, or a minus sign? | docs/build/ELECTRONICS_BUILD.md:751 | a cell in backwards, a contact not touching |
 | `dk3a` | Answer: A cell is the wrong way round or does not touch | docs/build/ELECTRONICS_BUILD.md:751 | cells out; check the spring and plates, cell direction (base forward) |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:124 | Cell 1 (front), flat end to the spring. |
+|  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:124 | over the whole rim: the rim is minus |
 | `dk4` | Question: Does the battery board give the same volts? | firmware/dart/WIRING.md:118 | loop socket pin 1 (red probe) to MP1584 IN- (black): 6.8 to 8.4 V, no minus sign |
 | `dk4n` | Answer: Wake the battery board | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 10 | Wake it with a 1 k resistor: hold it for one second between pin 1 of |
 |  |  | docs/build/ELECTRONICS_BUILD.md:580 | wake it: loop plug OUT, USB out |
@@ -414,7 +422,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `dl3n` | Answer: Choose the right board | firmware/dart/README.md:16 | install **esp32 by Espressif Systems** (3.3.x) |
 | `dl4` | Answer: Start the board in loading mode | firmware/dart/README.md:26 | hold the tiny **B** button on the XIAO, tap **R**, let go of B, upload again, then tap R once |
 | `de1` | Question: Is it set to 115200, and is the right port chosen? | firmware/dart/README.md:32 | Tools > Serial Monitor, 115200 baud, "No line ending", tap R |
-| `de1n` | Answer: Set both, then tap R | firmware/dart/README.md:32 | KEDGE v4.7 (v37) ready. |
+| `de1n` | Answer: Set both, then tap R | firmware/dart/README.md:32 | KEDGE v4.8 (v37) ready. |
 |  |  | docs/build/ELECTRONICS_BUILD.md:410 | a higher number is fine |
 | `de2` | Question: Tap the tiny button R. Does text appear now? | docs/build/ELECTRONICS_BUILD.md:636 | Blank monitor: right port, 115200, tap R. |
 | `de2y` | Answer: It works. You only missed the first line | docs/build/ELECTRONICS_BUILD.md:745 | wrong port or baud; missed the start text |
@@ -422,17 +430,17 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/BENCH_TEST.md:93 | the page comes back within about 10 s |
 | `dw2` | Question: Is the small flat antenna clicked onto the small computer? | docs/build/ELECTRONICS_BUILD.md:761 | XIAO not running, or its FPC antenna is off |
 | `dw2n` | Answer: Click the antenna on | docs/build/ELECTRONICS_BUILD.md:214 | Click the FPC antenna onto the u.FL socket before any WiFi test |
-| `dw3` | Question: With the USB cable: does it write KEDGE ready? | firmware/dart/README.md:32 | KEDGE v4.7 (v37) ready. |
+| `dw3` | Question: With the USB cable: does it write KEDGE ready? | firmware/dart/README.md:32 | KEDGE v4.8 (v37) ready. |
 |  |  | firmware/dart/WIRING.md:14 | Never have USB and the power loop plug in at the same time. |
 | `dw3y` | Answer: The program runs. Look at the phone | docs/build/ELECTRONICS_BUILD.md:411 | your phone sees the WiFi network `KEDGE` |
 | `dw3n` | Answer: The program is not on it | firmware/dart/README.md:22 | File > Open `firmware/dart/kedge_dart/kedge_dart.ino` |
 | `dg1` | Question: Is the phone in the WiFi KEDGE? | firmware/dart/README.md:43 | join WiFi `KEDGE`, password `grappstar` |
 | `dg1n` | Answer: Join KEDGE and stay there | firmware/dart/README.md:43 | ("no internet" is normal) |
-|  |  | jetson/README.md:678 | tell it to stay connected; turn off mobile data switching |
+|  |  | jetson/README.md:681 | tell it to stay connected; turn off mobile data switching |
 | `dg2` | Question: Did you type the address with http, not https? | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
 | `dg2n` | Answer: Type exactly this | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
-| `dg3` | Question: Is another phone or computer open on the dart too? | firmware/dart/FAILURE_MODES.md:64 | one phone on the dart at a time |
-| `dg3y` | Answer: Close the page on all other devices | firmware/dart/FAILURE_MODES.md:64 | one phone on the dart at a time |
+| `dg3` | Question: Is another phone or computer open on the dart too? | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
+| `dg3y` | Answer: Close the page on all other devices | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
 | `dg3n` | Answer: Restart the dart | firmware/dart/BENCH_TEST.md:93 | the page comes back within about 10 s |
 |  |  | firmware/dart/README.md:128 | **Power on with the leg and the pods folded** |
 | `di1` | Question: Was it fine at first, and missing only after a motor ran? | firmware/dart/BENCH_TEST.md:84 | swapped: the firmware then treats the sensor as failed (`INA219 MISSING`). |
@@ -440,32 +448,32 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/ELECTRONICS_BUILD.md:485 | 9 on **VIN+**, 10 on **VIN-** |
 | `di2` | Question: USB cable, type z and Enter. Is 0x40 in the answer? | firmware/dart/README.md:33 | `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) |
 |  |  | docs/build/ELECTRONICS_BUILD.md:748 | \| Page: `INA219 MISSING` while `z` sees 0x40 \| VIN+ and VIN- swapped |
-| `di3` | Question: Blue wire: does it beep from the small computer to the current sensor? | kedge/pack_v37/wire_cut_list.csv:30 | XIAO D4,INA219 SDA |
+| `di3` | Question: Blue wire: does it beep from the small computer to the current sensor? | kedge/pack_v38/wire_cut_list.csv:30 | XIAO D4,INA219 SDA |
 |  |  | docs/build/ELECTRONICS_BUILD.md:746 | beep D4 to both SDA, D5 to both SCL |
-| `di3n` | Answer: Wire 29 (blue) is open or on the wrong pad | kedge/pack_v37/wire_cut_list.csv:30 | XIAO D4,INA219 SDA |
+| `di3n` | Answer: Wire 29 (blue) is open or on the wrong pad | kedge/pack_v38/wire_cut_list.csv:30 | XIAO D4,INA219 SDA |
 |  |  | docs/build/ELECTRONICS_BUILD.md:746 | beep D4 to both SDA, D5 to both SCL |
-| `di4` | Question: Green wire: does it beep? | kedge/pack_v37/wire_cut_list.csv:32 | XIAO D5,INA219 SCL |
-| `di4n` | Answer: Wire 31 (green) is open or on the wrong pad | kedge/pack_v37/wire_cut_list.csv:32 | XIAO D5,INA219 SCL |
-| `di5` | Question: Red and white wire: does it beep? | kedge/pack_v37/wire_cut_list.csv:26 | XIAO 3V3,INA219 VCC |
-| `di5n` | Answer: Wire 25 (red and white) is open | kedge/pack_v37/wire_cut_list.csv:26 | XIAO 3V3,INA219 VCC |
-| `di6` | Question: Black wire: does it beep? | kedge/pack_v37/wire_cut_list.csv:28 | XIAO GND,INA219 GND |
-| `di6n` | Answer: Wire 27 (black) is open | kedge/pack_v37/wire_cut_list.csv:28 | XIAO GND,INA219 GND |
-| `di7` | Answer: All four wires are good: the sensor is broken | firmware/dart/FAILURE_MODES.md:36 | hand keys only, 2 s at most; `/auto`, `/release` refused |
+| `di4` | Question: Green wire: does it beep? | kedge/pack_v38/wire_cut_list.csv:32 | XIAO D5,INA219 SCL |
+| `di4n` | Answer: Wire 31 (green) is open or on the wrong pad | kedge/pack_v38/wire_cut_list.csv:32 | XIAO D5,INA219 SCL |
+| `di5` | Question: Red and white wire: does it beep? | kedge/pack_v38/wire_cut_list.csv:26 | XIAO 3V3,INA219 VCC |
+| `di5n` | Answer: Wire 25 (red and white) is open | kedge/pack_v38/wire_cut_list.csv:26 | XIAO 3V3,INA219 VCC |
+| `di6` | Question: Black wire: does it beep? | kedge/pack_v38/wire_cut_list.csv:28 | XIAO GND,INA219 GND |
+| `di6n` | Answer: Wire 27 (black) is open | kedge/pack_v38/wire_cut_list.csv:28 | XIAO GND,INA219 GND |
+| `di7` | Answer: All four wires are good: the sensor is broken | firmware/dart/FAILURE_MODES.md:39 | hand keys only, 2 s at most; `/auto`, `/release` refused |
 |  |  | firmware/dart/WIRING.md:95 | The large resistor must read **R100** |
 | `db1` | Question: USB cable, type z and Enter. Is 0x4a or 0x4b in the answer? | firmware/dart/README.md:33 | `0x4a` or `0x4b` (tilt sensor) |
-| `db1y` | Answer: It is there. Start the dart again | firmware/dart/FAILURE_MODES.md:42 | asked again every 2 s |
-|  |  | firmware/dart/FAILURE_MODES.md:41 | check wires 26, 28, 30, 32, power on again |
+| `db1y` | Answer: It is there. Start the dart again | firmware/dart/FAILURE_MODES.md:45 | asked again every 2 s |
+|  |  | firmware/dart/FAILURE_MODES.md:44 | check wires 26, 28, 30, 32, power on again |
 | `db2` | Question: Is 0x40 in the answer? | docs/build/ELECTRONICS_BUILD.md:747 | that board's four wires |
-| `db3` | Question: Blue wire: does it beep from sensor to sensor? | kedge/pack_v37/wire_cut_list.csv:31 | INA219 SDA,BNO085 SDA |
-| `db3n` | Answer: Wire 30 (blue) is open or on the wrong pad | kedge/pack_v37/wire_cut_list.csv:31 | INA219 SDA,BNO085 SDA |
-| `db4` | Question: Green wire: does it beep? | kedge/pack_v37/wire_cut_list.csv:33 | INA219 SCL,BNO085 SCL |
-| `db4n` | Answer: Wire 32 (green) is open or on the wrong pad | kedge/pack_v37/wire_cut_list.csv:33 | INA219 SCL,BNO085 SCL |
-| `db5` | Question: Red and white wire: does it beep? | kedge/pack_v37/wire_cut_list.csv:27 | INA219 VCC,BNO085 VIN |
-| `db5n` | Answer: Wire 26 (red and white) is open | kedge/pack_v37/wire_cut_list.csv:27 | INA219 VCC,BNO085 VIN |
-| `db6` | Question: Black wire: does it beep? | kedge/pack_v37/wire_cut_list.csv:29 | INA219 GND,BNO085 GND |
-| `db6n` | Answer: Wire 28 (black) is open | kedge/pack_v37/wire_cut_list.csv:29 | INA219 GND,BNO085 GND |
+| `db3` | Question: Blue wire: does it beep from sensor to sensor? | kedge/pack_v38/wire_cut_list.csv:31 | INA219 SDA,BNO085 SDA |
+| `db3n` | Answer: Wire 30 (blue) is open or on the wrong pad | kedge/pack_v38/wire_cut_list.csv:31 | INA219 SDA,BNO085 SDA |
+| `db4` | Question: Green wire: does it beep? | kedge/pack_v38/wire_cut_list.csv:33 | INA219 SCL,BNO085 SCL |
+| `db4n` | Answer: Wire 32 (green) is open or on the wrong pad | kedge/pack_v38/wire_cut_list.csv:33 | INA219 SCL,BNO085 SCL |
+| `db5` | Question: Red and white wire: does it beep? | kedge/pack_v38/wire_cut_list.csv:27 | INA219 VCC,BNO085 VIN |
+| `db5n` | Answer: Wire 26 (red and white) is open | kedge/pack_v38/wire_cut_list.csv:27 | INA219 VCC,BNO085 VIN |
+| `db6` | Question: Black wire: does it beep? | kedge/pack_v38/wire_cut_list.csv:29 | INA219 GND,BNO085 GND |
+| `db6n` | Answer: Wire 28 (black) is open | kedge/pack_v38/wire_cut_list.csv:29 | INA219 GND,BNO085 GND |
 | `db7` | Answer: All four wires are good: the sensor is broken | docs/build/ELECTRONICS_BUILD.md:217 | leave INT, RST, PS0, PS1, DI empty |
-|  |  | firmware/dart/FAILURE_MODES.md:41 | `/arm` refused; the rest works; no righting |
+|  |  | firmware/dart/FAILURE_MODES.md:44 | `/arm` refused; the rest works; no righting |
 | `dx1` | Question: Dart flat on its belly. Does the page say upright, tilt under 15? | firmware/dart/BENCH_TEST.md:101 | the third status line says `upright` and `tilt` under 15 |
 | `dx1y` | Answer: The sensor is right | firmware/dart/BENCH_TEST.md:102 | Lay it on its side: `side` (tilt about 90). On its back: `inverted`. |
 | `dx2` | Question: Does it say inverted while the dart lies on its belly? | firmware/dart/BENCH_TEST.md:102 | If belly down reads `inverted` |
@@ -473,7 +481,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/BENCH_TEST.md:105 | so a wrong axis makes it try to right a dart that already lies on its belly |
 | `dx2n` | Answer: The sensor board stands on edge or is turned | firmware/dart/BENCH_TEST.md:104 | find the up axis in step 7 and set `imuUpAxis` to it |
 | `n5` | Answer: That is right | firmware/dart/BENCH_TEST.md:199 | refused: no foot on this dart |
-| `n0` | Question: Does the page show a fault word in the first line? | firmware/dart/kedge_dart/kedge_logic.h:826 | return "fault latched: send stop first" |
+| `n0` | Question: Does the page show a fault word in the first line? | firmware/dart/kedge_dart/kedge_logic.h:855 | return "fault latched: send stop first" |
 | `n0y` | Answer: Press STOP first | firmware/dart/FAILURE_MODES.md:8 | A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop` |
 | `n01` | Question: Is the loop plug in, and the USB cable out? | firmware/dart/README.md:37 | Nothing can move on USB alone: the motors get power only from the battery side. |
 | `n01n` | Answer: USB out, loop plug in | firmware/dart/README.md:37 | Nothing can move on USB alone |
@@ -485,7 +493,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `n04` | Answer: Look at the two black ground wires 13 and 14 | docs/build/ELECTRONICS_BUILD.md:754 | SLP at 0 V, motor rail open (wire 10), or a missing driver GND (13, 14) |
 | `n_drv` | Answer: All wires are good: change the driver board | docs/build/ELECTRONICS_BUILD.md:215 | in hand (the third is a spare) |
 |  |  | firmware/dart/WIRING.md:99 | It must read 10 kilohm or more, or `OL`. |
-| `n_jam` | Answer: STOP at once. The motor pushes but cannot move | testkit/protocols/T3_righting.md:42 | A motor hums and nothing moves for 5 seconds: STOP. |
+| `n_jam` | Answer: STOP at once. The motor pushes but cannot move | testkit/protocols/T3_righting.md:45 | A motor hums and nothing moves for 5 seconds: STOP. |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:241 | that breaks the gears. |
 | `n1` | Question: Drill arms: does the motor hum, or does the mA number jump up while you hold the key? | firmware/dart/BENCH_TEST.md:119 | `current` while it runs free: about 20 to 30 mA |
 |  |  | firmware/dart/BENCH_TEST.md:173 | expect 60 to 70 |
@@ -495,12 +503,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `n1s` | Red page: A short circuit. Nothing goes on now | firmware/dart/WIRING.md:113 | A steady beep is a short: find it |
 | `n1s2` | Answer: The two motor wires touch | firmware/dart/WIRING.md:116 | Never 0.0, never `OL` |
 |  |  | docs/build/ELECTRONICS_BUILD.md:139 | no strand may |
-| `n1x` | Answer: Wire 39 or 40 is open | kedge/pack_v37/wire_cut_list.csv:40 | DRV#1 AOUT1 |
+| `n1x` | Answer: Wire 39 or 40 is open | kedge/pack_v38/wire_cut_list.csv:40 | DRV#1 AOUT1 |
 |  |  | docs/build/ELECTRONICS_BUILD.md:153 | quick joints (under 2 s) |
-| `n1b` | Question: First thin wire from the small computer: does it beep? | kedge/pack_v37/wire_cut_list.csv:34 | XIAO D0,DRV#1 AIN1 |
-| `n1w1` | Answer: Wire 33 is open | kedge/pack_v37/wire_cut_list.csv:34 | XIAO D0,DRV#1 AIN1 |
-| `n1c` | Question: Second thin wire: does it beep? | kedge/pack_v37/wire_cut_list.csv:35 | XIAO D1,DRV#1 AIN2 |
-| `n1w2` | Answer: Wire 34 is open | kedge/pack_v37/wire_cut_list.csv:35 | XIAO D1,DRV#1 AIN2 |
+| `n1b` | Question: First thin wire from the small computer: does it beep? | kedge/pack_v38/wire_cut_list.csv:34 | XIAO D0,DRV#1 AIN1 |
+| `n1w1` | Answer: Wire 33 is open | kedge/pack_v38/wire_cut_list.csv:34 | XIAO D0,DRV#1 AIN1 |
+| `n1c` | Question: Second thin wire: does it beep? | kedge/pack_v38/wire_cut_list.csv:35 | XIAO D1,DRV#1 AIN2 |
+| `n1w2` | Answer: Wire 34 is open | kedge/pack_v38/wire_cut_list.csv:35 | XIAO D1,DRV#1 AIN2 |
 | `n2` | Question: Leg: does the motor hum, or does the mA number jump up while you hold the key? | firmware/dart/BENCH_TEST.md:119 | `current` while it runs free: about 20 to 30 mA |
 |  |  | firmware/dart/BENCH_TEST.md:173 | expect 60 to 70 |
 |  |  | firmware/dart/BENCH_TEST.md:82 | `current` reads 0 to 5 mA |
@@ -509,12 +517,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `n2s` | Red page: A short circuit. Nothing goes on now | firmware/dart/WIRING.md:113 | A steady beep is a short: find it |
 | `n2s2` | Answer: The two motor wires touch | firmware/dart/WIRING.md:116 | Never 0.0, never `OL` |
 |  |  | docs/build/ELECTRONICS_BUILD.md:139 | no strand may |
-| `n2x` | Answer: Wire 41 or 42 is open | kedge/pack_v37/wire_cut_list.csv:42 | DRV#1 BOUT1 |
+| `n2x` | Answer: Wire 41 or 42 is open | kedge/pack_v38/wire_cut_list.csv:42 | DRV#1 BOUT1 |
 |  |  | docs/build/ELECTRONICS_BUILD.md:153 | quick joints (under 2 s) |
-| `n2b` | Question: First thin wire from the small computer: does it beep? | kedge/pack_v37/wire_cut_list.csv:36 | XIAO D2,DRV#1 BIN1 |
-| `n2w1` | Answer: Wire 35 is open | kedge/pack_v37/wire_cut_list.csv:36 | XIAO D2,DRV#1 BIN1 |
-| `n2c` | Question: Second thin wire: does it beep? | kedge/pack_v37/wire_cut_list.csv:37 | XIAO D3,DRV#1 BIN2 |
-| `n2w2` | Answer: Wire 36 is open | kedge/pack_v37/wire_cut_list.csv:37 | XIAO D3,DRV#1 BIN2 |
+| `n2b` | Question: First thin wire from the small computer: does it beep? | kedge/pack_v38/wire_cut_list.csv:36 | XIAO D2,DRV#1 BIN1 |
+| `n2w1` | Answer: Wire 35 is open | kedge/pack_v38/wire_cut_list.csv:36 | XIAO D2,DRV#1 BIN1 |
+| `n2c` | Question: Second thin wire: does it beep? | kedge/pack_v38/wire_cut_list.csv:37 | XIAO D3,DRV#1 BIN2 |
+| `n2w2` | Answer: Wire 36 is open | kedge/pack_v38/wire_cut_list.csv:37 | XIAO D3,DRV#1 BIN2 |
 | `n3` | Question: Both drills: does the motor hum, or does the mA number jump up while you hold the key? | firmware/dart/BENCH_TEST.md:119 | `current` while it runs free: about 20 to 30 mA |
 |  |  | firmware/dart/BENCH_TEST.md:173 | expect 60 to 70 |
 |  |  | firmware/dart/BENCH_TEST.md:82 | `current` reads 0 to 5 mA |
@@ -523,17 +531,17 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `n3s` | Red page: A short circuit. Nothing goes on now | firmware/dart/WIRING.md:113 | A steady beep is a short: find it |
 | `n3s2` | Answer: The two motor wires touch | firmware/dart/WIRING.md:116 | Never 0.0, never `OL` |
 |  |  | docs/build/ELECTRONICS_BUILD.md:139 | no strand may |
-| `n3x` | Answer: Wire 43 and 45 or 44 and 46 is open | kedge/pack_v37/wire_cut_list.csv:44 | DRV#2 AOUT1 |
+| `n3x` | Answer: Wire 43 and 45 or 44 and 46 is open | kedge/pack_v38/wire_cut_list.csv:44 | DRV#2 AOUT1 |
 |  |  | docs/build/ELECTRONICS_BUILD.md:153 | quick joints (under 2 s) |
-| `n3b` | Question: First thin wire from the small computer: does it beep? | kedge/pack_v37/wire_cut_list.csv:38 | XIAO D8,DRV#2 AIN1 |
-| `n3w1` | Answer: Wire 37 is open | kedge/pack_v37/wire_cut_list.csv:38 | XIAO D8,DRV#2 AIN1 |
-| `n3c` | Question: Second thin wire: does it beep? | kedge/pack_v37/wire_cut_list.csv:39 | XIAO D9,DRV#2 AIN2 |
-| `n3w2` | Answer: Wire 38 is open | kedge/pack_v37/wire_cut_list.csv:39 | XIAO D9,DRV#2 AIN2 |
+| `n3b` | Question: First thin wire from the small computer: does it beep? | kedge/pack_v38/wire_cut_list.csv:38 | XIAO D8,DRV#2 AIN1 |
+| `n3w1` | Answer: Wire 37 is open | kedge/pack_v38/wire_cut_list.csv:38 | XIAO D8,DRV#2 AIN1 |
+| `n3c` | Question: Second thin wire: does it beep? | kedge/pack_v38/wire_cut_list.csv:39 | XIAO D9,DRV#2 AIN2 |
+| `n3w2` | Answer: Wire 38 is open | kedge/pack_v38/wire_cut_list.csv:39 | XIAO D9,DRV#2 AIN2 |
 | `n4` | Question: Does something scrape or stick out at the dead drill? | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 5 | may stick out past the auger |
 | `n4y` | Answer: Something rubs in the drill | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:255 | lift the end of the paperclip out of its slot with a knife tip |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:166 | the nut slips into a six-sided hole inside the drill |
 | `n4n` | Answer: Its own two wires | firmware/dart/FAILURE_MODES.md:16 | both share one wire pair and one reading |
-|  |  | firmware/dart/BENCH_TEST.md:313 | A wire with a cut or a flat spot at the slot: replace it. |
+|  |  | firmware/dart/BENCH_TEST.md:319 | A wire with a cut or a flat spot at the slot: replace it. |
 | `r1` | Answer: Swap wires 39 and 40 | firmware/dart/WIRING.md:171 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
 |  |  | firmware/dart/WIRING.md:171 | Always fix a direction in the wiring, never by |
 | `r2` | Answer: Swap wires 41 and 42 | firmware/dart/WIRING.md:171 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
@@ -549,18 +557,18 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ds1` | Question: Did it stop because it reached its end? | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:236 | Swing both arms down until they stop (about 50 degrees) |
 | `ds1y` | Answer: This is normal | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
-| `ds2` | Question: Does the page go away or start again from the beginning? | firmware/dart/kedge_dart/kedge_logic.h:642 | ev("boot, motors off") |
+| `ds2` | Question: Does the page go away or start again from the beginning? | firmware/dart/kedge_dart/kedge_logic.h:670 | ev("boot, motors off") |
 | `ds3` | Question: Does it always stop after about 2 seconds? | firmware/dart/README.md:108 | a total hold cap (8 s, 2 s without the |
 | `ds3y` | Answer: The current sensor is missing | firmware/dart/README.md:108 | a total hold cap (8 s, 2 s without the |
-|  |  | firmware/dart/FAILURE_MODES.md:36 | hand keys only, 2 s at most |
+|  |  | firmware/dart/FAILURE_MODES.md:39 | hand keys only, 2 s at most |
 | `ds4` | Question: Does it always stop after about 8 seconds? | firmware/dart/BENCH_TEST.md:188 | a hold is capped at 8 s |
 | `ds4y` | Answer: This is normal: press again | firmware/dart/BENCH_TEST.md:188 | a hold is capped at 8 s: if it is not there yet |
-| `ds5` | Question: Does the page write: WiFi client lost, or keys released? | firmware/dart/kedge_dart/kedge_logic.h:859 | ev("WiFi client lost, motors stopped") |
-| `ds5y` | Answer: The phone let go | firmware/dart/FAILURE_MODES.md:62 | no repeat for 350 ms |
-|  |  | firmware/dart/FAILURE_MODES.md:64 | one phone on the dart at a time |
-| `ds6` | Question: Does it write: draws no current? | firmware/dart/kedge_dart/kedge_logic.h:1081 | deploy draws no current: wire open or shorted |
-| `ds7` | Question: Does it write: over current, or LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:974 | TRIP: over current, all stopped |
-| `ds7b` | Question: Is it LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:975 | LOW RAIL: battery flat, all stopped |
+| `ds5` | Question: Does the page write: WiFi client lost, or keys released? | firmware/dart/kedge_dart/kedge_logic.h:888 | ev("WiFi client lost, motors stopped") |
+| `ds5y` | Answer: The phone let go | firmware/dart/FAILURE_MODES.md:65 | no repeat for 350 ms |
+|  |  | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
+| `ds6` | Question: Does it write: draws no current? | firmware/dart/kedge_dart/kedge_logic.h:1115 | deploy draws no current: wire open or shorted |
+| `ds7` | Question: Does it write: over current, or LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1003 | TRIP: over current, all stopped |
+| `ds7b` | Question: Is it LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1004 | LOW RAIL: battery flat, all stopped |
 | `ds8` | Answer: It ran against something half way | firmware/dart/BENCH_TEST.md:123 | `stalled: deploy at ... mA, stopped` |
 |  |  | firmware/dart/README.md:133 | are guesses from motor data and older bench |
 | `dr1` | Question: Is the battery above 7.4 volts? | firmware/dart/WIRING.md:94 | Under 7.4 V: charge first. |
@@ -579,8 +587,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sb4` | Question: Did it get warm while charging or while the motors ran? | docs/safety/BATTERY_CARD.md:21 | Touch it every 15 minutes. Warm is fine. |
 | `sb4y` | Answer: Warm is normal | docs/safety/BATTERY_CARD.md:21 | Touch it every 15 minutes. Warm is fine. |
 |  |  | docs/safety/BATTERY_CARD.md:8 | LiIo, BALANCE, 2S, 0.5 A (1.0 A at most) |
-| `sb5` | Answer: Warm without a reason: something drains it | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 4 | From now on both are live, also with the loop plug out |
-|  |  | docs/build/ELECTRONICS_BUILD.md:110 | The whole can is minus, up to the rim right round the button. No metal may touch both. |
+| `sb5` | Answer: Warm without a reason: a cell may short itself | docs/build/ELECTRONICS_BUILD.md:551 | both cells stay cold. One gets warm: out with it at once, onto concrete |
+|  |  | docs/build/ELECTRONICS_BUILD.md:220 | Bare metal beside the button: do not use it. |
+|  |  | firmware/dart/WIRING.md:93 | there: it would short a cell |
 | `sc1` | Red page: Charging: make it safe first | docs/safety/BATTERY_CARD.md:44 | Do not touch it. Everybody out, close the door, call 000. |
 |  |  | docs/safety/BATTERY_CARD.md:21 | Hot, bigger or smelly: hands off, switch off at the wall |
 | `c1` | Question: Measure the cell alone. Is it between 3.0 and 4.2 volts? | docs/build/ELECTRONICS_BUILD.md:404 | Each 18350: 3.0 to 4.2 V on the meter. |
@@ -600,13 +609,13 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/ELECTRONICS_BUILD.md:751 | \| Pack reads 0 V or one cell 0 V at the charge socket \| |
 | `c3` | Question: Is the program LiPo, BALANCE, 3S, 5.2 A or less? | docs/safety/BATTERY_CARD.md:8 | LiPo, BALANCE, 3S, 5.2 A or less. White plug in as well |
 | `c3n` | Answer: Stop. Set the right program | docs/safety/BATTERY_CARD.md:8 | LiPo, BALANCE, 3S, 5.2 A or less. White plug in as well |
-| `c32` | Question: Is the whole pack above 9.9 volts? | docs/safety/BATTERY_CARD.md:12 | \| Never below \| 9.9 V while working \| 6.0 V \| |
+| `c32` | Question: Is the whole pack at 9.0 volts or more? | docs/build/ELECTRONICS_BUILD.md:1158 | Under 9.0 V at rest: do not recharge it. |
 | `c32n` | Answer: It was run flat. Do not charge it | docs/safety/BATTERY_CARD.md:43 | Swollen, dented, wet or run flat, but cold |
 |  |  | docs/safety/BATTERY_CARD.md:43 | Do not charge it and do not use it. |
 | `c32y` | Answer: The pack is good. Plug everything in again | docs/safety/BATTERY_CARD.md:10 | \| Full \| 12.6 V \| 8.2 to 8.4 V \| |
 | `dv1` | Question: Is the number between 6.8 and 8.4? | firmware/dart/README.md:44 | a rail of 6.8 to 8.4 V |
 | `dv2` | Question: Do page and meter agree within 0.15 volts? | firmware/dart/BENCH_TEST.md:80 | `rail` on the page: within 0.15 V |
-| `dv2y` | Answer: All is good | firmware/dart/FAILURE_MODES.md:50 | under 6.8 V `low`, under 6.4 V `critical` |
+| `dv2y` | Answer: All is good | firmware/dart/FAILURE_MODES.md:53 | under 6.8 V `low`, under 6.4 V `critical` |
 | `dv2n` | Answer: A bad joint at wire 8, 9 or 10 | docs/build/ELECTRONICS_BUILD.md:757 | more means a bad joint on wire 8, 9 or 10 |
 | `dh1` | Question: Is it too hot to touch within ONE minute after switching on? | firmware/dart/README.md:58 | too hot to touch within one minute: this board is broken, use the other |
 | `dh1s` | Red page: Unplug it now | docs/build/ELECTRONICS_BUILD.md:120 | **Something smells, smokes, clicks or gets hot:** pull the power at once |
@@ -617,7 +626,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sh1` | Red page: Switch off now, in this order | docs/build/ELECTRONICS_BUILD.md:120 | **Something smells, smokes, clicks or gets hot:** pull the power at once |
 |  |  | docs/safety/BATTERY_CARD.md:44 | Do not touch it. Everybody out, close the door, call 000. |
 | `sh2` | Question: Was it the video sender (the board with its own small antenna)? | docs/build/ELECTRONICS_BUILD.md:759 | \| VTX very hot \| powered without its antenna, or set above 25 mW \| antenna on; set 25 mW; let it cool before testing again \| |
-| `sh3` | Answer: Antenna on, power 25 mW | docs/build/ELECTRONICS_BUILD.md:759 | antenna on; set 25 mW; let it cool before testing again |
+| `sh3` | Answer: Antenna on, power 25 mW | docs/build/ELECTRONICS_BUILD.md:668 | **Video sender to its lowest power, 25 mW, and to your channel**, with the button on it. |
 |  |  | docs/build/ELECTRONICS_BUILD.md:653 | the VTX gets warm after a while, that is normal |
 | `sz1` | Red page: Nothing gets power now | firmware/dart/WIRING.md:113 | A steady beep is a short: find it |
 |  |  | firmware/dart/WIRING.md:108 | probes off the BMS and off the 3-pin charge socket |
@@ -626,51 +635,51 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sz2y` | Answer: That is not a short | docs/build/ELECTRONICS_BUILD.md:168 | a short chirp then silence = a capacitor charging, fine |
 | `sz3` | Question: Does 5V beep steadily to GND on the small computer? | firmware/dart/WIRING.md:113 | VM to GND, 5V to GND, 3V3 to GND: a short chirp is a capacitor charging and is fine. |
 | `sz3y` | Answer: Short on the 5 volt side | firmware/dart/WIRING.md:113 | A steady beep is a short: find it |
-|  |  | kedge/pack_v37/wire_cut_list.csv:19 | MP1584 OUT+,VTX 5V in |
+|  |  | kedge/pack_v38/wire_cut_list.csv:19 | MP1584 OUT+,VTX 5V in |
 | `sz4` | Question: Does VIN beep steadily to GND on a motor driver? | docs/build/ELECTRONICS_BUILD.md:577 | \| DRV#1 VIN to GND, DRV#2 VIN to GND \| no steady beep \| |
 | `sz4y` | Answer: Short on the motor side | docs/build/ELECTRONICS_BUILD.md:577 | \| DRV#1 VIN to GND, DRV#2 VIN to GND \| no steady beep \| |
 |  |  | docs/build/ELECTRONICS_BUILD.md:215 | in hand (the third is a spare) |
 | `sz5` | Question: Does SLP beep to VIN on a motor driver? | docs/build/ELECTRONICS_BUILD.md:502 | SLP does NOT beep to VIN on either board. |
-| `sz5y` | Answer: Stop. This would kill the small computer | firmware/dart/FAILURE_MODES.md:30 | it destroys the XIAO |
+| `sz5y` | Answer: Stop. This would kill the small computer | firmware/dart/FAILURE_MODES.md:33 | it destroys the XIAO |
 |  |  | firmware/dart/WIRING.md:99 | It must read 10 kilohm or more, or `OL`. |
 | `sz6` | Answer: Go pad by pad | docs/build/ELECTRONICS_BUILD.md:529 | none beep steadily (GND-3V3 may chirp) |
 |  |  | firmware/dart/WIRING.md:110 | No beep between any AOUT pad and any BOUT pad. |
 | `d51` | Question: Is the converter joined to other boards now? | firmware/dart/WIRING.md:67 | MP1584 set to **5.04 V before anything is connected to it** |
-| `d51y` | Answer: Loop plug out. Measure once, then decide | firmware/dart/FAILURE_MODES.md:54 | can destroy the XIAO, camera and transmitter |
+| `d51y` | Answer: Loop plug out. Measure once, then decide | firmware/dart/FAILURE_MODES.md:57 | can destroy the XIAO, camera and transmitter |
 |  |  | docs/build/ELECTRONICS_BUILD.md:426 | 5.04 V (5.00 to 5.08 is fine), positive |
 | `d52` | Answer: Turn the tiny brass screw slowly | docs/build/ELECTRONICS_BUILD.md:420 | many turns; anticlockwise usually lowers it |
 |  |  | docs/build/ELECTRONICS_BUILD.md:426 | 5.04 V (5.00 to 5.08 is fine), positive |
-| `w_over` | Red page: Loop plug out. This can be a short | firmware/dart/FAILURE_MODES.md:28 | over 2000 mA for 10 ms |
-|  |  | firmware/dart/kedge_dart/kedge_logic.h:91 | all four stalled at 8.4 V is about 1700 mA |
+| `w_over` | Red page: Loop plug out. This can be a short | firmware/dart/FAILURE_MODES.md:31 | over 2000 mA for 10 ms |
+|  |  | firmware/dart/kedge_dart/kedge_logic.h:97 | all four stalled at 8.4 V is about 1700 mA |
 | `w_over2` | Question: Do all three motor pairs show their right number? | firmware/dart/WIRING.md:115 | read about 20 to 60 ohms |
 |  |  | firmware/dart/WIRING.md:116 | about 5 to 20 ohms |
-| `w_over3` | Answer: The pair with the wrong number has the short | firmware/dart/FAILURE_MODES.md:28 | plug out, look for a short |
-|  |  | firmware/dart/BENCH_TEST.md:313 | A wire with a cut or a flat spot at the slot: replace it. |
-| `w_low` | Answer: The battery is empty, or a contact is weak | firmware/dart/FAILURE_MODES.md:51 | charge, check wires 8 to 11 |
-|  |  | firmware/dart/kedge_dart/kedge_logic.h:112 | 2S at 2.8 V per cell under load |
-| `w_cs` | Answer: The current sensor went silent while the dart worked | firmware/dart/FAILURE_MODES.md:37 | 3 failed reads (15 ms) |
-|  |  | firmware/dart/FAILURE_MODES.md:36 | check wires 25, 27, 29, 31 |
+| `w_over3` | Answer: The pair with the wrong number has the short | firmware/dart/FAILURE_MODES.md:31 | plug out, look for a short |
+|  |  | firmware/dart/BENCH_TEST.md:319 | A wire with a cut or a flat spot at the slot: replace it. |
+| `w_low` | Answer: The battery is empty, or a contact is weak | firmware/dart/FAILURE_MODES.md:54 | charge, check wires 8 to 11 |
+|  |  | firmware/dart/kedge_dart/kedge_logic.h:118 | 2S at 2.8 V per cell under load |
+| `w_cs` | Answer: The current sensor went silent while the dart worked | firmware/dart/FAILURE_MODES.md:40 | 3 failed reads (15 ms) |
+|  |  | firmware/dart/FAILURE_MODES.md:39 | check wires 25, 27, 29, 31 |
 | `w_dj` | Answer: The drills are stuck in the ground | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
-|  |  | firmware/dart/kedge_dart/kedge_logic.h:1137 | release: drills jammed (rocked 5 times) |
+|  |  | firmware/dart/kedge_dart/kedge_logic.h:1171 | release: drills jammed (rocked 5 times) |
 | `w_pj` | Question: Look from outside: are the arms folded along the body? | firmware/dart/FAILURE_MODES.md:23 | if they are in fact folded: STOP, hold `!` until they stop by themselves |
 | `w_pjy` | Answer: They are up. Tell the dart | firmware/dart/FAILURE_MODES.md:23 | if they are in fact folded: STOP, hold `!` until they stop by themselves |
 | `w_pjn` | Answer: The soil holds the arms | firmware/dart/FAILURE_MODES.md:23 | Pods held in the soil on the way up |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:241 | **Do not swing them by hand any more, that breaks the gears.** |
-| `w_wd` | Answer: The program hung and started again | firmware/dart/FAILURE_MODES.md:60 | restarts with motors off, fault `WATCHDOG` |
-|  |  | firmware/dart/FAILURE_MODES.md:60 | `/stop`, look at `reset` |
-| `w_seq` | Answer: It took too long | firmware/dart/kedge_dart/kedge_logic.h:31 | sequence time limit |
+| `w_wd` | Answer: The program hung and started again | firmware/dart/FAILURE_MODES.md:63 | restarts with motors off, fault `WATCHDOG` |
+|  |  | firmware/dart/FAILURE_MODES.md:63 | `/stop`, look at `reset` |
+| `w_seq` | Answer: It took too long | firmware/dart/kedge_dart/kedge_logic.h:37 | sequence time limit |
 |  |  | firmware/dart/BENCH_TEST.md:250 | try again on softer |
 | `ml1` | Question: Is the motor inside already? | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:241 | **Do not swing them by hand any more, that breaks the gears.** |
 | `ml1n` | Answer: Free it by hand | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:212 | the two ears into the gaps at the front |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:237 | until it lies almost straight out in front |
 | `ml2` | Question: Is something in its way? | firmware/dart/FAILURE_MODES.md:24 | free it, then `@` until it stops |
 | `ml2y` | Answer: Take it out, then fold the leg with the motor | firmware/dart/FAILURE_MODES.md:24 | free it, then `@` until it stops |
-|  |  | testkit/protocols/T3_righting.md:15 | The leg swings 12 cm out over the nose. |
+|  |  | testkit/protocols/T3_righting.md:16 | The leg swings 12 cm out over the nose. |
 | `ml3` | Question: Does the battery show more than 7 volts? | firmware/dart/FAILURE_MODES.md:25 | about 8 s at 8 V, 16 s at 6.6 V, calculated |
-|  |  | testkit/protocols/T3_righting.md:35 | Charge when the page shows under 7.0 V. |
+|  |  | testkit/protocols/T3_righting.md:38 | Charge when the page shows under 7.0 V. |
 | `ml4` | Answer: Look at the leg motor | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:246 | Leg, one side after the other: cap off |
-|  |  | testkit/protocols/T3_righting.md:42 | A motor hums and nothing moves for 5 seconds: STOP. |
-| `mk1` | Question: Loop plug out: can you move the leg easily with one finger? | testkit/protocols/T3_righting.md:26 | Loose on its motor: two new small couplers |
+|  |  | testkit/protocols/T3_righting.md:45 | A motor hums and nothing moves for 5 seconds: STOP. |
+| `mk1` | Question: Loop plug out: can you move the leg easily with one finger? | testkit/protocols/T3_righting.md:28 | Loose on its motor: two new small couplers |
 | `mk1y` | Answer: Two new small six sided pieces | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 10 | are meant to slip on the motor's shaft and save the motor |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:246 | Turn that screw 3 or 4 turns into the six-sided piece. |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:48 | two are spares |
@@ -696,7 +705,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:236 | Swing both arms down until they stop (about 50 degrees) |
 | `ma2` | Question: Does the dart lie on a table? | firmware/dart/BENCH_TEST.md:121 | Lift the dart off the table for this |
 | `ma2y` | Answer: Hold the dart up by its body | firmware/dart/BENCH_TEST.md:121 | Lift the dart off the table for this |
-| `ma3` | Answer: Look for what blocks it | firmware/dart/BENCH_TEST.md:312 | must bow freely and not be tight with the pod down |
+| `ma3` | Answer: Look for what blocks it | firmware/dart/BENCH_TEST.md:318 | must bow freely and not be tight with the pod down |
 | `mh1` | Question: Hold the button pods up (key !) until the arms stop. Is it fully up now? | firmware/dart/FAILURE_MODES.md:19 | hold `!` until the pods stop |
 | `mh1y` | Answer: Good. It had only slipped a little | firmware/dart/FAILURE_MODES.md:19 | The count allows for it after the next release |
 | `mh1n` | Answer: Print the two thick round shafts again | firmware/dart/BENCH_TEST.md:166 | print the two couplers again |
@@ -719,7 +728,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L1_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L1_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L1_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L3` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -728,7 +737,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L4` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -737,7 +746,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L4_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L4_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L4_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L5` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -752,7 +761,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L6_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L6_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L6_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L7` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -761,7 +770,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L7_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L7_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L7_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L8` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -770,7 +779,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L8_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L8_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L8_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L9` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -779,7 +788,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L9_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L9_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L9_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L10` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -788,7 +797,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L10_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L10_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L10_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L11` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -797,7 +806,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L11_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L11_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L11_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L12` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -806,7 +815,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L12_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L12_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L12_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `L13` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -827,20 +836,20 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `L15_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `L15_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `L15_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
-| `la1` | Question: Does the sled rest against the two soft rings at the front? | base/stages/4_launcher/img/4_launcher.md:64 | The bumpers press it back by about 3 mm: that is on |
-| `la1n` | Answer: Push the sled right to the front first | base/stages/4_launcher/img/4_launcher.md:76 | Hold the yoke at the front against the bumpers with one finger from behind. |
-|  |  | base/stages/4_launcher/img/4_launcher.md:64 | push the two soft bumpers (13) onto the square pegs |
-| `la2` | Question: Do you turn the crank COUNTER-CLOCKWISE, seen from the left? | base/stages/4_launcher/img/4_launcher.md:76 | turn the crank COUNTER-CLOCKWISE. After a moment the teeth take the sled |
-| `la2n` | Answer: Turn it the other way | base/stages/4_launcher/img/4_launcher.md:76 | turn the crank COUNTER-CLOCKWISE. |
+| `la1` | Question: Does the sled rest against the two soft rings at the front? | base/stages/4_launcher/img/4_launcher.md:58 | The bumpers press it back by about 3 mm: that is on |
+| `la1n` | Answer: Push the sled right to the front first | base/stages/4_launcher/img/4_launcher.md:70 | Hold the yoke at the front against the bumpers with one finger from behind. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:58 | push the two soft bumpers (13) onto the square pegs |
+| `la2` | Question: Do you turn the crank COUNTER-CLOCKWISE, seen from the left? | base/stages/4_launcher/img/4_launcher.md:70 | turn the crank COUNTER-CLOCKWISE. After a moment the teeth take the sled |
+| `la2n` | Answer: Turn it the other way | base/stages/4_launcher/img/4_launcher.md:70 | turn the crank COUNTER-CLOCKWISE. |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 8 | Clockwise: after a fifth to a quarter of a turn |
 | `la3` | Question: Does the big blue gear under the rail turn? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 11 | Counter-clockwise: both gears turn. |
-| `la3n` | Answer: A steel ring sits the wrong way round | base/stages/4_launcher/img/4_launcher.md:59 | DRIVE GEAR: the inner ring must grip when you turn it clockwise. |
-|  |  | base/stages/4_launcher/img/4_launcher.md:59 | Wrong way round? |
-| `la4` | Answer: The first tooth does not find its gap | base/stages/4_launcher/img/4_launcher.md:64 | so that the first tooth of the big gear always finds its gap |
-|  |  | base/stages/4_launcher/img/4_launcher.md:64 | round nose first, teeth down |
+| `la3n` | Answer: A steel ring sits the wrong way round | base/stages/4_launcher/img/4_launcher.md:53 | DRIVE GEAR: the inner ring must grip when you turn it clockwise. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:53 | Wrong way round? |
+| `la4` | Answer: The first tooth does not find its gap | base/stages/4_launcher/img/4_launcher.md:58 | so that the first tooth of the big gear always finds its gap |
+|  |  | base/stages/4_launcher/img/4_launcher.md:58 | round nose first, teeth down |
 | `le_s` | Red page: STOP. Nobody goes near | docs/safety/EMERGENCY_CARD.md:15 | Everybody back, behind the launcher, at once. |
 |  |  | docs/build/src/02_safety.md:43 | a wrong setting or a worn part could let go early |
 | `le1` | Question: Is the sled at the front now? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
@@ -852,38 +861,38 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `le4y` | Answer: That was the normal shot | base/print_sets/BOOK_3_springs_and_shots.pdf page 4 | Front edge of the yoke just past the first line, red bar into the |
 |  |  | docs/build/src/02_safety.md:43 | So clear the area before `cock`, not before `fire`. |
 | `le5` | Question: Was it after you had sent the command fire? | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | It flies about 10 seconds after the click |
-| `le5y` | Answer: That was the normal shot, only late | firmware/base/BENCH_TEST.md:118 | After the shot wait for `RESET` before anyone goes near. |
+| `le5y` | Answer: That was the normal shot, only late | firmware/base/BENCH_TEST.md:119 | After the shot wait for `RESET` before anyone goes near. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | sometimes up to 2 minutes |
-| `le6` | Answer: No springs until this is found | base/stages/4_launcher/img/4_launcher.md:79 | Do this ten times. |
+| `le6` | Answer: No springs until this is found | base/stages/4_launcher/img/4_launcher.md:73 | Do this ten times. |
 |  |  | docs/build/src/02_safety.md:43 | a wrong setting or a worn part could let go early |
 | `lf_s` | Red page: Nobody moves for 2 minutes | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | no new command before you have |
 | `lf1` | Question: Look from 2 m behind. Is the dart gone and the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:23 | It flew, but the screen does not say so? |
 | `lf2` | Answer: It flew. The right-hand lever did not tell it | firmware/base/PROTOCOL.md:281 | Has it flown, with the carriage at the front: `cal rest`, `clear`, and repair the contact on the right-hand lever |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | Right: first the springs on that side off |
-| `lb1` | Question: Turn it half way with the crank and let go. Does the sled stay? | base/stages/4_launcher/img/4_launcher.md:77 | This is the backstop. It must never slip. |
+| `lb1` | Question: Turn it half way with the crank and let go. Does the sled stay? | base/stages/4_launcher/img/4_launcher.md:71 | This is the backstop. It must never slip. |
 | `lb1y` | Answer: Without springs it holds. Now the 10 minute test | base/print_sets/BOOK_3_springs_and_shots.pdf page 3 | The yoke has moved less than 1 mm: good. |
-|  |  | base/stages/4_launcher/img/4_launcher.md:118 | Never pull the bar out first. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:114 | Never pull the bar out first. |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | The first spring too goes on only when the strong black parts are in |
 | `lb2` | Question: Hold the big gear. Does it turn BOTH ways on its axle? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | The gear turns one way only. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 9 | Look at the open side with the bearing, hold the gear still, turn the inner ring. |
 | `lb2y` | Answer: The steel ring does not hold | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | This is the brake that holds the springs later. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Scrape, look at the rib. Not solved: stop. |
-| `lb2n` | Answer: The ring holds. Look at the axle | base/stages/4_launcher/img/4_launcher.md:61 | never leave these out, this axle carries the brake |
-|  |  | base/stages/4_launcher/img/4_launcher.md:61 | the gear must now turn clockwise only |
-| `lr1` | Question: Is it tight only in the middle, where the two rails meet? | base/stages/4_launcher/img/4_launcher.md:75 | Tight in the middle, where the two rails meet: the two rails are not quite in line. |
-| `lr1y` | Answer: Set the two rails in line | base/stages/4_launcher/img/4_launcher.md:75 | sled across that joint, loosen all 8 screws of the two side plates by half a turn |
+| `lb2n` | Answer: The ring holds. Look at the axle | base/stages/4_launcher/img/4_launcher.md:55 | never leave these out, this axle carries the brake |
+|  |  | base/stages/4_launcher/img/4_launcher.md:55 | the gear must now turn clockwise only |
+| `lr1` | Question: Is it tight only in the middle, where the two rails meet? | base/stages/4_launcher/img/4_launcher.md:69 | Tight in the middle, where the two rails meet: the two rails are not quite in line. |
+| `lr1y` | Answer: Set the two rails in line | base/stages/4_launcher/img/4_launcher.md:69 | sled across that joint, loosen all 8 screws of the two side plates by half a turn |
 | `lr1n` | Answer: Clean the channel and the long edge of the sled | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | until your nail feels no step |
-|  |  | base/stages/4_launcher/img/4_launcher.md:64 | A thin film of vaseline on the |
+|  |  | base/stages/4_launcher/img/4_launcher.md:58 | A thin film of vaseline on the |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | The card does not go under. |
 | `lq1` | Question: Do you push it in from the LEFT, just in front of the cross piece? | docs/build/ELECTRONICS_BUILD.md:1179 | With the sled at the front there is no such place |
 | `lq1n` | Answer: From the left, in front of the cross piece | base/print_sets/BOOK_3_springs_and_shots.pdf page 1 | into the front window from 169 mm on |
-|  |  | firmware/base/BENCH_TEST.md:56 | never one behind it. |
-| `lq2` | Answer: Try it without springs | base/stages/4_launcher/img/4_launcher.md:79 | Hold it against the front edge of the window while it goes in |
+|  |  | firmware/base/BENCH_TEST.md:57 | never one behind it. |
+| `lq2` | Answer: Try it without springs | base/stages/4_launcher/img/4_launcher.md:73 | Hold it against the front edge of the window while it goes in |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | Cut off strings. |
 | `wa1` | Question: Turn the crank with the clock, seen from the left. Does the orange collar walk into the drum? | docs/build/src/13_troubleshooting.md:33 | the collar must walk into the drum's teeth within a fifth to a quarter of a turn of the crank |
 |  |  | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:42 | Turn it counter-clockwise: after a seventh of a turn |
-| `wa2` | Answer: The winch is good. Look at the gears before it | firmware/base/BENCH_TEST.md:74 | the big gear turns back: its one-way bearing sits the wrong way round |
+| `wa2` | Answer: The winch is good. Look at the gears before it | firmware/base/BENCH_TEST.md:75 | the big gear turns back: its one-way bearing sits the wrong way round |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | 1 screw from the side through its hub into the shaft |
 | `wa3` | Question: Put one finger lightly on the collar and turn again. Does it walk in now? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 5 | Lay one finger lightly on the collar. |
 | `wa3y` | Answer: The soft finger has no grip | docs/build/src/13_troubleshooting.md:33 | the rubbing finger on the collar has no grip |
@@ -894,11 +903,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `wf1y` | Answer: Make the rope loose first | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:63 | put it down so that the line is loose |
 |  |  | docs/safety/EMERGENCY_CARD.md:19 | Loosen it by driving the rover towards the dart |
 | `wf2` | Question: Did you turn the other way by a quarter of a turn? | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:63 | crank clockwise by about a seventh of a turn, and spin the drum with a finger |
-|  |  | firmware/base/BENCH_TEST.md:140 | frees it (still stiff: once more with |
+|  |  | firmware/base/BENCH_TEST.md:141 | frees it (still stiff: once more with |
 | `wf2n` | Answer: Turn the collar out | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 8 | Turn counter-clockwise by about a fifth of a turn: the drum is free again. |
 |  |  | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:42 | Turn it clockwise: after about a |
 | `wf3` | Answer: Vaseline on the ring at the end of the coarse screw | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:34 | dry, the collar can jam against it under a hard pull and |
 |  |  | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:63 | more vaseline on the coarse screw and on the ring at its end |
+|  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | 10 cm of line |
 | `ws1` | Question: Does the rope slip on the drum, while the drum turns? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 7 | One figure of eight, pull it tight, cut the end short, back into its pocket. |
 | `ws1y` | Answer: The knot has pulled through, or the first turns are loose | base/print_sets/BOOK_1_launcher_by_hand.pdf page 7 | One figure of eight, pull it tight, cut the end short, back into its pocket. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 7 | The shaft must turn freely past it |
@@ -928,10 +938,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gs2n` | Answer: Plenty of vaseline on posts and holes | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | Plenty of vaseline on the three round posts and in the three gears |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 8 | Vaseline on the thick round stub of the motor plate. |
 | `gs3` | Answer: Find the place | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Look for skirt between the teeth. |
-|  |  | base/stages/4_launcher/img/4_launcher.md:63 | If it is stiff, loosen all 8 screws and tighten them evenly. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:57 | If it is stiff, loosen all 8 screws and tighten them evenly. |
 | `gp1` | Question: Are the two bits of filament in the small gear broken? | docs/build/src/13_troubleshooting.md:19 | the filament pins broke: they are the fuse of the machine |
 | `gp2` | Answer: First find what jammed, then two new bits | docs/build/src/13_troubleshooting.md:19 | Then find the jam, push the pieces out with new plain filament, 1.75 mm. |
-|  |  | firmware/base/BENCH_TEST.md:156 | **40 mm long** |
+|  |  | firmware/base/BENCH_TEST.md:157 | **40 mm long** |
 |  |  | docs/build/src/13_troubleshooting.md:19 | Never a metal pin |
 | `gp1n` | Answer: Look inside the motor | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 3 | the two blocks of the disc go into its two slots |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 3 | If the second pin is loose, or if you want to be sure |
@@ -944,18 +954,18 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ld2` | Question: Too short? | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Outside the table of the building sheet: stop. |
 | `ld2n` | Answer: Stop. The springs are stronger than we think | docs/safety/TEST_DAY_CARD_MOTOR.md:29 | Outside the table of the building sheet: stop. |
 |  |  | base/spec/DECISIONS.md:136 | 137 mm longer means the list is right, 101 mm means the old numbers were |
-| `ld3` | Answer: Something brakes the sled or the rope | base/stages/4_launcher/img/4_launcher.md:75 | it must slide down to the rear by its own weight |
+| `ld3` | Answer: Something brakes the sled or the rope | base/stages/4_launcher/img/4_launcher.md:69 | it must slide down to the rear by its own weight |
 |  |  | docs/build/src/02_safety.md:53 | longer than the others is thrown away |
 |  |  | base/stages/3_winch_by_hand/img/3_winch_by_hand.md:50 | pull the line off, slowly |
 | `lj1` | Question: Does it jump up at the back by more than 2 cm at the shot? | base/print_sets/BOOK_3_springs_and_shots.pdf page 1 | weight the rear end jumps up by 2 cm with one spring and by 9 cm with three |
 | `lj1y` | Answer: Screw it down or put weight on the deck | base/print_sets/BOOK_3_springs_and_shots.pdf page 1 | least 2 kg for one spring, 4 kg for two, 6 kg for three |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 1 | Nothing may touch the yoke or the springs when the sled goes |
-| `lj1n` | Answer: Take the play out of the feet | base/stages/4_launcher/img/4_launcher.md:66 | the rear end must not lift at all |
-|  |  | base/stages/4_launcher/img/4_launcher.md:66 | stick a layer of packing tape on top of each foot's |
+| `lj1n` | Answer: Take the play out of the feet | base/stages/4_launcher/img/4_launcher.md:60 | the rear end must not lift at all |
+|  |  | base/stages/4_launcher/img/4_launcher.md:60 | stick a layer of packing tape on top of each foot's |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 9 | rear end hops about 2 cm just after the dart has gone |
 | `lc1` | Question: Are the cracked parts plain plastic (PLA), and were springs on? | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | The sled, the yoke, the gear axle and the launch sleeve in plain PLA |
 | `lc1y` | Answer: No springs on plain parts | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | are only for the tests without springs |
-|  |  | base/stages/4_launcher/img/4_launcher.md:95 | Do tests 1 and 2 of the winch and test 1 of the launcher once more. |
+|  |  | base/stages/4_launcher/img/4_launcher.md:89 | Do tests 1 and 2 of the winch and test 1 of the launcher once more. |
 | `lc1n` | Answer: Stop and send a photo | base/print_sets/BOOK_3_springs_and_shots.pdf page 4 | White lines, cracks or a gap that was not there before: stop and send a |
 |  |  | docs/build/src/02_safety.md:56 | Never shoot an empty launcher with springs on. |
 | `B2` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -964,7 +974,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `B2_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `B2_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `B2_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B3` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -973,7 +983,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `B3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `B3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `B3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B4` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -982,7 +992,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `B4_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `B4_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `B4_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B5` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -991,7 +1001,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `B5_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `B5_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `B5_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B6` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -1000,7 +1010,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `B6_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `B6_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `B6_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B8` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -1009,7 +1019,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `B8_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `B8_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `B8_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B9` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -1018,7 +1028,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `B9_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `B9_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `B9_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `B10` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -1027,7 +1037,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `B10_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `B10_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `B10_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `bu1` | Question: Is the cable in the socket marked USB? | firmware/base/README.md:21 | into the socket marked **USB**, not the one marked UART |
@@ -1042,7 +1052,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/base/README.md:34 | `BAD_JSON`: a typing mistake, use straight quotes |
 | `bu4n` | Answer: Set the one switch and load again | firmware/base/README.md:33 | "USB CDC On Boot" was not Enabled |
 | `bm1` | Question: Does it hum, but not turn? | firmware/base/BENCH_TEST.md:12 | The motor does not stop for a finger. |
-| `bm1y` | Answer: Something holds the motor. Battery out | firmware/base/BENCH_TEST.md:153 | the two bits of filament out of the small gear, or |
+| `bm1y` | Answer: Something holds the motor. Battery out | firmware/base/BENCH_TEST.md:154 | the two bits of filament out of the small gear, or |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 4 | The motor stops against the scale; more than two seconds makes it hot. |
 | `bm2` | Question: Does the screen say NO_POWER, or vbat about 0? | docs/build/src/13_troubleshooting.md:12 | Everything refused with `NO_POWER` |
 | `bv1` | Question: Do the two big screws B+ and B- show the battery? | docs/build/src/13_troubleshooting.md:12 | meter at B+ and B-, then `vbat` in telemetry |
@@ -1055,8 +1065,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `bc1` | Question: Does it say it while the motor stands still? | firmware/base/PROTOCOL.md:64 | the motor stands still but the reading says it draws more than 0.5 A |
 | `bc2` | Question: Pin 1 of the small computer: is the resistor there? | firmware/base/WIRING.md:21 | plus 680 R and a 1 uF capacitor from GPIO1 to GND |
 | `bc2n` | Answer: The 680 ohm resistor or the wire at pin 1 is loose | docs/build/src/13_troubleshooting.md:13 | the wire or the resistors at pin 1 |
-|  |  | firmware/base/BENCH_TEST.md:26 | the two resistors at pin 1 are missing or loose |
-| `bc3` | Answer: Teach it the zero | firmware/base/CALIBRATION.md:15 | `amps` reads 0. `OUT_OF_RANGE` means more than |
+|  |  | firmware/base/BENCH_TEST.md:27 | the two resistors at pin 1 are missing or loose |
+| `bc3` | Answer: Teach it the zero | firmware/base/CALIBRATION.md:16 | `amps` reads 0. `OUT_OF_RANGE` means more than |
 |  |  | firmware/base/PROTOCOL.md:64 | `cal current` was never done |
 | `bm4` | Question: Is the motor itself good? | firmware/base/WIRING.md:122 | a few ohms or less between its two wires |
 | `bm4n` | Answer: A motor wire is open | firmware/base/WIRING.md:122 | from each wire to the motor's bare metal `OL` |
@@ -1064,13 +1074,13 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `bm5` | Question: Are the four plug wires at the driver firm? | firmware/base/WIRING.md:113 | R_EN GPIO6, L_EN GPIO7, VCC 3V3, GND to ESP32 GND |
 | `bm5n` | Answer: Push them on, then tape | firmware/base/WIRING.md:113 | RPWM GPIO4, LPWM GPIO5, R_EN GPIO6, L_EN GPIO7, VCC 3V3, GND to ESP32 GND |
 |  |  | docs/build/ELECTRONICS_BUILD.md:898 | they shake loose on a rover |
-| `bm6` | Answer: Does the driver give volts to the motor? | firmware/base/BENCH_TEST.md:30 | meter between M+ and M- during a jog |
-| `bw1` | Answer: Swap the two motor wires | firmware/base/BENCH_TEST.md:30 | battery out, swap the two motor wires at M+ and M- |
+| `bm6` | Answer: Does the driver give volts to the motor? | firmware/base/BENCH_TEST.md:31 | meter between M+ and M- during a jog |
+| `bw1` | Answer: Swap the two motor wires | firmware/base/BENCH_TEST.md:31 | battery out, swap the two motor wires at M+ and M- |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 9 | FORWARD: the top of the main gear |
 | `bo1` | Answer: One order wire is loose | docs/build/src/13_troubleshooting.md:16 | RPWM or LPWM loose |
 |  |  | firmware/base/WIRING.md:113 | RPWM GPIO4, LPWM GPIO5 |
 | `bf1` | Red page: Battery out. A blown fuse means a fault | docs/safety/BATTERY_CARD.md:28 | A blown fuse means there is a fault: find it, never put in a bigger one. |
-|  |  | firmware/base/BENCH_TEST.md:159 | never fit a bigger fuse |
+|  |  | firmware/base/BENCH_TEST.md:160 | never fit a bigger fuse |
 | `bf2` | Question: Does B+ beep steadily to B- on the driver? | firmware/base/WIRING.md:128 | **B+ to B- must NOT beep.** |
 | `bf2y` | Answer: Short at the driver | firmware/base/WIRING.md:121 | The BTS7960 has no protection against a reversed battery. |
 |  |  | firmware/base/WIRING.md:133 | no bare strand touching its neighbour |
@@ -1080,15 +1090,15 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `bf4` | Answer: No short: the motor was blocked | docs/build/src/13_troubleshooting.md:18 | stall into a hard stop, or a short in the motor wires |
 |  |  | docs/build/ELECTRONICS_BUILD.md:803 | 10 A blew when the motor started; keep 20 A |
 | `bq1` | Question: Is it the motor (the thick can), not the driver board? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | motor gets too hot to touch |
-| `bq1y` | Answer: Stop and let it cool. Then find the brake | firmware/base/CALIBRATION.md:46 | 1.5 to 2.5 is fine. Over 3: something rubs. |
-|  |  | firmware/base/BENCH_TEST.md:127 | if the motor gets too hot to touch |
+| `bq1y` | Answer: Stop and let it cool. Then find the brake | firmware/base/CALIBRATION.md:47 | 1.5 to 2.5 is fine. Over 3: something rubs. |
+|  |  | firmware/base/BENCH_TEST.md:128 | if the motor gets too hot to touch |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | current goes over 7 A |
 | `bq2` | Answer: The driver board gets hot | firmware/base/WIRING.md:133 | Every motor and power screw terminal tight, no bare strand touching its neighbour. |
 |  |  | firmware/base/WIRING.md:139 | If anything is hot, smells or the motor moves on its own: unplug the battery at once. |
 | `bk1` | Question: Are the two 10 k resistors under the driver there? | firmware/base/WIRING.md:132 | R_EN to GND and L_EN to GND about 10 k. |
 | `bk1n` | Answer: Solder them in. No spring before that | docs/build/ELECTRONICS_BUILD.md:876 | a 10 k from R_EN to GND and a 10 k from L_EN |
 |  |  | docs/build/ELECTRONICS_BUILD.md:983 | \| Motor twitches while the ESP32 restarts or is flashed \| 10 k pull-downs missing \| B3 \| |
-| `bk2` | Answer: Then stop. The driver may be broken | firmware/base/BENCH_TEST.md:36 | the motor stops at once, stays off |
+| `bk2` | Answer: Then stop. The driver may be broken | firmware/base/BENCH_TEST.md:37 | the motor stops at once, stays off |
 |  |  | docs/safety/EMERGENCY_CARD.md:15 | Do not use it again before the motor driver is changed or checked. |
 | `br1` | Question: Does GND of the small computer beep to GND of the driver? | docs/build/src/13_troubleshooting.md:14 | the GND wire between ESP32 and BTS7960; short USB cable |
 | `br1n` | Answer: The black ground wire is loose | docs/build/ELECTRONICS_BUILD.md:986 | B- screw or the GND wire L1-6 loose |
@@ -1103,7 +1113,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `bh_ha` | Answer: The two screw heads touch | docs/build/ELECTRONICS_BUILD.md:985 | the screw heads must stand a little less than 1 mm apart; bend the lever |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | stuck closed, the base believes a dart is there and shoots empty |
 | `bh_hn` | Answer: The two screw heads never touch, or a wire is off | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | The wire must be caught under the head. |
-|  |  | firmware/base/BENCH_TEST.md:70 | bend or clean the contact; the screws must part again by themselves |
+|  |  | firmware/base/BENCH_TEST.md:71 | bend or clean the contact; the screws must part again by themselves |
 | `bh_s` | Question: Press the lever. Does it beep, and stop when you let go? | docs/build/ELECTRONICS_BUILD.md:931 | each lever pressed: its GPIO beeps to GND; let go: it does not |
 | `bh_sy` | Answer: The lever is good | firmware/base/WIRING.md:97 | \| `SW_HOME`, right lever on the rail \| 21 \| `H` \| |
 |  |  | firmware/base/WIRING.md:98 | \| `SW_SEATED`, left lever on the rail \| 41 \| `S` \| |
@@ -1112,7 +1122,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `bh_sa` | Answer: The two screw heads touch | docs/build/ELECTRONICS_BUILD.md:985 | the screw heads must stand a little less than 1 mm apart; bend the lever |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | stuck closed, the base believes a dart is there and shoots empty |
 | `bh_sn` | Answer: The two screw heads never touch, or a wire is off | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | The wire must be caught under the head. |
-|  |  | firmware/base/BENCH_TEST.md:70 | bend or clean the contact; the screws must part again by themselves |
+|  |  | firmware/base/BENCH_TEST.md:71 | bend or clean the contact; the screws must part again by themselves |
 | `bh_i` | Question: Press the lever. Does it beep, and stop when you let go? | docs/build/ELECTRONICS_BUILD.md:931 | each lever pressed: its GPIO beeps to GND; let go: it does not |
 | `bh_iy` | Answer: The lever is good | firmware/base/WIRING.md:97 | \| `SW_HOME`, right lever on the rail \| 21 \| `H` \| |
 |  |  | firmware/base/WIRING.md:98 | \| `SW_SEATED`, left lever on the rail \| 41 \| `S` \| |
@@ -1121,14 +1131,14 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `bh_ia` | Answer: The two screw heads touch | docs/build/ELECTRONICS_BUILD.md:985 | the screw heads must stand a little less than 1 mm apart; bend the lever |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | stuck closed, the base believes a dart is there and shoots empty |
 | `bh_in` | Answer: The two screw heads never touch, or a wire is off | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | The wire must be caught under the head. |
-|  |  | firmware/base/BENCH_TEST.md:70 | bend or clean the contact; the screws must part again by themselves |
+|  |  | firmware/base/BENCH_TEST.md:71 | bend or clean the contact; the screws must part again by themselves |
 | `V2` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 | `V2_s` | Red page: First make it safe | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `V2_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `V2_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `V2_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `V3` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -1137,7 +1147,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `V3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `V3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `V3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `U3` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -1146,7 +1156,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `U3_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `U3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `U3_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `U4` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -1155,7 +1165,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `U4_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `U4_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `U4_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `U5` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -1164,7 +1174,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:9 | Nothing happens? Nobody moves for 2 minutes. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:24 | stay behind for 10 more seconds |
 | `U5_f` | Question: Is the sled at the front? | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Sled not at the front: it is still loaded. |
-| `U5_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:153 | carriage at the front, battery out, springs off |
+| `U5_o` | Red page: Springs off, before any hand goes in | firmware/base/BENCH_TEST.md:154 | carriage at the front, battery out, springs off |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | 1 screw from above at each end, pull both pins out to the side |
 |  |  | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | Springs go on and come off only with the sled at the FRONT. |
 | `v_seat_s` | Red page: Nobody goes near. Look first | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 5 | From the moment the draw begins the |
@@ -1190,8 +1200,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/base/PROTOCOL.md:61 | \| `BUSY` \| another action runs \| |
 | `v_ready` | Answer: The right order | firmware/base/PROTOCOL.md:77 | answers `token` (six digits) and `valid_ms` (3000) |
 |  |  | firmware/base/PROTOCOL.md:78 | A wrong token uses the arm up |
-|  |  | firmware/base/BENCH_TEST.md:88 | type it all but |
-| `v_sw` | Answer: The right lever and the count do not agree | firmware/base/CALIBRATION.md:103 | **Never guess here:** done on a drawn launcher, the next `cock` can fire it. |
+|  |  | firmware/base/BENCH_TEST.md:89 | type it all but |
+| `v_sw` | Answer: The right lever and the count do not agree | firmware/base/CALIBRATION.md:104 | **Never guess here:** done on a drawn launcher, the next `cock` can fire it. |
 |  |  | docs/build/src/13_troubleshooting.md:26 | Really at the front: `cal rest`, `clear`. |
 | `v_json` | Answer: A typing mistake | firmware/base/README.md:34 | `BAD_JSON`: a typing mistake, use straight quotes |
 |  |  | firmware/base/PROTOCOL.md:59 | \| `BAD_ARG` \| an argument is missing or out of range \| |
@@ -1223,38 +1233,38 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson/README.md:199 | expect a line with 303a:1001 (Espressif) |
 | `j3y` | Answer: Teach it which board is the launcher | jetson/README.md:209 | It prints `ESP32-S3 board on /dev/ttyACM0, serial ...` |
 |  |  | jetson/README.md:221 | `/dev/grappstar-base -> ttyACM0` means it worked |
-|  |  | jetson/README.md:671 | Stop the service (`sudo systemctl stop grappstar`) |
-| `j4` | Question: Does your phone see the WiFi KEDGE beside the dart? | jetson/README.md:676 | Jetson not on KEDGE, dart off, or out of range |
+|  |  | jetson/README.md:674 | Stop the service (`sudo systemctl stop grappstar`) |
+| `j4` | Question: Does your phone see the WiFi KEDGE beside the dart? | jetson/README.md:679 | Jetson not on KEDGE, dart off, or out of range |
 | `j4y` | Answer: Bring the rover computer into KEDGE | jetson/README.md:364 | bash setup/field.sh field |
-|  |  | jetson/README.md:676 | `nmcli connection up kedge`, power the dart, move closer |
-| `j5` | Question: Is the phone in the same WiFi as the rover computer? | jetson/README.md:677 | phone on a different network, wrong address, or serve not running |
-| `j5n` | Answer: Join KEDGE with the phone | jetson/README.md:678 | tell it to stay connected; turn off mobile data switching |
-| `j5y` | Answer: Address and program | jetson/README.md:677 | Find the address with `hostname -I` |
+|  |  | jetson/README.md:679 | `nmcli connection up kedge`, power the dart, move closer |
+| `j5` | Question: Is the phone in the same WiFi as the rover computer? | jetson/README.md:680 | phone on a different network, wrong address, or serve not running |
+| `j5n` | Answer: Join KEDGE with the phone | jetson/README.md:681 | tell it to stay connected; turn off mobile data switching |
+| `j5y` | Answer: Address and program | jetson/README.md:680 | Find the address with `hostname -I` |
 |  |  | jetson/README.md:383 | Open `http://192.168.4.x:8080` |
-|  |  | jetson/README.md:682 | \| Port 8080 already in use \| |
-| `j6` | Question: Is the small antenna on the video sender in the dart? | jetson/README.md:674 | RC832 channel does not match the VTX, antenna missing, dart off or too far |
+|  |  | jetson/README.md:685 | \| Port 8080 already in use \| |
+| `j6` | Question: Is the small antenna on the video sender in the dart? | jetson/README.md:677 | RC832 channel does not match the VTX, antenna missing, dart off or too far |
 | `j6n` | Answer: Antennas on first | jetson/README.md:245 | a VTX powered without an antenna can burn out |
 | `j6y` | Answer: Go through the channels | jetson/README.md:278 | press the button to step through channels until |
 |  |  | jetson/README.md:281 | some snow and dropouts are normal |
 | `j7` | Question: Does the video sender get 5 volts? | docs/build/ELECTRONICS_BUILD.md:758 | meter VTX 5 V; re-check 20 to 22; step the RC832 channels |
-| `j7n` | Answer: Wire 18 or 19 is open | kedge/pack_v37/wire_cut_list.csv:19 | MP1584 OUT+,VTX 5V in |
-|  |  | kedge/pack_v37/wire_cut_list.csv:20 | MP1584 OUT-,VTX GND |
-| `j7b` | Answer: The three wires of the camera | kedge/pack_v37/wire_cut_list.csv:23 | Camera video (yellow),VTX video in |
+| `j7n` | Answer: Wire 18 or 19 is open | kedge/pack_v38/wire_cut_list.csv:19 | MP1584 OUT+,VTX 5V in |
+|  |  | kedge/pack_v38/wire_cut_list.csv:20 | MP1584 OUT-,VTX GND |
+| `j7b` | Answer: The three wires of the camera | kedge/pack_v38/wire_cut_list.csv:23 | Camera video (yellow),VTX video in |
 |  |  | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 2 | Only the camera's three wires (20 to 22) may stay |
-| `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:675 | check the yellow video cable and RC832 power |
+| `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:678 | check the yellow video cable and RC832 power |
 | `j7cn` | Answer: The receiver has no power | docs/build/ELECTRONICS_BUILD.md:1060 | 1 A inline fuse right at the tap |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1061 | RC832 label first. |
 | `j7d` | Answer: Cable, then program | jetson/README.md:247 | Connect the RC832 video out (yellow) to the dongle's |
 |  |  | jetson/README.md:277 | If the picture is black or you see JPEG errors with one, try the other. |
-| `j8` | Question: Does it say busy? | jetson/README.md:673 | \| Camera "busy" or will not open \| |
-| `j8y` | Answer: Another program has the camera | jetson/README.md:673 | `sudo fuser /dev/video*` shows who holds it |
+| `j8` | Question: Does it say busy? | jetson/README.md:676 | \| Camera "busy" or will not open \| |
+| `j8y` | Answer: Another program has the camera | jetson/README.md:676 | `sudo fuser /dev/video*` shows who holds it |
 | `j8n` | Answer: Say which picture format it should take | jetson/README.md:273 | python3 -m grappstar serve --fourcc YUYV |
 |  |  | jetson/README.md:60 | python3 -m grappstar cameras |
 | `j9` | Answer: It sits in the dart's WiFi. That has no internet | jetson/README.md:365 | back to the home WiFi (remembers which one |
 |  |  | jetson/README.md:326 | `nmcli connection up ` |
-| `j10` | Question: Is it: Permission denied? | jetson/README.md:669 | \| `Permission denied` on the serial port or camera \| |
-| `j10y` | Answer: Join the right groups | jetson/README.md:669 | `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
-| `j10n` | Answer: It is running already | jetson/README.md:682 | Or use `--port 8081` |
+| `j10` | Question: Is it: Permission denied? | jetson/README.md:672 | \| `Permission denied` on the serial port or camera \| |
+| `j10y` | Answer: Join the right groups | jetson/README.md:672 | `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
+| `j10n` | Answer: It is running already | jetson/README.md:685 | Or use `--port 8081` |
 | `gu1` | Question: Was the rope loose? | kedge/sim_righting/ground_check/REPORT.md:41 | **The line must be loose.** Pull up to 1 newton: 260 of 260. With 2 or 3 newtons: 0 of 260. |
 | `gu1n` | Answer: Give it loose rope and try again | kedge/sim_righting/ground_check/REPORT.md:41 | **The line must be loose.** |
 |  |  | kedge/DART_PULLTEST.md:25 | pull gently toward you the whole time the drills run |
@@ -1267,9 +1277,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gu3y` | Answer: Smooth the ground and try again | kedge/sim_righting/ground_check/REPORT.md:32 | \| bumps 20 mm (dug bed) \| 73 of 100 \| 52 of 100 (42 to 62) \| |
 | `gu4` | Question: Does the leg swing over the nose when it lies on its back? | firmware/dart/BENCH_TEST.md:261 | the leg pushes the dart end over end over its nose |
 | `gu4n` | Answer: The leg does not work, or the sensor is wrong | firmware/dart/BENCH_TEST.md:104 | This matters: `/auto` rights the dart first whenever the |
-|  |  | testkit/protocols/T3_righting.md:35 | Charge when the page shows under 7.0 V. |
+|  |  | testkit/protocols/T3_righting.md:38 | Charge when the page shows under 7.0 V. |
 | `gu5` | Answer: The leg works but it is too weak or it slips | kedge/sim_righting/ground_check/REPORT.md:42 | 30 % weaker: 0 of 30 |
-|  |  | firmware/dart/FAILURE_MODES.md:27 | tilt 20 deg or more after 6 moves |
+|  |  | firmware/dart/FAILURE_MODES.md:30 | tilt 20 deg or more after 6 moves |
 | `gb1` | Question: Is the tail up in the air? | firmware/dart/BENCH_TEST.md:250 | (warning `tail_up`): the screws did not go in |
 |  |  | firmware/dart/BENCH_TEST.md:244 | **The tail lifts off the ground, up to about 26 deg.** |
 | `gb2` | Question: Do both drills turn the right way? | firmware/dart/BENCH_TEST.md:171 | on BOTH drills the ridges must seem to crawl |
@@ -1280,7 +1290,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gb4` | Answer: Pull gently while the drills turn | kedge/DART_PULLTEST.md:26 | 200 to 300 g on the luggage scale |
 |  |  | firmware/dart/BENCH_TEST.md:249 | drags the dart out of its holes instead |
 |  |  | testkit/protocols/T1_drill_bite.md:47 | 5 misses in a row at 300 g in a dug bed: keep the film. |
-| `gb5` | Question: Did a drill hit a stone, a root or an old hole? | firmware/dart/kedge_dart/kedge_logic.h:1092 | auto: drills stalled (stone?), pods carry on |
+| `gb5` | Question: Did a drill hit a stone, a root or an old hole? | firmware/dart/kedge_dart/kedge_logic.h:1126 | auto: drills stalled (stone?), pods carry on |
 | `gb5y` | Answer: Take a fresh spot | testkit/protocols/T1_drill_bite.md:38 | Stones, roots: write them down, count the try. |
 |  |  | testkit/protocols/T1_drill_bite.md:37 | The same hole again. |
 | `gb6` | Answer: Measure how deep they are | testkit/protocols/T1_drill_bite.md:27 | both drills 40 mm deep, tail flat, both arms down on their stops |
@@ -1290,7 +1300,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/DART_PULLTEST.md:44 | \| Settled, moist garden soil \| 20 to 60 N \| 2 to 6 kg \| |
 |  |  | kedge/DART_PULLTEST.md:45 | \| Dry sand \| 3 to 14 N \| 0.3 to 1.4 kg \| |
 |  |  | kedge/DART_PULLTEST.md:46 | \| Damp sand \| 8 to 25 N \| 0.8 to 2.5 kg \| |
-| `gs2y` | Answer: This is what we expect. It is a good result | testkit/protocols/T2_pull_out.md:54 | 4 kg on PLA, 8 kg on the strong dart. Never more. |
+| `gs2y` | Answer: This is what we expect. It is a good result | testkit/protocols/T2_pull_out.md:55 | 4 kg on PLA, 8 kg on the strong dart. Never more. |
 |  |  | kedge/DART_PULLTEST.md:106 | set the reel's tension limit to about 80 percent of it |
 | `gs3_` | Answer: Much less than that | kedge/DART_PULLTEST.md:109 | check how deep the drills went (about 46 mm is all the way) |
 |  |  | testkit/protocols/T2_pull_out.md:26 | Pull slowly, half a kilo more each second |
@@ -1300,16 +1310,16 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/DART_PULLTEST.md:86 | **Nobody stands in line with the dart:** |
 | `gd1n` | Answer: Do not pull harder than half a kilo | testkit/protocols/T2_pull_out.md:17 | Else the pull lands on the small gear of the arm motor. |
 |  |  | kedge/DART_PULLTEST.md:83 | do not pull harder than 0.5 kg |
-| `gn1` | Question: Does the page say LANDED? | firmware/dart/FAILURE_MODES.md:77 | `LANDED` (`still`), does **not** start by itself |
-| `gn1y` | Answer: Start it yourself | firmware/dart/FAILURE_MODES.md:77 | look at the video, `/auto` |
-|  |  | firmware/dart/FAILURE_MODES.md:50 | critical: `/auto` refused |
-| `gn2` | Question: Does it still say ARMED? | firmware/dart/FAILURE_MODES.md:76 | stays `ARMED` |
-| `gn2y` | Answer: It did not feel the throw | firmware/dart/FAILURE_MODES.md:76 | Launch not seen (very soft push) |
-|  |  | firmware/dart/FAILURE_MODES.md:69 | disarms and starts |
-| `gn3` | Answer: It restarted at the landing | firmware/dart/FAILURE_MODES.md:52 | Short power cut (plug or cell contact bounces at the impact) |
+| `gn1` | Question: Does the page say LANDED? | firmware/dart/FAILURE_MODES.md:80 | `LANDED` (`still`), does **not** start by itself |
+| `gn1y` | Answer: Start it yourself | firmware/dart/FAILURE_MODES.md:80 | look at the video, `/auto` |
+|  |  | firmware/dart/FAILURE_MODES.md:53 | critical: `/auto` refused |
+| `gn2` | Question: Does it still say ARMED? | firmware/dart/FAILURE_MODES.md:79 | stays `ARMED` |
+| `gn2y` | Answer: It did not feel the throw | firmware/dart/FAILURE_MODES.md:79 | Launch not seen (very soft push) |
+|  |  | firmware/dart/FAILURE_MODES.md:72 | disarms and starts |
+| `gn3` | Answer: It restarted at the landing | firmware/dart/FAILURE_MODES.md:55 | Short power cut (plug or cell contact bounces at the impact) |
 |  |  | docs/safety/BATTERY_CARD.md:30 | After a hard landing look at the round cells. |
-| `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:676 | power the dart, move closer |
-| `gw1n` | Answer: Walk closer, from the side | firmware/dart/FAILURE_MODES.md:63 | **carries on to the end by itself**, with all its limits |
+| `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:679 | power the dart, move closer |
+| `gw1n` | Answer: Walk closer, from the side | firmware/dart/FAILURE_MODES.md:66 | **carries on to the end by itself**, with all its limits |
 | `gw1y` | Answer: Wait 10 seconds, then look again | firmware/dart/BENCH_TEST.md:93 | the page comes back within about 10 s |
 |  |  | docs/build/ELECTRONICS_BUILD.md:124 | and only then pick the dart up. An armed dart |
 | `g_norel` | Red page: Rope loose first. Nobody in line with it | docs/safety/EMERGENCY_CARD.md:19 | Stop the motor. The rope stays tight without power. Nobody in line with the rope. |
@@ -1318,7 +1328,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson/README.md:589 | in firm ground up to 3 minutes |
 | `gl2` | Answer: Wait for the word released | firmware/dart/FAILURE_MODES.md:22 | rocks them in and out up to 5 times |
 |  |  | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
-| `gl3` | Question: Is the page still there? | firmware/dart/FAILURE_MODES.md:50 | `/release` always works |
+| `gl3` | Question: Is the page still there? | firmware/dart/FAILURE_MODES.md:53 | `/release` always works |
 | `g_dig` | Answer: Dig it out | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
 |  |  | docs/build/src/02_safety.md:72 | Hold the dart by the body, never near an arm or the leg. |
 | `gt_s` | Red page: STOP. Hold the rover | docs/rover/MOUNTING_SHEET.pdf page 1 | Rear wheels lift: STOP, hold the rover, roll it forward by hand. |
@@ -1335,5 +1345,5 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gr1` | Question: Is it caught at the rover: wheel, corner, or beside the launcher's nose? | docs/rover/MOUNTING_SHEET.pdf page 1 | Rope runs straight ahead, at most 30 degrees to the side. |
 | `gr1y` | Answer: Free it, then turn the rover | docs/rover/MOUNTING_SHEET.pdf page 1 | Rope isn't under a wheel. All wires go out to the back or right. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
-| `gr2` | Answer: Free it by hand | testkit/protocols/T2_pull_out.md:55 | a frayed rope: photo, repair, start the count again |
+| `gr2` | Answer: Free it by hand | testkit/protocols/T2_pull_out.md:56 | a frayed rope: photo, repair, start the count again |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | The rope lies straight, nobody stands on it or in a loop. |

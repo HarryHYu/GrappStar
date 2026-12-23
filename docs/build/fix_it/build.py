@@ -8,7 +8,7 @@ F = dict(WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="fir
          BW="firmware/base/WIRING.md", BB="firmware/base/BENCH_TEST.md", BC="firmware/base/CALIBRATION.md", BP="firmware/base/PROTOCOL.md", BR="firmware/base/README.md", EB="docs/build/ELECTRONICS_BUILD.md", SH="docs/build/START_HERE.md",
          TS="docs/build/src/13_troubleshooting.md", PR="docs/build/src/04_printing.md", SF="docs/build/src/02_safety.md", CB="docs/safety/BATTERY_CARD.md", CE="docs/safety/EMERGENCY_CARD.md", TH="docs/safety/TEST_DAY_CARD_HAND.md", TM="docs/safety/TEST_DAY_CARD_MOTOR.md",
          JR="jetson/README.md", DP="kedge/DART_PULLTEST.md", GC="kedge/sim_righting/ground_check/REPORT.md", T1="testkit/protocols/T1_drill_bite.md", T2="testkit/protocols/T2_pull_out.md", T3="testkit/protocols/T3_righting.md", T6="testkit/protocols/T6_winch.md",
-         P10="kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md", FT="kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md", WT="kedge/pack_v37/wire_cut_list.csv", DE="base/spec/DECISIONS.md", NU="git:origin/helper/brief:NUMBERS.md",
+         P10="kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md", FT="kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md", WT="kedge/pack_v38/wire_cut_list.csv", DE="base/spec/DECISIONS.md", NU="git:origin/helper/brief:NUMBERS.md",
          B1="base/print_sets/BOOK_1_launcher_by_hand.pdf", B3="base/print_sets/BOOK_3_springs_and_shots.pdf", L3="base/stages/3_winch_by_hand/img/3_winch_by_hand.md", L4="base/stages/4_launcher/img/4_launcher.md", H2="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", OP="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf",
          PH="kedge/pack_v37/KEDGE_v37_after_the_print.pdf", R10="kedge/pack_v38/KEDGE_round10_run_sheet.pdf", MS="docs/rover/MOUNTING_SHEET.pdf")
 flat = lambda t: re.sub(r"\s+", "", t.replace("**", "").replace("\ufb01", "fi").replace("\ufb02", "fl").replace("\u2019", "'"))
@@ -46,19 +46,16 @@ def pic(n):
     else: m.thumbnail((760, 760), Image.LANCZOS); m.save(b, "JPEG", quality=58, optimize=True, progressive=True); t = "jpeg"
     return [f"data:image/{t};base64," + base64.b64encode(b.getvalue()).decode(), m.width, m.height]
 
+sys.path.insert(0, R + "/jetson")
+from grappstar.comms import console_words                       # the same words that the rover computer's console takes
 def send(n):
-    """the launcher's commands on this page, as the rover computer's console takes them and as the Arduino Serial Monitor takes them"""
+    """the launcher's commands on this page, as the console takes them and as the Arduino Serial Monitor takes them"""
     o = []
     for c in re.findall(r"<code>([^<]+)</code>", " ".join([n.get("q", ""), *n.get("look", []), *n.get("do", [])])):
-        w = c.split()
-        if w[0] not in "clear cock arm fire cal set jog stop status".split() or any("=" not in x for x in w[1:]): continue
-        d = {"id": 1, "cmd": w[0]}
-        for x in w[1:]:
-            k, v = x.split("=", 1)
-            try: d[k] = json.loads(v)
-            except ValueError: d[k] = v
-        if w[0] == "fire": d["token"] = 123456; c = "fire token=123456"
-        if [c, json.dumps(d, separators=(",", ":"))] not in o: o.append([c, json.dumps(d, separators=(",", ":"))])
+        if c.split()[0] not in console_words.COMMANDS or c.startswith("{"): continue
+        if c == "fire": c = "fire 123456"
+        d = json.dumps({"id": 1, **console_words.parse(c)}, separators=(",", ":"))
+        if [c, d] not in o: o.append([c, d])
     return o
 
 def main():

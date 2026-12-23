@@ -76,7 +76,7 @@ def moves(P):
     import launch_d54 as D
     dz = float(P.LAYOUT["deck_top_z"])
     deck = ["frame_deck_*"]
-    launcher = ["launch_side_*", "launch_rail_*", "launch_big_gear", "launch_backstop", "launch_drive_gear", "launch_sprag", "launch_gear_stub",
+    launcher = ["launch_side_*", "launch_rail_*", "launch_big_gear", "launch_backstop", "launch_drive_gear", "launch_sprag", "launch_key_*", "launch_gear_stub",
                 "launch_sleeve", "launch_spacer_*", "launch_sw_*", "launch_carriage*"]
     winch = ["winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "winch_gear", "winch_line_pack"]
     stand = ["winch_bracket", "winch_idler_*"]

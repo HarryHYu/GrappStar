@@ -294,6 +294,8 @@ jobs:
             /base/physics/
             /base/spec/
             /base/tools/
+            /docs/next_version/soil_hardness/
+            /docs/review/attack_dart/evidence/
             *.md
           sparse-checkout-cone-mode: false
           persist-credentials: false

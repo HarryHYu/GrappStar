@@ -40,7 +40,7 @@ MOTOR = ("motor_cover", "motor_disc")               # follow the measured motor
 APART = ("launch_rail_front", "launch_rail_rear", "launch_carriage")      # tall or thin and long: one that falls over must not take the others along
 STAY_PLA = ("launch_big_gear", "launch_drive_gear", "launch_spacer_drive", "launch_spacer_big", "winch_drum", "winch_bushing")      # PLA is strong enough for good (review D58)
 FLAT = ("frame_deck_1", "launch_side_l", "launch_side_r")                 # nearly as big as the bed and flat: on plates without a brim
-EITHER = ("frame_deck_2", "hand_crank", "safety_bar", "spring_pin", "square_block", "launch_drive_gear", "launch_big_gear", "launch_spacer_big", "launch_spacer_drive",
+EITHER = ("frame_deck_2", "hand_crank", "safety_bar", "spring_pin", "bearing_key", "square_block", "launch_drive_gear", "launch_big_gear", "launch_spacer_big", "launch_spacer_drive",
           "winch_bushing", "winch_collar", "winch_drum")                   # low and wide: these stick without a brim too
 NEED_BRIM = ("launch_carriage", "launch_rail_front", "launch_rail_rear", "winch_shaft", "drum_shaft")
 WORDS = dict(frame_ebay="the electronics box", frame_ebay_lid="the lid of the box", frame_ebay_esp_clamp="the small bar for the computer board",
@@ -49,13 +49,13 @@ WORDS = dict(frame_ebay="the electronics box", frame_ebay_lid="the lid of the bo
              drum_coupler="the main gear", drum_shaft="the main shaft", launch_side_l="the left side plate", launch_side_r="the right side plate",
              launch_rail_rear="the rear rail", launch_rail_front="the front rail", launch_carriage="the sled", launch_carriage_yoke="the yoke (pushes the dart)",
              launch_big_gear="the big gear", launch_drive_gear="the drive gear", launch_sleeve="the launch sleeve", launch_gear_stub="the gear axle",
-             launch_spacer_drive="the ring with a nose", launch_spacer_big="the plain ring", square_block="square blocks", spring_pin="pins",
+             bearing_key="keys", launch_spacer_drive="the ring with a nose", launch_spacer_big="the plain ring", square_block="square blocks", spring_pin="pins",
              lever="contact levers", bumper="the soft bumpers", soft_finger="the soft fingers", winch_shaft="the winch shaft", winch_gear="the winch gear",
              winch_collar="the collar", winch_drum="the drum", winch_idler="the three equal gears", winch_idler_bar="the long bar",
              winch_bushing="the round bearing plate", winch_frame="the frame", winch_bracket="the gear stand", hand_crank="the hand crank",
              crank_extension="the crank extension", safety_bar="the red bar (red tape on it)", dummy_dart="the dummy dart", check_sheet="the check sheet",
              test_arm="the test arm", drill_guide="the drill guide", ring_04="thin ring 0.4", ring_08="thin ring 0.8")
-SAME = dict(square_block=("launch_winch_key_l", "launch_winch_key_r"), lever=("launch_sw_home", "launch_sw_seated", "winch_sw_index"),
+SAME = dict(bearing_key=("launch_key_sprag", "launch_key_backstop"), square_block=("launch_winch_key_l", "launch_winch_key_r"), lever=("launch_sw_home", "launch_sw_seated", "winch_sw_index"),
             spring_pin=("launch_pin_yoke_l", "launch_pin_yoke_r", "launch_pin_gate_l", "launch_pin_gate_r"), bumper=("launch_bumper_l", "launch_bumper_r"),
             soft_finger=("winch_finger_drum", "winch_finger_collar"), winch_idler=("winch_idler_1", "winch_idler_2", "winch_idler_3"))
 
@@ -281,7 +281,7 @@ def picture(pl, fn, w=1500):
     for n, it, s in pl.placed:
         t = WORDS[it.name]
         if it.qty > 1 and t.endswith("s") and it.name != "lever":
-            t = {"spring_pin": "pin", "square_block": "square block", "bumper": "soft bumper", "soft_finger": "soft finger", "winch_idler": "equal gear"}[it.name]
+            t = {"spring_pin": "pin", "bearing_key": "key", "square_block": "square block", "bumper": "soft bumper", "soft_finger": "soft finger", "winch_idler": "equal gear"}[it.name]
         t = "contact lever" if it.name == "lever" else "equal gear" if it.name == "winch_idler" else t.replace("the ", "", 1)
         g = Image.new("L", (w // 4, w // 4), 0)                          # the part seen from above, holes left out: the mark sits in its thickest place
         gd = ImageDraw.Draw(g)
@@ -295,7 +295,7 @@ def picture(pl, fn, w=1500):
     dots = [(x, y) for _, x, y, _ in marks]
     for t, x0, y0, hw in sorted(marks, key=lambda m: m[2]):
         best = None
-        for r_ in range(0, 260, 20):                                     # the nearest free place round the mark
+        for r_ in range(60 if t == "key" else 0, 260, 20):                # the nearest free place round the mark; beside it when the part is smaller than its name
             for a in range(0, 360, 30) if r_ else (0,):
                 x = min(max(x0 + 1.6 * r_ * math.cos(math.radians(a)), hw + 6), w - hw - 6)
                 y = min(max(y0 + r_ * math.sin(math.radians(a)), 32), w - 32)
@@ -314,7 +314,7 @@ def picture(pl, fn, w=1500):
     im.save(fn, quality=90)
 
 
-FIRST = dict(hand=("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "hand_crank", "launch_drive_gear"))
+FIRST = dict(hand=("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "hand_crank", "launch_drive_gear", "bearing_key"))
 # on the first plate: the whole winch and the first bearing seat. It can be built and tried while the rest prints, and it shows whether the gaps are right
 
 

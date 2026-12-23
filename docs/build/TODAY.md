@@ -1,53 +1,58 @@
-# Today: one small print, four photos, one stick
+# Today: one drill, two prints, five photos
 
-**First: print the white card (1 hour). Then do jobs 2, 3 and 4.**
+**First: one printed drill in the garden, 10 minutes, by hand. Then start a print.**
 
-No battery, no springs, no soldering. **Print no launcher part yet:** some files are being repaired.
+No battery, no springs, no soldering, no measuring. **Print no launcher part today.**
 
-### 1. Now: print the white card
+### 1. Now: does one drill bite?
 
-File: `base/stages/0_measuring_card/measuring_card.3mf`
+![Which way to turn the drill](today/bite.png)
 
-Open it in Bambu Studio. Choose the printer X2D with the 0.4 nozzle, white PLA and 0.2 mm layers. No supports. Print.
+Take one printed drill of the dart, a ruler and a phone. No motor, no wires.
 
-### 2. While it prints: measure one brass insert
+Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale), make 10 slow turns (two dents: right, one dent: left), let go, 3 more turns. Film it with the ruler beside it. **3 cm deep or more: yes.**
 
-![A brass insert: how wide, how long](today/insert.svg)
+The sheet with the table: `docs/next_version/drill_bite/BITE_TEST.pdf`
 
-An insert is a small brass ring with a thread inside. Hold one to a ruler. Write it here:
+### 2. Print the garden plate
 
-**wide: ............ mm    long: ............ mm**
+![The eight pieces for the garden test](today/garden_pieces.png)
 
-About 4 wide: good. About 5 wide: the holes in the plans are too small. Melt nothing in.
+File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`
 
-### 3. The card is ready: four photos of the wiper motor
+Open it in Bambu Studio. Printer X2D, 0.4 nozzle, plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports. Turn nothing. Print.
+
+About 5 hours and 190 g. (With 15 % grid inside: 3.7 hours and 121 g, that works too.)
+
+### 3. While it prints: one photo, five things, one ruler
+
+![Five things and a ruler on white paper](today/five_things.svg)
+
+1. White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.
+2. Put a ruler beside them.
+3. Phone straight above, 40 cm high. One photo. You measure nothing.
+
+### 4. After the plate: white card, four motor photos
 
 ![The motor lies in the card](today/motor_in_card.jpg)
 
-1. Unplug the motor. Take the round steel cover off, keep its screws. Wipe the grease off the top edge and off the top of the white wheel.
+File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, 0.2 mm, no supports, 1 hour.
+
+1. Unplug the motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
 2. Lay the motor in the card, open side up. The four big corner holes stay free.
 3. Photos from 40 cm, no flash, the whole card in the picture: from above, from the left, from the front. Do not move anything in between.
-4. Now lay the steel cover and its screws in the card. One photo from above.
-
-### 4. In the garden: pull a stick
-
-![The stick in the ground, the scale pulls level](today/stick.svg)
-
-You need a round stick 20 mm thick, a luggage scale, a cord, a ruler and glasses. Nobody stands behind you.
-
-Push the stick 100 mm deep. Loop the cord round it right at the ground. Pull level and slowly until it tips. Write the highest number. Ten times, each in a fresh spot. Still stands at 20 kg: stop.
-
-Sheet with the table: `testkit/protocols/T9_stick.pdf`
+4. Then steel cover and screws in the card, one photo from above.
 
 ### Done?
 
-- [ ] Card printed
-- [ ] Insert measured
+- [ ] Drill test
+- [ ] Garden plate
+- [ ] Photo of five things
+- [ ] White card
 - [ ] Four photos
-- [ ] Ten pulls
 
-**Send the photos and all numbers in the chat. Then stop.**
+**Send the film and the five photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Ask an adult to send the letter to the police now, the answer takes time: `docs/safety/LETTER_FIREARMS_REGISTRY.md`
+Next dry afternoon: the garden test, sheet 4 in this folder. The letter to the police goes to an adult today.
 
-The pictures of the motor and the stick are made by a computer.
+Printing times are calculated. The pictures are drawn by a computer.

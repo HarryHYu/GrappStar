@@ -55,7 +55,7 @@ If the trial pulls scatter a lot (over 0.30), you need 8 strips: 160 pulls.
 **Day 9, half a day. Sums.**
 
 - First do one strip by hand with a calculator: 8 times ln(screw / peg), then the mean. The program must give the same.
-- `python3 analyse.py data results`, then `../paper/make_paper.sh ../experiment/results`. That fills the gaps in the pattern.
+- `python3 analyse.py data results`, then, in the same folder, the program `docs/report/paper/paper/make_paper.sh` with `../experiment/results` behind it. That fills the gaps in the pattern.
 - Now write **your** paper on an empty page. Read every source before you cite it. Say what the AI did.
 
 ## Safety

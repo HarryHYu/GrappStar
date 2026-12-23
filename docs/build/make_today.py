@@ -15,38 +15,47 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 PLATE = "1_launcher_by_hand_PLA_1_of_7_with_brim"
 CARD = "base/stages/0_measuring_card/measuring_card.3mf"
+GARDEN = "docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf"
+BITE = "docs/next_version/drill_bite/BITE_TEST.pdf"
+GARDEN_MD = "docs/next_version/anchor_tests/GARDEN_PULL_TEST.md"
 
 
 def words():
     r = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[PLATE + ".3mf"]
     m = 5 * round(r["time_h"] * 12)
     t, g = f"{m // 60} h {m % 60:02d}", f"{r['grams']:.0f} g"
-    for f in (CARD, f"base/print_sets/ready/{PLATE}.3mf", "testkit/protocols/T9_stick.pdf"):
+    for f in (CARD, GARDEN, BITE, f"base/print_sets/ready/{PLATE}.3mf"):
         assert os.path.exists(os.path.join(ROOT, f)), f
+    g_md = open(os.path.join(ROOT, GARDEN_MD), encoding="utf-8").read()                    # settings, time and weight as the guide of the garden test says them
+    for w in ("**0.28 mm**", "**4 walls**", "**15 % grid**", "**brim 5 mm**", "**no supports**", "**3.7 hours and 121 g**"):
+        assert w in g_md, ("the guide of the garden test has changed", w)
     now = dict(
-        title="Today: one small print, four photos, one stick",
-        lead="First: print the white card (1 hour). Then do jobs 2, 3 and 4.",
-        lead2="No battery, no springs, no soldering. **Print no launcher part yet:** some files are being repaired.",
-        jobs=[("Now: print the white card", None, [f"File: `{CARD}`", "Open it in Bambu Studio. Choose the printer X2D with the 0.4 nozzle, white PLA and 0.2 mm layers. No supports. Print."]),
-              ("While it prints: measure one brass insert", ("insert.svg", "A brass insert: how wide, how long"),
-               ["An insert is a small brass ring with a thread inside. Hold one to a ruler. Write it here:", "**wide: ............ mm    long: ............ mm**",
-                "About 4 wide: good. About 5 wide: the holes in the plans are too small. Melt nothing in."]),
-              ("The card is ready: four photos of the wiper motor", ("motor_in_card.jpg", "The motor lies in the card"),
-               [["Unplug the motor. Take the round steel cover off, keep its screws. Wipe the grease off the top edge and off the top of the white wheel.",
+        title="Today: one drill, two prints, five photos",
+        lead="First: one printed drill in the garden, 10 minutes, by hand. Then start a print.",
+        lead2="No battery, no springs, no soldering, no measuring. **Print no launcher part today.**",
+        jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
+               ["Take one printed drill of the dart, a ruler and a phone. No motor, no wires.",
+                "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale), make 10 slow turns (two dents: right, one dent: left), let go, 3 more turns. Film it with the ruler beside it. **3 cm deep or more: yes.**",
+                f"The sheet with the table: `{BITE}`"]),
+              ("Print the garden plate", ("garden_pieces.png", "The eight pieces for the garden test"),
+               [f"File: `{GARDEN}`", "Open it in Bambu Studio. Printer X2D, 0.4 nozzle, plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports. Turn nothing. Print.",
+                "About 5 hours and 190 g. (With 15 % grid inside: 3.7 hours and 121 g, that works too.)"]),
+              ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
+               [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.",
+                 "Put a ruler beside them.", "Phone straight above, 40 cm high. One photo. You measure nothing."]]),
+              ("After the plate: white card, four motor photos", ("motor_in_card.jpg", "The motor lies in the card"),
+               [f"File: `{CARD}`. White PLA, 0.2 mm, no supports, 1 hour.", ["Unplug the motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.",
                  "Lay the motor in the card, open side up. The four big corner holes stay free.",
                  "Photos from 40 cm, no flash, the whole card in the picture: from above, from the left, from the front. Do not move anything in between.",
-                 "Now lay the steel cover and its screws in the card. One photo from above."]]),
-              ("In the garden: pull a stick", ("stick.svg", "The stick in the ground, the scale pulls level"),
-               ["You need a round stick 20 mm thick, a luggage scale, a cord, a ruler and glasses. Nobody stands behind you.",
-                "Push the stick 100 mm deep. Loop the cord round it right at the ground. Pull level and slowly until it tips. Write the highest number. Ten times, each in a fresh spot. Still stands at 20 kg: stop.",
-                "Sheet with the table: `testkit/protocols/T9_stick.pdf`"])],
-        done=["Card printed", "Insert measured", "Four photos", "Ten pulls"],
-        end=["**Send the photos and all numbers in the chat. Then stop.**", "Ask an adult to send the letter to the police now, the answer takes time: `docs/safety/LETTER_FIREARMS_REGISTRY.md`"],
-        small="The pictures of the motor and the stick are made by a computer.")
+                 "Then steel cover and screws in the card, one photo from above."]])],
+        done=["Drill test", "Garden plate", "Photo of five things", "White card", "Four photos"],
+        end=["**Send the film and the five photos in the chat. Then stop.** Job 4 can wait until tomorrow.",
+             "Next dry afternoon: the garden test, sheet 4 in this folder. The letter to the police goes to an adult today."],
+        small="Printing times are calculated. The pictures are drawn by a computer.")
     two = dict(
         title="Today: start the first big plate",
         lead="Start one print. It runs all night.",
-        lead2="**Only when somebody told you in the chat: the new launcher files are there.** Do not use older files, they are wrong.",
+        lead2="**Only when somebody told you in the chat: the new launcher files are there.** Do not use older files of by hand 1, by hand 2, by hand 6, black file 5 and the fit test: they are wrong.",
         jobs=[("Before bed: start the plate", ("first_plate.jpg", "The seven parts of the first plate"),
                [f"File: `base/print_sets/ready/{PLATE}.3mf`", f"Drag it into Bambu Studio. Choose **Open as project**. Change nothing. Slice. It must say about **{t} and {g}**. Print.",
                 "Another number: do not print, send a photo of the screen."]),
@@ -71,10 +80,10 @@ def md(d):
     return "\n".join(o)
 
 
-CSS = """@page{size:A4;margin:11mm 14mm}*{box-sizing:border-box}body{font:11.5pt/1.34 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}
+CSS = """@page{size:A4;margin:10mm 14mm}*{box-sizing:border-box}body{font:11pt/1.28 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}
 h1{font-size:22pt;line-height:1.15;margin:0 0 2mm}.lead{font-size:13.5pt;font-weight:bold;margin:0 0 1mm}.l2{font-size:12pt;margin:0 0 3mm}
 .s{display:grid;grid-template-columns:1fr 56mm;gap:5mm;border-top:1.5pt solid #000;padding:2.4mm 0}.w{grid-template-columns:1fr}.big{grid-template-columns:1fr 78mm}
-h2{font-size:14pt;margin:0 0 1mm}p,ol{margin:0 0 1.4mm}ol{padding-left:5.5mm}.s img{width:100%;max-height:44mm;object-fit:contain;align-self:center}.big img{max-height:75mm}
+h2{font-size:14pt;margin:0 0 1mm}p,ol{margin:0 0 1.4mm}ol{padding-left:5.5mm}.s img{width:100%;max-height:36mm;object-fit:contain;align-self:center}.big img{max-height:75mm}
 code{font:bold 10.5pt "Liberation Sans",Arial;overflow-wrap:anywhere}.b{border-top:1.5pt solid #000;padding-top:2.6mm}.t span{margin-right:7mm;white-space:nowrap}
 .k{display:inline-block;width:3.6mm;height:3.6mm;border:1.2pt solid #000;margin-right:2mm;vertical-align:-.4mm}small{font-size:9.5pt}"""
 

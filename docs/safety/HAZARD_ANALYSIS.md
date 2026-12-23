@@ -1,6 +1,6 @@
 # Hazard analysis: launcher, rope and dart, from the printer to the shelf
 
-For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D59, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD`, `EMERGENCY_CARD` and `BATTERY_CARD`.
+For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD`, `EMERGENCY_CARD` and `BATTERY_CARD`.
 
 ## 1. What must be done before the first spring goes on
 

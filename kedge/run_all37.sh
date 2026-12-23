@@ -26,7 +26,7 @@ mkdir -p phys37; timeout 5400 $PY flight37.py > phys37/flight37.log 2>&1; cut -c
 rm -rf pack_v37/*.stl pack_v37/*.3mf pack_v37/coupon; $PY coupon37.py out37 pack_v37/coupon; $PY pack37.py out37 pack_v37
 $PY pack37_one.py pack_v37 || exit 1
 $PY cleanmesh.py pack_v37/*.3mf || exit 1; $PY sliceall37.py pack_v37 || exit 1; $PY fitsheet37.py out37 pack_v37 | tail -1; $PY buildsheet37.py out37 pack_v37 | tail -1; $PY filepics37.py out37 pack_v37 | tail -1
-$PY audit37.py out37; $PY runsheet37.py out37 pack_v37; $PY retired37.py out37 pack_v37 || exit 1; ./mkpub.sh out37 pub37 > /dev/null
+$PY audit37.py out37; $PY runsheet37.py out37 pack_v37; $PY wireguide37.py out37 pack_v37 || echo "WIRE GUIDE: the papers are older than the cut list: run docs/build/make_electronics.py, then wireguide37.py again"; $PY retired37.py out37 pack_v37 || exit 1; ./mkpub.sh out37 pub37 > /dev/null
 timeout 2400 node shots.js out37 > /dev/null
 $PY sheet.py out37; rm -f out37/_c*.png out37/_s*.png out37/_shots.json
 timeout 3600 node review37.js out37 views37.json

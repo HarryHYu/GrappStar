@@ -9,7 +9,7 @@ CUTS = [("hero.jpg", 0, 120, 1, ("A robot on soft ground", "has nothing to hold 
         ("h_build_dart", 30, 208, 1, ("So we designed a dart that can hold on.", "All plastic parts are made for one hobby printer.")),
         ("i_build_launcher", 60, 226, 1, ("And a launcher that shoots it", "and pulls on its line.")),
         ("a_draw", 6, 122, 1, ("The motor draws the springs.", "About 60 seconds, shown much faster.")),
-        ("b_shot", 24, 116, 1, ("It shoots the dart on its line.", "7.2 m/s, shown in slow motion.")),
+        ("b_shot", 24, 116, 1, ("It shoots the dart on its line.", "Calculated 7.2 m/s, shown in slow motion.")),
         ("c_flight", 4, 106, 1, ("The dart flies 4.8 m.", "0.9 seconds, shown in slow motion.")),
         ("d_righting", 8, 184, 1, ("If it lands on its back,", "a leg turns it over.")),
         ("e_drills", 6, 160, 1, ("Two drills swing down and dig in.", "9 to 15 seconds, shown faster.")),
@@ -28,7 +28,7 @@ def words(lines, fn, W=1920, H=1080):
     """small white text at the bottom left on a soft shade"""
     A = Image.new("L", (W, H), 0); g = ImageDraw.Draw(A); f, y = font(40), H - 74 - 54 * len(lines)
     for i, t in enumerate(lines): g.text((72, y + 54 * i), t, font=f, fill=255)
-    w = max([g.textlength(t, font=f) for t in lines] or [0]); yy, xx = np.mgrid[0:H, 0:W]; s = np.clip(1 - np.maximum(0, xx - 72 - w * 0.8) / 420, 0, 1) * np.clip((yy - (y - 150)) / 190.0, 0, 1) if lines else np.zeros((H, W)); s = s * s * (3 - 2 * s) * 0.62
+    w = max([g.textlength(t, font=f) for t in lines] or [0]); yy, xx = np.mgrid[0:H, 0:W]; s = np.clip(1 - np.maximum(0, xx - 72 - w * 0.8) / 420, 0, 1) * np.clip((yy - (y - 150)) / 190.0, 0, 1) if lines else np.zeros((H, W)); s = s * s * (3 - 2 * s) * 0.52
     halo = np.asarray(A.filter(ImageFilter.GaussianBlur(7)), float) / 255; t = np.asarray(A, float) / 255; a = 1 - (1 - np.maximum(s, 0.55 * halo)) * (1 - t); rgb = np.repeat((np.where(a > 0, t / np.maximum(a, 1e-6), 0) * 255)[..., None], 3, 2); Image.fromarray(np.dstack([rgb, a * 255]).clip(0, 255).astype(np.uint8), "RGBA").save(fn)
 
 

@@ -1,0 +1,9 @@
+TODAY
+drill L: touches in 9 of 18 turn positions; worst: (4.9, 'frame', 'drill turned 160 deg', 'arm at 5 deg', [146.0, 19.2, 0.2, 148.7, 20.9, 4.2])
+drill R: touches in 9 of 18 turn positions; worst: (4.9, 'frame', 'drill turned 200 deg', 'arm at 5 deg', [146.0, -20.9, 0.2, 148.7, -19.2, 4.2])
+NEXT ROUND
+drill L: touches in 0 of 18 turn positions; worst: (0,)
+drill R: touches in 0 of 18 turn positions; worst: (0,)
+drill grown by 0.0 all round: touches nothing
+drill grown by 0.3 all round: touches nothing
+drill grown by 0.5 all round: {'frame': [(4, 0, 0.28, [147.6, 17.9, 3.0, 152.7, 19.9, 4.9]), (5, 0, 0.06, [150.1, 18.9, 1.5, 152.4, 19.8, 2.9])]}

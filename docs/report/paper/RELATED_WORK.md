@@ -40,7 +40,7 @@ Opened on 23 December 2026 by the AI helper. **"Text"** means: the whole text wa
 
 | # | Source | Opened | What they measured |
 |---|---|---|---|
-| 20 | Kainth and others 2025, [Resettable land anchor launcher](https://aschepelmann.github.io/papers/ICRA2025.pdf) | text | A thrown plough in dry beach sand: about 75 N level, about 15 N upward, after 60 cm of dragging |
+| 20 | Kainth and others 2025, [Resettable land anchor launcher](https://aschepelmann.github.io/papers/ICRA2025.pdf) | text | A thrown plough in dry beach sand: about 75 N level on average (five pulls, about 58 to 90 N, read off figure 9), about 11 N straight up. Measured over up to 60 cm, after 60 cm of dragging to bury it |
 | 21 | Kerimoglu and others 2025, [Tip-extending robotic anchors](https://arxiv.org/pdf/2511.10901) | text | A 300 g root-like device held 120 N on average from 45 cm deep in loose soil made to be like that of Mars |
 | 22 | Shaharear and others 2023, [Rotating helical penetrator](https://par.nsf.gov/servlets/purl/10468702) | text | Printed screw shaped bodies pushed into beads and sand: turning lowers the push |
 | 23 | Tucker and Sychterz 2024, [Shell-like deployable anchors](https://par.nsf.gov/servlets/purl/10582124) | text | Printed anchors with flaps that open in sand when turned: opening tests and pull tests on single flaps |

@@ -653,3 +653,4 @@ html:has(.sheets[open]){overflow:hidden}
 .made{max-width:none!important}@media(max-width:999px){.ahead{margin-top:14px}}
 @media(max-width:380px){.reads dd{font-size:clamp(20px,6.6vw,25px)}}
 @media(min-width:900px){.shot.studio .lead{max-width:36em}}
+@media(max-width:480px){.price b{font-size:15px;line-height:1.15;white-space:normal;width:min-content;text-align:right}}

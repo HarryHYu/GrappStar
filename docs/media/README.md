@@ -39,7 +39,7 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
 | f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart. The far part of the line is drawn thicker | first slow motion, then faster |
 | g_home.mp4 | The drills turn back, the dart lets go and is wound home | faster |
-| b_shot2.mp4 | Second version of b_shot: the catch lets go and the dart leaves the launcher on the stand-in rover | about 35 times slower |
+| b_shot2.mp4 | Second version of b_shot: the catch lets go and the dart leaves the launcher on the stand-in rover. The calculated rope jumps ahead of the dart for five pictures (79, 88 to 91), which no real rope can do; it was painted out there | about 35 times slower |
 | f_pull2.mp4 | Second version of f_pull, with the launcher on a stand-in rover. The line goes tight, then the launcher winds it in and the rover rolls 42 cm towards the dart, with the calculated speed of about 11 cm a second. The ground is flat here | first slow motion, then as fast as calculated |
 | g_home2.mp4 | Second version of g_home, seen from beside the rover: the drills turn back, the dart lets go and the winch pulls it home | faster |
 | h_build_dart.mp4 | The dart goes together: 10 seconds. It ends in the first picture of turn_dart | |

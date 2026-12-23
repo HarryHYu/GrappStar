@@ -430,9 +430,17 @@ function doS3(rows, t0) {
     return { soil_no: no, soil: kind, date: dates(g), tips, next: v("short") === "passed" ? "slide" : v("long") === "passed" ? "slide_long" : v("short") === "failed" ? v("long") === "failed" ? "stop" : "long" : "few" };
   });
 }
+function doS4(rows, t0) {
+  const S = P.SMALL;
+  return groups(use(rows), "soil_no", "soil_kind").map(([[no, kind], g]) => {
+    const kinds = groups(g, "kind").map(([[k], h]) => { const x = h.map(q => rightKg(t0, q.peak_kg)); return { kind: k, x, size: size(x), good: count(h.filter(q => q.cart_cm >= S.winch_out_cm && q.slip_cm < S.winch_slip_cm).length, h.length), want: S.winch[k], guess: firstGuess(h) }; });
+    const tied = g.filter(q => q.kind === "tied"), f = (kinds.filter(a => a.kind === "free")[0] || {}).good, hand = !tied.length ? "" : tied[tied.length - 1].cart_cm > S.winch_tied_cm ? "pushes" : "still", s = f && f.k / f.n;
+    return { soil_no: no, soil: kind, date: dates(g), kinds, hand, verdict: hand === "pushes" ? "cure" : !f || f.n < S.winch_n ? "few" : s >= S.winch_yes ? "works" : s <= S.winch_no ? "fails" : "open" };
+  });
+}
 function analyseRows(rows) {
   const c = clean(rows), r = c.rows, T0 = doT0(r.T0), T5 = doT5(r.T5, T0), T9 = doT9(r.T9, T0);
-  return { R: { T0, T1: doT1(r.T1), T2: doT2(r.T2, T0, T9), T3: doT3(r.T3), T4: doT4(r.T4, T5), T5, T6: doT6(r.T6, T0), T7: doT7(r.T7), T8: doT8(r.T8), T9, S1: doS1(r.S1), S2: doS2(r.S2), S3: doS3(r.S3, T0) }, rows: r, bad: c.bad, madeUp: c.madeUp };
+  return { R: { T0, T1: doT1(r.T1), T2: doT2(r.T2, T0, T9), T3: doT3(r.T3), T4: doT4(r.T4, T5), T5, T6: doT6(r.T6, T0), T7: doT7(r.T7), T8: doT8(r.T8), T9, S1: doS1(r.S1), S2: doS2(r.S2), S3: doS3(r.S3, T0), S4: doS4(r.S4, T0) }, rows: r, bad: c.bad, madeUp: c.madeUp };
 }
 
 /* ---- a check code: the same numbers always give the same code. analyse.py works it out again from the file */

@@ -17,7 +17,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 EL = os.path.join(HERE, "electronics")
 MD = os.path.join(HERE, "ELECTRONICS_BUILD.md")
 PDF = os.path.join(HERE, "ELECTRONICS_BUILD.pdf")
-CUTS = os.path.join(ROOT, "kedge", "pack_v37", "wire_cut_list.csv")
+CUTS = os.path.join(ROOT, "kedge", "pack_v38", "wire_cut_list.csv")      # the only wire list: every guide takes its lengths from here (test_wire_lists.py)
 DIAGRAMS = ("dart_v37", "base_d51", "rover")
 
 sys.path.insert(0, HERE)
@@ -53,6 +53,17 @@ def fill_dart_tables():
     print("tables: %d wires from %s" % (len(rows), os.path.relpath(CUTS, ROOT)))
 
 
+def fill_plug_handle():
+    """The one place for the printed handle of the ON plug: its sentence is PLUG_HANDLE in kedge/round37.py (empty: nothing is printed)."""
+    sys.path.insert(0, os.path.join(ROOT, "kedge"))
+    import round37
+    md = open(MD, encoding="utf-8").read()
+    a, b = "<!-- ON_PLUG_HANDLE_BEGIN -->\n", "<!-- ON_PLUG_HANDLE_END -->"
+    assert md.count(a) == 1 and md.count(b) == 1
+    say = "- %s\n" % round37.PLUG_HANDLE if round37.PLUG_HANDLE else ""
+    open(MD, "w", encoding="utf-8").write(md[:md.index(a) + len(a)] + say + md[md.index(b):])
+
+
 def lint(md):
     ok = True
     for n, line in enumerate(md.splitlines(), 1):
@@ -68,9 +79,10 @@ def lint(md):
 def main():
     render()
     fill_dart_tables()
+    fill_plug_handle()
     md = open(MD, encoding="utf-8").read()
     ok = lint(md)
-    md = make_guide.clean(re.sub(r"<!-- DART_\w+ -->\n", "", md))
+    md = make_guide.clean(re.sub(r"<!-- (?:DART|ON_PLUG)_\w+ -->\n", "", md))
     # images: Markdown paths are relative to docs/build (so they show on GitHub); build_pdf wants repo paths
     md = re.sub(r"!\[([^\]]*)\]\((?!http)([^)]+)\)",
                 lambda m: f"![{m.group(1)}]({os.path.relpath(os.path.join(HERE, m.group(2)), ROOT)})", md)

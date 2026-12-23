@@ -2,7 +2,16 @@
  "parts": {
   "screw": {
    "grams": 8.3,
-   "how_many": 1,
+   "how_many": 2,
+   "size": [
+    126.5,
+    14.0,
+    10.7
+   ]
+  },
+  "screw_long_point": {
+   "grams": 7.5,
+   "how_many": 2,
    "size": [
     126.5,
     14.0,
@@ -73,7 +82,7 @@
    ]
   }
  },
- "grams": 127.9,
+ "grams": 151.3,
  "overlaps": [],
- "pairs": 186
+ "pairs": 190
 }

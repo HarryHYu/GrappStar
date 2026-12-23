@@ -12,12 +12,9 @@
  ],
  "program": "02.09.02.65",
  "warnings": [],
- "log": [
-  "ZFiller: encounter idx from clip: 184",
-  "ZFiller: encounter idx from clip: 70"
- ],
+ "log": [],
  "moved_in_program_mm": 0.0,
- "time_h": 3.01,
+ "time_h": 2.99,
  "grams": 100.83,
  "filament": "PLA",
  "printer": "Bambu Lab X2D",

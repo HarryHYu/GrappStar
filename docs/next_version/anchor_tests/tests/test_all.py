@@ -103,3 +103,7 @@ def test_every_piece_is_a_real_closed_solid():
         m = trimesh.load(f); m.merge_vertices(); assert m.is_watertight and m.is_volume and m.body_count == 1, f; assert set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, f
     for f in glob.glob(K + "/*.3mf"):
         for n, m in trimesh.load(f).geometry.items(): m = m.copy(); m.merge_vertices(); assert m.is_volume and set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, (f, n)
+def test_light_scoop(tmp_path):
+    p = A.read(table(tmp_path, [f"dry sand,{i},light scoop,0.1,{k},out,flat" for i, k in enumerate((3, 3.5, 4, 2.9, 9), 1)]))[0]; Q9 = A.prediction(); t = A.report(p, Q9, False); assert "light scoop: middle 3.50 kg" in t and "Predicted 3.40 (2.00 to 6.50). inside" in t
+    A.chart(p, Q9, str(tmp_path / "c.png"), False); assert (tmp_path / "c.png").stat().st_size > 5000
+    with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, ["dry sand,1,light scoop,0.1,,out,"]))

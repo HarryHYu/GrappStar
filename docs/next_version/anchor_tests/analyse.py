@@ -11,6 +11,12 @@ PAIRS = (("long screw", "wide screw"), ("long screw", "thick stick"), ("dart's d
 # Two numbers for every pull: "first" = highest pull in the first 5 cm, "late" = highest pull between 60 and 120 cm of way (0 = it came out before that).
 # A plough must dig in first: the makers of the 2025 plough dragged it 60 cm before they measured. So ploughs are judged by "late", all others by "first".
 MAIN = {n: "late" if "plough" in n else "first" for n in PIECES}
+# A ninth piece from another team (docs/next_version/anchor_c, its own plate and sheet, stop at 10 kg): judged like a plough. Its prediction stands in prediction_scoop.json.
+ALL = dict(PIECES, **{"light scoop": "light_scoop"}); MAIN["light scoop"] = "late"
+def prediction():
+    """both prediction files in one, in newtons"""
+    P = json.load(open(HERE + "/prediction.json")); q = json.load(open(HERE + "/prediction_scoop.json"))["from_60_to_120cm"]
+    P["pieces"]["light_scoop"] = {SOILS[s]: dict(zip(("best", "low", "high"), (x * G for x in v))) for s, v in q.items()}; return P
 T975 = [0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042]
 SAME_STOP = {("dart's drill", "thin stick"): 5.0}          # both stop here: with 8 and 5 kg the drill could only lose
 ENOUGH = 5                                                  # fewer pulls than this: no verdict
@@ -26,7 +32,7 @@ def read(fn):
         def bad(why): raise ValueError(f"line {i}: {why}")
         soil, piece, end = r.get("soil", "").lower(), r.get("piece", "").lower().replace("\u2019", "'"), r.get("end", "").lower()
         if soil not in SOILS: bad(f"soil '{soil}' is not one of: {', '.join(SOILS)}")
-        if piece not in PIECES: bad(f"piece '{piece}' is not one of: {', '.join(PIECES)}")
+        if piece not in ALL: bad(f"piece '{piece}' is not one of: {', '.join(PIECES)}")
         if end not in ENDS: bad(f"end '{end}' is not one of: {', '.join(ENDS)}")
         v = {}
         for k, c in (("first", "kg_first_5cm"), ("late", "kg_60_to_120cm")):
@@ -69,10 +75,10 @@ def report(pulls, P, invented):
     o = ["INVENTED DATA, NOT A MEASUREMENT"] if invented else []
     for s in [s for s in SOILS if any(p["soil"] == s for p in pulls)]:
         o.append(f"\n{s.upper()}"); here = [p for p in pulls if p["soil"] == s]
-        for n in PIECES:
+        for n in ALL:
             mine = [p for p in here if p["piece"] == n]; good = [p for p in mine if p["end"] in ("out", "limit")]
             if not mine: continue
-            q = P["pieces"][PIECES[n]][SOILS[s]]; lim = sum(p["end"] == "limit" for p in good); left = len(mine) - len(good)
+            q = P["pieces"][ALL[n]][SOILS[s]]; lim = sum(p["end"] == "limit" for p in good); left = len(mine) - len(good)
             k = [p["kg"] for p in good]; val = f"middle {st.median(k):.2f} kg ({min(k):.2f} to {max(k):.2f}), {len(k)} pulls{' after 60 cm of dragging' if MAIN[n] == 'late' else ''}" if k else "no good pull"
             o.append(f"  {n}: {val}{f', {lim} ended at the limit' if lim else ''}{f', {left} left out (broke or stone)' if left else ''}. Predicted {q['best'] / G:.2f} ({q['low'] / G:.2f} to {q['high'] / G:.2f}). {verdict(good, q)}.")
         for a in ("flat plough", "folded plough"):              # the fair table: both numbers for both
@@ -93,12 +99,12 @@ def report(pulls, P, invented):
 
 def chart(pulls, P, fn, invented):
     import logging, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)      # a missing font is no reason to shout
-    plt.rcParams["font.family"] = ["Liberation Sans", "Arial", "DejaVu Sans"]; S = [s for s in SOILS if any(p["soil"] == s for p in pulls)]; rows = {s: [n for n in PIECES if any(p["soil"] == s and p["piece"] == n for p in pulls)] for s in S}
+    plt.rcParams["font.family"] = ["Liberation Sans", "Arial", "DejaVu Sans"]; S = [s for s in SOILS if any(p["soil"] == s for p in pulls)]; rows = {s: [n for n in ALL if any(p["soil"] == s and p["piece"] == n for p in pulls)] for s in S}
     fig, axs = plt.subplots(len(S), 1, figsize=(8, 1.5 + sum(.42 * len(rows[s]) + .75 for s in S)), squeeze=False, sharex=True, gridspec_kw=dict(height_ratios=[len(rows[s]) + .8 for s in S]))
     INK, SOFT, BAND, BLUE = "#0b0b0b", "#52514e", "#d5d3cc", "#2a78d6"; X0, X1 = .04, 60
     for ax, s in zip(axs[:, 0], S):
         for y, n in enumerate(rows[s]):
-            q = P["pieces"][PIECES[n]][SOILS[s]]; lo = max(q["low"] / G, X0); hi = min(q["high"] / G, X1); ax.plot([lo, hi], [y, y], color=BAND, lw=13, solid_capstyle="butt", zorder=1)
+            q = P["pieces"][ALL[n]][SOILS[s]]; lo = max(q["low"] / G, X0); hi = min(q["high"] / G, X1); ax.plot([lo, hi], [y, y], color=BAND, lw=13, solid_capstyle="butt", zorder=1)
             b = q["best"] / G
             if b < X1: ax.plot([b, b], [y - .27, y + .27], color=SOFT, lw=2, zorder=2)
             good = sorted((p for p in pulls if p["soil"] == s and p["piece"] == n and p["end"] in ("out", "limit")), key=lambda p: p["round"])
@@ -117,7 +123,7 @@ def chart(pulls, P, fn, invented):
 
 
 def main(fn):
-    P = json.load(open(HERE + "/prediction.json"))
+    P = prediction()
     try: pulls, inv = read(fn)
     except ValueError as e: sys.exit(f"Please look at the table, {e}")
     if not pulls: sys.exit("The table is empty.")

@@ -1,0 +1,100 @@
+"""Makes fix_it.html (one file, works offline), SOURCES.md. python3 build.py [--pics to draw the pictures again]
+The questions are in tree_a.py and tree_b.py, the page itself in page.html. Every node names the words of the paper it stands on;
+this program looks for them and stops when a paper no longer says so."""
+import base64, io, json, os, re, subprocess, sys
+from PIL import Image, ImageChops
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); sys.path.insert(0, H)
+F = dict(WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="firmware/dart/FAILURE_MODES.md", RD="firmware/dart/README.md", API="firmware/dart/API.md", KL="firmware/dart/kedge_dart/kedge_logic.h",
+         BW="firmware/base/WIRING.md", BB="firmware/base/BENCH_TEST.md", BC="firmware/base/CALIBRATION.md", BP="firmware/base/PROTOCOL.md", BR="firmware/base/README.md", EB="docs/build/ELECTRONICS_BUILD.md", SH="docs/build/START_HERE.md",
+         TS="docs/build/src/13_troubleshooting.md", PR="docs/build/src/04_printing.md", SF="docs/build/src/02_safety.md", CB="docs/safety/BATTERY_CARD.md", CE="docs/safety/EMERGENCY_CARD.md", TD="docs/safety/TEST_DAY_CARD.md",
+         JR="jetson/README.md", DP="kedge/DART_PULLTEST.md", GC="kedge/sim_righting/ground_check/REPORT.md", T1="testkit/protocols/T1_drill_bite.md", T2="testkit/protocols/T2_pull_out.md", T3="testkit/protocols/T3_righting.md", T6="testkit/protocols/T6_winch.md",
+         P10="kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md", FT="kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md", WT="kedge/pack_v37/wire_cut_list.csv", DE="base/spec/DECISIONS.md", NU="git:origin/helper/brief:NUMBERS.md",
+         AP="base/print_sets/AFTER_EACH_PLATE.pdf", H1="base/print_sets/HOW_TO_BUILD_1_by_hand.pdf", H2="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", OP="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf",
+         PH="kedge/pack_v37/KEDGE_v37_after_the_print.pdf", R10="kedge/pack_v38/KEDGE_round10_run_sheet.pdf", MS="docs/rover/MOUNTING_SHEET.pdf")
+flat = lambda t: re.sub(r"\s+", "", t.replace("**", "").replace("\ufb01", "fi").replace("\ufb02", "fl").replace("\u2019", "'"))
+_c = {}
+def load(k):
+    """[(place, text without spaces and line breaks)] of one paper, joined, with the place of every letter"""
+    if k in _c: return _c[k]
+    f = F[k]; L = []
+    if f.startswith("git:"): L = [[(f"line {i}", l) for i, l in enumerate(subprocess.run(["git", "-C", R, "show", f[4:]], capture_output=True, text=True, check=True).stdout.split("\n"), 1)]]
+    elif f.endswith(".pdf"):
+        for a in ([], ["-layout"], ["-raw"]):
+            pg = subprocess.run(["pdftotext", *a, f"{R}/{f}", "-"], capture_output=True, text=True, check=True).stdout.split("\f")
+            L.append([(f"page {i}", t) for i, t in enumerate(pg, 1)])
+    else: L = [[(f"line {i}", l) for i, l in enumerate(open(f"{R}/{f}", encoding="utf-8").read().split("\n"), 1)]]
+    o = []
+    for V in L:
+        s, at = "", []
+        for p, t in V: t = flat(t); s += t; at.append((len(s), p))
+        o.append((s, at))
+    _c[k] = o; return o
+def find(k, q):
+    w = flat(q)
+    for s, at in load(k):
+        i = s.find(w)
+        if i >= 0: return next(p for e, p in at if e > i)
+    return None
+
+def pic(n):
+    p = next((f"{H}/pics/{n}.{e}" for e in ("jpg", "png") if os.path.exists(f"{H}/pics/{n}.{e}")), None)
+    if not p: raise SystemExit("no picture: " + n)
+    m = Image.open(p).convert("RGB"); bb = ImageChops.difference(m, Image.new("RGB", m.size, "white")).point(lambda v: 255 if v > 12 else 0).getbbox()
+    if bb: m = m.crop((max(0, bb[0] - 8), max(0, bb[1] - 8), min(m.width, bb[2] + 8), min(m.height, bb[3] + 8)))
+    b = io.BytesIO()
+    if p.endswith("png"): m.thumbnail((640, 640), Image.LANCZOS); m.quantize(40).save(b, "PNG", optimize=True); t = "png"
+    else: m.thumbnail((760, 760), Image.LANCZOS); m.save(b, "JPEG", quality=58, optimize=True, progressive=True); t = "jpeg"
+    return [f"data:image/{t};base64," + base64.b64encode(b.getvalue()).decode(), m.width, m.height]
+
+def send(n):
+    """the launcher's commands on this page, as the rover computer's console takes them and as the Arduino Serial Monitor takes them"""
+    o = []
+    for c in re.findall(r"<code>([^<]+)</code>", " ".join([n.get("q", ""), *n.get("look", []), *n.get("do", [])])):
+        w = c.split()
+        if w[0] not in "clear cock arm fire cal set jog stop status".split() or any("=" not in x for x in w[1:]): continue
+        d = {"id": 1, "cmd": w[0]}
+        for x in w[1:]:
+            k, v = x.split("=", 1)
+            try: d[k] = json.loads(v)
+            except ValueError: d[k] = v
+        if w[0] == "fire": d["token"] = 123456; c = "fire token=123456"
+        if [c, json.dumps(d, separators=(",", ":"))] not in o: o.append([c, json.dumps(d, separators=(",", ":"))])
+    return o
+
+def main():
+    if "--pics" in sys.argv: subprocess.run([sys.executable, H + "/make_pics.py"], check=True); subprocess.run(["node", H + "/make_pics.js"], check=True)
+    import tree_b; N, FA = tree_b.N, tree_b.FAULTS
+    bad, src = [], {}
+    for i, n in N.items():
+        if n["k"] == "m": continue
+        if n["k"] != "s" and send(n): n["send"] = send(n)          # never on a red page
+        S = n.pop("src", []); o = []
+        if not S: bad.append(f"{i}: no source")
+        for k, q in S:
+            p = find(k, q)
+            if not p: bad.append(f"{i}: {F[k]} does not say: {q}")
+            else: o.append((k, p, q))
+        src[i] = o
+    if bad: raise SystemExit("\n".join(bad) + f"\n{len(bad)} sources are wrong")
+    used = sorted({n["pic"] for n in N.values() if n.get("pic")} | {x["pic"] for n in N.values() for x in n.get("items", []) if x["pic"]})
+    P = {k: pic(k) for k in used}
+    js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    t = open(H + "/page.html", encoding="utf-8").read().replace("/*TREE*/", js(dict(start="home", danger="danger", faults=[dict(t=a, go=g, m=m) for a, g, m in FA], nodes=N))).replace("/*PICS*/", js(P))
+    open(H + "/fix_it.html", "w", encoding="utf-8").write(t)
+    # which questions belong to which fault: the first menu entry that leads there
+    kind = dict(q="Question", s="Red page", e="Answer"); M = ["# Where every answer comes from", "",
+        "Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.", "",
+        f"{len(N)} pages: {sum(n['k'] == 'm' for n in N.values())} choices, {sum(n['k'] == 'q' for n in N.values())} questions, {sum(n['k'] == 's' for n in N.values())} red pages, {sum(n['k'] == 'e' for n in N.values())} answers. {len(FA)} fault buttons.", "",
+        "All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.", ""]
+    M += ["## Our own words, not from a paper", "", "Said on the page, but in no paper of this project (general workshop knowledge, please check them once):", "",
+          "- Meter ranges (20 volts, 200, 2000, 20 k, 200 k): the smallest range above the expected value.", "- Washing the printer's plate with water and dish soap. The papers only say: wash the plate.",
+          "- Test a USB cable with a phone: does the computer show its files?", "- The three bank cards (3 x 0.76 mm = 2.3 mm) for the 2 mm rule.", "- On many chargers red means charging. The page says that our papers do not know this charger's lights.",
+          "- Curly quotes come from phones and text programs.", "- Water hard ground and wait an hour.", "- The pencil test for hard ground.", "- Bend the battery spring a little longer when it does not press.", "- The second voltage converter may replace the first one after it is set to 5.04 volts.", "- Watch or keep cells outside for an hour after a wrong charge or when they warm up without a reason.", ""]
+    M += ["## The faults", "", "| Fault | First page |", "|---|---|"] + [f"| {a} ({m}) | `{g}` |" for a, g, m in FA] + ["", "## Page by page", "", "| Page | What it says | Source | Words in the source |", "|---|---|---|---|"]
+    cell = lambda t: re.sub(r"<[^>]+>", "", t).replace("|", "\\|")
+    for i, S in src.items():
+        n = N[i]
+        for j, (k, p, q) in enumerate(S): M.append(f"| {'`' + i + '`' if not j else ''} | {kind[n['k']] + ': ' + cell(n.get('q') or n['t']) if not j else ''} | {F[k].replace('git:origin/helper/brief:', 'branch helper/brief: ')}{':' + p[5:] if p.startswith('line') else ' ' + p} | {cell(q)} |")
+    open(H + "/SOURCES.md", "w", encoding="utf-8").write("\n".join(M) + "\n")
+    print(f"{len(N)} pages, {len(FA)} faults, {len(P)} pictures, {sum(len(s) for s in src.values())} sources, {os.path.getsize(H + '/fix_it.html') / 1e6:.2f} MB")
+if __name__ == "__main__": main()

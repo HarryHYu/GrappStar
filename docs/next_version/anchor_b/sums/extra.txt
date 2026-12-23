@@ -28,9 +28,9 @@
    ends, stops, muzzle, trigger                             130 g G
    tilt hinge with servo                                    120 g G
    sum 827 g, with 20 % reserve 992 g, with dart 960 / 1125 g
-   dry sand      hold 17 N moves, all together, on a 30 degree slope with dead wheels (drag 0.2): 2.6 kg; 15 degrees loose (0.3): 3.2 kg
-   damp sand     hold 27 N moves, all together, on a 30 degree slope with dead wheels (drag 0.2): 4.0 kg; 15 degrees loose (0.3): 4.9 kg
-   dug bed       hold 28 N moves, all together, on a 30 degree slope with dead wheels (drag 0.2): 4.3 kg; 15 degrees loose (0.3): 5.3 kg
-   settled loam  hold 56 N moves, all together, on a 30 degree slope with dead wheels (drag 0.2): 8.4 kg; 15 degrees loose (0.3): 10.3 kg
-   firm lawn     hold 48 N moves, all together, on a 30 degree slope with dead wheels (drag 0.2): 7.2 kg; 15 degrees loose (0.3): 8.9 kg
+   dry sand      hold 17 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 2.6 kg; 15 degrees loose (0.3): 3.2 kg
+   damp sand     hold 27 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 4.0 kg; 15 degrees loose (0.3): 4.9 kg
+   dug bed       hold 28 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 4.3 kg; 15 degrees loose (0.3): 5.3 kg
+   settled loam  hold 56 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 8.4 kg; 15 degrees loose (0.3): 10.3 kg
+   firm lawn     hold 48 N moves, all together, on a 30 degree slope with freely rolling wheels (drag 0.2): 7.2 kg; 15 degrees loose (0.3): 8.9 kg
    line drum on the screw heads (the pull turns the screws, 8 mm radius): needs 20 N on each line in loam while the thread still has to feed

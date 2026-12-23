@@ -24,7 +24,7 @@ COMMON = [
     ("25 N", "p", ["typed into the simulation for each drill"]), ("49 N", "p", ["came back out", "stood in the papers", "was put in"]),
     ("40 N", "d", ["normal limit"]), ("50 N", "d", ["at most", "program allows"]),
     ("6 kg", "c", ["without battery and dart"]), ("3.9 kg", "c", ["printed parts alone"]), ("1.3 kg", "g", ["motor"]), ("255 g", "c", ["plastic, motors"]),
-    ("5 to 6 kg", "c", ["30 degree slope with dead wheels, launcher included"]), ("30 degree", "c", ["dead wheels"]),
+    ("5 to 6 kg", "c", ["30 degree slope with freely rolling wheels, launcher included"]), ("30 degree", "c", ["freely rolling wheels"]),
     ("2 kg", "z", ["launcher"]), ("2 to 3 times", "c", ["twice as deep"]), ("0.31 N m", "c", ["turning force"]), ("0.18 N m", "c", ["stalls"]),
     ("4.8 m", "c", ["three springs", "throw"]), ("4.4 to 5.2 m", "c", ["three springs"]), ("1.7 m", "c", ["one spring"]), ("3.5 m", "c", ["Two springs"]), ("5.8 m", "c", ["Before"]),
     ("10 percent", "", ["never weighed"]), ("14.8 J", "c", ["three springs"]), ("18.1 J", "c", ["old sum"]), ("6.7 J", "c", ["flying dart with three springs"]),

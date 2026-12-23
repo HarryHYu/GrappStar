@@ -19,12 +19,12 @@ Pull needed in N, for the robot plus a 2 kg set:
 
 | | 30 degree slope, firm (drag 0.2) | loose sand, level (0.3) | loose sand, 15 degrees | half dug in, level (0.6) | sunk to the axles (1.0) |
 |---|---|---|---|---|---|
-| 17 kg, dead wheels | 125 | 56 | 102 | 112 | 186 |
+| 17 kg, freely rolling wheels | 125 | 56 | 102 | 112 | 186 |
 | 17 kg, wheels turning slowly | no estimate | 0 (0 to 47) | 48 (21 to 93) | 75 (47 to 93) | no estimate |
-| 20 kg, dead wheels | 145 | 65 | 118 | 129 | 216 |
+| 20 kg, freely rolling wheels | 145 | 65 | 118 | 129 | 216 |
 | 20 kg, wheels turning slowly | no estimate | 0 (0 to 54) | 56 (25 to 108) | 86 (54 to 108) | no estimate |
 
-**Turning wheels: an estimate, to be measured** (test 4). On loose sand they about carry their own drag and give no real push [3]. 0 N means that the robot drives out alone, so a robot that is really stuck sits near the high end. That is why the goal stays at the dead wheel value: **150 N**. It covers all cases but the last. A robot sunk to its axles needs more, or somebody has to dig. Three facts then sort the ideas:
+**Turning wheels: an estimate, to be measured** (test 4). On loose sand they about carry their own drag and give no real push [3]. 0 N means that the robot drives out alone, so a robot that is really stuck sits near the high end. That is why the goal stays at the value for freely rolling wheels: **150 N**. It covers all cases in the table but the last. **Locked wheels are not in the table:** on level dry sand one needs 0.84 to 0.97 times its weight ([measured by others](https://link.springer.com/article/10.1186/s40648-020-00183-0)), about 157 to 181 N for 17 kg and the set. So the wheels must roll or turn slowly. A robot sunk to its axles needs more, or somebody has to dig. Three facts then sort the ideas:
 
 **Fact 1: depth pays.** Tent pegs, levered out by others: 15 cm long held 83 N, 23 cm long held 243 N in the same loamy ground (**measured**, by a hiking magazine [1]). One and a half times as long, three times as strong. Our drills reach 4.6 cm.
 
@@ -139,7 +139,7 @@ A 1 kg car with four wheels leaves the robot and drags the line 5 m away. It is 
 | 7 step anchor | **89** (38 to 210) | **130** (70 to 290) | **120** (59 to 255) | **190** (80 to 455) |
 | 8 carrier, 12 cm | **41** (14 to 98) | **75** (38 to 155) | **81** (40 to 160) | **175** (76 to 350) |
 
-- Ideas 6 and 7 need two screws to choose from: thread 30 mm for firm soil, 45 mm for loose soil and sand. You take one along. The screw leans 15 degrees away from the pull. **No idea has a best estimate of 150 N in all four soils.** Idea 6 comes near in three. In dry sand its 110 N is just enough for a 17 kg robot with dead wheels on a 15 degree slope (102 N), and not enough once it is half dug in (112 N).
+- Ideas 6 and 7 need two screws to choose from: thread 30 mm for firm soil, 45 mm for loose soil and sand. You take one along. The screw leans 15 degrees away from the pull. **No idea has a best estimate of 150 N in all four soils.** Idea 6 comes near in three. In dry sand its 110 N is just enough for a 17 kg robot with freely rolling wheels on a 15 degree slope (102 N), and not enough once it is half dug in (112 N).
 - Ploughs: the sand value is the measured one, scaled up. The bed and loam values assume that the plough gets half to all of its sand depth. That is a guess.
 
 **Weight, part by part, in g.** D = data sheet, C = worked out from size, G = my guess. The robot's own battery is used.

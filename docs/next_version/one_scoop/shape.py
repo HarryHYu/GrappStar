@@ -9,7 +9,8 @@ def modC(**k):
     ma=.35*p['m']; a=simC.Anchor((Ls*c,Ls*s),0,ma+p['eye_g'],(ma*.4*Ls+p['eye_g']*Ls)*c/(ma+p['eye_g']),p['m']-ma+p['nose_g'],.4*L-p['back'],fixed=True,line_d=.001)
     a.plate(1,-p['back'],L-p['back'],0,prof,p['t'],n=20,wref=W)
     for j in range(10): u,v=[p['rear']+(1-p['rear'])*q/10 for q in (j,j+1)]; a.edge(1,L*(u+v)/2-p['back'],0,(prof(u)-prof(v))*p['edge'],.02)
-    a.edge(1,L-p['back'],0,p['nose']*p['edge'],.02); a.bar(0,(0,0),a.eye,lambda f:p['hs']*(1-.5*f),p['ts']); a.bar(0,(-.016,0),(.051,.107),.005,.005,count=2); a.cross(1,.080,0,.022,p['ts']*1.2); a.cross(1,-p['back'],0,.004,W); a.bar(0,(.02,.0107),(.14,.075),.0045,.0045); a.ang=p['ang']; a.mass=p['m']+p['eye_g']+p['nose_g']; return a
+    a.edge(1,L-p['back'],0,p['nose']*p['edge'],.02); a.bar(0,(0,0),a.eye,lambda f:p['hs']*(1-.5*f),p['ts']); k=L/.1365      # k: size against the middle one
+    a.bar(0,(-.016*k,0),(.051*k,.107*k),.005*k,.005*k,count=2); a.cross(1,.080*k,0,.022*k,p['ts']*1.2); a.cross(1,-p['back'],0,.004*k,W); a.bar(0,(.02*k,.0107*k),(.14*k,.075*k),.0045*k,.0045*k); a.ang=p['ang']; a.mass=p['m']+p['eye_g']+p['nose_g']; return a
 def modA(**k):
     p={**B,**k}; L,W=p['L'],p['W']; A_m=W*(p['rear']+(1-p['rear'])*(1+p['nose']/W)/2)
     return simA.Anchor('joint',L,A_m,p['t'],p['Ls'],p['hs']*.75,p['ts'],p['ang'],p['m']+p['eye_g'],.30,p['back']/L,1e-3,.05,p['edge']/p['t']*.35,0,0,p['nose_g'])

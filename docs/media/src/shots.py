@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1)      # exposure in stops
 OPT = {}
 
 
@@ -75,7 +75,7 @@ def field_anchor(d, X, deg, crumbs=52000, heap=0.0095, near=(0.5, 0.42), seed=3)
     f = E.Field(seed, near=near, heaps=heaps, flat=[(-0.085, 0.045, -0.013, 0.013, -0.0012, 0.03), (-0.092, -0.06, -0.02, 0.02, -0.002, 0.02)]); f.build(); return f, en
 
 
-def meadow(f, clear=0.42, dense=1.0, film=False, track=None):
+def meadow(f, clear=0.42, dense=1.0, film=False, track=None, trees=8.5):
     """grass that gets thicker away from the bare patch. track: (y0, half width): a bare way along x < 0, where the line lies"""
     k = 0.5 if film else 1.0
     def tr(x, y):
@@ -83,7 +83,7 @@ def meadow(f, clear=0.42, dense=1.0, film=False, track=None):
         q = np.abs(y - track[0]) + 0.10 * f._s(f.a2, x * 5, y * 5, 0.02); return np.where(x < 0.2, np.clip((q - track[1]) / 0.25, 0, 1), 1.0)
     def wh(x, y): r = np.hypot(x, y); n = f._s(f.a2, x * 6, y * 6, 0.02); return np.clip((r - clear) / 0.55 + 0.30 * n, 0, 1) * 0.9 * tr(x, y)
     f.grass(int(3000 * dense), (-1.6, 1.6, -1.6, 1.6), wh, 0.046, 30, 21, "grass_near"); f.grass(int(13000 * dense * k), (-6.5, 6.5, -6.5, 6.5), lambda x, y: (np.hypot(x, y) > 1.45) * 0.85 * tr(x, y), 0.055, 26, 22, "grass_mid", 0.7, 1.4, 0.03, 0.0024)
-    f.grass(int(10000 * k), (-14, 14, -14, 14), lambda x, y: (np.maximum(abs(x), abs(y)) > 6.4) * 0.9 * tr(x, y), 0.07, 16, 23, "grass_far", 0.9, 1.6, 0.07, 0.006); E.far_grass(13.0); E.horizon()
+    f.grass(int(10000 * k), (-14, 14, -14, 14), lambda x, y: (np.maximum(abs(x), abs(y)) > 6.4) * 0.9 * tr(x, y), 0.07, 16, 23, "grass_far", 0.9, 1.6, 0.07, 0.006); E.far_grass(13.0); E.horizon(h=trees)
 
 
 @shot
@@ -116,7 +116,7 @@ def launcher_field(t, seed=5, hb=22.0, crumbs=42000, **kw):
 
 @shot
 def launcher():
-    w = World(); t = w.m.ev["fire0"] - 0.05; w, L, d, f = launcher_field(t); meadow(f, clear=0.60, dense=1.8); E.sun_sky(o("az", 312.0), o("el", 16.0), o("sun", 4.0), 1.0); E.camera(o("cam", (-1.10, -0.68, 0.345)), o("tgt", (0.0, -0.005, 0.222)), o("lens", 53.0), o("f", 8.0), focus=o("focus", (-0.12, -0.08, 0.2)))
+    w = World(); t = w.m.ev["fire0"] - 0.05; w, L, d, f = launcher_field(t); meadow(f, clear=0.60, dense=1.8); E.sun_sky(o("az", 312.0), o("el", 16.0), o("sun", 4.0), 1.0); E.camera(o("cam", (-1.10, -0.68, 0.345)), o("tgt", (0.0, -0.005, 0.222)), o("lens", 53.0), o("f", 7.0), focus=o("focus", (-0.12, -0.08, 0.2)))
 
 
 @shot
@@ -151,7 +151,7 @@ def dart_exploded():
     for n, q in X.items():
         if n in d.O: ob = d.O[n]; ob.matrix_basis = Matrix.Translation(Vector([v * 0.001 for v in q])) @ ob.matrix_basis
     split_small(d)
-    E.studio(-0.04, 1.75, centre=(0, 0, 0.08), key=o("key", 1.0), rim=o("rim", 1.0)); E.camera(o("cam", (-0.52, -0.66, 0.40)), o("tgt", (0.01, 0.0, 0.085)), o("lens", 72.0), o("f", 22.0), focus=(-0.02, -0.03, 0.08))
+    E.studio(-0.04, 1.75, centre=(0, 0, 0.08), key=o("key", 2.2), rim=o("rim", 1.8), glow=0); E.camera(o("cam", (-0.52, -0.66, 0.40)), o("tgt", (0.012, 0.0, 0.092)), o("lens", 80.0), o("f", 22.0), focus=(-0.02, -0.03, 0.08))
 
 
 EXPL = dict(cover_top=(0, 0, 62), hatch=(-6, 0, 74), righting_leg=(0, 0, 98), leg_coupler_L=(0, 22, 98), leg_coupler_R=(0, -22, 98), leg_shaft=(0, 0, 0), deck2=(0, 0, 44), mp1584=(0, 0, 47), drv8833_1=(0, 0, 47), drv8833_2=(0, 0, 47), xiao=(0, 0, 47), xiao_antenna=(0, 0, 47), antenna=(0, 0, 47),
@@ -195,10 +195,16 @@ def flight_field(film=False):
 @shot
 def flight():
     """going out: the dart in the air with the line behind it. The camera goes along with it, so the field is blurred"""
-    m = Mission(); F = Flight(m); t = o("dt", 0.42); X, rp = F.at(t); c = (X @ [80, 0, 0, 1])[:3]; v = ((F.at(t + 0.001)[0] - F.at(t - 0.001)[0]) @ [80, 0, 0, 1])[:3] / 0.002; h = c[2] - GZ; d = D.Dart(); d.pose(root=T(-c) @ X); p = rp - c; D.line_obj("rope", np.array([q for i, q in enumerate(p) if i == 0 or np.linalg.norm(q - p[i - 1]) > 0.05]), "LINE", 1.0, near=(0, 900)); flight_field()
-    sh = o("shutter", 1 / 120.0) * v / 1000 * 2; bpy.context.scene.render.use_motion_blur = True; bpy.context.scene.frame_set(1)
+    m = Mission(); F = Flight(m); t = o("dt", 0.42); X, rp = F.at(t); c = (X @ [80, 0, 0, 1])[:3]; v = ((F.at(t + 0.001)[0] - F.at(t - 0.001)[0]) @ [80, 0, 0, 1])[:3] / 0.002; h = c[2] - GZ; d = D.Dart(); d.pose(root=T(-c) @ X); p = rp - c; D.line_obj("rope", np.array([q for i, q in enumerate(p) if i == 0 or np.linalg.norm(q - p[i - 1]) > 0.05]), "LINE", 1.0, near=(0, 900), grow=o("grow", 1.6)); flight_field()
+    L = Launcher_behind(m, t, c); sh = o("shutter", 1 / 300.0) * v / 1000 * 2; bpy.context.scene.render.use_motion_blur = True; bpy.context.scene.frame_set(1)
     for q in env_objects(): keyed(q, 1, Matrix.Translation(Vector((0, 0, -h / 1000)) + Vector(sh / 2)), Matrix.Translation(Vector((0, 0, -h / 1000)) - Vector(sh / 2)))
-    E.sun_sky(o("az", 300.0), o("el", 14.0), o("sun", 4.2), 1.0); print("speed", v, "height", h); E.camera(o("cam", (0.22, -0.60, 0.02)), o("tgt", (-0.055, 0, 0.004)), o("lens", 70.0), o("f", 8.0), focus=o("focus", (0.0, -0.02, 0.0)))
+    for q in (L.root, bpy.data.objects["block"]): z = Matrix.Translation(q.matrix_basis.to_translation()); keyed(q, 1, Matrix.Translation(Vector(sh / 2)) @ z, Matrix.Translation(-Vector(sh / 2)) @ z)
+    E.sun_sky(o("az", 222.0), o("el", 15.0), o("sun", 4.2), 1.0); print("speed", v, "height", h); E.camera(o("cam", (0.30, -0.17, 0.07)), o("tgt", (-0.651, 0.139, -0.124)), o("lens", 32.0), o("f", 9.0), focus=o("focus", (-0.02, -0.02, 0.0)))
+
+
+def Launcher_behind(m, t, c):
+    """the launcher just after the shot, seen from the flying dart (c: the dart's place, mm)"""
+    L = D.Launcher(DATA); J = m.joints(m.ev["sep"] + t); J.pop("rover"); L.set(J, off=-c); put_block(L); return L
 
 
 # ------------------------------------------------------------------------------------------------ cut open
@@ -235,7 +241,7 @@ def launcher_cutout():
 def launcher_studio():
     w = World(); t = w.m.ev["fire0"] - 0.05; w = World(-66.0, 125.0, GZ); L = D.Launcher(DATA); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); d = D.Dart(); j = w.m.joints(t); d.pose(root=w.M(w.m.dart(t))); q = w.p(w.m.rope(t)); q = np.array([p for i, p in enumerate(q) if i == 0 or np.linalg.norm(p - q[i - 1]) > 0.05])
     if len(q) > 2: D.line_obj("rope", q, "LINE", 1.0)
-    E.studio(0.0, 3.2, centre=(0, 0, 0.13), key=o("key", 1.0), rim=o("rim", 1.0)); E.camera(o("cam", (0.80, -1.05, 0.52)), o("tgt", (0.0, 0, 0.165)), o("lens", 62.0), o("f", 16.0), focus=(0.05, -0.1, 0.2))
+    E.studio(0.0, 3.2, centre=(0, 0, 0.13), key=o("key", 1.15), rim=o("rim", 1.1), glow=0); E.camera(o("cam", (-0.96, -0.86, 0.50)), o("tgt", (0.0, 0, 0.195)), o("lens", 47.0), o("f", 16.0), focus=(-0.08, -0.08, 0.2))
 
 
 def main():

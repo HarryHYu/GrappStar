@@ -1,0 +1,133 @@
+\documentclass[conference,10pt]{IEEEtran}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{graphicx,booktabs,xcolor,amsmath,url,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\gap}[1]{\textcolor[HTML]{B00020}{\textbf{[MEASURE: #1]}}}
+\newcommand{\gapx}{\textcolor[HTML]{B00020}{\textbf{[MEASURE]}}}
+\newcommand{\todo}[1]{\textcolor[HTML]{B00020}{\textbf{[STUDENT: #1]}}}
+\newcommand{\invented}[1]{\textcolor[HTML]{B00020}{\textbf{#1 (INVENTED)}}}
+% every measured number has a name. analyse.py fills the names in; until then they are gaps
+\newcommand{\resRatio}{\gap{ratio}}\newcommand{\resCI}{\gap{95\,\% range}}\newcommand{\resP}{\gap{p}}\newcommand{\resFlip}{\gap{p, second way}}
+\newcommand{\resVerdict}{\gap{verdict by the fixed rule}}\newcommand{\resStrips}{\gap{strips}}\newcommand{\resUsed}{\gap{pulls used}}\newcommand{\resPlanned}{\gap{pulls planned}}
+\newcommand{\resOut}{\gap{pulls left out}}\newcommand{\resNever}{\gap{pins that never went in}}\newcommand{\resLimit}{\gap{pulls ended at the limit}}\newcommand{\resReader}{\gap{reader spread}}
+\newcommand{\resHansen}{\gap{measured / Hansen}}\newcommand{\resBroms}{\gap{measured / Broms}}\newcommand{\resInRange}{\gap{cells in range}}
+\newcommand{\resState}{\gap{left / dug}}\newcommand{\resInter}{\gap{shape x state}}\newcommand{\resUp}{\gap{upward ratio}}\newcommand{\resDepthExp}{\gap{depth power}}\newcommand{\resWidthExp}{\gap{width power}}
+\InputIfFileExists{\resultsdir/numbers.tex}{}{}
+\makeatletter\newcommand{\raw}[1]{\@@input #1 }\makeatother
+\newcommand{\tabpulls}{\raw{table_pulls_empty.tex}}\newcommand{\tabsoil}{dug over & \gapx & \gapx & \gapx\\ left alone & \gapx & \gapx & \gapx\\}
+\IfFileExists{\resultsdir/table_pulls.tex}{\renewcommand{\tabpulls}{\raw{\resultsdir/table_pulls.tex}}\renewcommand{\tabsoil}{\raw{\resultsdir/table_soil.tex}}}{}
+\newcommand{\fig}[3]{\IfFileExists{\resultsdir/#1.pdf}{\includegraphics[width=#2]{\resultsdir/#1.pdf}}{\fcolorbox[HTML]{B00020}{FFFFFF}{\parbox[c][#3][c]{0.93\linewidth}{\centering\gap{\detokenize{#1}, drawn by analyse.py}}}}}
+\begin{document}
+\title{Does the Thread Help? Level Pull on Small Printed Ground Screws and Plain Pegs of the Same Width in Garden Soil}
+\author{\IEEEauthorblockN{\todo{name}}\IEEEauthorblockA{\todo{school}}}
+\maketitle
+\noindent\fcolorbox[HTML]{B00020}{FFF5F5}{\parbox{0.95\linewidth}{\small\textbf{Skeleton, not a paper.} Nothing has been measured. Red text marks what is missing. This text was drafted by an AI tool. It must not be handed in like this: the student reads the sources, does the test and writes every sentence new.}}\vspace{4pt}
+
+\begin{abstract}
+Small robots, tents and sensors are often held by short pins in soil. Printed screws look like the better pin, because a thread resists being pulled out. But a robot's rope pulls level, and level pull is resisted by the soil in front of the pin. We ask whether a printed screw holds more than a plain peg of the same outside width and depth when both are pulled level. In a garden we pulled \resPlanned{} pins of 16 and 24\,mm width and 50 and 100\,mm depth, in soil that was dug over or left alone. The digging, the places and the order were drawn by lot, and the scale was read from film by a person who did not know the pin. The screw held \resRatio{} times the pull of the peg (95\,\% range \resCI). Pulled upward, the ratio was \resUp. Plain pegs held \resHansen{} times the value of the formula of Brinch Hansen and \resBroms{} times that of Broms, both worked out before the test. \gap{one sentence: what this means}
+\end{abstract}
+
+\section{Introduction}
+A light robot that is stuck can pull itself out with a rope if something in the ground holds the rope. A launched plough of 250\,g has held about 75\,N in dry beach sand after it was dragged 60\,cm~\cite{plough}, and a root-like device of 300\,g held about 120\,N upward from 45\,cm depth~\cite{root}. A short screw is another choice, because a small motor can turn it in and out again.
+
+Screws are known for upward pull. There the thread lifts a body of soil, and many tests exist~\cite{tsuha,hao,giampa,nuri}. For level pull the picture is less clear. Model screws in clay held more than a bare shaft~\cite{prasad}, and fins raised the level strength of model piles in sand by 32 to 207\,\%~\cite{qin}. In both, the comparison was a shaft of the same \emph{inner} width. The pile with plates or fins was also wider. So these tests cannot say whether the shape helps, or only the width.
+
+For somebody who prints a pin, the useful question is a different one. The hole in the robot and the soil that is touched set the outside width. Inside this width one can print a full round peg or a screw. Which one holds more when the rope pulls level?
+
+\textbf{Three answers are possible.} (A) The soil between the threads moves with the screw. Then the outside width counts and the ratio is 1. (B) The thread cuts through the soil and only the core counts. Then the ratio is about 0.81 for our pins (Section~\ref{sec:calc}). (C) The thread also resists the turning over of the pin, or turning it in presses or loosens the soil. Then the ratio can be above 1 or below 0.81. We did not find a test that decides between them for pins of this size. \todo{search again before you write this}
+
+\section{Related work}
+\textbf{Screws pulled upward.} In centrifuge tests the strength per plate depended on how dense the sand was and on where the plate sat~\cite{tsuha}. A 50\,mm plate in sand kept a rather high strength after repeated pulls~\cite{hao}. Many formulas gave too much for shallow single plates~\cite{giampa}. A wider plate on the same shaft held more in total but less for each area, and the authors blame the disturbed soil~\cite{nuri}.
+
+\textbf{Screws pulled level.} Computer models of large screw piles in sand found that an upward pull at the same time lowers the level strength a little~\cite{albaghdadi}. Seven full size piles in silty sand showed that a plate helps short piles~\cite{fahmy}. Extra plates near the surface made piles in dense sand about 20\,\% stiffer~\cite{bourne}. The position and number of plates changed the level strength in sandy soil~\cite{simonenko}.
+
+\textbf{Plain pins and blades.} The drag on an upright rod in glass beads grows with the width and with the square of the depth~\cite{albert}. Leaning spikes were pulled in dry and moist beach sand with up to 2\,kN~\cite{spike}. Short concrete shafts~\cite{helmers} and road posts~\cite{tti} were pulled over in natural soil and compared with formulas. Forces on a narrow blade were calculated in three dimensions~\cite{chi}. A web article pulled two lengths of tent pegs six times each, with a standard error of 15 to 25\,\%~\cite{pegs}.
+
+\textbf{Turning in, and the soil.} A printed screw shaped body needs less push when it turns the right way~\cite{shaharear}. The strength of farm soil depends strongly on water and on whether the soil is disturbed~\cite{schj}. So we control digging and measure water.
+
+\section{What the formulas say before the test}\label{sec:calc}
+We treat the pin as stiff and free to turn. The soil pushes with $p(z)$ on each length of the pin, forward above a turning point and backward below. The balance of forces and turning moments gives the largest pull. Two classic choices for $p$ are used. Broms:
+\begin{equation}
+p = \left[3K_p\gamma z + \min\!\left(3+\tfrac{z}{2w},\,9\right)c\right]w,
+\end{equation}
+and Brinch Hansen, in the form shown in~\cite{helmers}:
+\begin{equation}
+p = \left[K_q\,\gamma z + K_c\,c\right]w .
+\end{equation}
+Here $w$ is the width, $z$ the depth, $\gamma$ the weight of the soil, $c$ its cohesion, $K_p=\tan^2(45^\circ+\varphi/2)$, and $K_q$, $K_c$ depend on $\varphi$ and $z/w$. For dug soil we took $c$ from 1 to 3\,kPa and $\varphi$ from 25 to 31$^\circ$, for settled loam 3 to 8\,kPa and 27 to 33$^\circ$. These are guesses from the literature, not values of our garden. Table~\ref{tab:pulls} gives the results.
+
+Three predictions do not need the soil values so much. First, the ratio screw to peg is 1 if the outside width counts and 0.81 if only the core counts (average over all sizes, formula of Brinch Hansen). Second, the pull grows with depth to the power 1.56 (Brinch Hansen) or 1.4 to 1.5 (Broms). Third, it grows with width to the power 0.6 or 0.87.
+
+\begin{figure*}[t]\centering\includegraphics[width=0.93\textwidth]{fig_setup.pdf}
+\caption{Left: the two pins (24\,mm wide, 100\,mm deep). Right: one strip. A coin decides which half is dug over, the lot decides the places. Example drawing, not the real lot.}\label{fig:setup}\end{figure*}
+
+\section{Method}
+\textbf{Plan.} The plan, the predictions and the program for the analysis were fixed before the first pull. \todo{date, and where the dated copy is}
+
+\textbf{Pins.} All pins are printed in PLA, lying on a flat side, full inside (Fig.~\ref{fig:setup}). Peg and screw have the same outside width (16 or 24\,mm), the same depth (50 or 100\,mm), the same point and the same flat side. The cores of the screws are 12 and 16\,mm, one turn is 8 and 12\,mm. \gap{real widths of each pin}. Pegs are tapped in, screws are turned in by hand to a mark. This difference belongs to the comparison: nobody can use a screw without turning it in.
+
+\textbf{Ground.} Six strips of 4.8 by 0.8\,m lie in one garden. A coin decides which half of each strip is dug over, 20\,cm deep, seven days before the test. The other half is left alone. All get 10\,L of water per square metre on the evening before. \gap{kind of soil, days since rain, place in general terms}
+
+\textbf{Soil state.} In each half we measure the water (weigh, dry at 105\,$^\circ$C, weigh), the dry density (a tin of known volume) and the depth to which a dropped steel rod goes in, three times. A jar test gives sand, silt and clay once for the garden.
+
+\textbf{Pulls.} Each half gets one pin of each of the eight kinds, plus one peg and one screw (16\,mm, 100\,mm deep) that are pulled straight up. That makes 16 level and 4 upward pulls for each strip, 96 and 24 in all. Places are 0.4\,m apart. The calculated wedge of soil reaches about 0.12\,m. A cord 6\,mm above the ground pulls level toward the round side of the pin, about half a kilogram more each second. The result is the highest number before the pin lets go. Pulls stop at 12\,kg (16\,mm pins) and 20\,kg (24\,mm pins).
+
+\textbf{Blind reading.} The film shows only the scale and a card with three letters. A second person, who was not there, reads the highest number. One film in five is read twice, by two people. The scale is checked with known weights before and after, and the numbers are corrected with a straight line.
+
+\textbf{Number of pulls.} If single pulls scatter by 25\,\%, six strips find a true advantage of 25\,\% with a chance of 81\,\%. If peg and screw are truly equal, the chance to show that they are the same within 0.80 to 1.25 is 85\,\%. The scatter is a guess; eight pilot pulls check it. \gap{scatter in the pilot}
+
+\textbf{Analysis.} We use logarithms. For each strip we take the average of its eight log ratios screw to peg. One strip counts as one observation, because pulls in one strip share the soil. The main test is a two sided one sample $t$ test over the strips at 5\,\%. ``Practically the same'' means that the whole 90\,\% range lies between 0.80 and 1.25. A sign flip test checks the main test. Three side questions (soil state, shape and state together, upward pull) are corrected by the method of Holm. A pull is left out only for a stone or root, a broken pin, an unreadable film or a wrong pin or depth. This is written down beside the hole, before anybody reads the film, and the pull is done again in a spare place. Low or strange numbers stay in. A pull that ends at the limit counts with the limit. If that happens in more than 10\,\% of the level pulls, we do not claim that the two are the same.
+
+\section{Results}
+Of \resPlanned{} pulls, \resUsed{} were used. Left out: \resOut. Pins that never went in: \resNever. Level pulls that ended at the limit: \resLimit. The spread of one reader was \resReader.
+
+\begin{table*}[t]\centering\caption{Level pull in N. Calculated: best value and range, before the test. Measured: geometric mean (number of pulls; scatter of the logarithm).}\label{tab:pulls}\small
+\begin{tabular}{lcclll}\toprule Soil & Width (mm) & Depth (mm) & Calculated for a peg & Measured, peg & Measured, screw\\\midrule
+\tabpulls
+\bottomrule\end{tabular}\end{table*}
+
+\begin{table}[t]\centering\caption{State of the soil: mean (scatter) of the six halves.}\label{tab:soil}\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}lccc@{}}\toprule & Water (\%) & Density (g/mL) & Rod (mm)\\\midrule
+\tabsoil
+\bottomrule\end{tabular}}\end{table}
+
+\begin{figure}[t]\centering\fig{fig_ratio}{\linewidth}{3.2cm}\caption{The main result: pull of the screw divided by pull of the peg, strip by strip. Grey: practically the same.}\label{fig:ratio}\end{figure}
+\begin{figure*}[t]\centering\fig{fig_pulls}{0.93\textwidth}{2.6cm}\caption{All level pulls. The line is the geometric mean. Open marks ended at the limit.}\label{fig:pulls}\end{figure*}
+\begin{figure}[t]\centering\fig{fig_formulas}{0.9\linewidth}{3.2cm}\caption{Plain pegs against the two formulas. On the line both are equal.}\label{fig:formulas}\end{figure}
+
+\textbf{Main question.} Pulled level, the screw held \resRatio{} times the pull of the peg (95\,\% range \resCI, $p=$ \resP; sign flip test $p=$ \resFlip; Fig.~\ref{fig:ratio}). By the rule fixed before the test: \resVerdict.
+
+\textbf{Side questions.} Pulled upward, the ratio was \resUp. Soil left alone held \resState{} times as much as dug soil. The advantage of the screw in soil left alone, divided by that in dug soil, was \resInter. Table~\ref{tab:soil} shows the state of the soil and Fig.~\ref{fig:pulls} every pull.
+
+\textbf{Formulas.} Measured pulls of the pegs were on average \resHansen{} times Brinch Hansen and \resBroms{} times Broms (Fig.~\ref{fig:formulas}). The calculated range held \resInRange{} means. The pull grew with depth to the power \resDepthExp{} and with width to the power \resWidthExp.
+
+\section{Discussion}
+\todo{Write this part only after the test. Keep the paragraph that fits and delete the others.}
+
+\emph{If the range holds 1 and not 0.81:} the soil between the threads seems to move with the screw. Then the outside width decides, and a thread neither helps nor harms in a level pull. It would still be useful, since it pulls the pin in and holds it against an upward pull.
+
+\emph{If the range holds 0.81 and not 1:} the thread seems to cut through the soil. Then a full peg is the better pin for a rope that pulls level.
+
+\emph{If the ratio is clearly above 1:} the thread adds something that both formulas leave out, for example a resistance to turning over. A next test could pull a pin with rings instead of a thread.
+
+\emph{If the range holds both:} the test was too small to decide. We then say so, and give the number of strips that a next test needs.
+
+The upward pull is a check of the test itself. If the screw does not hold clearly more there, the screws were not seated well, and the main result cannot be trusted.
+
+\section{Limits}
+One garden, one season and one kind of soil. The formulas use guessed soil values, so a good fit can be luck; the powers of depth and width are the harder test. Pins are plastic and have a flat side. A luggage scale is slow and its number can lag behind. The pull is a single slow one, not a jerk and not many pulls. The person who pulls sees the pin and could pull differently; only the reading is blind. Digging changes density, water and roots at the same time, so ``dug'' is a treatment, not one property. We tested single upright pins, so nothing here is a result for a leaning pair of screws on a robot. \gap{what went wrong on the day}
+
+\section{Safety}
+A pin can jump out. Everybody nearby wears glasses, nobody stands in line with the cord, and the pull ends at the limit of each pin, which is checked first by breaking a spare one behind a cover. We ask about cables and pipes before digging, wear closed shoes when the rod drops, and an adult is there for digging and for the oven. All holes are filled. No animals or people were studied. \todo{true? change it if not}
+
+\section*{Data and program}
+\todo{link to the raw tables, films, plan and program, with date}
+
+\section*{Use of AI tools}
+A large part of the first text, the plan, the search for sources, the drawings of the pins and the program for the analysis came from an AI helper (\todo{name and version of the tool}). It measured nothing. The student \todo{list what you did yourself: chose the question, read each source, did all pulls, checked the program with a sum by hand, wrote the final text}. All numbers marked as measured come from the student's own tests. No AI tool is an author.
+
+\section*{Thanks}
+\todo{who read the films, who helped, who lent what}
+
+\bibliographystyle{IEEEtran}\bibliography{refs}
+\end{document}

@@ -2,7 +2,7 @@
 plugs, cans), so that they look like boards. The outer size and place are the ones of the drawings, the inside is set dressing."""
 import numpy as np
 
-GREEN, BLUEB, BLACKB, PURPLE, REDB = "#0c4a2a", "#0d3268", "#101214", "#3a1a58", "#7a1512"
+GREEN, BLUEB, BLACKB, PURPLE, REDB = "#0f4a24", "#123c86", "#0b0c0e", "#3a1a58", "#8e1414"
 CHIP, SILVER, GOLD, CREAM = "#141416", "#c3c6ca", "#d9a83c", "#e8e2cf"
 
 
@@ -102,7 +102,7 @@ def dart():
     for k, x0, x1 in ((1, 83.06, 103.37), (2, 104.57, 124.88)):                       # motor drivers
         K = Kit()
         z = 10.2
-        K.box("pcb", REDB, (x0, -6.35, 9.2), (x1, 6.35, z), .05)
+        K.box("pcb", GREEN, (x0, -6.35, 9.2), (x1, 6.35, z), .05)
         chip(K, (x0 + x1) / 2, 0, z, 5.0, 4.4, 1.1)
         pads(K, x0 + 1.4, x1 - 1.4, -5.3, z, 8)
         pads(K, x0 + 1.4, x1 - 1.4, 5.3, z, 8)
@@ -111,8 +111,8 @@ def dart():
         out += K.out(f"drv8833_{k}", "tray_low")
     K = Kit()                                                                          # current sensor
     z = 2.6
-    K.box("pcb", BLUEB, (102.2, -10.16, 1.6), (127.89, 10.16, z), .05)
-    K.box("plastic", "#1d5fae", (103.0, -4.6, z), (110.2, 4.6, 6.3), .25)
+    K.box("pcb", BLACKB, (102.2, -10.16, 1.6), (127.89, 10.16, z), .05)
+    K.box("plastic", CREAM, (103.0, -4.6, z), (110.2, 4.6, 6.3), .25)
     for y in (-2.3, 2.3):
         K.cyl("steel", SILVER, (106.6, y, 6.0), 1.5, .3, n=16)
     chip(K, 117, 0, z, 3.2, 2.8, 1.1)
@@ -144,7 +144,7 @@ def dart():
     out += K.out("mp1584", "tray_up")
     K = Kit()                                                                          # picture sender
     z = 2.6
-    K.box("pcb", BLACKB, (59.2, -7.65, 1.6), (101.4, 7.65, z), .05)
+    K.box("pcb", REDB, (59.2, -7.65, 1.6), (101.4, 7.65, z), .05)
     K.box("steel", "#aeb2b6", (70.5, -6.4, z), (92.5, 6.4, 6.2), .3)
     for i in range(6):
         for j in range(4):
@@ -155,7 +155,7 @@ def dart():
     smd(K, rng, 65.5, 69.5, -6, 6, z, 8)
     out += K.out("vtx", "tray_low")
     K = Kit()                                                                          # battery guard, stands on its edge
-    K.box("pcb", GREEN, (66.4, 9.8, -7.8), (107.2, 10.7, .2), .05)
+    K.box("pcb", BLUEB, (66.4, 9.8, -7.8), (107.2, 10.7, .2), .05)
     for x in (72, 77.4, 88, 93.4):
         K.box("chip", CHIP, (x - 1.9, 10.7, -6.0), (x + 1.9, 11.9, -2.2), .1)
         for i in range(4):
@@ -207,7 +207,7 @@ def launcher():
     for i in range(4):
         K.cyl("steel", SILVER, (-107 + 8 * i, 80.5, -138.2), 2.2, .5, n=18)
     for x in (-104, -92, -80):
-        K.cyl("wrap", "#1d2c66", (x, 114, z), 4, 11, n=24, ch=.5)
+        K.cyl("wrap", "#1f2f6e", (x, 114, z), 4, 11, n=24, ch=.5)
         K.cyl("steel", SILVER, (x, 114, z + 10.9), 3.4, .15, n=24, ch=.04)
     smd(K, rng, -116, -74, 104, 109, z, 16)
     out += K.out("bts7960", "box")
@@ -218,13 +218,13 @@ def launcher():
     out += K.out("perfboard", "box")
     K = Kit()
     K.box("plastic", "#1a1b1d", (-167.5, 83, -160), (-141.5, 138, -148), .8)
-    K.box("glass", "#c7a21c", (-161, 98, -148.4), (-148, 122, -144), .6)
+    K.box("glass", "#e8b400", (-161, 98, -148.4), (-148, 122, -144), .6)
     for y in (89, 132):
         K.cyl("brass", GOLD, (-154.5, y, -148.3), 4, 3, n=6, ch=.2)
     out += K.out("fuse20", "box")
     K = Kit()                                                                          # the rover's own computer under the launcher
     z = -157
-    K.box("pcb", GREEN, (-43.2, -48, z - 1.6), (47.3, 48, z), .2)
+    K.box("pcb", BLACKB, (-43.2, -48, z - 1.6), (47.3, 48, z), .2)
     for x in (-39, 43):
         for y in (-44, 44):
             K.cyl("brass", GOLD, (x, y, -165), 2.6, 6.6, n=6, ch=.2)

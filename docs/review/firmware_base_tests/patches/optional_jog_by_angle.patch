@@ -1,0 +1,7 @@
+--- a/firmware/base/grappstar_base/base_logic.h
++++ b/firmware/base/grappstar_base/base_logic.h
+@@ -1162,2 +1162,4 @@
+       w.want(c.cockDir, forwardDuty(false));
++      // the drum is free once the play is used up: stop there, or every jog moves the big gear on, towards the first tooth
++      if (segRuns() && phase == PH_REST && m.leadKnown && m.lead + coast() >= m.play) jogUntil = now;
+       if (segRuns() && fromRest()) {

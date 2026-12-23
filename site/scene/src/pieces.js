@@ -13,7 +13,7 @@ export const PIECES = [
   D('cells', 'Two battery cells', 'They run the motors, the computer and the camera.', [0, 0, -36]),
   D('cover_belly', 'Belly cover', 'Clear cover under the cells. The dart lies on it.', [0, 0, -72]),
   D('leg_motor', 'Leg motor', 'Small geared motor that swings the turning leg.', [-6, 0, -52]),
-  D('deploy_motor', 'Arm motor', 'Small geared motor that swings both drill arms down.', [14, 0, -52]),
+  D('deploy_motor', 'Arm motor', 'Small geared motor that swings both drill arms down. Only when they are all the way down do they hold without it.', [14, 0, -52]),
   D('cap_L', 'Left bearing cap', 'Holds the left drill arm in its pivot.', [-14, 46, 26], 0),
   D('cap_R', 'Right bearing cap', 'Holds the right drill arm in its pivot.', [-14, -46, 26]),
   D('drill_L', 'Left drill arm', 'Swings down out of the side and carries its own small motor.', [0, 66, 0]),

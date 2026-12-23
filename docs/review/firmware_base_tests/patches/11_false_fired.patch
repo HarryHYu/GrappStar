@@ -1,0 +1,20 @@
+--- a/firmware/base/grappstar_base/base_logic.h
++++ b/firmware/base/grappstar_base/base_logic.h
+@@ -564,2 +564,3 @@
+     if (const char* e = fireCheck()) return e;
++    fireKnown = cockKnown;
+     if (weak()) cockKnown = false;                            // full draw cannot be felt: step by step until the carriage flies
+@@ -1047,2 +1048,3 @@
+   bool resetEnd = false, plateauFelt = false; uint32_t lostT = 0, loadT = 0;
++  bool fireKnown = false;                                    // the count was known when the fire began
+   void tickFire() {
+@@ -1050,2 +1052,4 @@
+     if (phase == PH_FIRING) {
++      // the count runs ahead of the truth: before it has reached the release nothing can have flown, the contact lies
++      if (rose(SW_HOME) && fireKnown && m.cock < c.releaseDeg - 5) { raise(F_SWITCH_DISAGREE, "SW_HOME closed while cocked"); return; }
+       if (rose(SW_HOME)) { released(); return; }                // the last tooth let the rack go: carriage home = shot
+@@ -1069,3 +1073,3 @@
+       // after a shot the big gear turns freely: a motor that still pulls means SW_HOME closed without a shot
+-      if (w.running() && now - releaseT > 100 && w.amps - inertA - freeFwd > c.resetLoadA) {
++      if (w.running() && now - releaseT > 100 && w.amps - inertA - freeFwd > (weak() ? 0.6f : c.resetLoadA)) {
+         if (!loadT) loadT = now; else if (now - loadT >= 100) { raise(F_SWITCH_DISAGREE, "SW_HOME closed but the spring still pulls"); return; }

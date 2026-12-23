@@ -435,6 +435,37 @@
     {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
     {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
+  },
+  {
+   "id": "S4",
+   "file": "S4_winch_rescue",
+   "title": "The winch, turned by hand, pulls the stuck cart",
+   "sheet": "docs/next_version/winch_rescue/WINCH_RESCUE.pdf",
+   "parts": [],
+   "series": {"": [["soil_no", "kind"], 1]},
+   "columns": [
+    {"name": "date", "label": "Date", "unit": "", "type": "date", "scope": "same", "required": true},
+    {"name": "place", "label": "Place", "unit": "", "type": "text", "scope": "same", "help": "For example: back garden, bed by the fence. No street, no names."},
+    {"name": "soil_no", "label": "Soil number, the same number as in T7", "unit": "", "type": "whole", "scope": "same", "min": 1, "max": 99, "required": true},
+    {"name": "soil_kind", "label": "Which soil", "unit": "", "type": "pick", "scope": "same", "choices": [["bed_dug", "dug bed: loose, dug not long ago"], ["loam_settled", "settled soil: moist, not dug for months"], ["sand_dry", "dry sand: runs through the fingers"], ["sand_damp", "damp sand: a ball of it holds"], ["lawn_hard", "hard lawn: firm, full of roots"], ["ground_dry", "dry hard ground or gravel"], ["other", "other, see note"]], "required": true},
+    {"name": "kind", "label": "Which pull", "unit": "", "type": "pick", "scope": "same", "choices": [["tied", "0. line tied to the cart itself"], ["floor", "1. on the floor, line to a table leg"], ["free", "2. dug in, wheels free, stick"], ["locked", "3. dug in, wheels locked, stick"], ["other", "4. dug in, wheels free, screw or scoop"]], "required": true},
+    {"name": "nr", "label": "Number of this try", "unit": "", "type": "whole", "scope": "try", "min": 1, "max": 999, "required": true},
+    {"name": "guess", "label": "Your own guess", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 50, "may_miss": "Type your own guess first. Only then the page shows ours.", "required": true},
+    {"name": "peak_kg", "label": "Highest pull", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 30, "usual_min": 0, "usual_max": 7, "required": true},
+    {"name": "cart_cm", "label": "The cart moved", "unit": "cm", "type": "number", "scope": "try", "min": 0, "max": 300, "usual_min": 0, "usual_max": 150, "required": true},
+    {"name": "slip_cm", "label": "The anchor slipped", "unit": "cm", "type": "number", "scope": "try", "min": 0, "max": 300, "usual_min": 0, "usual_max": 150, "required": true},
+    {"name": "gave", "label": "What gave way?", "unit": "", "type": "pick", "scope": "try", "choices": [["nothing", "nothing"], ["anchor", "the anchor"], ["wheel", "a wheel lifted"], ["line", "the line"], ["part", "a printed part"], ["hand", "my hand"]], "required": true},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
+    {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
+    {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
+    {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
+    {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
+   ]
   }
  ]
 }

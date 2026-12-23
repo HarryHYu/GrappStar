@@ -124,7 +124,7 @@ const soilKey = (no, kind) => no + "|" + kind;
 function allSoils() {                                                  /* every ground that was ever used, from the tries and from the list */
   const m = new Map(), add = (no, kind, place) => { if (no && kind) { const k = soilKey(num(no), kind), o = m.get(k) || { no: String(num(no)), kind, place: "" }; if (place) o.place = o.place || place; m.set(k, o); } };
   data.soils.forEach(s => add(s.no, s.kind, s.place));
-  ["T7", "T9", "T1", "T2", "T3", "S3"].forEach(id => rows(id).forEach(r => add(r.soil_no, r.soil_kind, r.place)));
+  ["T7", "T9", "T1", "T2", "T3", "S3", "S4"].forEach(id => rows(id).forEach(r => add(r.soil_no, r.soil_kind, r.place)));
   return [...m.values()].sort((a, b) => a.no - b.no);
 }
 const soilName = s => "Soil " + s.no + ", " + SOIL_SHORT[s.kind];
@@ -156,7 +156,7 @@ function fitsRow(id, part, set, r) {
 function board(id, part, ctx) {
   const c = cfg(id, part), v = ctx || context(id, part), keys = contextKeys(id, part);
   const mine = rows(id).filter(r => (r.part || "") === (part || "") && keys.every(k => like(r[k], v[k])) && !(id === "T3" && r.how !== "placed"));
-  const lines = (c.rows || []).filter(q => !q[3] || q[3] === v.soil_kind || (id[0] === "S" && extraLine(q, mine))).map(([label, set, goal]) => { const all = mine.filter(r => fitsRow(id, part, set, r) && lowRope(id, r)); return { label, set, goal, all, done: all.filter(r => r.left_out !== "yes") }; });
+  const lines = (c.rows || []).filter(q => !q[3] || q[3] === v.soil_kind || (id[0] === "S" && extraLine(q, mine))).map(([label, set, goal]) => { const all = mine.filter(r => fitsRow(id, part, set, r) && lowRope(id, r)); return { label, set, goal: typeof goal === "function" ? goal(mine) : goal, all, done: all.filter(r => r.left_out !== "yes") }; });
   const goal = lines.reduce((a, l) => a + l.goal, 0), done = lines.reduce((a, l) => a + Math.min(l.goal, l.done.length), 0);
   return { lines, goal, done, left: goal - done, mine, v };
 }
@@ -255,6 +255,10 @@ function check(t, part, r) {
     if (deepest(r) <= P.SMALL.bite_yes_mm && v.mm10 !== null && !isNaN(v.mm10) && !String(r.mm40 || "").trim()) odd.mm40 = "Under 2 cm, so turn up to 40 turns.";
     if (deepest(r) > P.SMALL.bite_yes_mm && !r.going) odd.going = "Was it still going deeper?";
     if (v.push_g > 1000) odd.push_g = "Never push harder than 1 kg.";
+  }
+  if (t.id === "S4") {
+    const lim = P.SMALL.winch_stop_kg[r.kind];
+    if (v.peak_kg > lim) odd.peak_kg = "That is over the stop of " + lim + " kg. Is it right?";
   }
   if (t.id === "S3") {
     const lim = P.SMALL.screw_stop_kg[r.tip];
@@ -367,6 +371,7 @@ function kindOf(id, r) {
   if (id === "T9") return r.stopped_by === "limit" ? "limit" : "yes";
   if (id === "S1") return r.how === "slid" ? "no" : "yes";
   if (id === "S2") return { yes: "yes", no: "no", between: "half" }[biteOf(r)];
+  if (id === "S4") return r.kind === "tied" ? (num(r.cart_cm) > P.SMALL.winch_tied_cm ? "no" : "yes") : r.kind === "floor" ? "yes" : num(r.cart_cm) >= P.SMALL.winch_out_cm && num(r.slip_cm) < P.SMALL.winch_slip_cm ? "yes" : "no";
   if (id === "S3") return num(r.peak_kg) < P.SMALL.screw_hold_kg ? "no" : r.ended === "limit" ? "limit" : "yes";
   const y = { T1: "went_in", T3: "upright", T6: "lifted" }[id];
   return y && r[y] === "no" ? "no" : id === "T4" && r.damage === "yes" ? "no" : "yes";
@@ -381,7 +386,7 @@ function ring(kind, next) {
   if (kind === "out") k.push(svg("circle", Object.assign({ r: 12, fill: "none", stroke: INK, "stroke-width": 1.6, "stroke-dasharray": "3 3" }, c)), svg("path", { d: "M5.5 22.5L22.5 5.5", stroke: INK, "stroke-width": 2.6 }));
   return svg("svg", { viewBox: "0 0 28 28", "aria-hidden": "true" }, k);
 }
-const KINDS = { S1: { yes: "pulled", no: "slid on top" }, S2: { yes: "past 2 cm and still going", half: "in between", no: "under 1 cm after 40 turns" }, S3: { yes: "held 2.5 kg", limit: "held to the stop", no: "held less" }, T2: { yes: "pulled", half: "number 1 still to read from the film", limit: "held to the limit", no: "no pull, or broken. It counts" }, T9: { yes: "tipped over", limit: "held to the limit" }, T1: { yes: "went in", no: "did not go in" }, T3: { yes: "got up", no: "did not get up" }, T6: { yes: "done", no: "slipped" }, T4: { yes: "done", no: "something cracked or came loose" } };
+const KINDS = { S4: { yes: "as it should be", no: "cart moved when tied, did not come out, or the anchor slipped" }, S1: { yes: "pulled", no: "slid on top" }, S2: { yes: "past 2 cm and still going", half: "in between", no: "under 1 cm after 40 turns" }, S3: { yes: "held 2.5 kg", limit: "held to the stop", no: "held less" }, T2: { yes: "pulled", half: "number 1 still to read from the film", limit: "held to the limit", no: "no pull, or broken. It counts" }, T9: { yes: "tipped over", limit: "held to the limit" }, T1: { yes: "went in", no: "did not go in" }, T3: { yes: "got up", no: "did not get up" }, T6: { yes: "done", no: "slipped" }, T4: { yes: "done", no: "something cracked or came loose" } };
 function rings(id, part, b, o) {
   const next = o && o.next, used = new Set();
   const lines = b.lines.map(l => {
@@ -454,6 +459,21 @@ const JUDGE = {
     if (o.door === "few") out.more.push("The door needs three tries each in ordinary ground at 150 g, at 45 degrees and flat, and at 1 kg in both grounds.");
     if (o.door === "yes" && !o.again) out.more.push("Three tries are few. Repeat both lines at 150 g ten times on 27 December: choose \"Ten more\" at the top.");
     out.more.push("This does not say that the motor can do it, or how much the drill holds.");
+    return out;
+  },
+  S4(A, ctx, b) {
+    const S = P.SMALL, o = A.R.S4.filter(z => like(z.soil_no, ctx.soil_no) && z.soil === ctx.soil_kind)[0], g = b.mine.filter(r => r.left_out !== "yes");
+    if (!o || !g.length) return null;
+    const last = b.mine.filter(r => r.row_id === just && r.left_out !== "yes")[0] || g[g.length - 1], of = k => o.kinds.filter(z => z.kind === k)[0], a = of(last.kind), f = of("free"), name = z => b.lines.filter(l => l.set.kind === z.kind)[0].label, W = w => w[0] + " kg (" + w[1] + " to " + w[2] + ")";
+    if (!a) return null;
+    const out = { n: g.length, more: [], stop: [], verdict: "", big: { cure: "Your hand pushes the cart. The other pulls do not count until that is cured. Then tie the line to the cart once more.", few: "Too few pulls. 5 with free wheels and the stick are needed for a verdict.", works: "It works: " + (f && f.good.k) + " of " + (f && f.good.n) + " times the cart came out.", fails: "It does not work: only " + (f && f.good.k) + " of " + (f && f.good.n) + " times the cart came out.", open: "Open: " + (f && f.good.k) + " of " + (f && f.good.n) + ". " + (f && f.good.n < 10 ? "Five more, please." : "Ten pulls do not decide it.") }[o.verdict],
+      say: name(a) + ": highest pull " + range(a.size.min, a.size.max, kgf) + " kg. " + (a.want ? guessWords(a.guess, last.kind === "floor" ? "under 0.5 kg" : W(a.want), "kg") : (a.guess === null ? "" : "You guessed " + a.guess + " kg. ") + "Here only one thing counts: the cart stands still."),
+      facts: [["Cart moved", last.cart_cm, "cm"], ["Anchor slipped", last.slip_cm, "cm"]], row: [(f ? "came out " + f.good.k + " of " + f.good.n : "not yet") + (o.verdict === "cure" ? ", hand pushes" : ""), f && f.guess !== null ? S.winch.free[1] + " to " + S.winch.free[2] + " kg" : "after your guess"] };
+    if (!o.hand) out.more.push("The line was not yet tied to the cart itself. So nobody knows whether your hand pushes the cart.");
+    if (last.kind !== "free") out.more.push("One try of this kind gives no verdict.");
+    if (f) out.more.push("Came out means: moved 40 cm or more, and the anchor slipped less than 10 cm.");
+    if (last.gave === "part") out.stop.push("A printed part gave way. Photo first. Do not wind on.");
+    if (A.R.T0.luggage && A.R.T0.luggage.used) out.more.push(SCALE);
     return out;
   },
   S3(A, ctx, b) {
@@ -856,7 +876,7 @@ function titleOf(id, part, r) {
   return main + valueOf(id, part, r);
 }
 function valueOf(id, part, r) {
-  const v = { T0: { scale: r.true_kg + " kg shows " + r.shown_kg, phone: r.frames + " pictures", mass: r.mass_g + " g" }[part], T1: (r.went_in === "yes" ? "yes" : "no") + (r.seconds ? ", " + r.seconds + " s" : ""), T2: NO_PULL.includes(r.stopped_by) ? "no pull" : (r.peak5_kg ? (like(r.peak5_kg, r.peak_kg) ? "" : r.peak5_kg + " and ") : num(r.slide_mm) !== null && num(r.slide_mm) <= 50 ? "" : "? and ") + r.peak_kg + " kg", T3: (r.upright === "yes" ? "up" : "not up") + (r.upright_s ? ", " + r.upright_s + " s" : ""), T4: num(r.distance_cm) / 100 + " m", T5: (() => { const z = LAST && (LAST.R.T0.phone || {})[num(r.fps)]; return (speedOf(z ? Object.assign({}, r, { fps: String(z.use) }) : r) || 0).toFixed(2) + " m/s"; })(), T6: { lift: r.lifted === "yes" ? "lifted" : "slipped", speed: r.seconds + " s", pull: r.amps + " A, " + r.scale_kg + " kg" }[part], T8: r.way, T9: r.peak_kg + " kg", S1: r.cup_g + " g" + (r.how === "slid" ? ", slid" : ""), S2: deepest(r) + " mm, " + { yes: "yes", no: "no", between: "in between" }[biteOf(r)], S3: r.peak_kg + " kg" + (r.ended === "limit" ? " or more" : r.ended === "snapped" ? ", snapped" : "") }[id];
+  const v = { T0: { scale: r.true_kg + " kg shows " + r.shown_kg, phone: r.frames + " pictures", mass: r.mass_g + " g" }[part], T1: (r.went_in === "yes" ? "yes" : "no") + (r.seconds ? ", " + r.seconds + " s" : ""), T2: NO_PULL.includes(r.stopped_by) ? "no pull" : (r.peak5_kg ? (like(r.peak5_kg, r.peak_kg) ? "" : r.peak5_kg + " and ") : num(r.slide_mm) !== null && num(r.slide_mm) <= 50 ? "" : "? and ") + r.peak_kg + " kg", T3: (r.upright === "yes" ? "up" : "not up") + (r.upright_s ? ", " + r.upright_s + " s" : ""), T4: num(r.distance_cm) / 100 + " m", T5: (() => { const z = LAST && (LAST.R.T0.phone || {})[num(r.fps)]; return (speedOf(z ? Object.assign({}, r, { fps: String(z.use) }) : r) || 0).toFixed(2) + " m/s"; })(), T6: { lift: r.lifted === "yes" ? "lifted" : "slipped", speed: r.seconds + " s", pull: r.amps + " A, " + r.scale_kg + " kg" }[part], T8: r.way, T9: r.peak_kg + " kg", S4: r.peak_kg + " kg, moved " + r.cart_cm + " cm", S1: r.cup_g + " g" + (r.how === "slid" ? ", slid" : ""), S2: deepest(r) + " mm, " + { yes: "yes", no: "no", between: "in between" }[biteOf(r)], S3: r.peak_kg + " kg" + (r.ended === "limit" ? " or more" : r.ended === "snapped" ? ", snapped" : "") }[id];
   return v ? ": " + v : "";
 }
 function tries(id, part, b) {
@@ -1030,7 +1050,7 @@ function checkScreen(d) {
     act(mainBtn("Yes, save it", () => { const id = commit(d, r); just = id; at = { s: "test", id: d.id, part: d.part }; render(); buzz(40); }, { id: "save" }));
   }
 }
-const SHORTL = { S3peak_kg: "Highest pull", S3depth_cm: "Depth", S3stopped: "Why it stopped", S3ended: "The pull ended", guess: "Your guess", cup_g: "Full cup", how: "What it did", mm10: "After 10 turns", mm20: "After 20 turns", mm40: "After 40 turns", going: "Still going", T6distance_cm: "Rope wound in", peak_kg: "Highest number", peak5_kg: "Number 1, before 5 cm", stopped_by: "How it ended", slide_mm: "Moved at the end", went_in: "Went in", seconds: "Time", depth_mm: "Depth", came_free: "Came out by itself", true_kg: "True mass", shown_kg: "The scale shows", upright: "Upright", upright_s: "Time until upright", anchored: "Drilled in", anchored_s: "Time until drilled in", distance_cm: "First touch", side_cm: "Beside the string", amps: "Current", shown_n: "On the screen", scale_kg: "On the scale", load_kg: "Load", creep_mm: "Crept back", tip: "The tip" };
+const SHORTL = { S4peak_kg: "Highest pull", cart_cm: "The cart moved", slip_cm: "The anchor slipped", gave: "What gave way", S3peak_kg: "Highest pull", S3depth_cm: "Depth", S3stopped: "Why it stopped", S3ended: "The pull ended", guess: "Your guess", cup_g: "Full cup", how: "What it did", mm10: "After 10 turns", mm20: "After 20 turns", mm40: "After 40 turns", going: "Still going", T6distance_cm: "Rope wound in", peak_kg: "Highest number", peak5_kg: "Number 1, before 5 cm", stopped_by: "How it ended", slide_mm: "Moved at the end", went_in: "Went in", seconds: "Time", depth_mm: "Depth", came_free: "Came out by itself", true_kg: "True mass", shown_kg: "The scale shows", upright: "Upright", upright_s: "Time until upright", anchored: "Drilled in", anchored_s: "Time until drilled in", distance_cm: "First touch", side_cm: "Beside the string", amps: "Current", shown_n: "On the screen", scale_kg: "On the scale", load_kg: "Load", creep_mm: "Crept back", tip: "The tip" };
 function commit(d, r) {
   let id;
   if (d.rowId) { const q = rows(d.id).filter(x => x.row_id === d.rowId)[0]; d.cards.forEach(n => log(q, n, r[n])); if (r.odd_ok) q.odd_ok = "yes"; id = d.rowId; }
@@ -1128,14 +1148,14 @@ function evidence(A) {                                                 /* [{id, 
     return { id, name: T.name, items };
   }).filter(Boolean);
 }
-const ORDER = ["S1", "S2", "S3", "T0", "T8", "T7", "T9", "T1", "T2", "T3", "T6", "T4", "T5"];
+const ORDER = ["S1", "S2", "S3", "S4", "T0", "T8", "T7", "T9", "T1", "T2", "T3", "T6", "T4", "T5"];
 function rawLines(id, part, b) {                                       /* the raw numbers as they were typed, spoiled ones too */
-  const val = r => ({ S1: r.cup_g + (r.how === "slid" ? "S" : ""), S2: [r.mm10, r.mm20, r.mm40].map(x => x || "").join("/").replace(/\/+$/, "") + (r.going === "yes" ? "+" : ""), S3: r.depth_cm + " cm " + r.peak_kg + (r.ended === "limit" ? "+" : r.ended === "snapped" ? " snapped" : ""), T9: r.peak_kg + (r.stopped_by === "limit" ? "+" : ""), T2: NO_PULL.includes(r.stopped_by) ? "0 (" + (r.stopped_by === "not_in" ? "never went in" : "arms not down") + ")" : (r.peak5_kg || (num(r.slide_mm) !== null && num(r.slide_mm) <= 50 ? r.peak_kg : "?")) + "/" + r.peak_kg + (r.stopped_by === "limit" ? "+" : ""), T1: (r.went_in === "yes" ? "yes" : "no") + (r.seconds ? " " + r.seconds + " s" : "") + (r.depth_mm ? " " + r.depth_mm + " mm" : ""), T3: (r.upright === "yes" ? "up" : "not up") + (r.upright_s ? " " + r.upright_s + " s" : ""), T4: r.distance_cm + "/" + r.side_cm, T5: MARKS.map(c => r["f" + c] || "?").join("-"), T0: { scale: r.true_kg + ">" + r.shown_kg, phone: r.frames, mass: r.mass_g }[part], T6: { lift: r.lifted, speed: r.load_kg + " kg " + r.seconds + " s", pull: r.amps + " A " + r.scale_kg + " kg" }[part], T8: r.way + " " + [r.free_mm, 1, 2, 3, 4, 5, 6].map((k, i) => i ? r["mm" + k] : k).filter(Boolean).join("-") })[id];
+  const val = r => ({ S4: r.peak_kg + " kg " + r.cart_cm + "/" + r.slip_cm, S1: r.cup_g + (r.how === "slid" ? "S" : ""), S2: [r.mm10, r.mm20, r.mm40].map(x => x || "").join("/").replace(/\/+$/, "") + (r.going === "yes" ? "+" : ""), S3: r.depth_cm + " cm " + r.peak_kg + (r.ended === "limit" ? "+" : r.ended === "snapped" ? " snapped" : ""), T9: r.peak_kg + (r.stopped_by === "limit" ? "+" : ""), T2: NO_PULL.includes(r.stopped_by) ? "0 (" + (r.stopped_by === "not_in" ? "never went in" : "arms not down") + ")" : (r.peak5_kg || (num(r.slide_mm) !== null && num(r.slide_mm) <= 50 ? r.peak_kg : "?")) + "/" + r.peak_kg + (r.stopped_by === "limit" ? "+" : ""), T1: (r.went_in === "yes" ? "yes" : "no") + (r.seconds ? " " + r.seconds + " s" : "") + (r.depth_mm ? " " + r.depth_mm + " mm" : ""), T3: (r.upright === "yes" ? "up" : "not up") + (r.upright_s ? " " + r.upright_s + " s" : ""), T4: r.distance_cm + "/" + r.side_cm, T5: MARKS.map(c => r["f" + c] || "?").join("-"), T0: { scale: r.true_kg + ">" + r.shown_kg, phone: r.frames, mass: r.mass_g }[part], T6: { lift: r.lifted, speed: r.load_kg + " kg " + r.seconds + " s", pull: r.amps + " A " + r.scale_kg + " kg" }[part], T8: r.way + " " + [r.free_mm, 1, 2, 3, 4, 5, 6].map((k, i) => i ? r["mm" + k] : k).filter(Boolean).join("-") })[id];
   const lines = id === "T4" || id === "T5" || id === "T9" ? [{ label: "", all: b.mine }] : b.lines.map(l => ({ label: l.label, all: l.all })), known = new Set(lines.flatMap(l => l.all));
   const rest = b.mine.filter(r => !known.has(r)); if (rest.length) lines.push({ label: "Other settings", all: rest });
   return lines.filter(l => l.all.length).map(l => ({ label: l.label, cells: l.all.map(r => ({ text: val(r), out: r.left_out === "yes", why: r.why_left_out, changed: r.changed, date: r.date })) }));
 }
-const RAW_WORDS = { S1: "Grams of the full cup. S means it slid on top.", S2: "Depth in mm after 10/20/40 turns. + means still going.", S3: "Depth, then the highest pull in kg as the scale showed it. + means held to the stop.", T9: "Highest pull in kg as the scale showed it. + means it held to the limit.", T2: "Number 1 / number 2 in kg as the scale showed them. + means held to the limit, ? means not read from the film yet.", T4: "From the edge of the deck / beside the string, in cm.", T5: "Number of the first picture past 0, 10, 20, 30, 40, 50 cm.", T0: "", T8: "Lengths in mm with nothing on it and with each load.", T1: "", T3: "", T6: "" };
+const RAW_WORDS = { S4: "Highest pull, then how far the cart moved / the anchor slipped, in cm.", S1: "Grams of the full cup. S means it slid on top.", S2: "Depth in mm after 10/20/40 turns. + means still going.", S3: "Depth, then the highest pull in kg as the scale showed it. + means held to the stop.", T9: "Highest pull in kg as the scale showed it. + means it held to the limit.", T2: "Number 1 / number 2 in kg as the scale showed them. + means held to the limit, ? means not read from the film yet.", T4: "From the edge of the deck / beside the string, in cm.", T5: "Number of the first picture past 0, 10, 20, 30, 40, 50 cm.", T0: "", T8: "Lengths in mm with nothing on it and with each load.", T1: "", T3: "", T6: "" };
 function counts() { let spoiled = 0, fixed = 0; SCHEMA.tests.forEach(t => rows(t.id).forEach(r => { if (r.left_out === "yes") spoiled++; if (r.changed) fixed++; })); return { n: total(), spoiled, fixed }; }
 const T_PART = id => !!TESTS[id].parts;
 const sumTable = (ev, tight) => el("div", { "class": "sheet" }, el("table", { id: "table" }, el("tr", {}, ["Test", "Measured", "Predicted"].map(w => el("th", { scope: "col", style: "border-top-width:0", text: w }))), ev.flatMap(e => e.items.filter(i => i.j).map(i => [el("tr", {}, el("th", { scope: "row" }, e.id === "T2" ? "Pull of the dart" : tight && T_PART(e.id) ? "" : e.name, i.name ? el(tight ? "span" : "div", { style: "font-weight:400", text: (tight && !(T_PART(e.id) && e.id !== "T2") ? ", " : "") + i.name + (i.b && i.b.goal && !(tight && i.b.left <= 0) ? ", " + (e.id === "T2" ? i.b.lines[0].done.length + " of " + i.b.lines[0].goal : Math.min(i.b.done, i.b.goal) + " of " + i.b.goal) : "") }) : null), el("td", {}, el("b", { text: i.j.row[0] }), i.j.verdict ? el(tight ? "span" : "div", { text: (tight ? ". " : "") + { in: i.j.n < 2 ? "It lies inside" : "The sum fits", inEdge: "Fits, not sure yet", outEdge: "Does not fit, not sure yet", out: "The sum is wrong", open: "Held to the limit" }[verdictClass(i.j.verdict)] }) : null), el("td", { text: i.j.row[1] })), i.j.pair ? el("tr", {}, el("th", { scope: "row" }, "Dart or plough?", el(tight ? "span" : "div", { style: "font-weight:400", text: (tight ? " " : "") + i.name + (tight && i.b.left <= 0 ? "" : ", " + Math.min(i.b.done, i.b.goal) + " of " + i.b.goal) })), el("td", {}, el("b", { text: i.j.pair[0] }), el(tight ? "span" : "div", { text: (tight ? ". " : "") + i.j.pair[1] })), el("td", { text: "open question" })) : null]))));

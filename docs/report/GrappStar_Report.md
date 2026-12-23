@@ -6,7 +6,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 
 > **Read this first.** No complete system has been built. No shot has been fired with the present design. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Where a value is not known, the report says "unknown" or leaves the table cell empty.
 
-> **How to read the brackets.** [S1] to [S33] are files of the project. They are listed in section 16. [R1] to [R25] are outside publications. They are listed in section 17. "Own sum" means a sum worked out in this report from numbers that have a source.
+> **How to read the brackets.** [S1] to [S34] are files of the project. They are listed in section 16. [R1] to [R26] are outside publications. They are listed in section 17. "Own sum" means a sum worked out in this report from numbers that have a source.
 
 @@toc
 
@@ -28,7 +28,7 @@ A small rover gets stuck when its wheels spin on soft ground or on a slope. A wi
 | How hard in dry sand? | about 6 N, 3 to 14 N is likely [S30], calculated, only if the drills get in (open question) | weak even on paper |
 | Does the rover stay on its wheels? | a 5 kg rover with the launcher tips forward at 27 N, before the dart lets go in settled soil [S31] | the rover was never measured |
 
-**The biggest limits.** Whether the drills get into the ground at all is an open question (section 7.4). The launcher weighs about 6 kg, as much as the 38 N could pull up a steep slope. And the line leaves 55 cm above the ground, so it pulls the rover forward over its front wheels. In loose sand with dead wheels the calculation says that the rover tips before it moves, whatever its weight (section 7.6). The present machine is a test bench for the idea, not yet a rescue tool.
+**The biggest limits.** Whether the drills get into the ground at all is an open question (section 7.4). The launcher weighs about 6 kg, as much as the 38 N could pull up a steep slope. And the line leaves 55 cm above the ground, so it pulls the rover forward over its front wheels. In loose sand with freely rolling wheels that give no push the calculation says that the rover tips before it moves, whatever its weight (section 7.6). The present machine is a test bench for the idea, not yet a rescue tool.
 
 **What is real so far:** a full size plastic test print of the dart before this one (v36), motor tests on a breadboard, link tests of the circuit boards, and early hand experiments. The test print showed clear faults. The present dart answers each of them (section 9) and is being printed as a plastic test build now [S1].
 
@@ -48,7 +48,7 @@ How much pull is needed? For a slow vehicle on a slope, the line must carry
 pull = mass x 9.81 x (sin(slope) + drag x cos(slope))
 ```
 
-At 30 degrees and a rolling drag of 0.2 this is 0.67 of the weight. So the 38 N that we calculate for garden soil (only if the drills get in, section 7.4) would move about 6 kg up such a slope if the wheels gave no help at all (own sum). That is 6 kg **in all**: rover, launcher and everything. The present launcher alone weighs about that much, so today it can only help a rover that needs a small extra pull. A lighter launcher and a stronger hold are the two things that matter most for the next version.
+At 30 degrees and a rolling drag of 0.2 this is 0.67 of the weight. So the 38 N that we calculate for garden soil (only if the drills get in, section 7.4) would move about 6 kg up such a slope if the wheels rolled freely and gave no push (own sum). Wheels that are held by their gears need far more, see section 12.1. That is 6 kg **in all**: rover, launcher and everything. The present launcher alone weighs about that much, so today it can only help a rover that needs a small extra pull. A lighter launcher and a stronger hold are the two things that matter most for the next version.
 
 These goals came from the student and steered the design:
 
@@ -468,7 +468,7 @@ So ten good tries out of ten do not mean "it always works". The true rate can st
 | 5a | Printed plough of the same mass, loam | same way, same day, mixed order, dragged up to 120 cm | 10 | no model |
 | 5b | Printed plough of the same mass, sand | same | 10 | about 75 N in [R1], with another plough |
 | 6 | Unscrews and comes free | after each pull | all | should work |
-| 7 | Tow: time and distance | rover on soil, wheels off, then on | 5 each | limit 40 to 50 N |
+| 7 | Tow: time and distance | rover on soil, wheels rolling freely, then turning slowly | 5 each | limit 40 to 50 N |
 | 8 | Steepest slope with and without the anchor | tilted board with soil, or a bank | 5 each | no model |
 | 9 | Line force from the motor current | against the scale, 6 loads | 5 each | 16.6 N per ampere |
 | 10 | Whole cycle without a hand on it | full mission | 20 in a row | 23 of 23 in software |
@@ -525,7 +525,8 @@ Water in percent is the lost mass divided by the dry mass, times 100. The dry ma
 - **Dry sand is a weak point.** Our calculation gives only 3 to 14 N. A plough of about the same mass was measured at about 75 N [R1]. A light plough holds best when the winch stops near the highest force [R16]. That helps a plough, probably not a screw [S30].
 - **Hard ground.** By our sums the drills cannot enter firm clay [S9]. Rock and roots were not looked at.
 - **It pulls from high up.** A light rover tips forward before the line reaches full pull (section 7.6).
-- **It is small.** The program limits the pull to 50 N. A 50 kg rover on a 30 degree slope with dead wheels would need about 330 N [S26].
+- **It is small.** The program limits the pull to 50 N. A 50 kg rover on a 30 degree slope with freely rolling wheels would need about 330 N [S26].
+- **Locked wheels need far more.** All our sums with a drag of 0.2 take wheels that roll freely. One locked wheel, pulled through dry sand on level ground in a laboratory, needed 0.84 to 0.97 times its weight (measured by others [R26], read off their figures [S34]). A wheel motor with a worm gear and no power is a locked wheel. A motor that can be turned by hand lets the wheel roll. So the rule is: turn the wheels slowly while the winch pulls, about as fast as the line comes in, never fast. That this helps against locked wheels is fairly sure, about 85 % by our own judgement. How much it helps is open, nobody we found has measured it on a rover that is dug in.
 - **The dart is active.** It has motors, a battery and a radio, and each can fail.
 - **There is no way back.** Once the springs are drawn, only a shot empties the launcher.
 
@@ -649,6 +650,7 @@ Paths start at the top of the project folder. **S1, S24, S25, S26 and S29 are pr
 | S31 | `docs/rover/ROVER_FIT.md` | launcher on the rover: balance, shot, tipping |
 | S32 | `docs/next_version/soil_hardness/HARDNESS.md` | how hard the ground is, and if the drills get in |
 | S33 | `docs/review/attack_dart/SOIL_SECOND_OPINION.md` | the same question, a second independent sum |
+| S34 | `docs/next_version/which_ground/WHICH_GROUND.md` | in which ground rovers get stuck, and the pull that locked and turning wheels need |
 
 ## 17. References
 
@@ -677,5 +679,6 @@ Paths start at the top of the project folder. **S1, S24, S25, S26 and S29 are pr
 - [R23] The robustness of tether friction in non-idealized terrains, 2022. https://arxiv.org/pdf/2208.10646 (abstract and field test read)
 - [R24] Apollo soil mechanics, NASA report of 1974. https://ntrs.nasa.gov/api/citations/19740019219/downloads/19740019219.pdf (part on stickiness read)
 - [R25] US patent 3,828,497, ground anchors, rocket thrown and self righting, 1974, expired. https://patents.google.com/patent/US3828497A/en (read in part)
+- [R26] Resistance of a locked wheel pulled through dry sand, 2020. https://link.springer.com/article/10.1186/s40648-020-00183-0 (abstract and tests read)
 
-The links come from [S25]. On 23 December all but R5, R8 and R11 were opened again, R17 to R25 on 24 December. Names of authors are left out; a paper has to add them.
+The links come from [S25]. On 23 December all but R5, R8 and R11 were opened again, R17 to R26 on 24 December. Names of authors are left out; a paper has to add them.

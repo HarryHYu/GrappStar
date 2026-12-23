@@ -79,8 +79,8 @@ def even(hold_, m=6.6):
     while need(m, a) < hold_: a += .01
     return a
 for g_, h_ in (("settled soil", 38), ("dug bed", 17), ("damp sand", 14), ("dry sand", 6)):
-    e = even(h_); info(f"the 6.6 kg set uses up the whole {h_} N of {g_} by itself (dead wheels, drag 0.2) " + (f"from {e:.0f} degrees on" if e is not None else "even on level ground"))
-info(f"on 30 degrees the set asks for {need(6.6, 30):.0f} N and gives 38: with dead wheels the rover is better off WITHOUT it")
+    e = even(h_); info(f"the 6.6 kg set uses up the whole {h_} N of {g_} by itself (freely rolling wheels, drag 0.2) " + (f"from {e:.0f} degrees on" if e is not None else "even on level ground"))
+info(f"on 30 degrees the set asks for {need(6.6, 30):.0f} N and gives 38: with freely rolling wheels the rover is better off WITHOUT it")
 
 print("== D. tipping, wheel base 30 cm, launcher in the middle, line 55.3 cm up")
 def tip(m, slope=0, L=6.25, h=0.553, zL=0.29, zr=0.10, base=0.30, xl=0.014):
@@ -89,7 +89,7 @@ def tip(m, slope=0, L=6.25, h=0.553, zL=0.29, zr=0.10, base=0.30, xl=0.014):
 for m, t in ((3, 22), (5, 27), (10, 40), (15, 53)): show(f"tips, {m} kg rover, level", tip(m), t, "N")
 show("tips, 5 kg rover, 20 degrees uphill", tip(5, 20), 38, "N", .08)
 for m in (5, 10, 15):
-    info(f"{m:2d} kg rover + launcher on 30 degrees, dead wheels: needs {need(m+6.25,30):.0f} N, tips at about {tip(m,30):.0f} N, dart holds 38 N, program stops at 40 N")
+    info(f"{m:2d} kg rover + launcher on 30 degrees, freely rolling wheels: needs {need(m+6.25,30):.0f} N, tips at about {tip(m,30):.0f} N, dart holds 38 N, program stops at 40 N")
 show("next page: 5 kg rover, line at 10 cm, 2 kg set", 7 * G * .15 / .10, 100, "N")
 m = 11.25; info(f"window on the level, 5 kg rover: may pull 2/3 of the tipping pull = {2/3*tip(5):.0f} N = {2/3*tip(5)/m/G:.2f} of its weight. The wheels must miss by less than that, or the anchor cannot help")
 

@@ -12,7 +12,7 @@
 | **Rope, steady 1 / 2 / 3 N** | **0.6 / 1.3 / 1.8 N**, arms down | the nose lifts at 2.0 N, arms on the stops (2.7 N at 40 degrees, 4.0 at 30) | **second** |
 | Rope in pulses of 3 to 10 N | peaks of 1.8 N and more, for moments | slides or tips the dart, the arm gear is safe only to 5 N before the stops | no, steady is better |
 | **Sitting on the tail, slack rope** | **0.72 N at 0 mm, 0.96 at 10, 1.20 at 20, 0.96 at 46** | needs 2.0 N of rope to get there, and a bite | **third** |
-| One drill at a time | no gain: both arms on one axle, the still point carries its half | both motors on DRV#2 A, needs new wires | no |
+| One drill at a time | 0.22 N at the start, no gain; 0.31 N once it is 10 mm ahead | both motors on DRV#2 A, needs new wires | no |
 | Turning back and forth | none found, see 3 | loses the thread's pull | no |
 | Bursts, reversal shocks, shaking with the arms | under 0.001 J a stroke | worm gear, 2 to 3 cm a second | no |
 | Turning slower | the same push needed for each turn per mm | | full speed |
@@ -34,6 +34,8 @@
 | Dry hard soil | 0 / 15 / 37 % | 0 / 22 / 46 % | 0 / 20 / 44 % |
 
 In my sum **no trick is enough** in settled soil. The 90 s column counts half of the gain seen in sand: guessed.
+
+**One drill at a time, worked out** (`one_drill.py`), for the case that the left drill gets its own driver output. The dart stands on three points: the nose and the two drill points. So levers alone decide the weight on each point, whoever turns. **At the start the gain is nothing: 0.22 N, the same as now.** Only when the turning drill is already ahead does the dart roll towards it: 1.2 times at 5 mm ahead, 1.4 times at 10 mm, 1.75 times (0.39 N) at 20 mm. A steady rope gives 1.3 N without new wires. And one drill alone is not balanced: from about 25 N mm its twist can roll the dart, while the program allows a drill up to 87. **So it is not a reason to change the wiring.**
 
 ## 3. What others measured
 

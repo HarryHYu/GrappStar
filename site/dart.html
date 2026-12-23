@@ -18,32 +18,27 @@
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html" aria-current="page">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html" aria-current="page">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
 <section class="shot studio">
-  <img src="media/photo-dart.webp" alt="The dart on a dark table: two orange drills folded along its sides, a camera in its nose, a black frame" width="1920" height="1080" fetchpriority="high">
-  <div class="in"><h1>Five screws, no glue</h1>
-    <p class="lead">The dart is 160 mm long and weighs 255 g by the drawing. Everything in it is there to stand up, screw in, hold, and let go again.</p></div>
-  <p class="made">Rendered from the drawings, not a photograph</p>
+  <img src="media/head-dart.webp" alt="The dart on a dark table: two orange drills folded along its sides, a camera in its nose, a black frame" width="1920" height="1080" fetchpriority="high"><video class="bg" data-src="media/films/head-dart.mp4" data-small="media/films/head-dart_small.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>
+  <div class="in"><h1>A dart that screws itself in</h1>
+    <p class="lead">It is 160 mm long and weighs 255 g by the drawing. Five screws hold it together, no glue. Everything in it is there to stand up, screw in, hold, and let go again.</p></div>
+  <p class="made">Computer picture, calculated, not filmed</p>
 </section>
 
 <section class="bench plastic" aria-label="The dart, close up">
   <div class="view">
-    <img class="poster" src="media/dart.webp" alt="The dart with its leg and its two drill arms" width="1600" height="900" loading="lazy">
+    <img class="poster" src="media/dart.webp" data-film="media/films/head-dart.mp4" alt="The dart with its leg and its two drill arms" width="1600" height="900" loading="lazy">
     <canvas class="gl" aria-hidden="true"></canvas>
     <div class="labels" aria-hidden="true"></div>
     <div class="title"><h2>Take it in your hand</h2></div>
+    <label class="c open" for="apart">Take it apart <input id="apart" type="range" min="0" max="1" step="0.01" value="0"></label>
   </div>
-  <div class="tools">
-    <div class="controls">
-      <label class="c" for="apart">Take it apart <input id="apart" type="range" min="0" max="1" step="0.01" value="0"></label>
-      <button class="btn turn" type="button" hidden>Turn it with a finger</button>
-      <p class="small dim">Drag the dart to turn it.</p>
-    </div>
-    <div><p class="told">Tap a name. The part lights up and says what it does.</p><div class="pick" role="group" aria-label="Parts of the dart"></div></div>
-  </div>
+  <p class="told" aria-live="polite">Drag the dart to turn it. Tap a part, or a name, and it says what it does.</p>
+  <div class="pick" role="group" aria-label="Parts of the dart"><button type="button" data-id="nose" data-what="Rubber. It hits the ground first and takes the knock, so that the hard body does not." aria-pressed="false">Soft nose</button><button type="button" data-id="camera" data-what="Looks out through the nose and sends the picture back while the dart flies." aria-pressed="false">Camera</button><button type="button" data-id="leg" data-what="If the dart lands on its back, this leg swings over the top and flips it." aria-pressed="false">Turning leg</button><button type="button" data-id="frame" data-what="One print in carbon fibre plastic. Everything is bolted to it and all the pull goes through it." aria-pressed="false">Body</button><button type="button" data-id="tray_up" data-what="Holds the small computer and the motion sensor." aria-pressed="false">Upper tray</button><button type="button" data-id="cells" data-what="They run the motors, the computer and the camera." aria-pressed="false">Two battery cells</button><button type="button" data-id="deploy_motor" data-what="Small geared motor that swings both drill arms down. Only when they are all the way down do they hold without it." aria-pressed="false">Arm motor</button><button type="button" data-id="drill_L" data-what="Swings down out of the side and carries its own small motor." aria-pressed="false">Left drill arm</button><button type="button" data-id="auger_L" data-what="Turns itself into the soil. The harder the rope pulls, the more soil it has to move." aria-pressed="false">Left ground screw</button><button type="button" data-id="tail" data-what="Closes the back end. The rope goes through it and round a post of the body, so the plate itself carries no pull. The plugs for charging sit right behind it." aria-pressed="false">Tail plate</button><button type="button" data-id="hatch" data-what="Clear lid over the motors." aria-pressed="false" hidden>Small lid</button><button type="button" data-id="cover_top" data-what="Clear shell. It keeps the soil out and lets you see the boards." aria-pressed="false" hidden>Top cover</button><button type="button" data-id="tray_low" data-what="Holds the motor drivers and the video sender." aria-pressed="false" hidden>Lower tray</button><button type="button" data-id="cover_belly" data-what="Clear cover under the cells. The dart lies on it." aria-pressed="false" hidden>Belly cover</button><button type="button" data-id="leg_motor" data-what="Small geared motor that swings the turning leg." aria-pressed="false" hidden>Leg motor</button><button type="button" data-id="cap_L" data-what="Holds the left drill arm in its pivot." aria-pressed="false" hidden>Left bearing cap</button><button type="button" data-id="cap_R" data-what="Holds the right drill arm in its pivot." aria-pressed="false" hidden>Right bearing cap</button><button type="button" data-id="drill_R" data-what="The same arm for the other side." aria-pressed="false" hidden>Right drill arm</button><button type="button" data-id="auger_R" data-what="Turns the other way round, so that the body does not twist." aria-pressed="false" hidden>Right ground screw</button><button type="button" data-id="rope" data-what="Thin braided rope, about one millimetre thick." aria-pressed="false" hidden>Rope</button><button class="more" type="button" aria-expanded="false">All 20 parts</button></div>
 </section>
 
 <section class="band loam ground pull">
@@ -69,14 +64,14 @@
   </div>
 </section>
 
-<section class="band plastic">
-  <div class="in two">
-    <div class="stick-side head" style="margin:0"><h2>One piece carries everything</h2>
-      <p class="lead">Early darts sent the pull through a shell of two halves, some screws and a back plate. Now one print of nylon with carbon fibre does it alone. The covers, the nose and the trays carry nothing.</p></div>
-    <ul class="screws lead">
+<section class="wide plastic"><video data-play data-poster="media/films/h_build_dart.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart goes together part by part: frame, motors, cells, boards, wires, drills, covers and last the nose"><source src="media/films/h_build_dart.mp4" type="video/mp4"></video><div class="say3"><h2>One piece carries everything</h2><p>Early darts sent the pull through a shell of two halves, some screws and a back plate. Now one print of nylon with carbon fibre does it alone. It is the first part in this film. The covers, the nose and the trays carry nothing. <span class="dim">Computer picture, calculated, not filmed.</span></p></div></section>
+<section class="band plastic under">
+  <div class="in">
+    
+    <ul class="screws cols2">
       <li><b>The post.</b> The rope goes round a printed post, 5.8 mm thick, inside the tail. No knot hangs on a screw. A curved tunnel leads the rope round it from outside.</li>
       <li><b>The stops.</b> At 75 N each stop takes 197 N, because the finger that touches it sits only 14.7 mm from the axle. The contact face is 13 times as strong as that, the root of the finger 2.8 times.</li>
-      <li><b>The weakest place</b> is the small socket between the leg motor and the leg. When the leg pushes hardest, it is only 0.78 times as strong as it has to be without friction, 1.24 times with it. So it gives first, and it is made to be replaced. The arm motor's sockets come next: they hold 0.9 to 2.0 N m, and the hardest landing brings 2.6.</li>
+      <li><b>The weakest place</b> is the small socket between the leg motor and the leg, when the leg pushes hardest. Without friction it would be too weak (0.78 of what is needed), with friction strong enough (1.24). So it gives first, and it is made to be replaced. The arm motor's sockets come next: they hold 0.9 to 2.0 N m, and the hardest landing brings 2.6.</li>
       <li><b>The weakest place under the pull</b> is the post: between 1.65 and 2.5 times as strong as it has to be. So the tie gets its own pull test before the first throw.</li>
       <li><b>If a stone stops the drills half way,</b> the arms do not reach their stops, and the pull would rest on the small motor after all. By our sums its gear stands only about 10 N there. The rover has to notice, pull very gently and throw again. A check of the soil sums found this in December.</li>
       <li><b>The screws.</b> Five, all the same, all from outside. They keep parts in place and carry none of the pull.</li>
@@ -88,13 +83,14 @@
   <div class="in two">
     <div class="head" style="margin:0"><h2>It may land on its back</h2>
       <p class="lead">A sensor feels how the dart lies. Then a long leg swings through 178 degrees, pushes against the ground and rolls the dart on to its belly. Then the drills come out. In at least one calculated landing a drill arm had to press the dart flat as well.</p>
-      <p>The ring shows 80 random landings in the simulator. Each mark sits at the angle where the dart came to rest. The further out, the longer it took. All 80 stood up, and so did 45 more from set positions and on sand. Runs that only repeated another one are not counted.</p>
-      <p class="say told small" aria-live="polite">Point at a mark to read it.</p>
-      <p class="small dim">Flat, clean ground inside a program. Stones, grass and slopes were left out, so the real count will be lower.</p>
+      <p>The ring shows 80 random landings in the simulator, with the dart in the middle, seen end on. Each mark sits at the angle where it came to rest. The further out, the longer it took. All 80 stood up, and so did 45 more from set positions and on sand. Runs that only repeated another one are not counted.</p>
+      <p class="say told" aria-live="polite">Point at a mark, or tap it, and the dart in the middle does it.</p>
+      <button class="btn again" type="button">Another landing</button>
+      <p class="small dim" style="margin-top:20px">Flat, clean ground inside a program. Stones, grass and slopes were left out, so the real count will be lower.</p>
     </div>
     <svg class="draw" viewBox="-180 -176 360 352" role="img" aria-label="Round chart of 80 simulated landings. Belly landings are upright after about 4 seconds, landings on the back take up to 17 seconds."></svg>
   </div>
-  
+  <figure class="late reel"><video data-play data-poster="media/films/d_righting.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart lands on its back, a long leg swings out and rolls it on to its belly"><source src="media/films/d_righting.mp4" type="video/mp4"></video><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">One landing of many. It runs slower than calculated, the turning a little faster.</span></figcaption></figure>
 </section>
 
 <section class="band clay ground g3">
@@ -102,7 +98,7 @@
     <div class="head" style="margin:0"><h2>The biggest doubt: will the drills bite?</h2>
       <p class="lead">The arms swing round a hinge, so no motor can push a drill along its own length. Only the weight of the dart does that, and the dart is light.</p>
       <p>A gentle pull on the rope helps, because the tips point back toward the rover. So the winch pulls softly while the dart drills. Pull too hard, and the tips skate over the ground.</p>
-      <p>Harder ground is not better either. It holds more, but the drills would stop before they are all the way in. The best ground is settled and moist.</p>
+      <p>Very hard ground is no help: it holds more, but the drills would stop before they are all the way in. The best ground is settled and moist.</p>
       <p>Whether that is enough to start a printed drill in real soil, nobody knows yet. One drill held in the hand can answer it in five minutes. That is why it is the first test on the list.</p></div>
     <table class="bite"><caption>Push on each drill tip, calculated by hand</caption>
       <thead><tr><th scope="col">Pull on the rope</th><th scope="col">Push on each tip</th></tr></thead>
@@ -113,7 +109,7 @@
         <tr><th scope="row">over 5 N</th><td>the tips start to skate</td></tr>
       </tbody></table>
   </div>
-  
+  <figure class="late reel"><video data-play data-poster="media/films/e_drills.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="Both drills swing down and screw themselves into cut-open soil"><source src="media/films/e_drills.mp4" type="video/mp4"></video><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">The way it should go, about twice as fast as calculated. In real soil nobody has seen it yet.</span></figcaption></figure>
 </section>
 
 <section class="cut">
@@ -134,7 +130,6 @@
 <section class="band topsoil ground">
   <div class="in">
     
-    <figure class="late"><img src="media/photo-parts.webp" alt="The dart taken apart, every part floating beside its place" loading="lazy" decoding="async"><figcaption>The dart taken apart. The wires are left out. Rendered from the drawings, not a photograph.</figcaption></figure>
     <div class="two even">
       <ul class="rows">
         <li><b>Two drills</b>, printed screws with the motor inside. They turn opposite ways, about 60 turns a minute on the dart's own battery. Down in 9 to 15 seconds, if the soil lets them.</li>
@@ -164,7 +159,7 @@
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
     <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
     <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li></ul>
   </div>
 </footer>

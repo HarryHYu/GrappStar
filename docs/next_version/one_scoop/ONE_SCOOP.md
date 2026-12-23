@@ -69,7 +69,7 @@ It prints standing, so the layers lie across the arm and across the blade. Allow
 - **So the stop is now 7 kg.** That gives a factor of 2.0 with a caught nose.
 - **Never drop the middle piece.** I had forgotten the landing flat on the nose, and that is how most drops end.
 - **The quick piece may be dropped,** but only on ground loosened at least 5 cm deep: factor 2.3 if the ground gives 15 mm, 0.9 if it gives 5 mm. Look at the front of the blade after every drop.
-- **This print cannot be thrown.** 7 m/s is like a drop from 2.5 m. It is a piece for testing the shape. A scoop that flies needs layers that run along the blade and arm (two flat parts, like the older scoop, but with a thicker arm), or another material. That is not drawn.
+- **This print cannot be thrown** (for the small sizes see [NOSE.md](NOSE.md)). 7 m/s is like a drop from 2.5 m. It is a piece for testing the shape. A scoop that flies needs layers that run along the blade and arm (two flat parts, like the older scoop, but with a thicker arm), or another material. That is not drawn.
 - A rib from the web to the nose does not help: the hit gets harder (team A tried 9 and 14 mm).
 - Tilting the print so that the layers run along the arm does not work in one piece without supports: the wings then hang in the air.
 - Not in either model: holes, notches, bad layers.

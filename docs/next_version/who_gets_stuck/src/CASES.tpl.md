@@ -12,6 +12,8 @@
 
 **So the sentence "nobody has said that they need it" is still true.** These cases show that the problem exists. They do not show that somebody wants our answer. Only talks can show that.
 
+**What would have helped them?** See [what_would_help](what_would_help/WHAT_WOULD_HELP.md).
+
 **A true sentence for the judges:** *"We read 25 public reports of robots that got stuck. Five were never recovered. Only three were in the loose soil our anchor is made for, and all three were heavier than it can help today. So we now ask people who drive rovers on loose ground before we build more."*
 
 ## 2. How the sample was chosen, and what it cannot show

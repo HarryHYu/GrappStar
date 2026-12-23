@@ -1,0 +1,48 @@
+# Numbers that change, each in one place. On a page: {{=name}}. After a change run: python3 site/src/build.py
+
+# the launcher's program
+program = 3.0.8
+checks = 616 of 616
+missions = 23/23
+missions_program = 3.0.8
+missions_on = 23 December
+fuzz_program = 3.0.3
+weak_places = eleven
+weak_before = 112
+weak_before_of = 610
+weak_after = 0
+weak_after_of = 2,440
+
+# speed (metres a second) and distance (metres) with one, two and three springs
+speed1 = 3.8
+speed2 = 6.0
+speed3 = 7.2
+dist1 = 1.7
+dist2 = 3.5
+dist3 = 4.8
+
+# the launcher, by the drawing (launcher, build, proof, why, next and try page)
+launcher_date = 23 December 2026
+# empty = with its motor, without battery and dart; ready = with both
+launcher_weight = about 6 kg
+launcher_kg = 6
+launcher_ready = about 6.6 kg
+launcher_ready_kg = 6.6
+launcher_plastic = 3.9 kg
+launcher_plate = 239 x 279 mm
+launcher_screws = 57
+launcher_pla = 3.0 kg
+launcher_nylon = 0.86 kg
+launcher_hours = 142
+launcher_plates = 15
+launcher_parts = 94
+launcher_positions = 38,456
+launcher_positions_on = 23 December
+
+# hours on the printer, the bars of the build page. From Bambu Studio itself: time_h in base/print_sets/ready/ready.json, added up for each set (71.80, 3.92, 33.45, 5.42, 21.71, 5.31, together 141.61)
+hours_by_hand = 72
+hours_soft = 4
+hours_motor_side = 33
+hours_after_photos = 5
+hours_strong = 22
+hours_strong_motor = 5

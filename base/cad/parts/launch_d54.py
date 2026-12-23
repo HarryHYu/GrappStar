@@ -202,12 +202,15 @@ def gear_room(n):
                        cyl_y(n["rb"] + n["m"] + 0.8, -8.0, y0, n["cd"], 0.0)])
 
 
-def _rail_mounts(us, dia):
-    """Square locating bosses (added) and the screw holes (cut) on both outer faces."""
+def _rail_mounts(us, dia, low):
+    """Square locating bosses (added) and the screw holes (cut) on both outer faces. low: the end (+1 or -1 along u) that is down on the printer."""
     add, cut = [], []
+    h = DIA / math.sqrt(2.0)
     for sg in (1, -1):
         for u in dia:
             b = ext_y(diamond(u, W_LOC, DIA), sg * (Y1W - 1.0), sg * (Y1W + DIA_H))
+            ue = u + low * h                             # D67: the lowest corner climbs from the wall at 45 deg; as a level edge it was a finger 5.5 long, printed into the air
+            b = b - ext_w([(ue, sg * Y1W), (ue - low * (DIA_H + 0.5), sg * (Y1W + DIA_H + 0.5)), (ue + low, sg * (Y1W + DIA_H + 0.5)), (ue + low, sg * Y1W)], W_LOC - DIA, W_LOC + DIA)
             add.append(b)
         for u in us:
             cut.append(bolt("insert", (u, sg * Y1W, W_SCR), (0, sg, 0), horizontal=True, depth=6.2) if sg > 0 else
@@ -260,7 +263,7 @@ def _bar_mark_cut(P):
 
 def rail_rear_solid(P):
     n = L(P)
-    add, cut = _rail_mounts(SCR_U[0], DIA_U[0])
+    add, cut = _rail_mounts(SCR_U[0], DIA_U[0], -1)
     u0, u1 = U_REAR, U_SPLIT - 0.2
     f0, f1 = FLANGE_U
     s = [channel(u0, u1, u0, -24.0), *add, B(f0, f1, -Y1W, Y1W, FLANGE_W0, W_SHELF[0] + 0.01),
@@ -299,7 +302,7 @@ def rail_front_solid(P):
     ug1 = gate_u(P)[1]
     ug0 = ug1 - GATE_T
     ue = ear_u(P)
-    add, cut = _rail_mounts(SCR_U[1], DIA_U[1])
+    add, cut = _rail_mounts(SCR_U[1], DIA_U[1], 1)
     s = [channel(U_SPLIT + 0.2, ug1, 129.0, ug1), *add]
     for sg in (1, -1):
         d = EAR_Y1 - Y1W                                # stop ears: flat face to the rear, 45 deg underneath as printed
@@ -315,6 +318,13 @@ def rail_front_solid(P):
     us, _, ws = sw_root(P, "seated")                    # room for the seat lever in the left ear's gusset
     wl, un = _ledge_top(ws), SW_U["seated"] - 7.5
     cut2.append(ext_y([(us - 8.5, wl), (us - 8.5, 80.0), (un + wl - 75.0, 80.0), (un + 5.0, wl)], Y1W, Y1W + SW_B + 1.7))     # 45 deg roof as printed
+    # D67: what stays of the ear outside that room began as a finger 7 long in the air, as printed; now it climbs from the wall below it at 45 deg
+    yo, wt = Y1W + SW_B + 1.7, EAR_W[1] + 0.5
+    uo = ue + EAR_T + (EAR_Y1 - yo)
+    cut2.append(ext_y([(uo + 1.0, wl), (uo, wl), (uo - (wt - wl), wt), (uo + 1.0, wt)], yo - 0.05, EAR_Y1))
+    # and the shelf beside the big gear comes back where it is 0.5 thick, not as a feather
+    yg, uf = n["y_full"][1] + 0.8, n["cd"] - math.sqrt((n["rb"] + n["m"] + 0.8) ** 2 - (W_SHELF[1] - 0.5) ** 2)
+    cut2.append(ext_w([(uf + 5.0, yg), (uf, yg), (uf - (yg - Y_SHELF + 0.2), Y_SHELF - 0.2), (uf + 5.0, Y_SHELF - 0.2)], W_SHELF[0] - 0.5, W_SHELF[1] + 0.5))
     r = prim.union(s + add2)
     cut += cut2 + [_fork_cut(gate_pin_u(P), ug0, ug1, -1), gear_room(n), lead_in(U_SPLIT + 0.2, -1), lead_in(ug1, 1),
                    B(ug0 - 1, ug1 + 1, 0.1 - Y_SHELF, Y_SHELF - 0.1, 45.4, W_SHELF[0])]
@@ -476,8 +486,10 @@ TAB_X1, TAB_H = -31.0, 13.0              # the tab ends here, its height (D63: w
 FOOT_SCREWS_X = (40.0,)
 FOOT_RIBS = ((-31.0, 17.0, 45.0), (-14.5, 6.5, 15.0), (12.0, 4.0, 15.0), (30.0, 4.0, 15.0), (44.0, 4.0, 15.0))   # x, thick, high
 BRG_GAP = 0.5                            # over the tab: the tunnel's ceiling is a 22 mm bridge and may sag a little in the print
-BRG_X, BRG_WALL, BRG_TOP = (-56.0, -36.0), (12.0, 5.6), 22.0      # bridge on the deck: x range, thickness of the inner wall (the plate
+BRG_X, BRG_WALL, BRG_TOP = (-56.0, -36.0), (12.0, 5.6), 28.0      # bridge on the deck: x range, thickness of the inner wall (the plate
                                          # pulls beside it) and of the outer one (flush with the deck's edge), height
+BRG_CH, TAB_CH, BRG_FOOT = 3.0, 3.5, 3.0      # 45 deg: tunnel's upper corners, tab's upper edges, feet in front of both walls
+BRG_REL = (3.0, 0.4)                         # the tunnel's ceiling is 0.4 higher over its front 3 mm: the tab must not press on the free front edge
 STEP_X, STEP_H = (48.4, 53.5), 3.0       # step in front of the feet
 
 
@@ -539,6 +551,11 @@ def side_solid(P, side):
     rise = (BRG_X[1] - 1.0 - FOOT_X[0]) * math.tan(math.radians(2.6))
     wedge = [(BRG_X[1] - 1.0, dz - 0.01), (FOOT_X[0] - 1.0, dz - 0.01), (FOOT_X[0] - 1.0, dz + rise)]
     cut.append(prim.place(prim.extrude(_cs(wedge), 120.0), tf.mul(iW, M)))
+    for a, d in ((Y1W, 1.0), (FOOT_Y1, -1.0)):              # 45 deg on the tab's two upper edges, to match the tunnel
+        yy, zz = n["Y0"] + sg * a, dz + TAB_H
+        tri = [(yy - 0.01 * d * sg, zz + 0.01), (yy + TAB_CH * d * sg, zz + 0.01), (yy - 0.01 * d * sg, zz - TAB_CH)]
+        M = np.array([[0, 0, 1, FOOT_X[0] - 2.0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+        cut.append(prim.place(prim.extrude(_cs(tri), BRG_X[1] - FOOT_X[0] + 3.5), tf.mul(iW, M)))
     for (x, y) in deck_holes(P, side):
         cut.append(prim.place(prim.place(FF.m3_counterbore(FOOT_T + 1.0, head_depth=5.0, horizontal=True), tf.T(x, y, dz + FOOT_T)), iW))
         cut.append(prim.place(prim.cyl(3.4, 40.0, x=x, y=y, z=dz + FOOT_T - 1.0), iW))
@@ -581,6 +598,18 @@ def deck_extra(P):
             tri = [(yy + 0.01 * d * sg, dz + BRG_TOP + 0.01), (yy - k * d * sg, dz + BRG_TOP + 0.01), (yy + 0.01 * d * sg, dz + BRG_TOP - k)]
             M = np.array([[0, 0, 1, BRG_X[0] - 1], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
             b = b - prim.place(prim.extrude(_cs(tri), BRG_X[1] - BRG_X[0] + 2.0), M)
+        for a, d in ((ya, 1.0), (yb, -1.0)):                     # 45 deg in the tunnel's upper corners, only in front of the electronics box's tongues (they end at x -52)
+            yy, zz = Y0 + sg * a, dz + TAB_H + BRG_GAP
+            tri = [(yy - 0.1 * d * sg, zz + 0.1), (yy + (BRG_CH + 0.1) * d * sg, zz + 0.1), (yy - 0.1 * d * sg, zz - BRG_CH - 0.1)]
+            M = np.array([[0, 0, 1, -51.0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+            b = b + prim.place(prim.extrude(_cs(tri), BRG_X[1] + 51.0), M)
+        r0, r1 = y(ya + BRG_CH - 0.05, yb - BRG_CH + 0.05)       # 0.05 into the 45 deg corners: an edge that only touches is not a clean mesh
+        b = b - prim.box(BRG_X[1] - BRG_REL[0], BRG_X[1] + 1, r0, r1, dz + TAB_H, dz + TAB_H + BRG_GAP + BRG_REL[1])
+        for w in ((ya - BRG_WALL[0], ya), (yb, yb + BRG_WALL[1])):  # 45 deg feet in front of both walls
+            w0, w1 = y(*w)
+            tri = [(BRG_X[1] - 0.5, dz - 0.01), (BRG_X[1] + BRG_FOOT, dz - 0.01), (BRG_X[1] - 0.5, dz + BRG_FOOT + 0.5)]
+            M = np.array([[1, 0, 0, 0], [0, 0, 1, w0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+            b = b + prim.place(prim.extrude(_cs(tri), w1 - w0), M)
         add.append(b)
         st = prim.box(STEP_X[0], STEP_X[1], t0, t1, dz - 0.01, dz + STEP_H)
         c = [(STEP_X[0] - 0.01, dz + STEP_H + 0.01), (STEP_X[0] - 0.01, dz + STEP_H - 1.2), (STEP_X[0] + 1.2, dz + STEP_H + 0.01)]
@@ -774,7 +803,7 @@ def sled_solid(P):
     cut.append(B(TONGUE_S[0] - f, TONGUE_S[1] + f, -TONGUE_Y - f, TONGUE_Y + f, w0 - 1, w1 + 1))
     for sc in YK_SCR_S:
         for sy in (1, -1):
-            cut.append(bolt("bore", (sc, sy * YK_SCR_Y, w0), (0, 0, -1), depth=9.0, head_depth=3.7, horizontal=True))
+            cut.append(bolt("bore", (sc, sy * YK_SCR_Y, w0), (0, 0, -1), depth=9.0, head_depth=3.7, horizontal=True, extra=3.0))          # extra: an edge of the sled stood 0.3 into the head's way
     x_ = YK_SCR_S[0] + 7.0                              # the upper strip (as printed) starts from the lattice at 45 deg
     cut.append(ext_u([(yi - 1.0, wt - 0.01), (yi + 0.01, wt - 0.01), (yi + 2.0, wt + 2.0), (yi + 2.0, w1 + 1.0), (yi - 1.0, w1 + 1.0)], x_, YK_SCR_S[1] - 6.5))
     cut.append(ext_u([(yi - 1.0, wt - 0.01), (yi + 0.01, wt - 0.01), (yi + 2.0, wt + 2.0), (yi + 2.0, w1 + 1.0), (yi - 1.0, w1 + 1.0)], YK_SCR_S[1] + 6.5, s1 - 8.0))
@@ -842,7 +871,9 @@ def yoke_solid(P):
             h, hw = 9.5, 8.6                             # diamond: half length along s, half height along w
             if sg < 0 and TAB_S[0] - 14.0 < sc + h and sc - h < TAB_S[1] + 4.0:
                 continue                                 # the tab stands there
-            win.append(ext_y([(sc - h, 74.2), (sc, 74.2 - hw), (sc + h, 74.2), (sc, 74.2 + hw)], min(sg * 9.0, sg * 40.0), max(sg * 9.0, sg * 40.0)))
+            lo = 72.4 if sc + h > YK_SCR_S[1] - 20.0 else 0.0      # D67: beside the front screw pad the wall stays up to the pad's edge (w 72), else the pad's corner starts in the air as printed
+            q = Polygon([(sc - h, 74.2), (sc, 74.2 - hw), (sc + h, 74.2), (sc, 74.2 + hw)]).intersection(box(sc - 50.0, lo, sc + 50.0, 200.0))
+            win.append(ext_y(list(q.exterior.coords)[:-1], min(sg * 9.0, sg * 40.0), max(sg * 9.0, sg * 40.0)))
     base = box(-16.5, 59.75, 16.5, 72.0).difference(c0.buffer(TR_RI, 128))
     tr[0] = tr[0] - prim.union(win)
     tr.append(ext_u(base, -1.0, YK_SCR_S[0] + 7.0))

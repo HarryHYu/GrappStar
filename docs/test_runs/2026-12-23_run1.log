@@ -1,0 +1,873 @@
+GrappStar CAD chain: mode d51, OUT out/d51, python ../kedge/.venv/bin/python, jobs 2
+
+=== assembly export
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+94 parts, 49 joints from ['frame', 'motor', 'drum', 'launch', 'winch'] -> out/d51/asm.json
+--- assembly export: exit 0, 66 s
+
+=== audit (jobs 2 )
+
+=== render
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+audit_sheet.png 3360 x 1004
+sections.png 1920 x 1124
+--- render: exit 0, 118 s
+
+=== sim
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+out/d51/sim.html 7.68 MB, out/d51/sim_body.html 7.07 MB
+--- sim: exit 0, 83 s
+
+=== steps
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+WARNING step 'One-way bearings into their gears' (winch): launch_backstop, launch_big_gear, launch_drive_gear, launch_sprag rest only on parts placed later (by 'Big gear and its axle', 'Drive gear and launch sleeve', 'Loose rings and the left side plate')
+WARNING step 'Drum, collar and shaft' (winch): winch_gear, winch_shaft rest only on parts placed later (by 'Gear stand and its three gears')
+WARNING step 'Winch onto the rail's rear end' (winch): launch_winch_key_l, launch_winch_key_r touch nothing in the rest state
+WARNING step 'Drive disc and new cover on the wiper motor' (winch): motor_puck touches nothing in the rest state
+WARNING step 'Drive disc and new cover on the wiper motor' (winch): motor_shaft rest only on parts placed later (by 'Motor plate, small gear, main gear')
+WARNING step 'Motor plate, small gear, main gear' (winch): motor_shear_pins touches nothing in the rest state
+WARNING step 'Springs (only at the test that needs them)' (winch): launch_pin_gate_l, launch_pin_gate_r, launch_pin_yoke_l, launch_pin_yoke_r, launch_spring_l_0, launch_spring_l_1, launch_spring_l_2, launch_spring_l_3, launch_spring_l_4, launch_spring_l_hook_a, launch_spring_l_hook_c, launch_spring_m_0, launch_spring_m_1, launch_spring_m_2, launch_spring_m_3, launch_spring_m_4, launch_spring_m_hook_a, launch_spring_m_hook_c, launch_spring_r_0, launch_spring_r_1, launch_spring_r_2, launch_spring_r_3, launch_spring_r_4, launch_spring_r_hook_a, launch_spring_r_hook_c rest only on parts placed later
+out/d51/assembly.html 5.95 MB, out/d51/assembly_body.html 5.34 MB
+out/d51/shots/assembly_step01.png
+out/d51/shots/assembly_step13.png
+out/d51/shots/assembly_step24.png
+out/d51/shots/assembly_step24_flyin.png
+out/d51/shots/assembly_dark_phone.png
+--- steps: exit 0, 84 s
+
+=== pack
+pack: 49 printed parts, 24 plates -> out/d51/pack
+  1_fit_test/1a_fit_test_PLA.3mf: holes, seats, plug, stub, block, strap, insert_bar, track, runner (reopened: 9 build items, 122 g, 4.1 h)
+  1_fit_test/1b_fit_test_PPACF.3mf: seats, plug, stub, runner (reopened: 4 build items, 45 g, 2.0 h)
+  2_motor/2a_shaft_and_arm.3mf: motor_shaft, motor_puck, motor_pinion, test_arm, drill_guide, ring_04, ring_08 (reopened: 7 build items, 145 g, 4.1 h)
+  2_motor/2b_motor_plate.3mf: motor_plate (reopened: 1 build items, 226 g, 5.0 h)
+  2_motor/2c_check_sheet.3mf: check_sheet (reopened: 1 build items, 4 g, 0.2 h)
+  2_motor/2d_cover_and_disc.3mf: motor_cover, motor_disc (reopened: 2 build items, 118 g, 3.1 h)
+  2_motor/2e_final_set.3mf: motor_cover, motor_disc, motor_puck, motor_shaft, motor_pinion (reopened: 5 build items, 180 g, 6.8 h)
+  3_winch_by_hand/3a_frame_and_crank.3mf: winch_frame, hand_crank (reopened: 2 build items, 200 g, 5.9 h)
+  3_winch_by_hand/3b_winch_try.3mf: winch_shaft, winch_collar, winch_drum, winch_bushing (reopened: 4 build items, 151 g, 4.2 h)
+  3_winch_by_hand/3c_soft_fingers.3mf: soft_finger x2 (reopened: 2 build items, 5 g, 0.5 h)
+  3_winch_by_hand/3d_winch_final.3mf: winch_shaft, winch_collar, winch_drum, winch_bushing, winch_gear (reopened: 5 build items, 179 g, 6.9 h)
+  4_launcher/4a_deck_big.3mf: frame_deck_1 (reopened: 1 build items, 558 g, 10.1 h)
+  4_launcher/4b_rails.3mf: launch_rail_rear, launch_rail_front (reopened: 2 build items, 559 g, 18.1 h)
+  4_launcher/4c_deck_small_and_tools.3mf: frame_deck_2, launch_spacer_big, launch_spacer_drive, square_block x2, safety_bar, crank_extension, dummy_dart (reopened: 8 build items, 493 g, 10.7 h)
+  4_launcher/4d_side_left.3mf: launch_side_l (reopened: 1 build items, 218 g, 4.8 h)
+  4_launcher/4e_side_right.3mf: launch_side_r (reopened: 1 build items, 204 g, 4.6 h)
+  4_launcher/4f_moving_try.3mf: launch_carriage, launch_carriage_yoke, launch_big_gear, launch_drive_gear, launch_sleeve, launch_gear_stub, spring_pin x4 (reopened: 10 build items, 456 g, 15.6 h)
+  4_launcher/4g_bumpers.3mf: bumper x2 (reopened: 2 build items, 50 g, 3.9 h)
+  4_launcher/4h_moving_final.3mf: launch_carriage, launch_carriage_yoke, launch_big_gear, launch_drive_gear, launch_sleeve, launch_gear_stub, spring_pin x4 (reopened: 10 build items, 441 g, 19.0 h)
+  5_all_together/5a_gear_stand.3mf: winch_bracket (reopened: 1 build items, 284 g, 6.3 h)
+  5_all_together/5b_three_gears.3mf: winch_idler x3, winch_idler_bar, lever x3, frame_ebay_esp_clamp (reopened: 8 build items, 197 g, 5.4 h)
+  5_all_together/5c_main_gear_lid.3mf: drum_coupler, frame_ebay_lid (reopened: 2 build items, 290 g, 7.2 h)
+  5_all_together/5d_box.3mf: frame_ebay (reopened: 1 build items, 173 g, 5.5 h)
+  5_all_together/5e_main_shaft.3mf: drum_shaft (reopened: 1 build items, 42 g, 1.6 h)
+  PLA: 61 objects on 17 plates, 4400 g, 115.0 h
+  PPA-CF: 25 objects on 5 plates, 887 g, 36.2 h
+  TPU: 4 objects on 2 plates, 55 g, 4.4 h
+  ERROR 5b_three_gears.3mf is older than the model: launch_sw_seated has 3.61 cm3 there and 3.55 now
+  ERROR 5b_three_gears.3mf is older than the model: launch_sw_home has 3.61 cm3 there and 3.55 now
+  ERROR 5b_three_gears.3mf is older than the model: winch_sw_index has 3.61 cm3 there and 3.55 now
+--- pack: exit 2, 4 s
+
+=== bom
+bom: 49 printed parts, 35 bought items -> out/d51/BOM.csv, BOM.md
+     2 x CSK20PP 20x47x14 one-way bearing
+    19 x M3 heat-set insert
+    57 x M3x8 screw
+     2 x (part of the wiper motor)
+     1 x (the disc's four screws, drawn)
+     1 x 1.75 mm PLA filament, pieces 40 long (off any spool)
+     1 x 12 V wiper motor (in hand), gearbox open, linkage out
+     1 x BTS7960 43 A motor driver module (IBT-2)
+     3 x Century C-243 (5/8 x 6-1/2 in x 0.054 in wire) extension spring
+     9 x Dyneema braid 1 mm (LINE)
+     1 x Dyneema braid 1 mm, 9 m (LINE)
+     1 x ESP32-S3 board
+     1 x inline fuse holder with a 20 A fuse
+     1 x KEDGE v37 dart (made separately)
+     1 x launch_line_p (bought, no bought_ref)
+     1 x launch_spring_l_0 (bought, no bought_ref)
+     1 x launch_spring_l_1 (bought, no bought_ref)
+     1 x launch_spring_l_2 (bought, no bought_ref)
+     1 x launch_spring_l_3 (bought, no bought_ref)
+     1 x launch_spring_l_4 (bought, no bought_ref)
+     1 x launch_spring_l_hook_c (bought, no bought_ref)
+     1 x launch_spring_m_0 (bought, no bought_ref)
+     1 x launch_spring_m_1 (bought, no bought_ref)
+     1 x launch_spring_m_2 (bought, no bought_ref)
+     1 x launch_spring_m_3 (bought, no bought_ref)
+     1 x launch_spring_m_4 (bought, no bought_ref)
+     1 x launch_spring_m_hook_c (bought, no bought_ref)
+     1 x launch_spring_r_0 (bought, no bought_ref)
+     1 x launch_spring_r_1 (bought, no bought_ref)
+     1 x launch_spring_r_2 (bought, no bought_ref)
+     1 x launch_spring_r_3 (bought, no bought_ref)
+     1 x launch_spring_r_4 (bought, no bought_ref)
+     1 x launch_spring_r_hook_c (bought, no bought_ref)
+     1 x NVIDIA Jetson Orin Nano developer kit (in hand)
+     1 x perfboard 55 x 31 (dividers, pull-downs, 3V3 and GND)
+  PLA: 2986 g, 1001.1 m filament
+  PPA-CF: 862 g, 286.6 m filament
+  TPU: 53 g, 18.3 m filament
+--- bom: exit 0, 1 s
+
+=== d51 print pack zip
+{
+ "zip": "out/d51/pack/grappstar_d51_print_pack.zip",
+ "parts": 49,
+ "totals": {
+  "PLA": {
+   "mass_g": 4399.5,
+   "filament_m": 1475.08,
+   "time_h": 114.95,
+   "count": 61,
+   "plates": 17
+  },
+  "PPA-CF": {
+   "mass_g": 887.2,
+   "filament_m": 295.08,
+   "time_h": 36.23,
+   "count": 25,
+   "plates": 5
+  },
+  "TPU": {
+   "mass_g": 55.1,
+   "filament_m": 18.93,
+   "time_h": 4.39,
+   "count": 4,
+   "plates": 2
+  }
+ },
+ "faults": [
+  "5b_three_gears.3mf is older than the model: launch_sw_seated has 3.61 cm3 there and 3.55 now",
+  "5b_three_gears.3mf is older than the model: launch_sw_home has 3.61 cm3 there and 3.55 now",
+  "5b_three_gears.3mf is older than the model: winch_sw_index has 3.61 cm3 there and 3.55 now"
+ ]
+}
+--- d51 print pack zip: exit 1, 1 s
+
+=== tether check
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+{
+ "states": 439,
+ "dt": 0.5,
+ "line_r": 0.5,
+ "hits": {},
+ "clean": true,
+ "line_by_phase": {
+  "load": {
+   "eye_dev_deg": 0.5,
+   "max_bend_deg": 0.5,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 0.5
+   },
+   "touches": [],
+   "reel_cone_deg": 2.5
+  },
+  "unclutch": {
+   "eye_dev_deg": 2.23,
+   "max_bend_deg": 2.23,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 2.23
+   },
+   "touches": [],
+   "reel_cone_deg": 4.2
+  },
+  "cock": {
+   "eye_dev_deg": 0.0,
+   "max_bend_deg": 0.0,
+   "bend_at": "none",
+   "bends_deg": {},
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 0.0,
+   "max_slack_mm": 9.7,
+   "max_sag_mm": 32.1
+  },
+  "clutch_in": {
+   "eye_dev_deg": 0.0,
+   "max_bend_deg": 0.0,
+   "bend_at": "none",
+   "bends_deg": {},
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 0.0,
+   "max_slack_mm": 9.7,
+   "max_sag_mm": 32.1
+  },
+  "take_up": {
+   "eye_dev_deg": 2.6,
+   "max_bend_deg": 2.6,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 2.6
+   },
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 4.6,
+   "max_slack_mm": 9.6,
+   "max_sag_mm": 30.3
+  },
+  "fire_arm": {
+   "eye_dev_deg": 2.6,
+   "max_bend_deg": 2.6,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 2.6
+   },
+   "touches": [],
+   "reel_cone_deg": 4.6
+  },
+  "fire_draw": {
+   "eye_dev_deg": 0.0,
+   "max_bend_deg": 0.0,
+   "bend_at": "none",
+   "bends_deg": {},
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 0.0,
+   "max_slack_mm": 7.8,
+   "max_sag_mm": 12.6
+  },
+  "fire_clutch": {
+   "eye_dev_deg": 0.0,
+   "max_bend_deg": 0.0,
+   "bend_at": "none",
+   "bends_deg": {},
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 0.0,
+   "max_slack_mm": 7.8,
+   "max_sag_mm": 12.6
+  },
+  "fire_take_up": {
+   "eye_dev_deg": 2.96,
+   "max_bend_deg": 2.96,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 2.96
+   },
+   "touches": [
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 5.0,
+   "max_slack_mm": 5.5,
+   "max_sag_mm": 10.5
+  },
+  "fire_unclutch": {
+   "eye_dev_deg": 2.96,
+   "max_bend_deg": 2.96,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 2.96
+   },
+   "touches": [],
+   "reel_cone_deg": 5.0
+  },
+  "fire": {
+   "eye_dev_deg": 2.95,
+   "max_bend_deg": 2.95,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 2.95
+   },
+   "touches": [],
+   "reel_cone_deg": 5.0
+  },
+  "flight": {
+   "eye_dev_deg": 0.36,
+   "max_bend_deg": 12.3,
+   "bend_at": "sled nose",
+   "bends_deg": {
+    "pusher hole": 4.51,
+    "sled nose": 12.3
+   },
+   "touches": [
+    "launch_carriage",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 2.4
+  },
+  "anchor": {
+   "eye_dev_deg": 0.16,
+   "max_bend_deg": 12.3,
+   "bend_at": "sled nose",
+   "bends_deg": {
+    "pusher hole": 4.51,
+    "sled nose": 12.3
+   },
+   "touches": [
+    "launch_carriage",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 1.8
+  },
+  "tow_clutch": {
+   "eye_dev_deg": 0.16,
+   "max_bend_deg": 12.3,
+   "bend_at": "sled nose",
+   "bends_deg": {
+    "pusher hole": 4.51,
+    "sled nose": 12.3
+   },
+   "touches": [
+    "launch_carriage",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 1.8
+  },
+  "tow": {
+   "eye_dev_deg": 0.28,
+   "max_bend_deg": 12.3,
+   "bend_at": "sled nose",
+   "bends_deg": {
+    "pusher hole": 4.5,
+    "sled nose": 12.3
+   },
+   "touches": [
+    "launch_carriage",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 2.3
+  },
+  "release": {
+   "eye_dev_deg": 0.28,
+   "max_bend_deg": 12.3,
+   "bend_at": "sled nose",
+   "bends_deg": {
+    "pusher hole": 4.07,
+    "sled nose": 12.3
+   },
+   "touches": [
+    "launch_carriage"
+   ],
+   "reel_cone_deg": 2.3
+  },
+  "reel_in": {
+   "eye_dev_deg": 0.44,
+   "max_bend_deg": 12.3,
+   "bend_at": "sled nose",
+   "bends_deg": {
+    "pusher hole": 4.07,
+    "sled nose": 12.3
+   },
+   "touches": [
+    "launch_carriage"
+   ],
+   "reel_cone_deg": 2.4
+  },
+  "approach": {
+   "eye_dev_deg": 0.5,
+   "max_bend_deg": 11.17,
+   "bend_at": "sled nose",
+   "bends_deg": {
+    "pusher hole": 3.91,
+    "sled nose": 11.17
+   },
+   "touches": [
+    "launch_carriage"
+   ],
+   "reel_cone_deg": 2.5
+  },
+  "re_unclutch": {
+   "eye_dev_deg": 2.23,
+   "max_bend_deg": 2.23,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 2.23
+   },
+   "touches": [],
+   "reel_cone_deg": 4.2
+  },
+  "re_cock": {
+   "eye_dev_deg": 1.56,
+   "max_bend_deg": 1.56,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 1.56
+   },
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 3.6,
+   "max_slack_mm": 9.7,
+   "max_sag_mm": 32.1
+  },
+  "re_clutch_in": {
+   "eye_dev_deg": 0.0,
+   "max_bend_deg": 0.0,
+   "bend_at": "none",
+   "bends_deg": {},
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 0.0,
+   "max_slack_mm": 9.7,
+   "max_sag_mm": 32.1
+  },
+  "re_take_up": {
+   "eye_dev_deg": 2.6,
+   "max_bend_deg": 2.6,
+   "bend_at": "pusher hole",
+   "bends_deg": {
+    "pusher hole": 2.6
+   },
+   "touches": [
+    "winch_drum",
+    "winch_line_pack"
+   ],
+   "reel_cone_deg": 4.6,
+   "max_slack_mm": 9.2,
+   "max_sag_mm": 30.6
+  }
+ },
+ "line_note": "eye_dev_deg: angle between the line leaving the top of the winch drum and the line axis (parallel to the dart axis through the tail knot; the drum's tangent point is on it at the mid pack radius, 4.5 mm above or below it full or empty); max_bend_deg: largest bend between the drum and the dart tail; touches: parts the line touches outside the drum (the pusher hole, the cradle and the lip roller are on the carriage); reel_cone_deg: the line's turn where it leaves the drum (from the pack's tangent to the line: the same angle, the exit is tangential); max_slack_mm / max_sag_mm (D51j cock steps): the most line a cock step leaves slack and how far it hangs below the line between the drum and the yoke post (touches lists any part it meets)"
+}
+CLEAN
+--- tether check: exit 0, 102 s
+
+=== dart on its seat
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+  ok   on its seat      0.00 mm3 in the yoke, must be free
+  ok   back 0.1        16.13 mm3 in the yoke, must touch
+  ok   down 0.1        70.09 mm3 in the yoke, must touch
+  ok   left 0.4        87.78 mm3 in the yoke, must touch
+  ok   right 0.4       60.72 mm3 in the yoke, must touch
+  ok   up 1            -0.00 mm3 in the yoke, must be free
+  ok   up 30            0.00 mm3 in the yoke, must be free
+  dart: 255.1 g in its own files, 254.7 g in params
+SEAT OK
+--- dart on its seat: exit 0, 73 s
+
+=== build order
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+  ok   launcher onto the deck (nose up, back under the bridges, nose down)
+  ok   winch onto the rail's rear end
+  ok   electronics box in from the left, tongues under the bridges
+  ok   lid of the box, in from the left
+  ok   gear stand down onto the deck
+  ok   three gears and the bar onto the posts
+  ok   motor unit in from the right
+  ok   third contact lever onto the gear stand
+  ok   Jetson into its rim
+  ok   screw rail screw u -24 side 1: 110 mm free
+  ok   screw rail screw u -24 side -1: 110 mm free
+  ok   screw rail screw u 6 side 1: 110 mm free
+  ok   screw rail screw u 6 side -1: 110 mm free
+  ok   screw rail screw u 62 side 1: 110 mm free
+  ok   screw rail screw u 62 side -1: 110 mm free
+  ok   screw rail screw u 90 side 1: 110 mm free
+  ok   screw rail screw u 90 side -1: 110 mm free
+  ok   screw gear axle flange +1: 110 mm free
+  ok   screw gear axle flange -1: 110 mm free
+  ok   screw bumper side +1: 110 mm free
+  ok   screw bumper side -1: 110 mm free
+  ok   screw spring pin yoke side +1: 110 mm free
+  ok   screw spring pin front rail side +1: 110 mm free
+  ok   screw spring pin yoke side -1: 110 mm free
+  ok   screw spring pin front rail side -1: 110 mm free
+  ok   screw lever seated, foot: 110 mm free
+  ok   screw lever seated, contact: 110 mm free
+  ok   screw lever home, foot: 110 mm free
+  ok   screw lever home, contact: 110 mm free
+  ok   screw launcher foot y 184: 110 mm free
+  ok   screw launcher foot y 96: 110 mm free
+  ok   screw winch frame y -44.7: 110 mm free
+  ok   screw winch frame y 44.7: 110 mm free
+  ok   screw winch gear hub: 110 mm free
+  ok   screw gear bar x -69: 110 mm free
+  ok   screw gear bar x -198: 110 mm free
+  ok   screw soft finger collar: 110 mm free
+  ok   screw soft finger drum: 110 mm free
+  ok   screw box tab: 110 mm free
+  ok   screw box lid: 110 mm free
+  ok   screw gear stand x -146: 110 mm free
+  ok   screw gear stand x -110: 87 mm free (then winch_bracket)
+  ok   screw motor foot x -97: 110 mm free
+  ok   screw motor foot x -63: 94 mm free (then motor_pinion)
+  ok   screw third lever, foot: 110 mm free
+BUILD ORDER OK
+--- build order: exit 0, 78 s
+
+=== gear stand under load
+  ok   50 N pull        posts lean [0.32, 0.32, 0.49] mm at the gears (limit 0.8), its screws carry [50.0, 53.0] N
+  ok   fuse pins break  posts lean [1.49, 1.52, 2.31] mm at the gears (limit 3.5), its screws carry [234.0, 249.0] N
+STAND OK
+--- gear stand under load: exit 0, 51 s
+
+=== what holds it together
+  ok   559 N stop                     bridge on the deck, roof (along the layers)                    659 N a side               7.8 MPa of 40 (x5.1)  30 % infill: x3.5
+  ok   559 N stop                     bridge, inner wall (across the layers)                         532 N                      6.2 MPa of 15 (x2.4)  30 % infill: x2.1
+  ok   559 N stop                     bridge, outer wall (across the layers)                         127 N                      5.5 MPa of 15 (x2.7)  30 % infill: x2.7
+  ok   559 N stop                     tab of the foot under the bridge (along the layers)            659 N at 8 mm              9.6 MPa of 40 (x4.2)  30 % infill: x2.8
+  ok   559 N stop                     low step in front of the feet (shear between layers)           232 N a side               2.1 MPa of 7.5 (x3.6)  30 % infill: x3.5
+  ok   559 N stop                     square lugs between rails and side plates (side pressure)      140 N each                 2.4 MPa of 40 (x16.8)  30 % infill: x7.7
+  ok   559 N stop                     ear of the front rail that catches the yoke (across the layers) 280 N at 25 mm             2.7 MPa of 15 (x5.5)  30 % infill: x2.6
+  ok   3 springs drawn                square hole of the gear axle in the right side plate (side pressure) 6.0 N m                    2.5 MPa of 40 (x15.9)  30 % infill: x6.9
+  ok   3 springs on the red bar       red bar beside the rail (along the layers)                     60 N at 24 mm              2.2 MPa of 40 (x18.0)
+  ok   3 springs on the red bar       rail between the two windows (shear between layers)            60 N a side                0.3 MPa of 7.5 (x28.3)  30 % infill: x17.6
+  ok   75 N tow                       gear stand: pull on the hardest loaded deck screw              tooth force 87 N          79.5 N of 600 (x7.5)  30 % infill: x6.0
+  ok   75 N tow                       motor plate's foot: pull on the hardest loaded deck screw      tooth force 87 N          79.5 N of 600 (x7.5)  30 % infill: x6.0
+  ok   75 N tow                       one post of the gear stand, without the bar (across the layers) 174 N                      2.0 MPa of 15 (x7.5)
+  ok   75 N tow                       gear stand's arm out to the rear post (along the layers)       132 N at 42 mm             2.6 MPa of 40 (x15.4)
+  ok   fuse pins break                gear stand: pull on the hardest loaded deck screw              tooth force 271 N        249.0 N of 600 (x2.4)  30 % infill: x1.9
+  ok   fuse pins break                motor plate's foot: pull on the hardest loaded deck screw      tooth force 271 N        248.0 N of 600 (x2.4)  30 % infill: x1.9
+  ok   fuse pins break                one post of the gear stand, without the bar (across the layers) 542 N                      6.2 MPa of 15 (x2.4)
+  ok   fuse pins break                gear stand's arm out to the rear post (along the layers)       413 N at 42 mm             8.1 MPa of 40 (x4.9)
+  ok   fuse pins break while cocking  motor plate's foot: pull on the hardest loaded deck screw      10.16 N m                179.3 N of 600 (x3.3)  30 % infill: x2.7
+  ok   shot's kick backwards          launcher's front screws                                        90 N                     151.8 N of 600 (x4.0)  30 % infill: x3.2
+HOLDS OK
+--- what holds it together: exit 0, 0 s
+
+=== does it stand still on the floor
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+stage 4: 2.59 kg, centre x -24, y 116, z -31, inertia about y 0.057 kg m2
+  ok   1 spring(s), 2 kg on the deck: crank push 14 N needs 0.0 kg (over the top 2.3); hops (mm) rear right 3.1, rear left 3.7, front right 0.3, front left 1.5; slides 12.8; tilt when the dart leaves 0.01  | nothing on it: rear right 19.7, rear left 19.8, front right 2.4, front left 1.6, slides -18.5
+  ok   2 spring(s), 4 kg on the deck: crank push 28 N needs 0.2 kg (over the top 5.7); hops (mm) rear right 2.7, rear left 2.0, front right 0.7, front left 0.3; slides 9.7; tilt when the dart leaves 0.01  | nothing on it: rear right 46.3, rear left 46.9, front right 5.6, front left 6.1, slides -54.9
+  ok   3 spring(s), 6 kg on the deck: crank push 42 N needs 1.1 kg (over the top 11.3); hops (mm) rear right 11.1, rear left 11.1, front right 0.4, front left 0.6; slides 8.1; tilt when the dart leaves 0.03  | nothing on it: rear right 84.2, rear left 85.4, front right 10.2, front left 11.7, slides -82.9
+stage 5: 5.24 kg, centre x -55, y 59, z -45, inertia about y 0.080 kg m2
+  ok   1 spring(s), 0 kg on the deck: crank push 14 N needs 0.0 kg (over the top 0.3); hops (mm) rear right 3.6, rear left 3.5, front right 0.1, front left 0.8; slides 8.6; tilt when the dart leaves 0.01
+  ok   2 spring(s), 0 kg on the deck: crank push 28 N needs 0.0 kg (over the top 4.4); hops (mm) rear right 10.0, rear left 12.0, front right 0.3, front left 4.0; slides 4.0; tilt when the dart leaves 0.03
+  ok   3 spring(s), 0 kg on the deck: crank push 42 N needs 0.0 kg (over the top 8.4); hops (mm) rear right 15.7, rear left 21.6, front right 1.5, front left 8.3; slides 2.4; tilt when the dart leaves 0.02
+KICK OK
+--- does it stand still on the floor: exit 0, 83 s
+
+=== assumptions page up to date
+up to date
+--- assumptions page up to date: exit 0, 0 s
+
+=== the dart's fit in the launcher
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+{
+ "out": "../kedge/out37",
+ "ref": "base/cad/parts/launch_dart_v30_solid.npz",
+ "states": 765,
+ "build": "D51",
+ "params_version": "1.10.0-D51",
+ "overlaps_new": {
+  "launch_sw_seated": [
+   0.407,
+   "re_cock",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ]
+ },
+ "overlaps_ref": {
+  "launch_sw_seated": [
+   0.474,
+   "re_cock",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ]
+ },
+ "overlaps_rope": {
+  "launch_line_a8": [
+   10.125,
+   "re_cock",
+   {
+    "aim_deg": 34.0,
+    "dart_flight": 1.0,
+    "dart_return": 1.0
+   }
+  ],
+  "launch_line_p": [
+   33.995,
+   "launch_sweep",
+   {}
+  ],
+  "launch_line_a7": [
+   10.12,
+   "launch_shot",
+   {
+    "launch_travel": 240.61546738526
+   }
+  ],
+  "launch_line_a6": [
+   10.116,
+   "launch_sweep",
+   {}
+  ],
+  "launch_line_a4": [
+   10.106,
+   "launch_shot",
+   {
+    "launch_travel": 240.61546738526
+   }
+  ],
+  "launch_line_a5": [
+   10.111,
+   "launch_sweep",
+   {}
+  ],
+  "launch_line_a0": [
+   10.088,
+   "launch_sweep",
+   {}
+  ],
+  "launch_line_a1": [
+   10.092,
+   "launch_shot",
+   {
+    "launch_travel": 240.61546738526
+   }
+  ],
+  "launch_line_a2": [
+   10.097,
+   "launch_sweep",
+   {}
+  ],
+  "launch_line_a3": [
+   10.102,
+   "launch_sweep",
+   {}
+  ]
+ },
+ "rope_checks": {
+  "tie": {
+   "holes": [
+    [
+     160.0,
+     2.46,
+     -3.0
+    ],
+    [
+     160.0,
+     -0.86,
+     -3.0
+    ]
+   ],
+   "knot": [
+    163.5,
+    1.5,
+    -3.0
+   ],
+   "line_d": 1.2,
+   "knot_r": 2.0,
+   "u": {
+    "axis": [
+     156.0,
+     0.0,
+     -3.0
+    ],
+    "r": 4.4,
+    "bore": 3.0
+   },
+   "line_z": -3.0,
+   "line_y": 1.5
+  },
+  "ok": true
+ },
+ "fails": {},
+ "wanted_contacts": {
+  "launch_sw_seated": {
+   "mm3": 0.407,
+   "max_mm3": 6.0,
+   "why": "the dart's pod presses the nub"
+  }
+ },
+ "line_model_overlaps": {
+  "rope | launch_line_a8": 10.125,
+  "rope | launch_line_p": 33.995,
+  "rope | launch_line_a7": 10.12,
+  "rope | launch_line_a6": 10.116,
+  "rope | launch_line_a4": 10.106,
+  "rope | launch_line_a5": 10.111,
+  "rope | launch_line_a0": 10.088,
+  "rope | launch_line_a1": 10.092,
+  "rope | launch_line_a2": 10.097,
+  "rope | launch_line_a3": 10.102
+ },
+ "rest": {
+  "dart_vs_carriage_mm3": 0.0,
+  "dart_down_0p5_vs_carriage_mm3": 1058.182
+ },
+ "seconds": 371
+}
+FITS
+--- the dart's fit in the launcher: exit 0, 373 s
+
+=== waiting for the audit
+--- audit: exit 0, 1865 s (log out/d51/audit.log)
+      warn winch_frame: overhang 1066.7 mm2 steeper than 45 deg: needs supports or a better print_tf
+      allowed contacts: 76
+    CLEAN
+
+=== guide
+  note: step 2 'Press in the brass inserts' is a wiring step: prepended 'Battery unplugged.'
+  note: step 9 'Contacts on the rail' is a wiring step: prepended 'Battery unplugged.'
+  note: step 20 'Third contact' is a wiring step: prepended 'Battery unplugged.'
+  note: step 21 'Line to the dart' is a wiring step: prepended 'Battery unplugged.'
+  note: step 23 'Jetson' is a wiring step: prepended 'Battery unplugged.'
+guide: out/d51/guide.pdf (24 steps, audit CLEAN, print list yes)
+--- guide: exit 0, 2 s
+
+=== step export
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+  frame_ebay                      2584 tri ->   2584 faces (triangles)    4.5 s  ok  vol err 0.000 %
+  frame_ebay_lid                   504 tri ->    439 faces (facets)    0.7 s  ok  vol err 0.000 %
+  frame_ebay_esp_clamp             112 tri ->     44 faces (facets)    0.1 s  ok  vol err 0.000 %
+  frame_pcb_esp32                  118 tri ->     50 faces (facets)    0.1 s  ok  vol err 0.000 %
+  frame_pcb_bts7960                648 tri ->    540 faces (facets)    1.2 s  ok  vol err 0.000 %
+  frame_perfboard                   12 tri ->      8 faces (facets)    0.0 s  ok  vol err 0.000 %
+  frame_fuse_20a                    12 tri ->      8 faces (facets)    0.0 s  ok  vol err 0.000 %
+  frame_deck_1                    3798 tri ->   3798 faces (triangles)    6.8 s  ok  vol err 0.000 %
+  frame_deck_2                    1758 tri ->   1363 faces (facets)    3.1 s  ok  vol err 0.000 %
+  motor_cover                    11356 tri ->   9129 faces (facets)   15.3 s  ok  vol err 0.000 %
+  motor_disc                      6668 tri ->   5848 faces (facets)    9.5 s  ok  vol err 0.000 %
+  motor_puck                      4928 tri ->   3738 faces (facets)    7.0 s  ok  vol err 0.000 %
+  motor_shaft                     2298 tri ->   1614 faces (facets)    2.9 s  ok  vol err 0.000 %
+  motor_pinion                   14606 tri ->  11793 faces (facets)   20.2 s  ok  vol err 0.000 %
+  motor_shear_pins                 184 tri ->    106 faces (facets)    0.2 s  ok  vol err 0.000 %
+  motor_plate                     7720 tri ->   6085 faces (facets)   10.4 s  ok  vol err 0.000 %
+  motor_gearbox                   4146 tri ->   3441 faces (facets)    6.3 s  ok  vol err 0.000 %
+  motor_wheel_pin                  188 tri ->     74 faces (facets)    0.2 s  ok  vol err 0.000 %
+  motor_white_wheel               1024 tri ->    867 faces (facets)    1.5 s  ok  vol err 0.000 %
+  motor_disc_screws                880 tri ->    568 faces (facets)    1.4 s  ok  vol err 0.000 %
+  drum_coupler                   40718 tri ->  34713 faces (facets)   55.3 s  ok  vol err 0.000 %
+  drum_shaft                      1202 tri ->    728 faces (facets)    1.9 s  ok  vol err 0.000 %
+  launch_side_l                   6194 tri ->   6194 faces (triangles)   11.2 s  ok  vol err 0.000 %
+  launch_side_r                   5014 tri ->   5014 faces (triangles)    9.2 s  ok  vol err 0.000 %
+  launch_rail_rear                3448 tri ->   2471 faces (facets)    4.7 s  ok  vol err 0.000 %
+  launch_rail_front               5212 tri ->   5210 faces (triangles)   11.1 s  ok  vol err 0.000 %
+  launch_carriage                23872 tri ->  17235 faces (facets)   28.3 s  ok  vol err 0.000 %
+  launch_carriage_yoke           20740 tri ->  20740 faces (triangles)   41.2 s  ok  vol err 0.000 %
+  launch_big_gear                25708 tri ->  21384 faces (facets)   33.5 s  ok  vol err 0.000 %
+  launch_drive_gear              15424 tri ->  13499 faces (facets)   24.5 s  ok  vol err 0.000 %
+  launch_sprag                    1176 tri ->   1032 faces (facets)    2.3 s  ok  vol err 0.000 %
+  launch_backstop                 1176 tri ->   1032 faces (facets)    1.8 s  ok  vol err 0.000 %
+  launch_sleeve                   5466 tri ->   5466 faces (triangles)   10.0 s  ok  vol err 0.000 %
+  launch_gear_stub                2590 tri ->   2085 faces (facets)    4.2 s  ok  vol err 0.000 %
+  launch_spacer_drive             2160 tri ->   1790 faces (facets)    3.0 s  ok  vol err 0.000 %
+  launch_spacer_big               1196 tri ->   1047 faces (facets)    1.8 s  ok  vol err 0.000 %
+  launch_winch_key_r                28 tri ->     20 faces (facets)    0.1 s  ok  vol err 0.000 %
+  launch_winch_key_l                28 tri ->     20 faces (facets)    0.0 s  ok  vol err 0.000 %
+  launch_bumper_l                10796 tri ->  10796 faces (triangles)   21.2 s  ok  vol err 0.000 %
+  launch_pin_yoke_l                284 tri ->    162 faces (facets)    0.3 s  ok  vol err 0.000 %
+  launch_pin_gate_l                284 tri ->    162 faces (facets)    0.3 s  ok  vol err 0.000 %
+  launch_bumper_r                10796 tri ->  10796 faces (triangles)   19.5 s  ok  vol err 0.000 %
+  launch_pin_yoke_r                284 tri ->    162 faces (facets)    0.3 s  ok  vol err 0.000 %
+  launch_pin_gate_r                284 tri ->    162 faces (facets)    0.3 s  ok  vol err 0.000 %
+  launch_spring_l_hook_a          1080 tri ->    895 faces (facets)    2.1 s  ok  vol err 0.000 %
+  launch_spring_l_hook_c          1080 tri ->    895 faces (facets)    1.6 s  ok  vol err 0.000 %
+  launch_spring_l_0                612 tri ->    537 faces (facets)    0.9 s  ok  vol err 0.000 %
+  launch_spring_l_1                612 tri ->    537 faces (facets)    1.1 s  ok  vol err 0.000 %
+  launch_spring_l_2                612 tri ->    537 faces (facets)    0.9 s  ok  vol err 0.000 %
+  launch_spring_l_3                612 tri ->    537 faces (facets)    1.1 s  ok  vol err 0.000 %
+  launch_spring_l_4                612 tri ->    537 faces (facets)    0.9 s  ok  vol err 0.000 %
+  launch_spring_r_hook_a          1080 tri ->    895 faces (facets)    2.0 s  ok  vol err 0.000 %
+  launch_spring_r_hook_c          1080 tri ->    895 faces (facets)    1.7 s  ok  vol err 0.000 %
+  launch_spring_r_0                612 tri ->    537 faces (facets)    1.1 s  ok  vol err 0.000 %
+  launch_spring_r_1                612 tri ->    537 faces (facets)    0.9 s  ok  vol err 0.000 %
+  launch_spring_r_2                612 tri ->    537 faces (facets)    1.1 s  ok  vol err 0.000 %
+  launch_spring_r_3                612 tri ->    537 faces (facets)    0.9 s  ok  vol err 0.000 %
+  launch_spring_r_4                612 tri ->    537 faces (facets)    0.9 s  ok  vol err 0.000 %
+  launch_spring_m_hook_a          1080 tri ->    895 faces (facets)    2.2 s  ok  vol err 0.000 %
+  launch_spring_m_hook_c          1080 tri ->    895 faces (facets)    1.6 s  ok  vol err 0.000 %
+  launch_spring_m_0                612 tri ->    537 faces (facets)    1.1 s  ok  vol err 0.000 %
+  launch_spring_m_1                612 tri ->    537 faces (facets)    0.9 s  ok  vol err 0.000 %
+  launch_spring_m_2                612 tri ->    537 faces (facets)    1.2 s  ok  vol err 0.000 %
+  launch_spring_m_3                612 tri ->    537 faces (facets)    0.9 s  ok  vol err 0.000 %
+  launch_spring_m_4                612 tri ->    537 faces (facets)    1.3 s  ok  vol err 0.000 %
+  launch_sw_seated                 756 tri ->    756 faces (triangles)    1.4 s  ok  vol err 0.000 %
+  launch_sw_home                   756 tri ->    756 faces (triangles)    1.8 s  ok  vol err 0.000 %
+  launch_line_a0                    44 tri ->     22 faces (facets)    0.1 s  ok  vol err 0.000 %
+  launch_line_a1                    44 tri ->     22 faces (facets)    0.1 s  ok  vol err 0.000 %
+  launch_line_a2                    44 tri ->     22 faces (facets)    0.1 s  ok  vol err 0.000 %
+  launch_line_a3                    44 tri ->     22 faces (facets)    0.1 s  ok  vol err 0.000 %
+  launch_line_a4                    44 tri ->     22 faces (facets)    0.1 s  ok  vol err 0.000 %
+  launch_line_a5                    44 tri ->     22 faces (facets)    0.2 s  ok  vol err 0.000 %
+  launch_line_a6                    44 tri ->     22 faces (facets)    0.2 s  ok  vol err 0.000 %
+  launch_line_a7                    44 tri ->     22 faces (facets)    0.1 s  ok  vol err 0.000 %
+  launch_line_a8                    44 tri ->     22 faces (facets)    0.1 s  ok  vol err 0.000 %
+  launch_line_p                    108 tri ->     63 faces (facets)    0.1 s  ok  vol err 0.000 %
+  launch_dart                    36722 tri ->  33591 faces (simplified)   69.0 s  ok  vol err 0.000 %
+  winch_shaft                    16320 tri ->  16320 faces (triangles)   28.9 s  ok  vol err 0.000 %
+  winch_gear                     13384 tri ->  13384 faces (triangles)   23.9 s  ok  vol err 0.000 %
+  winch_collar                   18496 tri ->  17694 faces (facets)   26.7 s  ok  vol err 0.000 %
+  winch_drum                      6536 tri ->   5027 faces (facets)    9.8 s  ok  vol err 0.000 %
+  winch_line_pack                 1536 tri ->   1344 faces (facets)    2.3 s  ok  vol err 0.000 %
+  winch_idler_1                  15828 tri ->  13177 faces (facets)   24.0 s  ok  vol err 0.000 %
+  winch_idler_2                  15828 tri ->  13177 faces (facets)   24.9 s  ok  vol err 0.000 %
+  winch_idler_3                  15828 tri ->  13177 faces (facets)   22.4 s  ok  vol err 0.000 %
+  winch_idler_bar                 3236 tri ->   2429 faces (facets)    4.1 s  ok  vol err 0.000 %
+  winch_bushing                   2408 tri ->   2094 faces (facets)    4.5 s  ok  vol err 0.000 %
+  winch_frame                     3854 tri ->   2915 faces (facets)    6.2 s  ok  vol err 0.000 %
+  winch_finger_collar             1464 tri ->   1066 faces (facets)    2.4 s  ok  vol err 0.000 %
+  winch_finger_drum               1464 tri ->   1066 faces (facets)    2.0 s  ok  vol err 0.000 %
+  winch_bracket                   9612 tri ->   9612 faces (triangles)   18.8 s  ok  vol err 0.000 %
+  winch_sw_index                   756 tri ->    756 faces (triangles)    1.4 s  ok  vol err 0.000 %
+  base_jetson                       28 tri ->     15 faces (facets)    0.0 s  ok  vol err 0.000 %
+step: 94 parts, 0 invalid, assembly ok, 414.3 s -> out/d51/step
+--- step export: exit 0, 478 s
+
+=== done in 2411 s: out/d51
+  out/d51/audit.txt
+  out/d51/audit_sheet.png
+  out/d51/sections.png
+  out/d51/sim.html
+  out/d51/assembly.html
+  out/d51/BOM.md
+  out/d51/guide.pdf
+  out/d51/pack/PRINT_SHEET.pdf
+Problems:
+  pack (exit 2)
+  d51 print pack zip (exit 1)
+RC 1

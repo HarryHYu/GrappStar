@@ -128,15 +128,22 @@ def t1():
 def t2():
     s = Sk()
     s.ground(2, 80, 21)
-    s.dart(66, 24.0, 0, 1.15, drills=True)
-    s.line((54.6, 24), (17, 31.4), w=0.45)
-    s.scale(17, 31.4, 169)
-    s.line((19, 21), (19, 44), w=0.6)
-    s.text(20.5, 41, "stick with a mark")
-    s.arrow((12, 21), (12, 29), both=True, head=1.6); s.text(1, 24, "40 cm")
-    s.arrow((19, 14.5), (54.6, 14.5), both=True, head=1.6); s.text(37, 10.8, "3 m along the ground", anchor="middle")
-    s.arrow((12, 48), (2, 48), w=0.7); s.text(14, 47, "pull slowly, half a kilo more each second")
-    s.arrow((74, 34), (79, 38)); s.text(70, 40, "nose up?", anchor="middle"); s.text(64, 4.5, "arms fully down?", anchor="middle"); s.line((62, 7.5), (62.5, 14), w=0.25)
+    s.dart(68, 24.0, 0, 1.0, drills=True)
+    s.line((58, 24), (33, 31.4), w=0.45)
+    s.scale(33, 31.4, 169)
+    s.line((20.8, 33.8), (4, 36.5), w=0.45)
+    s.line((4, 19), (4, 42), w=1.0); s.text(1, 43.5, "stake")
+    s.line((33, 21), (33, 42), w=0.6); s.text(34.5, 40, "stick with a mark at 40 cm")
+    s.poly((38.2, 30.4), (40.2, 30), (40.2, 27.6), (39.2, 26.3), (38.2, 27.6), fill="0.15"); s.text(41.5, 32, "flag of tape")
+    s.rect(8, 21, 6, 3.4, fill="1"); s.rect(24, 21, 6, 3.4, fill="1")                         # two boxes, the tape measure on them
+    s.rect(6, 24.4, 33.2, 1.5, fill="1", w=0.25)
+    for i in range(13):
+        s.line((39.2 - 2.6 * i, 25.9), (39.2 - 2.6 * i, 25.3 if i % 2 else 24.7), w=0.2)
+    s.text(39.2, 21.6, "0", anchor="middle")
+    s.text(1, 15.4, "tape measure on boxes")
+    s.arrow((33, 14.5), (58, 14.5), both=True, head=1.6); s.text(45.5, 10.8, "3 m along the ground", anchor="middle")
+    s.arrow((12, 48.5), (2, 48.5), w=0.7); s.text(14, 47.5, "pull slowly, half a kilo more each second")
+    s.arrow((75, 33), (80, 37)); s.text(72, 34.8, "nose up?", anchor="end"); s.text(66, 4.5, "arms fully down?", anchor="middle"); s.line((64.5, 7.5), (65, 14.5), w=0.25)
     s.text(1, 56.5, "You stand beside the rope, never in line with it.", size=2.9)
     return s
 

@@ -1,0 +1,12 @@
+{"part": "drill_leg_L_auger", "folder": "out37", "support_all_mm3": 724.3, "inside_the_hub_mm3": 710.0, "in_the_wire_groove_mm3": 0.3, "deepest_mm": 26.8, "time": "51m 39s"}
+{"part": "drill_leg_L_auger", "folder": "out38", "support_all_mm3": 29.4, "inside_the_hub_mm3": 15.2, "in_the_wire_groove_mm3": 0.3, "deepest_mm": 2.6, "time": "49m 58s"}
+{"part": "drill_leg_L", "folder": "out37", "support_all_mm3": 476.6, "in_the_motor_tube_mm3": 145.5, "time": "19m 55s"}
+{"part": "drill_leg_L", "folder": "out38", "support_all_mm3": 429.5, "in_the_motor_tube_mm3": 120.4, "time": "19m 29s"}
+{"part": "frame", "folder": "out37", "support_all_mm3": 15072.7, "in_the_leg_motor_well_mm3": 938.3, "well_top_z": 18.6, "in_the_camera_pocket_mm3": 286.5, "time": "4h 15m 1s"}
+{"part": "frame", "folder": "out38", "support_all_mm3": 14573.6, "in_the_leg_motor_well_mm3": 841.7, "well_top_z": 20.2, "in_the_camera_pocket_mm3": 286.5, "time": "4h 11m 16s"}
+{"part": "drill_leg_L_auger", "folder": "out37", "support_all_mm3": 724.3, "inside_the_hub_mm3": 710.0, "in_the_wire_groove_mm3": 0.3, "deepest_mm": 26.8, "time": "51m 39s"}
+{"part": "drill_leg_L_auger", "folder": "out38", "support_all_mm3": 29.4, "inside_the_hub_mm3": 15.2, "in_the_wire_groove_mm3": 0.3, "deepest_mm": 2.6, "time": "49m 58s"}
+{"part": "drill_leg_L", "folder": "out37", "support_all_mm3": 263.8, "in_the_motor_tube_mm3": 0.0, "time": "18m 32s"}
+{"part": "drill_leg_L", "folder": "out38", "support_all_mm3": 263.8, "in_the_motor_tube_mm3": 0.0, "time": "18m 26s"}
+{"part": "frame", "folder": "out37", "support_all_mm3": 12436.8, "in_the_leg_motor_well_mm3": 732.0, "well_top_z": 18.6, "in_the_camera_pocket_mm3": 273.4, "time": "3h 58m 14s"}
+{"part": "frame", "folder": "out38", "support_all_mm3": 12105.6, "in_the_leg_motor_well_mm3": 475.6, "well_top_z": 8.4, "in_the_camera_pocket_mm3": 273.4, "time": "3h 55m 29s"}

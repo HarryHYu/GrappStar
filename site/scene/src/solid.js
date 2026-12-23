@@ -6,7 +6,7 @@ import { NOISE, LIGHT, FOG } from './glsl.js';
 export const SURF = [
   { rough: .43, metal: 0, f0: .05 },    // 0 carbon fibre plastic
   { rough: .37, metal: 0, f0: .047 },   // 1 plain print
-  { rough: .66, metal: 0, f0: .038 },   // 2 rubber
+  { rough: .50, metal: 0, f0: .036 },   // 2 rubber
   { rough: .27, metal: 1 },             // 3 steel
   { rough: .24, metal: 1 },             // 4 brass
   { rough: .50, metal: 1 },             // 5 cast metal
@@ -30,7 +30,7 @@ vec4 cell(int i){ return texelFetch(uPart, ivec2(i, int(aP+.5)), 0); }
 `;
 
 const VERT = PART_VERT + /* glsl */`
-out vec3 vW, vRest, vObj; out vec3 vN, vNo; flat out vec3 vPd, vPdW, vRdW, vRd; flat out vec4 vCol, vSur, vEx; out float vA;
+centroid out vec3 vW, vRest, vObj; centroid out vec3 vN, vNo; flat out vec3 vPd, vPdW, vRdW, vRd; flat out vec4 vCol, vSur, vEx; centroid out float vA;
 void main(){
   vec4 a = cell(0), b = cell(1), c = cell(2); vCol = cell(3); vSur = cell(4); vec4 d = cell(5); vEx = vec4(cell(6).xyz, d.w);
   vec3 r = position*uQ.w+uQ.xyz; vRest = r;
@@ -44,16 +44,16 @@ void main(){
 
 const FRAG = /* glsl */`
 precision highp float; precision highp sampler2D; precision highp sampler3D;
-in vec3 vW, vRest, vObj; in vec3 vN, vNo; flat in vec3 vPd, vPdW, vRdW, vRd; flat in vec4 vCol, vSur, vEx; in float vA;
+centroid in vec3 vW, vRest, vObj; centroid in vec3 vN, vNo; flat in vec3 vPd, vPdW, vRdW, vRd; flat in vec4 vCol, vSur, vEx; centroid in float vA;
 layout(location=0) out vec4 outC;
 uniform sampler3D uField; uniform vec3 uFLo, uFSize; uniform float uFOn, uExp; uniform mat4 uRoot;
-uniform float uDust; uniform vec3 uDustCol; uniform vec4 uClip; uniform float uFine, uCutY;
+uniform float uDust; uniform vec3 uDustCol; uniform vec4 uClip; uniform float uFine; uniform vec2 uCutK;
 ${NOISE}${LIGHT}${FOG}
 void main(){
   if (dot(vW, uClip.xyz) > uClip.w) discard;
   if (vEx.z > 0. && vEx.z*1.02 > ign(gl_FragCoord.xy)) discard;                 // a part that fades out of the way
   vec3 v = normalize(cameraPosition-vW), ng = normalize(vN), n = ng, alb = vCol.rgb;
-  if (vSur.w > .5 && vObj.y < uCutY) discard;
+  if (vSur.w > .5 && vObj.y < (vSur.w > 1.5 ? uCutK.y : uCutK.x)) discard;                 // a straight cut that moves in from the side: what lies before it is gone, the open insides show the face of the cut
   if (!gl_FrontFacing) {                                                         // inside of a part that is cut open: the face of the cut
     if (vSur.w < .5) discard; vec3 cn = normalize(mat3(uRoot)*vec3(0.,-1.,0.)); float hatch = smoothstep(.40,.55, abs(fract((vObj.x+vObj.z)*.22)-.5)*2.);
     vec3 cc = mix(vec3(.70,.13,.015), vec3(.86,.24,.04), hatch)*.9; outC = vec4(haze(cc*(envAt(cn, 1.)*.9+uSunCol*.10)+cc*.05, vW), 1.); return; }
@@ -133,9 +133,9 @@ export function solidMaterial(shared, own) {
 }
 
 const DEPTH_VERT = PART_VERT + /* glsl */`
-out float vY; uniform float uCutY;
+out float vY; uniform vec2 uCutK;
 void main(){ vec4 a = cell(0), b = cell(1), c = cell(2); vec4 r = vec4(position*uQ.w+uQ.xyz, 1.); vec3 o = vec3(dot(a, r), dot(b, r), dot(c, r));
-  vY = cell(4).w > .5 ? o.y-uCutY : 1.; if (cell(6).z > .5) { gl_Position = vec4(0., 0., 2., 1.); return; } gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(o, 1.); }`;
+  vY = cell(4).w > .5 ? o.y-(cell(4).w > 1.5 ? uCutK.y : uCutK.x) : 1.; if (cell(6).z > .5) { gl_Position = vec4(0., 0., 2., 1.); return; } gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(o, 1.); }`;
 export function solidDepth(own) {
   return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: DEPTH_VERT, fragmentShader: 'precision highp float; in float vY; out vec4 o; void main(){ if (vY < 0.) discard; o = vec4(1.); }', uniforms: own, side: DoubleSide });
 }
@@ -143,7 +143,7 @@ export function solidDepth(own) {
 // ---- the clear covers: drawn after everything else, first the far wall, then the near one
 const CLEAR = /* glsl */`
 precision highp float; precision highp sampler2D;
-in vec3 vW, vRest, vObj; in vec3 vN, vNo; flat in vec3 vPd, vPdW, vRdW, vRd; flat in vec4 vCol, vSur, vEx; in float vA;
+centroid in vec3 vW, vRest, vObj; centroid in vec3 vN, vNo; flat in vec3 vPd, vPdW, vRdW, vRd; flat in vec4 vCol, vSur, vEx; centroid in float vA;
 layout(location=0) out vec4 outC; uniform vec4 uClip; uniform float uDust; uniform vec3 uDustCol;
 ${NOISE}${LIGHT}${FOG}
 void main(){
@@ -153,8 +153,9 @@ void main(){
   vec3 t = vPdW-ng*dot(vPdW, ng); vec3 n = normalize(ng+t*(x*x*x*.5*k+(h11(floor(ph))-.5)*.10*(1.-smoothstep(.3,1.5,fw))+(vn2(vec2(ph*.11,2.))-.5)*.07));
   float nv = clamp(dot(n, v), .03, 1.), F = .045+.955*pow(1.-nv, 5.), rough = mix(.34, .17, k);
   vec3 r = reflect(-v, n), h = normalize(v+uSunDir); float vis = sunVis(vW, ng), a = rough*rough, nl = dot(n, uSunDir);
-  vec3 spec = envAt(r, rough)*(F*1.6+.02) + uSunCol*vis*D_GGX(clamp(dot(n,h),0.,1.), a)*V_SM(clamp(nl,0.,1.), nv, a)*PI*clamp(nl,0.,1.)*F_S(vec3(.045), clamp(dot(v,h),0.,1.)) + keyLight(n, v, vec3(0.), rough, 0., vec3(.05), 1.);
-  float milk = .10+.16*(1.-nv)+.05*(vn2(vec2(ph*.2, 1.))-.5);                      // every layer line scatters a little light
+  vec3 spec = envAt(r, rough)*(F*1.05+.01) + uSunCol*vis*D_GGX(clamp(dot(n,h),0.,1.), a)*V_SM(clamp(nl,0.,1.), nv, a)*PI*clamp(nl,0.,1.)*F_S(vec3(.045), clamp(dot(v,h),0.,1.)) + keyLight(n, v, vec3(0.), rough, 0., vec3(.05), 1.);
+  spec = min(spec, vec3(3.));                                                   // no lone sample brighter than the film can take
+  float milk = .045+.10*(1.-nv)+.03*(vn2(vec2(ph*.2, 1.))-.5);                      // every layer line scatters a little light
   vec3 body = vCol.rgb*(envAt(n, 1.)*.55+uSunCol*vis*(.18*abs(nl)+.12))*milk;
   float d = uDust > .001 ? smoothstep(.62-uDust*.5, .95-uDust*.35, fbm3(vRest*.09)*.7+vn3(vRest*.6)*.25+clamp(ng.y*.75+.35,0.,1.)*.28)*min(1.,uDust*2.2) : 0.;
   body += uDustCol*(envAt(n,1.)+uSunCol*vis*max(nl,0.))*d*.55;
@@ -162,5 +163,5 @@ void main(){
   outC = vec4(haze(body+spec, vW)*vEx.y+vEx.x*vec3(1.,.42,.08)*(.08+.8*pow(1.-nv,2.)), mix(al*.4, al, vEx.y));
 }`;
 export function clearMaterial(shared, own, side) {
-  return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: VERT, fragmentShader: CLEAR, uniforms: { ...shared, ...own }, side, transparent: true, depthWrite: false, premultipliedAlpha: true });
+  return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: VERT, fragmentShader: CLEAR, uniforms: { ...shared, ...own }, side, transparent: true, depthWrite: side === FrontSide, premultipliedAlpha: true, polygonOffset: true, polygonOffsetFactor: .16, polygonOffsetUnits: 3 });
 }

@@ -1,0 +1,16 @@
+the drill is wider than today only at x 92.2 to 106.8 from the axle, by at most 2.8; the point ends 3.2 before the dart's tail end
+  (folded, along the dart: x 142.2 to 156.8 of 160)
+  frame        has 21.04 mm3 more than today in 11 places
+  cover_top    has 1.69 mm3 more than today in 14 places
+  cover_belly  has 2.85 mm3 more than today in 30 places
+  drill_leg_L  has -0.00 mm3 more than today in 0 places
+  drill_leg_R  has 0.00 mm3 more than today in 0 places
+pieces ready 9 s
+states 767 parts 93 99 s
+points                                             touches nothing
+points, 0.5 mm bigger all round                    touches nothing
+points, 1 mm bigger all round                      touches nothing
+points, 2 mm bigger all round                      {'launch_sw_seated': (0.06, 'approach')}
+points, 3 mm bigger all round                      {'launch_sw_seated': (2.43, 'approach')}
+body, covers, arms: all that is more than today    touches nothing
+450 s

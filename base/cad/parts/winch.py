@@ -393,6 +393,13 @@ def frame_solid(P):
     yy = (y["dtip"] - Y0 - 2.0, y["fl_far"][1] - Y0 + 2.0)
     ym, h = 0.5 * (yy[0] + yy[1]), 0.5 * (yy[1] - yy[0])
     c.append(_ext_w([(uf - 20.0, yy[0]), (u1 + 22.0, yy[0]), (u1 + 22.0 - h, ym), (u1 + 22.0, yy[1]), (uf - 20.0, yy[1])], FR_W0 - 1, FR_FLOOR + 1))
+    # a notch in the floor's rear edge between the two right cheeks: only through it an L key can turn the right one of the two screws to the rail
+    # (docs/review/buildable.md; the cheeks carry the pull into the front wall, 13 mm of floor stay between the notch and the window)
+    c.append(box(u1 - 1.0, u1 + 20.0, -48.7, -20.0, FR_W0 - 1, FR_FLOOR + 1))
+    # D67: the notch takes away the foot of the window's right 45 deg side; what was left of the floor there would start in the air as printed. Off with it:
+    # from the window's point on, the floor's edge climbs at 45 deg to the notch
+    ua, yn = u1 + 22.0 - h, -21.0
+    c.append(_ext_w([(ua, ym), (ua - (ym - yn), yn), (ua + (ym - yn), yn)], FR_W0 - 1, FR_FLOOR + 1))
     for (yy_, ww) in D54.WINCH_SCREWS:
         t_ = FR_LUG if yy_ > 0 else FR_FRONT
         c.append(prim.place(FF.m3_counterbore(t_ + 1.0, head_depth=t_ - 3.0), tf.mul(tf.T(uf - t_, yy_, ww), tf.Ry(-90))))

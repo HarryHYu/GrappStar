@@ -1414,7 +1414,7 @@ BASE_PLAIN = [
     ("frame_pcb_esp32", "elec", "Computer board (ESP32-S3)", "The small computer that runs the base. It reads the contacts and tells the motor driver which way to turn."),
     ("frame_pcb_bts7960", "elec", "Motor driver (BTS7960)", "Switches 12 V to the motor, forward or backward, and says how much current the motor draws."),
     ("frame_perfboard", "elec", "Small hole board", "Carries a few resistors and the common wires."),
-    ("frame_fuse_20a", "elec", "20 A fuse", "In the motor's battery wire. Pulling it out is the emergency switch."),
+    ("frame_fuse_20a", "elec", "20 A fuse", "In the motor's battery wire. The emergency switch is the yellow plug in the same wire, outside the box."),
     ("winch_sw_index", "elec", "Click lever", "Rides on the six bumps of the main gear. Each bump closes the contact, so the computer can count the turns."),
     ("launch_sw_home", "elec", "Contact lever, right", "Pressed by the yoke when the sled is at the front."),
     ("launch_sw_seated", "elec", "Contact lever, left", "Pressed by a dart lying in the launcher."),

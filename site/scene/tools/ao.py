@@ -11,7 +11,7 @@ import numpy as np
 from embreex import rtcore_scene as rtcs
 from embreex.mesh_construction import TriangleMesh
 
-SET = dict(dart=dict(h=1.25, pad=7.0, far=70.0, near=25.0, skip=()), launcher=dict(h=4.0, pad=14.0, far=170.0, near=60.0, skip=("launch_carriage", "launch_carriage_yoke", "frame_ebay_lid")))
+SET = dict(dart=dict(h=1.25, pad=7.0, far=70.0, near=25.0, skip=()), launcher=dict(big=20.0, h=4.0, pad=14.0, far=170.0, near=60.0, skip=("launch_carriage", "launch_carriage_yoke", "frame_ebay_lid")))
 
 
 def sphere(n):
@@ -49,17 +49,35 @@ def main():
             i = np.arange(p["v0"], p["v0"] + p["nv"])
             fk = f[p["i0"] // 3:(p["i0"] + p["ni"]) // 3]
             sc = scene_of(v, fk)
-            nn = n[i] / (np.linalg.norm(n[i], axis=1, keepdims=True) + 1e-9)
-            org = np.repeat(v[i] + nn * 0.06, N, 0)
-            u = rng.normal(size=(len(i), 1, 3))
-            q, _ = np.linalg.qr(rng.normal(size=(3, 3)))
-            d = (D[:N] @ q.T)[None] * np.ones((len(i), 1, 1))
-            d = d + nn[:, None, :] * 1.001                          # cosine law: a ball that touches the surface
-            d /= np.linalg.norm(d, axis=2, keepdims=True) + 1e-9
-            d = d.reshape(-1, 3)
-            t = sc.run(org.astype(np.float32), d.astype(np.float32), query="DISTANCE")
-            t = np.where(t > S["near"], S["near"], t) / S["near"]
-            ao[i] = np.sqrt(t).reshape(-1, N).mean(1)               # near walls count most
+
+            def sky(at, nn):
+                nn = nn / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9)
+                org = np.repeat(at + nn * 0.06, N, 0)
+                q, _ = np.linalg.qr(rng.normal(size=(3, 3)))
+                d = (D[:N] @ q.T)[None] * np.ones((len(at), 1, 1))
+                d = d + nn[:, None, :] * 1.001                      # cosine law: a ball that touches the surface
+                d /= np.linalg.norm(d, axis=2, keepdims=True) + 1e-9
+                t = sc.run(org.astype(np.float32), d.reshape(-1, 3).astype(np.float32), query="DISTANCE")
+                t = np.where(t > S["near"], S["near"], t) / S["near"]
+                return np.sqrt(t).reshape(-1, N).mean(1)            # near walls count most
+
+            ao[i] = sky(v[i], n[i])
+            if "big" not in S:
+                continue
+            tri = v[fk]                                             # a big flat face takes its corners' shade a little inside, else one dark corner blackens all of it
+            big = np.linalg.norm(tri - np.roll(tri, 1, 1), axis=2).max(1) > S["big"]
+            if not big.any():
+                continue
+            to = tri[big].mean(1, keepdims=True) - tri[big]
+            far = np.linalg.norm(to, axis=2, keepdims=True) + 1e-9
+            at = (tri[big] + to / far * np.minimum(6.0, far * 0.4)).reshape(-1, 3)
+            c = fk[big].reshape(-1)
+            w = np.repeat(np.linalg.norm(np.cross(tri[big][:, 1] - tri[big][:, 0], tri[big][:, 2] - tri[big][:, 0]), axis=1), 3)
+            num, den = np.zeros(len(v)), np.zeros(len(v))
+            np.add.at(num, c, sky(at, n[c]) * w)
+            np.add.at(den, c, w)
+            j = den > 0
+            ao[j] = np.maximum(ao[j], num[j] / den[j])
         np.save(os.path.join(a.work, name + "_ao.npy"), np.round(np.sqrt(np.clip(ao, 0, 1)) * 255).astype(np.uint8))
         print(name, "points", len(v), "mean", ao.mean().round(3), f"{time.time() - t0:.0f} s", flush=True)
         # ---- the block of cells

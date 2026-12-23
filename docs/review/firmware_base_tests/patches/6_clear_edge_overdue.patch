@@ -1,0 +1,6 @@
+--- a/firmware/base/grappstar_base/base_logic.h
++++ b/firmware/base/grappstar_base/base_logic.h
+@@ -867,2 +867,3 @@
+     if (fault == F_SWITCH_DISAGREE && (phase == PH_COCKING || phase == PH_COCKED) && closed(SW_HOME)) return "STILL_PRESENT";   // cal rest after checking by eye
++    if (fault == F_ANGLE_SENSOR) { predDeg = modelDeg = loadDeg = 0; blindRuns = 0; idxOverdue = false; }   // the next run starts counting anew
+     w.clearLatches(); fault = F_NONE; faultWhy[0] = 0; state = S_IDLE; stT = now;

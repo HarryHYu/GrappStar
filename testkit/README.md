@@ -8,7 +8,7 @@ Nothing of the present dart and launcher has been measured yet. Every number in 
 |---|---|
 | `protocols/ALL_SHEETS.pdf` | all ten tests to print, both sides: front what to do, back the table for your pen |
 | `protocols/T0...T9` | the same one by one, as PDF and as text |
-| `enter.html` | page for the phone: type the numbers, it looks for typing mistakes, keeps them, saves CSV and JSON. No internet needed |
+| `enter.html` | page for the phone, one file, no internet needed. It leads through every try, has the stopwatch, shows at once how your numbers compare with the prediction, and keeps everything |
 | `templates/` | empty CSV tables, if you like a spreadsheet better. `COLUMNS.md` explains every column |
 | `data/` | here go the real numbers, and nothing else |
 | `analyse.py` | does the sums, compares with the prediction, fills tables 11.4 and 11.5 of the report, draws figures |
@@ -26,17 +26,17 @@ In this order. The times are guesses, nobody has done the tests yet.
 | T9 | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
 | T1 part A | Does one drill bite? | 45 minutes a soil | **yes, with one plastic drill and one motor** |
 | T1 part B | Does the whole dart drill in? | 1 hour a soil | when the plastic (PLA) dart is wired and has passed its bench test |
-| T2 | How hard can you pull? | 1.5 hours a soil | same. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
+| T2 | How hard can you pull? Dart against plough | 2 hours a soil, 1 hour for the films | same, and the printed plough. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
 | T3 | Does it turn upright? | 1.5 hours | same, laid down by hand |
 | T6 part A | What does the winch lift by hand? | half an hour | when the winch of the launcher is built |
 | T6 parts B and C | How fast, and what does the current say? | 2.5 hours | motor side built and bench tested. C needs springs, so also the answer about the law |
-| T4 and T5 | How far, how fast? | 2 hours, and 1 hour for the films | launcher built, its tests without springs passed, written answer about the law, an adult there. PLA is right for 1 spring |
+| T4 and T5 | How far, how fast? | 2 hours, and 1 hour for the films | launcher built, its tests without springs passed, written answer about the law, an adult there. The strong black parts are in: no spring on the plain ones |
 
 **Not possible in PLA:** pulls over 4 kg, so the full number in settled soil, and shots with 2 or 3 springs. Both need the strong black parts.
 
 ## The predictions, fixed before the first pull
 
-| Ground | The dart should hold | The stick of T9 should hold |
+| Ground | The dart should hold (number 1 of T2) | The stick of T9 should hold |
 |---|---|---|
 | dug bed | 17 N, likely 10 to 28 N (1.7 kg) | 31 N, likely 9 to 55 N |
 | settled moist soil | 38 N, likely 20 to 60 N (3.9 kg) | 90 N, likely 21 to 165 N |
@@ -51,6 +51,26 @@ The stick column was made wider on 24 December 2026, before anybody pulled anyth
 
 **What the stick can tell:** which soil is stronger, how much a day or rain changes, and whether your ground is far from what we assumed. **What it cannot tell:** the number for the dart. The dart may hold a quarter of the stick or one and a half times the stick, and that is wider than the dart's own column above. After 5 or more pulls with both in the same soil you have your own ratio. Use that one.
 
+## Two numbers for every pull of T2
+
+A plough holds little at first and most after a long drag. The dart holds most in the first centimetres. One "highest pull" would be unfair to one of them. So every film gives two numbers:
+
+- **Number 1:** the highest pull before the anchor had moved 5 cm.
+- **Number 2:** the highest pull until it had moved 60 cm, came out, or reached your limit.
+
+The anchor to compare with is the printed plough in `docs/next_version/tests` (three parts: body, lid, arm). Plastic and screws are about 190 g by calculation, so 65 to 70 g of coins go into its point. Weigh it. It may differ from the dart by 5 g at most. The weekend test in that folder fills the same plough to 500 g. Empty it before T2: here it has to weigh the same as the dart. That test also finds the best hole for its arm. Not done yet? Take 25, and never change it during T2. It is our own plough, not the published one.
+
+`analyse.py` compares dart and plough once for each number:
+
+- It uses a rank test (Mann-Whitney). The test only asks which pull is higher. So a pull that ended at the limit needs no guess.
+- All pulls that ended at the limit share the top place. If the two limits were different, the lower one counts for both.
+- All tries without a pull (never went in, arms not down) count as 0 and share the last place.
+- A difference counts as clear when p is under 0.05. p is the chance to see a difference like this by luck alone.
+- **The one main question, chosen before the first pull: number 1 in settled moist soil.** Everything else is a side result.
+- "No clear difference" does not mean that both are equally good. And a winner in one soil says nothing about another soil.
+
+Files from the old sheet have one number only. The program still reads them. That number counts as number 2, and as number 1 too if the anchor never moved more than 5 cm.
+
 ## A weekend without the dart (possible now)
 
 1. **Friday evening:** jars for two or three soils (T7), scale and phone (T0).
@@ -61,22 +81,31 @@ Then you have measured soils, and you know which one is strongest. Put these fil
 
 ## A weekend with the dart (wired and bench tested)
 
-1. **Friday evening:** jars, T0, charge both batteries, print the sheets, weigh the dart.
+1. **Friday evening:** jars, T0, charge both batteries, print the sheets, weigh the dart and fill the plough to the same mass.
 2. **Saturday, soil 1, the dug bed:** T7, 5 stick pulls, T1 part B, T2, 5 stick pulls. Every dart that is well drilled in after T1 can be pulled for T2 at once, that saves an hour. After it T3 on the same bed.
 3. **Sunday, soil 2, sand:** the same without T3. Dry the soil in the oven, read the jars, type in, run the program.
 
-Too much for one weekend? Leave out the side rows of T2 first, then T3. Never leave out T0, T7 and T9: without them nobody can repeat your pulls.
+Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do the dart one weekend and the plough the next. Never leave out T0, T7 and T9: without them nobody can repeat your pulls.
 
 ## Safety that counts for every test
 
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
-- PLA dart: never over 4 kg.
-- Never stand in line with a rope that is pulled. Glasses for springs and sticks.
+- PLA dart: never over 4 kg. Strong dart: never over 8 kg. The plough gets the same limit as the dart.
+- Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.
 
 ## Type the numbers in
 
-Open `enter.html` on the phone or on a laptop. The numbers stay in that browser. Save the JSON file every evening and put it into `data/`. On an iPhone a page opened from the Files app may show up but not work. Then use a laptop, or open the page from a website.
+Open `enter.html` on the phone or on a laptop. Choose a test, press the big button at the bottom, and do what it says: one try after the other, one question a screen.
+
+- **Dart against plough:** the page draws the order by lot, in small groups with two of each. It keeps that order. It shows only the next one, so nobody can pick. Every try gets its own spot.
+- **After every try** you see all your numbers beside the prediction, how many are still missing, and one plain sentence. The sums are the same as in `analyse.py`. A test holds one against the other.
+- **Nothing can be deleted.** A spoiled try gets a reason, stays in the list and is not counted. A typing mistake can be put right. The old number stays beside the new one, with day and time.
+- **Results** is one sheet with everything measured so far: photograph it, or copy it as text for the logbook. The check code belongs to exactly these numbers. Write it into the logbook. `analyse.py` works it out again and says so if somebody changed the file.
+- **Copy** gives everything as one text (JSON) or one test as a table (CSV). Do that every evening and put it into `data/`. Two phones? Put both texts into `data/`, or read one into the other.
+- **Practice** has its own numbers. They are only in the memory of the page, they cannot be copied, and they are gone when you end it.
+
+The numbers stay in that browser. If the page cannot keep them, it says so at the top: then copy before you close it. On an iPhone a page opened from the Files app may show up but not work. Then use a laptop, or open the page from a website.
 
 ## Do the sums
 
@@ -91,7 +120,7 @@ It writes `testkit/results/RESULTS.md`. Read "Look at these" first: there it nam
 
 - Every try is written down, also the bad ones. A try left out has a reason.
 - The number of tries was fixed before. Nobody stops early because it looks good.
-- A coin decides which anchor comes next.
+- A coin, or the draw of the phone page, decides which anchor comes next.
 - The prediction was there before the first pull.
 - Raw files, films and soil sheets are kept and shown.
 - The text says what was not tested: other soils, slopes, rain, roots.
@@ -100,12 +129,14 @@ More about it in `docs/competitions/PUBLISHING.md`.
 
 ## For whoever changes the kit
 
-Words: `protocols/*.md` above the mark. Columns: `schema.json`. Paper tables: `tools/make_sheets.py`. Phone page: `tools/enter_page.html`. Then:
+Words: `protocols/*.md` above the mark. Columns: `schema.json`. Paper tables: `tools/make_sheets.py`. Phone page: `tools/enter_page.html` (frame and look), `enter_words.js` (steps and questions), `enter_sums.js` (the sums of `analyse.py`), `enter_app.js` (screens). `make_sheets.py` puts them into one file. Changed a sum in `analyse.py`? Change it in `enter_sums.js` too. The test finds every difference. Then:
 
 ```
 kedge/.venv/bin/python testkit/tools/make_sheets.py
 cd testkit && ../kedge/.venv/bin/python -m pytest -q tests
-NODE_PATH=$(npm root -g) node testkit/tests/enter_page_test.js
+node testkit/tests/enter_sums_test.js          the sums of the page against analyse.py
+node testkit/tests/enter_app_test.js           two whole T2 and T9 as on a phone, and in a locked frame
+node testkit/tests/enter_page_test.js          all other steps, wrong numbers, files
 ```
 
 The predictions stand in `MODEL` at the top of `analyse.py`. A test checks that the sheets say the same.

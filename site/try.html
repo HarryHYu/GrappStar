@@ -4,42 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Try the numbers, GrappStar</title>
-<meta name="claude:search" content="An interactive calculator for GrappStar: pick the number of springs, the rail angle and brake, the soil, a rover's mass, the slope and what its wheels still manage, and see the throw and the pull drawn to scale. It could also be found as a simulator, a playground or a what if tool. A field scene in side view with an orange rope.">
+<meta name="claude:search" content="An interactive calculator for GrappStar: pick the number of springs, the rail angle, the soil, a rover's mass, the slope and what its wheels still manage, and see the throw and the pull drawn to scale. It could also be found as a simulator, a playground or a what if tool. A field scene in side view with an orange rope.">
 <meta name="description" content="A small working model: choose springs, soil, the weight of a rover and a slope, and see how far the dart flies and whether the rope would get the rover out.">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 
 </head>
-<body class="p-try">
+<body class="p-try" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html" aria-current="page">Try it</a></li></ul></nav>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html" aria-current="page">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
 <section class="band sky toy" id="toy">
   <div class="in">
-    <div class="head" style="margin-bottom:20px"><h1>Would it get out?</h1>
-      <p class="lead">These are the project's own formulas, the same ones the drawings rest on. Everything here is calculated. No throw and no pull has been tested.</p></div>
+    <div class="head" style="margin-bottom:26px"><h1>Would it get out?</h1>
+      <p class="lead">Set it up, then throw. These are the project's own formulas, the same ones the drawings rest on. Everything here is calculated. No throw and no pull has been tested.</p></div>
   </div>
-  <svg class="draw scene" role="img" aria-label="Side view of the throw and of the rover on the slope"></svg>
+  <div class="field">
+    <svg class="draw scene" role="img" aria-label="Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart"></svg>
+    <div class="ctl"><button class="btn hot throw" type="button">Throw</button><p class="verdict" aria-live="polite">Pick springs, ground and slope. Then press Throw.</p></div>
+  </div>
   <div class="in">
-    <p class="verdict" aria-live="polite"></p>
-    <div class="holds" id="gauge"></div>
     <div class="knobs">
       <fieldset class="seg"><legend>Springs</legend><div>
         <label><input type="radio" name="springs" id="s1" value="1"><span>1</span></label><label><input type="radio" name="springs" id="s2" value="2"><span>2</span></label><label><input type="radio" name="springs" id="s3" value="3" checked><span>3</span></label></div></fieldset>
-      <fieldset class="seg"><legend>Ground</legend><div>
+      <fieldset class="seg wide2"><legend>Ground</legend><div>
         <label><input type="radio" name="soil" id="g-loam" value="loam" checked><span>Settled garden soil</span></label><label><input type="radio" name="soil" id="g-bed" value="bed"><span>Freshly dug</span></label><label><input type="radio" name="soil" id="g-damp" value="damp"><span>Damp sand</span></label><label><input type="radio" name="soil" id="g-sand" value="sand"><span>Dry sand</span></label><label><input type="radio" name="soil" id="g-hard" value="hard"><span>Hard and dry</span></label></div></fieldset>
-      <label class="c" for="k-mass"><span>Rover and launcher weigh <output class="v" for="k-mass"></output></span><input id="k-mass" type="range" min="7" max="66" step="1" value="20"></label>
       <label class="c" for="k-slope"><span>Slope <output class="v" for="k-slope"></output></span><input id="k-slope" type="range" min="0" max="40" step="1" value="15"></label>
+      <label class="c" for="k-mass"><span>Rover and launcher weigh <output class="v" for="k-mass"></output></span><input id="k-mass" type="range" min="7" max="66" step="1" value="20"></label>
       <label class="c" for="k-wheels"><span>Its wheels alone still manage <output class="v" for="k-wheels"></output></span><input id="k-wheels" type="range" min="-1" max="30" step="1" value="10"></label>
       <label class="c" for="k-pitch"><span>Rail points up by <output class="v" for="k-pitch"></output></span><input id="k-pitch" type="range" min="20" max="55" step="1" value="34"></label>
     </div>
+    <div class="holds" id="gauge"></div>
   </div>
 </section>
 
@@ -47,14 +50,15 @@
   <div class="in two">
     <div class="head" style="margin:0"><h2>What the sums do</h2></div>
     <div>
-      <p><b>The throw</b> pushes a 255 g dart and a 146 g sled with springs as we guess them, because nobody has measured them yet, lets a drum speed up, and pulls a rope through the air behind the dart. On the real launcher the rail is fixed at 34 degrees. The slider shows why: between 30 and 42 it hardly matters.</p>
+      <p><b>The throw</b> pushes a 255 g dart and a 152 g sled with springs as we guess them, because nobody has measured them yet, lets a drum speed up, and pulls a rope through the air behind the dart. On the real launcher the rail is fixed at 34 degrees. The slider shows why: between 30 and 42 it hardly matters.</p>
       <p><b>The pull</b> is what the rope must carry to move the rover slowly:</p>
       <p class="formula">pull = mass x 9.81 x (sin slope + 0.2 x cos slope)</p>
       <p>minus whatever the wheels still manage. The 0.2 is a guess for rolling through soft ground.</p>
       <p><b>The hold</b> is a range for each kind of ground, from a sum with a wedge of soil in front of two leaning drills. It ran with 200 random soils of each kind. This is the weakest part of the whole model. Only a luggage scale in the garden can settle it.</p>
       <p><b>The tipping</b> was found only on 23 December. The rope leaves the launcher 55 cm above the ground, so it also pulls the rover on to its nose. For a rover of 5 kg with the launcher on top that happens at about 27 N, for 10 kg at about 40. The sum here takes wheels 30 cm apart, front to back. A longer rover stands better, and two wooden sticks 20 cm ahead of the front wheels more than double the limit.</p>
-      <p>The launcher weighs about 6 kg, so the slider starts at 7. The rover refuses to pull harder than 40 N by itself, and never goes past 50. Turning its wheels slowly helps. How much, we will measure.</p>
-      <p class="small dim">The throw is a copy of the project's Python model, line by line. 24 throws and 105 tipping cases were run through both, and the results agree.</p>
+      <p>The launcher weighs about 6 kg empty and about 6.6 kg with battery and dart, so the slider starts at 7.</p>
+      <p><b>The program sets a limit too.</b> With the dart 2 m away it pulls with 40 N on three springs, 27 on two and 14 on one, because a steep rope would push the sled off its stop. On request it aims at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. Turning the wheels slowly helps. How much, we will measure.</p>
+      <p class="small dim">The throw is a copy of the project's Python model, line by line. 24 throws, six pull limits and twelve tipping cases were compared with the project's own sums, and they agree.</p>
     </div>
   </div>
 </section>
@@ -63,12 +67,12 @@
   <a class="nextup" href="index.html"><span class="dim">Back to the beginning.</span><b>Home</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <p class="small dim m">State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li></ul>
-    <ul class="small"><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li></ul>
+    <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li></ul>
   </div>
 </footer>
-<script type="module" src="js/site.js"></script>
-<script type="module" src="js/try.js"></script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="app/site.js" data-run="js/try.js" defer></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

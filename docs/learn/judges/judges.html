@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Judge practice</title>
+<meta name="claude:search" content="Practice page for a student team that has to answer judges' questions about its own rover anchor in the Diamond Challenge and the Conrad Challenge. It asks a question, runs a 45 second timer while the team answers aloud, and afterwards shows only the facts, the true numbers and the trap to avoid.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Practise answering judges aloud, in your own words.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+<style>
+/* Four judges, four colours of a field: sky, grass, soil, and the orange of the dart. */
+:root {
+  --ground: #e8ebe6; --ink: #21150d; --ink2: #5a4c40; --line: #a9ab9f; --box: #fff;
+  --sky: #9fcbd9; --sky-ink: #0b222c; --sky-low: #83b8c9;
+  --grass: #1f5f3c; --grass-ink: #f2f4dc; --grass-low: #154a2d;
+  --soil: #4b2b19; --soil-ink: #fbe9d3; --soil-low: #341d10;
+  --signal: #ff5a1f; --signal-ink: #1d0c04; --signal-low: #f04a10;
+  --f: 'Special Gothic', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --fx: 'Special Gothic Expanded One', 'Special Gothic', 'Arial Black', system-ui, sans-serif;
+  --pad: clamp(18px, 4.4vw, 56px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #17100b; --ink: #f3e7d6; --ink2: #b9a893; --line: #5c4b3d; --box: #241a13;
+  --sky: #1c4c5d; --sky-ink: #e2f2f6; --sky-low: #143a48;
+  --grass: #1a4f31; --grass-ink: #eef2d8; --grass-low: #113a23;
+  --soil: #54321f; --soil-ink: #fbe9d3; --soil-low: #3c2214;
+  --signal: #ee5219; --signal-ink: #1a0a03; --signal-low: #dd470f;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --ground: #17100b; --ink: #f3e7d6; --ink2: #b9a893; --line: #5c4b3d; --box: #241a13;
+  --sky: #1c4c5d; --sky-ink: #e2f2f6; --sky-low: #143a48;
+  --grass: #1a4f31; --grass-ink: #eef2d8; --grass-low: #113a23;
+  --soil: #54321f; --soil-ink: #fbe9d3; --soil-low: #3c2214;
+  --signal: #ee5219; --signal-ink: #1a0a03; --signal-low: #dd470f;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ground); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.45 var(--f); overflow-wrap: break-word; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; font-weight: inherit; }
+ul, ol { list-style: none; }
+h1:focus { outline: none; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; background: none; border: 0; border-radius: 0; text-align: left; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.big { font-family: var(--fx); font-weight: 400; line-height: 1; letter-spacing: -.015em; }
+.quiet { color: var(--ink2); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+[data-j="t"] { --c: var(--sky); --ci: var(--sky-ink); --cl: var(--sky-low); }
+[data-j="i"] { --c: var(--grass); --ci: var(--grass-ink); --cl: var(--grass-low); }
+[data-j="e"] { --c: var(--soil); --ci: var(--soil-ink); --cl: var(--soil-low); }
+[data-j="s"] { --c: var(--signal); --ci: var(--signal-ink); --cl: var(--signal-low); }
+[data-j="all"] { --c: var(--ink); --ci: var(--ground); --cl: var(--ink); }
+[data-j] { background: var(--c); color: var(--ci); }
+
+/* start page */
+.home { display: grid; min-height: 100vh; min-height: 100dvh; }
+.land { display: flex; flex-direction: column; }
+.land > div { padding: 13px var(--pad) 14px; }
+.land > div:first-child { padding-top: max(22px, env(safe-area-inset-top)); }
+.land h1 { font-size: clamp(47px, 13.6vw, 62px); line-height: .9; margin: 0 0 30px -2px; }
+.who { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; }
+.who span:last-child { font-weight: 400; font-size: 15px; white-space: nowrap; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; display: inline-block; flex: none; }
+.dot.n { border-width: 4.5px; border-color: transparent; background: currentColor; background-clip: content-box; opacity: .8; }
+.dot.half { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.dot.had { background: currentColor; }
+.menu { padding: 20px var(--pad) max(34px, env(safe-area-inset-bottom)); }
+.mode { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; width: 100%; min-height: 74px; padding: 12px 0 13px; border-bottom: 2px solid var(--ink); }
+.mode .big { font-size: clamp(23px, 6.4vw, 31px); }
+.mode small { grid-column: 1; font-size: 15px; line-height: 1.35; color: var(--ink2); }
+.mode svg { grid-column: 2; grid-row: 1 / 3; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; }
+.mode.first { background: var(--ink); color: var(--ground); padding: 18px 16px 18px; margin-top: 18px; min-height: 96px; }
+.mode.first small { color: inherit; }
+.mode[disabled] { cursor: default; color: var(--ink2); border-color: var(--line); }
+.mode[disabled] svg { visibility: hidden; }
+.foot { margin-top: 24px; font-size: 15px; }
+.foot p + p { margin-top: 10px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.link { min-height: 44px; min-width: 44px; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.row { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+
+/* one colour fills the screen */
+.field { position: relative; isolation: isolate; height: 100vh; height: 100dvh; min-height: 330px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+.fill { position: absolute; z-index: -1; inset: 0; background: var(--cl); transform: scaleY(0); transform-origin: bottom; transition: transform .25s linear; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(8px, env(safe-area-inset-top)) var(--pad) 0; min-height: 60px; }
+.top .j { font-weight: 650; font-size: 19px; }
+.top .r { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.x { min-width: 52px; min-height: 44px; padding: 8px 0; text-align: right; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mid { padding: 8px var(--pad); min-height: 0; overflow: hidden; }
+.fit { height: 100%; overflow: hidden; }
+.fit h1 { width: 100%; font-size: 40px; line-height: 1.01; padding-bottom: .14em; overflow-wrap: normal; }
+.low { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding: 8px var(--pad) max(20px, env(safe-area-inset-bottom)); }
+.clock { font-size: clamp(84px, 26vw, 168px); line-height: .78; font-variant-numeric: tabular-nums; letter-spacing: -.04em; padding-bottom: 4px; }
+.clock.over { font-size: clamp(54px, 15vw, 110px); }
+.go { background: var(--ci); color: var(--c); min-height: 74px; min-width: 132px; padding: 12px 24px; font-size: 27px; text-align: center; flex: 0 1 auto; }
+.go:focus-visible { outline-color: var(--ci); }
+.card .mid { display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding-bottom: 26px; }
+.card .fit { flex: 1; min-height: 0; display: flex; align-items: flex-end; }
+.card .fit h1 { line-height: .92; padding-bottom: .2em; }
+.card .mid p { font-size: clamp(19px, 2vw, 26px); line-height: 1.35; max-width: 30em; }
+.card .low .go { flex: 1; }
+.steps { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; padding: 4px var(--pad) 10px; }
+.steps i { height: 10px; border: 2px solid currentColor; }
+.steps i.on { background: currentColor; }
+
+/* facts after the answer */
+.facts { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.asked { padding-bottom: 22px; }
+.asked h1 { font-size: clamp(25px, 6.6vw, 30px); line-height: 1.08; padding: 6px var(--pad) 0; }
+.asked p { padding: 12px var(--pad) 0; }
+.had-to { flex: 1; padding: 22px var(--pad) 26px; }
+.had-to h2, .own h2, .page h2 { font-weight: 650; font-size: 19px; }
+.fact { padding: 13px 0 14px; border-bottom: 1px solid var(--line); }
+.fact .big { display: block; font-size: 37px; margin: 0 0 5px -1px; }
+.fact .hollow { color: transparent; -webkit-text-stroke: 1.6px var(--ink); letter-spacing: .012em; paint-order: stroke; }
+.fact p { max-width: 36em; }
+.tag { display: inline-block; font-size: 14px; line-height: 1.3; font-weight: 600; margin-top: 6px; padding: 3px 8px 3px; border: 1.5px dashed var(--ink2); }
+.tag.m { border-style: solid; }
+.tag.o { border: 0; padding: 0; color: var(--ink2); }
+.fact.mine { display: block; } .fact .v { font-weight: 650; font-size: 21px; line-height: 1.3; white-space: pre-wrap; }
+.trap { margin-top: 22px; padding: 15px 17px 17px; background: var(--signal); color: var(--signal-ink); }
+.trap h2 { margin-bottom: 4px; }
+.trap p { font-size: 19px; line-height: 1.35; max-width: 34em; }
+.own { margin-top: 26px; }
+.own label, .page label { display: block; font-weight: 600; margin-top: 14px; }
+.own .quiet, .page label + .quiet { font-size: 15px; }
+textarea { display: block; width: 100%; min-height: 58px; margin-top: 6px; padding: 10px 12px; font-size: 17px; line-height: 1.4; background: var(--box); border: 2px solid var(--ink2); border-radius: 0; resize: vertical; }
+.marks { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--ground); border-top: 2px solid var(--ground); }
+.marks button { background: var(--ink); color: var(--ground); min-height: 70px; padding: 10px 6px max(10px, env(safe-area-inset-bottom)); font-weight: 650; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: 9px; }
+.marks button:focus-visible { outline-color: var(--signal); outline-offset: -6px; }
+.marks .dot { width: 16px; height: 16px; }
+
+/* plain pages: result, own numbers */
+.page { max-width: 780px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) var(--pad) 48px; }
+.page h1 { font-size: clamp(42px, 12vw, 84px); line-height: .92; margin: 8px 0 16px -2px; }
+.page h2 { margin-top: 28px; }
+.list { margin-top: 20px; border-top: 2px solid var(--ink); }
+.list li { display: grid; grid-template-columns: 16px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.list .dot { width: 16px; height: 16px; margin-top: 4px; }
+.list small { display: block; font-size: 15px; color: var(--ink2); }
+.act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn { min-height: 56px; padding: 12px 20px; background: var(--ink); color: var(--ground); font-weight: 650; font-size: 18px; text-align: center; flex: 1 1 150px; }
+.btn.b { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+@media (hover: hover) { .go:hover, .btn:hover, .marks button:hover, .mode:not([disabled]):hover .big { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } }
+@media (max-width: 380px) { .marks button { font-size: 16px; gap: 7px; } .go { min-width: 112px; padding: 12px 16px; } }
+@media (max-height: 480px) { .clock { font-size: 64px; } .clock.over { font-size: 48px; } .go { min-height: 54px; } .top { min-height: 50px; } .card .mid { gap: 8px; padding-bottom: 8px; } .card .mid p { font-size: 17px; } }
+@media (min-width: 900px) {
+  body { font-size: 18px; }
+  .home { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); }
+  .land > div { padding: 20px var(--pad) 24px; } .land > div:first-child { flex: 1; display: flex; flex-direction: column; padding-top: 34px; }
+  .land h1 { font-size: clamp(64px, 8.2vw, 124px); margin-bottom: auto; }
+  .dot { width: 16px; height: 16px; } .dots { gap: 8px; margin-top: 10px; }
+  .menu { padding-top: 34px; align-self: center; }
+  .mode { min-height: 88px; } .mode.first { padding: 24px 22px; }
+  .top { padding-top: 18px; } .low { padding-bottom: 34px; } .go { min-width: 210px; min-height: 96px; font-size: 38px; } .card .low .go { flex: 0 1 auto; }
+  .facts { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr auto; }
+  .asked { grid-row: 1 / 3; } .asked > div { position: sticky; top: 0; } .asked h1 { font-size: clamp(36px, 3.9vw, 58px); line-height: 1.02; padding-top: 30px; } .asked p { padding-top: 22px; }
+  .had-to { padding-top: 32px; } .fact { display: grid; grid-template-columns: 178px 1fr; gap: 0 22px; padding: 16px 0; } .fact .big { font-size: 36px; margin: 0; } .fact .t { grid-column: 2; }
+  .fact.long { display: block; } .fact.long .big { margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .fill { display: none; } }
+</style>
+</head>
+<body>
+<main id="view"><noscript><p class="page">This page needs JavaScript.</p></noscript></main>
+<div class="vh" id="say" role="status"></div>
+
+<!-- All words of the page's questions. Each fact is [number, text, kind]. Kinds: c calculated, m measured, g guess, z goal, p put in by hand, d set in the program, o only the team knows.
+     Facts are notes, never sentences to recite. test_judges.py checks every number. -->
+<script type="application/json" id="bank">
+{
+"judges": {
+  "e": ["Engineer", "Wants a number, where it comes from, and what was never tested."],
+  "i": ["Investor", "Wants to know who pays, what it costs, and what happens next."],
+  "t": ["Teacher or social judge", "Wants to hear what you did yourselves, and who is better off."],
+  "s": ["Safety judge", "Wants to know who could get hurt, and what you do about it."]
+},
+"own": {
+  "soil": ["Your dart, pulled in garden soil", "What soil, how many pulls, lowest and highest, date"],
+  "sand": ["Your dart, pulled in dry sand", "How many pulls, lowest and highest, date"],
+  "plough": ["A plough of the same weight, pulled", "Same places, same day. How many pulls, lowest and highest"],
+  "weight": ["The launcher on a scale", "With or without motor and battery, date"],
+  "asked": ["People you asked", "How many, how many said yes, how many said no, one real reason"],
+  "letter": ["The letter to the police", "Date sent, date answered, what the answer was"],
+  "who": ["What each of you made or decided", "One line for each, with a date. This stays on this phone"],
+  "other": ["Anything else you measured or counted", "What, how many times, date"]
+},
+"q": [
+{"id": "e-plough", "j": "e", "q": "Why not just throw a plough?",
+ "f": [["75 N", "a plough of the same weight, by a university team in 2025, in dry beach sand", "m"],
+       ["6 N", "the drills in dry sand, likely 3 to 14 N", "c"],
+       ["60 cm", "how far that plough was dragged before it held. A drill goes in where the dart lies", ""],
+       ["", "Moist garden soil: the two have not been pulled side by side yet. That test decides", ""]],
+ "x": "Do not say that drills are better. In dry sand the plough wins by far.", "own": ["plough"]},
+{"id": "e-weak", "j": "e", "q": "It pulls 38 newtons and the launcher weighs 6 kilos. What is that good for?",
+ "f": [["38 N", "best estimate in settled, moist garden soil, likely 20 to 60 N", "c"],
+       ["5 to 6 kg", "all it can move up a 30 degree slope with dead wheels, launcher included", "c"],
+       ["", "Today: a machine that shows the idea and measures soil. Not a rescue tool", ""],
+       ["2 kg", "weight of the next launcher, together with deeper drills", "z"]],
+ "x": "Do not defend the 38. And do not say that it rescues a rover today."},
+{"id": "e-how", "j": "e", "q": "How do you know that it holds 38 newtons?",
+ "f": [["", "Not known. It is an estimate", ""],
+       ["38 N", "from a sum about settled, moist garden soil", "c"],
+       ["20 to 60 N", "the likely range in that same soil", "c"],
+       ["", "The proof: a luggage scale, real pulls, and a guess written down before", ""]],
+ "x": "Do not say \"it holds 38 newtons\". Say where the number comes from.", "own": ["soil"]},
+{"id": "e-49", "j": "e", "q": "An older paper of yours says 49 newtons. What happened?",
+ "f": [["25 N", "typed into the simulation for each drill. Nobody found a source for it", "p"],
+       ["49 N", "came back out: two drills and some rubbing", "p"],
+       ["38 N", "from a separate sum about settled, moist garden soil", "c"],
+       ["", "The question for every number: was it put in, or did it come out?", ""]],
+ "x": "Do not say that it holds 49 newtons. Do not blame the simulation either. It gave back what it was told."},
+{"id": "e-sand", "j": "e", "q": "What does your anchor do in loose, dry sand?",
+ "f": [["6 N", "best estimate in dry sand, likely 3 to 14 N", "c"],
+       ["75 N", "the university plough in dry beach sand", "m"],
+       ["", "Dry sand is the weak ground of this anchor. There a plough is the better choice", ""]],
+ "x": "Do not wait until the judge finds it. And never say that it works on any ground.", "own": ["sand"]},
+{"id": "e-hard", "j": "e", "q": "And on gravel, or on hard, dry ground?",
+ "f": [["", "The drills stop part way or do not bite. There is no number for it", ""],
+       ["", "It shows in the current of the drill motors, and then in the test pull", ""],
+       ["", "What follows: let go, come home, try another place. Not tried yet", ""]],
+ "x": "Do not say \"the harder the ground, the better\". A drill that stops half way is not an anchor."},
+{"id": "e-test", "j": "e", "q": "How does the rover know that the anchor holds?",
+ "f": [["15 N", "test pull for 2 seconds before any tow. The line must not come in", "d"],
+       ["", "A jammed drill can still report \"anchored\". Only the test pull shows it", ""],
+       ["40 N", "normal limit of the winch, 50 N at most", "d"],
+       ["", "None of this was tried with a real dart yet", ""]],
+ "x": "Do not say \"it tells you that it holds\"."},
+{"id": "e-nose", "j": "e", "q": "The line pulls from high up. Does your rover not tip onto its nose?",
+ "f": [["", "Yes, it can. And the program does not notice it", ""],
+       ["55 cm", "height of the line above the ground, where it leaves the launcher", "c"],
+       ["27 N", "enough to lift the rear wheels of a 5 kg rover with 30 cm between the axles", "c"],
+       ["", "Before any pull: a tipping test with a luggage scale. The limit is two thirds of that number", ""]],
+ "x": "Do not say that the program stops in time. It does not."},
+{"id": "e-heavy", "j": "e", "q": "A university launcher weighs half a kilo. Why does yours weigh six?",
+ "f": [["543 g", "the university launcher with its winch", "m"],
+       ["6 kg", "yours without battery and dart, from the drawings. The motor in it is a guess", "c"],
+       ["3.9 kg", "the printed parts alone", "c"],
+       ["2 kg", "the next launcher", "z"]],
+ "x": "Do not explain it away. Name their number before the judge does.", "own": ["weight"]},
+{"id": "e-far", "j": "e", "q": "How far does it throw?",
+ "f": [["4.8 m", "three springs, launcher on the rover, line attached. Likely 4.4 to 5.2 m", "c"],
+       ["1.7 m", "one spring. Two springs: 3.5 m", "c"],
+       ["", "The springs were never weighed. Every throw can still move by about 10 percent", ""],
+       ["", "No shot has been fired", ""]],
+ "x": "Do not say \"it throws 5 metres\". It has not thrown anything yet."},
+{"id": "e-short", "j": "e", "q": "Your throw got a metre shorter in one day, and nothing was built. Why?",
+ "f": [["38.4 N", "the maker's limit for one spring, at 302 mm. The old spring rule did not fit it", ""],
+       ["14.8 J", "energy in three springs. The old sum said 18.1 J", "c"],
+       ["4.8 m", "the throw now. Before: 5.8 m", "c"],
+       ["", "What it teaches: check two of your own numbers against each other", ""]],
+ "x": "Do not call the new numbers true. The springs are still not weighed."},
+{"id": "e-next", "j": "e", "q": "You may build it again. What do you change?",
+ "f": [["2 kg", "weight of the launcher", "z"],
+       ["2 to 3 times", "the hold, if the drills go twice as deep", "c"],
+       ["0.31 N m", "turning force that such a drill needs. The drill motor of today stalls at 0.18 N m", "c"],
+       ["", "The line leaves low down, so that the rover does not tip", ""]],
+ "x": "Do not say \"just bigger\". The weight grows faster than the hold."},
+{"id": "e-motor", "j": "e", "q": "One motor draws, shoots and winds. How can that work?",
+ "f": [["", "Forward: a big gear pulls the springs back. A gap in its teeth lets them go", ""],
+       ["", "Backward: the draw stands still, and the drum winds the line", ""],
+       ["", "No current: a worm gear holds everything where it is", ""],
+       ["", "All of it drawn and simulated. The launcher is not built yet", ""]],
+ "x": "Do not say that you have seen it run. A motor that turns on a table is not a launcher."},
+{"id": "e-checks", "j": "e", "q": "Your program passed all of its checks. So it works?",
+ "f": [["", "The same AI tool wrote the program and the checks", ""],
+       ["", "Checks find only what somebody thought of. A later review still found ways to an unwanted shot. They are closed now", ""],
+       ["", "The program has never run a real launcher", ""]],
+ "x": "Do not use the number of passed checks as proof. Say \"in the model\"."},
+{"id": "e-first", "j": "e", "q": "Are you the first to do this?",
+ "f": [["", "No", ""],
+       ["2025", "a university team working with NASA showed a small rover with launcher, plough and winch. They measured it", ""],
+       ["", "An older project in the US: an anchor that is thrown, stands up and drills itself in", ""],
+       ["", "Not found in one machine: screws in, gets a test pull, screws out, comes home. A web search is not a proof", ""]],
+ "x": "Never say \"first\", \"only one\" or \"nobody has done this\"."},
+{"id": "e-stop", "j": "e", "q": "Which test comes first, and what result would stop you?",
+ "f": [["", "A cheap one without springs: does a drill bite into real soil?", ""],
+       ["", "Then the drills against a plough of the same weight, same soil, same day", ""],
+       ["", "If the plough holds more in every soil, the drills go", ""],
+       ["20 N", "low end for settled, moist garden soil. Below that, the sum was wrong", "c"]],
+ "x": "A test that cannot fail shows nothing. Say what a bad result looks like.", "own": ["soil", "plough"]},
+
+{"id": "i-pays", "j": "i", "q": "Who pays for this?",
+ "f": [["", "Today nobody. It is a test machine, not a rescue product", ""],
+       ["", "Who has the problem: people who drive small robots where nobody can or may walk", ""],
+       ["10 percent", "of the points of a task: the price of help at a rover contest in Australia. In Utah it is 20 percent", ""],
+       ["", "How many people you asked, with yes and no", "o"]],
+ "x": "Do not say \"everybody with a robot\". Name one kind of customer.", "own": ["asked"]},
+{"id": "i-told", "j": "i", "q": "Who told you that they want it?",
+ "f": [["", "How many you asked, how many said yes, how many said no", "o"],
+       ["", "One real reason, in that person's words", "o"],
+       ["", "If it is nobody yet: nobody, and the date of the first talks", "o"]],
+ "x": "\"Interesting\" is not an order. And do not count family and friends as customers.", "own": ["asked"]},
+{"id": "i-cost", "j": "i", "q": "What does one of these cost?",
+ "f": [["A$956", "the parts in one launcher and one dart, at shop prices", ""],
+       ["A$2,420", "the same with work and failed prints. Nobody has timed the hours", "g"],
+       ["", "Not in it: postage, tests, insurance", ""]],
+ "x": "Do not give the price of the parts as the cost of the machine."},
+{"id": "i-often", "j": "i", "q": "How often do robots really get stuck?",
+ "f": [["", "No published count was found, in any field", ""],
+       ["", "What is known: help costs points at rover contests", ""],
+       ["", "A count from contest recordings is possible. It would be your own number", "o"]],
+ "x": "Do not say \"it happens every week\". Nobody has counted.", "own": ["other"]},
+{"id": "i-market", "j": "i", "q": "How big is this market?",
+ "f": [["148 teams", "at least, on two rover contest lists for 2027", ""],
+       ["", "That is small, and such a team buys once", ""],
+       ["", "Bigger: robots that work outdoors. A hope, and it needs a lighter machine", ""]],
+ "x": "Do not name millions that you cannot work out at the table."},
+{"id": "i-copy", "j": "i", "q": "What stops a big company from copying you?",
+ "f": [["", "Today nothing. A drawing can be copied", ""],
+       ["", "No patent, and no professional search for older ones", ""],
+       ["", "Harder to copy: a table of real pulls, with soil, date and wetness. It is still empty", ""]],
+ "x": "Do not say \"we will get a patent\" unless somebody has checked it.", "own": ["soil"]},
+{"id": "i-monday", "j": "i", "q": "I give you money today. What happens on Monday?",
+ "f": [["", "One first step, with its price and its date", "o"],
+       ["A$50", "covers the first cheap tests: rods, a home made plough, one long drill", "g"],
+       ["", "Only after good pulls: a lighter launcher", ""],
+       ["", "The point where you stop, said out loud", "o"]],
+ "x": "Do not promise a product within a year."},
+{"id": "i-winch", "j": "i", "q": "Why not a winch and a person?",
+ "f": [["", "If a person can walk there, the winch is the better choice: stronger and cheaper", ""],
+       ["", "The gap: places where nobody can or may walk", ""],
+       ["", "There the anchor has to set itself, let go and come home. None of that is tried yet", ""]],
+ "x": "Do not try to beat the person. Talk about the places without one."},
+{"id": "i-sixty", "j": "i", "q": "Contest rovers weigh 27 to 60 kilos. What good is your anchor to them?",
+ "f": [["330 N", "what a 50 kg rover needs on a 30 degree slope with dead wheels", "c"],
+       ["38 N", "what the anchor may hold in settled, moist garden soil", "c"],
+       ["50 N", "the most that the program allows", "d"],
+       ["", "So today: a small extra pull while the wheels still push", ""]],
+ "x": "Do not say that turning wheels save 40 percent. That rule is for vehicles on tracks."},
+{"id": "i-works", "j": "i", "q": "What works today? I mean, what really works?",
+ "f": [["", "A full size plastic dart of an earlier version, printed and put together by hand", ""],
+       ["22,000", "orders, roughly, between two bare boards on a table, in 10 minutes, without a mistake", "m"],
+       ["", "The motors of an earlier dart, on a test board", ""],
+       ["", "Not yet: a throw, a drill in soil, a full round", ""]],
+ "x": "Do not start with the simulation. Start with what you held in your hands.", "own": ["soil", "other"]},
+{"id": "i-product", "j": "i", "q": "When will this rescue a real robot?",
+ "f": [["150 N", "the hold for a robot of up to 20 kg on a slope", "z"],
+       ["", "Before that: real pulls, much deeper drills, a stronger drill motor, a third of the weight", ""],
+       ["", "Only in soil that is firm enough. In dry sand it takes a plough", ""]],
+ "x": "Do not name a date for a product. Name the next test and its date."},
+{"id": "i-team", "j": "i", "q": "Why should this team succeed?",
+ "f": [["", "One thing that each of you made or decided, with a date", "o"],
+       ["", "One mistake that you found yourselves, and what changed", "o"],
+       ["", "Who does the next step, and by when", "o"]],
+ "x": "Leave out words like \"passionate\". Show one thing that you made.", "own": ["who"]},
+
+{"id": "t-ai", "j": "t", "q": "What did the AI tool do, and what did you do?",
+ "f": [["", "The AI tool made most of the drawings, the programs and the sums. Name the tool", ""],
+       ["", "The team directs it", ""],
+       ["", "Everything beyond that: what each of you did, with a date", "o"]],
+ "x": "Do not say \"we made it all\". Do not say \"it only helped a little\" either.", "own": ["who"]},
+{"id": "t-away", "j": "t", "q": "I take the AI tool away. What can you still do, here and now?",
+ "f": [["", "One sum on paper, for example the pull on a slope", "o"],
+       ["", "One part of the machine, explained without notes", "o"],
+       ["", "One thing that you could not have done alone", "o"]],
+ "x": "Do not promise what you cannot show. The next question will test it."},
+{"id": "t-wrong", "j": "t", "q": "Did the AI tool ever get something wrong?",
+ "f": [["", "Yes. Two motors were drawn turned by a quarter turn. Photos of the real motors showed it", ""],
+       ["49 N", "stood in the papers like a result", "p"],
+       ["", "How you check it now, with one example", "o"]],
+ "x": "Do not make fun of the tool. The judge wants to know how it came to light."},
+{"id": "t-mistake", "j": "t", "q": "Tell me about a mistake, and what you learned from it.",
+ "f": [["", "To choose from: the 49 N that was put in, the springs, the loose parts of the first big print", ""],
+       ["", "What you believed before, and how it came to light", "o"],
+       ["", "What you do differently since then", "o"]],
+ "x": "Do not pick a small mistake to look good.", "own": ["who"]},
+{"id": "t-ten", "j": "t", "q": "Explain it to me as if I were ten.",
+ "f": [["", "Why spinning wheels dig a rover in deeper", ""],
+       ["", "The order: throw, stand up, screw in, pull, let go, come home", ""],
+       ["", "One picture from daily life, for example a tent peg", "o"]],
+ "x": "No newtons, no torque, no firmware."},
+{"id": "t-words", "j": "t", "q": "Which of your numbers are measured, which are calculated, which are guessed?",
+ "f": [["75 N", "a plough in dry beach sand, by a university team", "m"],
+       ["38 N", "your anchor in settled, moist garden soil", "c"],
+       ["1.1 kg", "the motor", "g"],
+       ["", "What you have measured yourselves", "o"]],
+ "x": "\"The simulation showed\" does not mean \"we measured\".", "own": ["other"]},
+{"id": "t-own", "j": "t", "q": "What have you measured yourselves?",
+ "f": [["", "In soil: nothing, as of 23 December 2026", ""],
+       ["", "So every hold and every throw is calculated", ""],
+       ["", "Once you have tested: your number, how many tries, the lowest and the highest", "o"]],
+ "x": "Do not call the 75 newtons yours. And do not hide an empty table.", "own": ["soil", "sand", "plough", "weight", "other"]},
+{"id": "t-better", "j": "t", "q": "Whose life is better because of this?",
+ "f": [["", "Today nobody's. It has not pulled out a single robot", ""],
+       ["", "Later perhaps: people who have to fetch a stuck robot from a place that is not safe", ""],
+       ["", "How often that happens: no count was found", ""]],
+ "x": "Do not talk about saved lives. Nothing here shows that."},
+{"id": "t-left", "j": "t", "q": "What stays behind in nature?",
+ "f": [["", "The plan: the drills turn back, the dart lets go, the winch brings it home. Never tried yet", ""],
+       ["255 g", "of plastic, motors and lithium cells stay out there if the line breaks", "c"],
+       ["9 m", "of plastic line on the drum", ""]],
+ "x": "Do not say \"it leaves nothing behind\"."},
+{"id": "t-idea", "j": "t", "q": "Whose idea was it, and since when?",
+ "f": [["", "Who had it, and a date that you can show", "o"],
+       ["", "What came from other people: the rover of 2025, older thrown anchors", ""],
+       ["", "What came from the AI tool", "o"]],
+ "x": "Do not claim an idea that the tool proposed. Settle this among yourselves before the day.", "own": ["who"]},
+{"id": "t-fair", "j": "t", "q": "How do you make a fair test out of this?",
+ "f": [["", "Same soil, same day, same weight of anchor", ""],
+       ["5 pulls", "or more with each one", ""],
+       ["", "The guess is written down before. Every pull is written down after, also the bad ones", ""]],
+ "x": "One good pull on film is not a test.", "own": ["soil", "plough"]},
+
+{"id": "s-legal", "j": "s", "q": "You shoot a dart from a robot. Is that legal?",
+ "f": [["", "Not known yet. So nothing is fired", ""],
+       ["", "An adult asks the police in writing. Date sent, date answered", "o"],
+       ["", "Until then the dart is set by hand and pulled", ""]],
+ "x": "Do not guess about the law. And never say \"it is only a toy\".", "own": ["letter"]},
+{"id": "s-danger", "j": "s", "q": "Is it dangerous?",
+ "f": [["", "Yes. The dart can blind an eye", ""],
+       ["6.8 J", "in the flying dart with three springs", "c"],
+       ["15 x 10 m", "free zone on grass. Nobody in front, ever", ""],
+       ["", "First shots: one spring, an adult there, and only after the police have answered", ""]],
+ "x": "Do not say that the glasses stop the dart. They stop splinters. Against the dart only distance helps."},
+{"id": "s-self", "j": "s", "q": "Can it go off by itself?",
+ "f": [["", "Yes. A few single faults can do it, for example a broken motor driver", ""],
+       ["", "So it counts as loaded from the first step of the draw", ""],
+       ["3 m", "of string on a plug. One pull cuts the motor off. The springs stay drawn", ""]],
+ "x": "Do not say \"the program makes it safe\"."},
+{"id": "s-stand", "j": "s", "q": "Who stands where when it fires?",
+ "f": [["15 x 10 m", "free zone on grass. On a hard floor 20 m long", ""],
+       ["3 m", "behind the launcher: the people, an adult with them", ""],
+       ["", "One person watches the way in", ""]],
+ "x": "The red safety bar stops the sled, not the dart. Nobody stands in front, bar or not."},
+{"id": "s-dead", "j": "s", "q": "The battery dies while the springs are drawn. What now?",
+ "f": [["", "Nothing moves. A worm gear and a one-way bearing hold the springs without current", ""],
+       ["", "No gentle way back. Only a shot empties it", ""],
+       ["", "Nobody in front. Never alone. It stays loaded", ""]],
+ "x": "Do not say that pulling the plug makes it safe. The plug stops the motor, not the springs."},
+{"id": "s-slip", "j": "s", "q": "The anchor lets go in the middle of a pull. What happens?",
+ "f": [["", "It can happen at any pull, without warning. Dart and line fly back", ""],
+       ["3 m", "to the side of the line: that is where people stand", ""],
+       ["", "On a slope nobody stands below the rover", ""]],
+ "x": "\"Anchored\" on the screen proves nothing. Do not build your safety on it."},
+{"id": "s-nothing", "j": "s", "q": "You press fire and nothing flies. What do you do?",
+ "f": [["2 minutes", "nobody moves. The shot can still come", ""],
+       ["", "Then stop, and pull the plug with the string", ""],
+       ["", "Look from behind, never from the front", ""]],
+ "x": "Do not say \"we go and check\". That is how people get hit."},
+{"id": "s-weak", "j": "s", "q": "What is still not safe enough?",
+ "f": [["", "Drawn springs can only be emptied by a shot", ""],
+       ["", "Single faults can still fire it", ""],
+       ["10 minutes", "brake test that has to pass before the first shot. Still open", ""]],
+ "x": "Do not say \"we thought of everything\"."},
+{"id": "s-who", "j": "s", "q": "Who is responsible if somebody gets hurt?",
+ "f": [["", "An adult is there for every shot, and signs the risk form", ""],
+       ["", "Who that is, and whether that person has said yes", "o"],
+       ["", "Insurance: whether somebody has asked, and the answer", "o"]],
+ "x": "Do not say \"nobody will get hurt\"."}
+],
+"pitch": [
+  ["The harder it tries, the deeper it digs", "", "Wheels push on ground that gives way", ""],
+  ["Who needs it?", "148 teams", "at least, on two contest lists for 2027. How often they get stuck, nobody has counted", ""],
+  ["So it throws itself an anchor", "4.8 m", "with three springs, on the rover", "c"],
+  ["Our program said 49 newtons", "38 N", "settled, moist garden soil, likely 20 to 60 N. The 49 had been put in", "c"],
+  ["In dry sand theirs is better", "75 N", "the university plough in dry beach sand. The drills: 6 N, calculated", "m"],
+  ["Screw or plough? We pull both", "", "How many pulls you have done so far, also if it is none", "o"],
+  ["Today it rescues nobody", "5 to 6 kg", "all it moves up a 30 degree slope with dead wheels, launcher included", "c"],
+  ["First we lend, then we sell", "", "Who has said yes so far, also if it is nobody", "o"],
+  ["Who we are", "", "One thing that each of you made", "o"],
+  ["What the prize pays for", "", "The next step and its date. No shot before the police have answered", "o"]
+]
+}
+</script>
+
+<script>
+'use strict';
+const B = JSON.parse(document.getElementById('bank').textContent), Q = Object.fromEntries(B.q.map(q => [q.id, q]));
+const view = document.getElementById('view'), say = document.getElementById('say'), KEY = 'judge-practice-1';
+const SECONDS = 45, MARKS = { had: 'Had it', half: 'Half', missed: 'Missed' };
+const TAG = { c: 'calculated, not tested', m: 'measured', g: 'a guess', z: 'a goal, not built', p: 'put in by hand, not a result', d: 'set in the program', o: 'only you can say this' };
+
+// ---- what the phone remembers. n counts answers, due says at which answer a question comes back
+let keeps = true, S = { n: 0, q: {}, own: {}, pitch: [] };
+try {
+  const old = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+  if (Number.isFinite(old.n)) S.n = old.n;
+  for (const [id, r] of Object.entries(old.q || {})) if (Q[id] && r && MARKS[r.m]) S.q[id] = { m: r.m, due: +r.due || 0, s: +r.s || 0 };
+  for (const k of Object.keys(B.own)) if (old.own && typeof old.own[k] === 'string') S.own[k] = old.own[k];
+  if (Array.isArray(old.pitch)) S.pitch = old.pitch.filter(Number.isFinite).slice(-5);
+} catch (e) { /* nothing kept, or broken: start fresh */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { keeps = false; } };
+save();
+
+function mark(id, m) {
+  const s = m === 'had' ? ((S.q[id] || {}).s || 0) + 1 : 0; S.n++;
+  S.q[id] = { m, s, due: S.n + (m === 'missed' ? 3 : m === 'half' ? 10 : 25 * 2 ** Math.min(s - 1, 4)) }; save();
+}
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+const weak = () => B.q.filter(q => S.q[q.id] && S.q[q.id].m !== 'had').sort((a, b) => (S.q[a.id].m === 'half') - (S.q[b.id].m === 'half') || S.q[a.id].due - S.q[b.id].due);
+
+// missed ones that are due come first, then half ones, then new ones; every judge gets a turn
+function choose(size) {
+  const want = q => { const r = S.q[q.id]; if (!r) return 2 + Math.random(); return r.due < S.n + size ? { missed: 0, half: 1, had: 2.6 }[r.m] + Math.random() * .3 : 5 + (r.due - S.n) / 1000; };
+  const rest = B.q.map(q => [want(q), q]), out = [], per = {};
+  while (out.length < size && rest.length) {
+    const cost = ([w, q]) => w + .9 * (per[q.j] || 0); let k = 0; rest.forEach((r, i) => { if (cost(r) < cost(rest[k])) k = i; });
+    const q = rest.splice(k, 1)[0][1]; per[q.j] = (per[q.j] || 0) + 1; out.push(q);
+  }
+  return mix(out);
+}
+// not twice the same judge in a row, if that is possible, and not the question that was just answered
+function mix(list) {
+  let best = list, worst = 99;
+  for (let t = 0; t < 60 && worst; t++) { const a = shuffle([...list]), bad = a.filter((q, i) => i && q.j === a[i - 1].j).length + (a.length > 1 && a[0].id === last ? 2 : 0); if (bad < worst) { worst = bad; best = a; } }
+  return best;
+}
+let last = '';
+
+// ---- building blocks
+function h(tag, at, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(at || {})) if (k === 'on') e.addEventListener('click', v); else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v);
+  e.append(...kids.flat(3).filter(k => k != null && k !== false && k !== '')); return e;
+}
+const dot = m => h('i', { class: 'dot ' + (m || 'n'), 'aria-hidden': 'true' });
+const arrow = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 26 26'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', 'M3 13h19M14 5l8 8-8 8'); s.append(p); return s; };
+let stopClock = () => {};
+function show(node, speak) {
+  stopClock(); stopClock = () => {}; view.replaceChildren(node); scrollTo(0, 0); say.textContent = speak || '';
+  const t = node.querySelector('h1'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } fit();
+}
+// the question is set as large as the screen allows
+function fit() {
+  const box = view.querySelector('.fit'); if (!box) return; const t = box.firstElementChild; let a = 20, b = 190;
+  while (b - a > .5) { const m = (a + b) / 2; t.style.fontSize = m + 'px'; if (Math.max(t.scrollHeight, box.scrollHeight) <= box.clientHeight && Math.max(t.scrollWidth, box.scrollWidth) <= box.clientWidth) a = m; else b = m; }
+  t.style.fontSize = a + 'px'; box.style.overflowY = t.scrollHeight > box.clientHeight ? 'auto' : '';
+}
+addEventListener('resize', fit); if (document.fonts) { document.fonts.ready.then(fit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit); }
+let lock = null;
+const awake = async on => { try { if (on) lock = lock || await navigator.wakeLock.request('screen'); else if (lock) { const l = lock; lock = null; await l.release(); } } catch (e) { lock = null; } };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && lock && lock.released) { lock = null; awake(true); } });
+const top_ = (left, right, stop) => h('div', { class: 'top' }, h('span', { class: 'j' }, left), h('span', { class: 'r' }, right, h('button', { class: 'x', type: 'button', on: stop || home }, 'Stop')));
+
+function clock(field, seconds, onTick, onEnd) {
+  const t0 = Date.now(), face = field.querySelector('.clock'), fill = field.querySelector('.fill'); let ended = false, ten = false;
+  const tick = () => {
+    const gone = (Date.now() - t0) / 1000, left = Math.ceil(seconds - gone);
+    face.textContent = left >= 0 ? String(left) : '+' + String(Math.floor(gone - seconds)); face.classList.toggle('over', left < 0);
+    fill.style.transform = `scaleY(${Math.min(1, gone / seconds)})`; if (onTick) onTick(gone);
+    if (left <= 10 && left > 0 && !ten) { ten = true; say.textContent = '10 seconds left'; }
+    if (gone >= seconds && !ended) { ended = true; try { navigator.vibrate && navigator.vibrate(250); } catch (e) { /* no buzz */ } onEnd(); }
+  };
+  const id = setInterval(tick, 200); stopClock = () => clearInterval(id); tick(); return () => (Date.now() - t0) / 1000;
+}
+
+// ---- start page
+function home() {
+  awake(false); const w = weak().length, had = B.q.filter(q => S.q[q.id] && S.q[q.id].m === 'had').length;
+  const band = (j, title) => { const all = B.q.filter(q => q.j === j), ok = all.filter(q => (S.q[q.id] || {}).m === 'had').length;
+    return h('div', { 'data-j': j }, title, h('div', null, h('p', { class: 'who' }, h('span', null, B.judges[j][0]), h('span', null, `${ok} of ${all.length}`)), h('div', { class: 'dots', 'aria-hidden': 'true' }, all.map(q => dot((S.q[q.id] || {}).m))))); };
+  const mode = (id, name, text, go, first, off) => h('button', { class: 'mode' + (first ? ' first' : ''), type: 'button', id, on: go, disabled: !!off }, h('span', { class: 'big' }, name), h('small', null, text), arrow());
+  const best = S.pitch.length ? `Last time you got to title ${S.pitch[S.pitch.length - 1]} of 10` : 'Ten slide titles, one minute, your words';
+  const foot = h('div', { class: 'foot' },
+    h('p', { class: 'key' }, h('span', null, dot('had'), 'had it'), h('span', null, dot('half'), 'half'), h('span', null, dot('missed'), 'missed'), h('span', null, dot(), 'new')),
+    h('p', { class: 'quiet' }, 'The numbers are from 23 December 2026. No drill has been in soil and no shot has been fired. When you test something, your own number comes first.'),
+    keeps ? null : h('p', null, 'This browser does not let the page save anything. Your progress is gone when you close it.'),
+    h('div', { class: 'row' }, had + w ? h('button', { class: 'link', type: 'button', id: 'wipe', on: wipe }, 'Delete my progress') : null));
+  show(h('div', { class: 'home' },
+    h('div', { class: 'land' }, band('t', h('h1', { class: 'big' }, 'Judge practice')), band('i'), band('e'), band('s')),
+    h('div', { class: 'menu' },
+      h('p', null, 'One of you holds the phone and is the judge. The others answer aloud, in their own words. Afterwards you see what had to be in it.'),
+      mode('quick', '5 quick questions', 'Facts after each answer', () => begin('quick', choose(5)), true),
+      mode('panel', 'Full panel', '10 questions, no pause, facts at the end', () => begin('panel', choose(10))),
+      mode('weak', 'Only my weak ones', w ? `${w} half or missed` : 'None yet. Answer some questions first', () => begin('weak', mix(weak().slice(0, 10))), false, !w),
+      mode('pitch', 'Say it in 60 seconds', best, pitchCard),
+      mode('own', 'Your own numbers', 'What you have tested and asked, saved on this phone', ownPage),
+      foot)));
+}
+function wipe() {
+  const b = document.getElementById('wipe'), row = b.parentNode;
+  row.replaceChildren(h('button', { class: 'link', type: 'button', id: 'wipe2', on: () => { S.q = {}; S.n = 0; S.pitch = []; save(); home(); } }, 'Yes, delete it'), h('button', { class: 'link', type: 'button', on: home }, 'Keep it'));
+  say.textContent = 'Delete your progress? Your own numbers stay.'; row.firstChild.focus();
+}
+
+// ---- a round
+let R = null;
+function begin(mode, list) { R = { mode, list, i: 0, used: [], marks: [], stage: 'ask' }; awake(true); mode === 'panel' ? panelCard() : judgeCard(); }
+const secs = n => n === 1 ? '1 second' : n + ' seconds';
+const count = () => `${R.i + 1} of ${R.list.length}`;
+function judgeCard() {
+  const q = R.list[R.i], [name, wants] = B.judges[q.j];
+  show(h('section', { class: 'field card', 'data-j': q.j }, top_('Next judge', count()),
+    h('div', { class: 'mid' }, h('div', { class: 'fit' }, h('h1', { class: 'big' }, name)), h('p', null, wants), h('p', null, 'First yes, no or "we do not know". Then one number. Then stop.')),
+    h('div', { class: 'low' }, h('button', { class: 'go big', type: 'button', id: 'start', on: ask }, 'Start'))));
+}
+function panelCard() {
+  show(h('section', { class: 'field card', 'data-j': 'all' }, top_('Four kinds of judges', ''),
+    h('div', { class: 'mid' }, h('div', { class: 'fit' }, h('h1', { class: 'big' }, 'Full panel')), h('p', null, `${R.list.length} questions, ${SECONDS} seconds each. When the time is over, the next judge asks. No pause, no facts until the end.`), h('p', null, 'First yes, no or "we do not know". Then one number. Then stop.')),
+    h('div', { class: 'low' }, h('button', { class: 'go big', type: 'button', id: 'start', on: ask }, 'Start'))));
+}
+function ask() {
+  const q = R.list[R.i], since = Date.now(); last = q.id; let used = () => 0;
+  const done = () => { if (Date.now() - since < 400) return; R.used[R.i] = Math.round(used()); next(); };
+  const field = h('section', { class: 'field', 'data-j': q.j }, h('div', { class: 'fill' }), top_(B.judges[q.j][0], count()),
+    h('div', { class: 'mid' }, h('div', { class: 'fit' }, h('h1', { class: 'big', id: 'q' }, q.q))),
+    h('div', { class: 'low' }, h('div', { class: 'clock big', role: 'timer', 'aria-label': 'seconds left' }, '45'), h('button', { class: 'go big', type: 'button', id: 'done', on: done }, 'Done')));
+  show(field); used = clock(field, SECONDS, null, () => { if (R.mode === 'panel') { R.used[R.i] = SECONDS; next(); } else say.textContent = 'Time is up. Finish the sentence.'; });
+}
+function next() {
+  if (R.mode !== 'panel') return facts();
+  if (R.i < R.list.length - 1) { R.i++; return ask(); }
+  stopClock(); R.stage = 'facts'; R.i = 0;
+  show(h('section', { class: 'field card', 'data-j': 'all' }, top_('Panel over', '', result),
+    h('div', { class: 'mid' }, h('div', { class: 'fit' }, h('h1', { class: 'big' }, 'Now the facts')), h('p', null, `The same ${R.list.length} questions, one by one. Decide together: had it, half, or missed.`)),
+    h('div', { class: 'low' }, h('button', { class: 'go big', type: 'button', id: 'start', on: facts }, 'Show'))));
+}
+const field = k => { const id = 'own-' + k, [name, hint] = B.own[k], t = h('textarea', { id, rows: 2, 'aria-describedby': id + '-h', autocomplete: 'off' }); t.value = S.own[k] || '';
+  t.addEventListener('input', () => { S.own[k] = t.value; save(); }); return [h('label', { for: id }, name), h('p', { class: 'quiet', id: id + '-h' }, hint), t]; };
+const factRow = ([n, t, k]) => h('li', { class: 'fact' + (n.length > 9 ? ' long' : '') }, n ? h('strong', { class: 'big' + ('cgzp'.includes(k || '-') ? ' hollow' : '') }, n) : null,
+  h('div', { class: 't' }, h('p', null, t), k ? h('span', { class: 'tag ' + k }, TAG[k]) : null));
+function facts() {
+  const q = R.list[R.i], used = R.used[R.i], give = m => { mark(q.id, m); R.marks[R.i] = m; if (++R.i >= R.list.length) result(); else if (R.mode === 'panel') facts(); else judgeCard(); };
+  const mine = (q.own || []).filter(k => (S.own[k] || '').trim());   // what the team wrote down itself leads the list
+  show(h('article', { class: 'facts' },
+    h('header', { class: 'asked', 'data-j': q.j }, h('div', null, top_(B.judges[q.j][0], count(), R.mode === 'panel' ? result : home), h('h1', { class: 'big' }, q.q),
+      h('p', null, used > SECONDS ? `You took ${secs(used)}. ${SECONDS} is the limit.` : used === SECONDS && R.mode === 'panel' ? 'Your time ran out.' : `You took ${secs(used)}.`))),
+    h('div', { class: 'had-to' }, h('h2', null, 'What had to be in it'), h('ul', null, mine.map(k => h('li', { class: 'fact mine' }, h('p', null, B.own[k][0]), h('p', { class: 'v' }, S.own[k].trim()))), q.f.map(factRow)),
+      h('div', { class: 'trap' }, h('h2', null, 'The trap'), h('p', null, q.x)),
+      q.own ? h('div', { class: 'own' }, h('h2', null, 'Your own numbers'), h('p', { class: 'quiet' }, 'Tested or asked since? Write it here. It is saved on this phone, and next time it leads the list above.'), q.own.map(field)) : null),
+    h('div', { class: 'marks', role: 'group', 'aria-label': 'How was your answer?' }, Object.entries(MARKS).map(([m, name]) => h('button', { type: 'button', 'data-m': m, on: () => give(m) }, dot(m), name)))));
+}
+function result() {
+  const n = R.marks.filter(Boolean).length, c = m => R.marks.filter(x => x === m).length, w = weak().length; awake(false); if (!n) return home();
+  const back = c('missed') ? `${c('missed') === 1 ? 'The missed one comes' : 'The missed ones come'} back in your next round.` : c('half') ? 'The half ones come back a little later.' : 'They come back much later, so that you do not forget.';
+  show(h('section', { class: 'page' }, h('h1', { class: 'big' }, `${c('had')} of ${n}`), h('p', null, `${c('had')} had, ${c('half')} half, ${c('missed')} missed. ${back}`),
+    h('ul', { class: 'list' }, R.list.map((q, i) => R.marks[i] ? h('li', null, dot(R.marks[i]), h('div', null, q.q, h('small', null, `${MARKS[R.marks[i]]}, ${B.judges[q.j][0].toLowerCase()}, ${secs(R.used[i])}`))) : null)),
+    h('div', { class: 'act' }, h('button', { class: 'btn', type: 'button', id: 'again', on: () => begin('quick', choose(5)) }, '5 more questions'), w ? h('button', { class: 'btn b', type: 'button', on: () => begin('weak', mix(weak().slice(0, 10))) }, 'Only my weak ones') : null, h('button', { class: 'btn b', type: 'button', id: 'home', on: home }, 'Start page'))));
+}
+
+// ---- the whole idea in one minute
+function pitchCard() {
+  awake(true);
+  show(h('section', { class: 'field card', 'data-j': 'e' }, top_('Pitch', ''),
+    h('div', { class: 'mid' }, h('div', { class: 'fit' }, h('h1', { class: 'big' }, 'Say it in 60 seconds')), h('p', null, 'Ten slide titles, about 6 seconds each. One sentence of your own for each title. Tap to go on. The bar shows where you should be.')),
+    h('div', { class: 'low' }, h('button', { class: 'go big', type: 'button', id: 'start', on: pitch }, 'Start'))));
+}
+function pitch() {
+  let i = 0, used = () => 0, since = Date.now(); const cue = h('h1', { class: 'big', id: 'q' }), no = h('span', null), btn = h('button', { class: 'go big', type: 'button', id: 'done', on: () => step() }, 'Next');
+  const bars = B.pitch.map(() => h('i')), end = () => { S.pitch = [...S.pitch, i + 1].slice(-5); save(); pitchEnd(i + 1, Math.min(60, Math.round(used()))); };
+  const put = () => { cue.textContent = B.pitch[i][0]; no.textContent = `Title ${i + 1} of 10`; btn.textContent = i === 9 ? 'Done' : 'Next'; say.textContent = B.pitch[i][0]; fit(); };
+  const step = () => { if (Date.now() - since < 300) return; since = Date.now(); if (i === 9) return end(); i++; put(); };
+  const f = h('section', { class: 'field pitch', 'data-j': 'e', style: 'grid-template-rows: auto auto minmax(0, 1fr) auto' }, h('div', { class: 'fill' }), top_('Pitch', no), h('div', { class: 'steps', 'aria-hidden': 'true' }, bars),
+    h('div', { class: 'mid' }, h('div', { class: 'fit' }, cue)), h('div', { class: 'low' }, h('div', { class: 'clock big', role: 'timer', 'aria-label': 'seconds left' }, '60'), btn));
+  show(f); put(); used = clock(f, 60, g => bars.forEach((b, k) => b.classList.toggle('on', g >= k * 6)), end);
+}
+function pitchEnd(got, used) {
+  awake(false);
+  show(h('section', { class: 'page' }, h('h1', { class: 'big' }, got === 10 ? 'All ten' : `${got} of 10`), h('p', null, got === 10 ? `You came through all ten titles in ${used} seconds.` : `The minute was over at title ${got}. Which sentence was too long?`),
+    h('h2', null, 'What belongs to each title'), h('ol', null, B.pitch.map(([t, n, x, k], i) => h('li', { class: 'fact' }, h('p', { style: 'font-weight:650' }, `${i + 1}. ${t}`), h('div', { class: 't' }, n ? h('strong', { class: 'big' + (k === 'c' ? ' hollow' : ''), style: 'margin-top:6px' }, n) : null, h('p', null, x), k ? h('span', { class: 'tag ' + k }, TAG[k]) : null)))),
+    h('div', { class: 'trap' }, h('h2', null, 'The trap'), h('p', null, 'Do not read the titles out. The judges can read them.')),
+    h('div', { class: 'act' }, h('button', { class: 'btn', type: 'button', id: 'again', on: pitchCard }, 'Once more'), h('button', { class: 'btn b', type: 'button', id: 'home', on: home }, 'Start page'))));
+}
+function ownPage() {
+  show(h('section', { class: 'page' }, h('h1', { class: 'big' }, 'Your own numbers'), h('p', null, 'As of 23 December 2026 nothing was tested in soil. Every number that you fill in here is worth more than all the calculated ones. Write the bad pulls down too.'),
+    h('p', { class: 'quiet', style: 'margin-top:8px' }, keeps ? 'Saved on this phone as you type. It is not sent anywhere.' : 'This browser does not let the page save anything.'),
+    Object.keys(B.own).map(field), h('div', { class: 'act' }, h('button', { class: 'btn', type: 'button', id: 'home', on: home }, 'Start page'))));
+}
+home();
+</script>
+</body>
+</html>

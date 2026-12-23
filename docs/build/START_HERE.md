@@ -4,21 +4,21 @@ State of 23 December 2026, evening. The big plate of the dart is printing. The l
 
 ## 1. Print these, in this order
 
-Everything at 0.2 mm layers and 100 % infill. The launcher files need no supports. Files with "with_brim" in their name need an 8 mm outer brim, the others none.
+Rows 2 and 4 to 9 are ready to print: drag the file into Bambu Studio, choose "Open as project", change nothing, slice, print. Every setting is inside. One page shows how: [`HOW_TO_OPEN_AND_PRINT.pdf`](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf).
 
 | | File | Material | Weight | Time | What it is for |
 |---|---|---|---|---|---|
 | 1 | [`3_dart_test_build_PLA.3mf`](../../kedge/pack_v37/3_dart_test_build_PLA.3mf) (printing) | PLA, tree supports, brim on six parts, see below | | 9 h 45 | every hard part of the dart, on one plate |
-| 2 | [`3_dart_soft_parts_TPU.3mf`](../../kedge/pack_v37/3_dart_soft_parts_TPU.3mf) | TPU | | 40 min | the dart's rubbery nose and two battery clamps |
-| 3 | [`measuring_card.3mf`](../../base/stages/0_measuring_card/measuring_card.3mf) (measuring card) | PLA, light colour | | 1 h | you lay the open wiper motor in it and take photos, that measures it |
-| 4 | [`1_launcher_by_hand_PLA`](../../base/print_sets), seven plates | PLA | 2.9 kg | 73 h | the whole launcher and its winch, turned by hand: no motor, no wires |
-| 5 | [`2_launcher_soft_parts_TPU`](../../base/print_sets/2_launcher_soft_parts_TPU.3mf) | TPU | 51 g | 4 h 10 | two soft bumpers, two soft fingers |
-| 6 | [`3_launcher_motor_side_PLA`](../../base/print_sets), four plates | PLA | 1.3 kg | 34 h | gears, stands, electronics box |
-| 7 | [`4_launcher_after_motor_photos_PLA`](../../base/print_sets/4_launcher_after_motor_photos_PLA.3mf) | PLA | 0.21 kg | 5 h 40 | **waits for the photos of row 3**: the parts that touch the wiper motor, and four small helpers for its first test |
-| 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/5_launcher_strong_parts_PPACF_with_brim.3mf) | PPA-CF | 0.50 kg | 21 h | the loaded parts again in strong plastic, once the PLA ones fit and turn well. They go in **before the first spring** |
-| 9 | [`6_motor_strong_parts_PPACF`](../../base/print_sets/6_motor_strong_parts_PPACF.3mf) | PPA-CF | 0.13 kg | 4 h 40 | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
+| 2 | [`3_dart_soft_parts_TPU.3mf`](../../base/print_sets/ready/3_dart_soft_parts_TPU.3mf) | TPU | | 40 min | the dart's rubbery nose and two battery clamps |
+| 3 | [`measuring_card.3mf`](../../base/stages/0_measuring_card/measuring_card.3mf) (measuring card) | PLA, light colour, 0.2 mm layers | | 1 h | you lay the open wiper motor in it and take photos, that measures it |
+| 4 | [`1_launcher_by_hand_PLA`](../../base/print_sets/ready), seven plates | PLA | 2.8 kg | 72 h | the whole launcher and its winch, turned by hand: no motor, no wires |
+| 5 | [`2_launcher_soft_parts_TPU`](../../base/print_sets/ready/2_launcher_soft_parts_TPU.3mf) | TPU | 51 g | 3 h 55 | two soft bumpers, two soft fingers |
+| 6 | [`3_launcher_motor_side_PLA`](../../base/print_sets/ready), four plates | PLA | 1.3 kg | 33 h | gears, stands, electronics box |
+| 7 | [`4_launcher_after_motor_photos_PLA`](../../base/print_sets/ready/4_launcher_after_motor_photos_PLA.3mf) | PLA | 0.21 kg | 5 h 25 | **waits for the photos of row 3**: the parts that touch the wiper motor, and four small helpers for its first test |
+| 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready/5_launcher_strong_parts_PPACF_with_brim.3mf) | PPA-CF | 0.46 kg | 21 h 45 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. They go in **before the first spring** |
+| 9 | [`6_motor_strong_parts_PPACF`](../../base/print_sets/ready/6_motor_strong_parts_PPACF.3mf) | PPA-CF | 0.12 kg | 5 h 20 | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
-**Weigh your rolls first:** the launcher needs about 4.4 kg of PLA. Too little? Only these four may be lighter: the two deck tiles and the two rails, with 6 walls and 30 % infill, pattern "cubic" (click the part under "Objects", then "Strength"). That saves about 0.4 kg and 7 hours. All the rest stays at 100 %. The launcher files are in [`base/print_sets`](../../base/print_sets), with two building sheets: [`HOW_TO_BUILD_1_by_hand.pdf`](../../base/print_sets/HOW_TO_BUILD_1_by_hand.pdf) and [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf). The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
+**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Only these four may be lighter: the two deck tiles and the two rails, with 6 walls and 30 % infill, pattern "cubic" (click the part under "Objects", then "Strength"). That saves about 0.4 kg and 7 hours. All the rest stays at 100 %. The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the two building sheets one folder higher: [`HOW_TO_BUILD_1_by_hand.pdf`](../../base/print_sets/HOW_TO_BUILD_1_by_hand.pdf) and [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf). The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
 
 **Too much at once?** The same launcher is in [`base/stages`](../../base/stages) in 24 smaller files, with a small fit test first (`1a_fit_test_PLA`, 4 h 15). If a hole or a gap comes out wrong on the first launcher plate, stop there and send a photo: one number changes all of them.
 

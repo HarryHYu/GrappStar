@@ -34,6 +34,10 @@ changed for this run, and no mission had to be run again. Python 3.13 with numpy
 that combination was not what ran here). In every one with a power cut, a drawn launcher starts again as drawn, never moves by
 itself, and a person confirms by eye that the dart is seated.
 
+The base firmware's own tests (`sh firmware/base/test/run_tests.sh`), run afterwards on their own, also passed: parameter generator
+21 of 21, logic checks 616 of 616 with each of the three motor shafts, and the four random-input (fuzz) runs found no rule broken by
+the firmware itself. The fuzz runs also list hazard cases (dry fire, loose line) for information, which they do not count as failures.
+
 | Scenario | What happens | Result |
 |---|---|---|
 | `nominal` | whole mission: cock, fire, land, anchor with the gentle wind-in, check, tow, release, retrieve, seated | passed |

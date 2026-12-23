@@ -1,0 +1,305 @@
+{
+ "note": "all CALCULATED from drawings and GUESSED frictions, nothing measured",
+ "kg": {
+  "launcher_with_battery": 6.34,
+  "board": 2.16,
+  "clamp": 0.15,
+  "empty_sled": 8.65
+ },
+ "rope_height_mm": 439,
+ "board_behind_deck_mm": 111,
+ "check_rover_5kg_N": 27.2,
+ "friction_guessed": {
+  "board on short grass": [
+   0.35,
+   0.5,
+   0.7
+  ],
+  "board on dry sand": [
+   0.4,
+   0.55,
+   0.7
+  ],
+  "cart or skateboard on short grass": [
+   0.08,
+   0.15,
+   0.25
+  ]
+ },
+ "needs_N": {
+  "board on short grass|5 kg|0 deg": [
+   18,
+   26,
+   37
+  ],
+  "board on short grass|5 kg|5 deg": [
+   22,
+   30,
+   42
+  ],
+  "board on short grass|5 kg|10 deg": [
+   27,
+   35,
+   46
+  ],
+  "board on short grass|5 kg|20 deg": [
+   34,
+   42,
+   53
+  ],
+  "board on short grass|10 kg|0 deg": [
+   36,
+   52,
+   75
+  ],
+  "board on short grass|10 kg|5 deg": [
+   45,
+   61,
+   84
+  ],
+  "board on short grass|10 kg|10 deg": [
+   53,
+   69,
+   92
+  ],
+  "board on short grass|10 kg|20 deg": [
+   69,
+   85,
+   106
+  ],
+  "board on short grass|15 kg|0 deg": [
+   54,
+   78,
+   112
+  ],
+  "board on short grass|15 kg|5 deg": [
+   67,
+   91,
+   125
+  ],
+  "board on short grass|15 kg|10 deg": [
+   80,
+   104,
+   138
+  ],
+  "board on short grass|15 kg|20 deg": [
+   103,
+   127,
+   160
+  ],
+  "board on dry sand|5 kg|0 deg": [
+   21,
+   29,
+   37
+  ],
+  "board on dry sand|5 kg|5 deg": [
+   25,
+   33,
+   42
+  ],
+  "board on dry sand|5 kg|10 deg": [
+   29,
+   37,
+   46
+  ],
+  "board on dry sand|5 kg|20 deg": [
+   37,
+   45,
+   53
+  ],
+  "board on dry sand|10 kg|0 deg": [
+   41,
+   58,
+   75
+  ],
+  "board on dry sand|10 kg|5 deg": [
+   50,
+   66,
+   84
+  ],
+  "board on dry sand|10 kg|10 deg": [
+   58,
+   75,
+   92
+  ],
+  "board on dry sand|10 kg|20 deg": [
+   74,
+   90,
+   106
+  ],
+  "board on dry sand|15 kg|0 deg": [
+   62,
+   86,
+   112
+  ],
+  "board on dry sand|15 kg|5 deg": [
+   75,
+   100,
+   125
+  ],
+  "board on dry sand|15 kg|10 deg": [
+   88,
+   112,
+   138
+  ],
+  "board on dry sand|15 kg|20 deg": [
+   111,
+   135,
+   160
+  ],
+  "cart or skateboard on short grass|5 kg|0 deg": [
+   4,
+   8,
+   13
+  ],
+  "cart or skateboard on short grass|5 kg|5 deg": [
+   8,
+   12,
+   17
+  ],
+  "cart or skateboard on short grass|5 kg|10 deg": [
+   13,
+   16,
+   21
+  ],
+  "cart or skateboard on short grass|5 kg|20 deg": [
+   21,
+   24,
+   29
+  ],
+  "cart or skateboard on short grass|10 kg|0 deg": [
+   8,
+   15,
+   26
+  ],
+  "cart or skateboard on short grass|10 kg|5 deg": [
+   17,
+   24,
+   34
+  ],
+  "cart or skateboard on short grass|10 kg|10 deg": [
+   25,
+   32,
+   43
+  ],
+  "cart or skateboard on short grass|10 kg|20 deg": [
+   42,
+   49,
+   59
+  ],
+  "cart or skateboard on short grass|15 kg|0 deg": [
+   12,
+   23,
+   38
+  ],
+  "cart or skateboard on short grass|15 kg|5 deg": [
+   25,
+   36,
+   52
+  ],
+  "cart or skateboard on short grass|15 kg|10 deg": [
+   38,
+   49,
+   64
+  ],
+  "cart or skateboard on short grass|15 kg|20 deg": [
+   63,
+   73,
+   88
+  ]
+ },
+ "friction_that_38N_can_beat_10kg": 0.37,
+ "friction_that_38N_can_beat_empty": 0.43,
+ "tips_N": {
+  "flat on the board, empty": 108,
+  "flat, 15 kg": 157,
+  "on two sticks 30 cm apart, empty": 17.9,
+  "on two sticks, 2 kg over the rear stick": 30.3
+ },
+ "sticks": {
+  "front_ahead_of_deck": 30,
+  "balance_behind_front_stick_mm": 101,
+  "balance_behind_deck_front_mm": 70,
+  "front_end_touches_after_deg": 3.4,
+  "rope_height_mm": 464
+ },
+ "seconds_per_m": [
+  14,
+  20,
+  22
+ ],
+ "program_limit_0_or_1_spring_N": {
+  "2 m": 13.6,
+  "3 m": 15.8,
+  "4.5 m": 17.9
+ },
+ "clamp": {
+  "rope 80 N straight": {
+   "screw_max": 62,
+   "screws_all": 147,
+   "cord_end_max": 64,
+   "cords_all": 149,
+   "bar_MPa": 22.6,
+   "sideways": 79
+  },
+  "rope 80 N, 30 deg left": {
+   "screw_max": 59,
+   "screws_all": 112,
+   "cord_end_max": 67,
+   "cords_all": 131,
+   "bar_MPa": 18.4,
+   "sideways": 79
+  },
+  "rope 80 N, 30 deg right": {
+   "screw_max": 58,
+   "screws_all": 149,
+   "cord_end_max": 65,
+   "cords_all": 129,
+   "bar_MPa": 21.0,
+   "sideways": 79
+  },
+  "winch stalls, soft pins break, 149 N": {
+   "screw_max": 125,
+   "screws_all": 303,
+   "cord_end_max": 130,
+   "cords_all": 307,
+   "bar_MPa": 45.8,
+   "sideways": 148
+  },
+  "1 spring, sled hits the rings, 295 N": {
+   "screw_max": 137,
+   "screws_all": 363,
+   "cord_end_max": 150,
+   "cords_all": 350,
+   "bar_MPa": 49.8,
+   "sideways": 245
+  },
+  "2 springs, 467 N": {
+   "screw_max": 224,
+   "screws_all": 599,
+   "cord_end_max": 244,
+   "cords_all": 573,
+   "bar_MPa": 81.4,
+   "sideways": 387
+  },
+  "3 springs, 560 N": {
+   "screw_max": 271,
+   "screws_all": 727,
+   "cord_end_max": 295,
+   "cords_all": 694,
+   "bar_MPa": 98.6,
+   "sideways": 464
+  }
+ },
+ "blow_1_spring": {
+  "push_Ns": 0.56,
+  "blow_ms": 3.0,
+  "swing_of_launcher_on_bars_ms": 82,
+  "pull_on_all_cords_N": [
+   42,
+   170
+  ],
+  "note": "second number: bounces back and turns as well, factor 4; the steady sum above gives 350"
+ },
+ "skateboard_side_lean_deg": 16.0
+}

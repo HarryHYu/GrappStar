@@ -4,6 +4,8 @@
 
 **You need:** one drill, a kitchen scale, a thick piece of cardboard, a ruler, a phone, somebody to film.
 
+**Want it steadier?** Pages 2 and 3 show a printed guide: a water bottle pushes for you. This page works without it.
+
 ![Which way to turn, and how to push](img/bite.png)
 
 **1. Which way?** Look for the small dents on the thick end: **two = turn right, one = turn left**, seen from the thick end. No dents to find? Look at the thread, as in the picture.
@@ -38,3 +40,53 @@ Date, moist or dry: ______________________ Which drill (1 or 2 dents): ______ Po
 - **No even at 1 kg:** this tip does not work in this soil.
 
 **Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *Expected numbers: range of both teams, calculated or judged, not measured.*
+
+<div class="pb"></div>
+
+# The same test with the printed guide
+
+**A bottle pushes instead of your hand, and a tube keeps the drill straight.** So every try gets the same push. Nobody has printed or tried the guide yet: if something jams, do page 1 and tell us.
+
+![The guide upright and leaning](guide/guide.png)
+
+**Print** `guide/DRILL_GUIDE_PLA.3mf`: plain PLA, 0.28 mm layers, 100 % full, brim 5 mm, no supports, about 1.5 hours, 40 g. Two parts, already lying the right way round.
+
+**You also need:** the drill with **two** small dents (it turns right), a half litre bottle with its cap, two M3 x 8 screws, one brass insert, a new pencil, a kitchen scale.
+
+**Put it together.** Nothing is glued.
+
+1. Press the insert into the flat end of the blue rod with the soldering iron, as in the other parts. Let it cool.
+2. Make a 3 mm hole in the middle of the cap. Screw from the **inside** of the cap into the rod. A bit of plastic bag under the screw head keeps the water in.
+3. Rod through the tube from above. Push the drill on from below and turn it until the six-sided end drops into the nut pocket. A nut still sits in there? Take it out first.
+
+![How rod and drill fit together](guide/guide_fit.png)
+
+<div class="pb"></div>
+
+# With the guide: what changes, and the form
+
+**These steps change, all others stay as on page 1:**
+
+- **Step 2, the push.** Put bottle, rod and drill **together** on the scale and add water until it shows the number in the column "Scale". For 1 kg fill the bottle with wet sand.
+- **Step 3, the try.** Set the stand down and let the point touch the ground. Read the number at the edge of the tube: that is your start (0 when 1 cm of the drill's thick end still shows). One hand holds the stand down on a leg. Two fingers of the other hand turn **at the cap**, without pushing. Read again after 10, 20 and 40 turns and take off the start.
+- **Leaning 45 degrees:** push the pencil through the side hole until **12.7 cm** stick out. Screw it fast with the second M3 x 8, gently. Tip the stand over onto two feet and the pencil. Here the start is about **20**, not 0. Stop when the scale reads 70 (5 cm deep). Not with 1 kg: it would fall over.
+
+| Ground | Stand | Scale | Push | Try 1, mm | Try 2, mm | Try 3, mm |
+|---|---|---|---|---|---|---|
+| **Bed,** just dug | upright | 150 g | 150 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
+|  | upright | 300 g | 300 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
+|  | leaning | 212 g | 150 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
+| **Ordinary ground** | upright | 150 g | 150 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
+|  | upright | 300 g | 300 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
+|  | upright | 1 kg | 1 kg | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
+|  | leaning | 212 g | 150 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
+|  | leaning | 424 g | 300 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
+| **Long turn,** ordinary ground | upright | 150 g | 150 g | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> |
+
+Date, moist or dry: ______________________ How many days since rain: ______ Point broken? ____
+
+YES and NO mean the same as on page 1. Write the numbers as you read them, take off the start later at home.
+
+**The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 0 % of tries after 40 and after 90 turns (first team), or in 62 % and 76 % (second team).*
+
+**Good to know.** The drill can still wobble about 2 degrees in the tube. Leaning, rubbing in the tube takes up to 6 % of the push. The dart itself starts even flatter, at about 20 degrees: the guide cannot do that, so keep the "flat" lines of page 1.

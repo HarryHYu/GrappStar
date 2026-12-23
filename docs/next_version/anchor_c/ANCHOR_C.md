@@ -34,7 +34,7 @@ Same five soils, same soil ranges and **the same guessed hardness as team B**. M
 | Line at 30 degrees after 60 cm, N | 51 (29 to 77) | 67 (3 to 123) | 110 (4 to 153) | 3 | 3 |
 | **Bites in** | **100 %** | **54 %** | **89 %** | **0 %** | **0 %** |
 | Bites, soil twice as hard | 99 % | 0 % | 0 % | 0 % | 0 % |
-| Team B, 133 g screw fork | 17 (13 to 25) | 27 (4 to 45) | 28 (18 to 51) | 56 (34 to 106) | 48 (26 to 80) |
+| Team B, 133 g screw fork (dry sand 6 since 23 December, `../soil_hardness/HARDNESS.md`) | 17 (13 to 25) | 27 (4 to 45) | 28 (18 to 51) | 56 (34 to 106) | 48 (26 to 80) |
 | Rival, 250 g, measured | 75 (58 to 90); 25 at 30 degrees | nobody knows | nobody knows | nobody knows | nobody knows |
 
 - **It either bites or it does not.** There is little in between. The high numbers in moist soil were never checked against a test.
@@ -121,7 +121,7 @@ How far can the real angle be from the drawn one? Middle size, CALCULATED:
 
 ## 7. Test today
 
-**Everything is on one page: TEST_SHEET.pdf.** Print `middle_plate_PLA.3mf`: 1.7 hours, 59 g, solid PLA, brim 5 mm, no supports. The real Bambu Studio 2.9.2 opened and sliced all three plates without a warning. The middle one keeps 26 mm free to the edge of the bed, the large one only 5 mm.
+**Replaced: use `../one_scoop/TEST_SHEET.pdf`.** What stood here: everything is on one page, TEST_SHEET.pdf, print `middle_plate_PLA.3mf`: 1.7 hours, 59 g, solid PLA, brim 5 mm, no supports. The real Bambu Studio 2.9.2 opened and sliced all three plates without a warning. The middle one keeps 26 mm free to the edge of the bed, the large one only 5 mm.
 
 | Highest pull, 60 to 120 cm, dry sand | Small | Middle | Large |
 |---|---|---|---|
@@ -130,7 +130,7 @@ How far can the real angle be from the drawn one? Middle size, CALCULATED:
 
 **The idea is dead if** the middle one averages under 2.1 kg in dry sand, **or** if it stays on its side in 3 of 5 pulls and twice the coins do not help. **It is only for sand if** it skates in the dug bed in 3 of 5.
 
-**Where to get the sand: not at home.** The nose goes 11 cm deep and needs 1.2 m of way. That takes a lane 1.6 m long, 35 cm wide and 18 cm deep: about 160 kg of dry sand. With 60 kg (90 x 30 x 15 cm) you can pull 60 cm. That shows only whether it digs in and turns upright. So start in a dug bed, which needs no sand, and do the sand test where somebody already has a big dry sand pit and says yes.
+**Where to get the sand: not at home.** The nose goes 11 cm deep and needs 1.2 m of way. That takes a lane 1.6 m long, 35 cm wide and 18 cm deep: about 160 kg of dry sand. With 60 kg (90 x 30 x 15 cm) you can pull 60 cm. That shows only whether it digs in and turns upright. (Here stood "start in a dug bed". Withdrawn: with the real hardness of beds the middle one skates there.) Do the sand test where somebody already has a big dry sand pit and says yes.
 
 ## 8. Why it will probably fail, if it fails
 

@@ -1,23 +1,24 @@
-import json, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+"""system.png from limits.json.  python limits.py; python picture.py"""
+import os, json, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle, FancyBboxPatch
-C = json.load(open('docs/next_version/system_sum/compare.json')); f, (a, b) = plt.subplots(2, 1, figsize=(11, 8.6), gridspec_kw=dict(height_ratios=[1, 1.15]))
+H = os.path.dirname(os.path.abspath(__file__)); L = {(n, s, m): x for n, s, m, x, _, _ in json.load(open(H+'/limits.json'))['limits']}
+f, (a, b) = plt.subplots(2, 1, figsize=(11, 8.8), gridspec_kw=dict(height_ratios=[1, 1.15]))
 a.axhspan(-14, 0, color='#ead9b5'); a.add_patch(Rectangle((0, 3), 40, 9, color='#2a6fbb'))
 for x in (5, 35): a.add_patch(Circle((x, 0), 6, color='#444')); a.plot([x], [0], 'wo', ms=4)
-a.add_patch(FancyBboxPatch((14, 12), 14, 5, boxstyle='round,pad=.3', color='#d9822b')); a.text(21, 21.5, 'everything on top:\n0.8 kg at most', ha='center', va='bottom', fontsize=11)
-a.plot([40, 250], [7, -5], color='k', lw=1.4); a.fill([250, 263, 258, 246], [-4, -8, -12, -8], color='#d9822b'); a.annotate('', (43, 6.7), (43, 0), arrowprops=dict(arrowstyle='<->')); a.text(46, 10.5, 'line at most 12 cm\nabove the sand', fontsize=11, va='bottom')
-a.annotate('', (-14, 7), (-1, 7), arrowprops=dict(arrowstyle='<|-', lw=1.5)) if False else None
-for x0, x1, t in ((40, 230, 'way left for the rover: about 2 m'), (230, 280, 'rest\n0.5 m'), (280, 400, 'anchor drags 1.2 m\nbefore it holds')): a.annotate('', (x1, -20), (x0, -20), arrowprops=dict(arrowstyle='<->')); a.text((x0+x1)/2, -23, t, ha='center', va='top', fontsize=11)
-a.plot([250, 400], [-5, 2], color='#999', ls=':'); a.plot([395], [3], marker='v', color='#d9822b', ms=11); a.text(395, 9, 'anchor lands here,\nat least 3.7 m out', ha='center', fontsize=11); a.text(165, 12, 'winch 30 N, stops before the rover tips', ha='center', fontsize=11); a.text(24, -11.5, 'wheels turn slowly with it', ha='center', fontsize=10)
-a.set_xlim(-12, 430); a.set_ylim(-40, 38); a.axis('off'); a.set_title('Stuck rover of up to 5 kg in dry sand: what the machine must do (not to scale)', loc='left', fontsize=13)
-names = ["today: launcher 6.0 + battery, scoop", "half way B 3.2 + battery, scoop", "light launcher 0.51 + battery 0.08, scoop", "light launcher, plough 250 g"]; lab = ['today, 6.5 kg', 'half way, 3.4 kg', 'light, 0.7 kg, scoop', 'light, 0.85 kg, plough']
-col = dict(green='#4c9f70', open='#e8c45a', NO='#c8594f'); cols = [(sl, st) for st in ('turning', 'dead') for sl in (0, 15)]
+a.add_patch(FancyBboxPatch((14, 12), 14, 5, boxstyle='round,pad=.3', color='#d9822b')); a.text(21, 21.5, 'everything on top:\n0.84 kg as drawn', ha='center', va='bottom', fontsize=11)
+S = 340/2.0; x0 = 47; y = lambda m: x0+m*S                          # metres in front of the winch to picture units
+a.plot([40, y(1.56)], [7, -5], color='k', lw=1.4); e = y(1.56); a.fill([e, e+13, e+8, e-4], [-4, -8, -12, -8], color='#d9822b'); a.annotate('', (43, 6.7), (43, 0), arrowprops=dict(arrowstyle='<->')); a.text(48, 10.5, 'line at most 12 cm\nabove the sand', fontsize=11, va='bottom')
+for p, q, t in ((0, .76, 'way left for the rover: 0.76 m\n(0.32 m after a short throw)'), (.76, 1.56, 'must stay free: 0.8 m\nnearer, the line lifts the scoop'), (1.56, 1.96, 'digs in\n0.4 m')): a.annotate('', (y(q), -19), (y(p), -19), arrowprops=dict(arrowstyle='<->')); a.text((y(p)+y(q))/2, -22, t, ha='center', va='top', fontsize=11)
+a.plot([y(1.56), y(1.96)], [-5, 2], color='#999', ls=':'); a.plot([y(1.96)], [3], marker='v', color='#d9822b', ms=11); a.text(y(1.9), 9, 'scoop lands about\n2.1 m out (1.7 to 2.5)', ha='center', fontsize=11); a.text(205, 12, 'scoop holds about 30 N\n(19 to 50)', ha='center', fontsize=11); a.text(20, -11.8, 'wheels turn slowly', ha='center', fontsize=10)
+a.set_xlim(-12, 425); a.set_ylim(-40, 38); a.axis('off'); a.set_title('The light launcher as it is drawn now, in dry sand (not to scale)', loc='left', fontsize=13)
+names = ['today, 6.5 kg', 'half way, 3.4 kg', 'light, short throw 2.1 m', 'light, long throw 3.6 m']
 for i, n in enumerate(names):
-    b.text(-.75, -i, lab[i], ha='right', va='center', fontsize=11)
-    for j, (sl, st) in enumerate(cols):
+    b.text(-.75, -i, n, ha='right', va='center', fontsize=11)
+    for j, sl in enumerate((0, 15)):
         for k, m in enumerate((2, 3, 5, 10)):
-            r = [q for q in C if q[0] == n and q[1] == sl and q[2] == st and q[3] == m][0]; x = j*4.5+k; b.add_patch(Rectangle((x-.46, -i-.42), .92, .84, color=col[r[4]])); b.text(x, -i, {'green': 'yes', 'open': 'open', 'NO': 'no'}[r[4]], ha='center', va='center', fontsize=9.5, color='k' if r[4] == 'open' else 'w')
-            if i == 0: b.text(x, .55, f'{m} kg', ha='center', va='bottom', fontsize=9.5)
-    if i == 0:
-        for j, (sl, st) in enumerate(cols): b.text(j*4.5+1.5, 1.0, f"wheels {st},\n{'level' if sl == 0 else '15 degrees uphill'}", ha='center', va='bottom', fontsize=11)
-b.set_xlim(-5.4, 17.2); b.set_ylim(-3.7, 2.1); b.axis('off'); b.set_title('Which rover (weight without the launcher) can it free? Calculated, nothing tested', loc='left', fontsize=13)
-f.tight_layout(); f.savefig('docs/next_version/system_sum/system.png', dpi=130)
+            v = L[n, sl, m]; x = j*4.6+k; c = '#c8594f' if v <= 0 else '#f3d3a0' if v < .3 else '#bcd6ec' if v < .8 else '#4c9f70'; b.add_patch(Rectangle((x-.46, -i-.42), .92, .84, color=c)); b.text(x, -i, 'no' if v <= 0 else f'{v:.2f}', ha='center', va='center', fontsize=11.5, color='w' if v <= 0 else 'k')
+            if i == 0: b.text(x, .55, f'{m} kg', ha='center', va='bottom', fontsize=10)
+    if i == 0: [b.text(j*4.6+1.5, 1.0, t, ha='center', va='bottom', fontsize=11) for j, t in enumerate(('level', '15 degrees uphill'))]
+for i, (c, t) in enumerate((('#bcd6ec', 'works only if the wheels\nneed less than this number'), ('#f3d3a0', 'needs wheels better than\nmy best guess, 0.3'), ('#c8594f', 'no, even with wheels\nthat cost nothing'))): b.add_patch(Rectangle((9.1, -.35-i*1.2), .5, .7, color=c)); b.text(9.8, -i*1.2, t, va='center', fontsize=10.5)
+b.set_xlim(-3.6, 13.4); b.set_ylim(-3.7, 2.1); b.axis('off'); b.set_title('How large may the wheel share be? (pull to move the stuck rover / its weight). Calculated, nothing tested', loc='left', fontsize=13)
+f.tight_layout(); f.savefig(H+'/system.png', dpi=130)

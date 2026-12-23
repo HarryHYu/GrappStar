@@ -1,0 +1,110 @@
+{
+"dug bed|1|TODAY": [
+353,
+177,
+707,
+0
+],
+"dug bed|1|GIMLET": [
+192,
+95,
+363,
+52
+],
+"dug bed|1|FISH TAIL": [
+170,
+66,
+389,
+48
+],
+"dug bed|2|TODAY": [
+57,
+1,
+214,
+32
+],
+"dug bed|2|GIMLET": [
+52,
+3,
+165,
+67
+],
+"dug bed|2|FISH TAIL": [
+96,
+39,
+228,
+1
+],
+"settled moist soil|1|TODAY": [
+930,
+488,
+1705,
+0
+],
+"settled moist soil|1|GIMLET": [
+501,
+269,
+868,
+51
+],
+"settled moist soil|1|FISH TAIL": [
+448,
+177,
+966,
+49
+],
+"settled moist soil|2|TODAY": [
+150,
+2,
+518,
+32
+],
+"settled moist soil|2|GIMLET": [
+134,
+7,
+397,
+68
+],
+"settled moist soil|2|FISH TAIL": [
+246,
+107,
+540,
+0
+],
+"dry hard soil|1|TODAY": [
+4209,
+2317,
+7532,
+0
+],
+"dry hard soil|1|GIMLET": [
+2195,
+1242,
+3711,
+50
+],
+"dry hard soil|1|FISH TAIL": [
+1798,
+746,
+3839,
+50
+],
+"dry hard soil|2|TODAY": [
+744,
+12,
+2487,
+33
+],
+"dry hard soil|2|GIMLET": [
+662,
+33,
+1896,
+67
+],
+"dry hard soil|2|FISH TAIL": [
+1212,
+551,
+2565,
+0
+]
+}

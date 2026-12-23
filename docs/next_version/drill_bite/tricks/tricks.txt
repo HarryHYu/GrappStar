@@ -1,0 +1,32 @@
+dart out37, 2.50 N, drill arm 102.6 mm
+  now, slack rope, arms down         push along one drill 0.22 N at the start, 0.22 at 10 mm, 0.22 at 20 mm; drill 24 deg to the ground
+  rope steady 2 N                    push along one drill 1.34 N at the start, 1.34 at 10 mm, 1.34 at 20 mm; drill 24 deg to the ground
+  sitting on the tail, slack rope    push along one drill 0.74 N at the start, 0.96 at 10 mm, 1.20 at 20 mm; drill 90 deg to the ground
+  test row: upright, 80 g            push along one drill 0.78 N at the start, 0.78 at 10 mm, 0.78 at 20 mm; drill 90 deg to the ground
+  test row: upright, 150 g           push along one drill 1.47 N at the start, 1.47 at 10 mm, 1.47 at 20 mm; drill 90 deg to the ground
+share of soils (%) in which ONE printed drill passes 20 mm along itself: way 1 lowest to highest of four | way 2
+  dug bed              now, slack rope, arms down           0 to   0 |  30   with 90 s instead of 25 s: |  56
+  dug bed              rope steady 2 N                      0 to   8 |  78   with 90 s instead of 25 s: |  94
+  dug bed              sitting on the tail, slack rope      0 to   2 |  71   with 90 s instead of 25 s: |  90
+  dug bed              test row: upright, 80 g              0 to   0 |  60   with 90 s instead of 25 s: |  84
+  dug bed              test row: upright, 150 g             0 to   8 |  80   with 90 s instead of 25 s: |  95
+  settled moist soil   now, slack rope, arms down           0 to   0 |  21   with 90 s instead of 25 s: |  45
+  settled moist soil   rope steady 2 N                      0 to   0 |  47   with 90 s instead of 25 s: |  74
+  settled moist soil   sitting on the tail, slack rope      0 to   0 |  41   with 90 s instead of 25 s: |  68
+  settled moist soil   test row: upright, 80 g              0 to   0 |  35   with 90 s instead of 25 s: |  61
+  settled moist soil   test row: upright, 150 g             0 to   0 |  50   with 90 s instead of 25 s: |  76
+  dry hard soil        now, slack rope, arms down           0 to   0 |  15   with 90 s instead of 25 s: |  37
+  dry hard soil        rope steady 2 N                      0 to   0 |  22   with 90 s instead of 25 s: |  46
+  dry hard soil        sitting on the tail, slack rope      0 to   0 |  20   with 90 s instead of 25 s: |  44
+  dry hard soil        test row: upright, 80 g              0 to   0 |  20   with 90 s instead of 25 s: |  43
+  dry hard soil        test row: upright, 150 g             0 to   0 |  23   with 90 s instead of 25 s: |  47
+
+tipping back: pull 2.0 N with the arms on their stops (2.7 N at 40 deg)
+   grip 0.4: the dart slides at 1.0 N -> slides before it tips
+   grip 0.6: the dart slides at 1.4 N -> slides before it tips
+   grip 0.8: the dart slides at 1.8 N -> slides before it tips
+   grip 1.0: the dart slides at 2.2 N -> tips
+   it falls 5 mm onto its tail; to go on over the tail onto its back it would have to climb 9 mm (0.022 J). Rope pull with 1 N too much over 50 mm brings 0.05 J: too much pull CAN throw it onto its back
+   rope left at 1 N while it sits on the tail: push at the start 0.62 N
+   rope left at 2 N while it sits on the tail: push at the start 0.48 N
+   rope left at 3 N while it sits on the tail: push at the start 0.33 N

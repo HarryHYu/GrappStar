@@ -1,35 +1,57 @@
 {
  "dug": {
   "hansen": {
-   "depth": 1.554081263817371,
-   "width": 0.6151340270310535
+   "width": 0.6093806108709526
   },
   "broms": {
-   "depth": 1.4762041822127028,
-   "width": 0.8788154469267152
+   "width": 0.8544104100057128
   },
-  "reach_mm": 109.13085010692714
+  "reach_mm": 84.03040057504356
  },
  "left": {
   "hansen": {
-   "depth": 1.5586046476188447,
-   "width": 0.5727863093735097
+   "width": 0.5900559581849629
   },
   "broms": {
-   "depth": 1.4036323950543055,
-   "width": 0.8603160923224245
+   "width": 0.8314199979626211
   },
-  "reach_mm": 116.05571292131899
+  "reach_mm": 88.59357807045139
  },
- "core_over_out": 0.8132196943151417,
- "pin_16": {
-  "moment_Nm": 3.4717677359966714,
-  "stress_screw_MPa": 23.48522529584603,
-  "stress_peg_MPa": 12.41850774972876
+ "core_over_out": 0.8152266964113363,
+ "core_over_out_broms": 0.7461719987747082,
+ "each": {
+  "hansen dug 16": 0.841,
+  "hansen dug 24": 0.783,
+  "broms dug 16": 0.787,
+  "broms dug 24": 0.702,
+  "hansen left 16": 0.847,
+  "hansen left 24": 0.792,
+  "broms left 16": 0.793,
+  "broms left 24": 0.707
  },
- "pin_24": {
-  "moment_Nm": 9.107453951622517,
-  "stress_screw_MPa": 25.991110892281537,
-  "stress_peg_MPa": 10.54405974929867
+ "peg_12": {
+  "limit_kg": 10.0,
+  "moment_Nm": 3.78,
+  "stress_MPa": 25.5
+ },
+ "screw_16": {
+  "limit_kg": 10.0,
+  "moment_Nm": 3.47,
+  "stress_MPa": 23.5
+ },
+ "peg_16": {
+  "limit_kg": 15.0,
+  "moment_Nm": 6.55,
+  "stress_MPa": 23.4
+ },
+ "screw_24": {
+  "limit_kg": 15.0,
+  "moment_Nm": 5.78,
+  "stress_MPa": 16.5
+ },
+ "peg_24": {
+  "limit_kg": 15.0,
+  "moment_Nm": 5.78,
+  "stress_MPa": 6.7
  }
 }

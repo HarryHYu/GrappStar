@@ -35,6 +35,12 @@ python3 ~/GrappStar/jetson_smart/start.py demo
 
 `q` ends it. Ctrl+C works too.
 
+**6. And the motors?** The same show, with what the program would tell them (pretended). Push the camera, then shake it on the spot: it says **MOTORS OFF**. Then pull the camera slowly back.
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py rescue
+```
+
 **If something is wrong,** the program says so in one sentence and what to do. Special cases:
 
 The webcam has another number (try 0, 1, 2):

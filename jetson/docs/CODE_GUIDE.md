@@ -8,7 +8,7 @@ The code is a Python package, `grappstar`, run as `python3 -m grappstar <command
 JetPack 6.2, Python 3.10. Required packages: numpy (below 2), OpenCV, pyserial. Everything else (the web server, HTTP to the
 dart, JSON, threads) is the Python standard library, so nothing extra has to be installed in the field.
 
-It fits base firmware `base-3.0.4` (one motor, fixed 34 degree rail) and dart firmware `kedge-dart-v4.7`.
+It fits the firmware of the same commit: `firmware/base` (one motor, fixed 34 degree rail) and `firmware/dart`.
 
 ## Contents
 

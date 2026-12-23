@@ -15,7 +15,7 @@ State 23 Dec 2026, base D59, numbers of the launcher from params 1.11.0 (9 m of 
 
 ## 2. What is known about the rover, and what is not
 
-Searched: README, base/spec, docs, knowledge, originals and all 51 pages of `originals/measurements.pdf` (looked at as pictures). `kedge/measurements.pdf` does not exist.
+Searched: README, base/spec, docs, knowledge, originals and all 51 pages of `originals/measurements.pdf` (looked at as pictures).
 
 | Thing | Known? | Where |
 |---|---|---|

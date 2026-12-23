@@ -80,7 +80,7 @@ SLP to VCC, open the bridge first.
 Battery unplugged (power loop plug out), USB unplugged. In the run sheet's order the cells are already in the dart now: keep the meter's
 probes off the BMS and off the 3-pin charge socket. Meter on beep:
 
-- DRV#2 AOUT1 beeps to the RIGHT drill red and to the LEFT drill black. AOUT2 to the RIGHT drill black and LEFT drill red.
+- Only after run sheet step 4.15, when the drill motors are soldered on: DRV#2 AOUT1 beeps to the RIGHT drill red and to the LEFT drill black. AOUT2 to the RIGHT drill black and LEFT drill red.
 - DRV#1 AOUT1 / AOUT2 beep to the deploy motor red / black, BOUT1 / BOUT2 to the leg motor red / black.
 - No beep between any AOUT pad and any BOUT pad. No beep between XIAO pins next to each other.
 - DRV#2 BOUT1, BOUT2 and XIAO D6, D7 beep to nothing.

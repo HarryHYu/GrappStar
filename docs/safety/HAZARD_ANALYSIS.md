@@ -6,7 +6,7 @@ For an engineer, a parent, a teacher or an ethics board. State of 23 December 20
 
 Points 1 to 4 and 7 stand in the building sheets since 23 December. Doing them is still open.
 
-1. **MUST. A string on the motor's fuse plug, 3 m or longer.** One fault in the motor driver or its wire turns the motor forward, and a drawn launcher then shoots in about 1 to 2 seconds. The program cannot stop that (part 4). Tie the half that comes from the battery to the deck, tie the string to the other half, leave that wire a little loose. Pull once with the springs off: the motor must stop.
+1. **MUST. A string on the yellow plug (XT60) in the motor's battery wire, 3 m or longer.** (Older papers call it the fuse plug, because the 20 A fuse is in the same wire. The fuse itself sits inside the box.) One fault in the motor driver or its wire turns the motor forward, and a drawn launcher then shoots in about 1 to 2 seconds. The program cannot stop that (part 4). Tie the half that comes from the battery to the deck, tie the string to the other half, leave that wire a little loose. Pull once with the springs off: the motor must stop.
 2. **MUST. The 10 minute brake test.** In the launcher worked by hand only one one-way bearing holds the springs. `base/spec/REVIEW_D58.md` (line 238) calls its seat safety critical and asks for this test. One spring, dummy in, drawn to the first line, red bar in, everybody back, 10 minutes: the sled moves less than 1 mm.
 3. **MUST. A board between the springs and the person at the crank.** The guard was left out (DECISIONS D51c, with "nobody within 1 m" as the reason), but the person at the hand crank sits within an arm's length, and the second spring is on that side. The springs are pulled to about 34 N each, the maker allows 38 N.
 4. **MUST. The free zone is 10 m wide, not 4 m.** See part 5. (An older building sheet said 4 m.)
@@ -48,7 +48,7 @@ L = how likely, B = how bad, both 1 to 5, scale as in `RISK_ASSESSMENT`. "Now" i
 | Draw by hand | brake slips or a tooth goes: sled and dart fly while a hand is at the crank | 3 x 4 = 12 | first line and red bar, front clear, crank only pushed down | 10 minute brake test; board; one spring first (MUST) | 1 x 4 = 4 |
 | Draw by hand | spring breaks beside the person at the crank | 3 x 3 = 9 | line loop in each spring, glasses | board or box side between them (MUST) | 2 x 3 = 6 |
 | Draw by motor | lets go during the draw: wrong spring number or wrong current value set | 2 x 4 = 8 | front clear before `cock`; 25 small steps, limits, watchdog | say "it may go off by itself" on the card. Set and read back the spring number each session (MUST) | 1 x 4 = 4 |
-| Loaded, waiting | motor driver fault turns it forward: shot in 1 to 2 s | 2 x 4 = 8 | fuse plug, "treat as loaded" | string on the plug; plug out BEFORE anybody walks up; driver off at rest (MUST) | 1 x 4 = 4 |
+| Loaded, waiting | motor driver fault turns it forward: shot in 1 to 2 s | 2 x 4 = 8 | yellow plug, "treat as loaded" | string on the plug; plug out BEFORE anybody walks up; driver off at rest (MUST) | 1 x 4 = 4 |
 | Loaded, waiting | plastic creeps in the sun, brake seat gives | 2 x 4 = 8 | nothing in the papers | 10 minutes at most, shade (SHOULD) | 1 x 4 = 4 |
 | Shot | somebody in the zone is hit | 2 x 4 = 8 | nobody in front, 15 m clear, adult | 10 m wide, a watcher at the way in, 3 m behind (MUST) | 1 x 4 = 4 |
 | Shot | launcher jumps: rear 20, 47, 85 mm without weight | 3 x 2 = 6 | 2, 4, 6 kg on the deck or screws | nothing | 2 x 2 = 4 |
@@ -120,4 +120,4 @@ Glasses from the first spring on, nobody in front, an adult for every shot, one 
 - Eye: Duma and others, 2005, Journal of Trauma 59 (pubmed.ncbi.nlm.nih.gov/16374288), values read in a summary, not in the paper itself. The values are for blunt things.
 - Glasses: ball size and speeds from a seller's table of the marks in AS/NZS 1337.1 (workarma.com.au), the standard itself was not read. Toys: ISO 8124-1, the 0.08 J read in extracts.
 - First aid and battery fire: St John Ambulance Australia, Healthdirect, Fire and Rescue NSW, read in extracts. An adult with a first aid course should read the emergency card once.
-- Not checked, because no hardware exists yet: the real springs, the brake, the driver board, the pull of the fuse plug, the heat, any real shot.
+- Not checked, because no hardware exists yet: the real springs, the brake, the driver board, the pull of the yellow plug, the heat, any real shot.

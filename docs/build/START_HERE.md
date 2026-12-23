@@ -6,19 +6,19 @@ State of 23 December 2026, evening. The big plate of the dart is printing. The l
 
 Everything at 0.2 mm layers and 100 % infill. The launcher files need no supports. Files with "with_brim" in their name need an 8 mm outer brim, the others none.
 
-| | File | Material | Time | What it is for |
-|---|---|---|---|---|
-| 1 | `3_dart_test_build_PLA.3mf` (printing) | PLA, tree supports, brim on six parts, see below | 9 h 45 | every hard part of the dart, on one plate |
-| 2 | `3_dart_soft_parts_TPU.3mf` | TPU | 40 min | the dart's rubbery nose and two battery clamps |
-| 3 | `measuring_card.3mf` (in `base/stages/0_measuring_card`) | PLA, light colour | 1 h | you lay the open wiper motor in it and take photos, that measures it |
-| 4 | `1_launcher_by_hand_PLA`, six plates | PLA | 74 h | the whole launcher and its winch, turned by hand: no motor, no wires |
-| 5 | `2_launcher_soft_parts_TPU` | TPU | 4 h 30 | two soft bumpers, two soft fingers |
-| 6 | `3_launcher_motor_side_PLA`, four plates | PLA | 34 h | gears, stands, electronics box |
-| 7 | `4_launcher_after_motor_photos_PLA` | PLA | 3 h 40 | **waits for the photos of row 3**: the parts that touch the wiper motor, and four small helpers for its first test |
-| 8 | `5_launcher_strong_parts_PPACF`, two plates | PPA-CF | 26 h | the loaded parts again in strong plastic, once the PLA ones fit and have shot with one spring. Two and three springs need them |
-| 9 | `6_motor_strong_parts_PPACF` | PPA-CF | 3 h | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
+| | File | Material | Weight | Time | What it is for |
+|---|---|---|---|---|---|
+| 1 | `3_dart_test_build_PLA.3mf` (printing) | PLA, tree supports, brim on six parts, see below | | 9 h 45 | every hard part of the dart, on one plate |
+| 2 | `3_dart_soft_parts_TPU.3mf` | TPU | | 40 min | the dart's rubbery nose and two battery clamps |
+| 3 | `measuring_card.3mf` (in `base/stages/0_measuring_card`) | PLA, light colour | | 1 h | you lay the open wiper motor in it and take photos, that measures it |
+| 4 | `1_launcher_by_hand_PLA`, six plates | PLA | 2.85 kg | 74 h | the whole launcher and its winch, turned by hand: no motor, no wires |
+| 5 | `2_launcher_soft_parts_TPU` | TPU | 55 g | 4 h 30 | two soft bumpers, two soft fingers |
+| 6 | `3_launcher_motor_side_PLA`, four plates | PLA | 1.31 kg | 34 h | gears, stands, electronics box |
+| 7 | `4_launcher_after_motor_photos_PLA` | PLA | 0.14 kg | 3 h 40 | **waits for the photos of row 3**: the parts that touch the wiper motor, and four small helpers for its first test |
+| 8 | `5_launcher_strong_parts_PPACF`, two plates | PPA-CF | 0.62 kg | 26 h | the loaded parts again in strong plastic, once the PLA ones fit and have shot with one spring. Two and three springs need them |
+| 9 | `6_motor_strong_parts_PPACF` | PPA-CF | | 3 h | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
-The launcher files are in `base/print_sets`, with two building sheets: `HOW_TO_BUILD_1_by_hand.pdf` and `HOW_TO_BUILD_2_motor_side.pdf`. The dart's building steps in pictures: `KEDGE_v37_build_in_pictures.pdf`.
+**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. The launcher files are in `base/print_sets`, with two building sheets: `HOW_TO_BUILD_1_by_hand.pdf` and `HOW_TO_BUILD_2_motor_side.pdf`. The dart's building steps in pictures: `KEDGE_v37_build_in_pictures.pdf`.
 
 **Too much at once?** The same launcher is in `base/stages` in 24 smaller files, with a small fit test first (`1a_fit_test_PLA`, 4 h 15). If a hole or a gap comes out wrong on the first launcher plate, stop there and send a photo: one number changes all of them.
 
@@ -35,12 +35,12 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 
 1. **Take the supports off and put the dart together** in plastic, without the electronics first: `KEDGE_v37_after_the_print.pdf` shows what to clean, five things to measure and the dry build. Does the right-angle motor (its two metal tabs cut and folded first) drop into its place and hang on its shaft?
 2. **Wiper motor photos**, sheet `0_measuring_card.pdf`. Four parts of the motor drive wait for them.
-3. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. Inserts: 19 for the launcher, 7 for the dart, 1 more if you print the launcher's small fit test. Parts you print a second
-   time in strong plastic need their inserts again (7 for the launcher): take them out of the PLA parts or use new ones, your 40 are enough. **Hold one insert to a ruler:** how wide, how long?
+3. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. 11 more screws if the rover's plate is plastic or thin metal. Inserts: 19 for the launcher, 7 for the dart, 1 more if you print the launcher's small fit test. Parts you print a second
+   time in strong plastic need their inserts again (7 for the launcher, 5 for the dart): take them out of the PLA parts or use new ones, your 40 are enough. **Hold one insert to a ruler:** how wide, how long?
 4. **Springs**, safety glasses on: count them. Measure one from hook to hook, then hang 1, 2 and 3 kg of water bottles on it and measure each time.
-5. **Garden test**: one drill motor with its printed drill in your hand, as in `kedge/DART_PULLTEST.md` test 1a.
-6. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit (`docs/competitions/LETTER_FIREARMS_REGISTRY.md` is ready to fill in). The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
-7. **Real numbers without any launcher:** `testkit/README.md`. Three tests need only a luggage scale, a wooden stick, a jar and a phone: how right is the scale, what soil is it, how strong is it. They tell you what the dart should hold in your own garden before it ever flies.
+5. **Garden test**: one drill motor with its printed drill in your hand, as in `kedge/DART_PULLTEST.md` test 1a. Solder two 50 cm wires to the drill motor's tabs before it goes into its arm. Power: the small spare supply board set to 8.0 V, on the battery wire with the 10 A fuse (`docs/build/ELECTRONICS_BUILD.pdf`, step D3), never bare cells. Battery out before you touch the drill.
+6. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit (`docs/safety/LETTER_FIREARMS_REGISTRY.md` is ready to fill in). The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
+7. **Real numbers without any launcher:** `testkit/README.md`. Three tests work with things from the house: how right is the scale, what soil is it, how strong is it today. The lists are on the sheets. Start the soil jar first, it stands for 2 days; the oven only with an adult. The stick shows which soil is stronger and by how much, it does not say what the dart will hold.
 8. If there is time, flash both small boards on the USB cable, no battery: `firmware/dart/README.md` and `firmware/base/README.md`, parts A to C.
    The dart's board got very hot on USB last time. Most of that is normal: with its WiFi on all the time it runs at 50 to 60 C. Too hot to touch within ONE minute is not normal: unplug it, use the spare, and do the small test in `firmware/dart/README.md`, "Is this board too hot?".
 

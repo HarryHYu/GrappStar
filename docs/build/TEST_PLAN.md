@@ -13,10 +13,10 @@ the rope tied on; only the dummy shots with the hand crank (A6) fly without it.
 
 | Step | What | Sheet | Go on when |
 |---|---|---|---|
-| A1 | Dart: do the parts fit | `KEDGE_v37_fit_test_sheet.pdf` | the table is filled in, letter L (the motor) fits |
+| A1 | Dart: do the parts fit | `KEDGE_v37_after_the_print.pdf` (the small fit test was skipped) | the dry build goes together, the right-angle motor hangs on its shaft |
 | A2 | Base: do the parts fit | `base/stages/1_fit_test` | the table is filled in |
-| A3 | Base: how strong is the motor | `base/stages/2_motor` | it holds 3 kg on the test arm |
-| A4 | Base: the winch by hand | `base/stages/3_winch_by_hand` | the drum couples in and out ten times without a miss |
+| A3 | Base: how strong is the motor | `base/stages/2_motor` | the scale shows 2.2 kg or more for three springs, 1.5 kg or more for two |
+| A4 | Base: the winch by hand | `base/stages/3_winch_by_hand` | the drum couples in and out thirty times without a miss, and is free again after each of ten lifts |
 | A5 | Dart: built and wired, all motors turn the right way | run sheet (first power at its step 4.11, before the lid and the covers go on), then `firmware/dart/BENCH_TEST.md` steps 0 to 7 | every step passed |
 | A6 | Base: the launcher by hand, one spring, then two or three, dummy dart | `base/stages/4_launcher` | five shots each in the range of the table, nothing cracked |
 | A7 | Base: with motor and electronics, dummy dart | `base/stages/5_all_together`, `firmware/base/BENCH_TEST.md` | all six tests passed |

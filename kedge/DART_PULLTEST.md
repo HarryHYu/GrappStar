@@ -93,7 +93,8 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** If the web page said that the
    drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
    arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
-3. Tie the line to the scale's hook. Stand 3 m behind the dart, in line with it (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart). Hold the scale about 40 cm above the
+3. In a row: dart, line, scale, a second cord. Lead the cord round a strong stake 3 m behind the dart (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart), and pull it from 3 m
+   to the side of the row. **Nobody stands in line with the dart:** when it lets go, it flies back along the line, sharp drills and all. The scale hangs between dart and stake, so rubbing at the stake does not change what it shows. Glasses and gloves on, film the scale. Hold the scale about 40 cm above the
    ground: the pull then rises a little, as in real use (the rover's rope starts about 55 cm up, that is the same slope from 4 m away).
 
 ## Pull

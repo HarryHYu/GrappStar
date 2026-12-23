@@ -1,5 +1,5 @@
 // The project's own throw model, carried over line by line from base/physics (launcher.py, flight.py, payout.py)
-// with the launcher's present numbers (base/physics/d51.py). Checked against the Python version: see the note at the end.
+// with the launcher's present numbers (base/physics/d51.py). Checked against the Python version: site/src/check_physics.py.
 // Everything here is a calculation. No spring has been weighed and nothing has been fired yet.
 
 const G = 9.81, RHO = 1.20, PI = Math.PI;
@@ -7,9 +7,9 @@ const G = 9.81, RHO = 1.20, PI = Math.PI;
 export const MODEL = {
   dart: { mass: 0.2547, cda: 0.0026 },
   line: { d: 0.001, lam: 0.0006, cdn: 1.2, cfa: 0.010 },
-  spring: { k: 125, f0: 7.0, mass: 0.05300129601155581, preload: 0.0238 },
-  stroke: 0.2409, sled: 0.1473, mu: 0.30,
-  pushW: 0.085, springW: 0.074, third: 0.065, shoe: [0.252, 0.209],
+  spring: { k: 114, f0: 4.0, mass: 0.05300129601155581, preload: 0.0238 },
+  stroke: 0.2409, sled: 0.1521, mu: 0.30,
+  pushW: 0.085, springW: 0.074, third: 0.065, single: 0.047, shoe: [0.252, 0.209],
   pivotH: 0.315, releaseU: 0.149, dartW: 0.085, guideU: -0.2, guideW: 0.085,
   drum: { i: 1.763683959572249e-05, m: 0.0408, core: 0.020, width: 0.010, pitch2: 1.15e-6, rim: 0.0315, stored: 9 },
   gain: 1.1226851851851851, hub: 0.0007506489375000001, muPad: 0.60, rFull: 0.027,
@@ -40,7 +40,7 @@ export function launch({ springs = 3, pitch = 34, pad = 0.5, n = 16, dt = 1e-5 }
   const e0 = sp.preload, eFull = e0 + S, load = strokeLoad(pad);
   const force = x => (x > 0 ? sp.f0 + sp.k * x : 0), energy = x => sp.f0 * x + 0.5 * sp.k * x * x;
   const resist = m => m * G * (Math.sin(th) + M.mu * Math.cos(th));
-  const springW = M.springW - (springs % 2 ? M.third / springs : 0), dw = Math.abs(M.pushW - springW);
+  const springW = M.springW - (springs === 1 ? M.single : springs % 2 ? M.third / springs : 0), dw = Math.abs(M.pushW - springW);
   const tilt = (F, x) => {                                  // the springs pull under the dart: the sled presses harder on its rail
     const L = Math.max(0.03, M.shoe[0] + (M.shoe[1] - M.shoe[0]) * Math.min(Math.max(x / S, 0), 1));
     return M.mu * 2 * F * dw / L;
@@ -178,4 +178,11 @@ export const SOILS = {
   sand: { name: 'Dry sand', short: 'dry sand', lo: 3, hold: 6, hi: 14 },
   hard: { name: 'Hard dry ground, gravel', short: 'hard dry ground', lo: 0, hold: 0, hi: 0 },
 };
-export const PULL_STOP = 40, PULL_LIMIT = 50;
+// how hard the launcher's program pulls: 40 N, and less near the launcher, because the steep rope would push the sled off its
+// stop. Fewer springs hold the sled less. The same formula as towCapN() in firmware/base (three springs 41 N with the dart
+// 2 m away, two 27 N, one 14 N). It works the pull out from the motor's current; a short, stiff rope can overshoot by 10 to 18 N.
+export const PULL_STOP = 40;
+export function programPull({ springs, dist, rail = 34 }) {
+  const held = 12.06 * springs / 2, push = 1.091 - Math.cos(rail * PI / 180 + Math.atan(0.566 / Math.max(dist, 0.01)));
+  return Math.min(PULL_STOP, held / push);
+}

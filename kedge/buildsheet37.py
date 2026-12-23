@@ -1,6 +1,6 @@
 """The dart's building steps in pictures (KEDGE_v37_build_in_pictures.pdf): one picture per step, the numbers of the run sheet's section 4, the new part in
 orange, an arrow the way it goes in (the directions check37 --slides checks). .venv/bin/python buildsheet37.py OUT PACK [step,step to draw only these]"""
-import sys, os, json, math
+import sys, os, json, math, shutil
 import numpy as np, trimesh
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "base"))
 from tools import stage_kit as K
@@ -8,9 +8,11 @@ OUT, PK = sys.argv[1], sys.argv[2]; ONLY = set(sys.argv[3].split(",")) if len(sy
 IMG = os.path.join(OUT, "review", "build"); os.makedirs(IMG, exist_ok=True)
 SL = json.load(open(f"{PK}/slices.json"))
 PJ = {p["name"]: p for p in json.load(open(f"{OUT}/parts.json"))["parts"]}
-NEW, NEW2, ARROW = "#ef8f3a", "#f2c14e", "#d0021b"
+NEW, NEW2, ARROW, CARD, BLUE = "#ef8f3a", "#f2c14e", "#d0021b", "#c9a06a", "#7fb0e0"
 COL = dict(frame="#8b9199", deck="#c5ccd4", deck2="#c5ccd4", leg_carrier="#aab2bb", cell_1="#7fb685", cell_2="#7fb685", bms_2s="#90be6d", tail_plate="#6f767e", nose="#5f6670",
            righting_leg="#a5adb6", hatch="#cfe3f2", cover_top="#dceaf5", cover_belly="#dceaf5")
+COL.update({n: BLUE for n in ("vtx", "ina219", "bno085", "mp1584", "drv8833_1", "drv8833_2", "xiao", "capacitor", "jst_loop", "jst_charge", "jst_plug", "drill_lead_L", "drill_lead_R", "drill_lead_L_span",
+                              "drill_lead_R_span", "drill_leg_L_lead", "drill_leg_R_lead", "contacts_front_spring", "contacts_mid_strip", "contacts_rear_plate")})     # blue: electronics, not in the plastic round
 def M(n):
     p = PJ[n]; d = np.load(f"{OUT}/{n}.npz"); q = PJ[p["parent"]] if p.get("parent") else p
     return trimesh.Trimesh(np.asarray(d["v"], float) + np.array(q.get("pos") or (0, 0, 0)), d["f"], process=False)
@@ -27,6 +29,15 @@ def cut_level(m, z):                                                 # everythin
     import manifold3d as m3
     a = m3.Manifold(m3.Mesh(vert_properties=np.asarray(m.vertices, np.float32), tri_verts=np.asarray(m.faces, np.uint32))).trim_by_plane((0, 0, -1), -z).to_mesh()
     return trimesh.Trimesh(np.asarray(a.vert_properties)[:, :3], np.asarray(a.tri_verts), process=False)
+def cut_x(m, x):                                                     # everything towards the tail of x cut away, the cut closed
+    import manifold3d as m3
+    a = m3.Manifold(m3.Mesh(vert_properties=np.asarray(m.vertices, np.float32), tri_verts=np.asarray(m.faces, np.uint32))).trim_by_plane((-1, 0, 0), -x).to_mesh()
+    return trimesh.Trimesh(np.asarray(a.vert_properties)[:, :3], np.asarray(a.tri_verts), process=False)
+def spin(m, piv, deg):                                               # round its own long axis
+    m = m.copy(); m.apply_transform(trimesh.transformations.rotation_matrix(math.radians(deg), [1, 0, 0], piv)); return m
+def flip(m): m = m.copy(); m.apply_transform(np.diag([1.0, -1.0, -1.0, 1.0])); return m      # belly up on the table
+def card_roll(x, z0):                                                # stands in for a right-angle motor in round 1: 10 thick, 33 long (checked in the meshes: it fits both pockets, 0.5 of room at the top)
+    m = trimesh.creation.annulus(1.2, 5.0, 33.0, sections=40); m.apply_translation([x, 0, z0 + 16.5]); return m
 def screws(): return sorted(M("screws").split(only_watertight=False), key=lambda m: tuple(m.centroid))
 def fam(s): return [f"drill_leg_{s}"] + [f"drill_leg_{s}_{k}" for k in ("auger", "motor", "shaft", "nut", "wire")]
 def pic(tag, have, new, at, dist, az, el, arrows=(), marks=(), w=1200, h=760, r=0.9, seg=(), clip=None, size=27):
@@ -44,30 +55,50 @@ def pic(tag, have, new, at, dist, az, el, arrows=(), marks=(), w=1200, h=760, r=
 E0 = ["contacts_front_spring", "contacts_mid_strip", "contacts_rear_plate"]
 SC = screws()
 def screw_near(p): return min(SC, key=lambda m: np.linalg.norm(m.centroid - np.array(p)))
-IN = ["frame"] + E0
+IN = ["frame"] + E0 + ["bms_2s"]
 P = {}
-P["1"] = pic("1", ["frame"], [("contacts_front_spring", (0, 0, 26)), ("contacts_rear_plate", (0, 0, 26))], (100, 0, 6), 300, 62, 38,
-             [((61, 0, 34), (61, 0, 20)), ((138, 0, 34), (138, 0, 20))], [("spring (front)", (300, 60), (61, 0, 22)), ("plate (rear)", (880, 60), (138, 0, 22))])
+# what is what: the labelled picture of the plate (filepics37.py), and left or right
+P["names"] = f"{IMG}/names.jpg"
+if os.path.exists(f"{PK}/pictures/3_dart_test_build_PLA.jpg"): shutil.copy(f"{PK}/pictures/3_dart_test_build_PLA.jpg", P["names"])
+P["LRa"] = pic("LRa", [], [(mv(M("cap_L"), (0, 14, 0)), (0, 0, 0)), ("drill_leg_L", (0, 0, 0)), ("drill_leg_R", (0, 0, 0), "#b9c0c8"), (mv(M("cap_R"), (0, -14, 0)), (0, 0, 0), "#b9c0c8")], (50, 0, 6), 165, 180, 25, (),
+                [("LEFT cap", (160, 50), (42, 42, 18)), ("LEFT arm", (430, 50), (55, 23, 19)), ("RIGHT arm", (770, 50), (55, -23, 19)), ("RIGHT cap", (1040, 50), (42, -42, 18)), ("flat finger", (600, 640), (45, 16, 2))], h=700)
+AL, AR = np.array([60.0, 23, 11]), np.array([60.0, -23, 11])
+P["LRb"] = pic("LRb", [], [(mv(spin(M("drill_leg_L_auger"), AL, 90), (0, -8, 0)), (0, 0, 0)), (mv(spin(M("drill_leg_R_auger"), AR, 90), (0, 8, 0)), (0, 0, 0), "#b9c0c8")], (100, 0, 11), 215, -90, 75, (),
+                [("LEFT drill: 1 dimple", (170, 60), (70.7, 15, 20)), ("RIGHT drill: 2 dimples", (190, 640), (73, -15, 20))], h=700)
+# 0: the five brass inserts
+INS = sorted(M("inserts").split(only_watertight=False), key=lambda m: tuple(m.centroid)); ins_near = lambda p: min(INS, key=lambda m: np.linalg.norm(m.centroid - np.array(p)))
+P["0a"] = pic("0a", ["frame"], [(q, (0, 0, 0)) for q in INS], (47, 20, 6), 112, 75, 15, (),
+              [("insert here, down on the floor of the pocket", (380, 60), (38.5, 24.4, 9.3)), ("this pocket stays empty", (820, 660), (34.7, 25, 6.2)), ("nose", (1110, 380), (18, 20, 0))], h=720)
+P["0b"] = pic("0b", ["frame"], [(q, (0, 0, 0)) for q in INS], (152, 0, 0), 125, 25, 22, (), [("two inserts, level", (420, 40), tuple(ins_near((153, 15, 3)).centroid + np.array([2.5, 0, 0])))], w=800, h=700, size=32)
+P["0c"] = pic("0c", [], [(flip(M("frame")), (0, 0, 0), COL["frame"])] + [(flip(q), (0, 0, 0)) for q in INS], (44, 0, 6), 175, 238, 50, (),
+              [("one insert, on the floor of the hollow", (400, 40), tuple(flip(ins_near((23, 0, -12))).centroid + np.array([0, 0, 2.5]))), ("nose", (110, 420), (15, 0, 8))], w=800, h=700, size=32)
+P["1"] = pic("1", ["frame"], [("contacts_front_spring", (0, 0, 26)), ("contacts_rear_plate", (0, 0, 26)), ("bms_2s", (0, -3, 30), NEW2)], (100, 0, 6), 300, 62, 38,
+             [((61, 0, 34), (61, 0, 20)), ((138, 0, 34), (138, 0, 20))], [("plate (rear)", (260, 60), (138, 0, 22)), ("thin battery board, on edge", (600, 60), (88, 8, 27)), ("spring (front)", (960, 60), (61, 0, 22))])
 hold = ["leg_carrier", "n20_leg", "leg_shaft"]
 P["3"] = pic("3", IN, [("leg_carrier", (0, 0, -34)), ("n20_leg", (0, 0, -34), NEW2), ("leg_shaft", (0, 0, -34), "#8f979f"), (screw_near((23, 0, -14)), (0, 0, -52), "#8f979f")], (52, 0, -14), 270, 240, -14,
-             [((45, 0, -44), (45, 0, -26))], [("motor in its holder", (260, 640), (33, 0, -40)), ("1 screw", (560, 700), (23, 0, -62))])
+             [((45, 0, -44), (45, 0, -26))], [("holder with the motor", (260, 640), (33, 0, -40)), ("1 screw", (560, 700), (23, 0, -62)), ("nose", (160, 330), (15, 0, -5))])
+P["3t"] = pic("3t", ["frame"], [("leg_carrier", (0, 0, -34)), (card_roll(33, -14.7 - 34), (0, 0, 0), CARD), (screw_near((23, 0, -14)), (0, 0, -52), "#8f979f")], (52, 0, -14), 270, 240, -14,
+              [((45, 0, -44), (45, 0, -26))], [("card roll", (700, 440), (33, 0, -19)), ("holder", (300, 600), (33, 0, -44)), ("foot", (300, 680), (23, 0, -51)), ("1 screw", (560, 720), (23, 0, -62)), ("nose", (160, 330), (15, 0, -5))])
 IN += hold
 P["4"] = pic("4", IN, [("n20_deploy", (0, 0, 40), NEW2), ("deploy_shaft", (0, 0, 40), "#8f979f")], (62, 0, 14), 260, 62, 32,
              [((74, 0, 50), (74, 0, 26))], [("second right-angle motor, box end up", (820, 60), (50, 0, 48))])
+P["4t"] = pic("4t", ["frame", "leg_carrier"], [(card_roll(50, -18.3 + 38), (0, 0, 0), CARD)], (62, 0, 14), 260, 62, 32, [((74, 0, 50), (74, 0, 26))], [("second card roll, standing", (820, 60), (50, 0, 48))])
 IN += ["n20_deploy", "deploy_shaft"]
-P["5"] = pic("5", IN, [("cell_1", (0, 0, 30), "#7fb685"), ("cell_2", (0, 0, 30), "#7fb685"), ("cell_pad_1", (0, -4, 44)), ("cell_pad_2", (0, 4, 44))], (98, 0, 12), 300, 62, 40,
-             [((142, 0, 58), (142, 0, 36))], [("clamp 1: right side", (240, 60), tuple(M("cell_pad_1").centroid + np.array([0, -4, 44]))), ("clamp 2: left side", (930, 60), tuple(M("cell_pad_2").centroid + np.array([0, 4, 44])))])
-IN += ["cell_1", "cell_2", "cell_pad_1", "cell_pad_2", "bms_2s"]
-P["7"] = pic("7", IN, [("jst_loop", (24, 0, 0)), ("jst_charge", (24, 0, 0)), ("capacitor", (0, 0, 22), NEW2)], (146, 0, 0), 190, 38, 34,
-             [((190, 14, -13), (170, 14, -13)), ((144, 12, 34), (144, 12, 16))], [("2-pin (left)", (930, 640), tuple(M("jst_loop").centroid + np.array([24, 0, 0]))), ("3-pin (right)", (420, 700), tuple(M("jst_charge").centroid + np.array([24, 0, 0]))),
+P["5"] = pic("5", IN, [("jst_loop", (24, 0, 0)), ("jst_charge", (24, 0, 0)), ("capacitor", (0, 0, 22), NEW2)], (146, 0, 0), 190, 38, 34,
+             [((190, 14, -13), (170, 14, -13)), ((144, 12, 34), (144, 12, 16))], [("2-pin (left)", (930, 640), tuple(M("jst_loop").centroid + np.array([24, 0, 0]))), ("3-pin (right)", (330, 700), tuple(M("jst_charge").centroid + np.array([24, 0, 0]))),
                                                 ("capacitor", (300, 60), tuple(M("capacitor").centroid + np.array([0, 0, 22])))])
 IN += ["jst_loop", "jst_charge", "capacitor"]                 # (jst_plug, the ON switch, goes in for the last picture)
+P["8"] = pic("8", IN, [("cell_1", (0, 0, 30), "#7fb685"), ("cell_2", (0, 0, 30), "#7fb685"), ("cell_pad_1", (0, 1, 44)), ("cell_pad_2", (0, -1, 44))], (98, 0, 12), 300, 62, 40,
+             [((142, 0, 58), (142, 0, 36))], [("clamp 2: left side", (240, 60), tuple(M("cell_pad_2").centroid + np.array([0, -1, 44]))), ("clamp 1: right side", (930, 60), tuple(M("cell_pad_1").centroid + np.array([0, 1, 44])))])
+IN += ["cell_1", "cell_2", "cell_pad_1", "cell_pad_2"]      # the cells go in only now (steps 7 and 8), after the trays were tested on the bench
+P["9t"] = pic("9t", ["frame"], [("deck2", (92, 0, 8), NEW2), ("deck", (92, 0, -4))], (146, 0, 2), 400, 52, 30, [((206, 0, 30), (176, 0, 30))],
+               [("upper tray: 4 windows", (330, 90), (200, 0, 17)), ("lower tray: broad tongue in front", (420, 700), (215, 6, -2.4)), ("nose", (1080, 230), (20, 0, 10))], r=1.4)
 D1 = ["deck", "vtx", "ina219", "bno085"]; D2 = ["deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao"]
-P["9"] = pic("9", IN, [(n, (92, 0, 0), NEW if n.startswith("deck") else "#4f8fd0") for n in D1 + D2], (146, 0, 0), 400, 52, 26,
+P["9"] = pic("9", IN, [(n, (92, 0, 0), NEW if n.startswith("deck") else BLUE) for n in D1 + D2], (146, 0, 0), 400, 52, 26,
              [((206, 0, 26), (176, 0, 26))], [("both trays together, from the tail", (820, 70), (215, 0, 12))], r=1.4)
 IN += D1 + D2
 P["13"] = pic("13", IN, [("coupler_L", (0, 24, 0)), ("coupler_R", (0, -24, 0))], (56, 0, 8), 230, 40, 34, [((50, 78, 11), (50, 60, 11)), ((50, -78, 11), (50, -60, 11))],
-              [("flat side UP", (860, 80), tuple(M("coupler_L").centroid + np.array([0, 24, 4])))])
+              [("flat side UP", (860, 80), tuple(M("coupler_L").centroid + np.array([0, 24, 4]))), ("this end goes in first (small hole)", (300, 60), (50, -30.5, 11))], size=30)
 IN += ["coupler_L", "coupler_R"]
 # 14: the drill, apart along its own axis
 piv = np.array(PJ["drill_leg_L"]["pos"], float); X = lambda d: (d, 0, 0)
@@ -76,6 +107,12 @@ P["14"] = pic("14", [], [("drill_leg_L", (0, 0, 0), "#a5adb6"), ("drill_leg_L_mo
                            ("drill_leg_L_wire", (100, 0, 26), "#d0021b")], (116, 31, 12), 350, 90, 24, (),
                [("arm", (1090, 130), (52, 34, 14)), ("drill motor", (820, 90), (102, 34, 14)), ("nut and brass insert", (640, 560), tuple(M("drill_leg_L_nut").centroid + np.array([42, 0, 0]))),
                 ("drill", (220, 560), (205, 34, 11)), ("bent paperclip", (420, 60), tuple(M("drill_leg_L_wire").centroid + np.array([100, 0, 26])))], h=700)
+# 14 in round 1: arm, drill and paperclip only; and the way of the paperclip, cut open
+P["14t"] = pic("14t", [], [("drill_leg_L", (0, 0, 0)), ("drill_leg_L_auger", X(42), NEW2), ("drill_leg_L_wire", (42, 0, 26), "#d0021b")], (92, 31, 10), 260, 90, 24, [((112, 30, 33), (92, 30, 33))],
+                [("arm", (1010, 140), (52, 34, 14)), ("groove for the paperclip", (860, 640), (60.6, 31, 9)), ("drill", (240, 560), (150, 32, 11)), ("paperclip, bent", (420, 60), tuple(M("drill_leg_L_wire").centroid + np.array([42, 0, 26])))], h=700)
+P["14c"] = pic("14c", [], [(cut_x(M("drill_leg_L_auger"), 60.65), (0, 0, 0), "#dfe5ec"), (cut_x(M("drill_leg_L"), 60.65), (0, 0, 0), "#8b9199"), ("drill_leg_L_wire", (0, 0, 0), "#d0021b")], (60.6, 21, 9), 66, 0, 8,
+                [((61.2, 2.5, 2.9), (61.2, 13.5, 2.9))], [("1 push it in here", (240, 640), (61, 6, 2.9)), ("2 it runs round inside", (860, 60), (61, 28.6, 16.8)), ("3 bend the end into the slot", (240, 380), (61, 16.0, 6.1)), ("drill", (1000, 640), (61, 31.2, 6.8)),
+                ("arm", (900, 340), (61, 25, 13))], h=720, r=0.35)
 POD = lambda s: fam(s)
 cL, cR = screw_near((40, 30, 9)), screw_near((40, -30, 9))
 P["15a"] = pic("15a", IN + POD("R") + ["cap_R"], [(n, (0, 30, 0), NEW if n == "drill_leg_L" else NEW2 if "auger" in n else "#8f979f") for n in POD("L")] + [("cap_L", (0, 62, 0)), (cL, (0, 84, 0), "#8f979f")], (80, 28, 2), 390, 60, 26,
@@ -99,12 +136,12 @@ IN += ["tail_plate"]
 P["20a"] = pic("20a", IN, [("righting_leg", (0, 0, 24))], (85, 0, 14), 340, 58, 34, [((60, 0, 60), (60, 0, 44))], [("the leg, from above", (900, 70), (70, 0, 44))])
 cp = M("leg_coupler_L")
 OFFL = [n for n in IN if n != "cap_L"]
-P["20b"] = pic("20b", OFFL + ["righting_leg"], [(cp, (0, 24, 0))], (38, 10, 12), 150, 66, 34,
-               [((33, 52, 14.5), (33, 43, 14.5))], [("small six-sided piece", (300, 60), tuple(cp.centroid + np.array([0, 24, 0]))), ("straight in through this groove", (840, 60), (33, 20, 15))])
+P["20b"] = pic("20b", OFFL + ["righting_leg"], [(cp, (0, 24, 0)), (cL, (33 - 38.5, 33.75 - 20.05, 14.5 - 9.3), "#8f979f")], (38, 10, 12), 150, 66, 34,
+               [((38, 50, 14.5), (38, 40, 14.5))], [("small six-sided piece", (300, 60), tuple(cp.centroid + np.array([0, 24, 0]))), ("straight in through this groove", (840, 60), (33, 20, 15)), ("the cap's screw as a handle", (820, 700), (33, 43, 14.5))])
 P["20c"] = pic("20c", OFFL + ["righting_leg", "leg_coupler_L", "leg_coupler_R", "leg_shaft"], [("cap_L", (0, 26, 0)), (cL, (0, 46, 0), "#8f979f")], (42, 14, 8), 190, 52, 30,
                [((66, 66, 6), (66, 48, 6))], [("cap", (930, 90), (46, 55, 13)), ("its finger goes into the groove", (260, 60), (33, 40, 15)), ("1 screw", (820, 700), tuple(cL.centroid + np.array([0, 46, 0])))])
 IN += ["righting_leg", "leg_coupler_L", "leg_coupler_R"]
-P["21"] = pic("21", IN, [("nose", (-34, 0, 0)), ("camera", (-16, 0, 0), "#4f8fd0")], (52, 0, 0), 330, 128, 20, [((-30, 0, 24), (-8, 0, 24))], [("soft nose, clicks on", (900, 80), (-26, 0, 12)), ("camera (later)", (900, 700), (0, 0, -8))], r=1.2)
+P["21"] = pic("21", IN, [("nose", (-34, 0, 0)), ("camera", (-16, 0, 0), BLUE)], (52, 0, 0), 330, 128, 20, [((-30, 0, 24), (-8, 0, 24))], [("soft nose, clicks on", (900, 80), (-26, 0, 12)), ("camera (later)", (900, 700), (0, 0, -8))], r=1.2)
 IN += ["nose", "screws", "tow_line", "jst_plug"]
 P["22a"] = pic("22a", IN, [], (80, 0, 2), 330, 128, 24, h=600)
 DEP = [n for n in IN if PJ[n].get("parent") not in ("drill_leg_L", "drill_leg_R", "righting_leg") and n not in ("drill_leg_L", "drill_leg_R", "righting_leg")]
@@ -114,46 +151,123 @@ P["22b"] = pic("22b", DEP, [(moved(n), (0, 0, 0), COL.get(n, "#ef8f3a" if "auger
 
 T, Dp = (SL[k] for k in ("T_PLA_test_build", "D_TPU_nose_clamps"))
 hm = lambda h: "%d h %02d min" % (int(h + 1 / 120), round((h + 1 / 120) % 1 * 60 // 5 * 5)) if h >= 1 else "%d min" % (round(h * 12) * 5)
-def step(n, title, img, w, txt): return [("h", f"{n}  {title}")] + ([("img", P[i], w_, None) for i, w_ in ([(img, w)] if isinstance(img, str) else img)] if img else []) + [("p", txt)]
+def step(n, title, img, w, *txt):
+    """a heading, the picture(s), then the paragraphs; img: a tag, a list of (tag, width) or a dict(side=[(tag, caption), ...], w=total width)"""
+    out = [("h", f"{n}  {title}")]
+    if isinstance(img, dict): out.append(("imgs", [(P[t], c) for t, c in img["side"]], img["w"]))
+    elif img: out += [("img", P[i], w_, None) for i, w_ in ([(img, w)] if isinstance(img, str) else img)]
+    return out + [("p", t) for t in txt]
 bl = [
- ("p", "Every building step as a picture. Orange and yellow is what goes in now, the red arrow is the way it goes. **Left and right:** put the dart on its belly with the nose pointing at you. Its left is on your left. "
-       "The step numbers are the same as in section 4 of the run sheet; look there for the small print."),
- ("t", [["Test build in PLA", "The real build"],
-        ["The files 3_dart_test_build (everything hard, one plate) and 3_dart_soft_parts. No wires, no electronics. It shows whether everything slides together and swings.", "The files 4 and 5 (real parts), with the drills and the soft parts you already have. After the test build is good. All steps, with the wiring."],
-        ["Do the steps marked test, twice: first without the two right-angle motors, so the drills and the leg swing by hand, then with all four motors (no wires).", "Do every step. 8, 10, 11 and 12 have no picture: they are soldering and switching on."]], [87, 87]),
- ("p", f"Printing: the test build takes {hm(T['time_h'])}, the soft parts {hm(Dp['time_h'])}. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools (they are on the test build's plate). From the drawer: a soldering iron, pliers, side cutters, tweezers, a sharp knife, a fine flat file, a small hacksaw, the 2.5 mm key for the screws, a caliper, one of the two small round battery cells (never the big flat battery) and two thin wires, a bit of card. No glue."),
- ("p", "**Before you start:** do the sheet \"The big dart plate is done. Now what?\" first (KEDGE_v37_after_the_print): cleaning, five measurements, trying every joint dry."),
- ("h", "0  Brass inserts first (test and real)"),
- ("p", "Already done after the cleaning sheet? Go on. Else: melt five inserts into the frame: one on each side where the caps go, two at the tail beside the opening, one from below in the front block. Soldering iron at 220 C for PLA, 280 C for the black PPA-CF. Slowly, until level. "
-       "The other two inserts stay cold, they belong to the drills (step 14)."),
- *step(1, "Battery contacts (real only)", "1", 118, "Solder their wires first. The spring goes to the front, the flat plate to the back. Each drops into its rim from above."),
- ("h", "2  The two right-angle motors: tabs and flat sides (test and real)"),
- ("p", "Cut the two metal tabs on the back of both motors to about 2 mm and bend them flat, pointing outward, away from the little round bump in the middle. Uncut they stand in the way and the motor does not go into its pocket. Real build: solder a thin wire on each tab first, the wire leaving toward the bump."),
- ("p", "**Then turn the flat side of both shafts up, now, while the motors are still outside.** You cannot turn these shafts by hand (never try with pliers, it breaks the gears). Hold two thin wires from one small round battery to the two tabs for a moment, again and again, the wires never touching each other, until the flat side looks up when the motor stands with its box end up."),
- ("p", "**Before you cut any shaft:** drop each motor into the motor gauge (the small open tower from the same plate), round end down, box end up. It must hang on its shaft, and a strip of paper must slide under it. If not: stop, cut nothing, send a photo."),
- *step(3, "Leg motor (test and real)", "3", 118, "Cut its two shaft ends to 9.5 mm from the motor's middle. The motor stands in the holder with the shaft up. Push the holder up into the frame from below, then one screw up through its foot. "
-       "In the real build the two wires go out at the back of the holder and up the passage behind it."),
- *step(4, "Second right-angle motor (test and real)", "4", 118, "It lowers the drills. Straight down into its pocket, box end up. Do not cut its shaft. For now it stands 0.3 mm low on two small ledges; the two round shafts of step 13 lift it to its height. Real build: the wires go out under it, to the front and up behind the leg motor."),
- *step("5, 6", "Batteries and their clamps (test and real)", "5", 118, "In the test build the bare batteries go in too, only to see that they fit. Battery 1 (front): flat end to the spring. Battery 2: button to the rear plate. Then the two soft clamps: down between battery and wall, then outward into their seat. The batteries must not rattle. The thin battery board stands on edge on the left."),
- *step(7, "Sockets and capacitor (real only)", "7", 112, "Solder the capacitor's two wires on first and let them hang out of the tail on the right. The two white sockets go in from the tail, pins first, the side with the two slots toward the middle, until 1 mm still stands out. (Their wires go out through the square holes first and are soldered on outside.)"),
- *step(9, "The two trays (test: empty trays)", "9", 140, "Real build: wire them on the table first, held apart by the two open frames (tray racks). Then push both in from the tail together, until the upper one sits firm."),
- ("p", "**11 and 12 (real only): switch on now**, while everything is open. Test which way each motor turns, then turn both motor shafts until their flat sides look up."),
- *step(13, "Two round shafts (test and real)", "13", 112, "They are the same part. Push them onto the motor's shaft from both sides at the same time, flat side up. **In the first round there is no motor between them:** put a strip of card, 11 mm wide and rolled up, in the middle, so that they cannot slide inward."),
- *step(14, "The two drills, on the table (test and real)", "14", 140, "**One small dimple on the drill's thick end is the LEFT drill, two dimples the RIGHT one.** **Which arm is left?** Hold the arm with its long flat finger down and the tube pointing away from you: the tube to the left of the round head is the LEFT arm. The two hinge caps are mirror images as well: only the right one lets its long finger go into the groove. Test and real: cut and fold the motor's two metal tabs. Real build: push the wires down through the hole in the arm and solder them on, then mark them with a pen (the run sheet has the lengths). "
-       "Left drill: nut first, then the insert screwed tight against it. Right drill: insert first, then the nut (the two nut gauges set how far: one notch for left, two notches for right; the block with the slit turns the insert). Motor into the arm, back end first. Drill over it. The bent paperclip goes in through the small hole near the drill's thick end and round inside: now the drill turns but cannot come off."),
- *step(15, "Drills onto the dart (test and real)", [("15a", 128), ("15b", 112)], None, "The arm onto the round shaft, then its cap (the long finger goes into the empty groove) and one screw. Real build: the two wires first go in from outside through the narrow upright slot, one above the other. From inside pull each one until its pen mark sits at the slot. Then lay the spare loop, solder them on the upper tray's rear small board and test that both drills turn the right way."),
- *step(16, "Lid (test and real)", "16", 112, "Down first, then 4 mm forward. If it does not go down, a flat side is not looking up."),
- *step(17, "Covers (test and real)", "17", 140, "Both slide on from the tail along the rails, the belly cover first."),
- *step(18, "Rope (test and real)", "18", 100, "Seen from above, cut open. The rope goes in at one hole, round the thick post that is part of the frame, and out at the other hole. Pull it through with a half ring: bend a paperclip round the small round post."),
- *step(19, "Tail cover (test and real)", "19", 118, "Both rope ends through the slot in the middle, cover on, two screws. Then tie the rope to itself close behind the dart. In the test build pull no more than 4 kg."),
- *step(20, "Righting leg (test and real)", [("20a", 118), ("20b", 112), ("20c", 118)], None, "Leg down into its groove. Then one side after the other: take that cap off again (one screw). Push the small six-sided piece straight in from the side, through the leg and onto the motor's shaft (screw an M3 screw a few turns into its end as a handle). Rock the leg a little until it slips on. Cap back on: its long finger now stands behind the small piece, so the one screw holds both the drill arm and the leg."),
- *step(21, "Nose (test and real)", "21", 112, "Push it on until it clicks."),
- ("h", "22  Done"),
- ("img", P["22a"], 118, "Folded, as it flies."), ("img", P["22b"], 118, "On the ground: the leg has turned it over, the drills are down."),
- ("h", "What to check on the test build"),
- ("n", ["First round, without the two right-angle motors (step 3: only the empty holder). They would hold the shafts so firmly that you cannot turn them by hand.",
-        "Drills: down until they hit their stop, back until they lie flat along the body. Leg: from flat on the back to far over the nose. Nothing scrapes.", "Second round: take the leg, the drills, the lid and the round shafts off again, put the motors in and close it once more.", "The covers, the lid and the tail cover go on and off by hand.", "The nose clicks and comes off again.",
-        "Shake it: nothing rattles that should sit firm.", "Write down every place that is too tight, too loose or that broke, with a photo."]),
+ ("p", "Every building step as a picture. **Orange and yellow** is what goes in now, the **red arrow** is the way it goes. **Blue and green** are boards, wires and battery cells: they come later, do not look for them in round 1."),
+ ("p", "**Left and right:** put the dart on its belly with the nose pointing at you. Its left is on your left."),
+ ("p", "**First** do the sheet \"The big dart plate is done. Now what?\" (KEDGE_v37_after_the_print): cleaning and trying every joint dry. The step numbers here are the same as in section 4 of the run sheet, which has the small print."),
+ ("h", "You build it three times"),
+ ("t", [["", "Round 1: only the plastic", "Round 2: with the four motors", "Round 3: the real dart"],
+        ["Why", "Does it fit? Does it swing by hand?", "Do the motors fit?", "It works."],
+        ["Parts", "The big plate. No rubber parts, no electronics.", "The same plastic, plus the motors. No wires.", "Strong black parts, see-through covers, rubber parts, all boards and wires."],
+        ["Steps", "0, 3, 4, 9, 13 to 20, 22", "2, 3, 4, 13 to 17, 19, 20, 22", "All of them, only after rounds 1 and 2 are good"]], [16, 48, 50, 60]),
+ ("h", "Round 1: only the plastic. Start here"),
+ ("p", "**You need:** the cleaned plastic parts, 5 screws M3 x 8 and the key that fits them, 5 brass inserts, the soldering iron, 3 paperclips, thin card (a cereal box), tape, pliers, side cutters, a knife, a fine flat file, a caliper. "
+       "**Not today:** motors, nuts, battery cells, boards, glue. **Not printed yet, and not needed today:** the soft nose and the two soft battery clamps."),
+ ("t", [["Step", "Do this in round 1", "Screws"],
+        ["0", "Melt five brass inserts into the big body (the frame).", ""],
+        ["3", "Push the leg motor's holder in, with a card roll in it instead of the motor.", "1"],
+        ["4", "Stand the second card roll into the other motor pocket.", ""],
+        ["9", "Slide in both trays, empty.", ""],
+        ["13", "Push in the two thick round shafts.", ""],
+        ["14", "Put each drill on its arm, with a paperclip. No motor, no nut.", ""],
+        ["15", "Arms and hinge caps onto the body. Then the corner test.", "2"],
+        ["16, 17", "Lid, belly cover, top cover.", ""],
+        ["18", "The rope. You may leave it out today.", ""],
+        ["19", "Tail cover.", "2"],
+        ["20", "The leg. (It uses the two cap screws again.)", ""],
+        ["22", "Swing everything by hand. Write down what is not right.", ""]], [20, 134, 20]),
+ ("p", "**Skip today:** 1, 2, 5, 6, 7, 8, 10, 11, 12 and 21. **How to take it apart again** is after step 22."),
+ ("p", "**If a part stops:** push with your thumbs only, never with a hammer. Take it out again, look for the shiny spot, file a little there, try again. The table \"Too tight or too loose?\" in the cleaning sheet says where to file. "
+       "**Screws:** stop as soon as the part lies flat. A screw must never pull a part into its place."),
+ ("h", "What is what"),
+ ("img", P["names"], 150, "The big plate, seen from the front of the printer. The six-sided pieces are all the same, two are spares. In round 1 the only small tool you need is the small round post (step 18)."),
+ ("h", "Left or right?"),
+ ("imgs", [(P["LRa"], "Nose pointing at you, tubes away from you. The arm's flat finger hangs down on the side of the body."), (P["LRb"], "One small dimple is left, two are right. The threads also lean the other way.")], 174),
+ ("p", "Arms, caps and drills are mirror images: a left one does not fit on the right. Write L and R on them with a pen now. The two round shafts are the same part, and so are the six-sided pieces."),
+ # ------------------------------------------------------------------------------------------------ the steps
+ *step(0, "Five brass inserts (rounds 1 and 3)", [("0a", 112)], None,
+       "**One on each side, where the hinge caps go.** There are two round pockets close together. The insert goes into the one nearer to the tail, the one with a deep hole in its floor. **Push it down until it is level with the floor of the pocket. That is 2 mm deeper than the outside of the body.** If it stands higher, the cap can never lie flat."),
+ ("imgs", [(P["0b"], "The tail: one left, one right of the opening, level with the surface."), (P["0c"], "Belly up: one near the nose, in front of the deep square hole. Level with the floor of its hollow.")], 174),
+ ("p", "**First hold one insert to a ruler.** The holes are 4 mm wide, made for an insert about 4 mm wide and 5 mm long. Is yours about 5 mm wide? Then ask in the chat first, or open the five holes to 4.5 mm with a drill bit turned by hand. Do not melt a 5 mm insert into a 4 mm hole, it can split the plastic."),
+ ("p", "**How:** soldering iron at 220 C (280 C for the black parts of round 3). Stand the insert straight on the hole, put the iron into it and let it sink slowly, with almost no force. Then hold something flat and metal on it for 10 seconds; the flat head of a screw fits into the side pockets. **Right when** a screw goes in straight by hand and the insert does not turn. Keep the other two inserts cold, they belong to the drills (step 14, round 2)."),
+ *step(1, "Battery contacts, battery board, the body's own wires (round 3)", "1", 118,
+       "Solder their wires on first. The spring goes to the front, the flat plate to the back, each drops into its rim from above. The thin battery board stands on edge at the left wall: let it down 3 mm further in, then move it out to the wall. The wires of the two white sockets go out through the square holes at the tail, the sockets are soldered on out there. **No battery cells yet.** They go in at step 7, keep their place in the middle free of wires."),
+ ("h", "2  The two right-angle motors, on the table (rounds 2 and 3)"),
+ ("p", "**Tabs:** cut the two metal tabs on the back of both motors to about 2 mm and bend them flat, pointing outward, away from the little round bump in the middle. Uncut they stand in the way and the motor does not go into its pocket. Round 3: solder a thin wire on each tab too, the wire leaving toward the bump."),
+ ("p", "**Flat sides up:** each shaft has one flat side. It must look up when the motor stands with its box end up. You cannot turn these shafts by hand (never try with pliers, it breaks the gears). Hold two thin wires from one small round battery cell to the two tabs for a moment, again and again, until the flat side looks up. The two wires must never touch each other."),
+ ("p", "**Gauge:** drop each motor into the motor gauge (the small open tower from the same plate), round end down, box end up. It must hang on its shaft, and a strip of paper must slide under it. If not: stop, cut nothing, send a photo in the chat."),
+ *step(3, "Holder of the leg motor (rounds 1, 2 and 3)", dict(side=[("3t", "Round 1: a card roll in the holder"), ("3", "Rounds 2 and 3: the leg motor")], w=174), None,
+       "**Round 1, two card rolls:** cut two strips of thin card, 33 mm wide and about 15 cm long. Roll each one up tight until it is 10 mm thick (not more than 10.4) and tape it. The rolls take the place of the two right-angle motors. Without them the shafts slide inward, and with real motors you could not swing anything by hand.",
+       "Stand one roll in the holder. The foot with the screw hole points to the nose. Push the holder straight up into the deep square hole until the foot lies in its hollow. Then one screw up through the foot. **Right when** the holder does not wobble and you can see the end of the roll through the two side openings near the nose. **If it stops half way,** there is still support plastic in the hole.",
+       "**Rounds 2 and 3, the motor:** first cut both ends of its shaft shorter, so that 4.5 mm stands out of the box on each side. Tip to tip it is then 19 mm. You cannot undo this, so do the gauge in step 2 first. Small hacksaw, hold the shaft end in the pliers, never the motor, and keep the metal dust away from it. The motor stands in the holder with the shaft up, its flat side up. Round 3: the two wires go out at the back of the holder and up the passage behind it."),
+ *step(4, "The second motor pocket (rounds 1, 2 and 3)", dict(side=[("4t", "Round 1: the second card roll"), ("4", "Rounds 2 and 3: the motor that lowers the drills")], w=174), None,
+       "**Round 1:** the card roll straight down into the pocket. **Right when** its top is about 2 mm lower than the long walls beside it.",
+       "**Rounds 2 and 3:** the motor straight down, box end up, flat side up. **Do not cut its shaft.** For now it stands 0.3 mm low on two small ledges, the two round shafts of step 13 lift it to its height. Round 3: the wires go out under it, to the front and up behind the leg motor."),
+ *step(5, "Sockets and capacitor (round 3)", "5", 108, "Solder the capacitor's two wires on first and let them hang out of the tail on the right. The two white sockets go in from the tail, pins first, the side with the two slots toward the middle, until 1 mm still stands out."),
+ ("h", "6  Wire the trays and test them on the table (round 3)"),
+ ("p", "No picture: this is soldering, the run sheet and the wiring guide show it. The two open frames (tray racks) hold the trays apart. Then the meter check, then the first power of the two trays alone, from the bench supply. **The bench supply and the battery cells are never connected at the same time.**"),
+ *step("7, 8", "Battery cells and their soft clamps (round 3)", "8", 112,
+       "**Why only now:** from here on the battery board and the 3-pin socket are live, even with the loop plug out, and one small computer already died because it was wired with the battery on.",
+       "**7:** cell 1 (front), flat end to the spring. Then the thin metal strip. Cell 2, button to the rear plate. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet)."),
+ *step(9, "The two trays (rounds 1 and 3)", dict(side=[("9t", "Round 1: empty"), ("9", "Round 3: with the boards on")], w=174), None,
+       "The small corner marks look up, the broad tongue of the lower tray points to the nose. Round 1: slide in the lower tray first, under the lower pair of lips, then the upper tray, under the upper pair. The upper one jams at the very end: that is right, it is a wedge. **Right when** the small tongues of both trays stand about 1.5 mm out of the tail. If not, scrape the undersides of the lips again. Do not push on the thin tongues, push beside them.",
+       "Round 3: both together, wired. Tape over the 3-pin socket and the battery board's pads first."),
+ ("p", "**10, 11 and 12 (round 3):** the last joints with the loop plug out, then switch on while everything is open. Test which way each motor turns, then turn both motor shafts until their flat sides look up."),
+ *step(13, "Two thick round shafts (rounds 1, 2 and 3)", "13", 112,
+       "They are the same part. The end with the small hole goes in first, the flat side looks up. Push both in at the same time, one against the other. **Right when** about 15 mm stand out on each side. (Round 1: they touch the card roll and turn easily. Rounds 2 and 3: they sit tight on the motor's shaft. In the pictures the blue boards are already on the tray, in round 1 it is empty.)"),
+ *step(14, "The two drills, on the table (rounds 1, 2 and 3)", "14t", 128,
+       "**Round 1: only arm, drill and paperclip.** Left drill to left arm, right drill to right arm. Slide the drill over the arm's tube until it touches the shoulder. It must turn easily. If not, sand the tube where the support was.",
+       "**The paperclip** stops the drill from coming off. Take a normal one, wire about 1 mm thick, not a jumbo clip. Straighten it, file one end round and bend it in a gentle curve round a thick marker pen."),
+ ("img", P["14c"], 100, "The left drill cut open, seen from its tip. The right one is the mirror image."),
+ ("p", "There is one small slanted hole near the drill's thick end (the dimples are only marks, they do not go through). Push the round end of the wire in along the slant and keep pushing, it runs round in a groove inside. Turning the drill a little helps. After about 40 mm it stops. Cut it 3 mm outside the hole and bend that end into the small slot beside the hole: nothing may stick out. **Right when** the drill turns freely and you cannot pull it off the arm. **If it stops after 10 mm:** the drill is not pushed on all the way, or there is still support plastic in the groove."),
+ *step("14", "with the motor (rounds 2 and 3)", "14", 128,
+       "Cut the motor's two metal tabs to about 2 mm and fold them flat. Round 3: first push the wires down through the hole in the arm, solder them on and mark them with a pen (the run sheet has the lengths).",
+       "**Left motor:** hold the nut gauge with ONE notch round the shaft, flat against the motor. Turn a nut down onto the gauge, take the gauge off. Screw a cold brass insert on, down against the nut.",
+       "**Right motor:** first screw a cold insert on, all the way to the motor. Then the gauge with TWO notches, flat against the motor, over the insert. Turn the nut down onto the gauge, take the gauge off. Turn the insert back up against the nut.",
+       "**Tighten both:** pliers hold the nut. The block with the slit goes over the insert, squeeze it with other pliers and turn. Then the motor into the arm, back end first, the drill over it (the nut slips into a six-sided hole inside the drill) and the paperclip as above."),
+ *step(15, "Arms and drills onto the body (rounds 1, 2 and 3)", "15a", 128,
+       "The drill lies back along the body, its point to the tail. Then the arm slides onto the round shaft, flat side on flat side. Then the hinge cap: its long finger points inward and goes into the open groove on the nose side, its two round feet go into the two pockets, its big round hole goes over the end of the shaft. One screw. **Right when** the cap lies flat on the body and the arm still swings. **If the cap does not lie flat:** the insert stands too high (step 0), or the round feet need a little filing."),
+ ("p", "**Now the corner test (round 1):** turn the drill a little, swing the arm out by hand, back, turn a little more, swing again, once all the way round. If the thread catches at the rear corner of the body, file that corner to a slope, as the cleaning sheet shows. Without filing it catches in about half of all positions."),
+ ("img", P["15b"], 104, "Round 3 only: the drill's two wires."),
+ ("p", "Round 3: the two wires go in from outside through the narrow upright slot, one above the other. From inside pull each one until its pen mark sits at the slot. Then lay the spare loop, solder them on the upper tray's rear small board and test that both drills turn the right way."),
+ *step(16, "Lid (rounds 1, 2 and 3)", "16", 112, "The two thin tongues point to the nose. Swing both arms back along the body first. Then the lid goes down, and 4 mm forward: the tongues slip under the edge of the front block. **If it does not go down,** one of the round shafts does not have its flat side up. Never press on the tongues, they snap."),
+ *step(17, "Covers (rounds 1, 2 and 3)", "17", 140, "The belly cover first (the smooth one), then the top cover (the one with the long groove). The end that stood on the printer's bed stays at the tail, the other end goes in first. Hook both long edges behind the lips of the body and push from the tail. **Right when** the end is level with the tail of the body. **If the last 4 mm do not go,** the thin rim from printing is still on."),
+ *step(18, "Rope (rounds 1 and 3)", "18", 100, "Seen from above, cut open. You need thin rope, up to about 1.5 mm. No rope today? Leave it out, it can also go in later. It goes in at the left hole, round the thick post that is part of the body, and out at the right hole.",
+       "**How:** bend the third paperclip round the small round post into a half ring and cut the rest off. Lay the last 6 mm of the rope along the outside of the ring and wrap thin tape round both. Push the free end of the ring into the left hole and keep following the curve until it comes out on the right. Pull the rope through, about 15 cm. (The two printed rope needles do the same job, they are the spares.)"),
+ *step(19, "Tail cover (rounds 1, 2 and 3)", "19", 118, "The two deep round pockets for the screw heads are outside, the big opening is at the bottom. Rope in? Both ends go through the slot in the middle first. The small tongues of the trays go into the cover. Two screws. **Right when** it lies flat all round. If not, a tray or a cover is not pushed in all the way.",
+       "Then tie the rope to itself close behind the dart. On the test dart pull no more than 4 kg."),
+ *step(20, "Righting leg (rounds 1, 2 and 3)", "20a", 104, "Lay the leg down from above: the wide end over the tail, the two ears into the gaps at the front. The caps stay on for this."),
+ ("img", P["20b"], 104, None),
+ ("p", "**Now one side after the other.** Unscrew that hinge cap and pull it straight out; hold the arm, it stays on its shaft. Turn the same screw 3 or 4 turns into the small hole of a six-sided piece: now it is a handle. Push the piece straight in along the open groove, through the leg's ear, the end with the bigger hole first. "
+       "**Rounds 2 and 3:** rock the leg a little until the piece slips the last 4 mm onto the motor's shaft. If it does not, pull it out, turn it one side further and try again."),
+ ("img", P["20c"], 104, None),
+ ("p", "Unscrew the handle. Put the cap back on with the same screw: its long finger now stands behind the small piece. So this one screw holds the arm and the leg. **Right when** the cap lies flat again. **If it does not,** the small piece is not in far enough: do not pull it in with the screw, take the cap off and push the piece again. Then the other side."),
+ *step(21, "Soft nose (round 3)", "21", 108, f"Print the soft parts first (3_dart_soft_parts_TPU, about {hm(Dp['time_h'])}). Got them? Then you can try the nose on the plastic dart too. Push it on until it clicks, a firm pull takes it off again."),
+ ("h", "22  Done: what to check"),
+ ("imgs", [(P["22a"], "Folded, as it flies."), (P["22b"], "On the ground: the leg has turned it over, the drills are down.")], 174),
+ ("p", "**After round 1, all by hand:**"),
+ ("n", ["Swing both arms down until they stop (about 50 degrees) and back until they lie along the body. Nothing scrapes. Turn the drills a little and do it again.",
+        "Lift the leg off the tail, up and over the nose, until it lies almost straight out in front. There it stops by itself. Do not push further.",
+        "Shake it. The empty trays and the card rolls may rattle a little (the soft battery clamps are not in yet). Everything else sits firm.",
+        "Write down every place that is too tight, too loose or that broke, with a photo."]),
+ ("p", "**After round 2:** the motors now hold the arms and the leg. **Do not swing them by hand any more, that breaks the gears.** Check that everything closes as in round 1 and that only the empty trays rattle."),
+ ("pb",),
+ ("h", "Taking it apart again"),
+ ("n", ["Rope: untie it and pull one end.",
+        "Leg, one side after the other: cap off (one screw, pull it straight out). Turn that screw 3 or 4 turns into the six-sided piece. With a motor inside, stop when you feel the shaft. Pull the piece straight out with pliers.",
+        "Both pieces out? Then lift the leg straight up.",
+        "Slide the arms off sideways. Pull the two round shafts straight out (pliers, with tape round the shaft).",
+        "Tail cover: two screws, pull it back.", "Both covers: slide them off over the tail.", "Lid: 4 mm back, then up. Do not lever at its tongues.",
+        "Lift the card roll or the motor out of its pocket.", "Holder: one screw from below, pull it down.",
+        "Trays: push the front edge of the upper tray toward the tail with a small screwdriver, then pull it out. The lower one follows.",
+        "Drill off its arm: lift the end of the paperclip out of its slot with a knife tip and pull the wire out with pliers."]),
+ ("p", "**From round 1 to round 2:** do all of this, only the trays may stay in. Then start round 2 at step 2. The five inserts stay in. If a paperclip wire breaks, take a new one. The black body of round 3 needs five new inserts."),
 ]
 K.sheet(f"{PK}/KEDGE_v37_build_in_pictures.pdf", "The dart: how it goes together", bl)
 print("wrote", f"{PK}/KEDGE_v37_build_in_pictures.pdf")

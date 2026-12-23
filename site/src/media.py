@@ -1,0 +1,107 @@
+"""Takes the finished pictures and films from docs/media, makes them small enough for the web and puts them into site/media.
+python site/src/media.py          needs PIL (kedge/.venv has it) and ffmpeg. Then run site/src/build.py: the pages take what is there.
+Files that do not exist yet are left out, and the pages then show the older picture or nothing."""
+import os, re, subprocess
+from PIL import Image
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+OUT = os.path.join(os.path.dirname(HERE), 'media')
+IN = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'docs', 'media')
+# picture in docs/media : (name on the site, width, quality)
+PICTURES = {
+    'hero': ('photo-hero', 1920, 80), 'hero_tall': ('photo-hero-tall', 1080, 78), 'dart_studio': ('photo-dart', 1920, 90), 'dart_exploded': ('photo-parts', 1800, 82), 'dart_cut': ('photo-cut', 1920, 86), 'flight': ('photo-flight', 1920, 82),
+    'drills': ('photo-drills', 1600, 80), 'launcher': ('photo-launcher', 1920, 80), 'launcher_studio': ('photo-launcher-studio', 1600, 84), 'launcher_motor': ('photo-motor', 1600, 80),
+    'winch': ('photo-winch', 1600, 80), 'next_concept': ('next-concept', 1800, 82),
+}
+# film : its pictures at 24 a second (docs/media/src/farm.sh list)
+FILMS = {'cut15': 360, 'turn_dart': 168, 'turn_launcher': 168, 'a_draw': 156, 'b_shot': 144, 'c_flight': 120, 'd_righting': 192, 'e_drills': 168, 'f_pull': 168, 'g_home': 180, 'h_build_dart': 240,
+         'i_build_launcher': 288, 'j_gears': 168, 'k_glass': 192}
+SHOWN = [n for n in FILMS if n not in ('turn_dart',)]       # turn_dart is only used as a head
+POSTER = {'d_righting': 120, 'g_home': 60, 'h_build_dart': 239, 'i_build_launcher': 287, 'j_gears': 96, 'k_glass': 70}     # which picture stands there before the film runs
+LIMIT = 2_000_000                                     # bytes for one film
+# the moving head of a page: name on the site : (film, piece of its 1920 x 1080 picture (width, height, left, top) or None, does it run in a circle).
+# Makes films/NAME.mp4, films/NAME_small.mp4 for phones, and NAME.webp, a still of the picture on which the film ends (or begins, if it runs in a circle).
+HEADS = {
+    'head-dart': ('turn_dart', None, True), 'head-launcher': ('a_draw', None, False), 'head-proof': ('e_drills', None, False), 'head-build': ('i_build_launcher', None, False),
+    'head-next': ('e_drills', (1088, 612, 560, 330), False),
+}
+
+
+def newer(a, b):
+    return os.path.exists(a) and (not os.path.exists(b) or os.path.getmtime(a) > os.path.getmtime(b))
+
+
+for name, (to, width, q) in PICTURES.items():
+    a = next((p for p in (f'{IN}/{name}.jpg', f'{IN}/{name}.png') if os.path.exists(p)), '')
+    b = f'{OUT}/{to}.webp'
+    if a and newer(a, b):
+        im = Image.open(a).convert('RGB')
+        if im.width > width:
+            im = im.resize((width, round(width * im.height / im.width)), Image.LANCZOS)
+        im.save(b, quality=q, method=6)
+        print(b, im.size, os.path.getsize(b) // 1024, 'KB')
+
+
+def source(name):
+    """The finished film, or its pieces if they are all there and newer: [files], or []."""
+    whole, at, out = f'{IN}/film/{name}.mp4', 0, []
+    parts = {}
+    for f in os.listdir(f'{IN}/film/parts') if os.path.isdir(f'{IN}/film/parts') else []:
+        m = re.fullmatch(re.escape(name) + r'_(\d{4})_(\d{4})\.mp4', f)
+        if m:
+            parts.setdefault(int(m[1]), []).append((int(m[2]), f'{IN}/film/parts/{f}'))
+    while at in parts:
+        end, f = max(parts[at])
+        out.append(f)
+        at = end + 1
+    if at == FILMS[name] and (not os.path.exists(whole) or any(newer(f, whole) for f in out)):
+        return out
+    return [whole] if os.path.exists(whole) else []
+
+
+def ffmpeg(files, filters, out, *more):
+    n = len(files)
+    chain = ''.join(f'[{i}:v]' for i in range(n)) + f'concat=n={n}:v=1:a=0[a];[a]{filters}[v]'
+    subprocess.run(['nice', '-n', '10', 'ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *[x for f in files for x in ('-i', f)], '-filter_complex', chain, '-map', '[v]', *more, out], check=True)
+
+
+def h264(files, filters, out, limit, sound=False):
+    new = out + '.new.mp4'                             # the old film stays until the new one is whole
+    for crf in (25, 27, 29, 31, 33):
+        ffmpeg(files, filters, new, *(['-map', '0:a?', '-c:a', 'aac', '-b:a', '80k'] if sound and len(files) == 1 else []), '-c:v', 'libx264', '-preset', 'slow', '-threads', '2', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart')
+        if os.path.getsize(new) < limit:
+            break
+    os.replace(new, out)
+    print(out, os.path.getsize(out) // 1024, 'KB, crf', crf, flush=True)
+
+
+os.makedirs(f'{OUT}/films', exist_ok=True)
+for name in FILMS:
+    src, b = source(name), f'{OUT}/films/{name}.mp4'
+    if src and any(newer(f, b) for f in src) and name in SHOWN:
+        h264(src, "scale=1280:-2", b, LIMIT, sound=True)
+        j, k = f'{IN}/film/{name}.jpg', f'{OUT}/films/{name}.jpg'
+        at = POSTER.get(name, 0)
+        if os.path.exists(j):
+            im = Image.open(j).convert('RGB')
+            im.thumbnail((1280, 1280), Image.LANCZOS)
+            im.save(k, quality=80, optimize=True, progressive=True)
+        else:
+            ffmpeg(src, f"select=eq(n\\,{at}),scale=1280:-2", k, '-frames:v', '1', '-q:v', '4')
+        print(k, os.path.getsize(k) // 1024, 'KB', flush=True)
+
+for name, (film, box, circle) in HEADS.items():
+    src, b = source(film), f'{OUT}/films/{name}.mp4'
+    if not src or not any(newer(f, b) for f in src):
+        continue
+    cut = 'crop=%d:%d:%d:%d,' % box if box else ''
+    h264(src, cut + "scale=1600:-2", b, 2_300_000)
+    h264(src, cut + "scale=960:-2", b.replace('.mp4', '_small.mp4'), 800_000)
+    at, png = 0 if circle else FILMS[film] - 1, f'{OUT}/films/{name}.png'
+    ffmpeg(src, f"{cut}select=eq(n\\,{at})", png, '-frames:v', '1')
+    im = Image.open(png).convert('RGB')
+    if im.width < 1600:
+        im = im.resize((1600, 900), Image.LANCZOS)
+    im.save(f'{OUT}/{name}.webp', quality=82, method=6)
+    os.remove(png)
+    print(f'{OUT}/{name}.webp', im.size, os.path.getsize(f'{OUT}/{name}.webp') // 1024, 'KB', flush=True)

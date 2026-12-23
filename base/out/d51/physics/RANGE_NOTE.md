@@ -1,21 +1,21 @@
 Range, motor and strength note of the base (physics, base/physics/d51.py), state D55
 
-Dart KEDGE v37, 254.7 g. Moving parts of the launcher 147 g, drum 41 g (all from the CAD).
+Dart KEDGE v37, 254.7 g. Moving parts of the launcher 152 g, drum 41 g (all from the CAD).
 
 | Springs | energy (J) | speed (m/s) | range (m) | flight (s) | highest point (m) | same speed by hand formula |
 |---|---|---|---|---|---|---|
-| 3 | 14.78 | 7.28 | 4.83 | 0.89 | 1.26 | 7.21 |
-| 2 | 9.85 | 6.07 | 3.54 | 0.77 | 1.02 | 6.09 |
-| 1 | 4.93 | 3.85 | 1.69 | 0.57 | 0.69 | 3.82 |
+| 3 | 14.78 | 7.24 | 4.79 | 0.88 | 1.25 | 7.17 |
+| 2 | 9.85 | 6.03 | 3.50 | 0.77 | 1.01 | 6.05 |
+| 1 | 4.93 | 3.82 | 1.68 | 0.57 | 0.69 | 3.8 |
 
 Rail at 34 deg, level ground, measured from under the main shaft. The finger on the drum pushes with 0.5 N, which is 0.46 N of drag on the line. More or less push (three springs, 34 deg):
-0.25 N: 5.21 m, 1.80 m of loose line after landing; 0.5 N: 4.83 m, 0.82 m of loose line after landing; 1 N: 4.16 m, 0.27 m of loose line after landing; 1.5 N: 3.59 m, 0.10 m of loose line after landing.
+0.25 N: 5.17 m, 1.79 m of loose line after landing; 0.5 N: 4.79 m, 0.81 m of loose line after landing; 1 N: 4.12 m, 0.27 m of loose line after landing; 1.5 N: 3.55 m, 0.10 m of loose line after landing.
 
 Cocking 3 springs: 3.92 N m at the main shaft, 1.98 N m at the motor's white wheel (2.34 without grease): 33 percent of the guessed 6 N m, about 4.97 A (trip 8 A). The filament pins break at 10.16 N m at the main shaft (2.59 times).
-Stopping the carriage, 3 springs: 4.29 J into the two TPU bumpers: 24.5 mm and 357 N if the TPU is soft, 17.3 mm and 495 N if hard (40 mm is all there is).
+Stopping the carriage, 3 springs: 4.37 J into the two TPU bumpers: 30.5 mm and 333 N if the TPU is soft, 22.0 mm and 397 N if hard (40 mm is all there is).
 Cocking 2 springs: 2.61 N m at the main shaft, 1.32 N m at the motor's white wheel (1.56 without grease): 22 percent of the guessed 6 N m, about 3.81 A (trip 8 A). The filament pins break at 10.16 N m at the main shaft (3.89 times).
-Stopping the carriage, 2 springs: 2.97 J into the two TPU bumpers: 20.4 mm and 291 N if the TPU is soft, 14.4 mm and 412 N if hard (40 mm is all there is).
-The dart is pushed with up to 21.4 g (55.1 ms stroke). The line is taut at the shot and pulls the drum round with at most 7.1 N.
+Stopping the carriage, 2 springs: 3.03 J into the two TPU bumpers: 25.9 mm and 249 N if the TPU is soft, 18.3 mm and 330 N if hard (40 mm is all there is).
+The dart is pushed with up to 21.1 g (55.4 ms stroke). The line is taut at the shot and pulls the drum round with at most 7.1 N.
 
 Winch: line 5.1 to 6.9 cm/s at free speed. A 50 N tow needs 1.72 N m at the white wheel (4.51 A) with a full drum. The most the drive can pull before the pins break or the motor stops: 149 N (full drum) to 202 N (empty).
 Tension law for the firmware: T_dart = 16.6 x (27 / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).

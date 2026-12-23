@@ -1,12 +1,24 @@
 """The 3D building page (tools.build3d): every screw and every insert of the bill of materials appears as a new part, the lists at the start of
 each chapter say the same numbers, and the motion of every new part ends in its place."""
+import os
 import re
 
 import pytest
 
 from cad.parts import hardware as HW
-from tools import build3d
 from tools.params import load_params
+
+_OLD = os.environ.get("GRAPPSTAR_BUILD")
+from tools import build3d                                              # noqa: E402  (its import asks for D51: taken back below, the other tests need the default)
+if _OLD is None:
+    os.environ.pop("GRAPPSTAR_BUILD", None)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def d51():
+    old = os.environ.get("GRAPPSTAR_BUILD"); os.environ["GRAPPSTAR_BUILD"] = "D51"
+    yield
+    os.environ.pop("GRAPPSTAR_BUILD") if old is None else os.environ.update(GRAPPSTAR_BUILD=old)
 
 STAGE = dict(winch=3, launcher=4, motor=2, motorside=5)
 # screws that the text names but the page does not draw: the second contact screw of each of the three levers and the third lever's own (4), the
@@ -17,7 +29,7 @@ ONLY_IF = dict(motor=4)
 
 
 @pytest.fixture(scope="module")
-def data():
+def data(d51):
     return build3d.build()[0]
 
 

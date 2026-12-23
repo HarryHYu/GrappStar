@@ -27,7 +27,7 @@ Pull needed in N, for the robot plus a 2 kg set:
 
 **Fact 1: depth pays.** Tent pegs, levered out by others: 15 cm long held 83 N, 23 cm long held 243 N in the same loamy ground (**measured**, by a hiking magazine [1]). One and a half times as long, three times as strong. Our drills reach 4.6 cm.
 
-**Fact 2: a thrown thing can only push with its own weight.** The dart weighs <<f1(O['push_have'][0])>> N, a 0.5 kg anchor <<f1(O['push_have'][1])>> N. To press a 10 mm rod into a lawn takes about <<i(O['push_core'][1])>> to <<i(O['push_core'][2])>> N. A 17 kg robot can press with about <<i(O['push_rear'])>> N at its rear end before its front wheels lift.
+**Fact 2: a thrown thing can only push with its own weight.** The dart weighs <<f1(O['push_have'][0])>> N, a 0.5 kg anchor <<f1(O['push_have'][1])>> N. To press a 10 mm rod into a lawn takes about <<i(O['push_core'][1])>> to <<i(O['push_core'][2])>> N. A 17 kg robot can press with about <<i(O['push_rear'])>> N at its rear end before its rear wheels lift.
 
 <img src="img/height.png" width="330" align="right" alt="Why the line must leave low">
 
@@ -162,7 +162,7 @@ A 1 kg car with four wheels leaves the robot and drags the line 5 m away. It is 
 
 | | Energy | Turning force needed | Motors | Printed parts (guess) |
 |---|---------------|---------------------|---|----|
-| Today | 18 J in the springs, 8.5 J in the dart | 0.05 to 0.14 N m each drill | 5 | <<PARTS['now'][0]>> |
+| Today | 15 J in the springs, 6.8 J in the dart | 0.05 to 0.14 N m each drill | 5 | <<PARTS['now'][0]>> |
 | 1 | <<i(O['throw_500g'][1])>> J springs, <<i(O['throw_500g'][0])>> J in the air for 4 m | <<f2(O['c1_torque'][0])>> to <<f2(O['c1_torque'][3])>> N m each drill | 6 | 45 |
 | 2, 3 | the same | none | 3 | 18, 22 |
 | 4 | <<i(O['throw_450g'][1])>> J springs, <<i(O['throw_450g'][0])>> J in the air | small screw, <<to(O['torque_c4'],f2)>> N m | 4 | 28 |
@@ -227,7 +227,7 @@ Write the prediction down first. Test at the same spot on the same day. Glasses 
 | Nr | Test | Needs | I predict | Go on if | Stop or change if |
 |---|--------------------------------|----------|--------------------|---------------|-------------------|
 | 1 | **The stick.** Round stick, 20 mm thick, upright, 5, 10 and 15 cm deep. Pull level at the ground with the luggage scale, 3 times each, new spot each time. Stop at 20 kg | 1 hour, a broom handle | settled soil <<r2(PEG[50,'loam'][1])>>, <<r2(PEG[100,'loam'][1])>>, <<r2(PEG[150,'loam'][1])>> N. Dug bed <<r2(PEG[50,'bed'][1])>>, <<r2(PEG[100,'bed'][1])>>, <<r2(PEG[150,'bed'][1])>> N | 15 cm holds at least 4 times as much as 5 cm | under 30 N at 15 cm in settled soil: depth does not pay here, drop 1, 6, 7 |
-| 2 | **The screw.** Print a 25 cm screw, 30 mm thread, 16 mm core. Turn it in with a 20 cm lever and the scale (1 kg on it = 2 N m). Hang water bottles on it as push | 1 day, printer | <<to(O['torque_test_screw'])>> N m, 1 to 3 kg of push (a guess). Do not pull on it with over 5 kg, plastic breaks | in to 20 cm in 8 of 10 with under 2.5 N m and under 5 kg push | over 8 kg push or 4 N m: thinner screw. Again: drop 6 and 7 |
+| 2 | **The screw.** Print a 25 cm screw, 30 mm thread, 16 mm core. Turn it in with the printed handle and the scale (1 kg on it = 1 N m); print file and sheet: `tests/WEEKEND_TEST.md`. Hang water bottles on it as push | 1 day, printer | <<to(O['torque_test_screw'])>> N m, 1 to 3 kg of push (a guess). Do not pull on it with over 7 kg, plastic breaks | in to 20 cm in 8 of 10 with under 2.5 N m and under 5 kg push | over 8 kg push or 4 N m: thinner screw. Again: drop 6 and 7 |
 | 3 | **Plough against the rest.** Printed plough 10 cm wide, filled to 500 g, line low, dragged 1 m. 10 pulls in the garden, 10 in dry sand. Same day: stick and present drills | 1 weekend | dry sand <<hs('c2','dry')>> N. Dug bed <<hs('c2','bed')>>. Settled soil 0 to <<r2(H['c2']['loam'][2])>>: nobody knows | | digs in 8 of 10 **and** holds over 100 N in the garden: **the plough becomes the main path.** Skates in 5 of 10: only for sand |
 | 4 | **What does a stuck robot need?** 17 kg of water bottles on a cart with wheels, dug in to the axles. Pull from 12 cm and from 55 cm | half a day | <<r2(need(17,0,.6))>> to <<r2(need(17,0,1.0))>> N, and from 55 cm it tips at about <<i(17*g*HB/.55)>> N. Then again with slowly turning wheels: the difference is what the wheels are worth | under 150 N | far more: set the goal new before building |
 | 5 | **Five talks** with robot drivers: "Would you set an anchor before you drive in?" | a week | | 3 of 5 say yes | fewer: idea 7 or 2 first |

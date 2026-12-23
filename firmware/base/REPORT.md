@@ -1,4 +1,4 @@
-# Base firmware report (base-3.0.7, params 1.12.0-D51, 24 Dec 2026)
+# Base firmware report (base-3.0.8, params 1.12.0-D51, 24 Dec 2026)
 
 How it was tested, what was decided, what is still a guess. The documents to work with are README.md (first flash), WIRING.md,
 BENCH_TEST.md, CALIBRATION.md and PROTOCOL.md. Older reports (D50, base-2.0.0) are in git history.
@@ -11,7 +11,7 @@ has never run on a board, and no version has ever driven the motor.
 | What | Result |
 |---|---|
 | Generator of `params_gen.h` | 21 of 21 |
-| Logic checks against a model of motor, springs, line and contacts | 612 of 612, the same with a lighter and a heavier motor shaft (20 and 50 ms instead of 30) |
+| Logic checks against a model of motor, springs, line and contacts | 616 of 616, the same with a lighter and a heavier motor shaft (20 and 50 ms instead of 30) |
 | Fuzz: random commands, broken contacts, wrong calibration, power cuts, lost links | 150 runs of 300 commands and 100 runs of 400 in every test run; once more with 1500 and 1000 new ones for version 3.0.3 (497 hours, 7600 shots): one shot with 15 mm of loose line, where 11.5 is the test's limit (the mechanism began to bind while the base stood drawn, and the power was cut twice). Nothing else |
 | Random mechanisms: every spring, friction, motor and gear number off by up to 30 % | see below |
 | Compile for the ESP32-S3 DevKitC-1 (esp32 core 3.3.12, USB CDC On Boot enabled) | 375,773 bytes (28 %), RAM 32,152 bytes (9 %), no warnings |

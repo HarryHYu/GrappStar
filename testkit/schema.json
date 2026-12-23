@@ -13,7 +13,7 @@
     {"name": "place", "label": "Place", "unit": "", "type": "text", "scope": "same", "help": "For example: back garden, bed by the fence. No street, no names."},
     {"name": "which_scale", "label": "Which scale", "unit": "", "type": "pick", "scope": "same", "choices": [["luggage", "luggage scale"], ["kitchen", "kitchen scale"]], "parts": ["scale"], "required": true},
     {"name": "fps", "label": "Pictures a second, as set on the phone", "unit": "1/s", "type": "number", "scope": "same", "min": 20, "max": 2000, "usual_min": 100, "usual_max": 480, "parts": ["phone"], "required": true},
-    {"name": "item", "label": "What is weighed", "unit": "", "type": "pick", "scope": "same", "choices": [["dart", "dart, ready to fly, no rope"], ["dummy", "dummy"], ["plain", "plain anchor to compare"]], "parts": ["mass"], "required": true},
+    {"name": "item", "label": "What is weighed", "unit": "", "type": "pick", "scope": "same", "choices": [["dart", "dart, ready to fly, no rope"], ["dummy", "dummy"], ["plough", "the plough to compare"], ["plain", "plain anchor to compare"]], "parts": ["mass"], "required": true},
     {"name": "nr", "label": "Number of this try", "unit": "", "type": "whole", "scope": "try", "min": 1, "max": 999, "required": true},
     {"name": "true_kg", "label": "True mass", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 30, "usual_min": 0, "usual_max": 11, "parts": ["scale"], "required": true},
     {"name": "shown_kg", "label": "The scale shows", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 50, "usual_min": 0, "usual_max": 11.5, "parts": ["scale"], "required": true},
@@ -21,12 +21,16 @@
     {"name": "mark_cm", "label": "Mark where the counting starts", "unit": "cm", "type": "number", "scope": "try", "min": 5, "max": 390, "usual_min": 40, "usual_max": 190, "parts": ["phone"], "required": true, "keep": true, "default": "90"},
     {"name": "frames", "label": "Pictures from the mark to the floor", "unit": "", "type": "whole", "scope": "try", "min": 3, "max": 3000, "usual_min": 15, "usual_max": 300, "parts": ["phone"], "required": true},
     {"name": "mass_g", "label": "Mass", "unit": "g", "type": "number", "scope": "try", "min": 5, "max": 5000, "usual_min": 150, "usual_max": 400, "parts": ["mass"], "required": true},
-    {"name": "film", "label": "Name or time of the film", "unit": "", "type": "text", "scope": "try"},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
     {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
     {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
-    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"}
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
   },
   {
@@ -50,12 +54,16 @@
     {"name": "depth_mm", "label": "How deep, along the drill", "unit": "mm", "type": "number", "scope": "try", "min": 0, "max": 150, "usual_min": 0, "usual_max": 94},
     {"name": "tip", "label": "What the tip did", "unit": "", "type": "pick", "scope": "try", "choices": [["bites", "bites"], ["wanders", "wanders"], ["digs", "only digs a hole"]]},
     {"name": "creep_mm", "label": "The dart crept back", "unit": "mm", "type": "number", "scope": "try", "min": 0, "max": 1000, "usual_min": 0, "usual_max": 200, "parts": ["dart"]},
-    {"name": "film", "label": "Name or time of the film", "unit": "", "type": "text", "scope": "try"},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
     {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
     {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
-    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"}
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
   },
   {
@@ -69,23 +77,28 @@
     {"name": "place", "label": "Place", "unit": "", "type": "text", "scope": "same", "help": "For example: back garden, bed by the fence. No street, no names."},
     {"name": "soil_no", "label": "Soil number, the same number as in T7", "unit": "", "type": "whole", "scope": "same", "min": 1, "max": 99, "required": true},
     {"name": "soil_kind", "label": "Which soil", "unit": "", "type": "pick", "scope": "same", "choices": [["bed_dug", "dug bed: loose, dug not long ago"], ["loam_settled", "settled soil: moist, not dug for months"], ["sand_dry", "dry sand: runs through the fingers"], ["sand_damp", "damp sand: a ball of it holds"], ["lawn_hard", "hard lawn: firm, full of roots"], ["ground_dry", "dry hard ground or gravel"], ["other", "other, see note"]], "required": true},
-    {"name": "anchor", "label": "Which anchor", "unit": "", "type": "pick", "scope": "same", "choices": [["dart", "the dart, drilled in"], ["plain", "plain anchor of the same mass"]], "required": true},
-    {"name": "leg", "label": "The dart's leg", "unit": "", "type": "pick", "scope": "same", "choices": [["on", "on, folded on its back"], ["off", "taken off"], ["none", "plain anchor, has no leg"]], "required": true},
+    {"name": "anchor", "label": "Which anchor", "unit": "", "type": "pick", "scope": "same", "choices": [["dart", "the dart, drilled in"], ["plough", "the printed plough, same mass"], ["plain", "plain anchor of the same mass"]], "required": true},
+    {"name": "leg", "label": "The dart's leg", "unit": "", "type": "pick", "scope": "same", "choices": [["on", "on, folded on its back"], ["off", "taken off"], ["none", "plough or plain anchor, has no leg"]], "required": true},
     {"name": "rope_height_cm", "label": "Height of the scale's hook above the ground", "unit": "cm", "type": "number", "scope": "same", "min": 0, "max": 250, "usual_min": 20, "usual_max": 160, "required": true, "default": "40"},
-    {"name": "rope_dist_cm", "label": "From the hook to the dart, along the ground", "unit": "cm", "type": "number", "scope": "same", "min": 50, "max": 1500, "usual_min": 200, "usual_max": 400, "required": true, "default": "300"},
-    {"name": "limit_kg", "label": "Your limit: 4 for the PLA dart, 8 for the strong one", "unit": "kg", "type": "number", "scope": "same", "min": 1, "max": 8, "usual_min": 4, "usual_max": 8, "required": true, "default": "4"},
+    {"name": "rope_dist_cm", "label": "From the hook to the dart or plough, along the ground", "unit": "cm", "type": "number", "scope": "same", "min": 50, "max": 1500, "usual_min": 200, "usual_max": 400, "required": true, "default": "300"},
+    {"name": "limit_kg", "label": "Your limit: 4 for the PLA dart, 8 for the strong one, the plough the same as the dart on that day", "unit": "kg", "type": "number", "scope": "same", "min": 1, "max": 8, "usual_min": 4, "usual_max": 8, "required": true, "default": "4"},
     {"name": "nr", "label": "Number of this try", "unit": "", "type": "whole", "scope": "try", "min": 1, "max": 999, "required": true},
     {"name": "depth_mm", "label": "Drills in the ground before the pull", "unit": "mm", "type": "number", "scope": "try", "min": 0, "max": 150, "usual_min": 20, "usual_max": 94},
-    {"name": "peak_kg", "label": "Highest number on the scale", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 12, "usual_min": 0.2, "usual_max": 8.2, "required_unless": ["stopped_by", "not_in", "arms_short"]},
-    {"name": "stopped_by", "label": "What ended the pull", "unit": "", "type": "pick", "scope": "try", "choices": [["nose_up", "the nose came up first, then it let go"], ["slid", "it slid back flat"], ["limit", "it held, I stopped at the limit"], ["broke", "something broke or slipped in the dart"], ["arms_short", "arms not fully down on their stops, no pull"], ["not_in", "the drills never went in, no pull"]], "required": true},
-    {"name": "slide_mm", "label": "How far it had moved", "unit": "mm", "type": "number", "scope": "try", "min": 0, "max": 3000, "usual_min": 0, "usual_max": 200},
-    {"name": "came_free", "label": "Did it unscrew itself afterwards?", "unit": "", "type": "pick", "scope": "try", "choices": [["yes", "yes"], ["no", "no"], ["not_tried", "not tried"]]},
-    {"name": "film", "label": "Name or time of the film", "unit": "", "type": "text", "scope": "try"},
+    {"name": "peak5_kg", "label": "Number 1: highest number before it had moved 5 cm", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 12, "usual_min": 0.05, "usual_max": 8.2, "required_unless": ["stopped_by", "not_in", "arms_short"], "may_miss": "Read it from the film. No film? Leave this try out of the sums, write why, and do one more.", "help": "Play the film slowly to the place where the flag is at 5 cm. The highest number up to there."},
+    {"name": "peak_kg", "label": "Number 2: highest number in the whole film, up to 60 cm", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 12, "usual_min": 0.2, "usual_max": 8.2, "required_unless": ["stopped_by", "not_in", "arms_short"], "help": "The film ends at 60 cm, or earlier when it came out or reached your limit. Never smaller than number 1."},
+    {"name": "stopped_by", "label": "What ended the pull", "unit": "", "type": "pick", "scope": "try", "choices": [["nose_up", "the nose came up first, then it let go"], ["slid", "it slid back flat and came out"], ["moved_60", "it had moved 60 cm, I stopped"], ["limit", "it held, I stopped at the limit"], ["broke", "something broke or slipped in the anchor"], ["arms_short", "arms not fully down on their stops, no pull"], ["not_in", "the drills never went in, no pull"]], "required": true},
+    {"name": "slide_mm", "label": "How far it had moved at the end", "unit": "mm", "type": "number", "scope": "try", "min": 0, "max": 3000, "usual_min": 0, "usual_max": 650},
+    {"name": "came_free", "label": "Only the dart: did it unscrew itself afterwards?", "unit": "", "type": "pick", "scope": "try", "choices": [["yes", "yes"], ["no", "no"], ["not_tried", "not tried"]]},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
     {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
     {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
-    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"}
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
   },
   {
@@ -109,12 +122,16 @@
     {"name": "anchored", "label": "Did it drill in after that?", "unit": "", "type": "pick", "scope": "try", "choices": [["yes", "yes"], ["no", "no"], ["not_tried", "not tried"]]},
     {"name": "anchored_s", "label": "Seconds until ANCHORED", "unit": "s", "type": "number", "scope": "try", "min": 0, "max": 600, "usual_min": 5, "usual_max": 200},
     {"name": "battery_v", "label": "Battery on the web page", "unit": "V", "type": "number", "scope": "try", "min": 5, "max": 9, "usual_min": 6.6, "usual_max": 8.4},
-    {"name": "film", "label": "Name or time of the film", "unit": "", "type": "text", "scope": "try"},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
     {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
     {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
-    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"}
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
   },
   {
@@ -137,12 +154,16 @@
     {"name": "side_cm", "label": "Beside the middle line, right is plus, left is minus", "unit": "cm", "type": "number", "scope": "try", "min": -400, "max": 400, "usual_min": -40, "usual_max": 40, "required": true},
     {"name": "nose_first", "label": "Did it land nose first?", "unit": "", "type": "pick", "scope": "try", "choices": [["yes", "yes"], ["no", "no"], ["unsure", "cannot tell"]]},
     {"name": "damage", "label": "Anything cracked or loose?", "unit": "", "type": "pick", "scope": "try", "choices": [["yes", "yes"], ["no", "no"]]},
-    {"name": "film", "label": "Name or time of the film", "unit": "", "type": "text", "scope": "try"},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
     {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
     {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
-    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"}
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
   },
   {
@@ -166,12 +187,16 @@
     {"name": "f30", "label": "Picture number when the nose passes 30 cm", "unit": "", "type": "whole", "scope": "try", "min": 0, "max": 1000000, "usual_min": 0, "usual_max": 20000, "required": false},
     {"name": "f40", "label": "Picture number when the nose passes 40 cm", "unit": "", "type": "whole", "scope": "try", "min": 0, "max": 1000000, "usual_min": 0, "usual_max": 20000, "required": false},
     {"name": "f50", "label": "Picture number when the nose passes 50 cm", "unit": "", "type": "whole", "scope": "try", "min": 0, "max": 1000000, "usual_min": 0, "usual_max": 20000, "required": true},
-    {"name": "film", "label": "Name or time of the film", "unit": "", "type": "text", "scope": "try"},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
     {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
     {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
-    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"}
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
   },
   {
@@ -193,12 +218,16 @@
     {"name": "amps", "label": "Current at the limit", "unit": "A", "type": "number", "scope": "try", "min": 0, "max": 10, "usual_min": 1, "usual_max": 5, "parts": ["pull"], "required": true},
     {"name": "shown_n", "label": "Pull on the screen", "unit": "N", "type": "number", "scope": "try", "min": 0, "max": 60, "usual_min": 5, "usual_max": 40, "parts": ["pull"]},
     {"name": "scale_kg", "label": "The luggage scale shows", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 6, "usual_min": 0.5, "usual_max": 4, "parts": ["pull"], "required": true},
-    {"name": "film", "label": "Name or time of the film", "unit": "", "type": "text", "scope": "try"},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
     {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
     {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
-    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"}
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
   },
   {
@@ -232,12 +261,16 @@
     {"name": "rod5_mm", "label": "Rod: depth of drop 5", "unit": "mm", "type": "number", "scope": "try", "min": 0, "max": 800, "usual_min": 5, "usual_max": 300},
     {"name": "thumb", "label": "Thumb test", "unit": "", "type": "pick", "scope": "try", "choices": [["fist", "a fist goes in several cm"], ["thumb_easy", "the thumb goes in several cm, easily"], ["thumb_push", "the thumb goes in several cm with a push"], ["thumb_dent", "the thumb only makes a dent"], ["nail", "only the thumb nail marks it"], ["hard", "not even the nail"], ["loose", "it runs through the fingers"]]},
     {"name": "ribbon_mm", "label": "Ribbon between the fingers, longest", "unit": "mm", "type": "number", "scope": "try", "min": 0, "max": 200, "usual_min": 0, "usual_max": 80},
-    {"name": "film", "label": "Name or time of the film", "unit": "", "type": "text", "scope": "try"},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
     {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
     {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
-    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"}
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
   },
   {
@@ -265,12 +298,16 @@
     {"name": "mm4", "label": "Length with load 4", "unit": "mm", "type": "number", "scope": "try", "min": 50, "max": 900, "usual_min": 165, "usual_max": 400, "required": false},
     {"name": "mm5", "label": "Length with load 5", "unit": "mm", "type": "number", "scope": "try", "min": 50, "max": 900, "usual_min": 165, "usual_max": 400, "required": false},
     {"name": "mm6", "label": "Length with load 6", "unit": "mm", "type": "number", "scope": "try", "min": 50, "max": 900, "usual_min": 165, "usual_max": 400, "required": false},
-    {"name": "film", "label": "Name or time of the film", "unit": "", "type": "text", "scope": "try"},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
     {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
     {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
-    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"}
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
   },
   {
@@ -290,12 +327,16 @@
     {"name": "nr", "label": "Number of this try", "unit": "", "type": "whole", "scope": "try", "min": 1, "max": 999, "required": true},
     {"name": "peak_kg", "label": "Highest number on the scale", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 45, "usual_min": 0.2, "usual_max": 20.5, "required": true},
     {"name": "stopped_by", "label": "What ended the pull", "unit": "", "type": "pick", "scope": "try", "choices": [["moved", "the stick tipped over"], ["limit", "it held, I stopped at the limit"]], "required": true},
-    {"name": "film", "label": "Name or time of the film", "unit": "", "type": "text", "scope": "try"},
+    {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},
     {"name": "why_left_out", "label": "Why left out", "unit": "", "type": "text", "scope": "try"},
     {"name": "odd_ok", "label": "Strange number, looked at twice", "unit": "", "type": "hidden", "scope": "try"},
-    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"}
+    {"name": "row_id", "label": "", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "who", "label": "Initials of who typed it in", "unit": "", "type": "text", "scope": "try"},
+    {"name": "entered", "label": "Day and time of typing in", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "asked", "label": "What the page had asked for (spot, load, line)", "unit": "", "type": "hidden", "scope": "try"},
+    {"name": "changed", "label": "What was put right later, with the old value", "unit": "", "type": "hidden", "scope": "try"}
    ]
   }
  ]

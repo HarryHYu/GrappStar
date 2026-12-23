@@ -23,11 +23,11 @@ vec3 skyField(vec3 d){
   vec3 hz = skyAir(normalize(vec3(d.x, .02, d.z)));
   vec2 k = vec2(cos(a), sin(a));                                               // ridges without a seam
   float r1 = .020+.040*vn2(k*2.3+4.)+.014*vn2(k*7.+1.), r2 = .010+.022*vn2(k*4.1+9.)+.010*vn2(k*15.);
-  float tr = .004+.020*pow(vn2(k*9.+2.), 1.5)+.014*vn2(k*46.)+.006*vn2(k*140.);
+  float tr = .010+.034*pow(vn2(k*9.+2.), 1.4)+.016*vn2(k*46.)+.007*vn2(k*140.);
   c = mix(c, mix(hz, vec3(.17,.20,.29), .42), smoothstep(-.0012,.0012, r1-y));
   c = mix(c, mix(hz, vec3(.09,.11,.12), .62), smoothstep(-.0012,.0012, r2-y));
-  c = mix(c, mix(hz, vec3(.030,.034,.022), .84), smoothstep(-.0020,.0020, tr-y));
-  vec3 gr = mix(vec3(.15,.115,.062), vec3(.42,.27,.12), pow(az,3.)*.7);
+  c = mix(c, mix(hz, vec3(.020,.030,.017), .88), smoothstep(-.0020,.0020, tr-y));
+  vec3 gr = mix(vec3(.105,.122,.045), vec3(.34,.29,.10), pow(az,3.)*.7);
   c = mix(c, mix(gr*.9, hz*.55, exp(y*22.)*.45), smoothstep(.0015, -.002, y));
   return c;
 }
@@ -47,9 +47,10 @@ vec3 skyAt(vec3 d){ return uStudio > .5 ? skyStudio(d) : skyField(d); }
 const V = `out vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix*mat4(mat3(viewMatrix))*vec4(position, 1.); gl_Position = p.xyww; }`;
 const F = (disc) => `precision highp float; in vec3 vD; out vec4 o; ${NOISE}${SKY}
 void main(){ vec3 d = normalize(vD); vec3 c = skyAt(d);
-${disc ? 'if (uStudio < .5) { float s = dot(d, uSunDir); c += vec3(60.,38.,20.)*smoothstep(.99985, .99993, s); } else c = mix(vec3(.020,.022,.026), vec3(.05,.055,.064), smoothstep(-.1,.5,d.y+.12*(d.x*uSunDir.x)))*.55;' : ''}
+${disc ? 'if (uStudio < .5) { float s = dot(d, uSunDir); float q = 1.-s; c += vec3(1.,.74,.48)*(15.*exp(-q*15000.)+.95*exp(-q*1300.)+.30*exp(-q*130.)); } else c = mix(vec3(.020,.022,.026), vec3(.05,.055,.064), smoothstep(-.1,.5,d.y+.12*(d.x*uSunDir.x)))*.55;' : ''}
 o = vec4(c, 1.); }`;
 
+const BAKED = new Vector3(.60, .40, -.72).normalize();
 export class Sky {
   constructor(renderer, shared) {
     this.r = renderer; this.shared = shared;
@@ -61,13 +62,15 @@ export class Sky {
   bake(theme) {
     if (!this.env[theme]) {
       const p = new PMREMGenerator(this.r);
-      this.srcMat.uniforms.uStudio.value = theme === 'studio' ? 1 : 0;
+      this.srcMat.uniforms.uStudio.value = theme === 'studio' ? 1 : 0; this.at = Math.atan2(BAKED.z, BAKED.x); const now = this.shared.uSunDir.value.clone(); this.shared.uSunDir.value.copy(BAKED);
       this.env[theme] = p.fromScene(this.src, 0, .1, 100, { size: 256 });
-      p.dispose();
+      p.dispose(); this.shared.uSunDir.value.copy(now);
     }
     this.dome.material.uniforms.uStudio.value = theme === 'studio' ? 1 : 0;
     this.shared.uEnv.value = this.env[theme].texture;
     this.shared.uEnvLod.value = Math.log2(this.env[theme].width / 8);
   }
+  // the sun of a shot: the baked light turns with it, so every shot has its own sky for the price of one
+  turn(sun) { const a = this.dome.material.uniforms.uStudio.value ? 0 : this.at - Math.atan2(sun.z, sun.x); this.shared.uEnvTurn.value.set(Math.cos(a), Math.sin(a)); }
   dispose() { for (const e of Object.values(this.env)) e.dispose(); this.dome.geometry.dispose(); this.dome.material.dispose(); this.srcMat.dispose(); }
 }

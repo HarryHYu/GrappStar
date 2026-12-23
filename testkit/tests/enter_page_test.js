@@ -1,88 +1,122 @@
-/* Drives enter.html as a phone would (390 px wide, from disk, offline).
-     NODE_PATH=$(npm root -g) node testkit/tests/enter_page_test.js [folder for pictures]
+/* The rest of enter.html on a narrow phone (360 px): the steps of every test, wrong and strange numbers, typing in from paper, putting right,
+   files out and in, all result screens with the MADE UP files, and a browser that keeps nothing.
+     node testkit/tests/enter_page_test.js [folder for pictures]
    Needs playwright with Chromium. All numbers typed here are MADE UP. */
 "use strict";
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs"), assert = require("assert"), os = require("os");
-const PAGE = "file://" + path.resolve(__dirname, "..", "enter.html"), OUT = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), "enter_"));
+const KIT = path.resolve(__dirname, ".."), PAGE = "file://" + path.join(KIT, "enter.html"), SHOTS = process.argv[2], TMP = fs.mkdtempSync(path.join(os.tmpdir(), "enter_"));
+const csvRows = f => { const [h, ...l] = fs.readFileSync(f, "utf8").trim().split("\n").map(x => x.split(",")); return l.map(v => Object.fromEntries(h.map((k, i) => [k, v[i] || ""]))); };
 
 (async () => {
-  const exe = ["/usr/bin/google-chrome"].find(p => fs.existsSync(p));
-  let b; try { b = await chromium.launch(); } catch (e) { b = await chromium.launch({ executablePath: exe }); }
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, acceptDownloads: true, offline: true });
-  const p = await ctx.newPage(), errs = [];
-  p.on("pageerror", e => errs.push(e.message)); p.on("console", m => m.type() === "error" && errs.push(m.text()));
-  const shot = (n, full = true) => p.screenshot({ path: path.join(OUT, n + ".png"), fullPage: full });
+  const b = await chromium.launch(), errs = [];
+  const phone = async () => { const c = await b.newContext({ viewport: { width: 360, height: 700 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true, acceptDownloads: true, offline: true }), p = await c.newPage(); p.setDefaultTimeout(6000); p.on("pageerror", e => errs.push(e.stack)); p.on("console", m => m.type() === "error" && errs.push(m.text())); return [c, p]; };
+  let [ctx, p] = await phone(), no = 0;
+  const shot = async (n, full) => { if (SHOTS) { await p.waitForTimeout(600); await p.screenshot({ path: path.join(SHOTS, "p" + String(++no).padStart(2, "0") + "_" + n + ".png"), fullPage: !!full }); } };
+  const has = async q => (await p.$(q)) !== null, txt = async q => (await p.innerText(q)).replace(/\u00a0/g, " ");
   const press = async (box, words) => p.locator(`#box_${box} button`, { hasText: new RegExp("^" + words + "$") }).tap();
-  const fits = async n => { const w = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]); assert(w[0] <= w[1], `${n} is wider than the screen: ${w}`); };
-  const saved = async id => p.evaluate(i => JSON.parse(localStorage.getItem("grappstar_testkit_1")).rows[i] || [], id);
-  await p.goto(PAGE); await shot("0_start"); await fits("start");
+  const fits = async n => {
+    const bad = await p.evaluate(() => {
+      const o = [], w = document.documentElement.clientWidth; if (document.documentElement.scrollWidth > w) o.push("wider than the screen");
+      document.querySelectorAll("button,input:not([type=checkbox]),select,summary,textarea").forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.height < 44 || r.width < 44)) o.push("too small: " + e.outerHTML.slice(0, 80)); if (r.right > w + 1) o.push("outside: " + e.outerHTML.slice(0, 80)); });
+      document.querySelectorAll("svg text").forEach(e => { const r = e.getBoundingClientRect(); if (r.width && !e.closest(".sketch") && (r.right > w || r.left < 0)) o.push("text of a chart outside: " + e.textContent); });
+      const m = /.{0,30}(undefined|NaN|null|\[object|Infinity|[\u2013\u2014]).{0,30}/.exec(document.body.innerText); if (m) o.push("broken words: " + m[0]);
+      return o;
+    });
+    assert.deepStrictEqual(bad, [], n);
+  };
+  const saved = id => p.evaluate(i => (JSON.parse(localStorage.getItem("grappstar_testkit_1")) || { rows: {} }).rows[i] || [], id);
+  const home = async () => { for (let i = 0; i < 8 && !(await has("#nav_home")); i++) await p.tap("#back"); await p.tap("#nav_home"); };
+  const more = async () => { const q = p.locator("summary", { hasText: "Whole sheet" }); await q.tap(); };
+  const paper = async id => { await home(); await p.tap("#go_" + id); await more(); await p.tap("#paper"); };
+  const okay = async () => { await p.tap("#save"); if (await has("#unusual")) await p.tap("#save"); };
 
-  /* every test and part opens, fits and has tall enough buttons */
-  for (const t of await p.evaluate(() => SCHEMA.tests)) {
-    await p.tap("#go_" + t.id);
+  /* 1. the steps of every test and part, two tries each, with the numbers of the MADE UP files */
+  await p.goto(PAGE); await fits("start");
+  const schema = await p.evaluate(() => SCHEMA), made = {};
+  for (const t of schema.tests) made[t.id] = csvRows(path.join(__dirname, "made_up", "MADE_UP_" + t.file + ".csv"));
+  if (!process.env.QUICK) for (const t of schema.tests) {              /* QUICK=1 leaves this part out */
+    if (t.id === "T7") continue;
     for (const part of t.parts.length ? t.parts.map(x => x[0]) : [""]) {
-      if (part) await p.tap("#part_" + part);
-      await fits(t.id + part);
-      const low = await p.evaluate(() => [...document.querySelectorAll("button, input, select, summary")].filter(e => e.offsetParent && e.getBoundingClientRect().height < 47).map(e => e.outerHTML.slice(0, 80)));
-      assert.deepStrictEqual(low, [], "too low to tap");
-      await shot(`${t.id}_${part}`);
+      await home(); await p.tap("#go_" + t.id); if (part) await p.tap("#part_" + part);
+      await fits(t.id + part); await p.tap("#go");
+      let saves = 0;
+      for (let i = 0; saves < 2; i++) {
+        assert(i < 90, t.id + part + " never comes to an end: " + (await txt("#app")).slice(0, 200));
+        await fits(t.id + part + " step " + i);
+        const at = await p.evaluate(() => ({ s: at.s, draft: data.draft, id: at.id, part: at.part, i: data.draft && data.draft.i }));
+        const like = made[t.id].filter(r => (r.part || "") === part && r.left_out !== "yes" && (!at.draft || Object.keys(at.draft.v).every(k => !["anchor", "way", "which_scale", "item", "how"].includes(k) || !at.draft.v[k] || at.draft.v[k] === r[k])))[saves] || made[t.id].filter(r => (r.part || "") === part)[0];
+        if (at.s === "soil") { const k = await p.$("[data-soil]"); if (k) await k.tap(); else await p.tap("[data-kind=loam_settled]"); }
+        else if (at.s === "setup") { if (saves === 0) await shot(t.id + part + "_setup"); for (const e of await p.$$("main input")) { const n = (await e.getAttribute("id")).slice(2); if (!(await e.inputValue())) await e.fill(like[n] || "1"); } for (const g of await p.$$("main .row, main .pick")) if (!(await g.$(".on"))) await (await g.$("button")).tap(); for (const s of await p.$$("main select")) if (!(await s.inputValue())) await s.selectOption({ index: 1 }); await p.tap("#go"); if (await p.evaluate(() => at.s === "setup")) await p.tap("#go"); }
+        else if (at.s === "gate") { await shot(t.id + part + "_gate", true); for (const e of await p.$$(".ticks input")) await e.tap(); await p.tap("#go"); }
+        else if (await has("#num")) { const n = await p.evaluate(() => { const S = flowOf(data.draft)[data.draft.i]; return typeof S.num === "function" ? S.num(data.draft.v) : S.num; }); const v = like[n] || (await p.evaluate(() => flowOf(data.draft)[data.draft.i].skip) ? "" : "1"); for (const c of v.replace("-", "")) await p.tap(`[data-k="${c}"]`); if (v[0] === "-") await p.tap("[data-k=sign]"); if (saves === 0) await shot(t.id + part + "_" + n); await p.tap("#go"); if (await has("#msg:not([hidden])")) { assert(/press again/.test(await txt("#msg")), t.id + " " + n + ": " + await txt("#msg")); await p.tap("#go"); } }
+        else if (await has("#save")) { if (saves === 0) await shot(t.id + part + "_check"); await p.tap("#save"); saves++; await fits(t.id + part + " result"); if (saves < 2) await p.tap("#go"); }
+        else if (await has("[data-end]")) { await p.waitForTimeout(t.id === "T6" ? 900 : 250); await p.tap("[data-end='0']"); }
+        else if (await has(".pick")) await p.tap(".pick button");
+        else { if (saves === 0) await shot(t.id + part + "_do" + i); await p.tap("#go"); }
+      }
+      assert.strictEqual((await saved(t.id)).filter(r => (r.part || "") === part).length, 2, t.id + part);
+      await shot(t.id + part + "_result");
     }
-    await p.tap("#back");
   }
+  /* the soil sheet grows card by card */
+  await home(); await p.tap("#go_T7"); await fits("T7"); await p.tap("#go"); await p.tap((await has("[data-soil]")) ? "[data-soil]" : "[data-kind=loam_settled]"); await fits("T7 sheet"); assert.strictEqual((await saved("T7")).length, 1);
+  await p.tap("[data-card=Jar]"); await p.tap("#go"); await p.tap("#back"); await p.tap("#back").catch(() => {}); await home(); await p.tap("#go_T7"); assert(/Sand after 1 minute/.test(await txt("#app"))); await shot("T7_jar");
+  await p.tap("[data-card='Tin and oven']"); for (const v of ["400", "50", "700", "600"]) { for (const c of v) await p.tap(`[data-k="${c}"]`); await p.tap("#go"); if (await has("#msg:not([hidden])")) await p.tap("#go"); } await p.tap("#save"); await fits("T7 tin"); assert(/18\.2 % water, 1\.63 g\/mL/.test(await txt("#say")), await txt("#say")); assert.strictEqual((await saved("T7"))[0].changed, "");
+  /* the minus sign, pictures in the wrong order, a second for a no */
+  await p.evaluate(() => { data.draft = null; });
 
-  /* T2: wrong, strange and right numbers */
-  await p.tap("#go_T2");
-  await p.fill("#f_place", "MADE UP garden"); await p.fill("#f_soil_no", "1"); await p.selectOption("#f_soil_kind", "sand_dry");
-  await press("anchor", "the dart, drilled in"); await press("leg", "on, folded on its back");
-  await p.fill("#f_rope_height_cm", "40"); await p.fill("#f_rope_dist_cm", "300"); await p.fill("#f_limit_kg", "4");
-  await p.tap("#save"); assert.match(await p.textContent("#app"), /Not saved yet/); assert.strictEqual((await saved("T2")).length, 0); await shot("T2_missing");
-  await p.fill("#f_peak_kg", "abc"); await p.selectOption("#f_stopped_by", "slid"); await p.tap("#save"); assert.match(await p.textContent("#box_peak_kg"), /Only a number/);
-  await p.fill("#f_peak_kg", "55"); await p.tap("#save"); assert.match(await p.textContent("#box_peak_kg"), /is possible/);
-  await p.fill("#f_peak_kg", "4,9"); await p.tap("#save"); assert.match(await p.textContent("#box_peak_kg"), /over your limit/); await shot("T2_strange");
-  assert.strictEqual((await saved("T2")).length, 0); await p.tap("#save");
-  let r = await saved("T2"); assert.strictEqual(r.length, 1); assert.strictEqual(r[0].peak_kg, "4.9"); assert.strictEqual(r[0].odd_ok, "yes"); assert.strictEqual(r[0].nr, "1");
-  for (const kg of ["1.62", "1,7", "1.55"]) { await p.fill("#f_peak_kg", kg); await p.selectOption("#f_stopped_by", "slid"); assert.match(await p.textContent("#calc"), /Pull: 1\d\.\d N/); await p.tap("#save"); }
-  r = await saved("T2"); assert.deepStrictEqual(r.map(x => x.nr), ["1", "2", "3", "4"]); assert.strictEqual(r[2].peak_kg, "1.7"); assert.match(await p.textContent("#count"), /^4 of 10/); await shot("T2_list");
-  await p.tap("#same summary"); await press("anchor", "plain anchor of the same mass"); assert.match(await p.textContent("#count"), /^0 of 10/);
-  await p.fill("#f_peak_kg", "2.0"); await p.selectOption("#f_stopped_by", "slid"); await p.tap("#save"); r = await saved("T2"); assert.strictEqual(r[4].leg, "none"); assert.strictEqual(r[4].nr, "1");
-  /* arms not down: never over half a kilo */
-  await p.fill("#f_peak_kg", "1.2"); await p.selectOption("#f_stopped_by", "arms_short"); await p.tap("#save"); assert.match(await p.textContent("#box_peak_kg"), /small gear/); await shot("T2_arms");
-  await p.fill("#f_peak_kg", ""); await p.tap("#save"); r = await saved("T2"); assert.strictEqual(r.length, 6); assert.strictEqual(r[5].stopped_by, "arms_short");
-  { const x = p.locator("#list li button", { hasText: /Delete|Really/ }).first(); await x.tap(); await x.tap(); assert.strictEqual((await saved("T2")).length, 5); }
-  /* change, delete */
-  await p.locator("#list li button", { hasText: "Change" }).first().tap(); await p.fill("#f_peak_kg", "2.1"); await p.tap("#save"); r = await saved("T2"); assert.strictEqual(r.length, 5); assert.strictEqual(r[4].peak_kg, "2.1");
-  const del = p.locator("#list li button", { hasText: /Delete|Really/ }).last(); await del.tap(); await del.tap(); assert.strictEqual((await saved("T2")).length, 4);
-  /* files */
-  let [d] = await Promise.all([p.waitForEvent("download"), p.tap("#csv")]); assert.match(d.suggestedFilename(), /^T2_pull_out_\d{4}-\d\d-\d\d\.csv$/);
-  const text = fs.readFileSync(await d.path(), "utf8"), head = fs.readFileSync(path.join(__dirname, "..", "templates", "T2_pull_out.csv"), "utf8");
-  assert(text.startsWith(head)); assert.strictEqual(text.trim().split("\n").length, 5);
-  await p.tap("#csvtext"); assert.strictEqual(await p.inputValue("textarea"), text);
-  await p.tap("#back");
-
+  /* 2. from paper: wrong, strange and right numbers */
+  await ctx.close(); [ctx, p] = await phone(); await p.goto(PAGE);
+  await paper("T2"); await fits("T2 paper");
+  await p.fill("#f_date", "2026-12-20"); await p.fill("#f_place", "MADE UP garden"); await p.fill("#f_soil_no", "1"); await p.selectOption("#f_soil_kind", "sand_dry"); await press("anchor", "the dart, drilled in"); await press("leg", "on, folded on its back");
+  await p.tap("#save"); assert.match(await txt("#app"), /Not saved yet/); assert.strictEqual((await saved("T2")).length, 0); await shot("T2_paper_missing"); await fits("T2 paper, missing");
+  await p.fill("#f_peak_kg", "abc"); await p.selectOption("#f_stopped_by", "slid"); await p.tap("#save"); assert.match(await txt("#box_peak_kg"), /Only a number/);
+  await p.fill("#f_peak_kg", "55"); await p.tap("#save"); assert.match(await txt("#box_peak_kg"), /is possible/);
+  await p.fill("#f_peak_kg", "4,9"); await p.tap("#save"); assert.match(await txt("#box_peak_kg"), /over your limit/); assert.match(await txt("#box_peak5_kg"), /Read it from the film/); assert.strictEqual((await saved("T2")).length, 0); await p.tap("#save");
+  let r = await saved("T2"); assert.strictEqual(r.length, 1); assert.strictEqual(r[0].peak_kg, "4.9"); assert.strictEqual(r[0].odd_ok, "yes"); assert.strictEqual(r[0].nr, "1"); assert.strictEqual(r[0].peak5_kg, ""); assert.strictEqual(r[0].date, "2026-12-20"); assert.notStrictEqual(r[0].entered.slice(0, 10), "2026-12-20");
+  await p.fill("#f_peak5_kg", "1.8"); await p.fill("#f_peak_kg", "1.7"); await p.selectOption("#f_stopped_by", "slid"); await p.tap("#save"); assert.match(await txt("#box_peak_kg"), /never smaller/); await p.tap("#save"); assert.strictEqual((await saved("T2")).length, 1);
+  await p.fill("#f_peak5_kg", "1.5"); await p.fill("#f_slide_mm", "30"); await p.tap("#save"); assert.match(await txt("#box_peak5_kg"), /have to be the same/); assert.strictEqual((await saved("T2")).length, 1);
+  await p.fill("#f_slide_mm", "120"); await okay(); r = await saved("T2"); assert.strictEqual(r.length, 2); assert.strictEqual(r[1].nr, "2");
+  await press("anchor", "the printed plough, same mass"); await p.fill("#f_peak5_kg", "0.6"); await p.fill("#f_peak_kg", "2.0"); await p.selectOption("#f_stopped_by", "moved_60"); await p.fill("#f_slide_mm", "600"); await okay(); r = await saved("T2"); assert.strictEqual(r[2].leg, "none"); assert.strictEqual(r[2].nr, "1");
+  await press("anchor", "the dart, drilled in"); await press("leg", "on, folded on its back"); await p.fill("#f_peak_kg", "1.2"); await p.selectOption("#f_stopped_by", "arms_short"); await p.tap("#save"); assert.match(await txt("#box_peak_kg"), /small gear/); await p.fill("#f_peak_kg", ""); await okay(); r = await saved("T2"); assert.strictEqual(r.length, 4);
+  /* nothing can be deleted; a change keeps the old number; spoiled and back again leaves its trace */
+  await p.tap("#back"); await p.tap("#list li button"); assert.strictEqual(await p.locator("button", { hasText: /delete/i }).count(), 0); await p.tap("#fix"); await p.fill("#f_peak_kg", "0.3"); await okay(); r = await saved("T2"); assert.strictEqual(r[3].changed, "", "an empty field that gets filled is no change");
+  await p.tap("#fix"); await p.fill("#f_peak_kg", "0.4"); await okay(); r = await saved("T2"); assert.match(r[3].changed, /^\d{4}-\d\d-\d\d \d\d:\d\d peak_kg was 0\.3$/);
+  await p.tap("#spoil"); await p.fill("#why", "The rope was caught"); await p.tap("#whygo"); r = await saved("T2"); assert.strictEqual(r[3].left_out, "yes"); assert.strictEqual(r[3].why_left_out, "The rope was caught"); await fits("T2 list");
+  await p.tap("#list li button.out"); await shot("row_spoiled", true); await p.tap("#unspoil"); r = await saved("T2"); assert.strictEqual(r[3].left_out, "no"); assert.match(r[3].changed, /left_out was yes \(The rope was caught\)$/);
   /* T5: speed, pictures in the wrong order; T4: minus sign without a minus key */
-  await p.tap("#go_T5"); await p.fill("#f_place", "MADE UP"); await press("springs", "1"); await press("line", "no"); await press("body", "dummy"); await p.fill("#f_fps", "240");
+  await paper("T5"); await p.fill("#f_place", "MADE UP"); await press("springs", "1"); await press("line", "no"); await press("body", "dummy"); await p.fill("#f_fps", "240");
   for (const [c, f] of [[0, 100], [10, 107], [20, 113], [30, 120], [40, 119], [50, 134]]) await p.fill("#f_f" + c, String(f));
-  await p.tap("#save"); assert.match(await p.textContent("#box_f40"), /after the one before/); await p.fill("#f_f40", "127"); assert.match(await p.textContent("#calc"), /Speed: 4\.\d\d m\/s/); await p.tap("#save"); assert.strictEqual((await saved("T5")).length, 1);
-  await p.tap("#back"); await p.tap("#go_T4"); await p.fill("#f_place", "MADE UP"); await press("springs", "1"); await press("line", "no"); await press("body", "dummy"); await p.fill("#f_start_height_cm", "34");
-  await p.fill("#f_distance_cm", "205"); await p.fill("#f_side_cm", "12"); await p.tap("#box_side_cm .sign"); await p.tap("#save"); assert.strictEqual((await saved("T4"))[0].side_cm, "-12");
-  await p.tap("#back");
-  /* T3 counts through the page, not for each position */
-  await p.tap("#go_T3"); await p.fill("#f_place", "MADE UP"); await p.fill("#f_soil_no", "1"); await p.selectOption("#f_soil_kind", "loam_settled"); await press("how", "laid down by hand");
-  for (const s of ["back", "left", "back"]) { await p.selectOption("#f_start", s); await press("upright", "yes"); await p.tap("#save"); }
-  assert.deepStrictEqual((await saved("T3")).map(x => x.nr), ["1", "2", "3"]); await p.tap("#back"); await shot("9_start_after");
+  await p.tap("#save"); assert.match(await txt("#box_f40"), /after the one before/); await p.fill("#f_f40", "127"); await okay(); assert.strictEqual((await saved("T5")).length, 1); await p.tap("#back"); assert.match(await txt("#say"), /^Your first film shows 4\.\d\d metres a second/);
+  await paper("T4"); await p.fill("#f_place", "MADE UP"); await press("springs", "1"); await press("line", "no"); await press("body", "dummy"); await p.fill("#f_start_height_cm", "34"); await p.fill("#f_distance_cm", "205"); await p.fill("#f_side_cm", "12"); await p.tap("#box_side_cm .sign"); await press("damage", "yes"); await okay(); assert.strictEqual((await saved("T4"))[0].side_cm, "-12");
+  await p.tap("#back"); assert.match(await txt("#app"), /No more shots until it is repaired/); await shot("T4_damage");
+  await p.tap("#go"); await fits("stop first"); await shot("T4_stop"); await p.tap("#newcount"); r = await saved("T4"); assert.strictEqual(r.length, 1); assert.strictEqual(r[0].left_out, "yes"); assert.match(r[0].why_left_out, /count started again/); assert.match(await txt("#app"), /0 of 10/);
 
-  /* everything stays after closing; the JSON goes out and comes in again; a broken file does no harm */
-  [d] = await Promise.all([p.waitForEvent("download"), p.tap("#json")]); const js = path.join(OUT, "MADE_UP_export.json"); await d.saveAs(js);
-  await p.reload(); assert.match(await p.textContent("#store"), /^9 tries are kept/);
-  await p.setInputFiles("#load", js); await p.waitForFunction(() => /9 were here already/.test(document.getElementById("told").textContent));
-  await p.tap("summary"); const w = p.locator("button", { hasText: /Delete everything|Really/ }); await w.tap(); await w.tap(); assert.match(await p.textContent("#store"), /^0 tries/);
-  await p.setInputFiles("#load", js); await p.waitForFunction(() => /^9 tries read in/.test(document.getElementById("told").textContent));
-  const broken = path.join(OUT, "broken.json"); fs.writeFileSync(broken, '{"kit": 3'); await p.setInputFiles("#load", broken); await p.waitForFunction(() => /not a file of this page/.test(document.getElementById("told").textContent));
+  /* 3. files */
+  await home(); await p.tap("#nav_copy"); await p.selectOption("#whatsel", "T2");
+  let [d] = await Promise.all([p.waitForEvent("download"), p.tap("#file")]); assert.match(d.suggestedFilename(), /^T2_pull_out_\d{4}-\d\d-\d\d\.csv$/);
+  const text = fs.readFileSync(await d.path(), "utf8"), head = fs.readFileSync(path.join(KIT, "templates", "T2_pull_out.csv"), "utf8"); assert(text.startsWith(head)); assert.strictEqual(text.trim().split("\n").length, 5);
+  await p.selectOption("#whatsel", "json"); [d] = await Promise.all([p.waitForEvent("download"), p.tap("#file")]); const js = path.join(TMP, "MADE_UP_export.json"); await d.saveAs(js);
+  await p.reload(); assert.match(await txt("h1"), /^6 tries measured/); await p.tap("#nav_copy"); await p.tap("#readin summary"); await p.setInputFiles("#load", js); await p.waitForFunction(() => /6 were here already/.test(document.getElementById("told2").textContent));
+  const broken = path.join(TMP, "broken.json"); fs.writeFileSync(broken, '{"kit": 3'); await p.setInputFiles("#load", broken); await p.waitForFunction(() => /not a text of this page/.test(document.getElementById("told2").textContent));
+  /* two open tabs: none of them wipes the tries of the other */
+  const q2 = await ctx.newPage(); await q2.goto(PAGE); await q2.evaluate(() => { rows("T9").push({ row_id: "other", date: "2026-12-20", note: "MADE UP" }); save(); }); await p.evaluate(() => { rows("T9").push({ row_id: "here", date: "2026-12-20", note: "MADE UP" }); save(); }); assert.deepStrictEqual((await saved("T9")).map(x => x.row_id).sort(), ["here", "other"]); await q2.close();
+  /* the back key of the phone goes one step back, not out of the page */
+  await home(); await p.tap("#go_T9"); await p.goBack(); assert(await has("#nav_home"), "the back key leaves the page"); await ctx.close();
 
-  /* a browser that keeps nothing still works and says so */
-  const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), q = await c2.newPage();
-  await q.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("no"); } }));
-  await q.goto(PAGE); assert.match(await q.textContent("#store"), /does not keep the numbers/); await q.tap("#go_T0"); await q.screenshot({ path: path.join(OUT, "no_storage.png") });
+  /* 4. all result screens, with a lot of numbers */
+  [ctx, p] = await phone(); await p.goto(PAGE); await p.evaluate(m => readIn(JSON.stringify({ kit: "grappstar_testkit", rows: m })), made); await p.reload(); await fits("home, everything"); await shot("all_home", true);
+  for (const t of schema.tests) for (const part of t.parts.length ? t.parts.map(x => x[0]) : [""]) {
+    await home(); await p.tap("#go_" + t.id); if (part) await p.tap("#part_" + part);
+    const n = await p.locator("[aria-label='Which one'] button").count(); if (n) await p.locator("[aria-label='Which one'] button").first().tap();
+    await fits("result " + t.id + part); await shot("all_" + t.id + part, true);
+  }
+  await home(); await p.tap("#nav_sheet"); await fits("sheet, everything"); await shot("all_sheet"); await shot("all_sheet", true); assert(/MADE UP/.test(await txt("#madeup"))); await p.tap("#photo"); await shot("all_photo"); assert(await p.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1), "the photo sheet does not fit on one screen"); await p.tap("#back");
+  await p.tap("#nav_copy"); await p.selectOption("#whatsel", "text"); const words = await p.inputValue("#out"); assert(!/undefined|NaN|\[object|null/.test(words)); if (SHOTS) fs.writeFileSync(path.join(SHOTS, "logbook_all.txt"), words); await ctx.close();
+
+  /* 5. a browser that keeps nothing still works and says so */
+  [ctx, p] = await phone(); await p.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("no"); } }));
+  await p.goto(PAGE); assert.match(await txt("#notkept"), /cannot keep anything here/); await fits("no storage"); await shot("no_storage");
   assert.deepStrictEqual(errs, []);
-  await b.close(); console.log("enter.html: all good, pictures in " + OUT);
+  await b.close(); fs.rmSync(TMP, { recursive: true, force: true }); console.log("enter.html, all tests on a narrow phone: all good.");
 })().catch(e => { console.error(e); process.exit(1); });

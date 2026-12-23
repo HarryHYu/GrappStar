@@ -28,7 +28,7 @@ static const float P_WIPER_BODY_BOX[] = {-38.0f, 84.0f, -40.0f, 40.0f, 56.0f};
 #define P_WIPER_WIRES_GREEN "park switch (never wire it: it may switch +12 V)"
 #define P_LINE_NAME "Dyneema braid 150 lb"
 #define P_LINE_D 1.0f
-#define P_LINE_LENGTH_M 12.0f
+#define P_LINE_LENGTH_M 9.0f
 #define P_LINE_BREAK_N 667.0f
 #define P_BATTERY_CELLS 3
 #define P_BATTERY_V_FULL 12.6f
@@ -130,9 +130,9 @@ static const float P_D51_FOOTPRINT_Y[] = {-83.0f, 196.0f};
 #define P_MAIN_RATIO 2.75f
 #define P_MAIN_MEASURED 0
 // physics results (base/out/d51/physics/d51_physics.json)
-#define P_PHYS_RANGE_M 4.832f
-#define P_PHYS_T_FLIGHT_S 0.886f
-#define P_PHYS_LOOSE_AFTER_LANDING_M 0.82f
+#define P_PHYS_RANGE_M 4.786f
+#define P_PHYS_T_FLIGHT_S 0.883f
+#define P_PHYS_LOOSE_AFTER_LANDING_M 0.81f
 #define P_PHYS_COCK_NM_FULL 3.92f
 #define P_PHYS_PRELOAD_N 20.1f
 #define P_PHYS_SPRING_FULL_N 102.5f

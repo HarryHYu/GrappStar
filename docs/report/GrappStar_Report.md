@@ -534,7 +534,7 @@ All of this is a calculation or a drawing. "No collision" does not mean "ready t
 
 ## 13. Safety
 
-Three drawn springs hold 15 J, and the dart flies with about 6.8 J at 7.3 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with about 500 N, perhaps 640 [S11]. That can break a finger.
+Three drawn springs hold 15 J, and the dart flies with about 6.8 J at 7.3 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with about 400 N, perhaps 510 [S11]. That can break a finger.
 
 1. The launcher counts as loaded from the moment the draw begins. It stays drawn for at most 10 minutes, and not in the sun [S14].
 2. Nobody stands in front, ever, also not when the red bar is in. The free zone is 15 m long and 10 m wide, and 20 m long on a hard floor with three springs. Only the person at the crank is beside the launcher, with a board between them and the springs [S14].

@@ -162,7 +162,7 @@ A 1 kg car with four wheels leaves the robot and drags the line 5 m away. It is 
 
 | | Energy | Turning force needed | Motors | Printed parts (guess) |
 |---|---------------|---------------------|---|----|
-| Today | 18 J in the springs, 8.5 J in the dart | 0.05 to 0.14 N m each drill | 5 | <<PARTS['now'][0]>> |
+| Today | 15 J in the springs, 6.8 J in the dart | 0.05 to 0.14 N m each drill | 5 | <<PARTS['now'][0]>> |
 | 1 | <<i(O['throw_500g'][1])>> J springs, <<i(O['throw_500g'][0])>> J in the air for 4 m | <<f2(O['c1_torque'][0])>> to <<f2(O['c1_torque'][3])>> N m each drill | 6 | 45 |
 | 2, 3 | the same | none | 3 | 18, 22 |
 | 4 | <<i(O['throw_450g'][1])>> J springs, <<i(O['throw_450g'][0])>> J in the air | small screw, <<to(O['torque_c4'],f2)>> N m | 4 | 28 |

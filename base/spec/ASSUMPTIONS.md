@@ -114,8 +114,8 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 |---|---|---|---|---|
 | 1 fit test | 122 g | 45 g |  | 6 h, 2 plates |
 | 2 motor | 494 g | 180 g |  | 19 h, 5 plates |
-| 3 winch by hand | 347 g | 179 g | 5 g | 17 h, 4 plates |
-| 4 launcher | 2538 g | 446 g | 46 g | 87 h, 8 plates |
+| 3 winch by hand | 346 g | 179 g | 5 g | 17 h, 4 plates |
+| 4 launcher | 2537 g | 446 g | 46 g | 87 h, 8 plates |
 | 5 all together | 945 g | 42 g |  | 26 h, 5 plates |
 | **Everything** | **4.4 kg** | **892 g** | **51 g** | **156 h** |
 <!-- plates:end -->

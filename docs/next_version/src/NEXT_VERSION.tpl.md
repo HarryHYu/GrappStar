@@ -7,7 +7,7 @@
 > | **2 to 5 kg** (first one to build for) | **0.8 kg** | **50 N** on level dry sand | 12 cm | SYSTEM_SUM.md |
 > | 17 kg | 2 kg | 150 N | 12 cm | this one |
 >
-> **Added 23 December 2026, third version of SYSTEM_SUM.md:** for 2 to 5 kg the light launcher as drawn throws 2.1 m and leaves 0.76 m of way (0.32 m after a short throw). Its 104 g scoop holds about 30 N, not 50. So it is for 2 and 3 kg on level sand, if turning wheels need less than about 0.7 and 0.5 of the weight. **Uphill nothing light works in the sums.** The wheel test comes first: [wheel_test/WHEEL_TEST.md](wheel_test/WHEEL_TEST.md).
+> **Added 23 December 2026, third version of SYSTEM_SUM.md:** for 2 to 5 kg the light launcher as drawn throws 2.1 m and leaves 0.76 m of way (0.32 m after a short throw). Its 104 g scoop holds about 30 N (0 to 55), not 50. So it is for 2 and 3 kg on level sand, if turning wheels need less than about 0.7 and 0.5 of the weight. **Uphill nothing light works in the sums.** The wheel test comes first: [wheel_test/WHEEL_TEST.md](wheel_test/WHEEL_TEST.md).
 >
 > Three things here were wrong or are out of date, and are marked where they stand: the drag of dead wheels (section 2), the points as a way to choose (section 5) and the order of the tests (section 7). Where the two papers differ about need, **SYSTEM_SUM.md is right**.
 
@@ -16,7 +16,7 @@
 ## 1. The answer first
 
 - **A 2 kg set that holds about 150 N looks possible on paper, but not in every soil, and not by making the present dart a bit better.** Three things must change: the anchor goes about 6 times deeper, the line leaves the robot near the ground, and one big motor becomes two small ones.
-- **The choice is open.** Corrected on 24 December 2026: the first version of this study gave the screw a clear lead. It counted 1.24 kg for it. Its drawing then came to 1.6 kg. On paper the two paths below are level. The weekend tests decide, and three teams are designing anchors now.
+- **The choice is open.** Corrected on 24 December 2026: the first version of this study gave the screw a clear lead. It counted 1.24 kg for it. Its drawing then came to 1.6 kg. On paper the two paths below are level. The tests in section 7 decide. (Three teams have drawn anchors since then, the joint one is `one_scoop`.)
 - **Path A: stop throwing the strong anchor. The robot sets it.** A screw, 30 cm long, is turned in by a motor on the robot, while the robot still stands on good ground. It pulls on it as a test, drives on and pays out line. If it gets stuck, it winds itself back. Weight about <<f1(KG['c6'])>> kg. Best estimates: <<b_('c6','loam')>> N in settled garden soil, <<b_('c6','damp')>> N in damp sand, <<b_('c6','bed')>> N in a dug bed, <<b_('c6','dry')>> N in dry sand. The ranges are wide (section 4).
 - **Its weak side, plainly:** it only helps a robot that set it before. A robot that is already stuck needs step two, the same screw on a short rail (about <<f1(KG['c7'])>> kg).
 - **Path B: throw a plough.** No motor, no battery in it. 0.5 kg, light thrower, <<f1(KG['c2'])>> kg in all. In dry sand it is the best thing we know. In garden soil nobody knows.
@@ -247,7 +247,7 @@ With 38 N everything together may weigh <<f1(O['total_on_slope_38N'])>> kg on th
 
 ## 7. The road, with stop rules
 
-> **Order changed on 23 December 2026, the same in both papers.** First **test 4, in dry sand, with a box or cart of 3 to 5 kg**, wheels blocked and then turning slowly (`which_ground/SAND_DAY.md`): it decides whether any of this works. Second **test 1**, the stick, and the small screw beside it. Third **test 3**, with the scoop of `one_scoop` first. Fourth **test 5**, the talks. **Test 2**, the 25 cm screw, only if a 17 kg robot is really the goal. Tests 6 to 8 after that. The numbers in the table keep their old places.
+> **Order changed on 23 December 2026, the same in both papers.** First **test 4, in dry sand, with a box or cart of 3 to 5 kg**, wheels blocked and then free to roll (`which_ground/SAND_DAY.md`; wheels that a motor turns slowly come after that, no sheet yet): it decides whether any of this works. Second **test 1**, the stick, and the small screw beside it. Third **test 3**, with the scoop of `one_scoop` first. Fourth **test 5**, the talks. **Test 2**, the 25 cm screw, only if a 17 kg robot is really the goal. Tests 6 to 8 after that. The numbers in the table keep their old places.
 
 Write the prediction down first. Test at the same spot on the same day. Glasses on, nobody in line with the rope.
 

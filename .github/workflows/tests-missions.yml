@@ -1,0 +1,84 @@
+# The 23 whole missions with all three programs together. Starts when a program in the folders below changes, not for a text. See tests.yml.
+name: Whole missions
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dart-v1, main]
+    paths:
+      - firmware/**
+      - jetson/**
+      - systest/**
+      - base/spec/**
+      - base/out/d51/physics/**
+      - '!**.md'
+      - .github/workflows/tests-missions.yml
+  pull_request:
+    paths:
+      - firmware/**
+      - jetson/**
+      - systest/**
+      - base/spec/**
+      - base/out/d51/physics/**
+      - '!**.md'
+      - .github/workflows/tests-missions.yml
+
+permissions:
+  contents: read
+
+# one run at a time for each branch: a run that has started is finished, and of the pushes that wait only the newest is tested
+concurrency:
+  group: missions-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  OMP_NUM_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  ROVER_PACKAGES: numpy==1.26.4 opencv-python-headless==4.11.0.86 pyserial==3.5 pytest==9.0.2     # the rover's computer has Python 3.10 and numpy 1
+
+jobs:
+  whole:
+    name: Whole missions, part ${{ matrix.part }} of 8
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            base/out/d51/physics
+            base/spec
+            firmware
+            jetson
+            systest
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+      - run: pip install -q $ROVER_PACKAGES
+      # what systest/batch.sh does, but only every eighth mission, three at the same time. A new mission joins by itself
+      - name: Play the missions, all three programs together
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          python3 -c "import sys; sys.path.insert(0, 'systest'); import harness; harness.build()"
+          names=$(python3 systest/harness.py --list | cut -d' ' -f1 | awk -v p="$PART" 'NR % 8 == p % 8')
+          test -n "$names"
+          play() { python3 systest/harness.py --scenario "$1" > "$RUNNER_TEMP/$1.log" 2>&1 && touch "$RUNNER_TEMP/$1.ok"; }
+          for m in $names; do play "$m" & sleep 5; done
+          wait
+          bad=0
+          for m in $names; do
+            if [ ! -e "$RUNNER_TEMP/$m.ok" ]; then
+              # The missions run against the clock, and the launcher stops by itself when the computer is silent for 1.25 seconds. That can
+              # happen here when three of them need the processor at once. So a mission that fails is played once more, alone.
+              echo "::group::$m, first try, beside others"; cat "$RUNNER_TEMP/$m.log"; echo "::endgroup::"
+              if play "$m"; then echo "::warning::$m failed beside two others and passed alone"
+              else bad=1; echo "::group::$m, second try, alone"; cat "$RUNNER_TEMP/$m.log"; echo "::endgroup::"; fi
+            fi
+            grep -E "^  (PASS|FAIL) " "$RUNNER_TEMP/$m.log" || echo "  FAIL  $m (no result)"
+          done
+          exit $bad

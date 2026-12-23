@@ -81,9 +81,12 @@ Date, moist or dry: ______________________ Which drill (1 or 2 dents): ______ Po
 |  | upright | 1 kg | 1 kg | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
 |  | leaning | 212 g | 150 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
 |  | leaning | 424 g | 300 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
+| **Long turn,** ordinary ground | upright | 150 g | 150 g | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> |
 
 Date, moist or dry: ______________________ How many days since rain: ______ Point broken? ____
 
 YES and NO mean the same as on page 1. Write the numbers as you read them, take off the start later at home.
+
+**The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 0 % of tries after 40 and after 90 turns (first team), or in 83 % and 86 % (second team; corrected before any try, first version 62 and 76 %).*
 
 **Good to know.** The drill can still wobble about 2 degrees in the tube. Leaning, rubbing in the tube takes up to 6 % of the push. The dart itself starts even flatter, at about 20 degrees: the guide cannot do that, so keep the "flat" lines of page 1.

@@ -187,6 +187,7 @@ struct JOut {
     raw(t);
   }
   void integer(const char* k, long v) { keyRaw(k); char t[24]; snprintf(t, sizeof t, "%ld", v); raw(t); }
+  void uinteger(const char* k, unsigned long v) { keyRaw(k); char t[24]; snprintf(t, sizeof t, "%lu", v); raw(t); }   // long is 32 bit on the board: the clock went negative after 24.8 days
   void boolean(const char* k, bool v) { keyRaw(k); raw(v ? "true" : "false"); }
   void null(const char* k) { keyRaw(k); raw("null"); }
   void obj(const char* k) { keyRaw(k); raw("{"); first = true; }

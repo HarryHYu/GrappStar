@@ -13,6 +13,7 @@
 #include <Preferences.h>
 #include <esp_system.h>
 #include <esp_task_wdt.h>
+#include <soc/gpio_reg.h>
 #include <esp_idf_version.h>
 #if __has_include(<esp_random.h>)
 #include <esp_random.h>
@@ -71,6 +72,13 @@ void hwOut(const char* line) {
 }
 uint32_t hwRand() { return esp_random(); }
 
+// #define HANG_TEST 1      // BENCH_TEST.md part 1, step 10b, only with the bare motor: take the two slashes away, flash, test, put them back, flash again
+// ---- a hang or a crash: the reset that follows is a CPU reset, the pins and the PWM keep their last value through it (about 1 to 2 s
+// with the core dump and the boot). So the bridge is switched off right here, before the panic code runs
+static void IRAM_ATTR bridgeOff() { REG_WRITE(GPIO_ENABLE_W1TC_REG, (1u << PIN_REN) | (1u << PIN_LEN)); REG_WRITE(GPIO_OUT_W1TC_REG, (1u << PIN_REN) | (1u << PIN_LEN)); }
+extern "C" void IRAM_ATTR esp_task_wdt_isr_user_handler(void) { bridgeOff(); }
+static void IRAM_ATTR onPanic(arduino_panic_info_t*, void*) { bridgeOff(); }
+
 // ---------------------------------------------------------------- tick task
 volatile uint32_t loopBeat = 0;                         // millis() of the last pass of loop()
 void tickTask(void*) {
@@ -82,6 +90,9 @@ void tickTask(void*) {
     // the loop reads the USB port: if it hangs, no "stop" can arrive any more
     if (B.moving() && (int32_t)(now - loopBeat) > 2500) B.linkLost();
     B.tick(now);
+#ifdef HANG_TEST
+    { static uint32_t runT = 0; if (!B.w.running()) runT = now; else if (now - runT > 1000) for (;;) {} }   // one second into any run: hang on purpose
+#endif
     xSemaphoreGive(mtx);
     esp_task_wdt_reset();
     vTaskDelayUntil(&last, pdMS_TO_TICKS(5));
@@ -101,6 +112,7 @@ const char* resetName() {
 
 bool pwmOk = true;
 void setup() {
+  set_arduino_panic_handler(onPanic, nullptr);
   // motor safe before anything else: PWM low, enables low (10 k pull-downs hold them low during reset)
   pwmOk &= pwmAttach(PIN_RPWM, 0); pwmOk &= pwmAttach(PIN_LPWM, 1); hwWiper(0, 0);
   pinMode(PIN_REN, OUTPUT); pinMode(PIN_LEN, OUTPUT); digitalWrite(PIN_REN, LOW); digitalWrite(PIN_LEN, LOW);
@@ -179,7 +191,7 @@ void handleLine() {
   if (lineOver) snprintf(rep, sizeof rep, "{\"id\":null,\"ok\":false,\"err\":\"TOO_LONG\"}");
   else { B.evDrops = ringDrops; B.handleLine(line, lineLen, rep, sizeof rep); }   // status reports dropped events
   xSemaphoreGive(mtx);
-  writeLine(rep, 1000);                                // the reply first, then any event the command raised
+  writeLine(rep, 50);                                // the reply first, then any event the command raised
   drainEvents();
 }
 

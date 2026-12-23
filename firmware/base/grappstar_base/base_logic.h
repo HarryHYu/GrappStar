@@ -20,7 +20,7 @@
 
 namespace gb {
 
-#define GB_FW_VERSION "base-3.0.4"
+#define GB_FW_VERSION "base-3.0.5"
 
 enum Fault { F_NONE, F_STALL, F_OVERCURRENT, F_ANGLE_SENSOR, F_SWITCH_DISAGREE, F_BROWNOUT, F_BAD_STATE, F_DART_STUCK, F_CURRENT_SENSOR };
 static const char* const FAULT_NAME[] = {nullptr, "STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT",
@@ -168,7 +168,7 @@ struct Base {
   // ================================================================== events and faults
   void emit(const char* line) { if (io.out) io.out(line); }
   void evSimple(const char* name) { char b[96]; snprintf(b, sizeof b, "{\"evt\":\"%s\",\"t\":%lu}", name, (unsigned long)now); emit(b); }
-  void evBegin(JOut& o, const char* name) { o.open(); o.str("evt", name); o.integer("t", (long)now); }
+  void evBegin(JOut& o, const char* name) { o.open(); o.str("evt", name); o.uinteger("t", (unsigned long)now); }
   void evEnd(JOut& o) { o.close(); emit(o.bad ? "{\"evt\":\"OVERFLOW\"}" : o.b); }
   void evAborted(const char* what, const char* why) {
     JOut o(evBuf, sizeof evBuf); evBegin(o, "ABORTED"); o.str("what", what); o.str("why", why); evEnd(o);
@@ -186,7 +186,7 @@ struct Base {
     if (phase == PH_FIRING) phase = PH_COCKED;                 // not released yet: still drawn
     else if (phase == PH_RESETTING) {                        // released: the big gear is in its gap, unless it ran on
       m.setSlack(0);                                         // into the next draw (open right after the shot is the rebound)
-      if (fitted(SW_HOME) && !closed(SW_HOME) && now - releaseT > 1000) { phase = PH_COCKED; cockKnown = false; takenUp = false; }
+      if (m.cock < c.releaseDeg + (weak() ? 999 : 60) || (fitted(SW_HOME) && !closed(SW_HOME) && now - releaseT > 1000)) { phase = PH_COCKED; cockKnown = false; takenUp = false; }
       else { phase = PH_REST; if (cockKnown) m.setCock(m.cock - c.cycleDeg); }
     }
     if (countLost) {                                         // how much line the last step made loose is not known either
@@ -470,7 +470,9 @@ struct Base {
     // little now, not at rest (it stayed "at rest" and every further cock was refused with SWITCH_DISAGREE)
     if (phase == PH_REST && !w.running() && state != S_COCK && state != S_FIRE && fell(SW_HOME) && m.dir == c.cockDir && now - w.stopT < 500) {
       seatLeadCheck();
-      m.setCock(c.homeOpenDeg + sinceEdge(SW_HOME, c.cockDir)); cockKnown = true; phase = PH_COCKING; segCock0 = 0; dirty = true;
+      if (cockKnown && fabsf(m.cock - c.homeOpenDeg) > c.homeWinDeg) { phase = PH_COCKED; cockKnown = false; slackUnknown(); }
+      else { m.setCock(c.homeOpenDeg + sinceEdge(SW_HOME, c.cockDir)); cockKnown = true; phase = PH_COCKING; }
+      segCock0 = 0; dirty = true;
     }
     // SW_HOME closing while the count says drawn and no fire runs: the spring cannot let go by itself (worm and
     // backstop), so the contact is lying; trust the count, never cock or fire on it
@@ -686,6 +688,7 @@ struct Base {
     }
     if (!strcmp(what, "factory")) {                           // bench settings back to the params defaults; tension not calibrated
       if (moving() || state == S_HOLD) return "BUSY";
+      if (phase != PH_REST) return "NOT_AT_REST";
       Cfg d0; c.kNperA = d0.kNperA; c.tensOffsetN = d0.tensOffsetN; c.freeA = d0.freeA; c.limitN = d0.limitN; c.tripA = d0.tripA;
       c.cockTripA = d0.cockTripA; c.towTripA = d0.towTripA; c.vbatLow = d0.vbatLow; c.cockStopDeg = d0.cockStopDeg; c.takeupN = d0.takeupN;
       c.springs = d0.springs; applySprings(); applyFree();
@@ -808,7 +811,7 @@ struct Base {
     r.boolean("ok", err == nullptr);
     if (err) r.str("err", err);
     if (tokOut) { r.integer("token", (long)tok); r.integer("valid_ms", (long)c.armMs); }
-    if (!err && !strcmp(cmd, "ping")) { r.str("fw", GB_FW_VERSION); r.integer("t", (long)now); }
+    if (!err && !strcmp(cmd, "ping")) { r.str("fw", GB_FW_VERSION); r.uinteger("t", (unsigned long)now); }
     if (extra) statusFields(r);
     r.close();
     if (r.bad) {                                     // too long (a very long string id): id, ok and err only
@@ -1043,10 +1046,10 @@ struct Base {
   // than one cock step of loose line, and each is wound in, until SW_HOME says the carriage flew
   bool resetEnd = false, plateauFelt = false; uint32_t lostT = 0, loadT = 0;
   void tickFire() {
-    if (now - opT > c.fireMaxMs) { if (phase == PH_FIRING) cockKnown = false; raise(F_BAD_STATE, "fire cycle took too long"); return; }
+    if (now - opT > c.fireMaxMs) { if (phase == PH_FIRING) cockKnown = seatedAtCock = false; raise(F_BAD_STATE, "fire cycle took too long"); return; }
     if (phase == PH_FIRING) {
       if (rose(SW_HOME)) { released(); return; }                // the last tooth let the rack go: carriage home = shot
-      if (steps > c.maxSegments || (lostT && now - lostT > 600)) { cockKnown = false; raise(F_BAD_STATE, "no release seen (SW_HOME did not close)"); return; }
+      if (steps > c.maxSegments || (lostT && now - lostT > 600)) { cockKnown = seatedAtCock = false; raise(F_BAD_STATE, "no release seen (SW_HOME did not close)"); return; }
       if (lostT) return;
       if (segDir == c.reelDir) { if (takeUp()) startSeg(c.cockDir); return; }
       w.want(c.cockDir, forwardDuty(true));

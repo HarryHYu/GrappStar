@@ -277,7 +277,7 @@ The programs were tested against simulated machines: another program plays the m
 
 | Test | Result | Source |
 |---|---|---|
-| Launcher program 3.0.4, logic checks | 596 of 596 passed | [S17] |
+| Launcher program 3.0.5, logic checks | 606 of 606 passed | [S17] |
 | Launcher program, random orders, broken contacts and power cuts: 497 simulated hours, 7,600 shots | one shot with 15 mm of loose line, where the test allows 11.5 mm; nothing else | [S17] |
 | Dart program 4.6, four test sets | 364 of 364, 16 of 16, 10 of 10, 12 of 12 | [S18] |
 | Program on the Jetson | 467 of 467 fast tests, 19 of 19 slow tests | [S19] |
@@ -543,7 +543,7 @@ This has to be said plainly. **Most of the drawings, the programs, the simulatio
 What this means for the reader:
 
 - Reviews by the same kind of tool share the same blind spots. The two motors drawn turned by 90 degrees passed several checks. Only photographs of the real motors showed the fault.
-- A result such as "596 of 596" shows that the program does what its tests ask. The same tool wrote both.
+- A result such as "606 of 606" shows that the program does what its tests ask. The same tool wrote both.
 - An AI tool can state a wrong number with great confidence. So every number here has a source, and real tests count more than any table in this report.
 
 **[GAP: in the student's own words. Which ideas were mine? Which decisions did I make, and why? What did I build with my own hands, and what went wrong? What can I explain without help? Where did I disagree with the tool, and who was right?]**

@@ -1,6 +1,6 @@
 # GrappStar base station protocol (contract C1)
 
-Firmware `base-3.0.4` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
+Firmware `base-3.0.5` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
 motor drive D53, launcher D54). This file is the contract the Jetson program is written against. Section 10 lists what
 changed from `base-2.0.0`.
 
@@ -165,7 +165,7 @@ toward the rover while its arms swing down.
 |---|---|
 | `state` | `IDLE`, `READY` (idle, drawn, line wound in), `COCK`, `FIRE` (also the run back to rest), `REEL`, `TOW`, `RETRIEVE`, `CREEP`, `HOLD`, `JOG`, `FAULT` |
 | `phase` | `REST`, `COCKING` (partly drawn), `COCKED`, `FIRING`, `RESETTING` |
-| `cock_deg` | how far the big gear is drawn, degrees from rest (stops at 411, with one spring or rubber bands at 394; release at 431.9). `null` when not known. The count may run ahead of the truth (up to about 70 degrees), never behind |
+| `cock_deg` | how far the big gear is drawn, degrees from rest (stops at 411, with one spring or rubber bands at 394; release at 431.9). `null` when not known. The count may run ahead of the truth (up to about 70 degrees, with one spring or rubber bands 90), never behind |
 | `wiper_deg` | main shaft angle, counts on over many turns, FORWARD positive |
 | `rpm`, `amps` | main shaft speed (signed) and motor current |
 | `line_m` | line out, estimated. `null` after a shot until `set line_m` or `SEATED` |
@@ -234,8 +234,8 @@ says that the carriage flew.
 - If the motor still pulls after the "shot", there was none (the contact lied): the launcher counts as still drawn.
 - Host watchdog: with `host_timeout_s` above 0, no line from the Jetson for that long while the motor runs means stop.
   The Jetson program always sets it to 2.5 s.
-- If the part of the program that reads the USB port hangs for 2.5 s, the motor stops. If the control loop hangs for 0.6 s,
-  the board restarts and the motor is off.
+- If the part of the program that reads the USB port hangs for 2.5 s, the motor stops. If the control loop hangs for 0.6 s
+  or the program crashes, the motor is switched off first and then the board restarts.
 
 ### Current limits
 
@@ -269,6 +269,12 @@ current looks like a tight line. Look at the line, then `clear`. If it is free: 
 A fault stops the motor at once and uses up the token. What the launcher is afterwards follows from the contacts and the count:
 when in doubt it counts as drawn with the angle unknown. Then `cock` only winds the line in, it never draws further, and the
 way out is a shot. Look, `clear`, repeat the action.
+
+After "no release seen" or "fire cycle took too long" the base no longer believes that a dart is in the launcher: `arm` answers
+`NOT_SEATED`. **Go and look.** Has it flown, with the carriage at the front: `cal rest`, `clear`, and repair the contact on the right-hand lever.
+Is it still drawn with the dart in it: `clear`, `cock`, `cal seated`, then `arm` and `fire`.
+
+A `stop` in the first half second after a real shot also ends in doubt (with one spring or rubber bands until the big gear is back at rest): fault `SWITCH_DISAGREE`, look, `cal rest`, `clear`.
 
 ## 7. Calibration and settings
 
@@ -348,6 +354,10 @@ In the last case the only way out is a shot: `cock` (winds the line in), look at
 area with the line tied on, `arm`, `fire`. It may take up to two minutes until the shot.
 
 ## 10. Changes
+
+`base-3.0.5`: a contact at the front that flickers shut during `fire`, followed by `stop`, could make the base believe the drawn launcher was at rest, and the
+next `cock` fired it. After a shot that the base could not see, a second `fire` with an empty launcher was possible. Both are closed. A hang or a crash
+now switches the motor off at once and not only after the restart. Replies wait at most 50 ms for a host that does not read. `cal factory` only at rest.
 
 `base-3.0.4`: a `stop` just before the first tooth takes the carriage no longer blocks the next `cock` (it was refused with `SWITCH_DISAGREE`). New
 angles for the launcher D59: `SW_HOME` opens at 13.5 degrees (was 9), release at 431.9 (was 432.7).

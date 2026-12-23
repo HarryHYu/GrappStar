@@ -13,7 +13,7 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
 - The mission page (`out/system/sim.html`, `python -m tools.system_sim`, page only: `--page-only`) shows the present base and dart v37 as a film with plain words.
 
 - D59 (a second independent review, `REVIEW_D58.md`): screws instead of bits of filament everywhere but in the fuse (57 screws, 20 inserts), more play in every gear, bumpers 3 mm longer so that the first
-  tooth always finds its gap, rail on wider feet, a ramp for the dart that comes home, 9 m of line. Firmware base-3.0.4.
+  tooth always finds its gap, rail on wider feet, a ramp for the dart that comes home, 9 m of line. Firmware base-3.0.5.
 - Print files for Harry: `base/print_sets` (`python -m tools.print_sets`): five sets on as few plates as possible, a picture with names for every plate. The stages stay the way to test.
 
 ## What comes next
@@ -44,7 +44,7 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
 | Dart on its seat (`tools/dart_seat.py`) | touches the yoke behind and below within 0.1 mm, 0.4 mm play at most to the sides, free upward |
 | STEP files | 93 of 94 valid; the invalid one is `launch_dart`, the picture of the dart in the launcher model (the dart's own STEP files are valid) |
 | The gear stand under load (`physics/stand_lean.py`) | leans 0.5 mm at a 50 N pull (limit 0.8), 2.3 mm when the fuse breaks (limit 3.5) |
-| Firmware (`firmware/base/test/run_tests.sh`) | 596 of 596, fuzz run without a finding |
+| Firmware (`firmware/base/test/run_tests.sh`) | 606 of 606, fuzz runs with 3, 2 and 1 springs without a finding |
 | Tests of the parts and tools (`cad/parts/test_launch*.py`, `tools/tests`, without `GRAPPSTAR_BUILD`) | 202 passed, among them the way from drawn photos to the finished cover and disc |
 | Drill guide on the disc, test arm on the shaft at every angle, red bar in both windows at every place where the base may stop a draw (`tools/tests/test_stage_parts.py`) | no contact |
 | Fuse pins with 40 mm (3.2 mm out on both sides), motor turning | 3.5 mm from the main gear, nothing else near; pliers reach every end at every angle, along the pin or from the side |

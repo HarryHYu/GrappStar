@@ -1,6 +1,6 @@
 # Base station calibration
 
-Firmware `base-3.0.4`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
+Firmware `base-3.0.5`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
 motor, the rest in the assembled base. In this order, because each one uses the ones before.
 
 - Commands go into the Arduino Serial Monitor (line ending "Newline"), or on the Jetson into `python3 -m grappstar base console`
@@ -75,7 +75,7 @@ goes tight with a jerk, and the numbers come out wrong.
    `{"id":7,"cmd":"tow","max_n":25}`. At `LIMIT` write down its `tension_n` and what the scale shows. The gearbox holds the line, so there is time.
 5. Step 4 three times, always from a loose line. Each time work out: scale in kg x 9.81 / `tension_n`. Take the middle one of the three.
 6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 15.4 x 0.89 = 13.7. `stop`, then
-   `{"id":8,"cmd":"set","key":"k_n_per_a","val":16.8}`.
+   `{"id":8,"cmd":"set","key":"k_n_per_a","val":13.7}` (your number, not this one).
 7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
 8. `stop`, free the drum, untie the scale, `set require_seated true`.
 
@@ -90,7 +90,7 @@ motor early. With one spring more, put it back to 8 first.
 ## 6. The draw and the shot
 
 - `COCKED` shows `cock_deg` about 411 (394 with one spring). Look at the carriage: drawn back about 23 cm, the rack still well in the big gear's teeth. The real
-  position may be up to 70 degrees less than the count, never more. If it looks too close to letting go, lower the stop:
+  position may be up to 70 degrees less than the count (with one spring or rubber bands up to 90), never more. If it looks too close to letting go, lower the stop:
   `{"id":1,"cmd":"set","key":"cock_stop_deg","val":395}`.
 - `READY` should say `"taut":true` when a dart is tied on. False: the line was still loose, look at it, then `cock` once more.
 - `FIRED` shows `cock_deg` between about 430 and 500. Write down a few.

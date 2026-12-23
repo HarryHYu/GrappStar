@@ -1,9 +1,9 @@
-# Base firmware report (base-3.0.4, params 1.10.0-D51, 23 Dec 2026)
+# Base firmware report (base-3.0.5, params 1.10.0-D51, 23 Dec 2026)
 
 How it was tested, what was decided, what is still a guess. The documents to work with are README.md (first flash), WIRING.md,
 BENCH_TEST.md, CALIBRATION.md and PROTOCOL.md. Older reports (D50, base-2.0.0) are in git history.
 
-On real hardware so far: base-2.0.0 ran on the bare ESP32-S3 board on 12 Dec 2026 (USB link, commands, telemetry). base-3.0.4
+On real hardware so far: base-2.0.0 ran on the bare ESP32-S3 board on 12 Dec 2026 (USB link, commands, telemetry). base-3.0.5
 has never run on a board, and no version has ever driven the motor.
 
 ## Tests (on a PC)
@@ -11,7 +11,7 @@ has never run on a board, and no version has ever driven the motor.
 | What | Result |
 |---|---|
 | Generator of `params_gen.h` | 21 of 21 |
-| Logic checks against a model of motor, springs, line and contacts | 596 of 596, the same with a lighter and a heavier motor shaft (20 and 50 ms instead of 30) |
+| Logic checks against a model of motor, springs, line and contacts | 606 of 606, the same with a lighter and a heavier motor shaft (20 and 50 ms instead of 30) |
 | Fuzz: random commands, broken contacts, wrong calibration, power cuts, lost links | 150 runs of 300 commands and 100 runs of 400 in every test run; once more with 1500 and 1000 new ones for version 3.0.3 (497 hours, 7600 shots): one shot with 15 mm of loose line, where 11.5 is the test's limit (the mechanism began to bind while the base stood drawn, and the power was cut twice). Nothing else |
 | Random mechanisms: every spring, friction, motor and gear number off by up to 30 % | see below |
 | Compile for the ESP32-S3 DevKitC-1 (esp32 core 3.3.12, USB CDC On Boot enabled) | 375,773 bytes (28 %), RAM 32,152 bytes (9 %), no warnings |
@@ -28,7 +28,7 @@ Random mechanisms, 1000 builds per line, with friction in the assembled base. "T
 | 0 (rubber bands), taught | 0 to 1.2 N m | 1000 | 1000 | 37 s, 110 s |
 | 0 (rubber bands), not taught | 0 to 1.2 N m | 1000 | 996, four gave up after 120 s | 49 s, 114 s |
 
-(Made with `base-3.0.1`. In 1000 other builds each with 3 and with 2 springs, where the current reading was wrong as well, `base-3.0.1` and `base-3.0.4`
+(Made with `base-3.0.1`. In 1000 other builds each with 3 and with 2 springs, where the current reading was wrong as well, `base-3.0.1` and `base-3.0.5`
 did exactly the same: 978 and 965 shots, the rest stopped with a fault, and one launcher with 2 springs let go during the draw.)
 
 In the table no launcher let go during the draw. At most 17 mm of loose line in the draw and 12 mm at the shot. With the wrong number of springs set (one

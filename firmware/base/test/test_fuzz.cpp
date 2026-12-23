@@ -40,6 +40,7 @@ void logl(const std::string& s) {
   if (verbose) printf("  %s\n", l.c_str());
   logRing.push_back(l); if (logRing.size() > 30) logRing.pop_front();
 }
+int nSprings = getenv("SPRINGS") ? atoi(getenv("SPRINGS")) : 0;   // how many springs are on (0 = the three of the parameters); "cal factory" is then left out: it would set 3 again
 uint32_t pendingAdvance = 0;              // time advances are folded into one log line
 void flushAdvance() { if (pendingAdvance) { char b[48]; snprintf(b, sizeof b, "+%u ms", (unsigned)pendingAdvance); pendingAdvance = 0; logl(b); } }
 
@@ -54,7 +55,7 @@ int stepNow = 0;
 void violation(const std::string& kind0, const std::string& detail) {
   bool proto = kind0.rfind("BAD_", 0) == 0 || kind0.rfind("ID_", 0) == 0 || kind0.rfind("REPLY_", 0) == 0;
   // never excused by a hazard: a fire or a creep nobody asked for, the winch clutched in at the shot, a motor in a resting state
-  if (kind0 == "COLLAR_IN_AT_SHOT" || kind0 == "FIRE_WITHOUT_TOKEN" || kind0 == "CREEP_WITHOUT_COMMAND" || kind0 == "MOTOR_IN_REST_STATE") proto = true;
+  if (kind0 == "COLLAR_IN_AT_SHOT" || kind0 == "FIRE_WITHOUT_TOKEN" || kind0 == "CREEP_WITHOUT_COMMAND" || kind0 == "MOTOR_IN_REST_STATE" || kind0 == "SHOT_OUTSIDE_FIRE") proto = true;
   std::string kind = kind0 + (tags.empty() || proto ? "" : " [hazard]");
   Kind& k = viol[kind];
   k.count++;
@@ -333,7 +334,7 @@ std::string randomCommand() {
       return obj("jog", {{"motor", pr(0.8) ? std::string() : strJson({"wiper", "drum"})},
                          {"dir", pr(0.7) ? std::string(pr(0.5) ? "1" : "-1") : numJson(-1, 1)}, {"ms", pr(0.3) ? std::string() : numJson(0, 1500)}});
     case 16: {
-      std::string w = strJson({"current", "free", "factory", "rest", "seated", "tare", "aim", "decock"});
+      std::string w = nSprings ? strJson({"current", "free", "rest", "seated", "tare", "aim", "decock"}) : strJson({"current", "free", "factory", "rest", "seated", "tare", "aim", "decock"});
       std::vector<std::pair<std::string, std::string>> kv = {{"what", pr(0.05) ? std::string() : w}};
       if (w == "\"rest\"" && pr(0.05)) { kv.push_back({"force", "true"}); }
       return obj("cal", kv);
@@ -379,6 +380,7 @@ void buildBase() {
   B->saveAck = true;                       // like the sketch: the motor waits for the flash write (acked 20 ms later in tick())
   B->w.c.ampsPerVolt = (float)S.isAmpsPerVolt;
   B->restoreTun(tunHas ? &tunStore : nullptr);
+  if (nSprings) { B->c.springs = (float)nSprings; B->applySprings(); }
   B->begin(S.t);
   B->restore(S.nvsHas ? &S.nvs : nullptr);
   fireAuth = creepAuth = false;
@@ -391,7 +393,7 @@ void powerCut() {
   run(100);
 }
 void freshRig() {
-  S = Sim(); S.rnd = seedNow; S.camOff = (seedNow * 37) % 60;
+  S = Sim(); S.rnd = seedNow; S.camOff = (seedNow * 37) % 60; if (nSprings) S.setSprings(nSprings);
   if (seedNow % 4) {                       // 3 of 4 seeds: a mechanism and a motor as they may really come out
     S.playDeg = rd(34.5, 37.5); S.lockDeg = rd(0, 1); S.backDeg = rd(0, 0.7); S.dogMax = rd(0, 18.7); S.landDeg = rd(22.5, 25.5);
     S.n0rpm *= rd(0.88, 1.12); S.stallNm *= rd(0.9, 1.15); S.stallA *= rd(0.9, 1.1); S.inertiaMs = rd(20, 55); S.noiseA = rd(0, 0.1);

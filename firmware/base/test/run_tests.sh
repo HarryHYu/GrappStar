@@ -15,5 +15,6 @@ for I in 20 50; do SIM_INERTIA=$I ./test_base > "$LOG" || { grep FAIL "$LOG"; ex
 echo "== fuzz: random commands, faults, power cuts"
 $CXX -I. -o test_fuzz test_fuzz.cpp
 ./test_fuzz 150 > "$LOG" || { cat "$LOG"; exit 1; }; tail -6 "$LOG"
+for N in 1 2; do echo "== fuzz with $N of the 3 springs"; SPRINGS=$N ./test_fuzz 100 9001 > "$LOG" || { cat "$LOG"; exit 1; }; tail -3 "$LOG"; done
 echo "== fuzz with faults during motion, held jogs and the pull limit check"
 TOWCHK=1 MID=0.0005 JOG=0.03 FUZZ_STEPS=400 ./test_fuzz 100 5001 > "$LOG" || { cat "$LOG"; exit 1; }; tail -6 "$LOG"

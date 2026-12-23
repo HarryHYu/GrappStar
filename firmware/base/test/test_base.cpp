@@ -175,7 +175,7 @@ static void testPersist() {
 static void testProtocolBasics() {
   T("protocol: one reply per command, errors, removed D50 commands");
   Rig R;
-  CHECK(R.cmd("{\"id\":17,\"cmd\":\"ping\"}").find("{\"id\":17,\"ok\":true,\"fw\":\"base-3.0.4\"") == 0, "ping reply: id, ok, fw base-3.0.4");
+  CHECK(R.cmd("{\"id\":17,\"cmd\":\"ping\"}").find("{\"id\":17,\"ok\":true,\"fw\":\"base-3.0.5\"") == 0, "ping reply: id, ok, fw base-3.0.5");
   CHECK(R.cmd("garbage") == "{\"id\":null,\"ok\":false,\"err\":\"BAD_JSON\"}", "bad json");
   std::string longl = "{\"id\":1,\"cmd\":\"ping\",\"x\":\"" + std::string(260, 'a') + "\"}";
   CHECK(R.err(longl) == "TOO_LONG", "line over 256 bytes");
@@ -542,6 +542,45 @@ static void testNoRelease() {
     R.cmd("{\"id\":4,\"cmd\":\"clear\"}"); S.swStuckClosed = 0; R.run(100); R.cmd("{\"id\":4,\"cmd\":\"clear\"}");
     CHECK(R.err("{\"id\":5,\"cmd\":\"jog\",\"dir\":1}") == "WOULD_FIRE", "never forward by jog");
     CHECK(R.cockReady() && R.ok("{\"id\":6,\"cmd\":\"cal\",\"what\":\"seated\"}") && R.fire() && S.shots == 1, "contact repaired: take up, confirm, fire"); }
+}
+
+// SW_HOME flickers shut during the fire, before the release (loose plug, a chip in the lever): the base says FIRED although nothing flew. The
+// person sends stop, the contact opens again. It must never take the drawn launcher for one at rest: "cock" then drew it over the release
+static void testFalseFired() {
+  T("a false FIRED during the fire, stop, cock: never a shot during the cock");
+  for (double n : {3.0, 2.0, 1.0}) {
+    int cases = 0, shot = 0, atRest = 0, stuck = 0;
+    for (int at = 200; at < 9000; at += 550) for (int bounce : {40, 100, 200, 400}) for (int st : {20, 60, 250}) {
+      Rig R; S.setSprings(n); R.B.c.springs = (float)n; R.B.applySprings(); if (!R.cockReady()) continue;
+      std::string r = R.cmd("{\"id\":2,\"cmd\":\"arm\"}"); long tok = atol(r.c_str() + r.find("\"token\":") + 8);
+      R.cmd("{\"id\":3,\"cmd\":\"fire\",\"token\":" + std::to_string(tok) + "}"); R.run(at); if (S.shots) break;
+      S.out.clear(); S.swStuckClosed = 1; int t = 0, ft = -1; bool stopped = false;
+      for (; t < 1500; t += 5) {
+        if (t >= bounce) S.swStuckClosed = 0;
+        R.tick(); if (ft < 0 && R.evt("FIRED")) ft = t;
+        if (ft >= 0 && !stopped && t - ft >= st) { R.cmd("{\"id\":4,\"cmd\":\"stop\"}"); stopped = true; }
+      }
+      if (ft < 0 || S.shots) continue;
+      cases++; if (!R.B.drawn()) atRest++;
+      R.cmd("{\"id\":5,\"cmd\":\"clear\"}"); R.cmd("{\"id\":6,\"cmd\":\"cock\"}"); R.waitRest(60000); if (S.shots) { shot++; continue; }
+      // the way out: confirm the dart if it asks for it, then a real fire
+      if (R.B.fault) R.cmd("{\"id\":7,\"cmd\":\"clear\"}");
+      R.cmd("{\"id\":8,\"cmd\":\"cock\"}"); R.waitRest(60000); R.cmd("{\"id\":9,\"cmd\":\"cal\",\"what\":\"seated\"}"); R.fire(); if (S.shots != 1) stuck++;
+    }
+    char b[160]; snprintf(b, sizeof b, "%g springs, %d false FIRED + stop: %d taken for at rest, %d shots during the cock, %d without a way out", n, cases, atRest, shot, stuck);
+    printf("    %s\n", b); CHECK(cases > 20 && atRest == 0 && shot == 0 && stuck == 0, b);
+  }
+}
+
+// SW_HOME's wire breaks while READY: the shot goes, the base cannot see it. Clear and repeat must not shoot the empty launcher
+static void testNoDryShotAfterDeadContact() {
+  T("SW_HOME dead at the shot: no second shot until somebody has looked");
+  for (double n : {3.0, 1.0}) {
+    Rig R; S.setSprings(n); R.B.c.springs = (float)n; R.B.applySprings(); CHECK(R.cockReady(), "ready"); S.swStuckOpen = 1; R.fire();
+    CHECK(S.shots == 1 && R.B.state == gb::S_FAULT, ("one shot, then a fault " + R.lastEvt("FAULT")).c_str());
+    R.cmd("{\"id\":1,\"cmd\":\"clear\"}"); R.cmd("{\"id\":2,\"cmd\":\"cock\"}"); R.waitRest(60000); std::string e = R.err("{\"id\":3,\"cmd\":\"arm\"}");
+    CHECK(!e.empty() && S.shots == 1 && S.dryFires == 0, ("clear, cock, arm: refused, " + e).c_str()); }
+  { Rig R; CHECK(R.cockReady() && R.err("{\"id\":1,\"cmd\":\"cal\",\"what\":\"factory\"}") == "NOT_AT_REST" && R.B.c.springs == 3, "cal factory only at rest"); }
 }
 
 static void testRebound() {
@@ -1017,10 +1056,10 @@ int main(int argc, char** argv) {
   if (argc > 1) { std::string w = argv[1];
     if (w == "cock") testCock(); else if (w == "springs") testFewSprings(); else if (w == "stiff") testStiff(); else if (w == "chatter") testChatterAtRest(); else if (w == "cam") { testCamPlaces(); testBumpWidth(); } else if (w == "fire") testFire(); else if (w == "tow") testTow(); else if (w == "retrieve") testRetrieve();
     else if (w == "power") testPowerLoss(); else if (w == "faults") testFaults(); else if (w == "jog") { testJog(); testBenchSteps(); testPullRecipe(); } else if (w == "mission") testFullMission();
-    else if (w == "reel") testReel(); else if (w == "trips") testTowTrips(); else if (w == "cap") testTowCap(); else if (w == "idx") testIndexAngle(); else if (w == "stop") testStop(); else if (w == "creep") testCreep(); else if (w == "spread") testCockSpread(); else if (w == "wrap") testMillisWrap(); else if (w == "accident") testFireAccidents(); else if (w == "refuse") testFireRefusals(); else if (w == "stopfire") testStoppedFire();
+    else if (w == "reel") testReel(); else if (w == "trips") testTowTrips(); else if (w == "cap") testTowCap(); else if (w == "idx") testIndexAngle(); else if (w == "stop") testStop(); else if (w == "creep") testCreep(); else if (w == "spread") testCockSpread(); else if (w == "wrap") testMillisWrap(); else if (w == "accident") testFireAccidents(); else if (w == "refuse") testFireRefusals(); else if (w == "stopfire") testStoppedFire(); else if (w == "falsefired") { testFalseFired(); testNoDryShotAfterDeadContact(); }
     printf("%d passed, %d failed\n", pass, fail); return fail ? 1 : 0; }
   testJson(); testSwitches(); testIndexAngle(); testWiperDrive(); testPersist();
-  testProtocolBasics(); testTelemetryWorstCase(); testBooting(); testCock(); testCockSpread(); testFewSprings(); testStiff(); testChatterAtRest(); testCamPlaces(); testBumpWidth(); testCockRefusals(); testFire(); testFireRefusals(); testFireAccidents(); testStoppedFire(); testNoRelease();
+  testProtocolBasics(); testTelemetryWorstCase(); testBooting(); testCock(); testCockSpread(); testFewSprings(); testStiff(); testChatterAtRest(); testCamPlaces(); testBumpWidth(); testCockRefusals(); testFire(); testFireRefusals(); testFireAccidents(); testStoppedFire(); testNoRelease(); testFalseFired(); testNoDryShotAfterDeadContact();
   testRebound(); testJog(); testBenchSteps(); testPullRecipe(); testCreep(); testTow(); testTowTrips(); testTowCap(); testReel(); testRetrieve(); testTension(); testFaults(); testStop(); testHostTimeout();
   testPowerLoss(); testMillisWrap(); testSaveGate(); testFullMission(); testTelemetryRate();
   printf("\n%d checks, %d passed, %d failed: %s\n", pass + fail, pass, fail, fail ? "FAILURES" : "ALL PASS");

@@ -39,7 +39,7 @@
   };
   G.start = () => { G.use('js/site.js'); if (first) G.use(first); };
 })();
-grappstar.parts = {"scene.json": [0], "scene.bin": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]};
+grappstar.parts = {"scene.json": [0], "scene.bin": [1, 2, 3, 4, 5], "launcher.bin": [6, 7, 8, 9, 10, 11, 12]};
 grappstar.def('js/bench.js', (__out, __use, __load, fetch) => { 'use strict';
 // The close-up of one machine: turn it, take it apart, tap a part or its name. The names are in the page itself (build.py).
 const { $, $$, calm, clamp } = __use('js/site.js');
@@ -251,6 +251,8 @@ bench($('.bench'), 'dart');
   let next = 0;
   $('.stand .again').addEventListener('click', () => show(order[next++ % order.length]));
   lie(0, 0);
+  // the first one plays by itself when the ring comes into view
+  if (!calm) new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (now < 0) show(order[next++]); } }, { threshold: .7 }).observe(svg);
 }
 });
 grappstar.def('js/data-landings.js', (__out, __use, __load, fetch) => { 'use strict';
@@ -259,7 +261,7 @@ __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-1
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"7a53b6fa8873"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"b8f30f326db8"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"56bd0b5202a3"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"d4fed00930a3"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"0057dc366d5e"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"5c163483448b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"bacc19d2428b"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"b8f30f326db8"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"56bd0b5202a3"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"d4fed00930a3"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"0057dc366d5e"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"5c163483448b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -304,8 +306,8 @@ const scenes = {
   },
   // the parts of the dart in a row, before it is put together
   build({ w, h, slim }) {
-    const k = slim ? w / 300 : Math.min(w / 820, h / 74), g = h * .88, p = (d, x, y, f, r = 0) => `<path transform="translate(${x * k} ${g + y * k}) rotate(${r}) scale(${k})" d="${d}" fill="${f}" fill-rule="evenodd"/>`, a = slim ? 60 : 300;
-    return { g, k: 2, back: '', front: p(DART.frame, a, -21, look.body) + (slim ? '' : p(DART.nose, a - 60, -21, look.nose) + p(DART.leg, a + 190, -7, look.legc) + p(DART.arm, a + 370, -13, look.armc)) + p(DART.drill, slim ? 150 : a + 370, -13, '#6d4a34') };
+    const k = slim ? w / 300 : Math.min(w / 820, h / 74), g = h * .88, p = (d, x, y, f, r = 0) => `<path transform="translate(${x * k} ${g + y * k}) rotate(${r}) scale(${k})" d="${d}" fill="${f}" fill-rule="evenodd"/>`, a = slim ? 22 : 300;
+    return { g, k: 2, back: '', front: p(DART.frame, a, -21, look.body) + (slim ? '' : p(DART.nose, a - 60, -21, look.nose) + p(DART.leg, a + 190, -7, look.legc) + p(DART.arm, a + 370, -13, look.armc)) + p(DART.drill, slim ? 208 : a + 370, -13, '#6d4a34') };
   },
   // a screw set in firm ground, and the rover drives on
   next({ w, h, slim }) {
@@ -368,13 +370,25 @@ const { $, $$, clamp, smooth, calm } = __use('js/site.js');
 const { startStage, nameTags } = __use('js/stage-loader.js');
 const { throwsChart } = __use('js/throws.js');
 const { holds } = __use('js/holds.js');
+const { sound } = __use('js/sound.js');
 
-const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c));
-let stage = null, spots = [], vh = 1, now = -1;
+// For each chapter: the part of it in which its words are on the screen, and how many seconds "Play the film" gives it.
+// Between the words of two chapters there is a picture that says it alone: the shot, the landing, the first bite, the dart coming home.
+const PLAN = [
+  { id: 'hero', text: [0, .46], secs: 9 }, { id: 'load', text: [.08, .80], secs: 8 }, { id: 'draw', text: [.08, .80], secs: 10 },
+  { id: 'shot', text: [.06, .50], secs: 11 }, { id: 'flight', text: [.12, .74], secs: 9 }, { id: 'landing', text: [.24, .86], secs: 13 },
+  { id: 'drill', text: [.32, .88], secs: 14 }, { id: 'pull', text: [.08, .86], secs: 13 }, { id: 'home', text: [.08, .60], secs: 15 },
+];
+const FADE = .05;
+
+const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c)), last = chaps.length - 1;
+const gauge = $('.gauge', film), end = $('.end', film);
+let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0, names = null;
 const upright = matchMedia('(max-aspect-ratio:10/11)');
 
 const flat = () => {
   film.classList.add('flat');
+  film.classList.remove('on');
   caps.forEach(c => { c.style.visibility = ''; c.style.removeProperty('--o'); });      // the scroll may have hidden some already
 };
 
@@ -384,14 +398,14 @@ const measure = () => {
   const y = scrollY;
   spots = chaps.map((c, i) => {
     const r = c.getBoundingClientRect();
-    const top = i ? 0 : vh * .5, end = i === chaps.length - 1 ? vh * .5 : 0;      // the first one starts, the last one ends with the window
+    const top = i ? 0 : vh * .5, end = i === last ? vh * .5 : 0;      // the first one starts, the last one ends with the window
     return { a: r.top + y + top, h: r.height - top - end, b: r.bottom + y };
   });
   rooms();
 };
 
 // The part of the picture that no words cover: the scene keeps what each chapter is about inside it.
-// First between the headline and the lines at the bottom, then right of the words, on an upright screen above them.
+// First between the headline and the lines at the bottom, then right of the words, on an upright screen above them; without words the whole picture.
 let words = { x: 0, y: 0 }, low = false;
 const rooms = () => {
   low = upright.matches;
@@ -402,7 +416,9 @@ const rooms = () => {
   stage?.room([
     [low ? 8 : W * .1, h1 + 6, end, Math.min(H, under - 10)],
     low ? [8, 72, end, words.y - 26] : [words.x + 30, 72, end, H - 24],
-  ]);
+    low ? [8, 80, end, H * .82] : [W * .07, 78, end, H - 30],
+    [low ? 8 : W * .07, 78, end, H - 118],                      // the last picture stands above its two buttons
+  ], PLAN.map(p => p.text));
 };
 
 const knots = $('.knots ol');
@@ -410,11 +426,26 @@ knots.innerHTML = chaps.map((c, i) => {
   const t = i ? $('h2', c).textContent : 'The dart';
   return `<li><button type="button" data-i="${i}" aria-label="Step ${i + 1}: ${t}"><span>${t}</span></button></li>`;
 }).join('');
-const goTo = i => scrollTo({ top: i ? spots[i].a + spots[i].h * .22 - vh * .5 : 0, behavior: calm ? 'auto' : 'smooth' });
+const goTo = i => scrollTo({ top: i ? spots[i].a + spots[i].h * (PLAN[i].text[0] + .10) - vh * .5 : 0, behavior: calm ? 'auto' : 'smooth' });
 knots.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b) { stop(); goTo(+b.dataset.i); }
 });
+
+// Until the scene runs, the finished picture of the chapter stands there, and changes with the chapter.
+const first = $('.poster', film), shown = { 0: first };
+const picture = i => {
+  if (!shown[i]) {
+    const p = shown[i] = new Image();
+    p.alt = '';
+    p.className = 'poster over';
+    p.src = $('.still', chaps[i]).getAttribute('src');
+    p.decode().catch(() => {}).then(() => requestAnimationFrame(() => p.classList.toggle('now', now === i)));
+    first.parentElement.after(p);
+  }
+  for (const k in shown) if (+k) shown[k].classList.toggle('now', +k === i && shown[k].complete);
+};
+const live = () => film.classList.toggle('on', !!stage && (whole || place < .46));
 
 const plays = $$('[data-play]', film), side = $('.play', film), root = document.documentElement;
 let queued = false, playing = 0;
@@ -423,24 +454,33 @@ const update = () => {
   if (film.classList.contains('flat') || !spots.length) return;
   const L = scrollY + vh * .5;
   let i = spots.findIndex(s => L < s.a + s.h);
-  if (i < 0) i = spots.length - 1;
-  const t = clamp((L - spots[i].a) / spots[i].h), last = caps.length - 1;
+  if (i < 0) i = last;
+  const t = clamp((L - spots[i].a) / spots[i].h), [a, b] = PLAN[i].text, on = (i ? smooth(t, a, a + FADE) : 1) * (1 - smooth(t, b - FADE, b));
   caps.forEach((c, k) => {
-    const s = spots[k], o = Math.min(k ? smooth((L - s.a) / vh, -.34, -.08) : 1, k === last ? 1 : smooth((s.b - L) / vh, .06, .34));
+    const o = k === i ? on : 0;
     c.style.setProperty('--o', o.toFixed(3));
     c.style.visibility = o < .01 ? 'hidden' : '';
   });
-  film.style.setProperty('--h', (1 - smooth((L - spots[0].a) / spots[0].h, .5, .95)).toFixed(3));
+  const over = i === last ? smooth(t, .86, .93) : 0;
+  end.style.setProperty('--o', over.toFixed(3));
+  end.style.visibility = over < .01 ? 'hidden' : '';
+  side.classList.toggle('gone', over > .3);
+  film.style.setProperty('--h', (i ? 0 : on).toFixed(3));
+  film.style.setProperty('--v', (i ? on : 0).toFixed(3));
+  place = i + t;
   stage?.setScroll(i, t);
   knots.style.setProperty('--f', clamp((i + t) / last).toFixed(4));
   if (i !== now) {
     now = i;
     side.hidden = !i && !playing;
+    if (!whole) picture(i);
     $$('button', knots).forEach((b, k) => {
       b.classList.toggle('done', k < i);
       if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
   }
+  if (!whole) live();
+  names?.();                 // the words have moved: which names of parts may stand beside them now
 };
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
 
@@ -453,22 +493,36 @@ const stop = () => {
   side.hidden = now < 1;
   root.style.scrollBehavior = '';
 };
-plays.forEach(p => p.addEventListener('click', () => {
-  if (playing) return stop();
+const play = from => {
   const end = spots.at(-1).b - vh, begin = spots[0].a - vh * .5;
-  let y = scrollY < begin || scrollY > end - 60 ? begin : scrollY, last = performance.now();
+  let y = from || scrollY < begin || scrollY > end - 60 ? begin : scrollY, then = performance.now();
   root.style.scrollBehavior = 'auto';
   plays.forEach(p => { p.textContent = 'Stop'; });
   side.hidden = false;
   const step = t => {
-    y += Math.min(60, t - last) / 1000 * vh * .27;
-    last = t;
+    y += Math.min(60, t - then) / 1000 * spots[Math.max(0, now)].h / PLAN[Math.max(0, now)].secs;
+    then = t;
     scrollTo(0, y);
     if (y < end) playing = requestAnimationFrame(step); else stop();
   };
   playing = requestAnimationFrame(step);
-}));
-for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (!e.target.closest?.('[data-play]')) stop(); }, { passive: true });
+};
+plays.forEach(p => p.addEventListener('click', () => { if (playing) stop(); else play(); }));
+$('[data-again]', film).addEventListener('click', () => { stop(); scrollTo({ top: 0, behavior: 'instant' }); measure(); play(true); });
+for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (!e.target.closest?.('[data-play],[data-again]')) stop(); }, { passive: true });
+
+// What the scene says about each picture: the pull in the rope for the needle, the moment of the shot for the sound.
+const hum = sound($('.hear', film));
+const frame = f => {
+  const on = f.s > 7.1 && f.s < 7.98;
+  gauge.classList.toggle('on', on);
+  if (on) {
+    gauge.style.setProperty('--a', (-90 + 180 * Math.min(1, f.pull / 40)).toFixed(1) + 'deg');
+    const n = Math.round(f.pull) + ' N';
+    if (gauge.dataset.n !== n) gauge.dataset.n = $('.num', gauge).textContent = n;
+  }
+  hum(f);
+};
 
 if (calm || navigator.connection?.saveData) flat();
 else {
@@ -477,10 +531,19 @@ else {
   addEventListener('scroll', ask, { passive: true });
   new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
-  const free = l => low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24;       // not under the words
+  const free = l => gauge.classList.contains('on') && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
+    : l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
+    ? low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24 : true;       // not under the words
+  const say = $('.wait', film);
   const begin = async () => {
-    stage = await startStage(canvas, { fail: flat, onLabel: nameTags($('.labels', film), canvas, free), onProgress: p => film.style.setProperty('--l', p) });
-    if (stage) { film.classList.add('on'); measure(); update(); }
+    film.classList.add('loading');
+    names = nameTags($('.labels', film), canvas, free);
+    stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: names,
+      onProgress: p => { film.style.setProperty('--l', p); say.textContent = `The 3D film is loading: ${Math.round(p * 100)} %`; } });
+    if (!stage) return;
+    measure();
+    update();
+    stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);
   };
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
@@ -1249,18 +1312,74 @@ function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, dri
 }
 Object.assign(__out, { calm, $, $$, clamp, smooth, mix, whenNear, whileSeen, dartSVG });
 });
+grappstar.def('js/sound.js', (__out, __use, __load, fetch) => { 'use strict';
+// The sound of the film, off until somebody asks for it. The clips are computed (scene/tools/sound.py, the shot in docs/media/src/sound.py) and come as one plain script, app/sound.js, with the first tap.
+const { clamp, smooth } = __use('js/site.js');
+
+// button: "Sound: off". Gives back a function that wants to know, for every picture, where the film is: { s, bang, dig, pull }
+function sound(button) {
+  let air = null, main = null, clips = null, on = false, was = { s: 0 };
+  const loops = {}, G = self.grappstar;
+  button.hidden = !(G && (self.AudioContext || self.webkitAudioContext));
+
+  const bytes = text => { const t = atob(text), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b.buffer; };
+  // a steady sound whose end runs softly into its beginning
+  const circle = b => {
+    const r = b.sampleRate, cut = Math.round(.06 * r), over = Math.round(.3 * r), n = b.length - 2 * cut - over, out = air.createBuffer(1, n, r), x = b.getChannelData(0), y = out.getChannelData(0);
+    for (let i = 0; i < n; i++) { const k = i / over; y[i] = k < 1 ? x[cut + i] * Math.sin(k * Math.PI / 2) + x[cut + n + i] * Math.cos(k * Math.PI / 2) : x[cut + i]; }
+    return out;
+  };
+  const load = async () => {
+    await G.script('sound.js');
+    const names = Object.keys(G.sounds), all = await Promise.all(names.map(n => air.decodeAudioData(bytes(G.sounds[n]))));
+    clips = Object.fromEntries(names.map((n, i) => [n, all[i]]));
+    for (const n of ['drill', 'winch', 'dig']) {
+      const s = air.createBufferSource(), g = air.createGain();
+      s.buffer = circle(clips[n]); s.loop = true; g.gain.value = 0; s.connect(g).connect(main); s.start();
+      loops[n] = g.gain;
+    }
+  };
+  const show = () => { button.textContent = on ? 'Sound: on' : 'Sound: off'; button.setAttribute('aria-pressed', on); };
+  button.addEventListener('click', async () => {
+    on = !on;
+    show();
+    try {
+      if (!air) { air = new (self.AudioContext || self.webkitAudioContext)(); main = air.createGain(); main.connect(air.destination); await load(); }
+      if (on) await air.resume();
+      main.gain.setTargetAtTime(on ? .8 : 0, air.currentTime, .05);
+      if (!on) setTimeout(() => { if (!on) air.suspend(); }, 400);
+    } catch (e) { on = false; show(); button.hidden = true; console.info('No sound:', e.message); }
+  });
+  document.addEventListener('visibilitychange', () => { if (air && on) document.hidden ? air.suspend() : air.resume(); });
+
+  const once = (name, late = 0) => { const s = air.createBufferSource(); s.buffer = clips[name]; s.connect(main); s.start(0, Math.max(0, late)); };
+  return f => {
+    if (on && clips) {
+      const s = f.s, part = (a, b, c, d) => smooth(s, a, b) * (1 - smooth(s, c, d)), run = clamp(Math.abs(s - was.s) * 60 / .06);      // a loop falls silent when nobody scrolls
+      if (f.bang !== undefined && was.bang === undefined) once('bang', f.bang);
+      if (was.s < 5.12 && s >= 5.12 && s < 5.4) once('land');
+      const set = (n, v) => loops[n].setTargetAtTime(v, air.currentTime, .12);
+      set('dig', .8 * (f.dig || 0));
+      set('drill', .7 * part(6.16, 6.22, 6.84, 6.88) * run);
+      set('winch', .7 * Math.max(part(2.08, 2.14, 2.88, 2.94), part(7.04, 7.10, 7.96, 8), .6 * part(8.25, 8.3, 8.86, 8.92)) * run);
+    }
+    was = { s: f.s, bang: f.bang };
+  };
+}
+Object.assign(__out, { sound });
+});
 grappstar.def('js/stage-loader.js', (__out, __use, __load, fetch) => { 'use strict';
 // Starts the 3D scene in a canvas. If that cannot work (no WebGL, a file missing, a phone that gives up), the page falls
 // back to its still pictures, which are in the HTML from the start.
 
-async function startStage(canvas, { onProgress, onLabel, theme = 'day', fail }) {
+async function startStage(canvas, { onProgress, onLabel, onFrame, early, theme = 'day', fail }) {
   try {
     const probe = document.createElement('canvas').getContext('webgl2');
     if (!probe) throw new Error('no WebGL2');
     probe.getExtension('WEBGL_lose_context')?.loseContext();
     const { createStage } = await __load('scene/stage.js');
     canvas.addEventListener('stageerror', () => fail(), { once: true });
-    return await createStage(canvas, { onProgress, onLabel, theme });
+    return await createStage(canvas, { onProgress, onLabel, onFrame, early, theme });
   } catch (e) {
     console.info('Still pictures instead of the 3D scene:', e.message);
     fail(e);
@@ -1272,8 +1391,9 @@ async function startStage(canvas, { onProgress, onLabel, theme = 'day', fail }) 
 function nameTags(box, canvas, show) {
   const tags = new Map();
   let last = [];
-  return (list = last) => {
+  return (list = last, cut) => {
     last = list;
+    if (list.length && cut !== undefined) box.classList.toggle('swap', cut);          // another picture: the old names go at once
     const seen = new Set();
     for (const l of list) {
       let t = tags.get(l.id);
@@ -1296,6 +1416,43 @@ function nameTags(box, canvas, show) {
 }
 Object.assign(__out, { startStage, nameTags });
 });
+grappstar.def('js/story-page.js', (__out, __use, __load, fetch) => { 'use strict';
+// The dart in the middle changes from version to version while the text goes by. Without a script, or when less motion
+// is wanted, every step keeps its own picture and nothing here is needed.
+const { $, $$, calm } = __use('js/site.js');
+
+const box = $('.story');
+if (box && !calm && 'IntersectionObserver' in window) {
+  box.classList.add('live');
+  const view = $('.view', box), imgs = $$('img', view), buttons = $$('[data-pick]', box), name = $('.name', box);
+  const show = v => {
+    for (const i of imgs) {
+      const on = i.dataset.v === v;
+      if (on && !i.src) i.src = i.dataset.src;
+      i.classList.toggle('on', on);
+    }
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === v));
+    name.textContent = `Version ${v}`;
+    view.setAttribute('aria-label', `The dart, version ${v}`);
+  };
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.pick)));
+  const steps = $$('.told li[data-v]', box);
+  // the step that is at the reading line, three quarters down the window, gives the picture
+  let now = null, queued = false;
+  const read = () => {
+    queued = false;
+    let at = steps[0];
+    for (const s of steps) if (s.getBoundingClientRect().top < innerHeight * .72) at = s;
+    if (at !== now) { now = at; show(at.dataset.v); }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(read); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  read();
+  // all nine are small: fetch them once the story is near
+  setTimeout(() => imgs.forEach(i => { if (!i.src) i.src = i.dataset.src; }), 1500);
+}
+});
 grappstar.def('js/throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // The three calculated throws, drawn to scale: launcher on the rover, level ground, rope on.
 const { $, clamp, calm, whenNear, dartSVG } = __use('js/site.js');
@@ -1307,16 +1464,16 @@ function throwsChart(svg) {
   const names = ['1 spring', '2 springs', '3 springs'];
   const draw = () => {
     w = svg.clientWidth; if (!w) return;
-    const slim = w < 640, xmin = slim ? -.55 : -.75, xmax = slim ? 5.8 : 6.1, h = Math.round(w / (xmax - xmin) * 2.05) + (slim ? 46 : 58);
-    k = w / (xmax - xmin); X = x => (x - xmin) * k; Z = z => h - (slim ? 44 : 54) - z * k;
+    const slim = w < 900, xmin = slim ? -.55 : -.75, xmax = slim ? 5.8 : 6.1, h = Math.round(w / (xmax - xmin) * 2.05) + (slim ? 66 : 58);
+    k = w / (xmax - xmin); X = x => (x - xmin) * k; Z = z => h - (slim ? 64 : 54) - z * k;
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.style.height = h + 'px';
     svg.innerHTML = `<path d="M0 ${Z(0)}H${w}" stroke="currentColor" stroke-width="2"/>`
       + Array.from({ length: slim ? 6 : 7 }, (_, i) => `<path d="M${X(i)} ${Z(0)}v8" stroke="currentColor" stroke-width="2"/><text x="${X(i)}" y="${Z(0) + 25}" font-size="${slim ? 13 : 15}" text-anchor="middle">${i}${i === 5 ? ' m' : ''}</text>`).join('')
       + `<g transform="translate(${X(0)} ${Z(0)}) scale(${k / 1000})" color="var(--mbody,currentColor)">${machine()}</g>`
       + DATA.map((d, i) => `<path class="tr" data-i="${i}" d="M${d.p.map(q => X(q[0]).toFixed(1) + ' ' + Z(q[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--mark)" stroke-width="${slim ? 2 : 3}" stroke-dasharray="2 ${slim ? 6 : 8}" stroke-linecap="round"/>`
         + `<g transform="translate(${X(d.range)} ${Z(0)})"><circle r="${slim ? 4 : 6}" fill="var(--mark)"/></g>`
-        // hollow, because calculated. Each distance stands right of its landing point: that is the only place no curve crosses
-        + `<text class="d hol" x="${X(d.range) + (slim ? 6 : 13)}" y="${Z(0) - (slim ? 7 : 13)}" font-size="${slim ? 19 : 36}">${d.say} m</text>`
+        // hollow, because calculated. Each distance stands right of its landing point: that is the only place no curve crosses. On a phone it stands under the ground line
+        + `<text class="d hol" x="${X(d.range) + (slim ? 0 : 13)}" y="${Z(0) + (slim ? 53 : -13)}" font-size="${slim ? clamp(w * .034, 17, 28) : 36}"${slim ? ' text-anchor="middle"' : ''}>${d.say} m</text>`
         + (slim ? '' : `<text x="${X(d.range) + 14}" y="${Z(0) - 54}" font-size="15" opacity=".8">${names[i]}</text>`)).join('')
       + `<path class="line" fill="none" stroke="var(--rope)" stroke-width="2"/><g class="fly" visibility="hidden"><g transform="scale(${-k / 1000 * 1.15} ${k / 1000 * 1.15}) translate(-82 0)">${dartSVG({ arm: 0 })}</g></g>`;
   };

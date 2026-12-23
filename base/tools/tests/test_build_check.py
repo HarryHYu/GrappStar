@@ -1,8 +1,21 @@
 """tools/build_check.py on simple shapes: a check that cannot find a fault is worth nothing."""
+import os
+
 import numpy as np
+import pytest
 
 from cad.lib import prim
-from tools import build_check as C
+_OLD = os.environ.get("GRAPPSTAR_BUILD")
+from tools import build_check as C                                     # noqa: E402  (its import asks for D51: taken back below, the other tests need the default)
+if _OLD is None:
+    os.environ.pop("GRAPPSTAR_BUILD", None)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def d51():
+    old = os.environ.get("GRAPPSTAR_BUILD"); os.environ["GRAPPSTAR_BUILD"] = "D51"
+    yield
+    os.environ.pop("GRAPPSTAR_BUILD") if old is None else os.environ.update(GRAPPSTAR_BUILD=old)
 
 
 class Tiny:

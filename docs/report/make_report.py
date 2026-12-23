@@ -12,6 +12,8 @@ Needs: reportlab, Pillow, matplotlib (all in kedge/requirements.txt), graphviz `
 Liberation Sans (Linux) or Arial (macOS). The PDF renderer is docs/build/make_guide.py build_pdf (the same plain
 black look as the build guide).
 
+Before the PDF is made, check_numbers() reads the main numbers of the text again out of their files and names every difference.
+
 Inputs (repo files, read only)
     present dart v37:       kedge/out37/review/*.png, kedge/pack_v37/pictures, kedge/sim_righting/v37_check
     present launcher D59:   base/stages/*/img, base/out/d51/physics/d51_physics.json, base/out/d51/assembly.html
@@ -99,6 +101,17 @@ def copy_pic(src, name, crop=None, maxw=MAXW, cut=False):
         w, h = (im.width, im.height) if max(crop) <= 1 else (1, 1)
         im = im.crop(tuple(round(v) for v in (crop[0] * w, crop[1] * h, crop[2] * w, crop[3] * h)))
     return save_jpg(trim(im) if cut else im, name, maxw)
+
+
+def copy_png(src, name):
+    from PIL import Image
+    if not os.path.exists(p(src)):
+        print(f"skip {name}: {src} missing")
+        return None
+    im = Image.open(p(src)).convert("L")          # black and white, like the rest: the hollow marks still show our own designs
+    out = os.path.join(FIG, name)
+    im.resize((MAXW, round(im.height * MAXW / im.width)), Image.LANCZOS).save(out, optimize=True)
+    return out
 
 
 # The launcher as it stands in the present CAD, without the page's buttons. Local file, browser offline.
@@ -468,6 +481,35 @@ def chart_soil(plt):
     return finish(plt, fig, "fig11_soil.png")
 
 
+def chart_ground(plt):
+    """Share of simulated landings that ended upright and drilled in, dart program 4.7 against 4.8. Read out of the tables of the ground check."""
+    t = open(p("kedge/sim_righting/ground_check/REPORT.md"), encoding="utf-8").read()
+    rows = [("level and 5 degrees", "smooth, up to 5 degrees"), ("7 and 8 degrees", "smooth, 7 and 8 degrees"), ("10, 12 and 15 degrees", "smooth, 10 to 15 degrees"), ("20 degrees", "smooth, 20 degrees"),
+            ("25 degrees", "smooth, 25 degrees"), ("bumps 20 mm (dug bed)", "bumps of 20 mm"), ("bumps 40 mm (clods)", "clods of 40 mm"), ("furrows 40 to 100 mm deep", "furrows, 40 to 100 mm")]
+    fig, ax = plt.subplots(figsize=(6.9, 3.2))
+    for k, (key, name) in enumerate(rows):
+        a, n, b, m = map(int, re.search(r"^\| " + re.escape(key) + r" \| (\d+) of (\d+)[^|]*\| (\d+) of (\d+)", t, re.M).groups())
+        x, y = 100 * a / n, 100 * b / m
+        ax.plot([x, y], [-k, -k], color="0.72", lw=2, zorder=1)
+        ax.plot([x], [-k], "o", color="black", mfc="white", mew=1.4, ms=7, zorder=3)
+        ax.plot([y], [-k], "o", color="black", ms=7, zorder=4)
+        ax.text(104, -k, f"{a} of {n}", va="center", fontsize=8.5)
+        ax.text(122, -k, f"{b} of {m}", va="center", fontsize=8.5)
+    ax.text(104, 0.75, "4.7", fontsize=9, fontweight="bold")
+    ax.text(122, 0.75, "4.8", fontsize=9, fontweight="bold")
+    h = [plt.Line2D([], [], color="black", marker="o", mfc=c, mew=1.4, ls="none", ms=7) for c in ("white", "black")]
+    ax.legend(h, ["dart program 4.7", "dart program 4.8"], frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(0, 0.9))
+    ax.set_yticks([-k for k in range(len(rows))])
+    ax.set_yticklabels([r[1] for r in rows])
+    ax.set_xticks(range(0, 101, 20))
+    ax.set_xlim(0, 140)
+    ax.set_ylim(-len(rows) + 0.4, 1.2)
+    ax.spines["bottom"].set_bounds(0, 100)
+    ax.set_xlabel("simulated landings that worked (%)", x=100 / 280)
+    ax.tick_params(axis="y", length=0)
+    return finish(plt, fig, "fig16_ground.png")
+
+
 R37 = "kedge/out37/review/"
 
 
@@ -491,7 +533,8 @@ def build_figures():
             old_pic("render/out/table_a.png", "fig13b_old_d50.jpg", "OLD: launcher D50"),
             copy_pic("base/stages/4_launcher/img/bar.jpg", "fig14_bar.jpg")]
     plt = mpl_setup()
-    made += [chart_range(plt), chart_righting(plt), chart_soil(plt)]
+    made += [chart_range(plt), chart_righting(plt), chart_soil(plt), chart_ground(plt)]
+    made.append(copy_png("docs/report/paper/anchors.png", "fig15_anchors.png"))
     if "--filming" in sys.argv:
         made.append(copy_pic("render/out/shots_sheet.png", "fig10_storyboard.jpg", crop=(0, 0, 1920, 540)))
     for m in made:
@@ -525,6 +568,49 @@ def md_to_pdf(guide, md_name, pdf_name, title):
     return True
 
 
+def check_numbers():
+    """Every main number of the text is read again out of the file it comes from. A difference stops the build."""
+    J = lambda f: json.load(open(p(f)))
+    T = lambda f: open(p(f), encoding="utf-8").read()
+    def g(f, pattern):
+        m = re.search(pattern, T(f), re.S)
+        if not m:
+            raise SystemExit(f"check_numbers: {f} has no text like {pattern!r} any more")
+        return m.group(1) if m.lastindex == 1 else m.groups()
+    d, G, SOIL, SUM2 = J("base/out/d51/physics/d51_physics.json"), "kedge/sim_righting/ground_check/REPORT.md", "kedge/soil/SOIL_CHECK.md", "docs/review/second_sums.md"
+    a = [d["one_spring"]["at_34"], d["two_springs"]["at_34"], d["at_34"]]
+    v, x, tt = ([f"{r[k]:.{n}f}" for r in a] for k, n in (("v_muzzle", 1), ("range_m", 1), ("t_flight_s", 2)))
+    pad = [f"{r:.1f}" for r in (a[2]["range_by_pad"]["0.25"], a[2]["range_by_pad"]["1.5"])]
+    h, reel = a[2]["hand_check"], d["reel"]
+    loam, sand = (g(SOIL, rf"\| {k} \| \*\*(\d+) N\*\* \| (\d+) to (\d+) N") for k in ("Settled moist loam", "Dry sand"))
+    need = lambda m, row: re.search(rf"^\| \*?\*?{row}.*?$", T("docs/next_version/which_ground/WHICH_GROUND.md"), re.M).group(0).split("|")[m].replace("*", "").strip()
+    ok48 = [g(G, rf"\| {re.escape(k)} \| \d+ of \d+[^|]*\| (\d+) of (\d+)") for k in ("level and 5 degrees", "7 and 8 degrees", "10, 12 and 15 degrees")]
+    good, all_ = (sum(int(r[i]) for r in ok48) for i in (0, 1))
+    slope = g(G, r"\| 10, 12 and 15 degrees \| (\d+) of (\d+)")
+    bump, furrow = (g(G, rf"\| {re.escape(k)} \| \d+ of \d+[^|]*\| (\d+) of (\d+)") for k in ("bumps 20 mm (dug bed)", "furrows 40 to 100 mm deep"))
+    false_up = g(G, r"\| rough ground \| (\d+) of \d+ \| \*\*(\d+) of (\d+)")
+    F = "docs/next_version/light_launcher/round2/ROUND2.md"
+    keel = sorted(int(float(q)) for q in g("docs/next_version/one_scoop/NOSE.md", r"\*\*Keel 1\.5 x thicker\*\* \|[^|]*\|[^|]*\| (\d+) N[^|]*\| (\d+) N"))
+    m10, m9 = (J(f"kedge/out3{k}/mass_props.json")["totals"]["folded"]["mass_g"] for k in (8, 7))
+    CAS = "docs/next_version/who_gets_stuck/CASES.md"
+    say = [f"| How far does it fly? | {x[0]}, {x[1]} and {x[2]} m with 1, 2 and 3 springs |", *(f"| {k + 1} | {v[k]} m/s | {x[k]} m | {tt[k]} s |" for k in range(3)), f"falls from {pad[0]} to {pad[1]} m",
+           f"three give {h['spring_j']:.1f} J", f"moves {h['moving_g']:.0f} g", f"= {h['v_mps']} m/s. The full model gives {a[2]['v_muzzle']:.2f}", f"flies {h['range_no_drag_m']:.1f} m in {tt[2]} s",
+           f"the dart carries {d['dart_kg'] * a[2]['v_muzzle'] ** 2 / 2:.1f} J", f"gives {reel['k_n_per_a_full']:.1f} N for each ampere, 50 N at {reel['tow_50n']['full']['current_a']:.1f} A", f"about {round(d['stop']['peak_force_n'], -2):.0f} N, perhaps more than {round(d['stop']['stiffest_tpu']['peak_n'], -2):.0f}",
+           f"after {good} of {all_} simulated landings", f"{bump[0]} of {bump[1]} on bumps of 20 mm and {furrow[0]} of {furrow[1]} in furrows", f"only {slope[0]} of {slope[1]}, with program 4.7", f"{false_up[1]} of {false_up[2]} landings on rough ground, before {false_up[0]}",
+           f"about {loam[0]} N, {loam[1]} to {loam[2]} N is likely", f"about {sand[0]} N, {sand[1]} to {sand[2]} N is likely", f"**{loam[0]} N and {sand[0]} N**, with wide ranges",
+           f"| wheels locked | {need(3, 'Loose sand, dug in')} | {need(4, 'Loose sand, dug in')} |", f"| wheels turning slowly | {need(3, 'Same, wheels TURNING')} | {need(4, 'Same, wheels TURNING')} |",
+           f"two sums for the small one give {keel[0]} and {keel[1]} N", f"throws a scoop of 104 g for {g(F, r'Lands, line on[^|]*. ..(2..)')} m".replace("**", ""), f"| {m10:.0f} g (round 10); {m9:.0f} g for the version",
+           f"and **only {g(CAS, r'. loose soil . (\d+) .')} in loose soil**", f"But {g(CAS, r'hard things: [^|]*. (\d+) .')} were caught on hard things", f"{g(CAS, r'mud or soft wet soil . (\d+) .')} were in mud",
+           f"{g('jetson/REPORT.md', r'python3 -m pytest`...(\d+ of \d+)')} fast tests, {g('jetson/REPORT.md', r'-m slow`...(\d+ of \d+)')} slow ones", f"logic checks | {g('firmware/base/REPORT.md', r'(\d+ of \d+), the same with a lighter')} |", f"| Dart program 4.8 | {g('firmware/dart/REPORT.md', r'(416 of 416)')} |",
+           f"gave {g(SUM2, r'Settled soil . (\d+) N')} N instead of {loam[0]}"]
+    md = open(os.path.join(HERE, "GrappStar_Report.md"), encoding="utf-8").read()
+    bad = [q for q in say if q not in md]
+    for q in bad:
+        print(f"ERROR: the files now say this, the report does not: {q}")
+    print(f"numbers: {len(say) - len(bad)} of {len(say)} sentences agree with the files")
+    return not bad
+
+
 def main():
     if "--shoot" in sys.argv:
         shoot_launcher()
@@ -532,7 +618,8 @@ def main():
     if "--pdf-only" not in sys.argv:
         build_figures()
     guide = load_guide()
-    ok = md_to_pdf(guide, "GrappStar_Report.md", "GrappStar_Report.pdf", "GrappStar engineering report")
+    ok = check_numbers()
+    ok &= md_to_pdf(guide, "GrappStar_Report.md", "GrappStar_Report.pdf", "GrappStar engineering report")
     if "--filming" in sys.argv:
         ok &= md_to_pdf(guide, "FILMING_PLAN.md", "FILMING_PLAN.pdf", "GrappStar filming plan")
     return 0 if ok else 1

@@ -539,7 +539,7 @@ Three drawn springs hold 15 J, and the dart flies with about 6.8 J at 7.3 m/s [S
 1. The launcher counts as loaded from the moment the draw begins. It stays drawn for at most 10 minutes, and not in the sun [S14].
 2. Nobody stands in front, ever, also not when the red bar is in. The free zone is 15 m long and 10 m wide, and 20 m long on a hard floor with three springs. Only the person at the crank is beside the launcher, with a board between them and the springs [S14].
 3. Safety glasses for everybody from the first spring on. An adult is there.
-4. The first shots use one spring and a dummy, turned by hand, with no motor and no electronics.
+4. The first shots use one spring and a dummy, turned by hand, with no motor and no electronics, and only once the loaded parts are the strong PPA-CF ones.
 5. The red bar fits only in the last part of the draw, from 169 mm on. Before that nobody reaches in.
 6. The line stays tied on for every shot.
 7. Without power: bar in, battery off, take out the two filament pins, then empty the launcher forward with the crank [S11].

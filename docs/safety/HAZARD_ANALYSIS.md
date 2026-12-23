@@ -1,6 +1,6 @@
 # Hazard analysis: launcher, rope and dart, from the printer to the shelf
 
-For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D59, base program 3.0.5, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD`, `EMERGENCY_CARD` and `BATTERY_CARD`.
+For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D59, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD`, `EMERGENCY_CARD` and `BATTERY_CARD`.
 
 ## 1. What must be done before the first spring goes on
 
@@ -11,7 +11,7 @@ Points 1 to 4 and 7 stand in the building sheets since 23 December. Doing them i
 3. **MUST. A board between the springs and the person at the crank.** The guard was left out (DECISIONS D51c, with "nobody within 1 m" as the reason), but the person at the hand crank sits within an arm's length, and the second spring is on that side. The springs are pulled to about 34 N each, the maker allows 38 N.
 4. **MUST. The free zone is 10 m wide, not 4 m.** See part 5. (An older building sheet said 4 m.)
 5. **MUST. The emergency card is filled in and printed.** Before this file no paper for the test day had an emergency number, first aid, a fire plan, or a rule for "it did not fly".
-6. **MUST. Program base-3.0.5 or newer on the launcher's computer board**, and two rules for people: after any shot that the program did not report, STOP, plug out, go and look from behind before any new command; and nobody works alone at a drawn launcher. In base-3.0.4 one flickering or dead contact at the front could lead to an unwanted or an empty shot (part 4).
+6. **MUST. Program base-3.0.8 or newer on the launcher's computer board**, and two rules for people: after any shot that the program did not report, STOP, plug out, go and look from behind before any new command; and nobody works alone at a drawn launcher. In base-3.0.4 one flickering or dead contact at the front could lead to an unwanted or an empty shot, and a second reviewer found more such ways in base-3.0.6 (part 4).
 7. **SHOULD. A time limit and shade.** Nothing said how long it may stay drawn. PLA gets soft from about 60 C, a dark part in summer sun comes near that. Limit: 10 minutes, in the shade.
 8. **DONE in the program (base-3.0.5, 23 December), still to be tested on the board: motor driver off when nothing runs.** Both enable wires go low 0.5 s after each stop and high again only for a run (BENCH_TEST step 10c). So one stuck input alone can no longer fire it; a driver that is broken inside still can, that is why the string stays a MUST. Still to do: measure the ohms from RPWM to GND and from LPWM to GND at the driver: open means fit 10 k there as well.
 
@@ -68,7 +68,7 @@ L = how likely, B = how bad, both 1 to 5, scale as in `RISK_ASSESSMENT`. "Now" i
 
 ## 4. Can one single fault fire it?
 
-**Yes, a few can: broken hardware or a wrong setting.** In base-3.0.4 the program had three ways as well; they are closed in base-3.0.5 (DECISIONS D59j) and marked below. The logic of the base program was read and run on a PC against its own model of the machine (model in `firmware/base/test/sim.h`, no real hardware).
+**Yes, a few can: broken hardware or a wrong setting.** In base-3.0.4 the program had three ways as well; they are closed in base-3.0.5 (DECISIONS D59j) and marked below. A second, independent review of base-3.0.6 with its own model found further ones (`docs/review/firmware_base.md`); they are closed in base-3.0.8. The logic of the base program was read and run on a PC against its own model of the machine (model in `firmware/base/test/sim.h`, no real hardware).
 
 <!-- widths 30 17 53 -->
 | One fault, launcher drawn | Does it fire? | How it was found, and what to do |
@@ -80,7 +80,11 @@ L = how likely, B = how bad, both 1 to 5, scale as in `RISK_ASSESSMENT`. "Now" i
 | Front contact flickers shut during `fire`, then somebody sends `stop` and `cock` | 3.0.4 **YES**, 3.0.5 no | base-3.0.4 took the drawn launcher for one at rest. Rebuilt here: up to 105 of 119 tries went off at the next `cock` with 1 spring, 48 of 109 with 3. base-3.0.5: 0 of about 120 for each case |
 | Front contact dead, the shot is not seen, then `clear` and a second `fire` | 3.0.4 **YES, empty**, 3.0.5 no | an empty shot puts up to 870 N on bumpers made for 559 N. Rebuilt here: 40 of 40 empty shots in base-3.0.4. In base-3.0.5 the second `fire` is refused, 40 of 40 (`NOT_SEATED`). Do not answer that with `cal seated` before you have looked |
 | Program hangs while the motor runs | 3.0.4 **sometimes**, 3.0.5 no | in 3.0.4 the motor stayed on until the restart was over, 1 to 2 s: at 2.1 s 22 of 180 draws with 3 springs went off. 3.0.5 switches the driver off after 0.6 s; up to 1.0 s none went off. Do step 10b of `BENCH_TEST`, only that proves it on the real board |
-| Any one contact stuck closed, stuck open or chattering while it is drawn or being drawn | no | 9 faults, each with 60 s of waiting, all ordinary commands except fire, a power cut and a new start, and 60 random moments of a draw: 0 shots, in 3.0.4 and in 3.0.5 |
+| Front contact sticks and lets go late, first draw after a new start, one spring | 3.0.6 **YES, during the draw**, 3.0.8 no | the count of the angle began far too late. 112 of 610 tries went off in base-3.0.6, 0 of 2,440 in base-3.0.8. Press the lever by hand before every test day: it must click back by itself |
+| Front contact closes too early during `fire`, one spring | 3.0.6 no shot, but the program **said it was empty** | 44 of 120 tries reported a finished shot with the launcher still loaded. base-3.0.8: 0 of 360. `FIRED` alone proves nothing, only `RESET` with `ok` |
+| Motor wires put back the wrong way round | 3.0.6 **YES, from a winding command**, 3.0.8 no | winding line in drew the launcher instead: an empty shot after 6 s. base-3.0.8 stops as soon as the sled leaves its place |
+| Any other single contact stuck closed, stuck open or chattering while it is drawn or being drawn | no | 9 faults, each with 60 s of waiting, all ordinary commands except fire, a power cut and a new start, and 60 random moments of a draw: 0 shots |
+| Front contact and dart contact plugged in the wrong way round | not during a draw | the program does not notice it before the first shot. Test each lever by hand: `H` and `S` in the telemetry |
 | Current wire off, floating or noisy; battery reading 0 V or low | no | the same tests: 0 shots |
 | Power cut, or the computer lost | no | worm gear and brake hold it. It stays loaded |
 | Rope pulled by a stuck BACKWARD wire | not in the model | the model shows 150 N on the rope and no shot. By reasoning the sled could then hang on the rope alone and fly when the pins break. Same cure: plug out |

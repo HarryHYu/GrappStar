@@ -45,7 +45,7 @@ It lowers the drills. Straight down into its pocket, box end up. Do not cut its 
 
 ![](../../out37/review/build/5.jpg "118 mm")
 
-In the test build the bare batteries go in too, only to see that they fit. Battery 1 (front): flat end to the spring. Battery 2: button to the rear plate. Then the two soft clamps: down between battery and wall, then outward into their seat. The batteries must not rattle. The thin battery board stands on edge on the left.
+In the test build the bare batteries go in too, only to see that they fit. Battery 1 (front): flat end to the spring. Battery 2: button to the rear plate. Then the two soft clamps: hold each one 1 mm toward the battery, push it down between battery and wall, then outward under the lip into its seat. The batteries must not rattle. Real build: the thin battery board goes in BEFORE the batteries, on edge on the left: down a little further in, then 3 mm out to the wall.
 
 ## 7  Sockets and capacitor (real only)
 

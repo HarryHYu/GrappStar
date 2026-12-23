@@ -326,19 +326,16 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pb1e` | Answer: Dry the roll: 12 hours at 110 to 120 °C | docs/build/src/04_printing.md:20 | under its cardboard box, turned over after 6 hours |
 |  |  | docs/build/src/04_printing.md:21 | Never in a kitchen oven. Wet filament prints weak. |
 |  |  | docs/build/src/04_printing.md:21 | then a thin coat of glue stick |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Dry the roll first |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | door and lid closed. |
-| `pb2` | Question: Is the nozzle a hardened steel one, and the roll outside (not in the AMS)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Black PPA-CF: only with a hardened nozzle. Spool outside, not in the AMS. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Dry the roll first, keep door and lid closed. |
+| `pb2` | Question: Is the nozzle a hardened steel one, and the roll outside (not in the AMS)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | only with a hardened nozzle, it grinds soft ones away. Not through the AMS, it |
 | `pb2e` | Answer: Hardened nozzle, roll outside | docs/build/src/04_printing.md:19 | Hardened steel nozzle, never a brass one (the X2D comes with a hardened one). |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Black PPA-CF: only with a hardened nozzle. Spool outside, not in the AMS. |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | breaks in the tube: spool outside, main nozzle |
 | `pb3` | Question: Only thin threads, and the layers hold together? | docs/build/src/04_printing.md:23 | The first black print is one small piece of 44 minutes |
 | `pb3y` | Answer: Cut the threads off. Use the part | docs/build/src/04_printing.md:22 | a dust mask when you sand or trim it |
 | `pb3n` | Answer: Stop. Do not use it for a loaded part | docs/build/src/04_printing.md:22 | only if the label says so, else Generic PPA-CF |
 |  |  | docs/build/src/04_printing.md:23 | The first black print is one small piece of 44 minutes |
-| `pt1` | Question: Did it come through the AMS (the box that changes rolls)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Soft TPU: spool outside, not in the AMS. |
-| `pt1e` | Answer: Roll outside, straight into the main nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Soft TPU: spool outside, not in the AMS. |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
+| `pt1` | Question: Did it come through the AMS (the box that changes rolls)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | not through the AMS, it is too soft: spool outside, main nozzle |
+| `pt1e` | Answer: Roll outside, straight into the main nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Soft TPU: not through the AMS, it is too soft: spool outside, main nozzle. |
 |  |  | docs/build/src/04_printing.md:24 | Slowly, from a spool outside, not through the AMS. |
 | `pt2` | Question: Squeeze a soft part flat. Is it round again at once, without a split? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 6 | Round again at once. |
 | `pt3` | Answer: The part is good. Take the threads off | base/print_sets/BOOK_1_launcher_by_hand.pdf page 6 | Pull off thin strings. |
@@ -372,11 +369,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pz1y` | Answer: This note is fine. Print | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | A yellow note that is fine: "launch_carriage has floating cantilever". |
 | `pz2` | Question: Does it say that another part floats? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Any other note about a part |
 | `pz2y` | Answer: Do not print | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | that floats: do not print, send a photo of the screen |
-| `pz3` | Question: Does it say that the file is from a newer version? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It says the file is from a newer version: update it. |
-| `pz3y` | Answer: Update Bambu Studio first | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It says the file is from a newer version: update it. |
+| `pz3` | Question: Does it say that the file is from a newer version? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The program says the file is from a newer version: update Bambu Studio first. |
+| `pz3y` | Answer: Update Bambu Studio first | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | update Bambu Studio first |
 | `pz4` | Answer: Open the file again and change nothing | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Time and weight must be close to the table. |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | A note about brittle plastic is normal. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | program shows a note that this plastic is brittle: that is normal |
 | `dk1` | Question: Is anything hot, or does it smell? | firmware/dart/WIRING.md:154 | Nothing moves, nothing gets |
 | `dk2` | Question: Push the loop plug in once more. A light now? | docs/build/ELECTRONICS_BUILD.md:652 | the XIAO LED lights, nothing smells |
 |  |  | firmware/dart/WIRING.md:14 | Never have USB and the power loop plug in at the same time. |

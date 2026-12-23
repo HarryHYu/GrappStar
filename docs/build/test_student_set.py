@@ -289,7 +289,7 @@ def test_sheet_numbers_on_today_and_the_covers():
 
 
 def test_envelope_1_is_the_first_week_and_nothing_else():
-    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 8
+    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 9
     days = " ".join(text(f"docs/report/after_the_drill_test/PLAN_{n}.pdf") for n in ("YES", "HALF", "NO"))
     assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[0]["files"])
 

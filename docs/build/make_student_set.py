@@ -20,11 +20,11 @@ AFTER = "docs/report/after_the_drill_test/"
 SETS = [
     dict(folder="1_NOW_the_first_week", title="Envelope 1: the first week", when=["today"], pic="docs/build/today/garden_pieces.png",
          goal="At the end you know if one drill bites, how hard your ground is, and which of eight shapes holds best.", not_yet="No battery, no springs, no launcher.",
-         files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"),
+         files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Small_tests_card_read_before_you_pull", SAFE + "SMALL_TESTS_CARD.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf", [], "Do page 1 now. Pages 2 and 3 are an extra, for later."), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"),
                 ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"]), ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf"), ("How_hard_is_the_ground", "docs/next_version/soil_hardness/NAIL_TEST.pdf"),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md")],
          more="The drill test is done? Then open envelope 2, it says which way to go. Everything else can wait."),
-    dict(folder="2_AFTER_THE_DRILL_TEST", title="Envelope 2: after the drill test", when=["the drill test (envelope 1, sheet 3) is done"], pic="docs/next_version/drill_bite/plate/ends.png",
+    dict(folder="2_AFTER_THE_DRILL_TEST", title="Envelope 2: after the drill test", when=["the drill test (envelope 1, sheet 4) is done"], pic="docs/next_version/drill_bite/plate/ends.png",
          goal="Sheet 1 shows three doors. Take the one that fits your result, then read only that plan: sheet 2, 3 or 4. It says what you do on which day.", not_yet="Print no strong black dart parts. Launcher plates only as your plan says.",
          files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_YES_it_bites", AFTER + "PLAN_YES.pdf"), ("Plan_HALF_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_NO_it_does_not", AFTER + "PLAN_NO.pdf"), ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"),
                 ("One_scoop_for_dry_sand", "docs/next_version/one_scoop/TEST_SHEET.pdf"), ("If_you_can_get_to_dry_sand", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand"])],

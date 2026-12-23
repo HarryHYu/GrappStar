@@ -12,6 +12,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 |---|---|---|---|
 | Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md) | needs no print | **test, first of all** (envelope 1) |
 | Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (envelope 1) |
+| What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (envelope 1) |
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (envelope 1) |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (envelope 2) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (envelope 2) |
@@ -70,6 +71,6 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 ## Four rules when two papers differ
 
 1. The paper in the tables above wins. Then the newer one.
-2. A stop number for a pull belongs to **one printed piece**. Take it from that piece's own test sheet, never from another paper. The big one piece scoop: 7 kg.
+2. A stop number for a pull belongs to **one printed piece**. Take it from that piece's own test sheet or from the table on the [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md), never from another piece. The big one piece scoop: 7 kg.
 3. No paper here allows throwing anything with a point: [THROWN_POINTS](../safety/THROWN_POINTS.md).
 4. You write a newer paper? Put one line "replaced by" at the top of the old one and change this page. Delete nothing.

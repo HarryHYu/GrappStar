@@ -41,7 +41,6 @@
 | light_launcher | Tipping of a 5 kg rover with the line at 12 cm: 54 N in LIGHT_LAUNCHER, 63 N in ROUND2, other rover sizes assumed |
 | table_test | Its sheet says "Still slides: do not print the big one". SAND_DAY and TEST_SHEET print the big scoop without it. The map now says: the salt test first, if somebody does it |
 | table_test, moon_mars | Two different tests are both called TABLE_TEST |
-| test_cart | Cart pull stops at 15 kg, the scoop on the same day at 7 kg. Both are right, but the two sheets lie side by side: say it on both |
 | drill_bite | `DRILL_BITE.md` line 12: "print all four and test them the same day". DRILL_ENDS_TEST: first the drill you already have |
 | faster_print | `PRINT_THESE_NEXT.pdf` numbers the prints 1 to 10. The soft launcher parts (number 6, 3.9 h) stand in no plan before 8 January, the soft dart parts (number 5) come on 27 December only after a YES. The map says: the envelopes decide when |
 | faster_print | `attack/FINDINGS.md` number 2 is out of date: TODAY_2 says 10 h 45, 366 g and nine parts |

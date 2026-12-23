@@ -23,7 +23,7 @@ Try **Practise with invented numbers** first. Your own numbers are not touched.
 - The ratio is worked out round by round. So it is not exactly one middle divided by the other.
 - A round in which one piece reached its stop number is not in the ratio. The page says how many there were. Look at them by hand.
 
-The **two scoops** have their own plates and sheets. Like a plough each needs two numbers: the first 5 cm, and 60 to 120 cm. Stop the light scoop at 5 kg, the one scoop at 8 kg. **The scoops are anchors for dry sand only.** In garden soil their team expects them to skate (simulated with published hardness values, not measured in this garden). A scoop digs in or it skates over the ground. If the dots fall into two groups, say both and do not use the middle.
+The **two scoops** have their own plates and sheets. Like a plough each needs two numbers: the first 5 cm, and 60 to 120 cm. Stop the light scoop at 5 kg, the one scoop at 7 kg. **The scoops are anchors for dry sand only.** In garden soil their team expects them to skate (simulated with published hardness values, not measured in this garden). A scoop digs in or it skates over the ground. If the dots fall into two groups, say both and do not use the middle.
 
 ## On a laptop
 

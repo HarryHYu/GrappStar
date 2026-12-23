@@ -70,8 +70,8 @@ def anchored(t=None, film=False):
     w = World(); t = t or w.m.ev["tension40"]; X0 = w.m.dart(t); c = X0 @ [75, 0, 0, 1]; w = World(c[0], c[1], near=NEAR); d = D.Dart(dirt=0.16); X, j = dart_at(w, d, t); return w, d, X, j, t
 
 
-def field_anchor(d, X, deg, crumbs=52000, heap=0.0095, near=(0.5, 0.42), seed=3):
-    en = entry(d, X, deg); heaps = [(q[0] - 0.002, q[1], 0.024, heap) for q in en] + [(q[0] + 0.014, q[1] + s * 0.010, 0.017, heap * 0.7) for q, s in zip(en, (1, -1))]
+def field_anchor(d, X, deg, crumbs=52000, heap=0.0095, near=(0.5, 0.42), seed=3, more=()):
+    en = entry(d, X, deg); heaps = [(q[0] - 0.002, q[1], 0.024, heap) for q in en] + [(q[0] + 0.014, q[1] + s * 0.010, 0.017, heap * 0.7) for q, s in zip(en, (1, -1))] + list(more)
     f = E.Field(seed, near=near, heaps=heaps, flat=[(-0.085, 0.045, -0.013, 0.013, -0.0012, 0.03), (-0.092, -0.06, -0.02, 0.02, -0.002, 0.02)]); f.build(); return f, en
 
 

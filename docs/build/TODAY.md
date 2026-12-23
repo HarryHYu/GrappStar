@@ -41,7 +41,7 @@ File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, 0.2 mm, no s
 1. Unplug the motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
 2. Lay the motor in the card, open side up. The four big corner holes stay free.
 3. Photos from 40 cm, no flash, the whole card in the picture: from above, from the left, from the front. Do not move anything in between.
-4. Then steel cover and screws in the card, one photo from above.
+4. Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card.
 
 ### Done?
 
@@ -51,7 +51,7 @@ File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, 0.2 mm, no s
 - [ ] White card
 - [ ] Four photos
 
-**Send the film and the five photos in the chat. Then stop.** Job 4 can wait until tomorrow.
+**Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
 Next dry afternoon: the garden test, sheet 4 in this folder. The letter to the police goes to an adult today.
 

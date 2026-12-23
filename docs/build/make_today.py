@@ -47,9 +47,9 @@ def words():
                [f"File: `{CARD}`. White PLA, 0.2 mm, no supports, 1 hour.", ["Unplug the motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.",
                  "Lay the motor in the card, open side up. The four big corner holes stay free.",
                  "Photos from 40 cm, no flash, the whole card in the picture: from above, from the left, from the front. Do not move anything in between.",
-                 "Then steel cover and screws in the card, one photo from above."]])],
+                 "Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card."]])],
         done=["Drill test", "Garden plate", "Photo of five things", "White card", "Four photos"],
-        end=["**Send the film and the five photos in the chat. Then stop.** Job 4 can wait until tomorrow.",
+        end=["**Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.",
              "Next dry afternoon: the garden test, sheet 4 in this folder. The letter to the police goes to an adult today."],
         small="Printing times are calculated. The pictures are drawn by a computer.")
     two = dict(
@@ -57,7 +57,7 @@ def words():
         lead="Start one print. It runs all night.",
         lead2="**Only when somebody told you in the chat: the new launcher files are there.** Do not use older files of by hand 1, by hand 2, by hand 6, black file 5 and the fit test: they are wrong.",
         jobs=[("Before bed: start the plate", ("first_plate.jpg", "The seven parts of the first plate"),
-               [f"File: `base/print_sets/ready/{PLATE}.3mf`", f"Drag it into Bambu Studio. Choose **Open as project**. Change nothing. Slice. It must say about **{t} and {g}**. Print.",
+               [f"File: `base/print_sets/ready/{PLATE}.3mf`", f"Drag it into Bambu Studio. Choose **Open as project**. Change nothing. Slice. It must say about **{t} and {g}**. Is there 100 g more than that on the roll? Print.",
                 "Another number: do not print, send a photo of the screen."]),
               ("Put these on the table for tomorrow", None,
                ["A sharp knife, the key for the small screws, 3 small screws (M3 x 8), vaseline, a ruler, a bank card, the kitchen scale, and the two steel rings (47 mm wide, 20 mm hole)."]),

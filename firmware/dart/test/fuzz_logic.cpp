@@ -238,7 +238,7 @@ static void dumpEvents(int n) {
   }
 }
 
-static const char* INV_NAME[13] = {"", "hardware matches dir (pause only)", "run time limits", "stall stopped (seq 3.0 s, manual 2.5 s)",
+static const char* INV_NAME[13] = {"", "hardware matches dir (pause only)", "run time limits", "stall stopped (seq 3.0, leg out 6, hand 2.5 s)",
   "stop() turns all off at once", "no motor while a fault is latched", "no motor in FLIGHT", "phase valid and consistent",
   "status / flightlog JSON valid", "auto only after /auto or impact landing", "nominal auto and release complete",
   "no deploy unless belly down, no foot", "a tail left up is reported (tail_up)"};
@@ -514,6 +514,7 @@ static void checkAll(bool afterStop) {
       bool sq = T.stallSeq[m];
       bool covered = sq || (!T.stallMaskChg[m] && T.stallNmax[m] <= 2 && T.stallSpdMin[m] >= 150 && T.stallSpdMax[m] == T.stallSpdMin[m]);   // speed changed (+/-) mid stall: outside (seed 13 ep 3484)
       uint32_t limit = sq ? 3000 : 2500;
+      if (m == KICK && K.seq == RT_LEG_OUT) limit = 2 * K.tu.legStallMs;   // v4.8: the leg may push for 3 s at its stall, and one low current reading starts the 3 s again (seed 16 ep 4026: 5.2 s)
       // documented known limit (API.md): pods at a stop or jammed while the drills' current rises during each pause by
       // more than the margin are only ended by the pods time limit. Still bounded: deployMaxMs + 0.5 s
       // "more than the margin": the auger's change in each pause against the worm's stall margin over its line at this

@@ -261,6 +261,9 @@ def test_cli_base_reel_is_bounded(monkeypatch):
             sent.append((name, kw))
             return {"ok": True}
 
+        def add_evt_callback(self, cb):         # the lock after a missing shot listens (comms/shot_lock.py)
+            pass
+
         def event_mark(self):
             return 0
 
@@ -269,7 +272,7 @@ def test_cli_base_reel_is_bounded(monkeypatch):
     monkeypatch.setattr(cli, "_base_client", lambda a: C())
     cli.main(["base", "reel", "0.5"])
     names = [n for n, _ in sent]
-    reel_kw = sent[0][1]
+    reel_kw = dict(sent)["reel"]
     assert "ms" not in reel_kw or "stop" in names, f"unbounded reel per C1: {sent}"
 
 

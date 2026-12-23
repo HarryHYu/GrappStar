@@ -1,0 +1,66 @@
+{
+ "rope": {
+  "1.7": {
+   "sag at 2.5 N, mm": 1.0,
+   "line that lets 2.5 N fall to 1 N, by sag, mm": 0.008
+  },
+  "3.5": {
+   "sag at 2.5 N, mm": 4.2,
+   "line that lets 2.5 N fall to 1 N, by sag, mm": 0.071
+  },
+  "4.8": {
+   "sag at 2.5 N, mm": 7.9,
+   "line that lets 2.5 N fall to 1 N, by sag, mm": 0.183
+  }
+ },
+ "sack": {
+  "share of drilling time with 1.5 to 3.5 N, %": [
+   15,
+   85,
+   92
+  ],
+  "average share, %": 73,
+  "loose (under 0.5 N), average %": 8,
+  "runs with a jerk over 5 N, %": 0
+ },
+ "band": {
+  "share of drilling time with 1.5 to 3.5 N, %": [
+   0,
+   48,
+   81
+  ],
+  "average share, %": 45,
+  "loose (under 0.5 N), average %": 38,
+  "runs with a jerk over 5 N, %": 0
+ },
+ "winch": {
+  "share of drilling time with 1.5 to 3.5 N, %": [
+   0,
+   2,
+   9
+  ],
+  "average share, %": 4,
+  "loose (under 0.5 N), average %": 81,
+  "runs with a jerk over 5 N, %": 81
+ },
+ "rover": {
+  "share of drilling time with 1.5 to 3.5 N, %": [
+   3,
+   11,
+   19
+  ],
+  "average share, %": 11,
+  "loose (under 0.5 N), average %": 40,
+  "runs with a jerk over 5 N, %": 95
+ },
+ "sack at once": {
+  "share of drilling time with 1.5 to 3.5 N, %": [
+   0,
+   0,
+   99
+  ],
+  "average share, %": 14,
+  "loose (under 0.5 N), average %": 77,
+  "runs with a jerk over 5 N, %": 0
+ }
+}

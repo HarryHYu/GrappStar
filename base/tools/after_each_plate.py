@@ -35,7 +35,7 @@ from cad.lib import prim, tf                       # noqa: E402
 from tools import print_sets as PS                 # noqa: E402
 from tools import stage_kit as K                   # noqa: E402
 
-OUT = os.path.join(PS.OUT, "AFTER_EACH_PLATE.pdf")
+OUT = os.path.join(PS.OUT, "AFTER_EACH_PLATE_motor_side.pdf")
 STAGES = os.path.join(BASE, "stages")
 TITLE = "After each plate: it is off the printer, what now?"
 HAND = "1_launcher_by_hand_PLA_"
@@ -48,7 +48,7 @@ ORDER = [("p1", HAND + "1_of_7_with_brim"), ("soft", "2_launcher_soft_parts_TPU"
 FILE = dict(ORDER)
 
 # what the text relies on: these parts have to be on these plates, or the sheet is wrong
-NEEDS = dict(p1=("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "hand_crank", "launch_drive_gear"),
+NEEDS = dict(p1=("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing", "hand_crank", "launch_drive_gear", "bearing_key_1", "bearing_key_2"),
              soft=("bumper_1", "bumper_2", "soft_finger_1", "soft_finger_2"),
              p6=("launch_big_gear", "launch_carriage", "launch_gear_stub", "launch_sleeve", "crank_extension"),
              p4=("launch_side_r", "launch_spacer_big", "launch_spacer_drive"),
@@ -56,7 +56,7 @@ NEEDS = dict(p1=("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "wi
              p7=("dummy_dart", "launch_rail_rear", "safety_bar"), p5=("frame_deck_2", "launch_carriage_yoke", "launch_rail_front"), p2=("frame_deck_1",),
              m2=("lever_3", "motor_shaft", "winch_bracket"), m4=("drum_shaft", "frame_ebay", "frame_ebay_esp_clamp", "winch_gear", "winch_idler_1", "winch_idler_3"),
              m1=("frame_ebay_lid", "motor_plate", "winch_idler_2"), m3=("drum_coupler", "lever_1", "lever_2", "motor_pinion", "winch_idler_bar"))
-STRONG = dict(p1=("winch_shaft", "winch_collar"), soft=(), p6=("launch_carriage", "launch_gear_stub", "launch_sleeve"), p4=(), p3=("spring_pin_1", "spring_pin_2", "spring_pin_3", "spring_pin_4"),
+STRONG = dict(p1=("winch_shaft", "winch_collar", "bearing_key_1", "bearing_key_2"), soft=(), p6=("launch_carriage", "launch_gear_stub", "launch_sleeve"), p4=(), p3=("spring_pin_1", "spring_pin_2", "spring_pin_3", "spring_pin_4"),
               p7=(), p5=("launch_carriage_yoke",), p2=(), m2=("motor_shaft",), m4=("drum_shaft", "winch_gear"), m1=(), m3=("motor_pinion",))
 
 
@@ -113,9 +113,9 @@ def gaps():
     g["round plate in frame"] = hole(A["winch_frame"], sum(ch["far"]) / 2, ax, "y") - max(np.hypot(*q.T).max() for q in _sec(A["winch_bushing"], "z", 157.0))
     g["collar on screw"] = hole(A["winch_collar"], 105.0) - flat(A["winch_shaft"], 105.0)
     g["crank on winch"] = flat(A["hand_crank"], 9.0) - flat(A["winch_shaft"], 30.0)
-    seat = [np.hypot(*q.T).max() for q in _sec(A["launch_drive_gear"], "z", 10.0)]
+    seat = [np.hypot(*q[q[:, 0] < 0].T).max() for q in _sec(A["launch_drive_gear"], "z", 10.0) if (q[:, 0] < 0).any()]      # not on the side of the key's pocket
     g["bearing in drive gear"] = sorted(seat)[0] - 23.5                      # the steel ring is 47.0 wide
-    g["bearing in big gear"] = sorted(np.hypot(*q.T).max() for q in _sec(A["launch_big_gear"], "z", 0.0))[0] - 23.5
+    g["bearing in big gear"] = sorted(np.hypot(*q[q[:, 0] < 0].T).max() for q in _sec(A["launch_big_gear"], "z", 0.0) if (q[:, 0] < 0).any())[0] - 23.5
     from shapely.geometry import Polygon, box
     stub = [Polygon(q) for q in _sec(A["launch_gear_stub"], "z", 0.0)][0].intersection(box(-30, -30, 0, 30))     # the half without the rib
     g["axle in bearing"] = 10.0 - max(math.hypot(*p) for p in stub.exterior.coords)
@@ -296,7 +296,7 @@ def from_above(key, fn):
 
 
 SHORT = dict(launch_carriage_yoke="yoke", safety_bar="red bar", frame_ebay_esp_clamp="small bar", winch_bushing="round bearing plate", launch_spacer_drive="ring with a nose", frame_ebay="box", frame_ebay_lid="lid",
-             spring_pin="pin", square_block="square block", lever="contact lever", winch_idler="equal gear", bumper="soft bumper", soft_finger="soft finger")
+             spring_pin="pin", bearing_key="key", square_block="square block", lever="contact lever", winch_idler="equal gear", bumper="soft bumper", soft_finger="soft finger")
 CELL = 5                                                                 # pixels per cell of the masks that keep the names off the parts
 
 
@@ -425,7 +425,7 @@ COL = dict(winch_shaft="#3a3f45", winch_gear="#d97a00", winch_collar="#ff4f00", 
            soft_finger="#e0b040", winch_bracket="#9aa4ae", launch_side_l="#a9c8a2", launch_side_r="#a9c8a2", launch_rail_rear="#c9ccd1", launch_rail_front="#b0b8c4", launch_carriage="#4c86c6",
            launch_carriage_yoke="#d98a3a", launch_big_gear="#3d7cc9", launch_drive_gear="#2f6db5", launch_sleeve="#3a3f45", launch_gear_stub="#3a3f45", launch_spacer_drive="#5a5f65", launch_spacer_big="#5a5f65",
            square_block="#d0a030", bumper="#404040", frame_deck_1="#a4abb2", frame_deck_2="#8b939b", hand_crank="#d97a00", crank_extension="#d97a00", safety_bar="#d01818", dummy_dart="#e8c040",
-           motor_plate="#7f98b5", motor_shaft="#3a3f45", motor_pinion="#d97a00", drum_coupler="#2f9e6e", drum_shaft="#3a3f45", frame_ebay="#c9b48a", frame_ebay_lid="#c9b48a", lever="#5fae5f", steel="#777c84")
+           motor_plate="#7f98b5", motor_shaft="#3a3f45", motor_pinion="#d97a00", drum_coupler="#2f9e6e", drum_shaft="#3a3f45", frame_ebay="#c9b48a", frame_ebay_lid="#c9b48a", lever="#5fae5f", bearing_key="#d01818", steel="#777c84")
 
 
 def _parts():
@@ -441,6 +441,8 @@ def _parts():
     L.update({k: (A[k], wd) for k in ("winch_shaft", "winch_drum", "winch_bushing", "winch_gear")})
     L["collar_in"], L["collar_out"] = (A["winch_collar"], wd), (A["winch_collar"], tf.mul(wd, tf.T(0, 0, -W.TRAVEL)))
     L["steel_1"], L["steel_2"] = (D.sprag_solid(m["P"]), tf.mul(Y, tf.T(0, 0, D.SPR1_Y[0]))), (D.sprag_solid(m["P"]), tf.mul(big, tf.T(0, 0, D.SPR2_Y[0])))
+    kz = tf.T(0, 0, -0.3 - D._BR().KEY_L)
+    L["key_1"], L["key_2"] = (A["bearing_key"], tf.mul(Y, tf.T(0, 0, D.SPR1_Y[1]), kz)), (A["bearing_key"], tf.mul(big, tf.T(0, 0, D.SPR2_Y[1]), kz))
     for k, (y, ww) in zip("rl", D.WINCH_KEYS):
         L["block_" + k] = (A["square_block"], tf.mul(tf.T(D.U_REAR, y, ww), tf.Ry(90), tf.Rz(45)))
     for sg, sd in ((1, "l"), (-1, "r")):
@@ -458,7 +460,7 @@ def _parts():
 def _colour(k):
     k = {"collar_in": "winch_collar", "collar_out": "winch_collar", "crank": "hand_crank", "winch_crank": "hand_crank", "sled": "launch_carriage", "yoke": "launch_carriage_yoke", "dummy": "dummy_dart"}.get(k, k)
     k = re.sub(r"_(l|r|1|2|3|drum|collar)$", "", k) if k not in COL else k
-    return COL[{"block": "square_block", "finger": "soft_finger"}.get(k, k)]
+    return COL[{"block": "square_block", "finger": "soft_finger", "key": "bearing_key"}.get(k, k)]
 
 
 def build_picture(key, fn):
@@ -469,7 +471,7 @@ def build_picture(key, fn):
     dz, Y = w["deck_z"], tf.Rx(-90)
     got = lambda ks, X=tf.I4, off={}: {k: prim.place(L[k][0], tf.mul(X, tf.T(*off.get(k, (0, 0, 0))), L[k][1])) for k in ks}
     ride = lambda u, ks: {k: prim.place(slide(u)[k][0], tf.mul(RW, slide(u)[k][1])) for k in ks}
-    gears = ["launch_gear_stub", "launch_big_gear", "steel_2", "launch_sleeve", "launch_drive_gear", "steel_1"]
+    gears = ["launch_gear_stub", "launch_big_gear", "steel_2", "key_2", "launch_sleeve", "launch_drive_gear", "steel_1", "key_1"]
     box_ = ["launch_side_r", "launch_side_l", *gears, "launch_spacer_big", "launch_spacer_drive", "launch_rail_rear"]
     whole = [*box_, "launch_rail_front", "bumper_l", "bumper_r", "block_l", "block_r", "winch_frame", "winch_shaft", "winch_drum", "winch_bushing", "collar_out"]
     ground, m_, wh = None, (40, 40, 40, 40), (1300, 850)
@@ -477,9 +479,9 @@ def build_picture(key, fn):
         B, cam = got(["winch_frame", "winch_shaft", "winch_drum", "winch_bushing", "collar_out", "winch_crank"]), (-150, 38)
         t, m_ = {"winch_bushing": "round bearing plate", "winch_drum": "drum", "collar_out": "collar: one finger here", "winch_crank": "hand crank", "winch_frame": "frame", "winch_shaft": "winch shaft"}, (200, 90, 200, 40)
     elif key == "p6":
-        o = {"launch_gear_stub": (110, -70, 0), "steel_2": (110, -30, 0), "launch_big_gear": (110, 15, 0), "launch_sleeve": (0, -70, 0), "steel_1": (0, -20, 0), "launch_drive_gear": (0, 15, 0), "crank_extension": (0, 45, 0), "crank": (0, 75, 0)}
+        o = {"launch_gear_stub": (110, -70, 0), "steel_2": (110, -30, 0), "key_2": (110, -8, 0), "key_1": (0, 0, 0), "launch_big_gear": (110, 15, 0), "launch_sleeve": (0, -70, 0), "steel_1": (0, -20, 0), "launch_drive_gear": (0, 15, 0), "crank_extension": (0, 45, 0), "crank": (0, 75, 0)}
         B, cam = got([*gears, "crank_extension", "crank"], off=o), (-40, 18)
-        t, m_ = {"launch_gear_stub": "gear axle", "steel_2": "steel bearing", "launch_big_gear": "big gear", "launch_sleeve": "launch sleeve", "steel_1": "steel bearing", "launch_drive_gear": "drive gear", "crank_extension": "extension", "crank": "crank"}, (60, 90, 60, 60)
+        t, m_ = {"launch_gear_stub": "gear axle", "steel_2": "steel bearing", "key_2": "key", "launch_big_gear": "big gear", "launch_sleeve": "launch sleeve", "steel_1": "steel bearing", "launch_drive_gear": "drive gear", "crank_extension": "extension", "crank": "crank"}, (60, 90, 60, 60)
     elif key == "p4":
         B, cam = got(["launch_side_r", *gears, "crank_extension", "crank"], RW), (55, 20)
         ground, wh, m_ = prim.box(-125, 135, 30, 260, dz - 5, dz), (1300, 1000), (230, 40, 230, 70)
@@ -533,21 +535,21 @@ def build_picture(key, fn):
 TEXT = dict(
     p1=dict(
         title="the winch, and the test for all other plates", w=56, bw=60,
-        clean="Take the brim off all seven parts, also out of every gap between the teeth of the drive gear. Red edges: the big hole of the drum, the hole of the round bearing plate, the hole of the collar, "
+        clean="Take the brim off all nine parts, also off the two tiny keys (do not lose them), also out of every gap between the teeth of the drive gear. Red edges: the big hole of the drum, the hole of the round bearing plate, the hole of the collar, "
               "the rim at the thick end of the winch shaft, and the two square holes in the frame.",
-        checks=[("Weight", "All seven clean parts on the kitchen scale.", "About {grams} g together.", "Much less (under {less} g): the inside was not printed full. Look at the settings before you print anything else."),
+        checks=[("Weight", "All nine clean parts on the kitchen scale.", "About {grams} g together.", "Much less (under {less} g): the inside was not printed full. Look at the settings before you print anything else."),
                 ("Shaft and drum", "Hold the winch shaft upright, six sided end up, and drop the drum over it. Then the round bearing plate the same way.",
                  "The drum slides down by itself ({drum on shaft}). The plate turns freely with a light wobble ({shaft in round plate}).", "Scrape the red edges once more. Still stuck: stop, send a photo, do not print the next plate."),
                 ("Collar", "Put the collar on the coarse screw of the shaft and turn it.", "It runs over the whole screw with one light finger and rattles a little ({collar on screw}).", "Look for strings of plastic in the screw and in the collar and cut them off."),
                 ("A screw straight into plastic", "Round bearing plate into the big round opening of the frame, its peg in the small hole, 1 screw M3 x 8. In and out three times.",
                  "The plate goes in by hand ({round plate in frame}). The screw bites every time and stops when its head touches.", "It turns without biting, or the plastic splits: stop, send a photo. All screws of the launcher hold in the same way."),
-                ("Steel bearing", "Push one of the two steel one-way bearings into the drive gear with your thumbs, its slot over the rib. Hold the gear and turn the inner ring with a finger.",
-                 "It goes in without a hammer ({bearing in drive gear}). One way the ring slips, the other way it grips.", "Scrape where the bearing goes in. Never file the teeth."),
+                ("Steel bearing", "Hold the wide nose of a small key to the slot on the outside of the bearing. It goes in: use that side. It does not: turn the key round. Put the key into the pocket in the seat of the drive gear, that nose to the middle. Push the bearing in with your thumbs, its slot over the nose. Hold the gear and turn the inner ring with a finger.",
+                 "It goes in without a hammer ({bearing in drive gear}), the last bit a little harder. One way the ring slips, the other way it grips.", "Scrape where the bearing goes in. Never file the teeth."),
                 ("Crank", "Push the hand crank onto the six sided end of the shaft.", "On and off by hand ({crank on winch}).", "Clean the corners of the six sided hole.")],
         build="**The winch, without its two soft fingers.** Sheet 1, part A, steps 3 to 7 (vaseline, drum and collar into the frame, shaft through, round plate, crank). Then **Test 1, in and out**: "
               "lay one finger lightly on the collar, it does the work of the soft finger. Crank counter-clockwise: the collar walks into the drum and the drum turns along. Clockwise: it walks out and the drum is free. 30 times. "
               "This is the cleverest part of the whole machine, and you know on day one whether it works.",
-        strong="winch shaft and collar", stay="Frame, drum, round plate, drive gear and crank stay."),
+        strong="winch shaft, collar and the two keys", stay="Frame, drum, round plate, drive gear and crank stay."),
     soft=dict(
         title="the soft parts",
         clean="No brim on this plate. Pull thin strings off with your fingers, cut thicker ones with scissors. The long flat side of the two soft fingers must be smooth: it rubs on the drum.",
@@ -565,7 +567,7 @@ TEXT = dict(
               "Red edges: that long edge, the hole in the big gear, the hole in the cup of the launch sleeve.",
         checks=[("Sled straight", "Stand the sled on the edge it was printed on, on a glass plate or a flat table. Try to push a bank card (0.76 mm) under its middle and under its ends.", "The card does not go under anywhere.",
                  "An end has come off the plate while printing. Do not bend it by force: wash the plate, print only the sled again."),
-                ("The brake", "Push the second steel bearing into the back of the big gear, slot over the rib. Push the gear axle through the bearing and the gear, its rib in the slot of the inner ring.",
+                ("The brake", "Key and second steel bearing into the back of the big gear, the same way as in the drive gear. Push the gear axle through the bearing and the gear, its rib in the slot of the inner ring.",
                  "In by hand ({bearing in big gear} at the steel, {big gear on axle} in the gear). Hold the axle: the gear turns one way only.", "It turns both ways or not at all: scrape, look at the rib. Not solved: stop, send a photo. This brake holds the springs later."),
                 ("Sleeve", "The launch sleeve into the bearing of the drive gear, its rib in the slot.", "In by hand.", "Scrape the rib lightly at its end."),
                 ("Crank", "Extension onto the six sided end of the sleeve, crank onto the extension.", "On and off by hand ({extension on sleeve}, the crank the same).", "Clean the corners of the holes."),
@@ -609,12 +611,12 @@ TEXT = dict(
     p5=dict(
         title="front rail and yoke: the whole launcher",
         clean="Brim off, also inside the channel of the front rail and in the slots of the yoke. Red edges: the inside of the channel, the tongue of the yoke, and the whole edge with the three wedges on the small deck tile.",
-        checks=[("Sled through both rails", "Take the left side plate off the gearbox and hang the lugs of the front rail into the right one, in front of the rear rail. Turn the gap in the big gear up and push the sled through both.", "It passes the joint without a jerk.", "Scrape both ends of the channel at the joint."),
+        checks=[("Sled through both rails", "Take the left side plate off the gearbox and turn the gap in the big gear up. Hold the front rail 1 cm to the left of the right plate, lower it from above over the big gear, then push its lugs into the right plate. Push the sled through both rails.", "It passes the joint without a jerk.", "Scrape both ends of the channel at the joint."),
                 ("Yoke", "Push the tongue of the yoke into the slot of the sled.", "In by hand ({yoke tongue in sled}), and the four screw holes are in line.", "Scrape the tongue."),
                 ("Bumpers", "Push the soft bumpers onto the square pegs of the two ears.", "They go on with a firm push.", "Clean the last bits of brim off the pegs."),
                 ("Pins", "Push a pin through the slots at the front of the rail and through the fork of the yoke.", "In and out by hand ({pin in fork}). Then put the pins away, no spring goes on.", "Look for strings in the holes."),
                 ("Dummy dart", "Lay it into the half pipe of the yoke.", "It lies flat and comes out when you lift it.", "Cut off strings.")],
-        build="**The whole launcher, by hand, without springs.** Melt in 2 inserts at the front rail and 4 at the yoke (sheet 1, part B, step 1). Front rail into the right side plate with 2 screws (step 3), left plate back on (step 6), then sled, winch and crank (steps 7, 8 and 10). "
+        build="**The whole launcher, by hand, without springs.** Melt in 2 inserts at the front rail and 4 at the yoke (sheet 1, part B, step 1). Front rail from above over the big gear, gap up, then into the right side plate with 2 screws, left plate back on (step 6), then sled, winch and crank (steps 7, 8 and 10). "
               "The deck is still missing: stand the launcher on the table on its own two feet and keep a hand on it. Now **Test 1 of part B, all six points**: ten times the crank draws the sled back and lets it go, it never slips back, and the red bar holds it.",
         strong="yoke", stay="Front rail and small deck tile stay."),
     p2=dict(
@@ -714,7 +716,7 @@ def markdown(pic):
     md += ["", f"Plates 1 to 8 are the launcher by hand crank: {hours(hand):.0f} hours of printing. One long plate each night and a short one by day make about a week, with the evenings free for the tests. Plates 9 to 12 are the motor side, {hours(motor):.0f} hours more. They can wait until the launcher works by hand.", "",
            "**Three rules**", "",
            "1. The next plate starts only when all checks of the last one are ticked.",
-           "2. A check fails and cleaning does not help: stop, take a photo of the two parts with a ruler beside them, send it, and do not print on. Every gap is one number in the drawing. Changing it and sending new files is quick, filing for a week is not.",
+           "2. A check fails and cleaning does not help: stop, take a photo of the two parts with a ruler beside them, send it in the chat, and do not print on. Every gap is one number in the drawing. Changing it and sending new files is quick, filing for a week is not.",
            "3. **No spring goes on any of these parts.** All of this works with the hand crank, without springs and without the motor. The springs wait for the strong black parts and for the answer to the letter (sheet 1).", "",
            "\"Sheet 1\" is HOW_TO_BUILD_1_by_hand, \"sheet 2\" is HOW_TO_BUILD_2_motor_side: the building steps are there. All pictures are computer pictures of the drawing. All numbers are calculated or measured on the drawing, nobody has printed these parts yet.", "",
            "@@pagebreak", "## The same after every plate", "",
@@ -735,7 +737,7 @@ def markdown(pic):
            f"| {num['collar on screw']} mm | collar on the coarse screw | runs easily and rattles |", "",
            "**Too tight in one place:** scrape the red edge once more, then turn the two parts in each other a few times. **Too tight everywhere, or so loose that a part moves by more than 1 mm:** that is the printer or the drawing and not your cleaning. Do not file, do not scale the files, do not print the next plate. Send a photo.", "",
            "**One bad part:** print only that one again. Open the same file and delete the other parts.", "",
-           "**On the first day already:** hold one brass insert to the ruler. If it is 5 mm thick or more, send the number before you print the plate with the rear rail (number 6), the first one with holes for inserts.", "",
+           "**On the first day already:** hold one brass insert to the ruler. If it is about 5 mm wide, melt nothing in, and send the number in the chat before you print the plate with the rear rail (number 6), the first one with holes for inserts.", "",
            "**Steel bearings not there yet?** Do the checks with them later, but before you print number 6.", ""]
     for k in keys:
         t, f, first[0] = TEXT[k], FILE[k], True
@@ -749,7 +751,7 @@ def markdown(pic):
         else:
             c = [(top, "From above")] + ([(under, "Sand = brim, red = scrape")] if under else []) + [(build, "What you can build now")]
             w = 40 if k in ("m2", "m4") else 52
-            md += ["| " + " | ".join(f"![]({p} \"{w if q != 'What you can build now' else w + (0 if k in ("m2", "m4", "m3") else 14)} mm\")" for p, q in c) + " |", "|" + "---|" * len(c), "| " + " | ".join(q for _, q in c) + " |", ""]
+            md += ["| " + " | ".join(f"![]({p} \"{w if q != 'What you can build now' else w + (0 if k in ('m2', 'm4', 'm3') else 14)} mm\")" for p, q in c) + " |", "|" + "---|" * len(c), "| " + " | ".join(q for _, q in c) + " |", ""]
         md += [f"**Clean.** {fill(t['clean'])}", "", "**Check**", ""]
         md += [f"{i}. □ **{a}.** {fill(b)} **Must:** {fill(c)} **If not:** {fill(d)}" for i, (a, b, c, d) in enumerate(t["checks"], 1)]
         md += ["", "**With this plate you can already build and try**", ""]
@@ -762,7 +764,7 @@ def markdown(pic):
     md += ["## And then", "",
            "- **The file with \"after_motor_photos\" in its name waits.** The parts in it are drawn from guesses until the photos of your motor are there.",
            "- **Strong black plastic:** file 5 comes when everything above works without springs. All shapes are then proven in cheap plastic, and only the loaded parts are printed again. File 6 belongs to the motor and waits for its photos too.",
-           "- **Springs** go on after that, and only when the answer to the letter to the police is there. Sheet 1 says how.", ""]
+           "- **Springs** go on after that, and only when the answer to the letter to the police is there. BOOK_3_springs_and_shots says how.", ""]
     return "\n".join(md)
 
 
@@ -826,8 +828,16 @@ def main(again=None):
         fn = os.path.join(d, dict(top="t_", under="u_", build="b_", small="n_", lip="")[kind] + k + ".jpg")
         return fn if os.path.exists(fn) else None
     md = markdown(pic)
+    # plates 1 to 8 are in the book now (tools/book_of_plates.py): this sheet keeps the four plates of the motor side
+    md = md[md.index("## 9. "):]
+    for a, b in (("Sheet 2, part B", "HOW_TO_BUILD_2_motor_side, part B"), ("sheet 2, part B", "HOW_TO_BUILD_2_motor_side, part B")):
+        md = md.replace(a, b)
+    md = md.replace("## 10. ", "@@pagebreak\n## 10. ", 1)
+    assert not re.search(r"[Ss]heet [12]\b", md), re.findall(r".{40}[Ss]heet [12]\b.{20}", md)
+    md = ("# The four plates of the motor side: clean, check, try\n\nOne after the other, when BOOK_1 is finished. The rules are the same as there: cold plate, skirt off, knife round the red edges, "
+          "the next plate only when all boxes are ticked. Stop means: a photo into the chat.\n\n") + md
     assert "\u2014" not in md and "\u2013" not in md, "no long dashes"
-    MG.build_pdf(md, OUT, "After each plate")
+    MG.build_pdf(md, OUT, "The four plates of the motor side")
     print("written:", OUT)
 
 

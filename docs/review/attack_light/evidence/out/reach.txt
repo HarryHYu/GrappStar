@@ -1,0 +1,44 @@
+pusher on sled x 6                           head free                   driver 120 mm, L key short end in 285 deg, long end in 360 deg, two fingers no
+pusher on sled x 16                          head free                   driver 120 mm, L key short end in 255 deg, long end in 360 deg, two fingers no
+hook block on rail, x -28                    head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers no
+   the same with the hooks on                head free                   driver 120 mm, L key short end in 285 deg, long end in 360 deg, two fingers no
+hook block on rail, x -11                    head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers no
+   the same with the hooks on                head free                   driver 120 mm, L key short end in 225 deg, long end in 360 deg, two fingers no
+pin screw of a hook, y 25                    head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+pin screw of a hook, y -25                   head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+joint x 179, sled at the joint               head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+joint x 195, sled at the joint               head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+joint x 211, sled at the joint               head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+joint x 227, sled at the joint               head free                   driver 120 mm, L key short end in 330 deg, long end in 360 deg, two fingers yes
+joint x 195, sled over it                    head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers no
+soft ring, from the front                    head free                   driver 120 mm, L key short end in 165 deg, long end in 225 deg, two fingers no
+   the same, front leg on                    head free                   driver  20 mm, L key short end in 120 deg, long end in   0 deg, two fingers no
+spring pin                                   head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+   the same, all standing                    head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+rail on rear foot                            head free                   driver 120 mm, L key short end in 300 deg, long end in 360 deg, two fingers yes
+rail on front leg                            head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+rear foot on deck x -8                       head free                   driver 120 mm, L key short end in 285 deg, long end in 360 deg, two fingers yes
+   the same before the rail is on            head free                   driver 120 mm, L key short end in 285 deg, long end in 360 deg, two fingers yes
+rear foot on deck x 16                       head free                   driver 120 mm, L key short end in 240 deg, long end in 300 deg, two fingers no
+   the same before the rail is on            head free                   driver 120 mm, L key short end in 300 deg, long end in 360 deg, two fingers no
+front leg on deck y 38                       head free                   driver 120 mm, L key short end in 285 deg, long end in 285 deg, two fingers yes
+   the same with the winch                   head free                   driver 120 mm, L key short end in 285 deg, long end in 285 deg, two fingers yes
+front leg on deck y -38                      head free                   driver 120 mm, L key short end in 285 deg, long end in 285 deg, two fingers yes
+   the same with the winch                   head free                   driver 120 mm, L key short end in 285 deg, long end in 285 deg, two fingers yes
+winch tongue on deck y -8                    head free                   driver 120 mm, L key short end in 240 deg, long end in 360 deg, two fingers yes
+winch tongue on deck y 2                     head free                   driver 120 mm, L key short end in 210 deg, long end in 360 deg, two fingers yes
+winch tongue on deck y 12                    head free                   driver 120 mm, L key short end in 240 deg, long end in 360 deg, two fingers yes
+cheek -24 -16                                head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+   the same with the crank                   head free                   driver 120 mm, L key short end in 345 deg, long end in 360 deg, two fingers yes
+cheek -24 18                                 head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+   the same with the crank                   head free                   driver 120 mm, L key short end in 345 deg, long end in 360 deg, two fingers yes
+cheek 32 18                                  head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+   the same with the crank                   head free                   driver 120 mm, L key short end in 315 deg, long end in 360 deg, two fingers yes
+cheek 32 -18                                 head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+   the same with the crank                   head free                   driver 120 mm, L key short end in 315 deg, long end in 360 deg, two fingers yes
+pawl's pin                                   head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers yes
+crank's screw                                head free                   driver 120 mm, L key short end in 330 deg, long end in 360 deg, two fingers yes
+tray -24                                     head BLOCKED by line_tray   driver   0 mm, L key short end in 360 deg, long end in 360 deg, two fingers no
+   the same, all standing                    head BLOCKED by line_tray   driver   0 mm, L key short end in 285 deg, long end in 360 deg, two fingers no
+tray 32                                      head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers no
+   the same, all standing                    head free                   driver 120 mm, L key short end in 360 deg, long end in 360 deg, two fingers no

@@ -1,0 +1,35 @@
+
+short point (first kit): bending at 2.5 kg, all the way in 16 MPa (70 mm under the ground), 7 cm deep 17; at 5 kg 32
+  settled loam  0.087 N m strict  42 mm ( 24- 84), all in   3 %, holds  41 /  10 N, 25 N in  68 /   0 % | kind  79 mm ( 48-100), all in  23 %, holds  91 /  18 N, 25 N in 100 /   0 %
+  settled loam  0.13 N m  strict  42 mm ( 24-100), all in  13 %, holds  41 /  10 N, 25 N in  68 /  18 % | kind 100 mm ( 64-100), all in  57 %, holds 115 /  23 N, 25 N in 100 /  35 %
+  settled loam  by hand   strict  42 mm ( 24-100), all in  35 %, holds  41 /  10 N, 25 N in  68 /  25 % | kind 100 mm (100-100), all in 100 %, holds 132 /  25 N, 25 N in 100 /  50 %
+  dug bed       0.087 N m strict 100 mm ( 70-100), all in  73 %, holds  38 /  10 N, 25 N in  82 /   0 % | kind 100 mm ( 86-100), all in  83 %, holds  43 /  10 N, 25 N in  90 /   0 %
+  dug bed       0.13 N m  strict 100 mm ( 95-100), all in  90 %, holds  38 /  10 N, 25 N in  82 /   3 % | kind 100 mm (100-100), all in 100 %, holds  43 /  10 N, 25 N in  90 /   3 %
+
+medium, slow thread: bending at 2.5 kg, all the way in 22 MPa (69 mm under the ground), 7 cm deep 23; at 5 kg 44
+  settled loam  0.087 N m strict  51 mm ( 31- 92), all in   8 %, holds  70 /  14 N, 25 N in  78 /   3 % | kind  85 mm ( 54-100), all in  30 %, holds  96 /  19 N, 25 N in 100 /  10 %
+  settled loam  0.13 N m  strict  52 mm ( 31-100), all in  20 %, holds  70 /  14 N, 25 N in  78 /  23 % | kind 100 mm ( 68-100), all in  62 %, holds 121 /  24 N, 25 N in 100 /  45 %
+  settled loam  by hand   strict  52 mm ( 31-100), all in  40 %, holds  70 /  14 N, 25 N in  78 /  27 % | kind 100 mm (100-100), all in 100 %, holds 132 /  25 N, 25 N in 100 /  50 %
+  dug bed       0.087 N m strict 100 mm ( 76-100), all in  77 %, holds  38 /  10 N, 25 N in  82 /   0 % | kind 100 mm ( 90-100), all in  87 %, holds  43 /  10 N, 25 N in  90 /   0 %
+  dug bed       0.13 N m  strict 100 mm ( 96-100), all in  90 %, holds  38 /  10 N, 25 N in  82 /   3 % | kind 100 mm (100-100), all in 100 %, holds  43 /  10 N, 25 N in  90 /   3 %
+
+long point: bending at 2.5 kg, all the way in 30 MPa (70 mm under the ground), 7 cm deep 32; at 5 kg 60
+  settled loam  0.087 N m strict  58 mm ( 38- 94), all in   8 %, holds  83 /  17 N, 25 N in  83 /   8 % | kind  86 mm ( 54-100), all in  30 %, holds  99 /  19 N, 25 N in 100 /  12 %
+  settled loam  0.13 N m  strict  62 mm ( 38-100), all in  22 %, holds  99 /  18 N, 25 N in  83 /  32 % | kind 100 mm ( 70-100), all in  62 %, holds 123 /  24 N, 25 N in 100 /  45 %
+  settled loam  by hand   strict  64 mm ( 38-100), all in  43 %, holds  99 /  18 N, 25 N in  83 /  35 % | kind 100 mm (100-100), all in 100 %, holds 132 /  25 N, 25 N in 100 /  50 %
+  dug bed       0.087 N m strict 100 mm ( 79-100), all in  77 %, holds  40 /  10 N, 25 N in  82 /   0 % | kind 100 mm ( 92-100), all in  87 %, holds  43 /  10 N, 25 N in  90 /   0 %
+  dug bed       0.13 N m  strict 100 mm ( 97-100), all in  90 %, holds  40 /  10 N, 25 N in  82 /   3 % | kind 100 mm (100-100), all in 100 %, holds  43 /  10 N, 25 N in  90 /   3 %
+
+long A: bending at 2.5 kg, all the way in 40 MPa (72 mm under the ground), 7 cm deep 46; at 5 kg 79
+  settled loam  0.087 N m strict  58 mm ( 42- 88), all in   7 %, holds  77 /  16 N, 25 N in  88 /   2 % | kind  82 mm ( 50-100), all in  25 %, holds  94 /  18 N, 25 N in 100 /   2 %
+  settled loam  0.13 N m  strict  66 mm ( 42-100), all in  18 %, holds 104 /  19 N, 25 N in  88 /  30 % | kind 100 mm ( 66-100), all in  57 %, holds 115 /  23 N, 25 N in 100 /  42 %
+  settled loam  by hand   strict  69 mm ( 42-100), all in  47 %, holds 104 /  19 N, 25 N in  88 /  37 % | kind 100 mm (100-100), all in 100 %, holds 132 /  25 N, 25 N in 100 /  50 %
+  dug bed       0.087 N m strict 100 mm ( 78-100), all in  77 %, holds  40 /  10 N, 25 N in  82 /   0 % | kind 100 mm ( 88-100), all in  87 %, holds  43 /  10 N, 25 N in  90 /   0 %
+  dug bed       0.13 N m  strict 100 mm ( 99-100), all in  90 %, holds  40 /  10 N, 25 N in  82 /   3 % | kind 100 mm (100-100), all in 100 %, holds  43 /  10 N, 25 N in  90 /   3 %
+
+very long, too weak: bending at 2.5 kg, all the way in 73 MPa (74 mm under the ground), 7 cm deep 91; at 5 kg 147
+  settled loam  0.087 N m strict  64 mm ( 46- 93), all in  10 %, holds  84 /  17 N, 25 N in  92 /   3 % | kind  82 mm ( 50-100), all in  28 %, holds  95 /  18 N, 25 N in 100 /   3 %
+  settled loam  0.13 N m  strict  77 mm ( 54-100), all in  20 %, holds 109 /  20 N, 25 N in  92 /  35 % | kind 100 mm ( 66-100), all in  57 %, holds 116 /  23 N, 25 N in 100 /  42 %
+  settled loam  by hand   strict 100 mm ( 54-100), all in  57 %, holds 109 /  20 N, 25 N in  92 /  42 % | kind 100 mm (100-100), all in 100 %, holds 132 /  25 N, 25 N in 100 /  50 %
+  dug bed       0.087 N m strict 100 mm ( 80-100), all in  78 %, holds  40 /  10 N, 25 N in  85 /   0 % | kind 100 mm ( 88-100), all in  87 %, holds  43 /  10 N, 25 N in  90 /   0 %
+  dug bed       0.13 N m  strict 100 mm (100-100), all in  92 %, holds  40 /  10 N, 25 N in  85 /   3 % | kind 100 mm (100-100), all in 100 %, holds  43 /  10 N, 25 N in  90 /   3 %

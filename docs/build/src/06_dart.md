@@ -2,7 +2,7 @@
 
 The dart is the KEDGE v37. It is built from three documents:
 
-- **KEDGE v37 run sheet** (`kedge/pack_v37/KEDGE_v37_run_sheet.pdf`, a separate PDF: print it alongside this guide): the fit
+- **KEDGE v37 run sheet** (`kedge/pack_v38/KEDGE_round10_run_sheet.pdf`, a separate PDF: print it alongside this guide): the fit
   coupon, printing, every assembly step in order, taking it apart, the wire cut list, first power-up, motor direction
   test.
 - **`docs/build/ELECTRONICS_BUILD.md`** (also as PDF): soldering skills, the pad to pad wiring table, a meter check
@@ -22,7 +22,7 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
    (its steps 4.1 to 4.5, electronics guide step D6). **No battery cells yet.**
 5. Wire both decks on the bench, held apart by the tray racks: the lower deck's own ends first, then the upper deck (run sheet step 4.6, electronics guide
    steps D7 to D10). Meter check, then power them once on the bench supply (D11).
-6. Only now the two battery cells, their soft clamps and the voltage check (4.7, 4.8). From here on the 3-pin socket and the battery board are live: tape over them,
+6. Only now the two battery cells, each with a ring of Kapton round its button, their soft clamps and the voltage check (4.7, 4.8). From here on the 3-pin socket and the battery board are live: tape over them,
    loop plug out. Then both decks slide in from the tail together and the last joints are made (4.9, 4.10).
 7. **First power in the dart and the direction test of the two right-angle motors (4.11), then the flat sides of the motor stubs (4.12): lid, covers and tail cover are still
    off**, nothing is on the motor shafts. Then the two round shafts and the drills, their wires pulled in and soldered from above (4.13 to 4.15).
@@ -39,7 +39,7 @@ Power loop plug OUT before any wire moves, before USB goes in, and whenever the 
 
 ### Dart wire cut list
 
-@csv kedge/pack_v37/wire_cut_list.csv
+@csv kedge/pack_v38/wire_cut_list.csv
 
 ## Dart bench tests
 

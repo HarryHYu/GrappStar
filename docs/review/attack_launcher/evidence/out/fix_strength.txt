@@ -1,0 +1,6 @@
+printed 0 too thin; weakest at the still load of 115 N: [('slot in the bore, 1.6 deep', 'rib of the axle against the steel (press', 3.7, 2.2), ('outer slot 3 mm', "key in the gear's pocket, side (pressure", 4.2, 4.2), ('outer slot 6 mm', "key in the gear's pocket, side (pressure", 4.2, 4.2)]
+   force where the weakest place reaches its real strength: 426 N, its careful value 253 N
+printed 0.1 too thin; weakest at the still load of 115 N: [('slot in the bore, 1.6 deep', 'rib of the axle against the steel (press', 3.5, 2.1), ('outer slot 3 mm', "key in the gear's pocket, side (pressure", 3.8, 3.8), ('outer slot 6 mm', "key in the gear's pocket, side (pressure", 3.8, 3.8)]
+   force where the weakest place reaches its real strength: 403 N, its careful value 242 N
+printed 0.2 too thin; weakest at the still load of 115 N: [('slot in the bore, 1.6 deep', 'rib of the axle against the steel (press', 3.2, 1.9), ('outer slot 3 mm', "key in the gear's pocket, side (pressure", 3.5, 3.5), ('outer slot 6 mm', "key in the gear's pocket, side (pressure", 3.5, 3.5)]
+   force where the weakest place reaches its real strength: 369 N, its careful value 219 N

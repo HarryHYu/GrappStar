@@ -16,9 +16,10 @@ from typing import Any, Dict, Optional
 
 from .ballistics import Ballistics
 from .comms.base import BaseClient, BaseDisconnected, BaseError, BaseTimeout, base_fw_text, fw_age
+from .comms.shot_lock import ShotLock
 from .comms.dart import Dart, DartError, DartPoller
 from .jlog import JLog
-from .mission import STEPS, Mission, MissionConfig, arms_down, dart_seated, fold_unsure, folded, placement, look_first, base_err_text, tip_cap_n
+from .mission import STEPS, UNSEEN_TEXT, Mission, MissionConfig, arms_down, dart_seated, fold_unsure, folded, placement, look_first, base_err_text, tip_cap_n
 from .rover import OperatorRover, RoverDrive
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -107,6 +108,7 @@ class App:
             # or a dead Jetson stops the motor by itself
             self.base = BaseClient(c.base_port, keepalive_s=c.mission.host_timeout_s)
             self.dart = Dart(c.dart_host, timeout=1.0)
+        ShotLock(self.base, "" if c.sim else None).guard()      # after a shot that nobody saw nothing moves before a person has looked
         self.base.on_line = self._base_line
         self.base.start()
         self.dart_poller = DartPoller(self.dart).start()
@@ -236,12 +238,20 @@ class App:
         if phase is None:
             return "UNKNOWN"
         stale = self.base.tel_t > 0 and time.time() - self.base.tel_t > 3.0
-        return "NOT_KNOWN_SAFE" if stale or phase == "RESETTING" or not self.base.connected else "REST"
+        return "NOT_KNOWN_SAFE" if self._locked() or stale or phase == "RESETTING" or not self.base.connected else "REST"
 
     def _look(self) -> tuple:
         """(kind, plain words) while the base does not know whether the launcher is drawn: somebody has to look."""
         tel = self.base.tel or {}
-        return look_first(getattr(self, "base_status", {}) if tel.get("fault") else {}, tel)
+        kind, text = look_first(getattr(self, "base_status", {}) if tel.get("fault") else {}, tel)
+        m = getattr(self, "mission", None)
+        if (not kind and self._locked() and tel.get("state") != "FIRE" and tel.get("phase") != "RESETTING"
+                and not (m and m.running() and m.step == "FIRE")):
+            return "unseen", UNSEEN_TEXT
+        return kind, text
+
+    def _locked(self) -> bool:
+        return bool(getattr(getattr(self.base, "shot_lock", None), "why", ""))
 
     def warning(self) -> str:
         """What the operator must know at any moment, "" when all is well: a STOP that is not confirmed, a log that is not
@@ -360,6 +370,8 @@ class App:
         with self.lock:
             if self._busy():
                 return {"ok": False, "msg": "mission already running"}
+            if self._locked():
+                return {"ok": False, "msg": UNSEEN_TEXT + " Go and look, then press Recover dart: it asks what you saw"}
             if self.sim and not self.sim.wait_ready(0):
                 return {"ok": False, "msg": "simulator still rendering the flight, try again in a few seconds"}
             self.mission = self._make_mission()

@@ -1,5 +1,11 @@
-// KEDGE dart control logic v4.7 (dart v37): plain C++, no Arduino calls, so it is unit-tested on a PC (see
+// KEDGE dart control logic v4.8 (dart v37): plain C++, no Arduino calls, so it is unit-tested on a PC (see
 // ../test/test_logic.cpp). The sketch supplies the hardware through the Io struct and feeds IMU samples in.
+//
+// v4.8 (23 Dec 2026, dart v37): righting on a slope. On a slope of about 8 deg or more a dart lying well on its belly was often
+// called not upright (4.7). Now a pod roll goes on for about half of the pods' swing, and it is upright when the dart has turned by
+// 35 deg or more and the tilt is under 30 (see slopeMaxDeg). The leg may push for 3 s at its stall instead of 1.5 (legStallMs), so a
+// leg motor 30 % weaker still turns the dart over. Known: after a pod roll on a slope over 5 deg the warning tail_up comes even when
+// the tail is down (the slope is not known then; a rule that guessed it hid real ones in the fuzz test).
 //
 // v4.6 (22 Dec 2026, dart v37): after a hard landing the pods may have slipped on the pod motor (the printed couplers' D holes
 // wear on the side that FOLDS the pods): they hang up to 16 deg further down than the motor's count, one or both. The side
@@ -38,7 +44,7 @@
 
 namespace kedge {
 
-static const char* const FW_VERSION = "kedge-dart-v4.7";
+static const char* const FW_VERSION = "kedge-dart-v4.8";
 
 // KICK is the channel of the righting leg (the name stays for the API: /status motors.kick); FOOT is not wired
 enum { DEPLOY = 0, KICK = 1, DRILLS = 2, FOOT = 3, NMOT = 4 };
@@ -156,11 +162,27 @@ struct Tuning {
   //   rightTries moves in all, then fault NOT_UPRIGHT. No attitude (BNO085 silent) or /auto?force=1: no righting,
   //   anchored as it lies.
   float rightedMaxDeg = 15, rightAcceptDeg = 20, rightInvDeg = 110, legOverDeg = 60, rollLevelDeg = 10;
+  // v4.8 slopes. Belly down on a 15 deg slope reads 15 deg, so with the rules above the pods pushed on, lifted the tail and the dart
+  // was called not upright. And across a slope the tilt passes 0 while the dart still leans, so "under 10" could stop the pods too
+  // early. The pods' travel says more than the tilt: with the tips on the ground (18 deg) the dart is on its belly or it will not go
+  // there. So a pod roll ends only after the pods have run the motor time of rollHalf of their swing with a load, and then when for
+  // rollHoldMs the tilt is under rollLevelDeg, or under slopeMaxDeg and gravity has turned by rollTurnDeg in the dart since the roll
+  // began (a flank is 53 deg from the belly on any slope; a dart held up by a wall or a stone turns less), or, when the dart began
+  // under rightAcceptDeg, not more than rollRiseDeg over that (belly down on a slope from the start; the pods lift the tail 3 to 8 deg
+  // there). In the last two cases a settled tilt up to 2 deg over the same limit is upright. No lowest reading is kept, so one wrong
+  // reading or a tilt that grows first cannot end a roll. Simulated with sensor noise, spikes and lag:
+  // kedge/sim_righting/ground_check/REPORT.md
+  float slopeMaxDeg = 30, rollHalf = 0.47f, rollTurnDeg = 35, rollRiseDeg = 8; uint32_t rollHoldMs = 100;
   // The leg slows down a lot while it lifts the dart (0.15 to 0.19 of its 0.21 N m): the study sim run with the motor's own
   // speed and current at each battery voltage needs 7.8 s at 8.0 V, 10.8 s at 7.2 V and 15.8 s at 6.6 V, drawing 143 to
   // 172 mA (at refV). So the time limit is 20 s and the stall line of this one move is 165 (real stall about 180).
   float legOutStallMa = 165, legFullStallMa = 180;
-  uint32_t legOverMs = 600, legStallMs = 1500, legOutMaxMs = 20000, rollStallMs = 1000, rollMaxMs = 10000;
+  // legStallMs (v4.8, was 1500): a leg motor 30 % weaker stands almost still at the hardest point of the lift. Simulated at 7.4 V, dart on
+  // its back: 0 of 30 with 1.5 and 2 s, 4 of 30 with 2.5 s, 30 of 30 with 3 s or more. Heat by hand: 180 mA x 8 V = 1.44 W, times 3 s
+  // = 4.3 J a try, 26 J in 6 tries. If all of it stayed in the copper (taken as 0.5 g, 0.19 J/K): 22 K a try, 135 K in six tries without
+  // any pause. The copper sits on the iron of the rotor (taken as 2 g, 0.9 J/K): 24 K in six tries, plus the lifts themselves. The two
+  // masses are guesses, nobody opened a motor: after a NOT_UPRIGHT on its back feel the leg motor before the next try
+  uint32_t legOverMs = 600, legStallMs = 3000, legOutMaxMs = 20000, rollStallMs = 1000, rollMaxMs = 10000;
   uint32_t rightSettleMs = 600, rightSettleMaxMs = 4000; int rightTries = 6;
   // anchoring in soil (dart-physics 7 Nov): the augers sweep sideways through soil, so the deploy worm stalls in soil
   // long before its end stop. A deploy stall before podsDownFrac of podsTravelMs is soil: the deploy pauses millOffMs while
@@ -405,6 +427,7 @@ struct Kedge {
   int rocks = 0; float soilMa = -1; int guardHits = 0; bool guardOn = false; uint32_t guardT = 0; uint32_t millEndT = 0, millDurMs = 0;
   // v4.3 righting: moves made (all, belly up, on a flank), pods left out by a pod roll, /auto?force=1, when the dart went over
   int rightN = 0, rightInv = 0, rightSide = 0; bool rollOut = false, forceAnchor = false; uint32_t overT = 0;
+  float rollT0 = 0, gRoll[3] = {0, 0, 0}, rollRun = 0, rollUp = 0; bool rollOn = false; uint32_t rollT = 0;   // v4.8 pod roll: tilt and gravity when it began, pods' motor time, tilt that counts as upright after it
   float g0[3] = {0, 0, 0}; bool g0ok = false, moving = false, moveOn = false; uint32_t moveT = 0;   // anchor motion (ANCHORED)
 
   // ---- orientation (BNO085 accelerometer while still)
@@ -530,6 +553,11 @@ struct Kedge {
     if (podsLoaded && deployPos > touch) deployPos = touch + (deployPos - touch) * loadSpeed();
     if (deployPos > tu.podsTravelMs) deployPos = tu.podsTravelMs;
     podsLoaded = false;
+  }
+  // how far the dart has turned against gravity since an earlier reading (both in the chip's axes)
+  float turnedDeg(const float g[3]) const {
+    float d = 0, a = 0, b = 0; for (int i = 0; i < 3; i++) { d += g[i] * gF[i]; a += g[i] * g[i]; b += gF[i] * gF[i]; }
+    float n = sqrtf(a * b), c = n > 0 ? d / n : 1; return acosf(c > 1 ? 1 : c < -1 ? -1 : c) * 57.29578f;
   }
   bool tailDown(uint32_t now) const { return tiltKnown(now) && tiltDeg() <= (deployTilt0 + 1 > tu.tailDownDeg ? deployTilt0 + 1 : tu.tailDownDeg); }
   int duty() const { return seqRunning() ? 255 : spd; }   // sequences always run at full duty (stall currents are for 255)
@@ -680,7 +708,7 @@ struct Kedge {
     if (armed) { armed = false; ev("auto: disarmed first (the launch was not seen)"); }
     stopAll(now); pairReset(now); fault = F_NONE; armed = false; warn = 0; drillsStalled = false;
     millPause = milled = rocking = false; rocks = 0; soilMa = -1; guardHits = 0; guardOn = false;
-    rightN = rightInv = rightSide = 0; forceAnchor = force;
+    rightN = rightInv = rightSide = 0; forceAnchor = force; rollUp = 0;
     rollOut = !deployKnown || deployPos > 0.05f * tu.podsTravelMs;   // pods left out (a stopped anchor): folded before a righting move
     seqStart = now; peakMa = 0;
     if (!legFolded()) { startLegFold(now, "auto: leg to its fold stop first"); return nullptr; }   // the pods never deploy with the leg out
@@ -744,11 +772,12 @@ struct Kedge {
     if (forceAnchor) { startDeploy(now, "auto: forced, no righting: deploy with drills spinning"); return; }
     if (!tiltKnown(now)) { startDeploy(now, "auto: attitude unknown, no righting: deploy + drills"); return; }
     float tilt = tiltDeg();
-    if (tilt < (rightN ? tu.rightAcceptDeg : tu.rightedMaxDeg)) {   // after a move the pods hold it: up to 20 deg is upright enough
+    if (tilt < (!rightN ? tu.rightedMaxDeg : rollUp > tu.rightAcceptDeg ? rollUp : tu.rightAcceptDeg)) {   // after a move the pods hold it: up to 20 deg is upright enough
       if (rightN) snprintf(b, sizeof b, "auto: upright after %d righting move%s (tilt %.0f deg), deploy", rightN, rightN > 1 ? "s" : "", tilt);
       else snprintf(b, sizeof b, "auto: upright (tilt %.0f deg), deploy with drills spinning", tilt);
       startDeploy(now, b); return;
     }
+    rollUp = 0;
     if (rollOut) {                                    // a pod roll that did not right it: pods back up before the next move
       stopAll(now); seq = RT_PODS_BACK; seqT0 = now; pairReset(now); settlePods(); deployBackStart = deployPos; deployBackDone = deployBackOk = 0;
       drive(DEPLOY, -1, tu.podsPlainMaxMs, now); ev("righting: pods back up first"); return;
@@ -762,7 +791,7 @@ struct Kedge {
     if (inv) rightInv++; else rightSide++;
     rightN++; stopAll(now); seqT0 = now; pairReset(now); overT = 0;
     if (leg) { seq = RT_LEG_OUT; drive(KICK, +1, tu.legOutMaxMs, now); }
-    else { seq = RT_PODS; drive(DEPLOY, +1, tu.rollMaxMs, now); }
+    else { seq = RT_PODS; for (int i = 0; i < 3; i++) gRoll[i] = gF[i]; rollT0 = tilt; rollRun = deployKnown && deployPos < 0 ? deployPos : 0; rollOn = false; drive(DEPLOY, +1, tu.rollMaxMs, now); }
     snprintf(b, sizeof b, "righting %d: %s (tilt %.0f deg)", rightN, leg ? "leg flip" : "pods roll it, drills off", tilt); ev(b);
   }
   // deploy guard hit: stop the pods where they are (and the drills), anchored with warning depth_limited
@@ -946,7 +975,7 @@ struct Kedge {
         // motor time at full speed, also under load: the speed under load is not read from the pair readings (the auger's
         // current changes in each pause), the anchor judges the count with loadedMs() instead
         float step = (float)dt * duty() / 255.f * vScale();
-        deployPos += dir[DEPLOY] * step;
+        deployPos += dir[DEPLOY] * step; if (seq == RT_PODS) rollRun += step;
         if ((seq == R_PODS || seq == RT_PODS_BACK) && dir[DEPLOY] < 0) { deployBackDone += step; deployBackOk = deployBackDone; }   // alone: per tick; with the drills: in full
         if (dAlone) deployOutOk = deployPos;
         if (deployPos < -podsPlay) deployPos = -podsPlay;
@@ -1050,12 +1079,17 @@ struct Kedge {
           seq = RT_SETTLE; seqT0 = now; pairReset(now); ev("righting: leg folded");
         }
         break;
-      case RT_PODS:        // both pods out, drills off: the low pod rolls the dart onto its belly (sim pod roll)
-        if ((tiltKnown(now) && tiltDeg() < tu.rollLevelDeg) || soloStalled(DEPLOY, now, tu.rollStallMs) || !dir[DEPLOY]) {
+      case RT_PODS: {      // both pods out, drills off: the low pod rolls the dart onto its belly (sim pod roll)
+        // v4.8: belly down, on a slope too (see slopeMaxDeg)
+        float lim = turnedDeg(gRoll) > tu.rollTurnDeg ? tu.slopeMaxDeg : rollT0 < tu.rightAcceptDeg ? rollT0 + tu.rollRiseDeg : tu.rollLevelDeg;
+        bool down = heldT(tiltKnown(now) && rollRun >= loadedMs(tu.rollHalf, true) && tiltDeg() < lim, rollOn, rollT, tu.rollHoldMs, now);
+        rollUp = down && lim > tu.rollLevelDeg ? lim + 2 : 0;
+        if (down || soloStalled(DEPLOY, now, tu.rollStallMs) || !dir[DEPLOY]) {
           drive(DEPLOY, 0, 0, now); rollOut = true;   // held where they are (the worm self-locks)
           seq = RT_SETTLE; seqT0 = now; pairReset(now); ev("righting: pods stopped, settling");
         }
         break;
+      }
       case RT_PODS_BACK:   // a pod roll did not right it: pods back to their folded stop before the next move
         if (soloStalled(DEPLOY, now) || !dir[DEPLOY]) {
           // a stall after most of the estimated way back is the folded stop; a stall short of that, or the time limit,

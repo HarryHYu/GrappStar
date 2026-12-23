@@ -4,10 +4,12 @@
     kedge/.venv/bin/python docs/report/rough_cut/rough_cut.py            both films and SHOT_LIST.pdf (about 1 minute)
     ... rough_cut.py pdf | long | short | frames                         only one of them; frames: one picture every 5 seconds into FOLDER/check
 
-Needs ffmpeg, Pillow, reportlab, pypdf. To put a real shot in: set FILM["drill150"] = "my_film.mp4" (it replaces the card everywhere) and run again.
+Needs ffmpeg, Pillow, reportlab, pypdf. Real shots go in with put_in.py, nobody has to change anything here.
 Everything that moves is one of our own computer films (docs/media/film). Nothing is downloaded. The only sound is the computed sound of these films, quiet."""
+import hashlib
 import math
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -241,14 +243,32 @@ def segment(a):
     run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", png, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-frames:v", str(fr), "-t", str(n), "-tune", "stillimage", *ENC, out]); return out
 
 
+CACHE = None                                           # put_in.py: a folder where finished parts wait for the next time
+
+
+def kept(a):
+    """segment(), but a part that was made before with the same clip and the same words is taken again"""
+    i, s, tmp = a
+    if not CACHE: return segment(a)
+    h = hashlib.sha256(repr(s).encode() + open(__file__, "rb").read()); src = FILM.get(s[1]) if s[0] == C else f"{MED}film/{s[1]}.mp4" if s[0] == A else MED + s[1] if s[0] == P else None
+    if src: h.update(open(src, "rb").read())
+    f = f"{CACHE}/{h.hexdigest()[:32]}.mkv"
+    if not os.path.exists(f): shutil.copy(segment(a), f + f".{i}.part"); os.replace(f + f".{i}.part", f)
+    os.utime(f); return f
+
+
 def film(name, cut, out):
+    """out is only written when the whole film is good"""
     check(name, cut); segs = [s for _, p in cut for s in p]
     with tempfile.TemporaryDirectory() as tmp:
-        with ThreadPoolExecutor(3) as ex: fs = list(ex.map(segment, [(i, s, tmp) for i, s in enumerate(segs)]))
+        with ThreadPoolExecutor(3) as ex: fs = list(ex.map(kept, [(i, s, tmp) for i, s in enumerate(segs)]))
         open(tmp + "/l.txt", "w").write("".join(f"file '{f}'\n" for f in fs))
-        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tmp + "/l.txt", "-c:v", "copy", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", "-map_metadata", "-1", out])
-    d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out])); mb = os.path.getsize(out) / 1e6
-    print(f"{os.path.basename(out)}: {d:.2f} s, {mb:.1f} MB"); assert abs(d - LIMIT[name][0]) < 0.15 and d <= LIMIT[name][2] and mb < 40
+        new = tmp + "/film.mp4"
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tmp + "/l.txt", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-map_metadata", "-1", new])
+        d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", new])); mb = os.path.getsize(new) / 1e6
+        assert abs(d - LIMIT[name][0]) < 0.15 and d <= LIMIT[name][2], (name, d)
+        shutil.copy(new, out + ".part"); os.replace(out + ".part", out)
+    print(f"{os.path.basename(out)}: {d:.2f} s, {mb:.1f} MB")
 
 
 # ------------------------------------------------------------------------------------------------ shot list

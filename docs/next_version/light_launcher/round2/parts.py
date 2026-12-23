@@ -54,7 +54,7 @@ def rail_front(): return rail().intersect(box(XJ, X1+1, -60, 60, -60, 60))
 def splice(k=1):
     """joins the two rail halves, outside on each wall; two keys carry the blow, the screws only hold it on"""
     s = box(XJ-32, XJ+32, *sy(k, WO+.1, WO+4.1), -23, -9.5)
-    for x in (XJ-KEY, XJ+KEY): s = s.union(box(x-3.35, x+3.35, *sy(k, WO-WT+.2, WO+1), -20.35, -11.65))
+    for x in (XJ-KEY, XJ+KEY): s = s.union(box(x-3.27, x+3.27, *sy(k, WO-WT+.2, WO+1), -20.2, -11.8))
     for x in (XJ-24, XJ-8, XJ+8, XJ+24): s = s.cut(cyl("y", FREE, *sy(k, 5, 30), x, -16))
     return s
 def sled(x=0.):
@@ -84,8 +84,8 @@ def hook_block():
     return b.cut(cyl("y", 3.15, -30, 30, HX, 6.5)).cut(cyl("y", INS, 20, 27, HX+PS, 6.5)).cut(cyl("y", TAP, 15, 27, HX+PS, 6.5))
 PS = 10.5
 def hook_pin():
-    """one smooth pin through both hooks and all four holders; a screw at its flat head keeps it in"""
-    p = cyl("y", 3, -25.5, 26.5, HX, 6.5).union(box(HX-4, HX+PS+4, 26.2, 29.2, 2.7, 10.3)); return p.cut(cyl("y", FREE, 20, 40, HX+PS, 6.5))
+    """one smooth 5.6 mm pin, flat below so that it lies on the bed, through both hooks and all four holders; a screw at its flat head keeps it in"""
+    p = cyl("y", 2.8, -25.5, 26.5, HX, 6.5).cut(box(HX-5, HX+5, -30, 30, 0, 4.1)).union(box(HX-4, HX+PS+4, 26.2, 29.2, 4.1, 10.3)); return p.cut(cyl("y", FREE, 20, 40, HX+PS, 6.5))
 LEAN = math.tan(math.radians(15))
 def CATCH(z): return 6+LEAN*(z-4)+.6                    # rear face of the hook's nose, 0.6 mm from the sled's edge
 def hook(k=1, deg=0.):
@@ -119,7 +119,7 @@ def saddle(x, L, y1, zlow):
     return out
 def rear_foot():
     c = pt(FOOT_X, 0); f = saddle(FOOT_X, 9.5, 27, 0).union(pair(lambda k: box(c[0], c[0]+14, *sy(k, WO+.3, 27), 0, 60)).cut(to_deck(box(X0-80, X1+80, -80, 80, -FT, 200)))).union(box(c[0]-14, c[0]+22, -40, 40, 0, 4)).cut(to_deck(box(X0-20, 60, -WO-.3, WO+.3, WZ-.3, 40)))
-    w = to_deck(box(-24, -1, -11.2, 11.2, -15, -8.3).union(box(-24, -1, -6, 6, -60, -8.3)).union(box(LIP+.2, -1, -11.2, 11.2, -9, -FT-.3)))                  # stands inside the rail; its step takes the blow
+    w = to_deck(box(-24, -1, -11.2, 11.2, -60, -8.3).union(box(LIP+.2, -1, -11.2, 11.2, -9, -FT-.3)))                  # stands inside the rail; its step takes the blow
     f = f.union(w.intersect(box(-100, 200, -60, 60, 0, 200))).union(box(c[0], 53, -12, 12, 0, 4))
     for x in (c[0]-8, c[0]+16):
         for y in (-34, 34): f = f.cut(cyl("z", FREE, -1, 6, x, y))

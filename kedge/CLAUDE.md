@@ -315,7 +315,7 @@ shape holds it. The TPU LEG PLUGS ARE GONE: each pod cap (its one M3 x 8) has a 
 order: caps on with the pods; at the leg step one cap at a time off, coupler straight in from the side, cap back on. Cell clamps: blade 0.80 into the cell, 1.5 thick (about 6 N, 3 N left with 0.4 of print error).
 Nose bead 0.60 deep (FIT snap 0.60). Fit test: row F 0.45 / 0.60 / 0.75, no row I. check37.py --jobs 4 shares the same checks over four cores (report compared with the one-core run: the same).
 Results: check37 CLEAN at 1 deg with every slide (stops deploy +2.5 deg 38.0 mm3, fold -3 deg 9.2, leg rest +2 deg 93.5, leg fold -2 deg 588; the leg goes in past the caps' fingers with 0.85 of room);
-threader37 clear (0.246 / 0.069); all 47 wires at once OK, wire room 3.99; mass 255.1 g, CG folded x 82.29, z +1.36; ALL STEP VALID; walls as round 8 (frame 59.5 mm3, caps, clamps and nose 0); calc37 as
+threader37 clear (0.246 / 0.069); all 47 wires at once OK, wire room 3.99; mass 255.1 g, CG folded x 82.29, z +1.36; ALL STEP VALID; walls as round 8 (frame 59.5 mm3, caps, clamps and nose 0); edges frame 93.4 mm (was 95.2), caps 0, nose 37.8 (TPU); calc37 as
 round 8; launcher_fit FITS (only the wanted touch on the seated lever's nub, 3.3 mm3); flight nose first at the 34 deg rail at every speed (worst 34 deg with 2 springs, 0.25 N); righting / tow 170/170, deploy worm
 0.00 N m; hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. Slices: fit test 3.5 h, soft rings 0.3, test build 9.7 h / 150 g, soft parts 0.6, black parts 6.6 h / 100 g, covers 1.6, drills 1.3.
 Open: the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has no screwed hold-down, the remaining

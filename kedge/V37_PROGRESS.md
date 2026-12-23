@@ -751,3 +751,7 @@ He had printed nothing yet, so every file may change. Every part that stayed in 
 - NOSE: bead and groove 0.60 deep (was 0.45); fit test row F now tries 0.45 / 0.60 / 0.75. Row I of the fit test (soft plugs) is gone.
 - check37 follows the new order: leg couplers out sideways and upward with the caps off and the pods on, the caps slid on last with everything in.
 
+Results of round 9 (out37, final): check37 CLEAN at 1 deg with every slide; threader 0.246 / 0.069; all 47 wires at once OK, wire room 3.99; mass 255.1 g, CG folded x 82.29, z +1.36; ALL STEP VALID; walls: caps, clamps,
+nose 0, frame 59.5 mm3 as round 8; edges: frame 93.4 mm (was 95.2), caps 0 (was 2.1 / 1.4), nose 37.8 (was 35.2, TPU), left leg coupler 0.9 (behind the cap's finger); calc37 as round 8; launcher_fit only the wanted
+touch (3.3 mm3 on the seated lever's nub); flight nose first at the 34 deg rail at every speed; righting / tow 170/170, deploy worm 0.00 N m; hardware unchanged (5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips).
+check37.py --jobs N: the angles and slides shared out over N processes; compared on the first round 9 build: every section of the report the same as with one process.

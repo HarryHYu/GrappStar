@@ -159,7 +159,7 @@ def cut(name):
         c = constants("cut60.py", ("CUTS", "END", "FADE", "TOTAL")); C, F = c["CUTS"], c["FADE"]; want = c["TOTAL"] - c["END"] + F * len(C); k = want / sum(q[2] for q in C); n = [int(round(q[2] * k)) for q in C]; n[-1] += want - sum(n)
         return [(q[0], 0 if q[0].endswith(".jpg") else max(0, min(q[1], frames(q[0]) - m)), m, F) for q, m in zip(C, n)] + [("end", 0, c["END"], 0)], c["TOTAL"]
     if name == "loop_shot":
-        t = open(os.path.join(SRC, "loop.py"), encoding="utf-8").read(); LEN, X = (int(v) for v in re.search(r"LEN, X = (\d+), (\d+)", t).groups()); A = int(re.search(r"A, B = (\d+)", t).group(1)); s0 = int(re.search(r"start_frame=(\d+):end_frame=\{\d+ \+ A\}", t).group(1)); return [("b_shot", s0, A, 0), ("c_flight", 0, LEN + X - A, 0)], LEN, X
+        t = open(os.path.join(SRC, "loop.py"), encoding="utf-8").read(); LEN, X = (int(v) for v in re.search(r"LEN, X = (\d+), (\d+)", t).groups()); A = int(re.search(r"A, B = (\d+)", t).group(1)); s0 = int(re.search(r"start_frame=(\d+):end_frame=\{\d+ \+ A\}", t).group(1)); return [("b_shot2", s0, A, 0), ("c_flight2", 0, LEN + X - A, 0)], LEN, X
     raise SystemExit(name)
 
 

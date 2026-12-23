@@ -10,6 +10,8 @@ const REPEAT_MS = 150;     // hold-to-run repeat period
 const JOG_MS = 300;        // each jog command runs this long: releasing stops within JOG_MS (deadman)
 const DART_MS = 350;
 const ESTOP_HOLD_MS = 1000;
+const STOP_WAIT_MS = 2500;   // no answer to a STOP for this long: it is sent again
+const STOP_TRIES = 60;
 
 // Default mission steps (used when status.mission.steps is not provided by the App).
 const DEFAULT_STEPS = [   // used only until the first status arrives (status.mission.steps is the truth)
@@ -20,7 +22,7 @@ const BASE_FIELDS = [["state", "State"], ["launcher", "Launcher"], ["phase", "Sh
   ["line_m", "Line out m"], ["tension_n", "Tension N"], ["amps", "Current A"],
   ["vbat", "Battery V"], ["seated", "Dart seated"], ["fault", "Fault"]];
 const DART_FIELDS = [["phase", "Phase"], ["seq", "Sequence"], ["rail_V", "Battery V"], ["current_mA", "Current mA"],
-  ["armed", "Armed"], ["landed", "Landed"], ["event", "Last event"]];
+  ["armed", "Armed"], ["landed", "Landed"], ["arms_on_stops", "Arms all the way down"], ["event", "Last event"]];
 // dart keys: 2/@ drive the righting leg (the old kick channel); no foot (the dart refuses 4/$)
 const DART_KEYS = [["1", "pods down"], ["!", "pods up"], ["2", "leg out"], ["@", "leg back"],
   ["3", "drills in"], ["#", "drills out"]];
@@ -82,38 +84,90 @@ $("toast").addEventListener("click", () => $("toast").classList.add("hidden"));
 
 // ---------------------------------------------------------------- actions
 async function action(name, args, quiet) {
+  const halt = name === "stop" || name === "estop";
+  const ac = new AbortController();
+  const to = halt ? setTimeout(() => ac.abort(), STOP_WAIT_MS) : 0;     // a dead connection must not swallow a STOP
   try {
     const r = await fetch("/api/action/" + encodeURIComponent(name), {
       method: "POST", headers: { "Content-Type": "application/json", "X-GrappStar-Token": TOKEN },
-      body: JSON.stringify(args || {}), credentials: "same-origin",
+      body: JSON.stringify(args || {}), credentials: "same-origin", signal: ac.signal,
     });
     let j;
     try { j = await r.json(); } catch (e) { j = { ok: false, msg: "HTTP " + r.status }; }
     if (r.status === 401) { location.reload(); return j; }
     if (r.status === 403 && j.reload) {      // server restarted: this page holds an old session token
+      if (halt) { try { sessionStorage.setItem("stop", name); } catch (e) { /* ignore */ } }   // sent again after the reload
       toast((j.msg || "page session expired") + ". Reloading...", true);
       setTimeout(() => location.reload(), 1500);
       return j;
     }
-    if (!j.ok) toast(words(name) + ": " + (j.msg || "failed"), true);
+    if (!j.ok && !halt) toast(words(name) + ": " + (j.msg || "failed"), true);
     else if (!quiet && j.msg) toast(j.msg, false);
     return j;
   } catch (e) {
-    toast(words(name) + ": no link to rover", true);
-    return { ok: false, msg: "network" };
+    if (!halt) toast(words(name) + ": no link to rover", true);      // (a STOP without an answer has its own red line)
+    return { ok: false, msg: "network", net: true };
+  } finally {
+    clearTimeout(to);
   }
 }
 
+// ---------------------------------------------------------------- "Are you sure" (part of the page)
+// Not the browser's own box: that one freezes the page, STOP included, and a browser may offer to hide it for good,
+// after which the fire button would never work again.
+let sureDone = null;
+function closeSure(yes) {
+  if (!sureDone) return;
+  const f = sureDone;
+  sureDone = null;
+  $("sure").classList.add("hidden");
+  f(yes);
+}
+function sure(text, yes) {
+  closeSure(false);
+  $("sure-text").textContent = text;
+  $("sure-yes").textContent = yes;
+  $("sure").classList.remove("hidden");
+  $("sure-no").focus({ preventScroll: true });
+  return new Promise((resolve) => { sureDone = resolve; });
+}
+$("sure-yes").addEventListener("click", () => closeSure(true));
+$("sure-no").addEventListener("click", () => closeSure(false));
+
 // ---------------------------------------------------------------- STOP / ESTOP
+// A STOP counts only when the launcher has confirmed it. Until then it is sent again and the page says so in red.
+let stopRun = 0, stopNote = null;       // stopNote: {sending} | {failed}, shown by renderNow()
+async function keepSending(name, first) {
+  const run = ++stopRun;
+  stopHolds();
+  closeSure(false);
+  stopNote = { failed: false };
+  renderNow();
+  let p = first;
+  for (let i = 0; i < STOP_TRIES; i++) {
+    const r = await p;
+    if (run !== stopRun) return;                 // pressed again: the newer one goes on
+    if (r.ok) {
+      stopNote = null;
+      if (r.dart === false && status && status.dart && status.dart.phase) toast(r.msg, true);
+      renderNow();
+      return;
+    }
+    stopNote = { failed: true };
+    renderNow();
+    await new Promise((res) => setTimeout(res, 400));
+    if (run !== stopRun) return;
+    p = action(name, {}, true);
+  }
+}
 (function setupStop() {
   const b = $("btn-stop");
   let timer = 0;
   b.addEventListener("pointerdown", (e) => {
     e.preventDefault();
-    action("stop", {});             // stop immediately on touch, not on release
-    stopHolds();
+    keepSending("stop", action("stop", {}));             // stop immediately on touch, not on release
     b.classList.add("armed");
-    timer = setTimeout(() => { action("estop", {}); toast("ESTOP sent", true); }, ESTOP_HOLD_MS);
+    timer = setTimeout(() => { keepSending("estop", action("estop", {})); }, ESTOP_HOLD_MS);
   });
   const end = () => { clearTimeout(timer); b.classList.remove("armed"); };
   b.addEventListener("pointerup", end);
@@ -121,15 +175,18 @@ async function action(name, args, quiet) {
   b.addEventListener("pointercancel", end);
   b.addEventListener("contextmenu", (e) => e.preventDefault());
   b.addEventListener("click", (e) => e.preventDefault());
-  b.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); action("stop", {}); } });
-  $("btn-estop").addEventListener("click", () => { stopHolds(); action("estop", {}); toast("ESTOP sent", true); });
+  b.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); keepSending("stop", action("stop", {})); } });
+  $("btn-estop").addEventListener("click", () => keepSending("estop", action("estop", {})));
+  let again = "";
+  try { again = sessionStorage.getItem("stop") || ""; sessionStorage.removeItem("stop"); } catch (e) { /* ignore */ }
+  if (again) setTimeout(() => keepSending(again, action(again, {})), 0);
 })();
 
 // ---------------------------------------------------------------- plain action buttons
 document.querySelectorAll("button[data-action]").forEach((b) => {
-  b.addEventListener("click", () => {
+  b.addEventListener("click", async () => {
     const c = b.getAttribute("data-confirm");
-    if (c && !confirm(c)) return;
+    if (c && !(await sure(c, b.textContent))) return;
     let args = {};
     try { args = JSON.parse(b.getAttribute("data-args") || "{}"); } catch (e) { /* keep {} */ }
     action(b.getAttribute("data-action"), args, b.hasAttribute("data-quiet"));
@@ -176,9 +233,10 @@ function renderConfig(cfg) {
     if (typeof v === "number" && !inp.dataset.dirty && document.activeElement !== inp) inp.value = String(v);
   }
   if (typeof cfg.drag_in === "boolean" && document.activeElement !== $("in-dragin")) $("in-dragin").checked = cfg.drag_in;
-  $("cfg-info").textContent = "Now: tow limit " + fmt(cfg.tow_limit_n) + " N, the shot lands about " + num(cfg.expected_m, 1) +
+  $("cfg-info").textContent = "Now: the line pulls with " + fmt(cfg.pull_max_n) + " N at most (tow limit " + fmt(cfg.tow_limit_n) + " N), the shot lands about " + num(cfg.expected_m, 1) +
     " m out (" + (cfg.range_m ? "measured" : "computed for " + num(cfg.springs, 0) + " springs, not measured yet") + ").";
   const warn = [];
+  if (cfg.tip_pull_n === 0) warn.push("The tipping test is missing: the line pulls with " + fmt(cfg.pull_max_n) + " N at most until it is done.");
   if (cfg.cam_uncalibrated) warn.push("Rover camera NOT calibrated: ranges from the video are rough guesses.");
   $("cfg-warn").textContent = warn.join(" ");
   $("cfg-warn").classList.toggle("hidden", !warn.length);
@@ -245,7 +303,7 @@ addEventListener("keydown", (e) => {
   // STOP: Escape from anywhere (even with focus in a field), Space when not typing (a typed space stays a space).
   if (e.key === "Escape" || e.key === "Esc" || (e.key === " " && !typing(e))) {
     e.preventDefault();
-    if (!e.repeat) { stopHolds(); action("stop", {}); }
+    if (!e.repeat) keepSending("stop", action("stop", {}));
     return;
   }
   if (typing(e)) return;
@@ -274,9 +332,15 @@ function startVideo(img) {
     }
   });
   img.restart = load;
-  load();
+  // a browser opens only six connections to the rover: a page in the background gives its two video streams back, so
+  // that STOP on the page in front is never waiting for a free one
+  img.pause = () => { clearTimeout(timer); timer = 0; img.removeAttribute("src"); };
+  if (!document.hidden) load();
 }
 document.querySelectorAll("img[data-cam]").forEach(startVideo);
+document.addEventListener("visibilitychange", () => {
+  document.querySelectorAll("img[data-cam]").forEach((img) => (document.hidden ? img.pause() : img.restart()));
+});
 
 // Rectangle of the displayed picture inside an object-fit: contain <img>, in element pixels.
 function imageRect(img) {
@@ -331,7 +395,9 @@ function renderTarget(t) {
     rng += " (" + t.range_lo_m.toFixed(1) + " to " + t.range_hi_m.toFixed(1) + ")";
   }
   box.appendChild(el("div", {}, rng + ", bearing " + (b >= 0 ? "+" : "") + b.toFixed(1) + " deg"));
-  if (typeof t.in_place === "boolean") {
+  const m = (status && status.mission) || {};
+  const placed = m.state === "RUNNING" && !["PREFLIGHT", "AIM"].includes(m.step);     // too late to turn the rover
+  if (typeof t.in_place === "boolean" && !placed) {
     box.appendChild(el("div", { class: t.in_place ? "yes" : "no" }, t.in_place ? "The rover stands right for this target" : t.move));
   }
   if (t.uncalibrated) box.appendChild(el("div", { class: "src" }, "Camera not calibrated: range is a rough guess"));
@@ -371,6 +437,7 @@ function renderPrompt(p) {
   if (!p) {
     if (!sec.classList.contains("hidden")) {
       sec.classList.add("hidden");
+      closeSure(false);
       $("prompt-img").removeAttribute("src");     // closes a dart stream opened by the card
       fitPrompt();
     }
@@ -381,10 +448,15 @@ function renderPrompt(p) {
   if (shownPrompt === key) return;
   shownPrompt = key;
   answered = null;
-  sec.classList.toggle("danger", !!p.danger);
+  closeSure(false);                             // it asked about the old card
+  // something to repair before anything has moved is a problem, not a danger: save the red for what can hurt
+  const problem = /failed/i.test(p.text || "") && ["PREFLIGHT", "AIM"].includes(p.step);
+  const danger = !!p.danger && !problem;
+  sec.classList.toggle("danger", danger);
+  sec.classList.toggle("problem", problem);
   sec.classList.remove("min");
   $("prompt-min").textContent = "Hide";
-  $("prompt-step").textContent = (p.danger ? "Danger: " : "Confirm: ") + words(p.step || "operator");
+  $("prompt-step").textContent = (danger ? "Danger: " : problem ? "Problem: " : "Question: ") + words(p.step || "operator");
   $("prompt-text").textContent = p.text || "";
   const tabs = promptMedia(p);
   sec.classList.toggle("media", tabs.length > 0);
@@ -401,11 +473,13 @@ function renderPrompt(p) {
   const box = $("prompt-choices");
   box.textContent = "";
   for (const choice of p.choices || []) {
-    const dangerous = !!p.danger && !SAFE_CHOICE.test(choice);
+    const dangerous = danger && !SAFE_CHOICE.test(choice);
     const b = el("button", { class: dangerous ? "danger-choice" : "", type: "button" }, choice);
     b.addEventListener("click", async () => {
       if (answered === p.id) return;
-      if (dangerous && !confirm("Are you sure: " + choice + "?\n\n" + (p.text || ""))) return;
+      // "Fire" only opens the second question (FIRE NOW), which asks again by itself
+      if (dangerous && choice !== "Fire" && !(await sure("Are you sure: " + choice + "?", choice))) return;
+      if (answered === p.id || shownPrompt !== key) return;
       answered = p.id;
       box.querySelectorAll("button").forEach((x) => (x.disabled = true));
       // the text sent back is the text shown: the mission refuses it if the open prompt reads differently
@@ -420,7 +494,7 @@ function renderPrompt(p) {
   const view = PROMPT_VIEW[p.step];
   const target = view === "rover" ? $("vbox-rover") : view === "dart" ? $("vbox-dart") : null;
   if (target) {
-    const r = target.getBoundingClientRect(), hdr = document.querySelector("header").offsetHeight;
+    const r = target.getBoundingClientRect(), hdr = document.querySelector("header").offsetHeight + $("bars").offsetHeight;
     const cardTop = sec.getBoundingClientRect().width > innerWidth * 0.8 ? sec.getBoundingClientRect().top : innerHeight;
     if (r.top < hdr || r.bottom > cardTop) {
       const title = target.parentElement.querySelector("h2");
@@ -477,8 +551,9 @@ function renderMission(m) {
   const extra = [];
   if (m.reshoots) extra.push("reshoots " + m.reshoots);
   if (m.shot && typeof m.shot.line_out_m === "number") extra.push("line out " + m.shot.line_out_m.toFixed(1) + " m");
+  if (m.shot && m.shot.pull_cap_n) extra.push("gentle pull: " + m.shot.pull_cap_n + " N at most until the next shot");
   $("m-extra").textContent = extra.join(", ");
-  const err = m.error || m.last_error;
+  const err = /^operator /.test(m.error || "") ? "" : m.error || m.last_error;     // your own STOP is not an error
   $("m-error").textContent = err ? (m.state === "RUNNING" ? "Last error: " : "Error: ") + fmt(err) : "";
   $("m-error").classList.toggle("hidden", !err);
   const steps = Array.isArray(m.steps) && m.steps.length ? m.steps.map(stepName) : DEFAULT_STEPS;
@@ -506,7 +581,11 @@ function renderMission(m) {
   const ph = pick(base, "phase");
   const drawn = ph === "COCKING" || ph === "COCKED" || ph === "FIRING";
   const dartOut = pick(base, "seated") === false || (typeof line === "number" && line > 0.3);
-  $("m-recover").classList.toggle("hidden", !((m.state === "ABORTED" || m.state === "FAILED") && (dartOut || drawn)));
+  $("m-recover-text").textContent = base.flew ? "The dart probably flew. Go and look first. Recover dart asks what you saw, then winds the dart home." : base.look
+    ? "Go and look at the launcher first. Recover dart asks what you saw." : drawn
+    ? "The spring is still drawn. Put the red safety bar in before anyone goes near. Recover dart fires it into a clear area and winds the dart home."
+    : "The dart is still out. Recover dart lets it go if needed and winds it home into the carriage.";
+  $("m-recover").classList.toggle("hidden", !(((base.flew || base.look) && !running) || ((m.state === "ABORTED" || m.state === "FAILED") && (dartOut || drawn))));      // (flew: also after a restart of this program)
   document.querySelectorAll('button[data-action="start"], button[data-action="preflight"]').forEach((b) => (b.disabled = running));
   renderPrompt(m.prompt || null);
 }
@@ -590,6 +669,90 @@ function camTitle(c) {
   if (!c) return "no camera";
   return (c.fps ? c.fps + " fps" : "no frames") + (c.recording ? ", recording" : "") + (c.last_error ? ", " + c.last_error : "");
 }
+// ---------------------------------------------------------------- what happens now, is it dangerous, what is next
+// [how dangerous, what happens, what to do] while the mission works by itself
+const REAR_WHEELS = "Watch the rear wheels. They lift: STOP.";     // nothing on board feels the rover tip
+const WORKING = {
+  PREFLIGHT: ["calm", "Checking everything.", "Wait."],
+  AIM: ["calm", "Working out where the dart will land.", "Wait."],
+  COCK: ["danger", "LAUNCHER LOADED: spring being drawn.", "Hands off the rail. This takes about a minute."],
+  ARM: ["danger", "LAUNCHER LOADED: getting ready to fire.", "Hands off the rail. Wait for the next question."],
+  FIRE: ["danger", "THE SHOT IS COMING.", "Everyone behind the launcher. About 10 seconds, sometimes half a minute. STOP works until it fires."],
+  FLIGHT: ["move", "The dart has been fired.", "Stay clear of the line until the dart lies still."],
+  LANDING_ZONE: ["calm", "Looking at the landing pictures.", "Wait. A question comes next."],
+  ANCHOR: ["move", "The dart is drilling itself in.", "Stay away from the dart and the line."],
+  CHECK: ["move", "Testing the anchor with a gentle pull.", REAR_WHEELS + " Stay clear of the line."],
+  TOW: ["move", "The line is pulling.", REAR_WHEELS + " Stay clear of the line."],
+  RELEASE: ["move", "The dart is unscrewing itself.", "Stay away from the dart and the line."],
+  RETRIEVE: ["move", "The line is winding the dart home.", "Stay clear of the line and the rail."],
+};
+function nowLine(st) {
+  if (stopNote && stopNote.failed) return ["danger", "STOP IS NOT CONFIRMED. Sending it again.", "Stay away. Pull the yellow plug by its string to be sure.", ""];
+  if (stopNote) return ["move", "STOP sent. Waiting for the launcher to confirm.", "", ""];
+  if (wasLost) {
+    return ["danger", st && st.base && st.base.launcher === "LOADED" ? "The launcher was LOADED when the link broke." :
+      "This page cannot see what the launcher does.", "Treat it as loaded: hands off the rail.", ""];
+  }
+  if (!st) return ["calm", "Connecting to the rover...", "", ""];
+  const base = st.base || {}, m = st.mission || {}, L = base.launcher, up = linkOk(base) === true;
+  const loaded = L === "LOADED", running = m.state === "RUNNING";
+  const notRest = L === "NOT_KNOWN_SAFE";        // after the shot: empty only when the launcher is back at rest
+  if (!up) {
+    if (L === "LOADED") return ["danger", "NO LINK TO THE LAUNCHER. It is loaded.", "Hands off the rail. Check the cable only with the red safety bar in.", ""];
+    if (L === "NOT_KNOWN_SAFE" || running) return ["danger", "NO LINK TO THE LAUNCHER. Treat it as loaded.", "Hands off the rail. Check the cable only with the red safety bar in.", ""];
+    return ["move", "The launcher is not connected.", "Plug its cable into the computer and switch it on.", ""];
+  }
+  if (base.flew) {               // STOP in the last 0.2 s before the shot: the base only knows that the carriage is at the front
+    return ["danger", "THE DART PROBABLY FLEW. Go and look.", "Look from 2 m away first. Treat the launcher as loaded until you see it empty. " +
+      (running ? "Then answer on the card below." : "Then press Recover dart: it asks what you saw."), running ? "" : "btn-recover-m"];
+  }
+  if (base.look) {               // the launcher does not know itself whether the spring is drawn
+    return ["danger", "GO AND LOOK AT THE LAUNCHER.", base.look + " Look from 2 m away first. Treat it as loaded. " +
+      (running ? "Then answer on the card below." : "Then press Recover dart: it asks what you saw."), running ? "" : "btn-recover-m"];
+  }
+  if (running && m.prompt) {
+    if (loaded) return ["danger", "LAUNCHER LOADED. Hands off!", "It waits for your answer on the card below.", ""];
+    if (base.state === "HOLD") return ["move", "THE LINE IS TIGHT.", "Nobody near the line. " + (m.step === "TOW" ? REAR_WHEELS + " " : "") + "It waits for your answer on the card below.", ""];
+    return [m.prompt.danger ? "move" : "calm", "Waiting for your answer.", "Nothing moves until you press a button on the card below.", ""];
+  }
+  if (running) {
+    const cap = m.shot && m.shot.pull_cap_n;
+    if (cap && ["CHECK", "TOW"].includes(m.step)) return ["move", "Pulling gently, " + cap + " N at most.", REAR_WHEELS + " Stay clear of the line.", ""];
+    const w = WORKING[m.step] || ["move", "Working: " + words(m.step).toLowerCase() + ".", "Stay clear of the line and the rail."];
+    if (loaded && w[0] !== "danger" && (base.phase === "COCKED" || !["FLIGHT", "LANDING_ZONE"].includes(m.step))) {
+      return ["danger", "LAUNCHER LOADED. " + w[1], "Hands off the rail.", ""];
+    }
+    if (notRest || (loaded && w[0] !== "danger")) return ["danger", w[1], "The launcher is still moving and may not be empty. Stay away from it. " + w[2], ""];
+    return [w[0], w[1], w[2], ""];
+  }
+  if (notRest) return ["danger", "The launcher is still moving.", "It may not be empty. Stay away from it.", ""];
+  if (loaded) return ["danger", "LAUNCHER LOADED. The spring is drawn.", "Hands off the rail. Red safety bar in before anyone goes near. Next: Recover dart, it fires into a clear area.", "btn-recover-m"];
+  if (base.state === "HOLD") return ["move", "THE LINE IS TIGHT. The motor holds it.", "Stay clear of the line.", ""];
+  if (base.state && !["IDLE", "READY", "FAULT"].includes(base.state)) return ["move", "The motor is running.", "Stay clear of the line and the rail.", ""];
+  if (base.state === "FAULT") return ["move", "The launcher has stopped with a fault.", "Look at the launcher first. Then open Manual and press Clear fault.", ""];
+  const ended = m.state === "ABORTED" ? "Stopped. Nothing moves." : m.state === "FAILED" ? "The mission ended with an error. Nothing moves." :
+    m.state === "DONE" ? "Done. Nothing moves." : "Ready. Nothing moves.";
+  if (!$("m-recover").classList.contains("hidden")) return ["calm", ended, "Next: press Recover dart.", "btn-recover-m"];
+  const t = st.target;
+  if (!t || typeof t.range_m !== "number") return ["calm", ended, "Next: tap the target on the rover picture.", ""];
+  return ["calm", ended, "Next: press Start mission. It checks everything first.", "btn-start"];
+}
+let nowKey = "";
+function renderNow() {
+  const [cls, what, next, btn] = nowLine(status), k = [cls, what, next, btn].join("|");
+  if (k === nowKey) return;
+  nowKey = k;
+  $("now").className = "now " + cls;
+  $("now-what").textContent = what;
+  $("now-next").textContent = next;
+  for (const id of ["btn-start", "btn-recover-m"]) $(id).classList.toggle("next", id === btn);
+}
+function renderCam(id, c) {
+  // the video keeps the last picture of a camera that died: say so on the picture
+  const box = $(id), old = c && (linkOk(c) === false || (typeof c.age_s === "number" && c.age_s > 2));
+  box.textContent = !c ? "NO CAMERA" : typeof c.age_s === "number" ? "NOT LIVE: this picture is " + Math.round(c.age_s) + " s old" : "NO PICTURE YET";
+  box.classList.toggle("hidden", !!c && !old);
+}
 function render(st) {
   status = st;
   const cams = st.cams || {};
@@ -605,6 +768,14 @@ function render(st) {
   drawCrosshair();
   renderConfig(st.config);
   renderLog(st.log);
+  $("t-base").classList.toggle("old", linkOk(st.base) !== true);
+  $("t-dart").classList.toggle("old", linkOk(st.dart) !== true);
+  renderCam("old-rover", cams.rover);
+  renderCam("old-dart", cams.dart);
+  $("warn").textContent = st.warn || "";
+  $("warn").classList.toggle("hidden", !st.warn);
+  $("now-sim").classList.toggle("hidden", !st.sim);
+  renderNow();                     // last: it reads what the others show
   const sim = st.sim ? "SIMULATOR, " : "";
   if (typeof st.t === "number") $("clock").textContent = sim + "rover time " + new Date(st.t * 1000).toLocaleTimeString();
 }
@@ -613,25 +784,11 @@ function render(st) {
 function fitHeader() {
   const h = document.querySelector("header").offsetHeight;
   document.documentElement.style.setProperty("--hdr", h + "px");
+  document.documentElement.style.setProperty("--top", h + $("bars").offsetHeight + "px");
 }
 addEventListener("resize", () => { fitHeader(); fitPrompt(); });
 fitHeader();
-
-// ---------------------------------------------------------------- launcher loaded banner (r3_M #1)
-function showLauncher(st) {
-  const L = (st && st.base && st.base.launcher) || "UNKNOWN";
-  const box = $("loaded");
-  if (!box) return;
-  if (L === "LOADED") {
-    $("loaded-text").textContent = "LAUNCHER LOADED: the spring is drawn. Hands off the rail. Only a shot can empty it, with the tether on (Recover dart).";
-    box.className = "banner danger";
-  } else if (L === "NOT_KNOWN_SAFE") {
-    $("loaded-text").textContent = "No fresh data from the base: launcher state NOT KNOWN SAFE. Treat it as loaded.";
-    box.className = "banner warn";
-  } else {
-    box.className = "banner hidden";
-  }
-}
+if (window.ResizeObserver) new ResizeObserver(fitHeader).observe($("bars"));
 
 // ---------------------------------------------------------------- polling with back-off
 let pollDelay = POLL_MS, wasLost = false;
@@ -643,12 +800,12 @@ async function poll() {
     if (r.status === 401) { location.reload(); return; }
     if (!r.ok) throw new Error("HTTP " + r.status);
     const st = await r.json();
+    const back = wasLost;
+    wasLost = false;
     render(st);
-    showLauncher(st);
     pollDelay = POLL_MS;
     $("linklost").classList.add("hidden");
-    if (wasLost) {
-      wasLost = false;
+    if (back) {
       document.querySelectorAll("img[data-cam]").forEach((img) => img.restart && img.restart());
     }
   } catch (e) {
@@ -657,6 +814,10 @@ async function poll() {
     if (!wasLost) {
       wasLost = true;
       stopHolds();
+      closeSure(false);
+      for (const id of ["t-base", "t-dart"]) $(id).classList.add("old");
+      for (const id of ["old-rover", "old-dart"]) { $(id).textContent = "NOT LIVE: no link"; $(id).classList.remove("hidden"); }
+      renderNow();
       for (const [id, label] of [["ln-base", "BASE"], ["ln-dart", "DART"], ["ln-rover", "ROVER CAM"], ["ln-dartcam", "DART CAM"]]) {
         setPill(id, null, label, "no link to the rover");
       }

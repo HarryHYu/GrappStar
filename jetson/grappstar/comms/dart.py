@@ -10,7 +10,7 @@ The dart is a WiFi access point "KEDGE" at 192.168.4.1. Endpoints:
   GET /arm?on=1&auto=0        arm the landing detector (auto=0: log only)
   GET /flightlog              {"hz", "t_launch_ms", "t_land_ms", "samples": [[t_ms, qw, qx, qy, qz, ax, ay, az], ...]}
 
-Keys (fw v4.6): 1/! pods down/up, 2/@ righting leg out/fold (the old kick channel), 3/# drills in/out, A arm auto-anchor on
+Keys (fw v4.7): 1/! pods down/up, 2/@ righting leg out/fold (the old kick channel), 3/# drills in/out, A arm auto-anchor on
 landing. No foot: 4/$ are refused "no foot on this dart".
 
 Older firmware (no phase field) still works: phase is derived from seq, armed and landed.
@@ -82,7 +82,8 @@ class Dart:
         self.last_error = ""
         self._lock = threading.Lock()
         self._rate_lock = threading.Lock()
-        self._status_sent = 0.0
+        self._status_sent = -1e9        # time.monotonic(): a clock that is set back must not make a caller wait
+        self.stop_owed = False          # a /stop was asked for and the dart has not answered it yet
         self._clock: list = []
         self._last_tms = None
 
@@ -132,10 +133,10 @@ class Dart:
         spaced at least STATUS_MIN_PERIOD_S apart (API.md: at most 5 Hz in total): a caller that comes too soon
         waits the rest of the period."""
         with self._rate_lock:
-            wait = self._status_sent + STATUS_MIN_PERIOD_S - time.time()
+            wait = self._status_sent + STATUS_MIN_PERIOD_S - time.monotonic()
             if wait > 0:
                 time.sleep(wait)
-            self._status_sent = time.time()
+            self._status_sent = time.monotonic()
         t0 = time.time()
         body = self._get("/status")
         t1 = time.time()
@@ -187,17 +188,30 @@ class Dart:
     def key(self, c: str, ms: int = 350) -> str:
         if c not in KEYS and c not in ("A", "a", "r", "s", " "):
             raise ValueError(f"unknown dart key {c!r}")
+        self.pay_stop()
         self._log("dart_tx", {"key": c, "ms": int(ms)})
         return self._get("/key?" + urllib.parse.urlencode({"c": c, "ms": int(ms)}), retries=0)
 
     def stop(self, disarm: bool = True) -> str:
         """All motors off, abort any sequence. v4: also disarms unless disarm=False."""
         self._log("dart_tx", {"stop": True, "disarm": disarm})
-        return self._get("/stop" if disarm else "/stop?disarm=0", retries=2)
+        r = self._get("/stop" if disarm else "/stop?disarm=0", retries=2)
+        self.stop_owed = False
+        return r
+
+    def pay_stop(self) -> None:
+        """Send a STOP that did not get through (stop_owed). The DartPoller calls this at every poll; every command
+        that starts something calls it first, so an old STOP can never end a newer sequence. Raises DartError when the
+        dart still does not answer."""
+        if self.stop_owed:
+            self._get("/stop", timeout=0.8, retries=0)
+            self.stop_owed = False
+            self._log("dart_tx", {"stop": True, "owed": True})
 
     def arm(self, on: bool = True, auto: bool = False) -> dict:
         """Arm the landing detector (v4 /arm). auto=False only records the flight (the mission anchors after the
         landing zone verdict). Falls back to the v3 A toggle on old firmware. Returns the new status."""
+        self.pay_stop()
         self._log("dart_tx", {"arm": on, "auto": auto})
         try:
             self._get("/arm?" + urllib.parse.urlencode({"on": int(on), "auto": int(auto)}))
@@ -214,10 +228,12 @@ class Dart:
     def auto(self, force: bool = False) -> str:
         """Start the anchor sequence. force=True (/auto?force=1: no righting, anchor as it lies) is for when the
         video shows it lying belly down but its IMU says otherwise (or after a NOT_UPRIGHT fault)."""
+        self.pay_stop()
         self._log("dart_tx", {"auto": True, "force": force})
         return self._get("/auto?force=1" if force else "/auto", retries=0)   # never send twice blindly
 
     def release(self) -> str:
+        self.pay_stop()
         self._log("dart_tx", {"release": True})
         return self._get("/release", retries=0)
 
@@ -260,10 +276,13 @@ class Dart:
         raise DartError(f"flightlog failed: {last}")
 
     def safe_stop(self, fast: bool = False) -> bool:
-        """Best-effort stop that never raises. fast=True: one short try (for ESTOP paths)."""
+        """Best-effort stop that never raises. fast=True: one short try (for ESTOP paths). A stop that does not get
+        through stays owed: the poller sends it again until the dart answers."""
+        self.stop_owed = True
         try:
             if fast:
                 self._get("/stop", timeout=0.4, retries=0)
+                self.stop_owed = False
             else:
                 self.stop()
             return True
@@ -324,29 +343,31 @@ class Dart:
     def wait_phase(self, phases, timeout: float, poll: float = 0.2, fail: tuple = ("FAULT",),
                    cancel: Optional[threading.Event] = None, log: Optional[Callable[[str], None]] = None,
                    want_seq: Optional[str] = None, gap_s: float = WIFI_GAP_S,
-                   on_poll: Optional[Callable[[Optional[dict]], None]] = None) -> dict:
+                   on_poll: Optional[Callable[[Optional[dict]], None]] = None, restart_fails: bool = False) -> dict:
         """Poll /status until phase is in phases (and seq == want_seq if given). Raises DartError on a fail phase,
         on seq "aborted" (a /stop ended the sequence), or on timeout. WiFi gaps are ridden out: only no answer at
         all for gap_s seconds raises (a time limit, not a count: one missed poll can take 2 s of timeouts).
         v4 asks for at most 5 Hz polling in total: the status is read through status_cached(), so with the App's
         DartPoller running no extra GETs are sent (fw-10).
-        on_poll is called with every status read here, and with None when a poll got no answer."""
+        on_poll is called with every status read here, and with None when a poll got no answer.
+        restart_fails: a dart that restarts (its clock t_ms runs from 0 again) has forgotten its sequence and would stay IDLE:
+        raise at once instead of waiting for the time limit."""
         if isinstance(phases, str):
             phases = (phases,)
-        t0 = time.time()
-        t_end = t0 + timeout
+        t0, t_ms = time.time(), None
+        t_end = time.monotonic() + timeout          # a clock that is set by the network must not end (or stretch) the wait
         last_ev = None
-        last_ok = t0
-        while time.time() < t_end:
+        last_ok = time.monotonic()
+        while time.monotonic() < t_end:
             if cancel and cancel.is_set():
                 raise DartError("cancelled")
             try:
                 s = self.status_cached(max(0.3, poll), newer_than=t0)
-                last_ok = time.time()
+                last_ok = time.monotonic()
             except DartError:
                 if on_poll:
                     on_poll(None)
-                if time.time() - last_ok > gap_s:
+                if time.monotonic() - last_ok > gap_s:
                     raise DartError(f"dart not answering for {gap_s:.0f} s (WiFi lost?): {self.last_error}")
                 time.sleep(poll)
                 continue
@@ -355,6 +376,10 @@ class Dart:
             if log and s.get("event") != last_ev:
                 last_ev = s.get("event")
                 log(f"dart {s['phase']}: {last_ev}")
+            if restart_fails and isinstance(s.get("t_ms"), (int, float)):
+                if t_ms is not None and s["t_ms"] < t_ms - 500:
+                    raise DartError(f"the dart restarted ({s.get('reset')}): it has forgotten what it was doing")
+                t_ms = s["t_ms"]
             if s["phase"] in phases and (want_seq is None or s.get("seq") == want_seq):
                 return s
             if s["phase"] in fail and s["phase"] not in phases:
@@ -370,7 +395,7 @@ class Dart:
         now = time.time()
         return {"connected": self.ok_t > 0 and now - self.ok_t < 3.0 and self.fails < 3, "host": self.host,
                 "age_s": round(now - self.ok_t, 2) if self.ok_t else None, "fails": self.fails,
-                "last_error": self.last_error}
+                "last_error": self.last_error, "stop_owed": self.stop_owed}
 
 
 class DartPoller:
@@ -391,6 +416,8 @@ class DartPoller:
     def _run(self) -> None:
         while not self._stop.is_set():
             try:
+                if getattr(self.dart, "stop_owed", False):
+                    self.dart.pay_stop()
                 self.dart.status()
             except Exception:
                 pass

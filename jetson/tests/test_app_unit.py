@@ -26,7 +26,7 @@ def test_launcher_state_rules():
     assert ls({"phase": "COCKING", "sw": {}}, None) == "LOADED"
     assert ls({"phase": "FIRING", "sw": {}}, None) == "LOADED"
     assert ls({"phase": "REST", "sw": {}}, None) == "LOADED"            # carriage off its stop: drawn by the contact
-    assert ls({"phase": "RESETTING", "sw": {}}, None) == "REST"         # released: the reset runs on
+    assert ls({"phase": "RESETTING", "sw": {}}, None) == "NOT_KNOWN_SAFE"      # FIRED proves nothing, only RESET does (base-3.0.8)
     assert ls({"sw": {"H": 1}}, "REST") == "REST"                       # phase from status when telemetry lacks it
     assert ls({}, None) == "UNKNOWN"
 
@@ -60,7 +60,7 @@ def test_act_set_range_and_drag_in():
     assert a.target["in_place"] is False and "Drive the rover 1.6 m closer" in a.target["move"]
     for bad in (0.5, 13.0, -1):
         assert not a.act_set("range_m", bad)["ok"]
-    assert a.act_set("range_m", 0)["ok"] and 5 < a._expected_m() < 9 and a.target["in_place"] is True
+    assert a.act_set("range_m", 0)["ok"] and a._expected_m() == pytest.approx(near - 0.3, abs=0.06) and a.target["in_place"] is True
 
     class TwoSprings:
         springs = 2
@@ -87,3 +87,12 @@ def test_act_set_caps_tensions_at_50_n():
     r = a.act_set("tow_limit_n", 51)
     assert not r["ok"] and "1 to 50" in r["msg"]
     assert not a.act_set("check_n", 55)["ok"]
+
+
+def test_an_old_launcher_program_is_named_on_the_page():
+    from types import SimpleNamespace as N
+    a = _app()
+    a.dart, a.mlog, a.syslog, a.cfg = N(last=None), None, N(error_text=""), N(notes=[])
+    for fw, said in (("base-3.0.6", True), ("base-3.0.7", False), ("base-3.0.8", False), (None, False)):
+        a.base_status = {"fw": fw}
+        assert ("old program" in a.warning()) is said, fw

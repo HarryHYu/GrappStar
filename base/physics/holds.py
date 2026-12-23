@@ -94,8 +94,8 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
     add(k, "side plate, hottest point: the inner corner over the rear foot", f"{stop_n / 2:.0f} N a side", CORNER_MPA_PER_N * stop_n, PLA_IN, need=PEAK_SF)
     add(k, "low step in front of the feet (shear between layers)", f"{F[0] / 2:.0f} N a side", F[0] / 2 / ((D.STEP_X[1] - D.STEP_X[0]) * (D.FOOT_Y1 - D.Y1W)), PLA_Z / 2, plate="4a/4c",
         share=area_share(D.STEP_X[1] - D.STEP_X[0], D.FOOT_Y1 - D.Y1W, wall("4c"), wall("4c")))
-    nl = 2 * len(D.DIA_U[0])
-    add(k, "square lugs between rails and side plates (side pressure)", f"{stop_n / nl:.0f} N each", stop_n / nl / (D.DIA * (D.DIA_H - 0.6)), PLA_IN, plate="4b", share=area_share(D.DIA, 2 * D.DIA_H, wall("4b"), SKIN))
+    nl = 2 * len(D.DIA_U[0])                                                              # 0.71 h^2: the corner that climbs from the wall (D67) does not push
+    add(k, "square lugs between rails and side plates (side pressure)", f"{stop_n / nl:.0f} N each", stop_n / nl / (D.DIA * (D.DIA_H - 0.6) - 0.71 * D.DIA_H ** 2), PLA_IN, plate="4b", share=area_share(D.DIA, 2 * D.DIA_H, wall("4b"), SKIN))
     ea = D.BUMP_Y - D.Y1W                                                                 # the bumper pushes this far from the wall
     eb, eh = D.EAR_W[1] - D.EAR_W[0], 25.0                                                 # root of the ear, without the part the left lever needs
     add(k, "ear of the front rail that catches the yoke (across the layers)", f"{stop_n / 2:.0f} N at {ea:.0f} mm", stop_n / 2 * ea / (eb * eh ** 2 / 6), PLA_Z,

@@ -30,7 +30,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | T3 | Does it turn upright? | 1.5 hours | same, laid down by hand |
 | T6 part A | What does the winch lift by hand? | half an hour | when the winch of the launcher is built |
 | T6 parts B and C | How fast, and what does the current say? | 2.5 hours | motor side built and bench tested. C needs springs, so also the answer about the law |
-| T4 and T5 | How far, how fast? | 2 hours, and 1 hour for the films | launcher built, its tests without springs passed, written answer about the law, an adult there. PLA is right for 1 spring |
+| T4 and T5 | How far, how fast? | 2 hours, and 1 hour for the films | launcher built, its tests without springs passed, written answer about the law, an adult there. The strong black parts are in: no spring on the plain ones |
 
 **Not possible in PLA:** pulls over 4 kg, so the full number in settled soil, and shots with 2 or 3 springs. Both need the strong black parts.
 

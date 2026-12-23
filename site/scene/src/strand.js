@@ -74,17 +74,17 @@ const SPRING_MAIN = `vec3 X = uB-uA; float L = length(X); X /= L; vec3 Y = norma
 export class Spring {
   constructor(shared, rootU) {
     if (!Spring.geo) Spring.geo = tube(TURNS * SEG + 2 * HOOK + 1, 4);
-    const own = this.own = { uA: { value: new Vector3() }, uB: { value: new Vector3() }, uUp: { value: new Vector3(0, 0, 1) }, uTurns: { value: TURNS }, uRoot: rootU, uGlow: { value: 0 }, uAlive: { value: 1 } };
+    const own = this.own = { uA: { value: new Vector3() }, uB: { value: new Vector3() }, uUp: { value: new Vector3(0, 0, 1) }, uTurns: { value: TURNS }, uRoot: rootU, uGlow: { value: 0 }, uAlive: { value: 1 }, uCutY: { value: -1e4 } };
     const mat = new ShaderMaterial({ glslVersion: GLSL3, uniforms: { ...shared, ...own },
-      vertexShader: SPRING_V + `uniform mat4 uRoot; out vec3 vW, vN, vT; out float vIn; out vec2 vS; void main(){ ${SPRING_MAIN} vec4 w = uRoot*vec4(r, 1.); vW = w.xyz; vN = normalize(mat3(uRoot)*n); vT = normalize(mat3(uRoot)*t);
+      vertexShader: SPRING_V + `uniform mat4 uRoot; out vec3 vW, vN, vT; out float vIn, vY; out vec2 vS; void main(){ ${SPRING_MAIN} vY = r.y; vec4 w = uRoot*vec4(r, 1.); vW = w.xyz; vN = normalize(mat3(uRoot)*n); vT = normalize(mat3(uRoot)*t);
         vec3 q = c-X*dot(c, X); vIn = dot(n, normalize(q+1e-4)); vS = vec2(position.x, position.y); gl_Position = projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vN, vT; in float vIn; in vec2 vS; layout(location=0) out vec4 o; uniform float uGlow, uAlive; uniform vec4 uClip;
+      fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vN, vT; in float vIn, vY; in vec2 vS; layout(location=0) out vec4 o; uniform float uGlow, uAlive, uCutY; uniform vec4 uClip;
 ${NOISE}${LIGHT}${FOG}
-void main(){ if (dot(vW, uClip.xyz) > uClip.w) discard; vec3 v = normalize(cameraPosition-vW), n = normalize(vN); float ao = mix(.30, 1., smoothstep(-1., .7, vIn));
+void main(){ if (dot(vW, uClip.xyz) > uClip.w || vY < uCutY) discard; vec3 v = normalize(cameraPosition-vW), n = normalize(vN); float ao = mix(.30, 1., smoothstep(-1., .7, vIn));
   float l = vn2(vec2(vS.x*.15, vS.y*14.)); vec3 c = shade(vW, normalize(n+cross(n,normalize(vT))*(l-.5)*.12), n, v, vec3(.78,.78,.79)*(.86+.24*l), .21+.12*l, 1., vec3(.05), ao, n, sunVis(vW, n)*mix(.35,1.,ao), 0.)+keyLight(n, v, vec3(.74), .3, 1., vec3(.05), ao);
   float fr = pow(1.-clamp(dot(n, v), 0., 1.), 2.); o = vec4(haze(c*uAlive+uGlow*vec3(1.,.42,.08)*(.12+fr), vW), 1.); }` });
     this.mesh = new Mesh(Spring.geo, mat); this.mesh.frustumCulled = false;
-    this.mesh.userData.depth = new ShaderMaterial({ glslVersion: GLSL3, uniforms: own, vertexShader: SPRING_V + `uniform mat4 uRoot; void main(){ ${SPRING_MAIN} r = uA+c*vec3(1.)-(c-X*dot(c,X))*.12+n*.25; gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(r, 1.); }`, fragmentShader: 'precision highp float; out vec4 o; void main(){ o = vec4(1.); }' });
+    this.mesh.userData.depth = new ShaderMaterial({ glslVersion: GLSL3, uniforms: own, vertexShader: SPRING_V + `uniform mat4 uRoot; out float vY; void main(){ ${SPRING_MAIN} vY = r.y; r = uA+c*vec3(1.)-(c-X*dot(c,X))*.12+n*.25; gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(r, 1.); }`, fragmentShader: 'precision highp float; in float vY; uniform float uCutY; out vec4 o; void main(){ if (vY < uCutY) discard; o = vec4(1.); }' });
   }
 }
 

@@ -53,11 +53,11 @@ The hold falls with size x size x size, but the edge stays as thick as the nozzl
 | Nose down after the drop | 68 / 64 % | 65 / 74 % | 68 / 72 % | 70 / 73 % |
 | Onto nose and line end within 45 cm of pulling | 70 / 75 % | 74 / 80 % | 75 / 80 % | 74 / 82 % |
 
-With 200 drops a difference under about 9 points means nothing. The simulation knows only hard ground. On real sand the small one may do worse: grains and ripples are larger for it, and it presses in less. So the quick piece can kill the idea, but if it passes, drop the real size again.
+With 200 drops a difference under about 9 points means nothing. The simulation knows only hard ground. On real sand the small one may do worse: grains and ripples are larger for it, and it presses in less. **Do not drop these two sizes:** if the nose lands flat, the blade breaks (next section). Only the quick piece may be dropped.
 
 ## Strength
 
-The same drawing, only smaller. Nose caught, cord 15 degrees to the side: factor 2.4 or more at 30 N (a little smaller than the 61 g one), 3.0 at 40 N (93 g). **Stop at 3 kg with the 61 g scoop and at 4 kg with the 93 g one.**
+Team A's solid model (`../anchor_a/sums/strength_joint.py`), run by me for these sizes. Worst pull is the nose caught, cord 15 degrees to the side: 23 MPa at 8 kg for the 61 g scoop, 17 MPa for the 93 g one. **So stop at 3 kg (factor 2.8) and at 4 kg (factor 3.0).** A 1 m drop flat on the nose gives the 61 g one 43 MPa: over the 25 that the layers can take.
 
 ## What would prove this wrong
 

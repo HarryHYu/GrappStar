@@ -1,5 +1,5 @@
 """Simulated base station that speaks contract C1 like the real firmware (firmware/base/grappstar_base/base_logic.h,
-fw "base-3.0.4", base/spec/D51.md v3): one wiper motor, FORWARD cocks and fires, BACKWARD winds line on the winch drum.
+fw "base-3.0.8", base/spec/D51.md v3): one wiper motor, FORWARD cocks and fires, BACKWARD winds line on the winch drum.
 
 Run it in-process (connected to BaseClient through a pipe) or on a pseudo terminal so the real client (or a terminal
 program) can open it like the USB port:
@@ -27,6 +27,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import random
 import threading
 import time
@@ -34,11 +35,21 @@ from typing import Any, Callable, Dict, Optional
 
 from .base import MAX_LINE, PipeEnd, pipe_pair
 
-FW = "base-3.0.4"
+_FIRMWARE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "firmware", "base", "grappstar_base")
+_PARAMS_GEN = os.path.join(_FIRMWARE, "params_gen.h")
 
 
-_PARAMS_GEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "firmware", "base",
-                           "grappstar_base", "params_gen.h")
+def _source(name: str, pattern: str, default: str) -> str:
+    """One value out of the firmware's source, so that the mock says the version it stands beside (or the default)."""
+    try:
+        with open(os.path.join(_FIRMWARE, name), encoding="utf-8") as f:
+            m = re.search(pattern, f.read())
+        return m.group(1) if m else default
+    except OSError:
+        return default
+
+
+FW = _source("base_logic.h", r'GB_FW_VERSION "([^"]+)"', "base-3.0.8")
 
 
 def _params_gen() -> Dict[str, Any]:
@@ -97,7 +108,9 @@ PLAY_DEG = _p("P_D51_COCK_STEPS_PLAY_DEG", 36.0)
 CLUTCH_DEG = _p("P_D51_COCK_STEPS_CLUTCH_DEG", 29.33)
 REST_EARLY_DEG = 25.0           # the reset stops this far before the rest
 SLOW_ZONE_DEG = 70.0
-TOKEN_S = 3.0
+IDLE_MAX_A = float(_source("config.h", r"idleMaxA = ([\d.]+)f", "0.5"))        # at rest: over this CURRENT_SENSOR (2.5 before 3.0.8)
+JOG_DRAW_DEG = 60.0         # base-3.0.8 jogDrawDeg: forward jogs with SW_HOME still closed go no further than this in all
+TOKEN_S = float(_source("config.h", r"armMs = (\d+)", "3000")) / 1000.0      # how long the fire token lives
 JOG_MAX_MS = 1500
 # ---- winch drum: turns per main shaft turn, line wound at the pack radius
 ROTOR_RATIO = _p("P_D51_REEL_ROTOR_RATIO", 1.5)
@@ -115,7 +128,7 @@ JOG_MAX_N = 10.0
 K_N_PER_A = _p("P_D51_TENSION_K_N_PER_A", 17.0)
 RAIL_DEG = _p("P_D51_RAIL_DEG", 34.0)
 TENSION_OFFSET_N = _p("P_D51_TENSION_OFFSET_N", -1.5)
-LIP_DROP_M, TOW_PUSH_MAX_N, LINE_IN_BASE_M = _p("P_PHYS_LIP_DROP_M", 0.566), _p("P_PHYS_TOW_PUSH_MAX_N", 17.93), 0.3
+LIP_DROP_M, TOW_PUSH_MAX_N, LINE_IN_BASE_M = _p("P_PHYS_LIP_DROP_M", 0.566), _p("P_PHYS_TOW_PUSH_MAX_N", 12.06), 0.3
 LINE_GAIN, SPRINGS, TOW_PUSH_SPRINGS = _p("P_PHYS_LINE_GAIN", 1.091), int(_p("P_PHYS_SPRINGS", 3)), _p("P_PHYS_TOW_PUSH_SPRINGS", 2)
 TENSION_IGNORE_S = 0.08
 REEL_MIN_DUTY, TOW_FULL_SPEED_N, TOW_FULL_SPEED_M = 70 / 255.0, 55.0, 4.0
@@ -144,10 +157,10 @@ LIVE_KEYS = ("k_n_per_a", "tension_offset_n", "free_a", "amps_per_volt", "offset
 def tow_cap_n(line_m: Optional[float], springs: float = SPRINGS) -> float:
     """The close-tow cap at the dart (base_logic.h towCapN): the line's turn over the sled's nose pushes the
     carriage back by T (LINE_GAIN - cos(rail + atan(drop / d))) for a dart d metres ahead; two springs hold
-    TOW_PUSH_MAX_N of that, one half. line_m unknown (None): the dart counts as at the nose (the lowest cap)."""
+    TOW_PUSH_MAX_N of that, one half of it, three one and a half times. line_m unknown (None): the dart counts as at the nose (the lowest cap)."""
     d = max(0.0, float(line_m) - LINE_IN_BASE_M) if line_m is not None else 0.0
     push = LINE_GAIN - math.cos(math.radians(RAIL_DEG) + math.atan(LIP_DROP_M / max(d, 0.01)))
-    held = TOW_PUSH_MAX_N * min(1.0, max(1.0, springs) / TOW_PUSH_SPRINGS)
+    held = TOW_PUSH_MAX_N * min(max(1.0, springs), SPRINGS) / TOW_PUSH_SPRINGS
     return min(held / max(push, 1e-3), LIMIT_MAX_N)
 
 
@@ -206,8 +219,8 @@ class World:
         self.drag_free_n = 2.0      # pull needed to drag a free dart home
 
     def default_flight(self, t: float) -> float:
-        """Line out after fire: the dart lands at about the physics range (about 6 m, 34 deg rail) after about 1 s."""
-        r, tf = _p("P_PHYS_RANGE_M", 5.953), _p("P_PHYS_T_FLIGHT_S", 0.974)
+        """Line out after fire: the dart lands at about the physics range (4.8 m, 34 deg rail) after 0.9 s."""
+        r, tf = _p("P_PHYS_RANGE_M", 4.832), _p("P_PHYS_T_FLIGHT_S", 0.886)
         return r * min(1.0, max(0.0, t) / tf)
 
 
@@ -237,6 +250,7 @@ class MockBase:
         self.cock_known = not fresh
         self.taken_up = False
         self.taut = False
+        self.seat_free = True               # base-3.0.8: SW_SEATED was open since the last shot
         self.seated_at_cock = False         # seatedAtCock: SW_SEATED read as the cock started (counts while drawn)
         self.slack_cock = 0.0               # loose line made by the draw and not wound in yet (m)
         self.steps = 0                      # steps of the running (or last) cock or fire
@@ -267,6 +281,10 @@ class MockBase:
         self.commands = self._commands()
         self._defer: Optional[list] = None  # events raised while a command is handled, sent after its reply
         self.op: Dict[str, Any] = {}
+        # test hooks: broken contacts and wires
+        self.home_stuck = False               # SW_HOME never opens
+        self.seat_stuck = False               # SW_SEATED stays pressed without a dart
+        self.wires_swapped = False            # the two motor wires: winding in draws the launcher
         self._seat_prev = self.seat_contact()
         self.t_fire: Optional[float] = None
         # ---- test hooks
@@ -282,11 +300,11 @@ class MockBase:
     # ------------------------------------------------ views
     def home_closed(self) -> bool:
         """SW_HOME: the carriage on its front stop (at rest, or released and resetting)."""
-        return self.phase in ("REST", "RESETTING") or self.cock_deg < HOME_OPEN_DEG
+        return self.home_stuck or self.phase in ("REST", "RESETTING") or self.cock_deg < HOME_OPEN_DEG
 
     def seat_contact(self) -> bool:
         """SW_SEATED: the dart on the pusher, readable only with the carriage home."""
-        return self.world.dart == "seated" and self.home_closed()
+        return (self.world.dart == "seated" or self.seat_stuck) and self.home_closed()
 
     def seated_ok(self) -> bool:
         return self.seated_at_cock if self.phase in ("COCKING", "COCKED", "FIRING") else self.seat_contact()
@@ -475,6 +493,8 @@ class MockBase:
             self.evt("BOOT", fw=FW, record=True, was_moving=False, phase=self.phase, cock_known=self.cock_known,
                      ready=self.ready(), home=self.home_closed(), seated=self.seat_contact())
         self._world_step(dt)
+        if not self.seat_contact():
+            self.seat_free = True
         if self.token is not None and self.sim_t - self.token_t > TOKEN_S:
             self.token, self.token_expired = None, True
         hto = self.settings.get("host_timeout_s", 0.0) * max(1.0, self.scale)
@@ -557,6 +577,14 @@ class MockBase:
             return
         before = self.cock_deg
         self.cock_deg += d
+        if self.home_stuck and self.phase in ("REST", "COCKING") and self.cock_deg > JOG_DRAW_DEG:
+            jog = self.state == "JOG" or self.settings["springs"] < 2         # one spring cannot be felt
+            self.phase, self.cock_known, self.taken_up = "COCKED", False, False
+            self.raise_fault("SWITCH_DISAGREE", why="SW_HOME never opened: may be DRAWN, look" if jog else
+                             "spring felt, SW_HOME still closed (or cal free)")
+            return
+        if self.home_stuck and self.phase == "REST":
+            return
         if before < HOME_OPEN_DEG <= self.cock_deg and self.phase == "REST":
             self.phase, self.cock_known, o["cock0"] = "COCKING", True, 0.0
         if self.drawn():
@@ -622,7 +650,7 @@ class MockBase:
                 self.phase = "RESETTING"
                 self.evt("FIRED", cock_deg=_n(self.cock_deg, 1) if self.cock_known else None, steps=self.steps)
                 self.cock_deg, self.cock_known = RELEASE_DEG, True
-                self.taken_up = self.taut = self.seated_at_cock = False
+                self.taken_up = self.taut = self.seated_at_cock = self.seat_free = False
                 self.slack_cock, self.line_known, self.t_fire = 0.0, False, self.sim_t
                 if self.world.dart == "seated":
                     self.world.dart = "flying"
@@ -678,6 +706,8 @@ class MockBase:
             k = min(1.0, self.line_est / TOW_FULL_SPEED_M) if self.line_known else 1.0
             duty = min(duty, max(0.35, k * o["max_n"] / TOW_FULL_SPEED_N))
         self.tension = self._wind(TOW_DPS if self.tension > 0.25 * o["max_n"] else duty * N0_DPS, dt)
+        if self.state == "FAULT":
+            return
         if o["t"] > TENSION_IGNORE_S and self.tension >= o["max_n"]:
             if self.state == "RETRIEVE":
                 self.raise_fault("DART_STUCK", why=f"final approach: tension over {o['max_n']:.0f} N")
@@ -692,6 +722,12 @@ class MockBase:
     def _wind(self, dps: float, dt: float) -> float:
         """The drum winds line in at a shaft speed (first the clutch screws in): returns the new line tension."""
         o = self.op
+        if self.wires_swapped and self.phase == "REST" and self.state in ("REEL", "RETRIEVE", "JOG"):
+            self.cock_deg += dps * dt               # base-3.0.8: it draws the launcher, and SW_HOME opening says so
+            if self.cock_deg >= HOME_OPEN_DEG:
+                self.phase, self.cock_known, self.taken_up = "COCKED", False, False
+                self.raise_fault("SWITCH_DISAGREE", why="SW_HOME opened while winding: motor wires?")
+            return 0.0
         o["run"] = o.get("run", 0.0) + self._shaft(-1, dps, dt, load_a=self.tension / max(self.k_now(), 0.1))
         if o["run"] <= CLUTCH_DEG:
             return self.tension
@@ -756,12 +792,16 @@ class MockBase:
         o = self.op
         if o["dir"] == 1:                          # only as far as the first tooth
             self._forward(dt)
+            if self.state != "JOG":
+                return
             if self.phase == "COCKING":
                 self._end_motion()
                 self.evt("ABORTED", what="JOG", why="the carriage left its stop: use cock")
                 return
         else:
             self.tension = self._wind(min(JOG_DPS, N0_DPS), dt)
+            if self.state != "JOG":
+                return
             if o["t"] > TENSION_IGNORE_S and self.tension >= JOG_MAX_N:
                 self._end_motion()
                 self.evt("ABORTED", what="JOG", why="tension limit")
@@ -772,6 +812,7 @@ class MockBase:
     # ------------------------------------------------ protocol
     def handle_line(self, raw: bytes) -> Optional[str]:
         """One line in, exactly one reply line out (None only for a command in self.ignore)."""
+        self._stop_in_any_line(raw)
         if len(raw) > MAX_LINE:
             return '{"id":null,"ok":false,"err":"TOO_LONG"}'
         try:
@@ -818,6 +859,17 @@ class MockBase:
                 s = '{"id":null,"ok":false,"err":"REPLY_OVERFLOW"}'
         return s
 
+    def _stop_in_any_line(self, raw: bytes) -> None:
+        """base-3.0.8: a line that is not perfect but has the word stop in it stops all the same (the answer stays an error)."""
+        if b"stop" not in raw.lower():
+            return
+        try:
+            c = json.loads(raw.decode("utf-8")).get("cmd") if len(raw) <= MAX_LINE else None
+        except Exception:
+            c = None
+        if c is None or (isinstance(c, str) and c[:1] in ("s", "S") and c not in ("set", "stop")):     # (stop itself: its handler)
+            self._cmd_stop(False)
+
     def _idle_check(self) -> Optional[str]:
         if self.state == "FAULT":
             return "FAULTED"
@@ -827,7 +879,7 @@ class MockBase:
             return "BOOTING"
         if self.vbat_wired and self.vbat < VBAT_PRESENT:
             return "NO_POWER"
-        if self.idle_amps > 2.5:
+        if self.idle_amps > IDLE_MAX_A:
             return "CURRENT_SENSOR"
         return None
 
@@ -870,6 +922,8 @@ class MockBase:
     def _cmd_stop(self, estop: bool) -> Optional[str]:
         self.token = None
         if self.state != "FAULT":
+            if self.phase == "FIRING" and self.cock_deg >= FULL_DRAW_DEG:
+                self.seated_at_cock = False    # base-3.0.8: it may have flown unseen: look, then "cal seated"
             if self.state != "IDLE":
                 self.evt("ABORTED", what=self.state, why="estop" if estop else "stop")
             self._settle_phase()
@@ -880,8 +934,8 @@ class MockBase:
     def _cmd_clear(self) -> Optional[str]:
         if self.state != "FAULT":
             return None
-        if self.fault_present:
-            return "STILL_PRESENT"
+        if self.fault_present or (self.fault == "SWITCH_DISAGREE" and self.drawn() and self.home_closed()):
+            return "STILL_PRESENT"             # drawn by the count, carriage at the front: "cal rest" after looking
         self.fault, self.fault_why, self.state = None, "", "IDLE"
         return None
 
@@ -895,7 +949,7 @@ class MockBase:
         if self.phase == "REST":
             if not self.home_closed():
                 return "SWITCH_DISAGREE"
-            e = None if self.seat_contact() else self._no_dart()
+            e = None if self.seat_contact() and self.seat_free else self._no_dart()
             if e:
                 return e
             self.seated_at_cock = self.seat_contact()
@@ -1006,6 +1060,8 @@ class MockBase:
         if self.phase != "REST":
             return "NOT_AT_REST"
         if until == "seated":
+            if self.seat_contact() and self.line_known and self.line_est > SEAT_SLOW_M:
+                return "SWITCH_DISAGREE"           # base-3.0.8: the line is out, so the lever is stuck
             if self.seat_contact():
                 if self.state == "HOLD":
                     self.state = "IDLE"

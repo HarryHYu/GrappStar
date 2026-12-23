@@ -14,6 +14,7 @@ How to read this guide:
 
 It fits the firmware of the same commit. The titles of `firmware/base/README.md` and `firmware/dart/README.md` show the two versions. If `base status`
 or the dart's page shows another version, flash the boards first, as those two pages say: Jetson code and firmware of the same commit belong together.
+The page says "old program" when one before `base-3.0.7` is on the launcher's board, and the mission does not start then.
 
 ## Contents
 
@@ -299,7 +300,8 @@ bash setup/install.sh
 Run it as your normal user (not with `sudo`): it asks for your password when it needs it. What it does:
 
 1. Checks it is on a Jetson (reads `/etc/nv_tegra_release`) and prints the Python version.
-2. `apt` installs `python3-pip python3-numpy python3-serial python3-pytest v4l-utils network-manager`.
+2. `apt` installs `python3-pip python3-numpy python3-serial python3-pytest v4l-utils network-manager`, and `python3-tk
+   python3-pil python3-pil.imagetk` for the desk window.
 3. OpenCV: if `import cv2` already works (JetPack's own build) it leaves it alone; otherwise it installs Ubuntu's
    `python3-opencv`. Never `pip install opencv-python` on the Jetson (no GStreamer, clashes with the system
    libraries, can drag numpy to 2.x).
@@ -342,6 +344,7 @@ nano settings.json            # Ctrl+O Enter saves, Ctrl+X quits
 | `fourcc`, `rover_fourcc` | `YUYV`, `MJPG` | capture formats of the dart dongle and the rover camera |
 | `rover_size`, `dart_size` | `1280x720`, `720x480` | capture sizes |
 | `tow_limit` | 40 | pull limit at the dart, N (1 to 50) |
+| `tip_pull_n` | 0 | tipping test: the pull that just lifts the rover's rear wheels, N (README section 9). The line pulls with two thirds of it at most; 0 = not tested, then 15 N at most |
 | `range_m` | 0 | how far out the dart lands, measured with a tape, m; 0 = computed |
 | `no_drag_in` | false | true switches the gentle wind-in while the dart drills off |
 | `imu_axes` | `x,y,z` | how the dart's BNO085 sits in the hull (README section 6) |
@@ -351,7 +354,7 @@ nano settings.json            # Ctrl+O Enter saves, Ctrl+X quits
 | `dart_aspect` | `4:3` | picture shape the dart camera sends |
 | `dart_video_latency_s` | 0.06 | capture delay (README section 12) |
 
-Command line options still win over the file. A broken file is ignored with a WARNING line at start.
+Command line options still win over the file. A broken file or a value that cannot be right is not used; the page says so.
 
 ## 7. Plug in the base
 
@@ -532,9 +535,9 @@ README section 8 has the full tour. The essentials:
   how far to turn and drive the rover: the launcher always shoots the same distance.
 - **Landing zone, Mosaic, Flight**: results after a shot (verdict GO, NO GO or UNSURE with reasons, the aerial map,
   the flight analysis).
-- **Target and settings**: the tow limit, the measured landing distance, and the switch for the gentle wind-in while the dart drills.
+- **Target and settings**: the tow limit, the tipping pull, the measured landing distance, and the switch for the gentle wind-in while the dart drills.
 - **Manual** (folded): cock, retrieve, clear a fault, recover the dart, jog the motor, dart keys, record.
-- A red **LAUNCHER LOADED** banner means the launcher is drawn: hands off. It cannot be let down again, only a shot empties it:
+- The line under STOP says what happens now and what to do next. A red **LAUNCHER LOADED** there means the launcher is drawn: hands off. It cannot be let down again, only a shot empties it:
   **Recover dart** offers one into a clear area.
 
 Security: every button press carries a session token the server writes into the page, so other web sites cannot press

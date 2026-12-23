@@ -11,7 +11,7 @@ IN = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'docs', 'media')
 PICTURES = {
     'hero': ('photo-hero', 1920, 80), 'hero_tall': ('photo-hero-tall', 1080, 78), 'dart_studio': ('photo-dart', 1920, 90), 'dart_cut': ('photo-cut', 1920, 86), 'flight': ('photo-flight', 1920, 82),
     'launcher': ('photo-launcher', 1920, 80), 'launcher_night': ('photo-night', 1800, 84), 'rover_hero': ('photo-rover', 1920, 80), 'drill_macro': ('photo-earth', 1800, 80),
-    'winch': ('photo-winch', 1600, 80), 'next_concept': ('next-concept', 1800, 82),
+    'winch': ('photo-winch', 1600, 80), 'next_ways': ('next-ways', 1200, 84),
 }
 # film : its pictures at 24 a second (docs/media/src/farm.sh list)
 FILMS = {'cut15': 360, 'turn_dart': 168, 'turn_launcher': 168, 'a_draw': 156, 'b_shot': 144, 'c_flight': 120, 'd_righting': 192, 'e_drills': 168, 'f_pull': 168, 'g_home': 180, 'h_build_dart': 240,

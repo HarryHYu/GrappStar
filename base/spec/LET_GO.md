@@ -23,7 +23,7 @@ With two springs the rib has 1.9 / 1.6 as built and 2.3 / 2.0 with tape; with on
 - A pawl on the sled itself could hang on during a shot. That is worse than the fault it cures.
 
 ## The tape, if he wants it
-1. Bearing on the axle. Push the gear the way the springs push it. The side of the rib that now touches the steel stays bare.
+1. Bearing on the axle. Push the gear the way the springs push it. The side of the rib that now touches the steel stays bare. With the rib to the front, as sheet 4 says, that is its top side (worked out from the drawing); the free side is underneath. The axle also fits turned by half a turn, then it is the other way round.
 2. Axle out. Strips of packing tape (about 0.05 mm each) on the OTHER side of the rib, one by one, until the axle just still goes in by hand. Never by force.
 3. Check: hold the axle and rock the gear. It should move clearly less at the teeth than before. From 4.0 to about 1.8 mm is what the drawing says.
 

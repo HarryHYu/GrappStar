@@ -4,6 +4,8 @@ Everything in this folder is a **computer picture of the design, not a photo**. 
 
 What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it".
 
+The launcher changed a little while the pictures were being made. Only i_build_launcher shows its last shapes. In all other pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
+
 ## Pictures
 
 | File | What it shows |
@@ -55,4 +57,4 @@ h_build_dart and i_build_launcher follow the steps of the building page (`base/t
     docs/media/src/farm.sh loop              the loop of the dart (loop shot: the other one)
     docs/media/src/farm.sh list              names and lengths of the films
 
-The program is Blender (as the Python module bpy 5.3.1, renderer Cycles). All surfaces, the soil and the sky are made by the scripts; no picture files from elsewhere are used. `src/data` holds the launcher's shapes and the movements; `export_base.py`, `export_mission.py` and `export_build.py` make those again after a change of the design.
+The program is Blender (as the Python module bpy 5.3.1, renderer Cycles). All surfaces, the soil and the sky are made by the scripts; no picture files from elsewhere are used. `src/data` holds the launcher's shapes and the movements (`src/data/final`: the last shapes, only for i_build_launcher); `export_base.py`, `export_mission.py` and `export_build.py` make those again after a change of the design.

@@ -60,80 +60,80 @@
    "x": 68.0,
    "free_mm2": 300.1,
    "largest_free_mm2": 260.1,
-   "wires": 12,
-   "bundle_mm2": 35.9,
+   "wires": 13,
+   "bundle_mm2": 39.1,
    "ok": true
   },
   {
    "x": 72.0,
    "free_mm2": 280.8,
    "largest_free_mm2": 241.0,
-   "wires": 15,
-   "bundle_mm2": 45.4,
+   "wires": 16,
+   "bundle_mm2": 48.6,
    "ok": true
   },
   {
    "x": 76.0,
    "free_mm2": 258.8,
    "largest_free_mm2": 219.2,
-   "wires": 15,
-   "bundle_mm2": 45.4,
+   "wires": 16,
+   "bundle_mm2": 48.6,
    "ok": true
   },
   {
    "x": 80.0,
    "free_mm2": 259.2,
    "largest_free_mm2": 220.0,
-   "wires": 15,
-   "bundle_mm2": 45.4,
+   "wires": 16,
+   "bundle_mm2": 48.6,
    "ok": true
   },
   {
    "x": 84.0,
    "free_mm2": 270.5,
    "largest_free_mm2": 231.8,
-   "wires": 15,
-   "bundle_mm2": 45.4,
+   "wires": 16,
+   "bundle_mm2": 48.6,
    "ok": true
   },
   {
    "x": 88.0,
    "free_mm2": 274.9,
    "largest_free_mm2": 236.5,
-   "wires": 15,
-   "bundle_mm2": 45.4,
+   "wires": 16,
+   "bundle_mm2": 48.6,
    "ok": true
   },
   {
    "x": 92.0,
    "free_mm2": 260.8,
    "largest_free_mm2": 221.2,
-   "wires": 15,
-   "bundle_mm2": 45.4,
+   "wires": 16,
+   "bundle_mm2": 48.6,
    "ok": true
   },
   {
    "x": 96.0,
    "free_mm2": 330.7,
    "largest_free_mm2": 292.7,
-   "wires": 19,
-   "bundle_mm2": 56.4,
+   "wires": 20,
+   "bundle_mm2": 59.6,
    "ok": true
   },
   {
    "x": 100.0,
    "free_mm2": 347.2,
    "largest_free_mm2": 310.8,
-   "wires": 18,
-   "bundle_mm2": 53.1,
+   "wires": 19,
+   "bundle_mm2": 56.4,
    "ok": true
   },
   {
    "x": 104.0,
    "free_mm2": 328.2,
    "largest_free_mm2": 292.4,
-   "wires": 18,
-   "bundle_mm2": 53.1,
+   "wires": 19,
+   "bundle_mm2": 56.4,
    "ok": true
   },
   {

@@ -70,9 +70,9 @@ def three_doors():
     gap = 14; w = (PW - 2 * m - 2 * gap) / 3; top, bot = PH - 240, 26
     doors = [("YES", "It goes in at 150 g in ordinary ground, also held flat.", H + "/img/dart.png", None, "the dart's soft parts, 40 min",
               "Test one drill with its motor. Then wire the dart. In the garden on 5 January.", "PLAN_YES"),
-             ("HALF", "Only with more push, or only in a bed dug today.", R + "/docs/next_version/drill_bite/tips.png", (150, 60, 1235, 630), "three drill ends, 1.4 h. Road B, with dry sand in reach: also the scoop, 4.4 h",
-              "Measure why with the rod. Then try three ends side by side.", "PLAN_HALF"),
-             ("NO", "Not even at 1 kg, also not in the bed. Check first: turned the right way?", R + "/docs/next_version/anchor_tests/img/pieces.png", None, "three drill ends, 1.4 h. With dry sand in reach: also the scoop, 4.4 h",
+             ("HALF", "Only with more push, or only in a bed dug today.", R + "/docs/next_version/drill_bite/tips.png", (150, 60, 1235, 630), "four drill ends, 1.9 h. Road B, with dry sand in reach: also the scoop, 4.4 h",
+              "Measure why with the rod. Then try four ends side by side.", "PLAN_HALF"),
+             ("NO", "Not even at 1 kg, also not in the bed. Check first: turned the right way?", R + "/docs/next_version/anchor_tests/img/pieces.png", None, "four drill ends, 1.9 h. With dry sand in reach: also the scoop, 4.4 h",
               "Wire nothing. Pull other shapes out of the garden, 50 times.", "PLAN_NO")]
     for i, (name, when, fn, crop, prints, do, page) in enumerate(doors):
         x = m + i * (w + gap); cx = x + w / 2
@@ -83,7 +83,7 @@ def three_doors():
         t = min(t, top - 66); pic(fn, x + 8, t - 134, w - 16, 130, crop); t -= 144
         t = text("**Print next:** " + prints + ".", x + 10, t, w - 20, 11.5, gap=5); t = text("**Do:** " + do, x + 10, t, w - 20, 11.5, gap=5)
         t = text("Read: " + page, x + 10, t, w - 20, 11.5, True); assert t > bot, (name, t)
-    c.setFont("Sans-Bold", 10.5); c.drawString(m, 11, "Behind every door: do not print the strong black dart parts and no launcher plate before 8 January. The garden plate is printed first in any case.")
+    c.setFont("Sans-Bold", 10.5); c.drawString(m, 11, "Behind every door: garden plate first, no strong black dart parts. Launcher before 8 January: YES and HALF only the key test and plate 1, NO nothing.")
     c.save(); assert len(PdfReader(out).pages) == 1; print("THREE_DOORS: one page")
 
 

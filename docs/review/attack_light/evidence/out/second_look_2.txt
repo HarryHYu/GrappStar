@@ -1,0 +1,40 @@
+1 a way for the band: over both hooks, through the notches, then under the rail IN FRONT of the foot
+   under the rail at x -2.0: {'foot': 18.0, 'rail': 0.0, 'sled drawn': 0.0, 'sled 0.9 further back': 0.0, 'block': 0.0, 'pusher': 0.0} loop 150 mm round
+   under the rail at x 0.0: {'foot': 0.0, 'rail': 0.0, 'sled drawn': 0.0, 'sled 0.9 further back': 0.0, 'block': 0.0, 'pusher': 0.0} loop 150 mm round
+   under the rail at x 0.5: {'foot': 0.0, 'rail': 0.0, 'sled drawn': 0.0, 'sled 0.9 further back': 0.0, 'block': 0.0, 'pusher': 0.0} loop 151 mm round
+   under the rail at x 1.0: {'foot': 0.0, 'rail': 0.0, 'sled drawn': 0.0, 'sled 0.9 further back': 0.0, 'block': 0.0, 'pusher': 0.0} loop 151 mm round
+2 rear foot, 1000 N along the rail at its step: stress across the layers at each height (deck frame, layers lie flat)
+   step at x 22.1, height 37.5 mm over the deck
+   three worst (MPa, height, area, from x, to x): [(np.float64(28.7), 4.0, 310, np.float64(23.5), np.float64(49.3)), (np.float64(27.9), 5.0, 310, np.float64(23.0), np.float64(48.8)), (np.float64(27.0), 6.0, 310, np.float64(22.4), np.float64(48.3))]  25 allowed
+   foot plate x -20 to 53; deck screws at x -14 and 10, all four; it wants to tip forward over its front edge x 53: pull M = 33389 N mm forward, 14018 from the lift
+   pull in each deck screw (rear pair, front pair): [248, 160] N if this foot carries all
+3 red bar, 26 high, against the leaving scoop
+   scoop 0.7: meets the bar after 1.75 mm, at height z 15.1 to 21.5, y -5 to 5; the bar in its sockets 0.0 mm3
+      front thrown up 5 deg: still stopped
+      front thrown up 10 deg: passes over
+      front thrown up 15 deg: passes over
+   scoop 0.6: meets the bar after 16.0 mm, at height z 13.9 to 19.3, y -5 to 5; the bar in its sockets 0.0 mm3
+      front thrown up 5 deg: still stopped
+      front thrown up 10 deg: still stopped
+      front thrown up 15 deg: passes over
+4 files
+   bumper_TPU   closed True, bodies 1, same volume as drawn True, [24.0, 24.0, 12.0], on the bed 240 mm2
+   crank        closed True, bodies 1, same volume as drawn True, [50.0, 20.0, 33.1], on the bed 869 mm2
+   draw_handle  closed True, bodies 1, same volume as drawn True, [14.0, 90.0, 12.6], on the bed 691 mm2
+   drum         closed True, bodies 1, same volume as drawn True, [36.0, 36.0, 51.6], on the bed 154 mm2
+   front_leg    closed True, bodies 1, same volume as drawn True, [189.7, 92.0, 24.0], on the bed 5464 mm2
+   hook         closed True, bodies 1, same volume as drawn True, [38.0, 45.1, 8.3], on the bed 623 mm2
+   hook_block   closed True, bodies 1, same volume as drawn True, [28.0, 52.0, 12.0], on the bed 1420 mm2
+   hook_pin     closed True, bodies 1, same volume as drawn True, [18.5, 54.7, 7.6], on the bed 56 mm2
+   line_tray    closed True, bodies 1, same volume as drawn True, [68.0, 62.0, 18.8], on the bed 4032 mm2
+   pawl         closed True, bodies 1, same volume as drawn True, [25.1, 24.7, 5.0], on the bed 288 mm2
+   pusher       closed True, bodies 1, same volume as drawn True, [54.0, 27.0, 18.0], on the bed 868 mm2
+   rail_front   closed True, bodies 1, same volume as drawn True, [169.0, 80.0, 24.0], on the bed 7421 mm2
+   rail_rear    closed True, bodies 1, same volume as drawn True, [247.0, 52.0, 24.0], on the bed 11351 mm2
+   rear_foot    closed True, bodies 1, same volume as drawn True, [73.4, 80.0, 43.5], on the bed 3490 mm2
+   red_bar      closed True, bodies 1, same volume as drawn True, [46.0, 176.0, 8.0], on the bed 2943 mm2
+   sled         closed True, bodies 1, same volume as drawn True, [28.5, 60.0, 90.0], on the bed 554 mm2
+   splice       closed True, bodies 1, same volume as drawn True, [64.0, 13.5, 6.9], on the bed 828 mm2
+   spring_pin   closed True, bodies 1, same volume as drawn True, [15.0, 16.5, 41.7], on the bed 238 mm2
+   winch_box    closed True, bodies 1, same volume as drawn True, [96.0, 52.0, 32.0], on the bed 3778 mm2
+   winch_cheek  closed True, bodies 1, same volume as drawn True, [68.0, 52.0, 3.8], on the bed 3326 mm2

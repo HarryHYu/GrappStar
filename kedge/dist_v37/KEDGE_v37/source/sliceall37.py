@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from tools import stage_kit as K
 from platenames37 import FILES, path
 PK = sys.argv[1]; o = {}; bad = []
-SUP = {"0", "A", "B", "C", "E", "T", "U"}; BRIM = {"A": 8, "C": 8, "T": 8, "E": 5, "U": 5}
+SUP = {"0", "A", "C", "E", "T"}; BRIM = {"A": 8, "C": 8, "T": 8, "E": 5}
 for n in sorted(FILES):
     f = path(PK, n); t = n.split("_")[0]
     mat = "PPA-CF" if "PPA" in n else "TPU" if "TPU" in n else "PLA"           # (PETG at the PLA speeds)

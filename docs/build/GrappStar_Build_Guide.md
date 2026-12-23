@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-23 11:36 Sydney time from commit `2788d94`.
+Built 2026-12-23 12:21 Sydney time from commit `9466377`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -33,13 +33,13 @@ Everything at 0.2 mm layers and 100 % infill. While one prints, do something fro
 | 5 | `1_dart_fit_test_soft_pieces_TPU.3mf` | TPU | 20 min | the soft half of the dart's fit test |
 | 6 | `2a_shaft_and_arm.3mf`, `2b_motor_plate.3mf` (base, stage 2) | PLA | 4 h 10, 5 h | the motor test. **Only after the base's fit test (row 4) is good:** they use its gaps. They do not wait for the photos |
 
-Then the dart itself in PLA: `3_dart_test_body_PLA` (6 h 40), `3_dart_test_moving_parts_PLA` (2 h 30), and `3_dart_soft_parts_TPU` (40 min). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
+Then the dart itself in PLA, two files: `3_dart_test_build_PLA` (9 h 40: every hard part and the small tools, all on one plate) and `3_dart_soft_parts_TPU` (40 min, rubbery). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
 fit test, print them straight away.** If not, send your answers first: the files are then made again to fit your printer.
 
 **Printed the dart's fit test before 23 December?** Then print `1_dart_fit_test_socket_piece_only_PLA.3mf` too (one tiny block, a few minutes): the holes for the white plug sockets were too small in the first version. Drills printed before that day are fine too: mark the left one (the thread that goes the unusual way) with a pen, the new ones carry one dimple for left and two for right.
 
-**Settings for the two big dart files.** The test body: tree supports, *on build plate only*, and an 8 mm brim on the frame and on both covers. The moving parts: tree supports, on build plate only, and a
-5 mm brim on the drills and on the leg. (In Bambu Studio: click the part, Others, Brim type "Outer brim only".)
+**Settings for the big dart plate.** Tree supports, *on build plate only*, and an 8 mm brim on six parts: the frame, both covers, the leg and the two drills (orange in the picture of the file).
+In Bambu Studio: click these six parts with Ctrl (Mac: Cmd) held, then Others, Brim type "Outer brim only", width 8. Do not press "arrange": everything is already in its place.
 
 **Taking the supports off.** Pull sideways, in small pieces, never lever against a thin wall. The frame has supports inside too: along the whole long bay under the two long lips, in the front
 well and in the motor's pocket. Scrape the undersides of the two lips smooth with a small flat screwdriver, until a tray slides under them by hand. On the drill arms clean the underside of the
@@ -416,11 +416,9 @@ The dart's print files (in `kedge/pack_v37/`; `KEDGE_v37_what_is_in_each_file.pd
 - `kedge/pack_v37/1_dart_fit_test_soft_pieces_TPU.3mf`
 - `kedge/pack_v37/2_dart_drills_PLA.3mf`
 - `kedge/pack_v37/3_dart_soft_parts_TPU.3mf`
-- `kedge/pack_v37/3_dart_test_body_PLA.3mf`
-- `kedge/pack_v37/3_dart_test_moving_parts_PLA.3mf`
-- `kedge/pack_v37/4_dart_real_small_parts_PPA-CF.3mf`
-- `kedge/pack_v37/5_dart_real_frame_and_leg_PPA-CF.3mf`
-- `kedge/pack_v37/6_dart_real_covers_PETG.3mf`
+- `kedge/pack_v37/3_dart_test_build_PLA.3mf`
+- `kedge/pack_v37/4_dart_real_black_parts_PPA-CF.3mf`
+- `kedge/pack_v37/5_dart_real_covers_PETG.3mf`
 
 | Dart part | Material | Size on bed mm | Grams | Supports |
 |---|---|---|---|---|
@@ -1114,7 +1112,7 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
 
 1. Print the two fit test files (`1_dart_fit_test_PLA`, `1_dart_fit_test_soft_pieces_TPU`) and find your notch numbers (the fit test sheet, short form in run sheet section 0). The motor gauge
    first: it says whether the two right-angle motors fit. The same print also has the small tools, among them the two tray racks for soldering.
-2. The test build in PLA (`3_dart_test_body_PLA`, `3_dart_test_moving_parts_PLA`, `3_dart_soft_parts_TPU`): put the whole dart together once without electronics.
+2. The test build in PLA (`3_dart_test_build_PLA`, everything hard on one plate, and `3_dart_soft_parts_TPU`): put the whole dart together once without electronics.
 3. Flash the bare XIAO (section 8.2 of this guide), set the MP1584 to 5.04 V, prepare the motors (electronics guide, steps D1 to D5).
 4. The frame: brass inserts (run sheet section 3), then contacts, both right-angle motors, cells, sockets, capacitor (its steps 4.1 to 4.7, electronics
    guide step D6).
@@ -1509,7 +1507,7 @@ Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ k
 
 - It holds: good.
 - It slips with less: stop here and send a photo of both couplers. They are the two round shafts (`coupler_L` and
-  `coupler_R`) in `4_dart_real_small_parts_PPA-CF`, 1.5 g each to print again.
+  `coupler_R`) in `4_dart_real_black_parts_PPA-CF`, 1.5 g each to print again.
 - Afterwards hold `!` until the pods stop by themselves.
 
 **What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they
@@ -3542,7 +3540,7 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | Warning `tail_up` after the anchor | the drills are not all the way in, so the tail still stands up | release, choose softer ground, anchor again; no pull on the line |
 | A motor turns the wrong way | Leads reversed | Loop plug out, swap that motor's two wires at its driver (section 6: "Drill direction check", and the table of keys in the dart bench tests); if just one drill is wrong, swap only that drill's two wires |
 | Current trip during anchoring | Stall on a stone, or the trip set too low | Measure the stall currents again (firmware/dart/BENCH_TEST.md) and set them in `kedge_logic.h` |
-| A pod hangs a little low although it is folded | its printed coupler slipped on the motor shaft in a hard landing | hold `!` until the pods stop; still low: print `coupler_L` / `coupler_R` again (they are in `4_dart_real_small_parts_PPA-CF`). It can still anchor like that |
+| A pod hangs a little low although it is folded | its printed coupler slipped on the motor shaft in a hard landing | hold `!` until the pods stop; still low: print `coupler_L` / `coupler_R` again (they are in `4_dart_real_black_parts_PPA-CF`). It can still anchor like that |
 | INA219 or BNO085 not found | I2C wiring | `z` key scans; SDA and SCL must not be swapped |
 
 # 14. Measure list

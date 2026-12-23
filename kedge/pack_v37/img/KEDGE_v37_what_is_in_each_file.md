@@ -22,22 +22,14 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ![The soft parts, for the test build and the real dart. **TPU**, no supports, slow, 40 min, 7 g.](../pictures/3_dart_soft_parts_TPU.jpg "120 mm")
 
-## 3 dart test body PLA
+## 3 dart test build PLA
 
-![Test build, the body: everything that does not move, in cheap PLA. **PLA**, tree supports, build plate only, 8 mm brim on the frame and both covers, 6 h 35, 97 g.](../pictures/3_dart_test_body_PLA.jpg "111 mm")
+![The whole test dart on one plate, in cheap PLA: every hard part and the small tools you need to put it together. The orange parts need a brim. **PLA**, tree supports, build plate only, 8 mm brim on the six orange parts, 9 h 35, 149 g.](../pictures/3_dart_test_build_PLA.jpg "105 mm")
 
-## 3 dart test moving parts PLA
+## 4 dart real black parts PPA-CF
 
-![Test build, everything that moves. **PLA**, tree supports, build plate only, 5 mm brim on the drills and the leg, 2 h 25, 39 g.](../pictures/3_dart_test_moving_parts_PLA.jpg "128 mm")
+![The real dart: all the strong black parts on one plate. Only after the test build is good. **PPA-CF**, tree supports, build plate only, 8 mm brim on the two orange parts, dry filament, 6 h 30, 98 g.](../pictures/4_dart_real_black_parts_PPA-CF.jpg "103 mm")
 
-## 4 dart real small parts PPA-CF
+## 5 dart real covers PETG
 
-![The real dart, small strong parts. Only after the test build is good. **PPA-CF**, tree supports, build plate only, dry filament, 1 h 45, 28 g.](../pictures/4_dart_real_small_parts_PPA-CF.jpg "150 mm")
-
-## 5 dart real frame and leg PPA-CF
-
-![The real dart, frame and leg. Only after the test build is good. **PPA-CF**, tree supports, build plate only, 8 mm brim on the frame, 5 mm on the leg, 4 h 40, 68 g.](../pictures/5_dart_real_frame_and_leg_PPA-CF.jpg "133 mm")
-
-## 6 dart real covers PETG
-
-![The real dart, the see-through covers. **PETG**, tree supports, build plate only, 8 mm brim on both covers, 1 h 35, 16 g.](../pictures/6_dart_real_covers_PETG.jpg "66 mm")
+![The real dart, the see-through covers. **PETG**, tree supports, build plate only, 8 mm brim on both covers, 1 h 35, 16 g.](../pictures/5_dart_real_covers_PETG.jpg "66 mm")

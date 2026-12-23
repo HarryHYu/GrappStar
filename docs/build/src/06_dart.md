@@ -16,7 +16,7 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
 
 1. Print the two fit test files (`1_dart_fit_test_PLA`, `1_dart_fit_test_soft_pieces_TPU`) and find your notch numbers (the fit test sheet, short form in run sheet section 0). The motor gauge
    first: it says whether the two right-angle motors fit. The same print also has the small tools, among them the two tray racks for soldering.
-2. The test build in PLA (`3_dart_test_body_PLA`, `3_dart_test_moving_parts_PLA`, `3_dart_soft_parts_TPU`): put the whole dart together once without electronics.
+2. The test build in PLA (`3_dart_test_build_PLA`, everything hard on one plate, and `3_dart_soft_parts_TPU`): put the whole dart together once without electronics.
 3. Flash the bare XIAO (section 8.2 of this guide), set the MP1584 to 5.04 V, prepare the motors (electronics guide, steps D1 to D5).
 4. The frame: brass inserts (run sheet section 3), then contacts, both right-angle motors, cells, sockets, capacitor (its steps 4.1 to 4.7, electronics
    guide step D6).

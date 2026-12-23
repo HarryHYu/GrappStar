@@ -314,7 +314,7 @@ outer corners (V37_PROGRESS.md lists them by cluster), the auger's lock wire mou
 PPA-CF (polish the tunnel once, watch the line), the leg couplers' D sockets on the N20's Ø3 stub (SF 0.9 frictionless / 1.45 with friction at the held
 righting peak: the weakest link, by design the part that gives first), the threader is a small tool (two on the coupon, a paperclip as a spare).
 Tools: kedge_v37.py, check37.py, calc37.py, mass37.py, flight37.py, steps37.py, walls37.py, edges37.py, wires37.py, wireroom37.py,
-coupon37.py, pack37.py, pack37_fit.py (PLA fit plates T, U), stepcheck37.py, audit37.py, runsheet37.py, review37.js + views37.json,
+coupon37.py, pack37.py, pack37_one.py + one_plate37.json (23 Dec: the whole PLA test dart with its tools on ONE plate, Harry's wish; the real PPA-CF parts use the same places), stepcheck37.py, audit37.py, runsheet37.py, review37.js + views37.json,
 run_all37.sh, make_dist37.sh, edgefix37.py + merge_edges37.py + edges_fix37.json, roundoff37.py (round 4), threader37.py (round 4:
 the line threading sweep), sim_righting/v37_check/run37_shared.mjs + summarize37.py + simjob37.py (round 4: the job from the final CAD), legfe37.py (round 4b: voxel FE
 of a leg cheek on its coupler, phys37/legfe37.json), entry37.py (round 5), wirepath37.py + boards37.py (round 6), sliceall37.py + fitsheet37.py (round 6: real slices, the fit test's

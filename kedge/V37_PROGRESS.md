@@ -729,3 +729,11 @@ Bench step 3b now asks 0.45 N m a pod, never the old 2.1 N m on one pod (it woul
   base D57 row FITS (only the wanted touch, the seated lever 3.3 mm3); flight as round 7 (nose first at 34 deg at every speed; with ONE spring only on a rover tilted 13 deg nose up it can
   come down sideways); righting / tow sim 170/170, deploy worm 0.00 N m, slides at 45 to 51 N in loam, 17 N in sand; hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips.
   Slices: fit test 3.6 h, its soft pieces 0.3, socket piece 0.1, drills 1.3, test body 6.6, test moving parts 2.45, soft parts 0.65, real small parts 1.75, frame and leg 4.7, covers 1.65 h.
+
+## 23 December 2026: one plate (Harry: "fit everything onto one plate ... very much preferred (bambu x2d)")
+
+- `3_dart_test_build_PLA`: the whole PLA test dart, the drills and the assembly tools (nut gauges, insert wrench, paperclip post, needles, tray racks, motor gauge) on one 256 x 256 plate.
+  It replaces the two old PLA files. Layout: `one_plate37.json` (x, y of each part's front left corner), checked and written by `pack37_one.py` (6 mm from the edge brims counted, 3 mm between
+  brims, 7 mm between parts without; front left corner free). Six parts get the same 8 mm brim. Sliced: 9.6 h, 149 g (all parts with a brim), no paths of two parts touch.
+- `4_dart_real_black_parts_PPA-CF`: the frame, the leg and the small PPA-CF parts on one plate, the same places (6.6 h, 98 g). `5_dart_real_covers_PETG` was 6.
+- The soft parts stay a file of their own: the X2D's second nozzle cannot print TPU (press reports), and TPU and PLA want different beds.

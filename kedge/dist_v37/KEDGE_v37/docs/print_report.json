@@ -530,19 +530,11 @@
   }
  },
  "plates": {
-  "A_PPA-CF_frame_leg": {
+  "A_PPA-CF_real": {
    "material": "PPA-CF",
    "parts": [
     "frame",
-    "righting_leg"
-   ],
-   "grams": 54.0,
-   "est_hours": 3.9,
-   "infill": "100 %"
-  },
-  "B_PPA-CF_parts": {
-   "material": "PPA-CF",
-   "parts": [
+    "righting_leg",
     "tail_plate",
     "deck",
     "deck2",
@@ -556,8 +548,8 @@
     "leg_coupler_L",
     "leg_coupler_R"
    ],
-   "grams": 26.6,
-   "est_hours": 2.4,
+   "grams": 80.6,
+   "est_hours": 6.2,
    "infill": "100 %"
   },
   "C_PETG_case": {
@@ -663,7 +655,7 @@
  },
  "totals": {
   "grams": 120.3,
-  "est_hours": 10.7,
+  "est_hours": 10.6,
   "coupon_grams": 70.8
  }
 }

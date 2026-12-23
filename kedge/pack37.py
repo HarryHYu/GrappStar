@@ -26,8 +26,8 @@ ORI = {"frame": None, "tail_plate": RM(-math.pi / 2, Y), "leg_carrier": None, "d
        "righting_leg": RM(math.pi, X), "cell_pad_1": RM(-math.pi / 2, X), "cell_pad_2": RM(math.pi / 2, X)}
 RATE = {"PPA-CF": 3.5, "PETG": 6.0, "TPU": 2.0, "PLA": 8.0}
 RHO = {"PPA-CF": 1.20, "PETG": 1.27, "TPU": 1.21, "PLA": 1.24}
-PLATES = [("A_PPA-CF_frame_leg", "PPA-CF", ["frame", "righting_leg"]),          # round 4: the leg is PPA-CF
-          ("B_PPA-CF_parts", "PPA-CF", ["tail_plate", "deck", "deck2", "leg_carrier", "drill_leg_L", "drill_leg_R", "cap_L", "cap_R", "coupler_L", "coupler_R",
+PLATES = [("A_PPA-CF_real", "PPA-CF", ["frame", "righting_leg", "tail_plate",          # round 4: the leg is PPA-CF; 23 Dec: Harry wants one plate, laid out by one_plate37.json
+                                         "deck", "deck2", "leg_carrier", "drill_leg_L", "drill_leg_R", "cap_L", "cap_R", "coupler_L", "coupler_R",
                                          "leg_coupler_L", "leg_coupler_R"]),
           ("C_PETG_case", "PETG", ["cover_belly", "cover_top", "hatch"]), ("D_TPU_nose_clamps_plugs", "TPU", ["nose", "cell_pad_1", "cell_pad_2", "leg_plug_L", "leg_plug_R"]),
           ("E_PLA_augers", "PLA", ["drill_leg_L_auger", "drill_leg_R_auger"])]
@@ -89,11 +89,15 @@ for p in J["parts"]:
                            orient=p.get("orient", ""), brim_mm=8 if n in ("cover_top", "cover_belly", "frame") else (5 if n in ("righting_leg", "drill_leg_L_auger", "drill_leg_R_auger") else 0))
     if n in ("cover_top", "cover_belly"): rep["parts"][n]["supports"] = "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick"
 # round 5: the two leg couplers are the same shape and the part meant to give first (0.1 g): plate B carries two spares
-SPARE = {"B_PPA-CF_parts": {"leg_coupler_spare_1": "leg_coupler_L", "leg_coupler_spare_2": "leg_coupler_L"}}
-GAPS = {"A": 20.0, "B": 11.0, "C": 20.0, "D": 9.0, "E": 14.0}
+SPARE = {"A_PPA-CF_real": {"leg_coupler_spare_1": "leg_coupler_L", "leg_coupler_spare_2": "leg_coupler_L"}}
+LAY = {n: (x, y) for n, x, y in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "one_plate37.json")))}      # checked by pack37_one.py
+GAPS = {"C": 20.0, "D": 9.0, "E": 14.0}
 for pl, mat, names in PLATES:
     sp = SPARE.get(pl, {}); MS.update({k: MS[v] for k, v in sp.items()})
-    placed = place(MS, names + list(sp), bed=236.0, gap=GAPS[pl[0]])          # 22 Dec: room for both parts' brims and tree supports (6 let them touch in the slicer)
+    if pl[0] == "A":
+        placed = {}
+        for n in names + list(sp): m = MS[n].copy(); m.apply_translation([LAY[n][0] - m.bounds[0][0], LAY[n][1] - m.bounds[0][1], -m.bounds[0][2]]); placed[n] = m
+    else: placed = place(MS, names + list(sp), bed=236.0, gap=GAPS[pl[0]])          # 22 Dec: room for both parts' brims and tree supports (6 let them touch in the slicer)
     write_3mf({n: whole(m) for n, m in placed.items()}, path(PK, pl))      # one closed mesh a part (cleanmesh.py)
     g = sum(rep["parts"][n]["grams"] for n in names); h = sum(rep["parts"][n]["est_hours"] for n in names)
     rep["plates"][pl] = dict(material=mat, parts=names, grams=round(g, 1), est_hours=round(h, 1), infill="100 %")

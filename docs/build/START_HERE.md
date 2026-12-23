@@ -16,13 +16,13 @@ Everything at 0.2 mm layers and 100 % infill. While one prints, do something fro
 | 5 | `1_dart_fit_test_soft_pieces_TPU.3mf` | TPU | 20 min | the soft half of the dart's fit test |
 | 6 | `2a_shaft_and_arm.3mf`, `2b_motor_plate.3mf` (base, stage 2) | PLA | 4 h 10, 5 h | the motor test. **Only after the base's fit test (row 4) is good:** they use its gaps. They do not wait for the photos |
 
-Then the dart itself in PLA: `3_dart_test_body_PLA` (6 h 40), `3_dart_test_moving_parts_PLA` (2 h 30), and `3_dart_soft_parts_TPU` (40 min). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
+Then the dart itself in PLA, two files: `3_dart_test_build_PLA` (9 h 40: every hard part and the small tools, all on one plate) and `3_dart_soft_parts_TPU` (40 min, rubbery). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
 fit test, print them straight away.** If not, send your answers first: the files are then made again to fit your printer.
 
 **Printed the dart's fit test before 23 December?** Then print `1_dart_fit_test_socket_piece_only_PLA.3mf` too (one tiny block, a few minutes): the holes for the white plug sockets were too small in the first version. Drills printed before that day are fine too: mark the left one (the thread that goes the unusual way) with a pen, the new ones carry one dimple for left and two for right.
 
-**Settings for the two big dart files.** The test body: tree supports, *on build plate only*, and an 8 mm brim on the frame and on both covers. The moving parts: tree supports, on build plate only, and a
-5 mm brim on the drills and on the leg. (In Bambu Studio: click the part, Others, Brim type "Outer brim only".)
+**Settings for the big dart plate.** Tree supports, *on build plate only*, and an 8 mm brim on six parts: the frame, both covers, the leg and the two drills (orange in the picture of the file).
+In Bambu Studio: click these six parts with Ctrl (Mac: Cmd) held, then Others, Brim type "Outer brim only", width 8. Do not press "arrange": everything is already in its place.
 
 **Taking the supports off.** Pull sideways, in small pieces, never lever against a thin wall. The frame has supports inside too: along the whole long bay under the two long lips, in the front
 well and in the motor's pocket. Scrape the undersides of the two lips smooth with a small flat screwdriver, until a tray slides under them by hand. On the drill arms clean the underside of the

@@ -80,40 +80,36 @@ E += [p("The fit test print also has the tools you use later: two NUT GAUGES for
         "the INSERT WRENCH (a block with a split Ø4.1 hole: squeeze it on a brass insert's knurl to turn it); the PAPERCLIP FORMER (a round post: bend a paperclip round it into the half ring that threads the line) two printed LINE THREADERS (curved needles, spares for the paperclip); and two TRAY RACKS (open frames that hold deck 1 and deck 2 at their distance while you solder, step 4.%d). "
         "Rows J and K are new since the last version: J picks how snug the leg couplers sit on the leg motor's shaft, K how hard the frame's slot grips the drill motors' wires." % (ST["drills"], P.get("NUT_SET", 6.4), P.get("NUT_SET_R", 7.5), ST["module"]), S)]
 E += [tbl(cr, [14, 66, 31, 36, 16], 7.2)]
-FITP = {k: json.load(open(PK + "/plate_%s_PLA_fit_test.json" % k)) for k in ("T", "U") if os.path.exists(PK + "/plate_%s_PLA_fit_test.json" % k)}
-if os.path.exists(PK + "/slices.json"):                            # round 7: the slicer's real grams (with supports) for T and U too
-    for k_, v_ in json.load(open(PK + "/slices.json")).items():
-        if k_[0] in FITP: FITP[k_[0]].update(grams_PLA=v_["grams"], hours=v_["time_h"])
+ONE = json.load(open(PK + "/plate_one_PLA.json")); ONE.update(json.load(open(PK + "/slices.json"))["T_PLA_test_build"]) if os.path.exists(PK + "/slices.json") else None      # 23 Dec: one plate; the slicer's real grams and hours
 E += [p("0a. PLA TEST PRINT first (you print in PLA before the real materials)", H2),
       p("Print in this order and check each print before the next. Same files, same orientations and supports as the real parts (the frame belly down, "
         "the covers standing on their tail ends, the leg crown down, the arms on the head's flat face, the augers point up); every file fits your 256 bed with a margin. "
-        "The frame and the two covers need an 8 mm BRIM (the file does not carry it: in Bambu Studio select the part, Others, Brim type Outer brim only, width 8): the covers are tall and thin and fall over without it. "
+        "The frame, the two covers, the leg and the two augers need an 8 mm BRIM (the file does not carry it: in Bambu Studio select the six parts, Others, Brim type Outer brim only, width 8): the covers are tall and thin and fall over without it. "
         "Tree supports, build plate only; pull them off SIDEWAYS from thin edges (the leg's pad ends, the frame's lobes), never by levering against a thin wall. "
         "The frame also has supports INSIDE: along both sides of the long bay, in the leg motor's well and in the deploy motor's pocket. Pull them out in pieces with pliers and scrape the undersides of the two long lips smooth with a small flat screwdriver until a deck slides under them. On the drill arms clean the underside of the motor tube and the groove round it (the paperclip runs there). "
         "Trim the brim of both covers flush with a sharp knife all round their tail ends: the ends slide between the frame's tail blocks with 0.05 to spare."),
-      p("1) The fit test (PLA, about %.0f g, and its soft pieces in TPU): do section 0 and send Claude the notch list. The files 3 (test body, test moving parts, soft parts) are made at version 2 of every row: "
+      p("1) The fit test (PLA, about %.0f g, and its soft pieces in TPU): do section 0 and send Claude the notch list. The files 3 (test build, soft parts) are made at version 2 of every row: "
         "if 2 fits best everywhere, print them as they are; if not, Claude resizes them first. Print the soft parts in the same TPU session if row F and row I both like version 2. "
-        "2) 3_dart_test_body_PLA (%s; %.0f x %.0f mm, about %.0f g): check that the covers slide on from the tail and off again, the decks slide in and seat, the leg N20 holder pushes up into its well, "
+        "2) 3_dart_test_build_PLA (every hard part and the tools on one plate; %.0f x %.0f mm, about %.0f g and %.1f h): check that the covers slide on from the tail and off again, the decks slide in and seat, the leg N20 holder pushes up into its well, "
         "the tail cover fits with its two screws (heat-set inserts in PLA at about 220 °C), and the line threads round the post with the paperclip (step 4.%d; the pull test: 40 N at most on PLA). "
-        "3) 3_dart_test_moving_parts_PLA (%s; %.0f x %.0f mm, about %.0f g): check that each pod swings on its couplers from folded to its stop, the auger slides on its arm and the lock wire goes round, "
-        "the leg swings 0 to 180° on its couplers with no play you can feel at the pad, and the leg and its couplers go in as step 4.%d and come off as section 5 says (leave the TPU plugs out for now: they come with the soft parts). 4) 3_dart_soft_parts_TPU in its real TPU (nose, two cell clamps, two leg plugs, about %.0f g): not in PLA, because these parts work by "
+        "Then the moving parts: each pod swings on its couplers from folded to its stop, the auger slides on its arm and the lock wire goes round, "
+        "the leg swings 0 to 180° on its couplers with no play you can feel at the pad, and the leg and its couplers go in as step 4.%d and come off as section 5 says (leave the TPU plugs out for now: they come with the soft parts). 3) 3_dart_soft_parts_TPU in its real TPU (nose, two cell clamps, two leg plugs, about %.0f g): not in PLA, because these parts work by "
         "stretching and a PLA nose can crack at its snap. Check that the nose clicks on and pulls off by hand, the clamps stop the cells rattling and the plugs hold the leg couplers in. "
         "Write down anything that is tight or loose for Claude."
         % (PR["plates"].get("0_PLA_fit_coupon", {}).get("grams", 65),
-           ", ".join(FITP.get("T", {}).get("parts", [])), *(FITP.get("T", {}).get("footprint_mm", [0, 0])[:2]), FITP.get("T", {}).get("grams_PLA", 0), ST["line"],
-           ", ".join(FITP.get("U", {}).get("parts", [])), *(FITP.get("U", {}).get("footprint_mm", [0, 0])[:2]), FITP.get("U", {}).get("grams_PLA", 0), ST["leg"], PR["plates"].get("D_TPU_nose_clamps_plugs", {}).get("grams", 7)), S)]
+           *ONE["footprint_mm"][:2], ONE.get("grams", ONE["grams_PLA"]), ONE.get("time_h", 9.4), ST["line"], ST["leg"], PR["plates"].get("D_TPU_nose_clamps_plugs", {}).get("grams", 7)), S)]
 E += [p("1. Print the real parts (after the fit test is done and the fit table is set)", H2),
-      p("The real small parts first: they check your PPA-CF settings before the long frame print. Dry the PPA-CF (it takes up water) and use a hardened nozzle. "
+      p("All the PPA-CF parts are one plate. Never printed PPA-CF before? Print one hinge cap alone first to check the settings. Dry the PPA-CF (it takes up water) and use a hardened nozzle. "
         "Every part at 100 % infill, all materials. Hours are estimates; the slicer decides. Print from the 3MF / STL files: they carry the "
         "0.6 chamfers on every outer edge; the STEP files are the CAD solids without those chamfers.")]
 rows = [["File", "Material", "Parts", "Grams", "Hours (est.)"]]
-order = ["0_PLA_fit_coupon", "0b_TPU_fit_coupon_rings", "B_PPA-CF_parts", "A_PPA-CF_frame_leg", "C_PETG_case", "D_TPU_nose_clamps_plugs", "E_PLA_augers"]
+order = ["0_PLA_fit_coupon", "0b_TPU_fit_coupon_rings", "A_PPA-CF_real", "C_PETG_case", "D_TPU_nose_clamps_plugs", "E_PLA_augers"]
 for k in order:
     if k not in PR["plates"]: continue
     v = PR["plates"][k]; rows.append([FILES[k].replace("_", " "), v["material"], ", ".join(v["parts"]) if not k.startswith("0") else "%d test pieces" % len(v["parts"]), "%.0f" % v["grams"], "%.1f" % v["est_hours"]])
 rows.append(["", "", "Total (without the fit test)", "%.0f" % PR["totals"]["grams"], "%.1f" % PR["totals"]["est_hours"]])
 E += [tbl(rows, [42, 16, 79, 13, 19])]
-E += [p("The real small parts and the test moving parts also carry two SPARE leg couplers (all four are the same part). How each part lies on the bed (every part has a flat face on the bed; the layer directions were chosen for the loads):", B)]
+E += [p("The plate of the real black parts and the test build also carry two SPARE leg couplers (all four are the same part). How each part lies on the bed (every part has a flat face on the bed; the layer directions were chosen for the loads):", B)]
 ori = [["Part", "Lies on the bed", "Supports"]]
 txt = {"frame": "belly down on the keel strip (layers flat: the tow and the rail bending run in the layers), 8 mm brim",
        "tail_plate": "flat on its inner face, the pusher face up", "deck": "flat", "deck2": "flat",

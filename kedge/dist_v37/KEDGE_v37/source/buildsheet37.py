@@ -110,16 +110,16 @@ def moved(n):
     q = PJ[PJ[n]["parent"]] if PJ[n].get("parent") else PJ[n]; a = max(q["deg"], key=abs); return turned(M(n), q["pos"], a, q.get("sgn", 1))
 P["22b"] = pic("22b", DEP, [(moved(n), (0, 0, 0), COL.get(n, "#ef8f3a" if "auger" in n else "#a5adb6")) for n in IN if n not in DEP], (62, 0, -6), 400, 128, 16, h=640)
 
-T, U, Dp = (SL[k] for k in ("T_PLA_fit_test", "U_PLA_fit_test", "D_TPU_nose_clamps_plugs"))
+T, Dp = (SL[k] for k in ("T_PLA_test_build", "D_TPU_nose_clamps_plugs"))
 hm = lambda h: "%d h %02d min" % (int(h + 1 / 120), round((h + 1 / 120) % 1 * 60 // 5 * 5)) if h >= 1 else "%d min" % (round(h * 12) * 5)
 def step(n, title, img, w, txt): return [("h", f"{n}  {title}")] + ([("img", P[i], w_, None) for i, w_ in ([(img, w)] if isinstance(img, str) else img)] if img else []) + [("p", txt)]
 bl = [
  ("p", "Every building step as a picture. Orange and yellow is what goes in now, the red arrow is the way it goes. **Left and right:** put the dart on its belly with the nose pointing at you. Its left is on your left. "
        "The step numbers are the same as in section 4 of the run sheet; look there for the small print."),
  ("t", [["Test build in PLA", "The real build"],
-        ["The files 3_dart_test_body, 3_dart_test_moving_parts and 3_dart_soft_parts. No wires, no electronics. It shows whether everything slides together and swings.", "The files 4, 5 and 6 (real parts), with the drills and the soft parts you already have. After the test build is good. All steps, with the wiring."],
+        ["The files 3_dart_test_build (everything hard, one plate) and 3_dart_soft_parts. No wires, no electronics. It shows whether everything slides together and swings.", "The files 4 and 5 (real parts), with the drills and the soft parts you already have. After the test build is good. All steps, with the wiring."],
         ["Do the steps marked test, twice: first without the two right-angle motors, so the drills and the leg swing by hand, then with all four motors (no wires).", "Do every step. 8, 10, 11 and 12 have no picture: they are soldering and switching on."]], [87, 87]),
- ("p", f"Printing: the test body takes {hm(T['time_h'])}, the moving parts {hm(U['time_h'])}, the soft parts {hm(Dp['time_h'])}. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools from the fit test plate. No glue."),
+ ("p", f"Printing: the test build takes {hm(T['time_h'])}, the soft parts {hm(Dp['time_h'])}. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools (they are on the test build's plate, and on the fit test's). No glue."),
  ("p", "**Before you start:** all supports out of the frame (also under the two long lips inside, scrape them smooth: the trays slide there), the brim of both covers cut flush, the groove round each drill arm's tube clean."),
  ("h", "0  Brass inserts first (test and real)"),
  ("p", "Melt five inserts into the frame: one on each side where the caps go, two at the tail beside the opening, one from below in the front block. Soldering iron at 220 C for PLA, 290 to 300 C for the black PPA-CF. Slowly, until level. "

@@ -17,15 +17,9 @@
   "supports": false,
   "errors": []
  },
- "A_PPA-CF_frame_leg": {
-  "time_h": 4.67,
-  "grams": 67.8,
-  "supports": true,
-  "errors": []
- },
- "B_PPA-CF_parts": {
-  "time_h": 1.76,
-  "grams": 28.4,
+ "A_PPA-CF_real": {
+  "time_h": 6.55,
+  "grams": 98.4,
   "supports": true,
   "errors": []
  },
@@ -47,15 +41,9 @@
   "supports": true,
   "errors": []
  },
- "T_PLA_fit_test": {
-  "time_h": 6.62,
-  "grams": 96.9,
-  "supports": true,
-  "errors": []
- },
- "U_PLA_fit_test": {
-  "time_h": 2.45,
-  "grams": 39.0,
+ "T_PLA_test_build": {
+  "time_h": 9.63,
+  "grams": 149.1,
   "supports": true,
   "errors": []
  }

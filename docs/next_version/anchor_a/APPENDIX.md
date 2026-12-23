@@ -177,7 +177,7 @@ The mended rule (full lid from 50 mm of cover) is a guess. In my own sum, which 
 | the same, gives 15 mm | 34 | 0.7 | |
 | Quick piece, nose flat, gives 5 / 15 mm | 29 / 11 | 0.9 / 2.3 | |
 
-- **The pulls are safe.** The arm gives way more than in the beam sum, and the worst place is where its web ends on the thin blade, but the factor stays at 1.8 or more. In very soft ground the caught nose itself is at its limit; that case is counted too hard, because the nose is held rigidly.
+- **The pulls hold.** The arm gives way more than in the beam sum, and the worst place is where its web ends on the thin blade, but in firm enough ground the factor stays at 1.8 or more. In ground ten times softer a caught nose gives 23 MPa, factor 1.1, so there is no reserve. That case is counted hard, because the nose is held rigidly.
 - **The weak place is the thin front of the blade in a drop.** It is 3.5 mm thick at most and bends across the layers. Stress is about the same from the end of the web to 2 cm behind the nose. Three meshes give 62, 62 and 63 MPa.
 - **A rib to the nose does not help.** I tried 9 and 14 mm: the blade gets stiffer, the hit harder (142 instead of 100 N), 69 MPa where the rib ends.
 - **So:** drop only the quick piece, on ground loosened at least 5 cm deep, and look at the front of the blade after each drop. Do not drop the middle one.

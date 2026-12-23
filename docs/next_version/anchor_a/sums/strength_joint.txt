@@ -56,3 +56,8 @@ nose lands flat, rib 14 mm, gives 15 mm across the layers  29.6 MPa (blade 120 m
 nose lands flat, rib 14 mm, gives 5 mm across the layers  69.4 MPa (blade 120 mm from the rear) | shear between them  23.1 (blade 120 mm from the rear) | largest pull any way  71.7 (blade 120 mm from the rear) | hit 143 N, weight behind it 98 g
 nose lands flat, rib 14 mm, gives 2 mm across the layers 102.9 MPa (blade 120 mm from the rear) | shear between them  34.2 (blade 120 mm from the rear) | largest pull any way 106.3 (blade 120 mm from the rear) | hit 212 N, weight behind it 98 g
 print 124 g
+# pull in very soft ground, mesh 6
+digging, 8 kg (soil 0.003)         across the layers  12.8 MPa (hoop peak) | shear between them   4.6 (arm 125 mm from its foot) | largest pull any way  13.0 (hoop foot) 
+nose caught, 8 kg (soil 0.003)     across the layers  22.8 MPa (arm foot on blade) | shear between them   9.6 (arm foot on blade) | largest pull any way  25.4 (arm foot on blade) 
+nose caught, 15 deg side (soil 0.003) across the layers  21.4 MPa (arm foot on blade) | shear between them   9.7 (blade 121 mm from the rear) | largest pull any way  23.5 (arm foot on blade) 
+buried, 15 deg side (soil 0.003)   across the layers  16.5 MPa (hoop peak) | shear between them   6.0 (arm 129 mm from its foot) | largest pull any way  16.7 (hoop peak) 

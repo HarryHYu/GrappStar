@@ -1,0 +1,7 @@
+state 79a9d97e
+0.05 too fat on every face; plate standing off by 0, 0.1, 0.2, 0.3, 0.4 mm: [0.0, 0.0, 0.0, 0.0, 0.0] mm3 in the way
+0.10 too fat on every face; plate standing off by 0, 0.1, 0.2, 0.3, 0.4 mm: [82.0, 9.1, 8.8, 8.5, 8.2] mm3 in the way
+0.12 too fat on every face; plate standing off by 0, 0.1, 0.2, 0.3, 0.4 mm: [119.2, 45.8, 16.1, 15.5, 14.9] mm3 in the way
+0.15 too fat on every face; plate standing off by 0, 0.1, 0.2, 0.3, 0.4 mm: [175.8, 101.5, 27.3, 26.4, 25.4] mm3 in the way
+0.20 too fat on every face; plate standing off by 0, 0.1, 0.2, 0.3, 0.4 mm: [272.2, 196.6, 121.1, 45.5, 44.0] mm3 in the way
+state dac5ef34

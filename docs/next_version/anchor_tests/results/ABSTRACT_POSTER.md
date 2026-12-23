@@ -12,7 +12,7 @@ Fill the gaps from the page ENTER_PULLS.html or from `results.py`, never from me
 
 Robots, tents and space tethers all need something that holds in the ground. A printed screw looks like a better anchor than a plain stick. But a rope often pulls level, and then the soil in front of the anchor does the work. We asked whether the thread still helps.
 
-We printed a stick and a screw with the same outside width (25 mm) and pushed them equally deep (80 mm) into [SOIL NAME] in one garden on [DATE]. In each of [NUMBER] rounds both were pulled level with a luggage scale, in fresh ground, and a die decided which came first. We wrote down the highest pull in the first 5 cm. The question, the number of rounds and a calculated prediction were fixed before the first pull.
+We printed a stick and a screw with the same outside width (25 mm) and pushed them equally deep (80 mm) into [SOIL NAME] in one garden on [DATE]. In each of [NUMBER] rounds both were pulled level with a luggage scale, in fresh ground, and we drew lots which came first. We wrote down the highest pull in the first 5 cm. The question, the number of rounds and a calculated prediction were fixed before the first pull.
 
 The middle pull was [STICK, kg] for the stick and [SCREW, kg] for the screw. Round by round, the screw held [RATIO] times as much (95 % range [LOW] to [HIGH]). [NUMBER] rounds reached the stop limit and are not in this ratio. The prediction was 1.00 (0.63 to 1.15). Pulled straight up, the screw held more in [NUMBER] of [NUMBER] rounds.
 

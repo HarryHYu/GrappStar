@@ -1,5 +1,7 @@
 # A small thrown anchor that digs itself in
 
+> **The test in section 6 is replaced since 24 December 2026.** Teams A and C drew one scoop together: print and test that one first, [`one_scoop/TEST_SHEET.pdf`](../one_scoop/TEST_SHEET.pdf). The wide head here is only for a comparison afterwards. Which paper counts for what: [README](../README.md).
+
 23 December 2026, corrected the same evening. **Nothing here was printed, thrown or pulled.** "Measured" means: by other people, with a link. Everything else is calculated or guessed. Sums: [APPENDIX.md](APPENDIX.md).
 
 ## 1. The answer first

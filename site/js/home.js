@@ -16,7 +16,7 @@ const FADE = .05;
 
 const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c)), last = chaps.length - 1;
 const gauge = $('.gauge', film), end = $('.end', film);
-let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0;
+let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0, names = null;
 const upright = matchMedia('(max-aspect-ratio:10/11)');
 
 const flat = () => {
@@ -113,6 +113,7 @@ const update = () => {
     });
   }
   if (!whole) live();
+  names?.();                 // the words have moved: which names of parts may stand beside them now
 };
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
 
@@ -163,12 +164,14 @@ else {
   addEventListener('scroll', ask, { passive: true });
   new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
-  const free = l => l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
+  const free = l => gauge.classList.contains('on') && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
+    : l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
     ? low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24 : true;       // not under the words
   const say = $('.wait', film);
   const begin = async () => {
     film.classList.add('loading');
-    stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: nameTags($('.labels', film), canvas, free),
+    names = nameTags($('.labels', film), canvas, free);
+    stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: names,
       onProgress: p => { film.style.setProperty('--l', p); say.textContent = `The 3D film is loading: ${Math.round(p * 100)} %`; } });
     if (!stage) return;
     measure();

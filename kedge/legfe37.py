@@ -11,11 +11,11 @@ layers for the leg printed crown down (z up: tension zz and the shears xz, yz) a
 import json, sys, math, time, numpy as np, scipy.sparse as sp, scipy.sparse.linalg as spl
 import os
 OUT, RES = sys.argv[1], sys.argv[2]
-P = json.load(open(os.path.join(OUT, "parts.json")))["P"]; FIT = P["FIT"]
+P = json.load(open(os.path.join(OUT, "parts.json")))["P"]; FIT = P["FIT"]; LHX = FIT.get("leg_hex", FIT.get("snug", 0.03))      # the leg's hole over the small pin (its own number since round 10)
 A = dict(h=0.3, R=P["LEG_CHEEK_R"], tine=tuple(P.get("TINE_C", (11.0, 3.0, 3.0))), y0=P["CH_Y0"], y1=P["CH_Y1"], bore_r=(P["LEG_CPL_D"] + 0.10) / 2,
-         slot_deg=-90.0, slot_w=3.5, slot_y=[P["CH_Y0"] - 0.5, P["LEG_STUB"] + 0.4], fix_x=10.0, E=3500.0, nu=0.35, T=305.0, gap=FIT.get("snug", 0.03),
-         nflat=P.get("LEG_CPL_NF", 1), hex_f=P.get("LEG_CPL_HF", 2.8) + FIT.get("snug", 0.03), hex_rot=P.get("LEG_CPL_ROT", 0.0),
-         top_f=(P["LEG_CPL_FLAT"] + FIT.get("snug", 0.03)) if not P.get("LEG_DRIVE_DEG") else None, flat_z=P["LEG_CPL_FLAT"] + FIT.get("snug", 0.03),
+         slot_deg=-90.0, slot_w=3.5, slot_y=[P["CH_Y0"] - 0.5, P["LEG_STUB"] + 0.4], fix_x=10.0, E=3500.0, nu=0.35, T=305.0, gap=LHX,
+         nflat=P.get("LEG_CPL_NF", 1), hex_f=P.get("LEG_CPL_HF", 2.8) + LHX, hex_rot=P.get("LEG_CPL_ROT", 0.0),
+         top_f=(P["LEG_CPL_FLAT"] + LHX) if not P.get("LEG_DRIVE_DEG") else None, flat_z=P["LEG_CPL_FLAT"] + LHX,
          drive_deg=P.get("LEG_DRIVE_DEG"), dgap=None)      # round 5: drive_deg = the cheek bore's flats (the others are relieved to the round);
                                                           # dgap = extra gap per flat (mm), a print error: which flats touch first
 A.update(json.loads(sys.argv[3]) if len(sys.argv) > 3 else {})

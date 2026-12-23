@@ -53,27 +53,27 @@ def work():
     say("energy left", left, "12.7 J")
     say("speed", v, "7.23 m/s")
     say("speed without any loss", math.sqrt(2 * 14.8 / m), "7.8 m/s")
-    say("simulation: speed", s34["v_muzzle"], "7.28 m/s")
-    say("energy in the dart", .5 * .255 * 7.28 ** 2, "6.8 J")
-    say("share in the dart, percent", 100 * .5 * .255 * 7.28 ** 2 / 14.8, "46 %")
+    say("simulation: speed", s34["v_muzzle"], "7.24 m/s")
+    say("energy in the dart", .5 * .255 * 7.24 ** 2, "6.7 J")
+    say("share in the dart, percent", 100 * .5 * .255 * 7.24 ** 2 / 14.8, "45 %")
     say("start push", 3 * F2 / m / G, "22 g")
 
     # 3 throw -------------------------------------------------------------------------------------------------
-    v0, h = 7.28, 0.47
+    v0, h = 7.24, 0.47
     vx, vy = v0 * cosd(34), v0 * sind(34)
     root = math.sqrt(vy ** 2 + 2 * G * h)
     t = (vy + root) / G
-    say("speed forward", vx, "6.04 m/s")
-    say("speed upward", vy, "4.07 m/s")
+    say("speed forward", vx, "6.00 m/s")
+    say("speed upward", vy, "4.05 m/s")
     say("height it falls", h, "0.47 m")
     say("time in the air", t, "0.93 s")
-    say("throw without brake", vx * t, "5.63 m")
+    say("throw without brake", vx * t, "5.57 m")
     a = d["spin_up"]["drag_n"] / 0.255
     say("brake force of the line", d["spin_up"]["drag_n"], "0.46 N")
     say("slowing", a, "1.80 m/s²")
     say("lost by the brake", .5 * a * t ** 2, "0.78 m")
     say("throw with brake", vx * t - .5 * a * t ** 2, "4.8 m")
-    say("simulation: throw", s34["range_m"], "4.83 m")
+    say("simulation: throw", s34["range_m"], "4.79 m")
     say("two springs", d["two_springs"]["at_34"]["range_m"], "3.5 m")
     say("one spring", d["one_spring"]["at_34"]["range_m"], "1.7 m")
 

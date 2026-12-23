@@ -64,6 +64,7 @@ HISTORY = [
     ("kedge/gs/*", "ground station before the base"),
     ("kedge/fw/gs/*", "ground station before the base"),
     ("render/*", "film of 11 November (v35, D50)"),
+    ("kedge/round10/*", "how to build the next dart: names files that only that build makes"),
 ]
 
 # Files that a program makes on the user's own computer, and file names given as an example. Not trouble. (pattern, why)
@@ -82,6 +83,8 @@ MADE_LATER = [
     ("*test/out/*", "made by the tests of the dart's program"),
     ("*originals/measure_2026-11/*", "folder for the caliper photos, made by the builder"),
     ("*_FD1_03_S.mp4", "example of a file name"),
+    ("film/sound*", "parts of the sound, made by docs/media/src/sound.py"),
+    ("docs/competitions*", "the team's own notes, not in the public copy; the report says so. Only as `text`: a link to them is still trouble"),
 ]
 
 EXT = {"md", "pdf", "py", "sh", "json", "png", "jpg", "jpeg", "svg", "html", "js", "mjs", "css", "3mf", "stl", "step", "stp",

@@ -30,7 +30,7 @@ Write your own guess before the first pull. Do not show it.
 
 - A new spot for every pull, one ruler length (20 cm) from old holes and footprints.
 - **Stick:** straight down to the wide line. **Leaning stick:** stand the angle guide behind it, slide it down the slope, its top away from you, then take the guide away. **Screw:** turn it to the right, down to the wide line, until an eye looks at you. **Plough:** push it in slanting until its foot lies on the ground.
-- Pull along the ground, slowly: count to five. Write down the highest number.
+- Pull along the ground, slowly: count to five. Write down the highest number, to half a mark.
 
 **Safety.** Glasses on. Kneel to pull, nobody in front or behind. Never wind the cord round your hand. **Stop at 5 kg and write "more than 5".** No hammer, no foot. Cracked or white plastic: stop and tell your teacher. Wash your hands afterwards.
 
@@ -72,3 +72,5 @@ ________________________________________________________________________________
 ____________________________________________________________________________________
 
 ____________________________________________________________________________________
+
+**These results do not tell you if a tent or a jumping castle is safe.**

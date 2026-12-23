@@ -315,8 +315,8 @@
  "3": {
   "3a_frame_and_crank": {
    "material": "PLA",
-   "time_h": 5.92,
-   "grams": 199.7,
+   "time_h": 5.85,
+   "grams": 196.2,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -325,7 +325,7 @@
     {
      "name": "winch_frame",
      "qty": 1,
-     "volume_mm3": 103828.0,
+     "volume_mm3": 101007.9,
      "model": [
       "winch_frame"
      ]
@@ -839,7 +839,7 @@
   "5b_three_gears": {
    "material": "PLA",
    "time_h": 5.43,
-   "grams": 197.4,
+   "grams": 197.2,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -866,7 +866,7 @@
     {
      "name": "lever",
      "qty": 3,
-     "volume_mm3": 3611.1,
+     "volume_mm3": 3550.9,
      "model": [
       "launch_sw_home",
       "launch_sw_seated",

@@ -7,13 +7,13 @@ Every building step as a picture. Orange and yellow is what goes in now, the red
 | The files 3_dart_test_build (everything hard, one plate) and 3_dart_soft_parts. No wires, no electronics. It shows whether everything slides together and swings. | The files 4 and 5 (real parts), with the drills and the soft parts you already have. After the test build is good. All steps, with the wiring. |
 | Do the steps marked test, twice: first without the two right-angle motors, so the drills and the leg swing by hand, then with all four motors (no wires). | Do every step. 8, 10, 11 and 12 have no picture: they are soldering and switching on. |
 
-Printing: the test build takes 9 h 40 min, the soft parts 35 min. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools (they are on the test build's plate). From the drawer: a soldering iron, pliers, side cutters, tweezers, a sharp knife, a fine flat file, a small hacksaw, the 2.5 mm key for the screws, a caliper, one charged battery with two loose wires, a bit of card. No glue.
+Printing: the test build takes 9 h 40 min, the soft parts 35 min. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools (they are on the test build's plate). From the drawer: a soldering iron, pliers, side cutters, tweezers, a sharp knife, a fine flat file, a small hacksaw, the 2.5 mm key for the screws, a caliper, one of the two small round battery cells (never the big flat battery) and two thin wires, a bit of card. No glue.
 
 **Before you start:** do the sheet "The big dart plate is done. Now what?" first (KEDGE_v37_after_the_print): cleaning, five measurements, trying every joint dry.
 
 ## 0  Brass inserts first (test and real)
 
-Melt five inserts into the frame: one on each side where the caps go, two at the tail beside the opening, one from below in the front block. Soldering iron at 220 C for PLA, 280 C for the black PPA-CF. Slowly, until level. The other two inserts stay cold, they belong to the drills (step 14).
+Already done after the cleaning sheet? Go on. Else: melt five inserts into the frame: one on each side where the caps go, two at the tail beside the opening, one from below in the front block. Soldering iron at 220 C for PLA, 280 C for the black PPA-CF. Slowly, until level. The other two inserts stay cold, they belong to the drills (step 14).
 
 ## 1  Battery contacts (real only)
 
@@ -25,7 +25,9 @@ Solder their wires first. The spring goes to the front, the flat plate to the ba
 
 Cut the two metal tabs on the back of both motors to about 2 mm and bend them flat, pointing outward, away from the little round bump in the middle. Uncut they stand in the way and the motor does not go into its pocket. Real build: solder a thin wire on each tab first, the wire leaving toward the bump.
 
-**Then turn the flat side of both shafts up, now, while the motors are still outside.** You cannot turn these shafts by hand (never try with pliers, it breaks the gears). Hold two wires from one battery to the two tabs for a moment, again and again, until the flat side looks up when the motor stands with its box end up.
+**Then turn the flat side of both shafts up, now, while the motors are still outside.** You cannot turn these shafts by hand (never try with pliers, it breaks the gears). Hold two thin wires from one small round battery to the two tabs for a moment, again and again, the wires never touching each other, until the flat side looks up when the motor stands with its box end up.
+
+**Before you cut any shaft:** drop each motor into the motor gauge (the small open tower from the same plate), round end down, box end up. It must hang on its shaft, and a strip of paper must slide under it. If not: stop, cut nothing, send a photo.
 
 ## 3  Leg motor (test and real)
 
@@ -43,7 +45,7 @@ It lowers the drills. Straight down into its pocket, box end up. Do not cut its 
 
 ![](../../out37/review/build/5.jpg "118 mm")
 
-In the test build the bare batteries go in too, only to see that they fit. Battery 1 (front): flat end to the spring. Battery 2: button to the rear plate. Then the two soft clamps: down between battery and wall, then outward into their seat. The batteries must not rattle. The thin battery board stands on edge on the left.
+In the test build the bare batteries go in too, only to see that they fit. Battery 1 (front): flat end to the spring. Battery 2: button to the rear plate. Then the two soft clamps: hold each one 1 mm toward the battery, push it down between battery and wall, then outward under the lip into its seat. The batteries must not rattle. Real build: the thin battery board goes in BEFORE the batteries, on edge on the left: down a little further in, then 3 mm out to the wall.
 
 ## 7  Sockets and capacitor (real only)
 
@@ -78,6 +80,8 @@ They are the same part. Push them onto the motor's shaft from both sides at the 
 ![](../../out37/review/build/15b.jpg "112 mm")
 
 The arm onto the round shaft, then its cap (the long finger goes into the empty groove) and one screw. Real build: the two wires first go in from outside through the narrow upright slot, one above the other. From inside pull each one until its pen mark sits at the slot. Then lay the spare loop, solder them on the upper tray's rear small board and test that both drills turn the right way.
+
+**Now the corner test (test build, first round):** turn the drill a little, swing the arm out by hand, back, turn a little more, swing again, once all the way round. If the thread catches at the body's rear corner, file that corner to a slope, as the cleaning sheet shows. In about half of all positions it does catch when the corner is not filed.
 
 ## 16  Lid (test and real)
 

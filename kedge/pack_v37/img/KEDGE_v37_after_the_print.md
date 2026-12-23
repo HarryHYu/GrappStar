@@ -32,6 +32,10 @@ For the big plate with all the hard dart parts. You need pliers, tweezers, a sha
 |---|---|
 | a drill, seen into its thick end | an arm, seen into its tube |
 
+**File the two rear corners of the big body.** This is new, found on 23 December: when an arm swings out, the thread of its drill can catch there. With a flat file make a slope: 3 mm off at the corner's front edge, nothing any more 7 mm further back. Do both sides. The check comes with the arms on: turn the drill a little, swing the arm out, turn again, swing again, once all the way round. It must never catch.
+
+![The tail of the big body, right way up. Orange is what the file takes off. The other side is the same.](../../out37/review/after/corner.jpg "110 mm")
+
 ## 3  Measure five things
 
 | What | Should be (mm) | Yours |

@@ -599,18 +599,18 @@ if BUILD == "D51":
     SPRING = dict(SPRING, qty=3, note="D54: one spring beside each side plate, the third outside the left one (same extension and "
                                       "preload: 265 mm full, D30). Two are certain, the third is not confirmed: everything also "
                                       "works with two (shorter range), start the tests with one")
-    LINE = dict(LINE, length_m=12.0)      # D51 compact: 12 m on the winch drum (the rover winches about 4 m)
+    LINE = dict(LINE, length_m=9.0)       # D60: 9 m on the winch drum (the longest shot is 4.8 m)
     B608 = dict(B608, qty_buying=0)      # D51 compact: no 608 (the drum shaft runs in printed bushings)
     DART = dict(DART, mass_kg=0.2547, version="v37", folded_bbox=dict(x=(0.0, 160.0), y=(-32.4, 32.4), z=(-21.0, 22.0)),
                 tether="a window in the tail face; the line runs round a post in the frame and is tied to itself (v37)")
     AIM = dict(AIM, pitch_min=D51["pitch_deg"], pitch_max=D51["pitch_deg"], fixed=True,
                note="D51: no aim train; the rail angle D51 pitch_deg is cut into the launcher's two side plates (D54)")
     LAUNCH = dict(LAUNCH, spring_guard=False, fixed_pitch=D51["pitch_deg"],
-                  carriage_mass_g=145.9,  # D54, from the CAD: sled, yoke and the two spring pins (PPA-CF)
-                  flight=dict(range_m=5.95, apex_m=1.46, pitch_deg=D51["pitch_deg"], t_flight_s=0.97, v_muzzle=8.16,
-                              note="D54: three springs (18.1 J), KEDGE v37 254.7 g, the winch drum spun up with the dart "
-                                   "(7.7 N peak line tension in the stroke), 0.42 N of line drag, 34 deg; with two springs "
-                                   "4.4 m at 6.8 m/s, with one 2.0 m at 4.2 m/s (base/out/d51/physics)"))
+                  carriage_mass_g=152.1,  # D63, from the CAD: sled, yoke and the two spring pins (PPA-CF)
+                  flight=dict(range_m=4.79, apex_m=1.25, pitch_deg=D51["pitch_deg"], t_flight_s=0.88, v_muzzle=7.24,
+                              note="D61: three springs (14.8 J), KEDGE v37 254.7 g, the winch drum spun up with the dart "
+                                   "(7.1 N peak line tension in the stroke), 0.46 N of line drag, 34 deg; with two springs "
+                                   "3.5 m at 6.0 m/s, with one 1.7 m at 3.8 m/s (base/out/d51/physics)"))
     REEL = dict(owner="winch", winch=D51["reel"], tow_limit_n=D51["tension"]["tow_limit_n"],
                 tow_limit_max_n=D51["tension"]["tow_limit_max_n"], current_trips_a=D51["trips_a"],
                 rover_mount=REEL.get("rover_mount", "flat deck"))

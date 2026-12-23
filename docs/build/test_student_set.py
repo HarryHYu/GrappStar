@@ -63,7 +63,7 @@ NAME = re.compile(rf"(?<![\w/.-])((?:[\w.-]+/)*[\w-]+\.{EXT})\b(?!/)")
 FOLDER = re.compile(r"(?<![\w/.-])((?:docs|base|kedge|testkit|firmware|jetson)/[\w./-]*[\w])(?!\.\w)")
 CAPS = re.compile(r"\b((?:HOW_TO|BOOK|AFTER|TEST_DAY|EMERGENCY|BATTERY|KEDGE|START|TODAY|MOUNTING|WIRING|BENCH)_[A-Za-z0-9_]+)\b(?!\.)")
 PRINTS = re.compile(r"\b([1-6]_(?:launcher|motor|dart)_[A-Za-z0-9_]+)\b(?!\.)")
-LATER = {"testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
+LATER = {"my_pulls.csv", "testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
 
 
 def wrong_names(t):
@@ -145,20 +145,21 @@ SAME = [
     ("inserts of the launcher", r"(?:Inserts: |57 screws, )(\d\d)(?: for the launcher| inserts)", 2),
     ("free zone, length and half its width", r"(\d\d) m long(?: and 10 m wide)? ?(?:\(|, )(\d) m to each side", 2),
     ("length of the free zone on a hard floor", r"(\d\d) m long on a hard floor", 2),
-    ("weight on the deck for 1, 2, 3 springs", r"(?:at least|Weight on the deck:) (\d) ?(?:kg for one spring)?, (\d) ?(?:kg for two)?, (\d) kg for (?:three|1, 2, 3)", 2),
+    ("weight on the deck for 1, 2, 3 springs", r"(?:at least|[Ww]eight on the deck:) (\d) ?(?:kg for one spring)?, (\d) ?(?:kg for two)?, (\d) kg for (?:three|1, 2, 3)", 2),
     ("wide steel ring", r"(?:rings, |\(|steel rings \()(\d\d) mm wide", 3),
     ("hole of the steel ring", r"(\d\d) mm hole", 2),
-    ("a good insert is so wide", r"About (\d) (?:mm )?wide(?:: good| is right)", 3),
+    ("a good insert is so wide", r"About (\d) (?:mm )?wide(?:: good| is right)", 2),
     ("a wrong insert is so wide", r"[Aa]bout (\d) (?:mm )?wide[:?] (?:Then |the holes[^.]*\. )?[Mm]elt nothing in", 4),
     ("weight of the dummy", r"(\d{3}) g, (?:give or take )?10 g", 1),
     ("line on the drum", r"(\d+) m (?:of the dart's line|\(not more: it would climb)", 2),
-    ("longest time it may stay drawn", r"drawn for more than (\d+) minutes", 2),
-    ("the brake test", r"(?:back|launcher), (?:for )?(\d+) minutes\.", 2),
+    ("longest time it may stay drawn", r"(?:drawn for more|never longer|drawn longer) than (\d+) minutes", 3),
+    ("the brake test", r"(?:launcher, for|Brake test,|The) (\d+)[ -]minutes?(?: brake)?(?: test)?\b", 2),
     ("pull limit of the plastic dart", r"(?:no more than|with|up to|never over|at) (\d) kg(?: at most|\.? \(?(?:on|Enough))", 2),
     ("scale for three springs", r"(\d\.\d) kg (?:or more|on the scale: two)", 2),
-    ("stick, how deep", r"(\d{3}) mm deep", 2),
-    ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 3),
-    ("stick, when to stop", r"(?:Still stands|Still holds|still holds) at (\d\d) kg", 2),
+    ("stick, how deep", r"(\d{3}) mm deep", 1),
+    ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 2),
+    ("jog that frees the drum", r"(?:\"ms\":|forward )(\d{3})(?: ms|\})", 2),
+    ("what waits for new files", r"by hand (1)(?: of 7)?, by hand", 2),
     ("supply board for one drill", r"board,? set to (\d\.\d) V", 2),
     ("iron for plain plastic", r"[Ii]ron at (?:about )?(\d{3}) C(?: for PLA|, slowly| \(280)", 3),
     ("iron for black plastic", r"(\d{3}) C for the black p", 3),
@@ -196,11 +197,32 @@ def test_two_ways_to_shoot_are_named():
     assert re.search(r"dummy on the line.*flies 1\.6 m", text("base/print_sets/HOW_TO_BUILD_2_motor_side.pdf"))
 
 
+def test_what_must_wait_is_the_same_everywhere():
+    """Until the new launcher files are there: by hand 1, 2 and 6, black file 5 and the fit test. And the plate for today is the garden plate."""
+    if MS.LAUNCHER_FILES_READY:
+        pytest.skip("the new files are there")
+    a, b = text("docs/build/START_HERE.md"), text("docs/build/TODAY_2.pdf")
+    wait = " ".join(re.findall(r"\| ([^|]*) \| wait for (?:the )?new file", a))
+    for w in ("by hand 1", "by hand 2", "by hand 6", "black file 5", "fit test"):
+        assert w in wait and w in b, w
+    assert "GARDEN_PULL_TEST_plate_PLA.3mf" in text("docs/build/TODAY.pdf") and "Print no launcher part today" in text("docs/build/TODAY.pdf")
+
+
+def test_the_jog_is_the_one_of_the_bench_test():
+    """800 ms: frees the drum, the sled does not move (run in the simulation of firmware/base/test, 24 Dec 2026: at 900 ms the gear pulls it 3 mm)."""
+    assert '"dir":1,"ms":800' in open(R("firmware/base/BENCH_TEST.md"), encoding="utf-8").read()
+
+
+def test_a_tight_line_means_hands_off_on_every_paper():
+    for f in ("base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", "docs/safety/TEST_DAY_CARD_MOTOR.pdf", "docs/safety/EMERGENCY_CARD.pdf"):
+        assert re.search(r"tight like a string\?.{0,60}hangs on it.{0,60}[Nn]obody touches", text(f)), f
+
+
 def test_no_old_words():
     for f in SHEETS:
         t = text(f)
         assert not re.search("\u2014", t), (f, "long dash")
-        assert not re.search(r"print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)", t), f
+        assert not re.search(r"print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)|TEST_DAY_CARD(?!_HAND|_MOTOR)", t), f
 
 
 # ------------------------------------------------------------------------------------------------ 3. the folder

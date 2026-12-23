@@ -32,7 +32,7 @@ RUN = [
 PICTURES = [
     ("until 1 mm still stands out.", "until 1 mm still stands out. **Now, with no cell in:** the loop plug must not go into the 3-pin socket. Try it as the run sheet says, then put the cap on that socket."),
     ("**7:** cell 1 (front), flat end to the spring.", "**7:** first a ring of Kapton tape round the button of each cell, over the whole rim: the rim is minus. Cell 1 (front), flat end to the spring."),
-    ("Round 3: both together, wired. Tape over the 3-pin socket and the battery board's pads first.", "Round 3: both together, wired. First a layer of Kapton tape over the wires that lie on the cells. Never push hard."),
+    ("Third build: both together, wired. Tape over the 3-pin socket and the battery board's pads first.", "Third build: both together, wired. First a layer of Kapton tape over the wires that lie on the cells. Never push hard."),
 ]
 def swap(texts, pairs):
     """the sheet's text (any nesting of tuples, lists and strings) with every pair exchanged; stops when an old sentence is gone or stands there twice"""

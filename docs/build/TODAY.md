@@ -1,53 +1,49 @@
-# Today: one small print, four photos, one stick
+# Today: two prints, five photos
 
-**First: print the white card (1 hour). Then do jobs 2, 3 and 4.**
+**First: start the garden plate (about 4 hours). Then take one photo.**
 
-No battery, no springs, no soldering. **Print no launcher part yet:** some files are being repaired.
+No battery, no springs, no soldering, no measuring. **Print no launcher part today.**
 
-### 1. Now: print the white card
+### 1. Now: print the garden plate
 
-File: `base/stages/0_measuring_card/measuring_card.3mf`
+![The eight pieces for the garden test](today/garden_pieces.png)
 
-Open it in Bambu Studio. Choose the printer X2D with the 0.4 nozzle, white PLA and 0.2 mm layers. No supports. Print.
+File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`
 
-### 2. While it prints: measure one brass insert
+Open it in Bambu Studio. Printer X2D, 0.4 nozzle, plain PLA. Layers 0.28 mm, 4 walls, 15 % grid inside, brim 5 mm, no supports. Do not turn anything. Print.
 
-![A brass insert: how wide, how long](today/insert.svg)
+About 3.7 hours and 121 g. (Printed solid it takes about 5 hours, that is fine too.)
 
-An insert is a small brass ring with a thread inside. Hold one to a ruler. Write it here:
+### 2. While it prints: one photo, five things, one ruler
 
-**wide: ............ mm    long: ............ mm**
+![Five things and a ruler on white paper](today/five_things.svg)
 
-About 4 wide: good. About 5 wide: the holes in the plans are too small. Melt nothing in.
+1. White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.
+2. Put a ruler beside them.
+3. Phone straight above, 40 cm high. One photo. You measure nothing.
 
-### 3. The card is ready: four photos of the wiper motor
+### 3. The plate is done: print the white card
+
+File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, layers 0.2 mm, no supports. 1 hour.
+
+### 4. The card is ready: four photos of the wiper motor
 
 ![The motor lies in the card](today/motor_in_card.jpg)
 
-1. Unplug the motor. Take the round steel cover off, keep its screws. Wipe the grease off the top edge and off the top of the white wheel.
+1. Unplug the motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
 2. Lay the motor in the card, open side up. The four big corner holes stay free.
 3. Photos from 40 cm, no flash, the whole card in the picture: from above, from the left, from the front. Do not move anything in between.
-4. Now lay the steel cover and its screws in the card. One photo from above.
-
-### 4. In the garden: pull a stick
-
-![The stick in the ground, the scale pulls level](today/stick.svg)
-
-You need a round stick 20 mm thick, a luggage scale, a cord, a ruler and glasses. Nobody stands behind you.
-
-Push the stick 100 mm deep. Loop the cord round it right at the ground. Pull level and slowly until it tips. Write the highest number. Ten times, each in a fresh spot. Still stands at 20 kg: stop.
-
-Sheet with the table: `testkit/protocols/T9_stick.pdf`
+4. Then steel cover and screws in the card, one photo from above.
 
 ### Done?
 
-- [ ] Card printed
-- [ ] Insert measured
-- [ ] Four photos
-- [ ] Ten pulls
+- [ ] Garden plate
+- [ ] Photo of five things
+- [ ] White card
+- [ ] Four photos of the motor
 
-**Send the photos and all numbers in the chat. Then stop.**
+**Send the five photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Ask an adult to send the letter to the police now, the answer takes time: `docs/safety/LETTER_FIREARMS_REGISTRY.md`
+Next dry afternoon: the garden test, sheet 3 in this folder. The letter to the police goes to an adult today.
 
-The pictures of the motor and the stick are made by a computer.
+Printing times are calculated. The pictures are drawn by a computer.

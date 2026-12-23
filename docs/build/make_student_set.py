@@ -23,10 +23,10 @@ WAIT = "WAIT_until_the_new_launcher_files_are_there"
 PS, K37, K38, SAFE, TK = "base/print_sets/", "kedge/pack_v37/", "kedge/pack_v38/", "docs/safety/", "testkit/protocols/"
 WAITING = [("Start_the_first_big_plate", "docs/build/TODAY_2.pdf"), ("How_to_open_a_print_file", PS + "ready/HOW_TO_OPEN_AND_PRINT.pdf"), ("BOOK_1_launcher_by_hand", PS + "BOOK_1_launcher_by_hand.pdf")]
 SETS = [
-    dict(folder="1_NOW_first_builds", title="Envelope 1: now", when=["today"], pic="docs/build/today/motor_in_card.jpg",
-         goal="At the end the plastic dart swings by hand, the launcher works with a hand crank, and you have the first number from the garden.",
+    dict(folder="1_NOW_first_builds", title="Envelope 1: now", when=["today"], pic="docs/build/today/garden_pieces.png",
+         goal="At the end the plastic dart swings by hand, the launcher works with a hand crank, and you have the first numbers from the garden.",
          not_yet="No battery, no springs, no motor.",
-         files=[("TODAY", "docs/build/TODAY.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"), ("The_stick_in_the_garden", TK + "T9_stick.pdf"),
+         files=[("TODAY", "docs/build/TODAY.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"), ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"]), ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf"),
                 ("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf"), ("Dart_build_the_first_time", K37 + "KEDGE_v37_build_in_pictures.pdf", ["1 Battery contacts", "5 Sockets and capacitor"]),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md")]),
     dict(folder="2_LATER_motor_side", title="Envelope 2: the motor", when=["BOOK_1 is finished: every box is ticked", "the photos of the motor are sent, and the new motor parts are back"], pic="base/stages/2_motor/img/test.jpg",
@@ -34,8 +34,8 @@ SETS = [
          files=[("The_four_plates", PS + "AFTER_EACH_PLATE_motor_side.pdf"), ("Build_the_motor_side", PS + "HOW_TO_BUILD_2_motor_side.pdf"), ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"),
                 ("Wire_the_launcher", "docs/build/wire_guide_launcher.html")]),
     dict(folder="3_LATER_springs_and_shots", title="Envelope 3: springs and shots", when=["BOOK_1 is finished: every box is ticked", "the police have answered in writing and allow it", "the strong black parts are printed", "an adult is beside you"],
-         pic="base/stages/4_launcher/img/spring.jpg", goal="At the end the dummy flies, first with one spring.", not_yet="One empty box on the test day card: no shot today.",
-         files=[("BOOK_3_springs_and_shots", PS + "BOOK_3_springs_and_shots.pdf"), ("Test_day_card", SAFE + "TEST_DAY_CARD.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"), ("Risk_form_for_the_adult", SAFE + "RISK_ASSESSMENT.pdf")]),
+         pic="base/stages/4_launcher/img/spring.jpg", goal="At the end the dummy flies, first with one spring.", not_yet="One of the five big rules on the card is not true: no shot today.",
+         files=[("BOOK_3_springs_and_shots", PS + "BOOK_3_springs_and_shots.pdf"), ("Test_day_card_by_hand", SAFE + "TEST_DAY_CARD_HAND.pdf"), ("Test_day_card_with_the_motor", SAFE + "TEST_DAY_CARD_MOTOR.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"), ("Risk_form_for_the_adult", SAFE + "RISK_ASSESSMENT.pdf")]),
     dict(folder="4_LATER_the_real_dart", title="Envelope 4: the real dart", when=["the five sizes of the plastic dart are sent", "new print files for the black dart are back"], pic="docs/media/dart_exploded.jpg",
          goal="At the end the dart has its wires and passes its test on the table.", not_yet="Do not print the black parts before both boxes are ticked.",
          files=[("Build_the_dart", K38 + "KEDGE_round10_build_in_pictures.pdf"), ("The_same_steps_with_all_details", K38 + "KEDGE_round10_run_sheet.pdf"), ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("One_drill_in_the_soil", TK + "T1_drill_bite.pdf")]),

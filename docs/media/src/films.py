@@ -46,10 +46,10 @@ class Landing:
 
 class Rope:
     """a line whose points change from frame to frame"""
-    def __init__(s, near): s.near, s.o = near, None
+    def __init__(s, near, grow=0.0): s.near, s.o, s.grow = near, None, grow
     def set(s, p, name="rope"):
         for o in [o for o in bpy.data.objects if o.name.startswith(name)]: me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
-        if p is not None and len(p) > 2: s.o = D.line_obj(name, p, "LINE", 1.0, near=s.near)
+        if p is not None and len(p) > 2: s.o = D.line_obj(name, p, "LINE", 1.0, near=s.near, grow=s.grow)
 
 
 def clean_rope(q, tol=0.05): return np.array([p for i, p in enumerate(q) if i == 0 or np.linalg.norm(p - q[i - 1]) > tol])
@@ -71,7 +71,7 @@ def turn_launcher():
     w = S.World(); t = w.m.ev["fire0"] - 0.05; w = S.World(-66.0, 125.0, S.GZ); L = D.Launcher(S.DATA); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); d = D.Dart(); j = w.m.joints(t); d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=w.M(w.m.dart(t))); piv = bpy.data.objects.new("turn", None); bpy.context.scene.collection.objects.link(piv); L.root.parent = piv; d.root.parent = piv
     q = clean_rope(w.p(w.m.rope(t))); o = D.line_obj("rope", q, "LINE", 1.0) if len(q) > 2 else None
     if o: o.parent = piv
-    E.studio(0.0, 3.4, centre=(0, 0, 0.12), key=1.15, rim=1.1, glow=0); E.camera((0.0, -1.42, 0.60), (0, 0, 0.175), 50, 16.0, focus=(0.0, -0.15, 0.2)); n = FILMS["turn_launcher"][1]
+    E.studio(0.0, 3.4, centre=(0, 0, 0.12), key=1.3, rim=1.25, glow=0); E.camera((0.0, -1.42, 0.60), (0, 0, 0.18), 55, 16.0, focus=(0.0, -0.15, 0.2)); n = FILMS["turn_launcher"][1]
     def fr(i): piv.rotation_euler = (0, 0, 2 * math.pi * i / n)
     return fr
 
@@ -84,10 +84,10 @@ def a_draw():
     return fr
 
 
-@film(6.0, still=(1.0, 1.06, 0.6, 0.4))
+@film(6.0, still=(1.0, 1.05, 0.6, 0.4))
 def b_shot():
-    w = S.World(); e = w.m.ev; t0 = e["fire3"]; w, L, d, f = S.launcher_field(t0); S.meadow(f, clear=0.60, dense=1.7, film=True); E.sun_sky(300.0, 15.0, 4.0, 1.0); E.camera((0.62, -1.25, 0.42), (0.13, 0, 0.27), 46, 8.0, focus=(0.05, -0.06, 0.28))
-    r = e["release"]; tm = tmap([(0, r - 0.35), (1.2, r - 0.004), (3.8, e["sep"]), (6.0, e["sep"] + 0.06)]); rp = Rope((2000, 300))
+    w = S.World(); e = w.m.ev; t0 = e["fire3"]; w, L, d, f = S.launcher_field(t0); S.meadow(f, clear=0.60, dense=1.7, film=True); E.sun_sky(300.0, 15.0, 4.0, 1.0); E.camera((0.62, -1.25, 0.42), (0.17, 0, 0.315), 40, 5.6, focus=(0.08, -0.03, 0.3))
+    r = e["release"]; tm = tmap([(0, r - 0.35), (1.2, r - 0.004), (3.8, e["sep"]), (6.0, e["sep"] + 0.048)]); rp = Rope((2000, 300))
     def fr(i): t = tm(i / FPS); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); j = w.m.joints(t); d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=w.M(w.m.dart(t))); rp.set(clean_rope(w.p(w.m.rope(t))))
     return fr
 
@@ -95,7 +95,7 @@ def b_shot():
 # ---------------------------------------------------------------- c the flight: the dart stays in the middle, the field goes by
 @film(5.0, blur=True)
 def c_flight():
-    m = Mission(); e = m.ev; S.flight_field(True); E.sun_sky(300.0, 14.0, 4.2, 1.0); d = D.Dart(); F = Flight(m); tm = tmap([(0, 0.02), (5.0, F.T - 0.012)]); rp = Rope((0, 500)); cam = E.camera((0, -1, 0), (0, 0, 0), 60, 7.0); cg = lambda t: (F.at(t)[0] @ [80, 0, 0, 1])[:3]; en = S.env_objects(); at = lambda t: Matrix.Translation(Vector(-(cg(t) - [0, 0, S.GZ]) / 1000))
+    m = Mission(); e = m.ev; S.flight_field(True); E.sun_sky(300.0, 14.0, 4.2, 1.0); d = D.Dart(); F = Flight(m); tm = tmap([(0, 0.05), (5.0, F.T - 0.012)]); rp = Rope((0, 500)); cam = E.camera((0, -1, 0), (0, 0, 0), 60, 7.0); cg = lambda t: (F.at(t)[0] @ [80, 0, 0, 1])[:3]; en = S.env_objects(); at = lambda t: Matrix.Translation(Vector(-(cg(t) - [0, 0, S.GZ]) / 1000))
     def fr(i):
         s = i / FPS; t = tm(s); X, line = F.at(t); c = cg(t); d.pose(root=T(-c) @ X); rp.set(clean_rope(line - c)); bpy.context.scene.frame_set(i + 10); A, B = at(tm(s - 0.5 / FPS)), at(tm(s + 0.5 / FPS))
         for q in en: S.keyed(q, i + 10, A, B)
@@ -104,9 +104,9 @@ def c_flight():
 
 
 # ---------------------------------------------------------------- d landing on the back and righting by the leg
-@film(8.0, blur=True, still=(1.0, 1.07, 0.5, 0.6))
+@film(8.0, blur=True, still=(1.0, 1.06, 0.5, 0.55))
 def d_righting():
-    L = Landing(); X, *_ = L.at(1.0); c = (X @ [75, 0, 0, 1])[:3]; f = E.Field(13, near=(0.5, 0.42), flat=[(-0.10, 0.10, -0.05, 0.05, -0.0004, 0.05)]); f.build(); f.crumbs(60000, R=0.6, clear=[(-0.11, 0.11, -0.07, 0.10)], seed=14, stones=500); S.meadow(f, clear=0.38, film=True); E.sun_sky(236.0, 17.0, 4.2, 1.0); d = D.Dart(dirt=0.08); E.camera((0.16, -0.50, 0.17), (-0.01, 0.015, 0.045), 48, 11.0, focus=(0, 0, 0.03)); S0 = T((-c[0], -c[1], 0)); rp = Rope((400, 0)); lip = np.array([413.0 + S.NEAR - c[0], 91.5 - c[1], 271.0])
+    L = Landing(); X, *_ = L.at(1.0); c = (X @ [75, 0, 0, 1])[:3]; f = E.Field(13, near=(0.5, 0.42), flat=[(-0.10, 0.10, -0.05, 0.05, -0.0004, 0.05)]); f.build(); f.crumbs(60000, R=0.6, clear=[(-0.11, 0.11, -0.07, 0.10)], seed=14, stones=500); S.meadow(f, clear=0.38, film=True); E.sun_sky(236.0, 17.0, 4.2, 1.0); d = D.Dart(dirt=0.08); E.camera((0.16, -0.52, 0.18), (-0.01, 0.0, 0.036), 43, 11.0, focus=(0, -0.01, 0.03)); S0 = T((-c[0], -c[1], 0)); rp = Rope((400, 0)); lip = np.array([413.0 + S.NEAR - c[0], 91.5 - c[1], 271.0])
     tm = tmap([(0, 0.0), (1.5, 0.42), (2.0, 1.25), (5.4, 5.3), (7.0, 7.0), (7.6, 8.4), (8.0, 8.7)])
     def fr(i):
         s = i / FPS; X, lg, pl, pr = L.at(tm(s)); d.pose(leg=max(lg, 0), podL=max(pl, 0), podR=max(pr, 0)); bpy.context.scene.frame_set(i + 10); q = [D.mat(S0 @ L.at(tm(max(0, s + k / FPS)))[0]) for k in (-0.5, 0.5)]; S.keyed(d.root, i + 10, *q); bpy.context.view_layer.update(); a = (S0 @ X @ [173.0, 3.6, -1.1, 1])[:3]; u = np.linspace(0, 1, 60)[:, None]; p = a * (1 - u) + lip * u; p[:, 2] -= 170 * 4 * u[:, 0] * (1 - u[:, 0]); p[:, 2] = np.maximum(p[:, 2], np.minimum(a[2], 5.0)); rp.set(p)
@@ -114,8 +114,8 @@ def d_righting():
 
 
 # ---------------------------------------------------------------- e drills down and in, f pull, g let go and home
-def _anchor_scene(t, seed=3, track=True, heap=0.0095, film_=True, crumbs=46000):
-    w, d, X, j, t = S.anchored(t); f, en = S.field_anchor(d, X, 50.0, seed=seed, heap=heap); f.crumbs(crumbs, R=0.62, clear=[(-0.075, 0.07, -0.016, 0.016)], track=(0.0, 0.35, 20000) if track else None); S.meadow(f, clear=0.36, film=film_, track=(0.03, 0.42) if track else None); return w, d, f, en
+def _anchor_scene(t, seed=3, track=True, heap=0.0095, film_=True, crumbs=46000, trees=8.5):
+    w, d, X, j, t = S.anchored(t); f, en = S.field_anchor(d, X, 50.0, seed=seed, heap=heap); f.crumbs(crumbs, R=0.62, clear=[(-0.075, 0.07, -0.016, 0.016)], track=(0.0, 0.35, 20000) if track else None); S.meadow(f, clear=0.36, film=film_, track=(0.03, 0.42) if track else None, trees=trees); return w, d, f, en
 
 
 class Heaps:
@@ -149,7 +149,7 @@ def e_drills():
 
 @film(7.0, still=(1.0, 1.05, 0.6, 0.6))
 def f_pull():
-    m = Mission(near=S.NEAR); e = m.ev; w, d, f, en = _anchor_scene(e["tension40"]); E.sun_sky(232.0, 15.0, 4.2, 1.0); t0 = e["tow0"]; L = S.launcher_at(w, t0); bl = bpy.data.objects["block"]; b0 = bl.matrix_basis.copy(); r0 = m.joints(t0)["rover"]; cam = E.camera((0.59, -0.19, 0.088), (0.0, -0.096, 0.056), 60, 16.0, focus=(0.03, -0.018, 0.045)); tm = tmap([(0, t0 - 0.1), (0.4, t0), (1.0, e["taut"]), (2.2, e["tension40"]), (6.8, e["rover1"]), (7.0, e["rover1"])]); rp = Rope((0, 700))
+    m = Mission(near=S.NEAR); e = m.ev; w, d, f, en = _anchor_scene(e["tension40"]); E.sun_sky(232.0, 15.0, 4.2, 1.0); t0 = e["tow0"]; L = S.launcher_at(w, t0); bl = bpy.data.objects["block"]; b0 = bl.matrix_basis.copy(); r0 = m.joints(t0)["rover"]; cam = E.camera((0.59, -0.19, 0.088), (0.0, -0.096, 0.056), 60, 16.0, focus=(0.03, -0.018, 0.045)); tm = tmap([(0, t0 - 0.1), (0.4, t0), (1.0, e["taut"]), (2.2, e["tension40"]), (7.0, e["rover0"] + 0.72 * (e["rover1"] - e["rover0"]))]); rp = Rope((0, 700), 0.55)
     d.set_dirt(0.14, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")})
     def fr(i):
         t = tm(i / FPS); S.dart_at(w, d, t); J = m.joints(t); rv = J.pop("rover"); L.set(J, off=w.p((rv, 0, 0))); bl.matrix_basis = Matrix.Translation(((rv - r0) / 1000, 0, 0)) @ b0; rp.set(clean_rope(w.p(m.rope(t)))[-40:])
@@ -158,7 +158,7 @@ def f_pull():
 
 @film(7.5, still=(1.0, 1.04, 0.5, 0.5))
 def g_home():
-    m = Mission(near=S.NEAR); e = m.ev; w, d, f, en = _anchor_scene(e["tension40"]); E.sun_sky(232.0, 15.0, 4.2, 1.0); t0 = e["release0"]; L = S.launcher_at(w, t0); H = Heaps(f); d.set_dirt(0.14, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")}); cam = E.camera((0.52, -0.30, 0.13), (-0.12, 0.0, 0.05), 40, 11.0, focus=(0.0, -0.018, 0.04)); tm = tmap([(0, t0 - 0.2), (0.3, t0), (4.4, e["release1"]), (4.8, e["reel0"]), (7.5, e["reel1"])]); rp = Rope((0, 700))
+    m = Mission(near=S.NEAR); e = m.ev; w, d, f, en = _anchor_scene(e["tension40"], trees=15.0); E.sun_sky(232.0, 15.0, 4.2, 1.0); t0 = e["release0"]; L = S.launcher_at(w, t0); H = Heaps(f); d.set_dirt(0.14, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")}); cam = E.camera((0.52, -0.30, 0.13), (-0.12, -0.03, 0.055), 40, 16.0, focus=(0.0, -0.018, 0.04)); tm = tmap([(0, t0 - 0.2), (0.3, t0), (4.4, e["release1"]), (4.8, e["reel0"]), (7.5, e["reel1"])]); rp = Rope((0, 700), 0.55)
     def fr(i): t = tm(i / FPS); S.dart_at(w, d, t); J = m.joints(t); rv = J.pop("rover"); L.set(J, off=w.p((rv, 0, 0))); rp.set(clean_rope(w.p(m.rope(t))))
     return fr
 
@@ -237,7 +237,8 @@ def main():
             for o in mv: o.hide_render = False
         if "heaps" in globals() and heaps: extra = np.array([(x + i * 1.6 * q, y + j * 1.6 * q, k * hh * 1.4) for x, y, q, hh in heaps for i in (-1, 1) for j in (-1, 1) for k in (0, 1)])
     if "dry" in OPT:                                                                              # only says how much of the picture has to be rendered
-        for i in todo: fr(i); q = rect(W, H, extra); print(i, q, f"{(q[2] - q[0]) * (q[3] - q[1]) / W / H:.2f}")
+        for i in todo:
+            fr(i); q = rect(W, H, extra); p = project(bpy.context.scene.camera, np.vstack([points(o_) for o_ in moving() if o_.name.startswith("dart")]), W, H); print("dart x %.2f..%.2f y %.2f..%.2f" % (p[:, 0].min() / W, p[:, 0].max() / W, p[:, 1].min() / H, p[:, 1].max() / H), end="  "); print(i, q, f"{(q[2] - q[0]) * (q[3] - q[1]) / W / H:.2f}")
         return
     for i in todo:
         o = f"{out}/{i:04d}.png"

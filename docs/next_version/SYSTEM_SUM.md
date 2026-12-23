@@ -115,7 +115,10 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 
 - **Lawn:** it would hold more, but 100 mm needs 0.15 N m to turn in. A spare drill motor stops at 0.087. It gets about half way.
 - **The screw:** printed **lying down, in black nylon**. At 61 N it bends with about 22 MPa; an upright PLA print can break at 15.
-- **The winch without buying:** one spare drill motor on a 5 mm drum pulls 17 N. Lead the line round a roller at the anchor and back to the rover: about 31 N. That is the need of 5 kg up 15 degrees, without reserve, and 1.5 times the need on the level. The same trick lets the rover pull its line back after a good crossing. The screw stays behind (20 g).
+- **The winch, corrected on 23 December 2026: there is only ONE spare drill motor, not two** (3 in hand, 2 belong to the dart). It pulls 17 N on an empty 5 mm drum, 12 N with 10 m of line on it. Round a roller at the anchor and back to the rover: 31 and **21 N**. Earlier I counted only the empty drum; the 21 N are the right number.
+- **What 21 N are good for** (wheels turning): 2 kg everywhere; 3 kg level, and uphill without reserve (19 N needed); 5 kg on the level with little reserve (16 N). **Not 5 kg uphill (30 N), not 10 kg.** The "yes" in the table is for the anchor; the winch sets these limits.
+- **The wiper motor as winch** (1.28 kg, set about 1.7 kg, 50 N): 2 and 3 kg everywhere, 5 kg on the level 2.5 times enough and uphill 1.4 times, 10 kg on the level. Heavy, but strong, and its winch is already drawn.
+- The doubled line also lets the rover pull its line back after a good crossing. The screw stays behind (20 g).
 
 **What it cannot do**
 - Help a rover that is stuck and has not set it. Bring it across: it only brings it back.
@@ -125,9 +128,20 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 
 ## Which one first?
 
-**Set before. For a student with a printer, two spare drill motors and three weeks, clearly.** One motor turns the screw, one winds. Nothing flies, so nothing waits for a letter. Each half can be tried alone on a table. And it is **tested by its own pull before the rover takes a risk**. The thrown one needs a motor and tubes that must be bought, springs, a letter, and an anchor that has never held anything.
+*Corrected on 23 December 2026: one spare drill motor, not two.*
 
-Week 1: screw by hand and stick test in the garden, box on wheels in sand. Week 2: motor and slide for the screw, winch on a board. Week 3: five rescues with a 3 kg box. (GUESSED plan.)
+**Still "set before", but not "clearly" any more: 70 % sure (was 75).** The main reasons do not need a second motor: nothing flies, nothing waits for a letter, the rover's weight pushes the screw in, and the anchor is **tested by its own pull before the rover takes a risk**. The thrown one still needs a motor and tubes that must be bought. What gets worse is the winch.
+
+| Way with one spare motor | Good | Bad | Use it |
+|---|---|---|---|
+| **Screw by motor, line by hand crank** | works at once, shows the anchor and the pull | a person does the work | **first test, week 1 and 2** |
+| **Wiper motor as winch**, spare motor for the screw | strong, already drawn, both halves separate | 1.28 kg, all from the present launcher | **week 3**, and for 5 kg |
+| **One motor for both.** Motor on top, drum below it, a six-sided end that sits on the screw. Turning "in" drives the screw while a printed pawl lets the drum slip. The rover lifts the shaft off the screw. Turning "back" winds the line, and on the way home it also turns the screw out | light, 0.45 kg, line leaves low | 21 N only. Line runs out only while the motor turns, at 4 to 5 cm a second. The pawl, and finding the screw again, are new and untried | the goal, **after** the first two work. For 2 and 3 kg |
+| Rover's own wheels do the pulling | no winch | a stuck rover's wheels are just what does not work | no |
+
+The two motors of the dart may be borrowed for a test on the table, not for the machine.
+
+Week 1: screw by hand and stick test in the garden, box on wheels in sand. Week 2: spare motor and slide for the screw, line by hand crank. Week 3: wiper winch on the board, five rescues with a 3 kg box. (GUESSED plan. That it all works within three weeks: 50 %.)
 
 **It is a different story, and less exciting:** a rover that goes carefully, not one that is saved. Say so. The thrown anchor stays the dream for version three.
 
@@ -151,6 +165,6 @@ The same order stands in NEXT_VERSION.md, section 7.
 
 ## How sure
 
-Tipping rules out today's machine: 85 % (plain levers, wheelbase guessed). Dead wheels are hopeless for a light thrown anchor: 80 %. The green boxes on the level: 60 %. On 15 degrees: 45 %, because of the guessed loss on the slope. Set before the crossing as the first thing to build: 75 %; its green boxes in garden soil: 65 %.
+Tipping rules out today's machine: 85 % (plain levers, wheelbase guessed). Dead wheels are hopeless for a light thrown anchor: 80 %. The green boxes on the level: 60 %. On 15 degrees: 45 %, because of the guessed loss on the slope. Set before the crossing as the first thing to build: 70 % (one spare motor); its green boxes in garden soil: 65 %.
 
-**Files** in `system_sum/`: `system.py` (before reading), `compare.py` (after, with tipping and winch), `set_before.py` (first guess with a thicker screw in `set_before_first_guess.txt`; the spare motor could not turn that one), `picture.py`, results in the `.txt` files.
+**Files** in `system_sum/`: `system.py` (before reading), `compare.py` (after, with tipping and winch), `one_motor.py` (one spare motor), `set_before.py` (first guess with a thicker screw in `set_before_first_guess.txt`; the spare motor could not turn that one), `picture.py`, results in the `.txt` files.

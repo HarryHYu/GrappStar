@@ -28,7 +28,7 @@ def need(s, d, sl, front, rear):
 if __name__ == "__main__":
     out = dict(formula_slow=many(), formula_spinning=many(slip=(.7, .9)), measured_net=dict(slip_02_03=[round(1.5 / 35, 2), round(5.5 / 35, 2)], slip_08=[round(7.6 / 35, 2), round(9.9 / 35, 2)])); print(json.dumps(out, indent=0))
     SAND, DUG = (0., -.25, .15), (-.4, -.5, -.25)           # middle, worst, best: net push of slowly turning wheels, share of the load
-    print("check, dead wheels 0.3:", round(need(PU.setup(5.), 4., 0, -.3, -.3)), "N (pull.py says", round(PU.need(PU.setup(5.), 4., .3, 0)), "N)")
+    print("check, freely rolling wheels 0.3:", round(need(PU.setup(5.), 4., 0, -.3, -.3)), "N (pull.py says", round(PU.need(PU.setup(5.), 4., .3, 0)), "N)")
     for mr in (3, 5, 10, 15):
         for sl in (0, 10, 20):
             s = PU.setup(mr); t = float(PU.tip(s, 4., sl=sl)[0]); f = lambda q: [round(need(s, 4., sl, p, p)) for p in q]

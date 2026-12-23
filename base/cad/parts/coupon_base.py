@@ -41,9 +41,7 @@ def plug_solid():
 
 def stub_solid():
     """Handle and the seat of the one-way bearing's inner ring with its rib, exactly as on the launch sleeve."""
-    r = 10.0 - fits.STEEL
-    w = BR.CSK20_IKEY_W / 2 - fits.KEY
-    s = cyl(15.0, 5.0) + cyl(r, 17.0, z=4.99) + box(5.0, 12.6, -w, w, 4.99, 18.0)
+    s = cyl(15.0, 5.0) + cyl(10.0 - fits.STEEL, 17.0, z=4.99) + BR.csk20_inner_rib(4.99, 18.6, 5.0)
     return prim.tidy(s - prim.chamfer_ring(15.0, 5.0, 0.8, z=0.0, top=False))
 
 
@@ -68,22 +66,21 @@ def _rr(w, h, r):
 
 
 def seats_solid():
-    """Three thin rings in a row: the seat of the one-way bearing with its rib, in three sizes."""
+    """Three thin rings in a row: the seat of the one-way bearing with the pocket for the loose key (D69), in three sizes."""
     p, h, wall = 52.0, 6.0, 2.4
     s, c = [], []
     for i in range(3):
         R = 23.5 + SEATS[i]
         x = (i - 1) * p
-        s.append(cyl(R + wall, h, x=x))
-        c.append(cyl(R, h + 2, x=x, z=-1) - _rib(R).translate((x, 0, 0)))
-        s.append(box(x - 9.0, x + 9.0, -R - wall - 8.0, -R - 0.8, 0, h))
+        s += [cyl(R + wall, h, x=x), box(x - 9.0, x + 9.0, -R - wall - 8.0, -R - 0.8, 0, h), box(x - 8.0, x + 8.0, 20.0, BR.KEY_POCKET_R + 2.0, 0, h)]
+        c += [cyl(R, h + 2, x=x, z=-1), prim.place(BR.csk20_pocket(-1.0, 40.0), tf.mul(tf.T(x, 0, 0), tf.Rz(90)))]
         c.append(_dots(i + 1, x, -R - wall - 3.6, h))
     return prim.tidy(prim.diff(prim.union(s), c))
 
 
-def _rib(R):
-    w = BR.CSK20_OKEY_W / 2 - fits.KEY
-    return box(BR.CSK20_OD / 2 - (BR.CSK20_OKEY_D - 0.2), R + 0.3, -w, w, -2.0, 12.0)
+def key_solid():
+    """The real loose key."""
+    return BR.csk20_key()
 
 
 def screw_block_solid():

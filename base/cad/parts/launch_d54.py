@@ -9,6 +9,7 @@ and release unchanged) in a few plain parts that print without support and come 
     launch_yoke                     pusher, spring arms and the dart's half pipe in one print, standing on its rear face
     launch_bumper_l, _r             TPU rings that stop the carriage (they replace 2 printed leaf spring frames)
     launch_gear_stub, launch_big_gear, launch_drive_gear, launch_sleeve, two spacers
+    launch_key_sprag, launch_key_backstop    loose keys between the two gears and their steel bearings (D69)
     launch_pin (x 4)                spring pins, each kept in by one M3 x 8 from above
     launch_sw_home, launch_sw_seated    the same contact lever twice
     launch_safety_bar               red bar through the rear rail in front of the cocked carriage
@@ -622,18 +623,36 @@ def deck_extra(P):
 SEAT_R = 23.5 + fits.STEEL                       # sprag bearing outer race in a printed seat
 SPR1_Y = (2.5, 16.5)                             # sprag #1 (drive gear) rail y
 SPR2_Y = (-8.5, 5.5)                             # sprag #2 (backstop)
-RIB_R = 12.6
+# D69: nobody has measured the two bearings, so what goes into their slots fits both kinds there are (cad/lib/bearings.py): outside a loose key with a
+# 3 mm and a 6 mm nose in a closed pocket of the gear, inside one low rib on the axle and on the sleeve
+MOUTH = 1.0                                      # both hubs reach this much further out than before: the lip that keeps the key in
+KEY_BOSS_R = 31.0                                # big gear: hub behind the key, where it is only 28 otherwise
+KEY_BOSS_R_DRIVE = 29.4                          # drive gear: not more, the big gear's teeth pass 0.85 beside it
 
 
-def _outer_rib(y0, y1):
+def _inner_rib(y0, y1, r0=5.0):
     from cad.lib import bearings as BR
-    return prim.box(BR.CSK20_OD / 2 - (BR.CSK20_OKEY_D - 0.2), SEAT_R + 0.3, -BR.CSK20_OKEY_W / 2 + fits.KEY, BR.CSK20_OKEY_W / 2 - fits.KEY, y0, y1)
+    return BR.csk20_inner_rib(y0, y1, r0)
 
 
-def _inner_rib(y0, y1, r0=8.0):
+def _seat_with_key(g, y, r_boss, y_boss):
+    """Bearing seat with the key's pocket in a gear whose hub ends at y[0] - 0.5 - MOUTH (its open end)."""
     from cad.lib import bearings as BR
-    w = BR.CSK20_IKEY_W / 2 - fits.KEY
-    return prim.box(r0, RIB_R, -w, w, y0, y1)
+    ym = y[0] - 0.5 - MOUTH
+    g = g + (prim.cyl(r_boss, y_boss - ym, z=ym) ^ prim.box(0.0, 40.0, -8.0, 8.0, ym - 1, y_boss + 1))
+    g = g - prim.cyl(SEAT_R, 40.0, z=y[1] - 40.0) - prim.cyl(SEAT_R + 0.61, 0.62, z=ym - 0.01, r2=SEAT_R - 0.01)
+    return g - BR.csk20_pocket(y[1] - 0.1, ym, up=False)
+
+
+def _BR():
+    from cad.lib import bearings
+    return bearings
+
+
+def bearing_key_solid(P=None, narrow=True):
+    """Loose key, lying in its place on +x with local z 0..13.6: the narrow nose looks at the bearing (turned round: the wide one)."""
+    from cad.lib import bearings as BR
+    return BR.csk20_key(narrow)
 
 
 def big_gear_solid(P):
@@ -645,11 +664,10 @@ def big_gear_solid(P):
     yf0, yf1 = n["y_full"]
     cs = G.sector_gear_2d(m, n["z_big"], n["n_present"], first_tooth_angle=n["fta"])
     g = prim.extrude(cs, yf0 - ys0, z=ys0) + G.spur(m, n["z_big"], yf1 - yf0).translate((0, 0, yf0))
-    hub0 = SPR2_Y[0] - 0.5
+    hub0 = SPR2_Y[0] - 0.5 - MOUTH
     g = g + prim.cyl(28.0, yf1 - hub0, z=hub0)
     g = g - prim.tube(40.0, 31.0, 40.0, z=yf1 - 5.0 - 40.0)                                   # light pocket, web 5
-    g = g - prim.cyl(SEAT_R, 40.0, z=SPR2_Y[1] - 40.0) + _outer_rib(*SPR2_Y)
-    g = g - prim.chamfer_ring(SEAT_R, 1.0, 0.0) if False else g
+    g = _seat_with_key(g, SPR2_Y, KEY_BOSS_R, ys0 + 1.0)
     g = g - prim.cyl(19.0, 0.8, z=SPR2_Y[1] - 0.01) - prim.cyl(SLEEVE_R0 - fits.STEEL + fits.RUN, 60.0, z=0.0)
     return prim.tidy(GL.bed_relief(g, G.spur_2d(m, n["z_big"]), yf1, -1.0))
 
@@ -658,17 +676,16 @@ def drive_gear_solid(P):
     """Local z = rail y. Plain gear with the sprag seat open to the right (up in print) and a 2 mm lip on the bed side."""
     n = L(P)
     yf0, yf1 = n["y_full"]
-    g = G.spur(n["m"], n["z_drive"], yf1 - yf0).translate((0, 0, yf0)) + prim.cyl(28.0, yf1 - SPR1_Y[0] + 0.5, z=SPR1_Y[0] - 0.5)
-    g = g - prim.cyl(SEAT_R, 40.0, z=SPR1_Y[1] - 40.0) + _outer_rib(*SPR1_Y)
+    g = G.spur(n["m"], n["z_drive"], yf1 - yf0).translate((0, 0, yf0)) + prim.cyl(28.0, yf1 - SPR1_Y[0] + 0.5 + MOUTH, z=SPR1_Y[0] - 0.5 - MOUTH)
+    g = _seat_with_key(g, SPR1_Y, KEY_BOSS_R_DRIVE, yf0 + 1.0)
     return prim.tidy(GL.bed_relief(g - prim.cyl(19.0, 10.0, z=SPR1_Y[1] - 0.01), G.spur_2d(n["m"], n["z_drive"]), yf1, -1.0))
 
 
-def sprag_solid(P):
-    """CSK20PP with both keyways, local z = 0..14."""
+def sprag_solid(P, slot=0):
+    """One-way bearing with its outer slot, local z = 0..14; slot 0: 3 x 1.5 (data sheet), 1: 6 x 1.5."""
     from cad.lib import bearings as BR
-    s = prim.tube(23.5, 10.0, 14.0)
-    s = s - prim.box(23.5 - BR.CSK20_OKEY_D, 25, -BR.CSK20_OKEY_W / 2, BR.CSK20_OKEY_W / 2, -1, 15)
-    return s
+    w, d = BR.CSK20_OSLOTS[slot]
+    return prim.tube(23.5, 10.0, 14.0) - prim.box(23.5 - d, 25, -w / 2, w / 2, -1, 15)
 
 
 def _cup(r, play, z0, z1):
@@ -1070,6 +1087,10 @@ def parts(P):
     for nm, sy, jt, note in (("launch_sprag", SPR1_Y[0], "launch_drive", "One-way bearing in the drive gear: forward cocks and fires"),
                              ("launch_backstop", SPR2_Y[0], "launch_big_gear", "One-way bearing in the big gear: it can only turn forward, so nothing slips back")):
         add(nm, sprag_solid(P), "bought", jt, tf.mul(Y, tf.T(0, 0, sy)), color="#777c84", bought_ref="CSK20PP 20x47x14 one-way bearing", notes=note)
+    for nm, sy, jt, g in (("launch_key_sprag", SPR1_Y, "launch_drive", "drive"), ("launch_key_backstop", SPR2_Y, "launch_big_gear", "big")):
+        add(nm, bearing_key_solid(P), "PPA-CF", jt, tf.mul(Y, tf.T(0, 0, sy[1] - 0.3 - _BR().KEY_L)), tf.I4, "#d98a3a",
+            notes=f"Loose key in the {g} gear's pocket (D69): a narrow nose for a bearing with a 3 mm slot, a wide one on the other side for a 6 mm slot; "
+                  "the bearing keeps it in; prints standing")
     s = sleeve_solid(P)
     add("launch_sleeve", s, "PPA-CF", "launch_sleeve", Y, bed(s, tf.I4), "#3a3f45",
         notes="Launch sleeve: its hex cup sits loose on the main shaft (36 deg of play on purpose), its key drives the bearing in "
@@ -1170,6 +1191,8 @@ def allowed(P):
     LA = _LA()
     return [
         Allow("launch_sprag", "launch_sleeve", "the sleeve's key in the bearing's inner ring (the model has no slot there)"),
+        Allow("launch_key_*", "launch_big_gear", "the pocket's two small ridges press the key into the slot", max_vol=2.0),
+        Allow("launch_key_*", "launch_drive_gear", "the same", max_vol=2.0),
         Allow("launch_backstop", "launch_gear_stub", "the stub's key in the bearing's inner ring"),
         Allow("launch_spring_*", "launch_spring_*", "the drawn spring pieces telescope when the carriage runs into the bumpers"),
         Allow("launch_bumper_*", "launch_rail_front", "TPU foot flat on the ear", max_vol=2.0),
@@ -1235,9 +1258,21 @@ def first_tooth_table(P, rests):
 FIRST_TOOTH = (-2.5, 1.0)        # rest places (mm ahead of the drawn home) from which the first tooth has to catch smoothly
 
 
+def slot_fits(P):
+    """D69. Every rib and nose against every slot it may meet, printed 0.2 too fat on each face: [(what, mm of air left at the sides, over the
+    top)], and the turning play of each pair in its nominal size, degrees."""
+    B_ = _BR()
+    e, out = B_.PRINT_ERR, []
+    for (w, d), nose in zip(B_.CSK20_OSLOTS, B_.KEY_N):
+        out.append((f"nose {nose:.2f} in the outer slot {w:g} x {d:g}", (w - nose) / 2 - e, B_.KEY_CREST - (B_.CSK20_OD / 2 - d) - e, math.degrees((w - nose) / 22.8)))
+    for w, d in B_.CSK20_ISLOTS:
+        out.append((f"rib in the slot of the bore {w:g} x {d:g}", (w - B_.RIB_W) / 2 - e, B_.CSK20_D / 2 + d - B_.RIB_CREST - e, math.degrees((w - B_.RIB_W) / 10.5)))
+    return out
+
+
 def checks(P, asm):
     """Numbers the audit does not see: the safety bar, the home place's tolerance, the bumpers' room."""
-    fails = []
+    fails = [f"{q[0]}: only {min(q[1:3]):.2f} mm of air when it prints 0.2 too fat" for q in slot_fits(P) if min(q[1:3]) < 0.02]
     n = L(P)
     bar = safety_bar_solid(P)
     rail = rail_rear_solid(P)

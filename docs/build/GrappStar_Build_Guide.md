@@ -153,7 +153,7 @@ A mission: `cock` draws the springs in 24 small steps and winds in the slack aft
 turns upright and drills itself in while the base winds very gently; `tow` winds the rope up to the set pull (40 N, never over 50); the dart unscrews;
 `retrieve` winds it home, tail first into the launcher.
 
-Range with three springs, worked out from the design (rail at 34 degrees, on the rover): about 4.8 m with 0.5 N of brake on the free drum, leaving the rail at about 7.3 m/s; about 4.2 m with 1 N. Your own springs, motor and drum will change these numbers a little.
+Range with three springs, worked out from the design (rail at 34 degrees, on the rover): about 4.8 m with 0.5 N of brake on the free drum, leaving the rail at about 7.2 m/s; about 4.2 m with 1 N. Your own springs, motor and drum will change these numbers a little.
 
 With fewer springs: about 3.5 m with two and 1.7 m with one.
 

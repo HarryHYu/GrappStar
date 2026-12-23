@@ -74,14 +74,8 @@ def stage0():
                "easily, lay it upside down in the opening and take one photo from straight above, then put it back. If it "
                "does not come out easily, leave it in."]),
         ("p", "The pictures above are drawn by a computer to show the idea. Your motor will look a bit different."),
-        ("h", "One small test"),
-        ("n", ["Put a dot on the white wheel with a marker pen, near its edge.",
-               "Hold the motor down, keep fingers, hair and sleeves away from the wheel, and connect it to the 12 V battery (through "
-               "the fuse). Count how often the dot comes round in 30 seconds.",
-               "Swap the two wires and do it again."]),
-        ("p", "**Which two wires?** The red and the black one. Tape off any green one. Before the battery, the meter on ohms: between the two wires a few ohms or less, from each wire to the bare metal of the motor nothing (`OL`). Anything else: stop and ask."),
         ("h", "Send back"),
-        ("b", ["The photos (as they come from the phone, not screenshots) and the two counts from the small test.",
+        ("b", ["The photos (as they come from the phone, not screenshots), in the chat.",
                "Did the wheel lift out easily: yes or no.",
                "Is the top of the white wheel flat, or does its middle or its edge stand up? Does a second pin stick up from it, and is that firm or loose?",
                "**The screws of the steel cover:** do you still have them? How many, and how long is the thread?",
@@ -89,7 +83,7 @@ def stage0():
                "(Without the old screws the new cover is held by three of your M3 x 8, from above or from below. The answer decides which.)",
                "If you have a caliper: lay a ruler across the open gearbox and measure from the ruler's lower edge down to the flat top of the white wheel, "
                "and to its middle if that stands up. The photos give the same depths; two ways are better than one."]),
-        ("p", "Then the cover and the disc that touch your motor are made to fit, and stage 2 can be printed."),
+        ("p", "Then the cover and the disc that touch your motor are made to fit. The motor stays unplugged until building sheet 2."),
     ])
     return rep, sl
 

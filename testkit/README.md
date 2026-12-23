@@ -24,7 +24,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | T8 | How stiff are the springs? | 1.5 hours | **yes, when the springs are in your hand** |
 | T7 | What soil is it? | 1 hour a soil, the jar stands 2 days | **yes, today** |
 | T9 | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
-| T1 part A | Does one drill bite? | 45 minutes a soil | **yes, with one plastic drill and one motor** |
+| T1 part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V |
 | T1 part B | Does the whole dart drill in? | 1 hour a soil | when the plastic (PLA) dart is wired and has passed its bench test |
 | T2 | How hard can you pull? Dart against plough | 2 hours a soil, 1 hour for the films | same, and the printed plough. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
 | T3 | Does it turn upright? | 1.5 hours | same, laid down by hand |
@@ -32,7 +32,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | T6 parts B and C | How fast, and what does the current say? | 2.5 hours | motor side built and bench tested. C needs springs, so also the answer about the law |
 | T4 and T5 | How far, how fast? | 2 hours, and 1 hour for the films | launcher built, its tests without springs passed, written answer about the law, an adult there. The strong black parts are in: no spring on the plain ones |
 
-**Not possible in PLA:** pulls over 4 kg, so the full number in settled soil, and shots with 2 or 3 springs. Both need the strong black parts.
+**Not possible in PLA:** pulls over 4 kg, so the full number in settled soil, and **every shot, also with one spring**. Both need the strong black parts.
 
 ## The predictions, fixed before the first pull
 
@@ -74,7 +74,7 @@ Files from the old sheet have one number only. The program still reads them. Tha
 ## A weekend without the dart (possible now)
 
 1. **Friday evening:** jars for two or three soils (T7), scale and phone (T0).
-2. **Saturday:** T9 and the rest of T7 in every soil you have. One drill and one motor ready? T1 part A beside it. Springs there? T8.
+2. **Saturday:** T9 and the rest of T7 in every soil you have. A drill on its motor, and the supply board set to 8.0 V? Then T1 part A beside it. Springs there? T8.
 3. **Sunday:** T9 once more in the same soils, that shows how much a day changes. Read the jars. Type in, run the program.
 
 Then you have measured soils, and you know which one is strongest. Put these files into the project before the first pull with the dart. The date then shows that the prediction came first.

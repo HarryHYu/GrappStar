@@ -6,7 +6,7 @@
 
 | Step | Picture | Pages | Done when |
 |---|---|---|---|
-| 1. Today | ![](img/motor_in_card.jpg) | `TODAY.pdf` (1), `HOW_TO_OPEN_AND_PRINT.pdf` (1), `0_measuring_card.pdf` page 1 (1) | four photos sent, big plate printing |
+| 1. Today | ![](img/motor_in_card.jpg) | `docs/build/TODAY.pdf` (1), `HOW_TO_OPEN_AND_PRINT.pdf` (1), `0_measuring_card.pdf` page 1 (1) | four photos sent, big plate printing |
 | 2. The winch, turned by hand | ![](img/winch_test.jpg) | `AFTER_EACH_PLATE.pdf` pages 1 to 4 (4), `HOW_TO_BUILD_1_by_hand.pdf` pages 3 to 5 (3) | it lifts a full 2 litre bottle, the drum is free again ten times |
 | 3. The launcher, no springs | ![](img/launcher.jpg) | `AFTER_EACH_PLATE.pdf` pages 5 to 10 (6), `HOW_TO_BUILD_1_by_hand.pdf` pages 6 to 9 (4) | ten times drawn and let go by hand |
 | 4. The plastic dart | ![](img/dart_plate.jpg) | `KEDGE_v37_after_the_print.pdf` (5), `KEDGE_v37_build_in_pictures.pdf` without pages 4 and 6 (13) | arms and leg swing by hand, five sizes written down |

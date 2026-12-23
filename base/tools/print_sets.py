@@ -424,6 +424,7 @@ def howto():
     for g in GUIDES:
         n = [r for k in g["sets"] for r in res[k]]
         md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "",
+              "**Do not print in the order of this list!** The right order, and what to try after every plate, is on page 1 of AFTER_EACH_PLATE. \"Send\" and \"send a photo\" always mean: in the chat.", "",
               "| File | Plastic | Time | Weight |", "|---|---|---|---|"]
         for r in n:
             b = ready.get(r["file"], r)                       # what the real Bambu Studio says, else the old slicer

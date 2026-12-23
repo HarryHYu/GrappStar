@@ -2,6 +2,8 @@
 
 **Answer: the student gets lost before the first print, not in the building steps.** The single steps are good, clear and well drawn. The way in is not: 231 pages, no line that says "today do this", and one folder called "print now" with files that must not be printed now. `TODAY.pdf` and `SHEETS.md` (40 pages instead of 231) repair the way in. The other repairs are one line each.
 
+**State: stops 1 to 12 and 14 to 16 are repaired in the sheets (24 Dec 2026).** Left: a ready version of the white card (stop 8, a print file) and the merged book (stop 13). `TODAY.pdf` is now in `docs/build`. The text below says how it was before.
+
 I only read, looked, sliced and clicked. I built nothing. All printing times are CALCULATED by the slicer.
 
 **WORST** = something dangerous, or days lost. **STOP** = the student does not know what to do. **TRIP** = loses time, finds the way.

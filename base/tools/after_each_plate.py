@@ -714,7 +714,7 @@ def markdown(pic):
     md += ["", f"Plates 1 to 8 are the launcher by hand crank: {hours(hand):.0f} hours of printing. One long plate each night and a short one by day make about a week, with the evenings free for the tests. Plates 9 to 12 are the motor side, {hours(motor):.0f} hours more. They can wait until the launcher works by hand.", "",
            "**Three rules**", "",
            "1. The next plate starts only when all checks of the last one are ticked.",
-           "2. A check fails and cleaning does not help: stop, take a photo of the two parts with a ruler beside them, send it, and do not print on. Every gap is one number in the drawing. Changing it and sending new files is quick, filing for a week is not.",
+           "2. A check fails and cleaning does not help: stop, take a photo of the two parts with a ruler beside them, send it in the chat, and do not print on. Every gap is one number in the drawing. Changing it and sending new files is quick, filing for a week is not.",
            "3. **No spring goes on any of these parts.** All of this works with the hand crank, without springs and without the motor. The springs wait for the strong black parts and for the answer to the letter (sheet 1).", "",
            "\"Sheet 1\" is HOW_TO_BUILD_1_by_hand, \"sheet 2\" is HOW_TO_BUILD_2_motor_side: the building steps are there. All pictures are computer pictures of the drawing. All numbers are calculated or measured on the drawing, nobody has printed these parts yet.", "",
            "@@pagebreak", "## The same after every plate", "",
@@ -735,7 +735,7 @@ def markdown(pic):
            f"| {num['collar on screw']} mm | collar on the coarse screw | runs easily and rattles |", "",
            "**Too tight in one place:** scrape the red edge once more, then turn the two parts in each other a few times. **Too tight everywhere, or so loose that a part moves by more than 1 mm:** that is the printer or the drawing and not your cleaning. Do not file, do not scale the files, do not print the next plate. Send a photo.", "",
            "**One bad part:** print only that one again. Open the same file and delete the other parts.", "",
-           "**On the first day already:** hold one brass insert to the ruler. If it is 5 mm thick or more, send the number before you print the plate with the rear rail (number 6), the first one with holes for inserts.", "",
+           "**On the first day already:** hold one brass insert to the ruler. If it is about 5 mm wide, melt nothing in, and send the number in the chat before you print the plate with the rear rail (number 6), the first one with holes for inserts.", "",
            "**Steel bearings not there yet?** Do the checks with them later, but before you print number 6.", ""]
     for k in keys:
         t, f, first[0] = TEXT[k], FILE[k], True

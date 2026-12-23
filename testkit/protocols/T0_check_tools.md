@@ -24,7 +24,7 @@
 4. **Phone.** Fix the tape to a wall, 0 at the floor. Hold the ball so that its lower edge is at exactly 100 cm. Film in slow motion from 2 m away, at half height, in bright light.
 5. Let go without a push. Five times.
 6. Step through the film picture by picture. Count from the picture where the lower edge passes 90 cm to the first picture where the ball touches the floor. A true 240 pictures a second gives 74. A true 120 gives 37.
-7. **Mass.** Weigh the dart as it flies: battery and nose in, no rope. Three times, take it off in between. The same for the dummy and for the plain anchor of T2.
+7. **Mass.** Weigh the dart as it flies: battery and nose in, no rope. Three times, take it off in between. The same for the dummy and for the plough of T2.
 
 ## How many, and why
 - 6 loads, up and down: this shows if the error grows with the load, and if the scale sticks.
@@ -77,6 +77,6 @@ Same for all lines: Date: ______, Place: ______, Which scales (maker, largest lo
 |---|---|---|---|---|
 | dart, ready to fly, no rope |   |   |   |   |
 | dummy |   |   |   |   |
-| plain anchor to compare |   |   |   |   |
+| plough to compare |   |   |   |   |
 
 Type the numbers into `enter.html`, or into a copy of `templates/T0_check_tools.csv`.

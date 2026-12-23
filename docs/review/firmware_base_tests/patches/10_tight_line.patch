@@ -1,0 +1,7 @@
+--- a/firmware/base/grappstar_base/base_logic.h
++++ b/firmware/base/grappstar_base/base_logic.h
+@@ -1011,3 +1011,3 @@
+     w.halt(now, io.wiper); taut = tight;
+-    float rest = fmaxf(m.slack0 - mm, 0); m.slackMm = tight ? fminf(rest, 5.f) : 0;   // tight early: the rest may still hang somewhere, the next take-up looks for it
++    float rest = fmaxf(m.slack0 - mm, 0); m.slackMm = tight && slackSure ? fminf(rest, 5.f) : 0;   // tight early: the rest may still hang somewhere, the next take-up looks for it
+     if (tight && slackSure) lostMm += rubs && hardN < 2 ? m.slack0 : rest - m.slackMm;   // (something rubs hard: that "tight" says nothing)

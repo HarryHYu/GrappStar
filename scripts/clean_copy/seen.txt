@@ -378,6 +378,7 @@ docs/build/electronics/dart_v37.svg
 docs/build/electronics/rover.dot
 docs/build/electronics/rover.png
 docs/build/electronics/rover.svg
+docs/build/electronics/which_body.png
 docs/build/system_electrical.dot
 docs/build/system_electrical.png
 docs/build/system_electrical.svg
@@ -432,6 +433,7 @@ docs/report/paper/QUESTION.md
 docs/report/paper/RELATED_WORK.md
 docs/report/paper/experiment/COLUMNS.md
 docs/report/paper/experiment/analyse.py
+docs/report/paper/experiment/anchors_figure.py
 docs/report/paper/experiment/check_print.json
 docs/report/paper/experiment/check_print.py
 docs/report/paper/experiment/design.py
@@ -459,15 +461,12 @@ docs/report/paper/experiment/invented_results/table_pulls.tex
 docs/report/paper/experiment/invented_results/table_soil.tex
 docs/report/paper/experiment/one_morning.py
 docs/report/paper/experiment/pins.py
-docs/report/paper/experiment/pins/ALL_EIGHT_PINS_plate_PLA.3mf
-docs/report/paper/experiment/pins/peg_16x100.stl
-docs/report/paper/experiment/pins/peg_16x50.stl
-docs/report/paper/experiment/pins/peg_24x100.stl
-docs/report/paper/experiment/pins/peg_24x50.stl
-docs/report/paper/experiment/pins/screw_16x100.stl
-docs/report/paper/experiment/pins/screw_16x50.stl
-docs/report/paper/experiment/pins/screw_24x100.stl
-docs/report/paper/experiment/pins/screw_24x50.stl
+docs/report/paper/experiment/pins/ALL_FIVE_PINS_plate_PLA.3mf
+docs/report/paper/experiment/pins/peg_12x75.stl
+docs/report/paper/experiment/pins/peg_16x75.stl
+docs/report/paper/experiment/pins/peg_24x75.stl
+docs/report/paper/experiment/pins/screw_16x75.stl
+docs/report/paper/experiment/pins/screw_24x75.stl
 docs/report/paper/experiment/power.json
 docs/report/paper/experiment/power.py
 docs/report/paper/experiment/predict.py
@@ -478,6 +477,7 @@ docs/report/paper/experiment/setup_figure.py
 docs/report/paper/experiment/simulate.py
 docs/report/paper/experiment/soil_empty.csv
 docs/report/paper/experiment/test_analyse.py
+docs/report/paper/paper/fig_anchors.pdf
 docs/report/paper/paper/fig_setup.pdf
 docs/report/paper/paper/make_paper.sh
 docs/report/paper/paper/paper.pdf
@@ -552,6 +552,8 @@ docs/safety/HAZARD_ANALYSIS.md
 docs/safety/HAZARD_ANALYSIS.pdf
 docs/safety/RISK_ASSESSMENT.md
 docs/safety/RISK_ASSESSMENT.pdf
+docs/safety/SMALL_TESTS_CARD.md
+docs/safety/SMALL_TESTS_CARD.pdf
 docs/safety/TEST_DAY_CARD_HAND.md
 docs/safety/TEST_DAY_CARD_HAND.pdf
 docs/safety/TEST_DAY_CARD_MOTOR.md
@@ -728,6 +730,7 @@ jetson/tests/test_review4_findings.py
 jetson/tests/test_review5_findings.py
 jetson/tests/test_review6_findings.py
 jetson/tests/test_review_round1.py
+jetson/tests/test_rope_clear.py
 jetson/tests/test_rover_tips.py
 jetson/tests/test_shot_lock.py
 jetson/tests/test_sim_flight.py
@@ -1007,6 +1010,7 @@ site/papers/hazards-01.webp
 site/papers/hazards-02.webp
 site/papers/hazards-03.webp
 site/papers/hazards-04.webp
+site/papers/hazards-05.webp
 site/papers/know-your-machine-01.webp
 site/papers/know-your-machine-02.webp
 site/papers/know-your-machine-03.webp
@@ -1026,6 +1030,7 @@ site/papers/know-your-machine-16.webp
 site/papers/know-your-machine-17.webp
 site/papers/know-your-machine-18.webp
 site/papers/mounting-sheet-01.webp
+site/papers/table-test-01.webp
 site/papers/test-day-card-01.webp
 site/papers/test-sheets-01.webp
 site/papers/test-sheets-02.webp
@@ -1047,8 +1052,6 @@ site/papers/test-sheets-17.webp
 site/papers/test-sheets-18.webp
 site/papers/test-sheets-19.webp
 site/papers/test-sheets-20.webp
-site/papers/weekend-test-01.webp
-site/papers/weekend-test-02.webp
 site/proof.html
 site/scene/README.md
 site/scene/data/files.js

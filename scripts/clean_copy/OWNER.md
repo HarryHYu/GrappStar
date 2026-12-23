@@ -1,6 +1,6 @@
 # The clean copy: one page for you
 
-**What it is.** A folder with only what a judge needs: 1,204 files, 199 MB, instead of 5.7 GB. No history, no notes, no names. It is made new each time by a program. **Nothing goes online by itself. You decide if, when and to whom.**
+**What it is.** A folder with only what a judge needs: about 1,200 files, 200 MB, instead of 5.7 GB. No history, no notes, no names. It is made new each time by a program. **Nothing goes online by itself. You decide if, when and to whom.**
 
 ## On the day you want it
 

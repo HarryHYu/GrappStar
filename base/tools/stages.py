@@ -46,7 +46,7 @@ def stage0():
     img = lambda n: os.path.join(d, "img", n)
     K.sheet(os.path.join(d, "0_measuring_card.pdf"), "Stage 0: the measuring card", [
         ("p", "The gearbox of your wiper motor has never been measured, and two printed parts have to fit it exactly. This "
-              "card does the measuring: you lay the open motor in it and take three photos. The round holes in the card are "
+              "card does the measuring: you lay the open motor in it and take four photos. If the white wheel lifts out easily, a fifth. The round holes in the card are "
               "at known places, so all the sizes can be worked out from the photos. You do not have to measure anything."),
         ("h", "Print"),
         ("t", [["File", "Material", "Settings", "Time and weight"],

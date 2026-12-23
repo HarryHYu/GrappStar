@@ -454,6 +454,33 @@ def g_home2():
     return fr
 
 
+def _opt(k, a): return tuple(float(x) for x in OPT.get(k, a).split(","))
+
+
+@film(6.0, still=(1.0, 1.05, 0.6, 0.4))
+def b_shot2():
+    """the shot from the stand-in rover's deck, in slow motion"""
+    G.rope(col=CORD); w = S.World(-66.0, 144.5, S.GZ - O2.LIFT); e = w.m.ev; L = D.Launcher(S.DATA); rv = O2.Rover(); g = np.array([66.0, -144.5, 0.0]); rv.set(g, 0.0); d = D.Dart(inside=True, wires=True); px, py = 0.066, (O2.MIDY - 144.5) / 1000
+    f = E.Field(5, near=(0.55, 0.55), step=0.003); f.build(); f.crumbs(42000, R=1.0, smax=0.011, stones=900, straws=600); O2.soft_ground(f, px, py, px + 0.092, px - 1.1, px + 1.35); _meadow2(f, 0.60, 1.7); E.sun_sky(float(OPT.get("az", 300.0)), float(OPT.get("el", 16.0)), 4.2, 1.0)
+    cam = E.camera(_opt("cam", "0.70,-1.48,0.37"), _opt("tgt", "0.20,-0.04,0.350"), float(OPT.get("lens", 31)), float(OPT.get("f", 9)), focus=_opt("focus", "0.10,-0.10,0.40")); r = e["release"]; tm = tmap([(0, r - 0.35), (1.2, r - 0.004), (3.8, e["sep"]), (6.0, e["sep"] + 0.043)]); rp = O2.Line2(cam, 2.2)
+    def fr(i): t = tm(i / FPS); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); j = w.m.joints(t); d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=w.M(w.m.dart(t))); q = w.p(w.m.rope(t)); rp.set(clean_rope(q), q[33])
+    return fr
+
+
+@film(5.0, blur=True)
+def c_flight2():
+    """the flight from the rover's deck: first one looks back along the line, the rover gets smaller; then the camera swings to the dart's side"""
+    G.rope(col=CORD); m = Mission(); e = m.ev; gz = S.GZ - O2.LIFT; F = Flight(m, ground=gz, T=None); print("flight %.2f m, %.2f s, highest %.2f m" % (F.range, F.T, F.apex)); d = D.Dart(); tm = tmap([(0, 0.05), (5.0, F.T - 0.012)]); cam = E.camera((0, -1, 0), (0, 0, 0), 60, 7.0); rp = O2.Line2(cam); cg = lambda t: (F.at(t)[0] @ [80, 0, 0, 1])[:3]; py = O2.MIDY / 1000
+    f = E.Field(9, near=(0.4, 0.4), step=0.005); f.build(); O2.soft_ground(f, 0.0, py, 0.092, -1.1, 1.35); free = lambda x, y: np.clip((np.maximum(np.abs(y - py) - 0.42, x - 1.1) + 0.10 * f._s(f.a2, x * 5, y * 5, 0.02)) / 0.3, 0, 1)
+    f.grass(54000, (-7.5, 7.5, -3.5, 7.5), lambda x, y: (0.55 + 0.45 * (f._s(f.a2, x * 3, y * 3, 0.02) > -0.6)) * free(x, y), 0.055, 26, 31, "grass_mid", 0.7, 1.4, 0.035, 0.0026); E.far_grass(7.5, 330.0); O2.field_haze(); O2.woods(); E.sun_sky(float(OPT.get("az", 300.0)), float(OPT.get("el", 16.0)), 4.4, 1.0)
+    L = D.Launcher(S.DATA); rv = O2.Rover(); rv.set(np.zeros(3), 0.0); car = bpy.data.objects.new("carrier", None); D.coll("ENV").objects.link(car); L.root.parent = car; rv.root.parent = car; en = S.env_objects(); at = lambda t: Matrix.Translation(Vector(-(cg(t) - [0, 0, gz]) / 1000))
+    def fr(i):
+        s = i / FPS; t = tm(s); X, line = F.at(t); c = cg(t); d.pose(root=T(-c) @ X); J = m.joints(e["sep"] + t); J.pop("rover"); L.set(J, off=(0, 0, -gz)); bpy.context.scene.frame_set(i + 10); A, B = at(tm(s - 0.5 / FPS)), at(tm(s + 0.5 / FPS))
+        for q in en: S.keyed(q, i + 10, A, B)
+        u = ease(np.clip((s - 1.4) / 3.6, 0, 1)); a = math.radians(float(OPT.get("a0", -17)) - 80 * u - 1.6 * s); h = (c[2] - gz) / 1000; z = max(0.075 - 0.085 * u, 0.07 - h); k = 0.62; cam_key(cam, (k * math.cos(a), k * math.sin(a), z), (-0.035 - 0.05 * (1 - u), 0, 0.02 * (1 - u)), 46 + 10 * u, (0, 0, 0)); q = line - c; rp.set(clean_rope(q), q[33])
+    return fr
+
+
 # ----------------------------------------------------------------
 def project(cam, p, W, H):
     """metres -> pixels from the top left"""

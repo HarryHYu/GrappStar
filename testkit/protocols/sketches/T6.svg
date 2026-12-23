@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="248" viewBox="0 0 328 248" font-family="Arial, Liberation Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="4.0" y="16.0" font-size="11.6" text-anchor="start" font-weight="bold">A: lift a bottle</text>
+<polygon points="12.0,68.0 148.0,68.0 148.0,60.0 12.0,60.0" fill="#ebebeb" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polyline points="24.0,68.0 24.0,104.0" fill="none" stroke="#000" stroke-width="2.40" stroke-linejoin="round"/>
+<polyline points="132.0,68.0 132.0,104.0" fill="none" stroke="#000" stroke-width="2.40" stroke-linejoin="round"/>
+<circle cx="52.0" cy="48.0" r="11.2" fill="#ffffff" stroke="#000" stroke-width="1.40"/>
+<circle cx="52.0" cy="48.0" r="2.4" fill="#000000" stroke="#000" stroke-width="1.40"/>
+<polyline points="52.0,48.0 36.0,34.0" fill="none" stroke="#000" stroke-width="2.40" stroke-linejoin="round"/>
+<polyline points="52.0,36.8 152.0,58.4" fill="none" stroke="#000" stroke-width="1.60" stroke-linejoin="round"/>
+<polyline points="152.0,58.4 152.0,88.0" fill="none" stroke="#000" stroke-width="1.60" stroke-linejoin="round"/>
+<polygon points="142.8,130.0 161.2,130.0 161.2,101.0 155.1,92.2 155.1,86.0 148.9,86.0 148.9,92.2 142.8,101.0" fill="#ebebeb" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polyline points="176.0,124.0 176.0,96.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="176.0,96.0 173.5,103.6 178.5,103.6" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<text x="184.0" y="114.0" font-size="11.6" text-anchor="start">nobody's feet under it</text>
+<text x="4.0" y="152.0" font-size="11.6" text-anchor="start" font-weight="bold">C: scale against the screen</text>
+<polyline points="8.0,224.0 320.0,224.0" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polyline points="12.0,224.0 5.6,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="24.8,224.0 18.4,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="37.6,224.0 31.2,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="50.4,224.0 44.0,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="63.2,224.0 56.8,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="76.0,224.0 69.6,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="88.8,224.0 82.4,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="101.6,224.0 95.2,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="114.4,224.0 108.0,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="127.2,224.0 120.8,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="140.0,224.0 133.6,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="152.8,224.0 146.4,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="165.6,224.0 159.2,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="178.4,224.0 172.0,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="191.2,224.0 184.8,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="204.0,224.0 197.6,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="216.8,224.0 210.4,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="229.6,224.0 223.2,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="242.4,224.0 236.0,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="255.2,224.0 248.8,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="268.0,224.0 261.6,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="280.8,224.0 274.4,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="293.6,224.0 287.2,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="306.4,224.0 300.0,231.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polygon points="16.0,224.0 56.0,224.0 56.0,208.0 16.0,208.0" fill="#ebebeb" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<circle cx="36.0" cy="196.8" r="11.2" fill="#ffffff" stroke="#000" stroke-width="1.40"/>
+<polyline points="36.0,185.6 148.0,197.6" fill="none" stroke="#000" stroke-width="1.60" stroke-linejoin="round"/>
+<polyline points="197.6,198.4 208.0,198.4" fill="none" stroke="#000" stroke-width="1.60" stroke-linejoin="round"/>
+<polyline points="148.0,198.0 156.8,198.0" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polygon points="156.8,206.8 188.0,206.8 188.0,189.2 156.8,189.2" fill="#ffffff" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="164.0,202.4 180.8,202.4 180.8,193.6 164.0,193.6" fill="#d9d9d9" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="188.0,204.4 197.6,204.4 197.6,191.6 188.0,191.6" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polyline points="208.0,198.4 212.0,204.8 219.2,192.0 226.4,204.8 233.6,192.0 240.8,204.8 248.0,192.0 255.2,204.8 262.4,192.0 269.6,198.4" fill="none" stroke="#000" stroke-width="1.60" stroke-linejoin="round"/>
+<polyline points="269.6,198.4 284.0,198.4" fill="none" stroke="#000" stroke-width="1.60" stroke-linejoin="round"/>
+<polygon points="284.0,224.0 296.0,224.0 296.0,168.0 284.0,168.0" fill="#bfbfbf" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<text x="238.0" y="182.4" font-size="11.6" text-anchor="middle">bungee</text>
+<text x="290.0" y="164.0" font-size="11.6" text-anchor="middle">post</text>
+<text x="172.0" y="182.4" font-size="11.6" text-anchor="middle">scale</text>
+<text x="88.0" y="179.2" font-size="11.6" text-anchor="middle">5 m</text>
+</svg>

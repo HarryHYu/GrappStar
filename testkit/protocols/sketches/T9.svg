@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="248" viewBox="0 0 328 248" font-family="Arial, Liberation Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<polyline points="8.0,128.0 320.0,128.0" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polyline points="12.0,128.0 5.6,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="24.8,128.0 18.4,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="37.6,128.0 31.2,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="50.4,128.0 44.0,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="63.2,128.0 56.8,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="76.0,128.0 69.6,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="88.8,128.0 82.4,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="101.6,128.0 95.2,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="114.4,128.0 108.0,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="127.2,128.0 120.8,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="140.0,128.0 133.6,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="152.8,128.0 146.4,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="165.6,128.0 159.2,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="178.4,128.0 172.0,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="191.2,128.0 184.8,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="204.0,128.0 197.6,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="216.8,128.0 210.4,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="229.6,128.0 223.2,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="242.4,128.0 236.0,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="255.2,128.0 248.8,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="268.0,128.0 261.6,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="280.8,128.0 274.4,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="293.6,128.0 287.2,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="306.4,128.0 300.0,135.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polygon points="228.0,212.0 248.0,212.0 248.0,44.0 228.0,44.0" fill="#e0e0e0" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polyline points="228.0,128.0 248.0,128.0" fill="none" stroke="#000" stroke-width="3.60" stroke-linejoin="round"/>
+<polyline points="228.0,122.4 96.0,122.4" fill="none" stroke="#000" stroke-width="1.80" stroke-linejoin="round"/>
+<polygon points="225.6,125.6 250.4,125.6 250.4,119.2 225.6,119.2" fill="#4c4c4c" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="96.0,122.4 87.2,122.4" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polygon points="87.2,113.6 56.0,113.6 56.0,131.2 87.2,131.2" fill="#ffffff" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="80.0,118.0 63.2,118.0 63.2,126.8 80.0,126.8" fill="#d9d9d9" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="56.0,116.0 46.4,116.0 46.4,128.8 56.0,128.8" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polyline points="92.0,92.0 36.0,92.0" fill="none" stroke="#000" stroke-width="2.80" stroke-linejoin="round"/>
+<polygon points="36.0,92.0 43.6,94.5 43.6,89.5" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<text x="12.0" y="78.0" font-size="11.6" text-anchor="start">pull level and slowly</text>
+<text x="72.0" y="150.0" font-size="11.6" text-anchor="start">loop right at the ground</text>
+<polyline points="200.0,142.0 225.6,124.4" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="268.0,212.0 268.0,128.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="268.0,128.0 266.0,134.1 270.0,134.1" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<polygon points="268.0,212.0 270.0,205.9 266.0,205.9" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<text x="276.0" y="174.0" font-size="11.6" text-anchor="start">100 mm</text>
+<polyline points="200.0,60.0 228.0,60.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="228.0,60.0 222.7,58.2 222.7,61.8" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<polyline points="276.0,60.0 248.0,60.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="248.0,60.0 253.3,61.8 253.3,58.2" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<text x="260.0" y="46.0" font-size="11.6" text-anchor="start">20 mm thick</text>
+<polyline points="228.0,212.0 184.0,212.0" fill="none" stroke="#000" stroke-width="1.00" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="120.0" y="216.8" font-size="11.6" text-anchor="start">flat end</text>
+<text x="4.0" y="22.0" font-size="11.6" text-anchor="start">A round wooden stick, upright in the ground</text>
+</svg>

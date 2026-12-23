@@ -1,0 +1,107 @@
+# Test kit: real numbers in one weekend
+
+Nothing of the present dart and launcher has been measured yet. Every number in this project is calculated. This kit changes that with things found at home: luggage scale, kitchen scale, bottles, tape measure, phone, bucket, a wooden stick. Nothing has to be bought.
+
+## What is in here
+
+| File | What for |
+|---|---|
+| `protocols/ALL_SHEETS.pdf` | all ten tests to print, both sides: front what to do, back the table for your pen |
+| `protocols/T0...T9` | the same one by one, as PDF and as text |
+| `enter.html` | page for the phone: type the numbers, it looks for typing mistakes, keeps them, saves CSV and JSON. No internet needed |
+| `templates/` | empty CSV tables, if you like a spreadsheet better. `COLUMNS.md` explains every column |
+| `data/` | here go the real numbers, and nothing else |
+| `analyse.py` | does the sums, compares with the prediction, fills tables 11.4 and 11.5 of the report, draws figures |
+| `tests/` | checks of the program. The numbers in `tests/made_up` are invented. Never use them |
+
+## Which test first
+
+In this order. The times are guesses, nobody has done the tests yet.
+
+| Test | Question | Time | Possible now? |
+|---|---|---|---|
+| T0 | Are scale and phone right? | 1 hour | **yes, today** |
+| T8 | How stiff are the springs? | 1.5 hours | **yes, when the springs are in your hand** |
+| T7 | What soil is it? | 1 hour a soil, the jar stands 2 days | **yes, today** |
+| T9 | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
+| T1 part A | Does one drill bite? | 45 minutes a soil | **yes, with one plastic drill and one motor** |
+| T1 part B | Does the whole dart drill in? | 1 hour a soil | when the plastic (PLA) dart is wired and has passed its bench test |
+| T2 | How hard can you pull? | 1.5 hours a soil | same. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
+| T3 | Does it turn upright? | 1.5 hours | same, laid down by hand |
+| T6 part A | What does the winch lift by hand? | half an hour | when the winch of the launcher is built |
+| T6 parts B and C | How fast, and what does the current say? | 2.5 hours | motor side built and bench tested. C needs springs, so also the answer about the law |
+| T4 and T5 | How far, how fast? | 2 hours, and 1 hour for the films | launcher built, its tests without springs passed, written answer about the law, an adult there. PLA is right for 1 spring |
+
+**Not possible in PLA:** pulls over 4 kg, so the full number in settled soil, and shots with 2 or 3 springs. Both need the strong black parts.
+
+## The predictions, fixed before the first pull
+
+| Ground | The dart should hold | The stick of T9 should hold |
+|---|---|---|
+| dug bed | 17 N, likely 10 to 28 N (1.7 kg) | 19 to 45 N |
+| settled moist soil | 38 N, likely 20 to 60 N (3.9 kg) | 64 to 130 N |
+| dry sand | 6 N, likely 3 to 14 N (0.6 kg) | 3 to 14 N |
+| damp sand | 14 N, likely 8 to 25 N (1.4 kg) | 22 to 48 N |
+| hard lawn | no single number, 10 to 60 N, the drills may stop half way | 150 to 340 N |
+| dry hard ground, gravel | no number, the drills may not bite | no number |
+
+These results would prove the sums wrong: a dug bed over 35 N, settled soil under 20 N, dry sand 16 N or more. `analyse.py` says so by itself. A wrong prediction is a good result too. Do not change the prediction afterwards.
+
+## A weekend without the dart (possible now)
+
+1. **Friday evening:** jars for two or three soils (T7), scale and phone (T0).
+2. **Saturday:** T9 and the rest of T7 in every soil you have. One drill and one motor ready? T1 part A beside it. Springs there? T8.
+3. **Sunday:** T9 once more in the same soils, that shows how much a day changes. Read the jars. Type in, run the program.
+
+Then you have measured soils, and a prediction for the dart made from your own ground. Put these files into the project before the first pull with the dart. The date then shows that the prediction came first.
+
+## A weekend with the dart (wired and bench tested)
+
+1. **Friday evening:** jars, T0, charge both batteries, print the sheets, weigh the dart.
+2. **Saturday, soil 1, the dug bed:** T7, 5 stick pulls, T1 part B, T2, 5 stick pulls. Every dart that is well drilled in after T1 can be pulled for T2 at once, that saves an hour. After it T3 on the same bed.
+3. **Sunday, soil 2, sand:** the same without T3. Dry the soil in the oven, read the jars, type in, run the program.
+
+Too much for one weekend? Leave out the side rows of T2 first, then T3. Never leave out T0, T7 and T9: without them nobody can repeat your pulls.
+
+## Safety that counts for every test
+
+- **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
+- PLA dart: never over 4 kg.
+- Never stand in line with a rope that is pulled. Glasses for springs and sticks.
+- No spring on the launcher before the written answer about the law and an adult beside you.
+
+## Type the numbers in
+
+Open `enter.html` on the phone or on a laptop. The numbers stay in that browser. Save the JSON file every evening and put it into `data/`. On an iPhone a page opened from the Files app may show up but not work. Then use a laptop, or open the page from a website.
+
+## Do the sums
+
+```
+python3 testkit/analyse.py                     tables, needs numpy
+kedge/.venv/bin/python testkit/analyse.py      tables and figures
+```
+
+It writes `testkit/results/RESULTS.md`. Read "Look at these" first: there it names every line that it could not use.
+
+## What makes it good enough to publish
+
+- Every try is written down, also the bad ones. A try left out has a reason.
+- The number of tries was fixed before. Nobody stops early because it looks good.
+- A coin decides which anchor comes next.
+- The prediction was there before the first pull.
+- Raw files, films and soil sheets are kept and shown.
+- The text says what was not tested: other soils, slopes, rain, roots.
+
+More about it in `docs/competitions/PUBLISHING.md`.
+
+## For whoever changes the kit
+
+Words: `protocols/*.md` above the mark. Columns: `schema.json`. Paper tables: `tools/make_sheets.py`. Phone page: `tools/enter_page.html`. Then:
+
+```
+kedge/.venv/bin/python testkit/tools/make_sheets.py
+cd testkit && ../kedge/.venv/bin/python -m pytest -q tests
+NODE_PATH=$(npm root -g) node testkit/tests/enter_page_test.js
+```
+
+The predictions stand in `MODEL` at the top of `analyse.py`. A test checks that the sheets say the same.

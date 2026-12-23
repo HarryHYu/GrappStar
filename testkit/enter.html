@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrappStar test kit: type the numbers in</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font:17px/1.4 Arial,"Liberation Sans",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:22px;line-height:1.25;margin:6px 0 4px}
+h2{font-size:19px;line-height:1.3;margin:22px 0 8px}
+p{margin:6px 0}
+.small{font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:48px;padding:8px 14px;border:1px solid #000;border-radius:6px;background:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #0b57d0;outline-offset:1px}
+.main{width:100%;min-height:54px;background:#000;color:#fff;font-weight:bold}
+.on{background:#000;color:#fff}
+.tests button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;margin:0 0 8px}
+.tests .n{white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1 1 auto}
+.parts button{flex:1 1 100%;text-align:left}
+.f{margin:0 0 14px}
+.f label,.f .lab{display:block;margin:0 0 4px}
+.f .opt{font-size:15px;font-weight:normal;font-style:italic}
+.f .help{font-size:15px;margin:2px 0 4px}
+.in{display:flex;align-items:center;gap:8px}
+.in input,.in select,textarea{flex:1 1 0;min-width:0;width:100%;height:48px;padding:6px 10px;border:1px solid #000;border-radius:6px;background:#fff}
+.in .u{min-width:34px}
+.in .sign{flex:0 0 58px;padding:8px 4px}
+.bad input,.bad select{border:3px solid #b3261e}
+.msg{color:#b3261e;font-weight:bold;margin:4px 0 0}
+.box{border:1px solid #000;border-radius:6px;padding:10px 12px;margin:10px 0}
+.warn{border-width:3px}
+.calc{font-weight:bold;margin:0 0 12px}
+details{border:1px solid #000;border-radius:6px;padding:0 12px;margin:10px 0}
+summary{min-height:48px;padding:12px 0;font-weight:bold;cursor:pointer}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{border-top:1px solid #000;padding:8px 0}
+ul.list li:last-child{border-bottom:1px solid #000}
+ul.list .row{margin-top:6px}
+.out{text-decoration:line-through}
+textarea{height:180px;font-size:14px;white-space:pre;overflow:auto}
+</style>
+</head>
+<body>
+<main>
+<h1 id="top">Type the numbers in</h1>
+<p id="store" class="small" role="status"></p>
+<div id="app"></div>
+</main>
+<script>
+"use strict";
+var SCHEMA = {"version":1,"note":"One list of columns for the CSV templates, for enter.html and for analyse.py. After a change run tools/make_sheets.py.","tests":[{"id":"T0","file":"T0_check_tools","title":"Check your scale, your phone and the mass","parts":[["scale","A scale against known masses"],["phone","The phone's clock with a falling ball"],["mass","Mass of the dart"]],"series":{"scale":[["which_scale"],12],"phone":[["fps"],5],"mass":[["item"],3]},"columns":[{"name":"date","label":"Date","unit":"","type":"date","scope":"same","required":true},{"name":"place","label":"Place","unit":"","type":"text","scope":"same","help":"For example: back garden, bed by the fence. No street, no names."},{"name":"which_scale","label":"Which scale","unit":"","type":"pick","scope":"same","choices":[["luggage","luggage scale"],["kitchen","kitchen scale"]],"parts":["scale"],"required":true},{"name":"fps","label":"Pictures a second, as set on the phone","unit":"1/s","type":"number","scope":"same","min":20,"max":2000,"usual_min":100,"usual_max":480,"parts":["phone"],"required":true},{"name":"item","label":"What is weighed","unit":"","type":"pick","scope":"same","choices":[["dart","dart, ready to fly, no rope"],["dummy","dummy"],["plain","plain anchor to compare"]],"parts":["mass"],"required":true},{"name":"nr","label":"Number of this try","unit":"","type":"whole","scope":"try","min":1,"max":999,"required":true},{"name":"true_kg","label":"True mass","unit":"kg","type":"number","scope":"try","min":0,"max":30,"usual_min":0,"usual_max":11,"parts":["scale"],"required":true},{"name":"shown_kg","label":"The scale shows","unit":"kg","type":"number","scope":"try","min":0,"max":50,"usual_min":0,"usual_max":11.5,"parts":["scale"],"required":true},{"name":"start_cm","label":"Lower edge of the ball at the start","unit":"cm","type":"number","scope":"try","min":20,"max":400,"usual_min":50,"usual_max":200,"parts":["phone"],"required":true,"keep":true,"default":"100"},{"name":"mark_cm","label":"Mark where the counting starts","unit":"cm","type":"number","scope":"try","min":5,"max":390,"usual_min":40,"usual_max":190,"parts":["phone"],"required":true,"keep":true,"default":"90"},{"name":"frames","label":"Pictures from the mark to the floor","unit":"","type":"whole","scope":"try","min":3,"max":3000,"usual_min":15,"usual_max":300,"parts":["phone"],"required":true},{"name":"mass_g","label":"Mass","unit":"g","type":"number","scope":"try","min":5,"max":5000,"usual_min":150,"usual_max":400,"parts":["mass"],"required":true},{"name":"film","label":"Name or time of the film","unit":"","type":"text","scope":"try"},{"name":"note","label":"Note","unit":"","type":"text","scope":"try"},{"name":"left_out","label":"Leave this try out of the sums?","unit":"","type":"pick","scope":"try","choices":[["no","no"],["yes","yes"]],"default":"no","help":"Only for a mistake in the test itself, never because the number looks bad."},{"name":"why_left_out","label":"Why left out","unit":"","type":"text","scope":"try"},{"name":"odd_ok","label":"Strange number, looked at twice","unit":"","type":"hidden","scope":"try"},{"name":"row_id","label":"","unit":"","type":"hidden","scope":"try"}]},{"id":"T1","file":"T1_drill_bite","title":"Do the drills bite?","parts":[["hand","One drill in your hand"],["dart","The whole dart"]],"series":{"hand":[["soil_no","lean_deg","push_g"],5],"dart":[["soil_no","pull_g"],10]},"number_by":{"dart":["soil_no"]},"columns":[{"name":"date","label":"Date","unit":"","type":"date","scope":"same","required":true},{"name":"place","label":"Place","unit":"","type":"text","scope":"same","help":"For example: back garden, bed by the fence. No street, no names."},{"name":"soil_no","label":"Soil number, the same number as in T7","unit":"","type":"whole","scope":"same","min":1,"max":99,"required":true},{"name":"soil_kind","label":"Which soil","unit":"","type":"pick","scope":"same","choices":[["bed_dug","dug bed: loose, dug not long ago"],["loam_settled","settled soil: moist, not dug for months"],["sand_dry","dry sand: runs through the fingers"],["sand_damp","damp sand: a ball of it holds"],["lawn_hard","hard lawn: firm, full of roots"],["ground_dry","dry hard ground or gravel"],["other","other, see note"]],"required":true},{"name":"lean_deg","label":"Drill against the ground, 0 is flat","unit":"deg","type":"number","scope":"same","min":0,"max":90,"usual_min":20,"usual_max":60,"parts":["hand"],"required":true,"default":"45"},{"name":"push_g","label":"Push of your hand","unit":"g","type":"number","scope":"same","min":0,"max":3000,"usual_min":10,"usual_max":500,"parts":["hand"],"required":true},{"name":"pull_g","label":"Pull on the rope, 0 is slack","unit":"g","type":"number","scope":"same","min":0,"max":4000,"usual_min":0,"usual_max":1000,"parts":["dart"],"required":true},{"name":"nr","label":"Number of this try","unit":"","type":"whole","scope":"try","min":1,"max":999,"required":true},{"name":"went_in","label":"Did it go in?","unit":"","type":"pick","scope":"try","choices":[["yes","yes"],["no","no"]],"required":true,"help":"One drill: yes means it pulls itself in within 5 seconds, without more push. Whole dart: yes means both drills 40 mm deep and ANCHORED."},{"name":"seconds","label":"Seconds until it went in, or until you gave up","unit":"s","type":"number","scope":"try","min":0,"max":300,"usual_min":1,"usual_max":60},{"name":"depth_mm","label":"How deep, along the drill","unit":"mm","type":"number","scope":"try","min":0,"max":150,"usual_min":0,"usual_max":94},{"name":"tip","label":"What the tip did","unit":"","type":"pick","scope":"try","choices":[["bites","bites"],["wanders","wanders"],["digs","only digs a hole"]]},{"name":"creep_mm","label":"The dart crept back","unit":"mm","type":"number","scope":"try","min":0,"max":1000,"usual_min":0,"usual_max":200,"parts":["dart"]},{"name":"film","label":"Name or time of the film","unit":"","type":"text","scope":"try"},{"name":"note","label":"Note","unit":"","type":"text","scope":"try"},{"name":"left_out","label":"Leave this try out of the sums?","unit":"","type":"pick","scope":"try","choices":[["no","no"],["yes","yes"]],"default":"no","help":"Only for a mistake in the test itself, never because the number looks bad."},{"name":"why_left_out","label":"Why left out","unit":"","type":"text","scope":"try"},{"name":"odd_ok","label":"Strange number, looked at twice","unit":"","type":"hidden","scope":"try"},{"name":"row_id","label":"","unit":"","type":"hidden","scope":"try"}]},{"id":"T2","file":"T2_pull_out","title":"How hard can you pull before the dart moves?","parts":[],"series":{"":[["soil_no","anchor","leg","rope_height_cm"],10]},"columns":[{"name":"date","label":"Date","unit":"","type":"date","scope":"same","required":true},{"name":"place","label":"Place","unit":"","type":"text","scope":"same","help":"For example: back garden, bed by the fence. No street, no names."},{"name":"soil_no","label":"Soil number, the same number as in T7","unit":"","type":"whole","scope":"same","min":1,"max":99,"required":true},{"name":"soil_kind","label":"Which soil","unit":"","type":"pick","scope":"same","choices":[["bed_dug","dug bed: loose, dug not long ago"],["loam_settled","settled soil: moist, not dug for months"],["sand_dry","dry sand: runs through the fingers"],["sand_damp","damp sand: a ball of it holds"],["lawn_hard","hard lawn: firm, full of roots"],["ground_dry","dry hard ground or gravel"],["other","other, see note"]],"required":true},{"name":"anchor","label":"Which anchor","unit":"","type":"pick","scope":"same","choices":[["dart","the dart, drilled in"],["plain","plain anchor of the same mass"]],"required":true},{"name":"leg","label":"The dart's leg","unit":"","type":"pick","scope":"same","choices":[["on","on, folded on its back"],["off","taken off"],["none","plain anchor, has no leg"]],"required":true},{"name":"rope_height_cm","label":"Height of the scale's hook above the ground","unit":"cm","type":"number","scope":"same","min":0,"max":250,"usual_min":20,"usual_max":160,"required":true,"default":"40"},{"name":"rope_dist_cm","label":"From the hook to the dart, along the ground","unit":"cm","type":"number","scope":"same","min":50,"max":1500,"usual_min":200,"usual_max":400,"required":true,"default":"300"},{"name":"limit_kg","label":"Your limit: 4 for the PLA dart, 8 for the strong one","unit":"kg","type":"number","scope":"same","min":1,"max":8,"usual_min":4,"usual_max":8,"required":true,"default":"4"},{"name":"nr","label":"Number of this try","unit":"","type":"whole","scope":"try","min":1,"max":999,"required":true},{"name":"depth_mm","label":"Drills in the ground before the pull","unit":"mm","type":"number","scope":"try","min":0,"max":150,"usual_min":20,"usual_max":94},{"name":"peak_kg","label":"Highest number on the scale","unit":"kg","type":"number","scope":"try","min":0,"max":12,"usual_min":0.2,"usual_max":8.2,"required_unless":["stopped_by","not_in","arms_short"]},{"name":"stopped_by","label":"What ended the pull","unit":"","type":"pick","scope":"try","choices":[["nose_up","the nose came up first, then it let go"],["slid","it slid back flat"],["limit","it held, I stopped at the limit"],["broke","something broke or slipped in the dart"],["arms_short","arms not fully down on their stops, no pull"],["not_in","the drills never went in, no pull"]],"required":true},{"name":"slide_mm","label":"How far it had moved","unit":"mm","type":"number","scope":"try","min":0,"max":3000,"usual_min":0,"usual_max":200},{"name":"came_free","label":"Did it unscrew itself afterwards?","unit":"","type":"pick","scope":"try","choices":[["yes","yes"],["no","no"],["not_tried","not tried"]]},{"name":"film","label":"Name or time of the film","unit":"","type":"text","scope":"try"},{"name":"note","label":"Note","unit":"","type":"text","scope":"try"},{"name":"left_out","label":"Leave this try out of the sums?","unit":"","type":"pick","scope":"try","choices":[["no","no"],["yes","yes"]],"default":"no","help":"Only for a mistake in the test itself, never because the number looks bad."},{"name":"why_left_out","label":"Why left out","unit":"","type":"text","scope":"try"},{"name":"odd_ok","label":"Strange number, looked at twice","unit":"","type":"hidden","scope":"try"},{"name":"row_id","label":"","unit":"","type":"hidden","scope":"try"}]},{"id":"T3","file":"T3_righting","title":"Does it turn itself upright?","parts":[],"series":{"":[["start","how"],5]},"number_by":{"":["how"]},"columns":[{"name":"date","label":"Date","unit":"","type":"date","scope":"same","required":true},{"name":"place","label":"Place","unit":"","type":"text","scope":"same","help":"For example: back garden, bed by the fence. No street, no names."},{"name":"soil_no","label":"Soil number, the same number as in T7","unit":"","type":"whole","scope":"same","min":1,"max":99,"required":true},{"name":"soil_kind","label":"Which soil","unit":"","type":"pick","scope":"same","choices":[["bed_dug","dug bed: loose, dug not long ago"],["loam_settled","settled soil: moist, not dug for months"],["sand_dry","dry sand: runs through the fingers"],["sand_damp","damp sand: a ball of it holds"],["lawn_hard","hard lawn: firm, full of roots"],["ground_dry","dry hard ground or gravel"],["other","other, see note"]],"required":true},{"name":"how","label":"How it got there","unit":"","type":"pick","scope":"same","choices":[["placed","laid down by hand"],["launched","landed after a real shot"]],"required":true},{"name":"nr","label":"Number of this try","unit":"","type":"whole","scope":"try","min":1,"max":999,"required":true},{"name":"start","label":"Start position","unit":"","type":"pick","scope":"try","choices":[["belly","1 on its belly"],["lean","2 leaning on the left drill arm"],["left","3 on its left side"],["right","4 on its right side"],["back","5 on its back"],["back_slope","6 on its back, nose downhill"]],"required":true},{"name":"upright","label":"Upright at the end?","unit":"","type":"pick","scope":"try","choices":[["yes","yes"],["no","no"]],"required":true},{"name":"moves","label":"Righting moves (the web page counts them)","unit":"","type":"whole","scope":"try","min":0,"max":20,"usual_min":0,"usual_max":6},{"name":"upright_s","label":"Seconds until upright","unit":"s","type":"number","scope":"try","min":0,"max":300,"usual_min":0,"usual_max":40},{"name":"anchored","label":"Did it drill in after that?","unit":"","type":"pick","scope":"try","choices":[["yes","yes"],["no","no"],["not_tried","not tried"]]},{"name":"anchored_s","label":"Seconds until ANCHORED","unit":"s","type":"number","scope":"try","min":0,"max":600,"usual_min":5,"usual_max":200},{"name":"battery_v","label":"Battery on the web page","unit":"V","type":"number","scope":"try","min":5,"max":9,"usual_min":6.6,"usual_max":8.4},{"name":"film","label":"Name or time of the film","unit":"","type":"text","scope":"try"},{"name":"note","label":"Note","unit":"","type":"text","scope":"try"},{"name":"left_out","label":"Leave this try out of the sums?","unit":"","type":"pick","scope":"try","choices":[["no","no"],["yes","yes"]],"default":"no","help":"Only for a mistake in the test itself, never because the number looks bad."},{"name":"why_left_out","label":"Why left out","unit":"","type":"text","scope":"try"},{"name":"odd_ok","label":"Strange number, looked at twice","unit":"","type":"hidden","scope":"try"},{"name":"row_id","label":"","unit":"","type":"hidden","scope":"try"}]},{"id":"T4","file":"T4_distance","title":"How far, and how much scatter?","parts":[],"series":{"":[["springs","line","body"],10]},"columns":[{"name":"date","label":"Date","unit":"","type":"date","scope":"same","required":true},{"name":"place","label":"Place","unit":"","type":"text","scope":"same","help":"For example: back garden, bed by the fence. No street, no names."},{"name":"springs","label":"Springs","unit":"","type":"pick","scope":"same","choices":[["1","1"],["2","2"],["3","3"]],"required":true},{"name":"line","label":"Rope tied on?","unit":"","type":"pick","scope":"same","choices":[["yes","yes"],["no","no"]],"required":true},{"name":"body","label":"What flies","unit":"","type":"pick","scope":"same","choices":[["dummy","dummy"],["dart","dart"]],"required":true},{"name":"rail_deg","label":"Angle of the rail, measured with the phone","unit":"deg","type":"number","scope":"same","min":10,"max":80,"usual_min":30,"usual_max":38,"default":"34","required":true},{"name":"start_height_cm","label":"Middle of the dummy above the ground, sled at the front","unit":"cm","type":"number","scope":"same","min":5,"max":200,"usual_min":25,"usual_max":60,"required":true},{"name":"wind","label":"Wind (none, leaves move, branches move)","unit":"","type":"text","scope":"same"},{"name":"nr","label":"Number of this try","unit":"","type":"whole","scope":"try","min":1,"max":999,"required":true},{"name":"distance_cm","label":"From the front edge of the deck to the first touch","unit":"cm","type":"number","scope":"try","min":10,"max":1500,"usual_min":120,"usual_max":700,"required":true},{"name":"side_cm","label":"Beside the middle line, right is plus, left is minus","unit":"cm","type":"number","scope":"try","min":-400,"max":400,"usual_min":-40,"usual_max":40,"required":true},{"name":"nose_first","label":"Did it land nose first?","unit":"","type":"pick","scope":"try","choices":[["yes","yes"],["no","no"],["unsure","cannot tell"]]},{"name":"damage","label":"Anything cracked or loose?","unit":"","type":"pick","scope":"try","choices":[["yes","yes"],["no","no"]]},{"name":"film","label":"Name or time of the film","unit":"","type":"text","scope":"try"},{"name":"note","label":"Note","unit":"","type":"text","scope":"try"},{"name":"left_out","label":"Leave this try out of the sums?","unit":"","type":"pick","scope":"try","choices":[["no","no"],["yes","yes"]],"default":"no","help":"Only for a mistake in the test itself, never because the number looks bad."},{"name":"why_left_out","label":"Why left out","unit":"","type":"text","scope":"try"},{"name":"odd_ok","label":"Strange number, looked at twice","unit":"","type":"hidden","scope":"try"},{"name":"row_id","label":"","unit":"","type":"hidden","scope":"try"}]},{"id":"T5","file":"T5_speed","title":"How fast does it leave?","parts":[],"series":{"":[["springs","line","body"],10]},"columns":[{"name":"date","label":"Date","unit":"","type":"date","scope":"same","required":true},{"name":"place","label":"Place","unit":"","type":"text","scope":"same","help":"For example: back garden, bed by the fence. No street, no names."},{"name":"springs","label":"Springs","unit":"","type":"pick","scope":"same","choices":[["1","1"],["2","2"],["3","3"]],"required":true},{"name":"line","label":"Rope tied on?","unit":"","type":"pick","scope":"same","choices":[["yes","yes"],["no","no"]],"required":true},{"name":"body","label":"What flies","unit":"","type":"pick","scope":"same","choices":[["dummy","dummy"],["dart","dart"]],"required":true},{"name":"rail_deg","label":"Angle of the rail, measured with the phone","unit":"deg","type":"number","scope":"same","min":10,"max":80,"usual_min":30,"usual_max":38,"default":"34","required":true},{"name":"fps","label":"Pictures a second, as set on the phone","unit":"1/s","type":"number","scope":"same","min":20,"max":2000,"usual_min":100,"usual_max":480,"required":true},{"name":"nr","label":"Number of this try","unit":"","type":"whole","scope":"try","min":1,"max":999,"required":true},{"name":"f0","label":"Picture number when the nose passes 0 cm","unit":"","type":"whole","scope":"try","min":0,"max":1000000,"usual_min":0,"usual_max":20000,"required":true},{"name":"f10","label":"Picture number when the nose passes 10 cm","unit":"","type":"whole","scope":"try","min":0,"max":1000000,"usual_min":0,"usual_max":20000,"required":false},{"name":"f20","label":"Picture number when the nose passes 20 cm","unit":"","type":"whole","scope":"try","min":0,"max":1000000,"usual_min":0,"usual_max":20000,"required":false},{"name":"f30","label":"Picture number when the nose passes 30 cm","unit":"","type":"whole","scope":"try","min":0,"max":1000000,"usual_min":0,"usual_max":20000,"required":false},{"name":"f40","label":"Picture number when the nose passes 40 cm","unit":"","type":"whole","scope":"try","min":0,"max":1000000,"usual_min":0,"usual_max":20000,"required":false},{"name":"f50","label":"Picture number when the nose passes 50 cm","unit":"","type":"whole","scope":"try","min":0,"max":1000000,"usual_min":0,"usual_max":20000,"required":true},{"name":"film","label":"Name or time of the film","unit":"","type":"text","scope":"try"},{"name":"note","label":"Note","unit":"","type":"text","scope":"try"},{"name":"left_out","label":"Leave this try out of the sums?","unit":"","type":"pick","scope":"try","choices":[["no","no"],["yes","yes"]],"default":"no","help":"Only for a mistake in the test itself, never because the number looks bad."},{"name":"why_left_out","label":"Why left out","unit":"","type":"text","scope":"try"},{"name":"odd_ok","label":"Strange number, looked at twice","unit":"","type":"hidden","scope":"try"},{"name":"row_id","label":"","unit":"","type":"hidden","scope":"try"}]},{"id":"T6","file":"T6_winch","title":"How strong and how fast is the winch?","parts":[["lift","By hand crank: what it lifts"],["speed","With the motor: how fast"],["pull","With the motor: scale against current"]],"series":{"lift":[["load_kg"],3],"speed":[["load_kg"],3],"pull":[[],30]},"columns":[{"name":"date","label":"Date","unit":"","type":"date","scope":"same","required":true},{"name":"place","label":"Place","unit":"","type":"text","scope":"same","help":"For example: back garden, bed by the fence. No street, no names."},{"name":"rope_on_drum_m","label":"Rope on the drum","unit":"m","type":"number","scope":"same","min":0,"max":12,"usual_min":0.5,"usual_max":9,"required":true},{"name":"free_a","label":"Current with a loose rope","unit":"A","type":"number","scope":"same","min":0,"max":8,"usual_min":1,"usual_max":3,"parts":["pull"],"required":true},{"name":"nr","label":"Number of this try","unit":"","type":"whole","scope":"try","min":1,"max":999,"required":true},{"name":"load_kg","label":"Load on the rope (the bottle, or what the scale shows)","unit":"kg","type":"number","scope":"try","min":0,"max":4,"usual_min":0,"usual_max":3,"parts":["lift","speed"],"required":true},{"name":"lifted","label":"Lifted 20 cm without a slip?","unit":"","type":"pick","scope":"try","choices":[["yes","yes"],["no","no"]],"parts":["lift"],"required":true},{"name":"distance_cm","label":"Rope wound in","unit":"cm","type":"number","scope":"try","min":10,"max":1000,"usual_min":50,"usual_max":300,"parts":["speed"],"required":true},{"name":"seconds","label":"Seconds for it","unit":"s","type":"number","scope":"try","min":0.5,"max":600,"usual_min":5,"usual_max":60,"parts":["speed"],"required":true},{"name":"amps","label":"Current at the limit","unit":"A","type":"number","scope":"try","min":0,"max":10,"usual_min":1,"usual_max":5,"parts":["pull"],"required":true},{"name":"shown_n","label":"Pull on the screen","unit":"N","type":"number","scope":"try","min":0,"max":60,"usual_min":5,"usual_max":40,"parts":["pull"]},{"name":"scale_kg","label":"The luggage scale shows","unit":"kg","type":"number","scope":"try","min":0,"max":6,"usual_min":0.5,"usual_max":4,"parts":["pull"],"required":true},{"name":"film","label":"Name or time of the film","unit":"","type":"text","scope":"try"},{"name":"note","label":"Note","unit":"","type":"text","scope":"try"},{"name":"left_out","label":"Leave this try out of the sums?","unit":"","type":"pick","scope":"try","choices":[["no","no"],["yes","yes"]],"default":"no","help":"Only for a mistake in the test itself, never because the number looks bad."},{"name":"why_left_out","label":"Why left out","unit":"","type":"text","scope":"try"},{"name":"odd_ok","label":"Strange number, looked at twice","unit":"","type":"hidden","scope":"try"},{"name":"row_id","label":"","unit":"","type":"hidden","scope":"try"}]},{"id":"T7","file":"T7_soil","title":"What soil is it?","parts":[],"series":{"":[["soil_no"],2]},"number_by":{"":[]},"columns":[{"name":"date","label":"Date","unit":"","type":"date","scope":"same","required":true},{"name":"place","label":"Place","unit":"","type":"text","scope":"same","help":"For example: back garden, bed by the fence. No street, no names."},{"name":"soil_no","label":"Soil number: 1, 2, 3, a new one for each ground","unit":"","type":"whole","scope":"try","min":1,"max":99,"required":true},{"name":"soil_kind","label":"Which soil","unit":"","type":"pick","scope":"try","choices":[["bed_dug","dug bed: loose, dug not long ago"],["loam_settled","settled soil: moist, not dug for months"],["sand_dry","dry sand: runs through the fingers"],["sand_damp","damp sand: a ball of it holds"],["lawn_hard","hard lawn: firm, full of roots"],["ground_dry","dry hard ground or gravel"],["other","other, see note"]],"required":true},{"name":"nr","label":"Number of this try","unit":"","type":"whole","scope":"try","min":1,"max":999,"required":true},{"name":"weather","label":"Weather, and days since rain","unit":"","type":"text","scope":"try"},{"name":"jar_total_mm","label":"Jar: all layers together, after 2 days","unit":"mm","type":"number","scope":"try","min":5,"max":400,"usual_min":20,"usual_max":150},{"name":"jar_sand_mm","label":"Jar: height after 1 minute (sand)","unit":"mm","type":"number","scope":"try","min":0,"max":400,"usual_min":0,"usual_max":150},{"name":"jar_silt_mm","label":"Jar: height after 2 hours (sand and silt)","unit":"mm","type":"number","scope":"try","min":0,"max":400,"usual_min":0,"usual_max":150},{"name":"tin_ml","label":"Tin: water that fills it to the brim","unit":"mL","type":"number","scope":"try","min":20,"max":5000,"usual_min":100,"usual_max":1000},{"name":"tin_g","label":"Tin: empty","unit":"g","type":"number","scope":"try","min":1,"max":3000,"usual_min":20,"usual_max":300},{"name":"wet_g","label":"Tin with the wet soil","unit":"g","type":"number","scope":"try","min":10,"max":10000,"usual_min":150,"usual_max":2500},{"name":"dry_g","label":"Tin with the dry soil","unit":"g","type":"number","scope":"try","min":10,"max":10000,"usual_min":120,"usual_max":2500},{"name":"rod_mm","label":"Rod: thickness","unit":"mm","type":"number","scope":"try","min":2,"max":50,"usual_min":6,"usual_max":12,"keep":true},{"name":"rod_g","label":"Rod with bottle: mass","unit":"g","type":"number","scope":"try","min":50,"max":5000,"usual_min":300,"usual_max":1500,"keep":true},{"name":"drop_cm","label":"Rod: tip above the ground","unit":"cm","type":"number","scope":"try","min":5,"max":200,"usual_min":30,"usual_max":100,"keep":true},{"name":"rod1_mm","label":"Rod: depth of drop 1","unit":"mm","type":"number","scope":"try","min":0,"max":800,"usual_min":5,"usual_max":300},{"name":"rod2_mm","label":"Rod: depth of drop 2","unit":"mm","type":"number","scope":"try","min":0,"max":800,"usual_min":5,"usual_max":300},{"name":"rod3_mm","label":"Rod: depth of drop 3","unit":"mm","type":"number","scope":"try","min":0,"max":800,"usual_min":5,"usual_max":300},{"name":"rod4_mm","label":"Rod: depth of drop 4","unit":"mm","type":"number","scope":"try","min":0,"max":800,"usual_min":5,"usual_max":300},{"name":"rod5_mm","label":"Rod: depth of drop 5","unit":"mm","type":"number","scope":"try","min":0,"max":800,"usual_min":5,"usual_max":300},{"name":"thumb","label":"Thumb test","unit":"","type":"pick","scope":"try","choices":[["fist","a fist goes in several cm"],["thumb_easy","the thumb goes in several cm, easily"],["thumb_push","the thumb goes in several cm with a push"],["thumb_dent","the thumb only makes a dent"],["nail","only the thumb nail marks it"],["hard","not even the nail"],["loose","it runs through the fingers"]]},{"name":"ribbon_mm","label":"Ribbon between the fingers, longest","unit":"mm","type":"number","scope":"try","min":0,"max":200,"usual_min":0,"usual_max":80},{"name":"film","label":"Name or time of the film","unit":"","type":"text","scope":"try"},{"name":"note","label":"Note","unit":"","type":"text","scope":"try"},{"name":"left_out","label":"Leave this try out of the sums?","unit":"","type":"pick","scope":"try","choices":[["no","no"],["yes","yes"]],"default":"no","help":"Only for a mistake in the test itself, never because the number looks bad."},{"name":"why_left_out","label":"Why left out","unit":"","type":"text","scope":"try"},{"name":"odd_ok","label":"Strange number, looked at twice","unit":"","type":"hidden","scope":"try"},{"name":"row_id","label":"","unit":"","type":"hidden","scope":"try"}]},{"id":"T8","file":"T8_springs","title":"How stiff are the springs?","parts":[],"series":{"":[["spring"],3]},"columns":[{"name":"date","label":"Date","unit":"","type":"date","scope":"same","required":true},{"name":"place","label":"Place","unit":"","type":"text","scope":"same","help":"For example: back garden, bed by the fence. No street, no names."},{"name":"kg1","label":"Load 1","unit":"kg","type":"number","scope":"same","min":0,"max":4,"usual_min":0.7,"usual_max":3.6,"required":true},{"name":"kg2","label":"Load 2","unit":"kg","type":"number","scope":"same","min":0,"max":4,"usual_min":0.7,"usual_max":3.6,"required":true},{"name":"kg3","label":"Load 3","unit":"kg","type":"number","scope":"same","min":0,"max":4,"usual_min":0.7,"usual_max":3.6,"required":true},{"name":"kg4","label":"Load 4","unit":"kg","type":"number","scope":"same","min":0,"max":4,"usual_min":0.7,"usual_max":3.6,"required":false},{"name":"kg5","label":"Load 5","unit":"kg","type":"number","scope":"same","min":0,"max":4,"usual_min":0.7,"usual_max":3.6,"required":false},{"name":"kg6","label":"Load 6","unit":"kg","type":"number","scope":"same","min":0,"max":4,"usual_min":0.7,"usual_max":3.6,"required":false},{"name":"nr","label":"Number of this try","unit":"","type":"whole","scope":"try","min":1,"max":999,"required":true},{"name":"spring","label":"Spring number (mark each with a dot of paint)","unit":"","type":"whole","scope":"try","min":1,"max":9,"usual_min":1,"usual_max":3,"required":true},{"name":"way","label":"This run","unit":"","type":"pick","scope":"try","choices":[["up","from light to heavy"],["down","from heavy to light"]],"required":true},{"name":"free_mm","label":"Length with nothing on it, hook to hook, outside","unit":"mm","type":"number","scope":"try","min":50,"max":400,"usual_min":155,"usual_max":175,"required":true,"keep":true},{"name":"mm1","label":"Length with load 1","unit":"mm","type":"number","scope":"try","min":50,"max":900,"usual_min":165,"usual_max":400,"required":true},{"name":"mm2","label":"Length with load 2","unit":"mm","type":"number","scope":"try","min":50,"max":900,"usual_min":165,"usual_max":400,"required":true},{"name":"mm3","label":"Length with load 3","unit":"mm","type":"number","scope":"try","min":50,"max":900,"usual_min":165,"usual_max":400,"required":true},{"name":"mm4","label":"Length with load 4","unit":"mm","type":"number","scope":"try","min":50,"max":900,"usual_min":165,"usual_max":400,"required":false},{"name":"mm5","label":"Length with load 5","unit":"mm","type":"number","scope":"try","min":50,"max":900,"usual_min":165,"usual_max":400,"required":false},{"name":"mm6","label":"Length with load 6","unit":"mm","type":"number","scope":"try","min":50,"max":900,"usual_min":165,"usual_max":400,"required":false},{"name":"film","label":"Name or time of the film","unit":"","type":"text","scope":"try"},{"name":"note","label":"Note","unit":"","type":"text","scope":"try"},{"name":"left_out","label":"Leave this try out of the sums?","unit":"","type":"pick","scope":"try","choices":[["no","no"],["yes","yes"]],"default":"no","help":"Only for a mistake in the test itself, never because the number looks bad."},{"name":"why_left_out","label":"Why left out","unit":"","type":"text","scope":"try"},{"name":"odd_ok","label":"Strange number, looked at twice","unit":"","type":"hidden","scope":"try"},{"name":"row_id","label":"","unit":"","type":"hidden","scope":"try"}]},{"id":"T9","file":"T9_stick","title":"How strong is the soil? The stick test","parts":[],"series":{"":[["soil_no"],10]},"columns":[{"name":"date","label":"Date","unit":"","type":"date","scope":"same","required":true},{"name":"place","label":"Place","unit":"","type":"text","scope":"same","help":"For example: back garden, bed by the fence. No street, no names."},{"name":"soil_no","label":"Soil number, the same number as in T7","unit":"","type":"whole","scope":"same","min":1,"max":99,"required":true},{"name":"soil_kind","label":"Which soil","unit":"","type":"pick","scope":"same","choices":[["bed_dug","dug bed: loose, dug not long ago"],["loam_settled","settled soil: moist, not dug for months"],["sand_dry","dry sand: runs through the fingers"],["sand_damp","damp sand: a ball of it holds"],["lawn_hard","hard lawn: firm, full of roots"],["ground_dry","dry hard ground or gravel"],["other","other, see note"]],"required":true},{"name":"stick_mm","label":"Stick: thickness","unit":"mm","type":"number","scope":"same","min":5,"max":60,"usual_min":18,"usual_max":28,"required":true},{"name":"deep_mm","label":"Stick: how deep in the ground","unit":"mm","type":"number","scope":"same","min":30,"max":400,"usual_min":95,"usual_max":105,"required":true,"default":"100"},{"name":"limit_kg","label":"Your limit","unit":"kg","type":"number","scope":"same","min":1,"max":40,"usual_min":10,"usual_max":20,"required":true,"default":"20"},{"name":"nr","label":"Number of this try","unit":"","type":"whole","scope":"try","min":1,"max":999,"required":true},{"name":"peak_kg","label":"Highest number on the scale","unit":"kg","type":"number","scope":"try","min":0,"max":45,"usual_min":0.2,"usual_max":20.5,"required":true},{"name":"stopped_by","label":"What ended the pull","unit":"","type":"pick","scope":"try","choices":[["moved","the stick tipped over"],["limit","it held, I stopped at the limit"]],"required":true},{"name":"film","label":"Name or time of the film","unit":"","type":"text","scope":"try"},{"name":"note","label":"Note","unit":"","type":"text","scope":"try"},{"name":"left_out","label":"Leave this try out of the sums?","unit":"","type":"pick","scope":"try","choices":[["no","no"],["yes","yes"]],"default":"no","help":"Only for a mistake in the test itself, never because the number looks bad."},{"name":"why_left_out","label":"Why left out","unit":"","type":"text","scope":"try"},{"name":"odd_ok","label":"Strange number, looked at twice","unit":"","type":"hidden","scope":"try"},{"name":"row_id","label":"","unit":"","type":"hidden","scope":"try"}]}]};
+var ORDER = ["T0", "T8", "T7", "T9", "T1", "T2", "T3", "T6", "T4", "T5"];
+var KEY = "grappstar_testkit_1", G = 9.81;
+var SHORT = { soil_no: "soil", spring: "spring", moves: "moves", frames: "pictures" };
+var END = { film: 1, note: 1, left_out: 1, why_left_out: 1 };
+var data = { rows: {}, same: {}, part: {} }, canStore = false, view = null, edit = null, sure = false, wide = {};
+var $app = document.getElementById("app"), $store = document.getElementById("store");
+
+/* ---- keeping the numbers on this phone */
+function load() {
+  try {
+    var s = window.localStorage.getItem(KEY);
+    if (s) { var d = JSON.parse(s); data.rows = d.rows || {}; data.same = d.same || {}; data.part = d.part || {}; }
+    window.localStorage.setItem(KEY + "_try", "1"); window.localStorage.removeItem(KEY + "_try");
+    canStore = true;
+  } catch (e) { canStore = false; }
+}
+function save() {
+  try { window.localStorage.setItem(KEY, JSON.stringify(data)); canStore = true; } catch (e) { canStore = false; }
+  status();
+}
+function total() { return SCHEMA.tests.reduce(function (a, t) { return a + rows(t.id).length; }, 0); }
+function status() {
+  $store.textContent = canStore ? total() + " tries are kept in this browser, also without internet. Save a file every evening all the same."
+    : "Careful: this browser does not keep the numbers. When you close the page they are gone. Save a file before you close it.";
+  $store.style.fontWeight = canStore ? "normal" : "bold";
+}
+window.addEventListener("beforeunload", function (e) { if (!canStore && total()) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---- small helpers */
+function test(id) { return SCHEMA.tests.filter(function (t) { return t.id === id; })[0]; }
+function rows(id) { return data.rows[id] || (data.rows[id] = []); }
+function el(tag, at, kids) {
+  var e = document.createElement(tag), k;
+  for (k in at || {}) {
+    if (k === "text") e.textContent = at[k];
+    else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), at[k]);
+    else if (at[k] !== null && at[k] !== false) e.setAttribute(k, at[k] === true ? "" : at[k]);
+  }
+  (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+function today() { var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+function num(s) {
+  s = String(s === undefined || s === null ? "" : s).trim().replace(",", ".").replace(/^\u2212/, "-");
+  if (s === "") return null;
+  return /^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(s) ? parseFloat(s) : NaN;
+}
+function cols(t, part) { return t.columns.filter(function (c) { return !c.parts || c.parts.indexOf(part) >= 0; }); }
+function partOf(t) { return t.parts.length ? (data.part[t.id] || t.parts[0][0]) : ""; }
+function say(c, v) { if (c.type !== "pick") return v; var h = c.choices.filter(function (x) { return x[0] === v; })[0]; return h ? h[1] : v; }
+
+/* ---- series: which tries belong together, and how many are planned */
+function series(t, part) { return t.series[part] || t.series[""]; }
+function inSeries(t, part, r) {
+  var keys = series(t, part)[0];
+  return rows(t.id).filter(function (q) { return (q.part || "") === part && keys.every(function (k) { return String(q[k] || "") === String(r[k] || ""); }); });
+}
+
+/* ---- sums shown while you type */
+function speed(r) {
+  var p = [0, 10, 20, 30, 40, 50].map(function (c) { return [num(r["f" + c]), c / 100]; }).filter(function (x) { return x[0] !== null && !isNaN(x[0]); });
+  var fps = num(r.fps), a = num(r.rail_deg);
+  if (p.length < 2 || !fps || a === null || isNaN(a)) return null;
+  var n = p.length, mt = 0, mx = 0, a1 = 0, a2 = 0;
+  p.forEach(function (x) { mt += x[0] / n; mx += x[1] / n; });
+  p.forEach(function (x) { a1 += (x[0] - mt) * (x[1] - mx); a2 += (x[0] - mt) * (x[0] - mt); });
+  return a2 > 0 ? a1 / a2 * fps / Math.cos(a * Math.PI / 180) : null;
+}
+function water(r) { var w = num(r.wet_g), d = num(r.dry_g), t = num(r.tin_g); return w && d && t !== null && d > t ? (w - d) / (d - t) * 100 : null; }
+function density(r) { var w = num(r.wet_g), t = num(r.tin_g), v = num(r.tin_ml); return w && t !== null && v ? (w - t) / v : null; }
+function trueFps(r) {
+  var a = num(r.start_cm), b = num(r.mark_cm), n = num(r.frames);
+  return a && b && n && a > b ? n / (Math.sqrt(2 * a / 100 / G) - Math.sqrt(2 * (a - b) / 100 / G)) : null;
+}
+function calc(id, r) {
+  var x, out = [];
+  if ((id === "T2" || id === "T9") && (x = num(r.peak_kg))) out.push("Pull: " + (x * G).toFixed(1) + " N");
+  if (id === "T5" && (x = speed(r))) out.push("Speed: " + x.toFixed(2) + " m/s");
+  if (id === "T0" && r.part === "phone" && (x = trueFps(r))) out.push("True clock: " + x.toFixed(0) + " pictures a second");
+  if (id === "T6" && r.part === "speed" && num(r.distance_cm) && num(r.seconds)) out.push("Speed: " + (num(r.distance_cm) / num(r.seconds)).toFixed(1) + " cm/s");
+  if (id === "T6" && r.part === "pull" && (x = num(r.scale_kg))) out.push("Scale: " + (x * G).toFixed(1) + " N");
+  if (id === "T7") { if ((x = water(r)) !== null) out.push("Water: " + x.toFixed(1) + " %"); if ((x = density(r))) out.push("Density, wet: " + x.toFixed(2) + " g/mL"); }
+  return out.join(". ");
+}
+
+/* ---- checks. stop: cannot be right. odd: possible, look twice */
+function check(t, part, r) {
+  var stop = {}, odd = {}, v = {}, up = function (list, words, map) {
+    var last = null;
+    list.forEach(function (n) { if (v[n] !== null && v[n] !== undefined && !isNaN(v[n])) { if (last !== null && v[n] <= last) (map || stop)[n] = words; last = v[n]; } });
+  };
+  cols(t, part).forEach(function (c) {
+    if (c.type === "hidden") return;
+    var s = String(r[c.name] || "").trim(), need = c.required || (c.required_unless && c.required_unless.slice(1).indexOf(r[c.required_unless[0]]) < 0);
+    if (s === "") { if (need) stop[c.name] = "Please fill this in."; if (c.type === "number" || c.type === "whole") v[c.name] = null; return; }
+    if (c.type === "number" || c.type === "whole") {
+      var x = num(s); v[c.name] = x;
+      if (isNaN(x)) stop[c.name] = "Only a number, please.";
+      else if (c.type === "whole" && x !== Math.round(x)) stop[c.name] = "A whole number, please.";
+      else if (("min" in c && x < c.min) || ("max" in c && x > c.max)) stop[c.name] = "Only " + c.min + " to " + c.max + " " + c.unit + " is possible.";
+      else if (("usual_min" in c && x < c.usual_min) || ("usual_max" in c && x > c.usual_max)) odd[c.name] = "Unusual. We expected " + c.usual_min + " to " + c.usual_max + " " + c.unit + ".";
+    }
+  });
+  var x;
+  if (t.id === "T0" && part === "phone") {
+    if (v.start_cm <= v.mark_cm) stop.mark_cm = "The mark must be lower than the start.";
+    else if ((x = trueFps(r)) && v.fps && Math.abs(x / v.fps - 1) > 0.15) odd.frames = "That would be " + x.toFixed(0) + " pictures a second. Count once more.";
+  }
+  if (t.id === "T0" && part === "scale" && v.true_kg !== null && v.shown_kg !== null && Math.abs(v.true_kg - v.shown_kg) > 0.1 + 0.1 * v.true_kg) odd.shown_kg = "Far away from the true mass. Look again.";
+  if (t.id === "T1" && part === "dart" && r.went_in === "yes" && v.depth_mm !== null && v.depth_mm < 40) odd.depth_mm = "\u201cYes\u201d means 40 mm or more.";
+  if (t.id === "T1" && part === "hand" && r.went_in === "yes" && v.seconds > 5) odd.seconds = "\u201cYes\u201d means within 5 seconds.";
+  if (t.id === "T2") {
+    if (r.stopped_by === "not_in" && v.peak_kg) odd.peak_kg = "There was no pull when the drills never went in.";
+    if (r.stopped_by === "arms_short" && v.peak_kg > 0.5) odd.peak_kg = "Never over 0.5 kg when the arms are not down: the pull lands on the small gear of the arm motor.";
+    else if (r.stopped_by !== "not_in" && v.peak_kg > v.limit_kg + 0.25) odd.peak_kg = "That is over your limit. Is it right?";
+    if (r.stopped_by === "limit" && v.peak_kg !== null && v.peak_kg < 0.9 * v.limit_kg) odd.peak_kg = "Stopped at the limit, but this is far below it.";
+    if (r.anchor === "plain" && r.leg !== "none") stop.leg = "A plain anchor has no leg.";
+    if (r.anchor === "dart" && r.leg === "none") stop.leg = "On or off?";
+  }
+  if (t.id === "T9") {
+    if (v.peak_kg > v.limit_kg + 1) odd.peak_kg = "That is over your limit. Is it right?";
+    if (r.stopped_by === "limit" && v.peak_kg !== null && v.peak_kg < 0.9 * v.limit_kg) odd.peak_kg = "Stopped at the limit, but this is far below it.";
+  }
+  if (t.id === "T3") {
+    if (r.anchored === "yes" && r.upright === "no") odd.anchored = "Drilled in, but not upright?";
+    if (v.upright_s !== null && v.anchored_s !== null && v.anchored_s < v.upright_s) stop.anchored_s = "It cannot be drilled in before it is upright.";
+  }
+  if (t.id === "T5") {
+    up(["f0", "f10", "f20", "f30", "f40", "f50"], "This picture has to come after the one before.");
+    if ((x = speed(r)) && (x < 2 || x > 12)) odd.f50 = "That would be " + x.toFixed(1) + " m/s. Look again.";
+  }
+  if (t.id === "T7") {
+    if (v.jar_sand_mm > v.jar_silt_mm && v.jar_silt_mm !== null) stop.jar_silt_mm = "This is sand and silt together, so not less than the sand.";
+    if (v.jar_silt_mm > v.jar_total_mm && v.jar_total_mm !== null) stop.jar_total_mm = "This is everything together, so not less than sand and silt.";
+    if (v.dry_g !== null && v.wet_g !== null && v.dry_g > v.wet_g) stop.dry_g = "Dry soil cannot be heavier than wet soil.";
+    if (v.tin_g !== null && v.dry_g !== null && v.tin_g >= v.dry_g) stop.tin_g = "The empty tin must be the lightest.";
+    if (!stop.dry_g && (x = water(r)) !== null && x > 60) odd.dry_g = "That is " + x.toFixed(0) + " % water. Look again.";
+    if ((x = density(r)) && (x < 0.8 || x > 2.3)) odd.wet_g = "That is " + x.toFixed(2) + " g/mL. Soil has about 1 to 2.";
+  }
+  if (t.id === "T8") {
+    up(["kg1", "kg2", "kg3", "kg4", "kg5", "kg6"], "Loads from light to heavy, please.");
+    up(["free_mm", "mm1", "mm2", "mm3", "mm4", "mm5", "mm6"], "Not longer than the one before. Look again.", odd);
+    for (x = 1; x < 7; x++) if (v["mm" + x] && !v["kg" + x]) stop["kg" + x] = "Which load was that?";
+  }
+  return { stop: stop, odd: odd };
+}
+
+/* ---- one field */
+var draft = {};
+function field(t, part, c, res) {
+  var id = "f_" + c.name, bad = res && (res.stop[c.name] || res.odd[c.name]), box = el("div", { "class": "f" + (bad ? " bad" : ""), id: "box_" + c.name });
+  var lab = [c.label].concat(c.required || c.required_unless ? [] : [" ", el("span", { "class": "opt", text: "optional" })]);
+  if (c.type === "pick" && c.choices.length <= 3) {
+    box.appendChild(el("div", { "class": "lab", id: id + "_l" }, lab));
+    if (c.help) box.appendChild(el("div", { "class": "help", text: c.help }));
+    box.appendChild(el("div", { "class": "row", role: "group", "aria-labelledby": id + "_l" }, c.choices.map(function (ch, i) {
+      return el("button", { type: "button", id: i ? null : id, "class": draft[c.name] === ch[0] ? "on" : "", "aria-pressed": draft[c.name] === ch[0] ? "true" : "false", text: ch[1],
+        onclick: function () { draft[c.name] = draft[c.name] === ch[0] && !c.required ? "" : ch[0]; changed(t, c); show(); } });
+    })));
+  } else {
+    box.appendChild(el("label", { "for": id }, lab));
+    if (c.help) box.appendChild(el("div", { "class": "help", text: c.help }));
+    var line = el("div", { "class": "in" }), inp;
+    if (c.type === "pick") {
+      inp = el("select", { id: id }, [el("option", { value: "", text: "choose" })].concat(c.choices.map(function (ch) { return el("option", { value: ch[0], text: ch[1] }); })));
+      inp.value = draft[c.name] || "";
+      inp.addEventListener("change", function () { draft[c.name] = inp.value; changed(t, c); show(); });
+    } else {
+      inp = el("input", { id: id, type: c.type === "date" ? "date" : "text", inputmode: c.type === "number" ? "decimal" : c.type === "whole" ? "numeric" : null, autocomplete: "off", "aria-describedby": bad ? id + "_m" : null });
+      inp.value = draft[c.name] || "";
+      inp.addEventListener("input", function () { draft[c.name] = inp.value; changed(t, c); });
+    }
+    line.appendChild(inp);
+    if ("min" in c && c.min < 0) line.appendChild(el("button", { type: "button", "class": "sign", "aria-label": "change the sign", text: "+ / \u2212", onclick: function () {
+      var s = String(draft[c.name] || "").trim().replace(/^\u2212/, "-"); draft[c.name] = s.charAt(0) === "-" ? s.slice(1) : s ? "-" + s.replace(/^\+/, "") : ""; inp.value = draft[c.name]; changed(t, c);
+    } }));
+    if (c.unit) line.appendChild(el("span", { "class": "u", text: c.unit }));
+    box.appendChild(line);
+  }
+  if (bad) box.appendChild(el("p", { "class": "msg", id: id + "_m", text: bad }));
+  return box;
+}
+function changed(t, c) {
+  sure = false; lastRes = null;
+  if (t.id === "T2" && c.name === "anchor") draft.leg = draft.anchor === "plain" ? "none" : draft.leg === "none" ? "" : draft.leg;
+  var s = data.same[t.id] || (data.same[t.id] = {});
+  if (!edit) {
+    t.columns.forEach(function (k) { if (k.scope === "same" || k.keep) s[k.name] = draft[k.name] || ""; }); nextNr(t); var n = document.getElementById("f_nr"); if (n && c.name !== "nr") n.value = draft.nr; }
+  var k = document.getElementById("calc"); if (k) k.textContent = calc(t.id, draft);
+  var p = document.getElementById("count"); if (p) p.textContent = countText(t);
+  save();
+}
+function nextNr(t) {                 /* the paper counts through all lines of a page, so some tests number across the settings */
+  var part = partOf(t), by = (t.number_by || {})[part], have = (by ? rows(t.id).filter(function (q) {
+    return (q.part || "") === part && by.every(function (k) { return String(q[k] || "") === String(draft[k] || ""); });
+  }) : inSeries(t, part, draft)).map(function (r) { return num(r.nr) || 0; });
+  if (!draft._nr) draft.nr = String(have.length ? Math.max.apply(null, have) + 1 : 1);
+}
+function countText(t) {
+  var part = partOf(t), n = inSeries(t, part, draft).length, goal = series(t, part)[1];
+  return n + " of " + goal + " planned tries typed in for these settings." + (n >= goal ? " This row is full." : "");
+}
+function fresh(t) {
+  var part = partOf(t), s = data.same[t.id] || {};
+  draft = { part: part };
+  t.columns.forEach(function (c) { draft[c.name] = c.scope === "same" || c.keep ? (s[c.name] || c["default"] || (c.type === "date" ? today() : "")) : (c["default"] || ""); });
+  nextNr(t); edit = null; sure = false; lastRes = null;
+}
+var lastRes = null, note = "";
+
+/* ---- saving one try */
+function store(t) {
+  var part = partOf(t), res = check(t, part, draft), nStop = Object.keys(res.stop).length, nOdd = Object.keys(res.odd).length;
+  lastRes = res;
+  if (nStop || (nOdd && !sure)) {
+    sure = !nStop; note = ""; show();
+    var first = t.columns.filter(function (c) { return res.stop[c.name] || (!nStop && res.odd[c.name]); })[0], b = document.getElementById("box_" + first.name);
+    var d = b.closest("details"); if (d) d.open = true;
+    b.scrollIntoView({ block: "center" });
+    return;
+  }
+  var r = {}, i;
+  if (t.parts.length) r.part = part;
+  cols(t, part).forEach(function (c) {
+    var s = String(draft[c.name] || "").trim();
+    r[c.name] = (c.type === "number" || c.type === "whole") && s ? String(num(s)) : s;
+  });
+  r.odd_ok = nOdd ? "yes" : "";
+  r.row_id = edit || (Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36));
+  if (edit) { i = rows(t.id).map(function (q) { return q.row_id; }).indexOf(edit); rows(t.id)[i] = r; } else rows(t.id).push(r);
+  save(); fresh(t); save(); wide[t.id] = false;
+  note = "Saved: number " + r.nr + ".";
+  show(); document.getElementById("note").scrollIntoView({ block: "start" });
+}
+
+/* ---- files */
+function csv(t) {
+  var names = (t.parts.length ? ["part"] : []).concat(t.columns.map(function (c) { return c.name; }));
+  var q = function (s) { s = String(s === undefined ? "" : s); return /[",\r\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return names.join(",") + "\n" + rows(t.id).map(function (r) { return names.map(function (n) { return q(r[n]); }).join(","); }).join("\n") + (rows(t.id).length ? "\n" : "");
+}
+function all() { return JSON.stringify({ kit: "grappstar_testkit", version: SCHEMA.version, saved: new Date().toISOString(), rows: data.rows }, null, 1); }
+function give(name, text, type) {
+  var a = el("a", { href: URL.createObjectURL(new Blob([text], { type: type })), download: name });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 20000);
+}
+function send(name, text, type) {
+  try {
+    var f = new File([text], name, { type: type });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: name }).catch(function () {}); return; }
+  } catch (e) { /* no sharing here: a file instead */ }
+  give(name, text, type);
+}
+function files(t) {
+  var name = t ? t.file + "_" + today() + ".csv" : "GrappStar_tests_" + today() + ".json", make = function () { return t ? csv(t) : all(); }, type = t ? "text/csv" : "application/json";
+  var area = el("textarea", { readonly: true, hidden: true, "aria-label": "all numbers as text" }), told = el("p", { "class": "small", role: "status" });
+  return el("div", { "class": "box" }, [
+    el("p", { text: t ? "This test as a table (CSV):" : "Everything in one file (JSON):" }),
+    el("div", { "class": "row" }, [
+      el("button", { type: "button", id: t ? "csv" : "json", text: "Save file", onclick: function () { give(name, make(), type); told.textContent = "Look in your downloads for " + name + "."; } }),
+      el("button", { type: "button", text: "Send", onclick: function () { send(name, make(), type); } }),
+      el("button", { type: "button", id: t ? "csvtext" : "jsontext", text: "Show as text", onclick: function () {
+        area.hidden = !area.hidden; area.value = make(); if (!area.hidden) { area.focus(); area.select(); told.textContent = "Copy all of it into a mail to yourself."; } } })]),
+    area, told]);
+}
+function read(file, told) {
+  var r = new FileReader();
+  r.onload = function () {
+    var n = 0, bad = 0;
+    try {
+      var d = JSON.parse(r.result);
+      if (d.kit !== "grappstar_testkit") throw 0;
+      SCHEMA.tests.forEach(function (t) {
+        var have = {}, ok = (t.parts.length ? ["part"] : []).concat(t.columns.map(function (c) { return c.name; }));
+        rows(t.id).forEach(function (q) { have[q.row_id] = 1; });
+        ((d.rows || {})[t.id] || []).forEach(function (q) {
+          if (!q || typeof q !== "object" || (q.row_id && have[q.row_id])) { bad++; return; }
+          var c = {}; ok.forEach(function (k) { if (q[k] !== undefined) c[k] = String(q[k]); });
+          rows(t.id).push(c); n++;
+        });
+      });
+      save(); show(); document.getElementById("told").textContent = n + " tries read in" + (bad ? ", " + bad + " were here already" : "") + ".";
+    } catch (e) { told.textContent = "This is not a file of this page."; }
+  };
+  r.readAsText(file);
+}
+
+/* ---- the two screens */
+function show() { $app.textContent = ""; view ? one(test(view)) : start(); status(); }
+function start() {
+  document.getElementById("top").textContent = "Type the numbers in";
+  $app.appendChild(el("p", { text: "Choose the test. The order is the order of doing them." }));
+  $app.appendChild(el("div", { "class": "tests" }, ORDER.map(function (id) {
+    var t = test(id), n = rows(id).length;
+    return el("button", { type: "button", id: "go_" + id, onclick: function () { view = id; fresh(t); note = ""; show(); window.scrollTo(0, 0); } }, [el("span", { text: id + " " + t.title }), el("span", { "class": "n", text: n ? n + " typed" : "" })]);
+  })));
+  $app.appendChild(el("h2", { text: "Save and send" }));
+  $app.appendChild(files(null));
+  var told = el("p", { "class": "small", id: "told", role: "status" }), pick = el("input", { type: "file", accept: ".json,application/json", id: "load", hidden: true });
+  pick.addEventListener("change", function () { if (pick.files[0]) read(pick.files[0], told); });
+  $app.appendChild(el("div", { "class": "box" }, [el("p", { text: "Read in a file from another phone. Nothing here is lost." }), pick, el("button", { type: "button", text: "Choose a JSON file", onclick: function () { pick.click(); } }), told]));
+  $app.appendChild(el("details", {}, [el("summary", { text: "Empty this page" }), el("p", { text: "Deletes all tries in this browser. Save the file first." }), wipe()]));
+}
+function wipe() {
+  var b = el("button", { type: "button", text: "Delete everything here", onclick: function () {
+    if (b.dataset.sure) { data = { rows: {}, same: {}, part: {} }; save(); show(); } else { b.dataset.sure = "1"; b.textContent = "Really? Press once more to delete " + total() + " tries"; }
+  } });
+  b.style.marginBottom = "12px"; b.style.width = "100%";
+  return b;
+}
+function one(t) {
+  var part = partOf(t), cs = cols(t, part).filter(function (c) { return c.type !== "hidden"; }), res = lastRes;
+  document.getElementById("top").textContent = t.id + " " + t.title;
+  $app.appendChild(el("div", { "class": "row" }, [el("button", { type: "button", id: "back", text: "Back to all tests", onclick: function () { view = null; edit = null; show(); window.scrollTo(0, 0); } })]));
+  if (t.parts.length) $app.appendChild(el("div", { "class": "row parts", role: "group", "aria-label": "part of the test", style: "margin-top:10px" }, t.parts.map(function (p) {
+    return el("button", { type: "button", id: "part_" + p[0], "class": p[0] === part ? "on" : "", "aria-pressed": p[0] === part ? "true" : "false", text: p[1], onclick: function () { data.part[t.id] = p[0]; fresh(t); note = ""; show(); } });
+  })));
+  $app.appendChild(el("p", { id: "note", role: "status", text: note }));
+  var same = cs.filter(function (c) { return c.scope === "same"; }), tr = cs.filter(function (c) { return c.scope !== "same" && !END[c.name]; }), end = cs.filter(function (c) { return END[c.name]; });
+  var missing = same.some(function (c) { return c.required && !draft[c.name]; }) || (res && same.some(function (c) { return res.stop[c.name] || res.odd[c.name]; }));
+  var hit = function (list) { return res && list.some(function (c) { return res.stop[c.name] || res.odd[c.name]; }); };
+  if (wide[t.id] === undefined) wide[t.id] = missing;
+  if (same.length > 0) {
+    var d = el("details", { id: "same", open: wide[t.id] || hit(same) }, [el("summary", { text: "The same for every try" })].concat(same.map(function (c) { return field(t, part, c, res); })));
+    d.addEventListener("toggle", function () { wide[t.id] = d.open; });
+    $app.appendChild(d);
+  }
+  $app.appendChild(el("h2", { text: edit ? "Change this try" : "This try" }));
+  $app.appendChild(el("p", { id: "count", "class": "small", text: countText(t) }));
+  tr.forEach(function (c) { $app.appendChild(field(t, part, c, res)); });
+  $app.appendChild(el("details", { open: hit(end) }, [el("summary", { text: "Film, note, leave out" })].concat(end.map(function (c) { return field(t, part, c, res); }))));
+  $app.appendChild(el("p", { "class": "calc", id: "calc", text: calc(t.id, draft) }));
+  var nr = document.getElementById("f_nr"); if (nr) nr.addEventListener("input", function () { draft._nr = nr.value !== ""; });
+  if (res && Object.keys(res.stop).length) $app.appendChild(el("p", { "class": "msg", role: "alert", text: "Not saved yet. Look at the red boxes." }));
+  if (res && sure) $app.appendChild(el("div", { "class": "box warn", role: "alert", text: "Something is unusual, look at the red boxes. If it really is so, press again. A strange true number is worth more than a nice wrong one." }));
+  $app.appendChild(el("button", { type: "button", "class": "main", id: "save", text: res && sure ? "It is right, save it" : edit ? "Save the change" : "Save this try", onclick: function () { store(t); } }));
+  if (edit) $app.appendChild(el("button", { type: "button", style: "width:100%;margin-top:8px", text: "Do not change it", onclick: function () { fresh(t); show(); } }));
+
+  var list = rows(t.id).filter(function (r) { return (r.part || "") === part; });
+  $app.appendChild(el("h2", { text: "Typed in: " + list.length }));
+  if (!list.length) $app.appendChild(el("p", { text: "Nothing yet." }));
+  $app.appendChild(el("ul", { "class": "list", id: "list" }, list.slice().reverse().map(function (r) {
+    var words = cols(t, part).filter(function (c) { return c.type !== "hidden" && r[c.name] && ["date", "place", "nr", "left_out", "film", "why_left_out"].indexOf(c.name) < 0 && (c.scope !== "same" || series(t, part)[0].indexOf(c.name) >= 0); })
+      .slice(0, 9).map(function (c) { return c.type === "pick" ? say(c, r[c.name]) : c.type === "text" ? r[c.name] : SHORT[c.name] ? SHORT[c.name] + " " + r[c.name] : r[c.name] + (c.unit ? " " + c.unit : ""); }).join(", ");
+    var del = el("button", { type: "button", text: "Delete", onclick: function () {
+      if (del.dataset.sure) { data.rows[t.id] = rows(t.id).filter(function (q) { return q !== r; }); save(); if (edit === r.row_id) fresh(t); else if (!edit) nextNr(t); show(); } else { del.dataset.sure = "1"; del.textContent = "Really delete?"; }
+    } });
+    return el("li", {}, [el("div", { "class": r.left_out === "yes" ? "out" : "", text: "No. " + r.nr + ", " + (r.date || "") + ": " + words }),
+      el("div", { "class": "row" }, [el("button", { type: "button", text: "Change", onclick: function () {
+        if (!r.row_id) r.row_id = Date.now().toString(36);
+        draft = { part: part, _nr: true }; t.columns.forEach(function (c) { draft[c.name] = r[c.name] || ""; }); edit = r.row_id; sure = false; lastRes = null; note = ""; show(); document.getElementById("note").scrollIntoView();
+      } }), del])]);
+  })));
+  $app.appendChild(el("p", { "class": "small", text: "This page shows no mean on purpose. Nobody should stop early because it looks good." }));
+  $app.appendChild(files(t));
+}
+load(); show();
+</script>
+</body>
+</html>

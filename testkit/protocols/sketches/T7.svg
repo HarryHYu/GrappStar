@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="248" viewBox="0 0 328 248" font-family="Arial, Liberation Sans, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<polygon points="16.0,192.0 72.0,192.0 72.0,40.0 16.0,40.0" fill="#ffffff" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polygon points="22.0,40.0 66.0,40.0 66.0,28.0 22.0,28.0" fill="#d9d9d9" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="16.0,192.0 72.0,192.0 72.0,156.0 16.0,156.0" fill="#999999" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
+<polygon points="16.0,156.0 72.0,156.0 72.0,132.0 16.0,132.0" fill="#c7c7c7" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
+<polygon points="16.0,132.0 72.0,132.0 72.0,120.0 16.0,120.0" fill="#e6e6e6" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
+<polyline points="16.0,52.0 72.0,52.0" fill="none" stroke="#000" stroke-width="1.00" stroke-linejoin="round"/>
+<text x="78.0" y="178.4" font-size="11.6" text-anchor="start">sand</text>
+<text x="78.0" y="148.0" font-size="11.6" text-anchor="start">silt</text>
+<text x="78.0" y="129.6" font-size="11.6" text-anchor="start">clay</text>
+<text x="12.0" y="212.0" font-size="11.6" text-anchor="start">jar: 2 days,</text>
+<text x="12.0" y="226.4" font-size="11.6" text-anchor="start">do not move it</text>
+<polyline points="116.0,192.0 196.0,192.0" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polyline points="120.0,192.0 113.6,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="132.8,192.0 126.4,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="145.6,192.0 139.2,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="158.4,192.0 152.0,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="171.2,192.0 164.8,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="184.0,192.0 177.6,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polygon points="140.0,222.0 172.0,222.0 172.0,192.0 140.0,192.0" fill="#999999" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polyline points="132.0,188.4 180.0,188.4" fill="none" stroke="#000" stroke-width="2.40" stroke-linejoin="round"/>
+<text x="156.0" y="164.0" font-size="11.6" text-anchor="middle">tin, pushed in,</text>
+<text x="156.0" y="178.0" font-size="11.6" text-anchor="middle">cut level</text>
+<polyline points="224.0,192.0 320.0,192.0" fill="none" stroke="#000" stroke-width="2.00" stroke-linejoin="round"/>
+<polyline points="228.0,192.0 221.6,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="240.8,192.0 234.4,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="253.6,192.0 247.2,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="266.4,192.0 260.0,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="279.2,192.0 272.8,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="292.0,192.0 285.6,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="304.8,192.0 298.4,199.2" fill="none" stroke="#000" stroke-width="0.80" stroke-linejoin="round"/>
+<polyline points="272.0,140.0 272.0,60.0" fill="none" stroke="#000" stroke-width="4.00" stroke-linejoin="round"/>
+<polygon points="261.2,80.0 282.8,80.0 282.8,45.7 275.7,35.3 275.7,28.0 268.3,28.0 268.3,35.3 261.2,45.7" fill="#ebebeb" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polyline points="272.0,192.0 272.0,216.0" fill="none" stroke="#000" stroke-width="4.00" stroke-linejoin="round"/>
+<polyline points="250.0,192.0 250.0,140.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="250.0,140.0 248.0,146.1 252.0,146.1" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<polygon points="250.0,192.0 252.0,185.9 248.0,185.9" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<text x="246.0" y="168.0" font-size="11.6" text-anchor="end">50 cm</text>
+<text x="272.0" y="18.0" font-size="11.6" text-anchor="middle">rod and bottle</text>
+<polyline points="290.0,88.0 290.0,124.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="290.0,124.0 292.5,116.4 287.5,116.4" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<text x="294.4" y="110.0" font-size="11.6" text-anchor="start">let go</text>
+<polyline points="296.0,192.0 296.0,216.0" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
+<polygon points="296.0,216.0 297.6,211.1 294.4,211.1" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<polygon points="296.0,192.0 294.4,196.9 297.6,196.9" fill="#000000" stroke="#000" stroke-width="0.40" stroke-linejoin="round"/>
+<text x="266.0" y="232.0" font-size="11.6" text-anchor="start">depth</text>
+</svg>

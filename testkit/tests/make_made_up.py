@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Writes MADE UP data for every test into testkit/tests/made_up, to try out analyse.py. Nothing here was measured.
+
+The numbers come from the "truth" below plus chance with a fixed seed, so the tests can check that the program finds the truth
+again. The truth is NOT what the project expects of the real machine: it is chosen a little away from the models on purpose.
+
+    python3 testkit/tests/make_made_up.py
+"""
+import csv
+import json
+import math
+import os
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "made_up")
+G = 9.81
+TRUTH = dict(scale_a=0.05, scale_b=1.03, fps=228.0, k=0.131, f0=6.4, speed=4.0, winch_k=13.7, winch_off=-1.5, sand_n=11.0, sand_sd=1.8, plain_sand_n=20.0, loam_n=36.0, loam_sd=7.0, bed_n=40.0, stick={1: 80.0, 2: 9.0, 3: 85.0},
+             water=18.0, density=1.6, mass_g=262.0)
+
+
+def main(out=OUT):
+    r, T = np.random.default_rng(20261223), TRUTH
+    sc = {t["id"]: t for t in json.load(open(os.path.join(HERE, "..", "schema.json"), encoding="utf-8"))["tests"]}
+    os.makedirs(out, exist_ok=True)
+    rows = {k: [] for k in sc}
+
+    def add(t, **k):
+        rows[t].append(dict(dict(date="2000-01-01", place="MADE UP", note="MADE UP", left_out="no"), **k))
+    shown = lambda kg: round((T["scale_a"] + T["scale_b"] * kg) / 0.01) * 0.01
+    # T0
+    for i, kg in enumerate((1.01, 2.02, 3.03, 4.04)):
+        add("T0", part="scale", which_scale="kitchen", nr=i + 1, true_kg=kg, shown_kg=round(kg + r.normal(0, 0.002), 3))
+    for i, kg in enumerate((0.31, 1.03, 2.01, 3.02, 5.05, 10.01, 10.01, 5.05, 3.02, 2.01, 1.03, 0.31)):
+        add("T0", part="scale", which_scale="luggage", nr=i + 1, true_kg=kg, shown_kg=f"{shown(kg + r.normal(0, 0.01)):.2f}")
+    fall = math.sqrt(2 / G) - math.sqrt(0.2 / G)
+    for i in range(5):
+        add("T0", part="phone", fps=240, nr=i + 1, start_cm=100, mark_cm=90, frames=round(fall * T["fps"] + r.normal(0, 0.6)))
+    for i in range(3):
+        add("T0", part="mass", item="dart", nr=i + 1, mass_g=round(T["mass_g"] + r.normal(0, 0.6)))
+    # T8
+    kg = [1.02, 1.51, 2.03, 2.49, 3.01, 3.48]
+    for s, (k, f0) in enumerate(((T["k"], T["f0"]), (T["k"] + 0.002, T["f0"] - 0.2)), 1):
+        for run, way in enumerate(("up", "down", "up"), 1):
+            add("T8", nr=run, spring=s, way=way, free_mm=165, **{f"kg{i + 1}": m for i, m in enumerate(kg)},
+                **{f"mm{i + 1}": round(165 + (m * G - f0) / k + r.normal(0, 0.8)) for i, m in enumerate(kg)})
+    # T7: soil 1 moist loam, soil 2 dry sand
+    for no, kind, dry, water, jar, rod in ((1, "loam_settled", 540, T["water"], (28, 66, 80), 95), (2, "sand_dry", 640, 1.5, (76, 79, 80), 60)):
+        add("T7", nr=no, soil_no=no, soil_kind=kind, weather="dry for 2 days", jar_sand_mm=jar[0], jar_silt_mm=jar[1], jar_total_mm=jar[2], tin_ml=round(dry * (1 + water / 100) / T["density"]) if no == 1 else 410,
+            tin_g=52, dry_g=52 + dry, wet_g=round(52 + dry * (1 + water / 100)), rod_mm=8, rod_g=620, drop_cm=50, thumb="thumb_easy" if no == 1 else "loose", ribbon_mm=30 if no == 1 else 0,
+            **{f"rod{i}_mm": round(rod + r.normal(0, rod / 10)) for i in range(1, 6)})
+    # T1
+    for no, kind, slack, gentle in ((1, "loam_settled", 0.3, 0.95), (2, "sand_dry", 0.6, 0.95), (3, "bed_dug", 0.3, 0.95)):
+        for lean, push, p in ((45, 20, 0.2), (45, 150, 0.8), (45, 300, 0.98), (25, 150, 0.9)):
+            for i in range(5):
+                ok = r.random() < p
+                add("T1", part="hand", soil_no=no, soil_kind=kind, lean_deg=lean, push_g=push, nr=i + 1, went_in="yes" if ok else "no", seconds=round(r.uniform(1, 5), 1) if ok else 15, depth_mm=round(r.uniform(60, 90)) if ok else 3, tip="bites" if ok else "wanders")
+        for i in range(20):
+            pull = 0 if i % 2 else 250
+            ok = r.random() < (gentle if pull else slack)
+            add("T1", part="dart", soil_no=no, soil_kind=kind, pull_g=pull, nr=i + 1, went_in="yes" if ok else "no", seconds=round(r.uniform(9, 24)) if ok else 60, depth_mm=round(r.uniform(42, 60)) if ok else round(r.uniform(5, 25)),
+                creep_mm=round(r.uniform(80, 120)) if ok else 10)
+    # T2: PLA dart (limit 4 kg) and a plain anchor
+    for no, kind, anchor, mean, sd in ((2, "sand_dry", "dart", T["sand_n"], T["sand_sd"]), (2, "sand_dry", "plain", T["plain_sand_n"], 3.0), (1, "loam_settled", "dart", T["loam_n"], T["loam_sd"]), (3, "bed_dug", "dart", T["bed_n"], 1.0)):
+        for i in range(10):
+            n, lim = r.normal(mean, sd), 4.0 if anchor == "dart" else 8.0
+            c = dict(soil_no=no, soil_kind=kind, anchor=anchor, leg="on" if anchor == "dart" else "none", rope_height_cm=40, rope_dist_cm=300, limit_kg=lim, nr=i + 1)
+            if anchor == "dart":
+                c.update(depth_mm=round(r.uniform(40, 55)), came_free="yes" if i != 4 else "no")
+            if kind == "loam_settled" and i in (3, 6):
+                add("T2", **dict(c, stopped_by="not_in" if i == 6 else "arms_short", depth_mm=5 if i == 6 else 30, came_free="not_tried"))
+            elif shown(n / G) >= lim:
+                add("T2", **c, peak_kg=f"{lim:.2f}", stopped_by="limit", slide_mm=0)
+            else:
+                add("T2", **c, peak_kg=f"{shown(n / G):.2f}", stopped_by="slid" if i % 3 == 2 else "nose_up", slide_mm=round(r.uniform(10, 40)))
+    rows["T2"].append(dict(rows["T2"][3], nr=11, peak_kg="0.40", left_out="yes", why_left_out="the rope was caught under a stone"))
+    # T9: a stick of 25 mm, so the program has to turn it into 20 mm
+    for no, kind in ((1, "loam_settled"), (2, "sand_dry"), (3, "bed_dug")):
+        for i in range(10):
+            add("T9", soil_no=no, soil_kind=kind, stick_mm=25, deep_mm=100, limit_kg=20, nr=i + 1, peak_kg=f"{shown(T['stick'][no] * 1.25 ** 0.6 * r.normal(1, 0.12) / G):.2f}", stopped_by="moved")
+    # T3
+    for i in range(30):
+        s = ("belly", "lean", "left", "right", "back", "back_slope")[i % 6]
+        ok, t = r.random() < (0.75 if s == "back_slope" else 0.97), dict(belly=1, lean=5, left=7, right=7, back=11, back_slope=13)[s]
+        add("T3", soil_no=1, soil_kind="loam_settled", how="placed", nr=i + 1, start=s, upright="yes" if ok else "no", moves=0 if s == "belly" else 1 + (s[:4] == "back"), **({"upright_s": round(t * r.uniform(0.8, 1.3), 1), "anchored": "yes"} if ok else {}))
+    # T4, T5: the same ten shots
+    for i in range(10):
+        v, a, side = T["speed"] + r.normal(0, 0.06), math.radians(34 + r.normal(0, 0.4)), r.normal(3, 6)
+        x = 0.076 + v * math.cos(a) * (v * math.sin(a) + math.sqrt((v * math.sin(a)) ** 2 + 2 * G * 0.345)) / G * 0.97
+        base = dict(springs="1", line="no", body="dummy", rail_deg=34, nr=i + 1)
+        add("T4", **base, start_height_cm=34.5, wind="none", distance_cm=round(100 * (x - 0.0534)), side_cm=round(side), nose_first="yes" if i != 7 else "no", damage="no")
+        f0 = 300 + 11 * i + r.random()
+        add("T5", **base, fps=240, **{f"f{c}": math.ceil(f0 + c / 100 / (v * math.cos(a)) * T["fps"]) for c in (0, 10, 20, 30, 40, 50) if not (c == 30 and i == 2)})
+    # T6
+    for kg_ in (0.5, 1.0, 1.5, 2.0):
+        for i in range(3):
+            add("T6", part="lift", load_kg=kg_, nr=i + 1, lifted="yes", rope_on_drum_m=5)
+    for kg_ in (0, 0.4, 1.0, 2.0, 3.0):
+        for i in range(3):
+            add("T6", part="speed", rope_on_drum_m=5, load_kg=kg_, nr=i + 1, distance_cm=100, seconds=round(100 / (6.4 - 0.45 * kg_ + r.normal(0, 0.1)), 1))
+    pack = math.sqrt(400 + 4000 * 1.15 / (math.pi * 10))
+    for i in range(30):
+        n = (10, 15, 20, 25, 30, 35)[i % 6] * r.normal(0.9, 0.03)
+        add("T6", part="pull", rope_on_drum_m=4, free_a=1.8, nr=i + 1, amps=round(1.8 + (n - T["winch_off"]) / T["winch_k"] * pack / 29 + r.normal(0, 0.03), 2), scale_kg=f"{shown(n / G):.2f}", shown_n=(10, 15, 20, 25, 30, 35)[i % 6])
+    for t, rs in rows.items():
+        names = (["part"] if sc[t]["parts"] else []) + [c["name"] for c in sc[t]["columns"]]
+        with open(os.path.join(out, "MADE_UP_" + sc[t]["file"] + ".csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, names, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rs)
+
+
+if __name__ == "__main__":
+    main()
+    print("MADE UP data written to " + OUT)

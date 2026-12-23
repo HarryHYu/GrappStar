@@ -86,13 +86,17 @@ def b_shot(kind=None):
     D = Desk("b_shot", kind); F, t, o, P = D.F, D.t, (-66.0, 144.5, C.GZ - 22), C.places(); pan = lambda k: F.pan(scene(P[k], o))[0]; g = np.arange(0, D.n / SR + 0.02, 0.02); return let_go(D, kind or BEST["b_shot"], pan, np.interp(t, g, [F.pan(scene((F.m.dart(q) @ [80, 0, 0, 1])[:3], o))[0] for q in F.tm(g)]))
 
 
-def let_go(D, kind, pan, px, t0=0.0, air=0.0):
-    """the shot itself. pan: side of a part, px: side of the dart, t0: film second before which nothing of it happens (j_gears shows the draw first), air: dB for the dart's air"""
-    F, n, t, r = D.F, D.n, D.t, D.r; B = big_bodies(); K = dict(a=1.0, b=35.0, c=2.6)[kind]; S = lambda x: resample(x, K); on = t >= t0; i0 = int(t0 * SR); rate = np.gradient(F.tm(t)) * SR; sp = pan("launch_carriage"); live = smooth(np.where(rate > 5, 0.0, 1.0), 0.005)          # a jump in time: nothing to hear
-    sled, wheel = F.J("launch_carriage", t), F.J("motor_wheel", t); T = {k: F.at(F.e[k]) for k in ("fire3", "release", "home", "sep")}; D.mark(T["fire3"], "motor starts")
-    # the motor: its height follows the picture only half way, so when time slows down at the release it sinks away under everything
-    q = smooth(rate, 0.09); real = np.minimum(np.abs(speed(wheel, 0.03)) / 360 / np.maximum(smooth(rate, 0.05), 1e-4), 0.80) * WORM; w = smooth(real, 0.03) * q ** 0.45; D.run(conv(motor(w, r, 12, 1, 25.0, tone=1.2, hiss=0.6), L.wiper_case()) * smooth(np.clip(q / 0.28, 0, 1) ** 0.8, 0.02) * live, -31, pan("motor_gearbox")); D.run(mesh(teeth(wheel, 16, 0.7, r, ref=12.0), mix((B["gear"], 1.0), (B["stand"], 0.9)), r, 0.0008) * np.clip(q / 0.28, 0.10, 1) * live, -34, pan("motor_pinion"))
-    a = first((F.J("winch_collar_slide", t) < -5.3) & on, t, 1.05); D.mark(a, "drum free"); D.put(a, S(knock(0.0005, mix((B["drum"], 1), (B["small"], 0.6), (B["stand"], 0.5)), r)), -21, pan("winch_drum")); x = F.J("launch_drive", t); a = first((x > x[i0] + 0.5) & on, t); low = mix((B["wall"], 1.0), (B["whole"], 0.8), (B["rail"], 0.6)); D.put(a, S(knock(0.0008, low, r)), -17, pan("launch_sleeve")); D.put(a + 0.015, S(creak(0.06, r, 70, 130, B["wall"])), -23, pan("launch_side_r"))
+def let_go(D, kind, pan, px, t0=0.0, air=0.0, start=True, stop=None):
+    """the shot itself. pan: side of a part, px: side of the dart, t0: film second before which nothing of it happens (j_gears shows the draw first), air: dB for the dart's air.
+    start=False: motor, collar and the first play are made elsewhere; stop: film second at which the drum stands still and the dart is out of the picture (m_glass_launcher). kind may be a number: so many times slower"""
+    F, n, t, r = D.F, D.n, D.t, D.r; B = big_bodies(); K = dict(a=1.0, b=35.0, c=2.6).get(kind, kind); S = lambda x: resample(x, K); on = t >= t0; i0 = int(t0 * SR); rate = np.gradient(F.tm(t)) * SR; sp = pan("launch_carriage"); live = smooth(np.where(rate > 5, 0.0, 1.0), 0.005)          # a jump in time: nothing to hear
+    sled, wheel = F.J("launch_carriage", t), F.J("motor_wheel", t); T = {k: F.at(F.e[k]) for k in ("fire3", "release", "home", "sep")}; gone = 1.0 if stop is None else smooth(np.interp(t, [stop, stop + 0.15], [1, 0]), 0.02)
+    low = mix((B["wall"], 1.0), (B["whole"], 0.8), (B["rail"], 0.6))
+    if start:
+        D.mark(T["fire3"], "motor starts")
+        # the motor: its height follows the picture only half way, so when time slows down at the release it sinks away under everything
+        q = smooth(rate, 0.09); real = np.minimum(np.abs(speed(wheel, 0.03)) / 360 / np.maximum(smooth(rate, 0.05), 1e-4), 0.80) * WORM; w = smooth(real, 0.03) * q ** 0.45; D.run(conv(motor(w, r, 12, 1, 25.0, tone=1.2, hiss=0.6), L.wiper_case()) * smooth(np.clip(q / 0.28, 0, 1) ** 0.8, 0.02) * live, -31, pan("motor_gearbox")); D.run(mesh(teeth(wheel, 16, 0.7, r, ref=12.0), mix((B["gear"], 1.0), (B["stand"], 0.9)), r, 0.0008) * np.clip(q / 0.28, 0.10, 1) * live, -34, pan("motor_pinion"))
+        a = first((F.J("winch_collar_slide", t) < -5.3) & on, t, 1.05); D.mark(a, "drum free"); D.put(a, S(knock(0.0005, mix((B["drum"], 1), (B["small"], 0.6), (B["stand"], 0.5)), r)), -21, pan("winch_drum")); x = F.J("launch_drive", t); a = first((x > x[i0] + 0.5) & on, t); D.put(a, S(knock(0.0008, low, r)), -17, pan("launch_sleeve")); D.put(a + 0.015, S(creak(0.06, r, 70, 130, B["wall"])), -23, pan("launch_side_r"))
     # release: the tip of the last tooth slides off the rack
     y = np.zeros(int(0.5 * SR)); add(y, 0, knock(0.00020, mix((B["gear"], 1.0), (B["sled"], 1.0), (B["wall"], 0.6)), r, 0.4), 1.0); add(y, 0.0021, knock(0.00055, low, r, 0.3), 1.5); D.put(T["release"], S(y), -4.5, pan("launch_big_gear")); D.mark(T["release"], "release")
     # three springs let go: each a chain of 114 turns; its waves slide down, slowed like the picture but not as much
@@ -108,10 +112,10 @@ def let_go(D, kind, pan, px, t0=0.0, air=0.0):
         D.put(a, S(y), -19 + d, sp)
     for k in ("launch_sw_seated_lever", "launch_sw_home_lever"): x = F.J(k, t); D.put(first((np.abs(x - x[i0]) > 0.4) & on, t), S(knock(0.0002, B["lever"], r)), -25, pan("launch_rail_front"))
     # the line leaves the drum: the drum turns 43 times a second in real life, once in a second of the picture; the braid hisses, and every turn has its own hump
-    line = np.interp(t, [0, T["release"], T["home"], n / SR], [0, 0, 1, 1]) ** 1.4 * (1 - 0.22 * np.clip((t - T["home"]) / 3, 0, 1)); ph = 2 * np.pi * np.cumsum(line * 43.0 * 0.022) / SR; A = 1 + 0.42 * np.sin(ph) + 0.16 * np.sin(2 * ph + 1.1) + 0.10 * np.sin(9 * ph + 0.3); D.run(D.noise(lambda f, q: hump(f, 900 + 1100 * at_(q, t, line * A), 6.5, 9.0)) * line * A * np.exp(0.2 * slow(n, 0.02, r)), -40, pan("winch_drum"))
+    line = np.interp(t, [0, T["release"], T["home"], n / SR], [0, 0, 1, 1]) ** 1.4 * (1 - 0.22 * np.clip((t - T["home"]) / 3, 0, 1)) * gone; ph = 2 * np.pi * np.cumsum(line * 43.0 * 0.022) / SR; A = 1 + 0.42 * np.sin(ph) + 0.16 * np.sin(2 * ph + 1.1) + 0.10 * np.sin(9 * ph + 0.3); D.run(D.noise(lambda f, q: hump(f, 900 + 1100 * at_(q, t, line * A), 6.5, 9.0)) * line * A * np.exp(0.2 * slow(n, 0.02, r)), -40, pan("winch_drum"))
     h = 2 * np.pi * np.cumsum(46.0 * np.maximum(line, 0.02) ** 0.8 * (1 + 0.006 * slow(n, 0.1, r))) / SR; D.run(sum(a * np.sin(k * h + p) for k, a, p in ((2, 1.0, 0), (3, 0.8, 1), (4, 0.55, 2), (6, 0.35, 0.5), (9, 0.16, 3))) * line * (1 + 0.25 * np.sin(ph)) * (1 + 0.3 * slow(n, 0.03, r)), -39, pan("winch_drum"))
     # the dart: free of the yoke when the sled stops, out of the half pipe a little later, then only air
-    D.mark(T["sep"], "dart leaves"); D.run(D.noise(lambda f, q: hump(f, 1100.0, 7.0, 8.0)) * smooth(np.interp(t, [T["home"], T["home"] + 0.03, T["sep"] - 0.05, T["sep"] + 0.03], [0, 1, 0.8, 0]), 0.02), -33, float(np.interp(T["sep"], t, px))); go = np.interp(t, [T["home"] - 0.3, T["sep"], T["sep"] + 0.5, T["sep"] + 1.7, n / SR], [0, 0.75, 1.0, 0.62, 0.40]); D.run(rush(7.24 * go, r, c0=430.0), -36 + air, np.clip(px, -1, 1.1))
+    D.mark(T["sep"], "dart leaves"); D.run(D.noise(lambda f, q: hump(f, 1100.0, 7.0, 8.0)) * smooth(np.interp(t, [T["home"], T["home"] + 0.03, T["sep"] - 0.05, T["sep"] + 0.03], [0, 1, 0.8, 0]), 0.02), -33, float(np.interp(T["sep"], t, px))); go = np.interp(t, [T["home"] - 0.3, T["sep"], T["sep"] + 0.5, T["sep"] + 1.7, n / SR], [0, 0.75, 1.0, 0.62, 0.40]) * gone; D.run(rush(7.24 * go, r, c0=430.0), -36 + air, np.clip(px, -1, 1.1))
     return D
 
 
@@ -296,11 +300,15 @@ def j_gears(kind=None):
     return let_go(D, "c", pan, np.interp(t, [F.at(F.e["home"]), F.at(F.e["sep"]) + 0.3], [0.0, 0.8]), t0, -5.0)
 
 
+def skin(D, x, px, high=1.0):
+    """the border between plastic and glass runs along the machine (x): a very soft rubbed glass, only as long as it runs. high: a larger thing has a lower glass. Returns how fast it runs"""
+    n, r = D.n, D.r; vx = np.abs(speed(x, 0.03)); vx = vx / vx.max(); G = body(high * np.array([1174.7, 1760.0, 2349.3, 2960.0, 3520.0, 4699.0]), [1.1, 0.9, 0.75, 0.6, 0.5, 0.35], [1.0, 0.7, 0.5, 0.22, 0.2, 0.1]); G = G * np.minimum(1, np.arange(len(G)) / (0.03 * SR)); D.run(conv(hp(r.standard_normal(n), 800) * vx ** 1.3 * np.exp(0.35 * slow(n, 0.07, r)), G), -34, 0.6 * px); D.run(D.noise(lambda f, s: hump(f, 3600.0, 6, 9)) * vx ** 1.5, -46, 0.8 * px); return vx
+
+
 def k_glass(kind=None):
     """the skin of the dart turns clear, the small motors inside get to work one after the other, in the air, without soil; then everything folds back and the skin closes"""
     D = Desk("k_glass"); F, n, t, r = D.F, D.n, D.t, D.r; g = np.arange(0, D.n / SR + 0.005, 0.005); q = F.inner(("x", "leg", "pod", "a"), g); x, leg, pod, aug = (np.interp(t, g, q[k]) for k in ("x", "leg", "pod", "a")); H = hull(); ang = 2 * np.pi * g / F.sec; px = np.interp(t, g, [np.clip(F.pan((np.cos(a) * (v - 0.078), np.sin(a) * (v - 0.078), 0.101))[0], -1, 1) for a, v in zip(ang, q["x"])])
-    # the border between plastic and glass runs along the dart: a very soft rubbed glass, only as long as it runs
-    vx = np.abs(speed(x, 0.03)); vx = vx / vx.max(); G = body([1174.7, 1760.0, 2349.3, 2960.0, 3520.0, 4699.0], [1.1, 0.9, 0.75, 0.6, 0.5, 0.35], [1.0, 0.7, 0.5, 0.22, 0.2, 0.1]); G = G * np.minimum(1, np.arange(len(G)) / (0.03 * SR)); D.run(conv(hp(r.standard_normal(n), 800) * vx ** 1.3 * np.exp(0.35 * slow(n, 0.07, r)), G), -34, 0.6 * px); D.run(D.noise(lambda f, s: hump(f, 3600.0, 6, 9)) * vx ** 1.5, -46, 0.8 * px)
+    vx = skin(D, x, px)
     up = lambda v, lim: C.runs(t, v, lim); vl, vp, va = speed(leg, 0.02), speed(pod, 0.02), speed(aug, 0.02); D.log += [(first(vx > 0.05, t), "skin turns clear"), (up(vx, 0.05)[-1][0], "skin comes back")]
     # leg, arms: a small gear motor each; the picture starts and stops them softly, so do the motors
     case = L.n20_case(); w = 118.0 * smooth(np.clip(np.abs(vl) / 150.0, 0, 1.5) ** 0.55 * (np.abs(vl) > 3), 0.03); D.run(lp(conv(motor(w, r, POLES, 1, 118.0, tone=1.1, hiss=0.5) + 0.35 * motor(w, r, 23, 1, 118.0, tone=0, hiss=0), case), 4200, 1), -28, -0.12); w = 95.0 * smooth(np.clip(np.abs(vp) / 62.0, 0, 1.5) ** 0.55 * (np.abs(vp) > 1.5), 0.03); D.run(lp(conv(motor(w, r, POLES, 1, 95.0, tone=1.2, hiss=0.5), case), 3800, 1), -29, 0.0)
@@ -317,17 +325,47 @@ def k_glass(kind=None):
     D.run2(Y, -28); return D
 
 
+# ------------------------------------------------------------------------------------------------ m the launcher as glass, in a circle
+def m_glass_launcher(kind=None):
+    """the walls turn clear; motor and gears pull the sled back tooth by tooth against the springs; it lets go, about ten times slower than real; then the motor turns the other way and winds
+    line and dart in; the walls come back. Everything stands still at both ends, so it can run in a circle"""
+    D = Desk("m_glass_launcher"); F, n, t, r = D.F, D.n, D.t, D.r; B = big_bodies(); H = hull(); P = C.places(F.name); g = np.arange(0, F.sec + 0.002, 0.004); T1, T2 = F.pts[0, 0], F.pts[-1, 0]; j = lambda k: f'J["{k}"]'; spot = [f"(Q @ [80.0, 0, 0, 1])[{k}]" for k in range(3)]
+    x, main, cam, turn, now, gear, sled, slide, drum, *way = (np.interp(t, g, v) for v in F.inner(["x", "main", "D_", "piv.rotation_euler[2]", "t", j("launch_big_gear"), j("launch_carriage"), j("winch_collar_slide"), j("winch_drum"), *spot], g).values()); way = scene(np.stack(way, -1), (-66.0, 125.0, C.GZ))
+    def side(p):                                                                            # a point of the launcher, which turns on its table -> side of the picture, for the whole film; the camera looks along (0.90, 0.95, -0.26)
+        c, s = np.cos(turn), np.sin(turn); a, b, h = c * p[..., 0] - s * p[..., 1], s * p[..., 0] + c * p[..., 1], p[..., 2] - 0.19; l = np.array([0.90, 0.95, -0.26]); z = (l[0] * a + l[1] * b + l[2] * h) / np.linalg.norm(l) + cam * np.linalg.norm(l); return np.clip((l[1] * a - l[0] * b) / np.hypot(l[0], l[1]) / z * 50 / 18, -1, 1)
+    row = lambda k: side(scene(P[k], (-66.0, 125.0, C.GZ))); pan = lambda k, a: float(row(k)[int(a * SR)]); vx = skin(D, x, side(np.stack([x, 0 * x, 0 * x + 0.2], -1)), 0.75); D.mark(first(vx > 0.05, t), "walls turn clear"); D.mark(C.runs(t, vx, 0.05)[-1][0], "walls come back")
+    # the motor: 0.75 turns a second at its white wheel in real life; faster in the picture means a little higher, slow motion a little lower
+    vm = speed(main, 0.01); vw = np.abs(vm) * 2.75 / 360; on = smooth((vw > 0.01) * 1.0, 0.02); pull = np.where(t < F.at(F.e["release"]), (4.0 + 0.114 * (24 + sled)) / 34.2, 0) * on; back = (t > T2) & (vm < 0); w = smooth(37.5 * (vw / 0.75) ** 0.55 * (1 - 0.22 * pull), 0.01); load = (0.40 + 0.60 * pull) * (1 - 0.62 * back)          # winding in is light work and a long stretch: it stays behind the draw
+    D.run(conv(motor(w, r, 12, 1, 45.0, tone=1.0, hiss=0.7), L.wiper_case()) * load, -28.5, 0.8 * row("motor_gearbox")); D.run(mesh(teeth(2.75 * main, 16, load, r, ref=400.0), mix((B["gear"], 1.0), (B["stand"], 0.8)), r, 0.00045), -31.5, row("motor_pinion")); D.run(mesh(teeth(1.5 * main, 26, (0.4 + 0.6 * back) * on, r, ref=700.0), mix((B["row"], 0.6), (B["stand"], 1.0)), r, 0.0009), -37, row("winch_idler_2"))
+    for a, b, d in C.runs(t, vm, 30.0, 0.8): D.mark(a, "motor on"); D.put(a, knock(0.0005, mix((B["stand"], 1.0), (B["row"], 0.5)), r), -22 if d > 0 else -19, pan("motor_pinion", a)); D.put(b, knock(0.0009, B["stand"], r), -25, pan("motor_pinion", b))
+    for q, d in C.crossings(t, slide, [-5.3, -0.25]):
+        if (q < T1) == (slide[int(q * SR)] < -2): w_ = "drum free" if q < T1 else "collar in"; D.mark(q, w_); D.put(q, knock(0.0003, mix((B["drum"], 1.0), (B["small"], 0.5), (B["stand"], 0.5)), r, 0.3), -21 if q < T1 else -17, pan("winch_drum", q))
+    # tooth after tooth comes into the rack (40 teeth: every 9 degrees), each one a little harder than the one before; springs and plastic answer
+    into = mix((B["gear"], 1.0), (B["sled"], 0.9)); under = mix((B["rail"], 1.0), (B["wall"], 0.6)); a = first(sled > 0.5, t); D.mark(a, "gear takes the sled"); D.put(a, knock(0.0005, mix((B["wall"], 0.8), (B["small"], 0.5), (B["rail"], 0.6)), r, 0.3), -18, pan("launch_big_gear", a))
+    for q, _ in C.crossings(t, gear, np.arange(-360, 0, 9.0) + 3.0):
+        if a + 0.05 < q < T1: f = float(pull[int(q * SR)]); d = -20 + 8 * f + 0.8 * r.standard_normal(); D.mark(q, "tooth"); D.put(q, knock(0.00030, into, r, 0.4), d, pan("launch_big_gear", q)); D.put(q + 0.0025, knock(0.0007, under, r, 0.3), d - 1, pan("launch_carriage", q)); D.put(q, coil(0.30, r, t60=0.22), d - 11, pan("launch_rail_front", q))
+    for q, c in ((0.45, 0.05), (0.70, 0.07), (0.90, 0.10), (0.99, 0.14)): q = first(pull > q * pull.max(), t); D.put(q, creak(c, r, 80, 150, B["wall"]), -30 + 6 * c / 0.14, pan("launch_side_r", q))
+    D.run(D.noise(lambda f, q: hump(f, 1200.0, 7, 8)) * smooth(np.clip(speed(sled, 0.01) / 90.0, 0, 1.2) * (t < T1), 0.01), -40, row("launch_carriage"))
+    let_go(D, 2.0, lambda k: pan(k, 4.5), side(way), T1, -5.0, False, T2)
+    # line on the drum, every turn with its own hump; the dart comes over the roller and slides down into the rail
+    ph = np.radians(drum); vd = np.clip(np.abs(speed(drum, 0.02)) / 1200.0, 0, 1.2) * back; A = 1 + 0.42 * np.sin(ph) + 0.16 * np.sin(2 * ph + 1.1); D.run(D.noise(lambda f, q: hump(f, 1500.0, 6.5, 9.0)) * smooth(vd, 0.02) * A * np.exp(0.2 * slow(n, 0.02, r)), -40, row("winch_drum"))
+    tilt = np.interp(now, F.m.t, F.m.states["dart_pitch_deg"]); hang = first((t > T2) & (tilt < -89.5), t); touch = first((t > hang) & (tilt > -89), t); lies = first((t > touch) & (tilt > 33.5), t); seat = first(now >= F.e["seated"], t); px = side(way); at = lambda q: float(px[int(q * SR)]); v = np.linalg.norm(np.stack([speed(way[:, k], 0.02) for k in range(3)]), axis=0)
+    D.mark(touch, "dart at the roller"); D.put(touch, knock(0.0012, mix((H, 1.0), (B["rail"], 0.4)), r, 0.3), -21, at(touch)); D.mark(lies, "dart in the rail"); D.put(lies, knock(0.0008, mix((H, 1.0), (B["rail"], 0.9)), r, 0.3), -15, at(lies)); D.put(lies + 0.045, knock(0.0006, mix((H, 0.7), (B["rail"], 1.0)), r, 0.3), -21, at(lies))
+    D.run(conv(D.noise(lambda f, q: hump(f, 800.0, 8, 8)), H) * smooth(np.clip(v / 0.5, 0, 1.3) * np.interp(t, [touch, touch + 0.02, lies, lies + 0.02, seat, seat + 0.01], [0, 0.45, 0.45, 1, 1, 0]), 0.008), -37, px); y, z = click((0.141, 0.052, 0.006), "PPA-CF", mix((B["rail"], 1.0), (H, 0.8)), r, 0.8); D.mark(seat, "dart seated"); D.put(seat, y, -11, at(seat), z); return D
+
+
 def h_build_dart(kind=None): return building("h_build_dart")
 def i_build_launcher(kind=None): return building("i_build_launcher")
 def turn_dart(kind=None): return Desk("turn_dart")
 def turn_launcher(kind=None): return Desk("turn_launcher")
-FILMS = {f.__name__: f for f in (turn_dart, turn_launcher, a_draw, b_shot, c_flight, d_righting, e_drills, f_pull, g_home, h_build_dart, i_build_launcher, j_gears, k_glass)}
+FILMS = {f.__name__: f for f in (turn_dart, turn_launcher, a_draw, b_shot, c_flight, d_righting, e_drills, f_pull, g_home, h_build_dart, i_build_launcher, j_gears, k_glass, m_glass_launcher)}
 
 
 # ------------------------------------------------------------------------------------------------ the finished track of one film
 AIR, ROOM, TURN = -47.0, -58.0, -46.0          # wind and room under the sounds, and the room alone in the two films that run in a circle, dB
-LUFS = dict(a_draw=-18, b_shot=-19, c_flight=-21, d_righting=-22, e_drills=-19, f_pull=-20, g_home=-20, h_build_dart=-23, i_build_launcher=-22, j_gears=-20, k_glass=-25)
+LUFS = dict(a_draw=-18, b_shot=-19, c_flight=-21, d_righting=-22, e_drills=-19, f_pull=-20, g_home=-20, h_build_dart=-23, i_build_launcher=-22, j_gears=-20, k_glass=-25, m_glass_launcher=-23)
 START = dict(a_draw=3.0, b_shot=14.0, c_flight=23.0, d_righting=31.0, e_drills=42.0, f_pull=52.0, g_home=62.0)          # which piece of the one bed of air a film takes
+CIRCLE = ("m_glass_launcher",)          # films with sounds that run in a circle
 _AIR = {}
 
 
@@ -356,6 +394,10 @@ def finish(X, top=-1.6, cut=62):
 def film(name, kind=None, parts=None):
     n = C.frames(name) * SR // C.FPS; one = C.first_of(name)
     if name.startswith("turn"): return L.room(n) * db(TURN + 20), 0.0                          # only the room: it runs in a circle
+    if one in CIRCLE:                                                                          # what still rings at the end goes on at the beginning
+        Y = sounds(name, kind, parts); X = Y[:n].copy(); X[:len(Y) - n] += Y[n:]; X = X + L.room(n) * db(ROOM + 20)
+        for _ in range(2): X = X * db(LUFS[one] - L.loudness(X)); X, held = finish(np.r_[X, X, X]); X = X[n:2 * n]
+        return X, held
     X = sounds(name, kind, parts)[:n] + (air(n, START[one]) * db(AIR + 20) if one in OUT else L.room(n) * db(ROOM + 20))
     for _ in range(2): X = X * db(LUFS[one] - L.loudness(X)); X, held = finish(X)
     return L.ends(X), held

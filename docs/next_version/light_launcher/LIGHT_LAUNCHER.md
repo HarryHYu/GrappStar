@@ -121,7 +121,7 @@ Barrel at 38 degrees. The sums count line weight, line drag in air, the loose dr
 | 5 kg | 29 N | **54 N** | 74 N | 20 N | 36 N | 38 N |
 | 10 kg | 43 N | **116 N** | 152 N | 42 N | 77 N | 71 N |
 
-The project's own older sum gives 27 and 40 N for today, close to mine. Guessed rover: 30 cm between the axles, weight in the middle, front edge 5 cm ahead of the front axle. **A 5 kg rover is only just enough.** The last column but two shows why the hinge matters: if it jams, the new one is worse than the old one.
+The project's own older sum gives 27 and 40 N for today, close to mine. Guessed rover: 30 cm between the axles, weight in the middle, front edge 5 cm ahead of the front axle. *Note of 24 December: the last column uses a drag of 0.2, which means wheels that roll. With locked wheels it is much more, see `../which_ground/WHICH_GROUND.md`, section 4.* **A 5 kg rover is only just enough.** The last column but two shows why the hinge matters: if it jams, the new one is worse than the old one.
 
 ## 8. What would have to be bought (next version only)
 

@@ -14,7 +14,7 @@ State 24 December 2026. This is the thinking part only. It **looks, counts and s
 
 ![Real robot video. Blue arrows: ground points that agree with driving. The program finds paving and suggests nothing](pictures/1_real_robot.jpg)
 
-*Real video of another robot, not ours (source in section 7). In this picture the camera reads 0.52 m/s and the wheels 0.33: a single look can be far off, so it needs many.*
+*Real video of another robot, not ours: Laura Gaspar, University of Coimbra, "Outdoor_DEEC_withRamp_Segmentation", [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); arrows and text added by us. In this picture the camera reads 0.52 m/s and the wheels 0.33: a single look can be far off, so it needs many.*
 
 ## 2. Am I stuck?
 
@@ -90,8 +90,8 @@ Not tested: speed on the Jetson. On a rented computer one look at the motion tak
 
 ```bash
 cd jetson_smart
-python3 -m pytest                          # 43 tests, about a minute
-python3 -m smart_rover --help              # the desk test, see DESK_PLAN.md
+python3 -m pytest                          # 49 tests, about a minute
+python3 -m smart_rover demo                # the desk demo, see DESK_PLAN.md
 python3 -m smart_rover.sim.compare         # section 5
 python3 -m smart_rover.sim.stuck_trials    # section 2
 python3 -m smart_rover.sim.spot_trials     # section 3, some minutes
@@ -99,6 +99,6 @@ python3 -m smart_rover.sim.spot_trials     # section 3, some minutes
 
 Needs only what is on the Jetson already (numpy, OpenCV); it also passed with the same Python and numpy versions. All results: `results/`. Scripts for the real pictures: `tools/`.
 
-- Robot videos, CC BY 4.0, [outdoors](https://zenodo.org/records/13874143/files/Outdoor_DEEC_withRamp.bag), [indoors 1 and 3](https://zenodo.org/records/13873937/files/ISRsea_Seq2.bag), [indoors 2](https://zenodo.org/records/13873711/files/MRL_Seq2.bag) (files of 11 to 17 GB). Picture 1 is one frame of the first, with arrows and text added.
+- Robot videos: **Laura Gaspar, University of Coimbra**, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): [Outdoor_DEEC_withRamp_Segmentation](https://zenodo.org/records/13874143) (outdoors), [ISRsea_Seq123](https://zenodo.org/records/13873937) (indoors 1 and 3), [MRL_Seq123_withSegmentation](https://zenodo.org/records/13873711) (indoors 2). Picture 1 is one frame of the first, changed: larger, with arrows and text.
 - Photos: 1279 freely licensed ones of COCO val2017 with their labels, from images.cocodataset.org. None is copied into this project.
 - Model: [YOLOX nano](https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx), Apache 2.0, details in `models/README.md`. Trained by its makers on other COCO photos, so a garden may be harder.

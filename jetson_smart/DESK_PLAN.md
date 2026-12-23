@@ -1,32 +1,46 @@
-# On the desk: the Jetson and only the webcam
+# The desk demo: 20 minutes, only the Jetson and the webcam
 
-No launcher, no dart, no battery. About an hour. The program only looks. It writes a picture every second into `desk_pictures/`; the newest is `newest.jpg`. Ctrl+C ends it. Close the operator page first: only one program can have the camera.
+No soldering, no launcher, no battery, no dart. The program **pretends** that the rover's wheels turn. The camera then decides if the rover really moves.
 
-**Before you begin**
+**You need:** Jetson with its monitor and keyboard, the webcam, a blanket or cloth **with a pattern**, a book or a small trolley.
+
+**1. Get it (3 min).** Close the operator page if it is open.
 
 ```bash
-cd ~/GrappStar/jetson_smart
-python3 -m pytest
-ls /dev/video*
+cd ~/GrappStar && git pull && cd jetson_smart
 ```
 
-Put the camera on a box, looking a little down. Measure with a ruler from the table (or floor) to the lens, and the tilt with a phone. Say 0.30 m and 15 degrees:
+**2. Put it up (5 min).** Blanket flat on the table. Webcam on the book, lens **20 cm** above the blanket, looking forward and a little **down** (about 20 degrees). The blanket fills at least the lower half of the picture. Light on.
 
-| # | Do | Type | Good when |
-|---|---|---|---|
-| 1 | Nothing moves. Newspaper or a patterned cloth in front of the camera | `python3 -m smart_rover --height 0.30 --pitch 15` | "camera moves" stays under 0.02 m/s. **Write down the two times (ms)**: motion should be under 100, spot under 5000 |
-| 2 | Push the camera forward 50 cm along a ruler in about 5 s, three times | the same | it shows about 0.10 m/s. Off by a quarter is normal, by half is not: measure height and tilt again |
-| 3 | Pretend to be stuck: the wheels "turn", the camera stands still | add `--speed 0.2` | "stuck" after 3 to 6 s |
-| 4 | The same, now push the camera at about 0.2 m/s | the same | it goes back to "moving" |
-| 5 | Nod and turn the camera by hand, don't push it | without `--speed` | speed stays small |
-| 6 | Cover the lens with a cloth | with `--speed 0.2` | "cannot tell" after 2 s, and no suggestion |
-| 7 | Somebody walks through the picture, 1 to 8 m away. Also sitting, kneeling, from behind, half behind a chair | without `--speed` | "NO SUGGESTION: I see a person". **Count every miss, out of 20 tries for each distance** |
-| 8 | A pet, a soft toy, a ball, a bottle | the same | write down what it says |
-| 9 | Camera on the lawn, height and tilt measured again. Phone on the grass for the slope | add `--slope 2` (your number) | a ring on clear grass, never on a stone or on bare earth |
-| 10 | The same place, camera carried forward 60 cm, slowly, at the same height | `--level`, no `--slope` | on flat grass the slope is under 4 degrees. Then try a real slope and compare with the phone |
+**3. Start.**
 
-**Keep:** the folder of pictures, the printed lines (add `| tee desk.txt`), and a list of what was wrong.
+```bash
+python3 -m smart_rover demo
+```
 
-**Stop and think when** step 7 misses a person nearer than 5 m more than once in 20 tries, or step 3 or 4 is wrong. Then the smart part is not ready for the garden.
+**4. Play (5 min).**
 
-**Not in this plan on purpose:** anything with springs, the winch or a dart. A good desk test is no reason to leave out a safety rule.
+| You do | It should say |
+|---|---|
+| nothing, camera stands still | LOOK, then **STUCK** (red) after about 2 s |
+| push the book slowly and evenly forward, a hand's width each second | **MOVING** (green), yellow arrows |
+| stop pushing | **STUCK** after about 2 to 4 s |
+| cover the lens with your hand | **CANNOT TELL** (grey) after about 1 s |
+
+`q` ends, `f` switches full screen.
+
+**5. Film it (5 min).** Phone level, monitor **and** hand with the camera in the picture. Push 5 s, stop 5 s, push again. Say: "The wheels are only pretended. The camera is real."
+
+**6. Write down:** did it ever say STUCK while you pushed? MOVING while it stood still? How often out of 10?
+
+| If | Then |
+|---|---|
+| NO CAMERA | USB plug out and in again. Other camera programs closed. It keeps looking by itself |
+| the wrong camera | `python3 -m smart_rover demo --camera 1` (or 0, 2) |
+| CANNOT TELL all the time | more light, a cloth with more pattern |
+| STUCK while you push | push faster, or tilt the camera lower. Other height? Add `--height 0.12` |
+| "I find no monitor" | type it on the Jetson's own screen, not over ssh |
+
+**Honest:** tested on another computer with drawn and recorded videos, **never with this webcam or on the Jetson**. If something fails, photograph the screen, that already helps.
+
+*More to try another day (people in the picture, a spot on the lawn): `python3 -m smart_rover --help`.*

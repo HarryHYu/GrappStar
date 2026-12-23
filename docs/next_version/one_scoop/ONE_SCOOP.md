@@ -13,6 +13,8 @@
 - **So this is an anchor for dry sand.** Damp sand and a dug bed are a gamble. Never on lawn or settled soil.
 - **Corrected 23 December, late:** team A found an error in my sum. Soil that sticks pressed the blade down after only 4 mm of cover. The garden numbers fell a lot, dry sand did not change.
 
+**For the judges: why bother, if it is only about 1.3 times the rival per gram?** Not because it is stronger: it is not, and the ranges overlap so far that the rival may be better. The honest reasons are small. It is one printed piece without a kayak anchor, a metal rod or a screw. Anybody with a printer can make it again in an afternoon for the price of 120 g of plastic, in any size, and change one number in the drawing. That makes it a good test piece for a question nobody has answered for small rovers: how light can a thrown anchor be? Against it: the rival exists, was thrown, pulled 75 N and came back into its launcher. Ours has done nothing yet. It is bulky, does **not** fold flat, no launcher is drawn for it, and we have not checked how it comes home. Its edge must be filed and wears. It is for dry sand only. If its first ten drops and five pulls fail, the rival's plough is the better choice, and we should say so. For small rovers see [SMALLEST.md](SMALLEST.md).
+
 ## 2. Both anchors in both simulations
 
 Same dry sand, same start (on nose and line end), same line, no soil hardness. N, middle and 10 to 90 %.

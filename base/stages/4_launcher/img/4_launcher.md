@@ -31,15 +31,7 @@ The launcher throws the dart. Two or three long springs pull a sled forward alon
 
 Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. Then print 4h (the same parts in PPA-CF, dry the filament first), swap them in (take the launcher apart in the reverse order of the steps) and only then hang in the first spring. **No spring on the PLA parts of 4f**: the plain yoke could crack when the bumpers stop it. The new yoke needs 4 brass inserts: pull them out of the PLA yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers) or take new ones.
 
-## Save plastic, if you like
-
-| Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place, 30 % |
-|---|---|---|---|
-| 4a_deck_big | 564 g, 10 h 15 min | 6 walls: 300 g, 6 h 55 min | holds 1.9 times the load |
-| 4b_rails | 559 g, 18 h 5 min | 6 walls: 451 g, 15 h | holds 3.7 times the load |
-| 4c_deck_small_and_tools (only the small deck tile is lighter) | 499 g, 10 h 55 min | 6 walls: 439 g, 10 h 10 min | holds 2.3 times the load |
-
-Either works; the lower one saves 0.4 kg and 7 hours. (At 100 % the weakest place holds 2.1 times the load.) Not "gyroid": it saves the same plastic but takes longer than 100 %. **Everything else stays at 100 %:** the two side plates (their legs carry the blow of every shot), the gears, the sled, the yoke, the axle, the sleeve, the pins, the red bar, the crank extension, the square blocks, the dummy (its weight counts) and everything in PPA-CF.
+**Everything at 100 % infill**, also the big flat parts. An older sheet allowed 30 % for some: that sum was too good, do not use it.
 
 | ![](4a_deck_big.jpg "35 mm") | ![](4b_rails.jpg "35 mm") | ![](4c_deck_small_and_tools.jpg "35 mm") | ![](4d_side_left.jpg "35 mm") |
 |---|---|---|---|

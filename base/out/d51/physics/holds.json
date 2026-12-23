@@ -8,12 +8,13 @@
    "case": "512 N stop",
    "what": "bridge on the deck, roof (along the layers)",
    "load": "604 N a side",
-   "value": 7.2,
+   "value": 2.5,
    "unit": "MPa",
-   "allowed": 40.0,
-   "sf": 5.6,
+   "allowed": 35.0,
+   "sf": 14.2,
    "plate": "4a/4c",
-   "sf_low": 3.9
+   "sf_low": 8.0,
+   "need": 1.5
   },
   {
    "case": "512 N stop",
@@ -24,7 +25,8 @@
    "allowed": 15.0,
    "sf": 2.7,
    "plate": "4a/4c",
-   "sf_low": 2.3
+   "sf_low": 2.3,
+   "need": 1.5
   },
   {
    "case": "512 N stop",
@@ -35,7 +37,8 @@
    "allowed": 15.0,
    "sf": 3.0,
    "plate": "4a/4c",
-   "sf_low": 3.0
+   "sf_low": 3.0,
+   "need": 1.5
   },
   {
    "case": "512 N stop",
@@ -43,10 +46,11 @@
    "load": "604 N at 12 mm",
    "value": 12.9,
    "unit": "MPa",
-   "allowed": 40.0,
-   "sf": 3.1,
+   "allowed": 35.0,
+   "sf": 2.7,
    "plate": null,
-   "sf_low": null
+   "sf_low": null,
+   "need": 1.5
   },
   {
    "case": "512 N stop",
@@ -54,10 +58,23 @@
    "load": "256 N a side",
    "value": 14.6,
    "unit": "MPa",
-   "allowed": 40.0,
-   "sf": 2.7,
+   "allowed": 35.0,
+   "sf": 2.4,
    "plate": null,
-   "sf_low": null
+   "sf_low": null,
+   "need": 1.5
+  },
+  {
+   "case": "512 N stop",
+   "what": "side plate, hottest point: the inner corner over the rear foot",
+   "load": "256 N a side",
+   "value": 25.1,
+   "unit": "MPa",
+   "allowed": 35.0,
+   "sf": 1.4,
+   "plate": null,
+   "sf_low": null,
+   "need": 1.3
   },
   {
    "case": "512 N stop",
@@ -68,18 +85,20 @@
    "allowed": 7.5,
    "sf": 4.0,
    "plate": "4a/4c",
-   "sf_low": 3.8
+   "sf_low": 3.8,
+   "need": 1.5
   },
   {
    "case": "512 N stop",
    "what": "square lugs between rails and side plates (side pressure)",
    "load": "128 N each",
-   "value": 2.2,
+   "value": 3.4,
    "unit": "MPa",
-   "allowed": 40.0,
-   "sf": 18.4,
+   "allowed": 35.0,
+   "sf": 10.2,
    "plate": "4b",
-   "sf_low": 10.3
+   "sf_low": 5.7,
+   "need": 1.5
   },
   {
    "case": "512 N stop",
@@ -90,7 +109,8 @@
    "allowed": 15.0,
    "sf": 6.0,
    "plate": "4b",
-   "sf_low": 3.7
+   "sf_low": 3.7,
+   "need": 1.5
   },
   {
    "case": "3 springs drawn",
@@ -98,10 +118,11 @@
    "load": "6.0 N m",
    "value": 2.5,
    "unit": "MPa",
-   "allowed": 40.0,
-   "sf": 15.9,
+   "allowed": 35.0,
+   "sf": 13.9,
    "plate": null,
-   "sf_low": null
+   "sf_low": null,
+   "need": 1.5
   },
   {
    "case": "3 springs on the red bar",
@@ -109,10 +130,11 @@
    "load": "60 N at 24 mm",
    "value": 2.2,
    "unit": "MPa",
-   "allowed": 40.0,
-   "sf": 18.0,
+   "allowed": 35.0,
+   "sf": 15.7,
    "plate": null,
-   "sf_low": null
+   "sf_low": null,
+   "need": 1.5
   },
   {
    "case": "3 springs on the red bar",
@@ -123,7 +145,8 @@
    "allowed": 7.5,
    "sf": 28.3,
    "plate": "4b",
-   "sf_low": 23.7
+   "sf_low": 23.7,
+   "need": 1.5
   },
   {
    "case": "75 N tow",
@@ -134,7 +157,8 @@
    "allowed": 600.0,
    "sf": 7.5,
    "plate": "4a",
-   "sf_low": 6.0
+   "sf_low": 6.0,
+   "need": 1.5
   },
   {
    "case": "75 N tow",
@@ -145,7 +169,8 @@
    "allowed": 600.0,
    "sf": 7.5,
    "plate": "4a",
-   "sf_low": 6.0
+   "sf_low": 6.0,
+   "need": 1.5
   },
   {
    "case": "75 N tow",
@@ -156,7 +181,8 @@
    "allowed": 15.0,
    "sf": 7.5,
    "plate": null,
-   "sf_low": null
+   "sf_low": null,
+   "need": 1.5
   },
   {
    "case": "75 N tow",
@@ -164,10 +190,11 @@
    "load": "132 N at 42 mm",
    "value": 2.6,
    "unit": "MPa",
-   "allowed": 40.0,
-   "sf": 15.4,
+   "allowed": 35.0,
+   "sf": 13.4,
    "plate": null,
-   "sf_low": null
+   "sf_low": null,
+   "need": 1.5
   },
   {
    "case": "fuse pins break",
@@ -178,7 +205,8 @@
    "allowed": 600.0,
    "sf": 2.4,
    "plate": "4a",
-   "sf_low": 1.9
+   "sf_low": 1.9,
+   "need": 1.5
   },
   {
    "case": "fuse pins break",
@@ -189,7 +217,8 @@
    "allowed": 600.0,
    "sf": 2.4,
    "plate": "4a",
-   "sf_low": 1.9
+   "sf_low": 1.9,
+   "need": 1.5
   },
   {
    "case": "fuse pins break",
@@ -200,7 +229,8 @@
    "allowed": 15.0,
    "sf": 2.4,
    "plate": null,
-   "sf_low": null
+   "sf_low": null,
+   "need": 1.5
   },
   {
    "case": "fuse pins break",
@@ -208,10 +238,11 @@
    "load": "413 N at 42 mm",
    "value": 8.1,
    "unit": "MPa",
-   "allowed": 40.0,
-   "sf": 4.9,
+   "allowed": 35.0,
+   "sf": 4.3,
    "plate": null,
-   "sf_low": null
+   "sf_low": null,
+   "need": 1.5
   },
   {
    "case": "fuse pins break while cocking",
@@ -222,18 +253,20 @@
    "allowed": 600.0,
    "sf": 3.3,
    "plate": "4a",
-   "sf_low": 2.7
+   "sf_low": 2.7,
+   "need": 1.5
   },
   {
    "case": "shot's kick backwards",
    "what": "launcher's front screws",
-   "load": "90 N",
-   "value": 151.8,
+   "load": "91 N",
+   "value": 154.1,
    "unit": "N",
    "allowed": 600.0,
-   "sf": 4.0,
+   "sf": 3.9,
    "plate": "4a/4c",
-   "sf_low": 3.2
+   "sf_low": 3.1,
+   "need": 1.5
   }
  ],
  "insert_n": 600.0,

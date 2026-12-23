@@ -6,8 +6,12 @@ import { holds } from './holds.js';
 
 const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c));
 let stage = null, spots = [], vh = 1, now = -1;
+const upright = matchMedia('(max-aspect-ratio:10/11)');
 
-const flat = () => film.classList.add('flat');
+const flat = () => {
+  film.classList.add('flat');
+  caps.forEach(c => { c.style.visibility = ''; c.style.removeProperty('--o'); });      // the scroll may have hidden some already
+};
 
 // Where each chapter begins and ends on the page. A chapter is on when the middle line of the window is inside it.
 const measure = () => {
@@ -18,6 +22,22 @@ const measure = () => {
     const top = i ? 0 : vh * .5, end = i === chaps.length - 1 ? vh * .5 : 0;      // the first one starts, the last one ends with the window
     return { a: r.top + y + top, h: r.height - top - end, b: r.bottom + y };
   });
+  rooms();
+};
+
+// The part of the picture that no words cover: the scene keeps what each chapter is about inside it.
+// First between the headline and the lines at the bottom, then right of the words, on an upright screen above them.
+let words = { x: 0, y: 0 }, low = false;
+const rooms = () => {
+  low = upright.matches;
+  const b = canvas.getBoundingClientRect(), W = b.width, H = b.height, box = q => q.getBoundingClientRect();
+  const first = box(caps[0]), h1 = box($('h1', caps[0])).bottom - first.top, under = box($('.under', caps[0])).top - first.top;
+  const cap = caps[1], end = W - (low ? 26 : Math.max(16, innerWidth * .024) + 52);
+  words = { x: box(cap).right - b.left, y: parseFloat(getComputedStyle(cap).top) };
+  stage?.room([
+    [low ? 8 : W * .1, h1 + 6, end, Math.min(H, under - 10)],
+    low ? [8, 72, end, words.y - 26] : [words.x + 30, 72, end, H - 24],
+  ]);
 };
 
 const knots = $('.knots ol');
@@ -92,7 +112,7 @@ else {
   addEventListener('scroll', ask, { passive: true });
   new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
-  const free = l => vh * 1.1 > innerWidth ? l.y < vh * .5 : l.x > Math.min(560, innerWidth * .4);       // not under the words
+  const free = l => low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24;       // not under the words
   const begin = async () => {
     stage = await startStage(canvas, { fail: flat, onLabel: nameTags($('.labels', film), canvas, free), onProgress: p => film.style.setProperty('--l', p) });
     if (stage) { film.classList.add('on'); measure(); update(); }

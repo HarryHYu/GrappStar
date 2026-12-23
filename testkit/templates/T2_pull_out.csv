@@ -1,1 +1,1 @@
-date,place,soil_no,soil_kind,anchor,leg,rope_height_cm,rope_dist_cm,limit_kg,nr,depth_mm,peak5_kg,peak_kg,stopped_by,slide_mm,came_free,film,note,left_out,why_left_out,odd_ok,row_id
+date,place,soil_no,soil_kind,anchor,leg,rope_height_cm,rope_dist_cm,limit_kg,nr,depth_mm,peak5_kg,peak_kg,stopped_by,slide_mm,came_free,film,note,left_out,why_left_out,odd_ok,row_id,who,entered,asked,changed

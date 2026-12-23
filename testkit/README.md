@@ -8,7 +8,7 @@ Nothing of the present dart and launcher has been measured yet. Every number in 
 |---|---|
 | `protocols/ALL_SHEETS.pdf` | all ten tests to print, both sides: front what to do, back the table for your pen |
 | `protocols/T0...T9` | the same one by one, as PDF and as text |
-| `enter.html` | page for the phone: type the numbers, it looks for typing mistakes, keeps them, saves CSV and JSON. No internet needed |
+| `enter.html` | page for the phone, one file, no internet needed. It leads through every try, has the stopwatch, shows at once how your numbers compare with the prediction, and keeps everything |
 | `templates/` | empty CSV tables, if you like a spreadsheet better. `COLUMNS.md` explains every column |
 | `data/` | here go the real numbers, and nothing else |
 | `analyse.py` | does the sums, compares with the prediction, fills tables 11.4 and 11.5 of the report, draws figures |
@@ -30,7 +30,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | T3 | Does it turn upright? | 1.5 hours | same, laid down by hand |
 | T6 part A | What does the winch lift by hand? | half an hour | when the winch of the launcher is built |
 | T6 parts B and C | How fast, and what does the current say? | 2.5 hours | motor side built and bench tested. C needs springs, so also the answer about the law |
-| T4 and T5 | How far, how fast? | 2 hours, and 1 hour for the films | launcher built, its tests without springs passed, written answer about the law, an adult there. PLA is right for 1 spring |
+| T4 and T5 | How far, how fast? | 2 hours, and 1 hour for the films | launcher built, its tests without springs passed, written answer about the law, an adult there. The strong black parts are in: no spring on the plain ones |
 
 **Not possible in PLA:** pulls over 4 kg, so the full number in settled soil, and shots with 2 or 3 springs. Both need the strong black parts.
 
@@ -96,7 +96,16 @@ Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do
 
 ## Type the numbers in
 
-Open `enter.html` on the phone or on a laptop. The numbers stay in that browser. Save the JSON file every evening and put it into `data/`. On an iPhone a page opened from the Files app may show up but not work. Then use a laptop, or open the page from a website.
+Open `enter.html` on the phone or on a laptop. Choose a test, press the big button at the bottom, and do what it says: one try after the other, one question a screen.
+
+- **Dart against plough:** the page draws the order by lot, in small groups with two of each. It keeps that order. It shows only the next one, so nobody can pick. Every try gets its own spot.
+- **After every try** you see all your numbers beside the prediction, how many are still missing, and one plain sentence. The sums are the same as in `analyse.py`. A test holds one against the other.
+- **Nothing can be deleted.** A spoiled try gets a reason, stays in the list and is not counted. A typing mistake can be put right. The old number stays beside the new one, with day and time.
+- **Results** is one sheet with everything measured so far: photograph it, or copy it as text for the logbook. The check code belongs to exactly these numbers. Write it into the logbook. `analyse.py` works it out again and says so if somebody changed the file.
+- **Copy** gives everything as one text (JSON) or one test as a table (CSV). Do that every evening and put it into `data/`. Two phones? Put both texts into `data/`, or read one into the other.
+- **Practice** has its own numbers. They are only in the memory of the page, they cannot be copied, and they are gone when you end it.
+
+The numbers stay in that browser. If the page cannot keep them, it says so at the top: then copy before you close it. On an iPhone a page opened from the Files app may show up but not work. Then use a laptop, or open the page from a website.
 
 ## Do the sums
 
@@ -111,7 +120,7 @@ It writes `testkit/results/RESULTS.md`. Read "Look at these" first: there it nam
 
 - Every try is written down, also the bad ones. A try left out has a reason.
 - The number of tries was fixed before. Nobody stops early because it looks good.
-- A coin decides which anchor comes next.
+- A coin, or the draw of the phone page, decides which anchor comes next.
 - The prediction was there before the first pull.
 - Raw files, films and soil sheets are kept and shown.
 - The text says what was not tested: other soils, slopes, rain, roots.
@@ -120,12 +129,14 @@ More about it in `docs/competitions/PUBLISHING.md`.
 
 ## For whoever changes the kit
 
-Words: `protocols/*.md` above the mark. Columns: `schema.json`. Paper tables: `tools/make_sheets.py`. Phone page: `tools/enter_page.html`. Then:
+Words: `protocols/*.md` above the mark. Columns: `schema.json`. Paper tables: `tools/make_sheets.py`. Phone page: `tools/enter_page.html` (frame and look), `enter_words.js` (steps and questions), `enter_sums.js` (the sums of `analyse.py`), `enter_app.js` (screens). `make_sheets.py` puts them into one file. Changed a sum in `analyse.py`? Change it in `enter_sums.js` too. The test finds every difference. Then:
 
 ```
 kedge/.venv/bin/python testkit/tools/make_sheets.py
 cd testkit && ../kedge/.venv/bin/python -m pytest -q tests
-NODE_PATH=$(npm root -g) node testkit/tests/enter_page_test.js
+node testkit/tests/enter_sums_test.js          the sums of the page against analyse.py
+node testkit/tests/enter_app_test.js           two whole T2 and T9 as on a phone, and in a locked frame
+node testkit/tests/enter_page_test.js          all other steps, wrong numbers, files
 ```
 
 The predictions stand in `MODEL` at the top of `analyse.py`. A test checks that the sheets say the same.

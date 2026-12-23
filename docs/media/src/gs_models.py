@@ -35,6 +35,16 @@ def weld(v, f, tol=1e-3):
     f = inv.reshape(-1)[np.asarray(f, np.int64)]; ok = (f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2]); return np.asarray(v)[i], f[ok]
 
 
+def slit(v, f, axis, at):
+    """the same shape with an edge all round where it crosses the plane (so that two materials can meet there in a straight line)"""
+    v, f = weld(v, f); bm = bmesh.new(); V = [bm.verts.new(p) for p in v]
+    for t in f:
+        try: bm.faces.new([V[i] for i in t])
+        except ValueError: pass
+    co, no = [0, 0, 0], [0, 0, 0]; co[axis] = at; no[axis] = 1; bmesh.ops.bisect_plane(bm, geom=list(bm.verts) + list(bm.edges) + list(bm.faces), plane_co=co, plane_no=no, dist=1e-4); bmesh.ops.triangulate(bm, faces=list(bm.faces)); bm.verts.index_update()
+    v = np.array([q.co[:] for q in bm.verts], float); f = np.array([[q.index for q in t.verts] for t in bm.faces], np.int64); bm.free(); return v, f
+
+
 def obj(name, me, col, parent=None, matrix=None):
     o = bpy.data.objects.new(name, me); coll(col).objects.link(o)
     o.parent = parent; o.matrix_parent_inverse = Matrix.Identity(4)
@@ -125,8 +135,8 @@ def line_obj(name, p, col, d=1.0, near=None, m=None, parent=None, grow=0.0):
 
 # ---------------------------------------------------------------------------------------------- the dart
 class Dart:
-    def __init__(s, col="DART", inside=True, skip=(), wires=True, drill="#ff6a13", tpu="#ff6a13", dirt=0.0):
-        s.dir = os.path.join(REPO, "kedge", "out37"); J = json.load(open(os.path.join(s.dir, "parts.json"))); s.P = J["P"]; s.PJ = {p["name"]: p for p in J["parts"]}; s.col = col; s.O = {}
+    def __init__(s, col="DART", inside=True, skip=(), wires=True, drill="#ff6a13", tpu="#ff6a13", dirt=0.0, ways=False):
+        s.ways = {} if ways else None; s.dir = os.path.join(REPO, "kedge", "out37"); J = json.load(open(os.path.join(s.dir, "parts.json"))); s.P = J["P"]; s.PJ = {p["name"]: p for p in J["parts"]}; s.col = col; s.O = {}
         e = lambda n, par=None: s._empty(n, par)
         s.root = e("dart"); s.g = dict(root=s.root, leg=e("dart_leg", s.root), podL=e("dart_podL", s.root), podR=e("dart_podR", s.root), axle=e("dart_axle", s.root)); s.g["augL"] = e("dart_augL", s.g["podL"]); s.g["augR"] = e("dart_augR", s.g["podR"])
         s.piv = dict(leg=s.PJ["righting_leg"]["pos"], podL=s.PJ["drill_leg_L"]["pos"], podR=s.PJ["drill_leg_R"]["pos"], axle=s.PJ["coupler_L"]["pos"])
@@ -139,6 +149,8 @@ class Dart:
             if b is not None: o = b.make("dart_" + n, col, s.g[g], T(-np.array(off if g != "root" else (0, 0, 0)))); s.O[n] = o; continue
             if n == "tow_line":
                 v2, f2 = s._tie(); o = obj("dart_tow_line", mesh(n, v2 * MM, f2, G.rope(), smooth=80), col, s.root); s.O[n] = o; continue
+            cut = {"n20_leg": (2, 12.4), "n20_deploy": (2, 12.4)}.get(n) or ((0, 9.0) if n.endswith("_motor") else None)
+            if cut: v, f = slit(v, f, cut[0], v[:, cut[0]].max() - cut[1])
             ms, mi = s._material(n, p, v, f, CF, CL, SOFT, DR); v, f = weld(v, f) if mi is None else (v, f)
             o = obj("dart_" + n, mesh(n, v * MM, f, ms, mi), col, s.g[g], T(np.zeros(3))); s.O[n] = o
             o["print_up"] = [float(x) for x in up[p.get("print_dir") or "z"]]
@@ -177,7 +189,7 @@ class Dart:
             if k in n: return [M("steel_y") if n in ("leg_shaft", "deploy_shaft") else M(m)], None
         return [M("black")], None
 
-    def _tie(s):
+    def _tie(s, parts=False):
         """the line round the post inside the frame, out through the window, tied to itself (radii and places from parts.json)"""
         d = np.load(os.path.join(s.dir, "tow_line.npz")); v = d["v"].astype(float)
         ax, r = np.array(s.P["TIE"]["u"]["axis"]), s.P["TIE"]["u"]["r"]; kn = np.array(s.P["TIE"]["knot"])
@@ -187,6 +199,7 @@ class Dart:
         # the knot: a double overhand, as a tight trefoil
         t = np.linspace(0, 2 * math.pi, 90); k = np.c_[1.05 * np.sin(3 * t) * 0.9, (np.sin(t) + 2 * np.sin(2 * t)) * 0.62, (np.cos(t) - 2 * np.cos(2 * t)) * 0.62] + kn + [0.4, 0, 0]
         V2, F2 = braid(np.vstack([k, k[:1]]), 0.95); e = kn + np.array([[1.0, 0.4, 0.6], [3.2, 1.6, 2.0], [6.5, 2.4, 2.7], [9.5, 2.1, 1.9]]); V3, F3 = braid(smooth_path(e, 8), 0.95)
+        if parts: return p, (V2, F2), (V3, F3)
         return np.vstack([V, V2, V3]), np.vstack([F, F2 + len(V), F3 + len(V) + len(V2)])
 
     def _pads(s):
@@ -249,6 +262,8 @@ class Dart:
             if np.linalg.norm(p[0] - pd[0]) > np.linalg.norm(p[-1] - pd[0]): pd = pd[::-1]
             q = resample(smooth_path(np.vstack([[pd[0]], p, [pd[-1]]]) if np.linalg.norm(p[0] - pd[0]) < 3 and np.linalg.norm(p[-1] - pd[-1]) < 3 else p, 4), 0.5)
             v, f = tube(q, od.get(i["g"], 1.3) * 0.46, 10); by.setdefault(i["col"].split("/")[0], []).append((v, f))
+            if s.ways is not None: s.ways.setdefault((i["way"], i["col"].split("/")[0]), []).append((v, f))
+        if s.ways is not None: return                                     # the building film makes its own pieces out of them
         for c, L in by.items():
             n = 0; V, F = [], []
             for v, f in L: V.append(v); F.append(f + n); n += len(v)

@@ -1,0 +1,19 @@
+date,place,ground,test,kg_total,slope_deg,scale_kg,metres,seconds,result,note,left_out
+2000-01-01,MADE UP,grass,needs,10,0,1.4,,,,MADE UP,no
+2000-01-01,MADE UP,grass,needs,10,0,1.6,,,,MADE UP,no
+2000-01-01,MADE UP,grass,needs,10,0,1.5,,,,MADE UP,no
+2000-01-01,MADE UP,grass,winch,,,1.0,1,17,,MADE UP,no
+2000-01-01,MADE UP,grass,winch,,,2.0,1,20,,MADE UP,no
+2000-01-01,MADE UP,grass,winch,,,3.0,1,25,,MADE UP,no
+2000-01-01,MADE UP,grass,anchor,,,3.1,,,slipped,MADE UP,no
+2000-01-01,MADE UP,grass,anchor,,,2.4,,,slipped,MADE UP,no
+2000-01-01,MADE UP,grass,anchor,,,3.6,,,slipped,MADE UP,no
+2000-01-01,MADE UP,grass,anchor,,,4.0,,,held,MADE UP,no
+2000-01-01,MADE UP,grass,anchor,,,2.9,,,slipped,MADE UP,no
+2000-01-01,MADE UP,grass,anchor,,,9.0,,,slipped,MADE UP scale fell down,yes
+2000-01-01,MADE UP,grass,tips,10,0,3.3,,,,MADE UP,no
+2000-01-01,MADE UP,grass,tips,10,0,3.0,,,,MADE UP,no
+2000-01-01,MADE UP,grass,tips,10,0,3.2,,,,MADE UP,no
+2000-01-01,MADE UP,grass,free,10,0,1.7,,,free,MADE UP,no
+2000-01-01,MADE UP,grass,free,10,0,1.6,,,free,MADE UP,no
+2000-01-01,MADE UP,grass,free,10,0,2.2,,,slipped,MADE UP,no

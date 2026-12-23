@@ -2,8 +2,8 @@
  "1": {
   "1a_fit_test_PLA": {
    "material": "PLA",
-   "time_h": 4.11,
-   "grams": 122.3,
+   "time_h": 4.31,
+   "grams": 124.0,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -20,7 +20,7 @@
     {
      "name": "seats",
      "qty": 1,
-     "volume_mm3": 9619.9,
+     "volume_mm3": 10013.8,
      "model": [
       "seats"
      ]
@@ -36,7 +36,7 @@
     {
      "name": "stub",
      "qty": 1,
-     "volume_mm3": 8889.1,
+     "volume_mm3": 8796.1,
      "model": [
       "stub"
      ]
@@ -52,7 +52,7 @@
     {
      "name": "strap",
      "qty": 1,
-     "volume_mm3": 6427.5,
+     "volume_mm3": 6377.6,
      "model": [
       "strap"
      ]
@@ -66,6 +66,14 @@
      ]
     },
     {
+     "name": "bearing_key",
+     "qty": 2,
+     "volume_mm3": 459.3,
+     "model": [
+      "bearing_key"
+     ]
+    },
+    {
      "name": "track",
      "qty": 1,
      "volume_mm3": 14110.8,
@@ -76,7 +84,7 @@
     {
      "name": "runner",
      "qty": 1,
-     "volume_mm3": 7379.3,
+     "volume_mm3": 7495.0,
      "model": [
       "runner"
      ]
@@ -85,8 +93,8 @@
   },
   "1b_fit_test_PPACF": {
    "material": "PPA-CF",
-   "time_h": 1.96,
-   "grams": 45.1,
+   "time_h": 2.18,
+   "grams": 46.9,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -95,7 +103,7 @@
     {
      "name": "seats",
      "qty": 1,
-     "volume_mm3": 9619.9,
+     "volume_mm3": 10013.8,
      "model": [
       "seats"
      ]
@@ -111,15 +119,23 @@
     {
      "name": "stub",
      "qty": 1,
-     "volume_mm3": 8889.1,
+     "volume_mm3": 8796.1,
      "model": [
       "stub"
      ]
     },
     {
+     "name": "bearing_key",
+     "qty": 2,
+     "volume_mm3": 459.3,
+     "model": [
+      "bearing_key"
+     ]
+    },
+    {
      "name": "runner",
      "qty": 1,
-     "volume_mm3": 7379.3,
+     "volume_mm3": 7495.0,
      "model": [
       "runner"
      ]
@@ -316,7 +332,7 @@
   "3a_frame_and_crank": {
    "material": "PLA",
    "time_h": 5.82,
-   "grams": 195.6,
+   "grams": 195.5,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -325,7 +341,7 @@
     {
      "name": "winch_frame",
      "qty": 1,
-     "volume_mm3": 100518.5,
+     "volume_mm3": 100438.7,
      "model": [
       "winch_frame"
      ]
@@ -333,7 +349,7 @@
     {
      "name": "hand_crank",
      "qty": 1,
-     "volume_mm3": 55081.2,
+     "volume_mm3": 55039.5,
      "model": [
       "hand_crank"
      ]
@@ -343,7 +359,7 @@
   "3b_winch_try": {
    "material": "PLA",
    "time_h": 4.2,
-   "grams": 150.6,
+   "grams": 150.5,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -368,7 +384,7 @@
     {
      "name": "winch_drum",
      "qty": 1,
-     "volume_mm3": 32623.0,
+     "volume_mm3": 32570.4,
      "model": [
       "winch_drum"
      ]
@@ -406,7 +422,7 @@
   "3d_winch_final": {
    "material": "PPA-CF",
    "time_h": 6.86,
-   "grams": 178.7,
+   "grams": 178.6,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -431,7 +447,7 @@
     {
      "name": "winch_drum",
      "qty": 1,
-     "volume_mm3": 32623.0,
+     "volume_mm3": 32570.4,
      "model": [
       "winch_drum"
      ]
@@ -458,26 +474,17 @@
  "4": {
   "4a_deck_big": {
    "material": "PLA",
-   "time_h": 10.2,
-   "grams": 564.5,
+   "time_h": 10.19,
+   "grams": 564.1,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
-   "low": {
-    "time_h": 6.88,
-    "grams": 300.1,
-    "walls": 6,
-    "infill": "30 %",
-    "pattern": "cubic",
-    "only": null,
-    "sf": 1.9
-   },
    "items": [
     {
      "name": "frame_deck_1",
      "qty": 1,
-     "volume_mm3": 454643.1,
+     "volume_mm3": 454148.1,
      "model": [
       "frame_deck_1"
      ]
@@ -492,15 +499,6 @@
    "layer": "0.2 mm",
    "brim": true,
    "supports": false,
-   "low": {
-    "time_h": 14.96,
-    "grams": 450.9,
-    "walls": 6,
-    "infill": "30 %",
-    "pattern": "cubic",
-    "only": null,
-    "sf": 3.7
-   },
    "items": [
     {
      "name": "launch_rail_rear",
@@ -523,27 +521,16 @@
   "4c_deck_small_and_tools": {
    "material": "PLA",
    "time_h": 10.89,
-   "grams": 499.7,
+   "grams": 499.3,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
-   "low": {
-    "time_h": 10.08,
-    "grams": 438.8,
-    "walls": 6,
-    "infill": "30 %",
-    "pattern": "cubic",
-    "only": [
-     "frame_deck_2"
-    ],
-    "sf": 2.3
-   },
    "items": [
     {
      "name": "frame_deck_2",
      "qty": 1,
-     "volume_mm3": 116745.9,
+     "volume_mm3": 116407.7,
      "model": [
       "frame_deck_2"
      ]
@@ -584,7 +571,7 @@
     {
      "name": "crank_extension",
      "qty": 1,
-     "volume_mm3": 21338.8,
+     "volume_mm3": 21325.5,
      "model": [
       "crank_extension"
      ]
@@ -639,8 +626,8 @@
   },
   "4f_moving_try": {
    "material": "PLA",
-   "time_h": 15.55,
-   "grams": 460.6,
+   "time_h": 15.7,
+   "grams": 461.9,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -649,7 +636,7 @@
     {
      "name": "launch_carriage",
      "qty": 1,
-     "volume_mm3": 52266.9,
+     "volume_mm3": 52199.2,
      "model": [
       "launch_carriage"
      ]
@@ -665,7 +652,7 @@
     {
      "name": "launch_big_gear",
      "qty": 1,
-     "volume_mm3": 123774.1,
+     "volume_mm3": 123955.0,
      "model": [
       "launch_big_gear"
      ]
@@ -673,7 +660,7 @@
     {
      "name": "launch_drive_gear",
      "qty": 1,
-     "volume_mm3": 21385.7,
+     "volume_mm3": 21519.8,
      "model": [
       "launch_drive_gear"
      ]
@@ -681,7 +668,7 @@
     {
      "name": "launch_sleeve",
      "qty": 1,
-     "volume_mm3": 49049.3,
+     "volume_mm3": 48945.1,
      "model": [
       "launch_sleeve"
      ]
@@ -689,7 +676,7 @@
     {
      "name": "launch_gear_stub",
      "qty": 1,
-     "volume_mm3": 43732.7,
+     "volume_mm3": 43618.5,
      "model": [
       "launch_gear_stub"
      ]
@@ -703,6 +690,15 @@
       "launch_pin_yoke_r",
       "launch_pin_gate_l",
       "launch_pin_gate_r"
+     ]
+    },
+    {
+     "name": "bearing_key",
+     "qty": 2,
+     "volume_mm3": 459.3,
+     "model": [
+      "launch_key_sprag",
+      "launch_key_backstop"
      ]
     }
    ]
@@ -729,8 +725,8 @@
   },
   "4h_moving_final": {
    "material": "PPA-CF",
-   "time_h": 19.04,
-   "grams": 445.8,
+   "time_h": 19.2,
+   "grams": 447.0,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -739,7 +735,7 @@
     {
      "name": "launch_carriage",
      "qty": 1,
-     "volume_mm3": 52266.9,
+     "volume_mm3": 52199.2,
      "model": [
       "launch_carriage"
      ]
@@ -755,7 +751,7 @@
     {
      "name": "launch_big_gear",
      "qty": 1,
-     "volume_mm3": 123774.1,
+     "volume_mm3": 123955.0,
      "model": [
       "launch_big_gear"
      ]
@@ -763,7 +759,7 @@
     {
      "name": "launch_drive_gear",
      "qty": 1,
-     "volume_mm3": 21385.7,
+     "volume_mm3": 21519.8,
      "model": [
       "launch_drive_gear"
      ]
@@ -771,7 +767,7 @@
     {
      "name": "launch_sleeve",
      "qty": 1,
-     "volume_mm3": 49049.3,
+     "volume_mm3": 48945.1,
      "model": [
       "launch_sleeve"
      ]
@@ -779,7 +775,7 @@
     {
      "name": "launch_gear_stub",
      "qty": 1,
-     "volume_mm3": 43732.7,
+     "volume_mm3": 43618.5,
      "model": [
       "launch_gear_stub"
      ]
@@ -793,6 +789,15 @@
       "launch_pin_yoke_r",
       "launch_pin_gate_l",
       "launch_pin_gate_r"
+     ]
+    },
+    {
+     "name": "bearing_key",
+     "qty": 2,
+     "volume_mm3": 459.3,
+     "model": [
+      "launch_key_sprag",
+      "launch_key_backstop"
      ]
     }
    ]

@@ -1,0 +1,20 @@
+share of tries (%) in which one turning drill passes 20 mm, at 20 / 150 / 300 / 500 / 1000 g along the drill, 45 degrees
+== dug bed
+  a today                                  LOW (mine) 0-0  0-38  8-82  53-100  95-100   | HIGH (theirs), own hardness 34 98 100 100 100, book hardness 19 75 93 99 100 | push needed, middle: 0.31 / 0.75 N
+  b printed corkscrew, 14 mm without core  LOW (mine) 0-0  0-82  28-100  72-100  100-100   | HIGH (theirs), own hardness 73 100 100 100 100, book hardness 40 97 100 100 100 | push needed, middle: 0.11 / 0.26 N
+  c thin core, thread from the tip         LOW (mine) 0-0  5-62  57-92  88-100  100-100   | HIGH (theirs), own hardness 47 100 100 100 100, book hardness 25 87 99 100 100 | push needed, middle: 0.21 / 0.51 N
+  d two cutting lips, open thread          LOW (mine) 0-0  2-92  53-100  85-100  100-100   | HIGH (theirs), own hardness 18 100 100 100 100, book hardness 0 74 96 100 100 | push needed, middle: 0.35 / 0.94 N
+  e steel wire, double corkscrew, 10 mm    LOW (mine) 0-2  7-72  60-93  90-100  100-100   | HIGH (theirs), own hardness 54 100 100 100 100, book hardness 34 90 99 100 100 | push needed, middle: 0.18 / 0.40 N
+== settled loam
+  a today                                  LOW (mine) 0-0  0-0  0-3  0-55  32-93   | HIGH (theirs), own hardness 8 62 89 99 100, book hardness 12 41 65 84 98 | push needed, middle: 1.11 / 1.96 N
+  b printed corkscrew, 14 mm without core  LOW (mine) 0-0  0-10  0-38  2-75  30-92   | HIGH (theirs), own hardness 26 92 100 100 100, book hardness 15 78 95 99 100 | push needed, middle: 0.38 / 0.68 N
+  c thin core, thread from the tip         LOW (mine) 0-0  0-3  2-42  22-82  83-100   | HIGH (theirs), own hardness 12 80 98 100 100, book hardness 13 54 81 95 100 | push needed, middle: 0.74 / 1.32 N
+  d two cutting lips, open thread          LOW (mine) 0-0  0-12  0-80  7-100  78-100   | HIGH (theirs), own hardness 0 67 96 100 100, book hardness 0 22 63 87 100 | push needed, middle: 1.11 / 2.40 N
+  e steel wire, double corkscrew, 10 mm    LOW (mine) 0-2  0-20  2-58  25-87  87-100   | HIGH (theirs), own hardness 19 83 99 100 100, book hardness 23 61 84 96 100 | push needed, middle: 0.64 / 1.04 N
+== damp sand
+  a today                                  LOW (mine) 50-92  100-100  100-100  100-100  100-100   | HIGH (theirs), own hardness 46 100 100 100 100, book hardness 84 100 100 100 100 | push needed, middle: 0.22 / 0.04 N
+  b printed corkscrew, 14 mm without core  LOW (mine) 80-100  100-100  100-100  100-100  100-100   | HIGH (theirs), own hardness 83 100 100 100 100, book hardness 98 100 100 100 100 | push needed, middle: 0.07 / 0.02 N
+  c thin core, thread from the tip         LOW (mine) 73-95  100-100  100-100  100-100  100-100   | HIGH (theirs), own hardness 62 100 100 100 100, book hardness 91 100 100 100 100 | push needed, middle: 0.15 / 0.03 N
+  d two cutting lips, open thread          LOW (mine) 38-100  100-100  100-100  100-100  100-100   | HIGH (theirs), own hardness 40 100 100 100 100, book hardness 72 100 100 100 100 | push needed, middle: 0.23 / 0.11 N
+  e steel wire, double corkscrew, 10 mm    LOW (mine) 83-100  100-100  100-100  100-100  100-100   | HIGH (theirs), own hardness 67 100 100 100 100, book hardness 93 100 100 100 100 | push needed, middle: 0.12 / 0.01 N
+check against their file, today's drill, 1.3 to 1.8 N = about 160 g: bed 99 and 76, loam 64 and 43

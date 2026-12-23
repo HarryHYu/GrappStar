@@ -1,5 +1,5 @@
-"""Fills the three counted tables of spec/ASSUMPTIONS.md: screws and inserts per stage (cad/parts/hardware.py), filament and time per
-plate and what a lighter print of the big quiet parts saves (stages/plates.json, written by tools/stages.py).
+"""Fills the two counted tables of spec/ASSUMPTIONS.md: screws and inserts per stage (cad/parts/hardware.py), filament and time per
+plate (stages/plates.json, written by tools/stages.py).
 
     GRAPPSTAR_BUILD=D51 python -m tools.assumptions [--check]        --check: only say whether the page is up to date
 """
@@ -49,25 +49,6 @@ def plates_table():
     return "\n".join(out)
 
 
-def light_table():
-    """The plates that may be printed with less infill (tools/stages.py _low: sliced for real, strength from physics/holds.py)."""
-    d = json.load(open(os.path.join(BASE, "stages", "plates.json")))
-    def f(h):                                             # as on the sheets: 5 minutes, rounded up
-        m = int(-(-h * 60 // 5) * 5)
-        return f"{m // 60} h {m % 60:02d} min"
-    out = ["| Plate | 100 % infill | 30 % infill, pattern \"cubic\" | Weakest place at 30 % |", "|---|---|---|---|"]
-    g = h = 0.0
-    for k, pl in sorted(d.items()):
-        for n, q in pl.items():
-            if "low" in q:
-                w = q["low"]
-                g += q["grams"] - w["grams"]
-                h += q["time_h"] - w["time_h"]
-                out.append(f"| {n}{' (only the small deck tile is lighter)' if w['only'] else ''} | {q['grams']:.0f} g, {f(q['time_h'])} | {w['walls']} walls: {w['grams']:.0f} g, {f(w['time_h'])} | holds {w['sf']:.1f} times the load |")
-    out += ["", f"Either works; the lower one saves {g / 1000:.1f} kg and {h:.0f} hours."]
-    return "\n".join(out)
-
-
 def put(txt, name, body):
     pat = re.compile(rf"(<!-- {name}:begin -->\n).*?(<!-- {name}:end -->)", re.S)
     assert pat.search(txt), name
@@ -77,7 +58,7 @@ def put(txt, name, body):
 def main():
     from tools.params import load_params
     old = open(PAGE).read()
-    new = put(put(put(old, "hardware", hardware_table(load_params())), "plates", plates_table()), "light", light_table())
+    new = put(put(old, "hardware", hardware_table(load_params())), "plates", plates_table())
     if "--check" in sys.argv:
         print("up to date" if new == old else "NOT up to date: run python -m tools.assumptions")
         sys.exit(int(new != old))

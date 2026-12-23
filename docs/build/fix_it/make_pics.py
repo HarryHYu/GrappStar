@@ -1,0 +1,34 @@
+"""The pictures of parts, cut out of the building sheets and renders of this repository, small. python3 make_pics.py -> pics/*.jpg
+name: (where from, piece to cut out as left, top, right, bottom in parts of 1)
+Where from: a picture file, or 'A5' = picture 5 inside a building sheet (order of pdfimages). A and H are no longer in the folder: they are read from an older state (OLD)."""
+import os, subprocess, tempfile
+from PIL import Image
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); OUT = H + "/pics"
+PDF = dict(A="base/print_sets/AFTER_EACH_PLATE.pdf", H="base/print_sets/HOW_TO_BUILD_1_by_hand.pdf", M="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", K="kedge/pack_v37/KEDGE_v37_after_the_print.pdf")
+OLD = "1da29809"          # the state in which this page was made; both sheets became BOOK_1 later
+B = "kedge/out38/review/build/"
+P = {
+    "k_inside": ("K1", 0), "k_lips": ("K2", 0), "k_brim": ("K4", 0), "k_leghole": ("K5", 0), "k_drill": ("K6", 0), "k_arm": ("K7", 0), "k_corner": ("K8", 0), "k_names": ("K0", (.03, .13, 1, .99)),
+    "d0a": (B + "0a.jpg", 0), "d0b": (B + "0b.jpg", 0), "d3": (B + "3.jpg", 0), "d4": (B + "4.jpg", 0), "d5": (B + "5.jpg", 0),
+    "d8": (B + "8.jpg", 0), "d9t": (B + "9t.jpg", 0), "d13": (B + "13.jpg", 0), "d14": (B + "14.jpg", 0), "d14t": (B + "14t.jpg", 0), "d14c": (B + "14c.jpg", 0),
+    "d15a": (B + "15a.jpg", 0), "d15b": (B + "15b.jpg", 0), "d16": (B + "16.jpg", 0), "d17": (B + "17.jpg", 0), "d18": (B + "18.jpg", 0),
+    "d20a": (B + "20a.jpg", 0), "d20b": (B + "20b.jpg", 0), "d20c": (B + "20c.jpg", 0), "d21": (B + "21.jpg", 0), "d22a": (B + "22a.jpg", 0), "d22b": (B + "22b.jpg", 0), "d_lr": (B + "LRb.jpg", 0),
+    "d_drills": ("docs/media/drills.jpg", (.08, .1, .98, .95)), "t_field": ("docs/media/hero.jpg", (.1, .0, 1, 1)), "t_rover": ("docs/media/rover_hero.jpg", (.0, .05, 1, 1)),
+    "p_lip": ("A5", 0), "p_sled": ("A12", 0), "p_plates": ("A19", 0), "p_brim": ("A7", 0), "p_soft": ("A9", 0), "p_light": ("A20", 0), "l_pins": ("A17", (0, .5, .75, 1)),
+    "w_winch": ("A8", 0), "w_brake": ("A13", 0), "w_gears": ("A16", 0), "w_bottle": ("A10", 0), "l_whole": ("A25", 0), "l_rear": ("A22", 0), "l_motor": ("A38", 0), "l_stand": ("M9", 0),
+    "l_bar": ("H14", (.3, 0, 1, 1)), "l_mark": ("H13", 0), "l_spring": ("H15", 0), "l_feet": ("H12", 0), "l_lever": ("M10", 0), "l_unit": ("M11", 0), "l_box": ("M13", 0), "l_left": ("M12", 0), "l_right": ("M8", 0),
+    "l_motorparts": ("M5", 0), "l_blackset": ("base/stages/4_launcher/img/4h_moving_final.jpg", 0), "l_who": ("docs/safety/img/who_stands_where.png", 0),
+}
+def main():
+    with tempfile.TemporaryDirectory() as t:
+        for k, f in PDF.items():
+            g = f"{R}/{f}"
+            if k in "AH":
+                g = f"{t}/{k}.pdf"; open(g, "wb").write(subprocess.run(["git", "-C", R, "show", f"{OLD}:{f}"], capture_output=True, check=True).stdout)
+            subprocess.run(["pdfimages", "-png", g, f"{t}/{k}"], check=True)
+        for n, (f, c) in P.items():
+            p = f"{R}/{f}" if "/" in f else f"{t}/{f[0]}-{int(f[1:]):03d}.png"
+            m = Image.open(p).convert("RGBA"); b = Image.new("RGBA", m.size, "white"); b.alpha_composite(m); m = b.convert("RGB")
+            if c: m = m.crop((int(c[0] * m.width), int(c[1] * m.height), int(c[2] * m.width), int(c[3] * m.height)))
+            m.thumbnail((900, 900)); m.save(f"{OUT}/{n}.jpg", quality=62, optimize=True, progressive=True)
+if __name__ == "__main__": main()

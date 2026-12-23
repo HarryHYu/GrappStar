@@ -1,0 +1,175 @@
+nr,file,line,claim,where it comes from,"measured, calculated or guessed",does the text say so,another place says (file and line),my own check,verdict
+1,README.md,34,"Dart 160 mm, 255 g","drawing, mass_props.json",calculated,yes,NUMBERS: round 10 is 252 g,adds up 121 + 134 g,"ok, weigh it"
+2,README.md,35,"Launcher about 6 kg, ready 6.6 kg",drawing + shop pages,"calculated, motor guessed",yes,KNOW_YOUR_MACHINE.md 375 says 6.2 with battery and dart,6.1 and 6.7 kg,ok
+3,README.md,36,Throw 1.7 / 3.5 / 4.8 m,d51_physics.json,calculated,yes,KNOW_YOUR_MACHINE.md 19 says 6 m; FILMING_PLAN.md 46 says 3.5 to 4.5,1.6 / 3.4 / 4.7 m,ok
+4,README.md,37,"14.8 J, 6.7 J in the dart, 7.2 m/s",d51_physics.json,calculated,yes,HAZARD_ANALYSIS.md uses 18.1 / 8.5 on purpose and says so,"14.8 J, 6.7 J, 6.9 m/s",ok
+5,README.md,38,Stands up in all of 125 landings,v37_righting_tow.json,simulated,"flat ground yes, newer bad results no","ground_check/REPORT.md: 51 % at 10 to 15 degrees, 52 % on 20 mm bumps",not redone,CORRECT
+6,README.md,39,Drills in within 9 to 15 s,second_sums.md,calculated,yes,,"5.1 s without slip, so 34 to 56 % feed is assumed","ok, say that slip is guessed"
+7,README.md,40,Holds 38 N (20 to 60) in loam,SOIL_CHECK.md,calculated,yes,,45 N (31 to 58),ok
+8,README.md,41,Holds 17 N in a dug bed,SOIL_CHECK.md,calculated,yes,,19 N,ok
+9,README.md,42,Holds 14 N in damp sand,SOIL_CHECK.md,calculated,yes,,17 N,ok
+10,README.md,43,Holds 6 N in dry sand,SOIL_CHECK.md,calculated,yes,,"9 N, inside the range",ok
+11,README.md,45,Pull limit 40 / 50 N,program,set by us,yes,,not a sum,ok
+12,README.md,46,5 kg rover tips at 27 N,ROVER_FIT 5.1,calculated,yes,,27.6 N,ok
+13,README.md,48,38 N moves 5 to 6 kg on 30 degrees,own sum,calculated,yes,,5.75 kg,ok
+14,README.md,49,Line 55 cm up,ROVER_FIT 3,"calculated, plate height 15 cm guessed",partly,,40 + 15 cm,ok
+15,README.md,58,Rival 75 N in dry beach sand,"paper, figure 9",measured by others,yes,"why 79 says ""at best""","opened: mean of 5 pulls, 58 to 90 N","ok, add ""average of five"""
+16,README.md,102,Parts A$956,cost sheet (not in repository),"shop prices, a third from search results",here no,"build 36, why 60","lines add to 1,211 at the till","add ""used part of the packs, without postage"""
+17,README.md,140,"23 of 23, programs changed since",systest/REPORT.md,simulated,yes,proof 58 says they ran with the present 3.0.8; GrappStar_Report.md 308 says 3.0.6,systest/REPORT.md: 3.0.8,CORRECT GrappStar_Report.md 308 and README.md 140
+18,README.md,112,Repository over 5 GB,git,not checked,n/a,,not checked,open
+19,README.md,66,Three springs hold about 15 J,d51_physics.json,calculated,no mark in this line,,14.8 J,ok
+20,README.md,138,All tests in 75 minutes,runs,measured on a PC,yes,,"I ran the launcher logic (616 of 616) and testkit (44 passed, 1 skipped)",ok
+21,site/src/facts.txt,14,"0 of 2,440 unwanted shots",firmware_base.md,simulated,yes on the page,,"0 of 2,440 means under 0.15 % (95 %), not zero",ok
+22,site/src/facts.txt,34,3.3 kg plain plastic,unclear,calculated,no,"ready.json 4.29 kg, BOM 3.0 kg, GrappStar_Report.md 200 4.4 kg",4.29 kg by the 15 plates,CORRECT
+23,site/src/facts.txt,35,0.64 kg nylon,unclear,calculated,no,"ready.json 0.576, BOM 0.867, GrappStar_Report.md 200 0.62",0.576 kg by the plates,CORRECT
+24,site/src/facts.txt,36,142 h of printing,Bambu Studio,calculated by the slicer,yes,GrappStar_Report.md 199: 143 h,141.6 h,"ok, GrappStar_Report.md one off"
+25,site/src/facts.txt,39,"37,036 positions, no touch",audit,simulated,"yes, ""has to be done again""",launcher 108 leaves the warning out,not redone,copy the warning
+26,site/src/pages/index.html,30,Draw takes about a minute,program model,simulated,no,GrappStar_Report.md 103: 46 s or 60 s; ROVER_FIT.md 222: 49 s,not redone,ok
+27,site/src/pages/index.html,42,Upright in all 125,simulation,simulated,flat ground yes,ground_check,as README.md 38,CORRECT
+28,site/src/pages/index.html,47,46.5 mm in 9 to 15 s,drawing + sum,calculated,yes,,see README.md,ok
+29,site/src/pages/index.html,52,"20 kg, 15 degrees, wheels manage 10: 1.7 kg",physics.js,calculated,yes,ROVER_FIT.md 5.3b: on loose sand turning wheels push about nothing,1.77 kg,"ok as a sum, weak as an example: name the ground"
+30,site/src/pages/index.html,57,Winds home 5 m in 1.5 minutes,winch speed,calculated,yes,ROVER_FIT.md 225: 124 s,72 to 100 s,ok
+31,site/src/pages/index.html,100,"10 % per intervention, 40 % after a reposition",contest rules 2027,cited,no link in this block,,opened: rules 8.13.2 and 8.14.2,ok
+32,site/src/pages/index.html,101,40 teams for 2027,contest page,cited,yes,,opened: 40 rows,ok
+33,site/src/pages/index.html,90,"22,000 orders, no errors",LOG 12 Dec,"measured, bare board, older program",yes,,not repeatable here,ok
+34,site/src/pages/proof.html,42,"7,600 shots, one miss, program 3.0.3",firmware report,simulated,yes,,not redone,ok
+35,site/src/pages/proof.html,60,Wrong spring number: 2 of 300 let go,firmware report,simulated,yes,HAZARD_ANALYSIS.md 79: 1 in 40 for one case,0.7 %,ok
+36,site/src/pages/proof.html,58,616 of 616,run_tests.sh,run on a PC,yes,,I ran it: 616 of 616,ok
+37,site/src/pages/proof.html,32,10 of 10 means 69 to 100 %,statistics,calculated,yes,T1 32 says 72 to 100,69.2 %,one formula for all papers
+38,site/src/pages/proof.html,28,"Plough row: ""up to 60 cm"", 75 N",paper,measured by others,yes,T2 ends at 60 cm; the paper STARTS measuring there,read in the paper,CORRECT
+39,site/src/pages/proof.html,27,Dry sand 3 to 14 N,SOIL_CHECK,calculated,yes,,9 N,ok
+40,site/src/pages/proof.html,69,33.04 mm motor length,caliper photo,measured,yes,,not checkable,ok
+41,site/src/pages/proof.html,77,Stall 180 mA and 700 mA,breadboard,measured,yes,,not checkable,ok
+42,site/src/pages/proof.html,79,Camera 0.32 pixels,calibration,measured,yes,,not checkable,ok
+43,site/src/pages/proof.html,95,Thread touches a corner in 9 of 18,drillturn37.py,calculated,yes,"GrappStar_Report.md 310 still says ""none""",not redone,CORRECT GrappStar_Report.md 310
+44,site/src/pages/proof.html,106,5.8 became 4.8 m,second_sums,calculated,yes,,4.7 m,ok
+45,site/src/pages/why.html,19,Organisers name stuck rovers,contest report,cited,link on page,,not opened by me,open
+46,site/src/pages/why.html,27,Rovers weighed 27 to 60 kg in 2025,contest report,cited,no link beside it,,not opened by me,give the link
+47,site/src/pages/why.html,32,At least 148 teams on two lists,own count,counted,no date,,"40 of them checked, the rest not",give both lists and the day
+48,site/src/pages/why.html,39,8 to 40 teams in four years,contest page,counted,yes,,"8, 14, 24, 30, 40 rows today",end points ok
+49,site/src/pages/why.html,41,17 of 30 competed,contest page,counted,yes,,"30 rows yes, 17 not checked",open
+50,site/src/pages/why.html,79,"Rival holds ""75 N at best""",paper,measured by others,yes,"README.md 58 ""about 75 N""","average of 58, 70, 77, 79, 90 N read off figure 9",CORRECT
+51,site/src/pages/why.html,80,Rival launcher with winch 0.54 kg,paper,measured by others,yes,,opened: 543 g,ok
+52,site/src/pages/why.html,81,"17 degrees with, 15 without",paper,measured by others,yes,,opened,ok; also say wheels were driven at the same time
+53,site/src/pages/why.html,86,"Root anchor 300 g, 120 N",arXiv 2511.10901,measured by others,yes,"SOIL_CHECK: 119 N, UPWARD, roots 45 cm deep",project's own note,"add ""pulled upward"""
+54,site/src/pages/why.html,98,"A$2,420 with work",business case (not in repository),guessed,yes,"A$1,906 in the next table is for ten",no source open to the reader,publish the table or drop it
+55,site/src/pages/why.html,101,"594 left at A$2,500",business case,guessed,yes,,594,ok
+56,site/src/pages/why.html,102,Loss after three years,business case,guessed,yes,,not checkable,open
+57,site/src/pages/why.html,53,Lifting costs one person per 30 kg,contest rule 3.6.2,cited,no,,opened: rule for carrying handles,ok
+58,site/src/pages/why.html,116,Cannot pull itself up 30 degrees,own sum,calculated,yes,,"needs 40 N (44 N ready), has 38","ok, strongest honest line on the site"
+59,site/src/pages/why.html,92,Combination not published,own web search,claim,yes,,I found no counterexample either; see PRIOR_ART_ADD.md,"ok, name the four closest parts"
+60,site/src/pages/dart.html,66,80 random + 45 set landings,simulation,simulated,yes,"GrappStar_Report.md 248: 100 random, 20 of them repeats",80 + 45 = 125,ok
+61,site/src/pages/dart.html,69,Slopes and stones left out,simulation,simulated,OUT OF DATE,ground_check has them since 23 Dec,see README.md 38,CORRECT
+62,site/src/pages/dart.html,53,197 N per stop at 75 N,calc37.json,calculated,no mark,,170 N by another way,ok
+63,site/src/pages/dart.html,55,Post 1.65 to 2.5 times strong enough,calc37.json,calculated,no mark,,not redone,ok
+64,site/src/pages/dart.html,54,Leg socket 0.78 / 1.24,V37_PROGRESS,calculated,partly,LOG 38: 0.9 / 1.45 (older),not redone,ok; and 30 % weaker motor fails 30 of 30 (ground_check)
+65,site/src/pages/dart.html,56,Half open arms: gear stands 10 N,SOIL_CHECK 4.2,calculated on a guess,yes,"test pull is 15 N (GrappStar_Report.md 312, KNOW_YOUR_MACHINE.md 54)",0.65 N m at 10 N,program 4.7 warns; say what the limit then is
+66,site/src/pages/dart.html,86,0.2 N on each tip,entry37.json,calculated,yes,,not redone,ok
+67,site/src/pages/dart.html,130,Dart prints in 10.2 h,slices.json,slicer,yes,,6.64 + 1.64 + 0.62 + 1.28 = 10.2,ok
+68,site/src/pages/launcher.html,46,Three springs pull 100 N,d51,calculated,no mark,GrappStar_Report.md 164: 103; LETTER_FIREARMS_REGISTRY.md 14: 120,103 N,ok
+69,site/src/pages/launcher.html,47,Fuse 2.5 times the draw,d51_physics.json,calculated,"""should""",GrappStar_Report.md 170: 2.2,2.59,GrappStar_Report.md 170 is old
+70,site/src/pages/launcher.html,66,"36 degrees free, 29 needed",D51.md,drawing,yes,,margin 7 degrees,ok
+71,site/src/pages/launcher.html,79,21 times its weight,d51,calculated,yes,KNOW_YOUR_MACHINE.md 279: 22,17 to 21,ok
+72,site/src/pages/launcher.html,103,"Pull 40, 27 or 14 N at 2 m",pull limit rule,calculated,yes,T6 part C pulls 35 N at 5 m with two springs: allowed there,"springs' rest force 20.1 N, two 13.4",ok
+73,site/src/pages/launcher.html,104,Winds 5 to 7 cm/s,d51,calculated,yes,README.md 43: 11 cm/s,5.2 to 7.0 cm/s,README.md is wrong
+74,site/src/pages/next.html,43,Set of 2 kg instead of 6,goal,goal,unclear,compares a set of 2 kg with a launcher WITHOUT battery and dart; next 63 says 1.6 kg,6.25 kg with dart,say what is in each number
+75,site/src/pages/next.html,43,Motor 1.3 kg,shop pages,guessed,yes,KNOW_YOUR_MACHINE.md 375: 1.1 kg,3 shop pages 1.28 to 1.31,KNOW_YOUR_MACHINE.md is old
+76,site/src/pages/next.html,45,17 to 20 kg needs 125 to 145 N,own sum,calculated,no: 2 kg set included,"NEXT_VERSION.md 21, 23",125 and 145 with 19 and 22 kg,"add ""with the 2 kg set"""
+77,site/src/pages/next.html,47,Line at 10 cm: 100 N,own sum,calculated,"""should""",,"103 N, with a 2 kg set, not with today's","say ""with a 2 kg set"""
+78,site/src/pages/next.html,63,Set 1.6 kg,CONCEPT.md,calculated and guessed,yes,NEXT_VERSION.md 8 and 158: 1.2 kg,1.597 kg adds up,see next line
+79,site/src/pages/next.html,68,79 points against 73,nv_numbers.py,judgement,yes,uses 1.24 kg and two screws; the drawing has 1.6 kg and one,77 with 1.6 kg; 72 with the screw that is drawn,CORRECT
+80,site/src/pages/next.html,32,"Stop rule ""in every soil""",own rule,rule,yes,,with 4 soils one lucky win saves the drills,CORRECT
+81,site/src/pages/next.html,33,Stop under 8 of 10 cycles,own rule,rule,yes,report asks 20 cycles,8 of 10 means 44 to 97 %,fix one number
+82,site/src/pages/next.html,79,Under 30 N at 15 cm: screw out,WEEKEND_TEST,rule,yes,,guess 17 kg = 167 N,ok
+83,site/src/pages/next.html,122,Moon soil ten times less sticky,PRIOR_ART (not in repository),cited,no source,GrappStar_Report.md 291,dart weighs 0.41 N there,give a source
+84,site/src/pages/try.html,34,Throw model,physics.js,calculated,yes,KNOW_YOUR_MACHINE.md 274: 147 g,both used: sled with and without its share,ok
+85,site/src/pages/try.html,34,Angle hardly matters,d51 table,calculated,yes,content.js 200: best is 38,under 10 cm,ok
+86,site/src/pages/try.html,41,Short rope overshoots 10 to 18 N,systest,simulated,yes,GrappStar_Report.md 312 up to 18 N,50 + 18 = 68 N on a post made for 75,ok
+87,site/src/pages/films.html,20,Push lasts 55 ms,d51,calculated,yes,KNOW_YOUR_MACHINE.md 49: 50 ms,58 ms,ok
+88,site/src/pages/story.html,141,18.1 became 14.8 J,second_sums,calculated,yes,,14.8,ok
+89,site/src/pages/story.html,37,Sweeping needs 0.56 / 3.8 N m,DART_V31_NOTES,calculated,yes,KNOW_YOUR_MACHINE.md 94: 2.8 N m in loam,not redone,CORRECT one of them
+90,site/src/pages/story.html,135,Three gears pull 9 % less,DECISIONS D58,calculated,yes,,not redone,ok
+91,site/src/pages/build.html,36,"A$956 used, 1,211 bought",cost sheet,shop prices,yes,,"lines add to 1,211",ok
+92,site/src/pages/build.html,37,"With computer and camera A$2,275",cost sheet,shop prices,yes,,not checkable,open
+93,site/src/pages/build.html,54,7 J in the dart,d51,calculated,no mark,,6.7 J,ok
+94,site/src/pages/build.html,58,"Free zone 15 x 10 m, 20 on hard floor",HAZARD 5,simulated,yes,HAZARD_ANALYSIS.md 109: own worst case stops at 16 m; FILMING_PLAN.md 14 says 30 m,see HAZARD_ANALYSIS.md,"CORRECT, safety"
+95,docs/report/GrappStar_Report.md,31,Launcher as heavy as 38 N can pull,own sum,calculated,yes,,5.75 against 6.0 kg,ok
+96,docs/report/GrappStar_Report.md,51,Pull is 0.67 of the weight at 30 degrees,own sum,calculated,yes,,0.673,ok
+97,docs/report/GrappStar_Report.md,68,"75 N in five level pulls, 20 in all",paper,measured by others,yes,,"opened: N = 20, five at each angle",ok
+98,docs/report/GrappStar_Report.md,68,"2 m climbed, 3 launches, 6 minutes",paper,measured by others,yes,,opened,ok
+99,docs/report/GrappStar_Report.md,74,Root anchor 120 N,arXiv 2511.10901,measured by others,yes,"upward, see why",not reopened,"add ""upward"""
+100,docs/report/GrappStar_Report.md,103,"46 s, now 60 s",two models,calculated,yes,ROVER_FIT.md 222: 49 s,not redone,ok
+101,docs/report/GrappStar_Report.md,134,"Two stops take 4.7 N m, motor 0.00",tow simulation,simulated with a soil number that was typed in,no,,"5.8 N m at 75 N, so 4.7 belongs to about 61 N",say at which pull
+102,docs/report/GrappStar_Report.md,134,Half open arms: 10 N too much,SOIL_CHECK,guess,"""could""",,see dart,ok
+103,docs/report/GrappStar_Report.md,170,Fuse 2.2 times the draw,old value,calculated,"""should""",KNOW_YOUR_MACHINE.md 193: 2.6; launcher 47: 2.5,2.59,CORRECT
+104,docs/report/GrappStar_Report.md,174,Peak with slack 27 N,d51,calculated,yes,KNOW_YOUR_MACHINE.md 158 and 535: 28 N against 8 N; tight is 7.1,not redone,KNOW_YOUR_MACHINE.md is old
+105,docs/report/GrappStar_Report.md,178,16.6 N per ampere,d51,calculated on a guessed motor,yes,,16.6 (4.51 A at 50 N),ok
+106,docs/report/GrappStar_Report.md,200,Launcher uses 4.4 kg PLA,plates.json,slicer,yes,site 3.3 and 0.64,4.29 / 0.576 for the clean set,settle on one
+107,docs/report/GrappStar_Report.md,226,"Hand sum 7.17, model 7.24",own sum,calculated,"yes, ""checks the sums, not the springs""",,6.9,ok
+108,docs/report/GrappStar_Report.md,234,4.4 to 5.2 m,second_sums,calculated,yes,,4.3 to 5.1,ok
+109,docs/report/GrappStar_Report.md,242,"Nose swings 44.4 degrees, limit 45",flight37.json,calculated,yes,,a margin of 0.6 degrees in a model without gusts,"say ""at the limit"", not ""inside"""
+110,docs/report/GrappStar_Report.md,248,170 runs upright,simulation,simulated,"yes, says 125",KNOW_YOUR_MACHINE.md 102 and T3 30 still say 170 of 170,as README.md 38,"CORRECT KNOW_YOUR_MACHINE.md, T3"
+111,docs/report/GrappStar_Report.md,248,Upright after 17.1 s at most,simulation,simulated,yes,GrappStar_Report.md 442: 17.8 s; KNOW_YOUR_MACHINE.md 52: 18 s,different sets of landings,say which set
+112,docs/report/GrappStar_Report.md,269,Nose tips first in every soil,SOIL_CHECK,calculated,no,second_sums.md 133: soil gives way first in all but hard lawn,moment is 0.81 of the limit: too close to call,CORRECT
+113,docs/report/GrappStar_Report.md,272,Trust 1.5 and 2,SOIL_CHECK,judgement,yes,range 20 to 60 is 1.6 to 1.9,mine is 1.2 times theirs,ok
+114,docs/report/GrappStar_Report.md,287,Sticks: 29 to 74 N,ROVER_FIT 5.4,calculated,yes,,"lever 15 to 35 cm: 2.3 to 2.6 times, fits",ok
+115,docs/report/GrappStar_Report.md,287,Under 9 kg tips before the dart lets go,ROVER_FIT,calculated,yes,,38 N is reached at 9 kg,ok
+116,docs/report/GrappStar_Report.md,306,Dart program 4.6: 364 checks,REPORT.md,run on a PC,yes,"program is 4.7, 392 checks",I ran it: 392 passed,"old, update"
+117,docs/report/GrappStar_Report.md,308,23 missions with 3.0.6,old run,simulated,yes,"facts.txt 7, systest/REPORT.md: 3.0.8",read,CORRECT
+118,docs/report/GrappStar_Report.md,320,Programs never moved a motor,LOG,state,yes,,nothing found against it,ok
+119,docs/report/GrappStar_Report.md,318,Camera distance 1.2 % off,jetson report,made up pictures,yes,,not redone,ok
+120,docs/report/GrappStar_Report.md,506,Drills cannot enter firm clay,DART_PHYSICS31,calculated for an older dart,no,,not redone,"say ""by our sums"""
+121,docs/report/GrappStar_Report.md,508,50 kg rover needs 330 N,own sum,calculated,yes,,330,ok
+122,docs/report/GrappStar_Report.md,541,"Bumpers 400, perhaps 510 N",d51,calculated,yes,"ROVER_FIT.md 201: 560; NUMBERS 500, up to 640",not redone,one range everywhere
+123,docs/report/GrappStar_Report.md,577,Every number has a source,report,claim,n/a,"S1, S22 to S27, S29 lead to files outside the public copy",docs/competitions is not in the repository,CORRECT
+124,docs/learn/KNOW_YOUR_MACHINE.md,19,Throw of 6 m as example,old,calculated,yes,everywhere else 4.8,4.7,CORRECT
+125,docs/learn/KNOW_YOUR_MACHINE.md,94,Sweeping needs 2.8 N m,old,calculated,no,story 37: 3.8,not redone,CORRECT
+126,docs/learn/KNOW_YOUR_MACHINE.md,102,170 of 170,simulation,simulated,yes,GrappStar_Report.md says 125 different,as README.md 38,CORRECT
+127,docs/learn/KNOW_YOUR_MACHINE.md,158,28 against 8 N,old springs,calculated,no,GrappStar_Report.md 174: 27 against 7.1,not redone,CORRECT
+128,docs/learn/KNOW_YOUR_MACHINE.md,274,Moving mass 0.484 kg,own sum,calculated,yes,GrappStar_Report.md 226: 0.492 kg,0.484 (drum without its line),ok
+129,docs/learn/KNOW_YOUR_MACHINE.md,340,School sum 41 N,own sum,calculated,yes,,41 N by my own way,ok
+130,docs/learn/KNOW_YOUR_MACHINE.md,360,"Computer 25 W, battery under 2 h",data sheet,guessed,yes,"ROVER_FIT.md 228: 19 W, 2.4 h",1.85 and 2.43 h,say average or most
+131,docs/learn/KNOW_YOUR_MACHINE.md,375,Launcher 6.2 kg incl. dart and battery,drawing,"calculated, motor 1.1 guessed",yes,README.md 35: 6.6 kg ready,6.7 kg,CORRECT
+132,docs/learn/KNOW_YOUR_MACHINE.md,377,11 times the rival,own sum,calculated against measured,yes,,11.0,ok
+133,docs/learn/KNOW_YOUR_MACHINE.md,411,60 degrees: 20 % more hold,SOIL_CHECK 5,calculated,yes,,not redone,ok
+134,docs/learn/KNOW_YOUR_MACHINE.md,411,Twice as deep holds 2 to 3 times,SOIL_CHECK,calculated,yes,,"2.8 times the soil force, but in my simple balance the nose then tips first at 1.3 times",ok
+135,docs/learn/KNOW_YOUR_MACHINE.md,239,Ground picture 9 of 10,made up pictures,simulated,yes,,not redone,ok
+136,docs/next_version/NEXT_VERSION.md,7,"2 kg set, 150 N",study,calculated,yes,own table: 110 / 165 / 145 / 250 N,only two of four soils reach 150,title promises more than line 141
+137,docs/next_version/NEXT_VERSION.md,8,Screw set 1.2 kg,guess,guessed,yes,CONCEPT.md 11 and 61: 1.6 kg,1.597,CORRECT
+138,docs/next_version/NEXT_VERSION.md,28,"Pegs: 1.5 times as long, 3 times as strong",hiking magazine,measured by others,yes,,"2.93; one soil, one article",ok
+139,docs/next_version/NEXT_VERSION.md,64,500 g plough 150 N in dry sand,scaled,guessed,"""should""",,"theirs is an average, 58 to 90 N",ok
+140,docs/next_version/NEXT_VERSION.md,174,"1.9 N m, 44 %",data sheet,calculated,yes,"CONCEPT.md 75: 2.1 N m, full drum only 136 N",1.95 N m,"add ""empty drum only"""
+141,docs/next_version/NEXT_VERSION.md,11,79 to 73,points,judgement,yes,,79.5 and 73.3 as printed; 72 to 73 with the drawing's own values,CORRECT
+142,docs/next_version/NEXT_VERSION.md,92,77 m of line for one hole,energy,calculated,yes,,188 J / 2.45 N = 77 m,ok
+143,docs/next_version/CONCEPT.md,39,Finds the screw in 24 of 25,"code, shapes only",simulated,yes,10 of 16 at 12.5 degrees,not redone,ok
+144,docs/next_version/CONCEPT.md,79,"465 positions, no touch",code,simulated,yes,,not redone,ok
+145,docs/next_version/tests/WEEKEND_TEST.md,10,"11 h, 390 g",slicer,calculated,"""about""",,"35 g an hour, plausible",ok
+146,docs/next_version/tests/WEEKEND_TEST.md,77,Plough dragged 1 m,own test,test rule,yes,"paper: 60 cm to dig in, then up to 60 cm more",1.2 m needed for the same test,CORRECT
+147,docs/rover/ROVER_FIT.md,9,Wheel hops 2 to 9 mm,recoil.c,simulated,yes,,not redone,ok
+148,docs/rover/ROVER_FIT.md,10,"Tips at 27, limit 40 N",sum,calculated,yes,,27.6,ok
+149,docs/rover/ROVER_FIT.md,139,Turning wheels carry only their own drag,estimate,guessed,yes,"README.md 50 ""can help a rover whose own wheels still do most""",the useful window is about 0.17 of the weight,the core of the useless argument
+150,docs/rover/ROVER_FIT.md,228,Battery 2.4 h,sum,calculated,yes,KNOW_YOUR_MACHINE.md 360: 1.84 h,2.43 h at 19 W,see KNOW_YOUR_MACHINE.md
+151,docs/safety/HAZARD_ANALYSIS.md,26,One spring 28 times a toy dart,ISO value read in extracts,calculated,yes,,28.8,ok
+152,docs/safety/HAZARD_ANALYSIS.md,27,Up to 75 kJ/m2 on 12 mm,sum,calculated,yes,,75.2,ok
+153,docs/safety/HAZARD_ANALYSIS.md,109,15 m is enough on grass,simulation,simulated,yes,same paragraph: worst case stops at about 16 m; table 14.1 m,"999 of 1000 is not ""worst case""","CORRECT, safety"
+154,docs/safety/RISK_ASSESSMENT.md,15,"Up to 8.5 J, at most 8 m/s",upper bound,calculated,yes,"8 m/s gives 8.2 J, 8.5 J needs 8.2 m/s",8.2 J,write 8.2 m/s
+155,docs/safety/RISK_ASSESSMENT.md,15,Flying dart 12 becomes 4,judgement,judgement,yes,,not a sum,an adult decides
+156,docs/safety/LETTER_FIREARMS_REGISTRY.md,19,"""The parts are being 3D printed""",state,state,NOT TRUE,README.md 10: the launcher is not printed yet,read,CORRECT before it is sent
+157,docs/safety/LETTER_FIREARMS_REGISTRY.md,14,120 N and 18 J,old springs,upper bound,"""up to""","103 N, 14.8 J","103 N, 14.8 J",ok for police
+158,docs/safety/TEST_DAY_CARD.md,10,Weight on the deck 2 / 4 / 6 kg,recoil sums,calculated,yes,,not redone,ok
+159,docs/report/FILMING_PLAN.md,46,Lands 3.5 to 4.5 m,older launcher,calculated,yes,"4.8 m; zone 30 m, 1 m to the side",see README.md,withdraw or mark as old
+160,docs/media/README.md,43,"Rover moves 11 cm/s ""calculated""",films.py,calculated,yes,launcher 104: 5 to 7 cm/s; ROVER_FIT.md 250: 4.5 to 5.4,"at most 7.0 cm/s, running free",CORRECT film text
+161,docs/media/README.md,37,Second film 1.34 m high,new flight sum,calculated,yes,README.md and site 1.25 m; line 37 says why,1.24 m from 0.47 m,ok
+162,testkit/README.md,44,Stick 33 N in damp sand,stick.py,calculated,yes,,not redone,ok
+163,testkit/README.md,69,"Main question: before 5 cm, settled soil",own rule,rule,yes,,a plough needs 60 cm: the rule favours the drills,CORRECT
+164,testkit/README.md,59,Number 2 ends at 60 cm,own rule,rule,yes,paper measures from 60 to 120 cm,read,CORRECT
+165,testkit/protocols/T1_drill_bite.md,32,10 of 10 means 72 to 100 %,statistics,calculated,yes,proof 32: 69,"72 is Wilson, 69 exact",one formula
+166,testkit/protocols/T2_pull_out.md,27,Stop at 60 cm,own rule,rule,yes,paper,read,CORRECT
+167,testkit/protocols/T3_righting.md,11,"Test on a gentle slope, about 9 to 11 degrees",own rule,rule,no prediction,ground_check: about 4 of 10,hand's width on 50 cm = 9 to 11 degrees,write that prediction in
+168,testkit/protocols/T3_righting.md,29,30 of 30 means 89 to 100 %,statistics,calculated,yes,GrappStar_Report.md 425: 88,"88.4 exact, 88.6 Wilson",one formula
+169,testkit/protocols/T4_distance.md,31,1 spring 1.8 / 1.6 m,D51.md,calculated,yes,,1.6 with rope from the rover,ok
+170,testkit/protocols/T8_springs.md,29,Opens at 0.7 kg,maker,calculated,no,4 N is 0.41 kg,0.41 kg,CORRECT
+171,docs/learn/judges/judges.html,198,"Plough 75 N, marked measured",paper,measured by others,yes,,average,ok
+172,docs/learn/judges/judges.html,313,148 teams,own count,counted,yes,,as why,ok
+173,docs/learn/judges/judges.html,264,Deeper drill needs 0.31 N m,soil study,calculated,yes,NEXT_VERSION.md 166: 0.15 to 0.40,not redone,ok
+174,docs/learn/practice/content.js,229,2 kg stretch a spring 137 mm,maker,calculated,yes,,137,ok

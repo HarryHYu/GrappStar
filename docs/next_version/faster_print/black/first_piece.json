@@ -1,0 +1,22 @@
+{
+ "minutes": 44,
+ "grams": 10.15,
+ "warnings": [],
+ "moved_mm": 2.8881835589800176e-08,
+ "volume_off": 1.1105525388188653e-09,
+ "stands_on_mm2": 518,
+ "brim": {
+  "wide": 7.605918747922567,
+  "to_other_part": 99.0,
+  "two_brims_on_top_of_each_other_mm2": 0.0,
+  "ring_there": 1.0
+ },
+ "outside": "false",
+ "filament_settings_id": "\"Generic PPA-CF @BBL X2D 0.4 nozzle\"",
+ "nozzle_temperature": "290",
+ "textured_plate_temp": "100",
+ "chamber_temperatures": "60",
+ "sparse_infill_density": "100%",
+ "wall_loops": "4",
+ "enable_support": "0"
+}

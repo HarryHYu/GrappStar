@@ -44,11 +44,11 @@ MODEL = dict(
     sled_kg=0.1473, drum_kg=0.02934, line_n=0.423, spring_kg=0.0530, mu=0.30, dart_kg=0.2547,    # base/physics/d51.py hand_check, stroke_load
     couple_m={1: 0.076, 2: 0.011, 3: 0.03267},                      # base/physics/d51.py: spring line below the dart's axis
     release_x_m=0.0760, deck_edge_m=0.0534,                          # middle of the dart when it leaves, against the main shaft; front edge of the deck
-    speed={1: 4.24, 2: 6.82, 3: 8.15},                              # base/out/d51/physics/d51_physics.json (rope on)
+    speed={1: 4.22, 2: 6.79, 3: 8.13},                              # base/out/d51/physics/d51_physics.json (rope on)
     range_rope={1: 1.9, 2: 4.3, 3: 5.8}, range_free={1: 2.2, 2: 4.9, 3: 6.7},      # base/spec/D51.md section 3, from the floor
-    winch_n_a=15.4, winch_off_n=-1.5, winch_cm_s=(5.1, 7.5),        # base/spec/D51.md section 4, d51_physics.json
+    winch_n_a=16.6, winch_off_n=-1.5, winch_cm_s=(5.1, 6.9),        # base/spec/D51.md section 4, d51_physics.json
     right_s=(8.8, 17.8), dart_g=255.0)
-R_CORE, R_FULL, LINE_MM2 = 20.0, 29.0, 1.15                         # drum: core and full radius (mm), packed area of the rope (base/physics/d51.py)
+R_CORE, R_FULL, LINE_MM2 = 20.0, 27.0, 1.15                         # drum: core and full radius (mm), packed area of the rope (base/physics/d51.py)
 SOIL = dict(bed_dug="dug bed", loam_settled="settled moist soil", sand_dry="dry sand", sand_damp="damp sand", lawn_hard="hard lawn", ground_dry="dry hard ground", other="other soil")
 WRONG = dict(bed_dug=(None, 35.0), loam_settled=(20.0, None), sand_dry=(None, 16.0))        # what was fixed before the first pull: a mean below or above this says the sums are wrong
 STICK_WRONG = dict(bed_dug=(None, 70.0), loam_settled=(40.0, None))

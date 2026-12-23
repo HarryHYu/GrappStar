@@ -35,7 +35,7 @@ static const float P_WIPER_BODY_BOX[] = {-38.0f, 84.0f, -40.0f, 40.0f, 56.0f};
 #define P_BATTERY_V_NOM 11.1f
 #define P_BATTERY_MAH 5200
 #define P_BATTERY_FUSE_A 20
-#define P_D51_VERSION "1.10.0"
+#define P_D51_VERSION "1.11.0"
 #define P_D51_RAIL_DEG 34.0f
 #define P_D51_SHOT_CYCLE_DEG 553.8f
 #define P_D51_SHOT_HOME_OPEN_DEG 13.5f
@@ -48,8 +48,8 @@ static const float P_WIPER_BODY_BOX[] = {-38.0f, 84.0f, -40.0f, 40.0f, 56.0f};
 #define P_D51_REEL_KIND "winch"
 #define P_D51_REEL_ROTOR_RATIO 1.5f
 #define P_D51_REEL_SPOOL_R_EMPTY 20.0f
-#define P_D51_REEL_SPOOL_R_FULL 29.0f
-#define P_D51_REEL_LINE_M 12.0f
+#define P_D51_REEL_SPOOL_R_FULL 27.0f
+#define P_D51_REEL_LINE_M 9.0f
 #define P_D51_REEL_AXIS_RAIL_U -236.0f
 #define P_D51_REEL_AXIS_RAIL_Y -1.5f
 #define P_D51_REEL_AXIS_RAIL_W 57.11f
@@ -77,8 +77,8 @@ static const float P_WIPER_BODY_BOX[] = {-38.0f, 84.0f, -40.0f, 40.0f, 56.0f};
 #define P_D51_REEL_CLUTCH_CLUTCH_DEG 29.33f
 #define P_D51_REEL_CLUTCH_FINGER_N 0.88f
 #define P_D51_REEL_CLUTCH_DRAG_PAD_N 0.53f
-#define P_D51_REEL_PEEL_N 0.42f
-#define P_D51_TENSION_K_N_PER_A 15.4f
+#define P_D51_REEL_PEEL_N 0.46f
+#define P_D51_TENSION_K_N_PER_A 16.6f
 #define P_D51_TENSION_OFFSET_N -1.5f
 #define P_D51_TENSION_TAKEUP_N 5.0f
 #define P_D51_TENSION_APPROACH_N 20.0f

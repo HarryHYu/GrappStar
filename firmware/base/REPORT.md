@@ -1,4 +1,4 @@
-# Base firmware report (base-3.0.5, params 1.10.0-D51, 23 Dec 2026)
+# Base firmware report (base-3.0.6, params 1.11.0-D51, 24 Dec 2026)
 
 How it was tested, what was decided, what is still a guess. The documents to work with are README.md (first flash), WIRING.md,
 BENCH_TEST.md, CALIBRATION.md and PROTOCOL.md. Older reports (D50, base-2.0.0) are in git history.
@@ -67,7 +67,7 @@ time, with one spring in most: BENCH_TEST.md part 2 says what to do when it does
 ## Numbers that are guesses
 
 CALIBRATION.md says how each is measured. All motor numbers (`P_MAIN_...`: 16.4 turns a minute, 11.9 N m and 12 A stalled, 1.5 A
-turning free), `amps_per_volt` 12.5, `k_n_per_a` 15.4 and its offset, the current trips (`cock_trip_a` 8 A), and in `config.h`
+turning free), `amps_per_volt` 12.5, `k_n_per_a` 16.6 and its offset, the current trips (`cock_trip_a` 8 A), and in `config.h`
 the angles and times around the draw (`kSpeed0`, `slowDps`, `spinMs`, `aheadDeg`, `weakAheadDeg`, `feltLateDeg`, `loadOnA`,
 `dropA`, `dropFrac`, `freeUpA`, `lostMaxMm`, `weakStopSteps`, `resetLoadA`, `dogExtraDeg`, `seatLeadDeg`, `towFullSpeedN`, `towFullSpeedM`) and all numbers of `creep`.
 

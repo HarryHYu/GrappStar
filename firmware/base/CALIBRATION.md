@@ -1,6 +1,6 @@
 # Base station calibration
 
-Firmware `base-3.0.5`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
+Firmware `base-3.0.6`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
 motor, the rest in the assembled base. In this order, because each one uses the ones before.
 
 - Commands go into the Arduino Serial Monitor (line ending "Newline"), or on the Jetson into `python3 -m grappstar base console`
@@ -57,13 +57,14 @@ All of it counts at once and stays in the board. Do it again after every change 
 There is no force sensor. The base works out the pull from the motor current:
 
 ```
-pull at the dart = k_n_per_a x (29 / radius of the line on the drum in mm) x (amps - free_a) + tension_offset_n
+pull at the dart = k_n_per_a x (27 / radius of the line on the drum in mm) x (amps - free_a) + tension_offset_n
 ```
 
 The operator page refuses a tow until this is calibrated. You need: a luggage scale; a solid post (a tree, a fence post) about 5 m in front of
 the launcher; **something springy** that gives 5 to 15 cm when you pull it with 2.5 kg (a bungee cord, or strong rubber bands side by side:
 try it by hand first); two or three springs fitted, launcher empty, carriage at the front; safety glasses. Without the springy part the line
-goes tight with a jerk, and the numbers come out wrong.
+goes tight with a jerk, and the numbers come out wrong. Do it with the launcher on its board and a heavy crate on it. Already on the rover?
+Then one person holds the rover from behind: 25 N at the rope can tip a small rover onto its nose.
 
 1. **Free current.** Section 3b once more, now that everything has run in.
 2. Free the drum: `set require_seated false`, `{"id":4,"cmd":"jog","dir":1,"ms":800}` (still stiff: once more with `"ms":300`). Pull about 5 m of
@@ -74,8 +75,8 @@ goes tight with a jerk, and the numbers come out wrong.
 4. Now the pull that counts. `stop`, free the drum, pull the line 30 cm loose again (hold it: it lets go with a jerk), set `line_m` again, then
    `{"id":7,"cmd":"tow","max_n":25}`. At `LIMIT` write down its `tension_n` and what the scale shows. The gearbox holds the line, so there is time.
 5. Step 4 three times, always from a loose line. Each time work out: scale in kg x 9.81 / `tension_n`. Take the middle one of the three.
-6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 15.4 x 0.89 = 13.7. `stop`, then
-   `{"id":8,"cmd":"set","key":"k_n_per_a","val":13.7}` (your number, not this one).
+6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 16.6 x 0.89 = 14.8. `stop`, then
+   `{"id":8,"cmd":"set","key":"k_n_per_a","val":14.8}` (your number, not this one).
 7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
 8. `stop`, free the drum, untie the scale, `set require_seated true`.
 

@@ -209,11 +209,11 @@ def launcher(St):
     # screws through the cups of the extension and of the crank: found in the shapes themselves
     for tag, iid, sol in (("ext", "ext", X["crank_extension"][0]), ("crank", "crank", X["hand_crank"][0])):
         M = EX(0.0) if tag == "ext" else CR(th0)
-        got = memo("hole " + iid, lambda: side_hole(prim.place(sol, tf.mul(tf.inv(R), M))))
-        if got:
-            p, d = got
-            wsol[iid] = prim.place(sol, M)
-            S[tag + " screw"] = screw(f"s:{tag}", tf.apply(R, np.array([p]))[0], Rr @ np.asarray(d, float), [iid])
+        got = memo("side hole " + iid, lambda: side_hole(prim.place(sol, tf.mul(tf.inv(R), M))))
+        assert got, iid                                                    # a screw that the text names must be in the picture
+        p, d = got
+        wsol[iid] = prim.place(sol, M)
+        S[tag + " screw"] = screw(f"s:{tag}", tf.apply(R, np.array([p]))[0], Rr @ np.asarray(d, float), [iid])
     memo.save()
     # electronics box: bar over the computer board 1, motor driver 2 (straight down)
     return dict(P=P, A=A, D=D, W=W, MO=MO, R=R, r=r, dz=dz, S=S, n=n, W0=W0, CR=CR, EX=EX, th0=th0, HW=HW, seats=seats, RG=RG, DR=DR, dart=_dart_place)
@@ -223,7 +223,7 @@ def side_hole(s):
     """The 3.4 mm screw hole through the side of a cup that sits on the main axis (y): (a point on its axis outside, direction out)."""
     lo, hi = prim.bbox(s)
     best = None
-    for y in np.arange(lo[1] + 2.0, hi[1] - 2.0, 1.0):
+    for y in np.arange(lo[1] + 2.0, hi[1] - 2.0, 0.4):                # the pin has 0.3 of play in the hole
         for a in range(0, 360, 15):
             d = np.array([math.cos(math.radians(a)), 0.0, math.sin(math.radians(a))])
             from cad.parts import launch_d54 as D

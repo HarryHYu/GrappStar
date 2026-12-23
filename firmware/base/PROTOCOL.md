@@ -1,6 +1,6 @@
 # GrappStar base station protocol (contract C1)
 
-Firmware `base-3.0.5` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
+Firmware `base-3.0.6` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
 motor drive D53, launcher D54). This file is the contract the Jetson program is written against. Section 10 lists what
 changed from `base-2.0.0`.
 
@@ -281,11 +281,11 @@ A `stop` in the first half second after a real shot also ends in doubt (with one
 The pull is worked out from the motor current:
 
 ```
-T_dart = k_n_per_a x (29 / r_pack) x (I - free_a) + tension_offset_n
+T_dart = k_n_per_a x (27 / r_pack) x (I - free_a) + tension_offset_n
 ```
 
-`r_pack` is the radius of the line on the drum: 20 mm empty, 29 mm with all 12 m. With `line_m` unknown the empty drum counts (the
-highest estimate: a pull stops early). `get k_now` gives `k_n_per_a x 29 / r_pack` at the present fill.
+`r_pack` is the radius of the line on the drum: 20 mm empty, 27 mm with all 9 m. With `line_m` unknown the empty drum counts (the
+highest estimate: a pull stops early). `get k_now` gives `k_n_per_a x 27 / r_pack` at the present fill.
 
 Settings (`set` / `get`). Those set on the bench are kept in flash, all others follow the firmware. The motor numbers are refused
 with `BUSY` while the motor runs or a tow holds. An unknown key gives `BAD_KEY`, a value outside its range `OUT_OF_RANGE`.
@@ -293,7 +293,7 @@ with `BUSY` while the motor runs or a tow holds. An unknown key gives `BAD_KEY`,
 | key | default | range | meaning |
 |---|---|---|---|
 | `springs` | 3 | 0, 1, 2, 3 | how many launch springs are fitted (0 = rubber bands). With 1 or more no shot goes without a dart. Only at rest (`NOT_AT_REST`). Set it before the first cock and after every change |
-| `k_n_per_a` | 15.4 (params) | 0.1 to 200 | newtons per amp at the full drum. Setting it or the offset marks the pull as calibrated (`tension_cal`) |
+| `k_n_per_a` | 16.6 (params) | 0.1 to 200 | newtons per amp at the full drum. Setting it or the offset marks the pull as calibrated (`tension_cal`) |
 | `tension_offset_n` | -1.5 (params) | -50 to 50 | offset of that law |
 | `free_a` | 1.5 (params) | 0 to 10 | current of the motor running free, in the assembled base. Counts at once, no restart |
 | `amps_per_volt` | 12.5 | 1 to 200 | scale of the driver board's current output |
@@ -355,6 +355,10 @@ area with the line tied on, `arm`, `fire`. It may take up to two minutes until t
 
 ## 10. Changes
 
+`base-3.0.6`: both enable pins of the motor driver go low half a second after the motor was switched off, so a driver input that sticks cannot turn
+the motor at rest. The numbers for the 9 m of line that go on the drum (it was counted full, 12 m): `k_n_per_a` 16.6 at radius 27 (was 15.4 at 29).
+That is the same pull for the same current and the same line on the drum. A `k_n_per_a` you calibrated yourself with an older version: multiply it by 1.074.
+
 `base-3.0.5`: a contact at the front that flickers shut during `fire`, followed by `stop`, could make the base believe the drawn launcher was at rest, and the
 next `cock` fired it. After a shot that the base could not see, a second `fire` with an empty launcher was possible. Both are closed. A hang or a crash
 now switches the motor off at once and not only after the restart. Replies wait at most 50 ms for a host that does not read. `cal factory` only at rest.
@@ -379,5 +383,5 @@ From `base-2.0.0` to `base-3.0.0`:
   field `NEAR_RELEASE` / `near_release`, and `by`, `wound_m`, `tension_n` in `READY` are gone. New: `step` in telemetry, `steps` in `READY` and `FIRED`.
 - `fire` answers at once but shoots about 10 s later.
 - New: `creep`, state and event `CREEP`; `springs`; refusal and fault `CURRENT_SENSOR`; refusals `DART_SEATED`, `NOT_RUNNING`.
-- `cock_stop_deg` 411, `cock_trip_a` 8, 12 m of line on a drum of 20 to 29 mm.
+- `cock_stop_deg` 411, `cock_trip_a` 8, 9 m of line on a drum of 20 to 27 mm.
 - Bench settings that were never set follow the firmware's params, also after an update.

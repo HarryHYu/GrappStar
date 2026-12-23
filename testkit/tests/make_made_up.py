@@ -16,7 +16,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "made_up")
 G = 9.81
-TRUTH = dict(scale_a=0.05, scale_b=1.03, fps=228.0, k=0.131, f0=6.4, speed=4.0, winch_k=13.7, winch_off=-1.5, sand_n=11.0, sand_sd=1.8, plain_sand_n=20.0, loam_n=36.0, loam_sd=7.0, bed_n=40.0, stick={1: 80.0, 2: 9.0, 3: 85.0},
+TRUTH = dict(scale_a=0.05, scale_b=1.03, fps=228.0, k=0.131, f0=6.4, speed=4.0, winch_k=14.7, winch_off=-1.5, sand_n=11.0, sand_sd=1.8, plain_sand_n=20.0, loam_n=36.0, loam_sd=7.0, bed_n=40.0, stick={1: 80.0, 2: 9.0, 3: 85.0},
              water=18.0, density=1.6, mass_g=262.0)
 
 
@@ -102,7 +102,7 @@ def main(out=OUT):
     pack = math.sqrt(400 + 4000 * 1.15 / (math.pi * 10))
     for i in range(30):
         n = (10, 15, 20, 25, 30, 35)[i % 6] * r.normal(0.9, 0.03)
-        add("T6", part="pull", rope_on_drum_m=4, free_a=1.8, nr=i + 1, amps=round(1.8 + (n - T["winch_off"]) / T["winch_k"] * pack / 29 + r.normal(0, 0.03), 2), scale_kg=f"{shown(n / G):.2f}", shown_n=(10, 15, 20, 25, 30, 35)[i % 6])
+        add("T6", part="pull", rope_on_drum_m=4, free_a=1.8, nr=i + 1, amps=round(1.8 + (n - T["winch_off"]) / T["winch_k"] * pack / 27 + r.normal(0, 0.03), 2), scale_kg=f"{shown(n / G):.2f}", shown_n=(10, 15, 20, 25, 30, 35)[i % 6])
     for t, rs in rows.items():
         names = (["part"] if sc[t]["parts"] else []) + [c["name"] for c in sc[t]["columns"]]
         with open(os.path.join(out, "MADE_UP_" + sc[t]["file"] + ".csv"), "w", newline="", encoding="utf-8") as f:

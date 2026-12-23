@@ -49,7 +49,8 @@ GEAR_Y = (36.0, 48.0)         # face 12 of the gears in the row and of the winch
 BR_Y = (48.5, 56.5)           # drive bracket plate, 0.5 in front of the gears
 U_D = -236.0                  # drum centre, rail u: the flanges stay behind the cocked yoke
 R0, WG = 20.0, 10.0           # core radius, groove width
-LINE_M, LINE_A = 12.0, 1.15   # line on the drum (m) and its packed area per mm (1 mm braid)
+LINE_M, LINE_A = 12.0, 1.15   # line that would fill the drum (m) and its packed area per mm (1 mm braid)
+LINE_ON = 9.0                 # line that goes on it (m), to r 27: 2 mm more rim, so a loose loop does not climb over it (params reel line_m)
 R_FULL = math.sqrt(R0 ** 2 + LINE_M * 1000.0 * LINE_A / (math.pi * WG))      # about 29.0
 R_MID = 0.5 * (R0 + R_FULL)   # the line axis is tangent at the mid pack radius
 FL_T = 2.5
@@ -630,7 +631,7 @@ def parts(P):
     add("winch_drum", drum_solid(P), "PPA-CF", "winch_drum", R=tf.Rx(180), color="#9aa4ae",
         notes="Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support")
     add("winch_line_pack", pack_solid(P), "bought", "winch_drum", color="#f0f0f0",
-        bought_ref=f"Dyneema braid 1 mm, {LINE_M:g} m (LINE)", notes="The line on the drum (drawn at the mid pack radius)")
+        bought_ref=f"Dyneema braid 1 mm, {LINE_ON:g} m (LINE)", notes="The line on the drum (drawn at the mid pack radius)")
     ig = idler_solid(P)
     for k in range(N_IDLER):
         add(f"winch_idler_{k + 1}", ig, "PLA", f"winch_idler_{k + 1}", color="#2563eb",
@@ -840,8 +841,8 @@ def drop(P):
 
 
 def r_pack(line_out_m):
-    """Pack radius (mm) with line_out_m paid out of the 12 m."""
-    left = max(0.0, LINE_M - float(line_out_m)) * 1000.0
+    """Pack radius (mm) with line_out_m paid out of the 9 m."""
+    left = max(0.0, LINE_ON - float(line_out_m)) * 1000.0
     return math.sqrt(R0 ** 2 + left * LINE_A / (math.pi * WG))
 
 

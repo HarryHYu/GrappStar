@@ -272,21 +272,21 @@ The springs do not push the dart alone. They also move the sled, the drum and pa
 1. Moving mass: dart 0.255 + sled 0.147 + a third of the springs 0.053 + drum 0.029 = 0.484 kg.
 2. Friction in the rail eats about 2.4 J. Left: 18.1 - 2.4 = 15.7 J.
 3. ½ m v² = 15.7 J, so v = √(2 x 15.7 / 0.484) = **8.05 m/s**, about 29 km/h.
-4. In the dart itself: ½ x 0.255 x 8.15² = 8.5 J. That is only 47 % of the 18.1 J.
+4. In the dart itself: ½ x 0.255 x 8.13² = 8.4 J. That is only 47 % of the 18.1 J.
 
-**Simulation: 8.15 m/s.** It follows the force and the friction in tiny steps, we took the friction as one lump. Without any friction it would be 8.6 m/s. The start is hard: 120 N on 0.484 kg is 25 g, twenty-five times the weight.
+**Simulation: 8.13 m/s.** It follows the force and the friction in tiny steps, we took the friction as one lump. Without any friction it would be 8.6 m/s. The start is hard: 120 N on 0.484 kg is 25 g, twenty-five times the weight.
 
 ### 3. How far it flies
 
 ![Sum 3. The dart starts 0.47 m above the ground.](fig/throw.png "102 mm")
 
-1. Speed forward: 8.15 x cos 34° = 6.76 m/s. Speed upward: 8.15 x sin 34° = 4.56 m/s.
-2. It starts 0.47 m above the ground. Time in the air: (4.56 + √(4.56² + 2 x 9.81 x 0.47)) / 9.81 = 1.02 s.
-3. Distance without a line: 6.76 x 1.02 = 6.9 m.
-4. The line brakes. A soft finger on the drum gives about 0.42 N. Slowing: 0.42 / 0.255 = 1.65 m/s². In 1.02 s that costs ½ x 1.65 x 1.02² = 0.86 m.
-5. Distance with the line: 6.9 - 0.86 = **6.0 m**.
+1. Speed forward: 8.13 x cos 34° = 6.74 m/s. Speed upward: 8.13 x sin 34° = 4.55 m/s.
+2. It starts 0.47 m above the ground. Time in the air: (4.55 + √(4.55² + 2 x 9.81 x 0.47)) / 9.81 = 1.02 s.
+3. Distance without a line: 6.74 x 1.02 = 6.88 m.
+4. The line brakes. A soft finger on the drum gives about 0.46 N. Slowing: 0.46 / 0.255 = 1.80 m/s². In 1.02 s that costs ½ x 1.80 x 1.02² = 0.94 m.
+5. Distance with the line: 6.88 - 0.94 = **5.9 m**.
 
-**Simulation: 5.94 m** with three springs, 4.4 m with two, 2.0 m with one. It brakes along the whole path, we only took it off the distance. The brake is the biggest doubt: half of it gives 6.4 m, three times as much 4.5 m.
+**Simulation: 5.84 m** with three springs, 4.3 m with two, 2.0 m with one. It brakes along the whole path, we only took it off the distance. The brake is the biggest doubt: half of it gives 6.3 m, three times as much 4.4 m.
 
 ### 4. Force on a slope
 
@@ -297,7 +297,7 @@ Weight pulls straight down. Split it: **m g sin** pulls down the slope, **m g co
 3. Rolling: 0.2 x 51.0 = 10.2 N.
 4. The line must pull 29.4 + 10.2 = **39.6 N**. Short form: 0.673 x weight.
 
-Turn it round: the 38 N of sum 7 move 38 / (0.673 x 9.81) = 5.8 kg. That is rover **and** launcher together, and the launcher alone weighs about that much. A 50 kg rover needs 330 N. So today the machine can only help a rover whose own wheels still push. A rule for stuck trucks says that slowly turning wheels take off about 40 %: 39.6 x 0.6 = 24 N.
+Turn it round: the 38 N of sum 7 move 38 / (0.673 x 9.81) = 5.8 kg. That is rover **and** launcher together, and the launcher alone weighs about that much. A 50 kg rover needs 330 N. So today the machine can only help a rover whose own wheels still push. How much slowly turning wheels help is not known. (An army rule says 40 % less pull, but only for vehicles on tracks.) That is a good thing to measure: the same slope, wheels off, then on.
 
 ### 5. Torque of the motor in the draw
 
@@ -317,13 +317,13 @@ A check of the way: each tooth moves the sled by 7.85 mm, so 27 teeth make 212 m
 ### 6. Pull at the drum
 
 1. The line should pull with 50 N. Over the edges it rubs, so the drum must pull with 50 x 1.09 = 54.5 N.
-2. The full drum has a radius of 29 mm: 54.5 x 0.029 = 1.58 N m at the drum.
-3. The drum turns 1.5 times when the main shaft turns once (30 teeth drive 20). **Faster means weaker**, so the main shaft must push 1.5 times harder: 1.58 x 1.5 = 2.37 N m.
-4. Five gears and the drum rub: only 65 % arrives. 2.37 / 0.65 = **3.65 N m** at the main shaft. At the white wheel 3.65 / 1.98 = 1.84 N m, 31 % of the guess.
+2. The full drum has a radius of 27 mm: 54.5 x 0.027 = 1.47 N m at the drum.
+3. The drum turns 1.5 times when the main shaft turns once (30 teeth drive 20). **Faster means weaker**, so the main shaft must push 1.5 times harder: 1.47 x 1.5 = 2.21 N m.
+4. Five gears and the drum rub: only 65 % arrives. 2.21 / 0.65 = **3.4 N m** at the main shaft. At the white wheel 3.4 / 1.98 = 1.72 N m, 29 % of the guess.
 
-With sum 9 this takes 1.5 + 3.65 / 1.13 = 4.7 A. **The rule in the program** says nearly the same: 15.4 N of pull for each ampere above 1.5 A, so 4.8 A for 50 N.
+With sum 9 this takes 1.5 + 3.4 / 1.13 = 4.5 A. **The rule in the program** says nearly the same: 16.6 N of pull for each ampere above 1.5 A, less 1.5 N, so 4.6 A for 50 N.
 
-**Trap:** an older table of the project gives 0.82 N m and 2.9 A for this pull. In it, line 3 was done the wrong way round, divided by 1.5. Check with energy: the drum turns 1.5 times for one turn of the shaft, so the shaft has to push 1.5 times as hard. Also, 29 mm belongs to 12 m of line; with the 9 m that go on it is about 27 mm. The filament fuse would let go at about 139 N of line pull.
+**Trap:** until December 2026 the project's own table gave 0.82 N m and 2.9 A for this pull. Line 3 was done the wrong way round there, divided by 1.5. Check with energy: the drum turns 1.5 times for one turn of the shaft, so the shaft has to push 1.5 times as hard. The filament fuse would let go at about 149 N of line pull.
 
 ### 7. How well the drills hold
 
@@ -406,7 +406,7 @@ The 49 N stood in the project's papers like a result. It was a guess that had go
 | Many parts that can fail | motors, cells and a radio are thrown | What do you gain in return? |
 | No way back | drawn springs can only be shot off | What are the safety rules for this? |
 
-What helps, by the same sums: turn the wheels slowly while winching (about 40 % less pull), swing the arms down to 60 degrees in place of 50 (about 20 % more hold), and above all depth. Drills twice as deep would hold 2 to 3 times as much, but they need a stronger motor.
+What helps, by the same sums: turn the wheels slowly while winching (how much it helps must be measured), swing the arms down to 60 degrees in place of 50 (about 20 % more hold), and above all depth. Drills twice as deep would hold 2 to 3 times as much, but they need a stronger motor.
 
 ### Others were there before
 

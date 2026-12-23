@@ -79,10 +79,10 @@ STALL_MAIN = MOTOR["stall_nm"] * GAIN_MAIN
 # ---- the winch (cad/parts/winch.py, params D51 reel)
 RATIO = 30.0 / 20.0       # drum turns per main shaft turn (30T, three equal 26T in a row, 20T: D57)
 RP_DRUM = 25.0            # pitch radius of the winch gear (20T m2.5), mm
-R_EMPTY, R_FULL = 0.020, 0.029      # core r 20, 12 m of 1 mm line in the 10 mm groove to r 29
+R_EMPTY, R_FULL = 0.020, _P.D51["reel"]["spool_r_full"] / 1000.0      # core r 20, 9 m of 1 mm line in the 10 mm groove to r 27 (12 m would fill it to r 29)
 R_FL = 0.0315             # flange rim radius (the finger rubs here)
 R_HUB = 0.01325           # drum hub on the d26 journal
-LINE_M, LINE_A = 12.0, 1.15e-6      # line on the drum, packed area per m of line (m2)
+LINE_M, LINE_A = float(_P.D51["reel"]["line_m"]), 1.15e-6      # line on the drum, packed area per m of line (m2)
 I_DRUM, M_DRUM = CAD["drum_i"], CAD["drum_kg"]
 MU_PAD, MU_HUB = 0.60, 0.25         # TPU finger on PPA-CF, PPA-CF on PPA-CF
 # drive: four spur meshes 0.97 each, the winch shaft bearings 0.98, three gears on their greased d20 posts: in a straight row the two tooth

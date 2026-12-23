@@ -53,28 +53,28 @@ def work():
     say("energy left", left, "15.7 J")
     say("speed", v, "8.05 m/s")
     say("speed without any loss", math.sqrt(2 * 18.1 / m), "8.6 m/s")
-    say("simulation: speed", s34["v_muzzle"], "8.15 m/s")
-    say("energy in the dart", .5 * .255 * 8.15 ** 2, "8.5 J")
-    say("share in the dart, percent", 100 * .5 * .255 * 8.15 ** 2 / 18.1, "47 %")
+    say("simulation: speed", s34["v_muzzle"], "8.13 m/s")
+    say("energy in the dart", .5 * .255 * 8.13 ** 2, "8.4 J")
+    say("share in the dart, percent", 100 * .5 * .255 * 8.13 ** 2 / 18.1, "47 %")
     say("start push", 3 * F2 / m / G, "25 g")
 
     # 3 throw -------------------------------------------------------------------------------------------------
-    v0, h = 8.15, 0.47
+    v0, h = 8.13, 0.47
     vx, vy = v0 * cosd(34), v0 * sind(34)
     root = math.sqrt(vy ** 2 + 2 * G * h)
     t = (vy + root) / G
-    say("speed forward", vx, "6.76 m/s")
-    say("speed upward", vy, "4.56 m/s")
+    say("speed forward", vx, "6.74 m/s")
+    say("speed upward", vy, "4.55 m/s")
     say("height it falls", h, "0.47 m")
     say("time in the air", t, "1.02 s")
-    say("throw without brake", vx * t, "6.9 m")
+    say("throw without brake", vx * t, "6.88 m")
     a = d["spin_up"]["drag_n"] / 0.255
-    say("brake force of the line", d["spin_up"]["drag_n"], "0.42 N")
-    say("slowing", a, "1.65 m/s²")
-    say("lost by the brake", .5 * a * t ** 2, "0.86 m")
-    say("throw with brake", vx * t - .5 * a * t ** 2, "6.0 m")
-    say("simulation: throw", s34["range_m"], "5.94 m")
-    say("two springs", d["two_springs"]["at_34"]["range_m"], "4.4 m")
+    say("brake force of the line", d["spin_up"]["drag_n"], "0.46 N")
+    say("slowing", a, "1.80 m/s²")
+    say("lost by the brake", .5 * a * t ** 2, "0.94 m")
+    say("throw with brake", vx * t - .5 * a * t ** 2, "5.9 m")
+    say("simulation: throw", s34["range_m"], "5.84 m")
+    say("two springs", d["two_springs"]["at_34"]["range_m"], "4.3 m")
     say("one spring", d["one_spring"]["at_34"]["range_m"], "2.0 m")
 
     # 4 slope -------------------------------------------------------------------------------------------------
@@ -86,7 +86,6 @@ def work():
     say("6 kg: rolling drag", 6 * G * cosd(30) * .2, "10.2 N")
     say("6 kg: line pull", 6 * G * share, "39.6 N")
     say("mass that 38 N moves", 38 / G / share, "5.8 kg")
-    say("with wheels that turn slowly", 6 * G * share * .6, "24 N")
     say("50 kg needs", 50 * G * share, "330 N")
 
     # 5 torque at the draw ------------------------------------------------------------------------------------
@@ -106,25 +105,24 @@ def work():
     say("steps of the draw, mm", 233 / 24, "9.7 mm")
 
     # 6 pull at the drum --------------------------------------------------------------------------------------
-    r = .029
+    r = .027
     Td = 50 * 1.09
     tau = Td * r
     main = tau * 1.5 / .65
     wheel = main / 1.98
     amp = 1.5 + main / 1.13
     say("pull at the drum", Td, "54.5 N")
-    say("torque at the drum", tau, "1.58 N m")
-    say("without friction, main shaft", tau * 1.5, "2.37 N m")
-    say("main shaft", main, "3.65 N m")
-    say("white wheel", wheel, "1.84 N m")
-    say("share of the guess, percent", 100 * wheel / 6, "31 %")
-    say("current for 50 N", amp, "4.7 A")
+    say("torque at the drum", tau, "1.47 N m")
+    say("without friction, main shaft", tau * 1.5, "2.21 N m")
+    say("main shaft", main, "3.4 N m")
+    say("white wheel", wheel, "1.72 N m")
+    say("share of the guess, percent", 100 * wheel / 6, "29 %")
+    say("current for 50 N", amp, "4.5 A")
     reel = d["reel"]
-    say("program's rule for 50 N", (50 - reel["offset_n"]) / reel["k_n_per_a_full"] + 1.5, "4.8 A")
-    say("program's rule for 40 N", (40 - reel["offset_n"]) / reel["k_n_per_a_full"] + 1.5, "4.2 A")
-    say("N for each ampere", reel["k_n_per_a_full"], "15.4 N")
-    say("the wrong way round, white wheel", tau / 1.5 / .65 / 1.98, "0.82 N m")
-    say("line at the fuse", reel["line_at_shear_pin_n"]["full"], "139 N")
+    say("program's rule for 50 N", (50 - reel["offset_n"]) / reel["k_n_per_a_full"] + 1.5, "4.6 A")
+    say("N for each ampere", reel["k_n_per_a_full"], "16.6 N")
+    say("the wrong way round, white wheel (r 29)", Td * .029 / 1.5 / .65 / 1.98, "0.82 N m")
+    say("line at the fuse", reel["line_at_shear_pin_n"]["full"], "149 N")
 
     # 7 holding -----------------------------------------------------------------------------------------------
     D, depth, ang = .016, .0465, 49.75
@@ -200,8 +198,8 @@ def work():
     say("drum radius with 9 m of line", math.sqrt(20 ** 2 + (29 ** 2 - 20 ** 2) * 9 / 12), "27 mm")
     win = d["best"]["0.5"]["range_m"] - s34["range_m"]
     assert 0 <= win < .10, "the guide says: the best angle would throw less than 10 cm further"
-    say("simulation: half the brake", s34["range_by_pad"]["0.25"], "6.4 m")
-    say("simulation: three times the brake", s34["range_by_pad"]["1.5"], "4.5 m")
+    say("simulation: half the brake", s34["range_by_pad"]["0.25"], "6.3 m")
+    say("simulation: three times the brake", s34["range_by_pad"]["1.5"], "4.4 m")
     say("strength at the main shaft when held still", 1.978 * 6, "11.9 N m")
     say("speed in km/h", 8.05 * 3.6, "29 km/h")
     say("missing way of the teeth", 241 - 212, "29 mm")

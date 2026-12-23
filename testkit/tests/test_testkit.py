@@ -93,8 +93,8 @@ def test_model_numbers_still_stand_in_the_project():
     if not os.path.exists(p):
         pytest.skip("no physics file here")
     d = json.load(open(p, encoding="utf-8"))
-    assert [round(d[k]["at_34"]["v_muzzle"] if k else d["at_34"]["v_muzzle"], 2) for k in ("one_spring", "two_springs", "")] == [4.24, 6.82, 8.15]
-    assert "15.4" in open(os.path.join(A.ROOT, "base", "spec", "D51.md"), encoding="utf-8").read()
+    assert [round(d[k]["at_34"]["v_muzzle"] if k else d["at_34"]["v_muzzle"], 2) for k in ("one_spring", "two_springs", "")] == [4.22, 6.79, 8.13]
+    assert "16.6" in open(os.path.join(A.ROOT, "base", "spec", "D51.md"), encoding="utf-8").read()
 
 
 def test_the_predictions_are_the_same_on_paper_and_in_the_sums():

@@ -423,7 +423,7 @@ import os as _os
 BUILD = _os.environ.get("GRAPPSTAR_BUILD", "D50").upper()
 
 D51 = dict(
-    version="1.10.0",
+    version="1.11.0",
     # ---- firmware keys (fw-base reads exactly these names; the CAD values below are the truth)
     rail_deg=34.0,                       # fixed rail angle (physics: base/out/d51/physics)
     shot=dict(cycle_deg=553.8, home_open_deg=13.5, cock_stop_deg=411.0, release_deg=431.9, full_draw_deg=424.8,
@@ -436,7 +436,7 @@ D51 = dict(
                    "fire_stop_deg (the plateau middle, +-3.5), backward take-up there (the backstop holds full draw), then "
                    "forward through the play (the winch collar screws out in clutch_deg) and on to the release"),
     index=dict(bumps=6, bump_deg=24.0, note="SW_INDEX cam on the coupler: 6 raised lands 24 deg wide (4 deg ramps) every 60 deg"),
-    reel=dict(kind="winch", rotor_ratio=30.0 / 20.0, spool_r_empty=20.0, spool_r_full=29.0, line_m=12.0,
+    reel=dict(kind="winch", rotor_ratio=30.0 / 20.0, spool_r_empty=20.0, spool_r_full=27.0, line_m=9.0,
               layout="D52 SELF-CLUTCHING DRUM behind the rail's rear end: drum axis along world y, the line leaves the TOP "
                      "of the drum tangentially on the line axis, straight through the pusher hole to the tail knot",
               axis=dict(rail_u=-236.0, rail_y=-1.5, rail_w=57.11, line_w=81.6, eye_u=-236.0,
@@ -456,16 +456,16 @@ D51 = dict(
                                "factor of 1.5); the collar lags the shaft (finger), so the screw moves it: BACKWARD screws it into the drum's "
                                "6 dogs (wind, tow: the load drives it deeper), FORWARD screws it out against the middle wall "
                                "(the drum is free); clutch_deg = travel / lead x 360 / rotor_ratio wiper deg"),
-              peel_n=0.42,                                                   # line pull that turns the free full drum (finger and hub)
+              peel_n=0.46,                                                   # line pull that turns the free full drum (finger and hub)
               note="D52 winch drum (DECISIONS D52): the screw collar on the drum shaft clutches the drum on BACKWARD and "
                    "frees it on FORWARD; a light rubbing finger on the drum's flange. rotor_ratio = drum turns per main shaft turn "
                    "(wiper_deg in this file always means the MAIN SHAFT; the white wheel turns MOTOR ratio 2.75 times as far, "
                    "the other way round)"),
-    tension=dict(k_n_per_a=15.4, offset_n=-1.5, takeup_n=5.0, approach_n=20.0, tow_limit_n=40.0, tow_limit_max_n=50.0,
+    tension=dict(k_n_per_a=16.6, offset_n=-1.5, takeup_n=5.0, approach_n=20.0, tow_limit_n=40.0, tow_limit_max_n=50.0,
                  tow_cap_m=dict(n40=2.0, n50=3.6, note="the carriage stays on its front stop only above these dart distances at 40 / 50 N: "
                                                        "the line's turn over the sled's nose pushes it. D54: worked out with TWO springs "
                                                        "(preload 19.9 N, 0.9 margin), so it holds with three too; d51_physics.json tow_push"),
-                 note="T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL drum (r 29): "
+                 note="T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL drum (9 m of line, r 27): "
                       "D54: main shaft 1.13 N m/A (the guessed motor through 2.75:1), winch drive 0.65 (D58: three greased gears on their posts), drum 1.5, line over the "
                       "sled's smooth nose 1.09 (no roller); the two rubbing fingers are inside I_free; base/physics/d51.py. The "
                       "motor numbers are guesses: calibrate with the luggage scale (MEASURE G9). takeup_n 5 N is only about "

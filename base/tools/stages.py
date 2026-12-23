@@ -449,7 +449,7 @@ def stage3():
     y = W.N(P)["y"]
     free = 360.0 * W.TRAVEL / W.LEAD
     most = math.ceil(10.0 * (free + 2.0 * W.DOG_DEG) / 360.0) / 10.0          # the teeth meet tip on tip: they first have to slide past each other
-    grams = P.D51["reel"]["peel_n"] / 9.81 * 1000.0 * W.R_FULL / 21.0      # 1 m of line on the drum: it leaves at r 21
+    grams = P.D51["reel"]["peel_n"] / 9.81 * 1000.0 * P.D51["reel"]["spool_r_full"] / 21.0      # 1 m of line on the drum: it leaves at r 21
     bl = [
         ("p", "The winch pulls the line in and also has to let it go in an instant when the dart flies. A collar on a coarse screw does both: turn the "
               "shaft one way and the collar walks into the drum's six teeth and takes it along, turn it the other way and the collar walks out again "
@@ -873,7 +873,7 @@ def stage5():
                ["4  One spring, dummy on the line", "part 2, C", f"flies {a[1][0]:.1f} m (1.3 to 2.4), highest current about 3.5 A, 5 shots"],
                ["5  Two, then three springs", "part 2, C", f"{a[2][0]:.1f} m (3.2 to 5.2) with about 4.5 A; {a[3][0]:.1f} m (4.4 to 7.0) with about 6 A; 5 shots each"],
                ["6  Pulling", "CALIBRATION.md, 4", "the scale shows what the screen says; the frame of the winch does not bend"]], [52, 34, 88]),
-        ("p", "**Does it stand still?** Now it weighs 5 kg: with one or two springs it stands by itself. With three springs the rear end hops about 2 cm just after the dart has gone. That does no harm; screwed to a board it stays down."),
+        ("p", "**Does it stand still?** Now it weighs about 6 kg: with one or two springs it stands by itself. With three springs the rear end hops about 2 cm just after the dart has gone. That does no harm; screwed to a board it stays down."),
         ("p", "**Before test 3: a string on the fuse plug.** Tie the half of the 20 A fuse plug that comes from the battery to the deck, and a string of 3 m or more to the other half; leave that wire a little loose. Test it with the springs off: motor running, one pull at the string, the motor stops. (If the motor driver itself breaks, it can start the motor and shoot, and the program cannot stop that.) From now on: after every shot and before anybody walks up, pull the string first."),
         ("p", "**Nothing flies after `fire`? Nobody moves for 2 minutes.** It can still come. Then stop, pull the string, and go and look from behind. The same when it flew but the screen does not say so: no new command before you have looked."),
         ("p", "**Before test 4:** same place, same free space (15 m long, 10 m wide) and same box with the blanket as in stage 4. Take the tape off the line, lead its end forward through the hole in the yoke and tie it to the dummy: through the hole in the "

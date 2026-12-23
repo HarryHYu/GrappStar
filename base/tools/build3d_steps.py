@@ -243,7 +243,7 @@ def chapters(L, T, St, grp, mat):
                  need=["photos of the open motor first (how: folder 4)", "3 screws M3 x 8, 3 brass inserts, the small screws of the old steel cover", "plain 1.75 mm PLA filament, vaseline"], steps=[
         step("Your motor, open", "Steel cover off, grease wiped off the top edge. The white wheel looks at you. Unplugged.", [grp(*GB, path=[(0, 0, 0.001)], label="your motor")], v=[62, 30, 1.0]),
         step("Three inserts into the new cover", "Into the front face, the one without the big round hollow. Flush with the face.", [grp(*cov, path=[(0, 45, 0)], label="3 inserts")], only=["motor_cover"], v=[62, 24, 1.0], look=["motor_cover"]),
-        step("Drive disc onto the white wheel", "The pin in the middle of the wheel goes into the middle hole, the second pin into the slot beside it. It must lie flat. Fresh grease on the teeth first.",
+        step("Drive disc onto the white wheel", "The pin in the middle of the wheel goes into the middle hole, the second pin into the slot beside it. It must lie flat. Fresh grease on the teeth first.<br><br>The second pin is loose or missing? Then the disc needs 4 screws more (folder 4 says how).",
              [grp("motor_disc", path=[(0, 60, 0)], label="drive disc")], off=["motor_cover"] + cov, v=[62, 28, 1.05], look=["motor_gearbox"]),
         step("Loose ring and shaft", "The disc's two blocks go into the ring's two slots. The shaft's two slots go over the ring's two blocks. Vaseline on everything that slides. The ring lets the wheel wobble without jamming the shaft.",
              [grp("motor_puck", path=[(0, 60, 0)], label="loose ring"), grp("motor_shaft", path=[(0, 80, 0)], label="motor shaft")], v=[62, 24, 1.0], look=["motor_gearbox"]),
@@ -267,7 +267,7 @@ def chapters(L, T, St, grp, mat):
     turn_frames = frames(dr2[:46], extra=sled_scr, **full)
     ov = r(0, 0, 0)
     allt = dict(id="motorside", t="Motor side", s="The motor does what your hand did: one way it draws and shoots, the other way it winds the rope.",
-                need=["22 screws M3 x 8, 4 brass inserts", "the finished launcher and motor", "vaseline, two cable ties, wire", "folder 3 printed; springs OFF, sled at the front, crank off"], steps=[
+                need=["21 screws M3 x 8, 4 brass inserts", "the finished launcher and motor", "vaseline, two cable ties, wire", "folder 3 printed; springs OFF, sled at the front, crank off"], steps=[
         step("Four inserts into the deck", "Into the four wider holes on the right half of the deck: 2 for the gear stand, 2 for the motor's foot.", [grp(*i_st, path=[(0, 0, 45)], label="4 inserts")], on=base_on, v=[-52, 34, 0.85], look=["frame_deck_1"]),
         step("Gear stand", "Between the low ridges on the deck, <b>2 screws</b>.", [grp("winch_bracket", path=[(0, -110, 4), (0, 0, 4)], label="gear stand"), grp(*st_s, path=[(0, 0, 45)], label="2 screws")], v=[-128, 22, 0.85], look=["frame_deck_1", "winch_bracket"]),
         step("Winch gear", "Onto the six-sided end of the winch's shaft, smooth hub outward, <b>1 screw</b> from the side through its hub.", [grp("winch_gear", path=[(0, -70, 0)], label="winch gear"), grp(S["winch gear hub"], path=[_out(L, S["winch gear hub"], 45)], label="screw")], v=[-128, 24, 1.05], look=["winch_frame", "winch_gear"]),

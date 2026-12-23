@@ -234,7 +234,7 @@ def throw(plt):
     from matplotlib.patches import Rectangle
     fig, ax = plt.subplots(figsize=(130 * MM, 47 * MM))
     fig.subplots_adjust(.095, .20, .99, .98)
-    v, h, g, m, th = 8.15, .47, 9.81, .255, math.radians(34)
+    v, h, g, m, th = 8.13, .47, 9.81, .255, math.radians(34)
 
     def path(F):
         x, y, vx, vy, P = 0, h, v * math.cos(th), v * math.sin(th), []
@@ -289,8 +289,8 @@ def torque(plt):
     fig, ax = sheet(plt, 144, 46)
     rows = ((26, "Draw with three springs", ("springs pull\n120 N", "big gear\n6.0 N m", "main shaft\n4.6 N m", "white wheel\n2.3 N m"),
              ("x 0.050 m", "x 26 / 40\nand friction", "x 16 / 44\nand friction")),
-            (2, "Tow with 50 N", ("line pulls\n54.5 N", "drum\n1.58 N m", "main shaft\n3.65 N m", "white wheel\n1.84 N m"),
-             ("x 0.029 m", "x 30 / 20\nand friction", "x 16 / 44\nand friction")))
+            (2, "Tow with 50 N", ("line pulls\n54.5 N", "drum\n1.47 N m", "main shaft\n3.4 N m", "white wheel\n1.72 N m"),
+             ("x 0.027 m", "x 30 / 20\nand friction", "x 16 / 44\nand friction")))
     for y, t, bx, st in rows:
         ax.text(1, y + 14.5, t, weight="bold", fontsize=8.5)
         for i, b in enumerate(bx):

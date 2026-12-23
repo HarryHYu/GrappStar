@@ -122,7 +122,7 @@ def main(argv=None):
     M = P.MOTOR
     out = dict(ratio=M["ratio"], pins={n: pins_nm(n) for n in (1, 2, 3)}, cases={})
     print(f"wheel torque needed (friction {MU:g}, in brackets {MU_WORST:g} dry); assumed stall {M['stall_nm']:g} N m, range {M['stall_range_nm']}")
-    for k, T in (("three springs", c3), ("two springs", c2), ("tow 40 N", 40.0 * 1.09 * 0.029 * 1.5 / 0.65), ("tow 50 N", 50.0 * 1.09 * 0.029 * 1.5 / 0.65)):
+    for k, T in (("three springs", c3), ("two springs", c2), ("tow 40 N", 40.0 * 1.09 * 0.027 * 1.5 / 0.65), ("tow 50 N", 50.0 * 1.09 * 0.027 * 1.5 / 0.65)):
         c, w = chain(P, T), chain(P, T, MU_WORST)
         out["cases"][k] = dict(c, T_wheel_dry=w["T_wheel"])
         print(f"  {k:14s} main {T:4.1f}  pinion {c['T_pinion']:4.2f}  wheel {c['T_wheel']:4.2f} ({w['T_wheel']:4.2f}) N m  "

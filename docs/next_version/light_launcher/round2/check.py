@@ -28,7 +28,7 @@ def seat(sc, pu):
         else: hi = c
     return hi+.05
 def rail_set(red=None):
-    o = dict(rail_rear=mesh(P.rail_rear()), rail_front=mesh(P.rail_front()), splL=mesh(P.splice(1)), splR=mesh(P.splice(-1)), block=mesh(P.hook_block()), pin=mesh(P.spring_pin()), bumpL=mesh(P.bumper(1)), bumpR=mesh(P.bumper(-1)))
+    o = dict(rail_rear=mesh(P.rail_rear()), rail_front=mesh(P.rail_front()), splL=mesh(P.splice(1)), splR=mesh(P.splice(-1)), block=mesh(P.hook_block()), hook_pin=mesh(P.hook_pin()), pin=mesh(P.spring_pin()), bumpL=mesh(P.bumper(1)), bumpR=mesh(P.bumper(-1)))
     for n in ("winch_box", "winch_cheek", "line_tray", "crank"): m = mesh(P.P[n][0]()); m.apply_translation((P.WX, 0, P.WZ0)); m.apply_transform(deck_inv()); o[n] = m
     o["heads"] = trimesh.util.concatenate([mesh(w) for w in P.screw_heads()[0]])
     m = mesh(P.box(-60, P.WX+P.BX-4.1, -150, 150, -8, -.1)); m.apply_transform(deck_inv()); o["deck"] = m
@@ -54,14 +54,20 @@ def run():
         for d in [f*P.HOME for f in (.02, .08, .25, .5, .75, 1)]: test(f"scoop {s} at {d}", dict(scoop=mv(sc, (d, 0, 0))), F)
         for d in [P.HOME+e for e in (39, 89, 139, 209, 309)]: test(f"scoop {s} flies {d}", dict(scoop=mv(sc, (d, 0, 0))), {**F, "sled": mv(sl, (P.HOME, 0, 0)), "pusher": mv(pu, (P.HOME, 0, 0))})
         for d in range(10, 520, 30): test(f"scoop {s} falls while it leaves, {d}", dict(scoop=mv(sc, (P.HOME+d, 0, -.5*9810*math.cos(P.T)*(d/(5000 if P.D else 7000))**2))), {**F, "pusher": mv(pu, (P.HOME, 0, 0)), **({"sled": mv(sl, (P.HOME, 0, 0))} if d > 60 else {})})      # up to 60 mm it still slides on the sled and cannot fall
-        bar = mesh(P.red_bar(1)); test(f"bar in, scoop {s}", dict(bar=bar), {**F, "scoop": sc, "sled": sl})
+        bar = mesh(P.red_bar()); test(f"bar in, scoop {s}", dict(bar=bar), {**F, "scoop": sc, "sled": sl})
         g = next((d for d in np.arange(0, 30, .5) if common(mv(sc, (d, 0, 0)), bar) > 1), None); print(f"   red bar stops the scoop after {g} mm"); 
         if g is None: bad.append(("bar does not stop the scoop", s))
     for d in [f*(P.HOME-.1) for f in (0, .02, .16, .37, .58, .79, .95, 1)]: test(f"sled at {d}", dict(sled=mv(sl, (d, 0, 0)), pusher=mv(pu, (d, 0, 0)), spring=spring(d)), F if d < 1000 else {})
-    b0 = mesh(P.red_bar(0)); test("bar in rear holes", dict(bar=b0), {**F, "sled": sl, "pusher": pu}); g0 = next((d for d in np.arange(0, 30, .5) if common(mv(sl, (d, 0, 0)), b0) > 1), None)
+    test("bar in, no scoop", dict(bar=mesh(P.red_bar())), {**F, "sled": sl, "pusher": pu})
+    # the hooks snap in: sled and scoop come back, how far is the hook lifted, and is there room?
+    H1 = {a: mesh(P.hook(1, a)) for a in np.arange(0, 15, .5)}; H1.update({a: H1[a] for a in ()}); lift = [next((a for a in H1 if common(mv(sl, (d, 0, 0)), H1[a]) < .02), 99) for d in np.arange(12, -1.5, -.5)]; print("sled coming back lifts the hook by at most", max(lift), "of 14 deg; at its place the hook is down again:", lift[-1] == 0 and lift[-3] == 0)
+    P0 = np.array([P.HX, 0, 6.5]); side = 0
+    if max(lift) > 12 or lift[-1] > 0: bad.append(("hooks do not snap in", lift))
+    for s in (.60, .70):                                                                          # the scoop is put on in front and comes back with the sled
+        sc = scoop(s); sc = mv(sc, (seat(sc, pu), 0, 0)); [test(f"scoop {s} drawn back, {d:.0f}", dict(scoop=mv(sc, (d, 0, 0))), {**F, "hL": hooks[OPEN][0], "hR": hooks[OPEN][1]}) for d in (P.HOME, P.HOME/2, 12, 0, -2)]
     g1 = [next((d for d in np.arange(0, 9, .25) if common(mv(sl, (d, 0, 0)), h) > .5), None) for h in hooks[0]]; free = [common(mv(sl, (d, 0, 0)), h) for d in (0, 2, 5, 12) for h in hooks[OPEN]]
-    print("each hook stops the sled after", g1, "mm; hooks open let it pass:", max(free) < .5, "; bar in the rear holes stops the empty sled after", g0, "mm")
-    if None in g1 or max(free) > .5 or g0 is None: bad.append(("locks", g1, free, g0))
+    print("each hook stops the sled after", g1, "mm; hooks open let it pass:", max(free) < .5)
+    if None in g1 or max(free) > .5: bad.append(("locks", g1, free))
     # assembly: the sled must slide on at the joint, over the rear rail half alone
     on = {n: F[n] for n in ("rail_rear", "block", "rear_foot")}; [test(f"sled slides on at the joint, {d}", dict(sled=mv(sl, (d, 0, 0))), on) for d in (20, 80, 130, 160, 185, 200)]
     # winch

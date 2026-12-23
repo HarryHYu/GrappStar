@@ -1,13 +1,13 @@
 {
  "0_PLA_fit_coupon": {
-  "time_h": 3.59,
-  "grams": 69.0,
+  "time_h": 3.52,
+  "grams": 67.5,
   "supports": true,
   "errors": []
  },
  "0b_TPU_fit_coupon_rings": {
-  "time_h": 0.28,
-  "grams": 3.5,
+  "time_h": 0.26,
+  "grams": 3.3,
   "supports": false,
   "errors": []
  },
@@ -18,8 +18,8 @@
   "errors": []
  },
  "A_PPA-CF_real": {
-  "time_h": 6.55,
-  "grams": 98.4,
+  "time_h": 6.64,
+  "grams": 99.6,
   "supports": true,
   "errors": []
  },
@@ -29,9 +29,9 @@
   "supports": true,
   "errors": []
  },
- "D_TPU_nose_clamps_plugs": {
-  "time_h": 0.64,
-  "grams": 7.3,
+ "D_TPU_nose_clamps": {
+  "time_h": 0.62,
+  "grams": 7.1,
   "supports": false,
   "errors": []
  },
@@ -42,8 +42,8 @@
   "errors": []
  },
  "T_PLA_test_build": {
-  "time_h": 9.63,
-  "grams": 149.1,
+  "time_h": 9.73,
+  "grams": 150.3,
   "supports": true,
   "errors": []
  }

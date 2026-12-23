@@ -58,7 +58,12 @@
   "PK_Y0": 7.6,
   "PK_Y1": 11.4,
   "LEG_CPL_D": 6.0,
-  "LEG_PLUG_D": 6.4,
+  "LEG_GRV_D": 6.59,
+  "LEG_FNG": [
+   6.0,
+   0.3,
+   16.2
+  ],
   "PAD_X0": 153.6,
   "PAD_X1": 157.95,
   "PAD_DEG": 62.0,
@@ -183,9 +188,8 @@
    "pocket": 0.3,
    "box": 0.2,
    "stop": 0.15,
-   "snap": 0.45,
+   "snap": 0.6,
    "wire": 0.15,
-   "grip": 0.15,
    "jst": 0.2,
    "snug": 0.03
   },
@@ -312,6 +316,7 @@
    8.15,
    0.3
   ],
+  "LEG_CPL_Y1": 11.75,
   "TINE_C": [
    11.0,
    3.0,
@@ -327,11 +332,9 @@
    210.0,
    330.0
   ],
-  "LEG_NECK": 6.15,
+  "LEG_NECK": 6.59,
   "LEG_CPL_YA": 5.62,
   "LOBE_SKIRT_R": 2.0,
-  "LEG_CPL_Y1": 11.75,
-  "LEG_PLUG_Y0": 11.85,
   "LEADS": {
    "L": {
     "path": [
@@ -622,16 +625,16 @@
   },
   "EDGE_FIX": {
    "frame": {
-    "edges": 1050,
-    "mm": 583.3,
-    "at_0p6": 907,
+    "edges": 1012,
+    "mm": 567.5,
+    "at_0p6": 869,
     "at_0p4": 71,
     "at_0p25": 72,
     "skipped": 286,
-    "expected_mm3": 102.96,
-    "removed_mm3": 107.61,
+    "expected_mm3": 100.12,
+    "removed_mm3": 104.63,
     "pass2_edges": 0,
-    "extended": 789
+    "extended": 764
    },
    "frame_roundoff": {
     "r": 0.5,
@@ -644,8 +647,8 @@
        13.6,
        16.05
       ],
-      "removed_mm3": 0.427,
-      "voxel_estimate_mm3": 0.613
+      "removed_mm3": 0.392,
+      "voxel_estimate_mm3": 0.632
      },
      {
       "at": [
@@ -653,8 +656,8 @@
        16.8,
        16.05
       ],
-      "removed_mm3": 0.252,
-      "voxel_estimate_mm3": 0.346
+      "removed_mm3": 0.204,
+      "voxel_estimate_mm3": 0.307
      },
      {
       "at": [
@@ -662,8 +665,8 @@
        13.2,
        16.5
       ],
-      "removed_mm3": 0.107,
-      "voxel_estimate_mm3": 0.164
+      "removed_mm3": 0.084,
+      "voxel_estimate_mm3": 0.144
      },
      {
       "at": [
@@ -769,8 +772,8 @@
        18.6,
        11.4
       ],
-      "removed_mm3": 0.041,
-      "voxel_estimate_mm3": 0.064
+      "removed_mm3": 0.19,
+      "voxel_estimate_mm3": 0.254
      },
      {
       "at": [
@@ -787,8 +790,8 @@
        -13.6,
        16.05
       ],
-      "removed_mm3": 0.426,
-      "voxel_estimate_mm3": 0.605
+      "removed_mm3": 0.391,
+      "voxel_estimate_mm3": 0.632
      },
      {
       "at": [
@@ -796,8 +799,8 @@
        -16.8,
        16.05
       ],
-      "removed_mm3": 0.252,
-      "voxel_estimate_mm3": 0.345
+      "removed_mm3": 0.204,
+      "voxel_estimate_mm3": 0.307
      },
      {
       "at": [
@@ -805,8 +808,8 @@
        -13.2,
        16.5
       ],
-      "removed_mm3": 0.108,
-      "voxel_estimate_mm3": 0.165
+      "removed_mm3": 0.084,
+      "voxel_estimate_mm3": 0.144
      },
      {
       "at": [
@@ -912,8 +915,8 @@
        -18.6,
        11.4
       ],
-      "removed_mm3": 0.041,
-      "voxel_estimate_mm3": 0.064
+      "removed_mm3": 0.19,
+      "voxel_estimate_mm3": 0.254
      },
      {
       "at": [
@@ -926,7 +929,7 @@
      }
     ],
     "filled_mm3": 0.275,
-    "removed_mm3": 9.238
+    "removed_mm3": 9.323
    },
    "tail_plate": {
     "edges": 218,
@@ -966,39 +969,37 @@
    },
    "nose": {
     "edges": 147,
-    "mm": 122.3,
-    "at_0p6": 123,
+    "mm": 123.1,
+    "at_0p6": 121,
     "at_0p4": 12,
-    "at_0p25": 12,
+    "at_0p25": 14,
     "skipped": 89,
-    "expected_mm3": 21.18,
-    "removed_mm3": 19.44,
+    "expected_mm3": 21.23,
+    "removed_mm3": 19.53,
     "pass2_edges": 0,
-    "extended": 126
+    "extended": 123
    },
    "cap_L": {
-    "edges": 90,
-    "mm": 18.4,
-    "at_0p6": 90,
+    "edges": 0,
+    "mm": 0.0,
+    "at_0p6": 0,
     "at_0p4": 0,
     "at_0p25": 0,
     "skipped": 0,
-    "expected_mm3": 3.31,
-    "removed_mm3": 3.5,
-    "pass2_edges": 0,
-    "extended": 58
+    "expected_mm3": 0.0,
+    "removed_mm3": 0.0,
+    "pass2_edges": 0
    },
    "cap_R": {
-    "edges": 90,
-    "mm": 18.4,
-    "at_0p6": 90,
+    "edges": 0,
+    "mm": 0.0,
+    "at_0p6": 0,
     "at_0p4": 0,
     "at_0p25": 0,
     "skipped": 0,
-    "expected_mm3": 3.31,
-    "removed_mm3": 3.5,
-    "pass2_edges": 0,
-    "extended": 58
+    "expected_mm3": 0.0,
+    "removed_mm3": 0.0,
+    "pass2_edges": 0
    },
    "righting_leg": {
     "edges": 266,
@@ -1064,7 +1065,7 @@
     52.6,
     41.6
    ],
-   "volume_cm3": 41.0,
+   "volume_cm3": 40.96,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1239,7 +1240,7 @@
     41.4,
     36.4
    ],
-   "volume_cm3": 5.38,
+   "volume_cm3": 5.39,
    "watertight": true,
    "nsolids": 1,
    "material": "TPU",
@@ -1265,16 +1266,16 @@
     0,
     0
    ],
-   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d88.4 bore on the coupler's \u00d88 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it (its seat takes a countersunk head, 0.45 under the face, or a cap head, 1.75 proud). Undo it to slide the pod off (no glue on the arm heads)",
+   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d88.4 bore on the coupler's \u00d88 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it (its seat takes a countersunk head, 0.45 under the face, or a cap head, 1.75 proud). Round 9: its long finger lies in the front block's groove and keeps the leg's coupler in. Undo it to slide the pod off or to take the leg off (no glue)",
    "parent": null,
    "printable": true,
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
    "dims": [
-    24.5,
-    4.8,
-    13.2
+    26.8,
+    17.2,
+    14.8
    ],
-   "volume_cm3": 0.65,
+   "volume_cm3": 1.12,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1300,16 +1301,16 @@
     0,
     0
    ],
-   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d88.4 bore on the coupler's \u00d88 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it (its seat takes a countersunk head, 0.45 under the face, or a cap head, 1.75 proud). Undo it to slide the pod off (no glue on the arm heads)",
+   "note": "Pod cap (PPA-CF): the outer axle bearing (blind \u00d88.4 bore on the coupler's \u00d88 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it (its seat takes a countersunk head, 0.45 under the face, or a cap head, 1.75 proud). Round 9: its long finger lies in the front block's groove and keeps the leg's coupler in. Undo it to slide the pod off or to take the leg off (no glue)",
    "parent": null,
    "printable": true,
    "orient": "outer face down (layers in x-z: the bearing load is in the layer plane)",
    "dims": [
-    24.5,
-    4.8,
-    13.2
+    26.8,
+    17.2,
+    14.8
    ],
-   "volume_cm3": 0.65,
+   "volume_cm3": 1.12,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1405,16 +1406,16 @@
     0,
     0
    ],
-   "note": "TPU cell clamp (v37, Harry: batteries must not rattle), cell 1, right side: sits between two stops on the rail face under deck 1; its 1.8 blade's foot sits 0.45 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 7 N; v36 about 0.2 N). Fit after the cells, before deck 1",
+   "note": "TPU cell clamp (v37, Harry: batteries must not rattle), cell 1, right side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1",
    "parent": null,
    "printable": true,
    "orient": "on its flat inner side (the base and the blade share it), TPU 95A, no supports",
    "dims": [
     20.0,
-    2.6,
+    3.0,
     5.3
    ],
-   "volume_cm3": 0.2,
+   "volume_cm3": 0.19,
    "watertight": true,
    "nsolids": 1,
    "material": "TPU",
@@ -1440,16 +1441,16 @@
     0,
     0
    ],
-   "note": "TPU cell clamp (v37, Harry: batteries must not rattle), cell 2, left side: sits between two stops on the rail face under deck 1; its 1.8 blade's foot sits 0.45 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 7 N; v36 about 0.2 N). Fit after the cells, before deck 1",
+   "note": "TPU cell clamp (v37, Harry: batteries must not rattle), cell 2, left side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1",
    "parent": null,
    "printable": true,
    "orient": "on its flat inner side (the base and the blade share it), TPU 95A, no supports",
    "dims": [
     20.0,
-    2.6,
+    3.0,
     5.3
    ],
-   "volume_cm3": 0.2,
+   "volume_cm3": 0.19,
    "watertight": true,
    "nsolids": 1,
    "material": "TPU",
@@ -1547,7 +1548,7 @@
     0,
     0
    ],
-   "note": "\u00d86 leg coupler (PPA-CF, v37 round 5): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to 9.5; the stub's D flat drives it), six even flats at 2.75 round its outside: it goes into the leg cheek in any of six turns, where four side flats drive (two opposite pairs; no backlash); its round corners run in the knuckle wall's bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in. At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor",
+   "note": "\u00d86 leg coupler (PPA-CF, v37 round 5): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to 9.5; the stub's D flat drives it), six even flats at 2.75 round its outside: it goes into the leg cheek in any of six turns, where four side flats drive (two opposite pairs; no backlash); its round corners run in the knuckle wall's bore; a \u00d82.5 pull hole in its outer end. The finger on the screwed-on pod cap keeps it in (round 9). At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor",
    "parent": "righting_leg",
    "printable": true,
    "orient": "lying on one of its six flats, the hole for the motor stub sideways, PPA-CF",
@@ -1577,7 +1578,7 @@
     0,
     0
    ],
-   "note": "\u00d86 leg coupler (PPA-CF, v37 round 5): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to 9.5; the stub's D flat drives it), six even flats at 2.75 round its outside: it goes into the leg cheek in any of six turns, where four side flats drive (two opposite pairs; no backlash); its round corners run in the knuckle wall's bore; a \u00d82.5 pull hole in its outer end. The TPU plug outside keeps it in. At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor",
+   "note": "\u00d86 leg coupler (PPA-CF, v37 round 5): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to 9.5; the stub's D flat drives it), six even flats at 2.75 round its outside: it goes into the leg cheek in any of six turns, where four side flats drive (two opposite pairs; no backlash); its round corners run in the knuckle wall's bore; a \u00d82.5 pull hole in its outer end. The finger on the screwed-on pod cap keeps it in (round 9). At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor",
    "parent": "righting_leg",
    "printable": true,
    "orient": "lying on one of its six flats, the hole for the motor stub sideways, PPA-CF",
@@ -1590,76 +1591,6 @@
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
-   "print_dir": "y"
-  },
-  {
-   "name": "leg_plug_L",
-   "file": "leg_plug_L.stl",
-   "group": "hull",
-   "color": "#2b2b2b",
-   "pos": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "axis": null,
-   "deg": [
-    0,
-    0
-   ],
-   "note": "Leg plug (TPU, v37 round 3): a \u00d86.5 D plug squeezed into the front block's side over the leg coupler's end (FIT grip, 0.15); it keeps the coupler in. Out: thread an M3 x 8 through its centre hole into the coupler's pull hole and pull both out with pliers (v37's PPA-CF press plugs could not come out)",
-   "parent": null,
-   "printable": true,
-   "orient": "inner face down, TPU 95A, no supports",
-   "dims": [
-    6.5,
-    5.8,
-    5.5
-   ],
-   "volume_cm3": 0.09,
-   "watertight": true,
-   "nsolids": 1,
-   "material": "TPU",
-   "explode": [
-    0.0,
-    30.0,
-    25.0
-   ],
-   "print_dir": "y"
-  },
-  {
-   "name": "leg_plug_R",
-   "file": "leg_plug_R.stl",
-   "group": "hull",
-   "color": "#2b2b2b",
-   "pos": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "axis": null,
-   "deg": [
-    0,
-    0
-   ],
-   "note": "Leg plug (TPU, v37 round 3): a \u00d86.5 D plug squeezed into the front block's side over the leg coupler's end (FIT grip, 0.15); it keeps the coupler in. Out: thread an M3 x 8 through its centre hole into the coupler's pull hole and pull both out with pliers (v37's PPA-CF press plugs could not come out)",
-   "parent": null,
-   "printable": true,
-   "orient": "inner face down, TPU 95A, no supports",
-   "dims": [
-    6.5,
-    5.8,
-    5.5
-   ],
-   "volume_cm3": 0.09,
-   "watertight": true,
-   "nsolids": 1,
-   "material": "TPU",
-   "explode": [
-    0.0,
-    -30.0,
-    25.0
-   ],
    "print_dir": "y"
   },
   {

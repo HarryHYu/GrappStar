@@ -74,40 +74,40 @@
   },
   {
    "x": 76.0,
-   "free_mm2": 257.2,
-   "largest_free_mm2": 217.7,
+   "free_mm2": 258.7,
+   "largest_free_mm2": 219.1,
    "wires": 15,
    "bundle_mm2": 45.4,
    "ok": true
   },
   {
    "x": 80.0,
-   "free_mm2": 257.6,
-   "largest_free_mm2": 218.4,
+   "free_mm2": 259.0,
+   "largest_free_mm2": 219.9,
    "wires": 15,
    "bundle_mm2": 45.4,
    "ok": true
   },
   {
    "x": 84.0,
-   "free_mm2": 269.0,
-   "largest_free_mm2": 230.2,
+   "free_mm2": 270.4,
+   "largest_free_mm2": 231.6,
    "wires": 15,
    "bundle_mm2": 45.4,
    "ok": true
   },
   {
    "x": 88.0,
-   "free_mm2": 273.3,
-   "largest_free_mm2": 234.9,
+   "free_mm2": 274.7,
+   "largest_free_mm2": 236.4,
    "wires": 15,
    "bundle_mm2": 45.4,
    "ok": true
   },
   {
    "x": 92.0,
-   "free_mm2": 260.5,
-   "largest_free_mm2": 220.9,
+   "free_mm2": 260.7,
+   "largest_free_mm2": 221.1,
    "wires": 15,
    "bundle_mm2": 45.4,
    "ok": true
@@ -138,48 +138,48 @@
   },
   {
    "x": 108.0,
-   "free_mm2": 289.7,
-   "largest_free_mm2": 254.6,
+   "free_mm2": 287.4,
+   "largest_free_mm2": 252.2,
    "wires": 22,
    "bundle_mm2": 71.1,
    "ok": true
   },
   {
    "x": 112.0,
-   "free_mm2": 282.5,
-   "largest_free_mm2": 248.4,
+   "free_mm2": 284.0,
+   "largest_free_mm2": 249.8,
    "wires": 22,
    "bundle_mm2": 71.1,
    "ok": true
   },
   {
    "x": 116.0,
-   "free_mm2": 284.6,
-   "largest_free_mm2": 257.0,
+   "free_mm2": 286.0,
+   "largest_free_mm2": 258.5,
    "wires": 23,
    "bundle_mm2": 69.4,
    "ok": true
   },
   {
    "x": 120.0,
-   "free_mm2": 287.5,
-   "largest_free_mm2": 269.3,
+   "free_mm2": 289.0,
+   "largest_free_mm2": 270.7,
    "wires": 23,
    "bundle_mm2": 69.4,
    "ok": true
   },
   {
    "x": 124.0,
-   "free_mm2": 289.3,
-   "largest_free_mm2": 275.5,
+   "free_mm2": 290.7,
+   "largest_free_mm2": 276.9,
    "wires": 23,
    "bundle_mm2": 69.4,
    "ok": true
   },
   {
    "x": 128.0,
-   "free_mm2": 445.7,
-   "largest_free_mm2": 432.0,
+   "free_mm2": 446.7,
+   "largest_free_mm2": 433.0,
    "wires": 23,
    "bundle_mm2": 69.4,
    "ok": true

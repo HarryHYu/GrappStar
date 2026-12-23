@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-23 12:21 Sydney time from commit `9466377`.
+Built 2026-12-23 13:38 Sydney time from commit `b43d72c`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -26,17 +26,19 @@ Everything at 0.2 mm layers and 100 % infill. While one prints, do something fro
 
 | | File | Material | Time | What it is for |
 |---|---|---|---|---|
-| 1 | `1_dart_fit_test_PLA.3mf` | PLA, tree supports, build plate only | 3 h 35 | the dart's fit test: which gaps your printer needs, and whether the motors fit |
+| 1 | `1_dart_fit_test_PLA.3mf` | PLA, tree supports, build plate only | 3 h 30 | the dart's fit test: which gaps your printer needs, and whether the motors fit |
 | 2 | `measuring_card.3mf` (launcher base, stage 0) | PLA, light colour | 1 h | you lay the open wiper motor in it and take photos, that measures it |
 | 3 | `2_dart_drills_PLA.3mf` | PLA, tree supports, 5 mm brim | 1 h 20 | the two drills, for the garden test: does the tip bite? |
 | 4 | `1a_fit_test_PLA.3mf` (base, stage 1) | PLA | 4 h 15 | the base's fit test |
-| 5 | `1_dart_fit_test_soft_pieces_TPU.3mf` | TPU | 20 min | the soft half of the dart's fit test |
+| 5 | `1_dart_fit_test_soft_pieces_TPU.3mf` | TPU | 15 min | the soft half of the dart's fit test |
 | 6 | `2a_shaft_and_arm.3mf`, `2b_motor_plate.3mf` (base, stage 2) | PLA | 4 h 10, 5 h | the motor test. **Only after the base's fit test (row 4) is good:** they use its gaps. They do not wait for the photos |
 
-Then the dart itself in PLA, two files: `3_dart_test_build_PLA` (9 h 40: every hard part and the small tools, all on one plate) and `3_dart_soft_parts_TPU` (40 min, rubbery). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
+Then the dart itself in PLA, two files: `3_dart_test_build_PLA` (9 h 45: every hard part and the small tools, all on one plate) and `3_dart_soft_parts_TPU` (40 min, rubbery). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
 fit test, print them straight away.** If not, send your answers first: the files are then made again to fit your printer.
 
 **Printed the dart's fit test before 23 December?** Then print `1_dart_fit_test_socket_piece_only_PLA.3mf` too (one tiny block, a few minutes): the holes for the white plug sockets were too small in the first version. Drills printed before that day are fine too: mark the left one (the thread that goes the unusual way) with a pen, the new ones carry one dimple for left and two for right.
+
+**New on 23 December:** no strong part of the dart depends on a tight fit any more (only the soft nose clicks on, so you can pull it off by hand). The two soft plugs are gone: each hinge cap now has a long finger that keeps the leg's small shaft in, held by the cap's one screw. The battery clamps and the nose bite deeper. Print files from before that day are out of date (the drills are not).
 
 **Settings for the big dart plate.** Tree supports, *on build plate only*, and an 8 mm brim on six parts: the frame, both covers, the leg and the two drills (orange in the picture of the file).
 In Bambu Studio: click these six parts with Ctrl (Mac: Cmd) held, then Others, Brim type "Outer brim only", width 8. Do not press "arrange": everything is already in its place.
@@ -422,14 +424,14 @@ The dart's print files (in `kedge/pack_v37/`; `KEDGE_v37_what_is_in_each_file.pd
 
 | Dart part | Material | Size on bed mm | Grams | Supports |
 |---|---|---|---|---|
-| frame | PPA-CF | 141 x 53 x 42 | 49.1 | tree supports, BUILD PLATE ONLY, under 2051 mm2; inside: 1418 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside |
+| frame | PPA-CF | 141 x 53 x 42 | 49.0 | tree supports, BUILD PLATE ONLY, under 2050 mm2; inside: 1417 mm2 of short bridges and ledges the printer spans; NOTHING REACHES 31 mm2 inside |
 | tail_plate | PPA-CF | 38 x 42 x 4 | 4.2 | none |
 | cover_top | PETG | 8 x 26 x 94 | 6.8 | none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick |
 | hatch | PETG | 25 x 22 x 2 | 0.6 | tree supports, BUILD PLATE ONLY, under 80 mm2 |
 | cover_belly | PETG | 8 x 26 x 136 | 8.2 | none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick |
-| nose | TPU | 36 x 41 x 20 | 6.5 | none; inside: 2 mm2 of short bridges and ledges the printer spans |
-| cap_L | PPA-CF | 24 x 13 x 5 | 0.8 | none; inside: 1 mm2 of short bridges and ledges the printer spans |
-| cap_R | PPA-CF | 24 x 13 x 5 | 0.8 | none; inside: 1 mm2 of short bridges and ledges the printer spans |
+| nose | TPU | 36 x 41 x 20 | 6.5 | none; inside: 49 mm2 of short bridges and ledges the printer spans |
+| cap_L | PPA-CF | 27 x 15 x 17 | 1.3 | none; inside: 1 mm2 of short bridges and ledges the printer spans |
+| cap_R | PPA-CF | 27 x 15 x 17 | 1.3 | none; inside: 1 mm2 of short bridges and ledges the printer spans |
 | leg_carrier | PPA-CF | 19 x 15 x 26 | 2.7 | none |
 | deck | PPA-CF | 101 x 22 x 1 | 3.0 | none |
 | cell_pad_1 | TPU | 20 x 5 x 3 | 0.2 | none |
@@ -438,8 +440,6 @@ The dart's print files (in `kedge/pack_v37/`; `KEDGE_v37_what_is_in_each_file.pd
 | righting_leg | PPA-CF | 130 x 36 x 12 | 4.9 | tree supports, BUILD PLATE ONLY, under 268 mm2; inside: 10 mm2 of short bridges and ledges the printer spans |
 | leg_coupler_L | PPA-CF | 6 x 6 x 6 | 0.1 | none; inside: 13 mm2 of short bridges and ledges the printer spans |
 | leg_coupler_R | PPA-CF | 6 x 6 x 6 | 0.1 | none; inside: 13 mm2 of short bridges and ledges the printer spans |
-| leg_plug_L | TPU | 6 x 6 x 6 | 0.1 | none |
-| leg_plug_R | TPU | 6 x 6 x 6 | 0.1 | none |
 | drill_leg_L | PPA-CF | 34 x 27 x 19 | 4.5 | tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 162 mm2 of short bridges and ledges the printer spans |
 | drill_leg_L_auger | PLA | 19 x 19 x 94 | 8.5 | tree supports, BUILD PLATE ONLY, under 55 mm2; inside: 29 mm2 of short bridges and ledges the printer spans |
 | drill_leg_R | PPA-CF | 34 x 27 x 19 | 4.5 | tree supports, BUILD PLATE ONLY, under 210 mm2; inside: 162 mm2 of short bridges and ledges the printer spans |
@@ -1121,7 +1121,7 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
 6. Both decks slide in from the tail together and the last joints are made (4.9, 4.10).
 7. **First power in the dart and the direction test of the two right-angle motors (4.11), then the flat sides of the motor stubs (4.12): lid, covers and tail cover are still
    off**, nothing is on the motor shafts. Then the two round shafts and the drills, their wires pulled in and soldered from above (4.13 to 4.15).
-8. Then close it: lid, covers, line, tail cover, leg, nose (4.16 to 4.22).
+8. Then close it: lid, covers, line, tail cover, leg (one pod cap at a time comes off for it and goes back on), nose (4.16 to 4.22).
 9. The rest of `BENCH_TEST.md` (below), then the pull test of the line and the drill bite test (run sheet section 9).
 
 Power loop plug OUT before any wire moves, before USB goes in, and whenever the dart is not being tested.
@@ -1297,10 +1297,10 @@ changing a sign in the firmware.
 |---|---|---|---|---|---|---|---|
 | 1 | Front spring (B-, cell 1 base) | BMS B- | black | 22 AWG | 35 | solder to the spring tab before the cells go in; out the front bulkhead's left window to the BMS's front end | sprg > win_fL > bms_f |
 | 2 | BM strip tab (between the cells) | BMS BM | white | 26 AWG | 40 | solder before the cells go in; the tab sits 0.4 under the cell tops | mid > mid_s > bms_r |
-| 3 | Rear plate (B+, cell 2 button) | BMS B+ | red | 22 AWG | 70 | out the rear bulkhead's left window, forward beside cell 2 | plate > win_rL > bms_r |
+| 3 | Rear plate (B+, cell 2 button) | BMS B+ | red | 22 AWG | 75 | out the rear bulkhead's left window, forward beside cell 2 | plate > win_rL > bms_r |
 | 4 | BMS B- | Charge socket pin 1 (JST-XH 3-pin, right, tail face) | black | 26 AWG | 140 | balance charge; behind the rear bulkhead to the right header | bms_r > win_rL > sockR |
-| 5 | BMS BM | Charge socket pin 2 (JST-XH 3-pin, right, tail face) | white | 26 AWG | 190 |  | bms_r > win_rL > sockR |
-| 6 | BMS B+ | Charge socket pin 3 (JST-XH 3-pin, right, tail face) | red | 26 AWG | 195 |  | bms_r > win_rL > sockR |
+| 5 | BMS BM | Charge socket pin 2 (JST-XH 3-pin, right, tail face) | white | 26 AWG | 90 |  | bms_r > win_rL > sockR |
+| 6 | BMS B+ | Charge socket pin 3 (JST-XH 3-pin, right, tail face) | red | 26 AWG | 85 |  | bms_r > win_rL > sockR |
 | 7 | BMS P+ | Power loop socket pin 1 (JST-XH 2-pin, left, tail face) | red | 22 AWG | 75 | the shorting plug is the ON switch | bms_r > win_rL > sockL |
 | 8 | Power loop socket pin 2 | MP1584 IN+ | red | 22 AWG | 175 | round behind the rear bulkhead to the right, forward beside the cells, up over the front bulkhead | sockL > corR_r > corR_f > over_bh_R > mp |
 | 9 | MP1584 IN+ (same pad) | INA219 VIN+ | red | 26 AWG | 105 | the buck taps before the shunt; back along the MP1584's right edge, across between the two boards to the LEFT and down the long window (round 7: 26 AWG, all the motors together take under 2 A) | mp > win_dL > ina |

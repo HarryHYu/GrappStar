@@ -2,10 +2,10 @@
 big parts get fits that work on Harry's printer. python3 coupon37.py OUT PACK
 Read the numbers as 1 / 2 / 3 notches cut in the edge next to each feature (1 = tightest). Each row uses the same clearance names as
 kedge_v37.py's fit table (FIT), so the result goes straight back into the generator (KOV_FIT='{"run": 0.5}' etc.).
-v37 round 3 (review S3): every feature is printed the way it prints in the real part: the frame's journals, coupler and plug bores and
+v37 round 3 (review S3): every feature is printed the way it prints in the real part: the frame's journals, and coupler bores and
 four of the five insert holes are HORIZONTAL (the frame prints belly down), the leg cheek's D bore is horizontal (the leg prints crown
 down), the arm's can tube lies on its side with its bridged top and its lock-wire groove (the arm prints on its side), the arm head's
-D bore and the holder's well stay vertical. Plus a PRESS row (the 0.05 press fits) and the TPU leg plug.
+D bore and the holder's well stay vertical. Plus a PRESS row (the 0.05 press fits).
 Rows:
   A  run    the pod axle journal (Ø9 + 0.3 / 0.4 / 0.5, horizontal, round as the frame's) and the leg coupler bore (Ø6 + the same,
             horizontal teardrop as the frame's): the Ø9 and Ø6 D pins must turn freely, no wobble
@@ -17,14 +17,13 @@ Rows:
   D  pocket the holder's 12 x 10 well (+ 0.2 / 0.3 / 0.4 a side, vertical) and the drill can's D tube LYING DOWN with its round top
             bridged as on the arm (+ 0.1 / 0.15 / 0.25 a side): the real motor slides in by hand, no play
   E  slide  the tray channel (gap 1.4 / 1.6 / 1.8) and the cover hook (+ 0.2 / 0.3 / 0.4 a side)
-  F  snap   the nose: three spigot rings, groove 0.3 / 0.45 / 0.6; the TPU test rings snap in
+  F  snap   the nose: three spigot rings, groove 0.45 / 0.6 / 0.75; the TPU test rings snap in
   G  wire   the lock wire: two bushing stubs LYING DOWN (as the arm prints) with the groove, radial play 0.10 / 0.15 a side (v37 round 3
             default 0.15), two hub rings (standing, as the auger prints) with the one-mouth hole and its tail slot
   H  press  0.00 / 0.05 / 0.10 under nominal: the deploy coupler's D socket (horizontal, on the real N20's stub), the capacitor's cup
             (Ø8, on the real capacitor): it must hold by itself, go on by hand
   M jst     0.10 / 0.20 / 0.30 over the size: the white 2-pin socket's pocket (5.75 x 7.4, 6.0 deep, its pins out through the window; round 8)
-  I  grip   three TPU leg plugs (+ 0.10 / 0.15 / 0.20 over the frame's Ø6.35 D bore) and the PLA bore block (horizontal): it must stay
-            in when shaken and come out with an M3 screw threaded in and pulled
+  (there is no row I since round 9: the TPU leg plugs are gone, a finger on the screwed-on pod cap keeps the leg couplers in)
   J  snug   the leg coupler's stub socket (round 4, review N2): three horizontal D holes (flat down, as the coupler prints) Ø3.1 with the
             flat 0.02 / 0.03 / 0.05 over the N20 stub's: it slides on by hand, no turning play you can feel, and pulls off
   K  grip   the drill leads' slot in the rail (round 4 review): an upright 2.0 wall with three 2.4 tall stadium slots 0.9 / 1.0 / 1.1
@@ -142,10 +141,10 @@ for k, c in enumerate([0.2, 0.3, 0.4]):
     for n_ in notches(x + 6, 12.0, k + 1, 2.0): bar4 = bar4 - n_
     x += 15.0
 parts["coupon_bar_E_hook"] = bar4
-# --- row F: the nose snap. Three PLA spigot rings (r 19, 5 long) with the groove for a bead 0.3 / 0.45 / 0.6 deep (groove = bead
+# --- row F: the nose snap. Three PLA spigot rings (r 19, 5 long) with the groove for a bead 0.45 / 0.6 / 0.75 deep (round 9: was 0.3 / 0.45 / 0.6) (groove = bead
 # circle + 0.05, as the generator), and three TPU rings (the nose's rear 5 mm, 1.3 wall) with the matching bead (r = depth + 0.25)
 R1 = 19.0
-for k, dpt in enumerate([0.3, 0.45, 0.6]):
+for k, dpt in enumerate([0.45, 0.6, 0.75]):
     ring = Cylinder(R1, 5.0) - Cylinder(R1 - 2.0, 6.0)
     ring = ring - Solid.make_torus(R1 + 0.25, dpt + 0.3, plane=Plane.XY)
     for n_ in [bx(R1 - 2.5, R1 + 0.5, -0.4 + 1.4 * j - 1.4 * k / 2, 0.2 + 1.4 * j - 1.4 * k / 2, 1.5, 3.0) for j in range(k + 1)]:
@@ -208,21 +207,6 @@ barM = bx(0, x - 1.1, 0, 7.6, 0, 10.0)
 for c in cuts:
     barM = barM - c
 parts["coupon_bar_M_socket"] = barM
-# --- row I: the TPU leg plugs (+0.10 / 0.15 / 0.20 over the bore) and the PLA block with three of the frame's Ø6.35 D bores (horizontal)
-DB, FZ = 6.35, 2.33                                     # the bore and its flat (above the axis), as the frame's
-cuts = []; x = 5.5
-for k, g in enumerate([0.10, 0.15, 0.20]):
-    cuts += [dy_(DB, 6.0, -0.01, x=x, z=4.5, flat=FZ)] + notches(x, 6.0, k + 1, 9.0)
-    pl = Pos(0, 0, 0) * (Cylinder((DB + g) / 2, 4.0, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Pos(0, FZ - 0.08, 0) * Box(10, 10, 10, align=(Align.CENTER, Align.MIN, Align.MIN)))
-    pl = pl - Cylinder(1.25, 10)
-    for j in range(k + 1):
-        pl = pl - bx(-3.6, -2.6, -0.3 + 1.4 * j - 1.4, 0.3 + 1.4 * j - 1.4, 3.0, 4.01)
-    parts["coupon_I_tpu_plug_%d" % (k + 1)] = pl
-    x += 9.0
-barI = bx(0, x - 3.5, 0, 6.0, 0, 9.0)
-for c in cuts:
-    barI = barI - c
-parts["coupon_bar_I_plug_bores"] = barI
 # --- the NUT GAUGES: a C block NUT_SET thick that slides round the drill shaft against the gearbox face; run the nut down onto it.
 # Round 3 (one nut + a brass insert as its jam nut): the C slot is 4.6 wide so it also passes the insert (the right drill has its insert
 # on the gearbox side); the L gauge also has the auger's hex pocket (5.5 + 0.35 across the flats: the nut drops in, turns a few degrees)

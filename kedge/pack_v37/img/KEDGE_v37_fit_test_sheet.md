@@ -4,8 +4,8 @@ This is the first dart print. It is one plate of small test pieces. You push the
 
 | File | Material | Settings | Time, weight |
 |---|---|---|---|
-| 1_dart_fit_test_PLA.3mf | PLA | 0.2 mm layers, 100 % infill, tree supports, build plate only | about 3 h 35 min, 69 g |
-| 1_dart_fit_test_soft_pieces_TPU.3mf | TPU (the rubbery one) | 0.2 mm layers, 100 % infill, no supports, slow | about 15 min, 4 g |
+| 1_dart_fit_test_PLA.3mf | PLA | 0.2 mm layers, 100 % infill, tree supports, build plate only | about 3 h 30 min, 68 g |
+| 1_dart_fit_test_soft_pieces_TPU.3mf | TPU (the rubbery one) | 0.2 mm layers, 100 % infill, no supports, slow | about 15 min, 3 g |
 
 **How to read it.** Almost every test has three sizes. The size is the number of little notches cut in the edge: one is tight, two is what the dart uses now, three is loose. Write down 1, 2 or 3 for each letter. If none is good, write what is wrong (too tight at 3, too loose at 1). Do not file or sand anything: too tight is a result too.
 
@@ -50,13 +50,12 @@ Take one of the two right-angle motors (the shaft comes out of both sides of the
 
 **H.** The shaft of a right-angle motor, and the capacitor (the small round can with two legs). **Good:** pushes in by hand and does not fall out when you shake it. Two answers. **M.** The white two-pin socket, its pins first, until 1 mm of it still stands out. **Good:** goes in by hand and does not wobble. It may slide out again: in the dart the tail cover holds it.
 
-## F, G and I: with the TPU pieces and a paperclip
+## F and G: with the TPU pieces and a paperclip
 
 ![](../../out37/review/fit/FG.jpg "150 mm")
 
 1. **F.** Push each soft ring over the hard ring with the same number of notches. **Good:** it clicks, holds when you pull a little, comes off with a firm pull. This is how the nose stays on.
 2. **G.** Slide a thin ring over the round stub with the same notches, the ring's notched side away from the plate. Straighten a normal paperclip, bend it round a marker pen, round its tip, and push it through the hole in the ring's side and on round the groove inside. **Good:** the wire goes about three quarters of the way round, the ring still turns freely and does not come off when you pull hard. This holds the drills on.
-3. **I.** Push the three small soft plugs into the three holes of block I (same notches, flat side to flat side). **Good:** stays in when shaken; screw an M3 screw a few turns into it and it pulls out.
 
 ## Your answers
 
@@ -72,7 +71,6 @@ Take one of the two right-angle motors (the shaft comes out of both sides of the
 | G  paperclip (1 or 2) |  |  |
 | H  shaft / capacitor |  |  |
 | M  white socket |  |  |
-| I  soft plugs |  |  |
 | J  thin shaft |  |  |
 | K  wires |  |  |
 

@@ -11,7 +11,7 @@ review rounds (V37_PROGRESS.md); every clearance comes from the FIT table below.
   carries no tow and is held by two M3 x 8 into the tail blocks.
 - HARDWARE (Harry, 21 Dec: "no buying anything"): only M3 x 8 screws, M3 x 4 x 5 brass inserts, two M3 nuts and paperclips.
 - CASE: two PETG covers (top, belly) slide on from the tail along the rails' hook lips (captured, free); the tail cover closes them.
-  TPU nose with the camera window snaps onto the frame's seat; TPU leg plugs.
+  TPU nose with the camera window snaps onto the frame's seat; a finger on each screwed-on pod cap keeps the leg's coupler in (round 9).
 - SLIM: the body between the pods is 26.3 wide (rails), the pods sit at |y| 23, folded width about 65; 160 long.
 Frame (mm): X along the hull, nose tip x=0, tail +X.  Y across (+Y = left), Z up.  Dart lying flat => ground z=-R_OUT.
 Moving parts are built in their own LOCAL frame (pivot at origin, hinge axis = Y): world = T(pos) * RotY(sgn * deg) * local.
@@ -45,7 +45,7 @@ P = dict(
     LEG_CH=(9.0, 24.0, 2.0, 11.6),               # round 6: one channel 2.0 deep across the whole bridge over the deploy lid (v36: 2.7 deep, +-7, for the lid's hump)
     LEG_W=8.5, LEG_W_TIP=6.6, LEG_FLARE=14.0, LEG_U0=0.8, LEG_U1=3.4, LEG_UX=78.0,
     LEG_RB=10.2, LEG_CHEEK_R=5.6, CH_Y0=7.8, CH_Y1=11.2, PK_Y0=7.6, PK_Y1=11.4,
-    LEG_CPL_D=6.0, LEG_PLUG_D=6.4, PAD_X0=153.6, PAD_X1=157.95, PAD_DEG=62.0, PAD_T=2.0,
+    LEG_CPL_D=6.0, LEG_GRV_D=6.59, LEG_FNG=(6.0, 0.30, 16.2), PAD_X0=153.6, PAD_X1=157.95, PAD_DEG=62.0, PAD_T=2.0,
     # drill pods (v35 layout; pods recessed: axis |y| 23)
     DRILL_X=50.0, DRILL_PIV_Z=11.0, DRILL_PIV_Y=23.0, DEPLOY_DEG=49.75, DEPLOY_TARGET=50.0, HORN_GAP=0.15, HEAD_IN=13.45,
     CPL_D=9.0, CPL_END_D=8.0, STUB_TRIM=29.97 / 2,   # coupler Ø9 (torque: stub socket to the arm head), Ø8 end in the cap; N20 stubs NOT trimmed
@@ -80,13 +80,12 @@ FIT = dict(
     slide=0.30,    # per side, sliding parts: covers' hooks on the rail lips, trays on their ledges, tail cover, holder in its well (v36 0.15 to 0.2)
     run=0.40,      # on the diameter, pins that turn in bores: deploy couplers in the journals and the cap, leg couplers in the knuckle wall and plug
     key=0.20,      # on the diameter, D-flat drives that slide on by hand: arm head on the coupler, leg cheek on the leg coupler (flat gap half of it)
-    press=0.05,    # on the diameter, press fits that hold without glue: coupler socket on the N20 stub, leg plugs, contacts
+    press=0.05,    # on the diameter, press fits that hold without glue: coupler socket on the N20 stub, contacts
     pocket=0.30,   # per side, motors in their pockets: leg N20 in the holder, deploy worm box in the cradle
     box=0.20,      # per side, the leg N20's worm box in the knuckle (the knuckle's back wall is 1.2 between it and the leg's sweep)
     stop=0.15,     # hard stops (the swept arm, grown by this)
-    snap=0.45,     # how deep the TPU nose's bead sits in the spigot's groove (= the nose's stretch going on)
+    snap=0.60,     # how deep the TPU nose's bead sits in the spigot's groove (= the nose's stretch going on); round 9: 0.45 -> 0.60 (Harry: a real print is never perfect)
     wire=0.15,     # radial play each side of the drill's lock wire in its ring channel (v37 round 3: 0.15, more than the hub's 0.2 radial play on the bushing over two sides, so a side load lands on the bushing, not the wire)
-    grip=0.15,     # on the diameter, TPU parts pressed into PPA-CF (the leg plugs): they hold by the TPU's squeeze and pull out with a screw
     jst=0.20,      # round 8: over the JST-XH headers' real size: they go in by hand (the pocket carries the plug's push, the tail cover's lip its pull)
     snug=0.03,     # round 4 (review N2): the leg coupler's socket on the leg N20's stub: the D flat's gap (the round part +0.10 on the diameter); slides on, no turning play, pulls off
 )
@@ -277,7 +276,7 @@ def _extra(sgn, joint, mass_g, material, explode, print_dir):
 _FXP = os.environ.get("EDGES_FIX", os.path.join(os.path.dirname(os.path.abspath(__file__)), "edges_fix37.json"))
 # round 4 (review N8): the acute outer edges that neither the kernel's chamfer (faceted CAD) nor edgefix37's mesh chamfer (a side face
 # under 0.25 wide) can reach are rounded r 0.5 by a local opening of the print mesh (roundoff37.py), boxes 4.4 mm round these points
-# (the review's list, both sides): the lobe tops over the leg plug bores, the cheek pockets' lips, the front block's aft ends where
+# (the review's list, both sides): the lobe tops over the leg coupler grooves, the cheek pockets' lips, the front block's aft ends where
 # the horn's path cuts the skin, the flute's ends, the rail tops at the tail; then the lower lobes' aft corners, the frame's top beside
 # the leg's groove at x 40 and the lobes' outer top corners (the scan's next three)
 FILL_SPOTS = {"frame": [(42.0, 19.6, 2.6), (42.0, -19.6, 2.6)]}                                   # round 6: small steps where the lobe meets the skin, filled flush first (notches under 1.2)
@@ -559,6 +558,7 @@ P.update(POD_XS=XS, POD_S0=S0, POD_TIP=round(TIP, 2), HUB_D=HUB_D, SHAFT_END=SHA
          JAM_AT=dict(left_hand_auger=[round(X_JAM_TIP[0], 2), round(X_JAM_TIP[1], 2)], right_hand_auger=[round(X_JAM_GB[0], 2), round(X_JAM_GB[1], 2)]),
          JAM_POCKET=[round(X_JB[0], 2), round(X_JB[1], 2)], JAM_D=JAM_D, JAM_SET_GB=round(X_JAM_GB[0] - XS, 2), HUB_FLAT_RING=[R_FLAT, round(R_BORE, 2), round(X_ROOF0 - XS, 2)])
 CAP_Y0, CAP_Y1 = P["CAP_Y"]
+LEG_CPL_Y1 = P["LEG_CPL_Y1"] = 11.75                       # the leg coupler's outer end (|y|): 0.55 past the cheek, in the groove; the pod cap's finger ends 0.30 outside it
 CPL_OUT = CAP_Y0 + 1.6                                     # coupler outer end (|y|), in the cap's blind bore (floor 1.2 behind it)
 # v37 round 3 (review S5 + B2): the drill motor's leads leave the arm by one straight Ø2.8 hole from the terminal space (behind the can)
 # up through the end wall and the thrust shoulder to the shoulder's cone top, in front of the hub (arm frame, left arm; the right is
@@ -682,7 +682,6 @@ def plan_pts(bw, hw):
 def D_bore_y(d, y0, y1, flat=None):
     c = cyly(d, y1 - y0, y0)
     return c - bx(-d, d, y0 - 1, y1 + 1, d / 2 - 0.5 if flat is None else flat, d)
-PLUG_FLAT_Z = 16.78                                        # v37: the leg plug's flat top (1.2 thick there; v36 ran out to a feather under the skin)
 # round 4 (coordinator: the leg cheek at the righting peak): the D flat alone drove the cheek by a diametral pair (flat up, round down)
 # that bent the cheek's ring: 37 MPa across the layers at the held 0.61 N m (voxel FE, legfe37.py). SIX FLATS at 2.80 round the Ø6
 # (plus the D flat on top at 2.28, which the frame's plug bore needs) share the torque as a balanced ring of contacts: 12 MPa, and the
@@ -697,7 +696,7 @@ LEG_CPL_NF, LEG_CPL_HF, LEG_CPL_ROT = 6, 2.75, 30.0
 LEG_DRIVE_DEG = [30.0, 150.0, 210.0, 330.0]
 P["LEG_CPL_FLAT"] = LEG_CPL_FLAT = LEG_CPL_HF              # (the top one of the six: calc37 and the coupon read it)
 P.update(LEG_CPL_NF=LEG_CPL_NF, LEG_CPL_HF=LEG_CPL_HF, LEG_CPL_ROT=LEG_CPL_ROT, LEG_DRIVE_DEG=LEG_DRIVE_DEG)
-LEG_NECK = P["LEG_NECK"] = 6.15                             # round 5: the plug bore's open top (build_frame)
+LEG_NECK = P["LEG_NECK"] = P["LEG_GRV_D"]                    # round 9: the groove outside the leg cheek is a plain U, as wide at its top as below (no lips: nothing snaps in any more)
 def cpl_flats(f, y0, y1, degs=None):
     """the slabs beyond the leg coupler's drive flats (f from the axis; all six, or those at degs), along y from y0 to y1 (a cutter)"""
     cut = None
@@ -1088,7 +1087,7 @@ def build_frame():
     spig = Solid.make_cone(nose_ri(15.0) - FIT["slide"] / 2, nose_ri(X_NOSE) - FIT["slide"] / 2, X_NOSE - 15.0 + 0.01, Plane.YZ.offset(15.0)) - \
         Solid.make_cone(nose_ri(15.0) - 1.66, nose_ri(X_NOSE) - 1.66, X_NOSE - 15.0 + 0.2, Plane.YZ.offset(14.9))
     # v37 NOSE HOLD (Harry: "how does the nose even stay there"): a groove round the spigot at x 18.9 (0.5 deep, the spigot thickened
-    # inside to keep 1.5 under it) that a bead inside the TPU nose snaps into; it stretches the nose 0.45 going on, and comes off by hand
+    # inside to keep 1.5 under it) that a bead inside the TPU nose snaps into; it stretches the nose FIT["snap"] going on, and comes off by hand
     # v37: the flute cut the seat ring open at the top (x 15..20, |y| < 11): the nose's inside round the camera was open to the
     # outside with the leg folded (dirt in). A 1.2 floor under the flute, inside the seat cone, closes it (the nose's own floor ends at 15)
     _cw, _ch = P["CAM_W"] + 2 * CLR, P["CAM_H"] + 2 * CLR                                  # (solid down to the camera tube's top: no 0.3 slot under a 20 mm bridge, no 1.2 side walls)
@@ -1096,7 +1095,7 @@ def build_frame():
     rs_g = nose_ri(NOSE_GX) - FIT["slide"] / 2
     spig = spig + (Solid.make_cone(nose_ri(NOSE_GX - 1.0) - 1.0, nose_ri(NOSE_GX + 1.0) - 1.0, 2.0, Plane.YZ.offset(NOSE_GX - 1.0))
                    - Solid.make_cone(nose_ri(NOSE_GX - 1.0) - 2.2, nose_ri(NOSE_GX + 1.0) - 2.2, 2.2, Plane.YZ.offset(NOSE_GX - 1.1)))
-    spig = spig - Solid.make_torus(rs_g + 0.25, FIT["snap"] + 0.3, plane=Plane.YZ.offset(NOSE_GX))         # groove: the bead's circle + 0.05
+    spig = spig - Solid.make_torus(rs_g + 0.21, FIT["snap"] + 0.26, plane=Plane.YZ.offset(NOSE_GX + 0.01))         # groove: the bead's circle + 0.05
     for sd in (1, -1):                                                                     # v37: no knife edge where the flute cuts the seat
         spig = safe_sub(spig, flute_radial_trim(sd, lambda x: nose_ri(x) - 2.2, grow=0.0), 'seat: radial end at the flute')
     bulk = bulk + spig                                                                     # conical seat for the TPU nose
@@ -1209,20 +1208,14 @@ def build_frame():
     for s in (1, -1):
         ya, yb = sorted((s * (KN_Y - 0.1), s * (P["PK_Y1"] + 0.5)))
         body = safe_sub(body, tear_y(P["LEG_CPL_D"] + FIT["run"], yb - ya, ya, x=LX, z=LZ), 'leg coupler bore (teardrop: prints belly down)')
-        ya, yb = sorted((s * P["PK_Y1"], s * (R + 3)))                                             # round 5: 1 longer, so plug + coupler clear the cheek before they lift out
-        body = safe_sub(body, cyly(P["LEG_PLUG_D"] - FIT["press"], yb - ya, ya, x=LX, z=LZ) - bx(LX - 6, LX + 6, ya - 1, yb + 1, PLUG_FLAT_Z + 0.05, 30), 'leg plug bore (D: flat top)')
-        # round 5: the coupler (Ø6 over its corners, 5.5 over its flats) goes in and out by this open top (the lobe ends the bore at |y| 24):
-        # straight walls 6.15 apart; the TPU plug (Ø6.5) still snaps under them
-        body = safe_sub(body, bx(LX - LEG_NECK / 2, LX + LEG_NECK / 2, ya, yb, LZ, 30), 'open over the plug: the way in for coupler and plug')
-        # v37 round 2: past the plug (|y| > 17.64) the plug's insertion bore runs on through the lobe and broke out of its top as two
-        # 69 deg cusps: there it is a plain slot with straight walls and 0.6 x 45 deg edges at the lobe top (z 16.2)
-        ys_ = sorted((s * (P["PK_Y1"] + 6.25), s * (R + 9)))
-        rr_ = (P["LEG_PLUG_D"] - FIT["press"]) / 2 + 0.12
-        body = safe_sub(body, prism_xz([(LX - rr_, LZ - 0.01), (LX + rr_, LZ - 0.01), (LX + rr_, 15.6), (LX + rr_ + 3.0, 18.6), (LX - rr_ - 3.0, 18.6), (LX - rr_, 15.6)], *ys_),
-                        'plug bore past the plug: slot with chamfered edges')
-        # round 8 (review: a cap head M3 x 8 as the coupler's handle hit the lobe's rim, y 24 to 26.3): the groove runs on out through the lobe's face
-        ya, yb = sorted((s * (P["PK_Y1"] + 6.0), s * (R + 9)))
-        body = safe_sub(body, cyly(P["LEG_PLUG_D"] - 0.05, yb - ya, ya, x=LX, z=LZ), 'plug groove: out through the lobe')
+        # round 9 (Harry: "the soft plug looks like it's just gonna fall out"): no plug any more. A plain U groove, Ø6.59 and open at the top, runs
+        # from the leg's cheek pocket out through the lobe's face; the leg coupler goes in through it from the side (or from above), then the
+        # finger on the screwed-on pod cap fills it and keeps the coupler in: a screw holds it, not a tight fit
+        rr_ = P["LEG_GRV_D"] / 2
+        ya, yb = sorted((s * P["PK_Y1"], s * (R + 9)))                                             # (one solid with true tangents: a round and a box apart left an open mesh)
+        body = safe_sub(body, arc_prism([(LX, LZ, rr_), (LX, LZ + 20, rr_)], ya, yb), 'leg coupler groove: a U, open at the top')
+        ys_ = sorted((s * (P["PK_Y1"] + 6.25), s * (R + 9)))                                        # past the skin its top edges are the lobe's: 0.6 x 45 deg (z 16.2)
+        body = safe_sub(body, prism_xz([(LX - rr_ + 1.0, 14.6), (LX + rr_ - 1.0, 14.6), (LX + rr_ + 3.0, 18.6), (LX - rr_ - 3.0, 18.6)], *ys_), 'leg coupler groove: chamfered edges at the lobe top')
         body = safe_sub(body, bx(LX - 1.75, LX + 1.75, s * (KN_YC - 0.05), s * (P["LEG_STUB"] + 0.4), KZ - 1, LZ), 'bx(LX - 1.75, LX + 1.75, s *')             # leg stub slots (closed by the carrier's tongues)
         # round 6: the Ø4 x 0.5 shoulder round the stub's root goes up through the slot too
         body = safe_sub(body, bx(LX - 2.3, LX + 2.3, s * (KN_YC - 0.05), s * (N20_RY + P["N20_SHLD"][1] + 0.3), KZ - 1, LZ), 'leg stub slot: the shoulder')
@@ -1342,8 +1335,8 @@ def build_frame():
 
 # stations and small features
 RING_XS = (X_C1[0] + 7, X_C1[1] - 9, X_C2[0] + 9, X_C2[1] - 7)
-CAP_HOLES = ((38.5, DZ - 1.7),)                              # one M3 x 8 per cap (it only clamps); round 6: 2.3 of wall to the leg plug's groove, 1.2 from the peg's pocket to the stop face
-CAP_PINS = ((38.5, DZ - 1.7), (34.7, DZ - 3.4))                    # bosses on the cap's inner face in pockets in the lobe: they carry the load (round 6: both inside the lobe's face; round 8: the second Ø4.0 and lower, 1.2 under the leg plug's groove)
+CAP_HOLES = ((38.5, DZ - 1.7),)                              # one M3 x 8 per cap (it only clamps); round 6: 2.2 of wall to the leg coupler's groove, 1.2 from the peg's pocket to the stop face
+CAP_PINS = ((38.5, DZ - 1.7), (34.7, DZ - 3.4))                    # bosses on the cap's inner face in pockets in the lobe: they carry the load (round 6: both inside the lobe's face; round 8: the second Ø4.0 and lower, 1.2 under the leg coupler's groove)
 CAP_PIN_D = (5.8, 4.0)
 LID_Y = 10.95                                                # deploy lid half width
 LID_ZB = DZ + P["N20_SH"] + 0.05                             # round 6: the lid's front half is a flat plate 0.05 over the deploy N20 (z 15.05, no hump)
@@ -1369,7 +1362,8 @@ TONGUE_2 = (DECK2_Y - 2.0, DECK2_Y)                          # deck 2's two tail
 TONGUE_L = 1.5                                               # tongue length past the cover's inner face (deck 1's pockets 2.0 deep; deck 2's run through the cover)
 D1_UP = FIT["slide"]                                         # v37 round 3 (review S1): deck 1 slides in 0.3 under the rail lips; the TPU clamps then push it up 0.3 against them
 CELL_PADS = (((X_C1[0] + X_C1[1]) / 2 + 1.5, -1), ((X_C2[0] + X_C2[1]) / 2 + 1.5, 1))   # TPU cell clamps: (x centre, side): cell 1 right (the BMS is left), cell 2 left
-PAD_L, PAD_Y, PAD_ZT = 20.0, (7.5, 9.3, 10.15), -4.6          # length; |y| blade inner, blade outer, base outer; blade foot z (0.45 into the cell)
+PAD_L, PAD_Y, PAD_ZT = 20.0, (7.1, 8.6, 10.15), -4.6          # length; |y| blade inner, blade outer, base outer; blade foot z. Round 9 (Harry: a print is never perfect): the blade bites 0.80 into
+                                                             # the cell (was 0.45) and is 1.5 thick (was 1.8): the same push (about 6 N), but it still pushes with 0.4 of print error (the old one hardly did)
 
 def flute_lips(rho=1.5):
     """the front block part of the flute (x 19.5..X_FL, walls at |y| w_flute(X_FL), skin r 21): its lips rounded r 1.5 (prism along x)"""
@@ -1682,7 +1676,8 @@ def build_nose():
 
 # ================================================================== CAPS (PPA-CF): outer axle bearing + pod retention, two bosses in the lobe counterbores
 def build_cap(s):
-    c = arc_prism([(DX, DZ, 5.4), (37.5, DZ - 0.3, 6.6)], *sorted((s * CAP_Y0, s * CAP_Y1)))          # 1.3 round the Ø8.2 bore (the arm's shoulder cone sweeps at r 5.55)
+    fd, fgap, fzt = P["LEG_FNG"]                                                            # round 9: the finger: width, gap to the leg coupler's end, top z
+    c = arc_prism([(DX, DZ, 5.4), (37.5, DZ - 0.3, 6.6), (LX, LZ, fd / 2 + 1.4)], *sorted((s * CAP_Y0, s * CAP_Y1)))          # 1.3 round the Ø8.2 bore (the arm's shoulder cone sweeps at r 5.55)
     c = yfillet(c, (s * CAP_Y0,), 0.8, "cap inner")                                            # inner face edges r 0.8
     ed = [e for e in c.edges() if all(abs(e.position_at(t).Y - s * CAP_Y1) < 1e-3 for t in (0.0, 0.5, 1.0))]
     c = safe_chamfer(c, ed, 0.8, "cap bed face")                                               # the outer face prints on the bed: chamfer 0.8
@@ -1696,8 +1691,16 @@ def build_cap(s):
         c = c - Solid.make_cone(P["SCREW_CLR"] / 2 + 0.5, P["SCREW_CLR"] / 2 - 0.01, 0.51, Plane(origin=(xc, s * (CAP_Y1 - 1.25 + 0.005), zc), z_dir=(0, -s, 0)))
         c = c - Solid.make_cone(3.1 + 0.5, 3.1 - 0.01, 0.51, Plane(origin=(xc, s * (CAP_Y1 + 0.01), zc), z_dir=(0, -s, 0)))   # rim 0.5 x 45 deg
     c = c - cyly(P["CPL_END_D"] + FIT["run"], CPL_OUT - CAP_Y0 + 0.2, *[CAP_Y0 - 0.01 if s > 0 else -CPL_OUT - 0.19], x=DX, z=DZ)   # blind bore on the coupler's Ø8 end
-    rh_ = (P["LEG_PLUG_D"] - 0.05) / 2; yh_ = sorted((s * (CAP_Y0 - 1.0), s * (CAP_Y0 + 0.8)))                             # round 8: 0.8 deep, open at the top: the head of the leg coupler's
-    c = safe_sub(c, cyly(2 * rh_, 1.8, yh_[0], x=LX, z=LZ) + bx(LX - rh_, LX + rh_, *yh_, LZ, LZ + 12), "cap: groove for the handle screw's head")   # handle screw passes here on its way in and out
+    # round 9 (Harry: "the soft plug looks like it's just gonna fall out"): a solid FINGER on the cap's inner face lies in the frame's U groove
+    # and ends 0.30 outside the leg coupler: the cap's own M3 x 8 keeps the coupler in (v37 had a TPU plug there, held by 0.08 a side of squeeze).
+    # 0.3 of air all round in the groove: it locates nothing and carries nothing, so a rough print still fits
+    yf_ = LEG_CPL_Y1 + fgap; ya_, yb_ = sorted((s * yf_, s * (CAP_Y0 + 1.0)))
+    f_ = arc_prism([(LX, LZ, fd / 2), (LX, LZ + 10, fd / 2)], ya_, yb_) - bx(LX - 9, LX + 9, ya_ - 1, yb_ + 1, fzt, LZ + 20)
+    f_ = safe_chamfer(f_, [e for e in f_.edges() if all(abs(e.position_at(t).Y - s * yf_) < 1e-3 for t in (0.0, 0.5, 1.0))], 0.6, "cap finger tip")
+    f_ = safe_chamfer(f_, [e for e in f_.edges() if abs(e.center().Z - fzt) < 1e-3 and abs(e.position_at(0).Y - e.position_at(1).Y) > 5], 0.6, "cap finger top edges")
+    c = c + f_
+    cone_ = Solid.make_cone(fd / 2 + 0.75, fd / 2 - 0.1, 0.85, Plane(origin=(LX, s * (CAP_Y0 + 0.2), LZ), z_dir=(0, -s, 0)))
+    c = c + (cone_ - bx(LX - 5, LX + 5, *sorted((s * (CAP_Y0 - 2), s * (CAP_Y0 + 2))), fzt - 0.7, LZ + 9))                    # its root 0.55 x 45 deg (the lobe's edge there is chamfered 0.6)
     return c
 
 # ================================================================== LEG N20 CARRIER (PPA-CF): holds the leg N20 from below, tongues close the stub slots
@@ -1748,8 +1751,8 @@ def build_deck():
 
 def build_cell_pad(s, xm):
     """v37 TPU cell clamp (one per cell, Harry: batteries must not rattle): a base 1.0 thick under deck 1 beside the rail, between two
-    stops on the rail face, and a 1.8 blade hanging down beside the cell; the blade's rounded foot sits 0.45 into the cell's upper flank,
-    so the blade bends out about 0.5 and presses the cell down and across into its saddle (about 7 N; the v36 ribs gave about 0.2 N).
+    stops on the rail face, and a 1.5 blade hanging down beside the cell; the blade's rounded foot sits 0.80 into the cell's upper flank (round 9),
+    so the blade bends out about 0.9 and presses the cell down and across into its saddle (about 6 N; the v36 ribs gave about 0.2 N).
     Its reaction goes up through deck 1 into the rail lip right above it. Fitted after the cells, before deck 1 (the deck rides over it)"""
     yl0, yl1, yo = PAD_Y; zt = DECK1 - 1.2 + D1_UP                                         # round 3: the base meets the deck pushed up (the deck rides over it going in)
     base = bx(xm - PAD_L / 2, xm + PAD_L / 2, s * yl0, s * yo, zt - 1.2, zt)                    # 1.2 thick
@@ -1819,7 +1822,7 @@ add("nose", nose, "hull", "#f0a04b", material="TPU", print_dir="x", explode=(-40
 for nm, s in (("cap_L", 1), ("cap_R", -1)):
     add(nm, build_cap(s), "legs", "#555d6b", material="PPA-CF", print_dir="y", explode=(0, s * 24, 0),
         orient="outer face down (layers in x-z: the bearing load is in the layer plane)",
-        note="Pod cap (PPA-CF): the outer axle bearing (blind Ø%.1f bore on the coupler's Ø8 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it (its seat takes a countersunk head, 0.45 under the face, or a cap head, 1.75 proud). Undo it to slide the pod off (no glue on the arm heads)" % (P["CPL_END_D"] + FIT["run"]))
+        note="Pod cap (PPA-CF): the outer axle bearing (blind Ø%.1f bore on the coupler's Ø8 end) and the arm head's outer retainer; two bosses sit in pockets in the lobe (they carry the load in shear), one M3 x 8 into a heat-set insert only clamps it (its seat takes a countersunk head, 0.45 under the face, or a cap head, 1.75 proud). Round 9: its long finger lies in the front block's groove and keeps the leg's coupler in. Undo it to slide the pod off or to take the leg off (no glue)" % (P["CPL_END_D"] + FIT["run"]))
 carrier = build_carrier()
 add("leg_carrier", carrier, "hull", "#5f6876", material="PPA-CF", print_dir="z", explode=(0, 0, -24),
     orient="flat bottom on the bed (layers in x-y)",
@@ -1831,24 +1834,21 @@ add("deck", deck, "hull", "#5f6876", material="PPA-CF", print_dir="z", explode=(
 for i_, (xm, s) in enumerate(CELL_PADS):
     add("cell_pad_%d" % (i_ + 1), build_cell_pad(s, xm), "hull", "#2b2b2b", material="TPU", print_dir="y", explode=(0, s * 8, 14),
         orient="on its flat inner side (the base and the blade share it), TPU 95A, no supports",
-        note="TPU cell clamp (v37, Harry: batteries must not rattle), cell %d, %s side: sits between two stops on the rail face under deck 1; its 1.8 blade's foot sits 0.45 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 7 N; v36 about 0.2 N). Fit after the cells, before deck 1" % (i_ + 1, "left" if s > 0 else "right"))
+        note="TPU cell clamp (v37, Harry: batteries must not rattle), cell %d, %s side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1" % (i_ + 1, "left" if s > 0 else "right"))
 deck2 = build_deck2()
 add("deck2", deck2, "hull", "#5f6876", material="PPA-CF", print_dir="z", explode=(0, 0, 36),
     orient="flat on the bed (layers in x-y)",
     note="Deck 2 (PPA-CF plate 1.2, 21.7 wide, v37): rides on the rails' ledges under their lips (no grooves); pushed in from the tail it jams in the front wedge seat (firm, whatever the print), 1.6 short of the tail cover, and its two tail tongues run through slots in the cover (open-ended: the cover never pushes it). MP1584, two DRV8833 (flat), XIAO (USB-C at the tail cover's window)")
 
-# ================================================================== RIGHTING LEG part + its couplers and plugs
+# ================================================================== RIGHTING LEG part + its couplers
 add("righting_leg", LEG_BODY, "legs", "#e07b39", pos=(LX, 0, LZ), axis="y", deg=(0, P["LEG_DEG"]), sgn=-1, joint="leg", material="PPA-CF",
     print_dir="z", explode=(0, 0, 68),
     orient="upside down (the blade crown on the bed, cheeks up), brim 5 mm, tree supports under the ends of the pad arch only (2 mm thick there: snap the supports off sideways, not up)",
     note="Righting leg (PPA-CF since round 4: its cheeks carry the held righting torque through six-flat bores; v35 mechanism, 10 mm longer: the pad now rests on the tail end, x %.1f..%.1f): blade flush in the top cover's groove, cheeks on the two Ø6 couplers in the front block's side pockets, bridge over the knuckle and the deploy worm box" % (P["PAD_X0"], P["PAD_X1"]))
 # v37 round 3 (review B1: the plugs were solid 0.05 presses with the puller hole where the plug has no material, so the leg, its
 # couplers and its N20 were trapped). Now: the coupler is a KEY fit on the stub (it slides off by hand; the D flat drives), its socket
-# is blind (stubs trimmed to 10.0) and its outer end has a Ø2.5 pull hole; the plug is TPU (FIT grip), with a Ø2.5 hole on the same
-# axis. To take them out: an M3 screw through the plug into the coupler's pull hole, pull: the plug and the coupler come out together.
-LEG_CPL_Y1 = 11.75                                          # the leg coupler's outer end (|y|): 0.55 past the cheek, in the plug bore
-LEG_PLUG_Y0 = LEG_CPL_Y1 + 0.1
-P.update(LEG_CPL_Y1=LEG_CPL_Y1, LEG_PLUG_Y0=LEG_PLUG_Y0)
+# is blind (stubs trimmed to 10.0) and its outer end has a Ø2.5 pull hole. Round 9: the pod cap's finger keeps it in (no TPU plug). To take
+# it out: the pod cap off (one screw), that M3 screw a few turns into the coupler's pull hole, pull.
 for nm, s in (("leg_coupler_L", 1), ("leg_coupler_R", -1)):
     y0, y1 = sorted((s * LEG_CPL_YA, s * LEG_CPL_Y1))
     c = cyly(P["LEG_CPL_D"], y1 - y0, y0) - cpl_flats(LEG_CPL_HF, y0 - 1, y1 + 1)              # round 5: six even flats, no D
@@ -1860,14 +1860,7 @@ for nm, s in (("leg_coupler_L", 1), ("leg_coupler_R", -1)):
     cone_ = Solid.make_cone(2.65, 3.06, 0.41, Plane(origin=(0, yi_ - s * 0.01, 0), z_dir=(0, s, 0)))   # the six-flat ends took no kernel fillet or chamfer)
     c = c - (cyly(9.0, 0.4, min(yi_ - s * 0.02, yi_ + s * 0.38)) - cone_)
     add(nm, c, "legs", "#444", parent="righting_leg", material="PPA-CF", print_dir="y", orient="lying on one of its six flats, the hole for the motor stub sideways, PPA-CF",
-        note="Ø6 leg coupler (PPA-CF, v37 round 5): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to %.1f; the stub's D flat drives it), six even flats at %.2f round its outside: it goes into the leg cheek in any of six turns, where four side flats drive (two opposite pairs; no backlash); its round corners run in the knuckle wall's bore; a Ø2.5 pull hole in its outer end. The TPU plug outside keeps it in. At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor" % (P["LEG_STUB"], LEG_CPL_HF))
-for nm, s in (("leg_plug_L", 1), ("leg_plug_R", -1)):
-    ya, yb = sorted((s * LEG_PLUG_Y0, s * (R + 1)))
-    dp, fz = P["LEG_PLUG_D"] - FIT["press"] + FIT["grip"], PLUG_FLAT_Z - 0.08                   # TPU: 0.15 over the bore; its flat 0.13 under the bore's
-    pl = (cyly(dp, yb - ya, ya, x=LX, z=LZ) & cylx(2 * R - 0.1, 30, LX - 15)) - bx(LX - 6, LX + 6, ya - 1, yb + 1, fz, 30)
-    pl = pl - cyly(2.5, yb - ya + 2, ya - 1, x=LX, z=LZ)                                       # pull hole on the coupler's axis
-    add(nm, pl, "hull", "#2b2b2b", material="TPU", print_dir="y", explode=(0, s * 30, 25), orient="inner face down, TPU 95A, no supports",
-        note="Leg plug (TPU, v37 round 3): a Ø6.5 D plug squeezed into the front block's side over the leg coupler's end (FIT grip, 0.15); it keeps the coupler in. Out: thread an M3 x 8 through its centre hole into the coupler's pull hole and pull both out with pliers (v37's PPA-CF press plugs could not come out)")
+        note="Ø6 leg coupler (PPA-CF, v37 round 5): a SNUG D socket on the leg N20's stub (blind, stubs trimmed to %.1f; the stub's D flat drives it), six even flats at %.2f round its outside: it goes into the leg cheek in any of six turns, where four side flats drive (two opposite pairs; no backlash); its round corners run in the knuckle wall's bore; a Ø2.5 pull hole in its outer end. The finger on the screwed-on pod cap keeps it in (round 9). At a hard landing its socket on the steel stub gives first (a 0.1 g part to reprint), not the motor" % (P["LEG_STUB"], LEG_CPL_HF))
 
 # ================================================================== DRILL ARMS + AUGERS
 def taper_auger(lefthand):

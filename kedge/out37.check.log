@@ -38,12 +38,8 @@
   "coupler_R": {},
   "leg_coupler_L_out": {},
   "leg_coupler_L_up": {},
-  "leg_plug_L_out": {},
-  "leg_plug_L_up": {},
   "leg_coupler_R_out": {},
   "leg_coupler_R_up": {},
-  "leg_plug_R_out": {},
-  "leg_plug_R_up": {},
   "cap_L": {},
   "drill_leg_L": {},
   "cap_R": {},
@@ -69,12 +65,12 @@
   "cradle_belly_rule": {},
   "deck1_pushed_up_overlaps": {},
   "deck1_rides_over_clamps_mm3": {
-   "cell_pad_1": 15.18,
-   "cell_pad_2": 15.18
+   "cell_pad_1": 17.48,
+   "cell_pad_2": 17.48
   },
   "cell_clamp_interference_mm3": {
-   "cell_pad_1": 6.49,
-   "cell_pad_2": 6.49
+   "cell_pad_1": 16.26,
+   "cell_pad_2": 16.26
   },
   "line_tie": {
    "line_min_clear_to_frame": 0.05,
@@ -141,6 +137,6 @@
  },
  "stops_ok": true,
  "step_deg": 1.0,
- "seconds": 1168.5
+ "seconds": 1527.6
 }
 CHECK CLEAN

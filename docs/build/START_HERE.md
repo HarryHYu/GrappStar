@@ -9,17 +9,19 @@ Everything at 0.2 mm layers and 100 % infill. While one prints, do something fro
 
 | | File | Material | Time | What it is for |
 |---|---|---|---|---|
-| 1 | `1_dart_fit_test_PLA.3mf` | PLA, tree supports, build plate only | 3 h 35 | the dart's fit test: which gaps your printer needs, and whether the motors fit |
+| 1 | `1_dart_fit_test_PLA.3mf` | PLA, tree supports, build plate only | 3 h 30 | the dart's fit test: which gaps your printer needs, and whether the motors fit |
 | 2 | `measuring_card.3mf` (launcher base, stage 0) | PLA, light colour | 1 h | you lay the open wiper motor in it and take photos, that measures it |
 | 3 | `2_dart_drills_PLA.3mf` | PLA, tree supports, 5 mm brim | 1 h 20 | the two drills, for the garden test: does the tip bite? |
 | 4 | `1a_fit_test_PLA.3mf` (base, stage 1) | PLA | 4 h 15 | the base's fit test |
-| 5 | `1_dart_fit_test_soft_pieces_TPU.3mf` | TPU | 20 min | the soft half of the dart's fit test |
+| 5 | `1_dart_fit_test_soft_pieces_TPU.3mf` | TPU | 15 min | the soft half of the dart's fit test |
 | 6 | `2a_shaft_and_arm.3mf`, `2b_motor_plate.3mf` (base, stage 2) | PLA | 4 h 10, 5 h | the motor test. **Only after the base's fit test (row 4) is good:** they use its gaps. They do not wait for the photos |
 
-Then the dart itself in PLA, two files: `3_dart_test_build_PLA` (9 h 40: every hard part and the small tools, all on one plate) and `3_dart_soft_parts_TPU` (40 min, rubbery). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
+Then the dart itself in PLA, two files: `3_dart_test_build_PLA` (9 h 45: every hard part and the small tools, all on one plate) and `3_dart_soft_parts_TPU` (40 min, rubbery). How it goes together, step by step in pictures: `KEDGE_v37_build_in_pictures.pdf`. **If "two notches" was fine in every row of the dart's
 fit test, print them straight away.** If not, send your answers first: the files are then made again to fit your printer.
 
 **Printed the dart's fit test before 23 December?** Then print `1_dart_fit_test_socket_piece_only_PLA.3mf` too (one tiny block, a few minutes): the holes for the white plug sockets were too small in the first version. Drills printed before that day are fine too: mark the left one (the thread that goes the unusual way) with a pen, the new ones carry one dimple for left and two for right.
+
+**New on 23 December:** no strong part of the dart depends on a tight fit any more (only the soft nose clicks on, so you can pull it off by hand). The two soft plugs are gone: each hinge cap now has a long finger that keeps the leg's small shaft in, held by the cap's one screw. The battery clamps and the nose bite deeper. Print files from before that day are out of date (the drills are not).
 
 **Settings for the big dart plate.** Tree supports, *on build plate only*, and an 8 mm brim on six parts: the frame, both covers, the leg and the two drills (orange in the picture of the file).
 In Bambu Studio: click these six parts with Ctrl (Mac: Cmd) held, then Others, Brim type "Outer brim only", width 8. Do not press "arrange": everything is already in its place.

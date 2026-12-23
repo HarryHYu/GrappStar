@@ -4,7 +4,7 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## 1 dart fit test PLA
 
-![The fit test. Small pieces with three sizes each: it shows which gaps your printer needs. Print this first. **PLA**, tree supports, build plate only, 3 h 35, 69 g.](../pictures/1_dart_fit_test_PLA.jpg "106 mm")
+![The fit test. Small pieces with three sizes each: it shows which gaps your printer needs. Print this first. **PLA**, tree supports, build plate only, 3 h 30, 68 g.](../pictures/1_dart_fit_test_PLA.jpg "106 mm")
 
 ## 1 dart fit test socket piece only PLA
 
@@ -12,7 +12,7 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## 1 dart fit test soft pieces TPU
 
-![The rubbery half of the fit test. **TPU**, no supports, slow, 15 min, 4 g.](../pictures/1_dart_fit_test_soft_pieces_TPU.jpg "120 mm")
+![The rubbery half of the fit test. **TPU**, no supports, slow, 15 min, 3 g.](../pictures/1_dart_fit_test_soft_pieces_TPU.jpg "120 mm")
 
 ## 2 dart drills PLA
 
@@ -20,15 +20,15 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## 3 dart soft parts TPU
 
-![The soft parts, for the test build and the real dart. **TPU**, no supports, slow, 40 min, 7 g.](../pictures/3_dart_soft_parts_TPU.jpg "120 mm")
+![The soft parts, for the test build and the real dart. **TPU**, no supports, slow, 35 min, 7 g.](../pictures/3_dart_soft_parts_TPU.jpg "108 mm")
 
 ## 3 dart test build PLA
 
-![The whole test dart on one plate, in cheap PLA: every hard part and the small tools you need to put it together. The orange parts need a brim. **PLA**, tree supports, build plate only, 8 mm brim on the six orange parts, 9 h 35, 149 g.](../pictures/3_dart_test_build_PLA.jpg "105 mm")
+![The whole test dart on one plate, in cheap PLA: every hard part and the small tools you need to put it together. The orange parts need a brim. **PLA**, tree supports, build plate only, 8 mm brim on the six orange parts, 9 h 40, 150 g.](../pictures/3_dart_test_build_PLA.jpg "105 mm")
 
 ## 4 dart real black parts PPA-CF
 
-![The real dart: all the strong black parts on one plate. Only after the test build is good. **PPA-CF**, tree supports, build plate only, 8 mm brim on the two orange parts, dry filament, 6 h 30, 98 g.](../pictures/4_dart_real_black_parts_PPA-CF.jpg "103 mm")
+![The real dart: all the strong black parts on one plate. Only after the test build is good. **PPA-CF**, tree supports, build plate only, 8 mm brim on the two orange parts, dry filament, 6 h 35, 100 g.](../pictures/4_dart_real_black_parts_PPA-CF.jpg "103 mm")
 
 ## 5 dart real covers PETG
 

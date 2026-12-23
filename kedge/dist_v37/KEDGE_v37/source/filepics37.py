@@ -13,7 +13,7 @@ WORD = dict(frame="the frame (main body)", tail_plate="tail cover", deck="lower 
             cover_top="top cover", cover_belly="belly cover", hatch="lid", drill_leg_L="drill arm", drill_leg_R="drill arm", drill_leg_L_auger="left drill (1 dimple)",
             drill_leg_R_auger="right drill (2 dimples)", coupler_L="round shaft", coupler_R="round shaft", righting_leg="righting leg", leg_coupler_L="six-sided piece (2 are spares)",
             leg_coupler_R="six-sided piece (2 are spares)", leg_coupler_spare_1="six-sided piece (2 are spares)", leg_coupler_spare_2="six-sided piece (2 are spares)", nose="nose", cell_pad_1="battery clamp", cell_pad_2="battery clamp",
-            leg_plug_L="soft plug", leg_plug_R="soft plug", nut_gauge_L="nut gauges", nut_gauge_R="nut gauges", insert_wrench="insert wrench",
+            nut_gauge_L="nut gauges", nut_gauge_R="nut gauges", insert_wrench="insert wrench",
             tray_rack_1="racks for the trays", tray_rack_2="racks for the trays", line_threader_1="curved needles", line_threader_2="curved needles", paperclip_former="paperclip post", motor_gauge="motor gauge")
 TPUC, PLAC, CFC, PETGC = "#e0b040", "#c9ccd1", "#5a5f66", "#bcd3e6"
 ABOUT = {      # what it is | settings (tree supports: "build plate only" everywhere)
@@ -22,7 +22,7 @@ ABOUT = {      # what it is | settings (tree supports: "build plate only" everyw
     "0c_PLA_socket_test": ("One tiny block of the fit test. Only if you printed the fit test before 23 December: its square holes were too small then.", "no supports"),
     "E_PLA_augers": ("The two drills, for the garden test and for the real dart.", "tree supports, build plate only, 5 mm brim"),
     "T_PLA_test_build": ("The whole test dart on one plate, in cheap PLA: every hard part and the small tools you need to put it together. The orange parts need a brim.", "tree supports, build plate only, 8 mm brim on the six orange parts"),
-    "D_TPU_nose_clamps_plugs": ("The soft parts, for the test build and the real dart.", "no supports, slow"),
+    "D_TPU_nose_clamps": ("The soft parts, for the test build and the real dart.", "no supports, slow"),
     "A_PPA-CF_real": ("The real dart: all the strong black parts on one plate. Only after the test build is good.", "tree supports, build plate only, 8 mm brim on the two orange parts, dry filament"),
     "C_PETG_case": ("The real dart, the see-through covers.", "tree supports, build plate only, 8 mm brim on both covers"),
 }
@@ -35,7 +35,7 @@ def big_plate(key, fn, ms, col):
     """The one big plate: the whole 256 bed from high up, the parts that need a brim in orange, each word at its part's front edge."""
     BR = json.load(open(f"{PK}/plate_one_PLA.json"))["brim_mm"]; w, h = 1800, 1760
     SHORT = {"frame": "frame (main body)", "leg_carrier": "leg motor holder", "drill_leg_L_auger": "left drill", "drill_leg_R_auger": "right drill", "coupler_L": "shaft", "coupler_R": "shaft",
-             "leg_coupler_L": "", "leg_coupler_R": "small shafts", "leg_coupler_spare_1": "spare", "leg_coupler_spare_2": "spare", "cap_L": "hinge cap", "cap_R": "hinge cap", "nut_gauge_L": "nut gauge",
+             "leg_coupler_L": "", "leg_coupler_R": "small shafts", "leg_coupler_spare_1": "spare", "leg_coupler_spare_2": "spare", "cap_L": "hinge caps", "cap_R": "", "nut_gauge_L": "nut gauge",
              "nut_gauge_R": "nut gauge", "tray_rack_1": "tray rack", "tray_rack_2": "tray rack", "line_threader_1": "needles", "line_threader_2": ""}
     v = K.view(fn, (128, 124, 0), 760, -90, 74, w=w, h=h, shadow=200)
     bed = trimesh.creation.box((256, 256, 1)); bed.apply_translation([128, 128, -0.55])

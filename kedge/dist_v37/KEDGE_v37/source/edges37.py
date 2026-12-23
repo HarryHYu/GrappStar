@@ -19,7 +19,7 @@ X, Y = [1, 0, 0], [0, 1, 0]
 ORI = {"tail_plate": RM(-math.pi / 2, Y), "cover_top": RM(math.pi / 2, Y), "cover_belly": RM(math.pi / 2, Y), "nose": RM(-math.pi / 2, Y),
        "cap_L": RM(-math.pi / 2, X), "cap_R": RM(math.pi / 2, X), "drill_leg_L": RM(math.pi / 2, X), "drill_leg_R": RM(-math.pi / 2, X),
        "drill_leg_L_auger": RM(-math.pi / 2, Y), "drill_leg_R_auger": RM(-math.pi / 2, Y), "coupler_L": RM(math.pi, X), "coupler_R": RM(math.pi, X),
-       "leg_coupler_L": RM(math.pi, X), "leg_coupler_R": RM(math.pi, X), "leg_plug_L": RM(math.pi / 2, X), "leg_plug_R": RM(-math.pi / 2, X),
+       "leg_coupler_L": RM(math.pi, X), "leg_coupler_R": RM(math.pi, X),
        "righting_leg": RM(math.pi, X), "cell_pad_1": RM(-math.pi / 2, X), "cell_pad_2": RM(math.pi / 2, X)}
 def T_world(n):
     chain = []; q = PP[n]

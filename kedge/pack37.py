@@ -4,8 +4,8 @@ estimates, supports and a PRINT ORIENTATION TABLE (bed contact, overhangs: reach
 Everything prints at 100 % infill (Harry 20 Dec 2026), PLA included. Orientations (also in the generator's notes): frame belly down
 (8 mm brim: it stands on a 4.8 wide keel strip); tail cover on its inner face (the pusher face up); decks flat; the leg N20 holder
 upright on its flat bottom (the foot and the box share it); deploy lid on its flat underside; covers on their tail end; nose tip
-down; caps outer face down; arms on the head's inner (horn) face; augers on their base; couplers on their D flat; TPU leg plugs
-inner face down; righting leg upside down; TPU cell clamps on their inner face (base and blade share it). Bambu X2D, 256 x 256 bed.
+down; caps outer face down; arms on the head's inner (horn) face; augers on their base; couplers on their D flat;
+righting leg upside down; TPU cell clamps on their inner face (base and blade share it). Bambu X2D, 256 x 256 bed.
 Hours: volume / a material's average volumetric rate + 4 s a layer (PPA-CF 3.5 mm3/s, PETG 6, TPU 2, PLA 8, all 100 %): an
 estimate, the slicer decides. Supports (round 3): down-facing area steeper than 45 deg more than 0.5 above the bed, split by what is
 under it: the bed (a build-plate-only tree support reaches it) or the part (inside: short bridges <= 12 and ledges <= 2 print; the
@@ -22,14 +22,14 @@ ORI = {"frame": None, "tail_plate": RM(-math.pi / 2, Y), "leg_carrier": None, "d
        "cover_top": RM(math.pi / 2, Y), "cover_belly": RM(math.pi / 2, Y), "nose": RM(-math.pi / 2, Y),
        "cap_L": RM(-math.pi / 2, X), "cap_R": RM(math.pi / 2, X), "drill_leg_L": RM(math.pi / 2, X), "drill_leg_R": RM(-math.pi / 2, X),
        "drill_leg_L_auger": RM(-math.pi / 2, Y), "drill_leg_R_auger": RM(-math.pi / 2, Y), "coupler_L": RM(math.pi, X), "coupler_R": RM(math.pi, X),
-       "leg_coupler_L": RM(math.pi, X), "leg_coupler_R": RM(math.pi, X), "leg_plug_L": RM(math.pi / 2, X), "leg_plug_R": RM(-math.pi / 2, X),
+       "leg_coupler_L": RM(math.pi, X), "leg_coupler_R": RM(math.pi, X),
        "righting_leg": RM(math.pi, X), "cell_pad_1": RM(-math.pi / 2, X), "cell_pad_2": RM(math.pi / 2, X)}
 RATE = {"PPA-CF": 3.5, "PETG": 6.0, "TPU": 2.0, "PLA": 8.0}
 RHO = {"PPA-CF": 1.20, "PETG": 1.27, "TPU": 1.21, "PLA": 1.24}
 PLATES = [("A_PPA-CF_real", "PPA-CF", ["frame", "righting_leg", "tail_plate",          # round 4: the leg is PPA-CF; 23 Dec: Harry wants one plate, laid out by one_plate37.json
                                          "deck", "deck2", "leg_carrier", "drill_leg_L", "drill_leg_R", "cap_L", "cap_R", "coupler_L", "coupler_R",
                                          "leg_coupler_L", "leg_coupler_R"]),
-          ("C_PETG_case", "PETG", ["cover_belly", "cover_top", "hatch"]), ("D_TPU_nose_clamps_plugs", "TPU", ["nose", "cell_pad_1", "cell_pad_2", "leg_plug_L", "leg_plug_R"]),
+          ("C_PETG_case", "PETG", ["cover_belly", "cover_top", "hatch"]), ("D_TPU_nose_clamps", "TPU", ["nose", "cell_pad_1", "cell_pad_2"]),
           ("E_PLA_augers", "PLA", ["drill_leg_L_auger", "drill_leg_R_auger"])]
 rep = dict(printer="Bambu X2D (256 x 256 bed assumed)", infill="100 % for every part and material (Harry 20 Dec 2026)", notes=__doc__.split("\n")[1:], parts={}, plates={})
 def place(MS, names, bed=250.0, gap=6.0):

@@ -701,7 +701,7 @@ null,
 ]
 ],
 [
-"c16_leg_plug",
+"c16_leg_coupler_groove",
 0,
 0,
 [
@@ -719,14 +719,13 @@ null,
 0,
 [
 "frame",
-"leg_plug_L",
 "leg_coupler_L",
 "righting_leg",
 "cover_top"
 ]
 ],
 [
-"c17_leg_plug_section_x33",
+"c17_cap_finger_section_x33",
 0,
 0,
 [
@@ -744,7 +743,7 @@ null,
 0,
 [
 "frame",
-"leg_plug_L",
+"cap_L",
 "leg_coupler_L",
 "righting_leg",
 "n20_leg",
@@ -1038,7 +1037,7 @@ null,
 "leg_coupler_L",
 "leg_shaft",
 "n20_leg",
-"leg_plug_L"
+"cap_L"
 ]
 ],
 [
@@ -1251,7 +1250,7 @@ null,
 0,
 [
 "frame",
-"leg_plug_L",
+"leg_coupler_L",
 "coupler_L",
 "drill_leg_L",
 "inserts"

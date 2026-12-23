@@ -29,7 +29,7 @@ def at(m, x=0, y=0, z=0, rx=0, ry=0, rz=0):
 # the letters on the plate -------------------------------------------------------------------------------------------------------------------
 LET = {"bar_A_B_C": "A B C", "bar_B_C_vertical": "B C", "pin_D9": "pin A B", "pin_D6": "pin A B", "bar_D_well": "D", "bar_D_can_tube": "D", "plug_12x10": "D",
        "bar_E_tray": "E", "bar_E_hook": "E", "strip_1p2": "E", "hook": "E", "F_spigot_1": "F", "F_spigot_2": "F", "F_spigot_3": "F", "G_stub_1": "G", "G_stub_2": "G",
-       "G_ring_1": "G", "G_ring_2": "G", "bar_H_press": "H", "bar_M_socket": "M", "bar_I_plug_bores": "I", "bar_J_snug": "J", "wall_K_lead_grip": "K", "motor_gauge": "L",
+       "G_ring_1": "G", "G_ring_2": "G", "bar_H_press": "H", "bar_M_socket": "M", "bar_J_snug": "J", "wall_K_lead_grip": "K", "motor_gauge": "L",
        "nut_gauge_L": "tool 1", "nut_gauge_R": "tool 2", "insert_wrench": "tool 3", "paperclip_former": "tool 4", "line_threader_1": "tool 5", "line_threader_2": "tool 5", "tray_rack_1": "tool 6", "tray_rack_2": "tool 6"}
 MALE = ("pin_D9", "pin_D6", "plug_12x10", "strip_1p2", "hook")
 
@@ -48,7 +48,7 @@ def plate_shot(name, fn, letters, w):
     return fn
 
 P0 = plate_shot("0_PLA_fit_coupon", f"{IMG}/plate0.jpg", LET, 1500)
-P0b = plate_shot("0b_TPU_fit_coupon_rings", f"{IMG}/plate0b.jpg", {**{f"F_tpu_ring_{i}": "F" for i in (1, 2, 3)}, **{f"I_tpu_plug_{i}": "I" for i in (1, 2, 3)}}, 1100)
+P0b = plate_shot("0b_TPU_fit_coupon_rings", f"{IMG}/plate0b.jpg", {f"F_tpu_ring_{i}": "F" for i in (1, 2, 3)}, 1100)
 
 # the close-ups: the two halves of a test, apart ----------------------------------------------------------------------------------------------
 PJ = json.load(open(f"{OUT}/parts.json"))
@@ -138,16 +138,15 @@ bl = [
  ("h", "H and M: things that must hold by themselves"),
  ("img", f"{IMG}/H.jpg", 110, None),
  ("p", "**H.** The shaft of a right-angle motor, and the capacitor (the small round can with two legs). **Good:** pushes in by hand and does not fall out when you shake it. Two answers. **M.** The white two-pin socket, its pins first, until 1 mm of it still stands out. **Good:** goes in by hand and does not wobble. It may slide out again: in the dart the tail cover holds it."),
- ("h", "F, G and I: with the TPU pieces and a paperclip"),
+ ("h", "F and G: with the TPU pieces and a paperclip"),
  ("img", f"{IMG}/FG.jpg", 150, None),
  ("n", ["**F.** Push each soft ring over the hard ring with the same number of notches. **Good:** it clicks, holds when you pull a little, comes off with a firm pull. This is how the nose stays on.",
         "**G.** Slide a thin ring over the round stub with the same notches, the ring's notched side away from the plate. Straighten a normal paperclip, bend it round a marker pen, round its tip, and push it through the "
-        "hole in the ring's side and on round the groove inside. **Good:** the wire goes about three quarters of the way round, the ring still turns freely and does not come off when you pull hard. This holds the drills on.",
-        "**I.** Push the three small soft plugs into the three holes of block I (same notches, flat side to flat side). **Good:** stays in when shaken; screw an M3 screw a few turns into it and it pulls out."]),
+        "hole in the ring's side and on round the groove inside. **Good:** the wire goes about three quarters of the way round, the ring still turns freely and does not come off when you pull hard. This holds the drills on."]),
  ("h", "Your answers"),
  ("t", [["Test", "Best size (1, 2 or 3 notches)", "Anything odd"]] + [[t, "", ""] for t in (
         "L  motor in the tower (yes / no)", "A  thick pin / six sided pin", "B  thick pin / six sided pin", "C  long bar / short plate; insert: width, length", "D  block / drill motor", "E  strip / hook",
-        "F  nose rings", "G  paperclip (1 or 2)", "H  shaft / capacitor", "M  white socket", "I  soft plugs", "J  thin shaft", "K  wires")], [62, 56, 56]),
+        "F  nose rings", "G  paperclip (1 or 2)", "H  shaft / capacitor", "M  white socket", "J  thin shaft", "K  wires")], [62, 56, 56]),
  ("p", "Send a photo of this table, or just type the letters and numbers. If you only have ten minutes: do L, A, B, D and J."),
  ("h", "The tools on this plate (keep them)"),
  ("n", ["**Tools 1 and 2, nut gauges** (flat blocks with a slot, one notch and two notches): they set how far the nut sits on each drill motor's long thread.",

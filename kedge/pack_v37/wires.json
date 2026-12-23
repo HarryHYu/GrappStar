@@ -54,7 +54,7 @@
      -6.5
     ]
    ],
-   "path_mm": 12.4
+   "path_mm": 10.2
   },
   {
    "n": 3,
@@ -62,7 +62,7 @@
    "to": "BMS B+",
    "col": "red",
    "g": "22 AWG",
-   "len": 70,
+   "len": 75,
    "note": "out the rear bulkhead's left window, forward beside cell 2",
    "route": [
     "plate",
@@ -82,7 +82,7 @@
      -4.0
     ]
    ],
-   "path_mm": 37.2
+   "path_mm": 41.0
   },
   {
    "n": 4,
@@ -110,7 +110,7 @@
      -14.75
     ]
    ],
-   "path_mm": 103.9
+   "path_mm": 101.9
   },
   {
    "n": 5,
@@ -118,7 +118,7 @@
    "to": "Charge socket pin 2 (JST-XH 3-pin, right, tail face)",
    "col": "white",
    "g": "26 AWG",
-   "len": 190,
+   "len": 90,
    "note": "",
    "route": [
     "bms_r",
@@ -138,7 +138,7 @@
      -12.25
     ]
    ],
-   "path_mm": 149.9
+   "path_mm": 57.3
   },
   {
    "n": 6,
@@ -146,7 +146,7 @@
    "to": "Charge socket pin 3 (JST-XH 3-pin, right, tail face)",
    "col": "red",
    "g": "26 AWG",
-   "len": 195,
+   "len": 85,
    "note": "",
    "route": [
     "bms_r",
@@ -166,7 +166,7 @@
      -9.75
     ]
    ],
-   "path_mm": 151.1
+   "path_mm": 52.9
   },
   {
    "n": 7,
@@ -194,7 +194,7 @@
      -14.75
     ]
    ],
-   "path_mm": 44.5
+   "path_mm": 43.9
   },
   {
    "n": 8,
@@ -224,7 +224,7 @@
      10.6
     ]
    ],
-   "path_mm": 121.2
+   "path_mm": 121.5
   },
   {
    "n": 9,
@@ -1362,7 +1362,7 @@
      10.6
     ]
    ],
-   "path_mm": 32.7
+   "path_mm": 33.0
   },
   {
    "n": 48,

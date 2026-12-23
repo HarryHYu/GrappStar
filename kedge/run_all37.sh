@@ -10,7 +10,7 @@ need() { while [ "$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)" 
 [ -n "$SKIP_GEN" ] || STEP=1 KV=v37 timeout 6000 $PY kedge_v37.py out37 > out37.gen.log 2>&1 || { tail -20 out37.gen.log; exit 1; }
 grep -E "wt=False|WARNING cut|WARNING mesh|chamfer skipped|fillet skipped|REJECTED" out37.gen.log && exit 1 || true
 $PY meshes.py out37 > /dev/null
-timeout 7200 $PY check37.py out37 --step 1 --slides > out37.check.log 2>&1 || true; tail -1 out37.check.log
+timeout 7200 $PY check37.py out37 --step 1 --slides --jobs 4 > out37.check.log 2>&1 || true; tail -1 out37.check.log
 grep -q "CHECK CLEAN" out37.check.log || { echo "check37 not clean"; exit 1; }
 $PY threader37.py out37 > out37.threader.log 2>&1 || { tail -5 out37.threader.log; echo "line threader blocked"; exit 1; }; tail -1 out37.threader.log
 $PY mass37.py out37 > /dev/null; mkdir -p phys37; timeout 7200 $PY legfe37.py out37 phys37 > phys37/legfe37.log 2>&1 || { tail -5 phys37/legfe37.log; exit 1; }

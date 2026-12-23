@@ -78,8 +78,8 @@ P["14"] = pic("14", [], [("drill_leg_L", (0, 0, 0), "#a5adb6"), ("drill_leg_L_mo
                 ("drill", (220, 560), (205, 34, 11)), ("bent paperclip", (420, 60), tuple(M("drill_leg_L_wire").centroid + np.array([100, 0, 26])))], h=700)
 POD = lambda s: fam(s)
 cL, cR = screw_near((40, 30, 9)), screw_near((40, -30, 9))
-P["15a"] = pic("15a", IN + POD("R") + ["cap_R"], [(n, (0, 30, 0), NEW if n == "drill_leg_L" else NEW2 if "auger" in n else "#8f979f") for n in POD("L")] + [("cap_L", (0, 56, 0)), (cL, (0, 80, 0), "#8f979f")], (80, 24, 2), 380, 68, 26,
-               [((50, 92, 30), (50, 64, 30))], [("the arm slides onto the round shaft", (300, 80), (56, 58, 16)), ("cap", (900, 560), (42, 92, 11)), ("1 screw", (1000, 660), tuple(cL.centroid + np.array([0, 80, 0])))])
+P["15a"] = pic("15a", IN + POD("R") + ["cap_R"], [(n, (0, 30, 0), NEW if n == "drill_leg_L" else NEW2 if "auger" in n else "#8f979f") for n in POD("L")] + [("cap_L", (0, 62, 0)), (cL, (0, 84, 0), "#8f979f")], (80, 28, 2), 390, 60, 26,
+               [((70, 96, 30), (70, 72, 30))], [("the arm slides onto the round shaft", (300, 80), (56, 58, 16)), ("cap", (930, 90), (46, 91, 13)), ("1 screw", (980, 660), tuple(cL.centroid + np.array([0, 84, 0])))])
 IN += POD("L") + POD("R") + ["cap_L", "cap_R"]
 LD = ["drill_lead_L", "drill_lead_R", "drill_lead_L_span", "drill_lead_R_span"]
 P["15b"] = pic("15b", IN, [(n, (0, 0, 0), "#d0021b") for n in LD], (80, 4, 12), 170, 62, 44, (),
@@ -96,12 +96,14 @@ sL, sR = screw_near((158, 14.85, 3.4)), screw_near((158, -14.85, 3.4))
 P["19"] = pic("19", IN + ["tow_line"], [("tail_plate", (24, 0, 0)), (sL, (46, 0, 0), "#8f979f"), (sR, (46, 0, 0), "#8f979f")], (158, 0, 0), 230, 34, 20, [((206, 0, 16), (190, 0, 16))],
               [("2 screws", (980, 560), tuple(sL.centroid + np.array([46, 0, 0]))), ("rope out of the middle slot", (280, 690), (190, 1.5, -3))])
 IN += ["tail_plate"]
-P["20a"] = pic("20a", IN + ["leg_plug_R"], [("righting_leg", (0, 0, 24))], (85, 0, 14), 340, 58, 34, [((60, 0, 60), (60, 0, 44))], [("the leg, from above", (900, 70), (70, 0, 44))])
-cp, pg = M("leg_coupler_L"), M("leg_plug_L")
-P["20b"] = pic("20b", IN + ["righting_leg"], [(cp, (0, 6.6, 20)), (pg, (0, 6.6, 34), NEW2)], (36, 6, 18), 130, 66, 42,
-               [((33, 27, 40), (33, 27, 24)), ((33, 32, 15), (33, 24, 15))], [("small six-sided piece first", (240, 130), tuple(cp.centroid + np.array([0, 6.6, 20]))), ("then the soft plug", (420, 40), tuple(pg.centroid + np.array([0, 6.6, 34]))),
-                                                                          ("1 down, 2 in", (1080, 330), (33, 27, 32))])
-IN += ["righting_leg", "leg_coupler_L", "leg_coupler_R", "leg_plug_L", "leg_plug_R"]
+P["20a"] = pic("20a", IN, [("righting_leg", (0, 0, 24))], (85, 0, 14), 340, 58, 34, [((60, 0, 60), (60, 0, 44))], [("the leg, from above", (900, 70), (70, 0, 44))])
+cp = M("leg_coupler_L")
+OFFL = [n for n in IN if n != "cap_L"]
+P["20b"] = pic("20b", OFFL + ["righting_leg"], [(cp, (0, 24, 0))], (38, 10, 12), 150, 66, 34,
+               [((33, 52, 14.5), (33, 43, 14.5))], [("small six-sided piece", (300, 60), tuple(cp.centroid + np.array([0, 24, 0]))), ("straight in through this groove", (840, 60), (33, 20, 15))])
+P["20c"] = pic("20c", OFFL + ["righting_leg", "leg_coupler_L", "leg_coupler_R", "leg_shaft"], [("cap_L", (0, 26, 0)), (cL, (0, 46, 0), "#8f979f")], (42, 14, 8), 190, 52, 30,
+               [((66, 66, 6), (66, 48, 6))], [("cap", (930, 90), (46, 55, 13)), ("its finger goes into the groove", (260, 60), (33, 40, 15)), ("1 screw", (820, 700), tuple(cL.centroid + np.array([0, 46, 0])))])
+IN += ["righting_leg", "leg_coupler_L", "leg_coupler_R"]
 P["21"] = pic("21", IN, [("nose", (-34, 0, 0)), ("camera", (-16, 0, 0), "#4f8fd0")], (52, 0, 0), 330, 128, 20, [((-30, 0, 24), (-8, 0, 24))], [("soft nose, clicks on", (900, 80), (-26, 0, 12)), ("camera (later)", (900, 700), (0, 0, -8))], r=1.2)
 IN += ["nose", "screws", "tow_line", "jst_plug"]
 P["22a"] = pic("22a", IN, [], (80, 0, 2), 330, 128, 24, h=600)
@@ -110,7 +112,7 @@ def moved(n):
     q = PJ[PJ[n]["parent"]] if PJ[n].get("parent") else PJ[n]; a = max(q["deg"], key=abs); return turned(M(n), q["pos"], a, q.get("sgn", 1))
 P["22b"] = pic("22b", DEP, [(moved(n), (0, 0, 0), COL.get(n, "#ef8f3a" if "auger" in n else "#a5adb6")) for n in IN if n not in DEP], (62, 0, -6), 400, 128, 16, h=640)
 
-T, Dp = (SL[k] for k in ("T_PLA_test_build", "D_TPU_nose_clamps_plugs"))
+T, Dp = (SL[k] for k in ("T_PLA_test_build", "D_TPU_nose_clamps"))
 hm = lambda h: "%d h %02d min" % (int(h + 1 / 120), round((h + 1 / 120) % 1 * 60 // 5 * 5)) if h >= 1 else "%d min" % (round(h * 12) * 5)
 def step(n, title, img, w, txt): return [("h", f"{n}  {title}")] + ([("img", P[i], w_, None) for i, w_ in ([(img, w)] if isinstance(img, str) else img)] if img else []) + [("p", txt)]
 bl = [
@@ -135,12 +137,12 @@ bl = [
  *step(13, "Two round shafts (test and real)", "13", 112, "They are the same part. Push them onto the motor's shaft from both sides at the same time, flat side up."),
  *step(14, "The two drills, on the table (test and real)", "14", 140, "**One small dimple on the drill's thick end is the LEFT drill, two dimples the RIGHT one.** Real build: cut and fold the motor's two metal tabs, push the wires down through the hole in the arm and solder them on, then mark them with a pen (the run sheet has the lengths). "
        "Left drill: nut first, then the insert screwed tight against it. Right drill: insert first, then the nut (the gauges, tools 1 and 2, set how far). Motor into the arm, back end first. Drill over it. The bent paperclip goes in through the small hole near the drill's thick end and round inside: now the drill turns but cannot come off."),
- *step(15, "Drills onto the dart (test and real)", [("15a", 128), ("15b", 112)], None, "The arm onto the round shaft, cap over it, one screw. Real build: the two wires first go in from outside through the narrow upright slot, one above the other. From inside pull each one until its pen mark sits at the slot. Then lay the spare loop, solder them on the upper tray's rear small board and test that both drills turn the right way."),
+ *step(15, "Drills onto the dart (test and real)", [("15a", 128), ("15b", 112)], None, "The arm onto the round shaft, then its cap (the long finger goes into the empty groove) and one screw. Real build: the two wires first go in from outside through the narrow upright slot, one above the other. From inside pull each one until its pen mark sits at the slot. Then lay the spare loop, solder them on the upper tray's rear small board and test that both drills turn the right way."),
  *step(16, "Lid (test and real)", "16", 112, "Down first, then 4 mm forward. If it does not go down, a flat side is not looking up."),
  *step(17, "Covers (test and real)", "17", 140, "Both slide on from the tail along the rails, the belly cover first."),
  *step(18, "Rope (test and real)", "18", 100, "Seen from above, cut open. The rope goes in at one hole, round the thick post that is part of the frame, and out at the other hole. Pull it through with a half ring bent from a paperclip (tool 4)."),
  *step(19, "Tail cover (test and real)", "19", 118, "Both rope ends through the slot in the middle, cover on, two screws. Then tie the rope to itself close behind the dart. In the test build pull no more than 4 kg."),
- *step(20, "Righting leg (test and real)", [("20a", 118), ("20b", 118)], None, "Leg down into its groove. Then on each side the small six-sided piece: from above into the open groove, then inward through the leg onto the motor's shaft. Rock the leg a little until it slips on. Then the soft plug the same way."),
+ *step(20, "Righting leg (test and real)", [("20a", 118), ("20b", 112), ("20c", 118)], None, "Leg down into its groove. Then one side after the other: take that cap off again (one screw). Push the small six-sided piece straight in from the side, through the leg and onto the motor's shaft (screw an M3 screw a few turns into its end as a handle). Rock the leg a little until it slips on. Cap back on: its long finger now stands behind the small piece, so the one screw holds both the drill arm and the leg."),
  *step(21, "Nose (test and real)", "21", 112, "Push it on until it clicks."),
  ("h", "22  Done"),
  ("img", P["22a"], 118, "Folded, as it flies."), ("img", P["22b"], 118, "On the ground: the leg has turned it over, the drills are down."),

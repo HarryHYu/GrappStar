@@ -2,28 +2,28 @@
  "cap_L": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 0.647,
+  "volume_cm3": 1.115,
   "stl_diff_pct": 0.03,
-  "chamfers_mm3": 3.5
+  "chamfers_mm3": 0.0
  },
  "cap_R": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 0.647,
+  "volume_cm3": 1.115,
   "stl_diff_pct": 0.03,
-  "chamfers_mm3": 3.5
+  "chamfers_mm3": 0.0
  },
  "cell_pad_1": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 0.201,
+  "volume_cm3": 0.188,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
  "cell_pad_2": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 0.201,
+  "volume_cm3": 0.188,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
@@ -100,9 +100,9 @@
  "frame": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 41.005,
+  "volume_cm3": 40.956,
   "stl_diff_pct": 0.02,
-  "chamfers_mm3": 116.85
+  "chamfers_mm3": 113.95
  },
  "hatch": {
   "valid": true,
@@ -149,9 +149,9 @@
  "nose": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 5.381,
+  "volume_cm3": 5.389,
   "stl_diff_pct": 0.27,
-  "chamfers_mm3": 19.44
+  "chamfers_mm3": 19.53
  },
  "righting_leg": {
   "valid": true,

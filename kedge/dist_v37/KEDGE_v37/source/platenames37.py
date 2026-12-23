@@ -6,7 +6,7 @@ FILES = {
     "0c_PLA_socket_test": "1_dart_fit_test_socket_piece_only_PLA",
     "E_PLA_augers": "2_dart_drills_PLA",
     "T_PLA_test_build": "3_dart_test_build_PLA",
-    "D_TPU_nose_clamps_plugs": "3_dart_soft_parts_TPU",
+    "D_TPU_nose_clamps": "3_dart_soft_parts_TPU",
     "A_PPA-CF_real": "4_dart_real_black_parts_PPA-CF",
     "C_PETG_case": "5_dart_real_covers_PETG",
 }

@@ -1,4 +1,4 @@
-# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = v37 round 8)
+# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = v37 round 9)
 
 Read this whole file first. It is everything known about the project from the cloud session (1-2 Nov 2026).
 Older full handover (v26, bench history, v26 source) is in `HANDOVER_v26_original.md`. Original caliper PDF with
@@ -166,8 +166,8 @@ v37 (20 Dec 2026, dart-v1) = v36 rebuilt from Harry's PLA fit test (findings 1 t
 Running handover and every decision: kedge/V37_PROGRESS.md; base side: kedge/V37_LAUNCH_INTERFACE.md. Layout unchanged (front-hinged
 pods raked back, sharp drills, one deploy N20 on the two-sided axle with hard stops, righting leg, PPA-CF frame, PETG covers, TPU nose,
 160 long). Everything prints at 100 % infill (PLA too); mass and CG use that.
-FITS: one table FIT in the generator (slide 0.30 a side, run 0.40, key 0.20, press 0.05, grip 0.15 (TPU in PPA-CF), pocket 0.30, box 0.20,
-stop 0.15, snap 0.45, wire 0.15;
+FITS: one table FIT in the generator (slide 0.30 a side, run 0.40, key 0.20, press 0.05, pocket 0.30, box 0.20,
+stop 0.15, snap 0.60, wire 0.15;
 KOV_FIT='{"run": 0.5}' changes one). Fit coupon (coupon37.py: plate 0 in PLA, about 1 h, plus three TPU rings) tries each at three
 sizes: the run sheet's step 0.
 HOLDS: leg N20 holder snug in a filled front block, one M3 x 8 up through its front foot into an insert, flat print bottom. Deploy N20:
@@ -176,7 +176,7 @@ box, lid tongues 2.05 x 1.6 printed flat; the top cover's hooks start 0.15 behin
 back). Decks: deck 2 on 1.2 ledges under 1.2 lips with a wedge seat at the front (slot 1.6 -> 1.1 over 2 mm, round 3: was 6), 1.6 short
 of the tail cover, its tail tongues THROUGH the cover; deck 1 0.3 under the rail lips (the TPU clamps push it up against them), its front
 tongue in the bulkhead slot, its tail tongues in pockets in the tail cover; deck 2 at z 9.2 (round 3: 0.1 up, clear of the VTX and BNO085 with deck 1 pushed up). Cells: two TPU clamps (cell_pad_1/2, blade 1.8 x 20, about 7 N each) in seats on the rails under deck 1. Nose: a TPU bead
-snaps into a 0.45 groove round the frame's seat at x 18.9. Drill motors: a Ø2 post on the arm's end wall takes out the 1.2 back play.
+snaps into a 0.60 groove round the frame's seat at x 18.9. Drill motors: a Ø2 post on the arm's end wall takes out the 1.2 back play.
 DRILL DRIVE (round 3): ONE M3 nut on the motor's shaft drives a 5.0 long hex pocket (1.2 float each way), an M3 x 4 x 5 brass insert
 screwed on cold against it is its jam nut (Harry has 2 nuts; no buying), on the side drilling pushes the nut into (right drill: gearbox
 side; left drill: tip side, in a Ø5.0 bore past the hex); the shaft in a Ø3.1 clearance bore: torque only through the nut, push on the
@@ -216,7 +216,7 @@ stub socket on the steel N20 stub SF 0.91 frictionless / 1.45 with friction (0.6
 coupler torsion 2.09 (1.49); cheek bearing 3.72 (2.66); cheek ring 2.63 (1.88). At a hard landing the coupler's socket rounds out first
 (0.1 g PPA-CF, plate B), not the motor. Bench: run sheet section 9, 0.5 kg on the pad.
 TAKING APART (round 4 order): no glue anywhere; 5 screws, 5 heat-set inserts (holes Ø4.0 x 6). Line, tail cover (it locks the covers), belly
-cover; TPU leg plugs and the leg couplers (snug on the stubs, round 4) come out together with an M3 x 8 pulled (stop turning when it
+cover; the leg couplers (snug on the stubs, round 4; round 9: behind the pod caps' fingers, caps off first) come out with an M3 x 8 pulled (stop turning when it
 bottoms on the stub); the leg turns free by hand: lift it, top cover off under it, leg down, holder screw out: the holder and leg N20
 drop out (slots in the leg cheeks), the leg lifts off. Run sheet section 5.
 WIRING: a lead passage takes both worm motor leads up behind the holder and over the belly cover's hooks (in v36 they ran beside the
@@ -226,7 +226,7 @@ the swing, 0.44 clear), a 35 mm service loop inside the bay laid before the cove
 swing). JST headers press into pockets on the tail bay floor, the tail cover's 0.5 lip holds them (latch side down).
 FOUND AND FIXED (also in v36): the far-rest flute cut the frame's nose seat open at the top (x 15 to 20), so the nose's inside round the
 camera was open to the outside with the leg folded: the seat is now solid under the flute.
-THIN SPOTS: keel 1.2, holder walls 1.2, leg plug Ø6.4 D disc (flat at z 16.78, 1.2), horn band 5.35; the new wall check (walls37.py,
+THIN SPOTS: keel 1.2, holder walls 1.2, horn band 5.35; the new wall check (walls37.py,
 ball opening D 1.2) and sharp-edge scan (edges37.py: corners of the folded dart's outer shape a 4 mm ball touches, joint lines excluded,
 judged over 0.3 mm) drove the rest.
 OUTER EDGES (round 2): every edge the scan lists (edges_fix37.json, merged from scans by merge_edges37.py) gets a 0.6 x 45 deg chamfer (0.4
@@ -309,6 +309,15 @@ PRINT FILES HAVE PLAIN NAMES (platenames37.py; the letters 0, T, U, A to E above
 Results: check37 CLEAN at 1 deg with every slide; threader37 clear (0.246 / 0.069); all 47 wires at once OK, wire room 3.97; mass 254.3 g, CG folded x 82.46, z +1.31; ALL STEP VALID;
 walls frame 59.5 mm3 (two 1.1 walls outside the plug sockets, no load); edges frame 95.2 mm; launcher_fit on base D57 FITS; flight nose first at the 34 deg rail at every speed;
 righting / tow 170/170, deploy worm 0.00 N m; hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips.
+Round 9 (out37, 23 Dec Sydney, final; in full in V37_PROGRESS.md; where anything above differs, this wins). Harry on the TPU leg plugs: "looks like it's just gonna fall out ... u can't expect
+perfect fit and perfect print and everything to stay"; "i can also just heatsink and screw stuff into place". RULE FROM THIS: nothing that must stay is held by a tight fit alone; a screw, an insert or a trapped
+shape holds it. The TPU LEG PLUGS ARE GONE: each pod cap (its one M3 x 8) has a solid 6 x 4.7 finger that ends 0.30 outside the leg coupler, 0.3 of air all round, in a plain U groove of the front block. Build
+order: caps on with the pods; at the leg step one cap at a time off, coupler straight in from the side, cap back on. Cell clamps: blade 0.80 into the cell, 1.5 thick (about 6 N, 3 N left with 0.4 of print error).
+Nose bead 0.60 deep (FIT snap 0.60). Fit test: row F 0.45 / 0.60 / 0.75, no row I. check37.py --jobs 4 shares the same checks over four cores (report compared with the one-core run: the same).
+Results: check37 CLEAN at 1 deg with every slide (stops deploy +2.5 deg 38.0 mm3, fold -3 deg 9.2, leg rest +2 deg 93.5, leg fold -2 deg 588; the leg goes in past the caps' fingers with 0.85 of room);
+threader37 clear (0.246 / 0.069); all 47 wires at once OK, wire room 3.99; mass 255.1 g, CG folded x 82.29, z +1.36; ALL STEP VALID; walls as round 8 (frame 59.5 mm3, caps, clamps and nose 0); calc37 as
+round 8; launcher_fit FITS (only the wanted touch on the seated lever's nub, 3.3 mm3); flight nose first at the 34 deg rail at every speed (worst 34 deg with 2 springs, 0.25 N); righting / tow 170/170, deploy worm
+0.00 N m; hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. Slices: fit test 3.5 h, soft rings 0.3, test build 9.7 h / 150 g, soft parts 0.6, black parts 6.6 h / 100 g, covers 1.6, drills 1.3.
 Open: the Ø6 leg couplers at a hard landing (24 MPa across layers, bench test B2), the deploy N20 has no screwed hold-down, the remaining
 outer corners (V37_PROGRESS.md lists them by cluster), the auger's lock wire mouth is a 30 deg feather (PLA), the line on printed
 PPA-CF (polish the tunnel once, watch the line), the leg couplers' D sockets on the N20's Ø3 stub (SF 0.9 frictionless / 1.45 with friction at the held

@@ -3,7 +3,7 @@ chamfer list edges_fix37.json (a union over the runs, so the edges fixed last ti
 import sys, json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); FX = os.path.join(HERE, "edges_fix37.json")
 OUT = sys.argv[1]; only = sys.argv[2].split(",") if len(sys.argv) > 2 else None
-SKIP = ("drill_leg_L_auger", "drill_leg_R_auger", "leg_plug_L", "leg_plug_R")   # the thread crests and points are sharp on purpose; the TPU plugs: chamfers made knives there
+SKIP = ("drill_leg_L_auger", "drill_leg_R_auger")   # the thread crests and points are sharp on purpose
 # spots the chamfers only chew up (part frame: centre, radius): small clean notches whose facets are narrower than the chamfer (round 6)
 SKIP_ZONES = {"frame": [z for y in (1, -1) for z in (((42.0, y * 19.4, 2.2), 3.2), ((31.0, y * 18.4, 11.2), 2.4), ((58.7, y * 12.8, 17.0), 1.3))]}   # (roundoff37 rounds these instead)
 def skipped(n, seg):

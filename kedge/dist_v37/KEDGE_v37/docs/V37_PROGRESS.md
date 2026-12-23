@@ -737,3 +737,17 @@ Bench step 3b now asks 0.45 N m a pod, never the old 2.1 N m on one pod (it woul
   brims, 7 mm between parts without; front left corner free). Six parts get the same 8 mm brim. Sliced: 9.6 h, 149 g (all parts with a brim), no paths of two parts touch.
 - `4_dart_real_black_parts_PPA-CF`: the frame, the leg and the small PPA-CF parts on one plate, the same places (6.6 h, 98 g). `5_dart_real_covers_PETG` was 6.
 - The soft parts stay a file of their own: the X2D's second nozzle cannot print TPU (press reports), and TPU and PLA want different beds.
+
+## Round 9, 23 December 2026 (Harry on the soft plugs: "looks like it's just gonna fall out ... u can't expect perfect fit and perfect print"; "i can also just heatsink and screw stuff into place")
+
+He had printed nothing yet, so every file may change. Every part that stayed in by a tight fit alone was looked at again:
+
+- LEG COUPLERS: the TPU leg plugs (0.08 a side of squeeze: gone with any normal print error) are DELETED. A solid finger (6 x 4.7, 14 long) on each pod cap lies in the
+  front block's groove and ends 0.30 outside the coupler: the cap's own M3 x 8 in its insert keeps the coupler in. No new screw, two parts fewer. The groove is a plain U, 6.59 wide, open at
+  the top, so the coupler goes straight in from the side (or from above) and nothing has to snap. 0.3 of air all round the finger. The caps go on with the pods (their fingers in the still empty
+  grooves); at the leg step one cap at a time comes off, the coupler goes in, the cap goes back on (tape round the pods would have stopped the covers). Taking the leg off = the same. Cap outline 2.3 longer toward the nose; prints outer face down, finger up, no supports.
+- CELL CLAMPS (TPU): the cells were never held by them alone (deck 1 lies 0.07 over the cells, the clamps are boxed in by two stops, the rail and deck 1); they stop the rattle. Blade now 0.80
+  into the cell (was 0.45) and 1.5 thick (was 1.8): by hand (cantilever 3.8 long, TPU 26 MPa) 7 N/mm x 0.9 = about 6 N, 3 N left with 0.4 of print error (before: 11.5 N/mm x 0.5 = 6 N, about 1 N left).
+- NOSE: bead and groove 0.60 deep (was 0.45); fit test row F now tries 0.45 / 0.60 / 0.75. Row I of the fit test (soft plugs) is gone.
+- check37 follows the new order: leg couplers out sideways and upward with the caps off and the pods on, the caps slid on last with everything in.
+

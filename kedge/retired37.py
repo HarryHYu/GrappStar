@@ -10,7 +10,7 @@ RETIRED = [
     (r"\btwo jammed\b|jammed nuts|jammed together|two (M3 )?nuts (per|on each|jammed)|4 M3 nuts|run the second nut", "one nut + a brass insert as its jam nut"),
     (r"tail cover's two holes|its two Ø2\.6 holes", "the tail cover's window"), (r"looped round", "tied round the tie bar"),
     (r"\bØ7 D\b|\bØ7\b", "the deploy couplers are Ø9"), (r"\(CA\)|, CA\b|press fit, CA|\bCA glue", "no glue anywhere"),
-    (r"skin plug", "TPU leg plug"), (r"deck's ribs|cells? .{0,20}ribs", "TPU cell clamps"), (r"peg into", "the clamps sit on the rail face under deck 1"),
+    (r"skin plug|soft plug|leg plug|TPU plug|plug_L|plug_R", "the finger on the pod cap"), (r"deck's ribs|cells? .{0,20}ribs", "TPU cell clamps"), (r"peg into", "the clamps sit on the rail face under deck 1"),
     (r"four TPU cell clamps", "two clamps"), (r"held (in its well )?by the belly cover", "one M3 x 8 through the holder's foot"),
     (r"its two tongues close", "no tongues on the holder"), (r"blind Ø7\.2", "the cap's bore is Ø8.4"), (r"11\.65\.\.13\.15", "rails 11.15..13.15"),
     (r"head's outer face", "arms print on the head's inner (horn) face"), (r"x 59\.5, z 1[25]", "the lead slot x 60.45..61.45, z 13.5..15.9"),

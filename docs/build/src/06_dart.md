@@ -25,7 +25,7 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
 6. Both decks slide in from the tail together and the last joints are made (4.9, 4.10).
 7. **First power in the dart and the direction test of the two right-angle motors (4.11), then the flat sides of the motor stubs (4.12): lid, covers and tail cover are still
    off**, nothing is on the motor shafts. Then the two round shafts and the drills, their wires pulled in and soldered from above (4.13 to 4.15).
-8. Then close it: lid, covers, line, tail cover, leg, nose (4.16 to 4.22).
+8. Then close it: lid, covers, line, tail cover, leg (one pod cap at a time comes off for it and goes back on), nose (4.16 to 4.22).
 9. The rest of `BENCH_TEST.md` (below), then the pull test of the line and the drill bite test (run sheet section 9).
 
 Power loop plug OUT before any wire moves, before USB goes in, and whenever the dart is not being tested.

@@ -7,7 +7,7 @@ Every building step as a picture. Orange and yellow is what goes in now, the red
 | The files 3_dart_test_build (everything hard, one plate) and 3_dart_soft_parts. No wires, no electronics. It shows whether everything slides together and swings. | The files 4 and 5 (real parts), with the drills and the soft parts you already have. After the test build is good. All steps, with the wiring. |
 | Do the steps marked test, twice: first without the two right-angle motors, so the drills and the leg swing by hand, then with all four motors (no wires). | Do every step. 8, 10, 11 and 12 have no picture: they are soldering and switching on. |
 
-Printing: the test build takes 9 h 35 min, the soft parts 40 min. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools (they are on the test build's plate, and on the fit test's). No glue.
+Printing: the test build takes 9 h 40 min, the soft parts 35 min. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools (they are on the test build's plate, and on the fit test's). No glue.
 
 **Before you start:** all supports out of the frame (also under the two long lips inside, scrape them smooth: the trays slide there), the brim of both covers cut flush, the groove round each drill arm's tube clean.
 
@@ -71,7 +71,7 @@ They are the same part. Push them onto the motor's shaft from both sides at the 
 
 ![](../../out37/review/build/15b.jpg "112 mm")
 
-The arm onto the round shaft, cap over it, one screw. Real build: the two wires first go in from outside through the narrow upright slot, one above the other. From inside pull each one until its pen mark sits at the slot. Then lay the spare loop, solder them on the upper tray's rear small board and test that both drills turn the right way.
+The arm onto the round shaft, then its cap (the long finger goes into the empty groove) and one screw. Real build: the two wires first go in from outside through the narrow upright slot, one above the other. From inside pull each one until its pen mark sits at the slot. Then lay the spare loop, solder them on the upper tray's rear small board and test that both drills turn the right way.
 
 ## 16  Lid (test and real)
 
@@ -101,9 +101,11 @@ Both rope ends through the slot in the middle, cover on, two screws. Then tie th
 
 ![](../../out37/review/build/20a.jpg "118 mm")
 
-![](../../out37/review/build/20b.jpg "118 mm")
+![](../../out37/review/build/20b.jpg "112 mm")
 
-Leg down into its groove. Then on each side the small six-sided piece: from above into the open groove, then inward through the leg onto the motor's shaft. Rock the leg a little until it slips on. Then the soft plug the same way.
+![](../../out37/review/build/20c.jpg "118 mm")
+
+Leg down into its groove. Then one side after the other: take that cap off again (one screw). Push the small six-sided piece straight in from the side, through the leg and onto the motor's shaft (screw an M3 screw a few turns into its end as a handle). Rock the leg a little until it slips on. Cap back on: its long finger now stands behind the small piece, so the one screw holds both the drill arm and the leg.
 
 ## 21  Nose (test and real)
 

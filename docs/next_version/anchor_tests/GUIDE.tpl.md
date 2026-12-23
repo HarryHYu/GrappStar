@@ -44,19 +44,21 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 
 **Sticks and screws.** Hammer the sticks in upright, with the wood on top, down to the ring mark. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits between the ground and the head (7 mm). Do not wobble, do not turn back.
 
-<img src="img/how_upright.png" width="430" alt="A screw in the ground, the cord in its groove, the scale on a board">
+<img src="img/how_upright.png" width="395" alt="A screw in the ground, the cord in its groove, the scale on a board">
 
 **Plate.** Push the spade 8 cm straight down and rock it once. Thread the cord through both holes. Put the plate in, flat against the side you will pull to. Lay the cord in the slit. Tread the gap shut, the same way each time.
 
-<img src="img/how_plate.png" width="400" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
+<img src="img/how_plate.png" width="365" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
 
-**Ploughs.** One plough counts as one pull: the highest number in 60 cm.
+**Ploughs.** They need a free lane of 1.5 m. Lay sticks beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
 
 <img src="img/how_plough.png" width="385" alt="A plough with its point in the ground, pulled level">
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Lean the phone on something so that it films the scale and the piece together. Pull until the number falls clearly, or the piece has moved 5 cm (ploughs 60 cm). Take the **highest number in the film**. The scale's hold function often locks too early.
+**Reading the number.** Lean the phone on something so that it films the scale and the piece together. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early.
+
+This is the fair rule. The best plough we know (2025, by a university) was dragged 60 cm first and measured after that. Screws hold at once, ploughs hold late. Whoever tells only one of the two numbers cheats one side.
 
 ## 5. In which order, and how many
 
@@ -72,8 +74,7 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 - **Glasses on, for everyone.** A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
 - Never wrap the cord round your hand. Hold the scale's handle, gloves on.
 - One foot forward, one back, nothing behind you to fall over. Pull with the arms, not with your whole weight.
-- Feet away from spade and hammer. Points of the screws are sharp.
-- Ask first whose ground it is. Not where pipes, cables or hoses lie. Fill all holes afterwards.
+- Feet away from spade and hammer. The points are sharp. Ask first whose ground it is. Not where pipes, cables or hoses lie. Fill all holes afterwards.
 - **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". A limit is a result, not a failure.
 - Stop the day in a thunderstorm, or when rain starts: that is a new soil.
 
@@ -81,7 +82,7 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 
 ## 7. The prediction, made before the test
 
-**All calculated, nothing measured.** In kg on the scale, best guess in bold, likely range in brackets. For newtons multiply by 9.8.
+**All calculated, nothing measured.** In kg on the scale, best guess in bold, likely range in brackets. For newtons multiply by 9.8. **Sticks, screws and plate: first 5 cm. Ploughs: after 60 cm of dragging.**
 
 {{TABLE}}
 
@@ -92,7 +93,7 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 
 {{RATIOS}}
 
-**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. The plate: a wedge of soil in front of it for the best guess, Broms for the low end. The ploughs: the same wedge, and in dry sand also a scaled down pull that others measured with a 250 g plough (about 75 N). How deep a plough digs is only a guess, so its numbers are the weakest here.
+**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. The plate: a wedge of soil in front of it for the best guess, Broms for the low end. The ploughs: the same wedge, and in dry sand also a scaled down pull that others measured with a 250 g plough (average 75 N, five pulls of 58 to 90 N). How deep a plough digs is only a guess, so its numbers are the weakest here.
 
 **What would prove the sums wrong**
 
@@ -112,3 +113,34 @@ Do not change the prediction afterwards, not even if it looks silly.
 3. You get a chart with prediction and pulls side by side, and a text that says for every piece "inside the predicted range" or "SUMS WRONG". The picture shows **invented** numbers, only as an example.
 
 **What this test does not tell:** what the whole dart holds, what a bigger anchor holds, or what happens in another garden. It tells which shape is better in your soil, and how far our sums are off.
+
+<div class="pb"></div>
+
+## 9. One more hour: the two fork screws
+
+**Why:** one idea for the next dart is a fork of two long screws that pull themselves into the ground. Holding is not its problem, getting in is. This test can end the idea cheaply. Do it in **settled soil**.
+
+**Print:** LONG_SCREW_TEST_plate_PLA.3mf, a second small plate. About **{{HOURS2}} hours and {{GRAMS2}} g**, same settings, but **brim 8 mm**. They stand 19 cm high on a thin core: stay near for the last hour, and take them off by the head, not by the point.
+
+<img src="img/long_screws.png" width="560" alt="The right and the left long screw with depth marks">
+
+The dashed lines show where the ground is when the screw is that deep.
+
+**You need as well:** a kitchen scale, 50 g of coins, a pebble of 60 g, tape, and for step 3 **a steel rod 4 mm thick and 175 mm long or longer** (a thin steel tent peg or knitting needle may fit). Mark 30, 60, 90 and 120 mm from the point with a pen. The one marked RIGHT goes in clockwise, the one marked LEFT the other way round.
+
+**Step 1. Does it pull itself in?** Tape the coins on the head of one screw. Press it 30 mm in, upright. Let go. Now turn the head with your fingertips, 10 turns, and **do not press**. Measure how much deeper it went. Do the same from 60, 90 and 120 mm, each in fresh ground.
+
+**Step 2. Does tapping help?** Start again at 30 mm, coins off. Turn slowly, and three times in each turn let the pebble fall on the head from 7 cm. Count the taps until it is 90 mm deep. Stop at 100.
+
+**Step 3. Do two hold?** Turn both all the way in (the smooth neck ends at the ground), 30 mm apart, both leaning 20 degrees toward you. Push the steel rods into the holes in the heads. One loop of cord round both, right at the ground. Pull level, 1 cm every 2 seconds. **Stop at 4 kg. Without steel rods stop at 1.5 kg**, the plastic alone may snap at about 2 kg (calculated).
+
+| Step | Prediction (calculated or guessed, never tested) | Try 1 | Try 2 | Try 3 | The idea is dead if |
+|---|---|---|---|---|---|
+| 1, from 30 mm: mm deeper after 10 turns | nearly 0 | | | | |
+| 1, from 60 mm | nearly 0, perhaps a little | | | | |
+| 1, from 90 mm | begins to go in by itself (somewhere between 60 and 150 mm) | | | | |
+| 1, from 120 mm | goes in | | | | it does not go in by itself, **and** the thinner real screw on its steel rod does not either |
+| 2, taps from 30 to 90 mm | 25 to 60 | | | | more than 100 taps |
+| 3, highest pull of the pair in kg | 5.7 (3.5 to 11) for the whole fork, so you will probably stop at 4 | | | | under 2.5 kg, fully in, with the rods inside |
+
+This screw has a core of 8 mm, the real one 6. So it goes in worse: **a yes counts, a no needs a second try** with the thin one (`anchor_b/stl/thread_right.stl` on a 4 mm steel rod). Date, soil and weather: ____________________________________________

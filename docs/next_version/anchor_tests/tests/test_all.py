@@ -4,22 +4,39 @@ import pytest
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); sys.path.insert(0, K)
 import analyse as A
 P = json.load(open(K + "/prediction.json"))
-HEAD = "soil,round,piece,kg,end,note\n"
+HEAD = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n"
 def table(tmp_path, rows, head=HEAD): f = tmp_path / "t.csv"; f.write_text(head + "\n".join(rows)); return str(f)
-def pulls(kgs, end="out", piece="thick stick", soil="dug bed"): return [dict(round=i, soil=soil, piece=piece, kg=k, end=end, note="") for i, k in enumerate(kgs, 1)]
+def pulls(kgs, end="out", piece="thick stick", soil="dug bed"): return [dict(round=i, soil=soil, piece=piece, kg=k, first=k, late=0, end=end, note="") for i, k in enumerate(kgs, 1)]
 
 def test_invented_file_is_marked_everywhere(tmp_path):
     f = shutil.copy(H + "/INVENTED_pulls.csv", tmp_path / "x.csv"); A.main(str(f)); assert "INVENTED" in (tmp_path / "x_result.txt").read_text(); assert (tmp_path / "x_chart.png").stat().st_size > 20000
-def test_real_file_is_not_marked(tmp_path): assert A.read(table(tmp_path, ["dug bed,1,thick stick,2.0,out,"]))[1] is False
-def test_comma_as_decimal_point(tmp_path): assert A.read(table(tmp_path, ['dug bed,1,thick stick,"2,5",out,']))[0][0]["kg"] == 2.5
+def test_real_file_is_not_marked(tmp_path): assert A.read(table(tmp_path, ["dug bed,1,thick stick,2.0,,out,"]))[1] is False
+def test_comma_as_decimal_point(tmp_path): assert A.read(table(tmp_path, ['dug bed,1,thick stick,"2,5",,out,']))[0][0]["kg"] == 2.5
 def test_unused_lines_are_skipped(tmp_path): assert A.read(K + "/empty_table.csv")[0] == []
-@pytest.mark.parametrize("row", ["moon,1,plate,2,out,", "dug bed,1,spoon,2,out,", "dug bed,1,plate,200,out,", "dug bed,1,plate,2,maybe,", "dug bed,x,plate,2,out,", "dug bed,1,plate,,out,", "dug bed,1,plate,0,out,"])
+@pytest.mark.parametrize("row", ["moon,1,plate,2,,out,", "dug bed,1,spoon,2,,out,", "dug bed,1,plate,200,,out,", "dug bed,1,plate,2,,maybe,", "dug bed,x,plate,2,,out,", "dug bed,1,plate,,,out,", "dug bed,1,plate,0,,out,"])
 def test_wrong_lines_are_named(tmp_path, row):
     with pytest.raises(ValueError, match="line 2"): A.read(table(tmp_path, [row]))
 def test_same_piece_twice_in_a_round(tmp_path):
-    with pytest.raises(ValueError, match="twice"): A.read(table(tmp_path, ["dug bed,1,plate,2,out,", "dug bed,1,plate,3,out,"]))
-def test_stone_then_a_new_try_is_fine(tmp_path): assert len(A.read(table(tmp_path, ["dug bed,1,plate,,stone,", "dug bed,1,plate,3,out,"]))[0]) == 2
+    with pytest.raises(ValueError, match="twice"): A.read(table(tmp_path, ["dug bed,1,plate,2,,out,", "dug bed,1,plate,3,,out,"]))
+def test_stone_then_a_new_try_is_fine(tmp_path): assert len(A.read(table(tmp_path, ["dug bed,1,plate,,,stone,", "dug bed,1,plate,3,,out,"]))[0]) == 2
 
+def test_plough_is_judged_after_60_cm(tmp_path):
+    p = A.read(table(tmp_path, ["dug bed,1,flat plough,0.4,1.3,out,", "dug bed,2,flat plough,0.4,0,out,", "dug bed,1,thick stick,2,0,out,"]))[0]; assert [q["kg"] for q in p] == [1.3, 0, 2]
+def test_plough_without_the_late_number_is_refused(tmp_path):
+    with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, ["dug bed,1,flat plough,0.4,,out,"]))
+def test_both_numbers_are_told():
+    P1 = [dict(p, first=1., late=2.) for p in pulls([2.] * 5, piece="flat plough")] + pulls([3.] * 5, piece="long screw"); t = A.report(P1, P, False); assert "first 5 cm 1.00 against 3.00 kg, after 60 cm 2.00 against 0.00 kg" in t
+def test_long_screws():
+    c = json.load(open(K + "/checks.json")); s = c["slicer_long_screws"]; assert not s["supports"] and not s["warnings"] and not s["errors"]
+    for q in c["long_screws"].values(): assert q["closed"] and q["bodies"] == 1 and q["starts_in_the_air"] == 0
+    for q in P["long_screw_strength"].values(): assert q["with_rod_pair_kg"] > 8 and q["rod_MPa_at_4_kg"] < 235 and q["alone_pair_kg"] > 1.5      # the guide: 4 kg with the rod, 1.5 kg without
+def test_long_screw_has_the_fork_teams_thread():
+    import numpy as np, trimesh
+    f = K + "/../anchor_b/stl/test_screw_right.stl"
+    if not os.path.exists(f): pytest.skip("anchor_b is not on this branch")
+    b = trimesh.load(f); a = trimesh.load(K + "/stl/long_screw_right.stl"); top = a.bounds[1, 2]
+    for d in range(30, 100, 6):
+        u = a.section(plane_origin=[0, 0, top - d], plane_normal=[0, 0, 1]).vertices; v = b.section(plane_origin=[d, 0, 0], plane_normal=[1, 0, 0]).vertices; assert abs(np.hypot(u[:, 0], u[:, 1]).max() - np.hypot(v[:, 1], v[:, 2]).max()) < .3, d
 Q = P["pieces"]["thick_stick"]["bed_dug"]
 def test_sums_can_be_proved_wrong():
     assert "holds less" in A.verdict(pulls([Q["low"] / 9.81 * .8] * 5), Q); assert "holds more" in A.verdict(pulls([Q["high"] / 9.81 * 1.2] * 5), Q); assert "inside" in A.verdict(pulls([Q["best"] / 9.81] * 5), Q); assert "too few" in A.verdict(pulls([9.] * 4), Q)

@@ -60,7 +60,7 @@ from ..video.frame import Frame, ensure_bgr
 G = 9.81
 BAD_BELOW = 0.4
 SMALL_W = 160
-DEFAULT_V0 = 8.2         # m/s, only without a launcher table
+DEFAULT_V0 = 7.2         # m/s, only without a launcher table
 DEFAULT_PITCH = 34.0     # the fixed rail
 # Launcher model, fitted to the base physics table (base/out/d51/physics/d51_physics.json, two and three springs): free flight
 # from the rail exit H_EXIT above the ground, X_EXIT ahead of the ground point under the pivot (the table's range
@@ -71,10 +71,10 @@ STROKE_M = 0.241         # spring stroke (params LAUNCH.stroke)
 H_EXIT = 0.48            # m, height at the rail exit
 X_EXIT = 0.0             # m, rail exit ahead of the ground point the range is measured from
 RAIL_H = H_EXIT          # older name: the height the model flight starts from
-STROKE_S = 2 * STROKE_M / 8.16   # s, stroke time at the table speed (about 0.05 s)
+STROKE_S = 2 * STROKE_M / 7.24   # s, stroke time at the table speed (about 0.07 s)
 DRAG_K = 0.0093
-DRAG_C = 0.963
-LINE_DOWN = 0.36
+DRAG_C = 1.036
+LINE_DOWN = 0.41
 IMPACT_G = 3.5           # g: firmware landing impact threshold (was 6 g)
 SAT_NEAR = 75.0          # m/s^2: the BNO085 accelerometer saturates near 78 m/s^2 (firmware/dart/API.md)
 PHASES = ("ON_RAIL", "LAUNCH", "FLIGHT", "IMPACT", "LANDED")

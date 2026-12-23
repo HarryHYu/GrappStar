@@ -2,13 +2,16 @@
 """Make the PDFs of docs/safety from the Markdown files beside this script. The Markdown is the text, the PDF is only a print of it.
 
 Run from the repo folder:  kedge/.venv/bin/python docs/safety/make_safety.py  (needs reportlab)
+A line that starts with !! is one of the five big rules on a test day card.
 A line  <!-- widths 20 30 50 -->  before a table sets the widths of its columns (shares, any numbers).
-The four papers must come out as ONE page each; the script stops with an error when one does not.
+These papers (all but the hazard analysis) must come out as ONE page each; the script stops with an error when one does not.
 """
 import os
 import re
 import sys
 
+from reportlab import rl_config as _rl
+_rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
 from reportlab import rl_config
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
@@ -24,8 +27,8 @@ from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Tabl
 rl_config.canvas_basefontname = "Sans"     # no font in the PDF that is not embedded
 HERE = os.path.dirname(os.path.abspath(__file__))
 # file, landscape, text size, table size, one page only
-PAPERS = [("RISK_ASSESSMENT", True, 9.0, 8.5, True), ("TEST_DAY_CARD", False, 9.5, 8.9, True),
-          ("EMERGENCY_CARD", False, 11.4, 11.0, True), ("BATTERY_CARD", False, 11.0, 10.4, True),
+PAPERS = [("FOR_A_PARENT", False, 11.0, 10.8, True), ("RISK_ASSESSMENT", True, 9.0, 8.5, True), ("TEST_DAY_CARD_HAND", False, 9.6, 9.1, True), ("TEST_DAY_CARD_MOTOR", False, 8.9, 8.5, True),
+          ("EMERGENCY_CARD", False, 10.7, 10.2, True), ("BATTERY_CARD", False, 11.0, 10.4, True),
           ("HAZARD_ANALYSIS", True, 8.3, 7.1, False)]
 K = colors.black
 
@@ -72,6 +75,9 @@ def make(name, land, fs, ts, one):
             widths = [float(x) for x in m.group(1).split()]
             continue
         if s.startswith("<!--"):
+            continue
+        if s.startswith("!! "):                              # one of the five big rules
+            story.append(Paragraph(inline(s[3:]), ParagraphStyle("big", parent=body, fontName="Sans-Bold", fontSize=13.5, leading=16.5, leftIndent=7 * mm, firstLineIndent=-7 * mm, spaceAfter=2)))
             continue
         m = re.match(r"(#+) (.*)", s)
         if m:

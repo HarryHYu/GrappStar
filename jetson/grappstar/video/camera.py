@@ -126,6 +126,7 @@ class Camera:
         self._stats = collections.deque()  # (receive time, bad) over STATS_WINDOW_S
         self._last_rx = 0.0             # time.time() of the newest frame
         self._next_due = 0.0            # max_fps schedule: the next frame is kept from about this time
+        self._due_last = 0.0            # time of the last frame offered: a clock set back restarts the schedule
         self._frames = 0
         self._connected = False
         self._source_info = None
@@ -258,6 +259,9 @@ class Camera:
             # frames. Keep a frame from 20 % of a period before it is due; the next is due one period later
             # (from now when we fell behind, so a stall does not cause a burst).
             period = 1.0 / float(self.max_fps)
+            if now < self._due_last - 1.0:
+                self._next_due = 0.0    # the clock was set back: do not drop every frame until it catches up
+            self._due_last = now
             if now < self._next_due - 0.2 * period:
                 return                  # throttled: drop this frame
             self._next_due = max(self._next_due + period, now)

@@ -207,7 +207,8 @@ class SimWorld:
             if ph == "ANCHORED" and self.anchor_holds:
                 self.world.dart = "anchored"
                 self.world.slack_m = max(0.0, self.world.loose_m)   # what the wind-in has left loose
-            elif ph in ("RELEASING", "IDLE", "FAULT") and self.world.dart == "anchored":
+            elif (ph in ("RELEASING", "IDLE", "FAULT") and self.world.dart == "anchored"
+                  and not self.mock_dart.event.startswith("boot")):         # a dart that restarts stays in the ground
                 self.world.dart = "free"
             self._sync_last = ph
         if self.t_fire is not None and self.world.dart == "seated" and time.time() - self.t_fire > 5.0:

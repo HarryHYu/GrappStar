@@ -180,7 +180,7 @@ MECHS_D51 = [
              "a 20 mm printed shaft comes out. A small gear (16 teeth) on it turns the main gear (44 teeth) on the main shaft.",
          note="Two bits of 1.75 mm filament hold the small gear on its shaft. If anything jams they break first, at about twice what the draw needs."),
     dict(key="launch", title="Launcher: draw and shoot (FORWARD)", phase="cock",
-         parts=["launch_sleeve", "launch_sprag", "launch_drive_gear", "launch_spacer_*", "launch_big_gear", "launch_backstop", "launch_gear_stub",
+         parts=["launch_sleeve", "launch_sprag", "launch_drive_gear", "launch_spacer_*", "launch_big_gear", "launch_backstop", "launch_key_*", "launch_gear_stub",
                 "launch_carriage*", "launch_pin_*", "launch_spring_*", "launch_bumper_*"],
          job="The big gear draws the sled back by 241 mm against one, two or three springs. Where its teeth end, the sled is free and throws the dart.",
          drive="Main shaft FORWARD, through the one-way bearing in the drive gear.",

@@ -22,6 +22,9 @@ from . import _frame_others as OTH
 
 CORNER = 10.0                     # a rover bolt this far in from each corner
 TAIL = 8.0                        # the seam's dovetails reach this far into tile 1
+SEAM_GAP = 0.25                   # between the two tiles, on every flank of the dovetails (D68: 0.15 was the tightest fit of all printed parts)
+LAYER = 0.2
+RELIEF = (0.30, 0.15)             # the first and the second layer end this far inside the edge: a squashed first layer cannot jam the dovetails (D68)
 
 
 def extras(P):
@@ -80,7 +83,7 @@ def deck(P, C, info):
     seams = [dict(axis="y", c=c, n=3)]
     info["deck_seams"] = seams
     outline = sbox(x0, y0, x1, y1).buffer(-fw["deck_corner_r"]).buffer(fw["deck_corner_r"], 16)
-    pieces = sorted(U.split_plate(outline, t, seams), key=lambda g: g.bounds[1])
+    pieces = sorted(U.split_plate(outline, t, seams, tol=SEAM_GAP), key=lambda g: g.bounds[1])
     ok, parts = set(), []
     for k, pc in enumerate(pieces):
         s = [prim.extrude(prim.shapely_cs(pc), t, z=-t)]
@@ -105,6 +108,10 @@ def deck(P, C, info):
             if pc.contains(Point(x, y)):
                 nr += 1
                 cuts.append(U.clear_hole(x, y, -t - 1, 1, head_top=0.01, head_h=5.0))
+        for i, d in enumerate(RELIEF):                                      # the lowest layers end a little earlier, all round the tile
+            edge = pc.buffer(1.0, join_style=2).difference(pc.buffer(-d, join_style=2))
+            z0, z1 = -t + LAYER * i - (0.1 if i == 0 else 0.0), -t + LAYER * (i + 1)
+            cuts.append(prim.extrude(prim.shapely_cs(edge), z1 - z0, z=z0))
         sol = prim.diff(prim.union(s), cuts)
         parts.append(Part(f"frame_deck_{k + 1}", sol, "PLA", print_tf=U.print_flat(sol), color="#80888f", infill=1.0,
                           notes=("deck, motor side" if k == 0 else "deck, left side") + f": {nr} holes for M3 bolts into the rover (it is its own drill "

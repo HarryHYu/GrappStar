@@ -65,7 +65,7 @@ D51_SUMMARY = [
     "assembly and the result of the collision check. Guessed numbers: base/spec/ASSUMPTIONS.md. Full spec: base/spec/D51.md.",
 ]
 D51_SAFETY = [
-    "Springs store up to 18 J, like a hammer blow. Safety glasses for everybody from the first spring on. Nobody in front. Free zone 15 x 10 m, on a hard floor with three springs 20 m long; only the person at the crank is beside it, behind a board.",
+    "Springs store up to 18 J, like a hammer blow. Safety glasses for everybody from the first spring on. Nobody in front. Free zone 20 x 10 m (15 m only in front of a solid end, see the test day card); only the person at the crank is beside it, behind a board.",
     "Springs go on and come off only with the sled at the front.",
     "Red safety bar through both walls of the rail, in front of the drawn yoke, before a hand comes near.",
     "Drawn means loaded: only a shot empties it, with a dart or the dummy in it. Never shoot empty with springs on.",
@@ -132,6 +132,8 @@ def audit_lines(au):
     if au is None:
         return "NO AUDIT", ["No audit.json found. Run python -m tools.audit OUT first."]
     L = [f"{au.get('n_parts', '?')} parts checked over {au.get('n_states', '?')} states."]
+    for q in au.get("part_runs", []):
+        L.append(f"After that whole check {', '.join(q['parts'])} changed ({q['date']}): only the {q['n_pairs']} pairs with them were checked again.")
     for e in au.get("errors", []):
         L.append(f"Error: {e}")
     for r in au.get("static_fails", []):
@@ -180,6 +182,8 @@ def coupon_story(Pp, only=None, md=COUPON_MD):
 
 
 def run(out, only=None, title=None, pack_dir=None, log=print) -> str:
+    from reportlab import rl_config as _rl
+    _rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
     from reportlab.lib.units import mm
     from reportlab.platypus import KeepTogether, PageBreak, Spacer
     from tools.params import load_params

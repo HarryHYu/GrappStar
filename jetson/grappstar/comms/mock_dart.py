@@ -1,4 +1,4 @@
-"""Simulated KEDGE dart HTTP API, faithful to firmware kedge-dart-v4.7 for the v37 dart (firmware/dart/API.md, contract C2).
+"""Simulated KEDGE dart HTTP API, faithful to firmware kedge-dart-v4.8 for the v37 dart (firmware/dart/API.md, contract C2).
 
   python3 -m grappstar mockdart --port 8780      # then: python3 -m grappstar dart --host 127.0.0.1:8780 status
 
@@ -23,7 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Callable, Optional
 from urllib.parse import parse_qs, urlparse
 
-# firmware v4.6 seq names and motors per step (deploy, kick = the righting leg, drills; foot is always 0)
+# firmware v4.8 seq names and motors per step (deploy, kick = the righting leg, drills; foot is always 0)
 ANCHOR_SEQ = [(0.0, "deploy + drills"), (2.0, "drills finishing")]     # belly down: no righting. Then "anchored" (drill_s)
 RIGHT_LEG = [(0.0, "righting: leg out"), (1.0, "righting: leg folding"), (1.8, "righting: settling"),   # belly up: leg flip,
              (2.0, "righting: pods out, drills off"), (2.6, "righting: settling")]                       # lands on a flank, pods roll
@@ -78,6 +78,7 @@ class MockDart:
         self.t_boot = time.time()
         self.seq = "idle"
         self.event = "boot"
+        self.reset = "poweron"
         self.fault: Optional[str] = None
         self.armed = False
         self.auto_on_landing = True
@@ -96,6 +97,13 @@ class MockDart:
         self.fail_anchor = False
         self.cannot_right = False
         self.warn_pods_limit = False
+        self.warn_anchor: list = []  # more warnings of the next anchor, for example ["depth_limited"]
+        self.warn_release: list = [] # warnings at the end of the next release (["pods_time_limit"]: not sure the arms are up)
+        self.arms_on_stops: Optional[bool] = None       # API v4.7: null after every restart and after keys 1 / !
+        self.arms_count = True       # firmware deployKnown: after a power-on it takes the arms as folded, after other resets not
+        self.arms_seen = False       # firmware not podsAssumed: a full swing or a fold since the start
+        self.arms_end: Optional[bool] = True    # how the next anchor ends (depth_limited alone while the drills finish: still true)
+        self.old_fw = False          # firmware before v4.7: no field arms_on_stops
         self.drill_s = 3.4           # from the start of the drilling to anchored (dart time; the real one takes 8 to 28 s)
         self.warnings: list = []
         self.anchor_plan: list = []
@@ -173,6 +181,8 @@ class MockDart:
             self.t_launch_ms = self.t_land_ms = None
             self.seq_t0 = self.seq_kind = None
             self.seq = "idle"
+            self.warnings, self.arms_on_stops, self.reset = [], None, reason
+            self.arms_count, self.arms_seen = reason == "poweron", False
             self.fault = "BROWNOUT" if reason == "brownout" else None
             self.event = f"boot ({reason})"
 
@@ -208,8 +218,9 @@ class MockDart:
         self.seq_t0 = time.time()
         self.fault = None
         self.peak_mA = 0
+        self.warnings = []           # a new sequence clears them, a release too (firmware startRelease)
         if kind == "anchor":
-            self.warnings = []
+            self.arms_on_stops = False
             # tilt 15 deg or more is righted first (belly up: leg flip then pods; a flank: pods); force skips it
             pre = [] if force or self.orient in ("upright", "unknown") else (RIGHT_LEG if self.orient == "inverted" else RIGHT_PODS)
             off = (pre[-1][0] + 0.4) if pre else 0.0
@@ -247,8 +258,11 @@ class MockDart:
             if self.seq == "anchored":
                 self.seq_t0, self.seq_kind = None, None
                 self.landed = False
-                if self.warn_pods_limit:
-                    self.warnings = ["pods_time_limit"]
+                self.warnings = (["pods_time_limit"] if self.warn_pods_limit else []) + list(self.warn_anchor)
+                self.arms_on_stops = self.arms_end if "pods_time_limit" not in self.warnings else False
+                if not self.arms_count:          # restarted and not folded since: the first stall is taken as the stop
+                    self.arms_on_stops, self.warnings = None, sorted({*self.warnings, "pods_time_limit"})
+                self.arms_seen = True
         else:
             if self.fail_release and el >= 2.0:
                 self.seq, self.event, self.fault = "aborted", "release: drills jammed", "DRILL_JAM"
@@ -260,6 +274,10 @@ class MockDart:
             self.current_mA = 380 if self.seq != "released" else 0
             if self.seq == "released":
                 self.seq_t0, self.seq_kind = None, None
+                self.warnings, self.arms_on_stops = list(self.warn_release), False
+                if not self.arms_seen and not self.warnings:       # folded, or stuck in the ground? The dart cannot tell
+                    self.warnings = ["pods_time_limit"]
+                self.arms_count = self.arms_seen = True
                 self.landed = False
 
     def status_dict(self) -> dict:
@@ -267,15 +285,20 @@ class MockDart:
             ph = self.phase
             mot = SEQ_MOTORS.get(self.seq, (0, 0, 0)) if self.seq_t0 is not None else (0, 0, 0)
             tilt = {"upright": 0, "leaning": 38, "side": 90, "inverted": 175, "nose_down": 30, "nose_up": 20}.get(self.orient, 0)
-            return {"fw": "kedge-dart-v4.7-mock", "t_ms": self.millis(), "phase": ph, "fault": self.fault,
+            d = {"fw": "kedge-dart-v4.8-mock", "t_ms": self.millis(), "phase": ph, "fault": self.fault,
                     "rail_V": self.rail_V, "current_mA": self.current_mA, "peak_mA": self.peak_mA, "speed": 255,
                     "motors": {"deploy": mot[0], "kick": mot[1], "drills": mot[2], "foot": 0}, "seq": self.seq,
                     "armed": self.armed, "auto_on_landing": self.auto_on_landing, "landed": self.landed,
                     "roll": self.roll, "pitch": self.pitch, "accel_g": 1.0, "peak_g": 8.0 if self.t_land_ms else 1.0, "ina_ok": self.ina_ok,
                     "imu_ok": not self.no_imu, "t_launch_ms": self.t_launch_ms, "t_land_ms": self.t_land_ms,
-                    "log_frozen": self.log_frozen(), "reset": "poweron", "event": self.event,
+                    "log_frozen": self.log_frozen(), "reset": self.reset, "arms_on_stops": self.arms_on_stops, "event": self.event,
                     "batt": self.batt, "batt_V": self.rail_V, "orient": self.orient, "tilt_deg": tilt,
+                    "roll_g": round(self.roll), "pitch_g": round(self.pitch), "soil_mA": self.current_mA if mot[0] or mot[2] else 0,
                     "warnings": list(self.warnings), "moving": bool(self.moving and ph == "ANCHORED"), "video": True}
+            if self.old_fw:
+                d["fw"] = "kedge-dart-v4.6-mock"
+                del d["arms_on_stops"]
+            return d
 
     def log_frozen(self) -> bool:
         if self._flightlog is None:
@@ -322,6 +345,8 @@ class MockDart:
                         code, body = refuse("busy")
                     else:
                         self.keys.append((time.time(), c, max(50, min(500, ms))))
+                        if c in "1!":
+                            self.arms_on_stops = None       # moved by hand: nobody counts
                         if self.seq in ("anchored", "released", "aborted"):
                             self.seq = "idle"
                 elif c == "A":

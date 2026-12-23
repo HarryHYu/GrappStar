@@ -27,7 +27,7 @@ COMMON = [
     ("5 to 6 kg", "c", ["30 degree slope with dead wheels, launcher included"]), ("30 degree", "c", ["dead wheels"]),
     ("2 kg", "z", ["launcher"]), ("2 to 3 times", "c", ["twice as deep"]), ("0.31 N m", "c", ["turning force"]), ("0.18 N m", "c", ["stalls"]),
     ("4.8 m", "c", ["three springs", "throw"]), ("4.4 to 5.2 m", "c", ["three springs"]), ("1.7 m", "c", ["one spring"]), ("3.5 m", "c", ["Two springs"]), ("5.8 m", "c", ["Before"]),
-    ("10 percent", "", ["never weighed"]), ("14.8 J", "c", ["three springs"]), ("18.1 J", "c", ["old sum"]), ("6.8 J", "c", ["flying dart with three springs"]),
+    ("10 percent", "", ["never weighed"]), ("14.8 J", "c", ["three springs"]), ("18.1 J", "c", ["old sum"]), ("6.7 J", "c", ["flying dart with three springs"]),
     ("38.4 N", "", ["maker's limit"]), ("302 mm", "", ["maker's limit"]),
     ("55 cm", "c", ["above the ground"]), ("27 N", "c", ["rear wheels of a 5 kg rover with 30 cm between the axles"]), ("5 kg", "c", ["rear wheels"]), ("30 cm", "c", ["between the axles"]),
     ("15 x 10 m", "", ["free zone"]), ("9 m", "", ["line on the drum"]), ("A$956", "", ["parts"]), ("A$2,420", "g", ["work and failed prints"]), ("5 pulls", "", ["or more"]),

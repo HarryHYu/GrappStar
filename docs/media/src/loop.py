@@ -9,7 +9,7 @@ PRE = "setpts=PTS-STARTPTS,fps=24,scale=1920:1080,setsar=1,format=yuv420p"
 if N == "dart": IN, G = ["turn_dart"], f"[0:v]{PRE}[l]"
 elif N == "shot":
     A, B = 88, LEN + X - 88           # pictures 56 to 143 of the shot, then the flight from its start
-    IN = ["b_shot", "c_flight"]; G = f"[0:v]trim=start_frame=56:end_frame={56 + A},{PRE}[a];[1:v]trim=start_frame=0:end_frame={B},{PRE}[b];[a][b]concat=n=2:v=1:a=0,fps=24,split[p][q];[p]trim=start_frame={X},setpts=PTS-STARTPTS,settb=1/24,fps=24[m];[q]trim=end_frame={X},setpts=PTS-STARTPTS,settb=1/24,fps=24[s];[m][s]xfade=transition=fade:duration={X / 24}:offset={(LEN - X) / 24}[l]"
+    IN = ["b_shot2", "c_flight2"]; G = f"[0:v]trim=start_frame=56:end_frame={56 + A},{PRE}[a];[1:v]trim=start_frame=0:end_frame={B},{PRE}[b];[a][b]concat=n=2:v=1:a=0,fps=24,split[p][q];[p]trim=start_frame={X},setpts=PTS-STARTPTS,settb=1/24,fps=24[m];[q]trim=end_frame={X},setpts=PTS-STARTPTS,settb=1/24,fps=24[s];[m][s]xfade=transition=fade:duration={X / 24}:offset={(LEN - X) / 24}[l]"
 else: sys.exit("dart or shot")
 
 

@@ -45,7 +45,7 @@ If you know this table by heart, you can answer most questions. Each step has to
 |---|---|---|---|
 | 1 Point | the rail cannot turn, so the whole rover is pointed at the target | the rover's camera | rail always at 34 degrees |
 | 2 Draw | the motor turns forward in 24 small steps; after each one it turns back a little and winds up loose line | it counts bumps on a gear and watches the current | 9.7 mm a step, about 60 s in all |
-| 3 Clear | everybody steps back; the red bar is out only now | people look | 2 m to the side, nobody in front |
+| 3 Clear | everybody steps back; the red bar is out only now | people look | 5 m to the side, nobody in front |
 | 4 Fire | a person confirms twice; the line is pulled tight; the big gear turns on to its gap | the contact "sled is home" closes | the push lasts 50 ms |
 | 5 Fly | the drum is free, the line runs out behind the dart | video, tilt sensor in the dart | about 1 s |
 | 6 Look | the rover computer judges the ground from the dart's video; a person decides | a score from 0 to 100 | GO from 60 on |
@@ -213,7 +213,7 @@ It goes through a window in both walls of the rail, just in front of the drawn y
 
 **Why this way.** A small board does one thing and does it at once, many times a second. A big computer can see and plan, but it may be busy or restart. If it hangs, the small boards still know their limits. Video goes over a separate radio, because it needs a lot of room and must not block the orders. A cable along the line was left out: it would tangle and tear.
 
-**What was tested.** For real: launcher board and rover computer talked for 10 minutes, about 22,000 orders, 0 mistakes. The dart's board answered 127 times over WiFi, 0 mistakes. Both were bare boards on a table with older programs. The launcher's program has never turned the real motor. On a PC, against a model of the machine: the launcher's program passes 606 of 606 checks, and 23 of 23 whole missions (one version earlier) came to a safe end, with power cuts, a jammed drill, a lost WiFi link and an anchor that slips. Even so, the last review found two ways to an unwanted shot in the program. Both are closed now. Remember this story: many passed tests do not mean that nothing is wrong.
+**What was tested.** For real: launcher board and rover computer talked for 10 minutes, about 22,000 orders, 0 mistakes. The dart's board answered 127 times over WiFi, 0 mistakes. Both were bare boards on a table with older programs. The launcher's program has never turned the real motor. On a PC, against a model of the machine: the launcher's program passes 616 of 616 checks, and 23 of 23 whole missions came to a safe end, with power cuts, a jammed drill, a lost WiFi link and an anchor that slips. Even so, a review of an earlier version found ways to an unwanted shot: it happened in 112 of 610 nasty test runs. They are closed now, 0 of 2,440 such runs with the new version. Remember this story: many passed tests do not mean that nothing is wrong.
 
 **What could go wrong.** WiFi behind a hill or in wet grass. A tired battery that sags when the motor starts. A drawn launcher after a power cut: the program remembers "drawn" and never moves by itself, and a person has to look before it goes on.
 
@@ -274,21 +274,21 @@ The springs do not push the dart alone. They also move the sled, the drum and pa
 1. Moving mass: dart 0.255 + sled 0.147 + a third of the springs 0.053 + drum 0.029 = 0.484 kg.
 2. Friction in the rail eats about 2.1 J. Left: 14.8 - 2.1 = 12.7 J.
 3. ½ m v² = 12.7 J, so v = √(2 x 12.7 / 0.484) = **7.23 m/s**, about 26 km/h.
-4. In the dart itself: ½ x 0.255 x 7.28² = 6.8 J. That is only 46 % of the 14.8 J.
+4. In the dart itself: ½ x 0.255 x 7.24² = 6.7 J. That is only 45 % of the 14.8 J.
 
-**Simulation: 7.28 m/s.** It follows the force and the friction in tiny steps, we took the friction as one lump. Without any friction it would be 7.8 m/s. The start is hard: 103 N on 0.484 kg is 22 g, twenty-two times the weight.
+**Simulation: 7.24 m/s.** It follows the force and the friction in tiny steps, we took the friction as one lump. Without any friction it would be 7.8 m/s. The start is hard: 103 N on 0.484 kg is 22 g, twenty-two times the weight.
 
 ### 3. How far it flies
 
 ![Sum 3. The dart starts 0.47 m above the ground.](fig/throw.png "102 mm")
 
-1. Speed forward: 7.28 x cos 34° = 6.04 m/s. Speed upward: 7.28 x sin 34° = 4.07 m/s.
-2. It starts 0.47 m above the ground. Time in the air: (4.07 + √(4.07² + 2 x 9.81 x 0.47)) / 9.81 = 0.93 s.
-3. Distance without a line: 6.04 x 0.93 = 5.63 m.
+1. Speed forward: 7.24 x cos 34° = 6.00 m/s. Speed upward: 7.24 x sin 34° = 4.05 m/s.
+2. It starts 0.47 m above the ground. Time in the air: (4.05 + √(4.05² + 2 x 9.81 x 0.47)) / 9.81 = 0.93 s.
+3. Distance without a line: 6.00 x 0.93 = 5.57 m.
 4. The line brakes. A soft finger on the drum gives about 0.46 N. Slowing: 0.46 / 0.255 = 1.80 m/s². In 0.93 s that costs ½ x 1.80 x 0.93² = 0.78 m.
-5. Distance with the line: 5.63 - 0.78 = **4.8 m**.
+5. Distance with the line: 5.57 - 0.78 = **4.8 m**.
 
-**Simulation: 4.83 m** with three springs, 3.5 m with two, 1.7 m with one. It brakes along the whole path, we only took it off the distance. The brake is the biggest doubt: half of it gives 5.2 m, three times as much 3.6 m.
+**Simulation: 4.79 m** with three springs, 3.5 m with two, 1.7 m with one. It brakes along the whole path, we only took it off the distance. The brake is the biggest doubt: half of it gives 5.2 m, three times as much 3.6 m.
 
 ### 4. Force on a slope
 
@@ -486,7 +486,7 @@ Say each answer aloud before you look it up. The numbers of the answers are the 
 45. The camera program is right 9 times out of 10. What is the catch?
 46. What happens when the power goes off with the springs drawn?
 47. Your motor may be weaker than you guess. How do you find out, and what then?
-48. The program passed 606 of 606 checks. Is it free of mistakes?
+48. The program passed 616 of 616 checks. Is it free of mistakes?
 49. Which test would you do first, and what result would make you change the design?
 50. What did the AI tool do, and what did you do?
 

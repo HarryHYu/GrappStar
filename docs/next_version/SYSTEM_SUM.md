@@ -4,6 +4,8 @@
 
 ![system](system_sum/system.png)
 
+**The whole result in one picture, for a judge:** [the map](system_sum/map/README.md).
+
 **What this page says**
 
 1. **One number decides, and nobody has measured it: the wheel share.** That is the pull that moves the stuck rover, divided by its weight. My judgement for wheels that turn slowly: 0.3 times the weight. That is judgement (0 to 0.8), no more. For blocked wheels: 1.3 (0.8 to 2.3) at 5 kg, more for lighter ones.
